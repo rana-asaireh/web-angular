@@ -8,6 +8,7 @@ import { FooterComponent } from './layout/footer/footer.component';
 import { HeaderComponent } from './layout/header/header.component';
 import { UsersComponent } from './modules/admin/users/users.component';
 import { FormsModule } from '@angular/forms';
+import { AutocompleteComponent } from './shared/components/autocomplete/autocomplete.component';
 
 
 @NgModule({
@@ -15,7 +16,8 @@ import { FormsModule } from '@angular/forms';
     AppComponent,
     FooterComponent,
     HeaderComponent,
-    UsersComponent
+    UsersComponent,
+    AutocompleteComponent
   ],
   imports: [
     BrowserModule,
