@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { NgbDateStruct } from '@ng-bootstrap/ng-bootstrap';
+
 
 @Component({
   selector: 'app-root',
@@ -7,4 +9,9 @@ import { Component } from '@angular/core';
 })
 export class AppComponent {
   title = 'hyrdd';
+  model: NgbDateStruct = {
+    day: new Date().getDay(),
+    month: new Date().getMonth(),
+    year: new Date().getFullYear(),
+  };
 }
