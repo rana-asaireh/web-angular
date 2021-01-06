@@ -10,9 +10,13 @@ import { NgbDateStruct } from '@ng-bootstrap/ng-bootstrap';
 })
 export class AppComponent {
   title = 'hyrdd';
-  model: NgbDateStruct = {
-    day: new Date().getDay(),
-    month: new Date().getMonth(),
-    year: new Date().getFullYear(),
-  };
+  model: NgbDateStruct;
+
+  constructor() {
+    this.model = {
+      day: new Date().getDay(),
+      month: new Date().getMonth(),
+      year: new Date().getFullYear(),
+    };
+  }
 }

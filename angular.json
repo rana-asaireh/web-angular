@@ -10,12 +10,12 @@
           "style": "scss"
         },
         "@schematics/angular:application": {
-          "strict": false
+          "strict": true
         }
       },
       "root": "",
       "sourceRoot": "src",
-      "prefix": "app",
+      "prefix": "hyr",
       "architect": {
         "build": {
           "builder": "@angular-devkit/build-angular:browser",
