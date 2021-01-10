@@ -59,7 +59,7 @@
         }
     },
     "lint-staged": {
-        "*.{ts,js}": [
+        "*.{ts}": [
             "tslint --fix",
             "prettier --write"
         ]
