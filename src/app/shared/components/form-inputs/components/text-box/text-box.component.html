@@ -4,7 +4,6 @@
            [type]="input['type'] || 'text'"
            [formControlName]="input['key']"
            [placeholder]="input['key']"
-           aria-label="{{input['key']}}"
            aria-describedby="ats-text-input">
 
     <div *ngIf="form.controls[input.key].errors?.required">req error</div>

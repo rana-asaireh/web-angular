@@ -1,7 +1,9 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { ReactiveFormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import {NgbDatepickerModule} from '@ng-bootstrap/ng-bootstrap';
+import { NgSelectModule } from '@ng-select/ng-select';
+
 import {
     TextBoxComponent,
     TextareaComponent,
@@ -29,6 +31,8 @@ const components = [
         CommonModule,
         FormsModule,
         ReactiveFormsModule,
+        NgbDatepickerModule,
+        NgSelectModule
     ],
     exports: [
         FormInputsComponent,
