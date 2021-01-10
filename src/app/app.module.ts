@@ -13,20 +13,12 @@ import { AuthenticatedLayoutComponent } from './layout/authenticated-layout/auth
 import { UnauthenticatedLayoutComponent } from './layout/unauthenticated-layout/unauthenticated-layout.component';
 import { PageNotFoundLayoutComponent } from './layout/page-not-found-layout/page-not-found-layout.component';
 import { AdminModule } from './modules/admin/admin.module';
+import { LayoutModule } from './layout/layout.module';
 
 @NgModule({
-    declarations: [
-        AppComponent,
-        FooterComponent,
-        HeaderComponent,
-        UsersComponent,
-        AutocompleteComponent,
-        AuthenticatedLayoutComponent,
-        UnauthenticatedLayoutComponent,
-        PageNotFoundLayoutComponent,
-    ],
-    imports: [BrowserModule, NgbModule, FormsModule, AdminModule, AppRoutingModule],
-    providers: [],
-    bootstrap: [AppComponent],
+	declarations: [AppComponent],
+	imports: [BrowserModule, NgbModule, FormsModule, AdminModule, AppRoutingModule, LayoutModule],
+	providers: [],
+	bootstrap: [AppComponent],
 })
 export class AppModule {}
