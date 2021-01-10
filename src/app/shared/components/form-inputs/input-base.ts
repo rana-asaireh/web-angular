@@ -2,7 +2,7 @@ export class InputBase<T> {
     value: T | undefined;
     key: string;
     label: string;
-    validation: {required: false, min: 0, max: 250};
+    validation: {required?: boolean, min?: number, max?: number};
     controlType: string;
     type: string;
     addonLabel: string;
