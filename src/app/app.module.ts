@@ -7,12 +7,14 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { FooterComponent } from './shared/components/footer/footer.component';
 import { HeaderComponent } from './shared/components/header/header.component';
 import { UsersComponent } from './modules/admin/users/users.component';
-import { FormsModule } from '@angular/forms';
+
 import { AutocompleteComponent } from './shared/components/autocomplete/autocomplete.component';
 import { AuthenticatedLayoutComponent } from './layout/authenticated-layout/authenticated-layout.component';
 import { UnauthenticatedLayoutComponent } from './layout/unauthenticated-layout/unauthenticated-layout.component';
 import { PageNotFoundLayoutComponent } from './layout/page-not-found-layout/page-not-found-layout.component';
 import { AdminModule } from './modules/admin/admin.module';
+import { SharedModule } from './shared/shared.module';
+import { ReactiveFormsModule } from '@angular/forms';
 
 @NgModule({
     declarations: [
@@ -25,7 +27,7 @@ import { AdminModule } from './modules/admin/admin.module';
         UnauthenticatedLayoutComponent,
         PageNotFoundLayoutComponent,
     ],
-    imports: [BrowserModule, NgbModule, FormsModule, AdminModule, AppRoutingModule],
+    imports: [BrowserModule, NgbModule, AdminModule, AppRoutingModule, SharedModule, ReactiveFormsModule],
     providers: [],
     bootstrap: [AppComponent],
 })

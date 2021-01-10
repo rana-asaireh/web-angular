@@ -1,0 +1,11 @@
+<div class="form-inputs-container">
+    <label [attr.for]="input.key">{{input.label}}</label>
+    <div [ngSwitch]="input.controlType">
+        <hyr-text-box *ngSwitchCase="'textbox'" [input]="input" [form]="form"></hyr-text-box>
+        <hyr-dropdown *ngSwitchCase="'dropdown'" [input]="input" [form]="form"></hyr-dropdown>
+        <hyr-checkbox *ngSwitchCase="'checkbox'" [input]="input" [form]="form"></hyr-checkbox>
+        <hyr-datepicker *ngSwitchCase="'datepicker'" [input]="input" [form]="form"></hyr-datepicker>
+        <hyr-textarea *ngSwitchCase="'textarea'" [input]="input" [form]="form"></hyr-textarea>
+    </div>
+    <div class="errorMessage" *ngIf="!isValid && (form.dirty || form.touched)">{{input.label}} is required</div>
+</div>

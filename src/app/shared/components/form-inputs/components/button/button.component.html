@@ -1,0 +1,12 @@
+<div class="btn-container">
+    <button class="btn"
+            (click)="onClick"
+            [type]="type"
+            [ngClass]="classes"
+            [disabled]="disabled">
+        {{label}}
+        <div class="spinner-border spinner-border-sm" role="status" *ngIf="loading">
+            <span class="visually-hidden"></span>
+        </div>
+    </button>
+</div>
