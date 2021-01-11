@@ -3,11 +3,11 @@ import {InputBase} from './input-base';
 import {FormGroup} from '@angular/forms';
 
 @Component({
-  selector: 'hyr-form-inputs',
-  templateUrl: './form-inputs.component.html',
-  styleUrls: ['./form-inputs.component.scss']
+  selector: 'hyr-form-input',
+  templateUrl: './form-input.component.html',
+  styleUrls: ['./form-input.component.scss']
 })
-export class FormInputsComponent implements OnInit {
+export class FormInputComponent implements OnInit {
   @Input() input: InputBase<string>;
   @Input() form: FormGroup = new FormGroup({});
 

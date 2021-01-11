@@ -1,2 +1,2 @@
-export * from './form-inputs.component';
 export * from './components';
+export * from './form-input.component';

@@ -3,16 +3,16 @@ import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import {NgbDatepickerModule} from '@ng-bootstrap/ng-bootstrap';
 import { NgSelectModule } from '@ng-select/ng-select';
-
+import {BtnSpinnerComponent} from './components/spinners/btn-spinner/btn-spinner.component';
 import {
-    TextBoxComponent,
     TextareaComponent,
+    TextBoxComponent,
     DropdownComponent,
     RadioComponent,
     CheckboxComponent,
     DatepickerComponent,
     ButtonComponent,
-    FormInputsComponent } from './components/form-inputs';
+    FormInputComponent } from './components/form-inputs';
 
 const components = [
     TextBoxComponent,
@@ -22,7 +22,8 @@ const components = [
     TextareaComponent,
     DatepickerComponent,
     ButtonComponent,
-    FormInputsComponent
+    FormInputComponent,
+    BtnSpinnerComponent
 ];
 
 @NgModule({
@@ -35,7 +36,7 @@ const components = [
         NgSelectModule
     ],
     exports: [
-        FormInputsComponent,
+        FormInputComponent,
         ButtonComponent,
     ],
 })

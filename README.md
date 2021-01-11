@@ -72,21 +72,6 @@ export class FormComponent implements OnInit {
   }
 
   onSubmit = () => {
-    export class FormComponent implements OnInit {
-      @Input() formInputs: InputBase<any>[];
-      form: FormGroup | undefined;
-      payLoad = '';
-
-      constructor(private inputsGenerator: InputsGeneratorService) {}
-
-      ngOnInit(): void {
-        this.form = this.inputsGenerator.generateFormGroup(this.formInputs);
-      }
-
-      onSubmit = () => {
-        this.payLoad = JSON.stringify(this.form.getRawValue());
-      }
-    }
   }
 }
 ```
@@ -97,12 +82,12 @@ In the template, we can pass the generated form groups using the passed schema
  <form (ngSubmit)="onSubmit()" [formGroup]="form">
         <div *ngFor="let input of formInputs">
             <div class="mb-2">
-                <app-core-inputs [input]="input" [form]="form"></app-core-inputs>
+                <hyr-form-input [input]="input" [form]="form"></hyr-form-input>
             </div>
         </div>
-        <app-button label="Submit" type="submit"
+        <hyr-button label="Submit" type="submit"
                     [classes]="'btn-outline-primary'"
-                    [disabled]="!form.valid" ></app-button>
+                    [disabled]="!form.valid" ></hyr-button>
     </form>
 ``` 
 

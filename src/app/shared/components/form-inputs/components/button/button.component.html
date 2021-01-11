@@ -4,9 +4,9 @@
             [type]="type"
             [ngClass]="classes"
             [disabled]="disabled">
-        {{label}}
-        <div class="spinner-border spinner-border-sm" role="status" *ngIf="loading">
-            <span class="visually-hidden"></span>
-        </div>
+        <span class="mx-1">
+            {{label}}
+        </span>
+        <hyr-btn-spinner *ngIf="loading"></hyr-btn-spinner>
     </button>
 </div>
