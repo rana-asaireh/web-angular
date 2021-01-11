@@ -4,7 +4,7 @@
 	"scripts": {
 		"ng": "ng",
 		"start": "ng serve",
-		"build": "ng build",
+		"build": "ng build && rtlcss dist/hyrdd/styles.css dist/hyrdd/assets/styles.rtl.css",
 		"test": "ng test",
 		"lint": "ng lint",
 		"lint:files": "ng lint --files",
@@ -47,6 +47,7 @@
 		"npm-run-all": "4.1.5",
 		"prettier": "2.2.1",
 		"protractor": "~7.0.0",
+		"rtlcss": "^3.0.0",
 		"ts-node": "~8.3.0",
 		"tslint": "~6.1.0",
 		"tslint-config-prettier": "1.18.0",
