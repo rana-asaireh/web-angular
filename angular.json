@@ -27,7 +27,7 @@
 						"tsConfig": "tsconfig.app.json",
 						"aot": true,
 						"assets": ["src/favicon.ico", "src/assets"],
-						"styles": ["src/styles.scss", "src/styles.rtl.css"],
+						"styles": ["src/styles.scss", "src/assets/styles.rtl.css"],
 						"scripts": []
 					},
 					"configurations": {
