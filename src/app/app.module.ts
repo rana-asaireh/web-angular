@@ -1,10 +1,10 @@
 import { BrowserModule } from '@angular/platform-browser';
 import { NgModule } from '@angular/core';
-
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { FormsModule } from '@angular/forms';
+import { SharedModule } from './shared/shared.module';
+import { ReactiveFormsModule } from '@angular/forms';
 import { AdminModule } from './modules/admin/admin.module';
 import { LayoutModule } from './layout/layout.module';
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
@@ -21,10 +21,11 @@ export function createTranslateLoader(http: HttpClient): TranslateHttpLoader {
 		HttpClientModule,
 		BrowserModule,
 		NgbModule,
-		FormsModule,
+		ReactiveFormsModule,
 		AdminModule,
 		AppRoutingModule,
 		LayoutModule,
+		SharedModule,
 		TranslateModule.forRoot({
 			loader: {
 				provide: TranslateLoader,
@@ -35,7 +36,7 @@ export function createTranslateLoader(http: HttpClient): TranslateHttpLoader {
 		}),
 	],
 	providers: [],
-	bootstrap: [AppComponent],
+	bootstrap: [AppComponent]
 })
 export class AppModule {
 	constructor() {}
