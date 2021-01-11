@@ -17,13 +17,13 @@ Run `ng build` to build the project. The build artifacts will be stored in the `
 ## Core Inputs
 
 We have list of form input components that can be generated dynamically by schema, here the main core inputs: 
-1- TextBox, default type is **text** and can accept any input type.
-2- Textarea.
-3- Radio.
-4- Checkbox.
-5- Dropdown, by default is single select, using **multiple** prop can be multi select.
-6- Datepicker.
-7- Button, with the following **props label, classes, disabled, loading, size, type**.
+1. TextBox, default type is **text** and can accept any input type.
+2. Textarea.
+3. Radio.
+4. Checkbox.
+5. Dropdown, by default is single select, using **multiple** prop can be multi select.
+6. Datepicker.
+7. Button, with the following **props label, classes, disabled, loading, size, type**.
 
 Schema example
 
