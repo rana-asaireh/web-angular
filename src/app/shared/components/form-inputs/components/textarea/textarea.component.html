@@ -1,0 +1,8 @@
+<div class="input-group" [formGroup]="form">
+    <textarea class="form-control"
+           [rows]="input?.config?.rows || 3"
+           [id]="input['key']"
+           [formControlName]="input['key']"
+           [placeholder]="input['key']">
+    </textarea>
+</div>
