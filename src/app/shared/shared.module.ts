@@ -14,6 +14,8 @@ import {
 	ButtonComponent,
 	FormInputComponent,
 } from './components/form-inputs';
+import { FooterComponent } from './components/footer/footer.component';
+import { HeaderComponent } from './components/header/header.component';
 
 const components = [
 	TextBoxComponent,
@@ -25,6 +27,8 @@ const components = [
 	ButtonComponent,
 	FormInputComponent,
 	BtnSpinnerComponent,
+	FooterComponent,
+	HeaderComponent,
 ];
 
 @NgModule({
