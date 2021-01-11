@@ -5,10 +5,6 @@
            [formControlName]="input['key']"
            [placeholder]="input['key']"
            aria-describedby="ats-text-input">
-
-    <div *ngIf="form.controls[input.key].errors?.required">req error</div>
-    <div *ngIf="form.controls[input.key].errors?.maxLength">max error</div>
-    <div *ngIf="form.controls[input.key].errors?.minLength">min error</div>
     <span class="input-group-text" id="basic-addon1" *ngIf="input['addonLabel']">
         {{input['addonLabel']}}
     </span>

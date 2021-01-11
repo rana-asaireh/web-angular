@@ -1,6 +1,6 @@
 import {Component, Input, OnInit} from '@angular/core';
 import {InputBase} from './input-base';
-import {FormGroup} from '@angular/forms';
+import { FormControl, FormGroup } from '@angular/forms';
 
 @Component({
   selector: 'hyr-form-input',
@@ -9,15 +9,17 @@ import {FormGroup} from '@angular/forms';
 })
 export class FormInputComponent implements OnInit {
   @Input() input: InputBase<string>;
-  @Input() form: FormGroup = new FormGroup({});
+  @Input() form: FormGroup = new FormGroup({
+    input: new FormControl('')
+  });
 
   constructor() {
     this.input = {
-      value: undefined,
+      value: '',
       controlType: '',
       key: '',
       label: '',
-      validation: {required: false, min: 0, max: 250},
+      validation: {},
       type: '',
       addonLabel: '',
       options: [],
@@ -25,8 +27,12 @@ export class FormInputComponent implements OnInit {
     };
   }
 
-  isFormValid = () => {
-    return this.form?.controls[this.input.key].valid;
+  isFormValid(): boolean {
+    if (this.input.key) {
+      return this.form.controls[this.input.key].valid;
+    }
+
+    return false;
   }
 
   ngOnInit(): void {

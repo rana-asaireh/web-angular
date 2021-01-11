@@ -13,7 +13,7 @@ export class TextBoxComponent implements OnInit {
 
   constructor() {
     this.input = {
-      value: undefined,
+      value: '',
       controlType: '',
       key: '',
       label: '',

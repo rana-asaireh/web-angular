@@ -13,11 +13,11 @@ export class TextareaComponent implements OnInit {
 
   constructor() {
     this.input = {
-      value: undefined,
+      value: '',
       controlType: '',
       key: '',
       label: '',
-      validation: {required: false, min: 0, max: 250},
+      validation: {},
       type: '',
       addonLabel: '',
       options: [],

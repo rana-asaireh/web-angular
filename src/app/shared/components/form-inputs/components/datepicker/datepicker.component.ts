@@ -9,22 +9,24 @@ import {FormGroup} from '@angular/forms';
   styleUrls: ['./datepicker.component.scss']
 })
 export class DatepickerComponent implements OnInit {
-  dateModel: NgbDateStruct | undefined;
+  dateModel: NgbDateStruct;
   @Input() input: InputBase<string>;
   @Input() form: FormGroup = new FormGroup({});
 
   constructor() {
+    this.dateModel = {year: 2010, month: 1, day: 1};
     this.input = {
-      value: undefined,
+      value: '',
       controlType: '',
       key: '',
       label: '',
-      validation: {required: false, min: 0, max: 250},
+      validation: {required: false, minDate: {year: 2010, month: 1, day: 1}, maxDate: {year: 2048, month: 12, day: 31}},
       type: '',
       addonLabel: '',
       options: [],
       config: {}
     };
+
   }
 
   ngOnInit(): void {
