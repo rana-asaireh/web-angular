@@ -10,8 +10,8 @@ export class ButtonComponent implements OnInit {
   @Input() classes = '';
   @Input() disabled = false;
   @Input() loading = false;
-  @Input() size = false;
-  @Input() type = false;
+  @Input() size = '';
+  @Input() type = '';
   @Output() clicked = new EventEmitter<string>();
 
   constructor() { }
