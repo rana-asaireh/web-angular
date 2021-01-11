@@ -1,5 +1,5 @@
-import {InputBase} from '../../input-base';
+import { InputBase } from '../../input-base';
 
-export class Checkbox extends InputBase<boolean>{
-  controlType = 'checkbox';
+export class Checkbox extends InputBase<boolean> {
+	controlType = 'checkbox';
 }

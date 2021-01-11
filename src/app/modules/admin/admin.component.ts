@@ -1,11 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 
 @Component({
-    selector: 'hyr-admin',
-    templateUrl: './admin.component.html',
+	selector: 'hyr-admin',
+	templateUrl: './admin.component.html',
 })
 export class AdminComponent implements OnInit {
-    constructor() {}
+	constructor() {}
 
-    ngOnInit(): void {}
+	ngOnInit(): void {}
 }

@@ -1,5 +1,5 @@
-import {InputBase} from '../../input-base';
+import { InputBase } from '../../input-base';
 
-export class Radio extends InputBase<string>{
-  controlType = 'radio';
+export class Radio extends InputBase<string> {
+	controlType = 'radio';
 }

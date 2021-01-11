@@ -1,5 +1,5 @@
-import {InputBase} from '../../input-base';
+import { InputBase } from '../../input-base';
 
-export class Datepicker extends InputBase<string>{
-  controlType = 'datepicker';
+export class Datepicker extends InputBase<string> {
+	controlType = 'datepicker';
 }

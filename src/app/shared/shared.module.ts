@@ -1,43 +1,35 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import {NgbDatepickerModule} from '@ng-bootstrap/ng-bootstrap';
+import { NgbDatepickerModule } from '@ng-bootstrap/ng-bootstrap';
 import { NgSelectModule } from '@ng-select/ng-select';
-import {BtnSpinnerComponent} from './components/spinners/btn-spinner/btn-spinner.component';
+import { BtnSpinnerComponent } from './components/spinners/btn-spinner/btn-spinner.component';
 import {
-    TextareaComponent,
-    TextBoxComponent,
-    DropdownComponent,
-    RadioComponent,
-    CheckboxComponent,
-    DatepickerComponent,
-    ButtonComponent,
-    FormInputComponent } from './components/form-inputs';
+	TextareaComponent,
+	TextBoxComponent,
+	DropdownComponent,
+	RadioComponent,
+	CheckboxComponent,
+	DatepickerComponent,
+	ButtonComponent,
+	FormInputComponent,
+} from './components/form-inputs';
 
 const components = [
-    TextBoxComponent,
-    DropdownComponent,
-    RadioComponent,
-    CheckboxComponent,
-    TextareaComponent,
-    DatepickerComponent,
-    ButtonComponent,
-    FormInputComponent,
-    BtnSpinnerComponent
+	TextBoxComponent,
+	DropdownComponent,
+	RadioComponent,
+	CheckboxComponent,
+	TextareaComponent,
+	DatepickerComponent,
+	ButtonComponent,
+	FormInputComponent,
+	BtnSpinnerComponent,
 ];
 
 @NgModule({
-    declarations: components,
-    imports: [
-        CommonModule,
-        FormsModule,
-        ReactiveFormsModule,
-        NgbDatepickerModule,
-        NgSelectModule
-    ],
-    exports: [
-        FormInputComponent,
-        ButtonComponent,
-    ],
+	declarations: components,
+	imports: [CommonModule, FormsModule, ReactiveFormsModule, NgbDatepickerModule, NgSelectModule],
+	exports: [FormInputComponent, ButtonComponent],
 })
-export class SharedModule { }
+export class SharedModule {}

@@ -1,7 +1,7 @@
-export const rootAPIPath  = "/api";
+export const rootAPIPath = '/api';
 
 export const apiPaths = {
-    translation: {
-        sync: rootAPIPath + "/translation/sync"
-    }
-}
+	translation: {
+		sync: rootAPIPath + '/translation/sync',
+	},
+};
