@@ -10,10 +10,7 @@ import { LayoutModule } from './layout/layout.module';
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
-
-export function createTranslateLoader(http: HttpClient): TranslateHttpLoader {
-	return new TranslateHttpLoader(http, './assets/i18n/', '.json');
-}
+import { CreateTranslateLoader } from './shared/services/create-translate-loader.service';
 
 @NgModule({
 	declarations: [AppComponent],
@@ -28,7 +25,7 @@ export function createTranslateLoader(http: HttpClient): TranslateHttpLoader {
 		TranslateModule.forRoot({
 			loader: {
 				provide: TranslateLoader,
-				useFactory: createTranslateLoader,
+				useFactory: CreateTranslateLoader.createTranslateLoader,
 				deps: [HttpClient],
 			},
 			defaultLanguage: 'ar',
