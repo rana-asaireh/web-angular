@@ -6,15 +6,15 @@ import { UsersComponent } from './users.component';
 
 const routes: Routes = [
     {
-        path: 'users',
+        path: '',
         component: UsersComponent,
         children: [
             {
-                path: 'users-list',
+                path: '',
                 component: UsersListComponent,
             },
             {
-                path: 'user-detail',
+                path: 'details/:userId',
                 component: UserDetailComponent,
             },
         ],
