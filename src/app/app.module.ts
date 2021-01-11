@@ -1,0 +1,42 @@
+import { BrowserModule } from '@angular/platform-browser';
+import { NgModule } from '@angular/core';
+
+import { AppRoutingModule } from './app-routing.module';
+import { AppComponent } from './app.component';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { FormsModule } from '@angular/forms';
+import { AdminModule } from './modules/admin/admin.module';
+import { LayoutModule } from './layout/layout.module';
+import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
+import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+
+export function createTranslateLoader(http: HttpClient): TranslateHttpLoader {
+	return new TranslateHttpLoader(http, './assets/i18n/', '.json');
+}
+
+@NgModule({
+	declarations: [AppComponent],
+	imports: [
+		HttpClientModule,
+		BrowserModule,
+		NgbModule,
+		FormsModule,
+		AdminModule,
+		AppRoutingModule,
+		LayoutModule,
+		TranslateModule.forRoot({
+			loader: {
+				provide: TranslateLoader,
+				useFactory: createTranslateLoader,
+				deps: [HttpClient],
+			},
+			defaultLanguage: 'ar',
+		}),
+	],
+	providers: [],
+	bootstrap: [AppComponent],
+})
+export class AppModule {
+	constructor() {}
+}
