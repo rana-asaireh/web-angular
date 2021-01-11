@@ -20,4 +20,8 @@ export class CurrentUserService {
 			document.getElementById('global-styles')?.setAttribute('href', 'styles.css');
 		}
 	}
+	getUserRoles(): string[] {
+		// mock
+		return ['admins_list', 'admins_update'];
+	}
 }
