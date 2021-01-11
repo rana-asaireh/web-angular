@@ -139,6 +139,8 @@ and should be accessed like this
 
 > <p>{{ 'Dashboard.ADD_NEW_ROLE' | translate }}</p>
 
+5. translation library we use https://github.com/ngx-translate/core
+
 ## General Suggestions
 1. try use vs code and code spell check extension to avoid spelling issues.
 
