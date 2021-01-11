@@ -20,15 +20,28 @@ export class FormDataService extends InputBase<string>{
           max: 50,
         },
       }),
-      new TextBox({
-        key: 'password',
-        label: 'Password',
-        type: 'password',
-        validation : {
-          required: true,
-          min: 5
-        },
-      }),
+      // new TextBox({
+      //   key: 'password',
+      //   label: 'Password',
+      //   type: 'password',
+      //   validation : {
+      //     required: true,
+      //     min: 5
+      //   },
+      // }),
+      // new Dropdown({
+      //   key: 'multiple',
+      //   label: 'Multiple',
+      //   options: [
+      //     {id: 1, key: 'solid', value: 'Solid'},
+      //     {id: 2, key: 'great', value: 'Great'},
+      //     {id: 3, key: 'good', value: 'Good'},
+      //     {id: 4, key: 'unproven', value: 'Unproven'}
+      //   ],
+      //   config: {
+      //     multiple: true
+      //   }
+      // }),
       // new Dropdown({
       //   key: 'brave',
       //   label: 'Rating',
