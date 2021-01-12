@@ -1,4 +1,11 @@
 import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+
+interface UserData {
+	userName: string;
+	userRole: string;
+	userLogo: string;
+}
 
 @Injectable({
 	providedIn: 'root',
@@ -28,5 +35,16 @@ export class CurrentUserService {
 	getUserRoles(): string[] {
 		// mock
 		return ['admins_list', 'admins_update'];
+	}
+
+	// mock to be removed
+	getUserData(): Observable<UserData> {
+		return new Observable<UserData>(observer => {
+			observer.next({
+				userName: 'User Name',
+				userRole: 'User Role',
+				userLogo: '/assets/svg-icons/icon-stander.svg',
+			});
+		});
 	}
 }

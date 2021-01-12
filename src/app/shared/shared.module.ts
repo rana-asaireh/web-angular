@@ -20,6 +20,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { CreateTranslateLoader } from './services/create-translate-loader.service';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { LogoComponent } from './components/logo/logo/logo.component';
+import { UserCardComponent } from './components/user-card/user-card.component';
 
 const components = [
 	TextBoxComponent,
@@ -34,6 +35,7 @@ const components = [
 	FooterComponent,
 	HeaderComponent,
 	LogoComponent,
+	UserCardComponent,
 ];
 
 @NgModule({
