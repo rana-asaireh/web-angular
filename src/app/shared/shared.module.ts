@@ -14,6 +14,11 @@ import {
 	ButtonComponent,
 	FormInputComponent,
 } from './components/form-inputs';
+import { FooterComponent } from './components/footer/footer.component';
+import { HeaderComponent } from './components/header/header.component';
+import { TranslateModule } from '@ngx-translate/core';
+import { CreateTranslateLoader } from './services/create-translate-loader.service';
+import { HttpClient, HttpClientModule } from '@angular/common/http';
 
 const components = [
 	TextBoxComponent,
@@ -25,11 +30,21 @@ const components = [
 	ButtonComponent,
 	FormInputComponent,
 	BtnSpinnerComponent,
+	FooterComponent,
+	HeaderComponent,
 ];
 
 @NgModule({
 	declarations: components,
-	imports: [CommonModule, FormsModule, ReactiveFormsModule, NgbDatepickerModule, NgSelectModule],
-	exports: [FormInputComponent, ButtonComponent],
+	imports: [
+		HttpClientModule,
+		CommonModule,
+		FormsModule,
+		ReactiveFormsModule,
+		NgbDatepickerModule,
+		NgSelectModule,
+		TranslateModule,
+	],
+	exports: [FormInputComponent, ButtonComponent, TranslateModule],
 })
 export class SharedModule {}
