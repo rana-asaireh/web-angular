@@ -36,7 +36,15 @@ const components = [
 
 @NgModule({
 	declarations: components,
-	imports: [HttpClientModule, CommonModule, FormsModule, ReactiveFormsModule, NgbDatepickerModule, NgSelectModule],
+	imports: [
+		HttpClientModule,
+		CommonModule,
+		FormsModule,
+		ReactiveFormsModule,
+		NgbDatepickerModule,
+		NgSelectModule,
+		TranslateModule,
+	],
 	exports: [FormInputComponent, ButtonComponent, TranslateModule],
 })
 export class SharedModule {}
