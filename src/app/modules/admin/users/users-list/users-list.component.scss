@@ -1,36 +1,24 @@
-@import 'src/styles';
+@import 'src/app/design-language/variables';
 
-$card-title: #2d2f39;
-$border-color: #cfd8e8;
-$card-border: #e9ecf2;
-$user-role-title: #2b2e41;
-$user-role-text: #0844a6;
-$box-shadow: 0px 3px 30px rgba(0, 0, 0, 0.06);
+$line-height-base: 1px;
 
-.main {
-	text-transform: capitalize;
-
+.user-list-container {
 	.user-card {
-		border: 1px solid $card-border;
-		border-radius: 4px;
-		box-shadow: $box-shadow;
+		border: $card-border;
+		box-shadow: $card-box-shadow;
 		.card-body {
-			font-size: 16px;
 			color: $text-color;
 			.user-info {
 				.user-actions {
-					padding: 0;
 					.btn-edit,
 					.btn-delete {
-						padding: 0;
-						border: 1px solid $border-color;
+						border: $border;
 						span {
 							font-size: 16px;
-							padding: 6px 8px;
 						}
 					}
 					.btn-edit {
-						margin-inline-end: 5px;
+						margin-inline-end: 0.166666667rem;
 					}
 				}
 				&-content {
@@ -40,21 +28,20 @@ $box-shadow: 0px 3px 30px rgba(0, 0, 0, 0.06);
 				}
 			}
 			hr {
-				border: 1px dashed $border-color;
+				border: $border-width dashed $card-buttons-border-color;
 			}
 			.user-roles {
 				&-title {
-					color: $user-role-title;
+					color: $card-user-role-title;
 				}
 				&-text {
-					color: $user-role-text;
+					color: $card-user-role-text;
 				}
 			}
 		}
 	}
 
 	.create-user {
-		text-align: center;
 		&-section {
 			.material-icons {
 				font-size: 65px;
@@ -62,14 +49,10 @@ $box-shadow: 0px 3px 30px rgba(0, 0, 0, 0.06);
 			}
 		}
 		&-label {
+			color: $card-user-role-title;
 			font-size: 25px;
 			line-height: 1;
-			margin-bottom: 39.3px;
-		}
-		&-action {
-			button {
-				text-transform: capitalize;
-			}
+			margin-bottom: 40px; // mt-5 = 48 & mt 4 = 24
 		}
 	}
 }
