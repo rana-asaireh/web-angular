@@ -1,5 +1,5 @@
-import {InputBase} from '../../input-base';
+import { InputBase } from '../../input-base';
 
-export class TextBox extends InputBase<string>{
-  controlType = 'textbox';
+export class TextBox extends InputBase<string> {
+	controlType = 'textbox';
 }

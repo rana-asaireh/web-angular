@@ -4,7 +4,7 @@ import { LoginComponentComponent } from './login-component/login-component.compo
 import { LoginComponent } from './login/login.component';
 
 @NgModule({
-    declarations: [LoginComponentComponent, LoginComponent],
-    imports: [CommonModule],
+	declarations: [LoginComponentComponent, LoginComponent],
+	imports: [CommonModule],
 })
 export class LoginModule {}
