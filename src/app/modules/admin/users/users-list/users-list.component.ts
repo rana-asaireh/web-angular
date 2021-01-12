@@ -11,7 +11,7 @@ export class UsersListComponent implements OnInit {
 	constructor(private usersService: UsersService) {}
 	ngOnInit(): void {
 		this.usersService.getUsersList().subscribe((res: UsersListInterface) => {
-			this.usersList = res;
+			this.usersList = {};
 		});
 	}
 }
