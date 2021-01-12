@@ -19,6 +19,7 @@ import { HeaderComponent } from './components/header/header.component';
 import { TranslateModule } from '@ngx-translate/core';
 import { CreateTranslateLoader } from './services/create-translate-loader.service';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { LogoComponent } from './components/logo/logo/logo.component';
 
 const components = [
 	TextBoxComponent,
@@ -32,6 +33,7 @@ const components = [
 	BtnSpinnerComponent,
 	FooterComponent,
 	HeaderComponent,
+	LogoComponent,
 ];
 
 @NgModule({
@@ -45,6 +47,6 @@ const components = [
 		NgSelectModule,
 		TranslateModule,
 	],
-	exports: [FormInputComponent, ButtonComponent, TranslateModule],
+	exports: [FormInputComponent, ButtonComponent, TranslateModule, ...components],
 })
 export class SharedModule {}

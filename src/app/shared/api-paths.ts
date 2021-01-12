@@ -1,7 +1,7 @@
-export const rootAPIPath = '/api';
+import { environment } from '../../environments/environment';
 
 export const apiPaths = {
 	translation: {
-		sync: rootAPIPath + '/translation/sync',
+		sync: environment.apiPath + '/translation/sync',
 	},
 };
