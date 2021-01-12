@@ -6,7 +6,7 @@ import { Injectable } from '@angular/core';
 export class InputsGeneratorService extends InputBase<string>{
 
 	// generate dynamic input form from schema
-	generateFormGroup(inputs: InputBase<string>[]): FormGroup {
+	generateFormGroup(inputs: InputBase<any>[]): FormGroup {
 		const group: any = {};
 
 		inputs.forEach(input => {

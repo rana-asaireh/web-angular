@@ -10,7 +10,19 @@
 	"Employees": {},
 	"Interview": {},
 	"Registration": {},
-	"Login": {},
+	"Login": {
+		"EMAIL": "البريد الالكتروني",
+		"PASSWORD": "الرمز السري",
+		"ENTER_YOUR_EMAIL": "ادخل بريدك الالكتروني",
+		"ENTER_YOUR_PASSWORD": "ادخل الرمز السري",
+		"REMEMBER_ME": "تذكرني",
+		"FORGET_PASSWORD": "نسيت كلمة المرور",
+		"SIGN_IN": "تسجيل دخول",
+		"CANCEL": "الغاء",
+		"DONT_HAVE_ACCOUNT": "لا تمتملك حساب؟",
+		"SIGN_UP": "انشاء حساب جديد"
+
+	},
 	"Settings": {},
 	"Landing": {},
 	"Page": {},
