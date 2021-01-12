@@ -1,11 +1,14 @@
 <div class="form-check" [formGroup]="form">
-    <input class="form-check-input"
-           type="radio"
-           [formControlName]="input['key']"
-           [name]="input['key']"
-           [value]="input['value']"
-           [id]="input['key']">
-    <label class="form-check-label" [for]="input['key']">
-        {{input['label']}}
-    </label>
+	<input
+		class="form-check-input"
+		type="radio"
+		[formControlName]="input['key']"
+		[name]="input['key']"
+		[value]="input['value']"
+		[id]="input['key']"
+		aria-label="{{input['key']}}"
+	/>
+	<label class="form-check-label" [for]="input['key']">
+		{{ input['label'] }}
+	</label>
 </div>

@@ -1,12 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 
 @Component({
-    selector: 'hyr-authenticated-layout',
-    templateUrl: './authenticated-layout.component.html',
-    styleUrls: ['./authenticated-layout.component.scss'],
+	selector: 'hyr-authenticated-layout',
+	templateUrl: './authenticated-layout.component.html',
+	styleUrls: ['./authenticated-layout.component.scss'],
 })
 export class AuthenticatedLayoutComponent implements OnInit {
-    constructor() {}
+	constructor() {}
 
-    ngOnInit(): void {}
+	ngOnInit(): void {}
 }

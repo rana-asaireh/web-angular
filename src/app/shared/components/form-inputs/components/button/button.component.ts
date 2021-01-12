@@ -1,11 +1,12 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 
 @Component({
-  selector: 'hyr-button',
-  templateUrl: './button.component.html',
-  styleUrls: ['./button.component.scss']
+	selector: 'hyr-button',
+	templateUrl: './button.component.html',
+	styleUrls: ['./button.component.scss'],
 })
 export class ButtonComponent implements OnInit {
+
   @Input() label = 'submit';
   @Input() classes = '';
   @Input() disabled = false;
@@ -14,13 +15,11 @@ export class ButtonComponent implements OnInit {
   @Input() type = '';
   @Output() clicked = new EventEmitter<string>();
 
-  constructor() { }
+	constructor() {}
 
-  onClick = (event: any) => {
-    this.clicked.emit(event);
-  }
+	onClick = (event: any) => {
+		this.clicked.emit(event);
+	};
 
-  ngOnInit(): void {
-  }
-
+	ngOnInit(): void {}
 }

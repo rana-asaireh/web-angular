@@ -1,13 +1,16 @@
 <div class="input-group" [formGroup]="form">
-    <input class="form-control"
-           [formControlName]="input['key']"
-           [(ngModel)]="dateModel"
-           [placeholder]="input['key']"
-           [minDate]="input.validation?.min"
-           [maxDate]="input.validation?.max"
-           ngbDatepicker
-           #date="ngbDatepicker">
-    <div class="input-group-append">
-        <button class="btn btn-outline-secondary calendar" (click)="date.toggle()" type="button"></button>
-    </div>
+	<input
+		class="form-control"
+		[formControlName]="input['key']"
+		[(ngModel)]="dateModel"
+		[placeholder]="input['key']"
+		[minDate]="input.validation?.min"
+		[maxDate]="input.validation?.max"
+		ngbDatepicker
+		#date="ngbDatepicker"
+		aria-label="datepicker"
+	/>
+	<div class="input-group-append">
+		<button class="btn btn-outline-secondary calendar" (click)="date.toggle()" type="button"></button>
+	</div>
 </div>
