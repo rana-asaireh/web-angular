@@ -14,9 +14,10 @@
 	"Settings": {
 		"admin": {
 			"users": {
-				"create_label" : "أضف مستخدم",
-				"create_button": "أضف الآن"
-
+				"create_label": "أضف مستخدم",
+				"create_button": "أضف الآن",
+				"last_active_on": "متصل أخر مرة في وقت",
+				"user_roles_title": "دور المستخدم"
 			}
 		}
 	},

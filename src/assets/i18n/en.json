@@ -14,9 +14,10 @@
 	"Settings": {
 		"admin": {
 			"users": {
-				"create_label" : "Create Users",
-				"create_button": "create now"
-
+				"create_label": "Create Users",
+				"create_button": "create now",
+				"last_active_on": "Last active on",
+				"user_roles_title": "User roles"
 			}
 		}
 	},
