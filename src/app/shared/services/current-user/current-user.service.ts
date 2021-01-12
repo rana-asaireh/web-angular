@@ -4,7 +4,7 @@ import { Injectable } from '@angular/core';
 	providedIn: 'root',
 })
 export class CurrentUserService {
-	currentLanguage: string = 'ar';
+	currentLanguage = 'ar';
 	constructor() {
 		// set styles link tag id
 		document.querySelector('[href="styles.css"]')?.setAttribute('id', 'global-styles');
@@ -17,7 +17,7 @@ export class CurrentUserService {
 	switchLanguage(lang: string): void {
 		this.currentLanguage = lang;
 		if (lang === 'ar') {
-			document.getElementById('global-styles')?.setAttribute('href', 'assets/styles.rtl.css');
+			document.getElementById('global-styles')?.setAttribute('href', 'styles.rtl.css');
 		} else {
 			document.getElementById('global-styles')?.setAttribute('href', 'styles.css');
 		}
