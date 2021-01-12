@@ -4,10 +4,10 @@ import { AuthenticatedLayoutComponent } from './authenticated-layout/authenticat
 import { PageNotFoundLayoutComponent } from './page-not-found-layout/page-not-found-layout.component';
 import { UnauthenticatedLayoutComponent } from './unauthenticated-layout/unauthenticated-layout.component';
 import { RouterModule } from '@angular/router';
-import { HeaderComponent } from '../shared/components/header/header.component';
+import { SharedModule } from '../shared/shared.module';
 
 @NgModule({
-    declarations: [AuthenticatedLayoutComponent, PageNotFoundLayoutComponent, UnauthenticatedLayoutComponent, HeaderComponent],
-    imports: [CommonModule, RouterModule],
+    declarations: [AuthenticatedLayoutComponent, PageNotFoundLayoutComponent, UnauthenticatedLayoutComponent],
+    imports: [CommonModule, RouterModule, SharedModule],
 })
 export class LayoutModule {}

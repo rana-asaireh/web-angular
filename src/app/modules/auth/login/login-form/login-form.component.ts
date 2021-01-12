@@ -1,9 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '../../../../shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '../../../../shared/components/form-inputs/services/inputs-generator.service';
 import { TextBox } from '../../../../shared/components/form-inputs/components/text-box/text-box';
 import { Checkbox } from '../../../../shared/components/form-inputs/components/checkbox/checkbox';
+import { EventEmitter } from '@angular/core';
 
 @Component({
     selector: 'hyr-login-form',
@@ -11,7 +12,8 @@ import { Checkbox } from '../../../../shared/components/form-inputs/components/c
     styleUrls: ['./login-form.component.scss']
 })
 export class LoginFormComponent implements OnInit {
-
+    @Input() isLoading = false;
+    @Output() formSubmitted = new EventEmitter<any>();
     form: FormGroup = new FormGroup({});
     email: InputBase<string> = new TextBox({
         key: 'email',
@@ -40,6 +42,8 @@ export class LoginFormComponent implements OnInit {
 
     onSubmit = () => {
         this.payLoad = this.form.value;
+        this.formSubmitted.emit(this.payLoad);
+        this.isLoading = true;
         console.log(this.payLoad);
     }
 }

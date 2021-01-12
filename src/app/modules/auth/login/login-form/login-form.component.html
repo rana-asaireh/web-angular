@@ -11,9 +11,10 @@
     </div>
     <hyr-button label="signin" type="submit"
                 class="w-100 my-2"
+                [loading]="isLoading"
                 [classes]="'btn-primary w-100'"
                 [disabled]="!form.valid" ></hyr-button>
-    <div class="text-center mb-4 font-weight-bold mt-5">
+    <div class="text-center mb-4 font-weight-bold mt-4">
         <span>Don't have an account?</span>
         <a routerLink="/"> Sign Up</a>
     </div>

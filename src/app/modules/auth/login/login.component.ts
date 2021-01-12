@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { LoginService } from './login.service';
+import { AuthService } from '../auth.service';
 
 @Component({
   selector: 'hyr-login',
@@ -7,15 +7,24 @@ import { LoginService } from './login.service';
   styleUrls: ['./login.component.scss']
 })
 export class LoginComponent implements OnInit {
+  isLoading = false;
 
-  constructor(private loginService: LoginService) {
-
-  }
+  constructor(private authService: AuthService) {}
 
   ngOnInit(): void {
   }
 
-  onSubmit = () => {
+  submitLogin = (loginData: any) => {
+    this.isLoading = true;
 
+    this.authService.login(loginData).subscribe(
+        data => {
+          this.isLoading = false;
+          //this.router.navigate(['/dashboard']);
+        },
+        error => {
+          this.isLoading = false;
+        }
+    );
   }
 }
