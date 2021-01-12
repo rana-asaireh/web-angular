@@ -2,7 +2,7 @@ import {InputBase} from '../input-base';
 import {FormControl, FormGroup, Validators} from '@angular/forms';
 import { Injectable } from '@angular/core';
 
-@Injectable()
+@Injectable({providedIn: 'root'})
 export class InputsGeneratorService extends InputBase<string>{
 
   // generate dynamic input form from schema

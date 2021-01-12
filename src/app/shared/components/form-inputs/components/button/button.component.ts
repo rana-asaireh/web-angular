@@ -9,7 +9,7 @@ export class ButtonComponent implements OnInit {
   @Input() label = 'submit';
   @Input() classes = '';
   @Input() disabled = false;
-  @Input() loading = true;
+  @Input() loading = false;
   @Input() size = '';
   @Input() type = '';
   @Output() clicked = new EventEmitter<string>();

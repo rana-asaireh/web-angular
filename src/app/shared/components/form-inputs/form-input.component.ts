@@ -21,7 +21,6 @@ export class FormInputComponent implements OnInit {
       label: '',
       validation: {},
       type: '',
-      addonLabel: '',
       options: [],
       config: {}
     };

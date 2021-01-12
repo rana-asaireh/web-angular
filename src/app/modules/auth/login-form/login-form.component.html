@@ -1,0 +1,7 @@
+<form (ngSubmit)="onSubmit()" [formGroup]="form">
+    <hyr-text-box [input]="email" [form]="form"></hyr-text-box>
+    <hyr-text-box [input]="password" [form]="form"></hyr-text-box>
+    <hyr-button label="Submit" type="submit"
+                [classes]="'btn-outline-primary'"
+                [disabled]="!form.valid" ></hyr-button>
+</form>

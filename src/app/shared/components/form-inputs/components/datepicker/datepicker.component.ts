@@ -22,7 +22,6 @@ export class DatepickerComponent implements OnInit {
       label: '',
       validation: {},
       type: '',
-      addonLabel: '',
       options: [],
       config: {}
     };

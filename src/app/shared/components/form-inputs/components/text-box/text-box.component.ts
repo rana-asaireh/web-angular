@@ -19,7 +19,6 @@ export class TextBoxComponent implements OnInit {
       label: '',
       validation: {required: false, min: 0, max: 250},
       type: '',
-      addonLabel: '',
       options: [],
       config: {}
     };

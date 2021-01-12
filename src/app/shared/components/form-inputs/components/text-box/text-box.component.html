@@ -5,7 +5,8 @@
            [formControlName]="input['key']"
            [placeholder]="input['key']"
            aria-describedby="ats-text-input">
-    <span class="input-group-text" id="basic-addon1" *ngIf="input['addonLabel']">
-        {{input['addonLabel']}}
-    </span>
+    <div *ngIf="(form.dirty || form.touched) && form!.controls[input.key].errors?.required">{{input.label}} is required</div>
+<!--    <span class="input-group-text" id="basic-addon1" *ngIf="input['addonLabel']">-->
+<!--        {{input['addonLabel']}}-->
+<!--    </span>-->
 </div>

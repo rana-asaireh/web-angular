@@ -19,7 +19,6 @@ export class RadioComponent implements OnInit {
       label: '',
       validation: {},
       type: '',
-      addonLabel: '',
       options: [],
       config: {}
     };

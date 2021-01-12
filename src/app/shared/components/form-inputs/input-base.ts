@@ -5,7 +5,6 @@ interface FormInputConfig <T> {
     validation?: Record<string,any>;
     controlType?: string;
     type?: string;
-    addonLabel?: string;
     options?: {id: number, key: string, value: string}[];
     config?: Record<string,any>;
 }
@@ -17,7 +16,6 @@ export class InputBase<T = {}> {
     validation: FormInputConfig<T> ["validation"]
     controlType: FormInputConfig<T> ["controlType"]
     type: FormInputConfig<T> ["type"]
-    addonLabel: FormInputConfig<T> ["addonLabel"]
     options: FormInputConfig<T> ["options"]
     config: FormInputConfig<T> ["config"]
     constructor(options: FormInputConfig <T> = {key: ''}) {
@@ -27,7 +25,6 @@ export class InputBase<T = {}> {
         this.validation = options.validation;
         this.controlType = options.controlType || '';
         this.type = options.type || '';
-        this.addonLabel = options.addonLabel || '';
         this.options = options.options || [];
         this.config = options.config;
     }

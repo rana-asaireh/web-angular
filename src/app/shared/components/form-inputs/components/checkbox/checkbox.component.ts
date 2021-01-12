@@ -19,7 +19,6 @@ export class CheckboxComponent implements OnInit {
       label: '',
       validation: {},
       type: '',
-      addonLabel: '',
       options: [],
       config: {}
     };

@@ -38,6 +38,7 @@ const components = [
     exports: [
         FormInputComponent,
         ButtonComponent,
+        TextBoxComponent,
     ],
 })
 export class SharedModule { }
