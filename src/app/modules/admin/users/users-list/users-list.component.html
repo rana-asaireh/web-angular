@@ -1,3 +1,46 @@
-<span class="material-icons">insert_chart_outlined </span>
-<img src="/assets/svg-icons/icon-call-center.svg" alt="" />
-<p>{{ 'Dashboard.ADD_NEW_ROLE' | translate }}</p>
+<div class="main">
+	<div *ngIf="!usersList" class="create-user align-middle">
+		<div class="create-user-section">
+			<div class="material-icons">people</div>
+			<div class="create-user-label">Create Users</div>
+		</div>
+		<div class="create-user-action">
+			<button class="btn btn-primary">create now</button>
+		</div>
+	</div>
+	<div *ngFor="let user of usersList.docs" class="d-flex p-2 card user-card mb-2">
+		<div class="card-body">
+			<div class="row user-info justify-content-between">
+				<div class="col-12 col-md-6 user-info-content">
+					<div class="card-title">{{ user.first_name + ' ' + user.last_name }}</div>
+					<div class="card-text">{{ user.email }}</div>
+					<div class="card-text">{{ user.phone_number }}</div>
+					<div *ngIf="user.last_login_date" class="card-text">
+						Last active on {{ user.last_login_date | date: 'long' }}
+					</div>
+				</div>
+				<div
+					class="col-12 col-md-6 d-flex user-actions justify-content-md-end justify-content-sm-start align-items-start mt-sm-2"
+				>
+					<button href="#" class="btn btn-edit">
+						<span class="material-icons"> create </span>
+					</button>
+					<button href="#" class="btn btn-delete">
+						<span class="material-icons">delete</span>
+					</button>
+				</div>
+			</div>
+			<hr />
+			<div class="row user-roles">
+				<div class="col-12 user-roles-title">User roles</div>
+				<div class="col-12 user-roles-container">
+					<span
+						*ngFor="let role of user.roles; let i = index"
+						class="{{ i > 0 ? 'ml-1' : '' }} user-roles-text"
+						>{{ role }}</span
+					>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

@@ -1,24 +1,17 @@
-import { NgModule } from '@angular/core';
-import { Routes, RouterModule } from '@angular/router';
+import { Routes } from '@angular/router';
 import { UserDetailComponent } from './user-detail/user-detail.component';
 import { UsersListComponent } from './users-list/users-list.component';
-import { UsersComponent } from './users.component';
-
+import { AdminsListGuard } from './guards/admins-list.guard';
 const routes: Routes = [
-    {
-        path: '',
-        component: UsersComponent,
-        children: [
-            {
-                path: '',
-                component: UsersListComponent,
-            },
-            {
-                path: 'details/:userId',
-                component: UserDetailComponent,
-            },
-        ],
-    },
+	{
+		path: '',
+		canActivate: [AdminsListGuard],
+		component: UsersListComponent,
+	},
+	{
+		path: ':userId',
+		component: UserDetailComponent,
+	},
 ];
 
 export default routes;

@@ -1,0 +1,75 @@
+@import 'src/styles';
+
+$card-title: #2d2f39;
+$border-color: #cfd8e8;
+$card-border: #e9ecf2;
+$user-role-title: #2b2e41;
+$user-role-text: #0844a6;
+$box-shadow: 0px 3px 30px rgba(0, 0, 0, 0.06);
+
+.main {
+	text-transform: capitalize;
+
+	.user-card {
+		border: 1px solid $card-border;
+		border-radius: 4px;
+		box-shadow: $box-shadow;
+		.card-body {
+			font-size: 16px;
+			color: $text-color;
+			.user-info {
+				.user-actions {
+					padding: 0;
+					.btn-edit,
+					.btn-delete {
+						padding: 0;
+						border: 1px solid $border-color;
+						span {
+							font-size: 16px;
+							padding: 6px 8px;
+						}
+					}
+					.btn-edit {
+						margin-inline-end: 5px;
+					}
+				}
+				&-content {
+					.card-title {
+						color: $card-title;
+					}
+				}
+			}
+			hr {
+				border: 1px dashed $border-color;
+			}
+			.user-roles {
+				&-title {
+					color: $user-role-title;
+				}
+				&-text {
+					color: $user-role-text;
+				}
+			}
+		}
+	}
+
+	.create-user {
+		text-align: center;
+		&-section {
+			.material-icons {
+				font-size: 65px;
+				color: $primary;
+			}
+		}
+		&-label {
+			font-size: 25px;
+			line-height: 1;
+			margin-bottom: 39.3px;
+		}
+		&-action {
+			button {
+				text-transform: capitalize;
+			}
+		}
+	}
+}

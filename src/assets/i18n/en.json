@@ -11,7 +11,15 @@
 	"Interview": {},
 	"Registration": {},
 	"Login": {},
-	"Settings": {},
+	"Settings": {
+		"admin": {
+			"users": {
+				"create_label" : "Create Users",
+				"create_button": "create now"
+
+			}
+		}
+	},
 	"Landing": {},
 	"Page": {},
 	"Others": {}
