@@ -109,7 +109,7 @@
 
 1. we will use boostap (css only, no js) as the main library in styling, we will use ng-bootstrap library for basic widgets built with bootstrap
 2. we will utilize bootstrap utility classes as much as we can, if there is a specific style that can not be styled with bootstap utility classes, we add class with the needed styling in componenet style file. check this link https://getbootstrap.com/docs/4.0/utilities/flex/
-3. before you write/override any css preoperty, like color, border, font, margin and padding make sure you use global variables which exist in src\app\design-language\variables.scss and in node_modules\bootstrap\scss_variables.scss.
+3. before you write/override any css preoperty, like color, border, font, margin and padding make sure you use global variables which exist in src\app\styles\variables.scss and in node_modules\bootstrap\scss_variables.scss.
 4. make sure when you test your layout to test its responsivness and with different langauges .
 
 ## Testing

@@ -1,0 +1,19 @@
+@import '../../../styles/variables.scss';
+.user-name {
+	font-size: 14px;
+	line-height: 16px;
+	color: $headings-color;
+}
+.user-role {
+	font-size: 14px;
+	line-height: 16px;
+}
+.user-logo-container {
+	width: 48px;
+	height: 48px;
+
+	img {
+		max-width: 100%;
+		max-height: 100%;
+	}
+}

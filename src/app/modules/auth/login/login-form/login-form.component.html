@@ -1,0 +1,21 @@
+<form (ngSubmit)="onSubmit()" [formGroup]="form">
+    <div class="my-3">
+        <hyr-form-input [input]="email" [form]="form" class="my-5"></hyr-form-input>
+    </div>
+    <div class="my-3">
+        <hyr-form-input [input]="password" [form]="form" class="my-5"></hyr-form-input>
+    </div>
+    <div class="d-flex flex-row justify-content-between mb-4 fs-13">
+        <hyr-form-input [input]="rememberMe" [form]="form"></hyr-form-input>
+        <a routerLink="/">{{'Login.FORGET_PASSWORD' | translate}}</a>
+    </div>
+    <hyr-button label="Login.SIGN_IN" type="submit"
+                class="w-100 my-2"
+                [loading]="isLoading"
+                [classes]="'btn-primary w-100'"
+                [disabled]="!form.valid || isLoading"></hyr-button>
+    <div class="text-center mb-4 font-weight-bold mt-4">
+        <span>{{'Login.DONT_HAVE_ACCOUNT' | translate}}</span>
+        <a routerLink="/"> {{'Login.SIGN_UP' | translate}}</a>
+    </div>
+</form>

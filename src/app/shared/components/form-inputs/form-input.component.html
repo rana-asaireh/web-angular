@@ -1,5 +1,5 @@
 <div class="form-inputs-container">
-	<label [attr.for]="input.key">{{ input.label }}</label>
+	<label [attr.for]="input.key" *ngIf="!input?.config?.hideTopLabel">{{ input['label'] | translate}}</label>
 
 	<div [ngSwitch]="input.controlType">
 		<hyr-text-box *ngSwitchCase="'textbox'" [input]="input" [form]="form"></hyr-text-box>
@@ -8,17 +8,16 @@
 		<hyr-datepicker *ngSwitchCase="'datepicker'" [input]="input" [form]="form"></hyr-datepicker>
 		<hyr-textarea *ngSwitchCase="'textarea'" [input]="input" [form]="form"></hyr-textarea>
 	</div>
-
-	<div class="error-messages my-1">
+	<div class="error-messages my-1 text-danger fs-11">
 		<!--<div *ngIf="!isFormValid && (form.dirty || form.touched)">Form Invalid</div>-->
 		<div *ngIf="(form.dirty || form.touched) && form!.controls[input.key].errors?.required">
-			{{ input.label }} is required
+			{{ input.label | translate}} {{'Validation.IS_REQUIRED' | translate}}
 		</div>
 		<div *ngIf="(form.dirty || form.touched) && form!.controls[input.key].errors?.maxlength">
-			{{ input.label }} should be less than {{ input.validation?.max }}
+			{{ input.label | translate}} {{'Validation.SHOULD_LESS_THAN' | translate}} {{ input.validation?.max }}
 		</div>
 		<div *ngIf="(form.dirty || form.touched) && form!.controls[input.key].errors?.minlength">
-			{{ input.label }} should be more than {{ input.validation?.min }}
+			{{ input.label | translate}} {{'Validation.SHOULD_MORE_THAN' | translate}} {{ input.validation?.min }}
 		</div>
 	</div>
 </div>
