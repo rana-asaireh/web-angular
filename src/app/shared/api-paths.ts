@@ -1,10 +1,11 @@
-export const rootAPIPath = 'http://localhost:8001';
+import { environment } from '../../environments/environment';
 
 export const apiPaths = {
 	translation: {
-		sync: rootAPIPath + '/translation/sync',
+		sync: environment.apiPath + '/translation/sync',
 	},
 	auth: {
-		login:  rootAPIPath + '/auth/login/'
+		// todo:: to be updated when environment works correctly
+		login:   'http://localhost:8001/auth/login/'
 	}
 };
