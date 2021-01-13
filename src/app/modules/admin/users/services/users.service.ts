@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, of } from 'rxjs';
+import { apiPaths } from 'src/app/shared/api-paths';
 
 @Injectable({
 	providedIn: 'root',
@@ -24,7 +25,6 @@ export class UsersService {
 	constructor(private http: HttpClient) {}
 
 	getUsersList(): Observable<any> {
-		// return of([this.user, this.user]);
-		return this.http.get('http://localhost:8001/admins');
+		return this.http.get(apiPaths.admin.users.list);
 	}
 }
