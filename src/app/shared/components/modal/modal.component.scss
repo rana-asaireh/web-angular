@@ -1,5 +1,16 @@
+@import 'src/app/design-language/variables';
 $modal-footer-bg: #f4f7fc;
-
 .modal-footer {
 	background: $modal-footer-bg;
+	padding: 22px 0;
+	border-radius: 0 0 10px 10px;
+	button {
+		padding: 14px 48px;
+		line-height: 1;
+	}
+}
+
+.modal-body {
+	color: $card-title;
+	padding: 100px 82px;
 }

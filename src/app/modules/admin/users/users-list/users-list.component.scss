@@ -56,3 +56,9 @@ $line-height-base: 1px;
 		}
 	}
 }
+.custom-modal-content {
+	.modal-content {
+		border-radius: 10px;
+		border: 0;
+	}
+}

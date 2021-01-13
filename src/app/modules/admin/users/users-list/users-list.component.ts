@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import { UsersService } from '../services/users.service';
 import { UsersListInterface, UserInterface } from '../models/users.models';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -9,6 +9,7 @@ import { TranslateService } from '@ngx-translate/core';
 	selector: 'hyr-users-list',
 	templateUrl: './users-list.component.html',
 	styleUrls: ['./users-list.component.scss'],
+	encapsulation: ViewEncapsulation.None,
 })
 export class UsersListComponent implements OnInit {
 	usersList: UsersListInterface = {};
@@ -27,7 +28,7 @@ export class UsersListComponent implements OnInit {
 	}
 	async deleteModal(user: UserInterface) {
 		const name = user.first_name + ' ' + user.last_name;
-		const modal = this._modalService.open(ModalComponent, { centered: true });
+		const modal = this._modalService.open(ModalComponent, { centered: true, windowClass: 'custom-modal-content' });
 
 		modal.componentInstance.header = this.translateService.instant('Settings.admin.users.delete_user_label');
 		modal.componentInstance.body = this.translateService.instant('Settings.admin.users.delete_user_text', {
