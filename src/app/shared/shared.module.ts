@@ -21,6 +21,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { LogoComponent } from './components/logo/logo.component';
 import { UserCardComponent } from './components/user-card/user-card.component';
+import { FullNamePipe } from './pipes/full-name.pipe';
 
 const components = [
 	TextBoxComponent,
@@ -37,6 +38,7 @@ const components = [
 	UserCardComponent,
 	FooterComponent,
 	LogoComponent,
+	FullNamePipe,
 ];
 
 @NgModule({

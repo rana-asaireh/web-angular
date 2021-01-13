@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CurrentUserService } from 'src/app/shared/services/current-user/current-user.service';
+import { User } from '../../models/User';
 
 @Component({
 	selector: 'hyr-user-card',
@@ -7,17 +8,19 @@ import { CurrentUserService } from 'src/app/shared/services/current-user/current
 	styleUrls: ['./user-card.component.scss'],
 })
 export class UserCardComponent implements OnInit {
-	userName = '';
+	user: User | null = null;
 	userRole = '';
 	userLogo = '';
 	constructor(private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
 		// Todo:: example to be removed
-		this.currentUserService.userData$.subscribe(userData => {
-			this.userName = userData.userName;
-			this.userRole = userData.userRole;
-			this.userLogo = userData.userLogo;
+		this.currentUserService.userData$.subscribe(({ user }) => {
+			if (user) {
+				this.user = user;
+				this.userRole = user.roles && user.roles.length && user.roles[0];
+				this.userLogo = user.userLogo;
+			}
 		});
 	}
 }

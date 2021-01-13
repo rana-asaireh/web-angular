@@ -18,7 +18,7 @@ const routes: Routes = [
 		canActivate: [AuthenticatedGuard],
 		children: [{ path: '', loadChildren: () => import('./modules/admin/admin.module').then(m => m.AdminModule) }],
 	},
-	{ path: '', redirectTo: '/home-page', pathMatch: 'full' },
+	{ path: '', redirectTo: '/admin', pathMatch: 'full' },
 	{ path: '**', component: PageNotFoundLayoutComponent },
 ];
 
