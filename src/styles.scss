@@ -1,13 +1,13 @@
 /* You can add global styles to this file, and also import other style files */
 
-@import 'app/design-language/reboot-extend.scss';
+@import 'app/styles/reboot-extend.scss';
 
 /* Importing Font files. */
 @import 'assets/fonts/ubuntu/ubuntu-font-faces.css';
 @import 'assets/fonts/material-icons/material-icons-font-face.css';
 
 /* Apply variables. */
-@import 'app/design-language/variables.scss';
+@import 'app/styles/variables.scss';
 
 /* Importing Bootstrap SCSS file. */
 @import '~bootstrap/scss/bootstrap';
