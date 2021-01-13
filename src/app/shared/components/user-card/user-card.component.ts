@@ -13,7 +13,7 @@ export class UserCardComponent implements OnInit {
 	constructor(private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
-		this.currentUserService.getUserData().subscribe(userData => {
+		this.currentUserService.getUserData().subscribe((userData: any) => {
 			this.userName = userData.userName;
 			this.userRole = userData.userRole;
 			this.userLogo = userData.userLogo;
