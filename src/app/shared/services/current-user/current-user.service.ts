@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
+import { User } from '../../models/User';
 
 @Injectable({
 	providedIn: 'root',
@@ -55,7 +56,9 @@ export class CurrentUserService {
 	getUserData(): any {
 		let currentUserData = localStorage.getItem('user');
 		currentUserData = currentUserData ? currentUserData : sessionStorage.getItem('user');
-		return this.userData.next(JSON.parse(currentUserData as any));
+		const parsedCurrentUserData = JSON.parse(currentUserData as any);
+		this.userData.next(parsedCurrentUserData);
+		return parsedCurrentUserData as User;
 	}
 
 	// publish user data to subscribers

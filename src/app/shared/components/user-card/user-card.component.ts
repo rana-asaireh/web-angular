@@ -15,10 +15,17 @@ export class UserCardComponent implements OnInit {
 
 	ngOnInit(): void {
 		// Todo:: example to be removed
+
+		const userData = this.currentUserService.getUserData();
+		if (userData) {
+			this.user = userData;
+			this.userRole = (userData.roles && userData.roles.length && userData.roles[0]) || '';
+			this.userLogo = userData.userLogo;
+		}
 		this.currentUserService.userData$.subscribe(({ user }) => {
 			if (user) {
 				this.user = user;
-				this.userRole = user.roles && user.roles.length && user.roles[0];
+				this.userRole = (user.roles && user.roles.length && user.roles[0]) || '';
 				this.userLogo = user.userLogo;
 			}
 		});
