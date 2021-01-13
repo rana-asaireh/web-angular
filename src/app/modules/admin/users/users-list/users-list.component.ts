@@ -30,8 +30,8 @@ export class UsersListComponent implements OnInit {
 		const name = user.first_name + ' ' + user.last_name;
 		const modal = this._modalService.open(ModalComponent, { centered: true, windowClass: 'custom-modal-content' });
 
-		modal.componentInstance.header = this.translateService.instant('Settings.admin.users.delete_user_label');
-		modal.componentInstance.body = this.translateService.instant('Settings.admin.users.delete_user_text', {
+		modal.componentInstance.header = this.translateService.instant('settings.admin.users.delete_user_label');
+		modal.componentInstance.body = this.translateService.instant('settings.admin.users.delete_user_text', {
 			user: name,
 		});
 		modal.result
@@ -42,7 +42,7 @@ export class UsersListComponent implements OnInit {
 						result => {
 							this.loading = false;
 							this.alertMessage = this.translateService.instant(
-								'Settings.admin.users.deleted_user_success_body',
+								'settings.admin.users.deleted_user_success_body',
 								{ user: name },
 							);
 						},
