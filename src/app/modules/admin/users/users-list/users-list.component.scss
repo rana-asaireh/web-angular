@@ -1,6 +1,7 @@
 @import 'src/app/styles/variables';
 
 $line-height-base: 1px;
+$action-buttons-color: #333333;
 
 .user-list-container {
 	.user-card {
@@ -12,10 +13,8 @@ $line-height-base: 1px;
 				.user-actions {
 					.btn-edit,
 					.btn-delete {
+						color: $headings-color;
 						border: $border;
-						span {
-							font-size: 16px;
-						}
 					}
 					.btn-edit {
 						margin-inline-end: 0.166666667rem;
@@ -42,16 +41,9 @@ $line-height-base: 1px;
 	}
 
 	.create-user {
-		&-section {
-			.material-icons {
-				font-size: 65px;
-				color: $primary;
-			}
-		}
 		&-label {
 			color: $card-user-role-title;
-			font-size: 25px;
-			line-height: 1;
+			line-height: $line-height-base;
 			margin-bottom: 40px; // mt-5 = 48 & mt 4 = 24
 		}
 	}

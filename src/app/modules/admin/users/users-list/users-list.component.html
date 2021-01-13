@@ -4,13 +4,13 @@
 	<div *ngIf="!usersList || !usersList.docs" class="row align-items-center justify-content-center h-100">
 		<div class="create-user align-middle text-center">
 			<div class="create-user-section">
-				<div class="material-icons">people</div>
-				<div class="create-user-label text-capitalize">
+				<div class="material-icons fs-65 text-primary">people</div>
+				<div class="create-user-label text-capitalize fs-25">
 					{{ 'settings.admin.users.create_label' | translate }}
 				</div>
 			</div>
 			<div class="create-user-action">
-				<button class="btn btn-primary text-capitalize px-4 py-2">
+				<button class="btn btn-primary text-capitalize px-4 py-2 fs-16">
 					{{ 'settings.admin.users.create_button' | translate }}
 				</button>
 			</div>
@@ -19,7 +19,7 @@
 	<div *ngFor="let user of usersList.docs" class="d-flex p-2 card user-card mb-2">
 		<div class="card-body">
 			<div class="row user-info justify-content-between">
-				<div class="col-12 col-md-6 user-info-content mb-2">
+				<div class="col-12 col-md-8 user-info-content mb-2">
 					<div class="card-title text-capitalize">{{ user.first_name + ' ' + user.last_name }}</div>
 					<div class="card-text">{{ user.email }}</div>
 					<div class="card-text">{{ user.phone_number }}</div>
@@ -29,13 +29,13 @@
 					</div>
 				</div>
 				<div
-					class="col-12 col-md-6 d-flex user-actions justify-content-md-end justify-content-sm-start align-items-start"
+					class="col-12 col-md-4 d-flex user-actions justify-content-md-end justify-content-sm-start align-items-start"
 				>
 					<button href="#" class="btn btn-edit p-0">
-						<span class="px-2 py-1 material-icons"> create </span>
+						<span class="px-2 py-1 material-icons fs-16"> create </span>
 					</button>
 					<button (click)="deleteModal(user)" class="btn btn-delete p-0">
-						<span class="px-2 py-1 material-icons">delete</span>
+						<span class="px-2 py-1 material-icons fs-16">delete</span>
 					</button>
 				</div>
 			</div>
