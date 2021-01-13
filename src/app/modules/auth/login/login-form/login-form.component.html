@@ -5,17 +5,17 @@
     <div class="my-3">
         <hyr-form-input [input]="password" [form]="form" class="my-5"></hyr-form-input>
     </div>
-    <div class="d-flex flex-row justify-content-between mb-4">
+    <div class="d-flex flex-row justify-content-between mb-4 fs-13">
         <hyr-form-input [input]="rememberMe" [form]="form"></hyr-form-input>
-        <a routerLink="/">Forget Password?</a>
+        <a routerLink="/">{{'Login.FORGET_PASSWORD' | translate}}</a>
     </div>
-    <hyr-button label="signin" type="submit"
+    <hyr-button label="Login.SIGN_IN" type="submit"
                 class="w-100 my-2"
                 [loading]="isLoading"
                 [classes]="'btn-primary w-100'"
-                [disabled]="!form.valid" ></hyr-button>
+                [disabled]="!form.valid || isLoading"></hyr-button>
     <div class="text-center mb-4 font-weight-bold mt-4">
-        <span>Don't have an account?</span>
-        <a routerLink="/"> Sign Up</a>
+        <span>{{'Login.DONT_HAVE_ACCOUNT' | translate}}</span>
+        <a routerLink="/"> {{'Login.SIGN_UP' | translate}}</a>
     </div>
 </form>

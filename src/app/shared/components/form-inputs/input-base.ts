@@ -1,7 +1,7 @@
 interface FormInputConfig <T> {
     value?: T;
     key: string;
-    label?: string;
+    label: string;
     validation?: Record<string,any>;
     controlType?: string;
     type?: string;
@@ -19,7 +19,7 @@ export class InputBase<T = {}> {
 	options: FormInputConfig<T> ["options"]
 	config: FormInputConfig<T> ["config"]
 
-	constructor(options: FormInputConfig<T> = { key: '' }) {
+	constructor(options: FormInputConfig<T> = { key: '', label: '' }) {
 		this.value = options.value;
 		this.key = options.key || '';
 		this.label = options.label || '';

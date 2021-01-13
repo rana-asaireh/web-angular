@@ -18,32 +18,34 @@ export class LoginFormComponent implements OnInit {
     email: InputBase<string> = new TextBox({
         key: 'email',
         type:'email',
-        label: 'Email',
+        label: 'Login.EMAIL',
         validation: { required: true }
     });
     password: InputBase<string> = new TextBox({
         key: 'password',
-        label: 'Password',
+        label: 'Login.PASSWORD',
         type:'password',
         validation: { required: true , min: 5}
     });
     rememberMe: InputBase<boolean> = new Checkbox({
+        value: true,
         key: 'rememberMe',
-        label: 'Remember Me',
+        label: 'Login.REMEMBER_ME',
         config: {hideTopLabel: true},
     });
-    payLoad = '';
+    formData = {};
 
     constructor(private inputsGenerator: InputsGeneratorService) {}
 
     ngOnInit(): void {
+        // generate the login form
         this.form =this.inputsGenerator.generateFormGroup([this.email, this.password, this.rememberMe]);
     }
 
+    // on submit login form will send the data to login page
     onSubmit = () => {
-        this.payLoad = this.form.value;
-        this.formSubmitted.emit(this.payLoad);
+        this.formData = this.form.value;
+        this.formSubmitted.emit(this.formData);
         this.isLoading = true;
-        console.log(this.payLoad);
     }
 }

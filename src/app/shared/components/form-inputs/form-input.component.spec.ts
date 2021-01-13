@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { CoreInputsComponent } from './core-inputs.component';
+import { FormInputComponent } from './form-input.component';
 
 describe('CoreInputsComponent', () => {
-	let component: CoreInputsComponent;
-	let fixture: ComponentFixture<CoreInputsComponent>;
+	let component: FormInputComponent;
+	let fixture: ComponentFixture<FormInputComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [CoreInputsComponent],
+			declarations: [FormInputComponent],
 		}).compileComponents();
 	});
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(CoreInputsComponent);
+		fixture = TestBed.createComponent(FormInputComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});
