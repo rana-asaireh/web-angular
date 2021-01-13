@@ -1,17 +1,14 @@
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
-
-interface UserData {
-	userName: string;
-	userRole: string;
-	userLogo: string;
-}
+import { BehaviorSubject } from 'rxjs';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class CurrentUserService {
 	currentLanguage = 'ar';
+	private userData = new BehaviorSubject<any>({});
+	userData$ = this.userData.asObservable();
+
 	constructor() {
 		// set styles link tag id
 		document.querySelector('[href="styles.css"]')?.setAttribute('id', 'global-styles');
@@ -37,14 +34,32 @@ export class CurrentUserService {
 		return ['admins_list', 'admins_update'];
 	}
 
-	// mock to be removed
-	getUserData(): Observable<UserData> {
-		return new Observable<UserData>(observer => {
-			observer.next({
-				userName: 'User Name',
-				userRole: 'User Role',
-				userLogo: '/assets/svg-icons/icon-stander.svg',
-			});
-		});
+	// save user data based on login remember option
+	setUserData(userData: any, rememberUser: boolean | string): void {
+		window.localStorage.removeItem('user');
+		window.sessionStorage.removeItem('user');
+
+		if (rememberUser) {
+			window.localStorage.setItem('user', JSON.stringify(userData));
+			this.updatedCurrentUser(JSON.parse(localStorage.getItem('user') as any));
+		} else {
+			window.sessionStorage.setItem('user', JSON.stringify(userData));
+			this.updatedCurrentUser(JSON.parse(sessionStorage.getItem('user') as any));
+		}
+	}
+
+	/**
+	 * Get user data based where its add [local storage, session storage]
+	 * @return observer object
+	 */
+	getUserData(): any {
+		let currentUserData = localStorage.getItem('user');
+		currentUserData = currentUserData ? currentUserData : sessionStorage.getItem('user');
+		return this.userData.next(JSON.parse(currentUserData as any));
+	}
+
+	// publish user data to subscribers
+	updatedCurrentUser(userData: object): void {
+		this.userData.next(userData);
 	}
 }

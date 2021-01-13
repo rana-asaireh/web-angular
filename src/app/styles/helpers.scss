@@ -1,0 +1,22 @@
+@import 'variables';
+
+/* Font sizes */
+@for $i from 8 to 60 {
+	.fs-#{$i} {
+		font-size: $i + px !important;
+	}
+}
+
+/* shadows and borders */
+.primary-shadow {
+	box-shadow: $box-shadow;
+}
+.light-shadow {
+	box-shadow: $light-shadow;
+}
+.primary-border {
+	border: $border;
+}
+.primary-radius {
+	border-radius: 4px;
+}

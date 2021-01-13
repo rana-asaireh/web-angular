@@ -13,3 +13,7 @@
 @import '~bootstrap/scss/bootstrap';
 
 @import '~@ng-select/ng-select/themes/default.theme.css';
+
+
+/*Helpers classes to be used directly in dom elements */
+@import "app/design-language/helpers";

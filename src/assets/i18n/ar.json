@@ -19,12 +19,17 @@
 		"FORGET_PASSWORD": "نسيت كلمة المرور",
 		"SIGN_IN": "تسجيل دخول",
 		"CANCEL": "الغاء",
-		"DONT_HAVE_ACCOUNT": "لا تمتملك حساب؟",
-		"SIGN_UP": "انشاء حساب جديد"
+		"DONT_HAVE_ACCOUNT": "لا تمتلك حساب؟",
+		"SIGN_UP": "انشىء حساب جديد"
 
 	},
 	"Settings": {},
 	"Landing": {},
 	"Page": {},
+	"Validation": {
+		"IS_REQUIRED": "اجباري",
+		"SHOULD_LESS_THAN": "يجب ان يكون اقل",
+		"SHOULD_MORE_THAN": "يجب ان يكون اكثر"
+	},
 	"Others": {}
 }

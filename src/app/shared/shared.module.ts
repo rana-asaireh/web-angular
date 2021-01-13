@@ -36,6 +36,7 @@ const components = [
 	LogoComponent,
 	UserCardComponent,
 	FooterComponent,
+	LogoComponent,
 ];
 
 @NgModule({
@@ -49,6 +50,6 @@ const components = [
 		HttpClientModule,
 		TranslateModule,
 	],
-	exports: [FormInputComponent, ButtonComponent, TextBoxComponent, HeaderComponent, TranslateModule],
+	exports: [...components, HeaderComponent, TranslateModule],
 })
 export class SharedModule {}
