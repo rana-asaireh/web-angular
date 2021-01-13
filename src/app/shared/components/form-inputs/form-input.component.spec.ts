@@ -1,6 +1,13 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { FormInputComponent } from './form-input.component';
+import {
+	TranslateCompiler,
+	TranslateLoader,
+	TranslateModule,
+	TranslateService,
+	TranslateStore,
+} from '@ngx-translate/core';
 
 describe('CoreInputsComponent', () => {
 	let component: FormInputComponent;
@@ -9,6 +16,8 @@ describe('CoreInputsComponent', () => {
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
 			declarations: [FormInputComponent],
+			imports: [TranslateModule],
+			providers: [TranslateService, TranslateStore, TranslateLoader, TranslateCompiler]
 		}).compileComponents();
 	});
 
@@ -18,7 +27,7 @@ describe('CoreInputsComponent', () => {
 		fixture.detectChanges();
 	});
 
-	// it('should create', () => {
-	// 	expect(component).toBeTruthy();
-	// });
+	it('should create', () => {
+		expect(component).toBeTruthy();
+	});
 });

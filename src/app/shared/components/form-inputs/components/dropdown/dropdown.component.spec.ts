@@ -1,6 +1,13 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { DropdownComponent } from './dropdown.component';
+import {
+	TranslateCompiler,
+	TranslateLoader,
+	TranslateModule,
+	TranslateService,
+	TranslateStore,
+} from '@ngx-translate/core';
 
 describe('DropdownComponent', () => {
 	let component: DropdownComponent;
@@ -9,6 +16,8 @@ describe('DropdownComponent', () => {
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
 			declarations: [DropdownComponent],
+			imports: [TranslateModule],
+			providers: [TranslateService, TranslateStore, TranslateLoader, TranslateCompiler]
 		}).compileComponents();
 	});
 

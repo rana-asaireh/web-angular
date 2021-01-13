@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from '../auth.service';
+import {Router} from '@angular/router';
 
 @Component({
   selector: 'hyr-login',
@@ -10,7 +11,7 @@ export class LoginComponent implements OnInit {
   isLoading = false;
   errorMSg = '';
 
-  constructor(private authService: AuthService) {}
+  constructor(private authService: AuthService, private router: Router) {}
 
   ngOnInit(): void {
   }
@@ -22,7 +23,7 @@ export class LoginComponent implements OnInit {
     this.authService.login(loginData).subscribe(
         data => {
           this.isLoading = false;
-          //this.router.navigate(['/dashboard']);
+          this.router.navigate(['/admin']);
         },
         error => {
           this.isLoading = false;
