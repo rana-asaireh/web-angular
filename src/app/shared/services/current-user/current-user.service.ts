@@ -15,7 +15,7 @@ export class CurrentUserService {
 	}
 
 	isCurrentUserLoggedIn(): boolean {
-		return false;
+		return true;
 	}
 
 	switchLanguage(lang: string): void {
@@ -42,8 +42,7 @@ export class CurrentUserService {
 		if (rememberUser) {
 			window.localStorage.setItem('user', JSON.stringify(userData));
 			this.updatedCurrentUser(JSON.parse(localStorage.getItem('user') as any));
-		}
-		else {
+		} else {
 			window.sessionStorage.setItem('user', JSON.stringify(userData));
 			this.updatedCurrentUser(JSON.parse(sessionStorage.getItem('user') as any));
 		}
@@ -54,7 +53,7 @@ export class CurrentUserService {
 	 * @return observer object
 	 */
 	getUserData(): any {
-		let  currentUserData = localStorage.getItem('user');
+		let currentUserData = localStorage.getItem('user');
 		currentUserData = currentUserData ? currentUserData : sessionStorage.getItem('user');
 		return this.userData.next(JSON.parse(currentUserData as any));
 	}

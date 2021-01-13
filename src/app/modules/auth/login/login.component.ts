@@ -8,6 +8,7 @@ import { AuthService } from '../auth.service';
 })
 export class LoginComponent implements OnInit {
   isLoading = false;
+  errorMSg = '';
 
   constructor(private authService: AuthService) {}
 
@@ -16,6 +17,7 @@ export class LoginComponent implements OnInit {
 
   submitLogin = (loginData: any) => {
     this.isLoading = true;
+    this.errorMSg = '';
 
     this.authService.login(loginData).subscribe(
         data => {
@@ -24,6 +26,10 @@ export class LoginComponent implements OnInit {
         },
         error => {
           this.isLoading = false;
+
+          // todo:: should read it from backend when its ready
+          this.errorMSg = 'INVALID_CREDENTIALS';
+          //console.log(error?.error?.key);
         }
     );
   }

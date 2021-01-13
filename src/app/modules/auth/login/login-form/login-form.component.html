@@ -9,6 +9,7 @@
         <hyr-form-input [input]="rememberMe" [form]="form" id="remember-me"></hyr-form-input>
         <a routerLink="/" id="forget-password">{{'Login.FORGET_PASSWORD' | translate}}</a>
     </div>
+    <h5 class="text-danger fs-12">{{errorMsg | translate}}</h5>
     <hyr-button label="Login.SIGN_IN" type="submit"
                 class="w-100 my-2"
                 id="submit-btn"

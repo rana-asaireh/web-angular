@@ -7,18 +7,7 @@ import { CurrentUserService } from '../../services/current-user/current-user.ser
 	styleUrls: ['./header.component.scss'],
 })
 export class HeaderComponent implements OnInit {
-
-	// Todo:: example to be removed
-	email = '';
-
-	constructor(private currentUser: CurrentUserService) {
-		// Todo:: example to be removed
-		currentUser.userData$.subscribe(
-			userData => {
-				this.email = userData?.user?.email;
-			}
-		);
-	}
+	constructor(private currentUser: CurrentUserService) {}
 
 	ngOnInit(): void {}
 }

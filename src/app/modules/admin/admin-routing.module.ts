@@ -6,15 +6,9 @@ import UsersRoutes from './users/users-routes';
 
 const routes: Routes = [
 	{
-		path: 'admin',
-		component: AdminComponent,
-		children: [
-			{
-				path: 'users',
-				component: UsersComponent,
-				children: UsersRoutes,
-			},
-		],
+		path: 'users',
+		component: UsersComponent,
+		children: UsersRoutes,
 	},
 ];
 

@@ -13,6 +13,7 @@ import { EventEmitter } from '@angular/core';
 })
 export class LoginFormComponent implements OnInit {
     @Input() isLoading = false;
+    @Input() errorMsg = '';
     @Output() formSubmitted = new EventEmitter<any>();
     form: FormGroup = new FormGroup({});
     email: InputBase<string> = new TextBox({

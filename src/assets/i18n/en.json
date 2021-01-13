@@ -28,7 +28,8 @@
 	"Validation": {
 		"IS_REQUIRED": "is required",
 		"SHOULD_LESS_THAN": "should be less than",
-		"SHOULD_MORE_THAN": "should be more than"
+		"SHOULD_MORE_THAN": "should be more than",
+		"INVALID_CREDENTIALS": "Invalid Credentials"
 	},
 	"Others": {}
 }

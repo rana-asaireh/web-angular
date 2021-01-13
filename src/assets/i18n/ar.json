@@ -29,7 +29,8 @@
 	"Validation": {
 		"IS_REQUIRED": "اجباري",
 		"SHOULD_LESS_THAN": "يجب ان يكون اقل",
-		"SHOULD_MORE_THAN": "يجب ان يكون اكثر"
+		"SHOULD_MORE_THAN": "يجب ان يكون اكثر",
+		"INVALID_CREDENTIALS": "بيانات الدخول غير صحيحة"
 	},
 	"Others": {}
 }
