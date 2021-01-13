@@ -3,11 +3,12 @@
 		class="form-control"
 		[formControlName]="input['key']"
 		[(ngModel)]="dateModel"
-		[placeholder]="input['key']"
+		[placeholder]="input['label'] | translate"
 		[minDate]="input.validation?.min"
 		[maxDate]="input.validation?.max"
 		ngbDatepicker
 		#date="ngbDatepicker"
+		aria-label="datepicker"
 	/>
 	<div class="input-group-append">
 		<button class="btn btn-outline-secondary calendar" (click)="date.toggle()" type="button"></button>

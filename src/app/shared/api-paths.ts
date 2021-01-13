@@ -13,4 +13,8 @@ export const apiPaths = {
 			find: environment.apiPath + '/admins',
 		},
 	},
+	auth: {
+		// todo:: to be updated when environment works correctly
+		login: environment.apiPath + '/auth/login/',
+	},
 };

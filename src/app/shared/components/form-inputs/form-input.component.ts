@@ -8,7 +8,7 @@ import { FormControl, FormGroup } from '@angular/forms';
 	styleUrls: ['./form-input.component.scss'],
 })
 export class FormInputComponent implements OnInit {
-	@Input() input: InputBase<string>;
+	@Input() input: InputBase<any>;
 	@Input() form: FormGroup = new FormGroup({
 		input: new FormControl(''),
 	});
@@ -21,7 +21,6 @@ export class FormInputComponent implements OnInit {
 			label: '',
 			validation: {},
 			type: '',
-			addonLabel: '',
 			options: [],
 			config: {},
 		};

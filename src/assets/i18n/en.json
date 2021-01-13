@@ -10,7 +10,18 @@
 	"Employees": {},
 	"Interview": {},
 	"Registration": {},
-	"Login": {},
+	"Login": {
+		"EMAIL": "Email",
+		"PASSWORD": "Password",
+		"ENTER_YOUR_EMAIL": "Enter Your Email",
+		"ENTER_YOUR_PASSWORD": "Enter Your Password",
+		"REMEMBER_ME": "Remember Me",
+		"FORGET_PASSWORD": "Forget Password?",
+		"SIGN_IN": "Sign In",
+		"CANCEL": "Cancel",
+		"DONT_HAVE_ACCOUNT": "Don't have an account?",
+		"SIGN_UP": "Sign up"
+	},
 	"Settings": {
 		"admin": {
 			"users": {
@@ -34,5 +45,10 @@
 				"cancel": "cancel"
 			}
 		}
+	},
+	"Validation": {
+		"IS_REQUIRED": "is required",
+		"SHOULD_LESS_THAN": "should be less than",
+		"SHOULD_MORE_THAN": "should be more than"
 	}
 }

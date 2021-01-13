@@ -7,6 +7,7 @@ import { InputBase } from '../../input-base';
 	styleUrls: ['./text-box.component.scss'],
 })
 export class TextBoxComponent implements OnInit {
+
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
 
@@ -16,12 +17,12 @@ export class TextBoxComponent implements OnInit {
 			controlType: '',
 			key: '',
 			label: '',
-			validation: { required: false, min: 0, max: 250 },
+			validation: {},
 			type: '',
-			addonLabel: '',
 			options: [],
 			config: {},
 		};
 	}
+
 	ngOnInit(): void {}
 }

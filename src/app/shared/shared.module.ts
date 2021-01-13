@@ -14,15 +14,18 @@ import {
 	ButtonComponent,
 	FormInputComponent,
 } from './components/form-inputs';
+
 import { FooterComponent } from './components/footer/footer.component';
 import { HeaderComponent } from './components/header/header.component';
 import { TranslateModule } from '@ngx-translate/core';
-import { CreateTranslateLoader } from './services/create-translate-loader.service';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { LogoComponent } from './components/logo/logo/logo.component';
 import { ModalComponent } from './components/modal/modal.component';
 import { AlertComponent } from './components/alert/alert.component';
 import { SpinnerComponent } from './components/spinners/spinner/spinner.component';
+import { UserCardComponent } from './components/user-card/user-card.component';
+import { FullNamePipe } from './pipes/full-name.pipe';
+import { LeftNavComponent } from './components/left-nav/left-nav.component';
 
 const components = [
 	TextBoxComponent,
@@ -34,27 +37,30 @@ const components = [
 	ButtonComponent,
 	FormInputComponent,
 	BtnSpinnerComponent,
-	FooterComponent,
 	HeaderComponent,
 	LogoComponent,
 	ModalComponent,
 	AlertComponent,
 	SpinnerComponent,
+	UserCardComponent,
+	FooterComponent,
+	FullNamePipe,
+	LeftNavComponent,
 ];
 
 @NgModule({
 	declarations: components,
 	imports: [
-		HttpClientModule,
 		CommonModule,
 		FormsModule,
 		ReactiveFormsModule,
 		NgbDatepickerModule,
 		NgSelectModule,
+		HttpClientModule,
 		TranslateModule,
 		NgbModule,
 	],
 	providers: [NgbActiveModal, NgbAlert],
-	exports: [FormInputComponent, ButtonComponent, TranslateModule, ...components],
+	exports: [...components, HeaderComponent, TranslateModule],
 })
 export class SharedModule {}

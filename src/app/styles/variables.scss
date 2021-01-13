@@ -4,14 +4,37 @@ $black: #000;
 $primary: #3177f6;
 $secondary: #594bcd;
 $success: #1dd1a1;
+$info: #1dd1a1;
 $warning: #f7b44a;
 $danger: #ef5d5d;
 $border-color: #e1e1e1;
 $headings-color: #333333;
 $text-color: #808d93;
 $input-color: #818e94;
-$body-bg: #e5edf9;
+$body-bg: #f4f7fc;
 $body-color: #808d93;
+$blue: #3177f6;
+$light: #f1f2f4;
+$gray-800: #343a40;
+$dark: $gray-800;
+
+$theme-colors: () !default;
+
+$theme-colors: map-merge(
+	(
+		'primary': $primary,
+		'secondary': $secondary,
+		'success': $success,
+		'info': $info,
+		'warning': $warning,
+		'danger': $danger,
+		'light': $light,
+		'dark': $dark,
+		'body': $body-bg,
+		'headings': $headings-color,
+	),
+	$theme-colors
+);
 
 // Font
 $font-family-sans-serif: 'Ubuntu', sans-serif /*rtl:prepend:"Noto Kufi Arabic",*/;
@@ -28,7 +51,7 @@ $font-size-sm: $font-size-base * 0.875;
 $box-shadow: 0.0625rem 0.0625rem 0.125rem $black;
 $box-shadow-sm: $box-shadow;
 $box-shadow-lg: $box-shadow;
-
+$light-shadow: 0px 3px 30px rgba(0, 0, 0, 0.06);
 //border
 $border-width: 1px;
 $border: $border-width solid $border-color;
@@ -44,3 +67,5 @@ $card-border: $border-width solid $card-border-color;
 
 //modal
 $modal-footer-bg: #f4f7fc;
+$navbar-padding-y: 18px;
+$navbar-padding-x: 22px;

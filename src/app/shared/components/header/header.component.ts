@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { CurrentUserService } from '../../services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-header',
@@ -6,7 +7,9 @@ import { Component, OnInit } from '@angular/core';
 	styleUrls: ['./header.component.scss'],
 })
 export class HeaderComponent implements OnInit {
-	constructor() {}
+	isNavbarCollapsed = false;
+
+	constructor(private currentUser: CurrentUserService) {}
 
 	ngOnInit(): void {}
 }

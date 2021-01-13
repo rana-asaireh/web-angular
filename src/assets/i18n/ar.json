@@ -1,17 +1,28 @@
 {
-	"Dashboard": {
-		"ADD_NEW_ROLE": "اضف دور جديد"
+	"dashboard": {
+		"add_new_role": "اضف دور جديد"
 	},
-	"Jobs": {},
-	"Candidates": {},
-	"Call": {},
-	"Centre": {},
-	"Agency": {},
-	"Employees": {},
-	"Interview": {},
-	"Registration": {},
-	"Login": {},
-	"Settings": {
+	"jobs": {},
+	"candidates": {},
+	"call": {},
+	"centre": {},
+	"agency": {},
+	"employees": {},
+	"interview": {},
+	"registration": {},
+	"login": {
+		"email": "البريد الالكتروني",
+		"password": "الرمز السري",
+		"enter_your_email": "ادخل بريدك الالكتروني",
+		"enter_your_password": "ادخل الرمز السري",
+		"remember_me": "تذكرني",
+		"forget_password": "نسيت كلمة المرور",
+		"sign_in": "تسجيل دخول",
+		"cancel": "الغاء",
+		"dont_have_account": "لا تمتلك حساب؟",
+		"sign_up": "انشىء حساب جديد"
+	},
+	"settings": {
 		"admin": {
 			"users": {
 				"create_label": "أضف مستخدم",
@@ -25,9 +36,14 @@
 			}
 		}
 	},
-	"Landing": {},
-	"Page": {},
-	"Others": {
+	"landing": {},
+	"page": {},
+	"validation": {
+		"is_required": "اجباري",
+		"should_less_than": "يجب ان يكون اقل",
+		"should_more_than": "يجب ان يكون اكثر"
+	},
+	"others": {
 		"shared": {
 			"modals": {
 				"ok": "حسنا",
