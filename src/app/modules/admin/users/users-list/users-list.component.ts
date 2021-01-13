@@ -24,7 +24,8 @@ export class UsersListComponent implements OnInit {
 			this.usersList = res;
 		});
 	}
-	async deleteModal(id: string, name?: string) {
+	async deleteModal(user: UserInterface) {
+		const name = user.first_name + ' ' + user.last_name;
 		const modal = this._modalService.open(ModalComponent, { centered: true });
 
 		modal.componentInstance.header = this.translateService.instant('Settings.admin.users.delete_user_label');
@@ -34,7 +35,7 @@ export class UsersListComponent implements OnInit {
 		modal.result
 			.then(result => {
 				if (result) {
-					this.usersService.deleteUser(id).subscribe(result => {
+					this.usersService.deleteUser(user._id).subscribe(result => {
 						this.alertMessage = this.translateService.instant(
 							'Settings.admin.users.deleted_user_success_body',
 							{ user: name },
