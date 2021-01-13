@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { LoginComponent } from './login.component';
+import { AuthService } from '../auth.service';
 
 describe('LoginComponent', () => {
   let component: LoginComponent;
@@ -8,7 +9,8 @@ describe('LoginComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ LoginComponent ]
+      declarations: [ LoginComponent ],
+      providers: [AuthService]
     })
     .compileComponents();
   });
@@ -24,9 +26,13 @@ describe('LoginComponent', () => {
   });
 
 
-  it('should render title in a h3 tag', () => {
-    fixture.detectChanges();
-    const compiled = fixture.debugElement.nativeElement;
-    expect(compiled.querySelector('h3').textContent).toContain('Welcome to Angular Unit Testing!');
+  it('should render a h3 tag', () => {
+    const title = fixture.debugElement.nativeElement.querySelector('h3');
+    expect(title).toBeDefined();
+  });
+
+  it('should render a login form', () => {
+    const loginForm = fixture.debugElement.nativeElement.querySelector('#login-form');
+    expect(loginForm).toBeDefined();
   });
 });
