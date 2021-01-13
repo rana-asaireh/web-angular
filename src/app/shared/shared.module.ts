@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { NgbDatepickerModule } from '@ng-bootstrap/ng-bootstrap';
+import { NgbActiveModal, NgbAlert, NgbDatepickerModule, NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { BtnSpinnerComponent } from './components/spinners/btn-spinner/btn-spinner.component';
 import {
@@ -20,6 +20,8 @@ import { TranslateModule } from '@ngx-translate/core';
 import { CreateTranslateLoader } from './services/create-translate-loader.service';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { LogoComponent } from './components/logo/logo/logo.component';
+import { ModalComponent } from './components/modal/modal.component';
+import { AlertComponent } from './components/alert/alert.component';
 
 const components = [
 	TextBoxComponent,
@@ -34,6 +36,8 @@ const components = [
 	FooterComponent,
 	HeaderComponent,
 	LogoComponent,
+	ModalComponent,
+	AlertComponent,
 ];
 
 @NgModule({
@@ -46,7 +50,9 @@ const components = [
 		NgbDatepickerModule,
 		NgSelectModule,
 		TranslateModule,
+		NgbModule,
 	],
+	providers: [NgbActiveModal, NgbAlert],
 	exports: [FormInputComponent, ButtonComponent, TranslateModule, ...components],
 })
 export class SharedModule {}

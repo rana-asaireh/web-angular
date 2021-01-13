@@ -27,4 +27,8 @@ export class UsersService {
 	getUsersList(): Observable<any> {
 		return this.http.get(apiPaths.admin.users.list);
 	}
+
+	deleteUser(id: string): Observable<any> {
+		return this.http.delete(`${apiPaths.admin.users.delete}/${id}`);
+	}
 }

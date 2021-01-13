@@ -1,4 +1,6 @@
 <div class="user-list-container h-100">
+	<hyr-alert *ngIf="alertMessage" [alertType]="alertType" [successMessage]="alertMessage" class=""></hyr-alert>
+
 	<div *ngIf="!usersList || !usersList.docs" class="row align-items-center justify-content-center h-100">
 		<div class="create-user align-middle text-center">
 			<div class="create-user-section">
@@ -32,7 +34,10 @@
 					<button href="#" class="btn btn-edit p-0">
 						<span class="px-2 py-1 material-icons"> create </span>
 					</button>
-					<button href="#" class="btn btn-delete p-0">
+					<button
+						(click)="deleteModal(user._id, user.first_name + ' ' + user.last_name)"
+						class="btn btn-delete p-0"
+					>
 						<span class="px-2 py-1 material-icons">delete</span>
 					</button>
 				</div>

@@ -17,11 +17,22 @@
 				"create_label": "Create Users",
 				"create_button": "create now",
 				"last_active_on": "Last active on",
-				"user_roles_title": "User roles"
+				"user_roles_title": "User roles",
+				"delete_user_label": "delete user",
+				"delete_user_text": "are you sure you want to delete {{user}} ?",
+				"deleted_user_success_header": "Success",
+				"deleted_user_success_body": "{{user}} was deleted successfully"
 			}
 		}
 	},
 	"Landing": {},
 	"Page": {},
-	"Others": {}
+	"Others": {
+		"shared": {
+			"modals": {
+				"ok": "ok",
+				"cancel": "cancel"
+			}
+		}
+	}
 }

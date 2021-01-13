@@ -1,6 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { UsersService } from '../services/users.service';
 import { UsersListInterface, UserInterface } from '../models/users.models';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { ModalComponent } from 'src/app/shared/components/modal/modal.component';
+import { ALERT_TYPES } from 'src/app/shared/components/alert/alert.component';
+import { TranslateService } from '@ngx-translate/core';
 @Component({
 	selector: 'hyr-users-list',
 	templateUrl: './users-list.component.html',
@@ -8,10 +12,36 @@ import { UsersListInterface, UserInterface } from '../models/users.models';
 })
 export class UsersListComponent implements OnInit {
 	usersList: UsersListInterface = {};
-	constructor(private usersService: UsersService) {}
+	alertMessage = '';
+	alertType = ALERT_TYPES.SUCCESS;
+	constructor(
+		private usersService: UsersService,
+		public _modalService: NgbModal,
+		public translateService: TranslateService,
+	) {}
 	ngOnInit(): void {
 		this.usersService.getUsersList().subscribe((res: UsersListInterface) => {
 			this.usersList = res;
 		});
+	}
+	async deleteModal(id: string, name?: string) {
+		const modal = this._modalService.open(ModalComponent, { centered: true });
+
+		modal.componentInstance.header = this.translateService.instant('Settings.admin.users.delete_user_label');
+		modal.componentInstance.body = this.translateService.instant('Settings.admin.users.delete_user_text', {
+			user: name,
+		});
+		modal.result
+			.then(result => {
+				if (result) {
+					this.usersService.deleteUser(id).subscribe(result => {
+						this.alertMessage = this.translateService.instant(
+							'Settings.admin.users.deleted_user_success_body',
+							{ user: name },
+						);
+					});
+				}
+			})
+			.catch(() => {});
 	}
 }

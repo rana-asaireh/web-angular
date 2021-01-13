@@ -1,0 +1,23 @@
+<div class="modal-header border-0">
+	<h4 class="modal-title m-auto" id="modal-title">{{ header }}</h4>
+</div>
+<div class="modal-body text-center">
+	<p>
+		<strong>{{ body }}</strong>
+	</p>
+</div>
+
+<div class="modal-footer justify-content-center border-0">
+	<button type="button" class="btn btn-outline-primary" (click)="modal.dismiss(false)">
+		{{ 'Others.shared.modals.cancel' | translate }}
+	</button>
+	<button
+		*ngIf="type === modalTypes.CONFIRMATION"
+		type="button"
+		ngbAutofocus
+		class="btn btn-primary"
+		(click)="modal.close(true)"
+	>
+		{{ 'Others.shared.modals.ok' | translate }}
+	</button>
+</div>
