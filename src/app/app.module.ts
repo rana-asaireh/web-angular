@@ -19,7 +19,6 @@ import { CreateTranslateLoader } from './shared/services/create-translate-loader
 		BrowserModule,
 		NgbModule,
 		ReactiveFormsModule,
-		AdminModule,
 		AppRoutingModule,
 		LayoutModule,
 		SharedModule,
@@ -36,8 +35,5 @@ import { CreateTranslateLoader } from './shared/services/create-translate-loader
 	bootstrap: [AppComponent],
 })
 export class AppModule {
-	constructor() {
-
-	}
-
+	constructor() {}
 }
