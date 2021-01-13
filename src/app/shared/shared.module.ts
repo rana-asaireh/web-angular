@@ -19,7 +19,7 @@ import { FooterComponent } from './components/footer/footer.component';
 import { HeaderComponent } from './components/header/header.component';
 import { TranslateModule } from '@ngx-translate/core';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
-import { LogoComponent } from './components/logo/logo/logo.component';
+import { LogoComponent } from './components/logo/logo.component';
 import { UserCardComponent } from './components/user-card/user-card.component';
 
 const components = [

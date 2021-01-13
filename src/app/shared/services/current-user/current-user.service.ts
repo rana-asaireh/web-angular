@@ -18,7 +18,7 @@ export class CurrentUserService {
 	}
 
 	isCurrentUserLoggedIn(): boolean {
-		return false;
+		return true;
 	}
 
 	switchLanguage(lang: string): void {
