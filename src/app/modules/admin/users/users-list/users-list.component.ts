@@ -14,6 +14,7 @@ export class UsersListComponent implements OnInit {
 	usersList: UsersListInterface = {};
 	alertMessage = '';
 	alertType = ALERT_TYPES.SUCCESS;
+	loading: Boolean = false;
 	constructor(
 		private usersService: UsersService,
 		public _modalService: NgbModal,
@@ -35,14 +36,25 @@ export class UsersListComponent implements OnInit {
 		modal.result
 			.then(result => {
 				if (result) {
-					this.usersService.deleteUser(user._id).subscribe(result => {
-						this.alertMessage = this.translateService.instant(
-							'Settings.admin.users.deleted_user_success_body',
-							{ user: name },
-						);
-					});
+					this.loading = true;
+					this.usersService.deleteUser(user._id).subscribe(
+						result => {
+							this.loading = false;
+							this.alertMessage = this.translateService.instant(
+								'Settings.admin.users.deleted_user_success_body',
+								{ user: name },
+							);
+						},
+						() => {
+							this.loading = false;
+						},
+						() => {
+							this.loading = false;
+						},
+					);
 				}
 			})
-			.catch(() => {});
+			.catch(() => {})
+			.finally();
 	}
 }

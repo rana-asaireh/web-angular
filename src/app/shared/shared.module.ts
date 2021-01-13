@@ -22,6 +22,7 @@ import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { LogoComponent } from './components/logo/logo/logo.component';
 import { ModalComponent } from './components/modal/modal.component';
 import { AlertComponent } from './components/alert/alert.component';
+import { SpinnerComponent } from './components/spinners/spinner/spinner.component';
 
 const components = [
 	TextBoxComponent,
@@ -38,6 +39,7 @@ const components = [
 	LogoComponent,
 	ModalComponent,
 	AlertComponent,
+	SpinnerComponent,
 ];
 
 @NgModule({
