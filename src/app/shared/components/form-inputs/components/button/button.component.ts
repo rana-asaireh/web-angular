@@ -6,13 +6,14 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 	styleUrls: ['./button.component.scss'],
 })
 export class ButtonComponent implements OnInit {
-	@Input() label = 'submit';
-	@Input() classes = '';
-	@Input() disabled = false;
-	@Input() loading = true;
-	@Input() size = '';
-	@Input() type = '';
-	@Output() clicked = new EventEmitter<string>();
+
+  @Input() label = 'submit';
+  @Input() classes = '';
+  @Input() disabled = false;
+  @Input() loading = false;
+  @Input() size = '';
+  @Input() type = '';
+  @Output() clicked = new EventEmitter<string>();
 
 	constructor() {}
 

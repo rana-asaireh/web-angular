@@ -1,13 +1,13 @@
 <div class="input-group" [formGroup]="form">
-	<input
-		class="form-control"
-		[name]="input.key"
-		[type]="input['type'] || 'text'"
-		[formControlName]="input['key']"
-		[placeholder]="input['key']"
-		aria-describedby="ats-text-input"
-	/>
-	<span class="input-group-text" id="basic-addon1" *ngIf="input['addonLabel']">
-		{{ input['addonLabel'] }}
-	</span>
+	<input class="form-control"
+		   [name]="input.key"
+		   autocomplete="off"
+		   [type]="input['type'] || 'text'"
+		   [formControlName]="input['key']"
+		   [placeholder]="input['key']"
+		   aria-label="text-box"
+		   aria-describedby="ats-text-input">
+	<!--    <span class="input-group-text" id="basic-addon1" *ngIf="input['addonLabel']">-->
+	<!--        {{input['addonLabel']}}-->
+	<!--    </span>-->
 </div>

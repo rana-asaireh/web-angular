@@ -2,10 +2,11 @@ import { InputBase } from '../input-base';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Injectable } from '@angular/core';
 
-@Injectable()
-export class InputsGeneratorService extends InputBase<string> {
+@Injectable({providedIn: 'root'})
+export class InputsGeneratorService extends InputBase<string>{
+
 	// generate dynamic input form from schema
-	generateFormGroup(inputs: InputBase<string>[]): FormGroup {
+	generateFormGroup(inputs: InputBase<any>[]): FormGroup {
 		const group: any = {};
 
 		inputs.forEach(input => {
