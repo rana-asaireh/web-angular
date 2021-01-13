@@ -32,7 +32,9 @@
 				"delete_user_label": "حذف المستخدم",
 				"delete_user_text": "؟ {{user}} هل انت متأكد من حذف",
 				"deleted_user_success_header": "تم الحذف بنجاح",
-				"deleted_user_success_body": "{{user}} تم حذف المستخدم بنجاح"
+				"deleted_user_success_body": "{{user}} تم حذف المستخدم بنجاح",
+				"all_users": "كل المستخدمين",
+				"create_new": "أضف مستخدم"
 			}
 		}
 	},

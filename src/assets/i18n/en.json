@@ -32,7 +32,9 @@
 				"delete_user_label": "delete user",
 				"delete_user_text": "are you sure you want to delete {{user}} ?",
 				"deleted_user_success_header": "Success",
-				"deleted_user_success_body": "{{user}} was deleted successfully"
+				"deleted_user_success_body": "{{user}} was deleted successfully",
+				"all_users": "all users",
+				"create_new": "create new"
 			}
 		}
 	},
