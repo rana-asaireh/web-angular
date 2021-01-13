@@ -4,6 +4,7 @@ $black: #000;
 $primary: #3177f6;
 $secondary: #594bcd;
 $success: #1dd1a1;
+$info: #1dd1a1;
 $warning: #f7b44a;
 $danger: #ef5d5d;
 $border-color: #e1e1e1;
@@ -12,6 +13,28 @@ $text-color: #808d93;
 $input-color: #818e94;
 $body-bg: #f4f7fc;
 $body-color: #808d93;
+$blue: #3177f6;
+$light: #f1f2f4;
+$gray-800: #343a40;
+$dark: $gray-800;
+
+$theme-colors: () !default;
+
+$theme-colors: map-merge(
+	(
+		'primary': $primary,
+		'secondary': $secondary,
+		'success': $success,
+		'info': $info,
+		'warning': $warning,
+		'danger': $danger,
+		'light': $light,
+		'dark': $dark,
+		'body': $body-bg,
+		'headings': $headings-color,
+	),
+	$theme-colors
+);
 
 // Font
 $font-family-sans-serif: 'Ubuntu', sans-serif /*rtl:prepend:"Noto Kufi Arabic",*/;
