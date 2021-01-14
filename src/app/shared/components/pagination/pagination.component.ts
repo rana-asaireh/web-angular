@@ -13,12 +13,12 @@ export class PaginationComponent implements OnChanges {
 
 	@Output() valueChange = new EventEmitter();
 
-	constructor() {}
-
 	ngOnChanges(changes: SimpleChanges): void {}
 
 	pageChange(event: any): void {
-		this.page = event;
-		this.valueChange.emit(this.page + '');
+		if (this.page != event) {
+			this.page = event;
+			this.valueChange.emit(this.page + '');
+		}
 	}
 }

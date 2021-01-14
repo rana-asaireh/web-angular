@@ -23,4 +23,10 @@ export interface FilterOptions {
 	page?: number;
 	email?: string;
 	name?: string;
+	status?: FilterStatusOptions;
+}
+export enum FilterStatusOptions {
+	DELETED = 'deleted',
+	ALL = 'all',
+	ACTIVE = 'active',
 }

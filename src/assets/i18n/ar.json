@@ -38,6 +38,11 @@
 			},
 			"roles": {
 				"super_admin": "مدير الموقع"
+			},
+			"status": {
+				"active": "Active Users",
+				"deleted": "Deleted Users",
+				"all": "All Users"
 			}
 		}
 	},

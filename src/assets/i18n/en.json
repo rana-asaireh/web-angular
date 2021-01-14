@@ -38,6 +38,11 @@
 			},
 			"roles": {
 				"super_admin": "super admin"
+			},
+			"status": {
+				"active": "Active Users",
+				"deleted": "Deleted Users",
+				"all": "All Users"
 			}
 		}
 	},

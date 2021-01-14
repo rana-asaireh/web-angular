@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { UsersService } from '../services/users.service';
-import { UsersListInterface, UserInterface } from '../models/users.models';
+import { UsersListInterface, UserInterface, FilterStatusOptions } from '../models/users.models';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from 'src/app/shared/components/modal/modal.component';
 import { ALERT_TYPES } from 'src/app/shared/components/alert/alert.component';
@@ -21,7 +21,10 @@ export class UsersListComponent implements OnInit {
 		collectionSize: 1,
 	};
 	searchLoading = false;
-	searchQuery = '';
+	searchQuery = {
+		query: '',
+		status: FilterStatusOptions.ACTIVE,
+	};
 	constructor(
 		private usersService: UsersService,
 		public modalService: NgbModal,
@@ -86,19 +89,22 @@ export class UsersListComponent implements OnInit {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
 		this.loading = true;
 		this.usersService
-			.getUsersList({ page: event, email: this.searchQuery })
+			.getUsersList({ page: event, email: this.searchQuery.query, status: this.searchQuery.status })
 			.subscribe((res: UsersListInterface) => {
 				this.usersList = res;
 				this.loading = false;
 			});
 	}
-	submitSearch($event: any) {
-		this.searchQuery = $event.query;
+	submitSearch($event: {query: any, filter: FilterStatusOptions}) {
+		this.searchQuery.query = $event.query;
+		this.searchQuery.status = $event.filter;
 		this.searchLoading = true;
-		this.usersService.getUsersList({ email: $event.query }).subscribe((res: UsersListInterface) => {
-			this.setPagination(1, res.totalDocs, res.limit);
-			this.usersList = res;
-			this.searchLoading = false;
-		});
+		this.usersService
+			.getUsersList({ email: $event.query, status: $event.filter })
+			.subscribe((res: UsersListInterface) => {
+				this.setPagination(1, res.totalDocs, res.limit);
+				this.usersList = res;
+				this.searchLoading = false;
+			});
 	}
 }

@@ -1,5 +1,7 @@
 <form (ngSubmit)="onSubmit()" class="d-flex align-content-center" [formGroup]="form">
 	<hyr-form-input class="mr-1" [input]="query" [form]="form"></hyr-form-input>
+	<hyr-form-input class="mr-1" [input]="filter" [form]="form"></hyr-form-input>
+
 	<hyr-button
 		type="submit"
 		[disabled]="!form.valid"
