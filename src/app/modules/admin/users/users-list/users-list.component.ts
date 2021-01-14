@@ -59,15 +59,15 @@ export class UsersListComponent implements OnInit {
 								'settings.admin.users.deleted_user_success_body',
 								{ user: name },
 							);
-							this.usersService.getUsersList({ page: 1 }).subscribe((res: UsersListInterface) => {
-								this.setPagination(res.page, res.totalDocs, res.limit);
-								this.usersList = res;
-							});
 						},
 						() => {
 							this.loading = false;
 						},
 						() => {
+							this.usersService.getUsersList({ page: 1 }).subscribe((res: UsersListInterface) => {
+								this.setPagination(1, res.totalDocs, res.limit);
+								this.usersList = res;
+							});
 							this.loading = false;
 						},
 					);
@@ -82,6 +82,7 @@ export class UsersListComponent implements OnInit {
 		this.pagination.pageSize = pageSize;
 	}
 	changePage(event: any): void {
+		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
 		this.loading = true;
 		this.usersService.getUsersList({ page: event }).subscribe((res: UsersListInterface) => {
 			this.usersList = res;

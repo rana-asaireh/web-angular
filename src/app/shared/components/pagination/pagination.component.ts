@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, Output } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { EventEmitter } from '@angular/core';
 
 @Component({
@@ -6,15 +6,17 @@ import { EventEmitter } from '@angular/core';
 	templateUrl: './pagination.component.html',
 	styleUrls: ['./pagination.component.scss'],
 })
-export class PaginationComponent implements OnInit {
+export class PaginationComponent implements OnChanges {
 	@Input() page = 1;
 	@Input() pageSize = 1;
 	@Input() collectionSize = 1;
+
 	@Output() valueChange = new EventEmitter();
 
 	constructor() {}
 
-	ngOnInit(): void {}
+	ngOnChanges(changes: SimpleChanges): void {}
+
 	pageChange(event: any): void {
 		this.page = event;
 		this.valueChange.emit(this.page + '');
