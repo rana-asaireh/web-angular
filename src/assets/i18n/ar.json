@@ -53,6 +53,10 @@
 			"modals": {
 				"ok": "حسنا",
 				"cancel": "إلغاء"
+			},
+			"pagination": { 
+				"next": "التالي",
+				"previous": "السابق"
 			}
 		}
 	}

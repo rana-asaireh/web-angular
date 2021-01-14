@@ -1,5 +1,8 @@
 export interface UsersListInterface {
 	docs?: UserInterface[];
+	totalDocs: number;
+	limit: number;
+	page: number;
 }
 export interface UserInterface {
 	_id: string;
@@ -14,4 +17,8 @@ export interface UserInterface {
 export interface Role{ 
 	_id: string,
 	name: string
+}
+
+export interface FilterOptions { 
+	page: number
 }

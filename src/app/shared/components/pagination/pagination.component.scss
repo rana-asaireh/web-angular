@@ -1,0 +1,24 @@
+@import 'src/app/styles/variables';
+
+ngb-pagination ::ng-deep ul > li:not(.active) > a {
+
+    background-color: transparent !important;
+    
+}
+
+ngb-pagination ::ng-deep ul > li.disabled{ 
+    &:first-child, &:last-child {
+        opacity: 20%;
+    }
+}
+
+ngb-pagination ::ng-deep ul > li { 
+    &:not(.disabled) {
+        &:first-child, &:last-child {
+            a{
+                color: $headings-color;
+            }
+        }
+    }
+    
+}

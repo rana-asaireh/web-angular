@@ -43,11 +43,15 @@
 	},
 	"Landing": {},
 	"Page": {},
-	"Others": {
+	"others": {
 		"shared": {
 			"modals": {
 				"ok": "ok",
 				"cancel": "cancel"
+			},
+			"pagination": {
+				"next": "next",
+				"previous": "previous"
 			}
 		}
 	},

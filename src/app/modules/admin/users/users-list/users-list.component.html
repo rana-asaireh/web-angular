@@ -1,4 +1,4 @@
-<div class="user-list-container h-100">
+<div class="user-list-container h-100 d-flex flex-column">
 	<div
 		class="user-list-container-header rounded-bottom py-3 px-3 mt-2 mb-2 d-flex justify-content-between align-items-center"
 	>
@@ -55,10 +55,18 @@
 					<span
 						*ngFor="let role of user.roles; let i = index"
 						class="{{ i > 0 ? 'ml-1' : '' }} user-roles-text"
-						>{{ 'settings.admin.roles.super_admin' | translate}}</span>
+						>{{ 'settings.admin.roles.super_admin' | translate }}</span
+					>
 				</div>
 			</div>
 		</div>
 	</div>
+	<hyr-pagination
+		(valueChange)="change($event)"
+		[page]="pagination.page"
+		[collectionSize]="pagination.collectionSize"
+		[pageSize]="pagination.pageSize"
+		class="d-flex align-items-end justify-content-end flex-fill"
+	></hyr-pagination>
 </div>
 <hyr-spinner *ngIf="loading"></hyr-spinner>
