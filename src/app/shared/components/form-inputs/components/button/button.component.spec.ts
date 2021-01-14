@@ -1,13 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { ButtonComponent } from './button.component';
-import {
-	TranslateCompiler,
-	TranslateLoader,
-	TranslateModule,
-	TranslateService,
-	TranslateStore,
-} from '@ngx-translate/core';
+import {TranslateModule} from '@ngx-translate/core';
+import { ReactiveFormsModule } from '@angular/forms';
 
 describe('ButtonComponent', () => {
 	let component: ButtonComponent;
@@ -16,8 +10,7 @@ describe('ButtonComponent', () => {
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
 			declarations: [ButtonComponent],
-			imports: [TranslateModule],
-			providers: [TranslateService, TranslateStore, TranslateLoader, TranslateCompiler]
+			imports: [TranslateModule.forRoot(),ReactiveFormsModule]
 		}).compileComponents();
 	});
 

@@ -1,5 +1,6 @@
+@import "../../../styles/variables";
 .login-container {
-    height: calc(100% - 64px);
+    height: calc(100% - #{$border-width});
    >div {
        min-width: 300px;
        max-width: 400px;

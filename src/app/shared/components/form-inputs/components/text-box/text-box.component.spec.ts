@@ -1,13 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { TextBoxComponent } from './text-box.component';
-import {
-	TranslateCompiler,
-	TranslateLoader,
-	TranslateModule,
-	TranslateService,
-	TranslateStore,
-} from '@ngx-translate/core';
+import {TranslateModule} from '@ngx-translate/core';
 
 describe('TextBoxComponent', () => {
 	let component: TextBoxComponent;
@@ -16,8 +10,7 @@ describe('TextBoxComponent', () => {
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
 			declarations: [TextBoxComponent],
-			imports: [TranslateModule],
-			providers: [TranslateService, TranslateStore, TranslateLoader, TranslateCompiler]
+			imports: [TranslateModule.forRoot(),]
 		}).compileComponents();
 	});
 

@@ -1,13 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { NgbDatepickerModule } from '@ng-bootstrap/ng-bootstrap';
 import { DatepickerComponent } from './datepicker.component';
-import {
-	TranslateCompiler,
-	TranslateLoader,
-	TranslateModule,
-	TranslateService,
-	TranslateStore,
-} from '@ngx-translate/core';
+import {TranslateModule} from '@ngx-translate/core';
 
 describe('DatepickerComponent', () => {
 	let component: DatepickerComponent;
@@ -16,8 +10,7 @@ describe('DatepickerComponent', () => {
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
 			declarations: [DatepickerComponent],
-			imports: [TranslateModule],
-			providers: [TranslateService, TranslateStore, TranslateLoader, TranslateCompiler]
+			imports: [TranslateModule.forRoot(), NgbDatepickerModule]
 		}).compileComponents();
 	});
 

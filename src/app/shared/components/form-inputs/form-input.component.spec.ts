@@ -1,13 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { FormInputComponent } from './form-input.component';
-import {
-	TranslateCompiler,
-	TranslateLoader,
-	TranslateModule,
-	TranslateService,
-	TranslateStore,
-} from '@ngx-translate/core';
+import {TranslateModule} from '@ngx-translate/core';
+import { TextBoxComponent } from './components/text-box';
 
 describe('CoreInputsComponent', () => {
 	let component: FormInputComponent;
@@ -15,9 +10,8 @@ describe('CoreInputsComponent', () => {
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [FormInputComponent],
-			imports: [TranslateModule],
-			providers: [TranslateService, TranslateStore, TranslateLoader, TranslateCompiler]
+			declarations: [FormInputComponent, TextBoxComponent],
+			imports: [TranslateModule.forRoot(),]
 		}).compileComponents();
 	});
 

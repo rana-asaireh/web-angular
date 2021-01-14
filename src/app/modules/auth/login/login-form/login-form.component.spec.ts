@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { LoginFormComponent } from './login-form.component';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('LoginFormComponent', () => {
   let component: LoginFormComponent;
@@ -8,7 +9,8 @@ describe('LoginFormComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ LoginFormComponent ]
+      declarations: [ LoginFormComponent ],
+      imports:[TranslateModule.forRoot(),]
     })
     .compileComponents();
   });
@@ -23,7 +25,7 @@ describe('LoginFormComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('created a form with email and password input and login button', () => {
+  it('should create a form with email and password input and login button', () => {
     const emailContainer = fixture.debugElement.nativeElement.querySelector('#email');
     const passwordContainer = fixture.debugElement.nativeElement.querySelector('#password');
     const rememberMe = fixture.debugElement.nativeElement.querySelector('#remember-me');

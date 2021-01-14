@@ -30,4 +30,37 @@ export class AuthService {
             })
         );
     }
+
+    /**
+     * Submit email request to rest the account
+     * @return Observable
+     */
+    forgetPassword(email: string): Observable<any> {
+
+        return this.http.post(apiPaths.auth.forgetPassword, {
+            email
+        }, this.httpOptions).pipe(
+            map((data: any) => {
+                return data;
+            })
+        );
+    }
+
+    /**
+     * Submit a request to reset the password
+     * @return Observable
+     */
+    resetPassword(restPasswordData: any): Observable<any> {
+
+        console.log(restPasswordData)
+        return this.http.put(apiPaths.auth.restPassword.
+            replace('{id}', restPasswordData.userId).
+            replace('{token}', restPasswordData.token),
+            restPasswordData
+        , this.httpOptions).pipe(
+            map((data: any) => {
+                return data;
+            })
+        );
+    }
 }

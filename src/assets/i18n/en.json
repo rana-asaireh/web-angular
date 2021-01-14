@@ -22,14 +22,34 @@
 		"DONT_HAVE_ACCOUNT": "Don't have an account?",
 		"SIGN_UP": "Sign up"
 	},
+	"ForgetPassword": {
+		"forget_password": "Forget Password",
+		"your_email": "Your Email",
+		"email_sent_to_you": "An Email has been sent to you to reset your password.",
+		"enter_email_to_send_reset_link" : "Enter your email address and we will send you a password reset link.",
+		"email_sent_msg": "Check your email for a link to reset your password.",
+		"go_to_login": "Go To Login"
+	},
+	"ResetPassword": {
+		"reset_password" : "Reset Password",
+		"password" : "Password",
+		"confirm_password" : "Confirm Password",
+		"change_password" : "Change Password",
+		"password_updated_successfully": "Your password has been updated successfully",
+		"go_to_login": "Go To Login"
+	},
 	"Settings": {},
 	"Landing": {},
 	"Page": {},
 	"Validation": {
-		"IS_REQUIRED": "is required",
+		"IS_REQUIRED": "Required Field",
 		"SHOULD_LESS_THAN": "should be less than",
 		"SHOULD_MORE_THAN": "should be more than",
-		"INVALID_CREDENTIALS": "Invalid Credentials"
+		"invalid_credentials": "Invalid Credentials",
+		"error_happened": "Error happened, please try again",
+		"email_should_be_valid_syntax": "Email should be with a valid syntax"
 	},
-	"Others": {}
+	"Others": {
+		"submit": "Submit"
+	}
 }

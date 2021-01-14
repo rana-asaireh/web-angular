@@ -1,14 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { TextareaComponent } from './textarea.component';
-import {
-	MissingTranslationHandler,
-	TranslateCompiler,
-	TranslateLoader,
-	TranslateModule, TranslateParser,
-	TranslateService,
-	TranslateStore,
-} from '@ngx-translate/core';
+import {TranslateModule} from '@ngx-translate/core';
 
 describe('TextareaComponent', () => {
 	let component: TextareaComponent;
@@ -17,8 +9,7 @@ describe('TextareaComponent', () => {
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
 			declarations: [TextareaComponent],
-			imports: [TranslateModule],
-			providers: [TranslateService, TranslateStore, TranslateLoader, TranslateCompiler, TranslateParser, MissingTranslationHandler ]
+			imports: [TranslateModule.forRoot(),]
 		}).compileComponents();
 	});
 
