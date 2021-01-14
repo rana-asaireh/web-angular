@@ -28,10 +28,20 @@ export class UsersListComponent implements OnInit {
 		public translateService: TranslateService,
 	) {}
 	ngOnInit(): void {
-		this.usersService.getUsersList({ page: 1 }).subscribe((res: UsersListInterface) => {
-			this.usersList = res;
-			this.setPagination(res.page, res.totalDocs, res.limit);
-		});
+		this.loading = true;
+		this.usersService.getUsersList({ page: 1 }).subscribe(
+			(res: UsersListInterface) => {
+				this.loading = false;
+				this.usersList = res;
+				this.setPagination(res.page, res.totalDocs, res.limit);
+			},
+			() => {
+				this.loading = false;
+			},
+			() => {
+				this.loading = false;
+			},
+		);
 	}
 	async deleteModal(user: UserInterface) {
 		const name = user.first_name + ' ' + user.last_name;
@@ -47,7 +57,6 @@ export class UsersListComponent implements OnInit {
 					this.loading = true;
 					this.usersService.deleteUser(user._id).subscribe(
 						result => {
-							this.loading = false;
 							this.alertMessage = this.translateService.instant(
 								'settings.admin.users.deleted_user_success_body',
 								{ user: name },
@@ -74,11 +83,11 @@ export class UsersListComponent implements OnInit {
 		this.pagination.collectionSize = collectionSize;
 		this.pagination.pageSize = pageSize;
 	}
-	change(event: any) {
+	changePage(event: any) {
+		this.loading = true;
 		this.usersService.getUsersList({ page: event }).subscribe((res: UsersListInterface) => {
 			this.usersList = res;
+			this.loading = false;
 		});
-
-		console.log(event);
 	}
 }
