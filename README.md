@@ -146,19 +146,9 @@ and should be accessed like this
 
 1. try use vs code and code spell check extension to avoid spelling issues.
 
-## Development server
+## Rusable Components 
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
-
-## Code scaffolding
-
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
-
-## Build
-
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `--prod` flag for a production build.
-
-## Core Inputs
+### Core Input Components
 
 We have list of form input components that can be generated dynamically by schema, here the main core inputs:
 
@@ -235,6 +225,25 @@ In the template, we can pass the generated form groups using the passed schema
                     [disabled]="!form.valid" ></hyr-button>
     </form>
 ```
+
+### Spinner
+### Paginator
+### Button Spinner
+### User Card
+  used in header, display user, user role and user avatar
+  
+
+## Development server
+
+Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+
+## Code scaffolding
+
+Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+
+## Build
+
+Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `--prod` flag for a production build.
 
 ## Running unit tests
 
