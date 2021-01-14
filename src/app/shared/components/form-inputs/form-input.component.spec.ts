@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { FormInputComponent } from './form-input.component';
+import {TranslateModule} from '@ngx-translate/core';
+import { TextBoxComponent } from './components/text-box';
 
 describe('CoreInputsComponent', () => {
 	let component: FormInputComponent;
@@ -8,7 +10,8 @@ describe('CoreInputsComponent', () => {
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [FormInputComponent],
+			declarations: [FormInputComponent, TextBoxComponent],
+			imports: [TranslateModule.forRoot(),]
 		}).compileComponents();
 	});
 
