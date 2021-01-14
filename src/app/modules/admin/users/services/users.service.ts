@@ -11,7 +11,7 @@ export class UsersService {
 	constructor(private http: HttpClient) {}
 
 	getUsersList(options: FilterOptions): Observable<any> {
-		return this.http.get(`${apiPaths.admin.users.list}?page=${options.page}`);
+		return this.http.get(`${apiPaths.admin.users.list}?page=${options?.page || '1'}&email=${options?.email || ''}`);
 	}
 
 	deleteUser(id: string): Observable<any> {

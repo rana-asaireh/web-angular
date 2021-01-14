@@ -54,9 +54,12 @@
 				"ok": "حسنا",
 				"cancel": "إلغاء"
 			},
-			"pagination": { 
+			"pagination": {
 				"next": "التالي",
 				"previous": "السابق"
+			},
+			"search_bar": {
+				"label": "إبحث"
 			}
 		}
 	}

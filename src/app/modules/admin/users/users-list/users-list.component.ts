@@ -20,7 +20,8 @@ export class UsersListComponent implements OnInit {
 		pageSize: 1,
 		collectionSize: 1,
 	};
-
+	searchLoading = false;
+	searchQuery = '';
 	constructor(
 		private usersService: UsersService,
 		public modalService: NgbModal,
@@ -84,9 +85,20 @@ export class UsersListComponent implements OnInit {
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
 		this.loading = true;
-		this.usersService.getUsersList({ page: event }).subscribe((res: UsersListInterface) => {
+		this.usersService
+			.getUsersList({ page: event, email: this.searchQuery })
+			.subscribe((res: UsersListInterface) => {
+				this.usersList = res;
+				this.loading = false;
+			});
+	}
+	submitSearch($event: any) {
+		this.searchQuery = $event.query;
+		this.searchLoading = true;
+		this.usersService.getUsersList({ email: $event.query }).subscribe((res: UsersListInterface) => {
+			this.setPagination(1, res.totalDocs, res.limit);
 			this.usersList = res;
-			this.loading = false;
+			this.searchLoading = false;
 		});
 	}
 }

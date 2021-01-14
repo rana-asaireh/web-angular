@@ -14,11 +14,13 @@ export interface UserInterface {
 	last_login_date?: string;
 }
 
-export interface Role{ 
-	_id: string,
-	name: string
+export interface Role {
+	_id: string;
+	name: string;
 }
 
-export interface FilterOptions { 
-	page: number
+export interface FilterOptions {
+	page?: number;
+	email?: string;
+	name?: string;
 }

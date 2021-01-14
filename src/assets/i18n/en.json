@@ -52,6 +52,9 @@
 			"pagination": {
 				"next": "next",
 				"previous": "previous"
+			},
+			"search_bar": {
+				"label": "search"
 			}
 		}
 	},
