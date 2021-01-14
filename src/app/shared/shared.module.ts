@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { NgbDatepickerModule } from '@ng-bootstrap/ng-bootstrap';
+import { NgbDatepickerModule, NgbModule, NgbNav, NgbNavbar, NgbNavModule } from '@ng-bootstrap/ng-bootstrap';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { BtnSpinnerComponent } from './components/spinners/btn-spinner/btn-spinner.component';
 import {
@@ -22,6 +22,7 @@ import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { LogoComponent } from './components/logo/logo.component';
 import { UserCardComponent } from './components/user-card/user-card.component';
 import { FullNamePipe } from './pipes/full-name.pipe';
+import { LeftNavComponent } from './components/left-nav/left-nav.component';
 
 const components = [
 	TextBoxComponent,
@@ -39,6 +40,7 @@ const components = [
 	FooterComponent,
 	LogoComponent,
 	FullNamePipe,
+	LeftNavComponent,
 ];
 
 @NgModule({
@@ -51,6 +53,7 @@ const components = [
 		NgSelectModule,
 		HttpClientModule,
 		TranslateModule,
+		NgbModule,
 	],
 	exports: [...components, HeaderComponent, TranslateModule],
 })
