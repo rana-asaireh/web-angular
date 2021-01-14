@@ -146,7 +146,7 @@ and should be accessed like this
 
 1. try use vs code and code spell check extension to avoid spelling issues.
 
-## Rusable Components 
+## Reusable Components 
 
 ### Core Input Components
 
