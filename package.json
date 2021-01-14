@@ -4,7 +4,7 @@
 	"scripts": {
 		"ng": "ng",
 		"start": "ng serve",
-		"build": "ng build && rtlcss dist/hyrdd/styles.css dist/hyrdd/styles.rtl.css",
+		"build": "ng build --prod && rtlcss dist/hyrdd/styles.css dist/hyrdd/styles.rtl.css",
 		"test": "ng test",
 		"lint": "ng lint",
 		"lint:files": "ng lint --files",
