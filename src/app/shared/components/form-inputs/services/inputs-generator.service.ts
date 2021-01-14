@@ -9,6 +9,12 @@ export class InputsGeneratorService extends InputBase<string>{
 	generateFormGroup(inputs: InputBase<any>[]): FormGroup {
 		const group: any = {};
 
+		const forbiddenNameValidator = (nameRe: RegExp): ValidatorFn => {
+			return (control: AbstractControl): {[key: string]: any} | null => {
+				const forbidden = nameRe.test(control.value);
+				return forbidden ? {forbiddenName: {value: control.value}} : null;
+			};
+		}
 		inputs.forEach(input => {
 			const validators = [];
 
@@ -25,6 +31,7 @@ export class InputsGeneratorService extends InputBase<string>{
 				validators.push(Validators.email,Validators.pattern('^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$'));
 			}
 
+			validators.push(forbiddenNameValidator(/bob/i))
 			group[input.key] = new FormControl(input.value || '', validators);
 		});
 
