@@ -23,6 +23,7 @@ import { LogoComponent } from './components/logo/logo.component';
 import { UserCardComponent } from './components/user-card/user-card.component';
 import { FullNamePipe } from './pipes/full-name.pipe';
 import { LeftNavComponent } from './components/left-nav/left-nav.component';
+import { RouterModule } from '@angular/router';
 
 const components = [
 	TextBoxComponent,
@@ -54,6 +55,7 @@ const components = [
 		HttpClientModule,
 		TranslateModule,
 		NgbModule,
+		RouterModule,
 	],
 	exports: [...components, HeaderComponent, TranslateModule],
 })

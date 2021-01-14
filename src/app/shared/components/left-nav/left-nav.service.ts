@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
 import { LeftNavItem, LeftNavChild } from '../../models/LeftNavItems';
-
 @Injectable({
 	providedIn: 'root',
 })
@@ -33,7 +32,7 @@ export class LeftNavService {
 			},
 			{
 				section: 'candidates',
-				svg: '/assets/svg-icons/icon-candidates.svg',
+				svg: 'assets/svg-icons/icon-candidates.svg',
 				link: 'candidates',
 				children: [
 					{

@@ -1,11 +1,12 @@
 <div class="d-flex left-nav bg-white h-100">
-	<ul ngbNav #nav="ngbNav" class="px-4 py-5" orientation="vertical">
+	<ul ngbNav #nav="ngbNav" class="px-4 py-5 flex-nowrap overflow-y-auto" orientation="vertical">
 		<li ngbNavItem="top" *ngFor="let section of leftNavSections; index as i">
-			<a ngbNavLink class="text-body p-0 d-flex justify-content-center align-items-center">
-				<img *ngIf="section.svg" [src]="section.svg" alt="" />
-				<span class="material-icons d-flex align-items-center justify-content-center" *ngIf="!section.svg">{{
-					section.icon
-				}}</span>
+			<a
+				ngbNavLink
+				[routerLink]="section.link"
+				class="text-body p-0 d-flex justify-content-center align-items-center"
+			>
+				<span class="material-icons d-flex align-items-center justify-content-center">{{ section.icon }}</span>
 			</a>
 			<ng-template ngbNavContent>
 				<a [href]="child.link" *ngFor="let child of section.children" class="text-body p-0 pb-5">
@@ -15,5 +16,5 @@
 		</li>
 	</ul>
 
-	<div [ngbNavOutlet]="nav" class="bg-body h-100 w-100 text-body py-5 px-5"></div>
+	<div [ngbNavOutlet]="nav" class="bg-body h-100 text-body py-5 px-5 sub-nav"></div>
 </div>
