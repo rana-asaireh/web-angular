@@ -45,6 +45,9 @@ export class UsersListComponent implements OnInit {
 								'settings.admin.users.deleted_user_success_body',
 								{ user: name },
 							);
+							this.usersService.getUsersList().subscribe((res: UsersListInterface) => {
+								this.usersList = res;
+							});
 						},
 						() => {
 							this.loading = false;

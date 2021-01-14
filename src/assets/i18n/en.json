@@ -22,7 +22,7 @@
 		"DONT_HAVE_ACCOUNT": "Don't have an account?",
 		"SIGN_UP": "Sign up"
 	},
-	"Settings": {
+	"settings": {
 		"admin": {
 			"users": {
 				"create_label": "Create Users",
@@ -35,6 +35,9 @@
 				"deleted_user_success_body": "{{user}} was deleted successfully",
 				"all_users": "all users",
 				"create_new": "create new"
+			},
+			"roles": {
+				"super_admin": "super admin"
 			}
 		}
 	},

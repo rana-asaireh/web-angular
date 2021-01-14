@@ -35,6 +35,9 @@
 				"deleted_user_success_body": "{{user}} تم حذف المستخدم بنجاح",
 				"all_users": "كل المستخدمين",
 				"create_new": "أضف مستخدم"
+			},
+			"roles": {
+				"super_admin": "مدير الموقع"
 			}
 		}
 	},
