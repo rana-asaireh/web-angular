@@ -1,19 +1,12 @@
 @import 'src/app/styles/variables';
 .modal-footer {
 	background: $modal-footer-bg;
-	padding: 22px 0;
 	border-radius: 0 0 10px 10px;
 	button {
-		padding: 14px 48px;
 		line-height: 1;
 	}
 }
 
 .modal-body {
-	font-size: 20px;
 	color: $card-title;
-	padding: 50px 30px;
-	@media (min-width: 768px) {
-		padding: 100px 82px;
-	}
 }

@@ -1,7 +1,5 @@
 @import 'src/app/styles/variables';
 
-
-
 $line-height-base: 1px;
 .user-list-container {
 	&-header {
@@ -58,10 +56,4 @@ $line-height-base: 1px;
 	background-repeat: repeat-x;
 	height: 1px;
 	border-bottom: dashed 1px $card-buttons-border-color;
-}
-.custom-modal-content {
-	.modal-content {
-		border-radius: 10px;
-		border: 0;
-	}
 }

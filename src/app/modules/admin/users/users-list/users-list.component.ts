@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewEncapsulation } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { UsersService } from '../services/users.service';
 import { UsersListInterface, UserInterface } from '../models/users.models';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -9,13 +9,12 @@ import { TranslateService } from '@ngx-translate/core';
 	selector: 'hyr-users-list',
 	templateUrl: './users-list.component.html',
 	styleUrls: ['./users-list.component.scss'],
-	encapsulation: ViewEncapsulation.None,
 })
 export class UsersListComponent implements OnInit {
 	usersList: UsersListInterface = { page: 0, limit: 0, totalDocs: 0 };
 	alertMessage = '';
 	alertType = ALERT_TYPES.SUCCESS;
-	loading: Boolean = false;
+	loading = false;
 	pagination = {
 		page: 1,
 		pageSize: 1,
@@ -24,7 +23,7 @@ export class UsersListComponent implements OnInit {
 
 	constructor(
 		private usersService: UsersService,
-		public _modalService: NgbModal,
+		public modalService: NgbModal,
 		public translateService: TranslateService,
 	) {}
 	ngOnInit(): void {
@@ -43,11 +42,10 @@ export class UsersListComponent implements OnInit {
 			},
 		);
 	}
-	async deleteModal(user: UserInterface) {
+	async deleteModal(user: UserInterface): Promise<void> {
 		const name = user.first_name + ' ' + user.last_name;
-		const modal = this._modalService.open(ModalComponent, { centered: true, windowClass: 'custom-modal-content' });
+		const modal = this.modalService.open(ModalComponent, { centered: true });
 
-		modal.componentInstance.header = this.translateService.instant('settings.admin.users.delete_user_label');
 		modal.componentInstance.body = this.translateService.instant('settings.admin.users.delete_user_text', {
 			user: name,
 		});
@@ -56,7 +54,7 @@ export class UsersListComponent implements OnInit {
 				if (result) {
 					this.loading = true;
 					this.usersService.deleteUser(user._id).subscribe(
-						result => {
+						() => {
 							this.alertMessage = this.translateService.instant(
 								'settings.admin.users.deleted_user_success_body',
 								{ user: name },
@@ -78,12 +76,12 @@ export class UsersListComponent implements OnInit {
 			.catch(() => {})
 			.finally();
 	}
-	setPagination(page: number, collectionSize: number, pageSize: number) {
+	setPagination(page: number, collectionSize: number, pageSize: number): void {
 		this.pagination.page = page;
 		this.pagination.collectionSize = collectionSize;
 		this.pagination.pageSize = pageSize;
 	}
-	changePage(event: any) {
+	changePage(event: any): void {
 		this.loading = true;
 		this.usersService.getUsersList({ page: event }).subscribe((res: UsersListInterface) => {
 			this.usersList = res;

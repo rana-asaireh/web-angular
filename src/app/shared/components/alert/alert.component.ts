@@ -13,17 +13,13 @@ export class AlertComponent implements OnInit {
 	@ViewChild('selfClosingAlert', { static: false }) selfClosingAlert: NgbAlert | undefined;
 	public alertTypes = ALERT_TYPES;
 
-	@Input() public successMessage: string = '';
+	@Input() public successMessage = '';
 	@Input() public alertType: ALERT_TYPES = ALERT_TYPES.SUCCESS;
 	constructor() {}
 
 	ngOnInit(): void {
-		// this.alertType = this.alertTypes.SUCCESS;
 		setInterval(() => {
 			this.selfClosingAlert?.close();
 		}, 5000);
-	}
-	OnChanges(): void {
-		console.log('beeep');
 	}
 }
