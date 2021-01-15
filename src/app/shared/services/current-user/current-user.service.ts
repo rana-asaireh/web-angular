@@ -65,4 +65,10 @@ export class CurrentUserService {
 	updatedCurrentUser(userData: object): void {
 		this.userData.next(userData);
 	}
+
+	// remove user data from storage
+	removeUserData(): void {
+		window.localStorage.removeItem('user');
+		window.sessionStorage.removeItem('user');
+	}
 }

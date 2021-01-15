@@ -29,7 +29,7 @@ import { CreateTranslateLoader } from './shared/services/create-translate-loader
 				useFactory: CreateTranslateLoader.createTranslateLoader,
 				deps: [HttpClient],
 			},
-			defaultLanguage: 'ar',
+			defaultLanguage: 'en',
 		}),
 	],
 	providers: [],

@@ -1,34 +1,55 @@
 {
-	"Dashboard": {
-		"ADD_NEW_ROLE": "Add new Role"
+	"dashboard": {
+		"add_new_role": "Add new Role"
 	},
-	"Jobs": {},
-	"Candidates": {},
-	"Call": {},
-	"Centre": {},
-	"Agency": {},
-	"Employees": {},
-	"Interview": {},
-	"Registration": {},
-	"Login": {
-		"EMAIL": "Email",
-		"PASSWORD": "Password",
-		"ENTER_YOUR_EMAIL": "Enter Your Email",
-		"ENTER_YOUR_PASSWORD": "Enter Your Password",
-		"REMEMBER_ME": "Remember Me",
-		"FORGET_PASSWORD": "Forget Password?",
-		"SIGN_IN": "Sign In",
-		"CANCEL": "Cancel",
-		"DONT_HAVE_ACCOUNT": "Don't have an account?",
-		"SIGN_UP": "Sign up"
+	"jobs": {},
+	"candidates": {},
+	"call": {},
+	"centre": {},
+	"agency": {},
+	"employees": {},
+	"interview": {},
+	"registration": {},
+	"login": {
+		"email": "Email",
+		"password": "Password",
+		"enter_your_email": "Enter Your Email",
+		"enter_your_password": "Enter Your Password",
+		"remember_me": "Remember Me",
+		"forget_password": "Forget Password?",
+		"sign_in": "Sign In",
+		"cancel": "Cancel",
+		"dont_have_account": "Don't have an account?",
+		"sign_up": "Sign up"
 	},
-	"Settings": {},
-	"Landing": {},
-	"Page": {},
-	"Validation": {
-		"IS_REQUIRED": "is required",
-		"SHOULD_LESS_THAN": "should be less than",
-		"SHOULD_MORE_THAN": "should be more than"
+	"forget_password": {
+		"forget_password": "Forget Password",
+		"your_email": "Your Email",
+		"email_sent_to_you": "An Email has been sent to you to reset your password.",
+		"enter_email_to_send_reset_link": "Enter your email address and we will send you a password reset link.",
+		"email_sent_msg": "Check your email for a link to reset your password.",
+		"go_to_login": "Go To Login"
 	},
-	"Others": {}
+	"reset_password": {
+		"reset_password": "Reset Password",
+		"password": "Password",
+		"confirm_password": "Confirm Password",
+		"change_password": "Change Password",
+		"password_updated_successfully": "Your password has been updated successfully",
+		"go_to_login": "Go To Login"
+	},
+	"settings": {},
+	"landing": {},
+	"page": {},
+	"validation": {
+		"is_required": "Required Field",
+		"should_less_than": "should be less than",
+		"should_more_than": "should be more than",
+		"invalid_credentials": "Invalid Credentials",
+		"error_happened": "Error happened, please try again",
+		"email_should_be_valid_syntax": "Email should be with a valid syntax"
+	},
+	"others": {
+		"submit": "Submit"
+	}
 }
