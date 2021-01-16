@@ -2,14 +2,13 @@
 	<label [attr.for]="input.key" *ngIf="!input?.config?.hideTopLabel">{{ input['label'] | translate}}</label>
 
 	<div [ngSwitch]="input.controlType">
-		<hyr-text-box *ngSwitchCase="'textbox'" [input]="input" [form]="form"></hyr-text-box>
+		<hyr-text-box *ngSwitchCase="'textbox'" [input]="input" [form]="form" (inputUpdated)="inputUpdated($event)"></hyr-text-box>
 		<hyr-dropdown *ngSwitchCase="'dropdown'" [input]="input" [form]="form"></hyr-dropdown>
 		<hyr-checkbox *ngSwitchCase="'checkbox'" [input]="input" [form]="form"></hyr-checkbox>
 		<hyr-datepicker *ngSwitchCase="'datepicker'" [input]="input" [form]="form"></hyr-datepicker>
 		<hyr-textarea *ngSwitchCase="'textarea'" [input]="input" [form]="form"></hyr-textarea>
 	</div>
 	<div class="error-messages my-1 text-danger fs-11">
-
 		<!--<div *ngIf="!isFormValid && (form.dirty || form.touched)">Form Invalid</div>-->
 		<div *ngIf="(form.dirty || form.touched) && form!.controls[input.key].errors?.email">
 			{{'Validation.email_should_be_valid_syntax' | translate}}
@@ -22,6 +21,12 @@
 		</div>
 		<div *ngIf="(form.dirty || form.touched) && form!.controls[input.key].errors?.minlength">
 			{{ input.label | translate}} {{'Validation.SHOULD_MORE_THAN' | translate}} {{ input.validation?.min }}
+		</div>
+		<div *ngIf="(form.dirty || form.touched) &&
+				input?.validation?.shouldMatch &&
+				form!.controls[input.key].value &&
+				form!.controls[input.key].value !== form!.controls[input!.validation!.shouldMatch].value">
+			{{'Validation.should_match' | translate}} {{input.validation.shouldMatch | translate}}
 		</div>
 	</div>
 </div>

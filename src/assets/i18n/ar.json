@@ -48,7 +48,9 @@
 		"SHOULD_MORE_THAN": "يجب ان يكون اكثر من",
 		"invalid_credentials": "بيانات الدخول غير صحيحة",
 		"error_happened_try_again": "لقد حدث خطأ ما يرجى المحاولة مرة اخرى",
-		"email_should_be_valid_syntax": "يجب أن يكون بريد الكتروني صحيح"
+		"email_should_be_valid_syntax": "يجب أن يكون بريد الكتروني صحيح",
+		"confirm_not_match_password": "يجب أن يتطابق مع كلمة المرور",
+		"should_match": "يجب ان يطابق"
 	},
 	"Others": {
 		"submit": "ارسال"
@@ -76,10 +78,5 @@
 	"settings": {},
 	"landing": {},
 	"page": {},
-	"validation": {
-		"is_required": "اجباري",
-		"should_less_than": "يجب ان يكون اقل",
-		"should_more_than": "يجب ان يكون اكثر"
-	},
 	"others": {}
 }

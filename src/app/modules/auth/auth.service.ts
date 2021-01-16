@@ -52,7 +52,6 @@ export class AuthService {
      */
     resetPassword(restPasswordData: any): Observable<any> {
 
-        console.log(restPasswordData)
         return this.http.put(apiPaths.auth.restPassword.
             replace('{id}', restPasswordData.userId).
             replace('{token}', restPasswordData.token),

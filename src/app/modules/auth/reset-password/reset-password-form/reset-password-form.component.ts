@@ -26,7 +26,7 @@ export class ResetPasswordFormComponent implements OnInit {
         key: 'confirmPassword',
         type:'password',
         label: 'ResetPassword.confirm_password',
-        validation: { required: true },
+        validation: {required: true, shouldMatch: 'password'},
         config: {hideTopLabel: true}
     });
     formData = {};
@@ -35,13 +35,20 @@ export class ResetPasswordFormComponent implements OnInit {
 
     ngOnInit(): void {
         // generate the reset password form
-        this.form =this.inputsGenerator.generateFormGroup([this.password, this.confirmPassword]);
+        this.form = this.inputsGenerator.generateFormGroup([this.password, this.confirmPassword]);
     }
 
-    // on submit forget password form will send the data to forget password page
+    // on submit reset password form will send the data to reset password page
     onSubmit = () => {
-        this.formData = this.form.value;
-        this.formSubmitted.emit(this.formData);
-        this.isLoading = true;
+        this.errorMsg = '';
+
+        if (this.form.controls.confirmPassword.value === this.form.controls.password.value) {
+            this.isLoading = true;
+            this.formData = this.form.value;
+            this.formSubmitted.emit(this.formData);
+        }
+        else {
+            this.errorMsg = 'confirm_not_match_password';
+        }
     }
 }

@@ -47,7 +47,9 @@
 		"SHOULD_MORE_THAN": "should be more than",
 		"invalid_credentials": "Invalid Credentials",
 		"error_happened": "Error happened, please try again",
-		"email_should_be_valid_syntax": "Email should be with a valid syntax"
+		"email_should_be_valid_syntax": "Email should be with a valid syntax",
+		"confirm_not_match_password": "Confirm password should match confirm password",
+		"should_match": "should be matched with"
 	},
 	"Others": {
 		"submit": "Submit"
