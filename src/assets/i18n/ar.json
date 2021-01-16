@@ -2,59 +2,6 @@
 	"dashboard": {
 		"add_new_role": "اضف دور جديد"
 	},
-	"Jobs": {},
-	"Candidates": {},
-	"Call": {},
-	"Centre": {},
-	"Agency": {},
-	"Employees": {},
-	"Interview": {},
-	"Registration": {},
-	"Login": {
-		"EMAIL": "البريد الالكتروني",
-		"PASSWORD": "كلمة المرور",
-		"ENTER_YOUR_EMAIL": "ادخل بريدك الالكتروني",
-		"ENTER_YOUR_PASSWORD": "ادخل كلمة المرور",
-		"REMEMBER_ME": "تذكرني",
-		"FORGET_PASSWORD": "نسيت كلمة المرور",
-		"SIGN_IN": "تسجيل دخول",
-		"CANCEL": "الغاء",
-		"DONT_HAVE_ACCOUNT": "لا تمتلك حساب؟",
-		"SIGN_UP": "انشىء حساب جديد"
-	},
-	"ForgetPassword": {
-		"forget_password": "نسيت كلمة المرور",
-		"your_email": " بريدك الالكتروني",
-		"email_sent_to_you": "تم ارسال بريد الكتروني لاستعادة كلمة المرور",
-		"enter_email_to_send_reset_link": "ادخل بريدك الالكتروني و سنقوم بارسال رابط لاستعادة كلمة المرور",
-		"email_sent_msg": "تم ارسال بريد الكتروني يحتوي على رابط لاستعادة كلمة المرور",
-		"go_to_login": "الذهاب لتسجيل الدخول"
-	},
-	"ResetPassword": {
-		"reset_password" : "استرجاع كلمة المرور",
-		"password" : " كلمة المرور",
-		"confirm_password" : "تاكيد كلمة المرور",
-		"change_password" : "تغير كلمة المرور",
-		"password_updated_successfully": "تم تغير كلمة المرور بنجاح",
-		"go_to_login": "الذهاب لتسجيل الدخول"
-
-	},
-	"Settings": {},
-	"Landing": {},
-	"Page": {},
-	"Validation": {
-		"IS_REQUIRED": "هذا الحقل مطلوب",
-		"SHOULD_LESS_THAN": "يجب ان يكون اقل من",
-		"SHOULD_MORE_THAN": "يجب ان يكون اكثر من",
-		"invalid_credentials": "بيانات الدخول غير صحيحة",
-		"error_happened_try_again": "لقد حدث خطأ ما يرجى المحاولة مرة اخرى",
-		"email_should_be_valid_syntax": "يجب أن يكون بريد الكتروني صحيح",
-		"confirm_not_match_password": "يجب أن يتطابق مع كلمة المرور",
-		"should_match": "يجب ان يطابق"
-	},
-	"Others": {
-		"submit": "ارسال"
-	},
 	"jobs": {},
 	"candidates": {},
 	"call": {},
@@ -75,8 +22,36 @@
 		"dont_have_account": "لا تمتلك حساب؟",
 		"sign_up": "انشىء حساب جديد"
 	},
+	"forget_password": {
+		"forget_password": "نسيت كلمة المرور",
+		"your_email": " بريدك الالكتروني",
+		"email_sent_to_you": "تم ارسال بريد الكتروني لاستعادة كلمة المرور",
+		"enter_email_to_send_reset_link": "ادخل بريدك الالكتروني و سنقوم بارسال رابط لاستعادة كلمة المرور",
+		"email_sent_msg": "تم ارسال بريد الكتروني يحتوي على رابط لاستعادة كلمة المرور",
+		"go_to_login": "الذهاب لتسجيل الدخول"
+	},
+	"reset_password": {
+		"reset_password": "استرجاع كلمة المرور",
+		"password": " كلمة المرور",
+		"confirm_password": "تاكيد كلمة المرور",
+		"change_password": "تغير كلمة المرور",
+		"password_updated_successfully": "تم تغير كلمة المرور بنجاح",
+		"go_to_login": "الذهاب لتسجيل الدخول"
+	},
+	"validation": {
+		"is_required": "هذا الحقل مطلوب",
+		"should_less_than": "يجب ان يكون اقل من",
+		"should_more_than": "يجب ان يكون اكثر من",
+		"invalid_credentials": "بيانات الدخول غير صحيحة",
+		"error_happened_try_again": "لقد حدث خطأ ما يرجى المحاولة مرة اخرى",
+		"email_should_be_valid_syntax": "يجب أن يكون بريد الكتروني صحيح",
+		"confirm_not_match_password": "يجب أن يتطابق مع كلمة المرور",
+		"should_match": "يجب ان يطابق"
+	},
+	"others": {
+		"submit": "ارسال"
+	},
 	"settings": {},
 	"landing": {},
-	"page": {},
-	"others": {}
+	"page": {}
 }

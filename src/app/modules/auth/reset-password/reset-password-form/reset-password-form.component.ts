@@ -18,14 +18,14 @@ export class ResetPasswordFormComponent implements OnInit {
     password: InputBase<string> = new TextBox({
         key: 'password',
         type:'password',
-        label: 'ResetPassword.password',
+        label: 'reset_password.password',
         validation: { required: true },
         config: {hideTopLabel: true}
     });
     confirmPassword: InputBase<string> = new TextBox({
         key: 'confirmPassword',
         type:'password',
-        label: 'ResetPassword.confirm_password',
+        label: 'reset_password.confirm_password',
         validation: {required: true, shouldMatch: 'password'},
         config: {hideTopLabel: true}
     });
