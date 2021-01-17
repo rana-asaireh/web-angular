@@ -6,8 +6,6 @@ import { ModalComponent } from 'src/app/shared/components/modal/modal.component'
 import { ALERT_TYPES } from 'src/app/shared/components/alert/alert.component';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from 'src/app/shared/services/current-user/current-user.service';
-
-
 @Component({
 	selector: 'hyr-users-list',
 	templateUrl: './users-list.component.html',
@@ -101,7 +99,7 @@ export class UsersListComponent implements OnInit {
 				this.loading = false;
 			});
 	}
-	submitSearch($event: {query: any, filter: FilterStatusOptions}) {
+	submitSearch($event: {query: any, filter: FilterStatusOptions}): void {
 		this.searchQuery.query = $event.query;
 		this.searchQuery.status = $event.filter;
 		this.searchLoading = true;

@@ -16,7 +16,7 @@ export class PaginationComponent implements OnChanges {
 	ngOnChanges(changes: SimpleChanges): void {}
 
 	pageChange(event: any): void {
-		if (this.page != event) {
+		if (this.page !== event) {
 			this.page = event;
 			this.valueChange.emit(this.page + '');
 		}

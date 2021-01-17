@@ -1,7 +1,7 @@
-import { of } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import {UsersService} from './users.service';
 export class MockUsersService extends UsersService{
-    getUsersList() {
+    getUsersList(): Observable<any> {
         return of(
             {
                 "docs": [
