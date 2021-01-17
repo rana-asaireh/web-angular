@@ -10,6 +10,9 @@
 	"employees": {},
 	"interview": {},
 	"registration": {},
+	"settings": {},
+	"landing": {},
+	"page": {},
 	"login": {
 		"email": "Email",
 		"password": "Password",
@@ -38,9 +41,6 @@
 		"password_updated_successfully": "Your password has been updated successfully",
 		"go_to_login": "Go To Login"
 	},
-	"settings": {},
-	"landing": {},
-	"page": {},
 	"validation": {
 		"is_required": "Required Field",
 		"should_less_than": "should be less than",

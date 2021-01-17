@@ -19,14 +19,14 @@ export class ResetPasswordFormComponent implements OnInit {
         key: 'password',
         type:'password',
         label: 'reset_password.password',
-        validation: { required: true },
+        validation: { required: true, min: 5 },
         config: {hideTopLabel: true}
     });
     confirmPassword: InputBase<string> = new TextBox({
         key: 'confirmPassword',
         type:'password',
         label: 'reset_password.confirm_password',
-        validation: {required: true, shouldMatch: 'password'},
+        validation: {required: true, shouldMatch: 'password', min: 5},
         config: {hideTopLabel: true}
     });
     formData = {};
@@ -41,14 +41,8 @@ export class ResetPasswordFormComponent implements OnInit {
     // on submit reset password form will send the data to reset password page
     onSubmit = () => {
         this.errorMsg = '';
-
-        if (this.form.controls.confirmPassword.value === this.form.controls.password.value) {
-            this.isLoading = true;
-            this.formData = this.form.value;
-            this.formSubmitted.emit(this.formData);
-        }
-        else {
-            this.errorMsg = 'confirm_not_match_password';
-        }
+        this.isLoading = true;
+        this.formData = this.form.value;
+        this.formSubmitted.emit(this.formData);
     }
 }
