@@ -11,6 +11,9 @@ import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { CreateTranslateLoader } from './shared/services/create-translate-loader.service';
+import ar from '@angular/common/locales/ar';
+import { registerLocaleData } from '@angular/common';
+registerLocaleData(ar)
 
 @NgModule({
 	declarations: [AppComponent],

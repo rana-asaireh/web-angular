@@ -5,6 +5,9 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from 'src/app/shared/components/modal/modal.component';
 import { ALERT_TYPES } from 'src/app/shared/components/alert/alert.component';
 import { TranslateService } from '@ngx-translate/core';
+import { CurrentUserService } from 'src/app/shared/services/current-user/current-user.service';
+
+
 @Component({
 	selector: 'hyr-users-list',
 	templateUrl: './users-list.component.html',
@@ -15,6 +18,7 @@ export class UsersListComponent implements OnInit {
 	alertMessage = '';
 	alertType = ALERT_TYPES.SUCCESS;
 	loading = false;
+	currentLocale = 'en';
 	pagination = {
 		page: 1,
 		pageSize: 1,
@@ -29,8 +33,10 @@ export class UsersListComponent implements OnInit {
 		private usersService: UsersService,
 		public modalService: NgbModal,
 		public translateService: TranslateService,
+		private currentUserService: CurrentUserService
 	) {}
 	ngOnInit(): void {
+		this.currentLocale = this.currentUserService.getCurrentLanguage();
 		this.loading = true;
 		this.usersService.getUsersList({ page: 1 }).subscribe(
 			(res: UsersListInterface) => {
