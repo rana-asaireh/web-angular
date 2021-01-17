@@ -23,10 +23,10 @@
 			{{ input.label | translate}} {{'validation.should_more_than' | translate}} {{ input.validation?.min }}
 		</div>
 		<div *ngIf="(form.dirty || form.touched) &&
-				input.validation!.shouldMatch &&
+				input.validation?.shouldMatch &&
 				form!.controls[input.key].value &&
-				form!.controls[input.key].value !== form!.controls[input!.validation!.shouldMatch].value">
-			{{'validation.should_match' | translate}} {{input.validation!.shouldMatch | translate}}
+				form!.controls[input.key].value !== form!.controls[input.validation?.shouldMatch].value">
+			{{'validation.should_match' | translate}} {{input.validation?.shouldMatch | translate}}
 		</div>
 	</div>
 </div>
