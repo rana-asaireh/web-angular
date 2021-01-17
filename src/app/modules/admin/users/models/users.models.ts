@@ -12,11 +12,17 @@ export interface UserInterface {
 	phone_number?: string;
 	roles: Role[];
 	last_login_date?: string;
+	deleted: boolean;
+	type: string;
+	middle_name: string;
 }
 
 export interface Role {
 	_id: string;
 	name: string;
+	permissions: any
+	deleted: boolean;
+	
 }
 
 export interface FilterOptions {
