@@ -1,6 +1,9 @@
 <div class="h-100 bg-gray">
 	<hyr-header></hyr-header>
-	<hyr-left-nav></hyr-left-nav>
-
-	<router-outlet></router-outlet>
+	<div class="d-flex w-100 h-100">
+		<hyr-left-nav class="d-none d-sm-block"></hyr-left-nav>
+		<div class="w-100 px-3">
+			<router-outlet></router-outlet>
+		</div>
+	</div>
 </div>

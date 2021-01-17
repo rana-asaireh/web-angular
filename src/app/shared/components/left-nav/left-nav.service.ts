@@ -10,7 +10,7 @@ export class LeftNavService {
 		return [
 			{
 				section: 'dashboard',
-				icon: 'insert_chart_outlined',
+				icon: '<span class="material-icons">insert_chart_outlined</span>',
 				link: 'dashboard',
 				children: [
 					{
@@ -21,7 +21,7 @@ export class LeftNavService {
 			},
 			{
 				section: 'jobs',
-				icon: 'work_outline',
+				icon: '<span class="material-icons">work_outline</span>',
 				link: 'jobs',
 				children: [
 					{
@@ -32,7 +32,7 @@ export class LeftNavService {
 			},
 			{
 				section: 'candidates',
-				svg: 'assets/svg-icons/icon-candidates.svg',
+				icon: '',
 				link: 'candidates',
 				children: [
 					{
@@ -43,7 +43,7 @@ export class LeftNavService {
 			},
 			{
 				section: 'call',
-				svg: 'assets/svg-icons/call',
+				icon: '<span class="material-icons">call</span>',
 				link: 'call',
 				children: [
 					{
@@ -54,7 +54,7 @@ export class LeftNavService {
 			},
 			{
 				section: 'centre',
-				svg: 'assets/svg-icons/centre',
+				icon: '<span class="material-icons">centre</span>',
 				link: 'centre',
 				children: [
 					{
@@ -65,7 +65,7 @@ export class LeftNavService {
 			},
 			{
 				section: 'agency',
-				svg: 'assets/svg-icons/agency',
+				icon: '<span class="material-icons">agency</span>',
 				link: 'agency',
 				children: [
 					{
@@ -76,7 +76,7 @@ export class LeftNavService {
 			},
 			{
 				section: 'employees',
-				svg: 'assets/svg-icons/employees',
+				icon: '<span class="material-icons">employees</span>',
 				link: 'employees',
 				children: [
 					{
@@ -87,7 +87,7 @@ export class LeftNavService {
 			},
 			{
 				section: 'interview',
-				svg: 'assets/svg-icons/interview',
+				icon: '<span class="material-icons">interview</span>',
 				link: 'interview',
 				children: [
 					{
@@ -98,7 +98,7 @@ export class LeftNavService {
 			},
 			{
 				section: 'registration',
-				svg: 'assets/svg-icons/registration',
+				icon: '<span class="material-icons">registration</span>',
 				link: 'registration',
 				children: [
 					{
@@ -109,7 +109,7 @@ export class LeftNavService {
 			},
 			{
 				section: 'login',
-				svg: 'assets/svg-icons/login',
+				icon: '<span class="material-icons">login</span>',
 				link: 'login',
 				children: [
 					{
@@ -120,20 +120,16 @@ export class LeftNavService {
 			},
 			{
 				section: 'settings',
-				icon: 'settings',
-				link: 'settings',
+				icon: '<span class="material-icons">settings</span>',
+				link: '/admin/users',
 				children: [
-					{
-						title: 'sub section',
-						link: '',
-					},
 					{
 						title: 'User Roles ',
 						link: '',
 					},
 					{
 						title: 'Users Organizational ',
-						link: '',
+						link: './users',
 					},
 					{
 						title: 'Structure ',
@@ -141,7 +137,7 @@ export class LeftNavService {
 					},
 					{
 						title: 'Dropdown Values ',
-						link: '',
+						link: '/admin/dropdown-values',
 					},
 					{
 						title: 'Logo & Theme ',
@@ -203,7 +199,7 @@ export class LeftNavService {
 			},
 			{
 				section: 'landing',
-				svg: 'assets/svg-icons/landing',
+				icon: '<span class="material-icons">landing</span>',
 				link: 'landing',
 				children: [
 					{
@@ -214,7 +210,7 @@ export class LeftNavService {
 			},
 			{
 				section: 'page',
-				svg: 'assets/svg-icons/page',
+				icon: '<span class="material-icons">page</span>',
 				link: 'page',
 				children: [
 					{
@@ -225,7 +221,7 @@ export class LeftNavService {
 			},
 			{
 				section: 'validation',
-				svg: 'assets/svg-icons/validation',
+				icon: '<span class="material-icons">validation</span>',
 				link: 'validation',
 				children: [
 					{
@@ -236,7 +232,7 @@ export class LeftNavService {
 			},
 			{
 				section: 'others',
-				svg: 'assets/svg-icons/others',
+				icon: '<span class="material-icons">others</span>',
 				link: 'others',
 				children: [
 					{

@@ -6,10 +6,10 @@
 				[routerLink]="section.link"
 				class="text-body p-0 d-flex justify-content-center align-items-center"
 			>
-				<span class="material-icons d-flex align-items-center justify-content-center">{{ section.icon }}</span>
+				<span class="d-flex align-items-center justify-content-center" [innerHTML]="section.icon"></span>
 			</a>
 			<ng-template ngbNavContent>
-				<a [href]="child.link" *ngFor="let child of section.children" class="text-body p-0 pb-5">
+				<a [routerLink]="child.link" *ngFor="let child of section.children" class="text-body p-0 pb-5">
 					{{ child.title }}
 				</a>
 			</ng-template>
