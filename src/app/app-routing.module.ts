@@ -18,14 +18,9 @@ const routes: Routes = [
 		path: 'admin',
 		component: AdminLayoutComponent,
 		canActivate: [AuthenticatedGuard],
-		children: [{ path: '', loadChildren: () => import('./modules/admin/admin.module').then(m => m.AdminModule) }],
-	},
-	{
-		path: 'settings',
-		component: AdminLayoutComponent,
-		canActivate: [AuthenticatedGuard],
 		children: [
-			{ path: '', loadChildren: () => import('./modules/settings/settings.module').then(m => m.SettingsModule) }
+			{ path: '', loadChildren: () => import('./modules/admin/admin.module').then(m => m.AdminModule) },
+			{ path: 'settings', loadChildren: () => import('./modules/settings/settings.module').then(m => m.SettingsModule) }
 		],
 	},
 	{ path: '', redirectTo: '/admin', pathMatch: 'full' },
