@@ -1,7 +1,7 @@
 @import 'variables';
 
 /* Font sizes */
-@for $i from 8 to 60 {
+@for $i from 8 to 66 {
 	.fs-#{$i} {
 		font-size: $i + px !important;
 	}
@@ -32,6 +32,15 @@
 }
 .overflow-x-hidden {
 	overflow-x: hidden;
+}
+ngb-pagination {
+	.page-item {
+		&.active {
+			.page-link {
+				border-radius: 4px;
+			}
+		}
+	}
 }
 .gray-text {
 	color: $text-color;

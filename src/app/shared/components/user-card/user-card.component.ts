@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CurrentUserService } from 'src/app/shared/services/current-user/current-user.service';
-import { User } from '../../models/User';
+import { User } from '../../models/user.model';
 
 @Component({
 	selector: 'hyr-user-card',
