@@ -1,6 +1,11 @@
 @import 'src/app/styles/variables';
 
+$card-title: #2d2f39;
+$card-buttons-border-color: #cfd8e8;
+$card-user-role-title: #2b2e41;
+$card-user-role-text: #0844a6;
 $line-height-base: 1px;
+
 .user-list-container {
 	&-header {
 		background: $page-heading-bg-color;

@@ -1,9 +1,7 @@
 @import 'src/app/styles/variables';
 
 ngb-pagination ::ng-deep ul > li:not(.active) > a {
-
     background-color: transparent !important;
-    
 }
 
 ngb-pagination ::ng-deep ul > li.disabled{ 

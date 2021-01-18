@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { UsersService } from '../services/users.service';
-import { UsersListInterface, UserInterface, FilterStatusOptions } from 'src/app/shared/models/user.model';
+import { UsersList, User, FilterStatusOptions } from 'src/app/shared/models/user.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from 'src/app/shared/components/modal/modal.component';
 import { ALERT_TYPES } from 'src/app/shared/components/alert/alert.component';
@@ -12,7 +12,7 @@ import { CurrentUserService } from 'src/app/shared/services/current-user/current
 	styleUrls: ['./users-list.component.scss'],
 })
 export class UsersListComponent implements OnInit {
-	usersList: UsersListInterface = { page: 0, limit: 0, totalDocs: 0 };
+	usersList: UsersList = { page: 0, limit: 0, totalDocs: 0 };
 	alertMessage = '';
 	alertType = ALERT_TYPES.SUCCESS;
 	loading = false;
@@ -37,7 +37,7 @@ export class UsersListComponent implements OnInit {
 		this.currentLocale = this.currentUserService.getCurrentLanguage();
 		this.loading = true;
 		this.usersService.getUsersList({ page: 1 }).subscribe(
-			(res: UsersListInterface) => {
+			(res: UsersList) => {
 				this.loading = false;
 				this.usersList = res;
 				this.setPagination(res.page, res.totalDocs, res.limit);
@@ -50,7 +50,7 @@ export class UsersListComponent implements OnInit {
 			},
 		);
 	}
-	async deleteModal(user: UserInterface): Promise<void> {
+	async deleteModal(user: User): Promise<void> {
 		const name = user.first_name + ' ' + user.last_name;
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 
@@ -72,7 +72,7 @@ export class UsersListComponent implements OnInit {
 							this.loading = false;
 						},
 						() => {
-							this.usersService.getUsersList({ page: 1 }).subscribe((res: UsersListInterface) => {
+							this.usersService.getUsersList({ page: 1 }).subscribe((res: UsersList) => {
 								this.setPagination(1, res.totalDocs, res.limit);
 								this.usersList = res;
 							});
@@ -94,7 +94,7 @@ export class UsersListComponent implements OnInit {
 		this.loading = true;
 		this.usersService
 			.getUsersList({ page: event, email: this.searchQuery.query, status: this.searchQuery.status })
-			.subscribe((res: UsersListInterface) => {
+			.subscribe((res: UsersList) => {
 				this.usersList = res;
 				this.loading = false;
 			});
@@ -105,7 +105,7 @@ export class UsersListComponent implements OnInit {
 		this.searchLoading = true;
 		this.usersService
 			.getUsersList({ email: $event.query, status: $event.filter })
-			.subscribe((res: UsersListInterface) => {
+			.subscribe((res: UsersList) => {
 				this.setPagination(1, res.totalDocs, res.limit);
 				this.usersList = res;
 				this.searchLoading = false;

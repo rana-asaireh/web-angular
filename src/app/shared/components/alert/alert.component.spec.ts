@@ -23,7 +23,7 @@ describe('AlertComponent', () => {
 	});
 
 	it('should have success message', () => {
-		expect(component.successMessage).toBeDefined();
+		expect(component.message).toBeDefined();
 	});
 
 	it('should have alert type', () => {

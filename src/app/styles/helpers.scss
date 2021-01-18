@@ -21,10 +21,12 @@
 	border-radius: 4px;
 }
 
-.page-item { 
-	&.active { 
-		.page-link {
-			border-radius: 4px;
+ngb-pagination {
+	.page-item { 
+		&.active { 
+			.page-link {
+				border-radius: 4px;
+			}
 		}
-	}
+	}	
 }

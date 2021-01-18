@@ -16,8 +16,8 @@
 		</div>
 	</div>
 
-	<hyr-alert *ngIf="alertMessage" [alertType]="alertType" [successMessage]="alertMessage" class=""></hyr-alert>
-	<div *ngIf="!usersList || !usersList.docs" class="row align-items-center justify-content-center h-100">
+	<hyr-alert *ngIf="alertMessage" [alertType]="alertType" [message]="alertMessage" class=""></hyr-alert>
+	<div *ngIf="!usersList || !usersList.docs" class="align-items-center justify-content-center h-100">
 		<div class="create-user align-middle text-center">
 			<div class="create-user-section">
 				<div class="material-icons fs-65 text-primary">people</div>
@@ -32,12 +32,12 @@
 			</div>
 		</div>
 	</div>
-	<div *ngFor="let user of usersList.docs" class="d-flex p-2 card user-card mb-2 p-4">
+	<div *ngFor="let user of usersList.docs" class="d-flex card user-card mb-2 p-4">
 		<div class="card-body p-0">
 			<div class="d-flex justify-content-between user-info">
 				<div class="user-info-content align-items-start">
 					<div class="card-title text-capitalize mb-1">
-						{{ user.first_name + ' ' + user.last_name }}
+						{{ user | fullName }}
 					</div>
 					<div class="card-text mb-1">{{ user.email }}</div>
 					<div class="card-text mb-1">{{ user.phone_number }}</div>
