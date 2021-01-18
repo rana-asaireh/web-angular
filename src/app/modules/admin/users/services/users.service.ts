@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, of } from 'rxjs';
 import { apiPaths } from 'src/app/shared/api-paths';
-import { FilterOptions, FilterStatusOptions } from '../models/users.models';
+import { FilterOptions, FilterStatusOptions } from 'src/app/shared/models/user.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -17,8 +17,18 @@ export class UsersService {
 			}`,
 		);
 	}
+	getUserData(_id: string): Observable<any> {
+		return this.http.get(`${apiPaths.admin.users.find}/${_id}`);
+	}
+
+	createUser(data: {}): Observable<any> {
+		return this.http.post(`${apiPaths.admin.users.create}`, data);
+	}
 
 	deleteUser(id: string): Observable<any> {
 		return this.http.delete(`${apiPaths.admin.users.delete}/${id}`);
+	}
+	getRolesList(): Observable<any> {
+		return this.http.get(`${apiPaths.admin.roles}`);
 	}
 }
