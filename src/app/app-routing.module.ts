@@ -25,7 +25,7 @@ const routes: Routes = [
 		component: AdminLayoutComponent,
 		canActivate: [AuthenticatedGuard],
 		children: [
-			{ path: '', loadChildren: () => import('./modules/settings/settings.module').then(m => m.SettingsModule) }
+			{ path: '/settings', loadChildren: () => import('./modules/settings/settings.module').then(m => m.SettingsModule) }
 		],
 	},
 	{ path: '', redirectTo: '/admin', pathMatch: 'full' },
