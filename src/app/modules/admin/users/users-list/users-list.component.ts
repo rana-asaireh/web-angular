@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { UsersService } from '../services/users.service';
-import { UsersListInterface, UserInterface, FilterStatusOptions } from '../models/users.models';
+import { UsersListInterface, UserInterface, FilterStatusOptions } from 'src/app/shared/models/user.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from 'src/app/shared/components/modal/modal.component';
 import { ALERT_TYPES } from 'src/app/shared/components/alert/alert.component';
