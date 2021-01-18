@@ -17,6 +17,7 @@ $blue: #3177f6;
 $light: #f1f2f4;
 $gray-800: #343a40;
 $dark: $gray-800;
+$link-hover-color: $headings-color;
 
 $theme-colors: () !default;
 
@@ -52,6 +53,7 @@ $box-shadow: 0.0625rem 0.0625rem 0.125rem $black;
 $box-shadow-sm: $box-shadow;
 $box-shadow-lg: $box-shadow;
 $light-shadow: 0px 3px 30px rgba(0, 0, 0, 0.06);
+
 //border
 $border-width: 1px;
 $border: $border-width solid $border-color;
@@ -59,3 +61,10 @@ $border: $border-width solid $border-color;
 $header-height: 86px;
 $navbar-padding-y: 18px;
 $navbar-padding-x: 22px;
+
+//nav
+$navbar-light-brand-hover-color: $headings-color;
+$navbar-light-hover-color: $headings-color;
+$navbar-light-active-color: $headings-color;
+$navbar-dark-hover-color: $headings-color;
+$navbar-dark-active-color: $headings-color;

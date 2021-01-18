@@ -9,10 +9,12 @@ import { LeftNavService } from './left-nav.service';
 })
 export class LeftNavComponent implements OnInit {
 	leftNavSections: LeftNavItem[] = [];
+	currentUrl: string = '';
 
 	constructor(private leftNavService: LeftNavService) {}
 
 	ngOnInit(): void {
 		this.leftNavSections = this.leftNavService.getLeftNavSections();
+		this.currentUrl = location.pathname;
 	}
 }

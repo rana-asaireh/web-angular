@@ -14,7 +14,7 @@ export class LeftNavService {
 				link: 'dashboard',
 				children: [
 					{
-						title: 'sub section',
+						title: 'dashboard sub section',
 						link: '',
 					},
 				],
@@ -25,7 +25,7 @@ export class LeftNavService {
 				link: 'jobs',
 				children: [
 					{
-						title: 'sub section',
+						title: 'jobs sub section',
 						link: '',
 					},
 				],
@@ -36,7 +36,7 @@ export class LeftNavService {
 				link: 'candidates',
 				children: [
 					{
-						title: 'sub section',
+						title: 'candidates sub section',
 						link: '',
 					},
 				],
@@ -47,7 +47,7 @@ export class LeftNavService {
 				link: 'call',
 				children: [
 					{
-						title: 'sub section',
+						title: 'call sub section',
 						link: '',
 					},
 				],
@@ -58,7 +58,7 @@ export class LeftNavService {
 				link: 'centre',
 				children: [
 					{
-						title: 'sub section',
+						title: 'centre sub section',
 						link: '',
 					},
 				],
@@ -69,7 +69,7 @@ export class LeftNavService {
 				link: 'agency',
 				children: [
 					{
-						title: 'sub section',
+						title: 'agency sub section',
 						link: '',
 					},
 				],
@@ -80,7 +80,7 @@ export class LeftNavService {
 				link: 'employees',
 				children: [
 					{
-						title: 'sub section',
+						title: 'employees sub section',
 						link: '',
 					},
 				],
@@ -91,7 +91,7 @@ export class LeftNavService {
 				link: 'interview',
 				children: [
 					{
-						title: 'sub section',
+						title: 'interview sub section',
 						link: '',
 					},
 				],
@@ -102,7 +102,7 @@ export class LeftNavService {
 				link: 'registration',
 				children: [
 					{
-						title: 'sub section',
+						title: 'registration sub section',
 						link: '',
 					},
 				],
@@ -113,7 +113,7 @@ export class LeftNavService {
 				link: 'login',
 				children: [
 					{
-						title: 'sub section',
+						title: 'login sub section',
 						link: '',
 					},
 				],
@@ -203,7 +203,7 @@ export class LeftNavService {
 				link: 'landing',
 				children: [
 					{
-						title: 'sub section',
+						title: 'landing sub section',
 						link: '',
 					},
 				],
@@ -214,7 +214,7 @@ export class LeftNavService {
 				link: 'page',
 				children: [
 					{
-						title: 'sub section',
+						title: 'page sub section',
 						link: '',
 					},
 				],
@@ -225,7 +225,7 @@ export class LeftNavService {
 				link: 'validation',
 				children: [
 					{
-						title: 'sub section',
+						title: 'validation sub section',
 						link: '',
 					},
 				],
@@ -236,7 +236,7 @@ export class LeftNavService {
 				link: 'others',
 				children: [
 					{
-						title: 'sub section',
+						title: 'others sub section',
 						link: '',
 					},
 				],

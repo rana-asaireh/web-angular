@@ -2,8 +2,16 @@
 .left-nav {
 	width: 410px;
 	max-width: 410px;
+	.top-ul {
+		width: 96px;
+	}
 	.sub-nav {
 		width: calc(100% - 96px);
+		a {
+			&:hover {
+				color: $headings-color !important;
+			}
+		}
 	}
 }
 
