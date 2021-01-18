@@ -31,7 +31,7 @@ registerLocaleData(ar)
 				useFactory: CreateTranslateLoader.createTranslateLoader,
 				deps: [HttpClient],
 			},
-			defaultLanguage: 'ar',
+			defaultLanguage: 'en',
 		}),
 	],
 	providers: [],

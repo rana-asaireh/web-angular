@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { InputBase } from './input-base';
 import { FormControl, FormGroup } from '@angular/forms';
 
@@ -12,6 +12,7 @@ export class FormInputComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({
 		input: new FormControl(''),
 	});
+	@Output() updated = new EventEmitter<any>();
 
 	constructor() {
 		this.input = {
@@ -32,6 +33,10 @@ export class FormInputComponent implements OnInit {
 		}
 
 		return false;
+	}
+
+	inputUpdated(event: any): void {
+		this.updated.emit(event);
 	}
 
 	ngOnInit(): void {}

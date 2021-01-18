@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { CheckboxComponent } from './checkbox.component';
+import {TranslateModule} from '@ngx-translate/core';
 
 describe('CheckboxComponent', () => {
 	let component: CheckboxComponent;
@@ -9,6 +10,7 @@ describe('CheckboxComponent', () => {
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
 			declarations: [CheckboxComponent],
+			imports: [TranslateModule.forRoot(),]
 		}).compileComponents();
 	});
 
