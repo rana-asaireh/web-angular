@@ -4,6 +4,7 @@
 		[multiple]="input?.config?.multiple"
 		[(ngModel)]="menuModel"
 		[formControlName]="input.key"
+		[ngClass]="input.config?.classes"
 		[selectableGroup]="true"
 	>
 		<ng-option *ngFor="let input of input.options" [value]="input.key">{{ input.value }}</ng-option>

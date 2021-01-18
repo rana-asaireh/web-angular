@@ -1,6 +1,11 @@
 <div class="h-100 bg-gray">
 	<hyr-header></hyr-header>
-	<hyr-left-nav></hyr-left-nav>
-
-	<router-outlet></router-outlet>
+	<div class="row no-gutters h-100">
+		<div class="col">
+			<hyr-left-nav></hyr-left-nav>
+		</div>
+		<div class="col-9 mt-4 mx-3">
+			<router-outlet></router-outlet>
+		</div>
+	</div>
 </div>

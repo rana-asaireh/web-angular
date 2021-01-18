@@ -49,9 +49,19 @@
 		"should_match": "يجب ان يطابق"
 	},
 	"others": {
-		"submit": "ارسال"
+		"submit": "ارسال",
+		"update": "تحديث",
+		"remove": "حذف",
+		"upload": "تحميل"
 	},
-	"settings": {},
+	"settings": {
+		"logo_theme": "الشعار و القالب",
+		"primary_color": "اللون الاساسي",
+		"secondary_color": "اللون الثانوي",
+		"heading_color": "لون العناوين",
+		"text_color": "لون النصوص",
+		"change_logo" : "تغير الشعار"
+	},
 	"landing": {},
 	"page": {}
 }

@@ -1,0 +1,54 @@
+<form (ngSubmit)="onSubmit()" [formGroup]="form" >
+    <section class="bg-white p-4 primary-border border-top-0">
+        <div class="row justify-content-between">
+            <div class="col-md-6">
+                <div class="col-md-6 px-0 mb-3">
+                    <hyr-form-input [input]="avatar" [form]="form" id="avatar"></hyr-form-input>
+                </div>
+                <div class="row no-gutters my-5 fs-14">
+                    <div class="col-md-5 mb-3 mx-1">
+                        <hyr-input-color [colorInput]="primaryColor" [form]="form"></hyr-input-color>
+                    </div>
+                    <div class="col-12 col-md-5 mb-3 mx-1">
+                        <hyr-input-color [colorInput]="secondaryColor" [form]="form"></hyr-input-color>
+                    </div>
+                    <div class="col-12 col-md-5 mx-1">
+                        <hyr-input-color [colorInput]="headingColor" [form]="form"></hyr-input-color>
+                    </div>
+                    <div class="col-12 col-md-5 mx-1">
+                        <hyr-input-color [colorInput]="textColor" [form]="form"></hyr-input-color>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 colors-hint-container p-4">
+                <div class="mb-1">
+                    <h6 class="gray-text-600">{{'settings.primary_color' | translate}}</h6>
+                    <p class="gray-text fs-13">Active Background, Hover Color, Buttons, Icons And Links</p>
+                </div>
+                <div class="mb-1">
+                    <h6 class="gray-text-600">{{'settings.secondary_color' | translate}}</h6>
+                    <p class="gray-text fs-13">Background And Buttons</p>
+                </div>
+                <div class="mb-1">
+                    <h6 class="gray-text-600">{{'settings.heading_color' | translate}}</h6>
+                    <p class="gray-text fs-13">Text Heading Color</p>
+                </div>
+                <div class="mb-1">
+                    <h6 class="gray-text-600">{{'settings.text_color' | translate}}</h6>
+                    <p class="gray-text fs-13">Global Text Colors</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="px-4 py-5 primary-border border-top-0">
+        <hyr-button
+            label="{{'others.update' | translate}}"
+            type="submit"
+            class="my-2"
+            id="submit-btn"
+            [loading]="isLoading"
+            [classes]="'btn-primary w-100'"
+            [disabled]="isLoading"
+        ></hyr-button>
+    </div>
+</form>

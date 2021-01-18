@@ -6,6 +6,7 @@
 		   [formControlName]="input['key']"
 		   [placeholder]="input['label'] | translate"
 		   aria-label="text-box"
+		   [ngClass]="input.config?.classes"
 		   (keyup)="keyup($event)"
 		   aria-describedby="ats-text-input">
 	<!--    <span class="input-group-text" id="basic-addon1" *ngIf="input['addonLabel']">-->

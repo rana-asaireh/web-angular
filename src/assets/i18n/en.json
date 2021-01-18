@@ -2,17 +2,6 @@
 	"dashboard": {
 		"add_new_role": "Add new Role"
 	},
-	"jobs": {},
-	"candidates": {},
-	"call": {},
-	"centre": {},
-	"agency": {},
-	"employees": {},
-	"interview": {},
-	"registration": {},
-	"settings": {},
-	"landing": {},
-	"page": {},
 	"login": {
 		"email": "Email",
 		"password": "Password",
@@ -52,6 +41,27 @@
 		"should_match": "Should be matched with"
 	},
 	"others": {
-		"submit": "Submit"
-	}
+		"submit": "Submit",
+		"update": "Update",
+		"remove": "Remove",
+		"upload": "Upload"
+	},
+	"jobs": {},
+	"candidates": {},
+	"call": {},
+	"centre": {},
+	"agency": {},
+	"employees": {},
+	"interview": {},
+	"registration": {},
+	"settings": {
+		"logo_theme": "Logo & theme",
+		"primary_color": "Primary Color",
+		"secondary_color": "Secondary Color",
+		"heading_color": "Heading Color",
+		"text_color": "Text Color",
+		"change_logo" : "Change Logo"
+	},
+	"landing": {},
+	"page": {}
 }
