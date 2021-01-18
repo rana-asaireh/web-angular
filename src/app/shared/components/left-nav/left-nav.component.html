@@ -15,13 +15,7 @@
 				<span class="d-flex align-items-center justify-content-center w-100" [innerHTML]="section.icon"></span>
 			</a>
 			<ng-template ngbNavContent>
-				<a
-					[routerLink]="child.link"
-					*ngFor="let child of section.children"
-					class="text-body p-0 pb-5 w-100 d-flex fs-16"
-				>
-					{{ child.title }}
-				</a>
+				<hyr-left-nav-child [section]="section"></hyr-left-nav-child>
 			</ng-template>
 		</li>
 	</ul>

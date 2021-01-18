@@ -7,21 +7,18 @@
 	}
 	.sub-nav {
 		width: calc(100% - 96px);
-		a {
-			&:hover {
-				color: $headings-color !important;
-			}
-		}
 	}
 }
 
 .material-icons {
-	width: 48px;
-	height: 48px;
-	border-radius: 5px;
-	&:hover {
-		background-color: $primary;
-		color: $white;
+	&:not(.minimal) {
+		width: 48px;
+		height: 48px;
+		border-radius: 5px;
+		&:hover {
+			background-color: $primary;
+			color: $white;
+		}
 	}
 }
 

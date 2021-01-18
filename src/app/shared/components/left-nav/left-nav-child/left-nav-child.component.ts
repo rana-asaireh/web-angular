@@ -1,0 +1,22 @@
+import { Component, Input, OnInit } from '@angular/core';
+import { LeftNavChild, LeftNavItem } from 'src/app/shared/models/LeftNavItems';
+
+@Component({
+	selector: 'hyr-left-nav-child',
+	templateUrl: './left-nav-child.component.html',
+	styleUrls: ['./left-nav-child.component.scss'],
+})
+export class LeftNavChildComponent implements OnInit {
+	@Input() section: LeftNavItem | LeftNavChild | null = null;
+	constructor() {}
+
+	ngOnInit(): void {}
+
+	isWithChildren(child: LeftNavChild): boolean {
+		return !!(child.children && child.children.length);
+	}
+	toggleChild($event: MouseEvent, child: LeftNavChild): void {
+		$event.stopPropagation();
+		child.expanded = !child.expanded;
+	}
+}

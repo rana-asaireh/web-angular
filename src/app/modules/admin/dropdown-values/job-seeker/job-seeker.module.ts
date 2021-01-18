@@ -2,9 +2,11 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 import { JobSeekerComponent } from './job-seeker.component';
+import { RouterModule } from '@angular/router';
+import { SharedModule } from 'src/app/shared/shared.module';
 
 @NgModule({
 	declarations: [JobSeekerComponent],
-	imports: [CommonModule],
+	imports: [CommonModule, RouterModule, SharedModule],
 })
-export class DropdownValuesModule {}
+export class JobSeekerModule {}

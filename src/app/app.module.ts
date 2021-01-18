@@ -36,8 +36,5 @@ import { CreateTranslateLoader } from './shared/services/create-translate-loader
 	bootstrap: [AppComponent],
 })
 export class AppModule {
-	constructor() {
-
-	}
-
+	constructor() {}
 }

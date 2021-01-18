@@ -138,6 +138,38 @@ export class LeftNavService {
 					{
 						title: 'Dropdown Values ',
 						link: '/admin/dropdown-values',
+						children: [
+							{
+								title: 'Job Seeker ',
+								link: '/admin/dropdown-values/job-seeker',
+								children: [
+									{
+										title: 'Sectors ',
+										link: '/admin/dropdown-values/job-seeker/sectors',
+									},
+									{
+										title: 'Functional Area ',
+										link: '/admin/dropdown-values/job-seeker/functional-area',
+									},
+									{
+										title: 'Country & City ',
+										link: '/admin/dropdown-values/job-seeker/country-city',
+									},
+									{
+										title: 'Education Levels ',
+										link: '/admin/dropdown-values/job-seeker/education-levels',
+									},
+									{
+										title: 'Universities ',
+										link: '/admin/dropdown-values/job-seeker/universities',
+									},
+									{
+										title: 'Study Majors',
+										link: '/admin/dropdown-values/job-seeker/study-majors',
+									},
+								],
+							},
+						],
 					},
 					{
 						title: 'Logo & Theme ',

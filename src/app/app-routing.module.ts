@@ -10,9 +10,7 @@ const routes: Routes = [
 	{
 		path: 'auth',
 		component: UnauthenticatedLayoutComponent,
-		children: [
-			{ path: '', loadChildren: () => import('./modules/auth/auth.module').then(m => m.AuthModule) }
-			],
+		children: [{ path: '', loadChildren: () => import('./modules/auth/auth.module').then(m => m.AuthModule) }],
 	},
 	{
 		path: 'admin',

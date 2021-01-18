@@ -24,6 +24,7 @@ import { UserCardComponent } from './components/user-card/user-card.component';
 import { FullNamePipe } from './pipes/full-name.pipe';
 import { LeftNavComponent } from './components/left-nav/left-nav.component';
 import { RouterModule } from '@angular/router';
+import { LeftNavChildComponent } from './components/left-nav/left-nav-child/left-nav-child.component';
 
 const components = [
 	TextBoxComponent,
@@ -42,6 +43,7 @@ const components = [
 	LogoComponent,
 	FullNamePipe,
 	LeftNavComponent,
+	LeftNavChildComponent,
 ];
 
 @NgModule({

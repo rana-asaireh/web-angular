@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { LeftNavItem } from '../../models/LeftNavItems';
+import { LeftNavChild, LeftNavItem } from '../../models/LeftNavItems';
 import { LeftNavService } from './left-nav.service';
 
 @Component({
