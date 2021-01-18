@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '../../input-base';
 @Component({
@@ -10,7 +10,7 @@ export class TextBoxComponent implements OnInit {
 
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
-
+	@Output() inputUpdated = new EventEmitter<any>();
 	constructor() {
 		this.input = {
 			value: '',
@@ -22,6 +22,10 @@ export class TextBoxComponent implements OnInit {
 			options: [],
 			config: {},
 		};
+	}
+
+	keyup = (event: any) => {
+		this.inputUpdated.emit(event);
 	}
 
 	ngOnInit(): void {}

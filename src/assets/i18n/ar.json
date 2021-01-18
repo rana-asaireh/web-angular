@@ -2,6 +2,26 @@
 	"dashboard": {
 		"add_new_role": "اضف دور جديد"
 	},
+	"jobs": {},
+	"candidates": {},
+	"call": {},
+	"centre": {},
+	"agency": {},
+	"employees": {},
+	"interview": {},
+	"registration": {},
+	"login": {
+		"email": "البريد الالكتروني",
+		"password": "الرمز السري",
+		"enter_your_email": "ادخل بريدك الالكتروني",
+		"enter_your_password": "ادخل الرمز السري",
+		"remember_me": "تذكرني",
+		"forget_password": "نسيت كلمة المرور",
+		"sign_in": "تسجيل دخول",
+		"cancel": "الغاء",
+		"dont_have_account": "لا تمتلك حساب؟",
+		"sign_up": "انشىء حساب جديد"
+	},
 	"forget_password": {
 		"forget_password": "نسيت كلمة المرور",
 		"your_email": " بريدك الالكتروني",
@@ -24,30 +44,12 @@
 		"should_more_than": "يجب ان يكون اكثر من",
 		"invalid_credentials": "بيانات الدخول غير صحيحة",
 		"error_happened_try_again": "لقد حدث خطأ ما يرجى المحاولة مرة اخرى",
-		"email_should_be_valid_syntax": "يجب أن يكون بريد الكتروني صحيح"
+		"email_should_be_valid_syntax": "يجب أن يكون بريد الكتروني صحيح",
+		"confirm_not_match_password": "يجب أن يتطابق مع كلمة المرور",
+		"should_match": "يجب ان يطابق"
 	},
 	"others": {
 		"submit": "ارسال"
-	},
-	"jobs": {},
-	"candidates": {},
-	"call": {},
-	"centre": {},
-	"agency": {},
-	"employees": {},
-	"interview": {},
-	"registration": {},
-	"login": {
-		"email": "البريد الالكتروني",
-		"password": "الرمز السري",
-		"enter_your_email": "ادخل بريدك الالكتروني",
-		"enter_your_password": "ادخل الرمز السري",
-		"remember_me": "تذكرني",
-		"forget_password": "نسيت كلمة المرور",
-		"sign_in": "تسجيل دخول",
-		"cancel": "الغاء",
-		"dont_have_account": "لا تمتلك حساب؟",
-		"sign_up": "انشىء حساب جديد"
 	},
 	"settings": {},
 	"landing": {},
