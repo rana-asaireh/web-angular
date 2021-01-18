@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CurrentUserService } from 'src/app/shared/services/current-user/current-user.service';
-import { UserInterface } from '../../models/user.model';
+import { User } from '../../models/user.model';
 
 @Component({
 	selector: 'hyr-user-card',
@@ -8,7 +8,7 @@ import { UserInterface } from '../../models/user.model';
 	styleUrls: ['./user-card.component.scss'],
 })
 export class UserCardComponent implements OnInit {
-	user: UserInterface | null = null;
+	user: User | null = null;
 	userRole = '';
 	userLogo = '';
 	constructor(private currentUserService: CurrentUserService) {}
