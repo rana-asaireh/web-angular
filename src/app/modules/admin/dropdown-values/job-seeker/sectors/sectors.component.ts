@@ -8,4 +8,11 @@ export class SectorsComponent implements OnInit {
 	constructor() {}
 
 	ngOnInit(): void {}
+
+	onDelete(id: string): void {
+		console.log('delete: ' + id);
+	}
+	onEdit(id: string): void {
+		console.log('edit: ' + id);
+	}
 }

@@ -1,15 +1,16 @@
-import { Component, OnInit } from '@angular/core';
-
+import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
 @Component({
-  selector: 'hyr-list-card',
-  templateUrl: './list-card.component.html',
-  styleUrls: ['./list-card.component.scss']
+	selector: 'hyr-list-card',
+	templateUrl: './list-card.component.html',
+	styleUrls: ['./list-card.component.scss'],
 })
 export class ListCardComponent implements OnInit {
+	@Input() id?: any = null;
+	@Input() label: any = null;
+	@Output() delete = new EventEmitter();
+	@Output() edit = new EventEmitter();
 
-  constructor() { }
+	constructor() {}
 
-  ngOnInit(): void {
-  }
-
+	ngOnInit(): void {}
 }

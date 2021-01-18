@@ -30,6 +30,7 @@ import { RouterModule } from '@angular/router';
 import { LeftNavChildComponent } from './components/left-nav/left-nav-child/left-nav-child.component';
 import { PaginationComponent } from './components/pagination/pagination.component';
 import { SearchBarComponent } from './components/search-bar/search-bar.component';
+import { ListCardComponent } from './components/list-card/list-card.component';
 
 const components = [
 	TextBoxComponent,
@@ -53,6 +54,7 @@ const components = [
 	LeftNavChildComponent,
 	PaginationComponent,
 	SearchBarComponent,
+	ListCardComponent,
 ];
 
 @NgModule({

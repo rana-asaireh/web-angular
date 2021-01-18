@@ -1,6 +1,13 @@
-<div>
+<div class="bg-body">
+	<div [innerHTML]="label"></div>
 	<div>
-		{{ body }}
+		<div class="d-flex user-actions justify-content-md-end justify-content-sm-start align-items-start">
+			<button (click)="edit.emit(id || label)" class="btn btn-edit p-0">
+				<span class="px-2 py-1 material-icons fs-16"> create </span>
+			</button>
+			<button (click)="delete.emit(id || label)" class="btn btn-delete p-0">
+				<span class="px-2 py-1 material-icons fs-16">delete</span>
+			</button>
+		</div>
 	</div>
-	<div></div>
 </div>
