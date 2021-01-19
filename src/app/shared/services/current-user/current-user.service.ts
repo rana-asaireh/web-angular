@@ -32,7 +32,7 @@ export class CurrentUserService {
 	}
 	getUserRoles(): string[] {
 		// mock
-		return ['admins_list', 'admins_update'];
+		return ['admins_list', 'admins_update', 'admins_create'];
 	}
 
 	// save user data based on login remember option

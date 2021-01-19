@@ -9,6 +9,7 @@ export const USER_STATUS = {
 export const ADMIN_ROLES = {
 	ADMINS_LIST: 'admins_list',
 	ADMINS_UPDATE: 'admins_update',
+	ADMINS_CREATE: 'admins_create',
 };
 
 export const PAGINATION_INITIALS = {
