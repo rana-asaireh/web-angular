@@ -76,7 +76,7 @@ export class LeftNavService {
 			},
 			{
 				section: 'employees',
-				icon: '<span class="material-icons">employees</span>',
+				icon: '',
 				link: 'employees',
 				children: [
 					{
@@ -109,7 +109,7 @@ export class LeftNavService {
 			},
 			{
 				section: 'login',
-				icon: '<span class="material-icons">login</span>',
+				icon: '',
 				link: 'login',
 				children: [
 					{

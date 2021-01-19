@@ -8,13 +8,15 @@ import { FilterOptions, FunctionalAreasList } from 'src/app/shared/models/functi
 	providedIn: 'root',
 })
 export class FunctionalAreasService {
+	type = 'jobseeker';
+
 	constructor(private http: HttpClient) {}
 
 	getFunctionalAreasList(options: FilterOptions): Observable<FunctionalAreasList> {
 		return this.http.get<FunctionalAreasList>(
-			`${apiPaths.admin.dropdownValues.functionalAreas.list}?page=${options?.page || '1'}${
-				options.name ? '&name=' + encodeURI(options.name) : ''
-			}`,
+			`${apiPaths.admin.dropdownValues.functionalAreas.list.replace('{type}', this.type)}?page=${
+				options?.page || '1'
+			}${options.name ? '&name=' + encodeURI(options.name) : ''}`,
 		);
 	}
 	getSectorData(_id: string): Observable<any> {
