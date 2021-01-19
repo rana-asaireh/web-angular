@@ -1,3 +1,5 @@
+import { Pagination } from './models/pagination.model';
+
 // constants example
 export const USER_STATUS = {
 	ACTIVE: 'ACTIVE',
@@ -10,7 +12,7 @@ export const ADMIN_ROLES = {
 };
 
 export const PAGINATION_INITIALS = {
-	PAGE: 1,
-	PAGE_SIZE: 4,
-	COLLECTION_SIZE: 1
-}
+	page: 1,
+	pageSize: 4,
+	collectionSize: 1,
+};

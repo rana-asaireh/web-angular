@@ -17,11 +17,11 @@
 	</div>
 
 	<hyr-alert *ngIf="alertMessage" [alertType]="alertType" [message]="alertMessage" class=""></hyr-alert>
-	<div *ngIf="!usersList || !usersList.docs" class="align-items-center justify-content-center h-100">
+	<div *ngIf="!usersList || !usersList.docs" class="d-flex align-items-center justify-content-center h-100">
 		<div class="create-user align-middle text-center">
 			<div class="create-user-section">
 				<div class="material-icons fs-65 text-primary">people</div>
-				<div class="create-user-label text-capitalize fs-25">
+				<div class="create-user-label text-capitalize fs-25 mb-3">
 					{{ 'settings.admin.users.create_label' | translate }}
 				</div>
 			</div>
@@ -43,7 +43,7 @@
 					<div class="card-text mb-1">{{ user.phone_number }}</div>
 					<div *ngIf="user.last_login_date" class="card-text">
 						{{ 'settings.admin.users.last_active_on' | translate }}
-						{{ user.last_login_date | date: 'long': undefined: currentLocale }}
+						{{ user.last_login_date | date: 'long':undefined:currentLocale }}
 					</div>
 				</div>
 				<div class="d-flex user-actions justify-content-md-end justify-content-sm-start align-items-start">
@@ -56,19 +56,20 @@
 				</div>
 			</div>
 			<hr class="my-2" />
-			<div class="row user-roles">
+			<div class="user-roles">
 				<div class="col-12 user-roles-title">{{ 'settings.admin.users.user_roles_title' | translate }}</div>
 				<div class="col-12 user-roles-container">
 					<span
 						*ngFor="let role of user.roles; let i = index"
 						class="{{ i > 0 ? 'ml-1' : '' }} user-roles-text text-capitalize"
-						>{{ ('settings.admin.roles.' + role.name) | translate }}</span
+						>{{ 'settings.admin.roles.' + role.name | translate }}</span
 					>
 				</div>
 			</div>
 		</div>
 	</div>
 	<hyr-pagination
+		*ngIf="usersList && usersList.totalDocs"
 		(valueChange)="changePage($event)"
 		[page]="pagination.page"
 		[collectionSize]="pagination.collectionSize"

@@ -4,7 +4,6 @@ $card-title: #2d2f39;
 $card-buttons-border-color: #cfd8e8;
 $card-user-role-title: #2b2e41;
 $card-user-role-text: #0844a6;
-$line-height-base: 1px;
 
 .user-list-container {
 	&-header {
@@ -49,8 +48,6 @@ $line-height-base: 1px;
 	.create-user {
 		&-label {
 			color: $card-user-role-title;
-			line-height: $line-height-base;
-			margin-bottom: 40px; // mt-5 = 48 & mt 4 = 24
 		}
 	}
 }

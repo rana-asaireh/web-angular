@@ -8,9 +8,9 @@ import { PAGINATION_INITIALS } from '../../constants';
 	styleUrls: ['./pagination.component.scss'],
 })
 export class PaginationComponent implements OnChanges {
-	@Input() page = PAGINATION_INITIALS.PAGE;
-	@Input() pageSize = PAGINATION_INITIALS.PAGE_SIZE;
-	@Input() collectionSize = PAGINATION_INITIALS.COLLECTION_SIZE;
+	@Input() page = PAGINATION_INITIALS.page;
+	@Input() pageSize = PAGINATION_INITIALS.pageSize;
+	@Input() collectionSize = PAGINATION_INITIALS.collectionSize;
 
 	@Output() valueChange = new EventEmitter();
 
