@@ -1,6 +1,6 @@
 <div class="user-list-container h-100 d-flex flex-column">
 	<div
-		*ngIf="usersList && usersList.totalDocs"
+		*ngIf="usersList && usersList.page"
 		class="user-list-container-header rounded-bottom py-3 px-3 mt-2 mb-2 d-flex flex-column flex-md-row justify-content-between align-items-center"
 	>
 		<h2 class="fs-20 text-capitalize m-0">{{ 'settings.admin.users.all_users' | translate }}</h2>
@@ -50,8 +50,11 @@
 					<button [routerLink]="'./' + user._id" class="btn btn-edit p-0" *ngIf="can_edit">
 						<span class="px-2 py-1 material-icons fs-16"> create </span>
 					</button>
-					<button (click)="deleteModal(user)" class="btn btn-delete p-0" *ngIf="can_delete">
+					<button (click)="deleteModal(user)" class="btn btn-delete p-0" *ngIf="can_delete && !user.deleted">
 						<span class="px-2 py-1 material-icons fs-16">delete</span>
+					</button>
+					<button (click)="deleteModal(user)" class="btn btn-delete p-0" *ngIf="can_delete && user.deleted">
+						<span class="px-2 py-1 material-icons fs-16">restore</span>
 					</button>
 				</div>
 			</div>
@@ -69,7 +72,7 @@
 		</div>
 	</div>
 	<hyr-pagination
-		*ngIf="usersList && usersList.totalDocs"
+		*ngIf="usersList && usersList.page"
 		(valueChange)="changePage($event)"
 		[page]="pagination.page"
 		[collectionSize]="pagination.collectionSize"
