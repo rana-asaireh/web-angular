@@ -11,6 +11,7 @@ ENV PATH="./node_modules/.bin:$PATH"
 
 COPY . .
 
+RUN npm run lint
 RUN npm run test
 RUN npm run buildProd
 
