@@ -26,8 +26,11 @@ import { SpinnerComponent } from './components/spinners/spinner/spinner.componen
 import { UserCardComponent } from './components/user-card/user-card.component';
 import { FullNamePipe } from './pipes/full-name.pipe';
 import { LeftNavComponent } from './components/left-nav/left-nav.component';
+import { RouterModule } from '@angular/router';
+import { LeftNavChildComponent } from './components/left-nav/left-nav-child/left-nav-child.component';
 import { PaginationComponent } from './components/pagination/pagination.component';
 import { SearchBarComponent } from './components/search-bar/search-bar.component';
+import { ListCardComponent } from './components/list-card/list-card.component';
 
 const components = [
 	TextBoxComponent,
@@ -48,8 +51,10 @@ const components = [
 	FooterComponent,
 	FullNamePipe,
 	LeftNavComponent,
+	LeftNavChildComponent,
 	PaginationComponent,
 	SearchBarComponent,
+	ListCardComponent,
 ];
 
 @NgModule({
@@ -63,6 +68,7 @@ const components = [
 		HttpClientModule,
 		TranslateModule,
 		NgbModule,
+		RouterModule,
 	],
 	providers: [NgbActiveModal, NgbAlert],
 	exports: [...components, HeaderComponent, TranslateModule],

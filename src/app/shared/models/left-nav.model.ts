@@ -1,6 +1,8 @@
 export interface LeftNavChild {
 	title: string;
 	link: string;
+	children?: LeftNavChild[];
+	expanded?: boolean;
 }
 
 export interface LeftNavItem {

@@ -21,15 +21,27 @@
 	border-radius: 4px;
 }
 
+.overflow-y-auto {
+	overflow-y: auto;
+}
+.overflow-x-auto {
+	overflow-x: auto;
+}
+.overflow-y-hidden {
+	overflow-y: hidden;
+}
+.overflow-x-hidden {
+	overflow-x: hidden;
+}
 ngb-pagination {
-	.page-item { 
-		&.active { 
+	.page-item {
+		&.active {
 			.page-link {
 				border-radius: 4px;
 			}
 		}
 	}
-}	
+}
 .gray-text {
 	color: $text-color;
 }
