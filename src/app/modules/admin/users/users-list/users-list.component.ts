@@ -6,9 +6,10 @@ import { ModalComponent } from 'src/app/shared/components/modal/modal.component'
 import { ALERT_TYPES } from 'src/app/shared/components/alert/alert.component';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from 'src/app/shared/services/current-user/current-user.service';
-import { PAGINATION_INITIALS } from 'src/app/shared/constants';
+import { ADMIN_ROLES, PAGINATION_INITIALS } from 'src/app/shared/constants';
 import { Pagination } from 'src/app/shared/models/pagination.model';
 import { ActivatedRoute } from '@angular/router';
+import { HttpErrorResponse } from '@angular/common/http';
 @Component({
 	selector: 'hyr-users-list',
 	templateUrl: './users-list.component.html',
@@ -22,6 +23,8 @@ export class UsersListComponent implements OnInit {
 	currentLocale = 'en';
 	pagination: Pagination = PAGINATION_INITIALS;
 	searchLoading = false;
+	can_delete = false;
+	can_edit = false;
 	searchQuery = {
 		query: '',
 		status: FilterStatusOptions.ACTIVE,
@@ -54,6 +57,8 @@ export class UsersListComponent implements OnInit {
 				this.loading = false;
 			},
 		);
+		this.can_delete = this.currentUserService.getUserRoles().indexOf(ADMIN_ROLES.ADMINS_DELETE) > -1;
+		this.can_edit = this.currentUserService.getUserRoles().indexOf(ADMIN_ROLES.ADMINS_UPDATE) > -1;
 	}
 	async deleteModal(user: User): Promise<void> {
 		const name = user.first_name + ' ' + user.last_name;
@@ -73,8 +78,10 @@ export class UsersListComponent implements OnInit {
 								{ user: name },
 							);
 						},
-						() => {
+						(error: HttpErrorResponse) => {
 							this.loading = false;
+							this.alertType = ALERT_TYPES.ERROR;
+							this.alertMessage = error.error?.errors[0]?.msg;
 						},
 						() => {
 							this.usersService.getUsersList({ page: 1 }).subscribe((res: UsersList) => {
