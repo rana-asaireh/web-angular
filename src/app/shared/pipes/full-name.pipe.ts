@@ -7,7 +7,7 @@ import { User } from '../models/user.model';
 export class FullNamePipe implements PipeTransform {
 	transform(user: User | null, ...args: any[]): string {
 		if (user) {
-			return user.first_name + ' ' + user.middle_name + ' ' + user.last_name;
+			return user.first_name + ' ' + (user.middle_name || '') + ' ' + user.last_name;
 		}
 		return '';
 	}

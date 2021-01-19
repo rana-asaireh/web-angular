@@ -9,7 +9,7 @@ const routes: Routes = [
 		component: UsersListComponent,
 	},
 	{
-		path: ':userId',
+		path: 'create',
 		component: UserDetailComponent,
 	},
 ];

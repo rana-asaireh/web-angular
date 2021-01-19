@@ -33,6 +33,7 @@
 		"admin.users.deleted_user_success_body":"{{user}} تم حذف المستخدم بنجاح",
 		"admin.users.all_users": "كل المستخدمين",
 		"admin.users.create_new": "أضف مستخدم",
+		"admin.users.user_details": "بيانات المستخدم",
 		"admin.roles.super_admin": "مدير الموقع",
 		"admin.status.active": "المستخدمون النشطون",
 		"admin.status.deleted": "المستخدمون المحذوفون",
@@ -72,6 +73,7 @@
 		"shared.modals.cancel": "إلغاء",
 		"shared.pagination.next": "التالي",
 		"shared.pagination.previous": "السابق",
-		"shared.search_bar.label": "إبحث"
+		"shared.search_bar.label": "إبحث",
+		"shared.select.placeholder": "إختر"
 	}
 }

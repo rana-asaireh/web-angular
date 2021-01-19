@@ -12,6 +12,7 @@ export const apiPaths = {
 			delete: environment.apiPath + '/admins',
 			find: environment.apiPath + '/admins',
 		},
+		roles: `${environment.apiPath}/roles`
 	},
 	auth: {
 		// todo:: to be updated when environment works correctly

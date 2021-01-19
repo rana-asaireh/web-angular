@@ -35,10 +35,13 @@
 		"admin.users.deleted_user_success_body": "{{user}} was deleted successfully",
 		"admin.users.all_users": "all users",
 		"admin.users.create_new": "create new",
+		"admin.users.user_details": "create new",
 		"admin.roles.super_admin": "super admin",
 		"admin.status.active": "Active Users",
 		"admin.status.deleted": "Deleted Users",
-		"admin.status.all": "All Users"
+		"admin.status.all": "All Users",
+		"admin.forms.create": "create",
+		"admin.forms.edit": "edit"
 	},
 	"others": {
 		"submit": "Submit",
@@ -46,7 +49,8 @@
 		"shared.modals.cancel": "cancel",
 		"shared.pagination.next": "next",
 		"shared.pagination.previous": "previous",
-		"shared.search_bar.label": "search"
+		"shared.search_bar.label": "search",
+		"shared.select.placeholder": "select"
 	},
 	"forget_password": {
 		"forget_password": "Forget Password",

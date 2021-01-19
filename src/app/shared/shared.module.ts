@@ -28,6 +28,8 @@ import { FullNamePipe } from './pipes/full-name.pipe';
 import { LeftNavComponent } from './components/left-nav/left-nav.component';
 import { PaginationComponent } from './components/pagination/pagination.component';
 import { SearchBarComponent } from './components/search-bar/search-bar.component';
+import { NgxIntlTelInputModule } from 'ngx-intl-tel-input';
+import { PhoneInputComponent } from './components/form-inputs/components/phone-input';
 
 const components = [
 	TextBoxComponent,
@@ -50,6 +52,7 @@ const components = [
 	LeftNavComponent,
 	PaginationComponent,
 	SearchBarComponent,
+	PhoneInputComponent
 ];
 
 @NgModule({
@@ -63,6 +66,7 @@ const components = [
 		HttpClientModule,
 		TranslateModule,
 		NgbModule,
+		NgxIntlTelInputModule,
 	],
 	providers: [NgbActiveModal, NgbAlert],
 	exports: [...components, HeaderComponent, TranslateModule],

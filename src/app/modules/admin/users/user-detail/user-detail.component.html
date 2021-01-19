@@ -1,1 +1,39 @@
-<p>user-detail works!</p>
+<div class="user-list-container h-100 d-flex flex-column mt-2">
+
+	<hyr-alert [alertType]="alertType" *ngIf="errors.length" [message]="errors[0]?.msg"></hyr-alert>
+	<div
+		class="user-list-container-header rounded-bottom p-4  d-flex flex-column flex-md-row justify-content-between align-items-center border-bottom"
+	>
+		<h2 class="fs-20 text-capitalize m-0">{{ 'settings.admin.users.user_details' | translate }}</h2>
+	</div>
+
+	<div class="p-2 mt-4">
+		
+		<form (ngSubmit)="onSubmit()" class="d-flex flex-column flex-md-row align-content-center" [formGroup]="form">
+			<div class="d-flex flex-column justify-content-between px-3">
+				<div class="row my-1 ">
+					<hyr-form-input class="col-12 col-md-4" [input]="first_name" [form]="form"></hyr-form-input>
+					<hyr-form-input class="col-12 col-md-4" [input]="last_name" [form]="form"></hyr-form-input>
+					<hyr-form-input class="col-12 col-md-4" [input]="email" [form]="form"></hyr-form-input>
+				</div>
+				
+				<div class="row my-1">
+					<hyr-form-input class="col-12 col-md-4" [input]="mobile_number" [form]="form"></hyr-form-input>
+					<hyr-form-input class="col-12 col-md-4 text-capitalize w-100" [class]="'w-100'" [input]="roles" [form]="form"></hyr-form-input>
+				</div>
+				<div class="row my-3 ">
+					<hyr-button
+						type="submit"
+						[disabled]="!form.valid"
+						class="w-100 col-12 col-md-2"
+						[classes]="'btn btn-primary text-capitalize w-100'"
+						label="{{('settings.admin.forms.' + action) | translate}}"
+					>
+					</hyr-button>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>
+
+<hyr-spinner *ngIf="loading"></hyr-spinner>

@@ -1,0 +1,21 @@
+<div class="input-group" [formGroup]="form">
+	<ngx-intl-tel-input
+		[cssClass]="'form-control custom w-100'"
+		[enableAutoCountrySelect]="true"
+		[enablePlaceholder]="true"
+		[searchCountryFlag]="true"
+		class="w-100"
+		[searchCountryField]="[SearchCountryField.Iso2, SearchCountryField.Name]"
+		[selectFirstCountry]="false"
+		[selectedCountryISO]="CountryISO.SaudiArabia"
+		[tooltipField]="TooltipLabel.Name"
+		[phoneValidation]="true"
+		[separateDialCode]="separateDialCode"
+		[numberFormat]="PhoneNumberFormat.International"
+		name="phone_number"
+		formControlName="phone_number"
+		(keyup)="keyup($event)"
+		required= "true"	
+	>
+	</ngx-intl-tel-input>
+</div>
