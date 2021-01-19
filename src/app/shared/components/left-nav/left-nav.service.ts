@@ -153,7 +153,7 @@ export class LeftNavService {
 									},
 									{
 										title: 'Country & City ',
-										link: '/admin/dropdown-values/job-seeker/country-city',
+										link: '/admin/dropdown-values/job-seeker/countries-and-cities',
 									},
 									{
 										title: 'Education Levels ',
