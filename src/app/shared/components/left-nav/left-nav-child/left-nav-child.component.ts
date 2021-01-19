@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { LeftNavChild, LeftNavItem } from 'src/app/shared/models/LeftNavItems';
+import { LeftNavChild, LeftNavItem } from 'src/app/shared/models/left-nav.model';
 
 @Component({
 	selector: 'hyr-left-nav-child',

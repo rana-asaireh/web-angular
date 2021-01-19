@@ -12,11 +12,19 @@ export const apiPaths = {
 			delete: environment.apiPath + '/admins',
 			find: environment.apiPath + '/admins',
 		},
+		dropdownValues: {
+			sectors: {
+				list: environment.apiPath + '/sectors',
+				find: environment.apiPath + '/sectors',
+				create: environment.apiPath + '/sectors',
+				delete: environment.apiPath + '/sectors',
+			},
+		},
 	},
 	auth: {
 		// todo:: to be updated when environment works correctly
-		login:   'http://localhost:8001/auth/login/',
-		forgetPassword:   'http://localhost:8001/users/forget-password/',
-		restPassword:   'http://localhost:8001/users/{id}/reset-password?token={token}',
-	}
+		login: 'http://localhost:8001/auth/login/',
+		forgetPassword: 'http://localhost:8001/users/forget-password/',
+		restPassword: 'http://localhost:8001/users/{id}/reset-password?token={token}',
+	},
 };

@@ -38,7 +38,9 @@
 		"admin.roles.super_admin": "super admin",
 		"admin.status.active": "Active Users",
 		"admin.status.deleted": "Deleted Users",
-		"admin.status.all": "All Users"
+		"admin.status.all": "All Users",
+		"dropdown_values.job_seeker.sectors.create_new": "Create New",
+		"dropdown_values.job_seeker.sectors.sector": "Sector"
 	},
 	"others": {
 		"submit": "Submit",

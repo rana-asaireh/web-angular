@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { LeftNavItem, LeftNavChild } from '../../models/LeftNavItems';
+import { LeftNavItem } from '../../models/left-nav.model';
 @Injectable({
 	providedIn: 'root',
 })
