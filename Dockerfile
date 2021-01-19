@@ -1,0 +1,23 @@
+FROM node:14.15-buster AS build-stage
+
+WORKDIR /app
+
+COPY package.json /app/
+
+RUN npm install
+RUN npm install -g @angular/cli
+
+ENV PATH="./node_modules/.bin:$PATH"
+
+COPY . .
+
+RUN npm run build
+
+FROM nginx:1.15
+
+COPY nginx/nginx.conf /etc/nginx/nginx.conf
+
+RUN apt-get update -qq  &&\
+    apt-get install -y gettext
+
+COPY --from=build-stage /app/dist /usr/share/nginx/html

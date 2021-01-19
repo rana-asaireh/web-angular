@@ -1,0 +1,15 @@
+@import 'src/app/styles/variables';
+
+$modal-font-color: #2d2f39;
+
+.modal-footer {
+	background: $modal-footer-bg;
+	border-radius: 0 0 10px 10px;
+	button {
+		line-height: 1;
+	}
+}
+
+.modal-body {
+	color: $modal-font-color;
+}

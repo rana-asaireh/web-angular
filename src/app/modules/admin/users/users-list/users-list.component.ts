@@ -1,12 +1,110 @@
 import { Component, OnInit } from '@angular/core';
-
+import { UsersService } from '../services/users.service';
+import { UsersList, User, FilterStatusOptions } from 'src/app/shared/models/user.model';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { ModalComponent } from 'src/app/shared/components/modal/modal.component';
+import { ALERT_TYPES } from 'src/app/shared/components/alert/alert.component';
+import { TranslateService } from '@ngx-translate/core';
+import { CurrentUserService } from 'src/app/shared/services/current-user/current-user.service';
+import { PAGINATION_INITIALS } from 'src/app/shared/constants';
+import { Pagination } from 'src/app/shared/models/pagination.model';
 @Component({
 	selector: 'hyr-users-list',
 	templateUrl: './users-list.component.html',
 	styleUrls: ['./users-list.component.scss'],
 })
 export class UsersListComponent implements OnInit {
-	constructor() {}
+	usersList: UsersList = { page: 0, limit: 0, totalDocs: 0 };
+	alertMessage = '';
+	alertType = ALERT_TYPES.SUCCESS;
+	loading = false;
+	currentLocale = 'en';
+	pagination: Pagination = PAGINATION_INITIALS;
+	searchLoading = false;
+	searchQuery = {
+		query: '',
+		status: FilterStatusOptions.ACTIVE,
+	};
+	constructor(
+		private usersService: UsersService,
+		public modalService: NgbModal,
+		public translateService: TranslateService,
+		private currentUserService: CurrentUserService,
+	) {}
+	ngOnInit(): void {
+		this.currentLocale = this.currentUserService.getCurrentLanguage();
+		this.loading = true;
+		this.usersService.getUsersList({ page: 1 }).subscribe(
+			(res: UsersList) => {
+				this.loading = false;
+				this.usersList = res;
+				this.setPagination(res.page, res.totalDocs, res.limit);
+			},
+			() => {
+				this.loading = false;
+			},
+			() => {
+				this.loading = false;
+			},
+		);
+	}
+	async deleteModal(user: User): Promise<void> {
+		const name = user.first_name + ' ' + user.last_name;
+		const modal = this.modalService.open(ModalComponent, { centered: true });
 
-	ngOnInit(): void {}
+		modal.componentInstance.body = this.translateService.instant('settings.admin.users.delete_user_text', {
+			user: name,
+		});
+		modal.result
+			.then(result => {
+				if (result) {
+					this.loading = true;
+					this.usersService.deleteUser(user._id).subscribe(
+						() => {
+							this.alertMessage = this.translateService.instant(
+								'settings.admin.users.deleted_user_success_body',
+								{ user: name },
+							);
+						},
+						() => {
+							this.loading = false;
+						},
+						() => {
+							this.usersService.getUsersList({ page: 1 }).subscribe((res: UsersList) => {
+								this.setPagination(1, res.totalDocs, res.limit);
+								this.usersList = res;
+							});
+							this.loading = false;
+						},
+					);
+				}
+			})
+			.catch(() => {})
+			.finally();
+	}
+	setPagination(page: number, collectionSize: number, pageSize: number): void {
+		this.pagination.page = page;
+		this.pagination.collectionSize = collectionSize;
+		this.pagination.pageSize = pageSize;
+	}
+	changePage(event: any): void {
+		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+		this.loading = true;
+		this.usersService
+			.getUsersList({ page: event, email: this.searchQuery.query, status: this.searchQuery.status })
+			.subscribe((res: UsersList) => {
+				this.usersList = res;
+				this.loading = false;
+			});
+	}
+	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
+		this.searchQuery.query = $event.query;
+		this.searchQuery.status = $event.filter;
+		this.searchLoading = true;
+		this.usersService.getUsersList({ email: $event.query, status: $event.filter }).subscribe((res: UsersList) => {
+			this.setPagination(1, res.totalDocs, res.limit);
+			this.usersList = res;
+			this.searchLoading = false;
+		});
+	}
 }

@@ -56,6 +56,27 @@ $light-shadow: 0px 3px 30px rgba(0, 0, 0, 0.06);
 $border-width: 1px;
 $border: $border-width solid $border-color;
 
+//card
+$card-border-color: #e9ecf2;
+$card-box-shadow: 0rem 0.1875rem 1.875rem rgba(0, 0, 0, 0.06);
+$card-border: $border-width solid $card-border-color;
+
+//modal
+$modal-footer-bg: #f4f7fc;
 $header-height: 86px;
 $navbar-padding-y: 18px;
 $navbar-padding-x: 22px;
+
+$page-heading-bg-color: #fbfcfe;
+$action-buttons-color: #333333;
+
+$pagination-bg: transparent;
+$pagination-border-width: 0;
+
+$pagination-color: #818e94;
+
+$pagination-padding-y: 9px;
+$pagination-padding-x: 18px;
+
+$modal-content-border-radius: 10px;
+$modal-content-border-width: none;
