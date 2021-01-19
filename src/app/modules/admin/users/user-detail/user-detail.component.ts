@@ -32,7 +32,7 @@ export class UserDetailComponent implements OnInit {
 	first_name: InputBase<string> = new TextBox({
 		key: 'first_name',
 		type: 'text',
-		label: 'First Name',
+		label: 'others.input.label.first_name',
 		config: {
 			hideTopLabel: false,
 		},
@@ -41,7 +41,7 @@ export class UserDetailComponent implements OnInit {
 	last_name: InputBase<string> = new TextBox({
 		key: 'last_name',
 		type: 'text',
-		label: 'Last Name',
+		label: 'others.input.label.last_name',
 		config: {
 			hideTopLabel: false,
 		},
@@ -50,7 +50,7 @@ export class UserDetailComponent implements OnInit {
 	email: InputBase<string> = new TextBox({
 		key: 'email',
 		type: 'email',
-		label: 'Email ID',
+		label: 'others.input.label.email',
 		config: {
 			hideTopLabel: false,
 		},
@@ -59,7 +59,7 @@ export class UserDetailComponent implements OnInit {
 	mobile_number: InputBase<string> = new PhoneInput({
 		key: 'phone_number',
 		type: 'phone-input',
-		label: 'Mobile',
+		label: 'others.input.label.mobile',
 		config: {
 			hideTopLabel: false,
 		},
@@ -68,7 +68,7 @@ export class UserDetailComponent implements OnInit {
 	roles: InputBase<string> = new Dropdown({
 		key: 'role_id',
 		type: 'text',
-		label: 'Select Role',
+		label: 'others.input.label.role_id',
 		config: {
 			hideTopLabel: false,
 		},
@@ -114,7 +114,7 @@ export class UserDetailComponent implements OnInit {
 		if (this.action === 'create') {
 			this.loading = true;
 			this.userService.createUser(this.formData).subscribe(result => {
-				this.router.navigate(['/admin/users'], {queryParams: {status: 'success', message: 'User created successfully'}})
+				this.router.navigate(['/admin/users'], {queryParams: {status: 'success', action: 'user_created_success'}})
 			},
 			(error: HttpErrorResponse)=> {
 				this.loading= false;

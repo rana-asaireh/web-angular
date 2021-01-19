@@ -37,7 +37,10 @@
 		"admin.roles.super_admin": "مدير الموقع",
 		"admin.status.active": "المستخدمون النشطون",
 		"admin.status.deleted": "المستخدمون المحذوفون",
-		"admin.status.all": "كل المستخدمون"
+		"admin.status.all": "كل المستخدمون",
+		"admin.users.create.user_created_success": "تمّ إنشاء المستخدم بنجاح ",
+		"admin.forms.create": "إنشاء",
+		"admin.forms.edit": "تعديل"
 	},
 	"landing": {},
 	"page": {},
@@ -74,6 +77,11 @@
 		"shared.pagination.next": "التالي",
 		"shared.pagination.previous": "السابق",
 		"shared.search_bar.label": "إبحث",
-		"shared.select.placeholder": "إختر"
+		"shared.select.placeholder": "إختر",
+		"input.label.first_name": "الإسم الأول",
+		"input.label.last_name": "الإسم الأخير",
+		"input.label.mobile": "رقم الهاتف",
+		"input.label.email": "البريد الالكتروني",
+		"input.label.role_id": "الدور"
 	}
 }

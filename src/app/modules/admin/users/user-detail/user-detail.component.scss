@@ -1,9 +1,10 @@
 @import 'src/app/styles/variables';
 $background-color: #ffffff;
-* {
-    color: #333333;
-}
+$form-label-color: #333333;
+
 .user-list-container {
+    color: $form-label-color;
+
     background-color: $background-color;
 	&-header {
 		background: $page-heading-bg-color;

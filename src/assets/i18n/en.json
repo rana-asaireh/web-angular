@@ -41,7 +41,8 @@
 		"admin.status.deleted": "Deleted Users",
 		"admin.status.all": "All Users",
 		"admin.forms.create": "create",
-		"admin.forms.edit": "edit"
+		"admin.forms.edit": "edit",
+		"admin.users.create.user_created_success": "User created successfully"
 	},
 	"others": {
 		"submit": "Submit",
@@ -50,7 +51,13 @@
 		"shared.pagination.next": "next",
 		"shared.pagination.previous": "previous",
 		"shared.search_bar.label": "search",
-		"shared.select.placeholder": "select"
+		"shared.select.placeholder": "select",
+		"input.label.first_name": "first name",
+		"input.label.last_name": "last name",
+		"input.label.mobile": "phone number",
+		"input.label.email": "email ID",
+		"input.label.role_id": "Select role"
+
 	},
 	"forget_password": {
 		"forget_password": "Forget Password",
