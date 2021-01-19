@@ -15,8 +15,8 @@ export const apiPaths = {
 	},
 	auth: {
 		// todo:: to be updated when environment works correctly
-		login:   'http://localhost:8001/auth/login/',
-		forgetPassword:   'http://localhost:8001/users/forget-password/',
-		restPassword:   'http://localhost:8001/users/{id}/reset-password?token={token}',
+		login:   environment.apiPath +'/auth/login/',
+		forgetPassword:   environment.apiPath +'/users/forget-password/',
+		restPassword:   environment.apiPath +'/users/{id}/reset-password?token={token}',
 	}
 };
