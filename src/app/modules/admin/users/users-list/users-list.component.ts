@@ -6,6 +6,8 @@ import { ModalComponent } from 'src/app/shared/components/modal/modal.component'
 import { ALERT_TYPES } from 'src/app/shared/components/alert/alert.component';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from 'src/app/shared/services/current-user/current-user.service';
+import { PAGINATION_INITIALS } from 'src/app/shared/constants';
+import { Pagination } from 'src/app/shared/models/pagination.model';
 @Component({
 	selector: 'hyr-users-list',
 	templateUrl: './users-list.component.html',
@@ -17,11 +19,7 @@ export class UsersListComponent implements OnInit {
 	alertType = ALERT_TYPES.SUCCESS;
 	loading = false;
 	currentLocale = 'en';
-	pagination = {
-		page: 1,
-		pageSize: 1,
-		collectionSize: 1,
-	};
+	pagination: Pagination = PAGINATION_INITIALS;
 	searchLoading = false;
 	searchQuery = {
 		query: '',
@@ -31,7 +29,7 @@ export class UsersListComponent implements OnInit {
 		private usersService: UsersService,
 		public modalService: NgbModal,
 		public translateService: TranslateService,
-		private currentUserService: CurrentUserService
+		private currentUserService: CurrentUserService,
 	) {}
 	ngOnInit(): void {
 		this.currentLocale = this.currentUserService.getCurrentLanguage();
@@ -99,16 +97,14 @@ export class UsersListComponent implements OnInit {
 				this.loading = false;
 			});
 	}
-	submitSearch($event: {query: any, filter: FilterStatusOptions}): void {
+	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
 		this.searchQuery.query = $event.query;
 		this.searchQuery.status = $event.filter;
 		this.searchLoading = true;
-		this.usersService
-			.getUsersList({ email: $event.query, status: $event.filter })
-			.subscribe((res: UsersList) => {
-				this.setPagination(1, res.totalDocs, res.limit);
-				this.usersList = res;
-				this.searchLoading = false;
-			});
+		this.usersService.getUsersList({ email: $event.query, status: $event.filter }).subscribe((res: UsersList) => {
+			this.setPagination(1, res.totalDocs, res.limit);
+			this.usersList = res;
+			this.searchLoading = false;
+		});
 	}
 }
