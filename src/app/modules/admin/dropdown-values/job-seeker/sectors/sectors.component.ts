@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Pagination } from 'src/app/shared/models/pagination.model';
-import { FilterOptions, Sector, SectorsList } from '../../../../../shared/models/dropdown-values.model';
+import { FilterOptions, Sector, SectorsList } from '../../../../../shared/models/sectors.model';
 import { SectorsService } from './sectors.service';
 import { PAGINATION_INITIALS } from '../../../../../shared/constants';
 

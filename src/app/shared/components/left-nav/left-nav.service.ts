@@ -148,8 +148,8 @@ export class LeftNavService {
 										link: '/admin/dropdown-values/job-seeker/sectors',
 									},
 									{
-										title: 'Functional Area ',
-										link: '/admin/dropdown-values/job-seeker/functional-area',
+										title: 'Functional Area',
+										link: '/admin/dropdown-values/job-seeker/functional-areas',
 									},
 									{
 										title: 'Country & City ',

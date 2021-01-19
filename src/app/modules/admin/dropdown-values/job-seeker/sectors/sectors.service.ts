@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, of } from 'rxjs';
 import { apiPaths } from 'src/app/shared/api-paths';
-import { FilterOptions, SectorsList } from 'src/app/shared/models/dropdown-values.model';
+import { FilterOptions, SectorsList } from 'src/app/shared/models/sectors.model';
 
 @Injectable({
 	providedIn: 'root',

@@ -26,7 +26,7 @@
 	</div>
 	<div class="p-4" *ngIf="sectorsList && sectorsList.docs && sectorsList.docs.length">
 		<div class="d-flex flex-wrap align-items-start row">
-			<div class="col-4" *ngFor="let sector of sectorsList.docs; index as i">
+			<div class="col-4 md-col-6" *ngFor="let sector of sectorsList.docs; index as i">
 				<hyr-list-card
 					[label]="sector.name"
 					[id]="sector._id"

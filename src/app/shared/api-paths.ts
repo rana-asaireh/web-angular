@@ -19,6 +19,12 @@ export const apiPaths = {
 				create: environment.apiPath + '/sectors',
 				delete: environment.apiPath + '/sectors',
 			},
+			functionalAreas: {
+				list: environment.apiPath + '/functional-areas',
+				find: environment.apiPath + '/functional-areas',
+				create: environment.apiPath + '/functional-areas',
+				delete: environment.apiPath + '/functional-areas',
+			},
 		},
 	},
 	auth: {

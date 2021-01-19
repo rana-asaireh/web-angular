@@ -38,7 +38,9 @@
 		"admin.status.deleted": "المستخدمون المحذوفون",
 		"admin.status.all": "كل المستخدمون",
 		"dropdown_values.job_seeker.sectors.create_new": "أنشاء جديد",
-		"dropdown_values.job_seeker.sectors.sector": "قسم"
+		"dropdown_values.job_seeker.sectors.sector": "قسم",
+		"dropdown_values.job_seeker.functional_areas.functional_area": "مجال وظيفي",
+		"dropdown_values.job_seeker.functional_areas.create_new": "انشاء جديد"
 	},
 	"landing": {},
 	"page": {},

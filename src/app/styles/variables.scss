@@ -88,3 +88,11 @@ $pagination-padding-x: 18px;
 
 $modal-content-border-radius: 10px;
 $modal-content-border-width: none;
+
+$grid-breakpoints: (
+	xs: 0,
+	sm: 480px,
+	md: 768px,
+	lg: 992px,
+	xl: 1200px,
+);

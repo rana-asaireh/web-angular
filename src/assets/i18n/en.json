@@ -40,7 +40,9 @@
 		"admin.status.deleted": "Deleted Users",
 		"admin.status.all": "All Users",
 		"dropdown_values.job_seeker.sectors.create_new": "Create New",
-		"dropdown_values.job_seeker.sectors.sector": "Sector"
+		"dropdown_values.job_seeker.sectors.sector": "Sector",
+		"dropdown_values.job_seeker.functional_areas.functional_area": "Functional Area",
+		"dropdown_values.job_seeker.functional_areas.create_new": "Create New"
 	},
 	"others": {
 		"submit": "Submit",
