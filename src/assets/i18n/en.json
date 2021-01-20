@@ -46,7 +46,9 @@
 		"dropdown_values.job_seeker.countries_and_cities.country_and_city": "Country and City",
 		"dropdown_values.job_seeker.countries_and_cities.create_new": "Create New",
 		"dropdown_values.job_seeker.countries_and_cities.country": "Country",
-		"dropdown_values.job_seeker.countries_and_cities.city": "City"
+		"dropdown_values.job_seeker.countries_and_cities.city": "City",
+		"dropdown_values.job_seeker.education_levels.education_level": "Education Levels",
+		"dropdown_values.job_seeker.education_levels.create_new": "Create New"
 	},
 	"others": {
 		"submit": "Submit",

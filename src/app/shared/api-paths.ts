@@ -39,6 +39,12 @@ export const apiPaths = {
 				create: environment.apiPath + '/cities?type={type}',
 				delete: environment.apiPath + '/cities?type={type}',
 			},
+			educationLevels: {
+				list: environment.apiPath + '/educational-levels?type={type}',
+				find: environment.apiPath + '/educational-levels?type={type}',
+				create: environment.apiPath + '/educational-levels?type={type}',
+				delete: environment.apiPath + '/educational-levels?type={type}',
+			},
 		},
 	},
 	auth: {

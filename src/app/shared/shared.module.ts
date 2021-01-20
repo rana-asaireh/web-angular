@@ -31,6 +31,7 @@ import { PaginationComponent } from './components/pagination/pagination.componen
 import { SearchBarComponent } from './components/search-bar/search-bar.component';
 import { ListCardComponent } from './components/list-card/list-card.component';
 import { LogoComponent } from './components/logo/logo.component';
+import { DndModule } from 'ngx-drag-drop';
 
 const components = [
 	TextBoxComponent,
@@ -69,6 +70,7 @@ const components = [
 		TranslateModule,
 		NgbModule,
 		RouterModule,
+		DndModule,
 	],
 	providers: [NgbActiveModal, NgbAlert],
 	exports: [...components, HeaderComponent, TranslateModule],

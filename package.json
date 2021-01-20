@@ -28,6 +28,7 @@
 		"@ngx-translate/http-loader": "~6.0.0",
 		"@types/jest": "~26.0.20",
 		"bootstrap": "4.5.0",
+		"ngx-drag-drop": "^2.0.0",
 		"ngx-translate-testing": "~5.0.0",
 		"rxjs": "~6.6.0",
 		"tslib": "2.0.0",

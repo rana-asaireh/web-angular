@@ -44,7 +44,9 @@
 		"dropdown_values.job_seeker.countries_and_cities.country_and_city": "بلد و مدينة",
 		"dropdown_values.job_seeker.countries_and_cities.create_new": "أنشأ جديد",
 		"dropdown_values.job_seeker.countries_and_cities.country": "مدينة",
-		"dropdown_values.job_seeker.countries_and_cities.city": "بلد"
+		"dropdown_values.job_seeker.countries_and_cities.city": "بلد",
+		"dropdown_values.job_seeker.education_levels.education_level": "المراحل التعليمية",
+		"dropdown_values.job_seeker.education_levels.create_new": "أنشاء جديد"
 	},
 	"landing": {},
 	"page": {},
