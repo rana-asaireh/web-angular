@@ -66,18 +66,20 @@ export class CountriesAndCitiesComponent implements OnInit {
 		this.countriesAndCitiesService.getCountriesList({ name: query }).subscribe((res: CountriesList) => {
 			this.setCitiesPagination(1, res.totalDocs, res.limit);
 			this.countriesList = res;
-			this.loading = true;
+			this.loading = false;
 		});
 	}
 
 	submitCitiesSearch({ query }: any): void {
-		this.loading = true;
-		this.searchQuery.name = query;
-		this.countriesAndCitiesService.getCountriesList({ name: query }).subscribe((res: CitiesList) => {
-			this.setCitiesPagination(1, res.totalDocs, res.limit);
-			this.citiesList = res;
+		if (this.selectedCountry) {
 			this.loading = true;
-		});
+			this.searchQuery.name = query;
+			this.countriesAndCitiesService.getCountriesList({ name: query }).subscribe((res: CitiesList) => {
+				this.setCitiesPagination(1, res.totalDocs, res.limit);
+				this.citiesList = res;
+				this.loading = false;
+			});
+		}
 	}
 
 	changeCitiesPage(event: any): void {

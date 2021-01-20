@@ -18,3 +18,21 @@
 .border-bottom-primary {
 	border-bottom: 2px solid $primary;
 }
+
+.selected {
+	font-weight: bold;
+	background-color: $body-bg !important;
+	.btn {
+		background-color: $body-bg !important;
+	}
+}
+
+.city-item {
+	&:nth-child(odd) {
+		background-color: $body-bg;
+	}
+
+	&:nth-child(even) {
+		background-color: $white;
+	}
+}

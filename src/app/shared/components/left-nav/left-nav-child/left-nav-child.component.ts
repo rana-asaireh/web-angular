@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { LeftNavChild, LeftNavItem } from 'src/app/shared/models/left-nav.model';
 
 @Component({
@@ -8,6 +8,7 @@ import { LeftNavChild, LeftNavItem } from 'src/app/shared/models/left-nav.model'
 })
 export class LeftNavChildComponent implements OnInit {
 	@Input() section: LeftNavItem | LeftNavChild | null = null;
+	@Output() click = new EventEmitter();
 	constructor() {}
 
 	ngOnInit(): void {}

@@ -1,4 +1,4 @@
-<div *ngIf="section">
+<div *ngIf="section" (click)="click.emit()">
 	<a
 		[routerLink]="child.link"
 		routerLinkActive="active-link"

@@ -6,21 +6,33 @@
 	.top-ul {
 		width: 96px;
 	}
+	.menu-collapsed-button {
+		display: none;
+	}
 	.sub-nav {
+		padding: 64px;
 		width: calc(100% - 96px);
-		transition: visibility 0.15s ease-in-out;
+		transition: width 0.15s ease-in-out, padding 0.15s ease-in-out;
 	}
 
 	@include media-breakpoint-down('md') {
 		width: 96px;
+		.menu-collapsed-button {
+			display: flex;
+		}
 		.sub-nav {
 			position: absolute;
-			max-width: 300px;
-			visibility: hidden;
+			width: 0;
+			padding: 0;
+			overflow: hidden;
 			z-index: 0;
-			&.visible {
+			&.expanded {
+				margin: initial;
+				padding: 64px;
 				z-index: 10;
-				visibility: visible;
+				width: 300px;
+				min-height: 100%;
+				overflow: auto;
 			}
 		}
 	}

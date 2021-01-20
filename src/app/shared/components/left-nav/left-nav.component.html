@@ -6,12 +6,12 @@
 		orientation="vertical"
 		[activeId]="currentUrl"
 	>
-		<li>
+		<li class="menu-collapsed-button">
 			<span
-				class="d-flex align-items-center justify-content-center w-100 cursor-pointer"
+				class="material-icons d-flex align-items-center justify-content-center w-100 cursor-pointer"
 				(click)="isMenuCollapsed = !isMenuCollapsed"
 			>
-				<span class="material-icons d-flex align-items-center justify-content-center"> menu </span>
+				menu
 			</span>
 		</li>
 		<ng-container *ngFor="let section of leftNavSections; index as i">
@@ -27,14 +27,22 @@
 					></span>
 				</a>
 				<ng-template ngbNavContent>
-					<hyr-left-nav-child [section]="section"></hyr-left-nav-child>
+					<hyr-left-nav-child
+						[section]="section"
+						(click)="isMenuCollapsed = !isMenuCollapsed"
+					></hyr-left-nav-child>
 				</ng-template>
 			</li>
 		</ng-container>
 	</ul>
 
-	<div class="bg-body h-100 text-body py-5 px-5 sub-nav overflow-y-auto" [ngClass]="{ visible: !isMenuCollapsed }">
-		<span class="material-icons" (click)="isMenuCollapsed = !isMenuCollapsed"> arrow_back </span>
+	<div class="bg-body text-body sub-nav overflow-y-auto" [ngClass]="{ expanded: !isMenuCollapsed }">
+		<span
+			class="material-icons align-items-center justify-content-center cursor-pointer menu-collapsed-button"
+			(click)="isMenuCollapsed = !isMenuCollapsed"
+		>
+			arrow_back
+		</span>
 		<div [ngbNavOutlet]="nav"></div>
 	</div>
 </div>
