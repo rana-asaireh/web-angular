@@ -119,7 +119,6 @@ export class UserDetailComponent implements OnInit {
 			(error: HttpErrorResponse)=> {
 				this.loading= false;
 				this.errors = error.error?.errors;
-				console.log(error);
 			});
 		} else if (this.action === 'edit') {
 		}
