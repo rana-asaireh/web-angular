@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
+import { ADMIN_ROLES } from '../../constants';
 import { User } from '../../models/user.model';
 
 @Injectable({
@@ -33,6 +34,18 @@ export class CurrentUserService {
 	getUserRoles(): string[] {
 		// mock
 		return ['admins_list', 'admins_update', 'admins_create', 'admins_delete'];
+	}
+	canAdminsCreate() {
+		return this.getUserRoles().indexOf(ADMIN_ROLES.ADMINS_CREATE) > -1;
+	}
+	canAdminsUpdate() {
+		return this.getUserRoles().indexOf(ADMIN_ROLES.ADMINS_UPDATE) > -1;
+	}
+	canAdminsList() {
+		return this.getUserRoles().indexOf(ADMIN_ROLES.ADMINS_LIST) > -1;
+	}
+	canAdminsDelete() {
+		return this.getUserRoles().indexOf(ADMIN_ROLES.ADMINS_DELETE) > -1;
 	}
 
 	// save user data based on login remember option

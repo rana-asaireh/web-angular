@@ -23,8 +23,8 @@ export class UsersListComponent implements OnInit {
 	currentLocale = 'en';
 	pagination: Pagination = PAGINATION_INITIALS;
 	searchLoading = false;
-	can_delete = false;
-	can_edit = false;
+	canDelete = false;
+	canEdit = false;
 	searchQuery = {
 		query: '',
 		status: FilterStatusOptions.ACTIVE,
@@ -57,8 +57,8 @@ export class UsersListComponent implements OnInit {
 				this.loading = false;
 			},
 		);
-		this.can_delete = this.currentUserService.getUserRoles().indexOf(ADMIN_ROLES.ADMINS_DELETE) > -1;
-		this.can_edit = this.currentUserService.getUserRoles().indexOf(ADMIN_ROLES.ADMINS_UPDATE) > -1;
+		this.canDelete = this.currentUserService.canAdminsDelete();
+		this.canEdit = this.currentUserService.canAdminsUpdate();
 	}
 	async deleteModal(user: User): Promise<void> {
 		const name = user.first_name + ' ' + user.last_name;
