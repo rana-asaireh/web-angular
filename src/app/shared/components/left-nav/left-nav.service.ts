@@ -43,7 +43,7 @@ export class LeftNavService {
 			},
 			{
 				section: 'call',
-				icon: '<span class="material-icons">call</span>',
+				icon: '',
 				link: 'call',
 				children: [
 					{
@@ -54,7 +54,7 @@ export class LeftNavService {
 			},
 			{
 				section: 'centre',
-				icon: '<span class="material-icons">centre</span>',
+				icon: '',
 				link: 'centre',
 				children: [
 					{
@@ -65,7 +65,7 @@ export class LeftNavService {
 			},
 			{
 				section: 'agency',
-				icon: '<span class="material-icons">agency</span>',
+				icon: '',
 				link: 'agency',
 				children: [
 					{
@@ -87,7 +87,7 @@ export class LeftNavService {
 			},
 			{
 				section: 'interview',
-				icon: '<span class="material-icons">interview</span>',
+				icon: '',
 				link: 'interview',
 				children: [
 					{
@@ -98,7 +98,7 @@ export class LeftNavService {
 			},
 			{
 				section: 'registration',
-				icon: '<span class="material-icons">registration</span>',
+				icon: '',
 				link: 'registration',
 				children: [
 					{
@@ -231,7 +231,7 @@ export class LeftNavService {
 			},
 			{
 				section: 'landing',
-				icon: '<span class="material-icons">landing</span>',
+				icon: '',
 				link: 'landing',
 				children: [
 					{
@@ -242,7 +242,7 @@ export class LeftNavService {
 			},
 			{
 				section: 'page',
-				icon: '<span class="material-icons">page</span>',
+				icon: '',
 				link: 'page',
 				children: [
 					{
@@ -253,7 +253,7 @@ export class LeftNavService {
 			},
 			{
 				section: 'validation',
-				icon: '<span class="material-icons">validation</span>',
+				icon: '',
 				link: 'validation',
 				children: [
 					{
@@ -264,7 +264,7 @@ export class LeftNavService {
 			},
 			{
 				section: 'others',
-				icon: '<span class="material-icons">others</span>',
+				icon: '',
 				link: 'others',
 				children: [
 					{

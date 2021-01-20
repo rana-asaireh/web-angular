@@ -2,8 +2,12 @@ export interface FilterOptions {
 	page?: number;
 	name?: string;
 }
+export interface Country {
+	name: string;
+	_id: string;
+}
 export interface CountriesList {
-	docs: any[];
+	docs: Country[];
 	totalDocs: number;
 	limit: number;
 	totalPages: number;

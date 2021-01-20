@@ -1,21 +1,11 @@
 <nav class="navbar navbar-expand-lg navbar-light bg-white w-100">
-	<button
-		class="navbar-toggler"
-		type="button"
-		aria-controls="navbarSupportedContent"
-		aria-expanded="false"
-		aria-label="Toggle navigation"
-		(click)="isNavbarCollapsed = !isNavbarCollapsed"
-	>
-		<span class="navbar-toggler-icon"></span>
-	</button>
-
-	<div
-		[ngbCollapse]="isNavbarCollapsed"
-		class="collapse navbar-collapse justify-content-between"
-		id="navbarSupportedContent"
-	>
+	<div class="justify-content-between d-flex flex-grow-1 mx-2 align-items-center">
 		<hyr-logo></hyr-logo>
 		<hyr-user-card></hyr-user-card>
 	</div>
+	<div
+		[ngbCollapse]="isNavbarCollapsed"
+		class="collapse navbar-collapse justify-content-between d-flex"
+		id="navbarSupportedContent"
+	></div>
 </nav>

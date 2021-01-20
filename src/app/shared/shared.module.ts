@@ -19,7 +19,6 @@ import { FooterComponent } from './components/footer/footer.component';
 import { HeaderComponent } from './components/header/header.component';
 import { TranslateModule } from '@ngx-translate/core';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
-import { LogoComponent } from './components/logo/logo/logo.component';
 import { ModalComponent } from './components/modal/modal.component';
 import { AlertComponent } from './components/alert/alert.component';
 import { SpinnerComponent } from './components/spinners/spinner/spinner.component';
@@ -31,6 +30,7 @@ import { LeftNavChildComponent } from './components/left-nav/left-nav-child/left
 import { PaginationComponent } from './components/pagination/pagination.component';
 import { SearchBarComponent } from './components/search-bar/search-bar.component';
 import { ListCardComponent } from './components/list-card/list-card.component';
+import { LogoComponent } from './components/logo/logo.component';
 
 const components = [
 	TextBoxComponent,

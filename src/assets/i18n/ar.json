@@ -40,7 +40,11 @@
 		"dropdown_values.job_seeker.sectors.create_new": "أنشاء جديد",
 		"dropdown_values.job_seeker.sectors.sector": "قسم",
 		"dropdown_values.job_seeker.functional_areas.functional_area": "مجال وظيفي",
-		"dropdown_values.job_seeker.functional_areas.create_new": "انشاء جديد"
+		"dropdown_values.job_seeker.functional_areas.create_new": "انشاء جديد",
+		"dropdown_values.job_seeker.countries_and_cities.country_and_city": "بلد و مدينة",
+		"dropdown_values.job_seeker.countries_and_cities.create_new": "أنشأ جديد",
+		"dropdown_values.job_seeker.countries_and_cities.country": "مدينة",
+		"dropdown_values.job_seeker.countries_and_cities.city": "بلد"
 	},
 	"landing": {},
 	"page": {},

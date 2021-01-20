@@ -3,3 +3,18 @@
 	background: $page-heading-bg-color;
 	height: 80px;
 }
+.list-card {
+	&:hover {
+		background-color: $body-bg !important;
+		.btn {
+			background-color: $body-bg !important;
+		}
+	}
+
+	transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out,
+		box-shadow 0.15s ease-in-out;
+}
+
+.border-bottom-primary {
+	border-bottom: 2px solid $primary;
+}

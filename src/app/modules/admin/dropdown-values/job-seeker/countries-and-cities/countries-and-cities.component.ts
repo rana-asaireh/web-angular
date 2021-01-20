@@ -1,6 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { Pagination } from 'src/app/shared/models/pagination.model';
-import { CountriesList, FilterOptions, CitiesList } from '../../../../../shared/models/countries-and-cities.model';
+import {
+	CountriesList,
+	FilterOptions,
+	CitiesList,
+	Country,
+} from '../../../../../shared/models/countries-and-cities.model';
 import { CountriesAndCitiesService } from './countries-and-cities.service';
 import { PAGINATION_INITIALS } from '../../../../../shared/constants';
 
@@ -11,12 +16,14 @@ import { PAGINATION_INITIALS } from '../../../../../shared/constants';
 })
 export class CountriesAndCitiesComponent implements OnInit {
 	loading = false;
-	pagination: Pagination = PAGINATION_INITIALS;
+	citiesLoading = false;
+	citiesPagination: Pagination = PAGINATION_INITIALS;
 	countriesList: CountriesList | null = null;
 	searchQuery: any = {
 		name: '',
 	};
 	citiesList: CitiesList | null = null;
+	selectedCountry: Country | null = null;
 	constructor(private countriesAndCitiesService: CountriesAndCitiesService) {}
 
 	ngOnInit(): void {
@@ -25,7 +32,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 			(res: CountriesList) => {
 				this.loading = false;
 				this.countriesList = res;
-				this.setPagination(res.page, res.totalDocs, res.limit);
+				this.setCitiesPagination(res.page, res.totalDocs, res.limit);
 			},
 			() => {
 				this.loading = false;
@@ -36,13 +43,13 @@ export class CountriesAndCitiesComponent implements OnInit {
 		);
 	}
 
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		if (this.pagination) {
-			this.pagination.page = page;
-			this.pagination.collectionSize = collectionSize;
-			this.pagination.pageSize = pageSize;
+	setCitiesPagination(page: number, collectionSize: number, pageSize: number): void {
+		if (this.citiesPagination) {
+			this.citiesPagination.page = page;
+			this.citiesPagination.collectionSize = collectionSize;
+			this.citiesPagination.pageSize = pageSize;
 		} else {
-			this.pagination = PAGINATION_INITIALS;
+			this.citiesPagination = PAGINATION_INITIALS;
 		}
 	}
 
@@ -57,7 +64,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 		this.loading = true;
 		this.searchQuery.name = query;
 		this.countriesAndCitiesService.getCountriesList({ name: query }).subscribe((res: CountriesList) => {
-			this.setPagination(1, res.totalDocs, res.limit);
+			this.setCitiesPagination(1, res.totalDocs, res.limit);
 			this.countriesList = res;
 			this.loading = true;
 		});
@@ -67,14 +74,14 @@ export class CountriesAndCitiesComponent implements OnInit {
 		this.loading = true;
 		this.searchQuery.name = query;
 		this.countriesAndCitiesService.getCountriesList({ name: query }).subscribe((res: CitiesList) => {
-			this.setPagination(1, res.totalDocs, res.limit);
+			this.setCitiesPagination(1, res.totalDocs, res.limit);
 			this.citiesList = res;
 			this.loading = true;
 		});
 	}
 
 	changeCitiesPage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+		this.setCitiesPagination(event, this.citiesPagination.collectionSize, this.citiesPagination.pageSize);
 		this.loading = true;
 		this.countriesAndCitiesService
 			.getCountriesList({ page: event, name: this.searchQuery.name })
@@ -83,4 +90,29 @@ export class CountriesAndCitiesComponent implements OnInit {
 				this.loading = false;
 			});
 	}
+
+	selectCountry(country: Country) {
+		this.selectedCountry = country;
+
+		this.loadCountyCities(country._id);
+	}
+
+	loadCountyCities(countryId: string) {
+		this.loading = true;
+		this.countriesAndCitiesService.getCitiesList(this.citiesPagination, countryId).subscribe(
+			(res: CitiesList) => {
+				this.loading = false;
+				this.citiesList = res;
+				this.setCitiesPagination(res.page, res.totalDocs, res.limit);
+			},
+			() => {
+				this.loading = false;
+			},
+			() => {
+				this.loading = false;
+			},
+		);
+	}
+
+	createNewCountry() {}
 }

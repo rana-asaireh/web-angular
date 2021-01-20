@@ -10,6 +10,7 @@ import { LeftNavService } from './left-nav.service';
 export class LeftNavComponent implements OnInit {
 	leftNavSections: LeftNavItem[] = [];
 	currentUrl = '';
+	isMenuCollapsed = true;
 
 	constructor(private leftNavService: LeftNavService) {}
 
