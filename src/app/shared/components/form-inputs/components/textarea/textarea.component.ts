@@ -17,6 +17,7 @@ export class TextareaComponent implements OnInit {
 			controlType: '',
 			key: '',
 			label: '',
+			placeholder: '',
 			validation: {},
 			type: '',
 			options: [],

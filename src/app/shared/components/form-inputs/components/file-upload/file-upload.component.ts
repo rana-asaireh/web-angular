@@ -23,6 +23,7 @@ export class FileUploadComponent implements OnInit {
             controlType: '',
             key: '',
             label: '',
+            placeholder: '',
             validation: {},
             type: '',
             options: [],

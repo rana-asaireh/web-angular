@@ -13,6 +13,9 @@ export class FormInputComponent implements OnInit {
 		input: new FormControl(''),
 	});
 	@Output() updated = new EventEmitter<any>();
+	@Output() increment = new EventEmitter<any>();
+	@Output() decrement = new EventEmitter<any>();
+	@Input() controlName = '';
 
 	constructor() {
 		this.input = {
@@ -20,6 +23,7 @@ export class FormInputComponent implements OnInit {
 			controlType: '',
 			key: '',
 			label: '',
+			placeholder: '',
 			validation: {},
 			type: '',
 			options: [],
@@ -39,5 +43,14 @@ export class FormInputComponent implements OnInit {
 		this.updated.emit(event);
 	}
 
-	ngOnInit(): void {}
+	inputIncremented(): void {
+		this.increment.emit();
+	}
+
+	inputDecremented(): void {
+		this.decrement.emit();
+	}
+
+	ngOnInit(): void {
+	}
 }

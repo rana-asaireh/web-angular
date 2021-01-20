@@ -8,20 +8,22 @@ import { FormGroup } from '@angular/forms';
 	styleUrls: ['./checkbox.component.scss'],
 })
 export class CheckboxComponent implements OnInit {
-	@Input() input: InputBase<string>;
+	@Input() input: InputBase<boolean>;
 	@Input() form: FormGroup = new FormGroup({});
 
 	constructor() {
 		this.input = {
-			value: '',
+			value: true,
 			controlType: '',
 			key: '',
 			label: '',
+			placeholder: '',
 			validation: {},
 			type: '',
 			options: [],
 			config: {},
 		};
+
 	}
 
 	ngOnInit(): void {}

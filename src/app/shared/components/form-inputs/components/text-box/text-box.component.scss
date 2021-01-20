@@ -1,4 +1,16 @@
-//
-//input.ng-touched.ng-invalid {
-//    border:1px solid $danger;
-//}
+@import "src/app/styles/variables";
+
+.form-control[readonly],
+.input-group-text {
+    background-color: $readonly-bg;
+}
+.input-group-text {
+    border-left: 0;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+.form-control,
+.input-group-text {
+    font-size: inherit;
+}

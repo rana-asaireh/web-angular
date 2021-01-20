@@ -62,6 +62,21 @@
 		"text_color": "Text Color",
 		"change_logo" : "Change Logo"
 	},
+	"evaluation_form" : {
+		"select_category": "Select Category",
+		"add_new": "Add New",
+		"excellent": "Excellent",
+		"good": "Good",
+		"fair": "Fair",
+		"poor": "Poor",
+		"name_interview_evaluation_form": "Name of Interview Evaluation Form",
+		"enter_evaluation_name": "Enter Evaluation Name",
+		"marking_criteria": "Marking Criteria",
+		"criteria_name": "Criteria Name",
+		"criteria": "Criteria",
+		"weight": "Weight",
+		"create_new_evaluation_form": "Create New Evaluation Form"
+	},
 	"landing": {},
 	"page": {}
 }
