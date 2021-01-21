@@ -33,10 +33,14 @@
 		"admin.users.deleted_user_success_body": "{{user}} تم حذف المستخدم بنجاح",
 		"admin.users.all_users": "كل المستخدمين",
 		"admin.users.create_new": "أضف مستخدم",
+		"admin.users.user_details": "بيانات المستخدم",
 		"admin.roles.super_admin": "مدير الموقع",
 		"admin.status.active": "المستخدمون النشطون",
 		"admin.status.deleted": "المستخدمون المحذوفون",
 		"admin.status.all": "كل المستخدمون",
+		"admin.users.create.user_created_success": "تمّ إنشاء المستخدم بنجاح ",
+		"admin.forms.create": "إنشاء",
+		"admin.forms.edit": "تعديل",
 		"dropdown_values.job_seeker.sectors.create_new": "أنشاء جديد",
 		"dropdown_values.job_seeker.sectors.sector": "قسم",
 		"dropdown_values.job_seeker.functional_areas.functional_area": "مجال وظيفي",
@@ -83,6 +87,12 @@
 		"shared.modals.cancel": "إلغاء",
 		"shared.pagination.next": "التالي",
 		"shared.pagination.previous": "السابق",
-		"shared.search_bar.label": "إبحث"
+		"shared.search_bar.label": "إبحث",
+		"shared.select.placeholder": "إختر",
+		"input.label.first_name": "الإسم الأول",
+		"input.label.last_name": "الإسم الأخير",
+		"input.label.mobile": "رقم الهاتف",
+		"input.label.email": "البريد الالكتروني",
+		"input.label.role_id": "الدور"
 	}
 }
