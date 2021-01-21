@@ -4,7 +4,6 @@
 .container-checkbox {
     display: block;
     position: relative;
-    padding-left: 30px;
     cursor: pointer;
     -webkit-user-select: none;
     -moz-user-select: none;
@@ -24,7 +23,7 @@
         min-height: 40px;
         .checkmark {
             top: 8px;
-            left: 12px;
+            right: 12px;
         }
 
         &.checked {
@@ -36,7 +35,7 @@
     .checkmark {
         position: absolute;
         top: 0;
-        left: 0;
+        right: 0;
         height: 17px;
         width: 17px;
         background-color: #eee;

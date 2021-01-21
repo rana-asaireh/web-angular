@@ -75,7 +75,8 @@
 		"criteria_name": "Criteria Name",
 		"criteria": "Criteria",
 		"weight": "Weight",
-		"create_new_evaluation_form": "Create New Evaluation Form"
+		"create_new_evaluation_form": "Create New Evaluation Form",
+		"create": "Create"
 	},
 	"landing": {},
 	"page": {}

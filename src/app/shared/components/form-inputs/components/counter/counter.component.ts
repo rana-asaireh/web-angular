@@ -11,6 +11,7 @@ export class CounterComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() inputIncremented = new EventEmitter<any>();
 	@Output() inputDecremented = new EventEmitter<any>();
+	@Input() fGroupName = '';
 	counterValue = 0;
 
 	constructor() {
@@ -31,6 +32,7 @@ export class CounterComponent implements OnInit {
 		 this.counterValue++;
 		 this.inputIncremented.emit();
 	}
+
 	decrement(): void {
 		if (this.counterValue > 0) {
 			this.counterValue--;

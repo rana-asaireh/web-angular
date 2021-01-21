@@ -11,7 +11,6 @@ import { StandardEvaluationFormComponent } from './standard-evaluation/standard-
 import { ReactiveFormsModule } from '@angular/forms';
 import { SelectCategoryComponent } from './submit-evaluation/select-category/select-category.component';
 import { FormTopSectionComponent } from './submit-evaluation/form-top-section/form-top-section.component';
-import { FormBodyComponent } from './submit-evaluation/form-body/form-body.component';
 import { CriteriaFormComponent } from './submit-evaluation/criteria-form/criteria-form.component';
 
 
@@ -24,7 +23,6 @@ import { CriteriaFormComponent } from './submit-evaluation/criteria-form/criteri
         StandardEvaluationFormComponent,
         SelectCategoryComponent,
         FormTopSectionComponent,
-        FormBodyComponent,
         CriteriaFormComponent
     ],
     imports: [

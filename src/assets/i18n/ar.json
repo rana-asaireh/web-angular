@@ -76,7 +76,9 @@
 		"criteria_name": "اسم المعيار",
 		"criteria": "المعيار",
 		"weight": "الوزن",
-		"create_new_evaluation_form": "إنشاء نموذج تقديم جديد"
+		"create_new_evaluation_form": "إنشاء نموذج تقديم جديد",
+		"create": "انشاء"
+
 	},
 	"landing": {},
 	"page": {}

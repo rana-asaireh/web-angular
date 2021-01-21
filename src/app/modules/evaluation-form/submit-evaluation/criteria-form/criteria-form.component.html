@@ -1,40 +1,40 @@
-<div class="border-bottom pb-2">
-    <header class="row no-gutters align-items-center fs-14 px-3 py-3 py-md-0">
-        <div class="col-md-2 col-lg-1">
-            <hyr-form-input [input]="totalCriteriaWeight" [form]="form"></hyr-form-input>
-        </div>
-        <div class="col-md-3 col-lg-2 text-center">
-            <h6 class="fs-14 font-weight-bold pt-2">Appearance Criteria</h6>
-        </div>
-        <div class="col-md-2">
-            <hyr-form-input [input]="criteriaNumber" (decrement)="removeLatestCriteria()" (increment)="addAlias()" [form]="form"></hyr-form-input>
+<div class="border-bottom pb-2 mb-3">
+    <header>
+        <div class="row no-gutters align-items-center fs-14 mb-3 px-3 py-3 py-md-0">
+            <div class="col-md-2 col-lg-1">
+                <hyr-form-input [input]="totalCriteriaWeight" [form]="formGroup" [fGroupName]="criteriaFormItem._id"></hyr-form-input>
+            </div>
+            <div class="col-md-3 col-lg-3 text-center">
+                <h6 class="fs-14 font-weight-bold pt-2 criteria-title">{{criteriaFormItem.name}}</h6>
+            </div>
+            <div class="col-md-2">
+                <hyr-form-input [input]="criteriaCount" (decrement)="removeLatestCriteria()" (increment)="addAlias()" [form]="formGroup" [fGroupName]="criteriaFormItem._id"></hyr-form-input>
+            </div>
         </div>
     </header>
 
    <div class="criteria-form-body">
-       <form (ngSubmit)="onSubmit()" [formGroup]="criteriaForm" class="my-4">
-           <div *ngFor="let criteria of criterias.controls; let index = index">
-               <div class="form-group">
-                   <div class="row col-sm-8 d-flex align-bottom fs-13 gray-text-600 font-weight-bold">
-                       <div class="col-md-5" formArrayName="criterias">
-                           <label class="col-12 px-0">
-                               {{'evaluation_form.criteria' | translate}} {{index + 1}}
-                           </label>
-                           <hyr-form-input [controlName]="'name'" [input]="criteriaName" [form]="criteria"></hyr-form-input>
-                       </div>
-                       <div class="col-md-3">
-                           <label class="col-12 px-0">
-                               {{'evaluation_form.weight' | translate}}
-                           </label>
-                           <hyr-form-input [controlName]="'weight'" [input]="criteriaWeight" [form]="criteria"></hyr-form-input>
-                       </div>
-                       <div class="col-md-2">
-                           <hyr-button classes="text-danger mt-4" icon="delete" (clicked)="removeCriteria(index)">
-                           </hyr-button>
-                       </div>
+       <div *ngFor="let criteria of criterias.controls; let index = index">
+           <div class="form-group">
+               <div class="row col-sm-8 d-flex align-bottom fs-13 gray-text-600 font-weight-bold">
+                   <div class="col-md-5">
+                       <label class="col-12 px-0">
+                           {{'evaluation_form.criteria' | translate}} {{index + 1}}
+                       </label>
+                       <hyr-form-input [controlName]="'name'" [input]="criteriaName" [form]="criteria"></hyr-form-input>
+                   </div>
+                   <div class="col-md-3">
+                       <label class="col-12 px-0 mt-2 mt-md-0">
+                           {{'evaluation_form.weight' | translate}}
+                       </label>
+                       <hyr-form-input [controlName]="'weight'" [input]="criteriaWeight" [form]="criteria"></hyr-form-input>
+                   </div>
+                   <div class="col-md-2">
+                       <hyr-button classes="text-danger mt-4" icon="delete" (clicked)="removeCriteria(index)">
+                       </hyr-button>
                    </div>
                </div>
            </div>
-       </form>
+       </div>
    </div>
 </div>

@@ -2,8 +2,12 @@
     <header class="gray-text-600 font-weight-bold fs-14 mb-3">
         {{'evaluation_form.select_category' | translate}}
     </header>
-    <form (ngSubmit)="onSubmit()" [formGroup]="form">
-        <hyr-form-input *ngFor="let category of categoriesList" [input]="category" [form]="form"></hyr-form-input>
+    <form (ngSubmit)="onSubmit()" [formGroup]="formGroup">
+        <hyr-form-input *ngFor="let category of categoriesList"
+                        (checkboxUpdated)="categoryItemClicked($event)"
+                        [input]="category"
+                        [form]="formGroup">
+        </hyr-form-input>
         <hyr-button icon="add" label="evaluation_form.add_new" classes="w-100 fs-14 light-shadow text-primary"></hyr-button>
     </form>
 </div>

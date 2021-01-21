@@ -1,6 +1,6 @@
 <div class="form-check form-switch" [formGroup]="form">
 	<label class="container-checkbox"
-		   [ngClass]="[input['value'] ? 'checked' : '', input.config?.isCard ? 'is-card lg light-shadow primary-radius' : '']">
+		   [ngClass]="[form.controls[this.input.key].value ? 'checked' : '', input.config?.isCard ? 'is-card lg light-shadow primary-radius' : '']">
 		<span class="fs-14" [ngClass]="input.config?.isCard ? 'px-4' : ''">
 			{{input['label'] | translate}}
 		</span>
@@ -9,7 +9,7 @@
 			   [id]="input['key']"
 			   [value]="input['value']"
 			   [ngClass]="input.config?.classes"
-			   (change)="input['value'] = !input['value']"
+			   (change)="inputChanged()"
 		>
 		<span class="checkmark"></span>
 	</label>

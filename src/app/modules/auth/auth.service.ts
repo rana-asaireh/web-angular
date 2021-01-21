@@ -55,8 +55,8 @@ export class AuthService {
         return this.http.put(apiPaths.auth.restPassword.
             replace('{id}', restPasswordData.userId).
             replace('{token}', restPasswordData.token),
-            restPasswordData
-        , this.httpOptions).pipe(
+            restPasswordData,
+            this.httpOptions).pipe(
             map((data: any) => {
                 return data;
             })

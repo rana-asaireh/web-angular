@@ -2,33 +2,33 @@
 	<label [attr.for]="input.key" *ngIf="!input?.config?.hideTopLabel">{{ input['label'] | translate}}</label>
 
 	<div [ngSwitch]="input.controlType">
-		<hyr-text-box *ngSwitchCase="'textbox'" [controlName]="controlName" [input]="input" [form]="form" (inputUpdated)="inputUpdated($event)"></hyr-text-box>
+		<hyr-text-box *ngSwitchCase="'textbox'" [controlName]="controlName" [fGroupName]="fGroupName" [input]="input" [form]="form" (inputUpdated)="textBoxInputUpdated($event)"></hyr-text-box>
 		<hyr-dropdown *ngSwitchCase="'dropdown'" [input]="input" [form]="form"></hyr-dropdown>
-		<hyr-checkbox *ngSwitchCase="'checkbox'" [input]="input" [form]="form"></hyr-checkbox>
+		<hyr-checkbox *ngSwitchCase="'checkbox'" [input]="input" [form]="form" (inputUpdated)="checkboxInputUpdated($event)"></hyr-checkbox>
 		<hyr-datepicker *ngSwitchCase="'datepicker'" [input]="input" [form]="form"></hyr-datepicker>
 		<hyr-textarea *ngSwitchCase="'textarea'" [input]="input" [form]="form"></hyr-textarea>
-		<hyr-counter *ngSwitchCase="'counter'" [input]="input" [form]="form" (inputIncremented)="inputIncremented()" (inputDecremented)="inputDecremented()"></hyr-counter>
+		<hyr-counter *ngSwitchCase="'counter'" [input]="input" [form]="form" [fGroupName]="fGroupName" (inputIncremented)="counterInputIncremented()" (inputDecremented)="counterInputDecremented()"></hyr-counter>
 		<hyr-file-upload *ngSwitchCase="'file-upload'" [input]="input" [form]="form"></hyr-file-upload>
 	</div>
 
 	<div class="error-messages text-danger fs-11">
 		<!--<div *ngIf="!isFormValid && (form.dirty || form.touched)">Form Invalid</div>-->
-		<div *ngIf="(form.dirty || form.touched) && form!.controls[controlName ? controlName : input.key].errors?.email" class="my-1">
+		<div *ngIf="(form.dirty || form.touched) && form!.controls[controlName ? controlName : input.key]?.errors?.email" class="my-1">
 			{{'validation.email_should_be_valid_syntax' | translate}}
 		</div>
-		<div *ngIf="(form.dirty || form.touched) && form!.controls[controlName ? controlName : input.key].errors?.required" class="my-1">
+		<div *ngIf="(form.dirty || form.touched) && form!.controls[controlName ? controlName : input.key]?.errors?.required" class="my-1">
 			 {{'validation.is_required' | translate}}
 		</div>
-		<div *ngIf="(form.dirty || form.touched) && form!.controls[controlName ? controlName : input.key].errors?.maxlength" class="my-1">
+		<div *ngIf="(form.dirty || form.touched) && form!.controls[controlName ? controlName : input.key]?.errors?.maxlength" class="my-1">
 			{{ input.label | translate}} {{'validation.should_less_than' | translate}} {{ input.validation?.max }}
 		</div>
-		<div *ngIf="(form.dirty || form.touched) && form!.controls[controlName ? controlName : input.key].errors?.minlength" class="my-1">
+		<div *ngIf="(form.dirty || form.touched) && form!.controls[controlName ? controlName : input.key]?.errors?.minlength" class="my-1">
 			{{ input.label | translate}} {{'validation.should_more_than' | translate}} {{ input.validation?.min }}
 		</div>
 		<div *ngIf="(form.dirty || form.touched) &&
 				input.validation?.shouldMatch &&
 				form!.controls[controlName ? controlName : input.key].value &&
-				form!.controls[controlName ? controlName : input.key].value !== form!.controls[input.validation?.shouldMatch].value" class="my-1">
+				form!.controls[controlName ? controlName : input.key].value !== form!.controls[input.validation?.shouldMatch]?.value" class="my-1">
 			{{'validation.should_match' | translate}} {{input.validation?.shouldMatch | translate}}
 		</div>
 	</div>

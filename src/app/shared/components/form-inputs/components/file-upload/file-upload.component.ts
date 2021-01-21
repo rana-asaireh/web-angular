@@ -43,12 +43,15 @@ export class FileUploadComponent implements OnInit {
     fileUploaded = (data: any) => {
         console.log(data)
     }
+
     getFiles = () => {
         console.log(this.uploader?.files)
     }
+
     removeFiles = () => {
         this.uploader!.files = [];
     }
+
     showUploadFileDialog = () => {
         document.getElementById("dropzoneTemplate")?.click();
     }

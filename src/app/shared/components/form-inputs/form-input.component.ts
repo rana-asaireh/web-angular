@@ -10,12 +10,15 @@ import { FormControl, FormGroup } from '@angular/forms';
 export class FormInputComponent implements OnInit {
 	@Input() input: InputBase<any>;
 	@Input() form: FormGroup = new FormGroup({
-		input: new FormControl(''),
+		// input: new FormControl(''),
 	});
-	@Output() updated = new EventEmitter<any>();
+	@Output() textBoxUpdated = new EventEmitter<any>();
+	@Output() checkboxUpdated = new EventEmitter<any>();
 	@Output() increment = new EventEmitter<any>();
 	@Output() decrement = new EventEmitter<any>();
-	@Input() controlName = '';
+	@Input() controlName: any;
+	// @Input() fArrayName = '';
+	@Input() fGroupName = '';
 
 	constructor() {
 		this.input = {
@@ -39,15 +42,19 @@ export class FormInputComponent implements OnInit {
 		return false;
 	}
 
-	inputUpdated(event: any): void {
-		this.updated.emit(event);
+	textBoxInputUpdated(event: any): void {
+		this.textBoxUpdated.emit(event);
 	}
 
-	inputIncremented(): void {
+	checkboxInputUpdated(event: any): void {
+		this.checkboxUpdated.emit(event);
+	}
+
+	counterInputIncremented(): void {
 		this.increment.emit();
 	}
 
-	inputDecremented(): void {
+	counterInputDecremented(): void {
 		this.decrement.emit();
 	}
 
