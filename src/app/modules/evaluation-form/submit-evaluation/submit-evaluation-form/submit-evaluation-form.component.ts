@@ -14,7 +14,7 @@ import { CategoriesService } from '../select-category/categories.service';
 export class SubmitEvaluationFormComponent implements OnInit {
     formGroup: FormGroup = new FormGroup({});
     categoriesList = [];
-    criteriaFormsList = {name: '', categories: []};
+    criteriaFormsList = {name: '', categories: [] as any};
     constructor(
         private inputsGenerator: InputsGeneratorService,
         private fb: FormBuilder,
