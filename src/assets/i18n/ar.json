@@ -30,7 +30,7 @@
 		"admin.users.delete_user_label": "حذف المستخدم",
 		"admin.users.delete_user_text": "؟ {{user}} هل انت متأكد من حذف",
 		"admin.users.deleted_user_success_header": "تم الحذف بنجاح",
-		"admin.users.deleted_user_success_body":"{{user}} تم حذف المستخدم بنجاح",
+		"admin.users.deleted_user_success_body": "{{user}} تم حذف المستخدم بنجاح",
 		"admin.users.all_users": "كل المستخدمين",
 		"admin.users.create_new": "أضف مستخدم",
 		"admin.users.user_details.create": "إنشاء مستخدم",
@@ -42,7 +42,11 @@
 		"admin.users.create.user_created_success": "تمّ إنشاء المستخدم بنجاح ",
 		"admin.users.create.user_updated_success": "تم تعديل المستخدم بنجاح",
 		"admin.forms.create": "إنشاء",
-		"admin.forms.edit": "تعديل"
+		"admin.forms.edit": "تعديل",
+		"dropdown_values.job_seeker.sectors.create_new": "أنشاء جديد",
+		"dropdown_values.job_seeker.sectors.sector": "قسم",
+		"dropdown_values.job_seeker.functional_areas.functional_area": "مجال وظيفي",
+		"dropdown_values.job_seeker.functional_areas.create_new": "انشاء جديد"
 	},
 	"landing": {},
 	"page": {},

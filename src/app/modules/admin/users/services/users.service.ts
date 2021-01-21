@@ -17,8 +17,8 @@ export class UsersService {
 			}`,
 		);
 	}
-	getUserData(_id: string): Observable<any> {
-		return this.http.get(`${apiPaths.admin.users.find}/${_id}`);
+	getUserData(id: string): Observable<any> {
+		return this.http.get(`${apiPaths.admin.users.find}/${id}`);
 	}
 
 	createUser(data: {}): Observable<any> {

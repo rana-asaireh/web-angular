@@ -30,7 +30,7 @@ export class UserDetailComponent implements OnInit {
 	errors: any = []
 	public form: FormGroup = new FormGroup({});
 	formData = {roles: [], phone_number: ''};
-	first_name: InputBase<string> = new TextBox({
+	firstName: InputBase<string> = new TextBox({
 		key: 'first_name',
 		type: 'text',
 		label: 'others.input.label.first_name',
@@ -39,7 +39,7 @@ export class UserDetailComponent implements OnInit {
 		},
 		validation: { required: true },
 	});
-	last_name: InputBase<string> = new TextBox({
+	lastName: InputBase<string> = new TextBox({
 		key: 'last_name',
 		type: 'text',
 		label: 'others.input.label.last_name',
@@ -57,7 +57,7 @@ export class UserDetailComponent implements OnInit {
 		},
 		validation: { required: true },
 	});
-	mobile_number: InputBase<string> = new PhoneInput({
+	mobileNumber: InputBase<string> = new PhoneInput({
 		key: 'phone_number',
 		type: 'phone-input',
 		label: 'others.input.label.mobile',
@@ -85,8 +85,7 @@ export class UserDetailComponent implements OnInit {
 		private router:Router
 	) {}
 
-	async ngOnInit() {
-		this.generateInputs();
+	ngOnInit(): void {
 		this.userService.getRolesList().subscribe((result: any)=> {
 			this.roles.options = result.docs.map((role: Role) => {
 				return {
@@ -105,9 +104,9 @@ export class UserDetailComponent implements OnInit {
 		if (id) {
 			this.userService.getUserData(id).subscribe((result: User)=> {
 				this.email.value = result.email;
-				this.first_name.value = result.first_name;
-				this.last_name.value = result.last_name;
-				this.mobile_number.value = result.phone_number;
+				this.firstName.value = result.first_name;
+				this.lastName.value = result.last_name;
+				this.mobileNumber.value = result.phone_number;
 				this.roles.value = result.roles[0]._id;
 				this.generateInputs();
 			})
@@ -116,10 +115,10 @@ export class UserDetailComponent implements OnInit {
 	}
 	generateInputs () {
 		this.form = this.inputsGenerator.generateFormGroup([
-			this.first_name,
-			this.last_name,
+			this.firstName,
+			this.lastName,
 			this.email,
-			this.mobile_number,
+			this.mobileNumber,
 			this.roles,
 		]);
 	}
@@ -134,7 +133,6 @@ export class UserDetailComponent implements OnInit {
 			(error: HttpErrorResponse)=> {
 				this.loading= false;
 				this.errors = error.error?.errors;
-				console.log(error);
 			});
 		} else if (this.action === 'edit') {
 			this.loading = true;
