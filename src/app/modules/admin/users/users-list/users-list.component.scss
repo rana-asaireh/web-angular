@@ -26,6 +26,7 @@ $card-user-role-text: #0844a6;
 					}
 				}
 				&-content {
+					overflow-wrap: anywhere;
 					.card-title {
 						color: $card-title;
 					}

@@ -1,6 +1,6 @@
 <div class="user-list-container h-100 d-flex flex-column">
 	<div
-		*ngIf="usersList && usersList.totalDocs"
+		*ngIf="usersList && usersList.page"
 		class="user-list-container-header rounded-bottom py-3 px-3 mt-2 mb-2 d-flex flex-column flex-md-row justify-content-between align-items-center"
 	>
 		<h2 class="fs-20 text-capitalize m-0">{{ 'settings.admin.users.all_users' | translate }}</h2>
@@ -35,7 +35,7 @@
 	<div *ngFor="let user of usersList.docs" class="d-flex card user-card mb-2 p-4">
 		<div class="card-body p-0">
 			<div class="d-flex justify-content-between user-info">
-				<div class="user-info-content align-items-start">
+				<div class="d-flex flex-column user-info-content align-items-start">
 					<div class="card-title text-capitalize mb-1">
 						{{ user | fullName }}
 					</div>
@@ -47,16 +47,19 @@
 					</div>
 				</div>
 				<div class="d-flex user-actions justify-content-md-end justify-content-sm-start align-items-start">
-					<button [routerLink]="'./' + user._id" class="btn btn-edit p-0">
+					<button [routerLink]="'./' + user._id" class="btn btn-edit p-0" *ngIf="canEdit">
 						<span class="px-2 py-1 material-icons fs-16"> create </span>
 					</button>
-					<button (click)="deleteModal(user)" class="btn btn-delete p-0">
+					<button (click)="deleteModal(user)" class="btn btn-delete p-0" *ngIf="canDelete && !user.deleted">
 						<span class="px-2 py-1 material-icons fs-16">delete</span>
+					</button>
+					<button (click)="deleteModal(user)" class="btn btn-delete p-0" *ngIf="canDelete && user.deleted">
+						<span class="px-2 py-1 material-icons fs-16">restore</span>
 					</button>
 				</div>
 			</div>
 			<hr class="my-2" />
-			<div class="user-roles">
+			<div class="row user-roles">
 				<div class="col-12 user-roles-title">{{ 'settings.admin.users.user_roles_title' | translate }}</div>
 				<div class="col-12 user-roles-container">
 					<span
@@ -69,7 +72,7 @@
 		</div>
 	</div>
 	<hyr-pagination
-		*ngIf="usersList && usersList.totalDocs"
+		*ngIf="usersList && usersList.page"
 		(valueChange)="changePage($event)"
 		[page]="pagination.page"
 		[collectionSize]="pagination.collectionSize"
