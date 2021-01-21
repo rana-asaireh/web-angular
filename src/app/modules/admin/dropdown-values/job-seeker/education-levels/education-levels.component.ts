@@ -3,6 +3,7 @@ import { Pagination } from 'src/app/shared/models/pagination.model';
 import { FilterOptions, EducationLevelsList } from '../../../../../shared/models/education-levels.model';
 import { EducationLevelsService } from './education-levels.service';
 import { PAGINATION_INITIALS } from '../../../../../shared/constants';
+import { DndDropEvent, DropEffect } from 'ngx-drag-drop';
 
 @Component({
 	selector: 'hyr-education-levels',
@@ -71,5 +72,24 @@ export class EducationLevelsComponent implements OnInit {
 				this.educationLevelsList = res;
 				this.loading = false;
 			});
+	}
+
+	onDragged(item: any, list: any[], effect: DropEffect): void {
+		if (effect === 'move') {
+			const index = list.indexOf(item);
+			list.splice(index, 1);
+		}
+	}
+
+	onDrop(event: DndDropEvent, list?: any[]): void {
+		if (list && (event.dropEffect === 'copy' || event.dropEffect === 'move')) {
+			let index = event.index;
+
+			if (typeof index === 'undefined') {
+				index = list.length;
+			}
+
+			list.splice(index, 0, event.data);
+		}
 	}
 }

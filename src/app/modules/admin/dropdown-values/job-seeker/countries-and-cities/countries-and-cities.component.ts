@@ -10,7 +10,7 @@ import { CountriesAndCitiesService } from './countries-and-cities.service';
 import { PAGINATION_INITIALS } from '../../../../../shared/constants';
 
 @Component({
-	selector: 'hyr-countriesAndCities',
+	selector: 'hyr-countries-and-cities',
 	templateUrl: './countries-and-cities.component.html',
 	styleUrls: ['./countries-and-cities.component.scss'],
 })
@@ -93,13 +93,13 @@ export class CountriesAndCitiesComponent implements OnInit {
 			});
 	}
 
-	selectCountry(country: Country) {
+	selectCountry(country: Country): void {
 		this.selectedCountry = country;
 
 		this.loadCountyCities(country._id);
 	}
 
-	loadCountyCities(countryId: string) {
+	loadCountyCities(countryId: string): void {
 		this.loading = true;
 		this.countriesAndCitiesService.getCitiesList(this.citiesPagination, countryId).subscribe(
 			(res: CitiesList) => {
@@ -116,5 +116,5 @@ export class CountriesAndCitiesComponent implements OnInit {
 		);
 	}
 
-	createNewCountry() {}
+	createNewCountry(): void {}
 }

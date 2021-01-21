@@ -25,21 +25,43 @@
 		</div>
 	</div>
 	<div class="p-4" *ngIf="educationLevelsList && educationLevelsList.docs && educationLevelsList.docs.length">
-		<div class="flex-column align-items-start row">
-			<div
-				class="col-6 d-flex align-items-center"
-				*ngFor="let educationLevel of educationLevelsList.docs; index as i"
-				[dndDraggable]="educationLevel"
-			>
-				<span>{{ i + 1 }}</span>
-				<span class="material-icons mx-1 cursor-move"> drag_indicator </span>
-				<hyr-list-card
-					[label]="educationLevel.name"
-					[id]="educationLevel._id"
-					(delete)="onDelete(educationLevel._id)"
-					(edit)="onEdit(educationLevel._id)"
-					class="d-flex flex-grow-1"
-				></hyr-list-card>
+		<div class="row justify-content-between">
+			<div class="col-6">
+				<div
+					class="flex-column align-items-start row dnd-list"
+					[dndDropzone]
+					[dndHorizontal]="false"
+					[dndEffectAllowed]="'move'"
+					(dndDrop)="onDrop($event, educationLevelsList.docs)"
+				>
+					<div dndPlaceholderRef class="dnd-placeholder bg-body w-100"></div>
+					<div
+						class="d-flex align-items-center w-100"
+						*ngFor="let educationLevel of educationLevelsList.docs; index as i"
+						[dndEffectAllowed]="'move'"
+						[dndDraggable]="educationLevel"
+						(dndMoved)="onDragged(educationLevel, educationLevelsList.docs, 'move')"
+						(dndCanceled)="onDragged(educationLevel, educationLevelsList.docs, 'none')"
+					>
+						<span>{{ i + 1 }}</span>
+						<span class="material-icons mx-1 cursor-move"> drag_indicator </span>
+						<hyr-list-card
+							[label]="educationLevel.name"
+							[id]="educationLevel._id"
+							(delete)="onDelete(educationLevel._id)"
+							(edit)="onEdit(educationLevel._id)"
+							class="d-flex flex-grow-1"
+						></hyr-list-card>
+					</div>
+				</div>
+			</div>
+			<div class="col-3 drag-tip d-flex flex-column justify-content-center align-items-center">
+				<div class="p4 bg-white">
+					<span class="material-icons mx-1 cursor-move"> drag_indicator </span>
+				</div>
+				<span class="text-headings">
+					{{ 'settings.dropdown_values.job_seeker.education_levels.drag_tip' | translate }}
+				</span>
 			</div>
 		</div>
 		<hyr-pagination

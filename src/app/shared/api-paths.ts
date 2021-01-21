@@ -32,9 +32,9 @@ export const apiPaths = {
 				delete: environment.apiPath + '/countries?type={type}',
 			},
 			cities: {
-				//TODO: use countries api
+				// TODO: use countries api
 				list: environment.apiPath + '/countries/{country_id}/cities?type={type}',
-				//list: environment.apiPath + '/cities?type={type}',
+				// list: environment.apiPath + '/cities?type={type}',
 				find: environment.apiPath + '/cities/{city_id}?type={type}',
 				create: environment.apiPath + '/cities?type={type}',
 				delete: environment.apiPath + '/cities?type={type}',

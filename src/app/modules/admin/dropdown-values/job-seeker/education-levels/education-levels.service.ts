@@ -19,8 +19,8 @@ export class EducationLevelsService {
 			}${options.name ? '&name=' + encodeURI(options.name) : ''}`,
 		);
 	}
-	getSectorData(_id: string): Observable<any> {
-		return this.http.get(`${apiPaths.admin.dropdownValues.educationLevels.find}/${_id}`);
+	getSectorData(id: string): Observable<any> {
+		return this.http.get(`${apiPaths.admin.dropdownValues.educationLevels.find}/${id}`);
 	}
 
 	createSector(data: {}): Observable<any> {
