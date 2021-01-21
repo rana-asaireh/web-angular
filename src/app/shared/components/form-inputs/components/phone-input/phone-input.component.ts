@@ -10,9 +10,6 @@ import { InputBase } from '../../input-base';
 })
 export class PhoneInputComponent implements OnInit {
 	separateDialCode = PHONE_INPUT_INITIALS.separateDialCode;
-	TooltipLabel = PHONE_INPUT_INITIALS.TooltipLabel;
-	CountryISO = PHONE_INPUT_INITIALS.CountryISO;
-	PhoneNumberFormat = PHONE_INPUT_INITIALS.PhoneNumberFormat;
 	preferredCountries: CountryISO[] = PHONE_INPUT_INITIALS.preferredCountries;
 	searchCountryField = PHONE_INPUT_INITIALS.searchCountryField;
 	selectFirstCountry = PHONE_INPUT_INITIALS.selectFirstCountry;

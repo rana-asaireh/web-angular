@@ -18,8 +18,8 @@ export class CountriesAndCitiesService {
 			}${options.name ? '&name=' + encodeURI(options.name) : ''}`,
 		);
 	}
-	getCountryData(_id: string): Observable<any> {
-		return this.http.get(`${apiPaths.admin.dropdownValues.cities.find}/${_id}`);
+	getCountryData(id: string): Observable<any> {
+		return this.http.get(`${apiPaths.admin.dropdownValues.cities.find}/${id}`);
 	}
 
 	createCountry(data: {}): Observable<any> {
@@ -30,10 +30,10 @@ export class CountriesAndCitiesService {
 		return this.http.delete(`${apiPaths.admin.dropdownValues.cities.delete}/${id}`);
 	}
 
-	getCitiesList(options: FilterOptions, country_id: string): Observable<CountriesList> {
+	getCitiesList(options: FilterOptions, countryId: string): Observable<CountriesList> {
 		return this.http.get<CountriesList>(
 			`${apiPaths.admin.dropdownValues.cities.list
-				.replace('{country_id}', country_id)
+				.replace('{country_id}', countryId)
 				.replace('{type}', this.type)}?page=${options?.page || '1'}${
 				options.name ? '&name=' + encodeURI(options.name) : ''
 			}`,
