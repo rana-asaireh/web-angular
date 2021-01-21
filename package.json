@@ -4,7 +4,8 @@
 	"scripts": {
 		"ng": "ng",
 		"start": "ng serve",
-		"build": "ng build --prod --aot=true --output-path=dist",
+		"build": "ng build --prod",
+		"buildProd": "ng build --configuration=production --prod --aot=true --output-path=dist",
 		"test": "ng test",
 		"lint": "ng lint",
 		"lint:files": "ng lint --files",
