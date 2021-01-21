@@ -49,7 +49,9 @@ export class FileUploadComponent implements OnInit {
     }
 
     removeFiles = () => {
-        this.uploader!.files = [];
+        if (this.uploader) {
+            this.uploader.files = [];
+        }
     }
 
     showUploadFileDialog = () => {
