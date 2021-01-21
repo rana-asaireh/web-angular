@@ -18,6 +18,9 @@ export class LeftNavChildComponent implements OnInit {
 	}
 	toggleChild($event: MouseEvent, child: LeftNavChild): void {
 		$event.stopPropagation();
-		child.expanded = !child.expanded;
+		if (child.children && child.children.length) {
+			$event.preventDefault();
+			child.expanded = !child.expanded;
+		}
 	}
 }

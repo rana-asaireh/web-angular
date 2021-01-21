@@ -40,6 +40,14 @@ export const apiPaths = {
 				create: environment.apiPath + '/cities?type={type}',
 				delete: environment.apiPath + '/cities?type={type}',
 			},
+			universities: {
+				// TODO: use countries api
+				list: environment.apiPath + '/countries/{country_id}/universities?type={type}',
+				// list: environment.apiPath + '/cities?type={type}',
+				find: environment.apiPath + '/universities/{university_id}?type={type}',
+				create: environment.apiPath + '/universities?type={type}',
+				delete: environment.apiPath + '/universities?type={type}',
+			},
 			educationLevels: {
 				list: environment.apiPath + '/educational-levels?type={type}',
 				find: environment.apiPath + '/educational-levels?type={type}',
