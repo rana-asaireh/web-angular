@@ -1,0 +1,13 @@
+<form (ngSubmit)="onSubmit()" class="d-flex flex-column flex-md-row align-content-center" [formGroup]="form">
+	<hyr-form-input class="mr-md-1" [input]="query" [form]="form"></hyr-form-input>
+	<hyr-form-input *ngIf="!hidFilter" class="mr-md-1" [input]="filter" [form]="form"></hyr-form-input>
+
+	<hyr-button
+		type="submit"
+		[disabled]="!form.valid"
+		[classes]="'btn btn-primary material-icons btn-block'"
+		label="search"
+		[loading]="isLoading"
+	>
+	</hyr-button>
+</form>

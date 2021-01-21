@@ -1,0 +1,3 @@
+<ngb-alert #selfClosingAlert *ngIf="message" [type]="alertType" (closed)="message = ''"
+	>{{ message | translate}}
+</ngb-alert>

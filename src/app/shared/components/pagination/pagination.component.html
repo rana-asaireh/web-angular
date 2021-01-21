@@ -1,0 +1,12 @@
+<ngb-pagination
+	(pageChange)="pageChange($event)"
+	[pageSize]="pageSize"
+	[collectionSize]="collectionSize"
+	[(page)]="page"
+	aria-label="Custom pagination"
+	[maxSize]="maxSize"
+>
+	<ng-template ngbPaginationPrevious>{{ 'others.shared.pagination.previous' | translate }}</ng-template>
+	<ng-template ngbPaginationNext>{{ 'others.shared.pagination.next' | translate }}</ng-template>
+	<ng-template ngbPaginationNumber let-p>{{ p }}</ng-template>
+</ngb-pagination>

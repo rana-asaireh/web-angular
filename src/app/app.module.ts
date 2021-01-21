@@ -11,15 +11,19 @@ import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { CreateTranslateLoader } from './shared/services/create-translate-loader.service';
+import ar from '@angular/common/locales/ar';
+import { registerLocaleData } from '@angular/common';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+registerLocaleData(ar)
 
 @NgModule({
 	declarations: [AppComponent],
 	imports: [
 		HttpClientModule,
 		BrowserModule,
+		BrowserAnimationsModule,
 		NgbModule,
 		ReactiveFormsModule,
-		AdminModule,
 		AppRoutingModule,
 		LayoutModule,
 		SharedModule,
@@ -36,8 +40,5 @@ import { CreateTranslateLoader } from './shared/services/create-translate-loader
 	bootstrap: [AppComponent],
 })
 export class AppModule {
-	constructor() {
-
-	}
-
+	constructor() {}
 }

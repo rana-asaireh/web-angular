@@ -5,9 +5,10 @@ import { UsersListComponent } from './users-list/users-list.component';
 import { RouterModule } from '@angular/router';
 import { UsersComponent } from './users.component';
 import { SharedModule } from 'src/app/shared/shared.module';
+import { ReactiveFormsModule } from '@angular/forms';
 
 @NgModule({
 	declarations: [UsersComponent, UsersListComponent, UserDetailComponent],
-	imports: [CommonModule, RouterModule, SharedModule],
+	imports: [CommonModule, RouterModule, SharedModule, ReactiveFormsModule],
 })
 export class UsersModule {}
