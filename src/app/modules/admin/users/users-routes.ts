@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { UserDetailComponent } from './user-detail/user-detail.component';
 import { UsersListComponent } from './users-list/users-list.component';
 import { AdminsListGuard } from './guards/admins-list.guard';
+import { AdminsCreateGuard } from './guards/admins-create.guard';
 const routes: Routes = [
 	{
 		path: '',
@@ -9,7 +10,8 @@ const routes: Routes = [
 		component: UsersListComponent,
 	},
 	{
-		path: ':userId',
+		path: 'create',
+		canActivate: [AdminsCreateGuard],
 		component: UserDetailComponent,
 	},
 ];

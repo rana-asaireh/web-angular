@@ -28,4 +28,7 @@ export class UsersService {
 	deleteUser(id: string): Observable<any> {
 		return this.http.delete(`${apiPaths.admin.users.delete}/${id}`);
 	}
+	getRolesList(): Observable<any> {
+		return this.http.get(`${apiPaths.admin.roles}`);
+	}
 }

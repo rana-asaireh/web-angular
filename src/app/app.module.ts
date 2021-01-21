@@ -13,13 +13,15 @@ import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { CreateTranslateLoader } from './shared/services/create-translate-loader.service';
 import ar from '@angular/common/locales/ar';
 import { registerLocaleData } from '@angular/common';
-registerLocaleData(ar);
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+registerLocaleData(ar)
 
 @NgModule({
 	declarations: [AppComponent],
 	imports: [
 		HttpClientModule,
 		BrowserModule,
+		BrowserAnimationsModule,
 		NgbModule,
 		ReactiveFormsModule,
 		AppRoutingModule,

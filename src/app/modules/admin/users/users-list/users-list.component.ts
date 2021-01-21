@@ -8,6 +8,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from 'src/app/shared/services/current-user/current-user.service';
 import { PAGINATION_INITIALS } from 'src/app/shared/constants';
 import { Pagination } from 'src/app/shared/models/pagination.model';
+import { ActivatedRoute } from '@angular/router';
 @Component({
 	selector: 'hyr-users-list',
 	templateUrl: './users-list.component.html',
@@ -30,8 +31,14 @@ export class UsersListComponent implements OnInit {
 		public modalService: NgbModal,
 		public translateService: TranslateService,
 		private currentUserService: CurrentUserService,
+		private route: ActivatedRoute
 	) {}
 	ngOnInit(): void {
+		const routerStatus = this.route.snapshot.queryParamMap.get('status');
+		const routerAction = this.route.snapshot.queryParamMap.get('action');
+		if (routerStatus && routerAction) {
+			this.alertMessage = `settings.admin.users.create.${routerAction}`;
+		}
 		this.currentLocale = this.currentUserService.getCurrentLanguage();
 		this.loading = true;
 		this.usersService.getUsersList({ page: 1 }).subscribe(

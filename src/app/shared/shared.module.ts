@@ -30,6 +30,8 @@ import { RouterModule } from '@angular/router';
 import { LeftNavChildComponent } from './components/left-nav/left-nav-child/left-nav-child.component';
 import { PaginationComponent } from './components/pagination/pagination.component';
 import { SearchBarComponent } from './components/search-bar/search-bar.component';
+import { NgxIntlTelInputModule } from 'ngx-intl-tel-input';
+import { PhoneInputComponent } from './components/form-inputs/components/phone-input';
 import { ListCardComponent } from './components/list-card/list-card.component';
 
 const components = [
@@ -54,6 +56,7 @@ const components = [
 	LeftNavChildComponent,
 	PaginationComponent,
 	SearchBarComponent,
+	PhoneInputComponent,
 	ListCardComponent,
 ];
 
@@ -68,6 +71,7 @@ const components = [
 		HttpClientModule,
 		TranslateModule,
 		NgbModule,
+		NgxIntlTelInputModule,
 		RouterModule,
 	],
 	providers: [NgbActiveModal, NgbAlert],

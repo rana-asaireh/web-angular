@@ -2,6 +2,7 @@ import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { NgbAlert } from '@ng-bootstrap/ng-bootstrap';
 export enum ALERT_TYPES {
 	SUCCESS = 'success',
+	ERROR = 'danger'
 }
 
 @Component({
