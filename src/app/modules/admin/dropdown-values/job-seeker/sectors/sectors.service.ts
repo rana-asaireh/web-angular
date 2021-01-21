@@ -19,8 +19,8 @@ export class SectorsService {
 			}`,
 		);
 	}
-	getSectorData(_id: string): Observable<any> {
-		return this.http.get(`${apiPaths.admin.dropdownValues.sectors.find}/${_id}`);
+	getSectorData(id: string): Observable<any> {
+		return this.http.get(`${apiPaths.admin.dropdownValues.sectors.find}/${id}`);
 	}
 
 	createSector(data: {}): Observable<any> {
