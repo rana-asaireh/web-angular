@@ -113,7 +113,7 @@ export class UserDetailComponent implements OnInit {
 		}
 	
 	}
-	generateInputs () {
+	generateInputs (): void {
 		this.form = this.inputsGenerator.generateFormGroup([
 			this.firstName,
 			this.lastName,
