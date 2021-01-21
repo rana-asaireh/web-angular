@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { InputBase } from './input-base';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormGroup } from '@angular/forms';
 
 @Component({
 	selector: 'hyr-form-input',
@@ -9,9 +9,7 @@ import { FormControl, FormGroup } from '@angular/forms';
 })
 export class FormInputComponent implements OnInit {
 	@Input() input: InputBase<any>;
-	@Input() form: FormGroup = new FormGroup({
-		// input: new FormControl(''),
-	});
+	@Input() form: FormGroup = new FormGroup({});
 	@Output() textBoxUpdated = new EventEmitter<any>();
 	@Output() checkboxUpdated = new EventEmitter<any>();
 	@Output() increment = new EventEmitter<any>();

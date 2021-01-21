@@ -40,7 +40,13 @@
 		"dropdown_values.job_seeker.sectors.create_new": "Create New",
 		"dropdown_values.job_seeker.sectors.sector": "Sector",
 		"dropdown_values.job_seeker.functional_areas.functional_area": "Functional Area",
-		"dropdown_values.job_seeker.functional_areas.create_new": "Create New"
+		"dropdown_values.job_seeker.functional_areas.create_new": "Create New",
+		"logo_theme": "Logo & theme",
+		"primary_color": "Primary Color",
+		"secondary_color": "Secondary Color",
+		"heading_color": "Heading Color",
+		"text_color": "Text Color",
+		"change_logo" : "Change Logo"
 	},
 	"others": {
 		"submit": "Submit",
@@ -87,7 +93,7 @@
 		"confirm_not_match_password": "Confirm password should match confirm password",
 		"should_match": "Should be matched with"
 	},
-	
+
 	"jobs": {},
 	"candidates": {},
 	"call": {},
@@ -114,5 +120,5 @@
 	},
 	"landing": {},
 	"page": {}
-	
+
 }
