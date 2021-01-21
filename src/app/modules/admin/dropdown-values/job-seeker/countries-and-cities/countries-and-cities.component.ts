@@ -95,7 +95,6 @@ export class CountriesAndCitiesComponent implements OnInit {
 
 	selectCountry(country: Country): void {
 		this.selectedCountry = country;
-
 		this.loadCountyCities(country._id);
 	}
 

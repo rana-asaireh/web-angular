@@ -59,7 +59,7 @@ export class EducationLevelsComponent implements OnInit {
 		this.educationLevelsService.getEducationLevelsList({ name: query }).subscribe((res: EducationLevelsList) => {
 			this.setPagination(1, res.totalDocs, res.limit);
 			this.educationLevelsList = res;
-			this.loading = true;
+			this.loading = false;
 		});
 	}
 
