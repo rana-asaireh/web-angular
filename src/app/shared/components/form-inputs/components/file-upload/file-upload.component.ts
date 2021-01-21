@@ -30,25 +30,20 @@ export class FileUploadComponent implements OnInit {
         };
     }
 
-    ngOnInit(): void {
-    }
+    ngOnInit(): void {}
 
-    // TODO:: to update functions when integarete with the backend
-    fileAdded = (data: any) => {
-        console.log(data)
-        console.log(this.input)
-    }
+    fileAdded(data: any): void  {}
 
-    fileUploaded = (data: any) => {
-        console.log(data)
+    fileUploaded(data: any): void {
+        this.inputUpdated.emit(data);
     }
-    getFiles = () => {
-        console.log(this.uploader?.files)
+    getFiles(): any {
+        return this.uploader?.files;
     }
-    removeFiles = () => {
+    removeFiles(): void {
         this.uploader!.files = [];
     }
-    showUploadFileDialog = () => {
+    showUploadFileDialog(): void {
         document.getElementById("dropzoneTemplate")?.click();
     }
 }

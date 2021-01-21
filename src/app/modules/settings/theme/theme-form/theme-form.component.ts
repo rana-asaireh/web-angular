@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '../../../../shared/components/form-inputs/input-base';
 import { TextBox } from '../../../../shared/components/form-inputs/components/text-box/text-box';
@@ -11,9 +11,11 @@ import { FileUpload } from '../../../../shared/components/form-inputs/components
     styleUrls: ['./theme-form.component.scss']
 })
 export class ThemeFormComponent implements OnInit {
+    @Output() formSubmitted = new EventEmitter<any>();
     @Input() isLoading = false;
     @Input() errorMsg = '';
-    form: FormGroup = new FormGroup({});
+    fileName = '';
+    formGroup: FormGroup = new FormGroup({});
     avatar: InputBase<string> = new FileUpload({
         key: 'avatar',
         label: 'settings.change_logo',
@@ -62,18 +64,31 @@ export class ThemeFormComponent implements OnInit {
             classes: 'p-0 border-0'
         }
     });
-    formData = {};
+    formData = {fileName: ''};
 
     constructor(private inputsGenerator: InputsGeneratorService) { }
 
     ngOnInit(): void {
-        this.form = this.inputsGenerator.generateFormGroup([this.primaryColor, this.secondaryColor, this.headingColor, this.textColor, this.avatar]);
+        this.formGroup = this.inputsGenerator.generateFormGroup([
+            this.primaryColor,
+            this.secondaryColor,
+            this.headingColor,
+            this.textColor,
+            this.avatar
+        ]);
     }
 
-    onSubmit = () => {
-        this.formData = this.form.value;
-        this.isLoading = true;
-        this.errorMsg = '';
+    // on upload file success get file name
+    fileUpdated(data: any): void {
+        this.fileName = data.fileName;
+    }
+
+    onSubmit(): void {
+        this.formData = this.formGroup.value;
+        this.formData.fileName = this.fileName;
+        // this.isLoading = true;
+        // this.errorMsg = '';
+        this.formSubmitted.emit(this.formGroup.value);
     }
 
 }

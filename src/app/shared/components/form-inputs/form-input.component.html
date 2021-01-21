@@ -7,7 +7,7 @@
 		<hyr-checkbox *ngSwitchCase="'checkbox'" [input]="input" [form]="form"></hyr-checkbox>
 		<hyr-datepicker *ngSwitchCase="'datepicker'" [input]="input" [form]="form"></hyr-datepicker>
 		<hyr-textarea *ngSwitchCase="'textarea'" [input]="input" [form]="form"></hyr-textarea>
-		<hyr-file-upload *ngSwitchCase="'file-upload'" [input]="input" [form]="form"></hyr-file-upload>
+		<hyr-file-upload *ngSwitchCase="'file-upload'" (inputUpdated)="fileInputUpdated($event)" [input]="input" [form]="form"></hyr-file-upload>
 	</div>
 	<div class="error-messages text-danger fs-11">
 		<!--<div *ngIf="!isFormValid && (form.dirty || form.touched)">Form Invalid</div>-->

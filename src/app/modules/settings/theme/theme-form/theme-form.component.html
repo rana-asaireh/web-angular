@@ -1,22 +1,22 @@
-<form (ngSubmit)="onSubmit()" [formGroup]="form" >
+<form (ngSubmit)="onSubmit()" [formGroup]="formGroup" >
     <section class="bg-white p-4 primary-border border-top-0">
         <div class="row justify-content-between">
             <div class="col-md-6">
                 <div class="col-md-6 px-0 mb-3">
-                    <hyr-form-input [input]="avatar" [form]="form" id="avatar"></hyr-form-input>
+                    <hyr-form-input [input]="avatar" [form]="formGroup" id="avatar" (fileUpdated)="fileUpdated($event)"></hyr-form-input>
                 </div>
                 <div class="row no-gutters my-5 fs-14">
                     <div class="col-md-5 mb-3 mx-1">
-                        <hyr-input-color [colorInput]="primaryColor" [form]="form"></hyr-input-color>
+                        <hyr-input-color [colorInput]="primaryColor" [form]="formGroup"></hyr-input-color>
                     </div>
                     <div class="col-12 col-md-5 mb-3 mx-1">
-                        <hyr-input-color [colorInput]="secondaryColor" [form]="form"></hyr-input-color>
+                        <hyr-input-color [colorInput]="secondaryColor" [form]="formGroup"></hyr-input-color>
                     </div>
                     <div class="col-12 col-md-5 mx-1">
-                        <hyr-input-color [colorInput]="headingColor" [form]="form"></hyr-input-color>
+                        <hyr-input-color [colorInput]="headingColor" [form]="formGroup"></hyr-input-color>
                     </div>
                     <div class="col-12 col-md-5 mx-1">
-                        <hyr-input-color [colorInput]="textColor" [form]="form"></hyr-input-color>
+                        <hyr-input-color [colorInput]="textColor" [form]="formGroup"></hyr-input-color>
                     </div>
                 </div>
             </div>
