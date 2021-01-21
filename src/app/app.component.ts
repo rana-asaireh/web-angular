@@ -7,7 +7,7 @@ import { CurrentUserService } from './shared/services/current-user/current-user.
 })
 export class AppComponent {
 	constructor(private currentUserService: CurrentUserService) {}
-	switchLanguage(): void {
+	switchLanguage() {
 		const currentLanguage = this.currentUserService.getCurrentLanguage();
 		this.currentUserService.switchLanguage(currentLanguage === 'ar' ? 'en' : 'ar');
 	}

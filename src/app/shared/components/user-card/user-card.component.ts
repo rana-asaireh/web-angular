@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CurrentUserService } from 'src/app/shared/services/current-user/current-user.service';
-import { User } from '../../models/user.model';
+import { User } from '../../models/User';
 
 @Component({
 	selector: 'hyr-user-card',
@@ -22,12 +22,11 @@ export class UserCardComponent implements OnInit {
 			this.userRole = (userData.roles && userData.roles.length && userData.roles[0]) || '';
 			this.userLogo = userData.userLogo;
 		}
-		this.currentUserService.userData$.subscribe(data => {
-			if (data && data.user) {
-				const currentUser = data.user;
-				this.user = currentUser;
-				this.userRole = (currentUser.roles && currentUser.roles.length && currentUser.roles[0]) || '';
-				this.userLogo = currentUser.userLogo;
+		this.currentUserService.userData$.subscribe(({ user }) => {
+			if (user) {
+				this.user = user;
+				this.userRole = (user.roles && user.roles.length && user.roles[0]) || '';
+				this.userLogo = user.userLogo;
 			}
 		});
 	}

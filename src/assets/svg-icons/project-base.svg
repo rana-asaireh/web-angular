@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="65" height="25" viewBox="0 0 65 25">
+  <g id="project-base" transform="translate(-1333 -561.001)">
+    <g id="Group_22053" data-name="Group 22053" transform="translate(1333 560.999)">
+      <g id="Group_15180" data-name="Group 15180" transform="translate(3.201 0)">
+        <g id="Group_15178" data-name="Group 15178" transform="translate(8.799 0)">
+          <g id="Ellipse_6503" data-name="Ellipse 6503" transform="translate(0 0.002)" fill="none" stroke="#367bf2" stroke-width="2">
+            <circle cx="3.5" cy="3.5" r="3.5" stroke="none"/>
+            <circle cx="3.5" cy="3.5" r="2.5" fill="none"/>
+          </g>
+          <line id="Line_864" data-name="Line 864" y1="11.577" transform="translate(3.357 7.242)" fill="none" stroke="#367bf2" stroke-width="2"/>
+        </g>
+        <g id="Group_15179" data-name="Group 15179" transform="translate(0 11.872)">
+          <line id="Line_865" data-name="Line 865" x2="24.311" fill="none" stroke="#367bf2" stroke-width="2"/>
+          <line id="Line_866" data-name="Line 866" y1="6.946" fill="none" stroke="#367bf2" stroke-width="2"/>
+          <line id="Line_867" data-name="Line 867" y1="6.946" transform="translate(24.311)" fill="none" stroke="#367bf2" stroke-width="2"/>
+        </g>
+      </g>
+      <g id="Ellipse_6504" data-name="Ellipse 6504" transform="translate(0 18.002)" fill="none" stroke="#367bf2" stroke-width="2">
+        <circle cx="3.5" cy="3.5" r="3.5" stroke="none"/>
+        <circle cx="3.5" cy="3.5" r="2.5" fill="none"/>
+      </g>
+      <g id="Ellipse_6505" data-name="Ellipse 6505" transform="translate(12 18.002)" fill="none" stroke="#367bf2" stroke-width="2">
+        <ellipse cx="3" cy="3.5" rx="3" ry="3.5" stroke="none"/>
+        <ellipse cx="3" cy="3.5" rx="2" ry="2.5" fill="none"/>
+      </g>
+      <g id="Ellipse_6506" data-name="Ellipse 6506" transform="translate(24 18.002)" fill="none" stroke="#367bf2" stroke-width="2">
+        <circle cx="3.5" cy="3.5" r="3.5" stroke="none"/>
+        <circle cx="3.5" cy="3.5" r="2.5" fill="none"/>
+      </g>
+    </g>
+    <g id="Group_22146" data-name="Group 22146" transform="translate(1367 560.999)">
+      <g id="Group_15180-2" data-name="Group 15180" transform="translate(3.201 0)">
+        <g id="Group_15178-2" data-name="Group 15178" transform="translate(8.799 0)">
+          <g id="Ellipse_6503-2" data-name="Ellipse 6503" transform="translate(0 0.002)" fill="none" stroke="#367bf2" stroke-width="2">
+            <circle cx="3.5" cy="3.5" r="3.5" stroke="none"/>
+            <circle cx="3.5" cy="3.5" r="2.5" fill="none"/>
+          </g>
+          <line id="Line_864-2" data-name="Line 864" y1="11.577" transform="translate(3.357 7.242)" fill="none" stroke="#367bf2" stroke-width="2"/>
+        </g>
+        <g id="Group_15179-2" data-name="Group 15179" transform="translate(0 11.872)">
+          <line id="Line_865-2" data-name="Line 865" x2="24.311" fill="none" stroke="#367bf2" stroke-width="2"/>
+          <line id="Line_866-2" data-name="Line 866" y1="6.946" fill="none" stroke="#367bf2" stroke-width="2"/>
+          <line id="Line_867-2" data-name="Line 867" y1="6.946" transform="translate(24.311)" fill="none" stroke="#367bf2" stroke-width="2"/>
+        </g>
+      </g>
+      <g id="Ellipse_6504-2" data-name="Ellipse 6504" transform="translate(0 18.002)" fill="none" stroke="#367bf2" stroke-width="2">
+        <circle cx="3.5" cy="3.5" r="3.5" stroke="none"/>
+        <circle cx="3.5" cy="3.5" r="2.5" fill="none"/>
+      </g>
+      <g id="Ellipse_6505-2" data-name="Ellipse 6505" transform="translate(12 18.002)" fill="none" stroke="#367bf2" stroke-width="2">
+        <ellipse cx="3" cy="3.5" rx="3" ry="3.5" stroke="none"/>
+        <ellipse cx="3" cy="3.5" rx="2" ry="2.5" fill="none"/>
+      </g>
+      <g id="Ellipse_6506-2" data-name="Ellipse 6506" transform="translate(24 18.002)" fill="none" stroke="#367bf2" stroke-width="2">
+        <circle cx="3.5" cy="3.5" r="3.5" stroke="none"/>
+        <circle cx="3.5" cy="3.5" r="2.5" fill="none"/>
+      </g>
+    </g>
+  </g>
+</svg>
