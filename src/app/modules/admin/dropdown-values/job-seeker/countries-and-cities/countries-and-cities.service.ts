@@ -33,7 +33,7 @@ export class CountriesAndCitiesService {
 	getCitiesList(options: FilterOptions, countryId: string): Observable<CountriesList> {
 		return this.http.get<CountriesList>(
 			`${apiPaths.admin.dropdownValues.cities.list
-				.replace('{country_id}', countryId)
+				.replace('{countryId}', countryId)
 				.replace('{type}', this.type)}?page=${options?.page || '1'}${
 				options.name ? '&name=' + encodeURI(options.name) : ''
 			}`,

@@ -40,9 +40,6 @@ export class PhoneInputComponent implements OnInit {
 	ngOnInit(): void {
 	}
 
-	ngOnChanges(): void {
-	}
-
 	keyup = (event: any) => {
 		this.inputUpdated.emit(event);
 	};
