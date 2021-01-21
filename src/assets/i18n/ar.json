@@ -44,7 +44,11 @@
 		"admin.users.create.user_created_success": "تمّ إنشاء المستخدم بنجاح ",
 		"admin.users.create.user_updated_success": "تم تعديل المستخدم بنجاح",
 		"admin.forms.create": "إنشاء",
-		"admin.forms.edit": "تعديل"
+		"admin.forms.edit": "تعديل",
+		"dropdown_values.job_seeker.sectors.create_new": "أنشاء جديد",
+		"dropdown_values.job_seeker.sectors.sector": "قسم",
+		"dropdown_values.job_seeker.functional_areas.functional_area": "مجال وظيفي",
+		"dropdown_values.job_seeker.functional_areas.create_new": "انشاء جديد"
 	},
 	"landing": {},
 	"page": {},

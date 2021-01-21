@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { LeftNavItem } from '../../models/LeftNavItems';
+import { LeftNavChild, LeftNavItem } from '../../models/left-nav.model';
 import { LeftNavService } from './left-nav.service';
 
 @Component({
@@ -9,10 +9,12 @@ import { LeftNavService } from './left-nav.service';
 })
 export class LeftNavComponent implements OnInit {
 	leftNavSections: LeftNavItem[] = [];
+	currentUrl = '';
 
 	constructor(private leftNavService: LeftNavService) {}
 
 	ngOnInit(): void {
 		this.leftNavSections = this.leftNavService.getLeftNavSections();
+		this.currentUrl = location.pathname;
 	}
 }
