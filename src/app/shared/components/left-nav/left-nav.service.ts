@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
-import { LeftNavItem } from '../../models/left-nav.model';
+import { LeftNavItem, LeftNavChild } from '../../models/LeftNavItems';
+
 @Injectable({
 	providedIn: 'root',
 })
@@ -10,126 +11,130 @@ export class LeftNavService {
 		return [
 			{
 				section: 'dashboard',
-				icon: '<span class="material-icons">insert_chart_outlined</span>',
+				icon: 'insert_chart_outlined',
 				link: 'dashboard',
 				children: [
 					{
-						title: 'dashboard sub section',
+						title: 'sub section',
 						link: '',
 					},
 				],
 			},
 			{
 				section: 'jobs',
-				icon: '<span class="material-icons">work_outline</span>',
+				icon: 'work_outline',
 				link: 'jobs',
 				children: [
 					{
-						title: 'jobs sub section',
+						title: 'sub section',
 						link: '',
 					},
 				],
 			},
 			{
 				section: 'candidates',
-				icon: '',
+				svg: '/assets/svg-icons/icon-candidates.svg',
 				link: 'candidates',
 				children: [
 					{
-						title: 'candidates sub section',
+						title: 'sub section',
 						link: '',
 					},
 				],
 			},
 			{
 				section: 'call',
-				icon: '<span class="material-icons">call</span>',
+				svg: 'assets/svg-icons/call',
 				link: 'call',
 				children: [
 					{
-						title: 'call sub section',
+						title: 'sub section',
 						link: '',
 					},
 				],
 			},
 			{
 				section: 'centre',
-				icon: '<span class="material-icons">centre</span>',
+				svg: 'assets/svg-icons/centre',
 				link: 'centre',
 				children: [
 					{
-						title: 'centre sub section',
+						title: 'sub section',
 						link: '',
 					},
 				],
 			},
 			{
 				section: 'agency',
-				icon: '<span class="material-icons">agency</span>',
+				svg: 'assets/svg-icons/agency',
 				link: 'agency',
 				children: [
 					{
-						title: 'agency sub section',
+						title: 'sub section',
 						link: '',
 					},
 				],
 			},
 			{
 				section: 'employees',
-				icon: '',
+				svg: 'assets/svg-icons/employees',
 				link: 'employees',
 				children: [
 					{
-						title: 'employees sub section',
+						title: 'sub section',
 						link: '',
 					},
 				],
 			},
 			{
 				section: 'interview',
-				icon: '<span class="material-icons">interview</span>',
+				svg: 'assets/svg-icons/interview',
 				link: 'interview',
 				children: [
 					{
-						title: 'interview sub section',
+						title: 'sub section',
 						link: '',
 					},
 				],
 			},
 			{
 				section: 'registration',
-				icon: '<span class="material-icons">registration</span>',
+				svg: 'assets/svg-icons/registration',
 				link: 'registration',
 				children: [
 					{
-						title: 'registration sub section',
+						title: 'sub section',
 						link: '',
 					},
 				],
 			},
 			{
 				section: 'login',
-				icon: '',
+				svg: 'assets/svg-icons/login',
 				link: 'login',
 				children: [
 					{
-						title: 'login sub section',
+						title: 'sub section',
 						link: '',
 					},
 				],
 			},
 			{
 				section: 'settings',
-				icon: '<span class="material-icons">settings</span>',
-				link: '/admin/users',
+				icon: 'settings',
+				link: 'settings',
 				children: [
+					{
+						title: 'sub section',
+						link: '',
+					},
 					{
 						title: 'User Roles ',
 						link: '',
 					},
 					{
 						title: 'Users Organizational ',
-						link: './users',
+						link: '',
 					},
 					{
 						title: 'Structure ',
@@ -137,39 +142,7 @@ export class LeftNavService {
 					},
 					{
 						title: 'Dropdown Values ',
-						link: '/admin/dropdown-values',
-						children: [
-							{
-								title: 'Job Seeker ',
-								link: '/admin/dropdown-values/job-seeker',
-								children: [
-									{
-										title: 'Sectors ',
-										link: '/admin/dropdown-values/job-seeker/sectors',
-									},
-									{
-										title: 'Functional Area',
-										link: '/admin/dropdown-values/job-seeker/functional-areas',
-									},
-									{
-										title: 'Country & City ',
-										link: '/admin/dropdown-values/job-seeker/countries-and-cities',
-									},
-									{
-										title: 'Education Levels ',
-										link: '/admin/dropdown-values/job-seeker/education-levels',
-									},
-									{
-										title: 'Universities ',
-										link: '/admin/dropdown-values/job-seeker/universities',
-									},
-									{
-										title: 'Study Majors',
-										link: '/admin/dropdown-values/job-seeker/study-majors',
-									},
-								],
-							},
-						],
+						link: '',
 					},
 					{
 						title: 'Logo & Theme ',
@@ -231,44 +204,44 @@ export class LeftNavService {
 			},
 			{
 				section: 'landing',
-				icon: '<span class="material-icons">landing</span>',
+				svg: 'assets/svg-icons/landing',
 				link: 'landing',
 				children: [
 					{
-						title: 'landing sub section',
+						title: 'sub section',
 						link: '',
 					},
 				],
 			},
 			{
 				section: 'page',
-				icon: '<span class="material-icons">page</span>',
+				svg: 'assets/svg-icons/page',
 				link: 'page',
 				children: [
 					{
-						title: 'page sub section',
+						title: 'sub section',
 						link: '',
 					},
 				],
 			},
 			{
 				section: 'validation',
-				icon: '<span class="material-icons">validation</span>',
+				svg: 'assets/svg-icons/validation',
 				link: 'validation',
 				children: [
 					{
-						title: 'validation sub section',
+						title: 'sub section',
 						link: '',
 					},
 				],
 			},
 			{
 				section: 'others',
-				icon: '<span class="material-icons">others</span>',
+				svg: 'assets/svg-icons/others',
 				link: 'others',
 				children: [
 					{
-						title: 'others sub section',
+						title: 'sub section',
 						link: '',
 					},
 				],

@@ -10,6 +10,7 @@
 	"employees": {},
 	"interview": {},
 	"registration": {},
+	"settings": {},
 	"landing": {},
 	"page": {},
 	"login": {
@@ -23,34 +24,6 @@
 		"cancel": "Cancel",
 		"dont_have_account": "Don't have an account?",
 		"sign_up": "Sign up"
-	},
-	"settings": {
-		"admin.users.create_label": "Create Users",
-		"admin.users.create_button": "create now",
-		"admin.users.last_active_on": "Last active on",
-		"admin.users.user_roles_title": "User roles",
-		"admin.users.delete_user_label": "delete user",
-		"admin.users.delete_user_text": "are you sure you want to delete {{user}} ?",
-		"admin.users.deleted_user_success_header": "Success",
-		"admin.users.deleted_user_success_body": "{{user}} was deleted successfully",
-		"admin.users.all_users": "all users",
-		"admin.users.create_new": "create new",
-		"admin.roles.super_admin": "super admin",
-		"admin.status.active": "Active Users",
-		"admin.status.deleted": "Deleted Users",
-		"admin.status.all": "All Users",
-		"dropdown_values.job_seeker.sectors.create_new": "Create New",
-		"dropdown_values.job_seeker.sectors.sector": "Sector",
-		"dropdown_values.job_seeker.functional_areas.functional_area": "Functional Area",
-		"dropdown_values.job_seeker.functional_areas.create_new": "Create New"
-	},
-	"others": {
-		"submit": "Submit",
-		"shared.modals.ok": "ok",
-		"shared.modals.cancel": "cancel",
-		"shared.pagination.next": "next",
-		"shared.pagination.previous": "previous",
-		"shared.search_bar.label": "search"
 	},
 	"forget_password": {
 		"forget_password": "Forget Password",
@@ -77,5 +50,8 @@
 		"email_should_be_valid_syntax": "Email should be with a valid syntax",
 		"confirm_not_match_password": "Confirm password should match confirm password",
 		"should_match": "Should be matched with"
+	},
+	"others": {
+		"submit": "Submit"
 	}
 }
