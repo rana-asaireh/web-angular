@@ -1,4 +1,5 @@
 import { Pagination } from './models/pagination.model';
+import { SearchCountryField, TooltipLabel, CountryISO, PhoneNumberFormat } from 'ngx-intl-tel-input';
 
 // constants example
 export const USER_STATUS = {
@@ -18,3 +19,12 @@ export const PAGINATION_INITIALS = {
 	collectionSize: 1,
 	maxSize: 100,
 };
+
+export const PHONE_INPUT_INITIALS = {
+	separateDialCode: true,
+	SearchCountryField: SearchCountryField,
+	TooltipLabel: TooltipLabel,
+	CountryISO: CountryISO,
+	PhoneNumberFormat: PhoneNumberFormat,
+	preferredCountries: [CountryISO.UnitedArabEmirates, CountryISO.UnitedKingdom]
+}
