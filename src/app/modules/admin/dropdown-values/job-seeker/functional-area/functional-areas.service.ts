@@ -19,8 +19,8 @@ export class FunctionalAreasService {
 			}${options.name ? '&name=' + encodeURI(options.name) : ''}`,
 		);
 	}
-	getSectorData(_id: string): Observable<any> {
-		return this.http.get(`${apiPaths.admin.dropdownValues.functionalAreas.find}/${_id}`);
+	getSectorData(id: string): Observable<any> {
+		return this.http.get(`${apiPaths.admin.dropdownValues.functionalAreas.find}/${id}`);
 	}
 
 	createSector(data: {}): Observable<any> {

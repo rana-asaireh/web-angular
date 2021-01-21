@@ -5,7 +5,7 @@ import { CountriesAndCitiesService } from './countries-and-cities.service';
 import { PAGINATION_INITIALS } from '../../../../../shared/constants';
 
 @Component({
-	selector: 'hyr-countriesAndCities',
+	selector: 'hyr-countries-and-cities',
 	templateUrl: './countries-and-cities.component.html',
 	styleUrls: ['./countries-and-cities.component.scss'],
 })
