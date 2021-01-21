@@ -22,9 +22,17 @@ export const PAGINATION_INITIALS = {
 
 export const PHONE_INPUT_INITIALS = {
 	separateDialCode: true,
-	SearchCountryField: SearchCountryField,
 	TooltipLabel: TooltipLabel,
 	CountryISO: CountryISO,
 	PhoneNumberFormat: PhoneNumberFormat,
-	preferredCountries: [CountryISO.UnitedArabEmirates, CountryISO.UnitedKingdom]
+	preferredCountries: [CountryISO.UnitedArabEmirates, CountryISO.UnitedKingdom],
+	searchCountryField: [SearchCountryField.Iso2, SearchCountryField.Name],
+	selectFirstCountry: false,
+	numberFormat: PhoneNumberFormat.International,
+	phoneValidation: true,
+	tooltipField: TooltipLabel.Name,
+	selectedCountryISO: CountryISO.SaudiArabia,
+	enableAutoCountrySelect: true,
+	enablePlaceholder: true,
+	searchCountryFlag: true,
 }
