@@ -22,6 +22,28 @@
 		"dont_have_account": "لا تمتلك حساب؟",
 		"sign_up": "انشىء حساب جديد"
 	},
+	"settings": {
+		"admin.users.create_label": "أضف مستخدم",
+		"admin.users.create_button": "أضف الآن",
+		"admin.users.last_active_on": "متصل أخر مرة في وقت",
+		"admin.users.user_roles_title": "دور المستخدم",
+		"admin.users.delete_user_label": "حذف المستخدم",
+		"admin.users.delete_user_text": "؟ {{user}} هل انت متأكد من حذف",
+		"admin.users.deleted_user_success_header": "تم الحذف بنجاح",
+		"admin.users.deleted_user_success_body": "{{user}} تم حذف المستخدم بنجاح",
+		"admin.users.all_users": "كل المستخدمين",
+		"admin.users.create_new": "أضف مستخدم",
+		"admin.roles.super_admin": "مدير الموقع",
+		"admin.status.active": "المستخدمون النشطون",
+		"admin.status.deleted": "المستخدمون المحذوفون",
+		"admin.status.all": "كل المستخدمون",
+		"dropdown_values.job_seeker.sectors.create_new": "أنشاء جديد",
+		"dropdown_values.job_seeker.sectors.sector": "قسم",
+		"dropdown_values.job_seeker.functional_areas.functional_area": "مجال وظيفي",
+		"dropdown_values.job_seeker.functional_areas.create_new": "انشاء جديد"
+	},
+	"landing": {},
+	"page": {},
 	"forget_password": {
 		"forget_password": "نسيت كلمة المرور",
 		"your_email": " بريدك الالكتروني",
@@ -49,9 +71,11 @@
 		"should_match": "يجب ان يطابق"
 	},
 	"others": {
-		"submit": "ارسال"
-	},
-	"settings": {},
-	"landing": {},
-	"page": {}
+		"submit": "ارسال",
+		"shared.modals.ok": "حسنا",
+		"shared.modals.cancel": "إلغاء",
+		"shared.pagination.next": "التالي",
+		"shared.pagination.previous": "السابق",
+		"shared.search_bar.label": "إبحث"
+	}
 }
