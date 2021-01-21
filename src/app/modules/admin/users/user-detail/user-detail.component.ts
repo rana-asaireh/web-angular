@@ -84,13 +84,6 @@ export class UserDetailComponent implements OnInit {
 	) {}
 
 	async ngOnInit() {
-		this.form = this.inputsGenerator.generateFormGroup([
-			this.first_name,
-			this.last_name,
-			this.email,
-			this.mobile_number,
-			this.roles,
-		]);
 		this.userService.getRolesList().subscribe((result: any)=> {
 			this.roles.options = result.docs.map((role: Role) => {
 				return {

@@ -9,7 +9,7 @@
 
 	<div class="p-2 mt-4">
 		
-		<form (ngSubmit)="onSubmit()" class="d-flex flex-column flex-md-row align-content-center text-capitalize text-headings" [formGroup]="form">
+		<form *ngIf="roles?.options?.length" (ngSubmit)="onSubmit()" class="d-flex flex-column flex-md-row align-content-center text-capitalize text-headings" [formGroup]="form">
 			<div class="d-flex flex-column justify-content-between px-3">
 				<div class="row my-1 ">
 					<hyr-form-input class="col-12 col-md-4" [input]="first_name" [form]="form"></hyr-form-input>
