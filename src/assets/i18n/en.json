@@ -42,7 +42,11 @@
 		"admin.status.all": "All Users",
 		"admin.forms.create": "create",
 		"admin.forms.edit": "edit",
-		"admin.users.create.user_created_success": "User created successfully"
+		"admin.users.create.user_created_success": "User created successfully",
+		"dropdown_values.job_seeker.sectors.create_new": "Create New",
+		"dropdown_values.job_seeker.sectors.sector": "Sector",
+		"dropdown_values.job_seeker.functional_areas.functional_area": "Functional Area",
+		"dropdown_values.job_seeker.functional_areas.create_new": "Create New"
 	},
 	"others": {
 		"submit": "Submit",

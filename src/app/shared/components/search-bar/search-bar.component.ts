@@ -13,6 +13,7 @@ import { InputsGeneratorService } from '../form-inputs/services/inputs-generator
 })
 export class SearchBarComponent implements OnInit {
 	@Input() isLoading = false;
+	@Input() hidFilter = false;
 	@Output() formSubmitted = new EventEmitter<any>();
 
 	form: FormGroup = new FormGroup({});

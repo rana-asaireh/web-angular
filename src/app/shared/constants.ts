@@ -16,4 +16,5 @@ export const PAGINATION_INITIALS = {
 	page: 1,
 	pageSize: 4,
 	collectionSize: 1,
+	maxSize: 100,
 };

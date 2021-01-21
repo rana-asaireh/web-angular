@@ -2,6 +2,7 @@
 {
 	"compileOnSave": false,
 	"compilerOptions": {
+    "suppressImplicitAnyIndexErrors": true,
 		"baseUrl": "./",
 		"outDir": "./dist/out-tsc",
 		"forceConsistentCasingInFileNames": true,
@@ -19,6 +20,7 @@
 		"lib": ["es2018", "dom"]
 	},
 	"angularCompilerOptions": {
+    "suppressImplicitAnyIndexErrors": true,
 		"strictInjectionParameters": true,
 		"strictInputAccessModifiers": true,
 		"strictTemplates": true,
