@@ -35,16 +35,16 @@ export class CurrentUserService {
 		// mock
 		return ['admins_list', 'admins_update', 'admins_create', 'admins_delete'];
 	}
-	canAdminsCreate() {
+	canAdminsCreate(): boolean {
 		return this.getUserRoles().indexOf(ADMIN_ROLES.ADMINS_CREATE) > -1;
 	}
-	canAdminsUpdate() {
+	canAdminsUpdate(): boolean {
 		return this.getUserRoles().indexOf(ADMIN_ROLES.ADMINS_UPDATE) > -1;
 	}
-	canAdminsList() {
+	canAdminsList(): boolean {
 		return this.getUserRoles().indexOf(ADMIN_ROLES.ADMINS_LIST) > -1;
 	}
-	canAdminsDelete() {
+	canAdminsDelete(): boolean {
 		return this.getUserRoles().indexOf(ADMIN_ROLES.ADMINS_DELETE) > -1;
 	}
 
