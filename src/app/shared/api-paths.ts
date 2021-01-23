@@ -86,13 +86,14 @@ export const apiPaths = {
 		},
 	},
 	files: {
-		upload: environment.apiPath + '/files/'
+		upload: environment.apiPath + '/files/',
+		getFile: environment.apiPath + '/files?fileKey={file_key}',
 	},
 	categories: {
-		getAll: environment.apiPath + '/evaluation-form-categories/'
+		getAll: environment.apiPath + '/evaluation-form-categories/',
 	},
 	settings: {
 		updateTheme: environment.apiPath + '/theme-settings/',
-		getTheme: environment.apiPath + '/theme-settings/'
-	}
+		getTheme: environment.apiPath + '/theme-settings/',
+	},
 };

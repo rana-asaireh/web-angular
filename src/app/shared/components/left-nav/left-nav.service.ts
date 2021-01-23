@@ -70,6 +70,10 @@ export class LeftNavService {
 							},
 						],
 					},
+					{
+						title: 'Logo and Theme',
+						link: '/admin/settings/theme',
+					},
 				],
 			},
 		];
