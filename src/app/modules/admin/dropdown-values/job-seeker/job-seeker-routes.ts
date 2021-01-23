@@ -6,6 +6,7 @@ import { ExperienceLevelsComponent } from './experience-levels/experience-levels
 import { ExperienceLevelsService } from './experience-levels/experience-levels.service';
 import { FunctionalAreasComponent } from './functional-area/functional-areas.component';
 import { GendersComponent } from './genders/genders.component';
+import { MaritalStatusesComponent } from './marital-status/marital-statuses.component';
 import { SectorsComponent } from './sectors/sectors.component';
 import { StudyMajorsComponent } from './study-majors/study-majors.component';
 import { UniversitiesComponent } from './universities/universities.component';
@@ -19,6 +20,7 @@ const routes: Routes = [
 	{ path: 'study-majors', component: StudyMajorsComponent },
 	{ path: 'experience-level', component: ExperienceLevelsComponent },
 	{ path: 'genders', component: GendersComponent },
+	{ path: 'marital-status', component: MaritalStatusesComponent },
 ];
 
 export default routes;

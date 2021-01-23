@@ -72,6 +72,12 @@ export const apiPaths = {
 				create: environment.apiPath + '/gender?type={type}',
 				delete: environment.apiPath + '/gender?type={type}',
 			},
+			maritalStatuses: {
+				list: environment.apiPath + '/marital-statuses?type={type}',
+				find: environment.apiPath + '/marital-statuses?type={type}',
+				create: environment.apiPath + '/marital-statuses?type={type}',
+				delete: environment.apiPath + '/marital-statuses?type={type}',
+			},
 		},
 	},
 	auth: {

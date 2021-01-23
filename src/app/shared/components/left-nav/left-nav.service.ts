@@ -58,6 +58,10 @@ export class LeftNavService {
 										title: 'Gender',
 										link: '/admin/dropdown-values/job-seeker/genders',
 									},
+									{
+										title: 'Marital Status',
+										link: '/admin/dropdown-values/job-seeker/marital-status',
+									},
 								],
 							},
 						],
