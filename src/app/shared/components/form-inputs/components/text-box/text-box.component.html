@@ -1,11 +1,12 @@
 <div class="input-group" [formGroup]="form">
-	<input class="form-control text-capitalize"
+	<input class="form-control"
 		   [name]="input.key"
 		   autocomplete="off"
 		   [type]="input['type'] || 'text'"
 		   [formControlName]="input['key']"
 		   [placeholder]="input['label'] | translate"
 		   aria-label="text-box"
+		   [ngClass]="input.config?.classes"
 		   (keyup)="keyup($event)"
 		   aria-describedby="ats-text-input">
 	<!--    <span class="input-group-text" id="basic-addon1" *ngIf="input['addonLabel']">-->

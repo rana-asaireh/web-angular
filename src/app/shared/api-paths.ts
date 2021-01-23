@@ -4,6 +4,11 @@ export const apiPaths = {
 	translation: {
 		sync: environment.apiPath + '/translation/sync',
 	},
+	auth: {
+		login: environment.apiPath + '/auth/login/',
+		forgetPassword: environment.apiPath + '/users/forget-password/',
+		restPassword: environment.apiPath + '/users/{id}/reset-password?token={token}',
+	},
 	admin: {
 		users: {
 			list: environment.apiPath + '/admins',
@@ -56,9 +61,14 @@ export const apiPaths = {
 			},
 		},
 	},
-	auth: {
-		login: environment.apiPath + '/auth/login/',
-		forgetPassword: environment.apiPath + '/users/forget-password/',
-		restPassword: environment.apiPath + '/users/{id}/reset-password?token={token}',
+	files: {
+		upload: environment.apiPath + '/files/'
 	},
+	categories: {
+		getAll: environment.apiPath + '/evaluation-form-categories/'
+	},
+	settings: {
+		updateTheme: environment.apiPath + '/theme-settings/',
+		getTheme: environment.apiPath + '/theme-settings/'
+	}
 };

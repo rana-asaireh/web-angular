@@ -58,10 +58,23 @@
 		"dropdown_values.job_seeker.education_levels.drag_tip": "قم باعادة الترتيب من اخلال النقر و السحب على تحريك",
 		"dropdown_values.job_seeker.universities.university": "جامعة",
 		"dropdown_values.job_seeker.universities.create_new": "انشاء جديد",
-		"dropdown_values.job_seeker.universities.country": "بلد"
+		"dropdown_values.job_seeker.universities.country": "بلد",
+		"theme": {
+			"logo_theme": "الشعار و القالب",
+			"primary_color": "اللون الاساسي",
+			"secondary_color": "اللون الثانوي",
+			"heading_color": "لون العناوين",
+			"text_color": "لون النصوص",
+			"change_logo" : "تغير الشعار",
+			"theme_updated_successfully": "تم تحديث القالب بنجاح",
+			"error_happened": "حدث خطأ اثناء تحديث القالب",
+			"update": "تحديث",
+			"background_and_buttons": "الخلفيات و الازرار",
+			"text_heading_color": "لون عنوان النصوص",
+			"global_text_colors": "ألوان النص العامة",
+			"active_background_hover_color_buttons_icons_links": "الخلفية النشطة ولون التمرير والأزرار والرموز والروابط"
+		}
 	},
-	"landing": {},
-	"page": {},
 	"forget_password": {
 		"forget_password": "نسيت كلمة المرور",
 		"your_email": " بريدك الالكتروني",
@@ -90,6 +103,9 @@
 	},
 	"others": {
 		"submit": "ارسال",
+		"update": "تحديث",
+		"remove": "حذف",
+		"upload": "تحميل",
 		"shared.modals.ok": "حسنا",
 		"shared.modals.cancel": "إلغاء",
 		"shared.pagination.next": "التالي",
@@ -101,5 +117,8 @@
 		"input.label.mobile": "رقم الهاتف",
 		"input.label.email": "البريد الالكتروني",
 		"input.label.role_id": "الدور"
-	}
+	},
+	"landing": {},
+	"page": {}
 }
+

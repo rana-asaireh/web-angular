@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgbActiveModal, NgbAlert, NgbDatepickerModule, NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { NgSelectModule } from '@ng-select/ng-select';
+import { FilePickerModule } from 'ngx-awesome-uploader';
 import { BtnSpinnerComponent } from './components/spinners/btn-spinner/btn-spinner.component';
 import {
 	TextareaComponent,
@@ -13,6 +14,7 @@ import {
 	DatepickerComponent,
 	ButtonComponent,
 	FormInputComponent,
+	FileUploadComponent
 } from './components/form-inputs';
 
 import { FooterComponent } from './components/footer/footer.component';
@@ -55,6 +57,7 @@ const components = [
 	FooterComponent,
 	FullNamePipe,
 	LeftNavComponent,
+	FileUploadComponent,
 	LeftNavChildComponent,
 	PaginationComponent,
 	SearchBarComponent,
@@ -73,6 +76,7 @@ const components = [
 		HttpClientModule,
 		TranslateModule,
 		NgbModule,
+		FilePickerModule,
 		NgxIntlTelInputModule,
 		RouterModule,
 		DndModule,

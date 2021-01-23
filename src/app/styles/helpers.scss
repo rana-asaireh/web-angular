@@ -20,7 +20,6 @@
 .primary-radius {
 	border-radius: 4px;
 }
-
 .overflow-y-auto {
 	overflow-y: auto;
 }
@@ -33,6 +32,8 @@
 .overflow-x-hidden {
 	overflow-x: hidden;
 }
+
+/*this shouldn't be here cause its not helper*/
 ngb-pagination {
 	.page-item {
 		&.active {
@@ -45,15 +46,19 @@ ngb-pagination {
 .gray-text {
 	color: $text-color;
 }
-
+.gray-text-600 {
+	color: $headings-color;
+}
+.bg-light {
+	background-color: $light;
+}
 .cursor-pointer {
 	cursor: pointer;
 }
-
 .page-heading-bg-color {
 	background-color: $page-heading-bg-color;
 }
-
 .cursor-move {
 	cursor: move;
 }
+
