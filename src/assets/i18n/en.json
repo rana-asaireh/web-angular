@@ -133,7 +133,11 @@
 		"criteria": "Criteria",
 		"weight": "Weight",
 		"create_new_evaluation_form": "Create New Evaluation Form",
-		"create": "Create"
+		"create": "Create",
+		"header_text": "evaluation forms",
+		"standard_form_label": "Standard Evaluation Form",
+		"delete_form_modal_text": "are you sure you want to delete {{form}}?",
+		"delete_form_success": "{{form}} was deleted successfully"
 	},
 	"landing": {},
 	"page": {}

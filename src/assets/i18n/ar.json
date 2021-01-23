@@ -140,8 +140,11 @@
 		"criteria": "المعيار",
 		"weight": "الوزن",
 		"create_new_evaluation_form": "إنشاء نموذج تقديم جديد",
-		"create": "انشاء"
-
+		"create": "انشاء",
+		"header_text": "نماذج التقييم",
+		"standard_form_label": "نموذج تقييم نموذجي",
+		"delete_form_modal_text": "هل انت متأكد من حذف {{form}}?",
+		"delete_form_success": "{{form}} تم حذف بنجاح"
 	},
 	"landing": {},
 	"page": {}

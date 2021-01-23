@@ -1,0 +1,15 @@
+@import 'src/app/styles/variables';
+.page-head {
+	background: $page-heading-bg-color;
+}
+.main-actions {
+	.card {
+		flex: 0 0 50% !important;
+		.card-text {
+			max-width: 130px;
+			&.add-action {
+				opacity: 0.4;
+			}
+		}
+	}
+}

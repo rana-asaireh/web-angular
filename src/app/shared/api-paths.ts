@@ -70,5 +70,6 @@ export const apiPaths = {
 	settings: {
 		updateTheme: environment.apiPath + '/theme-settings/',
 		getTheme: environment.apiPath + '/theme-settings/'
-	}
+	},
+	evaluation_forms: `${environment.apiPath}/evaluation-form`
 };
