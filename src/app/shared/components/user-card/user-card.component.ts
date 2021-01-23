@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CurrentUserService } from 'src/app/shared/services/current-user/current-user.service';
+import { DEFAULT_USER_LOGO_CLASS } from '../../constants';
 import { User } from '../../models/user.model';
 
 @Component({
@@ -11,6 +12,8 @@ export class UserCardComponent implements OnInit {
 	user: User | null = null;
 	userRole = '';
 	userLogo = '';
+	DEFAULT_USER_LOGO_CLASS = DEFAULT_USER_LOGO_CLASS;
+	userLogoLoadingError = false;
 	constructor(private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
