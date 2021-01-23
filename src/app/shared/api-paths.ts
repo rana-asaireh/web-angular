@@ -59,16 +59,47 @@ export const apiPaths = {
 				create: environment.apiPath + '/educational-levels?type={type}',
 				delete: environment.apiPath + '/educational-levels?type={type}',
 			},
+			studyMajors: {
+				list: environment.apiPath + '/study-majors?type={type}',
+				find: environment.apiPath + '/study-majors?type={type}',
+				create: environment.apiPath + '/study-majors?type={type}',
+				delete: environment.apiPath + '/study-majors?type={type}',
+			},
+			experienceLevels: {
+				list: environment.apiPath + '/experience-levels?type={type}',
+				find: environment.apiPath + '/experience-levels?type={type}',
+				create: environment.apiPath + '/experience-levels?type={type}',
+				delete: environment.apiPath + '/experience-levels?type={type}',
+			},
+			genders: {
+				list: environment.apiPath + '/gender?type={type}',
+				find: environment.apiPath + '/gender?type={type}',
+				create: environment.apiPath + '/gender?type={type}',
+				delete: environment.apiPath + '/gender?type={type}',
+			},
+			maritalStatuses: {
+				list: environment.apiPath + '/marital-statuses?type={type}',
+				find: environment.apiPath + '/marital-statuses?type={type}',
+				create: environment.apiPath + '/marital-statuses?type={type}',
+				delete: environment.apiPath + '/marital-statuses?type={type}',
+			},
+			visaStatuses: {
+				list: environment.apiPath + '/visa-statuses?type={type}',
+				find: environment.apiPath + '/visa-statuses?type={type}',
+				create: environment.apiPath + '/visa-statuses?type={type}',
+				delete: environment.apiPath + '/visa-statuses?type={type}',
+			},
 		},
 	},
 	files: {
-		upload: environment.apiPath + '/files/'
+		upload: environment.apiPath + '/files/',
+		getFile: environment.apiPath + '/files?fileKey={file_key}',
 	},
 	categories: {
-		getAll: environment.apiPath + '/evaluation-form-categories/'
+		getAll: environment.apiPath + '/evaluation-form-categories/',
 	},
 	settings: {
 		updateTheme: environment.apiPath + '/theme-settings/',
-		getTheme: environment.apiPath + '/theme-settings/'
-	}
+		getTheme: environment.apiPath + '/theme-settings/',
+	},
 };

@@ -10,6 +10,11 @@ import { CountriesAndCitiesComponent } from './countries-and-cities/countries-an
 import { DndModule } from 'ngx-drag-drop';
 import { UniversitiesComponent } from './universities/universities.component';
 import { EducationLevelsComponent } from './education-levels/education-levels.component';
+import { StudyMajorsComponent } from './study-majors/study-majors.component';
+import { ExperienceLevelsComponent } from './experience-levels/experience-levels.component';
+import { GendersComponent } from './genders/genders.component';
+import { MaritalStatusesComponent } from './marital-status/marital-statuses.component';
+import { VisaStatusesComponent } from './visa-status/visa-statuses.component';
 
 @NgModule({
 	declarations: [
@@ -19,6 +24,11 @@ import { EducationLevelsComponent } from './education-levels/education-levels.co
 		CountriesAndCitiesComponent,
 		UniversitiesComponent,
 		EducationLevelsComponent,
+		StudyMajorsComponent,
+		ExperienceLevelsComponent,
+		GendersComponent,
+		MaritalStatusesComponent,
+		VisaStatusesComponent,
 	],
 	imports: [CommonModule, RouterModule, SharedModule, DndModule],
 })

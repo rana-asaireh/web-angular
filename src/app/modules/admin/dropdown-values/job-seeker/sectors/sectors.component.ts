@@ -58,7 +58,7 @@ export class SectorsComponent implements OnInit {
 		this.sectorsService.getSectorsList({ name: query }).subscribe((res: SectorsList) => {
 			this.setPagination(1, res.totalDocs, res.limit);
 			this.sectorsList = res;
-			this.loading = true;
+			this.loading = false;
 		});
 	}
 

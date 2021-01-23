@@ -10,18 +10,13 @@ const routes: Routes = [
 	{
 		path: 'auth',
 		component: UnauthenticatedLayoutComponent,
-		children: [
-			{ path: '', loadChildren: () => import('./modules/auth/auth.module').then(m => m.AuthModule) }
-		],
+		children: [{ path: '', loadChildren: () => import('./modules/auth/auth.module').then(m => m.AuthModule) }],
 	},
 	{
 		path: 'admin',
 		component: AdminLayoutComponent,
 		canActivate: [AuthenticatedGuard],
-		children: [
-			{ path: '', loadChildren: () => import('./modules/admin/admin.module').then(m => m.AdminModule) },
-			{ path: 'settings', loadChildren: () => import('./modules/admin/settings/settings.module').then(m => m.SettingsModule) }
-		],
+		children: [{ path: '', loadChildren: () => import('./modules/admin/admin.module').then(m => m.AdminModule) }],
 	},
 	{ path: '', redirectTo: '/admin', pathMatch: 'full' },
 	{ path: '**', component: PageNotFoundLayoutComponent },

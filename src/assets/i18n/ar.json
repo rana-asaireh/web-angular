@@ -31,8 +31,8 @@
 		"admin.users.delete_user_text": "؟ {{user}} هل انت متأكد من حذف",
 		"admin.users.restore_user_text": "؟ {{user}} هل انت متأكد من إرجاع",
 		"admin.users.deleted_user_success_header": "تم الحذف بنجاح",
-		"admin.users.deleted_user_success_body":"{{user}} تم حذف المستخدم بنجاح",
-		"admin.users.restored_user_success_body":"{{user}} تم إرجاع المستخدم بنجاح",
+		"admin.users.deleted_user_success_body": "{{user}} تم حذف المستخدم بنجاح",
+		"admin.users.restored_user_success_body": "{{user}} تم إرجاع المستخدم بنجاح",
 		"admin.users.all_users": "كل المستخدمين",
 		"admin.users.create_new": "أضف مستخدم",
 		"admin.users.user_details.create": "إنشاء مستخدم",
@@ -59,13 +59,20 @@
 		"dropdown_values.job_seeker.universities.university": "جامعة",
 		"dropdown_values.job_seeker.universities.create_new": "انشاء جديد",
 		"dropdown_values.job_seeker.universities.country": "بلد",
+		"dropdown_values.job_seeker.study_majors.study_major": "مجالات الدراسة",
+		"dropdown_values.job_seeker.study_majors.create_new": "انشاء جديد",
+		"dropdown_values.job_seeker.experience_levels.experience_level": "مراحل الخبرة",
+		"dropdown_values.job_seeker.experience_levels.create_new": "أنشاء جديد",
+		"dropdown_values.job_seeker.experience_levels.drag_tip": "قم باعادة الترتيب من اخلال النقر و السحب على تحريك",
+		"dropdown_values.job_seeker.genders.gender": "جنس",
+		"dropdown_values.job_seeker.genders.create_new": "نشأ جديد",
 		"theme": {
 			"logo_theme": "الشعار و القالب",
 			"primary_color": "اللون الاساسي",
 			"secondary_color": "اللون الثانوي",
 			"heading_color": "لون العناوين",
 			"text_color": "لون النصوص",
-			"change_logo" : "تغير الشعار",
+			"change_logo": "تغير الشعار",
 			"theme_updated_successfully": "تم تحديث القالب بنجاح",
 			"error_happened": "حدث خطأ اثناء تحديث القالب",
 			"update": "تحديث",
@@ -121,4 +128,3 @@
 	"landing": {},
 	"page": {}
 }
-
