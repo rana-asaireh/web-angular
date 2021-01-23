@@ -10,6 +10,7 @@ import { CountriesAndCitiesComponent } from './countries-and-cities/countries-an
 import { DndModule } from 'ngx-drag-drop';
 import { UniversitiesComponent } from './universities/universities.component';
 import { EducationLevelsComponent } from './education-levels/education-levels.component';
+import { StudyMajorsComponent } from './study-majors/study-majors.component';
 
 @NgModule({
 	declarations: [
@@ -19,6 +20,7 @@ import { EducationLevelsComponent } from './education-levels/education-levels.co
 		CountriesAndCitiesComponent,
 		UniversitiesComponent,
 		EducationLevelsComponent,
+		StudyMajorsComponent,
 	],
 	imports: [CommonModule, RouterModule, SharedModule, DndModule],
 })

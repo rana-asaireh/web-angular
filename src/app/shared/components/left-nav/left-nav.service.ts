@@ -15,7 +15,7 @@ export class LeftNavService {
 				children: [
 					{
 						title: 'Users ',
-						link: '/users',
+						link: '/admin/users',
 					},
 
 					{
@@ -45,6 +45,10 @@ export class LeftNavService {
 									{
 										title: 'Universities ',
 										link: '/admin/dropdown-values/job-seeker/universities',
+									},
+									{
+										title: 'Study Majors',
+										link: '/admin/dropdown-values/job-seeker/study-majors',
 									},
 								],
 							},

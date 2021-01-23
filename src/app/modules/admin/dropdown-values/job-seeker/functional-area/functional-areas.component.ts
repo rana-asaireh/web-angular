@@ -58,7 +58,7 @@ export class FunctionalAreasComponent implements OnInit {
 		this.functionalAreasService.getFunctionalAreasList({ name: query }).subscribe((res: FunctionalAreasList) => {
 			this.setPagination(1, res.totalDocs, res.limit);
 			this.functionalAreasList = res;
-			this.loading = true;
+			this.loading = false;
 		});
 	}
 

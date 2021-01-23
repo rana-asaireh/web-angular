@@ -29,7 +29,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 		this.loadCountries();
 	}
 
-	loadCountries() {
+	loadCountries(): void {
 		this.loading = true;
 		this.countriesAndCitiesService
 			.getCountriesList({ page: this.countriesPagination.page, name: this.countrySearchQuery })

@@ -60,7 +60,9 @@
 		"dropdown_values.job_seeker.education_levels.drag_tip": "Make Order using Click Hold And Move",
 		"dropdown_values.job_seeker.universities.university": "University",
 		"dropdown_values.job_seeker.universities.create_new": "Create New",
-		"dropdown_values.job_seeker.universities.country": "Country"
+		"dropdown_values.job_seeker.universities.country": "Country",
+		"dropdown_values.job_seeker.study_majors.study_major": "Study Majors",
+		"dropdown_values.job_seeker.study_majors.create_new": "Create New"
 	},
 	"others": {
 		"submit": "Submit",

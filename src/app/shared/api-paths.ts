@@ -54,6 +54,12 @@ export const apiPaths = {
 				create: environment.apiPath + '/educational-levels?type={type}',
 				delete: environment.apiPath + '/educational-levels?type={type}',
 			},
+			studyMajors: {
+				list: environment.apiPath + '/study-majors?type={type}',
+				find: environment.apiPath + '/study-majors?type={type}',
+				create: environment.apiPath + '/study-majors?type={type}',
+				delete: environment.apiPath + '/study-majors?type={type}',
+			},
 		},
 	},
 	auth: {
