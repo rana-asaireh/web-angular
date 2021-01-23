@@ -11,6 +11,7 @@ export const ADMIN_ROLES = {
 	ADMINS_LIST: 'admins_list',
 	ADMINS_UPDATE: 'admins_update',
 	ADMINS_CREATE: 'admins_create',
+	ADMINS_DELETE: 'admins_delete',
 };
 
 export const PAGINATION_INITIALS = {

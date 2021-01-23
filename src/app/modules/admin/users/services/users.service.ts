@@ -25,8 +25,12 @@ export class UsersService {
 		return this.http.post(`${apiPaths.admin.users.create}`, data);
 	}
 
-	deleteUser(id: string): Observable<any> {
-		return this.http.delete(`${apiPaths.admin.users.delete}/${id}`);
+	updateUser(id: string, data: {}): Observable<any> {
+		return this.http.put(`${apiPaths.admin.users.update}/${id}`, data);
+	}
+
+	deleteUser(id: string, restored: boolean = false): Observable<any> {
+		return this.http.delete(`${apiPaths.admin.users.delete}/${id}?_restore=${restored}`);
 	}
 	getRolesList(): Observable<any> {
 		return this.http.get(`${apiPaths.admin.roles}`);

@@ -22,6 +22,7 @@ type actionType = 'edit' | 'create';
 	styleUrls: ['./user-detail.component.scss'],
 })
 export class UserDetailComponent implements OnInit {
+	userId = '';
 	action: actionType = 'create';
 	loading = false;
 	alertMessage = '';
@@ -63,6 +64,7 @@ export class UserDetailComponent implements OnInit {
 		config: {
 			hideTopLabel: false,
 		},
+		value: ''
 	});
 
 	roles: InputBase<string> = new Dropdown({
@@ -92,14 +94,33 @@ export class UserDetailComponent implements OnInit {
 					value: this.translateService.instant(`settings.admin.roles.${role.name}`),
 				};
 			});
-			this.form = this.inputsGenerator.generateFormGroup([
-				this.firstName,
-				this.lastName,
-				this.email,
-				this.mobileNumber,
-				this.roles,
-			]);
+		this.generateInputs();
 		});
+		const params = this.route.snapshot.paramMap;
+		const id = params ? params.get('id') : null;
+		this.userId = id || '';
+		this.action = id ? 'edit' : 'create';
+
+		if (id) {
+			this.userService.getUserData(id).subscribe((result: User)=> {
+				this.email.value = result.email;
+				this.firstName.value = result.first_name;
+				this.lastName.value = result.last_name;
+				this.mobileNumber.value = result.phone_number;
+				this.roles.value = result.roles[0]._id;
+				this.generateInputs();
+			})
+		}
+	
+	}
+	generateInputs (): void {
+		this.form = this.inputsGenerator.generateFormGroup([
+			this.firstName,
+			this.lastName,
+			this.email,
+			this.mobileNumber,
+			this.roles,
+		]);
 	}
 	onSubmit = async () => {
 		this.formData = this.form.value;
@@ -114,6 +135,17 @@ export class UserDetailComponent implements OnInit {
 				this.errors = error.error?.errors;
 			});
 		} else if (this.action === 'edit') {
+			this.loading = true;
+			this.userService.updateUser(this.userId, this.formData).subscribe(result => {
+				this.alertType = ALERT_TYPES.SUCCESS;
+				this.alertMessage = 'settings.admin.users.create.user_updated_success';
+				this.loading= false;
+			},
+			(error: HttpErrorResponse)=> {
+				this.loading= false;
+				this.alertType = ALERT_TYPES.ERROR;
+				this.alertMessage = error.error?.errors[0]?.msg;
+			});
 		}
 	};
 }

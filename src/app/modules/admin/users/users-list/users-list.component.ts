@@ -6,9 +6,10 @@ import { ModalComponent } from 'src/app/shared/components/modal/modal.component'
 import { ALERT_TYPES } from 'src/app/shared/components/alert/alert.component';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from 'src/app/shared/services/current-user/current-user.service';
-import { PAGINATION_INITIALS } from 'src/app/shared/constants';
+import { ADMIN_ROLES, PAGINATION_INITIALS } from 'src/app/shared/constants';
 import { Pagination } from 'src/app/shared/models/pagination.model';
 import { ActivatedRoute } from '@angular/router';
+import { HttpErrorResponse } from '@angular/common/http';
 @Component({
 	selector: 'hyr-users-list',
 	templateUrl: './users-list.component.html',
@@ -22,6 +23,8 @@ export class UsersListComponent implements OnInit {
 	currentLocale = 'en';
 	pagination: Pagination = PAGINATION_INITIALS;
 	searchLoading = false;
+	canDelete = false;
+	canEdit = false;
 	searchQuery = {
 		query: '',
 		status: FilterStatusOptions.ACTIVE,
@@ -54,27 +57,37 @@ export class UsersListComponent implements OnInit {
 				this.loading = false;
 			},
 		);
+		this.canDelete = this.currentUserService.canAdminsDelete();
+		this.canEdit = this.currentUserService.canAdminsUpdate();
 	}
 	async deleteModal(user: User): Promise<void> {
 		const name = user.first_name + ' ' + user.last_name;
 		const modal = this.modalService.open(ModalComponent, { centered: true });
-
-		modal.componentInstance.body = this.translateService.instant('settings.admin.users.delete_user_text', {
-			user: name,
-		});
+		if (user.deleted) {
+			modal.componentInstance.body = this.translateService.instant('settings.admin.users.restore_user_text', {
+				user: name,
+			});
+		} else {
+			modal.componentInstance.body = this.translateService.instant('settings.admin.users.delete_user_text', {
+				user: name,
+			});
+		}
+		
 		modal.result
 			.then(result => {
 				if (result) {
 					this.loading = true;
-					this.usersService.deleteUser(user._id).subscribe(
+					this.usersService.deleteUser(user._id, user.deleted).subscribe(
 						() => {
 							this.alertMessage = this.translateService.instant(
 								'settings.admin.users.deleted_user_success_body',
 								{ user: name },
 							);
 						},
-						() => {
+						(error: HttpErrorResponse) => {
 							this.loading = false;
+							this.alertType = ALERT_TYPES.ERROR;
+							this.alertMessage = error.error?.errors[0]?.msg;
 						},
 						() => {
 							this.usersService.getUsersList({ page: 1 }).subscribe((res: UsersList) => {
