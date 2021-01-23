@@ -7,10 +7,10 @@ import { InputBase } from '../../input-base';
 	styleUrls: ['./text-box.component.scss'],
 })
 export class TextBoxComponent implements OnInit {
-
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() inputUpdated = new EventEmitter<any>();
+
 	constructor() {
 		this.input = {
 			value: '',

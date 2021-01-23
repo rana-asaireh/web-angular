@@ -13,6 +13,7 @@ export class FormInputComponent implements OnInit {
 		input: new FormControl(''),
 	});
 	@Output() updated = new EventEmitter<any>();
+	@Output() fileUpdated = new EventEmitter<any>();
 
 	constructor() {
 		this.input = {
@@ -37,6 +38,10 @@ export class FormInputComponent implements OnInit {
 
 	inputUpdated(event: any): void {
 		this.updated.emit(event);
+	}
+
+	fileInputUpdated(event: any): void {
+		this.fileUpdated.emit(event);
 	}
 
 	ngOnInit(): void {}

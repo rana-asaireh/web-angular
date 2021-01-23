@@ -6,6 +6,7 @@
 		[placeholder]="input['label'] | translate"
 		[minDate]="input.validation?.min"
 		[maxDate]="input.validation?.max"
+		[ngClass]="input.config?.classes"
 		ngbDatepicker
 		#date="ngbDatepicker"
 		aria-label="datepicker"

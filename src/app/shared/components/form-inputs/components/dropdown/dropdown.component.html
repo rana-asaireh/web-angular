@@ -4,6 +4,7 @@
 		[multiple]="input?.config?.multiple"
 		[(ngModel)]="menuModel"
 		[formControlName]="input.key"
+		[ngClass]="input.config?.classes"
 		[selectableGroup]="true"
 	>
 		<ng-option [value]="''" [disabled]="true">{{'others.shared.select.placeholder' | translate}}</ng-option>

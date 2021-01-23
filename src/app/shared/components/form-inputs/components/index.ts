@@ -5,3 +5,4 @@ export * from './checkbox';
 export * from './datepicker';
 export * from './dropdown';
 export * from './radio';
+export * from './file-upload'

@@ -67,7 +67,22 @@
 		"dropdown_values.job_seeker.experience_levels.create_new": "Create New",
 		"dropdown_values.job_seeker.experience_levels.drag_tip": "Make Order Using Click Hold And Move",
 		"dropdown_values.job_seeker.genders.gender": "Gender",
-		"dropdown_values.job_seeker.genders.create_new": "Create New"
+		"dropdown_values.job_seeker.genders.create_new": "Create New",
+		"theme": {
+			"logo_theme": "Logo & theme",
+			"primary_color": "Primary Color",
+			"secondary_color": "Secondary Color",
+			"heading_color": "Heading Color",
+			"text_color": "Text Color",
+			"change_logo": "Change Logo",
+			"theme_updated_successfully": "Theme has been updated successfully",
+			"error_happened": "Error happened, while updating the theme",
+			"update": "Update",
+			"background_and_buttons": "Background And Buttons",
+			"text_heading_color": "Text Heading Color",
+			"global_text_colors": "Global Text Colors",
+			"active_background_hover_color_buttons_icons_links": "Active Background, Hover Color, Buttons, Icons And Links"
+		}
 	},
 	"others": {
 		"submit": "Submit",
@@ -81,7 +96,10 @@
 		"input.label.last_name": "last name",
 		"input.label.mobile": "phone number",
 		"input.label.email": "email ID",
-		"input.label.role_id": "Select role"
+		"input.label.role_id": "Select role",
+		"update": "Update",
+		"remove": "Remove",
+		"upload": "Upload"
 	},
 	"forget_password": {
 		"forget_password": "Forget Password",

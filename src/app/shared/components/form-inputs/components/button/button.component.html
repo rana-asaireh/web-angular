@@ -1,8 +1,7 @@
 <div class="btn-container">
-	<button class="btn" (click)="(onClick)" [type]="type" [ngClass]="classes" [disabled]="disabled">
+	<button class="btn" (click)="onClick($event)" [type]="type" [ngClass]="classes" [disabled]="disabled">
 		<span class="mx-1">
 			{{ label | translate }}
-			<!--			login.sign_in' | translate}}-->
 		</span>
 		<hyr-btn-spinner *ngIf="loading"></hyr-btn-spinner>
 	</button>
