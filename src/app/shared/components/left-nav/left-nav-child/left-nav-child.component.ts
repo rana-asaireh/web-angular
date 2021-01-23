@@ -25,8 +25,8 @@ export class LeftNavChildComponent implements OnInit {
 		}
 	}
 
-	isActiveChild(child: LeftNavChild) {
-		return child.link == this.router.url /*  || this.thereIsActiveChild(child) */;
+	isActiveChild(child: LeftNavChild): boolean {
+		return child.link === this.router.url /*  || this.thereIsActiveChild(child) */;
 	}
 
 	/* 	thereIsActiveChild(child: LeftNavChild | LeftNavItem) {

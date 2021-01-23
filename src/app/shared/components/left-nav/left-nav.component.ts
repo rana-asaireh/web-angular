@@ -20,7 +20,7 @@ export class LeftNavComponent implements OnInit {
 		this.leftNavSections = this.leftNavService.getLeftNavSections();
 		this.router.events.subscribe((event: Event) => {
 			if (event instanceof NavigationEnd) {
-				//here we need to search for which parent to select
+				// here we need to search for which parent to select
 				this.activeSection = this.getSelectedSection(this.leftNavSections, event.url);
 			}
 		});
@@ -28,7 +28,7 @@ export class LeftNavComponent implements OnInit {
 
 	getSelectedSection(leftNav: any, currentRout: string): any {
 		return leftNav.find((section: LeftNavItem) => {
-			if (section.link == currentRout) {
+			if (section.link === currentRout) {
 				return true;
 			} else if (section.children && section.children.length) {
 				return !!this.getSelectedChild(section, currentRout);
@@ -40,7 +40,7 @@ export class LeftNavComponent implements OnInit {
 	getSelectedChild(section: any, currentRout: string): any {
 		if (section.children && section.children.length) {
 			return section.children.find((child: LeftNavItem) => {
-				if (child.link == currentRout) {
+				if (child.link === currentRout) {
 					return true;
 				} else if (child.children && child.children.length) {
 					return this.getSelectedChild(child, currentRout);

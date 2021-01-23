@@ -1,12 +1,13 @@
-import { HttpHandler, HttpInterceptor, HttpRequest } from '@angular/common/http';
+import { HttpEvent, HttpHandler, HttpInterceptor, HttpRequest } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
 import { CurrentUserService } from '../services/current-user/current-user.service';
 
 @Injectable()
 export class AuthInterceptor implements HttpInterceptor {
 	constructor(private currentUserService: CurrentUserService) {}
 
-	intercept(req: HttpRequest<any>, next: HttpHandler) {
+	intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
 		// Get the auth token from the service.
 		const userData = this.currentUserService.getUserData();
 
