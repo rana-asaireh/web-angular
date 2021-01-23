@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Event, NavigationEnd, Router } from '@angular/router';
 import { LeftNavChild, LeftNavItem } from 'src/app/shared/models/left-nav.model';
 
 @Component({
@@ -9,7 +10,7 @@ import { LeftNavChild, LeftNavItem } from 'src/app/shared/models/left-nav.model'
 export class LeftNavChildComponent implements OnInit {
 	@Input() section: LeftNavItem | LeftNavChild | null = null;
 	@Output() clicked = new EventEmitter();
-	constructor() {}
+	constructor(private router: Router) {}
 
 	ngOnInit(): void {}
 
@@ -23,4 +24,16 @@ export class LeftNavChildComponent implements OnInit {
 			child.expanded = !child.expanded;
 		}
 	}
+
+	isActiveChild(child: LeftNavChild) {
+		return child.link == this.router.url /*  || this.thereIsActiveChild(child) */;
+	}
+
+	/* 	thereIsActiveChild(child: LeftNavChild | LeftNavItem) {
+		if (this.isWithChildren(child as LeftNavChild)) {
+			return child.children?.some(subChild => subChild.active);
+		}
+		return false;
+	}
+ */
 }

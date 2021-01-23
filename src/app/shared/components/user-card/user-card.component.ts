@@ -18,9 +18,8 @@ export class UserCardComponent implements OnInit {
 
 		const userData = this.currentUserService.getUserData();
 		if (userData) {
-			this.user = userData;
-			this.userRole = (userData.roles && userData.roles.length && userData.roles[0]) || '';
-			this.userLogo = userData.userLogo;
+			this.user = userData.user;
+			this.userRole = (this.user.roles && this.user.roles.length && this.user.roles[0].name) || '';
 		}
 		this.currentUserService.userData$.subscribe(data => {
 			if (data && data.user) {

@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { Router, Event, NavigationEnd } from '@angular/router';
 import { LeftNavChild, LeftNavItem } from '../../models/left-nav.model';
 import { LeftNavService } from './left-nav.service';
 
@@ -9,13 +10,42 @@ import { LeftNavService } from './left-nav.service';
 })
 export class LeftNavComponent implements OnInit {
 	leftNavSections: LeftNavItem[] = [];
-	currentUrl = '';
+	activeSection: LeftNavItem | null = null;
 	isMenuCollapsed = true;
+	@ViewChild('nav') ngbNav: any;
 
-	constructor(private leftNavService: LeftNavService) {}
+	constructor(private leftNavService: LeftNavService, private router: Router) {}
 
 	ngOnInit(): void {
 		this.leftNavSections = this.leftNavService.getLeftNavSections();
-		this.currentUrl = location.pathname;
+		this.router.events.subscribe((event: Event) => {
+			if (event instanceof NavigationEnd) {
+				//here we need to search for which parent to select
+				this.activeSection = this.getSelectedSection(this.leftNavSections, event.url);
+			}
+		});
+	}
+
+	getSelectedSection(leftNav: any, currentRout: string): any {
+		return leftNav.find((section: LeftNavItem) => {
+			if (section.link == currentRout) {
+				return true;
+			} else if (section.children && section.children.length) {
+				return !!this.getSelectedChild(section, currentRout);
+			}
+			return false;
+		});
+	}
+
+	getSelectedChild(section: any, currentRout: string): any {
+		if (section.children && section.children.length) {
+			return section.children.find((child: LeftNavItem) => {
+				if (child.link == currentRout) {
+					return true;
+				} else if (child.children && child.children.length) {
+					return this.getSelectedChild(child, currentRout);
+				}
+			});
+		}
 	}
 }

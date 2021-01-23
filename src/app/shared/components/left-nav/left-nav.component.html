@@ -4,7 +4,7 @@
 		#nav="ngbNav"
 		class="px-4 py-5 flex-nowrap overflow-y-auto overflow-x-hidden top-ul"
 		orientation="vertical"
-		[activeId]="currentUrl"
+		[activeId]="activeSection?.id"
 	>
 		<li class="menu-collapsed-button">
 			<span
@@ -15,10 +15,10 @@
 			</span>
 		</li>
 		<ng-container *ngFor="let section of leftNavSections; index as i">
-			<li [ngbNavItem]="section.link" *ngIf="section.icon" (click)="isMenuCollapsed = !isMenuCollapsed">
+			<li [ngbNavItem]="section.id" *ngIf="section.icon" (click)="isMenuCollapsed = !isMenuCollapsed">
 				<a
 					ngbNavLink
-					[routerLink]="section.link"
+					[routerLink]="section.children && section.children.length ? null : section.link"
 					class="text-body p-0 d-flex justify-content-center align-items-center"
 				>
 					<span
