@@ -1,9 +1,56 @@
+@import '../../../styles/variables.scss';
+@import 'node_modules/bootstrap/scss/mixins/_breakpoints.scss';
 .left-nav {
-	width: 410px;
 	max-width: 410px;
+	overflow: hidden;
+
+	.top-ul {
+		width: 96px;
+	}
+	.menu-collapsed-button {
+		display: none;
+	}
+	.sub-nav {
+		padding: 24px;
+		width: calc(100% - 96px);
+		transition: width 0.15s ease-in-out, padding 0.15s ease-in-out;
+	}
+
+	@include media-breakpoint-down('md') {
+		width: 96px;
+		.menu-collapsed-button {
+			display: flex;
+		}
+		.sub-nav {
+			position: absolute;
+			width: 0;
+			padding: 0;
+			overflow: hidden;
+			z-index: 0;
+			&.expanded {
+				margin: initial;
+				padding: 64px;
+				z-index: 10;
+				width: 300px;
+				min-height: 100%;
+				overflow: auto;
+			}
+		}
+	}
 }
 
 .material-icons {
-	width: 48px;
-	height: 48px;
+	&:not(.minimal) {
+		width: 48px;
+		height: 48px;
+		border-radius: 5px;
+		&:hover {
+			background-color: $primary;
+			color: $white;
+		}
+	}
+}
+
+.svg-icon {
+	fill: #808d93 !important;
 }

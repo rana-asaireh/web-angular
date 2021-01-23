@@ -1,19 +1,48 @@
 <div class="d-flex left-nav bg-white h-100">
-	<ul ngbNav #nav="ngbNav" class="px-4 py-5" orientation="vertical">
-		<li ngbNavItem="top" *ngFor="let section of leftNavSections; index as i">
-			<a ngbNavLink class="text-body p-0 d-flex justify-content-center align-items-center">
-				<img *ngIf="section.svg" [src]="section.svg" alt="" />
-				<span class="material-icons d-flex align-items-center justify-content-center" *ngIf="!section.svg">{{
-					section.icon
-				}}</span>
-			</a>
-			<ng-template ngbNavContent>
-				<a [href]="child.link" *ngFor="let child of section.children" class="text-body p-0 pb-5">
-					{{ child.title }}
-				</a>
-			</ng-template>
+	<ul
+		ngbNav
+		#nav="ngbNav"
+		class="px-4 py-5 flex-nowrap overflow-y-auto overflow-x-hidden top-ul"
+		orientation="vertical"
+		[activeId]="activeSection?.id"
+	>
+		<li class="menu-collapsed-button">
+			<span
+				class="material-icons d-flex align-items-center justify-content-center w-100 cursor-pointer"
+				(click)="isMenuCollapsed = !isMenuCollapsed"
+			>
+				menu
+			</span>
 		</li>
+		<ng-container *ngFor="let section of leftNavSections; index as i">
+			<li [ngbNavItem]="section.id" *ngIf="section.icon" (click)="isMenuCollapsed = !isMenuCollapsed">
+				<a
+					ngbNavLink
+					[routerLink]="section.children && section.children.length ? null : section.link"
+					class="text-body p-0 d-flex justify-content-center align-items-center"
+				>
+					<span
+						class="d-flex align-items-center justify-content-center w-100"
+						[innerHTML]="section.icon"
+					></span>
+				</a>
+				<ng-template ngbNavContent>
+					<hyr-left-nav-child
+						[section]="section"
+						(click)="isMenuCollapsed = !isMenuCollapsed"
+					></hyr-left-nav-child>
+				</ng-template>
+			</li>
+		</ng-container>
 	</ul>
 
-	<div [ngbNavOutlet]="nav" class="bg-body h-100 w-100 text-body py-5 px-5"></div>
+	<div class="bg-body text-body sub-nav overflow-y-auto" [ngClass]="{ expanded: !isMenuCollapsed }">
+		<span
+			class="material-icons align-items-center justify-content-center cursor-pointer menu-collapsed-button"
+			(click)="isMenuCollapsed = !isMenuCollapsed"
+		>
+			arrow_back
+		</span>
+		<div [ngbNavOutlet]="nav"></div>
+	</div>
 </div>

@@ -1,7 +1,7 @@
 @import 'variables';
 
 /* Font sizes */
-@for $i from 8 to 60 {
+@for $i from 8 to 66 {
 	.fs-#{$i} {
 		font-size: $i + px !important;
 	}
@@ -20,6 +20,29 @@
 .primary-radius {
 	border-radius: 4px;
 }
+.overflow-y-auto {
+	overflow-y: auto;
+}
+.overflow-x-auto {
+	overflow-x: auto;
+}
+.overflow-y-hidden {
+	overflow-y: hidden;
+}
+.overflow-x-hidden {
+	overflow-x: hidden;
+}
+
+/*this shouldn't be here cause its not helper*/
+ngb-pagination {
+	.page-item {
+		&.active {
+			.page-link {
+				border-radius: 4px;
+			}
+		}
+	}
+}
 .gray-text {
 	color: $text-color;
 }
@@ -28,5 +51,14 @@
 }
 .bg-light {
 	background-color: $light;
+}
+.cursor-pointer {
+	cursor: pointer;
+}
+.page-heading-bg-color {
+	background-color: $page-heading-bg-color;
+}
+.cursor-move {
+	cursor: move;
 }
 

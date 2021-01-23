@@ -1,0 +1,25 @@
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+import { JobSeekerComponent } from './job-seeker.component';
+import { RouterModule } from '@angular/router';
+import { SharedModule } from 'src/app/shared/shared.module';
+import { SectorsComponent } from './sectors/sectors.component';
+import { FunctionalAreasComponent } from './functional-area/functional-areas.component';
+import { CountriesAndCitiesComponent } from './countries-and-cities/countries-and-cities.component';
+import { DndModule } from 'ngx-drag-drop';
+import { UniversitiesComponent } from './universities/universities.component';
+import { EducationLevelsComponent } from './education-levels/education-levels.component';
+
+@NgModule({
+	declarations: [
+		JobSeekerComponent,
+		SectorsComponent,
+		FunctionalAreasComponent,
+		CountriesAndCitiesComponent,
+		UniversitiesComponent,
+		EducationLevelsComponent,
+	],
+	imports: [CommonModule, RouterModule, SharedModule, DndModule],
+})
+export class JobSeekerModule {}

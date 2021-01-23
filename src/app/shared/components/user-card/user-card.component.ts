@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CurrentUserService } from 'src/app/shared/services/current-user/current-user.service';
-import { User } from '../../models/User';
+import { DEFAULT_USER_LOGO_CLASS } from '../../constants';
+import { User } from '../../models/user.model';
 
 @Component({
 	selector: 'hyr-user-card',
@@ -11,6 +12,8 @@ export class UserCardComponent implements OnInit {
 	user: User | null = null;
 	userRole = '';
 	userLogo = '';
+	DEFAULT_USER_LOGO_CLASS = DEFAULT_USER_LOGO_CLASS;
+	userLogoLoadingError = false;
 	constructor(private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
@@ -18,15 +21,15 @@ export class UserCardComponent implements OnInit {
 
 		const userData = this.currentUserService.getUserData();
 		if (userData) {
-			this.user = userData;
-			this.userRole = (userData.roles && userData.roles.length && userData.roles[0]) || '';
-			this.userLogo = userData.userLogo;
+			this.user = userData.user;
+			this.userRole = (this.user.roles && this.user.roles.length && this.user.roles[0].name) || '';
 		}
-		this.currentUserService.userData$.subscribe(({ user }) => {
-			if (user) {
-				this.user = user;
-				this.userRole = (user.roles && user.roles.length && user.roles[0]) || '';
-				this.userLogo = user.userLogo;
+		this.currentUserService.userData$.subscribe(data => {
+			if (data && data.user) {
+				const currentUser = data.user;
+				this.user = currentUser;
+				this.userRole = (currentUser.roles && currentUser.roles.length && currentUser.roles[0]) || '';
+				this.userLogo = currentUser.userLogo;
 			}
 		});
 	}

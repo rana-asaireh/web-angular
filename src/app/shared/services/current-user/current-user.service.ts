@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
-import { User } from '../../models/User';
+import { User, UserData } from '../../models/user.model';
+import { ADMIN_ROLES } from '../../constants';
 
 @Injectable({
 	providedIn: 'root',
@@ -32,7 +33,19 @@ export class CurrentUserService {
 	}
 	getUserRoles(): string[] {
 		// mock
-		return ['admins_list', 'admins_update'];
+		return ['admins_list', 'admins_update', 'admins_create', 'admins_delete'];
+	}
+	canAdminsCreate(): boolean {
+		return this.getUserRoles().indexOf(ADMIN_ROLES.ADMINS_CREATE) > -1;
+	}
+	canAdminsUpdate(): boolean {
+		return this.getUserRoles().indexOf(ADMIN_ROLES.ADMINS_UPDATE) > -1;
+	}
+	canAdminsList(): boolean {
+		return this.getUserRoles().indexOf(ADMIN_ROLES.ADMINS_LIST) > -1;
+	}
+	canAdminsDelete(): boolean {
+		return this.getUserRoles().indexOf(ADMIN_ROLES.ADMINS_DELETE) > -1;
 	}
 
 	// save user data based on login remember option
@@ -53,12 +66,12 @@ export class CurrentUserService {
 	 * Get user data based where its add [local storage, session storage]
 	 * @return observer object
 	 */
-	getUserData(): any {
+	getUserData(): UserData {
 		let currentUserData = localStorage.getItem('user');
 		currentUserData = currentUserData ? currentUserData : sessionStorage.getItem('user');
 		const parsedCurrentUserData = JSON.parse(currentUserData as any);
 		this.userData.next(parsedCurrentUserData);
-		return parsedCurrentUserData as User;
+		return parsedCurrentUserData as UserData;
 	}
 
 	// publish user data to subscribers
