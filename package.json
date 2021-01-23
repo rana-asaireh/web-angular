@@ -29,6 +29,7 @@
 		"@ngx-translate/http-loader": "~6.0.0",
 		"@types/jest": "~26.0.20",
 		"bootstrap": "4.5.0",
+		"ngx-drag-drop": "^2.0.0",
 		"google-libphonenumber": "^3.2.15",
 		"intl-tel-input": "^17.0.8",
 		"ngx-bootstrap": "^6.2.0",
@@ -66,7 +67,7 @@
 	"husky": {
 		"hooks": {
 			"pre-commit": "lint-staged",
-			"pre-push": "npm run build"
+			"pre-push": "ng lint && npm run build"
 		}
 	},
 	"lint-staged": {

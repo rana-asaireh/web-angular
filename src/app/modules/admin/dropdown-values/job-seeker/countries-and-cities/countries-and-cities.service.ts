@@ -13,7 +13,7 @@ export class CountriesAndCitiesService {
 
 	getCountriesList(options: FilterOptions): Observable<CountriesList> {
 		return this.http.get<CountriesList>(
-			`${apiPaths.admin.dropdownValues.countries.list.replace('{type}', this.type)}?limit=1000&page=${
+			`${apiPaths.admin.dropdownValues.countries.list.replace('{type}', this.type)}&limit=1000&page=${
 				options?.page || '1'
 			}${options.name ? '&name=' + encodeURI(options.name) : ''}`,
 		);
@@ -31,10 +31,11 @@ export class CountriesAndCitiesService {
 	}
 
 	getCitiesList(options: FilterOptions, countryId: string): Observable<CountriesList> {
+		// TODO use country id
 		return this.http.get<CountriesList>(
 			`${apiPaths.admin.dropdownValues.cities.list
 				.replace('{countryId}', countryId)
-				.replace('{type}', this.type)}?page=${options?.page || '1'}${
+				.replace('{type}', this.type)}&page=${options?.page || '1'}${
 				options.name ? '&name=' + encodeURI(options.name) : ''
 			}`,
 		);
