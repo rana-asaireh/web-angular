@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { InputBase } from '../../../../shared/components/form-inputs/input-base';
+import { InputBase } from '../../../../../shared/components/form-inputs/input-base';
 import { FormGroup } from '@angular/forms';
 
 @Component({
