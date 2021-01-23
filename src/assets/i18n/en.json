@@ -55,12 +55,21 @@
 	"interview": {},
 	"registration": {},
 	"settings": {
-		"logo_theme": "Logo & theme",
-		"primary_color": "Primary Color",
-		"secondary_color": "Secondary Color",
-		"heading_color": "Heading Color",
-		"text_color": "Text Color",
-		"change_logo" : "Change Logo"
+		"theme": {
+			"logo_theme": "Logo & theme",
+			"primary_color": "Primary Color",
+			"secondary_color": "Secondary Color",
+			"heading_color": "Heading Color",
+			"text_color": "Text Color",
+			"change_logo" : "Change Logo",
+			"theme_updated_successfully": "Theme has been updated successfully",
+			"error_happened": "Error happened, while updating the theme",
+			"update": "Update",
+			"background_and_buttons": "Background And Buttons",
+			"text_heading_color": "Text Heading Color",
+			"global_text_colors": "Global Text Colors",
+			"active_background_hover_color_buttons_icons_links": "Active Background, Hover Color, Buttons, Icons And Links"
+		}
 	},
 	"landing": {},
 	"page": {}

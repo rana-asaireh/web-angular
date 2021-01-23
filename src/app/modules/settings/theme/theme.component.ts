@@ -8,6 +8,7 @@ import { ThemeService } from './theme.service';
 })
 export class ThemeComponent implements OnInit {
     isLoading = false;
+    successMsg = '';
     errorMsg = '';
 
     constructor(private themeService: ThemeService) { }
@@ -27,15 +28,17 @@ export class ThemeComponent implements OnInit {
 
     onSubmit(themeData: any): void {
         this.isLoading = true;
+        this.successMsg = '';
         this.errorMsg = '';
 
         this.themeService.updateTheme(themeData).subscribe(
             () => {
                 this.isLoading = false;
+                this.successMsg = 'settings.theme.theme_updated_successfully';
             },
-            error => {
+            () => {
                 this.isLoading = false;
-                this.errorMsg = error?.error?.message;
+                this.errorMsg = 'settings.theme.error_happened';
             }
         );
     }

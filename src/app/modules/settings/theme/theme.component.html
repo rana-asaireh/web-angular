@@ -1,9 +1,10 @@
 <div class="h-100">
     <header class="px-4 py-3 bg-light gray-text-600 font-weight-bold primary-border fs-14">
-        {{'settings.logo_theme' | translate}}
+        {{'settings.theme.logo_theme' | translate}}
     </header>
     <hyr-theme-form (formSubmitted)="onSubmit($event)"
                     [isLoading]="isLoading"
+                    [successMsg] = "successMsg"
                     [errorMsg]="errorMsg">
     </hyr-theme-form>
 </div>

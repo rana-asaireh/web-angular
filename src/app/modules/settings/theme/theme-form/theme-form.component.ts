@@ -13,12 +13,13 @@ import { FileUpload } from '../../../../shared/components/form-inputs/components
 export class ThemeFormComponent implements OnInit {
     @Output() formSubmitted = new EventEmitter<any>();
     @Input() isLoading = false;
+    @Input() successMsg = '';
     @Input() errorMsg = '';
     fileName = '';
     formGroup: FormGroup = new FormGroup({});
     avatar: InputBase<string> = new FileUpload({
         key: 'avatar',
-        label: 'settings.change_logo',
+        label: 'settings.theme.change_logo',
         config: {
             hideTopLabel:true,
             accept: 'image/*'
@@ -28,7 +29,7 @@ export class ThemeFormComponent implements OnInit {
         key: 'primaryColor',
         type: 'color',
         value: '#3177f6',
-        label: 'primary_color',
+        label: 'settings.theme.primary_color',
         config: {
             hideTopLabel:true,
             classes: 'p-0 border-0'
@@ -38,7 +39,7 @@ export class ThemeFormComponent implements OnInit {
         key: 'secondaryColor',
         type: 'color',
         value:'#594bcd',
-        label: 'secondary_color',
+        label: 'settings.theme.secondary_color',
         config: {
             hideTopLabel:true,
             classes: 'p-0 border-0'
@@ -48,7 +49,7 @@ export class ThemeFormComponent implements OnInit {
         key: 'headingColor',
         type: 'color',
         value:'#333333',
-        label: 'heading_color',
+        label: 'settings.theme.heading_color',
         config: {
             hideTopLabel:true,
             classes: 'p-0 border-0'
@@ -58,7 +59,7 @@ export class ThemeFormComponent implements OnInit {
         key: 'textColor',
         type: 'color',
         value:'#808d93',
-        label: 'text_color',
+        label: 'settings.theme.text_color',
         config: {
             hideTopLabel:true,
             classes: 'p-0 border-0'
@@ -86,9 +87,6 @@ export class ThemeFormComponent implements OnInit {
     onSubmit(): void {
         this.formData = this.formGroup.value;
         this.formData.fileName = this.fileName;
-        // this.isLoading = true;
-        // this.errorMsg = '';
         this.formSubmitted.emit(this.formGroup.value);
     }
-
 }

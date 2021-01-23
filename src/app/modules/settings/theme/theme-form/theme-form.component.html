@@ -19,30 +19,36 @@
                         <hyr-input-color [colorInput]="textColor" [form]="formGroup"></hyr-input-color>
                     </div>
                 </div>
+                <div class="text-success font-weight-bold fs-14" *ngIf="successMsg">
+                    {{'settings.theme.theme_updated_successfully' | translate}}
+                </div>
+                <div class="text-danger font-weight-bold fs-14" *ngIf="errorMsg">
+                    {{'settings.theme.error_happened' | translate}}
+                </div>
             </div>
             <div class="col-md-4 colors-hint-container p-4">
                 <div class="mb-1">
-                    <h6 class="gray-text-600">{{'settings.primary_color' | translate}}</h6>
-                    <p class="gray-text fs-13">Active Background, Hover Color, Buttons, Icons And Links</p>
+                    <h6 class="gray-text-600">{{'settings.theme.primary_color' | translate}}</h6>
+                    <p class="gray-text fs-13">{{'settings.theme.active_background_hover_color_buttons_icons_links' | translate}}</p>
                 </div>
                 <div class="mb-1">
-                    <h6 class="gray-text-600">{{'settings.secondary_color' | translate}}</h6>
-                    <p class="gray-text fs-13">Background And Buttons</p>
+                    <h6 class="gray-text-600">{{'settings.theme.secondary_color' | translate}}</h6>
+                    <p class="gray-text fs-13">{{'settings.theme.background_and_buttons' | translate}}</p>
                 </div>
                 <div class="mb-1">
-                    <h6 class="gray-text-600">{{'settings.heading_color' | translate}}</h6>
-                    <p class="gray-text fs-13">Text Heading Color</p>
+                    <h6 class="gray-text-600">{{'settings.theme.heading_color' | translate}}</h6>
+                    <p class="gray-text fs-13">{{'settings.theme.text_heading_color' | translate}}</p>
                 </div>
                 <div class="mb-1">
-                    <h6 class="gray-text-600">{{'settings.text_color' | translate}}</h6>
-                    <p class="gray-text fs-13">Global Text Colors</p>
+                    <h6 class="gray-text-600">{{'settings.theme.text_color' | translate}}</h6>
+                    <p class="gray-text fs-13">{{'settings.theme.global_text_colors' | translate}}</p>
                 </div>
             </div>
         </div>
     </section>
     <div class="px-4 py-5 primary-border border-top-0">
         <hyr-button
-            label="{{'others.update' | translate}}"
+            label="{{'settings.theme.update' | translate}}"
             type="submit"
             class="my-2"
             id="submit-btn"
