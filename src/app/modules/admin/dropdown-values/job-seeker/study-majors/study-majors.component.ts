@@ -5,7 +5,7 @@ import { PAGINATION_INITIALS } from '../../../../../shared/constants';
 import { StudyMajorsList } from 'src/app/shared/models/study-majors.model';
 
 @Component({
-	selector: 'hyr-studyMajors',
+	selector: 'hyr-study-majors',
 	templateUrl: './study-majors.component.html',
 	styleUrls: ['./study-majors.component.scss'],
 })

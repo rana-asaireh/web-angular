@@ -54,6 +54,10 @@ export class LeftNavService {
 										title: 'Experience Level',
 										link: '/admin/dropdown-values/job-seeker/experience-level',
 									},
+									{
+										title: 'Gender',
+										link: '/admin/dropdown-values/job-seeker/genders',
+									},
 								],
 							},
 						],

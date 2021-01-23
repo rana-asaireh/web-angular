@@ -12,6 +12,7 @@ import { UniversitiesComponent } from './universities/universities.component';
 import { EducationLevelsComponent } from './education-levels/education-levels.component';
 import { StudyMajorsComponent } from './study-majors/study-majors.component';
 import { ExperienceLevelsComponent } from './experience-levels/experience-levels.component';
+import { GendersComponent } from './genders/genders.component';
 
 @NgModule({
 	declarations: [
@@ -23,6 +24,7 @@ import { ExperienceLevelsComponent } from './experience-levels/experience-levels
 		EducationLevelsComponent,
 		StudyMajorsComponent,
 		ExperienceLevelsComponent,
+		GendersComponent,
 	],
 	imports: [CommonModule, RouterModule, SharedModule, DndModule],
 })

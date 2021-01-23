@@ -66,6 +66,12 @@ export const apiPaths = {
 				create: environment.apiPath + '/experience-levels?type={type}',
 				delete: environment.apiPath + '/experience-levels?type={type}',
 			},
+			genders: {
+				list: environment.apiPath + '/gender?type={type}',
+				find: environment.apiPath + '/gender?type={type}',
+				create: environment.apiPath + '/gender?type={type}',
+				delete: environment.apiPath + '/gender?type={type}',
+			},
 		},
 	},
 	auth: {

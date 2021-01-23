@@ -63,7 +63,9 @@
 		"dropdown_values.job_seeker.study_majors.create_new": "انشاء جديد",
 		"dropdown_values.job_seeker.experience_levels.experience_level": "مراحل الخبرة",
 		"dropdown_values.job_seeker.experience_levels.create_new": "أنشاء جديد",
-		"dropdown_values.job_seeker.experience_levels.drag_tip": "قم باعادة الترتيب من اخلال النقر و السحب على تحريك"
+		"dropdown_values.job_seeker.experience_levels.drag_tip": "قم باعادة الترتيب من اخلال النقر و السحب على تحريك",
+		"dropdown_values.job_seeker.genders.gender": "جنس",
+		"dropdown_values.job_seeker.genders.create_new": "نشأ جديد"
 	},
 	"landing": {},
 	"page": {},

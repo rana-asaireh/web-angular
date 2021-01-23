@@ -65,7 +65,9 @@
 		"dropdown_values.job_seeker.study_majors.create_new": "Create New",
 		"dropdown_values.job_seeker.experience_levels.experience_level": "Experience Level",
 		"dropdown_values.job_seeker.experience_levels.create_new": "Create New",
-		"dropdown_values.job_seeker.experience_levels.drag_tip": "Make Order Using Click Hold And Move"
+		"dropdown_values.job_seeker.experience_levels.drag_tip": "Make Order Using Click Hold And Move",
+		"dropdown_values.job_seeker.genders.gender": "Gender",
+		"dropdown_values.job_seeker.genders.create_new": "Create New"
 	},
 	"others": {
 		"submit": "Submit",
