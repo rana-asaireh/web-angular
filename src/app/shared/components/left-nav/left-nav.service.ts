@@ -50,6 +50,10 @@ export class LeftNavService {
 										title: 'Study Majors',
 										link: '/admin/dropdown-values/job-seeker/study-majors',
 									},
+									{
+										title: 'Experience Level',
+										link: '/admin/dropdown-values/job-seeker/experience-level',
+									},
 								],
 							},
 						],

@@ -60,6 +60,12 @@ export const apiPaths = {
 				create: environment.apiPath + '/study-majors?type={type}',
 				delete: environment.apiPath + '/study-majors?type={type}',
 			},
+			experienceLevels: {
+				list: environment.apiPath + '/experience-levels?type={type}',
+				find: environment.apiPath + '/experience-levels?type={type}',
+				create: environment.apiPath + '/experience-levels?type={type}',
+				delete: environment.apiPath + '/experience-levels?type={type}',
+			},
 		},
 	},
 	auth: {

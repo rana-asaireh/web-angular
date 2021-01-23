@@ -11,6 +11,7 @@ import { DndModule } from 'ngx-drag-drop';
 import { UniversitiesComponent } from './universities/universities.component';
 import { EducationLevelsComponent } from './education-levels/education-levels.component';
 import { StudyMajorsComponent } from './study-majors/study-majors.component';
+import { ExperienceLevelsComponent } from './experience-levels/experience-levels.component';
 
 @NgModule({
 	declarations: [
@@ -21,6 +22,7 @@ import { StudyMajorsComponent } from './study-majors/study-majors.component';
 		UniversitiesComponent,
 		EducationLevelsComponent,
 		StudyMajorsComponent,
+		ExperienceLevelsComponent,
 	],
 	imports: [CommonModule, RouterModule, SharedModule, DndModule],
 })

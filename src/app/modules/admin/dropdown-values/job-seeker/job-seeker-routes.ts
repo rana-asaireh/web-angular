@@ -2,6 +2,8 @@ import { NgModule } from '@angular/core';
 import { Routes } from '@angular/router';
 import { CountriesAndCitiesComponent } from './countries-and-cities/countries-and-cities.component';
 import { EducationLevelsComponent } from './education-levels/education-levels.component';
+import { ExperienceLevelsComponent } from './experience-levels/experience-levels.component';
+import { ExperienceLevelsService } from './experience-levels/experience-levels.service';
 import { FunctionalAreasComponent } from './functional-area/functional-areas.component';
 import { SectorsComponent } from './sectors/sectors.component';
 import { StudyMajorsComponent } from './study-majors/study-majors.component';
@@ -14,6 +16,7 @@ const routes: Routes = [
 	{ path: 'education-levels', component: EducationLevelsComponent },
 	{ path: 'universities', component: UniversitiesComponent },
 	{ path: 'study-majors', component: StudyMajorsComponent },
+	{ path: 'experience-level', component: ExperienceLevelsComponent },
 ];
 
 export default routes;

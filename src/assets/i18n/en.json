@@ -62,7 +62,10 @@
 		"dropdown_values.job_seeker.universities.create_new": "Create New",
 		"dropdown_values.job_seeker.universities.country": "Country",
 		"dropdown_values.job_seeker.study_majors.study_major": "Study Majors",
-		"dropdown_values.job_seeker.study_majors.create_new": "Create New"
+		"dropdown_values.job_seeker.study_majors.create_new": "Create New",
+		"dropdown_values.job_seeker.experience_levels.experience_level": "Experience Level",
+		"dropdown_values.job_seeker.experience_levels.create_new": "Create New",
+		"dropdown_values.job_seeker.experience_levels.drag_tip": "Make Order Using Click Hold And Move"
 	},
 	"others": {
 		"submit": "Submit",
