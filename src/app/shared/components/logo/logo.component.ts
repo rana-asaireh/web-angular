@@ -9,7 +9,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 	styleUrls: ['./logo.component.scss'],
 })
 export class LogoComponent implements OnInit {
-	logoName: string = '';
+	logoName = '';
 	logoFullPath: any;
 	constructor(private themeService: ThemeService, private sanitizer: DomSanitizer) {
 		this.themeService.settingsObservable.subscribe(theme => {

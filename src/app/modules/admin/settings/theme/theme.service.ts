@@ -58,7 +58,7 @@ export class ThemeService {
 			);
 	}
 
-	loadLogo(fileKey: string) {
+	loadLogo(fileKey: string): Observable<any> {
 		return this.http.get(apiPaths.files.getFile.replace('{file_key}', fileKey), {
 			responseType: 'blob',
 		});

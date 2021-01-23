@@ -83,6 +83,12 @@ export const apiPaths = {
 				create: environment.apiPath + '/marital-statuses?type={type}',
 				delete: environment.apiPath + '/marital-statuses?type={type}',
 			},
+			visaStatuses: {
+				list: environment.apiPath + '/visa-statuses?type={type}',
+				find: environment.apiPath + '/visa-statuses?type={type}',
+				create: environment.apiPath + '/visa-statuses?type={type}',
+				delete: environment.apiPath + '/visa-statuses?type={type}',
+			},
 		},
 	},
 	files: {

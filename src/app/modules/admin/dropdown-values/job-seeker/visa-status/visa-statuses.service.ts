@@ -14,20 +14,20 @@ export class VisaStatusesService {
 
 	getVisaStatusesList(options: FilterOptions): Observable<VisaStatusesList> {
 		return this.http.get<VisaStatusesList>(
-			`${apiPaths.admin.dropdownValues.maritalStatuses.list.replace('{type}', this.type)}&page=${
+			`${apiPaths.admin.dropdownValues.visaStatuses.list.replace('{type}', this.type)}&page=${
 				options?.page || '1'
 			}${options.name ? '&name=' + encodeURI(options.name) : ''}`,
 		);
 	}
 	getSectorData(id: string): Observable<any> {
-		return this.http.get(`${apiPaths.admin.dropdownValues.maritalStatuses.find}/${id}`);
+		return this.http.get(`${apiPaths.admin.dropdownValues.visaStatuses.find}/${id}`);
 	}
 
 	createSector(data: {}): Observable<any> {
-		return this.http.post(`${apiPaths.admin.dropdownValues.maritalStatuses.create}`, data);
+		return this.http.post(`${apiPaths.admin.dropdownValues.visaStatuses.create}`, data);
 	}
 
 	deleteSector(id: string): Observable<any> {
-		return this.http.delete(`${apiPaths.admin.dropdownValues.maritalStatuses.delete}/${id}`);
+		return this.http.delete(`${apiPaths.admin.dropdownValues.visaStatuses.delete}/${id}`);
 	}
 }
