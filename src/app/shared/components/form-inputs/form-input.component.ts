@@ -41,7 +41,6 @@ export class FormInputComponent implements OnInit {
 	}
 
 	fileInputUpdated(event: any): void {
-		console.log(event);
 		this.fileUpdated.emit(event);
 	}
 

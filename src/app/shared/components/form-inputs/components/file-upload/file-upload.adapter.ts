@@ -35,7 +35,6 @@ export class FileUploadAdapter extends FilePickerAdapter {
                 }
             }),
             catchError(er => {
-                console.log(er);
                 return of({ status: UploadStatus.ERROR, body: er });
             })
         );

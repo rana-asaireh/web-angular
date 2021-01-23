@@ -11,7 +11,18 @@ export class InputColorComponent implements OnInit {
   @Input() colorInput = new InputBase<string>();
   @Input() form: FormGroup = new FormGroup({});
 
-  constructor() { }
+  constructor() {
+    this.colorInput = {
+      value: '',
+      controlType: '',
+      key: '',
+      label: '',
+      validation: {},
+      type: '',
+      options: [],
+      config: {},
+    };
+  }
 
   ngOnInit(): void {
   }
