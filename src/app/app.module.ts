@@ -8,14 +8,15 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { AdminModule } from './modules/admin/admin.module';
 import { LayoutModule } from './layout/layout.module';
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
-import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { HttpClient, HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { CreateTranslateLoader } from './shared/services/create-translate-loader.service';
 import ar from '@angular/common/locales/ar';
 import { registerLocaleData } from '@angular/common';
+import { DndModule } from 'ngx-drag-drop';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-registerLocaleData(ar)
-
+import { AuthInterceptor } from './shared/interceptors/auth-interceptor';
+registerLocaleData(ar);
 @NgModule({
 	declarations: [AppComponent],
 	imports: [
@@ -35,8 +36,9 @@ registerLocaleData(ar)
 			},
 			defaultLanguage: 'en',
 		}),
+		DndModule,
 	],
-	providers: [],
+	providers: [{ provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true }],
 	bootstrap: [AppComponent],
 })
 export class AppModule {

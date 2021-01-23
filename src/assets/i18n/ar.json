@@ -55,7 +55,32 @@
 		"secondary_color": "اللون الثانوي",
 		"heading_color": "لون العناوين",
 		"text_color": "لون النصوص",
-		"change_logo" : "تغير الشعار"
+		"change_logo" : "تغير الشعار",
+		"dropdown_values.job_seeker.countries_and_cities.country_and_city": "بلد و مدينة",
+		"dropdown_values.job_seeker.countries_and_cities.create_new": "أنشأ جديد",
+		"dropdown_values.job_seeker.countries_and_cities.country": "مدينة",
+		"dropdown_values.job_seeker.countries_and_cities.city": "بلد",
+		"dropdown_values.job_seeker.education_levels.education_level": "المراحل التعليمية",
+		"dropdown_values.job_seeker.education_levels.create_new": "أنشاء جديد",
+		"dropdown_values.job_seeker.education_levels.drag_tip": "قم باعادة الترتيب من اخلال النقر و السحب على تحريك",
+		"dropdown_values.job_seeker.universities.university": "جامعة",
+		"dropdown_values.job_seeker.universities.create_new": "انشاء جديد",
+		"dropdown_values.job_seeker.universities.country": "بلد",
+		"theme": {
+			"logo_theme": "الشعار و القالب",
+			"primary_color": "اللون الاساسي",
+			"secondary_color": "اللون الثانوي",
+			"heading_color": "لون العناوين",
+			"text_color": "لون النصوص",
+			"change_logo" : "تغير الشعار",
+			"theme_updated_successfully": "تم تحديث القالب بنجاح",
+			"error_happened": "حدث خطأ اثناء تحديث القالب",
+			"update": "تحديث",
+			"background_and_buttons": "الخلفيات و الازرار",
+			"text_heading_color": "لون عنوان النصوص",
+			"global_text_colors": "ألوان النص العامة",
+			"active_background_hover_color_buttons_icons_links": "الخلفية النشطة ولون التمرير والأزرار والرموز والروابط"
+		}
 	},
 	"forget_password": {
 		"forget_password": "نسيت كلمة المرور",
@@ -121,3 +146,4 @@
 	"landing": {},
 	"page": {}
 }
+

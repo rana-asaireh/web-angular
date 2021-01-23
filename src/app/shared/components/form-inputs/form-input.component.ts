@@ -19,6 +19,8 @@ export class FormInputComponent implements OnInit {
 	@Input() controlName: any;
 	// @Input() fArrayName = '';
 	@Input() fGroupName = '';
+	@Output() updated = new EventEmitter<any>();
+	@Output() fileUpdated = new EventEmitter<any>();
 
 	constructor() {
 		this.input = {
@@ -59,5 +61,8 @@ export class FormInputComponent implements OnInit {
 	}
 
 	ngOnInit(): void {
+	}
+	fileInputUpdated(event: any): void {
+		this.fileUpdated.emit(event);
 	}
 }

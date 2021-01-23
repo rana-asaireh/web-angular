@@ -1,9 +1,9 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { InputBase } from '../../../../shared/components/form-inputs/input-base';
-import { TextBox } from '../../../../shared/components/form-inputs/components/text-box/text-box';
-import { InputsGeneratorService } from '../../../../shared/components/form-inputs/services/inputs-generator.service';
-import { FileUpload } from '../../../../shared/components/form-inputs/components/file-upload/file-upload';
+import { InputBase } from '../../../../../shared/components/form-inputs/input-base';
+import { TextBox } from '../../../../../shared/components/form-inputs/components/text-box/text-box';
+import { InputsGeneratorService } from '../../../../../shared/components/form-inputs/services/inputs-generator.service';
+import { FileUpload } from '../../../../../shared/components/form-inputs/components/file-upload/file-upload';
 
 @Component({
     selector: 'hyr-theme-form',
@@ -11,12 +11,15 @@ import { FileUpload } from '../../../../shared/components/form-inputs/components
     styleUrls: ['./theme-form.component.scss']
 })
 export class ThemeFormComponent implements OnInit {
+    @Output() formSubmitted = new EventEmitter<any>();
     @Input() isLoading = false;
+    @Input() successMsg = '';
     @Input() errorMsg = '';
-    form: FormGroup = new FormGroup({});
+    fileName = '';
+    formGroup: FormGroup = new FormGroup({});
     avatar: InputBase<string> = new FileUpload({
         key: 'avatar',
-        label: 'settings.change_logo',
+        label: 'settings.theme.change_logo',
         config: {
             hideTopLabel:true,
             accept: 'image/*'
@@ -26,7 +29,7 @@ export class ThemeFormComponent implements OnInit {
         key: 'primaryColor',
         type: 'color',
         value: '#3177f6',
-        label: 'primary_color',
+        label: 'settings.theme.primary_color',
         config: {
             hideTopLabel:true,
             classes: 'p-0 border-0'
@@ -36,7 +39,7 @@ export class ThemeFormComponent implements OnInit {
         key: 'secondaryColor',
         type: 'color',
         value:'#594bcd',
-        label: 'secondary_color',
+        label: 'settings.theme.secondary_color',
         config: {
             hideTopLabel:true,
             classes: 'p-0 border-0'
@@ -46,7 +49,7 @@ export class ThemeFormComponent implements OnInit {
         key: 'headingColor',
         type: 'color',
         value:'#333333',
-        label: 'heading_color',
+        label: 'settings.theme.heading_color',
         config: {
             hideTopLabel:true,
             classes: 'p-0 border-0'
@@ -56,24 +59,34 @@ export class ThemeFormComponent implements OnInit {
         key: 'textColor',
         type: 'color',
         value:'#808d93',
-        label: 'text_color',
+        label: 'settings.theme.text_color',
         config: {
             hideTopLabel:true,
             classes: 'p-0 border-0'
         }
     });
-    formData = {};
+    formData = {fileName: ''};
 
     constructor(private inputsGenerator: InputsGeneratorService) { }
 
     ngOnInit(): void {
-        this.form = this.inputsGenerator.generateFormGroup([this.primaryColor, this.secondaryColor, this.headingColor, this.textColor, this.avatar]);
+        this.formGroup = this.inputsGenerator.generateFormGroup([
+            this.primaryColor,
+            this.secondaryColor,
+            this.headingColor,
+            this.textColor,
+            this.avatar
+        ]);
     }
 
-    onSubmit = () => {
-        this.formData = this.form.value;
-        this.isLoading = true;
-        this.errorMsg = '';
+    // on upload file success get file name
+    fileUpdated(data: any): void {
+        this.fileName = data.fileName;
     }
 
+    onSubmit(): void {
+        this.formData = this.formGroup.value;
+        this.formData.fileName = this.fileName;
+        this.formSubmitted.emit(this.formGroup.value);
+    }
 }

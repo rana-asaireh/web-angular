@@ -3,12 +3,15 @@ export interface LeftNavChild {
 	link: string;
 	children?: LeftNavChild[];
 	expanded?: boolean;
+	active?: boolean;
 }
 
 export interface LeftNavItem {
 	section: string;
-	link: string;
+	link?: string;
+	id?: string;
 	icon?: string;
 	svg?: string;
 	children: LeftNavChild[];
+	active?: boolean;
 }
