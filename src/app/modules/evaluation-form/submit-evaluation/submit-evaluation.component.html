@@ -4,5 +4,9 @@
         {{'evaluation_form.create_new_evaluation_form' | translate}}
     </header>
 
-    <hyr-submit-evaluation-form></hyr-submit-evaluation-form>
+    <hyr-submit-evaluation-form
+        (formSubmitted)="submitEvaluationForm($event)"
+        [isLoading]="isLoading"
+        [errorMsg]="errorMsg"
+    ></hyr-submit-evaluation-form>
 </div>

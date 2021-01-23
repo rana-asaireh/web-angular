@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { InputBase } from '../../../../shared/components/form-inputs/input-base';
 import { TextBox } from '../../../../shared/components/form-inputs/components/text-box/text-box';
-import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
+import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '../../../../shared/components/form-inputs/services/inputs-generator.service';
 import { Counter } from '../../../../shared/components/form-inputs/components/counter/counter';
 
@@ -14,7 +14,7 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
     @Output() formSubmitted = new EventEmitter<any>();
     form: FormGroup = new FormGroup({});
     @Input() criteriaFormItem = {_id:'', name:''};
-    @Input() formGroup: FormGroup = new FormGroup({});
+    @Input() formGroup: FormGroup = new FormGroup({ });
 
     totalCriteriaWeight: InputBase<string> = new TextBox({
         key: 'totalCriteriaWeight',
@@ -56,8 +56,11 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
     }
 
     ngOnChanges(): void {
-        this.formGroup.addControl(this.criteriaFormItem._id,  this.fb.group(
+
+        this.formGroup.addControl('criteriaForms', new FormGroup({}))
+        this.criteriaForms.addControl(this.criteriaFormItem._id,  this.fb.group(
             {
+                name: new FormControl(this.criteriaFormItem.name),
                 totalCriteriaWeight: this.inputsGenerator.generateFormControl(this.totalCriteriaWeight),
                 criteriaCount: this.inputsGenerator.generateFormControl(this.criteriaCount),
                 criterias: this.fb.array([new FormGroup({
@@ -65,10 +68,16 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
                     weight: this.inputsGenerator.generateFormControl(this.criteriaWeight)
                 })])
             }));
+
+        console.log(this.criteriaForms)
+        console.log(this.formGroup.value)
     }
 
+    get criteriaForms(): any {
+        return this.formGroup.get('criteriaForms') as FormGroup;
+    }
     get criterias(): any {
-        return this.formGroup?.controls[this.criteriaFormItem._id]?.get('criterias') as FormArray;
+        return this.criteriaForms.controls[this.criteriaFormItem._id]?.get('criterias') as FormArray;
     }
 
     addAlias(): void {

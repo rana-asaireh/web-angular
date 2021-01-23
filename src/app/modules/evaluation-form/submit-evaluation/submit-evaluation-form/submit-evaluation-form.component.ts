@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '../../../../shared/components/form-inputs/services/inputs-generator.service';
 import { InputBase } from '../../../../shared/components/form-inputs/input-base';
@@ -13,63 +13,20 @@ import { CategoriesService } from '../select-category/categories.service';
 })
 export class SubmitEvaluationFormComponent implements OnInit {
     formGroup: FormGroup = new FormGroup({});
-    categoriesList = [];
+    @Output() formSubmitted = new EventEmitter<any>();
     criteriaFormsList = {name: '', categories: [] as any};
+    @Input() isLoading = false;
+    @Input() errorMsg = '';
+    categoriesList = [];
     constructor(
         private inputsGenerator: InputsGeneratorService,
         private fb: FormBuilder,
         private categoriesService: CategoriesService) {}
 
-    // top section evaluation name
-    evaluationName: InputBase<string> = new TextBox({
-        key: 'evaluationName',
-        label: 'evaluation_form.name_interview_evaluation_form',
-        placeholder: 'evaluation_form.enter_evaluation_name'
-    });
-
-    // top section weights
-    weights: InputBase<string | boolean>[] = [
-        new TextBox({
-            key: 'excellent',
-            label: 'evaluation_form.excellent',
-            config: {
-                isReadOnly: true,
-                hideTopLabel: true,
-                addonLabel:'100%'
-            }
-        }),
-        new TextBox({
-            key: 'good',
-            label: 'evaluation_form.good',
-            config: {
-                isReadOnly: true,
-                hideTopLabel: true,
-                addonLabel:'75%'
-            }
-        }),
-        new TextBox({
-            key: 'fair',
-            label: 'evaluation_form.fair',
-            config: {
-                isReadOnly: true,
-                hideTopLabel: true,
-                addonLabel:'50%'
-            }
-        }),
-        new TextBox({
-            key: 'poor',
-            label: 'evaluation_form.poor',
-            config: {
-                isReadOnly: true,
-                hideTopLabel: true,
-                addonLabel:'25%'
-            }
-        })
-    ]
 
     totalCriteriaWeight: InputBase<string> = new TextBox({
         key: 'weight',
-        label: 'evaluation_form.weight',
+        label: '',
         placeholder: 'evaluation_form.weight',
         config: {
             hideTopLabel: true
@@ -88,27 +45,65 @@ export class SubmitEvaluationFormComponent implements OnInit {
         )
     }
 
+    get criteriaForms(): any {
+        return this.formGroup.get('criteriaForms') as FormGroup;
+    }
+
     categoryClicked(event: any): void {
         if (event.control.value) {
             // add new criteria form to the list
             this.criteriaFormsList.categories.push({_id: event.input.key, name: event.input.label});
         }
         else {
+            console.log("removed")
             // remove criteria form from the list
             const index = this.criteriaFormsList.categories.findIndex((element: any) => {
                return  element?._id === event.input.key;
             })
             this.criteriaFormsList.categories.splice(index, 1);
+            this.criteriaForms.removeControl(event.input.key);
         }
     }
 
     ngOnInit(): void {
         this.getCategories();
-        this.formGroup = this.inputsGenerator.generateFormGroup([this.evaluationName, ...this.weights])
     }
 
+    generateEvaluationFormPayload() : any {
+        const criteriaListArray:any = [];
+        for (const key in this.formGroup.value.criteriaForms) {
+            criteriaListArray.push(this.formGroup.value.criteriaForms[key]);
+        }
+
+        let totalCount = 0;
+        criteriaListArray.map((criteriaForm: any) => {
+            console.log(typeof criteriaForm.totalCriteriaWeight)
+            totalCount =   totalCount + parseInt(criteriaForm.totalCriteriaWeight, 0);
+        })
+        console.log(totalCount)
+        if (totalCount <= 100) {
+            return  {
+                name: this.formGroup.value.evaluationName,
+                categories: criteriaListArray.map((criteriaForm: any) => {
+                    return {
+                        name: criteriaForm.name,
+                        weight: criteriaForm.totalCriteriaWeight,
+                        criteria: criteriaForm.criterias.map((item: any) => {
+                            return {
+                                display_name: item.name,
+                                weight: item.weight
+                            }
+                        })
+                    }
+                })
+            }
+        }
+        return {'msg' : 'totalShouldBeLessThan100'}
+    }
     onSubmit() :void {
-        console.log(this.formGroup.controls)
-        console.log(this.formGroup.value)
+
+        // todo:: should check validity before submit
+        this.formSubmitted.emit(this.generateEvaluationFormPayload());
+        console.log(this.generateEvaluationFormPayload())
     }
 }

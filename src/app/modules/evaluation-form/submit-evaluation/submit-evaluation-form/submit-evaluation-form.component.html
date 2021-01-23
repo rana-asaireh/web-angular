@@ -3,24 +3,23 @@
         <div class="row">
             <div class="col-12 fs-10 mb-4">
                 <hyr-form-top-section
-                    [formGroup]="formGroup"
-                    [weights]="weights"
-                    [evaluationName]="evaluationName">
+                    [formGroup]="formGroup">
                 </hyr-form-top-section>
             </div>
-            <div class="col-md-3">
+            <div class="col-md-4">
                 <hyr-select-category
                     [categoriesList]="categoriesList"
                     (categoryClicked)="categoryClicked($event)">
                 </hyr-select-category>
             </div>
-            <div class="col-md-9">
+            <div class="col-md-8">
                 <hyr-criteria-form
                     [formGroup]="formGroup"
                     *ngFor="let criteriaForm of criteriaFormsList.categories"
                     [criteriaFormItem]="criteriaForm"></hyr-criteria-form>
 
                 <hyr-button label="evaluation_form.create" classes="btn-primary mt-5 px-3"
+                            [loading]="isLoading"
                             *ngIf="criteriaFormsList.categories.length">
                 </hyr-button>
             </div>

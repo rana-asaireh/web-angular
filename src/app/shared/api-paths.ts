@@ -39,6 +39,9 @@ export const apiPaths = {
 				delete: environment.apiPath + '/cities??type={type}',
 			},
 		},
+		evaluationForm: {
+			create: `${environment.apiPath}/evaluation-form/`
+		}
 	},
 	auth: {
 		// todo:: to be updated when environment works correctly

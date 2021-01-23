@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormControl, FormGroup } from '@angular/forms';
 import { InputBase } from '../../../../shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '../../../../shared/components/form-inputs/services/inputs-generator.service';
 import { TextBox } from '../../../../shared/components/form-inputs/components/text-box/text-box';
@@ -10,33 +10,66 @@ import { TextBox } from '../../../../shared/components/form-inputs/components/te
     styleUrls: ['./form-top-section.component.scss']
 })
 export class FormTopSectionComponent implements OnInit {
-    // @Output() formSubmitted = new EventEmitter<any>();
-    // form: FormGroup = new FormGroup({});
     @Input() formGroup: FormGroup = new FormGroup({});
-    @Input() evaluationName: InputBase<string>;
-    @Input() weights: InputBase<any>[] = [];
-    // evaluationName: InputBase<string> = new TextBox({
-    //     key: 'evaluationName',
-    //     label: 'evaluation_form.name_interview_evaluation_form',
-    //     placeholder: 'evaluation_form.enter_evaluation_name'
-    // });
+    evaluationName: InputBase<string> = new TextBox({
+        key: 'evaluationName',
+        label: '',
+        placeholder: 'evaluation_form.enter_evaluation_name',
+        config: {
+            hideTopLabel: true
+        }
+    });
 
-    constructor() {
-        this.evaluationName = {
-            value: '',
-            controlType: '',
-            key: '',
+    weights: InputBase<string | boolean>[] = [
+        new TextBox({
+            key: 'excellent',
             label: '',
-            placeholder: '',
-            validation: {},
-            type: '',
-            options: [],
-            config: {},
-        };
-    }
+            placeholder: 'evaluation_form.excellent',
+            config: {
+                isReadOnly: true,
+                addonLabel:'100%',
+                hideTopLabel: true
+            }
+        }),
+        new TextBox({
+            key: 'good',
+            label:' ',
+            placeholder: 'evaluation_form.good',
+            config: {
+                isReadOnly: true,
+                addonLabel:'75%',
+                hideTopLabel: true
+            }
+        }),
+        new TextBox({
+            key: 'fair',
+            label:'',
+            placeholder: 'evaluation_form.fair',
+            config: {
+                isReadOnly: true,
+                addonLabel:'50%',
+                hideTopLabel: true
+            }
+        }),
+        new TextBox({
+            key: 'poor',
+            label:'',
+            placeholder: 'evaluation_form.poor',
+            config: {
+                isReadOnly: true,
+                addonLabel:'25%',
+                hideTopLabel: true
+            }
+        })
+    ]
+    constructor(private inputsGenerator: InputsGeneratorService) { }
 
+    get weightsGroup(): any {
+        return this.formGroup.get('weights') as FormGroup;
+    }
     ngOnInit(): void {
-        // this.form = this.inputsGenerator.generateFormGroup([this.evaluationName, ...this.weights]);
+        this.formGroup.addControl('evaluationName', this.inputsGenerator.generateFormControl(this.evaluationName))
+        this.formGroup.addControl('weights', this.inputsGenerator.generateFormGroup(this.weights))
     }
 
 }
