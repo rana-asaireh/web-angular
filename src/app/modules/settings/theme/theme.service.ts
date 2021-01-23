@@ -18,7 +18,7 @@ export class ThemeService {
      * @return Observable
      */
     getTheme(): Observable<any> {
-        return this.http.get(apiPaths.settings.updateTheme,
+        return this.http.get(apiPaths.settings.getTheme,
             this.httpOptions).pipe(
             map((themeData: any) => {
                 return themeData;

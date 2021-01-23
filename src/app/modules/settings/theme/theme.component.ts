@@ -13,6 +13,16 @@ export class ThemeComponent implements OnInit {
     constructor(private themeService: ThemeService) { }
 
     ngOnInit(): void {
+
+        // todo:: this should be called global on app launch
+        this.themeService.getTheme().subscribe(
+            data => {
+                console.log(data)
+            },
+            error => {
+                console.log(error)
+            }
+        );
     }
 
     onSubmit(themeData: any): void {
