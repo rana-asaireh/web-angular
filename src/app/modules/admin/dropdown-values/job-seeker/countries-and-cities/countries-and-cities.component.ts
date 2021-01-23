@@ -16,40 +16,113 @@ import { PAGINATION_INITIALS } from '../../../../../shared/constants';
 })
 export class CountriesAndCitiesComponent implements OnInit {
 	loading = false;
-	citiesLoading = false;
-	citiesPagination: Pagination = PAGINATION_INITIALS;
+	countriesPagination: Pagination = { ...PAGINATION_INITIALS };
 	countriesList: CountriesList | null = null;
-	searchQuery: any = {
-		name: '',
-	};
-	citiesList: CitiesList | null = null;
 	selectedCountry: Country | null = null;
+	citiesPagination: Pagination = { ...PAGINATION_INITIALS };
+	citiesList: CitiesList | null = null;
+	countrySearchQuery = '';
+	citySearchQuery = '';
 	constructor(private countriesAndCitiesService: CountriesAndCitiesService) {}
 
 	ngOnInit(): void {
-		this.loading = true;
-		this.countriesAndCitiesService.getCountriesList({ page: 1 }).subscribe(
-			(res: CountriesList) => {
-				this.loading = false;
-				this.countriesList = res;
-				this.setCitiesPagination(res.page, res.totalDocs, res.limit);
-			},
-			() => {
-				this.loading = false;
-			},
-			() => {
-				this.loading = false;
-			},
-		);
+		this.loadCountries();
 	}
 
-	setCitiesPagination(page: number, collectionSize: number, pageSize: number): void {
-		if (this.citiesPagination) {
-			this.citiesPagination.page = page;
-			this.citiesPagination.collectionSize = collectionSize;
-			this.citiesPagination.pageSize = pageSize;
+	loadCountries() {
+		this.loading = true;
+		this.countriesAndCitiesService
+			.getCountriesList({ page: this.countriesPagination.page, name: this.countrySearchQuery })
+			.subscribe(
+				(res: CountriesList) => {
+					this.loading = false;
+					this.countriesList = res;
+					this.setPagination(this.countriesPagination, res.page, res.totalDocs, res.limit);
+				},
+				() => {
+					this.loading = false;
+				},
+				() => {
+					this.loading = false;
+				},
+			);
+	}
+
+	submitCountriesSearch({ query }: any): void {
+		this.countrySearchQuery = query;
+		this.countriesPagination.page = 1;
+		this.loadCountries();
+	}
+
+	changeCountriesPage(event: any): void {
+		this.setPagination(
+			this.countriesPagination,
+			event,
+			this.countriesPagination.collectionSize,
+			this.countriesPagination.pageSize,
+		);
+		this.loadCountries();
+	}
+
+	selectCountry(country: Country): void {
+		this.selectedCountry = country;
+		this.loadCountyCities();
+	}
+
+	loadCountyCities(): void {
+		if (this.selectedCountry) {
+			this.loading = true;
+			this.countriesAndCitiesService
+				.getCitiesList(
+					{
+						page: this.citiesPagination.pageSize,
+						name: this.citySearchQuery,
+					},
+					this.selectedCountry?._id,
+				)
+				.subscribe(
+					(res: CitiesList) => {
+						this.loading = false;
+						this.citiesList = res;
+						this.setPagination(this.citiesPagination, res.page, res.totalDocs, res.limit);
+					},
+					() => {
+						this.loading = false;
+					},
+					() => {
+						this.loading = false;
+					},
+				);
+		}
+	}
+	submitCitiesSearch({ query }: any): void {
+		this.citySearchQuery = query;
+		this.citiesPagination.pageSize = 1;
+		this.loadCountries();
+	}
+
+	changeCitiesPage(event: any): void {
+		if (this.selectedCountry) {
+			this.loading = true;
+			this.countriesAndCitiesService
+				.getCitiesList({ page: event, name: this.citySearchQuery }, this.selectedCountry?._id)
+				.subscribe((res: CitiesList) => {
+					this.citiesList = res;
+					this.loading = false;
+					this.setPagination(this.citiesPagination, res.page, res.totalDocs, res.limit);
+				});
+		}
+	}
+
+	createNewCountry(): void {}
+
+	setPagination(pagination: Pagination, page: number, collectionSize: number, pageSize: number): void {
+		if (pagination) {
+			pagination.page = page;
+			pagination.collectionSize = collectionSize;
+			pagination.pageSize = pageSize;
 		} else {
-			this.citiesPagination = PAGINATION_INITIALS;
+			pagination = PAGINATION_INITIALS;
 		}
 	}
 
@@ -59,61 +132,4 @@ export class CountriesAndCitiesComponent implements OnInit {
 	onEdit(id: string): void {
 		console.log('edit: ' + id);
 	}
-
-	submitCountriesSearch({ query }: any): void {
-		this.loading = true;
-		this.searchQuery.name = query;
-		this.countriesAndCitiesService.getCountriesList({ name: query }).subscribe((res: CountriesList) => {
-			this.setCitiesPagination(1, res.totalDocs, res.limit);
-			this.countriesList = res;
-			this.loading = false;
-		});
-	}
-
-	submitCitiesSearch({ query }: any): void {
-		if (this.selectedCountry) {
-			this.loading = true;
-			this.searchQuery.name = query;
-			this.countriesAndCitiesService.getCountriesList({ name: query }).subscribe((res: CitiesList) => {
-				this.setCitiesPagination(1, res.totalDocs, res.limit);
-				this.citiesList = res;
-				this.loading = false;
-			});
-		}
-	}
-
-	changeCitiesPage(event: any): void {
-		this.setCitiesPagination(event, this.citiesPagination.collectionSize, this.citiesPagination.pageSize);
-		this.loading = true;
-		this.countriesAndCitiesService
-			.getCountriesList({ page: event, name: this.searchQuery.name })
-			.subscribe((res: CitiesList) => {
-				this.citiesList = res;
-				this.loading = false;
-			});
-	}
-
-	selectCountry(country: Country): void {
-		this.selectedCountry = country;
-		this.loadCountyCities(country._id);
-	}
-
-	loadCountyCities(countryId: string): void {
-		this.loading = true;
-		this.countriesAndCitiesService.getCitiesList(this.citiesPagination, countryId).subscribe(
-			(res: CitiesList) => {
-				this.loading = false;
-				this.citiesList = res;
-				this.setCitiesPagination(res.page, res.totalDocs, res.limit);
-			},
-			() => {
-				this.loading = false;
-			},
-			() => {
-				this.loading = false;
-			},
-		);
-	}
-
-	createNewCountry(): void {}
 }
