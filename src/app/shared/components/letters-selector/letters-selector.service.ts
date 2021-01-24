@@ -9,7 +9,7 @@ import { CurrentUserService } from '../../services/current-user/current-user.ser
 export class LetterService {
 	letters: string[] = [];
 	constructor() {}
-	getArabicLetters() {
+	getArabicLetters(): string[] {
 		return [
 			'ا',
 			'ب',
@@ -41,7 +41,7 @@ export class LetterService {
 			'ي',
 		];
 	}
-	getEnglishLetters() {
+	getEnglishLetters(): string[] {
 		return [
 			'A',
 			'B',

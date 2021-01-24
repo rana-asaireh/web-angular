@@ -31,7 +31,7 @@ export class CurrentUserService {
 			document.getElementById('global-styles')?.setAttribute('href', 'styles.css');
 		}
 	}
-	getCurrentLanguage() {
+	getCurrentLanguage(): string | null {
 		return window.localStorage.getItem('language');
 	}
 	getUserRoles(): string[] {

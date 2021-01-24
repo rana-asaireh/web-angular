@@ -21,7 +21,7 @@ export class SkillsComponent implements OnInit {
 		this.loadSkills();
 	}
 
-	loadSkills() {
+	loadSkills(): void {
 		this.loading = true;
 		this.skillsService
 			.getSkillsList({ page: this.pagination.page, name: this.searchQuery, startWith: this.startWith })
@@ -68,7 +68,7 @@ export class SkillsComponent implements OnInit {
 		this.loadSkills();
 	}
 
-	letterSelected(letter: string) {
+	letterSelected(letter: string): void {
 		this.startWith = letter;
 		this.loadSkills();
 	}

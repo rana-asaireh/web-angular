@@ -9,7 +9,7 @@ import { LetterService } from './letters-selector.service';
 	styleUrls: ['./letters-selector.component.scss'],
 })
 export class LettersSelectorComponent implements OnInit {
-	@Input() selectedLetter: string = '';
+	@Input() selectedLetter = '';
 	@Output() letterSelected: EventEmitter<string> = new EventEmitter();
 	letters: any;
 
@@ -18,18 +18,18 @@ export class LettersSelectorComponent implements OnInit {
 	ngOnInit(): void {
 		const currentLanguage = this.currentUserService.getCurrentLanguage();
 		this.letters =
-			currentLanguage == LANGUAGE.AR
+			currentLanguage === LANGUAGE.AR
 				? this.letterService.getArabicLetters()
 				: this.letterService.getEnglishLetters();
 		this.currentUserService.currentLanguage$.subscribe(language => {
 			this.letters =
-				language == LANGUAGE.AR
+				language === LANGUAGE.AR
 					? this.letterService.getArabicLetters()
 					: this.letterService.getEnglishLetters();
 		});
 	}
 
-	selectLetter(letter: string) {
+	selectLetter(letter: string): void {
 		this.selectedLetter = letter;
 		this.letterSelected.emit(letter);
 	}
