@@ -7,7 +7,7 @@ import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
 export class ListCardComponent implements OnInit {
 	@Input() id?: any = null;
 	@Input() label: any = null;
-	@Input() canDelete: boolean = true;
+	@Input() canDelete = true;
 	@Output() delete = new EventEmitter();
 	@Output() edit = new EventEmitter();
 
