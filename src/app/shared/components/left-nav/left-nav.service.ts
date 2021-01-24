@@ -15,7 +15,7 @@ export class LeftNavService {
 				children: [
 					{
 						title: 'Users ',
-						link: '/users',
+						link: '/admin/users',
 					},
 
 					{
@@ -46,9 +46,33 @@ export class LeftNavService {
 										title: 'Universities ',
 										link: '/admin/dropdown-values/job-seeker/universities',
 									},
+									{
+										title: 'Study Majors',
+										link: '/admin/dropdown-values/job-seeker/study-majors',
+									},
+									{
+										title: 'Experience Level',
+										link: '/admin/dropdown-values/job-seeker/experience-level',
+									},
+									{
+										title: 'Gender',
+										link: '/admin/dropdown-values/job-seeker/genders',
+									},
+									{
+										title: 'Marital Status',
+										link: '/admin/dropdown-values/job-seeker/marital-status',
+									},
+									{
+										title: 'Visa Status',
+										link: '/admin/dropdown-values/job-seeker/visa-status',
+									},
 								],
 							},
 						],
+					},
+					{
+						title: 'Logo and Theme',
+						link: '/admin/settings/theme',
 					},
 				],
 			},

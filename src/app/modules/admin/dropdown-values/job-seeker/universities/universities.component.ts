@@ -15,46 +15,63 @@ export class UniversitiesComponent implements OnInit {
 	countriesPagination: Pagination = PAGINATION_INITIALS;
 	universitiesPagination: Pagination = { ...PAGINATION_INITIALS };
 	countriesList: CountriesList | null = null;
-	searchQuery: any = {
-		name: '',
-	};
+	universitySearchQuery = '';
 	universitiesList: UniversitiesList | null = null;
 	selectedCountry: Country | null = null;
+	countrySearchQuery: string | undefined;
 	constructor(private universitiesService: UniversitiesService) {}
 
 	ngOnInit(): void {
-		this.loading = true;
-		this.universitiesService.getCountriesList({ page: 1 }).subscribe(
-			(res: CountriesList) => {
-				this.loading = false;
-				this.countriesList = res;
-				this.setCountriesPagination(res.page, res.totalDocs, res.limit);
-			},
-			() => {
-				this.loading = false;
-			},
-			() => {
-				this.loading = false;
-			},
-		);
+		this.loadCountries();
 	}
 
-	setCountriesPagination(page: number, collectionSize: number, pageSize: number): void {
-		if (this.countriesPagination) {
-			this.countriesPagination.page = page;
-			this.countriesPagination.collectionSize = collectionSize;
-			this.countriesPagination.pageSize = pageSize;
-		} else {
-			this.countriesPagination = PAGINATION_INITIALS;
-		}
+	loadCountries(): void {
+		this.loading = true;
+		this.universitiesService
+			.getCountriesList({ page: this.countriesPagination.page, name: this.countrySearchQuery })
+			.subscribe(
+				(res: CountriesList) => {
+					this.loading = false;
+					this.countriesList = res;
+					this.setPagination(this.countriesPagination, res.page, res.totalDocs, res.limit);
+				},
+				() => {
+					this.loading = false;
+				},
+				() => {
+					this.loading = false;
+				},
+			);
 	}
-	setUniversitiesPagination(page: number, collectionSize: number, pageSize: number): void {
-		if (this.universitiesPagination) {
-			this.universitiesPagination.page = page;
-			this.universitiesPagination.collectionSize = collectionSize;
-			this.universitiesPagination.pageSize = pageSize;
+
+	submitCountriesSearch({ query }: any): void {
+		this.countrySearchQuery = query;
+		this.countriesPagination.page = 1;
+		this.loadCountries();
+	}
+
+	changeCountriesPage(event: any): void {
+		this.setPagination(
+			this.countriesPagination,
+			event,
+			this.countriesPagination.collectionSize,
+			this.countriesPagination.pageSize,
+		);
+		this.loadCountries();
+	}
+
+	selectCountry(country: Country): void {
+		this.selectedCountry = country;
+		this.loadCountyUniversities();
+	}
+
+	setPagination(pagination: Pagination, page: number, collectionSize: number, pageSize: number): void {
+		if (pagination) {
+			pagination.page = page;
+			pagination.collectionSize = collectionSize;
+			pagination.pageSize = pageSize;
 		} else {
-			this.universitiesPagination = PAGINATION_INITIALS;
+			pagination = PAGINATION_INITIALS;
 		}
 	}
 
@@ -65,84 +82,39 @@ export class UniversitiesComponent implements OnInit {
 		console.log('edit: ' + id);
 	}
 
-	submitCountriesSearch({ query }: any): void {
-		this.loading = true;
-		this.searchQuery.name = query;
-		this.universitiesService.getCountriesList({ name: query }).subscribe((res: CountriesList) => {
-			this.setCountriesPagination(1, res.totalDocs, res.limit);
-			this.countriesList = res;
-			this.loading = false;
-		});
-	}
-
 	submitUniversitiesSearch({ query }: any): void {
-		if (this.selectedCountry) {
-			this.loading = true;
-			this.searchQuery.name = query;
-			this.universitiesService
-				.geUniversitiesList({ name: query }, this.selectedCountry._id)
-				.subscribe((res: UniversitiesList) => {
-					this.setUniversitiesPagination(1, res.totalDocs, res.limit);
-					this.universitiesList = res;
-					this.loading = false;
-				});
-		}
+		this.universitySearchQuery = query;
+		this.universitiesPagination.page = 1;
+		this.loadCountyUniversities();
 	}
 
 	changeUniversitiesPage(event: any): void {
+		this.universitiesPagination.page = event;
+		this.loadCountyUniversities();
+	}
+
+	loadCountyUniversities(): void {
 		if (this.selectedCountry) {
-			this.setUniversitiesPagination(
-				event,
-				this.universitiesPagination.collectionSize,
-				this.universitiesPagination.pageSize,
-			);
 			this.loading = true;
 			this.universitiesService
-				.geUniversitiesList({ page: event, name: this.searchQuery.name }, this.selectedCountry._id)
-				.subscribe((res: UniversitiesList) => {
-					this.universitiesList = res;
-					this.loading = false;
-				});
+				.geUniversitiesList(
+					{ page: this.universitiesPagination.page, name: this.universitySearchQuery },
+					this.selectedCountry._id,
+				)
+				.subscribe(
+					(res: UniversitiesList) => {
+						this.loading = false;
+						this.universitiesList = res;
+						this.setPagination(this.universitiesPagination, res.page, res.totalDocs, res.limit);
+					},
+					() => {
+						this.loading = false;
+					},
+					() => {
+						this.loading = false;
+					},
+				);
 		}
-	}
-
-	changeCountriesPage(event: any): void {
-		if (this.selectedCountry) {
-			this.setCountriesPagination(
-				event,
-				this.countriesPagination.collectionSize,
-				this.countriesPagination.pageSize,
-			);
-			this.loading = true;
-			this.universitiesService
-				.getCountriesList({ page: event, name: this.searchQuery.name })
-				.subscribe((res: CountriesList) => {
-					this.countriesList = res;
-					this.loading = false;
-				});
-		}
-	}
-
-	selectCountry(country: Country): void {
-		this.selectedCountry = country;
-		this.loadCountyUniversities(country._id);
-	}
-
-	loadCountyUniversities(countryId: string): void {
-		this.loading = true;
-		this.universitiesService.geUniversitiesList(this.universitiesPagination, countryId).subscribe(
-			(res: UniversitiesList) => {
-				this.loading = false;
-				this.universitiesList = res;
-				this.setUniversitiesPagination(res.page, res.totalDocs, res.limit);
-			},
-			() => {
-				this.loading = false;
-			},
-			() => {
-				this.loading = false;
-			},
-		);
 	}
 
 	createNewCountry(): void {}
