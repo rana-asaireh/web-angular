@@ -18,8 +18,8 @@
                     [formGroup]="formGroup"
                     *ngFor="let criteriaForm of criteriaFormsList.categories"
                     [criteriaFormItem]="criteriaForm"></hyr-criteria-form>
-                <hyr-alert [alertType]="'danger'" [message]="errorMsg"></hyr-alert>
-                <hyr-alert [alertType]="'success'" [message]="successMsg"></hyr-alert>
+                <hyr-alert [alertType]="alertType" [message]="errorMsg"></hyr-alert>
+                <hyr-alert [alertType]="alertType" [message]="successMsg"></hyr-alert>
             </div>
             <div class="d-flex col-12 justify-content-end">
                 <hyr-button label="evaluation_form.create" classes="btn-primary mt-5 px-3"

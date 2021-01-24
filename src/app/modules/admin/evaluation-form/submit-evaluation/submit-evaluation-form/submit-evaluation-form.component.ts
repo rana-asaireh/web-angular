@@ -2,6 +2,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '../../../../../shared/components/form-inputs/services/inputs-generator.service';
 import { CategoriesService } from '../select-category/categories.service';
+import { ALERT_TYPES } from '../../../../../shared/components/alert/alert.component';
 
 @Component({
     selector: 'hyr-submit-evaluation-form',
@@ -12,6 +13,7 @@ export class SubmitEvaluationFormComponent implements OnInit {
     formGroup: FormGroup = new FormGroup({});
     @Output() formSubmitted = new EventEmitter<any>();
     criteriaFormsList = {name: '', categories: [] as any};
+    alertType = ALERT_TYPES.SUCCESS;
     @Input() isLoading = false;
     @Input() errorMsg = '';
     @Input() successMsg = '';
@@ -102,9 +104,11 @@ export class SubmitEvaluationFormComponent implements OnInit {
         this.successMsg = '';
 
         if (this.generateEvaluationFormPayload().msg === 'totalShouldBeLessThan100') {
+            this.alertType = ALERT_TYPES.ERROR;
             this.errorMsg = 'evaluation_form.total_weight_should_less_100';
         }
         else {
+            this.alertType = ALERT_TYPES.SUCCESS;
             this.formSubmitted.emit(this.generateEvaluationFormPayload());
         }
     }
