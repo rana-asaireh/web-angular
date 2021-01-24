@@ -8,12 +8,13 @@
                 (newCategoryAdded)="addNewCategory($event)">
             </hyr-add-category-form>
         </ng-template>
+
         <div *ngFor="let category of categoryListArrayForm?.controls; let index = index">
             <hyr-form-input [controlName]="'name'"
                             [input]="categoriesList[index]"
                             (checkboxUpdated)="categoryItemClicked($event)"
                             [fGroupName]="'category'"
-                            [form]="category">
+                            [form]="getCategoryItem(index)">
             </hyr-form-input>
         </div>
         <hyr-button icon="add"

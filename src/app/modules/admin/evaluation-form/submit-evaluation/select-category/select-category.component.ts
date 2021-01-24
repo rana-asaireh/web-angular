@@ -45,6 +45,9 @@ export class SelectCategoryComponent implements OnInit, OnChanges {
         return this.formGroup.get('list') as FormArray;
     }
 
+     getCategoryItem(index: number): FormGroup {
+        return this.categoryListArrayForm.controls[index] as FormGroup;
+    }
     categoryItemClicked(event: any): void {
         this.categoryClicked.emit(event);
     }
