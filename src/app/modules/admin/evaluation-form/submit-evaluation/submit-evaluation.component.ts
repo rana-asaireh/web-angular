@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { EvaluationFormService } from '../evaluation-form.service';
+import { EvaluationFormService } from '../service/evaluation-form.service';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
     selector: 'hyr-submit-evaluation',
@@ -9,7 +10,7 @@ import { EvaluationFormService } from '../evaluation-form.service';
 export class SubmitEvaluationComponent implements OnInit {
     isLoading = false;
     errorMsg = '';
-    constructor(private evaluationForm: EvaluationFormService) { }
+    constructor(private evaluationForm: EvaluationFormService, private modalService: NgbModal) { }
 
     ngOnInit(): void {
     }

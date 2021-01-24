@@ -21,7 +21,7 @@ const routes: Routes = [
 		children: [
 			{ path: '', loadChildren: () => import('./modules/admin/admin.module').then(m => m.AdminModule) },
 			{ path: 'settings', loadChildren: () => import('./modules/settings/settings.module').then(m => m.SettingsModule) },
-			{ path: 'evaluation-form', loadChildren: () => import('./modules/evaluation-form/evaluation-form.module').then(m => m.EvaluationFormModule) }
+			{ path: 'evaluation-form', loadChildren: () => import('./modules/admin/evaluation-form/evaluation-form.module').then(m => m.EvaluationFormModule) }
 		],
 	},
 	{ path: '', redirectTo: '/admin', pathMatch: 'full' },

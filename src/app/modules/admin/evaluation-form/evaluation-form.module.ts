@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { SharedModule } from '../../shared/shared.module';
+import { SharedModule } from '../../../shared/shared.module';
 
 import { EvaluationFormRoutingModule } from './evaluation-form-routing.module';
 import { EvaluationFormsListComponent } from './evaluation-forms-list/evaluation-forms-list.component';

@@ -1,4 +1,4 @@
-<section class="bg-white p-4 primary-border border-top-0">
+<section class="bg-white p-4 border-top">
     <form (ngSubmit)="onSubmit()" [formGroup]="formGroup">
         <div class="row">
             <div class="col-12 fs-10 mb-4">
@@ -9,6 +9,7 @@
             <div class="col-md-4">
                 <hyr-select-category
                     [categoriesList]="categoriesList"
+                    (addCategoryClicked)="addNewCategory()"
                     (categoryClicked)="categoryClicked($event)">
                 </hyr-select-category>
             </div>
@@ -17,9 +18,11 @@
                     [formGroup]="formGroup"
                     *ngFor="let criteriaForm of criteriaFormsList.categories"
                     [criteriaFormItem]="criteriaForm"></hyr-criteria-form>
-
+            </div>
+            <div class="d-flex col-12 justify-content-end">
                 <hyr-button label="evaluation_form.create" classes="btn-primary mt-5 px-3"
                             [loading]="isLoading"
+                            [disabled]="!formGroup.valid"
                             *ngIf="criteriaFormsList.categories.length">
                 </hyr-button>
             </div>

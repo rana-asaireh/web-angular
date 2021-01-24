@@ -1,20 +1,15 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { CurrentUserService } from '../../../../shared/services/current-user/current-user.service';
+import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { apiPaths } from '../../../../shared/api-paths';
+import { apiPaths } from '../../../../../shared/api-paths';
 import { map } from 'rxjs/operators';
-import { InputBase } from '../../../../shared/components/form-inputs/input-base';
-import { Checkbox } from '../../../../shared/components/form-inputs/components/checkbox/checkbox';
+import { Checkbox } from '../../../../../shared/components/form-inputs/components/checkbox/checkbox';
 
 @Injectable({
     providedIn: 'root'
 })
 export class CategoriesService {
 
-    httpOptions = {
-        headers: new HttpHeaders({ 'Content-Type': 'application/json' })
-    };
     constructor(private http: HttpClient) { }
 
     /**
@@ -23,7 +18,7 @@ export class CategoriesService {
      */
     getCategories(): Observable<any> {
 
-        return this.http.get(apiPaths.categories.getAll, this.httpOptions).pipe(
+        return this.http.get(apiPaths.categories.getAll).pipe(
             map((categories: any) => {
                 return categories.map ((item:any) => {
                     return new Checkbox({

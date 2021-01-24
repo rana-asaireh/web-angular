@@ -1,8 +1,8 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
-import { InputBase } from '../../../../shared/components/form-inputs/input-base';
-import { InputsGeneratorService } from '../../../../shared/components/form-inputs/services/inputs-generator.service';
-import { TextBox } from '../../../../shared/components/form-inputs/components/text-box/text-box';
+import { Component, Input, OnInit } from '@angular/core';
+import { FormGroup } from '@angular/forms';
+import { InputBase } from '../../../../../shared/components/form-inputs/input-base';
+import { InputsGeneratorService } from '../../../../../shared/components/form-inputs/services/inputs-generator.service';
+import { TextBox } from '../../../../../shared/components/form-inputs/components/text-box/text-box';
 
 @Component({
     selector: 'hyr-form-top-section',
@@ -15,6 +15,9 @@ export class FormTopSectionComponent implements OnInit {
         key: 'evaluationName',
         label: '',
         placeholder: 'evaluation_form.enter_evaluation_name',
+        validation: {
+            required: true
+        },
         config: {
             hideTopLabel: true
         }

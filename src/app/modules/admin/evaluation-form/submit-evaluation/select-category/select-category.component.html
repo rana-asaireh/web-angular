@@ -8,6 +8,11 @@
                         [input]="category"
                         [form]="formGroup">
         </hyr-form-input>
-        <hyr-button icon="add" label="evaluation_form.add_new" classes="w-100 fs-14 light-shadow text-primary"></hyr-button>
+        <hyr-button icon="add"
+                    label="evaluation_form.add_new"
+                    classes="w-100 fs-14 light-shadow text-primary"
+                    (clicked)="addNewCategory()"
+        >
+        </hyr-button>
     </form>
 </div>

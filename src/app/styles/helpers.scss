@@ -52,3 +52,14 @@ ngb-pagination {
 	background-color: $light;
 }
 
+.page-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	background: $page-heading-bg-color;
+	color: $headings-color;
+	font-weight: bold;
+	width: 100%;
+	@extend .p-4;
+}
+

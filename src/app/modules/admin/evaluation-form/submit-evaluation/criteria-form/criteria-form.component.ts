@@ -1,9 +1,9 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
-import { InputBase } from '../../../../shared/components/form-inputs/input-base';
-import { TextBox } from '../../../../shared/components/form-inputs/components/text-box/text-box';
+import { InputBase } from '../../../../../shared/components/form-inputs/input-base';
+import { TextBox } from '../../../../../shared/components/form-inputs/components/text-box/text-box';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
-import { InputsGeneratorService } from '../../../../shared/components/form-inputs/services/inputs-generator.service';
-import { Counter } from '../../../../shared/components/form-inputs/components/counter/counter';
+import { InputsGeneratorService } from '../../../../../shared/components/form-inputs/services/inputs-generator.service';
+import { Counter } from '../../../../../shared/components/form-inputs/components/counter/counter';
 
 @Component({
     selector: 'hyr-criteria-form',
@@ -20,6 +20,10 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
         key: 'totalCriteriaWeight',
         label: 'evaluation_form.weight',
         placeholder: 'evaluation_form.weight',
+        type: 'number',
+        validation: {
+            required: true
+        },
         config: {
             hideTopLabel: true
         }
@@ -28,6 +32,9 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
         key: 'criteriaCount',
         value: 1,
         label: '',
+        validation: {
+            required: true
+        },
         config: {
             isReadOnly: true,
             hideTopLabel: true
@@ -37,6 +44,10 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
         key: 'criteriaWeight',
         label: 'evaluation_form.weight',
         placeholder: 'evaluation_form.weight',
+        type: 'number',
+        validation: {
+          required: true
+        },
         config: {
             hideTopLabel: true
         }
@@ -45,6 +56,9 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
         key: 'criteria',
         label: '',
         placeholder: 'evaluation_form.criteria_name',
+        validation: {
+            required: true
+        },
         config: {
             hideTopLabel: true
         }
@@ -68,9 +82,6 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
                     weight: this.inputsGenerator.generateFormControl(this.criteriaWeight)
                 })])
             }));
-
-        console.log(this.criteriaForms)
-        console.log(this.formGroup.value)
     }
 
     get criteriaForms(): any {
@@ -79,8 +90,11 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
     get criterias(): any {
         return this.criteriaForms.controls[this.criteriaFormItem._id]?.get('criterias') as FormArray;
     }
+    get criteriaListCount(): any {
+        return this.criteriaForms.controls[this.criteriaFormItem._id].controls.criteriaCount as FormControl;
+    }
 
-    addAlias(): void {
+    addCriteria(): void {
         this.criterias.push(new FormGroup({
             name: this.inputsGenerator.generateFormControl(this.criteriaName),
             weight: this.inputsGenerator.generateFormControl(this.criteriaWeight)
@@ -88,17 +102,15 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
     }
 
     removeLatestCriteria(): void {
-        if (this.criterias.length > 1) {
-            this.criterias.removeAt(0);
+        if ((this.criterias.length - 1) > 1) {
+            this.criterias.removeAt(this.criterias.length - 1);
         }
     }
 
     removeCriteria(index: number): void {
         if (this.criterias.length > 1) {
             this.criterias.removeAt(index);
+            this.criteriaListCount?.setValue(this.criterias.length);
         }
-
-        // update criteria count number when remove criteria
-        this.formGroup?.get(`${this.criteriaFormItem._id}.criteriaCount`)?.setValue(this.criterias.length);
     }
 }

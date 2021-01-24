@@ -1,9 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import { InputsGeneratorService } from '../../../../shared/components/form-inputs/services/inputs-generator.service';
-import { InputBase } from '../../../../shared/components/form-inputs/input-base';
-import { TextBox } from '../../../../shared/components/form-inputs/components/text-box/text-box';
-import { Counter } from '../../../../shared/components/form-inputs/components/counter/counter';
+import { InputsGeneratorService } from '../../../../../shared/components/form-inputs/services/inputs-generator.service';
 import { CategoriesService } from '../select-category/categories.service';
 
 @Component({
@@ -23,15 +20,10 @@ export class SubmitEvaluationFormComponent implements OnInit {
         private fb: FormBuilder,
         private categoriesService: CategoriesService) {}
 
-
-    totalCriteriaWeight: InputBase<string> = new TextBox({
-        key: 'weight',
-        label: '',
-        placeholder: 'evaluation_form.weight',
-        config: {
-            hideTopLabel: true
-        }
-    });
+    // add new category
+    addNewCategory(): void {
+        console.log("add new")
+    }
 
     // get categories list
     getCategories(): void {
@@ -55,7 +47,7 @@ export class SubmitEvaluationFormComponent implements OnInit {
             this.criteriaFormsList.categories.push({_id: event.input.key, name: event.input.label});
         }
         else {
-            console.log("removed")
+            console.log("removed");
             // remove criteria form from the list
             const index = this.criteriaFormsList.categories.findIndex((element: any) => {
                return  element?._id === event.input.key;
