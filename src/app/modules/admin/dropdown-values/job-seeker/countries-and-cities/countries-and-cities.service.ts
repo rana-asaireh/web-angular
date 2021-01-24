@@ -14,7 +14,7 @@ export class CountriesAndCitiesService {
 	getCountriesList(options: FilterOptions): Observable<CountriesList> {
 		return this.http.get<CountriesList>(
 			`${apiPaths.admin.dropdownValues.countries.list.replace('{type}', this.type)}&page=${options?.page || '1'}${
-				options.name ? '&name=' + encodeURI(options.name) : ''
+				options.name ? '&name=' + encodeURIComponent(options.name) : ''
 			}`,
 		);
 	}
@@ -35,7 +35,7 @@ export class CountriesAndCitiesService {
 			`${apiPaths.admin.dropdownValues.cities.list
 				.replace('{country_id}', countryId)
 				.replace('{type}', this.type)}&page=${options?.page || '1'}${
-				options.name ? '&name=' + encodeURI(options.name) : ''
+				options.name ? '&name=' + encodeURIComponent(options.name) : ''
 			}`,
 		);
 	}

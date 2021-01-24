@@ -14,9 +14,9 @@ export class SkillsService {
 
 	getSkillsList(options: FilterOptions): Observable<SkillsList> {
 		return this.http.get<SkillsList>(
-			`${apiPaths.admin.dropdownValues.skills.list.replace('{type}', this.type)}&page=${
-				options?.page || '1'
-			}${options.name ? '&name=' + encodeURI(options.name) : ''}`,
+			`${apiPaths.admin.dropdownValues.skills.list.replace('{type}', this.type)}&page=${options?.page || '1'}${
+				options.name ? '&name=' + encodeURIComponent(options.name) : ''
+			}${options.startWith ? '&start_with=' + encodeURIComponent(options.startWith) : ''}`,
 		);
 	}
 	getSectorData(id: string): Observable<any> {

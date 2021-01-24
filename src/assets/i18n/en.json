@@ -68,6 +68,7 @@
 		"dropdown_values.job_seeker.experience_levels.drag_tip": "Make Order Using Click Hold And Move",
 		"dropdown_values.job_seeker.genders.gender": "Gender",
 		"dropdown_values.job_seeker.genders.create_new": "Create New",
+		"dropdown_values.job_seeker.skills.skill": "Skill",
 		"theme": {
 			"logo_theme": "Logo & theme",
 			"primary_color": "Primary Color",

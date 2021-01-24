@@ -15,7 +15,7 @@ export class GendersService {
 	getGendersList(options: FilterOptions): Observable<GendersList> {
 		return this.http.get<GendersList>(
 			`${apiPaths.admin.dropdownValues.genders.list.replace('{type}', this.type)}&page=${options?.page || '1'}${
-				options.name ? '&name=' + encodeURI(options.name) : ''
+				options.name ? '&name=' + encodeURIComponent(options.name) : ''
 			}`,
 		);
 	}

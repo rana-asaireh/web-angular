@@ -15,7 +15,7 @@ export class UniversitiesService {
 	getCountriesList(options: FilterOptions): Observable<CountriesList> {
 		return this.http.get<CountriesList>(
 			`${apiPaths.admin.dropdownValues.countries.list.replace('{type}', this.type)}&page=${options?.page || '1'}${
-				options.name ? '&name=' + encodeURI(options.name) : ''
+				options.name ? '&name=' + encodeURIComponent(options.name) : ''
 			}`,
 		);
 	}
@@ -25,7 +25,7 @@ export class UniversitiesService {
 			`${apiPaths.admin.dropdownValues.universities.list
 				.replace('{country_id}', countryId)
 				.replace('{type}', this.type)}&page=${options?.page || '1'}${
-				options.name ? '&name=' + encodeURI(options.name) : ''
+				options.name ? '&name=' + encodeURIComponent(options.name) : ''
 			}`,
 		);
 	}

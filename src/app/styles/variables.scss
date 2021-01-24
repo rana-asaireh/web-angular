@@ -33,6 +33,7 @@ $theme-colors: map-merge(
 		'dark': $dark,
 		'body': $body-bg,
 		'headings': $headings-color,
+		'black': $black,
 	),
 	$theme-colors
 );

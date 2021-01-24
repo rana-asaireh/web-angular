@@ -13,26 +13,31 @@ export class SkillsComponent implements OnInit {
 	loading = false;
 	pagination: Pagination = PAGINATION_INITIALS;
 	skillsList: SkillsList | null = null;
-	searchQuery: any = {
-		name: '',
-	};
+	searchQuery = '';
+	startWith = '';
 	constructor(private skillsService: SkillsService) {}
 
 	ngOnInit(): void {
+		this.loadSkills();
+	}
+
+	loadSkills() {
 		this.loading = true;
-		this.skillsService.getSkillsList({ page: 1 }).subscribe(
-			(res: SkillsList) => {
-				this.loading = false;
-				this.skillsList = res;
-				this.setPagination(res.page, res.totalDocs, res.limit);
-			},
-			() => {
-				this.loading = false;
-			},
-			() => {
-				this.loading = false;
-			},
-		);
+		this.skillsService
+			.getSkillsList({ page: this.pagination.page, name: this.searchQuery, startWith: this.startWith })
+			.subscribe(
+				(res: SkillsList) => {
+					this.loading = false;
+					this.skillsList = res;
+					this.setPagination(res.page, res.totalDocs, res.limit);
+				},
+				() => {
+					this.loading = false;
+				},
+				() => {
+					this.loading = false;
+				},
+			);
 	}
 
 	setPagination(page: number, collectionSize: number, pageSize: number): void {
@@ -53,23 +58,18 @@ export class SkillsComponent implements OnInit {
 	}
 
 	submitSearch({ query }: any): void {
-		this.loading = true;
-		this.searchQuery.name = query;
-		this.skillsService.getSkillsList({ name: query }).subscribe((res: SkillsList) => {
-			this.setPagination(1, res.totalDocs, res.limit);
-			this.skillsList = res;
-			this.loading = false;
-		});
+		this.searchQuery = query;
+		this.pagination.page = 1;
+		this.loadSkills();
 	}
 
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.loading = true;
-		this.skillsService
-			.getSkillsList({ page: event, name: this.searchQuery.name })
-			.subscribe((res: SkillsList) => {
-				this.skillsList = res;
-				this.loading = false;
-			});
+		this.loadSkills();
+	}
+
+	letterSelected(letter: string) {
+		this.startWith = letter;
+		this.loadSkills();
 	}
 }

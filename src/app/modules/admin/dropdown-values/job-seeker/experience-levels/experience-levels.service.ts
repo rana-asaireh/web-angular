@@ -16,7 +16,7 @@ export class ExperienceLevelsService {
 		return this.http.get<ExperienceLevelsList>(
 			`${apiPaths.admin.dropdownValues.experienceLevels.list.replace('{type}', this.type)}&page=${
 				options?.page || '1'
-			}${options.name ? '&name=' + encodeURI(options.name) : ''}`,
+			}${options.name ? '&name=' + encodeURIComponent(options.name) : ''}`,
 		);
 	}
 	getSectorData(id: string): Observable<any> {

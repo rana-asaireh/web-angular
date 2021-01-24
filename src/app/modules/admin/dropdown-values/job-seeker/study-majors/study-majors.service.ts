@@ -16,7 +16,7 @@ export class StudyMajorsService {
 		return this.http.get<StudyMajorsList>(
 			`${apiPaths.admin.dropdownValues.studyMajors.list.replace('{type}', this.type)}&page=${
 				options?.page || '1'
-			}${options.name ? '&name=' + encodeURI(options.name) : ''}`,
+			}${options.name ? '&name=' + encodeURIComponent(options.name) : ''}`,
 		);
 	}
 	getStudyMajorData(id: string): Observable<any> {

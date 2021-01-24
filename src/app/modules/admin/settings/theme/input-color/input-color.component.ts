@@ -21,7 +21,6 @@ export class InputColorComponent implements OnInit {
 			type: '',
 			options: [],
 			config: {},
-			placeholder: '',
 		};
 	}
 

@@ -24,11 +24,15 @@ export class CurrentUserService {
 
 	switchLanguage(lang: string): void {
 		this.currentLanguage.next(lang);
+		window.localStorage.set('language', lang);
 		if (lang === 'ar') {
 			document.getElementById('global-styles')?.setAttribute('href', 'styles.rtl.css');
 		} else {
 			document.getElementById('global-styles')?.setAttribute('href', 'styles.css');
 		}
+	}
+	getCurrentLanguage() {
+		return window.localStorage.getItem('language');
 	}
 	getUserRoles(): string[] {
 		// mock

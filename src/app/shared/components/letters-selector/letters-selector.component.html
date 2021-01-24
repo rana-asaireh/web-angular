@@ -1,3 +1,13 @@
-<div class="d-flex">
-	<div class="rounded" *ngFor="let letter of letters">{{ letter }}</div>
+<div class="d-flex align-items-center flex-wrap">
+	<div
+		class="letter align-items-center d-flex justify-content-center rounded-circle text-white m-1 cursor-pointer"
+		*ngFor="let letter of letters"
+		[ngClass]="{
+			'bg-white text-black': letter != selectedLetter,
+			'bg-primary text-white': letter === selectedLetter
+		}"
+		(click)="selectLetter(letter)"
+	>
+		{{ letter }}
+	</div>
 </div>

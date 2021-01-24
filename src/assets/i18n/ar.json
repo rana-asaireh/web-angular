@@ -66,6 +66,7 @@
 		"dropdown_values.job_seeker.experience_levels.drag_tip": "قم باعادة الترتيب من اخلال النقر و السحب على تحريك",
 		"dropdown_values.job_seeker.genders.gender": "جنس",
 		"dropdown_values.job_seeker.genders.create_new": "نشأ جديد",
+		"dropdown_values.job_seeker.skills.skill": "مهارة",
 		"theme": {
 			"logo_theme": "الشعار و القالب",
 			"primary_color": "اللون الاساسي",

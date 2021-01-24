@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { LANGUAGE } from '../../constants';
 import { CurrentUserService } from '../../services/current-user/current-user.service';
 import { LetterService } from './letters-selector.service';
 
@@ -12,14 +13,24 @@ export class LettersSelectorComponent implements OnInit {
 	@Output() letterSelected: EventEmitter<string> = new EventEmitter();
 	letters: any;
 
-	constructor(private currentUserService: CurrentUserService, private letterService: LetterService) {
+	constructor(private currentUserService: CurrentUserService, private letterService: LetterService) {}
+
+	ngOnInit(): void {
+		const currentLanguage = this.currentUserService.getCurrentLanguage();
+		this.letters =
+			currentLanguage == LANGUAGE.AR
+				? this.letterService.getArabicLetters()
+				: this.letterService.getEnglishLetters();
 		this.currentUserService.currentLanguage$.subscribe(language => {
 			this.letters =
-				language == language.AR
+				language == LANGUAGE.AR
 					? this.letterService.getArabicLetters()
 					: this.letterService.getEnglishLetters();
 		});
 	}
 
-	ngOnInit(): void {}
+	selectLetter(letter: string) {
+		this.selectedLetter = letter;
+		this.letterSelected.emit(letter);
+	}
 }
