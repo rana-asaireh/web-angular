@@ -8,6 +8,7 @@ import { ModalComponent } from 'src/app/shared/components/modal/modal.component'
 import { PAGINATION_INITIALS } from 'src/app/shared/constants';
 import { Pagination } from 'src/app/shared/models/pagination.model';
 import { Role, Roles } from 'src/app/shared/models/user.model';
+import { CurrentUserService } from 'src/app/shared/services/current-user/current-user.service';
 import { RolesService } from '../services/roles.service';
 
 @Component({
@@ -24,15 +25,17 @@ export class RolesListComponent implements OnInit {
 	};
 	alertMessage = '';
 	alertType = ALERT_TYPES.SUCCESS;
-
+  canDelete = false;
 	constructor(
 		private rolesService: RolesService,
 		public modalService: NgbModal,
 		public translateService: TranslateService,
-		private router: Router,
+    private router: Router,
+    private currentUserService: CurrentUserService
 	) {}
 
 	ngOnInit(): void {
+    this.canDelete = this.currentUserService.canRolesDelete();
 		this.rolesService.get({}).subscribe(roles => {
       this.roles = roles;
       this.setPagination(1, roles.totalDocs, roles.limit);

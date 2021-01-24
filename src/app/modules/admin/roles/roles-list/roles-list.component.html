@@ -41,7 +41,8 @@
 			[label]="'settings.admin.roles.' + form.name | translate"
 			[id]="form._id"
 			(delete)="onDelete(form)"
-			(edit)="onEdit(form._id)"
+            (edit)="onEdit(form._id)"
+            [canDelete]="canDelete"
 		></hyr-list-card>
 	</div>
 	<hyr-pagination

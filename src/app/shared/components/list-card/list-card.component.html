@@ -5,7 +5,7 @@
 			<button (click)="edit.emit(id || label)" class="btn btn-edit p-0 bg-white mr-1">
 				<span class="px-2 py-1 material-icons fs-16"> create </span>
 			</button>
-			<button (click)="delete.emit(id || label)" class="btn btn-delete p-0 bg-white">
+			<button *ngIf="canDelete" (click)="delete.emit(id || label)" class="btn btn-delete p-0 bg-white">
 				<span class="px-2 py-1 material-icons fs-16">delete</span>
 			</button>
 		</div>
