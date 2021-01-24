@@ -7,7 +7,7 @@ import { ALERT_TYPES } from 'src/app/shared/components/alert/alert.component';
 import { ModalComponent } from 'src/app/shared/components/modal/modal.component';
 import { PAGINATION_INITIALS } from 'src/app/shared/constants';
 import { Pagination } from 'src/app/shared/models/pagination.model';
-import { Role, Roles } from 'src/app/shared/models/user.model';
+import { FilterStatusOptions, Role, Roles } from 'src/app/shared/models/user.model';
 import { CurrentUserService } from 'src/app/shared/services/current-user/current-user.service';
 import { RolesService } from '../services/roles.service';
 
@@ -21,7 +21,8 @@ export class RolesListComponent implements OnInit {
 	loading = false;
 	pagination: Pagination = PAGINATION_INITIALS;
 	searchQuery: any = {
-		name: '',
+    name: '',
+    status: ''
 	};
 	alertMessage = '';
 	alertType = ALERT_TYPES.SUCCESS;
@@ -39,8 +40,6 @@ export class RolesListComponent implements OnInit {
 		this.rolesService.get({}).subscribe(roles => {
       this.roles = roles;
       this.setPagination(1, roles.totalDocs, roles.limit);
-
-			console.log(roles);
 		});
 	}
 	setPagination(page: number, collectionSize: number, pageSize: number): void {
@@ -52,11 +51,12 @@ export class RolesListComponent implements OnInit {
 			this.pagination = PAGINATION_INITIALS;
 		}
 	}
-	submitSearch({ query }: any): void {
+	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
 		this.loading = true;
-		this.searchQuery.name = query;
-		this.rolesService.get({ name: query }).subscribe((res: Roles) => {
-			this.setPagination(1, res.totalDocs, res.limit);
+		this.searchQuery.name = $event.query;
+		this.searchQuery.status = $event.filter;
+		this.rolesService.get(this.searchQuery).subscribe((res: Roles) => {
+      this.setPagination(1, res.totalDocs, res.limit);
 			this.roles = res;
 			this.loading = false;
 		});
@@ -64,7 +64,7 @@ export class RolesListComponent implements OnInit {
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
 		this.loading = true;
-		this.rolesService.get({ page: event, name: this.searchQuery.name }).subscribe((res: Roles) => {
+		this.rolesService.get({ page: event, ...this.searchQuery }).subscribe((res: Roles) => {
 			this.roles = res;
 			this.loading = false;
 		});
@@ -75,8 +75,8 @@ export class RolesListComponent implements OnInit {
 	async deleteModal(role: Role): Promise<void> {
     const name = this.translateService.instant(`settings.admin.roles.${role.name}`);
 		const modal = this.modalService.open(ModalComponent, { centered: true });
-
-		modal.componentInstance.body = this.translateService.instant('settings.admin.roles.delete_text', {
+    const alertText = role.deleted ? 'settings.admin.roles.restore_text' : 'settings.admin.roles.delete_text';
+		modal.componentInstance.body = this.translateService.instant(alertText, {
 			role: name,
 		});
 
@@ -84,9 +84,10 @@ export class RolesListComponent implements OnInit {
 			.then(result => {
 				if (result) {
 					this.loading = true;
-					this.rolesService.delete(role._id).subscribe(
+					this.rolesService.delete(role).subscribe(
 						() => {
-							this.alertMessage = this.translateService.instant('settings.admin.roles.deleted_success_body', {
+              const alertText = role.deleted ? 'settings.admin.roles.restored_success_body' : 'settings.admin.roles.deleted_success_body';
+							this.alertMessage = this.translateService.instant(alertText, {
 								role: name,
 							});
 						},

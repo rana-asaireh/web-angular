@@ -1,4 +1,4 @@
-<div *ngIf="!roles.docs.length && !this.searchQuery.name" class="user-list-container h-100 d-flex flex-column bg-white">
+<div *ngIf="!roles.docs.length && !searchQuery.name && !searchQuery.status" class="user-list-container h-100 d-flex flex-column bg-white">
 	<div class="d-flex align-items-center justify-content-center h-100">
 		<div class="create-user align-middle text-center">
 			<div class="create-user-section">
@@ -15,7 +15,7 @@
 		</div>
 	</div>
 </div>
-<div *ngIf="roles.docs.length || this.searchQuery.name" class="bg-white h-100 d-flex flex-column">
+<div *ngIf="roles.docs.length || searchQuery.name || searchQuery.status" class="bg-white h-100 d-flex flex-column">
 	<div
 		class="page-head rounded-bottom py-3 px-3 mt-2 mb-2 d-flex flex-column flex-md-row justify-content-between align-items-center border-bottom"
 	>
@@ -24,7 +24,7 @@
 			<hyr-search-bar
 				class="mt-1 mr-1"
 				[isLoading]="false"
-				[hidFilter]="true"
+				[hidFilter]="false"
 				(formSubmitted)="submitSearch($event)"
 			></hyr-search-bar>
 			<button class="btn btn-primary text-capitalize rounded px-4 my-1" routerLink="./submit">
@@ -36,13 +36,14 @@
 
 	<div class="row p-4">
 		<hyr-list-card
-			class="col-12 col-md-4 text-capitalize"
-			*ngFor="let form of roles.docs; index as i"
-			[label]="'settings.admin.roles.' + form.name | translate"
-			[id]="form._id"
-			(delete)="onDelete(form)"
-            (edit)="onEdit(form._id)"
+            class="col-12 col-md-4 text-capitalize"
+			*ngFor="let role of roles.docs; index as i"
+			[label]="'settings.admin.roles.' + role.name | translate"
+			[id]="role._id"
+			(delete)="onDelete(role)"
+            (edit)="onEdit(role._id)"
             [canDelete]="canDelete"
+            [deleted]="role.deleted"
 		></hyr-list-card>
 	</div>
 	<hyr-pagination
