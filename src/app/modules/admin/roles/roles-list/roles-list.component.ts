@@ -1,15 +1,110 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
+import { ALERT_TYPES } from 'src/app/shared/components/alert/alert.component';
+import { ModalComponent } from 'src/app/shared/components/modal/modal.component';
+import { PAGINATION_INITIALS } from 'src/app/shared/constants';
+import { Pagination } from 'src/app/shared/models/pagination.model';
+import { Role, Roles } from 'src/app/shared/models/user.model';
+import { RolesService } from '../services/roles.service';
 
 @Component({
-  selector: 'hyr-roles-list',
-  templateUrl: './roles-list.component.html',
-  styleUrls: ['./roles-list.component.scss']
+	selector: 'hyr-roles-list',
+	templateUrl: './roles-list.component.html',
+	styleUrls: ['./roles-list.component.scss'],
 })
 export class RolesListComponent implements OnInit {
+	roles: Roles = { docs: [], totalDocs: 0, limit: 0 };
+	loading = false;
+	pagination: Pagination = PAGINATION_INITIALS;
+	searchQuery: any = {
+		name: '',
+	};
+	alertMessage = '';
+	alertType = ALERT_TYPES.SUCCESS;
 
-  constructor() { }
+	constructor(
+		private rolesService: RolesService,
+		public modalService: NgbModal,
+		public translateService: TranslateService,
+		private router: Router,
+	) {}
 
-  ngOnInit(): void {
-  }
+	ngOnInit(): void {
+		this.rolesService.get({}).subscribe(roles => {
+      this.roles = roles;
+      this.setPagination(1, roles.totalDocs, roles.limit);
 
+			console.log(roles);
+		});
+	}
+	setPagination(page: number, collectionSize: number, pageSize: number): void {
+		if (this.pagination) {
+			this.pagination.page = page;
+			this.pagination.collectionSize = collectionSize;
+			this.pagination.pageSize = pageSize;
+		} else {
+			this.pagination = PAGINATION_INITIALS;
+		}
+	}
+	submitSearch({ query }: any): void {
+		this.loading = true;
+		this.searchQuery.name = query;
+		this.rolesService.get({ name: query }).subscribe((res: Roles) => {
+			this.setPagination(1, res.totalDocs, res.limit);
+			this.roles = res;
+			this.loading = false;
+		});
+	}
+	changePage(event: any): void {
+		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+		this.loading = true;
+		this.rolesService.get({ page: event, name: this.searchQuery.name }).subscribe((res: Roles) => {
+			this.roles = res;
+			this.loading = false;
+		});
+	}
+	async onDelete(role: Role): Promise<void> {
+		await this.deleteModal(role);
+	}
+	async deleteModal(role: Role): Promise<void> {
+    const name = this.translateService.instant(`settings.admin.roles.${role.name}`);
+		const modal = this.modalService.open(ModalComponent, { centered: true });
+
+		modal.componentInstance.body = this.translateService.instant('settings.admin.roles.delete_text', {
+			role: name,
+		});
+
+		modal.result
+			.then(result => {
+				if (result) {
+					this.loading = true;
+					this.rolesService.delete(role._id).subscribe(
+						() => {
+							this.alertMessage = this.translateService.instant('settings.admin.roles.deleted_success_body', {
+								role: name,
+							});
+						},
+						(error: HttpErrorResponse) => {
+							this.loading = false;
+							this.alertType = ALERT_TYPES.ERROR;
+							this.alertMessage = error.error?.errors[0]?.msg;
+						},
+						() => {
+							this.rolesService.get({ page: 1 }).subscribe((res: Roles) => {
+								this.setPagination(1, res.totalDocs, res.limit);
+								this.roles = res;
+							});
+							this.loading = false;
+						},
+					);
+				}
+			})
+			.catch(() => {})
+			.finally();
+	}
+	onEdit(id: string): void {
+	}
 }
