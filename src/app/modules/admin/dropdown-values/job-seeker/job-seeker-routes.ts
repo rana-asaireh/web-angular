@@ -8,6 +8,7 @@ import { FunctionalAreasComponent } from './functional-area/functional-areas.com
 import { GendersComponent } from './genders/genders.component';
 import { MaritalStatusesComponent } from './marital-status/marital-statuses.component';
 import { SectorsComponent } from './sectors/sectors.component';
+import { SkillsComponent } from './skills/skills.component';
 import { StudyMajorsComponent } from './study-majors/study-majors.component';
 import { UniversitiesComponent } from './universities/universities.component';
 import { VisaStatusesComponent } from './visa-status/visa-statuses.component';
@@ -23,6 +24,7 @@ const routes: Routes = [
 	{ path: 'genders', component: GendersComponent },
 	{ path: 'marital-status', component: MaritalStatusesComponent },
 	{ path: 'visa-status', component: VisaStatusesComponent },
+	{ path: 'skills', component: SkillsComponent },
 ];
 
 export default routes;

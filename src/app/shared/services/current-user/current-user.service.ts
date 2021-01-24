@@ -7,9 +7,11 @@ import { ADMIN_ROLES } from '../../constants';
 	providedIn: 'root',
 })
 export class CurrentUserService {
-	currentLanguage = 'ar';
 	private userData = new BehaviorSubject<any>({});
 	userData$ = this.userData.asObservable();
+
+	private currentLanguage = new BehaviorSubject<any>({});
+	currentLanguage$ = this.currentLanguage.asObservable();
 
 	constructor() {
 		// set styles link tag id
@@ -21,15 +23,12 @@ export class CurrentUserService {
 	}
 
 	switchLanguage(lang: string): void {
-		this.currentLanguage = lang;
+		this.currentLanguage.next(lang);
 		if (lang === 'ar') {
 			document.getElementById('global-styles')?.setAttribute('href', 'styles.rtl.css');
 		} else {
 			document.getElementById('global-styles')?.setAttribute('href', 'styles.css');
 		}
-	}
-	getCurrentLanguage(): string {
-		return this.currentLanguage;
 	}
 	getUserRoles(): string[] {
 		// mock

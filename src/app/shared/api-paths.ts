@@ -89,6 +89,12 @@ export const apiPaths = {
 				create: environment.apiPath + '/visa-statuses?type={type}',
 				delete: environment.apiPath + '/visa-statuses?type={type}',
 			},
+			skills: {
+				list: environment.apiPath + '/skills?type={type}',
+				find: environment.apiPath + '/skills?type={type}',
+				create: environment.apiPath + '/skills?type={type}',
+				delete: environment.apiPath + '/skills?type={type}',
+			},
 		},
 	},
 	files: {

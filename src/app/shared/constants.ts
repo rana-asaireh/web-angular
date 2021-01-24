@@ -36,3 +36,8 @@ export const PHONE_INPUT_INITIALS = {
 };
 
 export const DEFAULT_USER_LOGO_CLASS = 'icomoon-stander';
+
+export const LANGUAGE = {
+	AR: 'ar',
+	EN: 'en',
+};

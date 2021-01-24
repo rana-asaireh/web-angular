@@ -14,7 +14,7 @@ import {
 	DatepickerComponent,
 	ButtonComponent,
 	FormInputComponent,
-	FileUploadComponent
+	FileUploadComponent,
 } from './components/form-inputs';
 
 import { FooterComponent } from './components/footer/footer.component';
@@ -37,6 +37,7 @@ import { ListCardComponent } from './components/list-card/list-card.component';
 import { LogoComponent } from './components/logo/logo.component';
 import { DndModule } from 'ngx-drag-drop';
 import { AuthInterceptor } from './interceptors/auth-interceptor';
+import { LettersSelectorComponent } from './components/letters-selector/letters-selector.component';
 
 const components = [
 	TextBoxComponent,
@@ -63,6 +64,7 @@ const components = [
 	SearchBarComponent,
 	PhoneInputComponent,
 	ListCardComponent,
+	LettersSelectorComponent,
 ];
 
 @NgModule({

@@ -66,6 +66,10 @@ export class LeftNavService {
 										title: 'Visa Status',
 										link: '/admin/dropdown-values/job-seeker/visa-status',
 									},
+									{
+										title: 'Skills',
+										link: '/admin/dropdown-values/job-seeker/skills',
+									},
 								],
 							},
 						],
