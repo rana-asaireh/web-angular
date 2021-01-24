@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { InputBase } from './input-base';
 import { FormGroup } from '@angular/forms';
 
@@ -7,7 +7,7 @@ import { FormGroup } from '@angular/forms';
 	templateUrl: './form-input.component.html',
 	styleUrls: ['./form-input.component.scss'],
 })
-export class FormInputComponent implements OnInit {
+export class FormInputComponent implements OnInit, OnChanges {
 	@Input() input: InputBase<any>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() textBoxUpdated = new EventEmitter<any>();
@@ -36,7 +36,6 @@ export class FormInputComponent implements OnInit {
 		if (this.input.key) {
 			return this.form.controls[this.input.key].valid;
 		}
-
 		return false;
 	}
 
@@ -57,5 +56,8 @@ export class FormInputComponent implements OnInit {
 	}
 
 	ngOnInit(): void {
+	}
+
+	ngOnChanges(): void {
 	}
 }

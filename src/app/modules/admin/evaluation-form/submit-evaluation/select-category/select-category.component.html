@@ -2,16 +2,24 @@
     <header class="gray-text-600 font-weight-bold fs-14 mb-3">
         {{'evaluation_form.select_category' | translate}}
     </header>
-    <form (ngSubmit)="onSubmit()" [formGroup]="formGroup">
-        <hyr-form-input *ngFor="let category of categoriesList"
-                        (checkboxUpdated)="categoryItemClicked($event)"
-                        [input]="category"
-                        [form]="formGroup">
-        </hyr-form-input>
+    <form [formGroup]="formGroup">
+        <ng-template #content let-modal>
+            <hyr-add-category-form
+                (newCategoryAdded)="addNewCategory($event)">
+            </hyr-add-category-form>
+        </ng-template>
+        <div *ngFor="let category of categoryListArrayForm?.controls; let index = index">
+            <hyr-form-input [controlName]="'name'"
+                            [input]="categoriesList[index]"
+                            (checkboxUpdated)="categoryItemClicked($event)"
+                            [fGroupName]="category"
+                            [form]="category">
+            </hyr-form-input>
+        </div>
         <hyr-button icon="add"
                     label="evaluation_form.add_new"
                     classes="w-100 fs-14 light-shadow text-primary"
-                    (clicked)="addNewCategory($event)"
+                    (clicked)="openAddCategoryModal(content)"
         >
         </hyr-button>
     </form>

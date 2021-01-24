@@ -1,4 +1,4 @@
-<div class="form-inputs-container">
+<div class="form-inputs-container" *ngIf="input">
 	<label [attr.for]="input.key"
 		   *ngIf="!input?.config?.hideTopLabel">{{ input['label'] | translate}}
 	</label>
@@ -25,6 +25,8 @@
 
 		<hyr-checkbox
 			*ngSwitchCase="'checkbox'"
+			[controlName]="controlName"
+			[fGroupName]="fGroupName"
 			[input]="input"
 			[form]="form"
 			(inputUpdated)="checkboxInputUpdated($event)">

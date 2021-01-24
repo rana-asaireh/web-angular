@@ -11,6 +11,8 @@ export class CheckboxComponent implements OnInit {
 	@Input() input: InputBase<boolean>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() inputUpdated = new EventEmitter<any>();
+	@Input() controlName: any;
+	@Input() fGroupName = '';
 
 	constructor() {
 		this.input = {
@@ -30,6 +32,8 @@ export class CheckboxComponent implements OnInit {
 	ngOnInit(): void {}
 
 	inputChanged(): void {
-		this.inputUpdated.emit({input: this.input, control: this.form.controls[this.input.key] });
+
+		// this.form.controls['name'] will be available for dynamic array of checkboxes
+		this.inputUpdated.emit({input: this.input, control: this.form.controls[this.input.key] ? this.form.controls[this.input.key] : this.form.controls.name });
 	}
 }

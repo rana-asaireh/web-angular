@@ -14,15 +14,22 @@ export class SubmitEvaluationFormComponent implements OnInit {
     criteriaFormsList = {name: '', categories: [] as any};
     @Input() isLoading = false;
     @Input() errorMsg = '';
+    @Input() successMsg = '';
     categoriesList = [];
     constructor(
         private inputsGenerator: InputsGeneratorService,
         private fb: FormBuilder,
         private categoriesService: CategoriesService) {}
 
-    // add new category
-    addNewCategory(): void {
-        console.log("add new")
+    // add new category locally
+    addNewCategory(categoryName: string): void {
+        this.categoriesService.addNewCategory(this.categoriesList, categoryName).subscribe(
+            data => {
+               this.categoriesList = data;
+            },
+            () => {
+            }
+        )
     }
 
     // get categories list
@@ -31,8 +38,7 @@ export class SubmitEvaluationFormComponent implements OnInit {
             data => {
                this.categoriesList = data;
             },
-            error => {
-                console.log(error)
+            () => {
             }
         )
     }
@@ -47,7 +53,7 @@ export class SubmitEvaluationFormComponent implements OnInit {
             this.criteriaFormsList.categories.push({_id: event.input.key, name: event.input.label});
         }
         else {
-            console.log("removed");
+            // todo:: show alert on update category
             // remove criteria form from the list
             const index = this.criteriaFormsList.categories.findIndex((element: any) => {
                return  element?._id === event.input.key;
@@ -69,10 +75,9 @@ export class SubmitEvaluationFormComponent implements OnInit {
 
         let totalCount = 0;
         criteriaListArray.map((criteriaForm: any) => {
-            console.log(typeof criteriaForm.totalCriteriaWeight)
             totalCount =   totalCount + parseInt(criteriaForm.totalCriteriaWeight, 0);
         })
-        console.log(totalCount)
+
         if (totalCount <= 100) {
             return  {
                 name: this.formGroup.value.evaluationName,
@@ -93,9 +98,14 @@ export class SubmitEvaluationFormComponent implements OnInit {
         return {'msg' : 'totalShouldBeLessThan100'}
     }
     onSubmit() :void {
+        this.errorMsg = '';
+        this.successMsg = '';
 
-        // todo:: should check validity before submit
-        this.formSubmitted.emit(this.generateEvaluationFormPayload());
-        console.log(this.generateEvaluationFormPayload())
+        if (this.generateEvaluationFormPayload().msg === 'totalShouldBeLessThan100') {
+            this.errorMsg = 'evaluation_form.total_weight_should_less_100';
+        }
+        else {
+            this.formSubmitted.emit(this.generateEvaluationFormPayload());
+        }
     }
 }

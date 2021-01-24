@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { from, Observable } from 'rxjs';
 import { apiPaths } from '../../../../../shared/api-paths';
 import { map } from 'rxjs/operators';
 import { Checkbox } from '../../../../../shared/components/form-inputs/components/checkbox/checkbox';
@@ -30,6 +30,28 @@ export class CategoriesService {
                             isCard: true
                         }})
                 })
+            })
+        );
+    }
+
+    /**
+     * get list of checkbox schema from categories
+     * @return Observable
+     */
+    addNewCategory(categoriesList: any, categoryName: string): Observable<any> {
+
+        categoriesList.push( new Checkbox({
+            key: categoryName.replace(/ /g,''),
+            label: categoryName,
+            value: false,
+            config: {
+                hideTopLabel: true,
+                isCard: true
+            }}))
+
+        return this.http.get(apiPaths.categories.getAll).pipe(
+            map(() => {
+                return categoriesList
             })
         );
     }

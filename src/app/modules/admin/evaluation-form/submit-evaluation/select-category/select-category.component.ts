@@ -1,6 +1,8 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { InputsGeneratorService } from '../../../../../shared/components/form-inputs/services/inputs-generator.service';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
+import { Checkbox } from '../../../../../shared/components/form-inputs/components/checkbox/checkbox';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
     selector: 'hyr-select-category',
@@ -12,25 +14,54 @@ export class SelectCategoryComponent implements OnInit, OnChanges {
     @Output() categoryClicked = new EventEmitter<any>();
     @Output() addCategoryClicked = new EventEmitter<any>();
     @Input() categoriesList = []
-
-    constructor(private inputsGenerator: InputsGeneratorService, private fb: FormBuilder) { }
+    catItem: any;
+    constructor(private inputsGenerator: InputsGeneratorService,
+                private fb: FormBuilder,
+                public modalService: NgbModal) {}
 
     ngOnInit(): void {
     }
 
     ngOnChanges(): void {
-        this.formGroup = this.inputsGenerator.generateFormGroup(this.categoriesList);
+        this.formGroup = this.fb.group({
+            list: this.fb.array([new FormGroup({
+                name: this.inputsGenerator.generateFormControl(this.catItem),
+            })])
+        });
+
+        this.categoriesList.map((category) => {
+            this.categoryListArrayForm.push(new FormGroup({
+                name: this.inputsGenerator.generateFormControl(category)
+            }))
+        });
+    }
+
+    openAddCategoryModal(content: any): void {
+        this.modalService.open(content, {ariaLabelledBy: 'modal-basic-title'}).result.then(() => {
+        }, () => {});
+    }
+
+    get categoryListArrayForm(): FormArray {
+        return this.formGroup.get('list') as FormArray;
     }
 
     categoryItemClicked(event: any): void {
         this.categoryClicked.emit(event);
     }
 
-    addNewCategory(event: any): void {
-        this.addCategoryClicked.emit(event);
-    }
+    addNewCategory(categoryName: string): void {
+        this.categoryListArrayForm.push(new FormGroup({
+            name: this.inputsGenerator.generateFormControl(new Checkbox({
+                key: categoryName.replace(/ /g,''),
+                label: categoryName,
+                value: false,
+                config: {
+                    hideTopLabel: true,
+                    isCard: true
+                }}))
+        }));
 
-    onSubmit = () => {
-
+        this.addCategoryClicked.emit(categoryName);
+        this.modalService.dismissAll()
     }
 }
