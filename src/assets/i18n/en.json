@@ -120,7 +120,15 @@
 		"total_weight_should_less_100": "Total weight sum should be less than 100",
 		"add_new_category": "Add new category",
 		"new_evaluation_form_added_successfully" : "New evaluation form has been added successfully",
-		"category_name": "Category name"
+		"category_name": "Category name",
+		"interview_form": "Interview Form",
+		"rating_scale": "Rating Scale",
+		"prev_excellent": "Excellent (E)",
+		"prev_good": "Good (G)",
+		"prev_fair": "Fair (F)",
+		"prev_poor": "Poor (P)",
+		"standard_evaluation_form_preview": "Standard Evaluation Form Preview",
+		"exit_preview": "Exit Preview"
 	},
 	"landing": {},
 	"page": {}
