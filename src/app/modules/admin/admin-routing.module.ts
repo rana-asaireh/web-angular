@@ -4,6 +4,8 @@ import { UsersComponent } from './users/users.component';
 import UsersRoutes from './users/users-routes';
 import DropdownRoutes from './dropdown-values/dropdown-values-routes';
 import { DropdownValuesComponent } from './dropdown-values/dropdown-values.component';
+import { SettingsComponent } from './settings/settings.component';
+import SettingsRoute from './settings/settings-routes';
 
 const routes: Routes = [
 	{
@@ -15,6 +17,11 @@ const routes: Routes = [
 		path: 'dropdown-values',
 		component: DropdownValuesComponent,
 		children: DropdownRoutes,
+	},
+	{
+		path: 'settings',
+		component: SettingsComponent,
+		children: SettingsRoute,
 	},
 ];
 

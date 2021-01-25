@@ -1,10 +1,10 @@
-<div *ngIf="section">
+<div *ngIf="section" (click)="clicked.emit()">
 	<a
-		[routerLink]="child.link"
-		routerLinkActive="active-link"
+		[routerLink]="child.children && child.children.length ? null : child.link"
 		*ngFor="let child of section.children"
-		class="text-body w-100 d-flex flex-column fs-16 text-decoration-none font-weight-bold"
+		class="text-nowrap text-body w-100 d-flex flex-column fs-16 text-decoration-none font-weight-bold"
 		(click)="toggleChild($event, child)"
+		[ngClass]="{ 'active-link': isActiveChild(child) }"
 	>
 		<div
 			class="d-flex w-100 justify-content-between"

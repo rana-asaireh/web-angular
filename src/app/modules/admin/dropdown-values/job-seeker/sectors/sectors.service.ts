@@ -14,7 +14,7 @@ export class SectorsService {
 
 	getSectorsList(options: FilterOptions): Observable<SectorsList> {
 		return this.http.get<SectorsList>(
-			`${apiPaths.admin.dropdownValues.sectors.list.replace('{type}', this.type)}?page=${options?.page || '1'}${
+			`${apiPaths.admin.dropdownValues.sectors.list.replace('{type}', this.type)}&page=${options?.page || '1'}${
 				options.name ? '&name=' + encodeURI(options.name) : ''
 			}`,
 		);

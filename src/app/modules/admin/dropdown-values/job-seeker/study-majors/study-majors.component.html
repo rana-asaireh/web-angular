@@ -1,0 +1,49 @@
+<div class="w-100 h-100 bg-white">
+	<div class="w-100 d-flex align-items-center justify-content-between page-head p-4">
+		<h2 class="fs-20 text-capitalize m-0">
+			{{ 'settings.dropdown_values.job_seeker.study_majors.study_major' | translate }}
+		</h2>
+		<hyr-button
+			type="button"
+			[classes]="'btn btn-primary btn-block'"
+			label="settings.dropdown_values.job_seeker.study_majors.create_new"
+		>
+		</hyr-button>
+	</div>
+	<div class="px-4 py-3 border-bottom border-top">
+		<div
+			*ngIf="studyMajorsList && studyMajorsList.totalDocs"
+			class="studyMajor-list-container-header rounded-bottom mt-2 mb-2 d-flex flex-column flex-md-row justify-content-between align-items-center"
+		>
+			<div class="d-flex flex-column flex-md-row">
+				<hyr-search-bar
+					class="mt-1 mr-1"
+					(formSubmitted)="submitSearch($event)"
+					[hidFilter]="true"
+				></hyr-search-bar>
+			</div>
+		</div>
+	</div>
+	<div class="p-4" *ngIf="studyMajorsList && studyMajorsList.docs && studyMajorsList.docs.length">
+		<div class="d-flex flex-wrap align-items-start row">
+			<div class="col-4 md-col-6" *ngFor="let studyMajor of studyMajorsList.docs; index as i">
+				<hyr-list-card
+					[label]="studyMajor.name"
+					[id]="studyMajor._id"
+					(delete)="onDelete(studyMajor._id)"
+					(edit)="onEdit(studyMajor._id)"
+				></hyr-list-card>
+			</div>
+		</div>
+		<hyr-pagination
+			*ngIf="studyMajorsList.docs && studyMajorsList.totalDocs"
+			(valueChange)="changePage($event)"
+			[page]="pagination.page"
+			[collectionSize]="pagination.collectionSize"
+			[pageSize]="pagination.pageSize"
+			class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
+			[maxSize]="5"
+		></hyr-pagination>
+	</div>
+</div>
+<hyr-spinner *ngIf="loading"></hyr-spinner>

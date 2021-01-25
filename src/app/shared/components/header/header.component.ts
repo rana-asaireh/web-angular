@@ -7,7 +7,7 @@ import { CurrentUserService } from '../../services/current-user/current-user.ser
 	styleUrls: ['./header.component.scss'],
 })
 export class HeaderComponent implements OnInit {
-	isNavbarCollapsed = false;
+	isNavbarCollapsed = true;
 
 	constructor(private currentUser: CurrentUserService) {}
 

@@ -14,6 +14,7 @@ export class FormInputComponent implements OnInit, OnChanges {
 	@Output() checkboxUpdated = new EventEmitter<any>();
 	@Output() increment = new EventEmitter<any>();
 	@Output() decrement = new EventEmitter<any>();
+	@Output() fileUpdated = new EventEmitter<any>();
 	@Input() controlName: any;
 	// @Input() fArrayName = '';
 	@Input() fGroupName = '';
@@ -53,6 +54,10 @@ export class FormInputComponent implements OnInit, OnChanges {
 
 	counterInputDecremented(): void {
 		this.decrement.emit();
+	}
+
+	fileInputUpdated(event: any): void {
+		this.fileUpdated.emit(event);
 	}
 
 	ngOnInit(): void {
