@@ -76,6 +76,65 @@ export class LeftNavService {
 									},
 								],
 							},
+							{
+								title: 'Job Post ',
+								link: '/admin/dropdown-values/job-post',
+								children: [
+									{
+										title: 'Sectors ',
+										link: '/admin/dropdown-values/job-post/sectors',
+									},
+									{
+										title: 'Functional Area',
+										link: '/admin/dropdown-values/job-post/functional-areas',
+									},
+									{
+										title: 'Country & City ',
+										link: '/admin/dropdown-values/job-post/countries-and-cities',
+									},
+									{
+										title: 'Education Levels ',
+										link: '/admin/dropdown-values/job-post/education-levels',
+									},
+									/* 									{
+										title: 'Universities ',
+										link: '/admin/dropdown-values/job-post/universities',
+									}, 
+									{
+										title: 'Study Majors',
+										link: '/admin/dropdown-values/job-post/study-majors',
+									},
+									*/
+									{
+										title: 'Experience Level',
+										link: '/admin/dropdown-values/job-post/experience-level',
+									},
+									{
+										title: 'Gender',
+										link: '/admin/dropdown-values/job-post/genders',
+									},
+									{
+										title: 'Marital Status',
+										link: '/admin/dropdown-values/job-post/marital-status',
+									},
+									{
+										title: 'Visa Status',
+										link: '/admin/dropdown-values/job-post/visa-status',
+									},
+									{
+										title: 'Skills',
+										link: '/admin/dropdown-values/job-post/skills',
+									},
+									{
+										title: 'languages',
+										link: '/admin/dropdown-values/job-post/languages',
+									},
+									{
+										title: 'Benefits',
+										link: '/admin/dropdown-values/job-post/languages',
+									},
+								],
+							},
 						],
 					},
 					{
