@@ -144,7 +144,8 @@
 		"list.header_text": "evaluation forms",
 		"standard_form_label": "Standard Evaluation Form",
 		"delete_form_modal_text": "are you sure you want to delete {{form}}?",
-		"delete_form_success": "{{form}} was deleted successfully"
+		"delete_form_success": "{{form}} was deleted successfully",
+		"loading_failed_message": "failed to load content"
 	},
 	"landing": {},
 	"page": {}

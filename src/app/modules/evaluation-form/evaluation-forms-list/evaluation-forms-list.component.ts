@@ -33,9 +33,16 @@ export class EvaluationFormsListComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.loading = true;
 		this.evaluationForms.get({}).subscribe((forms: EvaluationForms) => {
+			this.loading = false;
 			this.forms = forms;
-    });
+		},(error: HttpErrorResponse) => {
+			this.loading = false;
+			this.alertType = ALERT_TYPES.ERROR;
+			this.alertMessage = this.translateService.instant('evaluation_form.loading_failed_message');
+
+		});
 	}
 	setPagination(page: number, collectionSize: number, pageSize: number): void {
 		if (this.pagination) {
