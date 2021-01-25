@@ -3,6 +3,8 @@
         {{'evaluation_form.select_category' | translate}}
     </header>
     <form [formGroup]="formGroup">
+
+        <!--Modal to add category name-->
         <ng-template #content let-modal>
             <hyr-add-category-form
                 (newCategoryAdded)="addNewCategory($event)">
