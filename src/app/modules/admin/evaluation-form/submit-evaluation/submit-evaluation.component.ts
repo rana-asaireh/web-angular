@@ -39,7 +39,6 @@ export class SubmitEvaluationComponent implements OnInit {
         // get evaluation form details
         this.evaluationForm.getItem(this.evaluationFormId).subscribe(
             data => {
-                console.log(data);
                 this.evaluationFormDetails = data;
             },
             error => {

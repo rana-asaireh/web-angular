@@ -22,7 +22,7 @@ export class CategoriesService {
             map((categories: any) => {
                 return categories.map ((item:any) => {
                     return new Checkbox({
-                        key: item._id,
+                        key: item.name.replace(/ /g,''),
                         label: item.name,
                         value: false,
                         config: {
@@ -43,7 +43,7 @@ export class CategoriesService {
         categoriesList.push( new Checkbox({
             key: categoryName.replace(/ /g,''),
             label: categoryName,
-            value: false,
+            value: true,
             config: {
                 hideTopLabel: true,
                 isCard: true

@@ -20,17 +20,29 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
     @Input() action = 'create';
     @Input() evaluationFormDetails = {name: '', categories: []};
     categoriesList = [];
+    criteriaNamesList: string[];
 
     constructor(
         private inputsGenerator: InputsGeneratorService,
         private fb: FormBuilder,
-        private categoriesService: CategoriesService) {}
+        private categoriesService: CategoriesService) {
+        this.criteriaNamesList = [];
+    }
+
+    removeSpaces(name: string): string {
+        if (name) {
+            return name.replace(/ /g,'')
+        }
+        return '';
+    }
 
     // add new category locally
     addNewCategory(categoryName: string): void {
         this.categoriesService.addNewCategory(this.categoriesList, categoryName).subscribe(
             data => {
-               this.categoriesList = data;
+                this.categoriesList = data;
+                // activate the new custom checkbox
+                document?.getElementById(this.removeSpaces(categoryName))?.click();
             },
             () => {
             }
@@ -41,7 +53,7 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
     getCategories(): void {
         this.categoriesService.getCategories().subscribe(
             data => {
-               this.categoriesList = data;
+                this.categoriesList = data;
             },
             () => {
             }
@@ -53,17 +65,20 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
     }
 
     categoryClicked(event: any): void {
+
         if (event.control.value) {
             // add new criteria form to the list
-            this.criteriaFormsList.categories.push({_id: event.input.key, name: event.input.label});
+            this.criteriaFormsList.categories.push({_id: this.removeSpaces(event.input.key), name: event.input.label});
         }
         else {
             // todo:: show alert on update category
             // remove criteria form from the list
             const index = this.criteriaFormsList.categories.findIndex((element: any) => {
-               return  element?._id === event.input.key;
+                return  this.removeSpaces(element?.name) === this.removeSpaces(event.input.key);
             })
+
             this.criteriaFormsList.categories.splice(index, 1);
+            this.evaluationFormDetails.categories.splice(index, 1);
             this.criteriaForms.removeControl(event.input.key);
         }
     }
@@ -73,10 +88,11 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
     }
 
     ngOnChanges(): void {
-        console.log(this.evaluationFormDetails);
-        this.criteriaFormsList.categories = this.evaluationFormDetails.categories.map(criteriaForm => {
+
+        // for update case
+        this.criteriaFormsList.categories = this.evaluationFormDetails.categories.map((criteriaForm: any) => {
             return {
-                _id: criteriaForm._id,
+                _id: this.removeSpaces(criteriaForm.name),
                 name: criteriaForm.name
             }
         })
@@ -84,7 +100,6 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 
     generateEvaluationFormPayload() : any {
         const criteriaListArray:any = [];
-        console.log(this.formGroup.value.criteriaForms)
 
         for (const key in this.formGroup.value.criteriaForms) {
             criteriaListArray.push(this.formGroup.value.criteriaForms[key]);

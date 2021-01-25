@@ -15,14 +15,13 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
     form: FormGroup = new FormGroup({});
     @Input() criteriaFormItem = {_id:'', name:''};
     @Input() formGroup: FormGroup = new FormGroup({ });
-    @Input() evaluationFormDetails = {};
+    @Input() evaluationFormDetails: any;
     @Input() action = 'create';
     totalCriteriaWeight: InputBase<string> = new TextBox({
         key: 'totalCriteriaWeight',
         label: 'evaluation_form.weight',
         placeholder: 'evaluation_form.weight',
         type: 'number',
-        value: '33',
         validation: {
             required: true
         },
@@ -79,14 +78,20 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
             this.generateUpdateCriteriaForm();
         }
         else {
-           this.generateCreateCriteriaForm();
+           this.initializeCriteriaForm();
         }
     }
 
+    removeSpaces(name: string): string {
+        if (name) {
+            return name.replace(/ /g,'')
+        }
+        return '';
+    }
     // get totalCriteriaWeight control for apply update
     get totalCriteriaWeightControl(): FormControl {
-        console.log(this.criteriaForms)
-        return this.criteriaForms.controls[this.criteriaFormItem._id].get('totalCriteriaWeight') as FormControl;
+
+        return this.criteriaForms.controls[this.criteriaFormItem.name.replace(/ /g,'')].get('totalCriteriaWeight') as FormControl;
     }
 
     // get criteriaCount control for apply update
@@ -102,16 +107,16 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 
     // get criterias control
     get criterias(): any {
-        return this.criteriaForms.controls[this.criteriaFormItem._id]?.get('criterias') as FormArray;
+        return this.criteriaForms.controls[this.criteriaFormItem.name.replace(/ /g,'')]?.get('criterias') as FormArray;
     }
 
     get criteriaListCount(): any {
-        return this.criteriaForms.controls[this.criteriaFormItem._id].controls.criteriaCount as FormControl;
+        return this.criteriaForms.controls[this.criteriaFormItem.name.replace(/ /g,'')].controls.criteriaCount as FormControl;
     }
 
-    // will use this for default form for create
-    generateCreateCriteriaForm(): void {
-        this.criteriaForms.addControl(this.criteriaFormItem._id,  this.fb.group(
+    // initialize empty criteria form
+    initializeCriteriaForm(): void {
+        this.criteriaForms.addControl(this.criteriaFormItem.name.replace(/ /g,''),  this.fb.group(
             {
                 name: new FormControl(this.criteriaFormItem.name),
                 totalCriteriaWeight: this.inputsGenerator.generateFormControl(this.totalCriteriaWeight),
@@ -123,18 +128,39 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
             }));
     }
 
+    // to get item index when select category from the side panel for update case
+    getItemIndex(): number {
+        return this.evaluationFormDetails.categories.findIndex((element: any) => {
+            return  element?.name.replace(/ /g,'') === this.criteriaFormItem.name.replace(/ /g,'');
+        })
+    }
+
+
     // build and populate update form with data
     generateUpdateCriteriaForm(): void {
-        const index = this.evaluationFormDetails.categories.findIndex((element: any) => {
-            return  element?._id === this.criteriaFormItem._id;
-        })
 
-        this.criteriaForms.addControl(this.criteriaFormItem._id,  this.fb.group(
+        // if selected category not already preselected then
+        // initialize empty criteria form with empty category schema [in update case]
+        if (this.getItemIndex() < 0) {
+            this.initializeCriteriaForm();
+            this.evaluationFormDetails.categories.push({
+                criteria: [{
+                    display_name: "",
+                    weight: null
+                }],
+                name: this.criteriaFormItem.name,
+                weight: null,
+                _id: this.removeSpaces(this.criteriaFormItem.name)
+            })
+            // this.getItemIndex();
+        }
+
+        this.criteriaForms.addControl(this.criteriaFormItem.name.replace(/ /g,''),  this.fb.group(
             {
                 name: new FormControl(this.criteriaFormItem.name),
                 totalCriteriaWeight: this.inputsGenerator.generateFormControl(this.totalCriteriaWeight),
                 criteriaCount: this.inputsGenerator.generateFormControl(this.criteriaCount),
-                criterias: this.fb.array(this.evaluationFormDetails.categories[index].criteria.map(() => {
+                criterias: this.fb.array(this.evaluationFormDetails.categories[this.getItemIndex()].criteria.map(() => {
                     return new FormGroup({
                         name: this.inputsGenerator.generateFormControl(this.criteriaName),
                         weight: this.inputsGenerator.generateFormControl(this.criteriaWeight)
@@ -142,8 +168,9 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
                 }))
             }));
 
-        this.totalCriteriaWeightControl.patchValue(this.evaluationFormDetails.categories[index].weight);
-        this.criterias.patchValue(this.evaluationFormDetails.categories[index].criteria.map(
+
+        this.totalCriteriaWeightControl.patchValue(this.evaluationFormDetails.categories[this.getItemIndex()].weight);
+        this.criterias.patchValue(this.evaluationFormDetails.categories[this.getItemIndex()].criteria.map(
             (item: any) => {
                 return {
                     name: item.display_name,

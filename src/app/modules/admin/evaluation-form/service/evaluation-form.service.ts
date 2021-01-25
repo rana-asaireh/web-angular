@@ -20,7 +20,7 @@ export class EvaluationFormService {
 
         return this.http.get(apiPaths.admin.evaluationForm.getItem.replace('{id}', id as string)).pipe(
             map((data: any) => {
-                console.log(data);
+
                 return data[0];
             })
         );
