@@ -2,8 +2,13 @@ import { Component, OnInit } from '@angular/core';
 import { Pagination } from 'src/app/shared/models/pagination.model';
 import { FilterOptions, ExperienceLevelsList } from '../../../../shared/models/experience-levels.model';
 import { ExperienceLevelsService } from './experience-levels.service';
-import { PAGINATION_INITIALS } from '../../../../shared/constants';
+import {
+	DROPDOWN_VALUES_SECTIONS_ROUTES,
+	DROPDOWN_VALUES_SECTION_TYPES,
+	PAGINATION_INITIALS,
+} from '../../../../shared/constants';
 import { DndDropEvent, DropEffect } from 'ngx-drag-drop';
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'hyr-experience-levels',
@@ -16,24 +21,37 @@ export class ExperienceLevelsComponent implements OnInit {
 	experienceLevelsList: ExperienceLevelsList | null = null;
 	searchQuery: any = {
 		name: '',
+		status: '',
 	};
-	constructor(private experienceLevelsService: ExperienceLevelsService) {}
+	type: string = '';
+	constructor(private experienceLevelsService: ExperienceLevelsService, private route: Router) {}
 
 	ngOnInit(): void {
+		this.type = this.route.url.includes(DROPDOWN_VALUES_SECTIONS_ROUTES.JOB_SEEKER)
+			? DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER
+			: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST;
+		this.loadExperienceLevels();
+	}
+	loadExperienceLevels() {
 		this.loading = true;
-		this.experienceLevelsService.getExperienceLevelsList({ page: 1 }).subscribe(
-			(res: ExperienceLevelsList) => {
-				this.loading = false;
-				this.experienceLevelsList = res;
-				this.setPagination(res.page, res.totalDocs, res.limit);
-			},
-			() => {
-				this.loading = false;
-			},
-			() => {
-				this.loading = false;
-			},
-		);
+		this.experienceLevelsService
+			.getExperienceLevelsList(
+				{ page: this.pagination.page, name: this.searchQuery.name, status: this.searchQuery.status },
+				this.type,
+			)
+			.subscribe(
+				(res: ExperienceLevelsList) => {
+					this.loading = false;
+					this.experienceLevelsList = res;
+					this.setPagination(res.page, res.totalDocs, res.limit);
+				},
+				() => {
+					this.loading = false;
+				},
+				() => {
+					this.loading = false;
+				},
+			);
 	}
 
 	setPagination(page: number, collectionSize: number, pageSize: number): void {
@@ -53,25 +71,18 @@ export class ExperienceLevelsComponent implements OnInit {
 		console.log('edit: ' + id);
 	}
 
-	submitSearch({ query }: any): void {
+	submitSearch({ query, filter }: any): void {
 		this.loading = true;
 		this.searchQuery.name = query;
-		this.experienceLevelsService.getExperienceLevelsList({ name: query }).subscribe((res: ExperienceLevelsList) => {
-			this.setPagination(1, res.totalDocs, res.limit);
-			this.experienceLevelsList = res;
-			this.loading = false;
-		});
+		this.searchQuery.status = filter;
+		this.pagination.page = 1;
+		this.loadExperienceLevels();
 	}
 
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
 		this.loading = true;
-		this.experienceLevelsService
-			.getExperienceLevelsList({ page: event, name: this.searchQuery.name })
-			.subscribe((res: ExperienceLevelsList) => {
-				this.experienceLevelsList = res;
-				this.loading = false;
-			});
+		this.loadExperienceLevels();
 	}
 
 	onDragged(item: any, list: any[], effect: DropEffect): void {

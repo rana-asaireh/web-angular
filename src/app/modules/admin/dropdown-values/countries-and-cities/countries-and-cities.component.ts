@@ -26,8 +26,14 @@ export class CountriesAndCitiesComponent implements OnInit {
 	selectedCountry: Country | null = null;
 	citiesPagination: Pagination = { ...PAGINATION_INITIALS };
 	citiesList: CitiesList | null = null;
-	countrySearchQuery = '';
-	citySearchQuery = '';
+	countrySearchQuery: any = {
+		name: '',
+		status: '',
+	};
+	citySearchQuery: any = {
+		name: '',
+		status: '',
+	};
 	type = DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER;
 
 	constructor(private countriesAndCitiesService: CountriesAndCitiesService, private route: Router) {}
@@ -42,7 +48,14 @@ export class CountriesAndCitiesComponent implements OnInit {
 	loadCountries(): void {
 		this.loading = true;
 		this.countriesAndCitiesService
-			.getCountriesList({ page: this.countriesPagination.page, name: this.countrySearchQuery }, this.type)
+			.getCountriesList(
+				{
+					page: this.countriesPagination.page,
+					name: this.countrySearchQuery.name,
+					status: this.countrySearchQuery.status,
+				},
+				this.type,
+			)
 			.subscribe(
 				(res: CountriesList) => {
 					this.loading = false;
@@ -58,8 +71,9 @@ export class CountriesAndCitiesComponent implements OnInit {
 			);
 	}
 
-	submitCountriesSearch({ query }: any): void {
-		this.countrySearchQuery = query;
+	submitCountriesSearch({ query, filter }: any): void {
+		this.countrySearchQuery.name = query;
+		this.countrySearchQuery.status = filter;
 		this.countriesPagination.page = 1;
 		this.loadCountries();
 	}
@@ -85,8 +99,9 @@ export class CountriesAndCitiesComponent implements OnInit {
 			this.countriesAndCitiesService
 				.getCitiesList(
 					{
-						page: this.citiesPagination.pageSize,
-						name: this.citySearchQuery,
+						page: this.citiesPagination.page,
+						name: this.citySearchQuery.name,
+						status: this.citySearchQuery.status,
 					},
 					this.selectedCountry?._id,
 					this.type,
@@ -106,17 +121,22 @@ export class CountriesAndCitiesComponent implements OnInit {
 				);
 		}
 	}
-	submitCitiesSearch({ query }: any): void {
-		this.citySearchQuery = query;
+	submitCitiesSearch({ query, filter }: any): void {
+		this.citySearchQuery.name = query;
+		this.citySearchQuery.status = filter;
 		this.citiesPagination.pageSize = 1;
-		this.loadCountries();
+		this.loadCountyCities();
 	}
 
 	changeCitiesPage(event: any): void {
 		if (this.selectedCountry) {
 			this.loading = true;
 			this.countriesAndCitiesService
-				.getCitiesList({ page: event, name: this.citySearchQuery }, this.selectedCountry?._id, this.type)
+				.getCitiesList(
+					{ page: event, name: this.citySearchQuery.name, status: this.citySearchQuery.status },
+					this.selectedCountry?._id,
+					this.type,
+				)
 				.subscribe((res: CitiesList) => {
 					this.citiesList = res;
 					this.loading = false;

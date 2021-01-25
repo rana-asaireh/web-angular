@@ -1,5 +1,10 @@
 import { Component, OnInit } from '@angular/core';
-import { PAGINATION_INITIALS } from 'src/app/shared/constants';
+import { Router } from '@angular/router';
+import {
+	DROPDOWN_VALUES_SECTIONS_ROUTES,
+	DROPDOWN_VALUES_SECTION_TYPES,
+	PAGINATION_INITIALS,
+} from 'src/app/shared/constants';
 import { MaritalStatusesList } from 'src/app/shared/models/marital.model';
 import { Pagination } from 'src/app/shared/models/pagination.model';
 import { MaritalStatusesService } from './marital-statuses.service';
@@ -15,24 +20,42 @@ export class MaritalStatusesComponent implements OnInit {
 	maritalStatusesList: MaritalStatusesList | null = null;
 	searchQuery: any = {
 		name: '',
+		status: '',
 	};
-	constructor(private maritalStatusesService: MaritalStatusesService) {}
+	type: string = '';
+	constructor(private maritalStatusesService: MaritalStatusesService, private route: Router) {}
 
 	ngOnInit(): void {
+		this.type = this.route.url.includes(DROPDOWN_VALUES_SECTIONS_ROUTES.JOB_SEEKER)
+			? DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER
+			: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST;
+		this.loadMaritalStatus();
+	}
+
+	loadMaritalStatus() {
 		this.loading = true;
-		this.maritalStatusesService.getMaritalStatusesList({ page: 1 }).subscribe(
-			(res: MaritalStatusesList) => {
-				this.loading = false;
-				this.maritalStatusesList = res;
-				this.setPagination(res.page, res.totalDocs, res.limit);
-			},
-			() => {
-				this.loading = false;
-			},
-			() => {
-				this.loading = false;
-			},
-		);
+		this.maritalStatusesService
+			.getMaritalStatusesList(
+				{
+					page: this.pagination.page,
+					name: this.searchQuery.name,
+					status: this.searchQuery.status,
+				},
+				this.type,
+			)
+			.subscribe(
+				(res: MaritalStatusesList) => {
+					this.loading = false;
+					this.maritalStatusesList = res;
+					this.setPagination(res.page, res.totalDocs, res.limit);
+				},
+				() => {
+					this.loading = false;
+				},
+				() => {
+					this.loading = false;
+				},
+			);
 	}
 
 	setPagination(page: number, collectionSize: number, pageSize: number): void {
@@ -52,24 +75,17 @@ export class MaritalStatusesComponent implements OnInit {
 		console.log('edit: ' + id);
 	}
 
-	submitSearch({ query }: any): void {
+	submitSearch({ query, filter }: any): void {
 		this.loading = true;
 		this.searchQuery.name = query;
-		this.maritalStatusesService.getMaritalStatusesList({ name: query }).subscribe((res: MaritalStatusesList) => {
-			this.setPagination(1, res.totalDocs, res.limit);
-			this.maritalStatusesList = res;
-			this.loading = false;
-		});
+		this.searchQuery.status = filter;
+		this.pagination.page = 1;
+		this.loadMaritalStatus();
 	}
 
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
 		this.loading = true;
-		this.maritalStatusesService
-			.getMaritalStatusesList({ page: event, name: this.searchQuery.name })
-			.subscribe((res: MaritalStatusesList) => {
-				this.maritalStatusesList = res;
-				this.loading = false;
-			});
+		this.loadMaritalStatus();
 	}
 }

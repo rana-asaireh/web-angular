@@ -78,15 +78,6 @@
 
 					<hyr-search-bar class="mt-1 mr-1" (formSubmitted)="submitCitiesSearch($event)"></hyr-search-bar>
 				</div>
-				<hyr-pagination
-					*ngIf="citiesList && citiesList.totalPages > 1"
-					(valueChange)="changeCitiesPage($event)"
-					[page]="citiesPagination.page"
-					[collectionSize]="citiesPagination.collectionSize"
-					[pageSize]="citiesPagination.pageSize"
-					class="d-flex align-items-end justify-content-end flex-fill text-capitalize mt-2"
-					[maxSize]="5"
-				></hyr-pagination>
 			</div>
 			<div class="p-4" *ngIf="citiesList && citiesList.docs && citiesList.docs.length">
 				<div

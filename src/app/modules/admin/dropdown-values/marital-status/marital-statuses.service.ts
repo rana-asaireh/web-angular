@@ -12,11 +12,13 @@ export class MaritalStatusesService {
 
 	constructor(private http: HttpClient) {}
 
-	getMaritalStatusesList(options: FilterOptions): Observable<MaritalStatusesList> {
+	getMaritalStatusesList(options: FilterOptions, type: string): Observable<MaritalStatusesList> {
 		return this.http.get<MaritalStatusesList>(
-			`${apiPaths.admin.dropdownValues.maritalStatuses.list.replace('{type}', this.type)}&page=${
+			`${apiPaths.admin.dropdownValues.maritalStatuses.list.replace('{type}', type)}&page=${
 				options?.page || '1'
-			}${options.name ? '&name=' + encodeURIComponent(options.name) : ''}`,
+			}${options.name ? '&name=' + encodeURIComponent(options.name) : ''}${
+				options.status ? '&status=' + encodeURIComponent(options.status) : ''
+			}`,
 		);
 	}
 	getSectorData(id: string): Observable<any> {

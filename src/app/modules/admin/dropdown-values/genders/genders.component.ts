@@ -2,7 +2,12 @@ import { Component, OnInit } from '@angular/core';
 import { Pagination } from 'src/app/shared/models/pagination.model';
 import { FilterOptions, Gender, GendersList } from '../../../../shared/models/genders.model';
 import { GendersService } from './genders.service';
-import { PAGINATION_INITIALS } from '../../../../shared/constants';
+import {
+	DROPDOWN_VALUES_SECTIONS_ROUTES,
+	DROPDOWN_VALUES_SECTION_TYPES,
+	PAGINATION_INITIALS,
+} from '../../../../shared/constants';
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'hyr-genders',
@@ -15,24 +20,43 @@ export class GendersComponent implements OnInit {
 	gendersList: GendersList | null = null;
 	searchQuery: any = {
 		name: '',
+		status: '',
 	};
-	constructor(private gendersService: GendersService) {}
+	type: string = '';
+
+	constructor(private gendersService: GendersService, private route: Router) {}
 
 	ngOnInit(): void {
+		this.type = this.route.url.includes(DROPDOWN_VALUES_SECTIONS_ROUTES.JOB_SEEKER)
+			? DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER
+			: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST;
+		this.loadGender();
+	}
+
+	loadGender() {
 		this.loading = true;
-		this.gendersService.getGendersList({ page: 1 }).subscribe(
-			(res: GendersList) => {
-				this.loading = false;
-				this.gendersList = res;
-				this.setPagination(res.page, res.totalDocs, res.limit);
-			},
-			() => {
-				this.loading = false;
-			},
-			() => {
-				this.loading = false;
-			},
-		);
+		this.gendersService
+			.getGendersList(
+				{
+					page: this.pagination.page,
+					name: this.searchQuery.name,
+					status: this.searchQuery.status,
+				},
+				this.type,
+			)
+			.subscribe(
+				(res: GendersList) => {
+					this.loading = false;
+					this.gendersList = res;
+					this.setPagination(res.page, res.totalDocs, res.limit);
+				},
+				() => {
+					this.loading = false;
+				},
+				() => {
+					this.loading = false;
+				},
+			);
 	}
 
 	setPagination(page: number, collectionSize: number, pageSize: number): void {
@@ -52,24 +76,15 @@ export class GendersComponent implements OnInit {
 		console.log('edit: ' + id);
 	}
 
-	submitSearch({ query }: any): void {
-		this.loading = true;
+	submitSearch({ query, filter }: any): void {
 		this.searchQuery.name = query;
-		this.gendersService.getGendersList({ name: query }).subscribe((res: GendersList) => {
-			this.setPagination(1, res.totalDocs, res.limit);
-			this.gendersList = res;
-			this.loading = false;
-		});
+		this.searchQuery.status = filter;
+		this.pagination.page = 1;
+		this.loadGender();
 	}
 
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.loading = true;
-		this.gendersService
-			.getGendersList({ page: event, name: this.searchQuery.name })
-			.subscribe((res: GendersList) => {
-				this.gendersList = res;
-				this.loading = false;
-			});
+		this.loadGender();
 	}
 }

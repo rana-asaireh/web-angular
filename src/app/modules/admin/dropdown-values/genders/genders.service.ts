@@ -8,15 +8,13 @@ import { FilterOptions, GendersList } from 'src/app/shared/models/genders.model'
 	providedIn: 'root',
 })
 export class GendersService {
-	type = 'jobseeker';
-
 	constructor(private http: HttpClient) {}
 
-	getGendersList(options: FilterOptions): Observable<GendersList> {
+	getGendersList(options: FilterOptions, type: string): Observable<GendersList> {
 		return this.http.get<GendersList>(
-			`${apiPaths.admin.dropdownValues.genders.list.replace('{type}', this.type)}&page=${options?.page || '1'}${
+			`${apiPaths.admin.dropdownValues.genders.list.replace('{type}', type)}&page=${options?.page || '1'}${
 				options.name ? '&name=' + encodeURIComponent(options.name) : ''
-			}`,
+			}${options.status ? '&status=' + encodeURIComponent(options.status) : ''}`,
 		);
 	}
 	getSectorData(id: string): Observable<any> {

@@ -8,15 +8,15 @@ import { ExperienceLevelsList, FilterOptions } from 'src/app/shared/models/exper
 	providedIn: 'root',
 })
 export class ExperienceLevelsService {
-	type = 'jobseeker';
-
 	constructor(private http: HttpClient) {}
 
-	getExperienceLevelsList(options: FilterOptions): Observable<ExperienceLevelsList> {
+	getExperienceLevelsList(options: FilterOptions, type: string): Observable<ExperienceLevelsList> {
 		return this.http.get<ExperienceLevelsList>(
-			`${apiPaths.admin.dropdownValues.experienceLevels.list.replace('{type}', this.type)}&page=${
+			`${apiPaths.admin.dropdownValues.experienceLevels.list.replace('{type}', type)}&page=${
 				options?.page || '1'
-			}${options.name ? '&name=' + encodeURIComponent(options.name) : ''}`,
+			}${options.name ? '&name=' + encodeURIComponent(options.name) : ''}${
+				options.status ? '&status=' + encodeURIComponent(options.status) : ''
+			}`,
 		);
 	}
 	getSectorData(id: string): Observable<any> {

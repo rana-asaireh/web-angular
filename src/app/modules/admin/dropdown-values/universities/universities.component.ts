@@ -15,10 +15,16 @@ export class UniversitiesComponent implements OnInit {
 	countriesPagination: Pagination = PAGINATION_INITIALS;
 	universitiesPagination: Pagination = { ...PAGINATION_INITIALS };
 	countriesList: CountriesList | null = null;
-	universitySearchQuery = '';
+	universitySearchQuery: any = {
+		name: '',
+		status: '',
+	};
 	universitiesList: UniversitiesList | null = null;
 	selectedCountry: Country | null = null;
-	countrySearchQuery: string | undefined;
+	countrySearchQuery: any = {
+		name: '',
+		status: '',
+	};
 	constructor(private universitiesService: UniversitiesService) {}
 
 	ngOnInit(): void {
@@ -28,7 +34,11 @@ export class UniversitiesComponent implements OnInit {
 	loadCountries(): void {
 		this.loading = true;
 		this.universitiesService
-			.getCountriesList({ page: this.countriesPagination.page, name: this.countrySearchQuery })
+			.getCountriesList({
+				page: this.countriesPagination.page,
+				name: this.countrySearchQuery.name,
+				status: this.universitySearchQuery.status,
+			})
 			.subscribe(
 				(res: CountriesList) => {
 					this.loading = false;
@@ -98,7 +108,11 @@ export class UniversitiesComponent implements OnInit {
 			this.loading = true;
 			this.universitiesService
 				.geUniversitiesList(
-					{ page: this.universitiesPagination.page, name: this.universitySearchQuery },
+					{
+						page: this.universitiesPagination.page,
+						name: this.universitySearchQuery.name,
+						status: this.universitySearchQuery.status,
+					},
 					this.selectedCountry._id,
 				)
 				.subscribe(
