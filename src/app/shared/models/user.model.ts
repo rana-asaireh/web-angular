@@ -34,9 +34,8 @@ export interface Roles {
 export interface Role {
 	_id: string;
 	name: string;
-	permissions: any
+	permissions: any;
 	deleted: boolean;
-	
 }
 
 export interface FilterOptions {
@@ -53,4 +52,9 @@ export enum FilterStatusOptions {
 
 export interface RouteParams {
 	_id: string;
+}
+
+export interface UserData {
+	user: User;
+	token: string;
 }
