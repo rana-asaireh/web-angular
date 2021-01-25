@@ -10,6 +10,8 @@ export class TextBoxComponent implements OnInit {
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() inputUpdated = new EventEmitter<any>();
+	@Input() controlName: any;
+	@Input() fGroupName = '';
 
 	constructor() {
 		this.input = {
@@ -17,6 +19,7 @@ export class TextBoxComponent implements OnInit {
 			controlType: '',
 			key: '',
 			label: '',
+			placeholder: '',
 			validation: {},
 			type: '',
 			options: [],
@@ -24,9 +27,10 @@ export class TextBoxComponent implements OnInit {
 		};
 	}
 
-	keyup = (event: any) => {
-		this.inputUpdated.emit(event);
+	keyup = () => {
+		this.inputUpdated.emit({input: this.input, control: this.form.controls[this.input.key] });
 	}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+	}
 }

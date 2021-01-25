@@ -1,0 +1,11 @@
+<div class="h-100 light-shadow">
+    <header class="page-head">
+        {{'evaluation_form.create_new_evaluation_form' | translate}}
+    </header>
+    <hyr-submit-evaluation-form
+        (formSubmitted)="submitEvaluationForm($event)"
+        [isLoading]="isLoading"
+        [errorMsg]="errorMsg"
+        [successMsg]="successMsg"
+    ></hyr-submit-evaluation-form>
+</div>

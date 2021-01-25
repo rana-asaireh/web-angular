@@ -1,0 +1,18 @@
+import { NgModule } from '@angular/core';
+import { Routes, RouterModule } from '@angular/router';
+import { EvaluationFormsListComponent } from './evaluation-forms-list/evaluation-forms-list.component';
+import { SubmitEvaluationComponent } from './submit-evaluation/submit-evaluation.component';
+import { StandardEvaluationComponent } from './standard-evaluation/standard-evaluation.component';
+
+
+const routes: Routes = [
+    {path: '', component: EvaluationFormsListComponent},
+    {path: 'standard', component: StandardEvaluationComponent},
+    {path: 'submit', component: SubmitEvaluationComponent},
+];
+
+@NgModule({
+    imports: [RouterModule.forChild(routes)],
+    exports: [RouterModule]
+})
+export class EvaluationFormRoutingModule { }

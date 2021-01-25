@@ -2,16 +2,6 @@
 	"dashboard": {
 		"add_new_role": "Add new Role"
 	},
-	"jobs": {},
-	"candidates": {},
-	"call": {},
-	"centre": {},
-	"agency": {},
-	"employees": {},
-	"interview": {},
-	"registration": {},
-	"landing": {},
-	"page": {},
 	"login": {
 		"email": "Email",
 		"password": "Password",
@@ -88,7 +78,13 @@
 			"text_heading_color": "Text Heading Color",
 			"global_text_colors": "Global Text Colors",
 			"active_background_hover_color_buttons_icons_links": "Active Background, Hover Color, Buttons, Icons And Links"
-		}
+		},
+		"logo_theme": "Logo & theme",
+		"primary_color": "Primary Color",
+		"secondary_color": "Secondary Color",
+		"heading_color": "Heading Color",
+		"text_color": "Text Color",
+		"change_logo" : "Change Logo"
 	},
 	"others": {
 		"submit": "Submit",
@@ -132,5 +128,37 @@
 		"email_should_be_valid_syntax": "Email should be with a valid syntax",
 		"confirm_not_match_password": "Confirm password should match confirm password",
 		"should_match": "Should be matched with"
-	}
+	},
+
+	"jobs": {},
+	"candidates": {},
+	"call": {},
+	"centre": {},
+	"agency": {},
+	"employees": {},
+	"interview": {},
+	"registration": {},
+	"evaluation_form" : {
+		"select_category": "Select Category",
+		"add_new": "Add New",
+		"excellent": "Excellent",
+		"good": "Good",
+		"fair": "Fair",
+		"poor": "Poor",
+		"name_interview_evaluation_form": "Name of Interview Evaluation Form",
+		"enter_evaluation_name": "Enter Evaluation Name",
+		"marking_criteria": "Marking Criteria",
+		"criteria_name": "Criteria Name",
+		"criteria": "Criteria",
+		"weight": "Weight",
+		"create_new_evaluation_form": "Create New Evaluation Form",
+		"create": "Create New Evaluation Form",
+		"total_weight_should_less_100": "Total weight sum should be less than 100",
+		"add_new_category": "Add new category",
+		"new_evaluation_form_added_successfully" : "New evaluation form has been added successfully",
+		"category_name": "Category name"
+	},
+	"landing": {},
+	"page": {}
+
 }

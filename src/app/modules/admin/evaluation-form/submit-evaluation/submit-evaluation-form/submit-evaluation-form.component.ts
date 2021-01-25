@@ -1,0 +1,115 @@
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { FormBuilder, FormGroup } from '@angular/forms';
+import { InputsGeneratorService } from '../../../../../shared/components/form-inputs/services/inputs-generator.service';
+import { CategoriesService } from '../select-category/categories.service';
+import { ALERT_TYPES } from '../../../../../shared/components/alert/alert.component';
+
+@Component({
+    selector: 'hyr-submit-evaluation-form',
+    templateUrl: './submit-evaluation-form.component.html',
+    styleUrls: ['./submit-evaluation-form.component.scss']
+})
+export class SubmitEvaluationFormComponent implements OnInit {
+    formGroup: FormGroup = new FormGroup({});
+    @Output() formSubmitted = new EventEmitter<any>();
+    criteriaFormsList = {name: '', categories: [] as any};
+    alertType = ALERT_TYPES.SUCCESS;
+    @Input() isLoading = false;
+    @Input() errorMsg = '';
+    @Input() successMsg = '';
+    categoriesList = [];
+    constructor(
+        private inputsGenerator: InputsGeneratorService,
+        private fb: FormBuilder,
+        private categoriesService: CategoriesService) {}
+
+    // add new category locally
+    addNewCategory(categoryName: string): void {
+        this.categoriesService.addNewCategory(this.categoriesList, categoryName).subscribe(
+            data => {
+               this.categoriesList = data;
+            },
+            () => {
+            }
+        )
+    }
+
+    // get categories list
+    getCategories(): void {
+        this.categoriesService.getCategories().subscribe(
+            data => {
+               this.categoriesList = data;
+            },
+            () => {
+            }
+        )
+    }
+
+    get criteriaForms(): any {
+        return this.formGroup.get('criteriaForms') as FormGroup;
+    }
+
+    categoryClicked(event: any): void {
+        if (event.control.value) {
+            // add new criteria form to the list
+            this.criteriaFormsList.categories.push({_id: event.input.key, name: event.input.label});
+        }
+        else {
+            // todo:: show alert on update category
+            // remove criteria form from the list
+            const index = this.criteriaFormsList.categories.findIndex((element: any) => {
+               return  element?._id === event.input.key;
+            })
+            this.criteriaFormsList.categories.splice(index, 1);
+            this.criteriaForms.removeControl(event.input.key);
+        }
+    }
+
+    ngOnInit(): void {
+        this.getCategories();
+    }
+
+    generateEvaluationFormPayload() : any {
+        const criteriaListArray:any = [];
+        for (const key in this.formGroup.value.criteriaForms) {
+            criteriaListArray.push(this.formGroup.value.criteriaForms[key]);
+        }
+
+        let totalCount = 0;
+        criteriaListArray.map((criteriaForm: any) => {
+            totalCount =   totalCount + parseInt(criteriaForm.totalCriteriaWeight, 0);
+        })
+
+        if (totalCount <= 100) {
+            return  {
+                name: this.formGroup.value.evaluationName,
+                categories: criteriaListArray.map((criteriaForm: any) => {
+                    return {
+                        name: criteriaForm.name,
+                        weight: criteriaForm.totalCriteriaWeight,
+                        criteria: criteriaForm.criterias.map((item: any) => {
+                            return {
+                                display_name: item.name,
+                                weight: item.weight
+                            }
+                        })
+                    }
+                })
+            }
+        }
+        return {'msg' : 'totalShouldBeLessThan100'}
+    }
+    onSubmit() :void {
+        this.errorMsg = '';
+        this.successMsg = '';
+
+        if (this.generateEvaluationFormPayload().msg === 'totalShouldBeLessThan100') {
+            this.alertType = ALERT_TYPES.ERROR;
+            this.errorMsg = 'evaluation_form.total_weight_should_less_100';
+        }
+        else {
+            this.alertType = ALERT_TYPES.SUCCESS;
+            this.formSubmitted.emit(this.generateEvaluationFormPayload());
+        }
+    }
+}

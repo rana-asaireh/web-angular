@@ -35,6 +35,7 @@ export class PhoneInputComponent implements OnInit {
 			type: '',
 			options: [],
 			config: {},
+			placeholder: ''
 		};
 	}
 	ngOnInit(): void {

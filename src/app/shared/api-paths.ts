@@ -90,6 +90,9 @@ export const apiPaths = {
 				delete: environment.apiPath + '/visa-statuses?type={type}',
 			},
 		},
+		evaluationForm: {
+			create: `${environment.apiPath}/evaluation-form/`
+		}
 	},
 	files: {
 		upload: environment.apiPath + '/files/',
@@ -101,5 +104,5 @@ export const apiPaths = {
 	settings: {
 		updateTheme: environment.apiPath + '/theme-settings/',
 		getTheme: environment.apiPath + '/theme-settings/',
-	},
+	}
 };
