@@ -4,11 +4,11 @@ import { EvaluationFormsListComponent } from './evaluation-forms-list/evaluation
 import { SubmitEvaluationComponent } from './submit-evaluation/submit-evaluation.component';
 import { StandardEvaluationComponent } from './standard-evaluation/standard-evaluation.component';
 
-
 const routes: Routes = [
     {path: '', component: EvaluationFormsListComponent},
     {path: 'standard', component: StandardEvaluationComponent},
-    {path: 'submit', component: SubmitEvaluationComponent},
+    {path: 'create', component: SubmitEvaluationComponent},
+    { path: 'update/:id', component: SubmitEvaluationComponent },
 ];
 
 @NgModule({

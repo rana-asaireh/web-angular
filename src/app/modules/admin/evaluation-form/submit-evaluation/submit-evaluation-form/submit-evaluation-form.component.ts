@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '../../../../../shared/components/form-inputs/services/inputs-generator.service';
 import { CategoriesService } from '../select-category/categories.service';
@@ -9,7 +9,7 @@ import { ALERT_TYPES } from '../../../../../shared/components/alert/alert.compon
     templateUrl: './submit-evaluation-form.component.html',
     styleUrls: ['./submit-evaluation-form.component.scss']
 })
-export class SubmitEvaluationFormComponent implements OnInit {
+export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
     formGroup: FormGroup = new FormGroup({});
     @Output() formSubmitted = new EventEmitter<any>();
     criteriaFormsList = {name: '', categories: [] as any};
@@ -17,7 +17,10 @@ export class SubmitEvaluationFormComponent implements OnInit {
     @Input() isLoading = false;
     @Input() errorMsg = '';
     @Input() successMsg = '';
+    @Input() action = 'create';
+    @Input() evaluationFormDetails = {name: '', categories: []};
     categoriesList = [];
+
     constructor(
         private inputsGenerator: InputsGeneratorService,
         private fb: FormBuilder,
@@ -69,8 +72,20 @@ export class SubmitEvaluationFormComponent implements OnInit {
         this.getCategories();
     }
 
+    ngOnChanges(): void {
+        console.log(this.evaluationFormDetails);
+        this.criteriaFormsList.categories = this.evaluationFormDetails.categories.map(criteriaForm => {
+            return {
+                _id: criteriaForm._id,
+                name: criteriaForm.name
+            }
+        })
+    }
+
     generateEvaluationFormPayload() : any {
         const criteriaListArray:any = [];
+        console.log(this.formGroup.value.criteriaForms)
+
         for (const key in this.formGroup.value.criteriaForms) {
             criteriaListArray.push(this.formGroup.value.criteriaForms[key]);
         }
@@ -99,6 +114,7 @@ export class SubmitEvaluationFormComponent implements OnInit {
         }
         return {'msg' : 'totalShouldBeLessThan100'}
     }
+
     onSubmit() :void {
         this.errorMsg = '';
         this.successMsg = '';

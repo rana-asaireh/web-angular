@@ -4,6 +4,8 @@
     </header>
     <hyr-submit-evaluation-form
         (formSubmitted)="submitEvaluationForm($event)"
+        [evaluationFormDetails]="evaluationFormDetails"
+        [action]="action"
         [isLoading]="isLoading"
         [errorMsg]="errorMsg"
         [successMsg]="successMsg"

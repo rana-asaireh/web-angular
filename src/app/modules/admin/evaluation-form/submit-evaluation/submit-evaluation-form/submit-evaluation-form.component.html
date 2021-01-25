@@ -3,6 +3,7 @@
         <div class="row">
             <div class="col-12 fs-10 mb-4">
                 <hyr-form-top-section
+                    [evaluationNameVal]="evaluationFormDetails.name"
                     [formGroup]="formGroup">
                 </hyr-form-top-section>
             </div>
@@ -15,7 +16,9 @@
             </div>
             <div class="col-md-8">
                 <hyr-criteria-form
+                    [evaluationFormDetails]="evaluationFormDetails"
                     [formGroup]="formGroup"
+                    [action]="action"
                     *ngFor="let criteriaForm of criteriaFormsList.categories"
                     [criteriaFormItem]="criteriaForm"></hyr-criteria-form>
                 <hyr-alert [alertType]="alertType" [message]="errorMsg"></hyr-alert>
