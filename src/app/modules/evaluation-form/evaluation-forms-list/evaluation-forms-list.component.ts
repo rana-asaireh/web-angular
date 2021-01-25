@@ -46,8 +46,8 @@ export class EvaluationFormsListComponent implements OnInit {
 			this.pagination = PAGINATION_INITIALS;
 		}
 	}
-	async onDelete(form: EvaluationForm): Promise<void> {
-		await this.deleteModal(form);
+	onDelete(form: EvaluationForm): void {
+		this.deleteModal(form);
 	}
 	onEdit(id: string): void {
 		this.router.navigate([`admin/evaluation-form/submit/${id}`]);
@@ -70,7 +70,7 @@ export class EvaluationFormsListComponent implements OnInit {
 			this.loading = false;
 		});
 	}
-	async deleteModal(form: EvaluationForm): Promise<void> {
+	deleteModal(form: EvaluationForm): void {
 		const name = form.name;
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 
