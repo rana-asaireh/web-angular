@@ -72,7 +72,9 @@ export class SubmitEvaluationFormComponent implements OnInit {
     generateEvaluationFormPayload() : any {
         const criteriaListArray:any = [];
         for (const key in this.formGroup.value.criteriaForms) {
-            criteriaListArray.push(this.formGroup.value.criteriaForms[key]);
+            if (this.formGroup?.value?.criteriaForms) {
+                criteriaListArray.push(this.formGroup.value.criteriaForms[key]);
+            }
         }
 
         let totalCount = 0;
