@@ -1,3 +1,5 @@
+import { FilterStatusOptions } from './dropdown-values.model';
+
 export interface Language {
 	name: string;
 	_id: string;
@@ -13,4 +15,5 @@ export interface LanguagesList {
 export interface FilterOptions {
 	page?: number;
 	name?: string;
+	status?: FilterStatusOptions;
 }

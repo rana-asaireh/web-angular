@@ -12,11 +12,12 @@ export class LanguagesService {
 
 	constructor(private http: HttpClient) {}
 
-	getLanguagesList(options: FilterOptions): Observable<LanguagesList> {
+	getLanguagesList(options: FilterOptions, type: string): Observable<LanguagesList> {
 		return this.http.get<LanguagesList>(
-			`${apiPaths.admin.dropdownValues.languages.list.replace('{type}', this.type)}&page=${options?.page || '1'}${
-				options.name ? '&name=' + encodeURIComponent(options.name) : ''
-			}`,
+			`${apiPaths.admin.dropdownValues.languages.list.replace('{type}', type)}&page=
+			${options?.page || '1'}
+			${options.name ? '&name=' + encodeURIComponent(options.name) : ''}
+			${options.status ? '&status=' + encodeURIComponent(options.status) : ''}`,
 		);
 	}
 	getSectorData(id: string): Observable<any> {

@@ -1,7 +1,12 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { Pagination } from 'src/app/shared/models/pagination.model';
 import { SkillsList } from 'src/app/shared/models/skills.model';
-import { PAGINATION_INITIALS } from '../../../../shared/constants';
+import {
+	DROPDOWN_VALUES_SECTIONS_ROUTES,
+	DROPDOWN_VALUES_SECTION_TYPES,
+	PAGINATION_INITIALS,
+} from '../../../../shared/constants';
 import { SkillsService } from './skills.service';
 
 @Component({
@@ -13,18 +18,33 @@ export class SkillsComponent implements OnInit {
 	loading = false;
 	pagination: Pagination = PAGINATION_INITIALS;
 	skillsList: SkillsList | null = null;
-	searchQuery = '';
+	searchQuery: any = {
+		name: '',
+		status: '',
+	};
 	startWith = '';
-	constructor(private skillsService: SkillsService) {}
+	type: string = '';
+	constructor(private skillsService: SkillsService, private route: Router) {}
 
 	ngOnInit(): void {
+		this.type = this.route.url.includes(DROPDOWN_VALUES_SECTIONS_ROUTES.JOB_SEEKER)
+			? DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER
+			: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST;
 		this.loadSkills();
 	}
 
 	loadSkills(): void {
 		this.loading = true;
 		this.skillsService
-			.getSkillsList({ page: this.pagination.page, name: this.searchQuery, startWith: this.startWith })
+			.getSkillsList(
+				{
+					page: this.pagination.page,
+					name: this.searchQuery.name,
+					status: this.searchQuery.status,
+					startWith: this.startWith,
+				},
+				this.type,
+			)
 			.subscribe(
 				(res: SkillsList) => {
 					this.loading = false;
@@ -57,8 +77,9 @@ export class SkillsComponent implements OnInit {
 		console.log('edit: ' + id);
 	}
 
-	submitSearch({ query }: any): void {
-		this.searchQuery = query;
+	submitSearch({ query, filter }: any): void {
+		this.searchQuery.name = query;
+		this.searchQuery.status = filter;
 		this.pagination.page = 1;
 		this.loadSkills();
 	}

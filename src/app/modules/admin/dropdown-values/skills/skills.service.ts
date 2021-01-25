@@ -8,15 +8,14 @@ import { FilterOptions, SkillsList } from 'src/app/shared/models/skills.model';
 	providedIn: 'root',
 })
 export class SkillsService {
-	type = 'jobseeker';
-
 	constructor(private http: HttpClient) {}
 
-	getSkillsList(options: FilterOptions): Observable<SkillsList> {
+	getSkillsList(options: FilterOptions, type: string): Observable<SkillsList> {
 		return this.http.get<SkillsList>(
-			`${apiPaths.admin.dropdownValues.skills.list.replace('{type}', this.type)}&page=${options?.page || '1'}${
-				options.name ? '&name=' + encodeURIComponent(options.name) : ''
-			}${options.startWith ? '&start_with=' + encodeURIComponent(options.startWith) : ''}`,
+			`${apiPaths.admin.dropdownValues.skills.list.replace('{type}', type)}&page=${options?.page || '1'}
+			${options.name ? '&name=' + encodeURIComponent(options.name) : ''}
+			${options.startWith ? '&start_with=' + encodeURIComponent(options.startWith) : ''}
+			${options.status ? '&status=' + encodeURIComponent(options.status) : ''}`,
 		);
 	}
 	getSectorData(id: string): Observable<any> {

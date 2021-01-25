@@ -1,3 +1,5 @@
+import { FilterStatusOptions } from './dropdown-values.model';
+
 export interface Skill {
 	name: string;
 	_id: string;
@@ -14,4 +16,5 @@ export interface FilterOptions {
 	page?: number;
 	name?: string;
 	startWith?: string;
+	status?: FilterStatusOptions;
 }

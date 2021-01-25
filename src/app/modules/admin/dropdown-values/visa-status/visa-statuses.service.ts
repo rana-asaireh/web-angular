@@ -8,15 +8,13 @@ import { FilterOptions, VisaStatusesList } from 'src/app/shared/models/visa-stat
 	providedIn: 'root',
 })
 export class VisaStatusesService {
-	type = 'jobseeker';
-
 	constructor(private http: HttpClient) {}
 
-	getVisaStatusesList(options: FilterOptions): Observable<VisaStatusesList> {
+	getVisaStatusesList(options: FilterOptions, type: string): Observable<VisaStatusesList> {
 		return this.http.get<VisaStatusesList>(
-			`${apiPaths.admin.dropdownValues.visaStatuses.list.replace('{type}', this.type)}&page=${
-				options?.page || '1'
-			}${options.name ? '&name=' + encodeURIComponent(options.name) : ''}`,
+			`${apiPaths.admin.dropdownValues.visaStatuses.list.replace('{type}', type)}&page=${options?.page || '1'}${
+				options.name ? '&name=' + encodeURIComponent(options.name) : ''
+			}${options.status ? '&status=' + encodeURIComponent(options.status) : ''}`,
 		);
 	}
 	getSectorData(id: string): Observable<any> {
