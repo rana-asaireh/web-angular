@@ -15,7 +15,7 @@ export class SelectCategoryComponent implements OnInit, OnChanges {
     @Output() categoryClicked = new EventEmitter<any>();
     @Output() addCategoryClicked = new EventEmitter<any>();
     @Input() categoriesList = [];
-    @Input() preselectedCategories = [];
+    @Input() preselectedCategories:any = [];
 
     constructor(private inputsGenerator: InputsGeneratorService,
                 private fb: FormBuilder,
@@ -25,6 +25,8 @@ export class SelectCategoryComponent implements OnInit, OnChanges {
     ngOnInit(): void {
     }
 
+
+    // get index of criteria form name in categoriesList [update action]
     getItemIndex(keyName: string): number {
         return this.categoriesList.findIndex((element: any) => {
             return  element.key === keyName;
@@ -40,29 +42,27 @@ export class SelectCategoryComponent implements OnInit, OnChanges {
 
     ngOnChanges(): void {
 
-        // this.formGroup = this.fb.group({
-        //     list: this.fb.array([new FormGroup({
-        //         name: this.inputsGenerator.generateFormControl(this.catItem),
-        //     })])
-        // });
-
         this.formGroup = this.fb.group({
             list: this.fb.array([])
         });
 
-        // add the additional custom criteria forms names to main categories list
-        this.preselectedCategories[0].map((item = {_id: '', name: ''}) => {
-            if (this.getItemIndex(this.removeSpaces(item.name)) < 0) {
-                console.log(this.categoriesList)
-                this.categoriesService.addNewCategory(this.categoriesList, this.removeSpaces(item.name)).subscribe(
-                    data => {
-                        this.categoriesList = data;
-                    },
-                    () => {
-                    }
-                )
-            }
-        })
+        // in update case
+        if (this.categoriesList.length) {
+            // todo:: this chould be destruct when backend ready
+            // add the additional custom criteria forms names to main categories list
+            this.preselectedCategories[0].map((item = {_id: '', name: ''}) => {
+                // get index of criteria form name in categoriesList  and if not exist will add it to main cat
+                if (this.getItemIndex(this.removeSpaces(item.name)) < 0) {
+                    this.categoriesService.addNewCategory(this.categoriesList, this.removeSpaces(item.name)).subscribe(
+                        data => {
+                            this.categoriesList = data;
+                        },
+                        () => {
+                        }
+                    )
+                }
+            })
+        }
 
         // generate array of the categories that should bew  preselected for update action
         const preselectedCategoriesNames = this.preselectedCategories[0].map((item = {_id: '', name: ''}) => {
