@@ -28,7 +28,7 @@
 	</div>
 	<div class="p-4" *ngIf="skillsList && skillsList.docs && skillsList.docs.length">
 		<div class="d-flex flex-wrap align-items-start row">
-			<div class="col-4 md-col-6" *ngFor="let skill of skillsList.docs; index as i">
+			<div class="col-12 col-md-6 col-lg-4" *ngFor="let skill of skillsList.docs; index as i">
 				<hyr-list-card
 					[label]="skill.name"
 					[id]="skill._id"
@@ -44,7 +44,7 @@
 			[collectionSize]="pagination.collectionSize"
 			[pageSize]="pagination.pageSize"
 			class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
-			[maxSize]="5"
+			[maxSize]="2"
 		></hyr-pagination>
 	</div>
 </div>
