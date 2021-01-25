@@ -68,6 +68,8 @@
 		"dropdown_values.job_seeker.genders.create_new": "نشأ جديد",
 		"dropdown_values.job_seeker.skills.skill": "مهارة",
 		"dropdown_values.job_seeker.skills.create_new": "انشاء جديد",
+		"dropdown_values.job_seeker.languages.language": "لغة",
+		"dropdown_values.job_seeker.languages.create_new": "أنشاء جديد",
 		"theme": {
 			"logo_theme": "الشعار و القالب",
 			"primary_color": "اللون الاساسي",

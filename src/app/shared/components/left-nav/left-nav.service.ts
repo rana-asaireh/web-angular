@@ -70,6 +70,10 @@ export class LeftNavService {
 										title: 'Skills',
 										link: '/admin/dropdown-values/job-seeker/skills',
 									},
+									{
+										title: 'languages',
+										link: '/admin/dropdown-values/job-seeker/languages',
+									},
 								],
 							},
 						],

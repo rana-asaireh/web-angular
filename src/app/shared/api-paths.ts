@@ -95,6 +95,12 @@ export const apiPaths = {
 				create: environment.apiPath + '/skills?type={type}',
 				delete: environment.apiPath + '/skills?type={type}',
 			},
+			languages: {
+				list: environment.apiPath + '/languages?type={type}',
+				find: environment.apiPath + '/languages?type={type}',
+				create: environment.apiPath + '/languages?type={type}',
+				delete: environment.apiPath + '/languages?type={type}',
+			},
 		},
 	},
 	files: {
