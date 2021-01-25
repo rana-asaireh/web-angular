@@ -14,6 +14,7 @@ import { InputsGeneratorService } from '../form-inputs/services/inputs-generator
 export class SearchBarComponent implements OnInit {
 	@Input() isLoading = false;
 	@Input() hidFilter = false;
+	@Input() filterOptions: { id: number; key: string; value: string }[] = [];
 	@Output() formSubmitted = new EventEmitter<any>();
 
 	form: FormGroup = new FormGroup({});
@@ -36,11 +37,14 @@ export class SearchBarComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 		},
-		options: [
-			{ id: 1, key: 'all', value: '' },
-			{ id: 2, key: 'active', value: '' },
-			{ id: 3, key: 'deleted', value: '' },
-		],
+		options:
+			this.filterOptions && this.filterOptions.length
+				? this.filterOptions
+				: [
+						{ id: 1, key: 'all', value: '' },
+						{ id: 2, key: 'active', value: '' },
+						{ id: 3, key: 'deleted', value: '' },
+				  ],
 		validation: { required: false },
 	});
 	constructor(private inputsGenerator: InputsGeneratorService, public translateService: TranslateService) {}

@@ -41,3 +41,12 @@ export const LANGUAGE = {
 	AR: 'ar',
 	EN: 'en',
 };
+
+export const DROPDOWN_VALUES_SECTIONS_ROUTES = {
+	JOB_SEEKER: 'job-seeker',
+	JOB_POST: 'job-post',
+};
+export const DROPDOWN_VALUES_SECTION_TYPES = {
+	JOB_SEEKER: 'jobseeker',
+	JOB_POST: 'job_post',
+};

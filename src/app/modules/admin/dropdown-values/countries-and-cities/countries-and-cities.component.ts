@@ -7,7 +7,12 @@ import {
 	Country,
 } from '../../../../shared/models/countries-and-cities.model';
 import { CountriesAndCitiesService } from './countries-and-cities.service';
-import { PAGINATION_INITIALS } from '../../../../shared/constants';
+import {
+	DROPDOWN_VALUES_SECTIONS_ROUTES,
+	PAGINATION_INITIALS,
+	DROPDOWN_VALUES_SECTION_TYPES,
+} from '../../../../shared/constants';
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'hyr-countries-and-cities',
@@ -23,16 +28,21 @@ export class CountriesAndCitiesComponent implements OnInit {
 	citiesList: CitiesList | null = null;
 	countrySearchQuery = '';
 	citySearchQuery = '';
-	constructor(private countriesAndCitiesService: CountriesAndCitiesService) {}
+	type = DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER;
+
+	constructor(private countriesAndCitiesService: CountriesAndCitiesService, private route: Router) {}
 
 	ngOnInit(): void {
+		this.type = this.route.url.includes(DROPDOWN_VALUES_SECTIONS_ROUTES.JOB_SEEKER)
+			? DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER
+			: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST;
 		this.loadCountries();
 	}
 
 	loadCountries(): void {
 		this.loading = true;
 		this.countriesAndCitiesService
-			.getCountriesList({ page: this.countriesPagination.page, name: this.countrySearchQuery })
+			.getCountriesList({ page: this.countriesPagination.page, name: this.countrySearchQuery }, this.type)
 			.subscribe(
 				(res: CountriesList) => {
 					this.loading = false;
@@ -79,6 +89,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 						name: this.citySearchQuery,
 					},
 					this.selectedCountry?._id,
+					this.type,
 				)
 				.subscribe(
 					(res: CitiesList) => {
@@ -105,7 +116,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 		if (this.selectedCountry) {
 			this.loading = true;
 			this.countriesAndCitiesService
-				.getCitiesList({ page: event, name: this.citySearchQuery }, this.selectedCountry?._id)
+				.getCitiesList({ page: event, name: this.citySearchQuery }, this.selectedCountry?._id, this.type)
 				.subscribe((res: CitiesList) => {
 					this.citiesList = res;
 					this.loading = false;

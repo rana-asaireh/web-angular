@@ -18,11 +18,7 @@
 						</hyr-button>
 					</div>
 
-					<hyr-search-bar
-						class="mt-1 mr-1"
-						(formSubmitted)="submitCountriesSearch($event)"
-						[hidFilter]="true"
-					></hyr-search-bar>
+					<hyr-search-bar class="mt-1 mr-1" (formSubmitted)="submitCountriesSearch($event)"></hyr-search-bar>
 				</div>
 			</div>
 			<div class="p-4" *ngIf="countriesList && countriesList.docs && countriesList.docs.length">
@@ -80,7 +76,6 @@
 					<hyr-search-bar
 						class="mt-1 mr-1"
 						(formSubmitted)="submitUniversitiesSearch($event)"
-						[hidFilter]="true"
 					></hyr-search-bar>
 				</div>
 			</div>

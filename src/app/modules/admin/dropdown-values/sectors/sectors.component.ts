@@ -2,7 +2,12 @@ import { Component, OnInit } from '@angular/core';
 import { Pagination } from 'src/app/shared/models/pagination.model';
 import { FilterOptions, Sector, SectorsList } from '../../../../shared/models/sectors.model';
 import { SectorsService } from './sectors.service';
-import { PAGINATION_INITIALS } from '../../../../shared/constants';
+import {
+	DROPDOWN_VALUES_SECTIONS_ROUTES,
+	DROPDOWN_VALUES_SECTION_TYPES,
+	PAGINATION_INITIALS,
+} from '../../../../shared/constants';
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'hyr-sectors',
@@ -15,24 +20,38 @@ export class SectorsComponent implements OnInit {
 	sectorsList: SectorsList | null = null;
 	searchQuery: any = {
 		name: '',
+		status: '',
 	};
-	constructor(private sectorsService: SectorsService) {}
+	type: string = DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER;
+	constructor(private sectorsService: SectorsService, private route: Router) {}
 
 	ngOnInit(): void {
+		this.type = this.route.url.includes(DROPDOWN_VALUES_SECTIONS_ROUTES.JOB_SEEKER)
+			? DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER
+			: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST;
+		this.loadSectors();
+	}
+
+	loadSectors() {
 		this.loading = true;
-		this.sectorsService.getSectorsList({ page: 1 }).subscribe(
-			(res: SectorsList) => {
-				this.loading = false;
-				this.sectorsList = res;
-				this.setPagination(res.page, res.totalDocs, res.limit);
-			},
-			() => {
-				this.loading = false;
-			},
-			() => {
-				this.loading = false;
-			},
-		);
+		this.sectorsService
+			.getSectorsList(
+				{ page: this.pagination.page, name: this.searchQuery.name, status: this.searchQuery.status },
+				this.type,
+			)
+			.subscribe(
+				(res: SectorsList) => {
+					this.loading = false;
+					this.sectorsList = res;
+					this.setPagination(res.page, res.totalDocs, res.limit);
+				},
+				() => {
+					this.loading = false;
+				},
+				() => {
+					this.loading = false;
+				},
+			);
 	}
 
 	setPagination(page: number, collectionSize: number, pageSize: number): void {
@@ -52,24 +71,14 @@ export class SectorsComponent implements OnInit {
 		console.log('edit: ' + id);
 	}
 
-	submitSearch({ query }: any): void {
-		this.loading = true;
+	submitSearch({ query, filter }: any): void {
 		this.searchQuery.name = query;
-		this.sectorsService.getSectorsList({ name: query }).subscribe((res: SectorsList) => {
-			this.setPagination(1, res.totalDocs, res.limit);
-			this.sectorsList = res;
-			this.loading = false;
-		});
+		this.searchQuery.status = filter;
+		this.loadSectors();
 	}
 
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.loading = true;
-		this.sectorsService
-			.getSectorsList({ page: event, name: this.searchQuery.name })
-			.subscribe((res: SectorsList) => {
-				this.sectorsList = res;
-				this.loading = false;
-			});
+		this.loadSectors();
 	}
 }

@@ -8,14 +8,13 @@ import { FilterOptions, SectorsList } from 'src/app/shared/models/sectors.model'
 	providedIn: 'root',
 })
 export class SectorsService {
-	type = 'jobseeker';
-
 	constructor(private http: HttpClient) {}
 
-	getSectorsList(options: FilterOptions): Observable<SectorsList> {
+	getSectorsList(options: FilterOptions, type: string): Observable<SectorsList> {
 		return this.http.get<SectorsList>(
-			`${apiPaths.admin.dropdownValues.sectors.list.replace('{type}', this.type)}&page=${options?.page || '1'}${
-				options.name ? '&name=' + encodeURIComponent(options.name) : ''
+			`${apiPaths.admin.dropdownValues.sectors.list.replace('{type}', type)}&page=${options?.page || '1'}
+			${options.name ? '&name=' + encodeURIComponent(options.name) : ''}${
+				options.status ? '&status=' + encodeURIComponent(options.status) : ''
 			}`,
 		);
 	}

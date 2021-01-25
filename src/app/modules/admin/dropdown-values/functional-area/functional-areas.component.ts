@@ -1,8 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { Pagination } from 'src/app/shared/models/pagination.model';
 import { FunctionalAreasService } from './functional-areas.service';
-import { PAGINATION_INITIALS } from '../../../../shared/constants';
+import {
+	DROPDOWN_VALUES_SECTIONS_ROUTES,
+	DROPDOWN_VALUES_SECTION_TYPES,
+	PAGINATION_INITIALS,
+} from '../../../../shared/constants';
 import { FunctionalAreasList } from 'src/app/shared/models/functional-areas.model';
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'hyr-functional-areas',
@@ -15,24 +20,39 @@ export class FunctionalAreasComponent implements OnInit {
 	functionalAreasList: FunctionalAreasList | null = null;
 	searchQuery: any = {
 		name: '',
+		status: '',
 	};
-	constructor(private functionalAreasService: FunctionalAreasService) {}
+	type: string = DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER;
+
+	constructor(private functionalAreasService: FunctionalAreasService, private route: Router) {}
 
 	ngOnInit(): void {
+		this.type = this.route.url.includes(DROPDOWN_VALUES_SECTIONS_ROUTES.JOB_SEEKER)
+			? DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER
+			: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST;
+		this.loadFunctionalAreas();
+	}
+
+	loadFunctionalAreas() {
 		this.loading = true;
-		this.functionalAreasService.getFunctionalAreasList({ page: 1 }).subscribe(
-			(res: FunctionalAreasList) => {
-				this.loading = false;
-				this.functionalAreasList = res;
-				this.setPagination(res.page, res.totalDocs, res.limit);
-			},
-			() => {
-				this.loading = false;
-			},
-			() => {
-				this.loading = false;
-			},
-		);
+		this.functionalAreasService
+			.getFunctionalAreasList(
+				{ page: this.pagination.page, name: this.searchQuery.name, status: this.searchQuery.status },
+				this.type,
+			)
+			.subscribe(
+				(res: FunctionalAreasList) => {
+					this.loading = false;
+					this.functionalAreasList = res;
+					this.setPagination(res.page, res.totalDocs, res.limit);
+				},
+				() => {
+					this.loading = false;
+				},
+				() => {
+					this.loading = false;
+				},
+			);
 	}
 
 	setPagination(page: number, collectionSize: number, pageSize: number): void {
@@ -52,24 +72,15 @@ export class FunctionalAreasComponent implements OnInit {
 		console.log('edit: ' + id);
 	}
 
-	submitSearch({ query }: any): void {
-		this.loading = true;
+	submitSearch({ query, filter }: any): void {
 		this.searchQuery.name = query;
-		this.functionalAreasService.getFunctionalAreasList({ name: query }).subscribe((res: FunctionalAreasList) => {
-			this.setPagination(1, res.totalDocs, res.limit);
-			this.functionalAreasList = res;
-			this.loading = false;
-		});
+		this.searchQuery.status = filter;
+		this.pagination.pageSize = 1;
+		this.loadFunctionalAreas();
 	}
 
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.loading = true;
-		this.functionalAreasService
-			.getFunctionalAreasList({ page: event, name: this.searchQuery.name })
-			.subscribe((res: FunctionalAreasList) => {
-				this.functionalAreasList = res;
-				this.loading = false;
-			});
+		this.loadFunctionalAreas();
 	}
 }

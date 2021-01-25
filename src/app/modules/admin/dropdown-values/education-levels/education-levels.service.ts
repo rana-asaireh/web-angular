@@ -8,15 +8,15 @@ import { FilterOptions, EducationLevel, EducationLevelsList } from 'src/app/shar
 	providedIn: 'root',
 })
 export class EducationLevelsService {
-	type = 'jobseeker';
-
 	constructor(private http: HttpClient) {}
 
-	getEducationLevelsList(options: FilterOptions): Observable<EducationLevelsList> {
+	getEducationLevelsList(options: FilterOptions, type: string): Observable<EducationLevelsList> {
 		return this.http.get<EducationLevelsList>(
-			`${apiPaths.admin.dropdownValues.educationLevels.list.replace('{type}', this.type)}&page=${
+			`${apiPaths.admin.dropdownValues.educationLevels.list.replace('{type}', type)}&page=${
 				options?.page || '1'
-			}${options.name ? '&name=' + encodeURIComponent(options.name) : ''}`,
+			}${options.name ? '&name=' + encodeURIComponent(options.name) : ''}${
+				options.status ? '&status=' + encodeURIComponent(options.status) : ''
+			}`,
 		);
 	}
 	getSectorData(id: string): Observable<any> {

@@ -2,8 +2,13 @@ import { Component, OnInit } from '@angular/core';
 import { Pagination } from 'src/app/shared/models/pagination.model';
 import { FilterOptions, EducationLevelsList } from '../../../../shared/models/education-levels.model';
 import { EducationLevelsService } from './education-levels.service';
-import { PAGINATION_INITIALS } from '../../../../shared/constants';
+import {
+	DROPDOWN_VALUES_SECTIONS_ROUTES,
+	DROPDOWN_VALUES_SECTION_TYPES,
+	PAGINATION_INITIALS,
+} from '../../../../shared/constants';
 import { DndDropEvent, DropEffect } from 'ngx-drag-drop';
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'hyr-education-levels',
@@ -16,24 +21,38 @@ export class EducationLevelsComponent implements OnInit {
 	educationLevelsList: EducationLevelsList | null = null;
 	searchQuery: any = {
 		name: '',
+		status: '',
 	};
-	constructor(private educationLevelsService: EducationLevelsService) {}
+	type: any;
+	constructor(private educationLevelsService: EducationLevelsService, private route: Router) {}
 
 	ngOnInit(): void {
+		this.type = this.route.url.includes(DROPDOWN_VALUES_SECTIONS_ROUTES.JOB_SEEKER)
+			? DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER
+			: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST;
+		this.loadEducationLevel();
+	}
+
+	loadEducationLevel() {
 		this.loading = true;
-		this.educationLevelsService.getEducationLevelsList({ page: 1 }).subscribe(
-			(res: EducationLevelsList) => {
-				this.loading = false;
-				this.educationLevelsList = res;
-				this.setPagination(res.page, res.totalDocs, res.limit);
-			},
-			() => {
-				this.loading = false;
-			},
-			() => {
-				this.loading = false;
-			},
-		);
+		this.educationLevelsService
+			.getEducationLevelsList(
+				{ page: this.pagination.page, name: this.searchQuery.name, status: this.searchQuery.status },
+				this.type,
+			)
+			.subscribe(
+				(res: EducationLevelsList) => {
+					this.loading = false;
+					this.educationLevelsList = res;
+					this.setPagination(res.page, res.totalDocs, res.limit);
+				},
+				() => {
+					this.loading = false;
+				},
+				() => {
+					this.loading = false;
+				},
+			);
 	}
 
 	setPagination(page: number, collectionSize: number, pageSize: number): void {
@@ -53,25 +72,17 @@ export class EducationLevelsComponent implements OnInit {
 		console.log('edit: ' + id);
 	}
 
-	submitSearch({ query }: any): void {
+	submitSearch($event: { query: any; filter: FilterOptions }): void {
+		this.searchQuery.query = $event.query;
+		this.searchQuery.status = $event.filter;
 		this.loading = true;
-		this.searchQuery.name = query;
-		this.educationLevelsService.getEducationLevelsList({ name: query }).subscribe((res: EducationLevelsList) => {
-			this.setPagination(1, res.totalDocs, res.limit);
-			this.educationLevelsList = res;
-			this.loading = false;
-		});
+		this.pagination.page = 1;
+		this.loadEducationLevel();
 	}
 
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.loading = true;
-		this.educationLevelsService
-			.getEducationLevelsList({ page: event, name: this.searchQuery.name })
-			.subscribe((res: EducationLevelsList) => {
-				this.educationLevelsList = res;
-				this.loading = false;
-			});
+		this.loadEducationLevel();
 	}
 
 	onDragged(item: any, list: any[], effect: DropEffect): void {

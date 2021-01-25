@@ -8,12 +8,11 @@ import { FilterOptions, CountriesList, CitiesList } from 'src/app/shared/models/
 	providedIn: 'root',
 })
 export class CountriesAndCitiesService {
-	type = 'jobseeker';
 	constructor(private http: HttpClient) {}
 
-	getCountriesList(options: FilterOptions): Observable<CountriesList> {
+	getCountriesList(options: FilterOptions, type: string): Observable<CountriesList> {
 		return this.http.get<CountriesList>(
-			`${apiPaths.admin.dropdownValues.countries.list.replace('{type}', this.type)}&page=${options?.page || '1'}${
+			`${apiPaths.admin.dropdownValues.countries.list.replace('{type}', type)}&page=${options?.page || '1'}${
 				options.name ? '&name=' + encodeURIComponent(options.name) : ''
 			}`,
 		);
@@ -30,11 +29,11 @@ export class CountriesAndCitiesService {
 		return this.http.delete(`${apiPaths.admin.dropdownValues.cities.delete}/${id}`);
 	}
 
-	getCitiesList(options: FilterOptions, countryId: string): Observable<CountriesList> {
+	getCitiesList(options: FilterOptions, countryId: string, type: string): Observable<CountriesList> {
 		return this.http.get<CountriesList>(
 			`${apiPaths.admin.dropdownValues.cities.list
 				.replace('{country_id}', countryId)
-				.replace('{type}', this.type)}&page=${options?.page || '1'}${
+				.replace('{type}', type)}&page=${options?.page || '1'}${
 				options.name ? '&name=' + encodeURIComponent(options.name) : ''
 			}`,
 		);
