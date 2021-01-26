@@ -7,6 +7,8 @@ import { Component, OnInit } from '@angular/core';
 })
 export class StandardEvaluationFormComponent implements OnInit {
 
+  form = [{ category: 'Appearance Criteria', criteria: [{ name: 'Neatness', desc: "Consider similar job duties, similar working environment, same degree of supervisory and management responsibility" }] },
+  { category: 'Problem Solving Skills', criteria: [{ name: 'Neatness', desc: "fjiovfokmvokfmvodm" }, { name: 'Wearing Suits', desc: "fjiovfokmvokfmvodm" }] }];
   constructor() { }
 
   ngOnInit(): void {

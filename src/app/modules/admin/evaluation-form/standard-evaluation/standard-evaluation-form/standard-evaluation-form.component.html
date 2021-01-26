@@ -4,14 +4,23 @@
     </div>
 
     <div class="w-100 d-flex flex-column justify-content-center align-items-center p-5">
-        <h4 class="text-heading my-3">{{'evaluation_form.interview_form' | translate}}</h4>
-        <h4 class="text-heading my-4">{{'evaluation_form.rating_scale' | translate}}</h4>
-
-        <div class="w-100 d-flex justify-content-center">
-            <button class="btn btn-primary flex-grow-1 mr-2 rounded-0">{{'evaluation_form.prev_excellent' | translate}}</button>
-            <button class="btn btn-primary flex-grow-1 mr-2 rounded-0">{{'evaluation_form.prev_good' | translate}}</button>
-            <button class="btn btn-primary flex-grow-1 mr-2 rounded-0">{{'evaluation_form.prev_fair' | translate}}</button>
-            <button class="btn btn-primary flex-grow-1 rounded-0">{{'evaluation_form.prev_poor' | translate}}</button>
+        <div class="w-100">
+            <hyr-standard-evaluation-form-head></hyr-standard-evaluation-form-head>
         </div>
+        <form class="w-100">
+
+            <div class="w-100 mt-2" *ngFor="let obj of form">
+                
+                <hyr-standard-evaluation-form-category [category]="obj.category"></hyr-standard-evaluation-form-category>
+
+                <div *ngFor="let criObj of obj.criteria">
+                    <hr>
+                    <hyr-standard-evaluation-form-criteria [name]="criObj.name" [desc]="criObj.desc"></hyr-standard-evaluation-form-criteria>
+                </div>
+
+            </div>
+        </form>
     </div>
 </div>
+
+
