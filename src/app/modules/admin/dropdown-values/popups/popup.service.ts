@@ -1,7 +1,5 @@
-import { HttpClient } from '@angular/common/http';
-import { Injectable, Input } from '@angular/core';
-import { AbstractControl, FormGroup } from '@angular/forms';
-import { NgbModal, ModalDismissReasons, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { Injectable } from '@angular/core';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from 'src/app/shared/components/modal/modal.component';
 import { CreatePopupComponent } from './popup.component';
 
@@ -9,7 +7,7 @@ import { CreatePopupComponent } from './popup.component';
 	providedIn: 'root',
 })
 export class DropdownValuesPopupService {
-	closeResult: string = '';
+	closeResult = '';
 	constructor(private modalService: NgbModal) {}
 	openCreatePopup(
 		header: string,

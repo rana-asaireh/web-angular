@@ -89,7 +89,6 @@ export class VisaStatusesComponent implements OnInit {
 							classname: 'bg-success text-light',
 							delay: TOAST_DEFAULT_DELAY,
 						});
-						this.loadSectors();
 					},
 					() => {
 						this.loading = false;
@@ -100,10 +99,8 @@ export class VisaStatusesComponent implements OnInit {
 				);
 			});
 	}
-	loadSectors() {
-		throw new Error('Method not implemented.');
-	}
-	createNew() {
+
+	createNew(): void {
 		this.dropdownValuesPopupService
 			.openCreatePopup(this.translate.instant('setting.dropdown_values.add_new_sector'), [
 				{
@@ -116,7 +113,6 @@ export class VisaStatusesComponent implements OnInit {
 				this.sectorsService.createSector(result.name, this.type, 0).subscribe(
 					() => {
 						this.loading = false;
-						this.loadSectors();
 					},
 					() => {
 						this.loading = false;
@@ -140,7 +136,6 @@ export class VisaStatusesComponent implements OnInit {
 				this.sectorsService.updateSector(item._id, result.name, this.type, item.order).subscribe(
 					() => {
 						this.loading = false;
-						this.loadSectors();
 					},
 					() => {
 						this.loading = false;

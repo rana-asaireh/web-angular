@@ -101,7 +101,7 @@ export class BenefitsComponent implements OnInit {
 			});
 	}
 
-	createNew() {
+	createNew(): void {
 		this.dropdownValuesPopupService
 			.openCreatePopup(this.translate.instant('setting.dropdown_values.add_new_benefit'), [
 				{

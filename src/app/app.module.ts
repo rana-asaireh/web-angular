@@ -1,23 +1,23 @@
-import { BrowserModule } from '@angular/platform-browser';
+import { registerLocaleData } from '@angular/common';
+import { HttpClient, HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
+import ar from '@angular/common/locales/ar';
 import { NgModule } from '@angular/core';
+import { ReactiveFormsModule } from '@angular/forms';
+import { BrowserModule } from '@angular/platform-browser';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
+import { DndModule } from 'ngx-drag-drop';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { SharedModule } from './shared/shared.module';
-import { ReactiveFormsModule } from '@angular/forms';
 import { LayoutModule } from './layout/layout.module';
-import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
-import { HttpClient, HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
-import { CreateTranslateLoader } from './shared/services/create-translate-loader.service';
-import ar from '@angular/common/locales/ar';
-import { registerLocaleData } from '@angular/common';
-import { DndModule } from 'ngx-drag-drop';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { ToastsContainerComponent } from './shared/components/toast/toast.component';
 import { AuthInterceptor } from './shared/interceptors/auth-interceptor';
-import { ToastsContainer } from './shared/components/toast/toast.component';
+import { CreateTranslateLoader } from './shared/services/create-translate-loader.service';
+import { SharedModule } from './shared/shared.module';
 registerLocaleData(ar);
 @NgModule({
-	declarations: [AppComponent, ToastsContainer],
+	declarations: [AppComponent, ToastsContainerComponent],
 	imports: [
 		HttpClientModule,
 		BrowserModule,

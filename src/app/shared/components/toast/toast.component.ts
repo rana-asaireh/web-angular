@@ -1,5 +1,4 @@
 import { Component, TemplateRef } from '@angular/core';
-import { NgbToast } from '@ng-bootstrap/ng-bootstrap';
 import { ToastService } from '../../services/toast/toast.service';
 
 @Component({
@@ -19,12 +18,12 @@ import { ToastService } from '../../services/toast/toast.service';
 			<ng-template #text>{{ toast.textOrTpl }}</ng-template>
 		</ngb-toast>
 	`,
-	host: { '[class.ngb-toasts]': 'true' },
+	// host: { '[class.ngb-toasts]': 'true' },
 })
-export class ToastsContainer {
+export class ToastsContainerComponent {
 	constructor(public toastService: ToastService) {}
 
-	isTemplate(toast: any) {
+	isTemplate(toast: any): void {
 		return toast.textOrTpl instanceof TemplateRef;
 	}
 }

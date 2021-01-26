@@ -162,7 +162,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 		}
 	}
 
-	createNewCountry() {
+	createNewCountry(): void {
 		this.dropdownValuesPopupService
 			.openCreatePopup(this.translate.instant('setting.dropdown_values.add_new_country'), [
 				{

@@ -14,7 +14,7 @@ import { InputsGeneratorService } from 'src/app/shared/components/form-inputs/se
 })
 export class CreatePopupComponent implements OnInit {
 	modal: NgbActiveModal;
-	@Input() header: string = '';
+	@Input() header = '';
 	@Input() inputs: {
 		inputName: string;
 		inputValue: string;
@@ -83,10 +83,10 @@ export class CreatePopupComponent implements OnInit {
 		this.form = this.inputsGeneratorService.generateFormGroup(inputsArray);
 	}
 
-	onSubmit() {
+	onSubmit(): void {
 		this.closeModal();
 	}
-	closeModal() {
+	closeModal(): void {
 		this.form.markAllAsTouched();
 		setTimeout(() => {
 			if (!this.form.invalid) {
