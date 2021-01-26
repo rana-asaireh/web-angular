@@ -72,7 +72,7 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
             this.criteriaFormsList.categories.push({_id: this.removeSpaces(event.input.key), name: event.input.label});
         }
         else {
-            // todo:: show alert on update category
+            // todo:: show alert on remove category
             // remove criteria form from the list
             const index = this.criteriaFormsList.categories.findIndex((element: any) => {
                 return  this.removeSpaces(element?.name) === this.removeSpaces(event.input.key);
@@ -102,9 +102,14 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
     generateEvaluationFormPayload() : any {
         const criteriaListArray:any = [];
 
-        for (const key in this.formGroup.value.criteriaForms) {
+        const criteriaItems = Object.entries(this.formGroup.value.criteriaForms)
+        for (const [key] of criteriaItems) {
             criteriaListArray.push(this.formGroup.value.criteriaForms[key]);
         }
+        // for (const key in criteriaItems) {
+        //     console.log(key)
+        //    // criteriaListArray.push(this.formGroup.value.criteriaForms[key]);
+        // }
 
         let totalCount = 0;
         criteriaListArray.map((criteriaForm: any) => {

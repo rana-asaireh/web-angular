@@ -25,7 +25,6 @@ export class SelectCategoryComponent implements OnInit, OnChanges {
     ngOnInit(): void {
     }
 
-
     // get index of criteria form name in categoriesList [update action]
     getItemIndex(keyName: string): number {
         return this.categoriesList.findIndex((element: any) => {
@@ -48,7 +47,7 @@ export class SelectCategoryComponent implements OnInit, OnChanges {
 
         // in update case
         if (this.categoriesList.length) {
-            // todo:: this chould be destruct when backend ready
+            // todo:: this should be destruct when backend ready
             // add the additional custom criteria forms names to main categories list
             this.preselectedCategories[0].map((item = {_id: '', name: ''}) => {
                 // get index of criteria form name in categoriesList  and if not exist will add it to main cat

@@ -41,7 +41,7 @@ export class SubmitEvaluationComponent implements OnInit {
             data => {
                 this.evaluationFormDetails = data;
             },
-            error => {
+            () => {
             }
         )
     }
@@ -75,6 +75,5 @@ export class SubmitEvaluationComponent implements OnInit {
                 }
             )
         }
-
     }
 }
