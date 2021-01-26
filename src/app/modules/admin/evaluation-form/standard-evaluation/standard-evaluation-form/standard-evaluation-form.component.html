@@ -9,18 +9,17 @@
         </div>
         <form class="w-100">
 
-            <div class="w-100 mt-2" *ngFor="let obj of form">
-                
-                <hyr-standard-evaluation-form-category [category]="obj.category"></hyr-standard-evaluation-form-category>
+            <div class="w-100 mt-2" *ngFor="let obj of categories">
+
+                <hyr-standard-evaluation-form-category [category]="obj.name"></hyr-standard-evaluation-form-category>
 
                 <div *ngFor="let criObj of obj.criteria">
                     <hr>
-                    <hyr-standard-evaluation-form-criteria [name]="criObj.name" [desc]="criObj.desc"></hyr-standard-evaluation-form-criteria>
+                    <hyr-standard-evaluation-form-criteria [name]="criObj.display_name" [desc]="desc">
+                    </hyr-standard-evaluation-form-criteria>
                 </div>
 
             </div>
         </form>
     </div>
 </div>
-
-

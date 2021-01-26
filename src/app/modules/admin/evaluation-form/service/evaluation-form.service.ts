@@ -28,4 +28,14 @@ export class EvaluationFormService {
             })
         );
     }
+
+    get(id: any): Observable<any> {
+        let url = (apiPaths.admin.evaluationForm.get + "").replace("{id}", id);
+        return this.http.get(url).pipe(
+            map((data: any) => {
+
+                return data;
+            })
+        )
+    }
 }
