@@ -40,7 +40,8 @@ export const apiPaths = {
 			},
 		},
 		evaluationForm: {
-			create: `${environment.apiPath}/evaluation-form/`
+			create: `${environment.apiPath}/evaluation-form/`,
+			get: `${environment.apiPath}/evaluation-forms/{id}`
 		}
 	},
 	auth: {
