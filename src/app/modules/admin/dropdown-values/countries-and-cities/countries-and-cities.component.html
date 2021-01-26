@@ -1,7 +1,7 @@
 <div class="w-100 h-100 bg-white">
 	<!-- 	<div class="w-100 d-flex align-items-center justify-content-between page-head p-4">
 		<h2 class="fs-20 text-capitalize m-0">
-			{{ 'settings.dropdown_values.job_seeker.countries_and_cities.country_and_city' | translate }}
+			{{ 'settings.dropdown_values.country_and_city' | translate }}
 		</h2>
 	</div> -->
 	<div class="row">
@@ -12,12 +12,12 @@
 						class="d-flex flex-column flex-md-row align-items-stretch align-items-md-center justify-content-between mb-3 border-bottom pb-2"
 					>
 						<h5>
-							{{ 'settings.dropdown_values.job_seeker.countries_and_cities.country' | translate }}
+							{{ 'settings.dropdown_values.country' | translate }}
 						</h5>
 						<hyr-button
 							type="button"
 							[classes]="'btn btn-primary btn-block'"
-							label="settings.dropdown_values.job_seeker.countries_and_cities.create_new"
+							label="settings.dropdown_values.create_new"
 							(click)="createNewCountry()"
 						>
 						</hyr-button>
@@ -65,12 +65,12 @@
 						class="d-flex flex-column flex-md-row align-items-stretch align-items-md-center justify-content-between mb-3 pb-2 border-bottom"
 					>
 						<h5>
-							{{ 'settings.dropdown_values.job_seeker.countries_and_cities.city' | translate }}
+							{{ 'settings.dropdown_values.city' | translate }}
 						</h5>
 						<hyr-button
 							type="button"
 							[classes]="'btn btn-primary btn-block'"
-							label="settings.dropdown_values.job_seeker.countries_and_cities.create_new"
+							label="settings.dropdown_values.create_new"
 							(click)="createNewCountry()"
 						>
 						</hyr-button>

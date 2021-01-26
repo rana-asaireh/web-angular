@@ -8,6 +8,7 @@ import {
 	PAGINATION_INITIALS,
 } from '../../../../shared/constants';
 import { Router } from '@angular/router';
+import { DropdownValuesCreatePopupService } from '../create-popup/create-popup.service';
 
 @Component({
 	selector: 'hyr-sectors',
@@ -23,13 +24,18 @@ export class SectorsComponent implements OnInit {
 		status: '',
 	};
 	type: string = DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER;
-	constructor(private sectorsService: SectorsService, private route: Router) {}
+	constructor(
+		private sectorsService: SectorsService,
+		private route: Router,
+		private dropdownValuesCreatePopupService: DropdownValuesCreatePopupService,
+	) {}
 
 	ngOnInit(): void {
 		this.type = this.route.url.includes(DROPDOWN_VALUES_SECTIONS_ROUTES.JOB_SEEKER)
 			? DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER
 			: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST;
 		this.loadSectors();
+		this.createNew();
 	}
 
 	loadSectors(): void {
@@ -64,12 +70,16 @@ export class SectorsComponent implements OnInit {
 		}
 	}
 
+	createNew() {
+		this.dropdownValuesCreatePopupService.open('Add New Sector', ['name', 'country', 'icon'], result => {
+			console.log('result', result);
+		});
+	}
+
 	onDelete(id: string): void {
 		console.log('delete: ' + id);
 	}
-	onEdit(id: string): void {
-		console.log('edit: ' + id);
-	}
+	onEdit(id: string): void {}
 
 	submitSearch({ query, filter }: any): void {
 		this.searchQuery.name = query;

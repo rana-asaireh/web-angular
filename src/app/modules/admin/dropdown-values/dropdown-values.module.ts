@@ -19,6 +19,8 @@ import { VisaStatusesComponent } from './visa-status/visa-statuses.component';
 import { JobPostComponent } from './job-post/job-post.component';
 import { DndModule } from 'ngx-drag-drop';
 import { BenefitsComponent } from './benifts/benefits.component';
+import { CreatePopupComponent } from './create-popup/create-popup.component';
+import { ReactiveFormsModule } from '@angular/forms';
 
 @NgModule({
 	declarations: [
@@ -38,7 +40,8 @@ import { BenefitsComponent } from './benifts/benefits.component';
 		SkillsComponent,
 		LanguagesComponent,
 		BenefitsComponent,
+		CreatePopupComponent,
 	],
-	imports: [CommonModule, RouterModule, SharedModule, DndModule],
+	imports: [CommonModule, RouterModule, SharedModule, DndModule, ReactiveFormsModule],
 })
 export class DropdownValuesModule {}

@@ -1,12 +1,13 @@
 <div class="w-100 h-100 bg-white">
 	<div class="w-100 d-flex align-items-center justify-content-between page-head p-4">
 		<h2 class="fs-20 text-capitalize m-0">
-			{{ 'settings.dropdown_values.job_seeker.sectors.sector' | translate }}
+			{{ 'settings.dropdown_values.sector' | translate }}
 		</h2>
 		<hyr-button
 			type="button"
 			[classes]="'btn btn-primary btn-block'"
-			label="settings.dropdown_values.job_seeker.sectors.create_new"
+			label="settings.dropdown_values.create_new"
+			(click)="createNew()"
 		>
 		</hyr-button>
 	</div>

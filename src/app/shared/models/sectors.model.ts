@@ -26,5 +26,5 @@ export interface SectorsList {
 export interface FilterOptions {
 	page?: number;
 	name?: string;
-	status: FilterStatusOptions;
+	status?: FilterStatusOptions;
 }

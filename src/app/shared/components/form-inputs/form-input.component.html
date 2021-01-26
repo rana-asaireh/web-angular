@@ -1,34 +1,49 @@
 <div class="form-inputs-container">
-	<label [attr.for]="input.key" *ngIf="!input?.config?.hideTopLabel">{{ input['label'] | translate}}</label>
+	<label [attr.for]="input.key" *ngIf="!input?.config?.hideTopLabel">{{ input['label'] | translate }}</label>
 
 	<div [ngSwitch]="input.controlType">
-		<hyr-text-box *ngSwitchCase="'textbox'" [input]="input" [form]="form" (inputUpdated)="inputUpdated($event)"></hyr-text-box>
+		<hyr-text-box
+			*ngSwitchCase="'textbox'"
+			[input]="input"
+			[form]="form"
+			(inputUpdated)="inputUpdated($event)"
+		></hyr-text-box>
 		<hyr-dropdown *ngSwitchCase="'dropdown'" [input]="input" [form]="form"></hyr-dropdown>
 		<hyr-checkbox *ngSwitchCase="'checkbox'" [input]="input" [form]="form"></hyr-checkbox>
 		<hyr-datepicker *ngSwitchCase="'datepicker'" [input]="input" [form]="form"></hyr-datepicker>
 		<hyr-textarea *ngSwitchCase="'textarea'" [input]="input" [form]="form"></hyr-textarea>
-		<hyr-file-upload *ngSwitchCase="'file-upload'" (inputUpdated)="fileInputUpdated($event)" [input]="input" [form]="form"></hyr-file-upload>
+		<hyr-file-upload
+			*ngSwitchCase="'file-upload'"
+			(inputUpdated)="fileInputUpdated($event)"
+			[input]="input"
+			[form]="form"
+		></hyr-file-upload>
 		<hyr-phone-input *ngSwitchCase="'phone-input'" [input]="input" [form]="form"></hyr-phone-input>
 	</div>
 	<div class="error-messages text-danger fs-11">
 		<!--<div *ngIf="!isFormValid && (form.dirty || form.touched)">Form Invalid</div>-->
 		<div *ngIf="(form.dirty || form.touched) && form!.controls[input.key].errors?.email" class="my-1">
-			{{'validation.email_should_be_valid_syntax' | translate}}
+			{{ 'validation.email_should_be_valid_syntax' | translate }}
 		</div>
 		<div *ngIf="(form.dirty || form.touched) && form!.controls[input.key].errors?.required" class="my-1">
-			 {{'validation.is_required' | translate}}
+			{{ 'validation.is_required' | translate }}
 		</div>
 		<div *ngIf="(form.dirty || form.touched) && form!.controls[input.key].errors?.maxlength" class="my-1">
-			{{ input.label | translate}} {{'validation.should_less_than' | translate}} {{ input.validation?.max }}
+			{{ input.label | translate }} {{ 'validation.should_less_than' | translate }} {{ input.validation?.max }}
 		</div>
 		<div *ngIf="(form.dirty || form.touched) && form!.controls[input.key].errors?.minlength" class="my-1">
-			{{ input.label | translate}} {{'validation.should_more_than' | translate}} {{ input.validation?.min }}
+			{{ input.label | translate }} {{ 'validation.should_more_than' | translate }} {{ input.validation?.min }}
 		</div>
-		<div *ngIf="(form.dirty || form.touched) &&
+		<div
+			*ngIf="
+				(form.dirty || form.touched) &&
 				input.validation?.shouldMatch &&
 				form!.controls[input.key].value &&
-				form!.controls[input.key].value !== form!.controls[input.validation?.shouldMatch].value" class="my-1">
-			{{'validation.should_match' | translate}} {{input.validation?.shouldMatch | translate}}
+				form!.controls[input.key].value !== form!.controls[input.validation?.shouldMatch].value
+			"
+			class="my-1"
+		>
+			{{ 'validation.should_match' | translate }} {{ input.validation?.shouldMatch | translate }}
 		</div>
 	</div>
 </div>
