@@ -22,7 +22,7 @@ export class MaritalStatusesComponent implements OnInit {
 		name: '',
 		status: '',
 	};
-	type: string = '';
+	type = '';
 	constructor(private maritalStatusesService: MaritalStatusesService, private route: Router) {}
 
 	ngOnInit(): void {
@@ -32,7 +32,7 @@ export class MaritalStatusesComponent implements OnInit {
 		this.loadMaritalStatus();
 	}
 
-	loadMaritalStatus() {
+	loadMaritalStatus(): void {
 		this.loading = true;
 		this.maritalStatusesService
 			.getMaritalStatusesList(

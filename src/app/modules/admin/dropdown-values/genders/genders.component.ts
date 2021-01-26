@@ -22,7 +22,7 @@ export class GendersComponent implements OnInit {
 		name: '',
 		status: '',
 	};
-	type: string = '';
+	type = '';
 
 	constructor(private gendersService: GendersService, private route: Router) {}
 
@@ -33,7 +33,7 @@ export class GendersComponent implements OnInit {
 		this.loadGender();
 	}
 
-	loadGender() {
+	loadGender(): void {
 		this.loading = true;
 		this.gendersService
 			.getGendersList(

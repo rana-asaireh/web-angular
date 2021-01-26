@@ -32,7 +32,7 @@ export class SectorsComponent implements OnInit {
 		this.loadSectors();
 	}
 
-	loadSectors() {
+	loadSectors(): void {
 		this.loading = true;
 		this.sectorsService
 			.getSectorsList(

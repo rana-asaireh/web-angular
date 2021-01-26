@@ -23,7 +23,7 @@ export class SkillsComponent implements OnInit {
 		status: '',
 	};
 	startWith = '';
-	type: string = '';
+	type = '';
 	constructor(private skillsService: SkillsService, private route: Router) {}
 
 	ngOnInit(): void {

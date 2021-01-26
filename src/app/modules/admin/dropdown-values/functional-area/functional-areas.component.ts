@@ -33,7 +33,7 @@ export class FunctionalAreasComponent implements OnInit {
 		this.loadFunctionalAreas();
 	}
 
-	loadFunctionalAreas() {
+	loadFunctionalAreas(): void {
 		this.loading = true;
 		this.functionalAreasService
 			.getFunctionalAreasList(

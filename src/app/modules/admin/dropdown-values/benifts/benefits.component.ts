@@ -23,7 +23,7 @@ export class BenefitsComponent implements OnInit {
 		status: '',
 	};
 	startWith = '';
-	type: string = '';
+	type = '';
 	constructor(private benefitsService: BenefitsService, private route: Router) {}
 
 	ngOnInit(): void {

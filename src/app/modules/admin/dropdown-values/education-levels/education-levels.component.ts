@@ -33,7 +33,7 @@ export class EducationLevelsComponent implements OnInit {
 		this.loadEducationLevel();
 	}
 
-	loadEducationLevel() {
+	loadEducationLevel(): void {
 		this.loading = true;
 		this.educationLevelsService
 			.getEducationLevelsList(

@@ -22,7 +22,7 @@ export class VisaStatusesComponent implements OnInit {
 		name: '',
 		status: '',
 	};
-	type: string = '';
+	type = '';
 	constructor(private visaStatusesService: VisaStatusesService, private route: Router) {}
 
 	ngOnInit(): void {
@@ -31,7 +31,7 @@ export class VisaStatusesComponent implements OnInit {
 			: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST;
 		this.loadVisaStatus();
 	}
-	loadVisaStatus() {
+	loadVisaStatus(): void {
 		this.loading = true;
 		this.visaStatusesService
 			.getVisaStatusesList(

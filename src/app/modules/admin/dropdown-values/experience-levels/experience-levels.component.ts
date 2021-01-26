@@ -23,7 +23,7 @@ export class ExperienceLevelsComponent implements OnInit {
 		name: '',
 		status: '',
 	};
-	type: string = '';
+	type = '';
 	constructor(private experienceLevelsService: ExperienceLevelsService, private route: Router) {}
 
 	ngOnInit(): void {
@@ -32,7 +32,7 @@ export class ExperienceLevelsComponent implements OnInit {
 			: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST;
 		this.loadExperienceLevels();
 	}
-	loadExperienceLevels() {
+	loadExperienceLevels(): void {
 		this.loading = true;
 		this.experienceLevelsService
 			.getExperienceLevelsList(
