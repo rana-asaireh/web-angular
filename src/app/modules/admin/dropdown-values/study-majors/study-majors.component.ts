@@ -1,7 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { Pagination } from 'src/app/shared/models/pagination.model';
 import { StudyMajorsList } from 'src/app/shared/models/study-majors.model';
+import { ToastService } from 'src/app/shared/services/toast/toast.service';
 import { PAGINATION_INITIALS, TOAST_DEFAULT_DELAY } from '../../../../shared/constants';
+import { DropdownValuesPopupService } from '../popups/popup.service';
 import { StudyMajorsService } from './study-majors.service';
 
 @Component({
@@ -19,7 +21,11 @@ export class StudyMajorsComponent implements OnInit {
 
 	sectorsService: any;
 	translate: any;
-	constructor(private studyMajorsService: StudyMajorsService) {}
+	constructor(
+		private studyMajorsService: StudyMajorsService,
+		private dropdownValuesPopupService: DropdownValuesPopupService,
+		private toastService: ToastService,
+	) {}
 
 	ngOnInit(): void {
 		this.loading = true;

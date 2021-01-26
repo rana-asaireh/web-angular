@@ -1,8 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { CountriesList, Country } from 'src/app/shared/models/countries-and-cities.model';
 import { Pagination } from 'src/app/shared/models/pagination.model';
+import { ToastService } from 'src/app/shared/services/toast/toast.service';
 import { PAGINATION_INITIALS, TOAST_DEFAULT_DELAY } from '../../../../shared/constants';
 import { UniversitiesList } from '../../../../shared/models/universities.model';
+import { DropdownValuesPopupService } from '../popups/popup.service';
 import { UniversitiesService } from './universities.service';
 
 @Component({
@@ -28,7 +30,11 @@ export class UniversitiesComponent implements OnInit {
 
 	sectorsService: any;
 	translate: any;
-	constructor(private universitiesService: UniversitiesService) {}
+	constructor(
+		private universitiesService: UniversitiesService,
+		private dropdownValuesPopupService: DropdownValuesPopupService,
+		private toastService: ToastService,
+	) {}
 
 	ngOnInit(): void {
 		this.loadCountries();

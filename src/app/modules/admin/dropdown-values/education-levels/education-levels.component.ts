@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { DndDropEvent, DropEffect } from 'ngx-drag-drop';
 import { Pagination } from 'src/app/shared/models/pagination.model';
+import { ToastService } from 'src/app/shared/services/toast/toast.service';
 import {
 	DROPDOWN_VALUES_SECTIONS_ROUTES,
 	DROPDOWN_VALUES_SECTION_TYPES,
@@ -10,6 +11,7 @@ import {
 	TOAST_DEFAULT_DELAY,
 } from '../../../../shared/constants';
 import { EducationLevelsList, FilterOptions } from '../../../../shared/models/education-levels.model';
+import { DropdownValuesPopupService } from '../popups/popup.service';
 import { EducationLevelsService } from './education-levels.service';
 
 @Component({

@@ -9,6 +9,8 @@ import {
 } from 'src/app/shared/constants';
 import { MaritalStatusesList } from 'src/app/shared/models/marital.model';
 import { Pagination } from 'src/app/shared/models/pagination.model';
+import { ToastService } from 'src/app/shared/services/toast/toast.service';
+import { DropdownValuesPopupService } from '../popups/popup.service';
 import { MaritalStatusesService } from './marital-statuses.service';
 
 @Component({
