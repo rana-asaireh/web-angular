@@ -23,7 +23,7 @@ import { ToastService } from '../../services/toast/toast.service';
 export class ToastsContainerComponent {
 	constructor(public toastService: ToastService) {}
 
-	isTemplate(toast: any): void {
+	isTemplate(toast: any): boolean {
 		return toast.textOrTpl instanceof TemplateRef;
 	}
 }
