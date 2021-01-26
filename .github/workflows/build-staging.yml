@@ -1,6 +1,6 @@
 name: master-staging-ci
 
-# Run this workflow every time a new PR to repository
+# Run this workflow every time a new PR to repository.
 on:
   pull_request:
     branches:
