@@ -1,0 +1,28 @@
+import { FilterStatusOptions } from './dropdown-values.model';
+
+export interface Benefit {
+	deleted: boolean;
+	type: string;
+	_id: string;
+	name: string;
+	icon: string;
+	imageLoadError?: boolean;
+}
+export interface BenefitsList {
+	docs: Benefit[];
+	totalDocs: number;
+	limit: number;
+	totalPages: number;
+	page: number;
+	pagingCounter: number;
+	hasPrevPage: boolean;
+	hasNextPage: boolean;
+	prevPage?: any;
+	nextPage?: any;
+}
+
+export interface FilterOptions {
+	page?: number;
+	name?: string;
+	status: FilterStatusOptions;
+}

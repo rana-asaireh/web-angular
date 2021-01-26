@@ -18,6 +18,7 @@ import { UniversitiesComponent } from './universities/universities.component';
 import { VisaStatusesComponent } from './visa-status/visa-statuses.component';
 import { JobPostComponent } from './job-post/job-post.component';
 import { DndModule } from 'ngx-drag-drop';
+import { BenefitsComponent } from './benifts/benefits.component';
 
 @NgModule({
 	declarations: [
@@ -36,6 +37,7 @@ import { DndModule } from 'ngx-drag-drop';
 		VisaStatusesComponent,
 		SkillsComponent,
 		LanguagesComponent,
+		BenefitsComponent,
 	],
 	imports: [CommonModule, RouterModule, SharedModule, DndModule],
 })

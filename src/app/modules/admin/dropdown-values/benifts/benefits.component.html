@@ -1,0 +1,50 @@
+<div class="w-100 h-100 bg-white">
+	<div class="w-100 d-flex align-items-center justify-content-between page-head p-4">
+		<h2 class="fs-20 text-capitalize m-0">
+			{{ 'settings.dropdown_values.job_seeker.benefits.benefit' | translate }}
+		</h2>
+		<hyr-button
+			type="button"
+			[classes]="'btn btn-primary btn-block'"
+			label="settings.dropdown_values.job_seeker.benefits.create_new"
+		>
+		</hyr-button>
+	</div>
+	<div class="px-4 py-3 border-bottom border-top">
+		<div
+			class="benefit-list-container-header rounded-bottom mt-2 mb-2 d-flex flex-column flex-md-row justify-content-between align-items-center"
+		>
+			<div class="d-flex flex-column flex-md-row">
+				<hyr-search-bar class="mt-1 mr-1" (formSubmitted)="submitSearch($event)"></hyr-search-bar>
+			</div>
+		</div>
+	</div>
+	<div class="p-4" *ngIf="benefitsList && benefitsList.docs && benefitsList.docs.length">
+		<div class="row align-items-start">
+			<div class="col-12 col-md-6 col-lg-3 mb-4" *ngFor="let benefit of benefitsList.docs; index as i">
+				<div
+					class="card d-flex justify-content-center align-items-center"
+					(delete)="onDelete(benefit._id)"
+					(edit)="onEdit(benefit._id)"
+				>
+					<div class="image-container mb-3" *ngIf="benefit.icon && !benefit.imageLoadError">
+						<img [src]="benefit.icon" alt="" (error)="benefit.imageLoadError = true" />
+					</div>
+					<div class="font-weight-bold text-black">
+						{{ benefit.name }}
+					</div>
+				</div>
+			</div>
+		</div>
+		<hyr-pagination
+			*ngIf="benefitsList && benefitsList.totalPages > 1"
+			(valueChange)="changePage($event)"
+			[page]="pagination.page"
+			[collectionSize]="pagination.collectionSize"
+			[pageSize]="pagination.pageSize"
+			class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
+			[maxSize]="2"
+		></hyr-pagination>
+	</div>
+</div>
+<hyr-spinner *ngIf="loading"></hyr-spinner>

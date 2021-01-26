@@ -101,6 +101,12 @@ export const apiPaths = {
 				create: environment.apiPath + '/languages?type={type}',
 				delete: environment.apiPath + '/languages?type={type}',
 			},
+			benefits: {
+				list: environment.apiPath + '/benefits?type={type}',
+				find: environment.apiPath + '/benefits?type={type}',
+				create: environment.apiPath + '/benefits?type={type}',
+				delete: environment.apiPath + '/benefits?type={type}',
+			},
 		},
 	},
 	files: {

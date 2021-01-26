@@ -126,12 +126,12 @@ export class LeftNavService {
 										link: '/admin/dropdown-values/job-post/skills',
 									},
 									{
-										title: 'languages',
+										title: 'Languages',
 										link: '/admin/dropdown-values/job-post/languages',
 									},
 									{
 										title: 'Benefits',
-										link: '/admin/dropdown-values/job-post/languages',
+										link: '/admin/dropdown-values/job-post/benefits',
 									},
 								],
 							},
