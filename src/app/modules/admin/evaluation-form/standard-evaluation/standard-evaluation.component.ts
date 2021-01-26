@@ -13,7 +13,7 @@ export class StandardEvaluationComponent implements OnInit {
   ngOnInit(): void {
   }
 
-  goBack(){
+  goBack(): void{
     this.router.navigate(['../'], {relativeTo: this.route}); 
   }
 
