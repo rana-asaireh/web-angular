@@ -50,3 +50,5 @@ export const DROPDOWN_VALUES_SECTION_TYPES = {
 	JOB_SEEKER: 'jobseeker',
 	JOB_POST: 'job_post',
 };
+
+export const TOAST_DEFAULT_DELAY = 5000;

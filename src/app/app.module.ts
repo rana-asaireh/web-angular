@@ -14,9 +14,10 @@ import { registerLocaleData } from '@angular/common';
 import { DndModule } from 'ngx-drag-drop';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { AuthInterceptor } from './shared/interceptors/auth-interceptor';
+import { ToastsContainer } from './shared/components/toast/toast.component';
 registerLocaleData(ar);
 @NgModule({
-	declarations: [AppComponent],
+	declarations: [AppComponent, ToastsContainer],
 	imports: [
 		HttpClientModule,
 		BrowserModule,

@@ -5,19 +5,19 @@
 	<form (ngSubmit)="onSubmit()" class="d-flex flex-row align-content-center" [formGroup]="form">
 		<div class="d-flex flex-column w-100">
 			<hyr-form-input
-				*ngIf="inputs.indexOf('name') > -1"
+				*ngIf="inputNames.indexOf('name') > -1"
 				[input]="name"
 				[form]="form"
 				class="mb-3"
 			></hyr-form-input>
 			<hyr-form-input
-				*ngIf="inputs.indexOf('country') > -1"
+				*ngIf="inputNames.indexOf('country') > -1"
 				[input]="country"
 				[form]="form"
 				class="mb-3"
 			></hyr-form-input>
 			<hyr-form-input
-				*ngIf="inputs.indexOf('icon') > -1"
+				*ngIf="inputNames.indexOf('icon') > -1"
 				[input]="icon"
 				[form]="form"
 				class="mb-3"
@@ -30,7 +30,7 @@
 	<button type="button" class="btn btn-outline-primary" (click)="modal.dismiss(false)">
 		{{ 'others.shared.modals.cancel' | translate }}
 	</button>
-	<button type="button" ngbAutofocus class="btn btn-primary" (click)="modal.close(true)">
+	<button type="button" ngbAutofocus class="btn btn-primary" (click)="closeModal()">
 		{{ 'others.shared.modals.ok' | translate }}
 	</button>
 </div>

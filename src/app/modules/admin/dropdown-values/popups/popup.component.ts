@@ -9,13 +9,18 @@ import { InputsGeneratorService } from 'src/app/shared/components/form-inputs/se
 
 @Component({
 	selector: 'hyr-create-popup',
-	templateUrl: './create-popup.component.html',
-	styleUrls: ['./create-popup.component.scss'],
+	templateUrl: './popup.component.html',
+	styleUrls: ['./popup.component.scss'],
 })
 export class CreatePopupComponent implements OnInit {
 	modal: NgbActiveModal;
 	@Input() header: string = '';
-	@Input() inputs: string[] = [];
+	@Input() inputs: {
+		inputName: string;
+		inputValue: string;
+	}[] = [];
+
+	inputNames: string[] = [];
 
 	form: FormGroup = new FormGroup({});
 
@@ -56,10 +61,12 @@ export class CreatePopupComponent implements OnInit {
 	}
 
 	ngOnInit(): void {
+		this.inputNames = this.inputs.map(input => input.inputName);
 		const inputsArray: InputBase<any>[] = [];
-		this.inputs.forEach(inputName => {
-			switch (inputName) {
+		this.inputs.forEach(input => {
+			switch (input.inputName) {
 				case 'name':
+					this.name.value = input.inputValue;
 					inputsArray.push(this.name);
 					break;
 				case 'country':
@@ -76,5 +83,15 @@ export class CreatePopupComponent implements OnInit {
 		this.form = this.inputsGeneratorService.generateFormGroup(inputsArray);
 	}
 
-	onSubmit() {}
+	onSubmit() {
+		this.closeModal();
+	}
+	closeModal() {
+		this.form.markAllAsTouched();
+		setTimeout(() => {
+			if (!this.form.invalid) {
+				this.modal.close(this.form.value);
+			}
+		}, 0);
+	}
 }

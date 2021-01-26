@@ -6,9 +6,12 @@ import {
 	DROPDOWN_VALUES_SECTIONS_ROUTES,
 	DROPDOWN_VALUES_SECTION_TYPES,
 	PAGINATION_INITIALS,
+	TOAST_DEFAULT_DELAY,
 } from '../../../../shared/constants';
 import { Router } from '@angular/router';
-import { DropdownValuesCreatePopupService } from '../create-popup/create-popup.service';
+import { DropdownValuesPopupService } from '../popups/popup.service';
+import { TranslateService } from '@ngx-translate/core';
+import { ToastService } from 'src/app/shared/services/toast/toast.service';
 
 @Component({
 	selector: 'hyr-sectors',
@@ -27,7 +30,9 @@ export class SectorsComponent implements OnInit {
 	constructor(
 		private sectorsService: SectorsService,
 		private route: Router,
-		private dropdownValuesCreatePopupService: DropdownValuesCreatePopupService,
+		private dropdownValuesPopupService: DropdownValuesPopupService,
+		private translate: TranslateService,
+		private toastService: ToastService,
 	) {}
 
 	ngOnInit(): void {
@@ -35,7 +40,6 @@ export class SectorsComponent implements OnInit {
 			? DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER
 			: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST;
 		this.loadSectors();
-		this.createNew();
 	}
 
 	loadSectors(): void {
@@ -71,15 +75,76 @@ export class SectorsComponent implements OnInit {
 	}
 
 	createNew() {
-		this.dropdownValuesCreatePopupService.open('Add New Sector', ['name', 'country', 'icon'], result => {
-			console.log('result', result);
-		});
+		this.dropdownValuesPopupService
+			.openCreatePopup(this.translate.instant('setting.dropdown_values.add_new_sector'), [
+				{
+					inputName: 'name',
+					inputValue: '',
+				},
+			])
+			.result.then(result => {
+				this.loading = true;
+				this.sectorsService.createSector(result.name, this.type, 0).subscribe(
+					() => {
+						this.loading = false;
+						this.loadSectors();
+					},
+					() => {
+						this.loading = false;
+					},
+					() => {
+						this.loading = false;
+					},
+				);
+			});
 	}
 
-	onDelete(id: string): void {
-		console.log('delete: ' + id);
+	onEdit(sector: Sector): void {
+		this.dropdownValuesPopupService
+			.openCreatePopup('settings.dropdown_values.update_sector', [
+				{
+					inputName: 'name',
+					inputValue: sector.name,
+				},
+			])
+			.result.then(result => {
+				this.loading = true;
+				this.sectorsService.updateSector(sector._id, result.name, this.type, sector.order).subscribe(
+					() => {
+						this.loading = false;
+						this.loadSectors();
+					},
+					() => {
+						this.loading = false;
+					},
+					() => {
+						this.loading = false;
+					},
+				);
+			});
 	}
-	onEdit(id: string): void {}
+
+	onDelete(sector: Sector): void {
+		this.dropdownValuesPopupService
+			.openDeleteConfirmation('Delete Sector', 'Are you sure you want to delete this sector ?')
+			.result.then(() => {
+				this.sectorsService.deleteSector(sector._id, this.type).subscribe(
+					() => {
+						this.toastService.show('Deleted Successfully', {
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						});
+						this.loadSectors();
+					},
+					() => {
+						this.loading = false;
+					},
+					() => {
+						this.loading = false;
+					},
+				);
+			});
+	}
 
 	submitSearch({ query, filter }: any): void {
 		this.searchQuery.name = query;

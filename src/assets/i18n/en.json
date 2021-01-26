@@ -64,6 +64,8 @@
 		"dropdown_values.create_new": "Create New",
 		"dropdown_values.icon": "Icon",
 		"dropdown_values.name": "Name",
+		"dropdown_values.add_new_sector": "Add new sector",
+		"dropdown_values.update_sector": "Update sector",
 		"theme": {
 			"logo_theme": "Logo & theme",
 			"primary_color": "Primary Color",

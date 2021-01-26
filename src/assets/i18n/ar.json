@@ -63,6 +63,8 @@
 		"dropdown_values.job_seeker.benefits.create_new": "انشاء جديد",
 		"dropdown_values.icon": "ايقونة",
 		"dropdown_values.name": "الاسم",
+		"dropdown_values.add_new_sector": "اضف قسم جديد",
+		"dropdown_values.update_sector": "عدل القسم",
 		"theme": {
 			"logo_theme": "الشعار و القالب",
 			"primary_color": "اللون الاساسي",

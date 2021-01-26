@@ -19,7 +19,7 @@ import { VisaStatusesComponent } from './visa-status/visa-statuses.component';
 import { JobPostComponent } from './job-post/job-post.component';
 import { DndModule } from 'ngx-drag-drop';
 import { BenefitsComponent } from './benifts/benefits.component';
-import { CreatePopupComponent } from './create-popup/create-popup.component';
+import { CreatePopupComponent } from './popups/popup.component';
 import { ReactiveFormsModule } from '@angular/forms';
 
 @NgModule({

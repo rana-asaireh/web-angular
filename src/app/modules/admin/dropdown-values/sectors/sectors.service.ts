@@ -22,11 +22,27 @@ export class SectorsService {
 		return this.http.get(`${apiPaths.admin.dropdownValues.sectors.find}/${id}`);
 	}
 
-	createSector(data: {}): Observable<any> {
-		return this.http.post(`${apiPaths.admin.dropdownValues.sectors.create}`, data);
+	createSector(name: string, type: string, order: number): Observable<any> {
+		return this.http.post(`${apiPaths.admin.dropdownValues.sectors.create.replace('{type}', type)}`, {
+			name,
+			type,
+			order,
+		});
+	}
+	updateSector(id: string, name: string, type: string, order: number): Observable<any> {
+		return this.http.put(
+			`${apiPaths.admin.dropdownValues.sectors.update.replace('{id}', id).replace('{type}', type)}`,
+			{
+				name,
+				type,
+				order,
+			},
+		);
 	}
 
-	deleteSector(id: string): Observable<any> {
-		return this.http.delete(`${apiPaths.admin.dropdownValues.sectors.delete}/${id}`);
+	deleteSector(id: string, type: string): Observable<any> {
+		return this.http.delete(
+			`${apiPaths.admin.dropdownValues.sectors.delete.replace('{id}', id).replace('{type}', type)}`,
+		);
 	}
 }
