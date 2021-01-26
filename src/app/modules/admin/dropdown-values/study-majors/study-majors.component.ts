@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { Pagination } from 'src/app/shared/models/pagination.model';
-import { StudyMajorsService } from './study-majors.service';
-import { PAGINATION_INITIALS } from '../../../../shared/constants';
 import { StudyMajorsList } from 'src/app/shared/models/study-majors.model';
+import { PAGINATION_INITIALS, TOAST_DEFAULT_DELAY } from '../../../../shared/constants';
+import { StudyMajorsService } from './study-majors.service';
 
 @Component({
 	selector: 'hyr-study-majors',
@@ -16,6 +16,9 @@ export class StudyMajorsComponent implements OnInit {
 	searchQuery: any = {
 		name: '',
 	};
+
+	sectorsService: any;
+	translate: any;
 	constructor(private studyMajorsService: StudyMajorsService) {}
 
 	ngOnInit(): void {
@@ -45,11 +48,80 @@ export class StudyMajorsComponent implements OnInit {
 		}
 	}
 
-	onDelete(id: string): void {
-		console.log('delete: ' + id);
+	onDelete(item: any): void {
+		this.dropdownValuesPopupService
+			.openDeleteConfirmation('Delete Sector', 'Are you sure you want to delete this sector ?')
+			.result.then(() => {
+				this.sectorsService.deleteSector(item._id, this.type).subscribe(
+					() => {
+						this.toastService.show('Deleted Successfully', {
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						});
+						this.loadSectors();
+					},
+					() => {
+						this.loading = false;
+					},
+					() => {
+						this.loading = false;
+					},
+				);
+			});
 	}
-	onEdit(id: string): void {
-		console.log('edit: ' + id);
+	type(_id: any, type: any) {
+		throw new Error('Method not implemented.');
+	}
+	loadSectors() {
+		throw new Error('Method not implemented.');
+	}
+	createNew() {
+		this.dropdownValuesPopupService
+			.openCreatePopup(this.translate.instant('setting.dropdown_values.add_new_sector'), [
+				{
+					inputName: 'name',
+					inputValue: '',
+				},
+			])
+			.result.then((result: any) => {
+				this.loading = true;
+				this.sectorsService.createSector(result.name, this.type, 0).subscribe(
+					() => {
+						this.loading = false;
+						this.loadSectors();
+					},
+					() => {
+						this.loading = false;
+					},
+					() => {
+						this.loading = false;
+					},
+				);
+			});
+	}
+	onEdit(item: any): void {
+		this.dropdownValuesPopupService
+			.openCreatePopup('settings.dropdown_values.update_sector', [
+				{
+					inputName: 'name',
+					inputValue: item.name,
+				},
+			])
+			.result.then((result: any) => {
+				this.loading = true;
+				this.sectorsService.updateSector(item._id, result.name, this.type, item.order).subscribe(
+					() => {
+						this.loading = false;
+						this.loadSectors();
+					},
+					() => {
+						this.loading = false;
+					},
+					() => {
+						this.loading = false;
+					},
+				);
+			});
 	}
 
 	submitSearch({ query }: any): void {

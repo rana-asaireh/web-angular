@@ -36,7 +36,8 @@ export const apiPaths = {
 				list: environment.apiPath + '/countries?type={type}',
 				find: environment.apiPath + '/countries/{country_id}?type={type}',
 				create: environment.apiPath + '/countries?type={type}',
-				delete: environment.apiPath + '/countries?type={type}',
+				update: environment.apiPath + '/countries/{id}?type={type}',
+				delete: environment.apiPath + '/countries/{id}?type={type}',
 			},
 			cities: {
 				// TODO: use countries api
@@ -106,7 +107,8 @@ export const apiPaths = {
 				list: environment.apiPath + '/benefits?type={type}',
 				find: environment.apiPath + '/benefits?type={type}',
 				create: environment.apiPath + '/benefits?type={type}',
-				delete: environment.apiPath + '/benefits?type={type}',
+				update: environment.apiPath + '/benefits/{id}?type={type}',
+				delete: environment.apiPath + '/benefits/{id}?type={type}',
 			},
 		},
 	},

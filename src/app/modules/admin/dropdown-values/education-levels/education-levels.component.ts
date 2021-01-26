@@ -1,14 +1,16 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
+import { DndDropEvent, DropEffect } from 'ngx-drag-drop';
 import { Pagination } from 'src/app/shared/models/pagination.model';
-import { FilterOptions, EducationLevelsList } from '../../../../shared/models/education-levels.model';
-import { EducationLevelsService } from './education-levels.service';
 import {
 	DROPDOWN_VALUES_SECTIONS_ROUTES,
 	DROPDOWN_VALUES_SECTION_TYPES,
 	PAGINATION_INITIALS,
+	TOAST_DEFAULT_DELAY,
 } from '../../../../shared/constants';
-import { DndDropEvent, DropEffect } from 'ngx-drag-drop';
-import { Router } from '@angular/router';
+import { EducationLevelsList, FilterOptions } from '../../../../shared/models/education-levels.model';
+import { EducationLevelsService } from './education-levels.service';
 
 @Component({
 	selector: 'hyr-education-levels',
@@ -24,7 +26,15 @@ export class EducationLevelsComponent implements OnInit {
 		status: '',
 	};
 	type: any;
-	constructor(private educationLevelsService: EducationLevelsService, private route: Router) {}
+
+	sectorsService: any;
+	constructor(
+		private educationLevelsService: EducationLevelsService,
+		private route: Router,
+		private translate: TranslateService,
+		private dropdownValuesPopupService: DropdownValuesPopupService,
+		private toastService: ToastService,
+	) {}
 
 	ngOnInit(): void {
 		this.type = this.route.url.includes(DROPDOWN_VALUES_SECTIONS_ROUTES.JOB_SEEKER)
@@ -65,11 +75,77 @@ export class EducationLevelsComponent implements OnInit {
 		}
 	}
 
-	onDelete(id: string): void {
-		console.log('delete: ' + id);
+	onDelete(item: any): void {
+		this.dropdownValuesPopupService
+			.openDeleteConfirmation('Delete Sector', 'Are you sure you want to delete this sector ?')
+			.result.then(() => {
+				this.sectorsService.deleteSector(item._id, this.type).subscribe(
+					() => {
+						this.toastService.show('Deleted Successfully', {
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						});
+						this.loadSectors();
+					},
+					() => {
+						this.loading = false;
+					},
+					() => {
+						this.loading = false;
+					},
+				);
+			});
 	}
-	onEdit(id: string): void {
-		console.log('edit: ' + id);
+	loadSectors() {
+		throw new Error('Method not implemented.');
+	}
+	createNew() {
+		this.dropdownValuesPopupService
+			.openCreatePopup(this.translate.instant('setting.dropdown_values.add_new_sector'), [
+				{
+					inputName: 'name',
+					inputValue: '',
+				},
+			])
+			.result.then((result: any) => {
+				this.loading = true;
+				this.sectorsService.createSector(result.name, this.type, 0).subscribe(
+					() => {
+						this.loading = false;
+						this.loadSectors();
+					},
+					() => {
+						this.loading = false;
+					},
+					() => {
+						this.loading = false;
+					},
+				);
+			});
+	}
+	onEdit(item: any): void {
+		this.dropdownValuesPopupService
+			.openCreatePopup('settings.dropdown_values.update_sector', [
+				{
+					inputName: 'name',
+					inputValue: item.name,
+				},
+			])
+			.result.then((result: any) => {
+				this.loading = true;
+				this.sectorsService.updateSector(item._id, result.name, this.type, item.order).subscribe(
+					() => {
+						this.loading = false;
+						this.loadSectors();
+					},
+					() => {
+						this.loading = false;
+					},
+					() => {
+						this.loading = false;
+					},
+				);
+			});
 	}
 
 	submitSearch($event: { query: any; filter: FilterOptions }): void {

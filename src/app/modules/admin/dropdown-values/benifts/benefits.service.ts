@@ -17,15 +17,27 @@ export class BenefitsService {
 			${options.status ? '&status=' + encodeURIComponent(options.status) : ''}`,
 		);
 	}
-	getSectorData(id: string): Observable<any> {
-		return this.http.get(`${apiPaths.admin.dropdownValues.benefits.find}/${id}`);
+	createBenefit(name: string, type: string, order: number): Observable<any> {
+		return this.http.post(`${apiPaths.admin.dropdownValues.benefits.create.replace('{type}', type)}`, {
+			name,
+			type,
+			order,
+		});
+	}
+	updateBenefit(id: string, name: string, type: string, order: number): Observable<any> {
+		return this.http.put(
+			`${apiPaths.admin.dropdownValues.benefits.update.replace('{id}', id).replace('{type}', type)}`,
+			{
+				name,
+				type,
+				order,
+			},
+		);
 	}
 
-	createSector(data: {}): Observable<any> {
-		return this.http.post(`${apiPaths.admin.dropdownValues.benefits.create}`, data);
-	}
-
-	deleteSector(id: string): Observable<any> {
-		return this.http.delete(`${apiPaths.admin.dropdownValues.benefits.delete}/${id}`);
+	deleteBenefit(id: string, type: string): Observable<any> {
+		return this.http.delete(
+			`${apiPaths.admin.dropdownValues.benefits.delete.replace('{id}', id).replace('{type}', type)}`,
+		);
 	}
 }

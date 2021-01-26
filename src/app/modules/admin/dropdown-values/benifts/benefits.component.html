@@ -18,11 +18,17 @@
 	<div class="p-4" *ngIf="benefitsList && benefitsList.docs && benefitsList.docs.length">
 		<div class="row align-items-start">
 			<div class="col-12 col-md-6 col-lg-3 mb-4" *ngFor="let benefit of benefitsList.docs; index as i">
-				<div
-					class="card d-flex justify-content-center align-items-center"
-					(delete)="onDelete(benefit._id)"
-					(edit)="onEdit(benefit._id)"
-				>
+				<div class="card d-flex justify-content-center align-items-center">
+					<div
+						class="w-100 d-flex position-absolute user-actions justify-content-md-end justify-content-sm-start align-items-start"
+					>
+						<button (click)="onEdit(benefit)" class="btn btn-edit p-0 bg-white mr-1">
+							<span class="px-2 py-1 material-icons fs-16"> create </span>
+						</button>
+						<button (click)="onDelete(benefit)" class="btn btn-delete p-0 bg-white">
+							<span class="px-2 py-1 material-icons fs-16">delete</span>
+						</button>
+					</div>
 					<div class="image-container mb-3" *ngIf="benefit.icon && !benefit.imageLoadError">
 						<img [src]="benefit.icon" alt="" (error)="benefit.imageLoadError = true" />
 					</div>

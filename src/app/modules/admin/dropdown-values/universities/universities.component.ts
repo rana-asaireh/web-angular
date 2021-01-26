@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { Pagination } from 'src/app/shared/models/pagination.model';
-import { University, FilterOptions, UniversitiesList } from '../../../../shared/models/universities.model';
-import { UniversitiesService } from './universities.service';
-import { PAGINATION_INITIALS } from '../../../../shared/constants';
 import { CountriesList, Country } from 'src/app/shared/models/countries-and-cities.model';
+import { Pagination } from 'src/app/shared/models/pagination.model';
+import { PAGINATION_INITIALS, TOAST_DEFAULT_DELAY } from '../../../../shared/constants';
+import { UniversitiesList } from '../../../../shared/models/universities.model';
+import { UniversitiesService } from './universities.service';
 
 @Component({
 	selector: 'hyr-universities',
@@ -25,6 +25,9 @@ export class UniversitiesComponent implements OnInit {
 		name: '',
 		status: '',
 	};
+
+	sectorsService: any;
+	translate: any;
 	constructor(private universitiesService: UniversitiesService) {}
 
 	ngOnInit(): void {
@@ -85,11 +88,80 @@ export class UniversitiesComponent implements OnInit {
 		}
 	}
 
-	onDelete(id: string): void {
-		console.log('delete: ' + id);
+	onDelete(item: any): void {
+		this.dropdownValuesPopupService
+			.openDeleteConfirmation('Delete Sector', 'Are you sure you want to delete this sector ?')
+			.result.then(() => {
+				this.sectorsService.deleteSector(item._id, this.type).subscribe(
+					() => {
+						this.toastService.show('Deleted Successfully', {
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						});
+						this.loadSectors();
+					},
+					() => {
+						this.loading = false;
+					},
+					() => {
+						this.loading = false;
+					},
+				);
+			});
 	}
-	onEdit(id: string): void {
-		console.log('edit: ' + id);
+	type(_id: any, type: any) {
+		throw new Error('Method not implemented.');
+	}
+	loadSectors() {
+		throw new Error('Method not implemented.');
+	}
+	createNew() {
+		this.dropdownValuesPopupService
+			.openCreatePopup(this.translate.instant('setting.dropdown_values.add_new_sector'), [
+				{
+					inputName: 'name',
+					inputValue: '',
+				},
+			])
+			.result.then((result: any) => {
+				this.loading = true;
+				this.sectorsService.createSector(result.name, this.type, 0).subscribe(
+					() => {
+						this.loading = false;
+						this.loadSectors();
+					},
+					() => {
+						this.loading = false;
+					},
+					() => {
+						this.loading = false;
+					},
+				);
+			});
+	}
+	onEdit(item: any): void {
+		this.dropdownValuesPopupService
+			.openCreatePopup('settings.dropdown_values.update_sector', [
+				{
+					inputName: 'name',
+					inputValue: item.name,
+				},
+			])
+			.result.then((result: any) => {
+				this.loading = true;
+				this.sectorsService.updateSector(item._id, result.name, this.type, item.order).subscribe(
+					() => {
+						this.loading = false;
+						this.loadSectors();
+					},
+					() => {
+						this.loading = false;
+					},
+					() => {
+						this.loading = false;
+					},
+				);
+			});
 	}
 
 	submitUniversitiesSearch({ query }: any): void {

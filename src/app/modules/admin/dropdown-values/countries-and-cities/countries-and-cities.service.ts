@@ -1,8 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable, of } from 'rxjs';
+import { Observable } from 'rxjs';
 import { apiPaths } from 'src/app/shared/api-paths';
-import { FilterOptions, CountriesList, CitiesList } from 'src/app/shared/models/countries-and-cities.model';
+import { CountriesList, FilterOptions } from 'src/app/shared/models/countries-and-cities.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -21,12 +21,28 @@ export class CountriesAndCitiesService {
 		return this.http.get(`${apiPaths.admin.dropdownValues.cities.find}/${id}`);
 	}
 
-	createCountry(data: {}): Observable<any> {
-		return this.http.post(`${apiPaths.admin.dropdownValues.cities.create}`, data);
+	createCountry(name: string, type: string, order: number): Observable<any> {
+		return this.http.post(`${apiPaths.admin.dropdownValues.countries.create.replace('{type}', type)}`, {
+			name,
+			type,
+			order,
+		});
+	}
+	updateCountry(id: string, name: string, type: string, order: number): Observable<any> {
+		return this.http.put(
+			`${apiPaths.admin.dropdownValues.countries.update.replace('{id}', id).replace('{type}', type)}`,
+			{
+				name,
+				type,
+				order,
+			},
+		);
 	}
 
-	deleteCountry(id: string): Observable<any> {
-		return this.http.delete(`${apiPaths.admin.dropdownValues.cities.delete}/${id}`);
+	deleteCountry(id: string, type: string): Observable<any> {
+		return this.http.delete(
+			`${apiPaths.admin.dropdownValues.countries.delete.replace('{id}', id).replace('{type}', type)}`,
+		);
 	}
 
 	getCitiesList(options: FilterOptions, countryId: string, type: string): Observable<CountriesList> {

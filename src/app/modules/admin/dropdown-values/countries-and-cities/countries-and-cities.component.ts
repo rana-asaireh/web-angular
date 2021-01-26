@@ -1,18 +1,17 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
 import { Pagination } from 'src/app/shared/models/pagination.model';
-import {
-	CountriesList,
-	FilterOptions,
-	CitiesList,
-	Country,
-} from '../../../../shared/models/countries-and-cities.model';
-import { CountriesAndCitiesService } from './countries-and-cities.service';
+import { ToastService } from 'src/app/shared/services/toast/toast.service';
 import {
 	DROPDOWN_VALUES_SECTIONS_ROUTES,
-	PAGINATION_INITIALS,
 	DROPDOWN_VALUES_SECTION_TYPES,
+	PAGINATION_INITIALS,
+	TOAST_DEFAULT_DELAY,
 } from '../../../../shared/constants';
-import { Router } from '@angular/router';
+import { CitiesList, CountriesList, Country } from '../../../../shared/models/countries-and-cities.model';
+import { DropdownValuesPopupService } from '../popups/popup.service';
+import { CountriesAndCitiesService } from './countries-and-cities.service';
 
 @Component({
 	selector: 'hyr-countries-and-cities',
@@ -36,7 +35,15 @@ export class CountriesAndCitiesComponent implements OnInit {
 	};
 	type = DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER;
 
-	constructor(private countriesAndCitiesService: CountriesAndCitiesService, private route: Router) {}
+	countriesService: any;
+
+	constructor(
+		private countriesAndCitiesService: CountriesAndCitiesService,
+		private route: Router,
+		private translate: TranslateService,
+		private dropdownValuesPopupService: DropdownValuesPopupService,
+		private toastService: ToastService,
+	) {}
 
 	ngOnInit(): void {
 		this.type = this.route.url.includes(DROPDOWN_VALUES_SECTIONS_ROUTES.JOB_SEEKER)
@@ -145,8 +152,6 @@ export class CountriesAndCitiesComponent implements OnInit {
 		}
 	}
 
-	createNewCountry(): void {}
-
 	setPagination(pagination: Pagination, page: number, collectionSize: number, pageSize: number): void {
 		if (pagination) {
 			pagination.page = page;
@@ -157,10 +162,74 @@ export class CountriesAndCitiesComponent implements OnInit {
 		}
 	}
 
-	onDelete(id: string): void {
-		console.log('delete: ' + id);
+	createNewCountry() {
+		this.dropdownValuesPopupService
+			.openCreatePopup(this.translate.instant('setting.dropdown_values.add_new_country'), [
+				{
+					inputName: 'name',
+					inputValue: '',
+				},
+			])
+			.result.then((result: any) => {
+				this.loading = true;
+				this.countriesService.createSector(result.name, this.type, 0).subscribe(
+					() => {
+						this.loading = false;
+						this.loadCountries();
+					},
+					() => {
+						this.loading = false;
+					},
+					() => {
+						this.loading = false;
+					},
+				);
+			});
 	}
-	onEdit(id: string): void {
-		console.log('edit: ' + id);
+	onEditCountry(item: any): void {
+		this.dropdownValuesPopupService
+			.openCreatePopup('settings.dropdown_values.update_country', [
+				{
+					inputName: 'name',
+					inputValue: item.name,
+				},
+			])
+			.result.then((result: any) => {
+				this.loading = true;
+				this.countriesService.updateSector(item._id, result.name, this.type, item.order).subscribe(
+					() => {
+						this.loading = false;
+						this.loadCountries();
+					},
+					() => {
+						this.loading = false;
+					},
+					() => {
+						this.loading = false;
+					},
+				);
+			});
+	}
+
+	onDeleteCountry(item: any): void {
+		this.dropdownValuesPopupService
+			.openDeleteConfirmation('Delete Sector', 'Are you sure you want to delete this country ?')
+			.result.then(() => {
+				this.countriesService.deleteSector(item._id, this.type).subscribe(
+					() => {
+						this.toastService.show('Deleted Successfully', {
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						});
+						this.loadCountries();
+					},
+					() => {
+						this.loading = false;
+					},
+					() => {
+						this.loading = false;
+					},
+				);
+			});
 	}
 }

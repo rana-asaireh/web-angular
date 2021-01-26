@@ -1,17 +1,17 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
 import { Pagination } from 'src/app/shared/models/pagination.model';
-import { FilterOptions, Sector, SectorsList } from '../../../../shared/models/sectors.model';
-import { SectorsService } from './sectors.service';
+import { ToastService } from 'src/app/shared/services/toast/toast.service';
 import {
 	DROPDOWN_VALUES_SECTIONS_ROUTES,
 	DROPDOWN_VALUES_SECTION_TYPES,
 	PAGINATION_INITIALS,
 	TOAST_DEFAULT_DELAY,
 } from '../../../../shared/constants';
-import { Router } from '@angular/router';
+import { Sector, SectorsList } from '../../../../shared/models/sectors.model';
 import { DropdownValuesPopupService } from '../popups/popup.service';
-import { TranslateService } from '@ngx-translate/core';
-import { ToastService } from 'src/app/shared/services/toast/toast.service';
+import { SectorsService } from './sectors.service';
 
 @Component({
 	selector: 'hyr-sectors',
@@ -82,7 +82,7 @@ export class SectorsComponent implements OnInit {
 					inputValue: '',
 				},
 			])
-			.result.then(result => {
+			.result.then((result: any) => {
 				this.loading = true;
 				this.sectorsService.createSector(result.name, this.type, 0).subscribe(
 					() => {
@@ -107,7 +107,7 @@ export class SectorsComponent implements OnInit {
 					inputValue: sector.name,
 				},
 			])
-			.result.then(result => {
+			.result.then((result: any) => {
 				this.loading = true;
 				this.sectorsService.updateSector(sector._id, result.name, this.type, sector.order).subscribe(
 					() => {
