@@ -20,7 +20,7 @@ export class PaginationComponent implements OnChanges {
 	pageChange(event: any): void {
 		if (this.page !== event) {
 			this.page = event;
-			this.valueChange.emit(this.page + '');
+			this.valueChange.emit(this.page);
 		}
 	}
 }

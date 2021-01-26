@@ -56,6 +56,5 @@ export class SearchBarComponent implements OnInit {
 	onSubmit = async () => {
 		this.formData = this.form.value;
 		this.formSubmitted.emit(this.formData);
-		this.isLoading = true;
 	};
 }

@@ -14,7 +14,7 @@ export class FunctionalAreasService {
 
 	getFunctionalAreasList(options: FilterOptions): Observable<FunctionalAreasList> {
 		return this.http.get<FunctionalAreasList>(
-			`${apiPaths.admin.dropdownValues.functionalAreas.list.replace('{type}', this.type)}?page=${
+			`${apiPaths.admin.dropdownValues.functionalAreas.list.replace('{type}', this.type)}&page=${
 				options?.page || '1'
 			}${options.name ? '&name=' + encodeURI(options.name) : ''}`,
 		);

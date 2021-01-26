@@ -1,4 +1,5 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Event, NavigationEnd, Router } from '@angular/router';
 import { LeftNavChild, LeftNavItem } from 'src/app/shared/models/left-nav.model';
 
 @Component({
@@ -8,7 +9,8 @@ import { LeftNavChild, LeftNavItem } from 'src/app/shared/models/left-nav.model'
 })
 export class LeftNavChildComponent implements OnInit {
 	@Input() section: LeftNavItem | LeftNavChild | null = null;
-	constructor() {}
+	@Output() clicked = new EventEmitter();
+	constructor(private router: Router) {}
 
 	ngOnInit(): void {}
 
@@ -17,6 +19,21 @@ export class LeftNavChildComponent implements OnInit {
 	}
 	toggleChild($event: MouseEvent, child: LeftNavChild): void {
 		$event.stopPropagation();
-		child.expanded = !child.expanded;
+		if (child.children && child.children.length) {
+			$event.preventDefault();
+			child.expanded = !child.expanded;
+		}
 	}
+
+	isActiveChild(child: LeftNavChild): boolean {
+		return child.link === this.router.url /*  || this.thereIsActiveChild(child) */;
+	}
+
+	/* 	thereIsActiveChild(child: LeftNavChild | LeftNavItem) {
+		if (this.isWithChildren(child as LeftNavChild)) {
+			return child.children?.some(subChild => subChild.active);
+		}
+		return false;
+	}
+ */
 }

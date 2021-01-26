@@ -10,13 +10,16 @@
         [accept]="input.config?.accept ? input.config?.accept : ''"
         (uploadSuccess)="fileUploaded($event)"
         class="uploader-wrapper d-flex" [ngClass]="input.config?.bottomPreview ? '' : 'flex-column-reverse'">
+
         <!--Custom template -->
         <div class="dropzoneTemplate" id="dropzoneTemplate">
+
             <!--Single file uploader container-->
             <div class="d-flex justify-content-center align-items-center file-placeholder primary-radius primary-border"
                  *ngIf="!uploader!.files.length && !input.config?.multiple">
                 {{input['label'] | translate }}
             </div>
+
         </div>
     </ngx-awesome-uploader>
 

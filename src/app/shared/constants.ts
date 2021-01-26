@@ -33,4 +33,6 @@ export const PHONE_INPUT_INITIALS = {
 	enableAutoCountrySelect: true,
 	enablePlaceholder: true,
 	searchCountryFlag: true,
-}
+};
+
+export const DEFAULT_USER_LOGO_CLASS = 'icomoon-stander';
