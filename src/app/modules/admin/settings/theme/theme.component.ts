@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ThemeService } from './theme.service';
+import { Theme } from '../../../../shared/models/theme.model';
+import { FormGroup } from '@angular/forms';
 
 @Component({
 	selector: 'hyr-theme',
@@ -10,19 +12,18 @@ export class ThemeComponent implements OnInit {
 	isLoading = false;
 	successMsg = '';
 	errorMsg = '';
+	theme: any;
+	formGroup: FormGroup = new FormGroup({});
 
-	constructor(private themeService: ThemeService) {}
+	constructor(private themeService: ThemeService) {
+		this.themeService.getTheme().subscribe(
+			(data: Theme) => {
+				this.theme = data;
+			}
+		);
+	}
 
 	ngOnInit(): void {
-		// todo:: this should be called global on app launch
-		this.themeService.getTheme().subscribe(
-			data => {
-				console.log(data);
-			},
-			error => {
-				console.log(error);
-			},
-		);
 	}
 
 	onSubmit(themeData: any): void {
@@ -30,11 +31,15 @@ export class ThemeComponent implements OnInit {
 		this.successMsg = '';
 		this.errorMsg = '';
 
+		// get the default already added logo if not updated
+		themeData.fileName = (themeData.logo ? themeData.logo : this.theme?.logo)
+
+		console.log(themeData)
 		this.themeService.updateTheme(themeData).subscribe(
-			() => {
+			(data) => {
 				this.isLoading = false;
 				this.successMsg = 'settings.theme.theme_updated_successfully';
-				this.themeService.settingsObservableSubscriber?.next(themeData);
+				this.theme = data;
 			},
 			() => {
 				this.isLoading = false;

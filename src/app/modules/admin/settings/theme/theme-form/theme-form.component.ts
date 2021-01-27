@@ -1,24 +1,31 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '../../../../../shared/components/form-inputs/input-base';
 import { TextBox } from '../../../../../shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '../../../../../shared/components/form-inputs/services/inputs-generator.service';
 import { FileUpload } from '../../../../../shared/components/form-inputs/components/file-upload/file-upload';
+import { Theme } from '../../../../../shared/models/theme.model';
 
 @Component({
 	selector: 'hyr-theme-form',
 	templateUrl: './theme-form.component.html',
 	styleUrls: ['./theme-form.component.scss'],
 })
-export class ThemeFormComponent implements OnInit {
+export class ThemeFormComponent implements OnInit, OnChanges {
 	@Output() formSubmitted = new EventEmitter<any>();
+	@Input() theme: Theme = {
+		heading_color: '',
+		logo: '',
+		primary_color: '',
+		secondary_color: '',
+		text_color: ''
+	};
 	@Input() isLoading = false;
 	@Input() successMsg = '';
 	@Input() errorMsg = '';
-	fileName = '';
 	formGroup: FormGroup = new FormGroup({});
-	avatar: InputBase<string> = new FileUpload({
-		key: 'avatar',
+	logo: InputBase<string> = new FileUpload({
+		key: 'logo',
 		label: 'settings.theme.change_logo',
 		config: {
 			hideTopLabel: true,
@@ -65,9 +72,11 @@ export class ThemeFormComponent implements OnInit {
 			classes: 'p-0 border-0',
 		},
 	});
-	formData = { fileName: '' };
+	formData = {logo: ''};
+	uploadedLogo = '';
 
-	constructor(private inputsGenerator: InputsGeneratorService) {}
+	constructor(private inputsGenerator: InputsGeneratorService) {
+	}
 
 	ngOnInit(): void {
 		this.formGroup = this.inputsGenerator.generateFormGroup([
@@ -75,18 +84,31 @@ export class ThemeFormComponent implements OnInit {
 			this.secondaryColor,
 			this.headingColor,
 			this.textColor,
-			this.avatar,
+			this.logo,
 		]);
+	}
+
+	ngOnChanges(): void {
+		if (this.theme) {
+			console.log(this.theme)
+			this.formGroup.controls.primaryColor.setValue(this.theme.primary_color);
+			this.formGroup.controls.secondaryColor.setValue(this.theme.secondary_color);
+			this.formGroup.controls.headingColor.setValue(this.theme.heading_color);
+			this.formGroup.controls.textColor.setValue(this.theme.text_color);
+		}
 	}
 
 	// on upload file success get file name
 	fileUpdated(data: any): void {
-		this.fileName = data.uploadResponse.file_key;
+		this.uploadedLogo = data.uploadResponse.file_key;
 	}
 
 	onSubmit(): void {
 		this.formData = this.formGroup.value;
-		this.formData.fileName = this.fileName;
+
+		if (this.uploadedLogo) {
+			this.formData.logo = this.uploadedLogo;
+		}
 		this.formSubmitted.emit(this.formGroup.value);
 	}
 }

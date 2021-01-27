@@ -1,5 +1,5 @@
 import { BrowserModule } from '@angular/platform-browser';
-import { NgModule } from '@angular/core';
+import { APP_INITIALIZER, NgModule } from '@angular/core';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
@@ -16,7 +16,14 @@ import { registerLocaleData } from '@angular/common';
 import { DndModule } from 'ngx-drag-drop';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { AuthInterceptor } from './shared/interceptors/auth-interceptor';
+import { AppConfigService } from './shared/services/app-config.service';
 registerLocaleData(ar);
+
+// load theme on app launch
+export function appInit(appConfigService: AppConfigService):any {
+	return () => appConfigService.loadTheme();
+}
+
 @NgModule({
 	declarations: [AppComponent],
 	imports: [
@@ -38,7 +45,13 @@ registerLocaleData(ar);
 		}),
 		DndModule,
 	],
-	providers: [{ provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true }],
+	providers: [{ provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true,  },AppConfigService,
+		{
+			provide: APP_INITIALIZER,
+			useFactory: appInit,
+			multi: true,
+			deps: [AppConfigService]
+		}],
 	bootstrap: [AppComponent],
 })
 export class AppModule {
