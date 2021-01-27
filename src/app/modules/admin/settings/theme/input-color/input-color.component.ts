@@ -21,8 +21,7 @@ export class InputColorComponent implements OnInit {
       validation: {},
       type: '',
       options: [],
-      config: {},
-      placeholder: ''
+      config: {}
     };
   }
 
