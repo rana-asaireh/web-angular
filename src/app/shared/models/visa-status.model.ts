@@ -24,4 +24,5 @@ export interface VisaStatusesList {
 export interface FilterOptions {
 	page?: number;
 	name?: string;
+	status?: string;
 }

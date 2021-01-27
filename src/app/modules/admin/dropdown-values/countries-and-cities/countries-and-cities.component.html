@@ -1,0 +1,110 @@
+<div class="w-100 h-100 bg-white">
+	<!-- 	<div class="w-100 d-flex align-items-center justify-content-between page-head p-4">
+		<h2 class="fs-20 text-capitalize m-0">
+			{{ 'settings.dropdown_values.country_and_city' | translate }}
+		</h2>
+	</div> -->
+	<div class="row">
+		<div class="col-sm-12 col-md-6 col-xl-4">
+			<div class="px-4 py-3 border-bottom-primary page-heading-bg-color">
+				<div class="d-flex flex-column justify-content-between">
+					<div
+						class="d-flex flex-column flex-md-row align-items-stretch align-items-md-center justify-content-between mb-3 border-bottom pb-2"
+					>
+						<h5>
+							{{ 'settings.dropdown_values.country' | translate }}
+						</h5>
+						<hyr-button
+							type="button"
+							[classes]="'btn btn-primary btn-block'"
+							label="settings.dropdown_values.create_new"
+							(click)="createNewCountry()"
+						>
+						</hyr-button>
+					</div>
+
+					<hyr-search-bar class="mt-1 mr-1" (formSubmitted)="submitCountriesSearch($event)"></hyr-search-bar>
+				</div>
+			</div>
+			<div class="p-4" *ngIf="countriesList && countriesList.docs && countriesList.docs.length">
+				<div class="d-flex flex-wrap align-items-start">
+					<div
+						*ngFor="let country of countriesList.docs; index as i"
+						class="w-100 bg-white cursor-pointer d-flex justify-content-between align-items-center list-card px-3 mb-2"
+						[ngClass]="{ selected: country._id == selectedCountry?._id }"
+						(click)="selectCountry(country)"
+					>
+						<div>{{ country.name }}</div>
+						<div
+							class="d-flex user-actions justify-content-md-end justify-content-sm-start align-items-start"
+						>
+							<button (click)="onEditCountry(country)" class="btn btn-edit p-0 bg-white mr-1">
+								<span class="px-2 py-1 material-icons fs-16"> create </span>
+							</button>
+							<button (click)="onDeleteCountry(country)" class="btn btn-delete p-0 bg-white">
+								<span class="px-2 py-1 material-icons fs-16">delete</span>
+							</button>
+						</div>
+					</div>
+				</div>
+				<hyr-pagination
+					*ngIf="countriesList && countriesList.totalPages > 1"
+					(valueChange)="changeCountriesPage($event)"
+					[page]="countriesPagination.page"
+					[collectionSize]="countriesPagination.collectionSize"
+					[pageSize]="countriesPagination.pageSize"
+					class="d-flex align-items-end justify-content-end flex-fill text-capitalize mt-2"
+					[maxSize]="2"
+				></hyr-pagination>
+			</div>
+		</div>
+		<div class="col-sm-12 col-md-6 col-xl-8" *ngIf="selectedCountry">
+			<div class="px-4 py-3 page-heading-bg-color border-bottom-primary">
+				<div class="d-flex flex-column justify-content-between">
+					<div
+						class="d-flex flex-column flex-md-row align-items-stretch align-items-md-center justify-content-between mb-3 pb-2 border-bottom"
+					>
+						<h5>
+							{{ 'settings.dropdown_values.city' | translate }}
+						</h5>
+						<hyr-button
+							type="button"
+							[classes]="'btn btn-primary btn-block'"
+							label="settings.dropdown_values.create_new"
+							(click)="createNewCity()"
+						>
+						</hyr-button>
+					</div>
+
+					<hyr-search-bar class="mt-1 mr-1" (formSubmitted)="submitCitiesSearch($event)"></hyr-search-bar>
+				</div>
+			</div>
+			<div class="p-4" *ngIf="citiesList && citiesList.docs && citiesList.docs.length">
+				<div
+					class="d-flex w-100 align-items-center justify-content-between font-weight-bold city-item p-3 rounded"
+					*ngFor="let city of citiesList.docs; index as i"
+				>
+					<div>{{ city.name }}</div>
+					<div class="d-flex user-actions justify-content-md-end justify-content-sm-start align-items-start">
+						<button (click)="onEditCity(city)" class="btn btn-edit p-0 bg-white mr-1">
+							<span class="px-2 py-1 material-icons fs-16"> create </span>
+						</button>
+						<button (click)="onDeleteCity(city)" class="btn btn-delete p-0 bg-white">
+							<span class="px-2 py-1 material-icons fs-16">delete</span>
+						</button>
+					</div>
+				</div>
+				<hyr-pagination
+					*ngIf="citiesList.totalPages > 1"
+					(valueChange)="changeCitiesPage($event)"
+					[page]="citiesPagination.page"
+					[collectionSize]="citiesPagination.collectionSize"
+					[pageSize]="citiesPagination.pageSize"
+					class="d-flex align-items-end justify-content-end flex-fill text-capitalize mt-2"
+					[maxSize]="2"
+				></hyr-pagination>
+			</div>
+		</div>
+	</div>
+</div>
+<hyr-spinner *ngIf="loading"></hyr-spinner>

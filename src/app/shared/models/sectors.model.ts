@@ -1,3 +1,5 @@
+import { FilterStatusOptions } from './dropdown-values.model';
+
 export interface Sector {
 	deleted: boolean;
 	_id: string;
@@ -24,4 +26,5 @@ export interface SectorsList {
 export interface FilterOptions {
 	page?: number;
 	name?: string;
+	status?: FilterStatusOptions;
 }
