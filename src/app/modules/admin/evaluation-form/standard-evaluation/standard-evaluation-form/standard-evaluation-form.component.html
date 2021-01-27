@@ -7,19 +7,22 @@
         <div class="w-100">
             <hyr-standard-evaluation-form-head></hyr-standard-evaluation-form-head>
         </div>
-        <form class="w-100">
+        <div class="w-100 scroll p-1 custom-scroll-bar">
+            <form class="w-100">
 
-            <div class="w-100 mt-2" *ngFor="let obj of categories">
+                <div class="w-100 mt-2" *ngFor="let obj of categories">
 
-                <hyr-standard-evaluation-form-category [category]="obj.name"></hyr-standard-evaluation-form-category>
+                    <hyr-standard-evaluation-form-category [category]="obj.name">
+                    </hyr-standard-evaluation-form-category>
 
-                <div *ngFor="let criObj of obj.criteria">
-                    <hr>
-                    <hyr-standard-evaluation-form-criteria [name]="criObj.display_name" [desc]="desc">
-                    </hyr-standard-evaluation-form-criteria>
+                    <div *ngFor="let criObj of obj.criteria">
+                        <hr>
+                        <hyr-standard-evaluation-form-criteria [name]="criObj.display_name" [desc]="desc">
+                        </hyr-standard-evaluation-form-criteria>
+                    </div>
+
                 </div>
-
-            </div>
-        </form>
+            </form>
+        </div>
     </div>
 </div>

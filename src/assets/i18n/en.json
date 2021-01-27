@@ -154,7 +154,9 @@
 		"abbr_fair": "(F)",
 		"abbr_poor": "(P)",
 		"standard_evaluation_form_preview": "Standard Evaluation Form Preview",
-		"exit_preview": "Exit Preview"
+		"exit_preview": "Exit Preview",
+		"back": "Back",
+		"comments": "Comments"
 	},
 	"landing": {},
 	"page": {}

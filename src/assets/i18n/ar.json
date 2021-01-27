@@ -153,7 +153,9 @@
 		"abbr_fair": "(مق)",
 		"abbr_poor": "(ض)",
 		"standard_evaluation_form_preview": "معاينة نموذج التقييم القياسي",
-		"exit_preview": "خروج من المعاينة"
+		"exit_preview": "خروج من المعاينة",
+		"back": "رجوع",
+		"comments": "تعليقات"
 	},
 	"landing": {},
 	"page": {}

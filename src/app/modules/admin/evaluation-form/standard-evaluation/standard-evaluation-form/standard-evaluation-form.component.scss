@@ -1,35 +1,7 @@
-@import '../../../../../styles/variables.scss';
+@import '../../../../../styles/helpers.scss';
 
-@mixin opacity($op) {
-    opacity: $op;
+.scroll {
+    height: 700px;
+    overflow-y: scroll;
 }
 
-.text-heading {
-    color: $headings-color;
-}
-
-.square-btn {
-    width: 66px;
-    height: 62px;
-}
-
-.opacity-100p {
-    @include opacity(100%);
-}
-
-.opacity-50p {
-    @include opacity(50%);
-}
-
-.opacity-40p {
-    @include opacity(40%);
-}
-
-.opacity-20p {
-    @include opacity(20%);
-}
-
-input[type=radio] {
-    width: 43px;
-    height: 43px;
-}
