@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { EvaluationFormService } from '../service/evaluation-form.service';
 import { ActivatedRoute } from '@angular/router';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'hyr-submit-evaluation',
@@ -17,6 +18,7 @@ export class SubmitEvaluationComponent implements OnInit {
 
     constructor(
         private evaluationForm: EvaluationFormService,
+        private router: Router,
         private activatedRoute: ActivatedRoute) {
         // Get evaluation id
         this.evaluationFormId = this.activatedRoute.snapshot.paramMap.get('id');
@@ -56,6 +58,11 @@ export class SubmitEvaluationComponent implements OnInit {
                 () => {
                     this.successMsg = 'settings.evaluation_form.new_evaluation_form_added_successfully';
                     this.isLoading = false;
+
+                    // redirect to list after success
+                    setTimeout(() => {
+                        this.router.navigate(['/admin/evaluation-form']);
+                    }, 2000);
                 },
                 (error) => {
                     this.isLoading = false;
@@ -68,6 +75,11 @@ export class SubmitEvaluationComponent implements OnInit {
                 () => {
                     this.successMsg = 'settings.evaluation_form.new_evaluation_form_added_successfully';
                     this.isLoading = false;
+
+                    // redirect to list after success
+                    setTimeout(() => {
+                        this.router.navigate(['/admin/evaluation-form']);
+                    }, 2000);
                 },
                 (error) => {
                     this.isLoading = false;
