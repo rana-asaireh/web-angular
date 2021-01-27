@@ -55,7 +55,8 @@ export const apiPaths = {
 				// list: environment.apiPath + '/cities?type={type}',
 				find: environment.apiPath + '/universities/{university_id}?type={type}',
 				create: environment.apiPath + '/universities?type={type}',
-				delete: environment.apiPath + '/universities?type={type}',
+				update: environment.apiPath + '/universities/{id}?type={type}',
+				delete: environment.apiPath + '/universities/{id}?type={type}',
 			},
 			educationLevels: {
 				list: environment.apiPath + '/educational-levels?type={type}',

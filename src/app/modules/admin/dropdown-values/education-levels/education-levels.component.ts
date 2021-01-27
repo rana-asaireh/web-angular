@@ -56,6 +56,7 @@ export class EducationLevelsComponent implements OnInit {
 				(res: EducationLevelsList) => {
 					this.loading = false;
 					this.educationLevelsList = res;
+					this.educationLevelsList.docs.sort((a, b) => a.order - b.order);
 					this.setPagination(res.page, res.totalDocs, res.limit);
 				},
 				() => {
@@ -199,7 +200,10 @@ export class EducationLevelsComponent implements OnInit {
 
 			list.splice(index, 0, event.data);
 			if (list[index]) {
-				this.onEditEducationLevel(list[index]);
+				const item = list[index];
+				this.educationLevelsService
+					.updateEducationLevel(item._id, item.name, this.type, index)
+					.subscribe(() => {});
 			}
 		}
 	}
