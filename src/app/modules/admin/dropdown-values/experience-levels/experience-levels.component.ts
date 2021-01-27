@@ -78,7 +78,10 @@ export class ExperienceLevelsComponent implements OnInit {
 
 	onDelete(item: any): void {
 		this.dropdownValuesPopupService
-			.openDeleteConfirmation('Delete Sector', 'Are you sure you want to delete this sector ?')
+			.openDeleteConfirmation(
+				this.translate.instant('Delete'),
+				this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_delete'),
+			)
 			.result.then(() => {
 				this.experienceLevelsService.deleteExperienceLevels(item._id, this.type).subscribe(
 					() => {
@@ -100,7 +103,7 @@ export class ExperienceLevelsComponent implements OnInit {
 
 	createNew(): void {
 		this.dropdownValuesPopupService
-			.openCreatePopup(this.translate.instant('setting.dropdown_values.add_new_sector'), [
+			.openCreatePopup(this.translate.instant('settings.dropdown_values.add'), [
 				{
 					inputName: 'name',
 					inputValue: '',

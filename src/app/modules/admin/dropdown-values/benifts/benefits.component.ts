@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
+import { apiPaths } from 'src/app/shared/api-paths';
 import { BenefitsList } from 'src/app/shared/models/benefits.model';
 import { Pagination } from 'src/app/shared/models/pagination.model';
 import { ToastService } from 'src/app/shared/services/toast/toast.service';
@@ -28,6 +29,8 @@ export class BenefitsComponent implements OnInit {
 	};
 	startWith = '';
 	type = '';
+	iconUrl = '';
+	apiPaths = apiPaths;
 	constructor(
 		private benefitsService: BenefitsService,
 		private route: Router,
@@ -81,7 +84,10 @@ export class BenefitsComponent implements OnInit {
 
 	onDelete(item: any): void {
 		this.dropdownValuesPopupService
-			.openDeleteConfirmation('Delete Sector', 'Are you sure you want to delete this benefit ?')
+			.openDeleteConfirmation(
+				this.translate.instant('Delete'),
+				this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_delete'),
+			)
 			.result.then(() => {
 				this.benefitsService.deleteBenefit(item._id, this.type).subscribe(
 					() => {
@@ -103,15 +109,19 @@ export class BenefitsComponent implements OnInit {
 
 	createNew(): void {
 		this.dropdownValuesPopupService
-			.openCreatePopup(this.translate.instant('setting.dropdown_values.add_new_benefit'), [
+			.openCreatePopup(this.translate.instant('setting.dropdown_values.add'), [
 				{
 					inputName: 'name',
+					inputValue: '',
+				},
+				{
+					inputName: 'icon',
 					inputValue: '',
 				},
 			])
 			.result.then((result: any) => {
 				this.loading = true;
-				this.benefitsService.createBenefit(result.name, this.type, 0).subscribe(
+				this.benefitsService.createBenefit(result.name, result.icon, this.type, 0).subscribe(
 					() => {
 						this.loading = false;
 						this.loadBenefits();
@@ -127,15 +137,19 @@ export class BenefitsComponent implements OnInit {
 	}
 	onEdit(item: any): void {
 		this.dropdownValuesPopupService
-			.openCreatePopup(this.translate.instant('settings.dropdown_values.deleted_successfully'), [
+			.openCreatePopup(this.translate.instant('settings.dropdown_values.update'), [
 				{
 					inputName: 'name',
 					inputValue: item.name,
 				},
+				{
+					inputName: 'icon',
+					inputValue: item.icon,
+				},
 			])
 			.result.then((result: any) => {
 				this.loading = true;
-				this.benefitsService.updateBenefit(item._id, result.name, this.type, item.order).subscribe(
+				this.benefitsService.updateBenefit(item._id, result.name, result.icon, this.type, item.order).subscribe(
 					() => {
 						this.loading = false;
 						this.loadBenefits();

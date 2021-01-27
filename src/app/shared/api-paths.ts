@@ -104,13 +104,15 @@ export const apiPaths = {
 				list: environment.apiPath + '/skills?type={type}',
 				find: environment.apiPath + '/skills?type={type}',
 				create: environment.apiPath + '/skills?type={type}',
-				delete: environment.apiPath + '/skills?type={type}',
+				update: environment.apiPath + '/skills/{id}?type={type}',
+				delete: environment.apiPath + '/skills/{id}?type={type}',
 			},
 			languages: {
 				list: environment.apiPath + '/languages?type={type}',
 				find: environment.apiPath + '/languages?type={type}',
 				create: environment.apiPath + '/languages?type={type}',
-				delete: environment.apiPath + '/languages?type={type}',
+				update: environment.apiPath + '/languages/{id}?type={type}',
+				delete: environment.apiPath + '/languages/{id}?type={type}',
 			},
 			benefits: {
 				list: environment.apiPath + '/benefits?type={type}',
@@ -123,13 +125,13 @@ export const apiPaths = {
 		evaluationForm: {
 			create: `${environment.apiPath}/evaluation-forms/`,
 			getItem: `${environment.apiPath}/evaluation-forms/{id}`,
-			update: `${environment.apiPath}/evaluation-forms/{id}`
+			update: `${environment.apiPath}/evaluation-forms/{id}`,
 		},
 		orgStructure: {
 			create: `${environment.apiPath}/org-structures/`,
 			getItem: `${environment.apiPath}/org-structures/{id}`,
-			update: `${environment.apiPath}/org-structures/{id}`
-		}
+			update: `${environment.apiPath}/org-structures/{id}`,
+		},
 	},
 	files: {
 		upload: environment.apiPath + '/files/',
