@@ -154,13 +154,10 @@ export class UniversitiesComponent implements OnInit {
 				this.loading = true;
 				this.countriesAndCitiesService.updateCountry(item._id, result.name, this.type, item.order).subscribe(
 					() => {
-						this.toastService.show(
-							this.translate.instant('settings.dropdown_values.updated_successfully'),
-							{
-								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
-							},
-						);
+						this.toastService.show(this.translate.instant('settings.dropdown_values.update'), {
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						});
 						this.loading = false;
 						this.loadCountries();
 					},
@@ -250,13 +247,10 @@ export class UniversitiesComponent implements OnInit {
 					.updateUniversity(item._id, result.name, this.type, item.order, this.selectedCountry?._id || '')
 					.subscribe(
 						() => {
-							this.toastService.show(
-								this.translate.instant('settings.dropdown_values.updated_successfully'),
-								{
-									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
-								},
-							);
+							this.toastService.show(this.translate.instant('settings.dropdown_values.update'), {
+								classname: 'bg-success text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							});
 							this.loading = false;
 							this.loadCountyUniversities();
 						},

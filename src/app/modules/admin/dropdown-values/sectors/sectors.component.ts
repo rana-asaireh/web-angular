@@ -105,7 +105,7 @@ export class SectorsComponent implements OnInit {
 
 	onEdit(sector: Sector): void {
 		this.dropdownValuesPopupService
-			.openCreatePopup('settings.dropdown_values.update_sector', [
+			.openCreatePopup('settings.dropdown_values.update', [
 				{
 					inputName: 'name',
 					inputValue: sector.name,

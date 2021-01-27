@@ -123,13 +123,10 @@ export class EducationLevelsComponent implements OnInit {
 					.updateEducationLevel(item._id, result.name, this.type, item.order)
 					.subscribe(
 						() => {
-							this.toastService.show(
-								this.translate.instant('settings.dropdown_values.updated_successfully'),
-								{
-									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
-								},
-							);
+							this.toastService.show(this.translate.instant('settings.dropdown_values.update'), {
+								classname: 'bg-success text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							});
 							this.loading = false;
 							this.loadEducationLevel();
 						},

@@ -128,7 +128,7 @@ export class SkillsComponent implements OnInit {
 	}
 	onEdit(item: any): void {
 		this.dropdownValuesPopupService
-			.openCreatePopup('settings.dropdown_values.update_sector', [
+			.openCreatePopup('settings.dropdown_values.update', [
 				{
 					inputName: 'name',
 					inputValue: item.name,
