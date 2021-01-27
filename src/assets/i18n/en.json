@@ -53,6 +53,8 @@
 		"dropdown_values.experience_level": "Experience Level",
 		"dropdown_values.drag_tip": "Make Order Using Click Hold And Move",
 		"dropdown_values.gender": "Gender",
+		"dropdown_values.visa_status": "Visa Status",
+		"dropdown_values.marital_status": "Marital Status",
 		"dropdown_values.skill": "Skill",
 		"dropdown_values.language": "Language",
 		"dropdown_values.benefit": "Benefit",

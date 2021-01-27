@@ -27,8 +27,6 @@ export class MaritalStatusesComponent implements OnInit {
 		status: '',
 	};
 	type = '';
-
-	sectorsService: any;
 	constructor(
 		private maritalStatusesService: MaritalStatusesService,
 		private route: Router,
@@ -82,14 +80,20 @@ export class MaritalStatusesComponent implements OnInit {
 
 	onDelete(item: any): void {
 		this.dropdownValuesPopupService
-			.openDeleteConfirmation('Delete Sector', 'Are you sure you want to delete this sector ?')
+			.openDeleteConfirmation(
+				this.translate.instant('Delete'),
+				this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_delete'),
+			)
 			.result.then(() => {
-				this.sectorsService.deleteSector(item._id, this.type).subscribe(
+				this.maritalStatusesService.deleteMarital(item._id, this.type).subscribe(
 					() => {
-						this.toastService.show('Deleted Successfully', {
-							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						});
+						this.toastService.show(
+							this.translate.instant('settings.dropdown_values.deleted_successfully'),
+							{
+								classname: 'bg-success text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							},
+						);
 						this.loadMaritalStatus();
 					},
 					() => {
@@ -112,7 +116,7 @@ export class MaritalStatusesComponent implements OnInit {
 			])
 			.result.then((result: any) => {
 				this.loading = true;
-				this.sectorsService.createSector(result.name, this.type, 0).subscribe(
+				this.maritalStatusesService.createMarital(result.name, this.type, 0).subscribe(
 					() => {
 						this.loading = false;
 						this.loadMaritalStatus();
@@ -128,7 +132,7 @@ export class MaritalStatusesComponent implements OnInit {
 	}
 	onEdit(item: any): void {
 		this.dropdownValuesPopupService
-			.openCreatePopup('settings.dropdown_values.update', [
+			.openCreatePopup(this.translate.instant('settings.dropdown_values.deleted_successfully'), [
 				{
 					inputName: 'name',
 					inputValue: item.name,
@@ -136,7 +140,7 @@ export class MaritalStatusesComponent implements OnInit {
 			])
 			.result.then((result: any) => {
 				this.loading = true;
-				this.sectorsService.updateSector(item._id, result.name, this.type, item.order).subscribe(
+				this.maritalStatusesService.updateMarital(item._id, result.name, this.type, item.order).subscribe(
 					() => {
 						this.loading = false;
 						this.loadMaritalStatus();

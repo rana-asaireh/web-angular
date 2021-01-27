@@ -20,12 +20,27 @@ export class VisaStatusesService {
 	getSectorData(id: string): Observable<any> {
 		return this.http.get(`${apiPaths.admin.dropdownValues.visaStatuses.find}/${id}`);
 	}
-
-	createSector(data: {}): Observable<any> {
-		return this.http.post(`${apiPaths.admin.dropdownValues.visaStatuses.create}`, data);
+	createVisaStatus(name: string, type: string, order: number): Observable<any> {
+		return this.http.post(`${apiPaths.admin.dropdownValues.visaStatuses.create.replace('{type}', type)}`, {
+			name,
+			type,
+			order,
+		});
+	}
+	updateVisaStatus(id: string, name: string, type: string, order: number): Observable<any> {
+		return this.http.put(
+			`${apiPaths.admin.dropdownValues.visaStatuses.update.replace('{id}', id).replace('{type}', type)}`,
+			{
+				name,
+				type,
+				order,
+			},
+		);
 	}
 
-	deleteSector(id: string): Observable<any> {
-		return this.http.delete(`${apiPaths.admin.dropdownValues.visaStatuses.delete}/${id}`);
+	deleteVisaStatus(id: string, type: string): Observable<any> {
+		return this.http.delete(
+			`${apiPaths.admin.dropdownValues.visaStatuses.delete.replace('{id}', id).replace('{type}', type)}`,
+		);
 	}
 }
