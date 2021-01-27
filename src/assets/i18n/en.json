@@ -92,7 +92,12 @@
 			"total_weight_should_less_100": "Total weight sum should be less than 100",
 			"add_new_category": "Add new category",
 			"new_evaluation_form_added_successfully" : "New evaluation form has been added successfully",
-			"category_name": "Category name"
+			"category_name": "Category name",
+			"list.header_text": "evaluation forms",
+			"standard_form_label": "Standard Evaluation Form",
+			"delete_form_modal_text": "are you sure you want to delete {{form}}?",
+			"delete_form_success": "{{form}} was deleted successfully",
+			"loading_failed_message": "failed to load content"
 		}
 	},
 	"others": {
