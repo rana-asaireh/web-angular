@@ -33,7 +33,7 @@ describe('StandardEvaluationComponent', () => {
 
   it('testing exit preview button click', async () => {
     fixture.detectChanges();
-    let buttonElement = fixture.debugElement.nativeElement.querySelector('.btn-primary');
+    const buttonElement = fixture.debugElement.nativeElement.querySelector('.btn-primary');
     spyOn(router, 'navigate'); 
     buttonElement.click();
     fixture.detectChanges();
@@ -45,7 +45,7 @@ describe('StandardEvaluationComponent', () => {
 
   it('testing back button click', async () => {
     fixture.detectChanges();
-    let buttonElement = fixture.debugElement.nativeElement.querySelector('.btn-link');
+    const buttonElement = fixture.debugElement.nativeElement.querySelector('.btn-link');
     spyOn(router, 'navigate'); 
     buttonElement.click();
     fixture.detectChanges();
