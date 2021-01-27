@@ -1,4 +1,5 @@
-body {
+body,
+.text-black {
     color: var(--body-color);
 }
 
@@ -23,5 +24,6 @@ body {
         border-color: var(--primary);
         box-shadow: none;
     }
-
 }
+
+

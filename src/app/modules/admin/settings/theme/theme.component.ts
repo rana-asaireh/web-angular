@@ -34,7 +34,6 @@ export class ThemeComponent implements OnInit {
 		// get the default already added logo if not updated
 		themeData.fileName = (themeData.logo ? themeData.logo : this.theme?.logo)
 
-		console.log(themeData)
 		this.themeService.updateTheme(themeData).subscribe(
 			(data) => {
 				this.isLoading = false;

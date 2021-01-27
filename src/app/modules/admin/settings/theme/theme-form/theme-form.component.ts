@@ -90,7 +90,6 @@ export class ThemeFormComponent implements OnInit, OnChanges {
 
 	ngOnChanges(): void {
 		if (this.theme) {
-			console.log(this.theme)
 			this.formGroup.controls.primaryColor.setValue(this.theme.primary_color);
 			this.formGroup.controls.secondaryColor.setValue(this.theme.secondary_color);
 			this.formGroup.controls.headingColor.setValue(this.theme.heading_color);
