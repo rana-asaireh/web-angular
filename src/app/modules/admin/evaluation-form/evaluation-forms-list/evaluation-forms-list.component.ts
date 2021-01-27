@@ -40,7 +40,7 @@ export class EvaluationFormsListComponent implements OnInit {
 		},(error: HttpErrorResponse) => {
 			this.loading = false;
 			this.alertType = ALERT_TYPES.ERROR;
-			this.alertMessage = this.translateService.instant('evaluation_form.loading_failed_message');
+			this.alertMessage = this.translateService.instant('settings.evaluation_form.loading_failed_message');
 
 		});
 	}
@@ -57,7 +57,7 @@ export class EvaluationFormsListComponent implements OnInit {
 		this.deleteModal(form);
 	}
 	onEdit(id: string): void {
-		this.router.navigate([`admin/evaluation-form/submit/${id}`]);
+		this.router.navigate([`admin/evaluation-form/update/${id}`]);
 	}
 	submitSearch({ query }: any): void {
 		this.loading = true;
@@ -81,7 +81,7 @@ export class EvaluationFormsListComponent implements OnInit {
 		const name = form.name;
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 
-		modal.componentInstance.body = this.translateService.instant('evaluation_form.delete_form_modal_text', {
+		modal.componentInstance.body = this.translateService.instant('settings.evaluation_form.delete_form_modal_text', {
 			form: name,
 		});
 
@@ -92,7 +92,7 @@ export class EvaluationFormsListComponent implements OnInit {
 					this.evaluationForms.delete(form._id).subscribe(
 						() => {
 							this.alertMessage = this.translateService.instant(
-								'evaluation_form.delete_form_success',
+								'settings.evaluation_form.delete_form_success',
 								{ form: name },
 							);
 						},
