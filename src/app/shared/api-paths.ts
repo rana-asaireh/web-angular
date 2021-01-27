@@ -73,10 +73,11 @@ export const apiPaths = {
 				delete: environment.apiPath + '/study-majors/{id}?type={type}',
 			},
 			experienceLevels: {
-				list: environment.apiPath + '/experince-levels?type={type}',
-				find: environment.apiPath + '/experince-levels?type={type}',
-				create: environment.apiPath + '/experince-levels?type={type}',
-				delete: environment.apiPath + '/experince-levels?type={type}',
+				list: environment.apiPath + '/experience-levels?type={type}',
+				find: environment.apiPath + '/experience-levels?type={type}',
+				create: environment.apiPath + '/experience-levels?type={type}',
+				update: environment.apiPath + '/experience-levels/{id}?type={type}',
+				delete: environment.apiPath + '/experience-levels/{id}?type={type}',
 			},
 			genders: {
 				list: environment.apiPath + '/gender?type={type}',

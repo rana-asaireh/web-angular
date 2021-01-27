@@ -29,7 +29,6 @@ export class ExperienceLevelsComponent implements OnInit {
 	};
 	type = '';
 
-	sectorsService: any;
 	constructor(
 		private experienceLevelsService: ExperienceLevelsService,
 		private route: Router,
@@ -55,6 +54,7 @@ export class ExperienceLevelsComponent implements OnInit {
 				(res: ExperienceLevelsList) => {
 					this.loading = false;
 					this.experienceLevelsList = res;
+					this.experienceLevelsList.docs.sort((a, b) => a.order - b.order);
 					this.setPagination(res.page, res.totalDocs, res.limit);
 				},
 				() => {
@@ -80,7 +80,7 @@ export class ExperienceLevelsComponent implements OnInit {
 		this.dropdownValuesPopupService
 			.openDeleteConfirmation('Delete Sector', 'Are you sure you want to delete this sector ?')
 			.result.then(() => {
-				this.sectorsService.deleteSector(item._id, this.type).subscribe(
+				this.experienceLevelsService.deleteExperienceLevels(item._id, this.type).subscribe(
 					() => {
 						this.toastService.show('Deleted Successfully', {
 							classname: 'bg-success text-light',
@@ -108,7 +108,7 @@ export class ExperienceLevelsComponent implements OnInit {
 			])
 			.result.then((result: any) => {
 				this.loading = true;
-				this.sectorsService.createSector(result.name, this.type, 0).subscribe(
+				this.experienceLevelsService.deleteExperienceLevels(result.name, this.type).subscribe(
 					() => {
 						this.loading = false;
 						this.loadExperienceLevels();
@@ -132,18 +132,27 @@ export class ExperienceLevelsComponent implements OnInit {
 			])
 			.result.then((result: any) => {
 				this.loading = true;
-				this.sectorsService.updateSector(item._id, result.name, this.type, item.order).subscribe(
-					() => {
-						this.loading = false;
-						this.loadExperienceLevels();
-					},
-					() => {
-						this.loading = false;
-					},
-					() => {
-						this.loading = false;
-					},
-				);
+				this.experienceLevelsService
+					.updateExperienceLevels(
+						item._id,
+						result.name,
+						this.type,
+						item.order,
+						item.experience_from,
+						item.experience_to,
+					)
+					.subscribe(
+						() => {
+							this.loading = false;
+							this.loadExperienceLevels();
+						},
+						() => {
+							this.loading = false;
+						},
+						() => {
+							this.loading = false;
+						},
+					);
 			});
 	}
 
@@ -177,6 +186,19 @@ export class ExperienceLevelsComponent implements OnInit {
 			}
 
 			list.splice(index, 0, event.data);
+			if (list[index]) {
+				const item = list[index];
+				this.experienceLevelsService
+					.updateExperienceLevels(
+						item._id,
+						item.name,
+						this.type,
+						index,
+						item.experience_from,
+						item.experience_to,
+					)
+					.subscribe(() => {});
+			}
 		}
 	}
 }
