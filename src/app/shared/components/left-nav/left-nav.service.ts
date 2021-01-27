@@ -78,6 +78,10 @@ export class LeftNavService {
 						title: 'Logo and Theme',
 						link: '/admin/settings/theme',
 					},
+					{
+						title: 'Evaluation Form',
+						link: '/admin/evaluation-form',
+					},
 				],
 			},
 		];
