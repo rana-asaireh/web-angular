@@ -38,6 +38,7 @@ import { ListCardComponent } from './components/list-card/list-card.component';
 import { LogoComponent } from './components/logo/logo.component';
 import { DndModule } from 'ngx-drag-drop';
 import { AuthInterceptor } from './interceptors/auth-interceptor';
+import { ArrowStepperComponent } from './components/arrow-stepper/arrow-stepper.component';
 
 const components = [
 	TextBoxComponent,
@@ -70,6 +71,7 @@ const components = [
 @NgModule({
 	declarations: [
 		components,
+		ArrowStepperComponent,
 	],
 	imports: [
 		CommonModule,

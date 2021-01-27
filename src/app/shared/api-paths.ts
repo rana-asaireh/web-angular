@@ -94,6 +94,11 @@ export const apiPaths = {
 			create: `${environment.apiPath}/evaluation-forms/`,
 			getItem: `${environment.apiPath}/evaluation-forms/{id}`,
 			update: `${environment.apiPath}/evaluation-forms/{id}`
+		},
+		orgStructure: {
+			create: `${environment.apiPath}/org-structures/`,
+			getItem: `${environment.apiPath}/org-structures/{id}`,
+			update: `${environment.apiPath}/org-structures/{id}`
 		}
 	},
 	files: {

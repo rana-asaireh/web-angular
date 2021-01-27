@@ -9,8 +9,12 @@ import { map } from 'rxjs/operators';
 })
 export class EvaluationFormService {
 
-    constructor(
-        private http: HttpClient) { }
+    constructor(private http: HttpClient) { }
+
+    // get all list
+    get(filter: {}): Observable<any> {
+        return this.http.get(`${apiPaths.evaluation_forms}`, { params: filter });
+    }
 
     /**
      * get evaluation form item
@@ -51,5 +55,9 @@ export class EvaluationFormService {
                 return data;
             })
         );
+    }
+
+    delete(id: string): Observable<any> {
+        return this.http.delete(`${apiPaths.evaluation_forms}/${id}`);
     }
 }

@@ -106,12 +106,21 @@
 			"add_new_category": "اضافة تصنيف جديد",
 			"total_weight_should_less_100": "مجموع الاوزان الكلية يجب أن يكون أقل من 100",
 			"new_evaluation_form_added_successfully" : "تمت اضافة نموذج تقيم جديد",
-			"category_name": "اسم التصنيف",		
+			"category_name": "اسم التصنيف",
 			"list.header_text": "نماذج التقييم",
 			"standard_form_label": "نموذج تقييم نموذجي",
 			"delete_form_modal_text": "هل انت متأكد من حذف {{form}}?",
 			"delete_form_success": "{{form}} تم حذف بنجاح",
 			"loading_failed_message": "حدث خطأ أثناء تحميل البيانات"
+		},
+		"org_structure": {
+			"select_type_of_org": "Select Type Of Organization",
+			"one_org_structure": "One Organization Structure",
+			"project_based_structure": "Project Based Structure",
+			"create_new_org_structure": "Create New Organization Structure",
+			"update_org_structure": "Update Organization Structure",
+			"name_of_org_structure": "Name Of Organization Name",
+			"enter_org_name": "Enter Organization Name"
 		}
 	},
 	"forget_password": {
