@@ -11,7 +11,6 @@ import { DndModule } from 'ngx-drag-drop';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { LayoutModule } from './layout/layout.module';
-import { ToastsContainerComponent } from './shared/components/toast/toast.component';
 import { AuthInterceptor } from './shared/interceptors/auth-interceptor';
 import { AppConfigService } from './shared/services/app-config.service';
 import { CreateTranslateLoader } from './shared/services/create-translate-loader.service';
@@ -24,7 +23,7 @@ export function appInit(appConfigService: AppConfigService): any {
 }
 
 @NgModule({
-	declarations: [AppComponent, ToastsContainerComponent],
+	declarations: [AppComponent],
 	imports: [
 		HttpClientModule,
 		BrowserModule,
