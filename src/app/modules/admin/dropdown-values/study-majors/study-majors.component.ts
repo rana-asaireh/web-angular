@@ -25,7 +25,7 @@ export class StudyMajorsComponent implements OnInit {
 	searchQuery: any = {
 		name: '',
 	};
-	type: string = '';
+	type = '';
 
 	constructor(
 		private studyMajorsService: StudyMajorsService,
@@ -42,7 +42,7 @@ export class StudyMajorsComponent implements OnInit {
 		this.loadStudyMajors();
 	}
 
-	loadStudyMajors() {
+	loadStudyMajors(): void {
 		this.loading = true;
 		this.studyMajorsService
 			.getStudyMajorsList(
