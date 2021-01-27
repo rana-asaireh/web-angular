@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { InputBase } from '../../input-base';
 import { FormGroup } from '@angular/forms';
 
@@ -7,10 +7,12 @@ import { FormGroup } from '@angular/forms';
 	templateUrl: './checkbox.component.html',
 	styleUrls: ['./checkbox.component.scss'],
 })
-export class CheckboxComponent implements OnInit {
+export class CheckboxComponent implements OnInit, OnChanges {
 	@Input() input: InputBase<boolean>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() inputUpdated = new EventEmitter<any>();
+	@Input() controlName: any;
+	@Input() fGroupName = '';
 
 	constructor() {
 		this.input = {
@@ -24,12 +26,15 @@ export class CheckboxComponent implements OnInit {
 			options: [],
 			config: {},
 		};
-
 	}
 
 	ngOnInit(): void {}
 
+	ngOnChanges(): void{
+	}
+
 	inputChanged(): void {
-		this.inputUpdated.emit({input: this.input, control: this.form.controls[this.input.key] });
+		// this.form.controls['name'] will be available for dynamic array of groups of checkboxes
+		this.inputUpdated.emit({input: this.input, control: this.form.controls[this.input.key] ? this.form.controls[this.input.key] : this.form.controls.name });
 	}
 }

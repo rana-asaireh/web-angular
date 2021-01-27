@@ -90,6 +90,11 @@ export const apiPaths = {
 				delete: environment.apiPath + '/visa-statuses?type={type}',
 			},
 		},
+		evaluationForm: {
+			create: `${environment.apiPath}/evaluation-forms/`,
+			getItem: `${environment.apiPath}/evaluation-forms/{id}`,
+			update: `${environment.apiPath}/evaluation-forms/{id}`
+		}
 	},
 	files: {
 		upload: environment.apiPath + '/files/',

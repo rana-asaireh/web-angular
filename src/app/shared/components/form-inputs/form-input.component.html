@@ -1,17 +1,73 @@
-<div class="form-inputs-container">
-	<label [attr.for]="input.key" *ngIf="!input?.config?.hideTopLabel">{{ input['label'] | translate}}</label>
+<div class="form-inputs-container" *ngIf="input">
+	<label [attr.for]="input.key"
+		   *ngIf="!input?.config?.hideTopLabel">{{ input['label'] | translate}}
+	</label>
 
 	<div [ngSwitch]="input.controlType">
-		<hyr-text-box *ngSwitchCase="'textbox'" [controlName]="controlName" [fGroupName]="fGroupName" [input]="input" [form]="form" (inputUpdated)="textBoxInputUpdated($event)"></hyr-text-box>
-		<hyr-dropdown *ngSwitchCase="'dropdown'" [input]="input" [form]="form"></hyr-dropdown>
-		<hyr-checkbox *ngSwitchCase="'checkbox'" [input]="input" [form]="form" (inputUpdated)="checkboxInputUpdated($event)"></hyr-checkbox>
-		<hyr-datepicker *ngSwitchCase="'datepicker'" [input]="input" [form]="form"></hyr-datepicker>
-		<hyr-textarea *ngSwitchCase="'textarea'" [input]="input" [form]="form"></hyr-textarea>
-		<hyr-counter *ngSwitchCase="'counter'" [input]="input" [form]="form" [fGroupName]="fGroupName" (inputIncremented)="counterInputIncremented()" (inputDecremented)="counterInputDecremented()"></hyr-counter>
-		<hyr-file-upload *ngSwitchCase="'file-upload'" [input]="input" [form]="form"></hyr-file-upload>
-		<hyr-phone-input *ngSwitchCase="'phone-input'" [input]="input" [form]="form"></hyr-phone-input>
+		<!-- normal text input
+		     accept any input type[text, email, number] by providing input schema
+		     expose input updated event-->
+		<hyr-text-box
+			*ngSwitchCase="'textbox'"
+			[controlName]="controlName"
+			[fGroupName]="fGroupName"
+			[input]="input"
+			[form]="form"
+			(inputUpdated)="textBoxInputUpdated($event)">
+		</hyr-text-box>
+
+		<!-- drop down value
+		     accept multiple prop by providing input schema  to determine select type [single, multi]-->
+		<hyr-dropdown
+			*ngSwitchCase="'dropdown'"
+			[input]="input" [form]="form">
+		</hyr-dropdown>
+
+		<hyr-checkbox
+			*ngSwitchCase="'checkbox'"
+			[controlName]="controlName"
+			[fGroupName]="fGroupName"
+			[input]="input"
+			[form]="form"
+			(inputUpdated)="checkboxInputUpdated($event)">
+		</hyr-checkbox>
+
+		<hyr-datepicker
+			*ngSwitchCase="'datepicker'"
+			[input]="input"
+			[form]="form">
+		</hyr-datepicker>
+
+		<hyr-textarea
+			*ngSwitchCase="'textarea'"
+			[input]="input"
+			[form]="form">
+		</hyr-textarea>
+
+		<hyr-counter
+			*ngSwitchCase="'counter'"
+			[input]="input"
+			[form]="form"
+			[fGroupName]="fGroupName"
+			(inputIncremented)="counterInputIncremented()"
+			(inputDecremented)="counterInputDecremented()">
+		</hyr-counter>
+
+		<hyr-file-upload
+			*ngSwitchCase="'file-upload'"
+			[input]="input"
+			(inputUpdated)="fileInputUpdated($event)"
+			[form]="form">
+		</hyr-file-upload>
+
+		<hyr-phone-input
+			*ngSwitchCase="'phone-input'"
+			[input]="input"
+			[form]="form">
+		</hyr-phone-input>
 	</div>
 
+	<!--Validation messages-->
 	<div class="error-messages text-danger fs-11">
 		<!--<div *ngIf="!isFormValid && (form.dirty || form.touched)">Form Invalid</div>-->
 		<div *ngIf="(form.dirty || form.touched) && form!.controls[controlName ? controlName : input.key]?.errors?.email" class="my-1">

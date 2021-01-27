@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { SharedModule } from '../../shared/shared.module';
+import { SharedModule } from '../../../shared/shared.module';
 
 import { EvaluationFormRoutingModule } from './evaluation-form-routing.module';
 import { EvaluationFormsListComponent } from './evaluation-forms-list/evaluation-forms-list.component';
@@ -12,6 +12,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { SelectCategoryComponent } from './submit-evaluation/select-category/select-category.component';
 import { FormTopSectionComponent } from './submit-evaluation/form-top-section/form-top-section.component';
 import { CriteriaFormComponent } from './submit-evaluation/criteria-form/criteria-form.component';
+import { AddCategoryFormComponent } from './submit-evaluation/select-category/add-category-form/add-category-form.component';
 
 
 @NgModule({
@@ -23,7 +24,8 @@ import { CriteriaFormComponent } from './submit-evaluation/criteria-form/criteri
         StandardEvaluationFormComponent,
         SelectCategoryComponent,
         FormTopSectionComponent,
-        CriteriaFormComponent
+        CriteriaFormComponent,
+        AddCategoryFormComponent
     ],
     imports: [
         CommonModule,

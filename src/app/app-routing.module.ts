@@ -10,7 +10,9 @@ const routes: Routes = [
 	{
 		path: 'auth',
 		component: UnauthenticatedLayoutComponent,
-		children: [{ path: '', loadChildren: () => import('./modules/auth/auth.module').then(m => m.AuthModule) }],
+		children: [
+			{ path: '', loadChildren: () => import('./modules/auth/auth.module').then(m => m.AuthModule) }
+		],
 	},
 	{
 		path: 'admin',
@@ -18,8 +20,8 @@ const routes: Routes = [
 		canActivate: [AuthenticatedGuard],
 		children: [
 			{ path: '', loadChildren: () => import('./modules/admin/admin.module').then(m => m.AdminModule) },
-			{ path: 'evaluation-form', loadChildren: () => import('./modules/evaluation-form/evaluation-form.module').then(m => m.EvaluationFormModule) },
-			{ path: 'settings', loadChildren: () => import('./modules/admin/settings/settings.module').then(m => m.SettingsModule) }
+			{ path: 'settings', loadChildren: () => import('./modules/admin/settings/settings.module').then(m => m.SettingsModule) },
+			{ path: 'evaluation-form', loadChildren: () => import('./modules/admin/evaluation-form/evaluation-form.module').then(m => m.EvaluationFormModule) }
 		],
 	},
 	{ path: '', redirectTo: '/admin', pathMatch: 'full' },

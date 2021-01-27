@@ -41,6 +41,7 @@ export class FileUploadComponent implements OnInit {
     getFiles(): any {
         return this.uploader?.files;
     }
+
     removeFiles(): void {
         if (this.uploader) {
             this.uploader.files = [];

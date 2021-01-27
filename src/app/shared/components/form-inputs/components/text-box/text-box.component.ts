@@ -11,7 +11,6 @@ export class TextBoxComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() inputUpdated = new EventEmitter<any>();
 	@Input() controlName: any;
-	// @Input() fArrayName = '';
 	@Input() fGroupName = '';
 
 	constructor() {
