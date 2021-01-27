@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { EvaluationFormService } from '../../service/evaluation-form.service';
-import { apiPaths } from '../../../../../shared/api-paths';
+
 @Component({
   selector: 'hyr-standard-evaluation-form',
   templateUrl: './standard-evaluation-form.component.html',

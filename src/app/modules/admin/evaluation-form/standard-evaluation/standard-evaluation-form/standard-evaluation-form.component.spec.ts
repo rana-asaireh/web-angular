@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { TranslateModule } from '@ngx-translate/core';
 import { StandardEvaluationFormComponent } from './standard-evaluation-form.component';
+import { HttpClientModule } from '@angular/common/http';
 
 describe('StandardEvaluationFormComponent', () => {
   let component: StandardEvaluationFormComponent;
@@ -8,7 +9,8 @@ describe('StandardEvaluationFormComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ StandardEvaluationFormComponent ]
+      declarations: [ StandardEvaluationFormComponent ],
+      imports: [TranslateModule.forRoot(), HttpClientModule]
     })
     .compileComponents();
   });

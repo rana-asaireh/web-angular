@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { TranslateModule } from '@ngx-translate/core';
 import { StandardEvaluationFormCriteriaComponent } from './standard-evaluation-form-criteria.component';
 
 describe('StandardEvaluationFormCriteriaComponent', () => {
@@ -8,7 +8,8 @@ describe('StandardEvaluationFormCriteriaComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ StandardEvaluationFormCriteriaComponent ]
+      declarations: [ StandardEvaluationFormCriteriaComponent ],
+      imports: [TranslateModule.forRoot()]
     })
     .compileComponents();
   });

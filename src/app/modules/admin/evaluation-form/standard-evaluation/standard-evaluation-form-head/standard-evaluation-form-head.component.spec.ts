@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { TranslateModule } from '@ngx-translate/core';
 import { StandardEvaluationFormHeadComponent } from './standard-evaluation-form-head.component';
 
 describe('StandardEvaluationFormHeadComponent', () => {
@@ -8,7 +8,8 @@ describe('StandardEvaluationFormHeadComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ StandardEvaluationFormHeadComponent ]
+      declarations: [ StandardEvaluationFormHeadComponent ],
+      imports: [TranslateModule.forRoot()]
     })
     .compileComponents();
   });
@@ -22,4 +23,5 @@ describe('StandardEvaluationFormHeadComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
 });
