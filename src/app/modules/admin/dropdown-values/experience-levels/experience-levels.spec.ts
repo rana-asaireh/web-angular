@@ -1,19 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
-import { EducationLevelsComponent } from './experience-levels.component';
+import { ExperienceLevelsComponent } from './experience-levels.component';
 
 describe('EducationLevelsComponent', () => {
-	let component: EducationLevelsComponent;
-	let fixture: ComponentFixture<EducationLevelsComponent>;
+	let component: ExperienceLevelsComponent;
+	let fixture: ComponentFixture<ExperienceLevelsComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [EducationLevelsComponent],
+			declarations: [ExperienceLevelsComponent],
 		}).compileComponents();
 	});
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(EducationLevelsComponent);
+		fixture = TestBed.createComponent(ExperienceLevelsComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});

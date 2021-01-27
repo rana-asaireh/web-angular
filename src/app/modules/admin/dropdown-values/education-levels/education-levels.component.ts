@@ -77,30 +77,9 @@ export class EducationLevelsComponent implements OnInit {
 		}
 	}
 
-	onDelete(item: any): void {
+	createNewEducationLevel(): void {
 		this.dropdownValuesPopupService
-			.openDeleteConfirmation('Delete Sector', 'Are you sure you want to delete this sector ?')
-			.result.then(() => {
-				this.sectorsService.deleteSector(item._id, this.type).subscribe(
-					() => {
-						this.toastService.show('Deleted Successfully', {
-							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						});
-						this.loadEducationLevel();
-					},
-					() => {
-						this.loading = false;
-					},
-					() => {
-						this.loading = false;
-					},
-				);
-			});
-	}
-	createNew(): void {
-		this.dropdownValuesPopupService
-			.openCreatePopup(this.translate.instant('setting.dropdown_values.add_new_sector'), [
+			.openCreatePopup(this.translate.instant('settings.dropdown_values.add'), [
 				{
 					inputName: 'name',
 					inputValue: '',
@@ -108,8 +87,15 @@ export class EducationLevelsComponent implements OnInit {
 			])
 			.result.then((result: any) => {
 				this.loading = true;
-				this.sectorsService.createSector(result.name, this.type, 0).subscribe(
+				this.educationLevelsService.createEducationLevel(result.name, this.type, 0).subscribe(
 					() => {
+						this.toastService.show(
+							this.translate.instant('settings.dropdown_values.created_successfully'),
+							{
+								classname: 'bg-success text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							},
+						);
 						this.loading = false;
 						this.loadEducationLevel();
 					},
@@ -122,9 +108,9 @@ export class EducationLevelsComponent implements OnInit {
 				);
 			});
 	}
-	onEdit(item: any): void {
+	onEditEducationLevel(item: any): void {
 		this.dropdownValuesPopupService
-			.openCreatePopup('settings.dropdown_values.update_sector', [
+			.openCreatePopup(this.translate.instant('settings.dropdown_values.update'), [
 				{
 					inputName: 'name',
 					inputValue: item.name,
@@ -132,9 +118,47 @@ export class EducationLevelsComponent implements OnInit {
 			])
 			.result.then((result: any) => {
 				this.loading = true;
-				this.sectorsService.updateSector(item._id, result.name, this.type, item.order).subscribe(
+				this.educationLevelsService
+					.updateEducationLevel(item._id, result.name, this.type, item.order)
+					.subscribe(
+						() => {
+							this.toastService.show(
+								this.translate.instant('settings.dropdown_values.updated_successfully'),
+								{
+									classname: 'bg-success text-light',
+									delay: TOAST_DEFAULT_DELAY,
+								},
+							);
+							this.loading = false;
+							this.loadEducationLevel();
+						},
+						() => {
+							this.loading = false;
+						},
+						() => {
+							this.loading = false;
+						},
+					);
+			});
+	}
+
+	onDeleteEducationLevel(item: any): void {
+		this.dropdownValuesPopupService
+			.openDeleteConfirmation(
+				this.translate.instant('Delete'),
+				this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_delete'),
+			)
+			.result.then(() => {
+				this.educationLevelsService.deleteEducationLevel(item._id, this.type).subscribe(
 					() => {
-						this.loading = false;
+						this.toastService.show(
+							this.translate.instant('settings.dropdown_values.deleted_successfully'),
+							{
+								classname: 'bg-success text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							},
+						);
+						this.loadEducationLevel();
 					},
 					() => {
 						this.loading = false;
@@ -145,7 +169,6 @@ export class EducationLevelsComponent implements OnInit {
 				);
 			});
 	}
-
 	submitSearch($event: { query: any; filter: FilterOptions }): void {
 		this.searchQuery.query = $event.query;
 		this.searchQuery.status = $event.filter;
@@ -175,6 +198,9 @@ export class EducationLevelsComponent implements OnInit {
 			}
 
 			list.splice(index, 0, event.data);
+			if (list[index]) {
+				this.onEditEducationLevel(list[index]);
+			}
 		}
 	}
 }

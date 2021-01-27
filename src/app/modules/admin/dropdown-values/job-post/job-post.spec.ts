@@ -1,19 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { JobPostComponent } from './job-post.component';
 
-import { JobSeekerComponent } from './job-post.component';
-
-describe('JobSeekerComponent', () => {
-	let component: JobSeekerComponent;
-	let fixture: ComponentFixture<JobSeekerComponent>;
+describe('JobPostComponent', () => {
+	let component: JobPostComponent;
+	let fixture: ComponentFixture<JobPostComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [JobSeekerComponent],
+			declarations: [JobPostComponent],
 		}).compileComponents();
 	});
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(JobSeekerComponent);
+		fixture = TestBed.createComponent(JobPostComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});

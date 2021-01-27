@@ -77,14 +77,20 @@ export class FunctionalAreasComponent implements OnInit {
 
 	onDelete(item: any): void {
 		this.dropdownValuesPopupService
-			.openDeleteConfirmation('Delete functional area', 'Are you sure you want to delete this functional area ?')
+			.openDeleteConfirmation(
+				this.translate.instant('settings.dropdown_values.delete_functional_area'),
+				this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_delete_this_functional_area'),
+			)
 			.result.then(() => {
 				this.functionalAreasService.deleteFunctionalArea(item._id, this.type).subscribe(
 					() => {
-						this.toastService.show('Deleted Successfully', {
-							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						});
+						this.toastService.show(
+							this.translate.instant('settings.dropdown_values.deleted_successfully'),
+							{
+								classname: 'bg-success text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							},
+						);
 					},
 					() => {
 						this.loading = false;
@@ -98,7 +104,7 @@ export class FunctionalAreasComponent implements OnInit {
 
 	createNew(): void {
 		this.dropdownValuesPopupService
-			.openCreatePopup(this.translate.instant('setting.dropdown_values.add_new_functionalArea'), [
+			.openCreatePopup(this.translate.instant('setting.dropdown_values.add_new_functional_area'), [
 				{
 					inputName: 'name',
 					inputValue: '',
@@ -108,6 +114,10 @@ export class FunctionalAreasComponent implements OnInit {
 				this.loading = true;
 				this.functionalAreasService.createFunctionalArea(result.name, this.type, 0).subscribe(
 					() => {
+						this.toastService.show('Created Successfully', {
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						});
 						this.loading = false;
 						this.loadFunctionalAreas();
 					},
@@ -122,7 +132,7 @@ export class FunctionalAreasComponent implements OnInit {
 	}
 	onEdit(item: any): void {
 		this.dropdownValuesPopupService
-			.openCreatePopup('settings.dropdown_values.update_functionalArea', [
+			.openCreatePopup(this.translate.instant('settings.dropdown_values.update_functional_area'), [
 				{
 					inputName: 'name',
 					inputValue: item.name,
@@ -134,6 +144,11 @@ export class FunctionalAreasComponent implements OnInit {
 					.updateFunctionalArea(item._id, result.name, this.type, item.order)
 					.subscribe(
 						() => {
+							this.toastService.show('Updated  Successfully', {
+								classname: 'bg-success text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							});
+							this.loadFunctionalAreas();
 							this.loading = false;
 						},
 						() => {

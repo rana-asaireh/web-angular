@@ -3,7 +3,12 @@
 		<h2 class="fs-20 text-capitalize m-0">
 			{{ 'settings.dropdown_values.education_level' | translate }}
 		</h2>
-		<hyr-button type="button" [classes]="'btn btn-primary btn-block'" label="settings.dropdown_values.create_new">
+		<hyr-button
+			type="button"
+			[classes]="'btn btn-primary btn-block'"
+			label="settings.dropdown_values.create_new"
+			(click)="createNewEducationLevel()"
+		>
 		</hyr-button>
 	</div>
 	<div class="px-4 py-3 border-bottom border-top">
@@ -39,8 +44,8 @@
 						<hyr-list-card
 							[label]="educationLevel.name"
 							[id]="educationLevel._id"
-							(delete)="onDelete(educationLevel)"
-							(edit)="onEdit(educationLevel)"
+							(delete)="onDeleteEducationLevel(educationLevel)"
+							(edit)="onEditEducationLevel(educationLevel)"
 							class="d-flex flex-grow-1"
 						></hyr-list-card>
 					</div>

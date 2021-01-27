@@ -46,7 +46,8 @@ export const apiPaths = {
 				// list: environment.apiPath + '/cities?type={type}',
 				find: environment.apiPath + '/cities/{city_id}?type={type}',
 				create: environment.apiPath + '/cities?type={type}',
-				delete: environment.apiPath + '/cities?type={type}',
+				update: environment.apiPath + '/cities/{id}?type={type}',
+				delete: environment.apiPath + '/cities/{id}?type={type}',
 			},
 			universities: {
 				// TODO: use countries api
@@ -60,7 +61,8 @@ export const apiPaths = {
 				list: environment.apiPath + '/educational-levels?type={type}',
 				find: environment.apiPath + '/educational-levels?type={type}',
 				create: environment.apiPath + '/educational-levels?type={type}',
-				delete: environment.apiPath + '/educational-levels?type={type}',
+				update: environment.apiPath + '/educational-levels/{id}?type={type}',
+				delete: environment.apiPath + '/educational-levels/{id}?type={type}',
 			},
 			studyMajors: {
 				list: environment.apiPath + '/study-majors?type={type}',

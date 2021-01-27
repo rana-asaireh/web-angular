@@ -86,6 +86,10 @@ export class SectorsComponent implements OnInit {
 				this.loading = true;
 				this.sectorsService.createSector(result.name, this.type, 0).subscribe(
 					() => {
+						this.toastService.show('Created Successfully', {
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						});
 						this.loading = false;
 						this.loadSectors();
 					},
@@ -112,6 +116,10 @@ export class SectorsComponent implements OnInit {
 				this.sectorsService.updateSector(sector._id, result.name, this.type, sector.order).subscribe(
 					() => {
 						this.loading = false;
+						this.toastService.show('Updated Successfully', {
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						});
 						this.loadSectors();
 					},
 					() => {

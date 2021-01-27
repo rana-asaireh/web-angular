@@ -66,6 +66,13 @@
 		"dropdown_values.name": "Name",
 		"dropdown_values.add_new_sector": "Add new sector",
 		"dropdown_values.update_sector": "Update sector",
+		"dropdown_values.are_you_sure_you_want_to_delete": "Are you sure you want to delete?",
+		"dropdown_values.add": "Add",
+		"dropdown_values.update": "Update",
+		"dropdown_values.delete": "Delete",
+		"dropdown_values.created_successfully": "Created Successfully",
+		"dropdown_values.updated_successfully": "Updated Successfully",
+		"dropdown_values.deleted_successfully": "Deleted Successfully",
 		"theme": {
 			"logo_theme": "Logo & theme",
 			"primary_color": "Primary Color",

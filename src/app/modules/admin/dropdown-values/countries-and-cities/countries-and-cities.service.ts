@@ -54,4 +54,29 @@ export class CountriesAndCitiesService {
 			}${options.status ? '&status=' + encodeURIComponent(options.status) : ''}`,
 		);
 	}
+
+	createCity(name: string, type: string, order: number, countryId: string): Observable<any> {
+		return this.http.post(`${apiPaths.admin.dropdownValues.cities.create.replace('{type}', type)}`, {
+			name,
+			type,
+			order,
+			country_id: countryId,
+		});
+	}
+	updateCity(id: string, name: string, type: string, order: number): Observable<any> {
+		return this.http.put(
+			`${apiPaths.admin.dropdownValues.cities.update.replace('{id}', id).replace('{type}', type)}`,
+			{
+				name,
+				type,
+				order,
+			},
+		);
+	}
+
+	deleteCity(id: string, type: string): Observable<any> {
+		return this.http.delete(
+			`${apiPaths.admin.dropdownValues.cities.delete.replace('{id}', id).replace('{type}', type)}`,
+		);
+	}
 }
