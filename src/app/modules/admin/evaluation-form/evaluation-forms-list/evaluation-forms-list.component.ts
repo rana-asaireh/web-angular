@@ -8,7 +8,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ALERT_TYPES } from 'src/app/shared/components/alert/alert.component';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
-import { EvaluationFormsService } from 'src/app/modules/evaluation-form/service/evaluation-forms.service';
+import {EvaluationFormService} from '../service/evaluation-form.service';
 
 @Component({
 	selector: 'hyr-evaluation-forms-list',
@@ -26,7 +26,7 @@ export class EvaluationFormsListComponent implements OnInit {
 	alertType = ALERT_TYPES.SUCCESS;
 
 	constructor(
-		private evaluationForms: EvaluationFormsService,
+		private evaluationForms: EvaluationFormService,
 		public modalService: NgbModal,
 		public translateService: TranslateService,
 		private router: Router,
