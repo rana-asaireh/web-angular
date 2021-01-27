@@ -40,17 +40,6 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
             isReadOnly: true
         }
     })
-    // levelsGroup = new Counter({
-    //     key: 'levelsGroup',
-    //     value: 1,
-    //     label: '',
-    //     validation: {
-    //         required: true
-    //     },
-    //     config: {
-    //         hideTopLabel: true
-    //     }
-    // })
 
     levelName: InputBase<string> = new TextBox({
         key: 'levelName',
@@ -79,9 +68,12 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
         ]))
     }
 
-    // get criteriaForms control
     get levels(): FormArray {
         return this.formGroup.get('levels') as FormArray;
+    }
+
+    levelGroup(index: number): FormGroup {
+        return this.levels.controls[index] as FormGroup;
     }
 
     addLevel(): void {
@@ -100,6 +92,5 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
         })
 
         this.formSubmitted.emit(this.formGroup.value);
-        console.log(this.formGroup.value)
     }
 }
