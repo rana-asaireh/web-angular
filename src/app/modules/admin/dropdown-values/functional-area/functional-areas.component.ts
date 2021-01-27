@@ -28,8 +28,6 @@ export class FunctionalAreasComponent implements OnInit {
 	};
 	type: string = DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER;
 
-	sectorsService: any;
-
 	constructor(
 		private functionalAreasService: FunctionalAreasService,
 		private route: Router,
@@ -79,9 +77,9 @@ export class FunctionalAreasComponent implements OnInit {
 
 	onDelete(item: any): void {
 		this.dropdownValuesPopupService
-			.openDeleteConfirmation('Delete Sector', 'Are you sure you want to delete this sector ?')
+			.openDeleteConfirmation('Delete functional area', 'Are you sure you want to delete this functional area ?')
 			.result.then(() => {
-				this.sectorsService.deleteSector(item._id, this.type).subscribe(
+				this.functionalAreasService.deleteFunctionalArea(item._id, this.type).subscribe(
 					() => {
 						this.toastService.show('Deleted Successfully', {
 							classname: 'bg-success text-light',
@@ -100,7 +98,7 @@ export class FunctionalAreasComponent implements OnInit {
 
 	createNew(): void {
 		this.dropdownValuesPopupService
-			.openCreatePopup(this.translate.instant('setting.dropdown_values.add_new_sector'), [
+			.openCreatePopup(this.translate.instant('setting.dropdown_values.add_new_functionalArea'), [
 				{
 					inputName: 'name',
 					inputValue: '',
@@ -108,7 +106,7 @@ export class FunctionalAreasComponent implements OnInit {
 			])
 			.result.then((result: any) => {
 				this.loading = true;
-				this.sectorsService.createSector(result.name, this.type, 0).subscribe(
+				this.functionalAreasService.createFunctionalArea(result.name, this.type, 0).subscribe(
 					() => {
 						this.loading = false;
 						this.loadFunctionalAreas();
@@ -124,7 +122,7 @@ export class FunctionalAreasComponent implements OnInit {
 	}
 	onEdit(item: any): void {
 		this.dropdownValuesPopupService
-			.openCreatePopup('settings.dropdown_values.update_sector', [
+			.openCreatePopup('settings.dropdown_values.update_functionalArea', [
 				{
 					inputName: 'name',
 					inputValue: item.name,
@@ -132,17 +130,19 @@ export class FunctionalAreasComponent implements OnInit {
 			])
 			.result.then((result: any) => {
 				this.loading = true;
-				this.sectorsService.updateSector(item._id, result.name, this.type, item.order).subscribe(
-					() => {
-						this.loading = false;
-					},
-					() => {
-						this.loading = false;
-					},
-					() => {
-						this.loading = false;
-					},
-				);
+				this.functionalAreasService
+					.updateFunctionalArea(item._id, result.name, this.type, item.order)
+					.subscribe(
+						() => {
+							this.loading = false;
+						},
+						() => {
+							this.loading = false;
+						},
+						() => {
+							this.loading = false;
+						},
+					);
 			});
 	}
 

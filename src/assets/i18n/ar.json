@@ -65,6 +65,8 @@
 		"dropdown_values.name": "الاسم",
 		"dropdown_values.add_new_sector": "اضف قسم جديد",
 		"dropdown_values.update_sector": "عدل القسم",
+		"dropdown_values.add_new_functionalArea": "اضف منطقة وظيفية جديدة",
+		"dropdown_values.add_new_functionalArea": "اضف منطقة وظيفية جديدة",
 		"theme": {
 			"logo_theme": "الشعار و القالب",
 			"primary_color": "اللون الاساسي",

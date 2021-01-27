@@ -30,7 +30,8 @@ export const apiPaths = {
 				list: environment.apiPath + '/functional-areas?type={type}',
 				find: environment.apiPath + '/functional-areas?type={type}',
 				create: environment.apiPath + '/functional-areas?type={type}',
-				delete: environment.apiPath + '/functional-areas?type={type}',
+				update: environment.apiPath + '/functional-areas/{id}?type={type}',
+				delete: environment.apiPath + '/functional-areas/{id}?type={type}',
 			},
 			countries: {
 				list: environment.apiPath + '/countries?type={type}',

@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable, of } from 'rxjs';
+import { Observable } from 'rxjs';
 import { apiPaths } from 'src/app/shared/api-paths';
 import { FilterOptions, FunctionalAreasList } from 'src/app/shared/models/functional-areas.model';
 
@@ -19,15 +19,28 @@ export class FunctionalAreasService {
 			}`,
 		);
 	}
-	getSectorData(id: string): Observable<any> {
-		return this.http.get(`${apiPaths.admin.dropdownValues.functionalAreas.find}/${id}`);
+
+	createFunctionalArea(name: string, type: string, order: number): Observable<any> {
+		return this.http.post(`${apiPaths.admin.dropdownValues.functionalAreas.create.replace('{type}', type)}`, {
+			name,
+			type,
+			order,
+		});
+	}
+	updateFunctionalArea(id: string, name: string, type: string, order: number): Observable<any> {
+		return this.http.put(
+			`${apiPaths.admin.dropdownValues.functionalAreas.update.replace('{id}', id).replace('{type}', type)}`,
+			{
+				name,
+				type,
+				order,
+			},
+		);
 	}
 
-	createSector(data: {}): Observable<any> {
-		return this.http.post(`${apiPaths.admin.dropdownValues.functionalAreas.create}`, data);
-	}
-
-	deleteSector(id: string): Observable<any> {
-		return this.http.delete(`${apiPaths.admin.dropdownValues.functionalAreas.delete}/${id}`);
+	deleteFunctionalArea(id: string, type: string): Observable<any> {
+		return this.http.delete(
+			`${apiPaths.admin.dropdownValues.functionalAreas.delete.replace('{id}', id).replace('{type}', type)}`,
+		);
 	}
 }

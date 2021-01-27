@@ -1,6 +1,7 @@
 // Color system
 $white: #ffffff;
-$black: #000;
+$headings-color: #333333;
+$black: $headings-color;
 $primary: #3177f6;
 $secondary: #594bcd;
 $success: #1dd1a1;
@@ -8,7 +9,6 @@ $info: #1dd1a1;
 $warning: #f7b44a;
 $danger: #ef5d5d;
 $border-color: #e1e1e1;
-$headings-color: #333333;
 $text-color: $headings-color;
 $input-color: $headings-color;
 $body-bg: #f4f7fc;
