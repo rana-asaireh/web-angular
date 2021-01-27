@@ -30,11 +30,16 @@
 		"admin.users.user_details.create": "create new",
 		"admin.users.user_details.edit": "user details",
 		"admin.roles.super_admin": "super admin",
-		"admin.status.active": "Active Users",
-		"admin.status.deleted": "Deleted Users",
-		"admin.status.all": "All Users",
+		"admin.roles.restore_text": "are you sure you want to restore {{role}} ?",
+		"admin.roles.restored_success_body": "{{role}} was restored successfully",
+		"admin.status.active": "Active",
+		"admin.status.deleted": "Deleted",
+		"admin.status.all": "All",
 		"admin.forms.create": "create",
 		"admin.forms.edit": "edit",
+		"admin.roles.create_label": "Create Roles",
+		"admin.roles.delete_text": "are you sure you want to delete {{role}} ?",
+		"admin.roles.deleted_success_body": "{{role}} was deleted successfully",
 		"admin.users.create.user_created_success": "User created successfully",
 		"admin.users.create.user_updated_success": "User updated successfully",
 		"dropdown_values.job_seeker.sectors.create_new": "Create New",
@@ -58,6 +63,7 @@
 		"dropdown_values.job_seeker.experience_levels.drag_tip": "Make Order Using Click Hold And Move",
 		"dropdown_values.job_seeker.genders.gender": "Gender",
 		"dropdown_values.job_seeker.genders.create_new": "Create New",
+		"roles.list.header_text": "Roles list",
 		"theme": {
 			"logo_theme": "Logo & theme",
 			"primary_color": "Primary Color",
@@ -92,7 +98,12 @@
 			"total_weight_should_less_100": "Total weight sum should be less than 100",
 			"add_new_category": "Add new category",
 			"new_evaluation_form_added_successfully" : "New evaluation form has been added successfully",
-			"category_name": "Category name"
+			"category_name": "Category name",
+			"list.header_text": "evaluation forms",
+			"standard_form_label": "Standard Evaluation Form",
+			"delete_form_modal_text": "are you sure you want to delete {{form}}?",
+			"delete_form_success": "{{form}} was deleted successfully",
+			"loading_failed_message": "failed to load content"
 		}
 	},
 	"others": {

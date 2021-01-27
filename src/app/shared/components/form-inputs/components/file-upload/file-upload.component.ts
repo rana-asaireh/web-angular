@@ -38,7 +38,6 @@ export class FileUploadComponent implements OnInit {
     fileUploaded(data: any): void {
         this.inputUpdated.emit(data);
     }
-
     getFiles(): any {
         return this.uploader?.files;
     }
@@ -48,7 +47,6 @@ export class FileUploadComponent implements OnInit {
             this.uploader.files = [];
         }
     }
-
     showUploadFileDialog(): void {
         document.getElementById("dropzoneTemplate")?.click();
     }
