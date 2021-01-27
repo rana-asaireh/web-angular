@@ -21,7 +21,10 @@ export class LeftNavService {
 						title: 'Users ',
 						link: '/admin/users',
 					},
-
+					{
+						title: 'Organization Settings',
+						link: '/admin/org-structure',
+					},
 					{
 						title: 'Dropdown Values ',
 						link: '/admin/dropdown-values',
@@ -144,6 +147,10 @@ export class LeftNavService {
 					{
 						title: 'Logo and Theme',
 						link: '/admin/settings/theme',
+					},
+					{
+						title: 'Evaluation Form',
+						link: '/admin/evaluation-form',
 					},
 				],
 			},

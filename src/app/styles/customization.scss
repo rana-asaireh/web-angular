@@ -1,6 +1,8 @@
 body,
-.text-black {
-    color: var(--body-color);
+.text-black,
+.text-body,
+.text-headings {
+    color: var(--body-color) !important;
 }
 
 .btn-primary {

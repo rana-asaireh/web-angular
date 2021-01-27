@@ -38,6 +38,7 @@ import { SpinnerComponent } from './components/spinners/spinner/spinner.componen
 import { ToastsContainerComponent } from './components/toast/toast.component';
 import { UserCardComponent } from './components/user-card/user-card.component';
 import { AuthInterceptor } from './interceptors/auth-interceptor';
+import { ArrowStepperComponent } from './components/arrow-stepper/arrow-stepper.component';
 import { FullNamePipe } from './pipes/full-name.pipe';
 
 const components = [
@@ -68,10 +69,13 @@ const components = [
 	ListCardComponent,
 	LettersSelectorComponent,
 	ToastsContainerComponent,
+	ArrowStepperComponent
 ];
 
 @NgModule({
-	declarations: [components],
+	declarations: [
+		components
+	],
 	imports: [
 		CommonModule,
 		FormsModule,

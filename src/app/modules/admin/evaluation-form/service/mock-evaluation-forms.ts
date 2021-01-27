@@ -1,6 +1,7 @@
 import { Observable, of } from 'rxjs';
-import { EvaluationFormsService } from './evaluation-forms.service';
-export class MockEvaluationFormsService extends EvaluationFormsService{
+import {EvaluationFormService} from './evaluation-form.service';
+
+export class MockEvaluationFormsService extends EvaluationFormService{
 	get(filter: {}): Observable<any> {
         return of({
             "docs": [

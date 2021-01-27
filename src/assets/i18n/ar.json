@@ -119,6 +119,15 @@
 			"delete_form_modal_text": "هل انت متأكد من حذف {{form}}?",
 			"delete_form_success": "{{form}} تم حذف بنجاح",
 			"loading_failed_message": "حدث خطأ أثناء تحميل البيانات"
+		},
+		"org_structure": {
+			"select_type_of_org": "Select Type Of Organization",
+			"one_org_structure": "One Organization Structure",
+			"project_based_structure": "Project Based Structure",
+			"create_new_org_structure": "Create New Organization Structure",
+			"update_org_structure": "Update Organization Structure",
+			"name_of_org_structure": "Name Of Organization Name",
+			"enter_org_name": "Enter Organization Name"
 		}
 	},
 	"forget_password": {
