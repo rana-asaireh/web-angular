@@ -1,0 +1,38 @@
+<div *ngIf="!fGroupName">
+	<div class="input-group" [formGroup]="form">
+		<input type="button" value="-" class="button-minus" data-field="quantity" (click)="decrement()">
+		<input class="form-control"
+			   [readOnly]="input.config?.isReadOnly"
+			   [name]="input.key"
+			   [(ngModel)]="counterValue"
+			   autocomplete="off"
+			   type="number"
+			   [formControlName]="input['key']"
+			   [placeholder]="input['placeholder'] ? (input['placeholder'] | translate) : (input['label'] | translate)"
+			   aria-label="counter"
+			   [ngClass]="input.config?.classes"
+			   aria-describedby="ats-text-input">
+		<input type="button" value="+" class="button-plus" data-field="quantity" (click)="increment()">
+	</div>
+</div>
+
+<!--For nested form groups-->
+<div *ngIf="fGroupName">
+	<div [formGroup]="form">
+		<div class="input-group" formGroupName="{{fGroupName}}">
+			<input type="button" value="-" class="button-minus" data-field="quantity" (click)="decrement()">
+			<input class="form-control"
+				   [readOnly]="input.config?.isReadOnly"
+				   [name]="input.key"
+				   [(ngModel)]="counterValue"
+				   autocomplete="off"
+				   type="number"
+				   [formControlName]="input['key']"
+				   [placeholder]="input['placeholder'] ? (input['placeholder'] | translate) : (input['label'] | translate)"
+				   aria-label="counter"
+				   [ngClass]="input.config?.classes"
+				   aria-describedby="ats-text-input">
+			<input type="button" value="+" class="button-plus" data-field="quantity" (click)="increment()">
+		</div>
+	</div>
+</div>

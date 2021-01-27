@@ -14,6 +14,10 @@ export class LeftNavService {
 				icon: '<span class="material-icons">settings</span>',
 				children: [
 					{
+						title: 'User Roles',
+						link: '/admin/roles',
+					},
+					{
 						title: 'Users ',
 						link: '/admin/users',
 					},

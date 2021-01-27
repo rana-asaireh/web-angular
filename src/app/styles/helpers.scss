@@ -61,3 +61,14 @@ ngb-pagination {
 .cursor-move {
 	cursor: move;
 }
+
+.page-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	background: $page-heading-bg-color;
+	color: var(--headings);
+	font-weight: bold;
+	width: 100%;
+	@extend .p-4;
+}

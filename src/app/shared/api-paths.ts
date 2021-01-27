@@ -115,6 +115,11 @@ export const apiPaths = {
 				delete: environment.apiPath + '/benefits/{id}?type={type}',
 			},
 		},
+		evaluationForm: {
+			create: `${environment.apiPath}/evaluation-forms/`,
+			getItem: `${environment.apiPath}/evaluation-forms/{id}`,
+			update: `${environment.apiPath}/evaluation-forms/{id}`
+		}
 	},
 	files: {
 		upload: environment.apiPath + '/files/',
@@ -125,6 +130,7 @@ export const apiPaths = {
 	},
 	settings: {
 		updateTheme: environment.apiPath + '/theme-settings/',
-		getTheme: environment.apiPath + '/theme-settings/',
+		getTheme: environment.apiPath + '/theme-settings/'
 	},
+	evaluation_forms: `${environment.apiPath}/evaluation-forms`
 };

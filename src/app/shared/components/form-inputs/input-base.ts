@@ -3,6 +3,7 @@ interface FormInputConfig <T> {
     key: string;
     label: string;
     validation?: Record<string,any>;
+    placeholder?: string;
     controlType?: string;
     type?: string;
     options?: {id: number, key: string, value: string}[];
@@ -14,6 +15,7 @@ export class InputBase<T = {}> {
 	key: FormInputConfig<T> ["key"]
 	label: FormInputConfig<T> ["label"]
 	validation: FormInputConfig<T> ["validation"]
+	placeholder: FormInputConfig<T> ["placeholder"]
 	controlType: FormInputConfig<T> ["controlType"]
 	type: FormInputConfig<T> ["type"]
 	options: FormInputConfig<T> ["options"]
@@ -24,6 +26,7 @@ export class InputBase<T = {}> {
 		this.key = options.key || '';
 		this.label = options.label || '';
 		this.validation = options.validation;
+		this.placeholder = options.placeholder || '';
 		this.controlType = options.controlType || '';
 		this.type = options.type || '';
 		this.options = options.options || [];

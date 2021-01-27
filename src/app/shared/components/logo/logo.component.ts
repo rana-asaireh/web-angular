@@ -12,12 +12,17 @@ export class LogoComponent implements OnInit {
 	logoName = '';
 	logoFullPath: any;
 	constructor(private themeService: ThemeService, private sanitizer: DomSanitizer) {
-		this.themeService.settingsObservable.subscribe(theme => {
-			this.themeService.loadLogo(theme.logo || theme.fileName).subscribe(response => {
-				this.logoFullPath = this.sanitizer.bypassSecurityTrustUrl(URL.createObjectURL(response));
-			});
-		});
 	}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		// get logo on app load or update theme
+		this.themeService.themeObservable$.subscribe(theme => {
+			if (theme && theme.logo) {
+				this.themeService.loadLogo(theme.logo).subscribe(response => {
+					console.log(theme.logo)
+					this.logoFullPath = this.sanitizer.bypassSecurityTrustUrl(URL.createObjectURL(response));
+				});
+			}
+		});
+	}
 }

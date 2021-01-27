@@ -1,6 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { InputBase } from '../../../../../shared/components/form-inputs/input-base';
 import { FormGroup } from '@angular/forms';
+import { InputBase } from '../../../../../shared/components/form-inputs/input-base';
 
 @Component({
 	selector: 'hyr-input-color',
@@ -17,6 +17,7 @@ export class InputColorComponent implements OnInit {
 			controlType: '',
 			key: '',
 			label: '',
+			placeholder: '',
 			validation: {},
 			type: '',
 			options: [],
