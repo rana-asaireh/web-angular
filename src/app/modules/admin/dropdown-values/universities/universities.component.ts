@@ -297,8 +297,9 @@ export class UniversitiesComponent implements OnInit {
 				);
 			});
 	}
-	submitUniversitiesSearch({ query }: any): void {
-		this.universitySearchQuery = query;
+	submitUniversitiesSearch({ query, filter }: any): void {
+		this.universitySearchQuery.name = query;
+		this.universitySearchQuery.status = filter;
 		this.universitiesPagination.page = 1;
 		this.loadCountyUniversities();
 	}
