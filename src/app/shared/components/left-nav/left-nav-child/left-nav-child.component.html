@@ -4,7 +4,7 @@
 		*ngFor="let child of section.children"
 		class="text-nowrap text-body w-100 d-flex flex-column fs-16 text-decoration-none font-weight-bold"
 		(click)="toggleChild($event, child)"
-		[ngClass]="{ 'active-link': isActiveChild(child) }"
+		[ngClass]="{ 'active-link': isActiveChild(child), 'with-children': isWithChildren(child) }"
 	>
 		<div
 			class="d-flex w-100 justify-content-between"
