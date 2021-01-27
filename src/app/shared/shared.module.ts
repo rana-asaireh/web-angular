@@ -14,7 +14,8 @@ import {
 	DatepickerComponent,
 	ButtonComponent,
 	FormInputComponent,
-	FileUploadComponent
+	FileUploadComponent,
+	CounterComponent
 } from './components/form-inputs';
 
 import { FooterComponent } from './components/footer/footer.component';
@@ -58,6 +59,7 @@ const components = [
 	FullNamePipe,
 	LeftNavComponent,
 	FileUploadComponent,
+	CounterComponent,
 	LeftNavChildComponent,
 	PaginationComponent,
 	SearchBarComponent,
@@ -66,7 +68,9 @@ const components = [
 ];
 
 @NgModule({
-	declarations: components,
+	declarations: [
+		components,
+	],
 	imports: [
 		CommonModule,
 		FormsModule,

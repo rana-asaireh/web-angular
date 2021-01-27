@@ -18,6 +18,7 @@ export class DropdownComponent implements OnInit {
 			controlType: '',
 			key: '',
 			label: '',
+			placeholder: '',
 			validation: {},
 			type: '',
 			options: [],

@@ -80,6 +80,27 @@
 			"text_heading_color": "لون عنوان النصوص",
 			"global_text_colors": "ألوان النص العامة",
 			"active_background_hover_color_buttons_icons_links": "الخلفية النشطة ولون التمرير والأزرار والرموز والروابط"
+		},
+		"evaluation_form" : {
+			"select_category": "اختر التصنيف",
+			"add_new": "أضف جديد",
+			"excellent": "ممتاز",
+			"good": "جيد",
+			"fair": "مقبول",
+			"poor": "ضعيف",
+			"name_interview_evaluation_form": "اسم نموذج تقيم المقابلة",
+			"enter_evaluation_name": "أدخل اسم التقيم",
+			"marking_criteria": "معايير التقيم",
+			"criteria_name": "اسم المعيار",
+			"criteria": "المعيار",
+			"weight": "الوزن",
+			"create_new_evaluation_form": "إنشاء نموذج تقديم جديد",
+			"create": "أضف نموئج تقيم جديد",
+			"update": "تحديث نموئج التقيم",
+			"add_new_category": "اضافة تصنيف جديد",
+			"total_weight_should_less_100": "مجموع الاوزان الكلية يجب أن يكون أقل من 100",
+			"new_evaluation_form_added_successfully" : "تمت اضافة نموذج تقيم جديد",
+			"category_name": "اسم التصنيف"
 		}
 	},
 	"forget_password": {

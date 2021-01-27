@@ -1,0 +1,14 @@
+<div class="h-100 light-shadow">
+    <header class="page-head">
+        <span *ngIf="action === 'create'">{{'settings.evaluation_form.create_new_evaluation_form' | translate}}</span>
+        <span *ngIf="action === 'update'">{{'settings.evaluation_form.update' | translate}}</span>
+    </header>
+    <hyr-submit-evaluation-form
+        (formSubmitted)="submitEvaluationForm($event)"
+        [evaluationFormDetails]="evaluationFormDetails"
+        [action]="action"
+        [isLoading]="isLoading"
+        [errorMsg]="errorMsg"
+        [successMsg]="successMsg"
+    ></hyr-submit-evaluation-form>
+</div>

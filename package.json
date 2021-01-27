@@ -29,6 +29,7 @@
 		"ngx-awesome-uploader": "~10.0.3",
 		"@ngx-translate/core": "~13.0.0",
 		"@ngx-translate/http-loader": "~6.0.0",
+
 		"@types/jest": "~26.0.20",
 		"ngx-drag-drop": "^2.0.0",
 		"google-libphonenumber": "^3.2.15",

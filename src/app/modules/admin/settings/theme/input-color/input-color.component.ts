@@ -17,6 +17,7 @@ export class InputColorComponent implements OnInit {
       controlType: '',
       key: '',
       label: '',
+      placeholder: '',
       validation: {},
       type: '',
       options: [],
