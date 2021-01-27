@@ -1,34 +1,30 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, Subscriber } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
+import { BehaviorSubject, Observable } from 'rxjs';
 import { apiPaths } from '../../../../shared/api-paths';
 import { map } from 'rxjs/operators';
+import { Theme } from '../../../../shared/models/theme.model';
+import {COLORS} from '../../../../shared/constants';
+
 @Injectable({
 	providedIn: 'root',
 })
 export class ThemeService {
-	httpOptions = {
-		headers: new HttpHeaders({ 'Content-Type': 'application/json' }),
-	};
-	settingsObservable: Observable<any>;
-	settingsObservableSubscriber: Subscriber<any> | null = null;
+
+	private themeObservable = new BehaviorSubject<any>({});
+	themeObservable$ = this.themeObservable.asObservable();
+
 	constructor(private http: HttpClient) {
-		this.settingsObservable = new Observable(subscriber => {
-			this.getTheme().subscribe(theme => {
-				localStorage.setItem('theme', theme);
-				subscriber.next(theme);
-				this.settingsObservableSubscriber = subscriber;
-			});
-		});
 	}
 
 	/**
 	 * get theme settings
 	 * @return Observable
 	 */
-	getTheme(): Observable<any> {
-		return this.http.get(apiPaths.settings.getTheme, this.httpOptions).pipe(
+	getTheme(): Observable<Theme> {
+		return this.http.get(apiPaths.settings.getTheme).pipe(
 			map((themeData: any) => {
+				this.propagateThemeObservable(themeData);
 				return themeData;
 			}),
 		);
@@ -49,13 +45,25 @@ export class ThemeService {
 					heading_color: data.headingColor,
 					text_color: data.textColor,
 				},
-				this.httpOptions,
 			)
 			.pipe(
 				map((themeData: any) => {
+					this.propagateThemeObservable(themeData);
+					this.applyTheme(themeData);
 					return themeData;
 				}),
 			);
+	}
+
+	propagateThemeObservable(themeData: Theme) :void {
+		this.themeObservable.next(themeData);
+	}
+
+	applyTheme(themeData: Theme) : void {
+		document.documentElement.style.setProperty(COLORS.primary, themeData.primary_color);
+		document.documentElement.style.setProperty(COLORS.secondary, themeData.secondary_color);
+		document.documentElement.style.setProperty(COLORS.headings, themeData.heading_color);
+		document.documentElement.style.setProperty(COLORS.bodyColor, themeData.text_color);
 	}
 
 	loadLogo(fileKey: string): Observable<any> {
