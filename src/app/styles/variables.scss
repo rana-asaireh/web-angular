@@ -1,6 +1,7 @@
 // Color system
 $white: #ffffff;
-$black: #000;
+$headings-color: #333333;
+$black: $headings-color;
 $primary: #3177f6;
 $secondary: #594bcd;
 $success: #1dd1a1;
@@ -8,7 +9,6 @@ $info: #1dd1a1;
 $warning: #f7b44a;
 $danger: #ef5d5d;
 $border-color: #e1e1e1;
-$headings-color: #333333;
 $text-color: $headings-color;
 $input-color: $headings-color;
 $body-bg: #f4f7fc;
@@ -34,6 +34,7 @@ $theme-colors: map-merge(
 		'dark': $dark,
 		'body': $body-bg,
 		'headings': $headings-color,
+		'black': $black,
 		'body-color': $body-color,
 	),
 	$theme-colors
@@ -67,7 +68,7 @@ $card-border: $border-width solid $card-border-color;
 
 //modal
 $modal-footer-bg: #f4f7fc;
-$header-height: 86px;
+$header-height: 106px;
 $navbar-padding-y: 18px;
 $navbar-padding-x: 22px;
 
@@ -98,3 +99,7 @@ $grid-breakpoints: (
 	lg: 1025px,
 	xl: 1440px,
 );
+
+//buttons
+$btn-padding-y: 10px;
+$btn-padding-x: 40px;

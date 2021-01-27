@@ -1,6 +1,9 @@
+import { FilterStatusOptions } from './dropdown-values.model';
+
 export interface FilterOptions {
 	page?: number;
 	name?: string;
+	status?: FilterStatusOptions;
 }
 export interface Country {
 	name: string;
