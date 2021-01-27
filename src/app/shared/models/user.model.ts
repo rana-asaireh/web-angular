@@ -30,6 +30,8 @@ export interface UsersList {
 
 export interface Roles {
 	docs: Role[];
+	totalDocs: number;
+	limit: number;
 }
 export interface Role {
 	_id: string;
