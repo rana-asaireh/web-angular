@@ -35,8 +35,8 @@ export class ExperienceLevelsService {
 		name: string,
 		type: string,
 		order: number,
-		experience_from: number,
-		experience_to: number,
+		experienceFrom: number,
+		experienceTo: number,
 	): Observable<any> {
 		return this.http.put(
 			`${apiPaths.admin.dropdownValues.experienceLevels.update.replace('{id}', id).replace('{type}', type)}`,
@@ -44,8 +44,8 @@ export class ExperienceLevelsService {
 				name,
 				type,
 				order,
-				experience_from,
-				experience_to,
+				experience_from: experienceFrom,
+				experience_to: experienceTo,
 			},
 		);
 	}
