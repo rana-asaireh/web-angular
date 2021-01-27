@@ -142,7 +142,7 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 
         if (this.generateEvaluationFormPayload().msg === 'totalShouldBeLessThan100') {
             this.alertType = ALERT_TYPES.ERROR;
-            this.errorMsg = 'evaluation_form.total_weight_should_less_100';
+            this.errorMsg = 'settings.evaluation_form.total_weight_should_less_100';
         }
         else {
             this.alertType = ALERT_TYPES.SUCCESS;

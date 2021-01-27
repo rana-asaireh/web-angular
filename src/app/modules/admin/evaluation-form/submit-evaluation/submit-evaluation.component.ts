@@ -54,7 +54,7 @@ export class SubmitEvaluationComponent implements OnInit {
         if (this.action === 'create') {
             this.evaluationForm.create(evaluationFormData).subscribe(
                 () => {
-                    this.successMsg = 'evaluation_form.new_evaluation_form_added_successfully';
+                    this.successMsg = 'settings.evaluation_form.new_evaluation_form_added_successfully';
                     this.isLoading = false;
                 },
                 (error) => {
@@ -66,7 +66,7 @@ export class SubmitEvaluationComponent implements OnInit {
         else {
             this.evaluationForm.update(evaluationFormData, this.evaluationFormId).subscribe(
                 () => {
-                    this.successMsg = 'evaluation_form.new_evaluation_form_added_successfully';
+                    this.successMsg = 'settings.evaluation_form.new_evaluation_form_added_successfully';
                     this.isLoading = false;
                 },
                 (error) => {

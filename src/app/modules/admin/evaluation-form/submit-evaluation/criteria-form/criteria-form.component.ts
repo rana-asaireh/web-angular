@@ -19,8 +19,8 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
     @Input() action = 'create';
     totalCriteriaWeight: InputBase<string> = new TextBox({
         key: 'totalCriteriaWeight',
-        label: 'evaluation_form.weight',
-        placeholder: 'evaluation_form.weight',
+        label: 'settings.evaluation_form.weight',
+        placeholder: 'settings.evaluation_form.weight',
         type: 'number',
         validation: {
             required: true
@@ -43,8 +43,8 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
     })
     criteriaWeight: InputBase<string> = new TextBox({
         key: 'criteriaWeight',
-        label: 'evaluation_form.weight',
-        placeholder: 'evaluation_form.weight',
+        label: 'settings.evaluation_form.weight',
+        placeholder: 'settings.evaluation_form.weight',
         type: 'number',
         validation: {
           required: true
@@ -56,7 +56,7 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
     criteriaName: InputBase<string> = new TextBox({
         key: 'criteria',
         label: '',
-        placeholder: 'evaluation_form.criteria_name',
+        placeholder: 'settings.evaluation_form.criteria_name',
         validation: {
             required: true
         },
