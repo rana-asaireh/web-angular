@@ -26,7 +26,7 @@
                 <hyr-alert [alertType]="alertType" [message]="successMsg"></hyr-alert>
             </div>
             <div class="d-flex col-12 justify-content-end">
-                <hyr-button [label]="action === 'create' ? 'evaluation_form.create' : 'evaluation_form.update'" classes="btn-primary mt-5 px-3"
+                <hyr-button [label]="action === 'create' ? 'settings.evaluation_form.create' : 'settings.evaluation_form.update'" classes="btn-primary mt-5 px-3"
                             [loading]="isLoading"
                             [disabled]="!formGroup.valid"
                             *ngIf="criteriaFormsList.categories.length">
