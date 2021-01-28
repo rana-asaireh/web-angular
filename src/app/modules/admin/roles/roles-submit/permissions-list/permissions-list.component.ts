@@ -1,7 +1,5 @@
-import { THIS_EXPR } from '@angular/compiler/src/output/output_ast';
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { AbstractControl, FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Checkbox } from 'src/app/shared/components/form-inputs/components/checkbox/checkbox';
 import { InputsGeneratorService } from 'src/app/shared/components/form-inputs/services/inputs-generator.service';
 import { RolesService } from '../../services/roles.service';
@@ -122,10 +120,10 @@ export class PermissionsListComponent implements OnInit {
 	getCategoryItem(index: number, perIndex: number): FormGroup {
 		return this.permissions(index).controls[perIndex] as FormGroup;
 	}
-	checkboxUpdated(event: any, formControl: FormControl): void {
+	checkboxUpdated(event: any, formControl: AbstractControl): void {
     const targetFC = formControl.get('checked')
     let con = false;
-    formControl.get("permissions")?.value?.map(permission => {
+    formControl.get("permissions")?.value?.map((permission: any) => {
       con = con || permission?.checked;
     })
     targetFC?.patchValue(con)
