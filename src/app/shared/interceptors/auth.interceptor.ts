@@ -77,7 +77,7 @@ export class AuthInterceptor implements HttpInterceptor {
 		return next.handle(request);
 	}
 
-	addAuthorizationHeader(request: HttpRequest<any>, token: string | null) {
+	addAuthorizationHeader(request: HttpRequest<any>, token: string | null): HttpRequest<any> {
 		// Clone the request and replace the original headers with
 		// cloned headers, updated with the authorization.
 		if (token) {
