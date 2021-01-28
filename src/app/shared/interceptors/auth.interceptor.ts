@@ -33,8 +33,7 @@ export class AuthInterceptor implements HttpInterceptor {
 					return this.logoutAndRedirect(err);
 				} // in case of 403 http error (refresh token failed)
 				if (err instanceof HttpErrorResponse && err.status === 403) {
-					// logout and redirect to login page
-					return this.logoutAndRedirect(err);
+					//nothing to do here
 				}
 				// if error has status neither 401 nor 403 then just return this error
 				return throwError(err);
