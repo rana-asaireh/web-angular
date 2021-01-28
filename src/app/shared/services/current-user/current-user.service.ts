@@ -46,7 +46,7 @@ export class CurrentUserService {
 			'roles_delete',
 		];
 	}
-	//TODO: improve this, make it one function that take permission name
+	// TODO: improve this, make it one function that take permission name
 	canAdminsCreate(): boolean {
 		return this.getUserRoles().indexOf(ADMIN_ROLES.ADMINS_CREATE) > -1;
 	}
@@ -62,14 +62,14 @@ export class CurrentUserService {
 	canRolesList(): boolean {
 		return (
 			this.getUserRoles().indexOf(ADMIN_ROLES.ROLES_LIST) > -1 ||
-			//TODO: remove this line, no need to it
+			// TODO: remove this line, no need to it
 			this.getUserRoles().indexOf(ADMIN_ROLES.SUPER_ADMIN) > -1
 		);
 	}
 	canRolesDelete(): boolean {
 		return (
 			this.getUserRoles().indexOf(ADMIN_ROLES.ROLES_DELETE) > -1 ||
-			//TODO: remove this line, no need to it
+			// TODO: remove this line, no need to it
 			this.getUserRoles().indexOf(ADMIN_ROLES.SUPER_ADMIN) > -1
 		);
 	}
