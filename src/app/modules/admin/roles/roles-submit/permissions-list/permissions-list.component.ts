@@ -34,11 +34,7 @@ export class PermissionsListComponent implements OnInit {
 		private fb: FormBuilder,
 		private rolesService: RolesService,
 	) {}
-    ngOnChanges(): void {
-   
-      
 
-    }
 	ngOnInit(): void {
   
 		this.rolesService.getPermissions().subscribe((result: any) => {
@@ -95,9 +91,7 @@ export class PermissionsListComponent implements OnInit {
       })
 		});
   }
-  ngAfterContentInit(): void {
-    
-  }
+
 	categories(): FormArray {
 		return this.formGroup.get('categories') as FormArray;
 	}

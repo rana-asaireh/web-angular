@@ -49,8 +49,6 @@ export class RolesSubmitFormComponent implements OnInit {
 		}
 	}
 
-	ngAfterViewInit() {}
-
 	onSubmit(): void {
 		const perms: { _id: any }[] = [];
 		this.formGroup.value.categories.map((category: any) => {

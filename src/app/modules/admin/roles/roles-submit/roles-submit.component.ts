@@ -7,7 +7,7 @@ import { ActivatedRoute } from '@angular/router';
   styleUrls: ['./roles-submit.component.scss']
 })
 export class RolesSubmitComponent implements OnInit {
-  roleId: string = '';
+  roleId = '';
   constructor(private route: ActivatedRoute) { }
 
   ngOnInit(): void {
