@@ -1,8 +1,15 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
 import { Pagination } from 'src/app/shared/models/pagination.model';
 import { StudyMajorsList } from 'src/app/shared/models/study-majors.model';
 import { ToastService } from 'src/app/shared/services/toast/toast.service';
-import { PAGINATION_INITIALS, TOAST_DEFAULT_DELAY } from '../../../../shared/constants';
+import {
+	DROPDOWN_VALUES_SECTIONS_ROUTES,
+	DROPDOWN_VALUES_SECTION_TYPES,
+	PAGINATION_INITIALS,
+	TOAST_DEFAULT_DELAY,
+} from '../../../../shared/constants';
 import { DropdownValuesPopupService } from '../popups/popup.service';
 import { StudyMajorsService } from './study-majors.service';
 
@@ -18,31 +25,43 @@ export class StudyMajorsComponent implements OnInit {
 	searchQuery: any = {
 		name: '',
 	};
+	type = '';
 
-	sectorsService: any;
-	translate: any;
-	type: any;
 	constructor(
 		private studyMajorsService: StudyMajorsService,
 		private dropdownValuesPopupService: DropdownValuesPopupService,
 		private toastService: ToastService,
+		private route: Router,
+		private translate: TranslateService,
 	) {}
 
 	ngOnInit(): void {
+		this.type = this.route.url.includes(DROPDOWN_VALUES_SECTIONS_ROUTES.JOB_SEEKER)
+			? DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER
+			: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST;
+		this.loadStudyMajors();
+	}
+
+	loadStudyMajors(): void {
 		this.loading = true;
-		this.studyMajorsService.getStudyMajorsList({ page: 1 }).subscribe(
-			(res: StudyMajorsList) => {
-				this.loading = false;
-				this.studyMajorsList = res;
-				this.setPagination(res.page, res.totalDocs, res.limit);
-			},
-			() => {
-				this.loading = false;
-			},
-			() => {
-				this.loading = false;
-			},
-		);
+		this.studyMajorsService
+			.getStudyMajorsList(
+				{ page: this.pagination.page, name: this.searchQuery.name, status: this.searchQuery.status },
+				this.type,
+			)
+			.subscribe(
+				(res: StudyMajorsList) => {
+					this.loading = false;
+					this.studyMajorsList = res;
+					this.setPagination(res.page, res.totalDocs, res.limit);
+				},
+				() => {
+					this.loading = false;
+				},
+				() => {
+					this.loading = false;
+				},
+			);
 	}
 
 	setPagination(page: number, collectionSize: number, pageSize: number): void {
@@ -55,30 +74,9 @@ export class StudyMajorsComponent implements OnInit {
 		}
 	}
 
-	onDelete(item: any): void {
+	createNewStudyMajor(): void {
 		this.dropdownValuesPopupService
-			.openDeleteConfirmation('Delete Sector', 'Are you sure you want to delete this sector ?')
-			.result.then(() => {
-				this.sectorsService.deleteSector(item._id, this.type).subscribe(
-					() => {
-						this.toastService.show('Deleted Successfully', {
-							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						});
-					},
-					() => {
-						this.loading = false;
-					},
-					() => {
-						this.loading = false;
-					},
-				);
-			});
-	}
-
-	createNew(): void {
-		this.dropdownValuesPopupService
-			.openCreatePopup(this.translate.instant('setting.dropdown_values.add_new_sector'), [
+			.openCreatePopup(this.translate.instant('settings.dropdown_values.add'), [
 				{
 					inputName: 'name',
 					inputValue: '',
@@ -86,9 +84,17 @@ export class StudyMajorsComponent implements OnInit {
 			])
 			.result.then((result: any) => {
 				this.loading = true;
-				this.sectorsService.createSector(result.name, this.type, 0).subscribe(
+				this.studyMajorsService.createStudyMajor(result.name, this.type, 0).subscribe(
 					() => {
+						this.toastService.show(
+							this.translate.instant('settings.dropdown_values.created_successfully'),
+							{
+								classname: 'bg-success text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							},
+						);
 						this.loading = false;
+						this.loadStudyMajors();
 					},
 					() => {
 						this.loading = false;
@@ -99,9 +105,9 @@ export class StudyMajorsComponent implements OnInit {
 				);
 			});
 	}
-	onEdit(item: any): void {
+	onEditStudyMajor(item: any): void {
 		this.dropdownValuesPopupService
-			.openCreatePopup('settings.dropdown_values.update_sector', [
+			.openCreatePopup(this.translate.instant('settings.dropdown_values.update'), [
 				{
 					inputName: 'name',
 					inputValue: item.name,
@@ -109,9 +115,14 @@ export class StudyMajorsComponent implements OnInit {
 			])
 			.result.then((result: any) => {
 				this.loading = true;
-				this.sectorsService.updateSector(item._id, result.name, this.type, item.order).subscribe(
+				this.studyMajorsService.updateStudyMajor(item._id, result.name, this.type, item.order).subscribe(
 					() => {
+						this.toastService.show(this.translate.instant('settings.dropdown_values.update'), {
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						});
 						this.loading = false;
+						this.loadStudyMajors();
 					},
 					() => {
 						this.loading = false;
@@ -123,24 +134,43 @@ export class StudyMajorsComponent implements OnInit {
 			});
 	}
 
-	submitSearch({ query }: any): void {
-		this.loading = true;
+	onDeleteStudyMajor(item: any): void {
+		this.dropdownValuesPopupService
+			.openDeleteConfirmation(
+				this.translate.instant('Delete'),
+				this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_delete'),
+			)
+			.result.then(() => {
+				this.studyMajorsService.deleteStudyMajor(item._id, this.type).subscribe(
+					() => {
+						this.toastService.show(
+							this.translate.instant('settings.dropdown_values.deleted_successfully'),
+							{
+								classname: 'bg-success text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							},
+						);
+						this.loadStudyMajors();
+					},
+					() => {
+						this.loading = false;
+					},
+					() => {
+						this.loading = false;
+					},
+				);
+			});
+	}
+
+	submitSearch({ query, filter }: any): void {
 		this.searchQuery.name = query;
-		this.studyMajorsService.getStudyMajorsList({ name: query }).subscribe((res: StudyMajorsList) => {
-			this.setPagination(1, res.totalDocs, res.limit);
-			this.studyMajorsList = res;
-			this.loading = false;
-		});
+		this.searchQuery.status = filter;
+		this.pagination.page = 1;
+		this.loadStudyMajors();
 	}
 
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.loading = true;
-		this.studyMajorsService
-			.getStudyMajorsList({ page: event, name: this.searchQuery.name })
-			.subscribe((res: StudyMajorsList) => {
-				this.studyMajorsList = res;
-				this.loading = false;
-			});
+		this.loadStudyMajors();
 	}
 }

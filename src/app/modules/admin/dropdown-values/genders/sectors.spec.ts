@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { GendersComponent } from './genders.component';
 
-describe('SectorsComponent', () => {
+describe('GendersComponent', () => {
 	let component: GendersComponent;
 	let fixture: ComponentFixture<GendersComponent>;
 

@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { apiPaths } from '../../../../shared/api-paths';
 import { map } from 'rxjs/operators';
@@ -9,11 +9,25 @@ import { map } from 'rxjs/operators';
 })
 export class EvaluationFormService {
 
-    httpOptions = {
-        headers: new HttpHeaders({ 'Content-Type': 'application/json' })
-    };
-    constructor(
-        private http: HttpClient) { }
+    constructor(private http: HttpClient) { }
+
+    // get all list
+    get(filter: {}): Observable<any> {
+        return this.http.get(`${apiPaths.evaluation_forms}`, { params: filter });
+    }
+
+    /**
+     * get evaluation form item
+     * @return Observable
+     */
+    getItem(id: string | null): Observable<any> {
+
+        return this.http.get(apiPaths.admin.evaluationForm.getItem.replace('{id}', id as string)).pipe(
+            map((data: any) => {
+                return data;
+            })
+        );
+    }
 
     /**
      * create new evaluation form
@@ -21,7 +35,7 @@ export class EvaluationFormService {
      */
     create(evaluationFormData: any): Observable<any> {
 
-        return this.http.post(apiPaths.admin.evaluationForm.create, evaluationFormData, this.httpOptions).pipe(
+        return this.http.post(apiPaths.admin.evaluationForm.create, evaluationFormData).pipe(
             map((data: any) => {
 
                 return data;
@@ -29,13 +43,21 @@ export class EvaluationFormService {
         );
     }
 
-    get(id: any): Observable<any> {
-        const url = (apiPaths.admin.evaluationForm.get + "").replace("{id}", id);
-        return this.http.get(url).pipe(
+    /**
+     * update evaluation form
+     * @return Observable
+     */
+    update(evaluationFormData: any, id: string | null): Observable<any> {
+
+        return this.http.put(apiPaths.admin.evaluationForm.update.replace('{id}', id as string), evaluationFormData).pipe(
             map((data: any) => {
 
                 return data;
             })
-        )
+        );
+    }
+
+    delete(id: string): Observable<any> {
+        return this.http.delete(`${apiPaths.evaluation_forms}/${id}`);
     }
 }

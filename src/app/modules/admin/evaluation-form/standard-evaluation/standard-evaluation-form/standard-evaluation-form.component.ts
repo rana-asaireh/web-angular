@@ -15,7 +15,7 @@ export class StandardEvaluationFormComponent implements OnInit {
   constructor(private evaluationFormService: EvaluationFormService) { }
 
   ngOnInit(): void {
-    this.evaluationFormService.get(this.id)
+    this.evaluationFormService.getItem(this.id)
       .subscribe((data) => { this.categories = data.categories; },
         (error) => { console.log(error) });
   }

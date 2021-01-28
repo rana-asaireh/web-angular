@@ -19,7 +19,7 @@ $gray-800: #343a40;
 $dark: $gray-800;
 $readonly-bg: #ffffff;
 $link-hover-color: $headings-color;
-
+$body-color: #000;
 $theme-colors: () !default;
 
 $theme-colors: map-merge(
@@ -35,6 +35,7 @@ $theme-colors: map-merge(
 		'body': $body-bg,
 		'headings': $headings-color,
 		'black': $black,
+		'body-color': $body-color,
 	),
 	$theme-colors
 );

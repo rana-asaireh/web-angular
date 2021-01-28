@@ -12,6 +12,9 @@ export const ADMIN_ROLES = {
 	ADMINS_UPDATE: 'admins_update',
 	ADMINS_CREATE: 'admins_create',
 	ADMINS_DELETE: 'admins_delete',
+	ROLES_LIST: 'roles_list',
+	ROLES_DELETE: 'roles_delete',
+	SUPER_ADMIN: 'super_admin'
 };
 
 export const PAGINATION_INITIALS = {
@@ -34,6 +37,13 @@ export const PHONE_INPUT_INITIALS = {
 	enablePlaceholder: true,
 	searchCountryFlag: true,
 };
+
+export const COLORS = {
+	primary: '--primary',
+	secondary: '--secondary',
+	headings: '--headings',
+	bodyColor: '--body-color',
+}
 
 export const DEFAULT_USER_LOGO_CLASS = 'icomoon-stander';
 

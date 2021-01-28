@@ -36,7 +36,7 @@ export class CurrentUserService {
 	}
 	getUserRoles(): string[] {
 		// mock
-		return ['admins_list', 'admins_update', 'admins_create', 'admins_delete'];
+		return ['admins_list', 'admins_update', 'admins_create', 'admins_delete', 'super_admin', 'roles_list', 'roles_delete'];
 	}
 	canAdminsCreate(): boolean {
 		return this.getUserRoles().indexOf(ADMIN_ROLES.ADMINS_CREATE) > -1;
@@ -49,6 +49,14 @@ export class CurrentUserService {
 	}
 	canAdminsDelete(): boolean {
 		return this.getUserRoles().indexOf(ADMIN_ROLES.ADMINS_DELETE) > -1;
+	}
+	canRolesList(): boolean { 
+		return (this.getUserRoles().indexOf(ADMIN_ROLES.ROLES_LIST) > -1) ||
+			(this.getUserRoles().indexOf(ADMIN_ROLES.SUPER_ADMIN) > -1);
+	}
+	canRolesDelete(): boolean { 
+		return (this.getUserRoles().indexOf(ADMIN_ROLES.ROLES_DELETE) > -1) ||
+			(this.getUserRoles().indexOf(ADMIN_ROLES.SUPER_ADMIN) > -1);
 	}
 
 	// save user data based on login remember option

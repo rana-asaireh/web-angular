@@ -1,15 +1,15 @@
 <div class="w-100 h-100 bg-white">
-	<div class="w-100 d-flex align-items-center justify-content-between page-head p-4">
+	<div class="page-head">
 		<h2 class="fs-20 text-capitalize m-0">
 			{{ 'settings.dropdown_values.gender' | translate }}
 		</h2>
-		<hyr-button type="button" [classes]="'btn btn-primary btn-block'" label="settings.dropdown_values.create_new">
+		<hyr-button type="button" [classes]="'btn btn-primary'" label="settings.dropdown_values.create_new">
 		</hyr-button>
 	</div>
 	<div class="px-4 py-3 border-bottom border-top">
 		<div
 			*ngIf="maritalStatusesList && maritalStatusesList.totalDocs"
-			class="sector-list-container-header rounded-bottom mt-2 mb-2 d-flex flex-column flex-md-row justify-content-between align-items-center"
+			class="sector-list-container-header rounded-bottom my-2 d-flex flex-column flex-md-row justify-content-between align-items-center"
 		>
 			<div class="d-flex flex-column flex-md-row">
 				<hyr-search-bar class="mt-1 mr-1" (formSubmitted)="submitSearch($event)"></hyr-search-bar>

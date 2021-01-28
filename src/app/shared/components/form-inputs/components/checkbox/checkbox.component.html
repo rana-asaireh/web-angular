@@ -2,7 +2,7 @@
 	<div class="form-check form-switch" [formGroup]="form">
 		<label class="container-checkbox"
 			   [ngClass]="[form.controls[this.input.key].value ? 'checked' : '', input.config?.isCard ? 'is-card lg light-shadow primary-radius' : '']">
-			<span class="fs-14 label" [ngClass]="input.config?.isCard ? 'px-4' : ''">
+			<span class="fs-14 label" [ngClass]="input.config?.isCard ? 'px-4' : 'px-2'">
 				{{input['label'] | translate}}
 			</span>
 			<input type="checkbox"
@@ -22,7 +22,7 @@
 	<div class="form-check form-switch" [formGroup]="form">
 		<label class="container-checkbox"
 			   [ngClass]="[form.controls[controlName].value ? 'checked' : '', input.config?.isCard ? 'is-card lg light-shadow primary-radius' : '']">
-			<span class="fs-14 label" [ngClass]="input.config?.isCard ? 'px-4' : ''">
+			<span class="fs-14 label" [ngClass]="input.config?.isCard ? 'px-4' : 'px-2'">
 				{{input['label'] | translate}}
 			</span>
 			<input type="checkbox"

@@ -1,15 +1,117 @@
 import { Component, OnInit } from '@angular/core';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { PAGINATION_INITIALS } from 'src/app/shared/constants';
+import { EvaluationForm, EvaluationForms } from 'src/app/shared/models/evaluation-forms.model';
+import { Pagination } from 'src/app/shared/models/pagination.model';
+import { ModalComponent } from 'src/app/shared/components/modal/modal.component';
+import { TranslateService } from '@ngx-translate/core';
+import { ALERT_TYPES } from 'src/app/shared/components/alert/alert.component';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Router } from '@angular/router';
+import {EvaluationFormService} from '../service/evaluation-form.service';
 
 @Component({
-  selector: 'hyr-evaluation-forms-list',
-  templateUrl: './evaluation-forms-list.component.html',
-  styleUrls: ['./evaluation-forms-list.component.scss']
+	selector: 'hyr-evaluation-forms-list',
+	templateUrl: './evaluation-forms-list.component.html',
+	styleUrls: ['./evaluation-forms-list.component.scss'],
 })
 export class EvaluationFormsListComponent implements OnInit {
+	forms: EvaluationForms = { docs: [], totalDocs: 0, limit: 0 };
+	loading = false;
+	pagination: Pagination = PAGINATION_INITIALS;
+	searchQuery: any = {
+		name: '',
+	};
+	alertMessage = '';
+	alertType = ALERT_TYPES.SUCCESS;
 
-  constructor() { }
+	constructor(
+		private evaluationForms: EvaluationFormService,
+		public modalService: NgbModal,
+		public translateService: TranslateService,
+		private router: Router,
+	) {}
 
-  ngOnInit(): void {
-  }
+	ngOnInit(): void {
+		this.loading = true;
+		this.evaluationForms.get({}).subscribe((forms: EvaluationForms) => {
+			this.loading = false;
+			this.forms = forms;
+		},(error: HttpErrorResponse) => {
+			this.loading = false;
+			this.alertType = ALERT_TYPES.ERROR;
+			this.alertMessage = this.translateService.instant('settings.evaluation_form.loading_failed_message');
 
+		});
+	}
+	setPagination(page: number, collectionSize: number, pageSize: number): void {
+		if (this.pagination) {
+			this.pagination.page = page;
+			this.pagination.collectionSize = collectionSize;
+			this.pagination.pageSize = pageSize;
+		} else {
+			this.pagination = PAGINATION_INITIALS;
+		}
+	}
+	onDelete(form: EvaluationForm): void {
+		this.deleteModal(form);
+	}
+	onEdit(id: string): void {
+		this.router.navigate([`admin/evaluation-form/update/${id}`]);
+	}
+	submitSearch({ query }: any): void {
+		this.loading = true;
+		this.searchQuery.name = query;
+		this.evaluationForms.get({ name: query }).subscribe((res: EvaluationForms) => {
+			this.setPagination(1, res.totalDocs, res.limit);
+			this.forms = res;
+			this.loading = false;
+		});
+	}
+
+	changePage(event: any): void {
+		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+		this.loading = true;
+		this.evaluationForms.get({ page: event, name: this.searchQuery.name }).subscribe((res: EvaluationForms) => {
+			this.forms = res;
+			this.loading = false;
+		});
+	}
+	deleteModal(form: EvaluationForm): void {
+		const name = form.name;
+		const modal = this.modalService.open(ModalComponent, { centered: true });
+
+		modal.componentInstance.body = this.translateService.instant('settings.evaluation_form.delete_form_modal_text', {
+			form: name,
+		});
+
+		modal.result
+			.then(result => {
+				if (result) {
+					this.loading = true;
+					this.evaluationForms.delete(form._id).subscribe(
+						() => {
+							this.alertMessage = this.translateService.instant(
+								'settings.evaluation_form.delete_form_success',
+								{ form: name },
+							);
+						},
+						(error: HttpErrorResponse) => {
+							this.loading = false;
+							this.alertType = ALERT_TYPES.ERROR;
+							this.alertMessage = error.error?.errors[0]?.msg;
+						},
+						() => {
+							this.evaluationForms.get({ page: 1 }).subscribe((res: EvaluationForms) => {
+								this.setPagination(1, res.totalDocs, res.limit);
+								this.forms = res;
+							});
+							this.loading = false;
+						},
+					);
+				}
+			})
+			.catch(() => {})
+			.finally();
+	}
 }

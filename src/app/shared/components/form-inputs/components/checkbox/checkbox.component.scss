@@ -39,7 +39,7 @@
     .checkmark {
         position: absolute;
         top: 0;
-        right: 12px;
+        left: 2px;
         height: 17px;
         width: 17px;
         background-color: #eee;
@@ -67,8 +67,8 @@
             width: 22px;
 
             &:after {
-                right: 10px;
-                top: 7px;
+                right: 8px;
+                top: 6px;
                 width: 5px;
                 height: 10px;
             }

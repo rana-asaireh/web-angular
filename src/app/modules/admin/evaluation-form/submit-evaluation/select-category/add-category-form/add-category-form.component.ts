@@ -17,7 +17,7 @@ export class AddCategoryFormComponent implements OnInit {
     categoryName: InputBase<string> = new TextBox({
         key: 'categoryName',
         label: '',
-        placeholder: 'evaluation_form.category_name',
+        placeholder: 'settings.evaluation_form.category_name',
         validation: {
             required: true
         },

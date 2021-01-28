@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable, of } from 'rxjs';
+import { Observable } from 'rxjs';
 import { apiPaths } from 'src/app/shared/api-paths';
 import { FilterOptions, StudyMajorsList } from 'src/app/shared/models/study-majors.model';
 
@@ -8,26 +8,37 @@ import { FilterOptions, StudyMajorsList } from 'src/app/shared/models/study-majo
 	providedIn: 'root',
 })
 export class StudyMajorsService {
-	type = 'jobseeker';
-
 	constructor(private http: HttpClient) {}
 
-	getStudyMajorsList(options: FilterOptions): Observable<StudyMajorsList> {
+	getStudyMajorsList(options: FilterOptions, type: string): Observable<StudyMajorsList> {
 		return this.http.get<StudyMajorsList>(
-			`${apiPaths.admin.dropdownValues.studyMajors.list.replace('{type}', this.type)}&page=${
-				options?.page || '1'
-			}${options.name ? '&name=' + encodeURIComponent(options.name) : ''}`,
+			`${apiPaths.admin.dropdownValues.studyMajors.list.replace('{type}', type)}&page=${options?.page || '1'}${
+				options.name ? '&name=' + encodeURIComponent(options.name) : ''
+			}${options.status ? '&status=' + encodeURIComponent(options.status) : ''}`,
 		);
 	}
-	getStudyMajorData(id: string): Observable<any> {
-		return this.http.get(`${apiPaths.admin.dropdownValues.studyMajors.find}/${id}`);
+
+	createStudyMajor(name: string, type: string, order: number): Observable<any> {
+		return this.http.post(`${apiPaths.admin.dropdownValues.studyMajors.create.replace('{type}', type)}`, {
+			name,
+			type,
+			order,
+		});
+	}
+	updateStudyMajor(id: string, name: string, type: string, order: number): Observable<any> {
+		return this.http.put(
+			`${apiPaths.admin.dropdownValues.studyMajors.update.replace('{id}', id).replace('{type}', type)}`,
+			{
+				name,
+				type,
+				order,
+			},
+		);
 	}
 
-	createStudyMajor(data: {}): Observable<any> {
-		return this.http.post(`${apiPaths.admin.dropdownValues.studyMajors.create}`, data);
-	}
-
-	deleteStudyMajor(id: string): Observable<any> {
-		return this.http.delete(`${apiPaths.admin.dropdownValues.studyMajors.delete}/${id}`);
+	deleteStudyMajor(id: string, type: string): Observable<any> {
+		return this.http.delete(
+			`${apiPaths.admin.dropdownValues.studyMajors.delete.replace('{id}', id).replace('{type}', type)}`,
+		);
 	}
 }

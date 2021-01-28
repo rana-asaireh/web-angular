@@ -56,6 +56,7 @@ export class EducationLevelsComponent implements OnInit {
 				(res: EducationLevelsList) => {
 					this.loading = false;
 					this.educationLevelsList = res;
+					this.educationLevelsList.docs.sort((a, b) => a.order - b.order);
 					this.setPagination(res.page, res.totalDocs, res.limit);
 				},
 				() => {
@@ -122,13 +123,10 @@ export class EducationLevelsComponent implements OnInit {
 					.updateEducationLevel(item._id, result.name, this.type, item.order)
 					.subscribe(
 						() => {
-							this.toastService.show(
-								this.translate.instant('settings.dropdown_values.updated_successfully'),
-								{
-									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
-								},
-							);
+							this.toastService.show(this.translate.instant('settings.dropdown_values.update'), {
+								classname: 'bg-success text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							});
 							this.loading = false;
 							this.loadEducationLevel();
 						},
@@ -199,7 +197,10 @@ export class EducationLevelsComponent implements OnInit {
 
 			list.splice(index, 0, event.data);
 			if (list[index]) {
-				this.onEditEducationLevel(list[index]);
+				const item = list[index];
+				this.educationLevelsService
+					.updateEducationLevel(item._id, item.name, this.type, index)
+					.subscribe(() => {});
 			}
 		}
 	}

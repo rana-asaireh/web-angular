@@ -1,8 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable, of } from 'rxjs';
+import { Observable } from 'rxjs';
 import { apiPaths } from 'src/app/shared/api-paths';
-import { FilterOptions, BenefitsList } from 'src/app/shared/models/benefits.model';
+import { BenefitsList, FilterOptions } from 'src/app/shared/models/benefits.model';
 
 @Injectable({
 	providedIn: 'root',

@@ -1,6 +1,64 @@
-<div class="h-100">
-    <header class="px-4 py-3 bg-light gray-text-600 font-weight-bold primary-border fs-14">
-       title
-    </header>
-
+<div *ngIf="!forms.docs.length && !searchQuery.name" class="h-100 bg-white">
+	<hyr-alert *ngIf="alertMessage" [alertType]="alertType" [message]="alertMessage"></hyr-alert>
+	<div class="d-flex flex-column align-items-center justify-content-center h-100 text-center text-capitalize">
+		<div class="fs-24 mb-5 text-headings">{{ 'settings.evaluation_form.list.header_text' | translate }}</div>
+		<div class="d-flex flex-column flex-md-row mt-5 main-actions">
+			<div class="card px-4 py-3 mx-2">
+				<a class="text-decoration-none" routerLink="./create">
+					<div class="card-body">
+						<img src="/assets/svg/icon-evaluation.svg" />
+						<p class="standard-action card-text mt-3 fs-15 text-headings">{{ 'settings.evaluation_form.standard_form_label' | translate }}</p>
+					</div>
+				</a>
+			</div>
+			<div class="card px-4 py-3 mx-2">
+				<a class="text-decoration-none" routerLink="./create">
+					<div class="card-body">
+						<span class="material-icons fs-40"> add </span>
+						<p class="add-action card-text mt-3">{{ 'settings.evaluation_form.add_new' | translate }}</p>
+					</div>
+				</a>
+			</div>
+		</div>
+	</div>
 </div>
+<div *ngIf="forms.docs.length || searchQuery.name" class="bg-white h-100 d-flex flex-column">
+	<div
+		class="page-head rounded-bottom py-3 px-3 mt-2 mb-2 d-flex flex-column flex-md-row justify-content-between align-items-center border-bottom"
+	>
+		<h2 class="fs-20 text-capitalize m-0">{{ 'settings.evaluation_form.list.header_text' | translate }}</h2>
+		<div class="d-flex flex-column flex-md-row">
+			<hyr-search-bar
+				class="mt-1 mr-1"
+				[isLoading]="false"
+				[hidFilter]="true"
+				(formSubmitted)="submitSearch($event)"
+			></hyr-search-bar>
+			<button class="btn btn-primary text-capitalize rounded px-4 my-1" routerLink="./create">
+				{{ 'settings.admin.users.create_new' | translate }}
+			</button>
+		</div>
+    </div>
+    <hyr-alert *ngIf="alertMessage" [alertType]="alertType" [message]="alertMessage"></hyr-alert>
+
+	<div class="row p-4">
+		<hyr-list-card
+			class="col-12 col-md-6 col-lg-4"
+			*ngFor="let form of forms.docs; index as i"
+			[label]="form.name"
+			[id]="form._id"
+			(delete)="onDelete(form)"
+			(edit)="onEdit(form._id)"
+		></hyr-list-card>
+	</div>
+	<hyr-pagination
+		*ngIf="forms.docs && forms.totalDocs"
+		class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
+		(valueChange)="changePage($event)"
+		[page]="pagination.page"
+		[collectionSize]="pagination.collectionSize"
+		[pageSize]="pagination.pageSize"
+		[maxSize]="5"
+	></hyr-pagination>
+</div>
+<hyr-spinner *ngIf="loading"></hyr-spinner>

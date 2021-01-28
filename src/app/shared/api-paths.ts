@@ -55,7 +55,8 @@ export const apiPaths = {
 				// list: environment.apiPath + '/cities?type={type}',
 				find: environment.apiPath + '/universities/{university_id}?type={type}',
 				create: environment.apiPath + '/universities?type={type}',
-				delete: environment.apiPath + '/universities?type={type}',
+				update: environment.apiPath + '/universities/{id}?type={type}',
+				delete: environment.apiPath + '/universities/{id}?type={type}',
 			},
 			educationLevels: {
 				list: environment.apiPath + '/educational-levels?type={type}',
@@ -68,7 +69,8 @@ export const apiPaths = {
 				list: environment.apiPath + '/study-majors?type={type}',
 				find: environment.apiPath + '/study-majors?type={type}',
 				create: environment.apiPath + '/study-majors?type={type}',
-				delete: environment.apiPath + '/study-majors?type={type}',
+				update: environment.apiPath + '/study-majors/{id}?type={type}',
+				delete: environment.apiPath + '/study-majors/{id}?type={type}',
 			},
 			experienceLevels: {
 				list: environment.apiPath + '/experince-levels?type={type}',
@@ -116,7 +118,13 @@ export const apiPaths = {
 		},
 		evaluationForm: {
 			create: `${environment.apiPath}/evaluation-forms/`,
-			get: `${environment.apiPath}/evaluation-forms/{id}`
+			getItem: `${environment.apiPath}/evaluation-forms/{id}`,
+			update: `${environment.apiPath}/evaluation-forms/{id}`
+		},
+		orgStructure: {
+			create: `${environment.apiPath}/org-structures/`,
+			getItem: `${environment.apiPath}/org-structures/{id}`,
+			update: `${environment.apiPath}/org-structures/{id}`
 		}
 	},
 	files: {
@@ -129,5 +137,6 @@ export const apiPaths = {
 	settings: {
 		updateTheme: environment.apiPath + '/theme-settings/',
 		getTheme: environment.apiPath + '/theme-settings/',
-	}
+	},
+	evaluation_forms: `${environment.apiPath}/evaluation-forms`,
 };
