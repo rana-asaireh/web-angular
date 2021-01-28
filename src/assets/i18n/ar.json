@@ -93,7 +93,24 @@
 		"secondary_color": "اللون الثانوي",
 		"heading_color": "لون العناوين",
 		"text_color": "لون النصوص",
-		"change_logo" : "تغير الشعار"
+		"change_logo" : "تغير الشعار",
+
+		"roles": {
+			"create_label": "إنشاء دور",
+			"list.header_text": "الأدوار",
+			"others": "أدوار أخرى",
+			"roles": "الأدوار",
+			"admin_role": "صلاحية مدير",
+			"role_list": "رؤية الأدوار",
+			"admin_list": "رؤية المديرين",
+			"role_create": "إنشاء أدوار",
+			"role_update": "تعديل الأدوار",
+			"role_delete": "حذف الأدوار",
+			"super_admin": "مدير الموقع",
+			"add_role": "إنشاء دور",
+			"tabs": "التوبيات المتوفرة",
+			"tabs_content": "الصلاحيات"
+		}
 	},
 	"forget_password": {
 		"forget_password": "نسيت كلمة المرور",

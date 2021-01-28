@@ -64,7 +64,7 @@ const components = [
 	PaginationComponent,
 	SearchBarComponent,
 	PhoneInputComponent,
-	ListCardComponent,
+	ListCardComponent
 ];
 
 @NgModule({

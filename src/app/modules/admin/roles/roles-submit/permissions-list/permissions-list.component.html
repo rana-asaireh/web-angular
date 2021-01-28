@@ -1,0 +1,55 @@
+<form [formGroup]="formGroup">
+	<div formArrayName="categories">
+		<span class="fs-16 text-headings font-weight-bold"> {{ 'settings.roles.tabs' | translate }} </span>
+		<ul
+			ngbNav
+			#nav="ngbNav"
+			[(activeId)]="active"
+			class="nav nav-justified  flex-column flex-sm-row"
+			[roles]="'tablist'"
+			[animation]="true"
+			[keyboard]="'changeWithArrows'"
+		>
+			<li *ngFor="let category of categories().controls; let catIndex = index" [ngbNavItem]="catIndex">
+				<a ngbNavLink class="text-capitalize p-0">
+					<hyr-form-input
+						[class]="'p-5'"
+						[controlName]="'checked'"
+						[input]="categoriesList[catIndex]"
+						[fGroupName]="'category'"
+						[form]="getCategory(catIndex)"
+					>
+					</hyr-form-input>
+				</a>
+				<ng-template ngbNavContent>
+					<hr class="mb-4" />
+					<div [formGroupName]="catIndex">
+						<input type="text" formControlName="id" hidden />
+						<span class="fs-16 text-headings font-weight-bold"> {{ 'settings.roles.tabs_content' | translate }} </span>
+						<div formArrayName="permissions" *ngIf="permissions" class="row mt-3">
+							<div
+								*ngFor="let permission of permissions(catIndex).controls; let perIndex = index"
+								class="col-12 col-md-4"
+							>
+								<div [formGroupName]="perIndex" required="true">
+									<hyr-form-input
+										*ngIf="controls && controls[catIndex] && controls[catIndex][perIndex]"
+										[controlName]="'checked'"
+										class="text-capitalize text-headings font-weight-bold"
+										[input]="controls[catIndex][perIndex]"
+										[fGroupName]="'permission'"
+										[form]="getCategoryItem(catIndex, perIndex)"
+										(checkboxUpdated)="checkboxUpdated(permission, categories().controls[catIndex])"
+									>
+									</hyr-form-input>
+								</div>
+							</div>
+						</div>
+					</div>
+				</ng-template>
+			</li>
+		</ul>
+	</div>
+</form>
+
+<div [ngbNavOutlet]="nav" class="mt-2"></div>

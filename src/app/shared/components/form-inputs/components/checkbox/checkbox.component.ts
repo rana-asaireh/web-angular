@@ -31,8 +31,6 @@ export class CheckboxComponent implements OnInit {
 	ngOnInit(): void {}
 
 	inputChanged(): void {
-
-		// this.form.controls['name'] will be available for dynamic array of groups of checkboxes
 		this.inputUpdated.emit({input: this.input, control: this.form.controls[this.input.key] ? this.form.controls[this.input.key] : this.form.controls.name });
 	}
 }
