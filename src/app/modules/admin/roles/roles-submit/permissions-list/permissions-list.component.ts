@@ -14,7 +14,7 @@ export class PermissionsListComponent implements OnInit {
 	@Input() selectedCategory = 0;
 	@Output() categoryClicked = new EventEmitter<any>();
 	@Input() categoriesList = [];
-	@Input() permissionsList = [];
+	@Input() permissionsList: string[] = [];
 	categoriesInputs = [];
 	catItem: any;
 	checkBox = new Checkbox({
@@ -85,18 +85,15 @@ export class PermissionsListComponent implements OnInit {
           },
         })
       })
-      this.categories().controls.forEach((category: FormGroup) => {
+      this.categories().controls.forEach((category: any) => {
         category.controls.permissions.controls.map((permission: any) => {
           if (this.permissionsList.indexOf(permission.get('permission').value) > -1) {
             permission.get("checked").patchValue(true);
             category.controls.checked.patchValue(true)
-  
           }
- 
         })
       })
 		});
-
   }
   ngAfterContentInit(): void {
     
