@@ -5,7 +5,7 @@ hyr-left-nav-child {
 }
 
 .children-container {
-	a:not(:last-child) {
+	a:not(.with-children) {
 		padding-bottom: 24px;
 	}
 }
@@ -15,7 +15,7 @@ a {
 		color: $body-color !important;
 	}
 	padding: 0;
-	&:not(:last-child) {
+	&:not(:last-child):not(.with-children) {
 		padding-bottom: 25px;
 	}
 }

@@ -58,6 +58,8 @@
 		"dropdown_values.experience_level": "مراحل الخبرة",
 		"dropdown_values.drag_tip": "قم باعادة الترتيب من اخلال النقر و السحب على تحريك",
 		"dropdown_values.gender": "جنس",
+		"dropdown_values.visa_status": "حالة الفيزا",
+		"dropdown_values.marital_status": "الحالة الزوجية",
 		"dropdown_values.skill": "مهارة",
 		"dropdown_values.language": "لغة",
 		"dropdown_values.create_new": "أنشاء جديد",

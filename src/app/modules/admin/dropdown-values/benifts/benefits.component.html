@@ -30,7 +30,11 @@
 						</button>
 					</div>
 					<div class="image-container mb-3" *ngIf="benefit.icon && !benefit.imageLoadError">
-						<img [src]="benefit.icon" alt="" (error)="benefit.imageLoadError = true" />
+						<img
+							[src]="apiPaths.files.getFile.replace('{file_key}', benefit.icon)"
+							alt=""
+							(error)="benefit.imageLoadError = true"
+						/>
 					</div>
 					<div class="font-weight-bold text-black">
 						{{ benefit.name }}
