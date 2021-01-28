@@ -8,6 +8,7 @@ export const apiPaths = {
 		login: environment.apiPath + '/auth/login/',
 		forgetPassword: environment.apiPath + '/users/forget-password/',
 		restPassword: environment.apiPath + '/users/{id}/reset-password?token={token}',
+		refreshToken: environment.apiPath + '/auth/refresh-token',
 	},
 	admin: {
 		users: {
@@ -119,13 +120,13 @@ export const apiPaths = {
 		evaluationForm: {
 			create: `${environment.apiPath}/evaluation-forms/`,
 			getItem: `${environment.apiPath}/evaluation-forms/{id}`,
-			update: `${environment.apiPath}/evaluation-forms/{id}`
+			update: `${environment.apiPath}/evaluation-forms/{id}`,
 		},
 		orgStructure: {
 			create: `${environment.apiPath}/org-structures/`,
 			getItem: `${environment.apiPath}/org-structures/{id}`,
-			update: `${environment.apiPath}/org-structures/{id}`
-		}
+			update: `${environment.apiPath}/org-structures/{id}`,
+		},
 	},
 	files: {
 		upload: environment.apiPath + '/files/',

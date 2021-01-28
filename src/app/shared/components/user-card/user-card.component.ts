@@ -28,7 +28,11 @@ export class UserCardComponent implements OnInit {
 			if (data && data.user) {
 				const currentUser = data.user;
 				this.user = currentUser;
-				this.userRole = (currentUser.roles && currentUser.roles.length && currentUser.roles[0]) || '';
+				this.userRole =
+					(currentUser.roles &&
+						currentUser.roles.length &&
+						currentUser.roles.map((role: any) => role.name).join(', ')) ||
+					'';
 				this.userLogo = currentUser.userLogo;
 			}
 		});

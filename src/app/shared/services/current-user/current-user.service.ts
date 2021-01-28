@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
-import { User, UserData } from '../../models/user.model';
 import { ADMIN_ROLES } from '../../constants';
+import { UserData } from '../../models/user.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -10,7 +10,7 @@ export class CurrentUserService {
 	private userData = new BehaviorSubject<any>({});
 	userData$ = this.userData.asObservable();
 
-	private currentLanguage = new BehaviorSubject<any>({});
+	private currentLanguage = new BehaviorSubject<any>('en');
 	currentLanguage$ = this.currentLanguage.asObservable();
 
 	constructor() {
@@ -36,7 +36,15 @@ export class CurrentUserService {
 	}
 	getUserRoles(): string[] {
 		// mock
-		return ['admins_list', 'admins_update', 'admins_create', 'admins_delete', 'super_admin', 'roles_list', 'roles_delete'];
+		return [
+			'admins_list',
+			'admins_update',
+			'admins_create',
+			'admins_delete',
+			'super_admin',
+			'roles_list',
+			'roles_delete',
+		];
 	}
 	canAdminsCreate(): boolean {
 		return this.getUserRoles().indexOf(ADMIN_ROLES.ADMINS_CREATE) > -1;
@@ -50,13 +58,17 @@ export class CurrentUserService {
 	canAdminsDelete(): boolean {
 		return this.getUserRoles().indexOf(ADMIN_ROLES.ADMINS_DELETE) > -1;
 	}
-	canRolesList(): boolean { 
-		return (this.getUserRoles().indexOf(ADMIN_ROLES.ROLES_LIST) > -1) ||
-			(this.getUserRoles().indexOf(ADMIN_ROLES.SUPER_ADMIN) > -1);
+	canRolesList(): boolean {
+		return (
+			this.getUserRoles().indexOf(ADMIN_ROLES.ROLES_LIST) > -1 ||
+			this.getUserRoles().indexOf(ADMIN_ROLES.SUPER_ADMIN) > -1
+		);
 	}
-	canRolesDelete(): boolean { 
-		return (this.getUserRoles().indexOf(ADMIN_ROLES.ROLES_DELETE) > -1) ||
-			(this.getUserRoles().indexOf(ADMIN_ROLES.SUPER_ADMIN) > -1);
+	canRolesDelete(): boolean {
+		return (
+			this.getUserRoles().indexOf(ADMIN_ROLES.ROLES_DELETE) > -1 ||
+			this.getUserRoles().indexOf(ADMIN_ROLES.SUPER_ADMIN) > -1
+		);
 	}
 
 	// save user data based on login remember option
@@ -83,6 +95,19 @@ export class CurrentUserService {
 		const parsedCurrentUserData = JSON.parse(currentUserData as any);
 		this.userData.next(parsedCurrentUserData);
 		return parsedCurrentUserData as UserData;
+	}
+
+	/**
+	 * Get user data based where its add [local storage, session storage]
+	 * @return observer object
+	 */
+	setToken(token: string): void {
+		let currentUserData = localStorage.getItem('user');
+		const rememberMe = currentUserData ? true : false;
+		currentUserData = currentUserData ? currentUserData : sessionStorage.getItem('user');
+		const parsedCurrentUserData = JSON.parse(currentUserData as any);
+		parsedCurrentUserData.token = token;
+		this.setUserData(parsedCurrentUserData, rememberMe);
 	}
 
 	// publish user data to subscribers
