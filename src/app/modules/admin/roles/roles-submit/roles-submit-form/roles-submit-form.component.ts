@@ -1,6 +1,6 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
-import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
-import { Checkbox } from 'src/app/shared/components/form-inputs/components/checkbox/checkbox';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { FormBuilder, FormGroup } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TextBox } from 'src/app/shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from 'src/app/shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from 'src/app/shared/components/form-inputs/services/inputs-generator.service';
@@ -12,8 +12,8 @@ import { RolesService } from '../../services/roles.service';
 	styleUrls: ['./roles-submit-form.component.scss'],
 })
 export class RolesSubmitFormComponent implements OnInit {
+	@Input() roleId = '';
 	@Output() formSubmitted = new EventEmitter<any>();
-
 	formGroup: FormGroup = new FormGroup({});
 	categoriesList = [];
 	categoriesPermissionsList = [];
@@ -32,6 +32,7 @@ export class RolesSubmitFormComponent implements OnInit {
 		private rolesService: RolesService,
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {
@@ -40,7 +41,15 @@ export class RolesSubmitFormComponent implements OnInit {
 			categories: this.fb.array([]),
 			...this.formGroup.controls,
 		});
+		if (this.roleId) {
+			this.rolesService.get({ id: this.roleId }).subscribe((role: any) => {
+				this.formGroup.controls.first_name.patchValue(role.name);
+				this.permissionsList = role.permissions;
+			});
+		}
 	}
+
+	ngAfterViewInit() {}
 
 	onSubmit(): void {
 		const perms: { _id: any }[] = [];
@@ -53,12 +62,24 @@ export class RolesSubmitFormComponent implements OnInit {
 				}
 			});
 		});
-
-		this.rolesService
-			.create({
-				permissions: [...perms],
-				name: this.formGroup.value.first_name,
-			})
-			.subscribe();
+		if (this.roleId) {
+			this.rolesService
+				.update(this.roleId, {
+					permissions: [...perms],
+					name: this.formGroup.value.first_name,
+				})
+				.subscribe(() => {
+					this.router.navigate([`/admin/roles`]);
+				});
+		} else {
+			this.rolesService
+				.create({
+					permissions: [...perms],
+					name: this.formGroup.value.first_name,
+				})
+				.subscribe(() => {
+					this.router.navigate([`/admin/roles`]);
+				});
+		}
 	}
 }

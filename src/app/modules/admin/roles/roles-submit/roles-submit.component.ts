@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'hyr-roles-submit',
@@ -6,9 +7,10 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./roles-submit.component.scss']
 })
 export class RolesSubmitComponent implements OnInit {
-
-  constructor() { }
+  roleId: string = '';
+  constructor(private route: ActivatedRoute) { }
 
   ngOnInit(): void {
+    this.roleId = this.route.snapshot.params?.id;
   }
 }

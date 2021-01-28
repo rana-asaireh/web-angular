@@ -110,5 +110,6 @@ export class RolesListComponent implements OnInit {
 			.finally();
 	}
 	onEdit(id: string): void {
+		this.router.navigate([`/admin/roles/submit/${id}`])
 	}
 }

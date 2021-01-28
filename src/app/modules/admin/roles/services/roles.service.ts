@@ -12,7 +12,7 @@ export class RolesService {
 	constructor(private http: HttpClient) {}
 	get(options: FilterOptions): Observable<any> {
 		return this.http.get(
-			`${apiPaths.admin.roles}?page=${options?.page || '1'}&status=${
+			`${apiPaths.admin.roles}${options?.id ? '/' + options.id : ''}?page=${options?.page || '1'}&status=${
 				options?.status || FilterStatusOptions.ACTIVE
 			}&name=${options.name || ''}`,
 		);
@@ -23,6 +23,10 @@ export class RolesService {
 	
 	create(formData: {}): Observable<any> {
 		return this.http.post(`${apiPaths.admin.roles}`, formData);
+	}
+	
+	update(id:string, formData: {}): Observable<any> {
+		return this.http.put(`${apiPaths.admin.roles}/${id}`, formData);
 	}
 
 	getPermissions(): Observable<any> {

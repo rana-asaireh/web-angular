@@ -14,6 +14,7 @@ export class PermissionsListComponent implements OnInit {
 	@Input() selectedCategory = 0;
 	@Output() categoryClicked = new EventEmitter<any>();
 	@Input() categoriesList = [];
+	@Input() permissionsList = [];
 	categoriesInputs = [];
 	catItem: any;
 	checkBox = new Checkbox({
@@ -25,7 +26,7 @@ export class PermissionsListComponent implements OnInit {
 			isCard: true,
 		},
 	});
-	active = 1;
+	active = 0;
 	controls: any;
 	forms: any = {};
 	constructor(
@@ -33,8 +34,13 @@ export class PermissionsListComponent implements OnInit {
 		private fb: FormBuilder,
 		private rolesService: RolesService,
 	) {}
+    ngOnChanges(): void {
+   
+      
 
+    }
 	ngOnInit(): void {
+  
 		this.rolesService.getPermissions().subscribe((result: any) => {
 			result.map((category: any, catIndex: number) => {
 				this.addCategory(this.newCategory(category.key));
@@ -79,9 +85,22 @@ export class PermissionsListComponent implements OnInit {
           },
         })
       })
+      this.categories().controls.forEach((category: FormGroup) => {
+        category.controls.permissions.controls.map((permission: any) => {
+          if (this.permissionsList.indexOf(permission.get('permission').value) > -1) {
+            permission.get("checked").patchValue(true);
+            category.controls.checked.patchValue(true)
+  
+          }
+ 
+        })
+      })
 		});
 
-	}
+  }
+  ngAfterContentInit(): void {
+    
+  }
 	categories(): FormArray {
 		return this.formGroup.get('categories') as FormArray;
 	}
@@ -127,6 +146,9 @@ export class PermissionsListComponent implements OnInit {
       con = con || permission?.checked;
     })
     targetFC?.patchValue(con)
-		this.categoryClicked.emit({ event, formControl });
+    if (event) {
+      this.categoryClicked.emit({ event, formControl });
+
+    }
 	}
 }
