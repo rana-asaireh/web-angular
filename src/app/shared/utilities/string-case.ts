@@ -1,54 +1,54 @@
-export function lowerCase(str: string) {
+export function lowerCase(str: string): string {
 	return str.toLowerCase();
 }
 
 /**
  * String.toUpperCase()
  */
-export function upperCase(str: string) {
+export function upperCase(str: string): string {
 	return str.toUpperCase();
 }
 
 /**
  * Convert string to camelCase text.
  */
-export function camelCase(str: string) {
+export function camelCase(str: string): string {
 	str = replaceAccents(str);
 	str = removeNonWord(str)
-		.replace(/\-/g, ' ') //convert all hyphens to spaces
-		.replace(/\s[a-z]/g, upperCase) //convert first char of each word to UPPERCASE
-		.replace(/\s+/g, '') //remove spaces
-		.replace(/^[A-Z]/g, lowerCase); //convert first char to lowercase
+		.replace(/\-/g, ' ') // convert all hyphens to spaces
+		.replace(/\s[a-z]/g, upperCase) // convert first char of each word to UPPERCASE
+		.replace(/\s+/g, '') // remove spaces
+		.replace(/^[A-Z]/g, lowerCase); // convert first char to lowercase
 	return str;
 }
 
 /**
  * Add space between camelCase text.
  */
-export function unCamelCase(str: string) {
+export function unCamelCase(str: string): string {
 	str = str.replace(/([a-z\xE0-\xFF])([A-Z\xC0\xDF])/g, '$1 $2');
-	str = str.toLowerCase(); //add space between camelCase text
+	str = str.toLowerCase(); // add space between camelCase text
 	return str;
 }
 
 /**
  * UPPERCASE first char of each word.
  */
-export function properCase(str: string) {
+export function properCase(str: string): string {
 	return lowerCase(str).replace(/^\w|\s\w/g, upperCase);
 }
 
 /**
  * camelCase + UPPERCASE first char
  */
-export function pascalCase(str: string) {
+export function pascalCase(str: string): string {
 	return camelCase(str).replace(/^[a-z]/, upperCase);
 }
 
 /**
  * UPPERCASE first char of each sentence and lowercase other chars.
  */
-export function sentenceCase(str: string) {
+export function sentenceCase(str: string): string {
 	// Replace first char of each sentence (new line or after '.\s+') to
 	// UPPERCASE
 	return lowerCase(str).replace(/(^\w)|\.\s+(\w)/gm, upperCase);
@@ -57,7 +57,7 @@ export function sentenceCase(str: string) {
 /**
  * Replaces all accented chars with regular ones
  */
-export function replaceAccents(str: string) {
+export function replaceAccents(str: string): string {
 	// verifies if the String has accents and replace them
 	if (str.search(/[\xC0-\xFF]/g) > -1) {
 		str = str
@@ -90,6 +90,6 @@ export function replaceAccents(str: string) {
 /**
  * Remove non-word chars.
  */
-export function removeNonWord(str: string) {
-	return str.replace(/[^0-9a-zA-Z\xC0-\xFF \-]/g, '');
+export function removeNonWord(str: string, replacement?: string): string {
+	return str.replace(/[^0-9a-zA-Z\xC0-\xFF \-]/g, replacement || '');
 }

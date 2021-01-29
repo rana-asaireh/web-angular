@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CurrentUserService } from 'src/app/shared/services/current-user/current-user.service';
 import { DEFAULT_USER_LOGO_CLASS } from '../../constants';
 import { User } from '../../models/user.model';
-import { properCase } from '../../utilities/string-case';
+import { properCase, removeNonWord } from '../../utilities/string-case';
 
 @Component({
 	selector: 'hyr-user-card',
@@ -32,7 +32,7 @@ export class UserCardComponent implements OnInit {
 				this.userRole =
 					(currentUser.roles &&
 						currentUser.roles.length &&
-						currentUser.roles.map((role: any) => properCase(role.name)).join(', ')) ||
+						currentUser.roles.map((role: any) => removeNonWord(properCase(role.name), ' ')).join(', ')) ||
 					'';
 				this.userLogo = currentUser.userLogo;
 			}
