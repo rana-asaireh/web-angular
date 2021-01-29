@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CurrentUserService } from 'src/app/shared/services/current-user/current-user.service';
 import { DEFAULT_USER_LOGO_CLASS } from '../../constants';
 import { User } from '../../models/user.model';
+import { titleCase } from '../../utilities/string-title-case';
 
 @Component({
 	selector: 'hyr-user-card',
@@ -31,7 +32,7 @@ export class UserCardComponent implements OnInit {
 				this.userRole =
 					(currentUser.roles &&
 						currentUser.roles.length &&
-						currentUser.roles.map((role: any) => role.name).join(', ')) ||
+						currentUser.roles.map((role: any) => titleCase(role.name)).join(', ')) ||
 					'';
 				this.userLogo = currentUser.userLogo;
 			}

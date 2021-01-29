@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import { ADMIN_ROLES } from '../../constants';
 import { UserData } from '../../models/user.model';
+import { LocalStorageService } from '../local-storage/local-storage.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -13,7 +14,7 @@ export class CurrentUserService {
 	private currentLanguage = new BehaviorSubject<any>('en');
 	currentLanguage$ = this.currentLanguage.asObservable();
 
-	constructor() {
+	constructor(private localStorageService: LocalStorageService) {
 		// set styles link tag id
 		document.querySelector('[href="styles.css"]')?.setAttribute('id', 'global-styles');
 	}
@@ -24,7 +25,7 @@ export class CurrentUserService {
 
 	switchLanguage(lang: string): void {
 		this.currentLanguage.next(lang);
-		window.localStorage.set('language', lang);
+		this.localStorageService.setLocalStorageItem('language', lang);
 		if (lang === 'ar') {
 			document.getElementById('global-styles')?.setAttribute('href', 'styles.rtl.css');
 		} else {
@@ -32,31 +33,31 @@ export class CurrentUserService {
 		}
 	}
 	getCurrentLanguage(): string | null {
-		return window.localStorage.getItem('language');
+		return this.localStorageService.getLocalStorageItem('language');
 	}
 	getUserRoles(): string[] {
-		const userData  = this.getUserData();
-		if(userData) {
+		const userData = this.getUserData();
+		if (userData) {
 			return userData.user.roles.map(role => role.name);
 		}
 		return [];
 	}
-	// TODO: improve this, make it one function that take permission name
-	hasRole(role: string){
+	hasRole(role: string): boolean {
 		const userRoles = this.getUserRoles();
 		return userRoles.indexOf(role) > -1;
 	}
-	
-	// save user data based on login remember option
-	setUserData(userData: any, rememberUser: boolean | string): void {
-		window.localStorage.removeItem('user');
-		window.sessionStorage.removeItem('user');
+
+	/**
+	 * Set user data based where its add [local storage, session storage]
+	 */ setUserData(userData: any, rememberUser: boolean | string): void {
+		this.localStorageService.removeLocalStorageItem('user');
+		this.localStorageService.removeSessionStorageItem('user');
 
 		if (rememberUser) {
-			window.localStorage.setItem('user', JSON.stringify(userData));
+			this.localStorageService.setLocalStorageItem('user', JSON.stringify(userData));
 			this.updatedCurrentUser(JSON.parse(localStorage.getItem('user') as any));
 		} else {
-			window.sessionStorage.setItem('user', JSON.stringify(userData));
+			this.localStorageService.setSessionStorageItem('user', JSON.stringify(userData));
 			this.updatedCurrentUser(JSON.parse(sessionStorage.getItem('user') as any));
 		}
 	}
@@ -93,7 +94,7 @@ export class CurrentUserService {
 
 	// remove user data from storage
 	removeUserData(): void {
-		window.localStorage.removeItem('user');
-		window.sessionStorage.removeItem('user');
+		this.localStorageService.removeLocalStorageItem('user');
+		this.localStorageService.removeSessionStorageItem('user');
 	}
 }
