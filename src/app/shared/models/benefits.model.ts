@@ -7,6 +7,7 @@ export interface Benefit {
 	name: string;
 	icon: string;
 	imageLoadError?: boolean;
+	iconUrl?: string;
 }
 export interface BenefitsList {
 	docs: Benefit[];

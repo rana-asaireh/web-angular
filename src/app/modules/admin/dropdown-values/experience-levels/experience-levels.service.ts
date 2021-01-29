@@ -23,11 +23,36 @@ export class ExperienceLevelsService {
 		return this.http.get(`${apiPaths.admin.dropdownValues.experienceLevels.find}/${id}`);
 	}
 
-	createSector(data: {}): Observable<any> {
-		return this.http.post(`${apiPaths.admin.dropdownValues.experienceLevels.create}`, data);
+	createExperienceLevels(name: string, type: string, order: number): Observable<any> {
+		return this.http.post(`${apiPaths.admin.dropdownValues.experienceLevels.create.replace('{type}', type)}`, {
+			name,
+			type,
+			order,
+		});
+	}
+	updateExperienceLevels(
+		id: string,
+		name: string,
+		type: string,
+		order: number,
+		experienceFrom: number,
+		experienceTo: number,
+	): Observable<any> {
+		return this.http.put(
+			`${apiPaths.admin.dropdownValues.experienceLevels.update.replace('{id}', id).replace('{type}', type)}`,
+			{
+				name,
+				type,
+				order,
+				experience_from: experienceFrom,
+				experience_to: experienceTo,
+			},
+		);
 	}
 
-	deleteSector(id: string): Observable<any> {
-		return this.http.delete(`${apiPaths.admin.dropdownValues.experienceLevels.delete}/${id}`);
+	deleteExperienceLevels(id: string, type: string): Observable<any> {
+		return this.http.delete(
+			`${apiPaths.admin.dropdownValues.experienceLevels.delete.replace('{id}', id).replace('{type}', type)}`,
+		);
 	}
 }

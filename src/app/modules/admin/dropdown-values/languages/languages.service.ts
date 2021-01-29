@@ -8,8 +8,6 @@ import { FilterOptions, LanguagesList } from 'src/app/shared/models/languages.mo
 	providedIn: 'root',
 })
 export class LanguagesService {
-	type = 'jobseeker';
-
 	constructor(private http: HttpClient) {}
 
 	getLanguagesList(options: FilterOptions, type: string): Observable<LanguagesList> {
@@ -20,15 +18,27 @@ export class LanguagesService {
 			${options.status ? '&status=' + encodeURIComponent(options.status) : ''}`,
 		);
 	}
-	getSectorData(id: string): Observable<any> {
-		return this.http.get(`${apiPaths.admin.dropdownValues.languages.find}/${id}`);
+	createLanguage(name: string, type: string, order: number): Observable<any> {
+		return this.http.post(`${apiPaths.admin.dropdownValues.languages.create.replace('{type}', type)}`, {
+			name,
+			type,
+			order,
+		});
+	}
+	updateLanguage(id: string, name: string, type: string, order: number): Observable<any> {
+		return this.http.put(
+			`${apiPaths.admin.dropdownValues.languages.update.replace('{id}', id).replace('{type}', type)}`,
+			{
+				name,
+				type,
+				order,
+			},
+		);
 	}
 
-	createSector(data: {}): Observable<any> {
-		return this.http.post(`${apiPaths.admin.dropdownValues.languages.create}`, data);
-	}
-
-	deleteSector(id: string): Observable<any> {
-		return this.http.delete(`${apiPaths.admin.dropdownValues.languages.delete}/${id}`);
+	deleteLanguage(id: string, type: string): Observable<any> {
+		return this.http.delete(
+			`${apiPaths.admin.dropdownValues.languages.delete.replace('{id}', id).replace('{type}', type)}`,
+		);
 	}
 }

@@ -25,11 +25,27 @@ export class MaritalStatusesService {
 		return this.http.get(`${apiPaths.admin.dropdownValues.maritalStatuses.find}/${id}`);
 	}
 
-	createSector(data: {}): Observable<any> {
-		return this.http.post(`${apiPaths.admin.dropdownValues.maritalStatuses.create}`, data);
+	createMarital(name: string, type: string, order: number): Observable<any> {
+		return this.http.post(`${apiPaths.admin.dropdownValues.maritalStatuses.create.replace('{type}', type)}`, {
+			name,
+			type,
+			order,
+		});
+	}
+	updateMarital(id: string, name: string, type: string, order: number): Observable<any> {
+		return this.http.put(
+			`${apiPaths.admin.dropdownValues.maritalStatuses.update.replace('{id}', id).replace('{type}', type)}`,
+			{
+				name,
+				type,
+				order,
+			},
+		);
 	}
 
-	deleteSector(id: string): Observable<any> {
-		return this.http.delete(`${apiPaths.admin.dropdownValues.maritalStatuses.delete}/${id}`);
+	deleteMarital(id: string, type: string): Observable<any> {
+		return this.http.delete(
+			`${apiPaths.admin.dropdownValues.maritalStatuses.delete.replace('{id}', id).replace('{type}', type)}`,
+		);
 	}
 }
