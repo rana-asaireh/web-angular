@@ -18,15 +18,27 @@ export class SkillsService {
 			${options.status ? '&status=' + encodeURIComponent(options.status) : ''}`,
 		);
 	}
-	getSectorData(id: string): Observable<any> {
-		return this.http.get(`${apiPaths.admin.dropdownValues.skills.find}/${id}`);
+	createStatus(name: string, type: string, order: number): Observable<any> {
+		return this.http.post(`${apiPaths.admin.dropdownValues.skills.create.replace('{type}', type)}`, {
+			name,
+			type,
+			order,
+		});
+	}
+	updateStatus(id: string, name: string, type: string, order: number): Observable<any> {
+		return this.http.put(
+			`${apiPaths.admin.dropdownValues.skills.update.replace('{id}', id).replace('{type}', type)}`,
+			{
+				name,
+				type,
+				order,
+			},
+		);
 	}
 
-	createSector(data: {}): Observable<any> {
-		return this.http.post(`${apiPaths.admin.dropdownValues.skills.create}`, data);
-	}
-
-	deleteSector(id: string): Observable<any> {
-		return this.http.delete(`${apiPaths.admin.dropdownValues.skills.delete}/${id}`);
+	deleteStatus(id: string, type: string): Observable<any> {
+		return this.http.delete(
+			`${apiPaths.admin.dropdownValues.skills.delete.replace('{id}', id).replace('{type}', type)}`,
+		);
 	}
 }

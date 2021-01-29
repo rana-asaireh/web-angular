@@ -55,6 +55,7 @@ export class CreatePopupComponent implements OnInit {
 			accept: 'image/*',
 		},
 	});
+	uploadedLogo: any;
 
 	constructor(public activeModal: NgbActiveModal, private inputsGeneratorService: InputsGeneratorService) {
 		this.modal = activeModal;
@@ -90,8 +91,16 @@ export class CreatePopupComponent implements OnInit {
 		this.form.markAllAsTouched();
 		setTimeout(() => {
 			if (!this.form.invalid) {
-				this.modal.close(this.form.value);
+				const formData = this.form.value;
+				if (this.uploadedLogo) {
+					formData.icon = this.uploadedLogo;
+				}
+				this.modal.close(formData);
 			}
 		}, 0);
+	}
+
+	fileUpdated(data: any): void {
+		this.uploadedLogo = data.uploadResponse.file_key;
 	}
 }

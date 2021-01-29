@@ -28,7 +28,6 @@ export class LanguagesComponent implements OnInit {
 	};
 	type: any;
 
-	sectorsService: any;
 	constructor(
 		private languagesService: LanguagesService,
 		private route: Router,
@@ -82,14 +81,18 @@ export class LanguagesComponent implements OnInit {
 
 	onDelete(item: any): void {
 		this.dropdownValuesPopupService
-			.openDeleteConfirmation('Delete Sector', 'Are you sure you want to delete this sector ?')
+			.openDeleteConfirmation(
+				this.translate.instant('Delete'),
+				this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_delete'),
+			)
 			.result.then(() => {
-				this.sectorsService.deleteSector(item._id, this.type).subscribe(
+				this.languagesService.deleteLanguage(item._id, this.type).subscribe(
 					() => {
 						this.toastService.show('Deleted Successfully', {
 							classname: 'bg-success text-light',
 							delay: TOAST_DEFAULT_DELAY,
 						});
+						this.loadLanguages();
 					},
 					() => {
 						this.loading = false;
@@ -102,7 +105,7 @@ export class LanguagesComponent implements OnInit {
 	}
 	createNew(): void {
 		this.dropdownValuesPopupService
-			.openCreatePopup(this.translate.instant('setting.dropdown_values.add_new_sector'), [
+			.openCreatePopup(this.translate.instant('settings.dropdown_values.add'), [
 				{
 					inputName: 'name',
 					inputValue: '',
@@ -110,9 +113,10 @@ export class LanguagesComponent implements OnInit {
 			])
 			.result.then((result: any) => {
 				this.loading = true;
-				this.sectorsService.createSector(result.name, this.type, 0).subscribe(
+				this.languagesService.createLanguage(result.name, this.type, 0).subscribe(
 					() => {
 						this.loading = false;
+						this.loadLanguages();
 					},
 					() => {
 						this.loading = false;
@@ -125,7 +129,7 @@ export class LanguagesComponent implements OnInit {
 	}
 	onEdit(item: any): void {
 		this.dropdownValuesPopupService
-			.openCreatePopup('settings.dropdown_values.update', [
+			.openCreatePopup(this.translate.instant('settings.dropdown_values.update'), [
 				{
 					inputName: 'name',
 					inputValue: item.name,
@@ -133,9 +137,10 @@ export class LanguagesComponent implements OnInit {
 			])
 			.result.then((result: any) => {
 				this.loading = true;
-				this.sectorsService.updateSector(item._id, result.name, this.type, item.order).subscribe(
+				this.languagesService.updateLanguage(item._id, result.name, this.type, item.order).subscribe(
 					() => {
 						this.loading = false;
+						this.loadLanguages();
 					},
 					() => {
 						this.loading = false;

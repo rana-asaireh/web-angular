@@ -111,22 +111,30 @@ export class EducationLevelsComponent implements OnInit {
 	}
 	onEditEducationLevel(item: any): void {
 		this.dropdownValuesPopupService
-			.openCreatePopup(this.translate.instant('settings.dropdown_values.update'), [
-				{
-					inputName: 'name',
-					inputValue: item.name,
-				},
-			])
+			.openCreatePopup(
+				this.translate.instant(this.translate.instant('settings.dropdown_values.deleted_successfully')),
+				[
+					{
+						inputName: 'name',
+						inputValue: item.name,
+					},
+				],
+			)
 			.result.then((result: any) => {
 				this.loading = true;
 				this.educationLevelsService
 					.updateEducationLevel(item._id, result.name, this.type, item.order)
 					.subscribe(
 						() => {
-							this.toastService.show(this.translate.instant('settings.dropdown_values.update'), {
-								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
-							});
+							this.toastService.show(
+								this.translate.instant(
+									this.translate.instant('settings.dropdown_values.deleted_successfully'),
+								),
+								{
+									classname: 'bg-success text-light',
+									delay: TOAST_DEFAULT_DELAY,
+								},
+							);
 							this.loading = false;
 							this.loadEducationLevel();
 						},

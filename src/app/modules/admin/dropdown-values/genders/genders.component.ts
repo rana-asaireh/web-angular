@@ -27,9 +27,6 @@ export class GendersComponent implements OnInit {
 		status: '',
 	};
 	type = '';
-
-	sectorsService: any;
-
 	constructor(
 		private gendersService: GendersService,
 		private route: Router,
@@ -83,14 +80,20 @@ export class GendersComponent implements OnInit {
 
 	onDelete(item: any): void {
 		this.dropdownValuesPopupService
-			.openDeleteConfirmation('Delete Sector', 'Are you sure you want to delete this sector ?')
+			.openDeleteConfirmation(
+				this.translate.instant('Delete'),
+				this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_delete'),
+			)
 			.result.then(() => {
-				this.sectorsService.deleteSector(item._id, this.type).subscribe(
+				this.gendersService.deleteGender(item._id, this.type).subscribe(
 					() => {
-						this.toastService.show('Deleted Successfully', {
-							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						});
+						this.toastService.show(
+							this.translate.instant('settings.dropdown_values.deleted_successfully'),
+							{
+								classname: 'bg-success text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							},
+						);
 						this.loadGender();
 					},
 					() => {
@@ -105,7 +108,7 @@ export class GendersComponent implements OnInit {
 
 	createNew(): void {
 		this.dropdownValuesPopupService
-			.openCreatePopup(this.translate.instant('setting.dropdown_values.add_new_sector'), [
+			.openCreatePopup(this.translate.instant('setting.dropdown_values.add'), [
 				{
 					inputName: 'name',
 					inputValue: '',
@@ -113,7 +116,7 @@ export class GendersComponent implements OnInit {
 			])
 			.result.then((result: any) => {
 				this.loading = true;
-				this.sectorsService.createSector(result.name, this.type, 0).subscribe(
+				this.gendersService.createGender(result.name, this.type, 0).subscribe(
 					() => {
 						this.loading = false;
 						this.loadGender();
@@ -129,7 +132,7 @@ export class GendersComponent implements OnInit {
 	}
 	onEdit(item: any): void {
 		this.dropdownValuesPopupService
-			.openCreatePopup('settings.dropdown_values.update', [
+			.openCreatePopup(this.translate.instant('settings.dropdown_values.deleted_successfully'), [
 				{
 					inputName: 'name',
 					inputValue: item.name,
@@ -137,7 +140,7 @@ export class GendersComponent implements OnInit {
 			])
 			.result.then((result: any) => {
 				this.loading = true;
-				this.sectorsService.updateSector(item._id, result.name, this.type, item.order).subscribe(
+				this.gendersService.updateGender(item._id, result.name, this.type, item.order).subscribe(
 					() => {
 						this.loading = false;
 						this.loadGender();
