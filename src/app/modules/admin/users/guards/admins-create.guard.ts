@@ -12,7 +12,7 @@ export class AdminsCreateGuard implements CanActivate {
   canActivate(
     route: ActivatedRouteSnapshot,
     state: RouterStateSnapshot): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
-      return this.currentUserService.canAdminsCreate();
+      return this.currentUserService.hasRole(ADMIN_ROLES.ADMINS_CREATE);
   }
   
 }

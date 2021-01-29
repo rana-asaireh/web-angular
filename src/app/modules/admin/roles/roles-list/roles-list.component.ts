@@ -5,7 +5,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ALERT_TYPES } from 'src/app/shared/components/alert/alert.component';
 import { ModalComponent } from 'src/app/shared/components/modal/modal.component';
-import { PAGINATION_INITIALS } from 'src/app/shared/constants';
+import { ADMIN_ROLES, PAGINATION_INITIALS } from 'src/app/shared/constants';
 import { Pagination } from 'src/app/shared/models/pagination.model';
 import { FilterStatusOptions, Role, Roles } from 'src/app/shared/models/user.model';
 import { CurrentUserService } from 'src/app/shared/services/current-user/current-user.service';
@@ -36,7 +36,7 @@ export class RolesListComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-    this.canDelete = this.currentUserService.canRolesDelete();
+    this.canDelete = this.currentUserService.hasRole(ADMIN_ROLES.ROLES_DELETE);
 		this.rolesService.get({}).subscribe(roles => {
       this.roles = roles;
       this.setPagination(1, roles.totalDocs, roles.limit);

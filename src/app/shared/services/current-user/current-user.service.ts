@@ -35,45 +35,18 @@ export class CurrentUserService {
 		return window.localStorage.getItem('language');
 	}
 	getUserRoles(): string[] {
-		// mock
-		return [
-			'admins_list',
-			'admins_update',
-			'admins_create',
-			'admins_delete',
-			'super_admin',
-			'roles_list',
-			'roles_delete',
-		];
+		const userData  = this.getUserData();
+		if(userData) {
+			return userData.user.roles.map(role => role.name);
+		}
+		return [];
 	}
 	// TODO: improve this, make it one function that take permission name
-	canAdminsCreate(): boolean {
-		return this.getUserRoles().indexOf(ADMIN_ROLES.ADMINS_CREATE) > -1;
+	hasRole(role: string){
+		const userRoles = this.getUserRoles();
+		return userRoles.indexOf(role) > -1;
 	}
-	canAdminsUpdate(): boolean {
-		return this.getUserRoles().indexOf(ADMIN_ROLES.ADMINS_UPDATE) > -1;
-	}
-	canAdminsList(): boolean {
-		return this.getUserRoles().indexOf(ADMIN_ROLES.ADMINS_LIST) > -1;
-	}
-	canAdminsDelete(): boolean {
-		return this.getUserRoles().indexOf(ADMIN_ROLES.ADMINS_DELETE) > -1;
-	}
-	canRolesList(): boolean {
-		return (
-			this.getUserRoles().indexOf(ADMIN_ROLES.ROLES_LIST) > -1 ||
-			// TODO: remove this line, no need to it
-			this.getUserRoles().indexOf(ADMIN_ROLES.SUPER_ADMIN) > -1
-		);
-	}
-	canRolesDelete(): boolean {
-		return (
-			this.getUserRoles().indexOf(ADMIN_ROLES.ROLES_DELETE) > -1 ||
-			// TODO: remove this line, no need to it
-			this.getUserRoles().indexOf(ADMIN_ROLES.SUPER_ADMIN) > -1
-		);
-	}
-
+	
 	// save user data based on login remember option
 	setUserData(userData: any, rememberUser: boolean | string): void {
 		window.localStorage.removeItem('user');

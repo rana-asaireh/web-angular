@@ -12,6 +12,6 @@ export class AdminsUpdateGuard implements CanActivate {
   canActivate(
     route: ActivatedRouteSnapshot,
     state: RouterStateSnapshot): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
-      return this.currentUserService.canAdminsUpdate();
+      return this.currentUserService.hasRole(ADMIN_ROLES.ADMINS_UPDATE);
   }
 }
