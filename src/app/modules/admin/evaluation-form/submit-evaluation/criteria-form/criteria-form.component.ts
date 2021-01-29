@@ -159,8 +159,8 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
                         weight: this.inputsGenerator.generateFormControl(this.criteriaWeight)
                     })
                 }))
-            }));
-
+            })
+        );
 
         this.totalCriteriaWeightControl.patchValue(this.evaluationFormDetails.categories[this.getItemIndex()].weight);
         this.criterias.patchValue(this.evaluationFormDetails.categories[this.getItemIndex()].criteria.map(

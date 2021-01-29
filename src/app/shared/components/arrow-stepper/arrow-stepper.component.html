@@ -1,9 +1,12 @@
-<ul class="stepper">
-    <li class="stepper__item complete">Step 1</li>
-    <li class="stepper__item current">Step 2</li>
-    <li class="stepper__item">Step 3</li>
-    <li class="stepper__item">Step 4</li>
-    <li class="stepper__item">Step 5</li>
-    <li class="stepper__item">Step 4</li>
-    <li class="stepper__item">Step 5</li>
+<ul class="d-flex flex-row stepper flex-wrap">
+    <li class="stepper-item" *ngFor="let step of steps index as i" [ngClass]="step.name ? '' : 'd-none'">
+        <div class="d-flex flex-column align-items-start justify-content-center py-2 pl-5">
+            <span class="fs-13">
+                {{'settings.org_structure.level' | translate}} {{i + 1}}
+            </span>
+                <span class="fs-14 font-weight-bold primary-text">
+                {{step.name}}
+            </span>
+        </div>
+    </li>
 </ul>

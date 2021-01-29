@@ -34,7 +34,7 @@ export class EvaluationFormsListComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.loading = true;
-		this.evaluationForms.get({}).subscribe((forms: EvaluationForms) => {
+		this.evaluationForms.getAll({}).subscribe((forms: EvaluationForms) => {
 			this.loading = false;
 			this.forms = forms;
 		},(error: HttpErrorResponse) => {
@@ -62,7 +62,7 @@ export class EvaluationFormsListComponent implements OnInit {
 	submitSearch({ query }: any): void {
 		this.loading = true;
 		this.searchQuery.name = query;
-		this.evaluationForms.get({ name: query }).subscribe((res: EvaluationForms) => {
+		this.evaluationForms.getAll({ name: query }).subscribe((res: EvaluationForms) => {
 			this.setPagination(1, res.totalDocs, res.limit);
 			this.forms = res;
 			this.loading = false;
@@ -72,7 +72,7 @@ export class EvaluationFormsListComponent implements OnInit {
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
 		this.loading = true;
-		this.evaluationForms.get({ page: event, name: this.searchQuery.name }).subscribe((res: EvaluationForms) => {
+		this.evaluationForms.getAll({ page: event, name: this.searchQuery.name }).subscribe((res: EvaluationForms) => {
 			this.forms = res;
 			this.loading = false;
 		});
@@ -102,7 +102,8 @@ export class EvaluationFormsListComponent implements OnInit {
 							this.alertMessage = error.error?.errors[0]?.msg;
 						},
 						() => {
-							this.evaluationForms.get({ page: 1 }).subscribe((res: EvaluationForms) => {
+							// TODO :: this is duplicated should be in method @abumusa
+							this.evaluationForms.getAll({ page: 1 }).subscribe((res: EvaluationForms) => {
 								this.setPagination(1, res.totalDocs, res.limit);
 								this.forms = res;
 							});

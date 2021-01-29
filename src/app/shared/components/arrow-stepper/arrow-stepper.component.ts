@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 
 @Component({
   selector: 'hyr-arrow-stepper',
@@ -7,6 +7,7 @@ import { Component, OnInit } from '@angular/core';
 })
 export class ArrowStepperComponent implements OnInit {
 
+  @Input() steps: any;
   constructor() { }
 
   ngOnInit(): void {

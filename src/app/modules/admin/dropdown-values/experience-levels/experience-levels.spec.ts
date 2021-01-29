@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ExperienceLevelsComponent } from './experience-levels.component';
 
-describe('EducationLevelsComponent', () => {
+describe('ExperienceLevelsComponent', () => {
 	let component: ExperienceLevelsComponent;
 	let fixture: ComponentFixture<ExperienceLevelsComponent>;
 

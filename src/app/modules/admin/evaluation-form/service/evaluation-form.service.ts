@@ -12,8 +12,8 @@ export class EvaluationFormService {
     constructor(private http: HttpClient) { }
 
     // get all list
-    get(filter: {}): Observable<any> {
-        return this.http.get(`${apiPaths.evaluation_forms}`, { params: filter });
+    getAll(filter: {}): Observable<any> {
+        return this.http.get(`${apiPaths.admin.evaluationForm.getAll}`, { params: filter });
     }
 
     /**
@@ -58,6 +58,6 @@ export class EvaluationFormService {
     }
 
     delete(id: string): Observable<any> {
-        return this.http.delete(`${apiPaths.evaluation_forms}/${id}`);
+        return this.http.delete(apiPaths.admin.evaluationForm.delete.replace('{id}', id as string));
     }
 }
