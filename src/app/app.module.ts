@@ -44,7 +44,6 @@ const interceptors = [{ provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, m
 			},
 			defaultLanguage: 'en',
 		}),
-		DndModule,
 	],
 	providers: [
 		AppConfigService,

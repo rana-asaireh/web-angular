@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
+import { Router } from '@angular/router';
 import { BehaviorSubject } from 'rxjs';
-import { ADMIN_ROLES } from '../../constants';
 import { UserData } from '../../models/user.model';
 import { LocalStorageService } from '../local-storage/local-storage.service';
 
@@ -14,7 +14,7 @@ export class CurrentUserService {
 	private currentLanguage = new BehaviorSubject<any>('en');
 	currentLanguage$ = this.currentLanguage.asObservable();
 
-	constructor(private localStorageService: LocalStorageService) {
+	constructor(private localStorageService: LocalStorageService, private router: Router) {
 		// set styles link tag id
 		document.querySelector('[href="styles.css"]')?.setAttribute('id', 'global-styles');
 	}
@@ -96,5 +96,10 @@ export class CurrentUserService {
 	removeUserData(): void {
 		this.localStorageService.removeLocalStorageItem('user');
 		this.localStorageService.removeSessionStorageItem('user');
+	}
+
+	logoutAndRedirect(): void {
+		this.removeUserData();
+		this.router.navigateByUrl('/auth');
 	}
 }

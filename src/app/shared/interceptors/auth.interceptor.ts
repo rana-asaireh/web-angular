@@ -5,8 +5,6 @@ import { Observable, Subject, throwError } from 'rxjs';
 import { catchError, filter, switchMap, take } from 'rxjs/operators';
 import { AuthService } from 'src/app/modules/auth/auth.service';
 import { CurrentUserService } from '../services/current-user/current-user.service';
-import { LocalStorageService } from '../services/local-storage/local-storage.service';
-
 @Injectable()
 export class AuthInterceptor implements HttpInterceptor {
 	refreshingInProgress = false;
@@ -41,9 +39,8 @@ export class AuthInterceptor implements HttpInterceptor {
 		);
 	}
 	private logoutAndRedirect(err: HttpErrorResponse): Observable<HttpEvent<any>> {
-		if (this.currentUserService && this.router) {
-			this.currentUserService.removeUserData();
-			this.router.navigateByUrl('/auth');
+		if (this.currentUserService) {
+			this.currentUserService.logoutAndRedirect();
 		}
 		return throwError(err);
 	}
