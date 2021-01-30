@@ -1,6 +1,7 @@
 import { registerLocaleData } from '@angular/common';
 import { HttpClient, HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import ar from '@angular/common/locales/ar';
+import en from '@angular/common/locales/en';
 import { APP_INITIALIZER, NgModule } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { BrowserModule } from '@angular/platform-browser';
@@ -11,24 +12,26 @@ import { DndModule } from 'ngx-drag-drop';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { LayoutModule } from './layout/layout.module';
-import { AuthInterceptor } from './shared/interceptors/auth-interceptor';
+import { AuthInterceptor } from './shared/interceptors/auth.interceptor';
 import { AppConfigService } from './shared/services/app-config.service';
 import { CreateTranslateLoader } from './shared/services/create-translate-loader.service';
 import { SharedModule } from './shared/shared.module';
 registerLocaleData(ar);
+registerLocaleData(en);
 
 // load theme on app launch
 export function appInit(appConfigService: AppConfigService): any {
 	return () => appConfigService.loadTheme();
 }
+const interceptors = [{ provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true }];
 
 @NgModule({
 	declarations: [AppComponent],
 	imports: [
-		HttpClientModule,
 		BrowserModule,
 		BrowserAnimationsModule,
 		NgbModule,
+		HttpClientModule,
 		ReactiveFormsModule,
 		AppRoutingModule,
 		LayoutModule,
@@ -41,10 +44,8 @@ export function appInit(appConfigService: AppConfigService): any {
 			},
 			defaultLanguage: 'en',
 		}),
-		DndModule,
 	],
 	providers: [
-		{ provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true },
 		AppConfigService,
 		{
 			provide: APP_INITIALIZER,
@@ -52,6 +53,7 @@ export function appInit(appConfigService: AppConfigService): any {
 			multi: true,
 			deps: [AppConfigService],
 		},
+		...interceptors,
 	],
 	bootstrap: [AppComponent],
 })

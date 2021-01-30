@@ -1,5 +1,4 @@
 import { CommonModule } from '@angular/common';
-import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
@@ -10,6 +9,7 @@ import { FilePickerModule } from 'ngx-awesome-uploader';
 import { DndModule } from 'ngx-drag-drop';
 import { NgxIntlTelInputModule } from 'ngx-intl-tel-input';
 import { AlertComponent } from './components/alert/alert.component';
+import { ArrowStepperComponent } from './components/arrow-stepper/arrow-stepper.component';
 import { FooterComponent } from './components/footer/footer.component';
 import {
 	ButtonComponent,
@@ -37,8 +37,6 @@ import { BtnSpinnerComponent } from './components/spinners/btn-spinner/btn-spinn
 import { SpinnerComponent } from './components/spinners/spinner/spinner.component';
 import { ToastsContainerComponent } from './components/toast/toast.component';
 import { UserCardComponent } from './components/user-card/user-card.component';
-import { AuthInterceptor } from './interceptors/auth-interceptor';
-import { ArrowStepperComponent } from './components/arrow-stepper/arrow-stepper.component';
 import { FullNamePipe } from './pipes/full-name.pipe';
 import { BoxCardComponent } from './components/box-card/box-card.component';
 
@@ -70,21 +68,18 @@ const components = [
 	ListCardComponent,
 	LettersSelectorComponent,
 	ToastsContainerComponent,
-	ArrowStepperComponent
+	ArrowStepperComponent,
+	BoxCardComponent,
 ];
 
 @NgModule({
-	declarations: [
-		components,
-		BoxCardComponent
-	],
+	declarations: [components],
 	imports: [
 		CommonModule,
 		FormsModule,
 		ReactiveFormsModule,
 		NgbDatepickerModule,
 		NgSelectModule,
-		HttpClientModule,
 		TranslateModule,
 		NgbModule,
 		FilePickerModule,
@@ -92,7 +87,7 @@ const components = [
 		RouterModule,
 		DndModule,
 	],
-	providers: [NgbActiveModal, NgbAlert, { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true }],
-    exports: [...components, HeaderComponent, TranslateModule, BoxCardComponent],
+	providers: [NgbActiveModal, NgbAlert],
+	exports: [...components, HeaderComponent, TranslateModule],
 })
 export class SharedModule {}

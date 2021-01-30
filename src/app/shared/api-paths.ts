@@ -8,6 +8,7 @@ export const apiPaths = {
 		login: environment.apiPath + '/auth/login/',
 		forgetPassword: environment.apiPath + '/users/forget-password/',
 		restPassword: environment.apiPath + '/users/{id}/reset-password?token={token}',
+		refreshToken: environment.apiPath + '/auth/refresh-token',
 	},
 	admin: {
 		users: {
@@ -135,7 +136,7 @@ export const apiPaths = {
 			getItem: `${environment.apiPath}/org-structures/{id}`,
 			update: `${environment.apiPath}/org-structures/{id}`,
 			delete: `${environment.apiPath}/evaluation-forms/{id}`,
-		}
+		},
 	},
 	files: {
 		upload: environment.apiPath + '/files/',
@@ -147,5 +148,5 @@ export const apiPaths = {
 	settings: {
 		updateTheme: environment.apiPath + '/theme-settings/',
 		getTheme: environment.apiPath + '/theme-settings/',
-	}
+	},
 };
