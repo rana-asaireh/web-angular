@@ -24,4 +24,5 @@ export interface StudyMajorsList {
 export interface FilterOptions {
 	page?: number;
 	name?: string;
+	status?: string;
 }

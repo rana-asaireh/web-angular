@@ -3,7 +3,7 @@
         <div class="row justify-content-between">
             <div class="col-md-6">
                 <div class="col-md-6 px-0 mb-3">
-                    <hyr-form-input [input]="avatar" [form]="formGroup" id="avatar" (fileUpdated)="fileUpdated($event)"></hyr-form-input>
+                    <hyr-form-input [input]="logo" [form]="formGroup" id="avatar" (fileUpdated)="fileUpdated($event)"></hyr-form-input>
                 </div>
                 <div class="row no-gutters my-5 fs-14">
                     <div class="col-md-5 mb-3 mx-1">
@@ -32,28 +32,29 @@
                     <p class="gray-text fs-13">{{'settings.theme.active_background_hover_color_buttons_icons_links' | translate}}</p>
                 </div>
                 <div class="mb-1">
-                    <h6 class="gray-text-600">{{'settings.theme.secondary_color' | translate}}</h6>
+                    <h6>{{'settings.theme.secondary_color' | translate}}</h6>
                     <p class="gray-text fs-13">{{'settings.theme.background_and_buttons' | translate}}</p>
                 </div>
                 <div class="mb-1">
-                    <h6 class="gray-text-600">{{'settings.theme.heading_color' | translate}}</h6>
+                    <h6>{{'settings.theme.heading_color' | translate}}</h6>
                     <p class="gray-text fs-13">{{'settings.theme.text_heading_color' | translate}}</p>
                 </div>
                 <div class="mb-1">
-                    <h6 class="gray-text-600">{{'settings.theme.text_color' | translate}}</h6>
+                    <h6>{{'settings.theme.text_color' | translate}}</h6>
                     <p class="gray-text fs-13">{{'settings.theme.global_text_colors' | translate}}</p>
                 </div>
             </div>
         </div>
     </section>
-    <div class="px-4 py-5 primary-border border-top-0">
+    <div class="px-4 py-3 primary-border border-top-0">
         <hyr-button
             label="{{'settings.theme.update' | translate}}"
-            type="submit"
+            type="button"
+            (clicked)="onSubmit()"
             class="my-2"
             id="submit-btn"
             [loading]="isLoading"
-            [classes]="'btn-primary w-100'"
+            [classes]="'btn-primary px-3 w-100'"
             [disabled]="isLoading"
         ></hyr-button>
     </div>

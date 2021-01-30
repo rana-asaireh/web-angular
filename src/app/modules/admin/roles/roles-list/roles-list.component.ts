@@ -69,10 +69,10 @@ export class RolesListComponent implements OnInit {
 			this.loading = false;
 		});
 	}
-	async onDelete(role: Role): Promise<void> {
-		await this.deleteModal(role);
+	onDelete(role: Role): void {
+		this.deleteModal(role);
 	}
-	async deleteModal(role: Role): Promise<void> {
+	deleteModal(role: Role): void {
     const name = this.translateService.instant(`settings.admin.roles.${role.name}`);
 		const modal = this.modalService.open(ModalComponent, { centered: true });
     let alertText = role.deleted ? 'settings.admin.roles.restore_text' : 'settings.admin.roles.delete_text';

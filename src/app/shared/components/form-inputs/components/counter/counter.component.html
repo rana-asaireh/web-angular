@@ -1,5 +1,5 @@
 <div *ngIf="!fGroupName">
-	<div class="input-group" [formGroup]="form">
+	<div class="input-group m-0" [formGroup]="form">
 		<input type="button" value="-" class="button-minus" data-field="quantity" (click)="decrement()">
 		<input class="form-control"
 			   [readOnly]="input.config?.isReadOnly"
@@ -19,7 +19,7 @@
 <!--For nested form groups-->
 <div *ngIf="fGroupName">
 	<div [formGroup]="form">
-		<div class="input-group" formGroupName="{{fGroupName}}">
+		<div class="input-group m-0" formGroupName="{{fGroupName}}">
 			<input type="button" value="-" class="button-minus" data-field="quantity" (click)="decrement()">
 			<input class="form-control"
 				   [readOnly]="input.config?.isReadOnly"

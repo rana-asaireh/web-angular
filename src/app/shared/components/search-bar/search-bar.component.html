@@ -1,11 +1,11 @@
-<form (ngSubmit)="onSubmit()" class="d-flex flex-column flex-md-row align-content-center" [formGroup]="form">
-	<hyr-form-input class="mr-md-1" [input]="query" [form]="form"></hyr-form-input>
-	<hyr-form-input *ngIf="!hidFilter" class="mr-md-1" [input]="filter" [form]="form"></hyr-form-input>
+<form (ngSubmit)="onSubmit()" class="d-flex flex-row align-content-center" [formGroup]="form">
+	<hyr-form-input class="mr-1" [input]="query" [form]="form"></hyr-form-input>
+	<hyr-form-input *ngIf="!hidFilter" class="mr-1" [input]="filter" [form]="form"></hyr-form-input>
 
 	<hyr-button
 		type="submit"
 		[disabled]="!form.valid"
-		[classes]="'btn btn-primary material-icons btn-block'"
+		[classes]="'btn btn-primary material-icons btn-block mt-1 mt-md-0'"
 		label="search"
 		[loading]="isLoading"
 	>

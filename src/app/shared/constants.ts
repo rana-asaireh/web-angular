@@ -40,4 +40,27 @@ export const PHONE_INPUT_INITIALS = {
 	searchCountryFlag: true,
 };
 
+export const COLORS = {
+	primary: '--primary',
+	secondary: '--secondary',
+	headings: '--headings',
+	bodyColor: '--body-color',
+}
+
 export const DEFAULT_USER_LOGO_CLASS = 'icomoon-stander';
+
+export const LANGUAGE = {
+	AR: 'ar',
+	EN: 'en',
+};
+
+export const DROPDOWN_VALUES_SECTIONS_ROUTES = {
+	JOB_SEEKER: 'job-seeker',
+	JOB_POST: 'job-post',
+};
+export const DROPDOWN_VALUES_SECTION_TYPES = {
+	JOB_SEEKER: 'jobseeker',
+	JOB_POST: 'job_post',
+};
+
+export const TOAST_DEFAULT_DELAY = 5000;
