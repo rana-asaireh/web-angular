@@ -1,5 +1,7 @@
 <section class="bg-white py-5 px-4 border-top">
 	<form (ngSubmit)="onSubmit()" [formGroup]="formGroup">
+		<hyr-alert *ngIf="alertMessage" [alertType]="alertType" [message]="alertMessage"></hyr-alert>
+
 		<div class="row mb-4">
 			<hyr-form-input
 				class="col-12 col-md-4 text-headings font-weight-bold"
@@ -25,4 +27,7 @@
 			</hyr-button>
 		</div>
 	</form>
+
+	
 </section>
+<hyr-spinner *ngIf="loading"></hyr-spinner>
