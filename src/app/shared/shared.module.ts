@@ -40,6 +40,7 @@ import { UserCardComponent } from './components/user-card/user-card.component';
 import { AuthInterceptor } from './interceptors/auth-interceptor';
 import { ArrowStepperComponent } from './components/arrow-stepper/arrow-stepper.component';
 import { FullNamePipe } from './pipes/full-name.pipe';
+import { BoxCardComponent } from './components/box-card/box-card.component';
 
 const components = [
 	TextBoxComponent,
@@ -74,7 +75,8 @@ const components = [
 
 @NgModule({
 	declarations: [
-		components
+		components,
+		BoxCardComponent
 	],
 	imports: [
 		CommonModule,
@@ -91,6 +93,6 @@ const components = [
 		DndModule,
 	],
 	providers: [NgbActiveModal, NgbAlert, { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true }],
-	exports: [...components, HeaderComponent, TranslateModule],
+    exports: [...components, HeaderComponent, TranslateModule, BoxCardComponent],
 })
 export class SharedModule {}

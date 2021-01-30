@@ -150,15 +150,39 @@ and should be accessed like this
 
 ### Core Input Components
 
-We have list of form input components that can be generated dynamically by schema, here the main core inputs:
+We have list of form input components that can be generated dynamically by schema, 
+with the following main props  **label, classes, disabled, loading, size, type, config: {optional props}**, here the main core inputs:
 
-1. TextBox, default type is **text** and can accept any input type.
+1. TextBox, default type is **text** and can accept any input type, its expose (textBoxUpdated) event.
 2. Textarea.
 3. Radio.
-4. Checkbox.
+4. Checkbox, its expose (checkboxUpdated) event.
 5. Dropdown, by default is single select, using **multiple** prop can be multi select.
 6. Datepicker.
 7. Button, with the following **props label, classes, disabled, loading, size, type**.
+8. FileUpload, its expose (fileUpdated) event.
+9. PhoneInput, its expose (checkboxUpdated) event.
+10. Counter, its exposes (increment) and (decrement) events. 
+
+### Shared app Components
+
+List of main shared components: 
+
+1. arrow-stepper.
+2. list-card.
+3. spinner.
+4. alert.
+5. box-card.
+6. letters-selector.
+7. modal.
+8. pagination.
+9. left-nav.
+10. search-bar.
+11. toast.
+12. user-card
+13. header.
+14. footer.
+15. logo.
 
 Schema example
 

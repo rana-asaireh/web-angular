@@ -42,5 +42,12 @@
         background: $body-bg;
     }
 
+    span {
+        display: inline-block;
+        max-width: 82%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
 
 }

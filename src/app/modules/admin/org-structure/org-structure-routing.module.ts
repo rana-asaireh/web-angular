@@ -1,10 +1,10 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-import { SelectOrgTypeComponent } from './select-org-type/select-org-type.component';
+import { OrganizationsListComponent } from './organizations-list/organizations-list.component';
 import { SubmitOrgStructureComponent } from './submit-org-structure/submit-org-structure.component';
 
 const routes: Routes = [
-    {path: '', component: SelectOrgTypeComponent},
+    {path: '', component: OrganizationsListComponent},
     {path: 'create', component: SubmitOrgStructureComponent},
     { path: 'update/:id', component: SubmitOrgStructureComponent },
 ];

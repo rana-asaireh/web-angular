@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { SelectOrgTypeComponent } from './select-org-type.component';
+import { BoxCardComponent } from './box-card.component';
 
-describe('SelectOrgTypeComponent', () => {
-  let component: SelectOrgTypeComponent;
-  let fixture: ComponentFixture<SelectOrgTypeComponent>;
+describe('BoxCardComponent', () => {
+  let component: BoxCardComponent;
+  let fixture: ComponentFixture<BoxCardComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ SelectOrgTypeComponent ]
+      declarations: [ BoxCardComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(SelectOrgTypeComponent);
+    fixture = TestBed.createComponent(BoxCardComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
