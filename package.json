@@ -73,7 +73,9 @@
 	},
 	"lint-staged": {
 		"*.{ts}": [
-			"tslint --fix",
+			"tslint --fix"
+		],
+		"*": [
 			"prettier --write"
 		]
 	}

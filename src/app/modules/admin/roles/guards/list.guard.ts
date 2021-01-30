@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { CanActivate, ActivatedRouteSnapshot, RouterStateSnapshot, UrlTree } from '@angular/router';
 import { Observable } from 'rxjs';
+import { ADMIN_ROLES } from 'src/app/shared/constants';
 import { CurrentUserService } from 'src/app/shared/services/current-user/current-user.service';
 
 @Injectable({
@@ -11,7 +12,7 @@ export class ListGuard implements CanActivate {
   canActivate(
     route: ActivatedRouteSnapshot,
     state: RouterStateSnapshot): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
-    return this.currentUserService.canRolesList();
+    return this.currentUserService.hasRole(ADMIN_ROLES.ROLES_LIST);
   }
   
 }

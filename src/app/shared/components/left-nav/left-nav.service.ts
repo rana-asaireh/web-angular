@@ -153,7 +153,7 @@ export class LeftNavService {
 						link: '/admin/evaluation-form',
 					},
 				],
-			},
+			}
 		];
 	}
 }
