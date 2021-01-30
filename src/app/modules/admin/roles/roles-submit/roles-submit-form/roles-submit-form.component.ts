@@ -15,12 +15,10 @@ export class RolesSubmitFormComponent implements OnInit {
 	@Input() roleId = '';
 	@Output() formSubmitted = new EventEmitter<any>();
 	formGroup: FormGroup = new FormGroup({});
-	categoriesList = [];
 	categoriesPermissionsList = [];
 	permissionsList = [];
 	firstName: InputBase<string> = new TextBox({
 		key: 'first_name',
-		type: 'text',
 		label: 'Role name',
 		config: {
 			hideTopLabel: false,

@@ -8,7 +8,7 @@
 				</div>
 			</div>
 			<div class="create-user-action">
-				<button class="btn btn-primary text-capitalize px-4 py-2 fs-16" routerLink="./submit">
+				<button class="btn btn-primary text-capitalize px-4 py-2 fs-16" routerLink="./create">
 					{{ 'settings.admin.users.create_button' | translate }}
 				</button>
 			</div>
@@ -27,7 +27,7 @@
 				[hidFilter]="false"
 				(formSubmitted)="submitSearch($event)"
 			></hyr-search-bar>
-			<button class="btn btn-primary text-capitalize rounded px-4 my-1" routerLink="./submit">
+			<button class="btn btn-primary text-capitalize rounded px-4 my-1" routerLink="./create">
 				{{ 'settings.admin.users.create_new' | translate }}
 			</button>
 		</div>

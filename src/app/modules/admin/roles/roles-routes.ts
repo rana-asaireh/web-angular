@@ -12,12 +12,12 @@ const routes: Routes = [
 		canActivate: [ListGuard]
 	},
 	{
-		path: 'submit',
+		path: 'create',
 		component: RolesSubmitComponent,
 		canActivate: [CreateGuard]
 	},
 	{
-		path: 'submit/:id',
+		path: 'update/:id',
 		component: RolesSubmitComponent,
 		canActivate: [UpdateGuard]
 	},
