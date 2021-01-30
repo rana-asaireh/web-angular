@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { Observable, Subject, throwError } from 'rxjs';
 import { catchError, filter, switchMap, take } from 'rxjs/operators';
 import { AuthService } from 'src/app/modules/auth/auth.service';
+import { apiPaths } from '../api-paths';
 import { CurrentUserService } from '../services/current-user/current-user.service';
 @Injectable()
 export class AuthInterceptor implements HttpInterceptor {
@@ -12,6 +13,14 @@ export class AuthInterceptor implements HttpInterceptor {
 	currentUserService: CurrentUserService | null = null;
 	router: Router | null = null;
 	authService: AuthService | null = null;
+	urlsToSkipAddingAuthorizationHeader: string[] = [
+		apiPaths.auth.refreshToken,
+		// we do not want to add token to files
+		apiPaths.files.getFile.replace('?fileKey={file_key}', ''),
+		// we do not want to add token to assets folder
+		'assets',
+	];
+	token = '';
 	constructor(private injector: Injector) {
 		this.currentUserService = this.injector.get(CurrentUserService);
 		this.router = this.injector.get(Router);
@@ -19,24 +28,29 @@ export class AuthInterceptor implements HttpInterceptor {
 	}
 
 	intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
-		const token = this.currentUserService?.getUserData()?.token || '';
-		return next.handle(this.addAuthorizationHeader(req, token)).pipe(
-			catchError(err => {
-				// in case of 401 http error
-				if (err instanceof HttpErrorResponse && err.status === 401) {
-					// get refresh tokens
-					if (token) {
-						return this.refreshToken(req, next, token);
-					} // otherwise logout and redirect to login page
-					return this.logoutAndRedirect(err);
-				} // in case of 403 http error (refresh token failed)
-				if (err instanceof HttpErrorResponse && err.status === 403) {
-					// nothing to do here
-				}
-				// if error has status neither 401 nor 403 then just return this error
-				return throwError(err);
-			}),
-		);
+		if (this.urlsToSkipAddingAuthorizationHeader.findIndex(url => req.url.includes(url)) < 0) {
+			const token = this.token || this.currentUserService?.getUserData()?.token || '';
+			const requestWithAuthHeader = this.addAuthorizationHeader(req, token);
+			return next.handle(requestWithAuthHeader).pipe(
+				catchError(err => {
+					// in case of 401 http error
+					if (err instanceof HttpErrorResponse && err.status === 401) {
+						// get refresh tokens
+						if (token) {
+							return this.refreshToken(requestWithAuthHeader, next, token);
+						} // otherwise logout and redirect to login page
+						return this.logoutAndRedirect(err);
+					} // in case of 403 http error
+					if (err instanceof HttpErrorResponse && err.status === 403) {
+						// nothing to do here
+					}
+					// if error has status neither 401 nor 403 then just return this error
+					return throwError(err);
+				}),
+			);
+		} else {
+			return next.handle(req);
+		}
 	}
 	private logoutAndRedirect(err: HttpErrorResponse): Observable<HttpEvent<any>> {
 		if (this.currentUserService) {
@@ -45,15 +59,17 @@ export class AuthInterceptor implements HttpInterceptor {
 		return throwError(err);
 	}
 	private refreshToken(request: HttpRequest<any>, next: HttpHandler, oldToken: string): Observable<HttpEvent<any>> {
+		console.log(request);
 		if (this.authService) {
 			if (!this.refreshingInProgress) {
 				this.refreshingInProgress = true;
 				this.tokenSubject.next(null);
 				return this.authService.refreshToken(oldToken).pipe(
 					switchMap(res => {
-						this.refreshingInProgress = false;
-						this.tokenSubject.next(res.token);
+						this.token = res.token;
 						this.currentUserService?.setToken(res.token);
+						this.tokenSubject.next(res.token);
+						this.refreshingInProgress = false;
 						// repeat failed request with new token
 						return next.handle(this.addAuthorizationHeader(request, res.token));
 					}),
