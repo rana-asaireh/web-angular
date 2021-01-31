@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { ThemeService } from 'src/app/modules/admin/settings/theme/theme.service';
-import { apiPaths } from '../../api-paths';
 import { DomSanitizer } from '@angular/platform-browser';
 
 @Component({

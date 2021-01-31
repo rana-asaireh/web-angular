@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { Router, Event, NavigationEnd } from '@angular/router';
-import { LeftNavChild, LeftNavItem } from '../../models/left-nav.model';
+import { LeftNavItem } from '../../models/left-nav.model';
 import { CurrentUserService } from '../../services/current-user/current-user.service';
 import { LeftNavService } from './left-nav.service';
 

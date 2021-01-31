@@ -8,36 +8,35 @@ import { RouterTestingModule } from '@angular/router/testing';
 import { TranslateTestingModule } from 'ngx-translate-testing';
 
 describe('SubmitOrgStructureFormComponent', () => {
-  let component: SubmitOrgStructureFormComponent;
-  let fixture: ComponentFixture<SubmitOrgStructureFormComponent>;
+	let component: SubmitOrgStructureFormComponent;
+	let fixture: ComponentFixture<SubmitOrgStructureFormComponent>;
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      declarations: [ SubmitOrgStructureFormComponent ],
-      imports: [
-        HttpClientModule,
-        SharedModule,
-        RouterTestingModule,
-        TranslateTestingModule.withTranslations('en', require('src/assets/i18n/en.json')),
-      ],
-    })
-    .compileComponents();
-  });
+	beforeEach(async () => {
+		await TestBed.configureTestingModule({
+			declarations: [SubmitOrgStructureFormComponent],
+			imports: [
+				HttpClientModule,
+				SharedModule,
+				RouterTestingModule,
+				TranslateTestingModule.withTranslations('en', require('src/assets/i18n/en.json')),
+			],
+		}).compileComponents();
+	});
 
-  beforeEach(() => {
-    fixture = TestBed.createComponent(SubmitOrgStructureFormComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
+	beforeEach(() => {
+		fixture = TestBed.createComponent(SubmitOrgStructureFormComponent);
+		component = fixture.componentInstance;
+		fixture.detectChanges();
+	});
 
-  // it('should add ', fakeAsync(() => {
-  //   component.ngOnInit();
-  //   tick();
-  //   component.addLevel()
-  //   const pagination: HTMLSelectElement = fixture.debugElement.query(By.css('form-group')).nativeElement;
-  //   expect(pagination).toBeTruthy();
-  // }));
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
+	// it('should add ', fakeAsync(() => {
+	//   component.ngOnInit();
+	//   tick();
+	//   component.addLevel()
+	//   const pagination: HTMLSelectElement = fixture.debugElement.query(By.css('form-group')).nativeElement;
+	//   expect(pagination).toBeTruthy();
+	// }));
+	it('should create', () => {
+		expect(component).toBeTruthy();
+	});
 });

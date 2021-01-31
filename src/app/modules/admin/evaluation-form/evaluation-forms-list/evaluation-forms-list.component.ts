@@ -8,7 +8,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ALERT_TYPES } from 'src/app/shared/components/alert/alert.component';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
-import {EvaluationFormService} from '../service/evaluation-form.service';
+import { EvaluationFormService } from '../service/evaluation-form.service';
 
 @Component({
 	selector: 'hyr-evaluation-forms-list',
@@ -34,15 +34,17 @@ export class EvaluationFormsListComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.loading = true;
-		this.evaluationForms.getAll({}).subscribe((forms: EvaluationForms) => {
-			this.loading = false;
-			this.forms = forms;
-		},(error: HttpErrorResponse) => {
-			this.loading = false;
-			this.alertType = ALERT_TYPES.ERROR;
-			this.alertMessage = this.translateService.instant('settings.evaluation_form.loading_failed_message');
-
-		});
+		this.evaluationForms.getAll({}).subscribe(
+			(forms: EvaluationForms) => {
+				this.loading = false;
+				this.forms = forms;
+			},
+			() => {
+				this.loading = false;
+				this.alertType = ALERT_TYPES.ERROR;
+				this.alertMessage = this.translateService.instant('settings.evaluation_form.loading_failed_message');
+			},
+		);
 	}
 	setPagination(page: number, collectionSize: number, pageSize: number): void {
 		if (this.pagination) {
@@ -81,9 +83,12 @@ export class EvaluationFormsListComponent implements OnInit {
 		const name = form.name;
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 
-		modal.componentInstance.body = this.translateService.instant('settings.evaluation_form.delete_form_modal_text', {
-			form: name,
-		});
+		modal.componentInstance.body = this.translateService.instant(
+			'settings.evaluation_form.delete_form_modal_text',
+			{
+				form: name,
+			},
+		);
 
 		modal.result
 			.then(result => {

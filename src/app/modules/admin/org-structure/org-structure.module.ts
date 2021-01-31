@@ -7,14 +7,8 @@ import { SubmitOrgStructureComponent } from './submit-org-structure/submit-org-s
 import { SubmitOrgStructureFormComponent } from './submit-org-structure/submit-org-structure-form/submit-org-structure-form.component';
 import { ReactiveFormsModule } from '@angular/forms';
 
-
 @NgModule({
-  declarations: [OrganizationsListComponent, SubmitOrgStructureComponent, SubmitOrgStructureFormComponent],
-  imports: [
-    CommonModule,
-    OrgStructureRoutingModule,
-    SharedModule,
-    ReactiveFormsModule,
-  ],
+	declarations: [OrganizationsListComponent, SubmitOrgStructureComponent, SubmitOrgStructureFormComponent],
+	imports: [CommonModule, OrgStructureRoutingModule, SharedModule, ReactiveFormsModule],
 })
-export class OrgStructureModule { }
+export class OrgStructureModule {}
