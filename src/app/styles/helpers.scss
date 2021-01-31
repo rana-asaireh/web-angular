@@ -6,6 +6,12 @@
 		font-size: $i + px !important;
 	}
 }
+/* Z index */
+@for $i from 1 to 10 {
+	.z-index-#{$i} {
+		z-index: $i !important;
+	}
+}
 
 /* shadows and borders */
 .primary-shadow {
