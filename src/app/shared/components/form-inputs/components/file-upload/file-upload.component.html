@@ -8,7 +8,7 @@
 		#uploader
 		[adapter]="adapter"
 		[uploadType]="input.config?.multiple ? 'multi' : 'single'"
-		(fileAdded)="fileAdded($event)"
+		(fileAdded)="fileAdded()"
 		[accept]="input.config?.accept ? input.config?.accept : ''"
 		(uploadSuccess)="fileUploaded($event)"
 		class="uploader-wrapper d-flex"

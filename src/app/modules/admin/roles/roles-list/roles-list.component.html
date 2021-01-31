@@ -1,4 +1,7 @@
-<div *ngIf="!roles.docs.length && !searchQuery.name && !searchQuery.status" class="user-list-container h-100 d-flex flex-column bg-white">
+<div
+	*ngIf="!roles.docs.length && !searchQuery.name && !searchQuery.status"
+	class="user-list-container h-100 d-flex flex-column bg-white"
+>
 	<div class="d-flex align-items-center justify-content-center h-100">
 		<div class="create-user align-middle text-center">
 			<div class="create-user-section">
@@ -36,14 +39,13 @@
 
 	<div class="row p-4">
 		<hyr-list-card
-            class="col-12 col-md-4 text-capitalize"
+			class="col-12 col-md-4 text-capitalize"
 			*ngFor="let role of roles.docs; index as i"
 			[label]="'settings.admin.roles.' + role.name | translate"
 			[id]="role._id"
 			(delete)="onDelete(role)"
-            (edit)="onEdit(role._id)"
-            [canDelete]="canDelete"
-            [deleted]="role.deleted"
+			[canDelete]="canDelete"
+			[deleted]="role.deleted"
 		></hyr-list-card>
 	</div>
 	<hyr-pagination

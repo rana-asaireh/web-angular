@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from '../auth.service';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
 	selector: 'hyr-reset-password',
@@ -14,7 +14,7 @@ export class ResetPasswordComponent implements OnInit {
 	userId: string | null = '';
 	token: string | null = '';
 
-	constructor(private authService: AuthService, private router: Router, private activatedRoute: ActivatedRoute) {}
+	constructor(private authService: AuthService, private activatedRoute: ActivatedRoute) {}
 
 	ngOnInit(): void {
 		// Get user id, token from the link

@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, Output } from '@angular/core';
 import { EventEmitter } from '@angular/core';
 import { PAGINATION_INITIALS } from '../../constants';
 
@@ -15,7 +15,7 @@ export class PaginationComponent implements OnChanges {
 
 	@Output() valueChange = new EventEmitter();
 
-	ngOnChanges(changes: SimpleChanges): void {}
+	ngOnChanges(): void {}
 
 	pageChange(event: any): void {
 		if (this.page !== event) {
