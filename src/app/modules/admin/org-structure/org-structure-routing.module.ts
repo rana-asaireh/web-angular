@@ -4,13 +4,18 @@ import { OrganizationsListComponent } from './organizations-list/organizations-l
 import { SubmitOrgStructureComponent } from './submit-org-structure/submit-org-structure.component';
 
 const routes: Routes = [
-    {path: '', component: OrganizationsListComponent},
-    {path: 'create', component: SubmitOrgStructureComponent},
-    { path: 'update/:id', component: SubmitOrgStructureComponent },
+	{ path: '', component: OrganizationsListComponent },
+	{ path: 'create', component: SubmitOrgStructureComponent },
+	{ path: 'update/:id', component: SubmitOrgStructureComponent },
+	{
+		path: 'units',
+		loadChildren: () =>
+			import('./org-structure-units/org-structure-units.module').then(m => m.OrgStructureUnitsModule),
+	},
 ];
 
 @NgModule({
-    imports: [RouterModule.forChild(routes)],
-    exports: [RouterModule]
+	imports: [RouterModule.forChild(routes)],
+	exports: [RouterModule],
 })
-export class OrgStructureRoutingModule { }
+export class OrgStructureRoutingModule {}

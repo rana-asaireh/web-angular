@@ -137,6 +137,7 @@ export const apiPaths = {
 			getItem: `${environment.apiPath}/org-structures/{id}`,
 			update: `${environment.apiPath}/org-structures/{id}`,
 			delete: `${environment.apiPath}/evaluation-forms/{id}`,
+			units: `${environment.apiPath}/org-structure-units`,
 		},
 	},
 	files: {
