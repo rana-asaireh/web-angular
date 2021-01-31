@@ -41,7 +41,7 @@ export class CurrentUserService {
 		let permissions: Array<string> = [];
 		if (userData && !this.permissions.length) {
 			for (const role of userData.user.roles) {
-				permissions = permissions.concat(role.permissions.map((perm: any) => perm.name));
+				permissions = permissions.concat(role.permissions.map((perm: any) => perm.name.toLocaleLowerCase()));
 			}
 			return permissions;
 		}
@@ -50,7 +50,7 @@ export class CurrentUserService {
 
 	hasPermission(permission: string): boolean {
 		const userPermissions = this.getUserPermissions();
-		return userPermissions.indexOf(permission) > -1;
+		return userPermissions.indexOf(permission.toLocaleLowerCase()) > -1;
 	}
 
 	/**
