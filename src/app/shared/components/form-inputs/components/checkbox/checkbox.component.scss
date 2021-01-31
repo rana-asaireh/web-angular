@@ -34,7 +34,16 @@
             border: 1px solid $primary;
         }
     }
-
+    &.is-icon {
+        .label {
+            margin-left: 0;
+        }
+        justify-content: center;
+        min-height: 100px;
+        &.checked {
+            color: $primary;
+        }
+    }
     /* Create a custom checkbox */
     .checkmark {
         position: absolute;

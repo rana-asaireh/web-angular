@@ -5,13 +5,14 @@ import { ADMIN_ROLES } from 'src/app/shared/constants';
 import { CurrentUserService } from 'src/app/shared/services/current-user/current-user.service';
 
 @Injectable({
-  providedIn: 'root'
+	providedIn: 'root',
 })
 export class AdminsUpdateGuard implements CanActivate {
-  constructor(private currentUserService: CurrentUserService) {}
-  canActivate(
-    route: ActivatedRouteSnapshot,
-    state: RouterStateSnapshot): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
-      return this.currentUserService.hasRole(ADMIN_ROLES.ADMINS_UPDATE);
-  }
+	constructor(private currentUserService: CurrentUserService) {}
+	canActivate(
+		route: ActivatedRouteSnapshot,
+		state: RouterStateSnapshot,
+	): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
+		return this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_UPDATE);
+	}
 }
