@@ -1,1 +1,10 @@
-<p>org-unit-submit-form works!</p>
+<form (ngSubmit)="onSubmit()" class="d-flex flex-row align-content-center" [formGroup]="form" #f="ngForm">
+	<div class="d-flex flex-column w-100">
+		<hyr-form-input [input]="ogrStructure" [form]="form" class="mb-3"></hyr-form-input>
+		<hyr-form-input [input]="levels" [form]="form" class="mb-3"></hyr-form-input>
+		<hyr-form-input [input]="unitName" [form]="form" class="mb-3"></hyr-form-input>
+		<hyr-form-input [input]="parent" [form]="form" class="mb-3"></hyr-form-input>
+		<hyr-form-input [input]="hiringManager" [form]="form" class="mb-3"></hyr-form-input>
+		<hyr-form-input [input]="approvers" [form]="form" class="mb-3"></hyr-form-input>
+	</div>
+</form>

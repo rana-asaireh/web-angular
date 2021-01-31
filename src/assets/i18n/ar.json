@@ -156,7 +156,8 @@
 			"create": "انشاء مؤسسة جديدة",
 			"update": "تحديث المؤسسة",
 			"new_org_structure_form_added_successfully": "تمت اضافة مؤسسة جديدة بنجاح",
-			"org_structure_form_updated_successfully": "تم تحديث المؤسسة بنجاح"
+			"org_structure_form_updated_successfully": "تم تحديث المؤسسة بنجاح",
+			"unit.create_new": "انشاء وحدة جديدة"
 		}
 	},
 	"forget_password": {

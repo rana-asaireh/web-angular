@@ -146,7 +146,8 @@
 			"create": "Create New Organization",
 			"update": "Update Organization",
 			"new_org_structure_form_added_successfully": "New organization form has been added successfully.",
-			"org_structure_form_updated_successfully": "Organization form has been updated successfully."
+			"org_structure_form_updated_successfully": "Organization form has been updated successfully.",
+			"unit.create_new": "Add new unit"
 		}
 	},
 	"others": {

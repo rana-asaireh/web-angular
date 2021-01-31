@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { OrgUnitSubmitComponent } from '../org-unit-submit/org-unit-submit.component';
 import { OrgStructureUnitsService } from '../services/org-structure-units.service';
 
 @Component({
@@ -7,11 +9,23 @@ import { OrgStructureUnitsService } from '../services/org-structure-units.servic
 	styleUrls: ['./org-units-list.component.scss'],
 })
 export class OrgUnitsListComponent implements OnInit {
-	constructor(private orgUnitsList: OrgStructureUnitsService) {}
+	constructor(private orgUnitsList: OrgStructureUnitsService, private modalService: NgbModal) {}
 
 	ngOnInit(): void {
 		this.orgUnitsList.get().subscribe(result => {
 			console.log(result);
 		});
+	}
+
+	openCreateOrgUnitPopup() {
+		const modalReference = this.modalService.open(OrgUnitSubmitComponent, { ariaLabelledBy: 'modal-basic-title' });
+		modalReference.result.then(
+			result => {
+				console.log(result);
+			},
+			error => {
+				console.log(error);
+			},
+		);
 	}
 }
