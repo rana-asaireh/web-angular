@@ -7,6 +7,11 @@ const routes: Routes = [
 	{ path: '', component: OrganizationsListComponent },
 	{ path: 'create', component: SubmitOrgStructureComponent },
 	{ path: 'update/:id', component: SubmitOrgStructureComponent },
+	{
+		path: 'units',
+		loadChildren: () =>
+			import('./org-structure-units/org-structure-units.module').then(m => m.OrgStructureUnitsModule),
+	},
 ];
 
 @NgModule({
