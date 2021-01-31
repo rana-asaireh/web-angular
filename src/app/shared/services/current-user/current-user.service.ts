@@ -11,7 +11,7 @@ import { LocalStorageService } from '../local-storage/local-storage.service';
 export class CurrentUserService {
 	private userData = new BehaviorSubject<any>({});
 	userData$ = this.userData.asObservable();
-
+	permissions = [];
 	private currentLanguage = new BehaviorSubject<any>('en');
 	currentLanguage$ = this.currentLanguage.asObservable();
 
@@ -36,60 +36,21 @@ export class CurrentUserService {
 	getCurrentLanguage(): string | null {
 		return this.localStorageService.getLocalStorageItem('language');
 	}
-	getUserRoles(): string[] {
-		// mock
-		return [
-			'admins_list',
-			'admins_update',
-			'admins_create',
-			'admins_delete',
-			'super_admin',
-			'roles_list',
-			'roles_delete',
-			'roles_create',
-		];
+	getUserPermissions(): string[] {
+		const userData = this.getUserData();
+		let permissions: Array<string> = [];
+		if (userData && !this.permissions.length) {
+			for (const role of userData.user.roles) {
+				permissions = permissions.concat(role.permissions.map((perm: any) => perm.name));
+			}
+			return permissions;
+		}
+		return permissions;
 	}
-	canAdminsCreate(): boolean {
-		return this.getUserRoles().indexOf(ADMIN_ROLES.ADMINS_CREATE) > -1;
-	}
-	canAdminsUpdate(): boolean {
-		return this.getUserRoles().indexOf(ADMIN_ROLES.ADMINS_UPDATE) > -1;
-	}
-	canAdminsList(): boolean {
-		return this.getUserRoles().indexOf(ADMIN_ROLES.ADMINS_LIST) > -1;
-	}
-	canAdminsDelete(): boolean {
-		return this.getUserRoles().indexOf(ADMIN_ROLES.ADMINS_DELETE) > -1;
-	}
-	canRolesCreate(): boolean {
-		return this.getUserRoles().indexOf(ADMIN_ROLES.ROLES_CREATE) > -1;
-	}
-	canRolesUpdate(): boolean {
-		return this.getUserRoles().indexOf(ADMIN_ROLES.ROLES_UPDATE) > -1;
-	}
-	canRolesList(): boolean {
-		return (
-			this.getUserRoles().indexOf(ADMIN_ROLES.ROLES_LIST) > -1 ||
-			this.getUserRoles().indexOf(ADMIN_ROLES.SUPER_ADMIN) > -1
-		);
-	}
-	superAdmin(): boolean {
-		return this.getUserRoles().indexOf(ADMIN_ROLES.SUPER_ADMIN) > -1;
-	}
-	canRolesDelete(): boolean {
-		return (
-			this.getUserRoles().indexOf(ADMIN_ROLES.ROLES_DELETE) > -1 ||
-			this.getUserRoles().indexOf(ADMIN_ROLES.SUPER_ADMIN) > -1
-		);
-		// const userData = this.getUserData();
-		// if (userData) {
-		// 	return userData.user.roles.map(role => role.name);
-		// }
-		// return [];
-	}
-	hasRole(role: string): boolean {
-		const userRoles = this.getUserRoles();
-		return userRoles.indexOf(role) > -1;
+
+	hasPermission(permission: string): boolean {
+		const userPermissions = this.getUserPermissions();
+		return userPermissions.indexOf(permission) > -1;
 	}
 
 	/**
