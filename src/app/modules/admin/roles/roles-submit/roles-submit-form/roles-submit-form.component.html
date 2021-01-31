@@ -1,0 +1,31 @@
+<section class="bg-white py-5 px-4 border-top">
+	<form (ngSubmit)="onSubmit()" [formGroup]="formGroup">
+		<hyr-alert *ngIf="alertMessage" [alertType]="alertType" [message]="alertMessage"></hyr-alert>
+
+		<div class="row mb-4">
+			<hyr-form-input
+				class="col-12 col-md-4 text-headings font-weight-bold"
+				[input]="firstName"
+				[form]="formGroup"
+				[controlName]="'first_name'"
+			></hyr-form-input>
+		</div>
+		<hr class="mt-5" />
+		<hyr-permissions-list
+			[formGroup]="formGroup"
+			[selectedCategory]="selectedCategory"
+			[permissionsList]="permissionsList"
+		></hyr-permissions-list>
+
+		<div class="mt-5">
+			<hyr-button
+				type="submit"
+				[disabled]="!formGroup.valid"
+				[classes]="'btn btn-primary btn-block text-capitalize'"
+				label="{{ 'settings.admin.forms.' + (roleId ? 'edit' : 'create') | translate }}"
+			>
+			</hyr-button>
+		</div>
+	</form>
+</section>
+<hyr-spinner *ngIf="loading"></hyr-spinner>

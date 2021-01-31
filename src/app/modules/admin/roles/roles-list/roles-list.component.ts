@@ -1,5 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ALERT_TYPES } from 'src/app/shared/components/alert/alert.component';
@@ -30,11 +31,12 @@ export class RolesListComponent implements OnInit {
 		private rolesService: RolesService,
 		public modalService: NgbModal,
 		public translateService: TranslateService,
+		private router: Router,
 		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
-		this.canDelete = this.currentUserService.hasRole(ADMIN_ROLES.ROLES_DELETE);
+		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_DELETE);
 		this.rolesService.get({}).subscribe(roles => {
 			this.roles = roles;
 			this.setPagination(1, roles.totalDocs, roles.limit);
@@ -109,5 +111,7 @@ export class RolesListComponent implements OnInit {
 			.catch(() => {})
 			.finally();
 	}
-	onEdit(): void {}
+	onEdit(id: string): void {
+		this.router.navigate([`/admin/roles/update/${id}`]);
+	}
 }

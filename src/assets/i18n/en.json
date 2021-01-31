@@ -86,6 +86,28 @@
 			"global_text_colors": "Global Text Colors",
 			"active_background_hover_color_buttons_icons_links": "Active Background, Hover Color, Buttons, Icons And Links"
 		},
+		"logo_theme": "Logo & theme",
+		"primary_color": "Primary Color",
+		"secondary_color": "Secondary Color",
+		"heading_color": "Heading Color",
+		"text_color": "Text Color",
+		"change_logo": "Change Logo",
+		"roles": {
+			"list.header_text": "Roles List",
+			"create_label": "Roles list",
+			"others": "Others",
+			"roles": "roles",
+			"admin_role": "Admin role",
+			"role_list": "Role list",
+			"admin_list": "admin list",
+			"role_create": "Role create",
+			"role_update": "Role update",
+			"role_delete": "role delete",
+			"super_admin": "super admin",
+			"add_role": "Add new role",
+			"tabs": "Available Tabs",
+			"tabs_content": "Access Privileges"
+		},
 		"evaluation_form": {
 			"select_category": "Select Category",
 			"add_new": "Add New",
@@ -114,16 +136,17 @@
 		},
 		"org_structure": {
 			"select_type_of_org": "Select Type Of Organization",
-			"one_org_structure": "One Organization Structure",
 			"project_based_structure": "Project Based Structure",
 			"create_new_org_structure": "Create New Organization Structure",
 			"update_org_structure": "Update Organization Structure",
-			"name_of_org_structure": "Name Of Organization Name",
+			"name_of_org_structure": "Name Of Organization",
 			"enter_org_name": "Enter Organization Name",
 			"level": "Level",
 			"num_of_levels": "Number Of Levels",
 			"create": "Create New Organization",
-			"update": "Update Organization"
+			"update": "Update Organization",
+			"new_org_structure_form_added_successfully": "New organization form has been added successfully.",
+			"org_structure_form_updated_successfully": "Organization form has been updated successfully."
 		}
 	},
 	"others": {
@@ -169,7 +192,6 @@
 		"confirm_not_match_password": "Confirm password should match confirm password",
 		"should_match": "Should be matched with"
 	},
-
 	"jobs": {},
 	"candidates": {},
 	"call": {},

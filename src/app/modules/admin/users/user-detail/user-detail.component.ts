@@ -88,7 +88,7 @@ export class UserDetailComponent implements OnInit {
 				return {
 					id: role._id,
 					key: role._id,
-					value: this.translateService.instant(`settings.admin.roles.${role.name}`),
+					value: role.name,
 				};
 			});
 			this.generateInputs();

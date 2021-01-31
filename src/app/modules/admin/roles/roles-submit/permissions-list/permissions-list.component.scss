@@ -1,0 +1,12 @@
+@import 'src/app/styles/variables';
+
+.nav {
+	li {
+		a {
+			color: $headings-color;
+			&.active {
+				color: $primary;
+			}
+		}
+	}
+}

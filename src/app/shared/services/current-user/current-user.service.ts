@@ -10,7 +10,7 @@ import { LocalStorageService } from '../local-storage/local-storage.service';
 export class CurrentUserService {
 	private userData = new BehaviorSubject<any>({});
 	userData$ = this.userData.asObservable();
-
+	permissions = [];
 	private currentLanguage = new BehaviorSubject<any>('en');
 	currentLanguage$ = this.currentLanguage.asObservable();
 
@@ -35,16 +35,21 @@ export class CurrentUserService {
 	getCurrentLanguage(): string | null {
 		return this.localStorageService.getLocalStorageItem('language');
 	}
-	getUserRoles(): string[] {
+	getUserPermissions(): string[] {
 		const userData = this.getUserData();
-		if (userData) {
-			return userData.user.roles.map(role => role.name);
+		let permissions: Array<string> = [];
+		if (userData && !this.permissions.length) {
+			for (const role of userData.user.roles) {
+				permissions = permissions.concat(role.permissions.map((perm: any) => perm.name.toLocaleLowerCase()));
+			}
+			return permissions;
 		}
-		return [];
+		return permissions;
 	}
-	hasRole(role: string): boolean {
-		const userRoles = this.getUserRoles();
-		return userRoles.indexOf(role) > -1;
+
+	hasPermission(permission: string): boolean {
+		const userPermissions = this.getUserPermissions();
+		return userPermissions.indexOf(permission.toLocaleLowerCase()) > -1;
 	}
 
 	/**

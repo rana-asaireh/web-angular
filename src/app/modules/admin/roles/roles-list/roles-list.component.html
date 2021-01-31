@@ -30,7 +30,7 @@
 				[hidFilter]="false"
 				(formSubmitted)="submitSearch($event)"
 			></hyr-search-bar>
-			<button class="btn btn-primary text-capitalize rounded px-4 my-1" routerLink="./submit">
+			<button class="btn btn-primary text-capitalize rounded px-4 my-1" routerLink="./create">
 				{{ 'settings.admin.users.create_new' | translate }}
 			</button>
 		</div>
@@ -41,9 +41,10 @@
 		<hyr-list-card
 			class="col-12 col-md-4 text-capitalize"
 			*ngFor="let role of roles.docs; index as i"
-			[label]="'settings.admin.roles.' + role.name | translate"
+			[label]="role.name"
 			[id]="role._id"
 			(delete)="onDelete(role)"
+			(edit)="onEdit(role._id)"
 			[canDelete]="canDelete"
 			[deleted]="role.deleted"
 		></hyr-list-card>

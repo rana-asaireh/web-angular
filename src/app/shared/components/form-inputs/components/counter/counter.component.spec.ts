@@ -1,21 +1,21 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { TextBoxComponent } from './text-box.component';
-import {TranslateModule} from '@ngx-translate/core';
+import { CounterComponent } from './counter.component';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('TextBoxComponent', () => {
-	let component: TextBoxComponent;
-	let fixture: ComponentFixture<TextBoxComponent>;
+	let component: CounterComponent;
+	let fixture: ComponentFixture<CounterComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [TextBoxComponent],
-			imports: [TranslateModule.forRoot(),]
+			declarations: [CounterComponent],
+			imports: [TranslateModule.forRoot()],
 		}).compileComponents();
 	});
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(TextBoxComponent);
+		fixture = TestBed.createComponent(CounterComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});

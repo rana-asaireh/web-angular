@@ -10,6 +10,6 @@ import { CurrentUserService } from 'src/app/shared/services/current-user/current
 export class AdminsListGuard implements CanActivate {
 	constructor(private currentUserService: CurrentUserService) {}
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
-		return this.currentUserService.hasRole(ADMIN_ROLES.ADMINS_LIST);
+		return this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_LIST);
 	}
 }
