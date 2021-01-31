@@ -44,6 +44,7 @@ export interface FilterOptions {
 	page?: number;
 	email?: string;
 	name?: string;
+	id?: string;
 	status?: FilterStatusOptions;
 }
 export enum FilterStatusOptions {

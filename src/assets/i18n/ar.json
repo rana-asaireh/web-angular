@@ -94,6 +94,30 @@
 			"global_text_colors": "ألوان النص العامة",
 			"active_background_hover_color_buttons_icons_links": "الخلفية النشطة ولون التمرير والأزرار والرموز والروابط"
 		},
+		"remove": "",
+		"logo_theme": "الشعار و القالب",
+		"primary_color": "اللون الاساسي",
+		"secondary_color": "اللون الثانوي",
+		"heading_color": "لون العناوين",
+		"text_color": "لون النصوص",
+		"change_logo": "تغير الشعار",
+
+		"roles": {
+			"create_label": "إنشاء دور",
+			"list.header_text": "الأدوار",
+			"others": "أدوار أخرى",
+			"roles": "الأدوار",
+			"admin_role": "صلاحية مدير",
+			"role_list": "رؤية الأدوار",
+			"admin_list": "رؤية المديرين",
+			"role_create": "إنشاء أدوار",
+			"role_update": "تعديل الأدوار",
+			"role_delete": "حذف الأدوار",
+			"super_admin": "مدير الموقع",
+			"add_role": "إنشاء دور",
+			"tabs": "التوبيات المتوفرة",
+			"tabs_content": "الصلاحيات"
+		},
 		"evaluation_form": {
 			"select_category": "اختر التصنيف",
 			"add_new": "أضف جديد",

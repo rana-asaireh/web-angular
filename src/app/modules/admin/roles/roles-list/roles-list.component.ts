@@ -36,7 +36,7 @@ export class RolesListComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.canDelete = this.currentUserService.hasRole(ADMIN_ROLES.ROLES_DELETE);
+		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_DELETE);
 		this.rolesService.get({}).subscribe(roles => {
 			this.roles = roles;
 			this.setPagination(1, roles.totalDocs, roles.limit);
@@ -111,5 +111,7 @@ export class RolesListComponent implements OnInit {
 			.catch(() => {})
 			.finally();
 	}
-	onEdit(id: string): void {}
+	onEdit(id: string): void {
+		this.router.navigate([`/admin/roles/update/${id}`]);
+	}
 }

@@ -13,6 +13,6 @@ export class ListGuard implements CanActivate {
 		route: ActivatedRouteSnapshot,
 		state: RouterStateSnapshot,
 	): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
-		return this.currentUserService.hasRole(ADMIN_ROLES.ROLES_LIST);
+		return this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_LIST);
 	}
 }
