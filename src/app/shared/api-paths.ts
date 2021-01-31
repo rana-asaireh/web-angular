@@ -125,14 +125,18 @@ export const apiPaths = {
 			},
 		},
 		evaluationForm: {
+			getAll: `${environment.apiPath}/evaluation-forms/`,
 			create: `${environment.apiPath}/evaluation-forms/`,
 			getItem: `${environment.apiPath}/evaluation-forms/{id}`,
 			update: `${environment.apiPath}/evaluation-forms/{id}`,
+			delete: `${environment.apiPath}/evaluation-forms/{id}`,
 		},
 		orgStructure: {
+			getAll: `${environment.apiPath}/org-structures/`,
 			create: `${environment.apiPath}/org-structures/`,
 			getItem: `${environment.apiPath}/org-structures/{id}`,
 			update: `${environment.apiPath}/org-structures/{id}`,
+			delete: `${environment.apiPath}/evaluation-forms/{id}`,
 		},
 	},
 	files: {
@@ -146,5 +150,4 @@ export const apiPaths = {
 		updateTheme: environment.apiPath + '/theme-settings/',
 		getTheme: environment.apiPath + '/theme-settings/',
 	},
-	evaluation_forms: `${environment.apiPath}/evaluation-forms`,
 };

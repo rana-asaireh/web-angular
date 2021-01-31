@@ -5,7 +5,7 @@
 			ngbNav
 			#nav="ngbNav"
 			[(activeId)]="active"
-			class="nav nav-justified  flex-column flex-sm-row"
+			class="nav nav-justified flex-column flex-sm-row"
 			[roles]="'tablist'"
 			[animation]="true"
 			[keyboard]="'changeWithArrows'"
@@ -24,7 +24,9 @@
 				<ng-template ngbNavContent>
 					<hr class="mb-4" />
 					<div [formGroupName]="catIndex">
-						<span class="fs-16 text-headings font-weight-bold"> {{ 'settings.roles.tabs_content' | translate }} </span>
+						<span class="fs-16 text-headings font-weight-bold">
+							{{ 'settings.roles.tabs_content' | translate }}
+						</span>
 						<div formArrayName="permissions" *ngIf="permissions" class="row mt-3">
 							<div
 								*ngFor="let permission of permissions(catIndex).controls; let perIndex = index"

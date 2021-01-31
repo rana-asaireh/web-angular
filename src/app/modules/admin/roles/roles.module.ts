@@ -7,7 +7,7 @@ import { RolesListComponent } from './roles-list/roles-list.component';
 import { RolesComponent } from './roles.component';
 import { RolesSubmitComponent } from './roles-submit/roles-submit.component';
 import { RolesSubmitFormComponent } from './roles-submit/roles-submit-form/roles-submit-form.component';
-import {  NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { PermissionsListComponent } from './roles-submit/permissions-list/permissions-list.component';
 @NgModule({
 	declarations: [
@@ -15,7 +15,7 @@ import { PermissionsListComponent } from './roles-submit/permissions-list/permis
 		RolesComponent,
 		RolesSubmitComponent,
 		RolesSubmitFormComponent,
-		PermissionsListComponent
+		PermissionsListComponent,
 	],
 	imports: [CommonModule, RouterModule, SharedModule, ReactiveFormsModule, NgbModule],
 })

@@ -6,5 +6,5 @@ export * from './datepicker';
 export * from './dropdown';
 export * from './radio';
 export * from './counter';
-export * from './file-upload'
-export * from './counter'
+export * from './file-upload';
+export * from './counter';

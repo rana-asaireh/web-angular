@@ -9,17 +9,17 @@ const routes: Routes = [
 	{
 		path: '',
 		component: RolesListComponent,
-		canActivate: [ListGuard]
+		canActivate: [ListGuard],
 	},
 	{
 		path: 'create',
 		component: RolesSubmitComponent,
-		canActivate: [CreateGuard]
+		canActivate: [CreateGuard],
 	},
 	{
 		path: 'update/:id',
 		component: RolesSubmitComponent,
-		canActivate: [UpdateGuard]
+		canActivate: [UpdateGuard],
 	},
 ];
 

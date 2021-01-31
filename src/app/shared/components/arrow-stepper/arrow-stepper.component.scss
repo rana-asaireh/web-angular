@@ -1,80 +1,53 @@
+@import "src/app/styles/variables";
 
-/* Breadcrups CSS */
-
-.arrow-steps .step {
-    font-size: 14px;
-    text-align: center;
-    color: #666;
-    cursor: default;
-    margin: 0 3px;
-    padding: 10px 10px 10px 30px;
-    min-width: 180px;
-    float: left;
+.stepper {
+    overflow-x: hidden;
+    padding: 0;
+    list-style: none;
     position: relative;
-    background-color: #d9e3f7;
-    -webkit-user-select: none;
-    -moz-user-select: none;
-    -ms-user-select: none;
-    user-select: none;
-    transition: background-color 0.2s ease;
+
+    &::before {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        content: "";
+        width: calc(100% - 20px);
+        background: #fff;
+    }
 }
 
-.arrow-steps .step:after,
-.arrow-steps .step:before {
-    content: " ";
-    position: absolute;
-    top: 0;
-    right: -17px;
-    width: 0;
-    height: 0;
-    border-top: 19px solid transparent;
-    border-bottom: 17px solid transparent;
-    border-left: 17px solid #d9e3f7;
-    z-index: 2;
-    transition: border-color 0.2s ease;
-}
+.stepper-item {
+    flex: 100%;
+    background: $body-bg;
+    max-height: 60px;
+    min-height: 50px;
+    max-width: 200px;
+    margin-bottom: 15px;
+    margin-left: -10px;
+    -webkit-clip-path: polygon(20px 50%, 0% 0%, calc(100% - 20px) 0%, 100% 50%, calc(100% - 20px) 100%, 0% 100%);
 
-.arrow-steps .step:before {
-    right: auto;
-    left: 0;
-    border-left: 17px solid #fff;
-    z-index: 0;
-}
+    &.current {
+        background: #fff;
+        font-weight: bold;
+    }
 
-.arrow-steps .step:first-child:before {
-    border: none;
-}
+    &.complete {
 
-.arrow-steps .step:first-child {
-    border-top-left-radius: 4px;
-    border-bottom-left-radius: 4px;
-}
+    }
 
-.arrow-steps .step span {
-    position: relative;
-}
+    &:first-child {
+        margin-left: -18px;
+        max-width: 215px;
+        background: $body-bg;
+    }
 
-.arrow-steps .step span:before {
-    opacity: 0;
-    content: "✔";
-    position: absolute;
-    top: -2px;
-    left: -20px;
-}
+    span {
+        display: inline-block;
+        max-width: 82%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
 
-.arrow-steps .step.done span:before {
-    opacity: 1;
-    -webkit-transition: opacity 0.3s ease 0.5s;
-    -moz-transition: opacity 0.3s ease 0.5s;
-    -ms-transition: opacity 0.3s ease 0.5s;
-    transition: opacity 0.3s ease 0.5s;
-}
-
-.arrow-steps .step.current {
-    color: #fff;
-    background-color: #23468c;
-}
-
-.arrow-steps .step.current:after {
-    border-left: 17px solid #23468c;
 }

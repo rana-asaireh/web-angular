@@ -45,7 +45,7 @@ export const COLORS = {
 	secondary: '--secondary',
 	headings: '--headings',
 	bodyColor: '--body-color',
-}
+};
 
 export const DEFAULT_USER_LOGO_CLASS = 'icomoon-stander';
 

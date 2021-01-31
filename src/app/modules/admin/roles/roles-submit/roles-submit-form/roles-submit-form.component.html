@@ -6,15 +6,15 @@
 			<hyr-form-input
 				class="col-12 col-md-4 text-headings font-weight-bold"
 				[input]="firstName"
-                [form]="formGroup"
-                [controlName]="'first_name'"
+				[form]="formGroup"
+				[controlName]="'first_name'"
 			></hyr-form-input>
 		</div>
 		<hr class="mt-5" />
 		<hyr-permissions-list
 			[formGroup]="formGroup"
-            [selectedCategory]="selectedCategory"
-            [permissionsList]="permissionsList"
+			[selectedCategory]="selectedCategory"
+			[permissionsList]="permissionsList"
 		></hyr-permissions-list>
 
 		<div class="mt-5">
@@ -22,12 +22,10 @@
 				type="submit"
 				[disabled]="!formGroup.valid"
 				[classes]="'btn btn-primary btn-block text-capitalize'"
-				label="{{'settings.admin.forms.' + (roleId ? 'edit' : 'create') | translate}}"
+				label="{{ 'settings.admin.forms.' + (roleId ? 'edit' : 'create') | translate }}"
 			>
 			</hyr-button>
 		</div>
 	</form>
-
-	
 </section>
 <hyr-spinner *ngIf="loading"></hyr-spinner>

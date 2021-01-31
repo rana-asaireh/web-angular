@@ -71,28 +71,34 @@ export class RolesSubmitFormComponent implements OnInit {
 					permissions: [...perms],
 					name: this.formGroup.value.first_name,
 				})
-				.subscribe(() => {
-					this.loading = false;
-					this.router.navigate([`/admin/roles`]);
-				}, (error: HttpErrorResponse) => {
-					this.loading= false;
-					this.alertType = ALERT_TYPES.ERROR;
-					this.alertMessage = error.error?.errors[0]?.msg;	
-				});
+				.subscribe(
+					() => {
+						this.loading = false;
+						this.router.navigate([`/admin/roles`]);
+					},
+					(error: HttpErrorResponse) => {
+						this.loading = false;
+						this.alertType = ALERT_TYPES.ERROR;
+						this.alertMessage = error.error?.errors[0]?.msg;
+					},
+				);
 		} else {
 			this.rolesService
 				.create({
 					permissions: [...perms],
 					name: this.formGroup.value.first_name,
 				})
-				.subscribe(() => {
-					this.loading = false;
-					this.router.navigate([`/admin/roles`]);
-				}, (error: HttpErrorResponse) => {
-					this.loading= false;
-					this.alertType = ALERT_TYPES.ERROR;
-					this.alertMessage = error.error?.errors[0]?.msg;	
-				});
+				.subscribe(
+					() => {
+						this.loading = false;
+						this.router.navigate([`/admin/roles`]);
+					},
+					(error: HttpErrorResponse) => {
+						this.loading = false;
+						this.alertType = ALERT_TYPES.ERROR;
+						this.alertMessage = error.error?.errors[0]?.msg;
+					},
+				);
 		}
 	}
 }

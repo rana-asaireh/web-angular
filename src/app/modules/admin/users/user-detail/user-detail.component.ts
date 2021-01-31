@@ -27,9 +27,9 @@ export class UserDetailComponent implements OnInit {
 	loading = false;
 	alertMessage = '';
 	alertType = ALERT_TYPES.ERROR;
-	errors: any = []
+	errors: any = [];
 	public form: FormGroup = new FormGroup({});
-	formData = {roles: [], phone_number: ''};
+	formData = { roles: [], phone_number: '' };
 	firstName: InputBase<string> = new TextBox({
 		key: 'first_name',
 		type: 'text',
@@ -64,7 +64,7 @@ export class UserDetailComponent implements OnInit {
 		config: {
 			hideTopLabel: false,
 		},
-		value: ''
+		value: '',
 	});
 
 	roles: InputBase<string> = new Dropdown({
@@ -82,19 +82,19 @@ export class UserDetailComponent implements OnInit {
 		public translateService: TranslateService,
 		public route: ActivatedRoute,
 		public userService: UsersService,
-		private router:Router
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {
-		this.userService.getRolesList().subscribe((result: any)=> {
+		this.userService.getRolesList().subscribe((result: any) => {
 			this.roles.options = result.docs.map((role: Role) => {
 				return {
 					id: role._id,
 					key: role._id,
-					value: role.name
+					value: role.name,
 				};
 			});
-		this.generateInputs();
+			this.generateInputs();
 		});
 		const params = this.route.snapshot.paramMap;
 		const id = params ? params.get('id') : null;
@@ -102,18 +102,17 @@ export class UserDetailComponent implements OnInit {
 		this.action = id ? 'edit' : 'create';
 
 		if (id) {
-			this.userService.getUserData(id).subscribe((result: User)=> {
+			this.userService.getUserData(id).subscribe((result: User) => {
 				this.email.value = result.email;
 				this.firstName.value = result.first_name;
 				this.lastName.value = result.last_name;
 				this.mobileNumber.value = result.phone_number;
 				this.roles.value = result.roles[0]._id;
 				this.generateInputs();
-			})
+			});
 		}
-	
 	}
-	generateInputs (): void {
+	generateInputs(): void {
 		this.form = this.inputsGenerator.generateFormGroup([
 			this.firstName,
 			this.lastName,
@@ -127,25 +126,31 @@ export class UserDetailComponent implements OnInit {
 		this.formData.phone_number = this.form.value.phone_number.e164Number;
 		if (this.action === 'create') {
 			this.loading = true;
-			this.userService.createUser(this.formData).subscribe(result => {
-				this.router.navigate(['/admin/users'], {queryParams: {status: 'success', action: 'user_created_success'}})
-			},
-			(error: HttpErrorResponse)=> {
-				this.loading= false;
-				this.errors = error.error?.errors;
-			});
+			this.userService.createUser(this.formData).subscribe(
+				result => {
+					this.router.navigate(['/admin/users'], {
+						queryParams: { status: 'success', action: 'user_created_success' },
+					});
+				},
+				(error: HttpErrorResponse) => {
+					this.loading = false;
+					this.errors = error.error?.errors;
+				},
+			);
 		} else if (this.action === 'edit') {
 			this.loading = true;
-			this.userService.updateUser(this.userId, this.formData).subscribe(result => {
-				this.alertType = ALERT_TYPES.SUCCESS;
-				this.alertMessage = 'settings.admin.users.create.user_updated_success';
-				this.loading= false;
-			},
-			(error: HttpErrorResponse)=> {
-				this.loading= false;
-				this.alertType = ALERT_TYPES.ERROR;
-				this.alertMessage = error.error?.errors[0]?.msg;
-			});
+			this.userService.updateUser(this.userId, this.formData).subscribe(
+				result => {
+					this.alertType = ALERT_TYPES.SUCCESS;
+					this.alertMessage = 'settings.admin.users.create.user_updated_success';
+					this.loading = false;
+				},
+				(error: HttpErrorResponse) => {
+					this.loading = false;
+					this.alertType = ALERT_TYPES.ERROR;
+					this.alertMessage = error.error?.errors[0]?.msg;
+				},
+			);
 		}
 	};
 }

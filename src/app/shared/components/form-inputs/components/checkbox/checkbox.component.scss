@@ -1,105 +1,105 @@
-@import "src/app/styles/variables";
+@import 'src/app/styles/variables';
 
 /* The container */
 .container-checkbox {
-    display: block;
-    position: relative;
-    cursor: pointer;
-    -webkit-user-select: none;
-    -moz-user-select: none;
-    -ms-user-select: none;
-    user-select: none;
+	display: block;
+	position: relative;
+	cursor: pointer;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
 
-    /* Hide the browser's default checkbox */
-    input {
-        position: absolute;
-        opacity: 0;
-        cursor: pointer;
-    }
+	/* Hide the browser's default checkbox */
+	input {
+		position: absolute;
+		opacity: 0;
+		cursor: pointer;
+	}
 
-    .label {
-        margin-left: 20px;
-    }
+	.label {
+		margin-left: 20px;
+	}
 
-    &.is-card {
-        display: flex;
-        align-items: center;
-        min-height: 40px;
-        .checkmark {
-            top: 8px;
-            left: 12px;
-        }
+	&.is-card {
+		display: flex;
+		align-items: center;
+		min-height: 40px;
+		.checkmark {
+			top: 8px;
+			left: 12px;
+		}
 
-        &.checked {
-            border: 1px solid $primary;
-        }
-    }
-    &.is-icon {
-        .label {
-            margin-left: 0;
-        }
-        justify-content: center;
-        min-height: 100px;
-        &.checked {
-            color: $primary;
-        }
-    }
-    /* Create a custom checkbox */
-    .checkmark {
-        position: absolute;
-        top: 0;
-        left: 2px;
-        height: 17px;
-        width: 17px;
-        background-color: #eee;
+		&.checked {
+			border: 1px solid $primary;
+		}
+	}
+	&.is-icon {
+		.label {
+			margin-left: 0;
+		}
+		justify-content: center;
+		min-height: 100px;
+		&.checked {
+			color: $primary;
+		}
+	}
+	/* Create a custom checkbox */
+	.checkmark {
+		position: absolute;
+		top: 0;
+		left: 2px;
+		height: 17px;
+		width: 17px;
+		background-color: #eee;
 
-        /* Style the checkmark/indicator */
-        &:after {
-            right: 7px;
-            top: 3px;
-            width: 5px;
-            height: 10px;
-            content: "";
-            position: absolute;
-            display: none;
-            border: solid white;
-            border-width: 0 3px 3px 0;
-            -webkit-transform: rotate(45deg);
-            -ms-transform: rotate(45deg);
-            transform: rotate(45deg);
-        }
-    }
+		/* Style the checkmark/indicator */
+		&:after {
+			right: 7px;
+			top: 3px;
+			width: 5px;
+			height: 10px;
+			content: '';
+			position: absolute;
+			display: none;
+			border: solid white;
+			border-width: 0 3px 3px 0;
+			-webkit-transform: rotate(45deg);
+			-ms-transform: rotate(45deg);
+			transform: rotate(45deg);
+		}
+	}
 
-    &.lg {
-        .checkmark {
-            height: 22px;
-            width: 22px;
+	&.lg {
+		.checkmark {
+			height: 22px;
+			width: 22px;
 
-            &:after {
-                right: 8px;
-                top: 6px;
-                width: 5px;
-                height: 10px;
-            }
-        }
-    }
+			&:after {
+				right: 8px;
+				top: 6px;
+				width: 5px;
+				height: 10px;
+			}
+		}
+	}
 
-    /* On mouse-over, add a grey background color */
-    &:hover input ~ .checkmark {
-        background-color: #ccc;
-    }
+	/* On mouse-over, add a grey background color */
+	&:hover input ~ .checkmark {
+		background-color: #ccc;
+	}
 
-    /* When the checkbox is checked, add a blue background */
-    input:checked ~ .checkmark {
-        background-color: #2196f3;
-    }
+	/* When the checkbox is checked, add a blue background */
+	input:checked ~ .checkmark {
+		background-color: #2196f3;
+	}
 
-    /* Show the checkmark when checked */
-    input:checked ~ .checkmark:after {
-        display: block;
-    }
+	/* Show the checkmark when checked */
+	input:checked ~ .checkmark:after {
+		display: block;
+	}
 }
 
 .form-check {
-    padding-left: 0;
+	padding-left: 0;
 }

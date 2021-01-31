@@ -38,6 +38,7 @@ import { SpinnerComponent } from './components/spinners/spinner/spinner.componen
 import { ToastsContainerComponent } from './components/toast/toast.component';
 import { UserCardComponent } from './components/user-card/user-card.component';
 import { FullNamePipe } from './pipes/full-name.pipe';
+import { BoxCardComponent } from './components/box-card/box-card.component';
 
 const components = [
 	TextBoxComponent,
@@ -68,6 +69,7 @@ const components = [
 	LettersSelectorComponent,
 	ToastsContainerComponent,
 	ArrowStepperComponent,
+	BoxCardComponent,
 ];
 
 @NgModule({

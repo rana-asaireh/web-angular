@@ -15,7 +15,7 @@ export class PermissionsListComponent implements OnInit {
 	@Output() categoryClicked = new EventEmitter<any>();
 	@Input() categoriesList = [];
 	@Input() permissionsList: string[] = [];
-	
+
 	checkBox = new Checkbox({
 		key: 'perm._id',
 		label: `settings.roles.${'perm.name'}`,

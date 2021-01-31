@@ -1,17 +1,23 @@
 <div *ngIf="!fGroupName">
 	<div class="form-check form-switch" [formGroup]="form">
-		<label class="container-checkbox"
-			   [ngClass]="[form.controls[this.input.key].value ? 'checked' : '', input.config?.isCard ? 'is-card lg light-shadow primary-radius' : '']">
+		<label
+			class="container-checkbox"
+			[ngClass]="[
+				form.controls[this.input.key].value ? 'checked' : '',
+				input.config?.isCard ? 'is-card lg light-shadow primary-radius' : ''
+			]"
+		>
 			<span class="fs-14 label" [ngClass]="input.config?.isCard ? 'px-4' : 'px-2'">
-				{{input['label'] | translate}}
+				{{ input['label'] | translate }}
 			</span>
-			<input type="checkbox"
-				   [formControlName]="input['key']"
-				   [id]="input['key']"
-				   [value]="input['value']"
-				   [ngClass]="input.config?.classes"
-				   (change)="inputChanged()"
-			>
+			<input
+				type="checkbox"
+				[formControlName]="input['key']"
+				[id]="input['key']"
+				[value]="input['value']"
+				[ngClass]="input.config?.classes"
+				(change)="inputChanged()"
+			/>
 			<span class="checkmark"></span>
 		</label>
 	</div>
@@ -20,23 +26,28 @@
 <!--For nested form groups-->
 <div *ngIf="fGroupName">
 	<div class="form-check form-switch" [formGroup]="form">
-		<label class="container-checkbox"
-			   [ngClass]="[form.controls[controlName].value ? 'checked' : '',
+		<label
+			class="container-checkbox"
+			[ngClass]="[
+				form.controls[controlName].value ? 'checked' : '',
 				input.config?.isCard ? 'is-card lg light-shadow primary-radius' : '',
-				input.config?.icon ? 'is-icon d-flex flex-column p-4 m-1 font-weight-bold text-capitalize' : '']">
+				input.config?.icon ? 'is-icon d-flex flex-column p-4 m-1 font-weight-bold text-capitalize' : ''
+			]"
+		>
 			<span class="material-icons mb-2">
-				{{input.config?.icon}}
+				{{ input.config?.icon }}
 			</span>
 			<span class="fs-14 label" [ngClass]="input.config?.isCard && !input.config?.icon ? 'px-4' : 'px-2'">
-				{{input['label'] | translate}}
+				{{ input['label'] | translate }}
 			</span>
-			<input type="checkbox"
-				   [formControlName]="controlName"
-				   [id]="input['key']"
-				   [ngClass]="input.config?.classes"
-				   (change)="inputChanged()"
-				   [value]="input['value']"
-			>
+			<input
+				type="checkbox"
+				[formControlName]="controlName"
+				[id]="input['key']"
+				[ngClass]="input.config?.classes"
+				(change)="inputChanged()"
+				[value]="input['value']"
+			/>
 			<span class="checkmark"></span>
 		</label>
 	</div>
