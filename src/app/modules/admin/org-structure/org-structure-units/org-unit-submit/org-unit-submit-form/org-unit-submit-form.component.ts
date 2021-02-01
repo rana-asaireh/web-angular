@@ -138,7 +138,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 
 	orgStructureChanged(event: any): void {
 		const selectedOrg = this.organizationList?.docs?.find(org => {
-			return org._id == event;
+			return org._id === event;
 		});
 		if (selectedOrg) {
 			this.levels.options = selectedOrg.levels.map((level, $index) => {
