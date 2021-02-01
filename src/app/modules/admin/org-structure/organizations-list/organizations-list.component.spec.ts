@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { OrganizationsListComponent } from './select-org-type.component';
+import { OrganizationsListComponent } from './organizations-list.component';
 
 describe('SelectOrgTypeComponent', () => {
 	let component: OrganizationsListComponent;
