@@ -15,7 +15,7 @@ export class InputBase<T = {}> {
 	value: FormInputConfig<T>['value'];
 	key: FormInputConfig<T>['key'];
 	label: FormInputConfig<T>['label'];
-	subLabel: FormInputConfig<T>['subLabel'];
+	subLabel?: FormInputConfig<T>['subLabel'];
 	validation: FormInputConfig<T>['validation'];
 	placeholder: FormInputConfig<T>['placeholder'];
 	controlType: FormInputConfig<T>['controlType'];

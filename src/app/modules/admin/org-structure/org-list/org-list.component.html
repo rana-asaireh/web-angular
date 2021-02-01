@@ -1,0 +1,70 @@
+<div class="h-100 bg-white">
+	<div
+		*ngIf="!organizationList.docs.length && !searchQuery.name"
+		class="d-flex flex-column align-items-center justify-content-center h-100 text-center text-capitalize"
+	>
+		<div class="fs-24 mb-5 font-weight-bold text-headings">
+			{{ 'settings.org_structure.select_type_of_org' | translate }}
+		</div>
+		<div class="d-flex flex-column flex-md-row mt-5 main-actions">
+			<hyr-box-card
+				link="./create"
+				icon="icomoon-project-base"
+				label="settings.org_structure.project_based_structure"
+			></hyr-box-card>
+		</div>
+	</div>
+	<div *ngIf="organizationList.docs.length || searchQuery.name" class="h-100 d-flex flex-column">
+		<div class="page-head">
+			<h2 class="fs-20 text-headings m-0">{{ 'settings.org_structure.project_based_structure' | translate }}</h2>
+			<div class="d-flex flex-column flex-md-row">
+				<hyr-search-bar
+					class="mr-1"
+					[isLoading]="false"
+					[hidFilter]="true"
+					(formSubmitted)="submitSearch($event)"
+				></hyr-search-bar>
+				<hyr-button
+					classes="btn-primary"
+					routerLink="./create"
+					label="settings.org_structure.create"
+					*ngIf="canCreate"
+				>
+				</hyr-button>
+			</div>
+		</div>
+
+		<div class="row no-gutters p-4">
+			<div class="col-12 d-flex flex-column border-bottom py-4" *ngFor="let orgItem of organizationList.docs">
+				<h5 class="w-100">{{ orgItem.name }}</h5>
+				<div class="row justify-content-between">
+					<div class="col-md-9">
+						<hyr-arrow-stepper class="w-100" [steps]="orgItem.levels"></hyr-arrow-stepper>
+					</div>
+					<div class="d-flex flex-row col-md-3 justify-content-md-end mt-3 mt-md-0">
+						<div class="mx-1" *ngIf="canEdit">
+							<hyr-button
+								icon="create"
+								(clicked)="onEdit(orgItem._id)"
+								classes="w-100 fs-12 px-1 light-shadow text-primary"
+							>
+							</hyr-button>
+						</div>
+						<div class="mx-1">
+							<hyr-button font="icomoon-org-view" classes="w-100 fs-14 px-1 light-shadow text-primary">
+							</hyr-button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<hyr-pagination
+			class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
+			(valueChange)="changePage($event)"
+			[page]="pagination.page"
+			[collectionSize]="pagination.collectionSize"
+			[pageSize]="pagination.pageSize"
+			[maxSize]="5"
+		></hyr-pagination>
+	</div>
+</div>

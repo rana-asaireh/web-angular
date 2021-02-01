@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { OrganizationsListComponent } from './select-org-type.component';
+import { OrgListComponent } from './org-list.component';
 
-describe('SelectOrgTypeComponent', () => {
-	let component: OrganizationsListComponent;
-	let fixture: ComponentFixture<OrganizationsListComponent>;
+describe('OrgListComponent', () => {
+	let component: OrgListComponent;
+	let fixture: ComponentFixture<OrgListComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [OrganizationsListComponent],
+			declarations: [OrgListComponent],
 		}).compileComponents();
 	});
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(OrganizationsListComponent);
+		fixture = TestBed.createComponent(OrgListComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});

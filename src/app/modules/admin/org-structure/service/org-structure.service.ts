@@ -11,6 +11,18 @@ export class OrgStructureService {
 	constructor(private http: HttpClient) {}
 
 	/**
+	 * get org structure list
+	 * @return Observable
+	 */
+	getAll(filter: {} = {}): Observable<any> {
+		return this.http.get(apiPaths.admin.orgStructure.getAll, { params: filter }).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	/**
 	 * get org structure item
 	 * @return Observable
 	 */
