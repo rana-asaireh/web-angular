@@ -149,7 +149,11 @@
 			"Actions": "Actions",
 			"delete_form_success": "{{form}} was deleted successfully",
 			"new_org_structure_form_added_successfully": "New organization form has been added successfully.",
-			"org_structure_form_updated_successfully": "Organization form has been updated successfully."
+			"org_structure_form_updated_successfully": "Organization form has been updated successfully.",
+			"add_new_unit": "add new organization",
+			"organization": "organization",
+			"approvers": "approvers:",
+			"hiring_managers": "hiring managers:"
 		}
 	},
 	"others": {
@@ -167,7 +171,8 @@
 		"input.label.role_id": "Select role",
 		"update": "Update",
 		"remove": "Remove",
-		"upload": "Upload"
+		"upload": "Upload",
+		"not_found": "N/A"
 	},
 	"forget_password": {
 		"forget_password": "Forget Password",
