@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { SearchCountryField, TooltipLabel, CountryISO, PhoneNumberFormat } from 'ngx-intl-tel-input';
+import { FormGroup } from '@angular/forms';
+import { CountryISO } from 'ngx-intl-tel-input';
 import { PHONE_INPUT_INITIALS } from 'src/app/shared/constants';
 import { InputBase } from '../../input-base';
 @Component({
@@ -35,11 +35,10 @@ export class PhoneInputComponent implements OnInit {
 			type: '',
 			options: [],
 			config: {},
-			placeholder: ''
+			placeholder: '',
 		};
 	}
-	ngOnInit(): void {
-	}
+	ngOnInit(): void {}
 
 	keyup = (event: any) => {
 		this.inputUpdated.emit(event);

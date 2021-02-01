@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { CounterComponent } from './counter.component';
-import {TranslateModule} from '@ngx-translate/core';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('TextBoxComponent', () => {
 	let component: CounterComponent;
@@ -10,7 +10,7 @@ describe('TextBoxComponent', () => {
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
 			declarations: [CounterComponent],
-			imports: [TranslateModule.forRoot(),]
+			imports: [TranslateModule.forRoot()],
 		}).compileComponents();
 	});
 

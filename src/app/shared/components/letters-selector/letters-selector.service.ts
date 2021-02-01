@@ -1,7 +1,4 @@
-import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { LANGUAGE } from '../../constants';
-import { CurrentUserService } from '../../services/current-user/current-user.service';
 
 @Injectable({
 	providedIn: 'root',

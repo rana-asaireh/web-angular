@@ -9,6 +9,11 @@ const routes: Routes = [
 	{ path: '', component: OrgListComponent },
 	{ path: 'create', component: SubmitOrgStructureComponent, canActivate: [CreateGuard] },
 	{ path: 'update/:id', component: SubmitOrgStructureComponent, canActivate: [UpdateGuard] },
+	{
+		path: 'units',
+		loadChildren: () =>
+			import('./org-structure-units/org-structure-units.module').then(m => m.OrgStructureUnitsModule),
+	},
 ];
 
 @NgModule({

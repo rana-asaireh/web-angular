@@ -1,4 +1,3 @@
-import { Pagination } from './models/pagination.model';
 import { SearchCountryField, TooltipLabel, CountryISO, PhoneNumberFormat } from 'ngx-intl-tel-input';
 
 // constants example
