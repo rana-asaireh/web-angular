@@ -8,9 +8,9 @@ import { EvaluationFormService } from '../../service/evaluation-form.service';
 })
 export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
 
-  @ViewChild('logoDiv') 
+  @ViewChild('logoDiv')
   logoDiv: ElementRef | undefined;
-  @ViewChild('formHeadDiv') 
+  @ViewChild('formHeadDiv')
   formHeadDiv: ElementRef | undefined;
 
 
@@ -18,17 +18,17 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
   desc = "";
   categories: any;
   heightToBeSubtracted = '';
-  
+
   constructor(private evaluationFormService: EvaluationFormService) { }
 
   ngOnInit(): void {
     this.evaluationFormService.getItem(this.id)
-      .subscribe((data) => { this.categories = data.categories; console.log(data)},
+      .subscribe((data) => { this.categories = data.categories; console.log(data) },
         (error) => { console.log(error) });
   }
 
-  ngAfterViewInit() {
+  ngAfterViewInit(): void {
     this.heightToBeSubtracted = (this.logoDiv?.nativeElement.offsetHeight + this.formHeadDiv?.nativeElement.offsetHeight) + 'px';
-}
+  }
 
 }
