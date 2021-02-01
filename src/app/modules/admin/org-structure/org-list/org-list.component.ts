@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { EvaluationForm } from '../../../../shared/models/evaluation-forms.model';
 import { OrgStructureService } from '../service/org-structure.service';
 import { Pagination } from '../../../../shared/models/pagination.model';
 import { ADMIN_ROLES, PAGINATION_INITIALS } from '../../../../shared/constants';
@@ -46,10 +45,10 @@ export class OrgListComponent implements OnInit {
 		);
 	}
 
-	onDelete(form: EvaluationForm): void {
-		// TODO:: will be implemented later
-		// this.deleteModal(form);
-	}
+	// onDelete(): void {
+	// 	// TODO:: will be implemented later
+	// 	// this.deleteModal(form);
+	// }
 
 	onEdit(id: string): void {
 		this.router.navigate([`admin/org-structure/update/${id}`]);
