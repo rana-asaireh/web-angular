@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Location } from '@angular/common';
 
 @Component({
   selector: 'hyr-standard-evaluation',
@@ -8,13 +8,13 @@ import { ActivatedRoute, Router } from '@angular/router';
 })
 export class StandardEvaluationComponent implements OnInit {
 
-  constructor(private route: ActivatedRoute, private router: Router) { }
+  constructor(private location: Location) { }
 
   ngOnInit(): void {
   }
 
-  goBack(): void{
-    this.router.navigate(['../'], {relativeTo: this.route}); 
+  goBack(): void {
+    this.location.back()
   }
 
 }

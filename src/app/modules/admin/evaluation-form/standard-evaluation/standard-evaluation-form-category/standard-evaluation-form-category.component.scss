@@ -1,35 +1,4 @@
-@import '../../../../../styles/variables.scss';
-
-@mixin opacity($op) {
-    opacity: $op;
-}
-
-.text-heading {
-    color: $headings-color;
-}
-
-.square-btn {
+.square-span {
     width: 66px;
-    padding: 0px;
     height: 62px;
-}
-
-.opacity-100p {
-    @include opacity(100%);
-}
-
-.opacity-80p {
-    @include opacity(80%);
-}
-
-.opacity-50p {
-    @include opacity(50%);
-}
-
-.opacity-40p {
-    @include opacity(40%);
-}
-
-.opacity-20p {
-    @include opacity(20%);
 }

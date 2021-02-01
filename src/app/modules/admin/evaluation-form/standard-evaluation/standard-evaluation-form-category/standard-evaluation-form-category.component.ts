@@ -1,5 +1,4 @@
 import { Component, OnInit, Input } from '@angular/core';
-import { AnyTxtRecord } from 'dns';
 
 @Component({
   selector: 'hyr-standard-evaluation-form-category',

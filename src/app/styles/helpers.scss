@@ -73,19 +73,9 @@ ngb-pagination {
 	@extend .p-4 !optional;
 }
 
-/* add class custom-scroll-bar to use this */
-.custom-scroll-bar::-webkit-scrollbar {
-    width: 7px;
-  }
-  
-.custom-scroll-bar::-webkit-scrollbar-track {
-    background: $body-bg;
-}
-  
-.custom-scroll-bar::-webkit-scrollbar-thumb {
-    background: $primary;
-}
-  
-.custom-scroll-bar::-webkit-scrollbar-thumb:hover {
-    background: darken($primary, 10%);
+/* opacity */
+@for $i from 1 to 5 {
+	.opacity-#{$i} {
+		opacity: ($i*0.20);
+	}
 }

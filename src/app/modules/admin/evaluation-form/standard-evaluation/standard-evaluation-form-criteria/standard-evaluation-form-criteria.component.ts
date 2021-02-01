@@ -7,8 +7,8 @@ import { Component, OnInit, Input } from '@angular/core';
 })
 export class StandardEvaluationFormCriteriaComponent implements OnInit {
 
-  @Input() name: any;
-  @Input() desc: any;
+  @Input() name = "";
+  @Input() desc = "";
   
   constructor() { }
 

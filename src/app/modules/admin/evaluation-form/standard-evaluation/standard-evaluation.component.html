@@ -1,20 +1,18 @@
 <div class="w-100 bg-body d-flex flex-column primary-border">
-    <header
-        class="px-4 py-3 bg-body gray-text-600 font-weight-bold primary-border fs-14 text-heading d-flex justify-content-between align-items-center">
+    <header class="page-head">
         {{'evaluation_form.standard_evaluation_form_preview' | translate}}
 
-        <div>
-            <svg xmlns="../../../../../assets/svg/arrow-left.svg" width="24px" height="20px" fill="currentColor"
-                class="bi bi-arrow-left text-heading" viewBox="0 0 16 16">
-                <path fill-rule="evenodd"
-                    d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z" />
-            </svg>
-            <button (click)="goBack()" type="button"
-                class="btn btn-link fs-14 text-heading ml-0 p-1 font-weight-bold">{{'evaluation_form.back' |
+        <div class="d-flex align-items-center" (click)="goBack()">
+            <span class="material-icons align-items-center justify-content-center cursor-pointer">
+                arrow_back
+            </span>
+            <button type="button"
+                class="btn fs-14 ml-0 p-1 font-weight-bold text-decoration-none">{{'evaluation_form.back' |
                 translate}}</button>
         </div>
     </header>
 
+    <!-- the hyr-standard-form should receive an object and this component would load data -->
     <hyr-standard-evaluation-form></hyr-standard-evaluation-form>
 
     <div><button (click)="goBack()" class="btn btn-primary m-4 pl-4 pr-4">{{'evaluation_form.exit_preview' |
