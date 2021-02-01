@@ -97,7 +97,13 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 		}
 	}
 
-	mapOrgToDropOptions(orgList: OrgStructure[]) {
+	mapOrgToDropOptions(
+		orgList: OrgStructure[],
+	): {
+		id: number;
+		key: string;
+		value: string;
+	}[] {
 		return orgList.map((org, index) => {
 			return {
 				id: index,
@@ -107,7 +113,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 		});
 	}
 
-	ngOnChanges(changes: SimpleChanges) {
+	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.organizationList) {
 			if (this.organizationList?.docs?.length) {
 				this.ogrStructure.options = this.mapOrgToDropOptions(this.organizationList.docs);
@@ -130,7 +136,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 		}
 	}
 
-	orgStructureChanged(event: any) {
+	orgStructureChanged(event: any): void {
 		const selectedOrg = this.organizationList?.docs?.find(org => {
 			return org._id == event;
 		});
