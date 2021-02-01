@@ -34,6 +34,8 @@
 			</div>
 		</div>
 
+		<hyr-alert *ngIf="alertMessage" [alertType]="alertType" [message]="alertMessage"></hyr-alert>
+
 		<div class="row no-gutters p-4">
 			<div class="col-12 d-flex flex-column border-bottom py-4" *ngFor="let orgItem of organizationList.docs">
 				<h5 class="w-100">{{ orgItem.name }}</h5>
@@ -47,6 +49,14 @@
 								icon="create"
 								(clicked)="onEdit(orgItem._id)"
 								classes="w-100 fs-12 px-1 light-shadow text-primary"
+							>
+							</hyr-button>
+						</div>
+						<div class="mx-1" *ngIf="canDelete">
+							<hyr-button
+								icon="delete"
+								(clicked)="onDelete(orgItem._id, orgItem.name)"
+								classes="w-100 fs-12 px-1 light-shadow text-danger"
 							>
 							</hyr-button>
 						</div>
