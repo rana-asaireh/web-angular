@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { Event, NavigationEnd, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { LeftNavChild, LeftNavItem } from 'src/app/shared/models/left-nav.model';
 
 @Component({

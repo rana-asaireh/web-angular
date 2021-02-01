@@ -1,4 +1,3 @@
-import { NgModule } from '@angular/core';
 import { Routes } from '@angular/router';
 import { CountriesAndCitiesComponent } from '../countries-and-cities/countries-and-cities.component';
 import { EducationLevelsComponent } from '../education-levels/education-levels.component';

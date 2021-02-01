@@ -1,6 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { Router, Event, NavigationEnd } from '@angular/router';
-import { LeftNavChild, LeftNavItem } from '../../models/left-nav.model';
+import { LeftNavItem } from '../../models/left-nav.model';
+import { CurrentUserService } from '../../services/current-user/current-user.service';
 import { LeftNavService } from './left-nav.service';
 
 @Component({
@@ -14,7 +15,11 @@ export class LeftNavComponent implements OnInit {
 	isMenuCollapsed = true;
 	@ViewChild('nav') ngbNav: any;
 
-	constructor(private leftNavService: LeftNavService, private router: Router) {}
+	constructor(
+		private leftNavService: LeftNavService,
+		private router: Router,
+		private currentUserService: CurrentUserService,
+	) {}
 
 	ngOnInit(): void {
 		this.leftNavSections = this.leftNavService.getLeftNavSections();
@@ -47,5 +52,9 @@ export class LeftNavComponent implements OnInit {
 				}
 			});
 		}
+	}
+	logout(): void {
+		this.currentUserService.removeUserData();
+		this.router.navigateByUrl('/auth');
 	}
 }

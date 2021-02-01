@@ -8,6 +8,7 @@ export const apiPaths = {
 		login: environment.apiPath + '/auth/login/',
 		forgetPassword: environment.apiPath + '/users/forget-password/',
 		restPassword: environment.apiPath + '/users/{id}/reset-password?token={token}',
+		refreshToken: environment.apiPath + '/auth/refresh-token',
 	},
 	admin: {
 		users: {
@@ -17,7 +18,8 @@ export const apiPaths = {
 			delete: environment.apiPath + '/admins',
 			find: environment.apiPath + '/admins',
 		},
-		roles: `${environment.apiPath}/roles`,
+		roles: `${environment.apiPath}/roles/`,
+		permissions: `${environment.apiPath}/permissions/`,
 		dropdownValues: {
 			sectors: {
 				list: environment.apiPath + '/sectors?type={type}',
@@ -123,14 +125,19 @@ export const apiPaths = {
 			},
 		},
 		evaluationForm: {
+			getAll: `${environment.apiPath}/evaluation-forms/`,
 			create: `${environment.apiPath}/evaluation-forms/`,
 			getItem: `${environment.apiPath}/evaluation-forms/{id}`,
 			update: `${environment.apiPath}/evaluation-forms/{id}`,
+			delete: `${environment.apiPath}/evaluation-forms/{id}`,
 		},
 		orgStructure: {
+			getAll: `${environment.apiPath}/org-structures/`,
 			create: `${environment.apiPath}/org-structures/`,
 			getItem: `${environment.apiPath}/org-structures/{id}`,
 			update: `${environment.apiPath}/org-structures/{id}`,
+			delete: `${environment.apiPath}/evaluation-forms/{id}`,
+			units: `${environment.apiPath}/org-structure-units`,
 		},
 	},
 	files: {
@@ -144,5 +151,4 @@ export const apiPaths = {
 		updateTheme: environment.apiPath + '/theme-settings/',
 		getTheme: environment.apiPath + '/theme-settings/',
 	},
-	evaluation_forms: `${environment.apiPath}/evaluation-forms`,
 };

@@ -5,7 +5,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ALERT_TYPES } from 'src/app/shared/components/alert/alert.component';
 import { ModalComponent } from 'src/app/shared/components/modal/modal.component';
-import { PAGINATION_INITIALS } from 'src/app/shared/constants';
+import { ADMIN_ROLES, PAGINATION_INITIALS } from 'src/app/shared/constants';
 import { Pagination } from 'src/app/shared/models/pagination.model';
 import { FilterStatusOptions, Role, Roles } from 'src/app/shared/models/user.model';
 import { CurrentUserService } from 'src/app/shared/services/current-user/current-user.service';
@@ -21,25 +21,25 @@ export class RolesListComponent implements OnInit {
 	loading = false;
 	pagination: Pagination = PAGINATION_INITIALS;
 	searchQuery: any = {
-    name: '',
-    status: ''
+		name: '',
+		status: '',
 	};
 	alertMessage = '';
 	alertType = ALERT_TYPES.SUCCESS;
-  canDelete = false;
+	canDelete = false;
 	constructor(
 		private rolesService: RolesService,
 		public modalService: NgbModal,
 		public translateService: TranslateService,
-    private router: Router,
-    private currentUserService: CurrentUserService
+		private router: Router,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
-    this.canDelete = this.currentUserService.canRolesDelete();
+		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_DELETE);
 		this.rolesService.get({}).subscribe(roles => {
-      this.roles = roles;
-      this.setPagination(1, roles.totalDocs, roles.limit);
+			this.roles = roles;
+			this.setPagination(1, roles.totalDocs, roles.limit);
 		});
 	}
 	setPagination(page: number, collectionSize: number, pageSize: number): void {
@@ -56,7 +56,7 @@ export class RolesListComponent implements OnInit {
 		this.searchQuery.name = $event.query;
 		this.searchQuery.status = $event.filter;
 		this.rolesService.get(this.searchQuery).subscribe((res: Roles) => {
-      this.setPagination(1, res.totalDocs, res.limit);
+			this.setPagination(1, res.totalDocs, res.limit);
 			this.roles = res;
 			this.loading = false;
 		});
@@ -73,9 +73,9 @@ export class RolesListComponent implements OnInit {
 		this.deleteModal(role);
 	}
 	deleteModal(role: Role): void {
-    const name = this.translateService.instant(`settings.admin.roles.${role.name}`);
+		const name = this.translateService.instant(`settings.admin.roles.${role.name}`);
 		const modal = this.modalService.open(ModalComponent, { centered: true });
-    let alertText = role.deleted ? 'settings.admin.roles.restore_text' : 'settings.admin.roles.delete_text';
+		let alertText = role.deleted ? 'settings.admin.roles.restore_text' : 'settings.admin.roles.delete_text';
 		modal.componentInstance.body = this.translateService.instant(alertText, {
 			role: name,
 		});
@@ -86,7 +86,9 @@ export class RolesListComponent implements OnInit {
 					this.loading = true;
 					this.rolesService.delete(role).subscribe(
 						() => {
-              alertText = role.deleted ? 'settings.admin.roles.restored_success_body' : 'settings.admin.roles.deleted_success_body';
+							alertText = role.deleted
+								? 'settings.admin.roles.restored_success_body'
+								: 'settings.admin.roles.deleted_success_body';
 							this.alertMessage = this.translateService.instant(alertText, {
 								role: name,
 							});
@@ -110,5 +112,6 @@ export class RolesListComponent implements OnInit {
 			.finally();
 	}
 	onEdit(id: string): void {
+		this.router.navigate([`/admin/roles/update/${id}`]);
 	}
 }

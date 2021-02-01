@@ -1,4 +1,3 @@
-import { Pagination } from './models/pagination.model';
 import { SearchCountryField, TooltipLabel, CountryISO, PhoneNumberFormat } from 'ngx-intl-tel-input';
 
 // constants example
@@ -14,7 +13,9 @@ export const ADMIN_ROLES = {
 	ADMINS_DELETE: 'admins_delete',
 	ROLES_LIST: 'roles_list',
 	ROLES_DELETE: 'roles_delete',
-	SUPER_ADMIN: 'super_admin'
+	ROLES_CREATE: 'roles_create',
+	ROLES_UPDATE: 'roles_update',
+	SUPER_ADMIN: 'super_admin',
 };
 
 export const PAGINATION_INITIALS = {
@@ -43,7 +44,7 @@ export const COLORS = {
 	secondary: '--secondary',
 	headings: '--headings',
 	bodyColor: '--body-color',
-}
+};
 
 export const DEFAULT_USER_LOGO_CLASS = 'icomoon-stander';
 

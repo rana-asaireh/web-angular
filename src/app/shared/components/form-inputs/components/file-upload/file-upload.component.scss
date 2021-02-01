@@ -1,64 +1,64 @@
 /*reset and customize file uploader*/
 .uploader-wrapper {
-    height: initial;
+	height: initial;
+	max-width: 130px;
 }
 
 .file-placeholder {
-    height: 120px;
-    width: 120px;
-    cursor: pointer;
+	height: 120px;
+	width: 120px;
+	cursor: pointer;
 }
 .progress {
-    width: 120px;
-    height: 8px;
+	width: 120px;
+	height: 8px;
 }
 .remove-btn {
-    position: absolute;
-    z-index: 2;
-    cursor: pointer;
-    top: -17px;
-    left: -7px;
+	position: absolute;
+	z-index: 2;
+	cursor: pointer;
+	top: -17px;
+	left: -7px;
 }
 ::ng-deep {
-    .file-preview-description {
-        display: none!important;
-    }
-    .single {
-        .file-upload-percentage,
-        .file-preview-actions, {
-            display: none!important;
-        }
-        .file-upload-error-wrapper {
-            background: none!important;
-        }
-        .img-preview-thumbnail {
-            height: 120px!important;
-            width: 120px!important;
-        }
-    }
-    .file-upload-progress-bar-wrapper {
-        display: none;
-    }
-    .file-drop-wrapper {
-        padding-top: 5px!important;
-    }
-    file-preview-container,
-    .file-drop-wrapper {
-
-        background: none!important;
-    }
-    file-preview-item,
-    file-drop {
-        padding:0!important;
-        margin-bottom: 4px!important;
-        border: none!important;
-    }
-    .file-preview-actions {
-        margin: 0 10px;
-    }
-    #dropZone{
-        background: none!important;
-        border: none!important;
-        padding: 2px!important;
-    }
+	.file-preview-description {
+		display: none !important;
+	}
+	.single {
+		.file-upload-percentage,
+		.file-preview-actions {
+			display: none !important;
+		}
+		.file-upload-error-wrapper {
+			background: none !important;
+		}
+		.img-preview-thumbnail {
+			height: 120px !important;
+			width: 120px !important;
+		}
+	}
+	.file-upload-progress-bar-wrapper {
+		display: none;
+	}
+	.file-drop-wrapper {
+		padding-top: 5px !important;
+	}
+	file-preview-container,
+	.file-drop-wrapper {
+		background: none !important;
+	}
+	file-preview-item,
+	file-drop {
+		padding: 0 !important;
+		margin-bottom: 4px !important;
+		border: none !important;
+	}
+	.file-preview-actions {
+		margin: 0 10px;
+	}
+	#dropZone {
+		background: none !important;
+		border: none !important;
+		padding: 2px !important;
+	}
 }

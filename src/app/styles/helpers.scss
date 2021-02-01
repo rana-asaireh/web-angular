@@ -6,6 +6,12 @@
 		font-size: $i + px !important;
 	}
 }
+/* Z index */
+@for $i from 1 to 10 {
+	.z-index-#{$i} {
+		z-index: $i !important;
+	}
+}
 
 /* shadows and borders */
 .primary-shadow {
@@ -76,6 +82,6 @@ ngb-pagination {
 /* opacity */
 @for $i from 1 to 5 {
 	.opacity-#{$i} {
-		opacity: ($i*0.20);
+		opacity: ($i * 0.2);
 	}
 }

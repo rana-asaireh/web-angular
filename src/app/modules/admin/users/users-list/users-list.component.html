@@ -65,8 +65,9 @@
 					<span
 						*ngFor="let role of user.roles; let i = index"
 						class="{{ i > 0 ? 'ml-1' : '' }} user-roles-text text-capitalize"
-						>{{ 'settings.admin.roles.' + role.name | translate }}</span
 					>
+						{{ role.name }} |
+					</span>
 				</div>
 			</div>
 		</div>

@@ -1,15 +1,13 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 
 @Component({
-  selector: 'hyr-arrow-stepper',
-  templateUrl: './arrow-stepper.component.html',
-  styleUrls: ['./arrow-stepper.component.scss']
+	selector: 'hyr-arrow-stepper',
+	templateUrl: './arrow-stepper.component.html',
+	styleUrls: ['./arrow-stepper.component.scss'],
 })
 export class ArrowStepperComponent implements OnInit {
+	@Input() steps: any;
+	constructor() {}
 
-  constructor() { }
-
-  ngOnInit(): void {
-  }
-
+	ngOnInit(): void {}
 }

@@ -4,7 +4,7 @@ import { By } from '@angular/platform-browser';
 import { RouterTestingModule } from '@angular/router/testing';
 import { TranslateTestingModule } from 'ngx-translate-testing';
 import { SharedModule } from 'src/app/shared/shared.module';
-import { EvaluationFormsService } from '../service/evaluation-forms.service';
+import { EvaluationFormService } from '../service/evaluation-form.service';
 import { MockEvaluationFormsService } from '../service/mock-evaluation-forms';
 
 import { EvaluationFormsListComponent } from './evaluation-forms-list.component';
@@ -17,7 +17,7 @@ describe('EvaluationFormsListComponent', () => {
 		await TestBed.configureTestingModule({
 			providers: [
 				{
-					provide: EvaluationFormsService,
+					provide: EvaluationFormService,
 					useClass: MockEvaluationFormsService,
 				},
 			],
