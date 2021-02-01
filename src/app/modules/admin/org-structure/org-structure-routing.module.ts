@@ -9,7 +9,7 @@ import { UpdateGuard } from './guards/update.guard';
 const routes: Routes = [
 	{ path: 'create', component: SubmitOrgStructureComponent },
 	{ path: 'update/:id', component: SubmitOrgStructureComponent },
-	{ path: 'unit-list', component: OrgUnitsListComponent },
+	{ path: 'unit-list/:id', component: OrgUnitsListComponent },
 	{ path: '', component: OrgListComponent },
 	{ path: 'create', component: SubmitOrgStructureComponent, canActivate: [CreateGuard] },
 	{ path: 'update/:id', component: SubmitOrgStructureComponent, canActivate: [UpdateGuard] },

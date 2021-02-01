@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { combineLatest } from 'rxjs';
 import { Level, Unit } from 'src/app/shared/models/org-structure';
@@ -18,11 +19,13 @@ export class OrgUnitsListComponent implements OnInit {
 		private orgUnitsList: OrgStructureUnitsService,
 		private orgStructureService: OrgStructureService,
 		private modalService: NgbModal,
+		private activatedRoute: ActivatedRoute,
 	) {}
 
 	ngOnInit(): void {
-		const getItem = this.orgStructureService.getItem('6016aad8ae7578003d8fb040');
-		const unitsList = this.orgUnitsList.get();
+		const id = this.activatedRoute.snapshot.paramMap.get('id');
+		const getItem = this.orgStructureService.getItem(id);
+		const unitsList = this.orgUnitsList.get({ id });
 
 		combineLatest([getItem, unitsList]).subscribe(([orgStructure, units]) => {
 			this.units = units;

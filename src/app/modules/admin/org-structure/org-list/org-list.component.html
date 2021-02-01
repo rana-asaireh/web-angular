@@ -51,7 +51,11 @@
 							</hyr-button>
 						</div>
 						<div class="mx-1">
-							<hyr-button font="icomoon-org-view" classes="w-100 fs-14 px-1 light-shadow text-primary">
+							<hyr-button
+								font="icomoon-org-view"
+								classes="w-100 fs-14 px-1 light-shadow text-primary"
+								[routerLink]="'/org-structure/unit-list/' + orgItem._id"
+							>
 							</hyr-button>
 						</div>
 					</div>

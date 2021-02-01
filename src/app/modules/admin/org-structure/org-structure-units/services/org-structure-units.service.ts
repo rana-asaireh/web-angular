@@ -50,8 +50,8 @@ export class OrgStructureUnitsService {
 	}
 
 	constructor(private http: HttpClient) {}
-	get(): Observable<any> {
-		return this.http.get(`${apiPaths.admin.orgStructure.units}`).pipe(
+	get(params: any): Observable<any> {
+		return this.http.get(`${apiPaths.admin.orgStructure.units}`, { params }).pipe(
 			map((response: any) => {
 				const list = response.docs;
 				return this.unflatten(list);
