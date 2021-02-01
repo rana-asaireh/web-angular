@@ -16,6 +16,7 @@ export const ADMIN_ROLES = {
 	ROLES_CREATE: 'roles_create',
 	ROLES_UPDATE: 'roles_update',
 	SUPER_ADMIN: 'super_admin',
+	ORG_STRUCTURES_UNIT_LIST: 'orgStructureUnits_list',
 };
 
 export const PAGINATION_INITIALS = {
