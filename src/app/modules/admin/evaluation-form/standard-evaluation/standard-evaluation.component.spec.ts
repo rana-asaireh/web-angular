@@ -31,7 +31,7 @@ describe('StandardEvaluationComponent', () => {
 	});
 
 	it('testing back button click', async () => {
-		let buttonElement = fixture.debugElement.query(By.css('.btn'));
+		const buttonElement = fixture.debugElement.query(By.css('.btn'));
 
 		spyOn(location, 'back');
 		buttonElement.triggerEventHandler('click', null);
