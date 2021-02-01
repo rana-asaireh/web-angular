@@ -9,12 +9,13 @@ import {
 	SimpleChanges,
 	ViewChild,
 } from '@angular/core';
-import { FormGroup, NgForm } from '@angular/forms';
+import { FormControl, FormGroup, NgForm } from '@angular/forms';
 import { Dropdown } from 'src/app/shared/components/form-inputs/components/dropdown/dropdown';
 import { TextBox } from 'src/app/shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from 'src/app/shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from 'src/app/shared/components/form-inputs/services/inputs-generator.service';
-import { OrgStructure, OrgStructureDocs } from 'src/app/shared/models/org-structure';
+import { Level, OrgStructure, OrgStructureDocs } from 'src/app/shared/models/org-structure';
+import { FullNamePipe } from 'src/app/shared/pipes/full-name.pipe';
 
 @Component({
 	selector: 'hyr-org-unit-submit-form',
@@ -22,10 +23,15 @@ import { OrgStructure, OrgStructureDocs } from 'src/app/shared/models/org-struct
 	styleUrls: ['./org-unit-submit-form.component.scss'],
 })
 export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChanges {
+	@Input() organizationList: OrgStructureDocs | null = null;
+	@Input() parentUintList: any | null = null;
+	@Input() hiringManagersList: any | null = null;
+
 	@Output() formSubmitted = new EventEmitter();
 	@Output() formCreated = new EventEmitter<NgForm | null>();
+	@Output() levelChanged = new EventEmitter<string | null>();
+
 	@ViewChild('f') formReference: NgForm | null = null;
-	@Input() organizationList: OrgStructureDocs | null = null;
 
 	inputNames: string[] = [];
 
@@ -48,8 +54,8 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 			classes: 'w-100',
 		},
 	});
-	levels: InputBase<string> = new Dropdown({
-		key: 'levels',
+	level: InputBase<string> = new Dropdown({
+		key: 'level',
 		label: 'settings.org_structure.unit.levels',
 		validation: { required: true },
 		config: {
@@ -65,11 +71,12 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 		},
 	});
 	hiringManager: InputBase<string> = new Dropdown({
-		key: 'hiringManager',
+		key: 'hiringManagers',
 		label: 'settings.org_structure.unit.hiring_manager',
 		subLabel: 'settings.org_structure.unit.you_can_select_multiple',
 		config: {
 			classes: 'w-100',
+			multiple: true,
 		},
 	});
 	approvers: InputBase<string> = new Dropdown({
@@ -78,16 +85,19 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 		subLabel: 'settings.org_structure.unit.you_can_select_multiple',
 		config: {
 			classes: 'w-100',
+			multiple: true,
 		},
 	});
+	selectedOrg: OrgStructure | undefined;
+	selectedLevel: Level | undefined;
 
-	constructor(private inputsGeneratorService: InputsGeneratorService) {}
+	constructor(private inputsGeneratorService: InputsGeneratorService, private fullNamePipe: FullNamePipe) {}
 
 	ngOnInit(): void {
 		this.form = this.inputsGeneratorService.generateFormGroup([
 			this.unitName,
 			this.ogrStructure,
-			this.levels,
+			this.level,
 			this.parent,
 			this.hiringManager,
 			this.approvers,
@@ -112,15 +122,51 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 			};
 		});
 	}
+	mapUnitsToDropOptions(
+		unitList: any[],
+	): {
+		id: number;
+		key: string;
+		value: string;
+	}[] {
+		return unitList.map((unit, index) => {
+			return {
+				id: index,
+				key: unit._id,
+				value: unit.name,
+			};
+		});
+	}
+	mapHiringMangersToDropOptions(
+		hiringMangers: any[],
+	): {
+		id: number;
+		key: string;
+		value: string;
+	}[] {
+		return hiringMangers.map((hiringManger, index) => {
+			return {
+				id: index,
+				key: hiringManger._id,
+				value: this.fullNamePipe.transform(hiringManger),
+			};
+		});
+	}
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.organizationList) {
 			if (this.organizationList?.docs?.length) {
 				this.ogrStructure.options = this.mapOrgToDropOptions(this.organizationList.docs);
 			}
-		} else if (changes.organizationList) {
-			if (this.organizationList?.docs?.length) {
-				this.ogrStructure.options = this.mapOrgToDropOptions(this.organizationList.docs);
+		} else if (changes.parentUintList) {
+			if (this.parentUintList?.docs?.length) {
+				this.parent.options = this.mapUnitsToDropOptions(this.parentUintList.docs);
+			}
+		} else if (changes.hiringManagersList) {
+			if (this.hiringManagersList?.docs?.length) {
+				this.hiringManager.options = this.mapHiringMangersToDropOptions(this.hiringManagersList.docs);
+				// TODO: duplicate this.mapHiringMangersToDropOptions(this.hiringManagersList.docs) for testing
+				this.approvers.options = this.mapHiringMangersToDropOptions(this.hiringManagersList.docs);
 			}
 		}
 	}
@@ -137,11 +183,11 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 	}
 
 	orgStructureChanged(event: any): void {
-		const selectedOrg = this.organizationList?.docs?.find(org => {
+		this.selectedOrg = this.organizationList?.docs?.find(org => {
 			return org._id === event;
 		});
-		if (selectedOrg) {
-			this.levels.options = selectedOrg.levels.map((level, $index) => {
+		if (this.selectedOrg) {
+			this.level.options = this.selectedOrg.levels.map((level, $index) => {
 				return {
 					key: level._id,
 					value: level.name,
@@ -149,5 +195,19 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 				};
 			});
 		}
+	}
+	onLevelChanged(event: any): void {
+		this.selectedLevel = this.selectedOrg?.levels.find(org => {
+			return org._id === event;
+		});
+		if (this.isSelectedLevelTheTopOne()) {
+			this.form.removeControl('parent');
+		} else {
+			this.form.addControl('parent', new FormControl());
+		}
+		this.levelChanged.emit(event);
+	}
+	isSelectedLevelTheTopOne(): boolean {
+		return this.selectedLevel?.order === 1;
 	}
 }

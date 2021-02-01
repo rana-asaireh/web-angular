@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { apiPaths } from 'src/app/shared/api-paths';
+import { Unit } from 'src/app/shared/models/org-structure';
 
 @Injectable({
 	providedIn: 'root',
@@ -58,12 +59,14 @@ export class OrgStructureUnitsService {
 			}),
 		);
 	}
-	getLevelUnits(limit?: number): Observable<any> {
-		return this.http.get(`${apiPaths.admin.orgStructure.levelUnits}?limit=${limit}`).pipe(
-			map((response: any) => {
-				return response;
-			}),
-		);
+	getParentLevelUnits(levelId: string | null): Observable<any> {
+		return this.http
+			.get(`${apiPaths.admin.orgStructure.parentLevelUnits.replace('{level_id}', levelId || '')}`)
+			.pipe(
+				map((response: any) => {
+					return response;
+				}),
+			);
 	}
 	getHiringManager(limit?: number): Observable<any> {
 		return this.http.get(`${apiPaths.admin.orgStructure.hiringManagers}?limit=${limit}`).pipe(
@@ -71,5 +74,9 @@ export class OrgStructureUnitsService {
 				return response;
 			}),
 		);
+	}
+
+	createUnit(unit: Unit): Observable<any> {
+		return this.http.post(`${apiPaths.admin.orgStructure.units}`, unit);
 	}
 }

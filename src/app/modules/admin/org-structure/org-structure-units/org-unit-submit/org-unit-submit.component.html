@@ -7,7 +7,10 @@
 	<hyr-org-unit-submit-form
 		(formCreated)="formCreated($event)"
 		(formSubmitted)="formSubmitted()"
+		(levelChanged)="levelChanged($event)"
 		[organizationList]="organizationList"
+		[parentUintList]="parentUintList"
+		[hiringManagersList]="hiringManagersList"
 	></hyr-org-unit-submit-form>
 </div>
 <div class="modal-footer justify-content-center border-0 py-3">
@@ -18,3 +21,4 @@
 		{{ 'others.shared.modals.ok' | translate }}
 	</button>
 </div>
+<hyr-spinner *ngIf="loading"></hyr-spinner>

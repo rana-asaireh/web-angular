@@ -15,6 +15,7 @@ import { OrgStructureUnitsService } from '../services/org-structure-units.servic
 export class OrgUnitsListComponent implements OnInit {
 	units: Unit[] = [];
 	levels: Level[] = [];
+	orgStructureId = '';
 	constructor(
 		private orgUnitsList: OrgStructureUnitsService,
 		private orgStructureService: OrgStructureService,
@@ -23,9 +24,9 @@ export class OrgUnitsListComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		const id = this.activatedRoute.snapshot.paramMap.get('id');
-		const getItem = this.orgStructureService.getItem(id);
-		const unitsList = this.orgUnitsList.get({ id });
+		this.orgStructureId = this.activatedRoute.snapshot.paramMap.get('id') || '';
+		const getItem = this.orgStructureService.getItem(this.orgStructureId);
+		const unitsList = this.orgUnitsList.get({ id: this.orgStructureId });
 
 		combineLatest([getItem, unitsList]).subscribe(([orgStructure, units]) => {
 			this.units = units;
@@ -36,8 +37,10 @@ export class OrgUnitsListComponent implements OnInit {
 	openCreateOrgUnitPopup(): void {
 		const modalReference = this.modalService.open(OrgUnitSubmitComponent, { ariaLabelledBy: 'modal-basic-title' });
 		modalReference.result.then(
-			result => {
-				console.log('result', result);
+			() => {
+				this.orgStructureService.getItem(this.orgStructureId).subscribe(() => {
+					this.units;
+				});
 			},
 			error => {
 				console.log('error', error);
