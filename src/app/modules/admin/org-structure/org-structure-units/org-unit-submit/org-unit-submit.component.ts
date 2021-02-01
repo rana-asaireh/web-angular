@@ -17,12 +17,10 @@ export class OrgUnitSubmitComponent implements OnInit {
 
 	ngOnInit(): void {}
 
-	formCreated(from: NgForm | null) {
+	formCreated(from: NgForm | null): void {
 		this.form = from;
 	}
-	formSubmitted() {
-		console.log(this.form);
-	}
+	formSubmitted(): void {}
 
 	onSubmit(): void {
 		this.closeModal();

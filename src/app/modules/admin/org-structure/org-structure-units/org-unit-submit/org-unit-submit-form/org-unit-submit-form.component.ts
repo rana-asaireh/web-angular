@@ -26,8 +26,8 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit {
 
 	unitName: InputBase<string> = new TextBox({
 		key: 'name',
-		label: 'settings.admin.org_structure.unit.name',
-		//validation: { required: true },
+		label: 'settings.org_structure.unit.name',
+		validation: { required: true },
 		config: {
 			classes: 'w-100',
 		},
@@ -35,40 +35,42 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit {
 
 	ogrStructure: InputBase<string> = new Dropdown({
 		key: 'ogrStructure',
-		label: 'settings.admin.org_structure.unit.ogr_structure',
-		//validation: { required: true },
+		label: 'settings.org_structure.unit.ogr_structure',
+		validation: { required: true },
 		config: {
 			classes: 'w-100',
 		},
 	});
 	levels: InputBase<string> = new Dropdown({
 		key: 'levels',
-		label: 'settings.admin.org_structure.unit.levels',
-		//validation: { required: true },
+		label: 'settings.org_structure.unit.levels',
+		validation: { required: true },
 		config: {
 			classes: 'w-100',
 		},
 	});
 	parent: InputBase<string> = new Dropdown({
 		key: 'parent',
-		label: 'settings.admin.org_structure.unit.parent',
-		//validation: { required: true },
+		label: 'settings.org_structure.unit.parent',
+		validation: { required: true },
 		config: {
 			classes: 'w-100',
 		},
 	});
 	hiringManager: InputBase<string> = new Dropdown({
 		key: 'hiringManager',
-		label: 'settings.admin.org_structure.unit.hiring_manager',
-		//validation: { required: true },
+		label: 'settings.org_structure.unit.hiring_manager',
+		subLabel: 'settings.org_structure.unit.you_can_select_multiple',
+		validation: { required: true },
 		config: {
 			classes: 'w-100',
 		},
 	});
 	approvers: InputBase<string> = new Dropdown({
 		key: 'approvers',
-		label: 'settings.admin.org_structure.unit.approvers',
-		//validation: { required: true },
+		label: 'settings.org_structure.unit.approvers',
+		subLabel: 'settings.org_structure.unit.you_can_select_multiple',
+		validation: { required: true },
 		config: {
 			classes: 'w-100',
 		},
@@ -87,7 +89,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit {
 		]);
 	}
 
-	ngAfterViewInit() {
+	ngAfterViewInit(): void {
 		this.formCreated.emit(this.formReference);
 	}
 

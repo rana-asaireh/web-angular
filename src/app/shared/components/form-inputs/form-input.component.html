@@ -1,5 +1,8 @@
 <div class="form-inputs-container" *ngIf="input">
-	<label [attr.for]="input.key" *ngIf="!input?.config?.hideTopLabel">{{ input['label'] | translate }} </label>
+	<label [attr.for]="input.key" *ngIf="!input?.config?.hideTopLabel"
+		>{{ input['label'] | translate }}
+		<span *ngIf="input['subLabel']" class="text-body">({{ input['subLabel'] | translate }})</span>
+	</label>
 
 	<div [ngSwitch]="input.controlType">
 		<!-- normal text input

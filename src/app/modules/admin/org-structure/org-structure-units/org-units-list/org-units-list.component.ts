@@ -17,15 +17,11 @@ export class OrgUnitsListComponent implements OnInit {
 		});
 	}
 
-	openCreateOrgUnitPopup() {
+	openCreateOrgUnitPopup(): void {
 		const modalReference = this.modalService.open(OrgUnitSubmitComponent, { ariaLabelledBy: 'modal-basic-title' });
 		modalReference.result.then(
-			result => {
-				console.log(result);
-			},
-			error => {
-				console.log(error);
-			},
+			result => {},
+			error => {},
 		);
 	}
 }
