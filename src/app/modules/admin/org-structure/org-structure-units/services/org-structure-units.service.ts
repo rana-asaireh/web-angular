@@ -16,4 +16,18 @@ export class OrgStructureUnitsService {
 			}),
 		);
 	}
+	getLevelUnits(limit?: number): Observable<any> {
+		return this.http.get(`${apiPaths.admin.orgStructure.levelUnits}?limit=${limit}`).pipe(
+			map((response: any) => {
+				return response;
+			}),
+		);
+	}
+	getHiringManager(limit?: number): Observable<any> {
+		return this.http.get(`${apiPaths.admin.orgStructure.hiringManagers}?limit=${limit}`).pipe(
+			map((response: any) => {
+				return response;
+			}),
+		);
+	}
 }

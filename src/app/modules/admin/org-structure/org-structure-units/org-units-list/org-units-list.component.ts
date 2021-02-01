@@ -20,8 +20,12 @@ export class OrgUnitsListComponent implements OnInit {
 	openCreateOrgUnitPopup(): void {
 		const modalReference = this.modalService.open(OrgUnitSubmitComponent, { ariaLabelledBy: 'modal-basic-title' });
 		modalReference.result.then(
-			result => {},
-			error => {},
+			result => {
+				console.log('result', result);
+			},
+			error => {
+				console.log('error', error);
+			},
 		);
 	}
 }

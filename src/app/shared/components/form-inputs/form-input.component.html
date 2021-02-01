@@ -20,7 +20,13 @@
 
 		<!-- drop down value
 		     accept multiple prop by providing input schema  to determine select type [single, multi]-->
-		<hyr-dropdown *ngSwitchCase="'dropdown'" [input]="input" [form]="form"> </hyr-dropdown>
+		<hyr-dropdown
+			*ngSwitchCase="'dropdown'"
+			[input]="input"
+			[form]="form"
+			(dropdownChanged)="dropdownChanged.emit($event)"
+		>
+		</hyr-dropdown>
 
 		<hyr-checkbox
 			*ngSwitchCase="'checkbox'"

@@ -138,6 +138,8 @@ export const apiPaths = {
 			update: `${environment.apiPath}/org-structures/{id}`,
 			delete: `${environment.apiPath}/evaluation-forms/{id}`,
 			units: `${environment.apiPath}/org-structure-units`,
+			levelUnits: `${environment.apiPath}/org-structure-level/units`,
+			hiringManagers: `${environment.apiPath}/org-structure-hiring-managers`,
 		},
 	},
 	files: {
