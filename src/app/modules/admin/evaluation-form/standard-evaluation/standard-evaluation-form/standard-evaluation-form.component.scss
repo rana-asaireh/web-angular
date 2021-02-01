@@ -1,6 +1,6 @@
 @import '../../../../../styles/custom-scrollbar.scss';
 
 .scroll {
-    height: 700px;
-    overflow-y: scroll;
+	height: calc(100vw - 680px);
+	overflow-y: scroll;
 }

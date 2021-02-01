@@ -1,28 +1,32 @@
-<div class="w-100 h-100 bg-white d-flex flex-column justify-content-center align-items-center p-5">
-    <div class="w-100 d-flex justify-content-end" #logoDiv>
-        <hyr-logo></hyr-logo>
-    </div>
+<div class="w-100 h-100 bg-white d-flex flex-column justify-content-center align-items-center p-5" #outerDiv>
+	<div class="w-100 d-flex justify-content-end" #logoDiv>
+		<hyr-logo></hyr-logo>
+	</div>
 
-    <div class="w-100 d-flex flex-column justify-content-center align-items-center p-5">
-        <div class="w-100" #formHeadDiv>
-            <hyr-standard-evaluation-form-head></hyr-standard-evaluation-form-head>
-        </div>
-        <div class="w-100 scroll p-1 custom-scroll-bar"> <!--[style.height]="'calc(100% - ' + heightToBeSubtracted + ')'">-->
-            <form>
+	<div class="w-100 d-flex flex-column justify-content-center align-items-center p-5">
+		<div class="w-100" #formHeadDiv>
+			<hyr-standard-evaluation-form-head></hyr-standard-evaluation-form-head>
+		</div>
+		<div class="w-100 scroll p-1 custom-scroll-bar">
+			<!--[style.height]="'calc(100% - ' + heightToBeSubtracted + ')'">-->
+			<form>
+				<div class="mt-2" *ngFor="let category of categories">
+					<hyr-standard-evaluation-form-category [category]="category.name">
+					</hyr-standard-evaluation-form-category>
 
-                <div class="mt-2" *ngFor="let category of categories">
+					<div *ngFor="let criObj of category.criteria">
+						<hr />
+						<hyr-standard-evaluation-form-criteria [name]="criObj.display_name" [desc]="desc">
+						</hyr-standard-evaluation-form-criteria>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
 
-                    <hyr-standard-evaluation-form-category [category]="category.name">
-                    </hyr-standard-evaluation-form-category>
-
-                    <div *ngFor="let criObj of category.criteria">
-                        <hr>
-                        <hyr-standard-evaluation-form-criteria [name]="criObj.display_name" [desc]="desc">
-                        </hyr-standard-evaluation-form-criteria>
-                    </div>
-
-                </div>
-            </form>
-        </div>
-    </div>
+	<div class="align-self-start">
+		<button (click)="goBack()" class="btn btn-primary m-4 pl-4 pr-4">
+			{{ 'evaluation_form.exit_preview' | translate }}
+		</button>
+	</div>
 </div>

@@ -1,59 +1,42 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TranslateModule } from '@ngx-translate/core';
 import { StandardEvaluationComponent } from './standard-evaluation.component';
-import { ActivatedRoute, Router } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
-import { By } from '@angular/platform-browser';
+import { Location } from '@angular/common';
 
 describe('StandardEvaluationComponent', () => {
-  let component: StandardEvaluationComponent;
-  let fixture: ComponentFixture<StandardEvaluationComponent>;
-  let router: Router;
-  let route: ActivatedRoute;
+	let component: StandardEvaluationComponent;
+	let fixture: ComponentFixture<StandardEvaluationComponent>;
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      declarations: [StandardEvaluationComponent],
-      imports: [TranslateModule.forRoot(), RouterTestingModule.withRoutes([])]
-    })
-      .compileComponents();
-  });
+	let location: Location;
 
-  beforeEach(() => {
-    fixture = TestBed.createComponent(StandardEvaluationComponent);
-    router = TestBed.inject(Router);
-    route = TestBed.inject(ActivatedRoute);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
+	beforeEach(async () => {
+		await TestBed.configureTestingModule({
+			declarations: [StandardEvaluationComponent],
+			imports: [TranslateModule.forRoot(), RouterTestingModule.withRoutes([])],
+		}).compileComponents();
+	});
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
+	beforeEach(() => {
+		fixture = TestBed.createComponent(StandardEvaluationComponent);
+		location = TestBed.inject(Location);
+		component = fixture.componentInstance;
+		fixture.detectChanges();
+	});
 
-  it('testing exit preview button click', async () => {
-    fixture.detectChanges();
-    const buttonElement = fixture.debugElement.nativeElement.querySelector('.btn-primary');
-    spyOn(router, 'navigate'); 
-    buttonElement.click();
-    fixture.detectChanges();
+	it('should create', () => {
+		expect(component).toBeTruthy();
+	});
 
-    fixture.whenStable().then(() => {
-      expect(router.navigate).toHaveBeenCalled();
-    });
-  });
+	it('testing back button click', async () => {
+		fixture.detectChanges();
+		const buttonElement = fixture.debugElement.nativeElement.querySelector('.btn');
+		spyOn(location, 'back');
+		buttonElement.click();
+		fixture.detectChanges();
 
-  it('testing back button click', async () => {
-    fixture.detectChanges();
-    const buttonElement = fixture.debugElement.nativeElement.querySelector('.btn-link');
-    spyOn(router, 'navigate'); 
-    buttonElement.click();
-    fixture.detectChanges();
-
-    fixture.whenStable().then(() => {
-      expect(router.navigate).toHaveBeenCalled();
-    });
-  });
-
-
+		fixture.whenStable().then(() => {
+			expect(location.back).toHaveBeenCalled();
+		});
+	});
 });

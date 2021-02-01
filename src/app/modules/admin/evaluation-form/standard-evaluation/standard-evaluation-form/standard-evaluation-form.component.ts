@@ -1,34 +1,27 @@
-import { Component, OnInit, ElementRef, ViewChild, AfterViewInit } from '@angular/core';
-import { EvaluationFormService } from '../../service/evaluation-form.service';
+import { Component, OnInit, ElementRef, ViewChild, Input } from '@angular/core';
+import { Location } from '@angular/common';
 
 @Component({
-  selector: 'hyr-standard-evaluation-form',
-  templateUrl: './standard-evaluation-form.component.html',
-  styleUrls: ['./standard-evaluation-form.component.scss']
+	selector: 'hyr-standard-evaluation-form',
+	templateUrl: './standard-evaluation-form.component.html',
+	styleUrls: ['./standard-evaluation-form.component.scss'],
 })
-export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
+export class StandardEvaluationFormComponent implements OnInit {
+	@Input() categories: any;
+	@ViewChild('logoDiv')
+	logoDiv: ElementRef | undefined;
+	@ViewChild('formHeadDiv')
+	formHeadDiv: ElementRef | undefined;
+	@ViewChild('outerDiv')
+	outerDiv: ElementRef | undefined;
 
-  @ViewChild('logoDiv')
-  logoDiv: ElementRef | undefined;
-  @ViewChild('formHeadDiv')
-  formHeadDiv: ElementRef | undefined;
+	desc = '';
 
+	constructor(private location: Location) {}
 
-  id = "60102bfdae1436003e87bfd0";
-  desc = "";
-  categories: any;
-  heightToBeSubtracted = '';
+	ngOnInit(): void {}
 
-  constructor(private evaluationFormService: EvaluationFormService) { }
-
-  ngOnInit(): void {
-    this.evaluationFormService.getItem(this.id)
-      .subscribe((data) => { this.categories = data.categories; console.log(data) },
-        (error) => { console.log(error) });
-  }
-
-  ngAfterViewInit(): void {
-    this.heightToBeSubtracted = (this.logoDiv?.nativeElement.offsetHeight + this.formHeadDiv?.nativeElement.offsetHeight) + 'px';
-  }
-
+	goBack(): void {
+		this.location.back();
+	}
 }
