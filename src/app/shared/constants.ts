@@ -20,6 +20,7 @@ export const ADMIN_ROLES = {
 	ORG_STRUCTURE_UPDATE: 'orgStructures_update',
 	EVALUATION_FORM_CREATE: 'evaluationForm_create',
 	EVALUATION_FORM_UPDATE: 'evaluationForm_update',
+	ORG_STRUCTURES_UNIT_LIST: 'orgStructureUnits_list',
 };
 
 export const PAGINATION_INITIALS = {

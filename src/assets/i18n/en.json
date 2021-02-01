@@ -156,7 +156,11 @@
 			"unit.parent": "Parent",
 			"unit.hiring_manager": "Hiring Manager",
 			"unit.approvers": "Approvers",
-			"unit.you_can_select_multiple": "you can select multiple"
+			"unit.you_can_select_multiple": "you can select multiple",
+			"add_new_unit": "add new organization",
+			"organization": "organization",
+			"approvers": "approvers:",
+			"hiring_managers": "hiring managers:"
 		}
 	},
 	"others": {
@@ -174,7 +178,8 @@
 		"input.label.role_id": "Select role",
 		"update": "Update",
 		"remove": "Remove",
-		"upload": "Upload"
+		"upload": "Upload",
+		"not_found": "N/A"
 	},
 	"forget_password": {
 		"forget_password": "Forget Password",

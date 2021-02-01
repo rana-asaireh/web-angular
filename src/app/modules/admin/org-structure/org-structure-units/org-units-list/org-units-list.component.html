@@ -1,7 +1,58 @@
-<hyr-button
-	type="button"
-	[classes]="'btn btn-primary'"
-	label="settings.org_structure.unit.create_new"
-	(click)="openCreateOrgUnitPopup()"
->
-</hyr-button>
+<div class="h-100 dark-shadow">
+	<header class="page-head text-capitalize d-flex justify-content-between flex-column flex-lg-row">
+		{{ 'settings.org_structure.organization' | translate }}
+		<hyr-button
+			type="button"
+			[classes]="'btn btn-primary text-capitalize p-2'"
+			label="settings.org_structure.add_new_unit"
+			routerLink="./submit"
+		>
+		</hyr-button>
+	</header>
+	<div *ngFor="let unit of units" class="card mb-4 pb-2 pt-1">
+		<div *ngFor="let level of levels; let i = index" class="card-body px-4 py-2">
+			<div class="row" *ngIf="unit">
+				<div class="col-12 col-lg-2 text-capitalize font-weight-bold border-right pr-0">
+					{{ level.name }}
+				</div>
+				<div *ngIf="unit && unit.levels && unit.levels[i]" class="col-12 col-lg-10 text-capitalize">
+					<div class="flex flex-column" *ngIf="unit.levels">
+						<span class="font-weight-bold">{{ unit.levels[i].name }}</span>
+						<div class="d-flex flex-column flex-lg-row" *ngIf="unit.levels">
+							{{ 'settings.org_structure.approvers' | translate }}
+							<div
+								*ngFor="let employee of unit.levels[i].approvers; let empIndex = index"
+								class="text-primary"
+							>
+								<span *ngIf="empIndex === 0">
+									{{ employee | fullName }}
+								</span>
+								<span *ngIf="empIndex > 0">
+									<span class="d-none d-lg-inline-block">,</span> {{ employee | fullName }}
+								</span>
+							</div>
+						</div>
+						<div class="mb-2 d-flex flex-column flex-lg-row" *ngIf="unit.levels">
+							{{ 'settings.org_structure.hiring_managers' | translate }}
+							<div
+								*ngFor="let employee of unit.levels[i].hiring_managers; let empIndex = index"
+								class="text-primary"
+							>
+								<span *ngIf="empIndex === 0">
+									{{ employee | fullName }}
+								</span>
+								<span *ngIf="empIndex > 0">
+									<span class="d-none d-lg-inline-block">,</span> {{ employee | fullName }}
+								</span>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div *ngIf="unit.levels && !unit.levels[i]" class="cl-12 col-lg-10 text-capitalize">
+					{{ 'others.not_found' | translate }}
+				</div>
+			</div>
+			<hr class="mb-0" *ngIf="levels.length - 1 > i" />
+		</div>
+	</div>
+</div>
