@@ -24,6 +24,7 @@ export const ADMIN_ROLES = {
 	OFFER_LETTER_CREATE: 'offerLetter_create',
 	OFFER_LETTER_UPDATE: 'offerLetter_update',
 	OFFER_LETTER_DELETE: 'offerLetter_delete',
+	ORG_STRUCTURES_UNIT_LIST: 'orgStructureUnits_list',
 };
 
 export const PAGINATION_INITIALS = {

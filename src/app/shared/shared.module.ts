@@ -73,10 +73,12 @@ const components = [
 	ToastsContainerComponent,
 	ArrowStepperComponent,
 	BoxCardComponent,
+	EditorComponent,
+	HeaderComponent,
 ];
 
 @NgModule({
-	declarations: [components, EditorComponent],
+	declarations: [components],
 	imports: [
 		CommonModule,
 		FormsModule,
@@ -91,7 +93,7 @@ const components = [
 		DndModule,
 		CKEditorModule,
 	],
-	providers: [NgbActiveModal, NgbAlert],
-	exports: [...components, HeaderComponent, TranslateModule, EditorComponent],
+	providers: [NgbActiveModal, NgbAlert, FullNamePipe],
+	exports: [...components, TranslateModule],
 })
 export class SharedModule {}

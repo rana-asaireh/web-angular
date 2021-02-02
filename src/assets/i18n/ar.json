@@ -159,7 +159,18 @@
 			"Actions": "الاجراءات",
 			"delete_form_success": "{{form}} تم حذف بنجاح",
 			"new_org_structure_form_added_successfully": "تمت اضافة مؤسسة جديدة بنجاح",
-			"org_structure_form_updated_successfully": "تم تحديث المؤسسة بنجاح"
+			"org_structure_form_updated_successfully": "تم تحديث المؤسسة بنجاح",
+			"unit.create_new": "انشاء وحدة جديدة",
+			"unit.name": "الاسم",
+			"unit.ogr_structure": "هيكلية المؤسسة",
+			"unit.levels": "المستويات",
+			"unit.parent": "الاب",
+			"unit.hiring_manager": "مدير التوظيف",
+			"unit.approvers": "الموافقون",
+			"unit.you_can_select_multiple": "تستطيع اختيار متعدد",
+			"delete_unit_confirmation_body": "هل أنت متأكد أنك تريد حذف هذه الوحدة؟",
+			"unit.deleted_successfully": "تم حذف الوحدة بنجاح",
+			"delete_unit_confirmation_header": "حذف وحدة"
 		},
 		"offer_settings": {
 			"create_new_offer_letter": "انشاء رسالة عرض جديدة",
