@@ -4,4 +4,8 @@ export interface OfferLetterVariables {
 	description: string;
 }
 
-export interface OfferLetter {}
+export interface OfferLetter {
+	_id: string;
+	name: string;
+	content: string;
+}
