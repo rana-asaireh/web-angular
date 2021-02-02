@@ -57,4 +57,16 @@ export class OrgStructureService {
 			}),
 		);
 	}
+
+	/**
+	 * delete org structure
+	 * @return Observable
+	 */
+	delete(id: string): Observable<any> {
+		return this.http.delete(apiPaths.admin.orgStructure.delete.replace('{id}', id as string)).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
 }

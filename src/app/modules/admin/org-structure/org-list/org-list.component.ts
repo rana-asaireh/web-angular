@@ -4,6 +4,11 @@ import { Pagination } from '../../../../shared/models/pagination.model';
 import { ADMIN_ROLES, PAGINATION_INITIALS } from '../../../../shared/constants';
 import { Router } from '@angular/router';
 import { CurrentUserService } from '../../../../shared/services/current-user/current-user.service';
+import { ModalComponent } from '../../../../shared/components/modal/modal.component';
+import { HttpErrorResponse } from '@angular/common/http';
+import { ALERT_TYPES } from '../../../../shared/components/alert/alert.component';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-organizations-list',
@@ -17,14 +22,18 @@ export class OrgListComponent implements OnInit {
 		name: '',
 	};
 	alertMessage = '';
+	alertType = ALERT_TYPES.SUCCESS;
 	loading = false;
 	canCreate = false;
 	canEdit = false;
+	canDelete = false;
 
 	constructor(
 		private orgStructureService: OrgStructureService,
 		private currentUserService: CurrentUserService,
 		private router: Router,
+		public modalService: NgbModal,
+		public translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -33,6 +42,7 @@ export class OrgListComponent implements OnInit {
 
 		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.ORG_STRUCTURE_CREATE);
 		this.canEdit = this.currentUserService.hasPermission(ADMIN_ROLES.ORG_STRUCTURE_UPDATE);
+		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.ORG_STRUCTURE_DELETE);
 	}
 
 	getAllList(): any {
@@ -44,11 +54,6 @@ export class OrgListComponent implements OnInit {
 			() => {},
 		);
 	}
-
-	// onDelete(): void {
-	// 	// TODO:: will be implemented later
-	// 	// this.deleteModal(form);
-	// }
 
 	onEdit(id: string): void {
 		this.router.navigate([`admin/org-structure/update/${id}`]);
@@ -83,5 +88,47 @@ export class OrgListComponent implements OnInit {
 			},
 			() => {},
 		);
+	}
+
+	onDelete(id: string, orgName: string): void {
+		// TODO:: will be implemented later
+		this.deleteModal(id, orgName);
+	}
+
+	deleteModal(id: string, orgName: string): void {
+		const modal = this.modalService.open(ModalComponent, { centered: true });
+
+		modal.componentInstance.body = this.translateService.instant(
+			'settings.evaluation_form.delete_form_modal_text',
+			{
+				form: orgName,
+			},
+		);
+
+		modal.result
+			.then(result => {
+				if (result) {
+					this.loading = true;
+					this.orgStructureService.delete(id).subscribe(
+						() => {
+							this.alertMessage = this.translateService.instant(
+								'settings.org_structure.delete_form_success',
+								{ form: orgName },
+							);
+						},
+						(error: HttpErrorResponse) => {
+							this.loading = false;
+							this.alertType = ALERT_TYPES.ERROR;
+							this.alertMessage = error.error?.errors[0]?.msg;
+						},
+						() => {
+							this.getAllList();
+							this.loading = false;
+						},
+					);
+				}
+			})
+			.catch(() => {})
+			.finally();
 	}
 }
