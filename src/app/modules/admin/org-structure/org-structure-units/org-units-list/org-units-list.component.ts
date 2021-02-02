@@ -54,7 +54,7 @@ export class OrgUnitsListComponent implements OnInit {
 		);
 	}
 
-	openEditUnit(unit: any) {
+	openEditUnit(unit: any): void {
 		const modalReference = this.modalService.open(OrgUnitSubmitComponent);
 		modalReference.componentInstance.unitId = unit._id;
 		modalReference.componentInstance.organization = this.orgStructure;
@@ -67,7 +67,7 @@ export class OrgUnitsListComponent implements OnInit {
 		);
 	}
 
-	openDeleteUnit(unit: any) {
+	openDeleteUnit(unit: any): void {
 		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
 		modalReference.componentInstance.header = this.translate.instant(
 			'settings.org_structure.delete_unit_confirmation_header',
@@ -88,7 +88,7 @@ export class OrgUnitsListComponent implements OnInit {
 		});
 	}
 
-	loadUnits() {
+	loadUnits(): void {
 		this.orgStructureUnitsService.getOrgStructureUnits({ id: this.orgStructureId }).subscribe(results => {
 			this.units = results;
 		});
