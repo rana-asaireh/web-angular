@@ -14,7 +14,7 @@ import { Dropdown } from 'src/app/shared/components/form-inputs/components/dropd
 import { TextBox } from 'src/app/shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from 'src/app/shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from 'src/app/shared/components/form-inputs/services/inputs-generator.service';
-import { Level, OrgStructure, OrgStructureDocs } from 'src/app/shared/models/org-structure';
+import { Level, OrgStructure, Unit } from 'src/app/shared/models/org-structure';
 import { FullNamePipe } from 'src/app/shared/pipes/full-name.pipe';
 
 @Component({
@@ -23,7 +23,8 @@ import { FullNamePipe } from 'src/app/shared/pipes/full-name.pipe';
 	styleUrls: ['./org-unit-submit-form.component.scss'],
 })
 export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChanges {
-	@Input() organizationList: OrgStructureDocs | null = null;
+	@Input() unit: Unit | null = null;
+	@Input() organization: OrgStructure | null = null;
 	@Input() parentUintList: any | null = null;
 	@Input() hiringManagersList: any | null = null;
 
@@ -45,15 +46,6 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 			classes: 'w-100',
 		},
 	});
-
-	ogrStructure: InputBase<string> = new Dropdown({
-		key: 'ogrStructure',
-		label: 'settings.org_structure.unit.ogr_structure',
-		validation: { required: true },
-		config: {
-			classes: 'w-100',
-		},
-	});
 	level: InputBase<string> = new Dropdown({
 		key: 'level',
 		label: 'settings.org_structure.unit.levels',
@@ -70,7 +62,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 			classes: 'w-100',
 		},
 	});
-	hiringManager: InputBase<string> = new Dropdown({
+	hiringManager: InputBase<string[]> = new Dropdown({
 		key: 'hiringManagers',
 		label: 'settings.org_structure.unit.hiring_manager',
 		subLabel: 'settings.org_structure.unit.you_can_select_multiple',
@@ -79,7 +71,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 			multiple: true,
 		},
 	});
-	approvers: InputBase<string> = new Dropdown({
+	approvers: Dropdown<string[]> = new Dropdown({
 		key: 'approvers',
 		label: 'settings.org_structure.unit.approvers',
 		subLabel: 'settings.org_structure.unit.you_can_select_multiple',
@@ -88,7 +80,6 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 			multiple: true,
 		},
 	});
-	selectedOrg: OrgStructure | undefined;
 	selectedLevel: Level | undefined;
 
 	constructor(private inputsGeneratorService: InputsGeneratorService, private fullNamePipe: FullNamePipe) {}
@@ -96,15 +87,11 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 	ngOnInit(): void {
 		this.form = this.inputsGeneratorService.generateFormGroup([
 			this.unitName,
-			this.ogrStructure,
 			this.level,
 			this.parent,
 			this.hiringManager,
 			this.approvers,
 		]);
-		if (this.organizationList?.docs?.length) {
-			this.ogrStructure.options = this.mapOrgToDropOptions(this.organizationList.docs);
-		}
 	}
 
 	mapOrgToDropOptions(
@@ -154,10 +141,23 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.organizationList) {
-			if (this.organizationList?.docs?.length) {
-				this.ogrStructure.options = this.mapOrgToDropOptions(this.organizationList.docs);
-			}
+		if (changes.organization?.currentValue) {
+			this.level.options = this.organization?.levels.map((level, $index) => {
+				return {
+					key: level._id,
+					value: level.name,
+					id: $index,
+				};
+			});
+		} else if (changes.unit?.currentValue) {
+			this.form.patchValue({
+				name: this.unit?.name,
+				level: this.unit?.level,
+				parent: this.unit?.parent,
+				hiringManager: this.unit?.hiring_managers,
+				approvers: this.unit?.approvers,
+			});
+			this.onLevelChanged(this.unit?.level);
 		} else if (changes.parentUintList) {
 			if (this.parentUintList?.length) {
 				this.parent.options = this.mapUnitsToDropOptions(this.parentUintList);
@@ -181,23 +181,8 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 			this.formSubmitted.emit(this.form.value);
 		}
 	}
-
-	orgStructureChanged(event: any): void {
-		this.selectedOrg = this.organizationList?.docs?.find(org => {
-			return org._id === event;
-		});
-		if (this.selectedOrg) {
-			this.level.options = this.selectedOrg.levels.map((level, $index) => {
-				return {
-					key: level._id,
-					value: level.name,
-					id: $index,
-				};
-			});
-		}
-	}
 	onLevelChanged(event: any): void {
-		this.selectedLevel = this.selectedOrg?.levels.find(org => {
+		this.selectedLevel = this.organization?.levels.find(org => {
 			return org._id === event;
 		});
 		if (this.isSelectedLevelTheTopOne()) {
