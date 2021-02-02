@@ -1,0 +1,21 @@
+<div class="user">
+	<div class="name">{{ node.name }}</div>
+	<hr />
+	<div class="text-left fs-11" *ngIf="node.name">
+		<div class="d-flex flex-wrap">
+			<div class="manager mr-1">{{ 'hiring managers' }}:</div>
+
+			<div class="manager" *ngFor="let employee of node.hiring_managers">{{ employee | fullName }}</div>
+		</div>
+		<div class="d-flex flex-wrap">
+			<div class="manager">{{ 'approvers' }}:</div>
+
+			<div class="manager" *ngFor="let employee of node.approvers">{{ employee | fullName }}</div>
+		</div>
+	</div>
+</div>
+<ul class="d-flex flex-row w-100">
+	<li *ngFor="let node of node.children">
+		<hyr-chart-unit [node]="node"></hyr-chart-unit>
+	</li>
+</ul>
