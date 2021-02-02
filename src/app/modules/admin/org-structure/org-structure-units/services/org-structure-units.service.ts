@@ -79,4 +79,8 @@ export class OrgStructureUnitsService {
 	createUnit(unit: Unit): Observable<any> {
 		return this.http.post(`${apiPaths.admin.orgStructure.units}`, unit);
 	}
+
+	deleteUnit(unit: any): Observable<any> {
+		return this.http.delete(`${apiPaths.admin.orgStructure.delete_unit.replace('{unit_id}', unit._id)}`);
+	}
 }

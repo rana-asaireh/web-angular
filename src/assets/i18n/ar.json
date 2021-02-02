@@ -167,7 +167,10 @@
 			"unit.parent": "الاب",
 			"unit.hiring_manager": "مدير التوظيف",
 			"unit.approvers": "الموافقون",
-			"unit.you_can_select_multiple": "تستطيع اختيار متعدد"
+			"unit.you_can_select_multiple": "تستطيع اختيار متعدد",
+			"delete_unit_confirmation_body": "هل أنت متأكد أنك تريد حذف هذه الوحدة؟",
+			"unit.deleted_successfully": "تم حذف الوحدة بنجاح",
+			"delete_unit_confirmation_header": "حذف وحدة"
 		}
 	},
 	"forget_password": {
