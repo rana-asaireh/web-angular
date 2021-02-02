@@ -1,5 +1,5 @@
 import { Component, OnInit, ElementRef, ViewChild, Input } from '@angular/core';
-import { Location } from '@angular/common';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
 	selector: 'hyr-standard-evaluation-form',
@@ -15,11 +15,7 @@ export class StandardEvaluationFormComponent implements OnInit {
 	@ViewChild('outerDiv')
 	outerDiv: ElementRef | undefined;
 
-	constructor(private location: Location) {}
+	constructor(public modal: NgbActiveModal) {}
 
 	ngOnInit(): void {}
-
-	goBack(): void {
-		this.location.back();
-	}
 }

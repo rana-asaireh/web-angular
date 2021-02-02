@@ -4,7 +4,6 @@ import { StandardEvaluationComponent } from './standard-evaluation.component';
 import { RouterTestingModule } from '@angular/router/testing';
 import { HttpClientModule } from '@angular/common/http';
 import { Location } from '@angular/common';
-import { By } from '@angular/platform-browser';
 
 describe('StandardEvaluationComponent', () => {
 	let component: StandardEvaluationComponent;
@@ -31,13 +30,28 @@ describe('StandardEvaluationComponent', () => {
 	});
 
 	it('testing back button click', async () => {
-		const buttonElement = fixture.debugElement.query(By.css('.btn'));
+		fixture.detectChanges();
+		const buttonElement = fixture.debugElement.nativeElement.querySelector('.btn');
 
-		spyOn(location, 'back');
-		buttonElement.triggerEventHandler('click', null);
+		const locationSpy = spyOn(location, 'back').and.returnValue(Promise.reject({ message: 'failure' }));
+		buttonElement.click();
+		fixture.detectChanges();
 
 		fixture.whenStable().then(() => {
-			expect(location.back).toHaveBeenCalled();
+			expect(locationSpy).toHaveBeenCalled();
+		});
+	});
+
+	it('testing exit preview button click', async () => {
+		fixture.detectChanges();
+		const buttonElement = fixture.debugElement.nativeElement.querySelector('.btn-primary');
+
+		const locationSpy = spyOn(location, 'back').and.returnValue(Promise.reject({ message: 'failure' }));
+		buttonElement.click();
+		fixture.detectChanges();
+
+		fixture.whenStable().then(() => {
+			expect(locationSpy).toHaveBeenCalled();
 		});
 	});
 });
