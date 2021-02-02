@@ -1,6 +1,6 @@
 <div class="user">
 	<div class="name">{{ node.name }}</div>
-	<hr />
+	<hr *ngIf="node.name" />
 	<div class="text-left fs-11" *ngIf="node.name">
 		<div class="d-flex flex-wrap">
 			<div class="manager mr-1">{{ 'hiring managers' }}:</div>

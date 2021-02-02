@@ -154,7 +154,8 @@
 			"organization": "organization",
 			"approvers": "approvers:",
 			"hiring_managers": "hiring managers:",
-			"preview": "preview"
+			"preview": "preview",
+			"edit_org": "Modify Organizational Structure"
 		}
 	},
 	"others": {
