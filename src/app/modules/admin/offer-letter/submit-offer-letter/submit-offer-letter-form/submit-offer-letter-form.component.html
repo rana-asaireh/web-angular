@@ -18,7 +18,7 @@
 
 				<div
 					class="my-5"
-					*ngIf="(offerLetterItemDetails.content && action === 'update') || action === 'action'"
+					*ngIf="(offerLetterItemDetails.content && action === 'update') || action === 'create'"
 				>
 					<hyr-editor
 						(changed)="editorInputChanged($event)"

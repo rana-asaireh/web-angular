@@ -23,6 +23,7 @@ export const ADMIN_ROLES = {
 	EVALUATION_FORM_UPDATE: 'evaluationForm_update',
 	OFFER_LETTER_CREATE: 'offerLetter_create',
 	OFFER_LETTER_UPDATE: 'offerLetter_update',
+	OFFER_LETTER_DELETE: 'offerLetter_delete',
 };
 
 export const PAGINATION_INITIALS = {

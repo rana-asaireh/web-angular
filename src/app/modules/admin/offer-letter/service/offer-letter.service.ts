@@ -77,7 +77,7 @@ export class OfferLetterService {
 	 * @return Observable
 	 */
 	delete(id: string): Observable<any> {
-		return this.http.delete(apiPaths.admin.orgStructure.delete.replace('{id}', id as string)).pipe(
+		return this.http.delete(apiPaths.admin.offerSettings.delete.replace('{id}', id as string)).pipe(
 			map((data: any) => {
 				return data;
 			}),

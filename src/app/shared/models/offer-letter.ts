@@ -9,3 +9,10 @@ export interface OfferLetter {
 	name: string;
 	content: string;
 }
+export interface OfferLetters {
+	_id: string;
+	name: string;
+	docs: OfferLetter[];
+	totalDocs: number;
+	limit: number;
+}

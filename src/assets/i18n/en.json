@@ -161,7 +161,10 @@
 			"list_of_variables": "List of Variables",
 			"new_offer_letter_added_successfully": "New offer letter has been added successfully.",
 			"offer_letter_updated_successfully": "Offer letter has been updated successfully.",
-			"print": "Print"
+			"print": "Print",
+			"loading_failed_message": "failed to load content",
+			"delete_form_modal_text": "are you sure you want to delete {{form}}?",
+			"delete_form_success": "{{form}} was deleted successfully"
 		}
 	},
 	"others": {
