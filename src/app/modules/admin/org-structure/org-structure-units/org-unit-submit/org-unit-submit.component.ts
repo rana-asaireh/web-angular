@@ -53,12 +53,14 @@ export class OrgUnitSubmitComponent implements OnInit {
 	formSubmitted(): void {}
 
 	levelChanged(levelId: string | null): void {
-		this.orgStructureUnitsService.getParentLevelUnits(levelId).subscribe(
-			data => {
-				this.parentUintList = data;
-			},
-			() => {},
-		);
+		if (levelId) {
+			this.orgStructureUnitsService.getParentLevelUnits(levelId).subscribe(
+				data => {
+					this.parentUintList = data;
+				},
+				() => {},
+			);
+		}
 	}
 
 	onSubmit(): void {
@@ -74,7 +76,7 @@ export class OrgUnitSubmitComponent implements OnInit {
 				formData.approvers = formData.approvers || [];
 				this.loading = true;
 				this.orgStructureUnitsService.createUnit(formData).subscribe(() => {
-					this.modal.close(formData);
+					this.modal.close();
 					this.toastService.show(this.translate.instant('settings.org_structure.unit.created_successfully'), {
 						classname: 'bg-success text-light',
 						delay: TOAST_DEFAULT_DELAY,

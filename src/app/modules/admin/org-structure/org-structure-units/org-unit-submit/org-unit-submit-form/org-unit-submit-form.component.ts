@@ -9,7 +9,7 @@ import {
 	SimpleChanges,
 	ViewChild,
 } from '@angular/core';
-import { FormControl, FormGroup, NgForm } from '@angular/forms';
+import { FormControl, FormGroup, NgForm, Validators } from '@angular/forms';
 import { Dropdown } from 'src/app/shared/components/form-inputs/components/dropdown/dropdown';
 import { TextBox } from 'src/app/shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from 'src/app/shared/components/form-inputs/input-base';
@@ -159,8 +159,8 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 				this.ogrStructure.options = this.mapOrgToDropOptions(this.organizationList.docs);
 			}
 		} else if (changes.parentUintList) {
-			if (this.parentUintList?.docs?.length) {
-				this.parent.options = this.mapUnitsToDropOptions(this.parentUintList.docs);
+			if (this.parentUintList?.length) {
+				this.parent.options = this.mapUnitsToDropOptions(this.parentUintList);
 			}
 		} else if (changes.hiringManagersList) {
 			if (this.hiringManagersList?.docs?.length) {
@@ -203,7 +203,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 		if (this.isSelectedLevelTheTopOne()) {
 			this.form.removeControl('parent');
 		} else {
-			this.form.addControl('parent', new FormControl());
+			this.form.addControl('parent', new FormControl('', Validators.required));
 		}
 		this.levelChanged.emit(event);
 	}

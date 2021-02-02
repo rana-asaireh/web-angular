@@ -38,7 +38,7 @@ export class OrgUnitsListComponent implements OnInit {
 		const modalReference = this.modalService.open(OrgUnitSubmitComponent, { ariaLabelledBy: 'modal-basic-title' });
 		modalReference.result.then(
 			() => {
-				this.orgStructureService.getItem(this.orgStructureId).subscribe(results => {
+				this.orgUnitsList.get({ id: this.orgStructureId }).subscribe(results => {
 					this.units = results;
 				});
 			},
