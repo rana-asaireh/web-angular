@@ -1,17 +1,18 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-import { OrganizationsListComponent } from './organizations-list/organizations-list.component';
+import { OrgUnitsListComponent } from './org-structure-units/org-units-list/org-units-list.component';
+import { OrgListComponent } from './org-list/org-list.component';
 import { SubmitOrgStructureComponent } from './submit-org-structure/submit-org-structure.component';
+import { CreateGuard } from '../roles/guards/create.guard';
+import { UpdateGuard } from './guards/update.guard';
 
 const routes: Routes = [
-	{ path: '', component: OrganizationsListComponent },
 	{ path: 'create', component: SubmitOrgStructureComponent },
 	{ path: 'update/:id', component: SubmitOrgStructureComponent },
-	{
-		path: 'units',
-		loadChildren: () =>
-			import('./org-structure-units/org-structure-units.module').then(m => m.OrgStructureUnitsModule),
-	},
+	{ path: 'unit-list/:id', component: OrgUnitsListComponent },
+	{ path: '', component: OrgListComponent },
+	{ path: 'create', component: SubmitOrgStructureComponent, canActivate: [CreateGuard] },
+	{ path: 'update/:id', component: SubmitOrgStructureComponent, canActivate: [UpdateGuard] },
 ];
 
 @NgModule({

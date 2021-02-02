@@ -1,8 +1,17 @@
 body,
 .text-black,
-.text-body,
-.text-headings {
+.text-body {
 	color: var(--body-color) !important;
+}
+
+.text-headings,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	color: var(--headings);
 }
 
 .btn-primary {

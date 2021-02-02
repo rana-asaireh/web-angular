@@ -12,6 +12,7 @@ export class FormInputComponent implements OnInit, OnChanges {
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() textBoxUpdated = new EventEmitter<any>();
 	@Output() checkboxUpdated = new EventEmitter<any>();
+	@Output() dropdownChanged = new EventEmitter<any>();
 	@Output() increment = new EventEmitter<any>();
 	@Output() decrement = new EventEmitter<any>();
 	@Output() fileUpdated = new EventEmitter<any>();
@@ -60,9 +61,7 @@ export class FormInputComponent implements OnInit, OnChanges {
 		this.fileUpdated.emit(event);
 	}
 
-	ngOnInit(): void {
-	}
+	ngOnInit(): void {}
 
-	ngOnChanges(): void {
-	}
+	ngOnChanges(): void {}
 }

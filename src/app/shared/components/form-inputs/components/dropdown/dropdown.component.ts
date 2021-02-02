@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '../../input-base';
 
@@ -11,6 +11,7 @@ export class DropdownComponent implements OnInit {
 	menuModel: null;
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
+	@Output() dropdownChanged = new EventEmitter<any>();
 
 	constructor() {
 		this.input = {

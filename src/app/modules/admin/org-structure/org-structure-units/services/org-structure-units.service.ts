@@ -3,17 +3,80 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { apiPaths } from 'src/app/shared/api-paths';
+import { Unit } from 'src/app/shared/models/org-structure';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class OrgStructureUnitsService {
+	unflatten(arr: any): any[] {
+		const tree = [];
+		const mappedArr = {};
+		const orderedTree = [];
+		let arrElem;
+		let mappedElem;
+
+		// First map the nodes of the array to an object -> create a hash table.
+		for (let i = 0, len = arr.length; i < len; i++) {
+			arrElem = arr[i];
+			mappedArr[arrElem._id] = arrElem;
+			mappedArr[arrElem._id].levels = [];
+		}
+
+		for (const id in mappedArr) {
+			if (mappedArr.hasOwnProperty(id)) {
+				mappedElem = mappedArr[id];
+				// If the element is not at the root level, add it to its parent array of children.
+				if (mappedElem.parent) {
+					mappedArr[mappedElem._id].top_unit = mappedArr[mappedElem.parent];
+					tree.push(mappedElem);
+				}
+				// If the element is at the root level, add it to first level elements array.
+				else {
+					tree.push(mappedElem);
+				}
+			}
+		}
+		for (const unit of tree) {
+			let currentunit = unit;
+			unit.levels.push(unit);
+			while (currentunit.top_unit) {
+				unit.levels.push(currentunit.top_unit);
+				currentunit = currentunit.top_unit;
+			}
+			unit.levels = unit.levels.reverse();
+			orderedTree.push(unit);
+		}
+		return orderedTree.reverse();
+	}
+
 	constructor(private http: HttpClient) {}
-	get(): Observable<any> {
-		return this.http.get(`${apiPaths.admin.orgStructure.units}`).pipe(
+	get(params: any): Observable<any> {
+		return this.http.get(`${apiPaths.admin.orgStructure.units}`, { params }).pipe(
+			map((response: any) => {
+				const list = response.docs;
+				return this.unflatten(list);
+			}),
+		);
+	}
+	getParentLevelUnits(levelId: string | null): Observable<any> {
+		return this.http
+			.get(`${apiPaths.admin.orgStructure.parentLevelUnits.replace('{level_id}', levelId || '')}`)
+			.pipe(
+				map((response: any) => {
+					return response;
+				}),
+			);
+	}
+	getHiringManager(limit?: number): Observable<any> {
+		return this.http.get(`${apiPaths.admin.orgStructure.hiringManagers}?limit=${limit}`).pipe(
 			map((response: any) => {
 				return response;
 			}),
 		);
+	}
+
+	createUnit(unit: Unit): Observable<any> {
+		return this.http.post(`${apiPaths.admin.orgStructure.units}`, unit);
 	}
 }

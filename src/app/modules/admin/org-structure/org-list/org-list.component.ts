@@ -1,0 +1,134 @@
+import { Component, OnInit } from '@angular/core';
+import { OrgStructureService } from '../service/org-structure.service';
+import { Pagination } from '../../../../shared/models/pagination.model';
+import { ADMIN_ROLES, PAGINATION_INITIALS } from '../../../../shared/constants';
+import { Router } from '@angular/router';
+import { CurrentUserService } from '../../../../shared/services/current-user/current-user.service';
+import { ModalComponent } from '../../../../shared/components/modal/modal.component';
+import { HttpErrorResponse } from '@angular/common/http';
+import { ALERT_TYPES } from '../../../../shared/components/alert/alert.component';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
+
+@Component({
+	selector: 'hyr-organizations-list',
+	templateUrl: './org-list.component.html',
+	styleUrls: ['./org-list.component.scss'],
+})
+export class OrgListComponent implements OnInit {
+	organizationList = { docs: [{ _id: '', name: '', levels: [] }], totalDocs: 0, limit: 0 };
+	pagination: Pagination = PAGINATION_INITIALS;
+	searchQuery: any = {
+		name: '',
+	};
+	alertMessage = '';
+	alertType = ALERT_TYPES.SUCCESS;
+	loading = false;
+	canCreate = false;
+	canEdit = false;
+	canDelete = false;
+
+	constructor(
+		private orgStructureService: OrgStructureService,
+		private currentUserService: CurrentUserService,
+		private router: Router,
+		public modalService: NgbModal,
+		public translateService: TranslateService,
+	) {}
+
+	ngOnInit(): void {
+		// get org list
+		this.getAllList();
+
+		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.ORG_STRUCTURE_CREATE);
+		this.canEdit = this.currentUserService.hasPermission(ADMIN_ROLES.ORG_STRUCTURE_UPDATE);
+		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.ORG_STRUCTURE_DELETE);
+	}
+
+	getAllList(): any {
+		this.orgStructureService.getAll().subscribe(
+			data => {
+				this.organizationList = data;
+				this.setPagination(1, data.totalDocs, data.limit);
+			},
+			() => {},
+		);
+	}
+
+	onEdit(id: string): void {
+		this.router.navigate([`admin/org-structure/update/${id}`]);
+	}
+
+	submitSearch({ query }: any): void {
+		this.loading = true;
+		this.searchQuery.name = query;
+		this.orgStructureService.getAll({ name: query }).subscribe(res => {
+			this.setPagination(1, res.totalDocs, res.limit);
+			this.organizationList = res;
+			this.loading = false;
+		});
+	}
+
+	setPagination(page: number, collectionSize: number, pageSize: number): void {
+		if (this.pagination) {
+			this.pagination.page = page;
+			this.pagination.collectionSize = collectionSize;
+			this.pagination.pageSize = pageSize;
+		} else {
+			this.pagination = PAGINATION_INITIALS;
+		}
+	}
+
+	changePage(event: any): void {
+		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+
+		this.orgStructureService.getAll({ page: event, name: this.searchQuery.name }).subscribe(
+			data => {
+				this.organizationList = data;
+			},
+			() => {},
+		);
+	}
+
+	onDelete(id: string, orgName: string): void {
+		// TODO:: will be implemented later
+		this.deleteModal(id, orgName);
+	}
+
+	deleteModal(id: string, orgName: string): void {
+		const modal = this.modalService.open(ModalComponent, { centered: true });
+
+		modal.componentInstance.body = this.translateService.instant(
+			'settings.evaluation_form.delete_form_modal_text',
+			{
+				form: orgName,
+			},
+		);
+
+		modal.result
+			.then(result => {
+				if (result) {
+					this.loading = true;
+					this.orgStructureService.delete(id).subscribe(
+						() => {
+							this.alertMessage = this.translateService.instant(
+								'settings.org_structure.delete_form_success',
+								{ form: orgName },
+							);
+						},
+						(error: HttpErrorResponse) => {
+							this.loading = false;
+							this.alertType = ALERT_TYPES.ERROR;
+							this.alertMessage = error.error?.errors[0]?.msg;
+						},
+						() => {
+							this.getAllList();
+							this.loading = false;
+						},
+					);
+				}
+			})
+			.catch(() => {})
+			.finally();
+	}
+}

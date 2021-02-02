@@ -1,7 +1,13 @@
 <div class="btn-container">
-	<button class="d-flex align-items-center justify-content-center btn" (click)="onClick($event)" [type]="type" [ngClass]="classes" [disabled]="disabled">
-		<span class="material-icons" *ngIf="icon">
-			{{icon}}
+	<button
+		class="d-flex align-items-center justify-content-center btn"
+		(click)="onClick($event)"
+		[type]="type"
+		[ngClass]="classes"
+		[disabled]="disabled"
+	>
+		<span class="icon material-icons" [ngClass]="font" *ngIf="icon || font">
+			{{ icon }}
 		</span>
 		<span class="mx-1" *ngIf="label">
 			{{ label | translate }}

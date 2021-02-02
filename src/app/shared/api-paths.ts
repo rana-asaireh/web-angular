@@ -136,8 +136,11 @@ export const apiPaths = {
 			create: `${environment.apiPath}/org-structures/`,
 			getItem: `${environment.apiPath}/org-structures/{id}`,
 			update: `${environment.apiPath}/org-structures/{id}`,
-			delete: `${environment.apiPath}/evaluation-forms/{id}`,
+			delete: `${environment.apiPath}/org-structures/{id}`,
 			units: `${environment.apiPath}/org-structure-units`,
+			levelUnits: `${environment.apiPath}/org-structure-level/units`,
+			hiringManagers: `${environment.apiPath}/admins`,
+			parentLevelUnits: `${environment.apiPath}/org-structure-units/unit-parents/{level_id}`,
 		},
 	},
 	files: {
