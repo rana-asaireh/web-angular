@@ -15,8 +15,6 @@ export class StandardEvaluationFormComponent implements OnInit {
 	@ViewChild('outerDiv')
 	outerDiv: ElementRef | undefined;
 
-	desc = '';
-
 	constructor(private location: Location) {}
 
 	ngOnInit(): void {}

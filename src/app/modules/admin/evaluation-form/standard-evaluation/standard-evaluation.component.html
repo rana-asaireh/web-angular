@@ -2,12 +2,14 @@
 	<header class="page-head">
 		{{ 'evaluation_form.standard_evaluation_form_preview' | translate }}
 
-		<div class="d-flex align-items-center" (click)="goBack()">
+		<button
+			(click)="goBack()"
+			type="button"
+			class="btn fs-14 ml-0 p-1 font-weight-bold text-decoration-none d-flex align-items-center"
+		>
 			<span class="material-icons align-items-center justify-content-center cursor-pointer"> arrow_back </span>
-			<button type="button" class="btn fs-14 ml-0 p-1 font-weight-bold text-decoration-none">
-				{{ 'evaluation_form.back' | translate }}
-			</button>
-		</div>
+			{{ 'evaluation_form.back' | translate }}
+		</button>
 	</header>
 
 	<hyr-standard-evaluation-form [categories]="categories"></hyr-standard-evaluation-form>

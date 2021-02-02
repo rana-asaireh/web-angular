@@ -8,15 +8,14 @@
 			<hyr-standard-evaluation-form-head></hyr-standard-evaluation-form-head>
 		</div>
 		<div class="w-100 scroll p-1 custom-scroll-bar">
-			<!--[style.height]="'calc(100% - ' + heightToBeSubtracted + ')'">-->
 			<form>
 				<div class="mt-2" *ngFor="let category of categories">
-					<hyr-standard-evaluation-form-category [category]="category.name">
+					<hyr-standard-evaluation-form-category [category]="category">
 					</hyr-standard-evaluation-form-category>
 
 					<div *ngFor="let criObj of category.criteria">
 						<hr />
-						<hyr-standard-evaluation-form-criteria [name]="criObj.display_name" [desc]="desc">
+						<hyr-standard-evaluation-form-criteria [criteria]="criObj">
 						</hyr-standard-evaluation-form-criteria>
 					</div>
 				</div>

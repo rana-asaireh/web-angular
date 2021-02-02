@@ -1,18 +1,14 @@
 import { Component, OnInit, Input } from '@angular/core';
 
 @Component({
-  selector: 'hyr-standard-evaluation-form-criteria',
-  templateUrl: './standard-evaluation-form-criteria.component.html',
-  styleUrls: ['./standard-evaluation-form-criteria.component.scss']
+	selector: 'hyr-standard-evaluation-form-criteria',
+	templateUrl: './standard-evaluation-form-criteria.component.html',
+	styleUrls: ['./standard-evaluation-form-criteria.component.scss'],
 })
 export class StandardEvaluationFormCriteriaComponent implements OnInit {
+	@Input() criteria: any;
 
-  @Input() name = "";
-  @Input() desc = "";
-  
-  constructor() { }
+	constructor() {}
 
-  ngOnInit(): void {
-  }
-
+	ngOnInit(): void {}
 }
