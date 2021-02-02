@@ -82,16 +82,16 @@ export class OrgStructureUnitsService {
 	}
 
 	constructor(private http: HttpClient) {}
-	get(): Observable<any> {
-		return this.http.get(`${apiPaths.admin.orgStructure.units}?limit=100`).pipe(
+	get(id: string, filter: {}): Observable<any> {
+		return this.http.get(`${apiPaths.admin.orgStructure.units.replace('{id}', id)}`, { params: filter }).pipe(
 			map((response: any) => {
 				const list = response.docs;
 				return this.unflatten(list);
 			}),
 		);
 	}
-	getTree(): Observable<any> {
-		return this.http.get(`${apiPaths.admin.orgStructure.units}?limit=100`).pipe(
+	getTree(id: string, filter: {}): Observable<any> {
+		return this.http.get(`${apiPaths.admin.orgStructure.units.replace('{id}', id)}`, { params: filter }).pipe(
 			map((response: any) => {
 				const list = response.docs;
 				return this.unflattenTree(list);

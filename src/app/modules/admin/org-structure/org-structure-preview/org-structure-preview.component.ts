@@ -15,10 +15,9 @@ export class OrgStructurePreviewComponent implements OnInit {
 	constructor(private unitsService: OrgStructureUnitsService, private route: ActivatedRoute) {}
 
 	ngOnInit(): void {
-		console.log(this.route.snapshot.params);
-		this.unitsService.getTree().subscribe(result => {
+		const orgId = this.route.snapshot.params.id;
+		this.unitsService.getTree(orgId, { limit: 100 }).subscribe(result => {
 			this.node.children = result;
-			console.log(result);
 		});
 	}
 }

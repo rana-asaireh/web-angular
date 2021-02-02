@@ -1,11 +1,12 @@
-<div class="h-100 dark-shadow bg-white">
+<div class="h-100 dark-shadow bg-white w-100">
 	<header class="page-head text-capitalize d-flex justify-content-between flex-column flex-lg-row border-bottom">
 		{{ 'settings.org_structure.preview' | translate }}
+		<div>modify</div>
 	</header>
-	<div class="pg-orgchart w-100">
-		<div class="org-chart w-100">
+	<div class="pg-orgchart">
+		<div class="org-chart">
 			<ul class="">
-				<li>
+				<li class="parent-node">
 					<hyr-chart-unit [node]="node"></hyr-chart-unit>
 				</li>
 			</ul>

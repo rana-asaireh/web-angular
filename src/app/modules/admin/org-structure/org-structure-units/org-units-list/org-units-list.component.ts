@@ -23,8 +23,8 @@ export class OrgUnitsListComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.orgStructId = this.route.snapshot.params.id;
-		const getItem = this.orgStructureService.getItem('6016aad8ae7578003d8fb040');
-		const unitsList = this.orgUnitsList.get();
+		const getItem = this.orgStructureService.getItem(this.orgStructId);
+		const unitsList = this.orgUnitsList.get(this.orgStructId, { limit: 100 });
 
 		combineLatest([getItem, unitsList]).subscribe(([orgStructure, units]) => {
 			this.units = units;

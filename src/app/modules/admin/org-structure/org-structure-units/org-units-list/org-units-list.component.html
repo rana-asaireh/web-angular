@@ -1,5 +1,5 @@
 <div class="h-100 dark-shadow">
-	<div class="p-3 bg-white d-flex justify-content-between">
+	<div class="p-3 bg-white d-flex flex-column flex-lg-row justify-content-between">
 		<hyr-arrow-stepper class="w-100 text-capitalize fs-21" [steps]="levels"></hyr-arrow-stepper>
 		<div class="d-flex align-items-center">
 			<div class="mx-1">
@@ -41,7 +41,7 @@
 								*ngFor="let employee of unit.levels[i].approvers; let empIndex = index"
 								class="text-primary"
 							>
-								<span *ngIf="empIndex === 0">
+								<span class="ml-1" *ngIf="empIndex === 0">
 									{{ employee | fullName }}
 								</span>
 								<span *ngIf="empIndex > 0">
@@ -55,7 +55,7 @@
 								*ngFor="let employee of unit.levels[i].hiring_managers; let empIndex = index"
 								class="text-primary"
 							>
-								<span *ngIf="empIndex === 0">
+								<span class="ml-1" *ngIf="empIndex === 0">
 									{{ employee | fullName }}
 								</span>
 								<span *ngIf="empIndex > 0">
