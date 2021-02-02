@@ -10,7 +10,7 @@ const routes: Routes = [
 	{ path: '', component: OrgListComponent },
 	{ path: 'create', component: SubmitOrgStructureComponent, canActivate: [CreateGuard] },
 	{ path: 'update/:id', component: SubmitOrgStructureComponent, canActivate: [UpdateGuard] },
-	{ path: 'preview', component: OrgStructurePreviewComponent },
+	{ path: 'preview/:id', component: OrgStructurePreviewComponent },
 	{
 		path: 'units',
 		loadChildren: () =>

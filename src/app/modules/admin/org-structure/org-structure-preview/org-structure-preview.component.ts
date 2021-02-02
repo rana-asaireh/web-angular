@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { OrgStructureUnitsService } from '../org-structure-units/services/org-structure-units.service';
 
 @Component({
@@ -11,9 +12,10 @@ export class OrgStructurePreviewComponent implements OnInit {
 		children: [],
 	};
 
-	constructor(private unitsService: OrgStructureUnitsService) {}
+	constructor(private unitsService: OrgStructureUnitsService, private route: ActivatedRoute) {}
 
 	ngOnInit(): void {
+		console.log(this.route.snapshot.params);
 		this.unitsService.getTree().subscribe(result => {
 			this.node.children = result;
 			console.log(result);

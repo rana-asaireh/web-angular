@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 import { combineLatest } from 'rxjs';
 import { Level, Unit } from 'src/app/shared/models/org-structure';
 import { OrgStructureService } from '../../service/org-structure.service';
@@ -12,9 +13,16 @@ import { OrgStructureUnitsService } from '../services/org-structure-units.servic
 export class OrgUnitsListComponent implements OnInit {
 	units: Unit[] = [];
 	levels: Level[] = [];
-	constructor(private orgUnitsList: OrgStructureUnitsService, private orgStructureService: OrgStructureService) {}
+	orgStructId = '';
+	constructor(
+		private orgUnitsList: OrgStructureUnitsService,
+		private orgStructureService: OrgStructureService,
+		private router: Router,
+		private route: ActivatedRoute,
+	) {}
 
 	ngOnInit(): void {
+		this.orgStructId = this.route.snapshot.params.id;
 		const getItem = this.orgStructureService.getItem('6016aad8ae7578003d8fb040');
 		const unitsList = this.orgUnitsList.get();
 
@@ -22,5 +30,11 @@ export class OrgUnitsListComponent implements OnInit {
 			this.units = units;
 			this.levels = orgStructure.levels;
 		});
+	}
+	onEdit(): void {
+		this.router.navigate([`admin/org-structure/update/${this.orgStructId}`]);
+	}
+	onPreview(): void {
+		this.router.navigate([`admin/org-structure/preview/${this.orgStructId}`]);
 	}
 }

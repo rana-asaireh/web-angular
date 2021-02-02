@@ -3,7 +3,7 @@ import { Routes, RouterModule } from '@angular/router';
 import { OrgUnitsListGuard } from './guards/org-units-list.guard';
 import { OrgUnitsListComponent } from './org-units-list/org-units-list.component';
 
-const routes: Routes = [{ path: '', component: OrgUnitsListComponent, canActivate: [OrgUnitsListGuard] }];
+const routes: Routes = [{ path: ':id', component: OrgUnitsListComponent, canActivate: [OrgUnitsListGuard] }];
 
 @NgModule({
 	imports: [RouterModule.forChild(routes)],
