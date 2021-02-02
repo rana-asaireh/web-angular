@@ -47,7 +47,7 @@ export class CurrentUserService {
 		}
 		return permissions;
 	}
-	hasSuperAdminPermission(userPermissions: string[]) {
+	hasSuperAdminPermission(userPermissions: string[]): boolean {
 		return userPermissions.indexOf(ADMIN_ROLES.SUPER_ADMIN) > -1;
 	}
 
