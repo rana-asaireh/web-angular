@@ -87,7 +87,7 @@ const components = [
 		RouterModule,
 		DndModule,
 	],
-	providers: [NgbActiveModal, NgbAlert],
+	providers: [NgbActiveModal, NgbAlert, FullNamePipe],
 	exports: [...components, HeaderComponent, TranslateModule],
 })
 export class SharedModule {}

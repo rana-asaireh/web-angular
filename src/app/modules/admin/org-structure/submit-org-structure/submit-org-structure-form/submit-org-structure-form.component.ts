@@ -24,6 +24,7 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 	@Input() orgItemDetails: OrgStructure = {
 		name: '',
 		levels: [],
+		_id: '',
 	};
 
 	name: InputBase<string> = new TextBox({
