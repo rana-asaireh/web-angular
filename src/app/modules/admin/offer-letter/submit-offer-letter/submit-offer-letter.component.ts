@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { OfferLetterService } from '../service/offer-letter.service';
 import { ALERT_TYPES } from '../../../../shared/components/alert/alert.component';
+import { ActivatedRoute } from '@angular/router';
+import { OfferLetter } from '../../../../shared/models/offer-letter';
 
 @Component({
 	selector: 'hyr-submit-offer-letter',
@@ -12,26 +14,62 @@ export class SubmitOfferLetterComponent implements OnInit {
 	isLoading = false;
 	errorMsg = '';
 	successMsg = '';
+	offerLetterId: string | null = '';
 	alertType = ALERT_TYPES.SUCCESS;
-	constructor(private offerLetterService: OfferLetterService) {}
+	offerLetterItemDetails: OfferLetter = {
+		_id: '',
+		name: '',
+		content: '',
+	};
+	constructor(private offerLetterService: OfferLetterService, private activatedRoute: ActivatedRoute) {
+		// Get offer letter id
+		this.offerLetterId = this.activatedRoute.snapshot.paramMap.get('id');
+	}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		if (this.offerLetterId) {
+			this.action = 'update';
+			this.getOfferLetterDetails();
+		}
+	}
+
+	getOfferLetterDetails(): void {
+		// get offer letter details
+		this.offerLetterService.getItem(this.offerLetterId).subscribe(
+			(data: OfferLetter) => {
+				this.offerLetterItemDetails = data;
+			},
+			() => {},
+		);
+	}
 
 	submitOfferLetterForm(offerLetterData: any): void {
 		this.isLoading = true;
 		this.errorMsg = '';
 		this.successMsg = '';
 
-		this.offerLetterService.create(offerLetterData).subscribe(
-			data => {
-				console.log(data);
-				this.successMsg = 'settings.offer_settings.new_offer_letter_added_successfully';
-				this.isLoading = false;
-			},
-			error => {
-				this.isLoading = false;
-				this.errorMsg = error?.error?.message;
-			},
-		);
+		if (this.action === 'create') {
+			this.offerLetterService.create(offerLetterData).subscribe(
+				() => {
+					this.successMsg = 'settings.offer_settings.new_offer_letter_added_successfully';
+					this.isLoading = false;
+				},
+				error => {
+					this.isLoading = false;
+					this.errorMsg = error?.error?.message;
+				},
+			);
+		} else {
+			this.offerLetterService.update(offerLetterData, this.offerLetterId).subscribe(
+				() => {
+					this.successMsg = 'settings.offer_settings.offer_letter_updated_successfully';
+					this.isLoading = false;
+				},
+				error => {
+					this.isLoading = false;
+					this.errorMsg = error?.error?.message;
+				},
+			);
+		}
 	}
 }

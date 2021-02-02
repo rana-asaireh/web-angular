@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 // @ts-ignore
 import * as ClassicEditor from '../../scripts/ckeditor.js';
 import { ChangeEvent } from '@ckeditor/ckeditor5-angular';
@@ -8,9 +8,11 @@ import { ChangeEvent } from '@ckeditor/ckeditor5-angular';
 	templateUrl: './editor.component.html',
 	styleUrls: ['./editor.component.scss'],
 })
-export class EditorComponent implements OnInit {
+export class EditorComponent implements OnInit, OnChanges {
 	public Editor = ClassicEditor;
 	@Output() changed = new EventEmitter<any>();
+	@Input() editorData = '';
+	data = '';
 	@Input() editorConfig = {
 		toolbar: {
 			items: ['bold', 'italic', 'underline', 'bulletedList', 'insertTable', 'alignment'],
@@ -26,6 +28,7 @@ export class EditorComponent implements OnInit {
 	constructor() {}
 
 	ngOnInit(): void {}
+	ngOnChanges(): void {}
 
 	// emit change input event with the new content
 	inputChanged({ editor }: ChangeEvent): void {

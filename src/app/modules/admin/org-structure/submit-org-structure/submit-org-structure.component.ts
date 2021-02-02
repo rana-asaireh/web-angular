@@ -31,12 +31,12 @@ export class SubmitOrgStructureComponent implements OnInit {
 	ngOnInit(): void {
 		if (this.orgItemId) {
 			this.action = 'update';
-			this.getEvaluationFormDetails();
+			this.getOrgStructureDetails();
 		}
 	}
 
-	getEvaluationFormDetails(): void {
-		// get evaluation form details
+	getOrgStructureDetails(): void {
+		// get org structure item details
 		this.orgStructureService.getItem(this.orgItemId).subscribe(
 			(data: OrgStructure) => {
 				this.orgItemDetails = data;
