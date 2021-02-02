@@ -136,7 +136,7 @@
 		},
 		"org_structure": {
 			"select_type_of_org": "Select Type Of Organization",
-			"project_based_structure": "Project Based Structure",
+			"project_based_structure": "Org Structure List",
 			"create_new_org_structure": "Create New Organization Structure",
 			"update_org_structure": "Update Organization Structure",
 			"name_of_org_structure": "Name Of Organization",
@@ -150,6 +150,18 @@
 			"delete_form_success": "{{form}} was deleted successfully",
 			"new_org_structure_form_added_successfully": "New organization form has been added successfully.",
 			"org_structure_form_updated_successfully": "Organization form has been updated successfully."
+		},
+		"offer_settings": {
+			"create_new_offer_letter": "Create New Offer Letter",
+			"update_offer_letter": "Update Offer Letter",
+			"name_offer_letter": "Name of Offer Letter",
+			"offer_letter": "Offer Letter",
+			"save": "Save",
+			"update": "Update",
+			"list_of_variables": "List of Variables",
+			"new_offer_letter_added_successfully": "New offer letter has been added successfully.",
+			"offer_letter_updated_successfully": "offer letter has been added successfully.",
+			"print": "Print"
 		}
 	},
 	"others": {

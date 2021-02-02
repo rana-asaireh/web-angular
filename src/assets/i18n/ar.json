@@ -160,6 +160,18 @@
 			"delete_form_success": "{{form}} تم حذف بنجاح",
 			"new_org_structure_form_added_successfully": "تمت اضافة مؤسسة جديدة بنجاح",
 			"org_structure_form_updated_successfully": "تم تحديث المؤسسة بنجاح"
+		},
+		"offer_settings": {
+			"create_new_offer_letter": "انشاء رسالة عرض جديدة",
+			"update_offer_letter": "تحديث رسالة العرض",
+			"name_offer_letter": "اسم رسالة العرض",
+			"offer_letter": "رسالة العرض",
+			"save": "حفظ",
+			"update": "تحديث",
+			"list_of_variables": "قائمة المتغيرات",
+			"new_offer_letter_added_successfully": "تمت اضافة رسالة عرض جديد بنجاح",
+			"offer_letter_updated_successfully": "تم تحديث رسالة العرض بنجاح",
+			"print": "طباعة"
 		}
 	},
 	"forget_password": {

@@ -21,6 +21,8 @@ export const ADMIN_ROLES = {
 	ORG_STRUCTURE_DELETE: 'orgStructures_delete',
 	EVALUATION_FORM_CREATE: 'evaluationForm_create',
 	EVALUATION_FORM_UPDATE: 'evaluationForm_update',
+	OFFER_LETTER_CREATE: 'offerLetter_create',
+	OFFER_LETTER_UPDATE: 'offerLetter_update',
 };
 
 export const PAGINATION_INITIALS = {

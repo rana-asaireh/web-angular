@@ -145,6 +145,16 @@ export class LeftNavService {
 						],
 					},
 					{
+						title: 'Offer Settings',
+						link: '/admin/offer-letter',
+						children: [
+							{
+								title: 'Offer Letter',
+								link: '/admin/offer-letter',
+							},
+						],
+					},
+					{
 						title: 'Logo and Theme',
 						link: '/admin/settings/theme',
 					},

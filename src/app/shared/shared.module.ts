@@ -11,6 +11,8 @@ import { NgxIntlTelInputModule } from 'ngx-intl-tel-input';
 import { AlertComponent } from './components/alert/alert.component';
 import { ArrowStepperComponent } from './components/arrow-stepper/arrow-stepper.component';
 import { FooterComponent } from './components/footer/footer.component';
+import { CKEditorModule } from '@ckeditor/ckeditor5-angular';
+
 import {
 	ButtonComponent,
 	CheckboxComponent,
@@ -39,6 +41,7 @@ import { ToastsContainerComponent } from './components/toast/toast.component';
 import { UserCardComponent } from './components/user-card/user-card.component';
 import { FullNamePipe } from './pipes/full-name.pipe';
 import { BoxCardComponent } from './components/box-card/box-card.component';
+import { EditorComponent } from './components/editor/editor.component';
 
 const components = [
 	TextBoxComponent,
@@ -73,7 +76,7 @@ const components = [
 ];
 
 @NgModule({
-	declarations: [components],
+	declarations: [components, EditorComponent],
 	imports: [
 		CommonModule,
 		FormsModule,
@@ -86,8 +89,9 @@ const components = [
 		NgxIntlTelInputModule,
 		RouterModule,
 		DndModule,
+		CKEditorModule,
 	],
 	providers: [NgbActiveModal, NgbAlert],
-	exports: [...components, HeaderComponent, TranslateModule],
+	exports: [...components, HeaderComponent, TranslateModule, EditorComponent],
 })
 export class SharedModule {}

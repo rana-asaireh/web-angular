@@ -139,6 +139,14 @@ export const apiPaths = {
 			delete: `${environment.apiPath}/org-structures/{id}`,
 			units: `${environment.apiPath}/org-structure-units`,
 		},
+		offerSettings: {
+			getAll: `${environment.apiPath}/offer-letters/`,
+			create: `${environment.apiPath}/offer-letters/`,
+			getItem: `${environment.apiPath}/offer-letters/{id}`,
+			update: `${environment.apiPath}/offer-letters/{id}`,
+			delete: `${environment.apiPath}/offer-letters/{id}`,
+			getVariables: `${environment.apiPath}/offer-letter-variables/`,
+		},
 	},
 	files: {
 		upload: environment.apiPath + '/files/',

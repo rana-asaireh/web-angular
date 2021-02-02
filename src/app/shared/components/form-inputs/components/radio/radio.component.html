@@ -1,4 +1,4 @@
-<div class="form-check" [formGroup]="form">
+<div class="form-check container-radio" [formGroup]="form">
 	<input
 		class="form-check-input"
 		type="radio"
@@ -10,6 +10,6 @@
 		aria-label="radio"
 	/>
 	<label class="form-check-label" [for]="input['key']">
-		{{ input['label'] | translate}}
+		{{ input['label'] | translate }}
 	</label>
 </div>
