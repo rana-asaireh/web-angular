@@ -15,7 +15,7 @@ export class StandardEvaluationFormComponent implements OnInit, OnChanges {
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.categories && this.categories) {
-			for (let category of this.categories) {
+			for (const category of this.categories) {
 				const catFormGroup = new FormGroup({});
 				this.form.addControl(category.name, catFormGroup);
 			}
