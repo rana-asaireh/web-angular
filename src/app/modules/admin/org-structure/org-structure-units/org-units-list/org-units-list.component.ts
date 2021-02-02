@@ -75,26 +75,17 @@ export class OrgUnitsListComponent implements OnInit {
 		modalReference.componentInstance.body = this.translate.instant(
 			'settings.org_structure.delete_unit_confirmation_body',
 		);
-		modalReference.result.then(
-			() => {
-				this.loading = true;
-				this.orgStructureUnitsService.deleteUnit(unit).subscribe(() => {
-					this.loading = false;
-					this.toastService.show(this.translate.instant('settings.org_structure.unit.deleted_successfully'), {
-						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					});
-					this.loadUnits();
-				});
-			},
-			error => {
+		modalReference.result.then(() => {
+			this.loading = true;
+			this.orgStructureUnitsService.deleteUnit(unit).subscribe(() => {
 				this.loading = false;
-				this.toastService.show(this.translate.instant(error.message), {
-					classname: 'bg-danger text-light',
+				this.toastService.show(this.translate.instant('settings.org_structure.unit.deleted_successfully'), {
+					classname: 'bg-success text-light',
 					delay: TOAST_DEFAULT_DELAY,
 				});
-			},
-		);
+				this.loadUnits();
+			});
+		});
 	}
 
 	loadUnits() {
