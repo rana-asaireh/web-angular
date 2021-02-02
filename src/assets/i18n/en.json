@@ -145,6 +145,9 @@
 			"num_of_levels": "Number Of Levels",
 			"create": "Create New Organization",
 			"update": "Update Organization",
+			"name": "Name",
+			"Actions": "Actions",
+			"delete_form_success": "{{form}} was deleted successfully",
 			"new_org_structure_form_added_successfully": "New organization form has been added successfully.",
 			"org_structure_form_updated_successfully": "Organization form has been updated successfully."
 		}

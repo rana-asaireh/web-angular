@@ -11,6 +11,18 @@ export class OrgStructureService {
 	constructor(private http: HttpClient) {}
 
 	/**
+	 * get org structure list
+	 * @return Observable
+	 */
+	getAll(filter: {} = {}): Observable<any> {
+		return this.http.get(apiPaths.admin.orgStructure.getAll, { params: filter }).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	/**
 	 * get org structure item
 	 * @return Observable
 	 */
@@ -40,6 +52,18 @@ export class OrgStructureService {
 	 */
 	update(evaluationFormData: any, id: string | null): Observable<any> {
 		return this.http.put(apiPaths.admin.orgStructure.update.replace('{id}', id as string), evaluationFormData).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	/**
+	 * delete org structure
+	 * @return Observable
+	 */
+	delete(id: string): Observable<any> {
+		return this.http.delete(apiPaths.admin.orgStructure.delete.replace('{id}', id as string)).pipe(
 			map((data: any) => {
 				return data;
 			}),

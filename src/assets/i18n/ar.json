@@ -155,6 +155,9 @@
 			"num_of_levels": "عدد المستويات",
 			"create": "انشاء مؤسسة جديدة",
 			"update": "تحديث المؤسسة",
+			"name": "الاسم",
+			"Actions": "الاجراءات",
+			"delete_form_success": "{{form}} تم حذف بنجاح",
 			"new_org_structure_form_added_successfully": "تمت اضافة مؤسسة جديدة بنجاح",
 			"org_structure_form_updated_successfully": "تم تحديث المؤسسة بنجاح"
 		}

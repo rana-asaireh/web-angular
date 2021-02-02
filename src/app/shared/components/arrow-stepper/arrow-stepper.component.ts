@@ -6,6 +6,7 @@ import { Component, Input, OnInit } from '@angular/core';
 	styleUrls: ['./arrow-stepper.component.scss'],
 })
 export class ArrowStepperComponent implements OnInit {
+	@Input() subTitle = '';
 	@Input() steps: any;
 	constructor() {}
 
