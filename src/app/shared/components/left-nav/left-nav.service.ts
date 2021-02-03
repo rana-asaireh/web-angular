@@ -152,6 +152,10 @@ export class LeftNavService {
 								title: 'Offer Letter',
 								link: '/admin/offer-letter',
 							},
+							{
+								title: 'Offer Requisition',
+								link: '/admin/offer-requisition',
+							},
 						],
 					},
 					{

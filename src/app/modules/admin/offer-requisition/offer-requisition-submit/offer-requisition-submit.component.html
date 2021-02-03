@@ -1,0 +1,14 @@
+<div class="h-100 light-shadow bg-white">
+	<header class="page-head">
+		<span class="text-capitalize">{{ 'Offer requisition' | translate }}</span>
+	</header>
+	<hyr-offer-requisition-submit-form
+		(formSubmitted)="submitOrgStructureForm($event)"
+		[action]="action"
+		[alertType]="alertType"
+		[isLoading]="isLoading"
+		[errorMsg]="errorMsg"
+		[successMsg]="successMsg"
+		[orgItemDetails]="orgItemDetails"
+	></hyr-offer-requisition-submit-form>
+</div>
