@@ -1,29 +1,29 @@
 <div class="categories-list pr-4">
-    <header class="gray-text-600 font-weight-bold fs-14 mb-3">
-        {{'settings.evaluation_form.select_category' | translate}}
-    </header>
-    <form [formGroup]="formGroup">
+	<header class="gray-text-600 font-weight-bold fs-14 mb-3 py-2">
+		{{ 'settings.evaluation_form.select_category' | translate }}
+	</header>
+	<form [formGroup]="formGroup">
+		<!--Modal to add category name-->
+		<ng-template #content let-modal>
+			<hyr-add-category-form (newCategoryAdded)="addNewCategory($event)"> </hyr-add-category-form>
+		</ng-template>
 
-        <!--Modal to add category name-->
-        <ng-template #content let-modal>
-            <hyr-add-category-form
-                (newCategoryAdded)="addNewCategory($event)">
-            </hyr-add-category-form>
-        </ng-template>
-
-        <div *ngFor="let category of categoryListArrayForm?.controls; let index = index">
-            <hyr-form-input [controlName]="'name'"
-                            [input]="categoriesList[index]"
-                            (checkboxUpdated)="categoryItemClicked($event)"
-                            [fGroupName]="'category'"
-                            [form]="getCategoryItem(index)">
-            </hyr-form-input>
-        </div>
-        <hyr-button icon="add"
-                    label="settings.evaluation_form.add_new"
-                    classes="w-100 fs-14 light-shadow text-primary"
-                    (clicked)="openAddCategoryModal(content)"
-        >
-        </hyr-button>
-    </form>
+		<div *ngFor="let category of categoryListArrayForm?.controls; let index = index">
+			<hyr-form-input
+				[controlName]="'name'"
+				[input]="categoriesList[index]"
+				(checkboxUpdated)="categoryItemClicked($event)"
+				[fGroupName]="'category'"
+				[form]="getCategoryItem(index)"
+			>
+			</hyr-form-input>
+		</div>
+		<hyr-button
+			icon="add"
+			label="settings.evaluation_form.add_new"
+			classes="w-100 fs-14 light-shadow text-primary"
+			(clicked)="openAddCategoryModal(content)"
+		>
+		</hyr-button>
+	</form>
 </div>
