@@ -1,1 +1,27 @@
-<p>internal-benchmarking-table works!</p>
+<div class="bg-white h-100 p-4">
+	<table class="table">
+		<tr class="">
+			<th
+				*ngFor="let salaryScaleLevel of salaryScaleLevels"
+				scope="col"
+				class="text-headings page-heading-bg-color border-bottom border-primary border-top-0"
+			>
+				{{ salaryScaleLevel.name }}
+			</th>
+			<th scope="col" class="text-headings fixed-th-bg-color border-bottom border-primary border-top-0">
+				{{ 'settings.salary_scale_levels.basic' | translate }}
+			</th>
+			<th scope="col" class="text-headings fixed-th-bg-color border-bottom border-primary border-top-0">
+				{{ 'settings.salary_scale_levels.allowances' | translate }}
+			</th>
+			<th scope="col" class="text-headings fixed-th-bg-color border-bottom border-primary border-top-0">
+				{{ 'settings.salary_scale_levels.gross' | translate }}
+			</th>
+		</tr>
+		<tbody>
+			<tr *ngFor="let row of tableRows">
+				<td *ngFor="let tableDivision of row">{{ tableDivision }}</td>
+			</tr>
+		</tbody>
+	</table>
+</div>

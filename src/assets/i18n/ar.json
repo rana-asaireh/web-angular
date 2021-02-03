@@ -201,6 +201,12 @@
 			"update_salary_scale": "تحديث مقياس الراتب",
 			"salary_scale_updated_successfully": "تم تحديث مقياس الراتب بنجاح",
 			"level": "المستوى"
+		},
+		"salary_scale_levels": {
+			"internal_benchmarking": "قياس الأداء الداخلي",
+			"basic": "أساسي (بالدولار الأمريكي)",
+			"allowances": "البدلات (بالدولار الأمريكي)",
+			"gross": "الإجمالي (بالدولار الأمريكي)"
 		}
 	},
 	"forget_password": {

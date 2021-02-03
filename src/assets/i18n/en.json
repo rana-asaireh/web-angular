@@ -197,6 +197,12 @@
 			"update_salary_scale": "Update Salary Scale",
 			"salary_scale_updated_successfully": "Salary Scale has been updated successfully",
 			"level": "Level"
+		},
+		"salary_scale_levels": {
+			"internal_benchmarking": "Internal Benchmarking",
+			"basic": "Basic (USD)",
+			"allowances": "Allowances (USD)",
+			"gross": "Gross (USD)"
 		}
 	},
 	"others": {
