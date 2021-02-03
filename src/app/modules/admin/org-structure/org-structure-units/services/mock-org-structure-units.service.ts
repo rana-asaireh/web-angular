@@ -48,7 +48,7 @@ export class MockOrgStructureUnitsService extends OrgStructureUnitsService {
 		return tree;
 	}
 
-	get(): Observable<any> {
+	getOrgStructureUnits(): Observable<any> {
 		return this.getData().pipe(
 			map((response: any) => {
 				const list = response.docs;

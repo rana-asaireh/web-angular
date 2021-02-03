@@ -21,8 +21,8 @@
 		<hyr-button
 			type="button"
 			[classes]="'btn btn-primary text-capitalize p-2'"
-			label="settings.org_structure.add_new_unit"
-			routerLink="./submit"
+			label="settings.org_structure.unit.create_new"
+			(click)="openCreateOrgUnitPopup()"
 		>
 		</hyr-button>
 	</header>
@@ -32,7 +32,10 @@
 				<div class="col-12 col-lg-2 text-capitalize font-weight-bold border-right pr-0">
 					{{ level.name }}
 				</div>
-				<div *ngIf="unit && unit.levels && unit.levels[i]" class="col-12 col-lg-10 text-capitalize">
+				<div
+					*ngIf="unit && unit.levels && unit.levels[i]"
+					class="d-flex align-items-start col-12 col-lg-10 text-capitalize"
+				>
 					<div class="flex flex-column" *ngIf="unit.levels">
 						<span class="font-weight-bold">{{ unit.levels[i].name }}</span>
 						<div class="d-flex flex-column flex-lg-row" *ngIf="unit.levels">
@@ -64,6 +67,22 @@
 							</div>
 						</div>
 					</div>
+					<!-- edit if its the last unit in the last -->
+					<div
+						*ngIf="unit.levels[i] && !unit.levels[i + 1]"
+						class="ml-auto cursor-pointer"
+						(click)="openEditUnit(unit)"
+					>
+						<span class="px-2 py-1 material-icons fs-16">edit</span>
+					</div>
+					<!-- delete if its the last unit in the last -->
+					<div
+						*ngIf="unit.levels[i] && !unit.levels[i + 1]"
+						class="ml-2 cursor-pointer"
+						(click)="openDeleteUnit(unit)"
+					>
+						<span class="px-2 py-1 material-icons fs-16">delete</span>
+					</div>
 				</div>
 				<div *ngIf="unit.levels && !unit.levels[i]" class="cl-12 col-lg-10 text-capitalize">
 					{{ 'others.not_found' | translate }}
@@ -73,3 +92,4 @@
 		</div>
 	</div>
 </div>
+<hyr-spinner *ngIf="loading"></hyr-spinner>

@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 import { BehaviorSubject } from 'rxjs';
+import { ADMIN_ROLES } from '../../constants';
 import { UserData } from '../../models/user.model';
 import { LocalStorageService } from '../local-storage/local-storage.service';
 
@@ -46,10 +47,16 @@ export class CurrentUserService {
 		}
 		return permissions;
 	}
+	hasSuperAdminPermission(userPermissions: string[]): boolean {
+		return userPermissions.indexOf(ADMIN_ROLES.SUPER_ADMIN) > -1;
+	}
 
 	hasPermission(permission: string): boolean {
 		const userPermissions = this.getUserPermissions();
-		return userPermissions.indexOf(permission.toLocaleLowerCase()) > -1;
+		return (
+			userPermissions.indexOf(permission.toLocaleLowerCase()) > -1 ||
+			this.hasSuperAdminPermission(userPermissions)
+		);
 	}
 
 	/**

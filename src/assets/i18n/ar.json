@@ -101,7 +101,6 @@
 		"heading_color": "لون العناوين",
 		"text_color": "لون النصوص",
 		"change_logo": "تغير الشعار",
-
 		"roles": {
 			"create_label": "إنشاء دور",
 			"list.header_text": "الأدوار",
@@ -122,6 +121,7 @@
 			"select_category": "اختر التصنيف",
 			"add_new": "أضف جديد",
 			"excellent": "ممتاز",
+			"very_good": "جيد جداً",
 			"good": "جيد",
 			"fair": "مقبول",
 			"poor": "ضعيف",
@@ -142,7 +142,19 @@
 			"standard_form_label": "نموذج تقييم نموذجي",
 			"delete_form_modal_text": "هل انت متأكد من حذف {{form}}?",
 			"delete_form_success": "{{form}} تم حذف بنجاح",
-			"loading_failed_message": "حدث خطأ أثناء تحميل البيانات"
+			"loading_failed_message": "حدث خطأ أثناء تحميل البيانات",
+			"interview_form": "نموذج المقابلة",
+			"rating_scale": "مقياس التصنيف",
+			"abbr_excellent": "(م)",
+			"abbr_very_good": "(جج)",
+			"abbr_good": "(ج)",
+			"abbr_fair": "(مق)",
+			"abbr_poor": "(ض)",
+			"standard_evaluation_form_preview": "معاينة نموذج التقييم القياسي",
+			"exit_preview": "خروج من المعاينة",
+			"back": "رجوع",
+			"comments": "تعليقات",
+			"evaluation_form_preview": "معاينة نموذج التقييم"
 		},
 		"org_structure": {
 			"select_type_of_org": "اختر نوع المؤسسة",
@@ -159,7 +171,18 @@
 			"Actions": "الاجراءات",
 			"delete_form_success": "{{form}} تم حذف بنجاح",
 			"new_org_structure_form_added_successfully": "تمت اضافة مؤسسة جديدة بنجاح",
-			"org_structure_form_updated_successfully": "تم تحديث المؤسسة بنجاح"
+			"org_structure_form_updated_successfully": "تم تحديث المؤسسة بنجاح",
+			"unit.create_new": "انشاء وحدة جديدة",
+			"unit.name": "الاسم",
+			"unit.ogr_structure": "هيكلية المؤسسة",
+			"unit.levels": "المستويات",
+			"unit.parent": "الاب",
+			"unit.hiring_manager": "مدير التوظيف",
+			"unit.approvers": "الموافقون",
+			"unit.you_can_select_multiple": "تستطيع اختيار متعدد",
+			"delete_unit_confirmation_body": "هل أنت متأكد أنك تريد حذف هذه الوحدة؟",
+			"unit.deleted_successfully": "تم حذف الوحدة بنجاح",
+			"delete_unit_confirmation_header": "حذف وحدة"
 		}
 	},
 	"forget_password": {

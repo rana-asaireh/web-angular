@@ -8,6 +8,10 @@ import { SubmitOrgStructureFormComponent } from './submit-org-structure/submit-o
 import { ReactiveFormsModule } from '@angular/forms';
 import { OrgStructurePreviewComponent } from './org-structure-preview/org-structure-preview.component';
 import { ChartUnitComponent } from './org-structure-preview/chart-unit/chart-unit.component';
+import { OrgUnitsListComponent } from './org-structure-units/org-units-list/org-units-list.component';
+import { OrgUnitSubmitComponent } from './org-structure-units/org-unit-submit/org-unit-submit.component';
+import { OrgUnitSubmitFormComponent } from './org-structure-units/org-unit-submit/org-unit-submit-form/org-unit-submit-form.component';
+import { FullNamePipe } from 'src/app/shared/pipes/full-name.pipe';
 
 @NgModule({
 	declarations: [
@@ -16,7 +20,11 @@ import { ChartUnitComponent } from './org-structure-preview/chart-unit/chart-uni
 		SubmitOrgStructureFormComponent,
 		OrgStructurePreviewComponent,
 		ChartUnitComponent,
+		OrgUnitsListComponent,
+		OrgUnitSubmitComponent,
+		OrgUnitSubmitFormComponent,
 	],
+	providers: [FullNamePipe],
 	imports: [CommonModule, OrgStructureRoutingModule, SharedModule, ReactiveFormsModule],
 })
 export class OrgStructureModule {}

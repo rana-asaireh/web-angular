@@ -76,5 +76,12 @@ ngb-pagination {
 	color: var(--headings);
 	font-weight: bold;
 	width: 100%;
-	@extend .p-4;
+	@extend .p-4 !optional;
+}
+
+/* opacity */
+@for $i from 1 to 5 {
+	.opacity-#{$i} {
+		opacity: ($i * 0.2);
+	}
 }

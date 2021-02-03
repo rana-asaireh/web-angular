@@ -24,12 +24,7 @@
 					[hidFilter]="true"
 					(formSubmitted)="submitSearch($event)"
 				></hyr-search-bar>
-				<hyr-button
-					classes="btn-primary"
-					routerLink="./create"
-					label="settings.org_structure.create"
-					*ngIf="canCreate"
-				>
+				<hyr-button classes="btn-primary" routerLink="./create" label="unit.create_new" *ngIf="canCreate">
 				</hyr-button>
 			</div>
 		</div>
@@ -65,6 +60,9 @@
 								(clicked)="onPreview(orgItem._id)"
 								font="icomoon-org-view"
 								classes="w-100 fs-14 px-1 light-shadow text-primary"
+								font="icomoon-org-view"
+								classes="w-100 fs-14 px-1 light-shadow text-primary"
+								[routerLink]="'/admin/org-structure/unit-list/' + orgItem._id"
 							>
 							</hyr-button>
 						</div>
