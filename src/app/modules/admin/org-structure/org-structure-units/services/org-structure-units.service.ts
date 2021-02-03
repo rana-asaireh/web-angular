@@ -40,11 +40,11 @@ export class OrgStructureUnitsService {
 			}
 		}
 		for (const unit of tree) {
-			let currentunit = unit;
+			let currentUnit = unit;
 			unit.levels.push(unit);
-			while (currentunit.top_unit) {
-				unit.levels.push(currentunit.top_unit);
-				currentunit = currentunit.top_unit;
+			while (currentUnit.top_unit) {
+				unit.levels.push(currentUnit.top_unit);
+				currentUnit = currentUnit.top_unit;
 			}
 			unit.levels = unit.levels.reverse();
 			orderedTree.push(unit);
