@@ -3,3 +3,10 @@ export interface ScaleLevel {
 	name: string;
 	order: number;
 }
+
+export interface ScaleUnit {
+	level?: string;
+	parent?: string;
+	name?: string;
+	levels?: ScaleUnit[];
+}

@@ -1,0 +1,40 @@
+export function treeParser(arr: any): any[] {
+	const tree = [];
+	const mappedArr = {};
+	const orderedTree = [];
+	let arrElem;
+	let mappedElem;
+
+	// First map the nodes of the array to an object -> create a hash table.
+	for (let i = 0, len = arr.length; i < len; i++) {
+		arrElem = arr[i];
+		mappedArr[arrElem._id] = arrElem;
+		mappedArr[arrElem._id].levels = [];
+	}
+
+	for (const id in mappedArr) {
+		if (mappedArr.hasOwnProperty(id)) {
+			mappedElem = mappedArr[id];
+			// If the element is not at the root level, add it to its parent array of children.
+			if (mappedElem.parent) {
+				mappedArr[mappedElem._id].top_unit = mappedArr[mappedElem.parent];
+				tree.push(mappedElem);
+			}
+			// If the element is at the root level, add it to first level elements array.
+			else {
+				tree.push(mappedElem);
+			}
+		}
+	}
+	for (const unit of tree) {
+		let currentunit = unit;
+		unit.levels.push(unit);
+		while (currentunit.top_unit) {
+			unit.levels.push(currentunit.top_unit);
+			currentunit = currentunit.top_unit;
+		}
+		unit.levels = unit.levels.reverse();
+		orderedTree.push(unit);
+	}
+	return orderedTree.reverse();
+}

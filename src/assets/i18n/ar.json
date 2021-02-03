@@ -188,7 +188,10 @@
 			"delete_form_success": "{{form}} تم حذف بنجاح",
 			"update_salary_scale": "تحديث مقياس الراتب",
 			"salary_scale_updated_successfully": "تم تحديث مقياس الراتب بنجاح",
-			"level": "المستوى"
+			"level": "المستوى",
+			"units": "الوحدات",
+			"salary_scale_structures": "نماذج مستوى الأجور",
+			"add_new_structure": "أضف نموذج جديد"
 		}
 	},
 	"forget_password": {

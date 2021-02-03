@@ -183,7 +183,10 @@
 			"delete_form_success": "{{form}} was deleted successfully",
 			"update_salary_scale": "Update Salary Scale",
 			"salary_scale_updated_successfully": "Salary Scale has been updated successfully",
-			"level": "Level"
+			"level": "Level",
+			"units": "units",
+			"salary_scale_structures": "Salary scale structures",
+			"add_new_structure": "add new structure"
 		}
 	},
 	"others": {
