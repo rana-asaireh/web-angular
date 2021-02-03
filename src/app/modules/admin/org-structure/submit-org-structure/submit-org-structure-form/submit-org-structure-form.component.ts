@@ -15,7 +15,6 @@ import { ALERT_TYPES } from '../../../../../shared/components/alert/alert.compon
 export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 	formGroup: FormGroup = new FormGroup({});
 	@Output() formSubmitted = new EventEmitter<any>();
-	criteriaFormsList = { name: '', categories: [] as any };
 	@Input() alertType = ALERT_TYPES.SUCCESS;
 	@Input() isLoading = false;
 	@Input() errorMsg = '';

@@ -26,6 +26,11 @@
 			}
 		}
 	}
+
+	&.xlg {
+		width: 43px;
+		height: 43px;
+	}
 }
 ​
 /* Hide the browser's default radio button */
@@ -74,9 +79,4 @@
 	height: 8px;
 	border-radius: 50%;
 	background: white;
-}
-
-.big-square-radio {
-	width: 43px;
-	height: 43px;
 }

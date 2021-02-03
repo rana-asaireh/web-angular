@@ -21,6 +21,9 @@ export const ADMIN_ROLES = {
 	ORG_STRUCTURE_DELETE: 'orgStructures_delete',
 	EVALUATION_FORM_CREATE: 'evaluationForm_create',
 	EVALUATION_FORM_UPDATE: 'evaluationForm_update',
+	OFFER_LETTER_CREATE: 'offerLetter_create',
+	OFFER_LETTER_UPDATE: 'offerLetter_update',
+	OFFER_LETTER_DELETE: 'offerLetter_delete',
 	ORG_STRUCTURES_UNIT_LIST: 'orgStructureUnits_list',
 };
 
@@ -69,3 +72,4 @@ export const DROPDOWN_VALUES_SECTION_TYPES = {
 };
 
 export const TOAST_DEFAULT_DELAY = 5000;
+export const REDIRECT_AFTER_TIME = 2000;

@@ -149,7 +149,7 @@
 		},
 		"org_structure": {
 			"select_type_of_org": "Select Type Of Organization",
-			"project_based_structure": "Project Based Structure",
+			"project_based_structure": "Org Structure List",
 			"create_new_org_structure": "Create New Organization Structure",
 			"update_org_structure": "Update Organization Structure",
 			"name_of_org_structure": "Name Of Organization",
@@ -179,6 +179,21 @@
 			"delete_unit_confirmation_header": "Delete unit",
 			"unit.deleted_successfully": "Unit Deleted Successfully",
 			"unit.updated_successfully": "Unit Updated Successfully"
+		},
+		"offer_settings": {
+			"create_new_offer_letter": "Create New Offer Letter",
+			"update_offer_letter": "Update Offer Letter",
+			"name_offer_letter": "Name of Offer Letter",
+			"offer_letter": "Offer Letter",
+			"save": "Save",
+			"update": "Update",
+			"list_of_variables": "List of Variables",
+			"new_offer_letter_added_successfully": "New offer letter has been added successfully.",
+			"offer_letter_updated_successfully": "Offer letter has been updated successfully.",
+			"print": "Print",
+			"loading_failed_message": "failed to load content",
+			"delete_form_modal_text": "are you sure you want to delete {{form}}?",
+			"delete_form_success": "{{form}} was deleted successfully"
 		}
 	},
 	"others": {

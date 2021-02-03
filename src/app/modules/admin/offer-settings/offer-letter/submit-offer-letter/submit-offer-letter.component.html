@@ -1,0 +1,15 @@
+<div class="h-100 light-shadow bg-white">
+	<header class="page-head">
+		<span *ngIf="action === 'create'">{{ 'settings.offer_settings.create_new_offer_letter' | translate }}</span>
+		<span *ngIf="action === 'update'">{{ 'settings.offer_settings.update_offer_letter' | translate }}</span>
+	</header>
+	<hyr-submit-offer-letter-form
+		[action]="action"
+		[isLoading]="isLoading"
+		[errorMsg]="errorMsg"
+		[successMsg]="successMsg"
+		[offerLetterItemDetails]="offerLetterItemDetails"
+		(formSubmitted)="submitOfferLetterForm($event)"
+	>
+	</hyr-submit-offer-letter-form>
+</div>

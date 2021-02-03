@@ -91,7 +91,6 @@ export class OrgListComponent implements OnInit {
 	}
 
 	onDelete(id: string, orgName: string): void {
-		// TODO:: will be implemented later
 		this.deleteModal(id, orgName);
 	}
 

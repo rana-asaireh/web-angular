@@ -145,6 +145,34 @@ export class LeftNavService {
 						],
 					},
 					{
+						title: 'Offer Settings',
+						link: '/admin/offer-settings',
+						children: [
+							{
+								title: 'Offer Letter',
+								link: '/admin/offer-settings/offer-letter',
+							},
+							{
+								title: 'Salary Scale',
+								link: '/admin/offer-settings/salary-scale',
+								children: [
+									{
+										title: 'Salary Scale Structure ',
+										link: '/admin/offer-settings/salary-scale',
+									},
+									{
+										title: 'Internal Benchmarking',
+										link: '/admin/offer-settings/salary-scale/internal-benchmarking',
+									},
+									{
+										title: 'Salary Range',
+										link: '/admin/offer-settings/salary-scale/salary-range',
+									},
+								],
+							},
+						],
+					},
+					{
 						title: 'Logo and Theme',
 						link: '/admin/settings/theme',
 					},
