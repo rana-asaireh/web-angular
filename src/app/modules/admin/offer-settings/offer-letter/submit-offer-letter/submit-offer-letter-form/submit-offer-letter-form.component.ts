@@ -1,11 +1,11 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { InputBase } from '../../../../../shared/components/form-inputs/input-base';
-import { TextBox } from '../../../../../shared/components/form-inputs/components/text-box/text-box';
-import { ALERT_TYPES } from '../../../../../shared/components/alert/alert.component';
-import { InputsGeneratorService } from '../../../../../shared/components/form-inputs/services/inputs-generator.service';
+import { InputBase } from '../../../../../../shared/components/form-inputs/input-base';
+import { TextBox } from '../../../../../../shared/components/form-inputs/components/text-box/text-box';
+import { ALERT_TYPES } from '../../../../../../shared/components/alert/alert.component';
+import { InputsGeneratorService } from '../../../../../../shared/components/form-inputs/services/inputs-generator.service';
 import { OfferLetterService } from '../../service/offer-letter.service';
-import { OfferLetter, OfferLetterVariables } from '../../../../../shared/models/offer-letter';
+import { OfferLetter, OfferLetterVariables } from '../../../../../../shared/models/offer-letter';
 
 @Component({
 	selector: 'hyr-submit-offer-letter-form',

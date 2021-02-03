@@ -4,35 +4,27 @@ import { By } from '@angular/platform-browser';
 import { RouterTestingModule } from '@angular/router/testing';
 import { TranslateTestingModule } from 'ngx-translate-testing';
 import { SharedModule } from 'src/app/shared/shared.module';
-import { EvaluationFormService } from '../service/evaluation-form.service';
-import { MockEvaluationFormsService } from '../service/mock-evaluation-forms';
 
-import { EvaluationFormsListComponent } from './evaluation-forms-list.component';
+import { OfferLettersListComponent } from './offer-letters-list.component';
 
 describe('EvaluationFormsListComponent', () => {
-	let component: EvaluationFormsListComponent;
-	let fixture: ComponentFixture<EvaluationFormsListComponent>;
+	let component: OfferLettersListComponent;
+	let fixture: ComponentFixture<OfferLettersListComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			providers: [
-				{
-					provide: EvaluationFormService,
-					useClass: MockEvaluationFormsService,
-				},
-			],
 			imports: [
 				HttpClientModule,
 				SharedModule,
 				RouterTestingModule,
 				TranslateTestingModule.withTranslations('en', require('src/assets/i18n/en.json')),
 			],
-			declarations: [EvaluationFormsListComponent],
+			declarations: [OfferLettersListComponent],
 		}).compileComponents();
 	});
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(EvaluationFormsListComponent);
+		fixture = TestBed.createComponent(OfferLettersListComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});

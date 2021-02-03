@@ -9,9 +9,9 @@ import { ALERT_TYPES } from 'src/app/shared/components/alert/alert.component';
 import { Router } from '@angular/router';
 import { OfferLetterService } from '../service/offer-letter.service';
 
-import { CurrentUserService } from '../../../../shared/services/current-user/current-user.service';
-import { OfferLetters } from '../../../../shared/models/offer-letter';
-import { ModalComponent } from '../../../../shared/components/modal/modal.component';
+import { CurrentUserService } from '../../../../../shared/services/current-user/current-user.service';
+import { OfferLetters } from '../../../../../shared/models/offer-letter';
+import { ModalComponent } from '../../../../../shared/components/modal/modal.component';
 import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
@@ -68,7 +68,7 @@ export class OfferLettersListComponent implements OnInit {
 	}
 
 	onEdit(id: string): void {
-		this.router.navigate([`admin/offer-letter/update/${id}`]);
+		this.router.navigate([`admin/offer-settings/offer-letter/update/${id}`]);
 	}
 
 	submitSearch({ query }: any): void {

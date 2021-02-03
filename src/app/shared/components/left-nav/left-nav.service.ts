@@ -146,11 +146,11 @@ export class LeftNavService {
 					},
 					{
 						title: 'Offer Settings',
-						link: '/admin/offer-letter',
+						link: '/admin/offer-settings',
 						children: [
 							{
 								title: 'Offer Letter',
-								link: '/admin/offer-letter',
+								link: '/admin/offer-settings/offer-letter',
 							},
 						],
 					},

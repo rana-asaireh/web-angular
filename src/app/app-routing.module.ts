@@ -33,9 +33,9 @@ const routes: Routes = [
 					import('./modules/admin/evaluation-form/evaluation-form.module').then(m => m.EvaluationFormModule),
 			},
 			{
-				path: 'offer-letter',
+				path: 'offer-settings',
 				loadChildren: () =>
-					import('./modules/admin/offer-letter/offer-letter.module').then(m => m.OfferLetterModule),
+					import('./modules/admin/offer-settings/offer-settings.module').then(m => m.OfferSettingsModule),
 			},
 		],
 	},
