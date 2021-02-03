@@ -103,10 +103,6 @@ export class OfferLettersListComponent implements OnInit {
 	}
 
 	onDelete(form: any): void {
-		this.deleteModal(form);
-	}
-
-	deleteModal(form: any): void {
 		const name = form.name;
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 
