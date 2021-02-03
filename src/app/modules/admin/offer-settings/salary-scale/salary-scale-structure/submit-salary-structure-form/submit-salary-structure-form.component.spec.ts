@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { SubmitOrgStructureFormComponent } from './submit-org-structure-form.component';
+import { SubmitSalaryStructureFormComponent } from './submit-salary-structure-form.component';
 import { HttpClientModule } from '@angular/common/http';
-import { SharedModule } from '../../../../../shared/shared.module';
+import { SharedModule } from '../../../../../../shared/shared.module';
 import { RouterTestingModule } from '@angular/router/testing';
 import { TranslateTestingModule } from 'ngx-translate-testing';
 
-describe('SubmitOrgStructureFormComponent', () => {
-	let component: SubmitOrgStructureFormComponent;
-	let fixture: ComponentFixture<SubmitOrgStructureFormComponent>;
+describe('SubmitSalaryStructureFormComponent', () => {
+	let component: SubmitSalaryStructureFormComponent;
+	let fixture: ComponentFixture<SubmitSalaryStructureFormComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [SubmitOrgStructureFormComponent],
+			declarations: [SubmitSalaryStructureFormComponent],
 			imports: [
 				HttpClientModule,
 				SharedModule,
@@ -23,18 +23,11 @@ describe('SubmitOrgStructureFormComponent', () => {
 	});
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(SubmitOrgStructureFormComponent);
+		fixture = TestBed.createComponent(SubmitSalaryStructureFormComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});
 
-	// it('should add ', fakeAsync(() => {
-	//   component.ngOnInit();
-	//   tick();
-	//   component.addLevel()
-	//   const pagination: HTMLSelectElement = fixture.debugElement.query(By.css('form-group')).nativeElement;
-	//   expect(pagination).toBeTruthy();
-	// }));
 	it('should create', () => {
 		expect(component).toBeTruthy();
 	});
