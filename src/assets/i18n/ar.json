@@ -186,8 +186,8 @@
 			"loading_failed_message": "حدث خطأ أثناء تحميل البيانات",
 			"delete_form_modal_text": "هل انت متأكد من حذف {{form}}?",
 			"delete_form_success": "{{form}} تم حذف بنجاح",
-			"create_salary_scale": "انشاء مقياس راتب",
 			"update_salary_scale": "تحديث مقياس الراتب",
+			"salary_scale_updated_successfully": "تم تحديث مقياس الراتب بنجاح",
 			"level": "المستوى"
 		}
 	},
