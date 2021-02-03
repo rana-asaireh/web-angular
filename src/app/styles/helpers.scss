@@ -77,4 +77,5 @@ ngb-pagination {
 	font-weight: bold;
 	width: 100%;
 	@extend .p-4;
+	border-bottom: $border;
 }

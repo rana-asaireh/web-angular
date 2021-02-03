@@ -180,7 +180,10 @@
 			"print": "Print",
 			"loading_failed_message": "failed to load content",
 			"delete_form_modal_text": "are you sure you want to delete {{form}}?",
-			"delete_form_success": "{{form}} was deleted successfully"
+			"delete_form_success": "{{form}} was deleted successfully",
+			"create_salary_scale": "Create Salary Scale",
+			"update_salary_scale": "Update Salary Scale",
+			"level": "Level"
 		}
 	},
 	"others": {
