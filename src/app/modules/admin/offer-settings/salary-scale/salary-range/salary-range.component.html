@@ -1,6 +1,17 @@
-<div class="h-100 light-shadow">
-	<header class="page-head"></header>
-	<div class="p-2">
-		<hyr-salary-range-table></hyr-salary-range-table>
+<div class="h-100 light-shadow bg-white">
+	<header class="page-head">
+		<h2 class="fs-20 m-0">
+			{{ 'Salary Range' | translate }}
+		</h2>
+		<hyr-button
+			type="button"
+			[classes]="'btn btn-primary'"
+			label="settings.org_structure_structure.create_new"
+			(click)="openAddRangePopup()"
+		>
+		</hyr-button>
+	</header>
+	<div class="p-3">
+		<hyr-salary-range-table [columns]="columns" [rows]="[]"></hyr-salary-range-table>
 	</div>
 </div>

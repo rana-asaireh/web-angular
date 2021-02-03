@@ -1,4 +1,8 @@
 import { Component, OnInit } from '@angular/core';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TableColumn, TableRow } from 'src/app/shared/models/table.model';
+import { SalaryScaleService } from '../service/salary-scale.service';
+import { SubmitSalaryRangeComponent } from './submit-salary-range/submit-salary-range.component';
 
 @Component({
 	selector: 'hyr-salary-range',
@@ -6,7 +10,25 @@ import { Component, OnInit } from '@angular/core';
 	styleUrls: ['./salary-range.component.scss'],
 })
 export class SalaryRangeComponent implements OnInit {
-	constructor() {}
+	columns: TableColumn[] = [];
+	rows: TableRow[] = [];
+	constructor(private salaryScaleService: SalaryScaleService, private modalService: NgbModal) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.salaryScaleService.getSalaryScaleLevels().subscribe(result => {
+			this.columns = result.map(level => {
+				return {
+					label: level.name,
+				};
+			});
+		});
+	}
+
+	openAddRangePopup(): void {
+		const modalReference = this.modalService.open(SubmitSalaryRangeComponent);
+		modalReference.result.then(
+			() => {},
+			() => {},
+		);
+	}
 }

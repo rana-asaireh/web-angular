@@ -86,3 +86,9 @@ ngb-pagination {
 		opacity: ($i * 0.2);
 	}
 }
+
+@each $color, $value in $theme-colors {
+	.border-#{$color} {
+		border-color: $color;
+	}
+}

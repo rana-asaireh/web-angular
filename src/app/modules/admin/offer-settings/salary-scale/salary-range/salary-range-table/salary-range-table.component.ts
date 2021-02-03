@@ -7,26 +7,7 @@ import { TableColumn, TableRow } from 'src/app/shared/models/table.model';
 	styleUrls: ['./salary-range-table.component.scss'],
 })
 export class SalaryRangeTableComponent implements OnInit {
-	@Input() columns: TableColumn[] = [
-		{
-			label: 'Function',
-		},
-		{
-			label: 'Sub-Function',
-		},
-		{
-			label: 'Grade',
-		},
-		{
-			label: 'Level',
-		},
-		{
-			label: 'Range (USD)',
-		},
-		{
-			label: 'Action',
-		},
-	];
+	@Input() columns: TableColumn[] = [];
 	@Input() rows: TableRow[] = [];
 	constructor() {}
 

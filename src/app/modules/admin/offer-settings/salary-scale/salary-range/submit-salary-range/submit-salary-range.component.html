@@ -1,0 +1,21 @@
+<div class="modal-header border-0">
+	<h5 class="modal-title m-auto" id="modal-title">
+		{{ 'settings.org_structure.unit.create_new' | translate }}
+	</h5>
+</div>
+<div class="modal-body">
+	<hyr-submit-salary-range-form
+		(levelChanged)="levelChanged($event)"
+		[levels]="levels"
+		[form]="form"
+	></hyr-submit-salary-range-form>
+</div>
+<div class="modal-footer justify-content-center border-0 py-3">
+	<button type="button" class="btn btn-outline-primary" (click)="modal.dismiss(false)">
+		{{ 'others.shared.modals.cancel' | translate }}
+	</button>
+	<button type="button" ngbAutofocus class="btn btn-primary" (click)="closeModal()">
+		{{ 'others.shared.modals.ok' | translate }}
+	</button>
+</div>
+<hyr-spinner *ngIf="loading"></hyr-spinner>
