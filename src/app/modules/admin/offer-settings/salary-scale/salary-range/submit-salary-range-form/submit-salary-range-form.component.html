@@ -1,11 +1,11 @@
 <form (ngSubmit)="onSubmit()" [formGroup]="form">
 	<div class="d-flex flex-column w-100">
 		<hyr-form-input
-			*ngFor="let control of levelsControls.controls"
-			[input]="control"
+			*ngFor="let levelSchema of levelSchemas"
+			[input]="levelSchema"
 			[form]="form"
 			class="mb-3"
-			(dropdownChanged)="onLevelChanged(control, $event)"
+			(dropdownChanged)="onLevelChanged(levelSchema, $event)"
 		></hyr-form-input>
 		<div class="d-flex">
 			<div class="col-6">

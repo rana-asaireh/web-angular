@@ -25,7 +25,7 @@ export class SubmitSalaryRangeComponent implements OnInit {
 		});
 	}
 
-	levelChanged(event: string) {
+	levelChanged(event: string): void {
 		console.log(event);
 	}
 

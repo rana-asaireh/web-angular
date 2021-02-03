@@ -1,5 +1,5 @@
-import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges } from '@angular/core';
-import { AbstractControl, FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { Dropdown } from 'src/app/shared/components/form-inputs/components/dropdown/dropdown';
 import { TextBox } from 'src/app/shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from 'src/app/shared/components/form-inputs/input-base';
@@ -12,12 +12,14 @@ import { SalaryScaleLevel } from '../../service/salary-scale.model';
 	templateUrl: './submit-salary-range-form.component.html',
 	styleUrls: ['./submit-salary-range-form.component.scss'],
 })
-export class SubmitSalaryRangeFormComponent implements OnInit {
+export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 	constructor(private fb: FormBuilder, private inputsGenerator: InputsGeneratorService) {}
-	@Output() levelChanged: EventEmitter<any> = new EventEmitter();
-	@Input() levels: SalaryScaleLevel[] = [];
 
+	@Output() levelChanged: EventEmitter<any> = new EventEmitter();
+
+	@Input() levels: SalaryScaleLevel[] = [];
 	@Input() form: FormGroup = new FormGroup({});
+
 	salaryFrom: InputBase<string> = new TextBox({
 		key: 'name',
 		type: 'number',
@@ -46,10 +48,12 @@ export class SubmitSalaryRangeFormComponent implements OnInit {
 		},
 	});
 
+	levelSchemas: InputBase<string>[] = [];
+
 	ngOnInit(): void {
 		this.buildForm();
 	}
-	ngOnChanges(changes: SimpleChanges) {
+	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.levels.currentValue) {
 			this.buildForm();
 		}
@@ -67,20 +71,31 @@ export class SubmitSalaryRangeFormComponent implements OnInit {
 					}),
 				),
 			});
+
+			this.levelSchemas = this.levels.map(level => {
+				return new Dropdown({
+					key: this.getLevelControlName(level),
+					label: level.name,
+					validation: { required: true },
+					config: {
+						classes: 'w-100',
+					},
+				});
+			});
 		}
 	}
-	getLevelFormInput(level: SalaryScaleLevel) {
+	getLevelFormInput(level: SalaryScaleLevel): FormGroup {
 		this.levelDropdown.key = level.name;
 		return new FormGroup({
 			[this.getLevelControlName(level)]: this.inputsGenerator.generateFormControl(this.levelDropdown),
 		});
 	}
 
-	getLevelControlName(level: SalaryScaleLevel) {
+	getLevelControlName(level: SalaryScaleLevel): string {
 		return removeSpaces(level.name) + level.order;
 	}
 
-	onLevelChanged(level: AbstractControl, event: string) {
+	onLevelChanged(level: InputBase<string>, event: string): void {
 		this.levelChanged.emit({
 			level,
 			event,
@@ -91,5 +106,5 @@ export class SubmitSalaryRangeFormComponent implements OnInit {
 		return this.form.get('levels') as FormArray;
 	}
 
-	onSubmit() {}
+	onSubmit(): void {}
 }
