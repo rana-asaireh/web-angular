@@ -197,7 +197,10 @@
 			"print": "طباعة",
 			"loading_failed_message": "حدث خطأ أثناء تحميل البيانات",
 			"delete_form_modal_text": "هل انت متأكد من حذف {{form}}?",
-			"delete_form_success": "{{form}} تم حذف بنجاح"
+			"delete_form_success": "{{form}} تم حذف بنجاح",
+			"create_salary_scale": "انشاء مقياس راتب",
+			"update_salary_scale": "تحديث مقياس الراتب",
+			"level": "المستوى"
 		}
 	},
 	"forget_password": {

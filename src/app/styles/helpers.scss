@@ -77,6 +77,7 @@ ngb-pagination {
 	font-weight: bold;
 	width: 100%;
 	@extend .p-4 !optional;
+	border-bottom: $border;
 }
 
 /* opacity */
