@@ -13,6 +13,9 @@ import { SelectCategoryComponent } from './submit-evaluation/select-category/sel
 import { FormTopSectionComponent } from './submit-evaluation/form-top-section/form-top-section.component';
 import { CriteriaFormComponent } from './submit-evaluation/criteria-form/criteria-form.component';
 import { AddCategoryFormComponent } from './submit-evaluation/select-category/add-category-form/add-category-form.component';
+import { StandardEvaluationFormHeadComponent } from './standard-evaluation/standard-evaluation-form-head/standard-evaluation-form-head.component';
+import { StandardEvaluationFormCategoryComponent } from './standard-evaluation/standard-evaluation-form-category/standard-evaluation-form-category.component';
+import { StandardEvaluationFormCriteriaComponent } from './standard-evaluation/standard-evaluation-form-criteria/standard-evaluation-form-criteria.component';
 
 
 @NgModule({
@@ -25,7 +28,10 @@ import { AddCategoryFormComponent } from './submit-evaluation/select-category/ad
         SelectCategoryComponent,
         FormTopSectionComponent,
         CriteriaFormComponent,
-        AddCategoryFormComponent
+        AddCategoryFormComponent,
+        StandardEvaluationFormHeadComponent,
+        StandardEvaluationFormCategoryComponent,
+        StandardEvaluationFormCriteriaComponent
     ],
     imports: [
         CommonModule,
