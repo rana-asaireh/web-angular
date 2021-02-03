@@ -94,7 +94,6 @@ export class OrgListComponent implements OnInit {
 		this.router.navigate([`admin/org-structure/preview/${id}`]);
 	}
 	onDelete(id: string, orgName: string): void {
-		// TODO:: will be implemented later
 		this.deleteModal(id, orgName);
 	}
 

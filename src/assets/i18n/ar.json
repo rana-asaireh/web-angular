@@ -183,6 +183,21 @@
 			"delete_unit_confirmation_body": "هل أنت متأكد أنك تريد حذف هذه الوحدة؟",
 			"unit.deleted_successfully": "تم حذف الوحدة بنجاح",
 			"delete_unit_confirmation_header": "حذف وحدة"
+		},
+		"offer_settings": {
+			"create_new_offer_letter": "انشاء رسالة عرض جديدة",
+			"update_offer_letter": "تحديث رسالة العرض",
+			"name_offer_letter": "اسم رسالة العرض",
+			"offer_letter": "رسالة العرض",
+			"save": "حفظ",
+			"update": "تحديث",
+			"list_of_variables": "قائمة المتغيرات",
+			"new_offer_letter_added_successfully": "تمت اضافة رسالة عرض جديد بنجاح",
+			"offer_letter_updated_successfully": "تم تحديث رسالة العرض بنجاح",
+			"print": "طباعة",
+			"loading_failed_message": "حدث خطأ أثناء تحميل البيانات",
+			"delete_form_modal_text": "هل انت متأكد من حذف {{form}}?",
+			"delete_form_success": "{{form}} تم حذف بنجاح"
 		}
 	},
 	"forget_password": {

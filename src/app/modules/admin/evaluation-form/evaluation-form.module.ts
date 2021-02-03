@@ -17,29 +17,22 @@ import { StandardEvaluationFormHeadComponent } from './standard-evaluation/stand
 import { StandardEvaluationFormCategoryComponent } from './standard-evaluation/standard-evaluation-form-category/standard-evaluation-form-category.component';
 import { StandardEvaluationFormCriteriaComponent } from './standard-evaluation/standard-evaluation-form-criteria/standard-evaluation-form-criteria.component';
 
-
 @NgModule({
-    declarations: [
-        EvaluationFormsListComponent,
-        SubmitEvaluationComponent,
-        StandardEvaluationComponent,
-        SubmitEvaluationFormComponent,
-        StandardEvaluationFormComponent,
-        SelectCategoryComponent,
-        FormTopSectionComponent,
-        CriteriaFormComponent,
-        AddCategoryFormComponent,
-        StandardEvaluationFormHeadComponent,
-        StandardEvaluationFormCategoryComponent,
-        StandardEvaluationFormCriteriaComponent
-    ],
-    imports: [
-        CommonModule,
-        EvaluationFormRoutingModule,
-        SharedModule,
-        ReactiveFormsModule,
-    ],
-    exports: [
-    ],
+	declarations: [
+		EvaluationFormsListComponent,
+		SubmitEvaluationComponent,
+		StandardEvaluationComponent,
+		SubmitEvaluationFormComponent,
+		StandardEvaluationFormComponent,
+		SelectCategoryComponent,
+		FormTopSectionComponent,
+		CriteriaFormComponent,
+		AddCategoryFormComponent,
+		StandardEvaluationFormHeadComponent,
+		StandardEvaluationFormCategoryComponent,
+		StandardEvaluationFormCriteriaComponent,
+	],
+	imports: [CommonModule, EvaluationFormRoutingModule, SharedModule, ReactiveFormsModule],
+	exports: [],
 })
-export class EvaluationFormModule { }
+export class EvaluationFormModule {}

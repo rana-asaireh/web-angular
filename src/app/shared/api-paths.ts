@@ -145,6 +145,14 @@ export const apiPaths = {
 			hiringManagers: `${environment.apiPath}/admins`,
 			parentLevelUnits: `${environment.apiPath}/org-structure-units/unit-parents/{level_id}`,
 		},
+		offerSettings: {
+			getAll: `${environment.apiPath}/offer-letters/`,
+			create: `${environment.apiPath}/offer-letters/`,
+			getItem: `${environment.apiPath}/offer-letters/{id}`,
+			update: `${environment.apiPath}/offer-letters/{id}`,
+			delete: `${environment.apiPath}/offer-letters/{id}`,
+			getVariables: `${environment.apiPath}/offer-letter-variables/`,
+		},
 	},
 	files: {
 		upload: environment.apiPath + '/files/',
