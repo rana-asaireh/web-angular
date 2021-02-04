@@ -2,6 +2,12 @@ import { Component, OnInit } from '@angular/core';
 import { SalaryScaleService } from '../../service/salary-scale.service';
 import { treeParser } from '../../../../../../shared/utilities/tree-parser';
 import { ScaleLevel, ScaleUnit } from 'src/app/shared/models/salary-scale';
+import { ToastService } from 'src/app/shared/services/toast/toast.service';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { ModalComponent } from 'src/app/shared/components/modal/modal.component';
+import { TranslateService } from '@ngx-translate/core';
+import { TOAST_DEFAULT_DELAY } from 'src/app/shared/constants';
+import { combineLatest } from 'rxjs';
 
 @Component({
 	selector: 'hyr-salary-scale-units',
@@ -11,15 +17,42 @@ import { ScaleLevel, ScaleUnit } from 'src/app/shared/models/salary-scale';
 export class SalaryScaleUnitsComponent implements OnInit {
 	levels: ScaleLevel[] | undefined;
 	units: ScaleUnit[] | undefined;
-	constructor(private salaryService: SalaryScaleService) {}
+	constructor(
+		private salaryService: SalaryScaleService,
+		private toastService: ToastService,
+		private modalService: NgbModal,
+		private translate: TranslateService,
+	) {}
 
 	ngOnInit(): void {
-		this.salaryService.getSalaryScaleLevels().subscribe((result: ScaleLevel[]) => {
-			this.levels = result;
-		});
+		this.loadUnits();
+	}
 
-		this.salaryService.getSalaryScaleUnits().subscribe(result => {
-			this.units = treeParser(result);
+	loadUnits(): void {
+		combineLatest([this.salaryService.getSalaryScaleLevels(), this.salaryService.getSalaryScaleUnits()]).subscribe(
+			([levels, units]) => {
+				this.levels = levels;
+				this.units = treeParser(units);
+			},
+		);
+	}
+
+	onDelete(unit: ScaleUnit): void {
+		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
+		modalReference.componentInstance.header = this.translate.instant(
+			'settings.offer_settings.delete_unit_confirmation_header',
+		);
+		modalReference.componentInstance.body = this.translate.instant(
+			'settings.offer_settings.delete_unit_confirmation_body',
+		);
+		modalReference.result.then(() => {
+			this.salaryService.deleteSalaryScaleUnits(unit._id).subscribe(() => {
+				this.toastService.show(this.translate.instant('settings.offer_settings.unit.deleted_successfully'), {
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+				this.loadUnits();
+			});
 		});
 	}
 }

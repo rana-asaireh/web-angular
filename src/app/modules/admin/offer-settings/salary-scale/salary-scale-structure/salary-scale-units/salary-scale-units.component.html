@@ -37,7 +37,7 @@
 					</div>
 					<!-- delete if its the last unit in the last -->
 					<div *ngIf="unit.levels[i] && !unit.levels[i + 1]" class="ml-2 cursor-pointer">
-						<span class="px-2 py-1 material-icons fs-16">delete</span>
+						<span class="px-2 py-1 material-icons fs-16" (click)="onDelete(unit)">delete</span>
 					</div>
 				</div>
 				<div *ngIf="unit.levels && !unit.levels[i]" class="cl-12 col-lg-10 text-capitalize">

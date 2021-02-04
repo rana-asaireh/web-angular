@@ -45,4 +45,16 @@ export class SalaryScaleService {
 			}),
 		);
 	}
+
+	/**
+	 * delete salary scale units
+	 * @return Observable
+	 */
+	deleteSalaryScaleUnits(id: string): Observable<any> {
+		return this.http.delete(`${apiPaths.admin.offerSettings.getScaleUnits}/${id}`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
 }
