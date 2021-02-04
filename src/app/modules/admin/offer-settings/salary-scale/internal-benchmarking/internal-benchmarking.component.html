@@ -1,4 +1,9 @@
 <div class="h-100 light-shadow">
-	<header class="page-head">{{ 'settings.salary_scale_levels.internal_benchmarking' | translate }}</header>
-	<hyr-internal-benchmarking-table></hyr-internal-benchmarking-table>
+	<header class="page-head">
+		{{ 'settings.salary_scale_levels.internal_benchmarking' | translate }}
+
+		<hyr-search-bar class="" (formSubmitted)="submitSearch($event)" [hidFilter]="true"> </hyr-search-bar>
+	</header>
+	<hyr-internal-benchmarking-table [salaryScaleLevels]="salaryScaleLevels" [tableRows]="tableRows">
+	</hyr-internal-benchmarking-table>
 </div>
