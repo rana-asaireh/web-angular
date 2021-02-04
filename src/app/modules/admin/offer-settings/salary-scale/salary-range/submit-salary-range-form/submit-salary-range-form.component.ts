@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { FormControl, FormGroup } from '@angular/forms';
 import { Dropdown } from 'src/app/shared/components/form-inputs/components/dropdown/dropdown';
 import { TextBox } from 'src/app/shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from 'src/app/shared/components/form-inputs/input-base';
@@ -13,7 +13,7 @@ import { removeSpaces } from 'src/app/shared/utilities/string';
 	styleUrls: ['./submit-salary-range-form.component.scss'],
 })
 export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
-	constructor(private fb: FormBuilder, private inputsGenerator: InputsGeneratorService) {}
+	constructor(private inputsGenerator: InputsGeneratorService) {}
 
 	@Output() levelChanged: EventEmitter<any> = new EventEmitter();
 	@Output() formSubmitted: EventEmitter<any> = new EventEmitter();
@@ -21,7 +21,7 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 	@Input() levels: SalaryScaleLevel[] = [];
 	@Input() form: FormGroup = new FormGroup({});
 
-	salaryFrom: InputBase<string> = new TextBox({
+	salaryFrom: InputBase<Number> = new TextBox({
 		key: 'salaryFrom',
 		type: 'number',
 		label: 'settings.offer_settings.salary_scale.salary_range_usd',
@@ -30,7 +30,7 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 			required: true,
 		},
 	});
-	salaryTo: InputBase<string> = new TextBox({
+	salaryTo: InputBase<Number> = new TextBox({
 		key: 'salaryTo',
 		type: 'number',
 		label: '',
@@ -54,15 +54,11 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 	// build and populate update form with data
 	buildForm(): void {
 		if (this.levels?.length) {
-			const formGroup = {
-				salaryFrom: new FormControl(this.salaryFrom),
-				salaryTo: new FormControl(this.salaryTo),
-			};
+			this.form.addControl('salaryFrom', this.inputsGenerator.generateFormControl(this.salaryFrom));
+			this.form.addControl('salaryTo', this.inputsGenerator.generateFormControl(this.salaryTo));
 			this.levels.forEach(level => {
-				formGroup[this.getLevelControlName(level)] = this.getLevelFormInput(level);
+				this.form.addControl(this.getLevelControlName(level), this.getLevelFormInput(level));
 			});
-			this.form = this.fb.group(formGroup);
-
 			this.levelSchemas = this.levels.map(level => {
 				return new Dropdown({
 					key: this.getLevelControlName(level),

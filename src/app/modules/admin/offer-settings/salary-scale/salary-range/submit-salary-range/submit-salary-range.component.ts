@@ -1,8 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { SalaryScaleLevel } from '../../../../../../shared/models/salary-scale.model';
+import { TOAST_DEFAULT_DELAY } from 'src/app/shared/constants';
+import { ToastService } from 'src/app/shared/services/toast/toast.service';
+import { SalaryRang, SalaryScaleLevel } from '../../../../../../shared/models/salary-scale.model';
 import { SalaryScaleService } from '../../service/salary-scale.service';
+import { SalaryRangeService } from '../salary-range.service';
 
 @Component({
 	selector: 'hyr-submit-salary-range',
@@ -15,17 +18,18 @@ export class SubmitSalaryRangeComponent implements OnInit {
 	form: FormGroup = new FormGroup({});
 	modal: NgbActiveModal;
 
-	constructor(private salaryScaleService: SalaryScaleService, public activeModal: NgbActiveModal) {
+	constructor(
+		private salaryScaleService: SalaryScaleService,
+		public activeModal: NgbActiveModal,
+		private salaryRangeService: SalaryRangeService,
+		private toastService: ToastService,
+	) {
 		this.modal = activeModal;
 	}
 
 	ngOnInit(): void {
 		this.salaryScaleService.getSalaryScaleLevels().subscribe(result => {
-			// TODO: add units array for testing
-			this.levels = result; /* .map(level => {
-				level.units = [...result];
-				return level;
-			}); */
+			this.levels = result;
 		});
 	}
 
@@ -42,9 +46,33 @@ export class SubmitSalaryRangeComponent implements OnInit {
 			this.form.markAllAsTouched();
 			if (!this.form.invalid) {
 				const formData = this.form.value;
-				formData.hiring_managers = formData.hiringManagers || [];
-				formData.approvers = formData.approvers || [];
 				this.loading = true;
+				const range: SalaryRang = {
+					units: this.levels.map(level => {
+						return formData[this.salaryRangeService.getLevelControlName(level)];
+					}),
+					range_from: formData.salaryFrom,
+					range_to: formData.salaryTo,
+				};
+				this.salaryRangeService.createNew(range).subscribe(
+					() => {
+						this.loading = false;
+						this.toastService.show(
+							'settings.admin.offer_settings.salary_scale.range_created_successfully',
+							{
+								classname: 'bg-success text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							},
+						);
+					},
+					error => {
+						this.loading = false;
+						this.toastService.show(error?.message || '', {
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						});
+					},
+				);
 			}
 		}
 	}
