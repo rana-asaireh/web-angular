@@ -57,4 +57,16 @@ export class SalaryScaleService {
 			}),
 		);
 	}
+
+	/**
+	 * create salary scale units
+	 * @return Observable
+	 */
+	createSalaryScaleUnits(params: {}): Observable<any> {
+		return this.http.post(`${apiPaths.admin.offerSettings.getScaleUnits}`, params).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
 }

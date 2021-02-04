@@ -191,10 +191,16 @@
 			"level": "المستوى",
 			"units": "الوحدات",
 			"salary_scale_structures": "نماذج مستوى الأجور",
-			"add_new_structure": "أضف نموذج جديد",
+			"add_new_unit": "أضف نموذج جديد",
 			"delete_unit_confirmation_header": "حذف وحدة",
 			"delete_unit_confirmation_body": "هل أنت متأكد أنك تريد حذف هذه الوحدة؟",
-			"unit.deleted_successfully": "تم حذف الوحدة بنجاح"
+			"unit.deleted_successfully": "تم حذف الوحدة بنجاح",
+			"unit.created": "تم إنشاء الوحدة بنجاح",
+			"unit.created_fail": "فشل في إنشاء وحدة جديدة",
+			"modal_name_label": "إسم الوحدة",
+			"modal_name_placeholder": "أدخل اسم الوحدة",
+			"modal_level_label": "قم باختيار المستوى",
+			"modal_parent_label": "قم باختيار الوحدة الأم"
 		}
 	},
 	"forget_password": {
@@ -230,6 +236,7 @@
 		"upload": "تحميل",
 		"shared.modals.ok": "حسنا",
 		"shared.modals.cancel": "إلغاء",
+		"shared.modals.add": "إضافة",
 		"shared.pagination.next": "التالي",
 		"shared.pagination.previous": "السابق",
 		"shared.search_bar.label": "إبحث",
