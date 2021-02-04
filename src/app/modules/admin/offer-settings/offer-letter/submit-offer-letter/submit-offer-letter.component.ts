@@ -61,7 +61,7 @@ export class SubmitOfferLetterComponent implements OnInit {
 
 					// redirect to list after success
 					setTimeout(() => {
-						this.router.navigate(['/admin/offer-letter']);
+						this.router.navigate(['/admin/offer-settings/offer-letter']);
 					}, REDIRECT_AFTER_TIME);
 				},
 				error => {
@@ -77,7 +77,7 @@ export class SubmitOfferLetterComponent implements OnInit {
 
 					// redirect to list after success
 					setTimeout(() => {
-						this.router.navigate(['/admin/offer-letter']);
+						this.router.navigate(['/admin/offer-settings/offer-letter']);
 					}, REDIRECT_AFTER_TIME);
 				},
 				error => {
