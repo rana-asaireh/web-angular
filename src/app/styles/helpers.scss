@@ -67,7 +67,9 @@ ngb-pagination {
 .cursor-move {
 	cursor: move;
 }
-
+.cursor-select {
+	cursor: auto;
+}
 .page-head {
 	display: flex;
 	align-items: center;
@@ -76,6 +78,7 @@ ngb-pagination {
 	color: var(--headings);
 	font-weight: bold;
 	width: 100%;
+	font-size: 17px;
 	@extend .p-4;
 	border-bottom: $border;
 }

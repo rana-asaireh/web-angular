@@ -204,6 +204,15 @@
 			"salary_scale_updated_successfully": "تم تحديث مقياس الراتب بنجاح",
 			"level": "المستوى",
 			"offer_letter_preview": "معاينة رسالة العرض"
+		},
+		"email_templates": {
+			"email_templates": "قوالب البريد الالكتروني",
+			"template_editor": "قالب المحرر",
+			"template_editor_hint": "متغيرات القالب التي سوف تستخدم في البريد الالكتروني",
+			"update": "تحديث",
+			"preview": "معاينة",
+			"subject": "الموضوع",
+			"notify_candidates": "اشعار المرشحين"
 		}
 	},
 	"forget_password": {

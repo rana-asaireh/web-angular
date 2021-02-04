@@ -200,6 +200,15 @@
 			"salary_scale_updated_successfully": "Salary Scale has been updated successfully",
 			"level": "Level",
 			"offer_letter_preview": "Offer Letter Preview"
+		},
+		"email_templates": {
+			"email_templates": "Email Templates",
+			"template_editor": "Template Editor",
+			"template_editor_hint": "Template Variables that can be used in the Email: Example: ${variable}",
+			"update": "Update",
+			"preview": "Preview",
+			"subject": "Subject",
+			"notify_candidates": "Notify Candidates"
 		}
 	},
 	"others": {
