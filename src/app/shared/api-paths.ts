@@ -155,6 +155,7 @@ export const apiPaths = {
 			salaryScaleLevels: `${environment.apiPath}/salary-scale-levels/`,
 			updateScaleLevels: `${environment.apiPath}/salary-scale-levels/`,
 			createSalaryRange: `${environment.apiPath}/salary-ranges/`,
+			getSalaryRange: `${environment.apiPath}/salary-ranges/`,
 		},
 	},
 	files: {

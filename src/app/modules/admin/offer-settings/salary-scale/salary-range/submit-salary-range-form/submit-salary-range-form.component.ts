@@ -21,7 +21,7 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 	@Input() levels: SalaryScaleLevel[] = [];
 	@Input() form: FormGroup = new FormGroup({});
 
-	salaryFrom: InputBase<Number> = new TextBox({
+	salaryFrom: InputBase<number> = new TextBox({
 		key: 'salaryFrom',
 		type: 'number',
 		label: 'settings.offer_settings.salary_scale.salary_range_usd',
@@ -30,7 +30,7 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 			required: true,
 		},
 	});
-	salaryTo: InputBase<Number> = new TextBox({
+	salaryTo: InputBase<number> = new TextBox({
 		key: 'salaryTo',
 		type: 'number',
 		label: '',
