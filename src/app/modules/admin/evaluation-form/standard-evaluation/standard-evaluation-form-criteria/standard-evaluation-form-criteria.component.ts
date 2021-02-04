@@ -21,7 +21,7 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 		label: '',
 		validation: {},
 		config: {
-			classes: 'big-square-radio',
+			classes: 'big-square-radio mr-2 ml-1',
 		},
 	});
 
