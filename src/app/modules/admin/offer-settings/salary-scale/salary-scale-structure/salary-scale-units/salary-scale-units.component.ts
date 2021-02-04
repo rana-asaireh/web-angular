@@ -45,14 +45,20 @@ export class SalaryScaleUnitsComponent implements OnInit {
 		modalReference.componentInstance.body = this.translate.instant(
 			'settings.offer_settings.delete_unit_confirmation_body',
 		);
-		modalReference.result.then(() => {
-			this.salaryService.deleteSalaryScaleUnits(unit._id).subscribe(() => {
-				this.toastService.show(this.translate.instant('settings.offer_settings.unit.deleted_successfully'), {
-					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
+		modalReference.result.then(
+			() => {
+				this.salaryService.deleteSalaryScaleUnits(unit._id).subscribe(() => {
+					this.toastService.show(
+						this.translate.instant('settings.offer_settings.unit.deleted_successfully'),
+						{
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						},
+					);
+					this.loadUnits();
 				});
-				this.loadUnits();
-			});
-		});
+			},
+			() => {},
+		);
 	}
 }
