@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { SalaryScaleService } from '../../service/salary-scale.service';
+import { ToastService } from 'src/app/shared/services/toast/toast.service';
+import { TOAST_DEFAULT_DELAY } from '../../../../../../shared/constants';
 
 @Component({
 	selector: 'hyr-internal-benchmarking-table',
@@ -16,7 +18,7 @@ export class InternalBenchmarkingTableComponent implements OnInit {
 		['test 1', 'test 2', 'test 1', 'test 2', 'test 1'],
 	];
 
-	constructor(private salaryScaleService: SalaryScaleService) {}
+	constructor(private salaryScaleService: SalaryScaleService, private toastService: ToastService) {}
 
 	ngOnInit(): void {
 		this.salaryScaleService.getSalaryScaleLevels().subscribe(
@@ -32,8 +34,11 @@ export class InternalBenchmarkingTableComponent implements OnInit {
 					}
 				});
 			},
-			error => {
-				console.log(error);
+			() => {
+				this.toastService.show('Failed to load data', {
+					classname: 'bg-dark text-danger',
+					delay: TOAST_DEFAULT_DELAY,
+				});
 			},
 		);
 	}
