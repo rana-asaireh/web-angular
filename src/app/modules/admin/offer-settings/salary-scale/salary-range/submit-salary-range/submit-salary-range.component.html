@@ -6,6 +6,7 @@
 <div class="modal-body">
 	<hyr-submit-salary-range-form
 		(levelChanged)="levelChanged($event)"
+		(formSubmitted)="onFormSubmitted()"
 		[levels]="levels"
 		[form]="form"
 	></hyr-submit-salary-range-form>

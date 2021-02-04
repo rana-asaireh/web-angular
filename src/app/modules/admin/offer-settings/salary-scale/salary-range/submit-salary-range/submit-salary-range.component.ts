@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { SalaryScaleLevel } from '../../service/salary-scale.model';
+import { SalaryScaleLevel } from '../../../../../../shared/models/salary-scale.model';
 import { SalaryScaleService } from '../../service/salary-scale.service';
 
 @Component({
@@ -21,7 +21,11 @@ export class SubmitSalaryRangeComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.salaryScaleService.getSalaryScaleLevels().subscribe(result => {
-			this.levels = result;
+			// TODO: add units array for testing
+			this.levels = result; /* .map(level => {
+				level.units = [...result];
+				return level;
+			}); */
 		});
 	}
 
@@ -29,7 +33,7 @@ export class SubmitSalaryRangeComponent implements OnInit {
 		console.log(event);
 	}
 
-	onSubmit(): void {
+	onFormSubmitted(): void {
 		this.closeModal();
 	}
 

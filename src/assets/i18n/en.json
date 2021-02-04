@@ -196,7 +196,15 @@
 			"delete_form_success": "{{form}} was deleted successfully",
 			"create_salary_scale": "Create Salary Scale",
 			"update_salary_scale": "Update Salary Scale",
-			"level": "Level"
+			"level": "Level",
+			"salary_scale": {
+				"salary_range_usd": "Salary Range USD",
+				"salary_scale.to": "To",
+				"create_new" : "Create New",
+				"from": "from",
+				"to": "to"
+			}
+
 		}
 	},
 	"others": {
