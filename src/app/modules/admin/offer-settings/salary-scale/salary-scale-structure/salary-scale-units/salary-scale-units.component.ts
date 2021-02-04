@@ -97,7 +97,6 @@ export class SalaryScaleUnitsComponent implements OnInit {
 	}
 
 	openUpdateModal(unit: any): void {
-		console.log(unit);
 		const createModal = this.modalService.open(SalaryScaleUnitsSubmitComponent, {
 			ariaLabelledBy: 'modal-basic-title',
 			centered: true,
@@ -108,7 +107,6 @@ export class SalaryScaleUnitsComponent implements OnInit {
 		createModal.result.then(
 			(result: any) => {
 				if (result) {
-					console.log(result);
 					this.salaryService.updateSalaryScaleUnits(unit._id, result).subscribe(
 						() => {
 							this.toastService.show(this.translate.instant('settings.offer_settings.unit.updated'), {
