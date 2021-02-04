@@ -1,5 +1,5 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { FormBuilder, FormGroup, NgForm, Validators } from '@angular/forms';
+import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { FormGroup, NgForm, Validators } from '@angular/forms';
 import { Dropdown } from 'src/app/shared/components/form-inputs/components/dropdown/dropdown';
 import { TextBox } from 'src/app/shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from 'src/app/shared/components/form-inputs/input-base';
@@ -11,7 +11,7 @@ import { ScaleLevel, ScaleUnit } from 'src/app/shared/models/salary-scale';
 	templateUrl: './salary-scale-units-submit-form.component.html',
 	styleUrls: ['./salary-scale-units-submit-form.component.scss'],
 })
-export class SalaryScaleUnitsSubmitFormComponent implements OnInit {
+export class SalaryScaleUnitsSubmitFormComponent implements OnInit, AfterViewInit {
 	@Input() levels: any[] = [];
 	@Input() units: any[] = [];
 	@Input() formGroup: FormGroup = new FormGroup({});
@@ -46,7 +46,7 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnInit {
 			isReadOnly: true,
 		},
 	});
-	constructor(private inputsGenerator: InputsGeneratorService, private fb: FormBuilder) {}
+	constructor(private inputsGenerator: InputsGeneratorService) {}
 
 	ngOnInit(): void {
 		const levels = this.levels?.map((level: ScaleLevel, index: number) => {
@@ -60,12 +60,12 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnInit {
 		this.formGroup = this.inputsGenerator.generateFormGroup([this.name, this.levelsInput, this.parentInput]);
 	}
 	onSubmit(): void {}
-	changed(event: any) {
+	changed(event: any): void {
 		const selectedLevel: ScaleLevel = this.levels?.filter((level: ScaleLevel) => event === level._id)[0];
 		const units = this.units
 			?.filter((unit: ScaleUnit) => {
 				if (unit && unit.level && unit.level.order && selectedLevel && selectedLevel.order) {
-					return unit.level.order < selectedLevel.order;
+					return unit.level.order === selectedLevel.order - 1;
 				} else {
 					return false;
 				}
@@ -79,10 +79,14 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnInit {
 			});
 		if (units && units.length) {
 			this.formGroup?.get('parent')?.setValidators([Validators.required]);
-			this.parentInput.config ? (this.parentInput.config.isReadOnly = false) : null;
+			if (this.parentInput.config) {
+				this.parentInput.config.isReadOnly = false;
+			}
 		} else {
 			this.formGroup?.get('parent')?.clearValidators();
-			this.parentInput.config ? (this.parentInput.config.isReadOnly = true) : null;
+			if (this.parentInput.config) {
+				this.parentInput.config.isReadOnly = true;
+			}
 		}
 		this.formGroup?.get('parent')?.patchValue(null);
 
