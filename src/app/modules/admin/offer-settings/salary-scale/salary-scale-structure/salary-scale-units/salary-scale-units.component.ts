@@ -95,4 +95,38 @@ export class SalaryScaleUnitsComponent implements OnInit {
 			() => {},
 		);
 	}
+
+	openUpdateModal(unit: any): void {
+		console.log(unit);
+		const createModal = this.modalService.open(SalaryScaleUnitsSubmitComponent, {
+			ariaLabelledBy: 'modal-basic-title',
+			centered: true,
+		});
+		createModal.componentInstance.levels = this.levels;
+		createModal.componentInstance.units = this.units;
+		createModal.componentInstance.selectedUnit = unit;
+		createModal.result.then(
+			(result: any) => {
+				if (result) {
+					console.log(result);
+					this.salaryService.updateSalaryScaleUnits(unit._id, result).subscribe(
+						() => {
+							this.toastService.show(this.translate.instant('settings.offer_settings.unit.updated'), {
+								classname: 'bg-success text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							});
+							this.loadUnits();
+						},
+						() => {
+							this.toastService.show(this.translate.instant('settings.offer_settings.unit.update_fail'), {
+								classname: 'bg-danger text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							});
+						},
+					);
+				}
+			},
+			() => {},
+		);
+	}
 }

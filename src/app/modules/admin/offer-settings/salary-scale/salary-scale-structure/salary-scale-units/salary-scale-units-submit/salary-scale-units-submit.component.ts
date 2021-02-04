@@ -9,6 +9,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 export class SalaryScaleUnitsSubmitComponent implements OnInit {
 	@Input() levels: any[] = [];
 	@Input() units: any[] = [];
+	@Input() selectedUnit: any;
 	form: NgForm | null = null;
 
 	constructor(public modal: NgbActiveModal) {}

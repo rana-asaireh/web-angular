@@ -1,4 +1,13 @@
-import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import {
+	AfterViewInit,
+	ChangeDetectorRef,
+	Component,
+	EventEmitter,
+	Input,
+	OnInit,
+	Output,
+	ViewChild,
+} from '@angular/core';
 import { FormGroup, NgForm, Validators } from '@angular/forms';
 import { Dropdown } from 'src/app/shared/components/form-inputs/components/dropdown/dropdown';
 import { TextBox } from 'src/app/shared/components/form-inputs/components/text-box/text-box';
@@ -14,6 +23,7 @@ import { ScaleLevel, ScaleUnit } from 'src/app/shared/models/salary-scale';
 export class SalaryScaleUnitsSubmitFormComponent implements OnInit, AfterViewInit {
 	@Input() levels: any[] = [];
 	@Input() units: any[] = [];
+	@Input() selectedUnit: any;
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Output() formCreated = new EventEmitter<NgForm | null>();
 	@ViewChild('f') formReference: NgForm | null = null;
@@ -46,7 +56,7 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnInit, AfterViewIni
 			isReadOnly: true,
 		},
 	});
-	constructor(private inputsGenerator: InputsGeneratorService) {}
+	constructor(private inputsGenerator: InputsGeneratorService, private ref: ChangeDetectorRef) {}
 
 	ngOnInit(): void {
 		const levels = this.levels?.map((level: ScaleLevel, index: number) => {
@@ -58,6 +68,39 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnInit, AfterViewIni
 		});
 		this.levelsInput.options = levels;
 		this.formGroup = this.inputsGenerator.generateFormGroup([this.name, this.levelsInput, this.parentInput]);
+		if (this.selectedUnit) {
+			this.ref.detectChanges();
+			const selectedLevel: ScaleLevel = this.levels?.filter(
+				(level: ScaleLevel) => this.selectedUnit.level._id === level._id,
+			)[0];
+			const units = this.units
+				?.filter((unit: ScaleUnit) => {
+					if (unit && unit.level && unit.level.order && selectedLevel && selectedLevel.order) {
+						return unit.level.order === selectedLevel.order - 1;
+					} else {
+						return false;
+					}
+				})
+				.map((unit: ScaleUnit, index: number) => {
+					return {
+						id: index,
+						key: unit._id,
+						value: unit.name,
+					};
+				});
+			this.parentInput.options = units;
+			if (this.selectedUnit.parent) {
+				if (this.parentInput.config) {
+					this.parentInput.config.isReadOnly = false;
+				}
+			}
+
+			this.formGroup.patchValue({
+				name: this.selectedUnit.name,
+				parent: this.selectedUnit?.parent || null,
+				level: this.selectedUnit.level._id,
+			});
+		}
 	}
 	onSubmit(): void {}
 	changed(event: any): void {
