@@ -1,14 +1,5 @@
 <div class="h-100 dark-shadow">
-	<div class="p-3 bg-white d-flex flex-column flex-lg-row justify-content-between">
-		<hyr-arrow-stepper class="w-100 text-capitalize fs-21" [steps]="levels"></hyr-arrow-stepper>
-		<div class="d-flex align-items-center">
-			<div class="mx-1">
-				<hyr-button icon="create" classes="w-100 fs-12 px-1 light-shadow text-primary" routerLink="../">
-				</hyr-button>
-			</div>
-		</div>
-	</div>
-	<header class="page-head text-capitalize d-flex justify-content-between flex-column flex-lg-row">
+	<header class="page-head">
 		{{ 'settings.offer_settings.salary_scale_structures' | translate }}
 		<hyr-button
 			type="button"
@@ -17,6 +8,15 @@
 		>
 		</hyr-button>
 	</header>
+	<div class="p-3 bg-white d-flex flex-column flex-lg-row justify-content-between mb-2">
+		<hyr-arrow-stepper class="w-100 text-capitalize fs-21" [steps]="levels"></hyr-arrow-stepper>
+		<div class="d-flex align-items-center">
+			<div class="mx-1">
+				<hyr-button icon="create" classes="w-100 fs-12 px-1 light-shadow text-primary" routerLink="../">
+				</hyr-button>
+			</div>
+		</div>
+	</div>
 
 	<div *ngFor="let unit of units" class="card mb-4 pb-2 pt-1">
 		<div *ngFor="let level of levels; let i = index" class="card-body px-4 py-2">
