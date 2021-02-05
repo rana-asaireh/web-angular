@@ -73,14 +73,14 @@ export class SalaryRangeComponent implements OnInit {
 
 	onEdit(row: TableRow): void {
 		const modal = this.modalService.open(SubmitSalaryRangeComponent, { size: 'xl' });
-		const salaryRange = this.salaryRanges.find((salaryRange: any) => {
-			return salaryRange._id === (row.find(cell => cell.ID) || {}).value;
+		const salaryRange = this.salaryRanges.find((range: any) => {
+			return range._id === (row.find(cell => cell.ID) || {}).value;
 		});
 		modal.componentInstance.salaryRange = salaryRange;
 	}
-	onDelete(row: TableRow) {
-		const salaryRange = this.salaryRanges.find((salaryRange: any) => {
-			return salaryRange._id === (row.find(cell => cell.ID) || {}).value;
+	onDelete(row: TableRow): void {
+		const salaryRange = this.salaryRanges.find((range: any) => {
+			return range._id === (row.find(cell => cell.ID) || {}).value;
 		});
 		const modalReference = this.modalService.open(ModalComponent);
 		modalReference.componentInstance.header = this.translateService.instant(

@@ -26,7 +26,7 @@ export class SalaryRangeService {
 	}
 
 	getSalaryRanges(): Observable<any> {
-		return new Observable(subscriber => {
+		/* 		return new Observable(subscriber => {
 			subscriber.next([
 				{
 					units: ['unit 1', 'unit 1'],
@@ -39,7 +39,7 @@ export class SalaryRangeService {
 					_id: 'id 2',
 				},
 			]);
-		});
-		//return this.httpClient.get(`${apiPaths.admin.offerSettings.getSalaryRange}`);
+		}); */
+		return this.httpClient.get(`${apiPaths.admin.offerSettings.getSalaryRange}`);
 	}
 }
