@@ -12,6 +12,11 @@
 		</hyr-button>
 	</header>
 	<div class="p-3">
-		<hyr-salary-range-table [columns]="columns" [rows]="[]"></hyr-salary-range-table>
+		<hyr-salary-range-table
+			[columns]="columns"
+			[rows]="rows"
+			(edit)="onEdit($event)"
+			(delete)="onDelete($event)"
+		></hyr-salary-range-table>
 	</div>
 </div>

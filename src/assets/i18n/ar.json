@@ -200,7 +200,9 @@
 			"delete_form_success": "{{form}} تم حذف بنجاح",
 			"create_salary_scale": "انشاء مقياس راتب",
 			"update_salary_scale": "تحديث مقياس الراتب",
-			"level": "المستوى"
+			"level": "المستوى",
+			"delete_salary_range": "حذف مدى راتب",
+			"delete_salary_range_message": "هل انت متاكد من حذف مدى الراتب؟",
 		}
 	},
 	"forget_password": {

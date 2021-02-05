@@ -1,7 +1,5 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { SalaryRang } from 'src/app/shared/models/salary-scale.model';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { TableColumn, TableRow } from 'src/app/shared/models/table.model';
-import { SalaryRangeService } from '../salary-range.service';
 
 @Component({
 	selector: 'hyr-salary-range-table',
@@ -9,15 +7,11 @@ import { SalaryRangeService } from '../salary-range.service';
 	styleUrls: ['./salary-range-table.component.scss'],
 })
 export class SalaryRangeTableComponent implements OnInit {
+	@Output() edit: EventEmitter<any> = new EventEmitter();
+	@Output() delete: EventEmitter<any> = new EventEmitter();
 	@Input() columns: TableColumn[] = [];
 	@Input() rows: TableRow[] = [];
-	constructor(private salaryRangeService: SalaryRangeService) {}
+	constructor() {}
 
-	ngOnInit(): void {
-		this.salaryRangeService.getSalaryRanges().subscribe((salaryRanges: SalaryRang[]) => {
-			/* 			this.rows = salaryRanges.map((salaryRange) => {
-				
-			}); */
-		});
-	}
+	ngOnInit(): void {}
 }

@@ -1,5 +1,5 @@
 <table class="w-100">
-	<thead class="w-100 justify-content-between align-items-center border-bottom border-primary">
+	<thead class="w-100 border-bottom border-primary">
 		<th
 			*ngFor="let column of columns; index as i"
 			class="column-header py-3 px-2 page-heading-bg-color text-headings"
@@ -8,10 +8,19 @@
 		</th>
 	</thead>
 	<tbody>
-		<tr *ngFor="let row of rows; index as i" class="row">
-			<td *ngFor="let cell of row" class="row-cell">
-				{{ cell }}
-			</td>
+		<tr *ngFor="let row of rows; index as i" class="tabel-row">
+			<ng-container *ngFor="let cell of row">
+				<td class="row-cell py-3 px-2" *ngIf="!cell.ID && !cell.innerHtml && !cell.EDIT && !cell.DELETE">
+					{{ cell }}
+				</td>
+				<td [innerHtml]="cell.innerHtml" *ngIf="cell.innerHtml && !cell.ID"></td>
+				<button (click)="edit.emit(row)" class="btn btn-edit p-0 bg-white mr-1" *ngIf="cell.EDIT">
+					<span class="px-2 py-1 material-icons fs-16"> create </span>
+				</button>
+				<button (click)="delete.emit(row)" class="btn btn-delete p-0 bg-white mr-1" *ngIf="cell.DELETE">
+					<span class="px-2 py-1 material-icons fs-16">delete</span>
+				</button>
+			</ng-container>
 		</tr>
 	</tbody>
 </table>

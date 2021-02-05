@@ -200,11 +200,14 @@
 			"salary_scale": {
 				"salary_range_usd": "Salary Range USD",
 				"salary_scale.to": "To",
-				"create_new" : "Create New",
+				"create_new": "Create New",
 				"from": "from",
 				"to": "to"
+			},
+			"salary_range": {
+				"delete_salary_range": "Delete Salary Range",
+				"delete_salary_range_message": "Are you sure you want to delete salary range?"
 			}
-
 		}
 	},
 	"others": {

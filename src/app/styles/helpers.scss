@@ -89,6 +89,6 @@ ngb-pagination {
 
 @each $color, $value in $theme-colors {
 	.border-#{$color} {
-		border-color: $color;
+		border-color: $value;
 	}
 }
