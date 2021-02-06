@@ -1,7 +1,7 @@
 export function treeParser(array: any): any[] {
-	//parsed tree
+	// parsed tree
 	let tree: any[] = [];
-	//object array of mapped elements, [unitId: Unit] instead of [index: Unit]
+	// object array of mapped elements, [unitId: Unit] instead of [index: Unit]
 	const mappedArray = {};
 	// array of unit objects that contain the whole parents cascade
 	const orderedTree: any[] = [];

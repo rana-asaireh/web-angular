@@ -93,7 +93,7 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges {
 		const selectedLevel: ScaleLevel = this.levels?.filter((level: ScaleLevel) => event === level._id)[0];
 		const units = this.units
 			?.filter((unit: ScaleUnit) => {
-				//fetch units from a higher level so they could become parents
+				// fetch units from a higher level so they could become parents
 				if (unit && unit.level && unit.level.order && selectedLevel && selectedLevel.order) {
 					return unit.level.order === selectedLevel.order - 1;
 				} else {
@@ -101,7 +101,7 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges {
 				}
 			})
 			.map((unit: ScaleUnit, index: number) => {
-				//generate dropdown options from the units list
+				// generate dropdown options from the units list
 				return {
 					id: index,
 					key: unit._id,
