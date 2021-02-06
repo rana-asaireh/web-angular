@@ -3,11 +3,12 @@
 		{{ 'settings.offer_settings.add_new_unit' | translate }}
 	</h5>
 </div>
-<div class="modal-body text-center text-capitalize px-3 py-3">
-	<hyr-salary-scale-units-submit-form [levels]="levels" [units]="units" (formCreated)="formCreated($event)">
-	</hyr-salary-scale-units-submit-form>
-</div>
-
+<form [formGroup]="formGroup">
+	<div class="modal-body text-center text-capitalize px-3 py-3">
+		<hyr-salary-scale-units-submit-form [levels]="levels" [units]="units" [formGroup]="formGroup">
+		</hyr-salary-scale-units-submit-form>
+	</div>
+</form>
 <div class="modal-footer justify-content-center border-0 py-3">
 	<button type="button" class="btn btn-outline-primary text-capitalize" (click)="modal.dismiss()">
 		{{ 'others.shared.modals.cancel' | translate }}
