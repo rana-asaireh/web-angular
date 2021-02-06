@@ -44,7 +44,5 @@ export class CounterComponent implements OnInit, OnChanges {
 		this.counterValue = this.input?.value ? this.input?.value : 0;
 	}
 
-	ngOnChanges(): void {
-		// console.log(this.input)
-	}
+	ngOnChanges(): void {}
 }

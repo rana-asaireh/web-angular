@@ -7,6 +7,8 @@ import { Component, Input, OnInit } from '@angular/core';
 })
 export class BoxCardComponent implements OnInit {
 	@Input() label = '';
+	@Input() classes = '';
+	@Input() fontIcon = '';
 	@Input() icon = '';
 	@Input() link = '';
 
