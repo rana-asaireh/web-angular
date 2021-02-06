@@ -1,9 +1,8 @@
-<div class="h-100 dark-shadow bg-white w-100">
+<div class="h-100 dark-shadow bg-white w-100 d-flex flex-column">
 	<header class="page-head text-capitalize d-flex justify-content-between flex-column flex-lg-row border-bottom">
 		{{ 'settings.org_structure.preview' | translate }}
-		<div>modify</div>
 	</header>
-	<div class="pg-orgchart">
+	<div class="pg-orgchart d-flex justify-content-center">
 		<div class="org-chart">
 			<ul class="">
 				<li class="parent-node">
@@ -12,7 +11,7 @@
 			</ul>
 		</div>
 	</div>
-	<div class="ml-3 mb-3">
+	<div class="ml-3 mb-3 d-flex justify-content-center">
 		<hyr-button
 			type="button"
 			[classes]="'btn btn-primary text-capitalize p-2'"
