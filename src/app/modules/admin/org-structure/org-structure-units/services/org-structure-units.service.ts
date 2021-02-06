@@ -121,7 +121,7 @@ export class OrgStructureUnitsService {
 		return this.http.get(`${apiPaths.admin.orgStructure.getUnit.replace('{unit_id}', unitId)}`);
 	}
 	createUnit(unit: Unit): Observable<any> {
-		return this.http.post(`${apiPaths.admin.orgStructure.units}`, unit);
+		return this.http.post(`${apiPaths.admin.orgStructure.createUnits}`, unit);
 	}
 
 	updateUnit(unit: any): Observable<any> {

@@ -138,6 +138,7 @@ export const apiPaths = {
 			update: `${environment.apiPath}/org-structures/{id}`,
 			delete: `${environment.apiPath}/org-structures/{id}`,
 			units: `${environment.apiPath}/org-structures/{id}/units`,
+			createUnits: `${environment.apiPath}/org-structure-units`,
 			getUnit: `${environment.apiPath}/org-structure-units/{unit_id}`,
 			deleteUnit: `${environment.apiPath}/org-structure-units/{unit_id}`,
 			updateUnit: `${environment.apiPath}/org-structure-units/{unit_id}`,
