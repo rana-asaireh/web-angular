@@ -7,12 +7,15 @@ import { SubmitOfferLetterComponent } from './offer-letter/submit-offer-letter/s
 import { SalaryScaleStructureComponent } from './salary-scale/salary-scale-structure/salary-scale-structure.component';
 import { InternalBenchmarkingComponent } from './salary-scale/internal-benchmarking/internal-benchmarking.component';
 import { SalaryRangeComponent } from './salary-scale/salary-range/salary-range.component';
+import { SalaryScaleUnitsComponent } from './salary-scale/salary-scale-structure/salary-scale-units/salary-scale-units.component';
 import { UpdateSalaryScaleGuard } from './salary-scale/salary-scale-structure/guards/update.guard';
 
 const routes: Routes = [
 	{ path: 'offer-letter', component: OfferLettersListComponent },
 	{ path: 'offer-letter/create', component: SubmitOfferLetterComponent, canActivate: [CreateGuard] },
 	{ path: 'offer-letter/update/:id', component: SubmitOfferLetterComponent, canActivate: [UpdateGuard] },
+	{ path: 'salary-scale', component: SalaryScaleStructureComponent },
+	{ path: 'salary-scale/units', component: SalaryScaleUnitsComponent },
 	{ path: 'salary-scale', component: SalaryScaleStructureComponent, canActivate: [UpdateSalaryScaleGuard] },
 	{ path: 'salary-scale/internal-benchmarking', component: InternalBenchmarkingComponent },
 	{ path: 'salary-scale/salary-range', component: SalaryRangeComponent },

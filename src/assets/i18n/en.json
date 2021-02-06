@@ -199,6 +199,9 @@
 			"update_salary_scale": "Update Salary Scale",
 			"salary_scale_updated_successfully": "Salary Scale has been updated successfully",
 			"level": "Level",
+			"units": "units",
+			"salary_scale_structures": "Salary scale structures",
+			"add_new_structure": "add new structure",
 			"offer_letter_preview": "Offer Letter Preview"
 		}
 	},

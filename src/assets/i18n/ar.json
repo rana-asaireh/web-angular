@@ -203,6 +203,9 @@
 			"update_salary_scale": "تحديث مقياس الراتب",
 			"salary_scale_updated_successfully": "تم تحديث مقياس الراتب بنجاح",
 			"level": "المستوى",
+			"units": "الوحدات",
+			"salary_scale_structures": "نماذج مستوى الأجور",
+			"add_new_structure": "أضف نموذج جديد",
 			"offer_letter_preview": "معاينة رسالة العرض"
 		}
 	},
