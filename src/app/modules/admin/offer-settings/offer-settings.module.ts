@@ -11,7 +11,7 @@ import { InternalBenchmarkingComponent } from './salary-scale/internal-benchmark
 import { SalaryRangeComponent } from './salary-scale/salary-range/salary-range.component';
 import { InternalBenchmarkingTableComponent } from './salary-scale/internal-benchmarking/internal-benchmarking-table/internal-benchmarking-table.component';
 import { SalaryRangeTableComponent } from './salary-scale/salary-range/salary-range-table/salary-range-table.component';
-import { SalaryScaleComponent } from './salary-scale/salary-scale/salary-scale.component';
+import { SubmitSalaryStructureFormComponent } from './salary-scale/salary-scale-structure/submit-salary-structure-form/submit-salary-structure-form.component';
 
 @NgModule({
 	declarations: [
@@ -23,7 +23,7 @@ import { SalaryScaleComponent } from './salary-scale/salary-scale/salary-scale.c
 		SalaryRangeComponent,
 		InternalBenchmarkingTableComponent,
 		SalaryRangeTableComponent,
-		SalaryScaleComponent,
+		SubmitSalaryStructureFormComponent,
 	],
 	imports: [CommonModule, SharedModule, OfferSettingsRoutingModule, ReactiveFormsModule],
 })

@@ -153,6 +153,8 @@ export const apiPaths = {
 			update: `${environment.apiPath}/offer-letters/{id}`,
 			delete: `${environment.apiPath}/offer-letters/{id}`,
 			getVariables: `${environment.apiPath}/offer-letter-variables/`,
+			salaryScaleLevels: `${environment.apiPath}/salary-scale-levels/`,
+			updateScaleLevels: `${environment.apiPath}/salary-scale-levels/`,
 		},
 	},
 	files: {

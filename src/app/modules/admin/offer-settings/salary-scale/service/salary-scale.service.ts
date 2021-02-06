@@ -1,0 +1,36 @@
+import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { apiPaths } from '../../../../../shared/api-paths';
+import { map } from 'rxjs/operators';
+import { HttpClient } from '@angular/common/http';
+
+@Injectable({
+	providedIn: 'root',
+})
+export class SalaryScaleService {
+	constructor(private http: HttpClient) {}
+
+	/**
+	 * get salary scale levels
+	 * @return Observable
+	 */
+	getSalaryScaleLevels(): Observable<any> {
+		return this.http.get(apiPaths.admin.offerSettings.salaryScaleLevels).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	/**
+	 * update salary scale levels
+	 * @return Observable
+	 */
+	update(salaryScaleLevels: any): Observable<any> {
+		return this.http.put(apiPaths.admin.offerSettings.updateScaleLevels, salaryScaleLevels).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+}
