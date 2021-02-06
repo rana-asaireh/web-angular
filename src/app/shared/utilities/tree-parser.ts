@@ -1,4 +1,4 @@
-export function treeParser(array: any): any[] {
+export function treeParser(array: any, topToBottom = false): any[] {
 	let tree: any[] = [];
 	const mappedArray = {};
 	const orderedTree: any[] = [];
@@ -9,6 +9,7 @@ export function treeParser(array: any): any[] {
 	array.map((item: any) => {
 		mappedArray[item._id] = item;
 		mappedArray[item._id].levels = [];
+		mappedArray[item._id].children = [];
 	});
 
 	Object.keys(mappedArray).map((id: any) => {
@@ -16,8 +17,12 @@ export function treeParser(array: any): any[] {
 			mappedElement = mappedArray[id];
 			// If the element is not at the root level, add it to its parent array of children.
 			if (mappedElement.parent) {
-				mappedArray[mappedElement._id].top_unit = mappedArray[mappedElement.parent];
-				tree.push(mappedElement);
+				if (!topToBottom) {
+					mappedArray[mappedElement._id].top_unit = mappedArray[mappedElement.parent];
+					tree.push(mappedElement);
+				} else {
+					mappedArray[mappedElement.parent].children.push(mappedArray[mappedElement._id]);
+				}
 			}
 			// If the element is at the root level, add it to first level elements array.
 			else {
@@ -25,19 +30,21 @@ export function treeParser(array: any): any[] {
 			}
 		}
 	});
+	if (!topToBottom) {
+		tree.map((unit: any) => {
+			let currentUnit = unit;
+			unit.levels.push(unit);
+			while (currentUnit.top_unit) {
+				unit.levels.push(currentUnit.top_unit);
+				currentUnit = currentUnit.top_unit;
+			}
+			unit.levels = unit.levels.reverse();
+			orderedTree.push(unit);
+		});
 
+		tree = orderedTree.reverse();
+	}
 	// set the unit and its parents as levels units
-	tree.map((unit: any) => {
-		let currentUnit = unit;
-		unit.levels.push(unit);
-		while (currentUnit.top_unit) {
-			unit.levels.push(currentUnit.top_unit);
-			currentUnit = currentUnit.top_unit;
-		}
-		unit.levels = unit.levels.reverse();
-		orderedTree.push(unit);
-	});
 
-	tree = orderedTree.reverse();
 	return tree;
 }
