@@ -101,13 +101,13 @@ export class SalaryRangeComponent implements OnInit {
 		);
 	}
 
-	onEdit({ row, index }: { row: TableRow; index: number }): void {
+	onEdit({ row }: { row: TableRow; index: number }): void {
 		const modal = this.modalService.open(SubmitSalaryRangeComponent, { size: 'xl' });
 		const salaryRange = this.getSalaryRangeFromRow(row);
 		modal.componentInstance.salaryRange = salaryRange;
 		modal.result.then(
-			(editedSalaryRange: SalaryRange) => {
-				this.rows.splice(index, 1, this.buildRow(editedSalaryRange));
+			() => {
+				this.loadSalaryRanges();
 				modal.close();
 			},
 			() => {
