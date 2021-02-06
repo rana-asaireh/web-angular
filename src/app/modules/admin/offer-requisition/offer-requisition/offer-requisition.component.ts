@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Checkbox } from 'src/app/shared/components/form-inputs/components/checkbox/checkbox';
 import { InputsGeneratorService } from 'src/app/shared/components/form-inputs/services/inputs-generator.service';
+import { OfferRequisition } from 'src/app/shared/models/offer-requisition.model';
 import { OfferRequisitionService } from '../services/offer-requisition.service';
 import { OfferRequisitionOrgModalComponent } from './offer-requisition-org-modal/offer-requisition-org-modal.component';
 
@@ -14,7 +15,7 @@ import { OfferRequisitionOrgModalComponent } from './offer-requisition-org-modal
 })
 export class OfferRequisitionComponent implements OnInit {
 	formGroup = new FormGroup({});
-	currentRequisition = { org_structure: false };
+	currentRequisition: OfferRequisition | undefined;
 	fixedCheckBox = new Checkbox({
 		key: 'fixed-check',
 		label: '',
@@ -43,28 +44,21 @@ export class OfferRequisitionComponent implements OnInit {
 		this.loadData();
 	}
 	loadData(): void {
-		this.offerService.get().subscribe((result: any) => {
+		this.offerService.get().subscribe((result: OfferRequisition) => {
 			this.currentRequisition = result;
-			if (result.org_structure) {
-				this.formGroup.get('org-check')?.patchValue(true);
-				this.formGroup.get('fixed-check')?.patchValue(false);
-			} else {
-				if (result.final_approvers && result.final_approvers.length) {
-					this.formGroup.get('org-check')?.patchValue(false);
-					this.formGroup.get('fixed-check')?.patchValue(true);
-				}
-			}
+			this.formGroup.get('org-check')?.patchValue(this.currentRequisition.org_structure);
+			this.formGroup.get('fixed-check')?.patchValue(!this.currentRequisition.org_structure);
 		});
 	}
-	orgBased(): void {
+	orgModal(): void {
 		const modal = this.modalService.open(OfferRequisitionOrgModalComponent, { centered: true });
 		modal.result.then(
 			(result: any) => {
 				if (!result) {
-					if (this.currentRequisition && this.currentRequisition.org_structure) {
+					if (this.currentRequisition && this.currentRequisition.hasOwnProperty('org_structure')) {
 						this.currentRequisition.org_structure = true;
+						this.currentRequisition.org_structure_approvers = [];
 					}
-
 					this.offerService.update(this.currentRequisition).subscribe(() => {
 						this.loadData();
 					});

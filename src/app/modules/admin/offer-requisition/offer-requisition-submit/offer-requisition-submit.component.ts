@@ -1,5 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
+import { TOAST_DEFAULT_DELAY } from 'src/app/shared/constants';
+import { OfferRequisition } from 'src/app/shared/models/offer-requisition.model';
+import { ToastService } from 'src/app/shared/services/toast/toast.service';
 import { UsersService } from '../../users/services/users.service';
 import { OfferRequisitionService } from '../services/offer-requisition.service';
 
@@ -12,12 +16,14 @@ export class OfferRequisitionSubmitComponent implements OnInit {
 	type: string | null = '';
 	action = 'create';
 	users = [];
-	currentOfferRequisition = {};
+	currentOfferRequisition: OfferRequisition | undefined;
 	constructor(
 		private activatedRoute: ActivatedRoute,
 		private router: Router,
 		private usersService: UsersService,
 		private offerRequisitionService: OfferRequisitionService,
+		private toast: ToastService,
+		private translate: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -25,39 +31,44 @@ export class OfferRequisitionSubmitComponent implements OnInit {
 		this.usersService.getUsersList({}).subscribe((users: any) => {
 			this.users = users.docs;
 		});
-		this.offerRequisitionService.get().subscribe((result: any) => {
+		this.offerRequisitionService.get().subscribe((result: OfferRequisition) => {
 			this.currentOfferRequisition = result;
 		});
 	}
 
 	submitOrgStructureForm(data: any): void {
-		const request = {
+		const request: OfferRequisition = {
 			org_structure: this.type === 'org',
 			org_structure_approvers: [],
 			final_approvers: [],
 		};
 		if (this.type === 'fixed') {
-			request.final_approvers = data.levels.map((level: any) => {
-				return {
-					approvers: level.approvers.map((approver: any) => {
-						return approver;
-					}),
-				};
-			});
+			if (this.currentOfferRequisition && this.currentOfferRequisition.final_approvers) {
+				request.org_structure_approvers = this.currentOfferRequisition?.org_structure_approvers;
+			}
+			request.final_approvers = data.levels;
 		} else if (this.type === 'org') {
-			request.org_structure_approvers = data.levels.map((level: any) => {
-				return {
-					approvers: level.approvers.map((approver: any) => {
-						return approver;
-					}),
-				};
-			});
+			if (this.currentOfferRequisition && this.currentOfferRequisition.final_approvers) {
+				request.final_approvers = this.currentOfferRequisition?.final_approvers;
+			}
+			request.org_structure_approvers = data.levels;
 		}
-
-		this.offerRequisitionService.update(request).subscribe(() => {
-			setTimeout(() => {
-				this.router.navigate(['/admin/offer-requisition']);
-			}, 2000);
-		});
+		this.offerRequisitionService.update(request).subscribe(
+			() => {
+				this.toast.show(this.translate.instant('settings.offer_settings.offer_requisition_success'), {
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+				setTimeout(() => {
+					this.router.navigate(['/admin/offer-requisition']);
+				}, 2000);
+			},
+			() => {
+				this.toast.show(this.translate.instant('settings.offer_settings.offer_requisition_failed'), {
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+			},
+		);
 	}
 }

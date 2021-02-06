@@ -5,6 +5,7 @@ import { Dropdown } from 'src/app/shared/components/form-inputs/components/dropd
 import { TextBox } from 'src/app/shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from 'src/app/shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from 'src/app/shared/components/form-inputs/services/inputs-generator.service';
+import { OfferRequisition } from 'src/app/shared/models/offer-requisition.model';
 import { OrgStructure } from 'src/app/shared/models/org-structure';
 import { User } from 'src/app/shared/models/user.model';
 
@@ -16,8 +17,9 @@ import { User } from 'src/app/shared/models/user.model';
 export class OfferRequisitionSubmitFormComponent implements OnChanges {
 	formGroup: FormGroup = new FormGroup({});
 	@Output() formSubmitted = new EventEmitter<any>();
+	@Input() type: string | null = '';
 	@Input() users = [];
-	@Input() currentOfferRequisition = {};
+	@Input() currentOfferRequisition: OfferRequisition | undefined;
 	@Input() orgItemDetails: OrgStructure = {
 		name: '',
 		levels: [],
@@ -97,18 +99,38 @@ export class OfferRequisitionSubmitFormComponent implements OnChanges {
 
 	// build and populate update form with data
 	populateOrgStructureFormData(): void {
-		this.ref.detectChanges();
-
-		console.log(this.formGroup);
-		this.formGroup = this.fb.group({
-			orgLevelsCounter: this.inputsGenerator.generateFormControl(this.orgLevelsCounter),
-
-			levels: this.fb.array([
-				new FormGroup({
-					approvers: this.inputsGenerator.generateFormControl(this.approvers),
-				}),
-			]),
-		});
+		if (!this.currentOfferRequisition) {
+			return;
+		}
+		const req = {
+			approvers: [{}],
+		};
+		req.approvers =
+			this.type === 'org'
+				? this.currentOfferRequisition.org_structure_approvers
+				: this.currentOfferRequisition.final_approvers;
+		if (req && req.approvers) {
+			this.formGroup.controls.orgLevelsCounter.patchValue(req.approvers.length);
+			console.log(this.type === 'org');
+			this.formGroup = this.fb.group({
+				orgLevelsCounter: this.inputsGenerator.generateFormControl(this.orgLevelsCounter),
+				org_structure: this.fb.control(new FormControl(false)),
+				levels: this.fb.array(
+					req.approvers.map(() => {
+						return new FormGroup({
+							approvers: this.inputsGenerator.generateFormControl(this.approvers),
+						});
+					}),
+				),
+			});
+			this.ref.detectChanges();
+			req.approvers.map((res, index) => {
+				this.levelGroup(index).patchValue(res);
+			});
+			this.levels.patchValue(req.approvers);
+			this.formGroup.controls.orgLevelsCounter.patchValue(this.levels.length);
+			this.formGroup.get('org_structure')?.patchValue(this.type === 'org');
+		}
 	}
 
 	addLevel(): void {
@@ -117,6 +139,7 @@ export class OfferRequisitionSubmitFormComponent implements OnChanges {
 				approvers: this.inputsGenerator.generateFormControl(this.approvers),
 			}),
 		);
+
 		this.formGroup.controls.orgLevelsCounter.patchValue(this.levels.length);
 	}
 
@@ -125,11 +148,9 @@ export class OfferRequisitionSubmitFormComponent implements OnChanges {
 	}
 
 	onSubmit(): void {
-		console.log(this.formGroup);
 		this.formGroup.value.levels.map((level: any, index: number) => {
 			level.order = index + 1;
 		});
-		this.formGroup.value.main = false;
 		this.formSubmitted.emit(this.formGroup.value);
 	}
 }
