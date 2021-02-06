@@ -29,8 +29,8 @@ export class CounterComponent implements OnInit, OnChanges {
 	}
 
 	increment(): void {
-		 this.counterValue++;
-		 this.inputIncremented.emit();
+		this.counterValue++;
+		this.inputIncremented.emit();
 	}
 
 	decrement(): void {
@@ -45,6 +45,6 @@ export class CounterComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(): void {
-		console.log(this.input)
+		// console.log(this.input)
 	}
 }

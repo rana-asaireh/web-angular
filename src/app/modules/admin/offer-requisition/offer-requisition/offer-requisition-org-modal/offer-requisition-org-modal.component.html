@@ -1,0 +1,23 @@
+<div class="modal-header border-0 mb-5">
+	<h5 class="modal-title m-auto text-center text-capitalize" id="modal-title">
+		{{ 'Do you want to add a final approver on the pre-determined structure?' }}
+	</h5>
+</div>
+
+<div class="modal-footer justify-content-center border-0 py-3 text-capitalize">
+	<hyr-button
+		type="button"
+		[classes]="'btn btn-outline-primary text-capitalize'"
+		label="others.no"
+		(click)="modal.close(false)"
+	>
+	</hyr-button>
+	<hyr-button
+		type="button"
+		[classes]="'btn btn-primary text-capitalize'"
+		label="others.yes"
+		(click)="modal.close(true)"
+		ngbAutofocus
+	>
+	</hyr-button>
+</div>

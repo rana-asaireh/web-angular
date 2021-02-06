@@ -187,6 +187,8 @@
 		"submit": "Submit",
 		"shared.modals.ok": "ok",
 		"shared.modals.cancel": "cancel",
+		"no": "no",
+		"yes": "yes",
 		"shared.pagination.next": "next",
 		"shared.pagination.previous": "previous",
 		"shared.search_bar.label": "search",

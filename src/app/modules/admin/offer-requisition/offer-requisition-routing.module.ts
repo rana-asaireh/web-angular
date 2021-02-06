@@ -9,7 +9,7 @@ const routes: Routes = [
 		component: OfferRequisitionComponent,
 	},
 	{
-		path: 'create',
+		path: ':type',
 		component: OfferRequisitionSubmitComponent,
 	},
 ];

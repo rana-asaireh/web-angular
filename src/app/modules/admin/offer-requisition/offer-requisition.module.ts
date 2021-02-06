@@ -7,9 +7,15 @@ import { SharedModule } from 'src/app/shared/shared.module';
 import { OfferRequisitionSubmitComponent } from './offer-requisition-submit/offer-requisition-submit.component';
 import { OfferRequisitionSubmitFormComponent } from './offer-requisition-submit/offer-requisition-submit-form/offer-requisition-submit-form.component';
 import { ReactiveFormsModule } from '@angular/forms';
+import { OfferRequisitionOrgModalComponent } from './offer-requisition/offer-requisition-org-modal/offer-requisition-org-modal.component';
 
 @NgModule({
-	declarations: [OfferRequisitionComponent, OfferRequisitionSubmitComponent, OfferRequisitionSubmitFormComponent],
+	declarations: [
+		OfferRequisitionComponent,
+		OfferRequisitionSubmitComponent,
+		OfferRequisitionSubmitFormComponent,
+		OfferRequisitionOrgModalComponent,
+	],
 	imports: [CommonModule, OfferRequisitionRoutingModule, SharedModule, ReactiveFormsModule],
 })
 export class OfferRequisitionModule {}

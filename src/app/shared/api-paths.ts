@@ -152,6 +152,7 @@ export const apiPaths = {
 			update: `${environment.apiPath}/offer-letters/{id}`,
 			delete: `${environment.apiPath}/offer-letters/{id}`,
 			getVariables: `${environment.apiPath}/offer-letter-variables/`,
+			offerRequisition: `${environment.apiPath}/offer-requisitions/`,
 		},
 	},
 	files: {
