@@ -10,14 +10,22 @@
 	<tbody>
 		<tr *ngFor="let row of rows; index as i" class="tabel-row">
 			<ng-container *ngFor="let cell of row">
-				<td class="row-cell py-3 px-2" *ngIf="!cell.ID && !cell.innerHtml && !cell.EDIT && !cell.DELETE">
-					{{ cell }}
+				<td class="row-cell py-3 px-2" *ngIf="!cell.HIDDEN && !cell.innerHtml && !cell.EDIT && !cell.DELETE">
+					{{ cell.value }}
 				</td>
-				<td [innerHtml]="cell.innerHtml" *ngIf="cell.innerHtml && !cell.ID"></td>
-				<button (click)="edit.emit(row)" class="btn btn-edit p-0 bg-white mr-1" *ngIf="cell.EDIT">
+				<td [innerHtml]="cell.innerHtml" *ngIf="cell.innerHtml && !cell.HIDDEN"></td>
+				<button
+					(click)="edit.emit({ row: row, index: i })"
+					class="btn btn-edit p-0 bg-white mr-1"
+					*ngIf="cell.EDIT"
+				>
 					<span class="px-2 py-1 material-icons fs-16"> create </span>
 				</button>
-				<button (click)="delete.emit(row)" class="btn btn-delete p-0 bg-white mr-1" *ngIf="cell.DELETE">
+				<button
+					(click)="delete.emit({ row: row, index: i })"
+					class="btn btn-delete p-0 bg-white mr-1"
+					*ngIf="cell.DELETE"
+				>
 					<span class="px-2 py-1 material-icons fs-16">delete</span>
 				</button>
 			</ng-container>

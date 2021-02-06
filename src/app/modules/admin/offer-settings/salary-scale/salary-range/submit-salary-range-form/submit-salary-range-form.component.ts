@@ -4,7 +4,7 @@ import { Dropdown } from 'src/app/shared/components/form-inputs/components/dropd
 import { TextBox } from 'src/app/shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from 'src/app/shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from 'src/app/shared/components/form-inputs/services/inputs-generator.service';
-import { SalaryScaleLevel } from 'src/app/shared/models/salary-scale.model';
+import { SalaryRange, SalaryScaleLevel } from 'src/app/shared/models/salary-scale.model';
 import { removeSpaces } from 'src/app/shared/utilities/string';
 
 @Component({
@@ -20,24 +20,27 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 
 	@Input() levels: SalaryScaleLevel[] = [];
 	@Input() form: FormGroup = new FormGroup({});
+	@Input() salaryRange: SalaryRange | null = null;
 
 	salaryFrom: InputBase<number> = new TextBox({
 		key: 'salaryFrom',
 		type: 'number',
-		label: 'settings.offer_settings.salary_scale.salary_range_usd',
-		placeholder: 'settings.offer_settings.salary_scale.from',
+		label: 'settings.offer_settings.salary_range_usd',
+		placeholder: 'settings.offer_settings.from',
 		validation: {
 			required: true,
 		},
+		value: this.salaryRange?.range_from,
 	});
 	salaryTo: InputBase<number> = new TextBox({
 		key: 'salaryTo',
 		type: 'number',
 		label: '',
-		placeholder: 'settings.offer_settings.salary_scale.to',
+		placeholder: 'settings.offer_settings.to',
 		validation: {
 			required: true,
 		},
+		value: this.salaryRange?.range_to,
 	});
 
 	levelSchemas: InputBase<string>[] = [];
@@ -47,6 +50,8 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 	}
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.levels.currentValue) {
+			this.buildForm();
+		} else if (changes.salaryRange.currentValue) {
 			this.buildForm();
 		}
 	}
@@ -59,7 +64,7 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 			this.levels.forEach(level => {
 				this.form.addControl(this.getLevelControlName(level), this.getLevelFormInput(level));
 			});
-			this.levelSchemas = this.levels.map(level => {
+			this.levelSchemas = this.levels.map((level, index) => {
 				return new Dropdown({
 					key: this.getLevelControlName(level),
 					label: level.name,
@@ -74,6 +79,7 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 							value: unit.name,
 						};
 					}),
+					value: this.salaryRange?.units[index]._id,
 				});
 			});
 		}

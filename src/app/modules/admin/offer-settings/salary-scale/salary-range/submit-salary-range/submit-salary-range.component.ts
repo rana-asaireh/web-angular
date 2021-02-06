@@ -3,7 +3,7 @@ import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TOAST_DEFAULT_DELAY } from 'src/app/shared/constants';
 import { ToastService } from 'src/app/shared/services/toast/toast.service';
-import { SalaryRang, SalaryScaleLevel } from '../../../../../../shared/models/salary-scale.model';
+import { SalaryRange, SalaryScaleLevel } from '../../../../../../shared/models/salary-scale.model';
 import { SalaryScaleService } from '../../service/salary-scale.service';
 import { SalaryRangeService } from '../salary-range.service';
 
@@ -17,6 +17,7 @@ export class SubmitSalaryRangeComponent implements OnInit {
 	loading = false;
 	form: FormGroup = new FormGroup({});
 	modal: NgbActiveModal;
+	salaryRange: SalaryRange | null = null;
 
 	constructor(
 		private salaryScaleService: SalaryScaleService,
@@ -47,7 +48,7 @@ export class SubmitSalaryRangeComponent implements OnInit {
 			if (!this.form.invalid) {
 				const formData = this.form.value;
 				this.loading = true;
-				const range: SalaryRang = {
+				const range: SalaryRange = {
 					units: this.levels.map(level => {
 						return formData[this.salaryRangeService.getLevelControlName(level)];
 					}),
