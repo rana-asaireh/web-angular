@@ -195,14 +195,20 @@
 			"new_offer_letter_added_successfully": "تمت اضافة رسالة عرض جديد بنجاح",
 			"offer_letter_updated_successfully": "تم تحديث رسالة العرض بنجاح",
 			"print": "طباعة",
+			"preview": "معاينة",
+			"exit_preview": "خروج من المعاينة",
 			"loading_failed_message": "حدث خطأ أثناء تحميل البيانات",
 			"delete_form_modal_text": "هل انت متأكد من حذف {{form}}?",
 			"delete_form_success": "{{form}} تم حذف بنجاح",
-			"create_salary_scale": "انشاء مقياس راتب",
 			"update_salary_scale": "تحديث مقياس الراتب",
 			"level": "المستوى",
 			"delete_salary_range": "حذف مدى راتب",
 			"delete_salary_range_message": "هل انت متاكد من حذف مدى الراتب؟",
+			"salary_scale_updated_successfully": "تم تحديث مقياس الراتب بنجاح",
+			"units": "الوحدات",
+			"salary_scale_structures": "نماذج مستوى الأجور",
+			"add_new_structure": "أضف نموذج جديد",
+			"offer_letter_preview": "معاينة رسالة العرض"
 		}
 	},
 	"forget_password": {

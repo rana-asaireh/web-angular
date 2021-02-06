@@ -3,6 +3,7 @@ import { OrgStructureService } from '../service/org-structure.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { OrgStructure } from '../../../../shared/models/org-structure';
 import { ALERT_TYPES } from '../../../../shared/components/alert/alert.component';
+import { REDIRECT_AFTER_TIME } from '../../../../shared/constants';
 
 @Component({
 	selector: 'hyr-submit-org-structure',
@@ -59,7 +60,7 @@ export class SubmitOrgStructureComponent implements OnInit {
 					// redirect to list after success
 					setTimeout(() => {
 						this.router.navigate(['/admin/org-structure']);
-					}, 2000);
+					}, REDIRECT_AFTER_TIME);
 				},
 				error => {
 					this.isLoading = false;
@@ -76,7 +77,7 @@ export class SubmitOrgStructureComponent implements OnInit {
 					// redirect to list after success
 					setTimeout(() => {
 						this.router.navigate(['/admin/org-structure']);
-					}, 2000);
+					}, REDIRECT_AFTER_TIME);
 				},
 				error => {
 					this.alertType = ALERT_TYPES.ERROR;

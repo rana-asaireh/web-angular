@@ -158,6 +158,7 @@ export const apiPaths = {
 			updateSalaryRange: `${environment.apiPath}/salary-ranges/{salary_range_id}`,
 			getSalaryRange: `${environment.apiPath}/salary-ranges/`,
 			deleteSalaryRange: `${environment.apiPath}/salary-ranges/{salary_range_id}`,
+			getScaleUnits: `${environment.apiPath}/salary-scale-units/`,
 		},
 	},
 	files: {

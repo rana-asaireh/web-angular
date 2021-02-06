@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { SalaryScaleComponent } from './salary-scale.component';
+import { SalaryScaleUnitsComponent } from './salary-scale-units.component';
 
-describe('SalaryScaleComponent', () => {
-	let component: SalaryScaleComponent;
-	let fixture: ComponentFixture<SalaryScaleComponent>;
+describe('SalaryScaleUnitsComponent', () => {
+	let component: SalaryScaleUnitsComponent;
+	let fixture: ComponentFixture<SalaryScaleUnitsComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [SalaryScaleComponent],
+			declarations: [SalaryScaleUnitsComponent],
 		}).compileComponents();
 	});
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(SalaryScaleComponent);
+		fixture = TestBed.createComponent(SalaryScaleUnitsComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});

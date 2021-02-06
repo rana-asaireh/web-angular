@@ -34,4 +34,16 @@ export class SalaryScaleService {
 			}),
 		);
 	}
+
+	/**
+	 * get salary scale units
+	 * @return Observable
+	 */
+	getSalaryScaleUnits(): Observable<any> {
+		return this.http.get(apiPaths.admin.offerSettings.getScaleUnits).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
 }

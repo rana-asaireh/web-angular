@@ -76,7 +76,7 @@ ngb-pagination {
 	color: var(--headings);
 	font-weight: bold;
 	width: 100%;
-	@extend .p-4 !optional;
+	@extend .p-4;
 	border-bottom: $border;
 }
 
@@ -84,11 +84,5 @@ ngb-pagination {
 @for $i from 1 to 5 {
 	.opacity-#{$i} {
 		opacity: ($i * 0.2);
-	}
-}
-
-@each $color, $value in $theme-colors {
-	.border-#{$color} {
-		border-color: $value;
 	}
 }

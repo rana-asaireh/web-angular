@@ -1,11 +1,11 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
-import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { InputBase } from '../../../../../../shared/components/form-inputs/input-base';
 import { TextBox } from '../../../../../../shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '../../../../../../shared/components/form-inputs/services/inputs-generator.service';
 import { Counter } from '../../../../../../shared/components/form-inputs/components/counter/counter';
-import { OrgStructure } from '../../../../../../shared/models/org-structure';
 import { ALERT_TYPES } from '../../../../../../shared/components/alert/alert.component';
+import { ScaleLevel } from '../../../../../../shared/models/salary-scale';
 
 @Component({
 	selector: 'hyr-submit-salary-structure-form',
@@ -19,11 +19,13 @@ export class SubmitSalaryStructureFormComponent implements OnInit, OnChanges {
 	@Input() isLoading = false;
 	@Input() errorMsg = '';
 	@Input() successMsg = '';
-	@Input() orgItemDetails: OrgStructure = {
-		name: '',
-		levels: [],
-		_id: '',
-	};
+	@Input() salaryScaleLevels: ScaleLevel[] = [
+		{
+			name: '',
+			order: 0,
+			_id: '',
+		},
+	];
 
 	name: InputBase<string> = new TextBox({
 		key: 'name',
@@ -82,12 +84,11 @@ export class SubmitSalaryStructureFormComponent implements OnInit, OnChanges {
 
 	// build and populate update form with data
 	populateSalaryScaleFormData(): void {
-		if (this.orgItemDetails.levels) {
+		if (this.salaryScaleLevels) {
 			this.formGroup = this.fb.group({
-				name: new FormControl(this.orgItemDetails.name),
 				salaryScaleLevelsCounter: this.inputsGenerator.generateFormControl(this.salaryScaleLevelsCounter),
 				levels: this.fb.array(
-					this.orgItemDetails.levels.map(() => {
+					this.salaryScaleLevels.map(() => {
 						return new FormGroup({
 							name: this.inputsGenerator.generateFormControl(this.name),
 						});
@@ -96,7 +97,7 @@ export class SubmitSalaryStructureFormComponent implements OnInit, OnChanges {
 			});
 
 			this.formGroup.controls.salaryScaleLevelsCounter.patchValue(this.levels.length);
-			this.levels.patchValue(this.orgItemDetails.levels);
+			this.levels.patchValue(this.salaryScaleLevels);
 		}
 	}
 
