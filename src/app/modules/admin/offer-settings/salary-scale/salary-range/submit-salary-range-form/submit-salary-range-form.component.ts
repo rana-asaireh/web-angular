@@ -49,9 +49,11 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.levels.currentValue) {
 			this.buildForm();
-			if (this.salaryRange) {
-				this.populateSalaryRangeData(this.salaryRange);
-			}
+			setTimeout(() => {
+				if (this.salaryRange) {
+					this.populateSalaryRangeData(this.salaryRange);
+				}
+			});
 		} else if (changes.salaryRange.currentValue) {
 			if (this.salaryRange) {
 				this.populateSalaryRangeData(this.salaryRange);
@@ -74,6 +76,7 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 					validation: { required: true },
 					config: {
 						classes: 'w-100',
+						multiple: true,
 					},
 					options: level.units.map((unit, unitIndex) => {
 						return {
@@ -88,23 +91,15 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 	}
 
 	populateSalaryRangeData(salaryRange: SalaryRange): void {
-		const salaryFormControl = this.form.get('salaryFrom');
-		const salaryToControl = this.form.get('salaryTo');
-
-		if (salaryFormControl) {
-			salaryFormControl.setValue(salaryRange.range_from);
-		}
-		if (salaryToControl) {
-			salaryToControl.setValue(salaryRange.range_to);
-		}
-
+		const formData = {
+			salaryFrom: salaryRange.range_from,
+			salaryTo: salaryRange.range_to,
+		};
 		this.levels.forEach((level, index) => {
-			const levelControl = this.form.get(this.getLevelControlName(level));
 			const levelUnitId = this.salaryRange?.units[index]._id;
-			if (levelControl) {
-				levelControl.setValue(levelUnitId);
-			}
+			formData[this.getLevelControlName(level)] = [levelUnitId];
 		});
+		this.form.patchValue(formData);
 	}
 	getLevelFormInput(level: SalaryScaleLevel): FormControl {
 		const schema = new Dropdown({
@@ -113,6 +108,7 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 			validation: { required: true },
 			config: {
 				classes: 'w-100',
+				multiple: true,
 			},
 		});
 
