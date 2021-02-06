@@ -51,7 +51,7 @@ export class OrgStructureUnitsService {
 	}
 
 	constructor(private http: HttpClient) {}
-	get(params: any): Observable<any> {
+	getOrgStructureUnits(params: any): Observable<any> {
 		return this.http.get(`${apiPaths.admin.orgStructure.units}`, { params }).pipe(
 			map((response: any) => {
 				const list = response.docs;
@@ -76,7 +76,18 @@ export class OrgStructureUnitsService {
 		);
 	}
 
+	getUnit(unitId: string): Observable<any> {
+		return this.http.get(`${apiPaths.admin.orgStructure.getUnit.replace('{unit_id}', unitId)}`);
+	}
 	createUnit(unit: Unit): Observable<any> {
 		return this.http.post(`${apiPaths.admin.orgStructure.units}`, unit);
+	}
+
+	updateUnit(unit: any): Observable<any> {
+		return this.http.put(`${apiPaths.admin.orgStructure.updateUnit.replace('{unit_id}', unit._id)}`, unit);
+	}
+
+	deleteUnit(unit: any): Observable<any> {
+		return this.http.delete(`${apiPaths.admin.orgStructure.deleteUnit.replace('{unit_id}', unit._id)}`);
 	}
 }

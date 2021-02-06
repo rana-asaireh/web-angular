@@ -32,6 +32,11 @@ const routes: Routes = [
 				loadChildren: () =>
 					import('./modules/admin/evaluation-form/evaluation-form.module').then(m => m.EvaluationFormModule),
 			},
+			{
+				path: 'offer-settings',
+				loadChildren: () =>
+					import('./modules/admin/offer-settings/offer-settings.module').then(m => m.OfferSettingsModule),
+			},
 		],
 	},
 	{ path: '', redirectTo: '/auth', pathMatch: 'full' },

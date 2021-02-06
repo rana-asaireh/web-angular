@@ -3,9 +3,8 @@ import { NgForm } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { TOAST_DEFAULT_DELAY } from 'src/app/shared/constants';
-import { HiringManagerDocs, OrgStructureDocs } from 'src/app/shared/models/org-structure';
+import { HiringManagerDocs, OrgStructure } from 'src/app/shared/models/org-structure';
 import { ToastService } from 'src/app/shared/services/toast/toast.service';
-import { OrgStructureService } from '../../service/org-structure.service';
 import { OrgStructureUnitsService } from '../services/org-structure-units.service';
 
 @Component({
@@ -16,14 +15,17 @@ import { OrgStructureUnitsService } from '../services/org-structure-units.servic
 export class OrgUnitSubmitComponent implements OnInit {
 	modal: NgbActiveModal;
 	form: NgForm | null = null;
-	organizationList: OrgStructureDocs | null = null;
 	hiringManagersList: HiringManagerDocs[] | null = null;
 	parentUintList: any;
 	loading = false;
+	// should be passed from caller
+	unitId = '';
+	organization: OrgStructure | null = null;
+
+	currentUnit: any;
 
 	constructor(
 		public activeModal: NgbActiveModal,
-		private orgStructureService: OrgStructureService,
 		private orgStructureUnitsService: OrgStructureUnitsService,
 		private toastService: ToastService,
 		private translate: TranslateService,
@@ -32,18 +34,17 @@ export class OrgUnitSubmitComponent implements OnInit {
 	}
 
 	ngOnInit(): void {
-		this.orgStructureService.getAll(1000).subscribe(
-			data => {
-				this.organizationList = data;
-			},
-			() => {},
-		);
 		this.orgStructureUnitsService.getHiringManager(1000).subscribe(
 			data => {
 				this.hiringManagersList = data;
 			},
 			() => {},
 		);
+		if (this.unitId) {
+			this.orgStructureUnitsService.getUnit(this.unitId).subscribe(result => {
+				this.currentUnit = result;
+			});
+		}
 	}
 
 	formCreated(from: NgForm | null): void {
@@ -53,12 +54,14 @@ export class OrgUnitSubmitComponent implements OnInit {
 	formSubmitted(): void {}
 
 	levelChanged(levelId: string | null): void {
-		this.orgStructureUnitsService.getParentLevelUnits(levelId).subscribe(
-			data => {
-				this.parentUintList = data;
-			},
-			() => {},
-		);
+		if (levelId) {
+			this.orgStructureUnitsService.getParentLevelUnits(levelId).subscribe(
+				data => {
+					this.parentUintList = data;
+				},
+				() => {},
+			);
+		}
 	}
 
 	onSubmit(): void {
@@ -73,14 +76,50 @@ export class OrgUnitSubmitComponent implements OnInit {
 				formData.hiring_managers = formData.hiringManagers || [];
 				formData.approvers = formData.approvers || [];
 				this.loading = true;
-				this.orgStructureUnitsService.createUnit(formData).subscribe(() => {
-					this.modal.close(formData);
-					this.toastService.show(this.translate.instant('settings.org_structure.unit.created_successfully'), {
-						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					});
-					this.loading = false;
-				});
+				if (this.unitId) {
+					formData._id = this.unitId;
+					this.orgStructureUnitsService.updateUnit(formData).subscribe(
+						() => {
+							this.modal.close();
+							this.toastService.show(
+								this.translate.instant('settings.org_structure.unit.updated_successfully'),
+								{
+									classname: 'bg-success text-light',
+									delay: TOAST_DEFAULT_DELAY,
+								},
+							);
+							this.loading = false;
+						},
+						error => {
+							this.loading = false;
+							this.toastService.show(this.translate.instant(error.message), {
+								classname: 'bg-danger text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							});
+						},
+					);
+				} else {
+					this.orgStructureUnitsService.createUnit(formData).subscribe(
+						() => {
+							this.modal.close();
+							this.toastService.show(
+								this.translate.instant('settings.org_structure.unit.created_successfully'),
+								{
+									classname: 'bg-success text-light',
+									delay: TOAST_DEFAULT_DELAY,
+								},
+							);
+							this.loading = false;
+						},
+						error => {
+							this.loading = false;
+							this.toastService.show(this.translate.instant(error.message), {
+								classname: 'bg-danger text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							});
+						},
+					);
+				}
 			}
 		}
 	}

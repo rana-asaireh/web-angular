@@ -1,5 +1,5 @@
 import { InputBase } from '../../input-base';
 
-export class Dropdown extends InputBase<string> {
+export class Dropdown<T = {}> extends InputBase<T> {
 	controlType = 'dropdown';
 }

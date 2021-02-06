@@ -5,20 +5,21 @@
 </div>
 <div class="modal-body">
 	<hyr-org-unit-submit-form
+		[unit]="currentUnit"
 		(formCreated)="formCreated($event)"
 		(formSubmitted)="formSubmitted()"
 		(levelChanged)="levelChanged($event)"
-		[organizationList]="organizationList"
+		[organization]="organization"
 		[parentUintList]="parentUintList"
 		[hiringManagersList]="hiringManagersList"
 	></hyr-org-unit-submit-form>
 </div>
 <div class="modal-footer justify-content-center border-0 py-3">
 	<button type="button" class="btn btn-outline-primary" (click)="modal.dismiss(false)">
-		{{ 'others.shared.modals.cancel' | translate }}
+		{{ 'others.cancel' | translate }}
 	</button>
 	<button type="button" ngbAutofocus class="btn btn-primary" (click)="closeModal()">
-		{{ 'others.shared.modals.ok' | translate }}
+		{{ 'others.ok' | translate }}
 	</button>
 </div>
 <hyr-spinner *ngIf="loading"></hyr-spinner>
