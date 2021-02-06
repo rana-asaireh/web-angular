@@ -15,6 +15,10 @@ import { AuthInterceptor } from './shared/interceptors/auth.interceptor';
 import { AppConfigService } from './shared/services/app-config.service';
 import { CreateTranslateLoader } from './shared/services/create-translate-loader.service';
 import { SharedModule } from './shared/shared.module';
+import { LoadingBarHttpClientModule } from '@ngx-loading-bar/http-client';
+import { LoadingBarRouterModule } from '@ngx-loading-bar/router';
+import { LOADING_BAR_CONFIG } from '@ngx-loading-bar/core';
+
 registerLocaleData(ar);
 registerLocaleData(en);
 
@@ -35,6 +39,8 @@ const interceptors = [{ provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, m
 		AppRoutingModule,
 		LayoutModule,
 		SharedModule,
+		LoadingBarHttpClientModule,
+		LoadingBarRouterModule,
 		TranslateModule.forRoot({
 			loader: {
 				provide: TranslateLoader,
@@ -52,6 +58,7 @@ const interceptors = [{ provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, m
 			multi: true,
 			deps: [AppConfigService],
 		},
+		{ provide: LOADING_BAR_CONFIG, useValue: { latencyThreshold: 100 } },
 		...interceptors,
 	],
 	bootstrap: [AppComponent],

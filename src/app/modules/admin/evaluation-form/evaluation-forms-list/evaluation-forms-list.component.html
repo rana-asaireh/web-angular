@@ -7,7 +7,9 @@
 				<a class="text-decoration-none" routerLink="./create">
 					<div class="card-body">
 						<img src="/assets/svg/icon-evaluation.svg" />
-						<p class="standard-action card-text mt-3 fs-15 text-headings">{{ 'settings.evaluation_form.standard_form_label' | translate }}</p>
+						<p class="standard-action card-text mt-3 fs-15 text-headings">
+							{{ 'settings.evaluation_form.standard_form_label' | translate }}
+						</p>
 					</div>
 				</a>
 			</div>
@@ -38,8 +40,8 @@
 				{{ 'settings.admin.users.create_new' | translate }}
 			</button>
 		</div>
-    </div>
-    <hyr-alert *ngIf="alertMessage" [alertType]="alertType" [message]="alertMessage"></hyr-alert>
+	</div>
+	<hyr-alert *ngIf="alertMessage" [alertType]="alertType" [message]="alertMessage"></hyr-alert>
 
 	<div class="row p-4">
 		<hyr-list-card
@@ -61,4 +63,3 @@
 		[maxSize]="5"
 	></hyr-pagination>
 </div>
-<hyr-spinner *ngIf="loading"></hyr-spinner>
