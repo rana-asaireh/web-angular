@@ -3,7 +3,7 @@
 		{{ 'settings.offer_settings.salary_scale_structures' | translate }}
 		<hyr-button
 			type="button"
-			[classes]="'btn btn-primary text-capitalize p-2'"
+			classes="btn btn-primary text-capitalize p-2"
 			label="settings.offer_settings.add_new_structure"
 		>
 		</hyr-button>
@@ -25,7 +25,7 @@
 					{{ level.name }}
 				</div>
 				<div
-					*ngIf="unit && unit.levels && unit.levels[i]"
+					*ngIf="unit.levels && unit.levels[i]"
 					class="d-flex align-items-start col-12 col-lg-10 text-capitalize"
 				>
 					<div class="flex flex-column" *ngIf="unit.levels">
