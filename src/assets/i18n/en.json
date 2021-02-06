@@ -191,12 +191,15 @@
 			"new_offer_letter_added_successfully": "New offer letter has been added successfully.",
 			"offer_letter_updated_successfully": "Offer letter has been updated successfully.",
 			"print": "Print",
+			"preview": "Preview",
+			"exit_preview": "Exit Preview",
 			"loading_failed_message": "failed to load content",
 			"delete_form_modal_text": "are you sure you want to delete {{form}}?",
 			"delete_form_success": "{{form}} was deleted successfully",
 			"update_salary_scale": "Update Salary Scale",
 			"salary_scale_updated_successfully": "Salary Scale has been updated successfully",
-			"level": "Level"
+			"level": "Level",
+			"offer_letter_preview": "Offer Letter Preview"
 		}
 	},
 	"others": {
