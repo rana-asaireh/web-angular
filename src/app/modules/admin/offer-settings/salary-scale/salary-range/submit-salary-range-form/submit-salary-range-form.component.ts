@@ -4,7 +4,7 @@ import { Dropdown } from 'src/app/shared/components/form-inputs/components/dropd
 import { TextBox } from 'src/app/shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from 'src/app/shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from 'src/app/shared/components/form-inputs/services/inputs-generator.service';
-import { SalaryRange, SalaryScaleLevel } from 'src/app/shared/models/salary-scale.model';
+import { SalaryRange, SalaryRangeUnit, SalaryScaleLevel } from 'src/app/shared/models/salary-scale.model';
 import { removeSpaces } from 'src/app/shared/utilities/string';
 
 @Component({
@@ -15,7 +15,6 @@ import { removeSpaces } from 'src/app/shared/utilities/string';
 export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 	constructor(private inputsGenerator: InputsGeneratorService) {}
 
-	@Output() levelChanged: EventEmitter<any> = new EventEmitter();
 	@Output() formSubmitted: EventEmitter<any> = new EventEmitter();
 
 	@Input() levels: SalaryScaleLevel[] = [];
@@ -41,7 +40,7 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 		},
 	});
 
-	levelSchemas: InputBase<string>[] = [];
+	levelSchemas: Dropdown<{}>[] = [];
 
 	ngOnInit(): void {
 		this.buildForm();
@@ -55,9 +54,11 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 				}
 			});
 		} else if (changes.salaryRange.currentValue) {
-			if (this.salaryRange) {
-				this.populateSalaryRangeData(this.salaryRange);
-			}
+			setTimeout(() => {
+				if (this.salaryRange) {
+					this.populateSalaryRangeData(this.salaryRange);
+				}
+			});
 		}
 	}
 
@@ -70,13 +71,12 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 				this.form.addControl(this.getLevelControlName(level), this.getLevelFormInput(level));
 			});
 			this.levelSchemas = this.levels.map(level => {
-				return new Dropdown({
+				const dropdown = new Dropdown({
 					key: this.getLevelControlName(level),
 					label: level.name,
 					validation: { required: true },
 					config: {
 						classes: 'w-100',
-						multiple: true,
 					},
 					options: level.units.map((unit, unitIndex) => {
 						return {
@@ -86,6 +86,7 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 						};
 					}),
 				});
+				return dropdown;
 			});
 		}
 	}
@@ -97,9 +98,11 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 		};
 		this.levels.forEach((level, index) => {
 			const levelUnitId = this.salaryRange?.units[index]._id;
-			formData[this.getLevelControlName(level)] = [levelUnitId];
+			formData[this.getLevelControlName(level)] = levelUnitId;
 		});
+
 		this.form.patchValue(formData);
+		this.filterUnitsBasedOnParents(1);
 	}
 	getLevelFormInput(level: SalaryScaleLevel): FormControl {
 		const schema = new Dropdown({
@@ -108,7 +111,6 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 			validation: { required: true },
 			config: {
 				classes: 'w-100',
-				multiple: true,
 			},
 		});
 
@@ -119,11 +121,30 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 		return removeSpaces(level.name) + level.order;
 	}
 
-	onLevelChanged(level: InputBase<string>, event: string): void {
-		this.levelChanged.emit({
-			level,
-			event,
-		});
+	onLevelChanged(index: number): void {
+		for (let i = index + 1; i < this.levels.length; i++) {
+			const level = this.levels[i];
+			// clear all child units
+			this.form.get(this.getLevelControlName(level))?.setValue(null);
+		}
+		this.filterUnitsBasedOnParents(index);
+	}
+
+	filterUnitsBasedOnParents(startingLevel: number): void {
+		for (let i = startingLevel || 1; i < this.levels.length; i++) {
+			// filter nex level units to be the child of the change one
+			this.levelSchemas[i].options = this.levels[i].units
+				.filter((unit: SalaryRangeUnit) => {
+					return unit.parent === this.form.get(this.getLevelControlName(this.levels[i - 1]))?.value;
+				})
+				.map((unit, unitIndex) => {
+					return {
+						id: unitIndex,
+						key: unit._id,
+						value: unit.name,
+					};
+				});
+		}
 	}
 	onSubmit(): void {
 		this.formSubmitted.emit(this.form);

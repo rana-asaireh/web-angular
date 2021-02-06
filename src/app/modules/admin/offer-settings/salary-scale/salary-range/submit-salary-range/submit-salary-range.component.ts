@@ -34,10 +34,6 @@ export class SubmitSalaryRangeComponent implements OnInit {
 		});
 	}
 
-	levelChanged(event: string): void {
-		console.log(event);
-	}
-
 	onFormSubmitted(): void {
 		this.closeModal();
 	}
@@ -55,25 +51,50 @@ export class SubmitSalaryRangeComponent implements OnInit {
 					range_from: formData.salaryFrom,
 					range_to: formData.salaryTo,
 				};
-				this.salaryRangeService.createNew(range).subscribe(
-					() => {
-						this.loading = false;
-						this.toastService.show(
-							'settings.admin.offer_settings.salary_scale.range_created_successfully',
-							{
-								classname: 'bg-success text-light',
+				if (this.salaryRange) {
+					range._id = this.salaryRange._id;
+					this.salaryRangeService.update(range).subscribe(
+						() => {
+							this.loading = false;
+							this.toastService.show(
+								'settings.admin.offer_settings.salary_scale.range_updated_successfully',
+								{
+									classname: 'bg-success text-light',
+									delay: TOAST_DEFAULT_DELAY,
+								},
+							);
+							this.modal.close();
+						},
+						error => {
+							this.loading = false;
+							this.toastService.show(error?.message || '', {
+								classname: 'bg-danger text-light',
 								delay: TOAST_DEFAULT_DELAY,
-							},
-						);
-					},
-					error => {
-						this.loading = false;
-						this.toastService.show(error?.message || '', {
-							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						});
-					},
-				);
+							});
+						},
+					);
+				} else {
+					this.salaryRangeService.createNew(range).subscribe(
+						() => {
+							this.loading = false;
+							this.toastService.show(
+								'settings.admin.offer_settings.salary_scale.range_created_successfully',
+								{
+									classname: 'bg-success text-light',
+									delay: TOAST_DEFAULT_DELAY,
+								},
+							);
+							this.modal.close();
+						},
+						error => {
+							this.loading = false;
+							this.toastService.show(error?.message || '', {
+								classname: 'bg-danger text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							});
+						},
+					);
+				}
 			}
 		}
 	}
