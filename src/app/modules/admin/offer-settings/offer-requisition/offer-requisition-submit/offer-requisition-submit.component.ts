@@ -4,7 +4,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { TOAST_DEFAULT_DELAY } from 'src/app/shared/constants';
 import { OfferRequisition } from 'src/app/shared/models/offer-requisition.model';
 import { ToastService } from 'src/app/shared/services/toast/toast.service';
-import { UsersService } from '../../users/services/users.service';
+import { UsersService } from '../../../users/services/users.service';
 import { OfferRequisitionService } from '../services/offer-requisition.service';
 
 @Component({
@@ -60,7 +60,7 @@ export class OfferRequisitionSubmitComponent implements OnInit {
 					delay: TOAST_DEFAULT_DELAY,
 				});
 				setTimeout(() => {
-					this.router.navigate(['/admin/offer-requisition']);
+					this.router.navigate(['/admin/offer-settings/offer-requisition']);
 				}, 2000);
 			},
 			() => {

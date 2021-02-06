@@ -63,7 +63,7 @@ export class OfferRequisitionComponent implements OnInit {
 						this.loadData();
 					});
 				} else {
-					this.router.navigate(['/admin/offer-requisition/org']);
+					this.router.navigate(['/admin/offer-settings/offer-requisition/org']);
 				}
 			},
 			() => {},

@@ -9,6 +9,8 @@ import { InternalBenchmarkingComponent } from './salary-scale/internal-benchmark
 import { SalaryRangeComponent } from './salary-scale/salary-range/salary-range.component';
 import { SalaryScaleUnitsComponent } from './salary-scale/salary-scale-structure/salary-scale-units/salary-scale-units.component';
 import { UpdateSalaryScaleGuard } from './salary-scale/salary-scale-structure/guards/update.guard';
+import { OfferRequisitionComponent } from './offer-requisition/offer-requisition/offer-requisition.component';
+import { OfferRequisitionSubmitComponent } from './offer-requisition/offer-requisition-submit/offer-requisition-submit.component';
 
 const routes: Routes = [
 	{ path: 'offer-letter', component: OfferLettersListComponent },
@@ -19,6 +21,8 @@ const routes: Routes = [
 	{ path: 'salary-scale', component: SalaryScaleStructureComponent, canActivate: [UpdateSalaryScaleGuard] },
 	{ path: 'salary-scale/internal-benchmarking', component: InternalBenchmarkingComponent },
 	{ path: 'salary-scale/salary-range', component: SalaryRangeComponent },
+	{ path: 'offer-requisition', component: OfferRequisitionComponent },
+	{ path: 'offer-requisition/:type', component: OfferRequisitionSubmitComponent },
 ];
 
 @NgModule({

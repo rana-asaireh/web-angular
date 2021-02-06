@@ -37,13 +37,6 @@ const routes: Routes = [
 				loadChildren: () =>
 					import('./modules/admin/offer-settings/offer-settings.module').then(m => m.OfferSettingsModule),
 			},
-			{
-				path: 'offer-requisition',
-				loadChildren: () =>
-					import('./modules/admin/offer-requisition/offer-requisition.module').then(
-						m => m.OfferRequisitionModule,
-					),
-			},
 		],
 	},
 	{ path: '', redirectTo: '/auth', pathMatch: 'full' },
