@@ -87,7 +87,7 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 		}
 	}
 
-	populateSalaryRangeData(salaryRange: SalaryRange) {
+	populateSalaryRangeData(salaryRange: SalaryRange): void {
 		const salaryFormControl = this.form.get('salaryFrom');
 		const salaryToControl = this.form.get('salaryTo');
 
