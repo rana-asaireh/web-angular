@@ -111,7 +111,6 @@ export class OfferRequisitionSubmitFormComponent implements OnChanges {
 				: this.currentOfferRequisition.final_approvers;
 		if (req && req.approvers) {
 			this.formGroup.controls.orgLevelsCounter.patchValue(req.approvers.length);
-			console.log(this.type === 'org');
 			this.formGroup = this.fb.group({
 				orgLevelsCounter: this.inputsGenerator.generateFormControl(this.orgLevelsCounter),
 				org_structure: this.fb.control(new FormControl(false)),
