@@ -2,6 +2,8 @@ import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angu
 import { FormGroup } from '@angular/forms';
 import { CategoriesService } from '../select-category/categories.service';
 import { ALERT_TYPES } from '../../../../../shared/components/alert/alert.component';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { StandardEvaluationFormComponent } from '../../standard-evaluation/standard-evaluation-form/standard-evaluation-form.component';
 
 @Component({
 	selector: 'hyr-submit-evaluation-form',
@@ -21,7 +23,7 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 	categoriesList = [];
 	criteriaNamesList: string[];
 
-	constructor(private categoriesService: CategoriesService) {
+	constructor(private categoriesService: CategoriesService, public modalService: NgbModal) {
 		this.criteriaNamesList = [];
 	}
 
@@ -141,5 +143,12 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 			this.alertType = ALERT_TYPES.SUCCESS;
 			this.formSubmitted.emit(this.generateEvaluationFormPayload());
 		}
+	}
+
+	previewEvaluationForm(): void {
+		const categories = this.generateEvaluationFormPayload().categories;
+		const modal = this.modalService.open(StandardEvaluationFormComponent, { size: 'xl' });
+
+		modal.componentInstance.categories = categories;
 	}
 }

@@ -3,6 +3,7 @@ import { OfferLetterService } from '../service/offer-letter.service';
 import { ALERT_TYPES } from '../../../../../shared/components/alert/alert.component';
 import { ActivatedRoute, Router } from '@angular/router';
 import { OfferLetter } from '../../../../../shared/models/offer-letter';
+import { REDIRECT_AFTER_TIME } from '../../../../../shared/constants';
 
 @Component({
 	selector: 'hyr-submit-offer-letter',
@@ -12,6 +13,7 @@ import { OfferLetter } from '../../../../../shared/models/offer-letter';
 export class SubmitOfferLetterComponent implements OnInit {
 	action = 'create';
 	isLoading = false;
+	mode = 'edit';
 	errorMsg = '';
 	successMsg = '';
 	offerLetterId: string | null = '';
@@ -47,6 +49,14 @@ export class SubmitOfferLetterComponent implements OnInit {
 		);
 	}
 
+	preview(): void {
+		this.mode = 'preview';
+	}
+
+	exitPreview(): void {
+		this.mode = 'edit';
+	}
+
 	submitOfferLetterForm(offerLetterData: any): void {
 		this.isLoading = true;
 		this.errorMsg = '';
@@ -60,8 +70,8 @@ export class SubmitOfferLetterComponent implements OnInit {
 
 					// redirect to list after success
 					setTimeout(() => {
-						this.router.navigate(['/admin/offer-letter']);
-					}, 2000);
+						this.router.navigate(['/admin/offer-settings/offer-letter']);
+					}, REDIRECT_AFTER_TIME);
 				},
 				error => {
 					this.isLoading = false;
@@ -76,8 +86,8 @@ export class SubmitOfferLetterComponent implements OnInit {
 
 					// redirect to list after success
 					setTimeout(() => {
-						this.router.navigate(['/admin/offer-letter']);
-					}, 2000);
+						this.router.navigate(['/admin/offer-settings/offer-letter']);
+					}, REDIRECT_AFTER_TIME);
 				},
 				error => {
 					this.isLoading = false;
