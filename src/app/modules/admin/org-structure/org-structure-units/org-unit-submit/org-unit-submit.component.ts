@@ -57,7 +57,7 @@ export class OrgUnitSubmitComponent implements OnInit {
 		if (levelId) {
 			this.orgStructureUnitsService.getParentLevelUnits(levelId).subscribe(
 				data => {
-					this.parentUintList = data;
+					this.parentUintList = data?.units;
 				},
 				() => {},
 			);
