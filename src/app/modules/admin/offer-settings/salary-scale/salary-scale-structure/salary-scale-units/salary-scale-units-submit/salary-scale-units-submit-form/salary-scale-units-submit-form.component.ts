@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnChanges } from '@angular/core';
 import { FormGroup, Validators } from '@angular/forms';
 import { Dropdown } from 'src/app/shared/components/form-inputs/components/dropdown/dropdown';
 import { TextBox } from 'src/app/shared/components/form-inputs/components/text-box/text-box';
@@ -14,6 +14,7 @@ import { ScaleLevel, ScaleUnit } from 'src/app/shared/models/salary-scale';
 export class SalaryScaleUnitsSubmitFormComponent implements OnChanges {
 	@Input() levels: any[] = [];
 	@Input() units: any[] = [];
+	@Input() selectedUnit: any;
 	@Input() formGroup: FormGroup = new FormGroup({});
 
 	name: InputBase<string> = new TextBox({
@@ -44,26 +45,55 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges {
 			isReadOnly: true,
 		},
 	});
-	constructor(private inputsGenerator: InputsGeneratorService) {}
+	constructor(private inputsGenerator: InputsGeneratorService, private ref: ChangeDetectorRef) {}
 
 	ngOnChanges(): void {
-		const levels = this.levels?.map((level: ScaleLevel, index: number) => {
+		this.levelsInput.options = this.levels?.map((level: ScaleLevel, index: number) => {
 			return {
 				id: index,
 				key: level._id,
 				value: level.name,
 			};
 		});
-		this.levelsInput.options = levels;
 		this.formGroup.addControl('name', this.inputsGenerator.generateFormControl(this.name));
 		this.formGroup.addControl('level', this.inputsGenerator.generateFormControl(this.levelsInput));
 		this.formGroup.addControl('parent', this.inputsGenerator.generateFormControl(this.parentInput));
+		if (this.selectedUnit) {
+			this.ref.detectChanges();
+			// set parent units as select options
+			this.parentInput.options = this.units
+				?.filter((unit: ScaleUnit) => {
+					if (unit && unit.level && unit.level.order) {
+						return unit.level.order === this.selectedUnit.level.order - 1;
+					} else {
+						return false;
+					}
+				})
+				.map((unit: ScaleUnit, index: number) => {
+					return {
+						id: index,
+						key: unit._id,
+						value: unit.name,
+					};
+				});
+			if (this.selectedUnit.parent) {
+				if (this.parentInput.config) {
+					this.parentInput.config.isReadOnly = false;
+				}
+			}
+
+			this.formGroup.patchValue({
+				name: this.selectedUnit.name,
+				parent: this.selectedUnit?.parent || null,
+				level: this.selectedUnit.level._id,
+			});
+		}
 	}
-	onSubmit(): void {}
 	changed(event: any): void {
 		const selectedLevel: ScaleLevel = this.levels?.filter((level: ScaleLevel) => event === level._id)[0];
 		const units = this.units
 			?.filter((unit: ScaleUnit) => {
+				// fetch units from a higher level so they could become parents
 				if (unit && unit.level && unit.level.order && selectedLevel && selectedLevel.order) {
 					return unit.level.order === selectedLevel.order - 1;
 				} else {
@@ -71,6 +101,7 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges {
 				}
 			})
 			.map((unit: ScaleUnit, index: number) => {
+				// generate dropdown options from the units list
 				return {
 					id: index,
 					key: unit._id,

@@ -68,8 +68,11 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 	}
 
 	preview(): void {
+		this.offerLetterItemDetails.name = this.formGroup.value.name;
+		this.offerLetterItemDetails.content = this.editorContent;
 		this.previewClicked.emit();
 	}
+
 	onSubmit(): void {
 		this.formGroup.value.content = this.editorContent;
 		this.formSubmitted.emit(this.formGroup.value);

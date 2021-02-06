@@ -1,17 +1,17 @@
 export function treeParser(array: any, topToBottom = false): any[] {
 	let tree: any[] = [];
+	// object array of mapped elements, [unitId: Unit] instead of [index: Unit]
 	const mappedArray = {};
+	// array of unit objects that contain the whole parents cascade
 	const orderedTree: any[] = [];
+	// unit element fetched by its unit id
 	let mappedElement;
-
 	// First map the nodes of the array to an object -> create a hash table.
-
 	array.map((item: any) => {
 		mappedArray[item._id] = item;
 		mappedArray[item._id].levels = [];
 		mappedArray[item._id].children = [];
 	});
-
 	Object.keys(mappedArray).map((id: any) => {
 		if (mappedArray.hasOwnProperty(id)) {
 			mappedElement = mappedArray[id];

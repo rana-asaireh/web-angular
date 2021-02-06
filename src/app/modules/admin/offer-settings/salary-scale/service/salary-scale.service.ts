@@ -69,4 +69,16 @@ export class SalaryScaleService {
 			}),
 		);
 	}
+
+	/**
+	 * update salary scale unit
+	 * @return Observable
+	 */
+	updateSalaryScaleUnits(id: string, params: {}): Observable<any> {
+		return this.http.put(`${apiPaths.admin.offerSettings.getScaleUnits}/${id}`, params).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
 }
