@@ -79,3 +79,10 @@ ngb-pagination {
 	@extend .p-4;
 	border-bottom: $border;
 }
+
+/* opacity */
+@for $i from 1 to 5 {
+	.opacity-#{$i} {
+		opacity: ($i * 0.2);
+	}
+}
