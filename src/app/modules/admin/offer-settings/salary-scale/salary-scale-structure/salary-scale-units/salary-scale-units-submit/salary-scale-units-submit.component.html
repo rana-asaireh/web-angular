@@ -1,0 +1,19 @@
+<div class="modal-header border-0">
+	<h5 class="modal-title m-auto text-capitalize" id="modal-title">
+		{{ 'settings.offer_settings.add_new_unit' | translate }}
+	</h5>
+</div>
+<form [formGroup]="formGroup">
+	<div class="modal-body text-center text-capitalize px-3 py-3">
+		<hyr-salary-scale-units-submit-form [levels]="levels" [units]="units" [formGroup]="formGroup">
+		</hyr-salary-scale-units-submit-form>
+	</div>
+</form>
+<div class="modal-footer justify-content-center border-0 py-3">
+	<button type="button" class="btn btn-outline-primary text-capitalize" (click)="modal.dismiss()">
+		{{ 'others.shared.modals.cancel' | translate }}
+	</button>
+	<button type="button" ngbAutofocus class="btn btn-primary text-capitalize" (click)="submit()">
+		{{ 'others.shared.modals.add' | translate }}
+	</button>
+</div>

@@ -1,0 +1,20 @@
+import { Component, Input, OnInit } from '@angular/core';
+import { FormGroup } from '@angular/forms';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+@Component({
+	selector: 'hyr-salary-scale-units-submit',
+	templateUrl: './salary-scale-units-submit.component.html',
+	styleUrls: ['./salary-scale-units-submit.component.scss'],
+})
+export class SalaryScaleUnitsSubmitComponent implements OnInit {
+	@Input() levels: any[] = [];
+	@Input() units: any[] = [];
+	formGroup: FormGroup = new FormGroup({});
+	constructor(public modal: NgbActiveModal) {}
+
+	ngOnInit(): void {}
+
+	submit(): void {
+		this.modal.close(this.formGroup?.value);
+	}
+}

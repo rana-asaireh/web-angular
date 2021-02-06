@@ -51,7 +51,19 @@ export class SalaryScaleService {
 	 * @return Observable
 	 */
 	deleteSalaryScaleUnits(id: string): Observable<any> {
-		return this.http.delete(`${apiPaths.admin.offerSettings.getScaleUnits}/${id}`).pipe(
+		return this.http.delete(`${apiPaths.admin.offerSettings.deleteScaleUnits}/${id}`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	/**
+	 * create salary scale units
+	 * @return Observable
+	 */
+	createSalaryScaleUnits(params: {}): Observable<any> {
+		return this.http.post(`${apiPaths.admin.offerSettings.createScaleUnits}`, params).pipe(
 			map((data: any) => {
 				return data;
 			}),

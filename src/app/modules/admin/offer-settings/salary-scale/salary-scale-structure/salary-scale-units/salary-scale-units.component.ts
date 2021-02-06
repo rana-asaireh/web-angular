@@ -8,6 +8,7 @@ import { ModalComponent } from 'src/app/shared/components/modal/modal.component'
 import { TranslateService } from '@ngx-translate/core';
 import { TOAST_DEFAULT_DELAY } from 'src/app/shared/constants';
 import { combineLatest } from 'rxjs';
+import { SalaryScaleUnitsSubmitComponent } from './salary-scale-units-submit/salary-scale-units-submit.component';
 
 @Component({
 	selector: 'hyr-salary-scale-units',
@@ -57,6 +58,39 @@ export class SalaryScaleUnitsComponent implements OnInit {
 					);
 					this.loadUnits();
 				});
+			},
+			() => {},
+		);
+	}
+	openCreateModal(): void {
+		const createModal = this.modalService.open(SalaryScaleUnitsSubmitComponent, {
+			ariaLabelledBy: 'modal-basic-title',
+			centered: true,
+		});
+		createModal.componentInstance.levels = this.levels;
+		createModal.componentInstance.units = this.units;
+		createModal.result.then(
+			(result: any) => {
+				if (result) {
+					this.salaryService.createSalaryScaleUnits(result).subscribe(
+						() => {
+							this.toastService.show(this.translate.instant('settings.offer_settings.unit.created'), {
+								classname: 'bg-success text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							});
+							this.loadUnits();
+						},
+						() => {
+							this.toastService.show(
+								this.translate.instant('settings.offer_settings.unit.created_fail'),
+								{
+									classname: 'bg-danger text-light',
+									delay: TOAST_DEFAULT_DELAY,
+								},
+							);
+						},
+					);
+				}
 			},
 			() => {},
 		);
