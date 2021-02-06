@@ -57,6 +57,9 @@
 						</div>
 						<div class="mx-1">
 							<hyr-button
+								(clicked)="onPreview(orgItem._id)"
+								font="icomoon-org-view"
+								classes="w-100 fs-14 px-1 light-shadow text-primary"
 								font="icomoon-org-view"
 								classes="w-100 fs-14 px-1 light-shadow text-primary"
 								[routerLink]="'/admin/org-structure/unit-list/' + orgItem._id"

@@ -56,7 +56,7 @@ export class OrgListComponent implements OnInit {
 	}
 
 	onEdit(id: string): void {
-		this.router.navigate([`admin/org-structure/update/${id}`]);
+		this.router.navigate([`admin/org-structure/units/${id}`]);
 	}
 
 	submitSearch({ query }: any): void {
@@ -90,6 +90,9 @@ export class OrgListComponent implements OnInit {
 		);
 	}
 
+	onPreview(id: string): void {
+		this.router.navigate([`admin/org-structure/preview/${id}`]);
+	}
 	onDelete(id: string, orgName: string): void {
 		this.deleteModal(id, orgName);
 	}
