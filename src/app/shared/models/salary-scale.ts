@@ -6,7 +6,7 @@ export interface ScaleLevel {
 
 export interface ScaleUnit {
 	_id: string;
-	level: string;
+	level: ScaleLevel;
 	parent?: string;
 	name: string;
 	levels: ScaleUnit[];
