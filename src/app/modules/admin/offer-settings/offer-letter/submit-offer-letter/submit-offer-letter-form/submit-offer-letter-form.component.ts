@@ -14,6 +14,7 @@ import { OfferLetter, OfferLetterVariables } from '../../../../../../shared/mode
 })
 export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
+	@Output() previewClicked = new EventEmitter<any>();
 	@Output() formSubmitted = new EventEmitter<any>();
 	alertType = ALERT_TYPES.SUCCESS;
 	@Input() isLoading = false;
@@ -66,6 +67,9 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 		this.editorContent = editorContent;
 	}
 
+	preview(): void {
+		this.previewClicked.emit();
+	}
 	onSubmit(): void {
 		this.formGroup.value.content = this.editorContent;
 		this.formSubmitted.emit(this.formGroup.value);

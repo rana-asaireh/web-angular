@@ -33,4 +33,40 @@ export class SalaryScaleService {
 			}),
 		);
 	}
+
+	/**
+	 * get salary scale units
+	 * @return Observable
+	 */
+	getSalaryScaleUnits(): Observable<any> {
+		return this.http.get(apiPaths.admin.offerSettings.getScaleUnits).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	/**
+	 * delete salary scale units
+	 * @return Observable
+	 */
+	deleteSalaryScaleUnits(id: string): Observable<any> {
+		return this.http.delete(`${apiPaths.admin.offerSettings.deleteScaleUnits}/${id}`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	/**
+	 * create salary scale units
+	 * @return Observable
+	 */
+	createSalaryScaleUnits(params: {}): Observable<any> {
+		return this.http.post(`${apiPaths.admin.offerSettings.createScaleUnits}`, params).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
 }
