@@ -30,7 +30,6 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 		validation: {
 			required: true,
 		},
-		value: this.salaryRange?.range_from,
 	});
 	salaryTo: InputBase<number> = new TextBox({
 		key: 'salaryTo',
@@ -40,7 +39,6 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 		validation: {
 			required: true,
 		},
-		value: this.salaryRange?.range_to,
 	});
 
 	levelSchemas: InputBase<string>[] = [];
@@ -51,8 +49,13 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.levels.currentValue) {
 			this.buildForm();
+			if (this.salaryRange) {
+				this.populateSalaryRangeData(this.salaryRange);
+			}
 		} else if (changes.salaryRange.currentValue) {
-			this.buildForm();
+			if (this.salaryRange) {
+				this.populateSalaryRangeData(this.salaryRange);
+			}
 		}
 	}
 
@@ -64,7 +67,7 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 			this.levels.forEach(level => {
 				this.form.addControl(this.getLevelControlName(level), this.getLevelFormInput(level));
 			});
-			this.levelSchemas = this.levels.map((level, index) => {
+			this.levelSchemas = this.levels.map(level => {
 				return new Dropdown({
 					key: this.getLevelControlName(level),
 					label: level.name,
@@ -72,17 +75,36 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 					config: {
 						classes: 'w-100',
 					},
-					options: level.units.map((unit, index) => {
+					options: level.units.map((unit, unitIndex) => {
 						return {
-							id: index,
+							id: unitIndex,
 							key: unit._id,
 							value: unit.name,
 						};
 					}),
-					value: this.salaryRange?.units[index]._id,
 				});
 			});
 		}
+	}
+
+	populateSalaryRangeData(salaryRange: SalaryRange) {
+		const salaryFormControl = this.form.get('salaryFrom');
+		const salaryToControl = this.form.get('salaryTo');
+
+		if (salaryFormControl) {
+			salaryFormControl.setValue(salaryRange.range_from);
+		}
+		if (salaryToControl) {
+			salaryToControl.setValue(salaryRange.range_to);
+		}
+
+		this.levels.forEach((level, index) => {
+			const levelControl = this.form.get(this.getLevelControlName(level));
+			const levelUnitId = this.salaryRange?.units[index]._id;
+			if (levelControl) {
+				levelControl.setValue(levelUnitId);
+			}
+		});
 	}
 	getLevelFormInput(level: SalaryScaleLevel): FormControl {
 		const schema = new Dropdown({

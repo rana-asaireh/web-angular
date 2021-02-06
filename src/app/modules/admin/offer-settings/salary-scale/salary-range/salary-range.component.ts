@@ -62,7 +62,7 @@ export class SalaryRangeComponent implements OnInit {
 		);
 	}
 
-	buildRow(salaryRange: SalaryRange) {
+	buildRow(salaryRange: SalaryRange): TableRow {
 		const rowData: TableRow = [
 			...salaryRange.units.map((unit: SalaryRangeUnit) => {
 				return {
