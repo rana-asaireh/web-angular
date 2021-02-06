@@ -10,6 +10,8 @@ export class SalaryScaleUnitsSubmitComponent implements OnInit {
 	@Input() levels: any[] = [];
 	@Input() units: any[] = [];
 	formGroup: FormGroup = new FormGroup({});
+	@Input() selectedUnit: any;
+
 	constructor(public modal: NgbActiveModal) {}
 
 	ngOnInit(): void {}
