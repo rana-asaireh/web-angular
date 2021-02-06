@@ -59,7 +59,13 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 
 	getVariables(): void {
 		this.offerLetterService.getVariables().subscribe((data: OfferLetterVariables[]) => {
-			this.offerLetterVariables = data;
+			this.offerLetterVariables = data.map((item: any) => {
+				return {
+					_id: item._id,
+					name: '${' + item.name + '}',
+					description: item.description,
+				} as OfferLetterVariables;
+			});
 		});
 	}
 
