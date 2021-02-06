@@ -3,7 +3,7 @@
 		{{ 'settings.offer_settings.salary_scale_structures' | translate }}
 		<hyr-button
 			type="button"
-			[classes]="'btn btn-primary text-capitalize p-2'"
+			classes="btn btn-primary text-capitalize p-2"
 			label="settings.offer_settings.add_new_structure"
 		>
 		</hyr-button>
@@ -25,7 +25,7 @@
 					{{ level.name }}
 				</div>
 				<div
-					*ngIf="unit && unit.levels && unit.levels[i]"
+					*ngIf="unit.levels && unit.levels[i]"
 					class="d-flex align-items-start col-12 col-lg-10 text-capitalize"
 				>
 					<div class="flex flex-column" *ngIf="unit.levels">
@@ -37,7 +37,7 @@
 					</div>
 					<!-- delete if its the last unit in the last -->
 					<div *ngIf="unit.levels[i] && !unit.levels[i + 1]" class="ml-2 cursor-pointer">
-						<span class="px-2 py-1 material-icons fs-16">delete</span>
+						<span class="px-2 py-1 material-icons fs-16" (click)="onDelete(unit)">delete</span>
 					</div>
 				</div>
 				<div *ngIf="unit.levels && !unit.levels[i]" class="cl-12 col-lg-10 text-capitalize">

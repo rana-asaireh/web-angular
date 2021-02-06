@@ -206,6 +206,9 @@
 			"units": "الوحدات",
 			"salary_scale_structures": "نماذج مستوى الأجور",
 			"add_new_structure": "أضف نموذج جديد",
+			"delete_unit_confirmation_header": "حذف وحدة",
+			"delete_unit_confirmation_body": "هل أنت متأكد أنك تريد حذف هذه الوحدة؟",
+			"unit.deleted_successfully": "تم حذف الوحدة بنجاح",
 			"offer_letter_preview": "معاينة رسالة العرض"
 		}
 	},

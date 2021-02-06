@@ -202,6 +202,9 @@
 			"units": "units",
 			"salary_scale_structures": "Salary scale structures",
 			"add_new_structure": "add new structure",
+			"delete_unit_confirmation_header": "Delete unit",
+			"delete_unit_confirmation_body": "Are you sure you want to delete this unit?",
+			"unit.deleted_successfully": "Unit Deleted Successfully",
 			"offer_letter_preview": "Offer Letter Preview"
 		}
 	},
