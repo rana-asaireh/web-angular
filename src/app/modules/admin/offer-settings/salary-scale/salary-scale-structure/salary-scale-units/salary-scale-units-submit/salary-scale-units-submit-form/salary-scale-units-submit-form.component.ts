@@ -1,14 +1,5 @@
-import {
-	AfterViewInit,
-	ChangeDetectorRef,
-	Component,
-	EventEmitter,
-	Input,
-	OnInit,
-	Output,
-	ViewChild,
-} from '@angular/core';
-import { FormGroup, NgForm, Validators } from '@angular/forms';
+import { ChangeDetectorRef, Component, Input, OnChanges } from '@angular/core';
+import { FormGroup, Validators } from '@angular/forms';
 import { Dropdown } from 'src/app/shared/components/form-inputs/components/dropdown/dropdown';
 import { TextBox } from 'src/app/shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from 'src/app/shared/components/form-inputs/input-base';
@@ -20,13 +11,11 @@ import { ScaleLevel, ScaleUnit } from 'src/app/shared/models/salary-scale';
 	templateUrl: './salary-scale-units-submit-form.component.html',
 	styleUrls: ['./salary-scale-units-submit-form.component.scss'],
 })
-export class SalaryScaleUnitsSubmitFormComponent implements OnInit, AfterViewInit {
+export class SalaryScaleUnitsSubmitFormComponent implements OnChanges {
 	@Input() levels: any[] = [];
 	@Input() units: any[] = [];
 	@Input() selectedUnit: any;
 	@Input() formGroup: FormGroup = new FormGroup({});
-	@Output() formCreated = new EventEmitter<NgForm | null>();
-	@ViewChild('f') formReference: NgForm | null = null;
 
 	name: InputBase<string> = new TextBox({
 		key: 'name',
@@ -58,7 +47,7 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnInit, AfterViewIni
 	});
 	constructor(private inputsGenerator: InputsGeneratorService, private ref: ChangeDetectorRef) {}
 
-	ngOnInit(): void {
+	ngOnChanges(): void {
 		const levels = this.levels?.map((level: ScaleLevel, index: number) => {
 			return {
 				id: index,
@@ -67,7 +56,9 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnInit, AfterViewIni
 			};
 		});
 		this.levelsInput.options = levels;
-		this.formGroup = this.inputsGenerator.generateFormGroup([this.name, this.levelsInput, this.parentInput]);
+		this.formGroup.addControl('name', this.inputsGenerator.generateFormControl(this.name));
+		this.formGroup.addControl('level', this.inputsGenerator.generateFormControl(this.levelsInput));
+		this.formGroup.addControl('parent', this.inputsGenerator.generateFormControl(this.parentInput));
 		if (this.selectedUnit) {
 			this.ref.detectChanges();
 			const selectedLevel: ScaleLevel = this.levels?.filter(
@@ -137,8 +128,5 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnInit, AfterViewIni
 		if (this.parentInput.validation && this.parentInput.validation.required) {
 			this.parentInput.validation.required = units?.length ? true : false;
 		}
-	}
-	ngAfterViewInit(): void {
-		this.formCreated.emit(this.formReference);
 	}
 }

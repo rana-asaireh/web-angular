@@ -112,6 +112,7 @@
 			"select_category": "Select Category",
 			"add_new": "Add New",
 			"excellent": "Excellent",
+			"very_good": "Very Good",
 			"good": "Good",
 			"fair": "Fair",
 			"poor": "Poor",
@@ -132,7 +133,19 @@
 			"standard_form_label": "Standard Evaluation Form",
 			"delete_form_modal_text": "are you sure you want to delete {{form}}?",
 			"delete_form_success": "{{form}} was deleted successfully",
-			"loading_failed_message": "failed to load content"
+			"loading_failed_message": "failed to load content",
+			"interview_form": "Interview Form",
+			"rating_scale": "Rating Scale",
+			"abbr_excellent": "(E)",
+			"abbr_very_good": "(VG)",
+			"abbr_good": "(G)",
+			"abbr_fair": "(F)",
+			"abbr_poor": "(P)",
+			"standard_evaluation_form_preview": "Standard Evaluation Form Preview",
+			"exit_preview": "Exit Preview",
+			"back": "Back",
+			"comments": "Comments",
+			"evaluation_form_preview": "Evaluation Form Preview"
 		},
 		"org_structure": {
 			"select_type_of_org": "Select Type Of Organization",
@@ -178,6 +191,8 @@
 			"new_offer_letter_added_successfully": "New offer letter has been added successfully.",
 			"offer_letter_updated_successfully": "Offer letter has been updated successfully.",
 			"print": "Print",
+			"preview": "Preview",
+			"exit_preview": "Exit Preview",
 			"loading_failed_message": "failed to load content",
 			"delete_form_modal_text": "are you sure you want to delete {{form}}?",
 			"delete_form_success": "{{form}} was deleted successfully",
@@ -198,7 +213,8 @@
 			"modal_name_label": "Name of the unit",
 			"modal_name_placeholder": "Enter unit name",
 			"modal_level_label": "choose level",
-			"modal_parent_label": "choose parent"
+			"modal_parent_label": "choose parent",
+			"offer_letter_preview": "Offer Letter Preview"
 		}
 	},
 	"others": {

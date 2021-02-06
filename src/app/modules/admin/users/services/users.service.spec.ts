@@ -1,14 +1,14 @@
 import { HttpClient, HttpHandler } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
 
-import { UsersService } from './users.service';
+// import { UsersService } from './users.service';
 
 describe('UsersService', () => {
 	beforeEach(() => {
 		TestBed.configureTestingModule({
 			providers: [HttpClient, HttpHandler],
 		});
-		service = TestBed.inject(UsersService);
+		// service = TestBed.inject(UsersService);
 	});
 
 	it('should be created', () => {
