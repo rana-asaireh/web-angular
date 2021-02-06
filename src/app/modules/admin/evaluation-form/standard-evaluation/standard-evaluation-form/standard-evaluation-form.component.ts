@@ -22,10 +22,19 @@ export class StandardEvaluationFormComponent implements OnInit, OnChanges {
 		}
 	}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		if (this.categories) {
+			for (const category of this.categories) {
+				const catFormGroup = new FormGroup({});
+				this.form.addControl(category.name, catFormGroup);
+			}
+		}
+	}
 
-	addtoForm(event: any, catName: any): void {
+	addToForm(event: any, catName: string): void {
 		const catFormGroup: FormGroup = this.form.get(catName) as FormGroup;
-		catFormGroup.addControl(event.name, event.form);
+		if (catFormGroup != null) {
+			catFormGroup.addControl(event.name, event.form);
+		}
 	}
 }
