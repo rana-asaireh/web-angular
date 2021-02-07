@@ -102,10 +102,6 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 		for (const [key] of criteriaItems) {
 			criteriaListArray.push(this.formGroup.value.criteriaForms[key]);
 		}
-		// for (const key in criteriaItems) {
-		//     console.log(key)
-		//    // criteriaListArray.push(this.formGroup.value.criteriaForms[key]);
-		// }
 
 		let totalCount = 0;
 		criteriaListArray.map((criteriaForm: any) => {
