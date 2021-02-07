@@ -24,7 +24,12 @@
 					[hidFilter]="true"
 					(formSubmitted)="submitSearch($event)"
 				></hyr-search-bar>
-				<hyr-button classes="btn-primary" routerLink="./create" label="unit.create_new" *ngIf="canCreate">
+				<hyr-button
+					classes="btn-primary"
+					routerLink="./create"
+					label="settings.org_structure.create_new_org_structure"
+					*ngIf="canCreate"
+				>
 				</hyr-button>
 			</div>
 		</div>
