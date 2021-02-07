@@ -31,8 +31,12 @@ export class StandardEvaluationFormComponent implements OnInit, OnChanges {
 		}
 	}
 
+	getCatFormGroup(catName: string): FormGroup {
+		return this.form.get(catName) as FormGroup;
+	}
+
 	addToForm(event: any, catName: string): void {
-		const catFormGroup: FormGroup = this.form.get(catName) as FormGroup;
+		const catFormGroup: FormGroup = this.getCatFormGroup(catName);
 		if (catFormGroup != null) {
 			catFormGroup.addControl(event.name, event.form);
 		}
