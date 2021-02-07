@@ -1,0 +1,9 @@
+@import '../../../../../../styles/variables.scss';
+.table-row {
+	&:nth-child(odd) {
+		background-color: $body-bg;
+	}
+	&:nth-child(even) {
+		background-color: $white;
+	}
+}

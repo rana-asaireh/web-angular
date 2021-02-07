@@ -13,6 +13,7 @@ import { REDIRECT_AFTER_TIME } from '../../../../../shared/constants';
 export class SubmitOfferLetterComponent implements OnInit {
 	action = 'create';
 	isLoading = false;
+	mode = 'edit';
 	errorMsg = '';
 	successMsg = '';
 	offerLetterId: string | null = '';
@@ -46,6 +47,14 @@ export class SubmitOfferLetterComponent implements OnInit {
 			},
 			() => {},
 		);
+	}
+
+	preview(): void {
+		this.mode = 'preview';
+	}
+
+	exitPreview(): void {
+		this.mode = 'edit';
 	}
 
 	submitOfferLetterForm(offerLetterData: any): void {

@@ -68,14 +68,11 @@
 	},
 	"husky": {
 		"hooks": {
-			"pre-commit": "lint-staged",
-			"pre-push": "ng lint && npm run build"
+			"pre-commit": "ng lint && lint-staged",
+			"pre-push": "npm run build"
 		}
 	},
 	"lint-staged": {
-		"*.{ts}": [
-			"tslint --fix"
-		],
 		"*": [
 			"prettier --write"
 		]

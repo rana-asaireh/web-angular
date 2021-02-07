@@ -30,7 +30,6 @@ export class StandardEvaluationFormComponent implements OnInit, OnChanges {
 			}
 		}
 	}
-
 	getCatFormGroup(catName: string): FormGroup {
 		return this.form.get(catName) as FormGroup;
 	}

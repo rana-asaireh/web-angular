@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { combineLatest } from 'rxjs';
@@ -22,19 +22,21 @@ export class OrgUnitsListComponent implements OnInit {
 	orgStructureId = '';
 	orgStructure: OrgStructure | null = null;
 	loading = false;
+
 	constructor(
-		private orgStructureUnitsService: OrgStructureUnitsService,
+		private orgUnitsList: OrgStructureUnitsService,
 		private orgStructureService: OrgStructureService,
-		private modalService: NgbModal,
-		private activatedRoute: ActivatedRoute,
+		private router: Router,
 		private translate: TranslateService,
 		private toastService: ToastService,
+		private modalService: NgbModal,
+		private route: ActivatedRoute,
 	) {}
 
 	ngOnInit(): void {
-		this.orgStructureId = this.activatedRoute.snapshot.paramMap.get('id') || '';
+		this.orgStructureId = this.route.snapshot.params.id;
 		const getItem = this.orgStructureService.getItem(this.orgStructureId);
-		const unitsList = this.orgStructureUnitsService.getOrgStructureUnits({ id: this.orgStructureId });
+		const unitsList = this.orgUnitsList.get(this.orgStructureId, { limit: 100 });
 
 		combineLatest([getItem, unitsList]).subscribe(([orgStructure, units]) => {
 			this.units = units;
@@ -42,7 +44,12 @@ export class OrgUnitsListComponent implements OnInit {
 			this.levels = orgStructure.levels;
 		});
 	}
-
+	onEdit(): void {
+		this.router.navigate([`admin/org-structure/update/${this.orgStructureId}`]);
+	}
+	onPreview(): void {
+		this.router.navigate([`admin/org-structure/preview/${this.orgStructureId}`]);
+	}
 	openCreateOrgUnitPopup(): void {
 		const modalReference = this.modalService.open(OrgUnitSubmitComponent, { ariaLabelledBy: 'modal-basic-title' });
 		modalReference.componentInstance.organization = this.orgStructure;
@@ -77,7 +84,7 @@ export class OrgUnitsListComponent implements OnInit {
 		);
 		modalReference.result.then(() => {
 			this.loading = true;
-			this.orgStructureUnitsService.deleteUnit(unit).subscribe(() => {
+			this.orgUnitsList.deleteUnit(unit).subscribe(() => {
 				this.loading = false;
 				this.toastService.show(this.translate.instant('settings.org_structure.unit.deleted_successfully'), {
 					classname: 'bg-success text-light',
@@ -89,7 +96,7 @@ export class OrgUnitsListComponent implements OnInit {
 	}
 
 	loadUnits(): void {
-		this.orgStructureUnitsService.getOrgStructureUnits({ id: this.orgStructureId }).subscribe(results => {
+		this.orgUnitsList.get(this.orgStructureId, {}).subscribe(results => {
 			this.units = results;
 		});
 	}
