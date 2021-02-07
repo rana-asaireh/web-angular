@@ -11,3 +11,14 @@ export interface ScaleUnit {
 	name: string;
 	levels: ScaleUnit[];
 }
+
+export interface FilterOptions {
+	page?: number;
+	name?: string;
+}
+
+export enum FilterStatusOptions {
+	DELETED = 'deleted',
+	ALL = 'all',
+	ACTIVE = 'active',
+}

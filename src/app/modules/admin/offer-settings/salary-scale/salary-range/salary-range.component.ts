@@ -2,7 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from 'src/app/shared/components/modal/modal.component';
-import { TOAST_DEFAULT_DELAY } from 'src/app/shared/constants';
+import { PAGINATION_INITIALS, TOAST_DEFAULT_DELAY } from 'src/app/shared/constants';
+import { Pagination } from 'src/app/shared/models/pagination.model';
 import { SalaryRangesList, SalaryRange, SalaryScaleLevel } from 'src/app/shared/models/salary-scale.model';
 import { TableColumn, TableRow } from 'src/app/shared/models/table.model';
 import { ToastService } from 'src/app/shared/services/toast/toast.service';
@@ -18,9 +19,14 @@ import { SubmitSalaryRangeComponent } from './submit-salary-range/submit-salary-
 export class SalaryRangeComponent implements OnInit {
 	columns: TableColumn[] = [];
 	rows: TableRow[] = [];
-	salaryRanges: SalaryRange[] = [];
+	salaryRangesList: SalaryRangesList | null = null;
 	loading = false;
 	levels: SalaryScaleLevel[] = [];
+	pagination: Pagination = PAGINATION_INITIALS;
+	searchQuery: any = {
+		name: '',
+	};
+
 	constructor(
 		private salaryScaleService: SalaryScaleService,
 		private modalService: NgbModal,
@@ -50,18 +56,24 @@ export class SalaryRangeComponent implements OnInit {
 
 	loadSalaryRanges(): void {
 		this.loading = true;
-		this.salaryRangeService.getSalaryRanges().subscribe(
-			(salaryRanges: SalaryRangesList) => {
-				this.loading = false;
-				this.salaryRanges = salaryRanges.docs;
-				this.rows = this.salaryRanges.map((salaryRange: SalaryRange) => {
-					return this.buildRow(salaryRange);
-				});
-			},
-			() => {
-				this.loading = false;
-			},
-		);
+		this.salaryRangeService
+			.getSalaryRanges({
+				page: this.pagination.page,
+				name: this.searchQuery.name,
+			})
+			.subscribe(
+				(salaryRanges: SalaryRangesList) => {
+					this.loading = false;
+					this.salaryRangesList = salaryRanges;
+					this.rows = this.salaryRangesList.docs.map((salaryRange: SalaryRange) => {
+						return this.buildRow(salaryRange);
+					});
+					this.setPagination(salaryRanges.page, salaryRanges.totalDocs, salaryRanges.limit);
+				},
+				() => {
+					this.loading = false;
+				},
+			);
 	}
 
 	buildRow(salaryRange: SalaryRange): TableRow {
@@ -115,7 +127,7 @@ export class SalaryRangeComponent implements OnInit {
 	}
 
 	getSalaryRangeFromRow(row: TableRow): SalaryRange | undefined {
-		return this.salaryRanges.find((range: SalaryRange) => {
+		return this.salaryRangesList?.docs.find((range: SalaryRange) => {
 			return range._id === row.find(cell => cell.value === range._id)?.value;
 		});
 	}
@@ -143,5 +155,26 @@ export class SalaryRangeComponent implements OnInit {
 				modalReference.close();
 			},
 		);
+	}
+
+	changePage(event: any): void {
+		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+		this.loadSalaryRanges();
+	}
+
+	setPagination(page: number, collectionSize: number, pageSize: number): void {
+		if (this.pagination) {
+			this.pagination.page = page;
+			this.pagination.collectionSize = collectionSize;
+			this.pagination.pageSize = pageSize;
+		} else {
+			this.pagination = PAGINATION_INITIALS;
+		}
+	}
+
+	submitSearch({ query }: any): void {
+		this.searchQuery.name = query;
+		this.pagination.page = 1;
+		this.loadSalaryRanges();
 	}
 }
