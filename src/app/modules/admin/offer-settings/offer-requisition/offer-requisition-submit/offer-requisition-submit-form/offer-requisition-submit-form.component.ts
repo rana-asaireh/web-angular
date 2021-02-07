@@ -22,8 +22,8 @@ export class OfferRequisitionSubmitFormComponent implements OnChanges {
 	@Input() loading = false;
 	@Input() currentOfferRequisition: OfferRequisition | undefined;
 
-	orgLevelsCounter = new Counter({
-		key: 'orgLevelsCounter',
+	approversLevelsCounter = new Counter({
+		key: 'approversLevelsCounter',
 		value: 1,
 		label: 'settings.offer_settings.number_of_approvers',
 		validation: {
@@ -56,7 +56,10 @@ export class OfferRequisitionSubmitFormComponent implements OnChanges {
 	) {}
 
 	ngOnChanges(): void {
-		this.formGroup.addControl('orgLevelsCounter', this.inputsGenerator.generateFormControl(this.orgLevelsCounter));
+		this.formGroup.addControl(
+			'approversLevelsCounter',
+			this.inputsGenerator.generateFormControl(this.approversLevelsCounter),
+		);
 		this.approvers.options = this.users.map((user: User, index: number) => {
 			return {
 				id: index,
@@ -99,9 +102,9 @@ export class OfferRequisitionSubmitFormComponent implements OnChanges {
 				? this.currentOfferRequisition.org_structure_approvers
 				: this.currentOfferRequisition.final_approvers;
 		if (req && req.approvers) {
-			this.formGroup.controls.orgLevelsCounter.patchValue(req.approvers.length);
+			this.formGroup.controls.approversLevelsCounter.patchValue(req.approvers.length);
 			this.formGroup = this.fb.group({
-				orgLevelsCounter: this.inputsGenerator.generateFormControl(this.orgLevelsCounter),
+				approversLevelsCounter: this.inputsGenerator.generateFormControl(this.approversLevelsCounter),
 				org_structure: this.fb.control(new FormControl(false)),
 				levels: this.fb.array(
 					req.approvers.map(() => {
@@ -116,7 +119,7 @@ export class OfferRequisitionSubmitFormComponent implements OnChanges {
 				this.levelGroup(index).patchValue(res);
 			});
 			this.levels.patchValue(req.approvers);
-			this.formGroup.controls.orgLevelsCounter.patchValue(this.levels.length);
+			this.formGroup.controls.approversLevelsCounter.patchValue(this.levels.length);
 			this.formGroup.get('org_structure')?.patchValue(this.type === OFFER_REQUISITION_TYPE.ORGANIZATION);
 		}
 	}
@@ -128,7 +131,7 @@ export class OfferRequisitionSubmitFormComponent implements OnChanges {
 			}),
 		);
 
-		this.formGroup.controls.orgLevelsCounter.patchValue(this.levels.length);
+		this.formGroup.controls.approversLevelsCounter.patchValue(this.levels.length);
 	}
 
 	removeLastLevel(): void {

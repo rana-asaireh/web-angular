@@ -36,7 +36,7 @@ export class OfferRequisitionSubmitComponent implements OnInit {
 		});
 	}
 
-	submitOrgStructureForm(data: any): void {
+	submitOfferRequisition(data: any): void {
 		// initialize request payload
 		const request: OfferRequisition = {
 			org_structure: this.type === OFFER_REQUISITION_TYPE.ORGANIZATION,
