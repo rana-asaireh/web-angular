@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { EmailTemplatesService } from '../service/email-templates.service';
 import { EmailTemplate } from '../../../../shared/models/email-templates';
+import { ALERT_TYPES } from '../../../../shared/components/alert/alert.component';
 
 @Component({
 	selector: 'hyr-templates-container',
@@ -12,7 +13,11 @@ export class TemplatesContainerComponent implements OnInit {
 	mode = 'edit';
 	formGroup: FormGroup = new FormGroup({});
 	emailTemplatesList: EmailTemplate[] = [];
-
+	alertMessage = '';
+	successMsg = '';
+	isLoading = false;
+	alertType = ALERT_TYPES.ERROR;
+	selectedEmailData: EmailTemplate = { _id: '', content: '', name: '', subject: '', variables: [] };
 	constructor(private emailTemplatesService: EmailTemplatesService) {}
 
 	ngOnInit(): void {
@@ -21,20 +26,50 @@ export class TemplatesContainerComponent implements OnInit {
 
 	getEmailTemplatesList(): void {
 		this.emailTemplatesService.getAll().subscribe((data: EmailTemplate[]) => {
-			console.log(data);
+			// set first item as default selected email template
+			if (!this.selectedEmailData._id && data[0]) {
+				this.selectedEmailData = data[0][0];
+			}
+
 			this.emailTemplatesList = data;
 		});
 	}
 
-	preview(): void {
+	getEmailTemplateDetails(id: string): void {
+		this.emailTemplatesService.getItem(id).subscribe((data: EmailTemplate) => {
+			this.selectedEmailData = data;
+		});
+	}
+
+	preview(emailTemplateData: EmailTemplate): void {
 		this.mode = 'preview';
+		this.selectedEmailData = emailTemplateData;
 	}
 
 	exitPreview(): void {
 		this.mode = 'edit';
 	}
 
+	showEmailTemplate(emailTemplateData: EmailTemplate): void {
+		this.selectedEmailData = emailTemplateData;
+	}
+
 	submitEmailTemplate(emailTemplateData: any): void {
-		console.log(emailTemplateData);
+		this.isLoading = true;
+
+		this.emailTemplatesService.update(emailTemplateData).subscribe(
+			() => {
+				this.alertType = ALERT_TYPES.SUCCESS;
+				this.alertMessage = 'settings.email_templates.email_template_updated_successfully';
+				this.isLoading = false;
+				this.getEmailTemplatesList();
+				this.getEmailTemplateDetails(emailTemplateData._id);
+			},
+			error => {
+				this.isLoading = false;
+				this.alertType = ALERT_TYPES.ERROR;
+				this.alertMessage = error?.error?.message;
+			},
+		);
 	}
 }

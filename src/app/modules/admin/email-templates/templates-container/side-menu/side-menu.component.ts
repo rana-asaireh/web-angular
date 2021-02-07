@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { EmailTemplate } from '../../../../../shared/models/email-templates';
 
 @Component({
@@ -8,6 +8,7 @@ import { EmailTemplate } from '../../../../../shared/models/email-templates';
 })
 export class SideMenuComponent implements OnInit, OnChanges {
 	@Input() emailTemplatesList: EmailTemplate[] = [];
+	@Output() showEmailClicked = new EventEmitter<any>();
 
 	constructor() {}
 
@@ -15,5 +16,9 @@ export class SideMenuComponent implements OnInit, OnChanges {
 
 	ngOnChanges(): void {
 		console.log(this.emailTemplatesList);
+	}
+
+	showEmailTemplate(emailTemplateData: EmailTemplate): void {
+		this.showEmailClicked.emit(emailTemplateData);
 	}
 }

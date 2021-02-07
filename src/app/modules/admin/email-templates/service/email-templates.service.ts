@@ -3,6 +3,7 @@ import { Observable } from 'rxjs';
 import { apiPaths } from '../../../../shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
+import { EmailTemplate } from '../../../../shared/models/email-templates';
 
 @Injectable({
 	providedIn: 'root',
@@ -17,7 +18,7 @@ export class EmailTemplatesService {
 	getAll(): Observable<any> {
 		return this.http.get(apiPaths.admin.emailTemplates.getAll).pipe(
 			map((data: any) => {
-				return data;
+				return Object.values(data);
 			}),
 		);
 	}
@@ -38,9 +39,12 @@ export class EmailTemplatesService {
 	 * update email template
 	 * @return Observable
 	 */
-	update(evaluationFormData: any, id: string | null): Observable<any> {
+	update(emailTemplateData: EmailTemplate): Observable<any> {
 		return this.http
-			.put(apiPaths.admin.emailTemplates.update.replace('{id}', id as string), evaluationFormData)
+			.put(
+				apiPaths.admin.emailTemplates.update.replace('{id}', emailTemplateData._id as string),
+				emailTemplateData,
+			)
 			.pipe(
 				map((data: any) => {
 					return data;

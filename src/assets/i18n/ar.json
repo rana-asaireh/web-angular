@@ -135,7 +135,7 @@
 			"create": "أضف نموئج تقيم جديد",
 			"update": "تحديث نموئج التقيم",
 			"add_new_category": "اضافة تصنيف جديد",
-			"total_weight_should_less_100": "مجموع الاوزان الكلية يجب أن يكون أقل من 100",
+			"total_weight_should_equal_100": "مجموع الاوزان الكلية يجب أن يساوي 100",
 			"new_evaluation_form_added_successfully": "تمت اضافة نموذج تقيم جديد",
 			"category_name": "اسم التصنيف",
 			"list.header_text": "نماذج التقييم",
@@ -220,7 +220,15 @@
 			"modal_name_placeholder": "أدخل اسم الوحدة",
 			"modal_level_label": "قم باختيار المستوى",
 			"modal_parent_label": "قم باختيار الوحدة الأم",
-			"offer_letter_preview": "معاينة رسالة العرض"
+			"offer_letter_preview": "معاينة رسالة العرض",
+			"offer_requisition_success": "تم تحديث البيانات بنجاح",
+			"offer_requisition_failed": "فشل تحديث البيانات",
+			"offer_requisition_modal": "هل تودّ اضافة موافقون آخرين لنظام المؤسسة ؟",
+			"fixed_structure": "نظام ثابت",
+			"org_structure": "نظام المؤسسة",
+			"offer_requisition": "طلب التوظيف",
+			"approver": "الموافقون",
+			"number_of_approvers": "عدد الموافقون"
 		},
 		"email_templates": {
 			"email_templates": "قوالب البريد الالكتروني",
@@ -229,7 +237,8 @@
 			"update": "تحديث",
 			"preview": "معاينة",
 			"subject": "الموضوع",
-			"notify_candidates": "اشعار المرشحين"
+			"notify_candidates": "اشعار المرشحين",
+			"email_template_updated_successfully": "تم تحديث قالب البريد الالكتروني بنجاح"
 		}
 	},
 	"forget_password": {

@@ -7,9 +7,10 @@ import { SideMenuComponent } from './templates-container/side-menu/side-menu.com
 import { EditorFormComponent } from './templates-container/editor-form/editor-form.component';
 import { SharedModule } from '../../../shared/shared.module';
 import { ReactiveFormsModule } from '@angular/forms';
+import { EmailTemplatePreviewComponent } from './email-template-preview/email-template-preview.component';
 
 @NgModule({
-	declarations: [TemplatesContainerComponent, SideMenuComponent, EditorFormComponent],
+	declarations: [TemplatesContainerComponent, SideMenuComponent, EditorFormComponent, EmailTemplatePreviewComponent],
 	imports: [CommonModule, EmailTemplatesRoutingModule, SharedModule, ReactiveFormsModule],
 })
 export class EmailTemplatesModule {}

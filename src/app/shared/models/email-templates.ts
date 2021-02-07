@@ -1,10 +1,5 @@
-export interface Variables {
-	log_url: string;
-	content: string;
-}
-
 export interface EmailTemplate {
-	variables: Variables[];
+	variables: string[];
 	_id: string;
 	name: string;
 	lang?: string;

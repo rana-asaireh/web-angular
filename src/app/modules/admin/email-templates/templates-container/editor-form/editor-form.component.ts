@@ -5,6 +5,7 @@ import { TextBox } from '../../../../../shared/components/form-inputs/components
 import { InputsGeneratorService } from '../../../../../shared/components/form-inputs/services/inputs-generator.service';
 import { FormGroup } from '@angular/forms';
 import { Checkbox } from '../../../../../shared/components/form-inputs/components/checkbox/checkbox';
+import { EmailTemplate } from '../../../../../shared/models/email-templates';
 
 @Component({
 	selector: 'hyr-email-templates-editor-form',
@@ -13,12 +14,22 @@ import { Checkbox } from '../../../../../shared/components/form-inputs/component
 })
 export class EditorFormComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
-	alertType = ALERT_TYPES.SUCCESS;
+	@Input() alertType = ALERT_TYPES.ERROR;
 	@Input() isLoading = false;
-	@Input() errorMsg = '';
+	@Input() isDisabled = false;
+	@Input() alertMessage = '';
 	@Input() successMsg = '';
 	editorContent = '';
+	emailTemplateVariables: string[] = [];
+	@Input() emailData: EmailTemplate = {
+		_id: '',
+		content: '',
+		name: '',
+		subject: '',
+		variables: [],
+	};
 	@Output() formSubmitted = new EventEmitter<any>();
+	@Output() previewEmailClicked = new EventEmitter<any>();
 	notifyCandidates = new Checkbox({
 		key: 'notifyCandidates',
 		label: 'settings.email_templates.notify_candidates',
@@ -43,14 +54,39 @@ export class EditorFormComponent implements OnInit, OnChanges {
 	ngOnInit(): void {}
 
 	ngOnChanges(): void {
-		// this.getVariables();
 		this.formGroup.addControl('subject', this.inputsGenerator.generateFormControl(this.subject));
 		this.formGroup.addControl('notifyCandidates', this.inputsGenerator.generateFormControl(this.notifyCandidates));
+
+		// filling the form data
+		this.formGroup.controls.subject.patchValue(this.emailData.subject);
+		this.editorContent = this.emailData.content;
+		this.emailTemplateVariables = this.emailData.variables.map((variable: string) => {
+			return '${' + variable + '}';
+		});
 	}
 
-	preview(): void {}
+	preview(): void {
+		this.previewEmailClicked.emit({
+			name: this.emailData.name,
+			variables: [...this.emailData.variables],
+			lang: this.emailData.lang,
+			subject: this.formGroup.value.subject,
+			content: this.editorContent,
+		});
+	}
+
+	editorContentChanged(editorContent: string): void {
+		this.editorContent = editorContent;
+	}
 
 	onSubmit(): void {
-		this.formSubmitted.emit(this.formGroup.value);
+		this.formSubmitted.emit({
+			_id: this.emailData._id,
+			name: this.emailData.name,
+			variables: [...this.emailData.variables],
+			lang: this.emailData.lang,
+			subject: this.formGroup.value.subject,
+			content: this.editorContent,
+		});
 	}
 }

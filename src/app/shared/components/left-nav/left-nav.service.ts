@@ -153,6 +153,10 @@ export class LeftNavService {
 								link: '/admin/offer-settings/offer-letter',
 							},
 							{
+								title: 'Offer Requisition',
+								link: '/admin/offer-settings/offer-requisition',
+							},
+							{
 								title: 'Salary Scale',
 								link: '/admin/offer-settings/salary-scale',
 								children: [
