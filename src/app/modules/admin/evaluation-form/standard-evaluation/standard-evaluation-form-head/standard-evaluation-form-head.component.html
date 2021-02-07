@@ -2,19 +2,19 @@
 <h4 class="w-100 my-4 text-center text-headings">{{ 'settings.evaluation_form.rating_scale' | translate }}</h4>
 
 <div class="w-100 d-flex justify-content-center">
+	<span class="mr-2 bg-primary text-white d-inline-block flex-grow-1 text-center p-2">
+    {{('settings.evaluation_form.excellent' | translate) + ' ' +('settings.evaluation_form.abbr_excellent' | translate)}}
+  </span>
+	<span class="mr-2 bg-primary text-white d-inline-block flex-grow-1 text-center p-2">
+    {{('settings.evaluation_form.very_good' | translate) + ' ' + ('settings.evaluation_form.abbr_very_good' | translate)}}
+  </span>
 	<span class="mr-2 bg-primary text-white d-inline-block flex-grow-1 text-center p-2">{{
-		('settings.evaluation_form.excellent' | translate) + ('settings.evaluation_form.abbr_excellent' | translate)
+		('settings.evaluation_form.good' | translate) + ' ' + ('settings.evaluation_form.abbr_good' | translate)
 	}}</span>
 	<span class="mr-2 bg-primary text-white d-inline-block flex-grow-1 text-center p-2">{{
-		('settings.evaluation_form.very_good' | translate) + ('settings.evaluation_form.abbr_very_good' | translate)
-	}}</span>
-	<span class="mr-2 bg-primary text-white d-inline-block flex-grow-1 text-center p-2">{{
-		('settings.evaluation_form.good' | translate) + ('settings.evaluation_form.abbr_good' | translate)
-	}}</span>
-	<span class="mr-2 bg-primary text-white d-inline-block flex-grow-1 text-center p-2">{{
-		('settings.evaluation_form.fair' | translate) + ('settings.evaluation_form.abbr_fair' | translate)
+		('settings.evaluation_form.fair' | translate) + ' ' + ('settings.evaluation_form.abbr_fair' | translate)
 	}}</span>
 	<span class="bg-primary text-white d-inline-block flex-grow-1 text-center p-2">{{
-		('settings.evaluation_form.poor' | translate) + ('settings.evaluation_form.abbr_poor' | translate)
+		('settings.evaluation_form.poor' | translate) + ' ' + ('settings.evaluation_form.abbr_poor' | translate)
 	}}</span>
 </div>

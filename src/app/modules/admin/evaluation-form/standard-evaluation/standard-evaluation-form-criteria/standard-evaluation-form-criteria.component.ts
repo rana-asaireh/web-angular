@@ -21,43 +21,7 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 		label: '',
 		validation: {},
 		config: {
-			classes: 'xlg',
-		},
-	});
-
-	radio2: InputBase<string> = new Radio({
-		key: 'radio2',
-		label: '',
-		validation: {},
-		config: {
-			classes: 'xlg',
-		},
-	});
-
-	radio3: InputBase<string> = new Radio({
-		key: 'radio3',
-		label: '',
-		validation: {},
-		config: {
-			classes: 'xlg',
-		},
-	});
-
-	radio4: InputBase<string> = new Radio({
-		key: 'radio4',
-		label: '',
-		validation: {},
-		config: {
-			classes: 'xlg',
-		},
-	});
-
-	radio5: InputBase<string> = new Radio({
-		key: 'radio5',
-		label: '',
-		validation: {},
-		config: {
-			classes: 'xlg',
+			classes: 'container-radio xlg mx-0',
 		},
 	});
 
