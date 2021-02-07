@@ -1,5 +1,5 @@
 <div class="bg-white h-100 p-4 d-flex flex-column">
-	<hyr-search-bar (formSubmitted)="submitSearch($event)" [hidFilter]="true" class="mb-3 align-self-end">
+	<hyr-search-bar (formSubmitted)="submitSearch($event)" class="mb-3 align-self-end" [filterOptions]="filterOptions">
 	</hyr-search-bar>
 
 	<table class="table">

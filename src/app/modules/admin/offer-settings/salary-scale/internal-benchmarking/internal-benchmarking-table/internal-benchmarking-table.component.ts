@@ -15,6 +15,12 @@ export class InternalBenchmarkingTableComponent implements OnInit {
 	salaryScaleLevels: any[] = [];
 	tableRows: any = {};
 	pagination: Pagination = PAGINATION_INITIALS;
+	filterOptions: { id: number; key: string; value: string }[] = [
+		{ id: 1, key: 'unit_name', value: 'unit_name' },
+		{ id: 2, key: 'basic', value: 'basic' },
+		{ id: 3, key: 'allowances', value: 'allowances' },
+		{ id: 4, key: 'gross', value: 'gross' },
+	];
 
 	constructor(
 		private salaryScaleService: SalaryScaleService,
@@ -75,8 +81,9 @@ export class InternalBenchmarkingTableComponent implements OnInit {
 		);
 	}
 
-	submitSearch({ query }: any): void {
+	submitSearch({ query, filter }: any): void {
 		console.log(query);
+		console.log(filter);
 		this.pagination.page = 1;
 		this.loadTableRows();
 	}
