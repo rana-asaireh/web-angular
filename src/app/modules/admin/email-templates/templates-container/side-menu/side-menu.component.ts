@@ -7,7 +7,7 @@ import { EmailTemplate } from '../../../../../shared/models/email-templates';
 	styleUrls: ['./side-menu.component.scss'],
 })
 export class SideMenuComponent implements OnInit, OnChanges {
-	@Input() emailTemplatesList: EmailTemplate[] = [];
+	@Input() emailTemplatesList: any;
 	@Output() showEmailClicked = new EventEmitter<any>();
 
 	constructor() {}
