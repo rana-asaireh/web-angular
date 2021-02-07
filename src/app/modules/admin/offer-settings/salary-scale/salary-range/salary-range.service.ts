@@ -35,6 +35,9 @@ export class SalaryRangeService {
 
 	getSalaryRanges(options: FilterOptions): Observable<any> {
 		return this.httpClient.get(`${apiPaths.admin.offerSettings.getSalaryRange}?page=${options?.page || '1'}
-		${options.name ? '&unit_name=' + encodeURIComponent(options.name) : ''}`);
+		${options.name ? '&unit_name=' + encodeURIComponent(options.name) : ''}${
+			options.rangeFrom ? '&range_from=' + encodeURIComponent(options.rangeFrom) : ''
+		}
+		${options.rangeTo ? '&range_to=' + encodeURIComponent(options.rangeTo) : ''}`);
 	}
 }

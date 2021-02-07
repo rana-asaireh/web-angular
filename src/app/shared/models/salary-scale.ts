@@ -15,6 +15,8 @@ export interface ScaleUnit {
 export interface FilterOptions {
 	page?: number;
 	name?: string;
+	rangeTo?: number;
+	rangeFrom?: number;
 }
 
 export enum FilterStatusOptions {

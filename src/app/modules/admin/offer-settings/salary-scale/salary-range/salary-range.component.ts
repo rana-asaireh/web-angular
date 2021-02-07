@@ -60,6 +60,8 @@ export class SalaryRangeComponent implements OnInit {
 			.getSalaryRanges({
 				page: this.pagination.page,
 				name: this.searchQuery.name,
+				rangeFrom: this.searchQuery.rangeFrom,
+				rangeTo: this.searchQuery.rangeTo,
 			})
 			.subscribe(
 				(salaryRanges: SalaryRangesList) => {
@@ -172,8 +174,10 @@ export class SalaryRangeComponent implements OnInit {
 		}
 	}
 
-	submitSearch({ query }: any): void {
+	submitSearch({ query, rangeFrom, rangeTo }: any): void {
 		this.searchQuery.name = query;
+		this.searchQuery.rangeFrom = rangeFrom;
+		this.searchQuery.rangeTo = rangeTo;
 		this.pagination.page = 1;
 		this.loadSalaryRanges();
 	}

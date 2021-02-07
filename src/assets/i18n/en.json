@@ -232,7 +232,6 @@
 		"ok": "ok",
 		"cancel": "cancel",
 		"add": "add",
-		"update": "update",
 		"shared.pagination.next": "next",
 		"shared.pagination.previous": "previous",
 		"shared.search_bar.label": "search",
@@ -245,7 +244,9 @@
 		"update": "Update",
 		"remove": "Remove",
 		"upload": "Upload",
-		"not_found": "N/A"
+		"not_found": "N/A",
+		"range_from": "Range From",
+		"range_to": "Range To"
 	},
 	"forget_password": {
 		"forget_password": "Forget Password",

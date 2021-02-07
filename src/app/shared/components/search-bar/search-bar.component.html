@@ -1,6 +1,8 @@
 <form (ngSubmit)="onSubmit()" class="d-flex flex-row align-content-center" [formGroup]="form">
 	<hyr-form-input class="mr-1" [input]="query" [form]="form"></hyr-form-input>
-	<hyr-form-input *ngIf="!hidFilter" class="mr-1" [input]="filter" [form]="form"></hyr-form-input>
+	<hyr-form-input *ngIf="!hideFilter" class="mr-1" [input]="filter" [form]="form"></hyr-form-input>
+	<hyr-form-input *ngIf="showRangeFrom" class="mr-1" [input]="rangeFrom" [form]="form"></hyr-form-input>
+	<hyr-form-input *ngIf="showRangeTo" class="mr-1" [input]="rangeTo" [form]="form"></hyr-form-input>
 
 	<hyr-button
 		type="submit"
