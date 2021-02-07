@@ -1,4 +1,7 @@
-<div class="bg-white h-100 p-4">
+<div class="bg-white h-100 p-4 d-flex flex-column">
+	<hyr-search-bar (formSubmitted)="submitSearch($event)" [hidFilter]="true" class="mb-3 align-self-end">
+	</hyr-search-bar>
+
 	<table class="table">
 		<tr>
 			<th
@@ -19,9 +22,23 @@
 			</th>
 		</tr>
 		<tbody>
-			<tr *ngFor="let row of tableRows">
-				<td *ngFor="let tableDivision of row">{{ tableDivision }}</td>
+			<tr *ngFor="let row of tableRows.docs">
+				<td *ngFor="let tableDivision of row.units">{{ tableDivision }}</td>
+				<td>{{ row.basic }}</td>
+				<td>{{ row.allowances }}</td>
+				<td>{{ row.gross }}</td>
 			</tr>
 		</tbody>
 	</table>
+
+	<hyr-pagination
+		*ngIf="tableRows && tableRows.totalPages > 1"
+		(valueChange)="changePage($event)"
+		[page]="pagination.page"
+		[collectionSize]="pagination.collectionSize"
+		[pageSize]="pagination.pageSize"
+		class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
+		[maxSize]="5"
+	>
+	</hyr-pagination>
 </div>

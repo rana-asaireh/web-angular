@@ -1,4 +1,10 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { SalaryScaleService } from '../../service/salary-scale.service';
+import { ToastService } from 'src/app/shared/services/toast/toast.service';
+import { TOAST_DEFAULT_DELAY } from '../../../../../../shared/constants';
+import { Pagination } from 'src/app/shared/models/pagination.model';
+import { PAGINATION_INITIALS } from '../../../../../../shared/constants';
+import { InternalBenchmarkService } from '../service/internal-benchmark.service';
 
 @Component({
 	selector: 'hyr-internal-benchmarking-table',
@@ -6,11 +12,77 @@ import { Component, Input, OnInit } from '@angular/core';
 	styleUrls: ['./internal-benchmarking-table.component.scss'],
 })
 export class InternalBenchmarkingTableComponent implements OnInit {
-	@Input() salaryScaleLevels: any[] = [];
+	salaryScaleLevels: any[] = [];
+	tableRows: any = {};
+	pagination: Pagination = PAGINATION_INITIALS;
 
-	@Input() tableRows: any[] = [];
+	constructor(
+		private salaryScaleService: SalaryScaleService,
+		private toastService: ToastService,
+		private internalBenchmarkService: InternalBenchmarkService,
+	) {}
 
-	constructor() {}
+	ngOnInit(): void {
+		this.loadSalaryScaleLevels();
+		this.loadTableRows();
+	}
 
-	ngOnInit(): void {}
+	setPagination(page: number, collectionSize: number, pageSize: number): void {
+		if (this.pagination) {
+			this.pagination.page = page;
+			this.pagination.collectionSize = collectionSize;
+			this.pagination.pageSize = pageSize;
+		} else {
+			this.pagination = PAGINATION_INITIALS;
+		}
+	}
+
+	loadSalaryScaleLevels(): void {
+		this.salaryScaleService.getSalaryScaleLevels().subscribe(
+			(data: any) => {
+				this.salaryScaleLevels = data;
+				this.salaryScaleLevels.sort((level1: any, level2: any) => {
+					if (level1 < level2) {
+						return -1;
+					} else if (level1 > level2) {
+						return 1;
+					} else {
+						return 0;
+					}
+				});
+			},
+			() => {
+				this.toastService.show('Failed to load data', {
+					classname: 'bg-dark text-danger',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+			},
+		);
+	}
+
+	loadTableRows(): void {
+		this.internalBenchmarkService.getAll({ page: this.pagination.page }).subscribe(
+			(data: any) => {
+				this.tableRows = data;
+				this.setPagination(data.page, data.totalDocs, data.limit);
+			},
+			() => {
+				this.toastService.show('Failed to load data', {
+					classname: 'bg-dark text-danger',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+			},
+		);
+	}
+
+	submitSearch({ query }: any): void {
+		console.log(query);
+		this.pagination.page = 1;
+		this.loadTableRows();
+	}
+
+	changePage(event: any): void {
+		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+		this.loadTableRows();
+	}
 }

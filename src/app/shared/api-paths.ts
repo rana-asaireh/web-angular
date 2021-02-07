@@ -155,6 +155,9 @@ export const apiPaths = {
 			salaryScaleLevels: `${environment.apiPath}/salary-scale-levels/`,
 			updateScaleLevels: `${environment.apiPath}/salary-scale-levels/`,
 		},
+		internalBenchmarking: {
+			getAll: `${environment.apiPath}/internal-benchmark`,
+		},
 	},
 	files: {
 		upload: environment.apiPath + '/files/',
