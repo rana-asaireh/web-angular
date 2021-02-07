@@ -1,0 +1,19 @@
+<form (ngSubmit)="onSubmit()" [formGroup]="form">
+	<div class="d-flex flex-column w-100" *ngIf="levelSchemas?.length">
+		<hyr-form-input
+			*ngFor="let levelSchema of levelSchemas; index as i"
+			[input]="levelSchema"
+			[form]="form"
+			class="mb-3"
+			(dropdownChanged)="onLevelChanged(i)"
+		></hyr-form-input>
+		<div class="row mb-2">
+			<div class="col-6">
+				<hyr-form-input [input]="salaryFrom" [form]="form" class="mb-3"></hyr-form-input>
+			</div>
+			<div class="col-6 salary-to">
+				<hyr-form-input [input]="salaryTo" [form]="form" class="mb-3"></hyr-form-input>
+			</div>
+		</div>
+	</div>
+</form>

@@ -2,4 +2,11 @@ export interface TableColumn {
 	label: string;
 }
 
-export interface TableRow extends Array<string> {}
+export interface TableCell {
+	innerHtml?: string;
+	EDIT?: boolean;
+	DELETE?: boolean;
+	value?: string;
+	HIDDEN?: boolean;
+}
+export interface TableRow extends Array<TableCell> {}

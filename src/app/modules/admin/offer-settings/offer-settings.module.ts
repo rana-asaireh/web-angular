@@ -12,7 +12,8 @@ import { SalaryRangeComponent } from './salary-scale/salary-range/salary-range.c
 import { InternalBenchmarkingTableComponent } from './salary-scale/internal-benchmarking/internal-benchmarking-table/internal-benchmarking-table.component';
 import { SalaryRangeTableComponent } from './salary-scale/salary-range/salary-range-table/salary-range-table.component';
 import { SubmitSalaryStructureFormComponent } from './salary-scale/salary-scale-structure/submit-salary-structure-form/submit-salary-structure-form.component';
-import { SalaryScaleUnitsComponent } from './salary-scale/salary-scale-structure/salary-scale-units/salary-scale-units.component';
+import { SubmitSalaryRangeComponent } from './salary-scale/salary-range/submit-salary-range/submit-salary-range.component';
+import { SubmitSalaryRangeFormComponent } from './salary-scale/salary-range/submit-salary-range-form/submit-salary-range-form.component';
 import { SalaryScaleUnitsSubmitComponent } from './salary-scale/salary-scale-structure/salary-scale-units/salary-scale-units-submit/salary-scale-units-submit.component';
 import { SalaryScaleUnitsSubmitFormComponent } from './salary-scale/salary-scale-structure/salary-scale-units/salary-scale-units-submit/salary-scale-units-submit-form/salary-scale-units-submit-form.component';
 import { OfferLetterPreviewComponent } from './offer-letter/submit-offer-letter/offer-letter-preview/offer-letter-preview.component';
@@ -20,6 +21,7 @@ import { OfferRequisitionComponent } from './offer-requisition/offer-requisition
 import { OfferRequisitionOrgModalComponent } from './offer-requisition/offer-requisition/offer-requisition-org-modal/offer-requisition-org-modal.component';
 import { OfferRequisitionSubmitComponent } from './offer-requisition/offer-requisition-submit/offer-requisition-submit.component';
 import { OfferRequisitionSubmitFormComponent } from './offer-requisition/offer-requisition-submit/offer-requisition-submit-form/offer-requisition-submit-form.component';
+import { SalaryScaleUnitsComponent } from './salary-scale/salary-scale-structure/salary-scale-units/salary-scale-units.component';
 
 @NgModule({
 	declarations: [
@@ -32,6 +34,8 @@ import { OfferRequisitionSubmitFormComponent } from './offer-requisition/offer-r
 		InternalBenchmarkingTableComponent,
 		SalaryRangeTableComponent,
 		SubmitSalaryStructureFormComponent,
+		SubmitSalaryRangeComponent,
+		SubmitSalaryRangeFormComponent,
 		SalaryScaleUnitsComponent,
 		SalaryScaleUnitsSubmitComponent,
 		SalaryScaleUnitsSubmitFormComponent,
@@ -40,6 +44,7 @@ import { OfferRequisitionSubmitFormComponent } from './offer-requisition/offer-r
 		OfferRequisitionOrgModalComponent,
 		OfferRequisitionSubmitComponent,
 		OfferRequisitionSubmitFormComponent,
+		SalaryScaleUnitsComponent,
 	],
 	imports: [CommonModule, SharedModule, OfferSettingsRoutingModule, ReactiveFormsModule],
 })

@@ -162,7 +162,7 @@ export class LeftNavService {
 								children: [
 									{
 										title: 'Salary Scale Structure ',
-										link: '/admin/offer-settings/salary-scale',
+										link: '/admin/offer-settings/salary-scale/structure',
 									},
 									{
 										title: 'Internal Benchmarking',

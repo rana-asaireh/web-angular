@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { TableColumn, TableRow } from 'src/app/shared/models/table.model';
 
 @Component({
@@ -7,26 +7,9 @@ import { TableColumn, TableRow } from 'src/app/shared/models/table.model';
 	styleUrls: ['./salary-range-table.component.scss'],
 })
 export class SalaryRangeTableComponent implements OnInit {
-	@Input() columns: TableColumn[] = [
-		{
-			label: 'Function',
-		},
-		{
-			label: 'Sub-Function',
-		},
-		{
-			label: 'Grade',
-		},
-		{
-			label: 'Level',
-		},
-		{
-			label: 'Range (USD)',
-		},
-		{
-			label: 'Action',
-		},
-	];
+	@Output() edit: EventEmitter<any> = new EventEmitter();
+	@Output() delete: EventEmitter<any> = new EventEmitter();
+	@Input() columns: TableColumn[] = [];
 	@Input() rows: TableRow[] = [];
 	constructor() {}
 
