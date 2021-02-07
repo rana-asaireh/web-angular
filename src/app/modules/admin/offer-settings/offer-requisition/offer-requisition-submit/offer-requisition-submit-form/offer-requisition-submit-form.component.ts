@@ -8,6 +8,7 @@ import { InputsGeneratorService } from 'src/app/shared/components/form-inputs/se
 import { OfferRequisition } from 'src/app/shared/models/offer-requisition.model';
 import { OrgStructure } from 'src/app/shared/models/org-structure';
 import { User } from 'src/app/shared/models/user.model';
+import { FullNamePipe } from 'src/app/shared/pipes/full-name.pipe';
 
 @Component({
 	selector: 'hyr-offer-requisition-submit-form',
@@ -64,6 +65,7 @@ export class OfferRequisitionSubmitFormComponent implements OnChanges {
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
 		private ref: ChangeDetectorRef,
+		private fullName: FullNamePipe,
 	) {}
 
 	ngOnChanges(): void {
@@ -72,7 +74,7 @@ export class OfferRequisitionSubmitFormComponent implements OnChanges {
 			return {
 				id: index,
 				key: user._id,
-				value: user.first_name,
+				value: this.fullName.transform(user),
 			};
 		});
 
