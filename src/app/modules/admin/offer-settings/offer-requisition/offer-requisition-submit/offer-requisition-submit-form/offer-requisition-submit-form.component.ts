@@ -2,11 +2,9 @@ import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, Output } 
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { Counter } from 'src/app/shared/components/form-inputs/components/counter/counter';
 import { Dropdown } from 'src/app/shared/components/form-inputs/components/dropdown/dropdown';
-import { TextBox } from 'src/app/shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from 'src/app/shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from 'src/app/shared/components/form-inputs/services/inputs-generator.service';
 import { OfferRequisition } from 'src/app/shared/models/offer-requisition.model';
-import { OrgStructure } from 'src/app/shared/models/org-structure';
 import { User } from 'src/app/shared/models/user.model';
 import { FullNamePipe } from 'src/app/shared/pipes/full-name.pipe';
 
@@ -21,24 +19,11 @@ export class OfferRequisitionSubmitFormComponent implements OnChanges {
 	@Input() type: string | null = '';
 	@Input() users = [];
 	@Input() currentOfferRequisition: OfferRequisition | undefined;
-	@Input() orgItemDetails: OrgStructure = {
-		name: '',
-		levels: [],
-		_id: '',
-	};
 
-	name: InputBase<string> = new TextBox({
-		key: 'name',
-		label: 'settings.org_structure.name_of_org_structure',
-		placeholder: 'settings.org_structure.enter_org_name',
-		validation: {
-			required: true,
-		},
-	});
 	orgLevelsCounter = new Counter({
 		key: 'orgLevelsCounter',
 		value: 1,
-		label: 'Number of approvers',
+		label: 'settings.offer_settings.number_of_approvers',
 		validation: {
 			required: true,
 		},
@@ -51,7 +36,7 @@ export class OfferRequisitionSubmitFormComponent implements OnChanges {
 		key: 'approvers',
 		label: '',
 		value: '',
-		placeholder: 'Level Name',
+		placeholder: '',
 		validation: {
 			required: true,
 		},

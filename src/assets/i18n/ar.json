@@ -224,7 +224,10 @@
 			"offer_requisition_modal": "هل تودّ اضافة موافقون آخرين لنظام المؤسسة ؟",
 			"fixed_structure": "نظام ثابت",
 			"org_structure": "نظام المؤسسة",
-			"offer_requisition": "طلب التوظيف"
+			"offer_requisition": "طلب التوظيف",
+			"approver": "الموافقون",
+			"number_of_approvers": "عدد الموافقون"
+
 		}
 	},
 	"forget_password": {

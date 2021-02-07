@@ -14,7 +14,7 @@
 				<div *ngFor="let level of levels.controls; let index = index">
 					<div class="form-group">
 						<label class="col-12 px-0 text-capitalize">
-							{{ 'approver' | translate }} {{ index + 1 }}
+							{{ 'settings.offer_settings.approver' | translate }} {{ index + 1 }}
 						</label>
 						<hyr-form-input
 							[controlName]="'approvers'"
@@ -27,7 +27,7 @@
 
 			<div class="d-flex col-12 justify-content-end">
 				<hyr-button
-					[label]="'update'"
+					[label]="'settings.offer_settings.update'"
 					classes="btn-primary mt-5 px-3 text-capitalize"
 					[disabled]="!formGroup.valid"
 				>

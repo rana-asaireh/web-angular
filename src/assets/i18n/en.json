@@ -222,7 +222,9 @@
 			"offer_requisition_modal": "Do you want to add a final approver on the pre-determined structure?",
 			"fixed_structure": "fixed structure",
 			"org_structure": "org-structure based",
-			"offer_requisition": "offer requisition"
+			"offer_requisition": "offer requisition",
+			"approver": "approver",
+			"number_of_approvers": "Number of approvers"
 		}
 	},
 	"others": {
