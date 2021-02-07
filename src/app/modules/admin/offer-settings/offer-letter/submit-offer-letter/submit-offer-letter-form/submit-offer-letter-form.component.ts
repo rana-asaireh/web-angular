@@ -14,6 +14,7 @@ import { OfferLetter, OfferLetterVariables } from '../../../../../../shared/mode
 })
 export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
+	@Output() previewClicked = new EventEmitter<any>();
 	@Output() formSubmitted = new EventEmitter<any>();
 	alertType = ALERT_TYPES.SUCCESS;
 	@Input() isLoading = false;
@@ -58,12 +59,24 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 
 	getVariables(): void {
 		this.offerLetterService.getVariables().subscribe((data: OfferLetterVariables[]) => {
-			this.offerLetterVariables = data;
+			this.offerLetterVariables = data.map((item: any) => {
+				return {
+					_id: item._id,
+					name: '${' + item.name + '}',
+					description: item.description,
+				} as OfferLetterVariables;
+			});
 		});
 	}
 
 	editorInputChanged(editorContent: string): void {
 		this.editorContent = editorContent;
+	}
+
+	preview(): void {
+		this.offerLetterItemDetails.name = this.formGroup.value.name;
+		this.offerLetterItemDetails.content = this.editorContent;
+		this.previewClicked.emit();
 	}
 
 	onSubmit(): void {

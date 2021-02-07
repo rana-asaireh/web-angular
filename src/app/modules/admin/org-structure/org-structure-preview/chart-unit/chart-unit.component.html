@@ -1,0 +1,21 @@
+<div class="user color-headings d-inline-block px-3 py-2 rounded">
+	<div class="name fs-16 mt-1 mb-0 font-weight-bold">{{ node.name }}</div>
+	<hr *ngIf="node.name" />
+	<div class="text-left fs-11" *ngIf="node.name">
+		<div class="d-flex flex-wrap">
+			<div class="manager mr-1">{{ 'settings.org_structure.hiring_managers' | translate }}:</div>
+
+			<div class="manager" *ngFor="let employee of node.hiring_managers">{{ employee | fullName }}</div>
+		</div>
+		<div class="d-flex flex-wrap">
+			<div class="manager">{{ 'settings.org_structure.approvers' | translate }}:</div>
+
+			<div class="manager" *ngFor="let employee of node.approvers">{{ employee | fullName }}</div>
+		</div>
+	</div>
+</div>
+<ul class="d-flex flex-row w-100 list-unstyled">
+	<li *ngFor="let node of node.children" class="py-2 px-3 position-relative float-left">
+		<hyr-chart-unit [node]="node"></hyr-chart-unit>
+	</li>
+</ul>

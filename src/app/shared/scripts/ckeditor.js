@@ -23789,12 +23789,10 @@
 					t.conversion
 						.for('editingDowncast')
 						.attributeToElement({ model: 'linkHref', view: (t, e) => xv(Ev(t), e) });
-					t.conversion
-						.for('upcast')
-						.elementToAttribute({
-							view: { name: 'a', attributes: { href: true } },
-							model: { key: 'linkHref', value: t => t.getAttribute('href') },
-						});
+					t.conversion.for('upcast').elementToAttribute({
+						view: { name: 'a', attributes: { href: true } },
+						model: { key: 'linkHref', value: t => t.getAttribute('href') },
+					});
 					t.commands.add('link', new Rv(t));
 					t.commands.add('unlink', new Fv(t));
 					const e = Dv(t.t, Tv(t.config.get('link.decorators')));
@@ -23846,12 +23844,10 @@
 								}
 							},
 						});
-						e.conversion
-							.for('upcast')
-							.elementToAttribute({
-								view: { name: 'a', attributes: o.get(t.id).attributes },
-								model: { key: t.id },
-							});
+						e.conversion.for('upcast').elementToAttribute({
+							view: { name: 'a', attributes: o.get(t.id).attributes },
+							model: { key: t.id },
+						});
 					});
 				}
 				_enableInsertContentSelectionAttributesFixer() {
@@ -26836,12 +26832,10 @@
 						],
 						columns: 5,
 					});
-					t.conversion
-						.for('upcast')
-						.elementToAttribute({
-							view: { name: 'span', styles: { color: /[\s\S]+/ } },
-							model: { key: Lx, value: jx('color') },
-						});
+					t.conversion.for('upcast').elementToAttribute({
+						view: { name: 'span', styles: { color: /[\s\S]+/ } },
+						model: { key: Lx, value: jx('color') },
+					});
 					t.conversion.for('downcast').attributeToElement({ model: Lx, view: Hx('color') });
 					t.commands.add(Lx, new $x(t));
 					t.model.schema.extend('$text', { allowAttributes: Lx });
@@ -27076,12 +27070,10 @@
 							return e.createAttributeElement('span', { style: 'font-size:' + t }, { priority: 7 });
 						},
 					});
-					e.conversion
-						.for('upcast')
-						.attributeToAttribute({
-							model: { key: Vx, value: t => t.getStyle('font-size') },
-							view: { name: 'span', styles: { 'font-size': /.*/ } },
-						});
+					e.conversion.for('upcast').attributeToAttribute({
+						model: { key: Vx, value: t => t.getStyle('font-size') },
+						view: { name: 'span', styles: { 'font-size': /.*/ } },
+					});
 				}
 			}
 			class hE {
@@ -28594,15 +28586,13 @@
 					t.conversion
 						.for('editingDowncast')
 						.markerToHighlight({ model: aD, view: { classes: ['ck-fake-link-selection'] } });
-					t.conversion
-						.for('editingDowncast')
-						.markerToElement({
-							model: aD,
-							view: {
-								name: 'span',
-								classes: ['ck-fake-link-selection', 'ck-fake-link-selection_collapsed'],
-							},
-						});
+					t.conversion.for('editingDowncast').markerToElement({
+						model: aD,
+						view: {
+							name: 'span',
+							classes: ['ck-fake-link-selection', 'ck-fake-link-selection_collapsed'],
+						},
+					});
 				}
 				destroy() {
 					super.destroy();

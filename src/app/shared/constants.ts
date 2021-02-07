@@ -25,6 +25,7 @@ export const ADMIN_ROLES = {
 	OFFER_LETTER_UPDATE: 'offerLetter_update',
 	OFFER_LETTER_DELETE: 'offerLetter_delete',
 	ORG_STRUCTURES_UNIT_LIST: 'orgStructureUnits_list',
+	SALARY_SCALE_LEVEL_UPDATE: 'salaryScaleLevel_upsert',
 };
 
 export const PAGINATION_INITIALS = {

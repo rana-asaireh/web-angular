@@ -13,7 +13,9 @@ import { InputsGeneratorService } from '../form-inputs/services/inputs-generator
 })
 export class SearchBarComponent implements OnInit {
 	@Input() isLoading = false;
-	@Input() hidFilter = false;
+	@Input() hideFilter = false;
+	@Input() showRangeTo = false;
+	@Input() showRangeFrom = false;
 	@Input() filterOptions: { id: number; key: string; value: string }[] = [];
 	@Output() formSubmitted = new EventEmitter<any>();
 
@@ -47,10 +49,35 @@ export class SearchBarComponent implements OnInit {
 				  ],
 		validation: { required: false },
 	});
+	rangeFrom: InputBase<string> = new TextBox({
+		key: 'rangeFrom',
+		type: 'text',
+		label: 'others.range_from',
+		config: {
+			hideTopLabel: true,
+		},
+		validation: { required: false },
+	});
+	rangeTo: InputBase<string> = new TextBox({
+		key: 'rangeTo',
+		type: 'text',
+		label: 'others.range_to',
+		config: {
+			hideTopLabel: true,
+		},
+		validation: { required: false },
+	});
 	constructor(private inputsGenerator: InputsGeneratorService, public translateService: TranslateService) {}
 
 	ngOnInit(): void {
-		this.form = this.inputsGenerator.generateFormGroup([this.query, this.filter]);
+		const formInputs = [this.query, this.filter];
+		if (this.showRangeFrom) {
+			formInputs.push(this.rangeFrom);
+		}
+		if (this.showRangeTo) {
+			formInputs.push(this.rangeTo);
+		}
+		this.form = this.inputsGenerator.generateFormGroup(formInputs);
 		this.query.label = this.translateService.instant('others.shared.search_bar.label');
 		this.filter.options = this.filter?.options?.map((item: any) => {
 			item.value = `settings.admin.status.${item.key}`;

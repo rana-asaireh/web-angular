@@ -1,14 +1,40 @@
 <table class="w-100">
-	<thead class="w-100 justify-content-between align-items-center">
-		<th *ngFor="let column of columns; index as i" class="column-header py-3 px-2 page-heading-bg-color">
-			{{ column.label }}
-		</th>
+	<thead class="w-100 border-bottom border-primary">
+		<tr>
+			<th
+				*ngFor="let column of columns; index as i"
+				class="column-header py-3 px-2 page-heading-bg-color text-headings"
+			>
+				{{ column.label }}
+			</th>
+		</tr>
 	</thead>
 	<tbody>
-		<tr *ngFor="let row of rows; index as i" class="row">
-			<td *ngFor="let cell of row" class="row-cell">
-				{{ cell }}
-			</td>
+		<tr *ngFor="let row of rows; index as i">
+			<ng-container *ngFor="let cell of row">
+				<td class="row-cell py-3 px-2" *ngIf="!cell.HIDDEN && !cell.innerHtml && !cell.EDIT && !cell.DELETE">
+					{{ cell.value }}
+				</td>
+				<td [innerHtml]="cell.innerHtml" *ngIf="cell.innerHtml && !cell.HIDDEN"></td>
+				<td *ngIf="cell.EDIT || cell.DELETE">
+					<div class="d-flex align-items-center">
+						<hyr-button
+							(clicked)="edit.emit({ row: row, index: i })"
+							classes="btn btn-edit p-0 bg-white mr-1 btn-sm"
+							*ngIf="cell.EDIT"
+							icon="create"
+						>
+						</hyr-button>
+						<hyr-button
+							(clicked)="delete.emit({ row: row, index: i })"
+							classes="btn btn-delete p-0 bg-white mr-1 btn-sm"
+							*ngIf="cell.DELETE"
+							icon="delete"
+						>
+						</hyr-button>
+					</div>
+				</td>
+			</ng-container>
 		</tr>
 	</tbody>
 </table>

@@ -62,7 +62,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 			classes: 'w-100',
 		},
 	});
-	hiringManager: InputBase<string[]> = new Dropdown({
+	hiringManagers: InputBase<string[]> = new Dropdown({
 		key: 'hiringManagers',
 		label: 'settings.org_structure.unit.hiring_manager',
 		subLabel: 'settings.org_structure.unit.you_can_select_multiple',
@@ -89,7 +89,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 			this.unitName,
 			this.level,
 			this.parent,
-			this.hiringManager,
+			this.hiringManagers,
 			this.approvers,
 		]);
 	}
@@ -154,15 +154,15 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 				name: this.unit?.name,
 				level: this.unit?.level,
 				parent: this.unit?.parent,
-				hiringManager: this.unit?.hiring_managers,
+				hiringManagers: this.unit?.hiring_managers,
 				approvers: this.unit?.approvers,
 			});
 			this.onLevelChanged(this.unit?.level);
 		} else if (changes.parentUintList && this.parentUintList?.length) {
 			this.parent.options = this.mapUnitsToDropOptions(this.parentUintList);
 		} else if (changes.hiringManagersList && this.hiringManagersList?.docs?.length) {
-			this.hiringManager.options = this.mapHiringMangersToDropOptions(this.hiringManagersList.docs);
-			this.approvers.options = this.mapHiringMangersToDropOptions(this.hiringManagersList.docs);
+			this.hiringManagers.options = this.mapHiringMangersToDropOptions(this.hiringManagersList.docs);
+			this.approvers.options = this.mapHiringMangersToDropOptions([...this.hiringManagersList.docs]);
 		}
 	}
 

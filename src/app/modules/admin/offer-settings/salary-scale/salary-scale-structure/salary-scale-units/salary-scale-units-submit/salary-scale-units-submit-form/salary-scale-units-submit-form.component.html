@@ -1,0 +1,18 @@
+<form [formGroup]="formGroup">
+	<div class="py-3 px-5 text-left text-capitalize fs-14">
+		<div class="">
+			<hyr-form-input
+				[input]="levelsInput"
+				[form]="formGroup"
+				(dropdownChanged)="changed($event)"
+			></hyr-form-input>
+		</div>
+		<div class="mt-4">
+			<hyr-form-input [input]="name" [form]="formGroup"></hyr-form-input>
+		</div>
+
+		<div class="mt-4">
+			<hyr-form-input [input]="parentInput" [form]="formGroup"></hyr-form-input>
+		</div>
+	</div>
+</form>
