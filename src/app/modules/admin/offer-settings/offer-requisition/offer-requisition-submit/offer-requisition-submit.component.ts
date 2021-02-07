@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
-import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from 'src/app/shared/constants';
+import { OFFER_REQUISITION_TYPE, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from 'src/app/shared/constants';
 import { OfferRequisition } from 'src/app/shared/models/offer-requisition.model';
 import { ToastService } from 'src/app/shared/services/toast/toast.service';
 import { UsersService } from '../../../users/services/users.service';
@@ -14,8 +14,8 @@ import { OfferRequisitionService } from '../services/offer-requisition.service';
 })
 export class OfferRequisitionSubmitComponent implements OnInit {
 	type: string | null = '';
-	action = 'create';
 	users = [];
+	loading = false;
 	currentOfferRequisition: OfferRequisition | undefined;
 	constructor(
 		private activatedRoute: ActivatedRoute,
@@ -37,22 +37,27 @@ export class OfferRequisitionSubmitComponent implements OnInit {
 	}
 
 	submitOrgStructureForm(data: any): void {
+		// initialize request payload
 		const request: OfferRequisition = {
-			org_structure: this.type === 'org',
+			org_structure: this.type === OFFER_REQUISITION_TYPE.ORGANIZATION,
 			org_structure_approvers: [],
 			final_approvers: [],
 		};
-		if (this.type === 'fixed') {
+		// if requisition type equals fixed then add final approvers
+		if (this.type === OFFER_REQUISITION_TYPE.FIXED) {
+			request.final_approvers = data.levels;
+			// if requisition type equals fixed then add current org structure approvers to the request
 			if (this.currentOfferRequisition && this.currentOfferRequisition.final_approvers) {
 				request.org_structure_approvers = this.currentOfferRequisition?.org_structure_approvers;
 			}
-			request.final_approvers = data.levels;
-		} else if (this.type === 'org') {
+			// if requisition type equals org then add org structure approvers
+		} else if (this.type === OFFER_REQUISITION_TYPE.ORGANIZATION) {
 			if (this.currentOfferRequisition && this.currentOfferRequisition.final_approvers) {
 				request.final_approvers = this.currentOfferRequisition?.final_approvers;
 			}
 			request.org_structure_approvers = data.levels;
 		}
+		this.loading = true;
 		this.offerRequisitionService.update(request).subscribe(
 			() => {
 				this.toast.show(this.translate.instant('settings.offer_settings.offer_requisition_success'), {
@@ -60,10 +65,12 @@ export class OfferRequisitionSubmitComponent implements OnInit {
 					delay: TOAST_DEFAULT_DELAY,
 				});
 				setTimeout(() => {
+					this.loading = false;
 					this.router.navigate(['/admin/offer-settings/offer-requisition']);
 				}, REDIRECT_AFTER_TIME);
 			},
 			() => {
+				this.loading = false;
 				this.toast.show(this.translate.instant('settings.offer_settings.offer_requisition_failed'), {
 					classname: 'bg-danger text-light',
 					delay: TOAST_DEFAULT_DELAY,

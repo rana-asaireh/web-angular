@@ -50,7 +50,7 @@ export class OfferRequisitionComponent implements OnInit {
 			this.formGroup.get('fixed-check')?.patchValue(!this.currentRequisition.org_structure);
 		});
 	}
-	orgModal(): void {
+	orgStructureModal(): void {
 		const modal = this.modalService.open(OfferRequisitionOrgModalComponent, { centered: true });
 		modal.result.then(
 			(result: any) => {

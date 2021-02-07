@@ -9,14 +9,14 @@
 		type="button"
 		[classes]="'btn btn-outline-primary text-capitalize'"
 		label="others.no"
-		(click)="modal.close(false)"
+		(clicked)="modal.close(false)"
 	>
 	</hyr-button>
 	<hyr-button
 		type="button"
-		[classes]="'btn btn-primary text-capitalize'"
+		classes="btn btn-primary text-capitalize"
 		label="others.yes"
-		(click)="modal.close(true)"
+		(clicked)="modal.close(true)"
 		ngbAutofocus
 	>
 	</hyr-button>
