@@ -1,4 +1,5 @@
 export interface Level {
+	_id?: string;
 	name: string;
 	order: number;
 }

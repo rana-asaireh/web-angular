@@ -67,7 +67,7 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 		this.formGroup.addControl('name', this.inputsGenerator.generateFormControl(this.name));
 		this.formGroup.addControl('orgLevelsCounter', this.inputsGenerator.generateFormControl(this.orgLevelsCounter));
 
-		// generate and populate update form when evaluationFormDetails available
+		// generate and populate update form when org item details available
 		if (this.action === 'update') {
 			this.populateOrgStructureFormData();
 		} else {
@@ -126,6 +126,9 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 	onSubmit(): void {
 		this.formGroup.value.levels.map((level: any, index: number) => {
 			level.order = index + 1;
+			if (this.action === 'update') {
+				level.id = this.orgItemDetails.levels.filter((item: any) => item.order === index + 1)[0]._id;
+			}
 		});
 		this.formGroup.value.main = false;
 		this.formSubmitted.emit(this.formGroup.value);
