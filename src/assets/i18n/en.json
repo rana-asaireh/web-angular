@@ -224,15 +224,26 @@
 			"modal_name_placeholder": "Enter unit name",
 			"modal_level_label": "choose level",
 			"modal_parent_label": "choose parent",
-			"offer_letter_preview": "Offer Letter Preview"
+			"offer_letter_preview": "Offer Letter Preview",
+			"offer_requisition_success": "Offer requisition has been updated successfully",
+			"offer_requisition_failed": "Offer requisition failed to update",
+			"offer_requisition_modal": "Do you want to add a final approver on the pre-determined structure?",
+			"fixed_structure": "fixed structure",
+			"org_structure": "org-structure based",
+			"offer_requisition": "offer requisition",
+			"approver": "approver",
+			"number_of_approvers": "Number of approvers"
 		}
 	},
 	"others": {
 		"submit": "Submit",
+		"shared.modals.ok": "ok",
+		"shared.modals.cancel": "cancel",
+		"no": "no",
+		"yes": "yes",
 		"ok": "ok",
 		"cancel": "cancel",
 		"add": "add",
-		"update": "update",
 		"shared.pagination.next": "next",
 		"shared.pagination.previous": "previous",
 		"shared.search_bar.label": "search",
