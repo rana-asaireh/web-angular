@@ -14,9 +14,7 @@ import { removeSpaces } from 'src/app/shared/utilities/string';
 })
 export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 	constructor(private inputsGenerator: InputsGeneratorService) {}
-
 	@Output() formSubmitted: EventEmitter<any> = new EventEmitter();
-
 	@Input() levels: SalaryScaleLevel[] = [];
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() salaryRange: SalaryRange | null = null;
@@ -71,7 +69,7 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 				this.form.addControl(this.getLevelControlName(level), this.getLevelFormInput(level));
 			});
 			this.levelSchemas = this.levels.map(level => {
-				const dropdown = new Dropdown({
+				return new Dropdown({
 					key: this.getLevelControlName(level),
 					label: level.name,
 					validation: { required: true },
@@ -86,7 +84,6 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 						};
 					}),
 				});
-				return dropdown;
 			});
 		}
 	}
@@ -97,7 +94,7 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 			salaryTo: salaryRange.range_to,
 		};
 		this.levels.forEach((level, index) => {
-			const levelUnitId = this.salaryRange?.units[index]._id;
+			const levelUnitId = this.salaryRange?.units[index]?._id;
 			formData[this.getLevelControlName(level)] = levelUnitId;
 		});
 

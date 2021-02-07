@@ -75,13 +75,11 @@ export class SalaryRangeComponent implements OnInit {
 		});
 		rowData.push({
 			DELETE: true,
+			EDIT: true,
 		});
 		rowData.push({
 			value: salaryRange._id,
 			HIDDEN: true,
-		});
-		rowData.push({
-			EDIT: true,
 		});
 		return rowData;
 	}

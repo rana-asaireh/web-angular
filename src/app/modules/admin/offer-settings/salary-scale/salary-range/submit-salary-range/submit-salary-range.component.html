@@ -12,11 +12,8 @@
 	></hyr-submit-salary-range-form>
 </div>
 <div class="modal-footer justify-content-center border-0 py-3">
-	<button type="button" class="btn btn-outline-primary" (click)="modal.dismiss(false)">
-		{{ 'others.cancel' | translate }}
-	</button>
-	<button type="button" ngbAutofocus class="btn btn-primary" (click)="closeModal()">
-		{{ 'others.ok' | translate }}
-	</button>
+	<hyr-button type="button" classes="btn btn-outline-primary" (clicked)="modal.dismiss(false)" label="others.cancel">
+	</hyr-button>
+	<hyr-button type="button" ngbAutofocus classes="btn btn-primary" (clicked)="closeModal()" label="others.ok">
+	</hyr-button>
 </div>
-<hyr-spinner *ngIf="loading"></hyr-spinner>
