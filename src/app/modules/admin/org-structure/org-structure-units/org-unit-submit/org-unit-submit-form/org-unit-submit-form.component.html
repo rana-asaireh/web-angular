@@ -1,1 +1,19 @@
-<p>org-unit-submit-form works!</p>
+<form (ngSubmit)="onSubmit()" [formGroup]="form" #f="ngForm">
+	<div class="d-flex flex-column w-100">
+		<hyr-form-input
+			[input]="level"
+			[form]="form"
+			class="mb-3"
+			(dropdownChanged)="onLevelChanged($event)"
+		></hyr-form-input>
+		<hyr-form-input [input]="unitName" [form]="form" class="mb-3"></hyr-form-input>
+		<hyr-form-input
+			[input]="parent"
+			[form]="form"
+			class="mb-3"
+			*ngIf="!isSelectedLevelTheTopOne()"
+		></hyr-form-input>
+		<hyr-form-input [input]="hiringManagers" [form]="form" class="mb-3"></hyr-form-input>
+		<hyr-form-input [input]="approvers" [form]="form" class="mb-3"></hyr-form-input>
+	</div>
+</form>

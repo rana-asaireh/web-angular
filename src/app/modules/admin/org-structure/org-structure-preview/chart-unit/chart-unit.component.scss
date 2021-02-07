@@ -1,0 +1,74 @@
+@import 'src/app/styles/variables';
+
+$blue-dk: #002a50;
+$blue: #22659c;
+
+ul {
+	white-space: nowrap;
+	overflow-x: auto;
+	padding-top: 20px;
+	position: relative;
+	transition: all 0.5s;
+}
+li {
+	transition: all 0.5s;
+	&::before,
+	&::after {
+		content: '';
+		position: absolute;
+		top: 0;
+		right: 50%;
+		border-top: 1px solid $border-color;
+		width: 50%;
+		height: 20px;
+	}
+	&::after {
+		right: auto;
+		left: 50%;
+		border-left: 1px solid $border-color;
+	}
+	&:only-child::after,
+	&:only-child::before {
+		display: none;
+	}
+	&:only-child {
+		padding-top: 0;
+	}
+	&:first-child::before,
+	&:last-child::after {
+		border: 0 none;
+	}
+	&:last-child::before {
+		border-right: 1px solid $border-color;
+		border-radius: 0 5px 0 0;
+	}
+	&:first-child::after {
+		border-radius: 5px 0 0 0;
+	}
+	.user {
+		text-decoration: none;
+		transition: all 0.5s;
+		max-width: 250px;
+		min-width: 180px;
+		box-shadow: 0 1px 3px rgba($black, 0.12), 0 1px 2px rgba(black, 0.24);
+		&:hover,
+		&:hover + ul li .user {
+			background: lighten($blue, 45%);
+			color: $blue-dk;
+			transition: all 0.15s;
+			transform: translateY(-5px);
+			box-shadow: inset 0 0 0 3px lighten($blue, 30%), 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba($black, 0.23);
+			img {
+				box-shadow: 0 0 0 5px lighten($blue, 20%);
+			}
+		}
+		&:hover {
+			+ ul li::after,
+			+ ul li::before,
+			+ ul::before,
+			+ ul ul::before {
+				border-color: $border-color;
+			}
+		}
+	}
+}

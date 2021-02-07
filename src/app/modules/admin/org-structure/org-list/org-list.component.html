@@ -9,7 +9,7 @@
 		<div class="d-flex flex-column flex-md-row mt-5 main-actions">
 			<hyr-box-card
 				link="./create"
-				icon="icomoon-project-base"
+				fontIcon="icomoon-project-base"
 				label="settings.org_structure.project_based_structure"
 			></hyr-box-card>
 		</div>
@@ -24,15 +24,12 @@
 					[hidFilter]="true"
 					(formSubmitted)="submitSearch($event)"
 				></hyr-search-bar>
-				<hyr-button
-					classes="btn-primary"
-					routerLink="./create"
-					label="settings.org_structure.create"
-					*ngIf="canCreate"
-				>
+				<hyr-button classes="btn-primary" routerLink="./create" label="unit.create_new" *ngIf="canCreate">
 				</hyr-button>
 			</div>
 		</div>
+
+		<hyr-alert *ngIf="alertMessage" [alertType]="alertType" [message]="alertMessage"></hyr-alert>
 
 		<div class="row no-gutters p-4">
 			<div class="col-12 d-flex flex-column border-bottom py-4" *ngFor="let orgItem of organizationList.docs">
@@ -50,8 +47,23 @@
 							>
 							</hyr-button>
 						</div>
+						<div class="mx-1" *ngIf="canDelete">
+							<hyr-button
+								icon="delete"
+								(clicked)="onDelete(orgItem._id, orgItem.name)"
+								classes="w-100 fs-12 px-1 light-shadow text-danger"
+							>
+							</hyr-button>
+						</div>
 						<div class="mx-1">
-							<hyr-button font="icomoon-org-view" classes="w-100 fs-14 px-1 light-shadow text-primary">
+							<hyr-button
+								(clicked)="onPreview(orgItem._id)"
+								font="icomoon-org-view"
+								classes="w-100 fs-14 px-1 light-shadow text-primary"
+								font="icomoon-org-view"
+								classes="w-100 fs-14 px-1 light-shadow text-primary"
+								[routerLink]="'/admin/org-structure/unit-list/' + orgItem._id"
+							>
 							</hyr-button>
 						</div>
 					</div>

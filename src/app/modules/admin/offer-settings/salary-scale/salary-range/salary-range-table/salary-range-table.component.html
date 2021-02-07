@@ -1,0 +1,14 @@
+<table class="w-100">
+	<thead class="w-100 justify-content-between align-items-center">
+		<th *ngFor="let column of columns; index as i" class="column-header py-3 px-2 page-heading-bg-color">
+			{{ column.label }}
+		</th>
+	</thead>
+	<tbody>
+		<tr *ngFor="let row of rows; index as i" class="row">
+			<td *ngFor="let cell of row" class="row-cell">
+				{{ cell }}
+			</td>
+		</tr>
+	</tbody>
+</table>
