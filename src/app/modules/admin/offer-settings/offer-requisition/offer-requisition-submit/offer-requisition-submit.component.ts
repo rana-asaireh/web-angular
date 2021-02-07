@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
-import { TOAST_DEFAULT_DELAY } from 'src/app/shared/constants';
+import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from 'src/app/shared/constants';
 import { OfferRequisition } from 'src/app/shared/models/offer-requisition.model';
 import { ToastService } from 'src/app/shared/services/toast/toast.service';
 import { UsersService } from '../../../users/services/users.service';
@@ -61,7 +61,7 @@ export class OfferRequisitionSubmitComponent implements OnInit {
 				});
 				setTimeout(() => {
 					this.router.navigate(['/admin/offer-settings/offer-requisition']);
-				}, 2000);
+				}, REDIRECT_AFTER_TIME);
 			},
 			() => {
 				this.toast.show(this.translate.instant('settings.offer_settings.offer_requisition_failed'), {

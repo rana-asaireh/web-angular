@@ -73,7 +73,7 @@ export class OfferRequisitionSubmitFormComponent implements OnChanges {
 		);
 
 		this.formGroup.addControl('org_structure', new FormControl(true));
-		this.populateOrgStructureFormData();
+		this.populateOfferRequisitionData();
 	}
 
 	get levels(): FormArray {
@@ -85,7 +85,7 @@ export class OfferRequisitionSubmitFormComponent implements OnChanges {
 	}
 
 	// build and populate update form with data
-	populateOrgStructureFormData(): void {
+	populateOfferRequisitionData(): void {
 		if (!this.currentOfferRequisition) {
 			return;
 		}
