@@ -1,34 +1,9 @@
 <div class="p-3">
-	<div class="templates-list-group">
-		<h5 class="border-bottom py-2">General</h5>
+	<div class="templates-list-group" *ngFor="let emailTemplate of emailTemplatesList">
+		<h5 class="border-bottom py-2">{{ emailTemplate.subject }}</h5>
 		<ul class="list-unstyled fs-14 text-secondary">
 			<li>
 				<hyr-button classes="px-0 py-1" label="Email Layout"></hyr-button>
-			</li>
-			<li>
-				<hyr-button classes="px-0 py-1" label="Change Password"></hyr-button>
-			</li>
-		</ul>
-	</div>
-	<div class="templates-list-group">
-		<h5 class="border-bottom py-2">Employers</h5>
-		<ul class="list-unstyled fs-14 text-secondary">
-			<li>
-				<hyr-button classes="px-0 py-1" label="Email Layout"></hyr-button>
-			</li>
-			<li>
-				<hyr-button classes="px-0 py-1" label="Change Password"></hyr-button>
-			</li>
-		</ul>
-	</div>
-	<div class="templates-list-group">
-		<h5 class="border-bottom py-2">Job Seekers</h5>
-		<ul class="list-unstyled fs-14 text-secondary">
-			<li>
-				<hyr-button classes="px-0 py-1" label="Email Layout"></hyr-button>
-			</li>
-			<li>
-				<hyr-button classes="px-0 py-1" label="Change Password"></hyr-button>
 			</li>
 		</ul>
 	</div>

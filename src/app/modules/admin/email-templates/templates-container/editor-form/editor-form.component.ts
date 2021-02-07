@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { ALERT_TYPES } from '../../../../../shared/components/alert/alert.component';
 import { InputBase } from '../../../../../shared/components/form-inputs/input-base';
 import { TextBox } from '../../../../../shared/components/form-inputs/components/text-box/text-box';
@@ -18,6 +18,7 @@ export class EditorFormComponent implements OnInit, OnChanges {
 	@Input() errorMsg = '';
 	@Input() successMsg = '';
 	editorContent = '';
+	@Output() formSubmitted = new EventEmitter<any>();
 	notifyCandidates = new Checkbox({
 		key: 'notifyCandidates',
 		label: 'settings.email_templates.notify_candidates',
@@ -49,5 +50,7 @@ export class EditorFormComponent implements OnInit, OnChanges {
 
 	preview(): void {}
 
-	onSubmit(): void {}
+	onSubmit(): void {
+		this.formSubmitted.emit(this.formGroup.value);
+	}
 }

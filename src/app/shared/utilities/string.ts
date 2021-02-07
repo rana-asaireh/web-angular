@@ -93,3 +93,10 @@ export function replaceAccents(str: string): string {
 export function removeNonWord(str: string, replacement?: string): string {
 	return str.replace(/[^0-9a-zA-Z\xC0-\xFF \-]/g, replacement || '');
 }
+
+export function removeSpaces(name: string): string {
+	if (name) {
+		return name.replace(/ /g, '');
+	}
+	return '';
+}

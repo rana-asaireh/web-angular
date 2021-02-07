@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CurrentUserService } from 'src/app/shared/services/current-user/current-user.service';
 import { DEFAULT_USER_LOGO_CLASS } from '../../constants';
 import { User } from '../../models/user.model';
-import { properCase, removeNonWord } from '../../utilities/string-case';
+import { properCase, removeNonWord } from '../../utilities/string';
 
 @Component({
 	selector: 'hyr-user-card',

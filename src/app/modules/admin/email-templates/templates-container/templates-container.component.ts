@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
+import { EmailTemplatesService } from '../service/email-templates.service';
+import { EmailTemplate } from '../../../../shared/models/email-templates';
 
 @Component({
 	selector: 'hyr-templates-container',
@@ -9,10 +11,20 @@ import { FormGroup } from '@angular/forms';
 export class TemplatesContainerComponent implements OnInit {
 	mode = 'edit';
 	formGroup: FormGroup = new FormGroup({});
+	emailTemplatesList: EmailTemplate[] = [];
 
-	constructor() {}
+	constructor(private emailTemplatesService: EmailTemplatesService) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.getEmailTemplatesList();
+	}
+
+	getEmailTemplatesList(): void {
+		this.emailTemplatesService.getAll().subscribe((data: EmailTemplate[]) => {
+			console.log(data);
+			this.emailTemplatesList = data;
+		});
+	}
 
 	preview(): void {
 		this.mode = 'preview';
@@ -20,5 +32,9 @@ export class TemplatesContainerComponent implements OnInit {
 
 	exitPreview(): void {
 		this.mode = 'edit';
+	}
+
+	submitEmailTemplate(emailTemplateData: any): void {
+		console.log(emailTemplateData);
 	}
 }
