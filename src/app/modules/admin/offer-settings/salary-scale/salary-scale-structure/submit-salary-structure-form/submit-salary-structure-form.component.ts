@@ -112,6 +112,7 @@ export class SubmitSalaryStructureFormComponent implements OnInit, OnChanges {
 
 	removeLastLevel(): void {
 		this.levels.removeAt(this.levels.length - 1);
+		this.formGroup.controls.salaryScaleLevelsCounter.patchValue(this.levels.length);
 	}
 
 	onSubmit(): void {
