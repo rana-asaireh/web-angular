@@ -1,0 +1,56 @@
+<div class="px-4 pb-4 pt-0">
+	<div class="mb-4">
+		<div class="row justify-content-between">
+			<div class="col-6">
+				<h5 class="mb-4 mt-1">{{ 'settings.email_templates.template_editor' | translate }}</h5>
+			</div>
+			<div class="col-6 col-lg-4">
+				<hyr-form-input [input]="notifyCandidates" [form]="formGroup"></hyr-form-input>
+			</div>
+		</div>
+		<p class="fs-14">{{ 'settings.email_templates.template_editor_hint' | translate }}</p>
+		<div class="variables-list">
+			<div
+				class="d-inline-block gray-text primary-radius py-1 px-2 mr-2 fs-13"
+				*ngFor="let variable of emailTemplateVariables"
+			>
+				{{ variable }}
+			</div>
+		</div>
+	</div>
+	<form (ngSubmit)="onSubmit()" [formGroup]="formGroup" class="bg-body p-3 p-lg-5">
+		<div class="bg-white m-md-3 p-2 p-md-4 primary-radius primary-border">
+			<div class="d-flex justify-content-center my-5">
+				<hyr-logo></hyr-logo>
+			</div>
+			<div class="my-2">
+				<div class="mb-4">
+					<hyr-form-input [input]="subject" [form]="formGroup"></hyr-form-input>
+				</div>
+				<hyr-editor [editorData]="emailData.content" (changed)="editorContentChanged($event)"></hyr-editor>
+			</div>
+		</div>
+
+		<div class="px-md-3 my-4">
+			<hyr-alert *ngIf="alertMessage" [alertType]="alertType" [message]="alertMessage"></hyr-alert>
+		</div>
+		<div class="d-flex col-12 justify-content-end">
+			<hyr-button
+				label="settings.email_templates.preview"
+				type="button"
+				(clicked)="preview()"
+				classes="btn-primary mx-3 mt-5 px-3"
+				[disabled]="!formGroup.valid || !editorContent"
+			>
+			</hyr-button>
+			<hyr-button
+				*ngIf="canUpdate"
+				label="settings.email_templates.update"
+				classes="btn-primary mt-5 px-3"
+				[loading]="isLoading"
+				[disabled]="!formGroup.valid || !editorContent"
+			>
+			</hyr-button>
+		</div>
+	</form>
+</div>

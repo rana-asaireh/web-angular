@@ -164,6 +164,11 @@ export const apiPaths = {
 			deleteScaleUnits: `${environment.apiPath}/salary-scale-units/`,
 			createScaleUnits: `${environment.apiPath}/salary-scale-units/`,
 		},
+		emailTemplates: {
+			getAll: `${environment.apiPath}/email-templates/`,
+			getItem: `${environment.apiPath}/email-templates/{id}`,
+			update: `${environment.apiPath}/email-templates/{id}`,
+		},
 	},
 	files: {
 		upload: environment.apiPath + '/files/',

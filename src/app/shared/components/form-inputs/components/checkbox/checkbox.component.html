@@ -4,7 +4,9 @@
 			class="container-checkbox"
 			[ngClass]="[
 				form.controls[this.input.key].value ? 'checked' : '',
-				input.config?.isCard ? 'is-card lg light-shadow primary-radius' : ''
+				input.config?.isCard ? 'is-card lg light-shadow primary-radius' : '',
+				input.config?.icon ? 'is-icon d-flex flex-column p-4 m-1 font-weight-bold text-capitalize' : '',
+				input.config?.isSwitch ? 'switch-checkbox switch' : ''
 			]"
 		>
 			<span class="fs-14 label" [ngClass]="input.config?.isCard ? 'px-4' : 'px-2'">
@@ -18,7 +20,7 @@
 				[ngClass]="input.config?.classes"
 				(change)="inputChanged()"
 			/>
-			<span class="checkmark"></span>
+			<span [ngClass]="input.config?.isSwitch ? 'slider' : 'checkmark'"></span>
 		</label>
 	</div>
 </div>
@@ -31,7 +33,8 @@
 			[ngClass]="[
 				form.controls[controlName].value ? 'checked' : '',
 				input.config?.isCard ? 'is-card lg light-shadow primary-radius' : '',
-				input.config?.icon ? 'is-icon d-flex flex-column p-4 m-1 font-weight-bold text-capitalize' : ''
+				input.config?.icon ? 'is-icon d-flex flex-column p-4 m-1 font-weight-bold text-capitalize' : '',
+				input.config?.isSwitch ? 'switch' : ''
 			]"
 		>
 			<span class="material-icons mb-2">
@@ -48,7 +51,7 @@
 				(change)="inputChanged()"
 				[value]="input['value']"
 			/>
-			<span class="checkmark"></span>
+			<span [ngClass]="input.config?.isSwitch ? 'slider' : 'checkmark'"></span>
 		</label>
 	</div>
 </div>

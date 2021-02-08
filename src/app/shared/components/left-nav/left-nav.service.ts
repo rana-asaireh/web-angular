@@ -177,6 +177,10 @@ export class LeftNavService {
 						],
 					},
 					{
+						title: 'Email Templates',
+						link: '/admin/email-templates',
+					},
+					{
 						title: 'Logo and Theme',
 						link: '/admin/settings/theme',
 					},

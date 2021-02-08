@@ -135,7 +135,7 @@
 			"create": "أضف نموئج تقيم جديد",
 			"update": "تحديث نموئج التقيم",
 			"add_new_category": "اضافة تصنيف جديد",
-			"total_weight_should_less_100": "مجموع الاوزان الكلية يجب أن يكون أقل من 100",
+			"total_weight_should_equal_100": "مجموع الاوزان الكلية يجب أن يساوي 100",
 			"new_evaluation_form_added_successfully": "تمت اضافة نموذج تقيم جديد",
 			"category_name": "اسم التصنيف",
 			"list.header_text": "نماذج التقييم",
@@ -229,6 +229,16 @@
 			"offer_requisition": "طلب التوظيف",
 			"approver": "الموافقون",
 			"number_of_approvers": "عدد الموافقون"
+		},
+		"email_templates": {
+			"email_templates": "قوالب البريد الالكتروني",
+			"template_editor": "قالب المحرر",
+			"template_editor_hint": "متغيرات القالب التي سوف تستخدم في البريد الالكتروني",
+			"update": "تحديث",
+			"preview": "معاينة",
+			"subject": "الموضوع",
+			"notify_candidates": "اشعار المرشحين",
+			"email_template_updated_successfully": "تم تحديث قالب البريد الالكتروني بنجاح"
 		}
 	},
 	"forget_password": {
