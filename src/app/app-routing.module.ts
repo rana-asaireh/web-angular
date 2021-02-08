@@ -44,7 +44,7 @@ const routes: Routes = [
 			},
 		],
 	},
-	{ path: '', redirectTo: '/auth', pathMatch: 'full' },
+	{ path: '', redirectTo: '/admin/users', pathMatch: 'full' },
 	{ path: '**', component: PageNotFoundLayoutComponent },
 ];
 

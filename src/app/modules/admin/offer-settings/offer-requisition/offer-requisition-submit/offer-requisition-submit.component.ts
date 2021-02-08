@@ -57,6 +57,7 @@ export class OfferRequisitionSubmitComponent implements OnInit {
 			}
 			request.org_structure_approvers = data.levels;
 		}
+		this.currentOfferRequisition = request;
 		this.loading = true;
 		this.offerRequisitionService.update(request).subscribe(
 			() => {

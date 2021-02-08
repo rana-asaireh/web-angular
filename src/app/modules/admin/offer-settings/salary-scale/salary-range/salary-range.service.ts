@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { apiPaths } from 'src/app/shared/api-paths';
+import { FilterOptions } from 'src/app/shared/models/salary-scale';
 import { SalaryRange, SalaryScaleLevel } from 'src/app/shared/models/salary-scale.model';
 import { removeSpaces } from 'src/app/shared/utilities/string';
 
@@ -32,7 +33,11 @@ export class SalaryRangeService {
 		);
 	}
 
-	getSalaryRanges(): Observable<any> {
-		return this.httpClient.get(`${apiPaths.admin.offerSettings.getSalaryRange}`);
+	getSalaryRanges(options: FilterOptions): Observable<any> {
+		return this.httpClient.get(`${apiPaths.admin.offerSettings.getSalaryRange}?page=${options?.page || '1'}
+		${options.name ? '&unit_name=' + encodeURIComponent(options.name) : ''}${
+			options.rangeFrom ? '&range_from=' + encodeURIComponent(options.rangeFrom) : ''
+		}
+		${options.rangeTo ? '&range_to=' + encodeURIComponent(options.rangeTo) : ''}`);
 	}
 }
