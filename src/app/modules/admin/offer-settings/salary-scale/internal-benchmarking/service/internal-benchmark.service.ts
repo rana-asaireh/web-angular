@@ -29,4 +29,12 @@ export class InternalBenchmarkService {
 			}),
 		);
 	}
+
+	importCSVFile(fileKey: string): Observable<any> {
+		return this.http.post(`${apiPaths.admin.internalBenchmarking.import.replace('{fileKey}', fileKey)}`, {}).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
 }

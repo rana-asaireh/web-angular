@@ -1,6 +1,14 @@
 <div class="h-100 light-shadow">
 	<header class="page-head">
 		{{ 'settings.internal_benchmarking.internal_benchmarking' | translate }}
+
+		<hyr-button
+			type="button"
+			[classes]="'btn btn-primary'"
+			label="settings.internal_benchmarking.import_excel_file"
+			(click)="importExcelFile()"
+		></hyr-button>
 	</header>
+	<hyr-upload-csvfile (fileUpdated)="fileUpdated($event)"></hyr-upload-csvfile>
 	<hyr-internal-benchmarking-table></hyr-internal-benchmarking-table>
 </div>

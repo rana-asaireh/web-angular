@@ -238,7 +238,8 @@
 			"action": "Action",
 			"delete": "delete",
 			"failed_to_load_data": "Failed to load data",
-			"failed_to_delete": "Failed to delete"
+			"failed_to_delete": "Failed to delete",
+			"import_excel_file": "Import Excel File"
 		}
 	},
 	"others": {

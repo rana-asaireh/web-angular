@@ -234,7 +234,8 @@
 			"action": "نشاط",
 			"delete": "حذف",
 			"failed_to_load_data": "فشل في تحميل البيانات",
-			"failed_to_delete": "فشل في الحذف"
+			"failed_to_delete": "فشل في الحذف",
+			"import_excel_file": "استيراد ملف اكسل"
 		}
 	},
 	"forget_password": {

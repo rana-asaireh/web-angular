@@ -18,6 +18,7 @@ import { SalaryScaleUnitsSubmitComponent } from './salary-scale/salary-scale-str
 import { SalaryScaleUnitsSubmitFormComponent } from './salary-scale/salary-scale-structure/salary-scale-units/salary-scale-units-submit/salary-scale-units-submit-form/salary-scale-units-submit-form.component';
 import { OfferLetterPreviewComponent } from './offer-letter/submit-offer-letter/offer-letter-preview/offer-letter-preview.component';
 import { SalaryScaleUnitsComponent } from './salary-scale/salary-scale-structure/salary-scale-units/salary-scale-units.component';
+import { UploadCSVFileComponent } from './salary-scale/internal-benchmarking/upload-csvfile/upload-csvfile.component';
 
 @NgModule({
 	declarations: [
@@ -37,6 +38,7 @@ import { SalaryScaleUnitsComponent } from './salary-scale/salary-scale-structure
 		SalaryScaleUnitsSubmitFormComponent,
 		OfferLetterPreviewComponent,
 		SalaryScaleUnitsComponent,
+		UploadCSVFileComponent,
 	],
 	imports: [CommonModule, SharedModule, OfferSettingsRoutingModule, ReactiveFormsModule],
 })

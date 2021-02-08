@@ -9,4 +9,12 @@ export class InternalBenchmarkingComponent implements OnInit {
 	constructor() {}
 
 	ngOnInit(): void {}
+
+	importExcelFile(): void {
+		console.log('here');
+	}
+
+	fileUpdated(data: any): void {
+		console.log(data);
+	}
 }

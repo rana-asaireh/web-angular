@@ -166,6 +166,7 @@ export const apiPaths = {
 		internalBenchmarking: {
 			getAll: `${environment.apiPath}/internal-benchmark`,
 			delete: `${environment.apiPath}/internal-benchmark/{id}`,
+			import: `${environment.apiPath}/internal-benchmark/{fileKey}`,
 		},
 	},
 	files: {
