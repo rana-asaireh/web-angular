@@ -6,6 +6,8 @@ import { InputsGeneratorService } from '../../../../../shared/components/form-in
 import { FormGroup } from '@angular/forms';
 import { Checkbox } from '../../../../../shared/components/form-inputs/components/checkbox/checkbox';
 import { EmailTemplate } from '../../../../../shared/models/email-templates';
+import { ADMIN_ROLES } from '../../../../../shared/constants';
+import { CurrentUserService } from '../../../../../shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-email-templates-editor-form',
@@ -20,6 +22,7 @@ export class EditorFormComponent implements OnInit, OnChanges {
 	@Input() alertMessage = '';
 	@Input() successMsg = '';
 	editorContent = '';
+	canUpdate = false;
 	emailTemplateVariables: string[] = [];
 	@Input() emailData: EmailTemplate = {
 		_id: '',
@@ -49,9 +52,11 @@ export class EditorFormComponent implements OnInit, OnChanges {
 		},
 	});
 
-	constructor(private inputsGenerator: InputsGeneratorService) {}
+	constructor(private inputsGenerator: InputsGeneratorService, private currentUserService: CurrentUserService) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.EMAIL_TEMPLATE_UPDATE);
+	}
 
 	ngOnChanges(): void {
 		this.formGroup.addControl('subject', this.inputsGenerator.generateFormControl(this.subject));

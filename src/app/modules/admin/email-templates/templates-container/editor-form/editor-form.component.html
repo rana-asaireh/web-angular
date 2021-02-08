@@ -44,6 +44,7 @@
 			>
 			</hyr-button>
 			<hyr-button
+				*ngIf="canUpdate"
 				label="settings.email_templates.update"
 				classes="btn-primary mt-5 px-3"
 				[loading]="isLoading"
