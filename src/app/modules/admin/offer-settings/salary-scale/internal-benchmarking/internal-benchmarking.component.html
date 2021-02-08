@@ -1,7 +1,17 @@
 <div class="h-100 light-shadow">
-	<header class="page-head">
-		{{ 'settings.internal_benchmarking.internal_benchmarking' | translate }}
-
+	<header class="page-head justify-content-between">
+		<h3>
+			{{ 'settings.internal_benchmarking.internal_benchmarking' | translate }}
+		</h3>
+		<hyr-button
+			type="button"
+			classes="btn btn-primary"
+			(clicked)="export()"
+			[loading]="loading"
+			fontIcon="icomoon-export-to-excel fs-20"
+			label="settings.internal_benchmarking.internal_benchmarking_export"
+		>
+		</hyr-button>
 		<hyr-button
 			type="button"
 			[classes]="'btn btn-primary'"

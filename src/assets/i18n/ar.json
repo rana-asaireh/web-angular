@@ -220,7 +220,15 @@
 			"modal_name_placeholder": "أدخل اسم الوحدة",
 			"modal_level_label": "قم باختيار المستوى",
 			"modal_parent_label": "قم باختيار الوحدة الأم",
-			"offer_letter_preview": "معاينة رسالة العرض"
+			"offer_letter_preview": "معاينة رسالة العرض",
+			"offer_requisition_success": "تم تحديث البيانات بنجاح",
+			"offer_requisition_failed": "فشل تحديث البيانات",
+			"offer_requisition_modal": "هل تودّ اضافة موافقون آخرين لنظام المؤسسة ؟",
+			"fixed_structure": "نظام ثابت",
+			"org_structure": "نظام المؤسسة",
+			"offer_requisition": "طلب التوظيف",
+			"approver": "الموافقون",
+			"number_of_approvers": "عدد الموافقون"
 		},
 		"salary_scale_levels": {
 			"internal_benchmarking": "قياس الأداء الداخلي",
@@ -235,7 +243,9 @@
 			"delete": "حذف",
 			"failed_to_load_data": "فشل في تحميل البيانات",
 			"failed_to_delete": "فشل في الحذف",
-			"import_excel_file": "استيراد ملف اكسل"
+			"import_excel_file": "استيراد ملف اكسل",
+			"internal_benchmarking_export": "تصدير"
+
 		}
 	},
 	"forget_password": {
@@ -272,6 +282,8 @@
 		"ok": "حسنا",
 		"cancel": "إلغاء",
 		"add": "إضافة",
+		"no": "لا",
+		"yes": "نعم",
 		"shared.pagination.next": "التالي",
 		"shared.pagination.previous": "السابق",
 		"shared.search_bar.label": "إبحث",
@@ -282,7 +294,12 @@
 		"input.label.email": "البريد الالكتروني",
 		"input.label.role_id": "الدور",
 		"range_from": "من",
-		"range_to": "الى"
+		"range_to": "الى",
+		"go_to_homepage": "الذهاب الى الصفحة الرئيسية"
+	},
+	"page_not_found": {
+		"head": "Oops! This Page Could Not Be Found",
+		"body": "Sorry but the page you are looking for does not exist, have been removed. name changed or is temporarily unavailable"
 	},
 	"landing": {},
 	"page": {}

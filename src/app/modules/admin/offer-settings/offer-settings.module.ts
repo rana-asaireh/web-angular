@@ -17,6 +17,10 @@ import { SubmitSalaryRangeFormComponent } from './salary-scale/salary-range/subm
 import { SalaryScaleUnitsSubmitComponent } from './salary-scale/salary-scale-structure/salary-scale-units/salary-scale-units-submit/salary-scale-units-submit.component';
 import { SalaryScaleUnitsSubmitFormComponent } from './salary-scale/salary-scale-structure/salary-scale-units/salary-scale-units-submit/salary-scale-units-submit-form/salary-scale-units-submit-form.component';
 import { OfferLetterPreviewComponent } from './offer-letter/submit-offer-letter/offer-letter-preview/offer-letter-preview.component';
+import { OfferRequisitionComponent } from './offer-requisition/offer-requisition/offer-requisition.component';
+import { OfferRequisitionOrgModalComponent } from './offer-requisition/offer-requisition/offer-requisition-org-modal/offer-requisition-org-modal.component';
+import { OfferRequisitionSubmitComponent } from './offer-requisition/offer-requisition-submit/offer-requisition-submit.component';
+import { OfferRequisitionSubmitFormComponent } from './offer-requisition/offer-requisition-submit/offer-requisition-submit-form/offer-requisition-submit-form.component';
 import { SalaryScaleUnitsComponent } from './salary-scale/salary-scale-structure/salary-scale-units/salary-scale-units.component';
 import { UploadCSVFileComponent } from './salary-scale/internal-benchmarking/upload-csvfile/upload-csvfile.component';
 
@@ -37,6 +41,10 @@ import { UploadCSVFileComponent } from './salary-scale/internal-benchmarking/upl
 		SalaryScaleUnitsSubmitComponent,
 		SalaryScaleUnitsSubmitFormComponent,
 		OfferLetterPreviewComponent,
+		OfferRequisitionComponent,
+		OfferRequisitionOrgModalComponent,
+		OfferRequisitionSubmitComponent,
+		OfferRequisitionSubmitFormComponent,
 		SalaryScaleUnitsComponent,
 		UploadCSVFileComponent,
 	],

@@ -74,3 +74,8 @@ export const DROPDOWN_VALUES_SECTION_TYPES = {
 
 export const TOAST_DEFAULT_DELAY = 5000;
 export const REDIRECT_AFTER_TIME = 2000;
+
+export enum OFFER_REQUISITION_TYPE {
+	ORGANIZATION = 'org',
+	FIXED = 'fixed',
+}

@@ -76,6 +76,7 @@ export class SubmitEvaluationComponent implements OnInit {
 					this.successMsg = 'settings.evaluation_form.new_evaluation_form_added_successfully';
 					this.isLoading = false;
 
+					this.getEvaluationFormDetails();
 					// redirect to list after success
 					setTimeout(() => {
 						this.router.navigate(['/admin/evaluation-form']);

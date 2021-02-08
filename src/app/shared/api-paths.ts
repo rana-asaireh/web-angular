@@ -153,6 +153,7 @@ export const apiPaths = {
 			update: `${environment.apiPath}/offer-letters/{id}`,
 			delete: `${environment.apiPath}/offer-letters/{id}`,
 			getVariables: `${environment.apiPath}/offer-letter-variables/`,
+			offerRequisition: `${environment.apiPath}/offer-requisitions/`,
 			salaryScaleLevels: `${environment.apiPath}/salary-scale-levels/`,
 			updateScaleLevels: `${environment.apiPath}/salary-scale-levels/`,
 			createSalaryRange: `${environment.apiPath}/salary-ranges/`,
@@ -167,6 +168,7 @@ export const apiPaths = {
 			getAll: `${environment.apiPath}/internal-benchmark`,
 			delete: `${environment.apiPath}/internal-benchmark/{id}`,
 			import: `${environment.apiPath}/internal-benchmark/{fileKey}`,
+			downloadTemplate: `${environment.apiPath}/internal-benchmark/download-template`,
 		},
 	},
 	files: {

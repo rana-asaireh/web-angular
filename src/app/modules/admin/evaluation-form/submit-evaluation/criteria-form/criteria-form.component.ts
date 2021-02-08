@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { InputBase } from '../../../../../shared/components/form-inputs/input-base';
 import { TextBox } from '../../../../../shared/components/form-inputs/components/text-box/text-box';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
@@ -65,7 +65,11 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 		},
 	});
 
-	constructor(private inputsGenerator: InputsGeneratorService, private fb: FormBuilder) {}
+	constructor(
+		private inputsGenerator: InputsGeneratorService,
+		private fb: FormBuilder,
+		private ref: ChangeDetectorRef,
+	) {}
 
 	ngOnInit(): void {}
 
@@ -152,7 +156,6 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 				weight: null,
 				_id: this.removeSpaces(this.criteriaFormItem.name),
 			});
-			// this.getItemIndex();
 		}
 
 		this.criteriaForms.addControl(
@@ -181,6 +184,8 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 				};
 			}),
 		);
+		this.ref.detectChanges();
+		this.criteriaListCount.patchValue(this.criterias.length);
 	}
 
 	addCriteria(): void {
