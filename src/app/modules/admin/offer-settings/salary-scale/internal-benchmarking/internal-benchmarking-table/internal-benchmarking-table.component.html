@@ -20,6 +20,9 @@
 			<th scope="col" class="text-headings fixed-th-bg-color border-bottom border-primary border-top-0">
 				{{ 'settings.salary_scale_levels.gross' | translate }}
 			</th>
+			<th scope="col" class="text-headings fixed-th-bg-color border-bottom border-primary border-top-0">
+				{{ 'settings.salary_scale_levels.action' | translate }}
+			</th>
 		</tr>
 		<tbody>
 			<tr *ngFor="let row of tableRows.docs">
@@ -27,6 +30,15 @@
 				<td>{{ row.basic }}</td>
 				<td>{{ row.allowances }}</td>
 				<td>{{ row.gross }}</td>
+				<td>
+					<hyr-button
+						type="button"
+						[classes]="'btn btn-link p-0'"
+						label="settings.salary_scale_levels.delete"
+						(click)="deleteRow(row)"
+					>
+					</hyr-button>
+				</td>
 			</tr>
 		</tbody>
 	</table>

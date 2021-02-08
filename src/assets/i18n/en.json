@@ -234,7 +234,9 @@
 			"unit_name_filter": "unit name",
 			"basic_filter": "basic",
 			"allowances_filter": "allowances",
-			"gross_filter": "gross"
+			"gross_filter": "gross",
+			"action": "Action",
+			"delete": "delete"
 		}
 	},
 	"others": {

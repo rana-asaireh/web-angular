@@ -98,4 +98,18 @@ export class InternalBenchmarkingTableComponent implements OnInit {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
 		this.loadTableRows();
 	}
+
+	deleteRow(row: any): void {
+		this.internalBenchmarkService.deleteItem(row._id).subscribe(
+			() => {
+				this.loadTableRows();
+			},
+			() => {
+				this.toastService.show('Failed to delete', {
+					classname: 'bg-dark text-danger',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+			},
+		);
+	}
 }

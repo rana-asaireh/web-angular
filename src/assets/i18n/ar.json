@@ -230,7 +230,9 @@
 			"unit_name_filter": "اسم الوحدة",
 			"basic_filter": "أساسي",
 			"allowances_filter": "البدلات",
-			"gross_filter": "الإجمالي"
+			"gross_filter": "الإجمالي",
+			"action": "نشاط",
+			"delete": "حذف"
 		}
 	},
 	"forget_password": {

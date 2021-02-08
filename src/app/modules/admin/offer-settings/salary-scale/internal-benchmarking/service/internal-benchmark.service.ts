@@ -20,4 +20,13 @@ export class InternalBenchmarkService {
 			}),
 		);
 	}
+
+	deleteItem(id: string): Observable<any> {
+		const url = apiPaths.admin.internalBenchmarking.delete.replace('{id}', id);
+		return this.http.delete(url).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
 }
