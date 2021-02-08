@@ -24,7 +24,6 @@ export class SearchBarComponent implements OnInit {
 
 	query: InputBase<string> = new TextBox({
 		key: 'query',
-		type: 'text',
 		label: 'Search',
 		config: {
 			hideTopLabel: true,
@@ -34,7 +33,6 @@ export class SearchBarComponent implements OnInit {
 
 	filter: InputBase<string> = new Dropdown({
 		key: 'filter',
-		type: 'text',
 		label: 'Search',
 		config: {
 			hideTopLabel: true,
@@ -51,7 +49,6 @@ export class SearchBarComponent implements OnInit {
 	});
 	rangeFrom: InputBase<string> = new TextBox({
 		key: 'rangeFrom',
-		type: 'text',
 		label: 'others.range_from',
 		config: {
 			hideTopLabel: true,
@@ -60,7 +57,6 @@ export class SearchBarComponent implements OnInit {
 	});
 	rangeTo: InputBase<string> = new TextBox({
 		key: 'rangeTo',
-		type: 'text',
 		label: 'others.range_to',
 		config: {
 			hideTopLabel: true,
