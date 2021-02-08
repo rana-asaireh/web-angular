@@ -226,7 +226,7 @@
 			"modal_parent_label": "choose parent",
 			"offer_letter_preview": "Offer Letter Preview"
 		},
-		"salary_scale_levels": {
+		"internal_benchmarking": {
 			"internal_benchmarking": "Internal Benchmarking",
 			"basic": "Basic (USD)",
 			"allowances": "Allowances (USD)",
@@ -236,7 +236,9 @@
 			"allowances_filter": "allowances",
 			"gross_filter": "gross",
 			"action": "Action",
-			"delete": "delete"
+			"delete": "delete",
+			"failed_to_load_data": "Failed to load data",
+			"failed_to_delete": "Failed to delete"
 		}
 	},
 	"others": {

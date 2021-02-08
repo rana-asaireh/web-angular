@@ -232,7 +232,9 @@
 			"allowances_filter": "البدلات",
 			"gross_filter": "الإجمالي",
 			"action": "نشاط",
-			"delete": "حذف"
+			"delete": "حذف",
+			"failed_to_load_data": "فشل في تحميل البيانات",
+			"failed_to_delete": "فشل في الحذف"
 		}
 	},
 	"forget_password": {

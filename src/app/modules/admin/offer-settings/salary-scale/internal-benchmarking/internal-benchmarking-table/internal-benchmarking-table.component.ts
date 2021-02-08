@@ -5,6 +5,7 @@ import { TOAST_DEFAULT_DELAY } from '../../../../../../shared/constants';
 import { Pagination } from 'src/app/shared/models/pagination.model';
 import { PAGINATION_INITIALS } from '../../../../../../shared/constants';
 import { InternalBenchmarkService } from '../service/internal-benchmark.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-internal-benchmarking-table',
@@ -16,10 +17,10 @@ export class InternalBenchmarkingTableComponent implements OnInit {
 	tableRows: any = {};
 	pagination: Pagination = PAGINATION_INITIALS;
 	filterOptions: { id: number; key: string; value: string }[] = [
-		{ id: 1, key: 'unit_name', value: 'settings.salary_scale_levels.unit_name_filter' },
-		{ id: 2, key: 'basic', value: 'settings.salary_scale_levels.basic_filter' },
-		{ id: 3, key: 'allowances', value: 'settings.salary_scale_levels.allowances_filter' },
-		{ id: 4, key: 'gross', value: 'settings.salary_scale_levels.gross_filter' },
+		{ id: 1, key: 'unit_name', value: 'settings.internal_benchmarking.unit_name_filter' },
+		{ id: 2, key: 'basic', value: 'settings.internal_benchmarking.basic_filter' },
+		{ id: 3, key: 'allowances', value: 'settings.internal_benchmarking.allowances_filter' },
+		{ id: 4, key: 'gross', value: 'settings.internal_benchmarking.gross_filter' },
 	];
 	searchQuery: any = {
 		value: '',
@@ -30,6 +31,7 @@ export class InternalBenchmarkingTableComponent implements OnInit {
 		private salaryScaleService: SalaryScaleService,
 		private toastService: ToastService,
 		private internalBenchmarkService: InternalBenchmarkService,
+		private translate: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -62,7 +64,7 @@ export class InternalBenchmarkingTableComponent implements OnInit {
 				});
 			},
 			() => {
-				this.toastService.show('Failed to load data', {
+				this.toastService.show(this.translate.instant('settings.internal_benchmarking.failed_to_load_data'), {
 					classname: 'bg-dark text-danger',
 					delay: TOAST_DEFAULT_DELAY,
 				});
@@ -79,10 +81,13 @@ export class InternalBenchmarkingTableComponent implements OnInit {
 					this.setPagination(data.page, data.totalDocs, data.limit);
 				},
 				() => {
-					this.toastService.show('Failed to load data', {
-						classname: 'bg-dark text-danger',
-						delay: TOAST_DEFAULT_DELAY,
-					});
+					this.toastService.show(
+						this.translate.instant('settings.internal_benchmarking.failed_to_load_data'),
+						{
+							classname: 'bg-dark text-danger',
+							delay: TOAST_DEFAULT_DELAY,
+						},
+					);
 				},
 			);
 	}
@@ -105,7 +110,7 @@ export class InternalBenchmarkingTableComponent implements OnInit {
 				this.loadTableRows();
 			},
 			() => {
-				this.toastService.show('Failed to delete', {
+				this.toastService.show(this.translate.instant('settings.internal_benchmarking.failed_to_delete'), {
 					classname: 'bg-dark text-danger',
 					delay: TOAST_DEFAULT_DELAY,
 				});
