@@ -5,6 +5,7 @@ import { AdminLayoutComponent } from './layout/admin-layout/admin-layout.compone
 import { PageNotFoundLayoutComponent } from './layout/page-not-found-layout/page-not-found-layout.component';
 import { UnauthenticatedLayoutComponent } from './layout/unauthenticated-layout/unauthenticated-layout.component';
 import { AdminRoutingModule } from './modules/admin/admin-routing.module';
+import { JobSeekerLayoutComponent } from './layout/job-seeker-layout/job-seeker-layout.component';
 
 const routes: Routes = [
 	{
@@ -36,6 +37,17 @@ const routes: Routes = [
 				path: 'offer-settings',
 				loadChildren: () =>
 					import('./modules/admin/offer-settings/offer-settings.module').then(m => m.OfferSettingsModule),
+			},
+		],
+	},
+	{
+		path: 'job-seeker',
+		component: JobSeekerLayoutComponent,
+		canActivate: [AuthenticatedGuard],
+		children: [
+			{
+				path: '',
+				loadChildren: () => import('./modules/job-seeker/job-seeker.module').then(m => m.JobSeekerModule),
 			},
 		],
 	},
