@@ -245,7 +245,8 @@
 			"allowances_filter": "allowances",
 			"gross_filter": "gross",
 			"action": "Action",
-			"delete": "delete"
+			"delete": "delete",
+			"internal_benchmarking_export": "Export"
 		}
 	},
 	"others": {

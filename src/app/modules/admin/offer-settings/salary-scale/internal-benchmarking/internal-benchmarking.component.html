@@ -1,6 +1,15 @@
 <div class="h-100 light-shadow">
-	<header class="page-head">
-		{{ 'settings.salary_scale_levels.internal_benchmarking' | translate }}
+	<header class="page-head justify-content-between">
+		<h3>
+			{{ 'settings.salary_scale_levels.internal_benchmarking' | translate }}
+		</h3>
+		<hyr-button
+			type="button"
+			classes="btn btn-primary"
+			(clicked)="export()"
+			[loading]="loading"
+			label="settings.salary_scale_levels.internal_benchmarking_export"
+		></hyr-button>
 	</header>
 	<hyr-internal-benchmarking-table></hyr-internal-benchmarking-table>
 </div>

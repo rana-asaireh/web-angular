@@ -221,7 +221,6 @@
 			"modal_level_label": "قم باختيار المستوى",
 			"modal_parent_label": "قم باختيار الوحدة الأم",
 			"offer_letter_preview": "معاينة رسالة العرض",
-			"offer_letter_preview": "معاينة رسالة العرض",
 			"offer_requisition_success": "تم تحديث البيانات بنجاح",
 			"offer_requisition_failed": "فشل تحديث البيانات",
 			"offer_requisition_modal": "هل تودّ اضافة موافقون آخرين لنظام المؤسسة ؟",
@@ -241,7 +240,9 @@
 			"allowances_filter": "البدلات",
 			"gross_filter": "الإجمالي",
 			"action": "نشاط",
-			"delete": "حذف"
+			"delete": "حذف",
+			"internal_benchmarking_export": "تصدير"
+
 		}
 	},
 	"forget_password": {

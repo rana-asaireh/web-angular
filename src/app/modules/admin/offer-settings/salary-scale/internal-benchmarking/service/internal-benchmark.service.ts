@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { apiPaths } from '../../../../../../shared/api-paths';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 @Injectable({
 	providedIn: 'root',
@@ -28,5 +28,16 @@ export class InternalBenchmarkService {
 				return data;
 			}),
 		);
+	}
+
+	downloadTemplate(): Observable<any> {
+		const headers = new HttpHeaders().set('Content-Type', 'text/plain; charset=utf-8');
+		return this.http
+			.get(apiPaths.admin.internalBenchmarking.downloadTemplate, { headers, responseType: 'text' })
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
 	}
 }
