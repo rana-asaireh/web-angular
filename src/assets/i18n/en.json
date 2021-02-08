@@ -230,7 +230,11 @@
 			"internal_benchmarking": "Internal Benchmarking",
 			"basic": "Basic (USD)",
 			"allowances": "Allowances (USD)",
-			"gross": "Gross (USD)"
+			"gross": "Gross (USD)",
+			"unit_name_filter": "unit name",
+			"basic_filter": "basic",
+			"allowances_filter": "allowances",
+			"gross_filter": "gross"
 		}
 	},
 	"others": {

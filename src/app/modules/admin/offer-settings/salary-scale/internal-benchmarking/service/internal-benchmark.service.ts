@@ -11,7 +11,10 @@ export class InternalBenchmarkService {
 	constructor(private http: HttpClient) {}
 
 	getAll(options: any): Observable<any> {
-		return this.http.get(`${apiPaths.admin.internalBenchmarking.getAll}?page=${options?.page || '1'}`).pipe(
+		const url = `${apiPaths.admin.internalBenchmarking.getAll}?page=${options?.page || '1'}&${options?.filter}=${
+			options?.value
+		}`;
+		return this.http.get(url).pipe(
 			map((data: any) => {
 				return data;
 			}),

@@ -16,11 +16,15 @@ export class InternalBenchmarkingTableComponent implements OnInit {
 	tableRows: any = {};
 	pagination: Pagination = PAGINATION_INITIALS;
 	filterOptions: { id: number; key: string; value: string }[] = [
-		{ id: 1, key: 'unit_name', value: 'unit_name' },
-		{ id: 2, key: 'basic', value: 'basic' },
-		{ id: 3, key: 'allowances', value: 'allowances' },
-		{ id: 4, key: 'gross', value: 'gross' },
+		{ id: 1, key: 'unit_name', value: 'settings.salary_scale_levels.unit_name_filter' },
+		{ id: 2, key: 'basic', value: 'settings.salary_scale_levels.basic_filter' },
+		{ id: 3, key: 'allowances', value: 'settings.salary_scale_levels.allowances_filter' },
+		{ id: 4, key: 'gross', value: 'settings.salary_scale_levels.gross_filter' },
 	];
+	searchQuery: any = {
+		value: '',
+		filter: '',
+	};
 
 	constructor(
 		private salaryScaleService: SalaryScaleService,
@@ -67,23 +71,25 @@ export class InternalBenchmarkingTableComponent implements OnInit {
 	}
 
 	loadTableRows(): void {
-		this.internalBenchmarkService.getAll({ page: this.pagination.page }).subscribe(
-			(data: any) => {
-				this.tableRows = data;
-				this.setPagination(data.page, data.totalDocs, data.limit);
-			},
-			() => {
-				this.toastService.show('Failed to load data', {
-					classname: 'bg-dark text-danger',
-					delay: TOAST_DEFAULT_DELAY,
-				});
-			},
-		);
+		this.internalBenchmarkService
+			.getAll({ page: this.pagination.page, filter: this.searchQuery.filter, value: this.searchQuery.value })
+			.subscribe(
+				(data: any) => {
+					this.tableRows = data;
+					this.setPagination(data.page, data.totalDocs, data.limit);
+				},
+				() => {
+					this.toastService.show('Failed to load data', {
+						classname: 'bg-dark text-danger',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+				},
+			);
 	}
 
 	submitSearch({ query, filter }: any): void {
-		console.log(query);
-		console.log(filter);
+		this.searchQuery.value = query;
+		this.searchQuery.filter = filter;
 		this.pagination.page = 1;
 		this.loadTableRows();
 	}

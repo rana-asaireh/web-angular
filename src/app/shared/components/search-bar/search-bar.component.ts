@@ -83,6 +83,14 @@ export class SearchBarComponent implements OnInit {
 			item.value = `settings.admin.status.${item.key}`;
 			return item;
 		});
+		this.filter.options =
+			this.filterOptions && this.filterOptions.length
+				? this.filterOptions
+				: [
+						{ id: 1, key: 'all', value: '' },
+						{ id: 2, key: 'active', value: '' },
+						{ id: 3, key: 'deleted', value: '' },
+				  ];
 	}
 	onSubmit = async () => {
 		this.formData = this.form.value;
