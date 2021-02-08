@@ -229,7 +229,6 @@
 			"offer_requisition": "طلب التوظيف",
 			"approver": "الموافقون",
 			"number_of_approvers": "عدد الموافقون"
-
 		}
 	},
 	"forget_password": {
@@ -276,7 +275,14 @@
 		"input.label.last_name": "الإسم الأخير",
 		"input.label.mobile": "رقم الهاتف",
 		"input.label.email": "البريد الالكتروني",
-		"input.label.role_id": "الدور"
+		"input.label.role_id": "الدور",
+		"range_from": "من",
+		"range_to": "الى",
+		"go_to_homepage": "الذهاب الى الصفحة الرئيسية"
+	},
+	"page_not_found": {
+		"head": "Oops! This Page Could Not Be Found",
+		"body": "Sorry but the page you are looking for does not exist, have been removed. name changed or is temporarily unavailable"
 	},
 	"landing": {},
 	"page": {}
