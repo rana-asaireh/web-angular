@@ -1,15 +1,28 @@
 <div class="h-100 light-shadow bg-white">
 	<header class="page-head">
-		<h2 class="fs-20 m-0">
-			{{ 'Salary Range' | translate }}
-		</h2>
-		<hyr-button
-			type="button"
-			[classes]="'btn btn-primary'"
-			label="settings.offer_settings.create_new"
-			(click)="openAddRangePopup()"
-		>
-		</hyr-button>
+		<div class="d-flex flex-column w-100">
+			<div class="d-flex justify-content-between align-items-center w-100">
+				<h2 class="fs-20 m-0">
+					{{ 'Salary Range' | translate }}
+				</h2>
+				<hyr-button
+					type="button"
+					[classes]="'btn btn-primary'"
+					label="settings.offer_settings.create_new"
+					(clicked)="openAddRangePopup()"
+				>
+				</hyr-button>
+			</div>
+			<div class="d-flex flex-column flex-md-row">
+				<hyr-search-bar
+					class="mt-1 mr-1"
+					(formSubmitted)="submitSearch($event)"
+					[hideFilter]="true"
+					[showRangeFrom]="true"
+					[showRangeTo]="true"
+				></hyr-search-bar>
+			</div>
+		</div>
 	</header>
 	<div class="p-3">
 		<hyr-salary-range-table
@@ -18,5 +31,14 @@
 			(edit)="onEdit($event)"
 			(delete)="onDelete($event)"
 		></hyr-salary-range-table>
+		<hyr-pagination
+			*ngIf="salaryRangesList && salaryRangesList.totalPages > 1"
+			(valueChange)="changePage($event)"
+			[page]="pagination.page"
+			[collectionSize]="pagination.collectionSize"
+			[pageSize]="pagination.pageSize"
+			class="mt-1 d-flex align-items-end justify-content-end flex-fill text-capitalize"
+			[maxSize]="2"
+		></hyr-pagination>
 	</div>
 </div>

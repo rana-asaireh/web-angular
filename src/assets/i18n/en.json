@@ -256,7 +256,10 @@
 		"update": "Update",
 		"remove": "Remove",
 		"upload": "Upload",
-		"not_found": "N/A"
+		"not_found": "N/A",
+		"range_from": "Range From",
+		"range_to": "Range To",
+		"go_to_homepage": "Go To Homepage"
 	},
 	"forget_password": {
 		"forget_password": "Forget Password",
@@ -293,5 +296,9 @@
 	"interview": {},
 	"registration": {},
 	"landing": {},
-	"page": {}
+	"page": {},
+	"page_not_found": {
+		"head": "عفوا هذه الصفحة غير موجودة",
+		"body": "الصفحة التي تبحث عنها غير موجودة"
+	}
 }
