@@ -26,7 +26,10 @@ export class LeftNavComponent implements OnInit {
 		this.router.events.subscribe((event: Event) => {
 			if (event instanceof NavigationEnd) {
 				// here we need to search for which parent to select
-				this.activeSection = this.getSelectedSection(this.leftNavSections, event.url);
+				const newActiveSection = this.getSelectedSection(this.leftNavSections, event.url);
+				if (newActiveSection) {
+					this.activeSection = newActiveSection;
+				}
 			}
 		});
 	}
