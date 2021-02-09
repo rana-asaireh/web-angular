@@ -7,7 +7,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { OFFER_REQUISITION_TYPE } from '@shared/constants';
 import { OfferRequisition } from '@shared/models/offer-requisition.model';
 import { User } from '@shared/models/user.model';
-import { FullNamePipe } from 'src/app/shared/pipes/full-name.pipe';
+import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 
 @Component({
 	selector: 'hyr-offer-requisition-submit-form',

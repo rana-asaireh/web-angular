@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { apiPaths } from '../../../../../shared/api-paths';
+import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 

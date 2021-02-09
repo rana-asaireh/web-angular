@@ -5,7 +5,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { SalaryRange, SalaryRangeUnit, SalaryScaleLevel } from '@shared/models/salary-scale.model';
-import { removeSpaces } from 'src/app/shared/utilities/string';
+import { removeSpaces } from '@shared/utilities/string';
 
 @Component({
 	selector: 'hyr-submit-salary-range-form',

@@ -8,7 +8,7 @@ import { SalaryScaleStructureComponent } from './salary-scale/salary-scale-struc
 import { UpdateSalaryScaleGuard } from './salary-scale/salary-scale-structure/guards/update.guard';
 import { OfferRequisitionComponent } from './offer-requisition/offer-requisition/offer-requisition.component';
 import { OfferRequisitionSubmitComponent } from './offer-requisition/offer-requisition-submit/offer-requisition-submit.component';
-import { SharedModule } from 'src/app/shared/shared.module';
+import { SharedModule } from '@shared/shared.module';
 import { SalaryScaleUnitsComponent } from './salary-scale/salary-scale-structure/salary-scale-units/salary-scale-units.component';
 import { InternalBenchmarkingComponent } from './salary-scale/internal-benchmarking/internal-benchmarking.component';
 import { SalaryRangeComponent } from './salary-scale/salary-range/salary-range.component';

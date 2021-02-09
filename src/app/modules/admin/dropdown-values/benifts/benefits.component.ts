@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
-import { apiPaths } from 'src/app/shared/api-paths';
+import { apiPaths } from '@shared/api-paths';
 import { BenefitsList } from '@shared/models/benefits.model';
 import { Pagination } from '@shared/models/pagination.model';
 import { ToastService } from '@shared/services/toast/toast.service';

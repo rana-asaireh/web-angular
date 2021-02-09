@@ -2,9 +2,9 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { apiPaths } from 'src/app/shared/api-paths';
+import { apiPaths } from '@shared/api-paths';
 import { Unit } from '@shared/models/org-structure';
-import { treeParser } from 'src/app/shared/utilities/tree-parser';
+import { treeParser } from '@shared/utilities/tree-parser';
 
 @Injectable({
 	providedIn: 'root',

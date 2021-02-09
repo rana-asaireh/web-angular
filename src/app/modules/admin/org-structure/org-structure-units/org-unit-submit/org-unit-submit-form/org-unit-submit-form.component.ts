@@ -15,7 +15,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Level, OrgStructure, Unit } from '@shared/models/org-structure';
-import { FullNamePipe } from 'src/app/shared/pipes/full-name.pipe';
+import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 
 @Component({
 	selector: 'hyr-org-unit-submit-form',
