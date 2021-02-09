@@ -6,7 +6,7 @@ import { ToastService } from 'src/app/shared/services/toast/toast.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from 'src/app/shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
-import { TOAST_DEFAULT_DELAY } from 'src/app/shared/constants';
+import { TOAST_DEFAULT_DELAY } from '@constants';
 import { combineLatest } from 'rxjs';
 import { SalaryScaleUnitsSubmitComponent } from './salary-scale-units-submit/salary-scale-units-submit.component';
 

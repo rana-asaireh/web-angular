@@ -6,7 +6,7 @@ import { InputsGeneratorService } from '../../../../../shared/components/form-in
 import { FormGroup } from '@angular/forms';
 import { Checkbox } from '../../../../../shared/components/form-inputs/components/checkbox/checkbox';
 import { EmailTemplate } from '../../../../../shared/models/email-templates';
-import { ADMIN_ROLES } from '../../../../../shared/constants';
+import { ADMIN_ROLES } from '@constants';
 import { CurrentUserService } from '../../../../../shared/services/current-user/current-user.service';
 
 @Component({

@@ -9,7 +9,7 @@ import {
 	DROPDOWN_VALUES_SECTION_TYPES,
 	PAGINATION_INITIALS,
 	TOAST_DEFAULT_DELAY,
-} from '../../../../shared/constants';
+} from '@constants';
 import { ExperienceLevelsList } from '../../../../shared/models/experience-levels.model';
 import { DropdownValuesPopupService } from '../popups/popup.service';
 import { ExperienceLevelsService } from './experience-levels.service';

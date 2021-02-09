@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { EvaluationFormService } from '../service/evaluation-form.service';
 import { ActivatedRoute } from '@angular/router';
 import { Router } from '@angular/router';
-import { REDIRECT_AFTER_TIME } from '../../../../shared/constants';
+import { REDIRECT_AFTER_TIME } from '@constants';
 
 @Component({
 	selector: 'hyr-submit-evaluation',

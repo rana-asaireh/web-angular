@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { PAGINATION_INITIALS } from 'src/app/shared/constants';
+import { PAGINATION_INITIALS } from '@constants';
 import { EvaluationForm, EvaluationForms } from 'src/app/shared/models/evaluation-forms.model';
 import { Pagination } from 'src/app/shared/models/pagination.model';
 import { ModalComponent } from 'src/app/shared/components/modal/modal.component';

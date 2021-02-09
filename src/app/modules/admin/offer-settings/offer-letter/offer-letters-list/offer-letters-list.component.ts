@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { ADMIN_ROLES, PAGINATION_INITIALS } from 'src/app/shared/constants';
+import { ADMIN_ROLES, PAGINATION_INITIALS } from '@constants';
 import { Pagination } from 'src/app/shared/models/pagination.model';
 
 import { TranslateService } from '@ngx-translate/core';

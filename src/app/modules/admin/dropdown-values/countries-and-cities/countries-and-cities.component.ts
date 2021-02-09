@@ -8,7 +8,7 @@ import {
 	DROPDOWN_VALUES_SECTION_TYPES,
 	PAGINATION_INITIALS,
 	TOAST_DEFAULT_DELAY,
-} from '../../../../shared/constants';
+} from '@constants';
 import { CitiesList, CountriesList, Country } from '../../../../shared/models/countries-and-cities.model';
 import { DropdownValuesPopupService } from '../popups/popup.service';
 import { CountriesAndCitiesService } from './countries-and-cities.service';

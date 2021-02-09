@@ -1,6 +1,6 @@
 import { Component, Input, OnChanges, Output } from '@angular/core';
 import { EventEmitter } from '@angular/core';
-import { PAGINATION_INITIALS } from '../../constants';
+import { PAGINATION_INITIALS } from '@constants';
 
 @Component({
 	selector: 'hyr-pagination',

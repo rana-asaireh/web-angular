@@ -6,7 +6,7 @@ import { ModalComponent } from 'src/app/shared/components/modal/modal.component'
 import { ALERT_TYPES } from 'src/app/shared/components/alert/alert.component';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from 'src/app/shared/services/current-user/current-user.service';
-import { ADMIN_ROLES, PAGINATION_INITIALS } from 'src/app/shared/constants';
+import { ADMIN_ROLES, PAGINATION_INITIALS } from '@constants';
 import { Pagination } from 'src/app/shared/models/pagination.model';
 import { ActivatedRoute } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';

@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
-import { OFFER_REQUISITION_TYPE, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from 'src/app/shared/constants';
+import { OFFER_REQUISITION_TYPE, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@constants';
 import { OfferRequisition } from 'src/app/shared/models/offer-requisition.model';
 import { ToastService } from 'src/app/shared/services/toast/toast.service';
 import { UsersService } from '../../../users/services/users.service';

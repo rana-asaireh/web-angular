@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { OrgStructureService } from '../service/org-structure.service';
 import { Pagination } from '../../../../shared/models/pagination.model';
-import { ADMIN_ROLES, PAGINATION_INITIALS } from '../../../../shared/constants';
+import { ADMIN_ROLES, PAGINATION_INITIALS } from '@constants';
 import { Router } from '@angular/router';
 import { CurrentUserService } from '../../../../shared/services/current-user/current-user.service';
 import { ModalComponent } from '../../../../shared/components/modal/modal.component';

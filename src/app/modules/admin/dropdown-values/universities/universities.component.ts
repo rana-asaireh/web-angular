@@ -9,7 +9,7 @@ import {
 	DROPDOWN_VALUES_SECTION_TYPES,
 	PAGINATION_INITIALS,
 	TOAST_DEFAULT_DELAY,
-} from '../../../../shared/constants';
+} from '@constants';
 import { UniversitiesList } from '../../../../shared/models/universities.model';
 import { CountriesAndCitiesService } from '../countries-and-cities/countries-and-cities.service';
 import { DropdownValuesPopupService } from '../popups/popup.service';

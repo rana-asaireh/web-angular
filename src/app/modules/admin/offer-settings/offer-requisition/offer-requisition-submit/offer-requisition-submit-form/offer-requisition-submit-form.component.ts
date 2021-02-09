@@ -4,7 +4,7 @@ import { Counter } from 'src/app/shared/components/form-inputs/components/counte
 import { Dropdown } from 'src/app/shared/components/form-inputs/components/dropdown/dropdown';
 import { InputBase } from 'src/app/shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from 'src/app/shared/components/form-inputs/services/inputs-generator.service';
-import { OFFER_REQUISITION_TYPE } from 'src/app/shared/constants';
+import { OFFER_REQUISITION_TYPE } from '@constants';
 import { OfferRequisition } from 'src/app/shared/models/offer-requisition.model';
 import { User } from 'src/app/shared/models/user.model';
 import { FullNamePipe } from 'src/app/shared/pipes/full-name.pipe';

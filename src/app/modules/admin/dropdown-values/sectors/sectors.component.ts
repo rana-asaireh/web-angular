@@ -8,7 +8,7 @@ import {
 	DROPDOWN_VALUES_SECTION_TYPES,
 	PAGINATION_INITIALS,
 	TOAST_DEFAULT_DELAY,
-} from '../../../../shared/constants';
+} from '@constants';
 import { Sector, SectorsList } from '../../../../shared/models/sectors.model';
 import { DropdownValuesPopupService } from '../popups/popup.service';
 import { SectorsService } from './sectors.service';

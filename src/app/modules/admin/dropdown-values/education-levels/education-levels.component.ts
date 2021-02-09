@@ -9,8 +9,8 @@ import {
 	DROPDOWN_VALUES_SECTION_TYPES,
 	PAGINATION_INITIALS,
 	TOAST_DEFAULT_DELAY,
-} from '../../../../shared/constants';
-import { EducationLevelsList, FilterOptions } from '../../../../shared/models/education-levels.model';
+} from '@constants';
+import { EducationLevelsList, FilterOptions } from '@models/education-levels.model';
 import { DropdownValuesPopupService } from '../popups/popup.service';
 import { EducationLevelsService } from './education-levels.service';
 

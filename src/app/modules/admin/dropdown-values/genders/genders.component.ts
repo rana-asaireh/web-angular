@@ -8,7 +8,7 @@ import {
 	DROPDOWN_VALUES_SECTION_TYPES,
 	PAGINATION_INITIALS,
 	TOAST_DEFAULT_DELAY,
-} from '../../../../shared/constants';
+} from '@constants';
 import { GendersList } from '../../../../shared/models/genders.model';
 import { DropdownValuesPopupService } from '../popups/popup.service';
 import { GendersService } from './genders.service';
