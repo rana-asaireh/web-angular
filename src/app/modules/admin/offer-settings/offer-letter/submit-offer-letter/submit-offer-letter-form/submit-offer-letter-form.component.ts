@@ -37,7 +37,6 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 		validation: {
 			required: true,
 		},
-		config: {},
 	});
 	constructor(private inputsGenerator: InputsGeneratorService, private offerLetterService: OfferLetterService) {}
 

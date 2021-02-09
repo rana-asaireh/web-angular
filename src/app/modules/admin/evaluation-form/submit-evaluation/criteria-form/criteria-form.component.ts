@@ -68,7 +68,7 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
-		private ref: ChangeDetectorRef,
+		private changeDetectRef: ChangeDetectorRef,
 	) {}
 
 	ngOnInit(): void {}
@@ -184,7 +184,7 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 				};
 			}),
 		);
-		this.ref.detectChanges();
+		this.changeDetectRef.detectChanges();
 		this.criteriaListCount.patchValue(this.criterias.length);
 	}
 

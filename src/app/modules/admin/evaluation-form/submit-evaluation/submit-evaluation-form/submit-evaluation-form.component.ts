@@ -108,7 +108,7 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 			totalCount = totalCount + parseInt(criteriaForm.totalCriteriaWeight, 0);
 		});
 
-		if (totalCount <= 100) {
+		if (totalCount === 100) {
 			return {
 				name: this.formGroup.value.evaluationName,
 				categories: criteriaListArray.map((criteriaForm: any) => {
@@ -125,16 +125,16 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 				}),
 			};
 		}
-		return { msg: 'totalShouldBeLessThan100' };
+		return { msg: 'totalShouldBeEqual100' };
 	}
 
 	onSubmit(): void {
 		this.errorMsg = '';
 		this.successMsg = '';
 
-		if (this.generateEvaluationFormPayload().msg === 'totalShouldBeLessThan100') {
+		if (this.generateEvaluationFormPayload().msg === 'totalShouldBeEqual100') {
 			this.alertType = ALERT_TYPES.ERROR;
-			this.errorMsg = 'settings.evaluation_form.total_weight_should_less_100';
+			this.errorMsg = 'settings.evaluation_form.total_weight_should_equal_100';
 		} else {
 			this.alertType = ALERT_TYPES.SUCCESS;
 			this.formSubmitted.emit(this.generateEvaluationFormPayload());
