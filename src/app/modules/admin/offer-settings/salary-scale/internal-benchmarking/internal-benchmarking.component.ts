@@ -1,7 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { TOAST_DEFAULT_DELAY } from 'src/app/shared/constants';
 import { ToastService } from 'src/app/shared/services/toast/toast.service';
+import { FormGroup } from '@angular/forms';
+import { InputBase } from '../../../../../shared/components/form-inputs/input-base';
+import { InputsGeneratorService } from '../../../../../shared/components/form-inputs/services/inputs-generator.service';
+import { FileUpload } from '../../../../../shared/components/form-inputs/components/file-upload/file-upload';
 import { InternalBenchmarkService } from './service/internal-benchmark.service';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
 	selector: 'hyr-internal-benchmarking',
@@ -10,9 +15,26 @@ import { InternalBenchmarkService } from './service/internal-benchmark.service';
 })
 export class InternalBenchmarkingComponent implements OnInit {
 	loading = false;
-	constructor(private internalBenchmarkService: InternalBenchmarkService, private toastService: ToastService) {}
+	reload = false;
+	formGroup: FormGroup = new FormGroup({});
+	uploadCSV: InputBase<string> = new FileUpload({
+		key: 'uploadCSV',
+		label: 'settings.internal_benchmarking.upload_csv_file',
+		config: {
+			hideTopLabel: true,
+			accept: '.csv',
+		},
+	});
+	constructor(
+		private internalBenchmarkService: InternalBenchmarkService,
+		private toastService: ToastService,
+		private inputsGenerator: InputsGeneratorService,
+		private modalService: NgbModal,
+	) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.formGroup = this.inputsGenerator.generateFormGroup([this.uploadCSV]);
+	}
 
 	export(): void {
 		this.loading = true;
@@ -38,11 +60,22 @@ export class InternalBenchmarkingComponent implements OnInit {
 		);
 	}
 
-	importExcelFile(): void {
-		console.log('here');
+	importExcelFile(uploadContent: any): void {
+		this.reload = false;
+		this.modalService.open(uploadContent, { centered: true });
 	}
 
 	fileUpdated(data: any): void {
-		console.log(data);
+		this.internalBenchmarkService.importCSVFile(data.uploadResponse.file_key).subscribe(
+			() => {
+				this.reload = true;
+			},
+			(error: any) => {
+				this.toastService.show(error?.message || '', {
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+			},
+		);
 	}
 }

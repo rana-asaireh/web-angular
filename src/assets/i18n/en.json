@@ -225,7 +225,6 @@
 			"modal_level_label": "choose level",
 			"modal_parent_label": "choose parent",
 			"offer_letter_preview": "Offer Letter Preview",
-			"offer_letter_preview": "Offer Letter Preview",
 			"offer_requisition_success": "Offer requisition has been updated successfully",
 			"offer_requisition_failed": "Offer requisition failed to update",
 			"offer_requisition_modal": "Do you want to add a final approver on the pre-determined structure?",
@@ -248,8 +247,10 @@
 			"delete": "delete",
 			"failed_to_load_data": "Failed to load data",
 			"failed_to_delete": "Failed to delete",
-			"import_excel_file": "Import Excel File",
-			"internal_benchmarking_export": "Export"
+			"import_excel_file": "Import",
+			"internal_benchmarking_export": "Export",
+			"upload_csv_file": "Upload csv file",
+			"close": "Close"
 		}
 	},
 	"others": {

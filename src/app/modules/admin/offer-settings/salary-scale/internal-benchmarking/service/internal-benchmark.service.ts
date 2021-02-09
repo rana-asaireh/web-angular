@@ -42,7 +42,8 @@ export class InternalBenchmarkService {
 	}
 
 	importCSVFile(fileKey: string): Observable<any> {
-		return this.http.post(`${apiPaths.admin.internalBenchmarking.import.replace('{fileKey}', fileKey)}`, {}).pipe(
+		const url = `${apiPaths.admin.internalBenchmarking.import.replace('{fileKey}', fileKey)}`;
+		return this.http.post(url, {}).pipe(
 			map((data: any) => {
 				return data;
 			}),

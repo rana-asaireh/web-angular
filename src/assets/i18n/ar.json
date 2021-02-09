@@ -230,7 +230,7 @@
 			"approver": "الموافقون",
 			"number_of_approvers": "عدد الموافقون"
 		},
-		"salary_scale_levels": {
+		"internal_benchmarking": {
 			"internal_benchmarking": "قياس الأداء الداخلي",
 			"basic": "أساسي (بالدولار الأمريكي)",
 			"allowances": "البدلات (بالدولار الأمريكي)",
@@ -243,8 +243,10 @@
 			"delete": "حذف",
 			"failed_to_load_data": "فشل في تحميل البيانات",
 			"failed_to_delete": "فشل في الحذف",
-			"import_excel_file": "استيراد ملف اكسل",
-			"internal_benchmarking_export": "تصدير"
+			"import_excel_file": "استيراد",
+			"internal_benchmarking_export": "تصدير",
+			"upload_csv_file": "تحميل ملف",
+			"close": "إغلاق"
 
 		}
 	},

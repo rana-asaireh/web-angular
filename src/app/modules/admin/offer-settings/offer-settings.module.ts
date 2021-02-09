@@ -22,7 +22,6 @@ import { OfferRequisitionOrgModalComponent } from './offer-requisition/offer-req
 import { OfferRequisitionSubmitComponent } from './offer-requisition/offer-requisition-submit/offer-requisition-submit.component';
 import { OfferRequisitionSubmitFormComponent } from './offer-requisition/offer-requisition-submit/offer-requisition-submit-form/offer-requisition-submit-form.component';
 import { SalaryScaleUnitsComponent } from './salary-scale/salary-scale-structure/salary-scale-units/salary-scale-units.component';
-import { UploadCSVFileComponent } from './salary-scale/internal-benchmarking/upload-csvfile/upload-csvfile.component';
 
 @NgModule({
 	declarations: [
@@ -46,7 +45,6 @@ import { UploadCSVFileComponent } from './salary-scale/internal-benchmarking/upl
 		OfferRequisitionSubmitComponent,
 		OfferRequisitionSubmitFormComponent,
 		SalaryScaleUnitsComponent,
-		UploadCSVFileComponent,
 	],
 	imports: [CommonModule, SharedModule, OfferSettingsRoutingModule, ReactiveFormsModule],
 })

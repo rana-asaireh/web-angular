@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit, OnChanges, SimpleChanges } from '@angular/core';
 import { SalaryScaleService } from '../../service/salary-scale.service';
 import { ToastService } from 'src/app/shared/services/toast/toast.service';
 import { TOAST_DEFAULT_DELAY } from '../../../../../../shared/constants';
@@ -12,7 +12,8 @@ import { TranslateService } from '@ngx-translate/core';
 	templateUrl: './internal-benchmarking-table.component.html',
 	styleUrls: ['./internal-benchmarking-table.component.scss'],
 })
-export class InternalBenchmarkingTableComponent implements OnInit {
+export class InternalBenchmarkingTableComponent implements OnInit, OnChanges {
+	@Input() reload = false;
 	salaryScaleLevels: any[] = [];
 	tableRows: any = {};
 	pagination: Pagination = PAGINATION_INITIALS;
@@ -33,6 +34,11 @@ export class InternalBenchmarkingTableComponent implements OnInit {
 		private internalBenchmarkService: InternalBenchmarkService,
 		private translate: TranslateService,
 	) {}
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.reload && this.reload) {
+			this.loadTableRows();
+		}
+	}
 
 	ngOnInit(): void {
 		this.loadSalaryScaleLevels();
