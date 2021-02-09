@@ -9,7 +9,7 @@ import { ALERT_TYPES } from '@sharedComponents/alert/alert.component';
 import { Router } from '@angular/router';
 import { OfferLetterService } from '../service/offer-letter.service';
 
-import { CurrentUserService } from '../../../../../shared/services/current-user/current-user.service';
+import { CurrentUserService } from '@sharedServices/current-user/current-user.service';
 import { OfferLetters } from '@models/offer-letter';
 import { ModalComponent } from '@sharedComponents/modal/modal.component';
 import { HttpErrorResponse } from '@angular/common/http';

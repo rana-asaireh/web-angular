@@ -23,7 +23,8 @@
 		"paths": {
 			"@constants": ["src/app/shared/constants"],
 			"@models/*": ["src/app/shared/models/*"],
-			"@sharedComponents/*": ["src/app/shared/components/*"]
+			"@sharedComponents/*": ["src/app/shared/components/*"],
+			"@sharedServices/*": ["src/app/shared/services/*"]
 		}
 	},
 	"angularCompilerOptions": {

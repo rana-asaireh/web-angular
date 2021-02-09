@@ -4,7 +4,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from 'src/app/shared/api-paths';
 import { BenefitsList } from 'src/app/shared/models/benefits.model';
 import { Pagination } from 'src/app/shared/models/pagination.model';
-import { ToastService } from 'src/app/shared/services/toast/toast.service';
+import { ToastService } from '@sharedServices/toast/toast.service';
 import {
 	DROPDOWN_VALUES_SECTIONS_ROUTES,
 	DROPDOWN_VALUES_SECTION_TYPES,

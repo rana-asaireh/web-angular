@@ -5,7 +5,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from '@sharedComponents/modal/modal.component';
 import { ALERT_TYPES } from '@sharedComponents/alert/alert.component';
 import { TranslateService } from '@ngx-translate/core';
-import { CurrentUserService } from 'src/app/shared/services/current-user/current-user.service';
+import { CurrentUserService } from '@sharedServices/current-user/current-user.service';
 import { ADMIN_ROLES, PAGINATION_INITIALS } from '@constants';
 import { Pagination } from 'src/app/shared/models/pagination.model';
 import { ActivatedRoute } from '@angular/router';

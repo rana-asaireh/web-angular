@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { CanActivate, UrlTree, Router } from '@angular/router';
 import { Observable } from 'rxjs';
-import { CurrentUserService } from '../shared/services/current-user/current-user.service';
+import { CurrentUserService } from '@sharedServices/current-user/current-user.service';
 
 @Injectable({
 	providedIn: 'root',

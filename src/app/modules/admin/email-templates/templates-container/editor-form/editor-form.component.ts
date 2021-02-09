@@ -7,7 +7,7 @@ import { FormGroup } from '@angular/forms';
 import { Checkbox } from '@sharedComponents/form-inputs/components/checkbox/checkbox';
 import { EmailTemplate } from '@models/email-templates';
 import { ADMIN_ROLES } from '@constants';
-import { CurrentUserService } from '../../../../../shared/services/current-user/current-user.service';
+import { CurrentUserService } from '@sharedServices/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-email-templates-editor-form',

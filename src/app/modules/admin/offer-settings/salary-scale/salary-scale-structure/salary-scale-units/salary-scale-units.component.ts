@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { SalaryScaleService } from '../../service/salary-scale.service';
 import { treeParser } from '../../../../../../shared/utilities/tree-parser';
 import { ScaleLevel, ScaleUnit } from '@models/salary-scale';
-import { ToastService } from 'src/app/shared/services/toast/toast.service';
+import { ToastService } from '@sharedServices/toast/toast.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from '@sharedComponents/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';

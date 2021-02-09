@@ -6,7 +6,7 @@ import { PAGINATION_INITIALS, TOAST_DEFAULT_DELAY } from '@constants';
 import { Pagination } from 'src/app/shared/models/pagination.model';
 import { SalaryRangesList, SalaryRange, SalaryScaleLevel } from 'src/app/shared/models/salary-scale.model';
 import { TableColumn, TableRow } from 'src/app/shared/models/table.model';
-import { ToastService } from 'src/app/shared/services/toast/toast.service';
+import { ToastService } from '@sharedServices/toast/toast.service';
 import { SalaryScaleService } from '../service/salary-scale.service';
 import { SalaryRangeService } from './salary-range.service';
 import { SubmitSalaryRangeComponent } from './submit-salary-range/submit-salary-range.component';

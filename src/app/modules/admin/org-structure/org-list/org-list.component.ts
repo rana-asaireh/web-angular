@@ -3,7 +3,7 @@ import { OrgStructureService } from '../service/org-structure.service';
 import { Pagination } from '../../../../shared/models/pagination.model';
 import { ADMIN_ROLES, PAGINATION_INITIALS } from '@constants';
 import { Router } from '@angular/router';
-import { CurrentUserService } from '../../../../shared/services/current-user/current-user.service';
+import { CurrentUserService } from '@sharedServices/current-user/current-user.service';
 import { ModalComponent } from '@sharedComponents/modal/modal.component';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ALERT_TYPES } from '@sharedComponents/alert/alert.component';

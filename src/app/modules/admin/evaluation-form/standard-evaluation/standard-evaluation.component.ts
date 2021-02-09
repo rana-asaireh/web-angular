@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Location } from '@angular/common';
 import { EvaluationFormService } from '../service/evaluation-form.service';
 import { ActivatedRoute, ParamMap } from '@angular/router';
-import { ToastService } from 'src/app/shared/services/toast/toast.service';
+import { ToastService } from '@sharedServices/toast/toast.service';
 import { TOAST_DEFAULT_DELAY } from '@constants';
 
 @Component({

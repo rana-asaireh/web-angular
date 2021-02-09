@@ -8,7 +8,7 @@ import { ModalComponent } from '@sharedComponents/modal/modal.component';
 import { ADMIN_ROLES, PAGINATION_INITIALS } from '@constants';
 import { Pagination } from 'src/app/shared/models/pagination.model';
 import { FilterStatusOptions, Role, Roles } from 'src/app/shared/models/user.model';
-import { CurrentUserService } from 'src/app/shared/services/current-user/current-user.service';
+import { CurrentUserService } from '@sharedServices/current-user/current-user.service';
 import { RolesService } from '../services/roles.service';
 
 @Component({
