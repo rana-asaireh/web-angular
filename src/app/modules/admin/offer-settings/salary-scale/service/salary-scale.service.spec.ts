@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
-import { OrgStructureService } from './org-structure.service';
+import { OrgStructureService } from '../../../org-structure/service/org-structure.service';
 
 describe('OrgStructureService', () => {
 	let service: OrgStructureService;

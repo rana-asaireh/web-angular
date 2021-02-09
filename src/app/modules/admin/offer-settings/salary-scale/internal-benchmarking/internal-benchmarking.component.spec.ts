@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { TranslateModule } from '@ngx-translate/core';
 import { InternalBenchmarkingComponent } from './internal-benchmarking.component';
 
 describe('InternalBenchmarkingComponent', () => {
@@ -9,6 +9,7 @@ describe('InternalBenchmarkingComponent', () => {
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
 			declarations: [InternalBenchmarkingComponent],
+			imports: [TranslateModule.forRoot()],
 		}).compileComponents();
 	});
 

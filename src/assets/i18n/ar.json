@@ -239,6 +239,25 @@
 			"subject": "الموضوع",
 			"notify_candidates": "اشعار المرشحين",
 			"email_template_updated_successfully": "تم تحديث قالب البريد الالكتروني بنجاح"
+		},
+		"internal_benchmarking": {
+			"internal_benchmarking": "قياس الأداء الداخلي",
+			"basic": "أساسي (بالدولار الأمريكي)",
+			"allowances": "البدلات (بالدولار الأمريكي)",
+			"gross": "الإجمالي (بالدولار الأمريكي)",
+			"unit_name_filter": "اسم الوحدة",
+			"basic_filter": "أساسي",
+			"allowances_filter": "البدلات",
+			"gross_filter": "الإجمالي",
+			"action": "نشاط",
+			"delete": "حذف",
+			"failed_to_load_data": "فشل في تحميل البيانات",
+			"failed_to_delete": "فشل في الحذف",
+			"import_excel_file": "استيراد",
+			"internal_benchmarking_export": "تصدير",
+			"upload_csv_file": "تحميل ملف",
+			"close": "إغلاق"
+
 		}
 	},
 	"forget_password": {

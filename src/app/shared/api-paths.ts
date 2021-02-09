@@ -169,6 +169,12 @@ export const apiPaths = {
 			getItem: `${environment.apiPath}/email-templates/{id}`,
 			update: `${environment.apiPath}/email-templates/{id}`,
 		},
+		internalBenchmarking: {
+			getAll: `${environment.apiPath}/internal-benchmark`,
+			delete: `${environment.apiPath}/internal-benchmark/{id}`,
+			import: `${environment.apiPath}/internal-benchmark/{fileKey}`,
+			downloadTemplate: `${environment.apiPath}/internal-benchmark/download-template`,
+		},
 	},
 	files: {
 		upload: environment.apiPath + '/files/',
