@@ -6,6 +6,7 @@ import { Pagination } from 'src/app/shared/models/pagination.model';
 import { PAGINATION_INITIALS } from '../../../../../../shared/constants';
 import { InternalBenchmarkService } from '../service/internal-benchmark.service';
 import { TranslateService } from '@ngx-translate/core';
+import { SalaryScaleLevel } from '../../../../../../shared/models/salary-scale.model';
 
 @Component({
 	selector: 'hyr-internal-benchmarking-table',
@@ -14,7 +15,7 @@ import { TranslateService } from '@ngx-translate/core';
 })
 export class InternalBenchmarkingTableComponent implements OnInit, OnChanges {
 	@Input() reload = false;
-	salaryScaleLevels: any[] = [];
+	salaryScaleLevels: SalaryScaleLevel[] = [];
 	tableRows: any = {};
 	pagination: Pagination = PAGINATION_INITIALS;
 	filterOptions: { id: number; key: string; value: string }[] = [
@@ -23,10 +24,7 @@ export class InternalBenchmarkingTableComponent implements OnInit, OnChanges {
 		{ id: 3, key: 'allowances', value: 'settings.internal_benchmarking.allowances_filter' },
 		{ id: 4, key: 'gross', value: 'settings.internal_benchmarking.gross_filter' },
 	];
-	searchQuery: any = {
-		value: '',
-		filter: '',
-	};
+	searchQuery: any = { value: '', filter: '' };
 
 	constructor(
 		private salaryScaleService: SalaryScaleService,
@@ -34,6 +32,7 @@ export class InternalBenchmarkingTableComponent implements OnInit, OnChanges {
 		private internalBenchmarkService: InternalBenchmarkService,
 		private translate: TranslateService,
 	) {}
+
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.reload && this.reload) {
 			this.loadTableRows();
