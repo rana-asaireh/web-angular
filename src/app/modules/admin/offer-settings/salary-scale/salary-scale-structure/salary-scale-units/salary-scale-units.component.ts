@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { SalaryScaleService } from '../../service/salary-scale.service';
 import { treeParser } from '../../../../../../shared/utilities/tree-parser';
-import { ScaleLevel, ScaleUnit } from 'src/app/shared/models/salary-scale';
+import { ScaleLevel, ScaleUnit } from '@models/salary-scale';
 import { ToastService } from 'src/app/shared/services/toast/toast.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from 'src/app/shared/components/modal/modal.component';

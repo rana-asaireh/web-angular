@@ -14,7 +14,7 @@ import { Dropdown } from 'src/app/shared/components/form-inputs/components/dropd
 import { TextBox } from 'src/app/shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from 'src/app/shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from 'src/app/shared/components/form-inputs/services/inputs-generator.service';
-import { Level, OrgStructure, Unit } from 'src/app/shared/models/org-structure';
+import { Level, OrgStructure, Unit } from '@models/org-structure';
 import { FullNamePipe } from 'src/app/shared/pipes/full-name.pipe';
 
 @Component({

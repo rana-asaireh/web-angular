@@ -4,7 +4,7 @@ import { Dropdown } from 'src/app/shared/components/form-inputs/components/dropd
 import { TextBox } from 'src/app/shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from 'src/app/shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from 'src/app/shared/components/form-inputs/services/inputs-generator.service';
-import { ScaleLevel, ScaleUnit } from 'src/app/shared/models/salary-scale';
+import { ScaleLevel, ScaleUnit } from '@models/salary-scale';
 
 @Component({
 	selector: 'hyr-salary-scale-units-submit-form',

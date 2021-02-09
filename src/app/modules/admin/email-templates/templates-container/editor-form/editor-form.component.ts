@@ -5,7 +5,7 @@ import { TextBox } from '../../../../../shared/components/form-inputs/components
 import { InputsGeneratorService } from '../../../../../shared/components/form-inputs/services/inputs-generator.service';
 import { FormGroup } from '@angular/forms';
 import { Checkbox } from '../../../../../shared/components/form-inputs/components/checkbox/checkbox';
-import { EmailTemplate } from '../../../../../shared/models/email-templates';
+import { EmailTemplate } from '@models/email-templates';
 import { ADMIN_ROLES } from '@constants';
 import { CurrentUserService } from '../../../../../shared/services/current-user/current-user.service';
 

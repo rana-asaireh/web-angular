@@ -5,7 +5,7 @@ import { TextBox } from '../../../../../../shared/components/form-inputs/compone
 import { InputsGeneratorService } from '../../../../../../shared/components/form-inputs/services/inputs-generator.service';
 import { Counter } from '../../../../../../shared/components/form-inputs/components/counter/counter';
 import { ALERT_TYPES } from '../../../../../../shared/components/alert/alert.component';
-import { ScaleLevel } from '../../../../../../shared/models/salary-scale';
+import { ScaleLevel } from '@models/salary-scale';
 
 @Component({
 	selector: 'hyr-submit-salary-structure-form',

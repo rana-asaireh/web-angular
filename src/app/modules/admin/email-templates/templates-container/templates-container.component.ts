@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { EmailTemplatesService } from '../service/email-templates.service';
-import { EmailTemplate } from '../../../../shared/models/email-templates';
+import { EmailTemplate } from '@models/email-templates';
 import { ALERT_TYPES } from '../../../../shared/components/alert/alert.component';
 
 @Component({

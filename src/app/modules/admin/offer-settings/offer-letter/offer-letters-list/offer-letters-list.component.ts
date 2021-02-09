@@ -10,7 +10,7 @@ import { Router } from '@angular/router';
 import { OfferLetterService } from '../service/offer-letter.service';
 
 import { CurrentUserService } from '../../../../../shared/services/current-user/current-user.service';
-import { OfferLetters } from '../../../../../shared/models/offer-letter';
+import { OfferLetters } from '@models/offer-letter';
 import { ModalComponent } from '../../../../../shared/components/modal/modal.component';
 import { HttpErrorResponse } from '@angular/common/http';
 
