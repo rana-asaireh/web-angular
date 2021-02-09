@@ -1,8 +1,8 @@
 import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
-import { Counter } from 'src/app/shared/components/form-inputs/components/counter/counter';
-import { Dropdown } from 'src/app/shared/components/form-inputs/components/dropdown/dropdown';
-import { InputBase } from 'src/app/shared/components/form-inputs/input-base';
+import { Counter } from '@sharedComponents/form-inputs/components/counter/counter';
+import { Dropdown } from '@sharedComponents/form-inputs/components/dropdown/dropdown';
+import { InputBase } from '@sharedComponents/form-inputs/input-base';
 import { InputsGeneratorService } from 'src/app/shared/components/form-inputs/services/inputs-generator.service';
 import { OFFER_REQUISITION_TYPE } from '@constants';
 import { OfferRequisition } from 'src/app/shared/models/offer-requisition.model';

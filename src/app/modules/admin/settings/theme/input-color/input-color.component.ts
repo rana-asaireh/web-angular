@@ -1,6 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { InputBase } from '../../../../../shared/components/form-inputs/input-base';
+import { InputBase } from '@sharedComponents/form-inputs/input-base';
 
 @Component({
 	selector: 'hyr-input-color',

@@ -22,7 +22,8 @@
 		"noUnusedParameters": true /* Report errors on unused parameters. */,
 		"paths": {
 			"@constants": ["src/app/shared/constants"],
-			"@models/*": ["src/app/shared/models/*"]
+			"@models/*": ["src/app/shared/models/*"],
+			"@sharedComponents/*": ["src/app/shared/components/*"]
 		}
 	},
 	"angularCompilerOptions": {

@@ -1,9 +1,9 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { InputBase } from '../../../../../shared/components/form-inputs/input-base';
-import { TextBox } from '../../../../../shared/components/form-inputs/components/text-box/text-box';
+import { InputBase } from '@sharedComponents/form-inputs/input-base';
+import { TextBox } from '@sharedComponents/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '../../../../../shared/components/form-inputs/services/inputs-generator.service';
-import { FileUpload } from '../../../../../shared/components/form-inputs/components/file-upload/file-upload';
+import { FileUpload } from '@sharedComponents/form-inputs/components/file-upload/file-upload';
 import { Theme } from '../../../../../shared/models/theme.model';
 
 @Component({
@@ -18,7 +18,7 @@ export class ThemeFormComponent implements OnInit, OnChanges {
 		logo: '',
 		primary_color: '',
 		secondary_color: '',
-		text_color: ''
+		text_color: '',
 	};
 	@Input() isLoading = false;
 	@Input() successMsg = '';
@@ -72,11 +72,10 @@ export class ThemeFormComponent implements OnInit, OnChanges {
 			classes: 'p-0 border-0',
 		},
 	});
-	formData = {logo: ''};
+	formData = { logo: '' };
 	uploadedLogo = '';
 
-	constructor(private inputsGenerator: InputsGeneratorService) {
-	}
+	constructor(private inputsGenerator: InputsGeneratorService) {}
 
 	ngOnInit(): void {
 		this.formGroup = this.inputsGenerator.generateFormGroup([

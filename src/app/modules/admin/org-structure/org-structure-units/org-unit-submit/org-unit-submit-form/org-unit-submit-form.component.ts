@@ -10,9 +10,9 @@ import {
 	ViewChild,
 } from '@angular/core';
 import { FormControl, FormGroup, NgForm, Validators } from '@angular/forms';
-import { Dropdown } from 'src/app/shared/components/form-inputs/components/dropdown/dropdown';
-import { TextBox } from 'src/app/shared/components/form-inputs/components/text-box/text-box';
-import { InputBase } from 'src/app/shared/components/form-inputs/input-base';
+import { Dropdown } from '@sharedComponents/form-inputs/components/dropdown/dropdown';
+import { TextBox } from '@sharedComponents/form-inputs/components/text-box/text-box';
+import { InputBase } from '@sharedComponents/form-inputs/input-base';
 import { InputsGeneratorService } from 'src/app/shared/components/form-inputs/services/inputs-generator.service';
 import { Level, OrgStructure, Unit } from '@models/org-structure';
 import { FullNamePipe } from 'src/app/shared/pipes/full-name.pipe';

@@ -1,9 +1,9 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
-import { InputBase } from '../../../../../../shared/components/form-inputs/input-base';
-import { TextBox } from '../../../../../../shared/components/form-inputs/components/text-box/text-box';
+import { InputBase } from '@sharedComponents/form-inputs/input-base';
+import { TextBox } from '@sharedComponents/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '../../../../../../shared/components/form-inputs/services/inputs-generator.service';
-import { Counter } from '../../../../../../shared/components/form-inputs/components/counter/counter';
+import { Counter } from '@sharedComponents/form-inputs/components/counter/counter';
 import { ALERT_TYPES } from '../../../../../../shared/components/alert/alert.component';
 import { ScaleLevel } from '@models/salary-scale';
 

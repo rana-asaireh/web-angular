@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { Checkbox } from 'src/app/shared/components/form-inputs/components/checkbox/checkbox';
+import { Checkbox } from '@sharedComponents/form-inputs/components/checkbox/checkbox';
 import { InputsGeneratorService } from 'src/app/shared/components/form-inputs/services/inputs-generator.service';
 import { OfferRequisition } from 'src/app/shared/models/offer-requisition.model';
 import { OfferRequisitionService } from '../services/offer-requisition.service';

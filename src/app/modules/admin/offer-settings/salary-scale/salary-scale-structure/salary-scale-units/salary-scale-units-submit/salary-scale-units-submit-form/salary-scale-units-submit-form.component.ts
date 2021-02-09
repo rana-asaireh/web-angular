@@ -1,8 +1,8 @@
 import { ChangeDetectorRef, Component, Input, OnChanges } from '@angular/core';
 import { FormGroup, Validators } from '@angular/forms';
-import { Dropdown } from 'src/app/shared/components/form-inputs/components/dropdown/dropdown';
-import { TextBox } from 'src/app/shared/components/form-inputs/components/text-box/text-box';
-import { InputBase } from 'src/app/shared/components/form-inputs/input-base';
+import { Dropdown } from '@sharedComponents/form-inputs/components/dropdown/dropdown';
+import { TextBox } from '@sharedComponents/form-inputs/components/text-box/text-box';
+import { InputBase } from '@sharedComponents/form-inputs/input-base';
 import { InputsGeneratorService } from 'src/app/shared/components/form-inputs/services/inputs-generator.service';
 import { ScaleLevel, ScaleUnit } from '@models/salary-scale';
 

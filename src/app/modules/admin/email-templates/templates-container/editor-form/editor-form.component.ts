@@ -1,10 +1,10 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { ALERT_TYPES } from '../../../../../shared/components/alert/alert.component';
-import { InputBase } from '../../../../../shared/components/form-inputs/input-base';
-import { TextBox } from '../../../../../shared/components/form-inputs/components/text-box/text-box';
+import { InputBase } from '@sharedComponents/form-inputs/input-base';
+import { TextBox } from '@sharedComponents/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '../../../../../shared/components/form-inputs/services/inputs-generator.service';
 import { FormGroup } from '@angular/forms';
-import { Checkbox } from '../../../../../shared/components/form-inputs/components/checkbox/checkbox';
+import { Checkbox } from '@sharedComponents/form-inputs/components/checkbox/checkbox';
 import { EmailTemplate } from '@models/email-templates';
 import { ADMIN_ROLES } from '@constants';
 import { CurrentUserService } from '../../../../../shared/services/current-user/current-user.service';
