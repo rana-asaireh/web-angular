@@ -3,7 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { combineLatest } from 'rxjs';
-import { ModalComponent } from 'src/app/shared/components/modal/modal.component';
+import { ModalComponent } from '@sharedComponents/modal/modal.component';
 import { TOAST_DEFAULT_DELAY } from '@constants';
 import { Level, OrgStructure, Unit } from '@models/org-structure';
 import { ToastService } from 'src/app/shared/services/toast/toast.service';

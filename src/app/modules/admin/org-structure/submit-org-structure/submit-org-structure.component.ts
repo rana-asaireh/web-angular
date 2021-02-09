@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { OrgStructureService } from '../service/org-structure.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { OrgStructure } from '@models/org-structure';
-import { ALERT_TYPES } from '../../../../shared/components/alert/alert.component';
+import { ALERT_TYPES } from '@sharedComponents/alert/alert.component';
 import { REDIRECT_AFTER_TIME } from '@constants';
 
 @Component({

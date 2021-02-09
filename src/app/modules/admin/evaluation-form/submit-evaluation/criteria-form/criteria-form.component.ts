@@ -2,7 +2,7 @@ import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, OnInit, O
 import { InputBase } from '@sharedComponents/form-inputs/input-base';
 import { TextBox } from '@sharedComponents/form-inputs/components/text-box/text-box';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
-import { InputsGeneratorService } from '../../../../../shared/components/form-inputs/services/inputs-generator.service';
+import { InputsGeneratorService } from '@sharedComponents/form-inputs/services/inputs-generator.service';
 import { Counter } from '@sharedComponents/form-inputs/components/counter/counter';
 
 @Component({

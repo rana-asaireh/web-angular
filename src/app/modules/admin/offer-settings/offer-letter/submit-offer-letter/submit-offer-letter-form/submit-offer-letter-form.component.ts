@@ -2,8 +2,8 @@ import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angu
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '@sharedComponents/form-inputs/input-base';
 import { TextBox } from '@sharedComponents/form-inputs/components/text-box/text-box';
-import { ALERT_TYPES } from '../../../../../../shared/components/alert/alert.component';
-import { InputsGeneratorService } from '../../../../../../shared/components/form-inputs/services/inputs-generator.service';
+import { ALERT_TYPES } from '@sharedComponents/alert/alert.component';
+import { InputsGeneratorService } from '@sharedComponents/form-inputs/services/inputs-generator.service';
 import { OfferLetterService } from '../../service/offer-letter.service';
 import { OfferLetter, OfferLetterVariables } from '@models/offer-letter';
 

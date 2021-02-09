@@ -2,7 +2,7 @@ import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { InputBase } from '@sharedComponents/form-inputs/input-base';
 import { Radio } from '@sharedComponents/form-inputs/components/radio/radio';
 import { TextArea } from '@sharedComponents/form-inputs/components/textarea/textarea';
-import { InputsGeneratorService } from 'src/app/shared/components/form-inputs/services/inputs-generator.service';
+import { InputsGeneratorService } from '@sharedComponents/form-inputs/services/inputs-generator.service';
 import { FormGroup } from '@angular/forms';
 
 @Component({

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ALERT_TYPES } from '../../../../../shared/components/alert/alert.component';
+import { ALERT_TYPES } from '@sharedComponents/alert/alert.component';
 import { SalaryScaleService } from '../service/salary-scale.service';
 import { ScaleLevel } from '@models/salary-scale';
 

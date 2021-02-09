@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { EmailTemplatesService } from '../service/email-templates.service';
 import { EmailTemplate } from '@models/email-templates';
-import { ALERT_TYPES } from '../../../../shared/components/alert/alert.component';
+import { ALERT_TYPES } from '@sharedComponents/alert/alert.component';
 
 @Component({
 	selector: 'hyr-templates-container',

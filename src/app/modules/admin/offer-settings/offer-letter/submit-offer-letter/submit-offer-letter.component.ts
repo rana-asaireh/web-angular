@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { OfferLetterService } from '../service/offer-letter.service';
-import { ALERT_TYPES } from '../../../../../shared/components/alert/alert.component';
+import { ALERT_TYPES } from '@sharedComponents/alert/alert.component';
 import { ActivatedRoute, Router } from '@angular/router';
 import { OfferLetter } from '@models/offer-letter';
 import { REDIRECT_AFTER_TIME } from '@constants';

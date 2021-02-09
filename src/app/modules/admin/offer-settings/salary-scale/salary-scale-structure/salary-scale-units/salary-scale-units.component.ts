@@ -4,7 +4,7 @@ import { treeParser } from '../../../../../../shared/utilities/tree-parser';
 import { ScaleLevel, ScaleUnit } from '@models/salary-scale';
 import { ToastService } from 'src/app/shared/services/toast/toast.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { ModalComponent } from 'src/app/shared/components/modal/modal.component';
+import { ModalComponent } from '@sharedComponents/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { TOAST_DEFAULT_DELAY } from '@constants';
 import { combineLatest } from 'rxjs';

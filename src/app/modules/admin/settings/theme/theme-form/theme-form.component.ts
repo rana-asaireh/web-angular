@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angu
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '@sharedComponents/form-inputs/input-base';
 import { TextBox } from '@sharedComponents/form-inputs/components/text-box/text-box';
-import { InputsGeneratorService } from '../../../../../shared/components/form-inputs/services/inputs-generator.service';
+import { InputsGeneratorService } from '@sharedComponents/form-inputs/services/inputs-generator.service';
 import { FileUpload } from '@sharedComponents/form-inputs/components/file-upload/file-upload';
 import { Theme } from '../../../../../shared/models/theme.model';
 
