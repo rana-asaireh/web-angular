@@ -21,10 +21,7 @@
 		"noUnusedLocals": true /* Report errors on unused locals. */,
 		"noUnusedParameters": true /* Report errors on unused parameters. */,
 		"paths": {
-			"@constants": ["src/app/shared/constants"],
-			"@models/*": ["src/app/shared/models/*"],
-			"@sharedComponents/*": ["src/app/shared/components/*"],
-			"@sharedServices/*": ["src/app/shared/services/*"]
+			"@shared/*": ["src/app/shared/*"]
 		}
 	},
 	"angularCompilerOptions": {

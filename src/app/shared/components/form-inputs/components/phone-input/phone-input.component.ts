@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { CountryISO } from 'ngx-intl-tel-input';
-import { PHONE_INPUT_INITIALS } from '@constants';
+import { PHONE_INPUT_INITIALS } from '@shared/constants';
 import { InputBase } from '../../input-base';
 @Component({
 	selector: 'hyr-phone-input',

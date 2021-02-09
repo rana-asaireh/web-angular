@@ -1,9 +1,9 @@
 import { Component, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { InputBase } from '@sharedComponents/form-inputs/input-base';
-import { InputsGeneratorService } from '@sharedComponents/form-inputs/services/inputs-generator.service';
-import { TextBox } from '@sharedComponents/form-inputs/components/text-box/text-box';
-import { Checkbox } from '@sharedComponents/form-inputs/components/checkbox/checkbox';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { EventEmitter } from '@angular/core';
 
 @Component({

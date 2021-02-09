@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { apiPaths } from 'src/app/shared/api-paths';
-import { ExperienceLevelsList, FilterOptions } from 'src/app/shared/models/experience-levels.model';
+import { ExperienceLevelsList, FilterOptions } from '@shared/models/experience-levels.model';
 
 @Injectable({
 	providedIn: 'root',

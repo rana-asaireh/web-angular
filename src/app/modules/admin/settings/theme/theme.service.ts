@@ -3,8 +3,8 @@ import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { apiPaths } from '../../../../shared/api-paths';
 import { map } from 'rxjs/operators';
-import { Theme } from '../../../../shared/models/theme.model';
-import { COLORS } from '@constants';
+import { Theme } from '@shared/models/theme.model';
+import { COLORS } from '@shared/constants';
 
 @Injectable({
 	providedIn: 'root',

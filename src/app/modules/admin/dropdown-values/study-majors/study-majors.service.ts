@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { apiPaths } from 'src/app/shared/api-paths';
-import { FilterOptions, StudyMajorsList } from 'src/app/shared/models/study-majors.model';
+import { FilterOptions, StudyMajorsList } from '@shared/models/study-majors.model';
 
 @Injectable({
 	providedIn: 'root',

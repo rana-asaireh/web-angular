@@ -2,9 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { TOAST_DEFAULT_DELAY } from '@constants';
-import { HiringManagerDocs, OrgStructure } from '@models/org-structure';
-import { ToastService } from '@sharedServices/toast/toast.service';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { HiringManagerDocs, OrgStructure } from '@shared/models/org-structure';
+import { ToastService } from '@shared/services/toast/toast.service';
 import { OrgStructureUnitsService } from '../services/org-structure-units.service';
 
 @Component({

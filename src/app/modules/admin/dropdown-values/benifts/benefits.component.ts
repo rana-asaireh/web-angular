@@ -2,15 +2,15 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from 'src/app/shared/api-paths';
-import { BenefitsList } from 'src/app/shared/models/benefits.model';
-import { Pagination } from 'src/app/shared/models/pagination.model';
-import { ToastService } from '@sharedServices/toast/toast.service';
+import { BenefitsList } from '@shared/models/benefits.model';
+import { Pagination } from '@shared/models/pagination.model';
+import { ToastService } from '@shared/services/toast/toast.service';
 import {
 	DROPDOWN_VALUES_SECTIONS_ROUTES,
 	DROPDOWN_VALUES_SECTION_TYPES,
 	PAGINATION_INITIALS,
 	TOAST_DEFAULT_DELAY,
-} from '@constants';
+} from '@shared/constants';
 import { DropdownValuesPopupService } from '../popups/popup.service';
 import { BenefitsService } from './benefits.service';
 

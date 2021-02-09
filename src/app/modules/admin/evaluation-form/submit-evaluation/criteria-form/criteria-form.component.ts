@@ -1,9 +1,9 @@
 import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
-import { InputBase } from '@sharedComponents/form-inputs/input-base';
-import { TextBox } from '@sharedComponents/form-inputs/components/text-box/text-box';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
-import { InputsGeneratorService } from '@sharedComponents/form-inputs/services/inputs-generator.service';
-import { Counter } from '@sharedComponents/form-inputs/components/counter/counter';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 
 @Component({
 	selector: 'hyr-criteria-form',

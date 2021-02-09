@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { apiPaths } from 'src/app/shared/api-paths';
-import { FilterOptions, GendersList } from 'src/app/shared/models/genders.model';
+import { FilterOptions, GendersList } from '@shared/models/genders.model';
 
 @Injectable({
 	providedIn: 'root',

@@ -1,12 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { ModalComponent } from '@sharedComponents/modal/modal.component';
-import { PAGINATION_INITIALS, TOAST_DEFAULT_DELAY } from '@constants';
-import { Pagination } from 'src/app/shared/models/pagination.model';
-import { SalaryRangesList, SalaryRange, SalaryScaleLevel } from 'src/app/shared/models/salary-scale.model';
-import { TableColumn, TableRow } from 'src/app/shared/models/table.model';
-import { ToastService } from '@sharedServices/toast/toast.service';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { PAGINATION_INITIALS, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { Pagination } from '@shared/models/pagination.model';
+import { SalaryRangesList, SalaryRange, SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { TableColumn, TableRow } from '@shared/models/table.model';
+import { ToastService } from '@shared/services/toast/toast.service';
 import { SalaryScaleService } from '../service/salary-scale.service';
 import { SalaryRangeService } from './salary-range.service';
 import { SubmitSalaryRangeComponent } from './submit-salary-range/submit-salary-range.component';

@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { EmailTemplate } from '@models/email-templates';
+import { EmailTemplate } from '@shared/models/email-templates';
 
 @Component({
 	selector: 'hyr-email-template-preview',

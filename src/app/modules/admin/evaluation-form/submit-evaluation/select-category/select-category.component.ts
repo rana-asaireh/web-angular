@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
-import { InputsGeneratorService } from '@sharedComponents/form-inputs/services/inputs-generator.service';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
-import { Checkbox } from '@sharedComponents/form-inputs/components/checkbox/checkbox';
+import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { CategoriesService } from './categories.service';
 

@@ -2,8 +2,8 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { apiPaths } from 'src/app/shared/api-paths';
-import { FilterOptions } from 'src/app/shared/models/countries-and-cities.model';
-import { UniversitiesList } from 'src/app/shared/models/universities.model';
+import { FilterOptions } from '@shared/models/countries-and-cities.model';
+import { UniversitiesList } from '@shared/models/universities.model';
 
 @Injectable({
 	providedIn: 'root',

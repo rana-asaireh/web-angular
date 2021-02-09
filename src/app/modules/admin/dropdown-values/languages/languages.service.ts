@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { apiPaths } from 'src/app/shared/api-paths';
-import { FilterOptions, LanguagesList } from 'src/app/shared/models/languages.model';
+import { FilterOptions, LanguagesList } from '@shared/models/languages.model';
 
 @Injectable({
 	providedIn: 'root',

@@ -1,12 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { SalaryScaleService } from '../../service/salary-scale.service';
 import { treeParser } from '../../../../../../shared/utilities/tree-parser';
-import { ScaleLevel, ScaleUnit } from '@models/salary-scale';
-import { ToastService } from '@sharedServices/toast/toast.service';
+import { ScaleLevel, ScaleUnit } from '@shared/models/salary-scale';
+import { ToastService } from '@shared/services/toast/toast.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { ModalComponent } from '@sharedComponents/modal/modal.component';
+import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
-import { TOAST_DEFAULT_DELAY } from '@constants';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { combineLatest } from 'rxjs';
 import { SalaryScaleUnitsSubmitComponent } from './salary-scale-units-submit/salary-scale-units-submit.component';
 

@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Router } from '@angular/router';
-import { LeftNavChild, LeftNavItem } from 'src/app/shared/models/left-nav.model';
+import { LeftNavChild, LeftNavItem } from '@shared/models/left-nav.model';
 
 @Component({
 	selector: 'hyr-left-nav-child',

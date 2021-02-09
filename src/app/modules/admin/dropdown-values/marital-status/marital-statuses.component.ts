@@ -6,10 +6,10 @@ import {
 	DROPDOWN_VALUES_SECTION_TYPES,
 	PAGINATION_INITIALS,
 	TOAST_DEFAULT_DELAY,
-} from '@constants';
-import { MaritalStatusesList } from 'src/app/shared/models/marital.model';
-import { Pagination } from 'src/app/shared/models/pagination.model';
-import { ToastService } from '@sharedServices/toast/toast.service';
+} from '@shared/constants';
+import { MaritalStatusesList } from '@shared/models/marital.model';
+import { Pagination } from '@shared/models/pagination.model';
+import { ToastService } from '@shared/services/toast/toast.service';
 import { DropdownValuesPopupService } from '../popups/popup.service';
 import { MaritalStatusesService } from './marital-statuses.service';
 

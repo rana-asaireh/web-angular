@@ -1,15 +1,15 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
-import { Pagination } from 'src/app/shared/models/pagination.model';
-import { ToastService } from '@sharedServices/toast/toast.service';
+import { Pagination } from '@shared/models/pagination.model';
+import { ToastService } from '@shared/services/toast/toast.service';
 import {
 	DROPDOWN_VALUES_SECTIONS_ROUTES,
 	DROPDOWN_VALUES_SECTION_TYPES,
 	PAGINATION_INITIALS,
 	TOAST_DEFAULT_DELAY,
-} from '@constants';
-import { GendersList } from '../../../../shared/models/genders.model';
+} from '@shared/constants';
+import { GendersList } from '@shared/models/genders.model';
 import { DropdownValuesPopupService } from '../popups/popup.service';
 import { GendersService } from './genders.service';
 

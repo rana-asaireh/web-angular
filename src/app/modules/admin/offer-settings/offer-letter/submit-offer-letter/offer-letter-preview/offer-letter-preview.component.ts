@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { OfferLetter } from '@models/offer-letter';
+import { OfferLetter } from '@shared/models/offer-letter';
 
 @Component({
 	selector: 'hyr-offer-letter-preview',
