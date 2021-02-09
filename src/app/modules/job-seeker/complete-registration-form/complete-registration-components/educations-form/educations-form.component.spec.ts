@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { RegistrationFormComponent } from './registration-form.component';
+import { EducationsFormComponent } from './educations-form.component';
 
-describe('RegistrationFormComponent', () => {
-	let component: RegistrationFormComponent;
-	let fixture: ComponentFixture<RegistrationFormComponent>;
+describe('EducationsFormComponent', () => {
+	let component: EducationsFormComponent;
+	let fixture: ComponentFixture<EducationsFormComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [RegistrationFormComponent],
+			declarations: [EducationsFormComponent],
 		}).compileComponents();
 	});
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(RegistrationFormComponent);
+		fixture = TestBed.createComponent(EducationsFormComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});

@@ -13,6 +13,7 @@ export class LeftNavComponent implements OnInit {
 	leftNavSections: LeftNavItem[] = [];
 	activeSection: LeftNavItem | null = null;
 	isMenuCollapsed = true;
+	userType = '';
 	@ViewChild('nav') ngbNav: any;
 
 	constructor(
@@ -32,6 +33,9 @@ export class LeftNavComponent implements OnInit {
 				}
 			}
 		});
+
+		// get user type
+		this.userType = this.currentUserService.getUserType();
 	}
 
 	getSelectedSection(leftNav: any, currentRout: string): any {

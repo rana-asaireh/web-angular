@@ -104,6 +104,10 @@ export class CurrentUserService {
 		this.userData.next(userData);
 	}
 
+	getUserType(): string {
+		return this.getUserData()?.user.type;
+	}
+
 	// remove user data from storage
 	removeUserData(): void {
 		this.localStorageService.removeLocalStorageItem('user');

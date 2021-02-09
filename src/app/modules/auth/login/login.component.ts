@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from '../auth.service';
 import { Router } from '@angular/router';
+import { CurrentUserService } from '../../../shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-login',
@@ -11,7 +12,11 @@ export class LoginComponent implements OnInit {
 	isLoading = false;
 	errorMsg = '';
 
-	constructor(private authService: AuthService, private router: Router) {}
+	constructor(
+		private authService: AuthService,
+		private router: Router,
+		private currentUserService: CurrentUserService,
+	) {}
 
 	ngOnInit(): void {}
 
@@ -22,7 +27,18 @@ export class LoginComponent implements OnInit {
 		this.authService.login(loginData).subscribe(
 			() => {
 				this.isLoading = false;
-				this.router.navigate(['/admin/users']);
+
+				// get user type
+				const userType = this.currentUserService.getUserType();
+
+				switch (userType) {
+					case 'Admin':
+						this.router.navigate(['/admin/users']);
+						break;
+					case 'jobseeker':
+						this.router.navigate(['/job-seeker']);
+						break;
+				}
 			},
 			error => {
 				this.isLoading = false;

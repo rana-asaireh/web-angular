@@ -44,7 +44,12 @@
 		</li>
 	</ul>
 
-	<div class="bg-body text-body sub-nav overflow-y-auto" [ngClass]="{ expanded: !isMenuCollapsed }">
+	<div
+		class="bg-body text-body sub-nav overflow-y-auto"
+		[ngClass]="{ expanded: !isMenuCollapsed }"
+		[ngStyle]="{ width: userType === 'Admin' ? '410px' : '' }"
+		*ngIf="userType === 'Admin'"
+	>
 		<span
 			class="material-icons align-items-center justify-content-center cursor-pointer menu-collapsed-button"
 			(click)="isMenuCollapsed = !isMenuCollapsed"
