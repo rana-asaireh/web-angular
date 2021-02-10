@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { CategoriesService } from '../select-category/categories.service';
-import { ALERT_TYPES } from '../../../../../shared/components/alert/alert.component';
+import { ALERT_TYPES } from '@shared/components/alert/alert.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { StandardEvaluationFormComponent } from '../../standard-evaluation/standard-evaluation-form/standard-evaluation-form.component';
 

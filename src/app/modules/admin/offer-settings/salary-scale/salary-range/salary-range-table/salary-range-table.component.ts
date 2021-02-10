@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { TableColumn, TableRow } from 'src/app/shared/models/table.model';
+import { TableColumn, TableRow } from '@shared/models/table.model';
 
 @Component({
 	selector: 'hyr-salary-range-table',

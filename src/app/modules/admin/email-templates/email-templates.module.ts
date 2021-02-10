@@ -5,7 +5,7 @@ import { EmailTemplatesRoutingModule } from './email-templates-routing.module';
 import { TemplatesContainerComponent } from './templates-container/templates-container.component';
 import { SideMenuComponent } from './templates-container/side-menu/side-menu.component';
 import { EditorFormComponent } from './templates-container/editor-form/editor-form.component';
-import { SharedModule } from '../../../shared/shared.module';
+import { SharedModule } from '@shared/shared.module';
 import { ReactiveFormsModule } from '@angular/forms';
 import { EmailTemplatePreviewComponent } from './email-template-preview/email-template-preview.component';
 

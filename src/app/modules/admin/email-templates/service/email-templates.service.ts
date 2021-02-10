@@ -1,9 +1,9 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { apiPaths } from '../../../../shared/api-paths';
+import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
-import { EmailTemplate } from '../../../../shared/models/email-templates';
+import { EmailTemplate } from '@shared/models/email-templates';
 
 @Injectable({
 	providedIn: 'root',

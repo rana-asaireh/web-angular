@@ -1,8 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { apiPaths } from 'src/app/shared/api-paths';
-import { FilterOptions, FunctionalAreasList } from 'src/app/shared/models/functional-areas.model';
+import { apiPaths } from '@shared/api-paths';
+import { FilterOptions, FunctionalAreasList } from '@shared/models/functional-areas.model';
 
 @Injectable({
 	providedIn: 'root',

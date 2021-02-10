@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ThemeService } from './theme.service';
-import { Theme } from '../../../../shared/models/theme.model';
+import { Theme } from '@shared/models/theme.model';
 import { FormGroup } from '@angular/forms';
 
 @Component({
@@ -16,15 +16,12 @@ export class ThemeComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 
 	constructor(private themeService: ThemeService) {
-		this.themeService.getTheme().subscribe(
-			(data: Theme) => {
-				this.theme = data;
-			}
-		);
+		this.themeService.getTheme().subscribe((data: Theme) => {
+			this.theme = data;
+		});
 	}
 
-	ngOnInit(): void {
-	}
+	ngOnInit(): void {}
 
 	onSubmit(themeData: any): void {
 		this.isLoading = true;
@@ -32,10 +29,10 @@ export class ThemeComponent implements OnInit {
 		this.errorMsg = '';
 
 		// get the default already added logo if not updated
-		themeData.fileName = (themeData.logo ? themeData.logo : this.theme?.logo)
+		themeData.fileName = themeData.logo ? themeData.logo : this.theme?.logo;
 
 		this.themeService.updateTheme(themeData).subscribe(
-			(data) => {
+			data => {
 				this.isLoading = false;
 				this.successMsg = 'settings.theme.theme_updated_successfully';
 				this.theme = data;

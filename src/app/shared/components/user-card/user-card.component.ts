@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { CurrentUserService } from 'src/app/shared/services/current-user/current-user.service';
-import { DEFAULT_USER_LOGO_CLASS } from '../../constants';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants';
 import { User } from '../../models/user.model';
 import { properCase, removeNonWord } from '../../utilities/string';
 

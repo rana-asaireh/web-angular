@@ -1,16 +1,16 @@
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
-import { Dropdown } from 'src/app/shared/components/form-inputs/components/dropdown/dropdown';
-import { TextBox } from 'src/app/shared/components/form-inputs/components/text-box/text-box';
-import { InputBase } from 'src/app/shared/components/form-inputs/input-base';
-import { InputsGeneratorService } from 'src/app/shared/components/form-inputs/services/inputs-generator.service';
+import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
+import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { UsersService } from '../services/users.service';
-import { Role, User } from 'src/app/shared/models/user.model';
-import { PhoneInput } from 'src/app/shared/components/form-inputs/components/phone-input/phone-input';
+import { Role, User } from '@shared/models/user.model';
+import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
 import { HttpErrorResponse } from '@angular/common/http';
-import { ALERT_TYPES } from 'src/app/shared/components/alert/alert.component';
+import { ALERT_TYPES } from '@shared/components/alert/alert.component';
 type actionType = 'edit' | 'create';
 
 @Component({

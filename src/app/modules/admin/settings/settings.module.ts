@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ThemeComponent } from './theme/theme.component';
-import { SharedModule } from '../../../shared/shared.module';
+import { SharedModule } from '@shared/shared.module';
 import { ReactiveFormsModule } from '@angular/forms';
 import { InputColorComponent } from './theme/input-color/input-color.component';
 import { ThemeFormComponent } from './theme/theme-form/theme-form.component';
