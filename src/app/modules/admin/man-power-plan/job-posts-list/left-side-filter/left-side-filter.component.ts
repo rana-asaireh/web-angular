@@ -2,6 +2,7 @@ import { Component, OnInit, Input } from '@angular/core';
 import { OrgStructureService } from '../../../org-structure/service/org-structure.service';
 import { OrgStructureUnitsService } from '../../../org-structure/org-structure-units/services/org-structure-units.service';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
+import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { FormGroup } from '@angular/forms';
 
@@ -17,6 +18,27 @@ export class LeftSideFilterComponent implements OnInit {
 	units: any[] = [];
 	checkboxes: any[] = [];
 
+	datePublishedFrom = new Datepicker({
+		key: 'datePublishedFrom',
+		label: '',
+		value: '',
+		placeholder: 'From',
+		config: {
+			hideTopLabel: true,
+			classes: 'mx-1',
+		},
+	});
+	datePublishedTo = new Datepicker({
+		key: 'datePublishedTo',
+		label: '',
+		value: '',
+		placeholder: 'To',
+		config: {
+			hideTopLabel: true,
+			classes: 'mx-1',
+		},
+	});
+
 	constructor(
 		private orgStructureService: OrgStructureService,
 		private orgStructureUnitsService: OrgStructureUnitsService,
@@ -25,6 +47,11 @@ export class LeftSideFilterComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.loadOrgStructure();
+		this.formGroup.addControl('datePublishedTo', this.inputsGenerator.generateFormControl(this.datePublishedTo));
+		this.formGroup.addControl(
+			'datePublishedFrom',
+			this.inputsGenerator.generateFormControl(this.datePublishedFrom),
+		);
 	}
 
 	loadOrgStructure(): void {
