@@ -6,12 +6,13 @@ import { ResetPasswordComponent } from './reset-password/reset-password.componen
 
 const routes: Routes = [
 	{ path: '', component: LoginComponent },
+	{ path: ':confirmation-token', component: LoginComponent },
 	{ path: 'forget-password', component: ForgetPasswordComponent },
 	{ path: 'reset-password/:id/:token', component: ResetPasswordComponent },
 ];
 
 @NgModule({
 	imports: [RouterModule.forChild(routes)],
-	exports: [RouterModule]
+	exports: [RouterModule],
 })
-export class AuthRoutingModule { }
+export class AuthRoutingModule {}

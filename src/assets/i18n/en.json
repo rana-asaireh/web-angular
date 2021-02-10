@@ -12,7 +12,8 @@
 		"sign_in": "Sign In",
 		"cancel": "Cancel",
 		"dont_have_account": "Don't have an account?",
-		"sign_up": "Sign up"
+		"sign_up": "Sign up",
+		"confirmation_success": "your account has been confirmed successfully"
 	},
 	"settings": {
 		"admin.users.create_label": "Create Users",

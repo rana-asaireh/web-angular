@@ -91,4 +91,12 @@ export class AuthService {
 				}),
 			);
 	}
+
+	/**
+	 * Submit a request to confirm account
+	 * @return Observable
+	 */
+	confirmAccount(confirmationToken: string): Observable<any> {
+		return this.http.get(apiPaths.auth.confirmation.replace('{id}', confirmationToken));
+	}
 }
