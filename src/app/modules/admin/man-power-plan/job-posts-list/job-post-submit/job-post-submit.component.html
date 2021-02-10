@@ -1,0 +1,19 @@
+<div class="modal-header border-0">
+	<h5 class="modal-title m-auto" id="modal-title">
+		{{ 'man_power_plan.add_budgeted_vacancy' | translate }}
+	</h5>
+</div>
+<div class="modal-body">
+	<hyr-job-post-submit-form [form]="form"></hyr-job-post-submit-form>
+</div>
+<div class="modal-footer justify-content-center border-0 py-3">
+	<hyr-button
+		type="button"
+		classes="btn btn-outline-primary"
+		(clicked)="activeModal.dismiss(false)"
+		label="others.cancel"
+	>
+	</hyr-button>
+	<hyr-button type="button" ngbAutofocus classes="btn btn-primary" (clicked)="closeModal()" label="others.ok">
+	</hyr-button>
+</div>

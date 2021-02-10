@@ -328,5 +328,13 @@
 	"page_not_found": {
 		"head": "عفوا هذه الصفحة غير موجودة",
 		"body": "الصفحة التي تبحث عنها غير موجودة"
+	},
+	"man_power_plan": {
+		"budgeted_vacancies": "Budgeted Vacancies",
+		"published_jobs": "Published Jobs",
+		"job_requisitions": "Job Requisitions",
+		"add_budgeted_vacancies": "Add Budgeted Vacancies",
+		"job_title": "Job Title",
+		"org_structure": "Organization Structure"
 	}
 }

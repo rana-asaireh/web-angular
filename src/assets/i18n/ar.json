@@ -257,7 +257,6 @@
 			"internal_benchmarking_export": "تصدير",
 			"upload_csv_file": "تحميل ملف",
 			"close": "إغلاق"
-
 		}
 	},
 	"forget_password": {
@@ -314,5 +313,10 @@
 		"body": "Sorry but the page you are looking for does not exist, have been removed. name changed or is temporarily unavailable"
 	},
 	"landing": {},
-	"page": {}
+	"page": {},
+	"man_power_plan": {
+		"budgeted_vacancies": "Budgeted Vacancies",
+		"published_jobs": "Published Jobs",
+		"job_requisitions": "Job Requisitions"
+	}
 }
