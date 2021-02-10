@@ -1,13 +1,13 @@
 import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
-import { Counter } from 'src/app/shared/components/form-inputs/components/counter/counter';
-import { Dropdown } from 'src/app/shared/components/form-inputs/components/dropdown/dropdown';
-import { InputBase } from 'src/app/shared/components/form-inputs/input-base';
-import { InputsGeneratorService } from 'src/app/shared/components/form-inputs/services/inputs-generator.service';
-import { OFFER_REQUISITION_TYPE } from 'src/app/shared/constants';
-import { OfferRequisition } from 'src/app/shared/models/offer-requisition.model';
-import { User } from 'src/app/shared/models/user.model';
-import { FullNamePipe } from 'src/app/shared/pipes/full-name.pipe';
+import { Counter } from '@shared/components/form-inputs/components/counter/counter';
+import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { OFFER_REQUISITION_TYPE } from '@shared/constants';
+import { OfferRequisition } from '@shared/models/offer-requisition.model';
+import { User } from '@shared/models/user.model';
+import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 
 @Component({
 	selector: 'hyr-offer-requisition-submit-form',

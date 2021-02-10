@@ -1,17 +1,17 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { ADMIN_ROLES, PAGINATION_INITIALS } from 'src/app/shared/constants';
-import { Pagination } from 'src/app/shared/models/pagination.model';
+import { ADMIN_ROLES, PAGINATION_INITIALS } from '@shared/constants';
+import { Pagination } from '@shared/models/pagination.model';
 
 import { TranslateService } from '@ngx-translate/core';
-import { ALERT_TYPES } from 'src/app/shared/components/alert/alert.component';
+import { ALERT_TYPES } from '@shared/components/alert/alert.component';
 
 import { Router } from '@angular/router';
 import { OfferLetterService } from '../service/offer-letter.service';
 
-import { CurrentUserService } from '../../../../../shared/services/current-user/current-user.service';
-import { OfferLetters } from '../../../../../shared/models/offer-letter';
-import { ModalComponent } from '../../../../../shared/components/modal/modal.component';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { OfferLetters } from '@shared/models/offer-letter';
+import { ModalComponent } from '@shared/components/modal/modal.component';
 import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({

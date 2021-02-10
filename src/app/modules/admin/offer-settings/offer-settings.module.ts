@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { SharedModule } from '../../../shared/shared.module';
+import { SharedModule } from '@shared/shared.module';
 import { OfferSettingsRoutingModule } from './offer-settings-routing.module';
 import { SubmitOfferLetterComponent } from './offer-letter/submit-offer-letter/submit-offer-letter.component';
 import { SubmitOfferLetterFormComponent } from './offer-letter/submit-offer-letter/submit-offer-letter-form/submit-offer-letter-form.component';

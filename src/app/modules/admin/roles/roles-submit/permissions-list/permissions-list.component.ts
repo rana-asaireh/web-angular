@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { AbstractControl, FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
-import { Checkbox } from 'src/app/shared/components/form-inputs/components/checkbox/checkbox';
-import { InputsGeneratorService } from 'src/app/shared/components/form-inputs/services/inputs-generator.service';
+import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { RolesService } from '../../services/roles.service';
 
 @Component({

@@ -1,10 +1,10 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { apiPaths } from 'src/app/shared/api-paths';
-import { FilterOptions } from 'src/app/shared/models/salary-scale';
-import { SalaryRange, SalaryScaleLevel } from 'src/app/shared/models/salary-scale.model';
-import { removeSpaces } from 'src/app/shared/utilities/string';
+import { apiPaths } from '@shared/api-paths';
+import { FilterOptions } from '@shared/models/salary-scale';
+import { SalaryRange, SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { removeSpaces } from '@shared/utilities/string';
 
 @Injectable({
 	providedIn: 'root',

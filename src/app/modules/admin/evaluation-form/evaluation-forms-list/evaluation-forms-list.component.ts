@@ -1,11 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { PAGINATION_INITIALS } from 'src/app/shared/constants';
-import { EvaluationForm, EvaluationForms } from 'src/app/shared/models/evaluation-forms.model';
-import { Pagination } from 'src/app/shared/models/pagination.model';
-import { ModalComponent } from 'src/app/shared/components/modal/modal.component';
+import { PAGINATION_INITIALS } from '@shared/constants';
+import { EvaluationForm, EvaluationForms } from '@shared/models/evaluation-forms.model';
+import { Pagination } from '@shared/models/pagination.model';
+import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
-import { ALERT_TYPES } from 'src/app/shared/components/alert/alert.component';
+import { ALERT_TYPES } from '@shared/components/alert/alert.component';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { EvaluationFormService } from '../service/evaluation-form.service';
