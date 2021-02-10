@@ -190,6 +190,13 @@ export class LeftNavService {
 					},
 				],
 			},
+			{
+				section: 'man_power_plane',
+				id: '2',
+				icon: '<span class="material-icons">work_outline</span>',
+				children: [],
+				link: '/admin/man-power-plan',
+			},
 		];
 	}
 }
