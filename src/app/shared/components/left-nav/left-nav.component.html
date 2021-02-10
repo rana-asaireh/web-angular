@@ -15,7 +15,12 @@
 			</span>
 		</li>
 		<ng-container *ngFor="let section of leftNavSections; index as i">
-			<li [ngbNavItem]="section.id" *ngIf="section.icon" (click)="isMenuCollapsed = !isMenuCollapsed">
+			<li
+				[ngbNavItem]="section.id"
+				*ngIf="section.icon"
+				(click)="isMenuCollapsed = !isMenuCollapsed"
+				class="mt-3"
+			>
 				<a
 					ngbNavLink
 					[routerLink]="section.children && section.children.length ? null : section.link"

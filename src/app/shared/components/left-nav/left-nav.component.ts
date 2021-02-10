@@ -23,6 +23,10 @@ export class LeftNavComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.leftNavSections = this.leftNavService.getLeftNavSections();
+		const activeSection = this.getSelectedSection(this.leftNavSections, location.pathname);
+		if (activeSection) {
+			this.activeSection = activeSection;
+		}
 		this.router.events.subscribe((event: Event) => {
 			if (event instanceof NavigationEnd) {
 				// here we need to search for which parent to select
