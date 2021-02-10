@@ -9,6 +9,7 @@ export const apiPaths = {
 		forgetPassword: environment.apiPath + '/users/forget-password/',
 		restPassword: environment.apiPath + '/users/{id}/reset-password?token={token}',
 		refreshToken: environment.apiPath + '/auth/refresh-token',
+		signupJobseeker: environment.apiPath + '/jobseekers',
 	},
 	admin: {
 		users: {

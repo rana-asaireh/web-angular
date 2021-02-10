@@ -22,6 +22,23 @@
 		"dont_have_account": "لا تمتلك حساب؟",
 		"sign_up": "انشىء حساب جديد"
 	},
+	"signup": {
+		"first_name": "الاسم الاول",
+		"first_name_placeholder": "ادخل الاسم الاول",
+		"last_name": "الاسم الاخير",
+		"last_name_placeholder": "ادخل الاسم الاخير",
+		"email": "البريد الالكتروني",
+		"email_placeholder": "ادخل البريد الالكتروني",
+		"password": "كلمة المرور",
+		"password_placeholder": "ادخل كلمة المرور",
+		"confirm_password": "تأكيد كلمة المرور",
+		"confirm_password_placeholder": "أدخل تأكيد كلمة المرور",
+		"heading_label": "سجّل كباحث عن عمل",
+		"signup": "تسجيل",
+		"already_have_account": "هل لديك حساب مسبقًا ؟",
+		"cancel": "إلغاء",
+		"created_successfully": "تم إنشاء حسابك بنجاح، يرجى تفقّد بريدك الالكتروني لتفعيل الحساب"
+	},
 	"settings": {
 		"admin.users.create_label": "أضف مستخدم",
 		"admin.users.create_button": "أضف الآن",

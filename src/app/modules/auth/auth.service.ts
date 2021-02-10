@@ -91,4 +91,12 @@ export class AuthService {
 				}),
 			);
 	}
+
+	/**
+	 * Submit a create jobseeker request
+	 * @return Observable
+	 */
+	signupJobseeker(params: {}): Observable<any> {
+		return this.http.post(apiPaths.auth.signupJobseeker, params);
+	}
 }
