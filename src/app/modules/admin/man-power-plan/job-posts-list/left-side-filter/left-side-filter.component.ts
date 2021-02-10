@@ -1,4 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
+import { OrgStructureService } from '../../../org-structure/service/org-structure.service';
+import { OrgStructureUnitsService } from '../../../org-structure/org-structure-units/services/org-structure-units.service';
+import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { FormGroup } from '@angular/forms';
 
 @Component({
 	selector: 'hyr-left-side-filter',
@@ -6,21 +11,83 @@ import { Component, OnInit } from '@angular/core';
 	styleUrls: ['./left-side-filter.component.scss'],
 })
 export class LeftSideFilterComponent implements OnInit {
-	levels = ['level1', 'level2', 'level3', 'level4'];
-	units = ['unit1', 'unit2', 'unit3', 'unit4'];
+	@Input() orgStructId = '6023ba10242daa0049bfccec';
+	formGroup: FormGroup = new FormGroup({});
+	levels: { name: string; id: string; units: any[] }[] = [];
+	units: any[] = [];
+	checkboxes: any[] = [];
 
-	constructor() {}
+	constructor(
+		private orgStructureService: OrgStructureService,
+		private orgStructureUnitsService: OrgStructureUnitsService,
+		private inputsGenerator: InputsGeneratorService,
+	) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.loadOrgStructure();
+	}
+
+	loadOrgStructure(): void {
+		this.orgStructureService.getItem(this.orgStructId).subscribe(
+			(data: any) => {
+				for (const level of data.levels) {
+					this.levels.push({ name: level.name, id: level._id, units: level.units });
+					this.checkboxes.push([]);
+				}
+				this.loadUnits();
+			},
+			error => {
+				console.log(error);
+			},
+		);
+	}
+
+	loadUnits(): void {
+		for (const levelIndex in this.levels) {
+			if (this.levels.hasOwnProperty(levelIndex)) {
+				for (const i in this.levels[levelIndex].units) {
+					if (this.levels[levelIndex].units.hasOwnProperty(i)) {
+						this.orgStructureUnitsService.getUnit(this.levels[levelIndex].units[i]).subscribe(
+							(data: any) => {
+								const unitObj = { name: data.name, id: data._id };
+								this.levels[levelIndex].units[i] = unitObj;
+								this.addCheckbox(unitObj, levelIndex);
+							},
+							error => {
+								console.log(error);
+							},
+						);
+					}
+				}
+			}
+		}
+	}
+
+	addCheckbox(unitObj: any, levelIndex: string): void {
+		const checkbox = new Checkbox({
+			key: unitObj.id,
+			label: '',
+			value: false,
+			config: {
+				hideTopLabel: true,
+			},
+		});
+		this.checkboxes[levelIndex].push(checkbox);
+		this.formGroup.addControl(unitObj.id, this.inputsGenerator.generateFormControl(checkbox));
+	}
 
 	log(event: any, id: string): void {
-		console.log(event);
-		console.log(id);
+		// console.log(event);
+		// console.log(id);
 		const x = document.getElementById(id) as HTMLElement;
 		if (event) {
 			x.innerHTML = '-';
 		} else {
 			x.innerHTML = '+';
 		}
+	}
+
+	submitSearch({ query }: any): void {
+		console.log(query);
 	}
 }
