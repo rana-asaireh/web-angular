@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { apiPaths } from 'src/app/shared/api-paths';
 import { CountriesList, FilterOptions } from 'src/app/shared/models/countries-and-cities.model';
+import { FilterStatusOptions } from '../../../../shared/models/user.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -10,7 +11,10 @@ import { CountriesList, FilterOptions } from 'src/app/shared/models/countries-an
 export class CountriesAndCitiesService {
 	constructor(private http: HttpClient) {}
 
-	getCountriesList(options: FilterOptions, type: string): Observable<CountriesList> {
+	getCountriesList(
+		options: FilterOptions = { page: 1, name: '', status: FilterStatusOptions.ALL },
+		type: string = '',
+	): Observable<CountriesList> {
 		return this.http.get<CountriesList>(
 			`${apiPaths.admin.dropdownValues.countries.list.replace('{type}', type)}&page=${options?.page || '1'}${
 				options.name ? '&name=' + encodeURIComponent(options.name) : ''
@@ -45,7 +49,11 @@ export class CountriesAndCitiesService {
 		);
 	}
 
-	getCitiesList(options: FilterOptions, countryId: string, type: string): Observable<CountriesList> {
+	getCitiesList(
+		countryId: string = '',
+		options: FilterOptions = { page: 1, name: '', status: FilterStatusOptions.ALL },
+		type: string = '',
+	): Observable<CountriesList> {
 		return this.http.get<CountriesList>(
 			`${apiPaths.admin.dropdownValues.cities.list
 				.replace('{country_id}', countryId)

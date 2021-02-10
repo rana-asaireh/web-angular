@@ -257,6 +257,22 @@
 		"confirm_not_match_password": "يجب أن يتطابق مع كلمة المرور",
 		"should_match": "يجب ان يطابق"
 	},
+	"job_seeker": {
+		"work_experiences": "",
+		"company": "",
+		"enter_company_name": "",
+		"title": "",
+		"enter_title": "",
+		"sector": "",
+		"country": "",
+		"city": "",
+		"start_date": "",
+		"end_date": "",
+		"to_date": "",
+		"role_and_responsibilities": "",
+		"select": "",
+		"add_new": ""
+	},
 	"others": {
 		"submit": "ارسال",
 		"update": "تحديث",

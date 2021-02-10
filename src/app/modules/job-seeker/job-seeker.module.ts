@@ -8,6 +8,8 @@ import { LanguagesFormComponent } from './complete-registration-form/complete-re
 import { SkillsFormComponent } from './complete-registration-form/complete-registration-components/skills-form/skills-form.component';
 import { WorkExperiencesFormComponent } from './complete-registration-form/complete-registration-components/work-experiences-form/work-experiences-form.component';
 import { EducationsFormComponent } from './complete-registration-form/complete-registration-components/educations-form/educations-form.component';
+import { ReactiveFormsModule } from '@angular/forms';
+import { SingleRegistrationFieldComponent } from './complete-registration-form/complete-registration-components/single-registration-field/single-registration-field.component';
 
 @NgModule({
 	declarations: [
@@ -16,7 +18,8 @@ import { EducationsFormComponent } from './complete-registration-form/complete-r
 		SkillsFormComponent,
 		WorkExperiencesFormComponent,
 		EducationsFormComponent,
+		SingleRegistrationFieldComponent,
 	],
-	imports: [CommonModule, JobSeekerRoutingModule, SharedModule],
+	imports: [CommonModule, JobSeekerRoutingModule, SharedModule, ReactiveFormsModule],
 })
 export class JobSeekerModule {}

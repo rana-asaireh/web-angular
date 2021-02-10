@@ -2,4 +2,14 @@
 	<div class="d-flex justify-content-end">
 		<hyr-wizard-number [steps]="wizardSteps"></hyr-wizard-number>
 	</div>
+
+	<form (ngSubmit)="onSubmit()" [formGroup]="formGroup">
+		<hyr-work-experiences-form [formGroup]="formGroup"> </hyr-work-experiences-form>
+
+		<!--		<div *ngFor='let field of fields'>-->
+		<!--			<hyr-single-registration-field [field]='field' [formGroup]='formGroup'></hyr-single-registration-field>-->
+		<!--		</div>-->
+
+		<hyr-button label="sunmit"> </hyr-button>
+	</form>
 </div>

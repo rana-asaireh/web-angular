@@ -24,6 +24,7 @@
 			*ngSwitchCase="'dropdown'"
 			[input]="input"
 			[form]="form"
+			(dropdownSearch)="onSearchDropDown($event)"
 			(dropdownChanged)="dropdownChanged.emit($event)"
 		>
 		</hyr-dropdown>

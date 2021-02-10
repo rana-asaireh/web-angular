@@ -12,6 +12,7 @@ export class DropdownComponent implements OnInit {
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() dropdownChanged = new EventEmitter<any>();
+	@Output() dropdownSearch = new EventEmitter<any>();
 
 	constructor() {
 		this.input = {
@@ -26,5 +27,10 @@ export class DropdownComponent implements OnInit {
 			config: {},
 		};
 	}
+
+	search(event: any): any {
+		this.dropdownSearch.emit(event);
+	}
+
 	ngOnInit(): void {}
 }

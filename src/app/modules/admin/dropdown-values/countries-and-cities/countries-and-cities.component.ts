@@ -103,12 +103,12 @@ export class CountriesAndCitiesComponent implements OnInit {
 			this.loading = true;
 			this.countriesAndCitiesService
 				.getCitiesList(
+					this.selectedCountry?._id,
 					{
 						page: this.citiesPagination.page,
 						name: this.citySearchQuery.name,
 						status: this.citySearchQuery.status,
 					},
-					this.selectedCountry?._id,
 					this.type,
 				)
 				.subscribe(
@@ -138,8 +138,8 @@ export class CountriesAndCitiesComponent implements OnInit {
 			this.loading = true;
 			this.countriesAndCitiesService
 				.getCitiesList(
-					{ page: event, name: this.citySearchQuery.name, status: this.citySearchQuery.status },
 					this.selectedCountry?._id,
+					{ page: event, name: this.citySearchQuery.name, status: this.citySearchQuery.status },
 					this.type,
 				)
 				.subscribe((res: CitiesList) => {

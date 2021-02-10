@@ -13,6 +13,7 @@ export class FormInputComponent implements OnInit, OnChanges {
 	@Output() textBoxUpdated = new EventEmitter<any>();
 	@Output() checkboxUpdated = new EventEmitter<any>();
 	@Output() dropdownChanged = new EventEmitter<any>();
+	@Output() dropDownSearch = new EventEmitter<any>();
 	@Output() increment = new EventEmitter<any>();
 	@Output() decrement = new EventEmitter<any>();
 	@Output() fileUpdated = new EventEmitter<any>();
@@ -59,6 +60,10 @@ export class FormInputComponent implements OnInit, OnChanges {
 
 	fileInputUpdated(event: any): void {
 		this.fileUpdated.emit(event);
+	}
+
+	onSearchDropDown(event: any): void {
+		this.dropDownSearch.emit(event);
 	}
 
 	ngOnInit(): void {}

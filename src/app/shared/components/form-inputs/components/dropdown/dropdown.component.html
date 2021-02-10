@@ -7,6 +7,8 @@
 		[ngClass]="input.config?.classes"
 		[selectableGroup]="true"
 		(change)="dropdownChanged.emit($event)"
+		[searchable]="input?.config?.isSearchable"
+		(search)="search($event)"
 		[readonly]="input?.config?.isReadOnly"
 	>
 		<ng-option [value]="''" [disabled]="true">{{ 'others.shared.select.placeholder' | translate }}</ng-option>

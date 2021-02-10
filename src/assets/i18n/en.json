@@ -235,6 +235,22 @@
 			"number_of_approvers": "Number of approvers"
 		}
 	},
+	"job_seeker": {
+		"work_experiences": "Work Experiences",
+		"company": "Company",
+		"enter_company_name": "Enter Company Name",
+		"title": "Title",
+		"enter_title": "Enter Title",
+		"sector": "Sector",
+		"country": "Country",
+		"city": "City",
+		"start_date": "Start Date",
+		"end_date": "End Date",
+		"to_date": "To Date",
+		"role_and_responsibilities": "Roles and Responsibilities",
+		"select": "Select",
+		"add_new": "Add New"
+	},
 	"others": {
 		"submit": "Submit",
 		"shared.modals.ok": "ok",
