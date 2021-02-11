@@ -1,29 +1,31 @@
-<div class="row my-4 p-4 bg-white light-shadow primary-radius">
+<div class="">
 	<label class="w-100">
 		<span class="text-headings">{{ 'job_seeker.languages' | translate }} </span>
 		<span class="gray-text fs-13">{{ 'job_seeker.languages_hint' | translate }}</span>
 	</label>
-	<div class="col-md-4 col-lg-3 px-0 mr-4" *ngFor="let language of languages.controls; let index = index">
-		<div class="form-group">
-			<div class="position-relative">
-				<hyr-form-input
-					[controlName]="'name'"
-					[input]="languageName"
-					[form]="languageGroup(index)"
-				></hyr-form-input>
-				<div class="position-absolute remove-btn">
-					<hyr-button
-						icon="delete"
-						classes="text-danger px-1 border-left"
-						(clicked)="removeLanguage(index)"
-					></hyr-button>
+	<div class="d-flex flex-row">
+		<div class="col-md-4 col-lg-3 px-0 mr-4" *ngFor="let language of languages.controls; let index = index">
+			<div class="form-group">
+				<div class="position-relative">
+					<hyr-form-input
+						[controlName]="'name'"
+						[input]="languageName"
+						[form]="languageGroup(index)"
+					></hyr-form-input>
+					<div class="position-absolute remove-btn">
+						<hyr-button
+							icon="delete"
+							classes="text-danger px-1 border-left"
+							(clicked)="removeLanguage(index)"
+						></hyr-button>
+					</div>
 				</div>
-			</div>
-			<div class="my-2">
-				<hyr-degree-level
-					[formGroup]="languageGroup(index)"
-					[groupIndex]="'language' + index"
-				></hyr-degree-level>
+				<div class="my-2">
+					<hyr-degree-level
+						[formGroup]="languageGroup(index)"
+						[groupIndex]="'language' + index"
+					></hyr-degree-level>
+				</div>
 			</div>
 		</div>
 	</div>

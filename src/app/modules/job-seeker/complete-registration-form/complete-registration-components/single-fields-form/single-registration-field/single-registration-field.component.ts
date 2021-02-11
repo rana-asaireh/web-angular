@@ -1,8 +1,8 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { SingleRegistrationFieldService } from './single-registration-field.service';
-import { InputBase } from '../../../../../shared/components/form-inputs/input-base';
+import { InputBase } from '../../../../../../shared/components/form-inputs/input-base';
 import { FormGroup } from '@angular/forms';
-import { InputsGeneratorService } from '../../../../../shared/components/form-inputs/services/inputs-generator.service';
+import { InputsGeneratorService } from '../../../../../../shared/components/form-inputs/services/inputs-generator.service';
 
 @Component({
 	selector: 'hyr-single-registration-field',
@@ -11,6 +11,7 @@ import { InputsGeneratorService } from '../../../../../shared/components/form-in
 })
 export class SingleRegistrationFieldComponent implements OnInit, OnChanges {
 	@Input() field: any;
+
 	@Input() formGroup: FormGroup = new FormGroup({});
 	InputSchema: InputBase = {
 		value: '',
@@ -32,8 +33,10 @@ export class SingleRegistrationFieldComponent implements OnInit, OnChanges {
 	ngOnInit(): void {}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		const keyLabel = Object.keys(changes?.field?.currentValue)[0];
+		const keyLabel = changes?.field?.currentValue.name;
+		console.log(changes?.field?.currentValue.name);
 		this.InputSchema = this.singleRegistrationFieldService.generateInputFieldSchema(keyLabel);
+		console.log(this.InputSchema);
 		this.formGroup.addControl(keyLabel, this.inputsGenerator.generateFormControl(this.InputSchema));
 	}
 }

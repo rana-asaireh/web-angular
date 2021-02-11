@@ -165,6 +165,9 @@ export const apiPaths = {
 			createScaleUnits: `${environment.apiPath}/salary-scale-units/`,
 		},
 	},
+	jobSeeker: {
+		getCompleteSignupSchema: environment.apiPath + '/jobseeker-registration-from/main',
+	},
 	files: {
 		upload: environment.apiPath + '/files/',
 		getFile: environment.apiPath + '/files?fileKey={file_key}',

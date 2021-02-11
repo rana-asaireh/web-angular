@@ -1,22 +1,48 @@
 <div class="p-4 min-vh-100">
 	<div class="d-flex justify-content-end">
-		<hyr-wizard-number [steps]="wizardSteps"></hyr-wizard-number>
+		<hyr-wizard-number [steps]="wizardSteps" (stepClicked)="activateStep($event)"></hyr-wizard-number>
 	</div>
 
 	<form (ngSubmit)="onSubmit()" [formGroup]="formGroup">
-		<hyr-previous-employee-form [formGroup]="formGroup"></hyr-previous-employee-form>
-		<!--		<div class='row'>-->
-		<!--			<div class="col-md-4 col-lg-3 my-2" *ngFor='let field of fields'>-->
-		<!--				<hyr-single-registration-field [field]='field' [formGroup]='formGroup'></hyr-single-registration-field>-->
-		<!--			</div>-->
-		<!--		</div>-->
-		<hyr-work-experiences-form [formGroup]="formGroup"></hyr-work-experiences-form>
-		<hyr-professional-experience-form [formGroup]="formGroup"></hyr-professional-experience-form>
+		<div
+			class="my-4 p-4 bg-white light-shadow primary-radius"
+			[class.d-none]="activeStep !== i"
+			*ngFor="let step of completeSignupSteps; index as i"
+		>
+			<div *ngIf="activeStep === i">
+				<div class="my-2 py-4 border-bottom" *ngFor="let section of step?.sections">
+					<div [ngSwitch]="section.label">
+						<h6>{{ 'job_seeker.' + section.label | translate }}</h6>
+						<div *ngSwitchCase="'personal_information'">
+							<hyr-single-fields-form [fields]="section.fields"></hyr-single-fields-form>
+						</div>
 
-		<hyr-languages-form [formGroup]="formGroup"></hyr-languages-form>
-		<hyr-skills-form [formGroup]="formGroup"></hyr-skills-form>
-		<hyr-education-form [formGroup]="formGroup"></hyr-education-form>
-		<hyr-driving-license-form [formGroup]="formGroup"></hyr-driving-license-form>
+						<hyr-work-experiences-form
+							[formGroup]="formGroup"
+							*ngSwitchCase="'work_experience'"
+						></hyr-work-experiences-form>
+
+						<hyr-professional-experience-form
+							[formGroup]="formGroup"
+							*ngSwitchCase="'professional_experience'"
+						></hyr-professional-experience-form>
+
+						<hyr-languages-form [formGroup]="formGroup" *ngSwitchCase="'languages'"></hyr-languages-form>
+						<hyr-skills-form [formGroup]="formGroup" *ngSwitchCase="'add_3_5_skills'"></hyr-skills-form>
+						<hyr-education-form
+							[formGroup]="formGroup"
+							*ngSwitchCase="'education_information'"
+						></hyr-education-form>
+						<hyr-driving-license-form
+							[formGroup]="formGroup"
+							*ngSwitchCase="'driving_license'"
+						></hyr-driving-license-form>
+						<div *ngSwitchCase="'visual_information'">visual_information</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
 		<hyr-button classes="btn btn-primary mt-5" label="submit"> </hyr-button>
 	</form>
 </div>

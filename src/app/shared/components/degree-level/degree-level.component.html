@@ -1,6 +1,6 @@
-<form class="d-flex flex-row" [formGroup]="formGroup">
-	<div *ngFor="let degreeValue of degreesValues; index as i" class="fs-14 mx-2">
-		<ngb-progressbar height="10px" [value]="getValue(degreeValue, degree.value)"></ngb-progressbar>
+<form class="row" [formGroup]="formGroup">
+	<div *ngFor="let degreeValue of degreesValues; index as i" class="col-md-4 fs-14 my-1">
+		<ngb-progressbar height="10px" [value]="getValue(degreeValue, degree.value)" class="mb-1"></ngb-progressbar>
 		<hyr-form-input
 			[input]="degree"
 			[form]="formGroup"

@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { ExperienceLevelsService } from '../../admin/dropdown-values/experience-levels/experience-levels.service';
-import { ExperienceLevel } from '../../../shared/models/experience-levels.model';
+import { CompleteRegistrationFormService } from './services/complete-registration-form.service';
+import { Step } from '../../../shared/models/wizard-step.model';
 
 @Component({
 	selector: 'hyr-complete-registration-form',
@@ -10,18 +10,14 @@ import { ExperienceLevel } from '../../../shared/models/experience-levels.model'
 })
 export class CompleteRegistrationFormComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
-	experiencesLevels: ExperienceLevel[] = [];
-	wizardSteps = [
-		{ isDisabled: false, isActive: true },
-		{ isDisabled: true, isActive: false },
-		{ isDisabled: true, isActive: false },
-	];
-
+	completeSignupSteps = [];
+	wizardSteps: Step[] = [];
+	activeStep = 1;
 	fields = [{ first_name: '' }, { last_name: '' }, { birth_date: '' }];
-	constructor(private experienceLevelsService: ExperienceLevelsService) {}
+	constructor(private completeRegistrationFormService: CompleteRegistrationFormService) {}
 
 	ngOnInit(): void {
-		// this.getWorkExperiencesList();
+		this.getSchemaList();
 	}
 
 	onSubmit(): void {
@@ -29,9 +25,34 @@ export class CompleteRegistrationFormComponent implements OnInit {
 		console.log(this.formGroup.value);
 	}
 
-	getWorkExperiencesList(): void {
-		this.experienceLevelsService.getExperienceLevelsList().subscribe((data: any) => {
-			this.experiencesLevels = data.docs;
+	getSchemaList(): any {
+		this.completeRegistrationFormService.getFormSchema().subscribe(data => {
+			console.log(data);
+			this.completeSignupSteps = data.steps;
+			this.wizardGenerator(data?.steps?.length);
 		});
+	}
+
+	// generate top wizard based on schema
+	wizardGenerator(stepsNumber: number): void {
+		for (let i = 0; i < stepsNumber; i++) {
+			// i !== 1
+			this.wizardSteps.push({ isDisabled: false, isActive: i === 0 });
+		}
+	}
+
+	activateStep(event: any): void {
+		console.log(event);
+		for (let i = 0; i < this.completeSignupSteps.length; i++) {
+			// i !== 1
+			if (i !== event.index) {
+				this.wizardSteps[i].isActive = false;
+			} else {
+				this.activeStep = i;
+				this.wizardSteps[i].isActive = true;
+			}
+			// this.wizardSteps.push({ isDisabled: false, isActive: i === event.index })
+		}
+		// this.wizardSteps[stepNumber].isActive = true;
 	}
 }

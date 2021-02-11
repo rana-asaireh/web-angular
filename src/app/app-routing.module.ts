@@ -14,6 +14,7 @@ const routes: Routes = [
 		children: [{ path: '', loadChildren: () => import('./modules/auth/auth.module').then(m => m.AuthModule) }],
 	},
 	{
+		// TODO:: should be accessed just by admin
 		path: 'admin',
 		component: AdminLayoutComponent,
 		canActivate: [AuthenticatedGuard],
@@ -41,6 +42,7 @@ const routes: Routes = [
 		],
 	},
 	{
+		// TODO:: should be accessed just by job seeker
 		path: 'job-seeker',
 		component: JobSeekerLayoutComponent,
 		canActivate: [AuthenticatedGuard],

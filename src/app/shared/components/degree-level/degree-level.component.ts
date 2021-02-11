@@ -44,6 +44,7 @@ export class DegreeLevelComponent implements OnInit, OnChanges {
 		if (selectedDegree === 'intermediate' && currentDegree !== 'expert') {
 			barValue = 100;
 		}
+
 		if (selectedDegree === 'beginner' && currentDegree !== 'intermediate' && currentDegree !== 'expert') {
 			barValue = 100;
 		}
