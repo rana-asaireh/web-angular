@@ -93,7 +93,15 @@ export class AuthService {
 	}
 
 	/**
-	 * Submit a create jobseeker request
+	 * Submit a request to confirm account
+	 * @return Observable
+	 */
+	confirmAccount(confirmationToken: string): Observable<any> {
+		return this.http.get(apiPaths.auth.confirmation.replace('{id}', confirmationToken));
+	}
+
+	/**
+	 *  Submit a create jobseeker request
 	 * @return Observable
 	 */
 	signupJobseeker(params: {}): Observable<any> {

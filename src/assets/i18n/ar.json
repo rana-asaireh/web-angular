@@ -20,7 +20,8 @@
 		"sign_in": "تسجيل دخول",
 		"cancel": "الغاء",
 		"dont_have_account": "لا تمتلك حساب؟",
-		"sign_up": "انشىء حساب جديد"
+		"sign_up": "انشىء حساب جديد",
+		"confirmation_success": "تم تفعيل حسابك بنجاح"
 	},
 	"signup": {
 		"first_name": "الاسم الاول",
