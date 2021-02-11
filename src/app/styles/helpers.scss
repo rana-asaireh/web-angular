@@ -90,3 +90,9 @@ ngb-pagination {
 		opacity: ($i * 0.2);
 	}
 }
+
+.hide-label {
+	label {
+		display: none;
+	}
+}

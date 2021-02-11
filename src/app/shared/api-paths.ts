@@ -143,7 +143,7 @@ export const apiPaths = {
 			deleteUnit: `${environment.apiPath}/org-structure-units/{unit_id}`,
 			updateUnit: `${environment.apiPath}/org-structure-units/{unit_id}`,
 			levelUnits: `${environment.apiPath}/org-structure-level/units`,
-			hiringManagers: `${environment.apiPath}/admins`,
+			admins: `${environment.apiPath}/admins`,
 			parentLevelUnits: `${environment.apiPath}/org-structure-units/unit-parents/{level_id}`,
 		},
 		offerSettings: {

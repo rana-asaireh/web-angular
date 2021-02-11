@@ -30,8 +30,8 @@ export class OrgStructureUnitsService {
 				}),
 			);
 	}
-	getHiringManager(limit?: number): Observable<any> {
-		return this.http.get(`${apiPaths.admin.orgStructure.hiringManagers}?limit=${limit}`).pipe(
+	getAdmins(limit?: number): Observable<any> {
+		return this.http.get(`${apiPaths.admin.orgStructure.admins}?limit=${limit}`).pipe(
 			map((response: any) => {
 				return response;
 			}),

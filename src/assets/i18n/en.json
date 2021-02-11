@@ -335,6 +335,10 @@
 		"job_requisitions": "Job Requisitions",
 		"add_budgeted_vacancies": "Add Budgeted Vacancies",
 		"job_title": "Job Title",
-		"org_structure": "Organization Structure"
+		"org_structure": "Organization Structure",
+		"add_budgeted_vacancy": "Add Budgeted Vacancy",
+		"hiring_managers": "Hiring Managers",
+		"approvers": "Approvers",
+		"recruiters": "Recruiters"
 	}
 }
