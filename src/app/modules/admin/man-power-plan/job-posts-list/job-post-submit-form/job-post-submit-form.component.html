@@ -25,7 +25,11 @@
 					[input]="orgStructureLevelSchemas[i]"
 					[form]="orgStructureLevelControlLevels"
 					classes="mb-3"
-					(dropdownChanged)="onOrgStructureLevelChanged(i)"
+					(dropdownChanged)="
+						selectedOrgStructure &&
+							selectedOrgStructure.levels &&
+							onOrgStructureLevelChanged(selectedOrgStructure.levels[i])
+					"
 				></hyr-form-input>
 			</div>
 		</div>
@@ -71,13 +75,12 @@
 							[input]="orgStructureLevelApproverSchemas[i]"
 							[form]="orgStructureLevelControlLevelApprover"
 							classes="mb-3 hide-label"
-							(dropdownChanged)="onOrgStructureLevelChanged(i)"
 						></hyr-form-input>
 					</div>
 				</div>
 			</div>
 		</div>
-		<div class="col-md-4">
+		<div class="col-md-4 d-flex flex-column">
 			<label class="text-headings border-bottom">
 				{{ 'man_power_plan.recruiters' | translate }}
 			</label>

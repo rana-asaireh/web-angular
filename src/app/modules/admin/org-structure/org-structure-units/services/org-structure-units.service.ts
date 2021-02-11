@@ -5,6 +5,7 @@ import { map } from 'rxjs/operators';
 import { apiPaths } from '@shared/api-paths';
 import { Unit } from '@shared/models/org-structure';
 import { treeParser } from '@shared/utilities/tree-parser';
+import { AdminsList } from '@shared/models/admin.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -30,7 +31,7 @@ export class OrgStructureUnitsService {
 				}),
 			);
 	}
-	getAdmins(limit?: number): Observable<any> {
+	getAdmins(limit?: number): Observable<AdminsList> {
 		return this.http.get(`${apiPaths.admin.orgStructure.admins}?limit=${limit}`).pipe(
 			map((response: any) => {
 				return response;

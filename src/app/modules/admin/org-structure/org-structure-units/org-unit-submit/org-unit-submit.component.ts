@@ -3,7 +3,7 @@ import { NgForm } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
-import { HiringManagerDocs, OrgStructure } from '@shared/models/org-structure';
+import { OrgStructure } from '@shared/models/org-structure';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { OrgStructureUnitsService } from '../services/org-structure-units.service';
 
@@ -15,7 +15,7 @@ import { OrgStructureUnitsService } from '../services/org-structure-units.servic
 export class OrgUnitSubmitComponent implements OnInit {
 	modal: NgbActiveModal;
 	form: NgForm | null = null;
-	hiringManagersList: HiringManagerDocs[] | null = null;
+	hiringManagersList: any;
 	parentUintList: any;
 	loading = false;
 	// should be passed from caller

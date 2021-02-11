@@ -4,7 +4,13 @@
 	</h5>
 </div>
 <div class="modal-body">
-	<hyr-job-post-submit-form [form]="form"></hyr-job-post-submit-form>
+	<hyr-job-post-submit-form
+		[form]="form"
+		[salaryScaleLevels]="salaryScaleLevels"
+		[salaryScaleUnits]="salaryScaleUnits"
+		[orgStructureList]="orgStructureList"
+		[adminList]="adminList"
+	></hyr-job-post-submit-form>
 </div>
 <div class="modal-footer justify-content-center border-0 py-3">
 	<hyr-button
