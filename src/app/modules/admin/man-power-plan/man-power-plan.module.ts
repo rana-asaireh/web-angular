@@ -6,10 +6,11 @@ import { JobPostsListComponent } from './job-posts-list/job-posts-list.component
 import { LeftSideFilterComponent } from './job-posts-list/left-side-filter/left-side-filter.component';
 import { SharedModule } from '@shared/shared.module';
 import { AccordionModule } from 'ngx-bootstrap/accordion';
+import { ReactiveFormsModule } from '@angular/forms';
 
 @NgModule({
 	declarations: [JobPostsListComponent, LeftSideFilterComponent],
-	imports: [CommonModule, ManPowerPlanRoutingModule, SharedModule, AccordionModule.forRoot()],
+	imports: [CommonModule, ManPowerPlanRoutingModule, SharedModule, AccordionModule.forRoot(), ReactiveFormsModule],
 	exports: [AccordionModule],
 })
 export class ManPowerPlanModule {}

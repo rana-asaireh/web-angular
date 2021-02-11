@@ -13,10 +13,24 @@ import { FormGroup } from '@angular/forms';
 })
 export class LeftSideFilterComponent implements OnInit {
 	@Input() orgStructId = '6023ba10242daa0049bfccec';
+	formData: any = {
+		levels: {},
+		positionids: [],
+		statuses: [],
+		date: { from: '', to: '' },
+	};
 	formGroup: FormGroup = new FormGroup({});
+	levelGroup: FormGroup = new FormGroup({});
+	idGroup: FormGroup = new FormGroup({});
+	statusGroup: FormGroup = new FormGroup({});
+
 	levels: { name: string; id: string; units: any[] }[] = [];
 	units: any[] = [];
-	checkboxes: any[] = [];
+	unitCheckboxes: any[] = [];
+	positionsIds = ['all', '#94', '#95', '#96', '#97', '#98'];
+	statuses = ['all', 's1', 's2', 's3', 's4', 's5'];
+	idCheckboxes: Checkbox[] = [];
+	statusCheckboxes: Checkbox[] = [];
 
 	datePublishedFrom = new Datepicker({
 		key: 'datePublishedFrom',
@@ -46,12 +60,17 @@ export class LeftSideFilterComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.loadOrgStructure();
-		this.formGroup.addControl('datePublishedTo', this.inputsGenerator.generateFormControl(this.datePublishedTo));
 		this.formGroup.addControl(
 			'datePublishedFrom',
 			this.inputsGenerator.generateFormControl(this.datePublishedFrom),
 		);
+		this.formGroup.addControl('datePublishedTo', this.inputsGenerator.generateFormControl(this.datePublishedTo));
+		this.formGroup.addControl('levelGroup', this.levelGroup);
+		this.formGroup.addControl('idGroup', this.idGroup);
+		this.formGroup.addControl('statusGroup', this.statusGroup);
+		this.loadOrgStructure();
+		this.generateIdCheckboxes();
+		this.generateStatusCheckboxes();
 	}
 
 	loadOrgStructure(): void {
@@ -59,7 +78,8 @@ export class LeftSideFilterComponent implements OnInit {
 			(data: any) => {
 				for (const level of data.levels) {
 					this.levels.push({ name: level.name, id: level._id, units: level.units });
-					this.checkboxes.push([]);
+					this.levelGroup.addControl(level._id, new FormGroup({}));
+					this.unitCheckboxes.push([]);
 				}
 				this.loadUnits();
 			},
@@ -70,15 +90,15 @@ export class LeftSideFilterComponent implements OnInit {
 	}
 
 	loadUnits(): void {
-		for (const levelIndex in this.levels) {
+		for (const levelIndex of Object.keys(this.levels)) {
 			if (this.levels.hasOwnProperty(levelIndex)) {
-				for (const i in this.levels[levelIndex].units) {
+				for (const i of Object.keys(this.levels[levelIndex].units)) {
 					if (this.levels[levelIndex].units.hasOwnProperty(i)) {
 						this.orgStructureUnitsService.getUnit(this.levels[levelIndex].units[i]).subscribe(
 							(data: any) => {
 								const unitObj = { name: data.name, id: data._id };
 								this.levels[levelIndex].units[i] = unitObj;
-								this.addCheckbox(unitObj, levelIndex);
+								this.addCheckbox(unitObj, levelIndex, this.levels[levelIndex].id);
 							},
 							error => {
 								console.log(error);
@@ -90,7 +110,7 @@ export class LeftSideFilterComponent implements OnInit {
 		}
 	}
 
-	addCheckbox(unitObj: any, levelIndex: string): void {
+	addCheckbox(unitObj: any, levelIndex: any, levelId: any): void {
 		const checkbox = new Checkbox({
 			key: unitObj.id,
 			label: '',
@@ -99,8 +119,11 @@ export class LeftSideFilterComponent implements OnInit {
 				hideTopLabel: true,
 			},
 		});
-		this.checkboxes[levelIndex].push(checkbox);
-		this.formGroup.addControl(unitObj.id, this.inputsGenerator.generateFormControl(checkbox));
+		this.unitCheckboxes[levelIndex].push(checkbox);
+		(this.levelGroup.controls[levelId] as FormGroup).addControl(
+			unitObj.id,
+			this.inputsGenerator.generateFormControl(checkbox),
+		);
 	}
 
 	log(event: any, id: string): void {
@@ -116,5 +139,117 @@ export class LeftSideFilterComponent implements OnInit {
 
 	submitSearch({ query }: any): void {
 		console.log(query);
+	}
+
+	generateIdCheckboxes(): void {
+		for (const id of this.positionsIds) {
+			const checkbox = new Checkbox({
+				key: id,
+				label: '',
+				value: false,
+				config: {
+					hideTopLabel: true,
+				},
+			});
+			this.idCheckboxes.push(checkbox);
+			this.idGroup.addControl(id, this.inputsGenerator.generateFormControl(checkbox));
+		}
+	}
+
+	generateStatusCheckboxes(): void {
+		for (const status of this.statuses) {
+			const checkbox = new Checkbox({
+				key: status,
+				label: '',
+				value: false,
+				config: {
+					hideTopLabel: true,
+				},
+			});
+			this.statusCheckboxes.push(checkbox);
+			this.statusGroup.addControl(status, this.inputsGenerator.generateFormControl(checkbox));
+		}
+	}
+
+	onSubmit(): void {
+		// console.log(this.formGroup.value);
+		// console.log(this.levelGroup.value);
+		// console.log(this.idGroup.value);
+		this.formData = {
+			levels: {},
+			positionids: [],
+			statuses: [],
+			date: { from: '', to: '' },
+		};
+		this.addSelectedPositionIds();
+		this.addSelectedStatuses();
+		this.addDatePublished();
+		this.addLevels();
+		console.log(this.formData);
+	}
+
+	addSelectedPositionIds(): void {
+		const values = this.idGroup.value;
+		const all = 'all';
+		if (values[all] === true) {
+			for (const id of this.positionsIds) {
+				this.formData.positionids.push(id);
+			}
+			return;
+		}
+
+		for (const id of this.positionsIds) {
+			if (values[id] === true) {
+				this.formData.positionids.push(id);
+			}
+		}
+	}
+
+	addSelectedStatuses(): void {
+		const values = this.statusGroup.value;
+		const all = 'all';
+		if (values[all] === true) {
+			for (const status of this.statuses) {
+				this.formData.statuses.push(status);
+			}
+			return;
+		}
+
+		for (const status of this.statuses) {
+			if (values[status] === true) {
+				this.formData.statuses.push(status);
+			}
+		}
+	}
+
+	addDatePublished(): void {
+		const dateFromstr = 'datePublishedFrom';
+		const dateTostr = 'datePublishedTo';
+		const from = this.formGroup.controls[dateFromstr].value;
+		const to = this.formGroup.controls[dateTostr].value;
+		this.formData.date.from = `${from?.day}/${from?.month}/${from?.year}`;
+		this.formData.date.to = `${to?.day}/${to?.month}/${to?.year}`;
+	}
+
+	addLevels(): void {
+		for (const level of this.levels) {
+			this.formData.levels[level.id] = [];
+		}
+		for (const levelId of Object.keys(this.levelGroup.value)) {
+			for (const unitId of Object.keys(this.levelGroup.value[levelId])) {
+				if (this.levelGroup.value[levelId][unitId] === true) {
+					this.formData.levels[levelId].push(unitId);
+				}
+			}
+		}
+		for (const level of Object.keys(this.formData.levels)) {
+			if (this.formData.levels[level].length === 0) {
+				delete this.formData.levels[level];
+			}
+		}
+	}
+
+	getLevelFormGroup(id: string): FormGroup {
+		return (this.levelGroup.controls[id] as FormGroup) as FormGroup;
 	}
 }

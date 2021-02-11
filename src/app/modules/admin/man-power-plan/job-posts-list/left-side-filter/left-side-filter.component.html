@@ -3,47 +3,75 @@
 		<hyr-search-bar class="" [hideFilter]="true" (formSubmitted)="submitSearch($event)"></hyr-search-bar>
 	</div>
 
-	<accordion [isAnimated]="true">
-		<accordion-group *ngFor="let level of levels; index as levelIndex" (isOpenChange)="log($event, level.name)">
-			<div class="d-flex justify-content-between" accordion-heading>
-				<span class="text-headings">{{ level.name }}</span>
-				<span class="text-headings" [id]="level.name">+</span>
-			</div>
+	<form (ngSubmit)="onSubmit()" [formGroup]="formGroup">
+		<accordion [isAnimated]="true">
+			<accordion-group *ngFor="let level of levels; index as levelIndex" (isOpenChange)="log($event, level.name)">
+				<div class="d-flex justify-content-between" accordion-heading>
+					<span class="text-headings">{{ level.name }}</span>
+					<span class="text-headings" [id]="level.name">+</span>
+				</div>
 
-			<div *ngFor="let unit of level.units; index as unitIndex" class="d-flex justify-content-between">
-				<span class="text-secondary text-capitalize">{{ unit.name }}</span>
-				<hyr-form-input [input]="checkboxes[levelIndex][unitIndex]" [form]="formGroup"></hyr-form-input>
-			</div>
-		</accordion-group>
+				<div *ngFor="let unit of level.units; index as unitIndex" class="d-flex justify-content-between">
+					<span class="text-secondary text-capitalize">{{ unit.name }}</span>
+					<hyr-form-input
+						[input]="unitCheckboxes[levelIndex][unitIndex]"
+						[form]="getLevelFormGroup(level.id)"
+					></hyr-form-input>
+				</div>
+			</accordion-group>
 
-		<accordion-group>
-			<div class="d-flex justify-content-between" accordion-heading (isOpenChange)="log($event, 'positionId')">
-				<span class="text-headings">Position ID</span>
-				<span class="text-headings" id="positionId">+</span>
-			</div>
-		</accordion-group>
+			<accordion-group>
+				<div
+					class="d-flex justify-content-between"
+					accordion-heading
+					(isOpenChange)="log($event, 'positionId')"
+				>
+					<span class="text-headings">Position ID</span>
+					<span class="text-headings" id="positionId">+</span>
+				</div>
 
-		<accordion-group>
-			<div class="d-flex justify-content-between" accordion-heading (isOpenChange)="log($event, 'datePublished')">
-				<span class="text-headings">Date Published</span>
-				<span class="text-headings" id="datePublished">+</span>
-			</div>
-			<div class="d-flex">
-				<hyr-form-input [input]="datePublishedFrom" [form]="formGroup"></hyr-form-input>
-				<hyr-form-input [input]="datePublishedFrom" [form]="formGroup"></hyr-form-input>
-			</div>
-		</accordion-group>
+				<div *ngFor="let id of positionsIds; index as i" class="d-flex justify-content-between">
+					<span class="text-secondary text-capitalize">{{ id }}</span>
+					<hyr-form-input [input]="idCheckboxes[i]" [form]="idGroup"></hyr-form-input>
+				</div>
+			</accordion-group>
 
-		<accordion-group>
-			<div class="d-flex justify-content-between" accordion-heading (isOpenChange)="log($event, 'status')">
-				<span class="text-headings">Status</span>
-				<span class="text-headings" id="status">+</span>
-			</div>
-		</accordion-group>
-	</accordion>
+			<accordion-group>
+				<div
+					class="d-flex justify-content-between"
+					accordion-heading
+					(isOpenChange)="log($event, 'datePublished')"
+				>
+					<span class="text-headings">Date Published</span>
+					<span class="text-headings" id="datePublished">+</span>
+				</div>
+				<div class="d-flex">
+					<hyr-form-input [input]="datePublishedFrom" [form]="formGroup"></hyr-form-input>
+					<hyr-form-input [input]="datePublishedTo" [form]="formGroup"></hyr-form-input>
+				</div>
+			</accordion-group>
 
-	<div class="d-flex justify-content-center w-100">
-		<hyr-button type="button" [classes]="'btn btn-primary flex-grow-1 m-2'" label="Reset"></hyr-button>
-		<hyr-button type="button" [classes]="'btn btn-outline-primary flex-grow-1 m-2'" label="Submit"></hyr-button>
-	</div>
+			<accordion-group>
+				<div class="d-flex justify-content-between" accordion-heading (isOpenChange)="log($event, 'status')">
+					<span class="text-headings">Status</span>
+					<span class="text-headings" id="status">+</span>
+				</div>
+
+				<div *ngFor="let status of statuses; index as i" class="d-flex justify-content-between">
+					<span class="text-secondary text-capitalize">{{ status }}</span>
+					<hyr-form-input [input]="statusCheckboxes[i]" [form]="statusGroup"></hyr-form-input>
+				</div>
+			</accordion-group>
+		</accordion>
+
+		<div class="d-flex justify-content-center w-100">
+			<hyr-button
+				type="reset"
+				[classes]="'btn btn-primary flex-grow-1 m-2'"
+				label="Reset"
+				[disabled]="!formGroup.valid"
+			></hyr-button>
+			<hyr-button type="submit" [classes]="'btn btn-outline-primary flex-grow-1 m-2'" label="Submit"></hyr-button>
+		</div>
+	</form>
 </div>
