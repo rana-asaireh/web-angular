@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { apiPaths } from 'src/app/shared/api-paths';
 import { EducationLevelsList, FilterOptions } from 'src/app/shared/models/education-levels.model';
+import { FilterStatusOptions } from '../../../../shared/models/user.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -10,7 +11,10 @@ import { EducationLevelsList, FilterOptions } from 'src/app/shared/models/educat
 export class EducationLevelsService {
 	constructor(private http: HttpClient) {}
 
-	getEducationLevelsList(options: FilterOptions, type: string): Observable<EducationLevelsList> {
+	getEducationLevelsList(
+		options: FilterOptions = { page: 1, name: '', status: FilterStatusOptions.ALL },
+		type: string = '',
+	): Observable<EducationLevelsList> {
 		return this.http.get<EducationLevelsList>(
 			`${apiPaths.admin.dropdownValues.educationLevels.list.replace('{type}', type)}&page=${
 				options?.page || '1'

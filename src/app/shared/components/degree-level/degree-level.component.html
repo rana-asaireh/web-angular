@@ -1,0 +1,13 @@
+<form class="d-flex flex-row" [formGroup]="formGroup">
+	<div *ngFor="let degreeValue of degreesValues; index as i" class="fs-14 mx-2">
+		<ngb-progressbar height="10px" [value]="getValue(degreeValue, degree.value)"></ngb-progressbar>
+		<hyr-form-input
+			[input]="degree"
+			[form]="formGroup"
+			[fGroupName]="'degreeGroup' + groupIndex + i"
+			[controlName]="degreeValue"
+			(radioUpdated)="updateDegree($event)"
+		>
+		</hyr-form-input>
+	</div>
+</form>

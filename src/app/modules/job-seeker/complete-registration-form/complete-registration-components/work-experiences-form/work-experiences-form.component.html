@@ -1,34 +1,53 @@
-<div class="row">
+<div class="row my-4 p-4 bg-white light-shadow primary-radius">
 	<h6 class="col-12">{{ 'job_seeker.work_experiences' | translate }} <span class="text-danger">*</span></h6>
-	<div class="col-md-4 col-lg-3 my-2">
-		<hyr-form-input [input]="companyName" [form]="workExperiencesForms"></hyr-form-input>
-	</div>
-	<div class="col-md-4 col-lg-3 my-2">
-		<hyr-form-input [input]="title" [form]="workExperiencesForms"></hyr-form-input>
-	</div>
 
-	<div class="col-md-4 col-lg-3 my-2">
-		<hyr-form-input [input]="sector" [form]="workExperiencesForms"></hyr-form-input>
-	</div>
+	<div class="row w-100" *ngFor="let workExperiencesForm of workExperiencesForms.controls; let index = index">
+		<div class="col-md-4 col-lg-3 my-2">
+			<hyr-form-input
+				[controlName]="'companyName'"
+				[input]="companyName"
+				[form]="workExperiencesFormGroup(index)"
+			>
+			</hyr-form-input>
+		</div>
+		<div class="col-md-4 col-lg-3 my-2">
+			<hyr-form-input [controlName]="'title'" [input]="title" [form]="workExperiencesFormGroup(index)">
+			</hyr-form-input>
+		</div>
+		<div class="col-md-4 col-lg-3 my-2">
+			<hyr-form-input [input]="sector" [controlName]="'sector'" [form]="workExperiencesFormGroup(index)">
+			</hyr-form-input>
+		</div>
+		<div class="col-md-4 col-lg-3 my-2">
+			<hyr-form-input
+				[input]="country"
+				controlName="country"
+				[form]="workExperiencesFormGroup(index)"
+				(dropdownChanged)="countryChanged($event)"
+				(dropDownSearch)="searchCountry($event)"
+			></hyr-form-input>
+		</div>
+		<div class="col-md-4 col-lg-3 my-2">
+			<hyr-form-input [input]="city" [controlName]="'city'" [form]="workExperiencesFormGroup(index)">
+			</hyr-form-input>
+		</div>
 
-	<div class="col-md-4 col-lg-3 my-2">
-		<hyr-form-input
-			[input]="country"
-			[form]="workExperiencesForms"
-			(dropdownChanged)="countryChanged($event)"
-			(dropDownSearch)="searchCountry($event)"
-		></hyr-form-input>
+		<div class="col-md-4 col-lg-3 my-2">
+			<hyr-form-input [input]="startDate" [controlName]="'startDate'" [form]="workExperiencesFormGroup(index)">
+			</hyr-form-input>
+		</div>
+		<div class="col-md-4 col-lg-3 my-2" *ngIf="!workExperiencesFormGroup(index).controls.toDate.value">
+			<hyr-form-input [input]="endDate" [controlName]="'endDate'" [form]="workExperiencesFormGroup(index)">
+			</hyr-form-input>
+		</div>
+		<div class="col-md-4 col-lg-3 my-2">
+			<hyr-form-input [input]="toDate" [controlName]="'toDate'" [form]="workExperiencesFormGroup(index)">
+			</hyr-form-input>
+		</div>
+		<div class="col-12 my-2">
+			<hyr-form-input [input]="roles" [controlName]="'roles'" [form]="workExperiencesFormGroup(index)">
+			</hyr-form-input>
+		</div>
 	</div>
-
-	<div class="col-md-4 col-lg-3 my-2">
-		<hyr-form-input [input]="city" [form]="workExperiencesForms"></hyr-form-input>
-	</div>
-
-	<div class="col-md-4 col-lg-3 my-2">
-		<hyr-form-input [input]="startDate" [form]="workExperiencesForms"></hyr-form-input>
-	</div>
-
-	<div class="col-md-4 col-lg-3 my-2">
-		<hyr-form-input [input]="endDate" [form]="workExperiencesForms"></hyr-form-input>
-	</div>
+	<hyr-button classes="btn btn-outline-primary" (clicked)="addNewForm()" label="job_seeker.add_new"></hyr-button>
 </div>

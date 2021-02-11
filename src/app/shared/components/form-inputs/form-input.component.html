@@ -19,7 +19,9 @@
 		</hyr-text-box>
 
 		<!-- drop down value
-		     accept multiple prop by providing input schema  to determine select type [single, multi]-->
+		     accept multiple prop by providing input schema  to determine select type [single, multiple]
+		     for tags menu in config {isTagMenu: true}
+		     -->
 		<hyr-dropdown
 			*ngSwitchCase="'dropdown'"
 			[input]="input"
@@ -39,7 +41,19 @@
 		>
 		</hyr-checkbox>
 
-		<hyr-radio *ngSwitchCase="'radio'" [input]="input" [form]="form"> </hyr-radio>
+		<!-- radio button
+		     for group of radios should accept unique fGroupName and controlName represent the current radio value and
+		     and group of radio buttons should receive same input
+		     -->
+		<hyr-radio
+			*ngSwitchCase="'radio'"
+			[controlName]="controlName"
+			[fGroupName]="fGroupName"
+			[input]="input"
+			[form]="form"
+			(inputUpdated)="radioInputUpdated($event)"
+		>
+		</hyr-radio>
 
 		<hyr-datepicker *ngSwitchCase="'datepicker'" [input]="input" [form]="form"> </hyr-datepicker>
 

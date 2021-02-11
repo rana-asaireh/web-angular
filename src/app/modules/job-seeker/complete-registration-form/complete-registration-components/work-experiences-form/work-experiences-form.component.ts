@@ -1,6 +1,6 @@
 import { Component, Input, OnChanges, OnInit } from '@angular/core';
 import { InputsGeneratorService } from '../../../../../shared/components/form-inputs/services/inputs-generator.service';
-import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { InputBase } from '../../../../../shared/components/form-inputs/input-base';
 import { TextBox } from '../../../../../shared/components/form-inputs/components/text-box/text-box';
 import { Dropdown } from '../../../../../shared/components/form-inputs/components/dropdown/dropdown';
@@ -10,6 +10,7 @@ import { Country } from '../../../../../shared/models/countries-and-cities.model
 import { Sector } from '../../../../../shared/models/sectors.model';
 import { CountriesAndCitiesService } from '../../../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { SectorsService } from '../../../../admin/dropdown-values/sectors/sectors.service';
+import { Checkbox } from '../../../../../shared/components/form-inputs/components/checkbox/checkbox';
 
 @Component({
 	selector: 'hyr-work-experiences-form',
@@ -58,6 +59,16 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 		placeholder: 'job_seeker.select',
 		options: [],
 	});
+	roles: InputBase<string> = new Dropdown({
+		key: 'roles',
+		value: '',
+		label: 'job_seeker.roles_and_responsibilities',
+		placeholder: 'job_seeker.select',
+		options: [],
+		config: {
+			isTagMenu: true,
+		},
+	});
 	startDate: InputBase<string> = new Datepicker({
 		key: 'startDate',
 		value: '',
@@ -70,7 +81,14 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 		label: 'job_seeker.end_date',
 		placeholder: 'job_seeker.select',
 	});
-
+	toDate: InputBase<boolean> = new Checkbox({
+		key: 'toDate',
+		value: false,
+		label: 'job_seeker.to_date',
+		config: {
+			hideTopLabel: true,
+		},
+	});
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
@@ -87,14 +105,17 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	ngOnChanges(): void {}
 
 	// get workExperiencesForms group control
-	get workExperiencesForms(): FormGroup {
-		return this.formGroup.get('workExperiencesForms') as FormGroup;
+	get workExperiencesForms(): FormArray {
+		return this.formGroup.get('workExperiencesForms') as FormArray;
 	}
 
-	// get sector control
-	get sectorControl(): FormControl {
-		return this.workExperiencesForms.controls.sector as FormControl;
+	workExperiencesFormGroup(index: number): FormGroup {
+		return this.workExperiencesForms.controls[index] as FormGroup;
 	}
+
+	// get toDateControl(): FormArray {
+	// 	return this.formGroup.get('workExperiencesForms') as FormArray;
+	// }
 
 	getCountriesList(searchQuery: string = ''): void {
 		this.countriesAndCitiesService.getCountriesList({ name: searchQuery }).subscribe((data: any) => {
@@ -126,21 +147,21 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	}
 
 	fillCountriesList(countriesList: Country[]): void {
-		this.country.options = countriesList.map((sector, index) => {
+		this.country.options = countriesList.map((country, index) => {
 			return {
 				id: index,
-				key: sector._id,
-				value: sector.name,
+				key: country._id,
+				value: country.name,
 			};
 		});
 	}
 
 	fillCitiesList(): void {
-		this.city.options = this.citiesList.map((sector, index) => {
+		this.city.options = this.citiesList.map((city, index) => {
 			return {
 				id: index,
-				key: sector._id,
-				value: sector.name,
+				key: city._id,
+				value: city.name,
 			};
 		});
 	}
@@ -154,18 +175,24 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 		this.getCountriesList(searchKey?.term);
 	}
 
+	generateNewGroup(): FormGroup {
+		return new FormGroup({
+			companyName: this.inputsGenerator.generateFormControl(this.companyName),
+			title: this.inputsGenerator.generateFormControl(this.title),
+			sector: this.inputsGenerator.generateFormControl(this.sector),
+			country: this.inputsGenerator.generateFormControl(this.country),
+			city: this.inputsGenerator.generateFormControl(this.city),
+			startDate: this.inputsGenerator.generateFormControl(this.startDate),
+			endDate: this.inputsGenerator.generateFormControl(this.endDate),
+			toDate: this.inputsGenerator.generateFormControl(this.toDate),
+			roles: this.inputsGenerator.generateFormControl(this.roles),
+		});
+	}
 	initializeForm(): void {
-		this.formGroup.addControl(
-			'workExperiencesForms',
-			this.fb.group({
-				companyName: this.inputsGenerator.generateFormControl(this.companyName),
-				title: this.inputsGenerator.generateFormControl(this.title),
-				sector: this.inputsGenerator.generateFormControl(this.sector),
-				country: this.inputsGenerator.generateFormControl(this.country),
-				city: this.inputsGenerator.generateFormControl(this.city),
-				startDate: this.inputsGenerator.generateFormControl(this.startDate),
-				endDate: this.inputsGenerator.generateFormControl(this.endDate),
-			}),
-		);
+		this.formGroup.addControl('workExperiencesForms', this.fb.array([this.generateNewGroup()]));
+	}
+
+	addNewForm(): void {
+		this.workExperiencesForms.push(this.generateNewGroup());
 	}
 }

@@ -10,6 +10,9 @@ import { WorkExperiencesFormComponent } from './complete-registration-form/compl
 import { EducationsFormComponent } from './complete-registration-form/complete-registration-components/educations-form/educations-form.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { SingleRegistrationFieldComponent } from './complete-registration-form/complete-registration-components/single-registration-field/single-registration-field.component';
+import { ProfessionalExperienceFormComponent } from './complete-registration-form/complete-registration-components/professional-experience-form/professional-experience-form.component';
+import { DrivingLicenseFormComponent } from './complete-registration-form/complete-registration-components/driving-license-form/driving-license-form.component';
+import { PreviousEmployeeFormComponent } from './complete-registration-form/complete-registration-components/previous-employee-form/previous-employee-form.component';
 
 @NgModule({
 	declarations: [
@@ -19,6 +22,9 @@ import { SingleRegistrationFieldComponent } from './complete-registration-form/c
 		WorkExperiencesFormComponent,
 		EducationsFormComponent,
 		SingleRegistrationFieldComponent,
+		ProfessionalExperienceFormComponent,
+		DrivingLicenseFormComponent,
+		PreviousEmployeeFormComponent,
 	],
 	imports: [CommonModule, JobSeekerRoutingModule, SharedModule, ReactiveFormsModule],
 })

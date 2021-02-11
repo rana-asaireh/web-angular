@@ -1,15 +1,22 @@
-<div class="p-4 bg-white h-100 light-shadow">
+<div class="p-4 min-vh-100">
 	<div class="d-flex justify-content-end">
 		<hyr-wizard-number [steps]="wizardSteps"></hyr-wizard-number>
 	</div>
 
 	<form (ngSubmit)="onSubmit()" [formGroup]="formGroup">
-		<hyr-work-experiences-form [formGroup]="formGroup"> </hyr-work-experiences-form>
-
-		<!--		<div *ngFor='let field of fields'>-->
-		<!--			<hyr-single-registration-field [field]='field' [formGroup]='formGroup'></hyr-single-registration-field>-->
+		<hyr-previous-employee-form [formGroup]="formGroup"></hyr-previous-employee-form>
+		<!--		<div class='row'>-->
+		<!--			<div class="col-md-4 col-lg-3 my-2" *ngFor='let field of fields'>-->
+		<!--				<hyr-single-registration-field [field]='field' [formGroup]='formGroup'></hyr-single-registration-field>-->
+		<!--			</div>-->
 		<!--		</div>-->
+		<hyr-work-experiences-form [formGroup]="formGroup"></hyr-work-experiences-form>
+		<hyr-professional-experience-form [formGroup]="formGroup"></hyr-professional-experience-form>
 
-		<hyr-button label="sunmit"> </hyr-button>
+		<hyr-languages-form [formGroup]="formGroup"></hyr-languages-form>
+		<hyr-skills-form [formGroup]="formGroup"></hyr-skills-form>
+		<hyr-education-form [formGroup]="formGroup"></hyr-education-form>
+		<hyr-driving-license-form [formGroup]="formGroup"></hyr-driving-license-form>
+		<hyr-button classes="btn btn-primary mt-5" label="submit"> </hyr-button>
 	</form>
 </div>

@@ -1,1 +1,81 @@
-<p>educations-form works!</p>
+<div class="row p-4 my-4 bg-white light-shadow primary-radius">
+	<h6 class="col-12">{{ 'job_seeker.educational_information' | translate }} <span class="text-danger">*</span></h6>
+
+	<!--	<div class="w-100 my-2">-->
+	<!--		<div class='col-md-4 col-lg-3'>-->
+	<!--			<hyr-form-input [input]="highestEducation" [form]="educationForms"></hyr-form-input>-->
+	<!--		</div>-->
+	<!--	</div>-->
+
+	<div class="row w-100" *ngFor="let educationForm of educationForms.controls; let index = index">
+		<div class="col-md-4 col-lg-3 my-2">
+			<hyr-form-input
+				[input]="country"
+				controlName="country"
+				[form]="educationFormGroup(index)"
+				(dropdownChanged)="countryChanged($event)"
+				(dropDownSearch)="searchCountry($event)"
+			></hyr-form-input>
+		</div>
+
+		<div class="col-md-4 col-lg-3 my-2">
+			<hyr-form-input controlName="city" [form]="educationFormGroup(index)" [input]="city"> </hyr-form-input>
+		</div>
+
+		<div class="col-md-4 col-lg-3 my-2">
+			<hyr-form-input
+				controlName="universityOrSchool"
+				[form]="educationFormGroup(index)"
+				[input]="universityOrSchool"
+			></hyr-form-input>
+		</div>
+		<div class="col-md-4 col-lg-3 my-2">
+			<hyr-form-input
+				controlName="fieldOfStudy"
+				[form]="educationFormGroup(index)"
+				[input]="fieldOfStudy"
+			></hyr-form-input>
+		</div>
+
+		<div class="col-md-4 col-lg-3 my-2">
+			<hyr-form-input
+				controlName="educationalQualification"
+				[form]="educationFormGroup(index)"
+				[input]="educationalQualification"
+			>
+			</hyr-form-input>
+		</div>
+
+		<div class="col-md-4 col-lg-3 my-2">
+			<hyr-form-input
+				controlName="gradingSystem"
+				[form]="educationFormGroup(index)"
+				[input]="gradingSystem"
+			></hyr-form-input>
+		</div>
+
+		<div class="col-md-4 col-lg-3 my-2">
+			<hyr-form-input controlName="grade" [form]="educationFormGroup(index)" [input]="grade"> </hyr-form-input>
+		</div>
+		<div class="col-md-4 col-lg-3 my-2">
+			<hyr-form-input
+				controlName="startDate"
+				[form]="educationFormGroup(index)"
+				[input]="startDate"
+			></hyr-form-input>
+		</div>
+		<div class="col-md-4 col-lg-3 my-2" *ngIf="!educationFormGroup(index).controls.currentlyStudying.value">
+			<hyr-form-input controlName="endDate" [form]="educationFormGroup(index)" [input]="endDate">
+			</hyr-form-input>
+		</div>
+		<div class="col-md-4 col-lg-3 my-2">
+			<hyr-form-input
+				controlName="currentlyStudying"
+				[form]="educationFormGroup(index)"
+				[input]="currentlyStudying"
+			></hyr-form-input>
+		</div>
+	</div>
+
+	<hyr-button classes="btn btn-outline-primary" (clicked)="addNewForm()" label="job_seeker.add_new"></hyr-button>
+</div>

@@ -43,6 +43,7 @@ import { FullNamePipe } from './pipes/full-name.pipe';
 import { BoxCardComponent } from './components/box-card/box-card.component';
 import { EditorComponent } from './components/editor/editor.component';
 import { WizardNumberComponent } from './components/wizard-number/wizard-number.component';
+import { DegreeLevelComponent } from './components/degree-level/degree-level.component';
 
 const components = [
 	TextBoxComponent,
@@ -79,7 +80,7 @@ const components = [
 ];
 
 @NgModule({
-	declarations: [components, WizardNumberComponent],
+	declarations: [components, WizardNumberComponent, DegreeLevelComponent],
 	imports: [
 		CommonModule,
 		FormsModule,
@@ -95,6 +96,6 @@ const components = [
 		CKEditorModule,
 	],
 	providers: [NgbActiveModal, NgbAlert, FullNamePipe],
-	exports: [...components, TranslateModule, WizardNumberComponent],
+	exports: [...components, TranslateModule, WizardNumberComponent, DegreeLevelComponent],
 })
 export class SharedModule {}

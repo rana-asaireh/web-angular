@@ -10,7 +10,7 @@ import { InputsGeneratorService } from '../../../../../shared/components/form-in
 	styleUrls: ['./single-registration-field.component.scss'],
 })
 export class SingleRegistrationFieldComponent implements OnInit, OnChanges {
-	@Input() field = null;
+	@Input() field: any;
 	@Input() formGroup: FormGroup = new FormGroup({});
 	InputSchema: InputBase = {
 		value: '',
