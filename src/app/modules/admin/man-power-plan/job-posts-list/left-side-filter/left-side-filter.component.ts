@@ -65,6 +65,7 @@ export class LeftSideFilterComponent implements OnInit {
 		label: '',
 		value: '',
 		placeholder: 'To',
+		validation: {},
 		config: {
 			hideTopLabel: true,
 			classes: 'mx-1',
@@ -264,5 +265,12 @@ export class LeftSideFilterComponent implements OnInit {
 
 	getLevelFormGroup(id: string): FormGroup {
 		return (this.levelGroup.controls[id] as FormGroup) as FormGroup;
+	}
+
+	dateFromUpdated(event: any): void {
+		console.log(event);
+		// this.datePublishedTo.validation = { min: event };
+		// this.formGroup.controls.datePublishedTo.setValidators(Validators.min(event));
+		// console.log(this.formGroup.controls.datePublishedTo);
 	}
 }

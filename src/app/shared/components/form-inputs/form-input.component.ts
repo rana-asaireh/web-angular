@@ -16,6 +16,7 @@ export class FormInputComponent implements OnInit, OnChanges {
 	@Output() increment = new EventEmitter<any>();
 	@Output() decrement = new EventEmitter<any>();
 	@Output() fileUpdated = new EventEmitter<any>();
+	@Output() datepickerUpdated = new EventEmitter<any>();
 	@Input() controlName: any;
 	// @Input() fArrayName = '';
 	@Input() fGroupName = '';
@@ -59,6 +60,10 @@ export class FormInputComponent implements OnInit, OnChanges {
 
 	fileInputUpdated(event: any): void {
 		this.fileUpdated.emit(event);
+	}
+
+	datepickerInputUpdated(event: any): void {
+		this.datepickerUpdated.emit(event);
 	}
 
 	ngOnInit(): void {}
