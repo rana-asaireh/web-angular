@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { OrgStructureService } from '../../../org-structure/service/org-structure.service';
 import { OrgStructureUnitsService } from '../../../org-structure/org-structure-units/services/org-structure-units.service';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
@@ -13,7 +13,10 @@ import { FormGroup } from '@angular/forms';
 })
 export class LeftSideFilterComponent implements OnInit {
 	@Input() orgStructId = '6023ba10242daa0049bfccec';
+	@Output() formSubmitted = new EventEmitter<any>();
+
 	formData: any = {
+		name: '',
 		levels: {},
 		positionids: [],
 		statuses: [],
@@ -27,8 +30,23 @@ export class LeftSideFilterComponent implements OnInit {
 	levels: { name: string; id: string; units: any[] }[] = [];
 	units: any[] = [];
 	unitCheckboxes: any[] = [];
-	positionsIds = ['all', '#94', '#95', '#96', '#97', '#98'];
-	statuses = ['all', 's1', 's2', 's3', 's4', 's5'];
+	positionsIds: { name: string; id: string }[] = [
+		{ name: 'all', id: 'all' },
+		{ name: '#94', id: '#94' },
+		{ name: '#95', id: '#95' },
+		{ name: '#96', id: '#96' },
+		{ name: '#97', id: '#97' },
+		{ name: '#98', id: '#98' },
+	];
+	statuses: { name: string; id: string }[] = [
+		{ name: 'all', id: 'all' },
+		{ name: 's1', id: 's1' },
+		{ name: 's2', id: 's2' },
+		{ name: 's3', id: 's3' },
+		{ name: 's4', id: 's4' },
+		{ name: 's5', id: 's5' },
+	];
+
 	idCheckboxes: Checkbox[] = [];
 	statusCheckboxes: Checkbox[] = [];
 
@@ -127,24 +145,23 @@ export class LeftSideFilterComponent implements OnInit {
 	}
 
 	log(event: any, id: string): void {
-		// console.log(event);
-		// console.log(id);
 		const x = document.getElementById(id) as HTMLElement;
 		if (event) {
 			x.innerHTML = '-';
 		} else {
 			x.innerHTML = '+';
 		}
+		// console.log(event);
 	}
 
-	submitSearch({ query }: any): void {
-		console.log(query);
+	queryFieldChanged(event: any): void {
+		this.formData.name = event.control.value;
 	}
 
 	generateIdCheckboxes(): void {
-		for (const id of this.positionsIds) {
+		for (const posObj of this.positionsIds) {
 			const checkbox = new Checkbox({
-				key: id,
+				key: posObj.id,
 				label: '',
 				value: false,
 				config: {
@@ -152,14 +169,14 @@ export class LeftSideFilterComponent implements OnInit {
 				},
 			});
 			this.idCheckboxes.push(checkbox);
-			this.idGroup.addControl(id, this.inputsGenerator.generateFormControl(checkbox));
+			this.idGroup.addControl(posObj.id, this.inputsGenerator.generateFormControl(checkbox));
 		}
 	}
 
 	generateStatusCheckboxes(): void {
-		for (const status of this.statuses) {
+		for (const statusObj of this.statuses) {
 			const checkbox = new Checkbox({
-				key: status,
+				key: statusObj.id,
 				label: '',
 				value: false,
 				config: {
@@ -167,40 +184,36 @@ export class LeftSideFilterComponent implements OnInit {
 				},
 			});
 			this.statusCheckboxes.push(checkbox);
-			this.statusGroup.addControl(status, this.inputsGenerator.generateFormControl(checkbox));
+			this.statusGroup.addControl(statusObj.id, this.inputsGenerator.generateFormControl(checkbox));
 		}
 	}
 
 	onSubmit(): void {
-		// console.log(this.formGroup.value);
-		// console.log(this.levelGroup.value);
-		// console.log(this.idGroup.value);
-		this.formData = {
-			levels: {},
-			positionids: [],
-			statuses: [],
-			date: { from: '', to: '' },
-		};
+		this.formData.levels = {};
+		this.formData.positionids = [];
+		this.formData.statuses = [];
+		this.formData.date = { from: '', to: '' };
 		this.addSelectedPositionIds();
 		this.addSelectedStatuses();
 		this.addDatePublished();
 		this.addLevels();
 		console.log(this.formData);
+		this.formSubmitted.emit(this.formData);
 	}
 
 	addSelectedPositionIds(): void {
 		const values = this.idGroup.value;
 		const all = 'all';
 		if (values[all] === true) {
-			for (const id of this.positionsIds) {
-				this.formData.positionids.push(id);
+			for (const posObj of this.positionsIds) {
+				this.formData.positionids.push(posObj.id);
 			}
 			return;
 		}
 
-		for (const id of this.positionsIds) {
-			if (values[id] === true) {
-				this.formData.positionids.push(id);
+		for (const posObj of this.positionsIds) {
+			if (values[posObj.id] === true) {
+				this.formData.positionids.push(posObj.id);
 			}
 		}
 	}
@@ -209,15 +222,15 @@ export class LeftSideFilterComponent implements OnInit {
 		const values = this.statusGroup.value;
 		const all = 'all';
 		if (values[all] === true) {
-			for (const status of this.statuses) {
-				this.formData.statuses.push(status);
+			for (const statusObj of this.statuses) {
+				this.formData.statuses.push(statusObj.id);
 			}
 			return;
 		}
 
-		for (const status of this.statuses) {
-			if (values[status] === true) {
-				this.formData.statuses.push(status);
+		for (const statusObj of this.statuses) {
+			if (values[statusObj.id] === true) {
+				this.formData.statuses.push(statusObj.id);
 			}
 		}
 	}

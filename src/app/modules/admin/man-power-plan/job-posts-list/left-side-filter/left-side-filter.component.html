@@ -1,14 +1,18 @@
 <div class="d-flex flex-column border">
 	<div class="d-flex justify-content-center align-items-center p-3">
-		<hyr-search-bar class="" [hideFilter]="true" (formSubmitted)="submitSearch($event)"></hyr-search-bar>
+		<hyr-search-bar class="" [hideFilter]="true" (queryFieldChange)="queryFieldChanged($event)"></hyr-search-bar>
 	</div>
 
 	<form (ngSubmit)="onSubmit()" [formGroup]="formGroup">
 		<accordion [isAnimated]="true">
-			<accordion-group *ngFor="let level of levels; index as levelIndex" (isOpenChange)="log($event, level.name)">
+			<accordion-group
+				*ngFor="let level of levels; index as levelIndex"
+				[panelClass]="'bg-white'"
+				(isOpenChange)="log($event, level.id)"
+			>
 				<div class="d-flex justify-content-between" accordion-heading>
 					<span class="text-headings">{{ level.name }}</span>
-					<span class="text-headings" [id]="level.name">+</span>
+					<span class="text-headings" [id]="level.id">+</span>
 				</div>
 
 				<div *ngFor="let unit of level.units; index as unitIndex" class="d-flex justify-content-between">
@@ -27,11 +31,11 @@
 					(isOpenChange)="log($event, 'positionId')"
 				>
 					<span class="text-headings">Position ID</span>
-					<span class="text-headings" id="positionId">+</span>
+					<span class="text-headings" [id]="'positionId'">+</span>
 				</div>
 
-				<div *ngFor="let id of positionsIds; index as i" class="d-flex justify-content-between">
-					<span class="text-secondary text-capitalize">{{ id }}</span>
+				<div *ngFor="let posObj of positionsIds; index as i" class="d-flex justify-content-between">
+					<span class="text-secondary text-capitalize">{{ posObj.name }}</span>
 					<hyr-form-input [input]="idCheckboxes[i]" [form]="idGroup"></hyr-form-input>
 				</div>
 			</accordion-group>
@@ -43,7 +47,7 @@
 					(isOpenChange)="log($event, 'datePublished')"
 				>
 					<span class="text-headings">Date Published</span>
-					<span class="text-headings" id="datePublished">+</span>
+					<span class="text-headings" [id]="'datePublished'">+</span>
 				</div>
 				<div class="d-flex">
 					<hyr-form-input [input]="datePublishedFrom" [form]="formGroup"></hyr-form-input>
@@ -54,11 +58,11 @@
 			<accordion-group>
 				<div class="d-flex justify-content-between" accordion-heading (isOpenChange)="log($event, 'status')">
 					<span class="text-headings">Status</span>
-					<span class="text-headings" id="status">+</span>
+					<span class="text-headings" [id]="'status'">+</span>
 				</div>
 
-				<div *ngFor="let status of statuses; index as i" class="d-flex justify-content-between">
-					<span class="text-secondary text-capitalize">{{ status }}</span>
+				<div *ngFor="let statusObj of statuses; index as i" class="d-flex justify-content-between">
+					<span class="text-secondary text-capitalize">{{ statusObj.name }}</span>
 					<hyr-form-input [input]="statusCheckboxes[i]" [form]="statusGroup"></hyr-form-input>
 				</div>
 			</accordion-group>

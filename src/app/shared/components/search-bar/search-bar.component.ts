@@ -18,6 +18,7 @@ export class SearchBarComponent implements OnInit {
 	@Input() showRangeFrom = false;
 	@Input() filterOptions: { id: number; key: string; value: string }[] = [];
 	@Output() formSubmitted = new EventEmitter<any>();
+	@Output() queryFieldChange = new EventEmitter<any>();
 
 	form: FormGroup = new FormGroup({});
 	formData = {};
@@ -92,4 +93,8 @@ export class SearchBarComponent implements OnInit {
 		this.formData = this.form.value;
 		this.formSubmitted.emit(this.formData);
 	};
+
+	queryFieldChanged(event: any): void {
+		this.queryFieldChange.emit(event);
+	}
 }
