@@ -14,6 +14,7 @@ export class ButtonComponent implements OnInit {
 	@Input() type = '';
 	@Input() icon = '';
 	@Input() font = '';
+	@Input() fontIcon = '';
 	@Output() clicked = new EventEmitter<string>();
 
 	constructor() {}

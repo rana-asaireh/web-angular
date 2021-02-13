@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { ModalComponent } from 'src/app/shared/components/modal/modal.component';
+import { ModalComponent } from '@shared/components/modal/modal.component';
 import { CreatePopupComponent } from './popup.component';
 
 @Injectable({

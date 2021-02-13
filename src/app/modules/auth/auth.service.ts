@@ -2,8 +2,8 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { apiPaths } from '../../shared/api-paths';
-import { CurrentUserService } from '../../shared/services/current-user/current-user.service';
+import { apiPaths } from '@shared/api-paths';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -90,5 +90,21 @@ export class AuthService {
 					return data;
 				}),
 			);
+	}
+
+	/**
+	 * Submit a request to confirm account
+	 * @return Observable
+	 */
+	confirmAccount(confirmationToken: string): Observable<any> {
+		return this.http.get(apiPaths.auth.confirmation.replace('{id}', confirmationToken));
+	}
+
+	/**
+	 *  Submit a create jobseeker request
+	 * @return Observable
+	 */
+	signupJobseeker(params: {}): Observable<any> {
+		return this.http.post(apiPaths.auth.signupJobseeker, params);
 	}
 }

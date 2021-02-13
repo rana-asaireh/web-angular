@@ -1,9 +1,9 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { apiPaths } from '../../../../../shared/api-paths';
+import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
-import { SalaryScaleLevel } from '../../../../../shared/models/salary-scale.model';
+import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 
 @Injectable({
 	providedIn: 'root',

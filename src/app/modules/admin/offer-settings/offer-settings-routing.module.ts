@@ -5,13 +5,13 @@ import { UpdateGuard } from './offer-letter/guards/update.guard';
 import { OfferLettersListComponent } from './offer-letter/offer-letters-list/offer-letters-list.component';
 import { SubmitOfferLetterComponent } from './offer-letter/submit-offer-letter/submit-offer-letter.component';
 import { SalaryScaleStructureComponent } from './salary-scale/salary-scale-structure/salary-scale-structure.component';
-import { InternalBenchmarkingComponent } from './salary-scale/internal-benchmarking/internal-benchmarking.component';
-import { SalaryRangeComponent } from './salary-scale/salary-range/salary-range.component';
-import { SalaryScaleUnitsComponent } from './salary-scale/salary-scale-structure/salary-scale-units/salary-scale-units.component';
 import { UpdateSalaryScaleGuard } from './salary-scale/salary-scale-structure/guards/update.guard';
 import { OfferRequisitionComponent } from './offer-requisition/offer-requisition/offer-requisition.component';
 import { OfferRequisitionSubmitComponent } from './offer-requisition/offer-requisition-submit/offer-requisition-submit.component';
-import { SharedModule } from 'src/app/shared/shared.module';
+import { SharedModule } from '@shared/shared.module';
+import { SalaryScaleUnitsComponent } from './salary-scale/salary-scale-structure/salary-scale-units/salary-scale-units.component';
+import { InternalBenchmarkingComponent } from './salary-scale/internal-benchmarking/internal-benchmarking.component';
+import { SalaryRangeComponent } from './salary-scale/salary-range/salary-range.component';
 
 const routes: Routes = [
 	{ path: 'offer-letter', component: OfferLettersListComponent },

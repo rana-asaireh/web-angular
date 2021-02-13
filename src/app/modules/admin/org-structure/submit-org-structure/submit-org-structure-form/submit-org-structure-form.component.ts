@@ -1,11 +1,11 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
-import { InputBase } from '../../../../../shared/components/form-inputs/input-base';
-import { TextBox } from '../../../../../shared/components/form-inputs/components/text-box/text-box';
-import { InputsGeneratorService } from '../../../../../shared/components/form-inputs/services/inputs-generator.service';
-import { Counter } from '../../../../../shared/components/form-inputs/components/counter/counter';
-import { OrgStructure } from '../../../../../shared/models/org-structure';
-import { ALERT_TYPES } from '../../../../../shared/components/alert/alert.component';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { Counter } from '@shared/components/form-inputs/components/counter/counter';
+import { OrgStructure } from '@shared/models/org-structure';
+import { ALERT_TYPES } from '@shared/components/alert/alert.component';
 
 @Component({
 	selector: 'hyr-submit-org-structure-form',

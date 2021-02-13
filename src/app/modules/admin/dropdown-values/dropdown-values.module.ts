@@ -3,7 +3,7 @@ import { NgModule } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { DndModule } from 'ngx-drag-drop';
-import { SharedModule } from 'src/app/shared/shared.module';
+import { SharedModule } from '@shared/shared.module';
 import { BenefitsComponent } from './benifts/benefits.component';
 import { CountriesAndCitiesComponent } from './countries-and-cities/countries-and-cities.component';
 import { DropdownValuesComponent } from './dropdown-values.component';
