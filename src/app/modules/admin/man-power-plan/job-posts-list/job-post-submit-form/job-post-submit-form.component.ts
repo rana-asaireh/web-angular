@@ -1,5 +1,5 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
@@ -9,19 +9,25 @@ import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { removeSpaces } from '@shared/utilities/string';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { AdminsList } from '@shared/models/admin.model';
+import { JobPostListService } from '../job-post-list.service';
+import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 @Component({
 	selector: 'hyr-job-post-submit-form',
 	templateUrl: './job-post-submit-form.component.html',
 	styleUrls: ['./job-post-submit-form.component.scss'],
 })
 export class JobPostSubmitFormComponent implements OnInit, OnChanges {
+	@Input() isFullDetails = false;
+	// in case of edit
+	@Input() formInitialValue: any = null;
 	@Input() form: FormGroup = new FormGroup({});
-	@Input() salaryScaleLevels: SalaryScaleLevel[] = [];
-	@Input() salaryScaleUnits: any[] = [];
+	/* 	@Input() salaryScaleLevels: SalaryScaleLevel[] = [];
+	@Input() salaryScaleUnits: any[] = []; */
 	@Input() orgStructureList: OrgStructureDocs | null = null;
 	@Input() adminList: AdminsList | null = null;
-	jobTitle: InputBase<string> = new TextBox({
-		key: 'jobTitle',
+	@Input() recruitersList: AdminsList | null = null;
+	title: InputBase<string> = new TextBox({
+		key: 'title',
 		label: 'man_power_plan.job_title',
 		validation: { required: true },
 	});
@@ -35,21 +41,56 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		label: '',
 		validation: { required: true },
 	});
+	recruiters: InputBase<string> = new Dropdown({
+		key: 'recruiters',
+		label: '',
+		validation: { required: true },
+		config: {
+			hideTopLabel: true,
+		},
+	});
+	numberOfVacancies: InputBase<number> = new TextBox({
+		key: 'numberOfVacancies',
+		type: 'number',
+		label: 'man_power_plan.number_of_vacancies',
+		validation: { required: true },
+		config: {},
+	});
+	isBudgeted: InputBase<boolean> = new Radio<boolean>({
+		key: 'budgeted',
+		label: 'man_power_plan.budgeted',
+		validation: { required: true },
+		config: {},
+		value: true,
+	});
+	notBudgeted: InputBase<boolean> = new Radio<boolean>({
+		key: 'budgeted',
+		label: 'man_power_plan.not_budgeted',
+		validation: { required: true },
+		config: {},
+		value: false,
+	});
 
-	salaryScaleLevelSchemas: Dropdown<{}>[] = [];
+	/* salaryScaleLevelSchemas: Dropdown<{}>[] = []; */
 	orgStructureLevelSchemas: Dropdown<{}>[] = [];
 	selectedOrgStructure: OrgStructure | null = null;
 	orgStructureLevelApproverSchemas: Dropdown<{}>[] = [];
+
+	formInitialValueSet = false;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
 		private fullNamePipe: FullNamePipe,
+		private jobPostListService: JobPostListService,
 	) {}
 
 	ngOnInit(): void {
 		this.form.addControl('orgStructure', this.inputsGenerator.generateFormControl(this.orgStructure));
-		this.form.addControl('jobTitle', this.inputsGenerator.generateFormControl(this.jobTitle));
+		this.form.addControl('title', this.inputsGenerator.generateFormControl(this.title));
+		this.form.addControl('recruiters', this.inputsGenerator.generateFormControl(this.recruiters));
+		this.form.addControl('numberOfVacancies', this.inputsGenerator.generateFormControl(this.numberOfVacancies));
+		this.form.addControl('budgeted', new FormControl(false));
 		if (this.orgStructureList) {
 			this.orgStructure.options = this.orgStructureList.docs.map((orgStructure, index) => {
 				return {
@@ -59,11 +100,11 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				};
 			});
 		}
-		this.addSalaryLevelsToForm();
+		// his.addSalaryLevelsToForm();
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.orgStructureList.currentValue && this.orgStructureList) {
+		if (changes.orgStructureList && changes.orgStructureList.currentValue && this.orgStructureList) {
 			this.orgStructure.options = this.orgStructureList.docs.map((orgStructure, index) => {
 				return {
 					key: orgStructure._id,
@@ -75,16 +116,31 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		if (changes.adminList && changes.adminList.currentValue) {
 			this.addLevelApproversFormGroup();
 		}
-		if (changes.salaryScaleLevels && changes.salaryScaleLevels.currentValue) {
+		if (changes.recruitersList && changes.recruitersList.currentValue) {
+			this.setRecruitersInDropdown();
+		}
+		/* 		if (changes.salaryScaleLevels && changes.salaryScaleLevels.currentValue) {
 			this.addSalaryLevelsToForm();
+		} */
+		if (changes.formInitialValue && changes.formInitialValue.currentValue) {
+			if (this.formInitialValue.orgStructure) {
+				this.form.get('orgStructure')?.setValue(this.formInitialValue.orgStructure);
+				this.onOrgStructureChange(this.formInitialValue.orgStructure);
+				setTimeout(() => {
+					this.form.patchValue(this.formInitialValue);
+				});
+				this.formInitialValueSet = true;
+			}
 		}
 	}
-	// build and populate update form with data
-	addSalaryLevelsToForm(): void {
+
+	/* addSalaryLevelsToForm(): void {
 		if (this.salaryScaleLevels?.length) {
-			this.salaryScaleLevelSchemas = this.salaryScaleLevels.map(level => {
-				return new Dropdown({
-					key: this.getLevelControlName('salaryScaleLevels', level),
+			this.salaryScaleLevelSchemas = [];
+			const formGroup = {};
+			this.salaryScaleLevels.forEach((level, index) => {
+				const schema = new Dropdown({
+					key: this.jobPostListService.getLevelControlName('salaryScaleLevels', level),
 					label: level.name,
 					validation: { required: true },
 					options: level.units.map((unit, unitIndex) => {
@@ -95,16 +151,16 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 						};
 					}),
 				});
-			});
-			this.salaryScaleLevels.forEach((level, index) => {
-				this.form.removeControl(this.getLevelControlName('salaryScaleLevels', level));
-				this.form.addControl(
-					this.getLevelControlName('salaryScaleLevels', level),
-					this.inputsGenerator.generateFormControl(this.salaryScaleLevelSchemas[index]),
-				);
+				this.salaryScaleLevelSchemas.push(schema);
+				formGroup[
+					this.jobPostListService.getLevelControlName('salaryScaleLevels', level)
+				] = this.inputsGenerator.generateFormControl(this.salaryScaleLevelSchemas[index]);
+				this.form.removeControl('salaryScaleLevels');
+				const salaryScaleLevelsGroup = this.fb.group(formGroup);
+				this.form.addControl('salaryScaleLevels', salaryScaleLevelsGroup);
 			});
 		}
-	}
+	} */
 
 	getLevelControlName(prefix: string, level: SalaryScaleLevel | Level): string {
 		return prefix + removeSpaces(level.name) + level.order;
@@ -129,7 +185,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			const formGroup = {};
 			this.selectedOrgStructure.levels.forEach(level => {
 				const schema = new Dropdown({
-					key: this.getLevelControlName('orgStructureLevels', level),
+					key: this.jobPostListService.getLevelControlName('orgStructureLevels', level),
 					label: level.name,
 					validation: { required: true },
 					options: level.units.map((unit, unitIndex) => {
@@ -142,7 +198,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				});
 				this.orgStructureLevelSchemas.push(schema);
 				formGroup[
-					this.getLevelControlName('orgStructureLevels', level)
+					this.jobPostListService.getLevelControlName('orgStructureLevels', level)
 				] = this.inputsGenerator.generateFormControl(schema);
 			});
 			const levelsFormControlsGroup = this.fb.group(formGroup);
@@ -159,10 +215,11 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			const formGroup = {};
 			this.selectedOrgStructure.levels.forEach(level => {
 				const schema = new Dropdown({
-					key: this.getLevelControlName('orgStructureLevelApprovers', level),
+					key: this.jobPostListService.getLevelControlName('orgStructureLevelApprovers', level),
 					label: '',
 					config: {
 						multiple: true,
+						hideTopLabel: true,
 					},
 					// here we need to filter approvers dropdown to show the selected
 					options: this.adminList?.docs.map((admin, adminIndex) => {
@@ -175,7 +232,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				});
 				this.orgStructureLevelApproverSchemas.push(schema);
 				formGroup[
-					this.getLevelControlName('orgStructureLevelApprovers', level)
+					this.jobPostListService.getLevelControlName('orgStructureLevelApprovers', level)
 				] = this.inputsGenerator.generateFormControl(schema);
 			});
 			const levelsFormControlsGroup = this.fb.group(formGroup);
@@ -183,6 +240,9 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		}
 	}
 
+	get orgStructureSalaryScaleLevels(): FormGroup {
+		return this.form.controls.salaryScaleLevels as FormGroup;
+	}
 	get orgStructureLevelControlLevels(): FormGroup {
 		return this.form.controls.orgStructureLevels as FormGroup;
 	}
@@ -191,25 +251,27 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		return this.form.controls.orgStructureLevelApprovers as FormGroup;
 	}
 
-	onSalaryScaleLevelChanged(index: number): void {
+	/* 	onSalaryScaleLevelChanged(index: number): void {
 		console.log(index);
 	}
-
-	onOrgStructureLevelChanged(level: Level): void {
-		// here we need to set the selected approver in the approvers list in the corresponding
+ */
+	onOrgStructureLevelChange(level: Level): void {
+		// here we need to set the selected approver in the approvers list in the corresponding level
 		const selectedUnitId = this.orgStructureLevelControlLevels.get(
-			this.getLevelControlName('orgStructureLevels', level),
+			this.jobPostListService.getLevelControlName('orgStructureLevels', level),
 		)?.value;
 		const selectedUnit = level.units.find(unit => {
 			return unit._id === selectedUnitId;
 		});
 		this.orgStructureLevelControlLevelApprover
-			.get(this.getLevelControlName('orgStructureLevelApprovers', level))
+			.get(this.jobPostListService.getLevelControlName('orgStructureLevelApprovers', level))
 			?.setValue(selectedUnit?.approvers?.map((approver: any) => approver._id));
 	}
 
 	getLevelSelectedUint(level: Level): any {
-		return this.form.get('orgStructureLevels')?.get(this.getLevelControlName('orgStructureLevels', level))?.value;
+		return this.form
+			.get('orgStructureLevels')
+			?.get(this.jobPostListService.getLevelControlName('orgStructureLevels', level))?.value;
 	}
 
 	getLevelSelectedUnitApprovers(level: Level): string {
@@ -242,4 +304,14 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	onSubmit(): void {}
+
+	setRecruitersInDropdown(): void {
+		this.recruiters.options = this.recruitersList?.docs.map((recruiter, index) => {
+			return {
+				key: recruiter._id,
+				id: index,
+				value: this.fullNamePipe.transform(recruiter as any),
+			};
+		});
+	}
 }

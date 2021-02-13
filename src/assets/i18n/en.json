@@ -339,6 +339,13 @@
 		"add_budgeted_vacancy": "Add Budgeted Vacancy",
 		"hiring_managers": "Hiring Managers",
 		"approvers": "Approvers",
-		"recruiters": "Recruiters"
+		"recruiters": "Recruiters",
+		"salary_scale_levels": "Salary Scale Levels",
+		"create_successful": "Create Successful",
+		"number_of_vacancies": "Number Of Vacancies",
+		"budgeted": "Budgeted",
+		"not_budgeted": "Not Budgeted",
+		"see_full_details": "See Full Details",
+		"org_structure_levels": "Org Structure Levels"
 	}
 }
