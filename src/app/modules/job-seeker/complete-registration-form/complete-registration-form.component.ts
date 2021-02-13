@@ -12,7 +12,7 @@ export class CompleteRegistrationFormComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	completeSignupSteps = [];
 	wizardSteps: Step[] = [];
-	activeStep = 1;
+	activeStep = 0;
 	fields = [{ first_name: '' }, { last_name: '' }, { birth_date: '' }];
 	constructor(private completeRegistrationFormService: CompleteRegistrationFormService) {}
 

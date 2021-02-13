@@ -4,13 +4,9 @@
 	</div>
 
 	<form (ngSubmit)="onSubmit()" [formGroup]="formGroup">
-		<div
-			class="my-4 p-4 bg-white light-shadow primary-radius"
-			[class.d-none]="activeStep !== i"
-			*ngFor="let step of completeSignupSteps; index as i"
-		>
+		<div [class.d-none]="activeStep !== i" *ngFor="let step of completeSignupSteps; index as i">
 			<div *ngIf="activeStep === i">
-				<div class="my-2 py-4 border-bottom" *ngFor="let section of step?.sections">
+				<div class="my-4 p-4 bg-white light-shadow primary-radius" *ngFor="let section of step?.sections">
 					<div [ngSwitch]="section.label">
 						<h6>{{ 'job_seeker.' + section.label | translate }}</h6>
 						<div *ngSwitchCase="'personal_information'">
