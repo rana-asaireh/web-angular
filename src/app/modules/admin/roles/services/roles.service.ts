@@ -2,8 +2,8 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { apiPaths } from 'src/app/shared/api-paths';
-import { FilterOptions, FilterStatusOptions, Role } from 'src/app/shared/models/user.model';
+import { apiPaths } from '@shared/api-paths';
+import { FilterOptions, FilterStatusOptions, Role } from '@shared/models/user.model';
 
 @Injectable({
 	providedIn: 'root',

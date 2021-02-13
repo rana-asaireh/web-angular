@@ -1,16 +1,16 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
-import { CountriesList, Country } from 'src/app/shared/models/countries-and-cities.model';
-import { Pagination } from 'src/app/shared/models/pagination.model';
-import { ToastService } from 'src/app/shared/services/toast/toast.service';
+import { CountriesList, Country } from '@shared/models/countries-and-cities.model';
+import { Pagination } from '@shared/models/pagination.model';
+import { ToastService } from '@shared/services/toast/toast.service';
 import {
 	DROPDOWN_VALUES_SECTIONS_ROUTES,
 	DROPDOWN_VALUES_SECTION_TYPES,
 	PAGINATION_INITIALS,
 	TOAST_DEFAULT_DELAY,
-} from '../../../../shared/constants';
-import { UniversitiesList } from '../../../../shared/models/universities.model';
+} from '@shared/constants';
+import { UniversitiesList } from '@shared/models/universities.model';
 import { CountriesAndCitiesService } from '../countries-and-cities/countries-and-cities.service';
 import { DropdownValuesPopupService } from '../popups/popup.service';
 import { UniversitiesService } from './universities.service';
@@ -107,7 +107,8 @@ export class UniversitiesComponent implements OnInit {
 			pagination.collectionSize = collectionSize;
 			pagination.pageSize = pageSize;
 		} else {
-			pagination = PAGINATION_INITIALS;
+			// todo:: not used should be removed @abusaa
+			// pagination = PAGINATION_INITIALS;
 		}
 	}
 

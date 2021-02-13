@@ -39,6 +39,11 @@ const routes: Routes = [
 				loadChildren: () =>
 					import('./modules/admin/offer-settings/offer-settings.module').then(m => m.OfferSettingsModule),
 			},
+			{
+				path: 'email-templates',
+				loadChildren: () =>
+					import('./modules/admin/email-templates/email-templates.module').then(m => m.EmailTemplatesModule),
+			},
 		],
 	},
 	{

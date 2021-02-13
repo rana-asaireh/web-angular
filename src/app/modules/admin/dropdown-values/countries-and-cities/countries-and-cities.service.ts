@@ -1,9 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { apiPaths } from 'src/app/shared/api-paths';
-import { CountriesList, FilterOptions } from 'src/app/shared/models/countries-and-cities.model';
-import { FilterStatusOptions } from '../../../../shared/models/user.model';
+import { FilterStatusOptions } from '@shared/models/user.model';
+import { apiPaths } from '@shared/api-paths';
+import { CountriesList, FilterOptions } from '@shared/models/countries-and-cities.model';
 
 @Injectable({
 	providedIn: 'root',

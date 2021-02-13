@@ -2,6 +2,23 @@
 	"dashboard": {
 		"add_new_role": "Add new Role"
 	},
+	"signup": {
+		"first_name": "First Name",
+		"first_name_placeholder": "Enter First Name",
+		"last_name": "Last Name",
+		"last_name_placeholder": "Enter Last Name",
+		"email": "Email ID",
+		"email_placeholder": "Enter Email ID",
+		"password": "Password",
+		"password_placeholder": "Enter Password",
+		"confirm_password": "Confirm password",
+		"confirm_password_placeholder": "Enter Password Confirmation",
+		"heading_label": "Join as a jobseeker",
+		"signup": "Sign Up",
+		"already_have_account": "already have account?",
+		"cancel": "cancel",
+		"created_successfully": "your account has been created successfully, please check your email for the confirmation link"
+	},
 	"login": {
 		"email": "Email",
 		"password": "Password",
@@ -12,7 +29,8 @@
 		"sign_in": "Sign In",
 		"cancel": "Cancel",
 		"dont_have_account": "Don't have an account?",
-		"sign_up": "Sign up"
+		"sign_up": "Sign up",
+		"confirmation_success": "your account has been confirmed successfully"
 	},
 	"settings": {
 		"admin.users.create_label": "Create Users",
@@ -125,7 +143,7 @@
 			"create_new_evaluation_form": "Create New Evaluation Form",
 			"create": "Create New Evaluation Form",
 			"update": "Update Evaluation Form",
-			"total_weight_should_less_100": "Total weight sum should be less than 100",
+			"total_weight_should_equal_100": "Total weight sum should be equal 100",
 			"add_new_category": "Add new category",
 			"new_evaluation_form_added_successfully": "New evaluation form has been added successfully",
 			"category_name": "Category name",
@@ -233,6 +251,34 @@
 			"offer_requisition": "offer requisition",
 			"approver": "approver",
 			"number_of_approvers": "Number of approvers"
+		},
+		"email_templates": {
+			"email_templates": "Email Templates",
+			"template_editor": "Template Editor",
+			"template_editor_hint": "Template Variables that can be used in the Email: Example: ${variable}",
+			"update": "Update",
+			"preview": "Preview",
+			"subject": "Subject",
+			"notify_candidates": "Notify Candidates",
+			"email_template_updated_successfully": "Email template updated successfully"
+		},
+		"internal_benchmarking": {
+			"internal_benchmarking": "Internal Benchmarking",
+			"basic": "Basic (USD)",
+			"allowances": "Allowances (USD)",
+			"gross": "Gross (USD)",
+			"unit_name_filter": "unit name",
+			"basic_filter": "basic",
+			"allowances_filter": "allowances",
+			"gross_filter": "gross",
+			"action": "Action",
+			"delete": "delete",
+			"failed_to_load_data": "Failed to load data",
+			"failed_to_delete": "Failed to delete",
+			"import_excel_file": "Import",
+			"internal_benchmarking_export": "Export",
+			"upload_csv_file": "Upload csv file",
+			"close": "Close"
 		}
 	},
 	"job_seeker": {
@@ -353,7 +399,8 @@
 		"error_happened": "Error happened, please try again",
 		"email_should_be_valid_syntax": "Email should be with a valid syntax",
 		"confirm_not_match_password": "Confirm password should match confirm password",
-		"should_match": "Should be matched with"
+		"should_match": "Should be matched with",
+		"email_already_exists": "email already exists"
 	},
 	"jobs": {},
 	"candidates": {},

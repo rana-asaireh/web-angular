@@ -6,6 +6,7 @@
 		[ngClass]="classes"
 		[disabled]="disabled"
 	>
+		<span [ngClass]="fontIcon" *ngIf="fontIcon"></span>
 		<span class="icon material-icons" [ngClass]="font" *ngIf="icon || font">
 			{{ icon }}
 		</span>

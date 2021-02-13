@@ -1,9 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { apiPaths } from 'src/app/shared/api-paths';
-import { EducationLevelsList, FilterOptions } from 'src/app/shared/models/education-levels.model';
-import { FilterStatusOptions } from '../../../../shared/models/user.model';
+import { FilterStatusOptions } from '@shared/models/user.model';
+import { apiPaths } from '@shared/api-paths';
+import { EducationLevelsList, FilterOptions } from '@shared/models/education-levels.model';
 
 @Injectable({
 	providedIn: 'root',

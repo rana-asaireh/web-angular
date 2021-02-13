@@ -9,6 +9,8 @@ export const apiPaths = {
 		forgetPassword: environment.apiPath + '/users/forget-password/',
 		restPassword: environment.apiPath + '/users/{id}/reset-password?token={token}',
 		refreshToken: environment.apiPath + '/auth/refresh-token',
+		confirmation: `${environment.apiPath}/jobseekers/confirm/{id}`,
+		signupJobseeker: environment.apiPath + '/jobseekers',
 	},
 	admin: {
 		users: {
@@ -163,6 +165,17 @@ export const apiPaths = {
 			getScaleUnits: `${environment.apiPath}/salary-scale-units/`,
 			deleteScaleUnits: `${environment.apiPath}/salary-scale-units/`,
 			createScaleUnits: `${environment.apiPath}/salary-scale-units/`,
+		},
+		emailTemplates: {
+			getAll: `${environment.apiPath}/email-templates/`,
+			getItem: `${environment.apiPath}/email-templates/{id}`,
+			update: `${environment.apiPath}/email-templates/{id}`,
+		},
+		internalBenchmarking: {
+			getAll: `${environment.apiPath}/internal-benchmark`,
+			delete: `${environment.apiPath}/internal-benchmark/{id}`,
+			import: `${environment.apiPath}/internal-benchmark/{fileKey}`,
+			downloadTemplate: `${environment.apiPath}/internal-benchmark/download-template`,
 		},
 	},
 	jobSeeker: {

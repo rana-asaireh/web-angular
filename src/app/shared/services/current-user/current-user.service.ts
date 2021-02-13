@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 import { BehaviorSubject } from 'rxjs';
-import { ADMIN_ROLES } from '../../constants';
+import { ADMIN_ROLES } from '@shared/constants';
 import { UserData } from '../../models/user.model';
 import { LocalStorageService } from '../local-storage/local-storage.service';
 
@@ -92,7 +92,7 @@ export class CurrentUserService {
 	 */
 	setToken(token: string): void {
 		let currentUserData = localStorage.getItem('user');
-		const rememberMe = currentUserData ? true : false;
+		const rememberMe = !!currentUserData;
 		currentUserData = currentUserData ? currentUserData : sessionStorage.getItem('user');
 		const parsedCurrentUserData = JSON.parse(currentUserData as any);
 		parsedCurrentUserData.token = token;

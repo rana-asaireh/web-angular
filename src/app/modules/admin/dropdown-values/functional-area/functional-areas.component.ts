@@ -1,15 +1,15 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
-import { FunctionalAreasList } from 'src/app/shared/models/functional-areas.model';
-import { Pagination } from 'src/app/shared/models/pagination.model';
-import { ToastService } from 'src/app/shared/services/toast/toast.service';
+import { FunctionalAreasList } from '@shared/models/functional-areas.model';
+import { Pagination } from '@shared/models/pagination.model';
+import { ToastService } from '@shared/services/toast/toast.service';
 import {
 	DROPDOWN_VALUES_SECTIONS_ROUTES,
 	DROPDOWN_VALUES_SECTION_TYPES,
 	PAGINATION_INITIALS,
 	TOAST_DEFAULT_DELAY,
-} from '../../../../shared/constants';
+} from '@shared/constants';
 import { DropdownValuesPopupService } from '../popups/popup.service';
 import { FunctionalAreasService } from './functional-areas.service';
 
