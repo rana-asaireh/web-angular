@@ -262,7 +262,18 @@ export class LeftSideFilterComponent implements OnInit {
 	dateFromUpdated(event: any): void {
 		this.datePublishedTo.validation = { min: event };
 		this.formGroup.controls.datePublishedTo.setValidators(Validators.min(event));
-		this.formGroup.controls.datePublishedTo.setValue(event);
-		// console.log(this.formGroup.controls.datePublishedTo);
+		if (this.dateToIsLessThanFrom(event, this.formGroup.controls.datePublishedTo.value)) {
+			this.formGroup.controls.datePublishedTo.setValue(event);
+		}
+		console.log();
+	}
+
+	dateToIsLessThanFrom(dateFrom: any, dateTo: any): boolean {
+		const dateFromObj = new Date(dateFrom?.year, dateFrom?.month, dateFrom?.day);
+		const dateToObj = new Date(dateTo?.year, dateTo?.month, dateTo?.day);
+		if (dateToObj < dateFromObj) {
+			return true;
+		}
+		return false;
 	}
 }
