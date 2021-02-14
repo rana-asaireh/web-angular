@@ -275,7 +275,8 @@
 			"internal_benchmarking_download": "تنزيل",
 			"upload_csv_file": "تحميل ملف",
 			"close": "إغلاق",
-			"deleted_successfully": "تمت عملية الحذف بنجاح"
+			"deleted_successfully": "تمت عملية الحذف بنجاح",
+			"are_you_sure_you_want_to_delete": "هل أنت متأكد أنك تريد الحذف؟"
 		}
 	},
 	"forget_password": {

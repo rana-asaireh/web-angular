@@ -26,7 +26,7 @@
 		</tr>
 		<tbody>
 			<tr *ngFor="let row of tableRows.docs">
-				<td *ngFor="let salaryScaleLevel of salaryScaleLevels; let i = index">{{ row.units[i].name }}</td>
+				<td *ngFor="let salaryScaleLevel of salaryScaleLevels; let i = index">{{ row.units[i] }}</td>
 				<td>{{ row.basic }}</td>
 				<td>{{ row.allowances }}</td>
 				<td>{{ row.gross }}</td>
