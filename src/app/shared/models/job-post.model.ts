@@ -1,5 +1,5 @@
-export interface LevelApprovers {
-	level_id: string;
+export interface UnitApprover {
+	unit_id: string;
 	approvers: string[];
 }
 
@@ -9,7 +9,7 @@ export interface BasicDetails {
 	org_structure_units: string[];
 	salary_scale_units: string[];
 	recruiters: string[];
-	approvers: LevelApprovers[];
+	approvers: UnitApprover[];
 	budgeted: boolean;
 	number_of_vacancies: number;
 }

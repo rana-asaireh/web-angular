@@ -47,6 +47,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		validation: { required: true },
 		config: {
 			hideTopLabel: true,
+			multiple: true,
 		},
 	});
 	numberOfVacancies: InputBase<number> = new TextBox({

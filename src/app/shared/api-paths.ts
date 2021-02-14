@@ -175,6 +175,9 @@ export const apiPaths = {
 			import: `${environment.apiPath}/internal-benchmark/{fileKey}`,
 			downloadTemplate: `${environment.apiPath}/internal-benchmark/download-template`,
 		},
+		jobPosting: {
+			create: `${environment.apiPath}/job-post`,
+		},
 	},
 	files: {
 		upload: environment.apiPath + '/files/',

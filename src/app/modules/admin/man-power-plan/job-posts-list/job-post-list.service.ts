@@ -18,6 +18,6 @@ export class JobPostListService {
 	}
 
 	createJobPost(data: BasicDetails): Observable<any> {
-		return this.http.post(`${apiPaths.admin.users.create}`, data);
+		return this.http.post(`${apiPaths.admin.jobPosting.create}`, data);
 	}
 }
