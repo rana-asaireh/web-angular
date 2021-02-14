@@ -1,6 +1,5 @@
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { OrgStructureService } from '../../../org-structure/service/org-structure.service';
-import { OrgStructureUnitsService } from '../../../org-structure/org-structure-units/services/org-structure-units.service';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -68,11 +67,7 @@ export class LeftSideFilterComponent implements OnInit {
 		},
 	});
 
-	constructor(
-		private orgStructureService: OrgStructureService,
-		private orgStructureUnitsService: OrgStructureUnitsService,
-		private inputsGenerator: InputsGeneratorService,
-	) {}
+	constructor(private orgStructureService: OrgStructureService, private inputsGenerator: InputsGeneratorService) {}
 
 	ngOnInit(): void {
 		this.formGroup.addControl(
@@ -98,10 +93,8 @@ export class LeftSideFilterComponent implements OnInit {
 				for (const level of data.levels) {
 					this.levels.push({ name: level.name, id: level._id, units: level.units });
 					this.initFormGroupForLevel(level._id);
-					// this.levelGroup.addControl(level._id, new FormGroup({}));
-					// this.unitCheckboxes.push([]);
 				}
-				this.loadUnits();
+				this.generateUnitCheckboxes();
 			},
 			error => {
 				console.log(error);
@@ -126,30 +119,17 @@ export class LeftSideFilterComponent implements OnInit {
 		this.unitCheckboxes.push(checkboxArr);
 	}
 
-	loadUnits(): void {
-		for (const levelIndex of Object.keys(this.levels)) {
-			if (this.levels.hasOwnProperty(levelIndex)) {
-				for (const i of Object.keys(this.levels[levelIndex].units)) {
-					if (this.levels[levelIndex].units.hasOwnProperty(i)) {
-						this.orgStructureUnitsService.getUnit(this.levels[levelIndex].units[i]).subscribe(
-							(data: any) => {
-								const unitObj = { name: data.name, id: data._id };
-								this.levels[levelIndex].units[i] = unitObj;
-								this.addCheckbox(unitObj, levelIndex, this.levels[levelIndex].id);
-							},
-							error => {
-								console.log(error);
-							},
-						);
-					}
-				}
+	generateUnitCheckboxes(): void {
+		this.levels.forEach((level, index) => {
+			for (const unit of level.units) {
+				this.addCheckbox(unit, index, level.id);
 			}
-		}
+		});
 	}
 
 	addCheckbox(unitObj: any, levelIndex: any, levelId: any): void {
 		const checkbox = new Checkbox({
-			key: unitObj.id,
+			key: unitObj._id,
 			label: '',
 			value: false,
 			config: {
@@ -158,7 +138,7 @@ export class LeftSideFilterComponent implements OnInit {
 		});
 		this.unitCheckboxes[levelIndex].push(checkbox);
 		(this.levelGroup.controls[levelId] as FormGroup).addControl(
-			unitObj.id,
+			unitObj._id,
 			this.inputsGenerator.generateFormControl(checkbox),
 		);
 	}
