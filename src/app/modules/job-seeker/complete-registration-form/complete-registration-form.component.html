@@ -9,8 +9,9 @@
 				<div class="my-4 p-4 bg-white light-shadow primary-radius" *ngFor="let section of step?.sections">
 					<div [ngSwitch]="section.label">
 						<h6>{{ 'job_seeker.' + section.label | translate }}</h6>
+
 						<div *ngSwitchCase="'personal_information'">
-							<hyr-single-fields-form [fields]="section.fields"></hyr-single-fields-form>
+							<hyr-single-fields-form [fields]="section.fields"> </hyr-single-fields-form>
 						</div>
 
 						<hyr-work-experiences-form
@@ -21,19 +22,25 @@
 
 						<hyr-professional-experience-form
 							[formGroup]="formGroup"
+							[fields]="section.fields"
 							*ngSwitchCase="'professional_experience'"
 						></hyr-professional-experience-form>
 
-						<hyr-languages-form [formGroup]="formGroup" *ngSwitchCase="'languages'"></hyr-languages-form>
-						<hyr-skills-form [formGroup]="formGroup" *ngSwitchCase="'add_3_5_skills'"></hyr-skills-form>
+						<hyr-languages-form [formGroup]="formGroup" *ngSwitchCase="'languages'"> </hyr-languages-form>
+
+						<hyr-skills-form [formGroup]="formGroup" *ngSwitchCase="'add_3_5_skills'"> </hyr-skills-form>
+
 						<hyr-education-form
 							[formGroup]="formGroup"
+							[fields]="section.fields"
 							*ngSwitchCase="'education_information'"
 						></hyr-education-form>
+
 						<hyr-driving-license-form
 							[formGroup]="formGroup"
 							*ngSwitchCase="'driving_license'"
 						></hyr-driving-license-form>
+
 						<div *ngSwitchCase="'visual_information'">visual_information</div>
 					</div>
 				</div>

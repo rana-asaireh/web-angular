@@ -24,6 +24,7 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	sectorsList: Sector[] = [];
 	countriesList: Country[] = [];
 	citiesList: any[] = [];
+	fieldsList = [];
 	companyName: InputBase<string> = new TextBox({
 		key: 'companyName',
 		value: '',
@@ -104,7 +105,10 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		console.log(changes);
+		// fill fields from the api
+		if (changes.fields.currentValue) {
+			this.fieldsList = changes.fields.currentValue;
+		}
 	}
 
 	// get workExperiencesForms group control
@@ -197,5 +201,10 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 
 	addNewForm(): void {
 		this.workExperiencesForms.push(this.generateNewGroup());
+	}
+
+	// check if should show the field based on the backend
+	checkFieldAvailable(fieldName: string): number {
+		return this.fieldsList.filter((field: any) => field.name === fieldName).length;
 	}
 }

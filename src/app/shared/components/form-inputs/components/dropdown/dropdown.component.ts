@@ -25,9 +25,8 @@ export class DropdownComponent implements OnInit {
 			validation: {},
 			type: '',
 			options: [],
-			config: {
-				isTagMenu: false,
-			},
+			config: {},
+			subLabel: '',
 		};
 	}
 

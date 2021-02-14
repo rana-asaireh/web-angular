@@ -1,9 +1,9 @@
 import { Injectable } from '@angular/core';
-import { InputBase } from '../../../../../../shared/components/form-inputs/input-base';
-import { TextBox } from '../../../../../../shared/components/form-inputs/components/text-box/text-box';
-import { Datepicker } from '../../../../../../shared/components/form-inputs/components/datepicker/datepicker';
-import { Dropdown } from '../../../../../../shared/components/form-inputs/components/dropdown/dropdown';
-import { Radio } from '../../../../../../shared/components/form-inputs/components/radio/radio';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
+import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
+import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 
 @Injectable({
 	providedIn: 'root',
@@ -22,7 +22,6 @@ export class SingleRegistrationFieldService {
 		'nationality',
 	];
 	checkboxFields = [];
-	radioFields = ['are_you_an_ex_employee'];
 
 	generateInputFieldSchema(fieldLabel: string): InputBase {
 		if (this.datePickerFields.includes(fieldLabel)) {

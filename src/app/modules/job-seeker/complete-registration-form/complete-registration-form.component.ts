@@ -10,11 +10,10 @@ import { Step } from '@shared/models/wizard-step.model';
 })
 export class CompleteRegistrationFormComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
-	completeSignupSteps = [];
+	completeSignupSteps = [] as any;
 	wizardSteps: Step[] = [];
 	activeStep = 0;
 	fields = [{ first_name: '' }, { last_name: '' }, { birth_date: '' }];
-
 	constructor(private completeRegistrationFormService: CompleteRegistrationFormService) {}
 
 	ngOnInit(): void {
@@ -28,6 +27,7 @@ export class CompleteRegistrationFormComponent implements OnInit {
 
 	getSchemaList(): any {
 		this.completeRegistrationFormService.getFormSchema().subscribe(data => {
+			console.log(data);
 			this.completeSignupSteps = data.steps;
 			this.wizardGenerator(data?.steps?.length);
 		});

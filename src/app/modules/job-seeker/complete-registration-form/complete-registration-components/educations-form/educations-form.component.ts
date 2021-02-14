@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
@@ -23,6 +23,8 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 	sectorsList: Sector[] = [];
 	countriesList: Country[] = [];
 	citiesList: any[] = [];
+	@Input() fields: any;
+	fieldsList = [];
 	highestEducation: InputBase<string> = new Dropdown({
 		key: 'highestEducation',
 		value: '',
@@ -119,7 +121,13 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 		this.getEducationQualificationsList();
 	}
 
-	ngOnChanges(): void {}
+	ngOnChanges(changes: SimpleChanges): void {
+		console.log(changes.fields.currentValue);
+		// fill fields from the api
+		if (changes.fields.currentValue) {
+			this.fieldsList = changes.fields.currentValue;
+		}
+	}
 
 	// get educationForms group control
 	get educationForms(): FormArray {
@@ -131,14 +139,16 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 	}
 
 	getCountriesList(searchQuery: string = ''): void {
-		this.countriesAndCitiesService.getCountriesList({ name: searchQuery }).subscribe((data: any) => {
+		this.countriesAndCitiesService.getCountriesList({ name: searchQuery }, 'jobseeker').subscribe((data: any) => {
 			this.fillCountriesList(data.docs);
 		});
 	}
 	getEducationQualificationsList(searchQuery: string = ''): void {
-		this.educationLevelsService.getEducationLevelsList({ name: searchQuery }).subscribe((data: any) => {
-			this.fillQualificationsLevelsList(data.docs);
-		});
+		this.educationLevelsService
+			.getEducationLevelsList({ name: searchQuery }, 'jobseeker')
+			.subscribe((data: any) => {
+				this.fillQualificationsLevelsList(data.docs);
+			});
 	}
 
 	getCitiesList(countryId: string): void {
@@ -181,8 +191,8 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 	}
 
 	// update cities list on country change
-	countryChanged(countryId: string): void {
-		this.getCitiesList(countryId);
+	countryChanged(event: any): void {
+		this.getCitiesList(event.id);
 	}
 
 	searchCountry(searchKey: any): void {
@@ -191,7 +201,6 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 
 	generateNewGroup(): FormGroup {
 		return new FormGroup({
-			highestEducation: this.inputsGenerator.generateFormControl(this.highestEducation),
 			country: this.inputsGenerator.generateFormControl(this.country),
 			city: this.inputsGenerator.generateFormControl(this.city),
 			universityOrSchool: this.inputsGenerator.generateFormControl(this.universityOrSchool),
@@ -206,10 +215,16 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 	}
 
 	initializeForm(): void {
+		this.formGroup.addControl('highestEducation', this.inputsGenerator.generateFormControl(this.highestEducation));
 		this.formGroup.addControl('educationForms', this.fb.array([this.generateNewGroup()]));
 	}
 
 	addNewForm(): void {
 		this.educationForms.push(this.generateNewGroup());
+	}
+
+	// check if should show the field based on the backend
+	checkFieldAvailable(fieldName: string): number {
+		return this.fieldsList.filter((field: any) => field.name === fieldName).length;
 	}
 }

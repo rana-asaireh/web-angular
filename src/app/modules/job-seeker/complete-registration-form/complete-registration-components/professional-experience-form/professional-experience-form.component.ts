@@ -1,24 +1,26 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { InputBase } from '../../../../../shared/components/form-inputs/input-base';
-import { Radio } from '../../../../../shared/components/form-inputs/components/radio/radio';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import { Dropdown } from '../../../../../shared/components/form-inputs/components/dropdown/dropdown';
-import { TextBox } from '../../../../../shared/components/form-inputs/components/text-box/text-box';
-import { InputsGeneratorService } from '../../../../../shared/components/form-inputs/services/inputs-generator.service';
+import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
+import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { SectorsService } from '../../../../admin/dropdown-values/sectors/sectors.service';
-import { Sector } from '../../../../../shared/models/sectors.model';
+import { Sector } from '@shared/models/sectors.model';
 import { ExperienceLevelsService } from '../../../../admin/dropdown-values/experience-levels/experience-levels.service';
 import { FunctionalAreasService } from '../../../../admin/dropdown-values/functional-area/functional-areas.service';
-import { FunctionalArea } from '../../../../../shared/models/functional-areas.model';
-import { ExperienceLevel } from '../../../../../shared/models/experience-levels.model';
+import { FunctionalArea } from '@shared/models/functional-areas.model';
+import { ExperienceLevel } from '@shared/models/experience-levels.model';
 
 @Component({
 	selector: 'hyr-professional-experience-form',
 	templateUrl: './professional-experience-form.component.html',
 	styleUrls: ['./professional-experience-form.component.scss'],
 })
-export class ProfessionalExperienceFormComponent implements OnInit {
+export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
+	@Input() fields: any;
+	fieldsList = [];
 	priorExperience: InputBase<string | boolean> = new Radio({
 		key: 'priorExperience',
 		value: 'yes',
@@ -86,6 +88,14 @@ export class ProfessionalExperienceFormComponent implements OnInit {
 		this.getSectorsList();
 		this.getExperienceLevelsList();
 		this.getFunctionalAreasList();
+	}
+
+	ngOnChanges(changes: SimpleChanges): void {
+		console.log(changes.fields.currentValue);
+		// fill fields from the api
+		if (changes.fields.currentValue) {
+			this.fieldsList = changes.fields.currentValue;
+		}
 	}
 
 	// get professionalExperiencesForms group control
@@ -164,5 +174,10 @@ export class ProfessionalExperienceFormComponent implements OnInit {
 				expectedMonthlySalary: this.inputsGenerator.generateFormControl(this.expectedMonthlySalary),
 			}),
 		);
+	}
+
+	// check if should show the field based on the backend
+	checkFieldAvailable(fieldName: string): number {
+		return this.fieldsList.filter((field: any) => field.name === fieldName).length;
 	}
 }

@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { apiPaths } from '../../../../shared/api-paths';
+import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
 
@@ -20,5 +20,9 @@ export class CompleteRegistrationFormService {
 				return data;
 			}),
 		);
+	}
+
+	checkFieldAvailable(fieldName: string, fieldsArray: any = []): boolean {
+		return fieldsArray.filter((field: any) => field.name === fieldName);
 	}
 }

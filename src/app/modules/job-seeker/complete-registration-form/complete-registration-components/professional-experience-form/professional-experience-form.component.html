@@ -1,44 +1,54 @@
 <div>
-	<!--	<h6 class="col-12">{{ 'job_seeker.professional_experiences' | translate }} <span class="text-danger">*</span></h6>-->
-	<label class="w-100">
-		<span class="text-headings">{{ 'job_seeker.do_you_have_prior_experience' | translate }} </span>
-	</label>
-	<div class="d-flex flex-row">
-		<hyr-form-input
-			[input]="priorExperience"
-			[form]="formGroup"
-			fGroupName="priorExperienceYes"
-			controlName="yes"
-			(radioUpdated)="updatePriorExperience($event)"
-		></hyr-form-input>
-		<hyr-form-input
-			[input]="priorExperience"
-			[form]="formGroup"
-			fGroupName="priorExperienceNo"
-			controlName="no"
-			(radioUpdated)="updatePriorExperience($event)"
-		></hyr-form-input>
+	<div *ngIf="checkFieldAvailable('do_you_have_prior_work_experience')">
+		<label class="w-100">
+			<span class="text-headings">{{ 'job_seeker.do_you_have_prior_experience' | translate }} </span>
+		</label>
+		<div class="d-flex flex-row">
+			<hyr-form-input
+				[input]="priorExperience"
+				[form]="formGroup"
+				fGroupName="priorExperienceYes"
+				controlName="yes"
+				(radioUpdated)="updatePriorExperience($event)"
+			></hyr-form-input>
+			<hyr-form-input
+				[input]="priorExperience"
+				[form]="formGroup"
+				fGroupName="priorExperienceNo"
+				controlName="no"
+				(radioUpdated)="updatePriorExperience($event)"
+			></hyr-form-input>
+		</div>
 	</div>
 	<div class="row">
-		<div class="col-md-4 col-lg-3 my-2" *ngIf="priorExperienceControl.value === 'no'">
+		<div
+			class="col-md-4 col-lg-3 my-2"
+			*ngIf="priorExperienceControl.value === 'no' && checkFieldAvailable('sector_experience')"
+		>
 			<hyr-form-input [input]="jobByTitle" [form]="professionalExperiencesForms"></hyr-form-input>
 		</div>
-		<div class="col-md-4 col-lg-3 my-2">
+		<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('sector')">
 			<hyr-form-input [input]="sector" [form]="professionalExperiencesForms"></hyr-form-input>
 		</div>
-		<div class="col-md-4 col-lg-3 my-2">
+		<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('functional_area')">
 			<hyr-form-input [input]="functionalArea" [form]="professionalExperiencesForms"></hyr-form-input>
 		</div>
-		<div class="col-md-4 col-lg-3 my-2">
+		<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('experience_level')">
 			<hyr-form-input [input]="experienceLevel" [form]="professionalExperiencesForms"></hyr-form-input>
 		</div>
-		<div class="col-md-4 col-lg-3 my-2" *ngIf="priorExperienceControl.value === 'yes'">
+		<div
+			class="col-md-4 col-lg-3 my-2"
+			*ngIf="priorExperienceControl.value === 'yes' && checkFieldAvailable('years_of_experience')"
+		>
 			<hyr-form-input [input]="yearOfExperience" [form]="professionalExperiencesForms"></hyr-form-input>
 		</div>
-		<div class="col-md-4 col-lg-3 my-2" *ngIf="priorExperienceControl.value === 'yes'">
+		<div
+			class="col-md-4 col-lg-3 my-2"
+			*ngIf="priorExperienceControl.value === 'yes' && checkFieldAvailable('last_month_salary')"
+		>
 			<hyr-form-input [input]="lastMonthSalary" [form]="professionalExperiencesForms"></hyr-form-input>
 		</div>
-		<div class="col-md-4 col-lg-3 my-2">
+		<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('expected_monthly_salary')">
 			<hyr-form-input [input]="expectedMonthlySalary" [form]="professionalExperiencesForms"></hyr-form-input>
 		</div>
 	</div>

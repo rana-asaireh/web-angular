@@ -3,15 +3,15 @@
 		<hyr-form-input [controlName]="'companyName'" [input]="companyName" [form]="workExperiencesFormGroup(index)">
 		</hyr-form-input>
 	</div>
-	<div class="col-md-4 col-lg-3 my-2">
+	<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('title')">
 		<hyr-form-input [controlName]="'title'" [input]="title" [form]="workExperiencesFormGroup(index)">
 		</hyr-form-input>
 	</div>
-	<div class="col-md-4 col-lg-3 my-2">
+	<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('sector')">
 		<hyr-form-input [input]="sector" [controlName]="'sector'" [form]="workExperiencesFormGroup(index)">
 		</hyr-form-input>
 	</div>
-	<div class="col-md-4 col-lg-3 my-2">
+	<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('country')">
 		<hyr-form-input
 			[input]="country"
 			controlName="country"
@@ -20,24 +20,27 @@
 			(dropDownSearch)="searchCountry($event)"
 		></hyr-form-input>
 	</div>
-	<div class="col-md-4 col-lg-3 my-2">
+	<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('city')">
 		<hyr-form-input [input]="city" [controlName]="'city'" [form]="workExperiencesFormGroup(index)">
 		</hyr-form-input>
 	</div>
 
-	<div class="col-md-4 col-lg-3 my-2">
+	<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('start_date')">
 		<hyr-form-input [input]="startDate" [controlName]="'startDate'" [form]="workExperiencesFormGroup(index)">
 		</hyr-form-input>
 	</div>
-	<div class="col-md-4 col-lg-3 my-2" *ngIf="!workExperiencesFormGroup(index).controls.toDate.value">
+	<div
+		class="col-md-4 col-lg-3 my-2"
+		*ngIf="!workExperiencesFormGroup(index).controls.toDate.value && checkFieldAvailable('end_date')"
+	>
 		<hyr-form-input [input]="endDate" [controlName]="'endDate'" [form]="workExperiencesFormGroup(index)">
 		</hyr-form-input>
 	</div>
-	<div class="col-md-4 col-lg-3 my-2">
+	<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('to_date')">
 		<hyr-form-input [input]="toDate" [controlName]="'toDate'" [form]="workExperiencesFormGroup(index)">
 		</hyr-form-input>
 	</div>
-	<div class="col-12 my-2">
+	<div class="col-12 my-2" *ngIf="checkFieldAvailable('roles_and_responsibilities')">
 		<hyr-form-input [input]="roles" [controlName]="'roles'" [form]="workExperiencesFormGroup(index)">
 		</hyr-form-input>
 	</div>

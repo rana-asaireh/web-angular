@@ -1,14 +1,11 @@
 <div>
-	<!--	<h6 class="col-12">{{ 'job_seeker.educational_information' | translate }} <span class="text-danger">*</span></h6>-->
-
-	<!--	<div class="w-100 my-2">-->
-	<!--		<div class='col-md-4 col-lg-3'>-->
-	<!--			<hyr-form-input [input]="highestEducation" [form]="educationForms"></hyr-form-input>-->
-	<!--		</div>-->
-	<!--	</div>-->
-
-	<div class="row w-100" *ngFor="let educationForm of educationForms.controls; let index = index">
-		<div class="col-md-4 col-lg-3 my-2">
+	<div class="row my-2" *ngIf="checkFieldAvailable('highest_education')">
+		<div class="col-md-4 col-lg-3">
+			<hyr-form-input [input]="highestEducation" [form]="formGroup"></hyr-form-input>
+		</div>
+	</div>
+	<div class="row" *ngFor="let educationForm of educationForms.controls; let index = index">
+		<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('country')">
 			<hyr-form-input
 				[input]="country"
 				controlName="country"
@@ -17,27 +14,24 @@
 				(dropDownSearch)="searchCountry($event)"
 			></hyr-form-input>
 		</div>
-
-		<div class="col-md-4 col-lg-3 my-2">
+		<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('city')">
 			<hyr-form-input controlName="city" [form]="educationFormGroup(index)" [input]="city"> </hyr-form-input>
 		</div>
-
-		<div class="col-md-4 col-lg-3 my-2">
+		<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('university_or_school')">
 			<hyr-form-input
 				controlName="universityOrSchool"
 				[form]="educationFormGroup(index)"
 				[input]="universityOrSchool"
 			></hyr-form-input>
 		</div>
-		<div class="col-md-4 col-lg-3 my-2">
+		<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('field_of_study')">
 			<hyr-form-input
 				controlName="fieldOfStudy"
 				[form]="educationFormGroup(index)"
 				[input]="fieldOfStudy"
 			></hyr-form-input>
 		</div>
-
-		<div class="col-md-4 col-lg-3 my-2">
+		<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('educational_qualification')">
 			<hyr-form-input
 				controlName="educationalQualification"
 				[form]="educationFormGroup(index)"
@@ -45,30 +39,31 @@
 			>
 			</hyr-form-input>
 		</div>
-
-		<div class="col-md-4 col-lg-3 my-2">
+		<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('grading_system')">
 			<hyr-form-input
 				controlName="gradingSystem"
 				[form]="educationFormGroup(index)"
 				[input]="gradingSystem"
 			></hyr-form-input>
 		</div>
-
-		<div class="col-md-4 col-lg-3 my-2">
+		<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('grade')">
 			<hyr-form-input controlName="grade" [form]="educationFormGroup(index)" [input]="grade"> </hyr-form-input>
 		</div>
-		<div class="col-md-4 col-lg-3 my-2">
+		<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('start_date')">
 			<hyr-form-input
 				controlName="startDate"
 				[form]="educationFormGroup(index)"
 				[input]="startDate"
 			></hyr-form-input>
 		</div>
-		<div class="col-md-4 col-lg-3 my-2" *ngIf="!educationFormGroup(index).controls.currentlyStudying.value">
+		<div
+			class="col-md-4 col-lg-3 my-2"
+			*ngIf="!educationFormGroup(index).controls.currentlyStudying.value && checkFieldAvailable('end_date')"
+		>
 			<hyr-form-input controlName="endDate" [form]="educationFormGroup(index)" [input]="endDate">
 			</hyr-form-input>
 		</div>
-		<div class="col-md-4 col-lg-3 my-2">
+		<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('currently_studying')">
 			<hyr-form-input
 				controlName="currentlyStudying"
 				[form]="educationFormGroup(index)"

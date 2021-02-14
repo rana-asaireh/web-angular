@@ -11,7 +11,7 @@ import { InputsGeneratorService } from '../form-inputs/services/inputs-generator
 })
 export class DegreeLevelComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
-	@Input() groupIndex = null;
+	@Input() groupIndex = '';
 	degree: InputBase<string | boolean> = new Radio({
 		key: 'degree',
 		value: 'beginner',
@@ -34,7 +34,7 @@ export class DegreeLevelComponent implements OnInit, OnChanges {
 	}
 
 	// get bar value based on selected  degree
-	getValue(currentDegree: string, selectedDegree: string | boolean): number {
+	getValue(currentDegree: string, selectedDegree: any): number {
 		let barValue = 0;
 
 		if (selectedDegree === 'expert') {
