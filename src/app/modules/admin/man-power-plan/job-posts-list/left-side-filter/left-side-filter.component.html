@@ -10,10 +10,20 @@
 					<span class="text-headings">{{ level.name }}</span>
 				</div>
 
+				<div class="d-flex justify-content-between align-items-center">
+					<span class="text-secondary text-capitalize">{{
+						'settings.man_power_plan_search.all' | translate
+					}}</span>
+					<hyr-form-input
+						[input]="unitCheckboxes[levelIndex][0]"
+						[form]="getLevelFormGroup(level.id)"
+					></hyr-form-input>
+				</div>
+
 				<div *ngFor="let unit of level.units; index as unitIndex" class="d-flex justify-content-between">
 					<span class="text-secondary text-capitalize">{{ unit.name }}</span>
 					<hyr-form-input
-						[input]="unitCheckboxes[levelIndex][unitIndex]"
+						[input]="unitCheckboxes[levelIndex][unitIndex + 1]"
 						[form]="getLevelFormGroup(level.id)"
 					></hyr-form-input>
 				</div>
@@ -24,9 +34,16 @@
 					<span class="text-headings">{{ 'settings.man_power_plan_search.position_id' | translate }}</span>
 				</div>
 
+				<div class="d-flex justify-content-between align-items-center">
+					<span class="text-secondary text-capitalize">{{
+						'settings.man_power_plan_search.all' | translate
+					}}</span>
+					<hyr-form-input [input]="idCheckboxes[0]" [form]="idGroup"></hyr-form-input>
+				</div>
+
 				<div *ngFor="let posObj of positionsIds; index as i" class="d-flex justify-content-between">
 					<span class="text-secondary text-capitalize">{{ posObj.name }}</span>
-					<hyr-form-input [input]="idCheckboxes[i]" [form]="idGroup"></hyr-form-input>
+					<hyr-form-input [input]="idCheckboxes[i + 1]" [form]="idGroup"></hyr-form-input>
 				</div>
 			</accordion-group>
 
@@ -49,9 +66,18 @@
 					<span class="text-headings">{{ 'settings.man_power_plan_search.status' | translate }}</span>
 				</div>
 
-				<div *ngFor="let statusObj of statuses; index as i" class="d-flex justify-content-between">
+				<div class="d-flex justify-content-between align-items-center">
+					<span class="text-secondary text-capitalize">{{
+						'settings.man_power_plan_search.all' | translate
+					}}</span>
+					<hyr-form-input [input]="statusCheckboxes[0]" [form]="statusGroup"></hyr-form-input>
+				</div>
+				<div
+					*ngFor="let statusObj of statuses; index as i"
+					class="d-flex justify-content-between align-items-center"
+				>
 					<span class="text-secondary text-capitalize">{{ statusObj.name }}</span>
-					<hyr-form-input [input]="statusCheckboxes[i]" [form]="statusGroup"></hyr-form-input>
+					<hyr-form-input [input]="statusCheckboxes[i + 1]" [form]="statusGroup"></hyr-form-input>
 				</div>
 			</accordion-group>
 		</accordion>

@@ -31,7 +31,6 @@ export class LeftSideFilterComponent implements OnInit {
 	units: any[] = [];
 	unitCheckboxes: any[] = [];
 	positionsIds: { name: string; id: string }[] = [
-		{ name: 'all', id: 'all' },
 		{ name: '#94', id: '#94' },
 		{ name: '#95', id: '#95' },
 		{ name: '#96', id: '#96' },
@@ -39,7 +38,6 @@ export class LeftSideFilterComponent implements OnInit {
 		{ name: '#98', id: '#98' },
 	];
 	statuses: { name: string; id: string }[] = [
-		{ name: 'all', id: 'all' },
 		{ name: 's1', id: 's1' },
 		{ name: 's2', id: 's2' },
 		{ name: 's3', id: 's3' },
@@ -99,8 +97,9 @@ export class LeftSideFilterComponent implements OnInit {
 			(data: any) => {
 				for (const level of data.levels) {
 					this.levels.push({ name: level.name, id: level._id, units: level.units });
-					this.levelGroup.addControl(level._id, new FormGroup({}));
-					this.unitCheckboxes.push([]);
+					this.initFormGroupForLevel(level._id);
+					// this.levelGroup.addControl(level._id, new FormGroup({}));
+					// this.unitCheckboxes.push([]);
 				}
 				this.loadUnits();
 			},
@@ -108,6 +107,23 @@ export class LeftSideFilterComponent implements OnInit {
 				console.log(error);
 			},
 		);
+	}
+
+	initFormGroupForLevel(levelId: string): void {
+		const formGroup = new FormGroup({});
+		const allCheckbox = new Checkbox({
+			key: 'all',
+			label: '',
+			value: false,
+			config: {
+				hideTopLabel: true,
+			},
+		});
+		formGroup.addControl('all', this.inputsGenerator.generateFormControl(allCheckbox));
+		this.levelGroup.addControl(levelId, formGroup);
+		const checkboxArr: Checkbox[] = [];
+		checkboxArr.push(allCheckbox);
+		this.unitCheckboxes.push(checkboxArr);
 	}
 
 	loadUnits(): void {
@@ -152,6 +168,16 @@ export class LeftSideFilterComponent implements OnInit {
 	}
 
 	generateIdCheckboxes(): void {
+		const allCheckbox = new Checkbox({
+			key: 'all',
+			label: '',
+			value: false,
+			config: {
+				hideTopLabel: true,
+			},
+		});
+		this.idCheckboxes.push(allCheckbox);
+		this.idGroup.addControl('all', this.inputsGenerator.generateFormControl(allCheckbox));
 		for (const posObj of this.positionsIds) {
 			const checkbox = new Checkbox({
 				key: posObj.id,
@@ -167,6 +193,16 @@ export class LeftSideFilterComponent implements OnInit {
 	}
 
 	generateStatusCheckboxes(): void {
+		const allCheckbox = new Checkbox({
+			key: 'all',
+			label: '',
+			value: false,
+			config: {
+				hideTopLabel: true,
+			},
+		});
+		this.statusCheckboxes.push(allCheckbox);
+		this.statusGroup.addControl('all', this.inputsGenerator.generateFormControl(allCheckbox));
 		for (const statusObj of this.statuses) {
 			const checkbox = new Checkbox({
 				key: statusObj.id,
@@ -238,10 +274,15 @@ export class LeftSideFilterComponent implements OnInit {
 	}
 
 	addLevels(): void {
+		const all = 'all';
 		for (const level of this.levels) {
 			this.formData.levels[level.id] = [];
 		}
 		for (const levelId of Object.keys(this.levelGroup.value)) {
+			if (this.levelGroup.value[levelId][all] === true) {
+				this.addAllUnits(levelId);
+				continue;
+			}
 			for (const unitId of Object.keys(this.levelGroup.value[levelId])) {
 				if (this.levelGroup.value[levelId][unitId] === true) {
 					this.formData.levels[levelId].push(unitId);
@@ -252,6 +293,17 @@ export class LeftSideFilterComponent implements OnInit {
 			if (this.formData.levels[level].length === 0) {
 				delete this.formData.levels[level];
 			}
+		}
+	}
+
+	addAllUnits(levelId: string): void {
+		let first = true;
+		for (const unitId of Object.keys(this.levelGroup.value[levelId])) {
+			if (first) {
+				first = false;
+				continue;
+			}
+			this.formData.levels[levelId].push(unitId);
 		}
 	}
 
