@@ -1,15 +1,33 @@
-<div class="input-group" [formGroup]="form">
-	<ng-select
-		class="select-menu w-100"
-		[multiple]="input?.config?.multiple"
-		[(ngModel)]="menuModel"
-		[formControlName]="input.key"
-		[ngClass]="input.config?.classes"
-		[selectableGroup]="true"
-		(change)="dropdownChanged.emit($event)"
-		[readonly]="input?.config?.isReadOnly"
-	>
-		<ng-option [value]="''" [disabled]="true">{{ 'others.shared.select.placeholder' | translate }}</ng-option>
-		<ng-option *ngFor="let input of input.options" [value]="input.key">{{ input.value | translate }}</ng-option>
-	</ng-select>
+<div [formGroup]="form">
+	<div class="input-group" *ngIf="!input?.config?.isTagMenu">
+		<ng-select
+			class="select-menu w-100"
+			[multiple]="input?.config?.multiple"
+			[(ngModel)]="menuModel"
+			[formControlName]="input.key"
+			[ngClass]="input.config?.classes"
+			[selectableGroup]="true"
+			(change)="changed($event)"
+			[searchable]="input?.config?.isSearchable"
+			(search)="search($event)"
+			[readonly]="input?.config?.isReadOnly"
+		>
+			<ng-option [value]="''" [disabled]="true">{{ 'others.shared.select.placeholder' | translate }}</ng-option>
+			<ng-option *ngFor="let input of input.options" [value]="input.key">{{ input.value | translate }}</ng-option>
+		</ng-select>
+	</div>
+
+	<div class="input-group" *ngIf="input?.config?.isTagMenu">
+		<ng-select
+			class="select-menu w-100"
+			[items]="tagsList"
+			[formControlName]="input.key"
+			(change)="dropdownChanged.emit($event)"
+			[addTag]="addNewTag"
+			[hideSelected]="true"
+			[multiple]="true"
+			bindLabel="name"
+		>
+		</ng-select>
+	</div>
 </div>
