@@ -1,2 +1,1 @@
-<hyr-form-input [input]="InputSchema" [form]="formGroup" *ngIf="InputSchema.label !== 'are_you_an_ex_employee'">
-</hyr-form-input>
+<hyr-form-input [input]="inputSchema" [form]="formGroup" (dropdownChanged)="dropDownChanged($event)"> </hyr-form-input>

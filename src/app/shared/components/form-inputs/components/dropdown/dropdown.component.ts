@@ -35,6 +35,11 @@ export class DropdownComponent implements OnInit {
 		this.dropdownSearch.emit(event);
 	}
 
+	changed(id: string): void {
+		// TODO :: should update dependent components
+		this.dropdownChanged.emit({ id, input: this.input });
+	}
+
 	// for tags menu
 	addNewTag(name: string): any {
 		return name;

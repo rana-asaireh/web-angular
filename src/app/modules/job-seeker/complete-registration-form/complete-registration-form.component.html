@@ -16,6 +16,7 @@
 						<hyr-work-experiences-form
 							[formGroup]="formGroup"
 							*ngSwitchCase="'work_experience'"
+							[fields]="section.fields"
 						></hyr-work-experiences-form>
 
 						<hyr-professional-experience-form

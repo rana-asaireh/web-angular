@@ -1,8 +1,16 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { SingleRegistrationFieldService } from './single-registration-field.service';
-import { InputBase } from '../../../../../../shared/components/form-inputs/input-base';
+import { InputBase } from '@shared/components/form-inputs/input-base';
 import { FormGroup } from '@angular/forms';
-import { InputsGeneratorService } from '../../../../../../shared/components/form-inputs/services/inputs-generator.service';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { GendersService } from '../../../../../admin/dropdown-values/genders/genders.service';
+import { Gender } from '@shared/models/genders.model';
+import { MaritalStatusesService } from '../../../../../admin/dropdown-values/marital-status/marital-statuses.service';
+import { CountriesAndCitiesService } from '../../../../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
+import { VisaStatusesService } from '../../../../../admin/dropdown-values/visa-status/visa-statuses.service';
+import { Country } from '@shared/models/countries-and-cities.model';
+import { VisaStatus } from '@shared/models/visa-status.model';
+import { MaritalStatus } from '@shared/models/marital.model';
 
 @Component({
 	selector: 'hyr-single-registration-field',
@@ -10,10 +18,13 @@ import { InputsGeneratorService } from '../../../../../../shared/components/form
 	styleUrls: ['./single-registration-field.component.scss'],
 })
 export class SingleRegistrationFieldComponent implements OnInit, OnChanges {
+	gendersList: Gender[] = [];
 	@Input() field: any;
-
 	@Input() formGroup: FormGroup = new FormGroup({});
-	InputSchema: InputBase = {
+	@Output() countryChanged = new EventEmitter<any>();
+	@Input() selectedCountryId = '';
+	fieldName = '';
+	inputSchema: InputBase = {
 		value: '',
 		controlType: '',
 		key: '',
@@ -28,15 +39,125 @@ export class SingleRegistrationFieldComponent implements OnInit, OnChanges {
 	constructor(
 		private singleRegistrationFieldService: SingleRegistrationFieldService,
 		private inputsGenerator: InputsGeneratorService,
+		private gendersService: GendersService,
+		private maritalStatusesService: MaritalStatusesService,
+		private countriesAndCitiesService: CountriesAndCitiesService,
+		private visaStatusesService: VisaStatusesService,
 	) {}
 
 	ngOnInit(): void {}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		const keyLabel = changes?.field?.currentValue.name;
-		console.log(changes?.field?.currentValue.name);
-		this.InputSchema = this.singleRegistrationFieldService.generateInputFieldSchema(keyLabel);
-		console.log(this.InputSchema);
-		this.formGroup.addControl(keyLabel, this.inputsGenerator.generateFormControl(this.InputSchema));
+		// update cities when change selected country
+		if (changes?.selectedCountryId?.currentValue && this.fieldName === 'current_city_of_residence') {
+			this.getCitiesList(changes?.selectedCountryId?.currentValue);
+		}
+
+		if (changes?.field?.currentValue.name) {
+			this.fieldName = changes.field.currentValue.name;
+			this.inputSchema = this.singleRegistrationFieldService.generateInputFieldSchema(this.fieldName);
+			this.formGroup.addControl(this.fieldName, this.inputsGenerator.generateFormControl(this.inputSchema));
+
+			// filling dropdowns dynamically
+			if (changes.field.currentValue.name === 'current_country_of_residence') {
+				this.getCountriesList();
+			} else if (changes.field.currentValue.name === 'marital_status') {
+				this.getMaritalStatuses();
+			} else if (changes.field.currentValue.name === 'gender') {
+				this.getGendersList();
+			} else if (changes.field.currentValue.name === 'nationality') {
+				// TODO:: check suitable api
+			} else if (changes.field.currentValue.name === 'visa_status') {
+				this.getVisaStatusesList();
+			}
+		}
+	}
+
+	getCountriesList(searchQuery: string = ''): void {
+		this.countriesAndCitiesService.getCountriesList({ name: searchQuery }, 'jobseeker').subscribe((data: any) => {
+			this.fillCountriesList(data.docs);
+		});
+	}
+
+	fillCountriesList(countriesList: Country[]): void {
+		this.inputSchema.options = countriesList.map((country, index) => {
+			return {
+				id: index,
+				key: country._id,
+				value: country.name,
+			};
+		});
+	}
+
+	getCitiesList(countryId: string): void {
+		this.countriesAndCitiesService.getCitiesList(countryId, {}, 'jobseeker').subscribe((data: any) => {
+			this.fillCitiesList(data.docs);
+		});
+	}
+
+	fillCitiesList(cities: any[]): void {
+		this.inputSchema.options = cities.map((city, index) => {
+			return {
+				id: index,
+				key: city._id,
+				value: city.name,
+			};
+		});
+	}
+
+	// update cities list on country change
+	dropDownChanged(event: any): void {
+		if (event.input.key === 'current_country_of_residence') {
+			this.countryChanged.emit(event.id);
+		}
+	}
+
+	getGendersList(): void {
+		this.gendersService.getGendersList({}, 'jobseeker').subscribe((data: any) => {
+			this.gendersList = data.docs;
+			this.fillGendersList(this.gendersList);
+		});
+	}
+
+	fillGendersList(gendersList: Gender[]): void {
+		this.inputSchema.options = gendersList.map((gender, index) => {
+			return {
+				id: index,
+				key: gender._id,
+				value: gender.name,
+			};
+		});
+	}
+
+	getVisaStatusesList(): void {
+		this.visaStatusesService.getVisaStatusesList({}, 'jobseeker').subscribe((data: any) => {
+			this.fillVisaStatusesList(data.docs);
+		});
+	}
+
+	fillVisaStatusesList(visaStatuses: VisaStatus[]): void {
+		this.inputSchema.options = visaStatuses.map((visa, index) => {
+			return {
+				id: index,
+				key: visa._id,
+				value: visa.name,
+			};
+		});
+	}
+
+	getMaritalStatuses(): void {
+		this.maritalStatusesService.getMaritalStatusesList({}, 'jobseeker').subscribe((data: any) => {
+			this.fillMaritalStatusesList(data.docs);
+		});
+	}
+
+	fillMaritalStatusesList(martialStatuses: MaritalStatus[]): void {
+		this.inputSchema.options = martialStatuses.map((maritalStatus, index) => {
+			return {
+				id: index,
+				key: maritalStatus._id,
+				value: maritalStatus.name,
+			};
+		});
 	}
 }

@@ -1,16 +1,16 @@
-import { Component, Input, OnChanges, OnInit } from '@angular/core';
-import { InputsGeneratorService } from '../../../../../shared/components/form-inputs/services/inputs-generator.service';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
-import { InputBase } from '../../../../../shared/components/form-inputs/input-base';
-import { TextBox } from '../../../../../shared/components/form-inputs/components/text-box/text-box';
-import { Dropdown } from '../../../../../shared/components/form-inputs/components/dropdown/dropdown';
-import { Datepicker } from '../../../../../shared/components/form-inputs/components/datepicker/datepicker';
-import { ExperienceLevel } from '../../../../../shared/models/experience-levels.model';
-import { Country } from '../../../../../shared/models/countries-and-cities.model';
-import { Sector } from '../../../../../shared/models/sectors.model';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
+import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
+import { ExperienceLevel } from '@shared/models/experience-levels.model';
+import { Country } from '@shared/models/countries-and-cities.model';
+import { Sector } from '@shared/models/sectors.model';
 import { CountriesAndCitiesService } from '../../../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { SectorsService } from '../../../../admin/dropdown-values/sectors/sectors.service';
-import { Checkbox } from '../../../../../shared/components/form-inputs/components/checkbox/checkbox';
+import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 
 @Component({
 	selector: 'hyr-work-experiences-form',
@@ -20,6 +20,7 @@ import { Checkbox } from '../../../../../shared/components/form-inputs/component
 export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() experiencesLevels: ExperienceLevel[] = [];
+	@Input() fields: any;
 	sectorsList: Sector[] = [];
 	countriesList: Country[] = [];
 	citiesList: any[] = [];
@@ -102,7 +103,9 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 		this.getSectorsList();
 	}
 
-	ngOnChanges(): void {}
+	ngOnChanges(changes: SimpleChanges): void {
+		console.log(changes);
+	}
 
 	// get workExperiencesForms group control
 	get workExperiencesForms(): FormArray {

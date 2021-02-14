@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { CompleteRegistrationFormService } from './services/complete-registration-form.service';
-import { Step } from '../../../shared/models/wizard-step.model';
+import { Step } from '@shared/models/wizard-step.model';
 
 @Component({
 	selector: 'hyr-complete-registration-form',
@@ -14,6 +14,7 @@ export class CompleteRegistrationFormComponent implements OnInit {
 	wizardSteps: Step[] = [];
 	activeStep = 0;
 	fields = [{ first_name: '' }, { last_name: '' }, { birth_date: '' }];
+
 	constructor(private completeRegistrationFormService: CompleteRegistrationFormService) {}
 
 	ngOnInit(): void {
@@ -27,7 +28,6 @@ export class CompleteRegistrationFormComponent implements OnInit {
 
 	getSchemaList(): any {
 		this.completeRegistrationFormService.getFormSchema().subscribe(data => {
-			console.log(data);
 			this.completeSignupSteps = data.steps;
 			this.wizardGenerator(data?.steps?.length);
 		});
@@ -36,23 +36,18 @@ export class CompleteRegistrationFormComponent implements OnInit {
 	// generate top wizard based on schema
 	wizardGenerator(stepsNumber: number): void {
 		for (let i = 0; i < stepsNumber; i++) {
-			// i !== 1
 			this.wizardSteps.push({ isDisabled: false, isActive: i === 0 });
 		}
 	}
 
 	activateStep(event: any): void {
-		console.log(event);
 		for (let i = 0; i < this.completeSignupSteps.length; i++) {
-			// i !== 1
 			if (i !== event.index) {
 				this.wizardSteps[i].isActive = false;
 			} else {
 				this.activeStep = i;
 				this.wizardSteps[i].isActive = true;
 			}
-			// this.wizardSteps.push({ isDisabled: false, isActive: i === event.index })
 		}
-		// this.wizardSteps[stepNumber].isActive = true;
 	}
 }

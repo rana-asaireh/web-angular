@@ -1,15 +1,15 @@
 import { Component, Input, OnChanges, OnInit } from '@angular/core';
-import { InputsGeneratorService } from '../../../../../shared/components/form-inputs/services/inputs-generator.service';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
-import { InputBase } from '../../../../../shared/components/form-inputs/input-base';
-import { TextBox } from '../../../../../shared/components/form-inputs/components/text-box/text-box';
-import { Dropdown } from '../../../../../shared/components/form-inputs/components/dropdown/dropdown';
-import { Datepicker } from '../../../../../shared/components/form-inputs/components/datepicker/datepicker';
-import { ExperienceLevel } from '../../../../../shared/models/experience-levels.model';
-import { Country } from '../../../../../shared/models/countries-and-cities.model';
-import { Sector } from '../../../../../shared/models/sectors.model';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
+import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
+import { ExperienceLevel } from '@shared/models/experience-levels.model';
+import { Country } from '@shared/models/countries-and-cities.model';
+import { Sector } from '@shared/models/sectors.model';
 import { CountriesAndCitiesService } from '../../../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
-import { Checkbox } from '../../../../../shared/components/form-inputs/components/checkbox/checkbox';
+import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { EducationLevelsService } from '../../../../admin/dropdown-values/education-levels/education-levels.service';
 
 @Component({
@@ -130,11 +130,6 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 		return this.educationForms.controls[index] as FormGroup;
 	}
 
-	// get sector control
-	// get sectorControl(): FormControl {
-	// 	return this.educationForms.controls.sector as FormControl;
-	// }
-
 	getCountriesList(searchQuery: string = ''): void {
 		this.countriesAndCitiesService.getCountriesList({ name: searchQuery }).subscribe((data: any) => {
 			this.fillCountriesList(data.docs);
@@ -145,12 +140,6 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 			this.fillQualificationsLevelsList(data.docs);
 		});
 	}
-
-	// getSectorsList(): void {
-	// 	this.sectorsService.getSectorsList().subscribe((data: any) => {
-	// 		this.fillSectorsList(data.docs);
-	// 	});
-	// }
 
 	getCitiesList(countryId: string): void {
 		this.countriesAndCitiesService.getCitiesList(countryId, {}, 'jobseeker').subscribe((data: any) => {
@@ -217,23 +206,6 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 	}
 
 	initializeForm(): void {
-		// this.formGroup.addControl(
-		// 	'educationForms',
-		// 	this.fb.group({
-		// 		highestEducation: this.inputsGenerator.generateFormControl(this.highestEducation),
-		// 		country: this.inputsGenerator.generateFormControl(this.country),
-		// 		city: this.inputsGenerator.generateFormControl(this.city),
-		// 		universityOrSchool: this.inputsGenerator.generateFormControl(this.universityOrSchool),
-		// 		fieldOfStudy: this.inputsGenerator.generateFormControl(this.fieldOfStudy),
-		// 		educationalQualification: this.inputsGenerator.generateFormControl(this.educationalQualification),
-		// 		gradingSystem: this.inputsGenerator.generateFormControl(this.gradingSystem),
-		// 		grade: this.inputsGenerator.generateFormControl(this.grade),
-		// 		startDate: this.inputsGenerator.generateFormControl(this.startDate),
-		// 		endDate: this.inputsGenerator.generateFormControl(this.endDate),
-		// 		currentlyStudying: this.inputsGenerator.generateFormControl(this.currentlyStudying),
-		// 	}),
-		// );
-
 		this.formGroup.addControl('educationForms', this.fb.array([this.generateNewGroup()]));
 	}
 

@@ -4,7 +4,10 @@
 		<span class="gray-text fs-13">{{ 'job_seeker.languages_hint' | translate }}</span>
 	</label>
 	<div class="d-flex flex-row">
-		<div class="col-md-4 col-lg-3 px-0 mr-4" *ngFor="let language of languages.controls; let index = index">
+		<div
+			class="col-md-4 col-lg-3 px-0 mr-4 degree-input-container"
+			*ngFor="let language of languages.controls; let index = index"
+		>
 			<div class="form-group">
 				<div class="position-relative">
 					<hyr-form-input

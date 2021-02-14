@@ -7,7 +7,7 @@
 			[formControlName]="input.key"
 			[ngClass]="input.config?.classes"
 			[selectableGroup]="true"
-			(change)="dropdownChanged.emit($event)"
+			(change)="changed($event)"
 			[searchable]="input?.config?.isSearchable"
 			(search)="search($event)"
 			[readonly]="input?.config?.isReadOnly"

@@ -11,7 +11,13 @@
 		[class.d-none]="field.name === 'are_you_an_ex_employee'"
 	>
 		<div *ngIf="field.name !== 'are_you_an_ex_employee'">
-			<hyr-single-registration-field [formGroup]="formGroup" [field]="field"> </hyr-single-registration-field>
+			<hyr-single-registration-field
+				[formGroup]="formGroup"
+				[field]="field"
+				[selectedCountryId]="selectedCountryId"
+				(countryChanged)="countryChanged($event)"
+			>
+			</hyr-single-registration-field>
 		</div>
 	</div>
 </div>
