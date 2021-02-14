@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { InputBase } from '../../input-base';
 import { FormGroup } from '@angular/forms';
 
@@ -10,6 +10,13 @@ import { FormGroup } from '@angular/forms';
 export class RadioComponent implements OnInit {
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
+	@Output() inputUpdated = new EventEmitter<any>();
+
+	// unique value for each radio button in group
+	@Input() controlName: any;
+
+	// each element should has unique group value name
+	@Input() fGroupName = '';
 
 	constructor() {
 		this.input = {
@@ -25,6 +32,10 @@ export class RadioComponent implements OnInit {
 		};
 	}
 
-	ngOnInit(): void {
+	ngOnInit(): void {}
+
+	inputChanged(event: any): void {
+		// this.form.patchValue(event.target.value)
+		this.inputUpdated.emit({ input: this.input, value: event.target.value });
 	}
 }
