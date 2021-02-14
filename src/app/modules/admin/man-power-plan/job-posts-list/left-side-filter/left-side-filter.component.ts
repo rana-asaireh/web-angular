@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, AfterViewInit } from '@angular/core';
 import { OrgStructureService } from '../../../org-structure/service/org-structure.service';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
@@ -10,7 +10,7 @@ import { FormGroup, Validators } from '@angular/forms';
 	templateUrl: './left-side-filter.component.html',
 	styleUrls: ['./left-side-filter.component.scss'],
 })
-export class LeftSideFilterComponent implements OnInit {
+export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 	@Input() orgStructId = '6023ba10242daa0049bfccec';
 	@Output() formSubmitted = new EventEmitter<any>();
 
@@ -76,6 +76,12 @@ export class LeftSideFilterComponent implements OnInit {
 
 	constructor(private orgStructureService: OrgStructureService, private inputsGenerator: InputsGeneratorService) {}
 
+	ngAfterViewInit(): void {
+		setTimeout(() => {
+			this.formGroup.reset();
+		});
+	}
+
 	ngOnInit(): void {
 		this.formGroup.addControl(
 			'datePublishedFrom',
@@ -88,10 +94,6 @@ export class LeftSideFilterComponent implements OnInit {
 		this.loadOrgStructure();
 		this.generateIdCheckboxes();
 		this.generateStatusCheckboxes();
-		this.formGroup.controls.datePublishedTo.setValidators(
-			Validators.min(this.formGroup.controls.datePublishedFrom.value),
-		);
-		this.formGroup.controls.datePublishedTo.setValue(this.formGroup.controls.datePublishedFrom.value);
 	}
 
 	loadOrgStructure(): void {
