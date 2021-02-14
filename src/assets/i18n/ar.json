@@ -258,6 +258,16 @@
 			"upload_csv_file": "تحميل ملف",
 			"close": "إغلاق"
 
+		},
+		"man_power_plan_search": {
+			"position_id": "معرف الوظيفة",
+			"date_published": "تاريخ النشر",
+			"status": "الحالة",
+			"reset": "إعادة تعيين",
+			"submit": "إرسال",
+			"all": "الكل",
+			"from": "من",
+			"to": "إلى"
 		}
 	},
 	"forget_password": {

@@ -5,14 +5,9 @@
 
 	<form (ngSubmit)="onSubmit()" [formGroup]="formGroup">
 		<accordion [isAnimated]="true">
-			<accordion-group
-				*ngFor="let level of levels; index as levelIndex"
-				[panelClass]="'bg-white'"
-				(isOpenChange)="log($event, level.id)"
-			>
+			<accordion-group *ngFor="let level of levels; index as levelIndex" [panelClass]="'bg-white'">
 				<div class="d-flex justify-content-between" accordion-heading>
 					<span class="text-headings">{{ level.name }}</span>
-					<span class="text-headings" [id]="level.id">+</span>
 				</div>
 
 				<div *ngFor="let unit of level.units; index as unitIndex" class="d-flex justify-content-between">
@@ -25,13 +20,8 @@
 			</accordion-group>
 
 			<accordion-group>
-				<div
-					class="d-flex justify-content-between"
-					accordion-heading
-					(isOpenChange)="log($event, 'positionId')"
-				>
-					<span class="text-headings">Position ID</span>
-					<span class="text-headings" [id]="'positionId'">+</span>
+				<div class="d-flex justify-content-between" accordion-heading>
+					<span class="text-headings">{{ 'settings.man_power_plan_search.position_id' | translate }}</span>
 				</div>
 
 				<div *ngFor="let posObj of positionsIds; index as i" class="d-flex justify-content-between">
@@ -41,13 +31,8 @@
 			</accordion-group>
 
 			<accordion-group>
-				<div
-					class="d-flex justify-content-between"
-					accordion-heading
-					(isOpenChange)="log($event, 'datePublished')"
-				>
-					<span class="text-headings">Date Published</span>
-					<span class="text-headings" [id]="'datePublished'">+</span>
+				<div class="d-flex justify-content-between" accordion-heading>
+					<span class="text-headings">{{ 'settings.man_power_plan_search.date_published' | translate }}</span>
 				</div>
 				<div class="d-flex">
 					<hyr-form-input
@@ -60,9 +45,8 @@
 			</accordion-group>
 
 			<accordion-group>
-				<div class="d-flex justify-content-between" accordion-heading (isOpenChange)="log($event, 'status')">
-					<span class="text-headings">Status</span>
-					<span class="text-headings" [id]="'status'">+</span>
+				<div class="d-flex justify-content-between" accordion-heading>
+					<span class="text-headings">{{ 'settings.man_power_plan_search.status' | translate }}</span>
 				</div>
 
 				<div *ngFor="let statusObj of statuses; index as i" class="d-flex justify-content-between">
@@ -73,11 +57,15 @@
 		</accordion>
 
 		<div class="d-flex justify-content-center w-100">
-			<hyr-button type="reset" [classes]="'btn btn-outline-primary flex-grow-1 m-2'" label="Reset"></hyr-button>
+			<hyr-button
+				type="reset"
+				[classes]="'btn btn-outline-primary flex-grow-1 m-2'"
+				label="settings.man_power_plan_search.reset"
+			></hyr-button>
 			<hyr-button
 				type="submit"
 				[classes]="'btn btn-primary flex-grow-1 m-2'"
-				label="Submit"
+				label="settings.man_power_plan_search.submit"
 				[disabled]="!formGroup.valid"
 			></hyr-button>
 		</div>

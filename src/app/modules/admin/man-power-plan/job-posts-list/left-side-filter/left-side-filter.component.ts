@@ -4,7 +4,7 @@ import { OrgStructureUnitsService } from '../../../org-structure/org-structure-u
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { FormGroup } from '@angular/forms';
+import { FormGroup, Validators } from '@angular/forms';
 
 @Component({
 	selector: 'hyr-left-side-filter',
@@ -52,9 +52,8 @@ export class LeftSideFilterComponent implements OnInit {
 
 	datePublishedFrom = new Datepicker({
 		key: 'datePublishedFrom',
-		label: '',
 		value: '',
-		placeholder: 'From',
+		label: 'settings.man_power_plan_search.from',
 		config: {
 			hideTopLabel: true,
 			classes: 'mx-1',
@@ -62,9 +61,8 @@ export class LeftSideFilterComponent implements OnInit {
 	});
 	datePublishedTo = new Datepicker({
 		key: 'datePublishedTo',
-		label: '',
 		value: '',
-		placeholder: 'To',
+		label: 'settings.man_power_plan_search.to',
 		validation: {},
 		config: {
 			hideTopLabel: true,
@@ -90,6 +88,10 @@ export class LeftSideFilterComponent implements OnInit {
 		this.loadOrgStructure();
 		this.generateIdCheckboxes();
 		this.generateStatusCheckboxes();
+		this.formGroup.controls.datePublishedTo.setValidators(
+			Validators.min(this.formGroup.controls.datePublishedFrom.value),
+		);
+		this.formGroup.controls.datePublishedTo.setValue(this.formGroup.controls.datePublishedFrom.value);
 	}
 
 	loadOrgStructure(): void {
@@ -143,16 +145,6 @@ export class LeftSideFilterComponent implements OnInit {
 			unitObj.id,
 			this.inputsGenerator.generateFormControl(checkbox),
 		);
-	}
-
-	log(event: any, id: string): void {
-		const x = document.getElementById(id) as HTMLElement;
-		if (event) {
-			x.innerHTML = '-';
-		} else {
-			x.innerHTML = '+';
-		}
-		// console.log(event);
 	}
 
 	queryFieldChanged(event: any): void {
@@ -268,9 +260,9 @@ export class LeftSideFilterComponent implements OnInit {
 	}
 
 	dateFromUpdated(event: any): void {
-		console.log(event);
-		// this.datePublishedTo.validation = { min: event };
-		// this.formGroup.controls.datePublishedTo.setValidators(Validators.min(event));
+		this.datePublishedTo.validation = { min: event };
+		this.formGroup.controls.datePublishedTo.setValidators(Validators.min(event));
+		this.formGroup.controls.datePublishedTo.setValue(event);
 		// console.log(this.formGroup.controls.datePublishedTo);
 	}
 }

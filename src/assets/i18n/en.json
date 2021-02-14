@@ -261,6 +261,16 @@
 			"internal_benchmarking_export": "Export",
 			"upload_csv_file": "Upload csv file",
 			"close": "Close"
+		},
+		"man_power_plan_search": {
+			"position_id": "Position ID",
+			"date_published": "Date Published",
+			"status": "Status",
+			"reset": "Reset",
+			"submit": "Submit",
+			"all": "All",
+			"from": "From",
+			"to": "To"
 		}
 	},
 	"others": {
