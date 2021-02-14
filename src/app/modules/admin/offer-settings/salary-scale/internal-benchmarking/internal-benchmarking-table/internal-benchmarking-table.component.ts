@@ -112,6 +112,10 @@ export class InternalBenchmarkingTableComponent implements OnInit, OnChanges {
 	deleteRow(row: any): void {
 		this.internalBenchmarkService.deleteItem(row._id).subscribe(
 			() => {
+				this.toastService.show('settings.internal_benchmarking.deleted_successfully', {
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
 				this.loadTableRows();
 			},
 			() => {
