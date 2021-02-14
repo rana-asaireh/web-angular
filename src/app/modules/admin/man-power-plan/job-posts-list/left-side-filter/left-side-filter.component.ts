@@ -14,6 +14,7 @@ export class LeftSideFilterComponent implements OnInit {
 	@Input() orgStructId = '6023ba10242daa0049bfccec';
 	@Output() formSubmitted = new EventEmitter<any>();
 
+	itemLimit = 5;
 	formData: any = {
 		name: '',
 		levels: {},
@@ -26,23 +27,29 @@ export class LeftSideFilterComponent implements OnInit {
 	idGroup: FormGroup = new FormGroup({});
 	statusGroup: FormGroup = new FormGroup({});
 
-	levels: { name: string; id: string; units: any[] }[] = [];
+	levels: { name: string; id: string; units: any[]; showMore: boolean }[] = [];
 	units: any[] = [];
 	unitCheckboxes: any[] = [];
-	positionsIds: { name: string; id: string }[] = [
-		{ name: '#94', id: '#94' },
-		{ name: '#95', id: '#95' },
-		{ name: '#96', id: '#96' },
-		{ name: '#97', id: '#97' },
-		{ name: '#98', id: '#98' },
-	];
-	statuses: { name: string; id: string }[] = [
-		{ name: 's1', id: 's1' },
-		{ name: 's2', id: 's2' },
-		{ name: 's3', id: 's3' },
-		{ name: 's4', id: 's4' },
-		{ name: 's5', id: 's5' },
-	];
+	positionsIds: any = {
+		showMore: false,
+		data: [
+			{ name: '#94', id: '#94' },
+			{ name: '#95', id: '#95' },
+			{ name: '#96', id: '#96' },
+			{ name: '#97', id: '#97' },
+			{ name: '#98', id: '#98' },
+		],
+	};
+	statuses: any = {
+		showMore: false,
+		data: [
+			{ name: 's1', id: 's1' },
+			{ name: 's2', id: 's2' },
+			{ name: 's3', id: 's3' },
+			{ name: 's4', id: 's4' },
+			{ name: 's5', id: 's5' },
+		],
+	};
 
 	idCheckboxes: Checkbox[] = [];
 	statusCheckboxes: Checkbox[] = [];
@@ -91,7 +98,7 @@ export class LeftSideFilterComponent implements OnInit {
 		this.orgStructureService.getItem(this.orgStructId).subscribe(
 			(data: any) => {
 				for (const level of data.levels) {
-					this.levels.push({ name: level.name, id: level._id, units: level.units });
+					this.levels.push({ name: level.name, id: level._id, units: level.units, showMore: false });
 					this.initFormGroupForLevel(level._id);
 				}
 				this.generateUnitCheckboxes();
@@ -158,7 +165,7 @@ export class LeftSideFilterComponent implements OnInit {
 		});
 		this.idCheckboxes.push(allCheckbox);
 		this.idGroup.addControl('all', this.inputsGenerator.generateFormControl(allCheckbox));
-		for (const posObj of this.positionsIds) {
+		for (const posObj of this.positionsIds.data) {
 			const checkbox = new Checkbox({
 				key: posObj.id,
 				label: '',
@@ -183,7 +190,7 @@ export class LeftSideFilterComponent implements OnInit {
 		});
 		this.statusCheckboxes.push(allCheckbox);
 		this.statusGroup.addControl('all', this.inputsGenerator.generateFormControl(allCheckbox));
-		for (const statusObj of this.statuses) {
+		for (const statusObj of this.statuses.data) {
 			const checkbox = new Checkbox({
 				key: statusObj.id,
 				label: '',
@@ -214,13 +221,13 @@ export class LeftSideFilterComponent implements OnInit {
 		const values = this.idGroup.value;
 		const all = 'all';
 		if (values[all] === true) {
-			for (const posObj of this.positionsIds) {
+			for (const posObj of this.positionsIds.data) {
 				this.formData.positionids.push(posObj.id);
 			}
 			return;
 		}
 
-		for (const posObj of this.positionsIds) {
+		for (const posObj of this.positionsIds.data) {
 			if (values[posObj.id] === true) {
 				this.formData.positionids.push(posObj.id);
 			}
@@ -231,13 +238,13 @@ export class LeftSideFilterComponent implements OnInit {
 		const values = this.statusGroup.value;
 		const all = 'all';
 		if (values[all] === true) {
-			for (const statusObj of this.statuses) {
+			for (const statusObj of this.statuses.data) {
 				this.formData.statuses.push(statusObj.id);
 			}
 			return;
 		}
 
-		for (const statusObj of this.statuses) {
+		for (const statusObj of this.statuses.data) {
 			if (values[statusObj.id] === true) {
 				this.formData.statuses.push(statusObj.id);
 			}
@@ -307,5 +314,37 @@ export class LeftSideFilterComponent implements OnInit {
 			return true;
 		}
 		return false;
+	}
+
+	showOrHide(obj: any, unitIndex: number): boolean {
+		if (unitIndex < this.itemLimit) {
+			return true;
+		}
+		if (obj.showMore) {
+			return true;
+		}
+		return false;
+	}
+
+	changeDisplay(obj: any): void {
+		if (obj.showMore) {
+			obj.showMore = false;
+		} else {
+			obj.showMore = true;
+		}
+	}
+
+	getShowLabel(obj: any): string {
+		if (obj.showMore) {
+			return 'settings.man_power_plan_search.show_less';
+		}
+		return 'settings.man_power_plan_search.show_more';
+	}
+
+	showMoreButtonNeeded(arr: any): boolean {
+		if (arr.length <= this.itemLimit) {
+			return false;
+		}
+		return true;
 	}
 }

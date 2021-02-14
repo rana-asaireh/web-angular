@@ -14,19 +14,27 @@
 					<span class="text-secondary text-capitalize">{{
 						'settings.man_power_plan_search.all' | translate
 					}}</span>
-					<hyr-form-input
-						[input]="unitCheckboxes[levelIndex][0]"
-						[form]="getLevelFormGroup(level.id)"
-					></hyr-form-input>
+					<hyr-form-input [input]="unitCheckboxes[levelIndex][0]" [form]="getLevelFormGroup(level.id)">
+					</hyr-form-input>
 				</div>
 
-				<div *ngFor="let unit of level.units; index as unitIndex" class="d-flex justify-content-between">
-					<span class="text-secondary text-capitalize">{{ unit.name }}</span>
-					<hyr-form-input
-						[input]="unitCheckboxes[levelIndex][unitIndex + 1]"
-						[form]="getLevelFormGroup(level.id)"
-					></hyr-form-input>
+				<div *ngFor="let unit of level.units; index as unitIndex">
+					<div *ngIf="showOrHide(level, unitIndex)" class="d-flex justify-content-between align-items-center">
+						<span class="text-secondary text-capitalize">{{ unit.name }}</span>
+						<hyr-form-input
+							[input]="unitCheckboxes[levelIndex][unitIndex + 1]"
+							[form]="getLevelFormGroup(level.id)"
+						></hyr-form-input>
+					</div>
 				</div>
+
+				<hyr-button
+					type="button"
+					[classes]="'btn btn-link text-headings p-0'"
+					(click)="changeDisplay(level)"
+					*ngIf="showMoreButtonNeeded(level.units)"
+					[label]="getShowLabel(level)"
+				></hyr-button>
 			</accordion-group>
 
 			<accordion-group>
@@ -41,10 +49,20 @@
 					<hyr-form-input [input]="idCheckboxes[0]" [form]="idGroup"></hyr-form-input>
 				</div>
 
-				<div *ngFor="let posObj of positionsIds; index as i" class="d-flex justify-content-between">
-					<span class="text-secondary text-capitalize">{{ posObj.name }}</span>
-					<hyr-form-input [input]="idCheckboxes[i + 1]" [form]="idGroup"></hyr-form-input>
+				<div *ngFor="let posObj of positionsIds.data; index as i">
+					<div *ngIf="showOrHide(positionsIds, i)" class="d-flex justify-content-between align-items-center">
+						<span class="text-secondary text-capitalize">{{ posObj.name }}</span>
+						<hyr-form-input [input]="idCheckboxes[i + 1]" [form]="idGroup"></hyr-form-input>
+					</div>
 				</div>
+
+				<hyr-button
+					type="button"
+					[classes]="'btn btn-link text-headings p-0'"
+					*ngIf="showMoreButtonNeeded(positionsIds.data)"
+					(click)="changeDisplay(positionsIds)"
+					[label]="getShowLabel(positionsIds)"
+				></hyr-button>
 			</accordion-group>
 
 			<accordion-group>
@@ -72,13 +90,20 @@
 					}}</span>
 					<hyr-form-input [input]="statusCheckboxes[0]" [form]="statusGroup"></hyr-form-input>
 				</div>
-				<div
-					*ngFor="let statusObj of statuses; index as i"
-					class="d-flex justify-content-between align-items-center"
-				>
-					<span class="text-secondary text-capitalize">{{ statusObj.name }}</span>
-					<hyr-form-input [input]="statusCheckboxes[i + 1]" [form]="statusGroup"></hyr-form-input>
+				<div *ngFor="let statusObj of statuses.data; index as i">
+					<div *ngIf="showOrHide(statuses, i)" class="d-flex justify-content-between align-items-center">
+						<span class="text-secondary text-capitalize">{{ statusObj.name }}</span>
+						<hyr-form-input [input]="statusCheckboxes[i + 1]" [form]="statusGroup"></hyr-form-input>
+					</div>
 				</div>
+
+				<hyr-button
+					type="button"
+					[classes]="'btn btn-link text-headings p-0'"
+					*ngIf="showMoreButtonNeeded(statuses.data)"
+					(click)="changeDisplay(statuses)"
+					[label]="getShowLabel(statuses)"
+				></hyr-button>
 			</accordion-group>
 		</accordion>
 

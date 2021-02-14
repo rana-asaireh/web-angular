@@ -270,7 +270,9 @@
 			"submit": "Submit",
 			"all": "All",
 			"from": "From",
-			"to": "To"
+			"to": "To",
+			"show_more": "Show More",
+			"show_less": "Show Less"
 		}
 	},
 	"others": {

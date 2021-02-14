@@ -267,7 +267,9 @@
 			"submit": "إرسال",
 			"all": "الكل",
 			"from": "من",
-			"to": "إلى"
+			"to": "إلى",
+			"show_more": "إظهار أكثر",
+			"show_less": "إظهار أقل"
 		}
 	},
 	"forget_password": {
