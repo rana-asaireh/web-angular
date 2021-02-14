@@ -47,14 +47,22 @@
 					</div>
 				</div>
 				<div class="d-flex user-actions justify-content-md-end justify-content-sm-start align-items-start">
-					<button [routerLink]="'./' + user._id" class="btn btn-edit p-0" *ngIf="canEdit">
-						<span class="px-2 py-1 material-icons fs-16"> create </span>
+					<button [routerLink]="'./' + user._id" class="btn btn-edit p-0 primary-border" *ngIf="canEdit">
+						<span class="px-2 py-2 material-icons fs-16"> create </span>
 					</button>
-					<button (click)="deleteModal(user)" class="btn btn-delete p-0" *ngIf="canDelete && !user.deleted">
-						<span class="px-2 py-1 material-icons fs-16">delete</span>
+					<button
+						(click)="deleteModal(user)"
+						class="btn btn-delete p-0 primary-border"
+						*ngIf="canDelete && !user.deleted"
+					>
+						<span class="px-2 py-2 material-icons fs-16">delete</span>
 					</button>
-					<button (click)="deleteModal(user)" class="btn btn-delete p-0" *ngIf="canDelete && user.deleted">
-						<span class="px-2 py-1 material-icons fs-16">restore</span>
+					<button
+						(click)="deleteModal(user)"
+						class="btn btn-delete p-0 primary-border"
+						*ngIf="canDelete && user.deleted"
+					>
+						<span class="px-2 py-2 material-icons fs-16">restore</span>
 					</button>
 				</div>
 			</div>

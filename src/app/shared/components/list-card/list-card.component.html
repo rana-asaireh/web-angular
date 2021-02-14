@@ -2,14 +2,22 @@
 	<div [innerHTML]="label"></div>
 	<div>
 		<div class="d-flex user-actions justify-content-md-end justify-content-sm-start align-items-start">
-			<button (click)="edit.emit(id || label)" class="btn btn-edit p-0 bg-white mr-1">
-				<span class="px-2 py-1 material-icons fs-16"> create </span>
+			<button (click)="edit.emit(id || label)" class="btn btn-edit p-0 bg-white mr-1 primary-border">
+				<span class="px-2 py-2 material-icons fs-16"> create </span>
 			</button>
-			<button *ngIf="canDelete && !deleted" (click)="delete.emit(id || label)" class="btn btn-delete p-0 bg-white">
-				<span class="px-2 py-1 material-icons fs-16">delete</span>
+			<button
+				*ngIf="canDelete && !deleted"
+				(click)="delete.emit(id || label)"
+				class="btn btn-delete p-0 bg-white primary-border"
+			>
+				<span class="px-2 py-2 material-icons fs-16">delete</span>
 			</button>
-			<button *ngIf="canDelete && deleted" (click)="delete.emit(id || label)" class="btn btn-restore p-0 bg-white">
-				<span class="px-2 py-1 material-icons fs-16">restore</span>
+			<button
+				*ngIf="canDelete && deleted"
+				(click)="delete.emit(id || label)"
+				class="btn btn-restore p-0 bg-white primary-border"
+			>
+				<span class="px-2 py-2 material-icons fs-16">restore</span>
 			</button>
 		</div>
 	</div>
