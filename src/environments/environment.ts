@@ -4,7 +4,7 @@
 
 export const environment = {
 	production: false,
-	apiPath: 'https://master-staging.hyrdd.io/api',
+	apiPath: 'http://localhost:8001/api',
 };
 
 /*
