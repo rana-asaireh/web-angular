@@ -12,13 +12,17 @@ export class FormInputComponent implements OnInit, OnChanges {
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() textBoxUpdated = new EventEmitter<any>();
 	@Output() checkboxUpdated = new EventEmitter<any>();
+	@Output() radioUpdated = new EventEmitter<any>();
 	@Output() dropdownChanged = new EventEmitter<any>();
+	@Output() dropDownSearch = new EventEmitter<any>();
 	@Output() increment = new EventEmitter<any>();
 	@Output() decrement = new EventEmitter<any>();
 	@Output() fileUpdated = new EventEmitter<any>();
 	@Input() controlName: any;
-	// @Input() fArrayName = '';
 	@Input() fGroupName = '';
+
+	// for tags dropdown menu
+	@Input() tagsList: any[] = [];
 
 	constructor() {
 		this.input = {
@@ -49,6 +53,10 @@ export class FormInputComponent implements OnInit, OnChanges {
 		this.checkboxUpdated.emit(event);
 	}
 
+	radioInputUpdated(event: any): void {
+		this.radioUpdated.emit(event);
+	}
+
 	counterInputIncremented(): void {
 		this.increment.emit();
 	}
@@ -59,6 +67,10 @@ export class FormInputComponent implements OnInit, OnChanges {
 
 	fileInputUpdated(event: any): void {
 		this.fileUpdated.emit(event);
+	}
+
+	onSearchDropDown(event: any): void {
+		this.dropDownSearch.emit(event);
 	}
 
 	ngOnInit(): void {}
