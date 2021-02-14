@@ -4,7 +4,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { AdminsList } from '@shared/models/admin.model';
 import { UnitApprover } from '@shared/models/job-post.model';
-import { OrgStructureDocs } from '@shared/models/org-structure';
+import { OrgStructure } from '@shared/models/org-structure';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { combineLatest } from 'rxjs';
@@ -26,7 +26,7 @@ export class JobPostSubmitComponent implements OnInit, OnChanges {
 	form: FormGroup = new FormGroup({});
 	salaryScaleLevels: SalaryScaleLevel[] = [];
 	salaryScaleUnits: any = [];
-	orgStructureList: OrgStructureDocs | null = null;
+	orgStructureList: OrgStructure[] = [];
 	adminList: AdminsList | null = null;
 	recruiters: AdminsList | null = null;
 	loading = false;
@@ -43,7 +43,7 @@ export class JobPostSubmitComponent implements OnInit, OnChanges {
 		combineLatest([
 			/* this.salaryScaleService.getSalaryScaleLevels(),
 			this.salaryScaleService.getSalaryScaleUnits(), */
-			this.orgStructureService.getAll({ limit: 1000 }),
+			this.orgStructureService.getCurrentUserOrgStructures(),
 			this.orgStructureUnitsService.getAdmins(1000),
 		]).subscribe(([/* levels, units,  */ orgStructureList, adminList]) => {
 			/* this.salaryScaleLevels = levels;
@@ -69,7 +69,7 @@ export class JobPostSubmitComponent implements OnInit, OnChanges {
 				const formData = this.form.value;
 				console.log(formData);
 				const levelsApprovers: UnitApprover[] = [];
-				const orgStructure = this.orgStructureList?.docs.find(org => {
+				const orgStructure = this.orgStructureList?.find(org => {
 					return formData.orgStructure === org._id;
 				});
 				if (orgStructure) {
@@ -86,12 +86,12 @@ export class JobPostSubmitComponent implements OnInit, OnChanges {
 						const levelSelectedUnitId = formData.orgStructureLevels[levelControlName];
 						levelsApprovers.push({
 							unit_id: levelSelectedUnitId,
-							approvers: formData.orgStructureLevelApprovers[levelApproversControlName],
+							admins: formData.orgStructureLevelApprovers[levelApproversControlName],
 						});
 						const unit = level.units.find(u => u._id === levelSelectedUnitId);
 						if (unit) {
 							hiringManagers.push({
-								approvers: unit.hiring_managers?.map(approver => approver._id) || [],
+								admins: unit.hiring_managers?.map(approver => approver._id) || [],
 								unit_id: levelSelectedUnitId,
 							});
 						}

@@ -145,6 +145,7 @@ export const apiPaths = {
 			levelUnits: `${environment.apiPath}/org-structure-level/units`,
 			admins: `${environment.apiPath}/admins`,
 			parentLevelUnits: `${environment.apiPath}/org-structure-units/unit-parents/{level_id}`,
+			currentUser: `${environment.apiPath}/org-structures/current-user`,
 		},
 		offerSettings: {
 			getAll: `${environment.apiPath}/offer-letters/`,

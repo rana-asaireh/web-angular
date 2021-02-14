@@ -1,6 +1,6 @@
 export interface UnitApprover {
 	unit_id: string;
-	approvers: string[];
+	admins: string[];
 }
 
 export interface BasicDetails {

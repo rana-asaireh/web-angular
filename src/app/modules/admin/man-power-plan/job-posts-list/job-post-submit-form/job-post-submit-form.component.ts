@@ -4,7 +4,7 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { Level, OrgStructure, OrgStructureDocs } from '@shared/models/org-structure';
+import { Level, OrgStructure } from '@shared/models/org-structure';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { removeSpaces } from '@shared/utilities/string';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
@@ -18,12 +18,9 @@ import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 })
 export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 	@Input() isFullDetails = false;
-	// in case of edit
 	@Input() formInitialValue: any = null;
 	@Input() form: FormGroup = new FormGroup({});
-	/* 	@Input() salaryScaleLevels: SalaryScaleLevel[] = [];
-	@Input() salaryScaleUnits: any[] = []; */
-	@Input() orgStructureList: OrgStructureDocs | null = null;
+	@Input() orgStructureList: OrgStructure[] = [];
 	@Input() adminList: AdminsList | null = null;
 	@Input() recruitersList: AdminsList | null = null;
 	title: InputBase<string> = new TextBox({
@@ -71,13 +68,14 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		config: {},
 		value: false,
 	});
-
-	/* salaryScaleLevelSchemas: Dropdown<{}>[] = []; */
 	orgStructureLevelSchemas: Dropdown<{}>[] = [];
 	selectedOrgStructure: OrgStructure | null = null;
 	orgStructureLevelApproverSchemas: Dropdown<{}>[] = [];
-
 	formInitialValueSet = false;
+	orgStructureLevelHiringManagersSchemas: any[] = [];
+	// TODO: should be set based on current user
+	canEditHiringManagers = true;
+	canEditApprovers = true;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -93,7 +91,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		this.form.addControl('numberOfVacancies', this.inputsGenerator.generateFormControl(this.numberOfVacancies));
 		this.form.addControl('budgeted', new FormControl(false));
 		if (this.orgStructureList) {
-			this.orgStructure.options = this.orgStructureList.docs.map((orgStructure, index) => {
+			this.orgStructure.options = this.orgStructureList.map((orgStructure, index) => {
 				return {
 					key: orgStructure._id,
 					value: orgStructure.name,
@@ -101,12 +99,11 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				};
 			});
 		}
-		// his.addSalaryLevelsToForm();
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.orgStructureList && changes.orgStructureList.currentValue && this.orgStructureList) {
-			this.orgStructure.options = this.orgStructureList.docs.map((orgStructure, index) => {
+			this.orgStructure.options = this.orgStructureList.map((orgStructure, index) => {
 				return {
 					key: orgStructure._id,
 					value: orgStructure.name,
@@ -120,9 +117,6 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		if (changes.recruitersList && changes.recruitersList.currentValue) {
 			this.setRecruitersInDropdown();
 		}
-		/* 		if (changes.salaryScaleLevels && changes.salaryScaleLevels.currentValue) {
-			this.addSalaryLevelsToForm();
-		} */
 		if (changes.formInitialValue && changes.formInitialValue.currentValue) {
 			if (this.formInitialValue.orgStructure) {
 				this.form.get('orgStructure')?.setValue(this.formInitialValue.orgStructure);
@@ -135,46 +129,20 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		}
 	}
 
-	/* addSalaryLevelsToForm(): void {
-		if (this.salaryScaleLevels?.length) {
-			this.salaryScaleLevelSchemas = [];
-			const formGroup = {};
-			this.salaryScaleLevels.forEach((level, index) => {
-				const schema = new Dropdown({
-					key: this.jobPostListService.getLevelControlName('salaryScaleLevels', level),
-					label: level.name,
-					validation: { required: true },
-					options: level.units.map((unit, unitIndex) => {
-						return {
-							id: unitIndex,
-							key: unit._id,
-							value: unit.name,
-						};
-					}),
-				});
-				this.salaryScaleLevelSchemas.push(schema);
-				formGroup[
-					this.jobPostListService.getLevelControlName('salaryScaleLevels', level)
-				] = this.inputsGenerator.generateFormControl(this.salaryScaleLevelSchemas[index]);
-				this.form.removeControl('salaryScaleLevels');
-				const salaryScaleLevelsGroup = this.fb.group(formGroup);
-				this.form.addControl('salaryScaleLevels', salaryScaleLevelsGroup);
-			});
-		}
-	} */
-
 	getLevelControlName(prefix: string, level: SalaryScaleLevel | Level): string {
 		return prefix + removeSpaces(level.name) + level.order;
 	}
 
 	onOrgStructureChange(event: string): void {
 		this.selectedOrgStructure =
-			this.orgStructureList?.docs.find(orgStructure => {
+			this.orgStructureList.find(orgStructure => {
 				return orgStructure._id === event;
 			}) || null;
 
 		this.addLevelsFormGroup();
 		this.addLevelApproversFormGroup();
+		// TODO: if current user has the right permissions we need to allow him to edit hiring_managers
+		this.addLevelHiringManagersFormGroup();
 	}
 
 	addLevelsFormGroup(): void {
@@ -240,6 +208,39 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			this.form.addControl('orgStructureLevelApprovers', levelsFormControlsGroup);
 		}
 	}
+	addLevelHiringManagersFormGroup(): void {
+		if (this.selectedOrgStructure) {
+			// delete all orgStructureLevel controls
+			this.form.removeControl('orgStructureLevelHiringManagers');
+			// add approvers controls from the new selected ogr structure
+			this.orgStructureLevelHiringManagersSchemas = [];
+			const formGroup = {};
+			this.selectedOrgStructure.levels.forEach(level => {
+				const schema = new Dropdown({
+					key: this.jobPostListService.getLevelControlName('orgStructureLevelHiringManagers', level),
+					label: '',
+					config: {
+						multiple: true,
+						hideTopLabel: true,
+					},
+					// here we need to filter approvers dropdown to show the selected
+					options: this.adminList?.docs.map((admin, adminIndex) => {
+						return {
+							id: adminIndex,
+							key: admin._id,
+							value: this.fullNamePipe.transform(admin as any),
+						};
+					}),
+				});
+				this.orgStructureLevelHiringManagersSchemas.push(schema);
+				formGroup[
+					this.jobPostListService.getLevelControlName('orgStructureLevelHiringManagers', level)
+				] = this.inputsGenerator.generateFormControl(schema);
+			});
+			const levelsFormControlsGroup = this.fb.group(formGroup);
+			this.form.addControl('orgStructureLevelHiringManagers', levelsFormControlsGroup);
+		}
+	}
 
 	get orgStructureSalaryScaleLevels(): FormGroup {
 		return this.form.controls.salaryScaleLevels as FormGroup;
@@ -252,11 +253,11 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		return this.form.controls.orgStructureLevelApprovers as FormGroup;
 	}
 
-	/* 	onSalaryScaleLevelChanged(index: number): void {
-		console.log(index);
+	get orgStructureLevelHiringManagers(): FormGroup {
+		return this.form.controls.orgStructureLevelHiringManagers as FormGroup;
 	}
- */
-	onOrgStructureLevelChange(level: Level): void {
+
+	onOrgStructureLevelUnitSelected(level: Level): void {
 		// here we need to set the selected approver in the approvers list in the corresponding level
 		const selectedUnitId = this.orgStructureLevelControlLevels.get(
 			this.jobPostListService.getLevelControlName('orgStructureLevels', level),
@@ -264,9 +265,15 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		const selectedUnit = level.units.find(unit => {
 			return unit._id === selectedUnitId;
 		});
-		this.orgStructureLevelControlLevelApprover
-			.get(this.jobPostListService.getLevelControlName('orgStructureLevelApprovers', level))
-			?.setValue(selectedUnit?.approvers?.map((approver: any) => approver._id));
+		if (selectedUnit) {
+			this.orgStructureLevelControlLevelApprover
+				.get(this.jobPostListService.getLevelControlName('orgStructureLevelApprovers', level))
+				?.setValue(selectedUnit?.approvers?.map((approver: any) => approver._id));
+
+			this.orgStructureLevelHiringManagers
+				.get(this.jobPostListService.getLevelControlName('orgStructureLevelHiringManagers', level))
+				?.setValue(selectedUnit?.hiring_managers?.map((approver: any) => approver._id));
+		}
 	}
 
 	getLevelSelectedUint(level: Level): any {
