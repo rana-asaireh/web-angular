@@ -1,5 +1,5 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { ChangeDetectorRef, Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { FormBuilder, FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
@@ -54,19 +54,14 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		validation: { required: true },
 		config: {},
 	});
-	isBudgeted: InputBase<boolean> = new Radio<boolean>({
+	budgeted: Radio = new Radio({
 		key: 'budgeted',
-		label: 'man_power_plan.budgeted',
+		label: 'man_power_plan.',
+		value: 'budgets',
 		validation: { required: true },
-		config: {},
-		value: true,
-	});
-	notBudgeted: InputBase<boolean> = new Radio<boolean>({
-		key: 'budgeted',
-		label: 'man_power_plan.not_budgeted',
-		validation: { required: true },
-		config: {},
-		value: false,
+		config: {
+			hideTopLabel: true,
+		},
 	});
 	orgStructureLevelSchemas: Dropdown<{}>[] = [];
 	selectedOrgStructure: OrgStructure | null = null;
@@ -82,6 +77,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		private fb: FormBuilder,
 		private fullNamePipe: FullNamePipe,
 		private jobPostListService: JobPostListService,
+		private ref: ChangeDetectorRef,
 	) {}
 
 	ngOnInit(): void {
@@ -89,7 +85,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		this.form.addControl('title', this.inputsGenerator.generateFormControl(this.title));
 		this.form.addControl('recruiters', this.inputsGenerator.generateFormControl(this.recruiters));
 		this.form.addControl('numberOfVacancies', this.inputsGenerator.generateFormControl(this.numberOfVacancies));
-		this.form.addControl('budgeted', new FormControl(false));
+		this.form.addControl('budgeted', this.inputsGenerator.generateFormControl(this.budgeted));
 		if (this.orgStructureList) {
 			this.orgStructure.options = this.orgStructureList.map((orgStructure, index) => {
 				return {
@@ -121,9 +117,8 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			if (this.formInitialValue.orgStructure) {
 				this.form.get('orgStructure')?.setValue(this.formInitialValue.orgStructure);
 				this.onOrgStructureChange(this.formInitialValue.orgStructure);
-				setTimeout(() => {
-					this.form.patchValue(this.formInitialValue);
-				});
+				this.ref.detectChanges();
+				this.form.patchValue(this.formInitialValue);
 				this.formInitialValueSet = true;
 			}
 		}
