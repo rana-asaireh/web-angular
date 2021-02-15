@@ -73,7 +73,7 @@ export class JobPostFieldService {
 
 	getInputWidth(fieldName: string): string {
 		if (this.datePickerFields.includes(fieldName)) {
-			return 'col w-12_5';
+			return 'col mw-12_5';
 		} else {
 			return 'col-3';
 		}
