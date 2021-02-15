@@ -116,7 +116,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		if (changes.formInitialValue && changes.formInitialValue.currentValue) {
 			if (this.formInitialValue.orgStructure) {
 				this.form.get('orgStructure')?.setValue(this.formInitialValue.orgStructure);
-				this.onOrgStructureChange(this.formInitialValue.orgStructure);
+				this.onOrgStructureChange({ id: this.formInitialValue.orgStructure });
 				this.ref.detectChanges();
 				this.form.patchValue(this.formInitialValue);
 				this.formInitialValueSet = true;
@@ -128,10 +128,10 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		return prefix + removeSpaces(level.name) + level.order;
 	}
 
-	onOrgStructureChange(event: string): void {
+	onOrgStructureChange(event: { id: string; input?: Input }): void {
 		this.selectedOrgStructure =
 			this.orgStructureList.find(orgStructure => {
-				return orgStructure._id === event;
+				return orgStructure._id === event.id;
 			}) || null;
 
 		this.addLevelsFormGroup();

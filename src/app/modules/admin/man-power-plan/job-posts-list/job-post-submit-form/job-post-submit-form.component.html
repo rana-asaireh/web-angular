@@ -30,10 +30,10 @@
 			</div>
 		</ng-container>
 		<ng-container *ngIf="isFullDetails">
-			<div [ngClass]="{ 'col-md-6': !isFullDetails, 'col-md-4': isFullDetails }">
+			<div class="my-1" [ngClass]="{ 'col-md-6': !isFullDetails, 'col-md-4': isFullDetails }">
 				<hyr-form-input [input]="numberOfVacancies" [form]="form" classes="mb-3"></hyr-form-input>
 			</div>
-			<div [ngClass]="{ 'col-md-6': !isFullDetails, 'col-md-4': isFullDetails }" class="d-flex">
+			<div [ngClass]="{ 'col-md-6': !isFullDetails, 'col-md-4': isFullDetails }" class="d-flex my-1">
 				<hyr-form-input
 					[input]="budgeted"
 					[form]="form"
@@ -52,17 +52,24 @@
 			</div>
 		</ng-container>
 	</div>
-	<div class="row my-3 align-items-start" *ngIf="selectedOrgStructure">
-		<div class="col-md-6 col-lg-4 d-flex flex-column">
+	<div
+		class="my-3 align-items-start"
+		*ngIf="selectedOrgStructure"
+		[ngClass]="{ row: !isFullDetails, 'd-flex flex-column': isFullDetails }"
+	>
+		<div class="d-flex flex-column" [ngClass]="{ 'col-md-6 col-lg-4': !isFullDetails, 'col-12': isFullDetails }">
 			<label class="text-headings border-bottom">
 				{{ 'man_power_plan.hiring_managers' | translate }}
 			</label>
 			<div
-				class="d-flex justify-content-between"
-				[ngClass]="{ 'flex-column': !isFullDetails, 'flex-wrap flex-xl-nowrap': isFullDetails }"
+				class="d-flex"
+				[ngClass]="{
+					'flex-column': !isFullDetails,
+					'flex-wrap flex-xl-nowrap': isFullDetails
+				}"
 				*ngIf="!canEditHiringManagers"
 			>
-				<div *ngFor="let level of selectedOrgStructure.levels; index as i" class="d-flex flex-column">
+				<div *ngFor="let level of selectedOrgStructure.levels; index as i" class="d-flex flex-column mt-1 mr-2">
 					<label class="text-headings mb-0">
 						{{ level.name }}
 					</label>
@@ -70,11 +77,14 @@
 				</div>
 			</div>
 			<div
-				class="d-flex justify-content-between"
-				[ngClass]="{ 'flex-column': !isFullDetails, 'flex-wrap flex-xl-nowrap': isFullDetails }"
+				class="d-flex"
+				[ngClass]="{
+					'flex-column': !isFullDetails,
+					'flex-wrap flex-xl-nowrap': isFullDetails
+				}"
 				*ngIf="canEditHiringManagers"
 			>
-				<div *ngFor="let level of selectedOrgStructure.levels; index as i" class="d-flex flex-column">
+				<div *ngFor="let level of selectedOrgStructure.levels; index as i" class="d-flex flex-column mt-1 mr-2">
 					<label class="text-headings mb-0">
 						{{ level.name }}
 					</label>
@@ -88,16 +98,16 @@
 				</div>
 			</div>
 		</div>
-		<div class="col-md-6 col-lg-4 d-flex flex-column">
+		<div class="d-flex flex-column" [ngClass]="{ 'col-md-6 col-lg-4': !isFullDetails, 'col-12': isFullDetails }">
 			<label class="text-headings border-bottom">
 				{{ 'man_power_plan.approvers' | translate }}
 			</label>
 			<div
-				class="d-flex justify-content-between"
+				class="d-flex"
 				[ngClass]="{ 'flex-column': !isFullDetails, 'flex-wrap flex-xl-nowrap': isFullDetails }"
 				*ngIf="!canEditApprovers"
 			>
-				<div *ngFor="let level of selectedOrgStructure.levels; index as i" class="d-flex flex-column">
+				<div *ngFor="let level of selectedOrgStructure.levels; index as i" class="d-flex flex-column mt-1 mr-2">
 					<label class="text-headings mb-0">
 						{{ level.name }}
 					</label>
@@ -106,11 +116,11 @@
 			</div>
 
 			<div
-				class="d-flex justify-content-between"
+				class="d-flex"
 				[ngClass]="{ 'flex-column': !isFullDetails, 'flex-wrap flex-xl-nowrap': isFullDetails }"
 				*ngIf="canEditApprovers"
 			>
-				<div *ngFor="let level of selectedOrgStructure.levels; index as i" class="d-flex flex-column">
+				<div *ngFor="let level of selectedOrgStructure.levels; index as i" class="d-flex flex-column mt-1 mr-2">
 					<label class="text-headings mb-0">
 						{{ level.name }}
 					</label>
@@ -124,22 +134,22 @@
 				</div>
 			</div>
 		</div>
-		<div class="col-md-6 col-lg-4 d-flex flex-column">
+		<div class="d-flex flex-column" [ngClass]="{ 'col-md-6 col-lg-4': !isFullDetails, 'col-12': isFullDetails }">
 			<label class="text-headings border-bottom">
 				{{ 'man_power_plan.recruiters' | translate }}
 			</label>
 			<div class="d-flex flex-column">
-				<div class="d-flex mb-2 mt-3">
+				<div class="d-flex mb-2 mt-4">
 					<hyr-form-input [input]="recruiters" [form]="form"></hyr-form-input>
 				</div>
 			</div>
 		</div>
 	</div>
 	<div class="row" *ngIf="!isFullDetails">
-		<div class="col-6">
+		<div class="col-6 my-1">
 			<hyr-form-input [input]="numberOfVacancies" [form]="form" classes="mb-3"></hyr-form-input>
 		</div>
-		<div class="col-6 d-flex">
+		<div class="col-6 d-flex my-1">
 			<hyr-form-input
 				[input]="budgeted"
 				[form]="form"
@@ -156,5 +166,8 @@
 			>
 			</hyr-form-input>
 		</div>
+	</div>
+	<div *ngIf="isFullDetails">
+		<hyr-extra-details-fields></hyr-extra-details-fields>
 	</div>
 </form>

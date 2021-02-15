@@ -53,9 +53,14 @@ export class OrgUnitSubmitComponent implements OnInit {
 
 	formSubmitted(): void {}
 
-	levelChanged(levelId: string | null): void {
-		if (levelId) {
-			this.orgStructureUnitsService.getParentLevelUnits(levelId).subscribe(
+	levelChanged(
+		dropdownChangeEvent: {
+			id: string;
+			input: any;
+		} | null,
+	): void {
+		if (dropdownChangeEvent && dropdownChangeEvent.id) {
+			this.orgStructureUnitsService.getParentLevelUnits(dropdownChangeEvent.id).subscribe(
 				data => {
 					this.parentUintList = data?.units;
 				},
