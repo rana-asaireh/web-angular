@@ -272,9 +272,11 @@
 			"failed_to_load_data": "فشل في تحميل البيانات",
 			"failed_to_delete": "فشل في الحذف",
 			"import_excel_file": "استيراد",
-			"internal_benchmarking_export": "تصدير",
+			"internal_benchmarking_download": "تنزيل",
 			"upload_csv_file": "تحميل ملف",
-			"close": "إغلاق"
+			"close": "إغلاق",
+			"deleted_successfully": "تمت عملية الحذف بنجاح",
+			"are_you_sure_you_want_to_delete": "هل أنت متأكد أنك تريد الحذف؟"
 		}
 	},
 	"forget_password": {
