@@ -2,6 +2,23 @@
 	"dashboard": {
 		"add_new_role": "Add new Role"
 	},
+	"signup": {
+		"first_name": "First Name",
+		"first_name_placeholder": "Enter First Name",
+		"last_name": "Last Name",
+		"last_name_placeholder": "Enter Last Name",
+		"email": "Email ID",
+		"email_placeholder": "Enter Email ID",
+		"password": "Password",
+		"password_placeholder": "Enter Password",
+		"confirm_password": "Confirm password",
+		"confirm_password_placeholder": "Enter Password Confirmation",
+		"heading_label": "Join as a jobseeker",
+		"signup": "Sign Up",
+		"already_have_account": "already have account?",
+		"cancel": "cancel",
+		"created_successfully": "your account has been created successfully, please check your email for the confirmation link"
+	},
 	"login": {
 		"email": "Email",
 		"password": "Password",
@@ -12,7 +29,8 @@
 		"sign_in": "Sign In",
 		"cancel": "Cancel",
 		"dont_have_account": "Don't have an account?",
-		"sign_up": "Sign up"
+		"sign_up": "Sign up",
+		"confirmation_success": "your account has been confirmed successfully"
 	},
 	"settings": {
 		"admin.users.create_label": "Create Users",
@@ -313,7 +331,8 @@
 		"error_happened": "Error happened, please try again",
 		"email_should_be_valid_syntax": "Email should be with a valid syntax",
 		"confirm_not_match_password": "Confirm password should match confirm password",
-		"should_match": "Should be matched with"
+		"should_match": "Should be matched with",
+		"email_already_exists": "email already exists"
 	},
 	"jobs": {},
 	"candidates": {},
