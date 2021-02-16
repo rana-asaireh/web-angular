@@ -2,7 +2,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { JobPostSubmitComponent } from './job-post-submit/job-post-submit.component';
-import { JobPostsService } from './service/job-posts.service';
+import { JobPostListService } from './job-post-list.service';
 import { ToastService } from 'src/app/shared/services/toast/toast.service';
 import { TOAST_DEFAULT_DELAY } from 'src/app/shared/constants';
 import { Pagination } from 'src/app/shared/models/pagination.model';
@@ -25,7 +25,7 @@ export class JobPostsListComponent implements OnInit {
 		private modalService: NgbModal,
 		private activatedRoute: ActivatedRoute,
 		private router: Router,
-		private jobPostsService: JobPostsService,
+		private jobPostListService: JobPostListService,
 		private toastService: ToastService,
 	) {}
 
@@ -40,7 +40,7 @@ export class JobPostsListComponent implements OnInit {
 	}
 
 	loadPosts(): void {
-		this.jobPostsService.getAll({ page: this.pagination.page }).subscribe(
+		this.jobPostListService.getJobPosts({ page: this.pagination.page }).subscribe(
 			(data: any) => {
 				this.jobPosts = data.docs;
 				this.setPagination(data.page, data.totalDocs, data.limit);
