@@ -1,0 +1,20 @@
+<div class="d-flex justify-content-between align-items-center">
+	<span class="text-secondary text-capitalize">{{ 'settings.man_power_plan_search.all' | translate }}</span>
+	<hyr-form-input [input]="checkboxes[0]" [form]="form"> </hyr-form-input>
+</div>
+
+<div *ngFor="let item of items; index as i">
+	<div *ngIf="showOrHide(i)" class="d-flex justify-content-between align-items-center">
+		<!--*ngIf="showOrHide(level, unitIndex)"-->
+		<span class="text-secondary text-capitalize">{{ item.name }}</span>
+		<hyr-form-input [input]="checkboxes[i + 1]" [form]="form"></hyr-form-input>
+	</div>
+</div>
+
+<hyr-button
+	type="button"
+	[classes]="'btn btn-link text-headings p-0'"
+	(click)="changeDisplay()"
+	*ngIf="showMoreButtonNeeded()"
+	[label]="getShowLabel()"
+></hyr-button>

@@ -28,7 +28,6 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 	statusGroup: FormGroup = new FormGroup({});
 
 	levels: { name: string; id: string; units: any[]; showMore: boolean }[] = [];
-	units: any[] = [];
 	unitCheckboxes: any[] = [];
 	positionsIds: any = {
 		showMore: false,
@@ -215,7 +214,6 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 		this.addSelectedStatuses();
 		this.addDatePublished();
 		this.addLevels();
-		console.log(this.formData);
 		this.formSubmitted.emit(this.formData);
 	}
 
@@ -316,37 +314,5 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 			return true;
 		}
 		return false;
-	}
-
-	showOrHide(obj: any, unitIndex: number): boolean {
-		if (unitIndex < this.itemLimit) {
-			return true;
-		}
-		if (obj.showMore) {
-			return true;
-		}
-		return false;
-	}
-
-	changeDisplay(obj: any): void {
-		if (obj.showMore) {
-			obj.showMore = false;
-		} else {
-			obj.showMore = true;
-		}
-	}
-
-	getShowLabel(obj: any): string {
-		if (obj.showMore) {
-			return 'settings.man_power_plan_search.show_less';
-		}
-		return 'settings.man_power_plan_search.show_more';
-	}
-
-	showMoreButtonNeeded(arr: any): boolean {
-		if (arr.length <= this.itemLimit) {
-			return false;
-		}
-		return true;
 	}
 }

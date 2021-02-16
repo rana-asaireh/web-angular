@@ -7,9 +7,10 @@ import { LeftSideFilterComponent } from './job-posts-list/left-side-filter/left-
 import { SharedModule } from '@shared/shared.module';
 import { AccordionModule } from 'ngx-bootstrap/accordion';
 import { ReactiveFormsModule } from '@angular/forms';
+import { AccordionContentComponent } from './job-posts-list/left-side-filter/accordion-content/accordion-content.component';
 
 @NgModule({
-	declarations: [JobPostsListComponent, LeftSideFilterComponent],
+	declarations: [JobPostsListComponent, LeftSideFilterComponent, AccordionContentComponent],
 	imports: [CommonModule, ManPowerPlanRoutingModule, SharedModule, AccordionModule.forRoot(), ReactiveFormsModule],
 	exports: [AccordionModule],
 })
