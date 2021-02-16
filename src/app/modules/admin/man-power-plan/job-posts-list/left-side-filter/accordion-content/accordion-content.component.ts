@@ -6,7 +6,7 @@ import { Component, OnInit, Input, OnChanges, SimpleChanges } from '@angular/cor
 	styleUrls: ['./accordion-content.component.scss'],
 })
 export class AccordionContentComponent implements OnInit, OnChanges {
-	itemLimit = 2;
+	itemLimit = 5;
 	@Input() inputData: any;
 	@Input() form: any;
 	@Input() checkboxes: any[] = [];

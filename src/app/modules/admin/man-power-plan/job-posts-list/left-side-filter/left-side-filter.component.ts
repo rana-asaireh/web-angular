@@ -13,10 +13,9 @@ import { ToastService } from 'src/app/shared/services/toast/toast.service';
 	styleUrls: ['./left-side-filter.component.scss'],
 })
 export class LeftSideFilterComponent implements OnInit, AfterViewInit {
-	@Input() orgStructId = '';
+	@Input() orgStructId = '6023ba10242daa0049bfccec';
 	@Output() formSubmitted = new EventEmitter<any>();
 
-	itemLimit = 5;
 	formData: any = {
 		name: '',
 		levels: {},
