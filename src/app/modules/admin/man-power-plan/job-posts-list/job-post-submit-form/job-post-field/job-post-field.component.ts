@@ -2,6 +2,7 @@ import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChange
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { JobPostField } from '@shared/models/job-post.model';
 import { JobPostFieldService } from './job-post-field.service';
 
 @Component({
@@ -11,7 +12,7 @@ import { JobPostFieldService } from './job-post-field.service';
 })
 export class JobPostFieldComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
-	@Input() fieldName = '';
+	@Input() field: JobPostField | null = null;
 	@Output() dropDownSearch = new EventEmitter();
 	@Output() dropdownChanged = new EventEmitter();
 	@Output() radioUpdated = new EventEmitter();
@@ -27,6 +28,7 @@ export class JobPostFieldComponent implements OnInit, OnChanges {
 		options: [],
 		config: {},
 	};
+	inputSchemas: InputBase[] = [];
 	constructor(
 		public jobPostFieldService: JobPostFieldService,
 		private inputsGeneratorService: InputsGeneratorService,
@@ -35,12 +37,23 @@ export class JobPostFieldComponent implements OnInit, OnChanges {
 	ngOnInit(): void {}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.fieldName && changes.fieldName.currentValue) {
-			this.inputSchema = this.jobPostFieldService.generateInputFieldSchema(this.fieldName);
-			this.formGroup.addControl(
-				this.fieldName,
-				this.inputsGeneratorService.generateFormControl(this.inputSchema),
-			);
+		if (changes.field && changes.field.currentValue) {
+			// here we have two fields related such as date from / to
+			if (this.field?.children) {
+				this.field?.children.forEach((fieldKey: JobPostField, index: number) => {
+					this.inputSchemas.push(this.jobPostFieldService.generateInputFieldSchema(fieldKey));
+					this.formGroup.addControl(
+						fieldKey.key || '',
+						this.inputsGeneratorService.generateFormControl(this.inputSchemas[index]),
+					);
+				});
+			} else if (this.field) {
+				this.inputSchema = this.jobPostFieldService.generateInputFieldSchema(this.field);
+				this.formGroup.addControl(
+					this.field?.key || '',
+					this.inputsGeneratorService.generateFormControl(this.inputSchema),
+				);
+			}
 		}
 	}
 }

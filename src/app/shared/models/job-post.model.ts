@@ -64,3 +64,20 @@ export interface RootObject {
 	preferable: Preferable;
 	selection_criteria: SelectionCriteria;
 }
+
+export interface JobPostField {
+	label?: string;
+	key?: string;
+	placeHolder?: string;
+	classes?: string;
+	groupLabel?: string;
+	groupClasses?: string;
+	children?: JobPostField[];
+	options?: {
+		key: string;
+		value: string;
+		id: number;
+	}[];
+	dropdownChanged?: (data: any) => void;
+	dropDownSearch?: (data: any) => void;
+}

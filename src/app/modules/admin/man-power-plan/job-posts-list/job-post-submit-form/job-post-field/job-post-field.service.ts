@@ -5,14 +5,21 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
+import { JobPostField } from '@shared/models/job-post.model';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class JobPostFieldService {
 	public textFields = [];
-	public numberFields = ['numberOfVacancies', 'expectedMonthlySalary'];
-	public datePickerFields = ['jobStartDate', 'jobExpiryDate', 'yearsOfExperienceFrom', 'yearsOfExperienceTo'];
+	public numberFields = ['numberOfVacancies', 'expectedMonthlySalaryFrom', 'expectedMonthlySalaryTo'];
+	public datePickerFields = [
+		'jobStartDate',
+		'jobExpiryDate',
+		'yearsOfExperienceFrom',
+		'yearsOfExperienceTo',
+		'joiningDate',
+	];
 	public dropdownFields = [
 		'jobType',
 		'countryOfTheJob',
@@ -22,60 +29,78 @@ export class JobPostFieldService {
 		'minimumEducation',
 		'experienceLevel',
 	];
-	public checkboxFields: string[] = [];
+	public checkboxFields: string[] = ['immediate'];
 	public radioButtons: string[] = [];
 
 	constructor() {}
 
-	generateInputFieldSchema(fieldName: string): InputBase {
-		if (this.datePickerFields.includes(fieldName)) {
-			return new Datepicker({
-				key: fieldName,
-				label: 'man_power_plan.' + fieldName,
-				value: '',
-			});
-		} else if (this.dropdownFields.includes(fieldName)) {
-			return new Dropdown({
-				key: fieldName,
-				label: 'man_power_plan.' + fieldName,
-				value: '',
-				config: {
-					isSearchable: true,
-				},
-			});
-		} else if (this.checkboxFields.includes(fieldName)) {
-			return new Checkbox({
-				key: fieldName,
-				label: 'man_power_plan.' + fieldName,
-				value: false,
-			});
-		} else if (this.radioButtons.includes(fieldName)) {
-			return new Radio({
-				key: fieldName,
-				label: 'man_power_plan.' + fieldName,
-				value: false,
-			});
-		} else if (this.numberFields.includes(fieldName)) {
-			return new TextBox({
-				key: fieldName,
-				label: 'man_power_plan.' + fieldName,
-				value: '',
-				type: 'number',
-			});
-		} else {
-			return new TextBox({
-				key: fieldName,
-				label: 'man_power_plan.' + fieldName,
-				value: '',
-			});
+	generateInputFieldSchema(field: JobPostField): InputBase {
+		if (field.key) {
+			if (this.datePickerFields.includes(field.key)) {
+				return new Datepicker({
+					key: field.key,
+					label: 'man_power_plan.' + field.label,
+					config: {
+						hideTopLabel: !field.label,
+					},
+					value: '',
+					placeholder: field.placeHolder ? 'man_power_plan.' + field.placeHolder : '',
+				});
+			} else if (this.dropdownFields.includes(field.key)) {
+				return new Dropdown({
+					key: field.key,
+					label: 'man_power_plan.' + field.key,
+					value: '',
+					config: {
+						isSearchable: true,
+						hideTopLabel: !field.label,
+					},
+					placeholder: field.placeHolder ? 'man_power_plan.' + field.placeHolder : '',
+					options: field.options,
+				});
+			} else if (this.checkboxFields.includes(field.key)) {
+				return new Checkbox({
+					key: field.key,
+					label: 'man_power_plan.' + field.key,
+					value: false,
+					placeholder: field.placeHolder ? 'man_power_plan.' + field.placeHolder : '',
+					config: {
+						hideTopLabel: !field.label,
+					},
+				});
+			} else if (this.radioButtons.includes(field.key)) {
+				return new Radio({
+					key: field.key,
+					label: 'man_power_plan.' + field.key,
+					value: false,
+					config: {
+						hideTopLabel: !field.label,
+					},
+					placeholder: field.placeHolder ? 'man_power_plan.' + field.placeHolder : '',
+				});
+			} else if (this.numberFields.includes(field.key)) {
+				return new TextBox({
+					key: field.key,
+					label: 'man_power_plan.' + field.key,
+					value: '',
+					type: 'number',
+					config: {
+						hideTopLabel: !field.label,
+					},
+					placeholder: field.placeHolder ? 'man_power_plan.' + field.placeHolder : '',
+				});
+			} else {
+				return new TextBox({
+					key: field.key,
+					label: 'man_power_plan.' + field.key,
+					value: '',
+					config: {
+						hideTopLabel: !field.label,
+					},
+					placeholder: field.placeHolder ? 'man_power_plan.' + field.placeHolder : '',
+				});
+			}
 		}
-	}
-
-	getInputWidth(fieldName: string): string {
-		if (this.datePickerFields.includes(fieldName)) {
-			return 'col mw-12_5';
-		} else {
-			return 'col-3';
-		}
+		return new TextBox();
 	}
 }

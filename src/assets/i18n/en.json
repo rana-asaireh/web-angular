@@ -376,6 +376,16 @@
 		"cityOfTheJob": "City Of The Job",
 		"sector": "Sector",
 		"functionalArea": "Functional Area",
-		"minimumEducation": "Minimum Education"
+		"minimumEducation": "Minimum Education",
+		"yearsOfExperience": "Years Of Experience",
+		"numberOfVacancies": "Number Of Vacancies",
+		"expectedMonthlySalary": "Expected Monthly Salary",
+		"experienceLevel": "Experience Level",
+		"joiningDate": "Joining Date",
+		"immediate": "Immediate",
+		"expectedMonthlySalaryFrom": "From",
+		"expectedMonthlySalaryTo": "To",
+		"yearsOfExperienceFrom": "From",
+		"yearsOfExperienceTo": "To"
 	}
 }
