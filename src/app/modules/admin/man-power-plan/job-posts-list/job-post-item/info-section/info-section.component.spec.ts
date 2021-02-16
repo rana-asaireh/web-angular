@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { TranslateModule } from '@ngx-translate/core';
 import { InfoSectionComponent } from './info-section.component';
 
 describe('InfoSectionComponent', () => {
@@ -9,6 +9,7 @@ describe('InfoSectionComponent', () => {
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
 			declarations: [InfoSectionComponent],
+			imports: [TranslateModule.forRoot()],
 		}).compileComponents();
 	});
 
