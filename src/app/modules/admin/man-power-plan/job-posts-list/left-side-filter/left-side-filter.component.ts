@@ -4,6 +4,8 @@ import { Checkbox } from '@shared/components/form-inputs/components/checkbox/che
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { FormGroup, Validators } from '@angular/forms';
+import { TOAST_DEFAULT_DELAY } from 'src/app/shared/constants';
+import { ToastService } from 'src/app/shared/services/toast/toast.service';
 
 @Component({
 	selector: 'hyr-left-side-filter',
@@ -73,7 +75,11 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 		},
 	});
 
-	constructor(private orgStructureService: OrgStructureService, private inputsGenerator: InputsGeneratorService) {}
+	constructor(
+		private orgStructureService: OrgStructureService,
+		private inputsGenerator: InputsGeneratorService,
+		private toastService: ToastService,
+	) {}
 
 	ngAfterViewInit(): void {
 		setTimeout(() => {
@@ -104,8 +110,11 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 				}
 				this.generateUnitCheckboxes();
 			},
-			error => {
-				console.log(error);
+			(error: any) => {
+				this.toastService.show(error?.message || '', {
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
 			},
 		);
 	}
@@ -304,7 +313,6 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 		if (this.dateToIsLessThanFrom(event, this.formGroup.controls.datePublishedTo.value)) {
 			this.formGroup.controls.datePublishedTo.setValue(event);
 		}
-		console.log();
 	}
 
 	dateToIsLessThanFrom(dateFrom: any, dateTo: any): boolean {
