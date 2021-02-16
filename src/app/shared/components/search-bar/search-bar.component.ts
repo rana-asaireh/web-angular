@@ -84,9 +84,9 @@ export class SearchBarComponent implements OnInit {
 			this.filterOptions && this.filterOptions.length
 				? this.filterOptions
 				: [
-						{ id: 1, key: 'all', value: '' },
-						{ id: 2, key: 'active', value: '' },
-						{ id: 3, key: 'deleted', value: '' },
+						{ id: 1, key: 'all', value: 'all' },
+						{ id: 2, key: 'active', value: 'active' },
+						{ id: 3, key: 'deleted', value: 'deleted' },
 				  ];
 	}
 	onSubmit = async () => {
