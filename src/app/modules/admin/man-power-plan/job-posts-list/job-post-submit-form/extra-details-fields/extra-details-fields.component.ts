@@ -16,13 +16,13 @@ import { JobPostFieldService } from '../job-post-field/job-post-field.service';
 })
 export class ExtraDetailsFieldsComponent implements OnInit {
 	extraDetailsFields: JobPostField[] = [
-		{ key: 'jobType', label: 'jobType', classes: 'col-3' },
-		{ key: 'jobStartDate', label: 'jobStartDate', classes: 'col-3' },
-		{ key: 'jobExpiryDate', label: 'jobExpiryDate', classes: 'col-3' },
+		{ key: 'jobType', label: 'jobType', classes: 'col-3 mt-3' },
+		{ key: 'jobStartDate', label: 'jobStartDate', classes: 'col-3 mt-3' },
+		{ key: 'jobExpiryDate', label: 'jobExpiryDate', classes: 'col-3 mt-3' },
 		{
 			key: 'countryOfTheJob',
 			label: 'countryOfTheJob',
-			classes: 'col-3',
+			classes: 'col-3 mt-3',
 			options: [],
 			dropDownSearch: (event: any) => {
 				this.loadCountries(event.data.term);
@@ -36,7 +36,7 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 		{
 			key: 'cityOfTheJob',
 			label: 'cityOfTheJob',
-			classes: 'col-3',
+			classes: 'col-3 mt-3',
 			dropDownSearch: (event: any) => {
 				this.loadCountryCities(event.data.term);
 			},
@@ -46,7 +46,7 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 		{
 			key: 'sector',
 			label: 'sector',
-			classes: 'col-3',
+			classes: 'col-3 mt-3',
 			dropDownSearch: (event: any) => {
 				this.loadSectors(event.data.term);
 			},
@@ -54,23 +54,23 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 		{
 			key: 'functionalArea',
 			label: 'functionalArea',
-			classes: 'col-3',
+			classes: 'col-3 mt-3',
 			dropDownSearch: (event: any) => {
 				this.loadSectors(event.data.term);
 			},
 		},
-		{ key: 'minimumEducation', label: 'minimumEducation', classes: 'col-3' },
-		{ key: 'numberOfVacancies', label: 'numberOfVacancies', classes: 'col-3' },
+		{ key: 'minimumEducation', label: 'minimumEducation', classes: 'col-3 mt-3' },
+		{ key: 'numberOfVacancies', label: 'numberOfVacancies', classes: 'col-3 mt-3' },
 		{
 			groupLabel: 'yearsOfExperience',
-			groupClasses: 'col-3',
+			groupClasses: 'col-3 mt-3',
 			children: [
 				{ classes: 'col-6', key: 'yearsOfExperienceFrom' },
 				{ classes: 'col-6', key: 'yearsOfExperienceTo' },
 			],
 		},
 		{
-			classes: 'col-3',
+			classes: 'col-3 mt-3',
 			key: 'experienceLevel',
 			label: 'experienceLevel',
 			dropDownSearch: (event: any) => {
@@ -79,7 +79,7 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 		},
 		{
 			groupLabel: 'expectedMonthlySalary',
-			groupClasses: 'col-3',
+			groupClasses: 'col-3 mt-3',
 			children: [
 				{ classes: 'col-6', key: 'expectedMonthlySalaryFrom' },
 				{ classes: 'col-6', key: 'expectedMonthlySalaryTo' },
@@ -87,7 +87,7 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 		},
 		{
 			groupLabel: 'joiningDate',
-			groupClasses: 'col-3',
+			groupClasses: 'col-3 mt-3',
 			children: [
 				{ classes: 'col-6', key: 'joiningDate' },
 				{ classes: 'col-6 d-flex align-items-center', key: 'immediate' },
@@ -129,7 +129,7 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 					this.populateDropdownValues(response, 'cityOfTheJob');
 				});
 		} else {
-			this.populateDropdownValues([], 'cityOfTheJob');
+			this.populateDropdownValues({ docs: [] }, 'cityOfTheJob');
 		}
 	}
 	loadSectors(term?: string): void {
