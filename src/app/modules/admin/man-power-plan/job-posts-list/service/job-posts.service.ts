@@ -10,8 +10,8 @@ import { map } from 'rxjs/operators';
 export class JobPostsService {
 	constructor(private http: HttpClient) {}
 
-	getAll(): Observable<any> {
-		return this.http.get(apiPaths.admin.jobPosting.getAll).pipe(
+	getAll(options: any): Observable<any> {
+		return this.http.get(`${apiPaths.admin.jobPosting.getAll}?page=${options?.page || '1'}`).pipe(
 			map((data: any) => {
 				return data;
 			}),

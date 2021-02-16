@@ -377,6 +377,7 @@
 		"sector": "Sector",
 		"functionalArea": "Functional Area",
 		"minimumEducation": "Minimum Education",
-		"budget": "Budget"
+		"budget": "Budget",
+		"request_job": "Request Job"
 	}
 }
