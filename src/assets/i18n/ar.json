@@ -279,7 +279,6 @@
 			"are_you_sure_you_want_to_delete": "هل أنت متأكد أنك تريد الحذف؟"
 		},
 		"man_power_plan_search": {
-			"position_id": "معرف الوظيفة",
 			"date_published": "تاريخ النشر",
 			"status": "الحالة",
 			"reset": "إعادة تعيين",

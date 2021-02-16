@@ -16,10 +16,13 @@ export class AccordionContentComponent implements OnInit, OnChanges {
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.inputData) {
 			this.items = this.inputData.data ? this.inputData.data : this.inputData.units;
+			// console.log(this.inputData.data);
 		}
 	}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		console.log(this.inputData.data);
+	}
 
 	showOrHide(index: number): boolean {
 		if (index < this.itemLimit) {

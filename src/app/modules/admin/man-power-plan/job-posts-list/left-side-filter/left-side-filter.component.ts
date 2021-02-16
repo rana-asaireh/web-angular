@@ -6,6 +6,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { FormGroup, Validators } from '@angular/forms';
 import { TOAST_DEFAULT_DELAY } from 'src/app/shared/constants';
 import { ToastService } from 'src/app/shared/services/toast/toast.service';
+import { JobPostListService } from '../job-post-list.service';
 
 @Component({
 	selector: 'hyr-left-side-filter',
@@ -19,36 +20,18 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 	formData: any = {
 		name: '',
 		levels: {},
-		positionids: [],
 		statuses: [],
 		date: { from: '', to: '' },
 	};
 	formGroup: FormGroup = new FormGroup({});
 	levelGroup: FormGroup = new FormGroup({});
-	idGroup: FormGroup = new FormGroup({});
 	statusGroup: FormGroup = new FormGroup({});
 
 	levels: { name: string; id: string; units: any[]; showMore: boolean }[] = [];
 	unitCheckboxes: any[] = [];
-	positionsIds: any = {
-		showMore: false,
-		data: [
-			{ name: '#94', id: '#94' },
-			{ name: '#95', id: '#95' },
-			{ name: '#96', id: '#96' },
-			{ name: '#97', id: '#97' },
-			{ name: '#98', id: '#98' },
-		],
-	};
 	statuses: any = {
 		showMore: false,
-		data: [
-			{ name: 's1', id: 's1' },
-			{ name: 's2', id: 's2' },
-			{ name: 's3', id: 's3' },
-			{ name: 's4', id: 's4' },
-			{ name: 's5', id: 's5' },
-		],
+		data: [],
 	};
 
 	idCheckboxes: Checkbox[] = [];
@@ -78,6 +61,7 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 		private orgStructureService: OrgStructureService,
 		private inputsGenerator: InputsGeneratorService,
 		private toastService: ToastService,
+		private jobPostListService: JobPostListService,
 	) {}
 
 	ngAfterViewInit(): void {
@@ -93,11 +77,9 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 		);
 		this.formGroup.addControl('datePublishedTo', this.inputsGenerator.generateFormControl(this.datePublishedTo));
 		this.formGroup.addControl('levelGroup', this.levelGroup);
-		this.formGroup.addControl('idGroup', this.idGroup);
 		this.formGroup.addControl('statusGroup', this.statusGroup);
 		this.loadOrgStructure();
-		this.generateIdCheckboxes();
-		this.generateStatusCheckboxes();
+		this.loadStatuses();
 	}
 
 	loadOrgStructure(): void {
@@ -108,6 +90,21 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 					this.initFormGroupForLevel(level._id);
 				}
 				this.generateUnitCheckboxes();
+			},
+			(error: any) => {
+				this.toastService.show(error?.message || '', {
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+			},
+		);
+	}
+
+	loadStatuses(): void {
+		this.jobPostListService.getStatuses().subscribe(
+			(data: any) => {
+				this.statuses.data = data;
+				this.generateStatusCheckboxes();
 			},
 			(error: any) => {
 				this.toastService.show(error?.message || '', {
@@ -163,31 +160,6 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 		this.formData.name = event.control.value;
 	}
 
-	generateIdCheckboxes(): void {
-		const allCheckbox = new Checkbox({
-			key: 'all',
-			label: '',
-			value: false,
-			config: {
-				hideTopLabel: true,
-			},
-		});
-		this.idCheckboxes.push(allCheckbox);
-		this.idGroup.addControl('all', this.inputsGenerator.generateFormControl(allCheckbox));
-		for (const posObj of this.positionsIds.data) {
-			const checkbox = new Checkbox({
-				key: posObj.id,
-				label: '',
-				value: false,
-				config: {
-					hideTopLabel: true,
-				},
-			});
-			this.idCheckboxes.push(checkbox);
-			this.idGroup.addControl(posObj.id, this.inputsGenerator.generateFormControl(checkbox));
-		}
-	}
-
 	generateStatusCheckboxes(): void {
 		const allCheckbox = new Checkbox({
 			key: 'all',
@@ -201,7 +173,7 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 		this.statusGroup.addControl('all', this.inputsGenerator.generateFormControl(allCheckbox));
 		for (const statusObj of this.statuses.data) {
 			const checkbox = new Checkbox({
-				key: statusObj.id,
+				key: statusObj._id,
 				label: '',
 				value: false,
 				config: {
@@ -209,37 +181,19 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 				},
 			});
 			this.statusCheckboxes.push(checkbox);
-			this.statusGroup.addControl(statusObj.id, this.inputsGenerator.generateFormControl(checkbox));
+			this.statusGroup.addControl(statusObj._id, this.inputsGenerator.generateFormControl(checkbox));
 		}
 	}
 
 	onSubmit(): void {
 		this.formData.levels = {};
-		this.formData.positionids = [];
 		this.formData.statuses = [];
 		this.formData.date = { from: '', to: '' };
-		this.addSelectedPositionIds();
 		this.addSelectedStatuses();
 		this.addDatePublished();
 		this.addLevels();
+		console.log(this.formData);
 		this.formSubmitted.emit(this.formData);
-	}
-
-	addSelectedPositionIds(): void {
-		const values = this.idGroup.value;
-		const all = 'all';
-		if (values[all] === true) {
-			for (const posObj of this.positionsIds.data) {
-				this.formData.positionids.push(posObj.id);
-			}
-			return;
-		}
-
-		for (const posObj of this.positionsIds.data) {
-			if (values[posObj.id] === true) {
-				this.formData.positionids.push(posObj.id);
-			}
-		}
 	}
 
 	addSelectedStatuses(): void {
@@ -247,14 +201,14 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 		const all = 'all';
 		if (values[all] === true) {
 			for (const statusObj of this.statuses.data) {
-				this.formData.statuses.push(statusObj.id);
+				this.formData.statuses.push(statusObj._id);
 			}
 			return;
 		}
 
 		for (const statusObj of this.statuses.data) {
-			if (values[statusObj.id] === true) {
-				this.formData.statuses.push(statusObj.id);
+			if (values[statusObj._id] === true) {
+				this.formData.statuses.push(statusObj._id);
 			}
 		}
 	}

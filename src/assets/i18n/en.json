@@ -283,7 +283,6 @@
 			"are_you_sure_you_want_to_delete": "Are you sure you want to delete?"
 		},
 		"man_power_plan_search": {
-			"position_id": "Position ID",
 			"date_published": "Date Published",
 			"status": "Status",
 			"reset": "Reset",
