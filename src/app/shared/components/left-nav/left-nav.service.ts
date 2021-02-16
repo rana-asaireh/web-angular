@@ -189,6 +189,7 @@ export class LeftNavService {
 						link: '/admin/evaluation-form',
 					},
 				],
+				link: '/admin/users',
 			},
 			{
 				section: 'man_power_plane',

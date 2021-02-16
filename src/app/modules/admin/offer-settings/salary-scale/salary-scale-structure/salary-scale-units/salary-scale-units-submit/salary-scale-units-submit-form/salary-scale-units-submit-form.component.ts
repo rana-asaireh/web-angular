@@ -90,7 +90,7 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges {
 		}
 	}
 	changed(event: any): void {
-		const selectedLevel: ScaleLevel = this.levels?.filter((level: ScaleLevel) => event === level._id)[0];
+		const selectedLevel: ScaleLevel = this.levels?.filter((level: ScaleLevel) => event.id === level._id)[0];
 		const units = this.units
 			?.filter((unit: ScaleUnit) => {
 				// fetch units from a higher level so they could become parents

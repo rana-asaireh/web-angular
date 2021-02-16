@@ -5,13 +5,33 @@ import { ManPowerPlanRoutingModule } from './man-power-plan-routing.module';
 import { JobPostsListComponent } from './job-posts-list/job-posts-list.component';
 import { LeftSideFilterComponent } from './job-posts-list/left-side-filter/left-side-filter.component';
 import { SharedModule } from '@shared/shared.module';
-import { AccordionModule } from 'ngx-bootstrap/accordion';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { JobPostSubmitFormComponent } from './job-posts-list/job-post-submit-form/job-post-submit-form.component';
+import { JobPostSubmitComponent } from './job-posts-list/job-post-submit/job-post-submit.component';
 import { ReactiveFormsModule } from '@angular/forms';
+import { ExtraDetailsFieldsComponent } from './job-posts-list/job-post-submit-form/extra-details-fields/extra-details-fields.component';
+import { JobPostFieldComponent } from './job-posts-list/job-post-submit-form/job-post-field/job-post-field.component';
+import { AccordionModule } from 'ngx-bootstrap/accordion';
 import { AccordionContentComponent } from './job-posts-list/left-side-filter/accordion-content/accordion-content.component';
 
 @NgModule({
-	declarations: [JobPostsListComponent, LeftSideFilterComponent, AccordionContentComponent],
-	imports: [CommonModule, ManPowerPlanRoutingModule, SharedModule, AccordionModule.forRoot(), ReactiveFormsModule],
+	declarations: [
+		JobPostsListComponent,
+		LeftSideFilterComponent,
+		JobPostSubmitFormComponent,
+		JobPostSubmitComponent,
+		ExtraDetailsFieldsComponent,
+		JobPostFieldComponent,
+		AccordionContentComponent,
+	],
+	imports: [
+		CommonModule,
+		ManPowerPlanRoutingModule,
+		SharedModule,
+		NgbModule,
+		ReactiveFormsModule,
+		AccordionModule.forRoot(),
+	],
 	exports: [AccordionModule],
 })
 export class ManPowerPlanModule {}
