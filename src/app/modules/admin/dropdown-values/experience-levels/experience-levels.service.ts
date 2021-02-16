@@ -13,7 +13,7 @@ export class ExperienceLevelsService {
 
 	getExperienceLevelsList(
 		options: FilterOptions = { page: 1, name: '', status: FilterStatusOptions.ALL },
-		type: string = '',
+		type: string,
 	): Observable<ExperienceLevelsList> {
 		return this.http.get<ExperienceLevelsList>(
 			`${apiPaths.admin.dropdownValues.experienceLevels.list.replace('{type}', type)}&page=${

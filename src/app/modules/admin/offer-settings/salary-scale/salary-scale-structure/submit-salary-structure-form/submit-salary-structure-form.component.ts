@@ -48,7 +48,7 @@ export class SubmitSalaryStructureFormComponent implements OnInit, OnChanges {
 	});
 
 	levelName: InputBase<string> = new TextBox({
-		key: 'levelName',
+		key: 'name',
 		label: '',
 		value: '',
 		placeholder: 'Level Name',

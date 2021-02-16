@@ -1,0 +1,106 @@
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { JobSeekerSkill, Skill } from '@shared/models/skills.model';
+import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
+import { SkillsService } from '../../../../admin/dropdown-values/skills/skills.service';
+
+@Component({
+	selector: 'hyr-skills-form',
+	templateUrl: './skills-form.component.html',
+	styleUrls: ['./skills-form.component.scss'],
+})
+export class SkillsFormComponent implements OnInit {
+	@Input() formGroup: FormGroup = new FormGroup({});
+	@Output() formSubmitted = new EventEmitter<any>();
+	@Input() JobSeekerSkills: JobSeekerSkill[] = [
+		{
+			name: '',
+			level: 'beginner',
+		},
+	];
+	skill: InputBase<string> = new Dropdown({
+		key: 'skill',
+		label: '',
+		value: '',
+		placeholder: 'job_seeker.skill_name',
+		validation: {
+			required: true,
+		},
+		config: {
+			hideTopLabel: true,
+			isSearchable: true,
+		},
+	});
+	experienceDegree: InputBase<string> = new TextBox({
+		key: 'experienceDegree',
+		label: '',
+		placeholder: '',
+		validation: {
+			required: true,
+		},
+	});
+
+	constructor(
+		private inputsGenerator: InputsGeneratorService,
+		private fb: FormBuilder,
+		private skillsService: SkillsService,
+	) {}
+
+	ngOnInit(): void {
+		this.formGroup.addControl(
+			'skills',
+			this.fb.array(
+				this.JobSeekerSkills.map(() => {
+					return new FormGroup({
+						skill: this.inputsGenerator.generateFormControl(this.skill),
+					});
+				}),
+			),
+		);
+
+		this.getSkillsList();
+	}
+
+	get skills(): FormArray {
+		return this.formGroup.get('skills') as FormArray;
+	}
+
+	skillGroup(index: number): FormGroup {
+		return this.skills.controls[index] as FormGroup;
+	}
+
+	getSkillsList(searchQuery: any = ''): void {
+		this.skillsService.getSkillsList({ name: searchQuery?.data?.term }, 'jobseeker').subscribe((data: any) => {
+			this.fillSkillsList(data.docs);
+		});
+	}
+
+	fillSkillsList(skillsList: Skill[]): void {
+		this.skill.options = skillsList.map((skill, index) => {
+			return {
+				id: index,
+				key: skill._id,
+				value: skill.name,
+			};
+		});
+	}
+
+	addNewSkill(): void {
+		if (this.skills.length < 5) {
+			this.skills.push(
+				new FormGroup({
+					skill: this.inputsGenerator.generateFormControl(this.skill),
+				}),
+			);
+		}
+	}
+
+	removeSkill(index: number): void {
+		if (this.skills.length > 1) {
+			this.skills.removeAt(index);
+		}
+	}
+}

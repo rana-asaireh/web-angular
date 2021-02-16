@@ -26,5 +26,5 @@ export interface ExperienceLevelsList {
 export interface FilterOptions {
 	page?: number;
 	name?: string;
-	status: FilterStatusOptions;
+	status?: FilterStatusOptions;
 }

@@ -282,7 +282,7 @@
 		}
 	},
 	"job_seeker": {
-		"work_experience": "Work Experience",
+		"work_experiences": "Work Experiences",
 		"company": "Company",
 		"first_name": "First Name",
 		"last_name": "Last Name",
@@ -323,6 +323,7 @@
 		"beginner": "Beginner",
 		"intermediate": "Intermediate",
 		"expert": "Expert",
+		"skills": "Skills",
 		"add_3_5_skills": "Add 3-5 skills",
 		"skill_name": "Skill Name",
 		"highest_education": "Highest Education",
@@ -342,11 +343,22 @@
 		"job_by_title": "Job By Title",
 		"enter_job_title" : "Enter Job Title",
 		"driving_license": "Driving Licence",
-		"are_you_employee": "Are You Employee in this company",
+		"are_you_employee": "Are You An Ex-Employee?",
 		"id": "ID",
 		"enter_your_id_number": "Enter Your ID Number",
-		"roles_and_responsibilities": "Roles and Responsibilities"
-
+		"roles_and_responsibilities": "Roles and Responsibilities",
+		"back" : "Back",
+		"next": "Next",
+		"complete_registration": "Complete Registration",
+		"fill_previous_form_to_add_more": "Fill previous form to add more.",
+		"add_new_work_experience" : "Add New Work Experience",
+		"add_new_education" : "Add New Education",
+		"are_you_sure_want_to_remove_experience": "Are you sure you want to remove this work experience?",
+		"are_you_sure_want_to_remove_education": "Are you sure you want to remove this education?",
+		"profile_picture": "Profile Picture",
+		"elevator_video": "30-Second Elevator Video",
+		"maximum_upload_3_mb": "Maximum Upload Size 3 MB",
+		"maximum_upload_5_mb": "Maximum Upload Size 5 MB"
 
 	},
 	"others": {

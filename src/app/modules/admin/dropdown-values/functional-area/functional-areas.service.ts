@@ -13,7 +13,7 @@ export class FunctionalAreasService {
 
 	getFunctionalAreasList(
 		options: FilterOptions = { page: 1, name: '', status: FilterStatusOptions.ALL },
-		type: string = '',
+		type: string,
 	): Observable<FunctionalAreasList> {
 		return this.http.get<FunctionalAreasList>(
 			`${apiPaths.admin.dropdownValues.functionalAreas.list.replace('{type}', type)}&page=${

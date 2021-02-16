@@ -56,7 +56,7 @@ export class LoginComponent implements OnInit {
 					case 'Admin':
 						this.router.navigate(['/admin/users']);
 						break;
-					case 'jobseeker':
+					case 'Jobseeker':
 						this.router.navigate(['/job-seeker']);
 						break;
 				}

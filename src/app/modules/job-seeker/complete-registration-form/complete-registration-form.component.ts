@@ -20,14 +20,8 @@ export class CompleteRegistrationFormComponent implements OnInit {
 		this.getSchemaList();
 	}
 
-	onSubmit(): void {
-		console.log(this.formGroup);
-		console.log(this.formGroup.value);
-	}
-
 	getSchemaList(): any {
 		this.completeRegistrationFormService.getFormSchema().subscribe(data => {
-			console.log(data);
 			this.completeSignupSteps = data.steps;
 			this.wizardGenerator(data?.steps?.length);
 		});
@@ -42,12 +36,40 @@ export class CompleteRegistrationFormComponent implements OnInit {
 
 	activateStep(event: any): void {
 		for (let i = 0; i < this.completeSignupSteps.length; i++) {
-			if (i !== event.index) {
-				this.wizardSteps[i].isActive = false;
-			} else {
-				this.activeStep = i;
+			if (i <= event.index) {
+				if (i === event.index) {
+					this.activeStep = i;
+				}
 				this.wizardSteps[i].isActive = true;
+			} else {
+				this.wizardSteps[i].isActive = false;
 			}
 		}
+	}
+
+	back(): void {
+		this.activateStep({
+			index: --this.activeStep,
+		});
+	}
+
+	onSubmit(): void {
+		console.log(this.formGroup);
+		console.log(this.formGroup.value);
+		this.completeRegistrationFormService
+			.update(
+				this.completeRegistrationFormService.generatePayload(
+					this.completeSignupSteps[this.activeStep],
+					this.formGroup,
+				),
+			)
+			.subscribe(data => {
+				console.log(data);
+				if (this.activeStep + 1 !== this.completeSignupSteps.length) {
+					this.activateStep({ index: ++this.activeStep });
+				} else {
+					// TODO:: should redirect to profile
+				}
+			});
 	}
 }

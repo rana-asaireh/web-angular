@@ -179,7 +179,8 @@ export const apiPaths = {
 		},
 	},
 	jobSeeker: {
-		getCompleteSignupSchema: environment.apiPath + '/jobseeker-registration-from/main',
+		getCompleteSignupSchema: environment.apiPath + '/job-seeker-registration-from/main',
+		submitProfileStepData: environment.apiPath + '/job-seeker/complete-registration/',
 	},
 	files: {
 		upload: environment.apiPath + '/files/',

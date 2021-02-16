@@ -42,7 +42,7 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 		},
 	});
 	criteriaWeight: InputBase<string> = new TextBox({
-		key: 'criteriaWeight',
+		key: 'weight',
 		label: 'settings.evaluation_form.weight',
 		placeholder: 'settings.evaluation_form.weight',
 		type: 'number',
@@ -54,7 +54,7 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 		},
 	});
 	criteriaName: InputBase<string> = new TextBox({
-		key: 'criteria',
+		key: 'name',
 		label: '',
 		placeholder: 'settings.evaluation_form.criteria_name',
 		validation: {

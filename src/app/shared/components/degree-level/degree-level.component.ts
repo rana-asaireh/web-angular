@@ -12,8 +12,8 @@ import { InputsGeneratorService } from '../form-inputs/services/inputs-generator
 export class DegreeLevelComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() groupIndex = '';
-	degree: InputBase<string | boolean> = new Radio({
-		key: 'degree',
+	level: InputBase<string | boolean> = new Radio({
+		key: 'level',
 		value: 'beginner',
 		label: 'job_seeker.',
 		config: {
@@ -25,12 +25,12 @@ export class DegreeLevelComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {}
 
-	get degreeControl(): FormGroup {
-		return this.formGroup.get('degree') as FormGroup;
+	get levelControl(): FormGroup {
+		return this.formGroup.get('level') as FormGroup;
 	}
 
 	ngOnChanges(): void {
-		this.formGroup.addControl('degree', this.inputsGenerator.generateFormControl(this.degree));
+		this.formGroup.addControl('level', this.inputsGenerator.generateFormControl(this.level));
 	}
 
 	// get bar value based on selected  degree
@@ -52,8 +52,8 @@ export class DegreeLevelComponent implements OnInit, OnChanges {
 		return barValue;
 	}
 
-	updateDegree($event: any): void {
-		this.degreeControl.patchValue($event.value);
-		this.degree.value = $event.value;
-	}
+	// updateDegree($event: any): void {
+	// 	// this.degreeControl.patchValue($event.value);
+	// 	// this.degree.value = $event.value;
+	// }
 }

@@ -13,6 +13,7 @@ export class FormInputComponent implements OnInit, OnChanges {
 	@Output() textBoxUpdated = new EventEmitter<any>();
 	@Output() checkboxUpdated = new EventEmitter<any>();
 	@Output() radioUpdated = new EventEmitter<any>();
+	@Output() dateUpdated = new EventEmitter<any>();
 	@Output() dropdownChanged = new EventEmitter<any>();
 	@Output() dropDownSearch = new EventEmitter<any>();
 	@Output() increment = new EventEmitter<any>();
@@ -57,6 +58,10 @@ export class FormInputComponent implements OnInit, OnChanges {
 		this.radioUpdated.emit(event);
 	}
 
+	dateInputUpdated(event: any): void {
+		this.dateUpdated.emit(event);
+	}
+
 	counterInputIncremented(): void {
 		this.increment.emit();
 	}
@@ -76,4 +81,8 @@ export class FormInputComponent implements OnInit, OnChanges {
 	ngOnInit(): void {}
 
 	ngOnChanges(): void {}
+
+	get field(): any {
+		return this.form.get(this.input.key);
+	}
 }

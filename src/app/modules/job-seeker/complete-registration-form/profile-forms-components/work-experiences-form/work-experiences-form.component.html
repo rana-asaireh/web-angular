@@ -1,0 +1,91 @@
+<div>
+	<div
+		class="row position-relative"
+		*ngFor="let workExperiencesForm of workExperiencesForms.controls; let index = index"
+		[ngClass]="
+			workExperiencesForms.controls.length === index + 1 || workExperiencesForms.controls.length === 1
+				? ''
+				: 'border-bottom pb-3 mb-3'
+		"
+	>
+		<div class="position-absolute remove-btn" *ngIf="workExperiencesForms.controls.length > 1">
+			<hyr-button icon="close" classes="text-danger px-1" (clicked)="removeWorkExperience(index)"></hyr-button>
+		</div>
+		<div class="col-md-4 col-lg-3 my-2">
+			<hyr-form-input [controlName]="'company'" [input]="companyName" [form]="workExperiencesFormGroup(index)">
+			</hyr-form-input>
+		</div>
+		<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('title')">
+			<hyr-form-input [controlName]="'title'" [input]="title" [form]="workExperiencesFormGroup(index)">
+			</hyr-form-input>
+		</div>
+		<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('sector')">
+			<hyr-form-input
+				[input]="sector"
+				[controlName]="'sector'"
+				(dropDownSearch)="getSectorsList($event)"
+				[form]="workExperiencesFormGroup(index)"
+			>
+			</hyr-form-input>
+		</div>
+		<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('country')">
+			<hyr-form-input
+				[input]="country"
+				controlName="country"
+				[form]="workExperiencesFormGroup(index)"
+				(dropdownChanged)="countryChanged($event)"
+				(dropDownSearch)="getCountriesList($event)"
+			></hyr-form-input>
+		</div>
+		<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('city')">
+			<hyr-form-input
+				[input]="city"
+				[controlName]="'city'"
+				(dropDownSearch)="getCitiesList($event)"
+				[form]="workExperiencesFormGroup(index)"
+			>
+			</hyr-form-input>
+		</div>
+
+		<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('start_date')">
+			<hyr-form-input [input]="startDate" [controlName]="'start_date'" [form]="workExperiencesFormGroup(index)">
+			</hyr-form-input>
+		</div>
+		<div
+			class="col-md-4 col-lg-3 my-2"
+			[class.d-none]="workExperiencesFormGroup(index).controls.to_date.value || !checkFieldAvailable('end_date')"
+		>
+			<hyr-form-input [input]="endDate" [controlName]="'end_date'" [form]="workExperiencesFormGroup(index)">
+			</hyr-form-input>
+		</div>
+		<div class="col-md-4 col-lg-3 my-2 align-self-end" *ngIf="checkFieldAvailable('to_date')">
+			<hyr-form-input
+				[input]="toDate"
+				[controlName]="'to_date'"
+				[form]="workExperiencesFormGroup(index)"
+				(checkboxUpdated)="toDateUpdated(index)"
+			>
+			</hyr-form-input>
+		</div>
+		<div class="col-12 col-md-6 my-2" *ngIf="checkFieldAvailable('roles_and_responsibilities')">
+			<hyr-form-input
+				[input]="roles"
+				[controlName]="'roles_and_responsibilities'"
+				[form]="workExperiencesFormGroup(index)"
+			>
+			</hyr-form-input>
+		</div>
+	</div>
+
+	<div class="col-12 px-0 mt-3">
+		<div class="text-warning fs-13 mb-2" *ngIf="!workExperiencesForms.valid">
+			{{ 'job_seeker.fill_previous_form_to_add_more' | translate }}
+		</div>
+		<hyr-button
+			[disabled]="!workExperiencesForms.valid"
+			classes="btn btn-outline-primary p-2"
+			(clicked)="addNewForm()"
+			label="job_seeker.add_new_work_experience"
+		></hyr-button>
+	</div>
+</div>

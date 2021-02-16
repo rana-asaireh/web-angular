@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { FilterOptions } from '@shared/models/countries-and-cities.model';
 import { UniversitiesList } from '@shared/models/universities.model';
+import { FilterStatusOptions } from '@shared/models/user.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -12,7 +13,10 @@ export class UniversitiesService {
 	type = 'jobseeker';
 	constructor(private http: HttpClient) {}
 
-	geUniversitiesList(options: FilterOptions, countryId: string): Observable<UniversitiesList> {
+	geUniversitiesList(
+		options: FilterOptions = { page: 1, name: '', status: FilterStatusOptions.ALL },
+		countryId: string,
+	): Observable<UniversitiesList> {
 		return this.http.get<UniversitiesList>(
 			`${apiPaths.admin.dropdownValues.universities.list
 				.replace('{country_id}', countryId)

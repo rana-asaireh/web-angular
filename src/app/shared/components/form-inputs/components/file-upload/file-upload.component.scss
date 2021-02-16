@@ -20,9 +20,23 @@
 	top: -17px;
 	left: -7px;
 }
+.material-icons {
+	font-size: inherit !important;
+}
+
 ::ng-deep {
+	.lg-thumb {
+		.other-preview-thumbnail {
+			width: 126px !important;
+			height: 126px !important;
+		}
+	}
 	.file-preview-description {
 		display: none !important;
+
+		* {
+			font-size: inherit !important;
+		}
 	}
 	.single {
 		.file-upload-percentage,
@@ -33,8 +47,8 @@
 			background: none !important;
 		}
 		.img-preview-thumbnail {
-			height: 120px !important;
-			width: 120px !important;
+			height: 126px !important;
+			width: 126px !important;
 		}
 	}
 	.file-upload-progress-bar-wrapper {

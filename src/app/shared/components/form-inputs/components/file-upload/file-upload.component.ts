@@ -4,6 +4,7 @@ import { FormGroup } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { FilePickerComponent } from 'ngx-awesome-uploader';
 import { FileUploadAdapter } from './file-upload.adapter';
+import { FILE_MAX_SIZE } from '@shared/constants';
 @Component({
 	selector: 'hyr-file-upload',
 	templateUrl: './file-upload.component.html',
@@ -16,6 +17,7 @@ export class FileUploadComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() inputUpdated = new EventEmitter<any>();
 	@ViewChild('uploader', { static: true }) uploader: FilePickerComponent | undefined;
+	maxFileSize = FILE_MAX_SIZE;
 
 	constructor(public httpClient: HttpClient) {
 		this.input = {

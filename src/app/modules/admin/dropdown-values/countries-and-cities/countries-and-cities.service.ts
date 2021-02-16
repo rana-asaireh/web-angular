@@ -13,7 +13,7 @@ export class CountriesAndCitiesService {
 
 	getCountriesList(
 		options: FilterOptions = { page: 1, name: '', status: FilterStatusOptions.ALL },
-		type: string = '',
+		type: string,
 	): Observable<CountriesList> {
 		return this.http.get<CountriesList>(
 			`${apiPaths.admin.dropdownValues.countries.list.replace('{type}', type)}&page=${options?.page || '1'}${
@@ -52,7 +52,7 @@ export class CountriesAndCitiesService {
 	getCitiesList(
 		countryId: string = '',
 		options: FilterOptions = { page: 1, name: '', status: FilterStatusOptions.ALL },
-		type: string = '',
+		type: string,
 	): Observable<CountriesList> {
 		return this.http.get<CountriesList>(
 			`${apiPaths.admin.dropdownValues.cities.list
