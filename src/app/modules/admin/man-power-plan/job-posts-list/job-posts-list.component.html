@@ -28,5 +28,7 @@
 		</li>
 	</ul>
 	<div [ngbNavOutlet]="nav"></div>
+	<div *ngFor="let jobPost of jobPosts">
+		<hyr-job-post-item [jobPost]="jobPost"></hyr-job-post-item>
+	</div>
 </div>
-<hyr-job-post-item></hyr-job-post-item>

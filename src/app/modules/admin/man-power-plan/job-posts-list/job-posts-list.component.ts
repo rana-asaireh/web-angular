@@ -2,6 +2,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { JobPostSubmitComponent } from './job-post-submit/job-post-submit.component';
+import { JobPostsService } from './service/job-posts.service';
 
 @Component({
 	selector: 'hyr-job-posts-list',
@@ -13,8 +14,14 @@ export class JobPostsListComponent implements OnInit {
 	activeTab = 'budgeted_vacancies';
 	posts: any[] = [];
 	jopPostModalReference: NgbModalRef | null = null;
+	jobPosts: any[] = [];
 
-	constructor(private modalService: NgbModal, private activatedRoute: ActivatedRoute, private router: Router) {}
+	constructor(
+		private modalService: NgbModal,
+		private activatedRoute: ActivatedRoute,
+		private router: Router,
+		private jobPostsService: JobPostsService,
+	) {}
 
 	ngOnInit(): void {
 		this.activatedRoute.queryParams.subscribe(params => {
@@ -22,6 +29,11 @@ export class JobPostsListComponent implements OnInit {
 			if (params['jop-post-popup'] && !this.jopPostModalReference) {
 				this.openJobPostSubmit();
 			}
+		});
+
+		this.jobPostsService.getAll().subscribe((data: any) => {
+			console.log(data.docs);
+			this.jobPosts = data.docs;
 		});
 	}
 
