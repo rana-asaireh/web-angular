@@ -11,7 +11,7 @@ import { FormGroup, Validators } from '@angular/forms';
 	styleUrls: ['./left-side-filter.component.scss'],
 })
 export class LeftSideFilterComponent implements OnInit, AfterViewInit {
-	@Input() orgStructId = '6023ba10242daa0049bfccec';
+	@Input() orgStructId = '';
 	@Output() formSubmitted = new EventEmitter<any>();
 
 	itemLimit = 5;

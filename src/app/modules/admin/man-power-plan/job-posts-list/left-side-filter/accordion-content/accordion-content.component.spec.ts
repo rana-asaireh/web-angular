@@ -1,7 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { TranslateModule } from '@ngx-translate/core';
 import { AccordionContentComponent } from './accordion-content.component';
-
 describe('AccordionContentComponent', () => {
 	let component: AccordionContentComponent;
 	let fixture: ComponentFixture<AccordionContentComponent>;
@@ -9,6 +8,7 @@ describe('AccordionContentComponent', () => {
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
 			declarations: [AccordionContentComponent],
+			imports: [TranslateModule.forRoot()],
 		}).compileComponents();
 	});
 
