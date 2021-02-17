@@ -6,11 +6,11 @@
 	<form (ngSubmit)="onSubmit()" [formGroup]="formGroup">
 		<accordion [isAnimated]="true">
 			<accordion-group *ngFor="let level of levels; index as levelIndex" [panelClass]="'bg-white'">
-				<div class="text-headings text-capitalize" accordion-heading>
+				<div class="text-headings text-capitalize font-weight-bold" accordion-heading>
 					{{ level.name }}
 				</div>
 				<hyr-accordion-content
-					[inputData]="level"
+					[inputData]="level.units"
 					[form]="getLevelFormGroup(level.id)"
 					[checkboxes]="unitCheckboxes[levelIndex]"
 				>
@@ -18,7 +18,7 @@
 			</accordion-group>
 
 			<accordion-group [panelClass]="'bg-white'">
-				<div class="text-headings text-capitalize" accordion-heading>
+				<div class="text-headings text-capitalize font-weight-bold" accordion-heading>
 					{{ 'settings.man_power_plan_search.date_published' | translate }}
 				</div>
 
@@ -33,10 +33,15 @@
 			</accordion-group>
 
 			<accordion-group [panelClass]="'bg-white'">
-				<div class="text-headings text-capitalize" accordion-heading>
+				<div class="text-headings text-capitalize font-weight-bold" accordion-heading>
 					{{ 'settings.man_power_plan_search.status' | translate }}
 				</div>
-				<hyr-accordion-content [inputData]="statuses" [form]="statusGroup" [checkboxes]="statusCheckboxes">
+				<hyr-accordion-content
+					[inputData]="statuses"
+					[form]="statusGroup"
+					[checkboxes]="statusCheckboxes"
+					[isStatus]="true"
+				>
 				</hyr-accordion-content>
 			</accordion-group>
 		</accordion>

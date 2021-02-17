@@ -27,12 +27,9 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 	levelGroup: FormGroup = new FormGroup({});
 	statusGroup: FormGroup = new FormGroup({});
 
-	levels: { name: string; id: string; units: any[]; showMore: boolean }[] = [];
+	levels: { name: string; id: string; units: any[] }[] = [];
 	unitCheckboxes: any[] = [];
-	statuses: any = {
-		showMore: false,
-		data: [],
-	};
+	statuses: any[] = [];
 
 	idCheckboxes: Checkbox[] = [];
 	statusCheckboxes: Checkbox[] = [];
@@ -78,15 +75,15 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 		this.formGroup.addControl('datePublishedTo', this.inputsGenerator.generateFormControl(this.datePublishedTo));
 		this.formGroup.addControl('levelGroup', this.levelGroup);
 		this.formGroup.addControl('statusGroup', this.statusGroup);
-		this.loadOrgStructure();
 		this.loadStatuses();
+		this.loadOrgStructure();
 	}
 
 	loadOrgStructure(): void {
 		this.orgStructureService.getItem(this.orgStructId).subscribe(
 			(data: any) => {
 				for (const level of data.levels) {
-					this.levels.push({ name: level.name, id: level._id, units: level.units, showMore: false });
+					this.levels.push({ name: level.name, id: level._id, units: level.units });
 					this.initFormGroupForLevel(level._id);
 				}
 				this.generateUnitCheckboxes();
@@ -103,7 +100,7 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 	loadStatuses(): void {
 		this.jobPostListService.getStatuses().subscribe(
 			(data: any) => {
-				this.statuses.data = data;
+				this.statuses = data;
 				this.generateStatusCheckboxes();
 			},
 			(error: any) => {
@@ -171,7 +168,7 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 		});
 		this.statusCheckboxes.push(allCheckbox);
 		this.statusGroup.addControl('all', this.inputsGenerator.generateFormControl(allCheckbox));
-		for (const statusObj of this.statuses.data) {
+		for (const statusObj of this.statuses) {
 			const checkbox = new Checkbox({
 				key: statusObj._id,
 				label: '',
@@ -200,13 +197,13 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 		const values = this.statusGroup.value;
 		const all = 'all';
 		if (values[all] === true) {
-			for (const statusObj of this.statuses.data) {
+			for (const statusObj of this.statuses) {
 				this.formData.statuses.push(statusObj._id);
 			}
 			return;
 		}
 
-		for (const statusObj of this.statuses.data) {
+		for (const statusObj of this.statuses) {
 			if (values[statusObj._id] === true) {
 				this.formData.statuses.push(statusObj._id);
 			}
