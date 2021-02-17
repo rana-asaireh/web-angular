@@ -54,10 +54,13 @@ export class JobPostDetailsComponent implements OnInit {
 	}
 
 	formatUnits(level: any): string {
+		if (level.selectedUnits.length === 0) {
+			return '';
+		}
 		const arr = [];
 		for (const unit of level.selectedUnits) {
 			arr.push(unit.name);
 		}
-		return arr.join(', ');
+		return ':' + arr.join(', ');
 	}
 }

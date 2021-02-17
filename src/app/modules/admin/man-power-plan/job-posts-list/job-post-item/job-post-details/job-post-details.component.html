@@ -1,10 +1,10 @@
 <div class="text-headings fs-14 border-right">
-	<h6 class="text-headings">{{ 'man_power_plan.details' | translate }}</h6>
+	<h6 class="text-headings mb-3">{{ 'man_power_plan.details' | translate }}</h6>
 
 	<div *ngFor="let level of levels">
 		<div class="row">
-			<span class="text-headings col-sm-6">{{ level.name }}</span>
-			<span class="text-headings opacity-4 col-sm-6">:{{ formatUnits(level) }}</span>
+			<span class="text-headings text-capitalize col-sm-6">{{ level.name }}</span>
+			<span class="text-headings opacity-4 col-sm-6">{{ formatUnits(level) }}</span>
 		</div>
 	</div>
 
