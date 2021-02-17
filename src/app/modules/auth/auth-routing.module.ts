@@ -7,7 +7,7 @@ import { JobseekerSignupComponent } from './jobseeker-signup/jobseeker-signup.co
 
 const routes: Routes = [
 	{ path: '', component: LoginComponent },
-	{ path: ':confirmation-token', component: LoginComponent },
+	{ path: 'confirm/:confirmation-token', component: LoginComponent },
 	{ path: 'jobseeker/signup', component: JobseekerSignupComponent },
 	{ path: 'forget-password', component: ForgetPasswordComponent },
 	{ path: 'reset-password/:id/:token', component: ResetPasswordComponent },
