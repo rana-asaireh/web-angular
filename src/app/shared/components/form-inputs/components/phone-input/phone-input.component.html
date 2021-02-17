@@ -15,7 +15,8 @@
 		name="phone_number"
 		formControlName="phone_number"
 		(keyup)="keyup($event)"
-		required= "true"
+		required="true"
+		[onlyCountries]="allowedCountries"
 	>
 	</ngx-intl-tel-input>
 </div>

@@ -65,13 +65,13 @@ export class UserDetailComponent implements OnInit {
 	});
 
 	roles: InputBase<string> = new Dropdown({
-		key: 'role_id',
+		key: 'roles',
 		type: 'text',
 		label: 'others.input.label.role_id',
 		config: {
 			hideTopLabel: false,
+			multiple: true,
 		},
-
 		validation: { required: true },
 	});
 	constructor(
@@ -100,12 +100,14 @@ export class UserDetailComponent implements OnInit {
 
 		if (id) {
 			this.userService.getUserData(id).subscribe((result: User) => {
-				this.email.value = result.email;
-				this.firstName.value = result.first_name;
-				this.lastName.value = result.last_name;
-				this.mobileNumber.value = result.phone_number;
-				this.roles.value = result.roles[0]._id;
-				this.generateInputs();
+				this.form.get('email')?.patchValue(result.email);
+				this.form.get('first_name')?.patchValue(result.first_name);
+				this.form.get('last_name')?.patchValue(result.last_name);
+				this.form.get('phone_number')?.patchValue(result.phone_number);
+				const roles = result.roles.map((role: Role) => {
+					return role._id;
+				});
+				this.form.get('roles')?.patchValue(roles);
 			});
 		}
 	}
