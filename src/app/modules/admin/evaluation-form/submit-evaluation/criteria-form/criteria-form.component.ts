@@ -17,6 +17,7 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() evaluationFormDetails: any;
 	@Input() action = 'create';
+	innerCriteriasWeights = 0;
 	totalCriteriaWeight: InputBase<string> = new TextBox({
 		key: 'totalCriteriaWeight',
 		label: 'settings.evaluation_form.weight',
@@ -24,6 +25,8 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 		type: 'number',
 		validation: {
 			required: true,
+			min: 0,
+			max: 100,
 		},
 		config: {
 			hideTopLabel: true,
@@ -42,19 +45,21 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 		},
 	});
 	criteriaWeight: InputBase<string> = new TextBox({
-		key: 'criteriaWeight',
+		key: 'weight',
 		label: 'settings.evaluation_form.weight',
 		placeholder: 'settings.evaluation_form.weight',
 		type: 'number',
 		validation: {
 			required: true,
+			min: 0,
+			max: 100,
 		},
 		config: {
 			hideTopLabel: true,
 		},
 	});
 	criteriaName: InputBase<string> = new TextBox({
-		key: 'criteria',
+		key: 'name',
 		label: '',
 		placeholder: 'settings.evaluation_form.criteria_name',
 		validation: {
@@ -84,12 +89,37 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 		}
 	}
 
+	// on criteria input updated check if the total max equals 100 if not validate the input
+	criteriaWeightUpdated(event: any): void {
+		this.innerCriteriasWeights = 0;
+
+		// get inner inputs total weight
+		this.criterias.controls.forEach((weight: FormGroup) => {
+			if (weight?.controls?.weight?.value) {
+				this.innerCriteriasWeights += parseInt(weight?.controls?.weight?.value, 10);
+			}
+		});
+
+		// validate and correct the input
+		if (this.innerCriteriasWeights > 100) {
+			event.control.patchValue(100 - (this.innerCriteriasWeights - parseInt(event.control.value, 10)));
+		}
+	}
+
+	// max total should be 100 and min = 0
+	totalCriteriaWeightUpdated(): void {
+		if (this.totalCriteriaWeightControl.value < 0 || this.totalCriteriaWeightControl.value > 100) {
+			this.totalCriteriaWeightControl.patchValue(0);
+		}
+	}
+
 	removeSpaces(name: string): string {
 		if (name) {
 			return name.replace(/ /g, '');
 		}
 		return '';
 	}
+
 	// get totalCriteriaWeight control for apply update
 	get totalCriteriaWeightControl(): FormControl {
 		return this.criteriaForms.controls[this.removeSpaces(this.criteriaFormItem.name)].get(

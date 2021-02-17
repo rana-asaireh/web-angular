@@ -27,10 +27,23 @@ export class TextBoxComponent implements OnInit {
 		};
 	}
 
-	keyup = () => {
-		this.inputUpdated.emit({input: this.input, control: this.form.controls[this.input.key] });
+	validateMin(): void {
+		if (this.form.controls[this.input.key]?.value < this.input?.validation?.min) {
+			this.form.controls[this.input.key].patchValue(this.input?.validation?.min);
+		}
 	}
 
-	ngOnInit(): void {
+	validateMax(): void {
+		if (this.form.controls[this.input.key]?.value > this.input?.validation?.max) {
+			this.form.controls[this.input.key].patchValue(this.input?.validation?.max);
+		}
 	}
+
+	keyup = () => {
+		this.validateMin();
+		this.validateMax();
+		this.inputUpdated.emit({ input: this.input, control: this.form.controls[this.input.key] });
+	};
+
+	ngOnInit(): void {}
 }
