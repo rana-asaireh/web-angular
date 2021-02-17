@@ -50,6 +50,7 @@
 		"admin.roles.super_admin": "super admin",
 		"admin.roles.restore_text": "are you sure you want to restore {{role}} ?",
 		"admin.roles.restored_success_body": "{{role}} was restored successfully",
+		"admin.status": "status",
 		"admin.status.active": "Active",
 		"admin.status.deleted": "Deleted",
 		"admin.status.all": "All",
