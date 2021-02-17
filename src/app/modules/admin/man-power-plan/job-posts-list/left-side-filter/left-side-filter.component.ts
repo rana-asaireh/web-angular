@@ -61,6 +61,7 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 
 	ngAfterViewInit(): void {
 		setTimeout(() => {
+			// this is to remove ExpressionChangedAfterItHasBeenCheckedError
 			this.formGroup.reset();
 		});
 	}
