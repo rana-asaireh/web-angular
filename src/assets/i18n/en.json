@@ -387,6 +387,8 @@
 		"expectedMonthlySalaryFrom": "From",
 		"expectedMonthlySalaryTo": "To",
 		"yearsOfExperienceFrom": "From",
-		"yearsOfExperienceTo": "To"
+		"yearsOfExperienceTo": "To",
+		"budget": "Budget",
+		"request_job": "Request Job"
 	}
 }

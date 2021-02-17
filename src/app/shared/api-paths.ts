@@ -180,6 +180,7 @@ export const apiPaths = {
 		},
 		jobPosting: {
 			create: `${environment.apiPath}/job-post`,
+			getAll: `${environment.apiPath}/job-post`,
 		},
 	},
 	files: {

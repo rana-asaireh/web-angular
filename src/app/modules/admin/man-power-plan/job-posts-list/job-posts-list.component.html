@@ -28,4 +28,17 @@
 		</li>
 	</ul>
 	<div [ngbNavOutlet]="nav"></div>
+	<div *ngFor="let jobPost of jobPosts">
+		<hyr-job-post-item [jobPost]="jobPost"></hyr-job-post-item>
+	</div>
+	<hyr-pagination
+		*ngIf="jobPosts"
+		(valueChange)="changePage($event)"
+		[page]="pagination.page"
+		[collectionSize]="pagination.collectionSize"
+		[pageSize]="pagination.pageSize"
+		class="d-flex align-items-end justify-content-end flex-fill text-capitalize m-1"
+		[maxSize]="5"
+	>
+	</hyr-pagination>
 </div>

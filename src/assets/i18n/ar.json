@@ -337,6 +337,8 @@
 	"man_power_plan": {
 		"budgeted_vacancies": "Budgeted Vacancies",
 		"published_jobs": "Published Jobs",
-		"job_requisitions": "Job Requisitions"
+		"job_requisitions": "Job Requisitions",
+		"budget": "الميزانية",
+		"request_job": "اطلب الوظيفة"
 	}
 }
