@@ -7,6 +7,7 @@ import { InputsGeneratorService } from '../../../../../shared/components/form-in
 import { FileUpload } from '../../../../../shared/components/form-inputs/components/file-upload/file-upload';
 import { InternalBenchmarkService } from './service/internal-benchmark.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-internal-benchmarking',
@@ -30,6 +31,7 @@ export class InternalBenchmarkingComponent implements OnInit {
 		private toastService: ToastService,
 		private inputsGenerator: InputsGeneratorService,
 		private modalService: NgbModal,
+		private translate: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -69,6 +71,10 @@ export class InternalBenchmarkingComponent implements OnInit {
 		this.internalBenchmarkService.importCSVFile(data.uploadResponse.file_key).subscribe(
 			() => {
 				this.reload = true;
+				this.toastService.show(this.translate.instant('settings.internal_benchmarking.import_successful'), {
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
 			},
 			(error: any) => {
 				this.toastService.show(error?.message || '', {
