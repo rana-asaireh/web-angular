@@ -1,4 +1,5 @@
 import { Component, OnInit, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { FormGroup } from '@angular/forms';
 
 @Component({
 	selector: 'hyr-accordion-content',
@@ -8,7 +9,7 @@ import { Component, OnInit, Input, OnChanges, SimpleChanges } from '@angular/cor
 export class AccordionContentComponent implements OnInit, OnChanges {
 	itemLimit = 5;
 	@Input() inputData: any;
-	@Input() form: any;
+	@Input() form: FormGroup = new FormGroup({});
 	@Input() checkboxes: any[] = [];
 	@Input() isStatus = false;
 	showMore = false;
@@ -24,21 +25,14 @@ export class AccordionContentComponent implements OnInit, OnChanges {
 	ngOnInit(): void {}
 
 	showOrHide(index: number): boolean {
-		if (index < this.itemLimit) {
-			return true;
-		}
-		if (this.showMore) {
+		if (index < this.itemLimit || this.showMore) {
 			return true;
 		}
 		return false;
 	}
 
 	changeDisplay(): void {
-		if (this.showMore) {
-			this.showMore = false;
-		} else {
-			this.showMore = true;
-		}
+		this.showMore = !this.showMore;
 	}
 
 	getShowLabel(): string {
@@ -49,10 +43,7 @@ export class AccordionContentComponent implements OnInit, OnChanges {
 	}
 
 	showMoreButtonNeeded(): boolean {
-		if (this.inputData.length <= this.itemLimit) {
-			return false;
-		}
-		return true;
+		return this.inputData.length > this.itemLimit;
 	}
 
 	styleStatusText(): void {

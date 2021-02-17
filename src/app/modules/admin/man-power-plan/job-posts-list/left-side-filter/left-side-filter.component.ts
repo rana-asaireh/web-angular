@@ -14,7 +14,7 @@ import { JobPostListService } from '../job-post-list.service';
 	styleUrls: ['./left-side-filter.component.scss'],
 })
 export class LeftSideFilterComponent implements OnInit, AfterViewInit {
-	@Input() orgStructId = '6023ba10242daa0049bfccec';
+	@Input() orgStructId = '';
 	@Output() formSubmitted = new EventEmitter<any>();
 
 	formData: any = {
@@ -30,8 +30,6 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 	levels: { name: string; id: string; units: any[] }[] = [];
 	unitCheckboxes: any[] = [];
 	statuses: any[] = [];
-
-	idCheckboxes: Checkbox[] = [];
 	statusCheckboxes: Checkbox[] = [];
 
 	datePublishedFrom = new Datepicker({
@@ -40,7 +38,7 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 		label: 'settings.man_power_plan_search.from',
 		config: {
 			hideTopLabel: true,
-			classes: 'mx-1',
+			classes: '',
 		},
 	});
 	datePublishedTo = new Datepicker({
@@ -50,7 +48,7 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 		validation: {},
 		config: {
 			hideTopLabel: true,
-			classes: 'mx-1',
+			classes: '',
 		},
 	});
 
@@ -82,11 +80,13 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 	loadOrgStructure(): void {
 		this.orgStructureService.getItem(this.orgStructId).subscribe(
 			(data: any) => {
-				for (const level of data.levels) {
-					this.levels.push({ name: level.name, id: level._id, units: level.units });
-					this.initFormGroupForLevel(level._id);
+				if (data.levels) {
+					for (const level of data.levels) {
+						this.levels.push({ name: level.name, id: level._id, units: level.units });
+						this.initFormGroupForLevel(level._id);
+					}
+					this.generateUnitCheckboxes();
 				}
-				this.generateUnitCheckboxes();
 			},
 			(error: any) => {
 				this.toastService.show(error?.message || '', {
@@ -189,7 +189,6 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 		this.addSelectedStatuses();
 		this.addDatePublished();
 		this.addLevels();
-		console.log(this.formData);
 		this.formSubmitted.emit(this.formData);
 	}
 
@@ -211,10 +210,10 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 	}
 
 	addDatePublished(): void {
-		const dateFromstr = 'datePublishedFrom';
-		const dateTostr = 'datePublishedTo';
-		const from = this.formGroup.controls[dateFromstr].value;
-		const to = this.formGroup.controls[dateTostr].value;
+		const dateFromStr = 'datePublishedFrom';
+		const dateToStr = 'datePublishedTo';
+		const from = this.formGroup.controls[dateFromStr].value;
+		const to = this.formGroup.controls[dateToStr].value;
 		this.formData.date.from = `${from?.day}/${from?.month}/${from?.year}`;
 		this.formData.date.to = `${to?.day}/${to?.month}/${to?.year}`;
 	}
@@ -268,9 +267,6 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 	dateToIsLessThanFrom(dateFrom: any, dateTo: any): boolean {
 		const dateFromObj = new Date(dateFrom?.year, dateFrom?.month, dateFrom?.day);
 		const dateToObj = new Date(dateTo?.year, dateTo?.month, dateTo?.day);
-		if (dateToObj < dateFromObj) {
-			return true;
-		}
-		return false;
+		return dateToObj < dateFromObj;
 	}
 }
