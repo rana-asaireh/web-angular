@@ -1,7 +1,8 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormControl, FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 
 @Component({
 	selector: 'hyr-visual-information-form',
@@ -9,13 +10,13 @@ import { FileUpload } from '@shared/components/form-inputs/components/file-uploa
 	styleUrls: ['./visual-information-form.component.scss'],
 })
 export class VisualInformationFormComponent implements OnInit, OnChanges {
-	formGroup: FormGroup = new FormGroup({});
-	uploadedPhoto = '';
+	@Input() formGroup: FormGroup = new FormGroup({});
 	fieldsList = [];
 	@Input() fields: any;
-	photo: InputBase<string> = new FileUpload({
-		key: 'photo',
+	profilePhoto: InputBase<string> = new FileUpload({
+		key: 'profile_picture',
 		label: '',
+		value: '',
 		config: {
 			hideTopLabel: true,
 			accept: 'image/*',
@@ -26,9 +27,10 @@ export class VisualInformationFormComponent implements OnInit, OnChanges {
 			subHint: 'job_seeker.maximum_upload_3_mb',
 		},
 	});
-	video: InputBase<string> = new FileUpload({
-		key: 'video',
+	profileVideo: InputBase<string> = new FileUpload({
+		key: 'profile_video',
 		label: '',
+		value: '',
 		config: {
 			hideTopLabel: true,
 			accept: 'video/*',
@@ -40,9 +42,33 @@ export class VisualInformationFormComponent implements OnInit, OnChanges {
 		},
 	});
 
-	constructor() {}
+	constructor(private inputsGenerator: InputsGeneratorService) {}
 
-	ngOnInit(): void {}
+	get visualInformation(): FormGroup {
+		console.log(this.formGroup);
+		console.log(this.formGroup.controls);
+		return this.formGroup.controls.visual_information as FormGroup;
+	}
+
+	get profilePictureControl(): FormControl {
+		console.log(this.formGroup);
+		console.log(this.formGroup.controls);
+		return this.visualInformation.controls.profile_picture as FormControl;
+	}
+
+	get profileVideoControl(): FormControl {
+		return this.visualInformation.controls.profile_video as FormControl;
+	}
+
+	ngOnInit(): void {
+		this.formGroup.addControl(
+			'visual_information',
+			new FormGroup({
+				profile_picture: this.inputsGenerator.generateFormControl(this.profilePhoto),
+				profile_video: this.inputsGenerator.generateFormControl(this.profileVideo),
+			}),
+		);
+	}
 
 	ngOnChanges(changes: SimpleChanges): void {
 		// fill fields from the api
@@ -52,8 +78,15 @@ export class VisualInformationFormComponent implements OnInit, OnChanges {
 	}
 
 	// on upload file success get file name
-	fileUpdated(data: any): void {
-		this.uploadedPhoto = data.uploadResponse.file_key;
+	photoUpdated(data: any): void {
+		this.profilePhoto.value = data.uploadResponse.file_key;
+		this.profilePictureControl.patchValue(this.profilePhoto.value);
+	}
+
+	// on upload file success get file name
+	videoUpdated(data: any): void {
+		this.profileVideo.value = data.uploadResponse.file_key;
+		this.profileVideoControl.patchValue(this.profileVideo.value);
 	}
 
 	// check if should show the field based on the backend

@@ -17,6 +17,8 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { EducationLevel } from '@shared/models/education-levels.model';
+import { StudyMajor } from '@shared/models/study-majors.model';
+import { StudyMajorsService } from '../../../../admin/dropdown-values/study-majors/study-majors.service';
 
 @Component({
 	selector: 'hyr-education-form',
@@ -69,7 +71,7 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 			required: true,
 		},
 	});
-	fieldOfStudy: InputBase<string> = new TextBox({
+	fieldOfStudy: InputBase<string> = new Dropdown({
 		key: 'field_of_study',
 		value: '',
 		label: 'job_seeker.field_of_study',
@@ -148,6 +150,7 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 		private universitiesService: UniversitiesService,
 		public modalService: NgbModal,
 		public translateService: TranslateService,
+		private studyMajorsService: StudyMajorsService,
 	) {}
 
 	ngOnInit(): void {
@@ -155,6 +158,7 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 		this.getCountriesList();
 		this.getEducationQualificationsList();
 		this.fillGradingSystemList();
+		this.getStudyMajorsList();
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -198,6 +202,14 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 			});
 	}
 
+	getStudyMajorsList(searchQuery: any = ''): void {
+		this.studyMajorsService
+			.getStudyMajorsList({ name: searchQuery?.data?.term }, 'jobseeker')
+			.subscribe((data: any) => {
+				this.fillStudyMajorsList(data.docs);
+			});
+	}
+
 	fillQualificationsLevelsList(sectorsList: EducationLevel[]): void {
 		this.educationalQualification.options = sectorsList.map((educationalQualification, index) => {
 			return {
@@ -234,6 +246,16 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 				id: index,
 				key: city._id,
 				value: city.name,
+			};
+		});
+	}
+
+	fillStudyMajorsList(studyMajorsList: StudyMajor[]): void {
+		this.fieldOfStudy.options = studyMajorsList.map((studyMajor, index) => {
+			return {
+				id: index,
+				key: studyMajor._id,
+				value: studyMajor.name,
 			};
 		});
 	}

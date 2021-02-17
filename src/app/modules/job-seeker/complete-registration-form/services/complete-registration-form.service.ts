@@ -33,13 +33,20 @@ export class CompleteRegistrationFormService {
 				console.log(section.fields);
 				console.log(section.label);
 				if (section.label === 'languages' || section.label === 'skills') {
-					return { [section.label]: formGroup.value[section.label] };
+					return {
+						name: section.label,
+						fields: { [section.label]: formGroup.value[section.label] },
+					};
 				} else if (section.label === 'education_information' || section.label === 'work_experiences') {
 					if (section.label === 'education_information') {
 						return {
 							name: section.label,
 							fields: {
 								education_information: formGroup.value[section.label].map((education: any) => {
+									console.log(education);
+									if (!education.currently_studying) {
+										education.currently_studying = false;
+									}
 									if (education.start_date) {
 										education.start_date = YearMonthDay(education.start_date);
 									}
@@ -55,6 +62,9 @@ export class CompleteRegistrationFormService {
 							name: section.label,
 							fields: {
 								work_experiences: formGroup.value[section.label].map((experience: any) => {
+									if (!experience.to_date) {
+										experience.to_date = false;
+									}
 									if (experience.start_date) {
 										console.log('in start date');
 										experience.start_date = YearMonthDay(experience.start_date);
@@ -83,6 +93,11 @@ export class CompleteRegistrationFormService {
 									formGroup.value[section.label][field.name] = YearMonthDay(
 										formGroup.value[section.label][field.name],
 									);
+								} else if (field.name === 'mobile_number') {
+									console.log(formGroup.value[section.label][field.name].internationalNumber);
+									console.log(formGroup.value[section.label]);
+									formGroup.value[section.label][field.name] =
+										formGroup.value[section.label][field.name].internationalNumber;
 								} else if (
 									field.name === 'do_you_have_prior_work_experience' ||
 									field.name === 'are_you_an_ex_employee'
@@ -90,6 +105,9 @@ export class CompleteRegistrationFormService {
 									formGroup.value[section.label][field.name] =
 										formGroup.value[section.label][field.name] === 'yes';
 								}
+								// console.log(formGroup.value[section.label][field.name])
+								// console.log(field.name)
+								// return
 								return { [field.name]: formGroup.value[section.label][field.name] };
 							}
 						}),

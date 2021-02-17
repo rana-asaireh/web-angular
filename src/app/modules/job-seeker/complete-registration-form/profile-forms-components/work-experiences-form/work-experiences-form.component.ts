@@ -24,9 +24,6 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() experiencesLevels: ExperienceLevel[] = [];
 	@Input() fields: any;
-	sectorsList: Sector[] = [];
-	countriesList: Country[] = [];
-	citiesList: any[] = [];
 	fieldsList = [];
 	selectedCountryId = '';
 	companyName: InputBase<string> = new TextBox({
@@ -39,13 +36,10 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 		},
 	});
 	title: InputBase<string> = new TextBox({
-		key: 'title',
+		key: 'job',
 		value: '',
 		label: 'job_seeker.title',
 		placeholder: 'job_seeker.enter_title',
-		validation: {
-			required: true,
-		},
 	});
 	sector: InputBase<string> = new Dropdown({
 		key: 'sector',
@@ -55,9 +49,6 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 		options: [],
 		config: {
 			isSearchable: true,
-		},
-		validation: {
-			required: true,
 		},
 	});
 	country: InputBase<string> = new Dropdown({
@@ -86,15 +77,15 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 			required: true,
 		},
 	});
-	roles: InputBase<string> = new Dropdown({
+	roles: InputBase<string> = new TextBox({
 		key: 'roles_and_responsibilities',
 		value: '',
 		label: 'job_seeker.roles_and_responsibilities',
 		placeholder: 'job_seeker.select',
 		options: [],
-		config: {
-			isTagMenu: true,
-		},
+		// config: {
+		// 	isTagMenu: true,
+		// },
 		validation: {
 			required: true,
 		},
@@ -176,8 +167,7 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 			this.countriesAndCitiesService
 				.getCitiesList(this.selectedCountryId, { name: searchQuery?.data?.term }, 'jobseeker')
 				.subscribe((data: any) => {
-					this.citiesList = data.docs;
-					this.fillCitiesList();
+					this.fillCitiesList(data.docs);
 				});
 		}
 	}
@@ -202,8 +192,8 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 		});
 	}
 
-	fillCitiesList(): void {
-		this.city.options = this.citiesList.map((city, index) => {
+	fillCitiesList(citiesList: any[]): void {
+		this.city.options = citiesList.map((city, index) => {
 			return {
 				id: index,
 				key: city._id,
@@ -218,14 +208,10 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 		this.getCitiesList();
 	}
 
-	// searchCountry(searchKey: any): void {
-	// 	this.getCountriesList(searchKey?.term);
-	// }
-
 	generateNewGroup(): FormGroup {
 		return new FormGroup({
 			company: this.inputsGenerator.generateFormControl(this.companyName),
-			title: this.inputsGenerator.generateFormControl(this.title),
+			job: this.inputsGenerator.generateFormControl(this.title),
 			sector: this.inputsGenerator.generateFormControl(this.sector),
 			country: this.inputsGenerator.generateFormControl(this.country),
 			city: this.inputsGenerator.generateFormControl(this.city),
@@ -247,6 +233,7 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	removeWorkExperience(index: number): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 
+		// TODO:: should prevent modal to submit form
 		modal.componentInstance.body = this.translateService.instant(
 			'job_seeker.are_you_sure_want_to_remove_experience',
 		);

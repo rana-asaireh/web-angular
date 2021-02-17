@@ -18,14 +18,15 @@
 			></hyr-form-input>
 		</div>
 	</div>
+
 	<div class="row">
 		<div
 			class="col-md-4 col-lg-3 my-2"
-			*ngIf="priorExperienceControl.value === 'no' && checkFieldAvailable('sector_experience')"
+			*ngIf="priorExperienceControl.value === 'no' && checkFieldAvailable('job_by_title')"
 		>
 			<hyr-form-input [input]="jobByTitle" [form]="professionalExperiencesForms"> </hyr-form-input>
 		</div>
-		<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('sector')">
+		<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('sector_experience')">
 			<hyr-form-input
 				[input]="sector"
 				[form]="professionalExperiencesForms"

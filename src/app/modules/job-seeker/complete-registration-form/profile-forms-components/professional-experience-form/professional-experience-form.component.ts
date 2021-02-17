@@ -202,7 +202,7 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 			this.fb.group({
 				do_you_have_prior_work_experience: this.inputsGenerator.generateFormControl(this.priorExperience),
 				job_by_title: this.inputsGenerator.generateFormControl(this.sector),
-				sector_experiences: this.inputsGenerator.generateFormControl(this.jobByTitle),
+				sector_experience: this.inputsGenerator.generateFormControl(this.jobByTitle),
 				functional_area: this.inputsGenerator.generateFormControl(this.functionalArea),
 				experience_level: this.inputsGenerator.generateFormControl(this.experienceLevel),
 				years_of_experience: this.inputsGenerator.generateFormControl(this.yearOfExperience),
