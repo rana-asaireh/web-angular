@@ -128,8 +128,6 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 		this.formGroup.value.levels.map((level: any, index: number) => {
 			level.order = index + 1;
 			if (this.action === 'update') {
-				console.log(this.orgItemDetails.levels);
-
 				level.id = this.orgItemDetails.levels.filter((item: any) => item.order === index + 1)[0]?._id;
 			}
 		});
