@@ -16,7 +16,7 @@ export class SubmitOrgStructureComponent implements OnInit {
 	successMsg = '';
 	orgItemId: string | null = '';
 	action = 'create';
-	alertType = ALERT_TYPES.SUCCESS;
+	alertType = ALERT_TYPES.ERROR;
 	orgItemDetails: OrgStructure = {
 		name: '',
 		levels: [],

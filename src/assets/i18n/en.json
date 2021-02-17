@@ -134,6 +134,7 @@
 			"good": "Good",
 			"fair": "Fair",
 			"poor": "Poor",
+			"cancel" : "Cancel",
 			"name_interview_evaluation_form": "Name of Interview Evaluation Form",
 			"enter_evaluation_name": "Enter Evaluation Name",
 			"marking_criteria": "Marking Criteria",

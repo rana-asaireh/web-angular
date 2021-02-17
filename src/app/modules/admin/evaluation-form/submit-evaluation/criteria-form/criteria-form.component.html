@@ -45,7 +45,7 @@
 							[form]="criteria"
 						></hyr-form-input>
 					</div>
-					<div class="col-md-2">
+					<div class="col-md-2" *ngIf="criterias.controls.length > 1">
 						<hyr-button
 							classes="text-danger mt-4"
 							type="button"
