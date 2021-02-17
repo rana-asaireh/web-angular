@@ -1,0 +1,31 @@
+<div class="d-flex flex-column">
+	<ul ngbNav #nav="ngbNav" class="border-bottom py-4 mb-3" [(activeId)]="activeTab">
+		<li ngbNavItem="budgeted_vacancies" class="menu-collapsed-button cursor-pointer mr-4 fs-18">
+			{{ 'man_power_plan.budgeted_vacancies' | translate }}
+			<ng-template ngbNavContent>
+				<div class="d-flex w-100 justify-content-between">
+					<hyr-left-side-filter class="pr-3"></hyr-left-side-filter>
+					<div class="d-flex flex-column flex-grow-1">
+						<div class="w-100 pb-4 border-bottom d-flex justify-content-end">
+							<hyr-button
+								classes="btn btn-primary"
+								label="man_power_plan.add_budgeted_vacancies"
+								(clicked)="openJobPostSubmit()"
+							></hyr-button>
+						</div>
+						<div class="w-100">
+							<div *ngFor="let post of posts"></div>
+						</div>
+					</div>
+				</div>
+			</ng-template>
+		</li>
+		<li ngbNavItem="job_requisitions" class="menu-collapsed-button cursor-pointer mr-4 fs-18">
+			{{ 'man_power_plan.job_requisitions' | translate }}
+		</li>
+		<li ngbNavItem="published_jobs" class="menu-collapsed-button cursor-pointer mr-4 fs-18">
+			{{ 'man_power_plan.published_jobs' | translate }}
+		</li>
+	</ul>
+	<div [ngbNavOutlet]="nav"></div>
+</div>

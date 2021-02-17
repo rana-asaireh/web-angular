@@ -103,3 +103,18 @@ $grid-breakpoints: (
 $input-btn-padding-y: 0.6rem;
 
 $btn-padding-x: 40px;
+
+// This variable affects the `.h-*` and `.w-*` classes.
+$sizes: ();
+// stylelint-disable-next-line scss/dollar-variable-default
+$sizes: map-merge(
+	(
+		12_5: 12.5%,
+		25: 25%,
+		50: 50%,
+		75: 75%,
+		100: 100%,
+		auto: auto,
+	),
+	$sizes
+);

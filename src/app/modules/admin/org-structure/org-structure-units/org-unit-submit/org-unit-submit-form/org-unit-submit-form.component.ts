@@ -30,7 +30,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 
 	@Output() formSubmitted = new EventEmitter();
 	@Output() formCreated = new EventEmitter<NgForm | null>();
-	@Output() levelChanged = new EventEmitter<string | null>();
+	@Output() levelChanged = new EventEmitter<any>();
 
 	@ViewChild('f') formReference: NgForm | null = null;
 
@@ -178,7 +178,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 	}
 	onLevelChanged(event: any): void {
 		this.selectedLevel = this.organization?.levels.find(org => {
-			return org._id === event;
+			return org._id === event.id;
 		});
 		if (this.isSelectedLevelTheTopOne()) {
 			this.form.removeControl('parent');

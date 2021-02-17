@@ -1,0 +1,30 @@
+<ng-container *ngIf="!inputSchemas.length">
+	<hyr-form-input
+		[input]="inputSchema"
+		[form]="formGroup"
+		(dropDownSearch)="dropDownSearch.emit($event)"
+		(dropdownChanged)="dropdownChanged.emit($event)"
+		(radioUpdated)="radioUpdated.emit($event)"
+		(textBoxUpdated)="textBoxUpdated.emit($event)"
+	>
+	</hyr-form-input>
+</ng-container>
+
+<ng-container *ngIf="inputSchemas.length">
+	<div *ngIf="field && field.groupLabel">
+		<label for="{{ inputSchemas[0].key }}">{{ 'man_power_plan.' + field.groupLabel | translate }}</label>
+	</div>
+	<div class="row">
+		<hyr-form-input
+			*ngFor="let schema of inputSchemas; let index = index"
+			[input]="schema"
+			[form]="formGroup"
+			(dropDownSearch)="dropDownSearch.emit($event)"
+			(dropdownChanged)="dropdownChanged.emit($event)"
+			(radioUpdated)="radioUpdated.emit($event)"
+			(textBoxUpdated)="textBoxUpdated.emit($event)"
+			[ngClass]="(field && field.children && field.children[index].classes) || ''"
+		>
+		</hyr-form-input>
+	</div>
+</ng-container>

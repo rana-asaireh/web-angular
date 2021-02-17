@@ -1,0 +1,11 @@
+<div class="row mb-2">
+	<hyr-job-post-field
+		*ngFor="let field of extraDetailsFields"
+		[formGroup]="extraDetailsFormGroup"
+		[field]="field"
+		[ngClass]="field.classes || field.groupClasses || ''"
+		(dropdownChanged)="dropdownChanged($event, field)"
+		(dropDownSearch)="dropDownSearch($event, field)"
+	>
+	</hyr-job-post-field>
+</div>

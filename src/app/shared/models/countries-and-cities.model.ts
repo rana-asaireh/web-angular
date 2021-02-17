@@ -4,6 +4,7 @@ export interface FilterOptions {
 	page?: number;
 	name?: string;
 	status?: FilterStatusOptions;
+	limit?: number;
 }
 export interface Country {
 	name: string;
