@@ -1,1 +1,27 @@
-<p>job-post-details works!</p>
+<div class="text-headings fs-14">
+	<h6 class="text-headings">{{ 'man_power_plan.details' | translate }}</h6>
+
+	<div *ngFor="let level of levels">
+		<div class="d-flex justify-content-between">
+			<span class="text-headings">{{ level.name }}</span>
+			<span class="text-headings opacity-2">:{{ formatUnits(level) }}</span>
+		</div>
+	</div>
+
+	<div class="d-flex justify-content-between">
+		<span class="text-headings">{{ 'man_power_plan.date_created' | translate }}</span>
+		<span class="text-headings opacity-2">:{{ jobPost.created_at | date: 'd MMMM, y' }}</span>
+	</div>
+	<div class="d-flex justify-content-between">
+		<span class="text-headings">{{ 'man_power_plan.date_requested' | translate }}</span>
+		<span class="text-headings opacity-2">:{{ jobPost.created_at | date: 'd MMMM, y' }}</span>
+	</div>
+	<div class="d-flex justify-content-between">
+		<span class="text-headings">{{ 'man_power_plan.date_published' | translate }}</span>
+		<span class="text-headings opacity-2">:{{ jobPost.created_at | date: 'd MMMM, y' }}</span>
+	</div>
+	<div class="d-flex justify-content-between">
+		<span class="text-headings">{{ 'man_power_plan.date_closed' | translate }}</span>
+		<span class="text-headings opacity-2">:{{ jobPost.created_at | date: 'd MMMM, y' }}</span>
+	</div>
+</div>

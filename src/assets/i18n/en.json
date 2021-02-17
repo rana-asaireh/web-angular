@@ -389,6 +389,11 @@
 		"yearsOfExperienceFrom": "From",
 		"yearsOfExperienceTo": "To",
 		"budget": "Budget",
-		"request_job": "Request Job"
+		"request_job": "Request Job",
+		"details": "Details",
+		"date_created": "Date Created",
+		"date_requested": "Date Requested",
+		"date_published": "Date Published",
+		"date_closed": "Date Closed"
 	}
 }

@@ -339,6 +339,11 @@
 		"published_jobs": "Published Jobs",
 		"job_requisitions": "Job Requisitions",
 		"budget": "الميزانية",
-		"request_job": "اطلب الوظيفة"
+		"request_job": "اطلب الوظيفة",
+		"details": "التفاصيل",
+		"date_created": "تاريخ الإنشاء",
+		"date_requested": "تاريخ الطلب",
+		"date_published": "تاريخ النشر",
+		"date_closed": "تاريخ الإغلاق"
 	}
 }
