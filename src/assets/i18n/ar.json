@@ -345,6 +345,9 @@
 		"date_requested": "تاريخ الطلب",
 		"date_published": "تاريخ النشر",
 		"date_closed": "تاريخ الإغلاق",
-		"approver": "الموافق"
+		"approver": "الموافق",
+		"current_requisition_status": "حالة الطلب",
+		"no_of_vacancies_closed": "عدد الوظائف المغلقة",
+    	"no_of_vacancies_remaining": "عدد الوظائف المتبقية"
 	}
 }

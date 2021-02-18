@@ -395,6 +395,9 @@
 		"date_requested": "Date Requested",
 		"date_published": "Date Published",
 		"date_closed": "Date Closed",
-		"approver": "Approver"
+		"approver": "Approver",
+		"current_requisition_status": "Current Requisition Status",
+		"no_of_vacancies_closed": "No. Of Vacancies Closed",
+    	"no_of_vacancies_remaining": "No. Of Vacancies Remaining"
 	}
 }

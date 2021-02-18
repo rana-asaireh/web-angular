@@ -11,7 +11,5 @@ export class JobPostApproversComponent implements OnInit {
 
 	constructor() {}
 
-	ngOnInit(): void {
-		console.log(this.approvers);
-	}
+	ngOnInit(): void {}
 }
