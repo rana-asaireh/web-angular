@@ -23,15 +23,13 @@ export class RolesSubmitFormComponent implements OnInit {
 	alertMessage = '';
 	alertType = ALERT_TYPES.SUCCESS;
 
-	firstName: InputBase<string> = new TextBox({
-		key: 'first_name',
+	name: InputBase<string> = new TextBox({
+		key: 'name',
 		label: 'Role name',
-		config: {
-			hideTopLabel: false,
-		},
 		validation: { required: true },
 	});
 	selectedCategory = 0;
+
 	constructor(
 		private rolesService: RolesService,
 		private inputsGenerator: InputsGeneratorService,
@@ -40,20 +38,21 @@ export class RolesSubmitFormComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.formGroup = this.inputsGenerator.generateFormGroup([this.firstName]);
+		this.formGroup = this.inputsGenerator.generateFormGroup([this.name]);
 		this.formGroup = this.fb.group({
 			categories: this.fb.array([]),
 			...this.formGroup.controls,
 		});
 		if (this.roleId) {
 			this.rolesService.get({ id: this.roleId }).subscribe((role: any) => {
-				this.formGroup.controls.first_name.patchValue(role.name);
+				this.formGroup.controls.name.patchValue(role.name);
 				this.permissionsList = role.permissions;
 			});
 		}
 	}
 
 	onSubmit(): void {
+		this.alertMessage = '';
 		const perms: { _id: any }[] = [];
 		this.formGroup.value.categories.map((category: any) => {
 			category.permissions.map((permission: any) => {
@@ -69,7 +68,7 @@ export class RolesSubmitFormComponent implements OnInit {
 			this.rolesService
 				.update(this.roleId, {
 					permissions: [...perms],
-					name: this.formGroup.value.first_name,
+					name: this.formGroup.value.name,
 				})
 				.subscribe(
 					() => {
@@ -79,14 +78,14 @@ export class RolesSubmitFormComponent implements OnInit {
 					(error: HttpErrorResponse) => {
 						this.loading = false;
 						this.alertType = ALERT_TYPES.ERROR;
-						this.alertMessage = error.error?.errors[0]?.msg;
+						this.alertMessage = error.error?.message;
 					},
 				);
 		} else {
 			this.rolesService
 				.create({
 					permissions: [...perms],
-					name: this.formGroup.value.first_name,
+					name: this.formGroup.value.name,
 				})
 				.subscribe(
 					() => {
@@ -96,7 +95,7 @@ export class RolesSubmitFormComponent implements OnInit {
 					(error: HttpErrorResponse) => {
 						this.loading = false;
 						this.alertType = ALERT_TYPES.ERROR;
-						this.alertMessage = error.error?.errors[0]?.msg;
+						this.alertMessage = error.error?.message;
 					},
 				);
 		}
