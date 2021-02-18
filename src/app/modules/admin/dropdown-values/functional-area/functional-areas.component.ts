@@ -78,8 +78,8 @@ export class FunctionalAreasComponent implements OnInit {
 	onDelete(item: any): void {
 		this.dropdownValuesPopupService
 			.openDeleteConfirmation(
-				this.translate.instant('settings.dropdown_values.delete_functional_area'),
-				this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_delete_this_functional_area'),
+				this.translate.instant('Delete'),
+				this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_delete'),
 			)
 			.result.then(() => {
 				this.functionalAreasService.deleteFunctionalArea(item._id, this.type).subscribe(
