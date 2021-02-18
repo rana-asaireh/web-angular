@@ -24,6 +24,18 @@ export class CompleteRegistrationFormService {
 		);
 	}
 
+	/**
+	 * get form values
+	 * @return Observable
+	 */
+	getFormValues(): Observable<any> {
+		return this.http.get(apiPaths.jobSeeker.getCompleteSignupSchema).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
 	// generate complete registration payload dynamically
 	generatePayload(step: any, formGroup: FormGroup): any {
 		console.log(step);

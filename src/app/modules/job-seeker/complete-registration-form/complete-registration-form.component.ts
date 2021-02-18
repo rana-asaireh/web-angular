@@ -27,6 +27,12 @@ export class CompleteRegistrationFormComponent implements OnInit {
 		});
 	}
 
+	// getFormValues(): any {
+	// 	this.completeRegistrationFormService.getFormValues().subscribe(data => {
+	// 		console.log(data);
+	// 	});
+	// }
+
 	// generate top wizard based on schema
 	wizardGenerator(stepsNumber: number): void {
 		for (let i = 0; i < stepsNumber; i++) {
