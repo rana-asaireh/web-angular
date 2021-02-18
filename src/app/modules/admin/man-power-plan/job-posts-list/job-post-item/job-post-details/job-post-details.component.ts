@@ -9,19 +9,17 @@ import { TOAST_DEFAULT_DELAY } from 'src/app/shared/constants';
 	styleUrls: ['./job-post-details.component.scss'],
 })
 export class JobPostDetailsComponent implements OnInit {
-	@Input() jobPost: any;
-	@Input() orgStructId = '';
+	@Input() jobPost: any = {};
 	levels: { name: string; id: string; selectedUnits: any[] }[] = [];
 
 	constructor(private orgStructureService: OrgStructureService, private toastService: ToastService) {}
 
 	ngOnInit(): void {
-		console.log(this.jobPost);
 		this.loadOrgStructLevels();
 	}
 
 	loadOrgStructLevels(): void {
-		this.orgStructureService.getItem(this.orgStructId).subscribe(
+		this.orgStructureService.getItem(this.jobPost.basic_details.org_structure).subscribe(
 			(data: any) => {
 				if (data.levels) {
 					for (const level of data.levels) {
