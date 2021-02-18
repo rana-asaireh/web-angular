@@ -11,6 +11,8 @@
 			aria-label="text-box"
 			[ngClass]="input.config?.classes"
 			(keyup)="keyup()"
+			[min]="input?.validation?.min"
+			[max]="input?.validation?.max"
 			aria-describedby="ats-text-input"
 		/>
 		<span class="input-group-text" *ngIf="input.config?.addonLabel">
@@ -28,6 +30,8 @@
 				[readOnly]="input.config?.isReadOnly"
 				[name]="input.key"
 				autocomplete="off"
+				[min]="input?.validation?.min"
+				[max]="input?.validation?.max"
 				[type]="input['type'] || 'text'"
 				[formControlName]="controlName ? controlName : input['key']"
 				[placeholder]="input['placeholder'] ? (input['placeholder'] | translate) : (input['label'] | translate)"

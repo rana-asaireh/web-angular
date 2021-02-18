@@ -17,15 +17,13 @@ export class InputsGeneratorService extends InputBase<string> {
 			validators.push(Validators.maxLength(input.validation?.max));
 		}
 		if (input?.type === 'email') {
-			validators.push(Validators.email, Validators.pattern('^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$'));
+			validators.push(Validators.email);
 		}
-
-		// push string limit validator and no spaces only validator
-		validators.push(this.noSpacesOnly);
-		if (input.controlType) {
+		if (input.controlType === 'textbox') {
 			validators.push(Validators.maxLength(256));
 		}
-
+		// push string limit validator and no spaces only validator
+		validators.push(this.noSpacesOnly);
 		return new FormControl(input?.value || '', validators);
 	}
 
@@ -46,15 +44,13 @@ export class InputsGeneratorService extends InputBase<string> {
 				validators.push(Validators.maxLength(input?.validation?.max));
 			}
 			if (input?.type === 'email') {
-				validators.push(Validators.email, Validators.pattern('^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$'));
+				validators.push(Validators.email);
 			}
-
-			// push string limit validator and no spaces only validator
-			validators.push(this.noSpacesOnly);
 			if (input.controlType === 'textbox') {
 				validators.push(Validators.maxLength(256));
 			}
-
+			// push string limit validator and no spaces only validator
+			validators.push(this.noSpacesOnly);
 			group[input?.key] = new FormControl(input?.value || '', validators);
 		});
 

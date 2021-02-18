@@ -15,7 +15,7 @@ import { ALERT_TYPES } from '@shared/components/alert/alert.component';
 export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 	formGroup: FormGroup = new FormGroup({});
 	@Output() formSubmitted = new EventEmitter<any>();
-	@Input() alertType = ALERT_TYPES.SUCCESS;
+	@Input() alertType = ALERT_TYPES.ERROR;
 	@Input() isLoading = false;
 	@Input() errorMsg = '';
 	@Input() successMsg = '';
@@ -47,7 +47,7 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 	});
 
 	levelName: InputBase<string> = new TextBox({
-		key: 'levelName',
+		key: 'name',
 		label: '',
 		value: '',
 		placeholder: 'Level Name',
@@ -121,13 +121,14 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 
 	removeLastLevel(): void {
 		this.levels.removeAt(this.levels.length - 1);
+		this.formGroup.controls.orgLevelsCounter.patchValue(this.levels.length);
 	}
 
 	onSubmit(): void {
 		this.formGroup.value.levels.map((level: any, index: number) => {
 			level.order = index + 1;
 			if (this.action === 'update') {
-				level.id = this.orgItemDetails.levels.filter((item: any) => item.order === index + 1)[0]._id;
+				level.id = this.orgItemDetails.levels.filter((item: any) => item.order === index + 1)[0]?._id;
 			}
 		});
 		this.formGroup.value.main = false;

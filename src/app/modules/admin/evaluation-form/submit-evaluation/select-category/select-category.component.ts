@@ -120,6 +120,10 @@ export class SelectCategoryComponent implements OnInit, OnChanges {
 		);
 
 		this.addCategoryClicked.emit(categoryName);
+		this.closeModal();
+	}
+
+	closeModal(): void {
 		this.modalService.dismissAll();
 	}
 }
