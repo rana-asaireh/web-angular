@@ -73,11 +73,10 @@ export class RolesListComponent implements OnInit {
 		this.deleteModal(role);
 	}
 	deleteModal(role: Role): void {
-		const name = this.translateService.instant(`settings.admin.roles.${role.name}`);
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 		let alertText = role.deleted ? 'settings.admin.roles.restore_text' : 'settings.admin.roles.delete_text';
 		modal.componentInstance.body = this.translateService.instant(alertText, {
-			role: name,
+			role: role.name,
 		});
 
 		modal.result
@@ -90,7 +89,7 @@ export class RolesListComponent implements OnInit {
 								? 'settings.admin.roles.restored_success_body'
 								: 'settings.admin.roles.deleted_success_body';
 							this.alertMessage = this.translateService.instant(alertText, {
-								role: name,
+								role: role.name,
 							});
 						},
 						(error: HttpErrorResponse) => {
