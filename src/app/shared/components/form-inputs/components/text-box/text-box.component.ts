@@ -40,8 +40,10 @@ export class TextBoxComponent implements OnInit {
 	}
 
 	keyup = () => {
-		this.validateMin();
-		this.validateMax();
+		if (this.input?.type === 'number') {
+			this.validateMin();
+			this.validateMax();
+		}
 		this.inputUpdated.emit({ input: this.input, control: this.form.controls[this.input.key] });
 	};
 
