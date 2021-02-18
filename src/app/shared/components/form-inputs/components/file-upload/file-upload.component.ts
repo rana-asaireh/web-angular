@@ -52,14 +52,12 @@ export class FileUploadComponent implements OnInit, OnChanges {
 
 	fileAdded(): void {
 		if (this.uploader) {
-			this.form.controls[this.input.key].setValue(this.uploader.files.join(','));
+			this.form.controls[this.input.key].setValue(this.uploader.files.map(file => file.fileName).join(','));
 		}
 	}
 
 	fileUploaded(data: any): void {
-		if (this.uploader) {
-			this.form.controls[this.input.key].setValue(this.uploader.files.join(','));
-		}
+		this.form.controls[this.input.key].setValue(data.uploadResponse.file_key);
 		this.inputUpdated.emit(data);
 	}
 	getFiles(): any {

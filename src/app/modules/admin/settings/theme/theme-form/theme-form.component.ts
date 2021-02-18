@@ -93,6 +93,7 @@ export class ThemeFormComponent implements OnInit, OnChanges {
 			this.formGroup.controls.textColor.setValue(this.theme.text_color);
 			this.formGroup.controls.logo.setValue(this.theme.logo);
 			this.logo.value = this.theme.logo;
+			// trigger ngOnChange
 			this.logo = { ...this.logo };
 		}
 	}
