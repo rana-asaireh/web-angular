@@ -272,13 +272,16 @@
 			"allowances_filter": "allowances",
 			"gross_filter": "gross",
 			"action": "Action",
-			"delete": "delete",
+			"delete": "Delete",
 			"failed_to_load_data": "Failed to load data",
 			"failed_to_delete": "Failed to delete",
 			"import_excel_file": "Import",
-			"internal_benchmarking_export": "Export",
+			"internal_benchmarking_download": "Download",
 			"upload_csv_file": "Upload csv file",
-			"close": "Close"
+			"close": "Close",
+			"deleted_successfully": "Deleted Successfully",
+			"are_you_sure_you_want_to_delete": "Are you sure you want to delete?",
+			"import_successful": "Import Completed Successfully"
 		}
 	},
 	"job_seeker": {

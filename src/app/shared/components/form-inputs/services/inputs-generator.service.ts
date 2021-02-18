@@ -2,11 +2,9 @@ import { InputBase } from '../input-base';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Injectable } from '@angular/core';
 
-@Injectable({providedIn: 'root'})
-export class InputsGeneratorService extends InputBase<string>{
-
+@Injectable({ providedIn: 'root' })
+export class InputsGeneratorService extends InputBase<string> {
 	generateFormControl(input: InputBase<any>): FormControl {
-
 		const validators = [];
 
 		if (input?.validation?.required) {
@@ -19,7 +17,7 @@ export class InputsGeneratorService extends InputBase<string>{
 			validators.push(Validators.maxLength(input.validation?.max));
 		}
 		if (input?.type === 'email') {
-			validators.push(Validators.email,Validators.pattern('^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$'));
+			validators.push(Validators.email);
 		}
 
 		return new FormControl(input?.value || '', validators);
@@ -42,9 +40,10 @@ export class InputsGeneratorService extends InputBase<string>{
 				validators.push(Validators.maxLength(input?.validation?.max));
 			}
 			if (input?.type === 'email') {
-				validators.push(Validators.email,Validators.pattern('^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$'));
+				validators.push(Validators.email);
 			}
 
+			console.log(validators);
 			group[input?.key] = new FormControl(input?.value || '', validators);
 		});
 

@@ -6,6 +6,8 @@ import { Pagination } from 'src/app/shared/models/pagination.model';
 import { PAGINATION_INITIALS } from '@shared/constants';
 import { InternalBenchmarkService } from '../service/internal-benchmark.service';
 import { TranslateService } from '@ngx-translate/core';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 
 @Component({
@@ -31,6 +33,7 @@ export class InternalBenchmarkingTableComponent implements OnInit, OnChanges {
 		private toastService: ToastService,
 		private internalBenchmarkService: InternalBenchmarkService,
 		private translate: TranslateService,
+		private modalService: NgbModal,
 	) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -110,16 +113,32 @@ export class InternalBenchmarkingTableComponent implements OnInit, OnChanges {
 	}
 
 	deleteRow(row: any): void {
-		this.internalBenchmarkService.deleteItem(row._id).subscribe(
-			() => {
-				this.loadTableRows();
-			},
-			() => {
-				this.toastService.show(this.translate.instant('settings.internal_benchmarking.failed_to_delete'), {
-					classname: 'bg-dark text-danger',
-					delay: TOAST_DEFAULT_DELAY,
-				});
-			},
+		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
+		modalReference.componentInstance.header = this.translate.instant('settings.internal_benchmarking.delete');
+		modalReference.componentInstance.body = this.translate.instant(
+			'settings.internal_benchmarking.are_you_sure_you_want_to_delete',
 		);
+		modalReference.result
+			.then(() => {
+				this.internalBenchmarkService.deleteItem(row._id).subscribe(
+					() => {
+						this.toastService.show('settings.internal_benchmarking.deleted_successfully', {
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						});
+						this.loadTableRows();
+					},
+					() => {
+						this.toastService.show(
+							this.translate.instant('settings.internal_benchmarking.failed_to_delete'),
+							{
+								classname: 'bg-dark text-danger',
+								delay: TOAST_DEFAULT_DELAY,
+							},
+						);
+					},
+				);
+			})
+			.catch(() => {});
 	}
 }

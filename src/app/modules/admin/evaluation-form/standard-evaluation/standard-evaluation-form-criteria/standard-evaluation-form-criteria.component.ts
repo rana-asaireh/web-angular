@@ -16,7 +16,7 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 
 	form: FormGroup = new FormGroup({});
 
-	radio1: Radio = new Radio({
+	radio1: InputBase<string | boolean> = new Radio({
 		key: 'radio1',
 		label: '',
 		validation: {},
