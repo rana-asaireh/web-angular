@@ -70,7 +70,7 @@ export const DROPDOWN_VALUES_SECTIONS_ROUTES = {
 	JOB_POST: 'job-post',
 };
 export const DROPDOWN_VALUES_SECTION_TYPES = {
-	JOB_SEEKER: 'jobseeker',
+	JOB_SEEKER: 'job_seeker',
 	JOB_POST: 'job_post',
 };
 

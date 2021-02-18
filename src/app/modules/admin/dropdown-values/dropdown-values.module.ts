@@ -21,6 +21,7 @@ import { SkillsComponent } from './skills/skills.component';
 import { StudyMajorsComponent } from './study-majors/study-majors.component';
 import { UniversitiesComponent } from './universities/universities.component';
 import { VisaStatusesComponent } from './visa-status/visa-statuses.component';
+import { ListComponent } from './list/list.component';
 
 @NgModule({
 	declarations: [
@@ -41,6 +42,7 @@ import { VisaStatusesComponent } from './visa-status/visa-statuses.component';
 		LanguagesComponent,
 		BenefitsComponent,
 		CreatePopupComponent,
+		ListComponent,
 	],
 	imports: [CommonModule, RouterModule, SharedModule, DndModule, ReactiveFormsModule],
 })

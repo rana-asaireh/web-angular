@@ -42,9 +42,9 @@ export class SearchBarComponent implements OnInit {
 			this.filterOptions && this.filterOptions.length
 				? this.filterOptions
 				: [
-						{ id: 1, key: 'all', value: '' },
-						{ id: 2, key: 'active', value: '' },
-						{ id: 3, key: 'deleted', value: '' },
+						{ id: 1, key: 'All', value: 'All' },
+						{ id: 2, key: 'active', value: 'Active' },
+						{ id: 3, key: 'deleted', value: 'Deleted' },
 				  ],
 		validation: { required: false },
 		placeholder: this.filterPlaceHolder || 'settings.admin.status',
@@ -85,7 +85,7 @@ export class SearchBarComponent implements OnInit {
 			this.filterOptions && this.filterOptions.length
 				? this.filterOptions
 				: [
-						{ id: 1, key: 'all', value: 'all' },
+						{ id: 1, key: 'All', value: 'all' },
 						{ id: 2, key: 'active', value: 'active' },
 						{ id: 3, key: 'deleted', value: 'deleted' },
 				  ];
