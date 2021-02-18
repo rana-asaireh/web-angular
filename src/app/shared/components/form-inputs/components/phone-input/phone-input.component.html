@@ -14,7 +14,7 @@
 		[numberFormat]="numberFormat"
 		[formControlName]="input['key']"
 		(keyup)="keyup($event)"
-		required="true"
+		[onlyCountries]="allowedCountries"
 	>
 	</ngx-intl-tel-input>
 </div>
