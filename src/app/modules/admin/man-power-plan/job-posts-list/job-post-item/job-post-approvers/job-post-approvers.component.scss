@@ -1,0 +1,8 @@
+.wrapper {
+	counter-reset: apprCounter;
+}
+
+.apprCount::after {
+	counter-increment: apprCounter;
+	content: ' ' counter(apprCounter, decimal) ':';
+}
