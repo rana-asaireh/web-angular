@@ -344,6 +344,7 @@
 		"date_created": "تاريخ الإنشاء",
 		"date_requested": "تاريخ الطلب",
 		"date_published": "تاريخ النشر",
-		"date_closed": "تاريخ الإغلاق"
+		"date_closed": "تاريخ الإغلاق",
+		"approver": "الموافق"
 	}
 }

@@ -14,6 +14,7 @@ import { JobPostFieldComponent } from './job-posts-list/job-post-submit-form/job
 import { JobPostItemComponent } from './job-posts-list/job-post-item/job-post-item.component';
 import { InfoSectionComponent } from './job-posts-list/job-post-item/info-section/info-section.component';
 import { JobPostDetailsComponent } from './job-posts-list/job-post-item/job-post-details/job-post-details.component';
+import { JobPostApproversComponent } from './job-posts-list/job-post-item/job-post-approvers/job-post-approvers.component';
 
 @NgModule({
 	declarations: [
@@ -26,6 +27,7 @@ import { JobPostDetailsComponent } from './job-posts-list/job-post-item/job-post
 		JobPostItemComponent,
 		InfoSectionComponent,
 		JobPostDetailsComponent,
+		JobPostApproversComponent,
 	],
 	imports: [CommonModule, ManPowerPlanRoutingModule, SharedModule, NgbModule, ReactiveFormsModule],
 })
