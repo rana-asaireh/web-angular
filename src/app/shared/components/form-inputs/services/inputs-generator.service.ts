@@ -59,7 +59,7 @@ export class InputsGeneratorService extends InputBase<string> {
 
 	noSpacesOnly(abstractControl: AbstractControl): ValidationErrors | null {
 		const value = abstractControl.value;
-		return typeof value === 'string' && value.trim && !value.trim()
+		return value && typeof value === 'string' && !value.trim()
 			? {
 					noSpacesOnly: true,
 			  }
