@@ -133,6 +133,14 @@
 		</div>
 		<div
 			*ngIf="
+				(form.dirty || form.touched) && form!.controls[controlName ? controlName : input.key]?.errors?.maxlength
+			"
+			class="my-1"
+		>
+			{{ 'maxlength' | translate }}
+		</div>
+		<div
+			*ngIf="
 				(form.dirty || form.touched) &&
 				input.validation?.shouldMatch &&
 				form!.controls[controlName ? controlName : input.key].value &&

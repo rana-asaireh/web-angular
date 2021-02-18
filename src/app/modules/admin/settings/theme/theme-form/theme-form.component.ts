@@ -72,8 +72,6 @@ export class ThemeFormComponent implements OnInit, OnChanges {
 			classes: 'p-0 border-0',
 		},
 	});
-	formData = { logo: '' };
-	uploadedLogo = '';
 
 	constructor(private inputsGenerator: InputsGeneratorService) {}
 
@@ -93,20 +91,13 @@ export class ThemeFormComponent implements OnInit, OnChanges {
 			this.formGroup.controls.secondaryColor.setValue(this.theme.secondary_color);
 			this.formGroup.controls.headingColor.setValue(this.theme.heading_color);
 			this.formGroup.controls.textColor.setValue(this.theme.text_color);
+			this.formGroup.controls.logo.setValue(this.theme.logo);
+			this.logo.value = this.theme.logo;
+			this.logo = { ...this.logo };
 		}
-	}
-
-	// on upload file success get file name
-	fileUpdated(data: any): void {
-		this.uploadedLogo = data.uploadResponse.file_key;
 	}
 
 	onSubmit(): void {
-		this.formData = this.formGroup.value;
-
-		if (this.uploadedLogo) {
-			this.formData.logo = this.uploadedLogo;
-		}
 		this.formSubmitted.emit(this.formGroup.value);
 	}
 }

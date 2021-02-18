@@ -21,8 +21,10 @@ export class InputsGeneratorService extends InputBase<string> {
 		}
 
 		// push string limit validator and no spaces only validator
-		validators.push(this.charactersCount);
 		validators.push(this.noSpacesOnly);
+		if (input.controlType) {
+			validators.push(Validators.maxLength(256));
+		}
 
 		return new FormControl(input?.value || '', validators);
 	}
@@ -48,22 +50,15 @@ export class InputsGeneratorService extends InputBase<string> {
 			}
 
 			// push string limit validator and no spaces only validator
-			validators.push(this.charactersCount);
 			validators.push(this.noSpacesOnly);
+			if (input.controlType === 'textbox') {
+				validators.push(Validators.maxLength(256));
+			}
 
 			group[input?.key] = new FormControl(input?.value || '', validators);
 		});
 
 		return new FormGroup(group);
-	}
-
-	charactersCount(abstractControl: AbstractControl): ValidationErrors | null {
-		const value = abstractControl.value;
-		return value && value.length > 256
-			? {
-					charactersCount: true,
-			  }
-			: null;
 	}
 
 	noSpacesOnly(abstractControl: AbstractControl): ValidationErrors | null {
