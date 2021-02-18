@@ -31,6 +31,7 @@ export class ThemeFormComponent implements OnInit, OnChanges {
 			hideTopLabel: true,
 			accept: 'image/*',
 		},
+		validation: { required: true },
 	});
 	primaryColor: InputBase<string> = new TextBox({
 		key: 'primaryColor',
