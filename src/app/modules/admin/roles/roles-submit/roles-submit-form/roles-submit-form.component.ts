@@ -76,9 +76,7 @@ export class RolesSubmitFormComponent implements OnInit {
 						this.router.navigate([`/admin/roles`]);
 					},
 					(error: HttpErrorResponse) => {
-						this.loading = false;
-						this.alertType = ALERT_TYPES.ERROR;
-						this.alertMessage = error.error?.message;
+						this.setErrors(error);
 					},
 				);
 		} else {
@@ -93,11 +91,14 @@ export class RolesSubmitFormComponent implements OnInit {
 						this.router.navigate([`/admin/roles`]);
 					},
 					(error: HttpErrorResponse) => {
-						this.loading = false;
-						this.alertType = ALERT_TYPES.ERROR;
-						this.alertMessage = error.error?.message;
+						this.setErrors(error);
 					},
 				);
 		}
+	}
+	setErrors(error: HttpErrorResponse): void {
+		this.loading = false;
+		this.alertType = ALERT_TYPES.ERROR;
+		this.alertMessage = `${error.error?.message} ${error.error?.errors?.map((item: { msg: string }) => item.msg)}`;
 	}
 }
