@@ -88,17 +88,11 @@ export class UserDetailComponent implements OnInit {
 
 		if (id) {
 			this.userService.getUserData(id).subscribe((result: User) => {
-				this.form.get('email')?.patchValue(result.email);
-				this.form.get('first_name')?.patchValue(result.first_name);
-				this.form.get('last_name')?.patchValue(result.last_name);
-				this.form.get('phone_number')?.patchValue(result.phone_number);
-				const roles = result.roles.map((role: Role) => {
-					return role._id;
-				});
-				this.form.get('roles')?.patchValue(roles);
+				this.setUserData(result);
 			});
 		}
 	}
+
 	generateInputs(): void {
 		this.form = this.inputsGenerator.generateFormGroup([
 			this.firstName,
@@ -108,7 +102,20 @@ export class UserDetailComponent implements OnInit {
 			this.roles,
 		]);
 	}
+
+	setUserData(user: User): void {
+		this.form.get('email')?.patchValue(user.email);
+		this.form.get('first_name')?.patchValue(user.first_name);
+		this.form.get('last_name')?.patchValue(user.last_name);
+		this.form.get('phone_number')?.patchValue(user.phone_number);
+		const roles = user.roles.map((role: Role) => {
+			return role._id;
+		});
+		this.form.get('roles')?.patchValue(roles);
+	}
+
 	onSubmit = async () => {
+		this.alertMessage = '';
 		this.formData = this.form.value;
 		this.formData.phone_number = this.form.value.phone_number.e164Number;
 		if (this.action === 'create') {
@@ -127,10 +134,11 @@ export class UserDetailComponent implements OnInit {
 		} else if (this.action === 'edit') {
 			this.loading = true;
 			this.userService.updateUser(this.userId, this.formData).subscribe(
-				() => {
+				(result: User) => {
 					this.alertType = ALERT_TYPES.SUCCESS;
 					this.alertMessage = 'settings.admin.users.create.user_updated_success';
 					this.loading = false;
+					this.setUserData(result);
 				},
 				(error: HttpErrorResponse) => {
 					this.loading = false;
