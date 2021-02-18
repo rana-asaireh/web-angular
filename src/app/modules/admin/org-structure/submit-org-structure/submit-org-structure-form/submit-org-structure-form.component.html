@@ -43,7 +43,7 @@
 					[label]="action === 'create' ? 'settings.org_structure.create' : 'settings.org_structure.update'"
 					classes="btn-primary mt-5 px-3"
 					[loading]="isLoading"
-					[disabled]="!formGroup.valid"
+					[disabled]="!formGroup.valid || levels.controls.length < 1"
 				>
 				</hyr-button>
 			</div>
