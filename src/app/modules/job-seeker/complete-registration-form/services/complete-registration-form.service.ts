@@ -28,8 +28,8 @@ export class CompleteRegistrationFormService {
 	 * get form values
 	 * @return Observable
 	 */
-	getFormValues(): Observable<any> {
-		return this.http.get(apiPaths.jobSeeker.getCompleteSignupSchema).pipe(
+	getFormValues(order: number): Observable<any> {
+		return this.http.get(`${apiPaths.jobSeeker.getCompleteSignupValues}/${order}`).pipe(
 			map((data: any) => {
 				return data;
 			}),

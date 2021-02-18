@@ -35,11 +35,11 @@ export class CompleteRegistrationFormComponent implements OnInit {
 		});
 	}
 
-	// getFormValues(): any {
-	// 	this.completeRegistrationFormService.getFormValues().subscribe(data => {
-	// 		console.log(data);
-	// 	});
-	// }
+	getFormValues(): any {
+		this.completeRegistrationFormService.getFormValues(this.activeStep).subscribe(data => {
+			console.log(data);
+		});
+	}
 
 	// generate top wizard based on schema
 	wizardGenerator(stepsNumber: number): void {
@@ -60,6 +60,7 @@ export class CompleteRegistrationFormComponent implements OnInit {
 			}
 		}
 
+		this.getFormValues();
 		console.log(this.activeStep);
 	}
 
