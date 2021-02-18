@@ -31,37 +31,26 @@ export class UserDetailComponent implements OnInit {
 		key: 'first_name',
 		type: 'text',
 		label: 'others.input.label.first_name',
-		config: {
-			hideTopLabel: false,
-		},
 		validation: { required: true },
 	});
 	lastName: InputBase<string> = new TextBox({
 		key: 'last_name',
 		type: 'text',
 		label: 'others.input.label.last_name',
-		config: {
-			hideTopLabel: false,
-		},
 		validation: { required: true },
 	});
 	email: InputBase<string> = new TextBox({
 		key: 'email',
 		type: 'email',
 		label: 'others.input.label.email',
-		config: {
-			hideTopLabel: false,
-		},
 		validation: { required: true },
 	});
 	mobileNumber: InputBase<string> = new PhoneInput({
 		key: 'phone_number',
 		type: 'phone-input',
 		label: 'others.input.label.mobile',
-		config: {
-			hideTopLabel: false,
-		},
 		value: '',
+		validation: { required: true },
 	});
 
 	roles: InputBase<string> = new Dropdown({
@@ -69,7 +58,6 @@ export class UserDetailComponent implements OnInit {
 		type: 'text',
 		label: 'others.input.label.role_id',
 		config: {
-			hideTopLabel: false,
 			multiple: true,
 		},
 		validation: { required: true },
