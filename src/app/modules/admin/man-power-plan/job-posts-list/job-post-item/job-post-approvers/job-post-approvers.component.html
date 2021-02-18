@@ -1,9 +1,17 @@
-<div class="h-100 text-headings fs-14 border-right d-flex flex-wrap wrapper">
+<div class="h-100 text-headings fs-14 border-right wrapper">
 	<div *ngFor="let approver of approvers; index as ii">
-		<div *ngFor="let admin of approver.admins; index as i" class="m-2">
-			<div class="text-headings font-weight-bold mb-1 apprCount">{{ 'man_power_plan.approver' | translate }}</div>
-			<div class="text-primary">{{ admin.first_name }} {{ admin.middle_name }} {{ admin.last_name }}</div>
-			<div class="text-headings opacity-4">{{ date | date: 'd MMMM y, h:mm a' }}</div>
+		<div
+			*ngFor="let admin of approver.admins; index as i"
+			class="m-2 d-flex justify-content-between align-items-center"
+		>
+			<div>
+				<div class="text-headings font-weight-bold mb-1 apprCount">
+					{{ 'man_power_plan.approver' | translate }}
+				</div>
+				<div class="text-primary">{{ admin.first_name }} {{ admin.middle_name }} {{ admin.last_name }}</div>
+				<div class="text-headings opacity-4">{{ date | date: 'd MMMM y, h:mm a' }}</div>
+			</div>
+			<div class="text-capitalize" [class]="getStatusColor()">{{ status }}</div>
 		</div>
 	</div>
 </div>
