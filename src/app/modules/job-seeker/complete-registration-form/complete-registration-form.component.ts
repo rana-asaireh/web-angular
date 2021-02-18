@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { CompleteRegistrationFormService } from './services/complete-registration-form.service';
 import { Step } from '@shared/models/wizard-step.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-complete-registration-form',
@@ -14,7 +15,10 @@ export class CompleteRegistrationFormComponent implements OnInit {
 	wizardSteps: Step[] = [];
 	activeStep = 0;
 	fields = [{ first_name: '' }, { last_name: '' }, { birth_date: '' }];
-	constructor(private completeRegistrationFormService: CompleteRegistrationFormService) {}
+	constructor(
+		private completeRegistrationFormService: CompleteRegistrationFormService,
+		private currentUserService: CurrentUserService,
+	) {}
 
 	ngOnInit(): void {
 		this.getSchemaList();
@@ -24,6 +28,10 @@ export class CompleteRegistrationFormComponent implements OnInit {
 		this.completeRegistrationFormService.getFormSchema().subscribe(data => {
 			this.completeSignupSteps = data.steps;
 			this.wizardGenerator(data?.steps?.length);
+
+			// activate next step to already completed one
+			this.activeStep = this.currentUserService.getCompleteRegistrationStep();
+			this.activateStep({ index: this.currentUserService.getCompleteRegistrationStep() });
 		});
 	}
 
@@ -51,6 +59,8 @@ export class CompleteRegistrationFormComponent implements OnInit {
 				this.wizardSteps[i].isActive = false;
 			}
 		}
+
+		console.log(this.activeStep);
 	}
 
 	back(): void {

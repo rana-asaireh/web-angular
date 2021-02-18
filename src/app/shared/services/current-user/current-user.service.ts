@@ -105,7 +105,15 @@ export class CurrentUserService {
 	}
 
 	getUserType(): string {
-		return this.getUserData()?.user.type;
+		return this.getUserData()?.user?.type;
+	}
+
+	isProfileCompleted(): boolean {
+		return this.getUserData()?.user?.completed;
+	}
+
+	getCompleteRegistrationStep(): number {
+		return this.getUserData()?.user?.complete_step;
 	}
 
 	// remove user data from storage

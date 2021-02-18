@@ -416,7 +416,8 @@
 		"email_should_be_valid_syntax": "Email should be with a valid syntax",
 		"confirm_not_match_password": "Confirm password should match confirm password",
 		"should_match": "Should be matched with",
-		"email_already_exists": "email already exists"
+		"email_already_exists": "email already exists",
+		"please_confirm_your_account": "Please confirm your account from email already sent"
 	},
 	"jobs": {},
 	"candidates": {},
