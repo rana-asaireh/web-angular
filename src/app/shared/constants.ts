@@ -82,6 +82,7 @@ export enum OFFER_REQUISITION_TYPE {
 	FIXED = 'fixed',
 }
 
+// Todo:: this should be replaced with exclude functionality
 export const PhoneCountriesISO = [
 	'af',
 	'al',
