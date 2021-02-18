@@ -24,6 +24,7 @@ export class EvaluationFormsListComponent implements OnInit {
 	};
 	alertMessage = '';
 	alertType = ALERT_TYPES.SUCCESS;
+	loaded = false;
 
 	constructor(
 		private evaluationForms: EvaluationFormService,
@@ -37,9 +38,11 @@ export class EvaluationFormsListComponent implements OnInit {
 		this.evaluationForms.getAll({}).subscribe(
 			(forms: EvaluationForms) => {
 				this.loading = false;
+				this.loaded = true;
 				this.forms = forms;
 			},
 			() => {
+				this.loaded = true;
 				this.loading = false;
 				this.alertType = ALERT_TYPES.ERROR;
 				this.alertMessage = this.translateService.instant('settings.evaluation_form.loading_failed_message');
