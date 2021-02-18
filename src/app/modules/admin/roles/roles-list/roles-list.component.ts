@@ -27,6 +27,8 @@ export class RolesListComponent implements OnInit {
 	alertMessage = '';
 	alertType = ALERT_TYPES.SUCCESS;
 	canDelete = false;
+	loaded = false;
+
 	constructor(
 		private rolesService: RolesService,
 		public modalService: NgbModal,
@@ -37,10 +39,16 @@ export class RolesListComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_DELETE);
-		this.rolesService.get({}).subscribe(roles => {
-			this.roles = roles;
-			this.setPagination(1, roles.totalDocs, roles.limit);
-		});
+		this.rolesService.get({}).subscribe(
+			roles => {
+				this.loaded = true;
+				this.roles = roles;
+				this.setPagination(1, roles.totalDocs, roles.limit);
+			},
+			() => {
+				this.loaded = true;
+			},
+		);
 	}
 	setPagination(page: number, collectionSize: number, pageSize: number): void {
 		if (this.pagination) {
