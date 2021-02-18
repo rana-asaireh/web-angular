@@ -1,5 +1,5 @@
 import { InputBase } from '../input-base';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { AbstractControl, FormControl, FormGroup, ValidationErrors, Validators } from '@angular/forms';
 import { Injectable } from '@angular/core';
 
 @Injectable({ providedIn: 'root' })
@@ -19,7 +19,11 @@ export class InputsGeneratorService extends InputBase<string> {
 		if (input?.type === 'email') {
 			validators.push(Validators.email);
 		}
-
+		if (input.controlType === 'textbox') {
+			validators.push(Validators.maxLength(256));
+		}
+		// push string limit validator and no spaces only validator
+		validators.push(this.noSpacesOnly);
 		return new FormControl(input?.value || '', validators);
 	}
 
@@ -42,11 +46,23 @@ export class InputsGeneratorService extends InputBase<string> {
 			if (input?.type === 'email') {
 				validators.push(Validators.email);
 			}
-
-			console.log(validators);
+			if (input.controlType === 'textbox') {
+				validators.push(Validators.maxLength(256));
+			}
+			// push string limit validator and no spaces only validator
+			validators.push(this.noSpacesOnly);
 			group[input?.key] = new FormControl(input?.value || '', validators);
 		});
 
 		return new FormGroup(group);
+	}
+
+	noSpacesOnly(abstractControl: AbstractControl): ValidationErrors | null {
+		const value = abstractControl.value;
+		return value && !value.trim()
+			? {
+					noSpacesOnly: true,
+			  }
+			: null;
 	}
 }

@@ -110,6 +110,32 @@
 		<div
 			*ngIf="
 				(form.dirty || form.touched) &&
+				form!.controls[controlName ? controlName : input.key]?.errors?.charactersCount
+			"
+			class="my-1"
+		>
+			{{ 'validation.characters_count' | translate }}
+		</div>
+		<div
+			*ngIf="
+				(form.dirty || form.touched) &&
+				form!.controls[controlName ? controlName : input.key]?.errors?.noSpacesOnly
+			"
+			class="my-1"
+		>
+			{{ 'validation.no_spaces_only' | translate }}
+		</div>
+		<div
+			*ngIf="
+				(form.dirty || form.touched) && form!.controls[controlName ? controlName : input.key]?.errors?.maxlength
+			"
+			class="my-1"
+		>
+			{{ 'maxlength' | translate }}
+		</div>
+		<div
+			*ngIf="
+				(form.dirty || form.touched) &&
 				input.validation?.shouldMatch &&
 				form!.controls[controlName ? controlName : input.key].value &&
 				form!.controls[controlName ? controlName : input.key].value !==

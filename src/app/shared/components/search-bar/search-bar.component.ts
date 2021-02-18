@@ -17,6 +17,7 @@ export class SearchBarComponent implements OnInit {
 	@Input() showRangeTo = false;
 	@Input() showRangeFrom = false;
 	@Input() filterOptions: { id: number; key: string; value: string }[] = [];
+	@Input() filterPlaceHolder = '';
 	@Output() formSubmitted = new EventEmitter<any>();
 
 	form: FormGroup = new FormGroup({});
@@ -31,7 +32,7 @@ export class SearchBarComponent implements OnInit {
 		validation: { required: false },
 	});
 
-	filter: InputBase<string> = new Dropdown({
+	filter: Dropdown = new Dropdown({
 		key: 'filter',
 		label: 'Search',
 		config: {
@@ -46,6 +47,7 @@ export class SearchBarComponent implements OnInit {
 						{ id: 3, key: 'deleted', value: '' },
 				  ],
 		validation: { required: false },
+		placeholder: this.filterPlaceHolder || 'settings.admin.status',
 	});
 	rangeFrom: InputBase<string> = new TextBox({
 		key: 'rangeFrom',
