@@ -32,6 +32,24 @@ export class CreatePopupComponent implements OnInit {
 			classes: 'w-100',
 		},
 	});
+	experienceTo: InputBase<string> = new TextBox({
+		key: 'experienceTo',
+		type: 'number',
+		label: 'settings.dropdown_values.experience_to',
+		validation: { required: true },
+		config: {
+			classes: 'w-100',
+		},
+	});
+	experienceFrom: InputBase<string> = new TextBox({
+		key: 'experienceFrom',
+		type: 'number',
+		label: 'settings.dropdown_values.experience_from',
+		validation: { required: true },
+		config: {
+			classes: 'w-100',
+		},
+	});
 
 	icon: InputBase<string> = new FileUpload({
 		key: 'icon',
@@ -55,6 +73,14 @@ export class CreatePopupComponent implements OnInit {
 				case 'name':
 					this.name.value = input.inputValue;
 					inputsArray.push(this.name);
+					break;
+				case 'experienceFrom':
+					this.experienceFrom.value = input.inputValue;
+					inputsArray.push(this.experienceFrom);
+					break;
+				case 'experienceTo':
+					this.experienceTo.value = input.inputValue;
+					inputsArray.push(this.experienceTo);
 					break;
 				case 'icon':
 					this.icon.value = input.inputValue;

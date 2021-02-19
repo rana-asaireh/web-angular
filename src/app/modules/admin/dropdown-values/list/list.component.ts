@@ -13,6 +13,7 @@ import { DropdownValuesPopupService } from '../popups/popup.service';
 import { ListService } from './list.service';
 import { ApiPaths, Item, List } from '@shared/models/dropdown-values.model';
 import { DndDropEvent, DropEffect } from 'ngx-drag-drop';
+import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-list',
@@ -20,7 +21,7 @@ import { DndDropEvent, DropEffect } from 'ngx-drag-drop';
 	styleUrls: ['./list.component.scss'],
 })
 export class ListComponent implements OnInit {
-	@Input() apiPaths: ApiPaths = {
+	@Input() apiPathsObject: ApiPaths = {
 		create: '',
 		delete: '',
 		list: '',
@@ -59,7 +60,7 @@ export class ListComponent implements OnInit {
 		this.loading = true;
 		this.listService
 			.getList(
-				this.apiPaths,
+				this.apiPathsObject,
 				{
 					page: this.pagination.page,
 					name: this.searchQuery.name,
@@ -94,17 +95,31 @@ export class ListComponent implements OnInit {
 	}
 
 	createNew(): void {
+		const extraInputFields =
+			this.apiPathsObject === apiPaths.admin.dropdownValues.experienceLevels
+				? [
+						{
+							inputName: 'experienceTo',
+							inputValue: '',
+						},
+						{
+							inputName: 'experienceFrom',
+							inputValue: '',
+						},
+				  ]
+				: [];
 		this.dropdownValuesPopupService
 			.openCreatePopup(this.translate.instant('settings.dropdown_values.add'), [
 				{
 					inputName: 'name',
 					inputValue: '',
 				},
+				...extraInputFields,
 			])
 			.result.then(
 				(result: any) => {
 					this.loading = true;
-					this.listService.createItem(this.apiPaths, result.name, this.type, 0).subscribe(
+					this.listService.createItem(this.apiPathsObject, result.name, this.type, 0).subscribe(
 						() => {
 							this.toastService.show(
 								this.translate.instant('settings.dropdown_values.created_successfully'),
@@ -133,19 +148,33 @@ export class ListComponent implements OnInit {
 	}
 
 	onEdit(item: Item): void {
+		const extraInputFields =
+			this.apiPathsObject === apiPaths.admin.dropdownValues.experienceLevels
+				? [
+						{
+							inputName: 'experienceTo',
+							inputValue: (item as any).experience_to,
+						},
+						{
+							inputName: 'experienceFrom',
+							inputValue: (item as any).experience_from,
+						},
+				  ]
+				: [];
 		this.dropdownValuesPopupService
 			.openCreatePopup(this.translate.instant('settings.dropdown_values.update'), [
 				{
 					inputName: 'name',
 					inputValue: item[this.type] || item.name,
 				},
+				...extraInputFields,
 			])
 			.result.then(
 				(result: any) => {
 					const objectToSave = { ...item };
 					objectToSave.name = result.name;
 					this.loading = true;
-					this.listService.updateItem(this.apiPaths, item._id, this.type, objectToSave).subscribe(
+					this.listService.updateItem(this.apiPathsObject, item._id, this.type, objectToSave).subscribe(
 						() => {
 							this.loading = false;
 							this.toastService.show(
@@ -181,7 +210,7 @@ export class ListComponent implements OnInit {
 			)
 			.result.then(
 				() => {
-					this.listService.deleteItem(this.apiPaths, item._id, this.type).subscribe(
+					this.listService.deleteItem(this.apiPathsObject, item._id, this.type).subscribe(
 						() => {
 							this.toastService.show(
 								this.translate.instant('settings.dropdown_values.deleted_successfully'),
@@ -231,7 +260,7 @@ export class ListComponent implements OnInit {
 			if (list[index]) {
 				const item = list[index];
 				item.order = index;
-				this.listService.updateItem(this.apiPaths, item._id, this.type, item).subscribe(() => {});
+				this.listService.updateItem(this.apiPathsObject, item._id, this.type, item).subscribe(() => {});
 			}
 		}
 	}
