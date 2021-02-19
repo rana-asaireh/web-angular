@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { ApiPaths, FilterOptions, Item, List } from '@shared/models/dropdown-values.model';
 import { Observable } from 'rxjs';
 
@@ -20,8 +21,10 @@ export class ListService {
 
 	createItem(apiPathsObject: ApiPaths, name: string, type: string, order: number): Observable<any> {
 		return this.http.post(`${apiPathsObject.create.replace('{type}', type)}`, {
-			name,
-			type,
+			[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER]: name,
+			[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST]: name,
+			[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST_ENABLED]: type === DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+			[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER_ENABLED]: type === DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 			order,
 		});
 	}

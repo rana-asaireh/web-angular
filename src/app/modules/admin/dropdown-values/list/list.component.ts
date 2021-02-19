@@ -106,10 +106,13 @@ export class ListComponent implements OnInit {
 					this.loading = true;
 					this.listService.createItem(this.apiPaths, result.name, this.type, 0).subscribe(
 						() => {
-							this.toastService.show(this.translate.instant('dropdown_values.created_successfully'), {
-								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
-							});
+							this.toastService.show(
+								this.translate.instant('settings.dropdown_values.created_successfully'),
+								{
+									classname: 'bg-success text-light',
+									delay: TOAST_DEFAULT_DELAY,
+								},
+							);
 							this.loading = false;
 							this.loadItems();
 						},
