@@ -119,7 +119,12 @@ export class ListComponent implements OnInit {
 			.result.then(
 				(result: any) => {
 					this.loading = true;
-					this.listService.createItem(this.apiPathsObject, result.name, this.type, 0).subscribe(
+					const objectToSave = {
+						name: result.name,
+						experience_from: result.experienceFrom || undefined,
+						experience_to: result.experienceTo || undefined,
+					};
+					this.listService.createItem(this.apiPathsObject, objectToSave, this.type, 0).subscribe(
 						() => {
 							this.toastService.show(
 								this.translate.instant('settings.dropdown_values.created_successfully'),
@@ -173,6 +178,8 @@ export class ListComponent implements OnInit {
 				(result: any) => {
 					const objectToSave = { ...item };
 					objectToSave.name = result.name;
+					(objectToSave as any).experience_from = result.experienceFrom || undefined;
+					(objectToSave as any).experience_to = result.experienceTo || undefined;
 					this.loading = true;
 					this.listService.updateItem(this.apiPathsObject, item._id, this.type, objectToSave).subscribe(
 						() => {

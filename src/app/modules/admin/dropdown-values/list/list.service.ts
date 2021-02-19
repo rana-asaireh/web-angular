@@ -19,10 +19,11 @@ export class ListService {
 		);
 	}
 
-	createItem(apiPathsObject: ApiPaths, name: string, type: string, order: number): Observable<any> {
+	createItem(apiPathsObject: ApiPaths, body: any, type: string, order: number): Observable<any> {
 		return this.http.post(`${apiPathsObject.create.replace('{type}', type)}`, {
-			[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER]: name,
-			[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST]: name,
+			...body,
+			[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER]: body.name,
+			[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST]: body.name,
 			[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST_ENABLED]: type === DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 			[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER_ENABLED]: type === DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 			order,
@@ -30,11 +31,8 @@ export class ListService {
 	}
 	updateItem(apiPathsObject: ApiPaths, id: string, type: string, item: Item): Observable<any> {
 		const saveObject = {
-			name: item.name || item[type],
-			order: item.order,
+			...item,
 			type,
-			experience_to: (item as any).experience_to,
-			experience_from: (item as any).experience_from,
 		};
 		return this.http.put(`${apiPathsObject.update.replace('{id}', id).replace('{type}', type)}`, saveObject);
 	}
