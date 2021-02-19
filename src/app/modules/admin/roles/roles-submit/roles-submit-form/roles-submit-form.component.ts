@@ -7,7 +7,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { RolesService } from '../../services/roles.service';
-
+import { scrollTop } from '@shared/utilities/scroll-top';
 @Component({
 	selector: 'hyr-roles-submit-form',
 	templateUrl: './roles-submit-form.component.html',
@@ -100,5 +100,6 @@ export class RolesSubmitFormComponent implements OnInit {
 		this.loading = false;
 		this.alertType = ALERT_TYPES.ERROR;
 		this.alertMessage = `${error.error?.message} ${error.error?.errors?.map((item: { msg: string }) => item.msg)}`;
+		scrollTop();
 	}
 }
