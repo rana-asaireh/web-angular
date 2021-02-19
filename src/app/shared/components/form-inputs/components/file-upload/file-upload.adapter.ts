@@ -23,12 +23,15 @@ export class FileUploadAdapter extends FilePickerAdapter {
 				map((res: any): any => {
 					if (res?.type === HttpEventType.Response) {
 						const responseFromBackend = res.body;
+						this.uploadProgress = 100;
 						return {
 							body: responseFromBackend,
 							status: UploadStatus.UPLOADED,
 						};
 					} else if (res.type === HttpEventType.UploadProgress) {
 						this.uploadProgress = +Math.round((100 * res.loaded) / res.total);
+						// the file get uploaded to backend but the api will not resolve until it get uploaded to aws, so we have to wait even if the file uploaded 100%, to do so, we have to make it 90% until the api resolve totally
+						this.uploadProgress = this.uploadProgress > 90 ? 90 : this.uploadProgress;
 						return {
 							status: UploadStatus.IN_PROGRESS,
 							progress: this.uploadProgress,

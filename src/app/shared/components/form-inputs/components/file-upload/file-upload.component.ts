@@ -69,6 +69,7 @@ export class FileUploadComponent implements OnInit, OnChanges {
 			this.uploader.files = [];
 			this.form.controls[this.input.key].setValue('');
 		}
+		this.form.controls[this.input.key].markAsTouched();
 	}
 	showUploadFileDialog(): void {
 		document.getElementById('dropzoneTemplate')?.click();
