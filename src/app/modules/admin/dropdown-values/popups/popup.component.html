@@ -11,17 +11,10 @@
 				class="mb-3"
 			></hyr-form-input>
 			<hyr-form-input
-				*ngIf="inputNames.indexOf('country') > -1"
-				[input]="country"
-				[form]="form"
-				class="mb-3"
-			></hyr-form-input>
-			<hyr-form-input
 				*ngIf="inputNames.indexOf('icon') > -1"
 				[input]="icon"
 				[form]="form"
 				class="mb-3"
-				(fileUpdated)="fileUpdated($event)"
 			></hyr-form-input>
 		</div>
 	</form>

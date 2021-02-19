@@ -8,6 +8,7 @@ export interface FilterOptions {
 	page?: number;
 	name?: string;
 	status?: FilterStatusOptions;
+	startWith?: string;
 }
 
 export interface Item {

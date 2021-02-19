@@ -12,6 +12,7 @@ import {
 import { DropdownValuesPopupService } from '../popups/popup.service';
 import { ListService } from './list.service';
 import { ApiPaths, Item, List } from '@shared/models/dropdown-values.model';
+import { DndDropEvent, DropEffect } from 'ngx-drag-drop';
 
 @Component({
 	selector: 'hyr-list',
@@ -26,14 +27,18 @@ export class ListComponent implements OnInit {
 		update: '',
 	};
 	@Input() title = '';
+	@Input() isDragAndDrop = false;
+	@Input() showLettersFilter = false;
 	loading = false;
 	pagination: Pagination = PAGINATION_INITIALS;
 	list: List | null = null;
 	searchQuery: any = {
 		name: '',
-		status: '',
+		status: 'Active',
 	};
 	type: string = DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER;
+	selectedFilter = 'Active';
+	startWith = '';
 
 	constructor(
 		private listService: ListService,
@@ -55,7 +60,12 @@ export class ListComponent implements OnInit {
 		this.listService
 			.getList(
 				this.apiPaths,
-				{ page: this.pagination.page, name: this.searchQuery.name, status: this.searchQuery.status },
+				{
+					page: this.pagination.page,
+					name: this.searchQuery.name,
+					status: this.searchQuery.status,
+					startWith: this.startWith,
+				},
 				this.type,
 			)
 			.subscribe(
@@ -91,25 +101,32 @@ export class ListComponent implements OnInit {
 					inputValue: '',
 				},
 			])
-			.result.then((result: any) => {
-				this.loading = true;
-				this.listService.createItem(this.apiPaths, result.name, this.type, 0).subscribe(
-					() => {
-						this.toastService.show(this.translate.instant('dropdown_values.created_successfully'), {
-							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						});
-						this.loading = false;
-						this.loadItems();
-					},
-					() => {
-						this.loading = false;
-					},
-					() => {
-						this.loading = false;
-					},
-				);
-			});
+			.result.then(
+				(result: any) => {
+					this.loading = true;
+					this.listService.createItem(this.apiPaths, result.name, this.type, 0).subscribe(
+						() => {
+							this.toastService.show(this.translate.instant('dropdown_values.created_successfully'), {
+								classname: 'bg-success text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							});
+							this.loading = false;
+							this.loadItems();
+						},
+						error => {
+							this.toastService.show(error?.error?.message, {
+								classname: 'bg-danger text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							});
+							this.loading = false;
+						},
+						() => {
+							this.loading = false;
+						},
+					);
+				},
+				() => {},
+			);
 	}
 
 	onEdit(item: Item): void {
@@ -117,31 +134,40 @@ export class ListComponent implements OnInit {
 			.openCreatePopup(this.translate.instant('settings.dropdown_values.update'), [
 				{
 					inputName: 'name',
-					inputValue: item[this.type],
+					inputValue: item[this.type] || item.name,
 				},
 			])
-			.result.then((result: any) => {
-				this.loading = true;
-				this.listService.updateItem(this.apiPaths, item._id, result.name, this.type, item.order).subscribe(
-					() => {
-						this.loading = false;
-						this.toastService.show(
-							this.translate.instant('settings.dropdown_values.updated_successfully'),
-							{
-								classname: 'bg-success text-light',
+			.result.then(
+				(result: any) => {
+					const objectToSave = { ...item };
+					objectToSave.name = result.name;
+					this.loading = true;
+					this.listService.updateItem(this.apiPaths, item._id, this.type, objectToSave).subscribe(
+						() => {
+							this.loading = false;
+							this.toastService.show(
+								this.translate.instant('settings.dropdown_values.updated_successfully'),
+								{
+									classname: 'bg-success text-light',
+									delay: TOAST_DEFAULT_DELAY,
+								},
+							);
+							this.loadItems();
+						},
+						error => {
+							this.toastService.show(error?.error?.message, {
+								classname: 'bg-danger text-light',
 								delay: TOAST_DEFAULT_DELAY,
-							},
-						);
-						this.loadItems();
-					},
-					() => {
-						this.loading = false;
-					},
-					() => {
-						this.loading = false;
-					},
-				);
-			});
+							});
+							this.loading = false;
+						},
+						() => {
+							this.loading = false;
+						},
+					);
+				},
+				() => {},
+			);
 	}
 
 	onDelete(item: Item): void {
@@ -150,26 +176,33 @@ export class ListComponent implements OnInit {
 				this.translate.instant('Delete'),
 				this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_delete'),
 			)
-			.result.then(() => {
-				this.listService.deleteItem(this.apiPaths, item._id, this.type).subscribe(
-					() => {
-						this.toastService.show(
-							this.translate.instant('settings.dropdown_values.deleted_successfully'),
-							{
-								classname: 'bg-success text-light',
+			.result.then(
+				() => {
+					this.listService.deleteItem(this.apiPaths, item._id, this.type).subscribe(
+						() => {
+							this.toastService.show(
+								this.translate.instant('settings.dropdown_values.deleted_successfully'),
+								{
+									classname: 'bg-success text-light',
+									delay: TOAST_DEFAULT_DELAY,
+								},
+							);
+							this.loadItems();
+						},
+						error => {
+							this.loading = false;
+							this.toastService.show(error?.error?.message, {
+								classname: 'bg-danger text-light',
 								delay: TOAST_DEFAULT_DELAY,
-							},
-						);
-						this.loadItems();
-					},
-					() => {
-						this.loading = false;
-					},
-					() => {
-						this.loading = false;
-					},
-				);
-			});
+							});
+						},
+						() => {
+							this.loading = false;
+						},
+					);
+				},
+				() => {},
+			);
 	}
 
 	submitSearch({ query, filter }: any): void {
@@ -180,6 +213,35 @@ export class ListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+		this.loadItems();
+	}
+
+	onDrop(event: DndDropEvent, list?: any[]): void {
+		if (list && (event.dropEffect === 'copy' || event.dropEffect === 'move')) {
+			let index = event.index;
+
+			if (typeof index === 'undefined') {
+				index = list.length;
+			}
+
+			list.splice(index, 0, event.data);
+			if (list[index]) {
+				const item = list[index];
+				item.order = index;
+				this.listService.updateItem(this.apiPaths, item._id, this.type, item).subscribe(() => {});
+			}
+		}
+	}
+
+	onDragged(item: any, list: any[], effect: DropEffect): void {
+		if (effect === 'move') {
+			const index = list.indexOf(item);
+			list.splice(index, 1);
+		}
+	}
+
+	letterSelected(letter: string): void {
+		this.startWith = letter;
 		this.loadItems();
 	}
 }

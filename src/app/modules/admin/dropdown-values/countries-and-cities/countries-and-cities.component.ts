@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { Pagination } from '@shared/models/pagination.model';
@@ -12,6 +12,7 @@ import {
 import { CitiesList, CountriesList, Country } from '@shared/models/countries-and-cities.model';
 import { DropdownValuesPopupService } from '../popups/popup.service';
 import { CountriesAndCitiesService } from './countries-and-cities.service';
+import { UniversitiesService } from '../universities/universities.service';
 
 @Component({
 	selector: 'hyr-countries-and-cities',
@@ -19,6 +20,7 @@ import { CountriesAndCitiesService } from './countries-and-cities.service';
 	styleUrls: ['./countries-and-cities.component.scss'],
 })
 export class CountriesAndCitiesComponent implements OnInit {
+	@Input() isUniversity = false;
 	loading = false;
 	countriesPagination: Pagination = { ...PAGINATION_INITIALS };
 	countriesList: CountriesList | null = null;
@@ -27,13 +29,15 @@ export class CountriesAndCitiesComponent implements OnInit {
 	citiesList: CitiesList | null = null;
 	countrySearchQuery: any = {
 		name: '',
-		status: '',
+		status: 'Active',
 	};
 	citySearchQuery: any = {
 		name: '',
-		status: '',
+		status: 'Active',
 	};
 	type = DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER;
+	countriesSelectedFilter = 'Active';
+	citiesSelectedFilter = 'Active';
 
 	constructor(
 		private countriesAndCitiesService: CountriesAndCitiesService,
@@ -41,6 +45,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 		private translate: TranslateService,
 		private dropdownValuesPopupService: DropdownValuesPopupService,
 		private toastService: ToastService,
+		private universitiesService: UniversitiesService,
 	) {}
 
 	ngOnInit(): void {
@@ -101,8 +106,9 @@ export class CountriesAndCitiesComponent implements OnInit {
 	loadCountyCities(): void {
 		if (this.selectedCountry) {
 			this.loading = true;
-			this.countriesAndCitiesService
-				.getCitiesList(
+			let observable;
+			if (this.isUniversity) {
+				observable = this.universitiesService.geUniversitiesList(
 					{
 						page: this.citiesPagination.page,
 						name: this.citySearchQuery.name,
@@ -110,20 +116,31 @@ export class CountriesAndCitiesComponent implements OnInit {
 					},
 					this.selectedCountry?._id,
 					this.type,
-				)
-				.subscribe(
-					(res: CitiesList) => {
-						this.loading = false;
-						this.citiesList = res;
-						this.setPagination(this.citiesPagination, res.page, res.totalDocs, res.limit);
-					},
-					() => {
-						this.loading = false;
-					},
-					() => {
-						this.loading = false;
-					},
 				);
+			} else {
+				observable = this.countriesAndCitiesService.getCitiesList(
+					{
+						page: this.citiesPagination.page,
+						name: this.citySearchQuery.name,
+						status: this.citySearchQuery.status,
+					},
+					this.selectedCountry?._id,
+					this.type,
+				);
+			}
+			observable.subscribe(
+				(res: CitiesList) => {
+					this.loading = false;
+					this.citiesList = res;
+					this.setPagination(this.citiesPagination, res.page, res.totalDocs, res.limit);
+				},
+				() => {
+					this.loading = false;
+				},
+				() => {
+					this.loading = false;
+				},
+			);
 		}
 	}
 	submitCitiesSearch({ query, filter }: any): void {
@@ -136,17 +153,25 @@ export class CountriesAndCitiesComponent implements OnInit {
 	changeCitiesPage(event: any): void {
 		if (this.selectedCountry) {
 			this.loading = true;
-			this.countriesAndCitiesService
-				.getCitiesList(
+			let observable;
+			if (this.isUniversity) {
+				observable = this.universitiesService.geUniversitiesList(
 					{ page: event, name: this.citySearchQuery.name, status: this.citySearchQuery.status },
 					this.selectedCountry?._id,
 					this.type,
-				)
-				.subscribe((res: CitiesList) => {
-					this.citiesList = res;
-					this.loading = false;
-					this.setPagination(this.citiesPagination, res.page, res.totalDocs, res.limit);
-				});
+				);
+			} else {
+				observable = this.countriesAndCitiesService.getCitiesList(
+					{ page: event, name: this.citySearchQuery.name, status: this.citySearchQuery.status },
+					this.selectedCountry?._id,
+					this.type,
+				);
+			}
+			observable.subscribe((res: CitiesList) => {
+				this.citiesList = res;
+				this.loading = false;
+				this.setPagination(this.citiesPagination, res.page, res.totalDocs, res.limit);
+			});
 		}
 	}
 
@@ -168,56 +193,64 @@ export class CountriesAndCitiesComponent implements OnInit {
 					inputValue: '',
 				},
 			])
-			.result.then((result: any) => {
-				this.loading = true;
-				this.countriesAndCitiesService.createCountry(result.name, this.type, 0).subscribe(
-					() => {
-						this.toastService.show(
-							this.translate.instant('settings.dropdown_values.created_successfully'),
-							{
-								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
-							},
-						);
-						this.loading = false;
-						this.loadCountries();
-					},
-					() => {
-						this.loading = false;
-					},
-					() => {
-						this.loading = false;
-					},
-				);
-			});
+			.result.then(
+				(result: any) => {
+					this.loading = true;
+					this.countriesAndCitiesService.createCountry(result.name, this.type, 0).subscribe(
+						() => {
+							this.toastService.show(
+								this.translate.instant('settings.dropdown_values.created_successfully'),
+								{
+									classname: 'bg-success text-light',
+									delay: TOAST_DEFAULT_DELAY,
+								},
+							);
+							this.loading = false;
+							this.loadCountries();
+						},
+						() => {
+							this.loading = false;
+						},
+						() => {
+							this.loading = false;
+						},
+					);
+				},
+				() => {},
+			);
 	}
 	onEditCountry(item: any): void {
 		this.dropdownValuesPopupService
 			.openCreatePopup(this.translate.instant('settings.dropdown_values.update'), [
 				{
 					inputName: 'name',
-					inputValue: item.name,
+					inputValue: item[this.type],
 				},
 			])
-			.result.then((result: any) => {
-				this.loading = true;
-				this.countriesAndCitiesService.updateCountry(item._id, result.name, this.type, item.order).subscribe(
-					() => {
-						this.toastService.show(this.translate.instant('settings.dropdown_values.update'), {
-							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						});
-						this.loading = false;
-						this.loadCountries();
-					},
-					() => {
-						this.loading = false;
-					},
-					() => {
-						this.loading = false;
-					},
-				);
-			});
+			.result.then(
+				(result: any) => {
+					this.loading = true;
+					this.countriesAndCitiesService
+						.updateCountry(item._id, result.name, this.type, item.order)
+						.subscribe(
+							() => {
+								this.toastService.show(this.translate.instant('settings.dropdown_values.update'), {
+									classname: 'bg-success text-light',
+									delay: TOAST_DEFAULT_DELAY,
+								});
+								this.loading = false;
+								this.loadCountries();
+							},
+							() => {
+								this.loading = false;
+							},
+							() => {
+								this.loading = false;
+							},
+						);
+				},
+				() => {},
+			);
 	}
 
 	onDeleteCountry(item: any): void {
@@ -236,6 +269,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 								delay: TOAST_DEFAULT_DELAY,
 							},
 						);
+						this.selectedCountry = null;
 						this.loadCountries();
 					},
 					() => {
@@ -256,11 +290,26 @@ export class CountriesAndCitiesComponent implements OnInit {
 						inputValue: '',
 					},
 				])
-				.result.then((result: any) => {
-					this.loading = true;
-					this.countriesAndCitiesService
-						.createCity(result.name, this.type, 0, this.selectedCountry?._id || '')
-						.subscribe(
+				.result.then(
+					(result: any) => {
+						this.loading = true;
+						let observable;
+						if (this.isUniversity) {
+							observable = this.universitiesService.createUniversity(
+								result.name,
+								this.type,
+								0,
+								this.selectedCountry?._id || '',
+							);
+						} else {
+							observable = this.countriesAndCitiesService.createCity(
+								result.name,
+								this.type,
+								0,
+								this.selectedCountry?._id || '',
+							);
+						}
+						observable.subscribe(
 							() => {
 								this.toastService.show(
 									this.translate.instant('settings.dropdown_values.created_successfully'),
@@ -279,7 +328,9 @@ export class CountriesAndCitiesComponent implements OnInit {
 								this.loading = false;
 							},
 						);
-				});
+					},
+					() => {},
+				);
 		}
 	}
 	onEditCity(item: any): void {
@@ -287,28 +338,52 @@ export class CountriesAndCitiesComponent implements OnInit {
 			.openCreatePopup(this.translate.instant('settings.dropdown_values.update'), [
 				{
 					inputName: 'name',
-					inputValue: item.name,
+					inputValue: item[this.type],
 				},
 			])
-			.result.then((result: any) => {
-				this.loading = true;
-				this.countriesAndCitiesService.updateCity(item._id, result.name, this.type, item.order).subscribe(
-					() => {
-						this.toastService.show(this.translate.instant('settings.dropdown_values.update'), {
-							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						});
-						this.loading = false;
-						this.loadCountyCities();
-					},
-					() => {
-						this.loading = false;
-					},
-					() => {
-						this.loading = false;
-					},
-				);
-			});
+			.result.then(
+				(result: any) => {
+					this.loading = true;
+					let observable;
+					if (this.isUniversity) {
+						observable = this.universitiesService.updateUniversity(
+							item._id,
+							result.name,
+							this.type,
+							item.order,
+							this.selectedCountry?._id || '',
+						);
+					} else {
+						observable = this.countriesAndCitiesService.updateCity(
+							item._id,
+							result.name,
+							this.type,
+							item.order,
+						);
+					}
+
+					observable.subscribe(
+						() => {
+							this.toastService.show(
+								this.translate.instant('settings.dropdown_values.updated_successfully'),
+								{
+									classname: 'bg-success text-light',
+									delay: TOAST_DEFAULT_DELAY,
+								},
+							);
+							this.loading = false;
+							this.loadCountyCities();
+						},
+						() => {
+							this.loading = false;
+						},
+						() => {
+							this.loading = false;
+						},
+					);
+				},
+				() => {},
+			);
 	}
 
 	onDeleteCity(item: any): void {
@@ -317,25 +392,34 @@ export class CountriesAndCitiesComponent implements OnInit {
 				this.translate.instant('Delete'),
 				this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_delete'),
 			)
-			.result.then(() => {
-				this.countriesAndCitiesService.deleteCity(item._id, this.type).subscribe(
-					() => {
-						this.toastService.show(
-							this.translate.instant('settings.dropdown_values.deleted_successfully'),
-							{
-								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
-							},
-						);
-						this.loadCountyCities();
-					},
-					() => {
-						this.loading = false;
-					},
-					() => {
-						this.loading = false;
-					},
-				);
-			});
+			.result.then(
+				() => {
+					let observable;
+					if (this.isUniversity) {
+						observable = this.universitiesService.deleteUniversity(item._id, this.type);
+					} else {
+						observable = this.countriesAndCitiesService.deleteCity(item._id, this.type);
+					}
+					observable.subscribe(
+						() => {
+							this.toastService.show(
+								this.translate.instant('settings.dropdown_values.deleted_successfully'),
+								{
+									classname: 'bg-success text-light',
+									delay: TOAST_DEFAULT_DELAY,
+								},
+							);
+							this.loadCountyCities();
+						},
+						() => {
+							this.loading = false;
+						},
+						() => {
+							this.loading = false;
+						},
+					);
+				},
+				() => {},
+			);
 	}
 }
