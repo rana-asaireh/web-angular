@@ -14,6 +14,7 @@ export class CompleteRegistrationFormComponent implements OnInit {
 	completeSignupSteps = [] as any;
 	wizardSteps: Step[] = [];
 	activeStep = 0;
+	sectionFormData: any;
 	fields = [{ first_name: '' }, { last_name: '' }, { birth_date: '' }];
 	constructor(
 		private completeRegistrationFormService: CompleteRegistrationFormService,
@@ -38,6 +39,7 @@ export class CompleteRegistrationFormComponent implements OnInit {
 	getFormValues(): any {
 		this.completeRegistrationFormService.getFormValues(this.activeStep).subscribe(data => {
 			console.log(data);
+			this.sectionFormData = data;
 		});
 	}
 
@@ -60,7 +62,12 @@ export class CompleteRegistrationFormComponent implements OnInit {
 			}
 		}
 
+		// if user already saved steps
+		if (this.activeStep > 0) {
+		}
+
 		this.getFormValues();
+
 		console.log(this.activeStep);
 	}
 

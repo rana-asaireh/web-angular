@@ -11,7 +11,8 @@ import { FormGroup } from '@angular/forms';
 })
 export class CompleteRegistrationFormService {
 	constructor(private http: HttpClient) {}
-
+	arr: any = [];
+	obj: any = {};
 	/**
 	 * get complete signup form schema
 	 * @return Observable
@@ -29,9 +30,17 @@ export class CompleteRegistrationFormService {
 	 * @return Observable
 	 */
 	getFormValues(order: number): Observable<any> {
-		return this.http.get(`${apiPaths.jobSeeker.getCompleteSignupValues}/${order}`).pipe(
+		this.arr = [];
+		return this.http.get(`${apiPaths.jobSeeker.getCompleteSignupValues}/${order + 1}`).pipe(
 			map((data: any) => {
-				return data;
+				data.sections.map((section: any) => {
+					// this.arr.push({[section.label]: section.fields})
+					this.obj[section.label] = section.fields;
+					// return {
+					// 	[section.label]: section.fields
+					// }
+				});
+				return this.obj;
 			}),
 		);
 	}
