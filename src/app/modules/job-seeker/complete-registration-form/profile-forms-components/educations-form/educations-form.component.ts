@@ -29,6 +29,7 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() experiencesLevels: ExperienceLevel[] = [];
 	@Input() fields: any;
+	@Input() sectionFormData: any;
 	fieldsList = [];
 	selectedCountryId = '';
 
@@ -231,7 +232,7 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 	}
 
 	fillGradingSystemList(): void {
-		this.gradingSystem.options = GRADES.map((grade, index) => {
+		this.gradingSystem.options = GRADES.map((grade: number, index: number) => {
 			return {
 				id: index,
 				key: grade.toString(),

@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 
 @Component({
@@ -8,6 +8,7 @@ import { FormGroup } from '@angular/forms';
 })
 export class PersonalInformationFormComponent implements OnInit, OnChanges {
 	@Input() fields: any;
+	@Input() sectionFormData: any;
 	@Input() formGroup: FormGroup = new FormGroup({});
 	selectedCountryId = '';
 
@@ -15,8 +16,9 @@ export class PersonalInformationFormComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {}
 
-	ngOnChanges(): void {
+	ngOnChanges(changes: SimpleChanges): void {
 		this.formGroup.addControl('personal_information', new FormGroup({}));
+		console.log(changes.sectionFormData.currentValue);
 	}
 
 	get personalInformation(): any {

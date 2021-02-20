@@ -11,6 +11,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 })
 export class DrivingLicenseFormComponent implements OnInit {
 	@Input() formGroup: FormGroup = new FormGroup({});
+	@Input() sectionFormData: any;
 	drivingLicense: InputBase<string | boolean> = new Radio({
 		key: 'driving_license',
 		value: 'no',

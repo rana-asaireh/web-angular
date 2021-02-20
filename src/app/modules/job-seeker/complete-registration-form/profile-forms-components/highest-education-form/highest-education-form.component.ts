@@ -13,6 +13,7 @@ import { EducationLevel } from '@shared/models/education-levels.model';
 })
 export class HighestEducationFormComponent implements OnInit {
 	@Input() formGroup: FormGroup = new FormGroup({});
+	@Input() sectionFormData: any;
 	highestEducation: InputBase<string> = new Dropdown({
 		key: 'highest_education',
 		value: '',

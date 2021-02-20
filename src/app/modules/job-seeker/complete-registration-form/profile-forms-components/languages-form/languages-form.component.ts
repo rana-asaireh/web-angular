@@ -1,4 +1,13 @@
-import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import {
+	ChangeDetectorRef,
+	Component,
+	EventEmitter,
+	Input,
+	OnChanges,
+	OnInit,
+	Output,
+	SimpleChanges,
+} from '@angular/core';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
@@ -12,8 +21,10 @@ import { LanguagesService } from '../../../../admin/dropdown-values/languages/la
 	templateUrl: './languages-form.component.html',
 	styleUrls: ['./languages-form.component.scss'],
 })
-export class LanguagesFormComponent implements OnInit {
+export class LanguagesFormComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
+	@Input() sectionFormData: any;
+	languagesList: any = [];
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Input() JobSeekerLanguages: JobSeekerLanguage[] = [
 		{
@@ -54,18 +65,62 @@ export class LanguagesFormComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.formGroup.addControl(
-			'languages',
-			this.fb.array(
-				this.JobSeekerLanguages.map(() => {
-					return new FormGroup({
-						language: this.inputsGenerator.generateFormControl(this.language),
-					});
-				}),
-			),
-		);
-
 		this.getLanguagesList();
+	}
+
+	// build and populate update form with data
+	// populateOrgStructureFormData(changes): void {
+	//
+	// 	this.formGroup.addControl(
+	// 		'languages',
+	// 		this.fb.array(
+	// 			changes?.sectionFormData?.currentValue.map(() => {
+	// 				return new FormGroup({
+	// 					language: this.inputsGenerator.generateFormControl(this.language),
+	// 				});
+	// 			}),
+	// 		),
+	// 	);
+	//
+	// 	// this.formGroup.controls.orgLevelsCounter.patchValue(this.levels.length);
+	// 	// this.levels.patchValue(this.orgItemDetails.levels);
+	// }
+
+	ngOnChanges(changes: SimpleChanges): void {
+		console.log(this.languages);
+
+		if (changes?.sectionFormData?.currentValue) {
+			console.log(this.formGroup.controls.languages);
+			console.log(changes?.sectionFormData?.currentValue);
+
+			// this.removeLanguage(0);
+			// this.ref.detectChanges();
+
+			setTimeout(() => {
+				changes?.sectionFormData?.currentValue.map((item: any) => {
+					this.addNewLanguage();
+
+					console.log(item);
+					this.languagesList.push({ language: item.value.language._id, level: item.value.level });
+					if (this.formGroup.controls.languages) {
+					}
+				});
+
+				console.log(this.languagesList);
+				this.languages.patchValue(this.languagesList);
+			}, 2000);
+		} else {
+			this.formGroup.addControl(
+				'languages',
+				this.fb.array(
+					this.JobSeekerLanguages.map(() => {
+						return new FormGroup({
+							language: this.inputsGenerator.generateFormControl(this.language),
+						});
+					}),
+				),
+			);
+		}
 	}
 
 	get languages(): FormArray {
@@ -96,6 +151,8 @@ export class LanguagesFormComponent implements OnInit {
 	}
 
 	addNewLanguage(): void {
+		console.log(this.languagesList.length);
+		console.log(this.languages.length);
 		if (this.languages.length < 3) {
 			this.languages.push(
 				new FormGroup({
@@ -106,8 +163,6 @@ export class LanguagesFormComponent implements OnInit {
 	}
 
 	removeLanguage(index: number): void {
-		if (this.languages.length > 1) {
-			this.languages.removeAt(index);
-		}
+		this.languages.removeAt(index);
 	}
 }
