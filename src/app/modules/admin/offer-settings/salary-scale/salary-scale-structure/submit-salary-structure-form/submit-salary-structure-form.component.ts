@@ -118,6 +118,7 @@ export class SubmitSalaryStructureFormComponent implements OnInit, OnChanges {
 	onSubmit(): void {
 		this.formGroup.value.levels.map((level: any, index: number) => {
 			level.order = index + 1;
+			level.id = this.salaryScaleLevels.filter((item: any) => item.order === index + 1)[0]?._id;
 		});
 		this.formGroup.value.main = false;
 		this.formSubmitted.emit(this.formGroup.value);
