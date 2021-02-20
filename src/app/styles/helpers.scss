@@ -39,6 +39,9 @@
 .overflow-x-hidden {
 	overflow-x: hidden;
 }
+.primary-text {
+	color: var(--primary);
+}
 
 /*this shouldn't be here cause its not helper*/
 ngb-pagination {
