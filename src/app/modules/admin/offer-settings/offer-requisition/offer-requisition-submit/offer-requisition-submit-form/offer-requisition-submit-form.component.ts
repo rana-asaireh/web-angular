@@ -21,7 +21,7 @@ export class OfferRequisitionSubmitFormComponent implements OnChanges {
 	@Input() users = [];
 	@Input() loading = false;
 	@Input() currentOfferRequisition: OfferRequisition | undefined;
-
+	selectedUsers: any[] = [];
 	approversLevelsCounter = new Counter({
 		key: 'approversLevelsCounter',
 		value: 1,
@@ -60,13 +60,7 @@ export class OfferRequisitionSubmitFormComponent implements OnChanges {
 			'approversLevelsCounter',
 			this.inputsGenerator.generateFormControl(this.approversLevelsCounter),
 		);
-		this.approvers.options = this.users.map((user: User, index: number) => {
-			return {
-				id: index,
-				key: user._id,
-				value: this.fullName.transform(user),
-			};
-		});
+		this.setApprvoers();
 
 		this.formGroup.addControl(
 			'levels',
@@ -79,8 +73,25 @@ export class OfferRequisitionSubmitFormComponent implements OnChanges {
 
 		this.formGroup.addControl('org_structure', new FormControl(true));
 		this.populateOfferRequisitionData();
+		this.updateSelectedUsers();
 	}
 
+	updateSelectedUsers(): void {
+		this.selectedUsers = [];
+		this.formGroup.value.levels?.map((level: { approvers: User[] }) => {
+			if (level.approvers) {
+				level.approvers?.map(approver => {
+					if (approver) {
+						this.selectedUsers.push(approver);
+					}
+				});
+			}
+		});
+		this.setApprvoers();
+		this.approvers.options = this.approvers.options?.filter((option: { key: string }) => {
+			return this.selectedUsers.indexOf(option.key) === -1;
+		});
+	}
 	get levels(): FormArray {
 		return this.formGroup.get('levels') as FormArray;
 	}
@@ -143,5 +154,23 @@ export class OfferRequisitionSubmitFormComponent implements OnChanges {
 			level.order = index + 1;
 		});
 		this.formSubmitted.emit(this.formGroup.value);
+	}
+
+	dropdownChanged = (): void => {
+		this.updateSelectedUsers();
+	};
+
+	dropdownRemoved = (): void => {
+		this.updateSelectedUsers();
+	};
+
+	setApprvoers(): void {
+		this.approvers.options = this.users.map((user: User, index: number) => {
+			return {
+				id: index,
+				key: user._id,
+				value: this.fullName.transform(user),
+			};
+		});
 	}
 }
