@@ -89,6 +89,8 @@
 		"dropdown_values.created_successfully": "Created Successfully",
 		"dropdown_values.updated_successfully": "Updated Successfully",
 		"dropdown_values.deleted_successfully": "Deleted Successfully",
+		"dropdown_values.experience_from": "Experience From",
+		"dropdown_values.experience_to": "Experience To",
 		"roles.list.header_text": "Roles list",
 		"theme": {
 			"logo_theme": "Logo & theme",
@@ -135,7 +137,7 @@
 			"good": "Good",
 			"fair": "Fair",
 			"poor": "Poor",
-			"cancel" : "Cancel",
+			"cancel": "Cancel",
 			"name_interview_evaluation_form": "Name of Interview Evaluation Form",
 			"enter_evaluation_name": "Enter Evaluation Name",
 			"marking_criteria": "Marking Criteria",

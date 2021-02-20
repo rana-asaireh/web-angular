@@ -70,8 +70,10 @@ export const DROPDOWN_VALUES_SECTIONS_ROUTES = {
 	JOB_POST: 'job-post',
 };
 export const DROPDOWN_VALUES_SECTION_TYPES = {
-	JOB_SEEKER: 'jobseeker',
+	JOB_SEEKER: 'job_seeker',
 	JOB_POST: 'job_post',
+	JOB_POST_ENABLED: 'job_post_enabled',
+	JOB_SEEKER_ENABLED: 'job_seeker_enabled',
 };
 
 export const TOAST_DEFAULT_DELAY = 5000;
