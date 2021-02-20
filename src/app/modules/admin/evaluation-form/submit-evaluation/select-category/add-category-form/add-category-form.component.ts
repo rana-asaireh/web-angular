@@ -13,6 +13,7 @@ export class AddCategoryFormComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	constructor(private inputsGenerator: InputsGeneratorService) {}
 	@Output() newCategoryAdded = new EventEmitter<any>();
+	@Output() cancel = new EventEmitter<any>();
 
 	categoryName: InputBase<string> = new TextBox({
 		key: 'categoryName',
@@ -30,6 +31,10 @@ export class AddCategoryFormComponent implements OnInit {
 		if (this.formGroup.value) {
 			this.newCategoryAdded.emit(this.formGroup.value.categoryName);
 		}
+	}
+
+	cancelModal(): void {
+		this.cancel.emit();
 	}
 
 	ngOnInit(): void {

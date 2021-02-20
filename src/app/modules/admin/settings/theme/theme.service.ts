@@ -35,7 +35,7 @@ export class ThemeService {
 	updateTheme(data: any): Observable<any> {
 		return this.http
 			.put(apiPaths.settings.updateTheme, {
-				logo: data.fileName,
+				logo: data.fileName || data.logo,
 				primary_color: data.primaryColor,
 				secondary_color: data.secondaryColor,
 				heading_color: data.headingColor,

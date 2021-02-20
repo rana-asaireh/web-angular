@@ -12,6 +12,8 @@ export class DropdownComponent implements OnInit {
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() dropdownChanged = new EventEmitter<any>();
+	@Output() dropdownSearch = new EventEmitter<any>();
+	@Input() tagsList: any[] = [];
 
 	constructor() {
 		this.input = {
@@ -24,7 +26,23 @@ export class DropdownComponent implements OnInit {
 			type: '',
 			options: [],
 			config: {},
+			subLabel: '',
 		};
 	}
+
+	search(event: any): any {
+		this.dropdownSearch.emit(event);
+	}
+
+	changed(id: string): void {
+		// TODO :: should update dependent components
+		this.dropdownChanged.emit({ id, input: this.input });
+	}
+
+	// for tags menu
+	addNewTag(name: string): any {
+		return name;
+	}
+
 	ngOnInit(): void {}
 }

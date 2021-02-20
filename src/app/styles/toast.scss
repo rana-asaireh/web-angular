@@ -1,4 +1,7 @@
-.ngb-toasts {
-	bottom: 0;
-	top: unset !important;
+hyr-toasts-container {
+	bottom: 40px;
+	right: 20px;
+	position: absolute;
+	width: 320px;
+	z-index: 10002;
 }

@@ -88,23 +88,30 @@ export class BenefitsComponent implements OnInit {
 				this.translate.instant('Delete'),
 				this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_delete'),
 			)
-			.result.then(() => {
-				this.benefitsService.deleteBenefit(item._id, this.type).subscribe(
-					() => {
-						this.toastService.show('Deleted Successfully', {
-							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						});
-						this.loadBenefits();
-					},
-					() => {
-						this.loading = false;
-					},
-					() => {
-						this.loading = false;
-					},
-				);
-			});
+			.result.then(
+				() => {
+					this.benefitsService.deleteBenefit(item._id, this.type).subscribe(
+						() => {
+							this.toastService.show('Deleted Successfully', {
+								classname: 'bg-success text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							});
+							this.loadBenefits();
+						},
+						error => {
+							this.loading = false;
+							this.toastService.show(error?.error?.message, {
+								classname: 'bg-danger text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							});
+						},
+						() => {
+							this.loading = false;
+						},
+					);
+				},
+				() => {},
+			);
 	}
 
 	createNew(): void {
@@ -119,49 +126,65 @@ export class BenefitsComponent implements OnInit {
 					inputValue: '',
 				},
 			])
-			.result.then((result: any) => {
-				this.loading = true;
-				this.benefitsService.createBenefit(result.name, result.icon, this.type, 0).subscribe(
-					() => {
-						this.loading = false;
-						this.loadBenefits();
-					},
-					() => {
-						this.loading = false;
-					},
-					() => {
-						this.loading = false;
-					},
-				);
-			});
+			.result.then(
+				(result: any) => {
+					this.loading = true;
+					this.benefitsService.createBenefit(result.name, result.icon, this.type, 0).subscribe(
+						() => {
+							this.loading = false;
+							this.loadBenefits();
+						},
+						error => {
+							this.loading = false;
+							this.toastService.show(error?.error?.message, {
+								classname: 'bg-danger text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							});
+						},
+						() => {
+							this.loading = false;
+						},
+					);
+				},
+				() => {},
+			);
 	}
 	onEdit(item: any): void {
 		this.dropdownValuesPopupService
 			.openCreatePopup(this.translate.instant('settings.dropdown_values.update'), [
 				{
 					inputName: 'name',
-					inputValue: item.name,
+					inputValue: item[this.type],
 				},
 				{
 					inputName: 'icon',
 					inputValue: item.icon,
 				},
 			])
-			.result.then((result: any) => {
-				this.loading = true;
-				this.benefitsService.updateBenefit(item._id, result.name, result.icon, this.type, item.order).subscribe(
-					() => {
-						this.loading = false;
-						this.loadBenefits();
-					},
-					() => {
-						this.loading = false;
-					},
-					() => {
-						this.loading = false;
-					},
-				);
-			});
+			.result.then(
+				(result: any) => {
+					this.loading = true;
+					this.benefitsService
+						.updateBenefit(item._id, result.name, result.icon, this.type, item.order)
+						.subscribe(
+							() => {
+								this.loading = false;
+								this.loadBenefits();
+							},
+							error => {
+								this.loading = false;
+								this.toastService.show(error?.error?.message, {
+									classname: 'bg-danger text-light',
+									delay: TOAST_DEFAULT_DELAY,
+								});
+							},
+							() => {
+								this.loading = false;
+							},
+						);
+				},
+				() => {},
+			);
 	}
 
 	submitSearch({ query, filter }: any): void {

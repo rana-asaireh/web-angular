@@ -19,11 +19,14 @@
 		</hyr-text-box>
 
 		<!-- drop down value
-		     accept multiple prop by providing input schema  to determine select type [single, multi]-->
+		     accept multiple prop by providing input schema  to determine select type [single, multiple]
+		     for tags menu in config {isTagMenu: true}
+		     -->
 		<hyr-dropdown
 			*ngSwitchCase="'dropdown'"
 			[input]="input"
 			[form]="form"
+			(dropdownSearch)="onSearchDropDown($event)"
 			(dropdownChanged)="dropdownChanged.emit($event)"
 		>
 		</hyr-dropdown>
@@ -38,7 +41,19 @@
 		>
 		</hyr-checkbox>
 
-		<hyr-radio *ngSwitchCase="'radio'" [input]="input" [form]="form"> </hyr-radio>
+		<!-- radio button
+		     for group of radios should accept unique fGroupName and controlName represent the current radio value and
+		     and group of radio buttons should receive same input
+		     -->
+		<hyr-radio
+			*ngSwitchCase="'radio'"
+			[controlName]="controlName"
+			[fGroupName]="fGroupName"
+			[input]="input"
+			[form]="form"
+			(inputUpdated)="radioInputUpdated($event)"
+		>
+		</hyr-radio>
 
 		<hyr-datepicker *ngSwitchCase="'datepicker'" [input]="input" [form]="form"> </hyr-datepicker>
 
@@ -69,34 +84,38 @@
 	<div class="error-messages text-danger fs-11">
 		<!--<div *ngIf="!isFormValid && (form.dirty || form.touched)">Form Invalid</div>-->
 		<div
-			*ngIf="(form.dirty || form.touched) && form!.controls[controlName ? controlName : input.key]?.errors?.email"
+			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.email"
 			class="my-1"
 		>
 			{{ 'validation.email_should_be_valid_syntax' | translate }}
 		</div>
 		<div
-			*ngIf="
-				(form.dirty || form.touched) && form!.controls[controlName ? controlName : input.key]?.errors?.required
-			"
+			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.required"
 			class="my-1"
 		>
 			{{ 'validation.is_required' | translate }}
 		</div>
 		<div
-			*ngIf="
-				(form.dirty || form.touched) && form!.controls[controlName ? controlName : input.key]?.errors?.maxlength
-			"
+			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.maxlength"
 			class="my-1"
 		>
-			{{ input.label | translate }} {{ 'validation.should_less_than' | translate }} {{ input.validation?.max }}
+			{{ input.label | translate }} {{ 'validation.should_less_than' | translate }}
+			{{ input.validation?.max || 265 }}
 		</div>
 		<div
-			*ngIf="
-				(form.dirty || form.touched) && form!.controls[controlName ? controlName : input.key]?.errors?.minlength
-			"
+			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.minlength"
 			class="my-1"
 		>
 			{{ input.label | translate }} {{ 'validation.should_more_than' | translate }} {{ input.validation?.min }}
+		</div>
+		<div
+			*ngIf="
+				(form.dirty || form.touched) &&
+				form!.controls[controlName ? controlName : input.key]?.errors?.noSpacesOnly
+			"
+			class="my-1"
+		>
+			{{ 'validation.no_spaces_only' | translate }}
 		</div>
 		<div
 			*ngIf="

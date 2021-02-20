@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { CountryISO } from 'ngx-intl-tel-input';
-import { PHONE_INPUT_INITIALS } from '@shared/constants';
+import { PhoneCountriesISO, PHONE_INPUT_INITIALS } from '@shared/constants';
 import { InputBase } from '../../input-base';
 @Component({
 	selector: 'hyr-phone-input',
@@ -20,7 +20,7 @@ export class PhoneInputComponent implements OnInit {
 	enableAutoCountrySelect = PHONE_INPUT_INITIALS.enableAutoCountrySelect;
 	enablePlaceholder = PHONE_INPUT_INITIALS.enablePlaceholder;
 	searchCountryFlag = PHONE_INPUT_INITIALS.searchCountryFlag;
-
+	allowedCountries = PhoneCountriesISO;
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() inputUpdated = new EventEmitter<any>();
