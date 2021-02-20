@@ -13,6 +13,7 @@ export class VisualInformationFormComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	fieldsList = [];
 	@Input() fields: any;
+	@Input() sectionFormData: any;
 	profilePhoto: InputBase<string> = new FileUpload({
 		key: 'profile_picture',
 		label: '',

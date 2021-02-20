@@ -20,6 +20,7 @@ import { ExperienceLevel } from '@shared/models/experience-levels.model';
 export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() fields: any;
+	@Input() sectionFormData: any;
 	fieldsList = [];
 	priorExperience: InputBase<string | boolean> = new Radio({
 		key: 'do_you_have_prior_work_experience',
@@ -125,7 +126,7 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 
 	ngOnChanges(changes: SimpleChanges): void {
 		// fill fields from the api
-		if (changes.fields.currentValue) {
+		if (changes?.fields?.currentValue) {
 			this.fieldsList = changes.fields.currentValue;
 		}
 	}

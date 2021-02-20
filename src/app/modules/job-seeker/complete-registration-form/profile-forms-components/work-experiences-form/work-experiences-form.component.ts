@@ -24,6 +24,7 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() experiencesLevels: ExperienceLevel[] = [];
 	@Input() fields: any;
+	@Input() sectionFormData: any;
 	fieldsList = [];
 	selectedCountryId = '';
 	companyName: InputBase<string> = new TextBox({
@@ -134,7 +135,7 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 
 	ngOnChanges(changes: SimpleChanges): void {
 		// fill fields from the api
-		if (changes.fields.currentValue) {
+		if (changes?.fields?.currentValue) {
 			this.fieldsList = changes.fields.currentValue;
 		}
 	}

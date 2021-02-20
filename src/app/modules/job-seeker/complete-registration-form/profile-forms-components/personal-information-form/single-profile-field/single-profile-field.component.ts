@@ -1,4 +1,13 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import {
+	ChangeDetectorRef,
+	Component,
+	EventEmitter,
+	Input,
+	OnChanges,
+	OnInit,
+	Output,
+	SimpleChanges,
+} from '@angular/core';
 import { SingleProfileFieldService } from './single-profile-field.service';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { FormGroup } from '@angular/forms';
@@ -20,6 +29,7 @@ import { MaritalStatus } from '@shared/models/marital.model';
 export class SingleProfileFieldComponent implements OnInit, OnChanges {
 	gendersList: Gender[] = [];
 	@Input() field: any;
+	@Input() sectionFormData: any;
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Output() countryChanged = new EventEmitter<any>();
 	@Input() selectedCountryId = '';
@@ -43,6 +53,7 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 		private maritalStatusesService: MaritalStatusesService,
 		private countriesAndCitiesService: CountriesAndCitiesService,
 		private visaStatusesService: VisaStatusesService,
+		private ref: ChangeDetectorRef,
 	) {}
 
 	ngOnInit(): void {}
@@ -58,6 +69,9 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 			this.inputSchema = this.singleRegistrationFieldService.generateInputFieldSchema(this.fieldName);
 			this.formGroup.addControl(this.fieldName, this.inputsGenerator.generateFormControl(this.inputSchema));
 
+			this.ref.detectChanges();
+			console.log(this.fieldName);
+
 			// filling dropdowns dynamically
 			if (changes.field.currentValue.name === 'current_country_of_residence') {
 				this.getCountriesList();
@@ -69,6 +83,13 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 				this.getCountriesList();
 			} else if (changes.field.currentValue.name === 'visa_status') {
 				this.getVisaStatusesList();
+			}
+		}
+
+		// filling form data
+		if (changes?.sectionFormData?.currentValue) {
+			if (this.formGroup.controls[this.fieldName]) {
+				this.formGroup.controls[this.fieldName].patchValue(this.getFieldValue(this.fieldName));
 			}
 		}
 	}
@@ -173,5 +194,14 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 		if (event.input.key === 'current_country_of_residence') {
 			this.countryChanged.emit(event.id);
 		}
+	}
+
+	getFieldValue(fieldName: string): any {
+		const fieldData = this.sectionFormData.filter((field: any) => field.name === fieldName);
+
+		if (fieldData) {
+			return fieldData[0]?.value;
+		}
+		return '';
 	}
 }

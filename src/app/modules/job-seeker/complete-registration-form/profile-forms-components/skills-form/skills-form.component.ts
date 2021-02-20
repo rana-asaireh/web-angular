@@ -14,6 +14,7 @@ import { SkillsService } from '../../../../admin/dropdown-values/skills/skills.s
 })
 export class SkillsFormComponent implements OnInit {
 	@Input() formGroup: FormGroup = new FormGroup({});
+	@Input() sectionFormData: any;
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Input() JobSeekerSkills: JobSeekerSkill[] = [
 		{
