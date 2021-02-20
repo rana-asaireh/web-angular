@@ -35,6 +35,15 @@
 		.img-preview-thumbnail {
 			height: 120px !important;
 			width: 120px !important;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			img {
+				width: auto !important;
+				height: auto !important;
+				max-width: 100% !important;
+				max-height: 100% !important;
+			}
 		}
 	}
 	.file-upload-progress-bar-wrapper {

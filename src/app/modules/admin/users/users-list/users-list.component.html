@@ -1,4 +1,4 @@
-<div class="user-list-container h-100 d-flex flex-column">
+<div class="user-list-container h-100 d-flex flex-column" *ngIf="loaded">
 	<div
 		*ngIf="usersList && usersList.page"
 		class="user-list-container-header rounded-bottom py-3 px-3 mt-2 mb-2 d-flex flex-column flex-md-row justify-content-between align-items-center"
@@ -62,11 +62,9 @@
 			<div class="row user-roles">
 				<div class="col-12 user-roles-title">{{ 'settings.admin.users.user_roles_title' | translate }}</div>
 				<div class="col-12 user-roles-container">
-					<span
-						*ngFor="let role of user.roles; let i = index"
-						class="{{ i > 0 ? 'ml-1' : '' }} user-roles-text text-capitalize"
-					>
-						{{ role.name }} |
+					<span *ngFor="let role of user.roles; let i = index" class="user-roles-text text-capitalize">
+						{{ role.name }}
+						<span *ngIf="i < user.roles.length - 1">|</span>
 					</span>
 				</div>
 			</div>

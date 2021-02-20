@@ -76,4 +76,8 @@ export class FormInputComponent implements OnInit, OnChanges {
 	ngOnInit(): void {}
 
 	ngOnChanges(): void {}
+
+	get field(): any {
+		return this.form.get(this.input.key);
+	}
 }

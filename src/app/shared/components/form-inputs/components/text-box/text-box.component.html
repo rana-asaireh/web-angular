@@ -1,40 +1,48 @@
 <div *ngIf="!fGroupName">
 	<div class="input-group" [formGroup]="form">
-		<input class="form-control"
-			   [readOnly]="input.config?.isReadOnly"
-			   [name]="input.key"
-			   autocomplete="off"
-			   [type]="input['type'] || 'text'"
-			   [formControlName]="controlName || controlName === 0 ? controlName : input['key']"
-			   [placeholder]="input['placeholder'] ? (input['placeholder'] | translate) : (input['label'] | translate)"
-			   aria-label="text-box"
-			   [ngClass]="input.config?.classes"
-			   (keyup)="keyup()"
-			   aria-describedby="ats-text-input">
+		<input
+			class="form-control"
+			[readOnly]="input.config?.isReadOnly"
+			[name]="input.key"
+			autocomplete="off"
+			[type]="input['type'] || 'text'"
+			[formControlName]="controlName || controlName === 0 ? controlName : input['key']"
+			[placeholder]="input['placeholder'] ? (input['placeholder'] | translate) : (input['label'] | translate)"
+			aria-label="text-box"
+			[ngClass]="input.config?.classes"
+			(keyup)="keyup()"
+			[min]="input?.validation?.min"
+			[max]="input?.validation?.max"
+			aria-describedby="ats-text-input"
+		/>
 		<span class="input-group-text" *ngIf="input.config?.addonLabel">
-			{{input.config?.addonLabel}}
-	    </span>
+			{{ input.config?.addonLabel }}
+		</span>
 	</div>
 </div>
 
 <!--For nested form groups-->
 <div *ngIf="fGroupName">
 	<div class="input-group" [formGroup]="form">
-		<div formGroupName="{{fGroupName}}">
-			<input class="form-control"
-				   [readOnly]="input.config?.isReadOnly"
-				   [name]="input.key"
-				   autocomplete="off"
-				   [type]="input['type'] || 'text'"
-				   [formControlName]="controlName ? controlName : input['key']"
-				   [placeholder]="input['placeholder'] ? (input['placeholder'] | translate) : (input['label'] | translate)"
-				   aria-label="text-box"
-				   [ngClass]="input.config?.classes"
-				   (keyup)="keyup()"
-				   aria-describedby="ats-text-input">
+		<div formGroupName="{{ fGroupName }}">
+			<input
+				class="form-control"
+				[readOnly]="input.config?.isReadOnly"
+				[name]="input.key"
+				autocomplete="off"
+				[min]="input?.validation?.min"
+				[max]="input?.validation?.max"
+				[type]="input['type'] || 'text'"
+				[formControlName]="controlName ? controlName : input['key']"
+				[placeholder]="input['placeholder'] ? (input['placeholder'] | translate) : (input['label'] | translate)"
+				aria-label="text-box"
+				[ngClass]="input.config?.classes"
+				(keyup)="keyup()"
+				aria-describedby="ats-text-input"
+			/>
 			<span class="input-group-text" *ngIf="input.config?.addonLabel">
-			{{input.config?.addonLabel}}
-	    </span>
+				{{ input.config?.addonLabel }}
+			</span>
 		</div>
 	</div>
 </div>
