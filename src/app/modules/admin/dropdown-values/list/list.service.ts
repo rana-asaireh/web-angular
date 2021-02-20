@@ -15,7 +15,8 @@ export class ListService {
 			`${apiPathsObject.list.replace('{type}', type)}&page=${options?.page || '1'}
 			${options.name ? '&name=' + encodeURIComponent(options.name) : ''}
 			${options.status ? '&status=' + encodeURIComponent(options.status) : ''}
-			${options.startWith ? '&start_with=' + encodeURIComponent(options.startWith) : ''}`,
+			${options.startWith ? '&start_with=' + encodeURIComponent(options.startWith) : ''}
+			${options.sortBy ? '&sort=' + encodeURIComponent(options.sortBy) : ''}`,
 		);
 	}
 
