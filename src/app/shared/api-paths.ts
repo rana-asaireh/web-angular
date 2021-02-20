@@ -180,7 +180,7 @@ export const apiPaths = {
 	},
 	jobSeeker: {
 		getCompleteSignupSchema: environment.apiPath + '/job-seeker-registration-from/main',
-		getCompleteSignupValues: environment.apiPath + '/job-seeker/get-job-seeker-data/get-job-seeker-data',
+		getCompleteSignupValues: environment.apiPath + '/job-seeker/get-job-seeker-data',
 		submitProfileStepData: environment.apiPath + '/job-seeker/complete-registration/',
 	},
 	files: {
