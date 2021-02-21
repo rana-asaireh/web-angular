@@ -1,9 +1,9 @@
 <div class="d-flex align-items-center">
-	<div class="d-flex flex-column">
+	<div class="d-flex flex-column mr-2">
 		<div class="font-weight-bold user-name">{{ user | fullName }}</div>
 		<div class="user-role">{{ userRole }}</div>
 	</div>
-	<div class="d-flex user-logo-container align-items-center justify-content-center">
+	<div class="d-flex user-logo-container align-items-center justify-content-center rounded-circle">
 		<img
 			(error)="userLogoLoadingError = true"
 			[src]="userLogo"
@@ -12,7 +12,7 @@
 		/>
 		<span
 			*ngIf="!userLogo || userLogoLoadingError"
-			class="rounded-circle fs-36"
+			class="rounded-circle fs-26"
 			[ngClass]="DEFAULT_USER_LOGO_CLASS"
 		></span>
 	</div>
