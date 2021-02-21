@@ -42,6 +42,7 @@ import { UserCardComponent } from './components/user-card/user-card.component';
 import { FullNamePipe } from './pipes/full-name.pipe';
 import { BoxCardComponent } from './components/box-card/box-card.component';
 import { EditorComponent } from './components/editor/editor.component';
+import { ColoredArrowStepperComponent } from './components/colored-arrow-stepper/colored-arrow-stepper.component';
 
 const components = [
 	TextBoxComponent,
@@ -75,6 +76,7 @@ const components = [
 	BoxCardComponent,
 	EditorComponent,
 	HeaderComponent,
+	ColoredArrowStepperComponent,
 ];
 
 @NgModule({

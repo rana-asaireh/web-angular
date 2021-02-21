@@ -16,7 +16,6 @@ import { InfoSectionComponent } from './job-posts-list/job-post-item/info-sectio
 import { JobPostDetailsComponent } from './job-posts-list/job-post-item/job-post-details/job-post-details.component';
 import { JobPostApproversComponent } from './job-posts-list/job-post-item/job-post-approvers/job-post-approvers.component';
 import { JobPostStatusComponent } from './job-posts-list/job-post-item/job-post-status/job-post-status.component';
-import { ArrowsComponent } from './job-posts-list/job-post-item/arrows/arrows.component';
 
 @NgModule({
 	declarations: [
@@ -31,7 +30,6 @@ import { ArrowsComponent } from './job-posts-list/job-post-item/arrows/arrows.co
 		JobPostDetailsComponent,
 		JobPostApproversComponent,
 		JobPostStatusComponent,
-		ArrowsComponent,
 	],
 	imports: [CommonModule, ManPowerPlanRoutingModule, SharedModule, NgbModule, ReactiveFormsModule],
 })

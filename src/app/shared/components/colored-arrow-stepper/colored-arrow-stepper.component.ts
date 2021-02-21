@@ -1,12 +1,13 @@
 import { Component, OnInit, Input } from '@angular/core';
 
 @Component({
-	selector: 'hyr-arrows',
-	templateUrl: './arrows.component.html',
-	styleUrls: ['./arrows.component.scss'],
+	selector: 'hyr-colored-arrow-stepper',
+	templateUrl: './colored-arrow-stepper.component.html',
+	styleUrls: ['./colored-arrow-stepper.component.scss'],
 })
-export class ArrowsComponent implements OnInit {
+export class ColoredArrowStepperComponent implements OnInit {
 	@Input() steps: any[] = [];
+
 	constructor() {}
 
 	ngOnInit(): void {}
