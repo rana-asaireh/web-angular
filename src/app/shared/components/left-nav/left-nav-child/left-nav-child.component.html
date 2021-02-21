@@ -2,7 +2,7 @@
 	<a
 		[routerLink]="child.children && child.children.length ? null : child.link"
 		*ngFor="let child of section.children"
-		class="text-nowrap text-body w-100 d-flex flex-column fs-16 text-decoration-none font-weight-bold"
+		class="text-nowrap text-body w-100 d-flex flex-column fs-16 text-decoration-none"
 		(click)="toggleChild($event, child)"
 		[ngClass]="{ 'active-link': isActiveChild(child), 'with-children': isWithChildren(child) }"
 	>

@@ -29,6 +29,7 @@ export class JobPostFieldService {
 		'minimumEducation',
 		'experienceLevel',
 	];
+	public tagsFields = ['skills', 'languagesKnown', 'visaStatus'];
 	public checkboxFields: string[] = ['immediate'];
 	public radioButtons: string[] = [];
 
@@ -54,6 +55,19 @@ export class JobPostFieldService {
 					config: {
 						isSearchable: true,
 						hideTopLabel: !field.label,
+					},
+					placeholder: field.placeHolder ? 'man_power_plan.' + field.placeHolder : '',
+					options: field.options,
+				});
+			} else if (this.tagsFields.includes(field.key)) {
+				return new Dropdown({
+					key: field.key,
+					label: 'man_power_plan.' + field.key,
+					value: '',
+					config: {
+						isSearchable: true,
+						hideTopLabel: !field.label,
+						isTagMenu: true,
 					},
 					placeholder: field.placeHolder ? 'man_power_plan.' + field.placeHolder : '',
 					options: field.options,

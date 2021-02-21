@@ -56,7 +56,7 @@ export class TemplatesContainerComponent implements OnInit {
 
 	submitEmailTemplate(emailTemplateData: any): void {
 		this.isLoading = true;
-
+		this.alertMessage = '';
 		this.emailTemplatesService.update(emailTemplateData).subscribe(
 			() => {
 				this.alertType = ALERT_TYPES.SUCCESS;

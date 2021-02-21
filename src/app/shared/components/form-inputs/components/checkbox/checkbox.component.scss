@@ -51,7 +51,7 @@
 		left: 2px;
 		height: 17px;
 		width: 17px;
-		background-color: #eee;
+		background-color: #f1f1f1;
 
 		/* Style the checkmark/indicator */
 		&:after {
@@ -74,6 +74,7 @@
 		.checkmark {
 			height: 22px;
 			width: 22px;
+			border-radius: 4px;
 
 			&:after {
 				right: 8px;
@@ -91,7 +92,7 @@
 
 	/* When the checkbox is checked, add a blue background */
 	input:checked ~ .checkmark {
-		background-color: #2196f3;
+		background-color: $primary;
 	}
 
 	/* Show the checkmark when checked */

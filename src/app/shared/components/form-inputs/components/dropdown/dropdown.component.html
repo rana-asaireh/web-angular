@@ -11,6 +11,7 @@
 			[searchable]="input?.config?.isSearchable"
 			(search)="search($event)"
 			[readonly]="input?.config?.isReadOnly"
+			[placeholder]="input['placeholder'] || '' | translate"
 		>
 			<ng-option [value]="''" [disabled]="true">{{ 'others.shared.select.placeholder' | translate }}</ng-option>
 			<ng-option *ngFor="let input of input.options" [value]="input.key">{{ input.value | translate }}</ng-option>
@@ -27,6 +28,7 @@
 			[hideSelected]="true"
 			[multiple]="true"
 			bindLabel="name"
+			[placeholder]="input['placeholder'] || '' | translate"
 		>
 		</ng-select>
 	</div>
