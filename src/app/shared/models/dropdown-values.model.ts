@@ -9,6 +9,7 @@ export interface FilterOptions {
 	name?: string;
 	status?: FilterStatusOptions;
 	startWith?: string;
+	sortBy?: string;
 }
 
 export interface Item {

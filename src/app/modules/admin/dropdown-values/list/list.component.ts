@@ -66,6 +66,7 @@ export class ListComponent implements OnInit {
 					name: this.searchQuery.name,
 					status: this.searchQuery.status,
 					startWith: this.startWith,
+					sortBy: this.isDragAndDrop ? 'order:asc' : '',
 				},
 				this.type,
 			)
@@ -266,8 +267,12 @@ export class ListComponent implements OnInit {
 			list.splice(index, 0, event.data);
 			if (list[index]) {
 				const item = list[index];
-				item.order = index;
-				this.listService.updateItem(this.apiPathsObject, item._id, this.type, item).subscribe(() => {});
+				const objectToSave = {
+					...item,
+					name: item[this.type],
+					order: index,
+				};
+				this.listService.updateItem(this.apiPathsObject, item._id, this.type, objectToSave).subscribe(() => {});
 			}
 		}
 	}
