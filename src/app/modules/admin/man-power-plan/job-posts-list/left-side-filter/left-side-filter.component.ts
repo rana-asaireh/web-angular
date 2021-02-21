@@ -14,7 +14,7 @@ import { JobPostListService } from '../job-post-list.service';
 	styleUrls: ['./left-side-filter.component.scss'],
 })
 export class LeftSideFilterComponent implements OnInit, AfterViewInit {
-	@Input() orgStructId = '6023ba10242daa0049bfccec';
+	@Input() orgStructId = '';
 	@Output() formSubmitted = new EventEmitter<any>();
 
 	formData: any = {
