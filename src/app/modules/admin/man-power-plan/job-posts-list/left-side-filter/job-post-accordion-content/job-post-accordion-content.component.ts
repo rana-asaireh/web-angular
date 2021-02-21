@@ -1,6 +1,7 @@
 import { Component, OnInit, Input, OnChanges, SimpleChanges, Output, EventEmitter } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormGroup, Validators } from '@angular/forms';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
+import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 
 @Component({
@@ -18,6 +19,23 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges {
 	showMore = false;
 	statusInfo: any[] = [];
 	formGroup: FormGroup = new FormGroup({});
+	dateFrom = new Datepicker({
+		key: 'dateFrom',
+		label: 'settings.man_power_plan_search.from',
+		config: {
+			hideTopLabel: true,
+			classes: '',
+		},
+	});
+	dateTo = new Datepicker({
+		key: 'dateTo',
+		label: 'settings.man_power_plan_search.to',
+		validation: {},
+		config: {
+			hideTopLabel: true,
+			classes: '',
+		},
+	});
 
 	constructor(private inputsGenerator: InputsGeneratorService) {}
 
@@ -31,6 +49,11 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges {
 
 	init(): void {
 		this.form.addControl(this.inputData.title, this.formGroup);
+		if (this.inputData.isDateRange) {
+			this.formGroup.addControl('dateFrom', this.inputsGenerator.generateFormControl(this.dateFrom));
+			this.formGroup.addControl('dateTo', this.inputsGenerator.generateFormControl(this.dateTo));
+			return;
+		}
 		this.generateCheckboxes();
 		if (this.isStatus) {
 			this.styleStatusText();
@@ -104,5 +127,30 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges {
 
 	checkboxInputUpdated(): void {
 		this.filterChanged.emit();
+	}
+
+	dateFromUpdated(event: any): void {
+		this.dateTo.validation = { min: event };
+		this.formGroup.controls.dateTo.setValidators(Validators.min(event));
+		if (this.dateToIsLessThanFrom(event, this.formGroup.controls.dateTo.value)) {
+			this.formGroup.controls.dateTo.setValue(event);
+		}
+		const dateFrom = 'dateFrom';
+		if (this.formGroup.controls[dateFrom].dirty) {
+			this.filterChanged.emit();
+		}
+	}
+
+	dateToIsLessThanFrom(dateFrom: any, dateTo: any): boolean {
+		const dateFromObj = new Date(dateFrom?.year, dateFrom?.month, dateFrom?.day);
+		const dateToObj = new Date(dateTo?.year, dateTo?.month, dateTo?.day);
+		return dateToObj < dateFromObj;
+	}
+
+	dateToUpdated(): void {
+		const dateTo = 'dateTo';
+		if (this.formGroup.controls[dateTo].dirty && this.formGroup.controls[dateTo].valid) {
+			this.filterChanged.emit();
+		}
 	}
 }

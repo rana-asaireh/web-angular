@@ -2,6 +2,7 @@ import { Component, OnInit, Input, Output, EventEmitter, AfterViewInit } from '@
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { FormGroup, Validators } from '@angular/forms';
+import { debounceTime } from 'rxjs/operators';
 
 @Component({
 	selector: 'hyr-left-side-filter',
@@ -47,10 +48,13 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 				{ name: 'Requested - Approved', id: 2 },
 			],
 		},
+		{
+			title: 'Date Published',
+			isDateRange: true,
+		},
 	];
 	@Output() formSubmitted = new EventEmitter<any>();
 	formGroup: FormGroup = new FormGroup({});
-	searchbarForm: FormGroup = new FormGroup({});
 
 	datePublishedFrom = new Datepicker({
 		key: 'datePublishedFrom',
@@ -77,6 +81,10 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 			// this is to remove ExpressionChangedAfterItHasBeenCheckedError
 			this.formGroup.reset();
 		});
+		const query = 'query';
+		this.formGroup.controls[query].valueChanges.pipe(debounceTime(1000)).subscribe(data => {
+			this.queryFieldChanged(data);
+		});
 	}
 
 	ngOnInit(): void {
@@ -87,15 +95,15 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 		this.formGroup.addControl('datePublishedTo', this.inputsGenerator.generateFormControl(this.datePublishedTo));
 	}
 
-	queryFieldChanged(): void {
-		// this.formData.name = event.control.value;
-		// console.log(event);
-		console.log(this.searchbarForm.value);
+	queryFieldChanged(query: string): void {
+		if (!query) {
+			return;
+		}
+		this.sendFormData();
 	}
 
 	onSubmit(): void {
-		console.log(this.formGroup.value);
-		this.formSubmitted.emit(this.formGroup.value);
+		this.sendFormData();
 	}
 
 	// addDatePublished(): void {
@@ -122,7 +130,15 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 	}
 
 	filterChanged(): void {
-		console.log(this.formGroup.value);
-		this.formSubmitted.emit(this.formGroup.value);
+		this.sendFormData();
+	}
+
+	sendFormData(): void {
+		const value = this.formGroup.value;
+		if (!value.filter) {
+			delete value.filter;
+		}
+		console.log(value);
+		this.formSubmitted.emit(value);
 	}
 }
