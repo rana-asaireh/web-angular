@@ -78,9 +78,9 @@ export class OfferRequisitionSubmitFormComponent implements OnChanges {
 
 	updateSelectedUsers(): void {
 		this.selectedUsers = [];
-		this.formGroup.value.levels?.map((level: { approvers: User[] }) => {
+		this.formGroup.value.levels?.forEach((level: { approvers: User[] }) => {
 			if (level.approvers) {
-				level.approvers?.map(approver => {
+				level.approvers?.forEach(approver => {
 					if (approver) {
 						this.selectedUsers.push(approver);
 					}
@@ -126,7 +126,7 @@ export class OfferRequisitionSubmitFormComponent implements OnChanges {
 				),
 			});
 			this.ref.detectChanges();
-			req.approvers.map((res, index) => {
+			req.approvers.forEach((res, index) => {
 				this.levelGroup(index).patchValue(res);
 			});
 			this.levels.patchValue(req.approvers);
