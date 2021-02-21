@@ -90,7 +90,7 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges {
 		}
 	}
 	changed(event: any): void {
-		const selectedLevel: ScaleLevel = this.levels?.filter((level: ScaleLevel) => event === level._id)[0];
+		const selectedLevel: ScaleLevel = this.levels?.find((level: ScaleLevel) => event.id === level._id);
 		const units = this.units
 			?.filter((unit: ScaleUnit) => {
 				// fetch units from a higher level so they could become parents
@@ -123,7 +123,7 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges {
 
 		this.parentInput.options = units;
 		if (this.parentInput.validation && this.parentInput.validation.required) {
-			this.parentInput.validation.required = units?.length ? true : false;
+			this.parentInput.validation.required = !!units?.length;
 		}
 	}
 }

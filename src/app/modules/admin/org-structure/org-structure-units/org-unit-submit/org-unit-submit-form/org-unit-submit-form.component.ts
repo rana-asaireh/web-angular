@@ -178,7 +178,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 	}
 	onLevelChanged(event: any): void {
 		this.selectedLevel = this.organization?.levels.find(org => {
-			return org._id === event;
+			return org._id === event.id;
 		});
 		if (this.isSelectedLevelTheTopOne()) {
 			this.form.removeControl('parent');

@@ -1,5 +1,5 @@
 <form class="row" [formGroup]="formGroup">
-	<div *ngFor="let level of levels?.config?.values; index as i" class="col-md-4 fs-14 my-1">
+	<div *ngFor="let level of levels?.config?.values; index as i" class="col-md-5 col-lg-4 fs-14 my-1">
 		<ngb-progressbar height="10px" [value]="getValue(level.value)" class="mb-1"></ngb-progressbar>
 		<input
 			type="radio"

@@ -1,6 +1,7 @@
-.degree-input-container {
-	min-width: 355px;
-	max-width: 400px;
+@media (min-width: 768px) and (max-width: 1440px) {
+	.degree-input-container {
+		min-width: 400px;
+	}
 }
 .remove-btn {
 	top: 0;

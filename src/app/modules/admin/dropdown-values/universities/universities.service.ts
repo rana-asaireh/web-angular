@@ -2,34 +2,37 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
-import { FilterOptions } from '@shared/models/countries-and-cities.model';
 import { UniversitiesList } from '@shared/models/universities.model';
+import { FilterOptions } from '@shared/models/dropdown-values.model';
+import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { FilterStatusOptions } from '@shared/models/user.model';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class UniversitiesService {
-	type = 'jobseeker';
 	constructor(private http: HttpClient) {}
 
 	geUniversitiesList(
 		options: FilterOptions = { page: 1, name: '', status: FilterStatusOptions.ALL },
 		countryId: string,
+		type: string,
 	): Observable<UniversitiesList> {
 		return this.http.get<UniversitiesList>(
 			`${apiPaths.admin.dropdownValues.universities.list
 				.replace('{country_id}', countryId)
-				.replace('{type}', this.type)}&page=${options?.page || '1'}${
-				options.name ? '&name=' + encodeURIComponent(options.name) : ''
-			}`,
+				.replace('{type}', type)}&page=${options?.page || '1'}
+				${options.name ? '&name=' + encodeURIComponent(options.name) : ''}
+				${options.status ? '&status=' + encodeURIComponent(options.status) : ''}`,
 		);
 	}
 
 	createUniversity(name: string, type: string, order: number, countryId: string): Observable<any> {
 		return this.http.post(`${apiPaths.admin.dropdownValues.universities.create.replace('{type}', type)}`, {
-			name,
-			type,
+			[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER]: name,
+			[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST]: name,
+			[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST_ENABLED]: type === DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+			[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER_ENABLED]: type === DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 			order,
 			country_id: countryId,
 		});
@@ -39,8 +42,8 @@ export class UniversitiesService {
 			`${apiPaths.admin.dropdownValues.universities.update.replace('{id}', id).replace('{type}', type)}`,
 			{
 				name,
-				type,
 				order,
+				type,
 				country_id: countryId,
 			},
 		);

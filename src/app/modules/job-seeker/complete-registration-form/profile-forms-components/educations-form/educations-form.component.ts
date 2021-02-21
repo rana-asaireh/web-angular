@@ -20,6 +20,7 @@ import { EducationLevel } from '@shared/models/education-levels.model';
 import { StudyMajor } from '@shared/models/study-majors.model';
 import { StudyMajorsService } from '../../../../admin/dropdown-values/study-majors/study-majors.service';
 import { generateDateObject } from '@shared/utilities/dates';
+// import { SchemaGeneratorService } from '../../services/schema-generator.service';
 
 @Component({
 	selector: 'hyr-education-form',
@@ -155,7 +156,8 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 		public translateService: TranslateService,
 		private studyMajorsService: StudyMajorsService,
 		private ref: ChangeDetectorRef,
-	) {}
+	) // private schemaGeneratorService: SchemaGeneratorService
+	{}
 
 	ngOnInit(): void {
 		// this.initializeForm();
@@ -349,7 +351,7 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 	getUniversitiesList(searchQuery: any = ''): void {
 		if (this.selectedCountryId) {
 			this.universitiesService
-				.geUniversitiesList({ name: searchQuery?.data?.term }, this.selectedCountryId)
+				.geUniversitiesList({ name: searchQuery?.data?.term }, this.selectedCountryId, 'jobseeker')
 				.subscribe((data: any) => {
 					this.fillUniversitiesList(data.docs);
 				});

@@ -12,17 +12,6 @@ import { FormGroup } from '@angular/forms';
 export class CompleteRegistrationFormService {
 	constructor(private http: HttpClient) {}
 	stepSectionsValues: any = {};
-	/**
-	 * get complete signup form schema
-	 * @return Observable
-	 */
-	getFormSchema(): Observable<any> {
-		return this.http.get(apiPaths.jobSeeker.getCompleteSignupSchema).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
-	}
 
 	/**
 	 * get form values
@@ -32,13 +21,10 @@ export class CompleteRegistrationFormService {
 		return this.http.get(`${apiPaths.jobSeeker.getCompleteSignupValues}/${order + 1}`).pipe(
 			map((data: any) => {
 				data.sections.map((section: any) => {
-					// if (section.value) {
-					// }
 					section.fields.value = section.value;
 					this.stepSectionsValues[section.label] = section.fields;
 				});
-				console.log(this.stepSectionsValues);
-				console.log(data);
+
 				return { sectionSchema: data, stepSectionsValues: this.stepSectionsValues };
 			}),
 		);
@@ -82,11 +68,9 @@ export class CompleteRegistrationFormService {
 										experience.currently_working = false;
 									}
 									if (experience.start_date) {
-										console.log('in start date');
 										experience.start_date = YearMonthDay(experience.start_date);
 									}
 									if (experience.end_date) {
-										console.log('in start date');
 										experience.end_date = YearMonthDay(experience.end_date);
 									}
 									return experience;
@@ -107,7 +91,7 @@ export class CompleteRegistrationFormService {
 									);
 								} else if (field.name === 'mobile_number') {
 									formGroup.value[section.label][field.name] =
-										formGroup.value[section.label][field.name].internationalNumber;
+										formGroup.value[section.label][field.name]?.internationalNumber;
 								}
 
 								return { [field.name]: formGroup.value[section.label][field.name] };
