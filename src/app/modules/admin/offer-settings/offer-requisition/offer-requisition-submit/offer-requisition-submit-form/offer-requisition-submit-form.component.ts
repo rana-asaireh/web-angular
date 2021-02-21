@@ -150,7 +150,7 @@ export class OfferRequisitionSubmitFormComponent implements OnChanges {
 	}
 
 	onSubmit(): void {
-		this.formGroup.value.levels.map((level: any, index: number) => {
+		this.formGroup.value.levels.forEach((level: any, index: number) => {
 			level.order = index + 1;
 		});
 		this.formSubmitted.emit(this.formGroup.value);
