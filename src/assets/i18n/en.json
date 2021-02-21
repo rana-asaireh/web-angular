@@ -396,6 +396,10 @@
 		"yearsOfExperienceTo": "To",
 		"skills": "Skills",
 		"languagesKnown": "Languages Known",
-		"visaStatus": "Visa Status"
+		"visaStatus": "Visa Status",
+		"country": "Country",
+		"gender": "Gender",
+		"drivingLicense": "Driving License",
+		"martialStatus": "Martial Status"
 	}
 }

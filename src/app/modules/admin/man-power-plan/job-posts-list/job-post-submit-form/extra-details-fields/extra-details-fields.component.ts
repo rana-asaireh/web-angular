@@ -6,6 +6,7 @@ import { Subject } from 'rxjs';
 import { CountriesAndCitiesService } from 'src/app/modules/admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { ExperienceLevelsService } from 'src/app/modules/admin/dropdown-values/experience-levels/experience-levels.service';
 import { FunctionalAreasService } from 'src/app/modules/admin/dropdown-values/functional-area/functional-areas.service';
+import { GendersService } from 'src/app/modules/admin/dropdown-values/genders/genders.service';
 import { LanguagesService } from 'src/app/modules/admin/dropdown-values/languages/languages.service';
 import { SectorsService } from 'src/app/modules/admin/dropdown-values/sectors/sectors.service';
 import { SkillsService } from 'src/app/modules/admin/dropdown-values/skills/skills.service';
@@ -28,7 +29,7 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 			classes: 'col-3 mt-3',
 			options: [],
 			dropDownSearch: (event: any) => {
-				this.loadCountries(event.data.term);
+				this.loadCountries('countryOfTheJob', event.data.term);
 			},
 			dropdownChanged: (event: any) => {
 				// here we need to load cities for selected country
@@ -105,7 +106,11 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 			dropDownSearch: (event: any) => {
 				this.loadSkills(event.data.term);
 			},
+			configs: {
+				multiple: true,
+			},
 		},
+
 		{
 			classes: 'col-9 mt-3',
 			key: 'languagesKnown',
@@ -114,6 +119,9 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 			options: [],
 			dropDownSearch: (event: any) => {
 				this.loadLanguages(event.data.term);
+			},
+			configs: {
+				multiple: true,
 			},
 		},
 		{
@@ -124,6 +132,53 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 			options: [],
 			dropDownSearch: (event: any) => {
 				this.loadVisaStatus(event.data.term);
+			},
+			configs: {
+				multiple: true,
+			},
+		},
+		{
+			classes: 'col-3 mt-3',
+			key: 'drivingLicense',
+			label: 'drivingLicense',
+		},
+		{
+			classes: 'col-3 mt-3',
+			key: 'country',
+			label: 'country',
+			// its important to define options here so the field take it when you edit on it
+			options: [],
+			dropDownSearch: (event: any) => {
+				this.loadCountries('country', event.data.term);
+			},
+			configs: {
+				multiple: true,
+			},
+		},
+		{
+			classes: 'col-3 mt-3',
+			key: 'gender',
+			label: 'gender',
+			// its important to define options here so the field take it when you edit on it
+			options: [],
+			dropDownSearch: (event: any) => {
+				this.loadGender(event.data.term);
+			},
+			configs: {
+				multiple: true,
+			},
+		},
+		{
+			classes: 'col-3 mt-3',
+			key: 'martialStatus',
+			label: 'martialStatus',
+			// its important to define options here so the field take it when you edit on it
+			options: [],
+			dropDownSearch: (event: any) => {
+				this.loadVisaStatus(event.data.term);
+			},
+			configs: {
+				multiple: true,
 			},
 		},
 	];
@@ -139,24 +194,27 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 		private skillsService: SkillsService,
 		private languagesService: LanguagesService,
 		private visaStatusesService: VisaStatusesService,
+		private gendersService: GendersService,
 	) {}
 
 	ngOnInit(): void {
 		// load dropdown values
-		this.loadCountries();
+		this.loadCountries('countryOfTheJob');
+		this.loadCountries('country');
 		this.loadSectors();
 		this.loadFunctionalArea();
 		this.loadExperienceLevels();
 		this.loadSkills();
 		this.loadLanguages();
 		this.loadVisaStatus();
+		this.loadGender();
 	}
 
-	loadCountries(term?: string): void {
+	loadCountries(fieldName: string, term?: string): void {
 		this.countriesAndCitiesService
 			.getCountriesList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
 			.subscribe(response => {
-				this.populateDropdownValues(response, 'countryOfTheJob');
+				this.populateDropdownValues(response, fieldName);
 			});
 	}
 
@@ -197,6 +255,13 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 			this.populateDropdownValues(response, 'skills');
 		});
 	}
+	loadGender(term?: string): void {
+		this.gendersService
+			.getGendersList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+			.subscribe(response => {
+				this.populateDropdownValues(response, 'gender');
+			});
+	}
 	loadLanguages(term?: string): void {
 		this.languagesService
 			.getLanguagesList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
@@ -211,7 +276,6 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 				this.populateDropdownValues(response, 'visaStatus');
 			});
 	}
-
 	populateDropdownValues(response: any, fieldName: string): void {
 		const fieldIndex = this.extraDetailsFields.findIndex(field => {
 			return field.key === fieldName;
