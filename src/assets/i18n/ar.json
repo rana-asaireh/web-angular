@@ -348,6 +348,8 @@
 		"approver": "الموافق",
 		"current_requisition_status": "حالة الطلب",
 		"no_of_vacancies_closed": "عدد الوظائف المغلقة",
-    	"no_of_vacancies_remaining": "عدد الوظائف المتبقية"
+    	"no_of_vacancies_remaining": "عدد الوظائف المتبقية",
+		"reason_for_rejection": "سبب الرفض؟",
+		"request_again": "اطلب مرة أخرى"
 	}
 }

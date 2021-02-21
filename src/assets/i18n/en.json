@@ -398,6 +398,8 @@
 		"approver": "Approver",
 		"current_requisition_status": "Current Requisition Status",
 		"no_of_vacancies_closed": "No. Of Vacancies Closed",
-    	"no_of_vacancies_remaining": "No. Of Vacancies Remaining"
+    	"no_of_vacancies_remaining": "No. Of Vacancies Remaining",
+		"reason_for_rejection": "Reason for Rejection?",
+		"request_again": "Request Again"
 	}
 }
