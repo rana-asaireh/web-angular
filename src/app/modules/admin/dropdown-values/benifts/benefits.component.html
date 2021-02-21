@@ -21,11 +21,11 @@
 					<div
 						class="w-100 d-flex position-absolute user-actions justify-content-md-end justify-content-sm-start align-items-start"
 					>
-						<button (click)="onEdit(benefit)" class="btn btn-edit p-0 bg-white mr-1">
-							<span class="px-2 py-1 material-icons fs-16"> create </span>
+						<button (click)="onEdit(benefit)" class="btn btn-edit p-0 bg-white mr-1 primary-border">
+							<span class="px-2 py-2 material-icons fs-16"> create </span>
 						</button>
-						<button (click)="onDelete(benefit)" class="btn btn-delete p-0 bg-white">
-							<span class="px-2 py-1 material-icons fs-16">delete</span>
+						<button (click)="onDelete(benefit)" class="btn btn-delete p-0 bg-white primary-border">
+							<span class="px-2 py-2 material-icons fs-16">delete</span>
 						</button>
 					</div>
 					<div class="image-container mb-3" *ngIf="benefit.icon && !benefit.imageLoadError">
