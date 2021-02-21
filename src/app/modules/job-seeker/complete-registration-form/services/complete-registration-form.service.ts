@@ -32,9 +32,9 @@ export class CompleteRegistrationFormService {
 		return this.http.get(`${apiPaths.jobSeeker.getCompleteSignupValues}/${order + 1}`).pipe(
 			map((data: any) => {
 				data.sections.map((section: any) => {
-					if (section.value) {
-						section.fields.value = section.value;
-					}
+					// if (section.value) {
+					// }
+					section.fields.value = section.value;
 					this.stepSectionsValues[section.label] = section.fields;
 				});
 				console.log(this.stepSectionsValues);
@@ -98,9 +98,7 @@ export class CompleteRegistrationFormService {
 					return {
 						name: section.label,
 						fields: section.fields.map((field: any) => {
-							if (section.label === 'driving_license') {
-								return { driving_license: formGroup.value[section.label] === 'yes' };
-							} else if (section.label === 'highest_education') {
+							if (section.label === 'highest_education' || section.label === 'driving_license') {
 								return { [section.label]: formGroup.value[section.label] };
 							} else {
 								if (field.name === 'date_of_birth') {
@@ -110,13 +108,8 @@ export class CompleteRegistrationFormService {
 								} else if (field.name === 'mobile_number') {
 									formGroup.value[section.label][field.name] =
 										formGroup.value[section.label][field.name].internationalNumber;
-								} else if (field.name === 'prior_work_experience' || field.name === 'ex_employee') {
-									formGroup.value[section.label][field.name] =
-										formGroup.value[section.label][field.name] === 'yes';
 								}
-								// console.log(formGroup.value[section.label][field.name])
-								// console.log(field.name)
-								// return
+
 								return { [field.name]: formGroup.value[section.label][field.name] };
 							}
 						}),

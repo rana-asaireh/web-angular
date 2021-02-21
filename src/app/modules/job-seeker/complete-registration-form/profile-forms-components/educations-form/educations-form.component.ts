@@ -172,19 +172,14 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 			this.fieldsList = changes.fields.currentValue;
 		}
 
-		// this.formGroup.get('education_information')?.setValue([]);
-
 		console.log(changes?.sectionFormData?.currentValue);
 
 		this.initializeForm();
 
-		// If no already saved data
-		// this.ref.detectChanges();
-		if (!changes?.sectionFormData?.currentValue) {
+		// for new user registration
+		if (changes?.sectionFormData?.currentValue?.value?.length === 0 && this.educationForms.length < 1) {
 			this.addNewForm();
 		} else {
-			console.log(changes?.sectionFormData?.currentValue);
-			console.log(this.educationForms.length);
 			changes?.sectionFormData?.currentValue?.value.map((item: any) => {
 				// in update case dont init more forms than number of already saved
 				if (this.educationForms.length < changes?.sectionFormData?.currentValue?.value?.length) {
@@ -250,6 +245,14 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 			this.ref.detectChanges();
 			this.educationForms.patchValue(this.educationsList);
 		}
+		// If no already saved data
+		// this.ref.detectChanges();
+		// if (!changes?.sectionFormData?.currentValue) {
+		// 	this.addNewForm();
+		// } else {
+		//
+		//
+		// }
 	}
 
 	// get educationForms group control

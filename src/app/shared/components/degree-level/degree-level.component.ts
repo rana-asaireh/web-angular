@@ -12,15 +12,21 @@ import { InputsGeneratorService } from '../form-inputs/services/inputs-generator
 export class DegreeLevelComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() groupIndex = '';
-	level: InputBase<string | boolean> = new Radio({
+
+	levels: InputBase<string | boolean> = new Radio({
 		key: 'level',
 		value: 'beginner',
 		label: 'job_seeker.',
 		config: {
 			hideTopLabel: true,
+			values: [
+				{ value: 'beginner', label: 'beginner' },
+				{ value: 'intermediate', label: 'intermediate' },
+				{ value: 'expert', label: 'expert' },
+			],
 		},
 	});
-	degreesValues = ['beginner', 'intermediate', 'expert'];
+
 	constructor(private inputsGenerator: InputsGeneratorService) {}
 
 	ngOnInit(): void {}
@@ -30,30 +36,27 @@ export class DegreeLevelComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(): void {
-		this.formGroup.addControl('level', this.inputsGenerator.generateFormControl(this.level));
+		this.formGroup.addControl('level', this.inputsGenerator.generateFormControl(this.levels));
+		this.levelControl.patchValue(this.levelControl.value);
+		console.log(this.formGroup.controls);
 	}
 
 	// get bar value based on selected  degree
-	getValue(currentDegree: string, selectedDegree: any): number {
+	getValue(currentDegree: string): number {
 		let barValue = 0;
 
-		if (selectedDegree === 'expert') {
+		if (this.levelControl.value === 'expert') {
 			barValue = 100;
 		}
 
-		if (selectedDegree === 'intermediate' && currentDegree !== 'expert') {
+		if (this.levelControl.value === 'intermediate' && currentDegree !== 'expert') {
 			barValue = 100;
 		}
 
-		if (selectedDegree === 'beginner' && currentDegree !== 'intermediate' && currentDegree !== 'expert') {
+		if (this.levelControl.value === 'beginner' && currentDegree !== 'intermediate' && currentDegree !== 'expert') {
 			barValue = 100;
 		}
 
 		return barValue;
 	}
-
-	// updateDegree($event: any): void {
-	// 	// this.degreeControl.patchValue($event.value);
-	// 	// this.degree.value = $event.value;
-	// }
 }

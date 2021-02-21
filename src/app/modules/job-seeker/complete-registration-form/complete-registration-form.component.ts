@@ -30,21 +30,8 @@ export class CompleteRegistrationFormComponent implements OnInit {
 		this.getFormValues();
 	}
 
-	// getSchemaList(): any {
-	// 	this.completeRegistrationFormService.getFormSchema().subscribe(data => {
-	// 		this.completeSignupSteps = data.steps;
-	// 		this.wizardGenerator(data?.steps?.length);
-	//
-	// 		// activate next step to already completed one
-	// 		this.activeStep = this.currentUserService.getCompleteRegistrationStep();
-	// 		this.activateStep({ index: this.currentUserService.getCompleteRegistrationStep() });
-	// 	});
-	// }
-
 	getFormValues(): any {
 		this.completeRegistrationFormService.getFormValues(this.activeStep).subscribe(data => {
-			console.log(this.numberOfSteps);
-
 			if (!this.numberOfSteps) {
 				this.numberOfSteps = data.sectionSchema.numberOfSteps;
 				this.wizardGenerator(this.numberOfSteps);

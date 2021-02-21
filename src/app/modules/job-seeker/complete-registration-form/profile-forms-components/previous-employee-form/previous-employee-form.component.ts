@@ -1,5 +1,5 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { FormControl, FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -10,17 +10,21 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 	templateUrl: './previous-employee-form.component.html',
 	styleUrls: ['./previous-employee-form.component.scss'],
 })
-export class PreviousEmployeeFormComponent implements OnInit {
+export class PreviousEmployeeFormComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
+	@Input() sectionFormData: any;
 	previousEmployee: InputBase<string | boolean> = new Radio({
 		key: 'ex_employee',
-		value: 'no',
+		value: false,
 		label: 'job_seeker.',
 		config: {
 			hideTopLabel: true,
+			values: [
+				{ value: true, label: 'yes' },
+				{ value: false, label: 'no' },
+			],
 		},
 	});
-
 	employeeId: InputBase<string> = new TextBox({
 		key: 'employee_id',
 		value: '',
@@ -34,8 +38,15 @@ export class PreviousEmployeeFormComponent implements OnInit {
 		this.initializeForm();
 	}
 
-	get previousEmployeeControl(): FormGroup {
-		return this.formGroup.get('ex_employee') as FormGroup;
+	ngOnChanges(changes: SimpleChanges): void {
+		// prefilled the value
+		if (changes.sectionFormData?.currentValue && this.previousEmployeeControl) {
+			this.previousEmployeeControl.patchValue(changes.sectionFormData?.currentValue[0]?.value);
+		}
+	}
+
+	get previousEmployeeControl(): FormControl {
+		return this.formGroup.get('ex_employee') as FormControl;
 	}
 
 	initializeForm(): void {

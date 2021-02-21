@@ -3,9 +3,8 @@
  */
 export function YearMonthDay(dateObject: any): string {
 	if (dateObject.year) {
-		return `${dateObject.year}-${dateObject.month}-${dateObject.day}`;
+		return `${dateObject.year}-${('0' + dateObject.month).slice(-2)}-${('0' + dateObject.day).slice(-2)}`;
 	}
-
 	return dateObject;
 }
 

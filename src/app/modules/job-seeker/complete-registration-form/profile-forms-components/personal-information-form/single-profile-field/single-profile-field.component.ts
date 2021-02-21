@@ -62,7 +62,6 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 	ngOnInit(): void {}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		console.log(changes.field.currentValue.name);
 		// update cities when change selected country
 		if (changes?.selectedCountryId?.currentValue && this.fieldName === 'current_city_of_residence') {
 			this.getCitiesList(changes?.selectedCountryId?.currentValue);
@@ -84,8 +83,8 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 				this.getCountriesList();
 			} else if (changes.field.currentValue.name === 'visa_status') {
 				this.getVisaStatusesList();
-			} else if (changes.field.currentValue.name === 'email' && this.inputSchema) {
-				//  this.inputSchema.config.isDisabled  = true;
+			} else if (changes.field.currentValue.name === 'email') {
+				this.inputSchema.config = { isReadOnly: true };
 			}
 		}
 

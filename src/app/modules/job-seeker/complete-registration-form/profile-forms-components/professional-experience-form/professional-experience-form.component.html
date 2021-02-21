@@ -3,26 +3,15 @@
 		<label class="w-100">
 			<span class="text-headings">{{ 'job_seeker.prior_work_experience' | translate }} </span>
 		</label>
-		<form class="d-flex flex-row">
-			<hyr-form-input
-				[input]="priorExperience"
-				[form]="professionalExperiencesForms"
-				fGroupName="priorExperienceYes"
-				controlName="yes"
-			></hyr-form-input>
-			<hyr-form-input
-				[input]="priorExperience"
-				[form]="professionalExperiencesForms"
-				fGroupName="priorExperienceNo"
-				controlName="no"
-			></hyr-form-input>
-		</form>
+		<div class="d-flex flex-row">
+			<hyr-form-input [input]="priorExperience" [form]="professionalExperiencesForms"></hyr-form-input>
+		</div>
 	</div>
 
 	<div class="row">
 		<div
 			class="col-md-4 col-lg-3 my-2"
-			*ngIf="priorExperienceControl.value === 'no' && checkFieldAvailable('job_by_title')"
+			*ngIf="!priorExperienceControl.value && checkFieldAvailable('job_by_title')"
 		>
 			<hyr-form-input [input]="jobByTitle" [form]="professionalExperiencesForms"> </hyr-form-input>
 		</div>
@@ -51,13 +40,13 @@
 		</div>
 		<div
 			class="col-md-4 col-lg-3 my-2"
-			*ngIf="priorExperienceControl.value === 'yes' && checkFieldAvailable('years_of_experience')"
+			*ngIf="priorExperienceControl.value && checkFieldAvailable('years_of_experience')"
 		>
 			<hyr-form-input [input]="yearOfExperience" [form]="professionalExperiencesForms"></hyr-form-input>
 		</div>
 		<div
 			class="col-md-4 col-lg-3 my-2"
-			*ngIf="priorExperienceControl.value === 'yes' && checkFieldAvailable('last_month_salary')"
+			*ngIf="priorExperienceControl.value && checkFieldAvailable('last_month_salary')"
 		>
 			<hyr-form-input [input]="lastMonthSalary" [form]="professionalExperiencesForms"></hyr-form-input>
 		</div>

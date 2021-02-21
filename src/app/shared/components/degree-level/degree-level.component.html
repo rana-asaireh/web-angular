@@ -1,12 +1,15 @@
 <form class="row" [formGroup]="formGroup">
-	<div *ngFor="let degreeValue of degreesValues; index as i" class="col-md-4 fs-14 my-1">
-		<ngb-progressbar height="10px" [value]="getValue(degreeValue, level.value)" class="mb-1"></ngb-progressbar>
-		<hyr-form-input
-			[input]="level"
-			[form]="formGroup"
-			[fGroupName]="'degreeGroup' + groupIndex + i"
-			[controlName]="degreeValue"
-		>
-		</hyr-form-input>
+	<div *ngFor="let level of levels?.config?.values; index as i" class="col-md-4 fs-14 my-1">
+		<ngb-progressbar height="10px" [value]="getValue(level.value)" class="mb-1"></ngb-progressbar>
+		<input
+			type="radio"
+			[id]="level.value + i + groupIndex"
+			formControlName="level"
+			[value]="level.value"
+			aria-label="radio"
+		/>
+		<label class="form-check-label px-2" [for]="level.value + i + groupIndex">
+			{{ levels.label + level.label | translate }}
+		</label>
 	</div>
 </form>

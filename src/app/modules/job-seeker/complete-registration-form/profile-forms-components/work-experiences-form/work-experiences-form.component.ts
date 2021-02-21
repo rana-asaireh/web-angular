@@ -136,6 +136,8 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
+		console.log(changes?.fields?.currentValue);
+
 		// fill fields from the api
 		if (changes?.fields?.currentValue) {
 			this.fieldsList = changes.fields.currentValue;
@@ -143,8 +145,8 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 
 		this.initializeForm();
 
-		// If no already saved data
-		if (!changes?.sectionFormData?.currentValue) {
+		// for new user registration
+		if (changes?.sectionFormData?.currentValue?.value?.length === 0 && this.workExperiencesForms.length < 1) {
 			this.addNewForm();
 		} else {
 			changes?.sectionFormData?.currentValue?.value.map((item: any) => {
@@ -195,6 +197,12 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 			this.ref.detectChanges();
 			this.workExperiencesForms.patchValue(this.workExperiencesList);
 		}
+		// If no already saved data
+		// if (!changes?.sectionFormData?.currentValue) {
+		// 	// this.addNewForm();
+		// } else {
+		//    // debugger
+		// }
 	}
 
 	// get workExperiencesForms group control

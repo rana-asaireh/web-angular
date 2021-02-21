@@ -25,10 +25,14 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 	professionalExperiencesValue: any;
 	priorExperience: InputBase<string | boolean> = new Radio({
 		key: 'prior_work_experience',
-		value: 'yes',
+		value: true,
 		label: 'job_seeker.',
 		config: {
 			hideTopLabel: true,
+			values: [
+				{ value: true, label: 'yes' },
+				{ value: false, label: 'no' },
+			],
 		},
 		validation: {
 			required: true,
@@ -134,6 +138,13 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 		if (changes?.sectionFormData?.currentValue) {
 			this.professionalExperiencesValue = changes?.sectionFormData?.currentValue;
 		}
+
+		// prefilled the value
+		// if (changes.sectionFormData?.currentValue && this.priorExperienceControl) {
+		//     debugger
+		//     console.log(changes.sectionFormData?.currentValue[0]?.value)
+		//
+		// }
 	}
 
 	// get professionalExperiencesForms group control
@@ -219,12 +230,9 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 	fillFormValues(): void {
 		if (this.professionalExperiencesValue) {
 			this.professionalExperiencesValue.map((item: any) => {
-				if (this.professionalExperiencesForms.controls[item.name] && this.getFieldValue(item.name)) {
+				if (this.professionalExperiencesForms.controls[item.name]) {
+					// if dropdown
 					if (this.getFieldValue(item.name)?._id) {
-						console.log(this.priorExperienceControl);
-						// this.priorExperienceControl.patchValue({key:'yes'});
-						//  console.log(this.priorExperienceControl.value)
-						// this.ref.detectChanges();
 						// if selected option not available in response page then push it
 						if (item.name === 'sector_experience') {
 							this.sector.options?.push({
@@ -243,6 +251,8 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 						this.professionalExperiencesForms.controls[item.name].patchValue(
 							this.getFieldValue(item.name)._id,
 						);
+					} else if (item.name === 'prior_work_experience') {
+						this.priorExperienceControl.patchValue(this.getFieldValue(item.name));
 					} else {
 						this.professionalExperiencesForms.controls[item.name].patchValue(this.getFieldValue(item.name));
 					}

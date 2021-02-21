@@ -1,29 +1,27 @@
-<div *ngIf="!fGroupName">
-	<!--this should be deleted-->
-	<div class="form-check container-radio" [formGroup]="form">
+<div [formGroup]="form" class="d-flex" [ngClass]="input.config.vertical ? 'flex-column' : 'flex-row'">
+	<div *ngFor="let radio of input.config.values; index as i">
 		<input
 			type="radio"
-			[formControlName]="input['key']"
-			[name]="input['key']"
-			[value]="input['value']"
-			[id]="input['key']"
-			[ngClass]="input.config?.classes"
+			[id]="input.key + i"
+			[formControlName]="input.key"
+			[value]="radio.value"
 			aria-label="radio"
 		/>
-		<label class="form-check-label" [for]="input['key']">
-			{{ input['label'] | translate }}
+		<label class="form-check-label px-2" [for]="input.key + i">
+			{{ input.label + radio.label | translate }}
 		</label>
+		<span class="checkmark"></span>
 	</div>
 </div>
 
-<!--For nested form groups-->
+<!--Will be deleted soon after migrate to new implemntation-->
 <div *ngIf="fGroupName">
-	<div class="d-flex flex-row align-items-center form-check container-radio">
+	<div class="d-flex flex-row align-items-center form-check container-radio" [formGroup]="form">
 		<input
 			[id]="fGroupName"
 			type="radio"
 			[value]="controlName"
-			[name]="input['key']"
+			[formControlName]="input['key']"
 			aria-label="radio"
 			(change)="inputChanged($event)"
 		/>

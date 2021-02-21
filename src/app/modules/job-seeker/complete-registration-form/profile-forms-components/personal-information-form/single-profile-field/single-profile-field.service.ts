@@ -75,6 +75,9 @@ export class SingleProfileFieldService {
 				validation: {
 					required: true,
 				},
+				config: {
+					isReadOnly: false,
+				},
 			});
 		}
 	}

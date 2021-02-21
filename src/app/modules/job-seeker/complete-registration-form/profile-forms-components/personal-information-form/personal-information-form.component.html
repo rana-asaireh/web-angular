@@ -1,6 +1,7 @@
 <div class="row">
 	<div class="col-12 mb-4">
 		<hyr-previous-employee-form
+			[sectionFormData]="sectionFormData"
 			[formGroup]="personalInformation"
 			*ngIf="checkFieldAvailable('ex_employee')"
 		></hyr-previous-employee-form>
