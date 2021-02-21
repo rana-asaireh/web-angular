@@ -393,6 +393,9 @@
 		"expectedMonthlySalaryFrom": "From",
 		"expectedMonthlySalaryTo": "To",
 		"yearsOfExperienceFrom": "From",
-		"yearsOfExperienceTo": "To"
+		"yearsOfExperienceTo": "To",
+		"skills": "Skills",
+		"languagesKnown": "Languages Known",
+		"visaStatus": "Visa Status"
 	}
 }

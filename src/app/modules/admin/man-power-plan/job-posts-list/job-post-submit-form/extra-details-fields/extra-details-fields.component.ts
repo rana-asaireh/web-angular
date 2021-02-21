@@ -6,7 +6,10 @@ import { Subject } from 'rxjs';
 import { CountriesAndCitiesService } from 'src/app/modules/admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { ExperienceLevelsService } from 'src/app/modules/admin/dropdown-values/experience-levels/experience-levels.service';
 import { FunctionalAreasService } from 'src/app/modules/admin/dropdown-values/functional-area/functional-areas.service';
+import { LanguagesService } from 'src/app/modules/admin/dropdown-values/languages/languages.service';
 import { SectorsService } from 'src/app/modules/admin/dropdown-values/sectors/sectors.service';
+import { SkillsService } from 'src/app/modules/admin/dropdown-values/skills/skills.service';
+import { VisaStatusesService } from 'src/app/modules/admin/dropdown-values/visa-status/visa-statuses.service';
 import { JobPostFieldService } from '../job-post-field/job-post-field.service';
 
 @Component({
@@ -93,6 +96,36 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 				{ classes: 'col-6 d-flex align-items-center', key: 'immediate' },
 			],
 		},
+		{
+			classes: 'col-12 mt-3',
+			key: 'skills',
+			label: 'skills',
+			// its important to define options here so the field take it when you edit on it
+			options: [],
+			dropDownSearch: (event: any) => {
+				this.loadSkills(event.data.term);
+			},
+		},
+		{
+			classes: 'col-9 mt-3',
+			key: 'languagesKnown',
+			label: 'languagesKnown',
+			// its important to define options here so the field take it when you edit on it
+			options: [],
+			dropDownSearch: (event: any) => {
+				this.loadLanguages(event.data.term);
+			},
+		},
+		{
+			classes: 'col-3 mt-3',
+			key: 'visaStatus',
+			label: 'visaStatus',
+			// its important to define options here so the field take it when you edit on it
+			options: [],
+			dropDownSearch: (event: any) => {
+				this.loadVisaStatus(event.data.term);
+			},
+		},
 	];
 	extraDetailsFormGroup: FormGroup = new FormGroup({});
 	countryChangeSubject: Subject<string> = new Subject<string>();
@@ -103,6 +136,9 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 		private sectorsService: SectorsService,
 		private functionalAreasService: FunctionalAreasService,
 		private experienceLevelsService: ExperienceLevelsService,
+		private skillsService: SkillsService,
+		private languagesService: LanguagesService,
+		private visaStatusesService: VisaStatusesService,
 	) {}
 
 	ngOnInit(): void {
@@ -111,6 +147,9 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 		this.loadSectors();
 		this.loadFunctionalArea();
 		this.loadExperienceLevels();
+		this.loadSkills();
+		this.loadLanguages();
+		this.loadVisaStatus();
 	}
 
 	loadCountries(term?: string): void {
@@ -153,6 +192,25 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 				this.populateDropdownValues(response, 'experienceLevel');
 			});
 	}
+	loadSkills(term?: string): void {
+		this.skillsService.getSkillsList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST).subscribe(response => {
+			this.populateDropdownValues(response, 'skills');
+		});
+	}
+	loadLanguages(term?: string): void {
+		this.languagesService
+			.getLanguagesList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+			.subscribe(response => {
+				this.populateDropdownValues(response, 'languagesKnown');
+			});
+	}
+	loadVisaStatus(term?: string): void {
+		this.visaStatusesService
+			.getVisaStatusesList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+			.subscribe(response => {
+				this.populateDropdownValues(response, 'visaStatus');
+			});
+	}
 
 	populateDropdownValues(response: any, fieldName: string): void {
 		const fieldIndex = this.extraDetailsFields.findIndex(field => {
@@ -166,7 +224,7 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 					return {
 						id: index,
 						key: fieldObject._id,
-						value: fieldObject.name,
+						value: fieldObject.job_post,
 					};
 				}),
 			);
