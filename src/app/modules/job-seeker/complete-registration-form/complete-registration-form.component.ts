@@ -11,7 +11,11 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 })
 export class CompleteRegistrationFormComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
-	completeSignupSteps = [] as any;
+
+	// TODO this should be remove and make next and submit buttons dynamic
+	// completeSignupSteps = [1,2,3,4] as any;
+	numberOfSteps = 0;
+	stepSections = [] as any;
 	wizardSteps: Step[] = [];
 	activeStep = 0;
 	sectionFormData: any;
@@ -22,24 +26,33 @@ export class CompleteRegistrationFormComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.getSchemaList();
+		// activate next step to already completed one
+		this.getFormValues();
 	}
 
-	getSchemaList(): any {
-		this.completeRegistrationFormService.getFormSchema().subscribe(data => {
-			this.completeSignupSteps = data.steps;
-			this.wizardGenerator(data?.steps?.length);
-
-			// activate next step to already completed one
-			this.activeStep = this.currentUserService.getCompleteRegistrationStep();
-			this.activateStep({ index: this.currentUserService.getCompleteRegistrationStep() });
-		});
-	}
+	// getSchemaList(): any {
+	// 	this.completeRegistrationFormService.getFormSchema().subscribe(data => {
+	// 		this.completeSignupSteps = data.steps;
+	// 		this.wizardGenerator(data?.steps?.length);
+	//
+	// 		// activate next step to already completed one
+	// 		this.activeStep = this.currentUserService.getCompleteRegistrationStep();
+	// 		this.activateStep({ index: this.currentUserService.getCompleteRegistrationStep() });
+	// 	});
+	// }
 
 	getFormValues(): any {
 		this.completeRegistrationFormService.getFormValues(this.activeStep).subscribe(data => {
-			console.log(data);
-			this.sectionFormData = data;
+			console.log(this.numberOfSteps);
+
+			if (!this.numberOfSteps) {
+				this.numberOfSteps = data.sectionSchema.numberOfSteps;
+				this.wizardGenerator(this.numberOfSteps);
+				this.activeStep = this.currentUserService.getCompleteRegistrationStep();
+				this.activateStep({ index: this.currentUserService.getCompleteRegistrationStep() });
+			}
+			this.stepSections = data.sectionSchema.sections;
+			this.sectionFormData = data.stepSectionsValues;
 		});
 	}
 
@@ -51,7 +64,7 @@ export class CompleteRegistrationFormComponent implements OnInit {
 	}
 
 	activateStep(event: any): void {
-		for (let i = 0; i < this.completeSignupSteps.length; i++) {
+		for (let i = 0; i < this.numberOfSteps; i++) {
 			if (i <= event.index) {
 				if (i === event.index) {
 					this.activeStep = i;
@@ -60,10 +73,6 @@ export class CompleteRegistrationFormComponent implements OnInit {
 			} else {
 				this.wizardSteps[i].isActive = false;
 			}
-		}
-
-		// if user already saved steps
-		if (this.activeStep > 0) {
 		}
 
 		this.getFormValues();
@@ -83,13 +92,14 @@ export class CompleteRegistrationFormComponent implements OnInit {
 		this.completeRegistrationFormService
 			.update(
 				this.completeRegistrationFormService.generatePayload(
-					this.completeSignupSteps[this.activeStep],
+					this.stepSections,
 					this.formGroup,
+					this.activeStep,
 				),
 			)
 			.subscribe(data => {
 				console.log(data);
-				if (this.activeStep + 1 !== this.completeSignupSteps.length) {
+				if (this.activeStep + 1 !== this.numberOfSteps) {
 					this.activateStep({ index: ++this.activeStep });
 				} else {
 					// TODO:: should redirect to profile

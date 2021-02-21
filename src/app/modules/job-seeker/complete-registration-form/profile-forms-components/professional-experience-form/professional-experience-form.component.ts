@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { FormBuilder, FormGroup } from '@angular/forms';
@@ -22,8 +22,9 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 	@Input() fields: any;
 	@Input() sectionFormData: any;
 	fieldsList = [];
+	professionalExperiencesValue: any;
 	priorExperience: InputBase<string | boolean> = new Radio({
-		key: 'do_you_have_prior_work_experience',
+		key: 'prior_work_experience',
 		value: 'yes',
 		label: 'job_seeker.',
 		config: {
@@ -115,6 +116,7 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 		private sectorsService: SectorsService,
 		private experienceLevelsService: ExperienceLevelsService,
 		private functionalAreasService: FunctionalAreasService,
+		private ref: ChangeDetectorRef,
 	) {}
 
 	ngOnInit(): void {
@@ -129,6 +131,9 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 		if (changes?.fields?.currentValue) {
 			this.fieldsList = changes.fields.currentValue;
 		}
+		if (changes?.sectionFormData?.currentValue) {
+			this.professionalExperiencesValue = changes?.sectionFormData?.currentValue;
+		}
 	}
 
 	// get professionalExperiencesForms group control
@@ -137,7 +142,7 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 	}
 
 	get priorExperienceControl(): FormGroup {
-		return this.professionalExperiencesForms.get('do_you_have_prior_work_experience') as FormGroup;
+		return this.professionalExperiencesForms.get('prior_work_experience') as FormGroup;
 	}
 
 	getSectorsList(searchQuery: any = ''): void {
@@ -192,16 +197,11 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 		});
 	}
 
-	// updatePriorExperience($event: any): void {
-	// 	this.priorExperienceControl.patchValue($event.value);
-	// 	this.priorExperience.value = $event.value;
-	// }
-
 	initializeForm(): void {
 		this.formGroup.addControl(
 			'professional_experience',
 			this.fb.group({
-				do_you_have_prior_work_experience: this.inputsGenerator.generateFormControl(this.priorExperience),
+				prior_work_experience: this.inputsGenerator.generateFormControl(this.priorExperience),
 				job_by_title: this.inputsGenerator.generateFormControl(this.sector),
 				sector_experience: this.inputsGenerator.generateFormControl(this.jobByTitle),
 				functional_area: this.inputsGenerator.generateFormControl(this.functionalArea),
@@ -211,10 +211,57 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 				expected_monthly_salary: this.inputsGenerator.generateFormControl(this.expectedMonthlySalary),
 			}),
 		);
+
+		this.ref.detectChanges();
+		this.fillFormValues();
+	}
+
+	fillFormValues(): void {
+		if (this.professionalExperiencesValue) {
+			this.professionalExperiencesValue.map((item: any) => {
+				if (this.professionalExperiencesForms.controls[item.name] && this.getFieldValue(item.name)) {
+					if (this.getFieldValue(item.name)?._id) {
+						console.log(this.priorExperienceControl);
+						// this.priorExperienceControl.patchValue({key:'yes'});
+						//  console.log(this.priorExperienceControl.value)
+						// this.ref.detectChanges();
+						// if selected option not available in response page then push it
+						if (item.name === 'sector_experience') {
+							this.sector.options?.push({
+								id: this.sector?.options.length,
+								key: this.getFieldValue(item.name)?._id,
+								value: this.getFieldValue(item.name)?.name,
+							});
+						} else if (item.name === 'functional_area') {
+							this.functionalArea.options?.push({
+								id: this.functionalArea?.options.length,
+								key: this.getFieldValue(item.name)?._id,
+								value: this.getFieldValue(item.name)?.name,
+							});
+						}
+
+						this.professionalExperiencesForms.controls[item.name].patchValue(
+							this.getFieldValue(item.name)._id,
+						);
+					} else {
+						this.professionalExperiencesForms.controls[item.name].patchValue(this.getFieldValue(item.name));
+					}
+				}
+			});
+		}
 	}
 
 	// check if should show the field based on the backend
 	checkFieldAvailable(fieldName: string): number {
 		return this.fieldsList.filter((field: any) => field.name === fieldName).length;
+	}
+
+	getFieldValue(fieldName: string): any {
+		const fieldData = this.sectionFormData.filter((field: any) => field.name === fieldName);
+
+		if (fieldData) {
+			return fieldData[0]?.value;
+		}
+		return '';
 	}
 }

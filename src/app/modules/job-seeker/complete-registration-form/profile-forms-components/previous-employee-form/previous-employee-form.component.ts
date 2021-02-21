@@ -13,7 +13,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 export class PreviousEmployeeFormComponent implements OnInit {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	previousEmployee: InputBase<string | boolean> = new Radio({
-		key: 'are_you_an_ex_employee',
+		key: 'ex_employee',
 		value: 'no',
 		label: 'job_seeker.',
 		config: {
@@ -24,11 +24,8 @@ export class PreviousEmployeeFormComponent implements OnInit {
 	employeeId: InputBase<string> = new TextBox({
 		key: 'employee_id',
 		value: '',
-		label: 'job_seeker.id',
+		label: 'job_seeker.enter_your_id_number',
 		placeholder: 'job_seeker.enter_your_id_number',
-		config: {
-			hideTopLabel: true,
-		},
 	});
 
 	constructor(private inputsGenerator: InputsGeneratorService) {}
@@ -38,14 +35,11 @@ export class PreviousEmployeeFormComponent implements OnInit {
 	}
 
 	get previousEmployeeControl(): FormGroup {
-		return this.formGroup.get('are_you_an_ex_employee') as FormGroup;
+		return this.formGroup.get('ex_employee') as FormGroup;
 	}
 
 	initializeForm(): void {
-		this.formGroup.addControl(
-			'are_you_an_ex_employee',
-			this.inputsGenerator.generateFormControl(this.previousEmployee),
-		);
+		this.formGroup.addControl('ex_employee', this.inputsGenerator.generateFormControl(this.previousEmployee));
 		this.formGroup.addControl('employee_id', this.inputsGenerator.generateFormControl(this.employeeId));
 	}
 }

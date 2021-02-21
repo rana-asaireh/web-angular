@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
@@ -19,6 +19,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { EducationLevel } from '@shared/models/education-levels.model';
 import { StudyMajor } from '@shared/models/study-majors.model';
 import { StudyMajorsService } from '../../../../admin/dropdown-values/study-majors/study-majors.service';
+import { generateDateObject } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-education-form',
@@ -30,6 +31,7 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 	@Input() experiencesLevels: ExperienceLevel[] = [];
 	@Input() fields: any;
 	@Input() sectionFormData: any;
+	educationsList: any = [];
 	fieldsList = [];
 	selectedCountryId = '';
 
@@ -152,10 +154,11 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 		public modalService: NgbModal,
 		public translateService: TranslateService,
 		private studyMajorsService: StudyMajorsService,
+		private ref: ChangeDetectorRef,
 	) {}
 
 	ngOnInit(): void {
-		this.initializeForm();
+		// this.initializeForm();
 		this.getCountriesList();
 		this.getEducationQualificationsList();
 		this.fillGradingSystemList();
@@ -167,6 +170,85 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 		// fill fields from the api
 		if (changes.fields.currentValue) {
 			this.fieldsList = changes.fields.currentValue;
+		}
+
+		// this.formGroup.get('education_information')?.setValue([]);
+
+		console.log(changes?.sectionFormData?.currentValue);
+
+		this.initializeForm();
+
+		// If no already saved data
+		// this.ref.detectChanges();
+		if (!changes?.sectionFormData?.currentValue) {
+			this.addNewForm();
+		} else {
+			console.log(changes?.sectionFormData?.currentValue);
+			console.log(this.educationForms.length);
+			changes?.sectionFormData?.currentValue?.value.map((item: any) => {
+				// in update case dont init more forms than number of already saved
+				if (this.educationForms.length < changes?.sectionFormData?.currentValue?.value?.length) {
+					this.addNewForm();
+				}
+
+				// if selected option not available in response page then push it
+				if (item.country) {
+					this.countryChanged({ id: item.country?._id });
+					this.country.options?.push({
+						id: this.country?.options.length,
+						key: item.country?._id,
+						value: item.country?.name,
+					});
+				}
+
+				if (item.city) {
+					this.city.options?.push({
+						id: this.city?.options.length,
+						key: item.city?._id,
+						value: item.city?.name,
+					});
+				}
+
+				if (item.field_of_study) {
+					this.fieldOfStudy.options?.push({
+						id: this.fieldOfStudy?.options.length,
+						key: item.field_of_study?._id,
+						value: item.field_of_study?.name,
+					});
+				}
+
+				if (item.educational_qualification) {
+					this.educationalQualification.options?.push({
+						id: this.educationalQualification?.options.length,
+						key: item.educational_qualification?._id,
+						value: item.educational_qualification?.name,
+					});
+				}
+
+				if (item.university_or_school) {
+					this.universityOrSchool.options?.push({
+						id: this.universityOrSchool?.options.length,
+						key: item.university_or_school?._id,
+						value: item.university_or_school?.name,
+					});
+				}
+
+				this.educationsList.push({
+					city: item.city?._id,
+					country: item.country?._id,
+					currently_studying: item.currently_studying,
+					educational_qualification: item.educational_qualification?._id,
+					end_date: generateDateObject(item.end_date),
+					field_of_study: item.field_of_study?._id,
+					grade: item.grade,
+					grading_system: item.grading_system,
+					start_date: generateDateObject(item.start_date),
+					university_or_school: item.university_or_school?._id,
+				});
+			});
+
+			this.ref.detectChanges();
+			this.educationForms.patchValue(this.educationsList);
 		}
 	}
 

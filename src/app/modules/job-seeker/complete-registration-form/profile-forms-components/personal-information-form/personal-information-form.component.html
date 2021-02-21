@@ -2,15 +2,15 @@
 	<div class="col-12 mb-4">
 		<hyr-previous-employee-form
 			[formGroup]="personalInformation"
-			*ngIf="checkFieldAvailable('are_you_an_ex_employee')"
+			*ngIf="checkFieldAvailable('ex_employee')"
 		></hyr-previous-employee-form>
 	</div>
 	<div
 		class="col-md-4 col-lg-3 my-2"
 		*ngFor="let field of fields"
-		[class.d-none]="field.name === 'are_you_an_ex_employee' || field.name === 'employee_id'"
+		[class.d-none]="field.name === 'ex_employee' || field.name === 'employee_id'"
 	>
-		<div *ngIf="field.name !== 'are_you_an_ex_employee' || field.name !== 'employee_id'">
+		<div *ngIf="field.name !== 'ex_employee' || field.name !== 'employee_id'">
 			<hyr-single-profile-field
 				[formGroup]="personalInformation"
 				[field]="field"

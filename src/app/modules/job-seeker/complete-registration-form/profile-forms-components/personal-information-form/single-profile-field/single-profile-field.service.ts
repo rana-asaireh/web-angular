@@ -30,6 +30,7 @@ export class SingleProfileFieldService {
 				key: fieldLabel,
 				label: 'job_seeker.' + fieldLabel,
 				value: '',
+				type: 'date',
 				validation: {
 					required: true,
 				},
@@ -39,6 +40,7 @@ export class SingleProfileFieldService {
 				key: fieldLabel,
 				label: 'job_seeker.' + fieldLabel,
 				value: '',
+				type: 'dropdown',
 				validation: {
 					required: true,
 				},

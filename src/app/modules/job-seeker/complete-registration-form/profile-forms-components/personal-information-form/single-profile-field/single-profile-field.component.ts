@@ -20,6 +20,7 @@ import { VisaStatusesService } from '../../../../../admin/dropdown-values/visa-s
 import { Country } from '@shared/models/countries-and-cities.model';
 import { VisaStatus } from '@shared/models/visa-status.model';
 import { MaritalStatus } from '@shared/models/marital.model';
+import { generateDateObject } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-single-profile-field',
@@ -43,7 +44,9 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 		validation: {},
 		type: '',
 		options: [],
-		config: {},
+		config: {
+			isDisabled: false,
+		},
 	};
 
 	constructor(
@@ -59,6 +62,7 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 	ngOnInit(): void {}
 
 	ngOnChanges(changes: SimpleChanges): void {
+		console.log(changes.field.currentValue.name);
 		// update cities when change selected country
 		if (changes?.selectedCountryId?.currentValue && this.fieldName === 'current_city_of_residence') {
 			this.getCitiesList(changes?.selectedCountryId?.currentValue);
@@ -68,9 +72,6 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 			this.fieldName = changes.field.currentValue.name;
 			this.inputSchema = this.singleRegistrationFieldService.generateInputFieldSchema(this.fieldName);
 			this.formGroup.addControl(this.fieldName, this.inputsGenerator.generateFormControl(this.inputSchema));
-
-			this.ref.detectChanges();
-			console.log(this.fieldName);
 
 			// filling dropdowns dynamically
 			if (changes.field.currentValue.name === 'current_country_of_residence') {
@@ -83,13 +84,46 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 				this.getCountriesList();
 			} else if (changes.field.currentValue.name === 'visa_status') {
 				this.getVisaStatusesList();
+			} else if (changes.field.currentValue.name === 'email' && this.inputSchema) {
+				//  this.inputSchema.config.isDisabled  = true;
 			}
 		}
 
 		// filling form data
 		if (changes?.sectionFormData?.currentValue) {
 			if (this.formGroup.controls[this.fieldName]) {
-				this.formGroup.controls[this.fieldName].patchValue(this.getFieldValue(this.fieldName));
+				this.ref.detectChanges();
+				if (this.getFieldValue(this.fieldName)) {
+					if (this.inputSchema.type === 'dropdown' && this.getFieldValue(this.fieldName)?._id) {
+						// if selected option not available in response page then push it
+						// if (changes.field.currentValue.name === 'current_country_of_residence' ||
+						//     changes.field.currentValue.name === 'current_city_of_residence' ||
+						//   changes.field.currentValue.name === 'nationality') {
+						//
+						// }
+
+						this.inputSchema.options?.push({
+							id: this.inputSchema?.options.length,
+							key: this.getFieldValue(this.fieldName)?._id,
+							value: this.getFieldValue(this.fieldName)?.name,
+						});
+
+						if (changes.field.currentValue.name === 'current_country_of_residence') {
+							this.dropDownChanged({
+								input: { key: 'current_country_of_residence' },
+								id: this.getFieldValue(this.fieldName)?._id,
+							});
+						}
+
+						this.formGroup.controls[this.fieldName].patchValue(this.getFieldValue(this.fieldName)._id);
+					} else if (this.inputSchema.type === 'date') {
+						this.formGroup.controls[this.fieldName].patchValue(
+							generateDateObject(this.getFieldValue(this.fieldName)),
+						);
+					} else {
+						this.formGroup.controls[this.fieldName].patchValue(this.getFieldValue(this.fieldName));
+					}
+				}
 			}
 		}
 	}

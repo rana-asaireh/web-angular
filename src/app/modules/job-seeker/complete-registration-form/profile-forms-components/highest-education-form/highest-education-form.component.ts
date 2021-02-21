@@ -1,7 +1,7 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnChanges, OnInit } from '@angular/core';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
-import { FormGroup } from '@angular/forms';
+import { FormControl, FormGroup } from '@angular/forms';
 import { EducationLevelsService } from '../../../../admin/dropdown-values/education-levels/education-levels.service';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { EducationLevel } from '@shared/models/education-levels.model';
@@ -11,7 +11,7 @@ import { EducationLevel } from '@shared/models/education-levels.model';
 	templateUrl: './highest-education-form.component.html',
 	styleUrls: ['./highest-education-form.component.scss'],
 })
-export class HighestEducationFormComponent implements OnInit {
+export class HighestEducationFormComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() sectionFormData: any;
 	highestEducation: InputBase<string> = new Dropdown({
@@ -27,14 +27,28 @@ export class HighestEducationFormComponent implements OnInit {
 			required: true,
 		},
 	});
+
 	constructor(
 		private educationLevelsService: EducationLevelsService,
 		private inputsGenerator: InputsGeneratorService,
+		private ref: ChangeDetectorRef,
 	) {}
 
 	ngOnInit(): void {
-		this.formGroup.addControl('highest_education', this.inputsGenerator.generateFormControl(this.highestEducation));
 		this.getEducationQualificationsList();
+	}
+
+	ngOnChanges(): void {
+		this.formGroup.addControl('highest_education', this.inputsGenerator.generateFormControl(this.highestEducation));
+
+		if (this.getFieldValue('highest_education')?._id) {
+			this.ref.detectChanges();
+			this.highestEducationControl.patchValue(this.getFieldValue('highest_education')._id);
+		}
+	}
+
+	get highestEducationControl(): FormControl {
+		return this.formGroup.get('highest_education') as FormControl;
 	}
 
 	getEducationQualificationsList(searchQuery: any = ''): void {
@@ -53,5 +67,15 @@ export class HighestEducationFormComponent implements OnInit {
 				value: educationalQualification.name,
 			};
 		});
+	}
+
+	getFieldValue(fieldName: string): any {
+		console.log(this.sectionFormData);
+		const fieldData = this.sectionFormData.filter((field: any) => field.name === fieldName);
+
+		if (fieldData) {
+			return fieldData[0]?.value;
+		}
+		return '';
 	}
 }

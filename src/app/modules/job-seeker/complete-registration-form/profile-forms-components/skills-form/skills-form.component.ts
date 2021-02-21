@@ -1,4 +1,13 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import {
+	ChangeDetectorRef,
+	Component,
+	EventEmitter,
+	Input,
+	OnChanges,
+	OnInit,
+	Output,
+	SimpleChanges,
+} from '@angular/core';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
@@ -12,9 +21,10 @@ import { SkillsService } from '../../../../admin/dropdown-values/skills/skills.s
 	templateUrl: './skills-form.component.html',
 	styleUrls: ['./skills-form.component.scss'],
 })
-export class SkillsFormComponent implements OnInit {
+export class SkillsFormComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() sectionFormData: any;
+	skillsList: any = [];
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Input() JobSeekerSkills: JobSeekerSkill[] = [
 		{
@@ -48,21 +58,62 @@ export class SkillsFormComponent implements OnInit {
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
 		private skillsService: SkillsService,
+		private ref: ChangeDetectorRef,
 	) {}
 
 	ngOnInit(): void {
-		this.formGroup.addControl(
-			'skills',
-			this.fb.array(
-				this.JobSeekerSkills.map(() => {
-					return new FormGroup({
-						skill: this.inputsGenerator.generateFormControl(this.skill),
-					});
-				}),
-			),
-		);
+		// this.formGroup.addControl(
+		// 	'skills',
+		// 	this.fb.array(
+		// 		this.JobSeekerSkills.map(() => {
+		// 			return new FormGroup({
+		// 				skill: this.inputsGenerator.generateFormControl(this.skill),
+		// 			});
+		// 		}),
+		// 	),
+		// );
 
 		this.getSkillsList();
+	}
+
+	ngOnChanges(changes: SimpleChanges): void {
+		console.log(changes?.sectionFormData?.currentValue);
+
+		// If no already saved skills
+		if (!changes?.sectionFormData?.currentValue) {
+			this.formGroup.addControl(
+				'skills',
+				this.fb.array(
+					this.JobSeekerSkills.map(() => {
+						return new FormGroup({
+							skill: this.inputsGenerator.generateFormControl(this.skill),
+						});
+					}),
+				),
+			);
+		} else {
+			this.formGroup.addControl(
+				'skills',
+				this.fb.array(
+					changes?.sectionFormData?.currentValue?.value.map((item: any) => {
+						console.log(item);
+						this.skill?.options?.push({
+							id: this.skill?.options.length,
+							key: item.skill._id,
+							value: item.skill.name,
+						});
+
+						this.skillsList.push({ skill: item.skill._id, level: item.level });
+						return new FormGroup({
+							skill: this.inputsGenerator.generateFormControl(this.skill),
+						});
+					}),
+				),
+			);
+
+			this.ref.detectChanges();
+			this.skills.patchValue(this.skillsList);
+		}
 	}
 
 	get skills(): FormArray {

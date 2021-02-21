@@ -11,8 +11,7 @@ import { FormGroup } from '@angular/forms';
 })
 export class CompleteRegistrationFormService {
 	constructor(private http: HttpClient) {}
-	arr: any = [];
-	obj: any = {};
+	stepSectionsValues: any = {};
 	/**
 	 * get complete signup form schema
 	 * @return Observable
@@ -30,29 +29,26 @@ export class CompleteRegistrationFormService {
 	 * @return Observable
 	 */
 	getFormValues(order: number): Observable<any> {
-		this.arr = [];
 		return this.http.get(`${apiPaths.jobSeeker.getCompleteSignupValues}/${order + 1}`).pipe(
 			map((data: any) => {
 				data.sections.map((section: any) => {
-					// this.arr.push({[section.label]: section.fields})
-					this.obj[section.label] = section.fields;
-					// return {
-					// 	[section.label]: section.fields
-					// }
+					if (section.value) {
+						section.fields.value = section.value;
+					}
+					this.stepSectionsValues[section.label] = section.fields;
 				});
-				return this.obj;
+				console.log(this.stepSectionsValues);
+				console.log(data);
+				return { sectionSchema: data, stepSectionsValues: this.stepSectionsValues };
 			}),
 		);
 	}
 
 	// generate complete registration payload dynamically
-	generatePayload(step: any, formGroup: FormGroup): any {
-		console.log(step);
+	generatePayload(sections: any, formGroup: FormGroup, activeStep: number): any {
 		const schema = {
-			order: step.order,
-			sections: step.sections.map((section: any): any => {
-				console.log(section.fields);
-				console.log(section.label);
+			order: activeStep + 1,
+			sections: sections.map((section: any): any => {
 				if (section.label === 'languages' || section.label === 'skills') {
 					return {
 						name: section.label,
@@ -64,7 +60,6 @@ export class CompleteRegistrationFormService {
 							name: section.label,
 							fields: {
 								education_information: formGroup.value[section.label].map((education: any) => {
-									console.log(education);
 									if (!education.currently_studying) {
 										education.currently_studying = false;
 									}
@@ -83,8 +78,8 @@ export class CompleteRegistrationFormService {
 							name: section.label,
 							fields: {
 								work_experiences: formGroup.value[section.label].map((experience: any) => {
-									if (!experience.to_date) {
-										experience.to_date = false;
+									if (!experience.currently_working) {
+										experience.currently_working = false;
 									}
 									if (experience.start_date) {
 										console.log('in start date');
@@ -106,8 +101,6 @@ export class CompleteRegistrationFormService {
 							if (section.label === 'driving_license') {
 								return { driving_license: formGroup.value[section.label] === 'yes' };
 							} else if (section.label === 'highest_education') {
-								console.log(section.label);
-								console.log(formGroup.value[section.label]);
 								return { [section.label]: formGroup.value[section.label] };
 							} else {
 								if (field.name === 'date_of_birth') {
@@ -115,14 +108,9 @@ export class CompleteRegistrationFormService {
 										formGroup.value[section.label][field.name],
 									);
 								} else if (field.name === 'mobile_number') {
-									console.log(formGroup.value[section.label][field.name].internationalNumber);
-									console.log(formGroup.value[section.label]);
 									formGroup.value[section.label][field.name] =
 										formGroup.value[section.label][field.name].internationalNumber;
-								} else if (
-									field.name === 'do_you_have_prior_work_experience' ||
-									field.name === 'are_you_an_ex_employee'
-								) {
+								} else if (field.name === 'prior_work_experience' || field.name === 'ex_employee') {
 									formGroup.value[section.label][field.name] =
 										formGroup.value[section.label][field.name] === 'yes';
 								}

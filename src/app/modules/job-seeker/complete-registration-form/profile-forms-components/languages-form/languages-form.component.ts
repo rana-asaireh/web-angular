@@ -68,48 +68,11 @@ export class LanguagesFormComponent implements OnInit, OnChanges {
 		this.getLanguagesList();
 	}
 
-	// build and populate update form with data
-	// populateOrgStructureFormData(changes): void {
-	//
-	// 	this.formGroup.addControl(
-	// 		'languages',
-	// 		this.fb.array(
-	// 			changes?.sectionFormData?.currentValue.map(() => {
-	// 				return new FormGroup({
-	// 					language: this.inputsGenerator.generateFormControl(this.language),
-	// 				});
-	// 			}),
-	// 		),
-	// 	);
-	//
-	// 	// this.formGroup.controls.orgLevelsCounter.patchValue(this.levels.length);
-	// 	// this.levels.patchValue(this.orgItemDetails.levels);
-	// }
-
 	ngOnChanges(changes: SimpleChanges): void {
-		console.log(this.languages);
+		console.log(changes?.sectionFormData?.currentValue);
 
-		if (changes?.sectionFormData?.currentValue) {
-			console.log(this.formGroup.controls.languages);
-			console.log(changes?.sectionFormData?.currentValue);
-
-			// this.removeLanguage(0);
-			// this.ref.detectChanges();
-
-			setTimeout(() => {
-				changes?.sectionFormData?.currentValue.map((item: any) => {
-					this.addNewLanguage();
-
-					console.log(item);
-					this.languagesList.push({ language: item.value.language._id, level: item.value.level });
-					if (this.formGroup.controls.languages) {
-					}
-				});
-
-				console.log(this.languagesList);
-				this.languages.patchValue(this.languagesList);
-			}, 2000);
-		} else {
+		// If no already saved languages
+		if (!changes?.sectionFormData?.currentValue) {
 			this.formGroup.addControl(
 				'languages',
 				this.fb.array(
@@ -120,6 +83,27 @@ export class LanguagesFormComponent implements OnInit, OnChanges {
 					}),
 				),
 			);
+		} else {
+			this.formGroup.addControl(
+				'languages',
+				this.fb.array(
+					changes?.sectionFormData?.currentValue?.value.map((item: any) => {
+						this.language?.options?.push({
+							id: this.language?.options.length,
+							key: item.language._id,
+							value: item.language.name,
+						});
+
+						this.languagesList.push({ language: item.language._id, level: item.level });
+						return new FormGroup({
+							language: this.inputsGenerator.generateFormControl(this.language),
+						});
+					}),
+				),
+			);
+
+			this.ref.detectChanges();
+			this.languages.patchValue(this.languagesList);
 		}
 	}
 
@@ -128,6 +112,7 @@ export class LanguagesFormComponent implements OnInit, OnChanges {
 	}
 
 	getLanguagesList(searchQuery: any = ''): void {
+		console.log(searchQuery);
 		this.languagesService
 			.getLanguagesList({ name: searchQuery?.data?.term }, 'jobseeker')
 			.subscribe((data: any) => {
@@ -137,6 +122,7 @@ export class LanguagesFormComponent implements OnInit, OnChanges {
 
 	fillLanguagesList(languagesList: Language[]): void {
 		this.ref.detectChanges();
+		console.log(this.languagesList);
 		this.language.options = languagesList.map((language, index) => {
 			return {
 				id: index,
@@ -151,15 +137,11 @@ export class LanguagesFormComponent implements OnInit, OnChanges {
 	}
 
 	addNewLanguage(): void {
-		console.log(this.languagesList.length);
-		console.log(this.languages.length);
-		if (this.languages.length < 3) {
-			this.languages.push(
-				new FormGroup({
-					language: this.inputsGenerator.generateFormControl(this.language),
-				}),
-			);
-		}
+		this.languages.push(
+			new FormGroup({
+				language: this.inputsGenerator.generateFormControl(this.language),
+			}),
+		);
 	}
 
 	removeLanguage(index: number): void {

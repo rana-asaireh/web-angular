@@ -1,9 +1,9 @@
 <div class="mt-3">
-	<div *ngIf="checkFieldAvailable('do_you_have_prior_work_experience')">
+	<div *ngIf="checkFieldAvailable('prior_work_experience')">
 		<label class="w-100">
-			<span class="text-headings">{{ 'job_seeker.do_you_have_prior_experience' | translate }} </span>
+			<span class="text-headings">{{ 'job_seeker.prior_work_experience' | translate }} </span>
 		</label>
-		<div class="d-flex flex-row">
+		<form class="d-flex flex-row">
 			<hyr-form-input
 				[input]="priorExperience"
 				[form]="professionalExperiencesForms"
@@ -16,7 +16,7 @@
 				fGroupName="priorExperienceNo"
 				controlName="no"
 			></hyr-form-input>
-		</div>
+		</form>
 	</div>
 
 	<div class="row">

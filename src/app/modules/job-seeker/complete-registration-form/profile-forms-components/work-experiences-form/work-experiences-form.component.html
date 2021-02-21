@@ -9,7 +9,12 @@
 		"
 	>
 		<div class="position-absolute remove-btn" *ngIf="workExperiencesForms.controls.length > 1">
-			<hyr-button icon="close" classes="text-danger px-1" (clicked)="removeWorkExperience(index)"></hyr-button>
+			<hyr-button
+				type="button"
+				icon="close"
+				classes="text-danger px-1"
+				(clicked)="removeWorkExperience(index)"
+			></hyr-button>
 		</div>
 		<div class="col-md-4 col-lg-3 my-2">
 			<hyr-form-input [controlName]="'company'" [input]="companyName" [form]="workExperiencesFormGroup(index)">
@@ -53,17 +58,19 @@
 		</div>
 		<div
 			class="col-md-4 col-lg-3 my-2"
-			[class.d-none]="workExperiencesFormGroup(index).controls.to_date.value || !checkFieldAvailable('end_date')"
+			[class.d-none]="
+				workExperiencesFormGroup(index).controls.currently_working.value || !checkFieldAvailable('end_date')
+			"
 		>
 			<hyr-form-input [input]="endDate" [controlName]="'end_date'" [form]="workExperiencesFormGroup(index)">
 			</hyr-form-input>
 		</div>
-		<div class="col-md-4 col-lg-3 my-2 align-self-end" *ngIf="checkFieldAvailable('to_date')">
+		<div class="col-md-4 col-lg-3 my-2 align-self-end" *ngIf="checkFieldAvailable('currently_working')">
 			<hyr-form-input
-				[input]="toDate"
-				[controlName]="'to_date'"
+				[input]="currentlyWorking"
+				[controlName]="'currently_working'"
 				[form]="workExperiencesFormGroup(index)"
-				(checkboxUpdated)="toDateUpdated(index)"
+				(checkboxUpdated)="currentlyWorkingUpdated(index)"
 			>
 			</hyr-form-input>
 		</div>
