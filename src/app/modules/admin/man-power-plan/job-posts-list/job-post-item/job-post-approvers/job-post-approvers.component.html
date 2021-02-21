@@ -1,9 +1,6 @@
 <div class="h-100 text-headings fs-14 border-right wrapper">
-	<div *ngFor="let approver of approvers; index as ii">
-		<div
-			*ngFor="let admin of approver.admins; index as i"
-			class="m-2 d-flex justify-content-between align-items-center"
-		>
+	<div *ngFor="let approver of approvers">
+		<div *ngFor="let admin of approver.admins" class="m-2 d-flex justify-content-between align-items-center">
 			<div>
 				<div class="text-headings font-weight-bold mb-1 apprCount">
 					{{ 'man_power_plan.approver' | translate }}

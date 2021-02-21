@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { TranslateModule } from '@ngx-translate/core';
 import { JobPostApproversComponent } from './job-post-approvers.component';
 
 describe('JobPostApproversComponent', () => {
@@ -9,6 +9,7 @@ describe('JobPostApproversComponent', () => {
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
 			declarations: [JobPostApproversComponent],
+			imports: [TranslateModule.forRoot()],
 		}).compileComponents();
 	});
 
