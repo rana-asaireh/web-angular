@@ -15,6 +15,45 @@ import { JobPostListService } from '../job-post-list.service';
 })
 export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 	@Input() orgStructId = '';
+	@Input() sections = [
+		{
+			title: 'level1',
+			children: [
+				{
+					name: 'unit 1',
+					id: '1',
+				},
+				{
+					name: 'unit 2',
+					id: '2',
+				},
+				{
+					name: 'unit 3',
+					id: '3',
+				},
+				{
+					name: 'unit 4',
+					id: '4',
+				},
+				{
+					name: 'unit 5',
+					id: '5',
+				},
+				{
+					name: 'unit 6',
+					id: '6',
+				},
+			],
+		},
+		{
+			title: 'Status',
+			isStatus: true,
+			children: [
+				{ name: 'Requested - Pending', id: 1 },
+				{ name: 'Requested - Approved', id: 2 },
+			],
+		},
+	];
 	@Output() formSubmitted = new EventEmitter<any>();
 
 	formData: any = {
@@ -267,5 +306,9 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 		const dateFromObj = new Date(dateFrom?.year, dateFrom?.month, dateFrom?.day);
 		const dateToObj = new Date(dateTo?.year, dateTo?.month, dateTo?.day);
 		return dateToObj < dateFromObj;
+	}
+
+	filterChanged(): void {
+		console.log(this.formGroup.value);
 	}
 }
