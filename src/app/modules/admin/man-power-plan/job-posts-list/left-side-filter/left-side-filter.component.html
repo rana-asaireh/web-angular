@@ -1,6 +1,10 @@
 <div class="w-100 d-flex flex-column border">
 	<div class="d-flex justify-content-center align-items-center p-3">
-		<hyr-search-bar class="" [hideFilter]="true" (queryFieldChange)="queryFieldChanged($event)"></hyr-search-bar>
+		<hyr-search-bar
+			[hideFilter]="true"
+			(queryFieldChange)="queryFieldChanged()"
+			[form]="searchbarForm"
+		></hyr-search-bar>
 	</div>
 
 	<form (ngSubmit)="onSubmit()" [formGroup]="formGroup">

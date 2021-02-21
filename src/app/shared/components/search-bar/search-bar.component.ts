@@ -20,7 +20,7 @@ export class SearchBarComponent implements OnInit {
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() queryFieldChange = new EventEmitter<any>();
 
-	form: FormGroup = new FormGroup({});
+	@Input() form: FormGroup = new FormGroup({});
 	formData = {};
 
 	query: InputBase<string> = new TextBox({
@@ -67,14 +67,7 @@ export class SearchBarComponent implements OnInit {
 	constructor(private inputsGenerator: InputsGeneratorService, public translateService: TranslateService) {}
 
 	ngOnInit(): void {
-		const formInputs = [this.query, this.filter];
-		if (this.showRangeFrom) {
-			formInputs.push(this.rangeFrom);
-		}
-		if (this.showRangeTo) {
-			formInputs.push(this.rangeTo);
-		}
-		this.form = this.inputsGenerator.generateFormGroup(formInputs);
+		this.addFormInputs();
 		this.query.label = this.translateService.instant('others.shared.search_bar.label');
 		this.filter.options = this.filter?.options?.map((item: any) => {
 			item.value = `settings.admin.status.${item.key}`;
@@ -96,5 +89,16 @@ export class SearchBarComponent implements OnInit {
 
 	queryFieldChanged(event: any): void {
 		this.queryFieldChange.emit(event);
+	}
+
+	addFormInputs(): void {
+		this.form.addControl('query', this.inputsGenerator.generateFormControl(this.query));
+		this.form.addControl('filter', this.inputsGenerator.generateFormControl(this.filter));
+		if (this.showRangeFrom) {
+			this.form.addControl('rangeFrom', this.inputsGenerator.generateFormControl(this.rangeFrom));
+		}
+		if (this.showRangeTo) {
+			this.form.addControl('rangeTo', this.inputsGenerator.generateFormControl(this.rangeTo));
+		}
 	}
 }

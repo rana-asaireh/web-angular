@@ -50,6 +50,7 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 	];
 	@Output() formSubmitted = new EventEmitter<any>();
 	formGroup: FormGroup = new FormGroup({});
+	searchbarForm: FormGroup = new FormGroup({});
 
 	datePublishedFrom = new Datepicker({
 		key: 'datePublishedFrom',
@@ -86,19 +87,15 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 		this.formGroup.addControl('datePublishedTo', this.inputsGenerator.generateFormControl(this.datePublishedTo));
 	}
 
-	queryFieldChanged(event: any): void {
+	queryFieldChanged(): void {
 		// this.formData.name = event.control.value;
-		console.log(event);
+		// console.log(event);
+		console.log(this.searchbarForm.value);
 	}
 
 	onSubmit(): void {
-		// this.formData.levels = {};
-		// this.formData.statuses = [];
-		// this.formData.date = { from: '', to: '' };
-		// this.addSelectedStatuses();
-		// this.addDatePublished();
-		// this.addLevels();
-		// this.formSubmitted.emit(this.formData);
+		console.log(this.formGroup.value);
+		this.formSubmitted.emit(this.formGroup.value);
 	}
 
 	// addDatePublished(): void {
