@@ -8,6 +8,7 @@ import { ExperienceLevelsService } from 'src/app/modules/admin/dropdown-values/e
 import { FunctionalAreasService } from 'src/app/modules/admin/dropdown-values/functional-area/functional-areas.service';
 import { GendersService } from 'src/app/modules/admin/dropdown-values/genders/genders.service';
 import { LanguagesService } from 'src/app/modules/admin/dropdown-values/languages/languages.service';
+import { MaritalStatusesService } from 'src/app/modules/admin/dropdown-values/marital-status/marital-statuses.service';
 import { SectorsService } from 'src/app/modules/admin/dropdown-values/sectors/sectors.service';
 import { SkillsService } from 'src/app/modules/admin/dropdown-values/skills/skills.service';
 import { VisaStatusesService } from 'src/app/modules/admin/dropdown-values/visa-status/visa-statuses.service';
@@ -175,7 +176,7 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 			// its important to define options here so the field take it when you edit on it
 			options: [],
 			dropDownSearch: (event: any) => {
-				this.loadVisaStatus(event.data.term);
+				this.loadMartialStatuses(event.data.term);
 			},
 			configs: {
 				multiple: true,
@@ -195,6 +196,7 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 		private languagesService: LanguagesService,
 		private visaStatusesService: VisaStatusesService,
 		private gendersService: GendersService,
+		private martialStatusService: MaritalStatusesService,
 	) {}
 
 	ngOnInit(): void {
@@ -208,6 +210,7 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 		this.loadLanguages();
 		this.loadVisaStatus();
 		this.loadGender();
+		this.loadMartialStatuses();
 	}
 
 	loadCountries(fieldName: string, term?: string): void {
@@ -274,6 +277,13 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 			.getVisaStatusesList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
 			.subscribe(response => {
 				this.populateDropdownValues(response, 'visaStatus');
+			});
+	}
+	loadMartialStatuses(term?: string): void {
+		this.martialStatusService
+			.getMaritalStatusesList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+			.subscribe(response => {
+				this.populateDropdownValues(response, 'martialStatus');
 			});
 	}
 	populateDropdownValues(response: any, fieldName: string): void {
