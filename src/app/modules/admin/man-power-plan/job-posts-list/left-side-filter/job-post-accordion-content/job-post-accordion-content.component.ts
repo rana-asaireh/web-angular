@@ -1,16 +1,17 @@
 import { Component, OnInit, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
+import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 
 @Component({
-	selector: 'hyr-accordion-content',
-	templateUrl: './accordion-content.component.html',
-	styleUrls: ['./accordion-content.component.scss'],
+	selector: 'hyr-job-post-accordion-content',
+	templateUrl: './job-post-accordion-content.component.html',
+	styleUrls: ['./job-post-accordion-content.component.scss'],
 })
-export class AccordionContentComponent implements OnInit, OnChanges {
+export class JobPostAccordionContentComponent implements OnInit, OnChanges {
 	itemLimit = 5;
 	@Input() inputData: any;
 	@Input() form: FormGroup = new FormGroup({});
-	@Input() checkboxes: any[] = [];
+	@Input() checkboxes: Checkbox[] = [];
 	@Input() isStatus = false;
 	showMore = false;
 	statusInfo: any[] = [];
@@ -24,14 +25,14 @@ export class AccordionContentComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {}
 
-	showOrHide(index: number): boolean {
+	expandCollabseSection(index: number): boolean {
 		if (index < this.itemLimit || this.showMore) {
 			return true;
 		}
 		return false;
 	}
 
-	changeDisplay(): void {
+	toggleShowMore(): void {
 		this.showMore = !this.showMore;
 	}
 

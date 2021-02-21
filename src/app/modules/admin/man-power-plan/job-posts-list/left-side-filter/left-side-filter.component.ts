@@ -14,7 +14,7 @@ import { JobPostListService } from '../job-post-list.service';
 	styleUrls: ['./left-side-filter.component.scss'],
 })
 export class LeftSideFilterComponent implements OnInit, AfterViewInit {
-	@Input() orgStructId = '';
+	@Input() orgStructId = '6023ba10242daa0049bfccec';
 	@Output() formSubmitted = new EventEmitter<any>();
 
 	formData: any = {
@@ -34,7 +34,6 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 
 	datePublishedFrom = new Datepicker({
 		key: 'datePublishedFrom',
-		value: '',
 		label: 'settings.man_power_plan_search.from',
 		config: {
 			hideTopLabel: true,
@@ -43,7 +42,6 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 	});
 	datePublishedTo = new Datepicker({
 		key: 'datePublishedTo',
-		value: '',
 		label: 'settings.man_power_plan_search.to',
 		validation: {},
 		config: {
@@ -115,18 +113,18 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 
 	initFormGroupForLevel(levelId: string): void {
 		const formGroup = new FormGroup({});
-		const allCheckbox = new Checkbox({
-			key: 'all',
+		const selectAllCheckbox = new Checkbox({
+			key: 'selectAll',
 			label: '',
 			value: false,
 			config: {
 				hideTopLabel: true,
 			},
 		});
-		formGroup.addControl('all', this.inputsGenerator.generateFormControl(allCheckbox));
+		formGroup.addControl('selectAll', this.inputsGenerator.generateFormControl(selectAllCheckbox));
 		this.levelGroup.addControl(levelId, formGroup);
 		const checkboxArr: Checkbox[] = [];
-		checkboxArr.push(allCheckbox);
+		checkboxArr.push(selectAllCheckbox);
 		this.unitCheckboxes.push(checkboxArr);
 	}
 
@@ -159,16 +157,16 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 	}
 
 	generateStatusCheckboxes(): void {
-		const allCheckbox = new Checkbox({
-			key: 'all',
+		const selectAllCheckbox = new Checkbox({
+			key: 'selectAll',
 			label: '',
 			value: false,
 			config: {
 				hideTopLabel: true,
 			},
 		});
-		this.statusCheckboxes.push(allCheckbox);
-		this.statusGroup.addControl('all', this.inputsGenerator.generateFormControl(allCheckbox));
+		this.statusCheckboxes.push(selectAllCheckbox);
+		this.statusGroup.addControl('selectAll', this.inputsGenerator.generateFormControl(selectAllCheckbox));
 		for (const statusObj of this.statuses) {
 			const checkbox = new Checkbox({
 				key: statusObj._id,
@@ -195,8 +193,8 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 
 	addSelectedStatuses(): void {
 		const values = this.statusGroup.value;
-		const all = 'all';
-		if (values[all] === true) {
+		const selectAll = 'selectAll';
+		if (values[selectAll]) {
 			for (const statusObj of this.statuses) {
 				this.formData.statuses.push(statusObj._id);
 			}
@@ -204,7 +202,7 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 		}
 
 		for (const statusObj of this.statuses) {
-			if (values[statusObj._id] === true) {
+			if (values[statusObj._id]) {
 				this.formData.statuses.push(statusObj._id);
 			}
 		}
@@ -220,12 +218,12 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 	}
 
 	addLevels(): void {
-		const all = 'all';
+		const selectAll = 'selectAll';
 		for (const level of this.levels) {
 			this.formData.levels[level.id] = [];
 		}
 		for (const levelId of Object.keys(this.levelGroup.value)) {
-			if (this.levelGroup.value[levelId][all] === true) {
+			if (this.levelGroup.value[levelId][selectAll] === true) {
 				this.addAllUnits(levelId);
 				continue;
 			}

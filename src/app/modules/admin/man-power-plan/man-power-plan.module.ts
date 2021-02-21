@@ -12,7 +12,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { ExtraDetailsFieldsComponent } from './job-posts-list/job-post-submit-form/extra-details-fields/extra-details-fields.component';
 import { JobPostFieldComponent } from './job-posts-list/job-post-submit-form/job-post-field/job-post-field.component';
 import { AccordionModule } from 'ngx-bootstrap/accordion';
-import { AccordionContentComponent } from './job-posts-list/left-side-filter/accordion-content/accordion-content.component';
+import { JobPostAccordionContentComponent } from './job-posts-list/left-side-filter/job-post-accordion-content/job-post-accordion-content.component';
 
 @NgModule({
 	declarations: [
@@ -22,7 +22,7 @@ import { AccordionContentComponent } from './job-posts-list/left-side-filter/acc
 		JobPostSubmitComponent,
 		ExtraDetailsFieldsComponent,
 		JobPostFieldComponent,
-		AccordionContentComponent,
+		JobPostAccordionContentComponent,
 	],
 	imports: [
 		CommonModule,

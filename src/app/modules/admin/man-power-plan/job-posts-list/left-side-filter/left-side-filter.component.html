@@ -9,12 +9,12 @@
 				<div class="text-headings text-capitalize font-weight-bold" accordion-heading>
 					{{ level.name }}
 				</div>
-				<hyr-accordion-content
+				<hyr-job-post-accordion-content
 					[inputData]="level.units"
 					[form]="getLevelFormGroup(level.id)"
 					[checkboxes]="unitCheckboxes[levelIndex]"
 				>
-				</hyr-accordion-content>
+				</hyr-job-post-accordion-content>
 			</accordion-group>
 
 			<accordion-group [panelClass]="'bg-white'">
@@ -37,13 +37,13 @@
 				<div class="text-headings text-capitalize font-weight-bold" accordion-heading>
 					{{ 'settings.man_power_plan_search.status' | translate }}
 				</div>
-				<hyr-accordion-content
+				<hyr-job-post-accordion-content
 					[inputData]="statuses"
 					[form]="statusGroup"
 					[checkboxes]="statusCheckboxes"
 					[isStatus]="true"
 				>
-				</hyr-accordion-content>
+				</hyr-job-post-accordion-content>
 			</accordion-group>
 		</accordion>
 
