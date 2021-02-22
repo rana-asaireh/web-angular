@@ -12,6 +12,7 @@ import { FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { TranslateService } from '@ngx-translate/core';
+import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 
 @Component({
 	selector: 'hyr-job-posts-list',
@@ -31,6 +32,31 @@ export class JobPostsListComponent implements OnInit {
 	selectedOrgStructId = '';
 	sections: any[] = [];
 
+	jobRequisitionType = new Dropdown({
+		key: 'jobRequisitionType',
+		label: '',
+		options: [
+			{ id: 0, key: 'sent', value: 'man_power_plan.sent' },
+			{ id: 0, key: 'received', value: 'man_power_plan.received' },
+		],
+	});
+	selectFirstPage = new Checkbox({
+		key: 'selectFirstPage',
+		label: '',
+		value: false,
+		config: {
+			hideTopLabel: true,
+		},
+	});
+	selectAllPages = new Checkbox({
+		key: 'selectAllPages',
+		label: '',
+		value: false,
+		config: {
+			hideTopLabel: true,
+		},
+	});
+
 	constructor(
 		private modalService: NgbModal,
 		private activatedRoute: ActivatedRoute,
@@ -49,6 +75,9 @@ export class JobPostsListComponent implements OnInit {
 				this.openJobPostSubmit();
 			}
 		});
+		this.form.addControl('jobRequisitionType', this.inputsGenerator.generateFormControl(this.jobRequisitionType));
+		this.form.addControl('selectFirstPage', this.inputsGenerator.generateFormControl(this.selectFirstPage));
+		this.form.addControl('selectAllPages', this.inputsGenerator.generateFormControl(this.selectAllPages));
 		this.loadPosts();
 		this.loadUserOrgStructures();
 	}
@@ -225,6 +254,10 @@ export class JobPostsListComponent implements OnInit {
 	}
 
 	formSubmitted(event: any): void {
+		console.log(event);
+	}
+
+	jobRequisitionTypeChange(event: any): void {
 		console.log(event);
 	}
 }

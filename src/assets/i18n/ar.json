@@ -361,6 +361,10 @@
 		"no_of_vacancies_closed": "عدد الوظائف المغلقة",
     	"no_of_vacancies_remaining": "عدد الوظائف المتبقية",
 		"reason_for_rejection": "سبب الرفض؟",
-		"request_again": "اطلب مرة أخرى"
+		"request_again": "اطلب مرة أخرى",
+		"sent": "مرسَل",
+		"received": "مستَلَم",
+		"select_first_page": "حدد الصفحة الأولى",
+		"select_all_pages": "حدد كافة الصفحات"
 	}
 }

@@ -424,6 +424,10 @@
 		"no_of_vacancies_closed": "No. Of Vacancies Closed",
     	"no_of_vacancies_remaining": "No. Of Vacancies Remaining",
 		"reason_for_rejection": "Reason for Rejection?",
-		"request_again": "Request Again"
+		"request_again": "Request Again",
+		"sent": "Sent",
+		"received": "Received",
+		"select_first_page": "Select first page",
+		"select_all_pages": "Select all pages"
 	}
 }
