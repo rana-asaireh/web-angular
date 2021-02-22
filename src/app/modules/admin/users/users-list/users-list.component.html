@@ -17,11 +17,11 @@
 	</div>
 
 	<hyr-alert *ngIf="alertMessage" [alertType]="alertType" [message]="alertMessage" class=""></hyr-alert>
-	<div *ngIf="!usersList || !usersList.docs" class="d-flex align-items-center justify-content-center h-100">
+	<div *ngIf="!usersList || !usersList.docs" class="d-flex align-items-center justify-content-center h-100 bg-white">
 		<div class="create-user align-middle text-center">
 			<div class="create-user-section">
 				<div class="material-icons fs-65 text-primary">people</div>
-				<div class="create-user-label text-capitalize fs-25 mb-3">
+				<div class="create-user-label text-capitalize fs-20 mb-3">
 					{{ 'settings.admin.users.create_label' | translate }}
 				</div>
 			</div>

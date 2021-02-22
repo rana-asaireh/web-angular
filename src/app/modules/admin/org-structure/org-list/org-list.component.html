@@ -15,8 +15,10 @@
 		</div>
 	</div>
 	<div *ngIf="organizationList.docs.length || searchQuery.name" class="h-100 d-flex flex-column">
-		<div class="page-head">
-			<h2 class="fs-20 text-headings m-0">{{ 'settings.org_structure.project_based_structure' | translate }}</h2>
+		<div class="page-head d-block d-md-flex">
+			<h2 class="fs-20 text-headings mb-2 mb-md-0">
+				{{ 'settings.org_structure.project_based_structure' | translate }}
+			</h2>
 			<div class="d-flex flex-column flex-md-row">
 				<hyr-search-bar
 					class="mr-1"
@@ -25,7 +27,7 @@
 					(formSubmitted)="submitSearch($event)"
 				></hyr-search-bar>
 				<hyr-button
-					classes="btn-primary"
+					classes="btn-primary mt-2 mt-md-0"
 					routerLink="./create"
 					label="settings.org_structure.create_new_org_structure"
 					*ngIf="canCreate"
