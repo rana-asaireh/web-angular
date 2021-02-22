@@ -1,38 +1,37 @@
-<div class="w-100 d-flex flex-column border">
-	<form (ngSubmit)="onSubmit()" [formGroup]="formGroup">
+<div class="w-100 d-flex flex-column border bg-white">
+	<form (ngSubmit)="sendFormData()" [formGroup]="formGroup">
 		<div class="d-flex justify-content-center align-items-center p-3">
 			<hyr-search-bar [hideFilter]="true" [form]="formGroup"></hyr-search-bar>
 		</div>
 
 		<accordion [isAnimated]="true">
-			<accordion-group *ngFor="let section of sections; index as i">
-				<div class="text-headings text-capitalize font-weight-bold" accordion-heading>
-					{{ section.title }}
+			<div *ngFor="let section of sections; index as i" class="bg-white">
+				<div *ngIf="section.type === 'accordion'" class="bg-white">
+					<accordion-group>
+						<div class="text-headings text-capitalize font-weight-bold" accordion-heading>
+							{{ section.title }}
+						</div>
+						<hyr-job-post-accordion-content
+							[inputData]="section"
+							[form]="formGroup"
+							[isStatus]="section.isStatus ? section.isStatus : false"
+							(filterChanged)="sendFormData()"
+						>
+						</hyr-job-post-accordion-content>
+					</accordion-group>
 				</div>
-				<hyr-job-post-accordion-content
-					[inputData]="section"
-					[form]="formGroup"
-					[isStatus]="section.isStatus ? section.isStatus : false"
-					(filterChanged)="filterChanged()"
-				>
-				</hyr-job-post-accordion-content>
-			</accordion-group>
-
-			<!-- <accordion-group [panelClass]="'bg-white'">
-				<div class="text-headings text-capitalize font-weight-bold" accordion-heading>
-					{{ 'settings.man_power_plan_search.date_published' | translate }}
+				<div *ngIf="section.type === 'dropdown'" class="bg-white m-4">
+					<div class="text-headings text-capitalize font-weight-bold">{{ section.title }}</div>
+					<div>
+						<hyr-form-input
+							[input]="dropdowns[section.title]"
+							[form]="formGroup"
+							(dropdownChanged)="sendFormData()"
+						>
+						</hyr-form-input>
+					</div>
 				</div>
-				<div class="my-2">
-					<hyr-form-input
-						[input]="datePublishedFrom"
-						[form]="formGroup"
-						(datepickerUpdated)="dateFromUpdated($event)"
-					></hyr-form-input>
-				</div>
-				<div class="my-2">
-					<hyr-form-input [input]="datePublishedTo" [form]="formGroup"></hyr-form-input>
-				</div>
-			</accordion-group> -->
+			</div>
 		</accordion>
 
 		<div class="d-flex justify-content-center w-100">
@@ -50,62 +49,3 @@
 		</div>
 	</form>
 </div>
-
-<!-- <form (ngSubmit)="onSubmit()" [formGroup]="formGroup">
-	<accordion [isAnimated]="true">
-		<accordion-group *ngFor="let level of levels; index as levelIndex">
-			<div class="text-headings text-capitalize font-weight-bold" accordion-heading>
-				{{ level.name }}
-			</div>
-			<hyr-job-post-accordion-content
-				[inputData]="level.units"
-				[form]="getLevelFormGroup(level.id)"
-				[checkboxes]="unitCheckboxes[levelIndex]"
-			>
-			</hyr-job-post-accordion-content>
-		</accordion-group>
-
-		<accordion-group [panelClass]="'bg-white'">
-			<div class="text-headings text-capitalize font-weight-bold" accordion-heading>
-				{{ 'settings.man_power_plan_search.date_published' | translate }}
-			</div>
-			<div class="my-2">
-				<hyr-form-input
-					[input]="datePublishedFrom"
-					[form]="formGroup"
-					(datepickerUpdated)="dateFromUpdated($event)"
-				></hyr-form-input>
-			</div>
-			<div class="my-2">
-				<hyr-form-input [input]="datePublishedTo" [form]="formGroup"></hyr-form-input>
-			</div>
-		</accordion-group>
-
-		<accordion-group [panelClass]="'bg-white'">
-			<div class="text-headings text-capitalize font-weight-bold" accordion-heading>
-				{{ 'settings.man_power_plan_search.status' | translate }}
-			</div>
-			<hyr-job-post-accordion-content
-				[inputData]="statuses"
-				[form]="statusGroup"
-				[checkboxes]="statusCheckboxes"
-				[isStatus]="true"
-			>
-			</hyr-job-post-accordion-content>
-		</accordion-group>
-	</accordion>
-
-	<div class="d-flex justify-content-center w-100">
-		<hyr-button
-			type="reset"
-			[classes]="'btn btn-outline-primary flex-grow-1 m-2'"
-			label="settings.man_power_plan_search.reset"
-		></hyr-button>
-		<hyr-button
-			type="submit"
-			[classes]="'btn btn-primary flex-grow-1 m-2'"
-			label="settings.man_power_plan_search.submit"
-			[disabled]="!formGroup.valid"
-		></hyr-button>
-	</div>
-</form> -->

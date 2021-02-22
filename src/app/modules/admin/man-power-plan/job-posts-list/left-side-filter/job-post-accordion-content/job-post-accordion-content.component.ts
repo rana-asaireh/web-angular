@@ -14,6 +14,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges {
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isStatus = false;
 	@Output() filterChanged = new EventEmitter<any>();
+	sendDateTo = true;
 	itemLimit = 5;
 	checkboxes: Checkbox[] = [];
 	showMore = false;
@@ -133,7 +134,9 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges {
 		this.dateTo.validation = { min: event };
 		this.formGroup.controls.dateTo.setValidators(Validators.min(event));
 		if (this.dateToIsLessThanFrom(event, this.formGroup.controls.dateTo.value)) {
+			this.sendDateTo = false;
 			this.formGroup.controls.dateTo.setValue(event);
+			this.sendDateTo = true;
 		}
 		const dateFrom = 'dateFrom';
 		if (this.formGroup.controls[dateFrom].dirty) {
@@ -149,7 +152,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges {
 
 	dateToUpdated(): void {
 		const dateTo = 'dateTo';
-		if (this.formGroup.controls[dateTo].dirty && this.formGroup.controls[dateTo].valid) {
+		if (this.formGroup.controls[dateTo].dirty && this.formGroup.controls[dateTo].valid && this.sendDateTo) {
 			this.filterChanged.emit();
 		}
 	}

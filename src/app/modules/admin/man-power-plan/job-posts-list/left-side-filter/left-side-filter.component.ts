@@ -1,8 +1,8 @@
 import { Component, OnInit, Input, Output, EventEmitter, AfterViewInit } from '@angular/core';
-import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
-import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { FormGroup, Validators } from '@angular/forms';
+import { FormGroup } from '@angular/forms';
+import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { debounceTime } from 'rxjs/operators';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 
 @Component({
 	selector: 'hyr-left-side-filter',
@@ -10,8 +10,9 @@ import { debounceTime } from 'rxjs/operators';
 	styleUrls: ['./left-side-filter.component.scss'],
 })
 export class LeftSideFilterComponent implements OnInit, AfterViewInit {
-	@Input() sections = [
+	@Input() sections: any[] = [
 		{
+			type: 'accordion',
 			title: 'level1',
 			children: [
 				{
@@ -41,6 +42,7 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 			],
 		},
 		{
+			type: 'accordion',
 			title: 'Status',
 			isStatus: true,
 			children: [
@@ -49,30 +51,31 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 			],
 		},
 		{
+			type: 'accordion',
 			title: 'Date Published',
 			isDateRange: true,
+		},
+		{
+			type: 'dropdown',
+			title: 'Functional Area',
+			children: [
+				{ name: '1', id: '1' },
+				{ name: '2', id: '2' },
+			],
+		},
+		{
+			type: 'dropdown',
+			multiple: true,
+			title: 'hey',
+			children: [
+				{ name: 'hghg', id: '1' },
+				{ name: 'hghfghghhhhhh', id: '2' },
+			],
 		},
 	];
 	@Output() formSubmitted = new EventEmitter<any>();
 	formGroup: FormGroup = new FormGroup({});
-
-	datePublishedFrom = new Datepicker({
-		key: 'datePublishedFrom',
-		label: 'settings.man_power_plan_search.from',
-		config: {
-			hideTopLabel: true,
-			classes: '',
-		},
-	});
-	datePublishedTo = new Datepicker({
-		key: 'datePublishedTo',
-		label: 'settings.man_power_plan_search.to',
-		validation: {},
-		config: {
-			hideTopLabel: true,
-			classes: '',
-		},
-	});
+	dropdowns: any = {};
 
 	constructor(private inputsGenerator: InputsGeneratorService) {}
 
@@ -88,48 +91,36 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 	}
 
 	ngOnInit(): void {
-		this.formGroup.addControl(
-			'datePublishedFrom',
-			this.inputsGenerator.generateFormControl(this.datePublishedFrom),
-		);
-		this.formGroup.addControl('datePublishedTo', this.inputsGenerator.generateFormControl(this.datePublishedTo));
+		this.addDropDowns();
+	}
+
+	addDropDowns(): void {
+		for (const section of this.sections) {
+			if (section.type === 'dropdown') {
+				const dropdown = new Dropdown({
+					key: section.title,
+					label: '',
+					config: {
+						multiple: section.multiple ? section.multiple : false,
+					},
+					options: (section.children as Array<any>).map((value: any, index: number) => {
+						return {
+							id: index,
+							key: value.id,
+							value: value.name,
+						};
+					}),
+				});
+				this.dropdowns[section.title] = dropdown;
+				this.formGroup.addControl(section.title, this.inputsGenerator.generateFormControl(dropdown));
+			}
+		}
 	}
 
 	queryFieldChanged(query: string): void {
 		if (!query) {
 			return;
 		}
-		this.sendFormData();
-	}
-
-	onSubmit(): void {
-		this.sendFormData();
-	}
-
-	// addDatePublished(): void {
-	// 	const dateFromStr = 'datePublishedFrom';
-	// 	const dateToStr = 'datePublishedTo';
-	// 	const from = this.formGroup.controls[dateFromStr].value;
-	// 	const to = this.formGroup.controls[dateToStr].value;
-	// 	this.formData.date.from = `${from?.day}/${from?.month}/${from?.year}`;
-	// 	this.formData.date.to = `${to?.day}/${to?.month}/${to?.year}`;
-	// }
-
-	dateFromUpdated(event: any): void {
-		this.datePublishedTo.validation = { min: event };
-		this.formGroup.controls.datePublishedTo.setValidators(Validators.min(event));
-		if (this.dateToIsLessThanFrom(event, this.formGroup.controls.datePublishedTo.value)) {
-			this.formGroup.controls.datePublishedTo.setValue(event);
-		}
-	}
-
-	dateToIsLessThanFrom(dateFrom: any, dateTo: any): boolean {
-		const dateFromObj = new Date(dateFrom?.year, dateFrom?.month, dateFrom?.day);
-		const dateToObj = new Date(dateTo?.year, dateTo?.month, dateTo?.day);
-		return dateToObj < dateFromObj;
-	}
-
-	filterChanged(): void {
 		this.sendFormData();
 	}
 
