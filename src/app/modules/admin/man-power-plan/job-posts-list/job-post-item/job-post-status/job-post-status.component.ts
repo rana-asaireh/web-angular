@@ -14,7 +14,7 @@ export class JobPostStatusComponent implements OnInit {
 		console.log(this.jobPost);
 		for (const approver of this.jobPost.basic_details.approvers) {
 			for (const admin of approver.admins) {
-				this.approvers.push({ data: admin, status: 'approved' });
+				this.approvers.push({ data: admin, status: '' });
 			}
 		}
 		// console.log(this.approvers);

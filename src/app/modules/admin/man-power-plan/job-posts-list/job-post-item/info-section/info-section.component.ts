@@ -9,7 +9,6 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	@Input() jobPost: any;
 	recruiterStr = '';
 	hiringMgrStr = '';
-	budget = 'SAR 1,200';
 
 	constructor() {}
 

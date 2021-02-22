@@ -1,14 +1,14 @@
 <div class="text-headings fs-14 h-100">
-	<div class="mb-3">
+	<div class="mb-3" *ngIf="jobPost.status">
 		<div class="text-headings font-weight-bold">{{ 'man_power_plan.current_requisition_status' | translate }}</div>
 		<hyr-colored-arrow-stepper [steps]="approvers"></hyr-colored-arrow-stepper>
 	</div>
-	<div class="my-3">
+	<div class="my-3" *ngIf="jobPost.vacancies_closed">
 		<div class="text-headings opacity-4">{{ 'man_power_plan.no_of_vacancies_closed' | translate }}</div>
-		<div class="text-headings font-weight-bold">0</div>
+		<div class="text-headings font-weight-bold">{{ jobPost.vacancies_closed }}</div>
 	</div>
-	<div class="my-3">
+	<div class="my-3" *ngIf="jobPost.vacancies_remaining">
 		<div class="text-headings opacity-4">{{ 'man_power_plan.no_of_vacancies_remaining' | translate }}</div>
-		<div class="text-headings font-weight-bold">20</div>
+		<div class="text-headings font-weight-bold">{{ jobPost.vacancies_remaining }}</div>
 	</div>
 </div>

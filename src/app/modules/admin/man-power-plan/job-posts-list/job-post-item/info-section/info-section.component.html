@@ -18,12 +18,15 @@
 			<div class="text-headings opacity-4">{{ 'man_power_plan.number_of_vacancies' | translate }}</div>
 		</div>
 
-		<div class="primary-border h-100 flex-grow-1 mr-2 d-flex flex-column justify-content-center align-items-center">
-			<div class="font-weight-bold">{{ budget }}</div>
+		<div
+			*ngIf="jobPost.budget"
+			class="primary-border h-100 flex-grow-1 mr-2 d-flex flex-column justify-content-center align-items-center"
+		>
+			<div class="font-weight-bold">{{ jobPost.budget }}</div>
 			<div class="text-headings opacity-4">{{ 'man_power_plan.budget' | translate }}</div>
 		</div>
 
-		<div class="h-100 flex-grow-1 d-flex flex-column justify-content-center align-items-end">
+		<div *ngIf="jobPost.status" class="h-100 flex-grow-1 d-flex flex-column justify-content-center align-items-end">
 			<hyr-button
 				classes="btn btn-outline-primary btn-sm py-0 px-1"
 				label="man_power_plan.request_job"

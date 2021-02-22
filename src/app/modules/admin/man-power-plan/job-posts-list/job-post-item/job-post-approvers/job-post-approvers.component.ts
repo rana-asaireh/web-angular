@@ -7,8 +7,7 @@ import { Component, Input, OnInit } from '@angular/core';
 })
 export class JobPostApproversComponent implements OnInit {
 	@Input() approvers: any[] = [];
-	date = new Date();
-	status = 'approved';
+	status = '';
 
 	constructor() {}
 
