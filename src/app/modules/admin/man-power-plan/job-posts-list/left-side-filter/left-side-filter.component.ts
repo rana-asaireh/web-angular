@@ -10,69 +10,20 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 	styleUrls: ['./left-side-filter.component.scss'],
 })
 export class LeftSideFilterComponent implements OnInit, AfterViewInit {
-	@Input() sections: any[] = [
-		{
-			type: 'accordion',
-			title: 'level1',
-			children: [
-				{
-					name: 'unit 1',
-					id: '1',
-				},
-				{
-					name: 'unit 2',
-					id: '2',
-				},
-				{
-					name: 'unit 3',
-					id: '3',
-				},
-				{
-					name: 'unit 4',
-					id: '4',
-				},
-				{
-					name: 'unit 5',
-					id: '5',
-				},
-				{
-					name: 'unit 6',
-					id: '6',
-				},
-			],
-		},
-		{
-			type: 'accordion',
-			title: 'Status',
-			isStatus: true,
-			children: [
-				{ name: 'Requested - Pending', id: 1 },
-				{ name: 'Requested - Approved', id: 2 },
-			],
-		},
-		{
-			type: 'accordion',
-			title: 'Date Published',
-			isDateRange: true,
-		},
-		{
-			type: 'dropdown',
-			title: 'Functional Area',
-			children: [
-				{ name: '1', id: '1' },
-				{ name: '2', id: '2' },
-			],
-		},
-		{
-			type: 'dropdown',
-			multiple: true,
-			title: 'hey',
-			children: [
-				{ name: 'hghg', id: '1' },
-				{ name: 'hghfghghhhhhh', id: '2' },
-			],
-		},
-	];
+	@Input() sections: any[] = [];
+	// [
+	//  {
+	// 	type: 'dropdown' | 'accordion',
+	// 	title: string,
+	// 	isDateRange: boolean,
+	// 	isStatus: boolean,
+	// 	multiple: boolean,
+	// 	children: [
+	// 	{name: string, id: string}
+	// 	]
+	// 	}
+	//  ]
+
 	@Output() formSubmitted = new EventEmitter<any>();
 	formGroup: FormGroup = new FormGroup({});
 	dropdowns: any = {};
@@ -129,7 +80,6 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 		if (!value.filter) {
 			delete value.filter;
 		}
-		console.log(value);
 		this.formSubmitted.emit(value);
 	}
 }
