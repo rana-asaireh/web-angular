@@ -54,12 +54,12 @@ export class FileUploadComponent implements OnInit, OnChanges {
 
 	fileAdded(): void {
 		if (this.uploader) {
-			this.form.controls[this.input.key].setValue(this.uploader.files.map(file => file.fileName).join(','));
+			this.form?.controls[this.input?.key]?.setValue(this.uploader.files.map(file => file.fileName).join(','));
 		}
 	}
 
 	fileUploaded(data: any): void {
-		this.form.controls[this.input.key].setValue(data.uploadResponse.file_key);
+		this.form?.controls[this.input?.key]?.setValue(data.uploadResponse.file_key);
 		this.inputUpdated.emit(data);
 	}
 	getFiles(): any {
@@ -69,9 +69,9 @@ export class FileUploadComponent implements OnInit, OnChanges {
 	removeFiles(): void {
 		if (this.uploader) {
 			this.uploader.files = [];
-			this.form.controls[this.input.key].setValue('');
+			this.form?.controls[this.input.key]?.setValue('');
 		}
-		this.form.controls[this.input.key].markAsTouched();
+		this.form?.controls[this.input.key]?.markAsTouched();
 	}
 	showUploadFileDialog(): void {
 		document.getElementById('dropzoneTemplate')?.click();
