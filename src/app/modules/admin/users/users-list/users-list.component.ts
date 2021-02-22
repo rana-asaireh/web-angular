@@ -29,6 +29,8 @@ export class UsersListComponent implements OnInit {
 		query: '',
 		status: FilterStatusOptions.ACTIVE,
 	};
+	loaded = false;
+
 	constructor(
 		private usersService: UsersService,
 		public modalService: NgbModal,
@@ -50,15 +52,14 @@ export class UsersListComponent implements OnInit {
 		this.loading = true;
 		this.usersService.getUsersList({ page: 1 }).subscribe(
 			(res: UsersList) => {
+				this.loaded = true;
 				this.loading = false;
 				this.usersList = res;
 				this.setPagination(res.page, res.totalDocs, res.limit);
 			},
 			() => {
 				this.loading = false;
-			},
-			() => {
-				this.loading = false;
+				this.loaded = true;
 			},
 		);
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_DELETE);

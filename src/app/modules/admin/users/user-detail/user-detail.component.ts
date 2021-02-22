@@ -31,47 +31,35 @@ export class UserDetailComponent implements OnInit {
 		key: 'first_name',
 		type: 'text',
 		label: 'others.input.label.first_name',
-		config: {
-			hideTopLabel: false,
-		},
 		validation: { required: true },
 	});
 	lastName: InputBase<string> = new TextBox({
 		key: 'last_name',
 		type: 'text',
 		label: 'others.input.label.last_name',
-		config: {
-			hideTopLabel: false,
-		},
 		validation: { required: true },
 	});
 	email: InputBase<string> = new TextBox({
 		key: 'email',
 		type: 'email',
 		label: 'others.input.label.email',
-		config: {
-			hideTopLabel: false,
-		},
 		validation: { required: true },
 	});
 	mobileNumber: InputBase<string> = new PhoneInput({
 		key: 'phone_number',
 		type: 'phone-input',
 		label: 'others.input.label.mobile',
-		config: {
-			hideTopLabel: false,
-		},
 		value: '',
+		validation: { required: true },
 	});
 
 	roles: InputBase<string> = new Dropdown({
-		key: 'role_id',
+		key: 'roles',
 		type: 'text',
 		label: 'others.input.label.role_id',
 		config: {
-			hideTopLabel: false,
+			multiple: true,
 		},
-
 		validation: { required: true },
 	});
 	constructor(
@@ -100,15 +88,11 @@ export class UserDetailComponent implements OnInit {
 
 		if (id) {
 			this.userService.getUserData(id).subscribe((result: User) => {
-				this.email.value = result.email;
-				this.firstName.value = result.first_name;
-				this.lastName.value = result.last_name;
-				this.mobileNumber.value = result.phone_number;
-				this.roles.value = result.roles[0]._id;
-				this.generateInputs();
+				this.setUserData(result);
 			});
 		}
 	}
+
 	generateInputs(): void {
 		this.form = this.inputsGenerator.generateFormGroup([
 			this.firstName,
@@ -118,7 +102,20 @@ export class UserDetailComponent implements OnInit {
 			this.roles,
 		]);
 	}
+
+	setUserData(user: User): void {
+		this.form.get('email')?.patchValue(user.email);
+		this.form.get('first_name')?.patchValue(user.first_name);
+		this.form.get('last_name')?.patchValue(user.last_name);
+		this.form.get('phone_number')?.patchValue(user.phone_number);
+		const roles = user.roles.map((role: Role) => {
+			return role._id;
+		});
+		this.form.get('roles')?.patchValue(roles);
+	}
+
 	onSubmit = async () => {
+		this.alertMessage = '';
 		this.formData = this.form.value;
 		this.formData.phone_number = this.form.value.phone_number.e164Number;
 		if (this.action === 'create') {
@@ -137,10 +134,11 @@ export class UserDetailComponent implements OnInit {
 		} else if (this.action === 'edit') {
 			this.loading = true;
 			this.userService.updateUser(this.userId, this.formData).subscribe(
-				() => {
+				(result: User) => {
 					this.alertType = ALERT_TYPES.SUCCESS;
 					this.alertMessage = 'settings.admin.users.create.user_updated_success';
 					this.loading = false;
+					this.setUserData(result);
 				},
 				(error: HttpErrorResponse) => {
 					this.loading = false;

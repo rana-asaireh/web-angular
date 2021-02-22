@@ -13,14 +13,14 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 	@Input() sections: any[] = [];
 	// [
 	//  {
-	// 	type: 'dropdown' | 'accordion',
-	// 	title: string,
-	// 	isDateRange: boolean,
-	// 	isStatus: boolean,
-	// 	multiple: boolean,
-	// 	children: [
-	// 	{name: string, id: string}
-	// 	]
+	// 		type: 'dropdown' | 'accordion',
+	// 		title: string,
+	// 		isDateRange: boolean,
+	// 		isStatus: boolean,
+	// 		multiple: boolean,
+	// 		children: [
+	// 		{name: string, id: string}
+	// 		]
 	// 	}
 	//  ]
 

@@ -90,34 +90,38 @@
 	<div class="error-messages text-danger fs-11">
 		<!--<div *ngIf="!isFormValid && (form.dirty || form.touched)">Form Invalid</div>-->
 		<div
-			*ngIf="(form.dirty || form.touched) && form!.controls[controlName ? controlName : input.key]?.errors?.email"
+			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.email"
 			class="my-1"
 		>
 			{{ 'validation.email_should_be_valid_syntax' | translate }}
 		</div>
 		<div
-			*ngIf="
-				(form.dirty || form.touched) && form!.controls[controlName ? controlName : input.key]?.errors?.required
-			"
+			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.required"
 			class="my-1"
 		>
 			{{ 'validation.is_required' | translate }}
 		</div>
 		<div
-			*ngIf="
-				(form.dirty || form.touched) && form!.controls[controlName ? controlName : input.key]?.errors?.maxlength
-			"
+			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.maxlength"
 			class="my-1"
 		>
-			{{ input.label | translate }} {{ 'validation.should_less_than' | translate }} {{ input.validation?.max }}
+			{{ input.label | translate }} {{ 'validation.should_less_than' | translate }}
+			{{ input.validation?.max || 265 }}
 		</div>
 		<div
-			*ngIf="
-				(form.dirty || form.touched) && form!.controls[controlName ? controlName : input.key]?.errors?.minlength
-			"
+			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.minlength"
 			class="my-1"
 		>
 			{{ input.label | translate }} {{ 'validation.should_more_than' | translate }} {{ input.validation?.min }}
+		</div>
+		<div
+			*ngIf="
+				(form.dirty || form.touched) &&
+				form!.controls[controlName ? controlName : input.key]?.errors?.noSpacesOnly
+			"
+			class="my-1"
+		>
+			{{ 'validation.no_spaces_only' | translate }}
 		</div>
 		<div
 			*ngIf="

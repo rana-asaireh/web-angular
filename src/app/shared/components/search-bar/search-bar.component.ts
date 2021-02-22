@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { Dropdown } from '../form-inputs/components/dropdown/dropdown';
@@ -17,6 +17,9 @@ export class SearchBarComponent implements OnInit {
 	@Input() showRangeTo = false;
 	@Input() showRangeFrom = false;
 	@Input() filterOptions: { id: number; key: string; value: string }[] = [];
+	@Input() filterPlaceHolder = '';
+	@Input() filter = '';
+	@Output() filterChange = new EventEmitter();
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() queryFieldChange = new EventEmitter<any>();
 
@@ -32,7 +35,7 @@ export class SearchBarComponent implements OnInit {
 		validation: { required: false },
 	});
 
-	filter: InputBase<string> = new Dropdown({
+	filterInput: Dropdown = new Dropdown({
 		key: 'filter',
 		label: 'Search',
 		config: {
@@ -42,11 +45,13 @@ export class SearchBarComponent implements OnInit {
 			this.filterOptions && this.filterOptions.length
 				? this.filterOptions
 				: [
-						{ id: 1, key: 'all', value: '' },
-						{ id: 2, key: 'active', value: '' },
-						{ id: 3, key: 'deleted', value: '' },
+						{ id: 1, key: 'All', value: 'All' },
+						{ id: 2, key: 'active', value: 'Active' },
+						{ id: 3, key: 'deleted', value: 'Deleted' },
 				  ],
 		validation: { required: false },
+		placeholder: this.filterPlaceHolder || 'settings.admin.status',
+		value: this.filter || '',
 	});
 	rangeFrom: InputBase<string> = new TextBox({
 		key: 'rangeFrom',
@@ -69,23 +74,29 @@ export class SearchBarComponent implements OnInit {
 	ngOnInit(): void {
 		this.addFormInputs();
 		this.query.label = this.translateService.instant('others.shared.search_bar.label');
-		this.filter.options = this.filter?.options?.map((item: any) => {
+		this.filterInput.options = this.filterInput?.options?.map((item: any) => {
 			item.value = `settings.admin.status.${item.key}`;
 			return item;
 		});
-		this.filter.options =
+		this.filterInput.options =
 			this.filterOptions && this.filterOptions.length
 				? this.filterOptions
 				: [
-						{ id: 1, key: 'all', value: 'all' },
+						{ id: 1, key: 'All', value: 'all' },
 						{ id: 2, key: 'active', value: 'active' },
 						{ id: 3, key: 'deleted', value: 'deleted' },
 				  ];
+		setTimeout(() => this.form.controls.filter.setValue(this.filter));
 	}
-	onSubmit = async () => {
+	ngOnChange(changes: SimpleChanges): void {
+		if (changes.filter?.currentValue) {
+			this.form.controls.filter?.setValue(this.filter);
+		}
+	}
+	onSubmit(): void {
 		this.formData = this.form.value;
 		this.formSubmitted.emit(this.formData);
-	};
+	}
 
 	queryFieldChanged(event: any): void {
 		this.queryFieldChange.emit(event);
@@ -93,7 +104,7 @@ export class SearchBarComponent implements OnInit {
 
 	addFormInputs(): void {
 		this.form.addControl('query', this.inputsGenerator.generateFormControl(this.query));
-		this.form.addControl('filter', this.inputsGenerator.generateFormControl(this.filter));
+		this.form.addControl('filter', this.inputsGenerator.generateFormControl(this.filterInput));
 		if (this.showRangeFrom) {
 			this.form.addControl('rangeFrom', this.inputsGenerator.generateFormControl(this.rangeFrom));
 		}

@@ -27,6 +27,8 @@ export class RolesListComponent implements OnInit {
 	alertMessage = '';
 	alertType = ALERT_TYPES.SUCCESS;
 	canDelete = false;
+	loaded = false;
+
 	constructor(
 		private rolesService: RolesService,
 		public modalService: NgbModal,
@@ -37,10 +39,16 @@ export class RolesListComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_DELETE);
-		this.rolesService.get({}).subscribe(roles => {
-			this.roles = roles;
-			this.setPagination(1, roles.totalDocs, roles.limit);
-		});
+		this.rolesService.get({}).subscribe(
+			roles => {
+				this.loaded = true;
+				this.roles = roles;
+				this.setPagination(1, roles.totalDocs, roles.limit);
+			},
+			() => {
+				this.loaded = true;
+			},
+		);
 	}
 	setPagination(page: number, collectionSize: number, pageSize: number): void {
 		if (this.pagination) {
@@ -73,11 +81,10 @@ export class RolesListComponent implements OnInit {
 		this.deleteModal(role);
 	}
 	deleteModal(role: Role): void {
-		const name = this.translateService.instant(`settings.admin.roles.${role.name}`);
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 		let alertText = role.deleted ? 'settings.admin.roles.restore_text' : 'settings.admin.roles.delete_text';
 		modal.componentInstance.body = this.translateService.instant(alertText, {
-			role: name,
+			role: role.name,
 		});
 
 		modal.result
@@ -90,7 +97,7 @@ export class RolesListComponent implements OnInit {
 								? 'settings.admin.roles.restored_success_body'
 								: 'settings.admin.roles.deleted_success_body';
 							this.alertMessage = this.translateService.instant(alertText, {
-								role: name,
+								role: role.name,
 							});
 						},
 						(error: HttpErrorResponse) => {

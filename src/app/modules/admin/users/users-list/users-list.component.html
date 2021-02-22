@@ -1,4 +1,4 @@
-<div class="user-list-container h-100 d-flex flex-column">
+<div class="user-list-container h-100 d-flex flex-column" *ngIf="loaded">
 	<div
 		*ngIf="usersList && usersList.page"
 		class="user-list-container-header rounded-bottom py-3 px-3 mt-2 mb-2 d-flex flex-column flex-md-row justify-content-between align-items-center"
@@ -39,22 +39,30 @@
 					<div class="card-title text-capitalize mb-1">
 						{{ user | fullName }}
 					</div>
-					<div class="card-text mb-1">{{ user.email }}</div>
-					<div class="card-text mb-1">{{ user.phone_number }}</div>
-					<div *ngIf="user.last_login_date" class="card-text">
+					<div class="card-text mb-1 text-body">{{ user.email }}</div>
+					<div class="card-text mb-1 text-body">{{ user.phone_number }}</div>
+					<div *ngIf="user.last_login_date" class="card-text text-body">
 						{{ 'settings.admin.users.last_active_on' | translate }}
 						{{ user.last_login_date | date: 'long':undefined:currentLocale }}
 					</div>
 				</div>
 				<div class="d-flex user-actions justify-content-md-end justify-content-sm-start align-items-start">
-					<button [routerLink]="'./' + user._id" class="btn btn-edit p-0" *ngIf="canEdit">
-						<span class="px-2 py-1 material-icons fs-16"> create </span>
+					<button [routerLink]="'./' + user._id" class="btn btn-edit p-0 primary-border" *ngIf="canEdit">
+						<span class="px-2 py-2 material-icons fs-16"> create </span>
 					</button>
-					<button (click)="deleteModal(user)" class="btn btn-delete p-0" *ngIf="canDelete && !user.deleted">
-						<span class="px-2 py-1 material-icons fs-16">delete</span>
+					<button
+						(click)="deleteModal(user)"
+						class="btn btn-delete p-0 primary-border"
+						*ngIf="canDelete && !user.deleted"
+					>
+						<span class="px-2 py-2 material-icons fs-16">delete</span>
 					</button>
-					<button (click)="deleteModal(user)" class="btn btn-delete p-0" *ngIf="canDelete && user.deleted">
-						<span class="px-2 py-1 material-icons fs-16">restore</span>
+					<button
+						(click)="deleteModal(user)"
+						class="btn btn-delete p-0 primary-border"
+						*ngIf="canDelete && user.deleted"
+					>
+						<span class="px-2 py-2 material-icons fs-16">restore</span>
 					</button>
 				</div>
 			</div>
@@ -62,11 +70,9 @@
 			<div class="row user-roles">
 				<div class="col-12 user-roles-title">{{ 'settings.admin.users.user_roles_title' | translate }}</div>
 				<div class="col-12 user-roles-container">
-					<span
-						*ngFor="let role of user.roles; let i = index"
-						class="{{ i > 0 ? 'ml-1' : '' }} user-roles-text text-capitalize"
-					>
-						{{ role.name }} |
+					<span *ngFor="let role of user.roles; let i = index" class="user-roles-text text-capitalize">
+						{{ role.name }}
+						<span *ngIf="i < user.roles.length - 1">|</span>
 					</span>
 				</div>
 			</div>

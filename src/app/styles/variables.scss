@@ -8,7 +8,7 @@ $success: #1dd1a1;
 $info: #1dd1a1;
 $warning: #f7b44a;
 $danger: #ef5d5d;
-$border-color: #e1e1e1;
+$border-color: #f1f1f1;
 $text-color: $headings-color;
 $input-color: $headings-color;
 $body-bg: #f4f7fc;
@@ -102,19 +102,4 @@ $grid-breakpoints: (
 
 $input-btn-padding-y: 0.6rem;
 
-$btn-padding-x: 40px;
-
-// This variable affects the `.h-*` and `.w-*` classes.
-$sizes: ();
-// stylelint-disable-next-line scss/dollar-variable-default
-$sizes: map-merge(
-	(
-		12_5: 12.5%,
-		25: 25%,
-		50: 50%,
-		75: 75%,
-		100: 100%,
-		auto: auto,
-	),
-	$sizes
-);
+$btn-padding-x: 10px;

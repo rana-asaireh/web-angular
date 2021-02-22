@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { CountriesList, FilterOptions } from '@shared/models/countries-and-cities.model';
+import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 
 @Injectable({
 	providedIn: 'root',
@@ -12,9 +13,9 @@ export class CountriesAndCitiesService {
 
 	getCountriesList(options: FilterOptions, type: string): Observable<CountriesList> {
 		return this.http.get<CountriesList>(
-			`${apiPaths.admin.dropdownValues.countries.list.replace('{type}', type)}&page=${options?.page || '1'}${
-				options.name ? '&name=' + encodeURIComponent(options.name) : ''
-			}${options.status ? '&status=' + encodeURIComponent(options.status) : ''}`,
+			`${apiPaths.admin.dropdownValues.countries.list.replace('{type}', type)}&page=${options?.page || '1'}
+			${options.name ? '&name=' + encodeURIComponent(options.name) : ''}
+			${options.status ? '&status=' + encodeURIComponent(options.status) : ''}`,
 		);
 	}
 	getCountryData(id: string): Observable<any> {
@@ -23,19 +24,17 @@ export class CountriesAndCitiesService {
 
 	createCountry(name: string, type: string, order: number): Observable<any> {
 		return this.http.post(`${apiPaths.admin.dropdownValues.countries.create.replace('{type}', type)}`, {
-			name,
-			type,
+			[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER]: name,
+			[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST]: name,
+			[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST_ENABLED]: type === DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+			[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER_ENABLED]: type === DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 			order,
 		});
 	}
 	updateCountry(id: string, name: string, type: string, order: number): Observable<any> {
 		return this.http.put(
 			`${apiPaths.admin.dropdownValues.countries.update.replace('{id}', id).replace('{type}', type)}`,
-			{
-				name,
-				type,
-				order,
-			},
+			{ name, type, order },
 		);
 	}
 
@@ -57,8 +56,10 @@ export class CountriesAndCitiesService {
 
 	createCity(name: string, type: string, order: number, countryId: string): Observable<any> {
 		return this.http.post(`${apiPaths.admin.dropdownValues.cities.create.replace('{type}', type)}`, {
-			name,
-			type,
+			[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER]: name,
+			[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST]: name,
+			[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST_ENABLED]: type === DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+			[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER_ENABLED]: type === DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 			order,
 			country_id: countryId,
 		});
