@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 
 import { ManPowerPlanRoutingModule } from './man-power-plan-routing.module';
 import { JobPostsListComponent } from './job-posts-list/job-posts-list.component';
-import { LeftSideFilterComponent } from './job-posts-list/left-side-filter/left-side-filter.component';
 import { SharedModule } from '@shared/shared.module';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { JobPostSubmitFormComponent } from './job-posts-list/job-post-submit-form/job-post-submit-form.component';
@@ -20,7 +19,6 @@ import { JobPostStatusComponent } from './job-posts-list/job-post-item/job-post-
 @NgModule({
 	declarations: [
 		JobPostsListComponent,
-		LeftSideFilterComponent,
 		JobPostSubmitFormComponent,
 		JobPostSubmitComponent,
 		ExtraDetailsFieldsComponent,

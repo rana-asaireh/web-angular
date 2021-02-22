@@ -1,0 +1,47 @@
+<div *ngIf="inputData.isDateRange; else elseBlock">
+	<div class="my-2">
+		<hyr-form-input
+			[input]="dateFrom"
+			[form]="formGroup"
+			(datepickerUpdated)="dateFromUpdated($event)"
+		></hyr-form-input>
+	</div>
+	<div class="my-2">
+		<hyr-form-input [input]="dateTo" [form]="formGroup" (datepickerUpdated)="dateToUpdated()"></hyr-form-input>
+	</div>
+</div>
+<ng-template #elseBlock>
+	<div class="d-flex justify-content-between align-items-baseline">
+		<div class="text-headings text-capitalize opacity-3">
+			{{ 'settings.man_power_plan_search.all' | translate }}
+		</div>
+		<div>
+			<hyr-form-input [input]="checkboxes[0]" [form]="formGroup" (checkboxUpdated)="checkboxInputUpdated()">
+			</hyr-form-input>
+		</div>
+	</div>
+
+	<div *ngFor="let item of inputData.children; index as i">
+		<div *ngIf="expandCollabseSection(i)" class="d-flex justify-content-between align-items-baseline">
+			<div>
+				<span class="text-headings text-capitalize opacity-3">{{ item.name }}</span>
+				<span *ngIf="isStatus" [class]="statusInfo[i].color">{{ statusInfo[i].name }}</span>
+			</div>
+			<div>
+				<hyr-form-input
+					[input]="checkboxes[i + 1]"
+					[form]="formGroup"
+					(checkboxUpdated)="checkboxInputUpdated()"
+				></hyr-form-input>
+			</div>
+		</div>
+	</div>
+
+	<hyr-button
+		type="button"
+		[classes]="'btn btn-link text-headings p-0'"
+		(clicked)="toggleShowMore()"
+		*ngIf="showMoreButtonNeeded()"
+		[label]="getShowLabel()"
+	></hyr-button>
+</ng-template>

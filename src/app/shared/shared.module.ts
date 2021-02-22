@@ -43,6 +43,9 @@ import { FullNamePipe } from './pipes/full-name.pipe';
 import { BoxCardComponent } from './components/box-card/box-card.component';
 import { EditorComponent } from './components/editor/editor.component';
 import { ColoredArrowStepperComponent } from './components/colored-arrow-stepper/colored-arrow-stepper.component';
+import { LeftSideFilterComponent } from './components/left-side-filter/left-side-filter.component';
+import { JobPostAccordionContentComponent } from './components/left-side-filter/job-post-accordion-content/job-post-accordion-content.component';
+import { AccordionModule } from 'ngx-bootstrap/accordion';
 
 const components = [
 	TextBoxComponent,
@@ -77,6 +80,8 @@ const components = [
 	EditorComponent,
 	HeaderComponent,
 	ColoredArrowStepperComponent,
+	LeftSideFilterComponent,
+	JobPostAccordionContentComponent,
 ];
 
 @NgModule({
@@ -94,8 +99,9 @@ const components = [
 		RouterModule,
 		DndModule,
 		CKEditorModule,
+		AccordionModule.forRoot(),
 	],
 	providers: [NgbActiveModal, NgbAlert, FullNamePipe],
-	exports: [...components, TranslateModule],
+	exports: [...components, TranslateModule, AccordionModule],
 })
 export class SharedModule {}

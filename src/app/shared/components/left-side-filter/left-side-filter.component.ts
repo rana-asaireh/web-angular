@@ -1,0 +1,85 @@
+import { Component, OnInit, Input, Output, EventEmitter, AfterViewInit } from '@angular/core';
+import { FormGroup } from '@angular/forms';
+import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
+import { debounceTime } from 'rxjs/operators';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+
+@Component({
+	selector: 'hyr-left-side-filter',
+	templateUrl: './left-side-filter.component.html',
+	styleUrls: ['./left-side-filter.component.scss'],
+})
+export class LeftSideFilterComponent implements OnInit, AfterViewInit {
+	@Input() sections: any[] = [];
+	// [
+	//  {
+	// 		type: 'dropdown' | 'accordion',
+	// 		title: string,
+	// 		isDateRange: boolean,
+	// 		isStatus: boolean,
+	// 		multiple: boolean,
+	// 		children: [
+	// 		{name: string, id: string}
+	// 		]
+	// 	}
+	//  ]
+
+	@Output() formSubmitted = new EventEmitter<any>();
+	formGroup: FormGroup = new FormGroup({});
+	dropdowns: any = {};
+
+	constructor(private inputsGenerator: InputsGeneratorService) {}
+
+	ngAfterViewInit(): void {
+		setTimeout(() => {
+			// this is to remove ExpressionChangedAfterItHasBeenCheckedError
+			this.formGroup.reset();
+		});
+		const query = 'query';
+		this.formGroup.controls[query].valueChanges.pipe(debounceTime(1000)).subscribe(data => {
+			this.queryFieldChanged(data);
+		});
+	}
+
+	ngOnInit(): void {
+		this.addDropDowns();
+	}
+
+	addDropDowns(): void {
+		for (const section of this.sections) {
+			if (section.type === 'dropdown') {
+				const dropdown = new Dropdown({
+					key: section.title,
+					label: '',
+					config: {
+						multiple: section.multiple ? section.multiple : false,
+					},
+					options: (section.children as Array<any>).map((value: any, index: number) => {
+						return {
+							id: index,
+							key: value.id,
+							value: value.name,
+						};
+					}),
+				});
+				this.dropdowns[section.title] = dropdown;
+				this.formGroup.addControl(section.title, this.inputsGenerator.generateFormControl(dropdown));
+			}
+		}
+	}
+
+	queryFieldChanged(query: string): void {
+		if (!query) {
+			return;
+		}
+		this.sendFormData();
+	}
+
+	sendFormData(): void {
+		const value = this.formGroup.value;
+		if (!value.filter) {
+			delete value.filter;
+		}
+		this.formSubmitted.emit(value);
+	}
+}

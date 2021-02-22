@@ -22,6 +22,14 @@ export class JobPostListService {
 		return this.http.post(`${apiPaths.admin.jobPosting.create}`, data);
 	}
 
+	getStatuses(): Observable<any> {
+		return this.http.get(apiPaths.admin.jobPosting.getStatuses).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
 	getJobPosts(options: any): Observable<any> {
 		return this.http.get(`${apiPaths.admin.jobPosting.getAll}?page=${options?.page || '1'}`).pipe(
 			map((data: any) => {
