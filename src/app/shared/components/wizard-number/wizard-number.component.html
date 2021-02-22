@@ -2,7 +2,7 @@
 	<div *ngFor="let step of steps; index as i">
 		<button
 			(click)="stepActivated(i, step)"
-			[disabled]="!formValidity && i > activeStep"
+			[disabled]="step.isDisabled"
 			class="btn px-3 mx-1 font-weight-bold"
 			[ngClass]="[step.isDisabled ? 'primary-text  disabled' : '', step.isActive ? 'btn-primary' : 'bg-light']"
 		>

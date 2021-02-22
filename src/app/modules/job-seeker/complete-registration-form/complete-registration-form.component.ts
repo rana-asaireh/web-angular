@@ -51,7 +51,7 @@ export class CompleteRegistrationFormComponent implements OnInit {
 	// generate top wizard based on schema
 	wizardGenerator(stepsNumber: number): void {
 		for (let i = 0; i < stepsNumber; i++) {
-			this.wizardSteps.push({ isDisabled: false, isActive: i === 0 });
+			this.wizardSteps.push({ isDisabled: true, isActive: i === 0 });
 		}
 	}
 
