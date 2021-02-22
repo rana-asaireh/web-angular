@@ -1,20 +1,16 @@
 import { ChangeDetectorRef, Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
-import { InputBase } from '@shared/components/form-inputs/input-base';
-import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
-import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
-import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { ExperienceLevel } from '@shared/models/experience-levels.model';
 import { Country } from '@shared/models/countries-and-cities.model';
 import { Sector } from '@shared/models/sectors.model';
 import { CountriesAndCitiesService } from '../../../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { SectorsService } from '../../../../admin/dropdown-values/sectors/sectors.service';
-import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { generateDateObject } from '@shared/utilities/dates';
+import { SchemaGeneratorService } from '../../services/schema-generator.service';
 
 @Component({
 	selector: 'hyr-work-experiences-form',
@@ -29,96 +25,15 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	fieldsList = [];
 	workExperiencesList: any = [];
 	selectedCountryId = '';
-	companyName: InputBase<string> = new TextBox({
-		key: 'company',
-		value: '',
-		label: 'job_seeker.company',
-		placeholder: 'job_seeker.enter_company_name',
-		validation: {
-			required: true,
-		},
-	});
-	title: InputBase<string> = new TextBox({
-		key: 'job',
-		value: '',
-		label: 'job_seeker.title',
-		placeholder: 'job_seeker.enter_title',
-	});
-	sector: InputBase<string> = new Dropdown({
-		key: 'sector',
-		value: '',
-		label: 'job_seeker.sector',
-		placeholder: 'job_seeker.select',
-		options: [],
-		config: {
-			isSearchable: true,
-		},
-	});
-	country: InputBase<string> = new Dropdown({
-		key: 'country',
-		value: '',
-		label: 'job_seeker.country',
-		placeholder: 'job_seeker.select',
-		options: [],
-		config: {
-			isSearchable: true,
-		},
-		validation: {
-			required: true,
-		},
-	});
-	city: InputBase<string> = new Dropdown({
-		key: 'city',
-		value: '',
-		label: 'job_seeker.city',
-		placeholder: 'job_seeker.select',
-		options: [],
-		config: {
-			isSearchable: true,
-		},
-		validation: {
-			required: true,
-		},
-	});
-	roles: InputBase<string> = new TextBox({
-		key: 'roles_and_responsibilities',
-		value: '',
-		label: 'job_seeker.roles_and_responsibilities',
-		placeholder: 'job_seeker.select',
-		options: [],
-		// config: {
-		// 	isTagMenu: true,
-		// },
-		validation: {
-			required: true,
-		},
-	});
-	startDate: InputBase<string> = new Datepicker({
-		key: 'start_date',
-		value: '',
-		label: 'job_seeker.start_date',
-		placeholder: 'job_seeker.select',
-		validation: {
-			required: true,
-		},
-	});
-	endDate: InputBase<string> = new Datepicker({
-		key: 'end_date',
-		value: '',
-		label: 'job_seeker.end_date',
-		placeholder: 'job_seeker.select',
-		validation: {
-			required: true,
-		},
-	});
-	currentlyWorking: InputBase<boolean> = new Checkbox({
-		key: 'currently_working',
-		value: false,
-		label: 'job_seeker.currently_working',
-		config: {
-			hideTopLabel: true,
-		},
-	});
+	companyName = this.schemaGeneratorService.generateSchema('company');
+	title = this.schemaGeneratorService.generateSchema('title');
+	sector = this.schemaGeneratorService.generateSchema('sector');
+	country = this.schemaGeneratorService.generateSchema('country');
+	city = this.schemaGeneratorService.generateSchema('city');
+	roles = this.schemaGeneratorService.generateSchema('roles_and_responsibilities');
+	startDate = this.schemaGeneratorService.generateSchema('start_date');
+	endDate = this.schemaGeneratorService.generateSchema('end_date');
+	currentlyWorking = this.schemaGeneratorService.generateSchema('currently_working');
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -128,6 +43,7 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 		public modalService: NgbModal,
 		public translateService: TranslateService,
 		private ref: ChangeDetectorRef,
+		private schemaGeneratorService: SchemaGeneratorService,
 	) {}
 
 	ngOnInit(): void {
@@ -136,8 +52,6 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		console.log(changes?.fields?.currentValue);
-
 		// fill fields from the api
 		if (changes?.fields?.currentValue) {
 			this.fieldsList = changes.fields.currentValue;
@@ -197,12 +111,6 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 			this.ref.detectChanges();
 			this.workExperiencesForms.patchValue(this.workExperiencesList);
 		}
-		// If no already saved data
-		// if (!changes?.sectionFormData?.currentValue) {
-		// 	// this.addNewForm();
-		// } else {
-		//    // debugger
-		// }
 	}
 
 	// get workExperiencesForms group control
@@ -298,8 +206,6 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 
 	removeWorkExperience(index: number): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
-
-		// TODO:: should prevent modal to submit form
 		modal.componentInstance.body = this.translateService.instant(
 			'job_seeker.are_you_sure_want_to_remove_experience',
 		);
@@ -313,8 +219,6 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	}
 
 	currentlyWorkingUpdated(index: number): void {
-		console.log(this.workExperiencesFormGroup(index).controls.end_date.value);
-
 		if (this.workExperiencesFormGroup(index).controls.currently_working.value) {
 			this.workExperiencesFormGroup(index).controls.end_date.patchValue({
 				year: new Date().getFullYear(),

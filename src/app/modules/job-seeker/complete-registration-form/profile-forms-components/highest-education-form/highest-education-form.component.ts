@@ -70,7 +70,6 @@ export class HighestEducationFormComponent implements OnInit, OnChanges {
 	}
 
 	getFieldValue(fieldName: string): any {
-		console.log(this.sectionFormData);
 		const fieldData = this.sectionFormData.filter((field: any) => field.name === fieldName);
 
 		if (fieldData) {

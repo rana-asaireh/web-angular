@@ -138,13 +138,6 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 		if (changes?.sectionFormData?.currentValue) {
 			this.professionalExperiencesValue = changes?.sectionFormData?.currentValue;
 		}
-
-		// prefilled the value
-		// if (changes.sectionFormData?.currentValue && this.priorExperienceControl) {
-		//     debugger
-		//     console.log(changes.sectionFormData?.currentValue[0]?.value)
-		//
-		// }
 	}
 
 	// get professionalExperiencesForms group control

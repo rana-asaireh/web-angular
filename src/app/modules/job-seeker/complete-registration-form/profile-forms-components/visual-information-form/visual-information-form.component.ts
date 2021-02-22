@@ -48,14 +48,10 @@ export class VisualInformationFormComponent implements OnInit, OnChanges {
 	constructor(private inputsGenerator: InputsGeneratorService) {}
 
 	get visualInformation(): FormGroup {
-		console.log(this.formGroup);
-		console.log(this.formGroup.controls);
 		return this.formGroup.controls.visual_information as FormGroup;
 	}
 
 	get profilePictureControl(): FormControl {
-		console.log(this.formGroup);
-		console.log(this.formGroup.controls);
 		return this.visualInformation.controls.profile_picture as FormControl;
 	}
 
@@ -77,6 +73,17 @@ export class VisualInformationFormComponent implements OnInit, OnChanges {
 		// fill fields from the api
 		if (changes.fields.currentValue) {
 			this.fieldsList = changes.fields.currentValue;
+
+			setTimeout(() => {
+				this.profilePictureControl.patchValue(changes.fields.currentValue[0].value);
+				this.profileVideoControl.patchValue(changes.fields.currentValue[1].value);
+
+				this.profilePhoto.value = changes.fields.currentValue[0].value;
+				this.profileVideo.value = changes.fields.currentValue[1].value;
+				// trigger ngOnChange
+				this.profilePhoto = { ...this.profilePhoto };
+				this.profileVideo = { ...this.profileVideo };
+			});
 		}
 	}
 

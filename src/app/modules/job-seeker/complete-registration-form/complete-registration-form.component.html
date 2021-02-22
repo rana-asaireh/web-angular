@@ -1,6 +1,12 @@
 <div class="p-4 min-vh-100">
 	<div class="d-flex justify-content-end">
-		<hyr-wizard-number [steps]="wizardSteps" (stepClicked)="activateStep($event)"></hyr-wizard-number>
+		<hyr-wizard-number
+			[formValidity]="formGroup.valid"
+			[activeStep]="activeStep"
+			[steps]="wizardSteps"
+			(stepClicked)="activateStep($event)"
+		>
+		</hyr-wizard-number>
 	</div>
 
 	<form (ngSubmit)="onSubmit()" [formGroup]="formGroup">

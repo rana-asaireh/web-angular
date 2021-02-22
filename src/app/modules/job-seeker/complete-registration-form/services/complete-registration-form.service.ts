@@ -102,7 +102,6 @@ export class CompleteRegistrationFormService {
 			}),
 		};
 
-		console.log(schema);
 		return schema;
 	}
 

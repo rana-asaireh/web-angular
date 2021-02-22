@@ -1,14 +1,9 @@
 import { ChangeDetectorRef, Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
-import { InputBase } from '@shared/components/form-inputs/input-base';
-import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
-import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
-import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { ExperienceLevel } from '@shared/models/experience-levels.model';
 import { Country } from '@shared/models/countries-and-cities.model';
 import { CountriesAndCitiesService } from '../../../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
-import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { EducationLevelsService } from '../../../../admin/dropdown-values/education-levels/education-levels.service';
 import { UniversitiesService } from '../../../../admin/dropdown-values/universities/universities.service';
 import { University } from '@shared/models/universities.model';
@@ -20,7 +15,7 @@ import { EducationLevel } from '@shared/models/education-levels.model';
 import { StudyMajor } from '@shared/models/study-majors.model';
 import { StudyMajorsService } from '../../../../admin/dropdown-values/study-majors/study-majors.service';
 import { generateDateObject } from '@shared/utilities/dates';
-// import { SchemaGeneratorService } from '../../services/schema-generator.service';
+import { SchemaGeneratorService } from '../../services/schema-generator.service';
 
 @Component({
 	selector: 'hyr-education-form',
@@ -36,115 +31,17 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 	fieldsList = [];
 	selectedCountryId = '';
 
-	country: InputBase<string> = new Dropdown({
-		key: 'country',
-		value: '',
-		label: 'job_seeker.country',
-		placeholder: 'job_seeker.select',
-		options: [],
-		config: {
-			isSearchable: true,
-		},
-		validation: {
-			required: true,
-		},
-	});
-	city: InputBase<string> = new Dropdown({
-		key: 'city',
-		value: '',
-		label: 'job_seeker.city',
-		placeholder: 'job_seeker.select',
-		options: [],
-		config: {
-			isSearchable: true,
-		},
-		validation: {
-			required: true,
-		},
-	});
-	universityOrSchool: InputBase<string> = new Dropdown({
-		key: 'university_or_school',
-		value: '',
-		label: 'job_seeker.university_or_school',
-		placeholder: 'job_seeker.university_or_school',
-		options: [],
-		config: {
-			isSearchable: true,
-		},
-		validation: {
-			required: true,
-		},
-	});
-	fieldOfStudy: InputBase<string> = new Dropdown({
-		key: 'field_of_study',
-		value: '',
-		label: 'job_seeker.field_of_study',
-		placeholder: 'job_seeker.enter_field_of_study',
-		validation: {
-			required: true,
-		},
-	});
-	educationalQualification: InputBase<string> = new Dropdown({
-		key: 'educational_qualification',
-		value: '',
-		label: 'job_seeker.educational_qualification',
-		placeholder: 'job_seeker.select',
-		options: [],
-		config: {
-			isSearchable: true,
-		},
-		validation: {
-			required: true,
-		},
-	});
-	gradingSystem: InputBase<string> = new Dropdown({
-		key: 'grading_system',
-		value: '',
-		label: 'job_seeker.grading_system',
-		placeholder: 'job_seeker.select',
-		options: [],
-		config: {
-			isSearchable: true,
-		},
-		validation: {
-			required: true,
-		},
-	});
-	grade: InputBase<string> = new TextBox({
-		key: 'grade',
-		value: '',
-		label: 'job_seeker.grade',
-		placeholder: 'job_seeker.enter_your_grade',
-		validation: {
-			required: true,
-		},
-	});
-	startDate: InputBase<string> = new Datepicker({
-		key: 'start_date',
-		value: '',
-		label: 'job_seeker.start_date',
-		placeholder: 'job_seeker.select',
-		validation: {
-			required: true,
-		},
-	});
-	endDate: InputBase<string> = new Datepicker({
-		key: 'end_date',
-		value: '',
-		label: 'job_seeker.end_date',
-		placeholder: 'job_seeker.select',
-		validation: {
-			required: true,
-		},
-	});
-	currentlyStudying: InputBase<boolean> = new Checkbox({
-		key: 'currently_studying',
-		value: false,
-		label: 'job_seeker.currently_studying',
-		config: {
-			hideTopLabel: true,
-		},
-	});
+	// generate inputs schemas
+	country = this.schemaGeneratorService.generateSchema('country');
+	city = this.schemaGeneratorService.generateSchema('city');
+	universityOrSchool = this.schemaGeneratorService.generateSchema('university_or_school');
+	fieldOfStudy = this.schemaGeneratorService.generateSchema('field_of_study');
+	educationalQualification = this.schemaGeneratorService.generateSchema('educational_qualification');
+	gradingSystem = this.schemaGeneratorService.generateSchema('grading_system');
+	grade = this.schemaGeneratorService.generateSchema('grade');
+	startDate = this.schemaGeneratorService.generateSchema('start_date');
+	endDate = this.schemaGeneratorService.generateSchema('end_date');
+	currentlyStudying = this.schemaGeneratorService.generateSchema('currently_studying');
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -156,8 +53,8 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 		public translateService: TranslateService,
 		private studyMajorsService: StudyMajorsService,
 		private ref: ChangeDetectorRef,
-	) // private schemaGeneratorService: SchemaGeneratorService
-	{}
+		private schemaGeneratorService: SchemaGeneratorService,
+	) {}
 
 	ngOnInit(): void {
 		// this.initializeForm();
@@ -168,13 +65,10 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		console.log(changes.fields.currentValue);
 		// fill fields from the api
 		if (changes.fields.currentValue) {
 			this.fieldsList = changes.fields.currentValue;
 		}
-
-		console.log(changes?.sectionFormData?.currentValue);
 
 		this.initializeForm();
 
@@ -247,14 +141,6 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 			this.ref.detectChanges();
 			this.educationForms.patchValue(this.educationsList);
 		}
-		// If no already saved data
-		// this.ref.detectChanges();
-		// if (!changes?.sectionFormData?.currentValue) {
-		// 	this.addNewForm();
-		// } else {
-		//
-		//
-		// }
 	}
 
 	// get educationForms group control
@@ -416,8 +302,6 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 	}
 
 	currentlyStudyingUpdated(index: number): void {
-		console.log(this.educationFormGroup(index).controls.end_date);
-
 		if (this.educationFormGroup(index).controls.currently_studying.value) {
 			this.educationFormGroup(index).controls.end_date.patchValue({
 				year: new Date().getFullYear(),

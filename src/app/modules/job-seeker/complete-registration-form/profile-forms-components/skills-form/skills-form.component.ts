@@ -62,23 +62,10 @@ export class SkillsFormComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnInit(): void {
-		// this.formGroup.addControl(
-		// 	'skills',
-		// 	this.fb.array(
-		// 		this.JobSeekerSkills.map(() => {
-		// 			return new FormGroup({
-		// 				skill: this.inputsGenerator.generateFormControl(this.skill),
-		// 			});
-		// 		}),
-		// 	),
-		// );
-
 		this.getSkillsList();
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		console.log(changes?.sectionFormData?.currentValue);
-
 		// If no already saved skills
 		if (!changes?.sectionFormData?.currentValue) {
 			this.formGroup.addControl(
@@ -96,7 +83,6 @@ export class SkillsFormComponent implements OnInit, OnChanges {
 				'skills',
 				this.fb.array(
 					changes?.sectionFormData?.currentValue?.value.map((item: any) => {
-						console.log(item);
 						this.skill?.options?.push({
 							id: this.skill?.options.length,
 							key: item.skill._id,

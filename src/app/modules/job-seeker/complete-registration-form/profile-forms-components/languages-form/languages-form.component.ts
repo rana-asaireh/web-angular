@@ -69,8 +69,6 @@ export class LanguagesFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		console.log(changes?.sectionFormData?.currentValue);
-
 		// If no already saved languages
 		if (!changes?.sectionFormData?.currentValue) {
 			this.formGroup.addControl(
@@ -112,7 +110,6 @@ export class LanguagesFormComponent implements OnInit, OnChanges {
 	}
 
 	getLanguagesList(searchQuery: any = ''): void {
-		console.log(searchQuery);
 		this.languagesService
 			.getLanguagesList({ name: searchQuery?.data?.term }, 'jobseeker')
 			.subscribe((data: any) => {
@@ -122,7 +119,6 @@ export class LanguagesFormComponent implements OnInit, OnChanges {
 
 	fillLanguagesList(languagesList: Language[]): void {
 		this.ref.detectChanges();
-		console.log(this.languagesList);
 		this.language.options = languagesList.map((language, index) => {
 			return {
 				id: index,

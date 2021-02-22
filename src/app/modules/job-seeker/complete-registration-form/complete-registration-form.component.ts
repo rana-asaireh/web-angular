@@ -3,6 +3,9 @@ import { FormGroup } from '@angular/forms';
 import { CompleteRegistrationFormService } from './services/complete-registration-form.service';
 import { Step } from '@shared/models/wizard-step.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-complete-registration-form',
@@ -23,6 +26,8 @@ export class CompleteRegistrationFormComponent implements OnInit {
 	constructor(
 		private completeRegistrationFormService: CompleteRegistrationFormService,
 		private currentUserService: CurrentUserService,
+		private toastService: ToastService,
+		private translate: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -63,8 +68,6 @@ export class CompleteRegistrationFormComponent implements OnInit {
 		}
 
 		this.getFormValues();
-
-		console.log(this.activeStep);
 	}
 
 	back(): void {
@@ -74,8 +77,6 @@ export class CompleteRegistrationFormComponent implements OnInit {
 	}
 
 	onSubmit(): void {
-		console.log(this.formGroup);
-		console.log(this.formGroup.value);
 		this.completeRegistrationFormService
 			.update(
 				this.completeRegistrationFormService.generatePayload(
@@ -84,13 +85,20 @@ export class CompleteRegistrationFormComponent implements OnInit {
 					this.activeStep,
 				),
 			)
-			.subscribe(data => {
-				console.log(data);
-				if (this.activeStep + 1 !== this.numberOfSteps) {
-					this.activateStep({ index: ++this.activeStep });
-				} else {
-					// TODO:: should redirect to profile
-				}
-			});
+			.subscribe(
+				() => {
+					if (this.activeStep + 1 !== this.numberOfSteps) {
+						this.activateStep({ index: ++this.activeStep });
+					} else {
+						// TODO:: should redirect to profile
+					}
+				},
+				() => {
+					this.toastService.show(this.translate.instant('job_seeker.error_in_form_please_check_your_data'), {
+						classname: 'bg-danger text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+				},
+			);
 	}
 }

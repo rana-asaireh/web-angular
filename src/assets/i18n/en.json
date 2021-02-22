@@ -365,7 +365,8 @@
 		"profile_picture": "Profile Picture",
 		"elevator_video": "30-Second Elevator Video",
 		"maximum_upload_3_mb": "Maximum Upload Size 3 MB",
-		"maximum_upload_5_mb": "Maximum Upload Size 5 MB"
+		"maximum_upload_5_mb": "Maximum Upload Size 5 MB",
+        "error_in_form_please_check_your_data": "Error in form, please check your data."
 
 	},
 	"others": {

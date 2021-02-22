@@ -8609,7 +8609,7 @@
 						Gd(e, t => {
 							const [e, n] = o.shift();
 							t.scrollLeft = e;
-							t.scrollTop = n;
+							t.scrollTo = n;
 						});
 						zd.window.scrollTo(t, n);
 					}

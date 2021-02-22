@@ -5,17 +5,26 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class SchemaGeneratorService {
 	constructor() {}
-	textFields = [''];
-	datePickerFields = [''];
-	checkboxFields = [''];
+	textFields = ['grade', 'company', 'title', 'roles_and_responsibilities'];
+	datePickerFields = ['start_date', 'end_date'];
+	checkboxFields = ['currently_studying', 'currently_working'];
 	radioFields = [''];
-	dropdownFields = ['country', 'city'];
+	dropdownFields = [
+		'country',
+		'city',
+		'university_or_school',
+		'field_of_study',
+		'educational_qualification',
+		'grading_system',
+		'sector',
+	];
 	phoneFields = ['mobile_number'];
 
 	generateSchema(fieldLabel: string): InputBase {
@@ -59,6 +68,15 @@ export class SchemaGeneratorService {
 				value: '',
 				validation: {
 					required: true,
+				},
+			});
+		} else if (this.checkboxFields.includes(fieldLabel)) {
+			return new Checkbox({
+				key: fieldLabel,
+				value: false,
+				label: 'job_seeker.' + fieldLabel,
+				config: {
+					hideTopLabel: true,
 				},
 			});
 		} else {
