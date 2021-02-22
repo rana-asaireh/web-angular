@@ -4,9 +4,18 @@
 			{{ 'man_power_plan.budgeted_vacancies' | translate }}
 			<ng-template ngbNavContent>
 				<div class="d-flex w-100 justify-content-between">
-					<hyr-left-side-filter class="pr-3"></hyr-left-side-filter>
+					<hyr-left-side-filter
+						class="pr-3"
+						[sections]="sections"
+						(formSubmitted)="formSubmitted($event)"
+					></hyr-left-side-filter>
 					<div class="d-flex flex-column flex-grow-1">
-						<div class="w-100 pb-4 border-bottom d-flex justify-content-end">
+						<div class="w-100 pb-4 border-bottom d-flex justify-content-between align-items-center">
+							<hyr-form-input
+								[input]="orgStructDropdown"
+								[form]="form"
+								(dropdownChanged)="orgStructureChange($event)"
+							></hyr-form-input>
 							<hyr-button
 								classes="btn btn-primary"
 								label="man_power_plan.add_budgeted_vacancies"
@@ -14,7 +23,19 @@
 							></hyr-button>
 						</div>
 						<div class="w-100">
-							<div *ngFor="let post of posts"></div>
+							<div *ngFor="let jobPost of jobPosts">
+								<hyr-job-post-item [jobPost]="jobPost"></hyr-job-post-item>
+							</div>
+							<hyr-pagination
+								*ngIf="jobPosts"
+								(valueChange)="changePage($event)"
+								[page]="pagination.page"
+								[collectionSize]="pagination.collectionSize"
+								[pageSize]="pagination.pageSize"
+								class="d-flex align-items-end justify-content-end flex-fill text-capitalize m-1"
+								[maxSize]="5"
+							>
+							</hyr-pagination>
 						</div>
 					</div>
 				</div>
@@ -28,17 +49,4 @@
 		</li>
 	</ul>
 	<div [ngbNavOutlet]="nav"></div>
-	<div *ngFor="let jobPost of jobPosts">
-		<hyr-job-post-item [jobPost]="jobPost"></hyr-job-post-item>
-	</div>
-	<hyr-pagination
-		*ngIf="jobPosts"
-		(valueChange)="changePage($event)"
-		[page]="pagination.page"
-		[collectionSize]="pagination.collectionSize"
-		[pageSize]="pagination.pageSize"
-		class="d-flex align-items-end justify-content-end flex-fill text-capitalize m-1"
-		[maxSize]="5"
-	>
-	</hyr-pagination>
 </div>

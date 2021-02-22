@@ -7,6 +7,11 @@ import { ToastService } from 'src/app/shared/services/toast/toast.service';
 import { TOAST_DEFAULT_DELAY } from 'src/app/shared/constants';
 import { Pagination } from 'src/app/shared/models/pagination.model';
 import { PAGINATION_INITIALS } from 'src/app/shared/constants';
+import { OrgStructureService } from '../../org-structure/service/org-structure.service';
+import { FormGroup } from '@angular/forms';
+import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-job-posts-list',
@@ -20,6 +25,11 @@ export class JobPostsListComponent implements OnInit {
 	jopPostModalReference: NgbModalRef | null = null;
 	jobPosts: any;
 	pagination: Pagination = PAGINATION_INITIALS;
+	form: FormGroup = new FormGroup({});
+	orgStructDropdown: any;
+	userOrgStructures: any[] = [];
+	selectedOrgStructId = '';
+	sections: any[] = [];
 
 	constructor(
 		private modalService: NgbModal,
@@ -27,6 +37,9 @@ export class JobPostsListComponent implements OnInit {
 		private router: Router,
 		private jobPostListService: JobPostListService,
 		private toastService: ToastService,
+		private orgStructureService: OrgStructureService,
+		private inputsGenerator: InputsGeneratorService,
+		private translate: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -37,6 +50,33 @@ export class JobPostsListComponent implements OnInit {
 			}
 		});
 		this.loadPosts();
+		this.loadUserOrgStructures();
+	}
+
+	loadUserOrgStructures(): void {
+		this.orgStructureService.getCurrentUserOrgStructures().subscribe(
+			(data: any) => {
+				this.userOrgStructures = data;
+				this.orgStructDropdown = new Dropdown({
+					key: 'orgStructDropdown',
+					label: '',
+					options: data.map((value: any, index: any) => {
+						return {
+							id: index,
+							key: value._id,
+							value: value.name,
+						};
+					}),
+				});
+				this.form.addControl(
+					'orgStructDropdown',
+					this.inputsGenerator.generateFormControl(this.orgStructDropdown),
+				);
+			},
+			(error: any) => {
+				console.log(error);
+			},
+		);
 	}
 
 	loadPosts(): void {
@@ -132,5 +172,59 @@ export class JobPostsListComponent implements OnInit {
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
 		this.loadPosts();
+	}
+
+	getSelectedOrgStructure(): any {
+		let orgStruct;
+		for (const orgStructure of this.userOrgStructures) {
+			if (orgStructure._id === this.selectedOrgStructId) {
+				orgStruct = orgStructure;
+			}
+		}
+		return orgStruct;
+	}
+
+	resetSections(): void {
+		this.sections = [];
+		// add statuses and dates
+		const dateSection = {
+			type: 'accordion',
+			title: this.translate.instant('settings.man_power_plan_search.date_published'),
+			isDateRange: true,
+		};
+		const statusSection = {
+			type: 'accordion',
+			title: this.translate.instant('settings.man_power_plan_search.status'),
+			isStatus: true,
+			children: [],
+		};
+		this.jobPostListService.getStatuses().subscribe((data: any) => {
+			for (const status of data) {
+				(statusSection.children as Array<any>).push({ name: status.name, id: status._id });
+			}
+			this.sections.push(dateSection);
+			this.sections.push(statusSection);
+		});
+	}
+
+	orgStructureChange(event: any): void {
+		this.resetSections();
+		this.selectedOrgStructId = event.id;
+		const orgStruct = this.getSelectedOrgStructure();
+		for (const level of orgStruct.levels) {
+			const section = {
+				type: 'accordion',
+				title: level.name,
+				children: [],
+			};
+			for (const unit of level.units) {
+				(section.children as Array<any>).push({ name: unit.name, id: unit._id });
+			}
+			this.sections.push(section);
+		}
+	}
+
+	formSubmitted(event: any): void {
+		console.log(event);
 	}
 }
