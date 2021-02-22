@@ -10,6 +10,7 @@
 			(change)="changed($event)"
 			[searchable]="input?.config?.isSearchable"
 			(search)="search($event)"
+			(remove)="remove($event)"
 			[readonly]="input?.config?.isReadOnly"
 			[placeholder]="input['placeholder'] || '' | translate"
 		>

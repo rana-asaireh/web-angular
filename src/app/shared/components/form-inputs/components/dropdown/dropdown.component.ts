@@ -12,6 +12,7 @@ export class DropdownComponent implements OnInit {
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() dropdownChanged = new EventEmitter<any>();
+	@Output() dropdownRemove = new EventEmitter<any>();
 	@Output() dropdownSearch = new EventEmitter<any>();
 	@Input() tagsList: any[] = [];
 
@@ -37,6 +38,10 @@ export class DropdownComponent implements OnInit {
 	changed(id: string): void {
 		// TODO :: should update dependent components
 		this.dropdownChanged.emit({ id, input: this.input });
+	}
+
+	remove(id: string): void {
+		this.dropdownRemove.emit({ id });
 	}
 
 	// for tags menu

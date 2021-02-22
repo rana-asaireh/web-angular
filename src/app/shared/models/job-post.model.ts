@@ -80,4 +80,7 @@ export interface JobPostField {
 	}[];
 	dropdownChanged?: (data: any) => void;
 	dropDownSearch?: (data: any) => void;
+	configs?: {
+		[key: string]: any;
+	};
 }

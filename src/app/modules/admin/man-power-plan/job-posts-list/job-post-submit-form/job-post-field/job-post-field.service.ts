@@ -28,9 +28,12 @@ export class JobPostFieldService {
 		'functionalArea',
 		'minimumEducation',
 		'experienceLevel',
+		'country',
+		'gender',
+		'martialStatus',
 	];
 	public tagsFields = ['skills', 'languagesKnown', 'visaStatus'];
-	public checkboxFields: string[] = ['immediate'];
+	public checkboxFields: string[] = ['immediate', 'drivingLicense'];
 	public radioButtons: string[] = [];
 
 	constructor() {}
@@ -42,6 +45,7 @@ export class JobPostFieldService {
 					key: field.key,
 					label: 'man_power_plan.' + field.label,
 					config: {
+						...field.configs,
 						hideTopLabel: !field.label,
 					},
 					value: '',
@@ -53,6 +57,7 @@ export class JobPostFieldService {
 					label: 'man_power_plan.' + field.key,
 					value: '',
 					config: {
+						...field.configs,
 						isSearchable: true,
 						hideTopLabel: !field.label,
 					},
@@ -65,9 +70,9 @@ export class JobPostFieldService {
 					label: 'man_power_plan.' + field.key,
 					value: '',
 					config: {
+						...field.configs,
 						isSearchable: true,
 						hideTopLabel: !field.label,
-						isTagMenu: true,
 					},
 					placeholder: field.placeHolder ? 'man_power_plan.' + field.placeHolder : '',
 					options: field.options,
@@ -79,6 +84,7 @@ export class JobPostFieldService {
 					value: false,
 					placeholder: field.placeHolder ? 'man_power_plan.' + field.placeHolder : '',
 					config: {
+						...field.configs,
 						hideTopLabel: !field.label,
 					},
 				});
@@ -88,6 +94,7 @@ export class JobPostFieldService {
 					label: 'man_power_plan.' + field.key,
 					value: false,
 					config: {
+						...field.configs,
 						hideTopLabel: !field.label,
 					},
 					placeholder: field.placeHolder ? 'man_power_plan.' + field.placeHolder : '',
@@ -99,6 +106,7 @@ export class JobPostFieldService {
 					value: '',
 					type: 'number',
 					config: {
+						...field.configs,
 						hideTopLabel: !field.label,
 					},
 					placeholder: field.placeHolder ? 'man_power_plan.' + field.placeHolder : '',
@@ -109,6 +117,7 @@ export class JobPostFieldService {
 					label: 'man_power_plan.' + field.key,
 					value: '',
 					config: {
+						...field.configs,
 						hideTopLabel: !field.label,
 					},
 					placeholder: field.placeHolder ? 'man_power_plan.' + field.placeHolder : '',
