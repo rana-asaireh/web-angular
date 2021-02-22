@@ -4,7 +4,7 @@
 		[formControlName]="input['key']"
 		[(ngModel)]="dateModel"
 		[placeholder]="input['label'] | translate"
-		[minDate]="input.validation?.min"
+		[minDate]="input.validation?.min ? input.validation?.min : { year: 1940, month: 1, day: 1 }"
 		[maxDate]="input.validation?.max"
 		[ngClass]="input.config?.classes"
 		ngbDatepicker

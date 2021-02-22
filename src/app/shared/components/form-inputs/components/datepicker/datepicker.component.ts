@@ -32,7 +32,6 @@ export class DatepickerComponent implements OnInit {
 	ngOnInit(): void {}
 
 	onDateSelected(date: any): void {
-		console.log(date);
 		this.dateSelected.emit({ date, input: this.input });
 	}
 }

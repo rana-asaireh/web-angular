@@ -38,7 +38,6 @@ export class DegreeLevelComponent implements OnInit, OnChanges {
 	ngOnChanges(): void {
 		this.formGroup.addControl('level', this.inputsGenerator.generateFormControl(this.levels));
 		this.levelControl.patchValue(this.levelControl.value);
-		console.log(this.formGroup.controls);
 	}
 
 	// get bar value based on selected  degree
