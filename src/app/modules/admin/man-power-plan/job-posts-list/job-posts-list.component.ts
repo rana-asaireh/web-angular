@@ -228,6 +228,9 @@ export class JobPostsListComponent implements OnInit {
 	resetSections(): void {
 		this.filterSections = [];
 		this.statuses = [];
+		if (this.selectedOrgStructId === '') {
+			return;
+		}
 		// add statuses and dates
 		const dateSection = {
 			type: 'accordion',
@@ -253,12 +256,13 @@ export class JobPostsListComponent implements OnInit {
 	}
 
 	orgStructureChange(event: any): void {
-		this.resetSections();
 		if (event.id === undefined) {
 			this.selectedOrgStructId = '';
+			this.resetSections();
 			return;
 		}
 		this.selectedOrgStructId = event.id;
+		this.resetSections();
 		const orgStruct = this.getSelectedOrgStructure();
 		for (const level of orgStruct.levels) {
 			const section = {
@@ -275,17 +279,47 @@ export class JobPostsListComponent implements OnInit {
 	}
 
 	formSubmitted(event: any): void {
-		console.log(event);
-		// this.resetFormData();
-		// const datePublishedStr = 'datePublished';
-		// // const statusesStr = 'statuses';
-		// this.formData.name = event.query;
-		// const dateFrom = event[datePublishedStr].dateFrom;
-		// const dateTo = event[datePublishedStr].dateTo;
-		// this.formData.date.from = dateFrom ? `${dateFrom.day}/${dateFrom.month}/${dateFrom.year}`: null;
-		// this.formData.date.to = dateTo ? `${dateTo.day}/${dateTo.month}/${dateTo.year}`: null;
-		// // this.addSelectedStatuses(event[statusesStr]);
-		// console.log(this.formData);
+		// console.log(event);
+		this.resetFormData();
+		if (this.selectedOrgStructId === '') {
+			return;
+		}
+		const datePublishedStr = 'datePublished';
+		const statusesStr = 'status';
+		this.formData.name = event.query;
+		const dateFrom = event[datePublishedStr].dateFrom;
+		const dateTo = event[datePublishedStr].dateTo;
+		this.formData.date.from = dateFrom ? `${dateFrom.day}/${dateFrom.month}/${dateFrom.year}` : null;
+		this.formData.date.to = dateTo ? `${dateTo.day}/${dateTo.month}/${dateTo.year}` : null;
+		this.addSelectedStatuses(event[statusesStr]);
+		this.addSelectedUnits(event);
+		console.log(this.formData);
+	}
+
+	addSelectedUnits(formValue: any): void {
+		const selectAllStr = 'selectAll';
+		const orgStruct = this.getSelectedOrgStructure();
+		for (const level of orgStruct.levels) {
+			this.formData.levels[level._id] = [];
+		}
+
+		for (const level of orgStruct.levels) {
+			for (const unit of level.units) {
+				if (formValue[level._id][selectAllStr]) {
+					this.formData.levels[level._id].push(unit._id);
+					continue;
+				}
+				if (formValue[level._id][unit._id]) {
+					this.formData.levels[level._id].push(unit._id);
+				}
+			}
+		}
+
+		for (const level of orgStruct.levels) {
+			if (this.formData.levels[level._id].length === 0) {
+				delete this.formData.levels[level._id];
+			}
+		}
 	}
 
 	resetFormData(): void {
