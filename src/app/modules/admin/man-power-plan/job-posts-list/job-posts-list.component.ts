@@ -32,6 +32,7 @@ export class JobPostsListComponent implements OnInit {
 	userOrgStructures: any[] = [];
 	selectedOrgStructId = '';
 	sections: any[] = [];
+	statuses: any[] = [];
 	formData: any = {
 		name: '',
 		levels: {},
@@ -225,6 +226,7 @@ export class JobPostsListComponent implements OnInit {
 
 	resetSections(): void {
 		this.sections = [];
+		this.statuses = [];
 		// add statuses and dates
 		const dateSection = {
 			type: 'accordion',
@@ -242,6 +244,7 @@ export class JobPostsListComponent implements OnInit {
 		this.jobPostListService.getStatuses().subscribe((data: any) => {
 			for (const status of data) {
 				(statusSection.children as Array<any>).push({ name: status.name, id: status._id });
+				this.statuses.push({ name: status.name, id: status._id });
 			}
 			this.sections.push(dateSection);
 			this.sections.push(statusSection);
@@ -272,11 +275,45 @@ export class JobPostsListComponent implements OnInit {
 
 	formSubmitted(event: any): void {
 		console.log(event);
+		// this.resetFormData();
+		// const datePublishedStr = 'datePublished';
+		// // const statusesStr = 'statuses';
 		// this.formData.name = event.query;
-		// const dateFrom = event[this.translate.instant('settings.man_power_plan_search.date_published')].dateFrom;
+		// const dateFrom = event[datePublishedStr].dateFrom;
+		// const dateTo = event[datePublishedStr].dateTo;
+		// this.formData.date.from = dateFrom ? `${dateFrom.day}/${dateFrom.month}/${dateFrom.year}`: null;
+		// this.formData.date.to = dateTo ? `${dateTo.day}/${dateTo.month}/${dateTo.year}`: null;
+		// // this.addSelectedStatuses(event[statusesStr]);
+		// console.log(this.formData);
+	}
+
+	resetFormData(): void {
+		this.formData.name = '';
+		this.formData.levels = {};
+		this.formData.statuses = [];
+		this.formData.date.from = '';
+		this.formData.date.to = '';
+	}
+
+	addSelectedStatuses(statusFormValue: any): void {
+		const selectAllStr = 'selectAll';
+		const selectAll = statusFormValue[selectAllStr];
+		for (const status of this.statuses) {
+			if (selectAll) {
+				this.formData.statuses.push(status.id);
+				continue;
+			}
+			if (statusFormValue[status.id]) {
+				this.formData.statuses.push(status.id);
+			}
+		}
 	}
 
 	jobRequisitionTypeChange(event: any): void {
 		console.log(event);
+	}
+
+	changeTab(tabId: string): void {
+		this.activeTab = tabId;
 	}
 }

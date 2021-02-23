@@ -1,6 +1,10 @@
 <div class="d-flex flex-column">
 	<ul ngbNav #nav="ngbNav" class="border-bottom py-4 mb-3" [(activeId)]="activeTab">
-		<li ngbNavItem="budgeted_vacancies" class="menu-collapsed-button cursor-pointer mr-4 fs-18">
+		<li
+			ngbNavItem="budgeted_vacancies"
+			class="menu-collapsed-button cursor-pointer mr-4 fs-18"
+			(click)="changeTab('budgeted_vacancies')"
+		>
 			{{ 'man_power_plan.budgeted_vacancies' | translate }}
 			<ng-template ngbNavContent>
 				<div class="d-flex w-100 justify-content-between">
@@ -19,7 +23,7 @@
 								(clicked)="openJobPostSubmit()"
 							></hyr-button>
 						</div>
-						<div class="w-100 pb-4 border-bottom d-flex justify-content-between align-items-center">
+						<!-- <div class="w-100 pb-4 border-bottom d-flex justify-content-between align-items-center">
 							<div class="d-flex">
 								<div class="text-headings d-flex justify-content-start align-items-center">
 									<hyr-form-input [input]="selectFirstPage" [form]="form"></hyr-form-input>
@@ -30,13 +34,7 @@
 									<span>{{ 'man_power_plan.select_all_pages' | translate }}</span>
 								</div>
 							</div>
-
-							<hyr-form-input
-								[input]="jobRequisitionType"
-								[form]="form"
-								(dropdownChanged)="jobRequisitionTypeChange($event)"
-							></hyr-form-input>
-						</div>
+						</div> -->
 						<div class="w-100">
 							<div *ngFor="let jobPost of jobPosts">
 								<hyr-job-post-item [jobPost]="jobPost" [form]="postsFormGroup"></hyr-job-post-item>
@@ -56,10 +54,70 @@
 				</div>
 			</ng-template>
 		</li>
-		<li ngbNavItem="job_requisitions" class="menu-collapsed-button cursor-pointer mr-4 fs-18">
+		<li
+			ngbNavItem="job_requisitions"
+			class="menu-collapsed-button cursor-pointer mr-4 fs-18"
+			(click)="changeTab('job_requisitions')"
+		>
 			{{ 'man_power_plan.job_requisitions' | translate }}
+			<ng-template ngbNavContent>
+				<div class="d-flex w-100 justify-content-between">
+					<hyr-left-side-filter class="pr-3" [sections]="sections" (formSubmitted)="formSubmitted($event)">
+					</hyr-left-side-filter>
+					<div class="d-flex flex-column flex-grow-1">
+						<div class="w-100 pb-4 border-bottom d-flex justify-content-between align-items-center">
+							<hyr-form-input
+								[input]="orgStructDropdown"
+								[form]="form"
+								(dropdownChanged)="orgStructureChange($event)"
+							></hyr-form-input>
+						</div>
+						<div class="w-100 pb-4 border-bottom d-flex justify-content-between align-items-center">
+							<div class="d-flex">
+								<!-- <div class="text-headings d-flex justify-content-start align-items-center">
+									<hyr-form-input [input]="selectFirstPage" [form]="form"></hyr-form-input>
+									<span>{{ 'man_power_plan.select_first_page' | translate }}</span>
+								</div>
+								<div class="text-headings d-flex justify-content-start align-items-center">
+									<hyr-form-input [input]="selectAllPages" [form]="form"></hyr-form-input>
+									<span>{{ 'man_power_plan.select_all_pages' | translate }}</span>
+								</div> -->
+							</div>
+
+							<hyr-form-input
+								[input]="jobRequisitionType"
+								[form]="form"
+								(dropdownChanged)="jobRequisitionTypeChange($event)"
+							></hyr-form-input>
+						</div>
+						<div class="w-100">
+							<div *ngFor="let jobPost of jobPosts">
+								<hyr-job-post-item
+									[jobPost]="jobPost"
+									[form]="postsFormGroup"
+									[editable]="false"
+								></hyr-job-post-item>
+							</div>
+							<hyr-pagination
+								*ngIf="jobPosts"
+								(valueChange)="changePage($event)"
+								[page]="pagination.page"
+								[collectionSize]="pagination.collectionSize"
+								[pageSize]="pagination.pageSize"
+								class="d-flex align-items-end justify-content-end flex-fill text-capitalize m-1"
+								[maxSize]="5"
+							>
+							</hyr-pagination>
+						</div>
+					</div>
+				</div>
+			</ng-template>
 		</li>
-		<li ngbNavItem="published_jobs" class="menu-collapsed-button cursor-pointer mr-4 fs-18">
+		<li
+			ngbNavItem="published_jobs"
+			class="menu-collapsed-button cursor-pointer mr-4 fs-18"
+			(click)="changeTab('published_jobs')"
+		>
 			{{ 'man_power_plan.published_jobs' | translate }}
 		</li>
 	</ul>
