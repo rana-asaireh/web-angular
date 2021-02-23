@@ -8,7 +8,11 @@
 			{{ 'man_power_plan.budgeted_vacancies' | translate }}
 			<ng-template ngbNavContent>
 				<div class="d-flex w-100 justify-content-between">
-					<hyr-left-side-filter class="pr-3" [sections]="sections" (formSubmitted)="formSubmitted($event)">
+					<hyr-left-side-filter
+						class="pr-3"
+						[sections]="filterSections"
+						(formSubmitted)="formSubmitted($event)"
+					>
 					</hyr-left-side-filter>
 					<div class="d-flex flex-column flex-grow-1">
 						<div class="w-100 pb-4 border-bottom d-flex justify-content-between align-items-center">
@@ -62,10 +66,14 @@
 			{{ 'man_power_plan.job_requisitions' | translate }}
 			<ng-template ngbNavContent>
 				<div class="d-flex w-100 justify-content-between">
-					<hyr-left-side-filter class="pr-3" [sections]="sections" (formSubmitted)="formSubmitted($event)">
+					<hyr-left-side-filter
+						class="pr-3"
+						[sections]="filterSections"
+						(formSubmitted)="formSubmitted($event)"
+					>
 					</hyr-left-side-filter>
 					<div class="d-flex flex-column flex-grow-1">
-						<div class="w-100 pb-4 border-bottom d-flex justify-content-between align-items-center">
+						<div class="w-100 pb-4 border-bottom d-flex justify-content-end">
 							<hyr-form-input
 								[input]="orgStructDropdown"
 								[form]="form"

@@ -1,6 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { OrgStructure } from '@shared/models/org-structure';
 import { JobPostSubmitComponent } from './job-post-submit/job-post-submit.component';
 import { JobPostListService } from './job-post-list.service';
 import { ToastService } from 'src/app/shared/services/toast/toast.service';
@@ -29,9 +30,9 @@ export class JobPostsListComponent implements OnInit {
 	form: FormGroup = new FormGroup({});
 	postsFormGroup: FormGroup = new FormGroup({});
 	orgStructDropdown: any;
-	userOrgStructures: any[] = [];
+	userOrgStructures: OrgStructure[] = [];
 	selectedOrgStructId = '';
-	sections: any[] = [];
+	filterSections: any[] = [];
 	statuses: any[] = [];
 	formData: any = {
 		name: '',
@@ -225,7 +226,7 @@ export class JobPostsListComponent implements OnInit {
 	}
 
 	resetSections(): void {
-		this.sections = [];
+		this.filterSections = [];
 		this.statuses = [];
 		// add statuses and dates
 		const dateSection = {
@@ -246,8 +247,8 @@ export class JobPostsListComponent implements OnInit {
 				(statusSection.children as Array<any>).push({ name: status.name, id: status._id });
 				this.statuses.push({ name: status.name, id: status._id });
 			}
-			this.sections.push(dateSection);
-			this.sections.push(statusSection);
+			this.filterSections.push(dateSection);
+			this.filterSections.push(statusSection);
 		});
 	}
 
@@ -269,7 +270,7 @@ export class JobPostsListComponent implements OnInit {
 			for (const unit of level.units) {
 				(section.children as Array<any>).push({ name: unit.name, id: unit._id });
 			}
-			this.sections.push(section);
+			this.filterSections.push(section);
 		}
 	}
 

@@ -91,7 +91,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges {
 		}
 	}
 
-	expandCollabseSection(index: number): boolean {
+	expandCollapsedSection(index: number): boolean {
 		if (index < this.itemLimit || this.showMore) {
 			return true;
 		}
