@@ -25,7 +25,7 @@
 	max-width: 200px;
 	margin-bottom: 15px;
 	margin-left: -10px;
-	-webkit-clip-path: polygon(20px 50%, 0% 0%, calc(100% - 20px) 0%, 100% 50%, calc(100% - 20px) 100%, 0% 100%);
+	clip-path: polygon(20px 50%, 0% 0%, calc(100% - 20px) 0%, 100% 50%, calc(100% - 20px) 100%, 0% 100%);
 
 	&.current {
 		background: #fff;

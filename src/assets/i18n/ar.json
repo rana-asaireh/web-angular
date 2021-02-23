@@ -272,7 +272,7 @@
 			"failed_to_load_data": "فشل في تحميل البيانات",
 			"failed_to_delete": "فشل في الحذف",
 			"import_excel_file": "استيراد",
-			"internal_benchmarking_download": "تنزيل",
+			"internal_benchmarking_download_template": " تنزيل القالب",
 			"upload_csv_file": "تحميل ملف",
 			"close": "إغلاق",
 			"deleted_successfully": "تمت عملية الحذف بنجاح",
