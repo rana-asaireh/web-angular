@@ -27,17 +27,24 @@ export class JobPostsListComponent implements OnInit {
 	jobPosts: any;
 	pagination: Pagination = PAGINATION_INITIALS;
 	form: FormGroup = new FormGroup({});
+	postsFormGroup: FormGroup = new FormGroup({});
 	orgStructDropdown: any;
 	userOrgStructures: any[] = [];
 	selectedOrgStructId = '';
 	sections: any[] = [];
+	formData: any = {
+		name: '',
+		levels: {},
+		statuses: [],
+		date: { from: '', to: '' },
+	};
 
 	jobRequisitionType = new Dropdown({
 		key: 'jobRequisitionType',
 		label: '',
 		options: [
 			{ id: 0, key: 'sent', value: 'man_power_plan.sent' },
-			{ id: 0, key: 'received', value: 'man_power_plan.received' },
+			{ id: 1, key: 'received', value: 'man_power_plan.received' },
 		],
 	});
 	selectFirstPage = new Checkbox({
@@ -80,6 +87,7 @@ export class JobPostsListComponent implements OnInit {
 		this.form.addControl('jobRequisitionType', this.inputsGenerator.generateFormControl(this.jobRequisitionType));
 		this.form.addControl('selectFirstPage', this.inputsGenerator.generateFormControl(this.selectFirstPage));
 		this.form.addControl('selectAllPages', this.inputsGenerator.generateFormControl(this.selectAllPages));
+		this.form.addControl('posts', this.postsFormGroup);
 		this.loadPosts();
 		this.loadUserOrgStructures();
 	}
@@ -261,6 +269,8 @@ export class JobPostsListComponent implements OnInit {
 
 	formSubmitted(event: any): void {
 		console.log(event);
+		// this.formData.name = event.query;
+		// const dateFrom = event[this.translate.instant('settings.man_power_plan_search.date_published')].dateFrom;
 	}
 
 	jobRequisitionTypeChange(event: any): void {

@@ -365,6 +365,7 @@
 		"sent": "مرسَل",
 		"received": "مستَلَم",
 		"select_first_page": "حدد الصفحة الأولى",
-		"select_all_pages": "حدد كافة الصفحات"
+		"select_all_pages": "حدد كافة الصفحات",
+		"select": "تحديد"
 	}
 }

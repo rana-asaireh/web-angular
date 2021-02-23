@@ -428,6 +428,7 @@
 		"sent": "Sent",
 		"received": "Received",
 		"select_first_page": "Select first page",
-		"select_all_pages": "Select all pages"
+		"select_all_pages": "Select all pages",
+		"select": "Select"
 	}
 }

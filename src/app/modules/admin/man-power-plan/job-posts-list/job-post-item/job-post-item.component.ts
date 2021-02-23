@@ -1,4 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { FormGroup } from '@angular/forms';
+import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 
 @Component({
 	selector: 'hyr-job-post-item',
@@ -7,7 +10,22 @@ import { Component, Input, OnInit } from '@angular/core';
 })
 export class JobPostItemComponent implements OnInit {
 	@Input() jobPost: any;
-	constructor() {}
+	@Input() form: FormGroup = new FormGroup({});
+	@Input() editable = true;
+	selectCheckbox: any = {};
+	constructor(private inputsGenerator: InputsGeneratorService) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.selectCheckbox = new Checkbox({
+			key: this.jobPost._id,
+			label: '',
+			value: false,
+			config: {
+				hideTopLabel: true,
+				classes: 'text-headings fs-14',
+				isCard: false,
+			},
+		});
+		this.form.addControl(this.jobPost._id, this.inputsGenerator.generateFormControl(this.selectCheckbox));
+	}
 }

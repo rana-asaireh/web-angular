@@ -39,7 +39,7 @@
 						</div>
 						<div class="w-100">
 							<div *ngFor="let jobPost of jobPosts">
-								<hyr-job-post-item [jobPost]="jobPost"></hyr-job-post-item>
+								<hyr-job-post-item [jobPost]="jobPost" [form]="postsFormGroup"></hyr-job-post-item>
 							</div>
 							<hyr-pagination
 								*ngIf="jobPosts"
