@@ -22,6 +22,8 @@ import { StudyMajorsComponent } from './study-majors/study-majors.component';
 import { UniversitiesComponent } from './universities/universities.component';
 import { VisaStatusesComponent } from './visa-status/visa-statuses.component';
 import { ListComponent } from './list/list.component';
+import { DepartmentsComponent } from './departments/departments.component';
+import { JobTypesComponent } from './job-types/job-types.component';
 
 @NgModule({
 	declarations: [
@@ -43,6 +45,8 @@ import { ListComponent } from './list/list.component';
 		BenefitsComponent,
 		CreatePopupComponent,
 		ListComponent,
+		DepartmentsComponent,
+		JobTypesComponent,
 	],
 	imports: [CommonModule, RouterModule, SharedModule, DndModule, ReactiveFormsModule],
 })

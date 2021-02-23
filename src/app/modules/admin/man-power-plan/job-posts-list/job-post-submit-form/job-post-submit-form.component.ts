@@ -5,8 +5,6 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Level, OrgStructure } from '@shared/models/org-structure';
-import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
-import { removeSpaces } from '@shared/utilities/string';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { AdminsList } from '@shared/models/admin.model';
 import { JobPostListService } from '../job-post-list.service';
@@ -98,7 +96,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.orgStructureList && changes.orgStructureList.currentValue && this.orgStructureList) {
+		if (changes.orgStructureList?.currentValue && this.orgStructureList) {
 			this.orgStructure.options = this.orgStructureList.map((orgStructure, index) => {
 				return {
 					key: orgStructure._id,
@@ -107,25 +105,19 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				};
 			});
 		}
-		if (changes.adminList && changes.adminList.currentValue) {
+		if (changes.adminList?.currentValue) {
 			this.addLevelApproversFormGroup();
 		}
-		if (changes.recruitersList && changes.recruitersList.currentValue) {
+		if (changes.recruitersList?.currentValue) {
 			this.setRecruitersInDropdown();
 		}
-		if (changes.formInitialValue && changes.formInitialValue.currentValue) {
-			if (this.formInitialValue.orgStructure) {
-				this.form.get('orgStructure')?.setValue(this.formInitialValue.orgStructure);
-				this.onOrgStructureChange({ id: this.formInitialValue.orgStructure });
-				this.ref.detectChanges();
-				this.form.patchValue(this.formInitialValue);
-				this.formInitialValueSet = true;
-			}
+		if (changes.formInitialValue?.currentValue && this.formInitialValue.orgStructure) {
+			this.form.get('orgStructure')?.setValue(this.formInitialValue.orgStructure);
+			this.onOrgStructureChange({ id: this.formInitialValue.orgStructure });
+			this.ref.detectChanges();
+			this.form.patchValue(this.formInitialValue);
+			this.formInitialValueSet = true;
 		}
-	}
-
-	getLevelControlName(prefix: string, level: SalaryScaleLevel | Level): string {
-		return prefix + removeSpaces(level.name) + level.order;
 	}
 
 	onOrgStructureChange(event: { id: string; input?: Input }): void {
@@ -236,10 +228,6 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			this.form.addControl('orgStructureLevelHiringManagers', levelsFormControlsGroup);
 		}
 	}
-
-	get orgStructureSalaryScaleLevels(): FormGroup {
-		return this.form.controls.salaryScaleLevels as FormGroup;
-	}
 	get orgStructureLevelControlLevels(): FormGroup {
 		return this.form.controls.orgStructureLevels as FormGroup;
 	}
@@ -277,20 +265,6 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			?.get(this.jobPostListService.getLevelControlName('orgStructureLevels', level))?.value;
 	}
 
-	getLevelSelectedUnitApprovers(level: Level): string {
-		const selectedUnitId = this.getLevelSelectedUint(level);
-		if (selectedUnitId) {
-			const unit = level.units.find(u => {
-				return u._id === selectedUnitId;
-			});
-			return (unit?.approvers || [])
-				.map(approver => {
-					return this.fullNamePipe.transform(approver);
-				})
-				.join(',');
-		}
-		return '';
-	}
 	getLevelSelectedUnitHiringManagers(level: Level): string {
 		const selectedUnitId = this.getLevelSelectedUint(level);
 		if (selectedUnitId) {

@@ -125,6 +125,20 @@ export const apiPaths = {
 				update: environment.apiPath + '/benefits/{id}?type={type}',
 				delete: environment.apiPath + '/benefits/{id}?type={type}',
 			},
+			job_types: {
+				list: environment.apiPath + '/job-types?type={type}',
+				find: environment.apiPath + '/job-types?type={type}',
+				create: environment.apiPath + '/job-types?type={type}',
+				update: environment.apiPath + '/job-types/{id}?type={type}',
+				delete: environment.apiPath + '/job-types/{id}?type={type}',
+			},
+			departments: {
+				list: environment.apiPath + '/departments?type={type}',
+				find: environment.apiPath + '/departments?type={type}',
+				create: environment.apiPath + '/departments?type={type}',
+				update: environment.apiPath + '/departments/{id}?type={type}',
+				delete: environment.apiPath + '/departments/{id}?type={type}',
+			},
 		},
 		evaluationForm: {
 			getAll: `${environment.apiPath}/evaluation-forms/`,

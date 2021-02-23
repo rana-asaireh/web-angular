@@ -108,6 +108,27 @@ export class JobPostSubmitComponent implements OnInit, OnChanges {
 							number_of_vacancies: formData.numberOfVacancies,
 							hiring_managers: hiringManagers,
 						},
+						extra_details: {
+							job_type: '',
+							job_country: '',
+							job_city: '',
+							sector: '',
+							functional_area: '',
+							minimum_education: '',
+							experience_level: '',
+							benefits: [],
+							start_date: '',
+							expiry_date: '',
+							years_of_experience_from: 5,
+							years_of_experience_to: 10,
+							expected_monthly_salary_from: 1000,
+							expected_monthly_salary_to: 1500,
+							internal_hiring: true,
+							job_description: '',
+							job_requirements: '',
+							joining_date: '',
+							immediately: true,
+						},
 					};
 					this.jobPostListService.createJobPost(dataToSave as any).subscribe(
 						() => {

@@ -55,19 +55,11 @@ export class JobPostsListComponent implements OnInit {
 				() => {
 					this.loadPosts();
 					// clear rout parmas, as the popup is no longer open
-					this.router.navigate([], {
-						relativeTo: this.activatedRoute,
-						queryParams: { 'jop-post-full-details': undefined },
-						queryParamsHandling: 'merge',
-					});
+					this.clearRouteParameters();
 				},
 				() => {
 					// clear rout parmas, as the popup is no longer open
-					this.router.navigate([], {
-						relativeTo: this.activatedRoute,
-						queryParams: { 'jop-post-full-details': undefined },
-						queryParamsHandling: 'merge',
-					});
+					this.clearRouteParameters();
 				},
 			);
 		});
@@ -90,5 +82,13 @@ export class JobPostsListComponent implements OnInit {
 				});
 			},
 		);
+	}
+
+	clearRouteParameters(): void {
+		this.router.navigate([], {
+			relativeTo: this.activatedRoute,
+			queryParams: { 'jop-post-full-details': undefined },
+			queryParamsHandling: 'merge',
+		});
 	}
 }

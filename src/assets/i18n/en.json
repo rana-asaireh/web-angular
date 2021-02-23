@@ -91,6 +91,8 @@
 		"dropdown_values.deleted_successfully": "Deleted Successfully",
 		"dropdown_values.experience_from": "Experience From",
 		"dropdown_values.experience_to": "Experience To",
+		"dropdown_values.departments": "Departments",
+		"dropdown_values.job_types": "Job Types",
 		"roles.list.header_text": "Roles list",
 		"theme": {
 			"logo_theme": "Logo & theme",

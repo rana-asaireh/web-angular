@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { AbstractControl, FormGroup } from '@angular/forms';
+import { apiPaths } from '@shared/api-paths';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
@@ -12,6 +13,7 @@ import { ExperienceLevelsService } from 'src/app/modules/admin/dropdown-values/e
 import { FunctionalAreasService } from 'src/app/modules/admin/dropdown-values/functional-area/functional-areas.service';
 import { GendersService } from 'src/app/modules/admin/dropdown-values/genders/genders.service';
 import { LanguagesService } from 'src/app/modules/admin/dropdown-values/languages/languages.service';
+import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.service';
 import { MaritalStatusesService } from 'src/app/modules/admin/dropdown-values/marital-status/marital-statuses.service';
 import { SectorsService } from 'src/app/modules/admin/dropdown-values/sectors/sectors.service';
 import { SkillsService } from 'src/app/modules/admin/dropdown-values/skills/skills.service';
@@ -25,7 +27,19 @@ import { JobPostFieldService } from '../job-post-field/job-post-field.service';
 })
 export class ExtraDetailsFieldsComponent implements OnInit {
 	extraDetailsFields: JobPostField[] = [
-		{ key: 'jobType', label: 'job_type', classes: 'col-3 mt-3' },
+		{
+			key: 'jobType',
+			label: 'job_type',
+			classes: 'col-3 mt-3',
+			options: [],
+			dropDownSearch: (event: any) => {
+				this.loadJobTypes(event.data.term);
+			},
+			dropdownChanged: (event: any) => {
+				// here we need to load cities for selected country
+				this.loadJobTypes(event.id);
+			},
+		},
 		{ key: 'jobStartDate', label: 'job_start_date', classes: 'col-3 mt-3' },
 		{ key: 'jobExpiryDate', label: 'job_expiry_date', classes: 'col-3 mt-3' },
 		{
@@ -56,6 +70,7 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 			key: 'sector',
 			label: 'sector',
 			classes: 'col-3 mt-3',
+			options: [],
 			dropDownSearch: (event: any) => {
 				this.loadSectors(event.data.term);
 			},
@@ -67,8 +82,17 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 			dropDownSearch: (event: any) => {
 				this.loadSectors(event.data.term);
 			},
+			options: [],
 		},
-		{ key: 'minimumEducation', label: 'minimum_education', classes: 'col-3 mt-3' },
+		{
+			key: 'minimumEducation',
+			label: 'minimum_education',
+			classes: 'col-3 mt-3',
+			options: [],
+			dropDownSearch: (event: any) => {
+				this.loadMinimumEducation(event.data.term);
+			},
+		},
 		{ key: 'numberOfVacancies', label: 'number_of_vacancies', classes: 'col-3 mt-3' },
 		{
 			groupLabel: 'years_of_experience',
@@ -82,6 +106,7 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 			classes: 'col-3 mt-3',
 			key: 'experienceLevel',
 			label: 'experience_level',
+			options: [],
 			dropDownSearch: (event: any) => {
 				this.loadExperienceLevels(event.data.term);
 			},
@@ -90,8 +115,8 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 			groupLabel: 'expected_monthly_salary',
 			groupClasses: 'col-3 mt-3',
 			children: [
-				{ classes: 'col-6', key: 'expectedMonthlySalaryFrom' },
-				{ classes: 'col-6', key: 'expectedMonthlySalaryTo' },
+				{ classes: 'col-6', key: 'expectedMonthlySalaryFrom', placeHolder: 'expected_monthly_salary_from' },
+				{ classes: 'col-6', key: 'expectedMonthlySalaryTo', placeHolder: 'expected_monthly_salary_to' },
 			],
 		},
 		{
@@ -158,6 +183,10 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 		{
 			classes: 'col-3 mt-3',
 			key: 'drivingLicense',
+			label: 'driving_license',
+			configs: {
+				hideTopLabel: true,
+			},
 		},
 		{
 			classes: 'col-3 mt-3',
@@ -222,9 +251,9 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 	];
 	assessmentTestForCandidatesFields: JobPostField[] = [
 		{
-			classes: 'col-3 mt-3',
+			classes: 'col-6 mt-3',
 			key: 'assessmentTestForCandidatesFlag',
-			label: '',
+			label: 'assessment_test_for_candidates',
 			configs: {
 				hideTopLabel: true,
 				values: [
@@ -240,7 +269,7 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 			},
 		},
 		{
-			classes: 'col-3 mt-3',
+			classes: 'col-6 mt-3',
 			key: 'assessmentTestForCandidates',
 			label: '',
 			// its important to define options here so the field take it when you edit on it
@@ -340,6 +369,7 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 		private martialStatusService: MaritalStatusesService,
 		private benefitsService: BenefitsService,
 		private inputsGeneratorService: InputsGeneratorService,
+		private listService: ListService,
 	) {}
 
 	ngOnInit(): void {
@@ -357,6 +387,8 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 		this.loadMartialStatuses();
 		this.loadAssessmentTestForCandidates();
 		this.loadBenefits();
+		this.loadJobTypes();
+		this.loadMinimumEducation();
 	}
 
 	loadCountries(fieldName: string, term?: string): void {
@@ -430,6 +462,24 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 			.getMaritalStatusesList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
 			.subscribe(response => {
 				this.populateDropdownValues(response, 'martialStatus');
+			});
+	}
+	loadJobTypes(term?: string): void {
+		this.listService
+			.getList(apiPaths.admin.dropdownValues.job_types, { name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+			.subscribe(response => {
+				this.populateDropdownValues(response, 'jobType');
+			});
+	}
+	loadMinimumEducation(term?: string): void {
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.educationLevels,
+				{ name: term },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+			)
+			.subscribe(response => {
+				this.populateDropdownValues(response, 'minimumEducation');
 			});
 	}
 	loadAssessmentTestForCandidates(term?: string): void {

@@ -56,7 +56,7 @@ export class JobPostFieldService {
 			if (this.datePickerFields.includes(field.key)) {
 				return new Datepicker({
 					key: field.key,
-					label: 'man_power_plan.' + field.label,
+					label: 'man_power_plan.' + (field.label || field.key),
 					config: {
 						hideTopLabel: !field.label,
 						...field.configs,
@@ -67,7 +67,7 @@ export class JobPostFieldService {
 			} else if (this.dropdownFields.includes(field.key)) {
 				return new Dropdown({
 					key: field.key,
-					label: 'man_power_plan.' + field.key,
+					label: 'man_power_plan.' + (field.label || field.key),
 					value: '',
 					config: {
 						hideTopLabel: !field.label,
@@ -80,7 +80,7 @@ export class JobPostFieldService {
 			} else if (this.tagsFields.includes(field.key)) {
 				return new Dropdown({
 					key: field.key,
-					label: 'man_power_plan.' + field.key,
+					label: 'man_power_plan.' + (field.label || field.key),
 					value: '',
 					config: {
 						hideTopLabel: !field.label,
@@ -93,7 +93,7 @@ export class JobPostFieldService {
 			} else if (this.checkboxFields.includes(field.key)) {
 				return new Checkbox({
 					key: field.key,
-					label: 'man_power_plan.' + field.key,
+					label: 'man_power_plan.' + (field.label || field.key),
 					value: false,
 					placeholder: field.placeHolder ? 'man_power_plan.' + field.placeHolder : '',
 					config: {
@@ -104,7 +104,7 @@ export class JobPostFieldService {
 			} else if (this.radioButtons.includes(field.key)) {
 				return new Radio({
 					key: field.key,
-					label: 'man_power_plan.' + field.key,
+					label: 'man_power_plan.' + (field.label || field.key),
 					value: false,
 					config: {
 						hideTopLabel: !field.label,
@@ -115,7 +115,7 @@ export class JobPostFieldService {
 			} else if (this.numberFields.includes(field.key)) {
 				return new TextBox({
 					key: field.key,
-					label: 'man_power_plan.' + field.key,
+					label: 'man_power_plan.' + (field.label || field.key),
 					value: '',
 					type: 'number',
 					config: {
@@ -127,7 +127,7 @@ export class JobPostFieldService {
 			} else {
 				return new TextBox({
 					key: field.key,
-					label: 'man_power_plan.' + field.key,
+					label: 'man_power_plan.' + (field.label || field.key),
 					value: '',
 					config: {
 						hideTopLabel: !field.label,

@@ -1,14 +1,13 @@
-<ng-container *ngIf="!inputSchemas.length">
-	<hyr-form-input
-		[input]="inputSchema"
-		[form]="formGroup"
-		(dropDownSearch)="dropDownSearch.emit($event)"
-		(dropdownChanged)="dropdownChanged.emit($event)"
-		(radioUpdated)="radioUpdated.emit($event)"
-		(textBoxUpdated)="textBoxUpdated.emit($event)"
-	>
-	</hyr-form-input>
-</ng-container>
+<hyr-form-input
+	*ngIf="!inputSchemas.length"
+	[input]="inputSchema"
+	[form]="formGroup"
+	(dropDownSearch)="dropDownSearch.emit($event)"
+	(dropdownChanged)="dropdownChanged.emit($event)"
+	(radioUpdated)="radioUpdated.emit($event)"
+	(textBoxUpdated)="textBoxUpdated.emit($event)"
+>
+</hyr-form-input>
 
 <ng-container *ngIf="inputSchemas.length">
 	<div *ngIf="field && field.groupLabel">
