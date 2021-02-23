@@ -368,7 +368,27 @@
 		"maximum_upload_5_mb": "Maximum Upload Size 5 MB",
         "error_in_form_please_check_your_data": "Error in form, please check your data.",
         "all_jobs": "All Jobs",
-        "view_and_apply": "View & Apply"
+        "view_and_apply": "View & Apply",
+        "job_posted_on": "Job posted on:",
+        "closes_on": "Closes on",
+        "apply_now": "Apply Now",
+        "job_details": "Job Details",
+        "job_description": "Job Description",
+        "job_requirements": "Job Requirements",
+        "required_skills": "Required Skills",
+        "benefits": "Benefits",
+        "interviews": "Interviews",
+        "online_video_interview": "Online Video Interview",
+        "interviewer": "Interviewer",
+        "date_and_time": "Date & Time",
+        "duration": "Duration",
+        "my_jobs": "My Jobs",
+        "view_employer_feedback": "View Employer Feedback",
+        "hide_employer_feedback": "Hide Employer Feedback",
+        "application": "Application",
+        "in_progress": "In Progress",
+        "successful": "Successful",
+        "un_successful": "Unsuccessful"
 
 	},
 	"others": {

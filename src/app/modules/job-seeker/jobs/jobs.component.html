@@ -1,1 +1,12 @@
-<router-outlet> </router-outlet>
+<ul ngbNav class="nav-tabs mb-4" [activeId]="router.url">
+	<li ngbNavItem domId="/job-seeker/jobs">
+		<a ngbNavLink routerLink=".">{{ 'job_seeker.all_jobs' | translate }}</a>
+	</li>
+	<li ngbNavItem domId="/job-seeker/jobs/my-jobs">
+		<a ngbNavLink routerLink="my-jobs">{{ 'job_seeker.my_jobs' | translate }}</a>
+	</li>
+	<li ngbNavItem domId="/job-seeker/jobs/interviews">
+		<a ngbNavLink routerLink="interviews">{{ 'job_seeker.interviews' | translate }}</a>
+	</li>
+</ul>
+<router-outlet></router-outlet>

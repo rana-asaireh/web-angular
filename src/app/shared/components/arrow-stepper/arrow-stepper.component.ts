@@ -7,8 +7,13 @@ import { Component, Input, OnInit } from '@angular/core';
 })
 export class ArrowStepperComponent implements OnInit {
 	@Input() subTitle = '';
+	@Input() size = 'lg';
+	@Input() activatePrevious = false;
+	@Input() activeStepIndex = -1;
 	@Input() steps: any;
 	constructor() {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		console.log(this.activeStepIndex);
+	}
 }

@@ -1,9 +1,17 @@
 <div class="row no-gutters justify-content-between bg-white w-100 primary-radius light-shadow mb-2 p-4">
 	<div class="d-flex col-10 flex-row h-100">
-		<div>1</div>
-		<div>2</div>
+		<div class="d-flex align-items-center justify-content-center primary-radius primary-border p-2">
+			<hyr-logo></hyr-logo>
+		</div>
+		<div class="d-flex flex-column mx-3">
+			<h6 class="font-weight-bold fs-15">Structural Design Engineer</h6>
+			<span class="font-weight-bold">Samsung</span>
+			<span class="fs-14">Dubai</span>
+			<span class="fs-14">{{ 'job_seeker.job_posted_on' | translate }} 19 Jan.2021</span>
+			<span class="fs-14">{{ 'job_seeker.closes_on' | translate }} 30 Oct, 2020</span>
+		</div>
 	</div>
-	<div class="h-100">
-		<hyr-button label="job_seeker.view_and_apply" classes="btn-primary"></hyr-button>
+	<div class="d-flex align-items-center">
+		<hyr-button label="job_seeker.view_and_apply" classes="btn-primary" routerLink="details"></hyr-button>
 	</div>
 </div>
