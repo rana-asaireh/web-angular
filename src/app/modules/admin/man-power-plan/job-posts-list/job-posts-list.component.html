@@ -20,14 +20,17 @@
 							></hyr-button>
 						</div>
 						<div class="w-100 pb-4 border-bottom d-flex justify-content-between align-items-center">
-							<div class="text-headings d-flex align-items-center">
-								<hyr-form-input [input]="selectFirstPage" [form]="form"></hyr-form-input>
-								<span>{{ 'man_power_plan.select_first_page' | translate }}</span>
+							<div class="d-flex">
+								<div class="text-headings d-flex justify-content-start align-items-center">
+									<hyr-form-input [input]="selectFirstPage" [form]="form"></hyr-form-input>
+									<span>{{ 'man_power_plan.select_first_page' | translate }}</span>
+								</div>
+								<div class="text-headings d-flex justify-content-start align-items-center">
+									<hyr-form-input [input]="selectAllPages" [form]="form"></hyr-form-input>
+									<span>{{ 'man_power_plan.select_all_pages' | translate }}</span>
+								</div>
 							</div>
-							<div class="text-headings d-flex align-items-center">
-								<hyr-form-input [input]="selectAllPages" [form]="form"></hyr-form-input>
-								<span>{{ 'man_power_plan.select_all_pages' | translate }}</span>
-							</div>
+
 							<hyr-form-input
 								[input]="jobRequisitionType"
 								[form]="form"

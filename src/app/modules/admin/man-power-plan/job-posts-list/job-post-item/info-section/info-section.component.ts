@@ -1,4 +1,5 @@
 import { Component, Input, OnInit, OnChanges, SimpleChanges } from '@angular/core';
+import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 
 @Component({
 	selector: 'hyr-info-section',
@@ -23,8 +24,9 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 
 	formatRecruiterStr(): void {
 		const arr = [];
+		const fullNamePipe = new FullNamePipe();
 		for (const rec of this.jobPost.basic_details.recruiters) {
-			const recSt = `${rec.first_name} ${rec.middle_name} ${rec.last_name}`;
+			const recSt = fullNamePipe.transform(rec);
 			arr.push(recSt);
 		}
 		this.recruiterStr = arr.join(', ');
@@ -32,9 +34,10 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 
 	formatHiringMgrStr(): void {
 		const arr = [];
+		const fullNamePipe = new FullNamePipe();
 		for (const mgr of this.jobPost.basic_details.hiring_managers) {
 			for (const admin of mgr.admins) {
-				const adminSt = `${admin.first_name} ${admin.middle_name} ${admin.last_name}`;
+				const adminSt = fullNamePipe.transform(admin);
 				arr.push(adminSt);
 			}
 		}

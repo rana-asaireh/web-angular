@@ -46,6 +46,7 @@ export class JobPostsListComponent implements OnInit {
 		value: false,
 		config: {
 			hideTopLabel: true,
+			classes: 'bg-white',
 		},
 	});
 	selectAllPages = new Checkbox({
@@ -54,6 +55,7 @@ export class JobPostsListComponent implements OnInit {
 		value: false,
 		config: {
 			hideTopLabel: true,
+			classes: 'bg-white',
 		},
 	});
 
@@ -238,6 +240,10 @@ export class JobPostsListComponent implements OnInit {
 
 	orgStructureChange(event: any): void {
 		this.resetSections();
+		if (event.id === undefined) {
+			this.selectedOrgStructId = '';
+			return;
+		}
 		this.selectedOrgStructId = event.id;
 		const orgStruct = this.getSelectedOrgStructure();
 		for (const level of orgStruct.levels) {
