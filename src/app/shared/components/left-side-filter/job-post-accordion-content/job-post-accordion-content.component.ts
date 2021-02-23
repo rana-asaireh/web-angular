@@ -54,7 +54,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges {
 		this.showMore = false;
 		this.statusInfo = [];
 		this.formGroup = new FormGroup({});
-		this.form.addControl(this.inputData.title, this.formGroup);
+		this.form.addControl(this.inputData.key, this.formGroup);
 		if (this.inputData.isDateRange) {
 			this.formGroup.addControl('dateFrom', this.inputsGenerator.generateFormControl(this.dateFrom));
 			this.formGroup.addControl('dateTo', this.inputsGenerator.generateFormControl(this.dateTo));
