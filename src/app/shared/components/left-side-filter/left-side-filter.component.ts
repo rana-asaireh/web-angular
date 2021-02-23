@@ -32,8 +32,7 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit, OnChanges
 	constructor(private inputsGenerator: InputsGeneratorService) {}
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.sections) {
-			this.formGroup = new FormGroup({});
-			this.dropdowns = [];
+			this.removeDropDowns();
 			this.addDropDowns();
 		}
 	}
@@ -70,6 +69,18 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit, OnChanges
 				});
 				this.dropdowns[section.key] = dropdown;
 				this.formGroup.addControl(section.key, this.inputsGenerator.generateFormControl(dropdown));
+			}
+		}
+	}
+
+	removeDropDowns(): void {
+		if (this.dropdowns.length === 0) {
+			return;
+		}
+		this.dropdowns = [];
+		for (const section of this.sections) {
+			if (section.type === 'dropdown') {
+				this.formGroup.removeControl(section.key);
 			}
 		}
 	}
