@@ -31,10 +31,23 @@ export class JobPostFieldService {
 		'country',
 		'gender',
 		'martialStatus',
+		'nationalities',
+		'assessmentTestForCandidates',
 	];
 	public tagsFields = ['skills', 'languagesKnown', 'visaStatus'];
-	public checkboxFields: string[] = ['immediate', 'drivingLicense'];
-	public radioButtons: string[] = [];
+	public checkboxFields: string[] = [
+		'immediate',
+		'drivingLicense',
+		'criteriaApplicantLocation',
+		'criteriaAge',
+		'criteriaApplicantCity',
+		'criteriaYearOfExperience',
+		'criteriaApplicantNationality',
+		'criteriaExperienceLevel',
+		'criteriaGender',
+		'criteriaLanguage',
+	];
+	public radioButtons: string[] = ['internalHiring', 'assessmentTestForCandidatesFlag'];
 
 	constructor() {}
 
@@ -45,8 +58,8 @@ export class JobPostFieldService {
 					key: field.key,
 					label: 'man_power_plan.' + field.label,
 					config: {
-						...field.configs,
 						hideTopLabel: !field.label,
+						...field.configs,
 					},
 					value: '',
 					placeholder: field.placeHolder ? 'man_power_plan.' + field.placeHolder : '',
@@ -57,9 +70,9 @@ export class JobPostFieldService {
 					label: 'man_power_plan.' + field.key,
 					value: '',
 					config: {
+						hideTopLabel: !field.label,
 						...field.configs,
 						isSearchable: true,
-						hideTopLabel: !field.label,
 					},
 					placeholder: field.placeHolder ? 'man_power_plan.' + field.placeHolder : '',
 					options: field.options,
@@ -70,9 +83,9 @@ export class JobPostFieldService {
 					label: 'man_power_plan.' + field.key,
 					value: '',
 					config: {
+						hideTopLabel: !field.label,
 						...field.configs,
 						isSearchable: true,
-						hideTopLabel: !field.label,
 					},
 					placeholder: field.placeHolder ? 'man_power_plan.' + field.placeHolder : '',
 					options: field.options,
@@ -84,8 +97,8 @@ export class JobPostFieldService {
 					value: false,
 					placeholder: field.placeHolder ? 'man_power_plan.' + field.placeHolder : '',
 					config: {
-						...field.configs,
 						hideTopLabel: !field.label,
+						...field.configs,
 					},
 				});
 			} else if (this.radioButtons.includes(field.key)) {
@@ -94,8 +107,8 @@ export class JobPostFieldService {
 					label: 'man_power_plan.' + field.key,
 					value: false,
 					config: {
-						...field.configs,
 						hideTopLabel: !field.label,
+						...field.configs,
 					},
 					placeholder: field.placeHolder ? 'man_power_plan.' + field.placeHolder : '',
 				});
@@ -106,8 +119,8 @@ export class JobPostFieldService {
 					value: '',
 					type: 'number',
 					config: {
-						...field.configs,
 						hideTopLabel: !field.label,
+						...field.configs,
 					},
 					placeholder: field.placeHolder ? 'man_power_plan.' + field.placeHolder : '',
 				});
@@ -117,8 +130,8 @@ export class JobPostFieldService {
 					label: 'man_power_plan.' + field.key,
 					value: '',
 					config: {
-						...field.configs,
 						hideTopLabel: !field.label,
+						...field.configs,
 					},
 					placeholder: field.placeHolder ? 'man_power_plan.' + field.placeHolder : '',
 				});
