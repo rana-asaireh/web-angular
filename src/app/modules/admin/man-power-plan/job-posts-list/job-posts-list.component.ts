@@ -23,7 +23,6 @@ import { Checkbox } from '@shared/components/form-inputs/components/checkbox/che
 export class JobPostsListComponent implements OnInit {
 	@ViewChild('nav') ngbNav: any;
 	activeTab = 'budgeted_vacancies';
-	posts: any[] = [];
 	jopPostModalReference: NgbModalRef | null = null;
 	jobPosts: any;
 	pagination: Pagination = PAGINATION_INITIALS;
@@ -90,7 +89,7 @@ export class JobPostsListComponent implements OnInit {
 		this.form.addControl('selectFirstPage', this.inputsGenerator.generateFormControl(this.selectFirstPage));
 		this.form.addControl('selectAllPages', this.inputsGenerator.generateFormControl(this.selectAllPages));
 		this.form.addControl('posts', this.postsFormGroup);
-		this.loadPosts();
+		this.loadPosts({});
 		this.loadUserOrgStructures();
 	}
 
@@ -115,13 +114,16 @@ export class JobPostsListComponent implements OnInit {
 				);
 			},
 			(error: any) => {
-				console.log(error);
+				this.toastService.show(error?.error?.message, {
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
 			},
 		);
 	}
 
-	loadPosts(): void {
-		this.jobPostListService.getJobPosts({ page: this.pagination.page }).subscribe(
+	loadPosts(options: any): void {
+		this.jobPostListService.getJobPosts({ page: this.pagination.page, ...options }).subscribe(
 			(data: any) => {
 				this.jobPosts = data.docs;
 				this.setPagination(data.page, data.totalDocs, data.limit);
@@ -161,7 +163,7 @@ export class JobPostsListComponent implements OnInit {
 			});
 			this.jopPostModalReference.result.then(
 				() => {
-					this.loadPosts();
+					this.loadPosts({});
 					// clear rout parmas, as the popup is no longer open
 					this.router.navigate([], {
 						relativeTo: this.activatedRoute,
@@ -181,7 +183,7 @@ export class JobPostsListComponent implements OnInit {
 		});
 		this.jopPostModalReference.result.then(
 			() => {
-				this.loadPosts();
+				this.loadPosts({});
 				// clear rout parmas, as the popup is no longer open
 				this.router.navigate([], {
 					relativeTo: this.activatedRoute,
@@ -212,7 +214,7 @@ export class JobPostsListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.loadPosts();
+		this.loadPosts({});
 	}
 
 	getSelectedOrgStructure(): any {
@@ -279,7 +281,6 @@ export class JobPostsListComponent implements OnInit {
 	}
 
 	formSubmitted(event: any): void {
-		// console.log(event);
 		this.resetFormData();
 		if (this.selectedOrgStructId === '') {
 			return;
@@ -345,7 +346,9 @@ export class JobPostsListComponent implements OnInit {
 	}
 
 	jobRequisitionTypeChange(event: any): void {
-		console.log(event);
+		if (event.id === 'sent') {
+			this.loadPosts({ requested: true });
+		}
 	}
 
 	changeTab(tabId: string): void {

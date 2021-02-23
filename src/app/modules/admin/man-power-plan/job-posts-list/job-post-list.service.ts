@@ -31,7 +31,10 @@ export class JobPostListService {
 	}
 
 	getJobPosts(options: any): Observable<any> {
-		return this.http.get(`${apiPaths.admin.jobPosting.getAll}?page=${options?.page || '1'}`).pipe(
+		const url = `${apiPaths.admin.jobPosting.getAll}?page=${options?.page || '1'}&planned=${
+			options.planned ? options.planned + '~' : ''
+		}&requested=${options.requested ? options.requested + '~' : ''}`;
+		return this.http.get(url).pipe(
 			map((data: any) => {
 				return data;
 			}),
