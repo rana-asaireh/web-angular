@@ -22,7 +22,7 @@
 	</div>
 
 	<div *ngFor="let item of inputData.children; index as i">
-		<div *ngIf="expandCollabseSection(i)" class="d-flex justify-content-between align-items-baseline">
+		<div *ngIf="expandCollapsedSection(i)" class="d-flex justify-content-between align-items-baseline">
 			<div>
 				<span class="text-headings text-capitalize opacity-3">{{ item.name }}</span>
 				<span *ngIf="isStatus" [class]="statusInfo[i].color">{{ statusInfo[i].name }}</span>
@@ -39,7 +39,7 @@
 
 	<hyr-button
 		type="button"
-		[classes]="'btn btn-link text-headings p-0'"
+		classes="btn btn-link text-headings p-0"
 		(clicked)="toggleShowMore()"
 		*ngIf="showMoreButtonNeeded()"
 		[label]="getShowLabel()"

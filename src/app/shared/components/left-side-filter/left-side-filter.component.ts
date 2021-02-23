@@ -11,20 +11,6 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 })
 export class LeftSideFilterComponent implements OnInit, AfterViewInit, OnChanges {
 	@Input() sections: any[] = [];
-	// [
-	//  {
-	// 		type: 'dropdown' | 'accordion',
-	// 		title: string,
-	// 		key: string,
-	// 		isDateRange: boolean,
-	// 		isStatus: boolean,
-	// 		multiple: boolean,
-	// 		children: [
-	// 		{name: string, id: string}
-	// 		]
-	// 	}
-	//  ]
-
 	@Output() formSubmitted = new EventEmitter<any>();
 	formGroup: FormGroup = new FormGroup({});
 	dropdowns: any = {};
