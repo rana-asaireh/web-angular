@@ -24,7 +24,7 @@
 					<div class="text-headings text-capitalize font-weight-bold">{{ section.title }}</div>
 					<div>
 						<hyr-form-input
-							[input]="dropdowns[section.title]"
+							[input]="dropdowns[section.key]"
 							[form]="formGroup"
 							(dropdownChanged)="sendFormData()"
 						>

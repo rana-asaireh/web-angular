@@ -15,6 +15,7 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit, OnChanges
 	//  {
 	// 		type: 'dropdown' | 'accordion',
 	// 		title: string,
+	// 		key: string,
 	// 		isDateRange: boolean,
 	// 		isStatus: boolean,
 	// 		multiple: boolean,
@@ -54,7 +55,7 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit, OnChanges
 		for (const section of this.sections) {
 			if (section.type === 'dropdown') {
 				const dropdown = new Dropdown({
-					key: section.title,
+					key: section.key,
 					label: '',
 					config: {
 						multiple: section.multiple ? section.multiple : false,
@@ -67,8 +68,8 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit, OnChanges
 						};
 					}),
 				});
-				this.dropdowns[section.title] = dropdown;
-				this.formGroup.addControl(section.title, this.inputsGenerator.generateFormControl(dropdown));
+				this.dropdowns[section.key] = dropdown;
+				this.formGroup.addControl(section.key, this.inputsGenerator.generateFormControl(dropdown));
 			}
 		}
 	}
