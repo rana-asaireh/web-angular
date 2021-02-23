@@ -228,11 +228,13 @@ export class JobPostsListComponent implements OnInit {
 		// add statuses and dates
 		const dateSection = {
 			type: 'accordion',
+			key: 'datePublished',
 			title: this.translate.instant('settings.man_power_plan_search.date_published'),
 			isDateRange: true,
 		};
 		const statusSection = {
 			type: 'accordion',
+			key: 'status',
 			title: this.translate.instant('settings.man_power_plan_search.status'),
 			isStatus: true,
 			children: [],
@@ -257,6 +259,7 @@ export class JobPostsListComponent implements OnInit {
 		for (const level of orgStruct.levels) {
 			const section = {
 				type: 'accordion',
+				key: level._id,
 				title: level.name,
 				children: [],
 			};
