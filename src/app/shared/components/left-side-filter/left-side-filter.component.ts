@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Output, EventEmitter, AfterViewInit } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, AfterViewInit, OnChanges, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { debounceTime } from 'rxjs/operators';
@@ -9,7 +9,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 	templateUrl: './left-side-filter.component.html',
 	styleUrls: ['./left-side-filter.component.scss'],
 })
-export class LeftSideFilterComponent implements OnInit, AfterViewInit {
+export class LeftSideFilterComponent implements OnInit, AfterViewInit, OnChanges {
 	@Input() sections: any[] = [];
 	// [
 	//  {
@@ -29,6 +29,13 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 	dropdowns: any = {};
 
 	constructor(private inputsGenerator: InputsGeneratorService) {}
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.sections) {
+			this.formGroup = new FormGroup({});
+			this.dropdowns = [];
+			this.addDropDowns();
+		}
+	}
 
 	ngAfterViewInit(): void {
 		setTimeout(() => {
@@ -41,9 +48,7 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit {
 		});
 	}
 
-	ngOnInit(): void {
-		this.addDropDowns();
-	}
+	ngOnInit(): void {}
 
 	addDropDowns(): void {
 		for (const section of this.sections) {
