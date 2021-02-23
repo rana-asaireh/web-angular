@@ -114,11 +114,7 @@ export class JobPostsListComponent implements OnInit {
 		);
 	}
 
-	filterFormSubmitted(event: any): void {
-		console.log(event);
-		// this.formData.name = event.query;
-		// const dateFrom = event[this.translate.instant('settings.man_power_plan_search.date_published')].dateFrom;
-	}
+	filterFormSubmitted(event: any): void {}
 
 	loadUserOrgStructures(): void {
 		this.orgStructureService.getCurrentUserOrgStructures().subscribe(
@@ -194,12 +190,8 @@ export class JobPostsListComponent implements OnInit {
 	}
 
 	getSelectedOrgStructure(): any {
-		let orgStruct;
-		for (const orgStructure of this.userOrgStructures) {
-			if (orgStructure._id === this.selectedOrgStructId) {
-				orgStruct = orgStructure;
-			}
-		}
-		return orgStruct;
+		return this.userOrgStructures.find(orgStructure => {
+			return orgStructure._id === this.selectedOrgStructId;
+		});
 	}
 }

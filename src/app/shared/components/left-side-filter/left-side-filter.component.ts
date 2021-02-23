@@ -18,18 +18,15 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit, OnChanges
 	constructor(private inputsGenerator: InputsGeneratorService) {}
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.sections) {
-			this.removeDropDowns();
+			if (changes.sections.previousValue) {
+				this.removeOldControls(changes.sections.previousValue);
+			}
 			this.addDropDowns();
 		}
 	}
 
 	ngAfterViewInit(): void {
-		setTimeout(() => {
-			// this is to remove ExpressionChangedAfterItHasBeenCheckedError
-			this.formGroup.reset();
-		});
-		const query = 'query';
-		this.formGroup.controls[query].valueChanges.pipe(debounceTime(1000)).subscribe(data => {
+		this.formGroup.controls.query.valueChanges.pipe(debounceTime(1000)).subscribe(data => {
 			this.queryFieldChanged(data);
 		});
 	}
@@ -59,28 +56,23 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit, OnChanges
 		}
 	}
 
-	removeDropDowns(): void {
-		if (this.dropdowns.length === 0) {
-			return;
-		}
+	removeOldControls(previousSections: any[]): void {
 		this.dropdowns = [];
-		for (const section of this.sections) {
-			if (section.type === 'dropdown') {
-				this.formGroup.removeControl(section.key);
-			}
+		for (const section of previousSections) {
+			this.formGroup.removeControl(section.key);
 		}
 	}
 
 	queryFieldChanged(query: string): void {
-		if (!query) {
-			return;
+		if (query) {
+			this.emitFormData();
 		}
-		this.emitFormData();
 	}
 
 	emitFormData(): void {
 		const value = this.formGroup.value;
 		if (!value.filter) {
+			// remove filter property returned by hyr-search-bar
 			delete value.filter;
 		}
 		this.formSubmitted.emit(value);

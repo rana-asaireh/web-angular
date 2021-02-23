@@ -156,8 +156,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges {
 	}
 
 	dateToUpdated(): void {
-		const dateTo = 'dateTo';
-		if (this.formGroup.controls[dateTo].dirty && this.formGroup.controls[dateTo].valid && this.sendDateTo) {
+		if (this.formGroup.controls.dateTo.dirty && this.formGroup.controls.dateTo.valid && this.sendDateTo) {
 			this.filterChanged.emit();
 		}
 	}
