@@ -1,5 +1,5 @@
 <div class="w-100 d-flex flex-column border bg-white">
-	<form (ngSubmit)="sendFormData()" [formGroup]="formGroup">
+	<form (ngSubmit)="emitFormData()" [formGroup]="formGroup">
 		<div class="d-flex justify-content-center align-items-center p-3">
 			<hyr-search-bar [hideFilter]="true" [form]="formGroup"></hyr-search-bar>
 		</div>
@@ -15,7 +15,7 @@
 							[inputData]="section"
 							[form]="formGroup"
 							[isStatus]="section.isStatus ? section.isStatus : false"
-							(filterChanged)="sendFormData()"
+							(filterChanged)="emitFormData()"
 						>
 						</hyr-job-post-accordion-content>
 					</accordion-group>
@@ -26,7 +26,7 @@
 						<hyr-form-input
 							[input]="dropdowns[section.key]"
 							[form]="formGroup"
-							(dropdownChanged)="sendFormData()"
+							(dropdownChanged)="emitFormData()"
 						>
 						</hyr-form-input>
 					</div>

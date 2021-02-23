@@ -78,10 +78,10 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit, OnChanges
 		if (!query) {
 			return;
 		}
-		this.sendFormData();
+		this.emitFormData();
 	}
 
-	sendFormData(): void {
+	emitFormData(): void {
 		const value = this.formGroup.value;
 		if (!value.filter) {
 			delete value.filter;
