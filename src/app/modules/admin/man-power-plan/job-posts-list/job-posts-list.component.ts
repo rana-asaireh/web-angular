@@ -114,7 +114,9 @@ export class JobPostsListComponent implements OnInit {
 		);
 	}
 
-	filterFormSubmitted(event: any): void {}
+	filterFormSubmitted(event: any): void {
+		console.log(event);
+	}
 
 	loadUserOrgStructures(): void {
 		this.orgStructureService.getCurrentUserOrgStructures().subscribe(
