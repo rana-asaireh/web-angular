@@ -49,6 +49,11 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges {
 	ngOnInit(): void {}
 
 	init(): void {
+		this.sendDateTo = true;
+		this.checkboxes = [];
+		this.showMore = false;
+		this.statusInfo = [];
+		this.formGroup = new FormGroup({});
 		this.form.addControl(this.inputData.title, this.formGroup);
 		if (this.inputData.isDateRange) {
 			this.formGroup.addControl('dateFrom', this.inputsGenerator.generateFormControl(this.dateFrom));
