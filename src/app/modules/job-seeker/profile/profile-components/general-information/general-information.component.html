@@ -1,15 +1,17 @@
-<div class="card light-shadow">
+<div class="card light-shadow h-100" *ngIf="fields">
 	<div class="card-header d-flex justify-content-between">
 		<span class="font-weight-bold">GENERAL INFORMATION</span>
-		<span class="px-2 py-1 material-icons fs-16 rounded border">edit</span>
+		<span class="px-2 py-1 material-icons fs-16 rounded border" (click)="openGeneralInformationModal()">edit</span>
 	</div>
 	<div class="card-body d-flex flex-column pt-2">
 		<div class="row border-bottom pb-3 px-2">
-			<img src="/assets/profile.png" class="col-12 px-5 px-lg-0 col-lg-4 p-0" />
-			<div class="col-12 col-lg-8">
+			<div class="col-12 col-md-6 col-lg-4 d-flex align-items-center">
+				<img [src]="profileImage" class="profile-image" />
+			</div>
+			<div class="col-12 col-md-6 col-lg-8">
 				<div class="d-flex flex-column fs-14">
-					<span class="font-weight-bold fs-16">Timothy smith</span>
-					<span class="text-body-color">Software developer</span>
+					<span class="font-weight-bold fs-16">{{ fields.first_name }} {{ fields.last_name }}</span>
+					<span class="text-body-color" *ngIf="fields.job_by_title">{{ fields.job_by_title }}</span>
 					<span class="text-body-color">BLOOVO Middle East FZLLC</span>
 					<span class="text-body-color">Riyadh, Saudi Arabia</span>
 					<span class="text-body-color">Reference Id: {{ '000085' }}</span>
@@ -22,9 +24,14 @@
 			<div class="col-8">
 				<div class="d-flex flex-column fs-14">
 					<span class="font-weight-bold fs-16">Contact information</span>
-					<span class="text-body-color">Abu Dhabi, United Arab Emirates</span>
-					<span class="text-body-color">aabumousa@bloovo.com</span>
-					<span class="text-body-color">{{ '+972597410077' }}</span>
+					<span
+						class="text-body-color"
+						*ngIf="fields.current_city_of_residence && fields.current_country_of_residence"
+						>{{ fields.current_city_of_residence.job_seeker }},
+						{{ fields.current_country_of_residence.job_seeker }}</span
+					>
+					<span class="text-body-color" *ngIf="fields.email">{{ fields.email }}</span>
+					<span class="text-body-color" *ngIf="fields.mobile_number">{{ fields.mobile_number }}</span>
 				</div>
 			</div>
 		</div>

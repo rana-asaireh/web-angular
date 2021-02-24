@@ -1,13 +1,11 @@
-<div class="card light-shadow">
+<div class="card light-shadow mt-2">
 	<div class="card-header d-flex justify-content-between">
 		<span class="font-weight-bold">Education</span>
 		<span class="px-2 py-1 material-icons fs-16 rounded border">edit</span>
 	</div>
 	<div class="card-body">
-		<hyr-education-item></hyr-education-item>
-		<hr />
-		<hyr-education-item></hyr-education-item>
-		<hr />
-		<hyr-education-item></hyr-education-item>
+		<div *ngFor="let field of educationInformation; let index = index">
+			<hyr-education-item [field]="field"></hyr-education-item>
+		</div>
 	</div>
 </div>

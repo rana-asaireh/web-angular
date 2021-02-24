@@ -1,11 +1,12 @@
-<div class="card light-shadow">
+<div class="card light-shadow mt-2">
 	<div class="card-header d-flex justify-content-between">
+		<!-- TODO: use translations -->
 		<span class="font-weight-bold"># Tags</span>
 		<span class="px-2 py-1 material-icons fs-16 rounded border">edit</span>
 	</div>
-	<div class="card-body">
-		<hyr-tags-item></hyr-tags-item>
-		<hyr-tags-item></hyr-tags-item>
-		<hyr-tags-item></hyr-tags-item>
+	<div class="card-body d-flex">
+		<div *ngFor="let tag of tags">
+			<hyr-tags-item [tag]="tag"></hyr-tags-item>
+		</div>
 	</div>
 </div>

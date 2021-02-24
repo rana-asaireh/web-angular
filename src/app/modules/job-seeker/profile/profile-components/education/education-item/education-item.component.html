@@ -1,15 +1,17 @@
-<div class="row fs-14">
+<div class="row fs-14" *ngIf="field">
 	<div class="col-4 d-flex flex-column">
-		<span class="font-weight-bold">Anna university</span>
-		<span class="text-body-color">Bachelor Degree</span>
-		<span class="text-body-color">Engineering (Electrical & Electronics)</span>
+		<span class="font-weight-bold">{{ field.university_or_school.job_seeker }}</span>
+		<span class="text-body-color">{{ field.educational_qualification.job_seeker }}</span>
+		<span class="text-body-color">{{ field.university_or_school.job_seeker }}</span>
 	</div>
 	<div class="col-4 d-flex flex-column">
-		<span class="text-body-color">Kerala, India</span>
-		<span class="text-body-color">3 Jan,2010 - 31 Mar, 2014 (4Yrs)</span>
-		<span class="text-body-color">Grade: 5 out of 5</span>
+		<span class="text-body-color">{{ field.city.job_seeker }}, {{ field.country.job_seeker }}</span>
+		<span class="text-body-color">{{ field.start_date }} - {{ field.end_date }} (4Yrs)</span>
+		<!-- TODO: if currently studing remove end date -->
+		<!-- TODO: calculate period -->
+		<span class="text-body-color">Grade: {{ field.grade }} out of {{ field.grading_system }}</span>
 	</div>
 	<div class="col-4 d-flex justify-content-end">
-		<hyr-button type="button" classes="btn btn-outline-primary  p-2" label="view certificate"> </hyr-button>
+		<!-- <hyr-button type="button" classes="btn btn-outline-primary  p-2" label="view certificate"> </hyr-button> -->
 	</div>
 </div>

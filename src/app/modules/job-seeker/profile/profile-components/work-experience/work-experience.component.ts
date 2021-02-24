@@ -1,12 +1,13 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnChanges } from '@angular/core';
 
 @Component({
 	selector: 'hyr-work-experience',
 	templateUrl: './work-experience.component.html',
 	styleUrls: ['./work-experience.component.scss'],
 })
-export class WorkExperienceComponent implements OnInit {
-	constructor() {}
+export class WorkExperienceComponent implements OnChanges {
+	@Input() fields: any;
 
-	ngOnInit(): void {}
+	constructor() {}
+	ngOnChanges(): void {}
 }

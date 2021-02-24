@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
+import { EducationInformation } from 'src/app/shared/models/profile.model';
 
 @Component({
 	selector: 'hyr-education-item',
@@ -6,6 +7,8 @@ import { Component, OnInit } from '@angular/core';
 	styleUrls: ['./education-item.component.scss'],
 })
 export class EducationItemComponent implements OnInit {
+	@Input() field: EducationInformation | undefined;
+
 	constructor() {}
 
 	ngOnInit(): void {}

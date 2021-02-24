@@ -1,0 +1,44 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
+
+@Injectable({
+	providedIn: 'root',
+})
+export class ProfileService {
+	constructor(private http: HttpClient) {}
+
+	profile(): Observable<any> {
+		// return this.http.get('/assets/mock/profile.json').pipe(
+		return this.http.get('http://localhost:8001/api/job-seeker/profile').pipe(
+			map((result: any) => {
+				return result;
+				// result.steps?.map((step: any) => {
+				// 	step.sections.map((section: {name: '' ,fields: any}) => {
+				// 		if (section.fields.length) {
+				// 			section.fields?.map((field: any) => {
+				// 				if (field) {
+				// 					const name = Object.keys(field)[0];
+				// 					const value = Object.values(field)[0];
+				// 					if (name && value && this.result) {
+				// 						this.result[name] = value;
+				// 					}
+				// 				}
+				// 			})
+				// 		} else {
+				// 			const name = Object.keys(section.fields)[0];
+				// 			const value = Object.values(section.fields)[0];
+				// 			this.result[name] = value;
+				// 		}
+				// 	});
+				// });
+				// return this.result;
+			}),
+		);
+	}
+
+	getFile(fileKey: string): Observable<any> {
+		return this.http.get(`http://localhost:8001/api/files?fileKey=${fileKey}`, { responseType: 'blob' });
+	}
+}

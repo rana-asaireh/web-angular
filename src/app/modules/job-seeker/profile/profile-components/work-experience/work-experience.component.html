@@ -1,11 +1,14 @@
-<div class="card light-shadow">
+<div class="card light-shadow mt-2">
 	<div class="card-header d-flex justify-content-between">
 		<span class="font-weight-bold">Work experience</span>
 		<span class="px-2 py-1 material-icons fs-16 rounded border">edit</span>
 	</div>
 	<div class="card-body fs-14">
-		<hyr-work-experience-item></hyr-work-experience-item>
-		<hr />
-		<hyr-work-experience-item></hyr-work-experience-item>
+		<!-- <hyr-work-experience-item></hyr-work-experience-item> -->
+
+		<div *ngFor="let field of fields.work_experiences; let index = index">
+			<hr *ngIf="index !== 0" />
+			<hyr-work-experience-item [field]="field"></hyr-work-experience-item>
+		</div>
 	</div>
 </div>

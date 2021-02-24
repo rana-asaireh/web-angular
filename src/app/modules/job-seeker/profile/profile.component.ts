@@ -1,4 +1,6 @@
+import { ProfileService } from './services/profile.service';
 import { Component, OnInit } from '@angular/core';
+import { Profile } from 'src/app/shared/models/profile.model';
 
 @Component({
 	selector: 'hyr-profile',
@@ -6,7 +8,12 @@ import { Component, OnInit } from '@angular/core';
 	styleUrls: ['./profile.component.scss'],
 })
 export class ProfileComponent implements OnInit {
-	constructor() {}
+	fields: Profile | undefined;
+	constructor(private profileService: ProfileService) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.profileService.profile().subscribe((data: Profile) => {
+			this.fields = data;
+		});
+	}
 }

@@ -1,14 +1,12 @@
-<div class="card light-shadow">
+<div class="card light-shadow" *ngIf="skills">
 	<div class="card-header d-flex justify-content-between">
 		<span class="font-weight-bold">Skills</span>
 		<span class="px-2 py-1 material-icons fs-16 rounded border">edit</span>
 	</div>
+
 	<div class="card-body d-flex flex-column">
-		<hyr-skill-item [percent]="80"></hyr-skill-item>
-		<hyr-skill-item [percent]="80"></hyr-skill-item>
-		<hyr-skill-item [percent]="80"></hyr-skill-item>
-		<hyr-skill-item [percent]="80"></hyr-skill-item>
-		<hyr-skill-item [percent]="80"></hyr-skill-item>
-		<hyr-skill-item [percent]="80"></hyr-skill-item>
+		<div *ngFor="let field of skills">
+			<hyr-skill-item [field]="field"></hyr-skill-item>
+		</div>
 	</div>
 </div>

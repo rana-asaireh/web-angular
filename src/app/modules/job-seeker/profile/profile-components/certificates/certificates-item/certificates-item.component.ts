@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 
 @Component({
 	selector: 'hyr-certificates-item',
@@ -6,6 +6,8 @@ import { Component, OnInit } from '@angular/core';
 	styleUrls: ['./certificates-item.component.scss'],
 })
 export class CertificatesItemComponent implements OnInit {
+	@Input() field = { certificate: '', institute_name: '', start_date: '', end_date: '' };
+
 	constructor() {}
 
 	ngOnInit(): void {}

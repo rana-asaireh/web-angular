@@ -1,0 +1,11 @@
+.flex {
+	&-75 {
+		flex-basis: 300%;
+	}
+	&-50 {
+		flex-basis: 200%;
+	}
+	&-25 {
+		flex-basis: 100%;
+	}
+}

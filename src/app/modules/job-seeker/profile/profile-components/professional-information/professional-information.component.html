@@ -5,40 +5,43 @@
 	</div>
 	<div class="card-body row pb-0 fs-14">
 		<div class="col-4 d-flex flex-column mb-3">
-			<span class="text-body-color">Sector</span>
-			<span class="font-weight-bold">Oil & Gas</span>
+			<span class="text-body-color">{{ 'sector' }}</span>
+			<span class="font-weight-bold">{{ fields.sector_experience?.job_seeker }}</span>
 		</div>
 		<div class="col-4 d-flex flex-column mb-3">
-			<span class="text-body-color">Functional Area</span>
-			<span class="font-weight-bold">Operations</span>
+			<!-- TODO the functional area type refers to what? -->
+			<span class="text-body-color">{{ 'functional area' }}</span>
+			<span class="font-weight-bold">{{ fields.marital_status }}</span>
 		</div>
 		<div class="col-4 d-flex flex-column mb-3">
-			<span class="text-body-color">Years of Experience</span>
-			<span class="font-weight-bold">8 Years</span>
+			<!-- TODO: calculate the years of expereience -->
+			<span class="text-body-color">{{ 'years of experience' }}</span>
+			<span class="font-weight-bold">{{ fields.years_of_experience }}</span>
 		</div>
 		<div class="col-4 d-flex flex-column mb-3">
-			<span class="text-body-color">Experience Level</span>
-			<span class="font-weight-bold">Senior Level</span>
+			<span class="text-body-color">{{ 'experience level' }}</span>
+			<span class="font-weight-bold">{{ fields.experience_level?.job_seeker }}</span>
 		</div>
 		<div class="col-4 d-flex flex-column mb-3">
-			<span class="text-body-color">Highest Education</span>
-			<span class="font-weight-bold">Bachelor Degree</span>
+			<span class="text-body-color">{{ 'highest education' }}</span>
+			<span class="font-weight-bold">{{ fields.highest_education?.job_seeker }}</span>
 		</div>
 		<div class="col-4 d-flex flex-column mb-3">
-			<span class="text-body-color">Current Job Type</span>
-			<span class="font-weight-bold">N/A</span>
+			<!-- TODO the current job type refers to what? -->
+			<span class="text-body-color">{{ 'current job type' }}</span>
+			<span class="font-weight-bold">{{ fields.visa_status }}</span>
 		</div>
 		<div class="col-4 d-flex flex-column mb-3">
-			<span class="text-body-color">Current Monthly Salary (SAR)</span>
-			<span class="font-weight-bold">10,000</span>
+			<span class="text-body-color">{{ 'current monthly salary' }}</span>
+			<span class="font-weight-bold">{{ fields.driving_license }}</span>
 		</div>
 		<div class="col-4 d-flex flex-column mb-3">
-			<span class="text-body-color">Expected Monthly Salary (SAR)</span>
-			<span class="font-weight-bold">15,000</span>
+			<span class="text-body-color">{{ 'expected monthly salary' }}</span>
+			<span class="font-weight-bold">{{ fields.driving_license }}</span>
 		</div>
 		<div class="col-4 d-flex flex-column mb-3">
-			<span class="text-body-color">Notice Period</span>
-			<span class="font-weight-bold">1 Month</span>
+			<span class="text-body-color">{{ 'notice period' }}</span>
+			<span class="font-weight-bold">{{ fields.driving_license }}</span>
 		</div>
 	</div>
 </div>

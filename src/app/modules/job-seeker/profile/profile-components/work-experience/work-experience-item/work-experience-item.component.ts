@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 
 @Component({
 	selector: 'hyr-work-experience-item',
@@ -6,6 +6,8 @@ import { Component, OnInit } from '@angular/core';
 	styleUrls: ['./work-experience-item.component.scss'],
 })
 export class WorkExperienceItemComponent implements OnInit {
+	@Input() field: any;
+
 	constructor() {}
 
 	ngOnInit(): void {}
