@@ -26,12 +26,7 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit, OnChanges
 	}
 
 	ngAfterViewInit(): void {
-		setTimeout(() => {
-			// this is to remove ExpressionChangedAfterItHasBeenCheckedError
-			this.formGroup.reset();
-		});
-		const query = 'query';
-		this.formGroup.controls[query].valueChanges.pipe(debounceTime(1000)).subscribe(data => {
+		this.formGroup.controls.query.valueChanges.pipe(debounceTime(1000)).subscribe(data => {
 			this.queryFieldChanged(data);
 		});
 	}
@@ -69,15 +64,15 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit, OnChanges
 	}
 
 	queryFieldChanged(query: string): void {
-		if (!query) {
-			return;
+		if (query) {
+			this.emitFormData();
 		}
-		this.emitFormData();
 	}
 
 	emitFormData(): void {
 		const value = this.formGroup.value;
 		if (!value.filter) {
+			// remove filter property returned by hyr-search-bar
 			delete value.filter;
 		}
 		this.formSubmitted.emit(value);

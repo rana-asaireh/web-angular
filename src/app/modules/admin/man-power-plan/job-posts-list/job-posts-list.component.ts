@@ -218,13 +218,9 @@ export class JobPostsListComponent implements OnInit {
 	}
 
 	getSelectedOrgStructure(): any {
-		let orgStruct;
-		for (const orgStructure of this.userOrgStructures) {
-			if (orgStructure._id === this.selectedOrgStructId) {
-				orgStruct = orgStructure;
-			}
-		}
-		return orgStruct;
+		return this.userOrgStructures.find(orgStructure => {
+			return orgStructure._id === this.selectedOrgStructId;
+		});
 	}
 
 	resetSections(): void {
@@ -280,7 +276,7 @@ export class JobPostsListComponent implements OnInit {
 		}
 	}
 
-	formSubmitted(event: any): void {
+	filterFormSubmitted(event: any): void {
 		this.resetFormData();
 		if (this.selectedOrgStructId === '') {
 			return;
