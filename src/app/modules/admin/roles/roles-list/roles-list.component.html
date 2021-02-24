@@ -1,5 +1,5 @@
 <div
-	*ngIf="!roles.docs.length && !searchQuery.name && !searchQuery.status"
+	*ngIf="loaded && !roles.docs.length && !searchQuery.name && !searchQuery.status"
 	class="user-list-container h-100 d-flex flex-column bg-white"
 >
 	<div class="d-flex align-items-center justify-content-center h-100">
@@ -18,7 +18,10 @@
 		</div>
 	</div>
 </div>
-<div *ngIf="roles.docs.length || searchQuery.name || searchQuery.status" class="bg-white h-100 d-flex flex-column">
+<div
+	*ngIf="(loaded && roles.docs.length) || searchQuery.name || searchQuery.status"
+	class="bg-white h-100 d-flex flex-column"
+>
 	<div class="page-head">
 		<h2 class="fs-20 text-capitalize m-0">{{ 'settings.roles.list.header_text' | translate }}</h2>
 		<div class="d-flex flex-column flex-md-row">
@@ -57,4 +60,3 @@
 		[maxSize]="5"
 	></hyr-pagination>
 </div>
-<hyr-spinner *ngIf="loading"></hyr-spinner>

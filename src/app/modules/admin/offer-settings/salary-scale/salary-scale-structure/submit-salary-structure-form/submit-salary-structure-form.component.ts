@@ -1,11 +1,11 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
-import { InputBase } from '../../../../../../shared/components/form-inputs/input-base';
-import { TextBox } from '../../../../../../shared/components/form-inputs/components/text-box/text-box';
-import { InputsGeneratorService } from '../../../../../../shared/components/form-inputs/services/inputs-generator.service';
-import { Counter } from '../../../../../../shared/components/form-inputs/components/counter/counter';
-import { ALERT_TYPES } from '../../../../../../shared/components/alert/alert.component';
-import { ScaleLevel } from '../../../../../../shared/models/salary-scale';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { Counter } from '@shared/components/form-inputs/components/counter/counter';
+import { ALERT_TYPES } from '@shared/components/alert/alert.component';
+import { ScaleLevel } from '@shared/models/salary-scale';
 
 @Component({
 	selector: 'hyr-submit-salary-structure-form',
@@ -48,7 +48,7 @@ export class SubmitSalaryStructureFormComponent implements OnInit, OnChanges {
 	});
 
 	levelName: InputBase<string> = new TextBox({
-		key: 'levelName',
+		key: 'name',
 		label: '',
 		value: '',
 		placeholder: 'Level Name',
@@ -116,8 +116,9 @@ export class SubmitSalaryStructureFormComponent implements OnInit, OnChanges {
 	}
 
 	onSubmit(): void {
-		this.formGroup.value.levels.map((level: any, index: number) => {
+		this.formGroup.value.levels.forEach((level: any, index: number) => {
 			level.order = index + 1;
+			level.id = this.salaryScaleLevels.filter((item: any) => item.order === index + 1)[0]?._id;
 		});
 		this.formGroup.value.main = false;
 		this.formSubmitted.emit(this.formGroup.value);

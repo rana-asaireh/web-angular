@@ -1,8 +1,8 @@
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
-import { InputBase } from 'src/app/shared/components/form-inputs/input-base';
-import { Radio } from 'src/app/shared/components/form-inputs/components/radio/radio';
-import { TextArea } from 'src/app/shared/components/form-inputs/components/textarea/textarea';
-import { InputsGeneratorService } from 'src/app/shared/components/form-inputs/services/inputs-generator.service';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { Radio } from '@shared/components/form-inputs/components/radio/radio';
+import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { FormGroup } from '@angular/forms';
 
 @Component({
@@ -16,7 +16,7 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 
 	form: FormGroup = new FormGroup({});
 
-	radio1: InputBase<string> = new Radio({
+	radio1: InputBase<string | boolean> = new Radio({
 		key: 'radio1',
 		label: '',
 		validation: {},

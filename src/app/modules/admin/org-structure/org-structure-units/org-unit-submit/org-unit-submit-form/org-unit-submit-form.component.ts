@@ -10,12 +10,12 @@ import {
 	ViewChild,
 } from '@angular/core';
 import { FormControl, FormGroup, NgForm, Validators } from '@angular/forms';
-import { Dropdown } from 'src/app/shared/components/form-inputs/components/dropdown/dropdown';
-import { TextBox } from 'src/app/shared/components/form-inputs/components/text-box/text-box';
-import { InputBase } from 'src/app/shared/components/form-inputs/input-base';
-import { InputsGeneratorService } from 'src/app/shared/components/form-inputs/services/inputs-generator.service';
-import { Level, OrgStructure, Unit } from 'src/app/shared/models/org-structure';
-import { FullNamePipe } from 'src/app/shared/pipes/full-name.pipe';
+import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
+import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { Level, OrgStructure, Unit } from '@shared/models/org-structure';
+import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 
 @Component({
 	selector: 'hyr-org-unit-submit-form',
@@ -178,7 +178,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 	}
 	onLevelChanged(event: any): void {
 		this.selectedLevel = this.organization?.levels.find(org => {
-			return org._id === event;
+			return org._id === event.id;
 		});
 		if (this.isSelectedLevelTheTopOne()) {
 			this.form.removeControl('parent');

@@ -2,12 +2,12 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
-import { ALERT_TYPES } from 'src/app/shared/components/alert/alert.component';
-import { TextBox } from 'src/app/shared/components/form-inputs/components/text-box/text-box';
-import { InputBase } from 'src/app/shared/components/form-inputs/input-base';
-import { InputsGeneratorService } from 'src/app/shared/components/form-inputs/services/inputs-generator.service';
+import { ALERT_TYPES } from '@shared/components/alert/alert.component';
+import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { RolesService } from '../../services/roles.service';
-
+import { scrollTo } from '@shared/utilities/scroll-to';
 @Component({
 	selector: 'hyr-roles-submit-form',
 	templateUrl: './roles-submit-form.component.html',
@@ -23,15 +23,13 @@ export class RolesSubmitFormComponent implements OnInit {
 	alertMessage = '';
 	alertType = ALERT_TYPES.SUCCESS;
 
-	firstName: InputBase<string> = new TextBox({
-		key: 'first_name',
+	name: InputBase<string> = new TextBox({
+		key: 'name',
 		label: 'Role name',
-		config: {
-			hideTopLabel: false,
-		},
 		validation: { required: true },
 	});
 	selectedCategory = 0;
+
 	constructor(
 		private rolesService: RolesService,
 		private inputsGenerator: InputsGeneratorService,
@@ -40,20 +38,21 @@ export class RolesSubmitFormComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.formGroup = this.inputsGenerator.generateFormGroup([this.firstName]);
+		this.formGroup = this.inputsGenerator.generateFormGroup([this.name]);
 		this.formGroup = this.fb.group({
 			categories: this.fb.array([]),
 			...this.formGroup.controls,
 		});
 		if (this.roleId) {
 			this.rolesService.get({ id: this.roleId }).subscribe((role: any) => {
-				this.formGroup.controls.first_name.patchValue(role.name);
+				this.formGroup.controls.name.patchValue(role.name);
 				this.permissionsList = role.permissions;
 			});
 		}
 	}
 
 	onSubmit(): void {
+		this.alertMessage = '';
 		const perms: { _id: any }[] = [];
 		this.formGroup.value.categories.map((category: any) => {
 			category.permissions.map((permission: any) => {
@@ -69,7 +68,7 @@ export class RolesSubmitFormComponent implements OnInit {
 			this.rolesService
 				.update(this.roleId, {
 					permissions: [...perms],
-					name: this.formGroup.value.first_name,
+					name: this.formGroup.value.name,
 				})
 				.subscribe(
 					() => {
@@ -77,16 +76,14 @@ export class RolesSubmitFormComponent implements OnInit {
 						this.router.navigate([`/admin/roles`]);
 					},
 					(error: HttpErrorResponse) => {
-						this.loading = false;
-						this.alertType = ALERT_TYPES.ERROR;
-						this.alertMessage = error.error?.errors[0]?.msg;
+						this.setErrors(error);
 					},
 				);
 		} else {
 			this.rolesService
 				.create({
 					permissions: [...perms],
-					name: this.formGroup.value.first_name,
+					name: this.formGroup.value.name,
 				})
 				.subscribe(
 					() => {
@@ -94,11 +91,15 @@ export class RolesSubmitFormComponent implements OnInit {
 						this.router.navigate([`/admin/roles`]);
 					},
 					(error: HttpErrorResponse) => {
-						this.loading = false;
-						this.alertType = ALERT_TYPES.ERROR;
-						this.alertMessage = error.error?.errors[0]?.msg;
+						this.setErrors(error);
 					},
 				);
 		}
+	}
+	setErrors(error: HttpErrorResponse): void {
+		this.loading = false;
+		this.alertType = ALERT_TYPES.ERROR;
+		this.alertMessage = `${error.error?.message} ${error.error?.errors?.map((item: { msg: string }) => item.msg)}`;
+		scrollTo();
 	}
 }

@@ -1,13 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { UsersService } from '../services/users.service';
-import { UsersList, User, FilterStatusOptions } from 'src/app/shared/models/user.model';
+import { UsersList, User, FilterStatusOptions } from '@shared/models/user.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { ModalComponent } from 'src/app/shared/components/modal/modal.component';
-import { ALERT_TYPES } from 'src/app/shared/components/alert/alert.component';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { ALERT_TYPES } from '@shared/components/alert/alert.component';
 import { TranslateService } from '@ngx-translate/core';
-import { CurrentUserService } from 'src/app/shared/services/current-user/current-user.service';
-import { ADMIN_ROLES, PAGINATION_INITIALS } from 'src/app/shared/constants';
-import { Pagination } from 'src/app/shared/models/pagination.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ADMIN_ROLES, PAGINATION_INITIALS } from '@shared/constants';
+import { Pagination } from '@shared/models/pagination.model';
 import { ActivatedRoute } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 @Component({
@@ -29,6 +29,8 @@ export class UsersListComponent implements OnInit {
 		query: '',
 		status: FilterStatusOptions.ACTIVE,
 	};
+	loaded = false;
+
 	constructor(
 		private usersService: UsersService,
 		public modalService: NgbModal,
@@ -50,15 +52,14 @@ export class UsersListComponent implements OnInit {
 		this.loading = true;
 		this.usersService.getUsersList({ page: 1 }).subscribe(
 			(res: UsersList) => {
+				this.loaded = true;
 				this.loading = false;
 				this.usersList = res;
 				this.setPagination(res.page, res.totalDocs, res.limit);
 			},
 			() => {
 				this.loading = false;
-			},
-			() => {
-				this.loading = false;
+				this.loaded = true;
 			},
 		);
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_DELETE);

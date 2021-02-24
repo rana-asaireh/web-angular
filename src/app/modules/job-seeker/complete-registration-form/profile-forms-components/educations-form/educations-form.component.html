@@ -1,0 +1,107 @@
+<div class="mt-3">
+	<div
+		class="row position-relative"
+		*ngFor="let educationForm of educationForms.controls; let index = index"
+		[ngClass]="
+			educationForms.controls.length === index + 1 || educationForms.controls.length === 1
+				? ''
+				: 'border-bottom pb-3 mb-3'
+		"
+	>
+		<div class="position-absolute remove-btn" *ngIf="educationForms.controls.length > 1">
+			<hyr-button
+				type="button"
+				icon="close"
+				classes="text-danger px-1"
+				(clicked)="removeEducationFrom(index)"
+			></hyr-button>
+		</div>
+		<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('country')">
+			<hyr-form-input
+				[input]="country"
+				controlName="country"
+				[form]="educationFormGroup(index)"
+				(dropdownChanged)="countryChanged($event)"
+				(dropDownSearch)="getCountriesList($event)"
+			></hyr-form-input>
+		</div>
+		<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('city')">
+			<hyr-form-input
+				controlName="city"
+				[form]="educationFormGroup(index)"
+				[input]="city"
+				(dropDownSearch)="getCitiesList($event)"
+			>
+			</hyr-form-input>
+		</div>
+		<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('university_or_school')">
+			<hyr-form-input
+				controlName="university_or_school"
+				[form]="educationFormGroup(index)"
+				[input]="universityOrSchool"
+				(dropDownSearch)="getUniversitiesList($event)"
+			></hyr-form-input>
+		</div>
+		<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('field_of_study')">
+			<hyr-form-input
+				controlName="field_of_study"
+				[form]="educationFormGroup(index)"
+				[input]="fieldOfStudy"
+			></hyr-form-input>
+		</div>
+		<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('educational_qualification')">
+			<hyr-form-input
+				controlName="educational_qualification"
+				[form]="educationFormGroup(index)"
+				[input]="educationalQualification"
+			>
+			</hyr-form-input>
+		</div>
+		<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('grading_system')">
+			<hyr-form-input
+				controlName="grading_system"
+				[form]="educationFormGroup(index)"
+				[input]="gradingSystem"
+			></hyr-form-input>
+		</div>
+		<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('grade')">
+			<hyr-form-input controlName="grade" [form]="educationFormGroup(index)" [input]="grade"> </hyr-form-input>
+		</div>
+		<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('start_date')">
+			<hyr-form-input
+				controlName="start_date"
+				[form]="educationFormGroup(index)"
+				[input]="startDate"
+			></hyr-form-input>
+		</div>
+		<div
+			class="col-md-4 col-lg-3 my-2"
+			[class.d-none]="
+				educationFormGroup(index).controls.currently_studying.value || !checkFieldAvailable('end_date')
+			"
+		>
+			<hyr-form-input controlName="end_date" [form]="educationFormGroup(index)" [input]="endDate">
+			</hyr-form-input>
+		</div>
+		<div class="col-md-4 col-lg-3 my-2 align-self-end" *ngIf="checkFieldAvailable('currently_studying')">
+			<hyr-form-input
+				controlName="currently_studying"
+				[form]="educationFormGroup(index)"
+				[input]="currentlyStudying"
+				(checkboxUpdated)="currentlyStudyingUpdated(index)"
+			></hyr-form-input>
+		</div>
+	</div>
+
+	<div class="col-12 px-0 mt-3">
+		<div class="text-warning fs-13 mb-2" *ngIf="!educationForms.valid">
+			{{ 'job_seeker.fill_previous_form_to_add_more' | translate }}
+		</div>
+		<hyr-button
+			[disabled]="!educationForms.valid"
+			classes="btn btn-outline-primary p-2"
+			(clicked)="addNewForm()"
+			label="job_seeker.add_new_education"
+		></hyr-button>
+	</div>
+</div>

@@ -1,8 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { apiPaths } from 'src/app/shared/api-paths';
-import { FilterOptions, StudyMajorsList } from 'src/app/shared/models/study-majors.model';
+import { apiPaths } from '@shared/api-paths';
+import { FilterOptions, StudyMajorsList } from '@shared/models/study-majors.model';
+import { FilterStatusOptions } from '@shared/models/user.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -10,7 +11,10 @@ import { FilterOptions, StudyMajorsList } from 'src/app/shared/models/study-majo
 export class StudyMajorsService {
 	constructor(private http: HttpClient) {}
 
-	getStudyMajorsList(options: FilterOptions, type: string): Observable<StudyMajorsList> {
+	getStudyMajorsList(
+		options: FilterOptions = { page: 1, name: '', status: FilterStatusOptions.ALL },
+		type: string,
+	): Observable<StudyMajorsList> {
 		return this.http.get<StudyMajorsList>(
 			`${apiPaths.admin.dropdownValues.studyMajors.list.replace('{type}', type)}&page=${options?.page || '1'}${
 				options.name ? '&name=' + encodeURIComponent(options.name) : ''

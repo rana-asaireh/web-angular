@@ -4,7 +4,7 @@ import { UserDetailComponent } from './user-detail/user-detail.component';
 import { UsersListComponent } from './users-list/users-list.component';
 import { RouterModule } from '@angular/router';
 import { UsersComponent } from './users.component';
-import { SharedModule } from 'src/app/shared/shared.module';
+import { SharedModule } from '@shared/shared.module';
 import { ReactiveFormsModule } from '@angular/forms';
 
 @NgModule({

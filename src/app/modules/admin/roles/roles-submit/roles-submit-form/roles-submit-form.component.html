@@ -5,9 +5,8 @@
 		<div class="row mb-4">
 			<hyr-form-input
 				class="col-12 col-md-4 text-headings font-weight-bold"
-				[input]="firstName"
+				[input]="name"
 				[form]="formGroup"
-				[controlName]="'first_name'"
 			></hyr-form-input>
 		</div>
 		<hr class="mt-5" />
@@ -28,4 +27,3 @@
 		</div>
 	</form>
 </section>
-<hyr-spinner *ngIf="loading"></hyr-spinner>

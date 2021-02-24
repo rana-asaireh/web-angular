@@ -17,6 +17,11 @@ export class SalaryScaleUnitsSubmitComponent implements OnInit {
 	ngOnInit(): void {}
 
 	submit(): void {
-		this.modal.close(this.formGroup?.value);
+		if (this.formGroup) {
+			this.formGroup.markAllAsTouched();
+			if (!this.formGroup.invalid) {
+				this.modal.close(this.formGroup?.value);
+			}
+		}
 	}
 }

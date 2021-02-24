@@ -9,6 +9,8 @@ export const apiPaths = {
 		forgetPassword: environment.apiPath + '/users/forget-password/',
 		restPassword: environment.apiPath + '/users/{id}/reset-password?token={token}',
 		refreshToken: environment.apiPath + '/auth/refresh-token',
+		confirmation: `${environment.apiPath}/job-seeker/confirm/{id}`,
+		signupJobseeker: environment.apiPath + '/job-seeker',
 	},
 	admin: {
 		users: {
@@ -164,6 +166,22 @@ export const apiPaths = {
 			deleteScaleUnits: `${environment.apiPath}/salary-scale-units/`,
 			createScaleUnits: `${environment.apiPath}/salary-scale-units/`,
 		},
+		emailTemplates: {
+			getAll: `${environment.apiPath}/email-templates/`,
+			getItem: `${environment.apiPath}/email-templates/{id}`,
+			update: `${environment.apiPath}/email-templates/{id}`,
+		},
+		internalBenchmarking: {
+			getAll: `${environment.apiPath}/internal-benchmark`,
+			delete: `${environment.apiPath}/internal-benchmark/{id}`,
+			import: `${environment.apiPath}/internal-benchmark/{fileKey}`,
+			downloadTemplate: `${environment.apiPath}/internal-benchmark/download-template`,
+		},
+	},
+	jobSeeker: {
+		getCompleteSignupSchema: environment.apiPath + '/job-seeker-registration-from/main',
+		getCompleteSignupValues: environment.apiPath + '/job-seeker/get-job-seeker-data',
+		submitProfileStepData: environment.apiPath + '/job-seeker/complete-registration/',
 	},
 	files: {
 		upload: environment.apiPath + '/files/',

@@ -1,10 +1,10 @@
 import { ChangeDetectorRef, Component, Input, OnChanges } from '@angular/core';
 import { FormGroup, Validators } from '@angular/forms';
-import { Dropdown } from 'src/app/shared/components/form-inputs/components/dropdown/dropdown';
-import { TextBox } from 'src/app/shared/components/form-inputs/components/text-box/text-box';
-import { InputBase } from 'src/app/shared/components/form-inputs/input-base';
-import { InputsGeneratorService } from 'src/app/shared/components/form-inputs/services/inputs-generator.service';
-import { ScaleLevel, ScaleUnit } from 'src/app/shared/models/salary-scale';
+import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
+import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { ScaleLevel, ScaleUnit } from '@shared/models/salary-scale';
 
 @Component({
 	selector: 'hyr-salary-scale-units-submit-form',
@@ -90,7 +90,7 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges {
 		}
 	}
 	changed(event: any): void {
-		const selectedLevel: ScaleLevel = this.levels?.filter((level: ScaleLevel) => event === level._id)[0];
+		const selectedLevel: ScaleLevel = this.levels?.find((level: ScaleLevel) => event.id === level._id);
 		const units = this.units
 			?.filter((unit: ScaleUnit) => {
 				// fetch units from a higher level so they could become parents
@@ -123,7 +123,7 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges {
 
 		this.parentInput.options = units;
 		if (this.parentInput.validation && this.parentInput.validation.required) {
-			this.parentInput.validation.required = units?.length ? true : false;
+			this.parentInput.validation.required = !!units?.length;
 		}
 	}
 }

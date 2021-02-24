@@ -1,12 +1,12 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { combineLatest } from 'rxjs';
-import { ModalComponent } from 'src/app/shared/components/modal/modal.component';
-import { TOAST_DEFAULT_DELAY } from 'src/app/shared/constants';
-import { Level, OrgStructure, Unit } from 'src/app/shared/models/org-structure';
-import { ToastService } from 'src/app/shared/services/toast/toast.service';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { Level, OrgStructure, Unit } from '@shared/models/org-structure';
+import { ToastService } from '@shared/services/toast/toast.service';
 import { OrgStructureService } from '../../service/org-structure.service';
 import { OrgUnitSubmitComponent } from '../org-unit-submit/org-unit-submit.component';
 import { OrgStructureUnitsService } from '../services/org-structure-units.service';
@@ -26,7 +26,6 @@ export class OrgUnitsListComponent implements OnInit {
 	constructor(
 		private orgUnitsList: OrgStructureUnitsService,
 		private orgStructureService: OrgStructureService,
-		private router: Router,
 		private translate: TranslateService,
 		private toastService: ToastService,
 		private modalService: NgbModal,
@@ -43,12 +42,6 @@ export class OrgUnitsListComponent implements OnInit {
 			this.orgStructure = orgStructure;
 			this.levels = orgStructure.levels;
 		});
-	}
-	onEdit(): void {
-		this.router.navigate([`admin/org-structure/update/${this.orgStructureId}`]);
-	}
-	onPreview(): void {
-		this.router.navigate([`admin/org-structure/preview/${this.orgStructureId}`]);
 	}
 	openCreateOrgUnitPopup(): void {
 		const modalReference = this.modalService.open(OrgUnitSubmitComponent, { ariaLabelledBy: 'modal-basic-title' });

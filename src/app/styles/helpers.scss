@@ -68,7 +68,9 @@ ngb-pagination {
 .cursor-move {
 	cursor: move;
 }
-
+.cursor-select {
+	cursor: auto;
+}
 .page-head {
 	display: flex;
 	align-items: center;
@@ -77,6 +79,7 @@ ngb-pagination {
 	color: var(--headings);
 	font-weight: bold;
 	width: 100%;
+	font-size: 17px;
 	@extend .p-4;
 	border-bottom: $border;
 }
@@ -86,4 +89,12 @@ ngb-pagination {
 	.opacity-#{$i} {
 		opacity: ($i * 0.2);
 	}
+}
+
+.navbar {
+	padding: 10px 20px;
+}
+
+.iti--allow-dropdown {
+	width: 100%;
 }

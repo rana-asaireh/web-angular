@@ -19,7 +19,10 @@
 		"module": "es2020",
 		"lib": ["es2018", "dom"],
 		"noUnusedLocals": true /* Report errors on unused locals. */,
-		"noUnusedParameters": true /* Report errors on unused parameters. */
+		"noUnusedParameters": true /* Report errors on unused parameters. */,
+		"paths": {
+			"@shared/*": ["src/app/shared/*"]
+		}
 	},
 	"angularCompilerOptions": {
 		"suppressImplicitAnyIndexErrors": true,

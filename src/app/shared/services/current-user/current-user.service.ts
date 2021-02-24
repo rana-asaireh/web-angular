@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 import { BehaviorSubject } from 'rxjs';
-import { ADMIN_ROLES } from '../../constants';
+import { ADMIN_ROLES } from '@shared/constants';
 import { UserData } from '../../models/user.model';
 import { LocalStorageService } from '../local-storage/local-storage.service';
 
@@ -21,7 +21,7 @@ export class CurrentUserService {
 	}
 
 	isCurrentUserLoggedIn(): boolean {
-		return true;
+		return !!this.getUserData();
 	}
 
 	switchLanguage(lang: string): void {
@@ -92,7 +92,7 @@ export class CurrentUserService {
 	 */
 	setToken(token: string): void {
 		let currentUserData = localStorage.getItem('user');
-		const rememberMe = currentUserData ? true : false;
+		const rememberMe = !!currentUserData;
 		currentUserData = currentUserData ? currentUserData : sessionStorage.getItem('user');
 		const parsedCurrentUserData = JSON.parse(currentUserData as any);
 		parsedCurrentUserData.token = token;
@@ -105,7 +105,15 @@ export class CurrentUserService {
 	}
 
 	getUserType(): string {
-		return this.getUserData()?.user.type;
+		return this.getUserData()?.user?.type;
+	}
+
+	isProfileCompleted(): boolean {
+		return this.getUserData()?.user?.completed;
+	}
+
+	getCompleteRegistrationStep(): number {
+		return this.getUserData()?.user?.complete_step;
 	}
 
 	// remove user data from storage

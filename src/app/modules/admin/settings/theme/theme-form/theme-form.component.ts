@@ -1,10 +1,10 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { InputBase } from '../../../../../shared/components/form-inputs/input-base';
-import { TextBox } from '../../../../../shared/components/form-inputs/components/text-box/text-box';
-import { InputsGeneratorService } from '../../../../../shared/components/form-inputs/services/inputs-generator.service';
-import { FileUpload } from '../../../../../shared/components/form-inputs/components/file-upload/file-upload';
-import { Theme } from '../../../../../shared/models/theme.model';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
+import { Theme } from '@shared/models/theme.model';
 
 @Component({
 	selector: 'hyr-theme-form',
@@ -18,7 +18,7 @@ export class ThemeFormComponent implements OnInit, OnChanges {
 		logo: '',
 		primary_color: '',
 		secondary_color: '',
-		text_color: ''
+		text_color: '',
 	};
 	@Input() isLoading = false;
 	@Input() successMsg = '';
@@ -31,6 +31,7 @@ export class ThemeFormComponent implements OnInit, OnChanges {
 			hideTopLabel: true,
 			accept: 'image/*',
 		},
+		validation: { required: true },
 	});
 	primaryColor: InputBase<string> = new TextBox({
 		key: 'primaryColor',
@@ -72,11 +73,8 @@ export class ThemeFormComponent implements OnInit, OnChanges {
 			classes: 'p-0 border-0',
 		},
 	});
-	formData = {logo: ''};
-	uploadedLogo = '';
 
-	constructor(private inputsGenerator: InputsGeneratorService) {
-	}
+	constructor(private inputsGenerator: InputsGeneratorService) {}
 
 	ngOnInit(): void {
 		this.formGroup = this.inputsGenerator.generateFormGroup([
@@ -94,20 +92,14 @@ export class ThemeFormComponent implements OnInit, OnChanges {
 			this.formGroup.controls.secondaryColor.setValue(this.theme.secondary_color);
 			this.formGroup.controls.headingColor.setValue(this.theme.heading_color);
 			this.formGroup.controls.textColor.setValue(this.theme.text_color);
+			this.formGroup.controls.logo.setValue(this.theme.logo);
+			this.logo.value = this.theme.logo;
+			// trigger ngOnChange
+			this.logo = { ...this.logo };
 		}
-	}
-
-	// on upload file success get file name
-	fileUpdated(data: any): void {
-		this.uploadedLogo = data.uploadResponse.file_key;
 	}
 
 	onSubmit(): void {
-		this.formData = this.formGroup.value;
-
-		if (this.uploadedLogo) {
-			this.formData.logo = this.uploadedLogo;
-		}
 		this.formSubmitted.emit(this.formGroup.value);
 	}
 }

@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { LANGUAGE } from '../../constants';
+import { LANGUAGE } from '@shared/constants';
 import { CurrentUserService } from '../../services/current-user/current-user.service';
 import { LetterService } from './letters-selector.service';
 

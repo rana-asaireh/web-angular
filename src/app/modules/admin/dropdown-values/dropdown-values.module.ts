@@ -3,7 +3,7 @@ import { NgModule } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { DndModule } from 'ngx-drag-drop';
-import { SharedModule } from 'src/app/shared/shared.module';
+import { SharedModule } from '@shared/shared.module';
 import { BenefitsComponent } from './benifts/benefits.component';
 import { CountriesAndCitiesComponent } from './countries-and-cities/countries-and-cities.component';
 import { DropdownValuesComponent } from './dropdown-values.component';
@@ -21,6 +21,7 @@ import { SkillsComponent } from './skills/skills.component';
 import { StudyMajorsComponent } from './study-majors/study-majors.component';
 import { UniversitiesComponent } from './universities/universities.component';
 import { VisaStatusesComponent } from './visa-status/visa-statuses.component';
+import { ListComponent } from './list/list.component';
 
 @NgModule({
 	declarations: [
@@ -41,6 +42,7 @@ import { VisaStatusesComponent } from './visa-status/visa-statuses.component';
 		LanguagesComponent,
 		BenefitsComponent,
 		CreatePopupComponent,
+		ListComponent,
 	],
 	imports: [CommonModule, RouterModule, SharedModule, DndModule, ReactiveFormsModule],
 })

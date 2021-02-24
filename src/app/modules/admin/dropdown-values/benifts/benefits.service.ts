@@ -1,8 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { apiPaths } from 'src/app/shared/api-paths';
-import { BenefitsList, FilterOptions } from 'src/app/shared/models/benefits.model';
+import { apiPaths } from '@shared/api-paths';
+import { BenefitsList, FilterOptions } from '@shared/models/benefits.model';
+import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 
 @Injectable({
 	providedIn: 'root',
@@ -19,8 +20,10 @@ export class BenefitsService {
 	}
 	createBenefit(name: string, icon: string, type: string, order: number): Observable<any> {
 		return this.http.post(`${apiPaths.admin.dropdownValues.benefits.create.replace('{type}', type)}`, {
-			name,
-			type,
+			[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER]: name,
+			[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST]: name,
+			[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST_ENABLED]: type === DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+			[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER_ENABLED]: type === DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 			order,
 			icon,
 		});
@@ -32,7 +35,7 @@ export class BenefitsService {
 				name,
 				type,
 				order,
-				icon,
+				icon: icon ? icon : undefined,
 			},
 		);
 	}

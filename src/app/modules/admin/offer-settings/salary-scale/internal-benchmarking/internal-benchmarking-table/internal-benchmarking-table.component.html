@@ -1,1 +1,58 @@
-<p>internal-benchmarking-table works!</p>
+<div class="bg-white h-100 p-4 d-flex flex-column">
+	<hyr-search-bar (formSubmitted)="submitSearch($event)" class="mb-3 align-self-end" [filterOptions]="filterOptions">
+	</hyr-search-bar>
+
+	<table class="table">
+		<tr>
+			<th
+				*ngFor="let salaryScaleLevel of salaryScaleLevels"
+				scope="col"
+				class="text-headings page-heading-bg-color border-bottom border-primary border-top-0"
+			>
+				{{ salaryScaleLevel.name }}
+			</th>
+			<th scope="col" class="text-headings fixed-th-bg-color border-bottom border-primary border-top-0">
+				{{ 'settings.internal_benchmarking.basic' | translate }}
+			</th>
+			<th scope="col" class="text-headings fixed-th-bg-color border-bottom border-primary border-top-0">
+				{{ 'settings.internal_benchmarking.allowances' | translate }}
+			</th>
+			<th scope="col" class="text-headings fixed-th-bg-color border-bottom border-primary border-top-0">
+				{{ 'settings.internal_benchmarking.gross' | translate }}
+			</th>
+			<th scope="col" class="text-headings fixed-th-bg-color border-bottom border-primary border-top-0">
+				{{ 'settings.internal_benchmarking.action' | translate }}
+			</th>
+		</tr>
+		<tbody>
+			<tr *ngFor="let row of tableRows.docs">
+				<td *ngFor="let salaryScaleLevel of salaryScaleLevels; let i = index">
+					{{ row.units && row.units[i] && row.units[i].name }}
+				</td>
+				<td>{{ row.basic }}</td>
+				<td>{{ row.allowances }}</td>
+				<td>{{ row.gross }}</td>
+				<td>
+					<hyr-button
+						type="button"
+						[classes]="'btn btn-link p-0'"
+						label="settings.internal_benchmarking.delete"
+						(click)="deleteRow(row)"
+					>
+					</hyr-button>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+
+	<hyr-pagination
+		*ngIf="tableRows && tableRows.totalPages > 1"
+		(valueChange)="changePage($event)"
+		[page]="pagination.page"
+		[collectionSize]="pagination.collectionSize"
+		[pageSize]="pagination.pageSize"
+		class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
+		[maxSize]="5"
+	>
+	</hyr-pagination>
+</div>

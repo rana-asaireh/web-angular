@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Step } from '../../models/wizard-step.model';
 
 @Component({
@@ -8,12 +8,15 @@ import { Step } from '../../models/wizard-step.model';
 })
 export class WizardNumberComponent implements OnInit {
 	@Input() steps: Step[] = [{ isDisabled: true, isActive: false }];
+	@Input() formValidity = false;
+	@Input() activeStep = 1;
+	@Output() stepClicked = new EventEmitter<any>();
 
 	constructor() {}
 
 	ngOnInit(): void {}
 
-	stepClicked(step: Step): void {
-		console.log(step);
+	stepActivated(index: number, step: Step): void {
+		this.stepClicked.emit({ index, step });
 	}
 }

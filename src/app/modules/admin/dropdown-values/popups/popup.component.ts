@@ -1,11 +1,10 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { Dropdown } from 'src/app/shared/components/form-inputs/components/dropdown/dropdown';
-import { FileUpload } from 'src/app/shared/components/form-inputs/components/file-upload/file-upload';
-import { TextBox } from 'src/app/shared/components/form-inputs/components/text-box/text-box';
-import { InputBase } from 'src/app/shared/components/form-inputs/input-base';
-import { InputsGeneratorService } from 'src/app/shared/components/form-inputs/services/inputs-generator.service';
+import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
+import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 
 @Component({
 	selector: 'hyr-create-popup',
@@ -33,15 +32,19 @@ export class CreatePopupComponent implements OnInit {
 			classes: 'w-100',
 		},
 	});
-
-	country: InputBase<string> = new Dropdown({
-		key: 'country',
-		label: 'settings.dropdown_values.country',
-		options: [
-			{ id: 1, key: 'all', value: 'all' },
-			{ id: 2, key: 'active', value: 'active' },
-			{ id: 3, key: 'deleted', value: 'deleted' },
-		],
+	experienceTo: InputBase<string> = new TextBox({
+		key: 'experienceTo',
+		type: 'number',
+		label: 'settings.dropdown_values.experience_to',
+		validation: { required: true },
+		config: {
+			classes: 'w-100',
+		},
+	});
+	experienceFrom: InputBase<string> = new TextBox({
+		key: 'experienceFrom',
+		type: 'number',
+		label: 'settings.dropdown_values.experience_from',
 		validation: { required: true },
 		config: {
 			classes: 'w-100',
@@ -51,6 +54,7 @@ export class CreatePopupComponent implements OnInit {
 	icon: InputBase<string> = new FileUpload({
 		key: 'icon',
 		label: 'settings.dropdown_values.icon',
+		validation: { required: true },
 		config: {
 			accept: 'image/*',
 		},
@@ -70,10 +74,16 @@ export class CreatePopupComponent implements OnInit {
 					this.name.value = input.inputValue;
 					inputsArray.push(this.name);
 					break;
-				case 'country':
-					inputsArray.push(this.country);
+				case 'experienceFrom':
+					this.experienceFrom.value = input.inputValue;
+					inputsArray.push(this.experienceFrom);
+					break;
+				case 'experienceTo':
+					this.experienceTo.value = input.inputValue;
+					inputsArray.push(this.experienceTo);
 					break;
 				case 'icon':
+					this.icon.value = input.inputValue;
 					inputsArray.push(this.icon);
 					break;
 
@@ -91,16 +101,8 @@ export class CreatePopupComponent implements OnInit {
 		this.form.markAllAsTouched();
 		setTimeout(() => {
 			if (!this.form.invalid) {
-				const formData = this.form.value;
-				if (this.uploadedLogo) {
-					formData.icon = this.uploadedLogo;
-				}
-				this.modal.close(formData);
+				this.modal.close(this.form.value);
 			}
 		}, 0);
-	}
-
-	fileUpdated(data: any): void {
-		this.uploadedLogo = data.uploadResponse.file_key;
 	}
 }

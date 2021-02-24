@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { OrgStructureService } from '../service/org-structure.service';
 import { ActivatedRoute, Router } from '@angular/router';
-import { OrgStructure } from '../../../../shared/models/org-structure';
-import { ALERT_TYPES } from '../../../../shared/components/alert/alert.component';
-import { REDIRECT_AFTER_TIME } from '../../../../shared/constants';
+import { OrgStructure } from '@shared/models/org-structure';
+import { ALERT_TYPES } from '@shared/components/alert/alert.component';
+import { REDIRECT_AFTER_TIME } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-submit-org-structure',
@@ -16,7 +16,7 @@ export class SubmitOrgStructureComponent implements OnInit {
 	successMsg = '';
 	orgItemId: string | null = '';
 	action = 'create';
-	alertType = ALERT_TYPES.SUCCESS;
+	alertType = ALERT_TYPES.ERROR;
 	orgItemDetails: OrgStructure = {
 		name: '',
 		levels: [],

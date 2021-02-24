@@ -26,5 +26,5 @@ export interface FunctionalAreasList {
 export interface FilterOptions {
 	page?: number;
 	name?: string;
-	status: FilterStatusOptions;
+	status?: FilterStatusOptions;
 }

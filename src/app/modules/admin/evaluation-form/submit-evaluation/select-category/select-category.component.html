@@ -5,7 +5,8 @@
 	<form [formGroup]="formGroup">
 		<!--Modal to add category name-->
 		<ng-template #content let-modal>
-			<hyr-add-category-form (newCategoryAdded)="addNewCategory($event)"> </hyr-add-category-form>
+			<hyr-add-category-form (newCategoryAdded)="addNewCategory($event)" (cancel)="closeModal()">
+			</hyr-add-category-form>
 		</ng-template>
 
 		<div *ngFor="let category of categoryListArrayForm?.controls; let index = index">

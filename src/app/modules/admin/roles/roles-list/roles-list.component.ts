@@ -3,12 +3,12 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { ALERT_TYPES } from 'src/app/shared/components/alert/alert.component';
-import { ModalComponent } from 'src/app/shared/components/modal/modal.component';
-import { ADMIN_ROLES, PAGINATION_INITIALS } from 'src/app/shared/constants';
-import { Pagination } from 'src/app/shared/models/pagination.model';
-import { FilterStatusOptions, Role, Roles } from 'src/app/shared/models/user.model';
-import { CurrentUserService } from 'src/app/shared/services/current-user/current-user.service';
+import { ALERT_TYPES } from '@shared/components/alert/alert.component';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { ADMIN_ROLES, PAGINATION_INITIALS } from '@shared/constants';
+import { Pagination } from '@shared/models/pagination.model';
+import { FilterStatusOptions, Role, Roles } from '@shared/models/user.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { RolesService } from '../services/roles.service';
 
 @Component({
@@ -27,6 +27,8 @@ export class RolesListComponent implements OnInit {
 	alertMessage = '';
 	alertType = ALERT_TYPES.SUCCESS;
 	canDelete = false;
+	loaded = false;
+
 	constructor(
 		private rolesService: RolesService,
 		public modalService: NgbModal,
@@ -37,10 +39,16 @@ export class RolesListComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_DELETE);
-		this.rolesService.get({}).subscribe(roles => {
-			this.roles = roles;
-			this.setPagination(1, roles.totalDocs, roles.limit);
-		});
+		this.rolesService.get({}).subscribe(
+			roles => {
+				this.loaded = true;
+				this.roles = roles;
+				this.setPagination(1, roles.totalDocs, roles.limit);
+			},
+			() => {
+				this.loaded = true;
+			},
+		);
 	}
 	setPagination(page: number, collectionSize: number, pageSize: number): void {
 		if (this.pagination) {
@@ -73,11 +81,10 @@ export class RolesListComponent implements OnInit {
 		this.deleteModal(role);
 	}
 	deleteModal(role: Role): void {
-		const name = this.translateService.instant(`settings.admin.roles.${role.name}`);
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 		let alertText = role.deleted ? 'settings.admin.roles.restore_text' : 'settings.admin.roles.delete_text';
 		modal.componentInstance.body = this.translateService.instant(alertText, {
-			role: name,
+			role: role.name,
 		});
 
 		modal.result
@@ -90,7 +97,7 @@ export class RolesListComponent implements OnInit {
 								? 'settings.admin.roles.restored_success_body'
 								: 'settings.admin.roles.deleted_success_body';
 							this.alertMessage = this.translateService.instant(alertText, {
-								role: name,
+								role: role.name,
 							});
 						},
 						(error: HttpErrorResponse) => {

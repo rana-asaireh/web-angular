@@ -1,8 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { apiPaths } from 'src/app/shared/api-paths';
-import { FilterOptions, FunctionalAreasList } from 'src/app/shared/models/functional-areas.model';
+import { FilterStatusOptions } from '@shared/models/user.model';
+import { apiPaths } from '@shared/api-paths';
+import { FilterOptions, FunctionalAreasList } from '@shared/models/functional-areas.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -10,7 +11,10 @@ import { FilterOptions, FunctionalAreasList } from 'src/app/shared/models/functi
 export class FunctionalAreasService {
 	constructor(private http: HttpClient) {}
 
-	getFunctionalAreasList(options: FilterOptions, type: string): Observable<FunctionalAreasList> {
+	getFunctionalAreasList(
+		options: FilterOptions = { page: 1, name: '', status: FilterStatusOptions.ALL },
+		type: string,
+	): Observable<FunctionalAreasList> {
 		return this.http.get<FunctionalAreasList>(
 			`${apiPaths.admin.dropdownValues.functionalAreas.list.replace('{type}', type)}&page=${
 				options?.page || '1'
