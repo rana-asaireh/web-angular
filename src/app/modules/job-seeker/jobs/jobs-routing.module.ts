@@ -8,7 +8,7 @@ import { MyJobsComponent } from './my-jobs/my-jobs.component';
 const routes: Routes = [
 	{ path: '', component: AllJobsComponent },
 	{ path: 'my-jobs', component: MyJobsComponent },
-	{ path: 'details', component: JobDetailsComponent },
+	{ path: 'details/:id', component: JobDetailsComponent },
 	{ path: 'interviews', component: InterviewsComponent },
 ];
 

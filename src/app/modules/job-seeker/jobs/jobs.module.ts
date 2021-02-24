@@ -4,8 +4,7 @@ import { CommonModule } from '@angular/common';
 import { JobsRoutingModule } from './jobs-routing.module';
 import { JobsComponent } from './jobs.component';
 import { AllJobsComponent } from './all-jobs/all-jobs.component';
-import { JobsListComponent } from './jobs-list/jobs-list.component';
-import { JobListItemComponent } from './jobs-list/job-list-item/job-list-item.component';
+import { JobListItemComponent } from './job-list-item/job-list-item.component';
 import { SharedModule } from '@shared/shared.module';
 import { JobDetailsComponent } from './job-details/job-details.component';
 import { InterviewsComponent } from './interviews/interviews.component';
@@ -21,7 +20,6 @@ import { MyJobInterviewStageComponent } from './my-jobs/my-job-interview-stage/m
 	declarations: [
 		JobsComponent,
 		AllJobsComponent,
-		JobsListComponent,
 		JobListItemComponent,
 		JobDetailsComponent,
 		InterviewsComponent,

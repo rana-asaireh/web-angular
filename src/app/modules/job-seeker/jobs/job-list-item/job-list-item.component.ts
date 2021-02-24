@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 
 @Component({
 	selector: 'hyr-job-list-item',
@@ -8,5 +8,9 @@ import { Component, OnInit } from '@angular/core';
 export class JobListItemComponent implements OnInit {
 	constructor() {}
 
-	ngOnInit(): void {}
+	@Input() jobPost: any;
+
+	ngOnInit(): void {
+		console.log(this.jobPost);
+	}
 }

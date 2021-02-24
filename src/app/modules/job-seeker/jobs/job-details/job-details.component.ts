@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { JobSeekerJobsService } from '../job-seeker-jobs.service';
 
 @Component({
 	selector: 'hyr-job-details',
@@ -6,6 +8,8 @@ import { Component, OnInit } from '@angular/core';
 	styleUrls: ['./job-details.component.scss'],
 })
 export class JobDetailsComponent implements OnInit {
+	constructor(private activatedRoute: ActivatedRoute, private jobSeekerJobsService: JobSeekerJobsService) {}
+
 	mainInfo = [
 		{ title: 'sector', value: 'IT Services' },
 		{ title: 'functional area', value: 'Production' },
@@ -14,7 +18,20 @@ export class JobDetailsComponent implements OnInit {
 		{ title: 'job type', value: 'Full-Time' },
 		{ title: 'department', value: 'N/A' },
 	];
-	constructor() {}
+	jobId: string | null = '';
+	jobDetails = {};
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.getJobDetails();
+	}
+
+	getJobDetails(): any {
+		this.jobSeekerJobsService.getJobDetails(this.activatedRoute.snapshot.paramMap.get('id')).subscribe(
+			(data: any) => {
+				console.log(data);
+				this.jobDetails = data;
+			},
+			() => {},
+		);
+	}
 }

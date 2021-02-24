@@ -405,7 +405,8 @@
         "preview": "Preview",
         "offer_letter": "Offer Letter",
         "accept_offer": "Accept Offer",
-        "reject_offer": "Reject Offer"
+        "reject_offer": "Reject Offer",
+        "error_in_jobs_fetching": "Error in jobs fetching"
 
 	},
 	"others": {
