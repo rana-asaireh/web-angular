@@ -1,13 +1,16 @@
-import { Component, Input, OnChanges } from '@angular/core';
+import { ProfileBaseComponent } from './../profile-base/profile-base.component';
+import { Component } from '@angular/core';
 
 @Component({
 	selector: 'hyr-work-experience',
 	templateUrl: './work-experience.component.html',
 	styleUrls: ['./work-experience.component.scss'],
 })
-export class WorkExperienceComponent implements OnChanges {
-	@Input() fields: any;
-
-	constructor() {}
-	ngOnChanges(): void {}
+export class WorkExperienceComponent extends ProfileBaseComponent {
+	schema = {
+		work_experiences: false,
+	};
+	constructor() {
+		super();
+	}
 }

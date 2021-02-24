@@ -1,47 +1,46 @@
-<div class="card light-shadow">
+<div class="card light-shadow" *ngIf="sectionExisted && fields">
 	<div class="card-header d-flex justify-content-between">
 		<span class="font-weight-bold">Professional information</span>
 		<span class="px-2 py-1 material-icons fs-16 rounded border">edit</span>
 	</div>
 	<div class="card-body row pb-0 fs-14">
-		<div class="col-4 d-flex flex-column mb-3">
+		<div class="col-4 d-flex flex-column mb-3" *ngIf="schema.sector_experience">
 			<span class="text-body-color">{{ 'sector' }}</span>
 			<span class="font-weight-bold">{{ fields.sector_experience?.job_seeker }}</span>
 		</div>
-		<div class="col-4 d-flex flex-column mb-3">
-			<!-- TODO the functional area type refers to what? -->
+		<div class="col-4 d-flex flex-column mb-3" *ngIf="schema.functional_area">
 			<span class="text-body-color">{{ 'functional area' }}</span>
-			<span class="font-weight-bold">{{ fields.marital_status }}</span>
+			<span class="font-weight-bold">{{ fields.functional_area.job_seeker }}</span>
 		</div>
-		<div class="col-4 d-flex flex-column mb-3">
-			<!-- TODO: calculate the years of expereience -->
+		<div class="col-4 d-flex flex-column mb-3" *ngIf="schema.years_of_experience">
 			<span class="text-body-color">{{ 'years of experience' }}</span>
 			<span class="font-weight-bold">{{ fields.years_of_experience }}</span>
 		</div>
-		<div class="col-4 d-flex flex-column mb-3">
+		<div class="col-4 d-flex flex-column mb-3" *ngIf="schema.experience_level">
 			<span class="text-body-color">{{ 'experience level' }}</span>
 			<span class="font-weight-bold">{{ fields.experience_level?.job_seeker }}</span>
 		</div>
-		<div class="col-4 d-flex flex-column mb-3">
+		<div class="col-4 d-flex flex-column mb-3" *ngIf="schema.highest_education">
 			<span class="text-body-color">{{ 'highest education' }}</span>
 			<span class="font-weight-bold">{{ fields.highest_education?.job_seeker }}</span>
 		</div>
-		<div class="col-4 d-flex flex-column mb-3">
+		<div class="col-4 d-flex flex-column mb-3" *ngIf="schema.job_by_title">
 			<!-- TODO the current job type refers to what? -->
 			<span class="text-body-color">{{ 'current job type' }}</span>
-			<span class="font-weight-bold">{{ fields.visa_status }}</span>
+			<span class="font-weight-bold">{{ fields.job_by_title }}</span>
 		</div>
-		<div class="col-4 d-flex flex-column mb-3">
+		<div class="col-4 d-flex flex-column mb-3" *ngIf="schema.last_month_salary">
 			<span class="text-body-color">{{ 'current monthly salary' }}</span>
-			<span class="font-weight-bold">{{ fields.driving_license }}</span>
+			<span class="font-weight-bold">{{ fields.last_month_salary }}</span>
 		</div>
-		<div class="col-4 d-flex flex-column mb-3">
+		<div class="col-4 d-flex flex-column mb-3" *ngIf="schema.expected_monthly_salary">
 			<span class="text-body-color">{{ 'expected monthly salary' }}</span>
-			<span class="font-weight-bold">{{ fields.driving_license }}</span>
+			<span class="font-weight-bold">{{ fields.expected_monthly_salary }}</span>
 		</div>
+		<!-- TODO what's the reference for the notice period -->
 		<div class="col-4 d-flex flex-column mb-3">
 			<span class="text-body-color">{{ 'notice period' }}</span>
-			<span class="font-weight-bold">{{ fields.driving_license }}</span>
+			<span class="font-weight-bold">{{ 'NA' }}</span>
 		</div>
 	</div>
 </div>

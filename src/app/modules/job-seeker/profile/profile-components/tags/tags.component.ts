@@ -1,19 +1,17 @@
-import { Component, Input, OnChanges } from '@angular/core';
+import { ProfileBaseComponent } from './../profile-base/profile-base.component';
+import { Component } from '@angular/core';
 
 @Component({
 	selector: 'hyr-tags',
 	templateUrl: './tags.component.html',
 	styleUrls: ['./tags.component.scss'],
 })
-export class TagsComponent implements OnChanges {
-	@Input() fields: any = {};
-	tags = [];
+export class TagsComponent extends ProfileBaseComponent {
+	schema = {
+		tags: false,
+	};
 
-	constructor() {}
-	ngOnChanges(): void {
-		if (this.fields && this.fields?.tags) {
-			this.tags = this.fields.tags;
-			// console.log(this.tags)
-		}
+	constructor() {
+		super();
 	}
 }

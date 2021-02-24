@@ -1,19 +1,17 @@
-import { Profile } from './../../../../../shared/models/profile.model';
-import { Component, Input, OnChanges } from '@angular/core';
+import { ProfileBaseComponent } from './../profile-base/profile-base.component';
+import { Component } from '@angular/core';
 
 @Component({
 	selector: 'hyr-certificates',
 	templateUrl: './certificates.component.html',
 	styleUrls: ['./certificates.component.scss'],
 })
-export class CertificatesComponent implements OnChanges {
-	@Input() fields: Profile | undefined;
-	certificates: any[] = [];
-	constructor() {}
+export class CertificatesComponent extends ProfileBaseComponent {
+	schema = {
+		certificates: false,
+	};
 
-	ngOnChanges(): void {
-		if (this.fields && this.fields?.certificates) {
-			this.certificates = this.fields.certificates;
-		}
+	constructor() {
+		super();
 	}
 }

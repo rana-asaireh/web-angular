@@ -1,10 +1,10 @@
-<div class="card light-shadow mt-2">
+<div class="card light-shadow mt-2" *ngIf="sectionExisted && fields">
 	<div class="card-header d-flex justify-content-between">
 		<span class="font-weight-bold">Education</span>
 		<span class="px-2 py-1 material-icons fs-16 rounded border">edit</span>
 	</div>
-	<div class="card-body">
-		<div *ngFor="let field of educationInformation; let index = index">
+	<div class="card-body" *ngIf="schema.education_information">
+		<div *ngFor="let field of fields.education_information; let index = index">
 			<hyr-education-item [field]="field"></hyr-education-item>
 		</div>
 	</div>

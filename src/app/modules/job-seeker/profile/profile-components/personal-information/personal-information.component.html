@@ -1,38 +1,40 @@
-<div class="card light-shadow mt-2" *ngIf="profileFields">
+<div class="card light-shadow mt-2" *ngIf="sectionExisted && fields">
 	<div class="card-header d-flex justify-content-between">
 		<span class="font-weight-bold">Personal information</span>
 		<span class="px-2 py-1 material-icons fs-16 rounded border" (click)="openPersonalInformationModal()">edit</span>
 	</div>
 	<div class="card-body row pb-0 fs-14">
-		<div class="col-4 d-flex flex-column mb-3">
+		<div class="col-4 d-flex flex-column mb-3" *ngIf="schema.nationality">
 			<span class="text-body-color">{{ 'nationality' }}</span>
 			<span class="font-weight-bold">{{ fields.nationality.job_seeker }}</span>
 		</div>
-		<div class="col-4 d-flex flex-column mb-3">
+		<div class="col-4 d-flex flex-column mb-3" *ngIf="schema.marital_status">
 			<span class="text-body-color">{{ 'marital status' }}</span>
 			<span class="font-weight-bold">{{ fields.marital_status.job_seeker }}</span>
 		</div>
+		<!-- TODO calculate age -->
 		<div class="col-4 d-flex flex-column mb-3">
 			<span class="text-body-color">{{ 'age' }}</span>
-			<span class="font-weight-bold">{{ fields.marital_status.job_seeker }}</span>
+			<span class="font-weight-bold">{{ 'NA' }}</span>
 		</div>
-		<div class="col-4 d-flex flex-column mb-3">
+		<div class="col-4 d-flex flex-column mb-3" *ngIf="schema.gender">
 			<span class="text-body-color">{{ 'gender' }}</span>
 			<span class="font-weight-bold">{{ fields.gender.job_seeker }}</span>
 		</div>
-		<div class="col-4 d-flex flex-column mb-3">
+		<div class="col-4 d-flex flex-column mb-3" *ngIf="schema.visa_status">
 			<span class="text-body-color">{{ 'residency status' }}</span>
 			<span class="font-weight-bold">{{ fields.visa_status.job_seeker }}</span>
 		</div>
+		<!-- TODO iqama id refers to -->
 		<div class="col-4 d-flex flex-column mb-3">
 			<span class="text-body-color">{{ 'Iqama ID' }}</span>
-			<span class="font-weight-bold">{{ fields.visa_status.job_seeker }}</span>
+			<span class="font-weight-bold">{{ 'NA' }}</span>
 		</div>
-		<div class="col-4 d-flex flex-column mb-3">
+		<div class="col-4 d-flex flex-column mb-3" *ngIf="schema.driving_license">
 			<span class="text-body-color">{{ 'Driving license issued from' }}</span>
 			<span class="font-weight-bold">{{ fields.driving_license }}</span>
 		</div>
-		<div class="col-4 d-flex flex-column mb-3">
+		<div class="col-4 d-flex flex-column mb-3" *ngIf="schema.languages">
 			<span class="text-body-color">{{ 'Languages' }}</span>
 			<span class="font-weight-bold">
 				<span *ngFor="let language of fields.languages; let index = index">

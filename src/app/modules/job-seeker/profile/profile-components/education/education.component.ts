@@ -1,18 +1,16 @@
-import { Component, Input, OnChanges } from '@angular/core';
-import { Profile } from 'src/app/shared/models/profile.model';
+import { ProfileBaseComponent } from './../profile-base/profile-base.component';
+import { Component } from '@angular/core';
 
 @Component({
 	selector: 'hyr-education',
 	templateUrl: './education.component.html',
 	styleUrls: ['./education.component.scss'],
 })
-export class EducationComponent implements OnChanges {
-	@Input() fields: Profile | undefined;
-	educationInformation: any[] = [];
-	constructor() {}
-	ngOnChanges(): void {
-		if (this.fields && this.fields.education_information) {
-			this.educationInformation = this.fields.education_information;
-		}
+export class EducationComponent extends ProfileBaseComponent {
+	schema = {
+		education_information: false,
+	};
+	constructor() {
+		super();
 	}
 }

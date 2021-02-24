@@ -26,6 +26,7 @@ import { CertificatesComponent } from './profile/profile-components/certificates
 import { CertificatesItemComponent } from './profile/profile-components/certificates/certificates-item/certificates-item.component';
 import { TagsComponent } from './profile/profile-components/tags/tags.component';
 import { TagsItemComponent } from './profile/profile-components/tags/tags-item/tags-item.component';
+import { ProfileBaseComponent } from './profile/profile-components/profile-base/profile-base.component';
 
 @NgModule({
 	declarations: [
@@ -51,6 +52,7 @@ import { TagsItemComponent } from './profile/profile-components/tags/tags-item/t
 		CertificatesItemComponent,
 		TagsComponent,
 		TagsItemComponent,
+		ProfileBaseComponent,
 	],
 	imports: [CommonModule, JobSeekerRoutingModule, SharedModule, NgbModule],
 })

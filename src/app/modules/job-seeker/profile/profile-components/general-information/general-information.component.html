@@ -1,7 +1,7 @@
-<div class="card light-shadow h-100" *ngIf="fields">
+<div class="card light-shadow h-100" *ngIf="sectionExisted && fields">
 	<div class="card-header d-flex justify-content-between">
 		<span class="font-weight-bold">GENERAL INFORMATION</span>
-		<span class="px-2 py-1 material-icons fs-16 rounded border" (click)="openGeneralInformationModal()">edit</span>
+		<span class="px-2 py-1 material-icons fs-16 rounded border">edit</span>
 	</div>
 	<div class="card-body d-flex flex-column pt-2">
 		<div class="row border-bottom pb-3 px-2">
@@ -12,9 +12,12 @@
 				<div class="d-flex flex-column fs-14">
 					<span class="font-weight-bold fs-16">{{ fields.first_name }} {{ fields.last_name }}</span>
 					<span class="text-body-color" *ngIf="fields.job_by_title">{{ fields.job_by_title }}</span>
+					<!-- TODO current job component -->
 					<span class="text-body-color">BLOOVO Middle East FZLLC</span>
 					<span class="text-body-color">Riyadh, Saudi Arabia</span>
-					<span class="text-body-color">Reference Id: {{ '000085' }}</span>
+					<span class="text-body-color"
+						>Reference Id: {{ fields.job_seeker_sequential_id | number: '8.0' }}</span
+					>
 					<hyr-button type="button" classes="btn btn-primary text-capitalize py-0 px-2 mt-1" label="view cv">
 					</hyr-button>
 				</div>
@@ -26,12 +29,12 @@
 					<span class="font-weight-bold fs-16">Contact information</span>
 					<span
 						class="text-body-color"
-						*ngIf="fields.current_city_of_residence && fields.current_country_of_residence"
+						*ngIf="schema.current_city_of_residence && schema.current_country_of_residence"
 						>{{ fields.current_city_of_residence.job_seeker }},
 						{{ fields.current_country_of_residence.job_seeker }}</span
 					>
-					<span class="text-body-color" *ngIf="fields.email">{{ fields.email }}</span>
-					<span class="text-body-color" *ngIf="fields.mobile_number">{{ fields.mobile_number }}</span>
+					<span class="text-body-color" *ngIf="schema.email">{{ fields.email }}</span>
+					<span class="text-body-color" *ngIf="schema.mobile_number">{{ fields.mobile_number }}</span>
 				</div>
 			</div>
 		</div>

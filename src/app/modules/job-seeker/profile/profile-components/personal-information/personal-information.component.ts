@@ -1,4 +1,5 @@
-import { Component, Input, OnChanges } from '@angular/core';
+import { ProfileBaseComponent } from './../profile-base/profile-base.component';
+import { Component } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { PersonalInformationModalComponent } from './personal-information-modal/personal-information-modal.component';
 
@@ -7,16 +8,18 @@ import { PersonalInformationModalComponent } from './personal-information-modal/
 	templateUrl: './personal-information.component.html',
 	styleUrls: ['./personal-information.component.scss'],
 })
-export class PersonalInformationComponent implements OnChanges {
-	@Input() fields: any;
-	profileFields: any;
-	constructor(private modalService: NgbModal) {}
-	ngOnChanges(): void {
-		if (this.fields && this.fields?.tags) {
-			// this.fields = this.fields;
-			this.profileFields = this.fields;
-			console.log(this.fields);
-		}
+export class PersonalInformationComponent extends ProfileBaseComponent {
+	schema = {
+		nationality: false,
+		marital_status: false,
+		gender: false,
+		visa_status: false,
+		driving_license: false,
+		languages: false,
+	};
+
+	constructor(private modalService: NgbModal) {
+		super();
 	}
 
 	openPersonalInformationModal(): void {

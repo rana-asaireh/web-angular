@@ -1,16 +1,16 @@
-import { Component, Input, OnChanges } from '@angular/core';
-import { Profile, ProfileSkill } from 'src/app/shared/models/profile.model';
+import { ProfileBaseComponent } from './../profile-base/profile-base.component';
+import { Component } from '@angular/core';
 
 @Component({
 	selector: 'hyr-skills',
 	templateUrl: './skills.component.html',
 	styleUrls: ['./skills.component.scss'],
 })
-export class SkillsComponent implements OnChanges {
-	@Input() fields: Profile | undefined;
-	skills: ProfileSkill[] | undefined;
-	constructor() {}
-	ngOnChanges(): void {
-		this.skills = this.fields?.skills;
+export class SkillsComponent extends ProfileBaseComponent {
+	schema = {
+		skills: false,
+	};
+	constructor() {
+		super();
 	}
 }

@@ -1,4 +1,5 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { ProfileBaseComponent } from './../profile-base/profile-base.component';
+import { Component, OnInit } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { ProfileService } from '../../services/profile.service';
 
@@ -7,19 +8,27 @@ import { ProfileService } from '../../services/profile.service';
 	templateUrl: './video-profile.component.html',
 	styleUrls: ['./video-profile.component.scss'],
 })
-export class VideoProfileComponent implements OnInit {
-	@Input() fields: any;
+export class VideoProfileComponent extends ProfileBaseComponent implements OnInit {
+	schema = {
+		profile_video: false,
+	};
 	profileVideo: any;
-	constructor(private profileService: ProfileService, private sanitizer: DomSanitizer) {}
+
+	constructor(private profileService: ProfileService, private sanitizer: DomSanitizer) {
+		super();
+	}
 
 	ngOnInit(): void {
+		super.ngOnInit();
 		this.getProfileVideo();
 	}
 
 	getProfileVideo(): void {
-		this.profileService.getFile(this.fields?.profile_video).subscribe(res => {
-			const objectURL = URL.createObjectURL(res);
-			this.profileVideo = this.sanitizer.bypassSecurityTrustUrl(objectURL);
-		});
+		if (this.fields?.profile_video) {
+			this.profileService.getFile(this.fields?.profile_video).subscribe(res => {
+				const objectURL = URL.createObjectURL(res);
+				this.profileVideo = this.sanitizer.bypassSecurityTrustUrl(objectURL);
+			});
+		}
 	}
 }
