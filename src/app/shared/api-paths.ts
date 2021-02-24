@@ -182,6 +182,7 @@ export const apiPaths = {
 			create: `${environment.apiPath}/job-post`,
 			getStatuses: `${environment.apiPath}/job-post/statuses`,
 			getAll: `${environment.apiPath}/job-post`,
+			action: `${environment.apiPath}/job-post/{id}/action/{action}`,
 		},
 	},
 	files: {

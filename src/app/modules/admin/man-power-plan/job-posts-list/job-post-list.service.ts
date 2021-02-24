@@ -40,4 +40,14 @@ export class JobPostListService {
 			}),
 		);
 	}
+
+	performAction(id: string, action: string): Observable<any> {
+		return this.http
+			.put(`${apiPaths.admin.jobPosting.action.replace('{id}', id).replace('{action}', action)}`, {})
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
 }

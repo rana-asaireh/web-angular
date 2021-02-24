@@ -59,6 +59,14 @@ export class CurrentUserService {
 		);
 	}
 
+	// hasFixedRole(role: string): boolean {
+	// 	const userPermissions = this.getUserPermissions();
+	// 	return (
+	// 		userPermissions.indexOf(permission.toLocaleLowerCase()) > -1 ||
+	// 		this.hasSuperAdminPermission(userPermissions)
+	// 	);
+	// }
+
 	/**
 	 * Set user data based where its add [local storage, session storage]
 	 */ setUserData(userData: any, rememberUser: boolean | string): void {

@@ -329,3 +329,36 @@ export const PhoneCountriesISO = [
 	'zw',
 	'ax',
 ];
+
+export const FIXED_ROLES = [
+	{
+		name: 'Hiring Manager',
+		permissions: [],
+		fixed: true,
+		key: 'hiring_manager',
+	},
+	{
+		name: 'Recruiter',
+		permissions: [],
+		fixed: true,
+		key: 'recruiter',
+	},
+	{
+		name: 'Interviewer',
+		permissions: [],
+		fixed: true,
+		key: 'interviewer',
+	},
+	{
+		name: 'Super Admin',
+		permissions: [],
+		fixed: true,
+		key: 'super_admin',
+	},
+	{
+		name: 'Approver',
+		permissions: [],
+		fixed: true,
+		key: 'approver',
+	},
+];

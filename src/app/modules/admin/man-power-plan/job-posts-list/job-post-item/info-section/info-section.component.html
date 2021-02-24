@@ -26,10 +26,16 @@
 			<div class="text-headings opacity-4">{{ 'man_power_plan.budget' | translate }}</div>
 		</div>
 
-		<div *ngIf="jobPost.status" class="h-100 flex-grow-1 d-flex flex-column justify-content-center align-items-end">
+		<div class="h-100 flex-grow-1 d-flex flex-column justify-content-center align-items-end">
+			<div *ngIf="statusTextArr.length === 2" class="mb-1">
+				{{ statusTextArr[0] }}
+				<span [class]="statusClass">{{ statusTextArr[1] }}</span>
+			</div>
 			<hyr-button
+				*ngIf="!(action === '')"
 				classes="btn btn-outline-primary btn-sm py-0 px-1"
-				label="man_power_plan.request_job"
+				[label]="action"
+				(clicked)="performAction()"
 			></hyr-button>
 		</div>
 	</div>
