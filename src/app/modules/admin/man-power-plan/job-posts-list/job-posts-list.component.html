@@ -7,55 +7,10 @@
 		>
 			{{ 'man_power_plan.budgeted_vacancies' | translate }}
 			<ng-template ngbNavContent>
-				<div class="d-flex w-100 justify-content-between">
-					<hyr-left-side-filter
-						class="pr-3"
-						[sections]="filterSections"
-						(formSubmitted)="filterFormSubmitted($event)"
-					>
-					</hyr-left-side-filter>
-					<div class="d-flex flex-column flex-grow-1">
-						<div class="w-100 pb-4 border-bottom d-flex justify-content-between align-items-center">
-							<hyr-form-input
-								[input]="orgStructDropdown"
-								[form]="form"
-								(dropdownChanged)="orgStructureChange($event)"
-							></hyr-form-input>
-							<hyr-button
-								classes="btn btn-primary"
-								label="man_power_plan.add_budgeted_vacancies"
-								(clicked)="openJobPostSubmit()"
-							></hyr-button>
-						</div>
-						<!-- <div class="w-100 pb-4 border-bottom d-flex justify-content-between align-items-center">
-							<div class="d-flex">
-								<div class="text-headings d-flex justify-content-start align-items-center">
-									<hyr-form-input [input]="selectFirstPage" [form]="form"></hyr-form-input>
-									<span>{{ 'man_power_plan.select_first_page' | translate }}</span>
-								</div>
-								<div class="text-headings d-flex justify-content-start align-items-center">
-									<hyr-form-input [input]="selectAllPages" [form]="form"></hyr-form-input>
-									<span>{{ 'man_power_plan.select_all_pages' | translate }}</span>
-								</div>
-							</div>
-						</div> -->
-						<div class="w-100">
-							<div *ngFor="let jobPost of jobPosts">
-								<hyr-job-post-item [jobPost]="jobPost" [form]="postsFormGroup"></hyr-job-post-item>
-							</div>
-							<hyr-pagination
-								*ngIf="jobPosts"
-								(valueChange)="changePage($event)"
-								[page]="pagination.page"
-								[collectionSize]="pagination.collectionSize"
-								[pageSize]="pagination.pageSize"
-								class="d-flex align-items-end justify-content-end flex-fill text-capitalize m-1"
-								[maxSize]="5"
-							>
-							</hyr-pagination>
-						</div>
-					</div>
-				</div>
+				<hyr-job-post-item-wrapper
+					[type]="'budgeted_vacancies'"
+					(addBudgetedVacanciesClicked)="openJobPostSubmit()"
+				></hyr-job-post-item-wrapper>
 			</ng-template>
 		</li>
 		<li
@@ -65,60 +20,7 @@
 		>
 			{{ 'man_power_plan.job_requisitions' | translate }}
 			<ng-template ngbNavContent>
-				<div class="d-flex w-100 justify-content-between">
-					<hyr-left-side-filter
-						class="pr-3"
-						[sections]="filterSections"
-						(formSubmitted)="filterFormSubmitted($event)"
-					>
-					</hyr-left-side-filter>
-					<div class="d-flex flex-column flex-grow-1">
-						<div class="w-100 pb-4 border-bottom d-flex justify-content-end">
-							<hyr-form-input
-								[input]="orgStructDropdown"
-								[form]="form"
-								(dropdownChanged)="orgStructureChange($event)"
-							></hyr-form-input>
-						</div>
-						<div class="w-100 pb-4 border-bottom d-flex justify-content-between align-items-center">
-							<div class="d-flex">
-								<!-- <div class="text-headings d-flex justify-content-start align-items-center">
-									<hyr-form-input [input]="selectFirstPage" [form]="form"></hyr-form-input>
-									<span>{{ 'man_power_plan.select_first_page' | translate }}</span>
-								</div>
-								<div class="text-headings d-flex justify-content-start align-items-center">
-									<hyr-form-input [input]="selectAllPages" [form]="form"></hyr-form-input>
-									<span>{{ 'man_power_plan.select_all_pages' | translate }}</span>
-								</div> -->
-							</div>
-
-							<hyr-form-input
-								[input]="jobRequisitionType"
-								[form]="form"
-								(dropdownChanged)="jobRequisitionTypeChange($event)"
-							></hyr-form-input>
-						</div>
-						<div class="w-100">
-							<div *ngFor="let jobPost of jobPosts">
-								<hyr-job-post-item
-									[jobPost]="jobPost"
-									[form]="postsFormGroup"
-									[editable]="false"
-								></hyr-job-post-item>
-							</div>
-							<hyr-pagination
-								*ngIf="jobPosts"
-								(valueChange)="changePage($event)"
-								[page]="pagination.page"
-								[collectionSize]="pagination.collectionSize"
-								[pageSize]="pagination.pageSize"
-								class="d-flex align-items-end justify-content-end flex-fill text-capitalize m-1"
-								[maxSize]="5"
-							>
-							</hyr-pagination>
-						</div>
-					</div>
-				</div>
+				<hyr-job-post-item-wrapper [type]="'job_requisitions'"></hyr-job-post-item-wrapper>
 			</ng-template>
 		</li>
 		<li
