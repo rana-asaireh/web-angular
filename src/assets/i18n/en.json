@@ -280,7 +280,7 @@
 			"failed_to_load_data": "Failed to load data",
 			"failed_to_delete": "Failed to delete",
 			"import_excel_file": "Import",
-			"internal_benchmarking_download": "Download",
+			"internal_benchmarking_download_template": "Download Template",
 			"upload_csv_file": "Upload csv file",
 			"close": "Close",
 			"deleted_successfully": "Deleted Successfully",
