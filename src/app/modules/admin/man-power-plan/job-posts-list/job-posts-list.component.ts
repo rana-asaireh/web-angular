@@ -285,20 +285,17 @@ export class JobPostsListComponent implements OnInit {
 		if (this.selectedOrgStructId === '') {
 			return;
 		}
-		const datePublishedStr = 'datePublished';
-		const statusesStr = 'status';
 		this.formData.name = event.query;
-		const dateFrom = event[datePublishedStr].dateFrom;
-		const dateTo = event[datePublishedStr].dateTo;
+		const dateFrom = event.datePublished.dateFrom;
+		const dateTo = event.datePublished.dateTo;
 		this.formData.date.from = dateFrom ? `${dateFrom.day}/${dateFrom.month}/${dateFrom.year}` : null;
 		this.formData.date.to = dateTo ? `${dateTo.day}/${dateTo.month}/${dateTo.year}` : null;
-		this.addSelectedStatuses(event[statusesStr]);
+		this.addSelectedStatuses(event.status);
 		this.addSelectedUnits(event);
 		console.log(this.formData);
 	}
 
 	addSelectedUnits(formValue: any): void {
-		const selectAllStr = 'selectAll';
 		const orgStruct = this.getSelectedOrgStructure();
 		for (const level of orgStruct.levels) {
 			this.formData.levels[level._id] = [];
@@ -306,7 +303,7 @@ export class JobPostsListComponent implements OnInit {
 
 		for (const level of orgStruct.levels) {
 			for (const unit of level.units) {
-				if (formValue[level._id][selectAllStr]) {
+				if (formValue[level._id].selectAll) {
 					this.formData.levels[level._id].push(unit._id);
 					continue;
 				}
@@ -332,8 +329,7 @@ export class JobPostsListComponent implements OnInit {
 	}
 
 	addSelectedStatuses(statusFormValue: any): void {
-		const selectAllStr = 'selectAll';
-		const selectAll = statusFormValue[selectAllStr];
+		const selectAll = statusFormValue.selectAll;
 		for (const status of this.statuses) {
 			if (selectAll) {
 				this.formData.statuses.push(status.id);
