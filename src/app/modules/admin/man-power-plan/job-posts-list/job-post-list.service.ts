@@ -18,8 +18,12 @@ export class JobPostListService {
 		return prefix + removeSpaces(level.name) + level.order;
 	}
 
-	createJobPost(data: BasicDetails): Observable<any> {
-		return this.http.post(`${apiPaths.admin.jobPosting.create}`, data);
+	createWithBasicDetails(data: BasicDetails): Observable<any> {
+		return this.http.post(`${apiPaths.admin.jobPosting.createWithBasicDetails}`, data);
+	}
+
+	createWithFullDetails(data: BasicDetails): Observable<any> {
+		return this.http.post(`${apiPaths.admin.jobPosting.createWithFullDetails}`, data);
 	}
 
 	getStatuses(): Observable<any> {

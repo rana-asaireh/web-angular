@@ -83,4 +83,7 @@ export interface JobPostField {
 	configs?: {
 		[key: string]: any;
 	};
+	validation?: {
+		[key: string]: boolean;
+	};
 }

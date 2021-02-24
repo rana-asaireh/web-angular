@@ -7,6 +7,7 @@ import { UnitApprover } from '@shared/models/job-post.model';
 import { OrgStructure } from '@shared/models/org-structure';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { yearMonthDay } from '@shared/utilities/dates';
 import { combineLatest } from 'rxjs';
 import { OrgStructureUnitsService } from '../../../org-structure/org-structure-units/services/org-structure-units.service';
 import { OrgStructureService } from '../../../org-structure/service/org-structure.service';
@@ -98,39 +99,109 @@ export class JobPostSubmitComponent implements OnInit, OnChanges {
 				}
 			});
 
-			const dataToSave = {
+			let dataToSave = {
 				basic_details: {
 					org_structure_units: Object.values(formData.orgStructureLevels),
 					title: formData.title,
 					org_structure: formData.orgStructure,
 					recruiters: formData.recruiters,
 					approvers: levelsApprovers,
-					budgeted: formData.budgeted,
+					budgeted: !!formData.budgeted,
 					number_of_vacancies: formData.numberOfVacancies,
 					hiring_managers: hiringManagers,
 				},
+				extra_details: {},
+				preferable: {},
+				selection_criteria: {},
 			};
-			this.loading = true;
-			this.jobPostListService.createJobPost(dataToSave as any).subscribe(
-				() => {
-					this.toastService.show('man_power_plan.create_successful', {
-						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					});
-					this.activeModal.close();
-					this.loading = false;
-				},
-				error => {
-					this.toastService.show(error?.error?.message, {
-						classname: 'bg-danger text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					});
-					this.loading = false;
-				},
-				() => {
-					this.loading = false;
-				},
-			);
+
+			if (this.isFullDetails) {
+				dataToSave = {
+					...dataToSave,
+					extra_details: {
+						job_type: formData.jobType,
+						job_country: formData.countryOfTheJob,
+						job_city: formData.cityOfTheJob,
+						sector: formData.sector,
+						functional_area: formData.functionalArea,
+						minimum_education: formData.minimumEducation,
+						experience_level: formData.experienceLevel,
+						benefits: Object.keys(formData.benefitsFormGroup || {}).filter(
+							key => formData.benefitsFormGroup[key],
+						),
+						start_date: yearMonthDay(formData.jobStartDate),
+						expiry_date: yearMonthDay(formData.jobExpiryDate),
+						years_of_experience_from: formData.yearsOfExperienceFrom,
+						years_of_experience_to: formData.yearsOfExperienceTo,
+						expected_monthly_salary_from: formData.expectedMonthlySalaryFrom,
+						expected_monthly_salary_to: formData.expectedMonthlySalaryTo,
+						internal_hiring: !!formData.internalHiring,
+						job_description: formData.jobDescription,
+						job_requirements: formData.jobRequirements,
+						joining_date: yearMonthDay(formData.joiningDate),
+						immediately: !!formData.immediately,
+					},
+					preferable: {
+						skills: formData.skills,
+						languages: formData.languagesKnown,
+						nationalities: formData.nationalities,
+						visa_status: formData.visaStatus,
+						driving_license: !!formData.drivingLicense,
+						country: formData.country,
+						gender: formData.gender,
+						marital_status: formData.martialStatus,
+					},
+					selection_criteria: {
+						applicant_location: !!formData.criteriaApplicantLocation,
+						age: !!formData.criteriaAge,
+						applicant_city: !!formData.criteriaApplicantCity,
+						years_of_experience: !!formData.criteriaYearOfExperience,
+						applicant_nationality: !!formData.criteriaApplicantNationality,
+						experience_level: !!formData.criteriaExperienceLevel,
+						gender: !!formData.criteriaGender,
+						language: !!formData.criteriaLanguage,
+					},
+				};
+				this.jobPostListService.createWithFullDetails(dataToSave as any).subscribe(
+					() => {
+						this.toastService.show('man_power_plan.create_successful', {
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						});
+						this.activeModal.close();
+					},
+					error => {
+						this.toastService.show(error?.error?.message, {
+							classname: 'bg-danger text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						});
+						this.loading = false;
+					},
+					() => {
+						this.loading = false;
+					},
+				);
+			} else {
+				this.jobPostListService.createWithBasicDetails(dataToSave as any).subscribe(
+					() => {
+						this.toastService.show('man_power_plan.create_successful', {
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						});
+						this.activeModal.close();
+					},
+					error => {
+						this.toastService.show(error?.error?.message, {
+							classname: 'bg-danger text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						});
+						this.loading = false;
+					},
+					() => {
+						this.loading = false;
+					},
+				);
+			}
 		}
 	}
 

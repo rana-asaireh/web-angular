@@ -5,6 +5,8 @@ export interface Benefit {
 	type: string;
 	_id: string;
 	name: string;
+	job_post: string;
+	job_seeker: string;
 	icon: string;
 	imageLoadError?: boolean;
 	iconUrl?: string;
@@ -25,5 +27,5 @@ export interface BenefitsList {
 export interface FilterOptions {
 	page?: number;
 	name?: string;
-	status: FilterStatusOptions;
+	status?: FilterStatusOptions;
 }

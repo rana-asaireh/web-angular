@@ -12,14 +12,14 @@ import { JobPostField } from '@shared/models/job-post.model';
 })
 export class JobPostFieldService {
 	public textFields = [];
-	public numberFields = ['numberOfVacancies', 'expectedMonthlySalaryFrom', 'expectedMonthlySalaryTo'];
-	public datePickerFields = [
-		'jobStartDate',
-		'jobExpiryDate',
+	public numberFields = [
+		'numberOfVacancies',
+		'expectedMonthlySalaryFrom',
+		'expectedMonthlySalaryTo',
 		'yearsOfExperienceFrom',
 		'yearsOfExperienceTo',
-		'joiningDate',
 	];
+	public datePickerFields = ['jobStartDate', 'jobExpiryDate', 'joiningDate'];
 	public dropdownFields = [
 		'jobType',
 		'countryOfTheJob',
@@ -31,10 +31,23 @@ export class JobPostFieldService {
 		'country',
 		'gender',
 		'martialStatus',
+		'nationalities',
+		'assessmentTestForCandidates',
 	];
 	public tagsFields = ['skills', 'languagesKnown', 'visaStatus'];
-	public checkboxFields: string[] = ['immediate', 'drivingLicense'];
-	public radioButtons: string[] = [];
+	public checkboxFields: string[] = [
+		'immediately',
+		'drivingLicense',
+		'criteriaApplicantLocation',
+		'criteriaAge',
+		'criteriaApplicantCity',
+		'criteriaYearOfExperience',
+		'criteriaApplicantNationality',
+		'criteriaExperienceLevel',
+		'criteriaGender',
+		'criteriaLanguage',
+	];
+	public radioButtons: string[] = ['internalHiring', 'assessmentTestForCandidatesFlag'];
 
 	constructor() {}
 
@@ -43,10 +56,11 @@ export class JobPostFieldService {
 			if (this.datePickerFields.includes(field.key)) {
 				return new Datepicker({
 					key: field.key,
-					label: 'man_power_plan.' + field.label,
+					validation: field.validation,
+					label: 'man_power_plan.' + (field.label || field.key),
 					config: {
-						...field.configs,
 						hideTopLabel: !field.label,
+						...field.configs,
 					},
 					value: '',
 					placeholder: field.placeHolder ? 'man_power_plan.' + field.placeHolder : '',
@@ -54,12 +68,13 @@ export class JobPostFieldService {
 			} else if (this.dropdownFields.includes(field.key)) {
 				return new Dropdown({
 					key: field.key,
-					label: 'man_power_plan.' + field.key,
+					validation: field.validation,
+					label: 'man_power_plan.' + (field.label || field.key),
 					value: '',
 					config: {
+						hideTopLabel: !field.label,
 						...field.configs,
 						isSearchable: true,
-						hideTopLabel: !field.label,
 					},
 					placeholder: field.placeHolder ? 'man_power_plan.' + field.placeHolder : '',
 					options: field.options,
@@ -67,12 +82,13 @@ export class JobPostFieldService {
 			} else if (this.tagsFields.includes(field.key)) {
 				return new Dropdown({
 					key: field.key,
-					label: 'man_power_plan.' + field.key,
+					validation: field.validation,
+					label: 'man_power_plan.' + (field.label || field.key),
 					value: '',
 					config: {
+						hideTopLabel: !field.label,
 						...field.configs,
 						isSearchable: true,
-						hideTopLabel: !field.label,
 					},
 					placeholder: field.placeHolder ? 'man_power_plan.' + field.placeHolder : '',
 					options: field.options,
@@ -80,45 +96,49 @@ export class JobPostFieldService {
 			} else if (this.checkboxFields.includes(field.key)) {
 				return new Checkbox({
 					key: field.key,
-					label: 'man_power_plan.' + field.key,
+					validation: field.validation,
+					label: 'man_power_plan.' + (field.label || field.key),
 					value: false,
 					placeholder: field.placeHolder ? 'man_power_plan.' + field.placeHolder : '',
 					config: {
-						...field.configs,
 						hideTopLabel: !field.label,
+						...field.configs,
 					},
 				});
 			} else if (this.radioButtons.includes(field.key)) {
 				return new Radio({
 					key: field.key,
-					label: 'man_power_plan.' + field.key,
+					validation: field.validation,
+					label: 'man_power_plan.' + (field.label || field.key),
 					value: false,
 					config: {
-						...field.configs,
 						hideTopLabel: !field.label,
+						...field.configs,
 					},
 					placeholder: field.placeHolder ? 'man_power_plan.' + field.placeHolder : '',
 				});
 			} else if (this.numberFields.includes(field.key)) {
 				return new TextBox({
 					key: field.key,
-					label: 'man_power_plan.' + field.key,
+					validation: field.validation,
+					label: 'man_power_plan.' + (field.label || field.key),
 					value: '',
 					type: 'number',
 					config: {
-						...field.configs,
 						hideTopLabel: !field.label,
+						...field.configs,
 					},
 					placeholder: field.placeHolder ? 'man_power_plan.' + field.placeHolder : '',
 				});
 			} else {
 				return new TextBox({
 					key: field.key,
-					label: 'man_power_plan.' + field.key,
+					validation: field.validation,
+					label: 'man_power_plan.' + (field.label || field.key),
 					value: '',
 					config: {
-						...field.configs,
 						hideTopLabel: !field.label,
+						...field.configs,
 					},
 					placeholder: field.placeHolder ? 'man_power_plan.' + field.placeHolder : '',
 				});

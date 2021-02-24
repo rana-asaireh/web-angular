@@ -54,19 +54,11 @@ export class JobPostsListComponent implements OnInit {
 				() => {
 					this.reloadPosts();
 					// clear rout parmas, as the popup is no longer open
-					this.router.navigate([], {
-						relativeTo: this.activatedRoute,
-						queryParams: { 'jop-post-full-details': undefined },
-						queryParamsHandling: 'merge',
-					});
+					this.clearRouteParameters('jop-post-full-details');
 				},
 				() => {
 					// clear rout parmas, as the popup is no longer open
-					this.router.navigate([], {
-						relativeTo: this.activatedRoute,
-						queryParams: { 'jop-post-full-details': undefined },
-						queryParamsHandling: 'merge',
-					});
+					this.clearRouteParameters('jop-post-full-details');
 				},
 			);
 		});
@@ -74,28 +66,28 @@ export class JobPostsListComponent implements OnInit {
 			() => {
 				this.reloadPosts();
 				// clear rout parmas, as the popup is no longer open
-				this.router.navigate([], {
-					relativeTo: this.activatedRoute,
-					queryParams: { 'jop-post-popup': undefined },
-					queryParamsHandling: 'merge',
-				});
+				this.clearRouteParameters('jop-post-popup');
 			},
 			() => {
 				// clear rout parmas, as the popup is no longer open
-				this.router.navigate([], {
-					relativeTo: this.activatedRoute,
-					queryParams: { 'jop-post-popup': undefined },
-					queryParamsHandling: 'merge',
-				});
+				this.clearRouteParameters('jop-post-popup');
 			},
 		);
 	}
 
-	changeTab(tabId: string): void {
-		this.activeTab = tabId;
+	clearRouteParameters(params: string): void {
+		this.router.navigate([], {
+			relativeTo: this.activatedRoute,
+			queryParams: { [params]: undefined },
+			queryParamsHandling: 'merge',
+		});
 	}
 
 	reloadPosts(): void {
 		this.reloadPostsSubject.next(); // reload job posts in hyr-job-post-item-wrapper component
+	}
+
+	changeTab(tabId: string): void {
+		this.activeTab = tabId;
 	}
 }

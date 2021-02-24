@@ -1,38 +1,177 @@
 <form (ngSubmit)="onSubmit()" [formGroup]="form">
-	<div class="row mb-2">
-		<div [ngClass]="{ 'col-md-6': !isFullDetails, 'col-md-4': isFullDetails }">
-			<hyr-form-input [input]="title" [form]="form" class="mb-3"></hyr-form-input>
-		</div>
-		<div class="salary-to" [ngClass]="{ 'col-md-6': !isFullDetails, 'col-md-4': isFullDetails }">
-			<hyr-form-input
-				[input]="orgStructure"
-				[form]="form"
-				class="mb-3"
-				(dropdownChanged)="onOrgStructureChange($event)"
-			></hyr-form-input>
-		</div>
-
-		<ng-container *ngIf="orgStructureLevelSchemas && orgStructureLevelSchemas.length">
-			<div
-				[ngClass]="{ 'col-md-6': !isFullDetails, 'col-md-4': isFullDetails }"
-				*ngFor="let schema of orgStructureLevelSchemas; index as i"
-			>
+	<div [ngClass]="{ 'page-head': isFullDetails }" *ngIf="isFullDetails">
+		<h2 class="fs-16 text-capitalize m-0">
+			{{ 'Job Information' | translate }}
+		</h2>
+	</div>
+	<div [ngClass]="{ 'py-3': isFullDetails }">
+		<div class="row mb-2">
+			<div [ngClass]="{ 'col-md-6': !isFullDetails, 'col-md-4': isFullDetails }">
+				<hyr-form-input [input]="title" [form]="form" class="mb-3"></hyr-form-input>
+			</div>
+			<div class="salary-to" [ngClass]="{ 'col-md-6': !isFullDetails, 'col-md-4': isFullDetails }">
 				<hyr-form-input
-					[input]="schema"
-					[form]="orgStructureLevelControlLevels"
-					(dropdownChanged)="
-						selectedOrgStructure &&
-							selectedOrgStructure.levels &&
-							onOrgStructureLevelUnitSelected(selectedOrgStructure.levels[i])
-					"
+					[input]="orgStructure"
+					[form]="form"
+					class="mb-3"
+					(dropdownChanged)="onOrgStructureChange($event)"
 				></hyr-form-input>
 			</div>
-		</ng-container>
-		<ng-container *ngIf="isFullDetails">
-			<div class="my-1" [ngClass]="{ 'col-md-6': !isFullDetails, 'col-md-4': isFullDetails }">
+
+			<ng-container *ngIf="orgStructureLevelSchemas && orgStructureLevelSchemas.length">
+				<div
+					[ngClass]="{ 'col-md-6': !isFullDetails, 'col-md-4': isFullDetails }"
+					*ngFor="let schema of orgStructureLevelSchemas; index as i"
+				>
+					<hyr-form-input
+						[input]="schema"
+						[form]="orgStructureLevelControlLevels"
+						(dropdownChanged)="
+							selectedOrgStructure &&
+								selectedOrgStructure.levels &&
+								onOrgStructureLevelUnitSelected(selectedOrgStructure.levels[i])
+						"
+					></hyr-form-input>
+				</div>
+			</ng-container>
+			<ng-container *ngIf="isFullDetails">
+				<div class="my-1" [ngClass]="{ 'col-md-6': !isFullDetails, 'col-md-4': isFullDetails }">
+					<hyr-form-input [input]="numberOfVacancies" [form]="form"></hyr-form-input>
+				</div>
+				<div [ngClass]="{ 'col-md-6': !isFullDetails, 'col-md-4': isFullDetails }" class="d-flex my-1">
+					<hyr-form-input
+						[input]="budgeted"
+						[form]="form"
+						fGroupName="budgeted"
+						controlName="budgeted"
+					></hyr-form-input>
+					<hyr-form-input
+						[input]="budgeted"
+						[form]="form"
+						fGroupName="notBudgeted"
+						controlName="not_budgeted"
+					>
+					</hyr-form-input>
+				</div>
+			</ng-container>
+		</div>
+		<div
+			class="my-3 align-items-start"
+			*ngIf="selectedOrgStructure"
+			[ngClass]="{ row: !isFullDetails, 'd-flex flex-column': isFullDetails }"
+		>
+			<div
+				class="d-flex flex-column"
+				[ngClass]="{ 'col-md-6 col-lg-4': !isFullDetails, 'col-12 mb-3': isFullDetails }"
+			>
+				<label class="text-headings border-bottom mb-0">
+					{{ 'man_power_plan.hiring_managers' | translate }}
+				</label>
+				<div
+					class="d-flex"
+					[ngClass]="{
+						'flex-column': !isFullDetails,
+						'flex-wrap flex-xl-nowrap': isFullDetails
+					}"
+					*ngIf="!canEditHiringManagers"
+				>
+					<div
+						*ngFor="let level of selectedOrgStructure.levels; index as i"
+						class="d-flex flex-column mt-1 mr-2"
+					>
+						<label class="text-headings mb-0">
+							{{ level.name }}
+						</label>
+						<span class="text-primary">{{ getLevelSelectedUnitHiringManagers(level) }}</span>
+					</div>
+				</div>
+				<div
+					class="d-flex"
+					[ngClass]="{
+						'flex-column': !isFullDetails,
+						'flex-wrap flex-xl-nowrap': isFullDetails
+					}"
+					*ngIf="canEditHiringManagers"
+				>
+					<div
+						*ngFor="let level of selectedOrgStructure.levels; index as i"
+						class="d-flex flex-column mt-1 mr-2"
+					>
+						<label class="text-headings mb-0">
+							{{ level.name }}
+						</label>
+						<div>
+							<hyr-form-input
+								[input]="orgStructureLevelHiringManagersSchemas[i]"
+								[form]="orgStructureLevelHiringManagers"
+							></hyr-form-input>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div
+				class="d-flex flex-column"
+				[ngClass]="{ 'col-md-6 col-lg-4': !isFullDetails, 'col-12 mb-3': isFullDetails }"
+			>
+				<label class="text-headings border-bottom mb-0">
+					{{ 'man_power_plan.approvers' | translate }}
+				</label>
+				<div
+					class="d-flex"
+					[ngClass]="{ 'flex-column': !isFullDetails, 'flex-wrap flex-xl-nowrap': isFullDetails }"
+					*ngIf="!canEditApprovers"
+				>
+					<div
+						*ngFor="let level of selectedOrgStructure.levels; index as i"
+						class="d-flex flex-column mt-1 mr-2"
+					>
+						<label class="text-headings mb-0">
+							{{ level.name }}
+						</label>
+						<span class="text-primary">{{ getLevelSelectedUnitHiringManagers(level) }}</span>
+					</div>
+				</div>
+
+				<div
+					class="d-flex"
+					[ngClass]="{ 'flex-column': !isFullDetails, 'flex-wrap flex-xl-nowrap': isFullDetails }"
+					*ngIf="canEditApprovers"
+				>
+					<div
+						*ngFor="let level of selectedOrgStructure.levels; index as i"
+						class="d-flex flex-column mt-1 mr-2"
+					>
+						<label class="text-headings mb-0">
+							{{ level.name }}
+						</label>
+						<div>
+							<hyr-form-input
+								[input]="orgStructureLevelApproverSchemas[i]"
+								[form]="orgStructureLevelControlLevelApprover"
+							></hyr-form-input>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div
+				class="d-flex flex-column"
+				[ngClass]="{ 'col-md-6 col-lg-4': !isFullDetails, 'col-12 mb-3': isFullDetails }"
+			>
+				<label class="text-headings border-bottom mb-0">
+					{{ 'man_power_plan.recruiters' | translate }}
+				</label>
+				<div class="d-flex flex-column">
+					<div class="d-flex mb-2" [ngClass]="{ 'mt-4': !isFullDetails, 'mt-2': isFullDetails }">
+						<hyr-form-input [input]="recruiters" [form]="form"></hyr-form-input>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="row" *ngIf="!isFullDetails">
+			<div class="col-6 my-1">
 				<hyr-form-input [input]="numberOfVacancies" [form]="form"></hyr-form-input>
 			</div>
-			<div [ngClass]="{ 'col-md-6': !isFullDetails, 'col-md-4': isFullDetails }" class="d-flex my-1">
+			<div class="col-6 d-flex my-1">
 				<hyr-form-input
 					[input]="budgeted"
 					[form]="form"
@@ -42,121 +181,9 @@
 				<hyr-form-input [input]="budgeted" [form]="form" fGroupName="notBudgeted" controlName="not_budgeted">
 				</hyr-form-input>
 			</div>
-		</ng-container>
-	</div>
-	<div
-		class="my-3 align-items-start"
-		*ngIf="selectedOrgStructure"
-		[ngClass]="{ row: !isFullDetails, 'd-flex flex-column': isFullDetails }"
-	>
-		<div
-			class="d-flex flex-column"
-			[ngClass]="{ 'col-md-6 col-lg-4': !isFullDetails, 'col-12 mb-3': isFullDetails }"
-		>
-			<label class="text-headings border-bottom mb-0">
-				{{ 'man_power_plan.hiring_managers' | translate }}
-			</label>
-			<div
-				class="d-flex"
-				[ngClass]="{
-					'flex-column': !isFullDetails,
-					'flex-wrap flex-xl-nowrap': isFullDetails
-				}"
-				*ngIf="!canEditHiringManagers"
-			>
-				<div *ngFor="let level of selectedOrgStructure.levels; index as i" class="d-flex flex-column mt-1 mr-2">
-					<label class="text-headings mb-0">
-						{{ level.name }}
-					</label>
-					<span class="text-primary">{{ getLevelSelectedUnitHiringManagers(level) }}</span>
-				</div>
-			</div>
-			<div
-				class="d-flex"
-				[ngClass]="{
-					'flex-column': !isFullDetails,
-					'flex-wrap flex-xl-nowrap': isFullDetails
-				}"
-				*ngIf="canEditHiringManagers"
-			>
-				<div *ngFor="let level of selectedOrgStructure.levels; index as i" class="d-flex flex-column mt-1 mr-2">
-					<label class="text-headings mb-0">
-						{{ level.name }}
-					</label>
-
-					<hyr-form-input
-						[input]="orgStructureLevelHiringManagersSchemas[i]"
-						[form]="orgStructureLevelHiringManagers"
-					></hyr-form-input>
-				</div>
-			</div>
 		</div>
-		<div
-			class="d-flex flex-column"
-			[ngClass]="{ 'col-md-6 col-lg-4': !isFullDetails, 'col-12 mb-3': isFullDetails }"
-		>
-			<label class="text-headings border-bottom mb-0">
-				{{ 'man_power_plan.approvers' | translate }}
-			</label>
-			<div
-				class="d-flex"
-				[ngClass]="{ 'flex-column': !isFullDetails, 'flex-wrap flex-xl-nowrap': isFullDetails }"
-				*ngIf="!canEditApprovers"
-			>
-				<div *ngFor="let level of selectedOrgStructure.levels; index as i" class="d-flex flex-column mt-1 mr-2">
-					<label class="text-headings mb-0">
-						{{ level.name }}
-					</label>
-					<span class="text-primary">{{ getLevelSelectedUnitHiringManagers(level) }}</span>
-				</div>
-			</div>
-
-			<div
-				class="d-flex"
-				[ngClass]="{ 'flex-column': !isFullDetails, 'flex-wrap flex-xl-nowrap': isFullDetails }"
-				*ngIf="canEditApprovers"
-			>
-				<div *ngFor="let level of selectedOrgStructure.levels; index as i" class="d-flex flex-column mt-1 mr-2">
-					<label class="text-headings mb-0">
-						{{ level.name }}
-					</label>
-					<hyr-form-input
-						[input]="orgStructureLevelApproverSchemas[i]"
-						[form]="orgStructureLevelControlLevelApprover"
-					></hyr-form-input>
-				</div>
-			</div>
+		<div *ngIf="isFullDetails">
+			<hyr-extra-details-fields [extraDetailsFormGroup]="form"></hyr-extra-details-fields>
 		</div>
-		<div
-			class="d-flex flex-column"
-			[ngClass]="{ 'col-md-6 col-lg-4': !isFullDetails, 'col-12 mb-3': isFullDetails }"
-		>
-			<label class="text-headings border-bottom mb-0">
-				{{ 'man_power_plan.recruiters' | translate }}
-			</label>
-			<div class="d-flex flex-column">
-				<div class="d-flex mb-2" [ngClass]="{ 'mt-4': !isFullDetails, 'mt-2': isFullDetails }">
-					<hyr-form-input [input]="recruiters" [form]="form"></hyr-form-input>
-				</div>
-			</div>
-		</div>
-	</div>
-	<div class="row" *ngIf="!isFullDetails">
-		<div class="col-6 my-1">
-			<hyr-form-input [input]="numberOfVacancies" [form]="form"></hyr-form-input>
-		</div>
-		<div class="col-6 d-flex my-1">
-			<hyr-form-input
-				[input]="budgeted"
-				[form]="form"
-				fGroupName="budgeted"
-				controlName="budgeted"
-			></hyr-form-input>
-			<hyr-form-input [input]="budgeted" [form]="form" fGroupName="notBudgeted" controlName="not_budgeted">
-			</hyr-form-input>
-		</div>
-	</div>
-	<div *ngIf="isFullDetails">
-		<hyr-extra-details-fields></hyr-extra-details-fields>
 	</div>
 </form>
