@@ -288,6 +288,17 @@
 			"deleted_successfully": "Deleted Successfully",
 			"are_you_sure_you_want_to_delete": "Are you sure you want to delete?",
 			"import_successful": "Import Completed Successfully"
+		},
+		"man_power_plan_search": {
+			"date_published": "Date Published",
+			"status": "Status",
+			"reset": "Reset",
+			"submit": "Submit",
+			"all": "All",
+			"from": "From",
+			"to": "To",
+			"show_more": "Show More",
+			"show_less": "Show Less"
 		}
 	},
 	"others": {

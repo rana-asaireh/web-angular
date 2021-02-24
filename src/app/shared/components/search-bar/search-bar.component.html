@@ -1,5 +1,6 @@
 <form (ngSubmit)="onSubmit()" class="d-flex flex-row align-content-center" [formGroup]="form">
-	<hyr-form-input class="mr-1" [input]="query" [form]="form"></hyr-form-input>
+	<hyr-form-input class="mr-1" [input]="query" [form]="form" (textBoxUpdated)="queryFieldChanged($event)">
+	</hyr-form-input>
 	<hyr-form-input
 		*ngIf="!hideFilter"
 		class="mr-1"

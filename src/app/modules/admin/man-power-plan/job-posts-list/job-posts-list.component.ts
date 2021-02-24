@@ -1,6 +1,13 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
+import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
+import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { OrgStructure } from '@shared/models/org-structure';
+import { OrgStructureService } from '../../org-structure/service/org-structure.service';
+import { JobPostListService } from './job-post-list.service';
 import { JobPostSubmitComponent } from './job-post-submit/job-post-submit.component';
 
 @Component({
@@ -13,8 +20,21 @@ export class JobPostsListComponent implements OnInit {
 	activeTab = 'budgeted_vacancies';
 	posts: any[] = [];
 	jopPostModalReference: NgbModalRef | null = null;
+	filterSections: any[] = [];
+	userOrgStructures: OrgStructure[] = [];
+	form: FormGroup = new FormGroup({});
+	orgStructDropdown: any;
+	selectedOrgStructId: any;
 
-	constructor(private modalService: NgbModal, private activatedRoute: ActivatedRoute, private router: Router) {}
+	constructor(
+		private modalService: NgbModal,
+		private activatedRoute: ActivatedRoute,
+		private router: Router,
+		private orgStructureService: OrgStructureService,
+		private inputsGeneratorService: InputsGeneratorService,
+		private jobPostListService: JobPostListService,
+		private translate: TranslateService,
+	) {}
 
 	ngOnInit(): void {
 		this.activatedRoute.queryParams.subscribe(params => {
@@ -23,6 +43,8 @@ export class JobPostsListComponent implements OnInit {
 				this.openJobPostSubmit();
 			}
 		});
+
+		this.loadUserOrgStructures();
 	}
 
 	loadPosts(): void {}
@@ -81,6 +103,88 @@ export class JobPostsListComponent implements OnInit {
 			relativeTo: this.activatedRoute,
 			queryParams: { [params]: undefined },
 			queryParamsHandling: 'merge',
+		});
+	}
+	filterFormSubmitted(event: any): void {
+		console.log(event);
+	}
+
+	loadUserOrgStructures(): void {
+		this.orgStructureService.getCurrentUserOrgStructures().subscribe(
+			(data: OrgStructure[]) => {
+				this.userOrgStructures = data;
+				this.orgStructDropdown = new Dropdown({
+					key: 'orgStructDropdown',
+					label: '',
+					options: data.map((value: any, index: any) => {
+						return {
+							id: index,
+							key: value._id,
+							value: value.name,
+						};
+					}),
+				});
+				this.form.addControl(
+					'orgStructDropdown',
+					this.inputsGeneratorService.generateFormControl(this.orgStructDropdown),
+				);
+			},
+			(error: any) => {
+				console.log(error);
+			},
+		);
+	}
+
+	orgStructureChange(event: any): void {
+		this.resetSections();
+		if (event.id === undefined) {
+			this.selectedOrgStructId = '';
+			return;
+		}
+		this.selectedOrgStructId = event.id;
+		const orgStruct = this.getSelectedOrgStructure();
+		for (const level of orgStruct.levels) {
+			const section = {
+				type: 'accordion',
+				key: level._id,
+				title: level.name,
+				children: [],
+			};
+			for (const unit of level.units) {
+				(section.children as Array<any>).push({ name: unit.name, id: unit._id });
+			}
+			this.filterSections.push(section);
+		}
+	}
+
+	resetSections(): void {
+		this.filterSections = [];
+		// add statuses and dates
+		const dateSection = {
+			type: 'accordion',
+			key: 'datePublished',
+			title: this.translate.instant('settings.man_power_plan_search.date_published'),
+			isDateRange: true,
+		};
+		const statusSection = {
+			type: 'accordion',
+			key: 'status',
+			title: this.translate.instant('settings.man_power_plan_search.status'),
+			isStatus: true,
+			children: [],
+		};
+		this.jobPostListService.getStatuses().subscribe((data: any) => {
+			for (const status of data) {
+				(statusSection.children as Array<any>).push({ name: status.name, id: status._id });
+			}
+			this.filterSections.push(dateSection);
+			this.filterSections.push(statusSection);
+		});
+	}
+
+	getSelectedOrgStructure(): any {
+		return this.userOrgStructures.find(orgStructure => {
+			return orgStructure._id === this.selectedOrgStructId;
 		});
 	}
 }

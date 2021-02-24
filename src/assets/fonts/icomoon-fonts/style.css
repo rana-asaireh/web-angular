@@ -1,19 +1,19 @@
 @font-face {
-	font-family: 'icomoon';
-	src: url('src/assets/fonts/icomoon-fonts/icomoon.eot?voolna');
-	src: url('src/assets/fonts/icomoon-fonts/icomoon.eot?voolna#iefix') format('embedded-opentype'),
-		url('src/assets/fonts/icomoon-fonts/icomoon.ttf?voolna') format('truetype'),
-		url('src/assets/fonts/icomoon-fonts/icomoon.woff?voolna') format('woff'),
-		url('src/assets/fonts/icomoon-fonts/icomoon.svg?voolna#icomoon') format('svg');
+	font-family: "icomoon";
+	src: url("src/assets/fonts/icomoon-fonts/icomoon.eot?3gutij");
+	src: url("src/assets/fonts/icomoon-fonts/icomoon.eot?3gutij#iefix") format("embedded-opentype"),
+	  url("src/assets/fonts/icomoon-fonts/icomoon.ttf?3gutij") format("truetype"),
+	  url("src/assets/fonts/icomoon-fonts/icomoon.woff?3gutij") format("woff"),
+	  url("src/assets/fonts/icomoon-fonts/icomoon.svg?3gutij#icomoon") format("svg");
 	font-weight: normal;
 	font-style: normal;
 	font-display: block;
-}
-
+  }
   
-  [class^="icomoon-"], [class*=" icomoon-"] {
+  [class^="icomoon-"],
+  [class*=" icomoon-"] {
 	/* use !important to prevent issues with browser extensions that change fonts */
-	font-family: 'icomoon' !important;
+	font-family: "icomoon" !important;
 	speak: never;
 	font-style: normal;
 	font-weight: normal;
@@ -26,32 +26,67 @@
 	-moz-osx-font-smoothing: grayscale;
   }
   
-  .icomoon-call-center:before {
+  .icomoon-behance:before {
 	content: "\e900";
   }
-  .icomoon-candidates:before {
+  .icomoon-blog:before {
 	content: "\e901";
   }
-  .icomoon-evaluation:before {
+  .icomoon-dribble:before {
 	content: "\e902";
   }
-  .icomoon-export-to-excel:before {
+  .icomoon-facebook:before {
 	content: "\e903";
   }
-  .icomoon-import-to-excel:before {
+  .icomoon-github:before {
 	content: "\e904";
   }
-  .icomoon-offer-letter:before {
+  .icomoon-instagram:before {
 	content: "\e905";
   }
-  .icomoon-org-view:before {
+  .icomoon-linkedin:before {
 	content: "\e906";
   }
-  .icomoon-stander:before {
+  .icomoon-pinterest:before {
 	content: "\e907";
   }
-  .icomoon-project-base:before {
+  .icomoon-skype:before {
 	content: "\e908";
   }
-  
+  .icomoon-twitter:before {
+	content: "\e909";
+  }
+  .icomoon-vimeo:before {
+	content: "\e90a";
+  }
+  .icomoon-youtube:before {
+	content: "\e90b";
+  }
+  .icomoon-call-center:before {
+	content: "\e90c";
+  }
+  .icomoon-candidates:before {
+	content: "\e90d";
+  }
+  .icomoon-evaluation:before {
+	content: "\e90e";
+  }
+  .icomoon-export-to-excel:before {
+	content: "\e90f";
+  }
+  .icomoon-import-to-excel:before {
+	content: "\e910";
+  }
+  .icomoon-offer-letter:before {
+	content: "\e911";
+  }
+  .icomoon-org-view:before {
+	content: "\e912";
+  }
+  .icomoon-stander:before {
+	content: "\e913";
+  }
+  .icomoon-project-base:before {
+	content: "\e914";
+  }
   

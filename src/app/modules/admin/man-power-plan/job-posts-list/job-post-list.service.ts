@@ -6,6 +6,7 @@ import { Level } from '@shared/models/org-structure';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { removeSpaces } from '@shared/utilities/string';
 import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
 
 @Injectable({
 	providedIn: 'root',
@@ -19,5 +20,13 @@ export class JobPostListService {
 
 	createJobPost(data: BasicDetails): Observable<any> {
 		return this.http.post(`${apiPaths.admin.jobPosting.create}`, data);
+	}
+
+	getStatuses(): Observable<any> {
+		return this.http.get(apiPaths.admin.jobPosting.getStatuses).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
 	}
 }
