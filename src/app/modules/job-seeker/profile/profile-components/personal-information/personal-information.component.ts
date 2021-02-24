@@ -1,7 +1,5 @@
 import { ProfileBaseComponent } from './../profile-base/profile-base.component';
 import { Component } from '@angular/core';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { PersonalInformationModalComponent } from './personal-information-modal/personal-information-modal.component';
 
 @Component({
 	selector: 'hyr-personal-information',
@@ -18,25 +16,7 @@ export class PersonalInformationComponent extends ProfileBaseComponent {
 		languages: false,
 	};
 
-	constructor(private modalService: NgbModal) {
+	constructor() {
 		super();
-	}
-
-	openPersonalInformationModal(): void {
-		const createModal = this.modalService.open(PersonalInformationModalComponent, {
-			ariaLabelledBy: 'modal-basic-title',
-			centered: true,
-			scrollable: true,
-			size: 'xl',
-			animation: true,
-			windowClass: 'modal-dialog-scrollable',
-		});
-		createModal.result.then(
-			(result: any) => {
-				if (result) {
-				}
-			},
-			() => {},
-		);
 	}
 }

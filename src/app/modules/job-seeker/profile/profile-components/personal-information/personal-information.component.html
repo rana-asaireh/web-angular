@@ -1,7 +1,7 @@
 <div class="card light-shadow mt-2" *ngIf="sectionExisted && fields">
 	<div class="card-header d-flex justify-content-between">
-		<span class="font-weight-bold">Personal information</span>
-		<span class="px-2 py-1 material-icons fs-16 rounded border" (click)="openPersonalInformationModal()">edit</span>
+		<span class="font-weight-bold">{{ 'job_seeker.personal_information' | translate }}</span>
+		<span class="px-2 py-1 material-icons fs-16 rounded border">edit</span>
 	</div>
 	<div class="card-body row pb-0 fs-14">
 		<div class="col-4 d-flex flex-column mb-3" *ngIf="schema.nationality">
