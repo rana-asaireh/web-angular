@@ -193,7 +193,8 @@ export const apiPaths = {
 			downloadTemplate: `${environment.apiPath}/internal-benchmark/download-template`,
 		},
 		jobPosting: {
-			create: `${environment.apiPath}/job-post`,
+			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,
+			createWithFullDetails: `${environment.apiPath}/job-post/full-details`,
 			getStatuses: `${environment.apiPath}/job-post/statuses`,
 		},
 	},

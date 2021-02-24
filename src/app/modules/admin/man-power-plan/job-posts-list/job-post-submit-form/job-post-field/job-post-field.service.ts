@@ -36,7 +36,7 @@ export class JobPostFieldService {
 	];
 	public tagsFields = ['skills', 'languagesKnown', 'visaStatus'];
 	public checkboxFields: string[] = [
-		'immediate',
+		'immediately',
 		'drivingLicense',
 		'criteriaApplicantLocation',
 		'criteriaAge',
@@ -56,6 +56,7 @@ export class JobPostFieldService {
 			if (this.datePickerFields.includes(field.key)) {
 				return new Datepicker({
 					key: field.key,
+					validation: field.validation,
 					label: 'man_power_plan.' + (field.label || field.key),
 					config: {
 						hideTopLabel: !field.label,
@@ -67,6 +68,7 @@ export class JobPostFieldService {
 			} else if (this.dropdownFields.includes(field.key)) {
 				return new Dropdown({
 					key: field.key,
+					validation: field.validation,
 					label: 'man_power_plan.' + (field.label || field.key),
 					value: '',
 					config: {
@@ -80,6 +82,7 @@ export class JobPostFieldService {
 			} else if (this.tagsFields.includes(field.key)) {
 				return new Dropdown({
 					key: field.key,
+					validation: field.validation,
 					label: 'man_power_plan.' + (field.label || field.key),
 					value: '',
 					config: {
@@ -93,6 +96,7 @@ export class JobPostFieldService {
 			} else if (this.checkboxFields.includes(field.key)) {
 				return new Checkbox({
 					key: field.key,
+					validation: field.validation,
 					label: 'man_power_plan.' + (field.label || field.key),
 					value: false,
 					placeholder: field.placeHolder ? 'man_power_plan.' + field.placeHolder : '',
@@ -104,6 +108,7 @@ export class JobPostFieldService {
 			} else if (this.radioButtons.includes(field.key)) {
 				return new Radio({
 					key: field.key,
+					validation: field.validation,
 					label: 'man_power_plan.' + (field.label || field.key),
 					value: false,
 					config: {
@@ -115,6 +120,7 @@ export class JobPostFieldService {
 			} else if (this.numberFields.includes(field.key)) {
 				return new TextBox({
 					key: field.key,
+					validation: field.validation,
 					label: 'man_power_plan.' + (field.label || field.key),
 					value: '',
 					type: 'number',
@@ -127,6 +133,7 @@ export class JobPostFieldService {
 			} else {
 				return new TextBox({
 					key: field.key,
+					validation: field.validation,
 					label: 'man_power_plan.' + (field.label || field.key),
 					value: '',
 					config: {

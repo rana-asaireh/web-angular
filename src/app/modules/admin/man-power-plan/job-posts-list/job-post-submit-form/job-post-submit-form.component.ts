@@ -56,10 +56,10 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		key: 'budgeted',
 		label: 'man_power_plan.',
 		value: 'budgets',
-		validation: { required: true },
 		config: {
 			hideTopLabel: true,
 		},
+		validation: { required: true },
 	});
 	orgStructureLevelSchemas: Dropdown<{}>[] = [];
 	selectedOrgStructure: OrgStructure | null = null;
@@ -177,6 +177,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 						multiple: true,
 						hideTopLabel: true,
 					},
+					validation: { required: true },
 					// here we need to filter approvers dropdown to show the selected
 					options: this.adminList?.docs.map((admin, adminIndex) => {
 						return {
@@ -210,6 +211,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 						multiple: true,
 						hideTopLabel: true,
 					},
+					validation: { required: true },
 					// here we need to filter approvers dropdown to show the selected
 					options: this.adminList?.docs.map((admin, adminIndex) => {
 						return {

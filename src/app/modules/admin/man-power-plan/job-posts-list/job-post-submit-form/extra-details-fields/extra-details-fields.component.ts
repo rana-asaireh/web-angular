@@ -39,9 +39,10 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 				// here we need to load cities for selected country
 				this.loadJobTypes(event.id);
 			},
+			validation: { required: true },
 		},
-		{ key: 'jobStartDate', label: 'job_start_date', classes: 'col-3 mt-3' },
-		{ key: 'jobExpiryDate', label: 'job_expiry_date', classes: 'col-3 mt-3' },
+		{ key: 'jobStartDate', label: 'job_start_date', classes: 'col-3 mt-3', validation: { required: true } },
+		{ key: 'jobExpiryDate', label: 'job_expiry_date', classes: 'col-3 mt-3', validation: { required: true } },
 		{
 			key: 'countryOfTheJob',
 			label: 'country_of_the_job',
@@ -55,6 +56,7 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 				this.selectedCountry = event.id;
 				this.loadCountryCities(event.id);
 			},
+			validation: { required: true },
 		},
 		{
 			key: 'cityOfTheJob',
@@ -65,6 +67,7 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 			},
 			// its important to define options here so the field take it when you edit on it
 			options: [],
+			validation: { required: true },
 		},
 		{
 			key: 'sector',
@@ -74,6 +77,7 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 			dropDownSearch: (event: any) => {
 				this.loadSectors(event.data.term);
 			},
+			validation: { required: true },
 		},
 		{
 			key: 'functionalArea',
@@ -83,6 +87,7 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 				this.loadSectors(event.data.term);
 			},
 			options: [],
+			validation: { required: true },
 		},
 		{
 			key: 'minimumEducation',
@@ -92,6 +97,7 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 			dropDownSearch: (event: any) => {
 				this.loadMinimumEducation(event.data.term);
 			},
+			validation: { required: true },
 		},
 		{ key: 'numberOfVacancies', label: 'number_of_vacancies', classes: 'col-3 mt-3' },
 		{
@@ -101,6 +107,7 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 				{ classes: 'col-6', key: 'yearsOfExperienceFrom' },
 				{ classes: 'col-6', key: 'yearsOfExperienceTo' },
 			],
+			validation: { required: true },
 		},
 		{
 			classes: 'col-3 mt-3',
@@ -110,13 +117,24 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 			dropDownSearch: (event: any) => {
 				this.loadExperienceLevels(event.data.term);
 			},
+			validation: { required: true },
 		},
 		{
 			groupLabel: 'expected_monthly_salary',
 			groupClasses: 'col-3 mt-3',
 			children: [
-				{ classes: 'col-6', key: 'expectedMonthlySalaryFrom', placeHolder: 'expected_monthly_salary_from' },
-				{ classes: 'col-6', key: 'expectedMonthlySalaryTo', placeHolder: 'expected_monthly_salary_to' },
+				{
+					classes: 'col-6',
+					key: 'expectedMonthlySalaryFrom',
+					placeHolder: 'expected_monthly_salary_from',
+					validation: { required: true },
+				},
+				{
+					classes: 'col-6',
+					key: 'expectedMonthlySalaryTo',
+					placeHolder: 'expected_monthly_salary_to',
+					validation: { required: true },
+				},
 			],
 		},
 		{
@@ -124,7 +142,7 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 			groupClasses: 'col-3 mt-3',
 			children: [
 				{ classes: 'col-6', key: 'joiningDate' },
-				{ classes: 'col-6 d-flex align-items-center', key: 'immediate' },
+				{ classes: 'col-6 d-flex align-items-center', key: 'immediately' },
 			],
 		},
 		{
@@ -139,6 +157,7 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 			configs: {
 				multiple: true,
 			},
+			validation: { required: true },
 		},
 
 		{
@@ -153,6 +172,7 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 			configs: {
 				multiple: true,
 			},
+			validation: { required: true },
 		},
 		{
 			classes: 'col-3 mt-3',
@@ -163,9 +183,7 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 			dropDownSearch: (event: any) => {
 				this.loadVisaStatus(event.data.term);
 			},
-			configs: {
-				multiple: true,
-			},
+			validation: { required: true },
 		},
 		{
 			classes: 'col-3 mt-3',
@@ -179,6 +197,7 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 			configs: {
 				multiple: true,
 			},
+			validation: { required: true },
 		},
 		{
 			classes: 'col-3 mt-3',
@@ -197,6 +216,7 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 			dropDownSearch: (event: any) => {
 				this.loadCountries('country', event.data.term);
 			},
+			validation: { required: true },
 		},
 		{
 			classes: 'col-3 mt-3',
@@ -207,6 +227,7 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 			dropDownSearch: (event: any) => {
 				this.loadGender(event.data.term);
 			},
+			validation: { required: true },
 		},
 		{
 			classes: 'col-3 mt-3',
@@ -217,6 +238,7 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 			dropDownSearch: (event: any) => {
 				this.loadMartialStatuses(event.data.term);
 			},
+			validation: { required: true },
 		},
 	];
 	internalHiringFields: JobPostField[] = [
