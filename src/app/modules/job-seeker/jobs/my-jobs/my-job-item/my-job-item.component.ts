@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 
 @Component({
 	selector: 'hyr-my-job-item',
@@ -8,8 +8,8 @@ import { Component, OnInit } from '@angular/core';
 export class MyJobItemComponent implements OnInit {
 	constructor() {}
 
+	@Input() jobItem = { stage: 'shortlisted' };
 	public isCollapsed = true;
-	activeStage = 'shortlisted';
 	stages = [
 		{ name: 'application' },
 		{ name: 'reviewed' },
@@ -23,11 +23,10 @@ export class MyJobItemComponent implements OnInit {
 		{ name: 'on boarding' },
 		{ name: 'unsuccessful' },
 	];
-	myJobsList = [{ stage: '' }];
 
 	getActiveStageIndex(): number {
 		return this.stages.findIndex((stage: any) => {
-			return this.activeStage === stage.name;
+			return this.jobItem.stage === stage.name;
 		});
 	}
 

@@ -13,7 +13,9 @@ import { NgbCollapseModule, NgbNavModule } from '@ng-bootstrap/ng-bootstrap';
 import { MyJobsComponent } from './my-jobs/my-jobs.component';
 import { MyJobItemComponent } from './my-jobs/my-job-item/my-job-item.component';
 import { MyJobsStatisticsComponent } from './my-jobs/my-jobs-statistics/my-jobs-statistics.component';
-import { EmployerFeedbackComponent } from './my-jobs/employer-feedback/employer-feedback.component';
+import { MyJobSelectedStageComponent } from './my-jobs/my-job-selected-stage/my-job-selected-stage.component';
+import { MyJobOfferStageComponent } from './my-jobs/my-job-offer-stage/my-job-offer-stage.component';
+import { MyJobInterviewStageComponent } from './my-jobs/my-job-interview-stage/my-job-interview-stage.component';
 
 @NgModule({
 	declarations: [
@@ -26,7 +28,9 @@ import { EmployerFeedbackComponent } from './my-jobs/employer-feedback/employer-
 		MyJobsComponent,
 		MyJobItemComponent,
 		MyJobsStatisticsComponent,
-		EmployerFeedbackComponent,
+		MyJobSelectedStageComponent,
+		MyJobOfferStageComponent,
+		MyJobInterviewStageComponent,
 	],
 	imports: [CommonModule, JobsRoutingModule, SharedModule, NgbNavModule, NgbCollapseModule],
 })

@@ -388,7 +388,24 @@
         "application": "Application",
         "in_progress": "In Progress",
         "successful": "Successful",
-        "un_successful": "Unsuccessful"
+        "un_successful": "Unsuccessful",
+        "employer_feedback": "Employer Feedback",
+        "employer_comments": "Employer Comments",
+        "accept_interview": "Accept Interview",
+        "reject_interview": "Reject Interview",
+        "interview_call": "Interview Call",
+        "interview_date": "Interview Date",
+        "interview_time": "Interview Time",
+        "interview_venue": "Interview Venue",
+        "take_test": "Take Test",
+        "passport_copy": "Passport Copy",
+        "id_copy": "ID Copy",
+        "education_certificates": "Education Certificates",
+        "health_certificates": "Health Certificates",
+        "preview": "Preview",
+        "offer_letter": "Offer Letter",
+        "accept_offer": "Accept Offer",
+        "reject_offer": "Reject Offer"
 
 	},
 	"others": {

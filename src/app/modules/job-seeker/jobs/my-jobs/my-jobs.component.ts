@@ -8,5 +8,13 @@ import { Component, OnInit } from '@angular/core';
 export class MyJobsComponent implements OnInit {
 	constructor() {}
 
+	myJobsList = [
+		{ stage: 'shortlisted' },
+		{ stage: 'interview' },
+		{ stage: 'test' },
+		{ stage: 'selected' },
+		{ stage: 'under offer' },
+	];
+
 	ngOnInit(): void {}
 }

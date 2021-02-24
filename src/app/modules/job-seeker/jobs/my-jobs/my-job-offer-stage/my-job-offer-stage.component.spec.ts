@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { EmployerFeedbackComponent } from './employer-feedback.component';
+import { MyJobOfferStageComponent } from './my-job-offer-stage.component';
 
-describe('EmployerFeedbackComponent', () => {
-	let component: EmployerFeedbackComponent;
-	let fixture: ComponentFixture<EmployerFeedbackComponent>;
+describe('MyJobOfferStageComponent', () => {
+	let component: MyJobOfferStageComponent;
+	let fixture: ComponentFixture<MyJobOfferStageComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [EmployerFeedbackComponent],
+			declarations: [MyJobOfferStageComponent],
 		}).compileComponents();
 	});
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(EmployerFeedbackComponent);
+		fixture = TestBed.createComponent(MyJobOfferStageComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});
