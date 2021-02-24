@@ -12,14 +12,14 @@ import { JobPostField } from '@shared/models/job-post.model';
 })
 export class JobPostFieldService {
 	public textFields = [];
-	public numberFields = ['numberOfVacancies', 'expectedMonthlySalaryFrom', 'expectedMonthlySalaryTo'];
-	public datePickerFields = [
-		'jobStartDate',
-		'jobExpiryDate',
+	public numberFields = [
+		'numberOfVacancies',
+		'expectedMonthlySalaryFrom',
+		'expectedMonthlySalaryTo',
 		'yearsOfExperienceFrom',
 		'yearsOfExperienceTo',
-		'joiningDate',
 	];
+	public datePickerFields = ['jobStartDate', 'jobExpiryDate', 'joiningDate'];
 	public dropdownFields = [
 		'jobType',
 		'countryOfTheJob',

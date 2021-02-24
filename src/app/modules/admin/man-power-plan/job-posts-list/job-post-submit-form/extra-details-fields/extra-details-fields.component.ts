@@ -1,10 +1,9 @@
-import { Component, OnInit } from '@angular/core';
-import { AbstractControl, FormGroup } from '@angular/forms';
+import { Component, Input, OnInit } from '@angular/core';
+import { AbstractControl, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { apiPaths } from '@shared/api-paths';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
-import { Benefit } from '@shared/models/benefits.model';
 import { JobPostField } from '@shared/models/job-post.model';
 import { Subject } from 'rxjs';
 import { BenefitsService } from 'src/app/modules/admin/dropdown-values/benifts/benefits.service';
@@ -26,6 +25,7 @@ import { JobPostFieldService } from '../job-post-field/job-post-field.service';
 	styleUrls: ['./extra-details-fields.component.scss'],
 })
 export class ExtraDetailsFieldsComponent implements OnInit {
+	@Input() extraDetailsFormGroup: FormGroup = new FormGroup({});
 	extraDetailsFields: JobPostField[] = [
 		{
 			key: 'jobType',
@@ -197,9 +197,6 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 			dropDownSearch: (event: any) => {
 				this.loadCountries('country', event.data.term);
 			},
-			configs: {
-				multiple: true,
-			},
 		},
 		{
 			classes: 'col-3 mt-3',
@@ -210,9 +207,6 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 			dropDownSearch: (event: any) => {
 				this.loadGender(event.data.term);
 			},
-			configs: {
-				multiple: true,
-			},
 		},
 		{
 			classes: 'col-3 mt-3',
@@ -222,9 +216,6 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 			options: [],
 			dropDownSearch: (event: any) => {
 				this.loadMartialStatuses(event.data.term);
-			},
-			configs: {
-				multiple: true,
 			},
 		},
 	];
@@ -293,10 +284,8 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 			},
 		},
 	];
-	extraDetailsFormGroup: FormGroup = new FormGroup({});
 	countryChangeSubject: Subject<string> = new Subject<string>();
 	selectedCountry = '';
-	benefits: Benefit[] = [];
 	benefitsCheckBoxes: Checkbox[] = [];
 	selectionCriteria: JobPostField[] = [
 		{
@@ -370,6 +359,7 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 		private benefitsService: BenefitsService,
 		private inputsGeneratorService: InputsGeneratorService,
 		private listService: ListService,
+		private formBuilder: FormBuilder,
 	) {}
 
 	ngOnInit(): void {
@@ -389,6 +379,10 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 		this.loadBenefits();
 		this.loadJobTypes();
 		this.loadMinimumEducation();
+
+		// add jobDescription and jobRequirements
+		this.extraDetailsFormGroup.addControl('jobDescription', new FormControl(''));
+		this.extraDetailsFormGroup.addControl('jobRequirements', new FormControl(''));
 	}
 
 	loadCountries(fieldName: string, term?: string): void {
@@ -496,8 +490,8 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 			)
 			.subscribe(response => {
-				this.benefits = response.docs;
-				this.benefits.forEach((benefit, index) => {
+				const benefitsControls = {};
+				response.docs.forEach((benefit, index) => {
 					this.benefitsCheckBoxes.push(
 						new Checkbox({
 							key: benefit._id,
@@ -512,11 +506,16 @@ export class ExtraDetailsFieldsComponent implements OnInit {
 							},
 						}),
 					);
-					const checkBox = this.benefitsCheckBoxes[index];
-					const control = this.inputsGeneratorService.generateFormControl(checkBox);
-					this.extraDetailsFormGroup.addControl(this.benefitsCheckBoxes[index].key, control);
+					benefitsControls[benefit._id] = this.inputsGeneratorService.generateFormControl(
+						this.benefitsCheckBoxes[index],
+					);
 				});
+				this.extraDetailsFormGroup.addControl('benefitsFormGroup', this.formBuilder.group(benefitsControls));
 			});
+	}
+
+	get benefitsFormGroup(): FormGroup {
+		return this.extraDetailsFormGroup.controls.benefitsFormGroup as FormGroup;
 	}
 
 	populateDropdownValues(response: any, fieldName: string): void {
