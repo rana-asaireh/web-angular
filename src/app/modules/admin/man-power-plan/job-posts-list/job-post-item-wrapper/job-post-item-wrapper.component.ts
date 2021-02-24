@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
+import { Component, Input, OnInit, Output, EventEmitter, OnDestroy } from '@angular/core';
 import { OrgStructure } from '@shared/models/org-structure';
 import { JobPostListService } from '../job-post-list.service';
 import { ToastService } from 'src/app/shared/services/toast/toast.service';
@@ -11,15 +11,18 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { TranslateService } from '@ngx-translate/core';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
+import { Observable, Subscription } from 'rxjs';
 
 @Component({
 	selector: 'hyr-job-post-item-wrapper',
 	templateUrl: './job-post-item-wrapper.component.html',
 	styleUrls: ['./job-post-item-wrapper.component.scss'],
 })
-export class JobPostItemWrapperComponent implements OnInit {
+export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	@Input() type = '';
+	@Input() events: Observable<void> | undefined;
 	@Output() addBudgetedVacanciesClicked = new EventEmitter<any>();
+	private reloadSubscription: Subscription | undefined;
 	jobPosts: any;
 	pagination: Pagination = PAGINATION_INITIALS;
 	form: FormGroup = new FormGroup({});
@@ -77,11 +80,21 @@ export class JobPostItemWrapperComponent implements OnInit {
 		this.form.addControl('selectAllPages', this.inputsGenerator.generateFormControl(this.selectAllPages));
 		this.form.addControl('posts', this.postsFormGroup);
 		if (this.type === 'job_requisitions') {
+			setTimeout(() => this.form.controls.jobRequisitionType.setValue('sent'));
 			this.loadPosts({ requested: true });
 		} else {
 			this.loadPosts({});
 		}
 		this.loadUserOrgStructures();
+		if (this.events !== undefined) {
+			this.reloadSubscription = this.events.subscribe(() => this.loadPosts({}));
+		}
+	}
+
+	ngOnDestroy(): void {
+		if (this.events !== undefined && this.reloadSubscription !== undefined) {
+			this.reloadSubscription.unsubscribe();
+		}
 	}
 
 	loadUserOrgStructures(): void {
@@ -267,7 +280,6 @@ export class JobPostItemWrapperComponent implements OnInit {
 		if (event.id === 'sent') {
 			this.loadPosts({ requested: true });
 		}
-		console.log(event);
 	}
 
 	addBudgetedVacancies(): void {
