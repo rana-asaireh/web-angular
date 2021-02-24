@@ -3,6 +3,7 @@ import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
+import { OrgStructure, OrgStructureDocs } from '@shared/models/org-structure';
 
 @Injectable({
 	providedIn: 'root',
@@ -14,7 +15,7 @@ export class OrgStructureService {
 	 * get org structure list
 	 * @return Observable
 	 */
-	getAll(filter: {} = {}): Observable<any> {
+	getAll(filter: {} = {}): Observable<OrgStructureDocs> {
 		return this.http.get(apiPaths.admin.orgStructure.getAll, { params: filter }).pipe(
 			map((data: any) => {
 				return data;
@@ -64,6 +65,14 @@ export class OrgStructureService {
 	 */
 	delete(id: string): Observable<any> {
 		return this.http.delete(apiPaths.admin.orgStructure.delete.replace('{id}', id as string)).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	getCurrentUserOrgStructures(): Observable<OrgStructure[]> {
+		return this.http.get(apiPaths.admin.orgStructure.currentUser).pipe(
 			map((data: any) => {
 				return data;
 			}),

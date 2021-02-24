@@ -55,7 +55,13 @@
 		>
 		</hyr-radio>
 
-		<hyr-datepicker *ngSwitchCase="'datepicker'" [input]="input" [form]="form"> </hyr-datepicker>
+		<hyr-datepicker
+			*ngSwitchCase="'datepicker'"
+			[input]="input"
+			[form]="form"
+			(inputUpdated)="datepickerInputUpdated($event)"
+		>
+		</hyr-datepicker>
 
 		<hyr-textarea *ngSwitchCase="'textarea'" [input]="input" [form]="form"> </hyr-textarea>
 
