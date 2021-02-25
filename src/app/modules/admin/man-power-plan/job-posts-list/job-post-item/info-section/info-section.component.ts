@@ -30,10 +30,11 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		'Published - On Hold',
 		'Published - Cancelled',
 	];
-	status = this.statuses[2];
+	status = '';
 	statusTextArr: string[] = [];
 	statusClass = '';
-	actions: Actions | undefined;
+	actionsObj: any;
+	actions: any[] = [];
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -50,17 +51,15 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	}
 
 	ngOnInit(): void {
-		this.actions = new Actions(this.currentUserService);
-		console.log(this.actions.isRecruiter());
-		console.log(this.actions.isAdmin());
-		console.log(this.actions.isApprover());
-		console.log(this.actions.isHiringManager());
+		this.actionsObj = new Actions(this.currentUserService);
+		this.actionsObj.getActions();
 		this.init();
 	}
 
 	init(): void {
-		// this.getStatus();
-		this.getAction();
+		this.getStatus();
+		this.actions = this.actionsObj.filterActions(this.status);
+		// this.getAction();
 		this.styleStatus();
 	}
 
@@ -162,15 +161,11 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		this.modalService.open(this.details, { ariaLabelledBy: 'modal-basic-title', centered: true });
 	}
 
-	performAction(): void {
-		if (this.action === 'Request Job') {
-			this.actOnJob('request_job');
-		}
-		if (this.action === 'Details') {
+	performAction(action: any): void {
+		if (action.key === 'details') {
 			this.showDetails();
-		}
-		if (this.action === 'Publish') {
-			this.actOnJob('publish_job');
+		} else {
+			this.actOnJob(action.key);
 		}
 	}
 
