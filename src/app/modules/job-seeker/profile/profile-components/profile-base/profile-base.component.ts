@@ -1,6 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { Profile } from 'src/app/shared/models/profile.model';
-import { checkSectionIfExisted } from 'src/app/shared/utilities/profile-section';
+import { Profile } from '@shared/models/profile.model';
+import { checkSectionIfExisted } from '@shared/utilities/profile-section';
 
 @Component({
 	selector: 'hyr-profile-base',

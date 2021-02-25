@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { EducationInformation } from 'src/app/shared/models/profile.model';
+import { EducationInformation } from '@shared/models/profile.model';
 
 @Component({
 	selector: 'hyr-education-item',

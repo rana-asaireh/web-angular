@@ -2,6 +2,7 @@ import { ProfileBaseComponent } from './../profile-base/profile-base.component';
 import { ProfileService } from './../../services/profile.service';
 import { Component, OnInit } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
+import { WorkExperience } from '@shared/models/profile.model';
 
 @Component({
 	selector: 'hyr-general-information',
@@ -19,7 +20,7 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 		email: { existed: false, type: 'text' },
 		mobile_number: { existed: false, type: 'text' },
 	};
-
+	currentWorkExpereince: WorkExperience | undefined;
 	profileImage: any;
 
 	constructor(private profileService: ProfileService, private sanitizer: DomSanitizer) {
@@ -29,6 +30,7 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 	ngOnInit(): void {
 		super.ngOnInit();
 		this.getProfileImage();
+		this.currentWorkExpereince = this.fields?.work_experiences.find((item: any) => item.currently_working);
 	}
 
 	getProfileImage(): void {

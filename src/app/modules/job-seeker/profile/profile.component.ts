@@ -1,6 +1,6 @@
 import { ProfileService } from './services/profile.service';
 import { Component, OnInit } from '@angular/core';
-import { Profile } from 'src/app/shared/models/profile.model';
+import { Profile } from '@shared/models/profile.model';
 
 @Component({
 	selector: 'hyr-profile',

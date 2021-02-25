@@ -1,4 +1,4 @@
-import { apiPaths } from 'src/app/shared/api-paths';
+import { apiPaths } from '@shared/api-paths';
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';

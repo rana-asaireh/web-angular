@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { Tag } from 'src/app/shared/models/profile.model';
+import { Tag } from '@shared/models/profile.model';
 
 @Component({
 	selector: 'hyr-tags-item',
