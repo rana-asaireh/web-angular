@@ -3,7 +3,7 @@ import { FIXED_ROLES } from '@shared/constants';
 
 export class Actions {
 	BudgetedVacanciesActions = [
-		// { key: 'create_job', roles: ['super_admin', 'hiring_manager'] },
+		{ key: 'create_job', roles: ['super_admin', 'hiring_manager'] },
 		{
 			key: 'request_job',
 			label: 'man_power_plan.request_job',
@@ -11,8 +11,8 @@ export class Actions {
 		},
 		{ key: 'approve_job', label: 'man_power_plan.approve_job', roles: ['super_admin', 'approver'] },
 		{ key: 'reject_job', label: 'man_power_plan.reject_job', roles: ['super_admin', 'approver'] },
-		// { key: 'delete_job', roles: ['super_admin', 'hiring_manager'] },
-		// { key: 'modify_job', roles: ['super_admin', 'hiring_manager'] },
+		{ key: 'delete_job', roles: ['super_admin', 'hiring_manager'] },
+		{ key: 'modify_job', roles: ['super_admin', 'hiring_manager'] },
 		{
 			key: 'details',
 			label: 'man_power_plan.details',
@@ -26,7 +26,7 @@ export class Actions {
 	actions: any[] = [];
 	constructor(private userService: CurrentUserService) {}
 
-	getActions(): void {
+	getActions(): any[] {
 		this.actions = [];
 		const roles = this.userService.getUserRoles();
 		for (const action of this.BudgetedVacanciesActions) {
@@ -38,6 +38,7 @@ export class Actions {
 			}
 		}
 		console.log(this.actions);
+		return this.actions;
 	}
 
 	filterActions(status: string): any[] {
