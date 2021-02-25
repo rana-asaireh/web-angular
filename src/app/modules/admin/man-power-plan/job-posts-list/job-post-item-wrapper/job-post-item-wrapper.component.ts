@@ -12,6 +12,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { TranslateService } from '@ngx-translate/core';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { Observable, Subscription } from 'rxjs';
+import { JobPost } from '@shared/models/job-post-item.model';
 
 @Component({
 	selector: 'hyr-job-post-item-wrapper',
@@ -23,7 +24,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	@Input() events: Observable<void> | undefined;
 	@Output() addBudgetedVacanciesClicked = new EventEmitter<any>();
 	private reloadSubscription: Subscription | undefined;
-	jobPosts: any;
+	jobPosts: JobPost[] = [];
 	pagination: Pagination = PAGINATION_INITIALS;
 	form: FormGroup = new FormGroup({});
 	postsFormGroup: FormGroup = new FormGroup({});

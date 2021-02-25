@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { OrgStructureService } from '../../../../org-structure/service/org-structure.service';
 import { ToastService } from 'src/app/shared/services/toast/toast.service';
 import { TOAST_DEFAULT_DELAY } from 'src/app/shared/constants';
+import { JobPost } from '@shared/models/job-post-item.model';
 
 @Component({
 	selector: 'hyr-job-post-details',
@@ -9,7 +10,7 @@ import { TOAST_DEFAULT_DELAY } from 'src/app/shared/constants';
 	styleUrls: ['./job-post-details.component.scss'],
 })
 export class JobPostDetailsComponent implements OnInit {
-	@Input() jobPost: any = {};
+	@Input() jobPost!: JobPost;
 	levels: { name: string; id: string; selectedUnits: any[] }[] = [];
 
 	constructor(private orgStructureService: OrgStructureService, private toastService: ToastService) {}
@@ -47,7 +48,7 @@ export class JobPostDetailsComponent implements OnInit {
 
 	addSelectedUnits(): void {
 		for (const unit of this.jobPost.basic_details.org_structure_units) {
-			const level = this.getLevelById(unit.level._id);
+			const level = this.getLevelById((unit.level as any)._id);
 			level.selectedUnits.push({ name: unit.name, id: unit._id });
 		}
 	}

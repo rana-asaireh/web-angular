@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { JobPost } from '@shared/models/job-post-item.model';
 
 @Component({
 	selector: 'hyr-job-post-status',
@@ -6,7 +7,7 @@ import { Component, Input, OnInit } from '@angular/core';
 	styleUrls: ['./job-post-status.component.scss'],
 })
 export class JobPostStatusComponent implements OnInit {
-	@Input() jobPost: any = {};
+	@Input() jobPost!: JobPost;
 	approvers: any[] = [];
 	constructor() {}
 

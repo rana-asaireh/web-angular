@@ -6,7 +6,7 @@ import { FIXED_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { Actions } from './actions';
-// import { JobPost } from '@shared/models/job-post-item.model';
+import { JobPost } from '@shared/models/job-post-item.model';
 
 @Component({
 	selector: 'hyr-info-section',
@@ -16,7 +16,7 @@ import { Actions } from './actions';
 export class InfoSectionComponent implements OnInit, OnChanges {
 	@ViewChild('details') details: any;
 	@Input() type = '';
-	@Input() jobPost: any;
+	@Input() jobPost!: JobPost;
 	recruiterStr = '';
 	hiringMgrStr = '';
 	action = '';
@@ -68,7 +68,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		const arr = [];
 		const fullNamePipe = new FullNamePipe();
 		for (const rec of this.jobPost.basic_details.recruiters) {
-			const recSt = fullNamePipe.transform(rec);
+			const recSt = fullNamePipe.transform(rec as any);
 			arr.push(recSt);
 		}
 		this.recruiterStr = arr.join(', ');
@@ -79,7 +79,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		const fullNamePipe = new FullNamePipe();
 		for (const mgr of this.jobPost.basic_details.hiring_managers) {
 			for (const admin of mgr.admins) {
-				const adminSt = fullNamePipe.transform(admin);
+				const adminSt = fullNamePipe.transform(admin as any);
 				arr.push(adminSt);
 			}
 		}
