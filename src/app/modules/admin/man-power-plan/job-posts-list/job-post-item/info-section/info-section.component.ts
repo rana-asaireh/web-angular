@@ -1,7 +1,10 @@
-import { Component, Input, OnInit, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, Input, OnInit, OnChanges, SimpleChanges, ViewChild } from '@angular/core';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobPostListService } from '../../job-post-list.service';
+import { FIXED_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { ToastService } from '@shared/services/toast/toast.service';
 
 @Component({
 	selector: 'hyr-info-section',
@@ -9,10 +12,10 @@ import { JobPostListService } from '../../job-post-list.service';
 	styleUrls: ['./info-section.component.scss'],
 })
 export class InfoSectionComponent implements OnInit, OnChanges {
+	@ViewChild('details') details: any;
 	@Input() jobPost: any;
 	recruiterStr = '';
 	hiringMgrStr = '';
-	role = 'super_admin';
 	action = '';
 	statuses = [
 		'Requested - Pending',
@@ -25,11 +28,16 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		'Published - On Hold',
 		'Published - Cancelled',
 	];
-	status = '';
+	status = this.statuses[2];
 	statusTextArr: string[] = [];
 	statusClass = '';
 
-	constructor(private currentUserService: CurrentUserService, private jobPostListService: JobPostListService) {}
+	constructor(
+		private currentUserService: CurrentUserService,
+		private jobPostListService: JobPostListService,
+		private modalService: NgbModal,
+		private toastService: ToastService,
+	) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.jobPost) {
@@ -39,12 +47,11 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	}
 
 	ngOnInit(): void {
-		console.log(this.currentUserService.getUserData());
 		this.init();
 	}
 
 	init(): void {
-		this.getStatus();
+		// this.getStatus();
 		this.getAction();
 		this.styleStatus();
 	}
@@ -78,7 +85,10 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 			this.action = 'Publish';
 		} else if (this.status === 'Requested - Rejected') {
 			this.action = 'Details';
-		} else if (this.status === 'Requested - On Hold') {
+		} else if (
+			this.status === 'Requested - On Hold' &&
+			(this.isAdmin() || this.isHiringManager() || this.isRecruiter())
+		) {
 			this.action = 'Request Job';
 		} else if (this.status === 'Requested - Cancelled') {
 			this.action = 'Details';
@@ -90,7 +100,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 			this.action = '';
 		} else if (this.status === 'Published - Cancelled') {
 			this.action = '';
-		} else {
+		} else if (this.isAdmin() || this.isHiringManager() || this.isRecruiter()) {
 			this.action = 'Request Job';
 		}
 	}
@@ -110,35 +120,46 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	}
 
 	isAdmin(): boolean {
-		return this.role === 'super_admin';
+		return this.currentUserService.hasPermission(''); // to be changed
 	}
 
 	isHiringManager(): boolean {
-		return this.role === 'hiring_manager';
+		return this.currentUserService.hasFixedRole(FIXED_ROLES[0].key);
 	}
 
 	isApprover(): boolean {
-		return this.role === 'approver';
+		return this.currentUserService.hasFixedRole(FIXED_ROLES[4].key);
 	}
 
 	isRecruiter(): boolean {
-		return this.role === 'recruiter';
+		return this.currentUserService.hasFixedRole(FIXED_ROLES[1].key);
 	}
 
 	actOnJob(action: string): void {
-		this.jobPostListService.performAction(this.jobPost._id, action).subscribe(data => {
-			this.jobPost = data;
-			this.init();
-		});
+		this.jobPostListService.performAction(this.jobPost._id, action).subscribe(
+			data => {
+				this.jobPost = data;
+				this.init();
+			},
+			error => {
+				this.toastService.show(error?.error?.message, {
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+			},
+		);
 	}
 
-	showDetails(): void {}
+	showDetails(): void {
+		this.modalService.open(this.details, { ariaLabelledBy: 'modal-basic-title', centered: true });
+	}
 
 	performAction(): void {
 		if (this.action === 'Request Job') {
 			this.actOnJob('request_job');
 		}
 		if (this.action === 'Details') {
+			this.showDetails();
 		}
 		if (this.action === 'Publish') {
 			this.actOnJob('publish_job');

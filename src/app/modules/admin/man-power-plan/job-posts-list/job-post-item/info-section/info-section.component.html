@@ -40,3 +40,13 @@
 		</div>
 	</div>
 </div>
+
+<ng-template #details let-modal>
+	<div class="modal-header">
+		<h4 class="modal-title" id="modal-basic-title">Details</h4>
+	</div>
+	<div class="modal-body">modal body</div>
+	<div class="modal-footer d-flex justify-content-center align-items-center">
+		<hyr-button classes="btn-outline-primary" label="Cancel" (clicked)="modal.close()"></hyr-button>
+	</div>
+</ng-template>
