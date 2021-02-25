@@ -1,7 +1,5 @@
-import { User } from './user.model';
-
 export interface Level {
-	units: Unit[];
+	units: any[];
 	_id: string;
 	name: string;
 	order: number;
@@ -61,11 +59,16 @@ export interface HiringManager {
 }
 
 export interface Unit {
-	approvers?: User[];
-	hiring_managers?: User[];
+	approvers?: any[];
+	hiring_managers?: any[];
 	level?: string;
 	parent?: string;
 	name?: string;
 	levels?: Unit[];
 	_id?: string;
+	deleted?: boolean;
+	created_by?: string;
+	createdAt?: Date;
+	updatedAt?: Date;
+	__v?: number;
 }

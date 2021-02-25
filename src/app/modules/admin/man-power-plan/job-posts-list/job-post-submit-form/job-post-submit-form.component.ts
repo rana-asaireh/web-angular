@@ -9,6 +9,8 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { AdminsList } from '@shared/models/admin.model';
 import { JobPostListService } from '../job-post-list.service';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
+import { Unit } from '@shared/models/org-structure';
+import { User } from '@shared/models/user.model';
 @Component({
 	selector: 'hyr-job-post-submit-form',
 	templateUrl: './job-post-submit-form.component.html',
@@ -144,7 +146,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 					key: this.jobPostListService.getLevelControlName('orgStructureLevels', level),
 					label: level.name,
 					validation: { required: true },
-					options: level.units.map((unit, unitIndex) => {
+					options: (level.units as Array<Unit>).map((unit, unitIndex) => {
 						return {
 							id: unitIndex,
 							key: unit._id || '',
@@ -247,17 +249,17 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		const selectedUnitId = this.orgStructureLevelControlLevels.get(
 			this.jobPostListService.getLevelControlName('orgStructureLevels', level),
 		)?.value;
-		const selectedUnit = level.units.find(unit => {
+		const selectedUnit = (level.units as Array<Unit>).find(unit => {
 			return unit._id === selectedUnitId;
 		});
 		if (selectedUnit) {
 			this.orgStructureLevelControlLevelApprover
 				.get(this.jobPostListService.getLevelControlName('orgStructureLevelApprovers', level))
-				?.setValue(selectedUnit?.approvers?.map((approver: any) => approver._id));
+				?.setValue((selectedUnit?.approvers as Array<User>)?.map((approver: any) => approver._id));
 
 			this.orgStructureLevelHiringManagers
 				.get(this.jobPostListService.getLevelControlName('orgStructureLevelHiringManagers', level))
-				?.setValue(selectedUnit?.hiring_managers?.map((approver: any) => approver._id));
+				?.setValue((selectedUnit?.hiring_managers as Array<User>)?.map((approver: any) => approver._id));
 		}
 	}
 
@@ -270,10 +272,10 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 	getLevelSelectedUnitHiringManagers(level: Level): string {
 		const selectedUnitId = this.getLevelSelectedUint(level);
 		if (selectedUnitId) {
-			const unit = level.units.find(u => {
+			const unit = (level.units as Array<Unit>).find(u => {
 				return u._id === selectedUnitId;
 			});
-			return (unit?.hiring_managers || [])
+			return ((unit?.hiring_managers as Array<User>) || [])
 				.map(approver => {
 					return this.fullNamePipe.transform(approver);
 				})

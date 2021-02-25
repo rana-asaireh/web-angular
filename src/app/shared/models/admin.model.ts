@@ -8,10 +8,10 @@ export interface Admin {
 	last_name: string;
 	email: string;
 	created_at: Date;
-	updated_at: Date;
+	updated_at?: Date;
 	phone_number: string;
 	mobile_number: string;
-	last_login_date: Date;
+	last_login_date?: Date;
 	login_count: number;
 	confirmed: boolean;
 	confirmation_token: string;
@@ -20,6 +20,7 @@ export interface Admin {
 	last_sign_in_ip: string;
 	preferred_lang: string;
 	org_structures: any[];
+	job_seeker_sequential_id?: number;
 	__v: number;
 }
 

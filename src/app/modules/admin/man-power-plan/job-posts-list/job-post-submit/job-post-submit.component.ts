@@ -4,7 +4,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { AdminsList } from '@shared/models/admin.model';
 import { UnitApprover } from '@shared/models/job-post.model';
-import { OrgStructure } from '@shared/models/org-structure';
+import { OrgStructure, Unit } from '@shared/models/org-structure';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { yearMonthDay } from '@shared/utilities/dates';
@@ -12,6 +12,7 @@ import { combineLatest } from 'rxjs';
 import { OrgStructureUnitsService } from '../../../org-structure/org-structure-units/services/org-structure-units.service';
 import { OrgStructureService } from '../../../org-structure/service/org-structure.service';
 import { JobPostListService } from '../job-post-list.service';
+import { User } from '@shared/models/user.model';
 
 @Component({
 	selector: 'hyr-job-post-submit',
@@ -90,10 +91,10 @@ export class JobPostSubmitComponent implements OnInit, OnChanges {
 					unit_id: levelSelectedUnitId,
 					admins: formData.orgStructureLevelApprovers[levelApproversControlName],
 				});
-				const unit = level.units.find(u => u._id === levelSelectedUnitId);
+				const unit = (level.units as Array<Unit>).find(u => u._id === levelSelectedUnitId);
 				if (unit) {
 					hiringManagers.push({
-						admins: unit.hiring_managers?.map(approver => approver._id) || [],
+						admins: (unit.hiring_managers as Array<User>).map(approver => approver._id) || [],
 						unit_id: levelSelectedUnitId,
 					});
 				}

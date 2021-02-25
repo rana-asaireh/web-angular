@@ -6,6 +6,7 @@ import { FIXED_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { Actions } from './actions';
+// import { JobPost } from '@shared/models/job-post-item.model';
 
 @Component({
 	selector: 'hyr-info-section',
