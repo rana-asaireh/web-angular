@@ -5,6 +5,7 @@ import { JobPostListService } from '../../job-post-list.service';
 import { FIXED_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { Actions } from './actions';
 
 @Component({
 	selector: 'hyr-info-section',
@@ -13,6 +14,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 })
 export class InfoSectionComponent implements OnInit, OnChanges {
 	@ViewChild('details') details: any;
+	@Input() type = '';
 	@Input() jobPost: any;
 	recruiterStr = '';
 	hiringMgrStr = '';
@@ -31,6 +33,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	status = this.statuses[2];
 	statusTextArr: string[] = [];
 	statusClass = '';
+	actions: Actions | undefined;
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -47,6 +50,11 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	}
 
 	ngOnInit(): void {
+		this.actions = new Actions(this.currentUserService);
+		console.log(this.actions.isRecruiter());
+		console.log(this.actions.isAdmin());
+		console.log(this.actions.isApprover());
+		console.log(this.actions.isHiringManager());
 		this.init();
 	}
 

@@ -9,6 +9,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 	styleUrls: ['./job-post-item.component.scss'],
 })
 export class JobPostItemComponent implements OnInit {
+	@Input() type = '';
 	@Input() jobPost: any;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() editable = true;
