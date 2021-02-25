@@ -1,8 +1,8 @@
-export function checkSectionIfExisted(schema: any, fields: any): boolean {
+export function checkSectionIfExisted(schema: any, fields: any): any[] {
 	let sectionExisted = false;
 	Object.keys(schema).map((key: any) => {
-		schema[key] = fields && key in fields;
-		sectionExisted = sectionExisted || schema[key];
+		schema[key].existed = fields && key in fields;
+		sectionExisted = sectionExisted || schema[key].existed;
 	});
-	return sectionExisted;
+	return [sectionExisted, schema];
 }

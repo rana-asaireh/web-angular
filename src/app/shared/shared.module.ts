@@ -44,6 +44,7 @@ import { BoxCardComponent } from './components/box-card/box-card.component';
 import { EditorComponent } from './components/editor/editor.component';
 import { WizardNumberComponent } from './components/wizard-number/wizard-number.component';
 import { DegreeLevelComponent } from './components/degree-level/degree-level.component';
+import { AgePipe } from './pipes/age.pipe';
 
 const components = [
 	TextBoxComponent,
@@ -77,10 +78,11 @@ const components = [
 	BoxCardComponent,
 	EditorComponent,
 	HeaderComponent,
+	AgePipe,
 ];
 
 @NgModule({
-	declarations: [components, WizardNumberComponent, DegreeLevelComponent],
+	declarations: [components, WizardNumberComponent, DegreeLevelComponent, AgePipe],
 	imports: [
 		CommonModule,
 		FormsModule,

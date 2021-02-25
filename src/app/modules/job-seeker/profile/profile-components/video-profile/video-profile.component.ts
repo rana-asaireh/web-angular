@@ -10,7 +10,7 @@ import { ProfileService } from '../../services/profile.service';
 })
 export class VideoProfileComponent extends ProfileBaseComponent implements OnInit {
 	schema = {
-		profile_video: false,
+		profile_video: { existed: false, type: 'video' },
 	};
 	profileVideo: any;
 

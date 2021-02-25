@@ -1,3 +1,4 @@
+import { AgePipe } from '@shared/pipes/age.pipe';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -35,6 +36,8 @@ import { PreviousEmployeeFormComponent } from './complete-registration-form/prof
 import { PersonalInformationFormComponent } from './complete-registration-form/profile-forms-components/personal-information-form/personal-information-form.component';
 import { HighestEducationFormComponent } from './complete-registration-form/profile-forms-components/highest-education-form/highest-education-form.component';
 import { VisualInformationFormComponent } from './complete-registration-form/profile-forms-components/visual-information-form/visual-information-form.component';
+import { FieldsFilterPipe } from './profile/pipe/fields-filter.pipe';
+import { FieldParserPipe } from './profile/pipe/field-parser.pipe';
 
 @NgModule({
 	declarations: [
@@ -68,7 +71,10 @@ import { VisualInformationFormComponent } from './complete-registration-form/pro
 		TagsComponent,
 		TagsItemComponent,
 		ProfileBaseComponent,
+		FieldsFilterPipe,
+		FieldParserPipe,
 	],
 	imports: [CommonModule, JobSeekerRoutingModule, SharedModule, ReactiveFormsModule, NgbModule],
+	providers: [AgePipe],
 })
 export class JobSeekerModule {}

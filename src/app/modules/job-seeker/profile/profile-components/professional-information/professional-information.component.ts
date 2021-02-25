@@ -8,16 +8,14 @@ import { Component } from '@angular/core';
 })
 export class ProfessionalInformationComponent extends ProfileBaseComponent {
 	schema = {
-		sector_experience: false,
-		functional_area: false,
-		years_of_experience: false,
-		experience_level: false,
-		highest_education: false,
-		job_by_title: false,
-		last_month_salary: false,
-		expected_monthly_salary: false,
+		sector_experience: { existed: false, type: 'text' },
+		functional_area: { existed: false, type: 'text' },
+		years_of_experience: { existed: false, type: 'text' },
+		experience_level: { existed: false, type: 'text' },
+		highest_education: { existed: false, type: 'text' },
+		job_by_title: { existed: false, type: 'text' },
+		last_month_salary: { existed: false, type: 'text' },
+		expected_monthly_salary: { existed: false, type: 'text' },
+		notice_period: { existed: false, type: 'text' },
 	};
-	constructor() {
-		super();
-	}
 }

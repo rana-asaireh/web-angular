@@ -312,4 +312,5 @@ export interface Profile {
 	profile_picture: string;
 	profile_video: string;
 	job_seeker_sequential_id: number;
+	summary: string;
 }

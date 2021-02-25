@@ -3,12 +3,13 @@
 		<hyr-general-information [fields]="fields"></hyr-general-information>
 	</div>
 	<div class="flex-50 mx-3">
-		<hyr-summary></hyr-summary>
+		<hyr-summary [fields]="fields"></hyr-summary>
 	</div>
 	<div class="flex-25 mx-2">
 		<hyr-video-profile [fields]="fields"></hyr-video-profile>
 	</div>
 </div>
+
 <div class="d-flex flex-column flex-md-row mt-3" *ngIf="fields">
 	<div class="flex-25 mx-2">
 		<hyr-skills [fields]="fields"></hyr-skills>

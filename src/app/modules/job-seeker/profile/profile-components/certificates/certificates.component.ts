@@ -8,10 +8,6 @@ import { Component } from '@angular/core';
 })
 export class CertificatesComponent extends ProfileBaseComponent {
 	schema = {
-		certificates: false,
+		certificates: { existed: false, type: 'certificates' },
 	};
-
-	constructor() {
-		super();
-	}
 }

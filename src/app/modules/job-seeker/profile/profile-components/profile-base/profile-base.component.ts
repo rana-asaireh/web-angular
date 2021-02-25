@@ -15,6 +15,7 @@ export class ProfileBaseComponent implements OnInit {
 	constructor() {}
 
 	ngOnInit(): void {
-		this.sectionExisted = checkSectionIfExisted(this.schema, this.fields);
+		// console.log(this.schema)
+		[this.sectionExisted, this.schema] = checkSectionIfExisted(this.schema, this.fields);
 	}
 }

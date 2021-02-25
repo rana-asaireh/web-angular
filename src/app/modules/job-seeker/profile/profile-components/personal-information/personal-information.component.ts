@@ -8,15 +8,13 @@ import { Component } from '@angular/core';
 })
 export class PersonalInformationComponent extends ProfileBaseComponent {
 	schema = {
-		nationality: false,
-		marital_status: false,
-		gender: false,
-		visa_status: false,
-		driving_license: false,
-		languages: false,
+		nationality: { existed: false, type: 'text' },
+		marital_status: { existed: false, type: 'text' },
+		gender: { existed: false, type: 'text' },
+		visa_status: { existed: false, type: 'text' },
+		driving_license: { existed: false, type: 'text' },
+		languages: { existed: false, type: 'languages' },
+		date_of_birth: { existed: false, type: 'age', label: 'age' },
+		iqama_id: { existed: false, type: 'text' },
 	};
-
-	constructor() {
-		super();
-	}
 }

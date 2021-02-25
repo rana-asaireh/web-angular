@@ -10,14 +10,14 @@ import { DomSanitizer } from '@angular/platform-browser';
 })
 export class GeneralInformationComponent extends ProfileBaseComponent implements OnInit {
 	schema = {
-		first_name: false,
-		last_name: false,
-		job_by_title: false,
-		job_seeker_sequential_id: false,
-		current_city_of_residence: false,
-		current_country_of_residence: false,
-		email: false,
-		mobile_number: false,
+		first_name: { existed: false, type: 'text' },
+		last_name: { existed: false, type: 'text' },
+		job_by_title: { existed: false, type: 'text' },
+		job_seeker_sequential_id: { existed: false, type: 'text' },
+		current_city_of_residence: { existed: false, type: 'text' },
+		current_country_of_residence: { existed: false, type: 'text' },
+		email: { existed: false, type: 'text' },
+		mobile_number: { existed: false, type: 'text' },
 	};
 
 	profileImage: any;

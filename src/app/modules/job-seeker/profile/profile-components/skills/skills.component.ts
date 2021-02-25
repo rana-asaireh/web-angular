@@ -8,9 +8,6 @@ import { Component } from '@angular/core';
 })
 export class SkillsComponent extends ProfileBaseComponent {
 	schema = {
-		skills: false,
+		skills: { existed: false, type: 'skills' },
 	};
-	constructor() {
-		super();
-	}
 }

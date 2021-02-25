@@ -8,10 +8,6 @@ import { Component } from '@angular/core';
 })
 export class TagsComponent extends ProfileBaseComponent {
 	schema = {
-		tags: false,
+		tags: { existed: false, type: 'tags' },
 	};
-
-	constructor() {
-		super();
-	}
 }
