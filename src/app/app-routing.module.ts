@@ -6,6 +6,8 @@ import { PageNotFoundLayoutComponent } from './layout/page-not-found-layout/page
 import { UnauthenticatedLayoutComponent } from './layout/unauthenticated-layout/unauthenticated-layout.component';
 import { AdminRoutingModule } from './modules/admin/admin-routing.module';
 import { JobSeekerLayoutComponent } from './layout/job-seeker-layout/job-seeker-layout.component';
+import { IsAdminGuard } from './modules/admin/guards/isAdmin.guard';
+import { IsJobSeekerGuard } from './modules/job-seeker/guards/is-job-seeker.guard';
 
 const routes: Routes = [
 	{
@@ -17,7 +19,7 @@ const routes: Routes = [
 		// TODO:: should be accessed just by admin
 		path: 'admin',
 		component: AdminLayoutComponent,
-		canActivate: [AuthenticatedGuard],
+		canActivate: [AuthenticatedGuard, IsAdminGuard],
 		children: [
 			{ path: '', loadChildren: () => import('./modules/admin/admin.module').then(m => m.AdminModule) },
 			{
@@ -50,7 +52,7 @@ const routes: Routes = [
 		// TODO:: should be accessed just by job seeker
 		path: 'job-seeker',
 		component: JobSeekerLayoutComponent,
-		canActivate: [AuthenticatedGuard],
+		canActivate: [AuthenticatedGuard, IsJobSeekerGuard],
 		children: [
 			{
 				path: '',
