@@ -246,7 +246,8 @@
 			"org_structure": "نظام المؤسسة",
 			"offer_requisition": "طلب التوظيف",
 			"approver": "الموافقون",
-			"number_of_approvers": "عدد الموافقون"
+			"number_of_approvers": "عدد الموافقون",
+			"no_results_found": "لم يتم العثور على نتائج"
 		},
 		"email_templates": {
 			"email_templates": "قوالب البريد الالكتروني",
