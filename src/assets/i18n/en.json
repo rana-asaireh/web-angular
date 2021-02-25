@@ -370,7 +370,7 @@
         "all_jobs": "All Jobs",
         "view_and_apply": "View & Apply",
         "job_posted_on": "Job posted on:",
-        "closes_on": "Closes on",
+        "closes_on": "Closes on:",
         "apply_now": "Apply Now",
         "job_details": "Job Details",
         "job_description": "Job Description",
@@ -406,7 +406,12 @@
         "offer_letter": "Offer Letter",
         "accept_offer": "Accept Offer",
         "reject_offer": "Reject Offer",
-        "error_in_jobs_fetching": "Error in jobs fetching"
+        "error_in_jobs_fetching": "Error in jobs fetching",
+        "years_of_experience": "Years of Experience",
+        "monthly_salary_range": "Monthly Salary Range (SAR)",
+        "minimum_education": "Education Requirement",
+        "joining_date": "Joining Date",
+        "job_type": "Job Type"
 
 	},
 	"others": {

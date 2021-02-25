@@ -4,86 +4,78 @@
 		<hyr-logo></hyr-logo>
 	</div>
 	<div class="d-flex flex-column mx-3">
-		<h6 class="font-weight-bold fs-15">Structural Design Engineer</h6>
-		<span class="font-weight-bold">Samsung</span>
-		<span class="">Dubai</span>
-		<span class="">{{ 'job_seeker.job_posted_on' | translate }} 19 Jan.2021</span>
-		<span class="">{{ 'job_seeker.closes_on' | translate }} 30 Oct, 2020</span>
+		<h6 class="font-weight-bold fs-15">{{ jobDetails?.basic_details?.title }}</h6>
+		<span class="font-weight-bold">Samsung --</span>
+		<span class=""
+			>{{ jobDetails?.extra_details?.job_country?.job_post }} -
+			{{ jobDetails?.extra_details?.job_city?.job_post }}</span
+		>
+		<span class="">{{ 'job_seeker.job_posted_on' | translate }} {{ jobDetails?.publishing_date }}</span>
+		<span class="">{{ 'job_seeker.closes_on' | translate }} {{ jobDetails?.closing_date }}</span>
 		<div class="d-flex align-items-center mt-3">
 			<hyr-button label="job_seeker.apply_now" classes="btn-primary"></hyr-button>
 		</div>
 	</div>
 </div>
 
-<div class="row no-gutters">
-	<div class="col-md-4 col-lg-3" *ngFor="let item of mainInfo; index as i">
+<div class="row no-gutters" *ngIf="jobDetails?.extra_details">
+	<div class="col-md-3" *ngFor="let item of mainInfoList">
 		<div class="my-1 mx-1 p-3 bg-white light-shadow primary-border primary-radius main-info-card">
-			<h6 class="text-capitalize">{{ item.title }}</h6>
+			<h6 class="text-capitalize">{{ 'job_seeker.' + item.label | translate }}</h6>
 			<span class="fs-14">{{ item.value }}</span>
 		</div>
 	</div>
 </div>
 
-<div class="bg-white mt-4 primary-radius">
+<div class="bg-white mt-4 primary-radius" *ngIf="jobDetails?.extra_details?.job_description">
 	<div class="page-head">
 		{{ 'job_seeker.job_description' | translate }}
 	</div>
-	<div class="bg-white p-4">
-		Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's
-		standard dummy text ever since the 1500s, when an unknown printer Lorem Ipsum is simply dummy text of the
-		printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s,
-		when an unknown printer Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum
-		has been the industry's standard dummy text ever since the 1500s, when an unknown printer Lorem Ipsum is simply
-		dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text
-		ever since the 1500s, when an unknown printer Lorem Ipsum is simply dummy text of the printing and typesetting
-		industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer
-		took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries
-	</div>
+	<div class="bg-white p-4" [innerHTML]="jobDetails?.extra_details?.job_description"></div>
 </div>
 
-<div class="bg-white mt-4 primary-radius">
+<div class="bg-white mt-4 primary-radius" *ngIf="jobDetails?.extra_details?.job_requirements">
 	<div class="page-head">
 		{{ 'job_seeker.job_requirements' | translate }}
 	</div>
-	<div class="bg-white p-4">
-		Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's
-		standard dummy text ever since the 1500s, when an unknown printer Lorem Ipsum is simply dummy text of the
-		printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s,
-		when an unknown printer Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum
-		has been the industry's standard dummy text ever since the 1500s, when an unknown printer Lorem Ipsum is simply
-		dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text
-		ever since the 1500s, when an unknown printer Lorem Ipsum is simply dummy text of the printing and typesetting
-		industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer
-		took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries
-	</div>
+	<div class="bg-white p-4" [innerHTML]="jobDetails?.extra_details?.job_requirements"></div>
 </div>
 
-<div class="bg-white mt-4 primary-radius">
+<div class="bg-white mt-4 primary-radius" *ngIf="jobDetails?.preferable?.skills">
 	<div class="page-head">
 		{{ 'job_seeker.required_skills' | translate }}
 	</div>
 	<div class="bg-white p-4">
-		Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's
-		standard dummy text ever since the 1500s, when an unknown printer Lorem Ipsum is simply dummy text of the
-		printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s,
-		when an unknown printer
+		<ul class="list-unstyled">
+			<li *ngFor="let skill of jobDetails?.preferable.skills" class="position-relative">
+				<span class="position-absolute mt-1">
+					{{ skill.job_post }}
+				</span>
+			</li>
+		</ul>
 	</div>
 </div>
 
-<div class="bg-white mt-4 primary-radius">
+<div class="bg-white mt-4 primary-radius" *ngIf="jobDetails?.extra_details?.benefits">
 	<div class="page-head">
 		{{ 'job_seeker.benefits' | translate }}
 	</div>
-	<div class="bg-white p-4">
-		<!--        <div class="image-container mb-3" *ngIf="benefit.icon && !benefit.imageLoadError">-->
-		<!--            <img-->
-		<!--                [src]="apiPaths.files.getFile.replace('{file_key}', benefit.icon)"-->
-		<!--                alt=""-->
-		<!--                (error)="benefit.imageLoadError = true"-->
-		<!--            />-->
-		<!--        </div>-->
-		<!--        <div class="font-weight-bold text-black">-->
-		<!--            {{ benefit[type] }}-->
-		<!--        </div>-->
+	<div class="row no-gutters bg-white p-4">
+		<div
+			class="col-md-2 m-2 py-4 d-flex flex-column primary-radius primary-border justify-content-center align-items-center"
+			*ngFor="let benefit of jobDetails?.extra_details?.benefits"
+		>
+			<div class="bg-white mb-3" *ngIf="benefit.icon">
+				<img
+					draggable="false"
+					[src]="apiPaths.files.getFile.replace('{file_key}', benefit.icon)"
+					alt=""
+					(error)="benefit.imageLoadError = true"
+				/>
+			</div>
+			<div class="font-weight-bold text-black">
+				{{ benefit.job_post }}
+			</div>
+		</div>
 	</div>
 </div>

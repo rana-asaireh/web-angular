@@ -10,6 +10,8 @@ import { HttpClient } from '@angular/common/http';
 export class JobSeekerJobsService {
 	constructor(private http: HttpClient) {}
 
+	mainInfoList: any[] = [];
+
 	/**
 	 * get all jobs items
 	 * @return Observable
@@ -29,8 +31,63 @@ export class JobSeekerJobsService {
 	getJobDetails(id: string | null): Observable<any> {
 		return this.http.get(`${apiPaths.jobSeeker.jobDetails.replace('{id}', id as string)}`).pipe(
 			map((details: any) => {
-				console.log(details);
+				return details;
 			}),
 		);
+	}
+
+	// generate main info formatted array
+	generateMainInfoData(name: string, extraDetails: any, preferable: any): any {
+		// TODO:: check certificates required with backend
+		if (name === 'years_of_experience') {
+			this.mainInfoList.push({
+				label: name,
+				value: `${extraDetails?.years_of_experience_from} - ${extraDetails?.years_of_experience_to} Years`,
+			});
+		} else if (name === 'monthly_salary_range') {
+			this.mainInfoList.push({
+				label: name,
+				value: `${extraDetails?.expected_monthly_salary_from} - ${extraDetails?.expected_monthly_salary_to} Years`,
+			});
+		} else if (name === 'languages') {
+			this.mainInfoList.push({
+				label: name,
+				value: preferable.languages.map((language: any) => {
+					return ` ${language.job_post}`;
+				}),
+			});
+		} else if (name === 'gender' || name === 'marital_status') {
+			this.mainInfoList.push({
+				label: name,
+				value: preferable[name].job_post,
+			});
+		} else if (name === 'driving_license') {
+			this.mainInfoList.push({
+				label: name,
+				value: preferable[name],
+			});
+		} else if (name === 'joining_date') {
+			this.mainInfoList.push({
+				label: name,
+				value: extraDetails?.immediately ? 'Immediately' : extraDetails?.joining_date,
+			});
+		} else {
+			this.mainInfoList.push({
+				label: name,
+				value: extraDetails[name]?.job_post,
+			});
+		}
+
+		return this.mainInfoList;
+	}
+
+	/**
+	 * get list of main job info cards
+	 * @return Observable
+	 */
+	getMainInfoList(): Promise<any> {
+		return new Promise(resolve => {
+			resolve(this.mainInfoList);
+		});
 	}
 }

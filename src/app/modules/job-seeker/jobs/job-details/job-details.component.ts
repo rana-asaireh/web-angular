@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { JobSeekerJobsService } from '../job-seeker-jobs.service';
+import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-job-details',
@@ -10,16 +11,12 @@ import { JobSeekerJobsService } from '../job-seeker-jobs.service';
 export class JobDetailsComponent implements OnInit {
 	constructor(private activatedRoute: ActivatedRoute, private jobSeekerJobsService: JobSeekerJobsService) {}
 
-	mainInfo = [
-		{ title: 'sector', value: 'IT Services' },
-		{ title: 'functional area', value: 'Production' },
-		{ title: 'experience level', value: 'Senior Level' },
-		{ title: 'education requirement', value: '' },
-		{ title: 'job type', value: 'Full-Time' },
-		{ title: 'department', value: 'N/A' },
-	];
+	mainInfoList: any[] = [];
 	jobId: string | null = '';
-	jobDetails = {};
+	jobDetails = { basic_details: {}, extra_details: {} };
+	apiPaths = apiPaths;
+	type = '';
+	iconUrl = '';
 
 	ngOnInit(): void {
 		this.getJobDetails();
@@ -28,10 +25,37 @@ export class JobDetailsComponent implements OnInit {
 	getJobDetails(): any {
 		this.jobSeekerJobsService.getJobDetails(this.activatedRoute.snapshot.paramMap.get('id')).subscribe(
 			(data: any) => {
-				console.log(data);
 				this.jobDetails = data;
+
+				if (data.extra_details) {
+					// generate main job info details
+					[
+						'sector',
+						'functional_area',
+						'experience_level',
+						'years_of_experience',
+						'monthly_salary_range',
+						'minimum_education',
+						'languages',
+						'gender',
+						'job_type',
+						'joining_date',
+						'driving_license',
+						'marital_status',
+					].forEach(value => {
+						this.jobSeekerJobsService.generateMainInfoData(value, data.extra_details, data.preferable);
+					});
+
+					this.getMainInfoList();
+				}
 			},
 			() => {},
 		);
+	}
+
+	getMainInfoList(): void {
+		this.jobSeekerJobsService.getMainInfoList().then((data: any) => {
+			this.mainInfoList = data;
+		});
 	}
 }
