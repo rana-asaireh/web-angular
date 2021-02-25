@@ -2,20 +2,17 @@ import { ChangeDetectorRef, Component, Input, OnChanges, OnInit, SimpleChanges }
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { ExperienceLevel } from '@shared/models/experience-levels.model';
-import { Country } from '@shared/models/countries-and-cities.model';
 import { CountriesAndCitiesService } from '../../../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { EducationLevelsService } from '../../../../admin/dropdown-values/education-levels/education-levels.service';
 import { UniversitiesService } from '../../../../admin/dropdown-values/universities/universities.service';
-import { University } from '@shared/models/universities.model';
 import { GRADES } from '@shared/constants';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { EducationLevel } from '@shared/models/education-levels.model';
-import { StudyMajor } from '@shared/models/study-majors.model';
 import { StudyMajorsService } from '../../../../admin/dropdown-values/study-majors/study-majors.service';
 import { generateDateObject } from '@shared/utilities/dates';
 import { SchemaGeneratorService } from '../../services/schema-generator.service';
+import { CompleteRegistrationFormService } from '../../services/complete-registration-form.service';
 
 @Component({
 	selector: 'hyr-education-form',
@@ -54,13 +51,15 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 		private studyMajorsService: StudyMajorsService,
 		private ref: ChangeDetectorRef,
 		private schemaGeneratorService: SchemaGeneratorService,
+		private completeRegistrationFormService: CompleteRegistrationFormService,
 	) {}
 
 	ngOnInit(): void {
 		// this.initializeForm();
 		this.getCountriesList();
 		this.getEducationQualificationsList();
-		this.fillGradingSystemList();
+		// this.fillGradingSystemList();
+		this.fillDropDownOptions(GRADES, 'gradingSystem');
 		this.getStudyMajorsList();
 	}
 
@@ -152,11 +151,17 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 		return this.educationForms.controls[index] as FormGroup;
 	}
 
+	fillDropDownOptions(list: any, dropDown: string): void {
+		this.completeRegistrationFormService.fillDropDownOption(list).then((arrayList: any) => {
+			this[dropDown].options = arrayList;
+		});
+	}
+
 	getCountriesList(searchQuery: any = ''): void {
 		this.countriesAndCitiesService
 			.getCountriesList({ name: searchQuery?.data?.term }, 'jobseeker')
 			.subscribe((data: any) => {
-				this.fillCountriesList(data.docs);
+				this.fillDropDownOptions(data.docs, 'country');
 			});
 	}
 
@@ -164,7 +169,8 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 		this.educationLevelsService
 			.getEducationLevelsList({ name: searchQuery?.data?.term }, 'jobseeker')
 			.subscribe((data: any) => {
-				this.fillQualificationsLevelsList(data.docs);
+				// this.fillQualificationsLevelsList(data.docs);
+				this.fillDropDownOptions(data.docs, 'educationalQualification');
 			});
 	}
 
@@ -172,7 +178,8 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 		this.countriesAndCitiesService
 			.getCitiesList(this.selectedCountryId, { name: searchQuery?.data?.term }, 'jobseeker')
 			.subscribe((data: any) => {
-				this.fillCitiesList(data.docs);
+				// this.fillCitiesList(data.docs);
+				this.fillDropDownOptions(data.docs, 'city');
 			});
 	}
 
@@ -180,58 +187,9 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 		this.studyMajorsService
 			.getStudyMajorsList({ name: searchQuery?.data?.term }, 'jobseeker')
 			.subscribe((data: any) => {
-				this.fillStudyMajorsList(data.docs);
+				// this.fillStudyMajorsList(data.docs);
+				this.fillDropDownOptions(data.docs, 'fieldOfStudy');
 			});
-	}
-
-	fillQualificationsLevelsList(sectorsList: EducationLevel[]): void {
-		this.educationalQualification.options = sectorsList.map((educationalQualification, index) => {
-			return {
-				id: index,
-				key: educationalQualification._id,
-				value: educationalQualification.name,
-			};
-		});
-	}
-
-	fillCountriesList(countriesList: Country[]): void {
-		this.country.options = countriesList.map((country, index) => {
-			return {
-				id: index,
-				key: country._id,
-				value: country.name,
-			};
-		});
-	}
-
-	fillGradingSystemList(): void {
-		this.gradingSystem.options = GRADES.map((grade: number, index: number) => {
-			return {
-				id: index,
-				key: grade.toString(),
-				value: grade.toString(),
-			};
-		});
-	}
-
-	fillCitiesList(citiesList: any[]): void {
-		this.city.options = citiesList.map((city, index) => {
-			return {
-				id: index,
-				key: city._id,
-				value: city.name,
-			};
-		});
-	}
-
-	fillStudyMajorsList(studyMajorsList: StudyMajor[]): void {
-		this.fieldOfStudy.options = studyMajorsList.map((studyMajor, index) => {
-			return {
-				id: index,
-				key: studyMajor._id,
-				value: studyMajor.name,
-			};
-		});
 	}
 
 	getUniversitiesList(searchQuery: any = ''): void {
@@ -239,19 +197,10 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 			this.universitiesService
 				.geUniversitiesList({ name: searchQuery?.data?.term }, this.selectedCountryId, 'jobseeker')
 				.subscribe((data: any) => {
-					this.fillUniversitiesList(data.docs);
+					// this.fillUniversitiesList(data.docs);
+					this.fillDropDownOptions(data.docs, 'universityOrSchool');
 				});
 		}
-	}
-
-	fillUniversitiesList(universitiesList: University[]): void {
-		this.universityOrSchool.options = universitiesList.map((university, index) => {
-			return {
-				id: index,
-				key: university._id,
-				value: university.name,
-			};
-		});
 	}
 
 	// update cities list on country change

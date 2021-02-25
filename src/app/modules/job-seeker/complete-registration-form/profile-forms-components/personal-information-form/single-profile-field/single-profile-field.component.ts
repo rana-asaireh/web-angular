@@ -17,10 +17,8 @@ import { Gender } from '@shared/models/genders.model';
 import { MaritalStatusesService } from '../../../../../admin/dropdown-values/marital-status/marital-statuses.service';
 import { CountriesAndCitiesService } from '../../../../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { VisaStatusesService } from '../../../../../admin/dropdown-values/visa-status/visa-statuses.service';
-import { Country } from '@shared/models/countries-and-cities.model';
-import { VisaStatus } from '@shared/models/visa-status.model';
-import { MaritalStatus } from '@shared/models/marital.model';
 import { generateDateObject } from '@shared/utilities/dates';
+import { CompleteRegistrationFormService } from '../../../services/complete-registration-form.service';
 
 @Component({
 	selector: 'hyr-single-profile-field',
@@ -57,6 +55,7 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 		private countriesAndCitiesService: CountriesAndCitiesService,
 		private visaStatusesService: VisaStatusesService,
 		private ref: ChangeDetectorRef,
+		private completeRegistrationFormService: CompleteRegistrationFormService,
 	) {}
 
 	ngOnInit(): void {}
@@ -94,13 +93,6 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 				this.ref.detectChanges();
 				if (this.getFieldValue(this.fieldName)) {
 					if (this.inputSchema.type === 'dropdown' && this.getFieldValue(this.fieldName)?._id) {
-						// if selected option not available in response page then push it
-						// if (changes.field.currentValue.name === 'current_country_of_residence' ||
-						//     changes.field.currentValue.name === 'current_city_of_residence' ||
-						//   changes.field.currentValue.name === 'nationality') {
-						//
-						// }
-
 						this.inputSchema.options?.push({
 							id: this.inputSchema?.options.length,
 							key: this.getFieldValue(this.fieldName)?._id,
@@ -131,17 +123,13 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 		this.countriesAndCitiesService
 			.getCountriesList({ name: searchQuery.term }, 'jobseeker')
 			.subscribe((data: any) => {
-				this.fillCountriesList(data.docs);
+				this.fillDropDownOptions(data.docs);
 			});
 	}
 
-	fillCountriesList(countriesList: Country[]): void {
-		this.inputSchema.options = countriesList.map((country, index) => {
-			return {
-				id: index,
-				key: country._id,
-				value: country.name,
-			};
+	fillDropDownOptions(list: any): void {
+		this.completeRegistrationFormService.fillDropDownOption(list).then((arrayList: any) => {
+			this.inputSchema.options = arrayList;
 		});
 	}
 
@@ -150,67 +138,27 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 			this.countriesAndCitiesService
 				.getCitiesList(this.selectedCountryId, { name: searchQuery.term }, 'jobseeker')
 				.subscribe((data: any) => {
-					this.fillCitiesList(data.docs);
+					this.fillDropDownOptions(data.docs);
 				});
 		}
-	}
-
-	fillCitiesList(cities: any[]): void {
-		this.inputSchema.options = cities.map((city, index) => {
-			return {
-				id: index,
-				key: city._id,
-				value: city.name,
-			};
-		});
 	}
 
 	getGendersList(): void {
 		this.gendersService.getGendersList({}, 'jobseeker').subscribe((data: any) => {
 			this.gendersList = data.docs;
-			this.fillGendersList(this.gendersList);
-		});
-	}
-
-	fillGendersList(gendersList: Gender[]): void {
-		this.inputSchema.options = gendersList.map((gender, index) => {
-			return {
-				id: index,
-				key: gender._id,
-				value: gender.name,
-			};
+			this.fillDropDownOptions(this.gendersList);
 		});
 	}
 
 	getVisaStatusesList(): void {
 		this.visaStatusesService.getVisaStatusesList({}, 'jobseeker').subscribe((data: any) => {
-			this.fillVisaStatusesList(data.docs);
-		});
-	}
-
-	fillVisaStatusesList(visaStatuses: VisaStatus[]): void {
-		this.inputSchema.options = visaStatuses.map((visa, index) => {
-			return {
-				id: index,
-				key: visa._id,
-				value: visa.name,
-			};
+			this.fillDropDownOptions(data.docs);
 		});
 	}
 
 	getMaritalStatuses(): void {
 		this.maritalStatusesService.getMaritalStatusesList({}, 'jobseeker').subscribe((data: any) => {
-			this.fillMaritalStatusesList(data.docs);
-		});
-	}
-
-	fillMaritalStatusesList(martialStatuses: MaritalStatus[]): void {
-		this.inputSchema.options = martialStatuses.map((maritalStatus, index) => {
-			return {
-				id: index,
-				key: maritalStatus._id,
-				value: maritalStatus.name,
-			};
+			this.fillDropDownOptions(data.docs);
 		});
 	}
 

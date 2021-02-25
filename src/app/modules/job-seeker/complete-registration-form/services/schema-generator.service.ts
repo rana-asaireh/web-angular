@@ -15,7 +15,6 @@ export class SchemaGeneratorService {
 	textFields = ['grade', 'company', 'title', 'roles_and_responsibilities'];
 	datePickerFields = ['start_date', 'end_date'];
 	checkboxFields = ['currently_studying', 'currently_working'];
-	radioFields = [''];
 	dropdownFields = [
 		'country',
 		'city',
