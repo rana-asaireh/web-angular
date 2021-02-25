@@ -262,6 +262,7 @@
 		"internal_benchmarking": {
 			"internal_benchmarking": "قياس الأداء الداخلي",
 			"basic": "أساسي (بالدولار الأمريكي)",
+			"country": "البلد",
 			"allowances": "البدلات (بالدولار الأمريكي)",
 			"gross": "الإجمالي (بالدولار الأمريكي)",
 			"unit_name_filter": "اسم الوحدة",
