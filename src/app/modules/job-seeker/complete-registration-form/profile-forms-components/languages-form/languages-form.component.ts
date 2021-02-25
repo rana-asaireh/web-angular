@@ -86,10 +86,11 @@ export class LanguagesFormComponent implements OnInit, OnChanges {
 				'languages',
 				this.fb.array(
 					changes?.sectionFormData?.currentValue?.value.map((item: any) => {
+						console.log(item);
 						this.language?.options?.push({
 							id: this.language?.options.length,
 							key: item.language._id,
-							value: item.language.name,
+							value: item.language.job_seeker,
 						});
 
 						this.languagesList.push({ language: item.language._id, level: item.level });
@@ -123,7 +124,7 @@ export class LanguagesFormComponent implements OnInit, OnChanges {
 			return {
 				id: index,
 				key: language._id,
-				value: language.name,
+				value: language.job_seeker,
 			};
 		});
 	}
