@@ -9,6 +9,7 @@ import { SectorsService } from '../../../../admin/dropdown-values/sectors/sector
 import { ExperienceLevelsService } from '../../../../admin/dropdown-values/experience-levels/experience-levels.service';
 import { FunctionalAreasService } from '../../../../admin/dropdown-values/functional-area/functional-areas.service';
 import { CompleteRegistrationFormService } from '../../services/complete-registration-form.service';
+import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-professional-experience-form',
@@ -155,14 +156,16 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 	}
 
 	getSectorsList(searchQuery: any = ''): void {
-		this.sectorsService.getSectorsList({ name: searchQuery?.data?.term }, 'jobseeker').subscribe((data: any) => {
-			this.fillDropDownOptions(data.docs, 'sector');
-		});
+		this.sectorsService
+			.getSectorsList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+			.subscribe((data: any) => {
+				this.fillDropDownOptions(data.docs, 'sector');
+			});
 	}
 
 	getExperienceLevelsList(searchQuery: any = ''): void {
 		this.experienceLevelsService
-			.getExperienceLevelsList({ name: searchQuery?.data?.term }, 'jobseeker')
+			.getExperienceLevelsList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {
 				this.fillDropDownOptions(data.docs, 'experienceLevel');
 			});
@@ -170,7 +173,7 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 
 	getFunctionalAreasList(searchQuery: any = ''): void {
 		this.functionalAreasService
-			.getFunctionalAreasList({ name: searchQuery?.data?.term }, 'jobseeker')
+			.getFunctionalAreasList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {
 				this.fillDropDownOptions(data.docs, 'functionalArea');
 			});

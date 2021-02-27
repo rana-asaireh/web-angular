@@ -19,6 +19,7 @@ import { CountriesAndCitiesService } from '../../../../../admin/dropdown-values/
 import { VisaStatusesService } from '../../../../../admin/dropdown-values/visa-status/visa-statuses.service';
 import { generateDateObject } from '@shared/utilities/dates';
 import { CompleteRegistrationFormService } from '../../../services/complete-registration-form.service';
+import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-single-profile-field',
@@ -96,7 +97,7 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 						this.inputSchema.options?.push({
 							id: this.inputSchema?.options.length,
 							key: this.getFieldValue(this.fieldName)?._id,
-							value: this.getFieldValue(this.fieldName)?.name,
+							value: this.getFieldValue(this.fieldName)?.job_seeker,
 						});
 
 						if (changes.field.currentValue.name === 'current_country_of_residence') {
@@ -121,7 +122,7 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 
 	getCountriesList(searchQuery: any = ''): void {
 		this.countriesAndCitiesService
-			.getCountriesList({ name: searchQuery.term }, 'jobseeker')
+			.getCountriesList({ name: searchQuery.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {
 				this.fillDropDownOptions(data.docs);
 			});
@@ -136,7 +137,11 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 	getCitiesList(searchQuery: any = ''): void {
 		if (this.selectedCountryId) {
 			this.countriesAndCitiesService
-				.getCitiesList(this.selectedCountryId, { name: searchQuery.term }, 'jobseeker')
+				.getCitiesList(
+					this.selectedCountryId,
+					{ name: searchQuery.term },
+					DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+				)
 				.subscribe((data: any) => {
 					this.fillDropDownOptions(data.docs);
 				});
@@ -144,22 +149,26 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 	}
 
 	getGendersList(): void {
-		this.gendersService.getGendersList({}, 'jobseeker').subscribe((data: any) => {
+		this.gendersService.getGendersList({}, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER).subscribe((data: any) => {
 			this.gendersList = data.docs;
 			this.fillDropDownOptions(this.gendersList);
 		});
 	}
 
 	getVisaStatusesList(): void {
-		this.visaStatusesService.getVisaStatusesList({}, 'jobseeker').subscribe((data: any) => {
-			this.fillDropDownOptions(data.docs);
-		});
+		this.visaStatusesService
+			.getVisaStatusesList({}, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+			.subscribe((data: any) => {
+				this.fillDropDownOptions(data.docs);
+			});
 	}
 
 	getMaritalStatuses(): void {
-		this.maritalStatusesService.getMaritalStatusesList({}, 'jobseeker').subscribe((data: any) => {
-			this.fillDropDownOptions(data.docs);
-		});
+		this.maritalStatusesService
+			.getMaritalStatusesList({}, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+			.subscribe((data: any) => {
+				this.fillDropDownOptions(data.docs);
+			});
 	}
 
 	dropDownSearch(event: any): void {

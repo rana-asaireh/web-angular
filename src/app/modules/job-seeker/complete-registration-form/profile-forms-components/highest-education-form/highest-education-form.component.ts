@@ -5,6 +5,7 @@ import { FormControl, FormGroup } from '@angular/forms';
 import { EducationLevelsService } from '../../../../admin/dropdown-values/education-levels/education-levels.service';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { EducationLevel } from '@shared/models/education-levels.model';
+import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-highest-education-form',
@@ -53,7 +54,7 @@ export class HighestEducationFormComponent implements OnInit, OnChanges {
 
 	getEducationQualificationsList(searchQuery: any = ''): void {
 		this.educationLevelsService
-			.getEducationLevelsList({ name: searchQuery?.data?.term }, 'jobseeker')
+			.getEducationLevelsList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {
 				this.fillHighestEducationList(data.docs);
 			});
@@ -64,7 +65,7 @@ export class HighestEducationFormComponent implements OnInit, OnChanges {
 			return {
 				id: index,
 				key: educationalQualification._id,
-				value: educationalQualification.name,
+				value: educationalQualification.job_seeker,
 			};
 		});
 	}

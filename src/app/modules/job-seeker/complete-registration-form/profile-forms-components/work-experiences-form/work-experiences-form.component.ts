@@ -10,6 +10,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { generateDateObject } from '@shared/utilities/dates';
 import { SchemaGeneratorService } from '../../services/schema-generator.service';
 import { CompleteRegistrationFormService } from '../../services/complete-registration-form.service';
+import { camelCase } from '@shared/utilities/string';
+import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-work-experiences-form',
@@ -70,29 +72,8 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 				}
 
 				// if selected option not available in response page then push it
-				if (item.country) {
-					this.countryChanged({ id: item.country?._id });
-					this.country.options?.push({
-						id: this.country?.options.length,
-						key: item.country?._id,
-						value: item.country?.name,
-					});
-				}
-
-				if (item.city) {
-					this.city.options?.push({
-						id: this.city?.options.length,
-						key: item.city?._id,
-						value: item.city?.name,
-					});
-				}
-
-				if (item.sector) {
-					this.sector.options?.push({
-						id: this.sector?.options.length,
-						key: item.sector?._id,
-						value: item.sector?.name,
-					});
+				for (const [key] of Object.entries(item)) {
+					this.pushAlreadySelectedItemToOptions(key, item);
 				}
 
 				this.workExperiencesList.push({
@@ -124,7 +105,7 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 
 	getCountriesList(searchQuery: any = ''): void {
 		this.countriesAndCitiesService
-			.getCountriesList({ name: searchQuery?.data?.term }, 'jobseeker')
+			.getCountriesList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {
 				this.fillDropDownOptions(data.docs, 'country');
 			});
@@ -133,7 +114,11 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	getCitiesList(searchQuery: any = ''): void {
 		if (this.selectedCountryId) {
 			this.countriesAndCitiesService
-				.getCitiesList(this.selectedCountryId, { name: searchQuery?.data?.term }, 'jobseeker')
+				.getCitiesList(
+					this.selectedCountryId,
+					{ name: searchQuery?.data?.term },
+					DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+				)
 				.subscribe((data: any) => {
 					this.fillDropDownOptions(data.docs, 'city');
 				});
@@ -207,5 +192,23 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	// check if should show the field based on the backend
 	checkFieldAvailable(fieldName: string): number {
 		return this.fieldsList.filter((field: any) => field.name === fieldName).length;
+	}
+
+	dateUpdated(event: any): void {
+		this.endDate.validation = { min: event.date };
+	}
+
+	// if selected option not available in response page then push it
+	pushAlreadySelectedItemToOptions(key: string, item: any): void {
+		try {
+			if (item[key] === 'country') {
+				this.countryChanged({ id: item.country?._id });
+			}
+			this[camelCase(key)]?.options.push({
+				id: this[camelCase(key)]?.options?.length,
+				key: item[key]?._id,
+				value: item[key]?.job_seeker,
+			});
+		} catch (e) {}
 	}
 }

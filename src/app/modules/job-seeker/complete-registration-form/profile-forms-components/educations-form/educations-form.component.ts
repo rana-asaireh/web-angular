@@ -5,7 +5,7 @@ import { ExperienceLevel } from '@shared/models/experience-levels.model';
 import { CountriesAndCitiesService } from '../../../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { EducationLevelsService } from '../../../../admin/dropdown-values/education-levels/education-levels.service';
 import { UniversitiesService } from '../../../../admin/dropdown-values/universities/universities.service';
-import { GRADES } from '@shared/constants';
+import { DROPDOWN_VALUES_SECTION_TYPES, GRADES } from '@shared/constants';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
@@ -13,6 +13,7 @@ import { StudyMajorsService } from '../../../../admin/dropdown-values/study-majo
 import { generateDateObject } from '@shared/utilities/dates';
 import { SchemaGeneratorService } from '../../services/schema-generator.service';
 import { CompleteRegistrationFormService } from '../../services/complete-registration-form.service';
+import { camelCase } from '@shared/utilities/string';
 
 @Component({
 	selector: 'hyr-education-form',
@@ -58,8 +59,7 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 		// this.initializeForm();
 		this.getCountriesList();
 		this.getEducationQualificationsList();
-		// this.fillGradingSystemList();
-		this.fillDropDownOptions(GRADES, 'gradingSystem');
+		this.fillGradingSystemList();
 		this.getStudyMajorsList();
 	}
 
@@ -82,45 +82,8 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 				}
 
 				// if selected option not available in response page then push it
-				if (item.country) {
-					this.countryChanged({ id: item.country?._id });
-					this.country.options?.push({
-						id: this.country?.options.length,
-						key: item.country?._id,
-						value: item.country?.name,
-					});
-				}
-
-				if (item.city) {
-					this.city.options?.push({
-						id: this.city?.options.length,
-						key: item.city?._id,
-						value: item.city?.name,
-					});
-				}
-
-				if (item.field_of_study) {
-					this.fieldOfStudy.options?.push({
-						id: this.fieldOfStudy?.options.length,
-						key: item.field_of_study?._id,
-						value: item.field_of_study?.name,
-					});
-				}
-
-				if (item.educational_qualification) {
-					this.educationalQualification.options?.push({
-						id: this.educationalQualification?.options.length,
-						key: item.educational_qualification?._id,
-						value: item.educational_qualification?.name,
-					});
-				}
-
-				if (item.university_or_school) {
-					this.universityOrSchool.options?.push({
-						id: this.universityOrSchool?.options.length,
-						key: item.university_or_school?._id,
-						value: item.university_or_school?.name,
-					});
+				for (const [key] of Object.entries(item)) {
+					this.pushAlreadySelectedItemToOptions(key, item);
 				}
 
 				this.educationsList.push({
@@ -147,6 +110,20 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 		return this.formGroup.get('education_information') as FormArray;
 	}
 
+	// if selected option not available in response page then push it
+	pushAlreadySelectedItemToOptions(key: string, item: any): void {
+		try {
+			if (item[key] === 'country') {
+				this.countryChanged({ id: item.country?._id });
+			}
+			this[camelCase(key)]?.options.push({
+				id: this[camelCase(key)]?.options?.length,
+				key: item[key]?._id,
+				value: item[key]?.job_seeker,
+			});
+		} catch (e) {}
+	}
+
 	educationFormGroup(index: number): FormGroup {
 		return this.educationForms.controls[index] as FormGroup;
 	}
@@ -157,9 +134,19 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 		});
 	}
 
+	fillGradingSystemList(): void {
+		this.gradingSystem.options = GRADES.map((grade: number, index: number) => {
+			return {
+				id: index,
+				key: grade.toString(),
+				value: grade.toString(),
+			};
+		});
+	}
+
 	getCountriesList(searchQuery: any = ''): void {
 		this.countriesAndCitiesService
-			.getCountriesList({ name: searchQuery?.data?.term }, 'jobseeker')
+			.getCountriesList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {
 				this.fillDropDownOptions(data.docs, 'country');
 			});
@@ -167,27 +154,28 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 
 	getEducationQualificationsList(searchQuery: any = ''): void {
 		this.educationLevelsService
-			.getEducationLevelsList({ name: searchQuery?.data?.term }, 'jobseeker')
+			.getEducationLevelsList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {
-				// this.fillQualificationsLevelsList(data.docs);
 				this.fillDropDownOptions(data.docs, 'educationalQualification');
 			});
 	}
 
 	getCitiesList(searchQuery: any = ''): void {
 		this.countriesAndCitiesService
-			.getCitiesList(this.selectedCountryId, { name: searchQuery?.data?.term }, 'jobseeker')
+			.getCitiesList(
+				this.selectedCountryId,
+				{ name: searchQuery?.data?.term },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
 			.subscribe((data: any) => {
-				// this.fillCitiesList(data.docs);
 				this.fillDropDownOptions(data.docs, 'city');
 			});
 	}
 
 	getStudyMajorsList(searchQuery: any = ''): void {
 		this.studyMajorsService
-			.getStudyMajorsList({ name: searchQuery?.data?.term }, 'jobseeker')
+			.getStudyMajorsList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {
-				// this.fillStudyMajorsList(data.docs);
 				this.fillDropDownOptions(data.docs, 'fieldOfStudy');
 			});
 	}
@@ -195,9 +183,12 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 	getUniversitiesList(searchQuery: any = ''): void {
 		if (this.selectedCountryId) {
 			this.universitiesService
-				.geUniversitiesList({ name: searchQuery?.data?.term }, this.selectedCountryId, 'jobseeker')
+				.geUniversitiesList(
+					{ name: searchQuery?.data?.term },
+					this.selectedCountryId,
+					DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+				)
 				.subscribe((data: any) => {
-					// this.fillUniversitiesList(data.docs);
 					this.fillDropDownOptions(data.docs, 'universityOrSchool');
 				});
 		}
@@ -263,5 +254,9 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 	// check if should show the field based on the backend
 	checkFieldAvailable(fieldName: string): number {
 		return this.fieldsList.filter((field: any) => field.name === fieldName).length;
+	}
+
+	dateUpdated(event: any): void {
+		this.endDate.validation = { min: event.date };
 	}
 }
