@@ -20,7 +20,7 @@ export class ProfileBaseComponent implements OnInit {
 		scrollable: true,
 		size: 'xl',
 		animation: true,
-		windowClass: 'modal-dialog-scrollable',
+		windowClass: 'modal-dialog-scrollable w-100',
 	};
 	sectionData = {};
 	modalContent: any;
@@ -30,10 +30,13 @@ export class ProfileBaseComponent implements OnInit {
 		[this.sectionExisted, this.schema] = checkSectionIfExisted(this.schema, this.fields);
 	}
 
-	openModal(content: any, type: string): void {
+	openModal(content: any, type: string, fields: any[] = []): void {
 		if (this.fields) {
 			const modal = this.modalService.open(content, this.modalOptions);
 			modal.componentInstance.sectionData = { value: this.fields[type] };
+			if (modal.componentInstance.fields) {
+				modal.componentInstance.fields = fields;
+			}
 			modal.result.then(
 				result => {
 					if (result) {

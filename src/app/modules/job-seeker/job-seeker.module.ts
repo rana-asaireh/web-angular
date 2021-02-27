@@ -39,6 +39,7 @@ import { VisualInformationFormComponent } from './complete-registration-form/pro
 import { FieldsFilterPipe } from './profile/pipe/fields-filter.pipe';
 import { FieldParserPipe } from './profile/pipe/field-parser.pipe';
 import { SkillsModalComponent } from './profile/profile-components/skills/skills-modal/skills-modal.component';
+import { EducationModalComponent } from './profile/profile-components/education/education-modal/education-modal.component';
 
 @NgModule({
 	declarations: [
@@ -75,6 +76,7 @@ import { SkillsModalComponent } from './profile/profile-components/skills/skills
 		FieldsFilterPipe,
 		FieldParserPipe,
 		SkillsModalComponent,
+		EducationModalComponent,
 	],
 	imports: [CommonModule, JobSeekerRoutingModule, SharedModule, ReactiveFormsModule, NgbModule],
 	providers: [AgePipe],

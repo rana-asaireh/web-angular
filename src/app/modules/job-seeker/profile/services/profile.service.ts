@@ -1,3 +1,4 @@
+import { YearMonthDay } from '@shared/utilities/dates';
 import { apiPaths } from '@shared/api-paths';
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
@@ -14,27 +15,6 @@ export class ProfileService {
 		return this.http.get(`${apiPaths.jobSeeker.profile}`).pipe(
 			map((result: any) => {
 				return result;
-				// TODO: code below kept for the update fields tickets
-				// result.steps?.map((step: any) => {
-				// 	step.sections.map((section: {name: '' ,fields: any}) => {
-				// 		if (section.fields.length) {
-				// 			section.fields?.map((field: any) => {
-				// 				if (field) {
-				// 					const name = Object.keys(field)[0];
-				// 					const value = Object.values(field)[0];
-				// 					if (name && value && this.result) {
-				// 						this.result[name] = value;
-				// 					}
-				// 				}
-				// 			})
-				// 		} else {
-				// 			const name = Object.keys(section.fields)[0];
-				// 			const value = Object.values(section.fields)[0];
-				// 			this.result[name] = value;
-				// 		}
-				// 	});
-				// });
-				// return this.result;
 			}),
 		);
 	}
@@ -46,5 +26,15 @@ export class ProfileService {
 	// submit skills modal data
 	submitSkills(data: {}): Observable<any> {
 		return this.http.put(apiPaths.jobSeeker.submitSkills, data);
+	}
+
+	// submit education modal data
+	submitEducation(data: { education_information: any[] }): Observable<any> {
+		data.education_information = data.education_information.map((education: any) => {
+			education.start_date = YearMonthDay(education.start_date);
+			education.end_date = YearMonthDay(education.end_date);
+			return education;
+		});
+		return this.http.put(apiPaths.jobSeeker.educationInformation, data);
 	}
 }

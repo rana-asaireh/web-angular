@@ -377,7 +377,9 @@
         "tags": "#Tags",
         "video_profile": "Video Profile",
         "age": "age",
-        "skills_update_success": "skills updated successfully"
+        "skills_update_success": "skills updated successfully",
+        "education_update_success": "Education updated successfully",
+        "years": "Years"
     }
     ,
 	"others": {

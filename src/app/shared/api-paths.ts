@@ -184,6 +184,7 @@ export const apiPaths = {
 		submitProfileStepData: environment.apiPath + '/job-seeker/complete-registration/',
 		profile: environment.apiPath + '/job-seeker/profile/',
 		submitSkills: `${environment.apiPath}/job-seeker/skills/`,
+		educationInformation: `${environment.apiPath}/job-seeker/education-information/`,
 	},
 	files: {
 		upload: environment.apiPath + '/files/',

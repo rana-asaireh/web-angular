@@ -45,6 +45,7 @@ import { EditorComponent } from './components/editor/editor.component';
 import { WizardNumberComponent } from './components/wizard-number/wizard-number.component';
 import { DegreeLevelComponent } from './components/degree-level/degree-level.component';
 import { AgePipe } from './pipes/age.pipe';
+import { PeriodPipe } from './pipes/period.pipe';
 
 const components = [
 	TextBoxComponent,
@@ -79,10 +80,11 @@ const components = [
 	EditorComponent,
 	HeaderComponent,
 	AgePipe,
+	PeriodPipe,
 ];
 
 @NgModule({
-	declarations: [components, WizardNumberComponent, DegreeLevelComponent, AgePipe],
+	declarations: [components, WizardNumberComponent, DegreeLevelComponent, AgePipe, PeriodPipe],
 	imports: [
 		CommonModule,
 		FormsModule,
