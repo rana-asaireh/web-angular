@@ -376,7 +376,8 @@
         "summary": "Summary",
         "tags": "#Tags",
         "video_profile": "Video Profile",
-        "age": "age"
+        "age": "age",
+        "skills_update_success": "skills updated successfully"
     }
     ,
 	"others": {

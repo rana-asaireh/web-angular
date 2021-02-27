@@ -183,6 +183,7 @@ export const apiPaths = {
 		getCompleteSignupValues: environment.apiPath + '/job-seeker/get-job-seeker-data',
 		submitProfileStepData: environment.apiPath + '/job-seeker/complete-registration/',
 		profile: environment.apiPath + '/job-seeker/profile/',
+		submitSkills: `${environment.apiPath}/job-seeker/skills/`,
 	},
 	files: {
 		upload: environment.apiPath + '/files/',

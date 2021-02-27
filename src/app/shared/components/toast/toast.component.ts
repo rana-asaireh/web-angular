@@ -15,7 +15,7 @@ import { ToastService } from '../../services/toast/toast.service';
 				<ng-template [ngTemplateOutlet]="toast.textOrTpl"></ng-template>
 			</ng-template>
 
-			<ng-template #text>{{ toast.textOrTpl }}</ng-template>
+			<ng-template #text>{{ toast.textOrTpl | translate }}</ng-template>
 		</ngb-toast>
 	`,
 	// host: { '[class.ngb-toasts]': 'true' },

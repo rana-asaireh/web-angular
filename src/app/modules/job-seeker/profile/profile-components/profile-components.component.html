@@ -12,7 +12,7 @@
 
 <div class="d-flex flex-column flex-md-row mt-3" *ngIf="fields">
 	<div class="col-12 col-lg-4 col-xl-3 p-0">
-		<hyr-skills [fields]="fields"></hyr-skills>
+		<hyr-skills [fields]="fields" (sectionUpdated)="sectionUpdated($event)"></hyr-skills>
 	</div>
 	<div class="col-12 col-lg-8 col-xl-9 p-0 px-lg-3">
 		<div>

@@ -3,6 +3,7 @@ import { ProfileService } from './../../services/profile.service';
 import { Component, OnInit } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { WorkExperience } from '@shared/models/profile.model';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
 	selector: 'hyr-general-information',
@@ -23,8 +24,8 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 	currentWorkExpereince: WorkExperience | undefined;
 	profileImage: any;
 
-	constructor(private profileService: ProfileService, private sanitizer: DomSanitizer) {
-		super();
+	constructor(private profileService: ProfileService, private sanitizer: DomSanitizer, modalService: NgbModal) {
+		super(modalService);
 	}
 
 	ngOnInit(): void {

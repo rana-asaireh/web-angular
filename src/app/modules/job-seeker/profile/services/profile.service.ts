@@ -42,4 +42,9 @@ export class ProfileService {
 	getFile(fileKey: string): Observable<any> {
 		return this.http.get(`${apiPaths.files.getFile.replace('{file_key}', fileKey)}`, { responseType: 'blob' });
 	}
+
+	// submit skills modal data
+	submitSkills(data: {}): Observable<any> {
+		return this.http.put(apiPaths.jobSeeker.submitSkills, data);
+	}
 }

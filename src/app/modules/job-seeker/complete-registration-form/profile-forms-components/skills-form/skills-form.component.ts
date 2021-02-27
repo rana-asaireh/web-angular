@@ -86,7 +86,7 @@ export class SkillsFormComponent implements OnInit, OnChanges {
 						this.skill?.options?.push({
 							id: this.skill?.options.length,
 							key: item.skill._id,
-							value: item.skill.name,
+							value: item.skill.job_seeker,
 						});
 
 						this.skillsList.push({ skill: item.skill._id, level: item.level });
@@ -121,7 +121,7 @@ export class SkillsFormComponent implements OnInit, OnChanges {
 			return {
 				id: index,
 				key: skill._id,
-				value: skill.name,
+				value: skill.job_seeker,
 			};
 		});
 	}
