@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { BasicDetails, JobPost, JobPostGETModel } from '@shared/models/job-post.model';
 import { Level } from '@shared/models/org-structure';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
-import { yearMonthDay } from '@shared/utilities/dates';
+import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { removeSpaces } from '@shared/utilities/string';
 
 @Injectable({
@@ -102,7 +102,7 @@ export class JobPostSubmitService {
 				approversFormGroup[
 					this.getLevelControlName('orgStructureLevelApprovers', approverUnit?.level as Level)
 				] || [];
-			unitApprovers.push(approver._id);
+			unitApprovers.push(approver.admins[0]._id);
 			approversFormGroup[
 				this.getLevelControlName('orgStructureLevelApprovers', approverUnit?.level as Level)
 			] = unitApprovers;
@@ -118,7 +118,7 @@ export class JobPostSubmitService {
 				hiringManagersFormGroup[
 					this.getLevelControlName('orgStructureLevelHiringManagers', hiringManagerUnit?.level as Level)
 				] || [];
-			unitHiringManagers.push(hiringManager._id);
+			unitHiringManagers.push(hiringManager.admins[0]._id);
 			hiringManagersFormGroup[
 				this.getLevelControlName('orgStructureLevelHiringManagers', hiringManagerUnit?.level as Level)
 			] = unitHiringManagers;
@@ -155,12 +155,12 @@ export class JobPostSubmitService {
 			minimumEducationItem: jobPost.extra_details.minimum_education,
 			experienceLevel: jobPost.extra_details.experience_level?._id,
 			experienceLevelItem: jobPost.extra_details.experience_level,
-			benefitsFormGroup: jobPost.extra_details.benefits?.reduce((acc: any, unit: any) => {
-				acc[unit._id] = true;
+			benefitsFormGroup: jobPost.extra_details.benefits?.reduce((acc: any, benefit: any) => {
+				acc[benefit._id] = true;
 				return acc;
 			}, {}),
-			jobStartDate: jobPost.extra_details.start_date,
-			jobExpiryDate: jobPost.extra_details.expiry_date,
+			jobStartDate: generateDateObject(jobPost.extra_details.start_date),
+			jobExpiryDate: generateDateObject(jobPost.extra_details.expiry_date),
 			yearsOfExperienceFrom: jobPost.extra_details.years_of_experience_from,
 			yearsOfExperienceTo: jobPost.extra_details.years_of_experience_to,
 			expectedMonthlySalaryFrom: jobPost.extra_details.expected_monthly_salary_from,
@@ -168,7 +168,7 @@ export class JobPostSubmitService {
 			internalHiring: jobPost.extra_details.internal_hiring,
 			jobDescription: jobPost.extra_details.job_description,
 			jobRequirements: jobPost.extra_details.job_requirements,
-			joiningDate: jobPost.extra_details.joining_date,
+			joiningDate: generateDateObject(jobPost.extra_details.joining_date),
 			immediately: jobPost.extra_details.immediately,
 			// preferable
 			skills: jobPost.preferable.skills?.map((unit: any) => unit._id),

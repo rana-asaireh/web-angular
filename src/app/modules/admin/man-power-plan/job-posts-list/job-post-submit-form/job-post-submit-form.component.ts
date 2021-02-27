@@ -36,6 +36,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 	@Input() formInitialValue: any = null;
 	@Input() orgStructureList: OrgStructure[] = [];
 	@Input() adminList: AdminsList | null = null;
+	@Input() recruitersList: AdminsList | null = null;
 
 	@Input() form: FormGroup = new FormGroup({});
 	title: InputBase<string> = new TextBox({
@@ -429,7 +430,6 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 	];
 
 	salaryScaleLevels: SalaryScaleLevel[] = [];
-	recruitersList: AdminsList | null = null;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -506,6 +506,9 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				this.ref.detectChanges();
 			}
 			this.form.patchValue(this.formInitialValue);
+		}
+		if (changes.recruitersList?.currentValue) {
+			this.setRecruitersInDropdown();
 		}
 	}
 
@@ -792,7 +795,9 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 			)
 			.subscribe(response => {
-				const benefitsControls = {};
+				const benefitsControls: {
+					[key: string]: FormControl;
+				} = {};
 				response.docs.forEach((benefit, index) => {
 					this.benefitsCheckBoxes.push(
 						new Checkbox({
@@ -811,6 +816,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 					benefitsControls[benefit._id] = this.inputsGeneratorService.generateFormControl(
 						this.benefitsCheckBoxes[index],
 					);
+					benefitsControls[benefit._id].setValue(this.formInitialValue?.benefitsFormGroup[benefit._id]);
 				});
 				this.form.addControl('benefitsFormGroup', this.formBuilder.group(benefitsControls));
 			});

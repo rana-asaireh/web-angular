@@ -27,6 +27,7 @@ export class JobPostSubmitComponent implements OnInit {
 	orgStructureList: OrgStructure[] = [];
 	loading = false;
 	admins: AdminsList | null = null;
+	recruitersList: AdminsList | null = null;
 	constructor(
 		public activeModal: NgbActiveModal,
 		private jobPostListService: JobPostListService,
@@ -47,6 +48,7 @@ export class JobPostSubmitComponent implements OnInit {
 		]).subscribe(([currentUserOrgStructures, admins]) => {
 			this.orgStructureList = currentUserOrgStructures;
 			this.admins = admins;
+			this.recruitersList = { ...admins };
 			// if id passed, then we are editing job post
 			if (this.id) {
 				this.isFullDetails = true;
@@ -60,11 +62,7 @@ export class JobPostSubmitComponent implements OnInit {
 	closeModal(): void {
 		this.form.markAllAsTouched();
 		if (this.form.valid) {
-			if (this.id) {
-				// update
-			} else {
-				this.createJobPost();
-			}
+			this.createJobPost();
 		}
 	}
 
@@ -97,33 +95,64 @@ export class JobPostSubmitComponent implements OnInit {
 			});
 
 			if (this.isFullDetails) {
-				this.jobPostListService
-					.createWithFullDetails(
-						this.jobPostSubmitService.fromFormModelToAPIModel(
-							formData,
-							levelsApprovers,
-							hiringManagers,
-						) as JobPost,
-					)
-					.subscribe(
-						() => {
-							this.toastService.show('man_power_plan.create_successful', {
-								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
-							});
-							this.activeModal.close();
-						},
-						error => {
-							this.toastService.show(error?.error?.message, {
-								classname: 'bg-danger text-light',
-								delay: TOAST_DEFAULT_DELAY,
-							});
-							this.loading = false;
-						},
-						() => {
-							this.loading = false;
-						},
-					);
+				if (this.id) {
+					this.jobPostListService
+						.update(
+							this.id,
+							this.jobPostSubmitService.fromFormModelToAPIModel(
+								formData,
+								levelsApprovers,
+								hiringManagers,
+							) as JobPost,
+						)
+						.subscribe(
+							() => {
+								this.toastService.show('man_power_plan.update_successful', {
+									classname: 'bg-success text-light',
+									delay: TOAST_DEFAULT_DELAY,
+								});
+								this.activeModal.close();
+							},
+							error => {
+								this.toastService.show(error?.error?.message, {
+									classname: 'bg-danger text-light',
+									delay: TOAST_DEFAULT_DELAY,
+								});
+								this.loading = false;
+							},
+							() => {
+								this.loading = false;
+							},
+						);
+				} else {
+					this.jobPostListService
+						.createWithFullDetails(
+							this.jobPostSubmitService.fromFormModelToAPIModel(
+								formData,
+								levelsApprovers,
+								hiringManagers,
+							) as JobPost,
+						)
+						.subscribe(
+							() => {
+								this.toastService.show('man_power_plan.create_successful', {
+									classname: 'bg-success text-light',
+									delay: TOAST_DEFAULT_DELAY,
+								});
+								this.activeModal.close();
+							},
+							error => {
+								this.toastService.show(error?.error?.message, {
+									classname: 'bg-danger text-light',
+									delay: TOAST_DEFAULT_DELAY,
+								});
+								this.loading = false;
+							},
+							() => {
+								this.loading = false;
+							},
+						);
+				}
 			} else {
 				this.jobPostListService
 					.createWithBasicDetails(
