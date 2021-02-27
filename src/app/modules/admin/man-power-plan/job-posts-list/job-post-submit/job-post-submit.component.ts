@@ -9,6 +9,9 @@ import { JobPostListService } from '../job-post-list.service';
 import { JobPostSubmitService } from './job-post-submit.service';
 import { jobPostMock } from '../mock_data';
 import { OrgStructure, Unit } from '@shared/models/org-structure';
+import { combineLatest } from 'rxjs';
+import { OrgStructureUnitsService } from '../../../org-structure/org-structure-units/services/org-structure-units.service';
+import { AdminsList } from '@shared/models/admin.model';
 
 @Component({
 	selector: 'hyr-job-post-submit',
@@ -22,14 +25,15 @@ export class JobPostSubmitComponent implements OnInit {
 	isFullDetails = false;
 	form: FormGroup = new FormGroup({});
 	orgStructureList: OrgStructure[] = [];
-
 	loading = false;
+	admins: AdminsList | null = null;
 	constructor(
 		public activeModal: NgbActiveModal,
 		private jobPostListService: JobPostListService,
 		private toastService: ToastService,
 		private jobPostSubmitService: JobPostSubmitService,
 		private orgStructureService: OrgStructureService,
+		private orgStructureUnitsService: OrgStructureUnitsService,
 	) {}
 
 	ngOnInit(): void {
@@ -37,8 +41,12 @@ export class JobPostSubmitComponent implements OnInit {
 	}
 
 	loadData(): void {
-		this.orgStructureService.getCurrentUserOrgStructures().subscribe(list => {
-			this.orgStructureList = list;
+		combineLatest([
+			this.orgStructureService.getCurrentUserOrgStructures(),
+			this.orgStructureUnitsService.getAdmins(1000),
+		]).subscribe(([currentUserOrgStructures, admins]) => {
+			this.orgStructureList = currentUserOrgStructures;
+			this.admins = admins;
 			// if id passed, then we are editing job post
 			if (this.id) {
 				this.isFullDetails = true;

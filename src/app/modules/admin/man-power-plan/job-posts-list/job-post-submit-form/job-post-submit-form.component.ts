@@ -23,7 +23,6 @@ import { SkillsService } from 'src/app/modules/admin/dropdown-values/skills/skil
 import { VisaStatusesService } from 'src/app/modules/admin/dropdown-values/visa-status/visa-statuses.service';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { apiPaths } from '@shared/api-paths';
-import { OrgStructureUnitsService } from '../../../org-structure/org-structure-units/services/org-structure-units.service';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { Country } from 'ngx-intl-tel-input/lib/model/country.model';
 import { JobPostSubmitService } from '../job-post-submit/job-post-submit.service';
@@ -36,6 +35,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 	@Input() isFullDetails = false;
 	@Input() formInitialValue: any = null;
 	@Input() orgStructureList: OrgStructure[] = [];
+	@Input() adminList: AdminsList | null = null;
 
 	@Input() form: FormGroup = new FormGroup({});
 	title: InputBase<string> = new TextBox({
@@ -429,7 +429,6 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 	];
 
 	salaryScaleLevels: SalaryScaleLevel[] = [];
-	adminList: AdminsList | null = null;
 	recruitersList: AdminsList | null = null;
 
 	constructor(
@@ -451,7 +450,6 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		private inputsGeneratorService: InputsGeneratorService,
 		private listService: ListService,
 		private formBuilder: FormBuilder,
-		private orgStructureUnitsService: OrgStructureUnitsService,
 	) {}
 
 	ngOnInit(): void {
@@ -473,12 +471,6 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				};
 			});
 		}
-		this.orgStructureUnitsService.getAdmins(1000).subscribe(adminList => {
-			// TODO: this list should be loaded from recruiters only api
-			this.recruitersList = { ...adminList };
-			this.adminList = adminList;
-		});
-
 		// load dropdown values
 		this.loadCountries('countryOfTheJob');
 		this.loadCountries('country');
@@ -507,14 +499,8 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				};
 			});
 		}
-		if (changes.adminList?.currentValue) {
-			this.addLevelApproversFormGroup();
-		}
-		if (changes.recruitersList?.currentValue) {
-			this.setRecruitersInDropdown();
-		}
 		if (changes.formInitialValue?.currentValue) {
-			if (this.formInitialValue.orgStructure) {
+			if (this.formInitialValue.orgStructure && this.adminList?.docs?.length) {
 				this.form.get('orgStructure')?.setValue(this.formInitialValue.orgStructure);
 				this.onOrgStructureChange({ id: this.formInitialValue.orgStructure });
 				this.ref.detectChanges();
@@ -914,5 +900,9 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 	}
 	get jobRequirements(): AbstractControl {
 		return this.form.controls.jobRequirements;
+	}
+
+	get orgStructureControl(): AbstractControl {
+		return this.form.controls.orgStructure;
 	}
 }
