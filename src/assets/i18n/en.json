@@ -379,7 +379,9 @@
         "age": "age",
         "skills_update_success": "skills updated successfully",
         "education_update_success": "Education updated successfully",
-        "years": "Years"
+        "work_experiences_update_success": "Work experiences updated successfully",
+        "years": "Years",
+        "months": "Months"
     }
     ,
 	"others": {

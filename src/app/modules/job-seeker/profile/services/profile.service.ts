@@ -37,4 +37,14 @@ export class ProfileService {
 		});
 		return this.http.put(apiPaths.jobSeeker.educationInformation, data);
 	}
+
+	// submit work experiences modal data
+	submitWorkExpereiences(data: { work_experiences: any[] }): Observable<any> {
+		data.work_experiences = data.work_experiences.map((experience: any) => {
+			experience.start_date = YearMonthDay(experience.start_date);
+			experience.end_date = YearMonthDay(experience.end_date);
+			return experience;
+		});
+		return this.http.put(apiPaths.jobSeeker.workExperiences, data);
+	}
 }

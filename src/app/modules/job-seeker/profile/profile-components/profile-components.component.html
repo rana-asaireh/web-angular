@@ -23,7 +23,7 @@
 				<hyr-personal-information [fields]="fields"></hyr-personal-information>
 			</div>
 			<div>
-				<hyr-work-experience [fields]="fields"></hyr-work-experience>
+				<hyr-work-experience [fields]="fields" (sectionUpdated)="sectionUpdated($event)"></hyr-work-experience>
 			</div>
 			<div>
 				<hyr-education [fields]="fields" (sectionUpdated)="sectionUpdated($event)"></hyr-education>

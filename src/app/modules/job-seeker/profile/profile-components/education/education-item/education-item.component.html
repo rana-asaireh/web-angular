@@ -8,11 +8,12 @@
 		<span class="text-body-color">{{ field.city.job_seeker }}, {{ field.country.job_seeker }}</span>
 		<span class="text-body-color"
 			>{{ field.start_date | date: 'mediumDate' }} {{ field.currently_studying ? '' : ' - ' }}
-			{{ field.currently_studying ? '' : (field.end_date | date: 'mediumDate') }} ({{
-				field | period: (field.currently_studying ? true : false)
-			}}
-			{{ 'job_seeker.years' | translate }})</span
-		>
+			{{ field.currently_studying ? '' : (field.end_date | date: 'mediumDate') }}
+			(<span *ngFor="let sec of field | period: (field.currently_studying ? true : false)">
+				{{ sec | translate }} </span
+			>)
+		</span>
+
 		<span class="text-body-color">{{ 'job_seeker.profile_grade' | translate: field }}</span>
 	</div>
 	<div class="col-4 d-flex justify-content-end">
