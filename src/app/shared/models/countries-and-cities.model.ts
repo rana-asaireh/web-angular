@@ -7,8 +7,11 @@ export interface FilterOptions {
 	limit?: number;
 }
 export interface Country {
-	name: string;
+	name?: string;
+	job_post?: string;
+	job_seeker?: string;
 	_id: string;
+	deleted?: boolean;
 }
 export interface CountriesList {
 	docs: Country[];

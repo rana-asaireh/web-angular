@@ -7,15 +7,13 @@
 	<hyr-job-post-submit-form
 		[form]="form"
 		[orgStructureList]="orgStructureList"
-		[adminList]="adminList"
-		[recruitersList]="recruiters"
 		[isFullDetails]="isFullDetails"
 		[formInitialValue]="formInitialValue"
 	></hyr-job-post-submit-form>
 	<div class="d-flex w-100 my-4 justify-content-center" *ngIf="!isFullDetails">
 		<hyr-button
-			classes="w-100"
-			classes="btn btn-outline-primary w-100"
+			class="w-100"
+			classes="btn-outline-primary w-100"
 			label="man_power_plan.see_full_details"
 			(clicked)="seeFullDetails()"
 		></hyr-button>
@@ -24,7 +22,7 @@
 <div class="modal-footer justify-content-center border-0 py-3">
 	<hyr-button
 		type="button"
-		classes="btn btn-outline-primary"
+		classes="btn-outline-primary"
 		(clicked)="activeModal.dismiss(false)"
 		label="others.cancel"
 	>
@@ -34,7 +32,7 @@
 		ngbAutofocus
 		classes="btn btn-primary"
 		(clicked)="closeModal()"
-		label="others.ok"
+		label="man_power_plan.save_job"
 		[loading]="loading"
 	>
 	</hyr-button>

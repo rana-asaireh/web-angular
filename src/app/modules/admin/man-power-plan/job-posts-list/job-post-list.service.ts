@@ -1,10 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
-import { BasicDetails } from '@shared/models/job-post.model';
-import { Level } from '@shared/models/org-structure';
-import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
-import { removeSpaces } from '@shared/utilities/string';
+import { BasicDetails, JobPost } from '@shared/models/job-post.model';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 
@@ -14,15 +11,11 @@ import { map } from 'rxjs/operators';
 export class JobPostListService {
 	constructor(private http: HttpClient) {}
 
-	getLevelControlName(prefix: string, level: SalaryScaleLevel | Level): string {
-		return prefix + removeSpaces(level.name) + level.order;
-	}
-
 	createWithBasicDetails(data: BasicDetails): Observable<any> {
 		return this.http.post(`${apiPaths.admin.jobPosting.createWithBasicDetails}`, data);
 	}
 
-	createWithFullDetails(data: BasicDetails): Observable<any> {
+	createWithFullDetails(data: JobPost): Observable<any> {
 		return this.http.post(`${apiPaths.admin.jobPosting.createWithFullDetails}`, data);
 	}
 

@@ -1,13 +1,11 @@
 import { User } from './user.model';
 
 export interface Level {
-	units: Unit[];
+	units: Unit[] | string[];
 	_id: string;
 	name: string;
 	order: number;
-	__v: number;
-	createdAt: Date;
-	updatedAt: Date;
+	createdAt?: string;
 	org_structure: string;
 }
 
@@ -18,9 +16,7 @@ export interface OrgStructure {
 	name: string;
 	levels: Level[];
 	created_by?: string;
-	createdAt?: Date;
-	updatedAt?: Date;
-	__v?: number;
+	createdAt?: string;
 }
 
 export interface OrgStructureDocs {
@@ -55,8 +51,8 @@ export interface HiringManager {
 	name: string;
 	levels: Level[];
 	created_by?: string;
-	createdAt?: Date;
-	updatedAt?: Date;
+	createdAt?: string;
+	upstringdAt?: string;
 	__v?: number;
 }
 

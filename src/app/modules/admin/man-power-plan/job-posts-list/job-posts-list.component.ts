@@ -9,6 +9,7 @@ import { OrgStructure } from '@shared/models/org-structure';
 import { OrgStructureService } from '../../org-structure/service/org-structure.service';
 import { JobPostListService } from './job-post-list.service';
 import { JobPostSubmitComponent } from './job-post-submit/job-post-submit.component';
+import { jobPostMock } from './mock_data';
 
 @Component({
 	selector: 'hyr-job-posts-list',
@@ -19,7 +20,7 @@ export class JobPostsListComponent implements OnInit {
 	@ViewChild('nav') ngbNav: any;
 	activeTab = 'budgeted_vacancies';
 	posts: any[] = [];
-	jopPostModalReference: NgbModalRef | null = null;
+	jobPostModalReference: NgbModalRef | null = null;
 	filterSections: any[] = [];
 	userOrgStructures: OrgStructure[] = [];
 	form: FormGroup = new FormGroup({});
@@ -39,8 +40,9 @@ export class JobPostsListComponent implements OnInit {
 	ngOnInit(): void {
 		this.activatedRoute.queryParams.subscribe(params => {
 			// if this.jopPostModalReference then do not open again, its already opened
-			if (params['jop-post-popup'] && !this.jopPostModalReference) {
-				this.openJobPostSubmit();
+			if (params['jop-post-popup'] && !this.jobPostModalReference) {
+				// TODO: pass id of the job post
+				this.openJobPostSubmit(jobPostMock._id);
 			}
 		});
 
@@ -49,43 +51,32 @@ export class JobPostsListComponent implements OnInit {
 
 	loadPosts(): void {}
 
-	openJobPostSubmit(): void {
-		this.jopPostModalReference = this.modalService.open(JobPostSubmitComponent, { size: 'xl' });
+	openJobPostSubmit(id?: string): void {
+		this.jobPostModalReference = this.modalService.open(JobPostSubmitComponent, {
+			size: 'xl',
+			windowClass: 'jop-post-modal',
+		});
 		this.router.navigate([], {
 			relativeTo: this.activatedRoute,
 			queryParams: { 'jop-post-popup': true },
 			queryParamsHandling: 'merge',
 		});
-		// here we need to listen when full details clicked, so we close the old popup with xl size, and reopen it with full size and isFullDetails = true
-		this.jopPostModalReference.componentInstance.fullDetailsOpened.subscribe((formData: any) => {
-			// save already entered form data to show them in the FullDetails mode
-			this.jopPostModalReference?.close();
-			this.jopPostModalReference = this.modalService.open(JobPostSubmitComponent, { size: 'w-full' });
-			this.jopPostModalReference.componentInstance.isFullDetails = true;
-
-			this.jopPostModalReference.shown.subscribe(() => {
-				this.router.navigate([], {
-					relativeTo: this.activatedRoute,
-					queryParams: { 'jop-post-full-details': true },
-					queryParamsHandling: 'merge',
-				});
-				if (this.jopPostModalReference) {
-					this.jopPostModalReference.componentInstance.formInitialValue = formData;
-				}
-			});
-			this.jopPostModalReference.result.then(
-				() => {
-					this.loadPosts();
-					// clear rout parmas, as the popup is no longer open
-					this.clearRouteParameters('jop-post-full-details');
-				},
-				() => {
-					// clear rout parmas, as the popup is no longer open
-					this.clearRouteParameters('jop-post-full-details');
-				},
-			);
+		// here we need to listen when full details clicked
+		this.jobPostModalReference.componentInstance.fullDetailsOpened.subscribe(() => {
+			this.makeModalFullWidth();
 		});
-		this.jopPostModalReference.result.then(
+
+		// TODO: use id instead of jobPostMock._id
+		console.log(id);
+		this.jobPostModalReference.componentInstance.id = jobPostMock._id;
+
+		if (jobPostMock._id) {
+			this.jobPostModalReference.shown.subscribe(() => {
+				this.makeModalFullWidth();
+			});
+		}
+
+		this.jobPostModalReference.result.then(
 			() => {
 				this.loadPosts();
 				// clear rout parmas, as the popup is no longer open
@@ -96,6 +87,12 @@ export class JobPostsListComponent implements OnInit {
 				this.clearRouteParameters('jop-post-popup');
 			},
 		);
+	}
+
+	makeModalFullWidth(): void {
+		// i have to do so, there is no way to change modal size after creating it
+		const modalWindowElement = document.querySelector('.jop-post-modal')?.querySelector("[role='document']");
+		modalWindowElement?.classList.add('modal-w-full');
 	}
 
 	clearRouteParameters(params: string): void {
@@ -123,11 +120,20 @@ export class JobPostsListComponent implements OnInit {
 							value: value.name,
 						};
 					}),
+					config: {
+						hideTopLabel: true,
+					},
 				});
 				this.form.addControl(
 					'orgStructDropdown',
 					this.inputsGeneratorService.generateFormControl(this.orgStructDropdown),
 				);
+				setTimeout(() => {
+					this.form.controls.orgStructDropdown.patchValue(this.userOrgStructures[0]._id);
+					this.orgStructureChange({
+						id: this.userOrgStructures[0]._id,
+					});
+				});
 			},
 			(error: any) => {
 				console.log(error);

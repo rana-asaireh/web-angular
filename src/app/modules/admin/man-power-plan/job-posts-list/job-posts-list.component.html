@@ -11,11 +11,13 @@
 					></hyr-left-side-filter>
 					<div class="d-flex flex-column flex-grow-1">
 						<div class="w-100 pb-4 border-bottom d-flex justify-content-end">
-							<hyr-form-input
-								[input]="orgStructDropdown"
-								[form]="form"
-								(dropdownChanged)="orgStructureChange($event)"
-							></hyr-form-input>
+							<div class="mx-3">
+								<hyr-form-input
+									[input]="orgStructDropdown"
+									[form]="form"
+									(dropdownChanged)="orgStructureChange($event)"
+								></hyr-form-input>
+							</div>
 							<hyr-button
 								classes="btn btn-primary"
 								label="man_power_plan.add_budgeted_vacancies"

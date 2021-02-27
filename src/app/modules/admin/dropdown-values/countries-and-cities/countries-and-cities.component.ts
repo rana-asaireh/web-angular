@@ -13,6 +13,7 @@ import { CitiesList, CountriesList, Country } from '@shared/models/countries-and
 import { DropdownValuesPopupService } from '../popups/popup.service';
 import { CountriesAndCitiesService } from './countries-and-cities.service';
 import { UniversitiesService } from '../universities/universities.service';
+import { Observable } from 'rxjs';
 
 @Component({
 	selector: 'hyr-countries-and-cities',
@@ -106,7 +107,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 	loadCountyCities(): void {
 		if (this.selectedCountry) {
 			this.loading = true;
-			let observable;
+			let observable: Observable<CountriesList>;
 			if (this.isUniversity) {
 				observable = this.universitiesService.geUniversitiesList(
 					{
@@ -153,7 +154,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 	changeCitiesPage(event: any): void {
 		if (this.selectedCountry) {
 			this.loading = true;
-			let observable;
+			let observable: Observable<CountriesList>;
 			if (this.isUniversity) {
 				observable = this.universitiesService.geUniversitiesList(
 					{ page: event, name: this.citySearchQuery.name, status: this.citySearchQuery.status },

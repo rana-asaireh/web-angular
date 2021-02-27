@@ -8,17 +8,10 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { JobPostSubmitFormComponent } from './job-posts-list/job-post-submit-form/job-post-submit-form.component';
 import { JobPostSubmitComponent } from './job-posts-list/job-post-submit/job-post-submit.component';
 import { ReactiveFormsModule } from '@angular/forms';
-import { ExtraDetailsFieldsComponent } from './job-posts-list/job-post-submit-form/extra-details-fields/extra-details-fields.component';
 import { JobPostFieldComponent } from './job-posts-list/job-post-submit-form/job-post-field/job-post-field.component';
 
 @NgModule({
-	declarations: [
-		JobPostsListComponent,
-		JobPostSubmitFormComponent,
-		JobPostSubmitComponent,
-		ExtraDetailsFieldsComponent,
-		JobPostFieldComponent,
-	],
+	declarations: [JobPostsListComponent, JobPostSubmitFormComponent, JobPostSubmitComponent, JobPostFieldComponent],
 	imports: [CommonModule, ManPowerPlanRoutingModule, SharedModule, NgbModule, ReactiveFormsModule],
 })
 export class ManPowerPlanModule {}

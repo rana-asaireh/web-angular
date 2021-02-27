@@ -1,14 +1,18 @@
 import { FilterStatusOptions } from './dropdown-values.model';
 
 export interface ExperienceLevel {
-	deleted: boolean;
-	_id: string;
-	name: string;
-	order: number;
-	type: string;
-	__v: number;
-	createdAt: Date;
-	updatedAt: Date;
+	deleted?: boolean;
+	_id?: string;
+	name?: string;
+	job_post?: string;
+	job_seeker?: string;
+	order?: number;
+	type?: string;
+	__v?: number;
+	createdAt?: string;
+	updatedAt?: string;
+	experience_from?: number;
+	experience_to?: number;
 }
 
 export interface ExperienceLevelsList {
