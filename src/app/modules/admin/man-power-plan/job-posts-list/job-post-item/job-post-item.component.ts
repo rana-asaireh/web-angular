@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -14,6 +14,7 @@ export class JobPostItemComponent implements OnInit {
 	@Input() jobPost!: JobPost;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() editable = true;
+	@Output() editJobPostItem: EventEmitter<JobPost> = new EventEmitter();
 	selectCheckbox: any = {};
 	constructor(private inputsGenerator: InputsGeneratorService) {}
 

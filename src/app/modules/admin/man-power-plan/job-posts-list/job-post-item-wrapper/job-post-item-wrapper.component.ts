@@ -23,6 +23,8 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	@Input() type = '';
 	@Input() events: Observable<void> | undefined;
 	@Output() addBudgetedVacanciesClicked = new EventEmitter<any>();
+	@Output() editJobPostItem: EventEmitter<JobPost> = new EventEmitter();
+
 	private reloadSubscription: Subscription | undefined;
 	jobPosts: JobPost[] = [];
 	pagination: Pagination = PAGINATION_INITIALS;
