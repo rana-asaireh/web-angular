@@ -359,7 +359,7 @@
 		"approver": "الموافق",
 		"current_requisition_status": "حالة الطلب",
 		"no_of_vacancies_closed": "عدد الوظائف المغلقة",
-    	"no_of_vacancies_remaining": "عدد الوظائف المتبقية",
+		"no_of_vacancies_remaining": "عدد الوظائف المتبقية",
 		"reason_for_rejection": "سبب الرفض؟",
 		"request_again": "اطلب مرة أخرى",
 		"sent": "مرسَل",
@@ -371,6 +371,6 @@
 		"reject_job": "رفض",
 		"cancel_job": "إلغاء",
 		"put_on_hold": "ضع على الانتظار",
-		"publish_job": "نشر"
+		"publish_job": "نشر",
 	}
 }

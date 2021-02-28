@@ -12,6 +12,7 @@ import { JobPostSubmitService } from './job-post-submit.service';
 import { combineLatest } from 'rxjs';
 import { OrgStructureUnitsService } from '../../../org-structure/org-structure-units/services/org-structure-units.service';
 import { User } from '@shared/models/user.model';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-job-post-submit',
@@ -35,6 +36,7 @@ export class JobPostSubmitComponent implements OnInit {
 		private jobPostSubmitService: JobPostSubmitService,
 		private orgStructureService: OrgStructureService,
 		private orgStructureUnitsService: OrgStructureUnitsService,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -108,10 +110,13 @@ export class JobPostSubmitComponent implements OnInit {
 						)
 						.subscribe(
 							() => {
-								this.toastService.show('man_power_plan.update_successful', {
-									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
-								});
+								this.toastService.show(
+									this.translateService.instant('man_power_plan.update_successful'),
+									{
+										classname: 'bg-success text-light',
+										delay: TOAST_DEFAULT_DELAY,
+									},
+								);
 								this.activeModal.close();
 							},
 							error => {

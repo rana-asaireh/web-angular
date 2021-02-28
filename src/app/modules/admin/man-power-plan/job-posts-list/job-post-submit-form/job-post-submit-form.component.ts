@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
-import { AbstractControl, FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { AbstractControl, FormBuilder, FormControl, FormGroup, ValidationErrors } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
@@ -27,6 +27,7 @@ import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { Country } from 'ngx-intl-tel-input/lib/model/country.model';
 import { JobPostSubmitService } from '../job-post-submit/job-post-submit.service';
 import { User } from '@shared/models/user.model';
+import { JobPostFieldService } from './job-post-field/job-post-field.service';
 @Component({
 	selector: 'hyr-job-post-submit-form',
 	templateUrl: './job-post-submit-form.component.html',
@@ -451,6 +452,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		private inputsGeneratorService: InputsGeneratorService,
 		private listService: ListService,
 		private formBuilder: FormBuilder,
+		private jobPostFieldService: JobPostFieldService,
 	) {}
 
 	ngOnInit(): void {
@@ -507,6 +509,12 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				this.ref.detectChanges();
 			}
 			this.form.patchValue(this.formInitialValue);
+			[...this.jobPostFieldService.dropdownFields, ...this.jobPostFieldService.tagsFields].forEach(fieldName => {
+				const fieldObject = this.extraDetailsFields.find(field => field.key === fieldName);
+				if (fieldObject) {
+					this.checkIfOptionsContainItem(fieldObject.options || [], fieldName);
+				}
+			});
 		}
 		if (changes.recruitersList?.currentValue) {
 			this.setRecruitersInDropdown();
@@ -819,8 +827,25 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 					);
 					benefitsControls[benefit._id].setValue(this.formInitialValue?.benefitsFormGroup[benefit._id]);
 				});
-				this.form.addControl('benefitsFormGroup', this.formBuilder.group(benefitsControls));
+				this.form.addControl(
+					'benefitsFormGroup',
+					this.formBuilder.group(benefitsControls, {
+						validators: [this.benefitsValidator],
+					}),
+				);
 			});
+	}
+
+	benefitsValidator(group: FormGroup): ValidationErrors | null {
+		const anySelected = Object.keys(group.controls).some(controlKey => {
+			return group.controls[controlKey].value;
+		});
+		if (!anySelected) {
+			return {
+				required: true,
+			};
+		}
+		return null;
 	}
 
 	get benefitsFormGroup(): FormGroup {
@@ -845,14 +870,14 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				}),
 			);
 
-			// here we need to check if the form field has value, and make sure the item is exist on options, else we need to add it
 			this.checkIfOptionsContainItem(this.extraDetailsFields[fieldIndex].options || [], fieldName);
 		}
 	}
 
+	// here we need to check if the form field has value, and make sure the item is exist on options, else we need to add it
 	checkIfOptionsContainItem(options: any[], fieldName: string): void {
 		const fieldValue = this.form.value[fieldName];
-		if (fieldValue) {
+		if (fieldValue && this.formInitialValue) {
 			if (!options.find(item => fieldValue === item.key)) {
 				if (Array.isArray(fieldValue)) {
 					options.splice(

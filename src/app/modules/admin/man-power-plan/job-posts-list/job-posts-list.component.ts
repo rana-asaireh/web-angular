@@ -44,7 +44,7 @@ export class JobPostsListComponent implements OnInit {
 		});
 		this.router.navigate([], {
 			relativeTo: this.activatedRoute,
-			queryParams: { 'jop-post-popup': true },
+			queryParams: { 'jop-post-popup': true, 'jop-post-id': id },
 			queryParamsHandling: 'merge',
 		});
 		// here we need to listen when full details clicked
