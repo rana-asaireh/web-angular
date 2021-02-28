@@ -2,7 +2,7 @@ import { Component, Input, OnInit, OnChanges, SimpleChanges, ViewChild } from '@
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobPostListService } from '../../job-post-list.service';
-import { FIXED_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { Actions } from './actions';
@@ -16,25 +16,14 @@ import { JobPost } from '@shared/models/job-post-item.model';
 export class InfoSectionComponent implements OnInit, OnChanges {
 	@ViewChild('details') details: any;
 	@Input() type = '';
+	@Input() received = false;
 	@Input() jobPost!: JobPost;
 	recruiterStr = '';
 	hiringMgrStr = '';
-	action = '';
-	statuses = [
-		'Requested - Pending',
-		'Requested - Approved',
-		'Requested - Rejected',
-		'Requested - On Hold',
-		'Requested - Cancelled',
-		'Published - Active',
-		'Published - Expired',
-		'Published - On Hold',
-		'Published - Cancelled',
-	];
 	status = '';
 	statusTextArr: string[] = [];
 	statusClass = '';
-	actionsObj: any;
+	actionsObj!: Actions;
 	actions: any[] = [];
 
 	constructor(
@@ -59,8 +48,11 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 
 	init(): void {
 		this.getStatus();
-		this.actions = this.actionsObj.filterActions(this.status);
-		// this.getAction();
+		if (this.type === 'job_requisitions' && this.received) {
+			this.actions = this.actionsObj.getReceivedJobActions();
+		} else {
+			this.actions = this.actionsObj.filterActions(this.status);
+		}
 		this.styleStatus();
 	}
 
@@ -86,33 +78,6 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		this.hiringMgrStr = arr.join(', ');
 	}
 
-	getAction(): void {
-		if (this.status === 'Requested - Pending') {
-			this.action = '';
-		} else if (this.status === 'Requested - Approved' && (this.isAdmin() || this.isRecruiter())) {
-			this.action = 'Publish';
-		} else if (this.status === 'Requested - Rejected') {
-			this.action = 'Details';
-		} else if (
-			this.status === 'Requested - On Hold' &&
-			(this.isAdmin() || this.isHiringManager() || this.isRecruiter())
-		) {
-			this.action = 'Request Job';
-		} else if (this.status === 'Requested - Cancelled') {
-			this.action = 'Details';
-		} else if (this.status === 'Published - Active') {
-			this.action = '';
-		} else if (this.status === 'Published - Expired') {
-			this.action = '';
-		} else if (this.status === 'Published - On Hold') {
-			this.action = '';
-		} else if (this.status === 'Published - Cancelled') {
-			this.action = '';
-		} else if (this.isAdmin() || this.isHiringManager() || this.isRecruiter()) {
-			this.action = 'Request Job';
-		}
-	}
-
 	styleStatus(): void {
 		this.statusTextArr = this.status.split(' - ');
 		this.statusTextArr[0] = this.statusTextArr[0] + ' - ';
@@ -125,22 +90,6 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		} else {
 			this.statusClass = 'text-headings opacity-3';
 		}
-	}
-
-	isAdmin(): boolean {
-		return this.currentUserService.hasPermission(''); // to be changed
-	}
-
-	isHiringManager(): boolean {
-		return this.currentUserService.hasFixedRole(FIXED_ROLES[0].key);
-	}
-
-	isApprover(): boolean {
-		return this.currentUserService.hasFixedRole(FIXED_ROLES[4].key);
-	}
-
-	isRecruiter(): boolean {
-		return this.currentUserService.hasFixedRole(FIXED_ROLES[1].key);
 	}
 
 	actOnJob(action: string): void {

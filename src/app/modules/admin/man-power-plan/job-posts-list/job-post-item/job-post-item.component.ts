@@ -11,9 +11,9 @@ import { JobPost } from '@shared/models/job-post-item.model';
 })
 export class JobPostItemComponent implements OnInit {
 	@Input() type = '';
+	@Input() received = false;
 	@Input() jobPost!: JobPost;
 	@Input() form: FormGroup = new FormGroup({});
-	@Input() editable = true;
 	selectCheckbox: any = {};
 	constructor(private inputsGenerator: InputsGeneratorService) {}
 

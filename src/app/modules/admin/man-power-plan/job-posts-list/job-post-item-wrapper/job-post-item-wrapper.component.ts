@@ -39,6 +39,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		statuses: [],
 		date: { from: '', to: '' },
 	};
+	received = false;
 
 	jobRequisitionType = new Dropdown({
 		key: 'jobRequisitionType',
@@ -278,8 +279,12 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	}
 
 	jobRequisitionTypeChange(event: any): void {
+		this.received = false;
 		if (event.id === 'sent') {
 			this.loadPosts({ requested: true });
+		}
+		if (event.id === 'received') {
+			this.received = true;
 		}
 	}
 

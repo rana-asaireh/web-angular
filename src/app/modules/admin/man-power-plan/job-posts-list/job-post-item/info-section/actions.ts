@@ -37,7 +37,6 @@ export class Actions {
 				}
 			}
 		}
-		console.log(this.actions);
 		return this.actions;
 	}
 
@@ -84,6 +83,16 @@ export class Actions {
 			});
 		}
 		return filteredActions;
+	}
+
+	getReceivedJobActions(): any[] {
+		const arr = [];
+		const roles = this.userService.getUserRoles();
+		if (roles.indexOf('super_admin') > -1 || roles.indexOf('approver') > -1) {
+			arr.push(this.BudgetedVacanciesActions[2]); // approve
+			arr.push(this.BudgetedVacanciesActions[3]); // reject
+		}
+		return arr;
 	}
 
 	isAdmin(): boolean {
