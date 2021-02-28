@@ -33,7 +33,26 @@ export class ProfileBaseComponent implements OnInit {
 	openModal(content: any, type: string, fields: any[] = []): void {
 		if (this.fields) {
 			const modal = this.modalService.open(content, this.modalOptions);
-			modal.componentInstance.sectionData = { value: this.fields[type] };
+			if (this.fields[type]) {
+				modal.componentInstance.sectionData = { value: this.fields[type] };
+			} else {
+				if (this.fields) {
+					const values = fields
+						.map((field: any) => {
+							if (field && this.fields && this.fields[field.name]) {
+								return {
+									name: field.name,
+									value: this.fields[field.name],
+								};
+							}
+							return;
+						})
+						.filter((field: any) => {
+							return field !== undefined;
+						});
+					modal.componentInstance.sectionData = values;
+				}
+			}
 			if (modal.componentInstance.fields) {
 				modal.componentInstance.fields = fields;
 			}

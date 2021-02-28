@@ -28,6 +28,11 @@ export class ProfileService {
 		return this.http.put(apiPaths.jobSeeker.submitSkills, data);
 	}
 
+	// submit professional information modal data
+	submitProfessionalInformation(data: {}): Observable<any> {
+		return this.http.put(apiPaths.jobSeeker.professionalInformation, data);
+	}
+
 	// submit education modal data
 	submitEducation(data: { education_information: any[] }): Observable<any> {
 		data.education_information = data.education_information.map((education: any) => {
