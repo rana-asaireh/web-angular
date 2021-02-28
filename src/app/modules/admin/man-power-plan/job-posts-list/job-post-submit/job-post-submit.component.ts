@@ -9,7 +9,6 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { OrgStructureService } from '../../../org-structure/service/org-structure.service';
 import { JobPostListService } from '../job-post-list.service';
 import { JobPostSubmitService } from './job-post-submit.service';
-import { jobPostMock } from '../mock_data';
 import { combineLatest } from 'rxjs';
 import { OrgStructureUnitsService } from '../../../org-structure/org-structure-units/services/org-structure-units.service';
 import { User } from '@shared/models/user.model';
@@ -54,8 +53,9 @@ export class JobPostSubmitComponent implements OnInit {
 			if (this.id) {
 				this.isFullDetails = true;
 				// here we need to load job post data
-				// TODO: use real call
-				this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(jobPostMock);
+				this.jobPostSubmitService.getJobPost(this.id).subscribe(response => {
+					this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(response);
+				});
 			}
 		});
 	}

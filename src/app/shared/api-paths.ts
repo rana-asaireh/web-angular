@@ -198,6 +198,7 @@ export const apiPaths = {
 			update: `${environment.apiPath}/job-post/{job_post_id}`,
 			getStatuses: `${environment.apiPath}/job-post/statuses`,
 			getAll: `${environment.apiPath}/job-post`,
+			getItem: `${environment.apiPath}/job-post/{job_post_id}`,
 			action: `${environment.apiPath}/job-post/{id}/action/{action}`,
 		},
 	},

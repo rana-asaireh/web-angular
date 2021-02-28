@@ -37,7 +37,6 @@ export class Actions {
 				}
 			}
 		}
-		console.log(this.actions);
 		return this.actions;
 	}
 

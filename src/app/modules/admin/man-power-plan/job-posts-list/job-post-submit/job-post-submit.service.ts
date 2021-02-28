@@ -1,15 +1,22 @@
+import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { apiPaths } from '@shared/api-paths';
 import { BasicDetails, JobPost, JobPostGETModel } from '@shared/models/job-post.model';
 import { Level } from '@shared/models/org-structure';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { removeSpaces } from '@shared/utilities/string';
+import { Observable } from 'rxjs';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class JobPostSubmitService {
-	constructor() {}
+	constructor(private http: HttpClient) {}
+
+	getJobPost(id: string): Observable<JobPostGETModel> {
+		return this.http.get<JobPostGETModel>(apiPaths.admin.jobPosting.getItem.replace('{job_post_id}', id));
+	}
 
 	getLevelControlName(prefix: string, level: SalaryScaleLevel | Level): string {
 		return prefix + removeSpaces(level.name) + level.order;

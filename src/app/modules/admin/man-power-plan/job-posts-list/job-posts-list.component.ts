@@ -5,7 +5,6 @@ import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { OrgStructure } from '@shared/models/org-structure';
 import { Subject } from 'rxjs';
 import { JobPostSubmitComponent } from './job-post-submit/job-post-submit.component';
-import { jobPostMock } from './mock_data';
 
 @Component({
 	selector: 'hyr-job-posts-list',
@@ -31,8 +30,7 @@ export class JobPostsListComponent implements OnInit {
 		this.activatedRoute.queryParams.subscribe(params => {
 			// if this.jopPostModalReference then do not open again, its already opened
 			if (params['jop-post-popup'] && !this.jobPostModalReference) {
-				// TODO: pass id of the job post
-				this.openJobPostSubmit(jobPostMock._id);
+				this.openJobPostSubmit(params['jop-post-id']);
 			}
 		});
 	}
@@ -54,11 +52,9 @@ export class JobPostsListComponent implements OnInit {
 			this.makeModalFullWidth();
 		});
 
-		// TODO: use id instead of jobPostMock._id
-		console.log(id);
-		this.jobPostModalReference.componentInstance.id = jobPostMock._id;
+		this.jobPostModalReference.componentInstance.id = id;
 
-		if (jobPostMock._id) {
+		if (id) {
 			this.jobPostModalReference.shown.subscribe(() => {
 				this.makeModalFullWidth();
 			});
