@@ -23,7 +23,6 @@ export class AllJobsComponent implements OnInit {
 	getJobsList(): any {
 		this.jobSeekerJobsService.getJobsList().subscribe(
 			(data: any) => {
-				console.log(data);
 				this.jobPosts = data.docs;
 			},
 			() => {

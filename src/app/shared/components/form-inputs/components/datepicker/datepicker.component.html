@@ -11,6 +11,7 @@
 		(dateSelect)="onDateSelected($event)"
 		#date="ngbDatepicker"
 		aria-label="datepicker"
+		(ngModelChange)="inputChanged($event)"
 	/>
 	<div class="input-group-append">
 		<button

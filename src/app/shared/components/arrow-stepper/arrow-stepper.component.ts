@@ -13,7 +13,5 @@ export class ArrowStepperComponent implements OnInit {
 	@Input() steps: any;
 	constructor() {}
 
-	ngOnInit(): void {
-		console.log(this.activeStepIndex);
-	}
+	ngOnInit(): void {}
 }

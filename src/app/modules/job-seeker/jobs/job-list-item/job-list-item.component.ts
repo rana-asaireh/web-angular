@@ -10,7 +10,5 @@ export class JobListItemComponent implements OnInit {
 
 	@Input() jobPost: any;
 
-	ngOnInit(): void {
-		console.log(this.jobPost);
-	}
+	ngOnInit(): void {}
 }

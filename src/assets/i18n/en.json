@@ -286,6 +286,17 @@
 			"deleted_successfully": "Deleted Successfully",
 			"are_you_sure_you_want_to_delete": "Are you sure you want to delete?",
 			"import_successful": "Import Completed Successfully"
+		},
+		"man_power_plan_search": {
+			"date_published": "Date Published",
+			"status": "Status",
+			"reset": "Reset",
+			"submit": "Submit",
+			"all": "All",
+			"from": "From",
+			"to": "To",
+			"show_more": "Show More",
+			"show_less": "Show Less"
 		}
 	},
 	"job_seeker": {
@@ -483,5 +494,33 @@
 	"page_not_found": {
 		"head": "عفوا هذه الصفحة غير موجودة",
 		"body": "الصفحة التي تبحث عنها غير موجودة"
+	},
+	"man_power_plan": {
+		"budgeted_vacancies": "Budgeted Vacancies",
+		"published_jobs": "Published Jobs",
+		"job_requisitions": "Job Requisitions",
+		"add_budgeted_vacancies": "Add Budgeted Vacancies",
+		"job_title": "Job Title",
+		"org_structure": "Organization Structure",
+		"add_budgeted_vacancy": "Add Budgeted Vacancy",
+		"hiring_managers": "Hiring Managers",
+		"approvers": "Approvers",
+		"recruiters": "Recruiters",
+		"salary_scale_levels": "Salary Scale Levels",
+		"create_successful": "Create Successful",
+		"number_of_vacancies": "Number Of Vacancies",
+		"budgeted": "Budgeted",
+		"not_budgeted ": "Not Budgeted",
+		"not_budgeted": "Not Budgeted",
+		"see_full_details": "See Full Details",
+		"org_structure_levels": "Org Structure Levels",
+		"jobType": "Job Type",
+		"jobStartDate": "Job Start Date",
+		"jobExpiryDate": "Job Expiry Date",
+		"countryOfTheJob": "Country Of The Job",
+		"cityOfTheJob": "City Of The Job",
+		"sector": "Sector",
+		"functionalArea": "Functional Area",
+		"minimumEducation": "Minimum Education"
 	}
 }

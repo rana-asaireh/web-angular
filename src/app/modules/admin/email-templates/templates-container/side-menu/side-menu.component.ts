@@ -14,9 +14,7 @@ export class SideMenuComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {}
 
-	ngOnChanges(): void {
-		console.log(this.emailTemplatesList);
-	}
+	ngOnChanges(): void {}
 
 	showEmailTemplate(emailTemplateData: EmailTemplate): void {
 		this.showEmailClicked.emit(emailTemplateData);

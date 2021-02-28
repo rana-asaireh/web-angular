@@ -42,6 +42,9 @@ import { UserCardComponent } from './components/user-card/user-card.component';
 import { FullNamePipe } from './pipes/full-name.pipe';
 import { BoxCardComponent } from './components/box-card/box-card.component';
 import { EditorComponent } from './components/editor/editor.component';
+import { LeftSideFilterComponent } from './components/left-side-filter/left-side-filter.component';
+import { JobPostAccordionContentComponent } from './components/left-side-filter/job-post-accordion-content/job-post-accordion-content.component';
+import { AccordionModule } from 'ngx-bootstrap/accordion';
 import { WizardNumberComponent } from './components/wizard-number/wizard-number.component';
 import { DegreeLevelComponent } from './components/degree-level/degree-level.component';
 
@@ -77,10 +80,14 @@ const components = [
 	BoxCardComponent,
 	EditorComponent,
 	HeaderComponent,
+	LeftSideFilterComponent,
+	JobPostAccordionContentComponent,
+	WizardNumberComponent,
+	DegreeLevelComponent,
 ];
 
 @NgModule({
-	declarations: [components, WizardNumberComponent, DegreeLevelComponent],
+	declarations: [components],
 	imports: [
 		CommonModule,
 		FormsModule,
@@ -94,8 +101,9 @@ const components = [
 		RouterModule,
 		DndModule,
 		CKEditorModule,
+		AccordionModule.forRoot(),
 	],
 	providers: [NgbActiveModal, NgbAlert, FullNamePipe],
-	exports: [...components, TranslateModule, WizardNumberComponent, DegreeLevelComponent],
+	exports: [...components, TranslateModule, AccordionModule],
 })
 export class SharedModule {}
