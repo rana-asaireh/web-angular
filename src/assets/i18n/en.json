@@ -422,7 +422,13 @@
         "monthly_salary_range": "Monthly Salary Range (SAR)",
         "minimum_education": "Education Requirement",
         "joining_date": "Joining Date",
-        "job_type": "Job Type"
+        "job_type": "Job Type",
+        "account_settings": "Account Settings",
+        "current_password": "Current Password",
+        "new_password": "New Password",
+        "confirm_new_password": "Confirm New Password",
+        "password_changed_successfully": "Password Changed Successfully",
+        "change_password": "Change Password"
 
 	},
 	"others": {

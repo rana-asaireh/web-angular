@@ -215,7 +215,7 @@ export class LeftNavService {
 				id: '4',
 				icon: '<span class="material-icons">settings</span>',
 				children: [],
-				link: '/job-seeker/settings',
+				link: '/job-seeker/settings/change-password',
 				userType: USER_TYPES.JOB_SEEKER,
 			},
 		];
