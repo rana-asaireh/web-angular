@@ -39,6 +39,7 @@
 					[form]="postsFormGroup"
 					[type]="type"
 					[received]="received"
+					(editJobPostItem)="editJobPostItem.emit($event)"
 				></hyr-job-post-item>
 			</div>
 			<hyr-pagination

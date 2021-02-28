@@ -8,7 +8,6 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { JobPostSubmitFormComponent } from './job-posts-list/job-post-submit-form/job-post-submit-form.component';
 import { JobPostSubmitComponent } from './job-posts-list/job-post-submit/job-post-submit.component';
 import { ReactiveFormsModule } from '@angular/forms';
-import { ExtraDetailsFieldsComponent } from './job-posts-list/job-post-submit-form/extra-details-fields/extra-details-fields.component';
 import { JobPostFieldComponent } from './job-posts-list/job-post-submit-form/job-post-field/job-post-field.component';
 import { JobPostItemComponent } from './job-posts-list/job-post-item/job-post-item.component';
 import { InfoSectionComponent } from './job-posts-list/job-post-item/info-section/info-section.component';
@@ -22,7 +21,6 @@ import { JobPostItemWrapperComponent } from './job-posts-list/job-post-item-wrap
 		JobPostsListComponent,
 		JobPostSubmitFormComponent,
 		JobPostSubmitComponent,
-		ExtraDetailsFieldsComponent,
 		JobPostFieldComponent,
 		JobPostItemComponent,
 		InfoSectionComponent,
