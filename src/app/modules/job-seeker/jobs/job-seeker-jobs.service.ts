@@ -36,6 +36,10 @@ export class JobSeekerJobsService {
 		);
 	}
 
+	resetMainInfoArray(): void {
+		this.mainInfoList = [];
+	}
+
 	// generate main info formatted array
 	generateMainInfoData(name: string, extraDetails: any, preferable: any): any {
 		// TODO:: check certificates required with backend

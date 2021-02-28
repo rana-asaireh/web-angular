@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { LeftNavItem } from '../../models/left-nav.model';
+import { USER_TYPES } from '@shared/constants';
 
 @Injectable({
 	providedIn: 'root',
@@ -107,7 +108,7 @@ export class LeftNavService {
 									/* 									{
 										title: 'Universities ',
 										link: '/admin/dropdown-values/job-post/universities',
-									}, 
+									},
 									{
 										title: 'Study Majors',
 										link: '/admin/dropdown-values/job-post/study-majors',
@@ -191,6 +192,7 @@ export class LeftNavService {
 					},
 				],
 				link: '/admin/users',
+				userType: USER_TYPES.ADMIN,
 			},
 			{
 				section: 'man_power_plane',
@@ -198,6 +200,23 @@ export class LeftNavService {
 				icon: '<span class="material-icons">work_outline</span>',
 				children: [],
 				link: '/admin/man-power-plan',
+				userType: USER_TYPES.ADMIN,
+			},
+			{
+				section: 'man_power_plane',
+				id: '3',
+				icon: '<span class="material-icons">work_outline</span>',
+				children: [],
+				link: '/job-seeker/jobs',
+				userType: USER_TYPES.JOB_SEEKER,
+			},
+			{
+				section: 'settings',
+				id: '4',
+				icon: '<span class="material-icons">settings</span>',
+				children: [],
+				link: '/job-seeker/settings',
+				userType: USER_TYPES.JOB_SEEKER,
 			},
 		];
 	}

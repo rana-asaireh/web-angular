@@ -51,6 +51,8 @@ export class JobDetailsComponent implements OnInit {
 			(data: any) => {
 				this.jobDetails = data;
 
+				this.jobSeekerJobsService.resetMainInfoArray();
+
 				if (data.extra_details) {
 					// generate main job info details
 					[
@@ -78,6 +80,7 @@ export class JobDetailsComponent implements OnInit {
 	}
 
 	getMainInfoList(): void {
+		this.mainInfoList = [];
 		this.jobSeekerJobsService.getMainInfoList().then((data: any) => {
 			this.mainInfoList = data;
 		});
