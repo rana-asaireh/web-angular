@@ -14,9 +14,6 @@ import { TranslateService } from '@ngx-translate/core';
 })
 export class CompleteRegistrationFormComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
-
-	// TODO this should be remove and make next and submit buttons dynamic
-	// completeSignupSteps = [1,2,3,4] as any;
 	numberOfSteps = 0;
 	stepSections = [] as any;
 	wizardSteps: Step[] = [];
@@ -93,11 +90,13 @@ export class CompleteRegistrationFormComponent implements OnInit {
 						// TODO:: should redirect to profile
 					}
 				},
-				() => {
-					this.toastService.show(this.translate.instant('job_seeker.error_in_form_please_check_your_data'), {
-						classname: 'bg-danger text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					});
+				(error: any) => {
+					if (error?.error?.errors) {
+						this.toastService.show(this.translate.instant(error?.error?.errors[0]?.msg), {
+							classname: 'bg-danger text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						});
+					}
 				},
 			);
 	}

@@ -12,7 +12,7 @@ import { FormGroup } from '@angular/forms';
 export class CompleteRegistrationFormService {
 	constructor(private http: HttpClient) {}
 	stepSectionsValues: any = {};
-
+	optionsList: any = [];
 	/**
 	 * get form values
 	 * @return Observable
@@ -32,7 +32,7 @@ export class CompleteRegistrationFormService {
 
 	// generate complete registration payload dynamically
 	generatePayload(sections: any, formGroup: FormGroup, activeStep: number): any {
-		const schema = {
+		return {
 			order: activeStep + 1,
 			sections: sections.map((section: any): any => {
 				if (section.label === 'languages' || section.label === 'skills') {
@@ -101,8 +101,6 @@ export class CompleteRegistrationFormService {
 				}
 			}),
 		};
-
-		return schema;
 	}
 
 	/**
@@ -115,5 +113,20 @@ export class CompleteRegistrationFormService {
 				return data;
 			}),
 		);
+	}
+
+	// fill options list of drop down
+	fillDropDownOption(listArray: any): Promise<any> {
+		this.optionsList = [];
+		return new Promise(resolve => {
+			listArray.map((item: any, index: number) => {
+				this.optionsList.push({
+					id: index,
+					key: item._id,
+					value: item.job_seeker,
+				});
+				resolve(this.optionsList);
+			});
+		});
 	}
 }
