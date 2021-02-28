@@ -31,6 +31,9 @@
 			(click)="changeTab('published_jobs')"
 		>
 			{{ 'man_power_plan.published_jobs' | translate }}
+			<ng-template ngbNavContent>
+				<hyr-published-post-wrapper></hyr-published-post-wrapper>
+			</ng-template>
 		</li>
 	</ul>
 	<div [ngbNavOutlet]="nav"></div>
