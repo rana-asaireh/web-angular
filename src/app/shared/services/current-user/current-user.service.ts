@@ -59,6 +59,24 @@ export class CurrentUserService {
 		);
 	}
 
+	getUserRoles(): string[] {
+		const userData = this.getUserData();
+		const fixedRoles: Array<string> = [];
+		if (userData) {
+			for (const role of userData.user.roles) {
+				if (role.fixed && (role as any).key) {
+					fixedRoles.push((role as any).key);
+				}
+			}
+		}
+		return fixedRoles;
+	}
+
+	hasFixedRole(role: string): boolean {
+		const fixedRoles = this.getUserRoles();
+		return fixedRoles.indexOf(role) > -1;
+	}
+
 	/**
 	 * Set user data based where its add [local storage, session storage]
 	 */ setUserData(userData: any, rememberUser: boolean | string): void {

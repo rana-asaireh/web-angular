@@ -1,40 +1,34 @@
 <div class="d-flex flex-column">
 	<ul ngbNav #nav="ngbNav" class="border-bottom py-4 mb-3" [(activeId)]="activeTab">
-		<li ngbNavItem="budgeted_vacancies" class="menu-collapsed-button cursor-pointer mr-4 fs-18">
+		<li
+			ngbNavItem="budgeted_vacancies"
+			class="menu-collapsed-button cursor-pointer mr-4 fs-18"
+			(click)="changeTab('budgeted_vacancies')"
+		>
 			{{ 'man_power_plan.budgeted_vacancies' | translate }}
 			<ng-template ngbNavContent>
-				<div class="d-flex w-100 justify-content-between">
-					<hyr-left-side-filter
-						class="pr-3"
-						[sections]="filterSections"
-						(formSubmitted)="filterFormSubmitted($event)"
-					></hyr-left-side-filter>
-					<div class="d-flex flex-column flex-grow-1">
-						<div class="w-100 pb-4 border-bottom d-flex justify-content-end">
-							<div class="mx-3">
-								<hyr-form-input
-									[input]="orgStructDropdown"
-									[form]="form"
-									(dropdownChanged)="orgStructureChange($event)"
-								></hyr-form-input>
-							</div>
-							<hyr-button
-								classes="btn btn-primary"
-								label="man_power_plan.add_budgeted_vacancies"
-								(clicked)="openJobPostSubmit()"
-							></hyr-button>
-						</div>
-						<div class="w-100">
-							<div *ngFor="let post of posts"></div>
-						</div>
-					</div>
-				</div>
+				<hyr-job-post-item-wrapper
+					[type]="'budgeted_vacancies'"
+					(addBudgetedVacanciesClicked)="openJobPostSubmit()"
+					[events]="reloadPostsSubject.asObservable()"
+				></hyr-job-post-item-wrapper>
 			</ng-template>
 		</li>
-		<li ngbNavItem="job_requisitions" class="menu-collapsed-button cursor-pointer mr-4 fs-18">
+		<li
+			ngbNavItem="job_requisitions"
+			class="menu-collapsed-button cursor-pointer mr-4 fs-18"
+			(click)="changeTab('job_requisitions')"
+		>
 			{{ 'man_power_plan.job_requisitions' | translate }}
+			<ng-template ngbNavContent>
+				<hyr-job-post-item-wrapper [type]="'job_requisitions'"></hyr-job-post-item-wrapper>
+			</ng-template>
 		</li>
-		<li ngbNavItem="published_jobs" class="menu-collapsed-button cursor-pointer mr-4 fs-18">
+		<li
+			ngbNavItem="published_jobs"
+			class="menu-collapsed-button cursor-pointer mr-4 fs-18"
+			(click)="changeTab('published_jobs')"
+		>
 			{{ 'man_power_plan.published_jobs' | translate }}
 		</li>
 	</ul>

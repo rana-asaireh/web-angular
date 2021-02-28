@@ -29,4 +29,25 @@ export class JobPostListService {
 			}),
 		);
 	}
+
+	getJobPosts(options: any): Observable<any> {
+		const url = `${apiPaths.admin.jobPosting.getAll}?page=${options?.page || '1'}&planned=${
+			options.planned ? options.planned + '~' : ''
+		}&requested=${options.requested ? options.requested + '~' : ''}`;
+		return this.http.get(url).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	performAction(id: string, action: string): Observable<any> {
+		return this.http
+			.put(`${apiPaths.admin.jobPosting.action.replace('{id}', id).replace('{action}', action)}`, {})
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
 }

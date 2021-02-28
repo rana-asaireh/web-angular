@@ -9,9 +9,26 @@ import { JobPostSubmitFormComponent } from './job-posts-list/job-post-submit-for
 import { JobPostSubmitComponent } from './job-posts-list/job-post-submit/job-post-submit.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { JobPostFieldComponent } from './job-posts-list/job-post-submit-form/job-post-field/job-post-field.component';
+import { JobPostItemComponent } from './job-posts-list/job-post-item/job-post-item.component';
+import { InfoSectionComponent } from './job-posts-list/job-post-item/info-section/info-section.component';
+import { JobPostDetailsComponent } from './job-posts-list/job-post-item/job-post-details/job-post-details.component';
+import { JobPostApproversComponent } from './job-posts-list/job-post-item/job-post-approvers/job-post-approvers.component';
+import { JobPostStatusComponent } from './job-posts-list/job-post-item/job-post-status/job-post-status.component';
+import { JobPostItemWrapperComponent } from './job-posts-list/job-post-item-wrapper/job-post-item-wrapper.component';
 
 @NgModule({
-	declarations: [JobPostsListComponent, JobPostSubmitFormComponent, JobPostSubmitComponent, JobPostFieldComponent],
+	declarations: [
+		JobPostsListComponent,
+		JobPostSubmitFormComponent,
+		JobPostSubmitComponent,
+		JobPostFieldComponent,
+		JobPostItemComponent,
+		InfoSectionComponent,
+		JobPostDetailsComponent,
+		JobPostApproversComponent,
+		JobPostStatusComponent,
+		JobPostItemWrapperComponent,
+	],
 	imports: [CommonModule, ManPowerPlanRoutingModule, SharedModule, NgbModule, ReactiveFormsModule],
 })
 export class ManPowerPlanModule {}
