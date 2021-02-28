@@ -21,8 +21,6 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	recruiterStr = '';
 	hiringMgrStr = '';
 	status = '';
-	statusTextArr: string[] = [];
-	statusClass = '';
 	actionsObj!: Actions;
 	actions: any[] = [];
 
@@ -53,7 +51,6 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		} else {
 			this.actions = this.actionsObj.filterActions(this.status);
 		}
-		this.styleStatus();
 	}
 
 	formatRecruiterStr(): void {
@@ -76,20 +73,6 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 			}
 		}
 		this.hiringMgrStr = arr.join(', ');
-	}
-
-	styleStatus(): void {
-		this.statusTextArr = this.status.split(' - ');
-		this.statusTextArr[0] = this.statusTextArr[0] + ' - ';
-		if (this.statusTextArr[1] === 'Pending') {
-			this.statusClass = 'text-warning';
-		} else if (this.statusTextArr[1] === 'Approved' || this.statusTextArr[1] === 'Active') {
-			this.statusClass = 'text-success';
-		} else if (this.statusTextArr[1] === 'Rejected' || this.statusTextArr[1] === 'Expired') {
-			this.statusClass = 'text-danger';
-		} else {
-			this.statusClass = 'text-headings opacity-3';
-		}
 	}
 
 	actOnJob(action: string): void {
