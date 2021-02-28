@@ -13,7 +13,27 @@ export class JobDetailsComponent implements OnInit {
 
 	mainInfoList: any[] = [];
 	jobId: string | null = '';
-	jobDetails = { basic_details: {}, extra_details: {} };
+	jobDetails = {
+		basic_details: {
+			title: '',
+		},
+		extra_details: {
+			job_country: {
+				job_post: '',
+			},
+			job_city: {
+				job_post: '',
+			},
+			job_description: '',
+			job_requirements: '',
+			benefits: [],
+		},
+		publishing_date: '',
+		closing_date: '',
+		preferable: {
+			skills: [],
+		},
+	};
 	apiPaths = apiPaths;
 	type = '';
 	iconUrl = '';
