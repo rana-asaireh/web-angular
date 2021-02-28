@@ -24,10 +24,10 @@ import { VisaStatusesService } from 'src/app/modules/admin/dropdown-values/visa-
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { apiPaths } from '@shared/api-paths';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
-import { Country } from 'ngx-intl-tel-input/lib/model/country.model';
 import { JobPostSubmitService } from '../job-post-submit/job-post-submit.service';
 import { User } from '@shared/models/user.model';
 import { JobPostFieldService } from './job-post-field/job-post-field.service';
+import { Country } from '@shared/models/countries-and-cities.model';
 @Component({
 	selector: 'hyr-job-post-submit-form',
 	templateUrl: './job-post-submit-form.component.html',

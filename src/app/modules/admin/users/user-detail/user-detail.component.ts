@@ -117,7 +117,6 @@ export class UserDetailComponent implements OnInit {
 	onSubmit = async () => {
 		this.alertMessage = '';
 		this.formData = this.form.value;
-		this.formData.phone_number = this.form.value.phone_number.e164Number;
 		if (this.action === 'create') {
 			this.loading = true;
 			this.userService.createUser(this.formData).subscribe(

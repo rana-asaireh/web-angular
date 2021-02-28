@@ -88,8 +88,8 @@
 						"tsConfig": "tsconfig.spec.json",
 						"karmaConfig": "karma.conf.js",
 						"assets": ["src/favicon.ico", "src/assets"],
-						"styles": ["src/styles.scss"],
-						"scripts": []
+						"styles": ["src/styles.scss", "node_modules/intl-tel-input/build/css/intlTelInput.css"],
+						"scripts": ["node_modules/intl-tel-input/build/js/utils.js"]
 					}
 				},
 				"lint": {

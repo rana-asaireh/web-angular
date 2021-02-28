@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, Output, EventEmitter, OnDestroy } from '@angular/core';
+import { Component, Input, OnInit, Output, EventEmitter, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { OrgStructure } from '@shared/models/org-structure';
 import { JobPostListService } from '../job-post-list.service';
 import { ToastService } from 'src/app/shared/services/toast/toast.service';
@@ -75,6 +75,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		private orgStructureService: OrgStructureService,
 		private inputsGenerator: InputsGeneratorService,
 		private translate: TranslateService,
+		private ref: ChangeDetectorRef,
 	) {}
 
 	ngOnInit(): void {
@@ -119,6 +120,11 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 					'orgStructDropdown',
 					this.inputsGenerator.generateFormControl(this.orgStructDropdown),
 				);
+				this.ref.detectChanges();
+				if (this.orgStructDropdown.options[0]) {
+					this.form.controls.orgStructDropdown.setValue(this.orgStructDropdown.options[0].key);
+					this.orgStructureChange({ id: this.orgStructDropdown.options[0].key });
+				}
 			},
 			(error: any) => {
 				this.toastService.show(error?.error?.message, {
