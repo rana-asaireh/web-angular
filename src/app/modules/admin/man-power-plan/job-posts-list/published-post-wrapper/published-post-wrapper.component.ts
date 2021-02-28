@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-
+import { JobPostListService } from '../job-post-list.service';
 @Component({
 	selector: 'hyr-published-post-wrapper',
 	templateUrl: './published-post-wrapper.component.html',
@@ -19,9 +19,16 @@ export class PublishedPostWrapperComponent implements OnInit {
 	];
 	filterSections = [];
 
-	constructor() {}
+	constructor(private jobPostListService: JobPostListService) {}
 
 	ngOnInit(): void {}
+
+	loadPublishedPosts(): void {
+		this.jobPostListService.getJobPosts({}).subscribe(
+			() => {},
+			() => {},
+		); // to be changed
+	}
 
 	filterFormSubmitted(event: any): void {
 		console.log(event);
