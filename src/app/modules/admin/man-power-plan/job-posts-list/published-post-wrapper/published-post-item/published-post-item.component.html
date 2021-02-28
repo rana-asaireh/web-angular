@@ -1,1 +1,67 @@
-<p>published-post-item works!</p>
+<div class="bg-white light-shadow primary-radius m-2 p-1 text-headings fs-14 p-3">
+	<div class="d-flex justify-content-between align-items-center border-bottom">
+		<div class="d-flex justify-content-center align-items-baseline">
+			<hyr-form-input [input]="selectCheckbox" [form]="form"></hyr-form-input>
+			<div class="text-headings fs-14">{{ 'man_power_plan.select' | translate }}</div>
+		</div>
+		<div>
+			<hyr-button type="button" classes="p-1 m-1 text-body border-body" icon="upload"></hyr-button>
+			<hyr-button type="button" classes="p-1 m-1 text-body border-body" icon="download"></hyr-button>
+			<hyr-button type="button" classes="p-1 m-1 text-body border-body" icon="share"></hyr-button>
+			<hyr-button type="button" classes="p-1 m-1 text-body border-body" icon="delete"></hyr-button>
+			<hyr-button
+				type="button"
+				classes="p-1 m-1 text-body border-body"
+				icon="edit"
+				(clicked)="editJobPostItem.emit()"
+			></hyr-button>
+		</div>
+	</div>
+	<div class="d-flex justify-content-between my-3">
+		<div class="w-50 fs-14">
+			<div class="text-headings opacity-4">#94</div>
+			<div class="text-headings font-weight-bold fs-15">Title</div>
+			<div class="text-headings opacity-4">Text</div>
+			<div class="text-headings opacity-4">Text</div>
+			<div class="d-flex">
+				<span class="text-headings opacity-4 mr-1">Posted By: </span>
+				<span class="text-headings opacity-4">Text</span>
+			</div>
+		</div>
+		<div class="">
+			<hyr-job-post-pretty-status [status]="'Published - Active'"></hyr-job-post-pretty-status>
+		</div>
+	</div>
+	<div class="d-flex mt-4">
+		<div
+			class="primary-border h-100 flex-grow-1 mr-2 d-flex flex-column justify-content-center align-items-center p-4"
+		>
+			<div class="text-headings font-weight-bold">{{ 55 }}</div>
+			<div class="text-headings opacity-4">{{ 'man_power_plan.no_of_views' | translate }}</div>
+		</div>
+		<div
+			class="border border-primary h-100 flex-grow-1 mr-2 d-flex flex-column justify-content-center align-items-center p-4"
+		>
+			<div class="text-primary font-weight-bold">{{ 55 }}</div>
+			<div class="text-primary opacity-4">{{ 'man_power_plan.no_of_applications' | translate }}</div>
+		</div>
+		<div
+			class="primary-border h-100 flex-grow-1 mr-2 d-flex flex-column justify-content-center align-items-center p-4"
+		>
+			<div class="text-headings font-weight-bold">{{ 55 }}</div>
+			<div class="text-headings opacity-4">{{ 'man_power_plan.no_of_vacancies' | translate }}</div>
+		</div>
+		<div
+			class="primary-border h-100 flex-grow-1 mr-2 d-flex flex-column justify-content-center align-items-center p-4"
+		>
+			<div class="text-headings font-weight-bold">{{ 55 }}</div>
+			<div class="text-headings opacity-4">{{ 'man_power_plan.closed_vacancies' | translate }}</div>
+		</div>
+		<div
+			class="primary-border h-100 flex-grow-1 mr-2 d-flex flex-column justify-content-center align-items-center p-4"
+		>
+			<div class="text-headings font-weight-bold">{{ 55 }}</div>
+			<div class="text-headings opacity-4">{{ 'man_power_plan.no_of_days_open' | translate }}</div>
+		</div>
+	</div>
+</div>

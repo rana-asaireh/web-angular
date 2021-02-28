@@ -14,7 +14,7 @@ import { jobPostMock } from './mock_data';
 })
 export class JobPostsListComponent implements OnInit {
 	@ViewChild('nav') ngbNav: any;
-	activeTab = 'budgeted_vacancies';
+	activeTab = 'published_jobs';
 	posts: any[] = [];
 	jobPostModalReference: NgbModalRef | null = null;
 	filterSections: any[] = [];

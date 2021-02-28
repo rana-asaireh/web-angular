@@ -455,6 +455,11 @@
 		"reject_job": "Reject",
 		"cancel_job": "Cancel",
 		"put_on_hold": "Put On Hold",
-		"publish_job": "Publish"
+		"publish_job": "Publish",
+		"no_of_views": "No. Of Views",
+		"no_of_applications": "No. Of Applications",
+		"no_of_vacancies": "No. Of Vacancies",
+		"closed_vacancies": "Closed Vacancies",
+		"no_of_days_open": "No. Of Days Open"
 	}
 }

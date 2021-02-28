@@ -6,7 +6,17 @@ import { Component, OnInit } from '@angular/core';
 	styleUrls: ['./published-post-wrapper.component.scss'],
 })
 export class PublishedPostWrapperComponent implements OnInit {
-	jobPosts = [];
+	jobPosts = [
+		{
+			number: 55,
+			title: 'tt',
+			sector: 'tt',
+			country: 'hh',
+			city: 'city',
+			posted_by: 'fff',
+			status: 'Published - Active',
+		},
+	];
 	filterSections = [];
 
 	constructor() {}
