@@ -2,12 +2,17 @@ import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { NgbActiveModal, NgbAlert, NgbDatepickerModule, NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import {
+	NgbActiveModal,
+	NgbAlert,
+	NgbDatepickerModule,
+	NgbModule,
+	NgbAccordionModule,
+} from '@ng-bootstrap/ng-bootstrap';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { TranslateModule } from '@ngx-translate/core';
 import { FilePickerModule } from 'ngx-awesome-uploader';
 import { DndModule } from 'ngx-drag-drop';
-import { NgxIntlTelInputModule } from 'ngx-intl-tel-input';
 import { AlertComponent } from './components/alert/alert.component';
 import { ArrowStepperComponent } from './components/arrow-stepper/arrow-stepper.component';
 import { FooterComponent } from './components/footer/footer.component';
@@ -45,7 +50,7 @@ import { EditorComponent } from './components/editor/editor.component';
 import { ColoredArrowStepperComponent } from './components/colored-arrow-stepper/colored-arrow-stepper.component';
 import { LeftSideFilterComponent } from './components/left-side-filter/left-side-filter.component';
 import { JobPostAccordionContentComponent } from './components/left-side-filter/job-post-accordion-content/job-post-accordion-content.component';
-import { AccordionModule } from 'ngx-bootstrap/accordion';
+import { IntlTelInputNgModule } from 'intl-tel-input-ng';
 
 const components = [
 	TextBoxComponent,
@@ -91,17 +96,17 @@ const components = [
 		FormsModule,
 		ReactiveFormsModule,
 		NgbDatepickerModule,
+		NgbAccordionModule,
 		NgSelectModule,
 		TranslateModule,
 		NgbModule,
 		FilePickerModule,
-		NgxIntlTelInputModule,
 		RouterModule,
 		DndModule,
 		CKEditorModule,
-		AccordionModule.forRoot(),
+		IntlTelInputNgModule.forRoot(),
 	],
 	providers: [NgbActiveModal, NgbAlert, FullNamePipe],
-	exports: [...components, TranslateModule, AccordionModule],
+	exports: [...components, TranslateModule],
 })
 export class SharedModule {}

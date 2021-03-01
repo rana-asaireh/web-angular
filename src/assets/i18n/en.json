@@ -456,6 +456,8 @@
 		"cancel_job": "Cancel",
 		"put_on_hold": "Put On Hold",
 		"publish_job": "Publish",
+		"one_benefit_at_least_is_required": "One benefit at least is required",
+		"update_successful": "Update Successful",
 		"no_of_views": "No. Of Views",
 		"no_of_applications": "No. Of Applications",
 		"no_of_vacancies": "No. Of Vacancies",

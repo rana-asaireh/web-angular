@@ -1,20 +1,14 @@
-<div class="input-group" [formGroup]="form">
-	<ngx-intl-tel-input
-		[cssClass]="'form-control custom w-100'"
-		[enableAutoCountrySelect]="enableAutoCountrySelect"
-		[enablePlaceholder]="enablePlaceholder"
-		[searchCountryFlag]="searchCountryFlag"
-		class="w-100"
-		[searchCountryField]="searchCountryField"
-		[selectFirstCountry]="selectFirstCountry"
-		[selectedCountryISO]="selectedCountryISO"
-		[tooltipField]="tooltipField"
-		[phoneValidation]="phoneValidation"
-		[separateDialCode]="separateDialCode"
-		[numberFormat]="numberFormat"
-		[formControlName]="input['key']"
-		(keyup)="keyup($event)"
-		[onlyCountries]="allowedCountries"
-	>
-	</ngx-intl-tel-input>
-</div>
+<form #ngF="ngForm">
+	<div class="input-group">
+		<intl-tel-input
+			[name]="input.key"
+			[required]="input.validation?.required"
+			[options]="{
+				preferredCountries: preferredCountries,
+				utilsScript: 'node_modules/intl-tel-input/build/js/utils.js'
+			}"
+			cssClass="form-control w-100"
+			class="w-100"
+		></intl-tel-input>
+	</div>
+</form>
