@@ -456,6 +456,7 @@
 		"cancel_job": "Cancel",
 		"put_on_hold": "Put On Hold",
 		"publish_job": "Publish",
-		"one_benefit_at_least_is_required": "One benefit at least is required"
+		"one_benefit_at_least_is_required": "One benefit at least is required",
+		"update_successful": "Update Successful"
 	}
 }
