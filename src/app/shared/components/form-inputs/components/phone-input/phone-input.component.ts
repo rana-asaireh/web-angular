@@ -37,16 +37,42 @@ export class PhoneInputComponent implements OnInit, AfterViewInit {
 	}
 	ngOnInit(): void {}
 	ngAfterViewInit(): void {
-		if (this.ngF) {
+		if (this.ngF?.form) {
 			this.ngF.form.valueChanges.subscribe(newValue => {
-				if (this.form.controls[this.input.key] && newValue) {
-					this.form.controls[this.input.key].setValue(newValue.phone_number);
+				if (this.form.controls[this.input.key]) {
+					this.form.controls[this.input.key].markAsTouched();
+
+					if (newValue !== this.form.controls[this.input.key].value) {
+						setTimeout(() => {
+							this.form.controls[this.input.key].setValue(this.tellInputInstance.getNumber());
+							this.inputUpdated.emit(this.tellInputInstance.getNumber());
+							if (this.tellInputInstance && newValue[this.input.key]) {
+								if (!this.tellInputInstance.isValidNumber()) {
+									this.form.controls[this.input.key].setErrors({
+										phone: true,
+									});
+								}
+							}
+						});
+					}
+				}
+			});
+		}
+
+		if (this.form.controls) {
+			this.form.controls[this.input.key].valueChanges.subscribe(value => {
+				if (this.ngF?.form?.controls[this.input.key]?.value !== value) {
+					this.ngF?.form?.controls[this.input.key]?.setValue(value);
 				}
 			});
 		}
 	}
-
-	keyup = (event: any) => {
-		this.inputUpdated.emit(event);
-	};
+	get tellInputInstance(): any {
+		const tellInputInstances = (window as any).intlTelInputGlobals?.instances;
+		if (tellInputInstances) {
+			return Object.values(tellInputInstances).find(
+				(tellInput: any) => tellInput.telInput.name === this.input.key,
+			);
+		}
+	}
 }

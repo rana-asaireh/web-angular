@@ -4,11 +4,11 @@
 			[name]="input.key"
 			[required]="input.validation?.required"
 			[options]="{
-				preferredCountries: preferredCountries
+				preferredCountries: preferredCountries,
+				utilsScript: 'node_modules/intl-tel-input/build/js/utils.js'
 			}"
 			cssClass="form-control w-100"
 			class="w-100"
-			(E164PhoneNumber)="form.controls[this.input.key].setValue($event)"
 		></intl-tel-input>
 	</div>
 </form>
