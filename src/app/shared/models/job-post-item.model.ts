@@ -72,6 +72,9 @@ export interface JobPost {
 	status_history: StatusHistory[];
 	created_at: Date;
 	updated_at: Date;
+	requisition_date?: Date;
+	publishing_date?: Date;
+	closing_date?: Date;
 	job_post_number: number;
 	__v: number;
 }

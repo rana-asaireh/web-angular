@@ -15,6 +15,7 @@ export class JobPostItemComponent implements OnInit {
 	@Input() jobPost!: JobPost;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() editJobPostItem: EventEmitter<JobPost> = new EventEmitter();
+	@Output() jobPostUpdated = new EventEmitter<any>();
 	selectCheckbox: any = {};
 	constructor(private inputsGenerator: InputsGeneratorService) {}
 
@@ -30,5 +31,9 @@ export class JobPostItemComponent implements OnInit {
 			},
 		});
 		this.form.addControl(this.jobPost._id, this.inputsGenerator.generateFormControl(this.selectCheckbox));
+	}
+
+	jobPostUpdate(): void {
+		this.jobPostUpdated.emit();
 	}
 }

@@ -15,7 +15,12 @@
 		</div>
 	</div>
 	<div class="p-3 pb-4">
-		<hyr-info-section [jobPost]="jobPost" [type]="type" [received]="received"></hyr-info-section>
+		<hyr-info-section
+			[jobPost]="jobPost"
+			[type]="type"
+			[received]="received"
+			(jobPostUpdated)="jobPostUpdate()"
+		></hyr-info-section>
 		<hr />
 
 		<div class="row">

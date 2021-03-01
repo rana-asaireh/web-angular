@@ -300,4 +300,8 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	addBudgetedVacancies(): void {
 		this.addBudgetedVacanciesClicked.emit();
 	}
+
+	jobPostUpdated(): void {
+		this.loadPosts();
+	}
 }

@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, OnChanges, SimpleChanges, ViewChild } from '@angular/core';
+import { Component, Input, OnInit, OnChanges, SimpleChanges, ViewChild, Output, EventEmitter } from '@angular/core';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobPostListService } from '../../job-post-list.service';
@@ -18,6 +18,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	@Input() type = '';
 	@Input() received = false;
 	@Input() jobPost!: JobPost;
+	@Output() jobPostUpdated = new EventEmitter<any>();
 	recruiterStr = '';
 	hiringMgrStr = '';
 	status = '';
@@ -79,6 +80,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		this.jobPostListService.performAction(this.jobPost._id, action).subscribe(
 			data => {
 				this.jobPost = data;
+				this.jobPostUpdated.emit();
 				this.init();
 			},
 			error => {
