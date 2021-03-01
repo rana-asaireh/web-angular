@@ -11,19 +11,10 @@ import { TOAST_DEFAULT_DELAY } from 'src/app/shared/constants';
 	styleUrls: ['./published-post-wrapper.component.scss'],
 })
 export class PublishedPostWrapperComponent implements OnInit {
-	jobPosts = [
-		{
-			number: 55,
-			title: 'tt',
-			sector: 'tt',
-			country: 'hh',
-			city: 'city',
-			posted_by: 'fff',
-			status: 'Published - Active',
-		},
-	];
+	jobPosts = [];
 	filterSections = [];
 	pagination: Pagination = PAGINATION_INITIALS;
+	postCount = 0;
 
 	constructor(private jobPostListService: JobPostListService, private toastService: ToastService) {}
 
@@ -35,6 +26,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 		this.jobPostListService.getJobPosts({ page: this.pagination.page, published: true }).subscribe(
 			(data: any) => {
 				this.jobPosts = data.docs;
+				this.postCount = data.totalDocs;
 				this.setPagination(data.page, data.totalDocs, data.limit);
 			},
 			(error: any) => {

@@ -118,6 +118,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 					'orgStructDropdown',
 					this.inputsGenerator.generateFormControl(this.orgStructDropdown),
 				);
+				this.initOrgStructureDropdown(data[0]._id);
 			},
 			(error: any) => {
 				this.toastService.show(error?.error?.message, {
@@ -126,6 +127,11 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 				});
 			},
 		);
+	}
+
+	initOrgStructureDropdown(id: string): void {
+		setTimeout(() => this.form.controls.orgStructDropdown.setValue(id));
+		this.orgStructureChange({ id });
 	}
 
 	loadPosts(): void {
