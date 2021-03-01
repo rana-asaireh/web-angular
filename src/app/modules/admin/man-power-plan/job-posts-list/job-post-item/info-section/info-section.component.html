@@ -28,22 +28,14 @@
 
 		<div class="h-100 flex-grow-1 d-flex flex-column justify-content-center align-items-end">
 			<hyr-job-post-pretty-status [status]="status"></hyr-job-post-pretty-status>
-			<hyr-button
-				*ngFor="let action of actions"
-				classes="btn-outline-primary btn-sm py-0 px-1 m-1"
-				[label]="action.label"
-				(clicked)="performAction(action)"
-			></hyr-button>
+			<div *ngIf="showActions">
+				<hyr-button
+					*ngFor="let action of actions"
+					classes="btn-outline-primary btn-sm py-0 px-1 m-1"
+					[label]="action.label"
+					(clicked)="performAction(action)"
+				></hyr-button>
+			</div>
 		</div>
 	</div>
 </div>
-
-<ng-template #details let-modal>
-	<div class="modal-header">
-		<h4 class="modal-title" id="modal-basic-title">Details</h4>
-	</div>
-	<div class="modal-body">modal body</div>
-	<div class="modal-footer d-flex justify-content-center align-items-center">
-		<hyr-button classes="btn-outline-primary" label="Cancel" (clicked)="modal.close()"></hyr-button>
-	</div>
-</ng-template>

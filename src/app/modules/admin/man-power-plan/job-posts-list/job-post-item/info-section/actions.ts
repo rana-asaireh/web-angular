@@ -65,7 +65,7 @@ export class Actions {
 		} else if (status === 'Requested - On Hold') {
 			// request, cancel
 			filteredActions = this.actions.filter(action => {
-				return action.key === 'request_job' || action.key === 'cancel_job';
+				return action.key === 'request_job' || action.key === 'cancel_job' || action.key === 'details';
 			});
 		} else if (status === 'Requested - Cancelled') {
 			// details

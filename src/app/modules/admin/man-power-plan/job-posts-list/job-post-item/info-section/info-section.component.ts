@@ -3,10 +3,10 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobPostListService } from '../../job-post-list.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { Actions } from './actions';
 import { JobPost } from '@shared/models/job-post-item.model';
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'hyr-info-section',
@@ -17,6 +17,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	@ViewChild('details') details: any;
 	@Input() type = '';
 	@Input() received = false;
+	@Input() showActions = true;
 	@Input() jobPost!: JobPost;
 	@Output() jobPostUpdated = new EventEmitter<any>();
 	recruiterStr = '';
@@ -28,8 +29,8 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	constructor(
 		private currentUserService: CurrentUserService,
 		private jobPostListService: JobPostListService,
-		private modalService: NgbModal,
 		private toastService: ToastService,
+		private router: Router,
 	) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -93,7 +94,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	}
 
 	showDetails(): void {
-		this.modalService.open(this.details, { ariaLabelledBy: 'modal-basic-title', centered: true });
+		this.router.navigate(['admin/man-power-plan/details', { jobPost: JSON.stringify(this.jobPost) }]);
 	}
 
 	performAction(action: any): void {

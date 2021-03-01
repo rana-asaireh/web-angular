@@ -18,6 +18,7 @@ import { JobPostItemWrapperComponent } from './job-posts-list/job-post-item-wrap
 import { PublishedPostWrapperComponent } from './job-posts-list/published-post-wrapper/published-post-wrapper.component';
 import { PublishedPostItemComponent } from './job-posts-list/published-post-wrapper/published-post-item/published-post-item.component';
 import { JobPostPrettyStatusComponent } from './job-posts-list/job-post-pretty-status/job-post-pretty-status.component';
+import { JobPostDetailsPageComponent } from './job-posts-list/job-post-details-page/job-post-details-page.component';
 
 @NgModule({
 	declarations: [
@@ -34,6 +35,7 @@ import { JobPostPrettyStatusComponent } from './job-posts-list/job-post-pretty-s
 		PublishedPostWrapperComponent,
 		PublishedPostItemComponent,
 		JobPostPrettyStatusComponent,
+		JobPostDetailsPageComponent,
 	],
 	imports: [CommonModule, ManPowerPlanRoutingModule, SharedModule, NgbModule, ReactiveFormsModule],
 })
