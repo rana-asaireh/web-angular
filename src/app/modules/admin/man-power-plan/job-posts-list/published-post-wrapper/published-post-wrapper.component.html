@@ -23,7 +23,7 @@
 			<div *ngFor="let jobPost of jobPosts">
 				<hyr-published-post-item [jobPost]="jobPost"></hyr-published-post-item>
 			</div>
-			<!-- <hyr-pagination
+			<hyr-pagination
 				*ngIf="jobPosts"
 				(valueChange)="changePage($event)"
 				[page]="pagination.page"
@@ -32,7 +32,7 @@
 				class="d-flex align-items-end justify-content-end flex-fill text-capitalize m-1"
 				[maxSize]="5"
 			>
-			</hyr-pagination> -->
+			</hyr-pagination>
 		</div>
 	</div>
 </div>

@@ -85,13 +85,11 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		this.form.addControl('posts', this.postsFormGroup);
 		if (this.type === 'job_requisitions') {
 			setTimeout(() => this.form.controls.jobRequisitionType.setValue('sent'));
-			this.loadPosts({ requested: true });
-		} else {
-			this.loadPosts({});
 		}
+		this.loadPosts();
 		this.loadUserOrgStructures();
 		if (this.events !== undefined) {
-			this.reloadSubscription = this.events.subscribe(() => this.loadPosts({}));
+			this.reloadSubscription = this.events.subscribe(() => this.loadPosts());
 		}
 	}
 
@@ -130,7 +128,16 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		);
 	}
 
-	loadPosts(options: any): void {
+	loadPosts(): void {
+		const options = {
+			planned: false,
+			requested: false,
+		};
+		if (this.type === 'budgeted_vacancies') {
+			options.planned = true;
+		} else if (!this.received) {
+			options.requested = true;
+		}
 		this.jobPostListService.getJobPosts({ page: this.pagination.page, ...options }).subscribe(
 			(data: any) => {
 				this.jobPosts = data.docs;
@@ -157,7 +164,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.loadPosts({});
+		this.loadPosts();
 	}
 
 	getSelectedOrgStructure(): any {
@@ -283,7 +290,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	jobRequisitionTypeChange(event: any): void {
 		this.received = false;
 		if (event.id === 'sent') {
-			this.loadPosts({ requested: true });
+			this.loadPosts();
 		}
 		if (event.id === 'received') {
 			this.received = true;
