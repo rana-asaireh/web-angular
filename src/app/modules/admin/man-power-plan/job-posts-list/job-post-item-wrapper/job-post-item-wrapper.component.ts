@@ -134,11 +134,6 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		);
 	}
 
-	initOrgStructureDropdown(id: string): void {
-		setTimeout(() => this.form.controls.orgStructDropdown.setValue(id));
-		this.orgStructureChange({ id });
-	}
-
 	loadPosts(): void {
 		const options = {
 			planned: false,

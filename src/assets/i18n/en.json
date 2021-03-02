@@ -463,6 +463,7 @@
 		"no_of_vacancies": "No. Of Vacancies",
 		"closed_vacancies": "Closed Vacancies",
 		"no_of_days_open": "No. Of Days Open",
-		"vacancies": "Vacancies"
+		"vacancies": "Vacancies",
+		"vacancy_details": "Vacancy Details"
 	}
 }

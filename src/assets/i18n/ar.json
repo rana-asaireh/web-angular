@@ -377,6 +377,7 @@
 		"no_of_vacancies": "عدد الوظائف الشاغرة",
 		"closed_vacancies": "الوظائف المغلقة",
 		"no_of_days_open": "عدد الأيام منذ النشر",
-		"vacancies": "الشواغر"
+		"vacancies": "الشواغر",
+		"vacancy_details": "تفاصيل الوظيفة الشاغرة"
 	}
 }
