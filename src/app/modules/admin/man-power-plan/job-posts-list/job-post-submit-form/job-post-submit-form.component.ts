@@ -774,7 +774,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 	}
 	loadJobTypes(term?: string): void {
 		this.listService
-			.getList(apiPaths.admin.dropdownValues.job_types, { name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+			.getList(apiPaths.admin.dropdownValues.jobTypes, { name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
 			.subscribe(response => {
 				this.populateDropdownValues(response, 'jobType');
 			});

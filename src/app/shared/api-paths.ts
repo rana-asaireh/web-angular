@@ -125,7 +125,7 @@ export const apiPaths = {
 				update: environment.apiPath + '/benefits/{id}?type={type}',
 				delete: environment.apiPath + '/benefits/{id}?type={type}',
 			},
-			job_types: {
+			jobTypes: {
 				list: environment.apiPath + '/job-types?type={type}',
 				find: environment.apiPath + '/job-types?type={type}',
 				create: environment.apiPath + '/job-types?type={type}',
