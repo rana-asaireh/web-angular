@@ -381,6 +381,7 @@
 		"vacancy_details": "تفاصيل الوظيفة الشاغرة",
 		"job_not_published": "لم يتم نشر الوظيفة",
 		"job_not_opened": "لم يتم فتح الوظيفة",
-		"add_full_details": "أضف جميع التفاصيل"
+		"add_full_details": "أضف جميع التفاصيل",
+		"approvers": "الموافقون"
 	}
 }

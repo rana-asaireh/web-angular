@@ -1,26 +1,48 @@
-<div class="d-flex" *ngIf="jobPost">
-	<div class="flex-grow-1 d-flex flex-column mr-3">
-		<div class="mb-2 p-3 bg-white">
-			<hyr-job-post-status [jobPost]="jobPost"></hyr-job-post-status>
+<div class="h-100 row" *ngIf="jobPost">
+	<div class="col-md-4 mr-3">
+		<div class="mb-2 bg-white">
+			<div class="page-heading p-3 fs-14">{{ 'man_power_plan.current_requisition_status' | translate }}</div>
+			<div class="p-3">
+				<hyr-job-post-status [jobPost]="jobPost" [hideTopLabel]="true"></hyr-job-post-status>
+			</div>
 		</div>
-		<div class="p-3 bg-white">
-			<hyr-job-post-approvers [approvers]="jobPost.basic_details.approvers"></hyr-job-post-approvers>
+		<div class="bg-white">
+			<div class="page-heading p-3 fs-14">{{ 'man_power_plan.approvers' | translate }}</div>
+			<div class="p-3">
+				<hyr-job-post-approvers [approvers]="jobPost.basic_details.approvers"></hyr-job-post-approvers>
+			</div>
 		</div>
 	</div>
-	<div class="flex-grow-1 p-3 bg-white">
-		<div class="text-headings font-weight-bold">{{ 'man_power_plan.vacancy_details' | translate }}</div>
-		<hyr-info-section [jobPost]="jobPost" [showActions]="false"></hyr-info-section>
-		<hr />
-		<div class="d-flex flex-wrap justify-content-center align-items-center">
+
+	<div class="col-md-7 bg-white p-0">
+		<div class="page-heading p-3 fs-14">
+			{{ 'man_power_plan.vacancy_details' | translate }}
+			<div>
+				<hyr-button type="button" classes="p-1 m-1 text-body border-body" icon="delete"></hyr-button>
+				<hyr-button
+					type="button"
+					classes="p-1 m-1 text-body border-body"
+					icon="edit"
+					(clicked)="openJobPostSubmit()"
+				></hyr-button>
+			</div>
+		</div>
+		<div class="p-3">
+			<div class="mb-4">
+				<hyr-info-section [jobPost]="jobPost" [showActions]="false"></hyr-info-section>
+			</div>
+			<hr />
+		</div>
+		<div class="w-100 d-flex flex-wrap p-3 justify-content-center align-items-center">
 			<div
 				*ngFor="let unit of units"
-				class="w-25 d-flex flex-column primary-border p-3 m-2 justify-content-center align-items-start"
+				class="w-300 d-flex flex-column primary-border p-3 m-2 justify-content-center align-items-start"
 			>
 				<div class="font-weight-bold text-headings text-capitalize fs-14">{{ unit.unitName }}</div>
 				<div class="text-headings opacity-4 text-capitalize fs-14">{{ unit.levelName }}</div>
 			</div>
 
-			<div class="w-25 d-flex flex-column primary-border p-3 m-2 justify-content-center align-items-start">
+			<div class="w-300 d-flex flex-column primary-border p-3 m-2 justify-content-center align-items-start">
 				<div class="font-weight-bold text-headings text-capitalize fs-14">
 					{{ jobPost.created_at | date: 'd MMMM, y' }}
 				</div>
@@ -29,7 +51,7 @@
 				</div>
 			</div>
 
-			<div class="w-25 d-flex flex-column primary-border p-3 m-2 justify-content-center align-items-start">
+			<div class="w-300 d-flex flex-column primary-border p-3 m-2 justify-content-center align-items-start">
 				<div class="font-weight-bold text-headings text-capitalize fs-14">
 					{{ jobPost.requisition_date | date: 'd MMMM, y' }}
 				</div>
@@ -38,7 +60,7 @@
 				</div>
 			</div>
 
-			<div class="w-25 d-flex flex-column primary-border p-3 m-2 justify-content-center align-items-start">
+			<div class="w-300 d-flex flex-column primary-border p-3 m-2 justify-content-center align-items-start">
 				<div *ngIf="jobPost.publishing_date" class="font-weight-bold text-headings text-capitalize fs-14">
 					{{ jobPost.publishing_date | date: 'd MMMM, y' }}
 				</div>
@@ -50,7 +72,7 @@
 				</div>
 			</div>
 
-			<div class="w-25 d-flex flex-column primary-border p-3 m-2 justify-content-center align-items-start">
+			<div class="w-300 d-flex flex-column primary-border p-3 m-2 justify-content-center align-items-start">
 				<div *ngIf="jobPost.closing_date" class="font-weight-bold text-headings text-capitalize fs-14">
 					{{ jobPost.closing_date | date: 'd MMMM, y' }}
 				</div>
@@ -63,12 +85,14 @@
 			</div>
 		</div>
 
-		<hyr-button
-			type="button"
-			classes="btn-outline-primary"
-			label="man_power_plan.add_full_details"
-			(clicked)="openJobPostSubmit()"
-		>
-		</hyr-button>
+		<div class="w-100 d-flex justify-content-center align-items-center mt-5 p-3">
+			<hyr-button
+				type="button"
+				classes="btn-outline-primary btn-sm px-5"
+				label="man_power_plan.add_full_details"
+				(clicked)="openJobPostSubmit()"
+			>
+			</hyr-button>
+		</div>
 	</div>
 </div>

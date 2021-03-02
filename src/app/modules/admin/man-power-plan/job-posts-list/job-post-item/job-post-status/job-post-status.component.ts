@@ -8,6 +8,7 @@ import { JobPost } from '@shared/models/job-post-item.model';
 })
 export class JobPostStatusComponent implements OnInit {
 	@Input() jobPost!: JobPost;
+	@Input() hideTopLabel = false;
 	approvers: any[] = [];
 	constructor() {}
 
