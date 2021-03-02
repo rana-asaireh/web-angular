@@ -350,8 +350,8 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			label: '',
 			// its important to define options here so the field take it when you edit on it
 			options: [],
-			dropDownSearch: (event: any) => {
-				this.loadAssessmentTestForCandidates(event.data.term);
+			dropDownSearch: (/* event: any */) => {
+				this.loadAssessmentTestForCandidates(/* event.data.term */);
 			},
 			configs: {
 				multiple: true,
