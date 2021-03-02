@@ -22,7 +22,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges {
 	formGroup: FormGroup = new FormGroup({});
 	dateFrom = new Datepicker({
 		key: 'dateFrom',
-		label: 'man_power_plan.reset.from',
+		label: 'man_power_plan.from',
 		config: {
 			hideTopLabel: true,
 			classes: '',
@@ -30,7 +30,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges {
 	});
 	dateTo = new Datepicker({
 		key: 'dateTo',
-		label: 'man_power_plan.reset.to',
+		label: 'man_power_plan.to',
 		validation: {},
 		config: {
 			hideTopLabel: true,

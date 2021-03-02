@@ -39,10 +39,12 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	formData: any = {
 		name: '',
 		levels: {},
+		units: [],
 		statuses: [],
 		date: { from: '', to: '' },
 	};
 	received = false;
+	params: { name: string; value: any }[] = [];
 
 	jobRequisitionType = new Dropdown({
 		key: 'jobRequisitionType',
@@ -136,16 +138,12 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	}
 
 	loadPosts(): void {
-		const options = {
-			planned: false,
-			requested: false,
-		};
 		if (this.type === 'budgeted_vacancies') {
-			options.planned = true;
+			this.params.unshift({ name: 'planned', value: true });
 		} else if (!this.received) {
-			options.requested = true;
+			this.params.unshift({ name: 'requested', value: true });
 		}
-		this.jobPostListService.getJobPosts({ page: this.pagination.page, ...options }).subscribe(
+		this.jobPostListService.getJobPosts({ page: this.pagination.page, params: this.params }).subscribe(
 			(data: any) => {
 				this.jobPosts = data.docs;
 				this.setPagination(data.page, data.totalDocs, data.limit);
@@ -190,13 +188,13 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		const dateSection = {
 			type: 'accordion',
 			key: 'datePublished',
-			title: this.translate.instant('man_power_plan.reset.date_published'),
+			title: this.translate.instant('man_power_plan.date_published'),
 			isDateRange: true,
 		};
 		const statusSection = {
 			type: 'accordion',
 			key: 'status',
-			title: this.translate.instant('man_power_plan.reset.status'),
+			title: this.translate.instant('man_power_plan.status'),
 			isStatus: true,
 			children: [],
 		};
@@ -211,6 +209,8 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	}
 
 	orgStructureChange(event: any): void {
+		this.params = [];
+		this.loadPosts();
 		if (event.id === undefined) {
 			this.selectedOrgStructId = '';
 			this.resetSections();
@@ -234,6 +234,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	}
 
 	filterFormSubmitted(event: any): void {
+		this.params = [];
 		this.resetFormData();
 		if (this.selectedOrgStructId === '') {
 			return;
@@ -248,6 +249,11 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		}
 		this.addSelectedUnits(event);
 		console.log(this.formData);
+
+		for (const unit of this.formData.units) {
+			this.params.push({ name: 'units', value: unit });
+		}
+		this.loadPosts();
 	}
 
 	addSelectedUnits(formValue: any): void {
@@ -258,10 +264,12 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 				this.formData.levels[level._id] = [];
 				if (formLevel.selectAll) {
 					this.formData.levels[level._id].push(...level.units.map((unit: any) => unit._id));
+					this.formData.units.push(...level.units.map((unit: any) => unit._id));
 				} else {
 					for (const unit of level.units) {
 						if (formValue[level._id][unit._id]) {
 							this.formData.levels[level._id].push(unit._id);
+							this.formData.units.push(unit._id);
 						}
 					}
 				}
@@ -272,6 +280,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	resetFormData(): void {
 		this.formData.name = '';
 		this.formData.levels = {};
+		this.formData.units = [];
 		this.formData.statuses = [];
 		this.formData.date.from = '';
 		this.formData.date.to = '';
