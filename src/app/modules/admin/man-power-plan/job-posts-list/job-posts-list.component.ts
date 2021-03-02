@@ -13,7 +13,7 @@ import { JobPostSubmitComponent } from './job-post-submit/job-post-submit.compon
 })
 export class JobPostsListComponent implements OnInit {
 	@ViewChild('nav') ngbNav: any;
-	activeTab = 'budgeted_vacancies';
+	activeTab = 'published_jobs';
 	posts: any[] = [];
 	jobPostModalReference: NgbModalRef | null = null;
 	filterSections: any[] = [];

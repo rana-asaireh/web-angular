@@ -22,7 +22,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges {
 	formGroup: FormGroup = new FormGroup({});
 	dateFrom = new Datepicker({
 		key: 'dateFrom',
-		label: 'settings.man_power_plan_search.from',
+		label: 'man_power_plan.reset.from',
 		config: {
 			hideTopLabel: true,
 			classes: '',
@@ -30,7 +30,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges {
 	});
 	dateTo = new Datepicker({
 		key: 'dateTo',
-		label: 'settings.man_power_plan_search.to',
+		label: 'man_power_plan.reset.to',
 		validation: {},
 		config: {
 			hideTopLabel: true,
@@ -104,9 +104,9 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges {
 
 	getShowLabel(): string {
 		if (this.showMore) {
-			return 'settings.man_power_plan_search.show_less';
+			return 'man_power_plan.show_less';
 		}
-		return 'settings.man_power_plan_search.show_more';
+		return 'man_power_plan.show_more';
 	}
 
 	showMoreButtonNeeded(): boolean {

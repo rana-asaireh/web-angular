@@ -51,7 +51,6 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 		this.categoriesService.getCategories().subscribe(
 			data => {
 				this.categoriesList = data;
-				console.log(this.categoriesList);
 			},
 			() => {},
 		);

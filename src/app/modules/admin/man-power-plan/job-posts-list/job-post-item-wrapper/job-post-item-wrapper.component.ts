@@ -13,6 +13,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { Observable, Subscription } from 'rxjs';
 import { JobPost } from '@shared/models/job-post-item.model';
+import { yearMonthDay } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-job-post-item-wrapper',
@@ -189,13 +190,13 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		const dateSection = {
 			type: 'accordion',
 			key: 'datePublished',
-			title: this.translate.instant('settings.man_power_plan_search.date_published'),
+			title: this.translate.instant('man_power_plan.reset.date_published'),
 			isDateRange: true,
 		};
 		const statusSection = {
 			type: 'accordion',
 			key: 'status',
-			title: this.translate.instant('settings.man_power_plan_search.status'),
+			title: this.translate.instant('man_power_plan.reset.status'),
 			isStatus: true,
 			children: [],
 		};
@@ -238,11 +239,13 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 			return;
 		}
 		this.formData.name = event.query;
-		const dateFrom = event.datePublished.dateFrom;
-		const dateTo = event.datePublished.dateTo;
-		this.formData.date.from = dateFrom ? `${dateFrom.day}/${dateFrom.month}/${dateFrom.year}` : null;
-		this.formData.date.to = dateTo ? `${dateTo.day}/${dateTo.month}/${dateTo.year}` : null;
-		this.addSelectedStatuses(event.status);
+		if (event.datePublished) {
+			this.formData.date.from = event.datePublished.dateFrom ? yearMonthDay(event.datePublished.dateFrom) : null;
+			this.formData.date.to = event.datePublished.dateTo ? yearMonthDay(event.datePublished.dateTo) : null;
+		}
+		if (event.status) {
+			this.addSelectedStatuses(event.status);
+		}
 		this.addSelectedUnits(event);
 		console.log(this.formData);
 	}
@@ -250,24 +253,18 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	addSelectedUnits(formValue: any): void {
 		const orgStruct = this.getSelectedOrgStructure();
 		for (const level of orgStruct.levels) {
-			this.formData.levels[level._id] = [];
-		}
-
-		for (const level of orgStruct.levels) {
-			for (const unit of level.units) {
-				if (formValue[level._id].selectAll) {
-					this.formData.levels[level._id].push(unit._id);
-					continue;
+			const formLevel = formValue[level._id];
+			if (formLevel) {
+				this.formData.levels[level._id] = [];
+				if (formLevel.selectAll) {
+					this.formData.levels[level._id].push(...level.units.map((unit: any) => unit._id));
+				} else {
+					for (const unit of level.units) {
+						if (formValue[level._id][unit._id]) {
+							this.formData.levels[level._id].push(unit._id);
+						}
+					}
 				}
-				if (formValue[level._id][unit._id]) {
-					this.formData.levels[level._id].push(unit._id);
-				}
-			}
-		}
-
-		for (const level of orgStruct.levels) {
-			if (this.formData.levels[level._id].length === 0) {
-				delete this.formData.levels[level._id];
 			}
 		}
 	}

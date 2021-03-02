@@ -278,7 +278,7 @@
 			"deleted_successfully": "تمت عملية الحذف بنجاح",
 			"are_you_sure_you_want_to_delete": "هل أنت متأكد أنك تريد الحذف؟"
 		},
-		"man_power_plan_search": {
+		"man_power_plan": {
 			"date_published": "تاريخ النشر",
 			"status": "الحالة",
 			"reset": "إعادة تعيين",
