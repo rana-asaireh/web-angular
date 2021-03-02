@@ -20,7 +20,7 @@ export class JobPostDetailsComponent implements OnInit {
 	}
 
 	loadOrgStructLevels(): void {
-		this.orgStructureService.getItem(this.jobPost.basic_details.org_structure).subscribe(
+		this.orgStructureService.getItem(this.jobPost.basic_details.org_structure._id).subscribe(
 			(data: any) => {
 				if (data.levels) {
 					for (const level of data.levels) {

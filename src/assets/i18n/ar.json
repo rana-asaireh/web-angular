@@ -376,8 +376,11 @@
 		"no_of_applications": "عدد الطلبات",
 		"no_of_vacancies": "عدد الوظائف الشاغرة",
 		"closed_vacancies": "الوظائف المغلقة",
-		"no_of_days_open": "عدد الأيام منذ النشر",
+		"no_of_days_open": "عدد الأيام منذ الفتح",
 		"vacancies": "الشواغر",
-		"vacancy_details": "تفاصيل الوظيفة الشاغرة"
+		"vacancy_details": "تفاصيل الوظيفة الشاغرة",
+		"job_not_published": "لم يتم نشر الوظيفة",
+		"job_not_opened": "لم يتم فتح الوظيفة",
+		"add_full_details": "أضف جميع التفاصيل"
 	}
 }

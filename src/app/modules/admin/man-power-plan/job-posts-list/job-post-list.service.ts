@@ -43,6 +43,15 @@ export class JobPostListService {
 		);
 	}
 
+	getJobPostById(id: string): Observable<any> {
+		const url = `${apiPaths.admin.jobPosting.getItem.replace('{job_post_id}', id)}`;
+		return this.http.get(url).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
 	performAction(id: string, action: string): Observable<any> {
 		return this.http
 			.put(`${apiPaths.admin.jobPosting.action.replace('{id}', id).replace('{action}', action)}`, {})

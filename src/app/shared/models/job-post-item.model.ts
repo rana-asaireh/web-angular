@@ -44,7 +44,7 @@ export interface JobPostBasicDetails {
 	approvers: Approver[];
 	hiring_managers: JobPostHiringManager[];
 	title: string;
-	org_structure: string;
+	org_structure: any;
 	budgeted: boolean;
 	number_of_vacancies: number;
 }

@@ -94,7 +94,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	}
 
 	showDetails(): void {
-		this.router.navigate(['admin/man-power-plan/details', { jobPost: JSON.stringify(this.jobPost) }]);
+		this.router.navigate(['admin/man-power-plan/details', { jobPostId: this.jobPost._id }]);
 	}
 
 	performAction(action: any): void {

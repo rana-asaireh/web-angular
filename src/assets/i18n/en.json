@@ -465,6 +465,9 @@
 		"sectors": "Sectors",
 		"functional_areas": "Functional Areas",
 		"job_types": "Job Types",
-		"admins": "Admins"
+		"admins": "Admins",
+		"job_not_published": "Job Not Published",
+		"job_not_opened": "Job Not Opened",
+		"add_full_details": "Add Full Details"
 	}
 }
