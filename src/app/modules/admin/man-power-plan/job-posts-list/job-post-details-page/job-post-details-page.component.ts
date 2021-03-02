@@ -2,6 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { Location } from '@angular/common';
 import { JobPost } from '@shared/models/job-post-item.model';
+import { JobPostListService } from '../job-post-list.service';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { ToastService } from '@shared/services/toast/toast.service';
 
 @Component({
 	selector: 'hyr-job-post-details-page',
@@ -10,14 +13,34 @@ import { JobPost } from '@shared/models/job-post-item.model';
 })
 export class JobPostDetailsPageComponent implements OnInit {
 	jobPost!: JobPost;
+	id = '';
 
-	constructor(private route: ActivatedRoute, private location: Location) {}
+	constructor(
+		private route: ActivatedRoute,
+		private location: Location,
+		private jobPostListService: JobPostListService,
+		private toastService: ToastService,
+	) {}
 
 	ngOnInit(): void {
 		this.route.paramMap.subscribe((params: ParamMap) => {
-			const jobPostStr = params.get('jobPost');
-			this.jobPost = JSON.parse(jobPostStr ? jobPostStr : '') as JobPost;
+			this.id = params.get('jobPostId') as string;
+			this.loadJobPost();
 		});
+	}
+
+	loadJobPost(): void {
+		this.jobPostListService.getJobPostById(this.id).subscribe(
+			(data: any) => {
+				this.jobPost = data as JobPost;
+			},
+			(error: any) => {
+				this.toastService.show(error?.error?.message, {
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+			},
+		);
 	}
 
 	goBack(): void {
