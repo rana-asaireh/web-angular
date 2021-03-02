@@ -1,9 +1,15 @@
 <div class="w-100 h-100 bg-white">
 	<div class="page-head">
-		<h2 class="fs-20 text-capitalize m-0">
+		<h2 class="fs-20 text-capitalize mb-2 mb-md-0">
 			{{ 'settings.dropdown_values.benefit' | translate }}
 		</h2>
-		<hyr-button type="button" classes="btn btn-primary" label="settings.dropdown_values.create_new"> </hyr-button>
+		<hyr-button
+			type="button"
+			classes="btn btn-primary"
+			label="settings.dropdown_values.create_new"
+			(click)="createNew()"
+		>
+		</hyr-button>
 	</div>
 	<div class="px-4 py-3 border-bottom border-top">
 		<div

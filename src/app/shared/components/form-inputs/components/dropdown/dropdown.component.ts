@@ -32,7 +32,7 @@ export class DropdownComponent implements OnInit {
 	}
 
 	search(event: any): any {
-		this.dropdownSearch.emit(event);
+		this.dropdownSearch.emit({ data: event, input: this.input });
 	}
 
 	changed(id: string): void {

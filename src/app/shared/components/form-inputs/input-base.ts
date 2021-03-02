@@ -7,7 +7,7 @@ interface FormInputConfig<T> {
 	placeholder?: string;
 	controlType?: string;
 	type?: string;
-	options?: { id: number; key: string; value: string }[];
+	options?: { id: number; key: string; value: string; [key: string]: any }[];
 	config?: Record<string, any>;
 }
 

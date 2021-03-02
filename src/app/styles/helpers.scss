@@ -83,6 +83,11 @@ ngb-pagination {
 	@extend .p-4;
 	border-bottom: $border;
 }
+@include media-breakpoint-down('sm') {
+	.page-head {
+		display: block;
+	}
+}
 
 /* opacity */
 @for $i from 1 to 5 {

@@ -23,7 +23,7 @@
 	class="bg-white h-100 d-flex flex-column"
 >
 	<div class="page-head">
-		<h2 class="fs-20 text-capitalize m-0">{{ 'settings.roles.list.header_text' | translate }}</h2>
+		<h2 class="fs-20 text-capitalize mb-2 mb-md-0">{{ 'settings.roles.list.header_text' | translate }}</h2>
 		<div class="d-flex flex-column flex-md-row">
 			<hyr-search-bar
 				class="mt-1 mr-1"
@@ -46,7 +46,7 @@
 			[id]="role._id"
 			(delete)="onDelete(role)"
 			(edit)="onEdit(role._id)"
-			[canDelete]="canDelete"
+			[canDelete]="canDelete && !role.fixed"
 			[deleted]="role.deleted"
 		></hyr-list-card>
 	</div>
