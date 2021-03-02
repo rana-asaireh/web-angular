@@ -1,8 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { ItemsList } from '@ng-select/ng-select/lib/items-list';
 import { apiPaths } from '@shared/api-paths';
-import { FilterOptions } from '@shared/models/dropdown-values.model';
+import { FilterOptions, List } from '@shared/models/dropdown-values.model';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -11,8 +10,8 @@ import { Observable } from 'rxjs';
 export class JobTypesService {
 	constructor(private http: HttpClient) {}
 
-	getJobTypesList(options: FilterOptions, type: string): Observable<ItemsList> {
-		return this.http.get<ItemsList>(
+	getJobTypesList(options: FilterOptions, type: string): Observable<List> {
+		return this.http.get<List>(
 			`${apiPaths.admin.dropdownValues.jobTypes.list.replace('{type}', type)}&page=${options?.page || '1'}
 			${options.name ? '&name=' + encodeURIComponent(options.name) : ''}
 			${options.status ? '&status=' + encodeURIComponent(options.status) : ''}`,

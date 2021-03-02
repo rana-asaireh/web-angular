@@ -10,10 +10,10 @@ import { DepartmentsService } from '../../../dropdown-values/departments/departm
 import { combineLatest, Observable } from 'rxjs';
 import { SectorsList } from '@shared/models/sectors.model';
 import { FunctionalAreasList } from '@shared/models/functional-areas.model';
-import { ItemsList } from '@ng-select/ng-select/lib/items-list';
 import { JobTypesService } from '../../../dropdown-values/job-types/job-types.service';
 import { UsersService } from '../../../users/services/users.service';
 import { TranslateService } from '@ngx-translate/core';
+import { List } from '@shared/models/dropdown-values.model';
 
 @Component({
 	selector: 'hyr-published-post-wrapper',
@@ -38,7 +38,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		// this.loadPublishedPosts();
+		this.loadPublishedPosts();
 		this.loadFiltersData();
 	}
 
@@ -84,17 +84,31 @@ export class PublishedPostWrapperComponent implements OnInit {
 			this.loadDepartments(),
 			this.loadJobTypes(),
 			this.loadAdmins(),
-		]).subscribe(([sectorsList, functionalAreaList, departmentsList, jobTypesList, loadAdmins]) => {
-			console.log(sectorsList, functionalAreaList, departmentsList, jobTypesList, loadAdmins);
-
+		]).subscribe(([sectorsList, functionalAreaList, jobTypesList, adminsList]) => {
 			this.filterSections = [
 				{
 					type: 'accordion',
 					key: 'sectors',
-					title: this.translate.instant('settings.man_power_plan_search.sectors'),
-					children: sectorsList.docs.map(sector => {
-						return { name: sector.job_post, id: sector._id };
-					}),
+					title: this.translate.instant('man_power_plan.sectors'),
+					children: this.getSectionChildren(sectorsList),
+				},
+				{
+					type: 'accordion',
+					key: 'functionalAreas',
+					title: this.translate.instant('man_power_plan.functional_areas'),
+					children: this.getSectionChildren(functionalAreaList),
+				},
+				{
+					type: 'accordion',
+					key: 'jobTypes',
+					title: this.translate.instant('man_power_plan.job_types'),
+					children: this.getSectionChildren(jobTypesList),
+				},
+				{
+					type: 'accordion',
+					key: 'admins',
+					title: this.translate.instant('man_power_plan.admins'),
+					children: this.getSectionChildren(adminsList),
 				},
 			];
 		});
@@ -110,14 +124,25 @@ export class PublishedPostWrapperComponent implements OnInit {
 		);
 	}
 
-	loadDepartments(term?: string): Observable<ItemsList> {
+	loadDepartments(term?: string): Observable<List> {
 		return this.departmentsService.getDepartmentsList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST);
 	}
 
-	loadJobTypes(term?: string): Observable<ItemsList> {
+	loadJobTypes(term?: string): Observable<List> {
 		return this.jobTypesService.getJobTypesList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST);
 	}
-	loadAdmins(term?: string): Observable<ItemsList> {
+	loadAdmins(term?: string): Observable<List> {
 		return this.usersService.getUsersList({ name: term });
+	}
+
+	getSectionChildren(
+		list: any,
+	): {
+		name: string;
+		id: string;
+	}[] {
+		return list.docs.map((item: any) => {
+			return { name: item.job_post, id: item._id };
+		});
 	}
 }
