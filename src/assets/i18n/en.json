@@ -468,6 +468,8 @@
 		"admins": "Admins",
 		"job_not_published": "Job Not Published",
 		"job_not_opened": "Job Not Opened",
-		"add_full_details": "Add Full Details"
+		"add_full_details": "Add Full Details",
+		"by_users": "By Users",
+		"orgStructures": "Organization Structures"
 	}
 }

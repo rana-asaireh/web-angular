@@ -1,7 +1,13 @@
-<div class="d-flex w-100 justify-content-between">
-	<hyr-left-side-filter class="pr-3" [sections]="filterSections" (formSubmitted)="filterFormSubmitted($event)">
-	</hyr-left-side-filter>
-	<div class="d-flex flex-column flex-grow-1">
+<div class="row">
+	<div class="col-3">
+		<hyr-left-side-filter
+			[sections]="filterSections"
+			(formSubmitted)="filterFormSubmitted($event)"
+			(filterChanged)="filterChanged($event)"
+		>
+		</hyr-left-side-filter>
+	</div>
+	<div class="col-9">
 		<div class="w-100 pb-4">
 			<div class="d-flex">
 				<span class="text-headings mr-1">{{ postCount }}</span>

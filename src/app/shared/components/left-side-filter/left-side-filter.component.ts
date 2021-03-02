@@ -12,8 +12,10 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 export class LeftSideFilterComponent implements OnInit, AfterViewInit, OnChanges {
 	@Input() sections: any[] = [];
 	@Output() formSubmitted = new EventEmitter<any>();
+	@Output() filterChanged = new EventEmitter<any>();
 	formGroup: FormGroup = new FormGroup({});
 	dropdowns: any = {};
+	expandedSections: string[] = [];
 
 	constructor(private inputsGenerator: InputsGeneratorService) {}
 	ngOnChanges(changes: SimpleChanges): void {
@@ -22,6 +24,10 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit, OnChanges
 				this.removeOldControls(changes.sections.previousValue);
 			}
 			this.addDropDowns();
+			// expand all
+			(changes.sections.currentValue || []).forEach((_: any, index: number) => {
+				this.expandedSections.push('panel-' + (index + 1));
+			});
 		}
 	}
 
@@ -67,6 +73,10 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit, OnChanges
 		if (query) {
 			this.emitFormData();
 		}
+	}
+
+	emitFilterChanged(section: any, formGroupValue: any): void {
+		this.filterChanged.emit({ section, formGroupValue });
 	}
 
 	emitFormData(): void {

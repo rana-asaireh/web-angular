@@ -7,13 +7,19 @@ import { TOAST_DEFAULT_DELAY } from 'src/app/shared/constants';
 import { SectorsService } from '../../../dropdown-values/sectors/sectors.service';
 import { FunctionalAreasService } from '../../../dropdown-values/functional-area/functional-areas.service';
 import { DepartmentsService } from '../../../dropdown-values/departments/departments.service';
-import { combineLatest, Observable } from 'rxjs';
+import { combineLatest, Observable, of } from 'rxjs';
 import { SectorsList } from '@shared/models/sectors.model';
 import { FunctionalAreasList } from '@shared/models/functional-areas.model';
 import { JobTypesService } from '../../../dropdown-values/job-types/job-types.service';
 import { UsersService } from '../../../users/services/users.service';
 import { TranslateService } from '@ngx-translate/core';
 import { List } from '@shared/models/dropdown-values.model';
+import { OrgStructureService } from '../../../org-structure/service/org-structure.service';
+import { OrgStructure } from '@shared/models/org-structure';
+import { FullNamePipe } from '@shared/pipes/full-name.pipe';
+import { catchError } from 'rxjs/operators';
+import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
+import { FormGroup } from '@angular/forms';
 
 @Component({
 	selector: 'hyr-published-post-wrapper',
@@ -25,6 +31,10 @@ export class PublishedPostWrapperComponent implements OnInit {
 	filterSections: any[] = [];
 	pagination: Pagination = PAGINATION_INITIALS;
 	postCount = 0;
+	statuses: any;
+	userOrgStructures: OrgStructure[] = [];
+	orgStructDropdown: Dropdown<{}> | null = null;
+	form: FormGroup = new FormGroup({});
 
 	constructor(
 		private jobPostListService: JobPostListService,
@@ -35,6 +45,8 @@ export class PublishedPostWrapperComponent implements OnInit {
 		private jobTypesService: JobTypesService,
 		private usersService: UsersService,
 		private translate: TranslateService,
+		private orgStructureService: OrgStructureService,
+		private fullNamePipe: FullNamePipe,
 	) {}
 
 	ngOnInit(): void {
@@ -77,14 +89,69 @@ export class PublishedPostWrapperComponent implements OnInit {
 		console.log(event);
 	}
 
+	filterChanged({ section, formGroupValue }: any): void {
+		const orgnizationStructureSectionPosition = this.filterSections.findIndex(
+			sectionObj => sectionObj.key === 'orgStructures',
+		);
+		if (section.key === 'orgStructures') {
+			const keys = Object.keys(formGroupValue.orgStructures);
+			for (const key of keys) {
+				const selectedOrgStructure = this.userOrgStructures.find(orgStructure => {
+					return orgStructure._id === key && formGroupValue.orgStructures[key];
+				});
+				// now we need to loop through the levels and make sure they are exist
+				if (selectedOrgStructure) {
+					selectedOrgStructure.levels.forEach(level => {
+						const existingLevel = this.filterSections.find(sectionObj => sectionObj.key === level._id);
+						if (!existingLevel) {
+							this.filterSections.splice(orgnizationStructureSectionPosition, 0, {
+								type: 'accordion',
+								key: level._id,
+								title: level.name,
+								children: level.units.map(unit => {
+									return { name: unit.name, id: unit._id };
+								}),
+							});
+						}
+					});
+				}
+			}
+		}
+	}
+
+	orgStructureSelectionChange(event: any): void {
+		if (!event.id) {
+			// this.resetLevelsSections();
+			return;
+		}
+		// this.resetLevelsSections();
+		const orgStructure = this.getSelectedOrgStructure(event.id);
+		if (orgStructure) {
+			for (const level of orgStructure.levels) {
+				const section = {
+					type: 'accordion',
+					key: level._id,
+					title: level.name,
+					children: [],
+				};
+				for (const unit of level.units) {
+					(section.children as Array<any>).push({ name: unit.name, id: unit._id });
+				}
+				this.filterSections.push(section);
+			}
+		}
+	}
+
 	loadFiltersData(): void {
 		combineLatest([
-			this.loadSectors(),
-			this.loadFunctionalArea(),
-			this.loadDepartments(),
-			this.loadJobTypes(),
-			this.loadAdmins(),
-		]).subscribe(([sectorsList, functionalAreaList, jobTypesList, adminsList]) => {
+			this.loadSectors().pipe(catchError(error => of(error))),
+			this.loadFunctionalArea().pipe(catchError(error => of(error))),
+			this.loadAdmins().pipe(catchError(error => of(error))),
+			this.loadJobTypes().pipe(catchError(error => of(error))),
+			this.loadOrganizationStructures().pipe(catchError(error => of(error))),
+			this.loadStatuses().pipe(catchError(error => of(error))),
+		]).subscribe(([sectorsList, functionalAreaList, adminsList, jobTypesList, orgStructures, statuses]) => {
+			this.userOrgStructures = orgStructures;
 			this.filterSections = [
 				{
 					type: 'accordion',
@@ -100,15 +167,40 @@ export class PublishedPostWrapperComponent implements OnInit {
 				},
 				{
 					type: 'accordion',
+					key: 'byUsers',
+					title: this.translate.instant('man_power_plan.by_users'),
+					children: adminsList.docs.map((item: any) => {
+						return { name: this.fullNamePipe.transform(item), id: item._id };
+					}),
+				},
+				{
+					type: 'accordion',
 					key: 'jobTypes',
 					title: this.translate.instant('man_power_plan.job_types'),
 					children: this.getSectionChildren(jobTypesList),
 				},
 				{
 					type: 'accordion',
-					key: 'admins',
-					title: this.translate.instant('man_power_plan.admins'),
-					children: this.getSectionChildren(adminsList),
+					key: 'orgStructures',
+					title: this.translate.instant('man_power_plan.orgStructures'),
+					children: orgStructures.map((item: any) => {
+						return { name: item.name, id: item._id };
+					}),
+				},
+				{
+					type: 'accordion',
+					key: 'datePublished',
+					title: this.translate.instant('man_power_plan.date_published'),
+					isDateRange: true,
+				},
+				{
+					type: 'accordion',
+					key: 'status',
+					title: this.translate.instant('man_power_plan.status'),
+					isStatus: true,
+					children: statuses.map((item: any) => {
+						return { name: item.name, id: item._id };
+					}),
 				},
 			];
 		});
@@ -135,6 +227,14 @@ export class PublishedPostWrapperComponent implements OnInit {
 		return this.usersService.getUsersList({ name: term });
 	}
 
+	loadStatuses(): Observable<List> {
+		return this.jobPostListService.getStatuses();
+	}
+
+	loadOrganizationStructures(): Observable<OrgStructure[]> {
+		return this.orgStructureService.getCurrentUserOrgStructures();
+	}
+
 	getSectionChildren(
 		list: any,
 	): {
@@ -142,7 +242,13 @@ export class PublishedPostWrapperComponent implements OnInit {
 		id: string;
 	}[] {
 		return list.docs.map((item: any) => {
-			return { name: item.job_post, id: item._id };
+			return { name: item.job_post || item.name, id: item._id };
+		});
+	}
+
+	getSelectedOrgStructure(id: string): OrgStructure | undefined {
+		return this.userOrgStructures.find(orgStructure => {
+			return orgStructure._id === id;
 		});
 	}
 }

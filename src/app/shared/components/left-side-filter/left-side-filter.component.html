@@ -4,7 +4,7 @@
 			<hyr-search-bar [hideFilter]="true" [form]="formGroup"></hyr-search-bar>
 		</div>
 
-		<ngb-accordion #a="ngbAccordion" activeIds="panel-1">
+		<ngb-accordion #a="ngbAccordion" [activeIds]="expandedSections">
 			<ngb-panel id="panel-{{ i + 1 }}" *ngFor="let section of sections; index as i">
 				<ng-template ngbPanelHeader let-opened="opened">
 					<button
@@ -22,7 +22,7 @@
 							[inputData]="section"
 							[form]="formGroup"
 							[isStatus]="section.isStatus ? section.isStatus : false"
-							(filterChanged)="emitFormData()"
+							(filterChanged)="emitFilterChanged(section, formGroup.value)"
 						>
 						</hyr-job-post-accordion-content>
 					</div>

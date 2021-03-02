@@ -22,7 +22,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges {
 	formGroup: FormGroup = new FormGroup({});
 	dateFrom = new Datepicker({
 		key: 'dateFrom',
-		label: 'man_power_plan.reset.from',
+		label: 'man_power_plan.from',
 		config: {
 			hideTopLabel: true,
 			classes: '',
@@ -30,7 +30,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges {
 	});
 	dateTo = new Datepicker({
 		key: 'dateTo',
-		label: 'man_power_plan.reset.to',
+		label: 'man_power_plan.to',
 		validation: {},
 		config: {
 			hideTopLabel: true,
@@ -68,7 +68,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges {
 
 	generateCheckboxes(): void {
 		const selectAllCheckbox = new Checkbox({
-			key: 'selectAll',
+			key: 'selectAll' + this.inputData.key,
 			label: '',
 			value: false,
 			config: {
@@ -76,7 +76,10 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges {
 			},
 		});
 		this.checkboxes.push(selectAllCheckbox);
-		this.formGroup.addControl('selectAll', this.inputsGenerator.generateFormControl(selectAllCheckbox));
+		this.formGroup.addControl(
+			'selectAll' + this.inputData.key,
+			this.inputsGenerator.generateFormControl(selectAllCheckbox),
+		);
 		for (const item of this.inputData.children) {
 			const checkbox = new Checkbox({
 				key: item.id,

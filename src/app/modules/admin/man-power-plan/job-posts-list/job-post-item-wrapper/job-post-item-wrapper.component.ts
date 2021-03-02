@@ -183,20 +183,20 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	resetSections(): void {
 		this.filterSections = [];
 		this.statuses = [];
-		if (this.selectedOrgStructId === '') {
+		if (!this.selectedOrgStructId) {
 			return;
 		}
 		// add statuses and dates
 		const dateSection = {
 			type: 'accordion',
 			key: 'datePublished',
-			title: this.translate.instant('man_power_plan.reset.date_published'),
+			title: this.translate.instant('man_power_plan.date_published'),
 			isDateRange: true,
 		};
 		const statusSection = {
 			type: 'accordion',
 			key: 'status',
-			title: this.translate.instant('man_power_plan.reset.status'),
+			title: this.translate.instant('man_power_plan.status'),
 			isStatus: true,
 			children: [],
 		};
@@ -256,7 +256,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 			const formLevel = formValue[level._id];
 			if (formLevel) {
 				this.formData.levels[level._id] = [];
-				if (formLevel.selectAll) {
+				if (formLevel['selectAll' + level._id]) {
 					this.formData.levels[level._id].push(...level.units.map((unit: any) => unit._id));
 				} else {
 					for (const unit of level.units) {

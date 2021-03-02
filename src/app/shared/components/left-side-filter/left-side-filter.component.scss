@@ -1,6 +1,10 @@
 @import '../../../styles/variables.scss';
 
 ::ng-deep {
+	.card {
+		border-radius: 0 !important;
+	}
+
 	.accordion {
 		.card-header {
 			background-color: $white;
