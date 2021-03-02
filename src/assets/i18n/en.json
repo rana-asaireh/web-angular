@@ -464,6 +464,9 @@
 		"closed_vacancies": "Closed Vacancies",
 		"no_of_days_open": "No. Of Days Open",
 		"vacancies": "Vacancies",
-		"vacancy_details": "Vacancy Details"
+		"vacancy_details": "Vacancy Details",
+		"job_not_published": "Job Not Published",
+		"job_not_opened": "Job Not Opened",
+		"add_full_details": "Add Full Details"
 	}
 }

@@ -14,6 +14,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 export class JobPostDetailsPageComponent implements OnInit {
 	jobPost!: JobPost;
 	id = '';
+	units: { unitName: string; levelName: string }[] = [];
 
 	constructor(
 		private route: ActivatedRoute,
@@ -33,6 +34,10 @@ export class JobPostDetailsPageComponent implements OnInit {
 		this.jobPostListService.getJobPostById(this.id).subscribe(
 			(data: any) => {
 				this.jobPost = data as JobPost;
+				for (const unit of data.basic_details.org_structure_units) {
+					this.units.push({ unitName: unit.name, levelName: unit.level.name });
+				}
+				console.log(this.units);
 			},
 			(error: any) => {
 				this.toastService.show(error?.error?.message, {
@@ -46,4 +51,6 @@ export class JobPostDetailsPageComponent implements OnInit {
 	goBack(): void {
 		this.location.back();
 	}
+
+	addFullDetails(): void {}
 }
