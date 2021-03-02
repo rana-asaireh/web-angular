@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
 import { BasicDetails, JobPost } from '@shared/models/job-post.model';
@@ -31,12 +31,14 @@ export class JobPostListService {
 	}
 
 	getJobPosts(options: any): Observable<any> {
-		const url = `${apiPaths.admin.jobPosting.getAll}?page=${options?.page || '1'}&planned=${
-			options.planned ? options.planned : ''
-		}&requested=${options.requested ? options.requested : ''}&published=${
-			options.published ? options.published : ''
-		}`;
-		return this.http.get(url).pipe(
+		let params = new HttpParams();
+		params = params.append('page', options?.page || '1');
+		if (options.params) {
+			for (const param of options.params) {
+				params = params.append(param.name, param.value);
+			}
+		}
+		return this.http.get(`${apiPaths.admin.jobPosting.getAll}`, { params }).pipe(
 			map((data: any) => {
 				return data;
 			}),

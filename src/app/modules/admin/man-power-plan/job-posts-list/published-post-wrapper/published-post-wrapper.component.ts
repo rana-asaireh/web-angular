@@ -55,19 +55,21 @@ export class PublishedPostWrapperComponent implements OnInit {
 	}
 
 	loadPublishedPosts(): void {
-		this.jobPostListService.getJobPosts({ page: this.pagination.page, published: true }).subscribe(
-			(data: any) => {
-				this.jobPosts = data.docs;
-				this.postCount = data.totalDocs;
-				this.setPagination(data.page, data.totalDocs, data.limit);
-			},
-			(error: any) => {
-				this.toastService.show(error?.error?.message, {
-					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
-			},
-		);
+		this.jobPostListService
+			.getJobPosts({ page: this.pagination.page, params: [{ name: 'published', value: true }] })
+			.subscribe(
+				(data: any) => {
+					this.jobPosts = data.docs;
+					this.postCount = data.totalDocs;
+					this.setPagination(data.page, data.totalDocs, data.limit);
+				},
+				(error: any) => {
+					this.toastService.show(error?.error?.message, {
+						classname: 'bg-danger text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+				},
+			);
 	}
 
 	changePage(event: any): void {

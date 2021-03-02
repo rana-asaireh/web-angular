@@ -1,6 +1,8 @@
 <div class="text-headings fs-14 h-100">
 	<div class="mb-3" *ngIf="true">
-		<div class="text-headings font-weight-bold">{{ 'man_power_plan.current_requisition_status' | translate }}</div>
+		<div *ngIf="!hideTopLabel" class="text-headings font-weight-bold">
+			{{ 'man_power_plan.current_requisition_status' | translate }}
+		</div>
 		<hyr-colored-arrow-stepper [steps]="approvers"></hyr-colored-arrow-stepper>
 	</div>
 	<div class="my-3" *ngIf="true">

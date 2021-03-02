@@ -1,0 +1,16 @@
+@import 'src/app/styles/variables';
+
+.page-heading {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	background: $page-heading-bg-color;
+	color: var(--headings);
+	font-weight: bold;
+	width: 100%;
+	border-bottom: $border;
+}
+
+.w-300 {
+	width: 325px;
+}
