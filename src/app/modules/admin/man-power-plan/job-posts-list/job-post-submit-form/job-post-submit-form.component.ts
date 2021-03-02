@@ -790,8 +790,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				this.populateDropdownValues(response, 'minimumEducation');
 			});
 	}
-	loadAssessmentTestForCandidates(term?: string): void {
-		console.log(term);
+	loadAssessmentTestForCandidates(/* term?: string */): void {
 		// TODO: Load Assessment Test For Candidates
 	}
 
