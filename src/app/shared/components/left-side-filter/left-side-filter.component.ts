@@ -54,6 +54,7 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit, OnChanges
 			}
 		}
 		// expand all
+		this.expandedSections = [];
 		(changes.sections.currentValue || []).forEach((_: any, index: number) => {
 			this.expandedSections.push('panel-' + (index + 1));
 		});

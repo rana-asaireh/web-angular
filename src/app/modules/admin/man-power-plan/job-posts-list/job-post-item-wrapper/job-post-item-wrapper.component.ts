@@ -184,13 +184,6 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		if (!this.selectedOrgStructId) {
 			return;
 		}
-		// add statuses and dates
-		// const dateSection = {
-		// 	type: 'accordion',
-		// 	key: 'datePublished',
-		// 	title: this.translate.instant('man_power_plan.date_published'),
-		// 	isDateRange: true,
-		// };
 		const statusSection = {
 			type: 'accordion',
 			key: 'status',
@@ -201,10 +194,10 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		this.jobPostListService.getStatuses().subscribe((data: any) => {
 			for (const status of data) {
 				(statusSection.children as Array<any>).push({ name: status.name, id: status._id });
-				this.statuses.push({ name: status.name, id: status._id });
+				this.statuses.push({ name: status.name, id: this.type + status._id });
 			}
-			// this.filterSections.push(dateSection);
 			this.filterSections.push(statusSection);
+			this.filterSections = this.filterSections.slice();
 		});
 	}
 
@@ -227,7 +220,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 				children: [],
 			};
 			for (const unit of level.units) {
-				(section.children as Array<any>).push({ name: unit.name, id: unit._id });
+				(section.children as Array<any>).push({ name: unit.name, id: this.type + unit._id });
 			}
 			this.filterSections.push(section);
 		}
@@ -254,7 +247,6 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	}
 
 	sendFiltersData(): void {
-		// if(!((this.formData.name=="") || (this.formData.name==undefined) || (this.formData.name==null))){
 		this.params.push({ name: 'title', value: this.formData.name });
 		// }
 		for (const unit of this.formData.units) {
@@ -274,12 +266,14 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 				this.formData.levels[level._id] = [];
 				if (formLevel['selectAll' + level._id]) {
 					this.formData.levels[level._id].push(...level.units.map((unit: any) => unit._id));
-					this.formData.units.push(...level.units.map((unit: any) => unit._id));
+					this.formData.units.push(
+						...level.units.map((unit: any) => (unit._id || '').replace(this.type, '')),
+					);
 				} else {
 					for (const unit of level.units) {
 						if (formValue[level._id][unit._id]) {
-							this.formData.levels[level._id].push(unit._id);
-							this.formData.units.push(unit._id);
+							this.formData.levels[level._id].push((unit._id || '').replace(this.type, ''));
+							this.formData.units.push((unit._id || '').replace(this.type, ''));
 						}
 					}
 				}
@@ -300,11 +294,11 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		const selectAll = statusFormValue.selectAllstatus;
 		for (const status of this.statuses) {
 			if (selectAll) {
-				this.formData.statuses.push(status.id);
+				this.formData.statuses.push((status.id || '').replace(this.type, ''));
 				continue;
 			}
 			if (statusFormValue[status.id]) {
-				this.formData.statuses.push(status.id);
+				this.formData.statuses.push((status.id || '').replace(this.type, ''));
 			}
 		}
 	}

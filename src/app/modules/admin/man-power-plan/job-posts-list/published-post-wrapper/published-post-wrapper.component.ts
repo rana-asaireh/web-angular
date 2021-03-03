@@ -121,7 +121,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 									orgStructureId: level.org_structure,
 									title: level.name,
 									children: level.units.map(unit => {
-										return { name: unit.name, id: unit._id };
+										return { name: unit.name, id: 'published_wrapper_' + unit._id };
 									}),
 								});
 							}

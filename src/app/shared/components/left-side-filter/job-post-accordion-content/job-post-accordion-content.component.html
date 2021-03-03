@@ -29,13 +29,11 @@
 				}}</label>
 				<span *ngIf="isStatus" [class]="statusInfo[i].color">{{ statusInfo[i].name }}</span>
 			</div>
-			<div>
-				<hyr-form-input
-					[input]="checkboxes[i + 1]"
-					[form]="formGroup"
-					(checkboxUpdated)="checkboxInputUpdated()"
-				></hyr-form-input>
-			</div>
+			<hyr-form-input
+				[input]="checkboxes[i + 1]"
+				[form]="formGroup"
+				(checkboxUpdated)="checkboxInputUpdated()"
+			></hyr-form-input>
 		</div>
 	</div>
 
