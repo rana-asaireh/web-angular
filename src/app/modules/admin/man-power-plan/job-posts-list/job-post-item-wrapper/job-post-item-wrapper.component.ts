@@ -1,10 +1,10 @@
 import { Component, Input, OnInit, Output, EventEmitter, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { OrgStructure } from '@shared/models/org-structure';
 import { JobPostListService } from '../job-post-list.service';
-import { ToastService } from 'src/app/shared/services/toast/toast.service';
-import { TOAST_DEFAULT_DELAY } from 'src/app/shared/constants';
-import { Pagination } from 'src/app/shared/models/pagination.model';
-import { PAGINATION_INITIALS } from 'src/app/shared/constants';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { Pagination } from '@shared/models/pagination.model';
+import { PAGINATION_INITIALS } from '@shared/constants';
 import { OrgStructureService } from '../../../org-structure/service/org-structure.service';
 import { FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -84,7 +84,8 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		this.form.addControl('selectAllPages', this.inputsGenerator.generateFormControl(this.selectAllPages));
 		this.form.addControl('posts', this.postsFormGroup);
 		if (this.type === 'job_requisitions') {
-			setTimeout(() => this.form.controls.jobRequisitionType.setValue('sent'));
+			this.ref.detectChanges();
+			this.form.controls.jobRequisitionType.setValue('sent');
 			this.loadPosts({ requested: true });
 		} else {
 			this.loadPosts({});
@@ -236,7 +237,6 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		this.formData.date.to = dateTo ? `${dateTo.day}/${dateTo.month}/${dateTo.year}` : null;
 		this.addSelectedStatuses(event.status);
 		this.addSelectedUnits(event);
-		console.log(this.formData);
 	}
 
 	addSelectedUnits(formValue: any): void {

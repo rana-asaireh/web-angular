@@ -65,131 +65,127 @@ export class JobPostSubmitComponent implements OnInit {
 	closeModal(): void {
 		this.form.markAllAsTouched();
 		if (this.form.valid) {
-			this.createJobPost();
+			const formData = this.form.value;
+			const levelsApprovers: UnitApprover[] = [];
+			const orgStructure = this.orgStructureList?.find(org => {
+				return formData.orgStructure === org._id;
+			});
+			if (orgStructure) {
+				const hiringManagers: any[] = [];
+				orgStructure.levels.forEach(level => {
+					const levelApproversControlName = this.jobPostSubmitService.getLevelControlName(
+						'orgStructureLevelApprovers',
+						level,
+					);
+					const levelControlName = this.jobPostSubmitService.getLevelControlName('orgStructureLevels', level);
+					const levelSelectedUnitId = formData.orgStructureLevels[levelControlName];
+					levelsApprovers.push({
+						unit_id: levelSelectedUnitId,
+						admins: formData.orgStructureLevelApprovers[levelApproversControlName],
+					});
+					const unit = (level.units as Array<Unit>).find(u => u._id === levelSelectedUnitId);
+					if (unit) {
+						hiringManagers.push({
+							admins: (unit.hiring_managers as Array<User>).map(approver => approver._id) || [],
+							unit_id: levelSelectedUnitId,
+						});
+					}
+				});
+
+				if (this.isFullDetails) {
+					if (this.id) {
+						this.updateJobPost(formData, levelsApprovers, hiringManagers);
+					} else {
+						this.createWithFullDetails(formData, levelsApprovers, hiringManagers);
+					}
+				} else {
+					this.createWithBasicDetails(formData, levelsApprovers, hiringManagers);
+				}
+			}
 		}
 	}
 
-	createJobPost(): void {
-		const formData = this.form.value;
-		const levelsApprovers: UnitApprover[] = [];
-		const orgStructure = this.orgStructureList?.find(org => {
-			return formData.orgStructure === org._id;
-		});
-		if (orgStructure) {
-			const hiringManagers: any[] = [];
-			orgStructure.levels.forEach(level => {
-				const levelApproversControlName = this.jobPostSubmitService.getLevelControlName(
-					'orgStructureLevelApprovers',
-					level,
-				);
-				const levelControlName = this.jobPostSubmitService.getLevelControlName('orgStructureLevels', level);
-				const levelSelectedUnitId = formData.orgStructureLevels[levelControlName];
-				levelsApprovers.push({
-					unit_id: levelSelectedUnitId,
-					admins: formData.orgStructureLevelApprovers[levelApproversControlName],
-				});
-				const unit = (level.units as Array<Unit>).find(u => u._id === levelSelectedUnitId);
-				if (unit) {
-					hiringManagers.push({
-						admins: (unit.hiring_managers as Array<User>).map(approver => approver._id) || [],
-						unit_id: levelSelectedUnitId,
+	createWithFullDetails(formData: any, levelsApprovers: UnitApprover[], hiringManagers: any[]): void {
+		this.jobPostListService
+			.createWithFullDetails(
+				this.jobPostSubmitService.fromFormModelToAPIModel(formData, levelsApprovers, hiringManagers) as JobPost,
+			)
+			.subscribe(
+				() => {
+					this.toastService.show('man_power_plan.create_successful', {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
 					});
-				}
-			});
+					this.activeModal.close();
+				},
+				error => {
+					this.toastService.show(error?.error?.message, {
+						classname: 'bg-danger text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+				},
+				() => {
+					this.loading = false;
+				},
+			);
+	}
 
-			if (this.isFullDetails) {
-				if (this.id) {
-					this.jobPostListService
-						.update(
-							this.id,
-							this.jobPostSubmitService.fromFormModelToAPIModel(
-								formData,
-								levelsApprovers,
-								hiringManagers,
-							) as JobPost,
-						)
-						.subscribe(
-							() => {
-								this.toastService.show(
-									this.translateService.instant('man_power_plan.update_successful'),
-									{
-										classname: 'bg-success text-light',
-										delay: TOAST_DEFAULT_DELAY,
-									},
-								);
-								this.activeModal.close();
-							},
-							error => {
-								this.toastService.show(error?.error?.message, {
-									classname: 'bg-danger text-light',
-									delay: TOAST_DEFAULT_DELAY,
-								});
-								this.loading = false;
-							},
-							() => {
-								this.loading = false;
-							},
-						);
-				} else {
-					this.jobPostListService
-						.createWithFullDetails(
-							this.jobPostSubmitService.fromFormModelToAPIModel(
-								formData,
-								levelsApprovers,
-								hiringManagers,
-							) as JobPost,
-						)
-						.subscribe(
-							() => {
-								this.toastService.show('man_power_plan.create_successful', {
-									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
-								});
-								this.activeModal.close();
-							},
-							error => {
-								this.toastService.show(error?.error?.message, {
-									classname: 'bg-danger text-light',
-									delay: TOAST_DEFAULT_DELAY,
-								});
-								this.loading = false;
-							},
-							() => {
-								this.loading = false;
-							},
-						);
-				}
-			} else {
-				this.jobPostListService
-					.createWithBasicDetails(
-						this.jobPostSubmitService.fromFormModelToAPIModel(
-							formData,
-							levelsApprovers,
-							hiringManagers,
-							true,
-						) as BasicDetails,
-					)
-					.subscribe(
-						() => {
-							this.toastService.show('man_power_plan.create_successful', {
-								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
-							});
-							this.activeModal.close();
-						},
-						error => {
-							this.toastService.show(error?.error?.message, {
-								classname: 'bg-danger text-light',
-								delay: TOAST_DEFAULT_DELAY,
-							});
-							this.loading = false;
-						},
-						() => {
-							this.loading = false;
-						},
-					);
-			}
-		}
+	createWithBasicDetails(formData: any, levelsApprovers: UnitApprover[], hiringManagers: any[]): void {
+		this.loading = true;
+		this.jobPostListService
+			.createWithBasicDetails(
+				this.jobPostSubmitService.fromFormModelToAPIModel(
+					formData,
+					levelsApprovers,
+					hiringManagers,
+					true,
+				) as BasicDetails,
+			)
+			.subscribe(
+				() => {
+					this.toastService.show('man_power_plan.create_successful', {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+					this.activeModal.close();
+				},
+				error => {
+					this.toastService.show(error?.error?.message, {
+						classname: 'bg-danger text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+				},
+				() => {
+					this.loading = false;
+				},
+			);
+	}
+
+	updateJobPost(formData: any, levelsApprovers: UnitApprover[], hiringManagers: any[]): void {
+		this.loading = true;
+		this.jobPostListService
+			.update(
+				this.id,
+				this.jobPostSubmitService.fromFormModelToAPIModel(formData, levelsApprovers, hiringManagers) as JobPost,
+			)
+			.subscribe(
+				() => {
+					this.toastService.show(this.translateService.instant('man_power_plan.update_successful'), {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+					this.activeModal.close();
+				},
+				error => {
+					this.toastService.show(error?.error?.message, {
+						classname: 'bg-danger text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+				},
+				() => {
+					this.loading = false;
+				},
+			);
 	}
 
 	seeFullDetails(): void {

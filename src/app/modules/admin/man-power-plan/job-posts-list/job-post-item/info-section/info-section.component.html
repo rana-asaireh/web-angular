@@ -18,13 +18,13 @@
 			<div class="text-headings opacity-4">{{ 'man_power_plan.number_of_vacancies' | translate }}</div>
 		</div>
 
-		<div
+		<!-- <div
 			*ngIf="false"
 			class="primary-border h-100 flex-grow-1 mr-2 d-flex flex-column justify-content-center align-items-center"
 		>
 			<div class="font-weight-bold">budget here</div>
 			<div class="text-headings opacity-4">{{ 'man_power_plan.budget' | translate }}</div>
-		</div>
+		</div> -->
 
 		<div class="h-100 flex-grow-1 d-flex flex-column justify-content-center align-items-end">
 			<div *ngIf="statusTextArr.length === 2" class="mb-1">
@@ -49,10 +49,10 @@
 
 <ng-template #details let-modal>
 	<div class="modal-header">
-		<h4 class="modal-title" id="modal-basic-title">Details</h4>
+		<h4 class="modal-title" id="modal-basic-title">{{ 'mane_power_plan.details' }}</h4>
 	</div>
 	<div class="modal-body">modal body</div>
 	<div class="modal-footer d-flex justify-content-center align-items-center">
-		<hyr-button classes="btn-outline-primary" label="Cancel" (clicked)="modal.close()"></hyr-button>
+		<hyr-button classes="btn-outline-primary" label="mane_power_plan.cancel" (clicked)="modal.close()"></hyr-button>
 	</div>
 </ng-template>

@@ -18,6 +18,7 @@ export class JobPostListService {
 	createWithFullDetails(data: JobPost): Observable<any> {
 		return this.http.post(`${apiPaths.admin.jobPosting.createWithFullDetails}`, data);
 	}
+
 	update(id: string, data: JobPost): Observable<any> {
 		return this.http.put(`${apiPaths.admin.jobPosting.update.replace('{job_post_id}', id)}`, data);
 	}
