@@ -1,6 +1,10 @@
 <div class="row">
 	<div class="col-3">
-		<hyr-left-side-filter [sections]="filterSections" (formSubmitted)="filterFormSubmitted($event)">
+		<hyr-left-side-filter
+			[sections]="filterSections"
+			(formSubmitted)="filterFormSubmitted($event)"
+			(filterChanged)="filterFormSubmitted($event)"
+		>
 		</hyr-left-side-filter>
 	</div>
 	<div class="col-9">

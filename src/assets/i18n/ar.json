@@ -382,6 +382,7 @@
 		"job_not_published": "لم يتم نشر الوظيفة",
 		"job_not_opened": "لم يتم فتح الوظيفة",
 		"add_full_details": "أضف جميع التفاصيل",
-		"approvers": "الموافقون"
+		"approvers": "الموافقون",
+		"job_posted_by": "تم نشر الوظيفة بواسطة"
 	}
 }

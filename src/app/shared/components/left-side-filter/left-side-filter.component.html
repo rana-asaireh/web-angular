@@ -4,7 +4,7 @@
 			<hyr-search-bar [hideFilter]="true" [form]="formGroup"></hyr-search-bar>
 		</div>
 
-		<ngb-accordion #a="ngbAccordion" [activeIds]="expandedSections">
+		<ngb-accordion #a="ngbAccordion" [activeIds]="expandedSections" [destroyOnHide]="false">
 			<ngb-panel id="panel-{{ i + 1 }}" *ngFor="let section of sections; index as i; trackBy: trackByFn">
 				<ng-template ngbPanelHeader let-opened="opened">
 					<button

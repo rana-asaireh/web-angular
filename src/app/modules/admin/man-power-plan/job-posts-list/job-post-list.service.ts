@@ -63,4 +63,13 @@ export class JobPostListService {
 				}),
 			);
 	}
+
+	getAdminById(id: string): Observable<any> {
+		const url = `${apiPaths.admin.jobPosting.getAdminById.replace('{id}', id)}`;
+		return this.http.get(url).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
 }

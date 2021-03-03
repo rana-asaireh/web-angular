@@ -23,6 +23,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 	dateFrom = new Datepicker({
 		key: 'dateFrom',
 		label: 'man_power_plan.from',
+		placeholder: 'man_power_plan.from',
 		config: {
 			hideTopLabel: true,
 			classes: '',
@@ -31,6 +32,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 	dateTo = new Datepicker({
 		key: 'dateTo',
 		label: 'man_power_plan.to',
+		placeholder: 'man_power_plan.to',
 		validation: {},
 		config: {
 			hideTopLabel: true,

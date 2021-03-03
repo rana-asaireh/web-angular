@@ -200,6 +200,7 @@ export const apiPaths = {
 			getAll: `${environment.apiPath}/job-post`,
 			getItem: `${environment.apiPath}/job-post/{job_post_id}`,
 			action: `${environment.apiPath}/job-post/{id}/action/{action}`,
+			getAdminById: `${environment.apiPath}/admins/{id}`,
 		},
 	},
 	files: {

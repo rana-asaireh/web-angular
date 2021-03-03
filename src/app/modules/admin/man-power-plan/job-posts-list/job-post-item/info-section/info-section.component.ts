@@ -81,7 +81,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		this.jobPostListService.performAction(this.jobPost._id, action).subscribe(
 			data => {
 				this.jobPost = data;
-				this.jobPostUpdated.emit();
+				this.jobPostUpdated.emit(data._id);
 				this.init();
 			},
 			error => {

@@ -470,6 +470,7 @@
 		"job_not_opened": "Job Not Opened",
 		"add_full_details": "Add Full Details",
 		"by_users": "By Users",
-		"orgStructures": "Organization Structures"
+		"orgStructures": "Organization Structures",
+		"job_posted_by": "Job Posted By"
 	}
 }

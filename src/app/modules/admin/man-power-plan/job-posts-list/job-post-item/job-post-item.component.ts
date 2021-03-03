@@ -2,7 +2,10 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { JobPost } from '@shared/models/job-post-item.model';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { JobPostListService } from '../job-post-list.service';
 
 @Component({
 	selector: 'hyr-job-post-item',
@@ -17,7 +20,11 @@ export class JobPostItemComponent implements OnInit {
 	@Output() editJobPostItem: EventEmitter<JobPost> = new EventEmitter();
 	@Output() jobPostUpdated = new EventEmitter<any>();
 	selectCheckbox: any = {};
-	constructor(private inputsGenerator: InputsGeneratorService) {}
+	constructor(
+		private inputsGenerator: InputsGeneratorService,
+		private jobPostListService: JobPostListService,
+		private toastService: ToastService,
+	) {}
 
 	ngOnInit(): void {
 		this.selectCheckbox = new Checkbox({
@@ -33,7 +40,18 @@ export class JobPostItemComponent implements OnInit {
 		this.form.addControl(this.jobPost._id, this.inputsGenerator.generateFormControl(this.selectCheckbox));
 	}
 
-	jobPostUpdate(): void {
-		this.jobPostUpdated.emit();
+	jobPostUpdate(id: string): void {
+		// this.jobPostUpdated.emit();
+		this.jobPostListService.getJobPostById(id).subscribe(
+			(data: any) => {
+				this.jobPost = data;
+			},
+			(error: any) => {
+				this.toastService.show(error?.error?.message, {
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+			},
+		);
 	}
 }
