@@ -32,7 +32,7 @@
 				<hyr-certificates [fields]="fields"></hyr-certificates>
 			</div>
 			<div>
-				<hyr-tags [fields]="fields"></hyr-tags>
+				<hyr-tags [fields]="fields" (sectionUpdated)="sectionUpdated($event)"></hyr-tags>
 			</div>
 		</div>
 	</div>

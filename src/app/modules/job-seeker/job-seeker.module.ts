@@ -41,6 +41,8 @@ import { FieldParserPipe } from './profile/pipe/field-parser.pipe';
 import { SkillsModalComponent } from './profile/profile-components/skills/skills-modal/skills-modal.component';
 import { EducationModalComponent } from './profile/profile-components/education/education-modal/education-modal.component';
 import { WorkExperienceModalComponent } from './profile/profile-components/work-experience/work-experience-modal/work-experience-modal.component';
+import { TagsModalComponent } from './profile/profile-components/tags/tags-modal/tags-modal.component';
+import { TagsFormComponent } from './profile/profile-components/tags/tags-form/tags-form.component';
 
 @NgModule({
 	declarations: [
@@ -79,6 +81,8 @@ import { WorkExperienceModalComponent } from './profile/profile-components/work-
 		SkillsModalComponent,
 		EducationModalComponent,
 		WorkExperienceModalComponent,
+		TagsModalComponent,
+		TagsFormComponent,
 	],
 	imports: [CommonModule, JobSeekerRoutingModule, SharedModule, ReactiveFormsModule, NgbModule],
 	providers: [AgePipe],

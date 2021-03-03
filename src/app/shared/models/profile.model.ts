@@ -268,6 +268,8 @@ export interface HighestEducation {
 
 export interface Tag {
 	tag_name: string;
+	name: string;
+	_id: string;
 }
 export interface Profile {
 	sequential_id: number;
