@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, OnChanges, SimpleChanges, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Input, OnChanges, SimpleChanges, Output, EventEmitter, OnDestroy } from '@angular/core';
 import { FormGroup, Validators } from '@angular/forms';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
@@ -9,7 +9,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 	templateUrl: './job-post-accordion-content.component.html',
 	styleUrls: ['./job-post-accordion-content.component.scss'],
 })
-export class JobPostAccordionContentComponent implements OnInit, OnChanges {
+export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDestroy {
 	@Input() inputData: any;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isStatus = false;
@@ -54,6 +54,10 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges {
 		this.showMore = false;
 		this.statusInfo = [];
 		this.formGroup = new FormGroup({});
+		if (this.form.controls[this.inputData.key]) {
+			// remove control
+			this.form.removeControl(this.inputData.key);
+		}
 		this.form.addControl(this.inputData.key, this.formGroup);
 		if (this.inputData.isDateRange) {
 			this.formGroup.addControl('dateFrom', this.inputsGenerator.generateFormControl(this.dateFrom));
@@ -161,6 +165,13 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges {
 	dateToUpdated(): void {
 		if (this.formGroup.controls.dateTo.dirty && this.formGroup.controls.dateTo.valid && this.sendDateTo) {
 			this.filterChanged.emit();
+		}
+	}
+
+	ngOnDestroy(): void {
+		if (this.form.controls[this.inputData.key]) {
+			// remove control
+			this.form.removeControl(this.inputData.key);
 		}
 	}
 }
