@@ -92,31 +92,48 @@ export class PublishedPostWrapperComponent implements OnInit {
 	}
 
 	filterChanged({ section, formGroupValue }: any): void {
-		const orgnizationStructureSectionPosition = this.filterSections.findIndex(
+		const organizationStructureSectionPosition = this.filterSections.findIndex(
 			sectionObj => sectionObj.key === 'orgStructures',
 		);
 		if (section.key === 'orgStructures') {
-			const keys = Object.keys(formGroupValue.orgStructures);
-			for (const key of keys) {
-				const selectedOrgStructure = this.userOrgStructures.find(orgStructure => {
-					return orgStructure._id === key && formGroupValue.orgStructures[key];
+			if (formGroupValue.orgStructures) {
+				const keys = Object.keys(formGroupValue.orgStructures);
+
+				// here we need to loop through levels and if level org structure is not selected, we need to remove that level section
+				this.filterSections = this.filterSections.filter(sectionObject => {
+					// return it if it not a level or if it a level and its ogr is selected
+					return !sectionObject.orgStructureId;
 				});
-				// now we need to loop through the levels and make sure they are exist
-				if (selectedOrgStructure) {
-					selectedOrgStructure.levels.forEach(level => {
-						const existingLevel = this.filterSections.find(sectionObj => sectionObj.key === level._id);
-						if (!existingLevel) {
-							this.filterSections.splice(orgnizationStructureSectionPosition, 0, {
-								type: 'accordion',
-								key: level._id,
-								title: level.name,
-								children: level.units.map(unit => {
-									return { name: unit.name, id: unit._id };
-								}),
-							});
-						}
+
+				// now, loop through selected org and add there levels if they are not added
+				for (const key of keys) {
+					const selectedOrgStructure = this.userOrgStructures.find(orgStructure => {
+						return orgStructure._id === key && formGroupValue.orgStructures[key];
 					});
+					// now we need to loop through the levels and make sure they are exist
+					if (selectedOrgStructure) {
+						selectedOrgStructure.levels.forEach((level, index) => {
+							const existingLevel = this.filterSections.find(sectionObj => sectionObj.key === level._id);
+							if (!existingLevel) {
+								this.filterSections.splice(organizationStructureSectionPosition + 1 + index, 0, {
+									type: 'accordion',
+									key: level._id,
+									orgStructureId: level.org_structure,
+									title: level.name,
+									children: level.units.map(unit => {
+										return { name: unit.name, id: unit._id };
+									}),
+								});
+							}
+						});
+					}
 				}
+			} else {
+				// remove all levels
+				this.filterSections = this.filterSections.filter(sectionObject => {
+					// return it if it not a level
+					return !sectionObject.orgStructureId;
+				});
 			}
 		}
 	}
