@@ -1,3 +1,4 @@
+import { CertificatesModalComponent } from './certificates-modal/certificates-modal.component';
 import { ProfileBaseComponent } from './../profile-base/profile-base.component';
 import { Component } from '@angular/core';
 
@@ -10,4 +11,8 @@ export class CertificatesComponent extends ProfileBaseComponent {
 	schema = {
 		certificates: { existed: false, type: 'certificates' },
 	};
+
+	openModal(): void {
+		super.openModal(CertificatesModalComponent, 'certificates');
+	}
 }

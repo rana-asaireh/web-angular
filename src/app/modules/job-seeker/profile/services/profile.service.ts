@@ -20,7 +20,11 @@ export class ProfileService {
 	}
 
 	getFile(fileKey: string): Observable<any> {
-		return this.http.get(`${apiPaths.files.getFile.replace('{file_key}', fileKey)}`, { responseType: 'blob' });
+		return this.http.get(`${apiPaths.files.getFile.replace('{file_key}', fileKey)}`, { responseType: 'blob' }).pipe(
+			map((result: any) => {
+				return result;
+			}),
+		);
 	}
 
 	// submit skills modal data
@@ -31,6 +35,11 @@ export class ProfileService {
 	// submit tags modal data
 	submitTags(data: {}): Observable<any> {
 		return this.http.put(apiPaths.jobSeeker.submitTags, data);
+	}
+
+	// submit certificates modal data
+	submitCertificates(data: {}): Observable<any> {
+		return this.http.put(apiPaths.jobSeeker.submitCertificates, data);
 	}
 
 	// submit education modal data

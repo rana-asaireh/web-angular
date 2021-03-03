@@ -385,7 +385,12 @@
         "months": "Months",
         "years_of_experience": "Years of experience",
         "tags_label": "Tags",
-        "tags_placeholder": "Enter tags"
+        "tags_placeholder": "Enter tags",
+        "document": "document",
+        "institute_name": "Institute name",
+        "certificate": "certificate",
+        "certificates_update_success": "certificates update success",
+        "add_certificate": "Add certificate"
     }
     ,
 	"others": {
