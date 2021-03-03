@@ -10,7 +10,13 @@
 	</div>
 
 	<form (ngSubmit)="onSubmit()" [formGroup]="formGroup">
-		<div class="my-4 p-4 bg-white light-shadow primary-radius" *ngFor="let section of stepSections; index as i">
+		<div
+			[class.d-none]="
+				!formGroup.value?.professional_experience?.prior_work_experience && section.label === 'work_experiences'
+			"
+			class="my-4 p-4 bg-white light-shadow primary-radius"
+			*ngFor="let section of stepSections; index as i"
+		>
 			<div [ngSwitch]="section.label">
 				<h6>{{ 'job_seeker.' + section.label | translate }}</h6>
 
@@ -23,12 +29,14 @@
 					</hyr-personal-information-form>
 				</div>
 
-				<hyr-work-experiences-form
-					[formGroup]="formGroup"
-					[fields]="section.fields"
-					[sectionFormData]="sectionFormData && sectionFormData[section.label]"
-					*ngSwitchCase="'work_experiences'"
-				></hyr-work-experiences-form>
+				<div *ngSwitchCase="'work_experiences'">
+					<hyr-work-experiences-form
+						*ngIf="formGroup.value?.professional_experience?.prior_work_experience"
+						[formGroup]="formGroup"
+						[fields]="section.fields"
+						[sectionFormData]="sectionFormData && sectionFormData[section.label]"
+					></hyr-work-experiences-form>
+				</div>
 
 				<hyr-professional-experience-form
 					[formGroup]="formGroup"

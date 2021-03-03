@@ -3,6 +3,8 @@ import { NgbDateStruct } from '@ng-bootstrap/ng-bootstrap';
 import { InputBase } from '../../input-base';
 import { FormGroup } from '@angular/forms';
 
+import { generateDateObject } from '@shared/utilities/dates';
+
 @Component({
 	selector: 'hyr-datepicker',
 	templateUrl: './datepicker.component.html',
@@ -16,7 +18,7 @@ export class DatepickerComponent implements OnInit {
 	@Output() inputUpdated = new EventEmitter<any>();
 
 	constructor() {
-		this.dateModel = { year: 2020, month: 1, day: 1 };
+		this.dateModel = generateDateObject(new Date());
 		this.input = {
 			value: '',
 			controlType: '',
@@ -30,10 +32,6 @@ export class DatepickerComponent implements OnInit {
 		};
 	}
 	ngOnInit(): void {}
-
-	inputChanged(event: any): void {
-		this.inputUpdated.emit(event);
-	}
 
 	onDateSelected(date: any): void {
 		this.dateSelected.emit({ date, input: this.input });

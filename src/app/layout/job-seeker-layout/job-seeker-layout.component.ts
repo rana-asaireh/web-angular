@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'hyr-job-seeker-layout',
@@ -6,7 +7,7 @@ import { Component, OnInit } from '@angular/core';
 	styleUrls: ['./job-seeker-layout.component.scss'],
 })
 export class JobSeekerLayoutComponent implements OnInit {
-	constructor() {}
+	constructor(public router: Router) {}
 
 	ngOnInit(): void {}
 }
