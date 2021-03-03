@@ -27,13 +27,14 @@ export interface BasicDetails {
 }
 
 export interface ExtraDetails {
-	job_type: string;
-	job_country: string;
-	job_city: string;
-	sector: string;
-	functional_area: string;
-	minimum_education: string;
-	experience_level: string;
+	_id?: string;
+	job_type: any;
+	job_country: any;
+	job_city: any;
+	sector: any;
+	functional_area: any;
+	minimum_education: any;
+	experience_level: any;
 	benefits: any[];
 	start_date: string;
 	expiry_date: string;
