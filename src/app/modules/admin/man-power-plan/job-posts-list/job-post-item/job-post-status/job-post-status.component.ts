@@ -15,8 +15,15 @@ export class JobPostStatusComponent implements OnInit {
 	ngOnInit(): void {
 		for (const approver of this.jobPost.basic_details.approvers) {
 			for (const admin of approver.admins) {
-				this.approvers.push({ data: admin, status: 'approved' });
+				this.approvers.push({ data: admin, status: this.getStatus(approver) });
 			}
 		}
+	}
+
+	getStatus(approver: any): string {
+		if (approver.status) {
+			return approver.status.status.name;
+		}
+		return '';
 	}
 }

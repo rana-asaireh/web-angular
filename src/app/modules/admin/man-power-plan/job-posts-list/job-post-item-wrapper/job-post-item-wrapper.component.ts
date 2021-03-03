@@ -242,13 +242,11 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 			this.addSelectedStatuses(event.status);
 		}
 		this.addSelectedUnits(event);
-		console.log(this.formData);
 		this.sendFiltersData();
 	}
 
 	sendFiltersData(): void {
 		this.params.push({ name: 'title', value: this.formData.name });
-		// }
 		for (const unit of this.formData.units) {
 			this.params.push({ name: 'units', value: unit });
 		}

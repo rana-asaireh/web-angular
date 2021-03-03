@@ -10,19 +10,15 @@
 					{{ admin.date | date: 'd MMMM y, h:mm a' }}
 				</div>
 			</div>
-			<div class="d-flex flex-column align-items-end">
+			<div *ngIf="approver.status" class="d-flex flex-column align-items-end">
 				<div class="d-flex">
-					<span class="text-capitalize fs-12" [class]="getStatusColor()">{{ status }}</span>
-					<small *ngIf="status === 'Rejected'" class="text-headings opacity-4">
+					<span class="text-capitalize fs-12" [class]="getStatusColor(approver.status.status.name)">{{
+						approver.status.status.name
+					}}</span>
+					<small *ngIf="approver.status.status.name === 'Rejected'" class="text-headings opacity-4">
 						- {{ 'man_power_plan.reason_for_rejection' | translate }}</small
 					>
 				</div>
-				<hyr-button
-					*ngIf="status === 'Rejected'"
-					classes="btn btn-outline-primary btn-sm py-0 px-1 m-1"
-					label="man_power_plan.request_again"
-				>
-				</hyr-button>
 			</div>
 		</div>
 	</div>
