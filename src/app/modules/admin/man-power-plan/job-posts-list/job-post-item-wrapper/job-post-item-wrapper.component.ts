@@ -193,7 +193,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		};
 		this.jobPostListService.getStatuses().subscribe((data: any) => {
 			for (const status of data) {
-				(statusSection.children as Array<any>).push({ name: status.name, id: status._id });
+				(statusSection.children as Array<any>).push({ name: status.name, id: this.type + status._id });
 				this.statuses.push({ name: status.name, id: this.type + status._id });
 			}
 			this.filterSections.push(statusSection);
