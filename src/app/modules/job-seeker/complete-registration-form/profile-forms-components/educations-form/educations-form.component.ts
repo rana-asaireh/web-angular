@@ -189,7 +189,7 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 			return {
 				id: index,
 				key: educationalQualification._id,
-				value: educationalQualification.job_seeker,
+				value: educationalQualification.name,
 			};
 		});
 	}

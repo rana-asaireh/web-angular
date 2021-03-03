@@ -101,3 +101,13 @@ ngb-pagination {
 .iti--allow-dropdown {
 	width: 100%;
 }
+
+.no-results-msg {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-direction: column;
+	min-height: 350px;
+	font-weight: bold;
+	font-size: 18px;
+}

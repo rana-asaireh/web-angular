@@ -131,8 +131,8 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges {
 		}
 	}
 
-	checkboxInputUpdated(): void {
-		this.filterChanged.emit();
+	checkboxInputUpdated($event: any): void {
+		this.filterChanged.emit($event);
 	}
 
 	dateFromUpdated(event: any): void {

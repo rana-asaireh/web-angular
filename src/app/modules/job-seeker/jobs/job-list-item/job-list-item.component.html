@@ -11,11 +11,12 @@
 				<span *ngIf="jobPost?.extra_details?.job_city?.job_post">-</span>
 				{{ jobPost?.extra_details?.job_city?.job_post }}</span
 			>
-			<span class="fs-14"
+			<span class="fs-14" *ngIf="jobPost?.publishing_date"
 				>{{ 'job_seeker.job_posted_on' | translate }} {{ jobPost?.publishing_date | date: 'mediumDate' }}</span
 			>
-			<span class="fs-14"
-				>{{ 'job_seeker.closes_on' | translate }} {{ jobPost?.closing_date | date: 'mediumDate' }}</span
+			<span class="fs-14" *ngIf="jobPost?.extra_details?.expiry_date"
+				>{{ 'job_seeker.closes_on' | translate }}
+				{{ jobPost?.extra_details?.expiry_date | date: 'mediumDate' }}</span
 			>
 		</div>
 	</div>

@@ -11,13 +11,27 @@ export class JobSeekerJobsService {
 	constructor(private http: HttpClient) {}
 
 	mainInfoList: any[] = [];
+	optionsList: any[] = [];
 
 	/**
 	 * get all jobs items
 	 * @return Observable
 	 */
-	getJobsList(): Observable<any> {
-		return this.http.get(`${apiPaths.jobSeeker.jobPost}`).pipe(
+	getJobsList(page: number): Observable<any> {
+		return this.http.get(`${apiPaths.jobSeeker.jobPost}?page=${page}`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	/**
+	 * filter jobs list
+	 * @return Observable
+	 */
+	filterJobsList(query: any): Observable<any> {
+		console.log(query);
+		return this.http.get(`${apiPaths.jobSeeker.filterJobs}${query}`).pipe(
 			map((data: any) => {
 				return data;
 			}),
@@ -92,6 +106,20 @@ export class JobSeekerJobsService {
 	getMainInfoList(): Promise<any> {
 		return new Promise(resolve => {
 			resolve(this.mainInfoList);
+		});
+	}
+
+	// fill options list of drop down
+	fillDropDownOption(listArray: any): Promise<any> {
+		this.optionsList = [];
+		return new Promise(resolve => {
+			listArray.map((item: any) => {
+				this.optionsList.push({
+					id: item._id,
+					name: item.job_seeker,
+				});
+				resolve(this.optionsList);
+			});
 		});
 	}
 }

@@ -358,6 +358,8 @@
 		"please_enter_your_total_years_of_experience": "Please Enter Your Years Of Experience",
 		"last_month_salary": "Last Month Salary",
 		"expected_monthly_salary": "Expected Monthly Salary",
+		"expected_monthly_salary_from": "From",
+		"expected_monthly_salary_to": "To",
 		"job_by_title": "Job By Title",
 		"enter_job_title" : "Enter Job Title",
 		"driving_license": "Driving Licence",
@@ -419,6 +421,8 @@
         "reject_offer": "Reject Offer",
         "error_in_jobs_fetching": "Error in jobs fetching",
         "years_of_experience": "Years of Experience",
+        "years_of_experience_from": "From",
+        "years_of_experience_to": "To",
         "monthly_salary_range": "Monthly Salary Range (SAR)",
         "minimum_education": "Education Requirement",
         "joining_date": "Joining Date",
@@ -449,7 +453,8 @@
 		"not_found": "N/A",
 		"range_from": "Range From",
 		"range_to": "Range To",
-		"go_to_homepage": "Go To Homepage"
+		"go_to_homepage": "Go To Homepage",
+        "no_results": "No Results"
 	},
 	"forget_password": {
 		"forget_password": "Forget Password",

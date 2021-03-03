@@ -187,8 +187,9 @@ export const apiPaths = {
 		getCompleteSignupSchema: environment.apiPath + '/job-seeker-registration-from/main',
 		getCompleteSignupValues: environment.apiPath + '/job-seeker/data',
 		submitProfileStepData: environment.apiPath + '/job-seeker/complete-registration/',
-		jobPost: environment.apiPath + '/job-post/',
+		jobPost: environment.apiPath + '/job-post/published',
 		jobDetails: environment.apiPath + '/job-post/{id}',
+		filterJobs: environment.apiPath + '/job-post/published/?',
 	},
 	files: {
 		upload: environment.apiPath + '/files/',
