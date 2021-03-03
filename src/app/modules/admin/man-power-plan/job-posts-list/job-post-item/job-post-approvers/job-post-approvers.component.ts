@@ -7,18 +7,17 @@ import { Component, Input, OnInit } from '@angular/core';
 })
 export class JobPostApproversComponent implements OnInit {
 	@Input() approvers: any[] = [];
-	status = '';
 
 	constructor() {}
 
 	ngOnInit(): void {}
 
-	getStatusColor(): string {
-		if (this.status === 'approved') {
+	getStatusColor(status: string): string {
+		if (status === 'Approved') {
 			return 'text-success';
-		} else if (this.status === 'pending') {
+		} else if (status === 'Pending') {
 			return 'text-warning';
-		} else if (this.status === 'rejected') {
+		} else if (status === 'Rejected') {
 			return 'text-danger';
 		}
 		return '';

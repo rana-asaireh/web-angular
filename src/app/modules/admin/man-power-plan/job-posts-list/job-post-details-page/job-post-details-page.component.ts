@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
-import { Location } from '@angular/common';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { JobPostListService } from '../job-post-list.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
@@ -18,12 +17,10 @@ export class JobPostDetailsPageComponent implements OnInit {
 	id = '';
 	units: { unitName: string; levelName: string }[] = [];
 	jobPostModalReference: NgbModalRef | null = null;
-	jopPostModalReference: NgbModalRef | null = null;
 
 	constructor(
 		private route: ActivatedRoute,
 		private router: Router,
-		private location: Location,
 		private jobPostListService: JobPostListService,
 		private toastService: ToastService,
 		private modalService: NgbModal,
@@ -51,10 +48,6 @@ export class JobPostDetailsPageComponent implements OnInit {
 				});
 			},
 		);
-	}
-
-	goBack(): void {
-		this.location.back();
 	}
 
 	openJobPostSubmit(): void {

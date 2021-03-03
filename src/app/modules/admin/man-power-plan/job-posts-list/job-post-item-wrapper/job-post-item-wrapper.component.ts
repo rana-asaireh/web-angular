@@ -184,7 +184,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		if (!this.selectedOrgStructId) {
 			return;
 		}
-		// add statuses and dates
+		// add statuses and dates (might change date to date created)
 		// const dateSection = {
 		// 	type: 'accordion',
 		// 	key: 'datePublished',
@@ -249,14 +249,11 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 			this.addSelectedStatuses(event.status);
 		}
 		this.addSelectedUnits(event);
-		console.log(this.formData);
 		this.sendFiltersData();
 	}
 
 	sendFiltersData(): void {
-		// if(!((this.formData.name=="") || (this.formData.name==undefined) || (this.formData.name==null))){
 		this.params.push({ name: 'title', value: this.formData.name });
-		// }
 		for (const unit of this.formData.units) {
 			this.params.push({ name: 'units', value: unit });
 		}
