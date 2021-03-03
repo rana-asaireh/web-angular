@@ -185,12 +185,12 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 			return;
 		}
 		// add statuses and dates
-		const dateSection = {
-			type: 'accordion',
-			key: 'datePublished',
-			title: this.translate.instant('man_power_plan.date_published'),
-			isDateRange: true,
-		};
+		// const dateSection = {
+		// 	type: 'accordion',
+		// 	key: 'datePublished',
+		// 	title: this.translate.instant('man_power_plan.date_published'),
+		// 	isDateRange: true,
+		// };
 		const statusSection = {
 			type: 'accordion',
 			key: 'status',
@@ -203,7 +203,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 				(statusSection.children as Array<any>).push({ name: status.name, id: status._id });
 				this.statuses.push({ name: status.name, id: status._id });
 			}
-			this.filterSections.push(dateSection);
+			// this.filterSections.push(dateSection);
 			this.filterSections.push(statusSection);
 		});
 	}
@@ -234,6 +234,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	}
 
 	filterFormSubmitted(event: any): void {
+		event = event.formGroupValue ? event.formGroupValue : event;
 		this.params = [];
 		this.resetFormData();
 		if (this.selectedOrgStructId === '') {
@@ -249,9 +250,18 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		}
 		this.addSelectedUnits(event);
 		console.log(this.formData);
+		this.sendFiltersData();
+	}
 
+	sendFiltersData(): void {
+		// if(!((this.formData.name=="") || (this.formData.name==undefined) || (this.formData.name==null))){
+		this.params.push({ name: 'title', value: this.formData.name });
+		// }
 		for (const unit of this.formData.units) {
 			this.params.push({ name: 'units', value: unit });
+		}
+		for (const status of this.formData.statuses) {
+			this.params.push({ name: 'statuses', value: status });
 		}
 		this.loadPosts();
 	}
@@ -287,7 +297,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	}
 
 	addSelectedStatuses(statusFormValue: any): void {
-		const selectAll = statusFormValue.selectAll;
+		const selectAll = statusFormValue.selectAllstatus;
 		for (const status of this.statuses) {
 			if (selectAll) {
 				this.formData.statuses.push(status.id);
