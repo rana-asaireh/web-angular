@@ -71,6 +71,7 @@ export class CompleteRegistrationFormComponent implements OnInit {
 		this.activateStep({
 			index: --this.activeStep,
 		});
+		console.log(this.formGroup.value.professional_experience.prior_work_experience);
 	}
 
 	onSubmit(): void {

@@ -1,8 +1,8 @@
-import { Component, Input, OnInit, Output } from '@angular/core';
+import { Component, Input, OnInit, EventEmitter, Output } from '@angular/core';
 import { NgbDateStruct } from '@ng-bootstrap/ng-bootstrap';
 import { InputBase } from '../../input-base';
 import { FormGroup } from '@angular/forms';
-import { EventEmitter } from '@angular/core';
+
 import { generateDateObject } from '@shared/utilities/dates';
 
 @Component({
@@ -15,6 +15,7 @@ export class DatepickerComponent implements OnInit {
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() dateSelected = new EventEmitter<any>();
+	@Output() inputUpdated = new EventEmitter<any>();
 
 	constructor() {
 		this.dateModel = generateDateObject(new Date());
