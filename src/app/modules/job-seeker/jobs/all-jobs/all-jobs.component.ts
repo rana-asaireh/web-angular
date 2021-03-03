@@ -153,6 +153,7 @@ export class AllJobsComponent implements OnInit {
 			}
 		}
 
+		params = params.replace('query', 'title');
 		this.jobSeekerJobsService.filterJobsList(params.substring(0, params.length - 1)).subscribe((data: any) => {
 			this.jobPosts = data;
 			this.setPagination(1, data.totalDocs, data.limit);
