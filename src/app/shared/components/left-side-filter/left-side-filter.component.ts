@@ -4,7 +4,6 @@ import {
 	Input,
 	Output,
 	EventEmitter,
-	AfterViewInit,
 	OnChanges,
 	SimpleChanges,
 	ChangeDetectorRef,
@@ -20,7 +19,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 	templateUrl: './left-side-filter.component.html',
 	styleUrls: ['./left-side-filter.component.scss'],
 })
-export class LeftSideFilterComponent implements OnInit, AfterViewInit, OnChanges {
+export class LeftSideFilterComponent implements OnInit, OnChanges {
 	@Input() sections: any[] = [];
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() dropdownUpdated = new EventEmitter<any>();
@@ -59,11 +58,7 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit, OnChanges
 			this.expandedSections.push('panel-' + (index + 1));
 		});
 	}
-	ngAfterViewInit(): void {
-		// this.formGroup.controls.query.valueChanges.pipe(debounceTime(1000)).subscribe(data => {
-		// 	this.queryFieldChanged(data);
-		// });
-	}
+
 	generateFieldsInputs(): void {
 		this.sections.forEach((section: any) => {
 			if (section.type === 'dropdown') {
