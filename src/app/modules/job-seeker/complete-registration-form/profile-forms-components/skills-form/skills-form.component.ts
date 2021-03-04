@@ -15,6 +15,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { JobSeekerSkill, Skill } from '@shared/models/skills.model';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { SkillsService } from '../../../../admin/dropdown-values/skills/skills.service';
+import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-skills-form',
@@ -111,9 +112,12 @@ export class SkillsFormComponent implements OnInit, OnChanges {
 	}
 
 	getSkillsList(searchQuery: any = ''): void {
-		this.skillsService.getSkillsList({ name: searchQuery?.data?.term }, 'jobseeker').subscribe((data: any) => {
-			this.fillSkillsList(data.docs);
-		});
+		console.log(searchQuery);
+		this.skillsService
+			.getSkillsList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+			.subscribe((data: any) => {
+				this.fillSkillsList(data.docs);
+			});
 	}
 
 	fillSkillsList(skillsList: Skill[]): void {

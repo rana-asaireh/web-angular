@@ -30,7 +30,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 
 	@Output() formSubmitted = new EventEmitter();
 	@Output() formCreated = new EventEmitter<NgForm | null>();
-	@Output() levelChanged = new EventEmitter<string | null>();
+	@Output() levelChanged = new EventEmitter<any>();
 
 	@ViewChild('f') formReference: NgForm | null = null;
 
