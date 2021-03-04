@@ -373,7 +373,6 @@
 		"internal_benchmarking": {
 			"internal_benchmarking": "Internal Benchmarking",
 			"basic": "Basic (USD)",
-			"country": "Country",
 			"allowances": "Allowances (USD)",
 			"gross": "Gross (USD)",
 			"unit_name_filter": "unit name",
