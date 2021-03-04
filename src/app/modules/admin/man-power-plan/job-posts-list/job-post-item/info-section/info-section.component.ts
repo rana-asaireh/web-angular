@@ -143,7 +143,8 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		return this.currentUserService.hasFixedRole(FIXED_ROLES[1].key);
 	}
 
-	actOnJob(action: string): void {
+	doActionOnJob(action: string): void {
+		// perform action on job
 		this.jobPostListService.performAction(this.jobPost._id, action).subscribe(
 			data => {
 				this.jobPost = data;
@@ -166,7 +167,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		if (action.key === 'details') {
 			this.showDetails();
 		} else {
-			this.actOnJob(action.key);
+			this.doActionOnJob(action.key);
 		}
 	}
 

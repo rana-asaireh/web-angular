@@ -21,7 +21,7 @@ import { JobPost } from '@shared/models/job-post-item.model';
 })
 export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	@Input() type = '';
-	@Input() events: Observable<void> | undefined;
+	@Input() reloadPostsEvent: Observable<void> | undefined;
 	@Output() addBudgetedVacanciesClicked = new EventEmitter<any>();
 	@Output() editJobPostItem: EventEmitter<JobPost> = new EventEmitter();
 
@@ -91,13 +91,15 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 			this.loadPosts({});
 		}
 		this.loadUserOrgStructures();
-		if (this.events !== undefined) {
-			this.reloadSubscription = this.events.subscribe(() => this.loadPosts({}));
+		if (this.reloadPostsEvent !== undefined) {
+			// subscribe to the event to load job posts when needed
+			this.reloadSubscription = this.reloadPostsEvent.subscribe(() => this.loadPosts({}));
 		}
 	}
 
 	ngOnDestroy(): void {
-		if (this.events !== undefined && this.reloadSubscription !== undefined) {
+		if (this.reloadPostsEvent !== undefined && this.reloadSubscription !== undefined) {
+			// unsubscribe on destruction
 			this.reloadSubscription.unsubscribe();
 		}
 	}
@@ -249,9 +251,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 			for (const unit of level.units) {
 				if (formValue[level._id].selectAll) {
 					this.formData.levels[level._id].push(unit._id);
-					continue;
-				}
-				if (formValue[level._id][unit._id]) {
+				} else if (formValue[level._id][unit._id]) {
 					this.formData.levels[level._id].push(unit._id);
 				}
 			}
@@ -277,9 +277,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		for (const status of this.statuses) {
 			if (selectAll) {
 				this.formData.statuses.push(status.id);
-				continue;
-			}
-			if (statusFormValue[status.id]) {
+			} else if (statusFormValue[status.id]) {
 				this.formData.statuses.push(status.id);
 			}
 		}
