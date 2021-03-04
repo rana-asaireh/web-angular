@@ -56,7 +56,6 @@
 			expanded: !isMenuCollapsed,
 			hasChildren: activeSection && activeSection.children && activeSection.children.length
 		}"
-		[ngStyle]="{ width: userType === 'Admin' ? '410px' : '' }"
 		*ngIf="userType === 'Admin'"
 	>
 		<span

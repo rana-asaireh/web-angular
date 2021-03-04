@@ -14,7 +14,7 @@ export class UniversitiesService {
 	constructor(private http: HttpClient) {}
 
 	geUniversitiesList(
-		options: FilterOptions = { page: 1, name: '', status: FilterStatusOptions.ALL },
+		options: FilterOptions = { page: 1, name: '', status: FilterStatusOptions.ACTIVE },
 		countryId: string,
 		type: string,
 	): Observable<UniversitiesList> {

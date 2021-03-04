@@ -27,6 +27,7 @@ export class InternalBenchmarkingTableComponent implements OnInit, OnChanges {
 		{ id: 4, key: 'gross', value: 'settings.internal_benchmarking.gross_filter' },
 	];
 	searchQuery: any = { value: '', filter: '' };
+	noResultsFound = false;
 
 	constructor(
 		private salaryScaleService: SalaryScaleService,
@@ -81,12 +82,16 @@ export class InternalBenchmarkingTableComponent implements OnInit, OnChanges {
 	}
 
 	loadTableRows(): void {
+		this.noResultsFound = false;
 		this.internalBenchmarkService
 			.getAll({ page: this.pagination.page, filter: this.searchQuery.filter, value: this.searchQuery.value })
 			.subscribe(
 				(data: any) => {
 					this.tableRows = data;
 					this.setPagination(data.page, data.totalDocs, data.limit);
+					if (data.docs.length === 0) {
+						this.noResultsFound = true;
+					}
 				},
 				() => {
 					this.toastService.show(
@@ -122,10 +127,13 @@ export class InternalBenchmarkingTableComponent implements OnInit, OnChanges {
 			.then(() => {
 				this.internalBenchmarkService.deleteItem(row._id).subscribe(
 					() => {
-						this.toastService.show('settings.internal_benchmarking.deleted_successfully', {
-							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						});
+						this.toastService.show(
+							this.translate.instant('settings.internal_benchmarking.deleted_successfully'),
+							{
+								classname: 'bg-success text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							},
+						);
 						this.loadTableRows();
 					},
 					() => {
