@@ -30,7 +30,6 @@ export class CertificatesModalComponent implements OnInit {
 		if (this.formGroup) {
 			this.formGroup.markAllAsTouched();
 			if (!this.formGroup.invalid) {
-				console.log(this.formGroup.value);
 				this.formGroup.value.certificates = this.formGroup.value.certificates.map(
 					(item: ProfileCertificate) => {
 						return {
@@ -38,7 +37,6 @@ export class CertificatesModalComponent implements OnInit {
 							start_date: YearMonthDay(item.start_date),
 							end_date: YearMonthDay(item.end_date),
 						};
-						console.log(item);
 					},
 				);
 				this.profileService.submitCertificates(this.formGroup.value).subscribe(

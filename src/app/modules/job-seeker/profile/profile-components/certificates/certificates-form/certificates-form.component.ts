@@ -88,7 +88,6 @@ export class CertificatesFormComponent implements OnInit {
 				};
 			});
 			this.formGroup.get('certificates')?.patchValue(value);
-			console.log(this.formGroup.get('certificates'));
 		} else {
 			this.addNewForm();
 		}
