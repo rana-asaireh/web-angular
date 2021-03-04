@@ -199,8 +199,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 				(statusSection.children as Array<any>).push({ name: status.name, id: status._id });
 				this.statuses.push({ name: status.name, id: status._id });
 			}
-			this.filterSections.push(dateSection);
-			this.filterSections.push(statusSection);
+			this.filterSections.push(dateSection, statusSection);
 		});
 	}
 

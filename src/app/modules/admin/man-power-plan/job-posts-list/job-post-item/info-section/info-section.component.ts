@@ -60,7 +60,6 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	init(): void {
 		this.getStatus();
 		this.actions = this.actionsObj.filterActions(this.status);
-		// this.getAction();
 		this.styleStatus();
 	}
 
