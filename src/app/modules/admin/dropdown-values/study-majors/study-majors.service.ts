@@ -12,7 +12,7 @@ export class StudyMajorsService {
 	constructor(private http: HttpClient) {}
 
 	getStudyMajorsList(
-		options: FilterOptions = { page: 1, name: '', status: FilterStatusOptions.ALL },
+		options: FilterOptions = { page: 1, name: '', status: FilterStatusOptions.ACTIVE },
 		type: string,
 	): Observable<StudyMajorsList> {
 		return this.http.get<StudyMajorsList>(
