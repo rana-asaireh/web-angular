@@ -59,6 +59,11 @@ export class CurrentUserService {
 		);
 	}
 
+	isSuperAdmin(): boolean {
+		const userPermissions = this.getUserPermissions();
+		return this.hasSuperAdminPermission(userPermissions);
+	}
+
 	getUserRoles(): string[] {
 		const userData = this.getUserData();
 		const fixedRoles: Array<string> = [];
