@@ -1,4 +1,4 @@
-import { ProfileCertificate } from './../../../../../../shared/models/profile.model';
+import { ProfileCertificate } from '@shared/models/profile.model';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';

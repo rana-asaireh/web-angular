@@ -1,5 +1,5 @@
-import { ProfileCertificate } from './../../../../../../shared/models/profile.model';
-import { InputsGeneratorService } from './../../../../../../shared/components/form-inputs/services/inputs-generator.service';
+import { ProfileCertificate } from '@shared/models/profile.model';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { FormGroup, FormBuilder, FormArray } from '@angular/forms';
 import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';

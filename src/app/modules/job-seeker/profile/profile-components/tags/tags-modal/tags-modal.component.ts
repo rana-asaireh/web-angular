@@ -1,5 +1,5 @@
-import { ToastService } from './../../../../../../shared/services/toast/toast.service';
-import { ProfileService } from './../../../services/profile.service';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { ProfileService } from '../../../services/profile.service';
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
