@@ -53,7 +53,12 @@
 		</div>
 
 		<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('start_date')">
-			<hyr-form-input [input]="startDate" [controlName]="'start_date'" [form]="workExperiencesFormGroup(index)">
+			<hyr-form-input
+				[input]="startDate"
+				[controlName]="'start_date'"
+				(dateUpdated)="dateUpdated($event)"
+				[form]="workExperiencesFormGroup(index)"
+			>
 			</hyr-form-input>
 		</div>
 		<div

@@ -5,6 +5,7 @@ import { Datepicker } from '@shared/components/form-inputs/components/datepicker
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
+import { generateDateObject } from '@shared/utilities/dates';
 
 @Injectable({
 	providedIn: 'root',
@@ -33,6 +34,7 @@ export class SingleProfileFieldService {
 				type: 'date',
 				validation: {
 					required: true,
+					max: generateDateObject(new Date()),
 				},
 			});
 		} else if (this.dropdownFields.includes(fieldLabel)) {

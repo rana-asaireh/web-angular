@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { CanActivate, UrlTree } from '@angular/router';
 import { Observable } from 'rxjs';
-import { ADMIN_ROLES } from '@shared/constants';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Injectable({
@@ -10,6 +9,6 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 export class IsJobSeekerGuard implements CanActivate {
 	constructor(private currentUserService: CurrentUserService) {}
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
-		return this.currentUserService.hasPermission(ADMIN_ROLES.ORG_STRUCTURE_CREATE);
+		return this.currentUserService.getUserType() === 'Jobseeker';
 	}
 }

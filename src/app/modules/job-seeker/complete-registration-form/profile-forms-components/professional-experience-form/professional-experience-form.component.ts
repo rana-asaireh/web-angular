@@ -6,11 +6,10 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { SectorsService } from '../../../../admin/dropdown-values/sectors/sectors.service';
-import { Sector } from '@shared/models/sectors.model';
 import { ExperienceLevelsService } from '../../../../admin/dropdown-values/experience-levels/experience-levels.service';
 import { FunctionalAreasService } from '../../../../admin/dropdown-values/functional-area/functional-areas.service';
-import { FunctionalArea } from '@shared/models/functional-areas.model';
-import { ExperienceLevel } from '@shared/models/experience-levels.model';
+import { CompleteRegistrationFormService } from '../../services/complete-registration-form.service';
+import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-professional-experience-form',
@@ -121,6 +120,7 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 		private experienceLevelsService: ExperienceLevelsService,
 		private functionalAreasService: FunctionalAreasService,
 		private ref: ChangeDetectorRef,
+		private completeRegistrationFormService: CompleteRegistrationFormService,
 	) {}
 
 	ngOnInit(): void {
@@ -149,56 +149,34 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 		return this.professionalExperiencesForms.get('prior_work_experience') as FormGroup;
 	}
 
-	getSectorsList(searchQuery: any = ''): void {
-		this.sectorsService.getSectorsList({ name: searchQuery?.data?.term }, 'jobseeker').subscribe((data: any) => {
-			this.fillSectorsList(data.docs);
+	fillDropDownOptions(list: any, dropDown: string): void {
+		this.completeRegistrationFormService.fillDropDownOption(list).then((arrayList: any) => {
+			this[dropDown].options = arrayList;
 		});
+	}
+
+	getSectorsList(searchQuery: any = ''): void {
+		this.sectorsService
+			.getSectorsList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+			.subscribe((data: any) => {
+				this.fillDropDownOptions(data.docs, 'sector');
+			});
 	}
 
 	getExperienceLevelsList(searchQuery: any = ''): void {
 		this.experienceLevelsService
-			.getExperienceLevelsList({ name: searchQuery?.data?.term }, 'jobseeker')
+			.getExperienceLevelsList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {
-				this.fillExperienceLevelsList(data.docs);
+				this.fillDropDownOptions(data.docs, 'experienceLevel');
 			});
 	}
 
 	getFunctionalAreasList(searchQuery: any = ''): void {
 		this.functionalAreasService
-			.getFunctionalAreasList({ name: searchQuery?.data?.term }, 'jobseeker')
+			.getFunctionalAreasList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {
-				this.fillFunctionalAreasList(data.docs);
+				this.fillDropDownOptions(data.docs, 'functionalArea');
 			});
-	}
-
-	fillSectorsList(sectorsList: Sector[]): void {
-		this.sector.options = sectorsList.map((sector, index) => {
-			return {
-				id: index,
-				key: sector._id,
-				value: sector.name,
-			};
-		});
-	}
-
-	fillExperienceLevelsList(experienceLevelList: ExperienceLevel[]): void {
-		this.experienceLevel.options = experienceLevelList.map((experienceLevel, index) => {
-			return {
-				id: index,
-				key: experienceLevel._id,
-				value: experienceLevel.name,
-			};
-		});
-	}
-
-	fillFunctionalAreasList(functionalAreaList: FunctionalArea[]): void {
-		this.functionalArea.options = functionalAreaList.map((functionalArea, index) => {
-			return {
-				id: index,
-				key: functionalArea._id,
-				value: functionalArea.name,
-			};
-		});
 	}
 
 	initializeForm(): void {

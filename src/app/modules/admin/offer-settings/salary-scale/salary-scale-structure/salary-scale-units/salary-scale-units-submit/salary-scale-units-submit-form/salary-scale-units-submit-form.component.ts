@@ -128,8 +128,5 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges {
 		this.formGroup?.get('parent')?.patchValue(null);
 
 		this.parentInput.options = units;
-		if (this.parentInput.validation && this.parentInput.validation.required) {
-			this.parentInput.validation.required = !!units?.length;
-		}
 	}
 }
