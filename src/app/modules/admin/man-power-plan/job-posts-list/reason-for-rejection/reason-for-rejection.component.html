@@ -1,0 +1,24 @@
+<div>
+	<div class="modal-header">
+		<h4 class="modal-title" id="modal-basic-title">
+			{{ 'man_power_plan.reason_for_rejection_title' | translate }}
+		</h4>
+		<button type="button" class="close btn btn-outline-primary" aria-label="Close" (click)="modal.dismiss()">
+			<span class="material-icons" aria-hidden="true"> close </span>
+		</button>
+	</div>
+	<div class="modal-body">
+		<form (ngSubmit)="onSubmit()" [formGroup]="form">
+			<hyr-form-input [input]="reason" [form]="form"></hyr-form-input>
+		</form>
+	</div>
+	<div class="modal-footer">
+		<hyr-button
+			label="man_power_plan.save"
+			type="submit"
+			classes="btn-outline-primary"
+			[disabled]="!form.valid"
+			(clicked)="modal.close()"
+		></hyr-button>
+	</div>
+</div>

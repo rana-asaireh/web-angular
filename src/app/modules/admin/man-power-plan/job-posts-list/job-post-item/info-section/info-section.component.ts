@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, OnChanges, SimpleChanges, ViewChild, Output, EventEmitter } from '@angular/core';
+import { Component, Input, OnInit, OnChanges, SimpleChanges, Output, EventEmitter } from '@angular/core';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobPostListService } from '../../job-post-list.service';
@@ -8,6 +8,7 @@ import { Actions } from './actions';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { ReasonForRejectionComponent } from '../../reason-for-rejection/reason-for-rejection.component';
 
 @Component({
 	selector: 'hyr-info-section',
@@ -15,7 +16,6 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 	styleUrls: ['./info-section.component.scss'],
 })
 export class InfoSectionComponent implements OnInit, OnChanges {
-	@ViewChild('reasonForRejection') content: any;
 	@Input() type = '';
 	@Input() received = false;
 	@Input() showActions = true;
@@ -103,8 +103,8 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		if (action.key === 'details') {
 			this.showDetails();
 		} else if (action.key === 'reject_job') {
-			this.open(this.content);
 			// this.actOnJob(action.key);
+			this.openReasonForRejectionModal();
 		} else {
 			this.actOnJob(action.key);
 		}
@@ -119,14 +119,18 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		this.status = status_history[status_history.length - 1].status.name;
 	}
 
-	open(content: any): void {
-		this.modalService.open(content, { ariaLabelledBy: 'modal-basic-title' }).result.then(
-			result => {
-				console.log(result);
-			},
-			reason => {
-				console.log(reason);
-			},
-		);
+	openReasonForRejectionModal(): void {
+		// const modal = this.modalService.open(ReasonForRejectionComponent, { size: 'xl' });
+		this.modalService.open(ReasonForRejectionComponent, { centered: true });
+		// this.modalService.open(ReasonForRejectionComponent, { ariaLabelledBy: 'modal-basic-title' }).result.then(
+		// 	result => {
+		// 		console.log(result);
+		// 		console.log('result');
+		// 	},
+		// 	reason => {
+		// 		console.log(reason);
+		// 		console.log('reason');
+		// 	},
+		// );
 	}
 }

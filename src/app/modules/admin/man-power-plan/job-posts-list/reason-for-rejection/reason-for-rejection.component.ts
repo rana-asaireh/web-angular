@@ -1,0 +1,35 @@
+import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import { FormGroup } from '@angular/forms';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+
+@Component({
+	selector: 'hyr-reason-for-rejection',
+	templateUrl: './reason-for-rejection.component.html',
+	styleUrls: ['./reason-for-rejection.component.scss'],
+})
+export class ReasonForRejectionComponent implements OnInit {
+	@ViewChild('reasonForRejection') reasonForRejection: any;
+	@Input() text = '';
+	@Input() editable = true;
+	form: FormGroup = new FormGroup({});
+	constructor(public modal: NgbActiveModal, private inputsGeneratorService: InputsGeneratorService) {}
+
+	reason: InputBase<string> = new TextArea({
+		key: 'reason',
+		label: '',
+		config: {
+			rows: 7,
+		},
+	});
+
+	ngOnInit(): void {
+		this.form.addControl('reason', this.inputsGeneratorService.generateFormControl(this.reason));
+	}
+
+	onSubmit(): void {
+		console.log(this.form.value);
+	}
+}

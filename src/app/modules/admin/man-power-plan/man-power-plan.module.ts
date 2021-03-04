@@ -19,6 +19,7 @@ import { PublishedPostWrapperComponent } from './job-posts-list/published-post-w
 import { PublishedPostItemComponent } from './job-posts-list/published-post-wrapper/published-post-item/published-post-item.component';
 import { JobPostPrettyStatusComponent } from './job-posts-list/job-post-pretty-status/job-post-pretty-status.component';
 import { JobPostDetailsPageComponent } from './job-posts-list/job-post-details-page/job-post-details-page.component';
+import { ReasonForRejectionComponent } from './job-posts-list/reason-for-rejection/reason-for-rejection.component';
 
 @NgModule({
 	declarations: [
@@ -36,6 +37,7 @@ import { JobPostDetailsPageComponent } from './job-posts-list/job-post-details-p
 		PublishedPostItemComponent,
 		JobPostPrettyStatusComponent,
 		JobPostDetailsPageComponent,
+		ReasonForRejectionComponent,
 	],
 	imports: [CommonModule, ManPowerPlanRoutingModule, SharedModule, NgbModule, ReactiveFormsModule],
 })

@@ -471,6 +471,8 @@
 		"add_full_details": "Add Full Details",
 		"by_users": "By Users",
 		"orgStructures": "Organization Structures",
-		"job_posted_by": "Job Posted By"
+		"job_posted_by": "Job Posted By",
+		"reason_for_rejection_title": "Reason For Rejection",
+		"save": "Save"
 	}
 }
