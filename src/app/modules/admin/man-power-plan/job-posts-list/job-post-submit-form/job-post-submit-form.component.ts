@@ -710,7 +710,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 	loadCountryCities(country: string, term?: string): void {
 		if (country) {
 			this.countriesAndCitiesService
-				.getCitiesList({ name: term }, country, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+				.getCitiesList(country, { name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
 				.subscribe(response => {
 					this.populateDropdownValues(response, 'cityOfTheJob');
 				});

@@ -5,6 +5,7 @@ import { apiPaths } from '@shared/api-paths';
 import { UniversitiesList } from '@shared/models/universities.model';
 import { FilterOptions } from '@shared/models/dropdown-values.model';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
+import { FilterStatusOptions } from '@shared/models/user.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -12,7 +13,11 @@ import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 export class UniversitiesService {
 	constructor(private http: HttpClient) {}
 
-	geUniversitiesList(options: FilterOptions, countryId: string, type: string): Observable<UniversitiesList> {
+	geUniversitiesList(
+		options: FilterOptions = { page: 1, name: '', status: FilterStatusOptions.ACTIVE },
+		countryId: string,
+		type: string,
+	): Observable<UniversitiesList> {
 		return this.http.get<UniversitiesList>(
 			`${apiPaths.admin.dropdownValues.universities.list
 				.replace('{country_id}', countryId)

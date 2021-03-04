@@ -246,7 +246,8 @@
 			"org_structure": "نظام المؤسسة",
 			"offer_requisition": "طلب التوظيف",
 			"approver": "الموافقون",
-			"number_of_approvers": "عدد الموافقون"
+			"number_of_approvers": "عدد الموافقون",
+			"no_results_found": "لم يتم العثور على نتائج"
 		},
 		"email_templates": {
 			"email_templates": "قوالب البريد الالكتروني",
@@ -261,6 +262,7 @@
 		"internal_benchmarking": {
 			"internal_benchmarking": "قياس الأداء الداخلي",
 			"basic": "أساسي (بالدولار الأمريكي)",
+			"country": "البلد",
 			"allowances": "البدلات (بالدولار الأمريكي)",
 			"gross": "الإجمالي (بالدولار الأمريكي)",
 			"unit_name_filter": "اسم الوحدة",
@@ -314,7 +316,24 @@
 		"error_happened_try_again": "لقد حدث خطأ ما يرجى المحاولة مرة اخرى",
 		"email_should_be_valid_syntax": "يجب أن يكون بريد الكتروني صحيح",
 		"confirm_not_match_password": "يجب أن يتطابق مع كلمة المرور",
-		"should_match": "يجب ان يطابق"
+		"should_match": "يجب ان يطابق",
+		"please_confirm_your_account": "يرجى تأكيد حسابك من البريد الالكتروني المرسل مسبقا"
+	},
+	"job_seeker": {
+		"work_experiences": "",
+		"company": "",
+		"enter_company_name": "",
+		"title": "",
+		"enter_title": "",
+		"sector": "",
+		"country": "",
+		"city": "",
+		"start_date": "",
+		"end_date": "",
+		"currently_working": "",
+		"role_and_responsibilities": "",
+		"select": "",
+		"add_new": ""
 	},
 	"others": {
 		"submit": "ارسال",

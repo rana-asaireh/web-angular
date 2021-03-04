@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { LeftNavItem } from '../../models/left-nav.model';
+
 @Injectable({
 	providedIn: 'root',
 })

@@ -6,6 +6,13 @@ export interface Language {
 	job_seeker?: string;
 	_id?: string;
 }
+
+export interface JobSeekerLanguage {
+	_id?: string;
+	name: string;
+	level: string;
+}
+
 export interface LanguagesList {
 	docs?: Language[];
 	totalDocs: number;

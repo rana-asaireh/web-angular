@@ -69,9 +69,12 @@ export const DROPDOWN_VALUES_SECTION_TYPES = {
 	JOB_POST_ENABLED: 'job_post_enabled',
 	JOB_SEEKER_ENABLED: 'job_seeker_enabled',
 };
-
+export const GRADES = [4, 5, 7, 100];
 export const TOAST_DEFAULT_DELAY = 5000;
 export const REDIRECT_AFTER_TIME = 2000;
+
+// max file upload size in MB
+export const FILE_MAX_SIZE = 10;
 
 export enum OFFER_REQUISITION_TYPE {
 	ORGANIZATION = 'org',

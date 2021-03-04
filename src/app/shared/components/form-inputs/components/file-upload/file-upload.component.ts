@@ -6,6 +6,7 @@ import { FilePickerComponent } from 'ngx-awesome-uploader';
 import { FileUploadAdapter } from './file-upload.adapter';
 import { FilePreviewModel } from '@shared/models/FilePreview.model';
 import { UploadService } from './file-upload.service';
+import { FILE_MAX_SIZE } from '@shared/constants';
 @Component({
 	selector: 'hyr-file-upload',
 	templateUrl: './file-upload.component.html',
@@ -18,6 +19,7 @@ export class FileUploadComponent implements OnInit, OnChanges {
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() inputUpdated = new EventEmitter<any>();
 	@ViewChild('uploader', { static: true }) uploader: FilePickerComponent | undefined;
+	maxFileSize = FILE_MAX_SIZE;
 
 	constructor(public httpClient: HttpClient, private uploadService: UploadService) {
 		this.input = {
@@ -52,12 +54,12 @@ export class FileUploadComponent implements OnInit, OnChanges {
 
 	fileAdded(): void {
 		if (this.uploader) {
-			this.form.controls[this.input.key].setValue(this.uploader.files.map(file => file.fileName).join(','));
+			this.form?.controls[this.input?.key]?.setValue(this.uploader.files.map(file => file.fileName).join(','));
 		}
 	}
 
 	fileUploaded(data: any): void {
-		this.form.controls[this.input.key].setValue(data.uploadResponse.file_key);
+		this.form?.controls[this.input?.key]?.setValue(data.uploadResponse.file_key);
 		this.inputUpdated.emit(data);
 	}
 	getFiles(): any {
@@ -67,9 +69,9 @@ export class FileUploadComponent implements OnInit, OnChanges {
 	removeFiles(): void {
 		if (this.uploader) {
 			this.uploader.files = [];
-			this.form.controls[this.input.key].setValue('');
+			this.form?.controls[this.input.key]?.setValue('');
 		}
-		this.form.controls[this.input.key].markAsTouched();
+		this.form?.controls[this.input.key]?.markAsTouched();
 	}
 	showUploadFileDialog(): void {
 		document.getElementById('dropzoneTemplate')?.click();
