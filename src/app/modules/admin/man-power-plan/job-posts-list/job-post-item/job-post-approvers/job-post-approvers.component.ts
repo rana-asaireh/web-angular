@@ -14,11 +14,11 @@ export class JobPostApproversComponent implements OnInit {
 	ngOnInit(): void {}
 
 	getStatusColor(status: string): string {
-		if (status === 'Approved') {
+		if (status === 'Requested - Approved') {
 			return 'text-success';
-		} else if (status === 'Pending') {
+		} else if (status === 'Requested - Pending') {
 			return 'text-warning';
-		} else if (status === 'Rejected') {
+		} else if (status === 'Requested - Rejected') {
 			return 'text-danger';
 		}
 		return '';
@@ -32,5 +32,10 @@ export class JobPostApproversComponent implements OnInit {
 			arr.push(adminSt);
 		}
 		return arr.join(', ');
+	}
+
+	displayApproverStatus(status: string): string {
+		const arr = status.split(' - ');
+		return arr[1];
 	}
 }

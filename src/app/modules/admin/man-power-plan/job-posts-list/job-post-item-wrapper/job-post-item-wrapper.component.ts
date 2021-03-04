@@ -142,6 +142,8 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 			this.params.unshift({ name: 'planned', value: true });
 		} else if (!this.received) {
 			this.params.unshift({ name: 'requested', value: true });
+		} else {
+			this.params.unshift({ name: 'received', value: true });
 		}
 		this.jobPostListService.getJobPosts({ page: this.pagination.page, params: this.params }).subscribe(
 			(data: any) => {
@@ -243,6 +245,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		}
 		this.addSelectedUnits(event);
 		this.sendFiltersData();
+		console.log(event);
 	}
 
 	sendFiltersData(): void {
@@ -302,6 +305,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	}
 
 	jobRequisitionTypeChange(event: any): void {
+		this.params = [];
 		this.received = false;
 		if (event.id === 'sent') {
 			this.loadPosts();
@@ -309,6 +313,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		if (event.id === 'received') {
 			this.received = true;
 			// get received jobs
+			this.loadPosts();
 		}
 	}
 

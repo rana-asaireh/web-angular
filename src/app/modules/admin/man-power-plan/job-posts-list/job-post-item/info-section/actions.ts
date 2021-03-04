@@ -88,11 +88,11 @@ export class Actions {
 
 	getReceivedJobActions(): any[] {
 		const arr = [];
-		const roles = this.userService.getUserRoles();
-		if (roles.indexOf('super_admin') > -1 || roles.indexOf('approver') > -1) {
-			arr.push(this.BudgetedVacanciesActions[2]); // approve
-			arr.push(this.BudgetedVacanciesActions[3]); // reject
-		}
+		// const roles = this.userService.getUserRoles();
+		// if (roles.indexOf('super_admin') > -1 || roles.indexOf('approver') > -1) {
+		arr.push(this.BudgetedVacanciesActions[2]); // approve
+		arr.push(this.BudgetedVacanciesActions[3]); // reject
+		// }
 		return arr;
 	}
 
