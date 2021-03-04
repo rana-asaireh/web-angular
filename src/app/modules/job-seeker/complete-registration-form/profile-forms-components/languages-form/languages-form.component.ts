@@ -123,8 +123,8 @@ export class LanguagesFormComponent implements OnInit, OnChanges {
 		this.language.options = languagesList.map((language, index) => {
 			return {
 				id: index,
-				key: language._id,
-				value: language.job_seeker,
+				key: language._id || '',
+				value: language.job_seeker || '',
 			};
 		});
 	}

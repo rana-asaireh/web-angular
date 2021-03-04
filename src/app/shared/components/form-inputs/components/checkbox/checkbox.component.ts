@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { InputBase } from '../../input-base';
 import { FormGroup } from '@angular/forms';
+import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-checkbox',
@@ -13,6 +14,9 @@ export class CheckboxComponent implements OnInit, OnChanges {
 	@Output() inputUpdated = new EventEmitter<any>();
 	@Input() controlName: any;
 	@Input() fGroupName = '';
+
+	imageLoadError = false;
+	apiPaths = apiPaths;
 
 	constructor() {
 		this.input = {
@@ -30,11 +34,13 @@ export class CheckboxComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {}
 
-	ngOnChanges(): void{
-	}
+	ngOnChanges(): void {}
 
 	inputChanged(): void {
 		// this.form.controls['name'] will be available for dynamic array of groups of checkboxes
-		this.inputUpdated.emit({input: this.input, control: this.form.controls[this.input.key] ? this.form.controls[this.input.key] : this.form.controls.name });
+		this.inputUpdated.emit({
+			input: this.input,
+			control: this.form.controls[this.input.key] ? this.form.controls[this.input.key] : this.form.controls.name,
+		});
 	}
 }

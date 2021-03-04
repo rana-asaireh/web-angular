@@ -3,7 +3,7 @@ import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
-import { YearMonthDay } from '@shared/utilities/dates';
+import { yearMonthDay } from '@shared/utilities/dates';
 import { FormGroup } from '@angular/forms';
 
 @Injectable({
@@ -50,10 +50,10 @@ export class CompleteRegistrationFormService {
 										education.currently_studying = false;
 									}
 									if (education.start_date) {
-										education.start_date = YearMonthDay(education.start_date);
+										education.start_date = yearMonthDay(education.start_date);
 									}
 									if (education.end_date) {
-										education.end_date = YearMonthDay(education.end_date);
+										education.end_date = yearMonthDay(education.end_date);
 									}
 									return education;
 								}),
@@ -68,10 +68,10 @@ export class CompleteRegistrationFormService {
 										experience.currently_working = false;
 									}
 									if (experience.start_date) {
-										experience.start_date = YearMonthDay(experience.start_date);
+										experience.start_date = yearMonthDay(experience.start_date);
 									}
 									if (experience.end_date) {
-										experience.end_date = YearMonthDay(experience.end_date);
+										experience.end_date = yearMonthDay(experience.end_date);
 									}
 									return experience;
 								}),
@@ -86,7 +86,7 @@ export class CompleteRegistrationFormService {
 								return { [section.label]: formGroup.value[section.label] };
 							} else {
 								if (field.name === 'date_of_birth') {
-									formGroup.value[section.label][field.name] = YearMonthDay(
+									formGroup.value[section.label][field.name] = yearMonthDay(
 										formGroup.value[section.label][field.name],
 									);
 								} else if (field.name === 'mobile_number') {
