@@ -4,31 +4,61 @@
 			<hyr-search-bar [hideFilter]="true" [form]="formGroup"></hyr-search-bar>
 		</div>
 
-		<accordion [isAnimated]="true">
-			<div *ngFor="let section of sections; index as i">
-				<div *ngIf="section.type === 'accordion'">
+		<accordion [isAnimated]="true" class="p-2">
+			<div *ngFor="let section of sections; index as i; trackBy: tracker" [ngSwitch]="section.type">
+				<div *ngSwitchCase="'accordion'">
 					<accordion-group>
 						<div class="text-headings text-capitalize font-weight-bold" accordion-heading>
 							{{ section.title }}
+						</div>
+						<div class="mb-2">
+							<hyr-form-input
+								[input]="searchInput"
+								[form]="formGroup"
+								(textBoxUpdated)="searchChanged({ event: $event, key: section.key })"
+							>
+							</hyr-form-input>
 						</div>
 						<hyr-job-post-accordion-content
 							[inputData]="section"
 							[form]="formGroup"
 							[isStatus]="section.isStatus ? section.isStatus : false"
-							(filterChanged)="emitFormData()"
+							(filterChanged)="checkBoxChanged($event)"
 						>
 						</hyr-job-post-accordion-content>
 					</accordion-group>
 				</div>
-				<div *ngIf="section.type === 'dropdown'" class="m-4">
+				<div *ngSwitchCase="'dropdown'">
 					<div class="text-headings text-capitalize font-weight-bold">{{ section.title }}</div>
 					<div>
 						<hyr-form-input
 							[input]="dropdowns[section.key]"
 							[form]="formGroup"
-							(dropdownChanged)="emitFormData()"
+							(dropdownChanged)="dropdownChanged($event)"
+							(dropDownSearch)="dropDownSearch({ event: $event, key: section.key })"
 						>
 						</hyr-form-input>
+					</div>
+				</div>
+				<div *ngSwitchCase="'input-range'">
+					<div *ngIf="inputRanges[section.key]">
+						<div class="text-headings text-capitalize font-weight-bold">{{ section.title }}</div>
+						<div class="d-flex flex-row">
+							<div class="mr-2">
+								<hyr-form-input
+									[input]="inputRanges[section.key][0]"
+									[form]="formGroup"
+									(dropdownChanged)="emitFormData()"
+								>
+								</hyr-form-input>
+							</div>
+							<hyr-form-input
+								[input]="inputRanges[section.key][1]"
+								[form]="formGroup"
+								(dropdownChanged)="emitFormData()"
+							>
+							</hyr-form-input>
+						</div>
 					</div>
 				</div>
 			</div>

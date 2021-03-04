@@ -34,7 +34,11 @@ export class CounterComponent implements OnInit, OnChanges {
 	}
 
 	decrement(): void {
-		if (this.counterValue > 0) {
+		if (
+			this.counterValue > 0 &&
+			((this.input.config?.min && this.counterValue > this.input.config?.min) ||
+				(this.input.config?.min === undefined && this.counterValue > 0))
+		) {
 			this.counterValue--;
 			this.inputDecremented.emit();
 		}

@@ -1,0 +1,11 @@
+<div class="card light-shadow mt-2" *ngIf="sectionExisted && fields">
+	<div class="card-header d-flex justify-content-between">
+		<span class="font-weight-bold">{{ 'job_seeker.tags' | translate }}</span>
+		<span class="px-2 py-1 material-icons fs-16 rounded border">edit</span>
+	</div>
+	<div class="card-body d-flex" *ngIf="fields.tags">
+		<div *ngFor="let tag of fields.tags">
+			<hyr-tags-item [tag]="tag"></hyr-tags-item>
+		</div>
+	</div>
+</div>

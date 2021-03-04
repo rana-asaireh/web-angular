@@ -9,14 +9,16 @@
 			{{ jobDetails?.basic_details?.org_structure?.name }}
 		</span>
 		<span class=""
-			>{{ jobDetails?.extra_details?.job_country?.job_post }} -
+			>{{ jobDetails?.extra_details?.job_country?.job_post }}
+			<span *ngIf="jobDetails?.extra_details?.job_city?.job_post">-</span>
 			{{ jobDetails?.extra_details?.job_city?.job_post }}</span
 		>
-		<span class=""
+		<span *ngIf="jobDetails?.publishing_date"
 			>{{ 'job_seeker.job_posted_on' | translate }} {{ jobDetails?.publishing_date | date: 'mediumDate' }}</span
 		>
-		<span class=""
-			>{{ 'job_seeker.closes_on' | translate }} {{ jobDetails?.closing_date | date: 'mediumDate' }}</span
+		<span *ngIf="jobDetails?.extra_details?.expiry_date"
+			>{{ 'job_seeker.closes_on' | translate }}
+			{{ jobDetails?.extra_details?.expiry_date | date: 'mediumDate' }}</span
 		>
 		<div class="d-flex align-items-center mt-3">
 			<hyr-button label="job_seeker.apply_now" classes="btn-primary"></hyr-button>

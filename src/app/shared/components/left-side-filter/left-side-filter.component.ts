@@ -1,8 +1,10 @@
 import { Component, OnInit, Input, Output, EventEmitter, AfterViewInit, OnChanges, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
-import { debounceTime } from 'rxjs/operators';
+// import { debounceTime } from 'rxjs/operators';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { InputBase } from '@shared/components/form-inputs/input-base';
 
 @Component({
 	selector: 'hyr-left-side-filter',
@@ -11,36 +13,60 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 })
 export class LeftSideFilterComponent implements OnInit, AfterViewInit, OnChanges {
 	@Input() sections: any[] = [];
+	@Input() searchTerm = '';
 	@Output() formSubmitted = new EventEmitter<any>();
+	@Output() dropdownUpdated = new EventEmitter<any>();
+	@Output() dropDownSearched = new EventEmitter<any>();
+	@Output() checkBoxUpdated = new EventEmitter<any>();
+	@Output() searchUpdated = new EventEmitter<any>();
 	formGroup: FormGroup = new FormGroup({});
 	dropdowns: any = {};
-
+	inputRanges: any = [];
+	searchInput: InputBase<string> = new TextBox({
+		key: 'searchInput',
+		label: 'search',
+		config: {
+			hideTopLabel: true,
+		},
+	});
 	constructor(private inputsGenerator: InputsGeneratorService) {}
+
+	ngOnInit(): void {
+		this.formGroup.addControl('searchInput', this.inputsGenerator.generateFormControl(this.searchInput));
+	}
+
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.sections) {
 			if (changes.sections.previousValue) {
 				this.removeOldControls(changes.sections.previousValue);
 			}
-			this.addDropDowns();
+
+			// this.ref.detectChanges();
+			// if (changes?.sections?.currentValue?.length) {
+			//       this.generateFieldsInputs(changes?.sections?.currentValue);
+			//   }
 		}
+
+		// refresh the menu when search query updated with the new results
+		this.generateFieldsInputs(this?.sections);
 	}
 
 	ngAfterViewInit(): void {
-		this.formGroup.controls.query.valueChanges.pipe(debounceTime(1000)).subscribe(data => {
-			this.queryFieldChanged(data);
-		});
+		// this.formGroup.controls.query.valueChanges.pipe(debounceTime(1000)).subscribe(data => {
+		// 	this.queryFieldChanged(data);
+		// });
 	}
 
-	ngOnInit(): void {}
-
-	addDropDowns(): void {
-		for (const section of this.sections) {
+	generateFieldsInputs(sections: any): void {
+		console.log(sections);
+		sections.forEach((section: any) => {
 			if (section.type === 'dropdown') {
-				const dropdown = new Dropdown({
+				const inputSchema = new Dropdown({
 					key: section.key,
 					label: '',
 					config: {
 						multiple: section.multiple ? section.multiple : false,
+						isSearchable: true,
 					},
 					options: (section.children as Array<any>).map((value: any, index: number) => {
 						return {
@@ -50,22 +76,39 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit, OnChanges
 						};
 					}),
 				});
-				this.dropdowns[section.key] = dropdown;
-				this.formGroup.addControl(section.key, this.inputsGenerator.generateFormControl(dropdown));
+
+				this.dropdowns[section.key] = inputSchema;
+				this.formGroup.addControl(section.key, this.inputsGenerator.generateFormControl(inputSchema));
+			} else if (section.type === 'input-range') {
+				this.inputRanges[section.key] = [];
+				for (const child of section.children) {
+					this.inputRanges[section.key].push(
+						new TextBox({
+							key: child.key,
+							label: child.title,
+							config: {
+								hideTopLabel: true,
+							},
+						}),
+					);
+					this.formGroup.addControl(
+						child.key,
+						this.inputsGenerator.generateFormControl(
+							new TextBox({
+								key: child.key,
+								label: child.title,
+							}),
+						),
+					);
+				}
 			}
-		}
+		});
 	}
 
 	removeOldControls(previousSections: any[]): void {
 		this.dropdowns = [];
 		for (const section of previousSections) {
 			this.formGroup.removeControl(section.key);
-		}
-	}
-
-	queryFieldChanged(query: string): void {
-		if (query) {
-			this.emitFormData();
 		}
 	}
 
@@ -77,4 +120,31 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit, OnChanges
 		}
 		this.formSubmitted.emit(value);
 	}
+
+	dropdownChanged(event: any): void {
+		this.dropdownUpdated.emit(event);
+	}
+
+	dropDownSearch(event: any): void {
+		this.dropDownSearched.emit(event);
+	}
+
+	checkBoxChanged(event: any): void {
+		this.checkBoxUpdated.emit(event);
+	}
+
+	searchChanged(event: any): void {
+		this.searchUpdated.emit(event);
+	}
+
+	tracker(index: number): any {
+		return index;
+	}
+
+	//
+	// queryFieldChanged(query: string): void {
+	// 	if (query) {
+	// 		this.emitFormData();
+	// 	}
+	// }
 }
