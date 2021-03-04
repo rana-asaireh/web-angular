@@ -1,9 +1,29 @@
+import { AgePipe } from '@shared/pipes/age.pipe';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 import { SharedModule } from '@shared/shared.module';
 import { JobSeekerRoutingModule } from './job-seeker-routing.module';
 import { CompleteRegistrationFormComponent } from './complete-registration-form/complete-registration-form.component';
+import { ProfileComponent } from './profile/profile.component';
+import { ProfileComponentsComponent } from './profile/profile-components/profile-components.component';
+import { GeneralInformationComponent } from './profile/profile-components/general-information/general-information.component';
+import { SummaryComponent } from './profile/profile-components/summary/summary.component';
+import { VideoProfileComponent } from './profile/profile-components/video-profile/video-profile.component';
+import { SkillsComponent } from './profile/profile-components/skills/skills.component';
+import { SkillItemComponent } from './profile/profile-components/skills/skill-item/skill-item.component';
+import { ProfessionalInformationComponent } from './profile/profile-components/professional-information/professional-information.component';
+import { PersonalInformationComponent } from './profile/profile-components/personal-information/personal-information.component';
+import { WorkExperienceComponent } from './profile/profile-components/work-experience/work-experience.component';
+import { WorkExperienceItemComponent } from './profile/profile-components/work-experience/work-experience-item/work-experience-item.component';
+import { EducationComponent } from './profile/profile-components/education/education.component';
+import { EducationItemComponent } from './profile/profile-components/education/education-item/education-item.component';
+import { CertificatesComponent } from './profile/profile-components/certificates/certificates.component';
+import { CertificatesItemComponent } from './profile/profile-components/certificates/certificates-item/certificates-item.component';
+import { TagsComponent } from './profile/profile-components/tags/tags.component';
+import { TagsItemComponent } from './profile/profile-components/tags/tags-item/tags-item.component';
+import { ProfileBaseComponent } from './profile/profile-components/profile-base/profile-base.component';
 import { LanguagesFormComponent } from './complete-registration-form/profile-forms-components/languages-form/languages-form.component';
 import { SkillsFormComponent } from './complete-registration-form/profile-forms-components/skills-form/skills-form.component';
 import { WorkExperiencesFormComponent } from './complete-registration-form/profile-forms-components/work-experiences-form/work-experiences-form.component';
@@ -16,6 +36,8 @@ import { PreviousEmployeeFormComponent } from './complete-registration-form/prof
 import { PersonalInformationFormComponent } from './complete-registration-form/profile-forms-components/personal-information-form/personal-information-form.component';
 import { HighestEducationFormComponent } from './complete-registration-form/profile-forms-components/highest-education-form/highest-education-form.component';
 import { VisualInformationFormComponent } from './complete-registration-form/profile-forms-components/visual-information-form/visual-information-form.component';
+import { FieldsFilterPipe } from './profile/pipe/fields-filter.pipe';
+import { FieldParserPipe } from './profile/pipe/field-parser.pipe';
 
 @NgModule({
 	declarations: [
@@ -31,7 +53,28 @@ import { VisualInformationFormComponent } from './complete-registration-form/pro
 		PersonalInformationFormComponent,
 		HighestEducationFormComponent,
 		VisualInformationFormComponent,
+		ProfileComponent,
+		ProfileComponentsComponent,
+		GeneralInformationComponent,
+		SummaryComponent,
+		VideoProfileComponent,
+		SkillsComponent,
+		SkillItemComponent,
+		ProfessionalInformationComponent,
+		PersonalInformationComponent,
+		WorkExperienceComponent,
+		WorkExperienceItemComponent,
+		EducationComponent,
+		EducationItemComponent,
+		CertificatesComponent,
+		CertificatesItemComponent,
+		TagsComponent,
+		TagsItemComponent,
+		ProfileBaseComponent,
+		FieldsFilterPipe,
+		FieldParserPipe,
 	],
-	imports: [CommonModule, JobSeekerRoutingModule, SharedModule, ReactiveFormsModule],
+	imports: [CommonModule, JobSeekerRoutingModule, SharedModule, ReactiveFormsModule, NgbModule],
+	providers: [AgePipe],
 })
 export class JobSeekerModule {}
