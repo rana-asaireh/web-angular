@@ -30,6 +30,9 @@ export class CompleteRegistrationFormComponent implements OnInit {
 	ngOnInit(): void {
 		// activate next step to already completed one
 		this.getFormValues();
+
+		console.log(this.formGroup);
+		console.log(this.formGroup?.value?.professional_experience);
 	}
 
 	getFormValues(): any {
@@ -71,7 +74,6 @@ export class CompleteRegistrationFormComponent implements OnInit {
 		this.activateStep({
 			index: --this.activeStep,
 		});
-		console.log(this.formGroup.value.professional_experience.prior_work_experience);
 	}
 
 	onSubmit(): void {

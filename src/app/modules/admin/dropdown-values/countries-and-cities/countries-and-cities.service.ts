@@ -13,7 +13,7 @@ export class CountriesAndCitiesService {
 	constructor(private http: HttpClient) {}
 
 	getCountriesList(
-		options: FilterOptions = { page: 1, name: '', status: FilterStatusOptions.ALL },
+		options: FilterOptions = { page: 1, name: '', status: FilterStatusOptions.ACTIVE },
 		type: string,
 	): Observable<CountriesList> {
 		return this.http.get<CountriesList>(
@@ -50,7 +50,7 @@ export class CountriesAndCitiesService {
 
 	getCitiesList(
 		countryId: string = '',
-		options: FilterOptions = { page: 1, name: '', status: FilterStatusOptions.ALL },
+		options: FilterOptions = { page: 1, name: '', status: FilterStatusOptions.ACTIVE },
 		type: string,
 	): Observable<CountriesList> {
 		return this.http.get<CountriesList>(
