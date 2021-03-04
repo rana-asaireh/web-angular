@@ -1,26 +1,33 @@
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { FIXED_ROLES } from '@shared/constants';
 
 export class Actions {
 	BudgetedVacanciesActions = [
-		{ key: 'create_job', roles: ['super_admin', 'hiring_manager'] },
+		{ key: 'create_job', roles: ['hiring_manager'] },
 		{
 			key: 'request_job',
 			label: 'man_power_plan.request_job',
-			roles: ['super_admin', 'hiring_manager', 'recruiter'],
+			roles: ['hiring_manager', 'recruiter'],
 		},
-		{ key: 'approve_job', label: 'man_power_plan.approve_job', roles: ['super_admin', 'approver'] },
-		{ key: 'reject_job', label: 'man_power_plan.reject_job', roles: ['super_admin', 'approver'] },
-		{ key: 'delete_job', roles: ['super_admin', 'hiring_manager'] },
-		{ key: 'modify_job', roles: ['super_admin', 'hiring_manager'] },
+		{
+			key: 're_request_job',
+			label: 'man_power_plan.request_again',
+			roles: ['hiring_manager', 'recruiter'],
+		},
+		{ key: 'delete_job', roles: ['hiring_manager'] },
+		{ key: 'modify_job', roles: ['hiring_manager'] },
 		{
 			key: 'details',
 			label: 'man_power_plan.details',
-			roles: ['super_admin', 'hiring_manager', 'approver', 'recruiter'],
+			roles: ['hiring_manager', 'recruiter'],
 		},
-		{ key: 'put_on_hold', label: 'man_power_plan.put_on_hold', roles: ['super_admin', 'hiring_manager'] },
-		{ key: 'cancel_job', label: 'man_power_plan.cancel_job', roles: ['super_admin', 'hiring_manager'] },
-		{ key: 'publish_job', label: 'man_power_plan.publish_job', roles: ['super_admin', 'recruiter'] },
+		{ key: 'put_on_hold', label: 'man_power_plan.put_on_hold', roles: ['hiring_manager'] },
+		{ key: 'cancel_job', label: 'man_power_plan.cancel_job', roles: ['hiring_manager'] },
+		{ key: 'publish_job', label: 'man_power_plan.publish_job', roles: ['recruiter'] },
+	];
+
+	receivedJobActionsArr = [
+		{ key: 'approve_job', label: 'man_power_plan.approve_job', roles: [] },
+		{ key: 'reject_job', label: 'man_power_plan.reject_job', roles: [] },
 	];
 
 	actions: any[] = [];
@@ -28,6 +35,10 @@ export class Actions {
 
 	getActions(): any[] {
 		this.actions = [];
+		if (this.userService.isSuperAdmin()) {
+			this.actions = this.BudgetedVacanciesActions;
+			return this.actions;
+		}
 		const roles = this.userService.getUserRoles();
 		for (const action of this.BudgetedVacanciesActions) {
 			for (const role of roles) {
@@ -55,12 +66,12 @@ export class Actions {
 		} else if (status === 'Requested - Rejected') {
 			// details, cancel, put on hold
 			filteredActions = this.actions.filter(action => {
-				return action.key === 'details' || action.key === 'cancel_job' || action.key === 'put_on_hold';
-			});
-			filteredActions.push({
-				key: 'request_job',
-				label: 'man_power_plan.request_again',
-				roles: ['super_admin', 'hiring_manager', 'recruiter'],
+				return (
+					action.key === 'details' ||
+					action.key === 'cancel_job' ||
+					action.key === 'put_on_hold' ||
+					action.key === 're_request_job'
+				);
 			});
 		} else if (status === 'Requested - On Hold') {
 			// request, cancel
@@ -87,28 +98,6 @@ export class Actions {
 	}
 
 	getReceivedJobActions(): any[] {
-		const arr = [];
-		// const roles = this.userService.getUserRoles();
-		// if (roles.indexOf('super_admin') > -1 || roles.indexOf('approver') > -1) {
-		arr.push(this.BudgetedVacanciesActions[2]); // approve
-		arr.push(this.BudgetedVacanciesActions[3]); // reject
-		// }
-		return arr;
-	}
-
-	isAdmin(): boolean {
-		return this.userService.hasPermission(''); // to be changed
-	}
-
-	isHiringManager(): boolean {
-		return this.userService.hasFixedRole(FIXED_ROLES[0].key);
-	}
-
-	isApprover(): boolean {
-		return this.userService.hasFixedRole(FIXED_ROLES[4].key);
-	}
-
-	isRecruiter(): boolean {
-		return this.userService.hasFixedRole(FIXED_ROLES[1].key);
+		return this.receivedJobActionsArr;
 	}
 }
