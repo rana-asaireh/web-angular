@@ -55,6 +55,7 @@ export class JobPostListService {
 	}
 
 	performAction(id: string, action: string): Observable<any> {
+		// perform action on job with id
 		return this.http
 			.put(`${apiPaths.admin.jobPosting.action.replace('{id}', id).replace('{action}', action)}`, {})
 			.pipe(

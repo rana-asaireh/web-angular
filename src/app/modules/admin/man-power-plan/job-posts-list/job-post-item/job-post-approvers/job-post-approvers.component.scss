@@ -2,7 +2,7 @@
 	counter-reset: apprCounter;
 }
 
-.apprCount::after {
+.appr-count::after {
 	counter-increment: apprCounter;
 	content: ' ' counter(apprCounter, decimal) ':';
 }

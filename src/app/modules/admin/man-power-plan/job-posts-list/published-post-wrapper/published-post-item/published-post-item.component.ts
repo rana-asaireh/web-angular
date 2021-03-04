@@ -91,11 +91,6 @@ export class PublishedPostItemComponent implements OnInit {
 			size: 'xl',
 			windowClass: 'jop-post-modal',
 		});
-		this.router.navigate([], {
-			relativeTo: this.route,
-			queryParams: { 'jop-post-popup': true, 'jop-post-id': this.id },
-			queryParamsHandling: 'merge',
-		});
 		// here we need to listen when full details clicked
 		this.jobPostModalReference.componentInstance.fullDetailsOpened.subscribe(() => {
 			this.makeModalFullWidth();

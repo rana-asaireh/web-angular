@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 
 @Component({
 	selector: 'hyr-job-post-approvers',
@@ -21,5 +22,15 @@ export class JobPostApproversComponent implements OnInit {
 			return 'text-danger';
 		}
 		return '';
+	}
+
+	formatAdminsStr(admins: any[]): string {
+		const arr = [];
+		const fullNamePipe = new FullNamePipe();
+		for (const admin of admins) {
+			const adminSt = fullNamePipe.transform(admin);
+			arr.push(adminSt);
+		}
+		return arr.join(', ');
 	}
 }
