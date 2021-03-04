@@ -385,7 +385,9 @@
         "current_job_type": "Current job type",
         "years_of_experience": "years of experience",
         "notice_period": "notice period",
-        "professional_information_update_success": "professional information updated successfully"
+        "professional_information_update_success": "professional information updated successfully",
+        "personal_information_update_success": "personal information updated successfully",
+        "residency_id": "iqama id"
     }
     ,
 	"others": {

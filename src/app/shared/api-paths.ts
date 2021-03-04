@@ -190,6 +190,7 @@ export const apiPaths = {
 		educationInformation: `${environment.apiPath}/job-seeker/education-information/`,
 		workExperiences: `${environment.apiPath}/job-seeker/work-experiences/`,
 		professionalInformation: `${environment.apiPath}/job-seeker/professional-information/`,
+		personalInformation: `${environment.apiPath}/job-seeker/personal-information/`,
 	},
 	files: {
 		upload: environment.apiPath + '/files/',
