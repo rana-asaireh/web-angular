@@ -12,6 +12,8 @@ export class FieldParserPipe implements PipeTransform {
 				return this.agePipe.transform(value);
 			case 'languages':
 				return this.parseLanguages(value);
+			case 'dropdown':
+				return value.job_seeker || value.job_post;
 			default:
 				return value;
 		}

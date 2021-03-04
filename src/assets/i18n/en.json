@@ -381,7 +381,11 @@
         "education_update_success": "Education updated successfully",
         "work_experiences_update_success": "Work experiences updated successfully",
         "years": "Years",
-        "months": "Months"
+        "months": "Months",
+        "current_job_type": "Current job type",
+        "years_of_experience": "years of experience",
+        "notice_period": "notice period",
+        "professional_information_update_success": "professional information updated successfully"
     }
     ,
 	"others": {

@@ -37,12 +37,12 @@ export class ProfileBaseComponent implements OnInit {
 				modal.componentInstance.sectionData = { value: this.fields[type] };
 			} else {
 				if (this.fields) {
-					const values = fields
+					const values = Object.keys(this.schema)
 						.map((field: any) => {
-							if (field && this.fields && this.fields[field.name]) {
+							if (field && this.fields && this.fields[field]) {
 								return {
-									name: field.name,
-									value: this.fields[field.name],
+									name: field,
+									value: this.fields[field],
 								};
 							}
 							return;

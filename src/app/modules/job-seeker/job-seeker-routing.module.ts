@@ -6,7 +6,7 @@ import { ProfileComponent } from './profile/profile.component';
 
 const routes: Routes = [
 	{ path: '', component: CompleteRegistrationFormComponent, canActivate: [IsRegistrationCompletedGuard] },
-	{ path: 'profile', component: ProfileComponent, canActivate: [!IsRegistrationCompletedGuard] },
+	{ path: 'profile', component: ProfileComponent },
 ];
 
 @NgModule({

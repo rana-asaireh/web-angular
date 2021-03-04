@@ -14,30 +14,13 @@ export class ProfessionalInformationComponent extends ProfileBaseComponent {
 		years_of_experience: { existed: false, type: 'text' },
 		experience_level: { existed: false, type: 'text' },
 		highest_education: { existed: false, type: 'text' },
-		job_by_title: { existed: false, type: 'text' },
+		current_job_type: { existed: false, type: 'dropdown' },
 		last_month_salary: { existed: false, type: 'text' },
 		expected_monthly_salary: { existed: false, type: 'text' },
 		notice_period: { existed: false, type: 'text' },
-		professional_information: {
-			fields: [
-				{ name: 'sector_experience' },
-				{ name: 'functional_area' },
-				{ name: 'years_of_experience' },
-				{ name: 'experience_level' },
-				{ name: 'highest_education' },
-				{ name: 'job_by_title' },
-				{ name: 'last_month_salary' },
-				{ name: 'expected_monthly_salary' },
-				{ name: 'notice_period' },
-			],
-		},
 	};
 
-	get currentFields(): any[] {
-		return this.schema.professional_information.fields;
-	}
-
 	openModal(): void {
-		super.openModal(ProfessionalInformationModalComponent, 'professional_information', this.currentFields);
+		super.openModal(ProfessionalInformationModalComponent, 'professional_information');
 	}
 }

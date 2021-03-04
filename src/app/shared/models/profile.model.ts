@@ -265,6 +265,17 @@ export interface HighestEducation {
 	createdAt: Date;
 	updatedAt: Date;
 }
+export interface JobType {
+	order: number;
+	job_post_enabled: boolean;
+	job_seeker_enabled: boolean;
+	_id: string;
+	job_post: string;
+	job_seeker: string;
+	__v: number;
+	createdAt: Date;
+	updatedAt: Date;
+}
 
 export interface Tag {
 	tag_name: string;

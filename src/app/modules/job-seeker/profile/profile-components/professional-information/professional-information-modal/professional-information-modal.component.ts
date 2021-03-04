@@ -14,7 +14,6 @@ import { ProfileService } from '../../../services/profile.service';
 export class ProfessionalInformationModalComponent implements OnInit {
 	formGroup = new FormGroup({});
 	@Input() sectionData = [];
-	@Input() fields = [];
 
 	constructor(
 		public modal: NgbActiveModal,
@@ -31,7 +30,7 @@ export class ProfessionalInformationModalComponent implements OnInit {
 					.submitProfessionalInformation(this.formGroup.value.professional_experience)
 					.subscribe(
 						() => {
-							this.toastService.show('job_seeker.education_update_success', {
+							this.toastService.show('job_seeker.professional_information_update_success', {
 								classname: 'bg-success text-light',
 								delay: TOAST_DEFAULT_DELAY,
 							});
