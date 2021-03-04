@@ -112,7 +112,6 @@ export class SkillsFormComponent implements OnInit, OnChanges {
 	}
 
 	getSkillsList(searchQuery: any = ''): void {
-		console.log(searchQuery);
 		this.skillsService
 			.getSkillsList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {

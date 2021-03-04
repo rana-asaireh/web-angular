@@ -11,7 +11,7 @@ export function YearMonthDay(dateObject: any): string {
 export function generateDateObject(dateObject: any = ''): any {
 	const date = new Date(dateObject);
 	return {
-		day: date.getDate(),
+		day: date.getUTCDate(),
 		month: date.getUTCMonth() + 1,
 		year: date.getUTCFullYear(),
 	};

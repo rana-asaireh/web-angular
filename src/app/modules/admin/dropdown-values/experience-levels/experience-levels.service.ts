@@ -12,7 +12,7 @@ export class ExperienceLevelsService {
 	constructor(private http: HttpClient) {}
 
 	getExperienceLevelsList(
-		options: FilterOptions = { page: 1, name: '', status: FilterStatusOptions.ALL },
+		options: FilterOptions = { page: 1, name: '', status: FilterStatusOptions.ACTIVE },
 		type: string,
 	): Observable<ExperienceLevelsList> {
 		return this.http.get<ExperienceLevelsList>(

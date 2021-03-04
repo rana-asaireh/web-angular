@@ -9,6 +9,6 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 export class AuthenticatedGuard implements CanActivate {
 	constructor(private currentUserService: CurrentUserService, private router: Router) {}
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
-		return this.currentUserService.isCurrentUserLoggedIn() ? true : this.router.parseUrl('/login');
+		return this.currentUserService.isCurrentUserLoggedIn() ? true : this.router.parseUrl('/auth');
 	}
 }

@@ -1,4 +1,4 @@
-import { ProfileSkill } from './../../../../../../shared/models/profile.model';
+import { ProfileSkill } from '@shared/models/profile.model';
 import { Component, Input, OnInit } from '@angular/core';
 
 @Component({
@@ -7,7 +7,6 @@ import { Component, Input, OnInit } from '@angular/core';
 	styleUrls: ['./skill-item.component.scss'],
 })
 export class SkillItemComponent implements OnInit {
-	// @Input() field = {value: 0, name:'', level: ''};
 	@Input() field: ProfileSkill | undefined;
 	percent = 80;
 	total = [100, 100, 100];
@@ -15,7 +14,6 @@ export class SkillItemComponent implements OnInit {
 	constructor() {}
 
 	ngOnInit(): void {
-		// this.field = {value: 50, name:'fasf'};
 		switch (this.field?.level) {
 			case 'beginner':
 				this.total.fill(0);
@@ -28,19 +26,5 @@ export class SkillItemComponent implements OnInit {
 				this.total.fill(100);
 				break;
 		}
-		// if (this.field && this.field.value) {
-		// 	this.percent = this.field.value * 3;
-		// 	this.total = this.total.map((total) =>{
-		// 		if (this.percent - 100 > -1) {
-		// 			total = 100
-		// 			this.percent -= 100;
-		// 		} else {
-		// 			total = this.percent
-		// 			this.percent = 0;
-		// 		}
-		// 		return total;
-		// 	})
-
-		// }
 	}
 }

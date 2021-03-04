@@ -16,7 +16,6 @@ const routes: Routes = [
 		children: [{ path: '', loadChildren: () => import('./modules/auth/auth.module').then(m => m.AuthModule) }],
 	},
 	{
-		// TODO:: should be accessed just by admin
 		path: 'admin',
 		component: AdminLayoutComponent,
 		canActivate: [AuthenticatedGuard, IsAdminGuard],
@@ -46,10 +45,14 @@ const routes: Routes = [
 				loadChildren: () =>
 					import('./modules/admin/email-templates/email-templates.module').then(m => m.EmailTemplatesModule),
 			},
+			{
+				path: 'man-power-plan',
+				loadChildren: () =>
+					import('./modules/admin/man-power-plan/man-power-plan.module').then(m => m.ManPowerPlanModule),
+			},
 		],
 	},
 	{
-		// TODO:: should be accessed just by job seeker
 		path: 'job-seeker',
 		component: JobSeekerLayoutComponent,
 		canActivate: [AuthenticatedGuard, IsJobSeekerGuard],
