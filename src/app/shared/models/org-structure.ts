@@ -1,9 +1,14 @@
 import { User } from './user.model';
 
 export interface Level {
+	units: Unit[];
 	_id: string;
 	name: string;
 	order: number;
+	__v: number;
+	createdAt: Date;
+	updatedAt: Date;
+	org_structure: string;
 }
 
 export interface OrgStructure {
@@ -62,4 +67,5 @@ export interface Unit {
 	parent?: string;
 	name?: string;
 	levels?: Unit[];
+	_id?: string;
 }

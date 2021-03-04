@@ -1,4 +1,4 @@
-import { AgePipe } from './../../../../shared/pipes/age.pipe';
+import { AgePipe } from '@shared/pipes/age.pipe';
 import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
@@ -6,6 +6,7 @@ import { Pipe, PipeTransform } from '@angular/core';
 })
 export class FieldParserPipe implements PipeTransform {
 	constructor(private agePipe: AgePipe) {}
+	// parse profile object to string value
 	transform(value: any, ...args: any[]): unknown {
 		switch (args[0]) {
 			case 'age':
@@ -18,6 +19,8 @@ export class FieldParserPipe implements PipeTransform {
 				return value;
 		}
 	}
+
+	// parse language object into a single line string
 	parseLanguages(langs: []): string {
 		let text = '';
 		langs.forEach((lang: any) => {
