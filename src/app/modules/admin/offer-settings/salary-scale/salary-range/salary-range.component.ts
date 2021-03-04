@@ -26,6 +26,7 @@ export class SalaryRangeComponent implements OnInit {
 	searchQuery: any = {
 		name: '',
 	};
+	noResultsFound = false;
 
 	constructor(
 		private salaryScaleService: SalaryScaleService,
@@ -55,6 +56,7 @@ export class SalaryRangeComponent implements OnInit {
 	}
 
 	loadSalaryRanges(): void {
+		this.noResultsFound = false;
 		this.loading = true;
 		this.salaryRangeService
 			.getSalaryRanges({
@@ -71,6 +73,9 @@ export class SalaryRangeComponent implements OnInit {
 						return this.buildRow(salaryRange);
 					});
 					this.setPagination(salaryRanges.page, salaryRanges.totalDocs, salaryRanges.limit);
+					if (salaryRanges.docs.length === 0) {
+						this.noResultsFound = true;
+					}
 				},
 				() => {
 					this.loading = false;

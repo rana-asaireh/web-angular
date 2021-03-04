@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { OfferLetterPreviewComponent } from './offer-letter-preview.component';
+import { EmailTemplatePreviewComponent } from './email-template-preview.component';
 
-describe('OfferLetterPreviewComponent', () => {
-	let component: OfferLetterPreviewComponent;
-	let fixture: ComponentFixture<OfferLetterPreviewComponent>;
+describe('EmailTemplatePreviewComponent', () => {
+	let component: EmailTemplatePreviewComponent;
+	let fixture: ComponentFixture<EmailTemplatePreviewComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [OfferLetterPreviewComponent],
+			declarations: [EmailTemplatePreviewComponent],
 		}).compileComponents();
 	});
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(OfferLetterPreviewComponent);
+		fixture = TestBed.createComponent(EmailTemplatePreviewComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});

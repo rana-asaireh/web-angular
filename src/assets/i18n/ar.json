@@ -246,7 +246,8 @@
 			"org_structure": "نظام المؤسسة",
 			"offer_requisition": "طلب التوظيف",
 			"approver": "الموافقون",
-			"number_of_approvers": "عدد الموافقون"
+			"number_of_approvers": "عدد الموافقون",
+			"no_results_found": "لم يتم العثور على نتائج"
 		},
 		"email_templates": {
 			"email_templates": "قوالب البريد الالكتروني",
@@ -261,6 +262,7 @@
 		"internal_benchmarking": {
 			"internal_benchmarking": "قياس الأداء الداخلي",
 			"basic": "أساسي (بالدولار الأمريكي)",
+			"country": "البلد",
 			"allowances": "البدلات (بالدولار الأمريكي)",
 			"gross": "الإجمالي (بالدولار الأمريكي)",
 			"unit_name_filter": "اسم الوحدة",
@@ -272,11 +274,22 @@
 			"failed_to_load_data": "فشل في تحميل البيانات",
 			"failed_to_delete": "فشل في الحذف",
 			"import_excel_file": "استيراد",
-			"internal_benchmarking_download": "تنزيل",
+			"internal_benchmarking_download_template": " تنزيل القالب",
 			"upload_csv_file": "تحميل ملف",
 			"close": "إغلاق",
 			"deleted_successfully": "تمت عملية الحذف بنجاح",
 			"are_you_sure_you_want_to_delete": "هل أنت متأكد أنك تريد الحذف؟"
+		},
+		"man_power_plan_search": {
+			"date_published": "تاريخ النشر",
+			"status": "الحالة",
+			"reset": "إعادة تعيين",
+			"submit": "إرسال",
+			"all": "الكل",
+			"from": "من",
+			"to": "إلى",
+			"show_more": "إظهار أكثر",
+			"show_less": "إظهار أقل"
 		}
 	},
 	"forget_password": {
@@ -350,5 +363,10 @@
 		"body": "Sorry but the page you are looking for does not exist, have been removed. name changed or is temporarily unavailable"
 	},
 	"landing": {},
-	"page": {}
+	"page": {},
+	"man_power_plan": {
+		"budgeted_vacancies": "Budgeted Vacancies",
+		"published_jobs": "Published Jobs",
+		"job_requisitions": "Job Requisitions"
+	}
 }

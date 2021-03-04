@@ -13,6 +13,7 @@
 			(remove)="remove($event)"
 			[readonly]="input?.config?.isReadOnly"
 			[placeholder]="input['placeholder'] || '' | translate"
+			[addTag]="input?.config?.addTag"
 		>
 			<ng-option [value]="''" [disabled]="true">{{ 'others.shared.select.placeholder' | translate }}</ng-option>
 			<ng-option *ngFor="let input of input.options" [value]="input.key">{{ input.value | translate }}</ng-option>

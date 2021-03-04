@@ -279,6 +279,16 @@ export interface JobType {
 
 export interface Tag {
 	tag_name: string;
+	name: string;
+	_id: string;
+}
+
+export interface ProfileCertificate {
+	start_date: string;
+	end_date: string;
+	document: string;
+	institute_name: string;
+	certificate: string;
 }
 export interface Profile {
 	sequential_id: number;
@@ -295,7 +305,7 @@ export interface Profile {
 	languages: Language[];
 	work_experiences: WorkExperience[];
 	education_information: EducationInformation[];
-	certificates: any[];
+	certificates: ProfileCertificate[];
 	tags: Tag[];
 	__v: number;
 	confirmation_token?: any;
