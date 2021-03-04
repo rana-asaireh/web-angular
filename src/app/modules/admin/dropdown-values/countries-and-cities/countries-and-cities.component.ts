@@ -180,8 +180,6 @@ export class CountriesAndCitiesComponent implements OnInit {
 			pagination.page = page;
 			pagination.collectionSize = collectionSize;
 			pagination.pageSize = pageSize;
-		} else {
-			// pagination = PAGINATION_INITIALS;
 		}
 	}
 

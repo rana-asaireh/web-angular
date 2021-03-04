@@ -35,6 +35,9 @@ export function treeParser(array: any, topToBottom = false): any[] {
 			let currentUnit = unit;
 			unit.levels.push(unit);
 			while (currentUnit.top_unit) {
+				if (currentUnit.top_unit.parent === currentUnit._id || currentUnit.parent === currentUnit._id) {
+					return;
+				}
 				unit.levels.push(currentUnit.top_unit);
 				currentUnit = currentUnit.top_unit;
 			}

@@ -9,12 +9,11 @@
 		>
 	</div>
 	<div class="col-4 d-flex justify-content-end">
-		<!-- TODO: link to certificate after uploading one -->
 		<hyr-button
 			type="button"
-			classes="btn btn-outline-primary  p-2"
-			label="view certificate"
+			classes="btn-outline-primary  p-2"
 			(clicked)="getCertificate()"
+			label="{{ 'job_seeker.view_certificate' | translate }}"
 		>
 		</hyr-button>
 	</div>

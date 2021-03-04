@@ -145,8 +145,9 @@ export const apiPaths = {
 			deleteUnit: `${environment.apiPath}/org-structure-units/{unit_id}`,
 			updateUnit: `${environment.apiPath}/org-structure-units/{unit_id}`,
 			levelUnits: `${environment.apiPath}/org-structure-level/units`,
-			hiringManagers: `${environment.apiPath}/admins`,
+			admins: `${environment.apiPath}/admins`,
 			parentLevelUnits: `${environment.apiPath}/org-structure-units/unit-parents/{level_id}`,
+			currentUser: `${environment.apiPath}/org-structures/current-user`,
 		},
 		offerSettings: {
 			getAll: `${environment.apiPath}/offer-letters/`,
@@ -177,10 +178,14 @@ export const apiPaths = {
 			import: `${environment.apiPath}/internal-benchmark/{fileKey}`,
 			downloadTemplate: `${environment.apiPath}/internal-benchmark/download-template`,
 		},
+		jobPosting: {
+			create: `${environment.apiPath}/job-post`,
+			getStatuses: `${environment.apiPath}/job-post/statuses`,
+		},
 	},
 	jobSeeker: {
 		getCompleteSignupSchema: environment.apiPath + '/job-seeker-registration-from/main',
-		getCompleteSignupValues: environment.apiPath + '/job-seeker/get-job-seeker-data',
+		getCompleteSignupValues: environment.apiPath + '/job-seeker/data',
 		submitProfileStepData: environment.apiPath + '/job-seeker/complete-registration/',
 		profile: environment.apiPath + '/job-seeker/profile/',
 		submitSkills: `${environment.apiPath}/job-seeker/skills/`,

@@ -8,7 +8,7 @@ export function YearMonthDay(dateObject: any): string {
 	return dateObject;
 }
 
-export function generateDateObject(dateObject: any): any {
+export function generateDateObject(dateObject: any = ''): any {
 	const date = new Date(dateObject);
 	return {
 		day: date.getUTCDate(),

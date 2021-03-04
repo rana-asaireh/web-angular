@@ -13,13 +13,7 @@ export function upperCase(str: string): string {
  * Convert string to camelCase text.
  */
 export function camelCase(str: string): string {
-	str = replaceAccents(str);
-	str = removeNonWord(str)
-		.replace(/\-/g, ' ') // convert all hyphens to spaces
-		.replace(/\s[a-z]/g, upperCase) // convert first char of each word to UPPERCASE
-		.replace(/\s+/g, '') // remove spaces
-		.replace(/^[A-Z]/g, lowerCase); // convert first char to lowercase
-	return str;
+	return str.replace(/([-_][a-z])/g, (group: string) => group.toUpperCase().replace('-', '').replace('_', ''));
 }
 
 /**
