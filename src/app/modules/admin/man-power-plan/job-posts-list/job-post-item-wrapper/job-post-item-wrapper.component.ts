@@ -96,12 +96,6 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		}
 	}
 
-	ngOnDestroy(): void {
-		if (this.events !== undefined && this.reloadSubscription !== undefined) {
-			this.reloadSubscription.unsubscribe();
-		}
-	}
-
 	loadUserOrgStructures(): void {
 		this.orgStructureService.getCurrentUserOrgStructures().subscribe(
 			(data: any) => {
@@ -197,8 +191,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 				(statusSection.children as Array<any>).push({ name: status.name, id: status._id });
 				this.statuses.push({ name: status.name, id: status._id });
 			}
-			this.filterSections.push(dateSection);
-			this.filterSections.push(statusSection);
+			this.filterSections.push(dateSection, statusSection);
 		});
 	}
 
@@ -293,5 +286,11 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 
 	addBudgetedVacancies(): void {
 		this.addBudgetedVacanciesClicked.emit();
+	}
+
+	ngOnDestroy(): void {
+		if (this.events !== undefined && this.reloadSubscription !== undefined) {
+			this.reloadSubscription.unsubscribe();
+		}
 	}
 }

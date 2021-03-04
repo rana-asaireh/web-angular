@@ -37,7 +37,7 @@ export class JobPostFieldComponent implements OnInit, OnChanges {
 	ngOnInit(): void {}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.field && changes.field.currentValue) {
+		if (changes.field?.currentValue) {
 			// here we have two fields related such as date from / to
 			if (this.field?.children) {
 				this.field?.children.forEach((fieldKey: JobPostField, index: number) => {
