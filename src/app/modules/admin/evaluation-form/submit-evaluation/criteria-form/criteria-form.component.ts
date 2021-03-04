@@ -43,6 +43,7 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 		config: {
 			isReadOnly: true,
 			hideTopLabel: true,
+			min: 1,
 		},
 	});
 	criteriaWeight: InputBase<string> = new TextBox({
@@ -225,8 +226,10 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 				};
 			}),
 		);
+
 		this.changeDetectRef.detectChanges();
 		this.criteriaListCount.patchValue(this.criterias.length);
+		this.criteriaCount.value = this.criterias.length;
 	}
 
 	addCriteria(): void {
@@ -236,10 +239,14 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 				weight: this.inputsGenerator.generateFormControl(this.criteriaWeight),
 			}),
 		);
+		this.criteriaCount.value = this.criterias.length - 1;
 	}
 
 	removeLatestCriteria(): void {
-		this.criterias.removeAt(this.criterias.length - 1);
+		if (this.criterias.length - 1) {
+			this.criterias.removeAt(this.criterias.length - 1);
+		}
+		this.criteriaCount.value = this.criterias.length;
 	}
 
 	removeCriteria(index: number): void {
