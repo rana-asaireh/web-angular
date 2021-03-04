@@ -357,7 +357,8 @@
 			"org_structure": "org-structure based",
 			"offer_requisition": "offer requisition",
 			"approver": "approver",
-			"number_of_approvers": "Number of approvers"
+			"number_of_approvers": "Number of approvers",
+			"no_results_found": "No results found"
 		},
 		"email_templates": {
 			"email_templates": "Email Templates",
@@ -372,6 +373,7 @@
 		"internal_benchmarking": {
 			"internal_benchmarking": "Internal Benchmarking",
 			"basic": "Basic (USD)",
+			"country": "Country",
 			"allowances": "Allowances (USD)",
 			"gross": "Gross (USD)",
 			"unit_name_filter": "unit name",
