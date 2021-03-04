@@ -95,6 +95,12 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges {
 			?.filter((unit: ScaleUnit) => {
 				// fetch units from a higher level so they could become parents
 				if (unit && unit.level && unit.level.order && selectedLevel && selectedLevel.order) {
+					if (this.selectedUnit && this.selectedUnit._id === unit._id) {
+						return false;
+					}
+					if (this.selectedUnit && this.selectedUnit._id === unit.parent) {
+						return false;
+					}
 					return unit.level.order === selectedLevel.order - 1;
 				} else {
 					return false;
@@ -108,7 +114,7 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges {
 					value: unit.name,
 				};
 			});
-		if (units && units.length) {
+		if (selectedLevel && selectedLevel.order > 1) {
 			this.formGroup?.get('parent')?.setValidators([Validators.required]);
 			if (this.parentInput.config) {
 				this.parentInput.config.isReadOnly = false;
@@ -122,8 +128,5 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges {
 		this.formGroup?.get('parent')?.patchValue(null);
 
 		this.parentInput.options = units;
-		if (this.parentInput.validation && this.parentInput.validation.required) {
-			this.parentInput.validation.required = !!units?.length;
-		}
 	}
 }

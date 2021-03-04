@@ -12,7 +12,7 @@ export class FunctionalAreasService {
 	constructor(private http: HttpClient) {}
 
 	getFunctionalAreasList(
-		options: FilterOptions = { page: 1, name: '', status: FilterStatusOptions.ALL },
+		options: FilterOptions = { page: 1, name: '', status: FilterStatusOptions.ACTIVE },
 		type: string,
 	): Observable<FunctionalAreasList> {
 		return this.http.get<FunctionalAreasList>(

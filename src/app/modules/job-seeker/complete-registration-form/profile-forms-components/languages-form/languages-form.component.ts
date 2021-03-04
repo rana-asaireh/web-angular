@@ -15,6 +15,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { JobSeekerLanguage, Language } from '@shared/models/languages.model';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { LanguagesService } from '../../../../admin/dropdown-values/languages/languages.service';
+import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-languages-form',
@@ -89,7 +90,7 @@ export class LanguagesFormComponent implements OnInit, OnChanges {
 						this.language?.options?.push({
 							id: this.language?.options.length,
 							key: item.language._id,
-							value: item.language.name,
+							value: item.language.job_seeker,
 						});
 
 						this.languagesList.push({ language: item.language._id, level: item.level });
@@ -111,7 +112,7 @@ export class LanguagesFormComponent implements OnInit, OnChanges {
 
 	getLanguagesList(searchQuery: any = ''): void {
 		this.languagesService
-			.getLanguagesList({ name: searchQuery?.data?.term }, 'jobseeker')
+			.getLanguagesList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {
 				this.fillLanguagesList(data.docs);
 			});
@@ -123,7 +124,7 @@ export class LanguagesFormComponent implements OnInit, OnChanges {
 			return {
 				id: index,
 				key: language._id,
-				value: language.name,
+				value: language.job_seeker,
 			};
 		});
 	}

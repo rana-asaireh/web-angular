@@ -9,6 +9,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { ALERT_TYPES } from '@shared/components/alert/alert.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
+import { OrgStructureDocs } from '@shared/models/org-structure';
 
 @Component({
 	selector: 'hyr-organizations-list',
@@ -16,7 +17,7 @@ import { TranslateService } from '@ngx-translate/core';
 	styleUrls: ['./org-list.component.scss'],
 })
 export class OrgListComponent implements OnInit {
-	organizationList = { docs: [{ _id: '', name: '', levels: [] }], totalDocs: 0, limit: 0 };
+	organizationList: OrgStructureDocs | null = null;
 	pagination: Pagination = PAGINATION_INITIALS;
 	searchQuery: any = {
 		name: '',
