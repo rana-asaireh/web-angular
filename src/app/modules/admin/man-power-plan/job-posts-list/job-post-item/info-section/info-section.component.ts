@@ -7,6 +7,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { Actions } from './actions';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { Router } from '@angular/router';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
 	selector: 'hyr-info-section',
@@ -14,7 +15,7 @@ import { Router } from '@angular/router';
 	styleUrls: ['./info-section.component.scss'],
 })
 export class InfoSectionComponent implements OnInit, OnChanges {
-	@ViewChild('details') details: any;
+	@ViewChild('reasonForRejection') content: any;
 	@Input() type = '';
 	@Input() received = false;
 	@Input() showActions = true;
@@ -31,6 +32,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		private jobPostListService: JobPostListService,
 		private toastService: ToastService,
 		private router: Router,
+		private modalService: NgbModal,
 	) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -100,6 +102,9 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	performAction(action: any): void {
 		if (action.key === 'details') {
 			this.showDetails();
+		} else if (action.key === 'reject_job') {
+			this.open(this.content);
+			// this.actOnJob(action.key);
 		} else {
 			this.actOnJob(action.key);
 		}
@@ -112,5 +117,16 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 			return;
 		}
 		this.status = status_history[status_history.length - 1].status.name;
+	}
+
+	open(content: any): void {
+		this.modalService.open(content, { ariaLabelledBy: 'modal-basic-title' }).result.then(
+			result => {
+				console.log(result);
+			},
+			reason => {
+				console.log(reason);
+			},
+		);
 	}
 }
