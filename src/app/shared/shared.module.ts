@@ -45,6 +45,9 @@ import { EditorComponent } from './components/editor/editor.component';
 import { WizardNumberComponent } from './components/wizard-number/wizard-number.component';
 import { DegreeLevelComponent } from './components/degree-level/degree-level.component';
 import { AgePipe } from './pipes/age.pipe';
+import { LeftSideFilterComponent } from './components/left-side-filter/left-side-filter.component';
+import { JobPostAccordionContentComponent } from './components/left-side-filter/job-post-accordion-content/job-post-accordion-content.component';
+import { AccordionModule } from 'ngx-bootstrap/accordion';
 
 const components = [
 	TextBoxComponent,
@@ -79,10 +82,14 @@ const components = [
 	EditorComponent,
 	HeaderComponent,
 	AgePipe,
+	LeftSideFilterComponent,
+	JobPostAccordionContentComponent,
+	WizardNumberComponent,
+	DegreeLevelComponent,
 ];
 
 @NgModule({
-	declarations: [components, WizardNumberComponent, DegreeLevelComponent, AgePipe],
+	declarations: [components],
 	imports: [
 		CommonModule,
 		FormsModule,
@@ -96,8 +103,9 @@ const components = [
 		RouterModule,
 		DndModule,
 		CKEditorModule,
+		AccordionModule.forRoot(),
 	],
 	providers: [NgbActiveModal, NgbAlert, FullNamePipe],
-	exports: [...components, TranslateModule, WizardNumberComponent, DegreeLevelComponent],
+	exports: [...components, TranslateModule, AccordionModule],
 })
 export class SharedModule {}

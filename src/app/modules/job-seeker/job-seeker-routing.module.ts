@@ -1,11 +1,10 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { CompleteRegistrationFormComponent } from './complete-registration-form/complete-registration-form.component';
-import { ProfileComponent } from './profile/profile.component';
+import { IsRegistrationCompletedGuard } from './guards/is-registration-completed.guard';
 
 const routes: Routes = [
-	{ path: '', component: CompleteRegistrationFormComponent },
-	{ path: 'profile', component: ProfileComponent },
+	{ path: '', component: CompleteRegistrationFormComponent, canActivate: [IsRegistrationCompletedGuard] },
 ];
 
 @NgModule({

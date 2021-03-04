@@ -6,13 +6,24 @@
 	.top-ul {
 		width: 96px;
 	}
+
+	.nav-link {
+		&.active {
+			.material-icons {
+				background-color: $primary;
+				color: $white;
+			}
+		}
+	}
 	.menu-collapsed-button {
 		display: none;
 	}
 	.sub-nav {
 		padding: 55px 24px;
-		width: calc(100% - 96px);
 		transition: width 0.15s ease-in-out, padding 0.15s ease-in-out;
+		&.hasChildren {
+			width: 314px;
+		}
 	}
 
 	@include media-breakpoint-down('md') {
@@ -43,7 +54,8 @@
 		width: 48px;
 		height: 48px;
 		border-radius: 5px;
-		&:hover {
+		&:hover,
+		&.selected {
 			background-color: $primary;
 			color: $white;
 		}
