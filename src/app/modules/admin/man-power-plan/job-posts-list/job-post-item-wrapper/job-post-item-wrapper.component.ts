@@ -308,6 +308,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		}
 		if (event.id === 'received') {
 			this.received = true;
+			// get received jobs
 		}
 	}
 
