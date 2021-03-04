@@ -376,7 +376,9 @@
         "summary": "Summary",
         "tags": "#Tags",
         "video_profile": "Video Profile",
-        "age": "age"
+        "age": "age",
+        "view_certificate": "View certificate",
+        "view_cv": "View CV"
     }
     ,
 	"others": {

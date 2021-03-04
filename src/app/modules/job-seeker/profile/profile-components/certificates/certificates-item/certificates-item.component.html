@@ -4,10 +4,17 @@
 		<span class="text-body-color">{{ field.institute_name }}</span>
 	</div>
 	<div class="col-4 d-flex flex-column">
-		<span class="text-body-color">{{ field.start_date }} - {{ field.end_date }}</span>
+		<span class="text-body-color"
+			>{{ field.start_date | date: 'mediumDate' }} - {{ field.end_date | date: 'mediumDate' }}</span
+		>
 	</div>
 	<div class="col-4 d-flex justify-content-end">
 		<!-- TODO: link to certificate after uploading one -->
-		<hyr-button type="button" classes="btn btn-outline-primary  p-2" label="view certificate"> </hyr-button>
+		<hyr-button
+			type="button"
+			classes="btn-outline-primary  p-2"
+			label="{{ 'job_seeker.view_certificate' | translate }}"
+		>
+		</hyr-button>
 	</div>
 </div>
