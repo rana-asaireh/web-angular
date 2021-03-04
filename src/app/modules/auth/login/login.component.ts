@@ -45,7 +45,6 @@ export class LoginComponent implements OnInit {
 		this.isLoading = true;
 		this.errorMsg = '';
 
-		// TODO:: we should discuss adding guard to prevent not complete user from entering the syatem
 		this.authService.login(loginData).subscribe(
 			() => {
 				this.isLoading = false;
@@ -59,6 +58,7 @@ export class LoginComponent implements OnInit {
 						break;
 					case 'Jobseeker':
 						if (this.currentUserService.isProfileCompleted()) {
+							this.router.navigate(['/job-seeker/jobs']);
 						} else {
 							this.router.navigate(['/job-seeker']);
 						}

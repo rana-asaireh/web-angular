@@ -12,7 +12,7 @@ export class SectorsService {
 	constructor(private http: HttpClient) {}
 
 	getSectorsList(
-		options: FilterOptions = { page: 1, name: '', status: FilterStatusOptions.ALL },
+		options: FilterOptions = { page: 1, name: '', status: FilterStatusOptions.ACTIVE },
 		type: string = '',
 	): Observable<SectorsList> {
 		return this.http.get<SectorsList>(
