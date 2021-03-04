@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
-import { BasicDetails, JobPost, UnitApprover } from '@shared/models/job-post.model';
+import { JobPost, UnitApprover } from '@shared/models/job-post.model';
 import { AdminsList } from '@shared/models/admin.model';
 import { OrgStructure, Unit } from '@shared/models/org-structure';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -112,7 +112,7 @@ export class JobPostSubmitComponent implements OnInit {
 			)
 			.subscribe(
 				() => {
-					this.toastService.show('man_power_plan.create_successful', {
+					this.toastService.show(this.translateService.instant('man_power_plan.create_successful'), {
 						classname: 'bg-success text-light',
 						delay: TOAST_DEFAULT_DELAY,
 					});
@@ -134,12 +134,7 @@ export class JobPostSubmitComponent implements OnInit {
 		this.loading = true;
 		this.jobPostListService
 			.createWithBasicDetails(
-				this.jobPostSubmitService.fromFormModelToAPIModel(
-					formData,
-					levelsApprovers,
-					hiringManagers,
-					true,
-				) as BasicDetails,
+				this.jobPostSubmitService.fromFormModelToAPIModel(formData, levelsApprovers, hiringManagers, true),
 			)
 			.subscribe(
 				() => {
