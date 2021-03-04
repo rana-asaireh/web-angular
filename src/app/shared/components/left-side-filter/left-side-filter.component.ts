@@ -139,7 +139,6 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 
 	emitFilterChanged(section: any, formGroupValue: any): void {
 		this.filterChanged.emit({ section, formGroupValue });
-		this.emitFormData();
 	}
 	trackByFn(_: number, item: any): string {
 		return item.key;
