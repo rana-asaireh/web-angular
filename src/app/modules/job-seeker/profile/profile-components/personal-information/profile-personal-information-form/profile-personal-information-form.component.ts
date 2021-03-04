@@ -163,7 +163,6 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 					}
 				}
 			});
-			console.log(data);
 			this.languagesData = this.sectionFormData.find((item: any) => item.name === 'languages').value;
 			this.personalInformationForm.patchValue(data);
 		}

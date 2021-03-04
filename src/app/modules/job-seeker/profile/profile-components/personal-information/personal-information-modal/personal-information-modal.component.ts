@@ -27,13 +27,10 @@ export class PersonalInformationModalComponent implements OnInit {
 		if (this.formGroup) {
 			this.formGroup.markAllAsTouched();
 			if (!this.formGroup.invalid) {
-				console.log(this.formGroup.value);
 				const data = {
 					...this.formGroup.value.personal_information,
 					date_of_birth: YearMonthDay(this.formGroup.value.personal_information.date_of_birth),
 				};
-				console.log(data);
-
 				this.profileService.submitPersonalInformation(data).subscribe(
 					() => {
 						this.toastService.show('job_seeker.personal_information_update_success', {
