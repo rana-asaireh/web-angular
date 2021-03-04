@@ -1,6 +1,6 @@
 import { FormGroup } from '@angular/forms';
 import { EducationModalComponent } from './education-modal/education-modal.component';
-import { ProfileBaseComponent } from './../profile-base/profile-base.component';
+import { ProfileBaseComponent } from '../profile-base/profile-base.component';
 import { Component } from '@angular/core';
 
 @Component({

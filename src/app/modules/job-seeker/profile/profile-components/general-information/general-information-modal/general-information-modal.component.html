@@ -1,0 +1,139 @@
+<div class="bg-white py-3 px-4 overflow-auto w-100">
+	<form [formGroup]="formGroup" class="p-4">
+		<div class="d-flex justify-content-between p-3 align-items-center">
+			<h1 class="fs-20 font-weight-bold">{{ 'job_seeker.general_information' | translate }}</h1>
+
+			<span
+				class="p-2 px-3 fs-16 rounded-circle border light-shadow text-primary font-weight-bold"
+				(click)="modal.dismiss(false)"
+				>X</span
+			>
+		</div>
+		<hr />
+		<hyr-general-information-form
+			[formGroup]="formGroup"
+			[sectionFormData]="sectionData"
+		></hyr-general-information-form>
+		<div class="mt-4">
+			<div class="row">
+				<hyr-button
+					type="button"
+					classes="btn btn-outline-primary text-capitalize py-2 px-3 mt-1 ml-2"
+					label="Cancel"
+					(clicked)="modal.dismiss(false)"
+				>
+				</hyr-button>
+				<hyr-button
+					type="button"
+					classes="btn btn-primary text-capitalize py-2 px-3 mt-1 ml-2"
+					label="Update"
+					(clicked)="submit()"
+				>
+				</hyr-button>
+			</div>
+		</div>
+	</form>
+</div>
+
+<!-- <div class="bg-white py-3 px-4 overflow-auto">
+	<form [formGroup]="formGroup" class="p-4">
+		<div class="d-flex justify-content-between p-3 align-items-center">
+			<h1 class="fs-20 font-weight-bold">{{ 'General Information' }}</h1>
+
+			<span
+				class="p-2 px-3 fs-16 rounded-circle border light-shadow text-primary font-weight-bold"
+				(click)="modal.dismiss(false)"
+				>X</span
+			>
+		</div>
+		<hr />
+		<div class="d-flex justify-content-start">
+			<img src="/assets/profile.jpg" class="h-auto" style="width: 100px; height: auto" />
+			<div class="d-flex flex-column justify-content-center ml-3">
+				<span> Change profile picture </span>
+				<div class="d-flex mt-1">
+					<hyr-button
+						type="button"
+						classes="btn btn-outline-primary text-capitalize py-2 px-3 mt-1"
+						label="Delete"
+					>
+					</hyr-button>
+					<hyr-button
+						type="button"
+						classes="btn btn-primary text-capitalize py-2 px-3 mt-1 ml-2"
+						label="Upload New"
+					>
+					</hyr-button>
+				</div>
+			</div>
+		</div>
+		<hr />
+		<div class="row">
+			<hyr-form-input class="col-12 col-md-4" [input]="firstName" [form]="formGroup"></hyr-form-input>
+			<hyr-form-input class="col-12 col-md-4" [input]="lastName" [form]="formGroup"></hyr-form-input>
+		</div>
+		<div class="mt-4">
+			<span> Contact Information </span>
+			<hr />
+			<div class="row">
+				<hyr-form-input class="col-12 col-md-4" [input]="email" [form]="formGroup"></hyr-form-input>
+				<hyr-form-input class="col-12 col-md-4" [input]="mobileNumber" [form]="formGroup"></hyr-form-input>
+			</div>
+		</div>
+		<div class="mt-4">
+			<span> Social Network </span>
+			<hr />
+
+			<div class="row flex-column">
+				<hyr-form-input
+					class="col-12 col-md-4"
+					[input]="socialNetwork"
+					[form]="formGroup"
+					(dropdownChanged)="changed($event)"
+				></hyr-form-input>
+				<div class="d-flex">
+					<div *ngFor="let x of socials">
+						{{ x }}
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="mt-4">
+			<span> Address </span>
+			<hr />
+			<div class="row">
+				<hyr-form-input class="col-12 col-md-4" [input]="country" [form]="formGroup"></hyr-form-input>
+				<hyr-form-input class="col-12 col-md-4" [input]="city" [form]="formGroup"></hyr-form-input>
+			</div>
+		</div>
+		<div class="mt-4">
+			<div class="row">
+				<hyr-form-input class="col-12 col-md-4" [input]="cv" [form]="formGroup"></hyr-form-input>
+			</div>
+		</div>
+		<div class="mt-4">
+			<div class="row">
+				<hyr-form-input class="col-12 col-md-4" [input]="video" [form]="formGroup"></hyr-form-input>
+			</div>
+		</div>
+		<div class="mt-4">
+			<span> Summary </span>
+			<div class="row">
+				<hyr-form-input class="col-12 col-md-12" [input]="summary" [form]="formGroup"></hyr-form-input>
+			</div>
+		</div>
+
+		<div class="mt-4">
+			<div class="row">
+				<hyr-button
+					type="button"
+					classes="btn btn-outline-primary text-capitalize py-2 px-3 mt-1 ml-2"
+					label="Cancel"
+				>
+				</hyr-button>
+				<hyr-button type="button" classes="btn btn-primary text-capitalize py-2 px-3 mt-1 ml-2" label="Update">
+				</hyr-button>
+			</div>
+		</div>
+	</form>
+</div> -->

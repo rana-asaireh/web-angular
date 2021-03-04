@@ -387,7 +387,8 @@
         "notice_period": "notice period",
         "professional_information_update_success": "professional information updated successfully",
         "personal_information_update_success": "personal information updated successfully",
-        "residency_id": "iqama id"
+        "residency_id": "iqama id",
+        "address": "address"
     }
     ,
 	"others": {

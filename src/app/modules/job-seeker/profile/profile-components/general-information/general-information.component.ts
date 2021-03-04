@@ -1,3 +1,4 @@
+import { GeneralInformationModalComponent } from './general-information-modal/general-information-modal.component';
 import { ProfileBaseComponent } from './../profile-base/profile-base.component';
 import { ProfileService } from './../../services/profile.service';
 import { Component, OnInit } from '@angular/core';
@@ -12,6 +13,8 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 })
 export class GeneralInformationComponent extends ProfileBaseComponent implements OnInit {
 	schema = {
+		profile_picture: { existed: false, type: 'visual_information' },
+		profile_video: { existed: false, type: 'visual_information' },
 		first_name: { existed: false, type: 'text' },
 		last_name: { existed: false, type: 'text' },
 		job_by_title: { existed: false, type: 'text' },
@@ -20,6 +23,8 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 		current_country_of_residence: { existed: false, type: 'text' },
 		email: { existed: false, type: 'text' },
 		mobile_number: { existed: false, type: 'text' },
+		summary: { existed: false, type: 'text' },
+		cvs: { existed: false, type: 'text' },
 	};
 	currentWorkExpereince: WorkExperience | undefined;
 	profileImage: any;
@@ -32,6 +37,9 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 		super.ngOnInit();
 		this.getProfileImage();
 		this.currentWorkExpereince = this.fields?.work_experiences.find((item: any) => item.currently_working);
+	}
+	openModal(): void {
+		super.openModal(GeneralInformationModalComponent, 'general_information');
 	}
 
 	getProfileImage(): void {

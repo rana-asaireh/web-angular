@@ -37,6 +37,10 @@ export class ProfileService {
 	submitPersonalInformation(data: {}): Observable<any> {
 		return this.http.put(apiPaths.jobSeeker.personalInformation, data);
 	}
+	// submit general information modal data
+	submitGeneralInformation(data: {}): Observable<any> {
+		return this.http.put(apiPaths.jobSeeker.generalInformation, data);
+	}
 
 	// submit education modal data
 	submitEducation(data: { education_information: any[] }): Observable<any> {

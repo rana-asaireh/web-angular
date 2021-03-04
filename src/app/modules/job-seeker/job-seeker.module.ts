@@ -45,6 +45,8 @@ import { ProfessionalInformationModalComponent } from './profile/profile-compone
 import { ProfessionalInformationFormComponent } from './profile/profile-components/professional-information/professional-information-form/professional-information-form.component';
 import { PersonalInformationModalComponent } from './profile/profile-components/personal-information/personal-information-modal/personal-information-modal.component';
 import { ProfilePersonalInformationFormComponent } from './profile/profile-components/personal-information/profile-personal-information-form/profile-personal-information-form.component';
+import { GeneralInformationModalComponent } from './profile/profile-components/general-information/general-information-modal/general-information-modal.component';
+import { GeneralInformationFormComponent } from './profile/profile-components/general-information/general-information-form/general-information-form.component';
 
 @NgModule({
 	declarations: [
@@ -87,6 +89,8 @@ import { ProfilePersonalInformationFormComponent } from './profile/profile-compo
 		ProfessionalInformationFormComponent,
 		PersonalInformationModalComponent,
 		ProfilePersonalInformationFormComponent,
+		GeneralInformationModalComponent,
+		GeneralInformationFormComponent,
 	],
 	imports: [CommonModule, JobSeekerRoutingModule, SharedModule, ReactiveFormsModule, NgbModule],
 	providers: [AgePipe],

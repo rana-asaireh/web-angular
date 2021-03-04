@@ -1,0 +1,47 @@
+<div class="row">
+	<span class="col-12 font-weight-bold mb-3">
+		{{ 'job_seeker.contact_information' | translate }}
+	</span>
+	<hyr-form-input class="col-lg-6 mb-2" [form]="generalInformationForm" [input]="firstName"></hyr-form-input>
+	<hyr-form-input class="col-lg-6 mb-2" [form]="generalInformationForm" [input]="lastName"></hyr-form-input>
+	<hyr-form-input class="col-lg-6 mb-2" [form]="generalInformationForm" [input]="email"></hyr-form-input>
+	<hyr-form-input class="col-lg-6 mb-2" [form]="generalInformationForm" [input]="mobileNumber"></hyr-form-input>
+</div>
+<hr />
+<div class="row">
+	<span class="col-12 font-weight-bold mb-3">
+		{{ 'job_seeker.address' | translate }}
+	</span>
+	<hyr-form-input
+		class="col-lg-6 mb-2"
+		[form]="generalInformationForm"
+		[input]="country"
+		(dropDownSearch)="getCountriesList($event)"
+		(dropdownChanged)="countryChanged($event)"
+	></hyr-form-input>
+	<hyr-form-input class="col-lg-6 mb-2" [form]="generalInformationForm" [input]="city"></hyr-form-input>
+</div>
+<hr />
+
+<hyr-form-input class="col-lg-4 mb-2" [form]="generalInformationForm" [input]="summary"></hyr-form-input>
+
+<hr />
+<!-- TODO Social media -->
+
+<div class="input-group mb-3">
+	<div class="input-group-prepend">
+		<span class="icomoon-twitter fs-40"></span>
+		<span class="input-group-text icomoon-twitter">$</span>
+	</div>
+	<input type="text" class="form-control" aria-label="Amount (to the nearest dollar)" />
+	<div class="input-group-append">
+		<span class="input-group-text">.00</span>
+	</div>
+</div>
+
+<!-- TODO fix files preview issue -->
+<hyr-visual-information-form
+	[formGroup]="generalInformationForm"
+	[fields]="sectionFormData"
+></hyr-visual-information-form>
+<hyr-form-input [form]="generalInformationForm" [input]="cv"></hyr-form-input>
