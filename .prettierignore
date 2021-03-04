@@ -43,8 +43,9 @@ testem.log
 .DS_Store
 Thumbs.db
 
-# skip assets 
+# skip assets
 /src/assets/*
 
 .prettierignore
 .gitignore
+.editorconfig

@@ -1,7 +1,7 @@
 import { FilterStatusOptions } from './dropdown-values.model';
 
 export interface Skill {
-	name: string;
+	job_seeker: string;
 	_id: string;
 }
 export interface SkillsList {
@@ -17,4 +17,10 @@ export interface FilterOptions {
 	name?: string;
 	startWith?: string;
 	status?: FilterStatusOptions;
+}
+
+export interface JobSeekerSkill {
+	_id?: string;
+	name: string;
+	level: string;
 }

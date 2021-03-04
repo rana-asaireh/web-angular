@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import { FilterStatusOptions } from '@shared/models/user.model';
 import { apiPaths } from '@shared/api-paths';
 import { ExperienceLevelsList, FilterOptions } from '@shared/models/experience-levels.model';
 
@@ -10,7 +11,10 @@ import { ExperienceLevelsList, FilterOptions } from '@shared/models/experience-l
 export class ExperienceLevelsService {
 	constructor(private http: HttpClient) {}
 
-	getExperienceLevelsList(options: FilterOptions, type: string): Observable<ExperienceLevelsList> {
+	getExperienceLevelsList(
+		options: FilterOptions = { page: 1, name: '', status: FilterStatusOptions.ACTIVE },
+		type: string,
+	): Observable<ExperienceLevelsList> {
 		return this.http.get<ExperienceLevelsList>(
 			`${apiPaths.admin.dropdownValues.experienceLevels.list.replace('{type}', type)}&page=${
 				options?.page || '1'

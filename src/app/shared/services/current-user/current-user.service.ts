@@ -92,7 +92,7 @@ export class CurrentUserService {
 	 */
 	setToken(token: string): void {
 		let currentUserData = localStorage.getItem('user');
-		const rememberMe = currentUserData ? true : false;
+		const rememberMe = !!currentUserData;
 		currentUserData = currentUserData ? currentUserData : sessionStorage.getItem('user');
 		const parsedCurrentUserData = JSON.parse(currentUserData as any);
 		parsedCurrentUserData.token = token;
@@ -102,6 +102,18 @@ export class CurrentUserService {
 	// publish user data to subscribers
 	updatedCurrentUser(userData: object): void {
 		this.userData.next(userData);
+	}
+
+	getUserType(): string {
+		return this.getUserData()?.user?.type;
+	}
+
+	isProfileCompleted(): boolean {
+		return this.getUserData()?.user?.completed;
+	}
+
+	getCompleteRegistrationStep(): number {
+		return this.getUserData()?.user?.complete_step;
 	}
 
 	// remove user data from storage

@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { apiPaths } from '../../../../../../shared/api-paths';
+import { apiPaths } from '@shared/api-paths';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 @Injectable({
