@@ -2,7 +2,7 @@ import { HttpRequest, HttpClient, HttpEventType } from '@angular/common/http';
 import { catchError, map } from 'rxjs/operators';
 import { Observable, of, Subject } from 'rxjs';
 import { FilePickerAdapter, UploadStatus } from 'ngx-awesome-uploader';
-import { apiPaths } from '../../../../api-paths';
+import { apiPaths } from '@shared/api-paths';
 import { FilePreviewModel } from '@shared/models/FilePreview.model';
 
 export class FileUploadAdapter extends FilePickerAdapter {

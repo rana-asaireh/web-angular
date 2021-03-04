@@ -120,12 +120,12 @@ export class CountriesAndCitiesComponent implements OnInit {
 				);
 			} else {
 				observable = this.countriesAndCitiesService.getCitiesList(
+					this.selectedCountry?._id,
 					{
 						page: this.citiesPagination.page,
 						name: this.citySearchQuery.name,
 						status: this.citySearchQuery.status,
 					},
-					this.selectedCountry?._id,
 					this.type,
 				);
 			}
@@ -163,8 +163,8 @@ export class CountriesAndCitiesComponent implements OnInit {
 				);
 			} else {
 				observable = this.countriesAndCitiesService.getCitiesList(
-					{ page: event, name: this.citySearchQuery.name, status: this.citySearchQuery.status },
 					this.selectedCountry?._id,
+					{ page: event, name: this.citySearchQuery.name, status: this.citySearchQuery.status },
 					this.type,
 				);
 			}
@@ -181,8 +181,6 @@ export class CountriesAndCitiesComponent implements OnInit {
 			pagination.page = page;
 			pagination.collectionSize = collectionSize;
 			pagination.pageSize = pageSize;
-		} else {
-			pagination = PAGINATION_INITIALS;
 		}
 	}
 

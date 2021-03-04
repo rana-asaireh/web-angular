@@ -203,6 +203,12 @@ export const apiPaths = {
 			getAdminById: `${environment.apiPath}/admins/{id}`,
 		},
 	},
+	jobSeeker: {
+		getCompleteSignupSchema: environment.apiPath + '/job-seeker-registration-from/main',
+		getCompleteSignupValues: environment.apiPath + '/job-seeker/data',
+		submitProfileStepData: environment.apiPath + '/job-seeker/complete-registration/',
+		profile: environment.apiPath + '/job-seeker/profile/',
+	},
 	files: {
 		upload: environment.apiPath + '/files/',
 		getFile: environment.apiPath + '/files?fileKey={file_key}',

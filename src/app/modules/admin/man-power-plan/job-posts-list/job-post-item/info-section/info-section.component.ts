@@ -79,6 +79,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		this.hiringMgrStr = arr.join(', ');
 	}
 
+	// preform an action on job post like: approve, publish or cancel
 	actOnJob(action: string): void {
 		this.jobPostListService.performAction(this.jobPost._id, action).subscribe(
 			data => {

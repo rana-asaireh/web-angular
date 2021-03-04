@@ -13,6 +13,8 @@ export interface User {
 	mobile_number: string;
 	last_login_date: Date;
 	login_count: number;
+	complete_step: number;
+	completed: boolean;
 	confirmed: boolean;
 	confirmation_token: string;
 	reset_password_token: string;

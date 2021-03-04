@@ -20,3 +20,9 @@ export interface FilterOptions {
 	startWith?: string;
 	status?: FilterStatusOptions;
 }
+
+export interface JobSeekerSkill {
+	_id?: string;
+	name: string;
+	level: string;
+}
