@@ -251,8 +251,10 @@
 			"create": "Create New Evaluation Form",
 			"update": "Update Evaluation Form",
 			"total_weight_should_equal_100": "Total weight sum should be equal 100",
+			"inner_weights_should_equal_100": "Inner weights sum should be equal 100",
 			"add_new_category": "Add new category",
 			"new_evaluation_form_added_successfully": "New evaluation form has been added successfully",
+			"evaluation_form_updated_successfully": "Evaluation form has been updated successfully",
 			"category_name": "Category name",
 			"list.header_text": "evaluation forms",
 			"standard_form_label": "Standard Evaluation Form",
@@ -368,7 +370,9 @@
 			"preview": "Preview",
 			"subject": "Subject",
 			"notify_candidates": "Notify Candidates",
-			"email_template_updated_successfully": "Email template updated successfully"
+			"email_template_updated_successfully": "Email template updated successfully",
+            "general": "General",
+            "user_emails": "User Emails"
 		},
 		"internal_benchmarking": {
 			"internal_benchmarking": "Internal Benchmarking",
@@ -484,6 +488,18 @@
 		"elevator_video": "30-Second Elevator Video",
 		"maximum_upload_3_mb": "Maximum Upload Size 3 MB",
 		"maximum_upload_5_mb": "Maximum Upload Size 5 MB",
+        "certificates": "Certificates",
+        "education": "Education",
+        "profile_grade": "Grade: {{grade}} out of {{grading_system}}",
+        "general_information": "General Information",
+        "contact_information": "Contact information",
+        "reference": "Reference Id:",
+        "summary": "Summary",
+        "tags": "#Tags",
+        "video_profile": "Video Profile",
+        "age": "age",
+        "view_certificate": "View certificate",
+        "view_cv": "View CV",
         "error_in_form_please_check_your_data": "Error in form, please check your data.",
         "all_jobs": "All Jobs",
         "view_and_apply": "View & Apply",
@@ -532,7 +548,6 @@
         "minimum_education": "Education Requirement",
         "joining_date": "Joining Date",
         "job_type": "Job Type"
-
 	},
 	"others": {
 		"submit": "Submit",
