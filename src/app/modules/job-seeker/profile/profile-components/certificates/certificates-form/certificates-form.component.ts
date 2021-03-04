@@ -66,6 +66,7 @@ export class CertificatesFormComponent implements OnInit {
 			subHint: 'job_seeker.maximum_upload_3_mb',
 			fileMaxSize: 3,
 		},
+		validation: { required: true },
 	});
 
 	constructor(
