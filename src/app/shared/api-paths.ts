@@ -125,6 +125,20 @@ export const apiPaths = {
 				update: environment.apiPath + '/benefits/{id}?type={type}',
 				delete: environment.apiPath + '/benefits/{id}?type={type}',
 			},
+			job_types: {
+				list: environment.apiPath + '/job-types?type={type}',
+				find: environment.apiPath + '/job-types?type={type}',
+				create: environment.apiPath + '/job-types?type={type}',
+				update: environment.apiPath + '/job-types/{id}?type={type}',
+				delete: environment.apiPath + '/job-types/{id}?type={type}',
+			},
+			departments: {
+				list: environment.apiPath + '/departments?type={type}',
+				find: environment.apiPath + '/departments?type={type}',
+				create: environment.apiPath + '/departments?type={type}',
+				update: environment.apiPath + '/departments/{id}?type={type}',
+				delete: environment.apiPath + '/departments/{id}?type={type}',
+			},
 		},
 		evaluationForm: {
 			getAll: `${environment.apiPath}/evaluation-forms/`,
@@ -179,8 +193,13 @@ export const apiPaths = {
 			downloadTemplate: `${environment.apiPath}/internal-benchmark/download-template`,
 		},
 		jobPosting: {
-			create: `${environment.apiPath}/job-post`,
+			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,
+			createWithFullDetails: `${environment.apiPath}/job-post/full-details`,
+			update: `${environment.apiPath}/job-post/{job_post_id}`,
 			getStatuses: `${environment.apiPath}/job-post/statuses`,
+			getAll: `${environment.apiPath}/job-post`,
+			getItem: `${environment.apiPath}/job-post/{job_post_id}`,
+			action: `${environment.apiPath}/job-post/{id}/action/{action}`,
 		},
 	},
 	jobSeeker: {

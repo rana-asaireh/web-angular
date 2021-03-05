@@ -1,0 +1,77 @@
+import { Admin } from './admin.model';
+import { Unit } from './org-structure';
+
+export interface Recruiter {
+	roles: string[];
+	job_seeker_sequential_id: number;
+	deleted: boolean;
+	type: string;
+	_id: string;
+	first_name: string;
+	last_name: string;
+	email: string;
+	phone_number: string;
+	created_at: Date;
+	login_count: number;
+	confirmed: boolean;
+	org_structures: any[];
+	__v: number;
+	reset_password_token: string;
+}
+
+export interface JobPostOrgStructure {
+	_id: string;
+	org_structure: string;
+	unit: string;
+}
+
+export interface Approver {
+	admins: Admin[];
+	_id: string;
+	unit_id: string;
+}
+
+export interface JobPostHiringManager {
+	admins: Admin[];
+	_id: string;
+	unit_id: string;
+}
+
+export interface JobPostBasicDetails {
+	org_structure_units: Unit[];
+	recruiters: Recruiter[];
+	_id: string;
+	approvers: Approver[];
+	hiring_managers: JobPostHiringManager[];
+	title: string;
+	org_structure: string;
+	budgeted: boolean;
+	number_of_vacancies: number;
+}
+
+export interface Status {
+	_id: string;
+	name: string;
+	__v: number;
+	createdAt: Date;
+	updatedAt: Date;
+}
+
+export interface StatusHistory {
+	_id: string;
+	status: Status;
+	by: Admin;
+	at: Date;
+}
+
+export interface JobPost {
+	deleted: boolean;
+	_id: string;
+	basic_details: JobPostBasicDetails;
+	created_by: string;
+	status_history: StatusHistory[];
+	created_at: Date;
+	updated_at: Date;
+	job_post_number: number;
+	__v: number;
+}

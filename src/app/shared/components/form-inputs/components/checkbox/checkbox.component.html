@@ -5,11 +5,24 @@
 			[ngClass]="[
 				form.controls[this.input.key].value ? 'checked' : '',
 				input.config?.isCard ? 'is-card lg light-shadow primary-radius' : '',
-				input.config?.icon ? 'is-icon d-flex flex-column p-4 m-1 font-weight-bold text-capitalize' : '',
+				input.config?.icon || input.config?.withImage
+					? 'is-icon d-flex flex-column p-4 m-1 font-weight-bold text-capitalize'
+					: '',
 				input.config?.isSwitch ? 'switch-checkbox switch' : ''
 			]"
 		>
-			<span class="fs-14 label" [ngClass]="input.config?.isCard ? 'px-4' : ''">
+			<span
+				class="image-container d-flex justify-content-center align-items-center mb-2"
+				*ngIf="input.config?.withImage"
+			>
+				<img
+					*ngIf="!imageLoadError"
+					[src]="apiPaths.files.getFile.replace('{file_key}', input.config?.image)"
+					alt=""
+					(error)="imageLoadError = true"
+				/>
+			</span>
+			<span class="fs-14 label" [ngClass]="input.config?.isCard ? 'px-4' : 'px-2'">
 				{{ input['label'] | translate }}
 			</span>
 			<input

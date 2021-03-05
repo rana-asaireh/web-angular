@@ -1,40 +1,42 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { JobPost, UnitApprover } from '@shared/models/job-post.model';
 import { AdminsList } from '@shared/models/admin.model';
-import { UnitApprover } from '@shared/models/job-post.model';
-import { OrgStructure } from '@shared/models/org-structure';
-import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { OrgStructure, Unit } from '@shared/models/org-structure';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { combineLatest } from 'rxjs';
-import { OrgStructureUnitsService } from '../../../org-structure/org-structure-units/services/org-structure-units.service';
 import { OrgStructureService } from '../../../org-structure/service/org-structure.service';
 import { JobPostListService } from '../job-post-list.service';
+import { JobPostSubmitService } from './job-post-submit.service';
+import { combineLatest } from 'rxjs';
+import { OrgStructureUnitsService } from '../../../org-structure/org-structure-units/services/org-structure-units.service';
+import { User } from '@shared/models/user.model';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-job-post-submit',
 	templateUrl: './job-post-submit.component.html',
 	styleUrls: ['./job-post-submit.component.scss'],
 })
-export class JobPostSubmitComponent implements OnInit, OnChanges {
+export class JobPostSubmitComponent implements OnInit {
 	@Input() id = '';
 	@Input() formInitialValue: any = null;
 	@Output() fullDetailsOpened: EventEmitter<any> = new EventEmitter();
 	isFullDetails = false;
 	form: FormGroup = new FormGroup({});
-	salaryScaleLevels: SalaryScaleLevel[] = [];
 	orgStructureList: OrgStructure[] = [];
-	adminList: AdminsList | null = null;
-	recruiters: AdminsList | null = null;
 	loading = false;
+	admins: AdminsList | null = null;
+	recruitersList: AdminsList | null = null;
 	constructor(
-		/* private salaryScaleService: SalaryScaleService, */
-		private orgStructureService: OrgStructureService,
-		private orgStructureUnitsService: OrgStructureUnitsService,
 		public activeModal: NgbActiveModal,
 		private jobPostListService: JobPostListService,
 		private toastService: ToastService,
+		private jobPostSubmitService: JobPostSubmitService,
+		private orgStructureService: OrgStructureService,
+		private orgStructureUnitsService: OrgStructureUnitsService,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -45,97 +47,145 @@ export class JobPostSubmitComponent implements OnInit, OnChanges {
 		combineLatest([
 			this.orgStructureService.getCurrentUserOrgStructures(),
 			this.orgStructureUnitsService.getAdmins(1000),
-		]).subscribe(([orgStructureList, adminList]) => {
-			this.orgStructureList = orgStructureList;
-			this.adminList = adminList;
-			// TODO: this list should be loaded from recruiters only api
-			this.recruiters = { ...adminList };
+		]).subscribe(([currentUserOrgStructures, admins]) => {
+			this.orgStructureList = currentUserOrgStructures;
+			this.admins = admins;
+			this.recruitersList = { ...admins };
+			// if id passed, then we are editing job post
+			if (this.id) {
+				this.isFullDetails = true;
+				// here we need to load job post data
+				this.jobPostSubmitService.getJobPost(this.id).subscribe(response => {
+					this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(response);
+				});
+			}
 		});
-	}
-
-	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.id?.currentValue) {
-			this.isFullDetails = true;
-		}
 	}
 
 	closeModal(): void {
 		this.form.markAllAsTouched();
 		if (this.form.valid) {
-			if (this.id) {
-				// update
-			} else {
-				this.createJobPost();
+			const formData = this.form.value;
+			const levelsApprovers: UnitApprover[] = [];
+			const orgStructure = this.orgStructureList?.find(org => {
+				return formData.orgStructure === org._id;
+			});
+			if (orgStructure) {
+				const hiringManagers: any[] = [];
+				orgStructure.levels.forEach(level => {
+					const levelApproversControlName = this.jobPostSubmitService.getLevelControlName(
+						'orgStructureLevelApprovers',
+						level,
+					);
+					const levelControlName = this.jobPostSubmitService.getLevelControlName('orgStructureLevels', level);
+					const levelSelectedUnitId = formData.orgStructureLevels[levelControlName];
+					levelsApprovers.push({
+						unit_id: levelSelectedUnitId,
+						admins: formData.orgStructureLevelApprovers[levelApproversControlName],
+					});
+					const unit = (level.units as Array<Unit>).find(u => u._id === levelSelectedUnitId);
+					if (unit) {
+						hiringManagers.push({
+							admins: (unit.hiring_managers as Array<User>).map(approver => approver._id) || [],
+							unit_id: levelSelectedUnitId,
+						});
+					}
+				});
+
+				if (this.isFullDetails) {
+					if (this.id) {
+						this.updateJobPost(formData, levelsApprovers, hiringManagers);
+					} else {
+						this.createWithFullDetails(formData, levelsApprovers, hiringManagers);
+					}
+				} else {
+					this.createWithBasicDetails(formData, levelsApprovers, hiringManagers);
+				}
 			}
 		}
 	}
 
-	createJobPost(): void {
-		const formData = this.form.value;
-		const levelsApprovers: UnitApprover[] = [];
-		const orgStructure = this.orgStructureList?.find(org => {
-			return formData.orgStructure === org._id;
-		});
-		if (orgStructure) {
-			const hiringManagers: any[] = [];
-			orgStructure.levels.forEach(level => {
-				const levelApproversControlName = this.jobPostListService.getLevelControlName(
-					'orgStructureLevelApprovers',
-					level,
-				);
-				const levelControlName = this.jobPostListService.getLevelControlName('orgStructureLevels', level);
-				const levelSelectedUnitId = formData.orgStructureLevels[levelControlName];
-				levelsApprovers.push({
-					unit_id: levelSelectedUnitId,
-					admins: formData.orgStructureLevelApprovers[levelApproversControlName],
-				});
-				const unit = level.units.find(u => u._id === levelSelectedUnitId);
-				if (unit) {
-					hiringManagers.push({
-						admins: unit.hiring_managers?.map(approver => approver._id) || [],
-						unit_id: levelSelectedUnitId,
-					});
-				}
-			});
-
-			const dataToSave = {
-				basic_details: {
-					org_structure_units: Object.values(formData.orgStructureLevels),
-					title: formData.title,
-					org_structure: formData.orgStructure,
-					recruiters: formData.recruiters,
-					approvers: levelsApprovers,
-					budgeted: formData.budgeted,
-					number_of_vacancies: formData.numberOfVacancies,
-					hiring_managers: hiringManagers,
-				},
-			};
-			this.loading = true;
-			this.jobPostListService.createJobPost(dataToSave as any).subscribe(
+	createWithFullDetails(formData: any, levelsApprovers: UnitApprover[], hiringManagers: any[]): void {
+		this.jobPostListService
+			.createWithFullDetails(
+				this.jobPostSubmitService.fromFormModelToAPIModel(formData, levelsApprovers, hiringManagers) as JobPost,
+			)
+			.subscribe(
 				() => {
-					this.toastService.show('man_power_plan.create_successful', {
+					this.toastService.show(this.translateService.instant('man_power_plan.create_successful'), {
 						classname: 'bg-success text-light',
 						delay: TOAST_DEFAULT_DELAY,
 					});
 					this.activeModal.close();
-					this.loading = false;
 				},
 				error => {
 					this.toastService.show(error?.error?.message, {
 						classname: 'bg-danger text-light',
 						delay: TOAST_DEFAULT_DELAY,
 					});
-					this.loading = false;
 				},
 				() => {
 					this.loading = false;
 				},
 			);
-		}
+	}
+
+	createWithBasicDetails(formData: any, levelsApprovers: UnitApprover[], hiringManagers: any[]): void {
+		this.loading = true;
+		this.jobPostListService
+			.createWithBasicDetails(
+				this.jobPostSubmitService.fromFormModelToAPIModel(formData, levelsApprovers, hiringManagers, true),
+			)
+			.subscribe(
+				() => {
+					this.toastService.show('man_power_plan.create_successful', {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+					this.activeModal.close();
+				},
+				error => {
+					this.toastService.show(error?.error?.message, {
+						classname: 'bg-danger text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+				},
+				() => {
+					this.loading = false;
+				},
+			);
+	}
+
+	updateJobPost(formData: any, levelsApprovers: UnitApprover[], hiringManagers: any[]): void {
+		this.loading = true;
+		this.jobPostListService
+			.update(
+				this.id,
+				this.jobPostSubmitService.fromFormModelToAPIModel(formData, levelsApprovers, hiringManagers) as JobPost,
+			)
+			.subscribe(
+				() => {
+					this.toastService.show(this.translateService.instant('man_power_plan.update_successful'), {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+					this.activeModal.close();
+				},
+				error => {
+					this.toastService.show(error?.error?.message, {
+						classname: 'bg-danger text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+				},
+				() => {
+					this.loading = false;
+				},
+			);
 	}
 
 	seeFullDetails(): void {
 		// here we need to save the data already entered and bring it up on the full form\
-		this.fullDetailsOpened.emit(this.form.value);
+		this.isFullDetails = true;
+		this.fullDetailsOpened.emit(true);
 	}
 }

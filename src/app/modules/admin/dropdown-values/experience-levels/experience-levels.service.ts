@@ -3,7 +3,8 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { apiPaths } from '@shared/api-paths';
-import { ExperienceLevelsList, FilterOptions } from '@shared/models/experience-levels.model';
+import { ExperienceLevelsList } from '@shared/models/experience-levels.model';
+import { FilterOptions } from '@shared/models/countries-and-cities.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -16,11 +17,10 @@ export class ExperienceLevelsService {
 		type: string,
 	): Observable<ExperienceLevelsList> {
 		return this.http.get<ExperienceLevelsList>(
-			`${apiPaths.admin.dropdownValues.experienceLevels.list.replace('{type}', type)}&page=${
-				options?.page || '1'
-			}${options.name ? '&name=' + encodeURIComponent(options.name) : ''}${
-				options.status ? '&status=' + encodeURIComponent(options.status) : ''
-			}`,
+			`${apiPaths.admin.dropdownValues.experienceLevels.list.replace('{type}', type)}&page=${options?.page || '1'}
+			${options.name ? '&name=' + encodeURIComponent(options.name) : ''}
+			${options.status ? '&status=' + encodeURIComponent(options.status) : ''}
+			${options.limit ? '&limit=' + options.limit : ''}`,
 		);
 	}
 	getSectorData(id: string): Observable<any> {

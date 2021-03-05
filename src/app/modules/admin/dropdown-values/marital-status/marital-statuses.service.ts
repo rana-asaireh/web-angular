@@ -8,8 +8,6 @@ import { FilterOptions, MaritalStatusesList } from '@shared/models/marital.model
 	providedIn: 'root',
 })
 export class MaritalStatusesService {
-	type = 'jobseeker';
-
 	constructor(private http: HttpClient) {}
 
 	getMaritalStatusesList(options: FilterOptions, type: string): Observable<MaritalStatusesList> {

@@ -19,7 +19,8 @@ export class CountriesAndCitiesService {
 		return this.http.get<CountriesList>(
 			`${apiPaths.admin.dropdownValues.countries.list.replace('{type}', type)}&page=${options?.page || '1'}
 			${options.name ? '&name=' + encodeURIComponent(options.name) : ''}
-			${options.status ? '&status=' + encodeURIComponent(options.status) : ''}`,
+			${options.status ? '&status=' + encodeURIComponent(options.status) : ''}
+			${options.limit ? '&limit=' + options.limit : ''}`,
 		);
 	}
 	getCountryData(id: string): Observable<any> {
