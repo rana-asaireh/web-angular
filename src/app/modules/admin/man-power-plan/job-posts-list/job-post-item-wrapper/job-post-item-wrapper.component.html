@@ -4,6 +4,7 @@
 			[sections]="filterSections"
 			(formSubmitted)="filterFormSubmitted($event)"
 			(filterChanged)="filterFormSubmitted($event)"
+			(searchUpdated)="filterFormSubmitted($event)"
 		>
 		</hyr-left-side-filter>
 	</div>
@@ -37,6 +38,7 @@
 					(editJobPostItem)="editJobPostItem.emit($event)"
 					(deleteJobPostItem)="deleteJobPostItem.emit($event)"
 					(jobPostUpdated)="jobPostUpdated()"
+					[userOrgStructures]="userOrgStructures"
 				></hyr-job-post-item>
 			</div>
 			<hyr-pagination

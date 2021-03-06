@@ -35,4 +35,8 @@ export class UsersService {
 	getRolesList(): Observable<any> {
 		return this.http.get(`${apiPaths.admin.roles}`);
 	}
+
+	getAdminWithRole(role: string): Observable<any> {
+		return this.http.get(`${apiPaths.admin.users.find}?role_key=${role}`);
+	}
 }

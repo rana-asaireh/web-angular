@@ -8,6 +8,7 @@ import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { OrgStructure } from '@shared/models/org-structure';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { Subject } from 'rxjs';
+import { OrgStructureService } from '../../org-structure/service/org-structure.service';
 import { JobPostListService } from './job-post-list.service';
 import { JobPostSubmitComponent } from './job-post-submit/job-post-submit.component';
 
@@ -24,8 +25,6 @@ export class JobPostsListComponent implements OnInit {
 	filterSections: any[] = [];
 	userOrgStructures: OrgStructure[] = [];
 	form: FormGroup = new FormGroup({});
-	orgStructDropdown: any;
-	selectedOrgStructId: any;
 	jopPostModalReference: NgbModalRef | null = null;
 	reloadPostsSubject: Subject<void> = new Subject<void>();
 
@@ -36,6 +35,7 @@ export class JobPostsListComponent implements OnInit {
 		private translateService: TranslateService,
 		private jobPostListService: JobPostListService,
 		private toastService: ToastService,
+		private orgStructureService: OrgStructureService,
 	) {}
 
 	ngOnInit(): void {
@@ -45,9 +45,11 @@ export class JobPostsListComponent implements OnInit {
 				this.openJobPostSubmit(params['jop-post-id']);
 			}
 		});
-	}
 
-	loadPosts(): void {}
+		this.orgStructureService.getCurrentUserOrgStructures().subscribe((data: OrgStructure[]) => {
+			this.userOrgStructures = data;
+		});
+	}
 
 	openJobPostSubmit(id?: string): void {
 		this.jobPostModalReference = this.modalService.open(JobPostSubmitComponent, {
@@ -95,19 +97,23 @@ export class JobPostsListComponent implements OnInit {
 		);
 		modalReference.result.then(
 			() => {
-				this.jobPostListService.deleteJobPost(jobPostId).subscribe(() => {
-					this.toastService.show(this.translateService.instant('man_power_plan.deleted_successfully'), {
-						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					});
-				});
+				this.jobPostListService.deleteJobPost(jobPostId).subscribe(
+					() => {
+						this.toastService.show(this.translateService.instant('man_power_plan.deleted_successfully'), {
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						});
+						this.reloadPosts();
+					},
+					error => {
+						this.toastService.show(error?.error?.message, {
+							classname: 'bg-danger text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						});
+					},
+				);
 			},
-			error => {
-				this.toastService.show(error?.error?.message, {
-					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
-			},
+			() => {},
 		);
 	}
 
@@ -131,5 +137,6 @@ export class JobPostsListComponent implements OnInit {
 
 	changeTab(tabId: string): void {
 		this.activeTab = tabId;
+		this.reloadPosts();
 	}
 }

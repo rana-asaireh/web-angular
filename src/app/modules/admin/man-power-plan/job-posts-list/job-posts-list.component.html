@@ -19,7 +19,10 @@
 				{{ 'man_power_plan.job_requisitions' | translate }}
 			</a>
 			<ng-template ngbNavContent>
-				<hyr-job-post-item-wrapper [type]="'job_requisitions'"></hyr-job-post-item-wrapper>
+				<hyr-job-post-item-wrapper
+					[type]="'job_requisitions'"
+					[events]="reloadPostsSubject.asObservable()"
+				></hyr-job-post-item-wrapper>
 			</ng-template>
 		</li>
 		<li ngbNavItem="published_jobs" (click)="changeTab('published_jobs')">

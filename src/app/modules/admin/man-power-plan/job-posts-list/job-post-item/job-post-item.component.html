@@ -30,7 +30,10 @@
 
 		<div class="row">
 			<div class="col-md-4 border-right">
-				<hyr-job-post-details [jobPost]="jobPost"></hyr-job-post-details>
+				<hyr-job-post-details
+					[jobPost]="jobPost"
+					[userOrgStructures]="userOrgStructures"
+				></hyr-job-post-details>
 			</div>
 			<div class="col-md-4 border-right">
 				<hyr-job-post-approvers [approvers]="jobPost.basic_details.approvers"></hyr-job-post-approvers>

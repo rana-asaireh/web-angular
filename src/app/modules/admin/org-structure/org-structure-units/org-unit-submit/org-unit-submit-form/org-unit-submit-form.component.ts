@@ -27,6 +27,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 	@Input() organization: OrgStructure | null = null;
 	@Input() parentUintList: any | null = null;
 	@Input() hiringManagersList: any | null = null;
+	@Input() adminsList: any | null = null;
 
 	@Output() formSubmitted = new EventEmitter();
 	@Output() formCreated = new EventEmitter<NgForm | null>();
@@ -149,7 +150,8 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 					id: $index,
 				};
 			});
-		} else if (changes.unit?.currentValue) {
+		}
+		if (changes.unit?.currentValue) {
 			this.form.patchValue({
 				name: this.unit?.name,
 				level: this.unit?.level,
@@ -157,12 +159,20 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 				hiringManagers: this.unit?.hiring_managers,
 				approvers: this.unit?.approvers,
 			});
-			this.onLevelChanged(this.unit?.level);
-		} else if (changes.parentUintList && this.parentUintList?.length) {
+			this.onLevelChanged({ id: this.unit?.level });
+		}
+		if (changes.parentUintList && this.parentUintList?.length) {
 			this.parent.options = this.mapUnitsToDropOptions(this.parentUintList);
-		} else if (changes.hiringManagersList && this.hiringManagersList?.docs?.length) {
+			const selectedParent = this.parent.options.find(parent => parent.key === this.form.controls.parent.value);
+			if (!selectedParent) {
+				this.form.controls.parent.setValue(null);
+			}
+		}
+		if (changes.hiringManagersList && this.hiringManagersList?.docs?.length) {
 			this.hiringManagers.options = this.mapHiringMangersToDropOptions(this.hiringManagersList.docs);
-			this.approvers.options = this.mapHiringMangersToDropOptions([...this.hiringManagersList.docs]);
+		}
+		if (changes.adminsList && this.adminsList?.docs?.length) {
+			this.approvers.options = this.mapHiringMangersToDropOptions([...this.adminsList.docs]);
 		}
 	}
 

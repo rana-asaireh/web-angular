@@ -274,7 +274,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 					);
 				} else {
 					for (const unit of level.units) {
-						if (formValue[level._id][unit._id]) {
+						if (formLevel[this.type + unit._id]) {
 							this.formData.levels[level._id].push((unit._id || '').replace(this.type, ''));
 							this.formData.units.push((unit._id || '').replace(this.type, ''));
 						}

@@ -4,6 +4,7 @@ import { Checkbox } from '@shared/components/form-inputs/components/checkbox/che
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { JobPost } from '@shared/models/job-post-item.model';
+import { OrgStructure } from '@shared/models/org-structure';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { JobPostListService } from '../job-post-list.service';
 
@@ -17,6 +18,7 @@ export class JobPostItemComponent implements OnInit {
 	@Input() received = false;
 	@Input() jobPost!: JobPost;
 	@Input() form: FormGroup = new FormGroup({});
+	@Input() userOrgStructures: OrgStructure[] = [];
 	@Output() editJobPostItem: EventEmitter<JobPost> = new EventEmitter();
 	@Output() deleteJobPostItem: EventEmitter<JobPost> = new EventEmitter();
 	@Output() jobPostUpdated = new EventEmitter<any>();
