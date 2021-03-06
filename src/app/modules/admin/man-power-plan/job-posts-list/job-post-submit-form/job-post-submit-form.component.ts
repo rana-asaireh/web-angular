@@ -72,12 +72,16 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		validation: { required: true },
 		config: {},
 	});
-	budgeted: Radio = new Radio({
+	budgeted: InputBase<string | boolean> = new Radio({
 		key: 'budgeted',
+		value: false,
 		label: 'man_power_plan.',
-		value: 'budgets',
 		config: {
 			hideTopLabel: true,
+			values: [
+				{ value: true, label: 'budgeted' },
+				{ value: false, label: 'not_budgeted' },
+			],
 		},
 		validation: { required: true },
 	});
@@ -162,13 +166,12 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			},
 			validation: { required: true },
 		},
-		{ key: 'numberOfVacancies', label: 'number_of_vacancies', classes: 'col-3 mt-3' },
 		{
 			groupLabel: 'years_of_experience',
 			groupClasses: 'col-3 mt-3',
 			children: [
-				{ classes: 'col-6', key: 'yearsOfExperienceFrom' },
-				{ classes: 'col-6', key: 'yearsOfExperienceTo' },
+				{ classes: 'col-6', key: 'yearsOfExperienceFrom', placeHolder: 'years_of_experience_from' },
+				{ classes: 'col-6', key: 'yearsOfExperienceTo', placeHolder: 'years_of_experience_to' },
 			],
 			validation: { required: true },
 		},
@@ -204,7 +207,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			groupLabel: 'joining_date',
 			groupClasses: 'col-3 mt-3',
 			children: [
-				{ classes: 'col-6', key: 'joiningDate' },
+				{ classes: 'col-6', key: 'joiningDate', placeHolder: 'joining_date' },
 				{ classes: 'col-6 d-flex align-items-center', key: 'immediately' },
 			],
 		},
@@ -308,21 +311,17 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		{
 			classes: 'col-12 mt-3',
 			key: 'internalHiring',
-			label: 'internal_hiring',
-			configs: {
-				multiple: true,
-				hideTopLabel: true,
-				values: [
-					{
-						value: true,
-						label: 'yes',
-					},
-					{
-						value: false,
-						label: 'no',
-					},
-				],
-			},
+			label: '',
+			values: [
+				{
+					value: true,
+					label: 'yes',
+				},
+				{
+					value: false,
+					label: 'no',
+				},
+			],
 		},
 	];
 	assessmentTestForCandidatesFields: JobPostField[] = [
@@ -432,6 +431,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 	];
 
 	salaryScaleLevels: SalaryScaleLevel[] = [];
+	dropdownValuesLoaded = false;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -474,22 +474,9 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				};
 			});
 		}
-		// load dropdown values
-		this.loadCountries('countryOfTheJob');
-		this.loadCountries('country');
-		this.loadCountries('nationalities');
-		this.loadSectors();
-		this.loadFunctionalArea();
-		this.loadExperienceLevels();
-		this.loadSkills();
-		this.loadLanguages();
-		this.loadVisaStatus();
-		this.loadGender();
-		this.loadMartialStatuses();
-		this.loadAssessmentTestForCandidates();
-		this.loadBenefits();
-		this.loadJobTypes();
-		this.loadMinimumEducation();
+		if (this.isFullDetails) {
+			this.loadFullDetailsDropdownValues();
+		}
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -505,10 +492,12 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		if (changes.formInitialValue?.currentValue) {
 			if (this.formInitialValue.orgStructure && this.adminList?.docs?.length) {
 				this.form.get('orgStructure')?.setValue(this.formInitialValue.orgStructure);
+				this.ref.detectChanges();
 				this.onOrgStructureChange({ id: this.formInitialValue.orgStructure });
 				this.ref.detectChanges();
 			}
 			this.form.patchValue(this.formInitialValue);
+
 			[...this.jobPostFieldService.dropdownFields, ...this.jobPostFieldService.tagsFields].forEach(fieldName => {
 				const fieldObject = this.extraDetailsFields.find(field => field.key === fieldName);
 				if (fieldObject) {
@@ -518,6 +507,31 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		}
 		if (changes.recruitersList?.currentValue) {
 			this.setRecruitersInDropdown();
+		}
+		if (changes.isFullDetails?.currentValue) {
+			this.loadFullDetailsDropdownValues();
+		}
+	}
+
+	loadFullDetailsDropdownValues(): void {
+		// make sure to load them one time only
+		if (!this.dropdownValuesLoaded) {
+			this.dropdownValuesLoaded = true;
+			this.loadCountries('countryOfTheJob');
+			this.loadCountries('country');
+			this.loadCountries('nationalities');
+			this.loadSectors();
+			this.loadFunctionalArea();
+			this.loadExperienceLevels();
+			this.loadSkills();
+			this.loadLanguages();
+			this.loadVisaStatus();
+			this.loadGender();
+			this.loadMartialStatuses();
+			this.loadAssessmentTestForCandidates();
+			this.loadBenefits();
+			this.loadJobTypes();
+			this.loadMinimumEducation();
 		}
 	}
 

@@ -5,11 +5,11 @@
 		</h2>
 	</div>
 	<div [ngClass]="{ 'py-3': isFullDetails }">
-		<div class="row mb-2">
-			<div [ngClass]="{ 'col-md-6': !isFullDetails, 'col-md-4': isFullDetails }">
+		<div class="row mb-2 w-100">
+			<div [ngClass]="{ 'col-md-6': !isFullDetails, 'col-md-3': isFullDetails }">
 				<hyr-form-input [input]="title" [form]="form" class="mb-3"></hyr-form-input>
 			</div>
-			<div class="salary-to" [ngClass]="{ 'col-md-6': !isFullDetails, 'col-md-4': isFullDetails }">
+			<div [ngClass]="{ 'col-md-6': !isFullDetails, 'col-md-3': isFullDetails }">
 				<hyr-form-input
 					[input]="orgStructure"
 					[form]="form"
@@ -20,7 +20,7 @@
 
 			<ng-container *ngIf="orgStructureLevelSchemas && orgStructureLevelSchemas.length">
 				<div
-					[ngClass]="{ 'col-md-6': !isFullDetails, 'col-md-4': isFullDetails }"
+					[ngClass]="{ 'col-md-6': !isFullDetails, 'col-md-3': isFullDetails }"
 					*ngFor="let schema of orgStructureLevelSchemas; index as i"
 				>
 					<hyr-form-input
@@ -35,23 +35,11 @@
 				</div>
 			</ng-container>
 			<ng-container *ngIf="isFullDetails">
-				<div class="my-1" [ngClass]="{ 'col-md-6': !isFullDetails, 'col-md-4': isFullDetails }">
+				<div class="my-1 col-md-3">
 					<hyr-form-input [input]="numberOfVacancies" [form]="form"></hyr-form-input>
 				</div>
-				<div [ngClass]="{ 'col-md-6': !isFullDetails, 'col-md-4': isFullDetails }" class="d-flex my-1">
-					<hyr-form-input
-						[input]="budgeted"
-						[form]="form"
-						fGroupName="budgeted"
-						controlName="budgeted"
-					></hyr-form-input>
-					<hyr-form-input
-						[input]="budgeted"
-						[form]="form"
-						fGroupName="notBudgeted"
-						controlName="not_budgeted"
-					>
-					</hyr-form-input>
+				<div class="d-flex my-1 col-md-3">
+					<hyr-form-input [input]="budgeted" [form]="form"> </hyr-form-input>
 				</div>
 			</ng-container>
 		</div>
@@ -172,14 +160,7 @@
 				<hyr-form-input [input]="numberOfVacancies" [form]="form"></hyr-form-input>
 			</div>
 			<div class="col-6 d-flex my-1">
-				<hyr-form-input
-					[input]="budgeted"
-					[form]="form"
-					fGroupName="budgeted"
-					controlName="budgeted"
-				></hyr-form-input>
-				<hyr-form-input [input]="budgeted" [form]="form" fGroupName="notBudgeted" controlName="not_budgeted">
-				</hyr-form-input>
+				<hyr-form-input [input]="budgeted" [form]="form"></hyr-form-input>
 			</div>
 		</div>
 		<div *ngIf="isFullDetails">

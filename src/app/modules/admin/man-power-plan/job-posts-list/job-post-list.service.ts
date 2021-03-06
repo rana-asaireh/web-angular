@@ -1,7 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
-import { BasicDetails, JobPost } from '@shared/models/job-post.model';
+import { JobPost } from '@shared/models/job-post.model';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 
@@ -11,13 +11,14 @@ import { map } from 'rxjs/operators';
 export class JobPostListService {
 	constructor(private http: HttpClient) {}
 
-	createWithBasicDetails(data: BasicDetails): Observable<any> {
+	createWithBasicDetails(data: JobPost): Observable<any> {
 		return this.http.post(`${apiPaths.admin.jobPosting.createWithBasicDetails}`, data);
 	}
 
 	createWithFullDetails(data: JobPost): Observable<any> {
 		return this.http.post(`${apiPaths.admin.jobPosting.createWithFullDetails}`, data);
 	}
+
 	update(id: string, data: JobPost): Observable<any> {
 		return this.http.put(`${apiPaths.admin.jobPosting.update.replace('{job_post_id}', id)}`, data);
 	}

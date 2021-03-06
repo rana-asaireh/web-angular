@@ -110,13 +110,12 @@ export class JobPostFieldService {
 				return new Radio({
 					key: field.key,
 					validation: field.validation,
-					label: 'man_power_plan.' + (field.label || field.key),
+					label: 'man_power_plan.',
 					value: false,
 					config: {
-						hideTopLabel: !field.label,
-						...field.configs,
+						hideTopLabel: true,
+						values: field.values,
 					},
-					placeholder: field.placeHolder ? 'man_power_plan.' + field.placeHolder : '',
 				});
 			} else if (this.numberFields.includes(field.key)) {
 				return new TextBox({

@@ -22,6 +22,7 @@ export interface BasicDetails {
 	org_structure_units: string[];
 	recruiters: string[];
 	approvers: UnitApprover[];
+	hiring_managers: string[];
 	budgeted: boolean;
 	number_of_vacancies: number;
 }
@@ -73,9 +74,9 @@ export interface SelectionCriteria {
 
 export interface JobPost {
 	basic_details: BasicDetails;
-	extra_details: ExtraDetails;
-	preferable: Preferable;
-	selection_criteria: SelectionCriteria;
+	extra_details?: ExtraDetails;
+	preferable?: Preferable;
+	selection_criteria?: SelectionCriteria;
 }
 
 export interface JobPostField {
@@ -99,6 +100,7 @@ export interface JobPostField {
 	validation?: {
 		[key: string]: boolean;
 	};
+	values?: { value: any; label: string }[];
 }
 
 export interface OrgStructureUnit {
@@ -181,7 +183,7 @@ export interface BasicDetailsPopulated {
 	approvers: Approver[];
 	hiring_managers: HiringManager[];
 	title: string;
-	org_structure: string;
+	org_structure: OrgStructure;
 	budgeted: boolean;
 	number_of_vacancies: number;
 }

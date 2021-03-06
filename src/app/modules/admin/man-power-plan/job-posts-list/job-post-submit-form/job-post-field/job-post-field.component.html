@@ -11,7 +11,7 @@
 
 <ng-container *ngIf="inputSchemas.length">
 	<div *ngIf="field && field.groupLabel">
-		<label for="{{ inputSchemas[0].key }}">{{ 'man_power_plan.' + field.groupLabel | translate }}</label>
+		<label [for]="inputSchemas[0].key">{{ 'man_power_plan.' + field.groupLabel | translate }}</label>
 	</div>
 	<div class="row">
 		<hyr-form-input
