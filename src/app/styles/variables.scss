@@ -19,7 +19,7 @@ $gray-800: #343a40;
 $dark: $gray-800;
 $readonly-bg: #ffffff;
 $link-hover-color: $headings-color;
-$body-color: #000;
+// $body-color: #000;
 $theme-colors: () !default;
 
 $theme-colors: map-merge(
@@ -102,4 +102,18 @@ $grid-breakpoints: (
 
 $input-btn-padding-y: 0.6rem;
 
+// This variable affects the `.h-*` and `.w-*` classes.
+$sizes: ();
+// stylelint-disable-next-line scss/dollar-variable-default
+$sizes: map-merge(
+	(
+		12_5: 12.5%,
+		25: 25%,
+		50: 50%,
+		75: 75%,
+		100: 100%,
+		auto: auto,
+	),
+	$sizes
+);
 $btn-padding-x: 10px;

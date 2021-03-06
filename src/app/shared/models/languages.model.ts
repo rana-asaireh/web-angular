@@ -1,9 +1,18 @@
 import { FilterStatusOptions } from './dropdown-values.model';
 
 export interface Language {
-	name: string;
-	_id: string;
+	name?: string;
+	job_post?: string;
+	job_seeker?: string;
+	_id?: string;
 }
+
+export interface JobSeekerLanguage {
+	_id?: string;
+	name: string;
+	level: string;
+}
+
 export interface LanguagesList {
 	docs?: Language[];
 	totalDocs: number;

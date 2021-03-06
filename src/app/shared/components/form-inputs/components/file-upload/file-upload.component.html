@@ -1,30 +1,41 @@
 <div
-	[ngClass]="[input.config?.multiple ? 'multi' : 'single']"
+	[ngClass]="[input.config?.multiple ? 'multi' : 'single', input.config?.classes]"
 	(mouseenter)="showDeleteIcon = true"
 	(mouseleave)="showDeleteIcon = false"
-	class="position-relative"
 >
-	<ngx-awesome-uploader
-		#uploader
-		[adapter]="adapter"
-		[uploadType]="input.config?.multiple ? 'multi' : 'single'"
-		(fileAdded)="fileAdded()"
-		[accept]="input.config?.accept ? input.config?.accept : ''"
-		(uploadSuccess)="fileUploaded($event)"
-		class="uploader-wrapper d-flex"
-		[ngClass]="input.config?.bottomPreview ? '' : 'flex-column-reverse'"
-	>
-		<!--Custom template -->
-		<div class="dropzoneTemplate" id="dropzoneTemplate">
-			<!--Single file uploader container-->
-			<div
-				class="d-flex justify-content-center align-items-center file-placeholder primary-radius primary-border w-100"
-				*ngIf="!uploader!.files.length && !input.config?.multiple"
-			>
-				{{ input['label'] | translate }}
+	<div class="row flex-row mx-0 position-relative">
+		<ngx-awesome-uploader
+			#uploader
+			[adapter]="adapter"
+			[uploadType]="input.config?.multiple ? 'multi' : 'single'"
+			(fileAdded)="fileAdded()"
+			[fileMaxSize]="input.config?.fileMaxSize ? input.config?.fileMaxSize : maxFileSize"
+			[accept]="input.config?.accept ? input.config?.accept : ''"
+			(uploadSuccess)="fileUploaded($event)"
+			class="uploader-wrapper d-flex"
+			[ngClass]="input.config?.bottomPreview ? '' : 'flex-column-reverse'"
+		>
+			<!--Custom template -->
+			<div class="dropzoneTemplate" id="dropzoneTemplate">
+				<!--Single file uploader container-->
+				<div
+					class="d-flex flex-column justify-content-center align-items-center file-placeholder primary-radius primary-border w-100"
+					*ngIf="!uploader!.files.length && !input.config?.multiple"
+					[ngStyle]="{ background: input.config?.bg }"
+				>
+					{{ input['label'] | translate }}
+					<span class="material-icons" *ngIf="input.config?.icon">
+						{{ input.config?.icon }}
+					</span>
+				</div>
 			</div>
+		</ngx-awesome-uploader>
+
+		<div class="mx-4 align-self-center">
+			<h5 class="d-flex fs-20">{{ input.config?.mainHint | translate }}</h5>
+			<span class="d-flex fs-14 gray-text">{{ input.config?.subHint | translate }}</span>
 		</div>
-	</ngx-awesome-uploader>
+	</div>
 
 	<!--uploader button -->
 	<hyr-button

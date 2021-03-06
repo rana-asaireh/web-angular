@@ -58,7 +58,6 @@ export class AuthInterceptor implements HttpInterceptor {
 		return throwError(err);
 	}
 	private refreshToken(request: HttpRequest<any>, next: HttpHandler, oldToken: string): Observable<HttpEvent<any>> {
-		console.log(request);
 		if (this.authService) {
 			if (!this.refreshingInProgress) {
 				this.refreshingInProgress = true;

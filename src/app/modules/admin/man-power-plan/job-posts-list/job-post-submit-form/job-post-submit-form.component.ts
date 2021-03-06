@@ -1,16 +1,33 @@
 import { ChangeDetectorRef, Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { AbstractControl, FormBuilder, FormControl, FormGroup, ValidationErrors } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { Level, OrgStructure } from '@shared/models/org-structure';
-import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
-import { removeSpaces } from '@shared/utilities/string';
+import { Level, OrgStructure, Unit } from '@shared/models/org-structure';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { AdminsList } from '@shared/models/admin.model';
-import { JobPostListService } from '../job-post-list.service';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
+import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
+import { JobPostField } from '@shared/models/job-post.model';
+import { BenefitsService } from 'src/app/modules/admin/dropdown-values/benifts/benefits.service';
+import { CountriesAndCitiesService } from 'src/app/modules/admin/dropdown-values/countries-and-cities/countries-and-cities.service';
+import { ExperienceLevelsService } from 'src/app/modules/admin/dropdown-values/experience-levels/experience-levels.service';
+import { FunctionalAreasService } from 'src/app/modules/admin/dropdown-values/functional-area/functional-areas.service';
+import { GendersService } from 'src/app/modules/admin/dropdown-values/genders/genders.service';
+import { LanguagesService } from 'src/app/modules/admin/dropdown-values/languages/languages.service';
+import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.service';
+import { MaritalStatusesService } from 'src/app/modules/admin/dropdown-values/marital-status/marital-statuses.service';
+import { SectorsService } from 'src/app/modules/admin/dropdown-values/sectors/sectors.service';
+import { SkillsService } from 'src/app/modules/admin/dropdown-values/skills/skills.service';
+import { VisaStatusesService } from 'src/app/modules/admin/dropdown-values/visa-status/visa-statuses.service';
+import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
+import { apiPaths } from '@shared/api-paths';
+import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { JobPostSubmitService } from '../job-post-submit/job-post-submit.service';
+import { User } from '@shared/models/user.model';
+import { JobPostFieldService } from './job-post-field/job-post-field.service';
+import { Country } from '@shared/models/countries-and-cities.model';
 @Component({
 	selector: 'hyr-job-post-submit-form',
 	templateUrl: './job-post-submit-form.component.html',
@@ -19,10 +36,11 @@ import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 	@Input() isFullDetails = false;
 	@Input() formInitialValue: any = null;
-	@Input() form: FormGroup = new FormGroup({});
 	@Input() orgStructureList: OrgStructure[] = [];
 	@Input() adminList: AdminsList | null = null;
 	@Input() recruitersList: AdminsList | null = null;
+
+	@Input() form: FormGroup = new FormGroup({});
 	title: InputBase<string> = new TextBox({
 		key: 'title',
 		label: 'man_power_plan.job_title',
@@ -54,30 +72,387 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		validation: { required: true },
 		config: {},
 	});
-	budgeted: Radio = new Radio({
+	budgeted: InputBase<string | boolean> = new Radio({
 		key: 'budgeted',
+		value: false,
 		label: 'man_power_plan.',
-		value: 'budgets',
-		validation: { required: true },
 		config: {
 			hideTopLabel: true,
+			values: [
+				{ value: true, label: 'budgeted' },
+				{ value: false, label: 'not_budgeted' },
+			],
 		},
+		validation: { required: true },
 	});
 	orgStructureLevelSchemas: Dropdown<{}>[] = [];
 	selectedOrgStructure: OrgStructure | null = null;
 	orgStructureLevelApproverSchemas: Dropdown<{}>[] = [];
-	formInitialValueSet = false;
 	orgStructureLevelHiringManagersSchemas: any[] = [];
 	// TODO: should be set based on current user
 	canEditHiringManagers = true;
 	canEditApprovers = true;
 
+	extraDetailsFields: JobPostField[] = [
+		{
+			key: 'jobType',
+			label: 'job_type',
+			classes: 'col-3 mt-3',
+			options: [],
+			dropDownSearch: (event: any) => {
+				this.loadJobTypes(event.data.term);
+			},
+			dropdownChanged: (event: any) => {
+				// here we need to load cities for selected country
+				this.loadJobTypes(event.id);
+			},
+			validation: { required: true },
+		},
+		{ key: 'jobStartDate', label: 'job_start_date', classes: 'col-3 mt-3', validation: { required: true } },
+		{ key: 'jobExpiryDate', label: 'job_expiry_date', classes: 'col-3 mt-3', validation: { required: true } },
+		{
+			key: 'countryOfTheJob',
+			label: 'country_of_the_job',
+			classes: 'col-3 mt-3',
+			options: [],
+			dropDownSearch: (event: any) => {
+				this.loadCountries('countryOfTheJob', event.data.term);
+			},
+			dropdownChanged: (event: any) => {
+				// here we need to load cities for selected country
+				this.selectedCountry = event.id;
+				this.loadCountryCities(event.id);
+			},
+			validation: { required: true },
+		},
+		{
+			key: 'cityOfTheJob',
+			label: 'city_of_the_job',
+			classes: 'col-3 mt-3',
+			dropDownSearch: (event: any) => {
+				this.loadCountryCities(event.data.term);
+			},
+			// its important to define options here so the field take it when you edit on it
+			options: [],
+			validation: { required: true },
+		},
+		{
+			key: 'sector',
+			label: 'sector',
+			classes: 'col-3 mt-3',
+			options: [],
+			dropDownSearch: (event: any) => {
+				this.loadSectors(event.data.term);
+			},
+			validation: { required: true },
+		},
+		{
+			key: 'functionalArea',
+			label: 'functional_area',
+			classes: 'col-3 mt-3',
+			dropDownSearch: (event: any) => {
+				this.loadSectors(event.data.term);
+			},
+			options: [],
+			validation: { required: true },
+		},
+		{
+			key: 'minimumEducation',
+			label: 'minimum_education',
+			classes: 'col-3 mt-3',
+			options: [],
+			dropDownSearch: (event: any) => {
+				this.loadMinimumEducation(event.data.term);
+			},
+			validation: { required: true },
+		},
+		{
+			groupLabel: 'years_of_experience',
+			groupClasses: 'col-3 mt-3',
+			children: [
+				{ classes: 'col-6', key: 'yearsOfExperienceFrom', placeHolder: 'years_of_experience_from' },
+				{ classes: 'col-6', key: 'yearsOfExperienceTo', placeHolder: 'years_of_experience_to' },
+			],
+			validation: { required: true },
+		},
+		{
+			classes: 'col-3 mt-3',
+			key: 'experienceLevel',
+			label: 'experience_level',
+			options: [],
+			dropDownSearch: (event: any) => {
+				this.loadExperienceLevels(event.data.term);
+			},
+			validation: { required: true },
+		},
+		{
+			groupLabel: 'expected_monthly_salary',
+			groupClasses: 'col-3 mt-3',
+			children: [
+				{
+					classes: 'col-6',
+					key: 'expectedMonthlySalaryFrom',
+					placeHolder: 'expected_monthly_salary_from',
+					validation: { required: true },
+				},
+				{
+					classes: 'col-6',
+					key: 'expectedMonthlySalaryTo',
+					placeHolder: 'expected_monthly_salary_to',
+					validation: { required: true },
+				},
+			],
+		},
+		{
+			groupLabel: 'joining_date',
+			groupClasses: 'col-3 mt-3',
+			children: [
+				{ classes: 'col-6', key: 'joiningDate', placeHolder: 'joining_date' },
+				{ classes: 'col-6 d-flex align-items-center', key: 'immediately' },
+			],
+		},
+		{
+			classes: 'col-12 mt-3',
+			key: 'skills',
+			label: 'skills',
+			// its important to define options here so the field take it when you edit on it
+			options: [],
+			dropDownSearch: (event: any) => {
+				this.loadSkills(event.data.term);
+			},
+			configs: {
+				multiple: true,
+			},
+			validation: { required: true },
+		},
+
+		{
+			classes: 'col-6 mt-3',
+			key: 'languagesKnown',
+			label: 'languages_known',
+			// its important to define options here so the field take it when you edit on it
+			options: [],
+			dropDownSearch: (event: any) => {
+				this.loadLanguages(event.data.term);
+			},
+			configs: {
+				multiple: true,
+			},
+			validation: { required: true },
+		},
+		{
+			classes: 'col-3 mt-3',
+			key: 'visaStatus',
+			label: 'visa_status',
+			// its important to define options here so the field take it when you edit on it
+			options: [],
+			dropDownSearch: (event: any) => {
+				this.loadVisaStatus(event.data.term);
+			},
+			validation: { required: true },
+		},
+		{
+			classes: 'col-3 mt-3',
+			key: 'nationalities',
+			label: 'nationalities',
+			// its important to define options here so the field take it when you edit on it
+			options: [],
+			dropDownSearch: (event: any) => {
+				this.loadCountries('nationalities', event.data.term);
+			},
+			configs: {
+				multiple: true,
+			},
+			validation: { required: true },
+		},
+		{
+			classes: 'col-3 mt-3',
+			key: 'drivingLicense',
+			label: 'driving_license',
+			configs: {
+				hideTopLabel: true,
+			},
+		},
+		{
+			classes: 'col-3 mt-3',
+			key: 'country',
+			label: 'country',
+			// its important to define options here so the field take it when you edit on it
+			options: [],
+			dropDownSearch: (event: any) => {
+				this.loadCountries('country', event.data.term);
+			},
+			validation: { required: true },
+		},
+		{
+			classes: 'col-3 mt-3',
+			key: 'gender',
+			label: 'gender',
+			// its important to define options here so the field take it when you edit on it
+			options: [],
+			dropDownSearch: (event: any) => {
+				this.loadGender(event.data.term);
+			},
+			validation: { required: true },
+		},
+		{
+			classes: 'col-3 mt-3',
+			key: 'martialStatus',
+			label: 'martial_status',
+			// its important to define options here so the field take it when you edit on it
+			options: [],
+			dropDownSearch: (event: any) => {
+				this.loadMartialStatuses(event.data.term);
+			},
+			validation: { required: true },
+		},
+	];
+	internalHiringFields: JobPostField[] = [
+		{
+			classes: 'col-12 mt-3',
+			key: 'internalHiring',
+			label: '',
+			values: [
+				{
+					value: true,
+					label: 'yes',
+				},
+				{
+					value: false,
+					label: 'no',
+				},
+			],
+		},
+	];
+	assessmentTestForCandidatesFields: JobPostField[] = [
+		{
+			classes: 'col-6 mt-3',
+			key: 'assessmentTestForCandidatesFlag',
+			label: 'assessment_test_for_candidates',
+			configs: {
+				hideTopLabel: true,
+				values: [
+					{
+						value: true,
+						label: 'yes',
+					},
+					{
+						value: false,
+						label: 'no',
+					},
+				],
+			},
+		},
+		{
+			classes: 'col-6 mt-3',
+			key: 'assessmentTestForCandidates',
+			label: '',
+			// its important to define options here so the field take it when you edit on it
+			options: [],
+			dropDownSearch: (event: any) => {
+				this.loadAssessmentTestForCandidates(event.data.term);
+			},
+			configs: {
+				multiple: true,
+				hideTopLabel: true,
+				values: [
+					{
+						value: true,
+						label: 'yes',
+					},
+					{
+						value: false,
+						label: 'no',
+					},
+				],
+			},
+		},
+	];
+	countries: Country[] = [];
+	selectedCountry = '';
+	benefitsCheckBoxes: Checkbox[] = [];
+	selectionCriteria: JobPostField[] = [
+		{
+			classes: 'col-3 mt-3',
+			key: 'criteriaApplicantLocation',
+			configs: {
+				hideTopLabel: true,
+			},
+		},
+		{
+			classes: 'col-3 mt-3',
+			key: 'criteriaAge',
+			configs: {
+				hideTopLabel: true,
+			},
+		},
+		{
+			classes: 'col-3 mt-3',
+			key: 'criteriaApplicantCity',
+			configs: {
+				hideTopLabel: true,
+			},
+		},
+		{
+			classes: 'col-3 mt-3',
+			key: 'criteriaYearOfExperience',
+			configs: {
+				hideTopLabel: true,
+			},
+		},
+		{
+			classes: 'col-3 mt-3',
+			key: 'criteriaApplicantNationality',
+			configs: {
+				hideTopLabel: true,
+			},
+		},
+		{
+			classes: 'col-3 mt-3',
+			key: 'criteriaExperienceLevel',
+			configs: {
+				hideTopLabel: true,
+			},
+		},
+		{
+			classes: 'col-3 mt-3',
+			key: 'criteriaGender',
+			configs: {
+				hideTopLabel: true,
+			},
+		},
+		{
+			classes: 'col-3 mt-3',
+			key: 'criteriaLanguage',
+			configs: {
+				hideTopLabel: true,
+			},
+		},
+	];
+
+	salaryScaleLevels: SalaryScaleLevel[] = [];
+	dropdownValuesLoaded = false;
+
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
 		private fullNamePipe: FullNamePipe,
-		private jobPostListService: JobPostListService,
+		private jobPostSubmitService: JobPostSubmitService,
 		private ref: ChangeDetectorRef,
+		private countriesAndCitiesService: CountriesAndCitiesService,
+		private sectorsService: SectorsService,
+		private functionalAreasService: FunctionalAreasService,
+		private experienceLevelsService: ExperienceLevelsService,
+		private skillsService: SkillsService,
+		private languagesService: LanguagesService,
+		private visaStatusesService: VisaStatusesService,
+		private gendersService: GendersService,
+		private martialStatusService: MaritalStatusesService,
+		private benefitsService: BenefitsService,
+		private inputsGeneratorService: InputsGeneratorService,
+		private listService: ListService,
+		private formBuilder: FormBuilder,
+		private jobPostFieldService: JobPostFieldService,
 	) {}
 
 	ngOnInit(): void {
@@ -86,6 +461,10 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		this.form.addControl('recruiters', this.inputsGenerator.generateFormControl(this.recruiters));
 		this.form.addControl('numberOfVacancies', this.inputsGenerator.generateFormControl(this.numberOfVacancies));
 		this.form.addControl('budgeted', this.inputsGenerator.generateFormControl(this.budgeted));
+		// in full details mode
+		this.form.addControl('jobDescription', new FormControl(''));
+		this.form.addControl('jobRequirements', new FormControl(''));
+
 		if (this.orgStructureList) {
 			this.orgStructure.options = this.orgStructureList.map((orgStructure, index) => {
 				return {
@@ -95,10 +474,13 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				};
 			});
 		}
+		if (this.isFullDetails) {
+			this.loadFullDetailsDropdownValues();
+		}
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.orgStructureList && changes.orgStructureList.currentValue && this.orgStructureList) {
+		if (changes.orgStructureList?.currentValue && this.orgStructureList) {
 			this.orgStructure.options = this.orgStructureList.map((orgStructure, index) => {
 				return {
 					key: orgStructure._id,
@@ -107,25 +489,50 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				};
 			});
 		}
-		if (changes.adminList && changes.adminList.currentValue) {
-			this.addLevelApproversFormGroup();
-		}
-		if (changes.recruitersList && changes.recruitersList.currentValue) {
-			this.setRecruitersInDropdown();
-		}
-		if (changes.formInitialValue && changes.formInitialValue.currentValue) {
-			if (this.formInitialValue.orgStructure) {
+		if (changes.formInitialValue?.currentValue) {
+			if (this.formInitialValue.orgStructure && this.adminList?.docs?.length) {
 				this.form.get('orgStructure')?.setValue(this.formInitialValue.orgStructure);
+				this.ref.detectChanges();
 				this.onOrgStructureChange({ id: this.formInitialValue.orgStructure });
 				this.ref.detectChanges();
-				this.form.patchValue(this.formInitialValue);
-				this.formInitialValueSet = true;
 			}
+			this.form.patchValue(this.formInitialValue);
+
+			[...this.jobPostFieldService.dropdownFields, ...this.jobPostFieldService.tagsFields].forEach(fieldName => {
+				const fieldObject = this.extraDetailsFields.find(field => field.key === fieldName);
+				if (fieldObject) {
+					this.checkIfOptionsContainItem(fieldObject.options || [], fieldName);
+				}
+			});
+		}
+		if (changes.recruitersList?.currentValue) {
+			this.setRecruitersInDropdown();
+		}
+		if (changes.isFullDetails?.currentValue) {
+			this.loadFullDetailsDropdownValues();
 		}
 	}
 
-	getLevelControlName(prefix: string, level: SalaryScaleLevel | Level): string {
-		return prefix + removeSpaces(level.name) + level.order;
+	loadFullDetailsDropdownValues(): void {
+		// make sure to load them one time only
+		if (!this.dropdownValuesLoaded) {
+			this.dropdownValuesLoaded = true;
+			this.loadCountries('countryOfTheJob');
+			this.loadCountries('country');
+			this.loadCountries('nationalities');
+			this.loadSectors();
+			this.loadFunctionalArea();
+			this.loadExperienceLevels();
+			this.loadSkills();
+			this.loadLanguages();
+			this.loadVisaStatus();
+			this.loadGender();
+			this.loadMartialStatuses();
+			this.loadAssessmentTestForCandidates();
+			this.loadBenefits();
+			this.loadJobTypes();
+			this.loadMinimumEducation();
+		}
 	}
 
 	onOrgStructureChange(event: { id: string; input?: Input }): void {
@@ -149,10 +556,10 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			const formGroup = {};
 			this.selectedOrgStructure.levels.forEach(level => {
 				const schema = new Dropdown({
-					key: this.jobPostListService.getLevelControlName('orgStructureLevels', level),
+					key: this.jobPostSubmitService.getLevelControlName('orgStructureLevels', level),
 					label: level.name,
 					validation: { required: true },
-					options: level.units.map((unit, unitIndex) => {
+					options: (level.units as Array<Unit>).map((unit, unitIndex) => {
 						return {
 							id: unitIndex,
 							key: unit._id || '',
@@ -162,7 +569,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				});
 				this.orgStructureLevelSchemas.push(schema);
 				formGroup[
-					this.jobPostListService.getLevelControlName('orgStructureLevels', level)
+					this.jobPostSubmitService.getLevelControlName('orgStructureLevels', level)
 				] = this.inputsGenerator.generateFormControl(schema);
 			});
 			const levelsFormControlsGroup = this.fb.group(formGroup);
@@ -172,19 +579,20 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 
 	addLevelApproversFormGroup(): void {
 		if (this.selectedOrgStructure) {
-			// delete all orgStructureLevel controls
+			// delete all orgStructureLevelApprovers controls
 			this.form.removeControl('orgStructureLevelApprovers');
-			// add approvers controls from the new selected ogr structure
+			// add Approvers controls from the new selected ogr structure
 			this.orgStructureLevelApproverSchemas = [];
 			const formGroup = {};
 			this.selectedOrgStructure.levels.forEach(level => {
 				const schema = new Dropdown({
-					key: this.jobPostListService.getLevelControlName('orgStructureLevelApprovers', level),
+					key: this.jobPostSubmitService.getLevelControlName('orgStructureLevelApprovers', level),
 					label: '',
 					config: {
 						multiple: true,
 						hideTopLabel: true,
 					},
+					validation: { required: true },
 					// here we need to filter approvers dropdown to show the selected
 					options: this.adminList?.docs.map((admin, adminIndex) => {
 						return {
@@ -196,7 +604,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				});
 				this.orgStructureLevelApproverSchemas.push(schema);
 				formGroup[
-					this.jobPostListService.getLevelControlName('orgStructureLevelApprovers', level)
+					this.jobPostSubmitService.getLevelControlName('orgStructureLevelApprovers', level)
 				] = this.inputsGenerator.generateFormControl(schema);
 			});
 			const levelsFormControlsGroup = this.fb.group(formGroup);
@@ -205,19 +613,20 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 	}
 	addLevelHiringManagersFormGroup(): void {
 		if (this.selectedOrgStructure) {
-			// delete all orgStructureLevel controls
+			// delete all orgStructureLevelHiringManagers controls
 			this.form.removeControl('orgStructureLevelHiringManagers');
-			// add approvers controls from the new selected ogr structure
+			// add HiringManagers controls from the new selected ogr structure
 			this.orgStructureLevelHiringManagersSchemas = [];
 			const formGroup = {};
 			this.selectedOrgStructure.levels.forEach(level => {
 				const schema = new Dropdown({
-					key: this.jobPostListService.getLevelControlName('orgStructureLevelHiringManagers', level),
+					key: this.jobPostSubmitService.getLevelControlName('orgStructureLevelHiringManagers', level),
 					label: '',
 					config: {
 						multiple: true,
 						hideTopLabel: true,
 					},
+					validation: { required: true },
 					// here we need to filter approvers dropdown to show the selected
 					options: this.adminList?.docs.map((admin, adminIndex) => {
 						return {
@@ -229,16 +638,12 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				});
 				this.orgStructureLevelHiringManagersSchemas.push(schema);
 				formGroup[
-					this.jobPostListService.getLevelControlName('orgStructureLevelHiringManagers', level)
+					this.jobPostSubmitService.getLevelControlName('orgStructureLevelHiringManagers', level)
 				] = this.inputsGenerator.generateFormControl(schema);
 			});
 			const levelsFormControlsGroup = this.fb.group(formGroup);
 			this.form.addControl('orgStructureLevelHiringManagers', levelsFormControlsGroup);
 		}
-	}
-
-	get orgStructureSalaryScaleLevels(): FormGroup {
-		return this.form.controls.salaryScaleLevels as FormGroup;
 	}
 	get orgStructureLevelControlLevels(): FormGroup {
 		return this.form.controls.orgStructureLevels as FormGroup;
@@ -255,49 +660,35 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 	onOrgStructureLevelUnitSelected(level: Level): void {
 		// here we need to set the selected approver in the approvers list in the corresponding level
 		const selectedUnitId = this.orgStructureLevelControlLevels.get(
-			this.jobPostListService.getLevelControlName('orgStructureLevels', level),
+			this.jobPostSubmitService.getLevelControlName('orgStructureLevels', level),
 		)?.value;
-		const selectedUnit = level.units.find(unit => {
+		const selectedUnit = (level.units as Array<Unit>).find(unit => {
 			return unit._id === selectedUnitId;
 		});
 		if (selectedUnit) {
 			this.orgStructureLevelControlLevelApprover
-				.get(this.jobPostListService.getLevelControlName('orgStructureLevelApprovers', level))
-				?.setValue(selectedUnit?.approvers?.map((approver: any) => approver._id));
+				.get(this.jobPostSubmitService.getLevelControlName('orgStructureLevelApprovers', level))
+				?.setValue((selectedUnit?.approvers as Array<User>)?.map((approver: any) => approver._id));
 
 			this.orgStructureLevelHiringManagers
-				.get(this.jobPostListService.getLevelControlName('orgStructureLevelHiringManagers', level))
-				?.setValue(selectedUnit?.hiring_managers?.map((approver: any) => approver._id));
+				.get(this.jobPostSubmitService.getLevelControlName('orgStructureLevelHiringManagers', level))
+				?.setValue((selectedUnit?.hiring_managers as Array<User>)?.map((approver: any) => approver._id));
 		}
 	}
 
 	getLevelSelectedUint(level: Level): any {
 		return this.form
 			.get('orgStructureLevels')
-			?.get(this.jobPostListService.getLevelControlName('orgStructureLevels', level))?.value;
+			?.get(this.jobPostSubmitService.getLevelControlName('orgStructureLevels', level))?.value;
 	}
 
-	getLevelSelectedUnitApprovers(level: Level): string {
-		const selectedUnitId = this.getLevelSelectedUint(level);
-		if (selectedUnitId) {
-			const unit = level.units.find(u => {
-				return u._id === selectedUnitId;
-			});
-			return (unit?.approvers || [])
-				.map(approver => {
-					return this.fullNamePipe.transform(approver);
-				})
-				.join(',');
-		}
-		return '';
-	}
 	getLevelSelectedUnitHiringManagers(level: Level): string {
 		const selectedUnitId = this.getLevelSelectedUint(level);
 		if (selectedUnitId) {
-			const unit = level.units.find(u => {
+			const unit = (level.units as Array<Unit>).find(u => {
 				return u._id === selectedUnitId;
 			});
-			return (unit?.hiring_managers || [])
+			return ((unit?.hiring_managers as Array<User>) || [])
 				.map(approver => {
 					return this.fullNamePipe.transform(approver);
 				})
@@ -316,5 +707,248 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				value: this.fullNamePipe.transform(recruiter as any),
 			};
 		});
+	}
+
+	loadCountries(fieldName: string, term?: string): void {
+		if (!term && this.countries.length) {
+			this.populateDropdownValues({ docs: this.countries.slice() }, fieldName);
+		} else {
+			this.countriesAndCitiesService
+				.getCountriesList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+				.subscribe(response => {
+					this.populateDropdownValues(response, fieldName);
+				});
+		}
+	}
+
+	loadCountryCities(country: string, term?: string): void {
+		if (country) {
+			this.countriesAndCitiesService
+				.getCitiesList(country, { name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+				.subscribe(response => {
+					this.populateDropdownValues(response, 'cityOfTheJob');
+				});
+		} else {
+			this.populateDropdownValues({ docs: [] }, 'cityOfTheJob');
+		}
+	}
+	loadSectors(term?: string): void {
+		this.sectorsService
+			.getSectorsList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+			.subscribe(response => {
+				this.populateDropdownValues(response, 'sector');
+			});
+	}
+	loadFunctionalArea(term?: string): void {
+		this.functionalAreasService
+			.getFunctionalAreasList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+			.subscribe(response => {
+				this.populateDropdownValues(response, 'functionalArea');
+			});
+	}
+	loadExperienceLevels(term?: string): void {
+		this.experienceLevelsService
+			.getExperienceLevelsList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+			.subscribe(response => {
+				this.populateDropdownValues(response, 'experienceLevel');
+			});
+	}
+	loadSkills(term?: string): void {
+		this.skillsService.getSkillsList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST).subscribe(response => {
+			this.populateDropdownValues(response, 'skills');
+		});
+	}
+	loadGender(term?: string): void {
+		this.gendersService
+			.getGendersList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+			.subscribe(response => {
+				this.populateDropdownValues(response, 'gender');
+			});
+	}
+	loadLanguages(term?: string): void {
+		this.languagesService
+			.getLanguagesList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+			.subscribe(response => {
+				this.populateDropdownValues(response, 'languagesKnown');
+			});
+	}
+	loadVisaStatus(term?: string): void {
+		this.visaStatusesService
+			.getVisaStatusesList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+			.subscribe(response => {
+				this.populateDropdownValues(response, 'visaStatus');
+			});
+	}
+	loadMartialStatuses(term?: string): void {
+		this.martialStatusService
+			.getMaritalStatusesList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+			.subscribe(response => {
+				this.populateDropdownValues(response, 'martialStatus');
+			});
+	}
+	loadJobTypes(term?: string): void {
+		this.listService
+			.getList(apiPaths.admin.dropdownValues.job_types, { name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+			.subscribe(response => {
+				this.populateDropdownValues(response, 'jobType');
+			});
+	}
+	loadMinimumEducation(term?: string): void {
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.educationLevels,
+				{ name: term },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+			)
+			.subscribe(response => {
+				this.populateDropdownValues(response, 'minimumEducation');
+			});
+	}
+	loadAssessmentTestForCandidates(term?: string): void {
+		console.log(term);
+		// TODO: Load Assessment Test For Candidates
+	}
+
+	loadBenefits(term?: string): void {
+		this.benefitsService
+			.getBenefitsList(
+				{
+					name: term,
+				},
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+			)
+			.subscribe(response => {
+				const benefitsControls: {
+					[key: string]: FormControl;
+				} = {};
+				response.docs.forEach((benefit, index) => {
+					this.benefitsCheckBoxes.push(
+						new Checkbox({
+							key: benefit._id,
+							label: `${benefit.job_post}`,
+							value: false,
+							config: {
+								hideTopLabel: true,
+								isCard: true,
+								withImage: true,
+								image: benefit.icon,
+								classes: 'benefit-box',
+							},
+						}),
+					);
+					benefitsControls[benefit._id] = this.inputsGeneratorService.generateFormControl(
+						this.benefitsCheckBoxes[index],
+					);
+					benefitsControls[benefit._id].setValue(this.formInitialValue?.benefitsFormGroup[benefit._id]);
+				});
+				this.form.addControl(
+					'benefitsFormGroup',
+					this.formBuilder.group(benefitsControls, {
+						validators: [this.benefitsValidator],
+					}),
+				);
+			});
+	}
+
+	benefitsValidator(group: FormGroup): ValidationErrors | null {
+		const anySelected = Object.keys(group.controls).some(controlKey => {
+			return group.controls[controlKey].value;
+		});
+		if (!anySelected) {
+			return {
+				required: true,
+			};
+		}
+		return null;
+	}
+
+	get benefitsFormGroup(): FormGroup {
+		return this.form.controls.benefitsFormGroup as FormGroup;
+	}
+
+	populateDropdownValues(response: any, fieldName: string): void {
+		const fieldIndex = this.extraDetailsFields.findIndex(field => {
+			return field.key === fieldName;
+		});
+		if (fieldIndex >= 0 && this.extraDetailsFields[fieldIndex].options) {
+			// i have to use splice to maintain options array reference
+			this.extraDetailsFields[fieldIndex].options?.splice(
+				0,
+				this.extraDetailsFields[fieldIndex].options?.length || 0,
+				...response.docs.map((fieldObject: any, index: number) => {
+					return {
+						id: index,
+						key: fieldObject._id,
+						value: fieldObject.job_post,
+					};
+				}),
+			);
+
+			this.checkIfOptionsContainItem(this.extraDetailsFields[fieldIndex].options || [], fieldName);
+		}
+	}
+
+	// here we need to check if the form field has value, and make sure the item is exist on options, else we need to add it
+	checkIfOptionsContainItem(options: any[], fieldName: string): void {
+		const fieldValue = this.form.value[fieldName];
+		if (fieldValue && this.formInitialValue) {
+			if (!options.find(item => fieldValue === item.key)) {
+				if (Array.isArray(fieldValue)) {
+					options.splice(
+						options.length,
+						0,
+						...this.formInitialValue[fieldName + 'Item'].map((fieldObject: any, index: number) => {
+							return {
+								id: index,
+								key: fieldObject._id,
+								value: fieldObject.job_post,
+							};
+						}),
+					);
+				} else {
+					options.splice(
+						options.length,
+						0,
+						...[this.formInitialValue[fieldName + 'Item']].map((fieldObject: any, index: number) => {
+							return {
+								id: index,
+								key: fieldObject._id,
+								value: fieldObject.job_post,
+							};
+						}),
+					);
+				}
+			}
+		}
+	}
+
+	dropdownChanged(event: any, field: JobPostField): void {
+		if (typeof field.dropdownChanged === 'function') {
+			field.dropdownChanged(event);
+		}
+	}
+	dropDownSearch(event: any, field: JobPostField): void {
+		if (typeof field.dropDownSearch === 'function') {
+			field.dropDownSearch(event);
+		}
+	}
+
+	jobDescriptionChanged(event: string): void {
+		this.jobDescription.setValue(event);
+	}
+
+	get jobDescription(): AbstractControl {
+		return this.form.controls.jobDescription;
+	}
+
+	jobRequirementsChanged(event: string): void {
+		this.jobRequirements.setValue(event);
+	}
+	get jobRequirements(): AbstractControl {
+		return this.form.controls.jobRequirements;
+	}
+
+	get orgStructureControl(): AbstractControl {
+		return this.form.controls.orgStructure;
 	}
 }

@@ -1,5 +1,3 @@
-import { SearchCountryField, TooltipLabel, CountryISO, PhoneNumberFormat } from 'ngx-intl-tel-input';
-
 // constants example
 export const USER_STATUS = {
 	ACTIVE: 'ACTIVE',
@@ -39,13 +37,9 @@ export const PAGINATION_INITIALS = {
 
 export const PHONE_INPUT_INITIALS = {
 	separateDialCode: false,
-	preferredCountries: [CountryISO.UnitedArabEmirates, CountryISO.UnitedKingdom],
-	searchCountryField: [SearchCountryField.Iso2, SearchCountryField.Name],
+	preferredCountries: ['AE', 'AC'],
 	selectFirstCountry: false,
-	numberFormat: PhoneNumberFormat.International,
 	phoneValidation: true,
-	tooltipField: TooltipLabel.Name,
-	selectedCountryISO: CountryISO.SaudiArabia,
 	enableAutoCountrySelect: true,
 	enablePlaceholder: true,
 	searchCountryFlag: true,
@@ -75,9 +69,12 @@ export const DROPDOWN_VALUES_SECTION_TYPES = {
 	JOB_POST_ENABLED: 'job_post_enabled',
 	JOB_SEEKER_ENABLED: 'job_seeker_enabled',
 };
-
+export const GRADES = [4, 5, 7, 100];
 export const TOAST_DEFAULT_DELAY = 5000;
 export const REDIRECT_AFTER_TIME = 2000;
+
+// max file upload size in MB
+export const FILE_MAX_SIZE = 10;
 
 export enum OFFER_REQUISITION_TYPE {
 	ORGANIZATION = 'org',
@@ -328,4 +325,37 @@ export const PhoneCountriesISO = [
 	'zm',
 	'zw',
 	'ax',
+];
+
+export const FIXED_ROLES = [
+	{
+		name: 'Hiring Manager',
+		permissions: [],
+		fixed: true,
+		key: 'hiring_manager',
+	},
+	{
+		name: 'Recruiter',
+		permissions: [],
+		fixed: true,
+		key: 'recruiter',
+	},
+	{
+		name: 'Interviewer',
+		permissions: [],
+		fixed: true,
+		key: 'interviewer',
+	},
+	{
+		name: 'Super Admin',
+		permissions: [],
+		fixed: true,
+		key: 'super_admin',
+	},
+	{
+		name: 'Approver',
+		permissions: [],
+		fixed: true,
+		key: 'approver',
+	},
 ];

@@ -4,10 +4,14 @@ export interface FilterOptions {
 	page?: number;
 	name?: string;
 	status?: FilterStatusOptions;
+	limit?: number;
 }
 export interface Country {
-	name: string;
+	name?: string;
+	job_post?: string;
+	job_seeker?: string;
 	_id: string;
+	deleted?: boolean;
 }
 export interface CountriesList {
 	docs: Country[];

@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import { FilterStatusOptions } from '@shared/models/user.model';
 import { apiPaths } from '@shared/api-paths';
 import { CountriesList, FilterOptions } from '@shared/models/countries-and-cities.model';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
@@ -11,11 +12,15 @@ import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 export class CountriesAndCitiesService {
 	constructor(private http: HttpClient) {}
 
-	getCountriesList(options: FilterOptions, type: string): Observable<CountriesList> {
+	getCountriesList(
+		options: FilterOptions = { page: 1, name: '', status: FilterStatusOptions.ACTIVE },
+		type: string,
+	): Observable<CountriesList> {
 		return this.http.get<CountriesList>(
 			`${apiPaths.admin.dropdownValues.countries.list.replace('{type}', type)}&page=${options?.page || '1'}
 			${options.name ? '&name=' + encodeURIComponent(options.name) : ''}
-			${options.status ? '&status=' + encodeURIComponent(options.status) : ''}`,
+			${options.status ? '&status=' + encodeURIComponent(options.status) : ''}
+			${options.limit ? '&limit=' + options.limit : ''}`,
 		);
 	}
 	getCountryData(id: string): Observable<any> {
@@ -44,7 +49,11 @@ export class CountriesAndCitiesService {
 		);
 	}
 
-	getCitiesList(options: FilterOptions, countryId: string, type: string): Observable<CountriesList> {
+	getCitiesList(
+		countryId: string = '',
+		options: FilterOptions = { page: 1, name: '', status: FilterStatusOptions.ACTIVE },
+		type: string,
+	): Observable<CountriesList> {
 		return this.http.get<CountriesList>(
 			`${apiPaths.admin.dropdownValues.cities.list
 				.replace('{country_id}', countryId)

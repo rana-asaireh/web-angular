@@ -1,14 +1,14 @@
 import { Component, Input, OnInit, OnChanges, SimpleChanges } from '@angular/core';
 import { SalaryScaleService } from '../../service/salary-scale.service';
 import { ToastService } from 'src/app/shared/services/toast/toast.service';
-import { TOAST_DEFAULT_DELAY } from '../../../../../../shared/constants';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Pagination } from 'src/app/shared/models/pagination.model';
-import { PAGINATION_INITIALS } from '../../../../../../shared/constants';
+import { PAGINATION_INITIALS } from '@shared/constants';
 import { InternalBenchmarkService } from '../service/internal-benchmark.service';
 import { TranslateService } from '@ngx-translate/core';
-import { SalaryScaleLevel } from '../../../../../../shared/models/salary-scale.model';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 
 @Component({
 	selector: 'hyr-internal-benchmarking-table',
