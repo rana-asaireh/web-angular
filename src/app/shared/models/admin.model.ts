@@ -1,5 +1,7 @@
+import { Role } from './user.model';
+
 export interface Admin {
-	roles: string[];
+	roles: string[] | Role[];
 	deleted: boolean;
 	type: string;
 	_id: string;

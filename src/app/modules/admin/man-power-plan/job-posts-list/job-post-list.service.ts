@@ -74,4 +74,13 @@ export class JobPostListService {
 			}),
 		);
 	}
+
+	deleteJobPost(id: string): Observable<any> {
+		const url = `${apiPaths.admin.jobPosting.delete.replace('{job_post_id}', id)}`;
+		return this.http.delete(url).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
 }

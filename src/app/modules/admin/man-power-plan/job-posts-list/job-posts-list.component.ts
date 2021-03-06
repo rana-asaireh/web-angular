@@ -2,8 +2,13 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { OrgStructure } from '@shared/models/org-structure';
+import { ToastService } from '@shared/services/toast/toast.service';
 import { Subject } from 'rxjs';
+import { JobPostListService } from './job-post-list.service';
 import { JobPostSubmitComponent } from './job-post-submit/job-post-submit.component';
 
 @Component({
@@ -24,7 +29,14 @@ export class JobPostsListComponent implements OnInit {
 	jopPostModalReference: NgbModalRef | null = null;
 	reloadPostsSubject: Subject<void> = new Subject<void>();
 
-	constructor(private modalService: NgbModal, private activatedRoute: ActivatedRoute, private router: Router) {}
+	constructor(
+		private modalService: NgbModal,
+		private activatedRoute: ActivatedRoute,
+		private router: Router,
+		private translateService: TranslateService,
+		private jobPostListService: JobPostListService,
+		private toastService: ToastService,
+	) {}
 
 	ngOnInit(): void {
 		this.activatedRoute.queryParams.subscribe(params => {
@@ -69,6 +81,32 @@ export class JobPostsListComponent implements OnInit {
 			() => {
 				// clear rout parmas, as the popup is no longer open
 				this.clearRouteParameters('jop-post-popup');
+			},
+		);
+	}
+
+	deleteJobPostItem(jobPostId: string): void {
+		const modalReference = this.modalService.open(ModalComponent);
+		modalReference.componentInstance.header = this.translateService.instant(
+			'man_power_plan.delete_job_post_confirmation_title',
+		);
+		modalReference.componentInstance.body = this.translateService.instant(
+			'man_power_plan.delete_job_post_confirmation_body',
+		);
+		modalReference.result.then(
+			() => {
+				this.jobPostListService.deleteJobPost(jobPostId).subscribe(() => {
+					this.toastService.show(this.translateService.instant('man_power_plan.deleted_successfully'), {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+				});
+			},
+			error => {
+				this.toastService.show(error?.error?.message, {
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
 			},
 		);
 	}

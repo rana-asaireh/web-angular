@@ -25,7 +25,7 @@ import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { apiPaths } from '@shared/api-paths';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { JobPostSubmitService } from '../job-post-submit/job-post-submit.service';
-import { User } from '@shared/models/user.model';
+import { Role, User } from '@shared/models/user.model';
 import { JobPostFieldService } from './job-post-field/job-post-field.service';
 import { Country } from '@shared/models/countries-and-cities.model';
 @Component({
@@ -700,13 +700,17 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 	onSubmit(): void {}
 
 	setRecruitersInDropdown(): void {
-		this.recruiters.options = this.recruitersList?.docs.map((recruiter, index) => {
-			return {
-				key: recruiter._id,
-				id: index,
-				value: this.fullNamePipe.transform(recruiter as any),
-			};
-		});
+		this.recruiters.options = this.recruitersList?.docs
+			.filter(recruiter => {
+				return (recruiter.roles as Role[]).some((role: Role) => role.name === 'Recruiter');
+			})
+			.map((recruiter, index) => {
+				return {
+					key: recruiter._id,
+					id: index,
+					value: this.fullNamePipe.transform(recruiter as any),
+				};
+			});
 	}
 
 	loadCountries(fieldName: string, term?: string): void {
@@ -838,7 +842,12 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 					benefitsControls[benefit._id] = this.inputsGeneratorService.generateFormControl(
 						this.benefitsCheckBoxes[index],
 					);
-					benefitsControls[benefit._id].setValue(this.formInitialValue?.benefitsFormGroup[benefit._id]);
+					if (
+						this.formInitialValue?.benefitsFormGroup &&
+						this.formInitialValue?.benefitsFormGroup[benefit._id]
+					) {
+						benefitsControls[benefit._id].setValue(this.formInitialValue?.benefitsFormGroup[benefit._id]);
+					}
 				});
 				this.form.addControl(
 					'benefitsFormGroup',
@@ -890,7 +899,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 	// here we need to check if the form field has value, and make sure the item is exist on options, else we need to add it
 	checkIfOptionsContainItem(options: any[], fieldName: string): void {
 		const fieldValue = this.form.value[fieldName];
-		if (fieldValue && this.formInitialValue) {
+		if (fieldValue && this.formInitialValue && this.formInitialValue[fieldName + 'Item']) {
 			if (!options.find(item => fieldValue === item.key)) {
 				if (Array.isArray(fieldValue)) {
 					options.splice(

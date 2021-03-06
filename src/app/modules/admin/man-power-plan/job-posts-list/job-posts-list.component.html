@@ -8,8 +8,9 @@
 				<hyr-job-post-item-wrapper
 					[type]="'budgeted_vacancies'"
 					(addBudgetedVacanciesClicked)="openJobPostSubmit()"
-					[reloadPostsEvent]="reloadPostsSubject.asObservable()"
+					[events]="reloadPostsSubject.asObservable()"
 					(editJobPostItem)="openJobPostSubmit($event._id)"
+					(deleteJobPostItem)="deleteJobPostItem($event._id)"
 				></hyr-job-post-item-wrapper>
 			</ng-template>
 		</li>
