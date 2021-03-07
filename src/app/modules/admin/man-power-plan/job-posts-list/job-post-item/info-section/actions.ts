@@ -59,12 +59,12 @@ export class Actions {
 				return action.key === 'cancel_job' || action.key === 'put_on_hold';
 			});
 		} else if (status === 'Requested - Approved') {
-			// publish, cancel, put on hold, request again
+			// publish, cancel, put on hold
 			filteredActions = this.actions.filter(action => {
 				return action.key === 'publish_job' || action.key === 'cancel_job' || action.key === 'put_on_hold';
 			});
 		} else if (status === 'Requested - Rejected') {
-			// details, cancel, put on hold
+			// details, cancel, put on hold, request again
 			filteredActions = this.actions.filter(action => {
 				return (
 					action.key === 'details' ||
@@ -74,7 +74,7 @@ export class Actions {
 				);
 			});
 		} else if (status === 'Requested - On Hold') {
-			// request, cancel
+			// request, cancel, details
 			filteredActions = this.actions.filter(action => {
 				return action.key === 'request_job' || action.key === 'cancel_job' || action.key === 'details';
 			});
