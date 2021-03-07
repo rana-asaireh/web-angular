@@ -29,8 +29,8 @@
 					</accordion-group>
 				</div>
 				<div *ngSwitchCase="'dropdown'">
-					<div class="text-headings text-capitalize font-weight-bold">{{ section.title }}</div>
-					<div>
+					<!--					<div class="text-headings text-capitalize font-weight-bold">{{ section.title }}</div>-->
+					<div class="text-headings text-capitalize font-weight-bold mt-3">
 						<hyr-form-input
 							[input]="dropdowns[section.key]"
 							[form]="formGroup"
@@ -42,7 +42,7 @@
 				</div>
 				<div *ngSwitchCase="'input-range'">
 					<div *ngIf="inputRanges[section.key]">
-						<div class="text-headings text-capitalize font-weight-bold">{{ section.title }}</div>
+						<div class="text-headings text-capitalize font-weight-bold mt-3 mb-1">{{ section.title }}</div>
 						<div class="d-flex flex-row">
 							<div class="mr-2">
 								<hyr-form-input

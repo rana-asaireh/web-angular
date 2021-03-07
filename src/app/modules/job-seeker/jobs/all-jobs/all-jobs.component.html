@@ -1,4 +1,4 @@
-<div class="d-flex flex-row">
+<div class="d-flex flex-column flex-md-row">
 	<div class="col-md-4 col-lg-3">
 		<hyr-left-side-filter
 			class="pr-3"
@@ -20,7 +20,7 @@
 			{{ 'others.no_results' | translate }}
 		</div>
 		<hyr-pagination
-			*ngIf="jobPosts.docs && jobPosts.totalDocs"
+			*ngIf="jobPosts.totalDocs > 10"
 			class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
 			(valueChange)="changePage($event)"
 			[page]="pagination.page"

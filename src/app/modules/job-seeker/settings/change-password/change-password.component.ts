@@ -34,7 +34,6 @@ export class ChangePasswordComponent implements OnInit {
 				() => {
 					this.isPasswordUpdated = true;
 					this.isLoading = false;
-					// console.log(this.formGroup)
 					this.toastService.show(this.translate.instant('job_seeker.password_changed_successfully'), {
 						classname: 'bg-success text-light',
 						delay: TOAST_DEFAULT_DELAY,

@@ -40,11 +40,6 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit, OnChanges
 			if (changes.sections.previousValue) {
 				this.removeOldControls(changes.sections.previousValue);
 			}
-
-			// this.ref.detectChanges();
-			// if (changes?.sections?.currentValue?.length) {
-			//       this.generateFieldsInputs(changes?.sections?.currentValue);
-			//   }
 		}
 
 		// refresh the menu when search query updated with the new results
@@ -63,7 +58,7 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit, OnChanges
 			if (section.type === 'dropdown') {
 				const inputSchema = new Dropdown({
 					key: section.key,
-					label: '',
+					label: section.title,
 					config: {
 						multiple: section.multiple ? section.multiple : false,
 						isSearchable: true,

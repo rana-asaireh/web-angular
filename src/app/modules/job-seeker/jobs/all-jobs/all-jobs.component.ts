@@ -73,19 +73,19 @@ export class AllJobsComponent implements OnInit {
 					{
 						type: 'dropdown',
 						key: 'functional_area',
-						title: this.translate.instant('job_seeker.functional_area'),
+						title: 'job_seeker.functional_area',
 						children: this.getSectionChildren(functionalAreasList),
 					},
 					{
 						type: 'dropdown',
 						key: 'experience_level',
-						title: this.translate.instant('job_seeker.experience_level'),
+						title: 'job_seeker.experience_level',
 						children: this.getSectionChildren(experienceLevelsList),
 					},
 					{
 						type: 'dropdown',
 						key: 'highest_education',
-						title: this.translate.instant('job_seeker.highest_education'),
+						title: 'job_seeker.highest_education',
 						children: this.getSectionChildren(educationQualificationsList),
 					},
 					{
@@ -232,6 +232,7 @@ export class AllJobsComponent implements OnInit {
 	}
 
 	setPagination(page: number = 1, collectionSize: number, pageSize: number): void {
+		console.log(this.pagination);
 		if (this.pagination) {
 			this.pagination.page = page;
 			this.pagination.collectionSize = collectionSize;
