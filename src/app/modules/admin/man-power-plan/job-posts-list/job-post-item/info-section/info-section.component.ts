@@ -12,6 +12,7 @@ import { ReasonForRejectionComponent } from '../../reason-for-rejection/reason-f
 import { FormGroup } from '@angular/forms';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-info-section',
@@ -29,6 +30,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	status = '';
 	actionsObj!: Actions;
 	actions: any[] = [];
+	currency = '';
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -37,6 +39,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		private router: Router,
 		private modalService: NgbModal,
 		private translate: TranslateService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -47,6 +50,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	}
 
 	ngOnInit(): void {
+		this.getCurrency();
 		this.actionsObj = new Actions(this.currentUserService);
 		this.actionsObj.getActions();
 		this.init();
@@ -59,6 +63,12 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		} else {
 			this.actions = this.actionsObj.filterActions(this.status);
 		}
+	}
+
+	getCurrency(): void {
+		this.websiteSettingsService.getWebsiteSettings().subscribe((data: any) => {
+			this.currency = data.default_currency;
+		});
 	}
 
 	formatRecruiterStr(): void {

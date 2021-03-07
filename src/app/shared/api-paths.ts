@@ -220,5 +220,6 @@ export const apiPaths = {
 	settings: {
 		updateTheme: environment.apiPath + '/theme-settings/',
 		getTheme: environment.apiPath + '/theme-settings/',
+		getWebsiteSettings: environment.apiPath + '/website-settings',
 	},
 };

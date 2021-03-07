@@ -29,7 +29,10 @@
 						(jobPost.extra_details.expected_monthly_salary_to | number)
 				}}
 			</div>
-			<div class="text-headings opacity-4">{{ 'man_power_plan.budget' | translate }}</div>
+			<div class="text-headings opacity-4">
+				<span class="mr-1">{{ 'man_power_plan.budget' | translate }}</span>
+				<span>{{ currency }}</span>
+			</div>
 		</div>
 
 		<div class="h-100 flex-grow-1 d-flex flex-column justify-content-center align-items-end">
