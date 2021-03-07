@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -21,6 +21,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 export class PublishedPostItemComponent implements OnInit {
 	@Input() jobPost!: JobPost;
 	@Input() form: FormGroup = new FormGroup({});
+	@Output() deleteJobPostItem: EventEmitter<JobPost> = new EventEmitter();
 	selectCheckbox: any = {};
 	admin!: User;
 	status = '';

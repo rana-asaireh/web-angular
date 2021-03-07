@@ -5,7 +5,12 @@
 			<div class="text-headings fs-14">{{ 'man_power_plan.select' | translate }}</div>
 		</div>
 		<div>
-			<hyr-button type="button" classes="p-1 m-1 text-body border-body" icon="delete"></hyr-button>
+			<hyr-button
+				type="button"
+				classes="p-1 m-1 text-body border-body"
+				icon="delete"
+				(clicked)="deleteJobPostItem.emit(jobPost)"
+			></hyr-button>
 			<hyr-button
 				type="button"
 				classes="p-1 m-1 text-body border-body"

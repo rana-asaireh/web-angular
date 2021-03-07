@@ -141,7 +141,19 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 	}
 
 	checkboxInputUpdated(): void {
+		this.selectAllCheckboxes();
 		this.filterChanged.emit();
+	}
+
+	selectAllCheckboxes(): void {
+		const formGroupControls = this.formGroup.controls;
+		const selectAllValue = formGroupControls[this.checkboxes[0].key].value;
+		const keys = Object.keys(formGroupControls);
+		if (selectAllValue) {
+			for (const key of keys) {
+				formGroupControls[key].setValue(true);
+			}
+		}
 	}
 
 	dateFromUpdated(event: any): void {

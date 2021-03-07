@@ -20,6 +20,8 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { catchError } from 'rxjs/operators';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { FormGroup } from '@angular/forms';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
 	selector: 'hyr-published-post-wrapper',
@@ -47,6 +49,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 		private translate: TranslateService,
 		private orgStructureService: OrgStructureService,
 		private fullNamePipe: FullNamePipe,
+		private modalService: NgbModal,
 	) {}
 
 	ngOnInit(): void {
@@ -269,5 +272,35 @@ export class PublishedPostWrapperComponent implements OnInit {
 		return this.userOrgStructures.find(orgStructure => {
 			return orgStructure._id === id;
 		});
+	}
+
+	deleteJobPostItem(jobPostId: string): void {
+		const modalReference = this.modalService.open(ModalComponent);
+		modalReference.componentInstance.header = this.translate.instant(
+			'man_power_plan.delete_job_post_confirmation_title',
+		);
+		modalReference.componentInstance.body = this.translate.instant(
+			'man_power_plan.delete_job_post_confirmation_body',
+		);
+		modalReference.result.then(
+			() => {
+				this.jobPostListService.deleteJobPost(jobPostId).subscribe(
+					() => {
+						this.toastService.show(this.translate.instant('man_power_plan.deleted_successfully'), {
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						});
+						this.loadPublishedPosts();
+					},
+					error => {
+						this.toastService.show(error?.error?.message, {
+							classname: 'bg-danger text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						});
+					},
+				);
+			},
+			() => {},
+		);
 	}
 }
