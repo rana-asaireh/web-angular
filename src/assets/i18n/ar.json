@@ -403,6 +403,8 @@
 		"approvers": "الموافقون",
 		"job_posted_by": "تم نشر الوظيفة بواسطة",
 		"reason_for_rejection_title": "سبب الرفض",
-		"save": "حفظ"
+		"save": "حفظ",
+		"approve_job_post_confirmation_title": "الموافقة على الوظيفة",
+		"approve_job_post_confirmation_body": "هل أنت متأكد أنك تريد الموافقة على منشور الوظيفة هذا؟"
 	}
 }

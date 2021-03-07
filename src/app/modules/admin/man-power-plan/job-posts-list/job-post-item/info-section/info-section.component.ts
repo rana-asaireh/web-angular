@@ -9,6 +9,9 @@ import { JobPost } from '@shared/models/job-post-item.model';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ReasonForRejectionComponent } from '../../reason-for-rejection/reason-for-rejection.component';
+import { FormGroup } from '@angular/forms';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-info-section',
@@ -33,6 +36,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		private toastService: ToastService,
 		private router: Router,
 		private modalService: NgbModal,
+		private translate: TranslateService,
 	) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -80,8 +84,8 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	}
 
 	// preform an action on job post like: approve, publish or cancel
-	actOnJob(action: string): void {
-		this.jobPostListService.performAction(this.jobPost._id, action).subscribe(
+	actOnJob(action: string, reason?: string): void {
+		this.jobPostListService.performAction(this.jobPost._id, action, reason).subscribe(
 			data => {
 				this.jobPost = data;
 				this.jobPostUpdated.emit(data._id);
@@ -104,8 +108,9 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		if (action.key === 'details') {
 			this.showDetails();
 		} else if (action.key === 'reject_job') {
-			// this.actOnJob(action.key);
 			this.openReasonForRejectionModal();
+		} else if (action.key === 'approve_job') {
+			this.approveJob(action.key);
 		} else {
 			this.actOnJob(action.key);
 		}
@@ -121,17 +126,28 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	}
 
 	openReasonForRejectionModal(): void {
-		// const modal = this.modalService.open(ReasonForRejectionComponent, { size: 'xl' });
-		this.modalService.open(ReasonForRejectionComponent, { centered: true });
-		// this.modalService.open(ReasonForRejectionComponent, { ariaLabelledBy: 'modal-basic-title' }).result.then(
-		// 	result => {
-		// 		console.log(result);
-		// 		console.log('result');
-		// 	},
-		// 	reason => {
-		// 		console.log(reason);
-		// 		console.log('reason');
-		// 	},
-		// );
+		const form = new FormGroup({});
+		const modal = this.modalService.open(ReasonForRejectionComponent, { centered: true });
+		modal.componentInstance.form = form;
+		modal.result.then(() => {
+			// save button clicked
+			this.actOnJob('reject_job', form.value.reason);
+		});
+	}
+
+	approveJob(action: string): void {
+		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
+		modalReference.componentInstance.header = this.translate.instant(
+			'man_power_plan.approve_job_post_confirmation_title',
+		);
+		modalReference.componentInstance.body = this.translate.instant(
+			'man_power_plan.approve_job_post_confirmation_body',
+		);
+		modalReference.result
+			.then(() => {
+				// approve job
+				this.actOnJob(action);
+			})
+			.catch(() => {});
 	}
 }

@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, OnChanges, SimpleChanges } from '@angular/core';
 import { JobPost } from '@shared/models/job-post-item.model';
 
 @Component({
@@ -6,13 +6,23 @@ import { JobPost } from '@shared/models/job-post-item.model';
 	templateUrl: './job-post-status.component.html',
 	styleUrls: ['./job-post-status.component.scss'],
 })
-export class JobPostStatusComponent implements OnInit {
+export class JobPostStatusComponent implements OnInit, OnChanges {
 	@Input() jobPost!: JobPost;
 	@Input() hideTopLabel = false;
 	approvers: any[] = [];
 	constructor() {}
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.jobPost) {
+			this.initApproverArr();
+		}
+	}
 
 	ngOnInit(): void {
+		this.initApproverArr();
+	}
+
+	initApproverArr(): void {
+		this.approvers = [];
 		for (const approver of this.jobPost.basic_details.approvers) {
 			this.approvers.push({ status: this.getStatus(approver) });
 		}

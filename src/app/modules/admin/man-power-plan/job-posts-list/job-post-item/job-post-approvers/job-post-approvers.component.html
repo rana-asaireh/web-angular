@@ -1,6 +1,6 @@
 <div class="h-100 text-headings fs-14 wrapper">
 	<div *ngFor="let approver of approvers" class="m-2 d-flex justify-content-between align-items-center">
-		<div>
+		<div class="flex-shrink-0">
 			<div class="text-headings font-weight-bold mb-1 appr-count">
 				{{ 'man_power_plan.approvers' | translate }}
 			</div>
@@ -9,15 +9,18 @@
 				{{ approver.status.at | date: 'd MMMM y, h:mm a' }}
 			</div>
 		</div>
-		<div *ngIf="approver.status" class="d-flex flex-column align-items-end">
-			<div class="d-flex">
-				<span class="text-capitalize fs-12" [class]="getStatusColor(approver.status.status.name)">{{
-					displayApproverStatus(approver.status.status.name)
-				}}</span>
-				<small *ngIf="approver.status.status.name === 'Rejected'" class="text-headings opacity-4">
-					- {{ 'man_power_plan.reason_for_rejection' | translate }}</small
-				>
-			</div>
+		<div *ngIf="approver.status" class="d-flex flex-wrap justify-content-end">
+			<span class="text-capitalize fs-12" [class]="getStatusColor(approver.status.status.name)">{{
+				displayApproverStatus(approver.status.status.name)
+			}}</span>
+			<small
+				*ngIf="approver.status.reason"
+				class="text-headings opacity-4"
+				[ngbTooltip]="approver.status.reason"
+				placement="bottom"
+			>
+				- {{ 'man_power_plan.reason_for_rejection' | translate }}
+			</small>
 		</div>
 	</div>
 </div>
