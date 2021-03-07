@@ -1,11 +1,13 @@
 import { FilterStatusOptions } from './dropdown-values.model';
 
 export interface Benefit {
-	deleted: boolean;
-	type: string;
+	deleted?: boolean;
+	type?: string;
 	_id: string;
-	name: string;
-	icon: string;
+	name?: string;
+	job_post?: string;
+	job_seeker?: string;
+	icon?: string;
 	imageLoadError?: boolean;
 	iconUrl?: string;
 }
@@ -25,5 +27,5 @@ export interface BenefitsList {
 export interface FilterOptions {
 	page?: number;
 	name?: string;
-	status: FilterStatusOptions;
+	status?: FilterStatusOptions;
 }

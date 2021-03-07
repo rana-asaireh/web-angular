@@ -18,9 +18,9 @@ export class FunctionalAreasService {
 		return this.http.get<FunctionalAreasList>(
 			`${apiPaths.admin.dropdownValues.functionalAreas.list.replace('{type}', type)}&page=${
 				options?.page || '1'
-			}${options.name ? '&name=' + encodeURIComponent(options.name) : ''}${
-				options.status ? '&status=' + encodeURIComponent(options.status) : ''
-			}`,
+			}${options.name ? '&name=' + encodeURIComponent(options.name) : ''}
+			${options.status ? '&status=' + encodeURIComponent(options.status) : ''}
+			${options.limit ? '&limit=' + options.limit : ''}`,
 		);
 	}
 

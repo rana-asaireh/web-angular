@@ -1,16 +1,27 @@
-<div class="bg-white">
-	<form (ngSubmit)="emitFormData()" [formGroup]="formGroup">
+<div class="bg-white border-top border-left border-right border-bottom">
+	<form (ngSubmit)="emitFormData()" [formGroup]="formGroup" (reset)="emitFormData()">
 		<div class="d-flex justify-content-center align-items-center p-3">
 			<hyr-search-bar [hideFilter]="true" [form]="formGroup"></hyr-search-bar>
 		</div>
 
-		<accordion [isAnimated]="true" class="p-2">
-			<div *ngFor="let section of sections; index as i; trackBy: tracker" [ngSwitch]="section.type">
-				<div *ngSwitchCase="'accordion'">
-					<accordion-group>
-						<div class="text-headings text-capitalize font-weight-bold" accordion-heading>
-							{{ section.title }}
-						</div>
+		<ngb-accordion #a="ngbAccordion" activeIds="panel-1">
+			<ngb-panel
+				id="panel-{{ i + 1 }}"
+				*ngFor="let section of sections; index as i; trackBy: tracker"
+				[ngSwitch]="section.type"
+			>
+				<ng-template ngbPanelHeader let-opened="opened">
+					<button
+						class="text-headings text-capitalize font-weight-bold d-flex align-items-center justify-content-between w-100 border-0"
+						ngbPanelToggle
+					>
+						{{ section.title }}
+						<span class="material-icons" *ngIf="!opened"> add </span>
+						<span class="material-icons" *ngIf="opened"> remove </span>
+					</button>
+				</ng-template>
+				<ng-template ngbPanelContent>
+					<div *ngSwitchCase="'accordion'">
 						<div class="mb-2">
 							<hyr-form-input
 								[input]="searchInput"
@@ -26,11 +37,8 @@
 							(filterChanged)="checkBoxChanged($event)"
 						>
 						</hyr-job-post-accordion-content>
-					</accordion-group>
-				</div>
-				<div *ngSwitchCase="'dropdown'">
-					<!--					<div class="text-headings text-capitalize font-weight-bold">{{ section.title }}</div>-->
-					<div class="text-headings text-capitalize font-weight-bold mt-3">
+					</div>
+					<div *ngSwitchCase="'dropdown'">
 						<hyr-form-input
 							[input]="dropdowns[section.key]"
 							[form]="formGroup"
@@ -39,11 +47,8 @@
 						>
 						</hyr-form-input>
 					</div>
-				</div>
-				<div *ngSwitchCase="'input-range'">
-					<div *ngIf="inputRanges[section.key]">
-						<div class="text-headings text-capitalize font-weight-bold mt-3 mb-1">{{ section.title }}</div>
-						<div class="d-flex flex-row">
+					<div *ngSwitchCase="'input-range'">
+						<div *ngIf="inputRanges[section.key]" class="d-flex flex-row">
 							<div class="mr-2">
 								<hyr-form-input
 									[input]="inputRanges[section.key][0]"
@@ -60,10 +65,9 @@
 							</hyr-form-input>
 						</div>
 					</div>
-				</div>
-			</div>
-		</accordion>
-
+				</ng-template>
+			</ngb-panel>
+		</ngb-accordion>
 		<div class="d-flex justify-content-center w-100">
 			<hyr-button
 				type="reset"

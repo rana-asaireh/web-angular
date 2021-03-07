@@ -64,8 +64,8 @@ export class HighestEducationFormComponent implements OnInit, OnChanges {
 		this.highestEducation.options = sectorsList.map((educationalQualification, index) => {
 			return {
 				id: index,
-				key: educationalQualification._id,
-				value: educationalQualification.job_seeker,
+				key: educationalQualification._id || '',
+				value: educationalQualification.job_seeker || '',
 			};
 		});
 	}

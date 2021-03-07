@@ -78,6 +78,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges {
 		this.checkboxes.push(selectAllCheckbox);
 		this.formGroup.addControl('selectAll', this.inputsGenerator.generateFormControl(selectAllCheckbox));
 		for (const item of this.inputData.children) {
+			console.log(item);
 			const checkbox = new Checkbox({
 				key: item.id,
 				label: '',

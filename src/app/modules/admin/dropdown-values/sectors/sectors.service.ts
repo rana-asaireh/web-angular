@@ -17,9 +17,9 @@ export class SectorsService {
 	): Observable<SectorsList> {
 		return this.http.get<SectorsList>(
 			`${apiPaths.admin.dropdownValues.sectors.list.replace('{type}', type)}&page=${options?.page || '1'}
-			${options.name ? '&name=' + encodeURIComponent(options.name) : ''}${
-				options.status ? '&status=' + encodeURIComponent(options.status) : ''
-			}`,
+			${options.name ? '&name=' + encodeURIComponent(options.name) : ''}
+			${options.status ? '&status=' + encodeURIComponent(options.status) : ''} 
+			${options.limit ? '&limit=' + options.limit : ''}`,
 		);
 	}
 	getSectorData(id: string): Observable<any> {

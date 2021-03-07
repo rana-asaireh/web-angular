@@ -1,14 +1,16 @@
 import { FilterStatusOptions } from './dropdown-values.model';
 
 export interface EducationLevel {
-	deleted: boolean;
-	_id: string;
-	job_seeker: string;
-	order: number;
-	type: string;
-	__v: number;
-	createdAt: Date;
-	updatedAt: Date;
+	deleted?: boolean;
+	_id?: string;
+	name?: string;
+	job_post?: string;
+	job_seeker?: string;
+	order?: number;
+	type?: string;
+	__v?: number;
+	createdAt?: Date;
+	updatedAt?: Date;
 }
 
 export interface EducationLevelsList {

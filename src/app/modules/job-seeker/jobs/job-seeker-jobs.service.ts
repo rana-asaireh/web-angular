@@ -56,7 +56,6 @@ export class JobSeekerJobsService {
 
 	// generate main info formatted array
 	generateMainInfoData(name: string, extraDetails: any, preferable: any): any {
-		// TODO:: check certificates required with backend
 		if (name === 'years_of_experience') {
 			this.mainInfoList.push({
 				label: name,
@@ -65,7 +64,7 @@ export class JobSeekerJobsService {
 		} else if (name === 'monthly_salary_range') {
 			this.mainInfoList.push({
 				label: name,
-				value: `${extraDetails?.expected_monthly_salary_from} - ${extraDetails?.expected_monthly_salary_to} Years`,
+				value: `${extraDetails?.expected_monthly_salary_from} - ${extraDetails?.expected_monthly_salary_to}`,
 			});
 		} else if (name === 'languages') {
 			this.mainInfoList.push({

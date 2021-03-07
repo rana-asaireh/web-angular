@@ -367,6 +367,29 @@
 	"man_power_plan": {
 		"budgeted_vacancies": "Budgeted Vacancies",
 		"published_jobs": "Published Jobs",
-		"job_requisitions": "Job Requisitions"
+		"job_requisitions": "Job Requisitions",
+		"budget": "الميزانية",
+		"request_job": "اطلب الوظيفة",
+		"details": "التفاصيل",
+		"date_created": "تاريخ الإنشاء",
+		"date_requested": "تاريخ الطلب",
+		"date_published": "تاريخ النشر",
+		"date_closed": "تاريخ الإغلاق",
+		"approver": "الموافق",
+		"current_requisition_status": "حالة الطلب",
+		"no_of_vacancies_closed": "عدد الوظائف المغلقة",
+		"no_of_vacancies_remaining": "عدد الوظائف المتبقية",
+		"reason_for_rejection": "سبب الرفض؟",
+		"request_again": "اطلب مرة أخرى",
+		"sent": "مرسَل",
+		"received": "مستَلَم",
+		"select_first_page": "حدد الصفحة الأولى",
+		"select_all_pages": "حدد كافة الصفحات",
+		"select": "تحديد",
+		"approve_job": "موافقة",
+		"reject_job": "رفض",
+		"cancel_job": "إلغاء",
+		"put_on_hold": "ضع على الانتظار",
+		"publish_job": "نشر"
 	}
 }

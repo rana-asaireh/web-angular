@@ -53,7 +53,6 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit, OnChanges
 	}
 
 	generateFieldsInputs(sections: any): void {
-		console.log(sections);
 		sections.forEach((section: any) => {
 			if (section.type === 'dropdown') {
 				const inputSchema = new Dropdown({
