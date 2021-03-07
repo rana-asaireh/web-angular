@@ -10,6 +10,8 @@ import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ReasonForRejectionComponent } from '../../reason-for-rejection/reason-for-rejection.component';
 import { FormGroup } from '@angular/forms';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-info-section',
@@ -34,6 +36,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		private toastService: ToastService,
 		private router: Router,
 		private modalService: NgbModal,
+		private translate: TranslateService,
 	) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -106,6 +109,8 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 			this.showDetails();
 		} else if (action.key === 'reject_job') {
 			this.openReasonForRejectionModal();
+		} else if (action.key === 'approve_job') {
+			this.approveJob(action.key);
 		} else {
 			this.actOnJob(action.key);
 		}
@@ -128,5 +133,21 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 			// save button clicked
 			this.actOnJob('reject_job', form.value.reason);
 		});
+	}
+
+	approveJob(action: string): void {
+		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
+		modalReference.componentInstance.header = this.translate.instant(
+			'man_power_plan.approve_job_post_confirmation_title',
+		);
+		modalReference.componentInstance.body = this.translate.instant(
+			'man_power_plan.approve_job_post_confirmation_body',
+		);
+		modalReference.result
+			.then(() => {
+				// approve job
+				this.actOnJob(action);
+			})
+			.catch(() => {});
 	}
 }
