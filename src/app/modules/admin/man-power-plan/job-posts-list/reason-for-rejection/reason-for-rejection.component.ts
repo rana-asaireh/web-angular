@@ -14,12 +14,13 @@ export class ReasonForRejectionComponent implements OnInit {
 	@ViewChild('reasonForRejection') reasonForRejection: any;
 	@Input() text = '';
 	@Input() editable = true;
-	form: FormGroup = new FormGroup({});
+	@Input() form: FormGroup = new FormGroup({});
 	constructor(public modal: NgbActiveModal, private inputsGeneratorService: InputsGeneratorService) {}
 
 	reason: InputBase<string> = new TextArea({
 		key: 'reason',
 		label: '',
+		validation: { required: true },
 		config: {
 			rows: 7,
 		},
@@ -27,9 +28,9 @@ export class ReasonForRejectionComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.form.addControl('reason', this.inputsGeneratorService.generateFormControl(this.reason));
-	}
-
-	onSubmit(): void {
-		console.log(this.form.value);
+		if (!this.editable) {
+			this.form.controls.reason.setValue(this.text);
+			this.form.controls.reason.disable();
+		}
 	}
 }

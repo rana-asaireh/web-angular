@@ -9,6 +9,7 @@ import { JobPost } from '@shared/models/job-post-item.model';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ReasonForRejectionComponent } from '../../reason-for-rejection/reason-for-rejection.component';
+import { FormGroup } from '@angular/forms';
 
 @Component({
 	selector: 'hyr-info-section',
@@ -80,8 +81,8 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	}
 
 	// preform an action on job post like: approve, publish or cancel
-	actOnJob(action: string): void {
-		this.jobPostListService.performAction(this.jobPost._id, action).subscribe(
+	actOnJob(action: string, reason?: string): void {
+		this.jobPostListService.performAction(this.jobPost._id, action, reason).subscribe(
 			data => {
 				this.jobPost = data;
 				this.jobPostUpdated.emit(data._id);
@@ -104,7 +105,6 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		if (action.key === 'details') {
 			this.showDetails();
 		} else if (action.key === 'reject_job') {
-			// this.actOnJob(action.key);
 			this.openReasonForRejectionModal();
 		} else {
 			this.actOnJob(action.key);
@@ -121,17 +121,12 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	}
 
 	openReasonForRejectionModal(): void {
-		// const modal = this.modalService.open(ReasonForRejectionComponent, { size: 'xl' });
-		this.modalService.open(ReasonForRejectionComponent, { centered: true });
-		// this.modalService.open(ReasonForRejectionComponent, { ariaLabelledBy: 'modal-basic-title' }).result.then(
-		// 	result => {
-		// 		console.log(result);
-		// 		console.log('result');
-		// 	},
-		// 	reason => {
-		// 		console.log(reason);
-		// 		console.log('reason');
-		// 	},
-		// );
+		const form = new FormGroup({});
+		const modal = this.modalService.open(ReasonForRejectionComponent, { centered: true });
+		modal.componentInstance.form = form;
+		modal.result.then(() => {
+			// save button clicked
+			this.actOnJob('reject_job', form.value.reason);
+		});
 	}
 }

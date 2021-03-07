@@ -55,10 +55,13 @@ export class JobPostListService {
 		);
 	}
 
-	performAction(id: string, action: string): Observable<any> {
-		// perform action on job with id
+	performAction(id: string, action: string, reason?: string): Observable<any> {
+		let body = {};
+		if (reason) {
+			body = { reason };
+		}
 		return this.http
-			.put(`${apiPaths.admin.jobPosting.action.replace('{id}', id).replace('{action}', action)}`, {})
+			.put(`${apiPaths.admin.jobPosting.action.replace('{id}', id).replace('{action}', action)}`, body)
 			.pipe(
 				map((data: any) => {
 					return data;
