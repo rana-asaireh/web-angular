@@ -26,6 +26,7 @@ export class TagsFormComponent implements OnInit {
 			multiple: true,
 			isSearchable: true,
 			addTag: true,
+			canClearAll: false,
 		},
 	});
 	constructor(

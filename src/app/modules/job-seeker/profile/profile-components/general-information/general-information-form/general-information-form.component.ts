@@ -1,6 +1,6 @@
 import { CountriesAndCitiesService } from './../../../../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
@@ -84,13 +84,7 @@ export class GeneralInformationFormComponent implements OnInit {
 			hideTopLabel: false,
 			isSearchable: true,
 		},
-		options: [
-			{
-				id: 1,
-				key: 'ksa',
-				value: 'KSA',
-			},
-		],
+		options: [],
 		validation: { required: true },
 	});
 	city: InputBase<string> = new Dropdown({
@@ -100,13 +94,7 @@ export class GeneralInformationFormComponent implements OnInit {
 		config: {
 			hideTopLabel: false,
 		},
-		options: [
-			{
-				id: 1,
-				key: 'jeddah',
-				value: 'Jeddah',
-			},
-		],
+		options: [],
 		validation: { required: true },
 	});
 	summary: InputBase<string> = new TextArea({
@@ -116,6 +104,36 @@ export class GeneralInformationFormComponent implements OnInit {
 			rows: 5,
 		},
 		validation: { required: true },
+	});
+	profilePhoto: InputBase<string> = new FileUpload({
+		key: 'profile_picture',
+		label: '',
+		value: '',
+		config: {
+			hideTopLabel: true,
+			accept: 'image/*',
+			icon: 'portrait',
+			classes: 'text-primary fs-40',
+			bg: '#ffffff',
+			mainHint: 'job_seeker.profile_picture',
+			subHint: 'job_seeker.maximum_upload_3_mb',
+			fileMaxSize: 3,
+		},
+	});
+	profileVideo: InputBase<string> = new FileUpload({
+		key: 'profile_video',
+		label: '',
+		value: '',
+		config: {
+			hideTopLabel: true,
+			accept: 'video/*',
+			icon: 'ondemand_video',
+			classes: 'text-primary fs-40 lg-thumb',
+			bg: '#ffffff',
+			mainHint: 'job_seeker.elevator_video',
+			subHint: 'job_seeker.maximum_upload_5_mb',
+			fileMaxSize: 5,
+		},
 	});
 	constructor(
 		private fb: FormBuilder,
@@ -140,6 +158,7 @@ export class GeneralInformationFormComponent implements OnInit {
 				current_country_of_residence: this.inputsGenerator.generateFormControl(this.country),
 				mobile_number: this.inputsGenerator.generateFormControl(this.mobileNumber),
 				email: this.inputsGenerator.generateFormControl(this.email),
+				visual_information: this.inputsGenerator.generateFormGroup([this.profilePhoto, this.profileVideo]),
 			}),
 		);
 		this.ref.detectChanges();
@@ -148,6 +167,18 @@ export class GeneralInformationFormComponent implements OnInit {
 	// get general information form group control
 	get generalInformationForm(): FormGroup {
 		return this.formGroup.get('general_information') as FormGroup;
+	}
+
+	get visualInformation(): FormGroup {
+		return this.generalInformationForm.controls.visual_information as FormGroup;
+	}
+
+	get profilePictureControl(): FormControl {
+		return this.visualInformation.controls.profile_picture as FormControl;
+	}
+
+	get profileVideoControl(): FormControl {
+		return this.visualInformation.controls.profile_video as FormControl;
 	}
 
 	getCountriesList(searchQuery: any = ''): void {
@@ -183,6 +214,10 @@ export class GeneralInformationFormComponent implements OnInit {
 	}
 
 	fillFormValues(): void {
+		const profilePictureKey = 'profile_picture';
+		const profileVideoKey = 'profile_video';
+		const cvKey = 'cv';
+
 		if (this.sectionFormData) {
 			const data: any[] = [];
 			this.sectionFormData.forEach((item: any) => {
@@ -194,13 +229,38 @@ export class GeneralInformationFormComponent implements OnInit {
 					}
 				}
 				if (item.name === 'cvs') {
-					const cvKey = 'cv';
 					data[cvKey] = item.value.find((cv: any) => cv.default === true).file;
+				}
+				if (item.name === 'profile_picture') {
+					data[profilePictureKey] = item.value;
+				}
+				if (item.name === 'profile_video') {
+					data[profileVideoKey] = item.value;
 				}
 			});
 			const countryKey = 'current_country_of_residence';
 			this.getCititesList(data[countryKey]);
 			this.generalInformationForm.patchValue(data);
+			this.profilePictureControl.patchValue(data[profilePictureKey]);
+			this.profilePhoto.value = data[profilePictureKey];
+			this.profilePhoto = { ...this.profilePhoto };
+			this.profileVideoControl.patchValue(data[profileVideoKey]);
+			this.profileVideo.value = data[profileVideoKey];
+			this.profileVideo = { ...this.profileVideo };
+			this.cv.value = data[cvKey];
+			this.cv = { ...this.cv };
 		}
+	}
+
+	// on upload file success get file name
+	photoUpdated(data: any): void {
+		this.profilePhoto.value = data.uploadResponse.file_key;
+		this.profilePictureControl.patchValue(this.profilePhoto.value);
+	}
+
+	// on upload file success get file name
+	videoUpdated(data: any): void {
+		this.profileVideo.value = data.uploadResponse.file_key;
+		this.profileVideoControl.patchValue(this.profileVideo.value);
 	}
 }

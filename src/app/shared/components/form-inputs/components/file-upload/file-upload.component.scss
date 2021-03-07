@@ -25,10 +25,22 @@
 }
 
 ::ng-deep {
+	.other-preview-thumbnail {
+		width: 126px !important;
+		height: 126px !important;
+		&.pdf {
+			width: 126px !important;
+			height: 126px !important;
+		}
+	}
 	.lg-thumb {
 		.other-preview-thumbnail {
 			width: 126px !important;
 			height: 126px !important;
+			&.pdf {
+				width: 126px !important;
+				height: 126px !important;
+			}
 		}
 	}
 	.file-preview-description {

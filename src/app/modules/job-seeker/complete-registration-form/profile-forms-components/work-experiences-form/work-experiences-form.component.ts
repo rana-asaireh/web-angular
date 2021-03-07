@@ -181,11 +181,7 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 
 	currentlyWorkingUpdated(index: number): void {
 		if (this.workExperiencesFormGroup(index).controls.currently_working.value) {
-			this.workExperiencesFormGroup(index).controls.end_date.patchValue({
-				year: new Date().getFullYear(),
-				month: new Date().getMonth() + 1,
-				day: new Date().getDay(),
-			});
+			this.workExperiencesFormGroup(index).controls.end_date.patchValue(generateDateObject(new Date()));
 		}
 	}
 

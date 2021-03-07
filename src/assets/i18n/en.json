@@ -491,8 +491,8 @@
         "reference": "Reference Id:",
         "summary": "Summary",
         "tags": "#Tags",
-        "video_profile": "Video Profile",
-        "age": "age",
+        "video_profile": "Profile video",
+        "age": "Age",
         "skills_update_success": "skills updated successfully",
         "education_update_success": "Education updated successfully",
         "work_experiences_update_success": "Work experiences updated successfully",
@@ -511,10 +511,19 @@
         "notice_period": "notice period",
         "professional_information_update_success": "professional information updated successfully",
         "personal_information_update_success": "personal information updated successfully",
-        "residency_id": "iqama id",
+        "residency_id": "residency id",
         "address": "address",
         "view_certificate": "View certificate",
-        "view_cv": "View CV"
+        "view_cv": "View CV",
+        "cv": "cv",
+        "linkedin_url": "linkedin",
+        "facebook_url": "facebook",
+        "twitter_url": "twitter",
+        "skype": "skype",
+        "linkedin_url_placeholder": "https://linkedin.com/in/",
+        "facebook_url_placeholder": "https://facebook.com/",
+        "twitter_url_placeholder": "https://twitter.com/",
+        "skype_placeholder": "skype id"
     }
     ,
 	"others": {

@@ -41,7 +41,6 @@ export class GeneralInformationModalComponent implements OnInit {
 						default: true,
 					},
 				};
-				console.log(data);
 				this.profileService.submitGeneralInformation(data).subscribe(
 					() => {
 						this.toastService.show('job_seeker.personal_information_update_success', {
