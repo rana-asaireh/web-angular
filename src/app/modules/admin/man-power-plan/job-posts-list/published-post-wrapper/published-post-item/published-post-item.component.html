@@ -33,7 +33,7 @@
 			<hyr-job-post-pretty-status [status]="status"></hyr-job-post-pretty-status>
 			<hyr-button
 				*ngFor="let action of actions"
-				classes="btn-outline-primary btn-sm py-0 px-1 m-1"
+				classes="btn-outline-primary btn-sm btn-block py-0 px-1 m-1"
 				[label]="action.label"
 				(clicked)="performAction(action)"
 			></hyr-button>

@@ -29,6 +29,9 @@
 			></hyr-form-input>
 		</div>
 		<div class="w-100">
+			<div *ngIf="jobPosts.length === 0" class="text-headings d-flex justify-content-center opacity-2 m-5">
+				{{ 'man_power_plan.no_results_found' | translate }}
+			</div>
 			<div *ngFor="let jobPost of jobPosts">
 				<hyr-job-post-item
 					[jobPost]="jobPost"

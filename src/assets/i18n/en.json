@@ -682,6 +682,7 @@
 		"delete_job_post_confirmation_body": "Are you sure you want to delete this job post?",
 		"deleted_successfully": "Deleted Successfully",
 		"approve_job_post_confirmation_title": "Approve Job Post",
-		"approve_job_post_confirmation_body": "Are you sure you want to approve this job post?"
+		"approve_job_post_confirmation_body": "Are you sure you want to approve this job post?",
+		"no_results_found": "No results found"
 	}
 }
