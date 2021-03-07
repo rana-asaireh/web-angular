@@ -643,6 +643,8 @@
 		"reject_job": "Reject",
 		"cancel_job": "Cancel",
 		"put_on_hold": "Put On Hold",
+		"close_job": "Close",
+		"open_job": "Open",
 		"publish_job": "Publish",
 		"one_benefit_at_least_is_required": "One benefit at least is required",
 		"update_successful": "Update Successful",

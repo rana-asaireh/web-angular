@@ -10,6 +10,8 @@ import { JobPostListService } from '../../job-post-list.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { JobPostSubmitComponent } from '../../job-post-submit/job-post-submit.component';
 import { ActivatedRoute, Router } from '@angular/router';
+import { Actions } from '../../job-post-item/info-section/actions';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-published-post-item',
@@ -24,6 +26,8 @@ export class PublishedPostItemComponent implements OnInit {
 	status = '';
 	jobPostModalReference: NgbModalRef | null = null;
 	id = '';
+	actionsObj!: Actions;
+	actions: any[] = [];
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -32,9 +36,12 @@ export class PublishedPostItemComponent implements OnInit {
 		private modalService: NgbModal,
 		private route: ActivatedRoute,
 		private router: Router,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
+		this.actionsObj = new Actions(this.currentUserService);
+		this.actionsObj.getActions();
 		this.selectCheckbox = new Checkbox({
 			key: 'select',
 			label: '',
@@ -46,9 +53,14 @@ export class PublishedPostItemComponent implements OnInit {
 			},
 		});
 		this.form.addControl('select', this.inputsGenerator.generateFormControl(this.selectCheckbox));
+		this.id = this.jobPost._id;
+		this.init();
+	}
+
+	init(): void {
 		this.loadAdmin(this.jobPost.created_by);
 		this.getStatus();
-		this.id = this.jobPost._id;
+		this.actions = this.actionsObj.filterActions(this.status);
 	}
 
 	loadAdmin(id: string): void {
@@ -76,6 +88,7 @@ export class PublishedPostItemComponent implements OnInit {
 		this.jobPostListService.getJobPostById(this.id).subscribe(
 			(data: any) => {
 				this.jobPost = data as JobPost;
+				this.init();
 			},
 			(error: any) => {
 				this.toastService.show(error?.error?.message, {
@@ -129,5 +142,19 @@ export class PublishedPostItemComponent implements OnInit {
 			queryParams: { [params]: undefined },
 			queryParamsHandling: 'merge',
 		});
+	}
+
+	performAction(action: any): void {
+		this.jobPostListService.performAction(this.jobPost._id, action.key).subscribe(
+			() => {
+				this.loadJobPost();
+			},
+			error => {
+				this.toastService.show(error?.error?.message, {
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+			},
+		);
 	}
 }

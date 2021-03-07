@@ -390,6 +390,8 @@
 		"cancel_job": "إلغاء",
 		"put_on_hold": "ضع على الانتظار",
 		"publish_job": "نشر",
+		"close_job": "إغلاق",
+		"open_job": "فتح",
 		"no_of_views": "عدد المشاهدات",
 		"no_of_applications": "عدد الطلبات",
 		"no_of_vacancies": "عدد الوظائف الشاغرة",
