@@ -55,6 +55,16 @@ export class GeneralInformationFormComponent implements OnInit {
 			required: true,
 		},
 	});
+	exEmployee: InputBase<string> = new TextBox({
+		key: 'ex_employee_id',
+		value: '',
+		type: 'text',
+		label: 'job_seeker.employee_id',
+		placeholder: 'job_seeker.employee_id',
+		validation: {
+			required: false,
+		},
+	});
 
 	email: InputBase<string> = new TextBox({
 		key: 'email',
@@ -158,6 +168,7 @@ export class GeneralInformationFormComponent implements OnInit {
 				mobile_number: this.inputsGenerator.generateFormControl(this.mobileNumber),
 				email: this.inputsGenerator.generateFormControl(this.email),
 				visual_information: this.inputsGenerator.generateFormGroup([this.profilePhoto, this.profileVideo]),
+				ex_employee_id: this.inputsGenerator.generateFormControl(this.exEmployee),
 			}),
 		);
 		this.ref.detectChanges();
@@ -248,7 +259,6 @@ export class GeneralInformationFormComponent implements OnInit {
 			this.profileVideo = { ...this.profileVideo };
 			this.cv.value = data[cvKey];
 			this.cv = { ...this.cv };
-			console.log(this.formGroup);
 			this.generalInformationForm.get('current_country_of_residence')?.patchValue('6033bf1d67b37910938f10c2');
 		}
 	}
