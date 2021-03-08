@@ -252,7 +252,7 @@ export interface JobPosts {
 	docs: JobPostGETModel[];
 	totalDocs: number;
 	limit?: number;
-	totalPages?: number;
+	totalPages: number;
 	page?: number;
 	pagingCounter?: number;
 	hasPrevPage?: boolean;
