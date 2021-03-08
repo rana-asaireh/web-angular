@@ -25,7 +25,7 @@ export class TagsModalComponent implements OnInit {
 	submit(): void {
 		if (this.formGroup) {
 			this.formGroup.markAllAsTouched();
-			if (!this.formGroup.invalid) {
+			if (this.formGroup.valid) {
 				this.formGroup.value.tags = this.formGroup.value.tags.map((item: any) => {
 					return {
 						name: item.label || item,

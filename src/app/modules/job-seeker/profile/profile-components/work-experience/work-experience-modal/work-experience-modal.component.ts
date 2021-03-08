@@ -25,7 +25,7 @@ export class WorkExperienceModalComponent implements OnInit {
 	submit(): void {
 		if (this.formGroup) {
 			this.formGroup.markAllAsTouched();
-			if (!this.formGroup.invalid) {
+			if (this.formGroup.valid) {
 				this.profileService.submitWorkExpereiences(this.formGroup.value).subscribe(
 					() => {
 						this.toastService.show('job_seeker.education_update_success', {

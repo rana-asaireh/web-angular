@@ -26,7 +26,7 @@ export class PersonalInformationModalComponent implements OnInit {
 	submit(): void {
 		if (this.formGroup) {
 			this.formGroup.markAllAsTouched();
-			if (!this.formGroup.invalid) {
+			if (this.formGroup.valid) {
 				const data = {
 					...this.formGroup.value.personal_information,
 					date_of_birth: YearMonthDay(this.formGroup.value.personal_information.date_of_birth),

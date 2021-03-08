@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { downloadFile } from '@shared/utilities/download-file';
 import { ProfileService } from '../../../services/profile.service';
 
 @Component({
@@ -17,12 +18,7 @@ export class PreviewLinkComponent implements OnInit {
 	ngOnInit(): void {}
 	getCertificate(): void {
 		this.profileService.getFile(this.fileName).subscribe(res => {
-			const a = document.createElement('a');
-			const objectUrl = URL.createObjectURL(res);
-			a.href = objectUrl;
-			a.download = this.fileName;
-			a.click();
-			URL.revokeObjectURL(objectUrl);
+			downloadFile(this.fileName, res);
 		});
 	}
 }

@@ -31,7 +31,7 @@ export class GeneralInformationModalComponent implements OnInit {
 	submit(): void {
 		if (this.formGroup) {
 			this.formGroup.markAllAsTouched();
-			if (!this.formGroup.invalid) {
+			if (this.formGroup.valid) {
 				const data = {
 					...this.formGroup.value.general_information,
 					...this.formGroup.value.general_information.visual_information,

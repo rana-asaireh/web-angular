@@ -24,7 +24,7 @@ export class SkillsModalComponent implements OnInit {
 	submit(): void {
 		if (this.formGroup) {
 			this.formGroup.markAllAsTouched();
-			if (!this.formGroup.invalid) {
+			if (this.formGroup.valid) {
 				this.profileService.submitSkills(this.formGroup.value).subscribe(
 					() => {
 						this.toastService.show('job_seeker.skills_update_success', {

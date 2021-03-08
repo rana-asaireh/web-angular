@@ -5,6 +5,7 @@ import { Component, OnInit, OnChanges } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { WorkExperience } from '@shared/models/profile.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { downloadFile } from '@shared/utilities/download-file';
 
 @Component({
 	selector: 'hyr-general-information',
@@ -61,12 +62,7 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 	getCv(): void {
 		if (this.fields && this.fields.cvs && this.fields.cvs.find(item => item.default)) {
 			this.profileService.getFile(this.fields.cvs.find(item => item.default).file).subscribe(res => {
-				const a = document.createElement('a');
-				const objectUrl = URL.createObjectURL(res);
-				a.href = objectUrl;
-				a.download = this.fields?.cvs.find(item => item.default)?.file;
-				a.click();
-				URL.revokeObjectURL(objectUrl);
+				downloadFile(this.fields?.cvs.find(item => item.default)?.file, res);
 			});
 		}
 	}

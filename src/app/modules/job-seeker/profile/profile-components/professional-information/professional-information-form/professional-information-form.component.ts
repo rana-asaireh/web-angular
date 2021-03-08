@@ -1,3 +1,4 @@
+import { populateDropDownItem } from '@shared/utilities/drop-down-items';
 import { JobTypesService } from './../services/job-types.service';
 import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
@@ -226,11 +227,7 @@ export class ProfessionalInformationFormComponent implements OnInit {
 			.getSectorsList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {
 				this.sector.options = data.docs.map((item: SectorExperience, index: number) => {
-					return {
-						id: index,
-						value: item.job_seeker,
-						key: item._id,
-					};
+					return populateDropDownItem(item, index);
 				});
 			});
 	}
@@ -240,11 +237,7 @@ export class ProfessionalInformationFormComponent implements OnInit {
 			.getEducationLevelsList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {
 				this.highestEducation.options = data.docs.map((item: HighestEducation, index: number) => {
-					return {
-						id: index,
-						value: item.job_seeker,
-						key: item._id,
-					};
+					return populateDropDownItem(item, index);
 				});
 			});
 	}
@@ -252,12 +245,7 @@ export class ProfessionalInformationFormComponent implements OnInit {
 	getJobTypes(): void {
 		this.jobTypesService.get().subscribe((data: any) => {
 			this.jobType.options = data.docs.map((item: JobType, index: number) => {
-				return {
-					id: index,
-					// TODO backend should define job seeker value
-					value: item.job_post,
-					key: item._id,
-				};
+				return populateDropDownItem(item, index);
 			});
 		});
 	}
@@ -266,11 +254,7 @@ export class ProfessionalInformationFormComponent implements OnInit {
 			.getExperienceLevelsList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {
 				this.experienceLevel.options = data.docs.map((item: ExperienceLevel, index: number) => {
-					return {
-						id: index,
-						value: item.job_seeker,
-						key: item._id,
-					};
+					return populateDropDownItem(item, index);
 				});
 			});
 	}
@@ -280,11 +264,7 @@ export class ProfessionalInformationFormComponent implements OnInit {
 			.getFunctionalAreasList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {
 				this.functionalArea.options = data.docs.map((item: FunctionalArea, index: number) => {
-					return {
-						id: index,
-						value: item.job_seeker,
-						key: item._id,
-					};
+					return populateDropDownItem(item, index);
 				});
 			});
 	}

@@ -1,5 +1,6 @@
 import { ProfileService } from './../../../services/profile.service';
 import { Component, Input, OnInit } from '@angular/core';
+import { downloadFile } from '@shared/utilities/download-file';
 
 @Component({
 	selector: 'hyr-certificates-item',
@@ -12,12 +13,7 @@ export class CertificatesItemComponent implements OnInit {
 	constructor(private profileService: ProfileService) {}
 	getCertificate(): void {
 		this.profileService.getFile(this.field.document).subscribe(res => {
-			const a = document.createElement('a');
-			const objectUrl = URL.createObjectURL(res);
-			a.href = objectUrl;
-			a.download = this.field.document;
-			a.click();
-			URL.revokeObjectURL(objectUrl);
+			downloadFile(this.field.document, res);
 		});
 	}
 	ngOnInit(): void {}

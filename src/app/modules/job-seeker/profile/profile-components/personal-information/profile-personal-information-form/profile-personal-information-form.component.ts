@@ -13,6 +13,7 @@ import { MaritalStatusesService } from 'src/app/modules/admin/dropdown-values/ma
 import { GendersService } from 'src/app/modules/admin/dropdown-values/genders/genders.service';
 import { VisaStatusesService } from 'src/app/modules/admin/dropdown-values/visa-status/visa-statuses.service';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
+import { populateDropDownItem } from '@shared/utilities/drop-down-items';
 
 @Component({
 	selector: 'hyr-profile-personal-information-form',
@@ -177,11 +178,7 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 			.getCountriesList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {
 				this.nationality.options = data.docs.map((item: Nationality, index: number) => {
-					return {
-						id: index,
-						value: item.job_seeker,
-						key: item._id,
-					};
+					return populateDropDownItem(item, index);
 				});
 			});
 	}
@@ -191,11 +188,7 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 			.getMaritalStatusesList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {
 				this.maritalStatus.options = data.docs.map((item: MaritalStatus, index: number) => {
-					return {
-						id: index,
-						value: item.job_seeker,
-						key: item._id,
-					};
+					return populateDropDownItem(item, index);
 				});
 			});
 	}
@@ -204,11 +197,7 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 			.getGendersList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {
 				this.gender.options = data.docs.map((item: Gender, index: number) => {
-					return {
-						id: index,
-						value: item.job_seeker,
-						key: item._id,
-					};
+					return populateDropDownItem(item, index);
 				});
 			});
 	}
@@ -217,11 +206,7 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 			.getVisaStatusesList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {
 				this.visaStatus.options = data.docs.map((item: VisaStatus, index: number) => {
-					return {
-						id: index,
-						value: item.job_seeker,
-						key: item._id,
-					};
+					return populateDropDownItem(item, index);
 				});
 			});
 	}

@@ -3,11 +3,7 @@
 		<div class="d-flex justify-content-between p-3 align-items-center">
 			<h1 class="fs-20 font-weight-bold">{{ 'job_seeker.personal_information' | translate }}</h1>
 
-			<span
-				class="p-2 px-3 fs-16 rounded-circle border light-shadow text-primary font-weight-bold"
-				(click)="modal.dismiss(false)"
-				>X</span
-			>
+			<hyr-button type="button" icon="close" classes="modal-close" (clicked)="modal.dismiss(false)"></hyr-button>
 		</div>
 		<hr />
 		<hyr-profile-personal-information-form

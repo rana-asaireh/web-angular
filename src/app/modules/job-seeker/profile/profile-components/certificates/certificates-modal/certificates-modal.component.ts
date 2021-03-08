@@ -29,7 +29,7 @@ export class CertificatesModalComponent implements OnInit {
 	submit(): void {
 		if (this.formGroup) {
 			this.formGroup.markAllAsTouched();
-			if (!this.formGroup.invalid) {
+			if (this.formGroup.valid) {
 				this.formGroup.value.certificates = this.formGroup.value.certificates.map(
 					(item: ProfileCertificate) => {
 						return {
