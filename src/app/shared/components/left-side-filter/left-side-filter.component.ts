@@ -44,6 +44,8 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit, OnChanges
 
 		// refresh the menu when search query updated with the new results
 		this.generateFieldsInputs(this?.sections);
+
+		console.log(changes);
 	}
 
 	ngAfterViewInit(): void {
@@ -112,6 +114,8 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit, OnChanges
 			// remove filter property returned by hyr-search-bar
 			delete value.filter;
 		}
+		console.log(value);
+		console.log(this.formSubmitted);
 		this.formSubmitted.emit(value);
 	}
 

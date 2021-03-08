@@ -12,14 +12,15 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 export class JobPostAccordionContentComponent implements OnInit, OnChanges {
 	@Input() inputData: any;
 	@Input() form: FormGroup = new FormGroup({});
+	formGroup: FormGroup = new FormGroup({});
 	@Input() isStatus = false;
+	@Input() searchTerm = '';
 	@Output() filterChanged = new EventEmitter<any>();
 	sendDateTo = true;
 	itemLimit = 5;
 	checkboxes: Checkbox[] = [];
 	showMore = false;
 	statusInfo: any[] = [];
-	formGroup: FormGroup = new FormGroup({});
 	dateFrom = new Datepicker({
 		key: 'dateFrom',
 		label: 'settings.man_power_plan_search.from',
@@ -41,7 +42,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges {
 	constructor(private inputsGenerator: InputsGeneratorService) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.inputData) {
+		if (changes.inputData || changes.searchTerm) {
 			this.init();
 		}
 	}
@@ -88,11 +89,15 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges {
 				},
 			});
 			this.checkboxes.push(checkbox);
+			// TODO:: i don't know why we have formGroup and form i think we should have one formGroup as Input
 			this.formGroup.addControl(item.id, this.inputsGenerator.generateFormControl(checkbox));
 		}
+
+		console.log(this.checkboxes);
 	}
 
 	expandCollapsedSection(index: number): boolean {
+		console.log(this.formGroup);
 		if (index < this.itemLimit || this.showMore) {
 			return true;
 		}
@@ -134,6 +139,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges {
 
 	checkboxInputUpdated($event: any): void {
 		this.filterChanged.emit($event);
+		console.log($event);
 	}
 
 	dateFromUpdated(event: any): void {

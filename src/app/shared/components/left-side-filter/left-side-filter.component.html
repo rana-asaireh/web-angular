@@ -33,6 +33,7 @@
 						<hyr-job-post-accordion-content
 							[inputData]="section"
 							[form]="formGroup"
+							[searchTerm]="searchTerm"
 							[isStatus]="section.isStatus ? section.isStatus : false"
 							(filterChanged)="checkBoxChanged($event)"
 						>

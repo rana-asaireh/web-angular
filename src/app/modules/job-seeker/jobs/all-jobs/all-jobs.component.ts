@@ -13,6 +13,7 @@ import { combineLatest, of } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { Filter } from '@shared/models/filter';
 import { scrollTo } from '@shared/utilities/scroll-to';
+import { JobPosts } from '@shared/models/job-post.model';
 
 @Component({
 	selector: 'hyr-all-jobs',
@@ -32,11 +33,10 @@ export class AllJobsComponent implements OnInit {
 	) {}
 
 	selectedCountryId = '';
-	jobPosts: any = {
-		_id: '',
-		name: '',
-		docs: [{ _id: '', name: '', content: '' }],
+	jobPosts: JobPosts = {
+		docs: [],
 		totalDocs: 0,
+		totalPages: 0,
 		limit: 0,
 	};
 	searchTerm = '';
@@ -172,6 +172,7 @@ export class AllJobsComponent implements OnInit {
 			this.getCountriesList(event?.event?.control?.value).subscribe((data: any) => {
 				const filterIndex = this.getFilterItemIndex(event.key);
 				this.jobSeekerJobsService.fillDropDownOption(data.docs).then((list: any) => {
+					this.searchTerm = event?.event?.control?.value;
 					this.filterSections[filterIndex].children = list;
 				});
 			});
@@ -232,7 +233,6 @@ export class AllJobsComponent implements OnInit {
 	}
 
 	setPagination(page: number = 1, collectionSize: number, pageSize: number): void {
-		console.log(this.pagination);
 		if (this.pagination) {
 			this.pagination.page = page;
 			this.pagination.collectionSize = collectionSize;

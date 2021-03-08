@@ -30,7 +30,6 @@ export class JobSeekerJobsService {
 	 * @return Observable
 	 */
 	filterJobsList(query: any): Observable<any> {
-		console.log(query);
 		return this.http.get(`${apiPaths.jobSeeker.filterJobs}${query}`).pipe(
 			map((data: any) => {
 				return data;

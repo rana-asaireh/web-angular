@@ -32,9 +32,6 @@ export class CompleteRegistrationFormComponent implements OnInit {
 	ngOnInit(): void {
 		// activate next step to already completed one
 		this.getFormValues();
-
-		console.log(this.formGroup);
-		console.log(this.formGroup?.value?.professional_experience);
 	}
 
 	getFormValues(): any {
