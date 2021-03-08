@@ -123,8 +123,8 @@ export class SkillsFormComponent implements OnInit, OnChanges {
 		this.skill.options = skillsList.map((skill, index) => {
 			return {
 				id: index,
-				key: skill._id,
-				value: skill.job_seeker,
+				key: skill._id || '',
+				value: skill.job_seeker || '',
 			};
 		});
 	}

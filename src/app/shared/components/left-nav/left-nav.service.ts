@@ -97,6 +97,10 @@ export class LeftNavService {
 										link: '/admin/dropdown-values/job-post/functional-areas',
 									},
 									{
+										title: 'Department',
+										link: '/admin/dropdown-values/job-post/departments',
+									},
+									{
 										title: 'Country & City ',
 										link: '/admin/dropdown-values/job-post/countries-and-cities',
 									},
@@ -116,6 +120,10 @@ export class LeftNavService {
 									{
 										title: 'Experience Level',
 										link: '/admin/dropdown-values/job-post/experience-level',
+									},
+									{
+										title: 'Job Types',
+										link: '/admin/dropdown-values/job-post/job-types',
 									},
 									{
 										title: 'Gender',

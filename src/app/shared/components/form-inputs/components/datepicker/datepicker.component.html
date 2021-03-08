@@ -3,7 +3,7 @@
 		class="form-control"
 		[formControlName]="input['key']"
 		[(ngModel)]="dateModel"
-		[placeholder]="input['label'] | translate"
+		[placeholder]="input['placeholder'] || input['label'] | translate"
 		[minDate]="input.validation?.min ? input.validation?.min : { year: 1940, month: 1, day: 1 }"
 		[maxDate]="input.validation?.max ? input.validation?.max : { year: 2040, month: 1, day: 1 }"
 		[ngClass]="input.config?.classes"
