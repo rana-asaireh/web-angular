@@ -1,4 +1,4 @@
-import { YearMonthDay } from '@shared/utilities/dates';
+import { yearMonthDay } from '@shared/utilities/dates';
 import { apiPaths } from '@shared/api-paths';
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
@@ -59,8 +59,8 @@ export class ProfileService {
 	// submit education modal data
 	submitEducation(data: { education_information: any[] }): Observable<any> {
 		data.education_information = data.education_information.map((education: any) => {
-			education.start_date = YearMonthDay(education.start_date);
-			education.end_date = YearMonthDay(education.end_date);
+			education.start_date = yearMonthDay(education.start_date);
+			education.end_date = yearMonthDay(education.end_date);
 			return education;
 		});
 		return this.http.put(apiPaths.jobSeeker.educationInformation, data);
@@ -69,8 +69,8 @@ export class ProfileService {
 	// submit work experiences modal data
 	submitWorkExpereiences(data: { work_experiences: any[] }): Observable<any> {
 		data.work_experiences = data.work_experiences.map((experience: any) => {
-			experience.start_date = YearMonthDay(experience.start_date);
-			experience.end_date = YearMonthDay(experience.end_date);
+			experience.start_date = yearMonthDay(experience.start_date);
+			experience.end_date = yearMonthDay(experience.end_date);
 			return experience;
 		});
 		return this.http.put(apiPaths.jobSeeker.workExperiences, data);

@@ -9,6 +9,6 @@ import { Observable } from 'rxjs';
 export class JobTypesService {
 	constructor(private httpClient: HttpClient) {}
 	get(): Observable<any> {
-		return this.httpClient.get(apiPaths.admin.dropdownValues.jobTypes.list);
+		return this.httpClient.get(apiPaths.admin.dropdownValues.job_types.list);
 	}
 }

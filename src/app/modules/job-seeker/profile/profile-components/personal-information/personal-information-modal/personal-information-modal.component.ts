@@ -4,7 +4,7 @@ import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { YearMonthDay } from '@shared/utilities/dates';
+import { yearMonthDay } from '@shared/utilities/dates';
 import { ProfileService } from '../../../services/profile.service';
 
 @Component({
@@ -29,7 +29,7 @@ export class PersonalInformationModalComponent implements OnInit {
 			if (this.formGroup.valid) {
 				const data = {
 					...this.formGroup.value.personal_information,
-					date_of_birth: YearMonthDay(this.formGroup.value.personal_information.date_of_birth),
+					date_of_birth: yearMonthDay(this.formGroup.value.personal_information.date_of_birth),
 				};
 				this.profileService.submitPersonalInformation(data).subscribe(
 					() => {

@@ -259,7 +259,6 @@ export class GeneralInformationFormComponent implements OnInit {
 			this.profileVideo = { ...this.profileVideo };
 			this.cv.value = data[cvKey];
 			this.cv = { ...this.cv };
-			this.generalInformationForm.get('current_country_of_residence')?.patchValue('6033bf1d67b37910938f10c2');
 		}
 	}
 

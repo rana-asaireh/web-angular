@@ -5,7 +5,7 @@ import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { YearMonthDay } from '@shared/utilities/dates';
+import { yearMonthDay } from '@shared/utilities/dates';
 import { ProfileService } from '../../../services/profile.service';
 
 @Component({
@@ -34,8 +34,8 @@ export class CertificatesModalComponent implements OnInit {
 					(item: ProfileCertificate) => {
 						return {
 							...item,
-							start_date: YearMonthDay(item.start_date),
-							end_date: YearMonthDay(item.end_date),
+							start_date: yearMonthDay(item.start_date),
+							end_date: yearMonthDay(item.end_date),
 						};
 					},
 				);
