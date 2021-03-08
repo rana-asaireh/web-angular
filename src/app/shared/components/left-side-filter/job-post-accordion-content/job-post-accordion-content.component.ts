@@ -79,7 +79,6 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges {
 		this.checkboxes.push(selectAllCheckbox);
 		this.formGroup.addControl('selectAll', this.inputsGenerator.generateFormControl(selectAllCheckbox));
 		for (const item of this.inputData.children) {
-			console.log(item);
 			const checkbox = new Checkbox({
 				key: item.id,
 				label: '',
@@ -92,12 +91,9 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges {
 			// TODO:: i don't know why we have formGroup and form i think we should have one formGroup as Input
 			this.formGroup.addControl(item.id, this.inputsGenerator.generateFormControl(checkbox));
 		}
-
-		console.log(this.checkboxes);
 	}
 
 	expandCollapsedSection(index: number): boolean {
-		console.log(this.formGroup);
 		if (index < this.itemLimit || this.showMore) {
 			return true;
 		}
@@ -139,7 +135,6 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges {
 
 	checkboxInputUpdated($event: any): void {
 		this.filterChanged.emit($event);
-		console.log($event);
 	}
 
 	dateFromUpdated(event: any): void {
