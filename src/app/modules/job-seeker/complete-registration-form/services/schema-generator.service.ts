@@ -13,7 +13,7 @@ import { generateDateObject } from '@shared/utilities/dates';
 })
 export class SchemaGeneratorService {
 	constructor() {}
-	textFields = ['grade', 'company', 'title', 'roles_and_responsibilities'];
+	textFields = ['grade', 'company', 'title'];
 	datePickerFields = ['start_date', 'end_date'];
 	checkboxFields = ['currently_studying', 'currently_working'];
 	dropdownFields = [
@@ -25,6 +25,7 @@ export class SchemaGeneratorService {
 		'grading_system',
 		'sector',
 	];
+	tagMenuFields = ['roles_and_responsibilities'];
 	phoneFields = ['mobile_number'];
 
 	generateSchema(fieldLabel: string): InputBase {
@@ -78,6 +79,20 @@ export class SchemaGeneratorService {
 				label: 'job_seeker.' + fieldLabel,
 				config: {
 					hideTopLabel: true,
+				},
+			});
+		} else if (this.tagMenuFields.includes(fieldLabel)) {
+			return new Dropdown({
+				key: fieldLabel,
+				label: 'job_seeker.' + fieldLabel,
+				value: '',
+				type: 'dropdown',
+				validation: {
+					required: true,
+				},
+				config: {
+					isTagMenu: true,
+					canClearAll: false,
 				},
 			});
 		} else {

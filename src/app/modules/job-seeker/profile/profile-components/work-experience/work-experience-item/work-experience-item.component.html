@@ -19,10 +19,8 @@
 		<div class="col-12 d-flex flex-column">
 			<span class="font-weight-bold">{{ 'job_seeker.role_and_responsibilities' | translate }}</span>
 			<ul class="mx-0 px-3">
-				<li class="mx-0 px-0">
-					<span class="text-body-color" *ngFor="let role of field.roles_and_responsibilities.split('|')">{{
-						role
-					}}</span>
+				<li *ngFor="let role of field.roles_and_responsibilities" class="text-body-color">
+					{{ role }}
 				</li>
 			</ul>
 		</div>
