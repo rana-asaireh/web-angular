@@ -11,12 +11,12 @@ export class PersonalInformationComponent extends ProfileBaseComponent {
 	schema = {
 		nationality: { existed: false, type: 'dropdown' },
 		marital_status: { existed: false, type: 'dropdown' },
+		date_of_birth: { existed: false, type: 'age', label: 'age' },
 		gender: { existed: false, type: 'dropdown' },
+		residency_id: { existed: false, type: 'text' },
 		visa_status: { existed: false, type: 'dropdown' },
 		driving_license: { existed: false, type: 'boolean' },
 		languages: { existed: false, type: 'languages' },
-		date_of_birth: { existed: false, type: 'age', label: 'age' },
-		residency_id: { existed: false, type: 'text' },
 	};
 	openModal(): void {
 		super.openModal(PersonalInformationModalComponent, 'personal_information');

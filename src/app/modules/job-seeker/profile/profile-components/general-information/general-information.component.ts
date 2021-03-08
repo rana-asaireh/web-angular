@@ -44,7 +44,6 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 		super.ngOnInit();
 		this.getProfileImage();
 		this.socialLinks();
-		this.openModal();
 	}
 	openModal(): void {
 		super.openModal(GeneralInformationModalComponent, 'general_information');

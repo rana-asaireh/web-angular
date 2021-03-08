@@ -1,7 +1,13 @@
 <div class="card light-shadow mt-2" *ngIf="sectionExisted && fields">
 	<div class="card-header d-flex justify-content-between">
 		<span class="font-weight-bold">{{ 'job_seeker.education' | translate }}</span>
-		<span class="px-2 py-1 material-icons fs-16 rounded border" (click)="openModal()">edit</span>
+		<hyr-button
+			type="button"
+			icon="edit"
+			classes="px-2 py-1 rounded border text-body"
+			[font]="'fs-16'"
+			(clicked)="openModal()"
+		></hyr-button>
 	</div>
 	<div class="card-body" *ngIf="schema.education_information">
 		<div *ngFor="let field of fields.education_information; let index = index">

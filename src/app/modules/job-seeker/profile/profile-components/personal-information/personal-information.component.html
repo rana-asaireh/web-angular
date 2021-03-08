@@ -1,10 +1,16 @@
 <div class="card light-shadow mt-2" *ngIf="sectionExisted && fields">
 	<div class="card-header d-flex justify-content-between">
 		<span class="font-weight-bold">{{ 'job_seeker.personal_information' | translate }}</span>
-		<span class="px-2 py-1 material-icons fs-16 rounded border" (click)="openModal()">edit</span>
+		<hyr-button
+			type="button"
+			icon="edit"
+			classes="px-2 py-1 rounded border text-body"
+			[font]="'fs-16'"
+			(clicked)="openModal()"
+		></hyr-button>
 	</div>
 	<div class="card-body row pb-0 fs-14">
-		<div class="col-4 d-flex flex-column mb-3" *ngFor="let field of schema | keyvalue | fieldsFilter">
+		<div class="col-4 d-flex flex-column mb-3" *ngFor="let field of schema | fieldsFilter">
 			<span class="text-body-color">{{ 'job_seeker.' + (field.value.label || field.key) | translate }}</span>
 			<span class="font-weight-bold">{{ fields[field.key] | fieldParser: field.value.type }}</span>
 		</div>
