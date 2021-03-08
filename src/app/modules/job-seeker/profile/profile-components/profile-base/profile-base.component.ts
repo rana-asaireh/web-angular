@@ -20,7 +20,7 @@ export class ProfileBaseComponent implements OnInit {
 		scrollable: true,
 		size: 'xl',
 		animation: true,
-		windowClass: 'modal-dialog-scrollable w-100',
+		windowClass: 'modal-dialog-scrollable w-100 text-capitalize',
 	};
 	sectionData = {};
 	modalContent: any;

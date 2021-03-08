@@ -84,7 +84,6 @@ export class GeneralInformationFormComponent implements OnInit {
 			hideTopLabel: false,
 			isSearchable: true,
 		},
-		options: [],
 		validation: { required: true },
 	});
 	city: InputBase<string> = new Dropdown({
@@ -183,7 +182,7 @@ export class GeneralInformationFormComponent implements OnInit {
 
 	getCountriesList(searchQuery: any = ''): void {
 		this.countriesService
-			.getCountriesList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+			.getCountriesList({ name: searchQuery?.data?.term, limit: 200 }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {
 				this.country.options = data.docs.map((item: Country, index: number) => {
 					return {
@@ -249,6 +248,8 @@ export class GeneralInformationFormComponent implements OnInit {
 			this.profileVideo = { ...this.profileVideo };
 			this.cv.value = data[cvKey];
 			this.cv = { ...this.cv };
+			console.log(this.formGroup);
+			this.generalInformationForm.get('current_country_of_residence')?.patchValue('6033bf1d67b37910938f10c2');
 		}
 	}
 
