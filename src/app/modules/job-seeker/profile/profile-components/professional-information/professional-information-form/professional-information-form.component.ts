@@ -1,5 +1,4 @@
 import { populateDropDownItem } from '@shared/utilities/drop-down-items';
-import { JobTypesService } from './../services/job-types.service';
 import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -18,6 +17,8 @@ import { EducationLevelsService } from 'src/app/modules/admin/dropdown-values/ed
 import { ExperienceLevelsService } from 'src/app/modules/admin/dropdown-values/experience-levels/experience-levels.service';
 import { FunctionalAreasService } from 'src/app/modules/admin/dropdown-values/functional-area/functional-areas.service';
 import { SectorsService } from 'src/app/modules/admin/dropdown-values/sectors/sectors.service';
+import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.service';
+import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-professional-information-form',
@@ -170,7 +171,7 @@ export class ProfessionalInformationFormComponent implements OnInit {
 		private experienceLevelsService: ExperienceLevelsService,
 		private functionalAreasService: FunctionalAreasService,
 		private educationLevelsService: EducationLevelsService,
-		private jobTypesService: JobTypesService,
+		private dropDownListService: ListService,
 		private ref: ChangeDetectorRef,
 	) {}
 
@@ -243,11 +244,13 @@ export class ProfessionalInformationFormComponent implements OnInit {
 	}
 
 	getJobTypes(): void {
-		this.jobTypesService.get().subscribe((data: any) => {
-			this.jobType.options = data.docs.map((item: JobType, index: number) => {
-				return populateDropDownItem(item, index);
+		this.dropDownListService
+			.getList(apiPaths.admin.dropdownValues.job_types, {}, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+			.subscribe((data: any) => {
+				this.jobType.options = data.docs.map((item: JobType, index: number) => {
+					return populateDropDownItem(item, index);
+				});
 			});
-		});
 	}
 	getExperienceLevelsList(searchQuery: any = ''): void {
 		this.experienceLevelsService
