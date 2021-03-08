@@ -37,7 +37,7 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 		super(modalService);
 	}
 	ngOnChanges(): void {
-		this.currentWorkExperience = this.fields?.work_experiences.find((item: any) => item.currently_working);
+		this.currentWorkExperience = this.fields?.work_experiences.find((item: any) => item.default);
 	}
 
 	ngOnInit(): void {

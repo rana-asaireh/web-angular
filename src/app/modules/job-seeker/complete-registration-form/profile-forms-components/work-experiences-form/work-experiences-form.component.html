@@ -79,7 +79,19 @@
 			>
 			</hyr-form-input>
 		</div>
-		<div class="col-12 my-2" *ngIf="checkFieldAvailable('roles_and_responsibilities')">
+		<div
+			class="col-12 my-2 d-flex justify-content-start"
+			*ngIf="checkFieldAvailable('default') && workExperiencesFormGroup(index).controls.currently_working.value"
+		>
+			<hyr-form-input
+				[input]="default"
+				[controlName]="'default'"
+				[form]="workExperiencesFormGroup(index)"
+				(checkboxUpdated)="defaultUpdated($event, index)"
+			>
+			</hyr-form-input>
+		</div>
+		<div class="col-12 h-auto my-2" *ngIf="checkFieldAvailable('roles_and_responsibilities')">
 			<hyr-form-input
 				[input]="roles"
 				[controlName]="'roles_and_responsibilities'"

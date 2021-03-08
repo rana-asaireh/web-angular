@@ -9,7 +9,10 @@
 				input.config?.isSwitch ? 'switch-checkbox switch' : ''
 			]"
 		>
-			<span class="fs-14 label" [ngClass]="input.config?.isCard ? 'px-4' : 'px-2'">
+			<span
+				class="fs-14 label"
+				[ngClass]="input.config?.isCard ? 'px-4' : input.config?.noSpacing ? 'px-2 m-0' : 'px-2'"
+			>
 				{{ input['label'] | translate }}
 			</span>
 			<input

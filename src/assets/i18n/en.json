@@ -523,7 +523,8 @@
         "linkedin_url_placeholder": "https://linkedin.com/in/",
         "facebook_url_placeholder": "https://facebook.com/",
         "twitter_url_placeholder": "https://twitter.com/",
-        "skype_placeholder": "skype id"
+        "skype_placeholder": "skype id",
+        "default": "set default"
     }
     ,
 	"others": {

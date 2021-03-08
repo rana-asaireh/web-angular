@@ -22,6 +22,7 @@ export class WorkExperienceComponent extends ProfileBaseComponent {
 				{ name: 'end_date' },
 				{ name: 'currently_working' },
 				{ name: 'roles_and_responsibilities' },
+				{ name: 'default' },
 			],
 		},
 	};

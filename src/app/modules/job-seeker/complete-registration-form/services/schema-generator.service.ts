@@ -26,6 +26,7 @@ export class SchemaGeneratorService {
 		'sector',
 	];
 	tagMenuFields = ['roles_and_responsibilities'];
+	sliderCheckbox = ['default'];
 	phoneFields = ['mobile_number'];
 
 	generateSchema(fieldLabel: string): InputBase {
@@ -79,6 +80,17 @@ export class SchemaGeneratorService {
 				label: 'job_seeker.' + fieldLabel,
 				config: {
 					hideTopLabel: true,
+				},
+			});
+		} else if (this.sliderCheckbox.includes(fieldLabel)) {
+			return new Checkbox({
+				key: fieldLabel,
+				value: false,
+				label: 'job_seeker.' + fieldLabel,
+				config: {
+					hideTopLabel: true,
+					isSwitch: true,
+					noSpacing: true,
 				},
 			});
 		} else if (this.tagMenuFields.includes(fieldLabel)) {
