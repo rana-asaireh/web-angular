@@ -91,7 +91,7 @@ export class CompleteRegistrationFormService {
 									);
 								} else if (field.name === 'mobile_number') {
 									formGroup.value[section.label][field.name] =
-										formGroup.value[section.label][field.name]?.internationalNumber;
+										formGroup.value[section.label][field.name];
 								}
 
 								return { [field.name]: formGroup.value[section.label][field.name] };

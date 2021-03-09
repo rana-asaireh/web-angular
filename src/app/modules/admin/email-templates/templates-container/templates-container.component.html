@@ -1,10 +1,11 @@
-<div class="h-100 bg-white light-shadow">
+<div class="bg-white light-shadow">
 	<header class="page-head">
 		<span>{{ 'settings.email_templates.email_templates' | translate }}</span>
 	</header>
 	<div class="row no-gutters justify-content-between h-100" *ngIf="mode === 'edit'">
 		<div class="col-md-4 border-right">
 			<hyr-email-templates-side-menu
+				[emailTemplateItemDetails]="selectedEmailData"
 				[emailTemplatesList]="emailTemplatesList"
 				(showEmailClicked)="showEmailTemplate($event)"
 			>

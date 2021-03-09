@@ -215,6 +215,10 @@ export const apiPaths = {
 		professionalInformation: `${environment.apiPath}/job-seeker/professional-information/`,
 		personalInformation: `${environment.apiPath}/job-seeker/personal-information/`,
 		generalInformation: `${environment.apiPath}/job-seeker/general-information/`,
+		jobPost: environment.apiPath + '/job-post/published',
+		jobDetails: environment.apiPath + '/job-post/{id}',
+		changePassword: environment.apiPath + '/job-seeker/change-password',
+		filterJobs: environment.apiPath + '/job-post/published/?',
 	},
 	files: {
 		upload: environment.apiPath + '/files/',

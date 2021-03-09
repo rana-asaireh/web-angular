@@ -1,9 +1,11 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { CategoriesService } from '../select-category/categories.service';
-import { ALERT_TYPES } from '@shared/components/alert/alert.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { StandardEvaluationFormComponent } from '../../standard-evaluation/standard-evaluation-form/standard-evaluation-form.component';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TranslateService } from '@ngx-translate/core';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-submit-evaluation-form',
@@ -14,16 +16,18 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 	formGroup: FormGroup = new FormGroup({});
 	@Output() formSubmitted = new EventEmitter<any>();
 	criteriaFormsList = { name: '', categories: [] as any };
-	alertType = ALERT_TYPES.SUCCESS;
 	@Input() isLoading = false;
-	@Input() errorMsg = '';
-	@Input() successMsg = '';
 	@Input() action = 'create';
 	@Input() evaluationFormDetails = { name: '', categories: [] };
 	categoriesList = [];
 	criteriaNamesList: string[];
 
-	constructor(private categoriesService: CategoriesService, public modalService: NgbModal) {
+	constructor(
+		private categoriesService: CategoriesService,
+		public modalService: NgbModal,
+		private toastService: ToastService,
+		private translate: TranslateService,
+	) {
 		this.criteriaNamesList = [];
 	}
 
@@ -127,15 +131,33 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 		return { msg: 'totalShouldBeEqual100' };
 	}
 
-	onSubmit(): void {
-		this.errorMsg = '';
-		this.successMsg = '';
+	checkInnerWeightsCount(): boolean {
+		for (const [key] of Object.entries(this.formGroup.value.criteriaForms)) {
+			let totalInnerWeight = 0;
+			for (const criteria of this.formGroup.value.criteriaForms[key].criterias) {
+				totalInnerWeight += Number(criteria.weight);
+			}
 
-		if (this.generateEvaluationFormPayload().msg === 'totalShouldBeEqual100') {
-			this.alertType = ALERT_TYPES.ERROR;
-			this.errorMsg = 'settings.evaluation_form.total_weight_should_equal_100';
+			if (totalInnerWeight !== 100) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	onSubmit(): void {
+		if (!this.checkInnerWeightsCount()) {
+			this.toastService.show(this.translate.instant('settings.evaluation_form.inner_weights_should_equal_100'), {
+				classname: 'bg-danger text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+			return;
+		} else if (this.generateEvaluationFormPayload().msg === 'totalShouldBeEqual100') {
+			this.toastService.show(this.translate.instant('settings.evaluation_form.total_weight_should_equal_100'), {
+				classname: 'bg-danger text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
 		} else {
-			this.alertType = ALERT_TYPES.SUCCESS;
 			this.formSubmitted.emit(this.generateEvaluationFormPayload());
 		}
 	}

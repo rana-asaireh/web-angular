@@ -9,7 +9,13 @@ import { EmailTemplate } from '@shared/models/email-templates';
 export class SideMenuComponent implements OnInit, OnChanges {
 	@Input() emailTemplatesList: any;
 	@Output() showEmailClicked = new EventEmitter<any>();
-
+	@Input() emailTemplateItemDetails: EmailTemplate = {
+		_id: '',
+		content: '',
+		name: '',
+		subject: '',
+		variables: [],
+	};
 	constructor() {}
 
 	ngOnInit(): void {}

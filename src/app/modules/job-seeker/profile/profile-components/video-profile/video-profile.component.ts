@@ -1,4 +1,4 @@
-import { ProfileBaseComponent } from './../profile-base/profile-base.component';
+import { ProfileBaseComponent } from '../profile-base/profile-base.component';
 import { Component, OnInit } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { ProfileService } from '../../services/profile.service';
