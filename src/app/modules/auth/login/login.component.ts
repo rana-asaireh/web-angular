@@ -58,7 +58,7 @@ export class LoginComponent implements OnInit {
 						break;
 					case 'Jobseeker':
 						if (this.currentUserService.isProfileCompleted()) {
-							this.router.navigate(['/job-seeker/jobs']);
+							this.router.navigate(['/job-seeker/profile']);
 						} else {
 							this.router.navigate(['/job-seeker']);
 						}

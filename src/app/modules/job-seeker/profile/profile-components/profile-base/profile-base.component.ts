@@ -1,7 +1,6 @@
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Profile } from '@shared/models/profile.model';
-import { checkSectionIfExisted } from '@shared/utilities/profile-section';
 
 @Component({
 	selector: 'hyr-profile-base',
@@ -27,7 +26,16 @@ export class ProfileBaseComponent implements OnInit {
 	constructor(public modalService: NgbModal) {}
 
 	ngOnInit(): void {
-		[this.sectionExisted, this.schema] = checkSectionIfExisted(this.schema, this.fields);
+		[this.sectionExisted, this.schema] = this.checkSectionIfExisted(this.schema, this.fields);
+	}
+
+	checkSectionIfExisted(schema: any, fields: any): any[] {
+		let sectionExisted = false;
+		Object.keys(schema).map((key: any) => {
+			schema[key].existed = fields && key in fields;
+			sectionExisted = sectionExisted || schema[key].existed;
+		});
+		return [sectionExisted, schema];
 	}
 
 	openModal(content: any, type: string, fields: any[] = []): void {
