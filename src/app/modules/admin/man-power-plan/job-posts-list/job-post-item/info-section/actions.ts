@@ -23,7 +23,7 @@ export class Actions {
 		{ key: 'put_on_hold', label: 'man_power_plan.put_on_hold', roles: ['hiring_manager'] },
 		{ key: 'cancel_job', label: 'man_power_plan.cancel_job', roles: ['hiring_manager'] },
 		{ key: 'close_job', label: 'man_power_plan.close_job', roles: ['hiring_manager'] },
-		{ key: 'open_job', label: 'man_power_plan.open_job', roles: ['hiring_manager'] },
+		{ key: 're_open_job', label: 'man_power_plan.open_job', roles: ['hiring_manager'] },
 		{ key: 'publish_job', label: 'man_power_plan.publish_job', roles: ['recruiter'] },
 	];
 
@@ -93,12 +93,12 @@ export class Actions {
 		} else if (status === 'Published - Expired') {
 			// close, cancel, open
 			filteredActions = this.actions.filter(action => {
-				return action.key === 'close_job' || action.key === 'cancel_job' || action.key === 'open_job';
+				return action.key === 'cancel_job' || action.key === 're_open_job';
 			});
 		} else if (status === 'Published - On Hold') {
-			// close, cancel, open
+			// cancel, open
 			filteredActions = this.actions.filter(action => {
-				return action.key === 'close_job' || action.key === 'cancel_job' || action.key === 'open_job';
+				return action.key === 'cancel_job' || action.key === 're_open_job';
 			});
 		} else if (status === 'Published - Cancelled') {
 			// no action is allowed

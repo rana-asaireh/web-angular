@@ -28,9 +28,9 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 	styleUrls: ['./published-post-wrapper.component.scss'],
 })
 export class PublishedPostWrapperComponent implements OnInit {
-	jobPosts = [];
+	jobPostsList: any = {};
 	filterSections: any[] = [];
-	pagination: Pagination = PAGINATION_INITIALS;
+	pagination: Pagination = { ...PAGINATION_INITIALS };
 	postCount = 0;
 	statuses: any;
 	userOrgStructures: OrgStructure[] = [];
@@ -60,7 +60,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 			.getJobPosts({ page: this.pagination.page, params: [{ name: 'published', value: true }] })
 			.subscribe(
 				(data: any) => {
-					this.jobPosts = data.docs;
+					this.jobPostsList = data;
 					this.postCount = data.totalDocs;
 					this.setPagination(data.page, data.totalDocs, data.limit);
 				},

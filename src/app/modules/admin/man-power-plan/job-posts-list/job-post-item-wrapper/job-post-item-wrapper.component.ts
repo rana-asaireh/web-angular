@@ -28,8 +28,8 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	@Output() deleteJobPostItem: EventEmitter<JobPost> = new EventEmitter();
 
 	private reloadSubscription: Subscription | undefined;
-	jobPosts: JobPost[] = [];
-	pagination: Pagination = PAGINATION_INITIALS;
+	jobPostList: any = {};
+	pagination: Pagination = { ...PAGINATION_INITIALS };
 	form: FormGroup = new FormGroup({});
 	postsFormGroup: FormGroup = new FormGroup({});
 	orgStructDropdown: any;
@@ -142,7 +142,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		}
 		this.jobPostListService.getJobPosts({ page: this.pagination.page, params: this.params }).subscribe(
 			(data: any) => {
-				this.jobPosts = data.docs;
+				this.jobPostList = data;
 				this.setPagination(data.page, data.totalDocs, data.limit);
 			},
 			(error: any) => {

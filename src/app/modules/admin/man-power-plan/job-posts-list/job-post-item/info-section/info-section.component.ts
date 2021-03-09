@@ -95,7 +95,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 
 	// preform an action on job post like: approve, publish or cancel
 	actOnJob(action: string, reason?: string): void {
-		this.jobPostListService.performAction(this.jobPost._id, action, reason).subscribe(
+		this.jobPostListService.performAction(this.jobPost._id, action, { reason }).subscribe(
 			data => {
 				this.jobPost = data;
 				this.jobPostUpdated.emit(data._id);

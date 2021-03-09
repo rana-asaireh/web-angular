@@ -1,5 +1,5 @@
-import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { Component, Input, OnInit, Output, EventEmitter, ViewChild } from '@angular/core';
+import { FormGroup, Validators } from '@angular/forms';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
@@ -12,6 +12,8 @@ import { JobPostSubmitComponent } from '../../job-post-submit/job-post-submit.co
 import { ActivatedRoute, Router } from '@angular/router';
 import { Actions } from '../../job-post-item/info-section/actions';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
+import { formatDate } from '@angular/common';
 
 @Component({
 	selector: 'hyr-published-post-item',
@@ -22,6 +24,7 @@ export class PublishedPostItemComponent implements OnInit {
 	@Input() jobPost!: JobPost;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() deleteJobPostItem: EventEmitter<JobPost> = new EventEmitter();
+	@ViewChild('expiryDateModal') expiryDateModal: any;
 	selectCheckbox: any = {};
 	admin!: User;
 	status = '';
@@ -29,6 +32,16 @@ export class PublishedPostItemComponent implements OnInit {
 	id = '';
 	actionsObj!: Actions;
 	actions: any[] = [];
+	expiryDateForm: FormGroup = new FormGroup({});
+	expiryDate = new Datepicker({
+		key: 'expiryDate',
+		label: 'man_power_plan.to',
+		placeholder: 'man_power_plan.to',
+		validation: {},
+		config: {
+			hideTopLabel: true,
+		},
+	});
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -144,8 +157,9 @@ export class PublishedPostItemComponent implements OnInit {
 		});
 	}
 
-	performAction(action: any): void {
-		this.jobPostListService.performAction(this.jobPost._id, action.key).subscribe(
+	// preform an action on job post like: approve, publish or cancel
+	actOnJob(action: string, expiryDate?: string): void {
+		this.jobPostListService.performAction(this.jobPost._id, action, { expiry_date: expiryDate }).subscribe(
 			() => {
 				this.loadJobPost();
 			},
@@ -156,5 +170,46 @@ export class PublishedPostItemComponent implements OnInit {
 				});
 			},
 		);
+	}
+
+	performAction(action: any): void {
+		if (action.key === 're_open_job') {
+			this.openExpiryDateModal();
+		} else {
+			this.actOnJob(action.key);
+		}
+	}
+
+	openExpiryDateModal(): void {
+		this.initExpiryDateForm();
+		this.modalService.open(this.expiryDateModal, { ariaLabelledBy: 'modal-basic-title' }).result.then(
+			() => {
+				const value = this.expiryDateForm.value.expiryDate;
+				const date = new Date(value.year, value.month - 1, value.day);
+				const formattedDate = formatDate(date, 'yyyy-MM-dd', 'en-US');
+				this.actOnJob('re_open_job', formattedDate);
+			},
+			() => {},
+		);
+	}
+
+	initExpiryDateForm(): void {
+		const oldExpiryDate = new Date(this.jobPost.extra_details?.expiry_date || '');
+		const today = new Date();
+		let maxDate: any;
+		const minValue: any = {};
+		if (oldExpiryDate > today) {
+			maxDate = oldExpiryDate;
+		} else {
+			maxDate = today;
+		}
+		minValue.day = maxDate.getDate();
+		minValue.month = maxDate.getMonth() + 1;
+		minValue.year = maxDate.getFullYear();
+
+		this.expiryDateForm = new FormGroup({});
+		this.expiryDateForm.addControl('expiryDate', this.inputsGenerator.generateFormControl(this.expiryDate));
+		this.expiryDateForm.controls.expiryDate.setValidators(Validators.min(minValue));
+		this.expiryDateForm.controls.expiryDate.setValue(minValue);
 	}
 }
