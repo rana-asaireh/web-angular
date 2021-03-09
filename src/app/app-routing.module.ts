@@ -50,6 +50,13 @@ const routes: Routes = [
 				loadChildren: () =>
 					import('./modules/admin/man-power-plan/man-power-plan.module').then(m => m.ManPowerPlanModule),
 			},
+			{
+				path: 'talent-acquisition',
+				loadChildren: () =>
+					import('./modules/admin/talent-acquisition/talent-acquisition.module').then(
+						m => m.TalentAcquisitionModule,
+					),
+			},
 		],
 	},
 	{
