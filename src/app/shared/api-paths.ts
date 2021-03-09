@@ -207,6 +207,10 @@ export const apiPaths = {
 		getCompleteSignupValues: environment.apiPath + '/job-seeker/data',
 		submitProfileStepData: environment.apiPath + '/job-seeker/complete-registration/',
 		profile: environment.apiPath + '/job-seeker/profile/',
+		jobPost: environment.apiPath + '/job-post/published',
+		jobDetails: environment.apiPath + '/job-post/{id}',
+		changePassword: environment.apiPath + '/job-seeker/change-password',
+		filterJobs: environment.apiPath + '/job-post/published/?',
 	},
 	files: {
 		upload: environment.apiPath + '/files/',

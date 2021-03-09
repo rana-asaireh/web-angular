@@ -97,7 +97,7 @@ export class AuthService {
 	 * @return Observable
 	 */
 	confirmAccount(confirmationToken: string): Observable<any> {
-		return this.http.get(apiPaths.auth.confirmation.replace('{id}', confirmationToken));
+		return this.http.put(apiPaths.auth.confirmation.replace('{id}', confirmationToken), {});
 	}
 
 	/**

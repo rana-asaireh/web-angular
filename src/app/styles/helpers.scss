@@ -59,6 +59,9 @@ ngb-pagination {
 .bg-light {
 	background-color: $light;
 }
+.bg-light-blue {
+	background-color: $light-blue;
+}
 .cursor-pointer {
 	cursor: pointer;
 }
@@ -109,4 +112,14 @@ ngb-pagination {
 
 .iti--allow-dropdown {
 	width: 100%;
+}
+
+.no-results-msg {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-direction: column;
+	min-height: 350px;
+	font-weight: bold;
+	font-size: 18px;
 }

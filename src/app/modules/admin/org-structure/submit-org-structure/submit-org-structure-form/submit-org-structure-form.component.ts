@@ -5,7 +5,6 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 import { OrgStructure } from '@shared/models/org-structure';
-import { ALERT_TYPES } from '@shared/components/alert/alert.component';
 
 @Component({
 	selector: 'hyr-submit-org-structure-form',
@@ -15,10 +14,7 @@ import { ALERT_TYPES } from '@shared/components/alert/alert.component';
 export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 	formGroup: FormGroup = new FormGroup({});
 	@Output() formSubmitted = new EventEmitter<any>();
-	@Input() alertType = ALERT_TYPES.ERROR;
 	@Input() isLoading = false;
-	@Input() errorMsg = '';
-	@Input() successMsg = '';
 	@Input() action = 'create';
 	@Input() orgItemDetails: OrgStructure = {
 		name: '',

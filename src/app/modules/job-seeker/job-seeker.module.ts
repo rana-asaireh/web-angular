@@ -36,6 +36,7 @@ import { PreviousEmployeeFormComponent } from './complete-registration-form/prof
 import { PersonalInformationFormComponent } from './complete-registration-form/profile-forms-components/personal-information-form/personal-information-form.component';
 import { HighestEducationFormComponent } from './complete-registration-form/profile-forms-components/highest-education-form/highest-education-form.component';
 import { VisualInformationFormComponent } from './complete-registration-form/profile-forms-components/visual-information-form/visual-information-form.component';
+import { NgbNavModule } from '@ng-bootstrap/ng-bootstrap';
 import { FieldsFilterPipe } from './profile/pipe/fields-filter.pipe';
 import { FieldParserPipe } from './profile/pipe/field-parser.pipe';
 
@@ -74,7 +75,7 @@ import { FieldParserPipe } from './profile/pipe/field-parser.pipe';
 		FieldsFilterPipe,
 		FieldParserPipe,
 	],
-	imports: [CommonModule, JobSeekerRoutingModule, SharedModule, ReactiveFormsModule, NgbModule],
+	imports: [CommonModule, JobSeekerRoutingModule, SharedModule, ReactiveFormsModule, NgbNavModule, NgbModule],
 	providers: [AgePipe],
 })
 export class JobSeekerModule {}

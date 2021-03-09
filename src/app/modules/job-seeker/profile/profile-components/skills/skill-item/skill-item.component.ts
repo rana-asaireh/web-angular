@@ -1,4 +1,4 @@
-import { ProfileSkill } from './../../../../../../shared/models/profile.model';
+import { ProfileSkill } from '@shared/models/profile.model';
 import { Component, Input, OnInit } from '@angular/core';
 
 @Component({
