@@ -11,14 +11,15 @@ export class JobPostPrettyStatusComponent implements OnInit, OnChanges {
 	statusClass = '';
 
 	constructor() {}
+
+	ngOnInit(): void {
+		this.styleStatus();
+	}
+
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.status) {
 			this.styleStatus();
 		}
-	}
-
-	ngOnInit(): void {
-		this.styleStatus();
 	}
 
 	styleStatus(): void {

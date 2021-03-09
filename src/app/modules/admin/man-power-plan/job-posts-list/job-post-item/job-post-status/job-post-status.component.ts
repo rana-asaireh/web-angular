@@ -11,14 +11,15 @@ export class JobPostStatusComponent implements OnInit, OnChanges {
 	@Input() hideTopLabel = false;
 	approvers: any[] = [];
 	constructor() {}
+
+	ngOnInit(): void {
+		this.initApproverArr();
+	}
+
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.jobPost) {
 			this.initApproverArr();
 		}
-	}
-
-	ngOnInit(): void {
-		this.initApproverArr();
 	}
 
 	initApproverArr(): void {

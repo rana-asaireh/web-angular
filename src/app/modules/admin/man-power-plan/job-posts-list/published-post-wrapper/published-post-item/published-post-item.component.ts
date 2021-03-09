@@ -50,7 +50,6 @@ export class PublishedPostItemComponent implements OnInit {
 			config: {
 				hideTopLabel: true,
 				classes: 'text-headings fs-14',
-				isCard: false,
 			},
 		});
 		this.form.addControl('select', this.inputsGenerator.generateFormControl(this.selectCheckbox));

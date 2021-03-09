@@ -46,7 +46,7 @@ export class JobPostItemComponent implements OnInit {
 	jobPostUpdate(id: string): void {
 		// this.jobPostUpdated.emit();
 		this.jobPostListService.getJobPostById(id).subscribe(
-			(data: any) => {
+			data => {
 				this.jobPost = data;
 			},
 			(error: any) => {

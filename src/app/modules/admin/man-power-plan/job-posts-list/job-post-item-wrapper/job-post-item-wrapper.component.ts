@@ -98,12 +98,6 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		}
 	}
 
-	ngOnDestroy(): void {
-		if (this.events !== undefined && this.reloadSubscription !== undefined) {
-			this.reloadSubscription.unsubscribe();
-		}
-	}
-
 	loadUserOrgStructures(): void {
 		this.orgStructureService.getCurrentUserOrgStructures().subscribe(
 			(data: any) => {
@@ -325,5 +319,11 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 
 	jobPostUpdated(): void {
 		this.loadPosts();
+	}
+
+	ngOnDestroy(): void {
+		if (this.events !== undefined && this.reloadSubscription !== undefined) {
+			this.reloadSubscription.unsubscribe();
+		}
 	}
 }

@@ -18,7 +18,6 @@ import { OrgStructureService } from '../../../org-structure/service/org-structur
 import { OrgStructure } from '@shared/models/org-structure';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { catchError } from 'rxjs/operators';
-import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { FormGroup } from '@angular/forms';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -35,7 +34,6 @@ export class PublishedPostWrapperComponent implements OnInit {
 	postCount = 0;
 	statuses: any;
 	userOrgStructures: OrgStructure[] = [];
-	orgStructDropdown: Dropdown<{}> | null = null;
 	form: FormGroup = new FormGroup({});
 
 	constructor(
