@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { Stage } from '@shared/models/stage';
 
 @Component({
 	selector: 'hyr-stages-list',
@@ -8,7 +9,7 @@ import { Component, Input, OnInit } from '@angular/core';
 export class StagesListComponent implements OnInit {
 	constructor() {}
 
-	@Input() stagesList = [];
+	@Input() stagesList: Stage[] = [];
 
 	ngOnInit(): void {}
 }
