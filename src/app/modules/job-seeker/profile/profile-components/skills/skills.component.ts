@@ -1,4 +1,5 @@
-import { ProfileBaseComponent } from '../profile-base/profile-base.component';
+import { SkillsModalComponent } from './skills-modal/skills-modal.component';
+import { ProfileBaseComponent } from './../profile-base/profile-base.component';
 import { Component } from '@angular/core';
 
 @Component({
@@ -10,4 +11,8 @@ export class SkillsComponent extends ProfileBaseComponent {
 	schema = {
 		skills: { existed: false, type: 'skills' },
 	};
+
+	openModal(): void {
+		super.openModal(SkillsModalComponent, 'skills');
+	}
 }

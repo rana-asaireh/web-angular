@@ -14,6 +14,7 @@ export class VisualInformationFormComponent implements OnInit, OnChanges {
 	fieldsList = [];
 	@Input() fields: any;
 	@Input() sectionFormData: any;
+	@Input() fullWidth = false;
 	profilePhoto: InputBase<string> = new FileUpload({
 		key: 'profile_picture',
 		label: '',

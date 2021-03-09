@@ -1,4 +1,5 @@
-import { ProfileBaseComponent } from '../profile-base/profile-base.component';
+import { TagsModalComponent } from './tags-modal/tags-modal.component';
+import { ProfileBaseComponent } from './../profile-base/profile-base.component';
 import { Component } from '@angular/core';
 
 @Component({
@@ -10,4 +11,7 @@ export class TagsComponent extends ProfileBaseComponent {
 	schema = {
 		tags: { existed: false, type: 'tags' },
 	};
+	openModal(): void {
+		super.openModal(TagsModalComponent, 'tags');
+	}
 }
