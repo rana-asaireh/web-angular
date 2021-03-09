@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { JobPostListService } from '../job-post-list.service';
 import { Pagination } from 'src/app/shared/models/pagination.model';
 import { DROPDOWN_VALUES_SECTION_TYPES, getPaginationInitials } from 'src/app/shared/constants';
@@ -28,6 +28,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 	styleUrls: ['./published-post-wrapper.component.scss'],
 })
 export class PublishedPostWrapperComponent implements OnInit {
+	@Input() events: Observable<void> | undefined;
 	jobPosts = [];
 	filterSections: any[] = [];
 	pagination: Pagination = getPaginationInitials();
@@ -35,6 +36,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 	statuses: any;
 	userOrgStructures: OrgStructure[] = [];
 	form: FormGroup = new FormGroup({});
+	reloadSubscription: any;
 
 	constructor(
 		private jobPostListService: JobPostListService,
@@ -53,6 +55,9 @@ export class PublishedPostWrapperComponent implements OnInit {
 	ngOnInit(): void {
 		this.loadPublishedPosts();
 		this.loadFiltersData();
+		if (this.events) {
+			this.reloadSubscription = this.events?.subscribe(() => this.loadPublishedPosts());
+		}
 	}
 
 	loadPublishedPosts(): void {

@@ -12,7 +12,6 @@ import { ReasonForRejectionComponent } from '../../reason-for-rejection/reason-f
 import { FormGroup } from '@angular/forms';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
-import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-info-section',
@@ -24,6 +23,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	@Input() received = false;
 	@Input() showActions = true;
 	@Input() jobPost!: JobPost;
+	@Input() websiteSettings: any = null;
 	@Output() jobPostUpdated = new EventEmitter<any>();
 	recruiterStr = '';
 	hiringMgrStr = '';
@@ -39,7 +39,6 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		private router: Router,
 		private modalService: NgbModal,
 		private translate: TranslateService,
-		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -65,10 +64,8 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		}
 	}
 
-	getCurrency(): void {
-		this.websiteSettingsService.getWebsiteSettings().subscribe((data: any) => {
-			this.currency = data.default_currency;
-		});
+	getCurrency(): string {
+		return this.websiteSettings?.default_currency;
 	}
 
 	formatRecruiterStr(): void {

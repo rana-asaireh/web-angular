@@ -14,6 +14,7 @@ import { Checkbox } from '@shared/components/form-inputs/components/checkbox/che
 import { Observable, Subscription } from 'rxjs';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { yearMonthDay } from '@shared/utilities/dates';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-job-post-item-wrapper',
@@ -73,6 +74,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 			classes: 'bg-white',
 		},
 	});
+	websiteSettings: any;
 
 	constructor(
 		private jobPostListService: JobPostListService,
@@ -81,6 +83,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		private inputsGenerator: InputsGeneratorService,
 		private translate: TranslateService,
 		private ref: ChangeDetectorRef,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
@@ -96,6 +99,10 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		if (this.events !== undefined) {
 			this.reloadSubscription = this.events.subscribe(() => this.loadPosts());
 		}
+
+		this.websiteSettingsService.getWebsiteSettings().subscribe((data: any) => {
+			this.websiteSettings = data;
+		});
 	}
 
 	loadUserOrgStructures(): void {

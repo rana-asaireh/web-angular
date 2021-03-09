@@ -8,7 +8,7 @@
 				<hyr-job-post-item-wrapper
 					[type]="'budgeted_vacancies'"
 					(addBudgetedVacanciesClicked)="openJobPostSubmit()"
-					[events]="reloadPostsSubject.asObservable()"
+					[events]="reloadBudgetedVacanciesPostsSubject.asObservable()"
 					(editJobPostItem)="openJobPostSubmit($event._id)"
 					(deleteJobPostItem)="deleteJobPostItem($event._id)"
 				></hyr-job-post-item-wrapper>
@@ -21,7 +21,7 @@
 			<ng-template ngbNavContent>
 				<hyr-job-post-item-wrapper
 					[type]="'job_requisitions'"
-					[events]="reloadPostsSubject.asObservable()"
+					[events]="reloadJobRequisitionsPostsSubject.asObservable()"
 				></hyr-job-post-item-wrapper>
 			</ng-template>
 		</li>
@@ -30,7 +30,9 @@
 				{{ 'man_power_plan.published_jobs' | translate }}
 			</a>
 			<ng-template ngbNavContent>
-				<hyr-published-post-wrapper></hyr-published-post-wrapper>
+				<hyr-published-post-wrapper
+					[events]="reloadPublishedPostsSubject.asObservable()"
+				></hyr-published-post-wrapper>
 			</ng-template>
 		</li>
 	</ul>

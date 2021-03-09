@@ -26,7 +26,9 @@ export class JobPostsListComponent implements OnInit {
 	userOrgStructures: OrgStructure[] = [];
 	form: FormGroup = new FormGroup({});
 	jopPostModalReference: NgbModalRef | null = null;
-	reloadPostsSubject: Subject<void> = new Subject<void>();
+	reloadBudgetedVacanciesPostsSubject: Subject<void> = new Subject<void>();
+	reloadJobRequisitionsPostsSubject: Subject<void> = new Subject<void>();
+	reloadPublishedPostsSubject: Subject<void> = new Subject<void>();
 
 	constructor(
 		private modalService: NgbModal,
@@ -76,7 +78,7 @@ export class JobPostsListComponent implements OnInit {
 
 		this.jobPostModalReference.result.then(
 			() => {
-				this.reloadPosts();
+				this.reloadAllTabsPosts();
 				// clear rout parmas, as the popup is no longer open
 				this.clearRouteParameters('jop-post-popup');
 			},
@@ -103,7 +105,7 @@ export class JobPostsListComponent implements OnInit {
 							classname: 'bg-success text-light',
 							delay: TOAST_DEFAULT_DELAY,
 						});
-						this.reloadPosts();
+						this.reloadAllTabsPosts();
 					},
 					error => {
 						this.toastService.show(error?.error?.message, {
@@ -131,12 +133,13 @@ export class JobPostsListComponent implements OnInit {
 		});
 	}
 
-	reloadPosts(): void {
-		this.reloadPostsSubject.next(); // reload job posts in hyr-job-post-item-wrapper component
+	reloadAllTabsPosts(): void {
+		this.reloadBudgetedVacanciesPostsSubject.next(); // reload job posts in budgeted tab
+		this.reloadJobRequisitionsPostsSubject.next(); // reload job posts in requisitions tab
+		this.reloadPublishedPostsSubject.next(); // reload job posts in published tabs
 	}
 
 	changeTab(tabId: string): void {
 		this.activeTab = tabId;
-		this.reloadPosts();
 	}
 }
