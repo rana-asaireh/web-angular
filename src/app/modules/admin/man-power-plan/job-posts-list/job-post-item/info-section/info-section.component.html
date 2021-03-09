@@ -22,16 +22,18 @@
 			*ngIf="jobPost.extra_details"
 			class="fixed-rectangle primary-border mr-2 d-flex flex-column justify-content-center align-items-center"
 		>
-			<div class="font-weight-bold">
-				{{
-					(jobPost.extra_details.expected_monthly_salary_from | number) +
-						' - ' +
-						(jobPost.extra_details.expected_monthly_salary_to | number)
-				}}
+			<div class="d-flex">
+				<span class="mr-2">{{ websiteSettings?.default_currency }}</span>
+				<div class="font-weight-bold">
+					{{
+						jobPost.extra_details.expected_monthly_salary_from +
+							' - ' +
+							jobPost.extra_details.expected_monthly_salary_to
+					}}
+				</div>
 			</div>
 			<div class="text-headings opacity-4">
 				<span class="mr-1">{{ 'man_power_plan.budget' | translate }}</span>
-				<span>{{ currency }}</span>
 			</div>
 		</div>
 

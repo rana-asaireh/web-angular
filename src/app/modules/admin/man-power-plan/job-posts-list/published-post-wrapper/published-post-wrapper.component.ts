@@ -21,6 +21,7 @@ import { catchError } from 'rxjs/operators';
 import { FormGroup } from '@angular/forms';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { yearMonthDay } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-published-post-wrapper',
@@ -33,7 +34,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 	filterSections: any[] = [];
 	pagination: Pagination = getPaginationInitials();
 	postCount = 0;
-	statuses: any;
+	statuses: any[] = [];
 	userOrgStructures: OrgStructure[] = [];
 	form: FormGroup = new FormGroup({});
 	reloadSubscription: any;
@@ -60,9 +61,9 @@ export class PublishedPostWrapperComponent implements OnInit {
 		}
 	}
 
-	loadPublishedPosts(): void {
+	loadPublishedPosts(params = []): void {
 		this.jobPostListService
-			.getJobPosts({ page: this.pagination.page, params: [{ name: 'published', value: true }] })
+			.getJobPosts({ page: this.pagination.page, params: [...params, { name: 'published', value: true }] })
 			.subscribe(
 				(data: any) => {
 					this.jobPostsList = data;
@@ -94,7 +95,66 @@ export class PublishedPostWrapperComponent implements OnInit {
 	}
 
 	filterFormSubmitted(event: any): void {
-		console.log(event);
+		const filterFormValue = event.formGroupValue ? event.formGroupValue : event;
+		const filterArray = [] as any;
+		// add name filter
+		filterArray.push({ name: 'name', value: filterFormValue.query });
+		// add date filter
+		if (filterFormValue.datePublished) {
+			if (filterFormValue.datePublished.dateFrom) {
+				filterArray.push({
+					name: 'published_from',
+					value: filterFormValue.datePublished.dateFrom
+						? yearMonthDay(filterFormValue.datePublished.dateFrom)
+						: undefined,
+				});
+			}
+			if (filterFormValue.datePublished.dateTo) {
+				filterArray.push({
+					name: 'published_to',
+					value: filterFormValue.datePublished.dateTo
+						? yearMonthDay(filterFormValue.datePublished.dateTo)
+						: undefined,
+				});
+			}
+		}
+		// add selected sections
+		this.addSelectedSection(filterFormValue, filterArray, 'status', 'statuses');
+		this.addSelectedSection(filterFormValue, filterArray, 'sectors', 'sectors');
+		this.addSelectedSection(filterFormValue, filterArray, 'functionalAreas', 'functional_areas');
+		this.addSelectedSection(filterFormValue, filterArray, 'byUsers', 'by_users');
+		this.addSelectedSection(filterFormValue, filterArray, 'jobTypes', 'job_types');
+		this.addSelectedSection(filterFormValue, filterArray, 'orgStructures', 'org_structures');
+		// add selected units
+		const orgStructures = Object.keys(filterFormValue.orgStructures);
+		// now, loop through selected org and add there levels
+		for (const key of orgStructures) {
+			const selectedOrgStructure = this.userOrgStructures.find(orgStructure => {
+				return orgStructure._id === key && filterFormValue.orgStructures[key];
+			});
+			// now we need to loop through the levels
+			if (selectedOrgStructure) {
+				selectedOrgStructure.levels.forEach(level => {
+					this.addSelectedSection(filterFormValue, filterArray, level._id, 'units');
+				});
+			}
+		}
+		this.loadPublishedPosts(filterArray);
+	}
+	addSelectedSection(
+		filterFormValue: any,
+		filtersArray: any[],
+		sectionName: string,
+		backEndFilterName: string,
+	): void {
+		const selectAll = filterFormValue['selectAll' + sectionName];
+		if (!selectAll) {
+			Object.keys(filterFormValue[sectionName]).forEach(key => {
+				if (filterFormValue[sectionName][key]) {
+					filtersArray.push({ name: backEndFilterName, value: key });
+				}
+			});
+		}
 	}
 
 	filterChanged({ section, formGroupValue }: any): void {
@@ -142,6 +202,8 @@ export class PublishedPostWrapperComponent implements OnInit {
 				});
 			}
 		}
+
+		this.filterFormSubmitted(formGroupValue);
 	}
 
 	orgStructureSelectionChange(event: any): void {

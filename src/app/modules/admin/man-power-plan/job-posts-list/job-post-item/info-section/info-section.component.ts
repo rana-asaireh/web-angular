@@ -49,7 +49,6 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	}
 
 	ngOnInit(): void {
-		this.getCurrency();
 		this.actionsObj = new Actions(this.currentUserService);
 		this.actionsObj.getActions();
 		this.init();
@@ -62,10 +61,6 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		} else {
 			this.actions = this.actionsObj.filterActions(this.status);
 		}
-	}
-
-	getCurrency(): string {
-		return this.websiteSettings?.default_currency;
 	}
 
 	formatRecruiterStr(): void {
