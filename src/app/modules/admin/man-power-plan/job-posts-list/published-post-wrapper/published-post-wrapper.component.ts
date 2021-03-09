@@ -1,7 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { JobPostListService } from '../job-post-list.service';
 import { Pagination } from 'src/app/shared/models/pagination.model';
-import { DROPDOWN_VALUES_SECTION_TYPES, PAGINATION_INITIALS } from 'src/app/shared/constants';
+import { DROPDOWN_VALUES_SECTION_TYPES, getPaginationInitials } from 'src/app/shared/constants';
 import { ToastService } from 'src/app/shared/services/toast/toast.service';
 import { TOAST_DEFAULT_DELAY } from 'src/app/shared/constants';
 import { SectorsService } from '../../../dropdown-values/sectors/sectors.service';
@@ -28,13 +28,15 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 	styleUrls: ['./published-post-wrapper.component.scss'],
 })
 export class PublishedPostWrapperComponent implements OnInit {
+	@Input() events: Observable<void> | undefined;
 	jobPostsList: any = {};
 	filterSections: any[] = [];
-	pagination: Pagination = { ...PAGINATION_INITIALS };
+	pagination: Pagination = getPaginationInitials();
 	postCount = 0;
 	statuses: any;
 	userOrgStructures: OrgStructure[] = [];
 	form: FormGroup = new FormGroup({});
+	reloadSubscription: any;
 
 	constructor(
 		private jobPostListService: JobPostListService,
@@ -53,6 +55,9 @@ export class PublishedPostWrapperComponent implements OnInit {
 	ngOnInit(): void {
 		this.loadPublishedPosts();
 		this.loadFiltersData();
+		if (this.events) {
+			this.reloadSubscription = this.events?.subscribe(() => this.loadPublishedPosts());
+		}
 	}
 
 	loadPublishedPosts(): void {
@@ -84,7 +89,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 			this.pagination.collectionSize = collectionSize;
 			this.pagination.pageSize = pageSize;
 		} else {
-			this.pagination = PAGINATION_INITIALS;
+			this.pagination = getPaginationInitials();
 		}
 	}
 

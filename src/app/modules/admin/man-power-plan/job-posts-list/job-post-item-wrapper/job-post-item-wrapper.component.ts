@@ -4,7 +4,7 @@ import { JobPostListService } from '../job-post-list.service';
 import { ToastService } from 'src/app/shared/services/toast/toast.service';
 import { TOAST_DEFAULT_DELAY } from 'src/app/shared/constants';
 import { Pagination } from 'src/app/shared/models/pagination.model';
-import { PAGINATION_INITIALS } from 'src/app/shared/constants';
+import { getPaginationInitials } from 'src/app/shared/constants';
 import { OrgStructureService } from '../../../org-structure/service/org-structure.service';
 import { FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -14,6 +14,7 @@ import { Checkbox } from '@shared/components/form-inputs/components/checkbox/che
 import { Observable, Subscription } from 'rxjs';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { yearMonthDay } from '@shared/utilities/dates';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-job-post-item-wrapper',
@@ -29,7 +30,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 
 	private reloadSubscription: Subscription | undefined;
 	jobPostList: any = {};
-	pagination: Pagination = { ...PAGINATION_INITIALS };
+	pagination: Pagination = getPaginationInitials();
 	form: FormGroup = new FormGroup({});
 	postsFormGroup: FormGroup = new FormGroup({});
 	orgStructDropdown: any;
@@ -73,6 +74,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 			classes: 'bg-white',
 		},
 	});
+	websiteSettings: any;
 
 	constructor(
 		private jobPostListService: JobPostListService,
@@ -81,6 +83,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		private inputsGenerator: InputsGeneratorService,
 		private translate: TranslateService,
 		private ref: ChangeDetectorRef,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
@@ -96,6 +99,10 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		if (this.events !== undefined) {
 			this.reloadSubscription = this.events.subscribe(() => this.loadPosts());
 		}
+
+		this.websiteSettingsService.getWebsiteSettings().subscribe((data: any) => {
+			this.websiteSettings = data;
+		});
 	}
 
 	loadUserOrgStructures(): void {
@@ -160,7 +167,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 			this.pagination.collectionSize = collectionSize;
 			this.pagination.pageSize = pageSize;
 		} else {
-			this.pagination = PAGINATION_INITIALS;
+			this.pagination = getPaginationInitials();
 		}
 	}
 

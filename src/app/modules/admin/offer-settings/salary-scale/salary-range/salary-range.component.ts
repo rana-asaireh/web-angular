@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { PAGINATION_INITIALS, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
 import { SalaryRangesList, SalaryRange, SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { TableColumn, TableRow } from '@shared/models/table.model';
@@ -22,7 +22,7 @@ export class SalaryRangeComponent implements OnInit {
 	salaryRangesList: SalaryRangesList | null = null;
 	loading = false;
 	levels: SalaryScaleLevel[] = [];
-	pagination: Pagination = PAGINATION_INITIALS;
+	pagination: Pagination = getPaginationInitials();
 	searchQuery: any = {
 		name: '',
 	};
@@ -175,7 +175,7 @@ export class SalaryRangeComponent implements OnInit {
 			this.pagination.collectionSize = collectionSize;
 			this.pagination.pageSize = pageSize;
 		} else {
-			this.pagination = PAGINATION_INITIALS;
+			this.pagination = getPaginationInitials();
 		}
 	}
 

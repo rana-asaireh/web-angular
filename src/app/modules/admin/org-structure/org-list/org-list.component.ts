@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { OrgStructureService } from '../service/org-structure.service';
 import { Pagination } from '@shared/models/pagination.model';
-import { ADMIN_ROLES, PAGINATION_INITIALS } from '@shared/constants';
+import { ADMIN_ROLES, getPaginationInitials } from '@shared/constants';
 import { Router } from '@angular/router';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -18,7 +18,7 @@ import { OrgStructureDocs } from '@shared/models/org-structure';
 })
 export class OrgListComponent implements OnInit {
 	organizationList: OrgStructureDocs | null = null;
-	pagination: Pagination = PAGINATION_INITIALS;
+	pagination: Pagination = getPaginationInitials();
 	searchQuery: any = {
 		name: '',
 	};
@@ -76,7 +76,7 @@ export class OrgListComponent implements OnInit {
 			this.pagination.collectionSize = collectionSize;
 			this.pagination.pageSize = pageSize;
 		} else {
-			this.pagination = PAGINATION_INITIALS;
+			this.pagination = getPaginationInitials();
 		}
 	}
 

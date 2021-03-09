@@ -19,6 +19,7 @@ export class JobPostItemComponent implements OnInit {
 	@Input() jobPost!: JobPost;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() userOrgStructures: OrgStructure[] = [];
+	@Input() websiteSettings: any = null;
 	@Output() editJobPostItem: EventEmitter<JobPost> = new EventEmitter();
 	@Output() deleteJobPostItem: EventEmitter<JobPost> = new EventEmitter();
 	@Output() jobPostUpdated = new EventEmitter<any>();
