@@ -720,5 +720,15 @@
 		"immediately": "Immediately",
 		"yes": "Yes",
 		"no": "No"
-	}
+	},
+    "talent_acquisition": {
+        "location": "Location",
+        "professional_information": "Professional Information",
+        "educational_information": "Educational Information",
+        "demographically_information": "Demographically Information",
+        "personal_information": "Personal Information",
+        "other_information": "Other Information",
+        "uploaded_by": "Uploaded By",
+        "junk": "Junk"
+    }
 }
