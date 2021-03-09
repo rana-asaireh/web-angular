@@ -98,7 +98,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 		const filterFormValue = event.formGroupValue ? event.formGroupValue : event;
 		const filterArray = [] as any;
 		// add name filter
-		filterArray.push({ name: 'name', value: filterFormValue.query });
+		filterArray.push({ name: 'title', value: filterFormValue.query });
 		// add date filter
 		if (filterFormValue.datePublished) {
 			if (filterFormValue.datePublished.dateFrom) {
@@ -118,25 +118,27 @@ export class PublishedPostWrapperComponent implements OnInit {
 				});
 			}
 		}
-		// add selected sections
-		this.addSelectedSection(filterFormValue, filterArray, 'status', 'statuses');
-		this.addSelectedSection(filterFormValue, filterArray, 'sectors', 'sectors');
-		this.addSelectedSection(filterFormValue, filterArray, 'functionalAreas', 'functional_areas');
-		this.addSelectedSection(filterFormValue, filterArray, 'byUsers', 'by_users');
-		this.addSelectedSection(filterFormValue, filterArray, 'jobTypes', 'job_types');
-		this.addSelectedSection(filterFormValue, filterArray, 'orgStructures', 'org_structures');
-		// add selected units
-		const orgStructures = Object.keys(filterFormValue.orgStructures);
-		// now, loop through selected org and add there levels
-		for (const key of orgStructures) {
-			const selectedOrgStructure = this.userOrgStructures.find(orgStructure => {
-				return orgStructure._id === key && filterFormValue.orgStructures[key];
-			});
-			// now we need to loop through the levels
-			if (selectedOrgStructure) {
-				selectedOrgStructure.levels.forEach(level => {
-					this.addSelectedSection(filterFormValue, filterArray, level._id, 'units');
+		if (event.formGroupValue) {
+			// add selected sections
+			this.addSelectedSection(filterFormValue, filterArray, 'status', 'statuses');
+			this.addSelectedSection(filterFormValue, filterArray, 'sectors', 'sectors');
+			this.addSelectedSection(filterFormValue, filterArray, 'functionalAreas', 'functional_areas');
+			this.addSelectedSection(filterFormValue, filterArray, 'byUsers', 'by_users');
+			this.addSelectedSection(filterFormValue, filterArray, 'jobTypes', 'job_types');
+			this.addSelectedSection(filterFormValue, filterArray, 'orgStructures', 'org_structures');
+			// add selected units
+			const orgStructures = Object.keys(filterFormValue.orgStructures);
+			// now, loop through selected org and add there levels
+			for (const key of orgStructures) {
+				const selectedOrgStructure = this.userOrgStructures.find(orgStructure => {
+					return orgStructure._id === key && filterFormValue.orgStructures[key];
 				});
+				// now we need to loop through the levels
+				if (selectedOrgStructure) {
+					selectedOrgStructure.levels.forEach(level => {
+						this.addSelectedSection(filterFormValue, filterArray, level._id, 'units');
+					});
+				}
 			}
 		}
 		this.loadPublishedPosts(filterArray);
@@ -155,6 +157,12 @@ export class PublishedPostWrapperComponent implements OnInit {
 				}
 			});
 		}
+	}
+
+	searchUpdated(event: any): void {
+		this.filterFormSubmitted({
+			query: event.control.value,
+		});
 	}
 
 	filterChanged({ section, formGroupValue }: any): void {

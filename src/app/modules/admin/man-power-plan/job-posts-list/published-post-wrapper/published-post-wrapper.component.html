@@ -3,6 +3,7 @@
 		<hyr-left-side-filter
 			[sections]="filterSections"
 			(formSubmitted)="filterFormSubmitted($event)"
+			(searchUpdated)="searchUpdated($event)"
 			(filterChanged)="filterChanged($event)"
 		>
 		</hyr-left-side-filter>
