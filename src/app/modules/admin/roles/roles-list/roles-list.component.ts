@@ -5,7 +5,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ALERT_TYPES } from '@shared/components/alert/alert.component';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { ADMIN_ROLES, PAGINATION_INITIALS } from '@shared/constants';
+import { ADMIN_ROLES, getPaginationInitials } from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
 import { FilterStatusOptions, Role, Roles } from '@shared/models/user.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -19,7 +19,7 @@ import { RolesService } from '../services/roles.service';
 export class RolesListComponent implements OnInit {
 	roles: Roles = { docs: [], totalDocs: 0, limit: 0 };
 	loading = false;
-	pagination: Pagination = PAGINATION_INITIALS;
+	pagination: Pagination = getPaginationInitials();
 	searchQuery: any = {
 		name: '',
 		status: '',
@@ -56,7 +56,7 @@ export class RolesListComponent implements OnInit {
 			this.pagination.collectionSize = collectionSize;
 			this.pagination.pageSize = pageSize;
 		} else {
-			this.pagination = PAGINATION_INITIALS;
+			this.pagination = getPaginationInitials();
 		}
 	}
 	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {

@@ -4,7 +4,7 @@ import { JobPostListService } from '../job-post-list.service';
 import { ToastService } from 'src/app/shared/services/toast/toast.service';
 import { TOAST_DEFAULT_DELAY } from 'src/app/shared/constants';
 import { Pagination } from 'src/app/shared/models/pagination.model';
-import { PAGINATION_INITIALS } from 'src/app/shared/constants';
+import { getPaginationInitials } from 'src/app/shared/constants';
 import { OrgStructureService } from '../../../org-structure/service/org-structure.service';
 import { FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -29,7 +29,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 
 	private reloadSubscription: Subscription | undefined;
 	jobPosts: JobPost[] = [];
-	pagination: Pagination = PAGINATION_INITIALS;
+	pagination: Pagination = getPaginationInitials();
 	form: FormGroup = new FormGroup({});
 	postsFormGroup: FormGroup = new FormGroup({});
 	orgStructDropdown: any;
@@ -160,7 +160,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 			this.pagination.collectionSize = collectionSize;
 			this.pagination.pageSize = pageSize;
 		} else {
-			this.pagination = PAGINATION_INITIALS;
+			this.pagination = getPaginationInitials();
 		}
 	}
 

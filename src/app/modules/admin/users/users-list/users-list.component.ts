@@ -6,7 +6,7 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ALERT_TYPES } from '@shared/components/alert/alert.component';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { ADMIN_ROLES, PAGINATION_INITIALS } from '@shared/constants';
+import { ADMIN_ROLES, getPaginationInitials } from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
 import { ActivatedRoute } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -21,7 +21,7 @@ export class UsersListComponent implements OnInit {
 	alertType = ALERT_TYPES.SUCCESS;
 	loading = false;
 	currentLocale = 'en';
-	pagination: Pagination = PAGINATION_INITIALS;
+	pagination: Pagination = getPaginationInitials();
 	searchLoading = false;
 	canDelete = false;
 	canEdit = false;
