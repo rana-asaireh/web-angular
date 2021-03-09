@@ -26,7 +26,7 @@ export class PreviousEmployeeFormComponent implements OnInit, OnChanges {
 		},
 	});
 	employeeId: InputBase<string> = new TextBox({
-		key: 'ex_employee_id',
+		key: 'employee_id',
 		value: '',
 		label: 'job_seeker.enter_your_id_number',
 		placeholder: 'job_seeker.enter_your_id_number',
@@ -51,6 +51,6 @@ export class PreviousEmployeeFormComponent implements OnInit, OnChanges {
 
 	initializeForm(): void {
 		this.formGroup.addControl('ex_employee', this.inputsGenerator.generateFormControl(this.previousEmployee));
-		this.formGroup.addControl('ex_employee_id', this.inputsGenerator.generateFormControl(this.employeeId));
+		this.formGroup.addControl('employee_id', this.inputsGenerator.generateFormControl(this.employeeId));
 	}
 }

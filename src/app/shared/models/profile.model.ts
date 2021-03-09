@@ -314,7 +314,7 @@ export interface Profile {
 	current_country_of_residence: CurrentCountryOfResidence;
 	date_of_birth: Date;
 	driving_license: boolean;
-	ex_employee_id: string;
+	employee_id: string;
 	ex_employee: boolean;
 	gender: Gender;
 	marital_status: MaritalStatus;

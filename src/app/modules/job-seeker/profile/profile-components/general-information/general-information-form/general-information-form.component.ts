@@ -56,7 +56,7 @@ export class GeneralInformationFormComponent implements OnInit {
 		},
 	});
 	exEmployee: InputBase<string> = new TextBox({
-		key: 'ex_employee_id',
+		key: 'employee_id',
 		value: '',
 		type: 'text',
 		label: 'job_seeker.employee_id',
@@ -168,7 +168,7 @@ export class GeneralInformationFormComponent implements OnInit {
 				mobile_number: this.inputsGenerator.generateFormControl(this.mobileNumber),
 				email: this.inputsGenerator.generateFormControl(this.email),
 				visual_information: this.inputsGenerator.generateFormGroup([this.profilePhoto, this.profileVideo]),
-				ex_employee_id: this.inputsGenerator.generateFormControl(this.exEmployee),
+				employee_id: this.inputsGenerator.generateFormControl(this.exEmployee),
 			}),
 		);
 		this.ref.detectChanges();

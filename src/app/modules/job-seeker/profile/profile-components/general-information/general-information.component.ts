@@ -30,7 +30,7 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 		linkedin_url: { existed: false, type: 'social', icon: 'linkedin' },
 		twitter_url: { existed: false, type: 'social', icon: 'twitter' },
 		skype_id: { existed: false, type: 'social', icon: 'skype' },
-		ex_employee_id: { existed: false, type: 'text' },
+		employee_id: { existed: false, type: 'text' },
 	};
 	currentWorkExperience: WorkExperience | undefined;
 	profileImage: any;
