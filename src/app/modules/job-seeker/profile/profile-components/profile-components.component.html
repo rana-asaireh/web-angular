@@ -1,0 +1,45 @@
+<div class="d-flex flex-column flex-lg-row align-items-stretch" *ngIf="fields">
+	<div class="col-12 col-lg-4 col-xl-3 p-0">
+		<hyr-general-information [fields]="fields" (sectionUpdated)="sectionUpdated($event)"></hyr-general-information>
+	</div>
+	<div class="col-12 col-lg-4 col-xl-5 p-0 pl-lg-3">
+		<hyr-summary [fields]="fields"></hyr-summary>
+	</div>
+	<div class="col-12 col-lg-4 col-xl-4 p-0 px-lg-3">
+		<hyr-video-profile [fields]="fields"></hyr-video-profile>
+	</div>
+</div>
+
+<div class="d-flex flex-column flex-md-row mt-3" *ngIf="fields">
+	<div class="col-12 col-lg-4 col-xl-3 p-0">
+		<hyr-skills [fields]="fields" (sectionUpdated)="sectionUpdated($event)"></hyr-skills>
+	</div>
+	<div class="col-12 col-lg-8 col-xl-9 p-0 px-lg-3">
+		<div>
+			<div>
+				<hyr-professional-information
+					[fields]="fields"
+					(sectionUpdated)="sectionUpdated($event)"
+				></hyr-professional-information>
+			</div>
+			<div>
+				<hyr-personal-information
+					[fields]="fields"
+					(sectionUpdated)="sectionUpdated($event)"
+				></hyr-personal-information>
+			</div>
+			<div>
+				<hyr-work-experience [fields]="fields" (sectionUpdated)="sectionUpdated($event)"></hyr-work-experience>
+			</div>
+			<div>
+				<hyr-education [fields]="fields" (sectionUpdated)="sectionUpdated($event)"></hyr-education>
+			</div>
+			<div>
+				<hyr-certificates [fields]="fields" (sectionUpdated)="sectionUpdated($event)"></hyr-certificates>
+			</div>
+			<div>
+				<hyr-tags [fields]="fields" (sectionUpdated)="sectionUpdated($event)"></hyr-tags>
+			</div>
+		</div>
+	</div>
+</div>

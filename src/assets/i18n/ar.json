@@ -246,7 +246,8 @@
 			"org_structure": "نظام المؤسسة",
 			"offer_requisition": "طلب التوظيف",
 			"approver": "الموافقون",
-			"number_of_approvers": "عدد الموافقون"
+			"number_of_approvers": "عدد الموافقون",
+			"no_results_found": "لم يتم العثور على نتائج"
 		},
 		"email_templates": {
 			"email_templates": "قوالب البريد الالكتروني",
@@ -287,7 +288,7 @@
 			"from": "من",
 			"to": "إلى",
 			"show_more": "إظهار أكثر",
-			"show_less": "إظهار أقل",
+			"show_less": "إظهار أقل"
 		}
 	},
 	"forget_password": {
@@ -314,7 +315,24 @@
 		"error_happened_try_again": "لقد حدث خطأ ما يرجى المحاولة مرة اخرى",
 		"email_should_be_valid_syntax": "يجب أن يكون بريد الكتروني صحيح",
 		"confirm_not_match_password": "يجب أن يتطابق مع كلمة المرور",
-		"should_match": "يجب ان يطابق"
+		"should_match": "يجب ان يطابق",
+		"please_confirm_your_account": "يرجى تأكيد حسابك من البريد الالكتروني المرسل مسبقا"
+	},
+	"job_seeker": {
+		"work_experiences": "",
+		"company": "",
+		"enter_company_name": "",
+		"title": "",
+		"enter_title": "",
+		"sector": "",
+		"country": "",
+		"city": "",
+		"start_date": "",
+		"end_date": "",
+		"currently_working": "",
+		"role_and_responsibilities": "",
+		"select": "",
+		"add_new": ""
 	},
 	"others": {
 		"submit": "ارسال",
@@ -348,6 +366,29 @@
 	"man_power_plan": {
 		"budgeted_vacancies": "Budgeted Vacancies",
 		"published_jobs": "Published Jobs",
-		"job_requisitions": "Job Requisitions"
+		"job_requisitions": "Job Requisitions",
+		"budget": "الميزانية",
+		"request_job": "اطلب الوظيفة",
+		"details": "التفاصيل",
+		"date_created": "تاريخ الإنشاء",
+		"date_requested": "تاريخ الطلب",
+		"date_published": "تاريخ النشر",
+		"date_closed": "تاريخ الإغلاق",
+		"approver": "الموافق",
+		"current_requisition_status": "حالة الطلب",
+		"no_of_vacancies_closed": "عدد الوظائف المغلقة",
+		"no_of_vacancies_remaining": "عدد الوظائف المتبقية",
+		"reason_for_rejection": "سبب الرفض؟",
+		"request_again": "اطلب مرة أخرى",
+		"sent": "مرسَل",
+		"received": "مستَلَم",
+		"select_first_page": "حدد الصفحة الأولى",
+		"select_all_pages": "حدد كافة الصفحات",
+		"select": "تحديد",
+		"approve_job": "موافقة",
+		"reject_job": "رفض",
+		"cancel_job": "إلغاء",
+		"put_on_hold": "ضع على الانتظار",
+		"publish_job": "نشر"
 	}
 }

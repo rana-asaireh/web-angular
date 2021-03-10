@@ -16,7 +16,7 @@
 			{{ 'settings.man_power_plan_search.all' | translate }}
 		</div>
 		<div>
-			<hyr-form-input [input]="checkboxes[0]" [form]="formGroup" (checkboxUpdated)="checkboxInputUpdated()">
+			<hyr-form-input [input]="checkboxes[0]" [form]="formGroup" (checkboxUpdated)="checkboxInputUpdated($event)">
 			</hyr-form-input>
 		</div>
 	</div>
@@ -31,7 +31,7 @@
 				<hyr-form-input
 					[input]="checkboxes[i + 1]"
 					[form]="formGroup"
-					(checkboxUpdated)="checkboxInputUpdated()"
+					(checkboxUpdated)="checkboxInputUpdated({ data: $event, key: inputData?.key })"
 				></hyr-form-input>
 			</div>
 		</div>
@@ -39,7 +39,7 @@
 
 	<hyr-button
 		type="button"
-		classes="btn btn-link text-headings p-0"
+		classes="btn btn-link text-headings p-0 mx-n1"
 		(clicked)="toggleShowMore()"
 		*ngIf="showMoreButtonNeeded()"
 		[label]="getShowLabel()"

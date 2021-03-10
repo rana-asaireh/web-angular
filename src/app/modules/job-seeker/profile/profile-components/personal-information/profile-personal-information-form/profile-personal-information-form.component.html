@@ -1,0 +1,45 @@
+<form [formGroup]="formGroup" class="row">
+	<div class="row">
+		<hyr-form-input
+			class="col-lg-4 mb-2"
+			[form]="personalInformationForm"
+			[input]="nationality"
+			(dropDownSearch)="getNationalitiesList($event)"
+		></hyr-form-input>
+		<hyr-form-input
+			class="col-lg-4 mb-2"
+			[form]="personalInformationForm"
+			[input]="maritalStatus"
+			(dropDownSearch)="getMaritalStatusList($event)"
+		></hyr-form-input>
+		<hyr-form-input
+			class="col-lg-4 mb-2"
+			[form]="personalInformationForm"
+			[input]="gender"
+			(dropDownSearch)="getGenderList($event)"
+		></hyr-form-input>
+		<hyr-form-input
+			class="col-lg-4 mb-2"
+			[form]="personalInformationForm"
+			[input]="visaStatus"
+			(dropDownSearch)="getVisaStatus($event)"
+		></hyr-form-input>
+
+		<hyr-form-input class="col-lg-4 mb-2" [form]="personalInformationForm" [input]="residencyId"></hyr-form-input>
+		<hyr-form-input class="col-lg-4 mb-2" [form]="personalInformationForm" [input]="dateOfBirth"></hyr-form-input>
+	</div>
+	<div class="row w-100 mt-3">
+		<hyr-form-input
+			class="col-lg-4 w-100"
+			[form]="personalInformationForm"
+			[input]="drivingLicense"
+		></hyr-form-input>
+	</div>
+	<div class="row">
+		<hyr-languages-form
+			*ngIf="languagesData"
+			[formGroup]="personalInformationForm"
+			[sectionFormData]="{ value: languagesData }"
+		></hyr-languages-form>
+	</div>
+</form>

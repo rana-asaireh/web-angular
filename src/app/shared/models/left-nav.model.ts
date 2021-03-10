@@ -14,4 +14,5 @@ export interface LeftNavItem {
 	svg?: string;
 	children: LeftNavChild[];
 	active?: boolean;
+	userType?: string;
 }

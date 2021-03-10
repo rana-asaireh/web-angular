@@ -59,6 +59,9 @@ ngb-pagination {
 .bg-light {
 	background-color: $light;
 }
+.bg-light-blue {
+	background-color: $light-blue;
+}
 .cursor-pointer {
 	cursor: pointer;
 }
@@ -96,10 +99,32 @@ ngb-pagination {
 	}
 }
 
+.modal-w-full {
+	width: 99%;
+	max-width: 99%;
+}
+
+@each $prop, $abbrev in (max-width: mw, max-height: mh) {
+	@each $size, $length in $sizes {
+		.#{$abbrev}-#{$size} {
+			#{$prop}: $length !important;
+		}
+	}
+}
 .navbar {
 	padding: 10px 20px;
 }
 
 .iti--allow-dropdown {
 	width: 100%;
+}
+
+.no-results-msg {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-direction: column;
+	min-height: 350px;
+	font-weight: bold;
+	font-size: 18px;
 }

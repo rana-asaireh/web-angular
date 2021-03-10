@@ -59,6 +59,24 @@ export class CurrentUserService {
 		);
 	}
 
+	getUserRoles(): string[] {
+		const userData = this.getUserData();
+		const fixedRoles: Array<string> = [];
+		if (userData) {
+			for (const role of userData.user.roles) {
+				if (role.fixed && (role as any).key) {
+					fixedRoles.push((role as any).key);
+				}
+			}
+		}
+		return fixedRoles;
+	}
+
+	hasFixedRole(role: string): boolean {
+		const fixedRoles = this.getUserRoles();
+		return fixedRoles.indexOf(role) > -1;
+	}
+
 	/**
 	 * Set user data based where its add [local storage, session storage]
 	 */ setUserData(userData: any, rememberUser: boolean | string): void {
@@ -92,7 +110,7 @@ export class CurrentUserService {
 	 */
 	setToken(token: string): void {
 		let currentUserData = localStorage.getItem('user');
-		const rememberMe = currentUserData ? true : false;
+		const rememberMe = !!currentUserData;
 		currentUserData = currentUserData ? currentUserData : sessionStorage.getItem('user');
 		const parsedCurrentUserData = JSON.parse(currentUserData as any);
 		parsedCurrentUserData.token = token;
@@ -102,6 +120,18 @@ export class CurrentUserService {
 	// publish user data to subscribers
 	updatedCurrentUser(userData: object): void {
 		this.userData.next(userData);
+	}
+
+	getUserType(): string {
+		return this.getUserData()?.user?.type;
+	}
+
+	isProfileCompleted(): boolean {
+		return this.getUserData()?.user?.completed;
+	}
+
+	getCompleteRegistrationStep(): number {
+		return this.getUserData()?.user?.complete_step;
 	}
 
 	// remove user data from storage

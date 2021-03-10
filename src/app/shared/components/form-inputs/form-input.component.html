@@ -59,6 +59,7 @@
 			*ngSwitchCase="'datepicker'"
 			[input]="input"
 			[form]="form"
+			(dateSelected)="dateInputUpdated($event)"
 			(inputUpdated)="datepickerInputUpdated($event)"
 		>
 		</hyr-datepicker>
@@ -134,6 +135,13 @@
 			class="my-1"
 		>
 			{{ 'validation.should_match' | translate }} {{ input.validation?.shouldMatch | translate }}
+		</div>
+
+		<div
+			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.phone"
+			class="my-1"
+		>
+			{{ 'validation.phone_should_be_valid_syntax' | translate }}
 		</div>
 	</div>
 </div>

@@ -1,0 +1,16 @@
+@import 'src/app/styles/variables';
+
+.nav-tabs,
+a {
+	border: none;
+	a {
+		border: none;
+		font-weight: bold;
+		font-size: 14px;
+		color: $black;
+
+		&.active {
+			color: $primary;
+		}
+	}
+}

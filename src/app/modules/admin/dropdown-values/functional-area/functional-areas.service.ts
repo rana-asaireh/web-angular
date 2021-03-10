@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import { FilterStatusOptions } from '@shared/models/user.model';
 import { apiPaths } from '@shared/api-paths';
 import { FilterOptions, FunctionalAreasList } from '@shared/models/functional-areas.model';
 
@@ -10,13 +11,16 @@ import { FilterOptions, FunctionalAreasList } from '@shared/models/functional-ar
 export class FunctionalAreasService {
 	constructor(private http: HttpClient) {}
 
-	getFunctionalAreasList(options: FilterOptions, type: string): Observable<FunctionalAreasList> {
+	getFunctionalAreasList(
+		options: FilterOptions = { page: 1, name: '', status: FilterStatusOptions.ACTIVE },
+		type: string,
+	): Observable<FunctionalAreasList> {
 		return this.http.get<FunctionalAreasList>(
 			`${apiPaths.admin.dropdownValues.functionalAreas.list.replace('{type}', type)}&page=${
 				options?.page || '1'
-			}${options.name ? '&name=' + encodeURIComponent(options.name) : ''}${
-				options.status ? '&status=' + encodeURIComponent(options.status) : ''
-			}`,
+			}${options.name ? '&name=' + encodeURIComponent(options.name) : ''}
+			${options.status ? '&status=' + encodeURIComponent(options.status) : ''}
+			${options.limit ? '&limit=' + options.limit : ''}`,
 		);
 	}
 

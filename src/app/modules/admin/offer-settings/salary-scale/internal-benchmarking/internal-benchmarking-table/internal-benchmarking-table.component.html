@@ -44,6 +44,9 @@
 			</tr>
 		</tbody>
 	</table>
+	<div *ngIf="noResultsFound" class="text-headings d-flex justify-content-center opacity-2 m-5">
+		{{ 'settings.offer_settings.no_results_found' | translate }}
+	</div>
 
 	<hyr-pagination
 		*ngIf="tableRows && tableRows.totalPages > 1"
