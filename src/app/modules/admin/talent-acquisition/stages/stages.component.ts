@@ -7,6 +7,7 @@ import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { TranslateService } from '@ngx-translate/core';
 import { CountriesAndCitiesService } from '../../dropdown-values/countries-and-cities/countries-and-cities.service';
 import { Filter } from '@shared/models/filter';
+import { FormGroup } from '@angular/forms';
 
 @Component({
 	selector: 'hyr-stages',
@@ -23,6 +24,7 @@ export class StagesComponent implements OnInit {
 	stagesList: Stage[] = [];
 	filterSections: Filter[] = [];
 	searchTerm = '';
+	formGroup: FormGroup = new FormGroup({});
 
 	ngOnInit(): void {
 		this.getStagesList();

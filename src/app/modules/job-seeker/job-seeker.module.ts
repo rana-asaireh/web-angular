@@ -77,5 +77,6 @@ import { FieldParserPipe } from './profile/pipe/field-parser.pipe';
 	],
 	imports: [CommonModule, JobSeekerRoutingModule, SharedModule, ReactiveFormsModule, NgbNavModule, NgbModule],
 	providers: [AgePipe],
+	exports: [SkillItemComponent],
 })
 export class JobSeekerModule {}

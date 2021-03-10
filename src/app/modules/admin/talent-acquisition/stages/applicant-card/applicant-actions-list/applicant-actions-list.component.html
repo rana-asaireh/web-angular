@@ -1,0 +1,9 @@
+<div class="d-flex flex-row">
+	<hyr-button
+		*ngFor="let item of actionsList"
+		[icon]="item.icon"
+		[disabled]="!item.isAllowed"
+		classes="primary-border px-1 fs-16 mx-1 btn-sm"
+		(clicked)="performAction(item.action)"
+	></hyr-button>
+</div>

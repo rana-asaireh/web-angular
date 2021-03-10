@@ -12,6 +12,7 @@ export class SkillItemComponent implements OnInit {
 	percent = 80;
 	total = [100, 100, 100];
 	rate = 'expert';
+	@Input() height = '10px';
 	constructor() {}
 
 	ngOnInit(): void {

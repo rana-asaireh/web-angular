@@ -55,11 +55,24 @@ export class TalentAcquisitionService {
 			count: 0,
 		},
 	];
+
 	/**
 	 * get stages list
 	 * @return Observable
 	 */
 	getStagesList(filter: {} = {}): Observable<Stage[]> {
+		return this.http.get(apiPaths.admin.orgStructure.getAll, { params: filter }).pipe(
+			map(() => {
+				return this.stages as Stage[];
+			}),
+		);
+	}
+
+	/**
+	 * get applicants list
+	 * @return Observable
+	 */
+	getApplicantsList(filter: {} = {}): Observable<Stage[]> {
 		return this.http.get(apiPaths.admin.orgStructure.getAll, { params: filter }).pipe(
 			map(() => {
 				return this.stages as Stage[];

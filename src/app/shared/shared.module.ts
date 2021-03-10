@@ -54,6 +54,7 @@ import { AgePipe } from './pipes/age.pipe';
 import { LeftSideFilterComponent } from './components/left-side-filter/left-side-filter.component';
 import { JobPostAccordionContentComponent } from './components/left-side-filter/job-post-accordion-content/job-post-accordion-content.component';
 import { IntlTelInputNgModule } from 'intl-tel-input-ng';
+import { CircleProgressBarComponent } from './components/circle-progress-bar/circle-progress-bar.component';
 
 const components = [
 	TextBoxComponent,
@@ -96,7 +97,7 @@ const components = [
 ];
 
 @NgModule({
-	declarations: [components],
+	declarations: [components, CircleProgressBarComponent],
 	imports: [
 		CommonModule,
 		FormsModule,
@@ -113,6 +114,6 @@ const components = [
 		IntlTelInputNgModule.forRoot(),
 	],
 	providers: [NgbActiveModal, NgbAlert, FullNamePipe],
-	exports: [...components, TranslateModule],
+	exports: [...components, TranslateModule, CircleProgressBarComponent],
 })
 export class SharedModule {}
