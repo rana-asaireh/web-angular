@@ -117,10 +117,8 @@ export class StagesComponent implements OnInit {
 		if (event.key === 'country') {
 			this.getCountriesList(event?.event?.control?.value).subscribe((data: any) => {
 				const filterIndex = this.getFilterItemIndex(event.key);
-				this.talentAcquisitionService.fillDropDownOption(data.docs).then((list: any) => {
-					this.searchTerm = event?.event?.control?.value;
-					this.filterSections[filterIndex].children = list;
-				});
+				this.searchTerm = event?.event?.control?.value;
+				this.filterSections[filterIndex].children = this.talentAcquisitionService.fillDropDownOption(data.docs);
 			});
 		}
 	}
