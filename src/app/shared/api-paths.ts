@@ -125,7 +125,7 @@ export const apiPaths = {
 				update: environment.apiPath + '/benefits/{id}?type={type}',
 				delete: environment.apiPath + '/benefits/{id}?type={type}',
 			},
-			job_types: {
+			jobTypes: {
 				list: environment.apiPath + '/job-types?type={type}',
 				find: environment.apiPath + '/job-types?type={type}',
 				create: environment.apiPath + '/job-types?type={type}',
@@ -196,10 +196,12 @@ export const apiPaths = {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,
 			createWithFullDetails: `${environment.apiPath}/job-post/full-details`,
 			update: `${environment.apiPath}/job-post/{job_post_id}`,
+			delete: `${environment.apiPath}/job-post/{job_post_id}`,
 			getStatuses: `${environment.apiPath}/job-post/statuses`,
 			getAll: `${environment.apiPath}/job-post`,
 			getItem: `${environment.apiPath}/job-post/{job_post_id}`,
 			action: `${environment.apiPath}/job-post/{id}/action/{action}`,
+			getAdminById: `${environment.apiPath}/admins/{id}`,
 		},
 	},
 	jobSeeker: {
@@ -230,5 +232,6 @@ export const apiPaths = {
 	settings: {
 		updateTheme: environment.apiPath + '/theme-settings/',
 		getTheme: environment.apiPath + '/theme-settings/',
+		getWebsiteSettings: environment.apiPath + '/website-settings',
 	},
 };

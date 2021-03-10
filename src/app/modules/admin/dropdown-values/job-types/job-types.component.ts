@@ -7,7 +7,7 @@ import { apiPaths } from '@shared/api-paths';
 	styleUrls: ['./job-types.component.scss'],
 })
 export class JobTypesComponent implements OnInit {
-	apiPathsObject = apiPaths.admin.dropdownValues.job_types;
+	apiPathsObject = apiPaths.admin.dropdownValues.jobTypes;
 
 	constructor() {}
 

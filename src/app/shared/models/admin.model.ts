@@ -1,5 +1,7 @@
+import { Role } from './user.model';
+
 export interface Admin {
-	roles: string[];
+	roles: string[] | Role[];
 	deleted: boolean;
 	type: string;
 	_id: string;
@@ -10,15 +12,15 @@ export interface Admin {
 	created_at: Date;
 	updated_at?: Date;
 	phone_number: string;
-	mobile_number: string;
+	mobile_number?: string;
 	last_login_date?: Date;
 	login_count: number;
 	confirmed: boolean;
-	confirmation_token: string;
+	confirmation_token?: string;
 	reset_password_token: string;
 	reset_password_sent_at?: any;
-	last_sign_in_ip: string;
-	preferred_lang: string;
+	last_sign_in_ip?: string;
+	preferred_lang?: string;
 	org_structures: any[];
 	job_seeker_sequential_id?: number;
 	__v: number;

@@ -245,7 +245,7 @@ export class ProfessionalInformationFormComponent implements OnInit {
 
 	getJobTypes(): void {
 		this.dropDownListService
-			.getList(apiPaths.admin.dropdownValues.job_types, {}, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+			.getList(apiPaths.admin.dropdownValues.jobTypes, {}, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {
 				this.jobType.options = data.docs.map((item: JobType, index: number) => {
 					return populateDropDownItem(item, index);

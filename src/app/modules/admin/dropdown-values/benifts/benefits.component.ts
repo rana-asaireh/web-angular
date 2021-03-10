@@ -8,7 +8,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import {
 	DROPDOWN_VALUES_SECTIONS_ROUTES,
 	DROPDOWN_VALUES_SECTION_TYPES,
-	PAGINATION_INITIALS,
+	getPaginationInitials,
 	TOAST_DEFAULT_DELAY,
 } from '@shared/constants';
 import { DropdownValuesPopupService } from '../popups/popup.service';
@@ -21,7 +21,7 @@ import { BenefitsService } from './benefits.service';
 })
 export class BenefitsComponent implements OnInit {
 	loading = false;
-	pagination: Pagination = PAGINATION_INITIALS;
+	pagination: Pagination = getPaginationInitials();
 	benefitsList: BenefitsList | null = null;
 	searchQuery: any = {
 		name: '',
@@ -78,7 +78,7 @@ export class BenefitsComponent implements OnInit {
 			this.pagination.collectionSize = collectionSize;
 			this.pagination.pageSize = pageSize;
 		} else {
-			this.pagination = PAGINATION_INITIALS;
+			this.pagination = getPaginationInitials();
 		}
 	}
 
