@@ -68,15 +68,12 @@ export class TalentAcquisitionService {
 	}
 
 	// fill options list of drop down
-	fillDropDownOption(listArray: any): Promise<any> {
+	fillDropDownOption(listArray: any): any {
 		this.optionsList = [];
-		return new Promise(resolve => {
-			listArray.map((item: any) => {
-				this.optionsList.push({
-					id: item._id,
-					name: item.job_seeker,
-				});
-				resolve(this.optionsList);
+		return listArray.map((item: any) => {
+			this.optionsList.push({
+				id: item._id,
+				name: item.job_seeker,
 			});
 		});
 	}
