@@ -28,6 +28,7 @@ import { JobPostSubmitService } from '../job-post-submit/job-post-submit.service
 import { Role, User } from '@shared/models/user.model';
 import { JobPostFieldService } from './job-post-field/job-post-field.service';
 import { Country } from '@shared/models/countries-and-cities.model';
+
 @Component({
 	selector: 'hyr-job-post-submit-form',
 	templateUrl: './job-post-submit-form.component.html',

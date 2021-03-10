@@ -1,5 +1,5 @@
 import { Component, Input, OnInit, Output, EventEmitter, ViewChild } from '@angular/core';
-import { FormGroup, Validators } from '@angular/forms';
+import { FormGroup } from '@angular/forms';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
@@ -33,15 +33,7 @@ export class PublishedPostItemComponent implements OnInit {
 	actionsObj!: Actions;
 	actions: any[] = [];
 	expiryDateForm: FormGroup = new FormGroup({});
-	expiryDate = new Datepicker({
-		key: 'expiryDate',
-		label: 'man_power_plan.to',
-		placeholder: 'man_power_plan.to',
-		validation: {},
-		config: {
-			hideTopLabel: true,
-		},
-	});
+	expiryDate!: Datepicker;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -206,10 +198,21 @@ export class PublishedPostItemComponent implements OnInit {
 		minValue.day = maxDate.getDate();
 		minValue.month = maxDate.getMonth() + 1;
 		minValue.year = maxDate.getFullYear();
-
+		this.expiryDate = new Datepicker({
+			key: 'expiryDate',
+			label: '',
+			value: minValue,
+			placeholder: '',
+			validation: { required: true, min: minValue },
+			config: {
+				hideTopLabel: true,
+			},
+		});
+		console.log(formatDate(maxDate, 'yyyy-MM-dd', 'en-US'));
+		console.log(formatDate(today, 'yyyy-MM-dd', 'en-US'));
+		console.log(formatDate(oldExpiryDate, 'yyyy-MM-dd', 'en-US'));
+		console.log(minValue);
 		this.expiryDateForm = new FormGroup({});
 		this.expiryDateForm.addControl('expiryDate', this.inputsGenerator.generateFormControl(this.expiryDate));
-		this.expiryDateForm.controls.expiryDate.setValidators(Validators.min(minValue));
-		this.expiryDateForm.controls.expiryDate.setValue(minValue);
 	}
 }

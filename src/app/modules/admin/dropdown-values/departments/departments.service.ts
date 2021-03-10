@@ -17,6 +17,7 @@ export class DepartmentsService {
 			${options.status ? '&status=' + encodeURIComponent(options.status) : ''}`,
 		);
 	}
+
 	getDepartmentData(id: string): Observable<any> {
 		return this.http.get(`${apiPaths.admin.dropdownValues.departments.find}/${id}`);
 	}
@@ -28,6 +29,7 @@ export class DepartmentsService {
 			order,
 		});
 	}
+
 	updateDepartment(id: string, name: string, type: string, order: number): Observable<any> {
 		return this.http.put(
 			`${apiPaths.admin.dropdownValues.departments.update.replace('{id}', id).replace('{type}', type)}`,
