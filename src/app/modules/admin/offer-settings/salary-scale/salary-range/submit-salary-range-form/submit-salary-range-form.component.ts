@@ -67,12 +67,14 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 			this.form.addControl('salaryTo', this.inputsGenerator.generateFormControl(this.salaryTo));
 			this.levels.forEach(level => {
 				this.form.addControl(this.getLevelControlName(level), this.getLevelFormInput(level));
+				this.form.get(this.getLevelControlName(level))?.setValidators(() => {
+					return this.oneUnitRequired();
+				});
 			});
 			this.levelSchemas = this.levels.map(level => {
 				return new Dropdown({
 					key: this.getLevelControlName(level),
 					label: level.name,
-					validation: { required: true },
 					config: {
 						classes: 'w-100',
 					},
@@ -105,7 +107,6 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 		const schema = new Dropdown({
 			key: this.getLevelControlName(level),
 			label: level.name,
-			validation: { required: true },
 			config: {
 				classes: 'w-100',
 			},
@@ -145,5 +146,19 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 	}
 	onSubmit(): void {
 		this.formSubmitted.emit(this.form);
+	}
+
+	oneUnitRequired(): { [key: string]: any } | null {
+		if (this.levels?.length) {
+			const someHaveValue = this.levels.some(level => {
+				return !!this.form.get(this.getLevelControlName(level))?.value;
+			});
+			if (!someHaveValue) {
+				return {
+					required: true,
+				};
+			}
+		}
+		return null;
 	}
 }
