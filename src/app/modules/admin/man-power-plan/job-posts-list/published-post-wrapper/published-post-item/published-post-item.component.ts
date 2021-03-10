@@ -208,10 +208,6 @@ export class PublishedPostItemComponent implements OnInit {
 				hideTopLabel: true,
 			},
 		});
-		console.log(formatDate(maxDate, 'yyyy-MM-dd', 'en-US'));
-		console.log(formatDate(today, 'yyyy-MM-dd', 'en-US'));
-		console.log(formatDate(oldExpiryDate, 'yyyy-MM-dd', 'en-US'));
-		console.log(minValue);
 		this.expiryDateForm = new FormGroup({});
 		this.expiryDateForm.addControl('expiryDate', this.inputsGenerator.generateFormControl(this.expiryDate));
 	}
