@@ -195,6 +195,7 @@ export class PublishedPostItemComponent implements OnInit {
 		} else {
 			maxDate = today;
 		}
+		maxDate.setDate(maxDate.getDate() + 1);
 		minValue.day = maxDate.getDate();
 		minValue.month = maxDate.getMonth() + 1;
 		minValue.year = maxDate.getFullYear();
