@@ -777,5 +777,15 @@
 		"no_results_found": "No results found",
 		"select_expiry_date": "Select Expiry Date",
 		"success": "Success"
-	}
+	},
+    "talent_acquisition": {
+        "location": "Location",
+        "professional_information": "Professional Information",
+        "educational_information": "Educational Information",
+        "demographically_information": "Demographically Information",
+        "personal_information": "Personal Information",
+        "other_information": "Other Information",
+        "uploaded_by": "Uploaded By",
+        "junk": "Junk"
+    }
 }
