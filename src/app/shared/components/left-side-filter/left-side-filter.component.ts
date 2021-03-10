@@ -21,6 +21,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 })
 export class LeftSideFilterComponent implements OnInit, OnChanges {
 	@Input() sections: any[] = [];
+	@Input() searchTerm = '';
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() dropdownUpdated = new EventEmitter<any>();
 	@Output() dropDownSearched = new EventEmitter<any>();
@@ -64,7 +65,7 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 			if (section.type === 'dropdown') {
 				const inputSchema = new Dropdown({
 					key: section.key,
-					label: '',
+					label: section.title,
 					config: {
 						multiple: section.multiple ? section.multiple : false,
 						isSearchable: true,
@@ -77,6 +78,7 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 						};
 					}),
 				});
+
 				this.dropdowns[section.key] = inputSchema;
 				this.formGroup.addControl(section.key, this.inputsGenerator.generateFormControl(inputSchema));
 			} else if (section.type === 'input-range') {
@@ -121,18 +123,23 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 		}
 		this.formSubmitted.emit(value);
 	}
+
 	dropdownChanged(event: any): void {
 		this.dropdownUpdated.emit(event);
 	}
+
 	dropDownSearch(event: any): void {
 		this.dropDownSearched.emit(event);
 	}
+
 	checkBoxChanged(event: any): void {
 		this.checkBoxUpdated.emit(event);
 	}
+
 	searchChanged(event: any): void {
 		this.searchUpdated.emit(event);
 	}
+
 	tracker(index: number): any {
 		return index;
 	}
@@ -140,6 +147,7 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 	emitFilterChanged(section: any, formGroupValue: any): void {
 		this.filterChanged.emit({ section, formGroupValue });
 	}
+
 	trackByFn(_: number, item: any): string {
 		return item.key;
 	}

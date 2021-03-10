@@ -1,16 +1,21 @@
+import { GeneralInformationModalComponent } from './general-information-modal/general-information-modal.component';
 import { ProfileBaseComponent } from '../profile-base/profile-base.component';
 import { ProfileService } from '../../services/profile.service';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnChanges } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { WorkExperience } from '@shared/models/profile.model';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { downloadFile } from '@shared/utilities/download-file';
 
 @Component({
 	selector: 'hyr-general-information',
 	templateUrl: './general-information.component.html',
 	styleUrls: ['./general-information.component.scss'],
 })
-export class GeneralInformationComponent extends ProfileBaseComponent implements OnInit {
+export class GeneralInformationComponent extends ProfileBaseComponent implements OnInit, OnChanges {
 	schema = {
+		profile_picture: { existed: false, type: 'text' },
+		profile_video: { existed: false, type: 'text' },
 		first_name: { existed: false, type: 'text' },
 		last_name: { existed: false, type: 'text' },
 		job_by_title: { existed: false, type: 'text' },
@@ -19,18 +24,31 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 		current_country_of_residence: { existed: false, type: 'text' },
 		email: { existed: false, type: 'text' },
 		mobile_number: { existed: false, type: 'text' },
+		summary: { existed: false, type: 'text' },
+		cvs: { existed: false, type: 'text' },
+		facebook_url: { existed: false, type: 'social', icon: 'facebook' },
+		linkedin_url: { existed: false, type: 'social', icon: 'linkedin' },
+		twitter_url: { existed: false, type: 'social', icon: 'twitter' },
+		skype_id: { existed: false, type: 'social', icon: 'skype' },
+		employee_id: { existed: false, type: 'text' },
 	};
 	currentWorkExperience: WorkExperience | undefined;
 	profileImage: any;
 
-	constructor(private profileService: ProfileService, private sanitizer: DomSanitizer) {
-		super();
+	constructor(private profileService: ProfileService, private sanitizer: DomSanitizer, modalService: NgbModal) {
+		super(modalService);
+	}
+	ngOnChanges(): void {
+		this.currentWorkExperience = this.fields?.work_experiences.find((item: any) => item.default);
 	}
 
 	ngOnInit(): void {
 		super.ngOnInit();
 		this.getProfileImage();
-		this.currentWorkExperience = this.fields?.work_experiences.find((item: any) => item.currently_working);
+		this.socialLinks();
+	}
+	openModal(): void {
+		super.openModal(GeneralInformationModalComponent, 'general_information');
 	}
 
 	getProfileImage(): void {
@@ -40,5 +58,17 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 				this.profileImage = this.sanitizer.bypassSecurityTrustUrl(objectURL);
 			});
 		}
+	}
+	getCv(): void {
+		if (this.fields && this.fields.cvs && this.fields.cvs.find(item => item.default)) {
+			this.profileService.getFile(this.fields.cvs.find(item => item.default).file).subscribe(res => {
+				downloadFile(this.fields?.cvs.find(item => item.default)?.file, res);
+			});
+		}
+	}
+	socialLinks(): any[] {
+		return Object.entries(this.schema).filter(
+			(item: any[]) => item[1].type === 'social' && item[1].existed === true,
+		);
 	}
 }

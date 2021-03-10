@@ -248,3 +248,14 @@ export interface JobPostGETModel {
 	updated_at: string;
 	job_post_number: number;
 }
+
+export interface JobPosts {
+	docs: JobPostGETModel[];
+	totalDocs: number;
+	limit?: number;
+	totalPages: number;
+	page?: number;
+	pagingCounter?: number;
+	hasPrevPage?: boolean;
+	hasNextPage?: boolean;
+}

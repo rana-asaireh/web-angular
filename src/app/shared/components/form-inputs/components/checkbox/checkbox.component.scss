@@ -60,10 +60,11 @@
 		height: 17px;
 		width: 17px;
 		background-color: #f1f1f1;
+		border-radius: 2px;
 
 		/* Style the checkmark/indicator */
 		&:after {
-			right: 7px;
+			right: 6px;
 			top: 3px;
 			width: 5px;
 			height: 10px;

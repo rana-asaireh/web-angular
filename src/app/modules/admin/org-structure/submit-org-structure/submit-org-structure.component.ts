@@ -1,9 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { OrgStructureService } from '../service/org-structure.service';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { OrgStructure } from '@shared/models/org-structure';
-import { ALERT_TYPES } from '@shared/components/alert/alert.component';
-import { REDIRECT_AFTER_TIME } from '@shared/constants';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-submit-org-structure',
@@ -12,11 +13,8 @@ import { REDIRECT_AFTER_TIME } from '@shared/constants';
 })
 export class SubmitOrgStructureComponent implements OnInit {
 	isLoading = false;
-	errorMsg = '';
-	successMsg = '';
 	orgItemId: string | null = '';
 	action = 'create';
-	alertType = ALERT_TYPES.ERROR;
 	orgItemDetails: OrgStructure = {
 		name: '',
 		levels: [],
@@ -24,8 +22,9 @@ export class SubmitOrgStructureComponent implements OnInit {
 	};
 	constructor(
 		private orgStructureService: OrgStructureService,
-		private router: Router,
 		private activatedRoute: ActivatedRoute,
+		private toastService: ToastService,
+		private translate: TranslateService,
 	) {
 		this.orgItemId = this.activatedRoute.snapshot.paramMap.get('id');
 	}
@@ -49,40 +48,46 @@ export class SubmitOrgStructureComponent implements OnInit {
 
 	submitOrgStructureForm(orgStructureFormData: any): void {
 		this.isLoading = true;
-		this.errorMsg = '';
-		this.successMsg = '';
 
 		if (this.action === 'create') {
 			this.orgStructureService.create(orgStructureFormData).subscribe(
 				() => {
-					this.successMsg = 'settings.org_structure.new_org_structure_form_added_successfully';
+					this.toastService.show(
+						this.translate.instant('settings.org_structure.new_org_structure_form_added_successfully'),
+						{
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						},
+					);
 					this.isLoading = false;
-					// redirect to list after success
-					setTimeout(() => {
-						this.router.navigate(['/admin/org-structure']);
-					}, REDIRECT_AFTER_TIME);
 				},
 				error => {
 					this.isLoading = false;
-					this.errorMsg = error?.error?.message;
+					this.toastService.show(this.translate.instant(error?.error?.errors[0].msg), {
+						classname: 'bg-danger text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
 				},
 			);
 		} else {
 			this.orgStructureService.update(orgStructureFormData, this.orgItemId).subscribe(
 				data => {
-					this.successMsg = 'settings.org_structure.org_structure_form_updated_successfully';
+					this.toastService.show(
+						this.translate.instant('settings.org_structure.org_structure_form_updated_successfully'),
+						{
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						},
+					);
 					this.isLoading = false;
 					this.orgItemDetails = data;
-					this.alertType = ALERT_TYPES.SUCCESS;
-					// redirect to list after success
-					setTimeout(() => {
-						this.router.navigate(['/admin/org-structure']);
-					}, REDIRECT_AFTER_TIME);
 				},
 				error => {
-					this.alertType = ALERT_TYPES.ERROR;
 					this.isLoading = false;
-					this.errorMsg = error?.error?.message;
+					this.toastService.show(this.translate.instant(error?.error?.errors[0].msg), {
+						classname: 'bg-danger text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
 				},
 			);
 		}

@@ -12,8 +12,15 @@ export class ProfileComponent implements OnInit {
 	constructor(private profileService: ProfileService) {}
 
 	ngOnInit(): void {
+		this.loadProfileData();
+	}
+
+	updated = (): void => {
+		this.loadProfileData();
+	};
+	loadProfileData = (): void => {
 		this.profileService.profile().subscribe((data: Profile) => {
 			this.fields = data;
 		});
-	}
+	};
 }

@@ -12,14 +12,15 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDestroy {
 	@Input() inputData: any;
 	@Input() form: FormGroup = new FormGroup({});
+	formGroup: FormGroup = new FormGroup({});
 	@Input() isStatus = false;
+	@Input() searchTerm = '';
 	@Output() filterChanged = new EventEmitter<any>();
 	sendDateTo = true;
 	itemLimit = 5;
 	checkboxes: Checkbox[] = [];
 	showMore = false;
 	statusInfo: any[] = [];
-	formGroup: FormGroup = new FormGroup({});
 	dateFrom = new Datepicker({
 		key: 'dateFrom',
 		label: 'man_power_plan.from',
@@ -41,7 +42,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 	constructor(private inputsGenerator: InputsGeneratorService) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.inputData) {
+		if (changes.inputData || changes.searchTerm) {
 			this.init();
 		}
 	}
@@ -94,6 +95,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 				},
 			});
 			this.checkboxes.push(checkbox);
+			// TODO:: i don't know why we have formGroup and form i think we should have one formGroup as Input
 			this.formGroup.addControl(item.id, this.inputsGenerator.generateFormControl(checkbox));
 		}
 	}
@@ -138,9 +140,9 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 		}
 	}
 
-	checkboxInputUpdated(): void {
+	checkboxInputUpdated($event: any): void {
 		this.selectAllCheckboxes();
-		this.filterChanged.emit();
+		this.filterChanged.emit($event);
 	}
 
 	selectAllCheckboxes(): void {

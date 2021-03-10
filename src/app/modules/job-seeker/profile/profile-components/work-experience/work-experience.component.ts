@@ -1,3 +1,4 @@
+import { WorkExperienceModalComponent } from './work-experience-modal/work-experience-modal.component';
 import { ProfileBaseComponent } from './../profile-base/profile-base.component';
 import { Component } from '@angular/core';
 
@@ -8,6 +9,29 @@ import { Component } from '@angular/core';
 })
 export class WorkExperienceComponent extends ProfileBaseComponent {
 	schema = {
-		work_experiences: { existed: false, type: 'work_experiences' },
+		work_experiences: {
+			existed: false,
+			type: 'work_experiences',
+			fields: [
+				{ name: 'company' },
+				{ name: 'job' },
+				{ name: 'sector' },
+				{ name: 'country' },
+				{ name: 'city' },
+				{ name: 'start_date' },
+				{ name: 'end_date' },
+				{ name: 'currently_working' },
+				{ name: 'roles_and_responsibilities' },
+				{ name: 'default' },
+			],
+		},
 	};
+
+	get currentFields(): any[] {
+		return this.schema.work_experiences.fields;
+	}
+
+	openModal(): void {
+		super.openModal(WorkExperienceModalComponent, 'work_experiences', this.currentFields);
+	}
 }

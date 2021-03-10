@@ -6,6 +6,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'hyr-complete-registration-form',
@@ -25,14 +26,12 @@ export class CompleteRegistrationFormComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private toastService: ToastService,
 		private translate: TranslateService,
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {
 		// activate next step to already completed one
 		this.getFormValues();
-
-		console.log(this.formGroup);
-		console.log(this.formGroup?.value?.professional_experience);
 	}
 
 	getFormValues(): any {
@@ -90,7 +89,7 @@ export class CompleteRegistrationFormComponent implements OnInit {
 					if (this.activeStep + 1 !== this.numberOfSteps) {
 						this.activateStep({ index: ++this.activeStep });
 					} else {
-						// TODO:: should redirect to profile
+						this.router.navigate(['/job-seeker/profile']);
 					}
 				},
 				(error: any) => {

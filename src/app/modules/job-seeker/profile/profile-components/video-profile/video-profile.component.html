@@ -4,7 +4,7 @@
 	</div>
 	<div class="card-body d-flex flex-column">
 		<div class="px-1">
-			<video class="w-100" [src]="profileVideo" controls></video>
+			<video *ngIf="profileVideo" class="w-100" [src]="profileVideo" controls></video>
 		</div>
 	</div>
 </div>

@@ -22,7 +22,10 @@
 					(error)="imageLoadError = true"
 				/>
 			</span>
-			<span class="fs-14 label" [ngClass]="input.config?.isCard ? 'px-4' : 'px-2'">
+			<span
+				class="fs-14 label"
+				[ngClass]="input.config?.isCard ? 'px-4' : input.config?.noSpacing ? 'px-2 m-0' : 'px-2'"
+			>
 				{{ input['label'] | translate }}
 			</span>
 			<input
@@ -53,7 +56,7 @@
 			<span class="material-icons mb-2">
 				{{ input.config?.icon }}
 			</span>
-			<span class="fs-14 label" [ngClass]="input.config?.isCard && !input.config?.icon ? 'px-4' : 'px-2'">
+			<span class="fs-14 label" [ngClass]="input.config?.isCard && !input.config?.icon ? 'px-4' : ''">
 				{{ input['label'] | translate }}
 			</span>
 			<input
