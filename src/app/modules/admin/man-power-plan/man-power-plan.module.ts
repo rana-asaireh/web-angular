@@ -15,6 +15,11 @@ import { JobPostDetailsComponent } from './job-posts-list/job-post-item/job-post
 import { JobPostApproversComponent } from './job-posts-list/job-post-item/job-post-approvers/job-post-approvers.component';
 import { JobPostStatusComponent } from './job-posts-list/job-post-item/job-post-status/job-post-status.component';
 import { JobPostItemWrapperComponent } from './job-posts-list/job-post-item-wrapper/job-post-item-wrapper.component';
+import { PublishedPostWrapperComponent } from './job-posts-list/published-post-wrapper/published-post-wrapper.component';
+import { PublishedPostItemComponent } from './job-posts-list/published-post-wrapper/published-post-item/published-post-item.component';
+import { JobPostPrettyStatusComponent } from './job-posts-list/job-post-pretty-status/job-post-pretty-status.component';
+import { JobPostDetailsPageComponent } from './job-posts-list/job-post-details-page/job-post-details-page.component';
+import { ReasonForRejectionComponent } from './job-posts-list/reason-for-rejection/reason-for-rejection.component';
 
 @NgModule({
 	declarations: [
@@ -28,6 +33,11 @@ import { JobPostItemWrapperComponent } from './job-posts-list/job-post-item-wrap
 		JobPostApproversComponent,
 		JobPostStatusComponent,
 		JobPostItemWrapperComponent,
+		PublishedPostWrapperComponent,
+		PublishedPostItemComponent,
+		JobPostPrettyStatusComponent,
+		JobPostDetailsPageComponent,
+		ReasonForRejectionComponent,
 	],
 	imports: [CommonModule, ManPowerPlanRoutingModule, SharedModule, NgbModule, ReactiveFormsModule],
 })

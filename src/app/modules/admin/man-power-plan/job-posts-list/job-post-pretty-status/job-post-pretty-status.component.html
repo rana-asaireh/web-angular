@@ -1,0 +1,5 @@
+<!-- this is to make sure no errors arise if the status text is not in the format we need -->
+<div *ngIf="statusTextArr.length === 2" class="mb-1">
+	{{ statusTextArr[0] }}
+	<span [class]="statusClass">{{ statusTextArr[1] }}</span>
+</div>

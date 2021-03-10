@@ -1,6 +1,6 @@
 import { Component, Input, OnChanges, Output } from '@angular/core';
 import { EventEmitter } from '@angular/core';
-import { PAGINATION_INITIALS } from '@shared/constants';
+import { getPaginationInitials } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-pagination',
@@ -8,10 +8,10 @@ import { PAGINATION_INITIALS } from '@shared/constants';
 	styleUrls: ['./pagination.component.scss'],
 })
 export class PaginationComponent implements OnChanges {
-	@Input() page = PAGINATION_INITIALS.page;
-	@Input() pageSize = PAGINATION_INITIALS.pageSize;
-	@Input() collectionSize = PAGINATION_INITIALS.collectionSize;
-	@Input() maxSize = PAGINATION_INITIALS.collectionSize;
+	@Input() page = getPaginationInitials().page;
+	@Input() pageSize = getPaginationInitials().pageSize;
+	@Input() collectionSize = getPaginationInitials().collectionSize;
+	@Input() maxSize = getPaginationInitials().collectionSize;
 
 	@Output() valueChange = new EventEmitter();
 

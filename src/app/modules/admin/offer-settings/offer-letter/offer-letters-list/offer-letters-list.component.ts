@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { ADMIN_ROLES, PAGINATION_INITIALS } from '@shared/constants';
+import { ADMIN_ROLES, getPaginationInitials } from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
 
 import { TranslateService } from '@ngx-translate/core';
@@ -28,7 +28,7 @@ export class OfferLettersListComponent implements OnInit {
 		limit: 0,
 	};
 	loading = false;
-	pagination: Pagination = PAGINATION_INITIALS;
+	pagination: Pagination = getPaginationInitials();
 	searchQuery: any = {
 		name: '',
 	};
@@ -87,7 +87,7 @@ export class OfferLettersListComponent implements OnInit {
 			this.pagination.collectionSize = collectionSize;
 			this.pagination.pageSize = pageSize;
 		} else {
-			this.pagination = PAGINATION_INITIALS;
+			this.pagination = getPaginationInitials();
 		}
 	}
 

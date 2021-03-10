@@ -54,11 +54,11 @@ export class LoginComponent implements OnInit {
 
 				switch (userType) {
 					case 'Admin':
-						this.router.navigate(['/admin/users']);
+						this.router.navigate(['/admin/man-power-plan']);
 						break;
 					case 'Jobseeker':
 						if (this.currentUserService.isProfileCompleted()) {
-							this.router.navigate(['/job-seeker/jobs']);
+							this.router.navigate(['/job-seeker/profile']);
 						} else {
 							this.router.navigate(['/job-seeker']);
 						}

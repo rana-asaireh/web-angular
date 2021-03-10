@@ -51,6 +51,7 @@ import { ColoredArrowStepperComponent } from './components/colored-arrow-stepper
 import { WizardNumberComponent } from './components/wizard-number/wizard-number.component';
 import { DegreeLevelComponent } from './components/degree-level/degree-level.component';
 import { AgePipe } from './pipes/age.pipe';
+import { PeriodPipe } from './pipes/period.pipe';
 import { LeftSideFilterComponent } from './components/left-side-filter/left-side-filter.component';
 import { JobPostAccordionContentComponent } from './components/left-side-filter/job-post-accordion-content/job-post-accordion-content.component';
 import { IntlTelInputNgModule } from 'intl-tel-input-ng';
@@ -88,6 +89,8 @@ const components = [
 	BoxCardComponent,
 	EditorComponent,
 	HeaderComponent,
+	AgePipe,
+	PeriodPipe,
 	ColoredArrowStepperComponent,
 	AgePipe,
 	LeftSideFilterComponent,

@@ -34,12 +34,12 @@
 			</div>
 			<div class="primary-radius d-flex flex-row fs-12 text-center">
 				<div class="d-flex flex-column justify-content-center px-md-3">
-					<hyr-circle-progress-bar value="40" color="#816fd5"></hyr-circle-progress-bar>
+					<hyr-circle-progress-bar [value]="40" color="#816fd5"></hyr-circle-progress-bar>
 					<span class="text-black font-weight-bold">{{ 'talent_acquisition.test_score' | translate }}</span>
 					<span class="primary-text">{{ 'talent_acquisition.pass' | translate }}</span>
 				</div>
 				<div class="d-flex flex-column justify-content-center border-left px-md-3 ml-md-3">
-					<hyr-circle-progress-bar value="90"></hyr-circle-progress-bar>
+					<hyr-circle-progress-bar [value]="90"></hyr-circle-progress-bar>
 					<span class="text-black font-weight-bold">{{
 						'talent_acquisition.matching_percentage' | translate
 					}}</span>

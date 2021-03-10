@@ -1,7 +1,13 @@
 <div class="card light-shadow" *ngIf="sectionExisted && fields">
 	<div class="card-header d-flex justify-content-between">
 		<span class="font-weight-bold">{{ 'job_seeker.skills' | translate }}</span>
-		<span class="px-2 py-1 material-icons fs-16 rounded border">edit</span>
+		<hyr-button
+			type="button"
+			icon="edit"
+			classes="px-2 py-1 rounded border text-body"
+			[font]="'fs-16'"
+			(clicked)="openModal()"
+		></hyr-button>
 	</div>
 
 	<div class="card-body d-flex flex-column">

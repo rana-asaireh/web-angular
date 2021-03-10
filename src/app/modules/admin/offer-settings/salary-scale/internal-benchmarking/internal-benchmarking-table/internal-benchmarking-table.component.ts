@@ -3,7 +3,7 @@ import { SalaryScaleService } from '../../service/salary-scale.service';
 import { ToastService } from 'src/app/shared/services/toast/toast.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Pagination } from 'src/app/shared/models/pagination.model';
-import { PAGINATION_INITIALS } from '@shared/constants';
+import { getPaginationInitials } from '@shared/constants';
 import { InternalBenchmarkService } from '../service/internal-benchmark.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -19,7 +19,7 @@ export class InternalBenchmarkingTableComponent implements OnInit, OnChanges {
 	@Input() reload = false;
 	salaryScaleLevels: SalaryScaleLevel[] = [];
 	tableRows: any = {};
-	pagination: Pagination = PAGINATION_INITIALS;
+	pagination: Pagination = getPaginationInitials();
 	filterOptions: { id: number; key: string; value: string }[] = [
 		{ id: 1, key: 'unit_name', value: 'settings.internal_benchmarking.unit_name_filter' },
 		{ id: 2, key: 'basic', value: 'settings.internal_benchmarking.basic_filter' },
@@ -54,7 +54,7 @@ export class InternalBenchmarkingTableComponent implements OnInit, OnChanges {
 			this.pagination.collectionSize = collectionSize;
 			this.pagination.pageSize = pageSize;
 		} else {
-			this.pagination = PAGINATION_INITIALS;
+			this.pagination = getPaginationInitials();
 		}
 	}
 

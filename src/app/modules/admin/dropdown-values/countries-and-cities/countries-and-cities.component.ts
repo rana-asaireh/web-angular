@@ -6,7 +6,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import {
 	DROPDOWN_VALUES_SECTIONS_ROUTES,
 	DROPDOWN_VALUES_SECTION_TYPES,
-	PAGINATION_INITIALS,
+	getPaginationInitials,
 	TOAST_DEFAULT_DELAY,
 } from '@shared/constants';
 import { CitiesList, CountriesList, Country } from '@shared/models/countries-and-cities.model';
@@ -23,10 +23,10 @@ import { Observable } from 'rxjs';
 export class CountriesAndCitiesComponent implements OnInit {
 	@Input() isUniversity = false;
 	loading = false;
-	countriesPagination: Pagination = { ...PAGINATION_INITIALS };
+	countriesPagination: Pagination = getPaginationInitials();
 	countriesList: CountriesList | null = null;
 	selectedCountry: Country | null = null;
-	citiesPagination: Pagination = { ...PAGINATION_INITIALS };
+	citiesPagination: Pagination = getPaginationInitials();
 	citiesList: CitiesList | null = null;
 	countrySearchQuery: any = {
 		name: '',

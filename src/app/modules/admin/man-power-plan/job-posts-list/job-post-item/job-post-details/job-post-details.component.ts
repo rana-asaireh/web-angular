@@ -1,41 +1,33 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { OrgStructureService } from '../../../../org-structure/service/org-structure.service';
-import { ToastService } from 'src/app/shared/services/toast/toast.service';
-import { TOAST_DEFAULT_DELAY } from 'src/app/shared/constants';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { JobPost } from '@shared/models/job-post-item.model';
+import { OrgStructure } from '@shared/models/org-structure';
 
 @Component({
 	selector: 'hyr-job-post-details',
 	templateUrl: './job-post-details.component.html',
 	styleUrls: ['./job-post-details.component.scss'],
 })
-export class JobPostDetailsComponent implements OnInit {
+export class JobPostDetailsComponent implements OnInit, OnChanges {
 	@Input() jobPost!: JobPost;
+	@Input() userOrgStructures: OrgStructure[] = [];
 	levels: { name: string; id: string; selectedUnits: any[] }[] = [];
 
-	constructor(private orgStructureService: OrgStructureService, private toastService: ToastService) {}
+	constructor() {}
 
-	ngOnInit(): void {
-		this.loadOrgStructLevels();
-	}
+	ngOnInit(): void {}
 
-	loadOrgStructLevels(): void {
-		this.orgStructureService.getItem(this.jobPost.basic_details.org_structure).subscribe(
-			(data: any) => {
-				if (data.levels) {
-					for (const level of data.levels) {
-						this.levels.push({ name: level.name, id: level._id, selectedUnits: [] });
-					}
-					this.addSelectedUnits();
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.userOrgStructures) {
+			const jobPostOrgStructure = this.userOrgStructures.find(
+				org => this.jobPost.basic_details.org_structure._id === org._id,
+			);
+			if (jobPostOrgStructure?.levels.length) {
+				for (const level of jobPostOrgStructure.levels) {
+					this.levels.push({ name: level.name, id: level._id, selectedUnits: [] });
 				}
-			},
-			(error: any) => {
-				this.toastService.show(error?.error?.message, {
-					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
-			},
-		);
+				this.addSelectedUnits();
+			}
+		}
 	}
 
 	getLevelById(id: string): any {
@@ -49,7 +41,9 @@ export class JobPostDetailsComponent implements OnInit {
 	addSelectedUnits(): void {
 		for (const unit of this.jobPost.basic_details.org_structure_units) {
 			const level = this.getLevelById((unit.level as any)._id);
-			level.selectedUnits.push({ name: unit.name, id: unit._id });
+			if (level) {
+				level.selectedUnits.push({ name: unit.name, id: unit._id });
+			}
 		}
 	}
 

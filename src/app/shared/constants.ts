@@ -1,3 +1,5 @@
+import { Pagination } from './models/pagination.model';
+
 // constants example
 export const USER_STATUS = {
 	ACTIVE: 'ACTIVE',
@@ -28,12 +30,14 @@ export const ADMIN_ROLES = {
 	EMAIL_TEMPLATE_UPDATE: 'emailTemplates_update',
 };
 
-export const PAGINATION_INITIALS = {
-	page: 1,
-	pageSize: 4,
-	collectionSize: 1,
-	maxSize: 100,
-};
+export function getPaginationInitials(): Pagination {
+	return {
+		page: 1,
+		pageSize: 4,
+		collectionSize: 1,
+		maxSize: 100,
+	};
+}
 
 export const PHONE_INPUT_INITIALS = {
 	separateDialCode: false,

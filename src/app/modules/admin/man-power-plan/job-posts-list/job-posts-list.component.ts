@@ -2,8 +2,14 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { OrgStructure } from '@shared/models/org-structure';
+import { ToastService } from '@shared/services/toast/toast.service';
 import { Subject } from 'rxjs';
+import { OrgStructureService } from '../../org-structure/service/org-structure.service';
+import { JobPostListService } from './job-post-list.service';
 import { JobPostSubmitComponent } from './job-post-submit/job-post-submit.component';
 
 @Component({
@@ -19,12 +25,20 @@ export class JobPostsListComponent implements OnInit {
 	filterSections: any[] = [];
 	userOrgStructures: OrgStructure[] = [];
 	form: FormGroup = new FormGroup({});
-	orgStructDropdown: any;
-	selectedOrgStructId: any;
 	jopPostModalReference: NgbModalRef | null = null;
-	reloadPostsSubject: Subject<void> = new Subject<void>();
+	reloadBudgetedVacanciesPostsSubject: Subject<void> = new Subject<void>();
+	reloadJobRequisitionsPostsSubject: Subject<void> = new Subject<void>();
+	reloadPublishedPostsSubject: Subject<void> = new Subject<void>();
 
-	constructor(private modalService: NgbModal, private activatedRoute: ActivatedRoute, private router: Router) {}
+	constructor(
+		private modalService: NgbModal,
+		private activatedRoute: ActivatedRoute,
+		private router: Router,
+		private translateService: TranslateService,
+		private jobPostListService: JobPostListService,
+		private toastService: ToastService,
+		private orgStructureService: OrgStructureService,
+	) {}
 
 	ngOnInit(): void {
 		this.activatedRoute.queryParams.subscribe(params => {
@@ -33,9 +47,11 @@ export class JobPostsListComponent implements OnInit {
 				this.openJobPostSubmit(params['jop-post-id']);
 			}
 		});
-	}
 
-	loadPosts(): void {}
+		this.orgStructureService.getCurrentUserOrgStructures().subscribe((data: OrgStructure[]) => {
+			this.userOrgStructures = data;
+		});
+	}
 
 	openJobPostSubmit(id?: string): void {
 		this.jobPostModalReference = this.modalService.open(JobPostSubmitComponent, {
@@ -62,7 +78,7 @@ export class JobPostsListComponent implements OnInit {
 
 		this.jobPostModalReference.result.then(
 			() => {
-				this.reloadPosts();
+				this.reloadAllTabsPosts();
 				// clear rout parmas, as the popup is no longer open
 				this.clearRouteParameters('jop-post-popup');
 			},
@@ -70,6 +86,36 @@ export class JobPostsListComponent implements OnInit {
 				// clear rout parmas, as the popup is no longer open
 				this.clearRouteParameters('jop-post-popup');
 			},
+		);
+	}
+
+	deleteJobPostItem(jobPostId: string): void {
+		const modalReference = this.modalService.open(ModalComponent);
+		modalReference.componentInstance.header = this.translateService.instant(
+			'man_power_plan.delete_job_post_confirmation_title',
+		);
+		modalReference.componentInstance.body = this.translateService.instant(
+			'man_power_plan.delete_job_post_confirmation_body',
+		);
+		modalReference.result.then(
+			() => {
+				this.jobPostListService.deleteJobPost(jobPostId).subscribe(
+					() => {
+						this.toastService.show(this.translateService.instant('man_power_plan.deleted_successfully'), {
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						});
+						this.reloadAllTabsPosts();
+					},
+					error => {
+						this.toastService.show(error?.error?.message, {
+							classname: 'bg-danger text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						});
+					},
+				);
+			},
+			() => {},
 		);
 	}
 
@@ -87,8 +133,10 @@ export class JobPostsListComponent implements OnInit {
 		});
 	}
 
-	reloadPosts(): void {
-		this.reloadPostsSubject.next(); // reload job posts in hyr-job-post-item-wrapper component
+	reloadAllTabsPosts(): void {
+		this.reloadBudgetedVacanciesPostsSubject.next(); // reload job posts in budgeted tab
+		this.reloadJobRequisitionsPostsSubject.next(); // reload job posts in requisitions tab
+		this.reloadPublishedPostsSubject.next(); // reload job posts in published tabs
 	}
 
 	changeTab(tabId: string): void {

@@ -1,3 +1,4 @@
+import { ProfessionalInformationModalComponent } from './professional-information-modal/professional-information-modal.component';
 import { ProfileBaseComponent } from '../profile-base/profile-base.component';
 import { Component } from '@angular/core';
 
@@ -8,14 +9,18 @@ import { Component } from '@angular/core';
 })
 export class ProfessionalInformationComponent extends ProfileBaseComponent {
 	schema = {
-		sector_experience: { existed: false, type: 'text' },
-		functional_area: { existed: false, type: 'text' },
+		sector_experience: { existed: false, type: 'dropdown' },
+		functional_area: { existed: false, type: 'dropdown' },
 		years_of_experience: { existed: false, type: 'text' },
-		experience_level: { existed: false, type: 'text' },
-		highest_education: { existed: false, type: 'text' },
-		job_by_title: { existed: false, type: 'text' },
+		experience_level: { existed: false, type: 'dropdown' },
+		highest_education: { existed: false, type: 'dropdown' },
+		current_job_type: { existed: false, type: 'dropdown' },
 		last_month_salary: { existed: false, type: 'text' },
 		expected_monthly_salary: { existed: false, type: 'text' },
 		notice_period: { existed: false, type: 'text' },
 	};
+
+	openModal(): void {
+		super.openModal(ProfessionalInformationModalComponent, 'professional_information');
+	}
 }
