@@ -216,10 +216,8 @@ export class PublishedPostWrapperComponent implements OnInit {
 
 	orgStructureSelectionChange(event: any): void {
 		if (!event.id) {
-			// this.resetLevelsSections();
 			return;
 		}
-		// this.resetLevelsSections();
 		const orgStructure = this.getSelectedOrgStructure(event.id);
 		if (orgStructure) {
 			for (const level of orgStructure.levels) {
