@@ -1,5 +1,6 @@
 import { Admin } from './admin.model';
 import { Unit } from './org-structure';
+import { ExtraDetails } from './job-post.model';
 
 export interface Recruiter {
 	roles: string[];
@@ -44,7 +45,7 @@ export interface JobPostBasicDetails {
 	approvers: Approver[];
 	hiring_managers: JobPostHiringManager[];
 	title: string;
-	org_structure: string;
+	org_structure: any;
 	budgeted: boolean;
 	number_of_vacancies: number;
 }
@@ -65,13 +66,19 @@ export interface StatusHistory {
 }
 
 export interface JobPost {
+	views: number;
 	deleted: boolean;
 	_id: string;
 	basic_details: JobPostBasicDetails;
+	extra_details?: ExtraDetails;
 	created_by: string;
 	status_history: StatusHistory[];
 	created_at: Date;
 	updated_at: Date;
+	requisition_date?: Date;
+	publishing_date?: Date;
+	closing_date?: Date;
 	job_post_number: number;
 	__v: number;
+	latest_status: StatusHistory;
 }

@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { PAGINATION_INITIALS } from '@shared/constants';
+import { getPaginationInitials } from '@shared/constants';
 import { EvaluationForm, EvaluationForms } from '@shared/models/evaluation-forms.model';
 import { Pagination } from '@shared/models/pagination.model';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -18,7 +18,7 @@ import { EvaluationFormService } from '../service/evaluation-form.service';
 export class EvaluationFormsListComponent implements OnInit {
 	forms: EvaluationForms = { docs: [], totalDocs: 0, limit: 0 };
 	loading = false;
-	pagination: Pagination = PAGINATION_INITIALS;
+	pagination: Pagination = getPaginationInitials();
 	searchQuery: any = {
 		name: '',
 	};
@@ -55,7 +55,7 @@ export class EvaluationFormsListComponent implements OnInit {
 			this.pagination.collectionSize = collectionSize;
 			this.pagination.pageSize = pageSize;
 		} else {
-			this.pagination = PAGINATION_INITIALS;
+			this.pagination = getPaginationInitials();
 		}
 	}
 	onDelete(form: EvaluationForm): void {

@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, OnChanges, SimpleChanges, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Input, OnChanges, SimpleChanges, Output, EventEmitter, OnDestroy } from '@angular/core';
 import { FormGroup, Validators } from '@angular/forms';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
@@ -9,7 +9,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 	templateUrl: './job-post-accordion-content.component.html',
 	styleUrls: ['./job-post-accordion-content.component.scss'],
 })
-export class JobPostAccordionContentComponent implements OnInit, OnChanges {
+export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDestroy {
 	@Input() inputData: any;
 	@Input() form: FormGroup = new FormGroup({});
 	formGroup: FormGroup = new FormGroup({});
@@ -23,19 +23,19 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges {
 	statusInfo: any[] = [];
 	dateFrom = new Datepicker({
 		key: 'dateFrom',
-		label: 'settings.man_power_plan_search.from',
+		label: 'man_power_plan.from',
+		placeholder: 'man_power_plan.from',
 		config: {
 			hideTopLabel: true,
-			classes: '',
 		},
 	});
 	dateTo = new Datepicker({
 		key: 'dateTo',
-		label: 'settings.man_power_plan_search.to',
+		label: 'man_power_plan.to',
+		placeholder: 'man_power_plan.to',
 		validation: {},
 		config: {
 			hideTopLabel: true,
-			classes: '',
 		},
 	});
 
@@ -55,6 +55,10 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges {
 		this.showMore = false;
 		this.statusInfo = [];
 		this.formGroup = new FormGroup({});
+		if (this.form.controls[this.inputData.key]) {
+			// remove control
+			this.form.removeControl(this.inputData.key);
+		}
 		this.form.addControl(this.inputData.key, this.formGroup);
 		if (this.inputData.isDateRange) {
 			this.formGroup.addControl('dateFrom', this.inputsGenerator.generateFormControl(this.dateFrom));
@@ -69,7 +73,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges {
 
 	generateCheckboxes(): void {
 		const selectAllCheckbox = new Checkbox({
-			key: 'selectAll',
+			key: 'selectAll' + this.inputData.key,
 			label: '',
 			value: false,
 			config: {
@@ -77,7 +81,10 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges {
 			},
 		});
 		this.checkboxes.push(selectAllCheckbox);
-		this.formGroup.addControl('selectAll', this.inputsGenerator.generateFormControl(selectAllCheckbox));
+		this.formGroup.addControl(
+			'selectAll' + this.inputData.key,
+			this.inputsGenerator.generateFormControl(selectAllCheckbox),
+		);
 		for (const item of this.inputData.children) {
 			const checkbox = new Checkbox({
 				key: item.id,
@@ -106,9 +113,9 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges {
 
 	getShowLabel(): string {
 		if (this.showMore) {
-			return 'settings.man_power_plan_search.show_less';
+			return 'man_power_plan.show_less';
 		}
-		return 'settings.man_power_plan_search.show_more';
+		return 'man_power_plan.show_more';
 	}
 
 	showMoreButtonNeeded(): boolean {
@@ -134,7 +141,19 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges {
 	}
 
 	checkboxInputUpdated($event: any): void {
+		this.selectAllCheckboxes();
 		this.filterChanged.emit($event);
+	}
+
+	selectAllCheckboxes(): void {
+		const formGroupControls = this.formGroup.controls;
+		const selectAllValue = formGroupControls[this.checkboxes[0].key].value;
+		const keys = Object.keys(formGroupControls);
+		if (selectAllValue) {
+			for (const key of keys) {
+				formGroupControls[key].setValue(true);
+			}
+		}
 	}
 
 	dateFromUpdated(event: any): void {
@@ -160,6 +179,13 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges {
 	dateToUpdated(): void {
 		if (this.formGroup.controls.dateTo.dirty && this.formGroup.controls.dateTo.valid && this.sendDateTo) {
 			this.filterChanged.emit();
+		}
+	}
+
+	ngOnDestroy(): void {
+		if (this.form.controls[this.inputData.key]) {
+			// remove control
+			this.form.removeControl(this.inputData.key);
 		}
 	}
 }

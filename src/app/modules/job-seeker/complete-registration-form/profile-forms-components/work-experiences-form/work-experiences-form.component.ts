@@ -1,6 +1,6 @@
 import { ChangeDetectorRef, Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
+import { FormArray, FormBuilder, FormGroup, AbstractControl } from '@angular/forms';
 import { ExperienceLevel } from '@shared/models/experience-levels.model';
 import { CountriesAndCitiesService } from '../../../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { SectorsService } from '../../../../admin/dropdown-values/sectors/sectors.service';
@@ -35,6 +35,7 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	startDate = this.schemaGeneratorService.generateSchema('start_date');
 	endDate = this.schemaGeneratorService.generateSchema('end_date');
 	currentlyWorking = this.schemaGeneratorService.generateSchema('currently_working');
+	default = this.schemaGeneratorService.generateSchema('default');
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -86,6 +87,7 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 					sector: item.sector?._id,
 					start_date: generateDateObject(item.start_date),
 					currently_working: item.currently_working,
+					default: item.default,
 				});
 			});
 
@@ -154,6 +156,7 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 			end_date: this.inputsGenerator.generateFormControl(this.endDate),
 			currently_working: this.inputsGenerator.generateFormControl(this.currentlyWorking),
 			roles_and_responsibilities: this.inputsGenerator.generateFormControl(this.roles),
+			default: this.inputsGenerator.generateFormControl(this.default),
 		});
 	}
 
@@ -181,11 +184,15 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 
 	currentlyWorkingUpdated(index: number): void {
 		if (this.workExperiencesFormGroup(index).controls.currently_working.value) {
-			this.workExperiencesFormGroup(index).controls.end_date.patchValue({
-				year: new Date().getFullYear(),
-				month: new Date().getMonth() + 1,
-				day: new Date().getDay(),
-			});
+			this.workExperiencesFormGroup(index).controls.end_date.patchValue(generateDateObject(new Date()));
+		} else {
+			// in case of deselecting the currently working checkbox, set the first currently working form as default
+			const currentlyWorkingForm = this.workExperiencesForms.controls.find(
+				(item: AbstractControl) => item.get('currently_working')?.value,
+			);
+			if (currentlyWorkingForm) {
+				currentlyWorkingForm.get('default')?.patchValue(true);
+			}
 		}
 	}
 
@@ -210,5 +217,15 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 				value: item[key]?.job_seeker,
 			});
 		} catch (e) {}
+	}
+
+	defaultUpdated(event: any, index: number): void {
+		// force default to set true on click, it can be tunred into false only by selecting another one
+		event.control.patchValue('true');
+		this.workExperiencesForms.controls.forEach((item: AbstractControl, controlIndex: number) => {
+			if (index !== controlIndex) {
+				item.get('default')?.patchValue(false);
+			}
+		});
 	}
 }

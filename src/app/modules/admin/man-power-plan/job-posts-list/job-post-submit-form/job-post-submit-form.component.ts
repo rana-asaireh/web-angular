@@ -25,9 +25,10 @@ import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { apiPaths } from '@shared/api-paths';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { JobPostSubmitService } from '../job-post-submit/job-post-submit.service';
-import { User } from '@shared/models/user.model';
+import { Role, User } from '@shared/models/user.model';
 import { JobPostFieldService } from './job-post-field/job-post-field.service';
 import { Country } from '@shared/models/countries-and-cities.model';
+
 @Component({
 	selector: 'hyr-job-post-submit-form',
 	templateUrl: './job-post-submit-form.component.html',
@@ -349,8 +350,8 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			label: '',
 			// its important to define options here so the field take it when you edit on it
 			options: [],
-			dropDownSearch: (event: any) => {
-				this.loadAssessmentTestForCandidates(event.data.term);
+			dropDownSearch: (/* event: any */) => {
+				this.loadAssessmentTestForCandidates(/* event.data.term */);
 			},
 			configs: {
 				multiple: true,
@@ -700,13 +701,17 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 	onSubmit(): void {}
 
 	setRecruitersInDropdown(): void {
-		this.recruiters.options = this.recruitersList?.docs.map((recruiter, index) => {
-			return {
-				key: recruiter._id,
-				id: index,
-				value: this.fullNamePipe.transform(recruiter as any),
-			};
-		});
+		this.recruiters.options = this.recruitersList?.docs
+			.filter(recruiter => {
+				return (recruiter.roles as Role[]).some((role: Role) => role.name === 'Recruiter');
+			})
+			.map((recruiter, index) => {
+				return {
+					key: recruiter._id,
+					id: index,
+					value: this.fullNamePipe.transform(recruiter as any),
+				};
+			});
 	}
 
 	loadCountries(fieldName: string, term?: string): void {
@@ -724,7 +729,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 	loadCountryCities(country: string, term?: string): void {
 		if (country) {
 			this.countriesAndCitiesService
-				.getCitiesList(country, { name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+				.getCitiesList(country, { name: term || '' }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
 				.subscribe(response => {
 					this.populateDropdownValues(response, 'cityOfTheJob');
 				});
@@ -788,7 +793,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 	}
 	loadJobTypes(term?: string): void {
 		this.listService
-			.getList(apiPaths.admin.dropdownValues.job_types, { name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+			.getList(apiPaths.admin.dropdownValues.jobTypes, { name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
 			.subscribe(response => {
 				this.populateDropdownValues(response, 'jobType');
 			});
@@ -804,8 +809,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				this.populateDropdownValues(response, 'minimumEducation');
 			});
 	}
-	loadAssessmentTestForCandidates(term?: string): void {
-		console.log(term);
+	loadAssessmentTestForCandidates(/* term?: string */): void {
 		// TODO: Load Assessment Test For Candidates
 	}
 
@@ -839,7 +843,12 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 					benefitsControls[benefit._id] = this.inputsGeneratorService.generateFormControl(
 						this.benefitsCheckBoxes[index],
 					);
-					benefitsControls[benefit._id].setValue(this.formInitialValue?.benefitsFormGroup[benefit._id]);
+					if (
+						this.formInitialValue?.benefitsFormGroup &&
+						this.formInitialValue?.benefitsFormGroup[benefit._id]
+					) {
+						benefitsControls[benefit._id].setValue(this.formInitialValue?.benefitsFormGroup[benefit._id]);
+					}
 				});
 				this.form.addControl(
 					'benefitsFormGroup',
@@ -891,7 +900,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 	// here we need to check if the form field has value, and make sure the item is exist on options, else we need to add it
 	checkIfOptionsContainItem(options: any[], fieldName: string): void {
 		const fieldValue = this.form.value[fieldName];
-		if (fieldValue && this.formInitialValue) {
+		if (fieldValue && this.formInitialValue && this.formInitialValue[fieldName + 'Item']) {
 			if (!options.find(item => fieldValue === item.key)) {
 				if (Array.isArray(fieldValue)) {
 					options.splice(

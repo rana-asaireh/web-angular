@@ -1,12 +1,17 @@
-import { Component, Input, OnInit, OnChanges, SimpleChanges, ViewChild } from '@angular/core';
+import { Component, Input, OnInit, OnChanges, SimpleChanges, Output, EventEmitter } from '@angular/core';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobPostListService } from '../../job-post-list.service';
-import { FIXED_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { Actions } from './actions';
 import { JobPost } from '@shared/models/job-post-item.model';
+import { Router } from '@angular/router';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { ReasonForRejectionComponent } from '../../reason-for-rejection/reason-for-rejection.component';
+import { FormGroup } from '@angular/forms';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-info-section',
@@ -14,34 +19,26 @@ import { JobPost } from '@shared/models/job-post-item.model';
 	styleUrls: ['./info-section.component.scss'],
 })
 export class InfoSectionComponent implements OnInit, OnChanges {
-	@ViewChild('details') details: any;
 	@Input() type = '';
+	@Input() received = false;
+	@Input() showActions = true;
 	@Input() jobPost!: JobPost;
+	@Input() websiteSettings: any = null;
+	@Output() jobPostUpdated = new EventEmitter<any>();
 	recruiterStr = '';
 	hiringMgrStr = '';
-	action = '';
-	statuses = [
-		'Requested - Pending',
-		'Requested - Approved',
-		'Requested - Rejected',
-		'Requested - On Hold',
-		'Requested - Cancelled',
-		'Published - Active',
-		'Published - Expired',
-		'Published - On Hold',
-		'Published - Cancelled',
-	];
 	status = '';
-	statusTextArr: string[] = [];
-	statusClass = '';
-	actionsObj: any;
+	actionsObj!: Actions;
 	actions: any[] = [];
+	currency = '';
 
 	constructor(
 		private currentUserService: CurrentUserService,
 		private jobPostListService: JobPostListService,
-		private modalService: NgbModal,
 		private toastService: ToastService,
+		private router: Router,
+		private modalService: NgbModal,
+		private translate: TranslateService,
 	) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -59,8 +56,11 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 
 	init(): void {
 		this.getStatus();
-		this.actions = this.actionsObj.filterActions(this.status);
-		this.styleStatus();
+		if (this.type === 'job_requisitions' && this.received) {
+			this.actions = this.actionsObj.getReceivedJobActions();
+		} else {
+			this.actions = this.actionsObj.filterActions(this.status);
+		}
 	}
 
 	formatRecruiterStr(): void {
@@ -85,69 +85,21 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		this.hiringMgrStr = arr.join(', ');
 	}
 
-	getAction(): void {
-		if (this.status === 'Requested - Pending') {
-			this.action = '';
-		} else if (this.status === 'Requested - Approved' && (this.isAdmin() || this.isRecruiter())) {
-			this.action = 'Publish';
-		} else if (this.status === 'Requested - Rejected') {
-			this.action = 'Details';
-		} else if (
-			this.status === 'Requested - On Hold' &&
-			(this.isAdmin() || this.isHiringManager() || this.isRecruiter())
-		) {
-			this.action = 'Request Job';
-		} else if (this.status === 'Requested - Cancelled') {
-			this.action = 'Details';
-		} else if (this.status === 'Published - Active') {
-			this.action = '';
-		} else if (this.status === 'Published - Expired') {
-			this.action = '';
-		} else if (this.status === 'Published - On Hold') {
-			this.action = '';
-		} else if (this.status === 'Published - Cancelled') {
-			this.action = '';
-		} else if (this.isAdmin() || this.isHiringManager() || this.isRecruiter()) {
-			this.action = 'Request Job';
-		}
-	}
-
-	styleStatus(): void {
-		this.statusTextArr = this.status.split(' - ');
-		this.statusTextArr[0] = this.statusTextArr[0] + ' - ';
-		if (this.statusTextArr[1] === 'Pending') {
-			this.statusClass = 'text-warning';
-		} else if (this.statusTextArr[1] === 'Approved' || this.statusTextArr[1] === 'Active') {
-			this.statusClass = 'text-success';
-		} else if (this.statusTextArr[1] === 'Rejected' || this.statusTextArr[1] === 'Expired') {
-			this.statusClass = 'text-danger';
-		} else {
-			this.statusClass = 'text-headings opacity-3';
-		}
-	}
-
-	isAdmin(): boolean {
-		return this.currentUserService.hasPermission(''); // to be changed
-	}
-
-	isHiringManager(): boolean {
-		return this.currentUserService.hasFixedRole(FIXED_ROLES[0].key);
-	}
-
-	isApprover(): boolean {
-		return this.currentUserService.hasFixedRole(FIXED_ROLES[4].key);
-	}
-
-	isRecruiter(): boolean {
-		return this.currentUserService.hasFixedRole(FIXED_ROLES[1].key);
-	}
-
-	doActionOnJob(action: string): void {
-		// perform action on job
-		this.jobPostListService.performAction(this.jobPost._id, action).subscribe(
+	// preform an action on job post like: approve, publish or cancel
+	actOnJob(action: string, reason?: string): void {
+		this.jobPostListService.performAction(this.jobPost._id, action, { reason }).subscribe(
 			data => {
 				this.jobPost = data;
+				if (action === 'publish_job' || action === 'approve_job' || action === 'reject_job') {
+					this.jobPostUpdated.emit();
+				} else {
+					this.jobPostUpdated.emit(data._id);
+				}
 				this.init();
+				this.toastService.show(this.translate.instant('man_power_plan.success'), {
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
 			},
 			error => {
 				this.toastService.show(error?.error?.message, {
@@ -159,14 +111,18 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	}
 
 	showDetails(): void {
-		this.modalService.open(this.details, { ariaLabelledBy: 'modal-basic-title', centered: true });
+		this.router.navigate(['admin/man-power-plan/details', { jobPostId: this.jobPost._id }]);
 	}
 
 	performAction(action: any): void {
 		if (action.key === 'details') {
 			this.showDetails();
+		} else if (action.key === 'reject_job') {
+			this.openReasonForRejectionModal();
+		} else if (action.key === 'approve_job') {
+			this.approveJob(action.key);
 		} else {
-			this.doActionOnJob(action.key);
+			this.actOnJob(action.key);
 		}
 	}
 
@@ -177,5 +133,31 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 			return;
 		}
 		this.status = status_history[status_history.length - 1].status.name;
+	}
+
+	openReasonForRejectionModal(): void {
+		const form = new FormGroup({});
+		const modal = this.modalService.open(ReasonForRejectionComponent, { centered: true });
+		modal.componentInstance.form = form;
+		modal.result.then(() => {
+			// save button clicked
+			this.actOnJob('reject_job', form.value.reason);
+		});
+	}
+
+	approveJob(action: string): void {
+		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
+		modalReference.componentInstance.header = this.translate.instant(
+			'man_power_plan.approve_job_post_confirmation_title',
+		);
+		modalReference.componentInstance.body = this.translate.instant(
+			'man_power_plan.approve_job_post_confirmation_body',
+		);
+		modalReference.result
+			.then(() => {
+				// approve job
+				this.actOnJob(action);
+			})
+			.catch(() => {});
 	}
 }

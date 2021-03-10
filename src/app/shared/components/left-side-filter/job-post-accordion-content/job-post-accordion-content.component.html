@@ -12,9 +12,9 @@
 </div>
 <ng-template #elseBlock>
 	<div class="d-flex justify-content-between align-items-baseline">
-		<div class="text-headings text-capitalize opacity-3">
-			{{ 'settings.man_power_plan_search.all' | translate }}
-		</div>
+		<label for="{{ checkboxes[0].key }}" class="text-headings text-capitalize opacity-3 text-wrap">
+			{{ 'man_power_plan.all' | translate }}
+		</label>
 		<div>
 			<hyr-form-input [input]="checkboxes[0]" [form]="formGroup" (checkboxUpdated)="checkboxInputUpdated($event)">
 			</hyr-form-input>
@@ -24,7 +24,9 @@
 	<div *ngFor="let item of inputData.children; index as i">
 		<div *ngIf="expandCollapsedSection(i)" class="d-flex justify-content-between align-items-baseline">
 			<div>
-				<span class="text-headings text-capitalize opacity-3">{{ item.name }}</span>
+				<label [for]="checkboxes[i + 1].key" class="text-headings text-capitalize opacity-3">{{
+					item.name
+				}}</label>
 				<span *ngIf="isStatus" [class]="statusInfo[i].color">{{ statusInfo[i].name }}</span>
 			</div>
 			<div>

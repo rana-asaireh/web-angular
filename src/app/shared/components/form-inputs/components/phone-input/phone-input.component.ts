@@ -41,19 +41,17 @@ export class PhoneInputComponent implements OnInit, AfterViewInit {
 			this.ngF.form.valueChanges.subscribe(newValue => {
 				if (this.form.controls[this.input.key]) {
 					this.form.controls[this.input.key].markAsTouched();
-
 					if (newValue !== this.form.controls[this.input.key].value) {
-						setTimeout(() => {
-							this.form.controls[this.input.key].setValue(this.tellInputInstance.getNumber());
-							this.inputUpdated.emit(this.tellInputInstance.getNumber());
-							if (this.tellInputInstance && newValue[this.input.key]) {
-								if (!this.tellInputInstance.isValidNumber()) {
-									this.form.controls[this.input.key].setErrors({
-										phone: true,
-									});
-								}
+						this.tellInputInstance.isValidNumber();
+						this.form.controls[this.input.key].setValue(this.tellInputInstance.getNumber());
+						this.inputUpdated.emit(this.tellInputInstance.getNumber());
+						if (this.tellInputInstance && newValue[this.input.key]) {
+							if (!this.tellInputInstance.isValidNumber()) {
+								this.form.controls[this.input.key].setErrors({
+									phone: true,
+								});
 							}
-						});
+						}
 					}
 				}
 			});

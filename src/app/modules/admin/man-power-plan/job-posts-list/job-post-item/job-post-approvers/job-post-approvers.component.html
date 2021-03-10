@@ -1,29 +1,26 @@
-<div class="h-100 text-headings fs-14 border-right wrapper">
-	<div *ngFor="let approver of approvers">
-		<div *ngFor="let admin of approver.admins" class="m-2 d-flex justify-content-between align-items-center">
-			<div>
-				<div class="text-headings font-weight-bold mb-1 appr-count">
-					{{ 'man_power_plan.approver' | translate }}
-				</div>
-				<div class="text-primary">{{ admin | fullName }}</div>
-				<div *ngIf="admin.date" class="text-headings opacity-4">
-					{{ admin.date | date: 'd MMMM y, h:mm a' }}
-				</div>
+<div class="h-100 text-headings fs-14 wrapper">
+	<div *ngFor="let approver of approvers" class="m-2 d-flex justify-content-between align-items-center">
+		<div class="flex-shrink-0">
+			<div class="text-headings font-weight-bold mb-1 appr-count">
+				{{ 'man_power_plan.approvers' | translate }}
 			</div>
-			<div class="d-flex flex-column align-items-end">
-				<div class="d-flex">
-					<span class="text-capitalize fs-12" [class]="getStatusColor()">{{ status }}</span>
-					<small *ngIf="status === 'Rejected'" class="text-headings opacity-4">
-						- {{ 'man_power_plan.reason_for_rejection' | translate }}</small
-					>
-				</div>
-				<hyr-button
-					*ngIf="status === 'Rejected'"
-					classes="btn btn-outline-primary btn-sm py-0 px-1 m-1"
-					label="man_power_plan.request_again"
-				>
-				</hyr-button>
+			<div class="text-primary">{{ formatAdminsStr(approver.admins) }}</div>
+			<div *ngIf="approver.status" class="text-headings opacity-4">
+				{{ approver.status.at | date: 'd MMMM y, h:mm a' }}
 			</div>
+		</div>
+		<div *ngIf="approver.status" class="d-flex flex-wrap justify-content-end">
+			<span class="text-capitalize fs-12" [class]="getStatusColor(approver.status.status.name)">{{
+				displayApproverStatus(approver.status.status.name)
+			}}</span>
+			<small
+				*ngIf="approver.status.reason"
+				class="text-headings opacity-4"
+				[ngbTooltip]="approver.status.reason"
+				placement="bottom"
+			>
+				- {{ 'man_power_plan.reason_for_rejection' | translate }}
+			</small>
 		</div>
 	</div>
 </div>

@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { JobSeekerJobsService } from '../job-seeker-jobs.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { DROPDOWN_VALUES_SECTION_TYPES, PAGINATION_INITIALS, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { DROPDOWN_VALUES_SECTION_TYPES, getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { CountriesAndCitiesService } from '../../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { SectorsService } from '../../../admin/dropdown-values/sectors/sectors.service';
 import { ExperienceLevelsService } from '../../../admin/dropdown-values/experience-levels/experience-levels.service';
@@ -40,7 +40,7 @@ export class AllJobsComponent implements OnInit {
 		limit: 0,
 	};
 	searchTerm = '';
-	pagination: Pagination = PAGINATION_INITIALS;
+	pagination: Pagination = getPaginationInitials();
 	filterSections: Filter[] = [];
 
 	ngOnInit(): void {
@@ -238,7 +238,7 @@ export class AllJobsComponent implements OnInit {
 			this.pagination.collectionSize = collectionSize;
 			this.pagination.pageSize = pageSize;
 		} else {
-			this.pagination = PAGINATION_INITIALS;
+			this.pagination = getPaginationInitials();
 		}
 	}
 

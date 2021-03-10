@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 
 @Component({
 	selector: 'hyr-job-post-approvers',
@@ -7,20 +8,34 @@ import { Component, Input, OnInit } from '@angular/core';
 })
 export class JobPostApproversComponent implements OnInit {
 	@Input() approvers: any[] = [];
-	status = '';
 
 	constructor() {}
 
 	ngOnInit(): void {}
 
-	getStatusColor(): string {
-		if (this.status === 'approved') {
+	getStatusColor(status: string): string {
+		if (status === 'Requested - Approved') {
 			return 'text-success';
-		} else if (this.status === 'pending') {
+		} else if (status === 'Requested - Pending') {
 			return 'text-warning';
-		} else if (this.status === 'rejected') {
+		} else if (status === 'Requested - Rejected') {
 			return 'text-danger';
 		}
 		return '';
+	}
+
+	formatAdminsStr(admins: any[]): string {
+		const arr = [];
+		const fullNamePipe = new FullNamePipe();
+		for (const admin of admins) {
+			const adminSt = fullNamePipe.transform(admin);
+			arr.push(adminSt);
+		}
+		return arr.join(', ');
+	}
+
+	displayApproverStatus(status: string): string {
+		const arr = status.split(' - ');
+		return arr[1];
 	}
 }

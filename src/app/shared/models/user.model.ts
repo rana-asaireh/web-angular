@@ -41,6 +41,7 @@ export interface Role {
 	permissions: any;
 	deleted: boolean;
 	fixed: boolean;
+	key?: string;
 }
 
 export interface FilterOptions {

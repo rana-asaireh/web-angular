@@ -16,6 +16,8 @@ export interface Item {
 	deleted: boolean;
 	_id: string;
 	name: string;
+	job_post: string;
+	job_seeker: string;
 	order: number;
 	type: string;
 	__v: number;
