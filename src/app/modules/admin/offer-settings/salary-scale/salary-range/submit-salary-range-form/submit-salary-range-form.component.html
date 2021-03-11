@@ -13,6 +13,14 @@
 			</div>
 			<div class="col-6 salary-to">
 				<hyr-form-input [input]="salaryTo" [form]="form" class="mb-3"></hyr-form-input>
+				<div class="error-messages text-danger fs-11">
+					<div
+						*ngIf="form.controls.salaryTo?.touched && form.controls.salaryTo?.errors?.lessThanFrom"
+						class="my-1"
+					>
+						{{ 'settings.offer_settings.to_should_be_grater_than_from' | translate }}
+					</div>
+				</div>
 			</div>
 		</div>
 	</div>

@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { AbstractControl, FormControl, FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
@@ -35,6 +35,16 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 		placeholder: 'settings.offer_settings.to',
 		validation: {
 			required: true,
+			custom: {
+				to: (control: AbstractControl) => {
+					if (Number(control.value) < Number(this.form.get('salaryFrom')?.value)) {
+						return {
+							lessThanFrom: true,
+						};
+					}
+					return null;
+				},
+			},
 		},
 	});
 
