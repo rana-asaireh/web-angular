@@ -3,7 +3,9 @@ import { NgForm } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { AdminsList } from '@shared/models/admin.model';
 import { OrgStructure } from '@shared/models/org-structure';
+import { Role } from '@shared/models/user.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { OrgStructureUnitsService } from '../services/org-structure-units.service';
 
@@ -23,6 +25,7 @@ export class OrgUnitSubmitComponent implements OnInit {
 	organization: OrgStructure | null = null;
 
 	currentUnit: any;
+	adminsList: AdminsList | null = null;
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -36,7 +39,11 @@ export class OrgUnitSubmitComponent implements OnInit {
 	ngOnInit(): void {
 		this.orgStructureUnitsService.getAdmins(1000).subscribe(
 			data => {
-				this.hiringManagersList = data;
+				this.adminsList = { ...data };
+				this.hiringManagersList = { ...data };
+				this.hiringManagersList.docs = data.docs.filter(admin =>
+					(admin.roles as Role[]).some(role => role.name === 'Hiring Manager'),
+				);
 			},
 			() => {},
 		);

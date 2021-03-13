@@ -1,17 +1,25 @@
-import { Component, OnInit, Input, Output, EventEmitter, AfterViewInit, OnChanges, SimpleChanges } from '@angular/core';
+import {
+	Component,
+	OnInit,
+	Input,
+	Output,
+	EventEmitter,
+	OnChanges,
+	SimpleChanges,
+	ChangeDetectorRef,
+} from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 // import { debounceTime } from 'rxjs/operators';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
-
 @Component({
 	selector: 'hyr-left-side-filter',
 	templateUrl: './left-side-filter.component.html',
 	styleUrls: ['./left-side-filter.component.scss'],
 })
-export class LeftSideFilterComponent implements OnInit, AfterViewInit, OnChanges {
+export class LeftSideFilterComponent implements OnInit, OnChanges {
 	@Input() sections: any[] = [];
 	@Input() searchTerm = '';
 	@Output() formSubmitted = new EventEmitter<any>();
@@ -19,6 +27,7 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit, OnChanges
 	@Output() dropDownSearched = new EventEmitter<any>();
 	@Output() checkBoxUpdated = new EventEmitter<any>();
 	@Output() searchUpdated = new EventEmitter<any>();
+	@Output() filterChanged = new EventEmitter<any>();
 	formGroup: FormGroup = new FormGroup({});
 	dropdowns: any = {};
 	inputRanges: any = [];
@@ -29,31 +38,30 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit, OnChanges
 			hideTopLabel: true,
 		},
 	});
-	constructor(private inputsGenerator: InputsGeneratorService) {}
-
+	expandedSections: string[] = [];
+	constructor(private inputsGenerator: InputsGeneratorService, private ref: ChangeDetectorRef) {}
 	ngOnInit(): void {
 		this.formGroup.addControl('searchInput', this.inputsGenerator.generateFormControl(this.searchInput));
 	}
-
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.sections) {
 			if (changes.sections.previousValue) {
 				this.removeOldControls(changes.sections.previousValue);
 			}
+			this.ref.detectChanges();
+			if (changes?.sections?.currentValue?.length) {
+				this.generateFieldsInputs();
+			}
 		}
-
-		// refresh the menu when search query updated with the new results
-		this.generateFieldsInputs(this?.sections);
+		// expand all
+		this.expandedSections = [];
+		(changes.sections.currentValue || []).forEach((_: any, index: number) => {
+			this.expandedSections.push('panel-' + (index + 1));
+		});
 	}
 
-	ngAfterViewInit(): void {
-		// this.formGroup.controls.query.valueChanges.pipe(debounceTime(1000)).subscribe(data => {
-		// 	this.queryFieldChanged(data);
-		// });
-	}
-
-	generateFieldsInputs(sections: any): void {
-		sections.forEach((section: any) => {
+	generateFieldsInputs(): void {
+		this.sections.forEach((section: any) => {
 			if (section.type === 'dropdown') {
 				const inputSchema = new Dropdown({
 					key: section.key,
@@ -98,14 +106,15 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit, OnChanges
 			}
 		});
 	}
-
 	removeOldControls(previousSections: any[]): void {
 		this.dropdowns = [];
 		for (const section of previousSections) {
-			this.formGroup.removeControl(section.key);
+			// remove only 'dropdown' and 'input-range', accordion will be handled by job-post-accordion
+			if (section.key === 'input-range' || section.key === 'dropdown') {
+				this.formGroup.removeControl(section.key);
+			}
 		}
 	}
-
 	emitFormData(): void {
 		const value = this.formGroup.value;
 		if (!value.filter) {
@@ -135,10 +144,11 @@ export class LeftSideFilterComponent implements OnInit, AfterViewInit, OnChanges
 		return index;
 	}
 
-	//
-	// queryFieldChanged(query: string): void {
-	// 	if (query) {
-	// 		this.emitFormData();
-	// 	}
-	// }
+	emitFilterChanged(section: any, formGroupValue: any): void {
+		this.filterChanged.emit({ section, formGroupValue });
+	}
+
+	trackByFn(_: number, item: any): string {
+		return item.key;
+	}
 }

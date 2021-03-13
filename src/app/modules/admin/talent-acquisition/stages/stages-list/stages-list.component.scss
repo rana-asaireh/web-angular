@@ -1,0 +1,12 @@
+.stage {
+	height: 75px;
+	min-width: 130px;
+	border-radius: 0;
+}
+.stage-head {
+	width: 34%;
+	height: 7px;
+	margin-right: -4px;
+	-webkit-transform: skewX(-30deg);
+	transform: skewX(-30deg);
+}

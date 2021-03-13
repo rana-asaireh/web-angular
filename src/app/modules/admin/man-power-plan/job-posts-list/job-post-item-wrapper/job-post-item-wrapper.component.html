@@ -1,7 +1,14 @@
-<div class="d-flex w-100 justify-content-between">
-	<hyr-left-side-filter class="pr-3" [sections]="filterSections" (formSubmitted)="filterFormSubmitted($event)">
-	</hyr-left-side-filter>
-	<div class="d-flex flex-column flex-grow-1">
+<div class="row">
+	<div class="col-3">
+		<hyr-left-side-filter
+			[sections]="filterSections"
+			(formSubmitted)="filterFormSubmitted($event)"
+			(filterChanged)="filterFormSubmitted($event)"
+			(searchUpdated)="filterFormSubmitted($event)"
+		>
+		</hyr-left-side-filter>
+	</div>
+	<div class="col-9">
 		<div class="w-100 pb-4 border-bottom d-flex justify-content-between align-items-center">
 			<hyr-form-input [input]="orgStructDropdown" [form]="form" (dropdownChanged)="orgStructureChange($event)">
 			</hyr-form-input>
@@ -22,17 +29,27 @@
 			></hyr-form-input>
 		</div>
 		<div class="w-100">
-			<div *ngFor="let jobPost of jobPosts">
+			<div
+				*ngIf="jobPostList.docs && jobPostList.docs.length === 0"
+				class="text-headings d-flex justify-content-center opacity-2 m-5"
+			>
+				{{ 'man_power_plan.no_results_found' | translate }}
+			</div>
+			<div *ngFor="let jobPost of jobPostList.docs">
 				<hyr-job-post-item
 					[jobPost]="jobPost"
 					[form]="postsFormGroup"
-					[editable]="type === 'budgeted_vacancies'"
 					[type]="type"
+					[received]="received"
 					(editJobPostItem)="editJobPostItem.emit($event)"
+					(deleteJobPostItem)="deleteJobPostItem.emit($event)"
+					(jobPostUpdated)="jobPostUpdated()"
+					[userOrgStructures]="userOrgStructures"
+					[websiteSettings]="websiteSettings"
 				></hyr-job-post-item>
 			</div>
 			<hyr-pagination
-				*ngIf="jobPosts"
+				*ngIf="jobPostList && jobPostList.totalPages > 1"
 				(valueChange)="changePage($event)"
 				[page]="pagination.page"
 				[collectionSize]="pagination.collectionSize"

@@ -133,6 +133,71 @@ export class JobPostSubmitService {
 			] = unitHiringManagers;
 		});
 
+		const extraDetails = jobPost.extra_details
+			? {
+					jobType: jobPost.extra_details.job_type?._id,
+					jobTypeItem: jobPost.extra_details.job_type,
+					countryOfTheJob: jobPost.extra_details.job_country?._id,
+					countryOfTheJobItem: jobPost.extra_details.job_country,
+					cityOfTheJob: jobPost.extra_details.job_city?._id,
+					cityOfTheJobItem: jobPost.extra_details.job_city,
+					sector: jobPost.extra_details.sector?._id,
+					sectorItem: jobPost.extra_details.sector,
+					functionalArea: jobPost.extra_details.functional_area?._id,
+					functionalAreaItem: jobPost.extra_details.functional_area?._id,
+					minimumEducation: jobPost.extra_details.minimum_education?._id,
+					minimumEducationItem: jobPost.extra_details.minimum_education,
+					experienceLevel: jobPost.extra_details.experience_level?._id,
+					experienceLevelItem: jobPost.extra_details.experience_level,
+					benefitsFormGroup: jobPost.extra_details.benefits?.reduce((acc: any, benefit: any) => {
+						acc[benefit._id] = true;
+						return acc;
+					}, {}),
+					jobStartDate: generateDateObject(jobPost.extra_details.start_date),
+					jobExpiryDate: generateDateObject(jobPost.extra_details.expiry_date),
+					yearsOfExperienceFrom: jobPost.extra_details.years_of_experience_from,
+					yearsOfExperienceTo: jobPost.extra_details.years_of_experience_to,
+					expectedMonthlySalaryFrom: jobPost.extra_details.expected_monthly_salary_from,
+					expectedMonthlySalaryTo: jobPost.extra_details.expected_monthly_salary_to,
+					internalHiring: jobPost.extra_details.internal_hiring,
+					jobDescription: jobPost.extra_details.job_description,
+					jobRequirements: jobPost.extra_details.job_requirements,
+					joiningDate: generateDateObject(jobPost.extra_details.joining_date),
+					immediately: jobPost.extra_details.immediately,
+			  }
+			: null;
+		const preferable = jobPost.preferable
+			? {
+					skills: jobPost.preferable.skills?.map((unit: any) => unit._id),
+					skillsItem: jobPost.preferable.skills,
+					languagesKnown: jobPost.preferable.languages?.map((unit: any) => unit._id),
+					languagesKnownItem: jobPost.preferable.languages,
+					nationalities: jobPost.preferable.nationalities?.map((unit: any) => unit._id),
+					nationalitiesItem: jobPost.preferable.nationalities,
+					visaStatus: jobPost.preferable.visa_status?._id,
+					visaStatusItem: jobPost.preferable.visa_status,
+					drivingLicense: jobPost.preferable.driving_license,
+					country: jobPost.preferable.country?._id,
+					countryItem: jobPost.preferable.country,
+					gender: jobPost.preferable.gender?._id,
+					genderItem: jobPost.preferable.gender,
+					martialStatus: jobPost.preferable.marital_status?._id,
+					martialStatusItem: jobPost.preferable.marital_status,
+			  }
+			: null;
+		const selectionCriteria = jobPost.selection_criteria
+			? {
+					criteriaApplicantLocation: !!jobPost.selection_criteria.applicant_location,
+					criteriaAge: !!jobPost.selection_criteria.age,
+					criteriaApplicantCity: !!jobPost.selection_criteria.applicant_city,
+					criteriaYearOfExperience: !!jobPost.selection_criteria.years_of_experience,
+					criteriaApplicantNationality: !!jobPost.selection_criteria.applicant_nationality,
+					criteriaExperienceLevel: !!jobPost.selection_criteria.experience_level,
+					criteriaGender: !!jobPost.selection_criteria.gender,
+					criteriaLanguage: !!jobPost.selection_criteria.language,
+			  }
+			: null;
+
 		const jobPostFormModel = {
 			// basic_details
 			orgStructureLevels,
@@ -150,60 +215,11 @@ export class JobPostSubmitService {
 			hiringManagers: jobPost.basic_details.hiring_managers?.map((unit: any) => unit._id),
 			hiringManagersItem: jobPost.basic_details.hiring_managers,
 			// extra_details
-			jobType: jobPost.extra_details.job_type?._id,
-			jobTypeItem: jobPost.extra_details.job_type,
-			countryOfTheJob: jobPost.extra_details.job_country?._id,
-			countryOfTheJobItem: jobPost.extra_details.job_country,
-			cityOfTheJob: jobPost.extra_details.job_city?._id,
-			cityOfTheJobItem: jobPost.extra_details.job_city,
-			sector: jobPost.extra_details.sector?._id,
-			sectorItem: jobPost.extra_details.sector,
-			functionalArea: jobPost.extra_details.functional_area?._id,
-			functionalAreaItem: jobPost.extra_details.functional_area?._id,
-			minimumEducation: jobPost.extra_details.minimum_education?._id,
-			minimumEducationItem: jobPost.extra_details.minimum_education,
-			experienceLevel: jobPost.extra_details.experience_level?._id,
-			experienceLevelItem: jobPost.extra_details.experience_level,
-			benefitsFormGroup: jobPost.extra_details.benefits?.reduce((acc: any, benefit: any) => {
-				acc[benefit._id] = true;
-				return acc;
-			}, {}),
-			jobStartDate: generateDateObject(jobPost.extra_details.start_date),
-			jobExpiryDate: generateDateObject(jobPost.extra_details.expiry_date),
-			yearsOfExperienceFrom: jobPost.extra_details.years_of_experience_from,
-			yearsOfExperienceTo: jobPost.extra_details.years_of_experience_to,
-			expectedMonthlySalaryFrom: jobPost.extra_details.expected_monthly_salary_from,
-			expectedMonthlySalaryTo: jobPost.extra_details.expected_monthly_salary_to,
-			internalHiring: jobPost.extra_details.internal_hiring,
-			jobDescription: jobPost.extra_details.job_description,
-			jobRequirements: jobPost.extra_details.job_requirements,
-			joiningDate: generateDateObject(jobPost.extra_details.joining_date),
-			immediately: jobPost.extra_details.immediately,
+			...extraDetails,
 			// preferable
-			skills: jobPost.preferable.skills?.map((unit: any) => unit._id),
-			skillsItem: jobPost.preferable.skills,
-			languagesKnown: jobPost.preferable.languages?.map((unit: any) => unit._id),
-			languagesKnownItem: jobPost.preferable.languages,
-			nationalities: jobPost.preferable.nationalities?.map((unit: any) => unit._id),
-			nationalitiesItem: jobPost.preferable.nationalities,
-			visaStatus: jobPost.preferable.visa_status?._id,
-			visaStatusItem: jobPost.preferable.visa_status,
-			drivingLicense: jobPost.preferable.driving_license,
-			country: jobPost.preferable.country?._id,
-			countryItem: jobPost.preferable.country,
-			gender: jobPost.preferable.gender?._id,
-			genderItem: jobPost.preferable.gender,
-			martialStatus: jobPost.preferable.marital_status?._id,
-			martialStatusItem: jobPost.preferable.marital_status,
+			...preferable,
 			// selection_criteria
-			criteriaApplicantLocation: !!jobPost.selection_criteria.applicant_location,
-			criteriaAge: !!jobPost.selection_criteria.age,
-			criteriaApplicantCity: !!jobPost.selection_criteria.applicant_city,
-			criteriaYearOfExperience: !!jobPost.selection_criteria.years_of_experience,
-			criteriaApplicantNationality: !!jobPost.selection_criteria.applicant_nationality,
-			criteriaExperienceLevel: !!jobPost.selection_criteria.experience_level,
-			criteriaGender: !!jobPost.selection_criteria.gender,
-			criteriaLanguage: !!jobPost.selection_criteria.language,
+			...selectionCriteria,
 		};
 
 		return jobPostFormModel;
