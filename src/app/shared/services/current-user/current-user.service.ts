@@ -148,5 +148,6 @@ export class CurrentUserService {
 	logoutAndRedirect(): void {
 		this.removeUserData();
 		this.router.navigateByUrl('/auth');
+		window.location = window.location;
 	}
 }

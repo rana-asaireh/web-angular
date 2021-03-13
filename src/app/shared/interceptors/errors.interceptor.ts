@@ -13,6 +13,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 	intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
 		return next.handle(request).pipe(
 			catchError((error: HttpErrorResponse) => {
+				console.log(error);
 				let errorMessage = error?.error?.message || '';
 				if (error?.error?.errors?.length) {
 					error?.error?.errors.forEach((er: any, index: number) => {
