@@ -154,7 +154,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 		if (!selectAll && filterFormValue[sectionName]) {
 			Object.keys(filterFormValue[sectionName]).forEach(key => {
 				if (filterFormValue[sectionName][key]) {
-					filtersArray.push({ name: backEndFilterName, value: key });
+					filtersArray.push({ name: backEndFilterName, value: key.replace('published_wrapper_', '') });
 				}
 			});
 		}
@@ -225,6 +225,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 							const existingLevel = this.filterSections.find(sectionObj => sectionObj.key === level._id);
 							if (!existingLevel) {
 								this.filterSections.splice(organizationStructureSectionPosition + 1 + index, 0, {
+									// this causes a bug
 									type: 'accordion',
 									key: level._id,
 									orgStructureId: level.org_structure,
