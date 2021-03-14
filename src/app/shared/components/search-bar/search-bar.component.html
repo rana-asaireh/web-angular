@@ -1,4 +1,4 @@
-<form (ngSubmit)="onSubmit()" class="d-flex flex-row align-content-center" [formGroup]="form">
+<form (ngSubmit)="onSubmit()" class="d-md-flex flex-row align-content-center" [formGroup]="form">
 	<hyr-form-input class="mr-1" [input]="query" [form]="form" (textBoxUpdated)="queryFieldChanged($event)">
 	</hyr-form-input>
 	<hyr-form-input
@@ -14,7 +14,7 @@
 	<hyr-button
 		type="submit"
 		[disabled]="!form.valid"
-		[classes]="'btn btn-primary material-icons btn-block mt-1 mt-md-0'"
+		[classes]="'btn btn-primary material-icons btn-block mt-1 mt-md-0 w-100'"
 		label="search"
 		[loading]="isLoading"
 	>
