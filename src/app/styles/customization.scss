@@ -5,6 +5,7 @@ body,
 }
 
 .text-headings,
+.page-head,
 h1,
 h2,
 h3,
@@ -12,6 +13,13 @@ h4,
 h5,
 h6 {
 	color: var(--headings);
+	font-weight: 500 !important;
+}
+
+span,
+i,
+div {
+	font-weight: normal;
 }
 
 .btn-primary {
