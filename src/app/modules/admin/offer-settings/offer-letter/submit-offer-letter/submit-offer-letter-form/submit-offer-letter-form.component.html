@@ -1,7 +1,7 @@
 <section class="bg-white p-4 border-top h-100">
 	<form (ngSubmit)="onSubmit()" [formGroup]="formGroup" class="h-100">
 		<div class="row justify-content-between h-100">
-			<div class="col-4 col-md-4 border-right">
+			<div class="col-12 col-md-4 border-right">
 				<hyr-form-input [input]="name" [form]="formGroup"></hyr-form-input>
 				<div class="mt-5">
 					<label>{{ 'settings.offer_settings.list_of_variables' | translate }}</label>
@@ -13,7 +13,7 @@
 					</div>
 				</div>
 			</div>
-			<div class="col-8 col-md-8 pt-3">
+			<div class="col-12 col-md-8 pt-3">
 				<h4 class="text-center my-5">{{ 'settings.offer_settings.offer_letter' | translate }}</h4>
 
 				<div
@@ -30,19 +30,19 @@
 				<hyr-alert [alertType]="alertType" [message]="successMsg"></hyr-alert>
 			</div>
 
-			<div class="d-flex col-12 justify-content-end">
+			<div class="d-flex col-12 justify-content-end border-top mt-4">
 				<hyr-button
 					label="settings.offer_settings.preview"
 					type="button"
 					(clicked)="preview()"
-					classes="btn-primary mx-3 mt-5 px-3"
+					classes="btn-primary mx-3 mt-3 px-3"
 					[loading]="isLoading"
 					[disabled]="!formGroup.valid || !editorContent"
 				>
 				</hyr-button>
 				<hyr-button
 					[label]="action === 'create' ? 'settings.offer_settings.save' : 'settings.offer_settings.update'"
-					classes="btn-primary mt-5 px-3"
+					classes="btn-primary mt-3 px-3"
 					[loading]="isLoading"
 					[disabled]="!formGroup.valid || !editorContent"
 				>
