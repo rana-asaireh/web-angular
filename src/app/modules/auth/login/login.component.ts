@@ -38,6 +38,8 @@ export class LoginComponent implements OnInit {
 				},
 				() => {},
 			);
+		} else if (this.currentUserService.isCurrentUserLoggedIn()) {
+			this.router.navigate([this.currentUserService.getUserDefaultPage()]);
 		}
 	}
 
@@ -48,22 +50,7 @@ export class LoginComponent implements OnInit {
 		this.authService.login(loginData).subscribe(
 			() => {
 				this.isLoading = false;
-
-				// get user type
-				const userType = this.currentUserService.getUserType();
-
-				switch (userType) {
-					case 'Admin':
-						this.router.navigate(['/admin/man-power-plan']);
-						break;
-					case 'Jobseeker':
-						if (this.currentUserService.isProfileCompleted()) {
-							this.router.navigate(['/job-seeker/profile']);
-						} else {
-							this.router.navigate(['/job-seeker']);
-						}
-						break;
-				}
+				this.router.navigate([this.currentUserService.getUserDefaultPage()]);
 			},
 			error => {
 				this.isLoading = false;

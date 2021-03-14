@@ -13,21 +13,23 @@ export class ErrorsInterceptor implements HttpInterceptor {
 	intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
 		return next.handle(request).pipe(
 			catchError((error: HttpErrorResponse) => {
-				console.log(error);
-				let errorMessage = error?.error?.message || '';
-				if (error?.error?.errors?.length) {
-					error?.error?.errors.forEach((er: any, index: number) => {
-						errorMessage += '<br>' + (index + 1) + '. ' + er?.msg || '';
+				// if TokenExpiredError, do not show error, refresh token will happen
+				if (error.status !== 401) {
+					let errorMessage = error?.error?.message || '';
+					if (error?.error?.errors?.length) {
+						error?.error?.errors.forEach((er: any, index: number) => {
+							errorMessage += '<br>' + (index + 1) + '. ' + er?.msg || '';
+						});
+					}
+
+					this.domSanitizer.bypassSecurityTrustHtml(errorMessage);
+
+					this.toastService.show(errorMessage, {
+						classname: 'bg-danger text-light',
+						delay: TOAST_DEFAULT_DELAY,
+						html: true,
 					});
 				}
-
-				this.domSanitizer.bypassSecurityTrustHtml(errorMessage);
-
-				this.toastService.show(errorMessage, {
-					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
-					html: true,
-				});
 				return throwError(error);
 			}),
 		);
