@@ -45,9 +45,11 @@ export class SubmitSalaryRangeComponent implements OnInit {
 				const formData = this.form.value;
 				this.loading = true;
 				const range: SalaryRange = {
-					units: this.levels.map(level => {
-						return formData[this.salaryRangeService.getLevelControlName(level)];
-					}),
+					units: this.levels
+						.map(level => {
+							return formData[this.salaryRangeService.getLevelControlName(level)];
+						})
+						.filter((unit: string) => unit),
 					range_from: formData.salaryFrom,
 					range_to: formData.salaryTo,
 				};
