@@ -9,7 +9,7 @@
 			[selectableGroup]="true"
 			(change)="changed($event)"
 			[searchable]="input?.config?.isSearchable"
-			[clearable]="input?.config?.canClearAll"
+			[clearable]="input?.config?.canClearAll !== false"
 			(search)="search($event)"
 			(remove)="remove($event)"
 			[readonly]="input?.config?.isReadOnly"

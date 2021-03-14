@@ -16,14 +16,14 @@ export class DropdownValuesPopupService {
 			inputValue: string;
 		}[],
 	): NgbModalRef {
-		const modalReference = this.modalService.open(CreatePopupComponent, { ariaLabelledBy: 'modal-basic-title' });
+		const modalReference = this.modalService.open(CreatePopupComponent);
 		modalReference.componentInstance.inputs = inputs;
 		modalReference.componentInstance.header = header;
 		return modalReference;
 	}
 
 	openDeleteConfirmation(header: string, message: string): NgbModalRef {
-		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
+		const modalReference = this.modalService.open(ModalComponent);
 		modalReference.componentInstance.header = header;
 		modalReference.componentInstance.body = message;
 		return modalReference;

@@ -1,4 +1,4 @@
-import { Component, TemplateRef } from '@angular/core';
+import { Component } from '@angular/core';
 import { ToastService } from '../../services/toast/toast.service';
 
 @Component({
@@ -11,8 +11,8 @@ import { ToastService } from '../../services/toast/toast.service';
 			[delay]="toast.delay || 5000"
 			(hidden)="toastService.remove(toast)"
 		>
-			<ng-template [ngIf]="isTemplate(toast)" [ngIfElse]="text">
-				<ng-template [ngTemplateOutlet]="toast.textOrTpl"></ng-template>
+			<ng-template [ngIf]="toast.html" [ngIfElse]="text">
+				<div [innerHTML]="toast.textOrTpl"></div>
 			</ng-template>
 
 			<ng-template #text>{{ toast.textOrTpl | translate }}</ng-template>
@@ -22,8 +22,4 @@ import { ToastService } from '../../services/toast/toast.service';
 })
 export class ToastsContainerComponent {
 	constructor(public toastService: ToastService) {}
-
-	isTemplate(toast: any): boolean {
-		return toast.textOrTpl instanceof TemplateRef;
-	}
 }

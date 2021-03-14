@@ -119,6 +119,9 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 							value: value.name,
 						};
 					}),
+					config: {
+						classes: 'mx-3',
+					},
 				});
 				this.form.addControl(
 					'orgStructDropdown',
