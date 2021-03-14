@@ -141,7 +141,6 @@ export class PublishedPostWrapperComponent implements OnInit {
 				}
 			}
 		}
-		console.log(filterArray);
 		this.loadPublishedPosts(filterArray);
 	}
 
@@ -151,10 +150,6 @@ export class PublishedPostWrapperComponent implements OnInit {
 		sectionName: string,
 		backEndFilterName: string,
 	): void {
-		// console.log(filterFormValue)
-		if (sectionName === 'orgStructures') {
-			console.log(filterFormValue[sectionName]);
-		}
 		const selectAll = filterFormValue['selectAll' + sectionName];
 		if (!selectAll && filterFormValue[sectionName]) {
 			Object.keys(filterFormValue[sectionName]).forEach(key => {
@@ -166,10 +161,6 @@ export class PublishedPostWrapperComponent implements OnInit {
 	}
 
 	searchUpdated(event: any): void {
-		console.log(event);
-		// this.filterFormSubmitted({
-		// 	query: event.control.value,
-		// });
 		if (event.key === 'sectors') {
 			this.loadSectors(event?.event?.control?.value).subscribe((data: any) => {
 				const section = this.getFilterSectionByKey(event.key);
