@@ -410,6 +410,8 @@
 		"approve_job_post_confirmation_body": "هل أنت متأكد أنك تريد الموافقة على منشور الوظيفة هذا؟",
 		"no_results_found": "لم يتم العثور على نتائج",
 		"select_expiry_date": "حدد تاريخ الانتهاء",
-		"success": "تمت العملية بنجاح"
+		"success": "تمت العملية بنجاح",
+		"publish_job_post_confirmation_title":  "نشر الوظيفة",
+		"publish_job_post_confirmation_body": "هل أنت متأكد أنك تريد نشر هذا المنصب الوظيفي؟"
 	}
 }

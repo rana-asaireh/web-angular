@@ -9,6 +9,8 @@
 				*ngFor="let action of actions"
 				classes="btn-outline-primary btn-sm btn-block py-0 px-1 m-1"
 				[label]="action.label"
+				[ngbTooltip]="action.label | translate"
+				placement="bottom"
 				(clicked)="performAction(action)"
 			></hyr-button>
 			<hyr-button
