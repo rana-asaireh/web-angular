@@ -1,0 +1,8 @@
+@import 'src/app/styles/variables';
+
+ngb-rating {
+	color: $gold;
+	&:focus {
+		outline: none;
+	}
+}
