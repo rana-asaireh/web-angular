@@ -143,6 +143,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 		}
 		this.loadPublishedPosts(filterArray);
 	}
+
 	addSelectedSection(
 		filterFormValue: any,
 		filtersArray: any[],
@@ -160,9 +161,45 @@ export class PublishedPostWrapperComponent implements OnInit {
 	}
 
 	searchUpdated(event: any): void {
-		this.filterFormSubmitted({
-			query: event.control.value,
-		});
+		console.log(event);
+		// this.filterFormSubmitted({
+		// 	query: event.control.value,
+		// });
+		if (event.key === 'sectors') {
+			this.loadSectors(event?.event?.control?.value).subscribe((data: any) => {
+				const section = this.getFilterSectionByKey(event.key);
+				section.children = this.getSectionChildren(data);
+			});
+		} else if (event.key === 'functionalAreas') {
+			this.loadFunctionalArea(event?.event?.control?.value).subscribe((data: any) => {
+				const section = this.getFilterSectionByKey(event.key);
+				section.children = this.getSectionChildren(data);
+			});
+		} else if (event.key === 'byUsers') {
+			this.loadAdmins(event?.event?.control?.value).subscribe((data: any) => {
+				const section = this.getFilterSectionByKey(event.key);
+				section.children = data.docs.map((item: any) => {
+					return { name: this.fullNamePipe.transform(item), id: item._id };
+				});
+			});
+		} else if (event.key === 'jobTypes') {
+			this.loadJobTypes(event?.event?.control?.value).subscribe((data: any) => {
+				const section = this.getFilterSectionByKey(event.key);
+				section.children = this.getSectionChildren(data);
+			});
+		} else if (event.key === 'orgStructures') {
+			// this.loadOrganizationStructures(event?.event?.control?.value)
+			// 	.subscribe((data: any) => {
+			// 		const section = this.getFilterSectionByKey(event.key);
+			// 		section.children = this.getSectionChildren(data);
+			// 	});
+		} else if (event.key === 'datePublished') {
+		} else if (event.key === 'status') {
+		}
+	}
+
+	getFilterSectionByKey(key: string): any {
+		return this.filterSections.find(section => section.key === key);
 	}
 
 	filterChanged({ section, formGroupValue }: any): void {

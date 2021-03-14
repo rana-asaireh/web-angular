@@ -12,9 +12,9 @@ export class UsersService {
 
 	getUsersList(options: FilterOptions): Observable<any> {
 		return this.http.get(
-			`${apiPaths.admin.users.list}?page=${options?.page || '1'}&email=${options?.email || ''}&status=${
-				options?.status || FilterStatusOptions.ACTIVE
-			}`,
+			`${apiPaths.admin.users.list}?page=${options?.page || '1'}&name=${options?.name || ''}&email=${
+				options?.email || ''
+			}&status=${options?.status || FilterStatusOptions.ACTIVE}`,
 		);
 	}
 	getUserData(id: string): Observable<any> {

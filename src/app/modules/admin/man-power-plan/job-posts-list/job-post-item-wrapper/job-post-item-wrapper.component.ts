@@ -233,6 +233,13 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		}
 	}
 
+	searchUpdated(event: any): void {
+		console.log(event);
+		this.filterFormSubmitted({
+			query: event.control.value,
+		});
+	}
+
 	filterFormSubmitted(event: any): void {
 		event = event.formGroupValue ? event.formGroupValue : event;
 		this.params = [];
@@ -250,6 +257,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		}
 		this.addSelectedUnits(event);
 		this.sendFiltersData();
+		console.log(this.formData);
 	}
 
 	sendFiltersData(): void {
