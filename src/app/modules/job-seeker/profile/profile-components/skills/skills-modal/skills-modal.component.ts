@@ -1,4 +1,3 @@
-import { HttpErrorResponse } from '@angular/common/http';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ProfileService } from './../../../services/profile.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
@@ -25,21 +24,13 @@ export class SkillsModalComponent implements OnInit {
 		if (this.formGroup) {
 			this.formGroup.markAllAsTouched();
 			if (this.formGroup.valid) {
-				this.profileService.submitSkills(this.formGroup.value).subscribe(
-					() => {
-						this.toastService.show('job_seeker.skills_update_success', {
-							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						});
-						this.modal.close(true);
-					},
-					(error: HttpErrorResponse) => {
-						this.toastService.show(error.message, {
-							classname: 'bg-danger text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						});
-					},
-				);
+				this.profileService.submitSkills(this.formGroup.value).subscribe(() => {
+					this.toastService.show('job_seeker.skills_update_success', {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+					this.modal.close(true);
+				});
 			}
 		}
 	}

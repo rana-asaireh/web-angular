@@ -72,24 +72,13 @@ export class SalaryScaleUnitsComponent implements OnInit {
 		createModal.result.then(
 			(result: any) => {
 				if (result) {
-					this.salaryService.createSalaryScaleUnits(result).subscribe(
-						() => {
-							this.toastService.show(this.translate.instant('settings.offer_settings.unit.created'), {
-								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
-							});
-							this.loadUnits();
-						},
-						() => {
-							this.toastService.show(
-								this.translate.instant('settings.offer_settings.unit.created_fail'),
-								{
-									classname: 'bg-danger text-light',
-									delay: TOAST_DEFAULT_DELAY,
-								},
-							);
-						},
-					);
+					this.salaryService.createSalaryScaleUnits(result).subscribe(() => {
+						this.toastService.show(this.translate.instant('settings.offer_settings.unit.created'), {
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						});
+						this.loadUnits();
+					});
 				}
 			},
 			() => {},
@@ -107,21 +96,13 @@ export class SalaryScaleUnitsComponent implements OnInit {
 		createModal.result.then(
 			(result: any) => {
 				if (result) {
-					this.salaryService.updateSalaryScaleUnits(unit._id, result).subscribe(
-						() => {
-							this.toastService.show(this.translate.instant('settings.offer_settings.unit.updated'), {
-								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
-							});
-							this.loadUnits();
-						},
-						() => {
-							this.toastService.show(this.translate.instant('settings.offer_settings.unit.update_fail'), {
-								classname: 'bg-danger text-light',
-								delay: TOAST_DEFAULT_DELAY,
-							});
-						},
-					);
+					this.salaryService.updateSalaryScaleUnits(unit._id, result).subscribe(() => {
+						this.toastService.show(this.translate.instant('settings.offer_settings.unit.updated'), {
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						});
+						this.loadUnits();
+					});
 				}
 			},
 			() => {},

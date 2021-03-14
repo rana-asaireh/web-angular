@@ -87,27 +87,19 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 
 	// preform an action on job post like: approve, publish or cancel
 	actOnJob(action: string, reason?: string): void {
-		this.jobPostListService.performAction(this.jobPost._id, action, { reason }).subscribe(
-			data => {
-				this.jobPost = data;
-				if (action === 'publish_job' || action === 'approve_job' || action === 'reject_job') {
-					this.jobPostUpdated.emit();
-				} else {
-					this.jobPostUpdated.emit(data._id);
-				}
-				this.init();
-				this.toastService.show(this.translate.instant('man_power_plan.success'), {
-					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
-			},
-			error => {
-				this.toastService.show(error?.error?.message, {
-					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
-			},
-		);
+		this.jobPostListService.performAction(this.jobPost._id, action, { reason }).subscribe(data => {
+			this.jobPost = data;
+			if (action === 'publish_job' || action === 'approve_job' || action === 'reject_job') {
+				this.jobPostUpdated.emit();
+			} else {
+				this.jobPostUpdated.emit(data._id);
+			}
+			this.init();
+			this.toastService.show(this.translate.instant('man_power_plan.success'), {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+		});
 	}
 
 	showDetails(): void {

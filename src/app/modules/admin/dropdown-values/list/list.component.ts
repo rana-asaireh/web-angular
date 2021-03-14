@@ -137,11 +137,7 @@ export class ListComponent implements OnInit {
 							this.loading = false;
 							this.loadItems();
 						},
-						error => {
-							this.toastService.show(error?.error?.message, {
-								classname: 'bg-danger text-light',
-								delay: TOAST_DEFAULT_DELAY,
-							});
+						_ => {
 							this.loading = false;
 						},
 						() => {
@@ -194,11 +190,7 @@ export class ListComponent implements OnInit {
 							);
 							this.loadItems();
 						},
-						error => {
-							this.toastService.show(error?.error?.message, {
-								classname: 'bg-danger text-light',
-								delay: TOAST_DEFAULT_DELAY,
-							});
+						_ => {
 							this.loading = false;
 						},
 						() => {
@@ -229,12 +221,8 @@ export class ListComponent implements OnInit {
 							);
 							this.loadItems();
 						},
-						error => {
+						_ => {
 							this.loading = false;
-							this.toastService.show(error?.error?.message, {
-								classname: 'bg-danger text-light',
-								delay: TOAST_DEFAULT_DELAY,
-							});
 						},
 						() => {
 							this.loading = false;

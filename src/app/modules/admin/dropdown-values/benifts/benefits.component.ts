@@ -98,12 +98,8 @@ export class BenefitsComponent implements OnInit {
 							});
 							this.loadBenefits();
 						},
-						error => {
+						_ => {
 							this.loading = false;
-							this.toastService.show(error?.error?.message, {
-								classname: 'bg-danger text-light',
-								delay: TOAST_DEFAULT_DELAY,
-							});
 						},
 						() => {
 							this.loading = false;
@@ -141,12 +137,8 @@ export class BenefitsComponent implements OnInit {
 							this.loading = false;
 							this.loadBenefits();
 						},
-						error => {
+						_ => {
 							this.loading = false;
-							this.toastService.show(error?.error?.message, {
-								classname: 'bg-danger text-light',
-								delay: TOAST_DEFAULT_DELAY,
-							});
 						},
 						() => {
 							this.loading = false;
@@ -185,12 +177,8 @@ export class BenefitsComponent implements OnInit {
 								this.loading = false;
 								this.loadBenefits();
 							},
-							error => {
+							_ => {
 								this.loading = false;
-								this.toastService.show(error?.error?.message, {
-									classname: 'bg-danger text-light',
-									delay: TOAST_DEFAULT_DELAY,
-								});
 							},
 							() => {
 								this.loading = false;

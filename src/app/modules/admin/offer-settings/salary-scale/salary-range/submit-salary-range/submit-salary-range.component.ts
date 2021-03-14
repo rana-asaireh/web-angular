@@ -67,12 +67,8 @@ export class SubmitSalaryRangeComponent implements OnInit {
 							);
 							this.modal.close();
 						},
-						error => {
+						_ => {
 							this.loading = false;
-							this.toastService.show(error?.message || '', {
-								classname: 'bg-danger text-light',
-								delay: TOAST_DEFAULT_DELAY,
-							});
 						},
 					);
 				} else {
@@ -88,12 +84,8 @@ export class SubmitSalaryRangeComponent implements OnInit {
 							);
 							this.modal.close();
 						},
-						error => {
+						_ => {
 							this.loading = false;
-							this.toastService.show(error?.message || '', {
-								classname: 'bg-danger text-light',
-								delay: TOAST_DEFAULT_DELAY,
-							});
 						},
 					);
 				}
