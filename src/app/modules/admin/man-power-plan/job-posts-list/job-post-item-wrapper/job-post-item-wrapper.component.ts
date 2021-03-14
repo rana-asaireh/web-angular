@@ -194,6 +194,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		const statusSection = {
 			type: 'accordion',
 			key: 'status',
+			hideSearchBar: true,
 			title: this.translate.instant('man_power_plan.status'),
 			isStatus: true,
 			children: [],
@@ -222,6 +223,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		for (const level of orgStruct.levels) {
 			const section = {
 				type: 'accordion',
+				hideSearchBar: true,
 				key: level._id,
 				title: level.name,
 				children: [],
@@ -235,9 +237,9 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 
 	searchUpdated(event: any): void {
 		console.log(event);
-		this.filterFormSubmitted({
-			query: event.control.value,
-		});
+		// this.filterFormSubmitted({
+		// 	query: event.control.value,
+		// });
 	}
 
 	filterFormSubmitted(event: any): void {

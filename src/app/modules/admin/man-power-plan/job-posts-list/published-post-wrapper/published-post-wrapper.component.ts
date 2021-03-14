@@ -187,14 +187,6 @@ export class PublishedPostWrapperComponent implements OnInit {
 				const section = this.getFilterSectionByKey(event.key);
 				section.children = this.getSectionChildren(data);
 			});
-		} else if (event.key === 'orgStructures') {
-			// this.loadOrganizationStructures(event?.event?.control?.value)
-			// 	.subscribe((data: any) => {
-			// 		const section = this.getFilterSectionByKey(event.key);
-			// 		section.children = this.getSectionChildren(data);
-			// 	});
-		} else if (event.key === 'datePublished') {
-		} else if (event.key === 'status') {
 		}
 	}
 
@@ -312,6 +304,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 				{
 					type: 'accordion',
 					key: 'orgStructures',
+					hideSearchBar: true,
 					title: this.translate.instant('man_power_plan.orgStructures'),
 					children: orgStructures.map((item: any) => {
 						return { name: item.name, id: item._id };
@@ -320,12 +313,14 @@ export class PublishedPostWrapperComponent implements OnInit {
 				{
 					type: 'accordion',
 					key: 'datePublished',
+					hideSearchBar: true,
 					title: this.translate.instant('man_power_plan.date_published'),
 					isDateRange: true,
 				},
 				{
 					type: 'accordion',
 					key: 'status',
+					hideSearchBar: true,
 					title: this.translate.instant('man_power_plan.status'),
 					isStatus: true,
 					children: statuses.map((item: any) => {
@@ -339,6 +334,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 	loadSectors(term?: string): Observable<SectorsList> {
 		return this.sectorsService.getSectorsList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST);
 	}
+
 	loadFunctionalArea(term?: string): Observable<FunctionalAreasList> {
 		return this.functionalAreasService.getFunctionalAreasList(
 			{ name: term },
@@ -353,6 +349,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 	loadJobTypes(term?: string): Observable<List> {
 		return this.jobTypesService.getJobTypesList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST);
 	}
+
 	loadAdmins(term?: string): Observable<List> {
 		return this.usersService.getUsersList({ name: term });
 	}
