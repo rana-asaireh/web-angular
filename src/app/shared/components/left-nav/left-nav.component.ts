@@ -64,6 +64,7 @@ export class LeftNavComponent implements OnInit {
 			});
 		}
 	}
+
 	logout(): void {
 		this.currentUserService.logoutAndRedirect();
 	}

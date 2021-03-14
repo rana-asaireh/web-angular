@@ -37,7 +37,8 @@ export class AuthInterceptor implements HttpInterceptor {
 						// get refresh tokens
 						if (token) {
 							return this.refreshToken(requestWithAuthHeader, next, token);
-						} // otherwise logout and redirect to login page
+						}
+						// otherwise logout and redirect to login page
 						return this.logoutAndRedirect(err);
 					} // in case of 403 http error
 					if (err instanceof HttpErrorResponse && err.status === 403) {
@@ -53,7 +54,8 @@ export class AuthInterceptor implements HttpInterceptor {
 	}
 	private logoutAndRedirect(err: HttpErrorResponse): Observable<HttpEvent<any>> {
 		if (this.currentUserService) {
-			this.currentUserService.logoutAndRedirect();
+			this.currentUserService.removeUserData();
+			this.router?.navigateByUrl('/auth');
 		}
 		return throwError(err);
 	}
