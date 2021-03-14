@@ -7,9 +7,12 @@ import { ToastService } from '../../services/toast/toast.service';
 		<ngb-toast
 			*ngFor="let toast of toastService.toasts"
 			[class]="toast.classname"
-			[autohide]="true"
 			[delay]="toast.delay || 5000"
 			(hidden)="toastService.remove(toast)"
+			[autohide]="toast.autohide"
+			(mouseenter)="toast.autohide = false"
+			(mouseleave)="toast.autohide = true"
+			(hide)="toast.autohide = true"
 		>
 			<ng-template [ngIf]="toast.html" [ngIfElse]="text">
 				<div [innerHTML]="toast.textOrTpl"></div>
@@ -18,7 +21,6 @@ import { ToastService } from '../../services/toast/toast.service';
 			<ng-template #text>{{ toast.textOrTpl | translate }}</ng-template>
 		</ngb-toast>
 	`,
-	// host: { '[class.ngb-toasts]': 'true' },
 })
 export class ToastsContainerComponent {
 	constructor(public toastService: ToastService) {}
