@@ -101,7 +101,7 @@ const components = [
 ];
 
 @NgModule({
-	declarations: [components, RatingComponent],
+	declarations: [components],
 	imports: [
 		CommonModule,
 		FormsModule,
