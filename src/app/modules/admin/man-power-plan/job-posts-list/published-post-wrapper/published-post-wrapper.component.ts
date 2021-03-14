@@ -98,7 +98,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 		const filterFormValue = event.formGroupValue ? event.formGroupValue : event;
 		const filterArray = [] as any;
 		// add name filter
-		filterArray.push({ name: 'title', value: filterFormValue.query });
+		filterArray.push({ name: 'title', value: filterFormValue.query ? filterFormValue.query : '' });
 		// add date filter
 		if (filterFormValue.datePublished) {
 			if (filterFormValue.datePublished.dateFrom) {
@@ -118,7 +118,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 				});
 			}
 		}
-		if (event.formGroupValue) {
+		if (filterFormValue) {
 			// add selected sections
 			this.addSelectedSection(filterFormValue, filterArray, 'status', 'statuses');
 			this.addSelectedSection(filterFormValue, filterArray, 'sectors', 'sectors');
@@ -141,6 +141,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 				}
 			}
 		}
+		console.log(filterArray);
 		this.loadPublishedPosts(filterArray);
 	}
 
@@ -150,8 +151,12 @@ export class PublishedPostWrapperComponent implements OnInit {
 		sectionName: string,
 		backEndFilterName: string,
 	): void {
+		// console.log(filterFormValue)
+		if (sectionName === 'orgStructures') {
+			console.log(filterFormValue[sectionName]);
+		}
 		const selectAll = filterFormValue['selectAll' + sectionName];
-		if (!selectAll) {
+		if (!selectAll && filterFormValue[sectionName]) {
 			Object.keys(filterFormValue[sectionName]).forEach(key => {
 				if (filterFormValue[sectionName][key]) {
 					filtersArray.push({ name: backEndFilterName, value: key });
@@ -169,11 +174,13 @@ export class PublishedPostWrapperComponent implements OnInit {
 			this.loadSectors(event?.event?.control?.value).subscribe((data: any) => {
 				const section = this.getFilterSectionByKey(event.key);
 				section.children = this.getSectionChildren(data);
+				this.reSetFilterSections();
 			});
 		} else if (event.key === 'functionalAreas') {
 			this.loadFunctionalArea(event?.event?.control?.value).subscribe((data: any) => {
 				const section = this.getFilterSectionByKey(event.key);
 				section.children = this.getSectionChildren(data);
+				this.reSetFilterSections();
 			});
 		} else if (event.key === 'byUsers') {
 			this.loadAdmins(event?.event?.control?.value).subscribe((data: any) => {
@@ -181,13 +188,21 @@ export class PublishedPostWrapperComponent implements OnInit {
 				section.children = data.docs.map((item: any) => {
 					return { name: this.fullNamePipe.transform(item), id: item._id };
 				});
+				this.reSetFilterSections();
 			});
 		} else if (event.key === 'jobTypes') {
 			this.loadJobTypes(event?.event?.control?.value).subscribe((data: any) => {
 				const section = this.getFilterSectionByKey(event.key);
 				section.children = this.getSectionChildren(data);
+				this.reSetFilterSections();
 			});
 		}
+	}
+
+	reSetFilterSections(): void {
+		// this is a trick to make left-side-filter component detect the changes
+		const sectionsTemp = JSON.parse(JSON.stringify(this.filterSections));
+		this.filterSections = sectionsTemp;
 	}
 
 	getFilterSectionByKey(key: string): any {
