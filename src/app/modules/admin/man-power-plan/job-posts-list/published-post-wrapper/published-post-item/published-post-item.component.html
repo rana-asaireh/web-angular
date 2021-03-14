@@ -4,7 +4,13 @@
 			<hyr-form-input [input]="selectCheckbox" [form]="form"></hyr-form-input>
 			<div class="text-headings fs-14">{{ 'man_power_plan.select' | translate }}</div>
 		</div>
-		<div>
+		<div class="d-flex">
+			<hyr-button
+				*ngFor="let action of actions"
+				classes="btn-outline-primary btn-sm btn-block py-0 px-1 m-1"
+				[label]="action.label"
+				(clicked)="performAction(action)"
+			></hyr-button>
 			<hyr-button
 				type="button"
 				classes="p-1 m-1 text-body border-body"
@@ -36,12 +42,6 @@
 		</div>
 		<div>
 			<hyr-job-post-pretty-status [status]="status"></hyr-job-post-pretty-status>
-			<hyr-button
-				*ngFor="let action of actions"
-				classes="btn-outline-primary btn-sm btn-block py-0 px-1 m-1"
-				[label]="action.label"
-				(clicked)="performAction(action)"
-			></hyr-button>
 		</div>
 	</div>
 	<div class="d-flex mt-4 p-3">
