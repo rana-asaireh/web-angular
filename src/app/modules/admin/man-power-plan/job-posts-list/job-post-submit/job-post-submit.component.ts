@@ -79,10 +79,12 @@ export class JobPostSubmitComponent implements OnInit {
 					);
 					const levelControlName = this.jobPostSubmitService.getLevelControlName('orgStructureLevels', level);
 					const levelSelectedUnitId = formData.orgStructureLevels[levelControlName];
-					levelsApprovers.push({
-						unit_id: levelSelectedUnitId,
-						admins: formData.orgStructureLevelApprovers[levelApproversControlName],
-					});
+					if (levelSelectedUnitId && formData.orgStructureLevelApprovers[levelApproversControlName]) {
+						levelsApprovers.push({
+							unit_id: levelSelectedUnitId,
+							admins: formData.orgStructureLevelApprovers[levelApproversControlName],
+						});
+					}
 					const unit = (level.units as Array<Unit>).find(u => u._id === levelSelectedUnitId);
 					if (unit) {
 						hiringManagers.push({
