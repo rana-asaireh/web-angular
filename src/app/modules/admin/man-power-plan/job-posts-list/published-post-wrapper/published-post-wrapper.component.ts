@@ -96,7 +96,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 
 	filterFormSubmitted(event: any): void {
 		const filterFormValue = event.formGroupValue ? event.formGroupValue : event;
-		const filterArray = [] as any;
+		let filterArray = [] as any;
 		// add name filter
 		filterArray.push({ name: 'title', value: filterFormValue.query ? filterFormValue.query : '' });
 		// add date filter
@@ -141,6 +141,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 				}
 			}
 		}
+		filterArray = filterArray.filter((filter: any) => !filter.value.includes('selectAll'));
 		this.loadPublishedPosts(filterArray);
 	}
 
