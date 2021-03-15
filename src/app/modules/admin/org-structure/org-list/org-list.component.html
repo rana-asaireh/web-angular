@@ -60,13 +60,6 @@
 							>
 							</hyr-button>
 						</div>
-						<button
-							(click)="deleteModal(orgItem)"
-							class="btn btn-delete p-0 primary-border"
-							*ngIf="canDelete && orgItem.deleted"
-						>
-							<span class="px-2 py-2 material-icons fs-16">restore</span>
-						</button>
 						<div class="mx-1" *ngIf="!orgItem.deleted">
 							<hyr-button
 								font="icomoon-org-view"

@@ -94,21 +94,13 @@ export class OrgListComponent implements OnInit {
 
 	deleteModal(orgItem: OrgStructure): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
-		if (orgItem.deleted) {
-			modal.componentInstance.body = this.translateService.instant(
-				'settings.evaluation_form.restore_form_modal_text',
-				{
-					user: name,
-				},
-			);
-		} else {
-			modal.componentInstance.body = this.translateService.instant(
-				'settings.evaluation_form.delete_form_modal_text',
-				{
-					form: orgItem.name,
-				},
-			);
-		}
+
+		modal.componentInstance.body = this.translateService.instant(
+			'settings.evaluation_form.delete_form_modal_text',
+			{
+				form: orgItem.name,
+			},
+		);
 
 		modal.result
 			.then(result => {
