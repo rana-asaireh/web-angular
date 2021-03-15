@@ -202,8 +202,10 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		};
 		this.jobPostListService.getStatuses().subscribe((data: any) => {
 			for (const status of data) {
-				(statusSection.children as Array<any>).push({ name: status.name, id: this.type + status._id });
-				this.statuses.push({ name: status.name, id: this.type + status._id });
+				if (status.name.includes('Requested')) {
+					(statusSection.children as Array<any>).push({ name: status.name, id: this.type + status._id });
+					this.statuses.push({ name: status.name, id: this.type + status._id });
+				}
 			}
 			this.filterSections.push(statusSection);
 			this.filterSections = this.filterSections.slice();
@@ -239,7 +241,6 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 
 	filterFormSubmitted(event: any): void {
 		event = event.formGroupValue ? event.formGroupValue : event;
-		console.log(event);
 		this.params = [];
 		this.resetFormData();
 		if (this.selectedOrgStructId === '') {

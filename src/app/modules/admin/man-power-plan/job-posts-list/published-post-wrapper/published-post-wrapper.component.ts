@@ -282,6 +282,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 			this.loadStatuses().pipe(catchError(error => of(error))),
 		]).subscribe(([sectorsList, functionalAreaList, adminsList, jobTypesList, orgStructures, statuses]) => {
 			this.userOrgStructures = orgStructures;
+			statuses = statuses.filter((status: any) => status.name.includes('Published'));
 			this.filterSections = [
 				{
 					type: 'accordion',
