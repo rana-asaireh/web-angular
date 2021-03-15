@@ -23,7 +23,7 @@ export class JobPostPrettyStatusComponent implements OnInit, OnChanges {
 	}
 
 	styleStatus(): void {
-		this.statusTextArr = this.status.split(' - ');
+		this.statusTextArr = this.status ? this.status.split(' - ') : [];
 		this.statusTextArr[0] = this.statusTextArr[0] + ' - ';
 		if (this.statusTextArr[1] === 'Pending') {
 			this.statusClass = 'text-warning';
