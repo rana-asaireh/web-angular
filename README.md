@@ -249,6 +249,25 @@ List of main shared components:
 13. header.
 14. footer.
 15. logo.
+16. rating
+
+### Rating
+
+rating stars could be used as the following example to show 2 of 5 stars rating:
+
+```
+<hyr-rating [rate]="2"></hyr-rating>
+```
+
+the component has the following inputs:
+
+-   rate(number): number of selected stars
+-   readonly(boolean): default true, for not selectable stars
+-   max(number): default 5, to specify number of stars
+
+as the component has the following output:
+
+-   rateChanged: emits the number of selected stars
 
 ### Spinner
 

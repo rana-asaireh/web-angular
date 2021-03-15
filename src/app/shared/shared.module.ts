@@ -56,6 +56,7 @@ import { LeftSideFilterComponent } from './components/left-side-filter/left-side
 import { JobPostAccordionContentComponent } from './components/left-side-filter/job-post-accordion-content/job-post-accordion-content.component';
 import { IntlTelInputNgModule } from 'intl-tel-input-ng';
 import { CircleProgressBarComponent } from './components/circle-progress-bar/circle-progress-bar.component';
+import { RatingComponent } from './components/rating/rating.component';
 
 const components = [
 	TextBoxComponent,
@@ -97,10 +98,12 @@ const components = [
 	JobPostAccordionContentComponent,
 	WizardNumberComponent,
 	DegreeLevelComponent,
+	CircleProgressBarComponent,
+	RatingComponent,
 ];
 
 @NgModule({
-	declarations: [components, CircleProgressBarComponent],
+	declarations: [components],
 	imports: [
 		CommonModule,
 		FormsModule,
@@ -117,6 +120,6 @@ const components = [
 		IntlTelInputNgModule.forRoot(),
 	],
 	providers: [NgbActiveModal, NgbAlert, FullNamePipe],
-	exports: [...components, TranslateModule, CircleProgressBarComponent],
+	exports: [...components, TranslateModule],
 })
 export class SharedModule {}
