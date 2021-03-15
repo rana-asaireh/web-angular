@@ -331,6 +331,8 @@
 			"update_salary_scale": "Update Salary Scale",
 			"salary_range_usd": "Salary Range USD",
 			"salary_scale.to": "To",
+			"salary_scale.range_created_successfully": "Range created successfully",
+			"salary_scale.range_updated_successfully": "Range updated successfully",
 			"create_new": "Create New",
 			"from": "from",
 			"to": "to",

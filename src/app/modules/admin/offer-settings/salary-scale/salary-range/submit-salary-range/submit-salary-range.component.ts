@@ -58,13 +58,10 @@ export class SubmitSalaryRangeComponent implements OnInit {
 					this.salaryRangeService.update(range).subscribe(
 						() => {
 							this.loading = false;
-							this.toastService.show(
-								'settings.admin.offer_settings.salary_scale.range_updated_successfully',
-								{
-									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
-								},
-							);
+							this.toastService.show('settings.offer_settings.salary_scale.range_updated_successfully', {
+								classname: 'bg-success text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							});
 							this.modal.close();
 						},
 						_ => {
@@ -75,13 +72,10 @@ export class SubmitSalaryRangeComponent implements OnInit {
 					this.salaryRangeService.createNew(range).subscribe(
 						() => {
 							this.loading = false;
-							this.toastService.show(
-								'settings.admin.offer_settings.salary_scale.range_created_successfully',
-								{
-									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
-								},
-							);
+							this.toastService.show('settings.offer_settings.salary_scale.range_created_successfully', {
+								classname: 'bg-success text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							});
 							this.modal.close();
 						},
 						_ => {
