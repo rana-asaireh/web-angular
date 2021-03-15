@@ -21,7 +21,7 @@
 				[input]="country"
 				controlName="country"
 				[form]="educationFormGroup(index)"
-				(dropdownChanged)="countryChanged($event)"
+				(dropdownChanged)="countryChanged($event, index)"
 				(dropDownSearch)="getCountriesList($event)"
 			></hyr-form-input>
 		</div>
