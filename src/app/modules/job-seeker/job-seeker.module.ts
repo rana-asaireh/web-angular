@@ -54,6 +54,7 @@ import { CertificatesModalComponent } from './profile/profile-components/certifi
 import { CertificatesFormComponent } from './profile/profile-components/certificates/certificates-form/certificates-form.component';
 import { PreviewLinkComponent } from './profile/profile-components/certificates/preview-link/preview-link.component';
 import { SocialMediaFormComponent } from './profile/profile-components/general-information/social-media-form/social-media-form.component';
+import { TagsContentComponent } from './profile/profile-components/tags/tags-content/tags-content.component';
 
 @NgModule({
 	declarations: [
@@ -104,6 +105,7 @@ import { SocialMediaFormComponent } from './profile/profile-components/general-i
 		CertificatesFormComponent,
 		PreviewLinkComponent,
 		SocialMediaFormComponent,
+		TagsContentComponent,
 	],
 	imports: [CommonModule, JobSeekerRoutingModule, SharedModule, ReactiveFormsModule, NgbNavModule, NgbModule],
 	providers: [AgePipe],
