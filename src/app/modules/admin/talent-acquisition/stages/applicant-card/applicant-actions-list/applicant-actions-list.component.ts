@@ -3,6 +3,8 @@ import { PermissionsService } from '../../../services/permissions.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
+import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
+import { Folder } from '@shared/models/folder.model';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -14,6 +16,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		private permissionsService: PermissionsService,
 		public modalService: NgbModal,
 		private translateService: TranslateService,
+		private talentAcquisitionService: TalentAcquisitionService,
 	) {}
 
 	@ViewChild('VideoModal') VideoModal: any;
@@ -28,8 +31,11 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		reject: () => this.rejectCandidate(),
 		shareToHiringManager: () => this.shareToHiringManager(),
 	};
+	folderList: Folder[] = [];
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.getAllFolders();
+	}
 
 	ngAfterViewInit(): void {
 		this.actionsList = [
@@ -149,9 +155,16 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	rejectCandidate(): void {}
 	shareToHiringManager(): void {}
 
-	// TODO: will be done by hala
+	getAllFolders(): void {
+		this.talentAcquisitionService.getAllFolders().subscribe(data => {
+			this.folderList = data.docs;
+		});
+	}
+
 	addToFolder(): void {
 		// here will send the data to api
+
+		this.modalService.dismissAll();
 	}
 
 	closeModal(): void {

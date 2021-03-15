@@ -1,0 +1,16 @@
+@import 'src/app/styles/variables';
+
+.folder {
+	height: 40px;
+	width: 65px;
+	border-radius: 0;
+	background-color: $light-blue;
+}
+.folder-head {
+	width: 34%;
+	height: 6px;
+	margin-right: -4px;
+	-webkit-transform: skewX(-30deg);
+	transform: skewX(-30deg);
+	background-color: $light-blue;
+}

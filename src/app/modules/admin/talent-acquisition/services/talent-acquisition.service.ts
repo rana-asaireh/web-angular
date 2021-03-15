@@ -56,4 +56,20 @@ export class TalentAcquisitionService {
 			});
 		});
 	}
+
+	getAllFolders(): Observable<any> {
+		return this.http.get(apiPaths.admin.talentAcquisition.foldersList).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	createFolder(name: string): Observable<any> {
+		return this.http.post(apiPaths.admin.talentAcquisition.foldersList, { name }).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
 }

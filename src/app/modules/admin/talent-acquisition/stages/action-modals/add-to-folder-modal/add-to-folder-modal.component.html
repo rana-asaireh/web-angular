@@ -5,6 +5,14 @@
 </div>
 <div class="modal-body pt-0 px-4">
 	<!--TODO: add body-->
+	<div *ngFor="let folder of folderList">
+		<hr />
+		<div class="text-headings text-capitalize m-2 overflow-x-hidden">
+			<div class="folder-head float-right"></div>
+			<div class="folder"></div>
+			<!-- {{ folder.name }} -->
+		</div>
+	</div>
 </div>
 <div class="modal-footer d-flex justify-content-center">
 	<hyr-button
@@ -13,10 +21,6 @@
 		classes="btn-outline-primary"
 		label="talent_acquisition.cancel"
 	></hyr-button>
-	<hyr-button
-		(clicked)="addToFolder.emit()"
-		type="button"
-		classes="btn-primary"
-		label="talent_acquisition.move"
-	></hyr-button>
+	<hyr-button (clicked)="addToFolder.emit()" type="button" classes="btn-primary" label="talent_acquisition.move">
+	</hyr-button>
 </div>
