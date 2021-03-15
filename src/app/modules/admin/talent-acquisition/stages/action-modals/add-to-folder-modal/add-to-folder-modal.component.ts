@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 
 @Component({
 	selector: 'hyr-add-to-folder-modal',
@@ -8,6 +8,7 @@ import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 export class AddToFolderModalComponent implements OnInit {
 	constructor() {}
 
+	@Input() applicantId = '';
 	@Output() addToFolder = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
 
