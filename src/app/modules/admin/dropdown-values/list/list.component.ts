@@ -205,8 +205,8 @@ export class ListComponent implements OnInit {
 	onDelete(item: Item): void {
 		this.dropdownValuesPopupService
 			.openDeleteConfirmation(
-				item[item.type + '_enabled'] ? this.translate.instant('Delete') : this.translate.instant('Restore'),
-				item[item.type + '_enabled']
+				item[this.type + '_enabled'] ? this.translate.instant('Delete') : this.translate.instant('Restore'),
+				item[this.type + '_enabled']
 					? this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_delete')
 					: this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_restore'),
 			)
@@ -217,7 +217,7 @@ export class ListComponent implements OnInit {
 						.subscribe(
 							() => {
 								this.toastService.show(
-									item[item.type + '_enabled']
+									item[this.type + '_enabled']
 										? this.translate.instant('settings.dropdown_values.deleted_successfully')
 										: this.translate.instant('settings.dropdown_values.restored_successfully'),
 									{

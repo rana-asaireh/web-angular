@@ -85,17 +85,24 @@ export class BenefitsComponent implements OnInit {
 	onDelete(item: any): void {
 		this.dropdownValuesPopupService
 			.openDeleteConfirmation(
-				this.translate.instant('Delete'),
-				this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_delete'),
+				item[this.type + '_enabled'] ? this.translate.instant('Delete') : this.translate.instant('Restore'),
+				item[this.type + '_enabled']
+					? this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_delete')
+					: this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_restore'),
 			)
 			.result.then(
 				() => {
-					this.benefitsService.deleteBenefit(item._id, this.type).subscribe(
+					this.benefitsService.deleteBenefit(item._id, this.type, !item[this.type + '_enabled']).subscribe(
 						() => {
-							this.toastService.show('Deleted Successfully', {
-								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
-							});
+							this.toastService.show(
+								item[this.type + '_enabled']
+									? this.translate.instant('settings.dropdown_values.deleted_successfully')
+									: this.translate.instant('settings.dropdown_values.restored_successfully'),
+								{
+									classname: 'bg-success text-light',
+									delay: TOAST_DEFAULT_DELAY,
+								},
+							);
 							this.loadBenefits();
 						},
 						_ => {

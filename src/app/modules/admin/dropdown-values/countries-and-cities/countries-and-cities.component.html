@@ -40,14 +40,23 @@
 							<button
 								(click)="onEditCountry(country)"
 								class="btn btn-edit p-0 bg-white mr-1 primary-border"
+								*ngIf="country[type + '_enabled']"
 							>
 								<span class="px-2 py-2 material-icons fs-16"> create </span>
 							</button>
 							<button
 								(click)="onDeleteCountry(country)"
 								class="btn btn-delete p-0 bg-white primary-border"
+								*ngIf="country[type + '_enabled']"
 							>
 								<span class="px-2 py-2 material-icons fs-16">delete</span>
+							</button>
+							<button
+								(click)="onDeleteCountry(country)"
+								class="btn btn-delete p-0 bg-white primary-border"
+								*ngIf="!country[type + '_enabled']"
+							>
+								<span class="px-2 py-2 material-icons fs-16">restore</span>
 							</button>
 						</div>
 					</div>
@@ -98,11 +107,26 @@
 				>
 					<div>{{ city[type] }}</div>
 					<div class="d-flex user-actions justify-content-md-end justify-content-sm-start align-items-start">
-						<button (click)="onEditCity(city)" class="btn btn-edit p-0 bg-white mr-1 primary-border">
+						<button
+							*ngIf="city[type + '_enabled']"
+							(click)="onEditCity(city)"
+							class="btn btn-edit p-0 bg-white mr-1 primary-border"
+						>
 							<span class="px-2 py-2 material-icons fs-16"> create </span>
 						</button>
-						<button (click)="onDeleteCity(city)" class="btn btn-delete p-0 bg-white primary-border">
+						<button
+							*ngIf="city[type + '_enabled']"
+							(click)="onDeleteCity(city)"
+							class="btn btn-delete p-0 bg-white primary-border"
+						>
 							<span class="px-2 py-2 material-icons fs-16">delete</span>
+						</button>
+						<button
+							(click)="onDeleteCity(city)"
+							class="btn btn-delete p-0 bg-white primary-border"
+							*ngIf="!city[type + '_enabled']"
+						>
+							<span class="px-2 py-2 material-icons fs-16">restore</span>
 						</button>
 					</div>
 				</div>
