@@ -662,7 +662,7 @@
 		"approvers": "Approvers",
 		"recruiters": "Recruiters",
 		"salary_scale_levels": "Salary Scale Levels",
-		"created_successfully": "Create Successfully",
+		"created_successfully": "Created Successfully",
 		"number_of_vacancies": "Number Of Vacancies",
 		"budgeted": "Budgeted",
 		"budgeted.": "Budgeted",
@@ -791,6 +791,17 @@
 		"personal_information": "Personal Information",
 		"other_information": "Other Information",
 		"uploaded_by": "Uploaded By",
-		"junk": "Junk"
-	}
+		"junk": "Junk",
+        "select": "Select",
+        "application_date": "Application Date",
+        "matching_percentage": "Matching Percentage",
+        "test_score": "Test Score",
+        "may_be_relevant": "May be Relevant",
+        "pass": "Pass",
+        "skills": "Skills",
+        "highest_education": "Highest Education",
+        "years_of_experience": "Years Of Experience",
+        "salary_expectations": "Salary Expectations",
+        "nationality": "Nationality"
+    }
 }

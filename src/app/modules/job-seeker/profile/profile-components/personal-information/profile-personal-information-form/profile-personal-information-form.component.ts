@@ -1,4 +1,4 @@
-import { CountriesAndCitiesService } from './../../../../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
+import { CountriesAndCitiesService } from '../../../../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
