@@ -122,4 +122,4 @@ const components = [
 	providers: [NgbActiveModal, NgbAlert, FullNamePipe],
 	exports: [...components, TranslateModule],
 })
-export class SharedModuleCircleProgressBarComponent {}
+export class SharedModule {}
