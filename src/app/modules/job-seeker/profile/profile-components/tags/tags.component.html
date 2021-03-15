@@ -9,7 +9,7 @@
 			(clicked)="openModal()"
 		></hyr-button>
 	</div>
-	<div class="card-body" *ngIf="fields?.tags && fields?.tags.length">
+	<div class="card-body" *ngIf="fields?.tags && fields?.tags?.length">
 		<hyr-tags-content [tags]="fields?.tags"></hyr-tags-content>
 	</div>
 </div>
