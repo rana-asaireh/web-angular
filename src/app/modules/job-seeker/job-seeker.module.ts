@@ -109,6 +109,6 @@ import { TagsContentComponent } from './profile/profile-components/tags/tags-con
 	],
 	imports: [CommonModule, JobSeekerRoutingModule, SharedModule, ReactiveFormsModule, NgbNavModule, NgbModule],
 	providers: [AgePipe],
-	exports: [SkillItemComponent],
+	exports: [SkillItemComponent, TagsContentComponent, TagsFormComponent],
 })
 export class JobSeekerModule {}
