@@ -132,3 +132,9 @@ ngb-pagination {
 	font-weight: bold;
 	font-size: 18px;
 }
+
+@media (min-width: 768px) {
+	.w-sm-auto {
+		width: auto !important;
+	}
+}
