@@ -603,7 +603,10 @@
 		"range_from": "Range From",
 		"range_to": "Range To",
 		"go_to_homepage": "Go To Homepage",
-		"no_results": "No Results"
+		"no_results": "No Results",
+        "profile": "Profile",
+        "sign_out": "Sign Out",
+        "settings": "Settings"
 	},
 	"forget_password": {
 		"forget_password": "Forget Password",

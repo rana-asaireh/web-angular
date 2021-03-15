@@ -3,6 +3,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants';
 import { User } from '../../models/user.model';
 import { properCase, removeNonWord } from '../../utilities/string';
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'hyr-user-card',
@@ -13,9 +14,10 @@ export class UserCardComponent implements OnInit {
 	user: User | null = null;
 	userRole = '';
 	userLogo = '';
+	isMenuActive = false;
 	DEFAULT_USER_LOGO_CLASS = DEFAULT_USER_LOGO_CLASS;
 	userLogoLoadingError = false;
-	constructor(private currentUserService: CurrentUserService) {}
+	constructor(public currentUserService: CurrentUserService, private router: Router) {}
 
 	ngOnInit(): void {
 		// Todo:: example to be removed
@@ -37,5 +39,11 @@ export class UserCardComponent implements OnInit {
 				this.userLogo = currentUser.userLogo;
 			}
 		});
+	}
+
+	logout(): void {
+		this.currentUserService.removeUserData();
+		this.router.navigateByUrl('/auth');
+		window.location.reload();
 	}
 }
