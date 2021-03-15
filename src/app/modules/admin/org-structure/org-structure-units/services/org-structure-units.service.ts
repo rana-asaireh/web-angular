@@ -14,7 +14,7 @@ export class OrgStructureUnitsService {
 	constructor(private http: HttpClient) {}
 
 	get(id: string, filter: {}, topToBottom = false): Observable<any> {
-		return this.http.get(`${apiPaths.admin.orgStructure.units.replace('{id}', id)}`, filter).pipe(
+		return this.http.get(`${apiPaths.admin.orgStructure.units.replace('{id}', id)}`, { params: filter }).pipe(
 			map((response: any) => {
 				const list = response.docs;
 				return treeParser(list, topToBottom);
