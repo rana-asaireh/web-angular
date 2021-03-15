@@ -143,6 +143,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	}
 
 	loadPosts(): void {
+		this.params.unshift({ name: 'org_structures', value: this.selectedOrgStructId });
 		if (this.type === 'budgeted_vacancies') {
 			this.params.unshift({ name: 'planned', value: true });
 		} else if (!this.received) {
@@ -211,13 +212,14 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 
 	orgStructureChange(event: any): void {
 		this.params = [];
-		this.loadPosts();
 		if (event.id === undefined) {
 			this.selectedOrgStructId = '';
+			this.loadPosts();
 			this.resetSections();
 			return;
 		}
 		this.selectedOrgStructId = event.id;
+		this.loadPosts();
 		this.resetSections();
 		const orgStruct = this.getSelectedOrgStructure();
 		for (const level of orgStruct.levels) {
@@ -237,6 +239,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 
 	filterFormSubmitted(event: any): void {
 		event = event.formGroupValue ? event.formGroupValue : event;
+		console.log(event);
 		this.params = [];
 		this.resetFormData();
 		if (this.selectedOrgStructId === '') {
