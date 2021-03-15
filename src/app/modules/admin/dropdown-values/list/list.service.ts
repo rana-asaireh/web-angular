@@ -38,7 +38,9 @@ export class ListService {
 		return this.http.put(`${apiPathsObject.update.replace('{id}', id).replace('{type}', type)}`, saveObject);
 	}
 
-	deleteItem(apiPathsObject: ApiPaths, id: string, type: string): Observable<any> {
-		return this.http.delete(`${apiPathsObject.delete.replace('{id}', id).replace('{type}', type)}`);
+	deleteItem(apiPathsObject: ApiPaths, id: string, type: string, restore?: boolean): Observable<any> {
+		return this.http.delete(
+			`${apiPathsObject.delete.replace('{id}', id).replace('{type}', type)}&_restore=${restore}`,
+		);
 	}
 }
