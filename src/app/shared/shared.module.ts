@@ -100,6 +100,7 @@ const components = [
 	DegreeLevelComponent,
 	CircleProgressBarComponent,
 	RatingComponent,
+	CircleProgressBarComponent,
 ];
 
 @NgModule({

@@ -98,7 +98,7 @@ export interface JobPostField {
 		[key: string]: any;
 	};
 	validation?: {
-		[key: string]: boolean;
+		[key: string]: any;
 	};
 	values?: { value: any; label: string }[];
 }

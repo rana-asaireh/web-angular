@@ -116,7 +116,7 @@ export class BenefitsComponent implements OnInit {
 
 	createNew(): void {
 		this.dropdownValuesPopupService
-			.openCreatePopup(this.translate.instant('setting.dropdown_values.add'), [
+			.openCreatePopup(this.translate.instant('settings.dropdown_values.add'), [
 				{
 					inputName: 'name',
 					inputValue: '',
@@ -131,6 +131,13 @@ export class BenefitsComponent implements OnInit {
 					this.loading = true;
 					this.benefitsService.createBenefit(result.name, result.icon, this.type, 0).subscribe(
 						() => {
+							this.toastService.show(
+								this.translate.instant('settings.dropdown_values.created_successfully'),
+								{
+									classname: 'bg-success text-light',
+									delay: TOAST_DEFAULT_DELAY,
+								},
+							);
 							this.loading = false;
 							this.loadBenefits();
 						},
@@ -168,6 +175,13 @@ export class BenefitsComponent implements OnInit {
 						.updateBenefit(item._id, result.name, result.icon, this.type, item.order)
 						.subscribe(
 							() => {
+								this.toastService.show(
+									this.translate.instant('settings.dropdown_values.updated_successfully'),
+									{
+										classname: 'bg-success text-light',
+										delay: TOAST_DEFAULT_DELAY,
+									},
+								);
 								this.loading = false;
 								this.loadBenefits();
 							},

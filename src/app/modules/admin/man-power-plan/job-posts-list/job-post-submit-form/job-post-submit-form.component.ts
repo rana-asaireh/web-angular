@@ -55,12 +55,10 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 	approvers: InputBase<string> = new Dropdown({
 		key: 'approvers',
 		label: '',
-		validation: { required: true },
 	});
 	recruiters: InputBase<string> = new Dropdown({
 		key: 'recruiters',
 		label: '',
-		validation: { required: true },
 		config: {
 			hideTopLabel: true,
 			multiple: true,
@@ -76,12 +74,11 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 	budgeted: InputBase<string | boolean> = new Radio({
 		key: 'budgeted',
 		value: false,
-		label: 'man_power_plan.',
+		label: 'man_power_plan.budgeted.',
 		config: {
-			hideTopLabel: true,
 			values: [
-				{ value: true, label: 'budgeted' },
-				{ value: false, label: 'not_budgeted' },
+				{ value: true, label: 'yes' },
+				{ value: false, label: 'no' },
 			],
 		},
 		validation: { required: true },
@@ -109,7 +106,24 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			},
 			validation: { required: true },
 		},
-		{ key: 'jobStartDate', label: 'job_start_date', classes: 'col-3 mt-3', validation: { required: true } },
+		{
+			key: 'jobStartDate',
+			label: 'job_start_date',
+			classes: 'col-3 mt-3',
+			validation: {
+				required: true,
+				custom: {
+					to: (control: AbstractControl) => {
+						if (new Date(control.value) < new Date(this.form.get('jobExpiryDate')?.value)) {
+							return {
+								lessThanExpiryDate: true,
+							};
+						}
+						return null;
+					},
+				},
+			},
+		},
 		{ key: 'jobExpiryDate', label: 'job_expiry_date', classes: 'col-3 mt-3', validation: { required: true } },
 		{
 			key: 'countryOfTheJob',
@@ -559,7 +573,6 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				const schema = new Dropdown({
 					key: this.jobPostSubmitService.getLevelControlName('orgStructureLevels', level),
 					label: level.name,
-					validation: { required: true },
 					options: (level.units as Array<Unit>).map((unit, unitIndex) => {
 						return {
 							id: unitIndex,
@@ -593,7 +606,6 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 						multiple: true,
 						hideTopLabel: true,
 					},
-					validation: { required: true },
 					// here we need to filter approvers dropdown to show the selected
 					options: this.adminList?.docs.map((admin, adminIndex) => {
 						return {
@@ -627,7 +639,6 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 						multiple: true,
 						hideTopLabel: true,
 					},
-					validation: { required: true },
 					// here we need to filter approvers dropdown to show the selected
 					options: this.adminList?.docs.map((admin, adminIndex) => {
 						return {

@@ -118,11 +118,8 @@ export class JobPostSubmitComponent implements OnInit {
 					});
 					this.activeModal.close();
 				},
-				error => {
-					this.toastService.show(error?.error?.message, {
-						classname: 'bg-danger text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					});
+				_ => {
+					this.loading = false;
 				},
 				() => {
 					this.loading = false;
@@ -144,11 +141,8 @@ export class JobPostSubmitComponent implements OnInit {
 					});
 					this.activeModal.close();
 				},
-				error => {
-					this.toastService.show(error?.error?.message, {
-						classname: 'bg-danger text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					});
+				_ => {
+					this.loading = false;
 				},
 				() => {
 					this.loading = false;
