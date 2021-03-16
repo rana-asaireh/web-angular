@@ -1,4 +1,4 @@
-<section class="bg-white p-4 border-top">
+<section class="bg-white p-4">
 	<form (ngSubmit)="onSubmit()" [formGroup]="formGroup">
 		<div class="row">
 			<div class="col-12 fs-10 mb-4">
@@ -28,7 +28,7 @@
 					[label]="
 						action === 'create' ? 'settings.evaluation_form.create' : 'settings.evaluation_form.update'
 					"
-					classes="btn-primary mt-5 px-3"
+					classes="btn-primary mt-2 px-3"
 					[loading]="isLoading"
 					[disabled]="!formGroup.valid"
 					*ngIf="criteriaFormsList.categories.length"
@@ -37,7 +37,7 @@
 
 				<hyr-button
 					[label]="'settings.evaluation_form.evaluation_form_preview'"
-					classes="btn-primary mt-5 px-3 ml-2"
+					classes="btn-primary mt-2 px-3 ml-2"
 					[loading]="isLoading"
 					type="button"
 					[disabled]="!formGroup.valid"

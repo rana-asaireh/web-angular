@@ -102,12 +102,8 @@ export class OrgUnitSubmitComponent implements OnInit {
 							);
 							this.loading = false;
 						},
-						error => {
+						_ => {
 							this.loading = false;
-							this.toastService.show(this.translate.instant(error.message), {
-								classname: 'bg-danger text-light',
-								delay: TOAST_DEFAULT_DELAY,
-							});
 						},
 					);
 				} else {
@@ -123,12 +119,8 @@ export class OrgUnitSubmitComponent implements OnInit {
 							);
 							this.loading = false;
 						},
-						error => {
+						_ => {
 							this.loading = false;
-							this.toastService.show(this.translate.instant(error.message), {
-								classname: 'bg-danger text-light',
-								delay: TOAST_DEFAULT_DELAY,
-							});
 						},
 					);
 				}

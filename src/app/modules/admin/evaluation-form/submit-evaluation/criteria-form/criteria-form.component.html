@@ -1,5 +1,5 @@
 <div class="border-bottom pb-2 mb-3">
-	<header class="row no-gutters align-items-center fs-14 mb-3 px-3 py-3 py-md-2">
+	<header class="row no-gutters align-items-center fs-14 mb-3 px-3 py-3 py-md-2 mt-2">
 		<div class="col-md-2 col-lg-2">
 			<hyr-form-input
 				[input]="totalCriteriaWeight"
@@ -25,7 +25,7 @@
 	<div class="criteria-form-body">
 		<div *ngFor="let criteria of criterias.controls; let index = index">
 			<div class="form-group">
-				<div class="row col-sm-8 d-flex align-bottom fs-13 gray-text-600 font-weight-bold">
+				<div class="row col-sm-12 d-flex align-bottom fs-13 gray-text-600 font-weight-bold">
 					<div class="col-md-5">
 						<label class="col-12 px-0">
 							{{ 'settings.evaluation_form.criteria' | translate }} {{ index + 1 }}

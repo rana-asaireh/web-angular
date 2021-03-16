@@ -2,8 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { JobPostListService } from '../job-post-list.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
-import { ToastService } from '@shared/services/toast/toast.service';
 import { JobPostSubmitComponent } from '../job-post-submit/job-post-submit.component';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 
@@ -22,7 +20,6 @@ export class JobPostDetailsPageComponent implements OnInit {
 		private route: ActivatedRoute,
 		private router: Router,
 		private jobPostListService: JobPostListService,
-		private toastService: ToastService,
 		private modalService: NgbModal,
 	) {}
 
@@ -34,20 +31,12 @@ export class JobPostDetailsPageComponent implements OnInit {
 	}
 
 	loadJobPost(): void {
-		this.jobPostListService.getJobPostById(this.id).subscribe(
-			(data: any) => {
-				this.jobPost = data as JobPost;
-				for (const unit of data.basic_details.org_structure_units) {
-					this.units.push({ unitName: unit.name, levelName: unit.level.name });
-				}
-			},
-			(error: any) => {
-				this.toastService.show(error?.error?.message, {
-					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
-			},
-		);
+		this.jobPostListService.getJobPostById(this.id).subscribe((data: any) => {
+			this.jobPost = data as JobPost;
+			for (const unit of data.basic_details.org_structure_units) {
+				this.units.push({ unitName: unit.name, levelName: unit.level.name });
+			}
+		});
 	}
 
 	openJobPostSubmit(): void {
