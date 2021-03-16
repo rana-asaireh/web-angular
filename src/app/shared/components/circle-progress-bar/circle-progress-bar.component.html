@@ -1,0 +1,4 @@
+<div class="position-relative" [ngClass]="size">
+	<canvas id="canvas" [width]="size === 'md' ? 100 : 180" [height]="size === 'md' ? 100 : 180" #canvas></canvas>
+	<span id="value">{{ value }}%</span>
+</div>

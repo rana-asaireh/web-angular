@@ -1,5 +1,5 @@
 import { CertificatesModalComponent } from './certificates-modal/certificates-modal.component';
-import { ProfileBaseComponent } from './../profile-base/profile-base.component';
+import { ProfileBaseComponent } from '../profile-base/profile-base.component';
 import { Component } from '@angular/core';
 
 @Component({

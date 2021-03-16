@@ -1,0 +1,160 @@
+import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
+import { PermissionsService } from '../../../services/permissions.service';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { TranslateService } from '@ngx-translate/core';
+
+@Component({
+	selector: 'hyr-applicant-actions-list',
+	templateUrl: './applicant-actions-list.component.html',
+	styleUrls: ['./applicant-actions-list.component.scss'],
+})
+export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
+	constructor(
+		private permissionsService: PermissionsService,
+		public modalService: NgbModal,
+		private translateService: TranslateService,
+	) {}
+
+	@ViewChild('VideoModal') VideoModal: any;
+	@ViewChild('ratingModal') ratingModal: any;
+	@ViewChild('addTagModal') addTagModal: any;
+	@ViewChild('shortToJobModal') shortToJobModal: any;
+	@ViewChild('addToFolderModal') addToFolderModal: any;
+	actionsList: any = [];
+	activeModalAction = '';
+	actionsMethods = {
+		shortlist: () => this.moveToShortList(),
+		reject: () => this.rejectCandidate(),
+		shareToHiringManager: () => this.shareToHiringManager(),
+	};
+
+	ngOnInit(): void {}
+
+	ngAfterViewInit(): void {
+		this.actionsList = [
+			{
+				icon: 'videocam',
+				modal: this.VideoModal,
+				title: 'talent_acquisition.profile_video',
+				isAllowed: this.permissionsService.isAllowedAction(),
+			},
+			{
+				icon: 'filter_alt',
+				type: 'confirmation',
+				title: `talent_acquisition.shortlist`,
+				message: 'sure_to_move_this_candidate_into_shortlist',
+				actionName: 'shortlist',
+				isAllowed: this.permissionsService.isAllowedAction(),
+			},
+			{
+				icon: 'highlight_off',
+				type: 'confirmation',
+				title: `talent_acquisition.reject_candidate`,
+				message: 'sure_to_reject_this_candidate',
+				actionName: 'reject',
+				isAllowed: this.permissionsService.isAllowedAction(),
+			},
+			{
+				icon: 'fact_check',
+				title: `talent_acquisition.short_to_job`,
+				message: 'short_candidate_to_job',
+				actionName: 'shortToJob',
+				modal: this.shortToJobModal,
+				isAllowed: this.permissionsService.isAllowedAction(),
+			},
+			{
+				icon: 'attach_file',
+				title: `talent_acquisition.show_cv`,
+				actionName: 'showCV',
+				type: 'link',
+				isAllowed: this.permissionsService.isAllowedAction(),
+			},
+			{
+				icon: 'people_alt',
+				title: `talent_acquisition.share_to_hiring_manager`,
+				message: 'sure_share_to_hiring_manager',
+				actionName: 'shareToHiringManager',
+				type: 'confirmation',
+				isAllowed: this.permissionsService.isAllowedAction(),
+			},
+			{
+				icon: 'local_offer',
+				title: `talent_acquisition.add_tags`,
+				modal: this.addTagModal,
+				actionName: 'addTag',
+				isAllowed: this.permissionsService.isAllowedAction(),
+			},
+			{
+				icon: 'stars',
+				title: `talent_acquisition.rate_candidate`,
+				modal: this.ratingModal,
+				actionName: 'addRating',
+				isAllowed: this.permissionsService.isAllowedAction(),
+			},
+			{
+				icon: 'format_align_justify',
+				title: `talent_acquisition.show_history`,
+				modal: 'history',
+				actionName: 'showHistory',
+				isAllowed: this.permissionsService.isAllowedAction(),
+			},
+			{
+				icon: 'move_to_inbox',
+				title: 'talent_acquisition.add_to_folder',
+				modal: this.addToFolderModal,
+				actionName: 'addToFolder',
+				isAllowed: this.permissionsService.isAllowedAction(),
+			},
+		];
+	}
+
+	showModal(action: any): void {
+		this.activeModalAction = action.action;
+
+		switch (action.type) {
+			case 'confirmation':
+				this.showConfirmModal(action.action, action.message);
+				break;
+			case 'link':
+				break;
+			default:
+				this.modalService.open(action.modal, { centered: true }).result.then(
+					() => {},
+					() => {},
+				);
+				break;
+		}
+	}
+
+	showConfirmModal(actionName: string, message: string): void {
+		const modal = this.modalService.open(ModalComponent, { centered: true });
+		modal.componentInstance.body = this.translateService.instant(`talent_acquisition.${message}`);
+
+		modal.result
+			.then(result => {
+				if (result) {
+					this.actionsMethods[actionName]();
+				}
+			})
+			.catch(() => {})
+			.finally();
+	}
+
+	shareProfileVideo(): void {}
+	shortToJob(): void {}
+	rateApplicant(): void {}
+	addTags(): void {}
+	moveToShortList(): void {}
+	rejectCandidate(): void {}
+	shareToHiringManager(): void {}
+
+	// TODO: will be done by hala
+	addToFolder(): void {
+		// here will send the data to api
+	}
+
+	closeModal(): void {
+		this.modalService.dismissAll();
+	}
+}

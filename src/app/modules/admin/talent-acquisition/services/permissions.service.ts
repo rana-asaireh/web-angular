@@ -5,4 +5,8 @@ import { Injectable } from '@angular/core';
 })
 export class PermissionsService {
 	constructor() {}
+
+	isAllowedAction(): boolean {
+		return true;
+	}
 }

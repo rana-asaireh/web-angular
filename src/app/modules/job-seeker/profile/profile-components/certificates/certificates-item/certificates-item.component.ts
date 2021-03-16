@@ -1,4 +1,4 @@
-import { ProfileService } from './../../../services/profile.service';
+import { ProfileService } from '../../../services/profile.service';
 import { Component, Input, OnInit } from '@angular/core';
 import { downloadFile } from '@shared/utilities/download-file';
 
