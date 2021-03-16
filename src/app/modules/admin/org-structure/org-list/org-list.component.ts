@@ -9,7 +9,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { ALERT_TYPES } from '@shared/components/alert/alert.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { OrgStructureDocs } from '@shared/models/org-structure';
+import { OrgStructure, OrgStructureDocs } from '@shared/models/org-structure';
 
 @Component({
 	selector: 'hyr-organizations-list',
@@ -19,8 +19,9 @@ import { OrgStructureDocs } from '@shared/models/org-structure';
 export class OrgListComponent implements OnInit {
 	organizationList: OrgStructureDocs | null = null;
 	pagination: Pagination = getPaginationInitials();
-	searchQuery: any = {
-		name: '',
+	searchFilter: any = {
+		query: '',
+		filter: 'Active',
 	};
 	alertMessage = '';
 	alertType = ALERT_TYPES.SUCCESS;
@@ -40,30 +41,32 @@ export class OrgListComponent implements OnInit {
 	ngOnInit(): void {
 		// get org list
 		this.getAllList();
-
 		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.ORG_STRUCTURE_CREATE);
 		this.canEdit = this.currentUserService.hasPermission(ADMIN_ROLES.ORG_STRUCTURE_UPDATE);
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.ORG_STRUCTURE_DELETE);
 	}
 
 	getAllList(): any {
-		this.orgStructureService.getAll().subscribe(
-			data => {
-				this.organizationList = data;
-				this.setPagination(1, data.totalDocs, data.limit);
-			},
-			() => {},
-		);
+		this.orgStructureService
+			.getAll({ name: this.searchFilter.query, status: this.searchFilter.filter, page: this.pagination.page })
+			.subscribe(
+				data => {
+					this.organizationList = data;
+					this.setPagination(this.pagination.page, data.totalDocs, data.limit);
+				},
+				() => {},
+			);
 	}
 
 	onEdit(id: string): void {
 		this.router.navigate([`admin/org-structure/units/${id}`]);
 	}
 
-	submitSearch({ query }: any): void {
+	submitSearch({ query, filter }: any): void {
 		this.loading = true;
-		this.searchQuery.name = query;
-		this.orgStructureService.getAll({ name: query }).subscribe(res => {
+		this.searchFilter.query = query;
+		this.searchFilter.filter = filter;
+		this.orgStructureService.getAll({ name: query, status: filter }).subscribe(res => {
 			this.setPagination(1, res.totalDocs, res.limit);
 			this.organizationList = res;
 			this.loading = false;
@@ -82,29 +85,20 @@ export class OrgListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-
-		this.orgStructureService.getAll({ page: event, name: this.searchQuery.name }).subscribe(
-			data => {
-				this.organizationList = data;
-			},
-			() => {},
-		);
+		this.getAllList();
 	}
 
 	onPreview(id: string): void {
 		this.router.navigate([`admin/org-structure/preview/${id}`]);
 	}
-	onDelete(id: string, orgName: string): void {
-		this.deleteModal(id, orgName);
-	}
 
-	deleteModal(id: string, orgName: string): void {
+	deleteModal(orgItem: OrgStructure): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 
 		modal.componentInstance.body = this.translateService.instant(
 			'settings.evaluation_form.delete_form_modal_text',
 			{
-				form: orgName,
+				form: orgItem.name,
 			},
 		);
 
@@ -112,11 +106,11 @@ export class OrgListComponent implements OnInit {
 			.then(result => {
 				if (result) {
 					this.loading = true;
-					this.orgStructureService.delete(id).subscribe(
+					this.orgStructureService.delete(orgItem._id).subscribe(
 						() => {
 							this.alertMessage = this.translateService.instant(
 								'settings.org_structure.delete_form_success',
-								{ form: orgName },
+								{ form: orgItem.name },
 							);
 						},
 						(error: HttpErrorResponse) => {

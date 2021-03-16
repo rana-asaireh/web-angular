@@ -192,6 +192,9 @@ export const apiPaths = {
 			import: `${environment.apiPath}/internal-benchmark/{fileKey}`,
 			downloadTemplate: `${environment.apiPath}/internal-benchmark/download-template`,
 		},
+		talentAcquisition: {
+			stagesList: `${environment.apiPath}/application-stages`,
+		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,
 			createWithFullDetails: `${environment.apiPath}/job-post/full-details`,

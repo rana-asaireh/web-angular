@@ -1,5 +1,6 @@
 @import 'variables';
 @import 'custom-scrollbar.scss';
+@import 'node_modules/bootstrap/scss/mixins/_breakpoints.scss';
 
 /* Font sizes */
 @for $i from 8 to 66 {
@@ -89,10 +90,9 @@ ngb-pagination {
 	justify-content: space-between;
 	background: $page-heading-bg-color;
 	color: var(--headings);
-	font-weight: bold;
 	width: 100%;
 	font-size: 17px;
-	@extend .p-4;
+	padding: 1.5rem;
 	border-bottom: $border;
 }
 
@@ -131,4 +131,10 @@ ngb-pagination {
 	min-height: 350px;
 	font-weight: bold;
 	font-size: 18px;
+}
+
+@include media-breakpoint-up('md') {
+	.w-sm-auto {
+		width: auto !important;
+	}
 }

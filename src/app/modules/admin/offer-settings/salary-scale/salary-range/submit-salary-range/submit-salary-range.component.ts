@@ -45,9 +45,11 @@ export class SubmitSalaryRangeComponent implements OnInit {
 				const formData = this.form.value;
 				this.loading = true;
 				const range: SalaryRange = {
-					units: this.levels.map(level => {
-						return formData[this.salaryRangeService.getLevelControlName(level)];
-					}),
+					units: this.levels
+						.map(level => {
+							return formData[this.salaryRangeService.getLevelControlName(level)];
+						})
+						.filter((unit: string) => unit),
 					range_from: formData.salaryFrom,
 					range_to: formData.salaryTo,
 				};
@@ -56,42 +58,28 @@ export class SubmitSalaryRangeComponent implements OnInit {
 					this.salaryRangeService.update(range).subscribe(
 						() => {
 							this.loading = false;
-							this.toastService.show(
-								'settings.admin.offer_settings.salary_scale.range_updated_successfully',
-								{
-									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
-								},
-							);
-							this.modal.close();
-						},
-						error => {
-							this.loading = false;
-							this.toastService.show(error?.message || '', {
-								classname: 'bg-danger text-light',
+							this.toastService.show('settings.offer_settings.salary_scale.range_updated_successfully', {
+								classname: 'bg-success text-light',
 								delay: TOAST_DEFAULT_DELAY,
 							});
+							this.modal.close();
+						},
+						_ => {
+							this.loading = false;
 						},
 					);
 				} else {
 					this.salaryRangeService.createNew(range).subscribe(
 						() => {
 							this.loading = false;
-							this.toastService.show(
-								'settings.admin.offer_settings.salary_scale.range_created_successfully',
-								{
-									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
-								},
-							);
-							this.modal.close();
-						},
-						error => {
-							this.loading = false;
-							this.toastService.show(error?.message || '', {
-								classname: 'bg-danger text-light',
+							this.toastService.show('settings.offer_settings.salary_scale.range_created_successfully', {
+								classname: 'bg-success text-light',
 								delay: TOAST_DEFAULT_DELAY,
 							});
+							this.modal.close();
+						},
+						_ => {
+							this.loading = false;
 						},
 					);
 				}

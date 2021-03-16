@@ -1,8 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { JobSeekerJobsService } from '../job-seeker-jobs.service';
-import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { DROPDOWN_VALUES_SECTION_TYPES, getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { DROPDOWN_VALUES_SECTION_TYPES, getPaginationInitials } from '@shared/constants';
 import { CountriesAndCitiesService } from '../../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { SectorsService } from '../../../admin/dropdown-values/sectors/sectors.service';
 import { ExperienceLevelsService } from '../../../admin/dropdown-values/experience-levels/experience-levels.service';
@@ -23,7 +22,6 @@ import { JobPosts } from '@shared/models/job-post.model';
 export class AllJobsComponent implements OnInit {
 	constructor(
 		private jobSeekerJobsService: JobSeekerJobsService,
-		private toastService: ToastService,
 		private translate: TranslateService,
 		private countriesAndCitiesService: CountriesAndCitiesService,
 		private sectorsService: SectorsService,
@@ -121,18 +119,10 @@ export class AllJobsComponent implements OnInit {
 	}
 
 	getJobsList(page: number): any {
-		this.jobSeekerJobsService.getJobsList(page).subscribe(
-			(data: any) => {
-				this.jobPosts = data;
-				this.setPagination(page, data.totalDocs, data.limit);
-			},
-			() => {
-				this.toastService.show(this.translate.instant('job_seeker.error_in_jobs_fetching'), {
-					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
-			},
-		);
+		this.jobSeekerJobsService.getJobsList(page).subscribe((data: any) => {
+			this.jobPosts = data;
+			this.setPagination(page, data.totalDocs, data.limit);
+		});
 	}
 
 	filterFormSubmitted(filtersData: any[]): void {

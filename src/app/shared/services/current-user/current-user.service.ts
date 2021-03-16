@@ -148,5 +148,21 @@ export class CurrentUserService {
 	logoutAndRedirect(): void {
 		this.removeUserData();
 		this.router.navigateByUrl('/auth');
+		window.location = window.location;
+	}
+
+	// this should load from backend = user profile, to be implemented later, for now direct admins to users list
+	getUserDefaultPage(): string {
+		switch (this.getUserType()) {
+			case 'Admin':
+				return '/admin/man-power-plan';
+			case 'Jobseeker':
+				if (this.isProfileCompleted()) {
+					return '/job-seeker/profile';
+				} else {
+					return '/job-seeker';
+				}
+		}
+		return '';
 	}
 }

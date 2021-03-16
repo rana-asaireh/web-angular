@@ -61,12 +61,8 @@ export class SubmitOrgStructureComponent implements OnInit {
 					);
 					this.isLoading = false;
 				},
-				error => {
+				_ => {
 					this.isLoading = false;
-					this.toastService.show(this.translate.instant(error?.error?.errors[0].msg), {
-						classname: 'bg-danger text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					});
 				},
 			);
 		} else {
@@ -82,12 +78,8 @@ export class SubmitOrgStructureComponent implements OnInit {
 					this.isLoading = false;
 					this.orgItemDetails = data;
 				},
-				error => {
+				_ => {
 					this.isLoading = false;
-					this.toastService.show(this.translate.instant(error?.error?.errors[0].msg), {
-						classname: 'bg-danger text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					});
 				},
 			);
 		}

@@ -55,6 +55,7 @@ import { PeriodPipe } from './pipes/period.pipe';
 import { LeftSideFilterComponent } from './components/left-side-filter/left-side-filter.component';
 import { JobPostAccordionContentComponent } from './components/left-side-filter/job-post-accordion-content/job-post-accordion-content.component';
 import { IntlTelInputNgModule } from 'intl-tel-input-ng';
+import { CircleProgressBarComponent } from './components/circle-progress-bar/circle-progress-bar.component';
 import { RatingComponent } from './components/rating/rating.component';
 
 const components = [
@@ -97,7 +98,9 @@ const components = [
 	JobPostAccordionContentComponent,
 	WizardNumberComponent,
 	DegreeLevelComponent,
+	CircleProgressBarComponent,
 	RatingComponent,
+	CircleProgressBarComponent,
 ];
 
 @NgModule({
