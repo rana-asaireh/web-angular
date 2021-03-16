@@ -189,11 +189,22 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 
 	deleteFolder(id: string): void {
 		this.talentAcquisitionService.deleteFolder(id).subscribe(() => {
-			this.toastService.show(this.translateService.instant('talent_acquisition.deleted_successfully'), {
+			this.toastService.show(this.translateService.instant('talent_acquisition.folder_deleted_successfully'), {
 				classname: 'bg-success text-light',
 				delay: TOAST_DEFAULT_DELAY,
 			});
 			this.getAllFolders(1); // reload folders after deletion
+		});
+	}
+
+	updateFolder(event: any): void {
+		console.log(event);
+		this.talentAcquisitionService.updateFolder(event.folderId, event.name).subscribe(() => {
+			this.toastService.show(this.translateService.instant('talent_acquisition.folder_updated_successfully'), {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+			this.getAllFolders(1); // reload folders after update
 		});
 	}
 

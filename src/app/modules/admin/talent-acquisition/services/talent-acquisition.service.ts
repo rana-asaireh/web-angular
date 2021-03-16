@@ -83,6 +83,14 @@ export class TalentAcquisitionService {
 		);
 	}
 
+	updateFolder(id: string, name: string): Observable<any> {
+		return this.http.put(apiPaths.admin.talentAcquisition.updateFolder.replace('{id}', id), { name }).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
 	addJobseekerToFolder(folderId: string, jobseekers: string[]): Observable<any> {
 		return this.http
 			.put(apiPaths.admin.talentAcquisition.addToFolder.replace('{id}', folderId), { jobseekers })

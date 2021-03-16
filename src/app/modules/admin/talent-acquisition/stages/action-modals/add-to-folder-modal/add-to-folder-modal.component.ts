@@ -27,12 +27,15 @@ export class AddToFolderModalComponent implements OnInit, OnChanges {
 	@Output() closeModal = new EventEmitter<any>();
 	@Output() createFolder = new EventEmitter<any>();
 	@Output() folderDeleted = new EventEmitter<any>();
+	@Output() folderUpdated = new EventEmitter<any>();
 	@Output() pageChanged = new EventEmitter<any>();
 
 	pagination: Pagination = getPaginationInitials();
 	selectedFolderId = '';
+	folderToEditId = '';
 	showCreateFolderForm = false;
 	showNoSelectedFolderMsg = false;
+	editFolder = false;
 	form = new FormGroup({});
 	folderName: TextBox = new TextBox({
 		key: 'folderName',
@@ -72,7 +75,14 @@ export class AddToFolderModalComponent implements OnInit, OnChanges {
 	}
 
 	onSubmitNewFolder(): void {
-		this.createFolder.emit({ name: this.form.value.folderName });
+		if (this.editFolder) {
+			// rename folder
+			this.folderUpdated.emit({ folderId: this.folderToEditId, name: this.form.value.folderName });
+			this.folderToEditId = '';
+			this.editFolder = false;
+		} else {
+			this.createFolder.emit({ name: this.form.value.folderName });
+		}
 		this.hideCreateNewFolderForm();
 	}
 
@@ -110,13 +120,17 @@ export class AddToFolderModalComponent implements OnInit, OnChanges {
 		modalReference.result
 			.then(() => {
 				// delete folder
-				this.selectedFolderId = '';
 				this.folderDeleted.emit(folder._id);
+				this.selectedFolderId = '';
 			})
 			.catch(() => {});
 	}
 
 	renameFolder(folder: Folder): void {
-		console.log(folder);
+		this.selectedFolderId = '';
+		this.editFolder = true;
+		this.showCreateFolderForm = true;
+		this.form.controls.folderName.setValue(folder.name);
+		this.folderToEditId = folder._id;
 	}
 }
