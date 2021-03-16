@@ -827,6 +827,7 @@
         "show_history": "Show History",
         "create_new_folder": "Create New Folder",
 		"folder_name": "Folder Name",
-		"save": "Save"
+		"save": "Save",
+		"no_folder_was_selected": "No folder was selected"
     }
 }

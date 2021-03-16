@@ -5,6 +5,8 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { Folder } from '@shared/models/folder.model';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -17,6 +19,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		public modalService: NgbModal,
 		private translateService: TranslateService,
 		private talentAcquisitionService: TalentAcquisitionService,
+		private toastService: ToastService,
 	) {}
 
 	@ViewChild('VideoModal') VideoModal: any;
@@ -167,9 +170,15 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		});
 	}
 
-	addToFolder(): void {
-		// here will send the data to api
-
+	addToFolder(event: any): void {
+		const jobseekers = [];
+		jobseekers.push(event.applicantId);
+		this.talentAcquisitionService.addJobseekerToFolder(event.folderId, jobseekers).subscribe(data => {
+			this.toastService.show(data.message, {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+		});
 		this.modalService.dismissAll();
 	}
 

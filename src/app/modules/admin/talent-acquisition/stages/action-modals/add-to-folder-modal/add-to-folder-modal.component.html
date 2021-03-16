@@ -9,7 +9,7 @@
 			<hr />
 			<div
 				[class.bg-body]="selectedFolderId === folder._id"
-				class="cursor-pointer d-flex align-items-center"
+				class="cursor-pointer d-flex align-items-center p-1"
 				(click)="folderCLicked(folder)"
 			>
 				<div>
@@ -21,6 +21,10 @@
 				</div>
 			</div>
 		</div>
+	</div>
+
+	<div *ngIf="showNoSelectedFolderMsg" class="mt-2">
+		<small class="text-danger">{{ 'talent_acquisition.no_folder_was_selected' | translate }}</small>
 	</div>
 
 	<hyr-button
@@ -57,6 +61,6 @@
 		classes="btn-outline-primary"
 		label="talent_acquisition.cancel"
 	></hyr-button>
-	<hyr-button (clicked)="addToFolder.emit()" type="button" classes="btn-primary" label="talent_acquisition.move">
+	<hyr-button (clicked)="moveToFolder()" type="button" classes="btn-primary" label="talent_acquisition.move">
 	</hyr-button>
 </div>

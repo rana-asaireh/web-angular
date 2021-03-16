@@ -20,6 +20,7 @@ export class AddToFolderModalComponent implements OnInit {
 
 	selectedFolderId = '';
 	showCreateFolderForm = false;
+	showNoSelectedFolderMsg = false;
 	form = new FormGroup({});
 	folderName: TextBox = new TextBox({
 		key: 'folderName',
@@ -30,8 +31,6 @@ export class AddToFolderModalComponent implements OnInit {
 	});
 
 	ngOnInit(): void {
-		console.log(this.applicantId);
-		console.log(this.folderList);
 		this.form.addControl('folderName', this.inputsGeneratorService.generateFormControl(this.folderName));
 	}
 
@@ -53,5 +52,14 @@ export class AddToFolderModalComponent implements OnInit {
 
 	folderCLicked(folder: Folder): void {
 		this.selectedFolderId = folder._id;
+		this.showNoSelectedFolderMsg = false;
+	}
+
+	moveToFolder(): void {
+		if (this.selectedFolderId === '') {
+			this.showNoSelectedFolderMsg = true;
+			return;
+		}
+		this.addToFolder.emit({ applicantId: this.applicantId, folderId: this.selectedFolderId });
 	}
 }
