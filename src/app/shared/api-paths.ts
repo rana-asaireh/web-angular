@@ -222,6 +222,7 @@ export const apiPaths = {
 		generalInformation: `${environment.apiPath}/job-seeker/general-information/`,
 		jobPost: environment.apiPath + '/job-post/published',
 		jobDetails: environment.apiPath + '/job-post/{id}',
+		applyForJob: environment.apiPath + '/job-applications',
 		changePassword: environment.apiPath + '/job-seeker/change-password',
 		filterJobs: environment.apiPath + '/job-post/published/?',
 	},

@@ -1,7 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, ParamMap } from '@angular/router';
 import { JobSeekerJobsService } from '../job-seeker-jobs.service';
 import { apiPaths } from '@shared/api-paths';
+import { JobPostGETModel } from '@shared/models/job-post.model';
 
 @Component({
 	selector: 'hyr-job-details',
@@ -9,47 +10,28 @@ import { apiPaths } from '@shared/api-paths';
 	styleUrls: ['./job-details.component.scss'],
 })
 export class JobDetailsComponent implements OnInit {
-	constructor(private activatedRoute: ActivatedRoute, private jobSeekerJobsService: JobSeekerJobsService) {}
+	constructor(private jobSeekerJobsService: JobSeekerJobsService, private route: ActivatedRoute) {}
 
 	mainInfoList: any[] = [];
 	jobId: string | null = '';
-	jobDetails: any = {
-		basic_details: {
-			title: '',
-		},
-		extra_details: {
-			job_country: {
-				job_post: '',
-			},
-			job_city: {
-				job_post: '',
-			},
-			job_description: '',
-			job_requirements: '',
-			benefits: [
-				{
-					icon: '',
-				},
-			],
-		},
-		publishing_date: '',
-		closing_date: '',
-		preferable: {
-			skills: [],
-		},
-	};
+	jobStatus = 'pending';
+	isLoading = false;
+	jobDetails!: JobPostGETModel;
 	apiPaths = apiPaths;
 	type = '';
 	iconUrl = '';
 
 	ngOnInit(): void {
-		this.getJobDetails();
+		this.route.paramMap.subscribe((params: ParamMap) => {
+			this.jobId = params.get('id') as string;
+			this.getJobDetails(this.jobId);
+		});
 	}
 
-	getJobDetails(): any {
-		this.jobSeekerJobsService.getJobDetails(this.activatedRoute.snapshot.paramMap.get('id')).subscribe(
+	getJobDetails(id: null | string): any {
+		this.jobSeekerJobsService.getJobDetails(id).subscribe(
 			(data: any) => {
-				this.jobDetails = data;
+				this.jobDetails = data as JobPostGETModel;
 
 				this.jobSeekerJobsService.resetMainInfoArray();
 
@@ -84,5 +66,18 @@ export class JobDetailsComponent implements OnInit {
 		this.jobSeekerJobsService.getMainInfoList().then((data: any) => {
 			this.mainInfoList = data;
 		});
+	}
+
+	applyJob(): void {
+		this.isLoading = true;
+		this.jobSeekerJobsService.applyForJob(this.jobId).subscribe(
+			() => {
+				this.jobDetails.applied = true;
+				this.isLoading = false;
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
 	}
 }

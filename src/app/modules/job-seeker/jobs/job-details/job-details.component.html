@@ -1,89 +1,102 @@
 <h6 class="border-bottom py-2 mx-1 mb-3">{{ 'job_seeker.job_details' | translate }}</h6>
-<div class="row no-gutters flex-row mb-2 mx-1 p-4 bg-white primary-radius light-shadow">
-	<div class="d-flex align-items-center justify-content-center primary-radius primary-border p-2">
-		<hyr-logo></hyr-logo>
-	</div>
-	<div class="d-flex flex-column mx-3">
-		<h6 class="font-weight-bold fs-15">{{ jobDetails?.basic_details?.title }}</h6>
-		<span class="font-weight-bold">
-			{{ jobDetails?.basic_details?.org_structure?.name }}
-		</span>
-		<span class=""
-			>{{ jobDetails?.extra_details?.job_city?.job_post }}
-			<span *ngIf="jobDetails?.extra_details?.job_country?.job_post">,</span>
-			{{ jobDetails?.extra_details?.job_country?.job_post }}</span
-		>
-		<span *ngIf="jobDetails?.publishing_date"
-			>{{ 'job_seeker.job_posted_on' | translate }} {{ jobDetails?.publishing_date | date: 'mediumDate' }}</span
-		>
-		<span *ngIf="jobDetails?.extra_details?.expiry_date"
-			>{{ 'job_seeker.closes_on' | translate }}
-			{{ jobDetails?.extra_details?.expiry_date | date: 'mediumDate' }}</span
-		>
-		<div class="d-flex align-items-center mt-3">
-			<hyr-button label="job_seeker.apply_now" classes="btn-primary"></hyr-button>
+<div *ngIf="jobDetails">
+	<div class="row no-gutters flex-row mb-2 mx-1 p-4 bg-white primary-radius light-shadow">
+		<div class="d-flex align-items-center justify-content-center primary-radius primary-border p-2">
+			<hyr-logo></hyr-logo>
 		</div>
-	</div>
-</div>
-
-<div class="row no-gutters" *ngIf="jobDetails?.extra_details">
-	<div class="col-md-3" *ngFor="let item of mainInfoList">
-		<div class="my-1 mx-1 p-3 bg-white light-shadow primary-border primary-radius main-info-card">
-			<h6 class="text-capitalize">{{ 'job_seeker.' + item.label | translate }}</h6>
-			<span class="fs-14" *ngIf="item.label !== 'joining_date'">{{ item.value }}</span>
-			<span class="fs-14" *ngIf="item.label === 'joining_date'">{{ item.value | date: 'mediumDate' }}</span>
-		</div>
-	</div>
-</div>
-
-<div class="bg-white mt-4 primary-radius" *ngIf="jobDetails?.extra_details?.job_description">
-	<div class="page-head">
-		{{ 'job_seeker.job_description' | translate }}
-	</div>
-	<div class="bg-white p-4" [innerHTML]="jobDetails?.extra_details?.job_description"></div>
-</div>
-
-<div class="bg-white mt-4 primary-radius" *ngIf="jobDetails?.extra_details?.job_requirements">
-	<div class="page-head">
-		{{ 'job_seeker.job_requirements' | translate }}
-	</div>
-	<div class="bg-white p-4" [innerHTML]="jobDetails?.extra_details?.job_requirements"></div>
-</div>
-
-<div class="bg-white mt-4 primary-radius" *ngIf="jobDetails?.preferable?.skills">
-	<div class="page-head">
-		{{ 'job_seeker.required_skills' | translate }}
-	</div>
-	<div class="bg-white p-4">
-		<ul class="list-unstyled">
-			<li *ngFor="let skill of jobDetails?.preferable?.skills" class="position-relative">
-				<span class="position-absolute mt-1">
-					{{ skill.job_post }}
-				</span>
-			</li>
-		</ul>
-	</div>
-</div>
-
-<div class="bg-white mt-4 primary-radius" *ngIf="jobDetails?.extra_details?.benefits">
-	<div class="page-head">
-		{{ 'job_seeker.benefits' | translate }}
-	</div>
-	<div class="row no-gutters bg-white p-4">
-		<div
-			class="col-md-2 m-2 py-4 d-flex flex-column primary-radius primary-border justify-content-center align-items-center"
-			*ngFor="let benefit of jobDetails?.extra_details?.benefits"
-		>
-			<div class="bg-white mb-3" *ngIf="benefit.icon">
-				<img
-					draggable="false"
-					[src]="apiPaths.files.getFile.replace('{file_key}', benefit.icon)"
-					alt=""
-					(error)="benefit.imageLoadError = true"
-				/>
+		<div class="d-flex flex-column mx-3">
+			<h6 class="font-weight-bold fs-15">{{ jobDetails?.basic_details?.title }}</h6>
+			<span class="font-weight-bold">
+				{{ jobDetails?.basic_details?.org_structure?.name }}
+			</span>
+			<span class=""
+				>{{ jobDetails?.extra_details?.job_city?.job_post }}
+				<span *ngIf="jobDetails?.extra_details?.job_country?.job_post">,</span>
+				{{ jobDetails?.extra_details?.job_country?.job_post }}</span
+			>
+			<span *ngIf="jobDetails?.publishing_date"
+				>{{ 'job_seeker.job_posted_on' | translate }}
+				{{ jobDetails?.publishing_date | date: 'mediumDate' }}</span
+			>
+			<span *ngIf="jobDetails?.extra_details?.expiry_date"
+				>{{ 'job_seeker.closes_on' | translate }}
+				{{ jobDetails?.extra_details?.expiry_date | date: 'mediumDate' }}</span
+			>
+			<div class="d-flex align-items-center mt-3">
+				<hyr-button
+					label="job_seeker.apply_now"
+					[loading]="isLoading"
+					[disabled]="isLoading"
+					classes="btn-primary"
+					(clicked)="applyJob()"
+					*ngIf="!jobDetails.applied"
+				></hyr-button>
+				<label class="badge-success px-3 py-1 primary-radius" *ngIf="jobDetails.applied">{{
+					'job_seeker.applied' | translate
+				}}</label>
 			</div>
-			<div class="font-weight-bold text-black">
-				{{ benefit.job_post }}
+		</div>
+	</div>
+
+	<div class="row no-gutters" *ngIf="jobDetails?.extra_details">
+		<div class="col-md-3" *ngFor="let item of mainInfoList">
+			<div class="my-1 mx-1 p-3 bg-white light-shadow primary-border primary-radius main-info-card">
+				<h6 class="text-capitalize">{{ 'job_seeker.' + item.label | translate }}</h6>
+				<span class="fs-14" *ngIf="item.label !== 'joining_date'">{{ item.value }}</span>
+				<span class="fs-14" *ngIf="item.label === 'joining_date'">{{ item.value | date: 'mediumDate' }}</span>
+			</div>
+		</div>
+	</div>
+
+	<div class="bg-white mt-4 primary-radius" *ngIf="jobDetails?.extra_details?.job_description">
+		<div class="page-head">
+			{{ 'job_seeker.job_description' | translate }}
+		</div>
+		<div class="bg-white p-4" [innerHTML]="jobDetails?.extra_details?.job_description"></div>
+	</div>
+
+	<div class="bg-white mt-4 primary-radius" *ngIf="jobDetails?.extra_details?.job_requirements">
+		<div class="page-head">
+			{{ 'job_seeker.job_requirements' | translate }}
+		</div>
+		<div class="bg-white p-4" [innerHTML]="jobDetails?.extra_details?.job_requirements"></div>
+	</div>
+
+	<div class="bg-white mt-4 primary-radius" *ngIf="jobDetails?.preferable?.skills">
+		<div class="page-head">
+			{{ 'job_seeker.required_skills' | translate }}
+		</div>
+		<div class="bg-white p-4">
+			<ul class="list-unstyled">
+				<li *ngFor="let skill of jobDetails?.preferable?.skills" class="position-relative">
+					<span class="position-absolute mt-1">
+						{{ skill.job_post }}
+					</span>
+				</li>
+			</ul>
+		</div>
+	</div>
+
+	<div class="bg-white mt-4 primary-radius" *ngIf="jobDetails?.extra_details?.benefits">
+		<div class="page-head">
+			{{ 'job_seeker.benefits' | translate }}
+		</div>
+		<div class="row no-gutters bg-white p-4">
+			<div
+				class="col-md-2 m-2 py-4 d-flex flex-column primary-radius primary-border justify-content-center align-items-center"
+				*ngFor="let benefit of jobDetails?.extra_details?.benefits"
+			>
+				<div class="bg-white mb-3" *ngIf="benefit.icon">
+					<img
+						draggable="false"
+						[src]="apiPaths.files.getFile.replace('{file_key}', benefit.icon)"
+						alt=""
+						(error)="benefit.imageLoadError = true"
+					/>
+				</div>
+				<div class="font-weight-bold text-black">
+					{{ benefit.job_post }}
+				</div>
 			</div>
 		</div>
 	</div>

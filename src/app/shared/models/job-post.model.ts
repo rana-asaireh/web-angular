@@ -138,6 +138,7 @@ export interface OrgStructure {
 	_id: string;
 	org_structure: string;
 	unit: string;
+	name?: string;
 }
 
 export interface Admin {
@@ -246,6 +247,8 @@ export interface JobPostGETModel {
 	status_history: any[];
 	created_at: string;
 	updated_at: string;
+	applied?: boolean;
+	publishing_date?: Date;
 	job_post_number: number;
 }
 
