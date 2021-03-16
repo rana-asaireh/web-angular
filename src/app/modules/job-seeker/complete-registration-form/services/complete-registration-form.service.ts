@@ -45,7 +45,7 @@ export class CompleteRegistrationFormService {
 						return {
 							name: section.label,
 							fields: {
-								education_information: formGroup.value[section.label].map((education: any) => {
+								education_information: formGroup?.value[section.label]?.map((education: any) => {
 									if (!education.currently_studying) {
 										education.currently_studying = false;
 									}
@@ -63,7 +63,7 @@ export class CompleteRegistrationFormService {
 						return {
 							name: section.label,
 							fields: {
-								work_experiences: formGroup.value[section.label].map((experience: any) => {
+								work_experiences: formGroup?.value[section.label]?.map((experience: any) => {
 									if (!experience.currently_working) {
 										experience.currently_working = false;
 									}
@@ -81,7 +81,7 @@ export class CompleteRegistrationFormService {
 				} else {
 					return {
 						name: section.label,
-						fields: section.fields.map((field: any) => {
+						fields: section?.fields?.map((field: any) => {
 							if (section.label === 'highest_education' || section.label === 'driving_license') {
 								return { [section.label]: formGroup.value[section.label] };
 							} else {

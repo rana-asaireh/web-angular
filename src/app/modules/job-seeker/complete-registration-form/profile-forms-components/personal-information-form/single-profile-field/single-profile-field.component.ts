@@ -64,6 +64,8 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 	ngOnChanges(changes: SimpleChanges): void {
 		// update cities when change selected country
 		if (changes?.selectedCountryId?.currentValue && this.fieldName === 'current_city_of_residence') {
+			// reset cities
+			this.formGroup.controls[this.fieldName].patchValue([]);
 			this.getCitiesList(changes?.selectedCountryId?.currentValue);
 		}
 
