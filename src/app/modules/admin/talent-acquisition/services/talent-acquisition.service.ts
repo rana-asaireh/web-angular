@@ -57,12 +57,14 @@ export class TalentAcquisitionService {
 		});
 	}
 
-	getAllFolders(): Observable<any> {
-		return this.http.get(apiPaths.admin.talentAcquisition.foldersList).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
+	getAllFolders(options: any): Observable<any> {
+		return this.http
+			.get(`${apiPaths.admin.talentAcquisition.foldersList}?page=${options.page}&limit=${options.limit}`)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
 	}
 
 	createFolder(body: any): Observable<any> {

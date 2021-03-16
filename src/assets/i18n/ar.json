@@ -416,6 +416,7 @@
         "create_new_folder": "إنشاء مجلد جديد",
 		"folder_name": "اسم المجلد",
 		"save": "حفظ",
-		"no_folder_was_selected": "لم يتم تحديد مجلد"
+		"no_folder_was_selected": "لم يتم تحديد مجلد",
+		"folder_added_successfully": "تمت إضافة المجلد بنجاح"
     }
 }

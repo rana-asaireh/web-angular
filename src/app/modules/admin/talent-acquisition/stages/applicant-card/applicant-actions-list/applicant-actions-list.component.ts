@@ -4,7 +4,6 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
-import { Folder } from '@shared/models/folder.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 
@@ -34,7 +33,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		reject: () => this.rejectCandidate(),
 		shareToHiringManager: () => this.shareToHiringManager(),
 	};
-	folderList: Folder[] = [];
+	folderList: any = {};
 
 	ngOnInit(): void {
 		this.getAllFolders();
@@ -158,15 +157,20 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	rejectCandidate(): void {}
 	shareToHiringManager(): void {}
 
-	getAllFolders(): void {
-		this.talentAcquisitionService.getAllFolders().subscribe(data => {
-			this.folderList = data.docs;
+	getAllFolders(page?: number): void {
+		const pageToSend = page ? page : 1;
+		this.talentAcquisitionService.getAllFolders({ page: pageToSend, limit: 3 }).subscribe(data => {
+			this.folderList = data;
 		});
 	}
 
 	createFolder(event: any): void {
 		this.talentAcquisitionService.createFolder(event).subscribe(() => {
 			this.getAllFolders();
+			this.toastService.show(this.translateService.instant('talent_acquisition.folder_added_successfully'), {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
 		});
 	}
 
@@ -179,6 +183,16 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				delay: TOAST_DEFAULT_DELAY,
 			});
 		});
+		this.getAllFolders(1); // go back to page 1
+		this.modalService.dismissAll();
+	}
+
+	folderPageChanged(event: any): void {
+		this.getAllFolders(event);
+	}
+
+	closeFolderModal(): void {
+		this.getAllFolders(1); // go back to page 1
 		this.modalService.dismissAll();
 	}
 

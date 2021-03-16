@@ -1,23 +1,27 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, OnChanges, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { Folder } from '@shared/models/folder.model';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { Pagination } from '@shared/models/pagination.model';
+import { getPaginationInitials } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-add-to-folder-modal',
 	templateUrl: './add-to-folder-modal.component.html',
 	styleUrls: ['./add-to-folder-modal.component.scss'],
 })
-export class AddToFolderModalComponent implements OnInit {
+export class AddToFolderModalComponent implements OnInit, OnChanges {
 	constructor(private inputsGeneratorService: InputsGeneratorService) {}
 
 	@Input() applicantId = '';
-	@Input() folderList: Folder[] = [];
+	@Input() folderList: any = {};
 	@Output() addToFolder = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
 	@Output() createFolder = new EventEmitter<any>();
+	@Output() pageChanged = new EventEmitter<any>();
 
+	pagination: Pagination = getPaginationInitials();
 	selectedFolderId = '';
 	showCreateFolderForm = false;
 	showNoSelectedFolderMsg = false;
@@ -29,6 +33,12 @@ export class AddToFolderModalComponent implements OnInit {
 		validation: { required: true },
 		config: {},
 	});
+
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.folderList) {
+			this.setPagination(this.folderList.page, this.folderList.totalDocs, this.folderList.limit);
+		}
+	}
 
 	ngOnInit(): void {
 		this.form.addControl('folderName', this.inputsGeneratorService.generateFormControl(this.folderName));
@@ -61,5 +71,20 @@ export class AddToFolderModalComponent implements OnInit {
 			return;
 		}
 		this.addToFolder.emit({ applicantId: this.applicantId, folderId: this.selectedFolderId });
+	}
+
+	setPagination(page: number, collectionSize: number, pageSize: number): void {
+		if (this.pagination) {
+			this.pagination.page = page;
+			this.pagination.collectionSize = collectionSize;
+			this.pagination.pageSize = pageSize;
+		} else {
+			this.pagination = getPaginationInitials();
+		}
+	}
+
+	changePage(event: any): void {
+		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+		this.pageChanged.emit(this.pagination.page);
 	}
 }

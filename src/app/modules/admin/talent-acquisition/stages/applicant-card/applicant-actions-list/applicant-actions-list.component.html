@@ -36,9 +36,10 @@
 	<ng-template #addToFolderModal>
 		<hyr-add-to-folder-modal
 			[folderList]="folderList"
-			(closeModal)="closeModal()"
+			(closeModal)="closeFolderModal()"
 			(addToFolder)="addToFolder($event)"
 			(createFolder)="createFolder($event)"
+			(pageChanged)="folderPageChanged($event)"
 		></hyr-add-to-folder-modal>
 	</ng-template>
 </div>

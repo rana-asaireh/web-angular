@@ -4,21 +4,19 @@
 	</h6>
 </div>
 <div class="modal-body pt-0 px-4">
-	<div class="scroll custom-scroll-bar">
-		<div class="py-1 px-2" *ngFor="let folder of folderList">
-			<hr />
-			<div
-				[class.bg-body]="selectedFolderId === folder._id"
-				class="cursor-pointer d-flex align-items-center p-1"
-				(click)="folderCLicked(folder)"
-			>
-				<div>
-					<div class="folder-head rounded-top"></div>
-					<div class="folder rounded-right rounded-bottom"></div>
-				</div>
-				<div class="text-headings ml-3">
-					{{ folder.name }}
-				</div>
+	<div class="py-1 px-2" *ngFor="let folder of folderList.docs">
+		<hr />
+		<div
+			[class.bg-body]="selectedFolderId === folder._id"
+			class="cursor-pointer d-flex align-items-center p-1"
+			(click)="folderCLicked(folder)"
+		>
+			<div>
+				<div class="folder-head rounded-top"></div>
+				<div class="folder rounded-right rounded-bottom"></div>
+			</div>
+			<div class="text-headings ml-3">
+				{{ folder.name }}
 			</div>
 		</div>
 	</div>
@@ -27,10 +25,20 @@
 		<small class="text-danger">{{ 'talent_acquisition.no_folder_was_selected' | translate }}</small>
 	</div>
 
+	<hyr-pagination
+		*ngIf="folderList && folderList.totalPages > 1"
+		(valueChange)="changePage($event)"
+		[page]="pagination.page"
+		[collectionSize]="pagination.collectionSize"
+		[pageSize]="pagination.pageSize"
+		class="mt-2 d-flex align-items-end justify-content-end flex-fill text-capitalize"
+		[maxSize]="2"
+	></hyr-pagination>
+
 	<hyr-button
 		(clicked)="createNewFolder()"
 		type="button"
-		classes="btn-link mt-5 p-0"
+		classes="btn-link mt-4 p-0"
 		label="talent_acquisition.create_new_folder"
 	></hyr-button>
 
