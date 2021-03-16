@@ -38,10 +38,10 @@ export class TalentAcquisitionService {
 	 * get applicants list
 	 * @return Observable
 	 */
-	getApplicantsList(filter: {} = {}): Observable<Stage[]> {
-		return this.http.get(apiPaths.admin.orgStructure.getAll, { params: filter }).pipe(
-			map(() => {
-				return [] as Stage[];
+	getApplicantsList(jobId: string): Observable<Stage[]> {
+		return this.http.get(apiPaths.admin.talentAcquisition.applicantsList.replace('{id}', jobId)).pipe(
+			map((data: any) => {
+				return data;
 			}),
 		);
 	}

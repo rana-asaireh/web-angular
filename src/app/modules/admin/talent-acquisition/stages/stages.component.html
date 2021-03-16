@@ -3,14 +3,7 @@
 		<hyr-stages-list [stagesList]="stagesList"></hyr-stages-list>
 	</div>
 	<div class="col-md-3">
-		<hyr-left-side-filter
-			class="pr-3"
-			[searchTerm]="searchTerm"
-			[sections]="filterSections"
-			(formSubmitted)="filterFormSubmitted($event)"
-			(searchUpdated)="searchUpdated($event)"
-			(dropDownSearched)="dropDownSearched($event)"
-		></hyr-left-side-filter>
+		<hyr-talent-acquisition-filters></hyr-talent-acquisition-filters>
 	</div>
 	<div class="col-md-9">
 		<!--TODO:: will be dynamic when backend ready-->

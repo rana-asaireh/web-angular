@@ -1,0 +1,134 @@
+import { Component, OnInit } from '@angular/core';
+import { combineLatest, of } from 'rxjs';
+import { catchError } from 'rxjs/operators';
+import { Filter } from '@shared/models/filter';
+import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
+import { TranslateService } from '@ngx-translate/core';
+import { CountriesAndCitiesService } from '../../dropdown-values/countries-and-cities/countries-and-cities.service';
+import { TalentAcquisitionService } from '../services/talent-acquisition.service';
+
+@Component({
+	selector: 'hyr-talent-acquisition-filters',
+	templateUrl: './talent-acquisition-filters.component.html',
+	styleUrls: ['./talent-acquisition-filters.component.scss'],
+})
+export class TalentAcquisitionFiltersComponent implements OnInit {
+	constructor(
+		private translate: TranslateService,
+		private countriesAndCitiesService: CountriesAndCitiesService,
+		private talentAcquisitionService: TalentAcquisitionService,
+	) {}
+
+	filterSections: Filter[] = [];
+	searchTerm = '';
+
+	ngOnInit(): void {
+		this.loadFiltersData();
+	}
+
+	loadFiltersData(): void {
+		combineLatest([this.getCountriesList().pipe(catchError(error => of(error)))]).subscribe(([countriesList]) => {
+			this.filterSections = [
+				{
+					type: 'accordion',
+					key: 'location',
+					title: this.translate.instant('talent_acquisition.location'),
+					children: this.getSectionChildren(countriesList),
+				},
+				{
+					type: 'dropdown',
+					key: 'experience_level',
+					title: this.translate.instant('talent_acquisition.professional_information'),
+					children: [],
+				},
+				{
+					type: 'dropdown',
+					key: 'educational_information',
+					title: this.translate.instant('talent_acquisition.educational_information'),
+					children: [],
+				},
+				{
+					type: 'dropdown',
+					key: 'demographically_information',
+					title: this.translate.instant('talent_acquisition.demographically_information'),
+					children: [],
+				},
+				{
+					type: 'dropdown',
+					key: 'personal_information',
+					title: this.translate.instant('talent_acquisition.personal_information'),
+					children: [],
+				},
+				{
+					type: 'dropdown',
+					key: 'other_information',
+					title: this.translate.instant('talent_acquisition.other_information'),
+					children: [],
+				},
+				{
+					type: 'dropdown',
+					key: 'uploaded_by',
+					title: this.translate.instant('talent_acquisition.uploaded_by'),
+					children: [],
+				},
+			];
+		});
+	}
+
+	filterFormSubmitted(filtersData: any[]): void {
+		let params = '';
+
+		// generate query string
+		for (const key of Object.keys(filtersData)) {
+			if (key === 'country' || key === 'city' || key === 'sector') {
+				Object.keys(filtersData[key])
+					.filter(k => filtersData[key][k] === true)
+					.map(filter => {
+						if (filter) {
+							params += `${key}=${filter}&`;
+						}
+					});
+			} else if (filtersData[key]) {
+				params += `${key}=${filtersData[key]}&`;
+			}
+		}
+
+		params = params.replace('query', 'title');
+	}
+
+	getFilterItemIndex(key: string): number {
+		return this.filterSections.findIndex((filter: Filter) => {
+			return filter?.key === key;
+		});
+	}
+
+	searchUpdated(event: any): void {
+		if (event.key === 'country') {
+			this.getCountriesList(event?.event?.control?.value).subscribe((data: any) => {
+				const filterIndex = this.getFilterItemIndex(event.key);
+				this.searchTerm = event?.event?.control?.value;
+				this.filterSections[filterIndex].children = this.talentAcquisitionService.fillDropDownOption(data.docs);
+			});
+		}
+	}
+
+	dropDownSearched(event: any): void {
+		this.searchTerm = event?.event?.data?.term;
+	}
+
+	getCountriesList(query: string = ''): any {
+		return this.countriesAndCitiesService.getCountriesList(
+			{ name: query },
+			DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+		);
+	}
+
+	getSectionChildren(list: any): any {
+		return list.docs.map((item: any) => {
+			return {
+				id: item._id,
+				name: item.job_post,
+			};
+		});
+	}
+}

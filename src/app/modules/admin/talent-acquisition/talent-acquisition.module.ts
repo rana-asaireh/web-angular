@@ -15,6 +15,7 @@ import { AddToFolderModalComponent } from './stages/action-modals/add-to-folder-
 import { ShortToJobModalComponent } from './stages/action-modals/short-to-job-modal/short-to-job-modal.component';
 import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { ReactiveFormsModule } from '@angular/forms';
+import { TalentAcquisitionFiltersComponent } from './talent-acquisition-filters/talent-acquisition-filters.component';
 
 @NgModule({
 	declarations: [
@@ -27,6 +28,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 		TagsModalComponent,
 		AddToFolderModalComponent,
 		ShortToJobModalComponent,
+		TalentAcquisitionFiltersComponent,
 	],
 	imports: [
 		CommonModule,

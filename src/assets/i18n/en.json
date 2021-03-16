@@ -580,7 +580,8 @@
 		"new_password": "New Password",
 		"confirm_new_password": "Confirm New Password",
 		"password_changed_successfully": "Password Changed Successfully",
-		"change_password": "Change Password"
+		"change_password": "Change Password",
+		"applied": "Applied"
 	},
 	"others": {
 		"submit": "Submit",
@@ -608,7 +609,10 @@
 		"range_to": "Range To",
 		"go_to_homepage": "Go To Homepage",
 		"no_results": "No Results",
-		"api_error": "API error occurred"
+		"api_error": "API error occurred",
+		"profile": "Profile",
+		"sign_out": "Sign Out",
+		"settings": "Settings"
 	},
 	"forget_password": {
 		"forget_password": "Forget Password",
@@ -840,6 +844,7 @@
 		"delete_folder_confirmation_title": "Delete Folder",
 		"delete_folder_confirmation_body": "Are you sure you want to delete this folder?",
 		"folder_deleted_successfully": "Folder deleted successfully",
-		"folder_updated_successfully": "Folder updated successfully"
+		"folder_updated_successfully": "Folder updated successfully",
+		"add": "Add"
 	}
 }
