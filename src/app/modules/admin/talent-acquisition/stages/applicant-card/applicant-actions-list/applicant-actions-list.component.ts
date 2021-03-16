@@ -161,6 +161,12 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		});
 	}
 
+	createFolder(event: any): void {
+		this.talentAcquisitionService.createFolder(event).subscribe(() => {
+			this.getAllFolders();
+		});
+	}
+
 	addToFolder(): void {
 		// here will send the data to api
 

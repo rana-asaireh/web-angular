@@ -4,18 +4,21 @@
 	</h6>
 </div>
 <div class="modal-body pt-0 px-4">
-	<div *ngFor="let folder of folderList">
-		<hr />
-		<div class="d-flex align-items-center">
-			<div>
-				<div class="folder-head rounded-top"></div>
-				<div class="folder rounded-right rounded-bottom"></div>
-			</div>
-			<div class="text-headings text-capitalize ml-3">
-				{{ folder.name }}
+	<div class="scroll custom-scroll-bar">
+		<div *ngFor="let folder of folderList">
+			<hr />
+			<div class="d-flex align-items-center">
+				<div>
+					<div class="folder-head rounded-top"></div>
+					<div class="folder rounded-right rounded-bottom"></div>
+				</div>
+				<div class="text-headings ml-3">
+					{{ folder.name }}
+				</div>
 			</div>
 		</div>
 	</div>
+
 	<hyr-button
 		(clicked)="createNewFolder()"
 		type="button"
@@ -26,8 +29,18 @@
 	<div *ngIf="showCreateFolderForm" class="mt-3 p-3 border-primary">
 		<form [formGroup]="form" (ngSubmit)="onSubmitNewFolder()">
 			<hyr-form-input [input]="folderName" [form]="form"></hyr-form-input>
-			<div class="d-flex justify-content-end mt-3">
-				<hyr-button label="talent_acquisition.save" classes="btn-outline-primary" [disabled]="!form.valid">
+			<div class="d-flex justify-content-center mt-3">
+				<hyr-button
+					label="talent_acquisition.cancel"
+					classes="btn-outline-primary btn-sm mx-1"
+					(clicked)="hideCreateNewFolderForm()"
+				>
+				</hyr-button>
+				<hyr-button
+					label="talent_acquisition.save"
+					classes="btn-outline-primary btn-sm mx-1"
+					[disabled]="!form.valid"
+				>
 				</hyr-button>
 			</div>
 		</form>

@@ -65,8 +65,8 @@ export class TalentAcquisitionService {
 		);
 	}
 
-	createFolder(name: string): Observable<any> {
-		return this.http.post(apiPaths.admin.talentAcquisition.foldersList, { name }).pipe(
+	createFolder(body: any): Observable<any> {
+		return this.http.post(apiPaths.admin.talentAcquisition.foldersList, body).pipe(
 			map((data: any) => {
 				return data;
 			}),

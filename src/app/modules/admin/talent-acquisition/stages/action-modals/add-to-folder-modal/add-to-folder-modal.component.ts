@@ -16,6 +16,7 @@ export class AddToFolderModalComponent implements OnInit {
 	@Input() folderList: Folder[] = [];
 	@Output() addToFolder = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
+	@Output() createFolder = new EventEmitter<any>();
 
 	showCreateFolderForm = false;
 	form = new FormGroup({});
@@ -38,6 +39,14 @@ export class AddToFolderModalComponent implements OnInit {
 	}
 
 	onSubmitNewFolder(): void {
-		console.log('submit new folder');
+		this.createFolder.emit({ name: this.form.value.folderName });
+		this.hideCreateNewFolderForm();
+	}
+
+	hideCreateNewFolderForm(): void {
+		this.form.controls.folderName.setValue('');
+		this.form.controls.folderName.markAsPristine();
+		this.form.controls.folderName.markAsUntouched();
+		this.showCreateFolderForm = false;
 	}
 }
