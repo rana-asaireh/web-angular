@@ -174,7 +174,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		}
 		const statusSection = {
 			type: 'accordion',
-			key: 'status',
+			key: this.type + 'status',
 			hideSearchBar: true,
 			title: this.translate.instant('man_power_plan.status'),
 			isStatus: true,
@@ -208,7 +208,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 			const section = {
 				type: 'accordion',
 				hideSearchBar: true,
-				key: level._id,
+				key: this.type + level._id,
 				title: level.name,
 				children: [],
 			};
@@ -231,8 +231,8 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 			this.formData.date.from = event.datePublished.dateFrom ? yearMonthDay(event.datePublished.dateFrom) : null;
 			this.formData.date.to = event.datePublished.dateTo ? yearMonthDay(event.datePublished.dateTo) : null;
 		}
-		if (event.status) {
-			this.addSelectedStatuses(event.status);
+		if (event[this.type + 'status']) {
+			this.addSelectedStatuses(event[this.type + 'status']);
 		}
 		this.addSelectedUnits(event);
 		this.sendFiltersData();
@@ -254,10 +254,10 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	addSelectedUnits(formValue: any): void {
 		const orgStruct = this.getSelectedOrgStructure();
 		for (const level of orgStruct.levels) {
-			const formLevel = formValue[level._id];
+			const formLevel = formValue[this.type + level._id];
 			if (formLevel) {
 				this.formData.levels[level._id] = [];
-				if (formLevel['selectAll' + level._id]) {
+				if (formLevel['selectAll' + this.type + level._id]) {
 					this.formData.levels[level._id].push(...level.units.map((unit: any) => unit._id));
 					this.formData.units.push(
 						...level.units.map((unit: any) => (unit._id || '').replace(this.type, '')),

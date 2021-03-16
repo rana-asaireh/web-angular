@@ -15,7 +15,6 @@ export class AuthInterceptor implements HttpInterceptor {
 	authService: AuthService | null = null;
 	urlsToSkipAddingAuthorizationHeader: string[] = [
 		apiPaths.auth.refreshToken,
-
 		// we do not want to add token to assets folder
 		'assets',
 	];
