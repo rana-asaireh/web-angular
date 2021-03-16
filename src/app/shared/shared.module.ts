@@ -57,6 +57,7 @@ import { JobPostAccordionContentComponent } from './components/left-side-filter/
 import { IntlTelInputNgModule } from 'intl-tel-input-ng';
 import { CircleProgressBarComponent } from './components/circle-progress-bar/circle-progress-bar.component';
 import { RatingComponent } from './components/rating/rating.component';
+import { SliderRangeComponent } from './components/slider-range/slider-range.component';
 
 const components = [
 	TextBoxComponent,
@@ -101,6 +102,7 @@ const components = [
 	CircleProgressBarComponent,
 	RatingComponent,
 	CircleProgressBarComponent,
+	SliderRangeComponent,
 ];
 
 @NgModule({

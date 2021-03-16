@@ -250,6 +250,27 @@ List of main shared components:
 14. footer.
 15. logo.
 16. rating
+17. slider-range
+
+### Slider range
+
+you can use it to get range value
+
+#### use
+
+```
+<hyr-slider-range></hyr-slider-range>
+```
+
+#### inputs
+
+1. **min** default = 0
+2. **max** default = 10000
+3. **step** default = 1
+
+#### Output event
+
+    changed{from, to}
 
 ### Rating
 
