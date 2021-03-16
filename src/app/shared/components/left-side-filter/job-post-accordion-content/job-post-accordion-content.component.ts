@@ -157,11 +157,11 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 	}
 
 	dateFromUpdated(event: any): void {
-		this.dateTo.validation = { min: event };
-		this.formGroup.controls.dateTo.setValidators(Validators.min(event));
-		if (this.dateToIsLessThanFrom(event, this.formGroup.controls.dateTo.value)) {
+		this.dateTo.validation = { min: event.date };
+		this.formGroup.controls.dateTo.setValidators(Validators.min(event.date));
+		if (this.dateToIsLessThanFrom(event.date, this.formGroup.controls.dateTo.value)) {
 			this.sendDateTo = false;
-			this.formGroup.controls.dateTo.setValue(event);
+			this.formGroup.controls.dateTo.setValue(event.date);
 			this.sendDateTo = true;
 		}
 		const dateFrom = 'dateFrom';
