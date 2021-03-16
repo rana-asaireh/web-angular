@@ -24,7 +24,7 @@ export class JobPostPrettyStatusComponent implements OnInit, OnChanges {
 
 	styleStatus(): void {
 		this.statusTextArr = this.status ? this.status.split(' - ') : [];
-		if (this.statusTextArr.length === 0) {
+		if (!this.statusTextArr.length) {
 			return;
 		}
 		this.statusTextArr[0] = this.statusTextArr[0] + ' - ';
