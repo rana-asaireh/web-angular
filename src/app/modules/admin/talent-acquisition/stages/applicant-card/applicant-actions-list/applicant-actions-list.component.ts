@@ -198,7 +198,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	}
 
 	updateFolder(event: any): void {
-		console.log(event);
 		this.talentAcquisitionService.updateFolder(event.folderId, event.name).subscribe(() => {
 			this.toastService.show(this.translateService.instant('talent_acquisition.folder_updated_successfully'), {
 				classname: 'bg-success text-light',
