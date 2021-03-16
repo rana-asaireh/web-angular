@@ -20,7 +20,6 @@ import { BenefitsService } from './benefits.service';
 	styleUrls: ['./benefits.component.scss'],
 })
 export class BenefitsComponent implements OnInit {
-	loading = false;
 	pagination: Pagination = getPaginationInitials();
 	benefitsList: BenefitsList | null = null;
 	searchQuery: any = {
@@ -47,7 +46,6 @@ export class BenefitsComponent implements OnInit {
 	}
 
 	loadBenefits(): void {
-		this.loading = true;
 		this.benefitsService
 			.getBenefitsList(
 				{
@@ -59,16 +57,11 @@ export class BenefitsComponent implements OnInit {
 			)
 			.subscribe(
 				(res: BenefitsList) => {
-					this.loading = false;
 					this.benefitsList = res;
 					this.setPagination(res.page, res.totalDocs, res.limit);
 				},
-				() => {
-					this.loading = false;
-				},
-				() => {
-					this.loading = false;
-				},
+				() => {},
+				() => {},
 			);
 	}
 
@@ -85,29 +78,28 @@ export class BenefitsComponent implements OnInit {
 	onDelete(item: any): void {
 		this.dropdownValuesPopupService
 			.openDeleteConfirmation(
-				this.translate.instant('Delete'),
-				this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_delete'),
+				item[this.type + '_enabled'] ? this.translate.instant('Delete') : this.translate.instant('Restore'),
+				item[this.type + '_enabled']
+					? this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_delete')
+					: this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_restore'),
 			)
 			.result.then(
 				() => {
-					this.benefitsService.deleteBenefit(item._id, this.type).subscribe(
+					this.benefitsService.deleteBenefit(item._id, this.type, !item[this.type + '_enabled']).subscribe(
 						() => {
-							this.toastService.show('Deleted Successfully', {
-								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
-							});
+							this.toastService.show(
+								item[this.type + '_enabled']
+									? this.translate.instant('settings.dropdown_values.deleted_successfully')
+									: this.translate.instant('settings.dropdown_values.restored_successfully'),
+								{
+									classname: 'bg-success text-light',
+									delay: TOAST_DEFAULT_DELAY,
+								},
+							);
 							this.loadBenefits();
 						},
-						error => {
-							this.loading = false;
-							this.toastService.show(error?.error?.message, {
-								classname: 'bg-danger text-light',
-								delay: TOAST_DEFAULT_DELAY,
-							});
-						},
-						() => {
-							this.loading = false;
-						},
+						_ => {},
+						() => {},
 					);
 				},
 				() => {},
@@ -128,7 +120,6 @@ export class BenefitsComponent implements OnInit {
 			])
 			.result.then(
 				(result: any) => {
-					this.loading = true;
 					this.benefitsService.createBenefit(result.name, result.icon, this.type, 0).subscribe(
 						() => {
 							this.toastService.show(
@@ -138,19 +129,11 @@ export class BenefitsComponent implements OnInit {
 									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
-							this.loading = false;
+
 							this.loadBenefits();
 						},
-						error => {
-							this.loading = false;
-							this.toastService.show(error?.error?.message, {
-								classname: 'bg-danger text-light',
-								delay: TOAST_DEFAULT_DELAY,
-							});
-						},
-						() => {
-							this.loading = false;
-						},
+						_ => {},
+						() => {},
 					);
 				},
 				() => {},
@@ -170,7 +153,6 @@ export class BenefitsComponent implements OnInit {
 			])
 			.result.then(
 				(result: any) => {
-					this.loading = true;
 					this.benefitsService
 						.updateBenefit(item._id, result.name, result.icon, this.type, item.order)
 						.subscribe(
@@ -182,19 +164,11 @@ export class BenefitsComponent implements OnInit {
 										delay: TOAST_DEFAULT_DELAY,
 									},
 								);
-								this.loading = false;
+
 								this.loadBenefits();
 							},
-							error => {
-								this.loading = false;
-								this.toastService.show(error?.error?.message, {
-									classname: 'bg-danger text-light',
-									delay: TOAST_DEFAULT_DELAY,
-								});
-							},
-							() => {
-								this.loading = false;
-							},
+							_ => {},
+							() => {},
 						);
 				},
 				() => {},

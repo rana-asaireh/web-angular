@@ -2,10 +2,8 @@ import { Component, Input, OnInit, Output, EventEmitter, ViewChild } from '@angu
 import { FormGroup } from '@angular/forms';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { User } from '@shared/models/user.model';
-import { ToastService } from '@shared/services/toast/toast.service';
 import { JobPostListService } from '../../job-post-list.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { JobPostSubmitComponent } from '../../job-post-submit/job-post-submit.component';
@@ -37,7 +35,6 @@ export class PublishedPostItemComponent implements OnInit {
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
-		private toastService: ToastService,
 		private jobPostListService: JobPostListService,
 		private modalService: NgbModal,
 		private route: ActivatedRoute,
@@ -69,17 +66,9 @@ export class PublishedPostItemComponent implements OnInit {
 	}
 
 	loadAdmin(id: string): void {
-		this.jobPostListService.getAdminById(id).subscribe(
-			(data: any) => {
-				this.admin = data;
-			},
-			(error: any) => {
-				this.toastService.show(error?.error?.message, {
-					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
-			},
-		);
+		this.jobPostListService.getAdminById(id).subscribe((data: any) => {
+			this.admin = data;
+		});
 	}
 
 	getStatus(): void {
@@ -90,18 +79,10 @@ export class PublishedPostItemComponent implements OnInit {
 	}
 
 	loadJobPost(): void {
-		this.jobPostListService.getJobPostById(this.id).subscribe(
-			(data: any) => {
-				this.jobPost = data as JobPost;
-				this.init();
-			},
-			(error: any) => {
-				this.toastService.show(error?.error?.message, {
-					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
-			},
-		);
+		this.jobPostListService.getJobPostById(this.id).subscribe((data: any) => {
+			this.jobPost = data as JobPost;
+			this.init();
+		});
 	}
 
 	openJobPostSubmit(): void {
@@ -151,17 +132,9 @@ export class PublishedPostItemComponent implements OnInit {
 
 	// preform an action on job post like: approve, publish or cancel
 	actOnJob(action: string, expiryDate?: string): void {
-		this.jobPostListService.performAction(this.jobPost._id, action, { expiry_date: expiryDate }).subscribe(
-			() => {
-				this.loadJobPost();
-			},
-			error => {
-				this.toastService.show(error?.error?.message, {
-					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
-			},
-		);
+		this.jobPostListService.performAction(this.jobPost._id, action, { expiry_date: expiryDate }).subscribe(() => {
+			this.loadJobPost();
+		});
 	}
 
 	performAction(action: any): void {

@@ -145,8 +145,8 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 		}
 	}
 
-	tracker(index: number): any {
-		return index;
+	tracker(_: any, section: any): any {
+		return section?.key;
 	}
 
 	emitFilterChanged(section: any, formGroupValue: any): void {
