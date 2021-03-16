@@ -1,11 +1,12 @@
 @import 'src/app/styles/variables';
+@import 'node_modules/bootstrap/scss/mixins/_breakpoints.scss';
 
 .categories-list {
 	width: 100%;
 	padding-right: 0px;
 }
 
-@media (min-width: 768px) {
+@include media-breakpoint-up('md') {
 	.categories-list {
 		max-width: 380px;
 		border-right: $border;
