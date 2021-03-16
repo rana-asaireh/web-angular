@@ -6,11 +6,14 @@
 	border-radius: 0;
 	background-color: $light-blue;
 }
+
 .folder-head {
-	width: 34%;
+	width: 30px;
 	height: 6px;
-	margin-right: -4px;
-	-webkit-transform: skewX(-30deg);
-	transform: skewX(-30deg);
-	background-color: $light-blue;
+	background-color: $primary;
+}
+
+.border-primary {
+	border: 1px solid $light-blue;
+	border-radius: 5px;
 }

@@ -1,5 +1,8 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { FormGroup } from '@angular/forms';
+import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { Folder } from '@shared/models/folder.model';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 
 @Component({
 	selector: 'hyr-add-to-folder-modal',
@@ -7,15 +10,34 @@ import { Folder } from '@shared/models/folder.model';
 	styleUrls: ['./add-to-folder-modal.component.scss'],
 })
 export class AddToFolderModalComponent implements OnInit {
-	constructor() {}
+	constructor(private inputsGeneratorService: InputsGeneratorService) {}
 
 	@Input() applicantId = '';
 	@Input() folderList: Folder[] = [];
 	@Output() addToFolder = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
 
+	showCreateFolderForm = false;
+	form = new FormGroup({});
+	folderName: TextBox = new TextBox({
+		key: 'folderName',
+		label: 'talent_acquisition.folder_name',
+		placeholder: '',
+		validation: { required: true },
+		config: {},
+	});
+
 	ngOnInit(): void {
 		console.log(this.applicantId);
 		console.log(this.folderList);
+		this.form.addControl('folderName', this.inputsGeneratorService.generateFormControl(this.folderName));
+	}
+
+	createNewFolder(): void {
+		this.showCreateFolderForm = true;
+	}
+
+	onSubmitNewFolder(): void {
+		console.log('submit new folder');
 	}
 }

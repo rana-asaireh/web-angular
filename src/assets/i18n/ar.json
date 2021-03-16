@@ -411,5 +411,10 @@
 		"no_results_found": "لم يتم العثور على نتائج",
 		"select_expiry_date": "حدد تاريخ الانتهاء",
 		"success": "تمت العملية بنجاح"
-	}
+	},
+	"talent_acquisition": {
+        "create_new_folder": "إنشاء مجلد جديد",
+		"folder_name": "اسم المجلد",
+		"save": "حفظ"
+    }
 }
