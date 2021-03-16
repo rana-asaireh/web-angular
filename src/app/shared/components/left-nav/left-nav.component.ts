@@ -64,8 +64,8 @@ export class LeftNavComponent implements OnInit {
 			});
 		}
 	}
+
 	logout(): void {
-		this.currentUserService.removeUserData();
-		this.router.navigateByUrl('/auth');
+		this.currentUserService.logoutAndRedirect();
 	}
 }

@@ -5,9 +5,28 @@ import { TalentAcquisitionRoutingModule } from './talent-acquisition-routing.mod
 import { StagesComponent } from './stages/stages.component';
 import { StagesListComponent } from './stages/stages-list/stages-list.component';
 import { SharedModule } from '@shared/shared.module';
+import { ApplicantCardComponent } from './stages/applicant-card/applicant-card.component';
+import { ApplicantActionsListComponent } from './stages/applicant-card/applicant-actions-list/applicant-actions-list.component';
+import { JobSeekerModule } from '../../job-seeker/job-seeker.module';
+import { RatingModalComponent } from './stages/action-modals/rating-modal/rating-modal.component';
+import { ProfileVideoModalComponent } from './stages/action-modals/profile-video-modal/profile-video-modal.component';
+import { TagsModalComponent } from './stages/action-modals/tags-modal/tags-modal.component';
+import { AddToFolderModalComponent } from './stages/action-modals/add-to-folder-modal/add-to-folder-modal.component';
+import { ShortToJobModalComponent } from './stages/action-modals/short-to-job-modal/short-to-job-modal.component';
+import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 
 @NgModule({
-	declarations: [StagesComponent, StagesListComponent],
-	imports: [CommonModule, TalentAcquisitionRoutingModule, SharedModule],
+	declarations: [
+		StagesComponent,
+		StagesListComponent,
+		ApplicantCardComponent,
+		ApplicantActionsListComponent,
+		RatingModalComponent,
+		ProfileVideoModalComponent,
+		TagsModalComponent,
+		AddToFolderModalComponent,
+		ShortToJobModalComponent,
+	],
+	imports: [CommonModule, TalentAcquisitionRoutingModule, SharedModule, JobSeekerModule, NgbTooltipModule],
 })
 export class TalentAcquisitionModule {}

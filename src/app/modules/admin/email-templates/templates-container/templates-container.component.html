@@ -3,7 +3,7 @@
 		<span>{{ 'settings.email_templates.email_templates' | translate }}</span>
 	</header>
 	<div class="row no-gutters justify-content-between h-100" *ngIf="mode === 'edit'">
-		<div class="col-md-4 border-right">
+		<div class="col-12 col-md-4 border-right">
 			<hyr-email-templates-side-menu
 				[emailTemplateItemDetails]="selectedEmailData"
 				[emailTemplatesList]="emailTemplatesList"
@@ -11,7 +11,7 @@
 			>
 			</hyr-email-templates-side-menu>
 		</div>
-		<div class="col-md-8 px-0 pt-3">
+		<div class="col-12 col-md-8 px-0 pt-3">
 			<hyr-email-templates-editor-form
 				[formGroup]="formGroup"
 				[emailData]="selectedEmailData"

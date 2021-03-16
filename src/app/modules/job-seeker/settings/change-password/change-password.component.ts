@@ -39,14 +39,8 @@ export class ChangePasswordComponent implements OnInit {
 						delay: TOAST_DEFAULT_DELAY,
 					});
 				},
-				error => {
+				_ => {
 					this.isLoading = false;
-					if (error?.error?.errors) {
-						this.toastService.show(this.translate.instant(error?.error?.errors[0]?.msg), {
-							classname: 'bg-danger text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						});
-					}
 				},
 			);
 	};

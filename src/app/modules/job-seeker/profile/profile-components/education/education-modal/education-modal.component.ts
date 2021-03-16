@@ -1,4 +1,3 @@
-import { HttpErrorResponse } from '@angular/common/http';
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
@@ -26,21 +25,13 @@ export class EducationModalComponent implements OnInit {
 		if (this.formGroup) {
 			this.formGroup.markAllAsTouched();
 			if (this.formGroup.valid) {
-				this.profileService.submitEducation(this.formGroup.value).subscribe(
-					() => {
-						this.toastService.show('job_seeker.education_update_success', {
-							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						});
-						this.modal.close(true);
-					},
-					(error: HttpErrorResponse) => {
-						this.toastService.show(error.message, {
-							classname: 'bg-danger text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						});
-					},
-				);
+				this.profileService.submitEducation(this.formGroup.value).subscribe(() => {
+					this.toastService.show('job_seeker.education_update_success', {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+					this.modal.close(true);
+				});
 			}
 		}
 	}

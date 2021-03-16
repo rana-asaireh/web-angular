@@ -1,4 +1,4 @@
-import { CountriesAndCitiesService } from './../../../../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
+import { CountriesAndCitiesService } from '../../../../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';

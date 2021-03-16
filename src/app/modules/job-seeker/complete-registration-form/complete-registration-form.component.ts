@@ -3,9 +3,6 @@ import { FormGroup } from '@angular/forms';
 import { CompleteRegistrationFormService } from './services/complete-registration-form.service';
 import { Step } from '@shared/models/wizard-step.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
-import { ToastService } from '@shared/services/toast/toast.service';
-import { TranslateService } from '@ngx-translate/core';
 import { Router } from '@angular/router';
 
 @Component({
@@ -24,8 +21,6 @@ export class CompleteRegistrationFormComponent implements OnInit {
 	constructor(
 		private completeRegistrationFormService: CompleteRegistrationFormService,
 		private currentUserService: CurrentUserService,
-		private toastService: ToastService,
-		private translate: TranslateService,
 		private router: Router,
 	) {}
 
@@ -84,22 +79,12 @@ export class CompleteRegistrationFormComponent implements OnInit {
 					this.activeStep,
 				),
 			)
-			.subscribe(
-				() => {
-					if (this.activeStep + 1 !== this.numberOfSteps) {
-						this.activateStep({ index: ++this.activeStep });
-					} else {
-						this.router.navigate(['/job-seeker/profile']);
-					}
-				},
-				(error: any) => {
-					if (error?.error?.errors) {
-						this.toastService.show(this.translate.instant(error?.error?.errors[0]?.msg), {
-							classname: 'bg-danger text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						});
-					}
-				},
-			);
+			.subscribe(() => {
+				if (this.activeStep + 1 !== this.numberOfSteps) {
+					this.activateStep({ index: ++this.activeStep });
+				} else {
+					this.router.navigate(['/job-seeker/profile']);
+				}
+			});
 	}
 }

@@ -1,4 +1,4 @@
-import { Component, TemplateRef } from '@angular/core';
+import { Component } from '@angular/core';
 import { ToastService } from '../../services/toast/toast.service';
 
 @Component({
@@ -7,23 +7,21 @@ import { ToastService } from '../../services/toast/toast.service';
 		<ngb-toast
 			*ngFor="let toast of toastService.toasts"
 			[class]="toast.classname"
-			[autohide]="true"
 			[delay]="toast.delay || 5000"
 			(hidden)="toastService.remove(toast)"
+			[autohide]="toast.autohide"
+			(mouseenter)="toast.autohide = false"
+			(mouseleave)="toast.autohide = true"
+			(hide)="toast.autohide = true"
 		>
-			<ng-template [ngIf]="isTemplate(toast)" [ngIfElse]="text">
-				<ng-template [ngTemplateOutlet]="toast.textOrTpl"></ng-template>
+			<ng-template [ngIf]="toast.html" [ngIfElse]="text">
+				<div [innerHTML]="toast.textOrTpl"></div>
 			</ng-template>
 
 			<ng-template #text>{{ toast.textOrTpl | translate }}</ng-template>
 		</ngb-toast>
 	`,
-	// host: { '[class.ngb-toasts]': 'true' },
 })
 export class ToastsContainerComponent {
 	constructor(public toastService: ToastService) {}
-
-	isTemplate(toast: any): boolean {
-		return toast.textOrTpl instanceof TemplateRef;
-	}
 }

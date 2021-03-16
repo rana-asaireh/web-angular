@@ -31,7 +31,7 @@ export class JobPostSubmitService {
 		if (basicDetailsOnly) {
 			return {
 				basic_details: {
-					org_structure_units: Object.values(formData.orgStructureLevels) as string[],
+					org_structure_units: Object.values(formData.orgStructureLevels).filter(value => value) as string[],
 					title: formData.title,
 					org_structure: formData.orgStructure,
 					recruiters: formData.recruiters,
@@ -44,7 +44,7 @@ export class JobPostSubmitService {
 		}
 		return {
 			basic_details: {
-				org_structure_units: Object.values(formData.orgStructureLevels) as string[],
+				org_structure_units: Object.values(formData.orgStructureLevels).filter(value => value) as string[],
 				title: formData.title,
 				org_structure: formData.orgStructure,
 				recruiters: formData.recruiters,
