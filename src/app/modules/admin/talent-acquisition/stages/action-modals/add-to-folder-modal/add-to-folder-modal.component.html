@@ -5,9 +5,13 @@
 </div>
 <div class="modal-body pt-0 px-4">
 	<div class="scroll custom-scroll-bar">
-		<div *ngFor="let folder of folderList">
+		<div class="py-1 px-2" *ngFor="let folder of folderList">
 			<hr />
-			<div class="d-flex align-items-center">
+			<div
+				[class.bg-body]="selectedFolderId === folder._id"
+				class="cursor-pointer d-flex align-items-center"
+				(click)="folderCLicked(folder)"
+			>
 				<div>
 					<div class="folder-head rounded-top"></div>
 					<div class="folder rounded-right rounded-bottom"></div>

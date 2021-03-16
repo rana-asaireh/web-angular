@@ -196,6 +196,7 @@ export const apiPaths = {
 			stagesList: `${environment.apiPath}/application-stages`,
 			foldersList: `${environment.apiPath}/folders`,
 			createFolder: `${environment.apiPath}/folders`,
+			addToFolder: `${environment.apiPath}/folders/{id}/jobseekers`,
 		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,

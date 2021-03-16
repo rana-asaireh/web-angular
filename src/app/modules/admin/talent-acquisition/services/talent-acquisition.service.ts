@@ -72,4 +72,14 @@ export class TalentAcquisitionService {
 			}),
 		);
 	}
+
+	addJobseekerToFolder(folderId: string, jobseekers: string[]): Observable<any> {
+		return this.http
+			.put(apiPaths.admin.talentAcquisition.addToFolder.replace('{id}', folderId), { jobseekers })
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
 }

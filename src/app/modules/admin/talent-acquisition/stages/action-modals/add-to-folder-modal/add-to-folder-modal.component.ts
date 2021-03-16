@@ -18,6 +18,7 @@ export class AddToFolderModalComponent implements OnInit {
 	@Output() closeModal = new EventEmitter<any>();
 	@Output() createFolder = new EventEmitter<any>();
 
+	selectedFolderId = '';
 	showCreateFolderForm = false;
 	form = new FormGroup({});
 	folderName: TextBox = new TextBox({
@@ -48,5 +49,9 @@ export class AddToFolderModalComponent implements OnInit {
 		this.form.controls.folderName.markAsPristine();
 		this.form.controls.folderName.markAsUntouched();
 		this.showCreateFolderForm = false;
+	}
+
+	folderCLicked(folder: Folder): void {
+		this.selectedFolderId = folder._id;
 	}
 }
