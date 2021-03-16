@@ -47,6 +47,8 @@ export class TagsFormComponent implements OnInit {
 			});
 		});
 		this.ref.detectChanges();
-		this.formGroup.get('tags')?.patchValue(this.sectionData.value.map((item: any) => item.name));
+		if (this.sectionData?.value) {
+			this.formGroup.get('tags')?.patchValue(this.sectionData.value.map((item: any) => item.name));
+		}
 	}
 }

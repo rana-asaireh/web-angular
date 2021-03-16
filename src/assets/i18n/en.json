@@ -580,7 +580,8 @@
 		"new_password": "New Password",
 		"confirm_new_password": "Confirm New Password",
 		"password_changed_successfully": "Password Changed Successfully",
-		"change_password": "Change Password"
+		"change_password": "Change Password",
+        "applied": "Applied"
 	},
 	"others": {
 		"submit": "Submit",
@@ -608,7 +609,10 @@
 		"range_to": "Range To",
 		"go_to_homepage": "Go To Homepage",
 		"no_results": "No Results",
-		"api_error": "API error occurred"
+		"api_error": "API error occurred",
+        "profile": "Profile",
+        "sign_out": "Sign Out",
+        "settings": "Settings"
 	},
 	"forget_password": {
 		"forget_password": "Forget Password",
@@ -823,14 +827,15 @@
 		"create_tags": "Create #Tags",
 		"select_job": "Select a job",
 		"submit": "Submit",
-		"add_to_folder": "Add to folder",
-		"move": "Move",
-		"applications": "applications",
-		"shortlist": "ShortList",
-		"reject_candidate": "Reject Candidate",
-		"short_to_job": "Short to job",
-		"show_cv": "Show CV",
-		"add_tags": "Add Tags",
-		"show_history": "Show History"
-	}
+        "add_to_folder": "Add to folder",
+        "move": "Move",
+        "applications": "applications",
+        "shortlist": "ShortList",
+        "reject_candidate": "Reject Candidate",
+        "short_to_job": "Short to job",
+        "show_cv": "Show CV",
+        "add_tags": "Add Tags",
+        "show_history": "Show History",
+        "add": "Add"
+    }
 }
