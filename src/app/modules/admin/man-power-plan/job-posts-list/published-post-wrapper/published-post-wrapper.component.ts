@@ -64,19 +64,11 @@ export class PublishedPostWrapperComponent implements OnInit {
 	loadPublishedPosts(params = []): void {
 		this.jobPostListService
 			.getJobPosts({ page: this.pagination.page, params: [...params, { name: 'published', value: true }] })
-			.subscribe(
-				(data: any) => {
-					this.jobPostsList = data;
-					this.postCount = data.totalDocs;
-					this.setPagination(data.page, data.totalDocs, data.limit);
-				},
-				(error: any) => {
-					this.toastService.show(error?.error?.message, {
-						classname: 'bg-danger text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					});
-				},
-			);
+			.subscribe((data: any) => {
+				this.jobPostsList = data;
+				this.postCount = data.totalDocs;
+				this.setPagination(data.page, data.totalDocs, data.limit);
+			});
 	}
 
 	changePage(event: any): void {
@@ -399,21 +391,13 @@ export class PublishedPostWrapperComponent implements OnInit {
 		);
 		modalReference.result.then(
 			() => {
-				this.jobPostListService.deleteJobPost(jobPostId).subscribe(
-					() => {
-						this.toastService.show(this.translate.instant('man_power_plan.deleted_successfully'), {
-							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						});
-						this.loadPublishedPosts();
-					},
-					error => {
-						this.toastService.show(error?.error?.message, {
-							classname: 'bg-danger text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						});
-					},
-				);
+				this.jobPostListService.deleteJobPost(jobPostId).subscribe(() => {
+					this.toastService.show(this.translate.instant('man_power_plan.deleted_successfully'), {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+					this.loadPublishedPosts();
+				});
 			},
 			() => {},
 		);

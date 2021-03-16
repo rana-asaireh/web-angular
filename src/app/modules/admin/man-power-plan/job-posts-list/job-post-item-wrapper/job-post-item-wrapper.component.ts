@@ -1,8 +1,6 @@
 import { Component, Input, OnInit, Output, EventEmitter, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { OrgStructure } from '@shared/models/org-structure';
 import { JobPostListService } from '../job-post-list.service';
-import { ToastService } from 'src/app/shared/services/toast/toast.service';
-import { TOAST_DEFAULT_DELAY } from 'src/app/shared/constants';
 import { Pagination } from 'src/app/shared/models/pagination.model';
 import { getPaginationInitials } from 'src/app/shared/constants';
 import { OrgStructureService } from '../../../org-structure/service/org-structure.service';
@@ -78,7 +76,6 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 
 	constructor(
 		private jobPostListService: JobPostListService,
-		private toastService: ToastService,
 		private orgStructureService: OrgStructureService,
 		private inputsGenerator: InputsGeneratorService,
 		private translate: TranslateService,
@@ -106,40 +103,29 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	}
 
 	loadUserOrgStructures(): void {
-		this.orgStructureService.getCurrentUserOrgStructures().subscribe(
-			(data: any) => {
-				this.userOrgStructures = data;
-				this.orgStructDropdown = new Dropdown({
-					key: 'orgStructDropdown',
-					label: '',
-					options: data.map((value: any, index: any) => {
-						return {
-							id: index,
-							key: value._id,
-							value: value.name,
-						};
-					}),
-					config: {
-						classes: 'mx-3',
-					},
-				});
-				this.form.addControl(
-					'orgStructDropdown',
-					this.inputsGenerator.generateFormControl(this.orgStructDropdown),
-				);
-				this.ref.detectChanges();
-				if (this.orgStructDropdown.options[0]) {
-					this.form.controls.orgStructDropdown.setValue(this.orgStructDropdown.options[0].key);
-					this.orgStructureChange({ id: this.orgStructDropdown.options[0].key });
-				}
-			},
-			(error: any) => {
-				this.toastService.show(error?.error?.message, {
-					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
-			},
-		);
+		this.orgStructureService.getCurrentUserOrgStructures().subscribe((data: any) => {
+			this.userOrgStructures = data;
+			this.orgStructDropdown = new Dropdown({
+				key: 'orgStructDropdown',
+				label: '',
+				options: data.map((value: any, index: any) => {
+					return {
+						id: index,
+						key: value._id,
+						value: value.name,
+					};
+				}),
+				config: {
+					classes: 'mx-3',
+				},
+			});
+			this.form.addControl('orgStructDropdown', this.inputsGenerator.generateFormControl(this.orgStructDropdown));
+			this.ref.detectChanges();
+			if (this.orgStructDropdown.options[0]) {
+				this.form.controls.orgStructDropdown.setValue(this.orgStructDropdown.options[0].key);
+				this.orgStructureChange({ id: this.orgStructDropdown.options[0].key });
+			}
+		});
 	}
 
 	loadPosts(): void {
@@ -151,18 +137,12 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		} else {
 			this.params.unshift({ name: 'received', value: true });
 		}
-		this.jobPostListService.getJobPosts({ page: this.pagination.page, params: this.params }).subscribe(
-			(data: any) => {
+		this.jobPostListService
+			.getJobPosts({ page: this.pagination.page, params: this.params })
+			.subscribe((data: any) => {
 				this.jobPostList = data;
 				this.setPagination(data.page, data.totalDocs, data.limit);
-			},
-			(error: any) => {
-				this.toastService.show(error?.error?.message, {
-					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
-			},
-		);
+			});
 	}
 
 	setPagination(page: number, collectionSize: number, pageSize: number): void {
@@ -194,7 +174,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		}
 		const statusSection = {
 			type: 'accordion',
-			key: 'status',
+			key: this.type + 'status',
 			hideSearchBar: true,
 			title: this.translate.instant('man_power_plan.status'),
 			isStatus: true,
@@ -228,7 +208,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 			const section = {
 				type: 'accordion',
 				hideSearchBar: true,
-				key: level._id,
+				key: this.type + level._id,
 				title: level.name,
 				children: [],
 			};
@@ -251,8 +231,8 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 			this.formData.date.from = event.datePublished.dateFrom ? yearMonthDay(event.datePublished.dateFrom) : null;
 			this.formData.date.to = event.datePublished.dateTo ? yearMonthDay(event.datePublished.dateTo) : null;
 		}
-		if (event.status) {
-			this.addSelectedStatuses(event.status);
+		if (event[this.type + 'status']) {
+			this.addSelectedStatuses(event[this.type + 'status']);
 		}
 		this.addSelectedUnits(event);
 		this.sendFiltersData();
@@ -274,10 +254,10 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	addSelectedUnits(formValue: any): void {
 		const orgStruct = this.getSelectedOrgStructure();
 		for (const level of orgStruct.levels) {
-			const formLevel = formValue[level._id];
+			const formLevel = formValue[this.type + level._id];
 			if (formLevel) {
 				this.formData.levels[level._id] = [];
-				if (formLevel['selectAll' + level._id]) {
+				if (formLevel['selectAll' + this.type + level._id]) {
 					this.formData.levels[level._id].push(...level.units.map((unit: any) => unit._id));
 					this.formData.units.push(
 						...level.units.map((unit: any) => (unit._id || '').replace(this.type, '')),

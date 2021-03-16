@@ -40,9 +40,11 @@ export class BenefitsService {
 		);
 	}
 
-	deleteBenefit(id: string, type: string): Observable<any> {
+	deleteBenefit(id: string, type: string, restore?: boolean): Observable<any> {
 		return this.http.delete(
-			`${apiPaths.admin.dropdownValues.benefits.delete.replace('{id}', id).replace('{type}', type)}`,
+			`${apiPaths.admin.dropdownValues.benefits.delete
+				.replace('{id}', id)
+				.replace('{type}', type)}&_restore=${restore}`,
 		);
 	}
 }

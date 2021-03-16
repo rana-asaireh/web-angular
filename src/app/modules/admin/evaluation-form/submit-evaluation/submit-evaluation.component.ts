@@ -64,13 +64,8 @@ export class SubmitEvaluationComponent implements OnInit {
 						},
 					);
 				},
-				error => {
+				_ => {
 					this.isLoading = false;
-
-					this.toastService.show(error?.error?.message, {
-						classname: 'bg-danger text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					});
 				},
 			);
 		} else {
@@ -87,13 +82,8 @@ export class SubmitEvaluationComponent implements OnInit {
 
 					this.getEvaluationFormDetails();
 				},
-				error => {
+				_ => {
 					this.isLoading = false;
-
-					this.toastService.show(error?.error?.message, {
-						classname: 'bg-danger text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					});
 				},
 			);
 		}
