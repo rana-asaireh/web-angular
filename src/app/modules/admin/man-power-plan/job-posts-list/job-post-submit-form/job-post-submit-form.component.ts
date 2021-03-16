@@ -575,7 +575,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 					label: level.name,
 					// only the first level is required
 					validation: {
-						required: index === 0 ? true : false,
+						required: index === 0,
 					},
 					options: (level.units as Array<Unit>).map((unit, unitIndex) => {
 						return {

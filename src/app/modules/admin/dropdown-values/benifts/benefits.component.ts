@@ -20,7 +20,6 @@ import { BenefitsService } from './benefits.service';
 	styleUrls: ['./benefits.component.scss'],
 })
 export class BenefitsComponent implements OnInit {
-	loading = false;
 	pagination: Pagination = getPaginationInitials();
 	benefitsList: BenefitsList | null = null;
 	searchQuery: any = {
@@ -47,7 +46,6 @@ export class BenefitsComponent implements OnInit {
 	}
 
 	loadBenefits(): void {
-		this.loading = true;
 		this.benefitsService
 			.getBenefitsList(
 				{
@@ -59,16 +57,11 @@ export class BenefitsComponent implements OnInit {
 			)
 			.subscribe(
 				(res: BenefitsList) => {
-					this.loading = false;
 					this.benefitsList = res;
 					this.setPagination(res.page, res.totalDocs, res.limit);
 				},
-				() => {
-					this.loading = false;
-				},
-				() => {
-					this.loading = false;
-				},
+				() => {},
+				() => {},
 			);
 	}
 
@@ -105,12 +98,8 @@ export class BenefitsComponent implements OnInit {
 							);
 							this.loadBenefits();
 						},
-						_ => {
-							this.loading = false;
-						},
-						() => {
-							this.loading = false;
-						},
+						_ => {},
+						() => {},
 					);
 				},
 				() => {},
@@ -131,7 +120,6 @@ export class BenefitsComponent implements OnInit {
 			])
 			.result.then(
 				(result: any) => {
-					this.loading = true;
 					this.benefitsService.createBenefit(result.name, result.icon, this.type, 0).subscribe(
 						() => {
 							this.toastService.show(
@@ -141,15 +129,11 @@ export class BenefitsComponent implements OnInit {
 									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
-							this.loading = false;
+
 							this.loadBenefits();
 						},
-						_ => {
-							this.loading = false;
-						},
-						() => {
-							this.loading = false;
-						},
+						_ => {},
+						() => {},
 					);
 				},
 				() => {},
@@ -169,7 +153,6 @@ export class BenefitsComponent implements OnInit {
 			])
 			.result.then(
 				(result: any) => {
-					this.loading = true;
 					this.benefitsService
 						.updateBenefit(item._id, result.name, result.icon, this.type, item.order)
 						.subscribe(
@@ -181,15 +164,11 @@ export class BenefitsComponent implements OnInit {
 										delay: TOAST_DEFAULT_DELAY,
 									},
 								);
-								this.loading = false;
+
 								this.loadBenefits();
 							},
-							_ => {
-								this.loading = false;
-							},
-							() => {
-								this.loading = false;
-							},
+							_ => {},
+							() => {},
 						);
 				},
 				() => {},

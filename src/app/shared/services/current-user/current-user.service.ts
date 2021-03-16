@@ -162,7 +162,6 @@ export class CurrentUserService {
 				} else {
 					return '/job-seeker';
 				}
-				break;
 		}
 		return '';
 	}

@@ -37,27 +37,27 @@
 						<div
 							class="d-flex user-actions justify-content-md-end justify-content-sm-start align-items-start"
 						>
-							<button
+							<hyr-button
 								(click)="onEditCountry(country)"
-								class="btn btn-edit p-0 bg-white mr-1 primary-border"
+								classes="btn-edit p-1 mr-1 primary-border"
 								*ngIf="country[type + '_enabled']"
+								icon=" create"
 							>
-								<span class="px-2 py-2 material-icons fs-16"> create </span>
-							</button>
-							<button
+							</hyr-button>
+							<hyr-button
 								(click)="onDeleteCountry(country)"
-								class="btn btn-delete p-0 bg-white primary-border"
+								classes="btn-delete p-1 primary-border"
 								*ngIf="country[type + '_enabled']"
+								icon="delete"
 							>
-								<span class="px-2 py-2 material-icons fs-16">delete</span>
-							</button>
-							<button
+							</hyr-button>
+							<hyr-button
 								(click)="onDeleteCountry(country)"
-								class="btn btn-delete p-0 bg-white primary-border"
+								classes="btn-delete p-1 primary-border"
 								*ngIf="!country[type + '_enabled']"
+								icon="restore"
 							>
-								<span class="px-2 py-2 material-icons fs-16">restore</span>
-							</button>
+							</hyr-button>
 						</div>
 					</div>
 				</div>
@@ -86,7 +86,7 @@
 						</h5>
 						<hyr-button
 							type="button"
-							[classes]="'btn btn-primary'"
+							classes="btn-primary"
 							label="settings.dropdown_values.create_new"
 							(click)="createNewCity()"
 						>
@@ -107,27 +107,27 @@
 				>
 					<div>{{ city[type] }}</div>
 					<div class="d-flex user-actions justify-content-md-end justify-content-sm-start align-items-start">
-						<button
+						<hyr-button
 							*ngIf="city[type + '_enabled']"
-							(click)="onEditCity(city)"
-							class="btn btn-edit p-0 bg-white mr-1 primary-border"
+							(clicked)="onEditCity(city)"
+							classes="btn-edit p-1 mr-1 primary-border"
+							icon="create"
 						>
-							<span class="px-2 py-2 material-icons fs-16"> create </span>
-						</button>
-						<button
+						</hyr-button>
+						<hyr-button
 							*ngIf="city[type + '_enabled']"
-							(click)="onDeleteCity(city)"
-							class="btn btn-delete p-0 bg-white primary-border"
+							(clicked)="onDeleteCity(city)"
+							classes="btn-delete p-1 primary-border"
+							icon="delete"
 						>
-							<span class="px-2 py-2 material-icons fs-16">delete</span>
-						</button>
-						<button
-							(click)="onDeleteCity(city)"
-							class="btn btn-delete p-0 bg-white primary-border"
+						</hyr-button>
+						<hyr-button
+							(clicked)="onDeleteCity(city)"
+							classes="btn-delete p-1 primary-border"
 							*ngIf="!city[type + '_enabled']"
+							icon="restore"
 						>
-							<span class="px-2 py-2 material-icons fs-16">restore</span>
-						</button>
+						</hyr-button>
 					</div>
 				</div>
 				<hyr-pagination

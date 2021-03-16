@@ -30,7 +30,6 @@ export class ListComponent implements OnInit {
 	@Input() title = '';
 	@Input() isDragAndDrop = false;
 	@Input() showLettersFilter = false;
-	loading = false;
 	pagination: Pagination = getPaginationInitials();
 	list: List | null = null;
 	searchQuery: any = {
@@ -57,7 +56,6 @@ export class ListComponent implements OnInit {
 	}
 
 	loadItems(): void {
-		this.loading = true;
 		this.listService
 			.getList(
 				this.apiPathsObject,
@@ -72,16 +70,11 @@ export class ListComponent implements OnInit {
 			)
 			.subscribe(
 				(res: List) => {
-					this.loading = false;
 					this.list = res;
 					this.setPagination(res.page, res.totalDocs, res.limit);
 				},
-				() => {
-					this.loading = false;
-				},
-				() => {
-					this.loading = false;
-				},
+				() => {},
+				() => {},
 			);
 	}
 
@@ -119,7 +112,6 @@ export class ListComponent implements OnInit {
 			])
 			.result.then(
 				(result: any) => {
-					this.loading = true;
 					const objectToSave = {
 						name: result.name,
 						experience_from: result.experienceFrom || undefined,
@@ -134,15 +126,11 @@ export class ListComponent implements OnInit {
 									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
-							this.loading = false;
+
 							this.loadItems();
 						},
-						_ => {
-							this.loading = false;
-						},
-						() => {
-							this.loading = false;
-						},
+						_ => {},
+						() => {},
 					);
 				},
 				() => {},
@@ -177,10 +165,9 @@ export class ListComponent implements OnInit {
 					objectToSave.name = result.name;
 					(objectToSave as any).experience_from = result.experienceFrom || undefined;
 					(objectToSave as any).experience_to = result.experienceTo || undefined;
-					this.loading = true;
+
 					this.listService.updateItem(this.apiPathsObject, item._id, this.type, objectToSave).subscribe(
 						() => {
-							this.loading = false;
 							this.toastService.show(
 								this.translate.instant('settings.dropdown_values.updated_successfully'),
 								{
@@ -190,12 +177,8 @@ export class ListComponent implements OnInit {
 							);
 							this.loadItems();
 						},
-						_ => {
-							this.loading = false;
-						},
-						() => {
-							this.loading = false;
-						},
+						_ => {},
+						() => {},
 					);
 				},
 				() => {},
@@ -227,12 +210,8 @@ export class ListComponent implements OnInit {
 								);
 								this.loadItems();
 							},
-							_ => {
-								this.loading = false;
-							},
-							() => {
-								this.loading = false;
-							},
+							_ => {},
+							() => {},
 						);
 				},
 				() => {},
