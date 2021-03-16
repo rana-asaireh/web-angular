@@ -5,6 +5,9 @@ import { Folder } from '@shared/models/folder.model';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Pagination } from '@shared/models/pagination.model';
 import { getPaginationInitials } from '@shared/constants';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-add-to-folder-modal',
@@ -12,13 +15,18 @@ import { getPaginationInitials } from '@shared/constants';
 	styleUrls: ['./add-to-folder-modal.component.scss'],
 })
 export class AddToFolderModalComponent implements OnInit, OnChanges {
-	constructor(private inputsGeneratorService: InputsGeneratorService) {}
+	constructor(
+		private inputsGeneratorService: InputsGeneratorService,
+		private modalService: NgbModal,
+		private translate: TranslateService,
+	) {}
 
 	@Input() applicantId = '';
 	@Input() folderList: any = {};
 	@Output() addToFolder = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
 	@Output() createFolder = new EventEmitter<any>();
+	@Output() folderDeleted = new EventEmitter<any>();
 	@Output() pageChanged = new EventEmitter<any>();
 
 	pagination: Pagination = getPaginationInitials();
@@ -42,6 +50,21 @@ export class AddToFolderModalComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		this.form.addControl('folderName', this.inputsGeneratorService.generateFormControl(this.folderName));
+	}
+
+	setPagination(page: number, collectionSize: number, pageSize: number): void {
+		if (this.pagination) {
+			this.pagination.page = page;
+			this.pagination.collectionSize = collectionSize;
+			this.pagination.pageSize = pageSize;
+		} else {
+			this.pagination = getPaginationInitials();
+		}
+	}
+
+	changePage(event: any): void {
+		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+		this.pageChanged.emit(this.pagination.page);
 	}
 
 	createNewFolder(): void {
@@ -73,18 +96,27 @@ export class AddToFolderModalComponent implements OnInit, OnChanges {
 		this.addToFolder.emit({ applicantId: this.applicantId, folderId: this.selectedFolderId });
 	}
 
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		if (this.pagination) {
-			this.pagination.page = page;
-			this.pagination.collectionSize = collectionSize;
-			this.pagination.pageSize = pageSize;
-		} else {
-			this.pagination = getPaginationInitials();
-		}
+	deleteFolder(folder: Folder): void {
+		const modalReference = this.modalService.open(ModalComponent, {
+			ariaLabelledBy: 'modal-basic-title',
+			centered: true,
+		});
+		modalReference.componentInstance.header = this.translate.instant(
+			'talent_acquisition.delete_folder_confirmation_title',
+		);
+		modalReference.componentInstance.body = this.translate.instant(
+			'talent_acquisition.delete_folder_confirmation_body',
+		);
+		modalReference.result
+			.then(() => {
+				// delete folder
+				this.selectedFolderId = '';
+				this.folderDeleted.emit(folder._id);
+			})
+			.catch(() => {});
 	}
 
-	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.pageChanged.emit(this.pagination.page);
+	renameFolder(folder: Folder): void {
+		console.log(folder);
 	}
 }

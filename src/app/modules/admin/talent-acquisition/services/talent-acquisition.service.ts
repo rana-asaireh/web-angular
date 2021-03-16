@@ -75,6 +75,14 @@ export class TalentAcquisitionService {
 		);
 	}
 
+	deleteFolder(id: string): Observable<any> {
+		return this.http.delete(apiPaths.admin.talentAcquisition.deleteFolder.replace('{id}', id)).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
 	addJobseekerToFolder(folderId: string, jobseekers: string[]): Observable<any> {
 		return this.http
 			.put(apiPaths.admin.talentAcquisition.addToFolder.replace('{id}', folderId), { jobseekers })
