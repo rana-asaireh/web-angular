@@ -194,7 +194,7 @@ export const apiPaths = {
 		},
 		talentAcquisition: {
 			stagesList: `${environment.apiPath}/application-stages`,
-			applicantsList: `${environment.apiPath}/job-applications/{id}`,
+			applicantsList: `${environment.apiPath}/job-post/{id}/applicants`,
 		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,
