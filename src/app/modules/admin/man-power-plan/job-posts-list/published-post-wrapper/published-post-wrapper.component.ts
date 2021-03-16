@@ -96,9 +96,9 @@ export class PublishedPostWrapperComponent implements OnInit {
 
 	filterFormSubmitted(event: any): void {
 		const filterFormValue = event.formGroupValue ? event.formGroupValue : event;
-		const filterArray = [] as any;
+		let filterArray = [] as any;
 		// add name filter
-		filterArray.push({ name: 'title', value: filterFormValue.query });
+		filterArray.push({ name: 'title', value: filterFormValue.query ? filterFormValue.query : '' });
 		// add date filter
 		if (filterFormValue.datePublished) {
 			if (filterFormValue.datePublished.dateFrom) {
@@ -118,7 +118,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 				});
 			}
 		}
-		if (event.formGroupValue) {
+		if (filterFormValue) {
 			// add selected sections
 			this.addSelectedSection(filterFormValue, filterArray, 'status', 'statuses');
 			this.addSelectedSection(filterFormValue, filterArray, 'sectors', 'sectors');
@@ -141,8 +141,10 @@ export class PublishedPostWrapperComponent implements OnInit {
 				}
 			}
 		}
+		filterArray = filterArray.filter((filter: any) => !filter.value.includes('selectAll'));
 		this.loadPublishedPosts(filterArray);
 	}
+
 	addSelectedSection(
 		filterFormValue: any,
 		filtersArray: any[],
@@ -150,19 +152,53 @@ export class PublishedPostWrapperComponent implements OnInit {
 		backEndFilterName: string,
 	): void {
 		const selectAll = filterFormValue['selectAll' + sectionName];
-		if (!selectAll) {
+		if (!selectAll && filterFormValue[sectionName]) {
 			Object.keys(filterFormValue[sectionName]).forEach(key => {
 				if (filterFormValue[sectionName][key]) {
-					filtersArray.push({ name: backEndFilterName, value: key });
+					filtersArray.push({ name: backEndFilterName, value: key.replace('published_wrapper_', '') });
 				}
 			});
 		}
 	}
 
 	searchUpdated(event: any): void {
-		this.filterFormSubmitted({
-			query: event.control.value,
-		});
+		if (event.key === 'sectors') {
+			this.loadSectors(event?.event?.control?.value).subscribe((data: any) => {
+				const section = this.getFilterSectionByKey(event.key);
+				section.children = this.getSectionChildren(data);
+				this.reSetFilterSections();
+			});
+		} else if (event.key === 'functionalAreas') {
+			this.loadFunctionalArea(event?.event?.control?.value).subscribe((data: any) => {
+				const section = this.getFilterSectionByKey(event.key);
+				section.children = this.getSectionChildren(data);
+				this.reSetFilterSections();
+			});
+		} else if (event.key === 'byUsers') {
+			this.loadAdmins(event?.event?.control?.value).subscribe((data: any) => {
+				const section = this.getFilterSectionByKey(event.key);
+				section.children = data.docs.map((item: any) => {
+					return { name: this.fullNamePipe.transform(item), id: item._id };
+				});
+				this.reSetFilterSections();
+			});
+		} else if (event.key === 'jobTypes') {
+			this.loadJobTypes(event?.event?.control?.value).subscribe((data: any) => {
+				const section = this.getFilterSectionByKey(event.key);
+				section.children = this.getSectionChildren(data);
+				this.reSetFilterSections();
+			});
+		}
+	}
+
+	reSetFilterSections(): void {
+		// this is a trick to make left-side-filter component detect the changes
+		const sectionsTemp = JSON.parse(JSON.stringify(this.filterSections));
+		this.filterSections = sectionsTemp;
+	}
+
+	getFilterSectionByKey(key: string): any {
+		return this.filterSections.find(section => section.key === key);
 	}
 
 	filterChanged({ section, formGroupValue }: any): void {
@@ -190,10 +226,12 @@ export class PublishedPostWrapperComponent implements OnInit {
 							const existingLevel = this.filterSections.find(sectionObj => sectionObj.key === level._id);
 							if (!existingLevel) {
 								this.filterSections.splice(organizationStructureSectionPosition + 1 + index, 0, {
+									// this causes a bug
 									type: 'accordion',
 									key: level._id,
 									orgStructureId: level.org_structure,
 									title: level.name,
+									hideSearchBar: true,
 									children: level.units.map(unit => {
 										return { name: unit.name, id: 'published_wrapper_' + unit._id };
 									}),
@@ -245,6 +283,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 			this.loadStatuses().pipe(catchError(error => of(error))),
 		]).subscribe(([sectorsList, functionalAreaList, adminsList, jobTypesList, orgStructures, statuses]) => {
 			this.userOrgStructures = orgStructures;
+			statuses = statuses.filter((status: any) => status.name.includes('Published'));
 			this.filterSections = [
 				{
 					type: 'accordion',
@@ -275,6 +314,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 				{
 					type: 'accordion',
 					key: 'orgStructures',
+					hideSearchBar: true,
 					title: this.translate.instant('man_power_plan.orgStructures'),
 					children: orgStructures.map((item: any) => {
 						return { name: item.name, id: item._id };
@@ -283,12 +323,14 @@ export class PublishedPostWrapperComponent implements OnInit {
 				{
 					type: 'accordion',
 					key: 'datePublished',
+					hideSearchBar: true,
 					title: this.translate.instant('man_power_plan.date_published'),
 					isDateRange: true,
 				},
 				{
 					type: 'accordion',
 					key: 'status',
+					hideSearchBar: true,
 					title: this.translate.instant('man_power_plan.status'),
 					isStatus: true,
 					children: statuses.map((item: any) => {
@@ -302,6 +344,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 	loadSectors(term?: string): Observable<SectorsList> {
 		return this.sectorsService.getSectorsList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST);
 	}
+
 	loadFunctionalArea(term?: string): Observable<FunctionalAreasList> {
 		return this.functionalAreasService.getFunctionalAreasList(
 			{ name: term },
@@ -316,6 +359,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 	loadJobTypes(term?: string): Observable<List> {
 		return this.jobTypesService.getJobTypesList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST);
 	}
+
 	loadAdmins(term?: string): Observable<List> {
 		return this.usersService.getUsersList({ name: term });
 	}

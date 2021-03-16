@@ -785,7 +785,9 @@
 		"no_results_found": "No results found",
 		"select_expiry_date": "Select Expiry Date",
 		"success": "Success",
-		"add_vacancy": "Add Vacancy"
+		"add_vacancy": "Add Vacancy",
+		"publish_job_post_confirmation_title": "Publish Job Post",
+		"publish_job_post_confirmation_body": "Are you sure you want to publish this job post?"
 	},
 	"talent_acquisition": {
 		"location": "Location",

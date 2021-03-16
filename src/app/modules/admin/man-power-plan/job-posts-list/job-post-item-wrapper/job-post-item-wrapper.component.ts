@@ -143,6 +143,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	}
 
 	loadPosts(): void {
+		this.params.unshift({ name: 'org_structures', value: this.selectedOrgStructId });
 		if (this.type === 'budgeted_vacancies') {
 			this.params.unshift({ name: 'planned', value: true });
 		} else if (!this.received) {
@@ -194,14 +195,17 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		const statusSection = {
 			type: 'accordion',
 			key: 'status',
+			hideSearchBar: true,
 			title: this.translate.instant('man_power_plan.status'),
 			isStatus: true,
 			children: [],
 		};
 		this.jobPostListService.getStatuses().subscribe((data: any) => {
 			for (const status of data) {
-				(statusSection.children as Array<any>).push({ name: status.name, id: this.type + status._id });
-				this.statuses.push({ name: status.name, id: this.type + status._id });
+				if (status.name.includes('Requested')) {
+					(statusSection.children as Array<any>).push({ name: status.name, id: this.type + status._id });
+					this.statuses.push({ name: status.name, id: this.type + status._id });
+				}
 			}
 			this.filterSections.push(statusSection);
 			this.filterSections = this.filterSections.slice();
@@ -210,18 +214,20 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 
 	orgStructureChange(event: any): void {
 		this.params = [];
-		this.loadPosts();
 		if (event.id === undefined) {
 			this.selectedOrgStructId = '';
+			this.loadPosts();
 			this.resetSections();
 			return;
 		}
 		this.selectedOrgStructId = event.id;
+		this.loadPosts();
 		this.resetSections();
 		const orgStruct = this.getSelectedOrgStructure();
 		for (const level of orgStruct.levels) {
 			const section = {
 				type: 'accordion',
+				hideSearchBar: true,
 				key: level._id,
 				title: level.name,
 				children: [],

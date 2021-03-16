@@ -28,6 +28,7 @@
 					<div *ngSwitchCase="'accordion'">
 						<div class="mb-2">
 							<hyr-form-input
+								*ngIf="section.hideSearchBar ? !section.hideSearchBar : true"
 								[input]="searchInput"
 								[form]="formGroup"
 								(textBoxUpdated)="searchChanged({ event: $event, key: section.key })"
