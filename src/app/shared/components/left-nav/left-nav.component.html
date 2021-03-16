@@ -51,7 +51,7 @@
 	</ul>
 	<!-- TODO: i removed this condition *ngIf="userType === 'Admin'" as it cause ExpressionChangedAfterItHasBeenCheckedError -->
 	<div
-		class="bg-body text-body sub-nav overflow-y-auto"
+		class="bg-body text-body sub-nav overflow-y-auto d-none"
 		[ngClass]="{
 			expanded: !isMenuCollapsed,
 			hasChildren: activeSection && activeSection.children && activeSection.children.length

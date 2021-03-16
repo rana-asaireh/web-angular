@@ -1,5 +1,5 @@
 import { ProfessionalInformationModalComponent } from './professional-information-modal/professional-information-modal.component';
-import { ProfileBaseComponent } from './../profile-base/profile-base.component';
+import { ProfileBaseComponent } from '../profile-base/profile-base.component';
 import { Component } from '@angular/core';
 
 @Component({

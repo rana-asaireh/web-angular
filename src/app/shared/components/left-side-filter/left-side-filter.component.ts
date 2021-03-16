@@ -28,6 +28,7 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 	@Output() checkBoxUpdated = new EventEmitter<any>();
 	@Output() searchUpdated = new EventEmitter<any>();
 	@Output() filterChanged = new EventEmitter<any>();
+	@Output() queryChanged = new EventEmitter<any>();
 	formGroup: FormGroup = new FormGroup({});
 	dropdowns: any = {};
 	inputRanges: any = [];
@@ -137,7 +138,11 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 	}
 
 	searchChanged(event: any): void {
-		this.searchUpdated.emit(event);
+		if (event.control) {
+			this.queryChanged.emit(this.formGroup.value);
+		} else {
+			this.searchUpdated.emit(event);
+		}
 	}
 
 	tracker(index: number): any {

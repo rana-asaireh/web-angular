@@ -113,6 +113,8 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 			this.openReasonForRejectionModal();
 		} else if (action.key === 'approve_job') {
 			this.approveJob(action.key);
+		} else if (action.key === 'publish_job') {
+			this.publishJob(action.key);
 		} else {
 			this.actOnJob(action.key);
 		}
@@ -148,6 +150,22 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		modalReference.result
 			.then(() => {
 				// approve job
+				this.actOnJob(action);
+			})
+			.catch(() => {});
+	}
+
+	publishJob(action: string): void {
+		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
+		modalReference.componentInstance.header = this.translate.instant(
+			'man_power_plan.publish_job_post_confirmation_title',
+		);
+		modalReference.componentInstance.body = this.translate.instant(
+			'man_power_plan.publish_job_post_confirmation_body',
+		);
+		modalReference.result
+			.then(() => {
+				// publish job
 				this.actOnJob(action);
 			})
 			.catch(() => {});

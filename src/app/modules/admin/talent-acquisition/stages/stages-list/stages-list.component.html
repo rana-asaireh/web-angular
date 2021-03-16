@@ -1,20 +1,15 @@
 <div class="row mx-n2">
 	<div class="m-2 overflow-x-hidden" *ngFor="let stage of stagesList">
-		<div class="stage-head float-right bg-light-blue-300"></div>
+		<div
+			[ngClass]="stage.name === 'Junk' ? 'btn-danger' : 'bg-light-blue-300'"
+			class="stage-head float-right"
+		></div>
 		<button
-			class="d-flex flex-column fs-14 btn bg-light-blue-200 align-items-center justify-content-center stage p-2"
+			[ngClass]="stage.name === 'Junk' ? 'bg-light-danger' : 'bg-light-blue-200'"
+			class="d-flex flex-column fs-13 btn align-items-center justify-content-center stage p-2"
 		>
-			<span class="text-primary font-weight-bold">{{ stage.count }}</span>
+			<span class="text-primary font-weight-bold">{{ stage.total_job_applications }}</span>
 			<span class="text-capitalize">{{ stage.name }}</span>
-		</button>
-	</div>
-	<div class="m-2 overflow-x-hidden">
-		<div class="stage-head float-right btn-danger"></div>
-		<button
-			class="d-flex flex-column fs-14 btn bg-light-danger align-items-center justify-content-center stage p-2"
-		>
-			<span class="text-primary font-weight-bold">5</span>
-			<span class="text-capitalize">{{ 'talent_acquisition.junk' | translate }}</span>
 		</button>
 	</div>
 </div>

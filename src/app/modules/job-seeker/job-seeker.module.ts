@@ -107,5 +107,6 @@ import { SocialMediaFormComponent } from './profile/profile-components/general-i
 	],
 	imports: [CommonModule, JobSeekerRoutingModule, SharedModule, ReactiveFormsModule, NgbNavModule, NgbModule],
 	providers: [AgePipe],
+	exports: [SkillItemComponent],
 })
 export class JobSeekerModule {}

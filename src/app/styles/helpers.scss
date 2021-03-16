@@ -89,10 +89,9 @@ ngb-pagination {
 	justify-content: space-between;
 	background: $page-heading-bg-color;
 	color: var(--headings);
-	font-weight: bold;
 	width: 100%;
 	font-size: 17px;
-	@extend .p-4;
+	padding: 1.5rem;
 	border-bottom: $border;
 }
 
