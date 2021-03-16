@@ -1,3 +1,5 @@
+@import 'src/app/styles/variables';
+
 /*reset and customize file uploader*/
 .uploader-wrapper {
 	height: initial;
@@ -64,6 +66,8 @@
 			display: flex;
 			justify-content: center;
 			align-items: center;
+			padding: 1rem;
+			border: 1px solid $border-color;
 			img {
 				width: auto !important;
 				height: auto !important;
