@@ -20,7 +20,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	@ViewChild('ratingModal') ratingModal: any;
 	@ViewChild('addTagModal') addTagModal: any;
 	@ViewChild('shortToJobModal') shortToJobModal: any;
-	@ViewChild('addToFolder') addToFolder: any;
+	@ViewChild('addToFolderModal') addToFolderModal: any;
 	actionsList: any = [];
 	activeModalAction = '';
 	actionsMethods = {
@@ -102,7 +102,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			{
 				icon: 'move_to_inbox',
 				title: 'talent_acquisition.add_to_folder',
-				modal: this.addToFolder,
+				modal: this.addToFolderModal,
 				actionName: 'addToFolder',
 				isAllowed: this.permissionsService.isAllowedAction(),
 			},
@@ -148,6 +148,11 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	moveToShortList(): void {}
 	rejectCandidate(): void {}
 	shareToHiringManager(): void {}
+
+	// TODO: will be done by hala
+	addToFolder(): void {
+		// here will send the data to api
+	}
 
 	closeModal(): void {
 		this.modalService.dismissAll();

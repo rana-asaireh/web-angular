@@ -49,9 +49,11 @@ export class UniversitiesService {
 		);
 	}
 
-	deleteUniversity(id: string, type: string): Observable<any> {
+	deleteUniversity(id: string, type: string, restore?: boolean): Observable<any> {
 		return this.http.delete(
-			`${apiPaths.admin.dropdownValues.universities.delete.replace('{id}', id).replace('{type}', type)}`,
+			`${apiPaths.admin.dropdownValues.universities.delete
+				.replace('{id}', id)
+				.replace('{type}', type)}&_restore=${restore}`,
 		);
 	}
 }

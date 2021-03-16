@@ -3,7 +3,6 @@ import { Component, Input, OnInit } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ProfileService } from '../../../services/profile.service';
-import { HttpErrorResponse } from '@angular/common/http';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 
 @Component({
@@ -26,21 +25,13 @@ export class WorkExperienceModalComponent implements OnInit {
 		if (this.formGroup) {
 			this.formGroup.markAllAsTouched();
 			if (this.formGroup.valid) {
-				this.profileService.submitWorkExpereiences(this.formGroup.value).subscribe(
-					() => {
-						this.toastService.show('job_seeker.education_update_success', {
-							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						});
-						this.modal.close(true);
-					},
-					(error: HttpErrorResponse) => {
-						this.toastService.show(error.message, {
-							classname: 'bg-danger text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						});
-					},
-				);
+				this.profileService.submitWorkExpereiences(this.formGroup.value).subscribe(() => {
+					this.toastService.show('job_seeker.education_update_success', {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+					this.modal.close(true);
+				});
 			}
 		}
 	}

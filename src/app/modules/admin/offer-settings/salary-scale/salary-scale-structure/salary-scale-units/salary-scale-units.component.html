@@ -38,15 +38,13 @@
 					</div>
 					<!-- edit if its the last unit in the last -->
 					<div *ngIf="unit.levels[i] && !unit.levels[i + 1]" class="ml-auto cursor-pointer">
-						<span class="px-2 py-2 material-icons fs-16 primary-border" (click)="openUpdateModal(unit)"
+						<span class="p-2 material-icons fs-16 primary-border" (click)="openUpdateModal(unit)"
 							>edit</span
 						>
 					</div>
 					<!-- delete if its the last unit in the last -->
 					<div *ngIf="unit.levels[i] && !unit.levels[i + 1]" class="ml-2 cursor-pointer">
-						<span class="px-2 py-2 material-icons fs-16 primary-border" (click)="onDelete(unit)"
-							>delete</span
-						>
+						<span class="p-2 material-icons fs-16 primary-border" (click)="onDelete(unit)">delete</span>
 					</div>
 				</div>
 				<div *ngIf="unit.levels && !unit.levels[i]" class="cl-12 col-lg-10 text-capitalize">

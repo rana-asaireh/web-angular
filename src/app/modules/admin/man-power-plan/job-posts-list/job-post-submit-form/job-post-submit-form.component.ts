@@ -569,10 +569,14 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			// add level controls from the new selected ogr structure
 			this.orgStructureLevelSchemas = [];
 			const formGroup = {};
-			this.selectedOrgStructure.levels.forEach(level => {
+			this.selectedOrgStructure.levels.forEach((level, index) => {
 				const schema = new Dropdown({
 					key: this.jobPostSubmitService.getLevelControlName('orgStructureLevels', level),
 					label: level.name,
+					// only the first level is required
+					validation: {
+						required: index === 0,
+					},
 					options: (level.units as Array<Unit>).map((unit, unitIndex) => {
 						return {
 							id: unitIndex,
