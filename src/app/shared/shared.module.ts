@@ -98,6 +98,7 @@ const components = [
 	JobPostAccordionContentComponent,
 	WizardNumberComponent,
 	DegreeLevelComponent,
+	CircleProgressBarComponent,
 	RatingComponent,
 	CircleProgressBarComponent,
 ];

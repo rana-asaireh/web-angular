@@ -2,6 +2,7 @@
 
 ngb-rating {
 	color: $gold;
+	font-size: inherit;
 	&:focus {
 		outline: none;
 	}

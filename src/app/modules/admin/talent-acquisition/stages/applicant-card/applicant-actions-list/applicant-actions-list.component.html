@@ -1,10 +1,39 @@
 <div class="d-flex flex-row">
 	<ng-container *ngFor="let item of actionsList">
 		<hyr-button
-			[icon]="item.icon"
 			*ngIf="item.isAllowed"
+			[icon]="item.icon"
+			[disabled]="!item.isAllowed"
 			classes="primary-border px-1 fs-16 mx-1 btn-sm"
-			(clicked)="performAction(item.action)"
+			(clicked)="showModal(item)"
+			[ngbTooltip]="item.title | translate"
 		></hyr-button>
 	</ng-container>
+	<!--Profile video modal-->
+	<ng-template #VideoModal>
+		<hyr-profile-video-modal
+			(closeModal)="closeModal()"
+			(shareVideo)="shareProfileVideo()"
+		></hyr-profile-video-modal>
+	</ng-template>
+
+	<!--Rating modal-->
+	<ng-template #ratingModal>
+		<hyr-rating-modal (closeModal)="closeModal()" (confirmRating)="rateApplicant()"></hyr-rating-modal>
+	</ng-template>
+
+	<!--Add tag modal-->
+	<ng-template #addTagModal>
+		<hyr-tags-modal (closeModal)="closeModal()" (submitTags)="addTags()"></hyr-tags-modal>
+	</ng-template>
+
+	<!--Short to a job modal-->
+	<ng-template #shortToJobModal>
+		<hyr-short-to-job-modal (closeModal)="closeModal()" (shortToJob)="shortToJob()"></hyr-short-to-job-modal>
+	</ng-template>
+
+	<!--Move to folder modal-->
+	<ng-template #addToFolderModal>
+		<hyr-add-to-folder-modal (closeModal)="closeModal()" (addToFolder)="addToFolder()"></hyr-add-to-folder-modal>
+	</ng-template>
 </div>
