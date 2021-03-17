@@ -42,7 +42,6 @@ export class AddToFolderModalComponent implements OnInit, OnChanges {
 		label: 'talent_acquisition.folder_name',
 		placeholder: '',
 		validation: { required: true },
-		config: {},
 	});
 
 	ngOnChanges(changes: SimpleChanges): void {

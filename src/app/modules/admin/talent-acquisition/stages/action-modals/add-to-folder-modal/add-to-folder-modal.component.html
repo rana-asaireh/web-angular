@@ -4,35 +4,26 @@
 	</h6>
 </div>
 <div class="modal-body pt-0 px-4">
-	<div class="py-1 px-2" *ngFor="let folder of folderList.docs">
-		<hr />
-		<div
-			class="d-flex justify-content-between align-items-center"
-			[class.bg-body]="selectedFolderId === folder._id"
-		>
-			<div class="cursor-pointer d-flex align-items-center p-1" (click)="folderCLicked(folder)">
-				<div>
-					<div class="folder-head rounded-top"></div>
-					<div class="folder rounded-right rounded-bottom"></div>
-				</div>
-				<div class="text-headings ml-3">
-					{{ folder.name }}
-				</div>
-			</div>
+	<div
+		class="py-1 px-2 d-flex justify-content-between align-items-center border-top"
+		[class.bg-body]="selectedFolderId === folder._id"
+		*ngFor="let folder of folderList.docs"
+	>
+		<div class="d-flex align-items-center p-1">
 			<div>
-				<hyr-button
-					type="button"
-					classes="p-1 m-1 text-body border-body"
-					icon="delete"
-					(clicked)="deleteFolder(folder)"
-				></hyr-button>
-				<hyr-button
-					type="button"
-					classes="p-1 m-1 text-body border-body"
-					icon="edit"
-					(clicked)="renameFolder(folder)"
-				></hyr-button>
+				<div class="folder-head rounded-top"></div>
+				<div class="folder rounded-right rounded-bottom"></div>
 			</div>
+			<hyr-button
+				type="button"
+				classes="p-0 btn-sm text-headings ml-3"
+				[label]="folder.name"
+				(clicked)="folderCLicked(folder)"
+			></hyr-button>
+		</div>
+		<div>
+			<hyr-button type="button" classes="p-1 m-1" icon="delete" (clicked)="deleteFolder(folder)"></hyr-button>
+			<hyr-button type="button" classes="p-1 m-1" icon="edit" (clicked)="renameFolder(folder)"></hyr-button>
 		</div>
 	</div>
 
