@@ -10,8 +10,9 @@
 		></hyr-button>
 	</ng-container>
 	<!--Profile video modal-->
-	<ng-template #VideoModal>
+	<ng-template #videoModal>
 		<hyr-profile-video-modal
+			[video]="jobSeekerData?.profile_video"
 			(closeModal)="closeModal()"
 			(shareVideo)="shareProfileVideo()"
 		></hyr-profile-video-modal>

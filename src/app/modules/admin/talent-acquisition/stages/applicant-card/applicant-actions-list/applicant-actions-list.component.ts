@@ -1,8 +1,9 @@
-import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, Input, OnInit, ViewChild } from '@angular/core';
 import { PermissionsService } from '../../../services/permissions.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
+import { Jobseeker } from '@shared/models/applicant';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -16,11 +17,12 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		private translateService: TranslateService,
 	) {}
 
-	@ViewChild('VideoModal') VideoModal: any;
+	@ViewChild('videoModal') videoModal: any;
 	@ViewChild('ratingModal') ratingModal: any;
 	@ViewChild('addTagModal') addTagModal: any;
 	@ViewChild('shortToJobModal') shortToJobModal: any;
 	@ViewChild('addToFolderModal') addToFolderModal: any;
+	@Input() jobSeekerData!: Jobseeker;
 	actionsList: any = [];
 	activeModalAction = '';
 	actionsMethods = {
@@ -35,7 +37,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		this.actionsList = [
 			{
 				icon: 'videocam',
-				modal: this.VideoModal,
+				modal: this.videoModal,
 				title: 'talent_acquisition.profile_video',
 				isAllowed: this.permissionsService.isAllowedAction(),
 			},

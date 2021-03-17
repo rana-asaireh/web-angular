@@ -1,0 +1,107 @@
+import { Education } from '@shared/models/education';
+import { Language } from '@shared/models/languages.model';
+import { EducationLevel } from '@shared/models/education-levels.model';
+import { City, Country } from '@shared/models/countries-and-cities.model';
+import { Stage } from '@shared/models/stage';
+import { WorkExperience } from '@shared/models/work-experience.model';
+import { ProfileSkill } from '@shared/models/profile.model';
+
+export interface Jobseeker {
+	complete_step: number;
+	completed: boolean;
+	total_rating: number;
+	login_count: number;
+	deleted: boolean;
+	type: string;
+	_id: string;
+	summary: string;
+	are_you_an_ex_employee: boolean;
+	employee_id: string;
+	years_of_experience: number;
+	job_by_title: string;
+	do_you_have_prior_work_experience: boolean;
+	last_month_salary: number;
+	highest_education: EducationLevel;
+	gender: string;
+	experience_level: string;
+	marital_status: string;
+	profile_picture: string;
+	profile_video: string;
+	website: string;
+	zip_code: string;
+	address1: string;
+	address2: string;
+	facebook_url: string;
+	linkedin_url: string;
+	twitter_url: string;
+	skype_id: string;
+	sector_experience: string;
+	job_title: string;
+	functional_area: string;
+	current_country_of_residence: Country;
+	current_city_of_residence: City;
+	nationality: Country;
+	driving_license: boolean;
+	nationality_id: string;
+	residency_id: string;
+	visa_status: string;
+	first_name: string;
+	middle_name: string;
+	last_name: string;
+	email: string;
+	cvs: any[];
+	skills: ProfileSkill[];
+	languages: Language[];
+	work_experiences: WorkExperience[];
+	education_information: Education[];
+	certificates: any[];
+	tags: any[];
+	__v: number;
+	confirmation_token?: any;
+	date_of_birth: Date;
+	mobile_number: string;
+	expected_monthly_salary: number;
+	ex_employee: boolean;
+	prior_work_experience: boolean;
+	confirmed: boolean;
+	completed_at: Date;
+	reset_password_sent_at: Date;
+	reset_password_token: string;
+	job_seeker_sequential_id: number;
+	ratings: any[];
+}
+
+export interface CurrentStage {
+	_id: string;
+	actions: any[];
+	comments: any[];
+	stage: Stage;
+	by: string;
+	at: Date;
+}
+
+export interface Applicant {
+	deleted: boolean;
+	_id: string;
+	jobseeker: Jobseeker;
+	job_post: string;
+	job_seeker_cv?: any;
+	current_stage: CurrentStage;
+	stages: Stage[];
+	createdAt: Date;
+	updatedAt: Date;
+	__v: number;
+}
+
+export interface Applicants {
+	docs: Applicant[];
+	totalDocs: number;
+	limit: number;
+	totalPages: number;
+	page: number;
+	pagingCounter: number;
+	hasPrevPage: boolean;
+	hasNextPage: boolean;
+	prevPage?: any;
+	nextPage?: any;
+}
