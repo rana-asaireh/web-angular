@@ -847,6 +847,7 @@
 		"current_job_type": "Current job type",
 		"current_monthly_salary": "Current Monthly Salary",
 		"expected_monthly_salary": "Expected Monthly Salary",
-		"notice_period": "Notice Period"
+		"notice_period": "Notice Period",
+		"back": "Back"
     }
 }
