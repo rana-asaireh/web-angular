@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, OnChanges, SimpleChanges, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { Folder } from '@shared/models/folder.model';
@@ -6,7 +6,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { Pagination } from '@shared/models/pagination.model';
 import { getPaginationInitials } from '@shared/constants';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 
 @Component({
@@ -23,17 +23,17 @@ export class AddToFolderModalComponent implements OnInit, OnChanges {
 
 	@Input() applicantId = '';
 	@Input() folderList: any = {};
+	@ViewChild('createNewFolderModal') createNewFolderModal: any;
+
 	@Output() addToFolder = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
 	@Output() createFolder = new EventEmitter<any>();
 	@Output() folderDeleted = new EventEmitter<any>();
 	@Output() folderUpdated = new EventEmitter<any>();
 	@Output() pageChanged = new EventEmitter<any>();
-
 	pagination: Pagination = getPaginationInitials();
 	selectedFolderId = '';
 	folderToEditId = '';
-	showCreateFolderForm = false;
 	showNoSelectedFolderMsg = false;
 	editFolder = false;
 	form = new FormGroup({});
@@ -44,6 +44,7 @@ export class AddToFolderModalComponent implements OnInit, OnChanges {
 		validation: { required: true },
 		config: {},
 	});
+	createNewFolderModalReference: NgbModalRef | null = null;
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.folderList) {
@@ -70,8 +71,8 @@ export class AddToFolderModalComponent implements OnInit, OnChanges {
 		this.pageChanged.emit(this.pagination.page);
 	}
 
-	createNewFolder(): void {
-		this.showCreateFolderForm = true;
+	openCreateNewFolder(): void {
+		this.createNewFolderModalReference = this.modalService.open(this.createNewFolderModal);
 	}
 
 	onSubmitNewFolder(): void {
@@ -83,14 +84,14 @@ export class AddToFolderModalComponent implements OnInit, OnChanges {
 		} else {
 			this.createFolder.emit({ name: this.form.value.folderName });
 		}
-		this.hideCreateNewFolderForm();
+		this.closeCreateNewFolderPopup();
 	}
 
-	hideCreateNewFolderForm(): void {
+	closeCreateNewFolderPopup(): void {
 		this.form.controls.folderName.setValue('');
 		this.form.controls.folderName.markAsPristine();
 		this.form.controls.folderName.markAsUntouched();
-		this.showCreateFolderForm = false;
+		this.createNewFolderModalReference?.dismiss();
 	}
 
 	folderCLicked(folder: Folder): void {
@@ -129,8 +130,8 @@ export class AddToFolderModalComponent implements OnInit, OnChanges {
 	renameFolder(folder: Folder): void {
 		this.selectedFolderId = '';
 		this.editFolder = true;
-		this.showCreateFolderForm = true;
 		this.form.controls.folderName.setValue(folder.name);
 		this.folderToEditId = folder._id;
+		this.openCreateNewFolder();
 	}
 }

@@ -19,20 +19,6 @@
 					{{ folder.name }}
 				</div>
 			</div>
-			<div>
-				<hyr-button
-					type="button"
-					classes="p-1 m-1 text-body border-body"
-					icon="delete"
-					(clicked)="deleteFolder(folder)"
-				></hyr-button>
-				<hyr-button
-					type="button"
-					classes="p-1 m-1 text-body border-body"
-					icon="edit"
-					(clicked)="renameFolder(folder)"
-				></hyr-button>
-			</div>
 		</div>
 	</div>
 
@@ -52,31 +38,11 @@
 	</hyr-pagination>
 
 	<hyr-button
-		(clicked)="createNewFolder()"
+		(clicked)="openCreateNewFolder()"
 		type="button"
 		classes="btn-link mt-4 p-0"
 		label="talent_acquisition.create_new_folder"
 	></hyr-button>
-
-	<div *ngIf="showCreateFolderForm" class="mt-3 p-3 border-primary">
-		<form [formGroup]="form" (ngSubmit)="onSubmitNewFolder()">
-			<hyr-form-input [input]="folderName" [form]="form"></hyr-form-input>
-			<div class="d-flex justify-content-center mt-3">
-				<hyr-button
-					label="talent_acquisition.cancel"
-					classes="btn-outline-primary btn-sm mx-1"
-					(clicked)="hideCreateNewFolderForm()"
-				>
-				</hyr-button>
-				<hyr-button
-					label="talent_acquisition.save"
-					classes="btn-outline-primary btn-sm mx-1"
-					[disabled]="!form.valid"
-				>
-				</hyr-button>
-			</div>
-		</form>
-	</div>
 </div>
 <div class="modal-footer d-flex justify-content-center">
 	<hyr-button
@@ -88,3 +54,25 @@
 	<hyr-button (clicked)="moveToFolder()" type="button" classes="btn-primary" label="talent_acquisition.move">
 	</hyr-button>
 </div>
+
+<ng-template #createNewFolderModal>
+	<div class="mt-3 p-3 border-primary">
+		<form [formGroup]="form" (ngSubmit)="onSubmitNewFolder()">
+			<hyr-form-input [input]="folderName" [form]="form"></hyr-form-input>
+			<div class="d-flex justify-content-center mt-3">
+				<hyr-button
+					label="talent_acquisition.cancel"
+					classes="btn-outline-primary btn-sm mx-1"
+					(clicked)="closeCreateNewFolderPopup()"
+				>
+				</hyr-button>
+				<hyr-button
+					label="talent_acquisition.save"
+					classes="btn-outline-primary btn-sm mx-1"
+					[disabled]="!form.valid"
+				>
+				</hyr-button>
+			</div>
+		</form>
+	</div>
+</ng-template>
