@@ -22,7 +22,7 @@
 	*ngIf="(loaded && roles.docs.length) || searchQuery.name || searchQuery.status"
 	class="bg-white h-100 d-flex flex-column"
 >
-	<div class="page-head">
+	<div class="page-head d-md-flex">
 		<h2 class="fs-20 text-capitalize m-0">{{ 'settings.roles.list.header_text' | translate }}</h2>
 		<div class="d-flex flex-column flex-md-row">
 			<hyr-search-bar
