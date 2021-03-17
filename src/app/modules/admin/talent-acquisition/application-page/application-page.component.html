@@ -1,0 +1,29 @@
+<div class="d-flex flex-column" *ngIf="fields">
+	<div class="d-flex" class="text-capitalize">
+		<div class="d-flex flex-column">
+			<span class="text-body-color"> Applicants for this job</span>
+			<span> Software development engineer (Job ID 012345)</span>
+			<span class="text-body-color"> hiring manager: Lorem Ipsum</span>
+			<span class="text-body-color"> recruiter: lorem ipsum</span>
+		</div>
+	</div>
+	<hr />
+	<div class="row">
+		<div class="col-3">
+			<hyr-application-general-information [fields]="fields"></hyr-application-general-information>
+			<div class="mt-3">
+				<hyr-skills [fields]="fields" class="mt-3" [editable]="false"></hyr-skills>
+			</div>
+		</div>
+		<div class="col-9 no-gutters px-1">
+			<hyr-application-stages></hyr-application-stages>
+			<hyr-application-sub-stages></hyr-application-sub-stages>
+			<hyr-professional-information [fields]="fields" [editable]="false"></hyr-professional-information>
+			<hyr-personal-information [fields]="fields" [editable]="false"></hyr-personal-information>
+			<hyr-work-experience [editable]="false" [fields]="fields"></hyr-work-experience>
+			<hyr-education [editable]="false" [fields]="fields"></hyr-education>
+			<hyr-certificates [editable]="false" [fields]="fields"></hyr-certificates>
+			<hyr-tags [editable]="false" [fields]="fields"></hyr-tags>
+		</div>
+	</div>
+</div>

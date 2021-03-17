@@ -1,0 +1,50 @@
+<!-- TODO modify the general information section to match the mockup -->
+<div class="card light-shadow" *ngIf="sectionExisted && fields">
+	<div class="card-body d-flex flex-column pt-2">
+		<div class="row pb-3 px-2">
+			<div class="col-12 col-md-6 col-lg-4 d-flex align-items-center p-0">
+				<img [src]="profileImage" class="profile-image rounded" alt="profile image" />
+			</div>
+			<div class="col-12 col-md-6 col-lg-8">
+				<div class="d-flex flex-column fs-14">
+					<span class="font-weight-bold fs-16">{{ fields?.first_name }} {{ fields?.last_name }}</span>
+					<span class="text-body-color" *ngIf="currentWorkExperience">{{ currentWorkExperience?.job }}</span>
+					<span class="text-body-color" *ngIf="currentWorkExperience">{{
+						currentWorkExperience?.company
+					}}</span>
+					<span class="text-body-color" *ngIf="currentWorkExperience"
+						>{{ currentWorkExperience?.city?.job_seeker }},
+						{{ currentWorkExperience?.country?.job_seeker }}</span
+					>
+					<span class="text-body-color"
+						>{{ 'job_seeker.reference' | translate }}
+						{{ fields.job_seeker_sequential_id | number: '9.0' }}</span
+					>
+					<hyr-button
+						type="button"
+						(clicked)="getCv()"
+						classes="btn-primary text-capitalize py-0 px-2 mt-1"
+						label="{{ 'job_seeker.view_cv' | translate }}"
+					>
+					</hyr-button>
+				</div>
+			</div>
+		</div>
+		<div class="row pt-2 pb-3 px-2 px-lg-0">
+			<div class="col-8">
+				<div class="d-flex flex-column fs-14">
+					<div class="d-flex social-links mt-2">
+						<div *ngFor="let social of socialLinks()">
+							<a
+								target="_blank"
+								*ngIf="this.fields && this.fields[social[0]]"
+								href="{{ this.fields[social[0]] }}"
+								class="text-primary  mr-1 p-0 fs-30 icomoon-{{ social[1].icon }} rounded"
+							></a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
