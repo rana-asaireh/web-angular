@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-
+import { ReactiveFormsModule } from '@angular/forms';
+import { NgbAccordionModule } from '@ng-bootstrap/ng-bootstrap';
 import { TalentAcquisitionRoutingModule } from './talent-acquisition-routing.module';
 import { StagesComponent } from './stages/stages.component';
 import { StagesListComponent } from './stages/stages-list/stages-list.component';
@@ -15,6 +16,7 @@ import { AddToFolderModalComponent } from './stages/action-modals/add-to-folder-
 import { ShortToJobModalComponent } from './stages/action-modals/short-to-job-modal/short-to-job-modal.component';
 import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { TalentAcquisitionFiltersComponent } from './talent-acquisition-filters/talent-acquisition-filters.component';
+import { PersonalInformationFilterComponent } from './talent-acquisition-filters/personal-information-filter/personal-information-filter.component';
 
 @NgModule({
 	declarations: [
@@ -28,7 +30,17 @@ import { TalentAcquisitionFiltersComponent } from './talent-acquisition-filters/
 		AddToFolderModalComponent,
 		ShortToJobModalComponent,
 		TalentAcquisitionFiltersComponent,
+		PersonalInformationFilterComponent,
 	],
-	imports: [CommonModule, TalentAcquisitionRoutingModule, SharedModule, JobSeekerModule, NgbTooltipModule],
+	imports: [
+		CommonModule,
+		TalentAcquisitionRoutingModule,
+		SharedModule,
+		JobSeekerModule,
+		NgbTooltipModule,
+		NgbAccordionModule,
+		ReactiveFormsModule,
+	],
+	exports: [NgbAccordionModule],
 })
 export class TalentAcquisitionModule {}

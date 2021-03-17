@@ -5,6 +5,7 @@ import { Filter } from '@shared/models/filter';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { TranslateService } from '@ngx-translate/core';
 import { CountriesAndCitiesService } from '../../dropdown-values/countries-and-cities/countries-and-cities.service';
+import { FormGroup } from '@angular/forms';
 // import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 
 @Component({
@@ -13,11 +14,11 @@ import { CountriesAndCitiesService } from '../../dropdown-values/countries-and-c
 	styleUrls: ['./talent-acquisition-filters.component.scss'],
 })
 export class TalentAcquisitionFiltersComponent implements OnInit {
+	form: FormGroup = new FormGroup({});
 	constructor(
 		private translate: TranslateService,
-		private countriesAndCitiesService: CountriesAndCitiesService,
-	) // private talentAcquisitionService: TalentAcquisitionService,
-	{}
+		private countriesAndCitiesService: CountriesAndCitiesService, // private talentAcquisitionService: TalentAcquisitionService,
+	) {}
 
 	filterSections: Filter[] = [];
 	searchTerm = '';
@@ -191,5 +192,13 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 		}
 		console.log(this.filterSections);
 		console.log(formGroupValue);
+	}
+
+	onSubmit(): void {
+		console.log(this.form.value);
+	}
+
+	queryFieldChanged(event: any): void {
+		console.log(event);
 	}
 }
