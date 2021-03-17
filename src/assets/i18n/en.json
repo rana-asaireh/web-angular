@@ -845,6 +845,7 @@
 		"delete_folder_confirmation_body": "Are you sure you want to delete this folder?",
 		"folder_deleted_successfully": "Folder deleted successfully",
 		"folder_updated_successfully": "Folder updated successfully",
-		"add": "Add"
+		"add": "Add",
+		"folder": "Folder"
 	}
 }
