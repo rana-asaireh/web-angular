@@ -836,6 +836,8 @@
         "show_cv": "Show CV",
         "add_tags": "Add Tags",
         "show_history": "Show History",
-        "add": "Add"
+        "add": "Add",
+		"country": "Country",
+		"city": "City"
     }
 }

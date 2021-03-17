@@ -5,7 +5,7 @@ import { Filter } from '@shared/models/filter';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { TranslateService } from '@ngx-translate/core';
 import { CountriesAndCitiesService } from '../../dropdown-values/countries-and-cities/countries-and-cities.service';
-import { TalentAcquisitionService } from '../services/talent-acquisition.service';
+// import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 
 @Component({
 	selector: 'hyr-talent-acquisition-filters',
@@ -16,8 +16,8 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 	constructor(
 		private translate: TranslateService,
 		private countriesAndCitiesService: CountriesAndCitiesService,
-		private talentAcquisitionService: TalentAcquisitionService,
-	) {}
+	) // private talentAcquisitionService: TalentAcquisitionService,
+	{}
 
 	filterSections: Filter[] = [];
 	searchTerm = '';
@@ -31,8 +31,8 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 			this.filterSections = [
 				{
 					type: 'accordion',
-					key: 'location',
-					title: this.translate.instant('talent_acquisition.location'),
+					key: 'country',
+					title: this.translate.instant('talent_acquisition.country'),
 					children: this.getSectionChildren(countriesList),
 				},
 				{
@@ -103,11 +103,33 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 	}
 
 	searchUpdated(event: any): void {
+		console.log(event);
 		if (event.key === 'country') {
+			// maybe remove cities?
+			this.filterSections = this.filterSections.filter(sectionObject => {
+				return !sectionObject.key.includes('city');
+			});
 			this.getCountriesList(event?.event?.control?.value).subscribe((data: any) => {
 				const filterIndex = this.getFilterItemIndex(event.key);
 				this.searchTerm = event?.event?.control?.value;
-				this.filterSections[filterIndex].children = this.talentAcquisitionService.fillDropDownOption(data.docs);
+				this.filterSections[filterIndex] = {
+					type: 'accordion',
+					key: 'country',
+					title: this.translate.instant('talent_acquisition.country'),
+					children: this.getSectionChildren(data),
+				};
+			});
+		} else if (event.key.includes('city')) {
+			const countryId = event.key.replace('city', '');
+			this.getCitiesList(countryId, event?.event?.control?.value).subscribe((data: any) => {
+				const filterIndex = this.getFilterItemIndex(event.key);
+				this.searchTerm = event?.event?.control?.value;
+				this.filterSections[filterIndex] = {
+					type: 'accordion',
+					key: 'city' + countryId,
+					title: this.translate.instant('talent_acquisition.city'),
+					children: this.getSectionChildren(data),
+				};
 			});
 		}
 	}
@@ -123,6 +145,14 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 		);
 	}
 
+	getCitiesList(countryId: string, query: string = ''): any {
+		return this.countriesAndCitiesService.getCitiesList(
+			countryId,
+			{ name: query },
+			DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+		);
+	}
+
 	getSectionChildren(list: any): any {
 		return list.docs.map((item: any) => {
 			return {
@@ -130,5 +160,36 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 				name: item.job_post,
 			};
 		});
+	}
+
+	filterChanged({ section, formGroupValue }: any): void {
+		if (section.key === 'country') {
+			const keys = Object.keys(formGroupValue.country);
+
+			this.filterSections = this.filterSections.filter(sectionObject => {
+				return !sectionObject.key.includes('city');
+			});
+
+			let i = 0;
+			for (const key of keys) {
+				if (formGroupValue.country[key]) {
+					this.getCitiesList(key).subscribe((data: any) => {
+						this.filterSections.splice(1 + i, 0, {
+							type: 'accordion',
+							key: 'city' + key,
+							title: this.translate.instant('talent_acquisition.city'),
+							children: this.getSectionChildren(data),
+						});
+						i = i + 1;
+					});
+				}
+			}
+		} else if (!formGroupValue.country) {
+			this.filterSections = this.filterSections.filter(sectionObject => {
+				return !sectionObject.key.includes('city');
+			});
+		}
+		console.log(this.filterSections);
+		console.log(formGroupValue);
 	}
 }

@@ -413,5 +413,9 @@
 		"success": "تمت العملية بنجاح",
 		"publish_job_post_confirmation_title":  "نشر الوظيفة",
 		"publish_job_post_confirmation_body": "هل أنت متأكد أنك تريد نشر هذا المنصب الوظيفي؟"
-	}
+	},
+	"talent_acquisition": {
+		"country": "الدولة",
+		"city": "المدينة"
+    }
 }
