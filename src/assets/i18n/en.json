@@ -838,6 +838,15 @@
         "show_history": "Show History",
         "add": "Add",
 		"country": "Country",
-		"city": "City"
+		"city": "City",
+		"company_name": "Company Name",
+		"enter_company_name": "Enter Company Name",
+		"sector": "Sector",
+		"functional_area": "Functional Area",
+		"experience_level": "Experience Level",
+		"current_job_type": "Current job type",
+		"current_monthly_salary": "Current Monthly Salary",
+		"expected_monthly_salary": "Expected Monthly Salary",
+		"notice_period": "Notice Period"
     }
 }

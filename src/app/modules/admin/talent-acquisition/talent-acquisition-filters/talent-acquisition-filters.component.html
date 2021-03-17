@@ -1,41 +1,8 @@
-<!-- <hyr-left-side-filter
+<hyr-left-side-filter
 	class="pr-3"
 	[searchTerm]="searchTerm"
 	[sections]="filterSections"
 	(formSubmitted)="filterFormSubmitted($event)"
 	(searchUpdated)="searchUpdated($event)"
 	(dropDownSearched)="dropDownSearched($event)"
-	(filterChanged)="filterChanged($event)"
-></hyr-left-side-filter> -->
-
-<div class="bg-white border-top border-left border-right border-bottom">
-	<form (ngSubmit)="onSubmit()" [formGroup]="form" (reset)="onSubmit()">
-		<div class="d-flex justify-content-center align-items-center p-3">
-			<hyr-search-bar [hideFilter]="true" [form]="form" (queryFieldChange)="queryFieldChanged($event)">
-			</hyr-search-bar>
-		</div>
-
-		<ngb-accordion #a="ngbAccordion" [destroyOnHide]="false">
-			<ngb-panel>
-				<ng-template ngbPanelHeader let-opened="opened">
-					<button
-						class="text-headings text-capitalize font-weight-bold d-flex align-items-center justify-content-between w-100 border-0"
-						ngbPanelToggle
-					>
-						{{ 'talent_acquisition.professional_information' | translate }}
-						<span class="material-icons" *ngIf="!opened"> add </span>
-						<span class="material-icons" *ngIf="opened"> remove </span>
-					</button>
-				</ng-template>
-				<ng-template ngbPanelContent>
-					<hyr-personal-information-filter></hyr-personal-information-filter>
-				</ng-template>
-			</ngb-panel>
-		</ngb-accordion>
-		<div class="d-flex justify-content-center w-100">
-			<hyr-button type="reset" classes="btn-outline-primary m-2" label="man_power_plan.reset"></hyr-button>
-			<hyr-button type="submit" classes="btn-primary m-2" label="man_power_plan.submit" [disabled]="!form.valid">
-			</hyr-button>
-		</div>
-	</form>
-</div>
+></hyr-left-side-filter>

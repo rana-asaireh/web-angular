@@ -16,7 +16,6 @@ import { AddToFolderModalComponent } from './stages/action-modals/add-to-folder-
 import { ShortToJobModalComponent } from './stages/action-modals/short-to-job-modal/short-to-job-modal.component';
 import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { TalentAcquisitionFiltersComponent } from './talent-acquisition-filters/talent-acquisition-filters.component';
-import { PersonalInformationFilterComponent } from './talent-acquisition-filters/personal-information-filter/personal-information-filter.component';
 
 @NgModule({
 	declarations: [
@@ -30,7 +29,6 @@ import { PersonalInformationFilterComponent } from './talent-acquisition-filters
 		AddToFolderModalComponent,
 		ShortToJobModalComponent,
 		TalentAcquisitionFiltersComponent,
-		PersonalInformationFilterComponent,
 	],
 	imports: [
 		CommonModule,

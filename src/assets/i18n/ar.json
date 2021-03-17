@@ -416,6 +416,17 @@
 	},
 	"talent_acquisition": {
 		"country": "الدولة",
-		"city": "المدينة"
+		"city": "المدينة",
+		"company_name": "اسم الشركة",
+		"enter_company_name": "أدخل اسم الشركة",
+		"sector": "القسم",
+		"functional_area": "المجال الوظيفي",
+		"experience_level": "مستوى الخبرة",
+		"current_job_type": "نوع الوظيفة الحالية",
+		"current_monthly_salary": "الراتب الشهري الحالي",
+		"expected_monthly_salary": "الراتب الشهري المتوقع",
+		"notice_period": "فترة الإشعار",
+		"years_of_experience": "سنوات الخبرة",
+		"highest_education": "أعلى تعليم"
     }
 }
