@@ -43,9 +43,11 @@ export class CountriesAndCitiesService {
 		);
 	}
 
-	deleteCountry(id: string, type: string): Observable<any> {
+	deleteCountry(id: string, type: string, restore?: boolean): Observable<any> {
 		return this.http.delete(
-			`${apiPaths.admin.dropdownValues.countries.delete.replace('{id}', id).replace('{type}', type)}`,
+			`${apiPaths.admin.dropdownValues.countries.delete
+				.replace('{id}', id)
+				.replace('{type}', type)}&_restore=${restore}`,
 		);
 	}
 
@@ -84,9 +86,11 @@ export class CountriesAndCitiesService {
 		);
 	}
 
-	deleteCity(id: string, type: string): Observable<any> {
+	deleteCity(id: string, type: string, restore?: boolean): Observable<any> {
 		return this.http.delete(
-			`${apiPaths.admin.dropdownValues.cities.delete.replace('{id}', id).replace('{type}', type)}`,
+			`${apiPaths.admin.dropdownValues.cities.delete
+				.replace('{id}', id)
+				.replace('{type}', type)}&_restore=${restore}`,
 		);
 	}
 }

@@ -13,7 +13,7 @@
 			<li *ngFor="let category of categories().controls; let catIndex = index" [ngbNavItem]="catIndex">
 				<a ngbNavLink class="text-capitalize p-0">
 					<hyr-form-input
-						[class]="'p-5'"
+						[class]="'p-1'"
 						[controlName]="'checked'"
 						[input]="categoriesList[catIndex]"
 						[fGroupName]="'category'"

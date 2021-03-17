@@ -192,6 +192,10 @@ export const apiPaths = {
 			import: `${environment.apiPath}/internal-benchmark/{fileKey}`,
 			downloadTemplate: `${environment.apiPath}/internal-benchmark/download-template`,
 		},
+		talentAcquisition: {
+			stagesList: `${environment.apiPath}/application-stages`,
+			applicantsList: `${environment.apiPath}/job-applications/{id}`,
+		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,
 			createWithFullDetails: `${environment.apiPath}/job-post/full-details`,
@@ -219,6 +223,7 @@ export const apiPaths = {
 		generalInformation: `${environment.apiPath}/job-seeker/general-information/`,
 		jobPost: environment.apiPath + '/job-post/published',
 		jobDetails: environment.apiPath + '/job-post/{id}',
+		applyForJob: environment.apiPath + '/job-applications',
 		changePassword: environment.apiPath + '/job-seeker/change-password',
 		filterJobs: environment.apiPath + '/job-post/published/?',
 	},

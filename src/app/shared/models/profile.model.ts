@@ -4,9 +4,9 @@ export interface SkillValue {
 	_id: string;
 	job_seeker: string;
 	job_post: string;
-	__v: number;
-	createdAt: Date;
-	updatedAt: Date;
+	__v?: number;
+	createdAt?: Date;
+	updatedAt?: Date;
 }
 
 export interface ProfileSkill {
@@ -21,9 +21,9 @@ export interface Language2 {
 	_id: string;
 	job_post: string;
 	job_seeker: string;
-	__v: number;
-	createdAt: Date;
-	updatedAt: Date;
+	__v?: number;
+	createdAt?: Date;
+	updatedAt?: Date;
 }
 
 export interface Language {

@@ -12,10 +12,10 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDestroy {
 	@Input() inputData: any;
 	@Input() form: FormGroup = new FormGroup({});
-	formGroup: FormGroup = new FormGroup({});
 	@Input() isStatus = false;
 	@Input() searchTerm = '';
 	@Output() filterChanged = new EventEmitter<any>();
+	formGroup: FormGroup = new FormGroup({});
 	sendDateTo = true;
 	itemLimit = 5;
 	checkboxes: Checkbox[] = [];
@@ -141,27 +141,28 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 	}
 
 	checkboxInputUpdated($event: any): void {
-		this.selectAllCheckboxes();
+		if ($event?.input?.key?.includes('selectAll')) {
+			this.checkIfWeNeedToSelectAllCheckboxes();
+		}
 		this.filterChanged.emit($event);
 	}
 
-	selectAllCheckboxes(): void {
+	checkIfWeNeedToSelectAllCheckboxes(): void {
 		const formGroupControls = this.formGroup.controls;
 		const selectAllValue = formGroupControls[this.checkboxes[0].key].value;
 		const keys = Object.keys(formGroupControls);
-		if (selectAllValue) {
-			for (const key of keys) {
-				formGroupControls[key].setValue(true);
-			}
+		for (const key of keys) {
+			// if selectAllValue = true, select, else, unselect all
+			formGroupControls[key].setValue(selectAllValue);
 		}
 	}
 
 	dateFromUpdated(event: any): void {
-		this.dateTo.validation = { min: event };
-		this.formGroup.controls.dateTo.setValidators(Validators.min(event));
-		if (this.dateToIsLessThanFrom(event, this.formGroup.controls.dateTo.value)) {
+		this.dateTo.validation = { min: event.date };
+		this.formGroup.controls.dateTo.setValidators(Validators.min(event.date));
+		if (this.dateToIsLessThanFrom(event.date, this.formGroup.controls.dateTo.value)) {
 			this.sendDateTo = false;
-			this.formGroup.controls.dateTo.setValue(event);
+			this.formGroup.controls.dateTo.setValue(event.date);
 			this.sendDateTo = true;
 		}
 		const dateFrom = 'dateFrom';

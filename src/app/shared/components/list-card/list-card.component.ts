@@ -8,6 +8,7 @@ export class ListCardComponent implements OnInit {
 	@Input() id?: any = null;
 	@Input() label: any = null;
 	@Input() canDelete = true;
+	@Input() canEdit = true;
 	@Input() deleted = false;
 	@Output() delete = new EventEmitter();
 	@Output() edit = new EventEmitter();

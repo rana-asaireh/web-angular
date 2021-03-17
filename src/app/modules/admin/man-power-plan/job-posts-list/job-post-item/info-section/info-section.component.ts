@@ -87,27 +87,19 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 
 	// preform an action on job post like: approve, publish or cancel
 	actOnJob(action: string, reason?: string): void {
-		this.jobPostListService.performAction(this.jobPost._id, action, { reason }).subscribe(
-			data => {
-				this.jobPost = data;
-				if (action === 'publish_job' || action === 'approve_job' || action === 'reject_job') {
-					this.jobPostUpdated.emit();
-				} else {
-					this.jobPostUpdated.emit(data._id);
-				}
-				this.init();
-				this.toastService.show(this.translate.instant('man_power_plan.success'), {
-					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
-			},
-			error => {
-				this.toastService.show(error?.error?.message, {
-					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
-			},
-		);
+		this.jobPostListService.performAction(this.jobPost._id, action, { reason }).subscribe(data => {
+			this.jobPost = data;
+			if (action === 'publish_job' || action === 'approve_job' || action === 'reject_job') {
+				this.jobPostUpdated.emit();
+			} else {
+				this.jobPostUpdated.emit(data._id);
+			}
+			this.init();
+			this.toastService.show(this.translate.instant('man_power_plan.success'), {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+		});
 	}
 
 	showDetails(): void {
@@ -121,6 +113,8 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 			this.openReasonForRejectionModal();
 		} else if (action.key === 'approve_job') {
 			this.approveJob(action.key);
+		} else if (action.key === 'publish_job') {
+			this.publishJob(action.key);
 		} else {
 			this.actOnJob(action.key);
 		}
@@ -156,6 +150,22 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		modalReference.result
 			.then(() => {
 				// approve job
+				this.actOnJob(action);
+			})
+			.catch(() => {});
+	}
+
+	publishJob(action: string): void {
+		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
+		modalReference.componentInstance.header = this.translate.instant(
+			'man_power_plan.publish_job_post_confirmation_title',
+		);
+		modalReference.componentInstance.body = this.translate.instant(
+			'man_power_plan.publish_job_post_confirmation_body',
+		);
+		modalReference.result
+			.then(() => {
+				// publish job
 				this.actOnJob(action);
 			})
 			.catch(() => {});

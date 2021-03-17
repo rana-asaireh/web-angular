@@ -1,9 +1,10 @@
 <div
-	[ngClass]="[input.config?.multiple ? 'multi' : 'single', input.config?.classes]"
+	class="position-relative"
+	[ngClass]="[input.config?.multiple ? 'multi' : 'single', input.config?.classes || '']"
 	(mouseenter)="showDeleteIcon = true"
 	(mouseleave)="showDeleteIcon = false"
 >
-	<div class="row flex-row mx-0 position-relative">
+	<div class="row flex-row mx-0">
 		<ngx-awesome-uploader
 			#uploader
 			[adapter]="adapter"

@@ -27,17 +27,33 @@
 					<div
 						class="w-100 d-flex position-absolute user-actions justify-content-md-end justify-content-sm-start align-items-start"
 					>
-						<button (click)="onEdit(benefit)" class="btn btn-edit p-0 bg-white mr-1 primary-border">
-							<span class="px-2 py-2 material-icons fs-16"> create </span>
-						</button>
-						<button (click)="onDelete(benefit)" class="btn btn-delete p-0 bg-white primary-border">
-							<span class="px-2 py-2 material-icons fs-16">delete</span>
-						</button>
+						<div class="d-flex align-items-center" *ngIf="benefit[type + '_enabled']">
+							<hyr-button
+								(clicked)="onEdit(benefit)"
+								classes="btn-edit p-1 mt-1  mr-1 primary-border"
+								icon="create"
+							>
+								<span class="p-2 material-icons fs-16"> create </span>
+							</hyr-button>
+							<hyr-button
+								(clicked)="onDelete(benefit)"
+								classes="btn-delete p-1 mt-1 mr-1  primary-border"
+								icon="delete"
+							>
+							</hyr-button>
+						</div>
+						<hyr-button
+							*ngIf="!benefit[type + '_enabled']"
+							(clicked)="onDelete(benefit)"
+							classes="btn-delete p-1 mt-1 mr-1  primary-border"
+							icon="restore"
+						>
+						</hyr-button>
 					</div>
 					<div class="image-container mb-3" *ngIf="benefit.icon && !benefit.imageLoadError">
 						<img
 							[src]="apiPaths.files.getFile.replace('{file_key}', benefit.icon)"
-							alt=""
+							[alt]="benefit.icon"
 							(error)="benefit.imageLoadError = true"
 						/>
 					</div>

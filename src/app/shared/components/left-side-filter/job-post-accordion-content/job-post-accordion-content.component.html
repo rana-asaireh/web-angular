@@ -1,13 +1,9 @@
 <div *ngIf="inputData.isDateRange; else elseBlock">
 	<div class="my-2">
-		<hyr-form-input
-			[input]="dateFrom"
-			[form]="formGroup"
-			(datepickerUpdated)="dateFromUpdated($event)"
-		></hyr-form-input>
+		<hyr-form-input [input]="dateFrom" [form]="formGroup" (dateUpdated)="dateFromUpdated($event)"></hyr-form-input>
 	</div>
 	<div class="my-2">
-		<hyr-form-input [input]="dateTo" [form]="formGroup" (datepickerUpdated)="dateToUpdated()"></hyr-form-input>
+		<hyr-form-input [input]="dateTo" [form]="formGroup" (dateUpdated)="dateToUpdated()"></hyr-form-input>
 	</div>
 </div>
 <ng-template #elseBlock>

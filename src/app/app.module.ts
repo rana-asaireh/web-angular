@@ -18,6 +18,7 @@ import { SharedModule } from '@shared/shared.module';
 import { LoadingBarHttpClientModule } from '@ngx-loading-bar/http-client';
 import { LoadingBarRouterModule } from '@ngx-loading-bar/router';
 import { LOADING_BAR_CONFIG } from '@ngx-loading-bar/core';
+import { ErrorsInterceptor } from '@shared/interceptors/errors.interceptor';
 
 registerLocaleData(ar);
 registerLocaleData(en);
@@ -26,7 +27,10 @@ registerLocaleData(en);
 export function appInit(appConfigService: AppConfigService): any {
 	return () => appConfigService.loadTheme();
 }
-const interceptors = [{ provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true }];
+const interceptors = [
+	{ provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true },
+	{ provide: HTTP_INTERCEPTORS, useClass: ErrorsInterceptor, multi: true },
+];
 
 @NgModule({
 	declarations: [AppComponent],

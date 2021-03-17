@@ -28,6 +28,7 @@ export class RolesListComponent implements OnInit {
 	alertType = ALERT_TYPES.SUCCESS;
 	canDelete = false;
 	loaded = false;
+	canEdit = false;
 
 	constructor(
 		private rolesService: RolesService,
@@ -39,6 +40,7 @@ export class RolesListComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_DELETE);
+		this.canEdit = this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_UPDATE);
 		this.rolesService.get({}).subscribe(
 			roles => {
 				this.loaded = true;

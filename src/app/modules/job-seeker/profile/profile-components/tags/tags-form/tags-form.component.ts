@@ -1,5 +1,5 @@
 import { Tag } from '@shared/models/profile.model';
-import { TagsService } from './../services/tags.service';
+import { TagsService } from '../services/tags.service';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
@@ -47,6 +47,8 @@ export class TagsFormComponent implements OnInit {
 			});
 		});
 		this.ref.detectChanges();
-		this.formGroup.get('tags')?.patchValue(this.sectionData.value.map((item: any) => item.name));
+		if (this.sectionData?.value) {
+			this.formGroup.get('tags')?.patchValue(this.sectionData.value.map((item: any) => item.name));
+		}
 	}
 }
