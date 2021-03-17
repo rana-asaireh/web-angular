@@ -1,7 +1,10 @@
+@import '../../../styles/variables.scss';
+@import 'node_modules/bootstrap/scss/mixins/_breakpoints.scss';
+
 .search-button {
 	width: 100%;
 }
-@media only screen and (min-width: 480px) {
+@include media-breakpoint-up('sm') {
 	.search-button {
 		width: auto;
 	}
