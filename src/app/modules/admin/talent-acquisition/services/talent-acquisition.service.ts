@@ -57,9 +57,13 @@ export class TalentAcquisitionService {
 		});
 	}
 
-	getAllFolders(options: any): Observable<any> {
+	getFolders(options: any = {}): Observable<any> {
 		return this.http
-			.get(`${apiPaths.admin.talentAcquisition.foldersList}?page=${options.page}&limit=${options.limit}`)
+			.get(
+				`${apiPaths.admin.talentAcquisition.foldersList}
+				?${options.page ? 'page=' + options.page : ''}
+			    &${options.limit ? 'limit=' + options.limit : ''}`,
+			)
 			.pipe(
 				map((data: any) => {
 					return data;
@@ -67,8 +71,8 @@ export class TalentAcquisitionService {
 			);
 	}
 
-	createFolder(body: any): Observable<any> {
-		return this.http.post(apiPaths.admin.talentAcquisition.foldersList, body).pipe(
+	createFolder(folder: { name: string }): Observable<any> {
+		return this.http.post(apiPaths.admin.talentAcquisition.foldersList, folder).pipe(
 			map((data: any) => {
 				return data;
 			}),

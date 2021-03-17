@@ -159,7 +159,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 
 	getAllFolders(page?: number): void {
 		const pageToSend = page ? page : 1;
-		this.talentAcquisitionService.getAllFolders({ page: pageToSend, limit: 3 }).subscribe(data => {
+		this.talentAcquisitionService.getFolders({ page: pageToSend, limit: 3 }).subscribe(data => {
 			this.folderList = data;
 		});
 	}

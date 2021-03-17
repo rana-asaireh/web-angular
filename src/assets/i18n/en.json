@@ -846,6 +846,8 @@
 		"folder_deleted_successfully": "Folder deleted successfully",
 		"folder_updated_successfully": "Folder updated successfully",
 		"add": "Add",
-		"folder": "Folder"
+		"folder": "Folder",
+		"folders": "Folder",
+		"create_new": "Create New"
 	}
 }

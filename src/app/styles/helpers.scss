@@ -138,3 +138,16 @@ ngb-pagination {
 		width: auto !important;
 	}
 }
+
+.folder {
+	height: 40px;
+	width: 65px;
+	border-radius: 0;
+	background-color: $light-blue;
+}
+
+.folder-head {
+	width: 30px;
+	height: 6px;
+	background-color: $primary;
+}
