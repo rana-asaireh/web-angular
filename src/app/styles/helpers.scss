@@ -89,10 +89,16 @@ ngb-pagination {
 	justify-content: space-between;
 	background: $page-heading-bg-color;
 	color: var(--headings);
+	font-weight: 500;
 	width: 100%;
-	font-size: 17px;
-	padding: 1.5rem;
+	font-size: 20px;
+	@extend .p-4;
 	border-bottom: $border;
+}
+@include media-breakpoint-down('sm') {
+	.page-head {
+		display: block;
+	}
 }
 
 /* opacity */
@@ -136,4 +142,17 @@ ngb-pagination {
 	.w-sm-auto {
 		width: auto !important;
 	}
+}
+
+.folder {
+	height: 40px;
+	width: 65px;
+	border-radius: 0;
+	background-color: $light-blue;
+}
+
+.folder-head {
+	width: 30px;
+	height: 6px;
+	background-color: $primary;
 }

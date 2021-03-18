@@ -1,7 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms';
-import { NgbAccordionModule } from '@ng-bootstrap/ng-bootstrap';
 import { TalentAcquisitionRoutingModule } from './talent-acquisition-routing.module';
 import { StagesComponent } from './stages/stages.component';
 import { StagesListComponent } from './stages/stages-list/stages-list.component';
@@ -16,6 +15,7 @@ import { AddToFolderModalComponent } from './stages/action-modals/add-to-folder-
 import { ShortToJobModalComponent } from './stages/action-modals/short-to-job-modal/short-to-job-modal.component';
 import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { TalentAcquisitionFiltersComponent } from './talent-acquisition-filters/talent-acquisition-filters.component';
+import { FoldersComponent } from './folders/folders.component';
 import { CandidateSearchPageComponent } from './candidate-search-page/candidate-search-page.component';
 import { CandidateCardComponent } from './candidate-search-page/candidate-card/candidate-card.component';
 import { JobApplicantLookingStatusComponent } from './candidate-search-page/job-applicant-looking-status/job-applicant-looking-status.component';
@@ -35,6 +35,7 @@ import { JobApplicantLookingStatusComponent } from './candidate-search-page/job-
 		CandidateSearchPageComponent,
 		CandidateCardComponent,
 		JobApplicantLookingStatusComponent,
+		FoldersComponent,
 	],
 	imports: [
 		CommonModule,
@@ -42,9 +43,7 @@ import { JobApplicantLookingStatusComponent } from './candidate-search-page/job-
 		SharedModule,
 		JobSeekerModule,
 		NgbTooltipModule,
-		NgbAccordionModule,
 		ReactiveFormsModule,
 	],
-	exports: [NgbAccordionModule],
 })
 export class TalentAcquisitionModule {}
