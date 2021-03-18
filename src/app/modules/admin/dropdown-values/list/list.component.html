@@ -1,6 +1,6 @@
 <div class="w-100 h-100 bg-white">
 	<div class="page-head">
-		<h2 class="fs-20 text-capitalize m-0">
+		<h2 class="fs-20 text-capitalize mb-2 mb-md-0">
 			{{ title | translate }}
 		</h2>
 		<hyr-button
@@ -15,7 +15,7 @@
 		<div
 			class="item-list-container-header rounded-bottom my-2 d-flex flex-column flex-md-row justify-content-between align-items-center"
 		>
-			<div class="d-flex flex-column flex-md-row">
+			<div class="d-flex flex-column flex-md-row w-100 w-sm-auto">
 				<hyr-search-bar
 					class="mt-1 mr-1"
 					(formSubmitted)="submitSearch($event)"
@@ -35,6 +35,8 @@
 					[id]="item._id"
 					(delete)="onDelete(item)"
 					(edit)="onEdit(item)"
+					[canEdit]="item[type + '_enabled']"
+					[deleted]="!item[type + '_enabled']"
 				></hyr-list-card>
 			</div>
 		</div>
@@ -44,25 +46,27 @@
 					class="flex-column align-items-start row dnd-list"
 					[dndDropzone]
 					[dndHorizontal]="false"
-					[dndEffectAllowed]="'move'"
+					dndEffectAllowed="move"
 					(dndDrop)="onDrop($event, list.docs)"
 				>
 					<div dndPlaceholderRef class="dnd-placeholder bg-body w-100"></div>
 					<div
 						class="d-flex align-items-center w-100"
-						*ngFor="let educationLevel of list.docs; index as i"
-						[dndEffectAllowed]="'move'"
-						[dndDraggable]="educationLevel"
-						(dndMoved)="onDragged(educationLevel, list.docs, 'move')"
-						(dndCanceled)="onDragged(educationLevel, list.docs, 'none')"
+						*ngFor="let item of list.docs; index as i"
+						dndEffectAllowed="move"
+						[dndDraggable]="item"
+						(dndMoved)="onDragged(item, list.docs, 'move')"
+						(dndCanceled)="onDragged(item, list.docs, 'none')"
 					>
 						<span>{{ i + 1 }}</span>
 						<span class="material-icons mx-1 cursor-move"> drag_indicator </span>
 						<hyr-list-card
-							[label]="educationLevel[type]"
-							[id]="educationLevel._id"
-							(delete)="onDelete(educationLevel)"
-							(edit)="onEdit(educationLevel)"
+							[label]="item[type]"
+							[id]="item._id"
+							(delete)="onDelete(item)"
+							(edit)="onEdit(item)"
+							[canEdit]="item[type + '_enabled']"
+							[deleted]="!item[type + '_enabled']"
 							class="d-flex flex-grow-1"
 						></hyr-list-card>
 					</div>

@@ -1,7 +1,7 @@
 <div class="bg-white" *ngIf="organizationList">
 	<div
-		*ngIf="!organizationList.docs.length && !searchQuery.name"
-		class="d-flex flex-column align-items-center justify-content-center h-100 text-center text-capitalize"
+		*ngIf="!organizationList.docs.length && !searchFilter.query"
+		class="d-flex flex-column align-items-center justify-content-center h-100 text-capitalize"
 	>
 		<div class="fs-24 mb-5 font-weight-bold text-headings">
 			{{ 'settings.org_structure.select_type_of_org' | translate }}
@@ -14,18 +14,20 @@
 			></hyr-box-card>
 		</div>
 	</div>
-	<div *ngIf="organizationList.docs.length || searchQuery.name" class="h-100 d-flex flex-column">
-		<div class="page-head">
-			<h2 class="fs-20 text-headings m-0">{{ 'settings.org_structure.project_based_structure' | translate }}</h2>
+	<div *ngIf="organizationList.docs.length" class="h-100 d-flex flex-column">
+		<div class="page-head d-block d-md-flex">
+			<h2 class="fs-20 text-headings mb-2 mb-md-0">
+				{{ 'settings.org_structure.project_based_structure' | translate }}
+			</h2>
 			<div class="d-flex flex-column flex-md-row">
 				<hyr-search-bar
 					class="mr-1"
 					[isLoading]="false"
-					[hideFilter]="true"
 					(formSubmitted)="submitSearch($event)"
+					[filter]="searchFilter.filter"
 				></hyr-search-bar>
 				<hyr-button
-					classes="btn-primary"
+					classes="btn-primary mt-2 mt-md-0"
 					routerLink="./create"
 					label="settings.org_structure.create_new_org_structure"
 					*ngIf="canCreate"
@@ -44,7 +46,7 @@
 						<hyr-arrow-stepper class="w-100" [steps]="orgItem.levels"></hyr-arrow-stepper>
 					</div>
 					<div class="d-flex flex-row col-md-3 justify-content-md-end mt-3 mt-md-0">
-						<div class="mx-1" *ngIf="canEdit">
+						<div class="mx-1" *ngIf="canEdit && !orgItem.deleted">
 							<hyr-button
 								icon="create"
 								(clicked)="onEdit(orgItem._id)"
@@ -52,15 +54,15 @@
 							>
 							</hyr-button>
 						</div>
-						<div class="mx-1" *ngIf="canDelete">
+						<div class="mx-1" *ngIf="canDelete && !orgItem.deleted">
 							<hyr-button
 								icon="delete"
-								(clicked)="onDelete(orgItem._id, orgItem.name)"
+								(clicked)="deleteModal(orgItem)"
 								classes="w-100 fs-12 px-2 light-shadow text-danger primary-border"
 							>
 							</hyr-button>
 						</div>
-						<div class="mx-1">
+						<div class="mx-1" *ngIf="!orgItem.deleted">
 							<hyr-button
 								font="icomoon-org-view"
 								classes="w-100 fs-14 px-1 light-shadow text-primary"

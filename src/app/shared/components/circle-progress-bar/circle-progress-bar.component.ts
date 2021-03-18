@@ -1,0 +1,47 @@
+import { AfterViewInit, Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
+
+@Component({
+	selector: 'hyr-circle-progress-bar',
+	templateUrl: './circle-progress-bar.component.html',
+	styleUrls: ['./circle-progress-bar.component.scss'],
+})
+export class CircleProgressBarComponent implements OnInit, AfterViewInit {
+	constructor() {}
+
+	@Input() size = 'md';
+	@Input() value = 0;
+	@Input() color = '';
+	@ViewChild('canvas', { read: ElementRef }) canvas!: ElementRef;
+
+	ngOnInit(): void {}
+
+	ngAfterViewInit(): void {
+		this.drawBar();
+	}
+
+	drawBar(): void {
+		const canvas = this.canvas.nativeElement;
+		const context = canvas.getContext('2d');
+		const posX = canvas.width / 2;
+		const posY = canvas.height / 2;
+		const radius = this.size === 'md' ? 40 : 80;
+		const color = this.color
+			? this.color
+			: getComputedStyle(document.documentElement).getPropertyValue('--primary');
+		context.lineCap = 'round';
+		context.clearRect(0, 0, canvas.width, canvas.height);
+
+		// draw main canvas circle
+		context.beginPath();
+		context.arc(posX, posY, radius, (Math.PI / 180) * 270, (Math.PI / 180) * (270 + 360));
+		context.strokeStyle = '#b1b1b1';
+		context.lineWidth = '4';
+		context.stroke();
+
+		// draw colored canvas value
+		context.beginPath();
+		context.strokeStyle = color;
+		context.arc(posX, posY, radius, (Math.PI / 180) * 270, (Math.PI / 180) * (270 + 3.6 * this.value));
+		context.stroke();
+	}
+}

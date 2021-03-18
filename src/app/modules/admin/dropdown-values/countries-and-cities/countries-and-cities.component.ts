@@ -255,29 +255,35 @@ export class CountriesAndCitiesComponent implements OnInit {
 	onDeleteCountry(item: any): void {
 		this.dropdownValuesPopupService
 			.openDeleteConfirmation(
-				this.translate.instant('Delete'),
-				this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_delete'),
+				item[this.type + '_enabled'] ? this.translate.instant('Delete') : this.translate.instant('Restore'),
+				item[this.type + '_enabled']
+					? this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_delete')
+					: this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_restore'),
 			)
 			.result.then(() => {
-				this.countriesAndCitiesService.deleteCountry(item._id, this.type).subscribe(
-					() => {
-						this.toastService.show(
-							this.translate.instant('settings.dropdown_values.deleted_successfully'),
-							{
-								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
-							},
-						);
-						this.selectedCountry = null;
-						this.loadCountries();
-					},
-					() => {
-						this.loading = false;
-					},
-					() => {
-						this.loading = false;
-					},
-				);
+				this.countriesAndCitiesService
+					.deleteCountry(item._id, this.type, !item[this.type + '_enabled'])
+					.subscribe(
+						() => {
+							this.toastService.show(
+								item[this.type + '_enabled']
+									? this.translate.instant('settings.dropdown_values.deleted_successfully')
+									: this.translate.instant('settings.dropdown_values.restored_successfully'),
+								{
+									classname: 'bg-success text-light',
+									delay: TOAST_DEFAULT_DELAY,
+								},
+							);
+							this.selectedCountry = null;
+							this.loadCountries();
+						},
+						() => {
+							this.loading = false;
+						},
+						() => {
+							this.loading = false;
+						},
+					);
 			});
 	}
 	createNewCity(): void {
@@ -388,21 +394,33 @@ export class CountriesAndCitiesComponent implements OnInit {
 	onDeleteCity(item: any): void {
 		this.dropdownValuesPopupService
 			.openDeleteConfirmation(
-				this.translate.instant('Delete'),
-				this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_delete'),
+				item[this.type + '_enabled'] ? this.translate.instant('Delete') : this.translate.instant('Restore'),
+				item[this.type + '_enabled']
+					? this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_delete')
+					: this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_restore'),
 			)
 			.result.then(
 				() => {
 					let observable;
 					if (this.isUniversity) {
-						observable = this.universitiesService.deleteUniversity(item._id, this.type);
+						observable = this.universitiesService.deleteUniversity(
+							item._id,
+							this.type,
+							!item[this.type + '_enabled'],
+						);
 					} else {
-						observable = this.countriesAndCitiesService.deleteCity(item._id, this.type);
+						observable = this.countriesAndCitiesService.deleteCity(
+							item._id,
+							this.type,
+							!item[this.type + '_enabled'],
+						);
 					}
 					observable.subscribe(
 						() => {
 							this.toastService.show(
-								this.translate.instant('settings.dropdown_values.deleted_successfully'),
+								item[this.type + '_enabled']
+									? this.translate.instant('settings.dropdown_values.deleted_successfully')
+									: this.translate.instant('settings.dropdown_values.restored_successfully'),
 								{
 									classname: 'bg-success text-light',
 									delay: TOAST_DEFAULT_DELAY,

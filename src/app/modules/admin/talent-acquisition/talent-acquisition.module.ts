@@ -16,6 +16,18 @@ import { HiringProcessSubStageComponent } from './application-page/application-s
 import { ProcessLogsSubStageComponent } from './application-page/application-sub-stages/process-logs-sub-stage/process-logs-sub-stage.component';
 import { TeamFeedsSubStageComponent } from './application-page/application-sub-stages/team-feeds-sub-stage/team-feeds-sub-stage.component';
 import { RatingSubStageComponent } from './application-page/application-sub-stages/rating-sub-stage/rating-sub-stage.component';
+import { ApplicantCardComponent } from './stages/applicant-card/applicant-card.component';
+import { ApplicantActionsListComponent } from './stages/applicant-card/applicant-actions-list/applicant-actions-list.component';
+import { RatingModalComponent } from './stages/action-modals/rating-modal/rating-modal.component';
+import { ProfileVideoModalComponent } from './stages/action-modals/profile-video-modal/profile-video-modal.component';
+import { TagsModalComponent } from './stages/action-modals/tags-modal/tags-modal.component';
+import { AddToFolderModalComponent } from './stages/action-modals/add-to-folder-modal/add-to-folder-modal.component';
+import { ShortToJobModalComponent } from './stages/action-modals/short-to-job-modal/short-to-job-modal.component';
+import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
+import { ReactiveFormsModule } from '@angular/forms';
+import { TalentAcquisitionFiltersComponent } from './talent-acquisition-filters/talent-acquisition-filters.component';
+import { FoldersComponent } from './folders/folders.component';
+import { ApplicantMainInfoComponent } from './components/applicant-main-info/applicant-main-info.component';
 
 @NgModule({
 	declarations: [
@@ -30,7 +42,25 @@ import { RatingSubStageComponent } from './application-page/application-sub-stag
 		ProcessLogsSubStageComponent,
 		TeamFeedsSubStageComponent,
 		RatingSubStageComponent,
+		ApplicantCardComponent,
+		ApplicantActionsListComponent,
+		RatingModalComponent,
+		ProfileVideoModalComponent,
+		TagsModalComponent,
+		AddToFolderModalComponent,
+		ShortToJobModalComponent,
+		TalentAcquisitionFiltersComponent,
+		FoldersComponent,
+		ApplicantMainInfoComponent,
 	],
-	imports: [CommonModule, TalentAcquisitionRoutingModule, SharedModule, JobSeekerModule, NgbModule],
+	imports: [
+		CommonModule,
+		TalentAcquisitionRoutingModule,
+		SharedModule,
+		JobSeekerModule,
+		NgbModule,
+		NgbTooltipModule,
+		ReactiveFormsModule,
+	],
 })
 export class TalentAcquisitionModule {}

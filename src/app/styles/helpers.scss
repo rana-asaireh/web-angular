@@ -1,5 +1,6 @@
 @import 'variables';
 @import 'custom-scrollbar.scss';
+@import 'node_modules/bootstrap/scss/mixins/_breakpoints.scss';
 
 /* Font sizes */
 @for $i from 8 to 66 {
@@ -23,6 +24,9 @@
 }
 .primary-border {
 	border: $border;
+}
+.primary-border-color {
+	border-color: $primary;
 }
 .primary-radius {
 	border-radius: 4px;
@@ -89,11 +93,16 @@ ngb-pagination {
 	justify-content: space-between;
 	background: $page-heading-bg-color;
 	color: var(--headings);
-	font-weight: bold;
+	font-weight: 500;
 	width: 100%;
-	font-size: 17px;
-	@extend .p-4;
+	font-size: 20px;
+	padding: 1.5rem;
 	border-bottom: $border;
+}
+@include media-breakpoint-down('sm') {
+	.page-head {
+		display: block;
+	}
 }
 
 /* opacity */
@@ -131,4 +140,23 @@ ngb-pagination {
 	min-height: 350px;
 	font-weight: bold;
 	font-size: 18px;
+}
+
+@include media-breakpoint-up('md') {
+	.w-sm-auto {
+		width: auto !important;
+	}
+}
+
+.folder {
+	height: 40px;
+	width: 65px;
+	border-radius: 0;
+	background-color: $light-blue;
+}
+
+.folder-head {
+	width: 30px;
+	height: 6px;
+	background-color: $primary;
 }

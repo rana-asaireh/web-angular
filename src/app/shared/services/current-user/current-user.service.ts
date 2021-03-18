@@ -84,7 +84,8 @@ export class CurrentUserService {
 
 	/**
 	 * Set user data based where its add [local storage, session storage]
-	 */ setUserData(userData: any, rememberUser: boolean | string): void {
+	 */
+	setUserData(userData: any, rememberUser: boolean | string): void {
 		this.localStorageService.removeLocalStorageItem('user');
 		this.localStorageService.removeSessionStorageItem('user');
 
@@ -148,5 +149,21 @@ export class CurrentUserService {
 	logoutAndRedirect(): void {
 		this.removeUserData();
 		this.router.navigateByUrl('/auth');
+		window.location = window.location;
+	}
+
+	// this should load from backend = user profile, to be implemented later, for now direct admins to users list
+	getUserDefaultPage(): string {
+		switch (this.getUserType()) {
+			case 'Admin':
+				return '/admin/man-power-plan';
+			case 'Jobseeker':
+				if (this.isProfileCompleted()) {
+					return '/job-seeker/profile';
+				} else {
+					return '/job-seeker';
+				}
+		}
+		return '';
 	}
 }

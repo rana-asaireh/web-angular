@@ -10,9 +10,7 @@
 			*ngIf="editable"
 		></hyr-button>
 	</div>
-	<div class="card-body d-flex" *ngIf="fields.tags && fields.tags.length">
-		<div *ngFor="let tag of fields.tags">
-			<hyr-tags-item [tag]="tag"></hyr-tags-item>
-		</div>
+	<div class="card-body" *ngIf="fields?.tags && fields?.tags?.length">
+		<hyr-tags-content [tags]="fields?.tags"></hyr-tags-content>
 	</div>
 </div>

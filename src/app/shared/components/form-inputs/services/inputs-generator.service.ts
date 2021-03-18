@@ -1,11 +1,11 @@
 import { InputBase } from '../input-base';
-import { AbstractControl, FormControl, FormGroup, ValidationErrors, Validators } from '@angular/forms';
+import { AbstractControl, FormControl, FormGroup, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 import { Injectable } from '@angular/core';
 
 @Injectable({ providedIn: 'root' })
 export class InputsGeneratorService extends InputBase<string> {
 	generateFormControl(input: InputBase<any>): FormControl {
-		const validators = [];
+		const validators: ValidatorFn[] = [];
 
 		if (input?.validation?.required) {
 			validators.push(Validators.required);
@@ -24,6 +24,12 @@ export class InputsGeneratorService extends InputBase<string> {
 		}
 		// push string limit validator and no spaces only validator
 		validators.push(this.noSpacesOnly);
+
+		// here we can add custom validators
+		if (input.validation?.custom) {
+			validators.push(...(Object.values(input.validation?.custom) as ValidatorFn[]));
+		}
+
 		return new FormControl(input?.value || '', validators);
 	}
 

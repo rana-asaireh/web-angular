@@ -1,12 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { Stage } from '@shared/models/stage';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
-import { combineLatest, of } from 'rxjs';
-import { catchError } from 'rxjs/operators';
-import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
-import { TranslateService } from '@ngx-translate/core';
-import { CountriesAndCitiesService } from '../../dropdown-values/countries-and-cities/countries-and-cities.service';
-import { Filter } from '@shared/models/filter';
+import { FormGroup } from '@angular/forms';
+import { ActivatedRoute, ParamMap } from '@angular/router';
+import { getPaginationInitials } from '@shared/constants';
+import { Pagination } from '@shared/models/pagination.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { Applicants } from '@shared/models/applicant';
 
 @Component({
 	selector: 'hyr-stages',
@@ -16,128 +16,61 @@ import { Filter } from '@shared/models/filter';
 export class StagesComponent implements OnInit {
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
-		private translate: TranslateService,
-		private countriesAndCitiesService: CountriesAndCitiesService,
+		private route: ActivatedRoute,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	stagesList: Stage[] = [];
-	filterSections: Filter[] = [];
-	searchTerm = '';
+	applicantsList!: Applicants;
+	jobId = '';
+	formGroup: FormGroup = new FormGroup({});
+	pagination: Pagination = getPaginationInitials();
+	activeStage: string | undefined;
+	defaultCurrency = '';
 
 	ngOnInit(): void {
-		this.getStagesList();
-		this.loadFiltersData();
+		this.route.paramMap.subscribe((params: ParamMap) => {
+			this.jobId = params.get('jobId') as string;
+			this.getStagesList(this.jobId);
+			this.getApplicantsList(this.jobId);
+		});
+		this.getWebsiteSettings();
 	}
 
-	getStagesList(): void {
-		this.talentAcquisitionService.getStagesList().subscribe((data: Stage[]) => {
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.getWebsiteSettings().subscribe((settings: any) => {
+			this.defaultCurrency = settings.default_currency;
+		});
+	}
+
+	getStagesList(jobId: string): void {
+		this.talentAcquisitionService.getStagesList(jobId).subscribe((data: Stage[]) => {
 			this.stagesList = data;
 		});
 	}
 
-	loadFiltersData(): void {
-		combineLatest([this.getCountriesList().pipe(catchError(error => of(error)))]).subscribe(([countriesList]) => {
-			this.filterSections = [
-				{
-					type: 'accordion',
-					key: 'location',
-					title: this.translate.instant('talent_acquisition.location'),
-					children: this.getSectionChildren(countriesList),
-				},
-				{
-					type: 'dropdown',
-					key: 'experience_level',
-					title: this.translate.instant('talent_acquisition.professional_information'),
-					children: [],
-				},
-				{
-					type: 'dropdown',
-					key: 'educational_information',
-					title: this.translate.instant('talent_acquisition.educational_information'),
-					children: [],
-				},
-				{
-					type: 'dropdown',
-					key: 'demographically_information',
-					title: this.translate.instant('talent_acquisition.demographically_information'),
-					children: [],
-				},
-				{
-					type: 'dropdown',
-					key: 'personal_information',
-					title: this.translate.instant('talent_acquisition.personal_information'),
-					children: [],
-				},
-				{
-					type: 'dropdown',
-					key: 'other_information',
-					title: this.translate.instant('talent_acquisition.other_information'),
-					children: [],
-				},
-				{
-					type: 'dropdown',
-					key: 'uploaded_by',
-					title: this.translate.instant('talent_acquisition.uploaded_by'),
-					children: [],
-				},
-			];
+	stageSelected(stage: Stage): void {
+		this.activeStage = stage._id;
+		this.getApplicantsList(this.jobId, this.activeStage);
+	}
+
+	getApplicantsList(jobId: string, stageId: string = '', page: number = 1): void {
+		this.talentAcquisitionService.getApplicantsList(jobId, stageId, page).subscribe((data: any) => {
+			this.applicantsList = data as Applicants;
+			this.setPagination(1, data.totalDocs, data.limit);
 		});
 	}
 
-	filterFormSubmitted(filtersData: any[]): void {
-		let params = '';
-
-		// generate query string
-		for (const key of Object.keys(filtersData)) {
-			if (key === 'country' || key === 'city' || key === 'sector') {
-				Object.keys(filtersData[key])
-					.filter(k => filtersData[key][k] === true)
-					.map(filter => {
-						if (filter) {
-							params += `${key}=${filter}&`;
-						}
-					});
-			} else if (filtersData[key]) {
-				params += `${key}=${filtersData[key]}&`;
-			}
-		}
-
-		params = params.replace('query', 'title');
-	}
-
-	getFilterItemIndex(key: string): number {
-		return this.filterSections.findIndex((filter: Filter) => {
-			return filter?.key === key;
-		});
-	}
-
-	searchUpdated(event: any): void {
-		if (event.key === 'country') {
-			this.getCountriesList(event?.event?.control?.value).subscribe((data: any) => {
-				const filterIndex = this.getFilterItemIndex(event.key);
-				this.searchTerm = event?.event?.control?.value;
-				this.filterSections[filterIndex].children = this.talentAcquisitionService.fillDropDownOption(data.docs);
-			});
+	setPagination(page: number = 1, collectionSize: number, pageSize: number): void {
+		if (this.pagination) {
+			this.pagination.page = page;
+			this.pagination.collectionSize = collectionSize;
+			this.pagination.pageSize = pageSize;
 		}
 	}
 
-	dropDownSearched(event: any): void {
-		this.searchTerm = event?.event?.data?.term;
-	}
-
-	getCountriesList(query: string = ''): any {
-		return this.countriesAndCitiesService.getCountriesList(
-			{ name: query },
-			DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
-		);
-	}
-
-	getSectionChildren(list: any): any {
-		return list.docs.map((item: any) => {
-			return {
-				id: item._id,
-				name: item.job_post,
-			};
-		});
+	changePage(page: any): void {
+		this.setPagination(page, this.pagination.collectionSize, this.pagination.pageSize);
+		this.getApplicantsList(this.jobId, this.activeStage, page);
 	}
 }

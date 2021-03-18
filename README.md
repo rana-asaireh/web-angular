@@ -249,6 +249,46 @@ List of main shared components:
 13. header.
 14. footer.
 15. logo.
+16. rating
+17. slider-range
+
+### Slider range
+
+you can use it to get range value
+
+#### use
+
+```
+<hyr-slider-range></hyr-slider-range>
+```
+
+#### inputs
+
+1. **min** default = 0
+2. **max** default = 10000
+3. **step** default = 1
+
+#### Output event
+
+    changed{from, to}
+
+### Rating
+
+rating stars could be used as the following example to show 2 of 5 stars rating:
+
+```
+<hyr-rating [rate]="2"></hyr-rating>
+```
+
+the component has the following inputs:
+
+-   rate(number): number of selected stars
+-   readonly(boolean): default true, for not selectable stars
+-   max(number): default 5, to specify number of stars
+
+as the component has the following output:
+
+-   rateChanged: emits the number of selected stars
 
 ### Spinner
 

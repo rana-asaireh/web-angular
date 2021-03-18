@@ -195,9 +195,12 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 	}
 
 	// update cities list on country change
-	countryChanged(event: any): void {
+	countryChanged(event: any, educationIndex: number = 0): void {
 		this.selectedCountryId = event.id;
 		if (this.selectedCountryId) {
+			// reset cities and universities
+			this.educationFormGroup(educationIndex).controls.city.patchValue([]);
+			this.educationFormGroup(educationIndex).controls.university_or_school.patchValue([]);
 			this.getCitiesList();
 			this.getUniversitiesList();
 		}

@@ -1,17 +1,8 @@
-export interface SkillValue {
-	job_post_enabled: boolean;
-	job_seeker_enabled: boolean;
-	_id: string;
-	job_seeker: string;
-	job_post: string;
-	__v: number;
-	createdAt: Date;
-	updatedAt: Date;
-}
+import { Skill } from '@shared/models/skills.model';
 
 export interface ProfileSkill {
 	_id: string;
-	skill: SkillValue;
+	skill: Skill;
 	level: string;
 }
 
@@ -21,9 +12,9 @@ export interface Language2 {
 	_id: string;
 	job_post: string;
 	job_seeker: string;
-	__v: number;
-	createdAt: Date;
-	updatedAt: Date;
+	__v?: number;
+	createdAt?: Date;
+	updatedAt?: Date;
 }
 
 export interface Language {

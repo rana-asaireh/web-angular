@@ -49,16 +49,16 @@
 			</span>
 		</li>
 	</ul>
-	<!-- TODO: i removed this condition *ngIf="userType === 'Admin'" as it cause ExpressionChangedAfterItHasBeenCheckedError -->
 	<div
 		class="bg-body text-body sub-nav overflow-y-auto"
 		[ngClass]="{
+			'd-none': userType !== 'Admin',
 			expanded: !isMenuCollapsed,
 			hasChildren: activeSection && activeSection.children && activeSection.children.length
 		}"
 	>
 		<span
-			class="material-icons align-items-center justify-content-center cursor-pointer menu-collapsed-button"
+			class="material-icons align-items-center justify-content-center cursor-pointer menu-collapsed-button mb-2"
 			(click)="isMenuCollapsed = !isMenuCollapsed"
 		>
 			arrow_back

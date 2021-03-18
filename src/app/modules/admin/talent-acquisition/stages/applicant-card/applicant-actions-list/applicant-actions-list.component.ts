@@ -6,7 +6,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
-import { Jobseeker } from '@shared/models/applicant';
+import { Applicant } from '@shared/models/applicant';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -27,8 +27,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	@ViewChild('addTagModal') addTagModal: any;
 	@ViewChild('shortToJobModal') shortToJobModal: any;
 	@ViewChild('addToFolderModal') addToFolderModal: any;
-	@Input() actions: any[] = [];
-	@Input() jobSeekerData!: Jobseeker;
+	@Input() applicantData!: Applicant;
 	actionsList: any = [];
 	activeModalAction = '';
 	actionsMethods = {
@@ -45,14 +44,12 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	ngAfterViewInit(): void {
 		this.actionsList = [
 			{
-				key: 'profile_video',
 				icon: 'videocam',
 				modal: this.videoModal,
 				title: 'talent_acquisition.profile_video',
 				isAllowed: this.permissionsService.isAllowedAction(),
 			},
 			{
-				key: 'shortlist_applicant',
 				icon: 'filter_alt',
 				type: 'confirmation',
 				title: `talent_acquisition.shortlist`,
@@ -61,7 +58,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				isAllowed: this.permissionsService.isAllowedAction(),
 			},
 			{
-				key: 'reject_applicant',
 				icon: 'highlight_off',
 				type: 'confirmation',
 				title: `talent_acquisition.reject_candidate`,
@@ -70,7 +66,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				isAllowed: this.permissionsService.isAllowedAction(),
 			},
 			{
-				key: 'short_to_job',
 				icon: 'fact_check',
 				title: `talent_acquisition.short_to_job`,
 				message: 'short_candidate_to_job',
@@ -79,7 +74,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				isAllowed: this.permissionsService.isAllowedAction(),
 			},
 			{
-				key: 'show_applicant_cv',
 				icon: 'attach_file',
 				title: `talent_acquisition.show_cv`,
 				actionName: 'showCV',
@@ -87,7 +81,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				isAllowed: this.permissionsService.isAllowedAction(),
 			},
 			{
-				key: 'share_to_hiring_manager',
 				icon: 'people_alt',
 				title: `talent_acquisition.share_to_hiring_manager`,
 				message: 'sure_share_to_hiring_manager',
@@ -96,7 +89,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				isAllowed: this.permissionsService.isAllowedAction(),
 			},
 			{
-				key: 'add_tag',
 				icon: 'local_offer',
 				title: `talent_acquisition.add_tags`,
 				modal: this.addTagModal,
@@ -104,7 +96,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				isAllowed: this.permissionsService.isAllowedAction(),
 			},
 			{
-				key: 'rate_applicant',
 				icon: 'stars',
 				title: `talent_acquisition.rate_candidate`,
 				modal: this.ratingModal,
@@ -112,7 +103,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				isAllowed: this.permissionsService.isAllowedAction(),
 			},
 			{
-				key: 'show_applicant_history',
 				icon: 'format_align_justify',
 				title: `talent_acquisition.show_history`,
 				modal: 'history',
@@ -120,7 +110,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				isAllowed: this.permissionsService.isAllowedAction(),
 			},
 			{
-				key: 'add_to_folder',
 				icon: 'move_to_inbox',
 				title: 'talent_acquisition.add_to_folder',
 				modal: this.addToFolderModal,
@@ -128,12 +117,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				isAllowed: this.permissionsService.isAllowedAction(),
 			},
 		];
-
-		if (!this.actions.length) {
-			this.actions = this.actionsList;
-		} else {
-			this.actions = this.actionsList.filter((action: any) => this.actions.indexOf(action.key) > -1);
-		}
 	}
 
 	showModal(action: any): void {
@@ -141,7 +124,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 
 		switch (action.type) {
 			case 'confirmation':
-				this.showConfirmModal(action.action, action.message);
+				this.showConfirmModal(action.actionName, action.message);
 				break;
 			case 'link':
 				break;
@@ -169,12 +152,58 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	}
 
 	shareProfileVideo(): void {}
-	shortToJob(): void {}
-	rateApplicant(): void {}
+
+	shortToJob(selectedJob: string): void {
+		this.talentAcquisitionService.shortToJob(this.applicantData._id, selectedJob).subscribe(() => {
+			this.toastService.show('talent_acquisition.candidate_shortlisted_to_job_successfully', {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+		});
+	}
+
 	addTags(): void {}
-	moveToShortList(): void {}
-	rejectCandidate(): void {}
-	shareToHiringManager(): void {}
+
+	moveToShortList(): void {
+		this.talentAcquisitionService.moveCandidateToShortList(this.applicantData._id).subscribe(() => {
+			this.toastService.show('talent_acquisition.candidate_moved_to_shortlist_successfully', {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+		});
+	}
+
+	rejectCandidate(): void {
+		this.talentAcquisitionService.rejectCandidate(this.applicantData._id).subscribe(() => {
+			this.toastService.show('talent_acquisition.candidate_rejected_successfully', {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+		});
+	}
+
+	rateJobSeeker(ratingData: any): void {
+		this.talentAcquisitionService.rateCandidate(this.applicantData.jobseeker._id, ratingData).subscribe(() => {
+			this.toastService.show('talent_acquisition.candidate_rated_successfully', {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+
+			this.closeModal();
+		});
+	}
+
+	shareToHiringManager(): void {
+		this.talentAcquisitionService.shareToHiringManager(this.applicantData._id).subscribe(() => {
+			this.toastService.show(
+				this.translateService.instant('talent_acquisition.candidate_shared_with_hiring_manager_successfully'),
+				{
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				},
+			);
+		});
+	}
 
 	getAllFolders(page?: number): void {
 		const pageToSend = page ? page : 1;

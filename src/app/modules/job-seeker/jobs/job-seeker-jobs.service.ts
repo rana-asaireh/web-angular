@@ -49,6 +49,18 @@ export class JobSeekerJobsService {
 		);
 	}
 
+	/**
+	 * apply for job
+	 * @return Observable
+	 */
+	applyForJob(id: string | null): Observable<any> {
+		return this.http.post(apiPaths.jobSeeker.applyForJob, { job_post: id }).pipe(
+			map((details: any) => {
+				return details;
+			}),
+		);
+	}
+
 	resetMainInfoArray(): void {
 		this.mainInfoList = [];
 	}

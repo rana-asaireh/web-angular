@@ -6,7 +6,7 @@
 		<div class="create-user align-middle text-center">
 			<div class="create-user-section">
 				<div class="material-icons fs-65 text-primary">people</div>
-				<div class="create-user-label text-capitalize fs-25 mb-3 text-headings">
+				<div class="create-user-label text-capitalize fs-20 mb-3 text-headings">
 					{{ 'settings.admin.roles.create_label' | translate }}
 				</div>
 			</div>
@@ -22,7 +22,7 @@
 	*ngIf="(loaded && roles.docs.length) || searchQuery.name || searchQuery.status"
 	class="bg-white h-100 d-flex flex-column"
 >
-	<div class="page-head">
+	<div class="page-head d-md-flex">
 		<h2 class="fs-20 text-capitalize m-0">{{ 'settings.roles.list.header_text' | translate }}</h2>
 		<div class="d-flex flex-column flex-md-row">
 			<hyr-search-bar
@@ -46,6 +46,7 @@
 			[id]="role._id"
 			(delete)="onDelete(role)"
 			(edit)="onEdit(role._id)"
+			[canEdit]="canEdit"
 			[canDelete]="canDelete && !role.fixed"
 			[deleted]="role.deleted"
 		></hyr-list-card>

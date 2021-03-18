@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import { FormGroup, NgForm } from '@angular/forms';
 import { PhoneCountriesISO, PHONE_INPUT_INITIALS } from '@shared/constants';
 import { InputBase } from '../../input-base';
@@ -7,7 +7,7 @@ import { InputBase } from '../../input-base';
 	templateUrl: './phone-input.component.html',
 	styleUrls: ['./phone-input.component.scss'],
 })
-export class PhoneInputComponent implements OnInit, AfterViewInit {
+export class PhoneInputComponent implements OnInit, AfterViewInit, OnDestroy {
 	separateDialCode = PHONE_INPUT_INITIALS.separateDialCode;
 	preferredCountries: any[] = PHONE_INPUT_INITIALS.preferredCountries;
 	selectFirstCountry = PHONE_INPUT_INITIALS.selectFirstCountry;
@@ -41,7 +41,7 @@ export class PhoneInputComponent implements OnInit, AfterViewInit {
 			this.ngF.form.valueChanges.subscribe(newValue => {
 				if (this.form.controls[this.input.key]) {
 					this.form.controls[this.input.key].markAsTouched();
-					if (newValue !== this.form.controls[this.input.key].value) {
+					if (newValue !== this.form.controls[this.input.key].value && this.tellInputInstance) {
 						this.tellInputInstance.isValidNumber();
 						this.form.controls[this.input.key].setValue(this.tellInputInstance.getNumber());
 						this.inputUpdated.emit(this.tellInputInstance.getNumber());
@@ -72,5 +72,9 @@ export class PhoneInputComponent implements OnInit, AfterViewInit {
 				(tellInput: any) => tellInput.telInput.name === this.input.key,
 			);
 		}
+	}
+
+	ngOnDestroy(): void {
+		this.tellInputInstance.destroy();
 	}
 }

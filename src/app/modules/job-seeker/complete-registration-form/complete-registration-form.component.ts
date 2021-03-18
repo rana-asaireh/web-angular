@@ -3,10 +3,8 @@ import { FormGroup } from '@angular/forms';
 import { CompleteRegistrationFormService } from './services/complete-registration-form.service';
 import { Step } from '@shared/models/wizard-step.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
-import { ToastService } from '@shared/services/toast/toast.service';
-import { TranslateService } from '@ngx-translate/core';
 import { Router } from '@angular/router';
+import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 
 @Component({
 	selector: 'hyr-complete-registration-form',
@@ -23,9 +21,8 @@ export class CompleteRegistrationFormComponent implements OnInit {
 	fields = [{ first_name: '' }, { last_name: '' }, { birth_date: '' }];
 	constructor(
 		private completeRegistrationFormService: CompleteRegistrationFormService,
+		private localStorageService: LocalStorageService,
 		private currentUserService: CurrentUserService,
-		private toastService: ToastService,
-		private translate: TranslateService,
 		private router: Router,
 	) {}
 
@@ -84,22 +81,23 @@ export class CompleteRegistrationFormComponent implements OnInit {
 					this.activeStep,
 				),
 			)
-			.subscribe(
-				() => {
-					if (this.activeStep + 1 !== this.numberOfSteps) {
-						this.activateStep({ index: ++this.activeStep });
+			.subscribe(() => {
+				const userData = this.currentUserService.getUserData();
+				userData.user.complete_step = userData.user.complete_step + 1;
+
+				if (this.activeStep + 1 !== this.numberOfSteps) {
+					this.activateStep({ index: ++this.activeStep });
+					this.currentUserService.setUserData(userData, true);
+				} else {
+					userData.user.completed = true;
+
+					if (this.localStorageService.getLocalStorageItem('userData')) {
+						this.currentUserService.setUserData(userData, true);
 					} else {
-						this.router.navigate(['/job-seeker/profile']);
+						this.currentUserService.setUserData(userData, false);
 					}
-				},
-				(error: any) => {
-					if (error?.error?.errors) {
-						this.toastService.show(this.translate.instant(error?.error?.errors[0]?.msg), {
-							classname: 'bg-danger text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						});
-					}
-				},
-			);
+					this.router.navigate(['/job-seeker/profile']);
+				}
+			});
 	}
 }

@@ -1,11 +1,13 @@
 import { ApplicationPageComponent } from './application-page/application-page.component';
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
+import { FoldersComponent } from './folders/folders.component';
 import { StagesComponent } from './stages/stages.component';
 
 const routes: Routes = [
-	{ path: '', component: StagesComponent },
+	{ path: 'folders', component: FoldersComponent },
 	{ path: 'application', component: ApplicationPageComponent },
+	{ path: ':jobId', component: StagesComponent },
 ];
 
 @NgModule({

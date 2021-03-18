@@ -1,0 +1,57 @@
+<div class="d-flex flex-row">
+	<ng-container *ngFor="let item of actionsList">
+		<div class="mr-1">
+			<hyr-button
+				*ngIf="item.isAllowed"
+				[icon]="item.icon"
+				[disabled]="!item.isAllowed"
+				classes="primary-border px-1 fs-16 btn-sm"
+				(clicked)="showModal(item)"
+				[ngbTooltip]="item.title | translate"
+			></hyr-button>
+		</div>
+	</ng-container>
+	<!--Profile video modal-->
+	<ng-template #videoModal>
+		<hyr-profile-video-modal
+			[video]="applicantData?.jobseeker?.profile_video"
+			(closeModal)="closeModal()"
+			(shareVideo)="shareProfileVideo()"
+		></hyr-profile-video-modal>
+	</ng-template>
+
+	<!--Rating modal-->
+	<ng-template #ratingModal>
+		<hyr-rating-modal
+			(closeModal)="closeModal()"
+			(confirmRating)="rateJobSeeker($event)"
+			[jobSeekerData]="applicantData.jobseeker"
+		></hyr-rating-modal>
+	</ng-template>
+
+	<!--Add tag modal-->
+	<ng-template #addTagModal>
+		<hyr-tags-modal (closeModal)="closeModal()" (submitTags)="addTags()"></hyr-tags-modal>
+	</ng-template>
+
+	<!--Short to a job modal-->
+	<ng-template #shortToJobModal>
+		<hyr-short-to-job-modal
+			(closeModal)="closeModal()"
+			(shortedToJob)="shortToJob($event)"
+		></hyr-short-to-job-modal>
+	</ng-template>
+
+	<!--Move to folder modal-->
+	<ng-template #addToFolderModal>
+		<hyr-add-to-folder-modal
+			[folderList]="folderList"
+			(closeModal)="closeFolderModal()"
+			(addToFolder)="addToFolder($event)"
+			(createFolder)="createFolder($event)"
+			(pageChanged)="folderPageChanged($event)"
+			(folderDeleted)="deleteFolder($event)"
+			(folderUpdated)="updateFolder($event)"
+		></hyr-add-to-folder-modal>
+	</ng-template>
+</div>
