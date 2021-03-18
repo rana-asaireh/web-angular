@@ -34,6 +34,14 @@
 
 	<!--Move to folder modal-->
 	<ng-template #addToFolderModal>
-		<hyr-add-to-folder-modal (closeModal)="closeModal()" (addToFolder)="addToFolder()"></hyr-add-to-folder-modal>
+		<hyr-add-to-folder-modal
+			[folderList]="folderList"
+			(closeModal)="closeFolderModal()"
+			(addToFolder)="addToFolder($event)"
+			(createFolder)="createFolder($event)"
+			(pageChanged)="folderPageChanged($event)"
+			(folderDeleted)="deleteFolder($event)"
+			(folderUpdated)="updateFolder($event)"
+		></hyr-add-to-folder-modal>
 	</ng-template>
 </div>

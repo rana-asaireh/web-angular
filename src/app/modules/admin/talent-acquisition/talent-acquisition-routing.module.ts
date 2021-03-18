@@ -1,8 +1,12 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
+import { FoldersComponent } from './folders/folders.component';
 import { StagesComponent } from './stages/stages.component';
 
-const routes: Routes = [{ path: ':jobId', component: StagesComponent }];
+const routes: Routes = [
+	{ path: 'applications/:jobId', component: StagesComponent },
+	{ path: 'folders', component: FoldersComponent },
+];
 
 @NgModule({
 	imports: [RouterModule.forChild(routes)],
