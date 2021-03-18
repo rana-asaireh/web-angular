@@ -4,6 +4,7 @@ import { CompleteRegistrationFormService } from './services/complete-registratio
 import { Step } from '@shared/models/wizard-step.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Router } from '@angular/router';
+import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 
 @Component({
 	selector: 'hyr-complete-registration-form',
@@ -20,6 +21,7 @@ export class CompleteRegistrationFormComponent implements OnInit {
 	fields = [{ first_name: '' }, { last_name: '' }, { birth_date: '' }];
 	constructor(
 		private completeRegistrationFormService: CompleteRegistrationFormService,
+		private localStorageService: LocalStorageService,
 		private currentUserService: CurrentUserService,
 		private router: Router,
 	) {}
@@ -80,9 +82,20 @@ export class CompleteRegistrationFormComponent implements OnInit {
 				),
 			)
 			.subscribe(() => {
+				const userData = this.currentUserService.getUserData();
+				userData.user.complete_step = userData.user.complete_step + 1;
+
 				if (this.activeStep + 1 !== this.numberOfSteps) {
 					this.activateStep({ index: ++this.activeStep });
+					this.currentUserService.setUserData(userData, true);
 				} else {
+					userData.user.completed = true;
+
+					if (this.localStorageService.getLocalStorageItem('userData')) {
+						this.currentUserService.setUserData(userData, true);
+					} else {
+						this.currentUserService.setUserData(userData, false);
+					}
 					this.router.navigate(['/job-seeker/profile']);
 				}
 			});
