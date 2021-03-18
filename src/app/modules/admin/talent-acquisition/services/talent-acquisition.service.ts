@@ -18,8 +18,8 @@ export class TalentAcquisitionService {
 	 * get stages list
 	 * @return Observable
 	 */
-	getStagesList(filter: {} = {}): Observable<Stage[]> {
-		return this.http.get(apiPaths.admin.talentAcquisition.stagesList, { params: filter }).pipe(
+	getStagesList(jobId: string): Observable<Stage[]> {
+		return this.http.get(`${apiPaths.admin.talentAcquisition.stagesList}?job_post=${jobId}`).pipe(
 			map((stages: any) => {
 				let totalCount = 0;
 				// always add new static stage at the beginning applications
@@ -45,6 +45,48 @@ export class TalentAcquisitionService {
 			.pipe(
 				map((data: any) => {
 					return data as Applicants;
+				}),
+			);
+	}
+
+	/**
+	 * move candidate to shortlist
+	 * @return Observable
+	 */
+	moveCandidateToShortList(applicationId: string): Observable<Applicants> {
+		return this.http
+			.put(`${apiPaths.admin.talentAcquisition.shortlistCandidate.replace('{id}', applicationId)}`, {})
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	/**
+	 * reject candidate
+	 * @return Observable
+	 */
+	rejectCandidate(applicationId: string): Observable<Applicants> {
+		return this.http
+			.put(`${apiPaths.admin.talentAcquisition.rejectCandidate.replace('{id}', applicationId)}`, {})
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	/**
+	 * rate candidate
+	 * @return Observable
+	 */
+	rateCandidate(jobSeekerId: string, ratingData: any): Observable<Applicants> {
+		return this.http
+			.put(`${apiPaths.admin.talentAcquisition.rateCandidate.replace('{id}', jobSeekerId)}`, ratingData)
+			.pipe(
+				map((data: any) => {
+					return data;
 				}),
 			);
 	}

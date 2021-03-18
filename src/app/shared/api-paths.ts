@@ -200,6 +200,9 @@ export const apiPaths = {
 			updateFolder: `${environment.apiPath}/folders/{id}`,
 			addToFolder: `${environment.apiPath}/folders/{id}/jobseekers`,
 			applicantsList: `${environment.apiPath}/job-applications`,
+			shortlistCandidate: `${environment.apiPath}/job-applications/{id}/shortlist`,
+			rejectCandidate: `${environment.apiPath}/job-applications/{id}/unsuccessful`,
+			rateCandidate: `${environment.apiPath}/job-seeker/{id}/rate`,
 		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,

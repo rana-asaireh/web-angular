@@ -6,7 +6,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
-import { Jobseeker } from '@shared/models/applicant';
+import { Applicant } from '@shared/models/applicant';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -27,7 +27,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	@ViewChild('addTagModal') addTagModal: any;
 	@ViewChild('shortToJobModal') shortToJobModal: any;
 	@ViewChild('addToFolderModal') addToFolderModal: any;
-	@Input() jobSeekerData!: Jobseeker;
+	@Input() applicantData!: Applicant;
 	actionsList: any = [];
 	activeModalAction = '';
 	actionsMethods = {
@@ -124,7 +124,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 
 		switch (action.type) {
 			case 'confirmation':
-				this.showConfirmModal(action.action, action.message);
+				this.showConfirmModal(action.actionName, action.message);
 				break;
 			case 'link':
 				break;
@@ -152,11 +152,40 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	}
 
 	shareProfileVideo(): void {}
+
 	shortToJob(): void {}
-	rateApplicant(): void {}
+
 	addTags(): void {}
-	moveToShortList(): void {}
-	rejectCandidate(): void {}
+
+	moveToShortList(): void {
+		this.talentAcquisitionService.moveCandidateToShortList(this.applicantData._id).subscribe(() => {
+			this.toastService.show('talent_acquisition.candidate_moved_to_shortlist_successfully', {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+		});
+	}
+
+	rejectCandidate(): void {
+		this.talentAcquisitionService.rejectCandidate(this.applicantData._id).subscribe(() => {
+			this.toastService.show('talent_acquisition.candidate_rejected_successfully', {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+		});
+	}
+
+	rateJobSeeker(ratingData: any): void {
+		this.talentAcquisitionService.rateCandidate(this.applicantData.jobseeker._id, ratingData).subscribe(() => {
+			this.toastService.show('talent_acquisition.candidate_rated_successfully', {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+
+			this.closeModal();
+		});
+	}
+
 	shareToHiringManager(): void {}
 
 	getAllFolders(page?: number): void {
