@@ -183,7 +183,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	}
 
 	rateJobSeeker(ratingData: any): void {
-		console.log(ratingData);
 		this.talentAcquisitionService.rateCandidate(this.applicantData.jobseeker._id, ratingData).subscribe(() => {
 			this.toastService.show('talent_acquisition.candidate_rated_successfully', {
 				classname: 'bg-success text-light',
