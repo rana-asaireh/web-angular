@@ -226,6 +226,14 @@ export class LeftNavService {
 				link: '/job-seeker/settings/change-password',
 				userType: USER_TYPES.JOB_SEEKER,
 			},
+			{
+				section: 'folders',
+				id: '5',
+				icon: '<span class="material-icons">folder</span>',
+				children: [],
+				link: '/admin/talent-acquisition/folders',
+				userType: USER_TYPES.ADMIN,
+			},
 		];
 	}
 }

@@ -102,12 +102,51 @@ export class TalentAcquisitionService {
 		});
 	}
 
-	// get file data
-	getFile(fileKey: string): Observable<any> {
-		return this.http.get(`${apiPaths.files.getFile.replace('{file_key}', fileKey)}`, { responseType: 'blob' }).pipe(
-			map((result: any) => {
-				return result;
+	getFolders(options: any = {}): Observable<any> {
+		return this.http
+			.get(
+				`${apiPaths.admin.talentAcquisition.foldersList}
+				?${options.page ? 'page=' + options.page : ''}
+			    &${options.limit ? 'limit=' + options.limit : ''}`,
+			)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	createFolder(folder: { name: string }): Observable<any> {
+		return this.http.post(apiPaths.admin.talentAcquisition.foldersList, folder).pipe(
+			map((data: any) => {
+				return data;
 			}),
 		);
+	}
+
+	deleteFolder(id: string): Observable<any> {
+		return this.http.delete(apiPaths.admin.talentAcquisition.deleteFolder.replace('{id}', id)).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	updateFolder(id: string, name: string): Observable<any> {
+		return this.http.put(apiPaths.admin.talentAcquisition.updateFolder.replace('{id}', id), { name }).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	addJobseekerToFolder(folderId: string, jobseekers: string[]): Observable<any> {
+		return this.http
+			.put(apiPaths.admin.talentAcquisition.addToFolder.replace('{id}', folderId), { jobseekers })
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
 	}
 }

@@ -1,13 +1,15 @@
 <div class="d-flex flex-row">
 	<ng-container *ngFor="let item of actionsList">
-		<hyr-button
-			*ngIf="item.isAllowed"
-			[icon]="item.icon"
-			[disabled]="!item.isAllowed"
-			classes="primary-border px-1 fs-16 mx-1 btn-sm"
-			(clicked)="showModal(item)"
-			[ngbTooltip]="item.title | translate"
-		></hyr-button>
+		<div class="mr-1">
+			<hyr-button
+				*ngIf="item.isAllowed"
+				[icon]="item.icon"
+				[disabled]="!item.isAllowed"
+				classes="primary-border px-1 fs-16 btn-sm"
+				(clicked)="showModal(item)"
+				[ngbTooltip]="item.title | translate"
+			></hyr-button>
+		</div>
 	</ng-container>
 	<!--Profile video modal-->
 	<ng-template #videoModal>
@@ -39,6 +41,14 @@
 
 	<!--Move to folder modal-->
 	<ng-template #addToFolderModal>
-		<hyr-add-to-folder-modal (closeModal)="closeModal()" (addToFolder)="addToFolder()"></hyr-add-to-folder-modal>
+		<hyr-add-to-folder-modal
+			[folderList]="folderList"
+			(closeModal)="closeFolderModal()"
+			(addToFolder)="addToFolder($event)"
+			(createFolder)="createFolder($event)"
+			(pageChanged)="folderPageChanged($event)"
+			(folderDeleted)="deleteFolder($event)"
+			(folderUpdated)="updateFolder($event)"
+		></hyr-add-to-folder-modal>
 	</ng-template>
 </div>

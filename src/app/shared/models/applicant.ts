@@ -1,4 +1,4 @@
-import { Education } from '@shared/models/education';
+import { Education } from '@shared/models/education.model';
 import { Language } from '@shared/models/languages.model';
 import { EducationLevel } from '@shared/models/education-levels.model';
 import { City, Country } from '@shared/models/countries-and-cities.model';
