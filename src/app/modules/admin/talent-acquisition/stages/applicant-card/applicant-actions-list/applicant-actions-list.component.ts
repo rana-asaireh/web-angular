@@ -114,7 +114,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		} else {
 			this.actions = this.actionsList.filter((action: any) => this.actions.indexOf(action.icon) > -1);
 		}
-		console.log(this.actions);
 	}
 
 	showModal(action: any): void {

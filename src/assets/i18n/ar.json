@@ -428,6 +428,9 @@
 		"notice_period": "فترة الإشعار",
 		"years_of_experience": "سنوات الخبرة",
 		"highest_education": "أعلى تعليم",
-		"back": "رجوع"
+		"back": "رجوع",
+		"actively_looking": "Actively Looking",
+		"casually_looking": "Casually Looking",
+		"not_looking_but_open": "Not Looking But Open"
     }
 }

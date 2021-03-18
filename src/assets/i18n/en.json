@@ -848,6 +848,9 @@
 		"current_monthly_salary": "Current Monthly Salary",
 		"expected_monthly_salary": "Expected Monthly Salary",
 		"notice_period": "Notice Period",
-		"back": "Back"
+		"back": "Back",
+		"actively_looking": "Actively Looking",
+		"casually_looking": "Casually Looking",
+		"not_looking_but_open": "Not Looking But Open"
     }
 }

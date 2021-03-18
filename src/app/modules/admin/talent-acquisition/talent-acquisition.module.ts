@@ -18,6 +18,7 @@ import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { TalentAcquisitionFiltersComponent } from './talent-acquisition-filters/talent-acquisition-filters.component';
 import { CandidateSearchPageComponent } from './candidate-search-page/candidate-search-page.component';
 import { CandidateCardComponent } from './candidate-search-page/candidate-card/candidate-card.component';
+import { JobApplicantLookingStatusComponent } from './candidate-search-page/job-applicant-looking-status/job-applicant-looking-status.component';
 
 @NgModule({
 	declarations: [
@@ -33,6 +34,7 @@ import { CandidateCardComponent } from './candidate-search-page/candidate-card/c
 		TalentAcquisitionFiltersComponent,
 		CandidateSearchPageComponent,
 		CandidateCardComponent,
+		JobApplicantLookingStatusComponent,
 	],
 	imports: [
 		CommonModule,
