@@ -97,6 +97,20 @@ export class TalentAcquisitionService {
 	}
 
 	/**
+	 * share to hiring manager
+	 * @return Observable
+	 */
+	shareToHiringManager(applicationId: string): Observable<Applicants> {
+		return this.http
+			.put(`${apiPaths.admin.talentAcquisition.shareToHiringManager.replace('{id}', applicationId)}`, {})
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	/**
 	 * shotlist the candidate to another job
 	 * @return Observable
 	 */
