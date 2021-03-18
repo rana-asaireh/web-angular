@@ -2,7 +2,10 @@ import { Component, OnInit, Input, OnChanges, SimpleChanges, Output, EventEmitte
 import { FormGroup, Validators } from '@angular/forms';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
+import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
+import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { FilterAccordionSection } from '@shared/models/filterAccordionSection.model';
 
 @Component({
 	selector: 'hyr-job-post-accordion-content',
@@ -10,11 +13,12 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 	styleUrls: ['./job-post-accordion-content.component.scss'],
 })
 export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDestroy {
-	@Input() inputData: any;
+	@Input() section: any;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isStatus = false;
 	@Input() searchTerm = '';
 	@Output() filterChanged = new EventEmitter<any>();
+	@Output() dropDownSearched = new EventEmitter<any>();
 	formGroup: FormGroup = new FormGroup({});
 	sendDateTo = true;
 	itemLimit = 5;
@@ -55,25 +59,38 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 		this.showMore = false;
 		this.statusInfo = [];
 		this.formGroup = new FormGroup({});
-		if (this.form.controls[this.inputData.key]) {
+		if (this.form.controls[this.section.key]) {
 			// remove control
-			this.form.removeControl(this.inputData.key);
+			this.form.removeControl(this.section.key);
 		}
-		this.form.addControl(this.inputData.key, this.formGroup);
-		if (this.inputData.isDateRange) {
+		this.form.addControl(this.section.key, this.formGroup);
+		if (this.section.isDateRange) {
 			this.formGroup.addControl('dateFrom', this.inputsGenerator.generateFormControl(this.dateFrom));
 			this.formGroup.addControl('dateTo', this.inputsGenerator.generateFormControl(this.dateTo));
 			return;
 		}
-		this.generateCheckboxes();
+		if (this.section.type === 'custom') {
+			this.addControlsToForm(this.section);
+		} else {
+			this.generateCheckboxes();
+		}
 		if (this.isStatus) {
 			this.styleStatusText();
 		}
 	}
 
+	addControlsToForm(section: FilterAccordionSection): void {
+		const sectionFormGroup = this.form.get(section.key) as FormGroup;
+		if (sectionFormGroup) {
+			section.children.forEach((child: any) => {
+				sectionFormGroup.addControl(child.key, this.inputsGenerator.generateFormControl(child));
+			});
+		}
+	}
+
 	generateCheckboxes(): void {
 		const selectAllCheckbox = new Checkbox({
-			key: 'selectAll' + this.inputData.key,
+			key: 'selectAll' + this.section.key,
 			label: '',
 			value: false,
 			config: {
@@ -82,10 +99,10 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 		});
 		this.checkboxes.push(selectAllCheckbox);
 		this.formGroup.addControl(
-			'selectAll' + this.inputData.key,
+			'selectAll' + this.section.key,
 			this.inputsGenerator.generateFormControl(selectAllCheckbox),
 		);
-		for (const item of this.inputData.children) {
+		for (const item of this.section.children) {
 			const checkbox = new Checkbox({
 				key: item.id,
 				label: '',
@@ -99,31 +116,12 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 			this.formGroup.addControl(item.id, this.inputsGenerator.generateFormControl(checkbox));
 		}
 	}
-
-	expandCollapsedSection(index: number): boolean {
-		if (index < this.itemLimit || this.showMore) {
-			return true;
-		}
-		return false;
-	}
-
 	toggleShowMore(): void {
 		this.showMore = !this.showMore;
 	}
 
-	getShowLabel(): string {
-		if (this.showMore) {
-			return 'man_power_plan.show_less';
-		}
-		return 'man_power_plan.show_more';
-	}
-
-	showMoreButtonNeeded(): boolean {
-		return this.inputData.children.length > this.itemLimit;
-	}
-
 	styleStatusText(): void {
-		for (const status of this.inputData.children) {
+		for (const status of this.section.children) {
 			const arr = status.name.split(' - ');
 			if (arr.length === 2) {
 				status.name = arr[0] + ' - ';
@@ -183,10 +181,23 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 		}
 	}
 
+	isDropdown(child: any): boolean {
+		return child instanceof Dropdown;
+	}
+
+	isTextBox(child: any): boolean {
+		return child instanceof TextBox;
+	}
+
 	ngOnDestroy(): void {
-		if (this.form.controls[this.inputData.key]) {
+		if (this.form.controls[this.section.key]) {
 			// remove control
-			this.form.removeControl(this.inputData.key);
+			this.form.removeControl(this.section.key);
 		}
+	}
+
+	emitDropDownSearch(event: any): void {
+		// console.log(event);
+		this.dropDownSearched.emit(event);
 	}
 }

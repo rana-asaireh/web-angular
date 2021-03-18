@@ -13,7 +13,7 @@ export interface FilterOptions {
 }
 
 export interface Item {
-	deleted: boolean;
+	deleted?: boolean;
 	_id: string;
 	name: string;
 	job_post: string;
@@ -21,8 +21,8 @@ export interface Item {
 	order: number;
 	type: string;
 	__v: number;
-	createdAt: Date;
-	updatedAt: Date;
+	createdAt: string;
+	updatedAt: string;
 }
 
 export interface List {
@@ -32,8 +32,6 @@ export interface List {
 	totalPages: number;
 	page: number;
 	pagingCounter: number;
-	hasPrevPage: boolean;
-	hasNextPage: boolean;
 	prevPage?: any;
 	nextPage: number;
 }

@@ -848,6 +848,14 @@
 		"add": "Add",
 		"folder": "Folder",
 		"folders": "Folder",
-		"create_new": "Create New"
+		"create_new": "Create New",
+		"company_name": "Company Name",
+		"enter_company_name": "Enter Company Name",
+		"sectors": "Sectors",
+		"functional_areas": "Functional Areas",
+		"job_types": "Job Types",
+		"admins": "Admins",
+		"functionalAreas": "Functional Areas",
+		"experience_levels": "Experience Levels"
 	}
 }

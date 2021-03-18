@@ -1,5 +1,5 @@
 <div class="d-flex flex-row">
-	<ng-container *ngFor="let item of actionsList">
+	<!-- <ng-container *ngFor="let item of actionsList">
 		<hyr-button
 			*ngIf="item.isAllowed"
 			[icon]="item.icon"
@@ -8,7 +8,7 @@
 			(clicked)="showModal(item)"
 			[ngbTooltip]="item.title | translate"
 		></hyr-button>
-	</ng-container>
+	</ng-container> -->
 	<!--Profile video modal-->
 	<ng-template #VideoModal>
 		<hyr-profile-video-modal

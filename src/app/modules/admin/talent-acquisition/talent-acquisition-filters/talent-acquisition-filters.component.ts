@@ -1,11 +1,21 @@
 import { Component, OnInit } from '@angular/core';
-import { combineLatest, of } from 'rxjs';
+import { combineLatest, Observable, of } from 'rxjs';
 import { catchError } from 'rxjs/operators';
-import { Filter } from '@shared/models/filter';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { TranslateService } from '@ngx-translate/core';
 import { CountriesAndCitiesService } from '../../dropdown-values/countries-and-cities/countries-and-cities.service';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
+import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { FilterAccordionSection } from '@shared/models/filterAccordionSection.model';
+import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
+import { SectorsList } from '@shared/models/sectors.model';
+import { FunctionalAreasList } from '@shared/models/functional-areas.model';
+import { List } from '@shared/models/dropdown-values.model';
+import { SectorsService } from '../../dropdown-values/sectors/sectors.service';
+import { FunctionalAreasService } from '../../dropdown-values/functional-area/functional-areas.service';
+import { DepartmentsService } from '../../dropdown-values/departments/departments.service';
+import { JobTypesService } from '../../dropdown-values/job-types/job-types.service';
+import { ExperienceLevelsService } from '../../dropdown-values/experience-levels/experience-levels.service';
 
 @Component({
 	selector: 'hyr-talent-acquisition-filters',
@@ -17,9 +27,14 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 		private translate: TranslateService,
 		private countriesAndCitiesService: CountriesAndCitiesService,
 		private talentAcquisitionService: TalentAcquisitionService,
+		private sectorsService: SectorsService,
+		private functionalAreasService: FunctionalAreasService,
+		private departmentsService: DepartmentsService,
+		private jobTypesService: JobTypesService,
+		private experienceLevelsService: ExperienceLevelsService,
 	) {}
 
-	filterSections: Filter[] = [];
+	filterSections: FilterAccordionSection[] = [];
 	searchTerm = '';
 
 	ngOnInit(): void {
@@ -27,7 +42,12 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 	}
 
 	loadFiltersData(): void {
-		combineLatest([this.getCountriesList().pipe(catchError(error => of(error)))]).subscribe(([countriesList]) => {
+		combineLatest([
+			this.loadSectors().pipe(catchError(error => of(error))),
+			this.getCountriesList().pipe(catchError(error => of(error))),
+			this.loadFunctionalArea().pipe(catchError(error => of(error))),
+			this.loadExperienceLevels().pipe(catchError(error => of(error))),
+		]).subscribe(([countriesList, sectorsList, functionalAreasList, experienceLevelsList]) => {
 			this.filterSections = [
 				{
 					type: 'accordion',
@@ -36,10 +56,61 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 					children: this.getSectionChildren(countriesList),
 				},
 				{
-					type: 'dropdown',
-					key: 'experience_level',
+					type: 'custom',
+					key: 'professional_information',
 					title: this.translate.instant('talent_acquisition.professional_information'),
-					children: [],
+					children: [
+						new TextBox({
+							key: 'companyName',
+							label: 'talent_acquisition.company_name',
+							value: '',
+							config: {
+								classes: 'w-100',
+							},
+							placeholder: 'talent_acquisition.enter_company_name',
+						}),
+						new Dropdown({
+							key: 'sectors',
+							label: 'talent_acquisition.sectors',
+							value: '',
+							config: {
+								isSearchable: true,
+								classes: 'w-100',
+							},
+							placeholder: 'talent_acquisition.sectors',
+							options: this.getDropdownOptions(sectorsList),
+						}),
+						new Dropdown({
+							key: 'functionalAreas',
+							label: 'talent_acquisition.functionalAreas',
+							value: '',
+							config: {
+								isSearchable: true,
+								classes: 'w-100',
+							},
+							placeholder: 'talent_acquisition.functionalAreas',
+							options: this.getDropdownOptions(functionalAreasList),
+						}),
+						{
+							isRange: true,
+							min: 0,
+							max: 50,
+							step: 1,
+							key: 'yearsOfExperience',
+							label: 'talent_acquisition.years_of_experience',
+						},
+						new Dropdown({
+							key: 'experience_levels',
+							label: 'talent_acquisition.experience_levels',
+							value: '',
+							config: {
+								isSearchable: true,
+								classes: 'w-100',
+							},
+							placeholder: 'talent_acquisition.experience_levels',
+							options: this.getDropdownOptions(experienceLevelsList),
+						}),
+					],
 				},
 				{
 					type: 'dropdown',
@@ -51,12 +122,6 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 					type: 'dropdown',
 					key: 'demographically_information',
 					title: this.translate.instant('talent_acquisition.demographically_information'),
-					children: [],
-				},
-				{
-					type: 'dropdown',
-					key: 'personal_information',
-					title: this.translate.instant('talent_acquisition.personal_information'),
 					children: [],
 				},
 				{
@@ -73,6 +138,10 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 				},
 			];
 		});
+	}
+
+	filterChanged(data: { section: FilterAccordionSection; formGroupValue: any }): void {
+		console.log('section', data.section, 'sectionFormValue', data.formGroupValue);
 	}
 
 	filterFormSubmitted(filtersData: any[]): void {
@@ -97,7 +166,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 	}
 
 	getFilterItemIndex(key: string): number {
-		return this.filterSections.findIndex((filter: Filter) => {
+		return this.filterSections.findIndex((filter: FilterAccordionSection) => {
 			return filter?.key === key;
 		});
 	}
@@ -113,7 +182,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 	}
 
 	dropDownSearched(event: any): void {
-		this.searchTerm = event?.event?.data?.term;
+		console.log('dropDownSearched', event);
 	}
 
 	getCountriesList(query: string = ''): any {
@@ -123,6 +192,16 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 		);
 	}
 
+	getDropdownOptions(list: any): any {
+		return list.docs.map((item: any, index: number) => {
+			return {
+				id: index,
+				key: item._id,
+				value: item.job_post,
+			};
+		});
+	}
+
 	getSectionChildren(list: any): any {
 		return list.docs.map((item: any) => {
 			return {
@@ -130,5 +209,31 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 				name: item.job_post,
 			};
 		});
+	}
+
+	loadSectors(term?: string): Observable<SectorsList> {
+		return this.sectorsService.getSectorsList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST);
+	}
+
+	loadFunctionalArea(term?: string): Observable<FunctionalAreasList> {
+		return this.functionalAreasService.getFunctionalAreasList(
+			{ name: term },
+			DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+		);
+	}
+
+	loadDepartments(term?: string): Observable<List> {
+		return this.departmentsService.getDepartmentsList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST);
+	}
+
+	loadJobTypes(term?: string): Observable<List> {
+		return this.jobTypesService.getJobTypesList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST);
+	}
+
+	loadExperienceLevels(term?: string): Observable<List> {
+		return this.experienceLevelsService.getExperienceLevelsList(
+			{ name: term },
+			DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+		) as Observable<List>;
 	}
 }

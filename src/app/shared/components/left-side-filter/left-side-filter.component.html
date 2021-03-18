@@ -36,11 +36,12 @@
 							</hyr-form-input>
 						</div>
 						<hyr-job-post-accordion-content
-							[inputData]="section"
+							[section]="section"
 							[form]="formGroup"
 							[searchTerm]="searchTerm"
 							[isStatus]="section.isStatus ? section.isStatus : false"
 							(filterChanged)="emitFilterChanged(section, formGroup.value)"
+							(dropDownSearch)="dropDownSearch({ event: $event, key: section.key })"
 						>
 						</hyr-job-post-accordion-content>
 					</div>
@@ -70,6 +71,15 @@
 							>
 							</hyr-form-input>
 						</div>
+					</div>
+					<div *ngSwitchCase="'custom'">
+						<hyr-job-post-accordion-content
+							[section]="section"
+							[form]="formGroup"
+							[searchTerm]="searchTerm"
+							(filterChanged)="emitFilterChanged(section, formGroup.value)"
+						>
+						</hyr-job-post-accordion-content>
 					</div>
 				</ng-template>
 			</ngb-panel>
