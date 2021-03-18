@@ -39,10 +39,10 @@ export class StagesComponent implements OnInit {
 
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.getWebsiteSettings().subscribe((settings: any) => {
-			console.log(settings);
 			this.defaultCurrency = settings.default_currency;
 		});
 	}
+
 	getStagesList(): void {
 		this.talentAcquisitionService.getStagesList().subscribe((data: Stage[]) => {
 			this.stagesList = data;
@@ -66,8 +66,6 @@ export class StagesComponent implements OnInit {
 			this.pagination.page = page;
 			this.pagination.collectionSize = collectionSize;
 			this.pagination.pageSize = pageSize;
-		} else {
-			this.pagination = getPaginationInitials();
 		}
 	}
 
