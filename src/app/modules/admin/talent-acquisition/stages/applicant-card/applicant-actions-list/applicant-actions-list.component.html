@@ -36,7 +36,10 @@
 
 	<!--Short to a job modal-->
 	<ng-template #shortToJobModal>
-		<hyr-short-to-job-modal (closeModal)="closeModal()" (shortToJob)="shortToJob()"></hyr-short-to-job-modal>
+		<hyr-short-to-job-modal
+			(closeModal)="closeModal()"
+			(shortedToJob)="shortToJob($event)"
+		></hyr-short-to-job-modal>
 	</ng-template>
 
 	<!--Move to folder modal-->
