@@ -1,12 +1,12 @@
 <div class="user-list-container h-100 d-flex flex-column" *ngIf="loaded">
 	<div
 		*ngIf="usersList && usersList.page"
-		class="user-list-container-header rounded-bottom py-3 px-3 mt-2 mb-2 d-flex flex-column flex-md-row justify-content-between align-items-center"
+		class="user-list-container-header rounded-bottom py-3 px-3 mt-2 mb-2 d-lg-flex flex-column flex-sm-row justify-content-between align-items-center"
 	>
 		<h2 class="fs-20 text-capitalize mb-2 mb-md-0">{{ 'settings.admin.users.all_users' | translate }}</h2>
 		<div class="d-flex flex-column flex-md-row">
 			<hyr-search-bar
-				class="mt-1 mr-1"
+				class="mt-1 mr-0 mr-sm-1"
 				(formSubmitted)="submitSearch($event)"
 				[isLoading]="searchLoading"
 			></hyr-search-bar>

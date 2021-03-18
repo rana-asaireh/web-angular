@@ -1,20 +1,62 @@
 <div class="d-flex align-items-center">
-	<div class="d-flex flex-column mr-2 text-right">
-		<div class="font-weight-bold user-name">{{ user | fullName }}</div>
-		<div class="user-role">{{ userRole }}</div>
-	</div>
-	<div class="d-flex user-logo-container align-items-center justify-content-center rounded-circle">
-		<img
-			(error)="userLogoLoadingError = true"
-			[src]="userLogo"
-			class="rounded-circle"
-			alt="user"
-			*ngIf="userLogo && !userLogoLoadingError"
-		/>
-		<span
-			*ngIf="!userLogo || userLogoLoadingError"
-			class="rounded-circle fs-26"
-			[ngClass]="DEFAULT_USER_LOGO_CLASS"
-		></span>
+	<div class="d-flex flex-column mr-2">
+		<ul
+			class="list-container position-fixed list-unstyled p-2"
+			*ngIf="user"
+			(mouseleave)="isMenuActive = false"
+			(mouseenter)="isMenuActive = true"
+		>
+			<li class="w-100">
+				<a class="menu">
+					<div
+						class="d-flex justify-content-center px-2 menu-title w-100"
+						[ngClass]="isMenuActive ? 'light-shadow' : ''"
+					>
+						<div class="mr-2 mt-2 font-weight-bold">
+							<div class="gray-text fs-12">{{ user | fullName }}</div>
+							<div class="user-role fs-10 text-black">{{ userRole }}</div>
+						</div>
+						<div
+							class="d-flex user-logo-container align-items-center justify-content-center primary-border rounded-circle"
+						>
+							<img
+								(error)="userLogoLoadingError = true"
+								[src]="userLogo"
+								class="rounded-circle"
+								alt="user"
+								*ngIf="userLogo && !userLogoLoadingError"
+							/>
+							<span
+								*ngIf="!userLogo || userLogoLoadingError"
+								class="rounded-circle gray-text fs-26"
+								[ngClass]="DEFAULT_USER_LOGO_CLASS"
+							></span>
+						</div>
+					</div>
+					<ul [ngClass]="isMenuActive ? 'menu-dropdown light-shadow bg-white pt-2 pb-1 px-4' : 'd-none'">
+						<li
+							class="my-2 border-bottom font-weight-bold d-flex flex-row align-items-center"
+							*ngIf="currentUserService.isProfileCompleted()"
+						>
+							<span class="material-icons fs-19"> perm_identity </span>
+							<span class="fs-13 px-2">{{ 'others.profile' | translate }}</span>
+						</li>
+						<li
+							class="my-2 border-bottom fs-13 font-weight-bold d-flex flex-row align-items-center"
+							*ngIf="
+								currentUserService.isProfileCompleted() || currentUserService.getUserType() === 'Admin'
+							"
+						>
+							<span class="material-icons fs-19"> settings </span>
+							<span class="fs-13 px-2">{{ 'others.settings' | translate }}</span>
+						</li>
+						<li class="my-2 fs-13 font-weight-bold d-flex flex-row align-items-center" (click)="logout()">
+							<span class="material-icons fs-19"> power_settings_new </span>
+							<span class="fs-13 px-2">{{ 'others.sign_out' | translate }}</span>
+						</li>
+					</ul>
+				</a>
+			</li>
+		</ul>
 	</div>
 </div>
