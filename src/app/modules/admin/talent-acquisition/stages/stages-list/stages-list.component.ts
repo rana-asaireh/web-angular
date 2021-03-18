@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Stage } from '@shared/models/stage';
 
 @Component({
@@ -10,6 +10,7 @@ export class StagesListComponent implements OnInit {
 	constructor() {}
 
 	@Input() stagesList: Stage[] = [];
+	@Output() stageSelected = new EventEmitter();
 
 	ngOnInit(): void {}
 }

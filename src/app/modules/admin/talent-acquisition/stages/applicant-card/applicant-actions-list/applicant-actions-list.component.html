@@ -1,17 +1,20 @@
 <div class="d-flex flex-row">
-	<!-- <ng-container *ngFor="let item of actionsList">
-		<hyr-button
-			*ngIf="item.isAllowed"
-			[icon]="item.icon"
-			[disabled]="!item.isAllowed"
-			classes="primary-border px-1 fs-16 mx-1 btn-sm"
-			(clicked)="showModal(item)"
-			[ngbTooltip]="item.title | translate"
-		></hyr-button>
-	</ng-container> -->
+	<ng-container *ngFor="let item of actionsList">
+		<div class="mr-1">
+			<hyr-button
+				*ngIf="item.isAllowed"
+				[icon]="item.icon"
+				[disabled]="!item.isAllowed"
+				classes="primary-border px-1 fs-16 btn-sm"
+				(clicked)="showModal(item)"
+				[ngbTooltip]="item.title | translate"
+			></hyr-button>
+		</div>
+	</ng-container>
 	<!--Profile video modal-->
-	<ng-template #VideoModal>
+	<ng-template #videoModal>
 		<hyr-profile-video-modal
+			[video]="jobSeekerData?.profile_video"
 			(closeModal)="closeModal()"
 			(shareVideo)="shareProfileVideo()"
 		></hyr-profile-video-modal>

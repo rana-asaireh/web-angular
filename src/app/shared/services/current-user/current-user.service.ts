@@ -84,7 +84,8 @@ export class CurrentUserService {
 
 	/**
 	 * Set user data based where its add [local storage, session storage]
-	 */ setUserData(userData: any, rememberUser: boolean | string): void {
+	 */
+	setUserData(userData: any, rememberUser: boolean | string): void {
 		this.localStorageService.removeLocalStorageItem('user');
 		this.localStorageService.removeSessionStorageItem('user');
 

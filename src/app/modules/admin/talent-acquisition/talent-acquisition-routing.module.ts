@@ -4,7 +4,7 @@ import { FoldersComponent } from './folders/folders.component';
 import { StagesComponent } from './stages/stages.component';
 
 const routes: Routes = [
-	{ path: 'applications/:jobId', component: StagesComponent },
+	{ path: 'application/:jobId', component: StagesComponent },
 	{ path: 'folders', component: FoldersComponent },
 ];
 
