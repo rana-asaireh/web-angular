@@ -29,9 +29,9 @@ export class StagesComponent implements OnInit {
 	defaultCurrency = '';
 
 	ngOnInit(): void {
-		this.getStagesList();
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			this.jobId = params.get('jobId') as string;
+			this.getStagesList(this.jobId);
 			this.getApplicantsList(this.jobId);
 		});
 		this.getWebsiteSettings();
@@ -39,12 +39,12 @@ export class StagesComponent implements OnInit {
 
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.getWebsiteSettings().subscribe((settings: any) => {
-			console.log(settings);
 			this.defaultCurrency = settings.default_currency;
 		});
 	}
-	getStagesList(): void {
-		this.talentAcquisitionService.getStagesList().subscribe((data: Stage[]) => {
+
+	getStagesList(jobId: string): void {
+		this.talentAcquisitionService.getStagesList(jobId).subscribe((data: Stage[]) => {
 			this.stagesList = data;
 		});
 	}

@@ -839,6 +839,12 @@
         "add": "Add",
         "incomplete_profile": "Incomplete Profile",
         "reference_id" : "Reference id",
-        "no_applicants_in_this_stage": "no applicants in this stage"
+        "no_applicants_in_this_stage": "no applicants in this stage",
+        "comments": "Comments",
+        "candidate_moved_to_shortlist_successfully": "Candidate moved to short list successfully",
+        "candidate_shortlisted_to_job_successfully": "Candidate short listed to a job successfully",
+        "candidate_shared_with_hiring_manager_successfully": "Candidate shared with hiring manager successfully",
+        "candidate_rated_successfully": "Candidate rated successfully",
+        "candidate_rejected_successfully": "Candidate rejected successfully"
     }
 }
