@@ -3,6 +3,9 @@ import { PermissionsService } from '../../../services/permissions.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
+import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Jobseeker } from '@shared/models/applicant';
 
 @Component({
@@ -15,6 +18,8 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		private permissionsService: PermissionsService,
 		public modalService: NgbModal,
 		private translateService: TranslateService,
+		private talentAcquisitionService: TalentAcquisitionService,
+		private toastService: ToastService,
 	) {}
 
 	@ViewChild('videoModal') videoModal: any;
@@ -30,8 +35,11 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		reject: () => this.rejectCandidate(),
 		shareToHiringManager: () => this.shareToHiringManager(),
 	};
+	folderList: any = {};
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.getAllFolders();
+	}
 
 	ngAfterViewInit(): void {
 		this.actionsList = [
@@ -151,9 +159,63 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	rejectCandidate(): void {}
 	shareToHiringManager(): void {}
 
-	// TODO: will be done by hala
-	addToFolder(): void {
-		// here will send the data to api
+	getAllFolders(page?: number): void {
+		const pageToSend = page ? page : 1;
+		this.talentAcquisitionService.getFolders({ page: pageToSend, limit: 3 }).subscribe(data => {
+			this.folderList = data;
+		});
+	}
+
+	createFolder(event: any): void {
+		this.talentAcquisitionService.createFolder(event).subscribe(() => {
+			this.getAllFolders();
+			this.toastService.show(this.translateService.instant('talent_acquisition.folder_added_successfully'), {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+		});
+	}
+
+	addToFolder(event: any): void {
+		const jobseekers = [];
+		jobseekers.push(event.applicantId);
+		this.talentAcquisitionService.addJobseekerToFolder(event.folderId, jobseekers).subscribe(data => {
+			this.toastService.show(data.message, {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+		});
+		this.getAllFolders(1); // go back to page 1
+		this.modalService.dismissAll();
+	}
+
+	deleteFolder(id: string): void {
+		this.talentAcquisitionService.deleteFolder(id).subscribe(() => {
+			this.toastService.show(this.translateService.instant('talent_acquisition.folder_deleted_successfully'), {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+			this.getAllFolders(1); // reload folders after deletion
+		});
+	}
+
+	updateFolder(event: any): void {
+		this.talentAcquisitionService.updateFolder(event.folderId, event.name).subscribe(() => {
+			this.toastService.show(this.translateService.instant('talent_acquisition.folder_updated_successfully'), {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+			this.getAllFolders(1); // reload folders after update
+		});
+	}
+
+	folderPageChanged(event: any): void {
+		this.getAllFolders(event);
+	}
+
+	closeFolderModal(): void {
+		this.getAllFolders(1); // go back to page 1
+		this.modalService.dismissAll();
 	}
 
 	closeModal(): void {

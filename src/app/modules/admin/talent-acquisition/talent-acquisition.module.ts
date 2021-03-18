@@ -14,7 +14,9 @@ import { TagsModalComponent } from './stages/action-modals/tags-modal/tags-modal
 import { AddToFolderModalComponent } from './stages/action-modals/add-to-folder-modal/add-to-folder-modal.component';
 import { ShortToJobModalComponent } from './stages/action-modals/short-to-job-modal/short-to-job-modal.component';
 import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
+import { ReactiveFormsModule } from '@angular/forms';
 import { TalentAcquisitionFiltersComponent } from './talent-acquisition-filters/talent-acquisition-filters.component';
+import { FoldersComponent } from './folders/folders.component';
 import { ApplicantMainInfoComponent } from './components/applicant-main-info/applicant-main-info.component';
 
 @NgModule({
@@ -29,8 +31,16 @@ import { ApplicantMainInfoComponent } from './components/applicant-main-info/app
 		AddToFolderModalComponent,
 		ShortToJobModalComponent,
 		TalentAcquisitionFiltersComponent,
+		FoldersComponent,
 		ApplicantMainInfoComponent,
 	],
-	imports: [CommonModule, TalentAcquisitionRoutingModule, SharedModule, JobSeekerModule, NgbTooltipModule],
+	imports: [
+		CommonModule,
+		TalentAcquisitionRoutingModule,
+		SharedModule,
+		JobSeekerModule,
+		NgbTooltipModule,
+		ReactiveFormsModule,
+	],
 })
 export class TalentAcquisitionModule {}
