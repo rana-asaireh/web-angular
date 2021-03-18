@@ -153,7 +153,14 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 
 	shareProfileVideo(): void {}
 
-	shortToJob(): void {}
+	shortToJob(selectedJob: string): void {
+		this.talentAcquisitionService.shortToJob(this.applicantData._id, selectedJob).subscribe(() => {
+			this.toastService.show('talent_acquisition.candidate_shortlisted_to_job_successfully', {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+		});
+	}
 
 	addTags(): void {}
 

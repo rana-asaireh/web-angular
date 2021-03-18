@@ -19,7 +19,7 @@ export class TalentAcquisitionService {
 	 * @return Observable
 	 */
 	getStagesList(jobId: string): Observable<Stage[]> {
-		return this.http.get(`${apiPaths.admin.talentAcquisition.stagesList}?job_post=${jobId}`).pipe(
+		return this.http.get(`${apiPaths.admin.talentAcquisition.stagesList}?id=${jobId}`).pipe(
 			map((stages: any) => {
 				let totalCount = 0;
 				// always add new static stage at the beginning applications
@@ -40,8 +40,13 @@ export class TalentAcquisitionService {
 	 * @return Observable
 	 */
 	getApplicantsList(jobId: string, stage: string = '', page: number = 1): Observable<Applicants> {
+		let stageQuery = '';
+		if (stage) {
+			stageQuery = `&stage=${stage}`;
+		}
+
 		return this.http
-			.get(`${apiPaths.admin.talentAcquisition.applicantsList}?job_post=${jobId}&stage=${stage}&page=${page}`)
+			.get(`${apiPaths.admin.talentAcquisition.applicantsList}?job_post=${jobId}&page=${page}${stageQuery}`)
 			.pipe(
 				map((data: any) => {
 					return data as Applicants;
@@ -84,6 +89,23 @@ export class TalentAcquisitionService {
 	rateCandidate(jobSeekerId: string, ratingData: any): Observable<Applicants> {
 		return this.http
 			.put(`${apiPaths.admin.talentAcquisition.rateCandidate.replace('{id}', jobSeekerId)}`, ratingData)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	/**
+	 * shotlist the candidate to another job
+	 * @return Observable
+	 */
+	shortToJob(applicationId: string, selectedJob: string): Observable<Applicants> {
+		return this.http
+			.put(`${apiPaths.admin.talentAcquisition.shortCandidateToJob}`, {
+				job_application: applicationId,
+				job_post: selectedJob,
+			})
 			.pipe(
 				map((data: any) => {
 					return data;
@@ -148,5 +170,17 @@ export class TalentAcquisitionService {
 					return data;
 				}),
 			);
+	}
+
+	/**
+	 * get all jobs [published & expired]
+	 * @return Observable
+	 */
+	getJobsList(title: string): Observable<any> {
+		return this.http.get(`${apiPaths.jobSeeker.jobPost}?expired=${true}&title=${title}`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
 	}
 }

@@ -14,8 +14,9 @@
 		label="talent_acquisition.cancel"
 	></hyr-button>
 	<hyr-button
-		(clicked)="shortToJob.emit()"
+		(clicked)="shortToJob()"
 		type="button"
+		[disabled]="!formGroup.valid"
 		classes="btn-primary"
 		label="talent_acquisition.submit"
 	></hyr-button>
