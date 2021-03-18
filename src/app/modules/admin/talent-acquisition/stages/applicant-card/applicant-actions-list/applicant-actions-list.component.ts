@@ -1,0 +1,241 @@
+import { AfterViewInit, Component, Input, OnInit, ViewChild } from '@angular/core';
+import { PermissionsService } from '../../../services/permissions.service';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { TranslateService } from '@ngx-translate/core';
+import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { Jobseeker } from '@shared/models/applicant';
+
+@Component({
+	selector: 'hyr-applicant-actions-list',
+	templateUrl: './applicant-actions-list.component.html',
+	styleUrls: ['./applicant-actions-list.component.scss'],
+})
+export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
+	constructor(
+		private permissionsService: PermissionsService,
+		public modalService: NgbModal,
+		private translateService: TranslateService,
+		private talentAcquisitionService: TalentAcquisitionService,
+		private toastService: ToastService,
+	) {}
+
+	@ViewChild('videoModal') videoModal: any;
+	@ViewChild('ratingModal') ratingModal: any;
+	@ViewChild('addTagModal') addTagModal: any;
+	@ViewChild('shortToJobModal') shortToJobModal: any;
+	@ViewChild('addToFolderModal') addToFolderModal: any;
+	@Input() actions: any[] = [];
+	@Input() jobSeekerData!: Jobseeker;
+	actionsList: any = [];
+	activeModalAction = '';
+	actionsMethods = {
+		shortlist: () => this.moveToShortList(),
+		reject: () => this.rejectCandidate(),
+		shareToHiringManager: () => this.shareToHiringManager(),
+	};
+	folderList: any = {};
+
+	ngOnInit(): void {
+		this.getAllFolders();
+	}
+
+	ngAfterViewInit(): void {
+		this.actionsList = [
+			{
+				key: 'profile_video',
+				icon: 'videocam',
+				modal: this.videoModal,
+				title: 'talent_acquisition.profile_video',
+				isAllowed: this.permissionsService.isAllowedAction(),
+			},
+			{
+				key: 'shortlist_applicant',
+				icon: 'filter_alt',
+				type: 'confirmation',
+				title: `talent_acquisition.shortlist`,
+				message: 'sure_to_move_this_candidate_into_shortlist',
+				actionName: 'shortlist',
+				isAllowed: this.permissionsService.isAllowedAction(),
+			},
+			{
+				key: 'reject_applicant',
+				icon: 'highlight_off',
+				type: 'confirmation',
+				title: `talent_acquisition.reject_candidate`,
+				message: 'sure_to_reject_this_candidate',
+				actionName: 'reject',
+				isAllowed: this.permissionsService.isAllowedAction(),
+			},
+			{
+				key: 'short_to_job',
+				icon: 'fact_check',
+				title: `talent_acquisition.short_to_job`,
+				message: 'short_candidate_to_job',
+				actionName: 'shortToJob',
+				modal: this.shortToJobModal,
+				isAllowed: this.permissionsService.isAllowedAction(),
+			},
+			{
+				key: 'show_applicant_cv',
+				icon: 'attach_file',
+				title: `talent_acquisition.show_cv`,
+				actionName: 'showCV',
+				type: 'link',
+				isAllowed: this.permissionsService.isAllowedAction(),
+			},
+			{
+				key: 'share_to_hiring_manager',
+				icon: 'people_alt',
+				title: `talent_acquisition.share_to_hiring_manager`,
+				message: 'sure_share_to_hiring_manager',
+				actionName: 'shareToHiringManager',
+				type: 'confirmation',
+				isAllowed: this.permissionsService.isAllowedAction(),
+			},
+			{
+				key: 'add_tag',
+				icon: 'local_offer',
+				title: `talent_acquisition.add_tags`,
+				modal: this.addTagModal,
+				actionName: 'addTag',
+				isAllowed: this.permissionsService.isAllowedAction(),
+			},
+			{
+				key: 'rate_applicant',
+				icon: 'stars',
+				title: `talent_acquisition.rate_candidate`,
+				modal: this.ratingModal,
+				actionName: 'addRating',
+				isAllowed: this.permissionsService.isAllowedAction(),
+			},
+			{
+				key: 'show_applicant_history',
+				icon: 'format_align_justify',
+				title: `talent_acquisition.show_history`,
+				modal: 'history',
+				actionName: 'showHistory',
+				isAllowed: this.permissionsService.isAllowedAction(),
+			},
+			{
+				key: 'add_to_folder',
+				icon: 'move_to_inbox',
+				title: 'talent_acquisition.add_to_folder',
+				modal: this.addToFolderModal,
+				actionName: 'addToFolder',
+				isAllowed: this.permissionsService.isAllowedAction(),
+			},
+		];
+
+		if (!this.actions.length) {
+			this.actions = this.actionsList;
+		} else {
+			this.actions = this.actionsList.filter((action: any) => this.actions.indexOf(action.key) > -1);
+		}
+	}
+
+	showModal(action: any): void {
+		this.activeModalAction = action.action;
+
+		switch (action.type) {
+			case 'confirmation':
+				this.showConfirmModal(action.action, action.message);
+				break;
+			case 'link':
+				break;
+			default:
+				this.modalService.open(action.modal, { centered: true }).result.then(
+					() => {},
+					() => {},
+				);
+				break;
+		}
+	}
+
+	showConfirmModal(actionName: string, message: string): void {
+		const modal = this.modalService.open(ModalComponent, { centered: true });
+		modal.componentInstance.body = this.translateService.instant(`talent_acquisition.${message}`);
+
+		modal.result
+			.then(result => {
+				if (result) {
+					this.actionsMethods[actionName]();
+				}
+			})
+			.catch(() => {})
+			.finally();
+	}
+
+	shareProfileVideo(): void {}
+	shortToJob(): void {}
+	rateApplicant(): void {}
+	addTags(): void {}
+	moveToShortList(): void {}
+	rejectCandidate(): void {}
+	shareToHiringManager(): void {}
+
+	getAllFolders(page?: number): void {
+		const pageToSend = page ? page : 1;
+		this.talentAcquisitionService.getFolders({ page: pageToSend, limit: 3 }).subscribe(data => {
+			this.folderList = data;
+		});
+	}
+
+	createFolder(event: any): void {
+		this.talentAcquisitionService.createFolder(event).subscribe(() => {
+			this.getAllFolders();
+			this.toastService.show(this.translateService.instant('talent_acquisition.folder_added_successfully'), {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+		});
+	}
+
+	addToFolder(event: any): void {
+		const jobseekers = [];
+		jobseekers.push(event.applicantId);
+		this.talentAcquisitionService.addJobseekerToFolder(event.folderId, jobseekers).subscribe(data => {
+			this.toastService.show(data.message, {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+		});
+		this.getAllFolders(1); // go back to page 1
+		this.modalService.dismissAll();
+	}
+
+	deleteFolder(id: string): void {
+		this.talentAcquisitionService.deleteFolder(id).subscribe(() => {
+			this.toastService.show(this.translateService.instant('talent_acquisition.folder_deleted_successfully'), {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+			this.getAllFolders(1); // reload folders after deletion
+		});
+	}
+
+	updateFolder(event: any): void {
+		this.talentAcquisitionService.updateFolder(event.folderId, event.name).subscribe(() => {
+			this.toastService.show(this.translateService.instant('talent_acquisition.folder_updated_successfully'), {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+			this.getAllFolders(1); // reload folders after update
+		});
+	}
+
+	folderPageChanged(event: any): void {
+		this.getAllFolders(event);
+	}
+
+	closeFolderModal(): void {
+		this.getAllFolders(1); // go back to page 1
+		this.modalService.dismissAll();
+	}
+
+	closeModal(): void {
+		this.modalService.dismissAll();
+	}
+}

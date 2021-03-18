@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 
 @Component({
 	selector: 'hyr-application-sub-stages',
@@ -8,5 +8,12 @@ import { Component, OnInit } from '@angular/core';
 export class ApplicationSubStagesComponent implements OnInit {
 	constructor() {}
 
+	@ViewChild('nav') ngbNav: any;
+	activeTab = 'profile';
+
 	ngOnInit(): void {}
+
+	changeTab(tabId: string): void {
+		this.activeTab = tabId;
+	}
 }

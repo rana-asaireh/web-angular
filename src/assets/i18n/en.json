@@ -786,6 +786,11 @@
         "personal_information": "Personal Information",
         "other_information": "Other Information",
         "uploaded_by": "Uploaded By",
-        "junk": "Junk"
+        "junk": "Junk",
+		"profile": "Profile",
+		"hiring_process": "Hiring Process",
+		"process_logs": "Process Logs",
+		"team_feeds": "Team Feeds",
+		"rating": "Rating"
     }
 }
