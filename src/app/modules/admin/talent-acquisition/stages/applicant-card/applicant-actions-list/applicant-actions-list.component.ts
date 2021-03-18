@@ -194,7 +194,17 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		});
 	}
 
-	shareToHiringManager(): void {}
+	shareToHiringManager(): void {
+		this.talentAcquisitionService.shareToHiringManager(this.applicantData._id).subscribe(() => {
+			this.toastService.show(
+				this.translateService.instant('talent_acquisition.candidate_shared_with_hiring_manager_successfully'),
+				{
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				},
+			);
+		});
+	}
 
 	getAllFolders(page?: number): void {
 		const pageToSend = page ? page : 1;

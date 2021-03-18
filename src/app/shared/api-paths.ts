@@ -204,6 +204,7 @@ export const apiPaths = {
 			shortCandidateToJob: `${environment.apiPath}/job-applications/shortlist`,
 			rejectCandidate: `${environment.apiPath}/job-applications/{id}/unsuccessful`,
 			rateCandidate: `${environment.apiPath}/job-seeker/{id}/rate`,
+			shareToHiringManager: `${environment.apiPath}/job-applications/{id}/share-with-manager`,
 		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,
