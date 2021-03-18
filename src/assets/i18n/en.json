@@ -869,6 +869,8 @@
 		"export_to_excel": "Export to Excel",
 		"save_search": "Save Search",
 		"last_seen": "Last Seen",
-		"reference_id": "Reference ID"
+		"incomplete_profile": "Incomplete Profile",
+        "reference_id" : "Reference id",
+        "no_applicants_in_this_stage": "no applicants in this stage"
 	}
 }

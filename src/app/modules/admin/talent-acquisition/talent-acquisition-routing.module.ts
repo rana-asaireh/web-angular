@@ -6,7 +6,7 @@ import { CandidateSearchPageComponent } from './candidate-search-page/candidate-
 
 const routes: Routes = [
 	{ path: 'candidate-search/:jobId', component: CandidateSearchPageComponent },
-	{ path: 'applications/:jobId', component: StagesComponent },
+	{ path: 'application/:jobId', component: StagesComponent },
 	{ path: 'folders', component: FoldersComponent },
 ];
 

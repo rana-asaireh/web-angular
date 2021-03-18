@@ -1,0 +1,33 @@
+<div class="d-flex">
+	<div class="d-flex justify-content-center align-items-center">
+		<img class="primary-radius" [src]="applicantAvatar" alt="applicant-photo" />
+	</div>
+	<div class="d-flex flex-column mx-2 text-capitalize">
+		<h6 class="fs-14 mb-0">{{ jobSeekerData | fullName }}</h6>
+		<span class="fs-13">{{ currentCompany.job }}</span>
+		<span class="fs-13">{{ currentCompany.company }}</span>
+		<span class="fs-13">
+			{{ jobSeekerData.current_city_of_residence?.job_post }}
+			<span *ngIf="jobSeekerData.current_country_of_residence?.job_post">,</span>
+			{{ jobSeekerData.current_country_of_residence?.job_post }}
+		</span>
+		<span class="fs-13"
+			>{{ 'talent_acquisition.application_date' | translate }}: {{ applicationDate | date: 'mediumDate' }}</span
+		>
+		<span class="fs-13">
+			<span class="text-primary d-none">
+				{{ 'talent_acquisition.uploaded_by' | translate }}:
+				<!--TODO:: agency will be here when ready-->
+				-
+			</span>
+			<span class="text-danger px-2" *ngIf="!jobSeekerData?.completed">
+				{{ 'talent_acquisition.incomplete_profile' | translate }}
+			</span>
+		</span>
+		<span
+			class="px-2 mt-2 col-md-8 primary-border primary-border-color fs-13 primary-radius primary-text text-capitalize"
+		>
+			{{ 'talent_acquisition.reference_id' | translate }}: {{ jobSeekerData?.job_seeker_sequential_id }}
+		</span>
+	</div>
+</div>

@@ -19,6 +19,7 @@ import { FoldersComponent } from './folders/folders.component';
 import { CandidateSearchPageComponent } from './candidate-search-page/candidate-search-page.component';
 import { CandidateCardComponent } from './candidate-search-page/candidate-card/candidate-card.component';
 import { JobApplicantLookingStatusComponent } from './candidate-search-page/job-applicant-looking-status/job-applicant-looking-status.component';
+import { ApplicantMainInfoComponent } from './components/applicant-main-info/applicant-main-info.component';
 
 @NgModule({
 	declarations: [
@@ -36,6 +37,7 @@ import { JobApplicantLookingStatusComponent } from './candidate-search-page/job-
 		CandidateCardComponent,
 		JobApplicantLookingStatusComponent,
 		FoldersComponent,
+		ApplicantMainInfoComponent,
 	],
 	imports: [
 		CommonModule,

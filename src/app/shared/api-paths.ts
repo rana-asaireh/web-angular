@@ -199,7 +199,7 @@ export const apiPaths = {
 			deleteFolder: `${environment.apiPath}/folders/{id}`,
 			updateFolder: `${environment.apiPath}/folders/{id}`,
 			addToFolder: `${environment.apiPath}/folders/{id}/jobseekers`,
-			applicantsList: `${environment.apiPath}/job-applications/{id}`,
+			applicantsList: `${environment.apiPath}/job-applications`,
 		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,

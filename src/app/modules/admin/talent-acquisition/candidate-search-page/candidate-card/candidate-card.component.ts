@@ -21,43 +21,6 @@ export class CandidateCardComponent implements OnInit {
 	});
 	actions = ['rate_applicant', 'add_to_folder', 'short_to_job', 'show_applicant_cv', 'add_tag'];
 
-	// TODO:: will be removed when backend ready
-	skills = [
-		{
-			_id: '6045b5e0a3e9c57bb6067646',
-			skill: {
-				job_post_enabled: true,
-				job_seeker_enabled: true,
-				_id: '6033bf1f67b37910938f3d3f',
-				job_seeker: 'A-133',
-				job_post: 'A-133',
-			},
-			level: 'beginner',
-		},
-		{
-			_id: '6045b5e0a3e9c57bb6067647',
-			skill: {
-				job_post_enabled: true,
-				job_seeker_enabled: true,
-				_id: '6033bf1f67b37910938f3d43',
-				job_seeker: 'A/R analysis',
-				job_post: 'A/R analysis',
-			},
-			level: 'expert',
-		},
-		{
-			_id: '6045b5e0a3e9c57bb6067648',
-			skill: {
-				job_post_enabled: true,
-				job_seeker_enabled: true,
-				_id: '6033bf1f67b37910938f3d3b',
-				job_seeker: 'A + Certified',
-				job_post: 'A + Certified',
-			},
-			level: 'intermediate',
-		},
-	];
-
 	constructor(private inputsGenerator: InputsGeneratorService) {}
 
 	ngOnInit(): void {

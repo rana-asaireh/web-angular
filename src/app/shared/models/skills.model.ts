@@ -3,6 +3,7 @@ import { FilterStatusOptions } from './dropdown-values.model';
 export interface Skill {
 	name?: string;
 	_id?: string;
+	level: string;
 	job_post?: string;
 	job_seeker?: string;
 }

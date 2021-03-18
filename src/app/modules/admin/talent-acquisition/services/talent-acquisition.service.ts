@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { Stage } from '@shared/models/stage';
+import { Applicants } from '@shared/models/applicant';
 
 @Injectable({
 	providedIn: 'root',
@@ -38,12 +39,14 @@ export class TalentAcquisitionService {
 	 * get applicants list
 	 * @return Observable
 	 */
-	getApplicantsList(jobId: string): Observable<Stage[]> {
-		return this.http.get(apiPaths.admin.talentAcquisition.applicantsList.replace('{id}', jobId)).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
+	getApplicantsList(jobId: string, stage: string = '', page: number = 1): Observable<Applicants> {
+		return this.http
+			.get(`${apiPaths.admin.talentAcquisition.applicantsList}?job_post=${jobId}&stage=${stage}&page=${page}`)
+			.pipe(
+				map((data: any) => {
+					return data as Applicants;
+				}),
+			);
 	}
 
 	// fill options list of drop down
