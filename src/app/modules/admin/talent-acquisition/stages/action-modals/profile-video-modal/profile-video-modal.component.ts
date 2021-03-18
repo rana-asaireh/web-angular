@@ -1,4 +1,5 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-profile-video-modal',
@@ -8,8 +9,17 @@ import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 export class ProfileVideoModalComponent implements OnInit {
 	constructor() {}
 
+	@Input() video: any;
 	@Output() shareVideo = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.getProfileVideo();
+	}
+
+	getProfileVideo(): void {
+		if (this.video) {
+			this.video = apiPaths.files.getFile.replace('{file_key}', this.video);
+		}
+	}
 }

@@ -848,6 +848,9 @@
 		"add": "Add",
 		"folder": "Folder",
 		"folders": "Folder",
-		"create_new": "Create New"
-	}
+		"create_new": "Create New",
+        "incomplete_profile": "Incomplete Profile",
+        "reference_id" : "Reference id",
+        "no_applicants_in_this_stage": "no applicants in this stage"
+    }
 }

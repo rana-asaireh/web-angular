@@ -13,6 +13,13 @@ export interface Country {
 	_id: string;
 	deleted?: boolean;
 }
+export interface City {
+	name?: string;
+	job_post?: string;
+	job_seeker?: string;
+	_id: string;
+	deleted?: boolean;
+}
 export interface CountriesList {
 	docs: Country[];
 	totalDocs: number;

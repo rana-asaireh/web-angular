@@ -17,6 +17,7 @@ import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { ReactiveFormsModule } from '@angular/forms';
 import { TalentAcquisitionFiltersComponent } from './talent-acquisition-filters/talent-acquisition-filters.component';
 import { FoldersComponent } from './folders/folders.component';
+import { ApplicantMainInfoComponent } from './components/applicant-main-info/applicant-main-info.component';
 
 @NgModule({
 	declarations: [
@@ -31,6 +32,7 @@ import { FoldersComponent } from './folders/folders.component';
 		ShortToJobModalComponent,
 		TalentAcquisitionFiltersComponent,
 		FoldersComponent,
+		ApplicantMainInfoComponent,
 	],
 	imports: [
 		CommonModule,

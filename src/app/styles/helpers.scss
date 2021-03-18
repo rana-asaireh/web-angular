@@ -25,6 +25,9 @@
 .primary-border {
 	border: $border;
 }
+.primary-border-color {
+	border-color: $primary;
+}
 .primary-radius {
 	border-radius: 4px;
 }
@@ -85,6 +88,7 @@ ngb-pagination {
 	cursor: auto;
 }
 .page-head {
+	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	background: $page-heading-bg-color;
@@ -92,7 +96,7 @@ ngb-pagination {
 	font-weight: 500;
 	width: 100%;
 	font-size: 20px;
-	@extend .p-4;
+	padding: 1.5rem;
 	border-bottom: $border;
 }
 @include media-breakpoint-down('sm') {
