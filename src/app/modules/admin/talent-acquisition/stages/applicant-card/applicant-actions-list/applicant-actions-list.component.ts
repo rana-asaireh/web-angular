@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, Input, OnInit, ViewChild } from '@angular/core';
 import { PermissionsService } from '../../../services/permissions.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -21,6 +21,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	@ViewChild('addTagModal') addTagModal: any;
 	@ViewChild('shortToJobModal') shortToJobModal: any;
 	@ViewChild('addToFolderModal') addToFolderModal: any;
+	@Input() actions: any[] = [];
 	actionsList: any = [];
 	activeModalAction = '';
 	actionsMethods = {
@@ -107,6 +108,13 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				isAllowed: this.permissionsService.isAllowedAction(),
 			},
 		];
+
+		if (!this.actions.length) {
+			this.actions = this.actionsList;
+		} else {
+			this.actions = this.actionsList.filter((action: any) => this.actions.indexOf(action.icon) > -1);
+		}
+		console.log(this.actions);
 	}
 
 	showModal(action: any): void {
