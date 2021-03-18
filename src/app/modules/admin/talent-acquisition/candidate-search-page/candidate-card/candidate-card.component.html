@@ -16,17 +16,16 @@
 				<span class="fs-13">Software developer</span>
 				<span class="fs-13">Bloovo Middle East</span>
 				<span class="fs-13">Riyadh, Saudi Arabia</span>
-				<span class="fs-13">{{ 'talent_acquisition.application_date' | translate }}: 6 Jan, 2021</span>
-				<span class="fs-13"
-					>{{ 'talent_acquisition.uploaded_by' | translate }}:
-					<span class="text-primary">Thomas Millar</span> -
-					<span class="text-danger px-2">Incomplete Profile</span>
+				<span class="fs-13">{{ 'talent_acquisition.last_seen' | translate }}: 6 Jan, 2021</span>
+				<span class="fs-13 text-primary"
+					>{{ 'talent_acquisition.reference_id' | translate }}:
+					<span class="text-primary">000085</span>
 				</span>
 			</div>
 		</div>
 		<div class="col-md-7 d-flex justify-content-md-end p-3">
 			<div class="d-flex flex-column col-md-5">
-				<span class="text-black fs-14 font-weight-bold">{{ 'talent_acquisition.skills' | translate }}</span>
+				<span class="text-headings fs-14">{{ 'talent_acquisition.skills' | translate }}</span>
 				<div *ngFor="let field of skills" class="mb-1 fs-12">
 					<hyr-skill-item height="5px" [field]="field"></hyr-skill-item>
 				</div>
@@ -35,37 +34,37 @@
 				<hyr-job-applicant-looking-status></hyr-job-applicant-looking-status>
 			</div>
 		</div>
-		<div class="row no-gutters w-100 mt-4 py-3 px-2 bg-body border-top border-bottom">
+		<div class="row no-gutters w-100 mt-4 py-3 px-2 page-heading-bg-color border-top border-bottom">
 			<div class="col-md-3">
 				<div
 					class="primary-radius primary-border d-flex flex-column align-items-center justify-content-center bg-white p-3 mx-md-1"
 				>
-					<h6 class="fs-14 text-black">Bachelor Degree</h6>
-					<span class="fs-13">{{ 'talent_acquisition.highest_education' | translate }}</span>
+					<h6 class="fs-14 text-headings">Bachelor Degree</h6>
+					<span class="fs-13 opacity-3">{{ 'talent_acquisition.highest_education' | translate }}</span>
 				</div>
 			</div>
 			<div class="col-md-3">
 				<div
 					class="primary-radius primary-border d-flex flex-column align-items-center justify-content-center bg-white p-3 mx-md-1"
 				>
-					<h6 class="fs-14 text-black">10</h6>
-					<span class="fs-13">{{ 'talent_acquisition.years_of_experience' | translate }}</span>
+					<h6 class="fs-14 text-headings">10</h6>
+					<span class="fs-13 opacity-3">{{ 'talent_acquisition.years_of_experience' | translate }}</span>
 				</div>
 			</div>
 			<div class="col-md-3">
 				<div
 					class="primary-radius primary-border d-flex flex-column align-items-center justify-content-center bg-white p-3 mx-md-1"
 				>
-					<h6 class="fs-14 text-black">Sar 120000 / Month</h6>
-					<span class="fs-13">{{ 'talent_acquisition.salary_expectations' | translate }}</span>
+					<h6 class="fs-14 text-headings">Sar 120000 / Month</h6>
+					<span class="fs-13 opacity-3">{{ 'talent_acquisition.salary_expectations' | translate }}</span>
 				</div>
 			</div>
 			<div class="col-md-3">
 				<div
 					class="primary-radius primary-border d-flex flex-column align-items-center justify-content-center bg-white p-3 mx-md-1"
 				>
-					<h6 class="fs-14 text-black">Palestinian</h6>
-					<span class="fs-13">{{ 'talent_acquisition.nationality' | translate }}</span>
+					<h6 class="fs-14 text-headings">Palestinian</h6>
+					<span class="fs-13 opacity-3">{{ 'talent_acquisition.nationality' | translate }}</span>
 				</div>
 			</div>
 		</div>

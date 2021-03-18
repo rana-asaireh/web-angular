@@ -863,6 +863,12 @@
 		"back": "Back",
 		"actively_looking": "Actively Looking",
 		"casually_looking": "Casually Looking",
-		"not_looking_but_open": "Not Looking But Open"
+		"not_looking_but_open": "Not Looking But Open",
+		"select_first_page": "Select first page",
+		"select_all_pages": "Select all pages",
+		"export_to_excel": "Export to Excel",
+		"save_search": "Save Search",
+		"last_seen": "Last Seen",
+		"reference_id": "Reference ID"
 	}
 }

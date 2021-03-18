@@ -440,6 +440,12 @@
 		"back": "رجوع",
 		"actively_looking": "Actively Looking",
 		"casually_looking": "Casually Looking",
-		"not_looking_but_open": "Not Looking But Open"
+		"not_looking_but_open": "Not Looking But Open",
+		"select_first_page": "حدد الصفحة الأولى",
+		"select_all_pages": "حدد كافة الصفحات",
+		"export_to_excel": "Export to Excel",
+		"save_search": "حفظ البحث",
+		"last_seen": "آخر ظهور",
+		"reference_id": "Reference ID"
     }
 }

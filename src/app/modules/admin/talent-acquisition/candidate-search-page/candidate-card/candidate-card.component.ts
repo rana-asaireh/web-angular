@@ -19,7 +19,7 @@ export class CandidateCardComponent implements OnInit {
 			classes: 'text-headings fs-14',
 		},
 	});
-	actions = ['stars', 'move_to_inbox', 'fact_check', 'attach_file'];
+	actions = ['rate_applicant', 'add_to_folder', 'short_to_job', 'show_applicant_cv', 'add_tag'];
 
 	// TODO:: will be removed when backend ready
 	skills = [
