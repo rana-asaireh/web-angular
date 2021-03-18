@@ -21,6 +21,7 @@ a {
 }
 
 .title {
+	color: $body-color;
 	&:hover,
 	&:focus {
 		color: $headings-color !important;
@@ -29,5 +30,5 @@ a {
 
 .active-link .title {
 	color: $headings-color !important;
-	font-weight: 700;
+	font-weight: 500;
 }
