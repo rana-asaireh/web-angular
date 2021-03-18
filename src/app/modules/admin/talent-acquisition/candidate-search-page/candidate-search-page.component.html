@@ -1,10 +1,22 @@
-<div class="row">
+<div class="row text-headings">
 	<div class="col-12 mb-4">
-		<hyr-button type="button" classes="btn-primary btn-sm" label="talent_acquisition.back" (clicked)="goBack()">
-		</hyr-button>
+		<div class="d-flex justify-content-between align-items-center">
+			<div></div>
+			<hyr-button
+				type="button"
+				classes="btn-primary btn-sm p-2"
+				label="talent_acquisition.back"
+				(clicked)="goBack()"
+			>
+			</hyr-button>
+		</div>
 	</div>
 	<div class="col-md-3">
 		<hyr-talent-acquisition-filters></hyr-talent-acquisition-filters>
 	</div>
-	<div class="col-md-9"></div>
+	<div class="col-md-9">
+		<div *ngFor="let candidate of [1, 2, 3, 4, 5]">
+			<hyr-candidate-card></hyr-candidate-card>
+		</div>
+	</div>
 </div>
