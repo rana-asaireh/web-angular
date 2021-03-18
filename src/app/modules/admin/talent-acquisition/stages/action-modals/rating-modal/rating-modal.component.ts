@@ -40,7 +40,6 @@ export class RatingModalComponent implements OnInit {
 		});
 		this.ratingValue = ratingData.rating;
 		this.formGroup.controls.comments.patchValue(ratingData.comment);
-		console.log(ratingData);
 	}
 
 	rateChanged($event: any): void {
