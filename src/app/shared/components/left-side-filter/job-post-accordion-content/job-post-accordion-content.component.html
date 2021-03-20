@@ -7,7 +7,7 @@
 	</div>
 </div>
 <div *ngIf="section.type === 'custom'">
-	<div *ngFor="let child of section.children; index as i">
+	<div *ngFor="let child of section.children">
 		<div class="d-flex justify-content-between align-items-baseline w-100 mb-3">
 			<hyr-form-input
 				*ngIf="isDropdown(child) || isTextBox(child)"
@@ -37,6 +37,27 @@
 					(changed)="form.get(section.key)?.get(child.key)?.setValue($event); filterChanged.emit()"
 				>
 				</hyr-slider-range>
+			</div>
+			<div *ngIf="child.type === 'subSection'">
+				<div *ngFor="let item of child.children; index as i">
+					<div
+						*ngIf="i < (itemLimit || showMore)"
+						class="d-flex justify-content-between align-items-baseline"
+					>
+						<label [for]="child.checkboxes[i + 1].key" class="text-headings text-capitalize opacity-3">{{
+							item.name
+						}}</label>
+						<div>
+							<hyr-form-input
+								[input]="child.checkboxes[i + 1]"
+								[form]="formGroup"
+								(checkboxUpdated)="
+									checkboxInputUpdated({ data: $event, key: section?.key, childKey: child.key })
+								"
+							></hyr-form-input>
+						</div>
+					</div>
+				</div>
 			</div>
 		</div>
 	</div>

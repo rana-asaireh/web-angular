@@ -5,6 +5,7 @@ export interface FilterAccordionSectionBasicChild {
 	name?: string;
 	id?: string;
 	key?: string;
+	type?: string;
 	title?: string;
 }
 export interface RangSlider {
@@ -17,5 +18,5 @@ export interface FilterAccordionSection {
 	type: 'accordion' | 'dropdown' | 'custom' | 'input-range';
 	key: string;
 	title: string;
-	children: (FilterAccordionSectionBasicChild | TextBox | Dropdown | RangSlider)[];
+	children: (FilterAccordionSection | FilterAccordionSectionBasicChild | TextBox | Dropdown | RangSlider)[];
 }

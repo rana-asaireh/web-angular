@@ -5,7 +5,7 @@ import { Datepicker } from '@shared/components/form-inputs/components/datepicker
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { FilterAccordionSection } from '@shared/models/filterAccordionSection.model';
+import { FilterAccordionSection, FilterAccordionSectionBasicChild } from '@shared/models/filterAccordionSection.model';
 
 @Component({
 	selector: 'hyr-job-post-accordion-content',
@@ -72,7 +72,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 		if (this.section.type === 'custom') {
 			this.addControlsToForm(this.section);
 		} else {
-			this.generateCheckboxes();
+			this.checkboxes = this.generateCheckboxes(this.section, this.formGroup);
 		}
 		if (this.isStatus) {
 			this.styleStatusText();
@@ -83,38 +83,44 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 		const sectionFormGroup = this.form.get(section.key) as FormGroup;
 		if (sectionFormGroup) {
 			section.children.forEach((child: any) => {
-				sectionFormGroup.addControl(child.key, this.inputsGenerator.generateFormControl(child));
+				if (this.isDropdown(child) || this.isTextBox(child)) {
+					sectionFormGroup.addControl(child.key, this.inputsGenerator.generateFormControl(child));
+				} else if (child.type === 'subSection') {
+					// here we need to generate checkboxes for each child
+					child.checkboxes = this.generateCheckboxes(child, sectionFormGroup);
+				}
 			});
 		}
 	}
 
-	generateCheckboxes(): void {
+	generateCheckboxes(section: FilterAccordionSection, formGroup: FormGroup): Checkbox[] {
+		const checkboxes = [];
 		const selectAllCheckbox = new Checkbox({
-			key: 'selectAll' + this.section.key,
+			key: 'selectAll' + section.key,
 			label: '',
 			value: false,
 			config: {
 				hideTopLabel: true,
 			},
 		});
-		this.checkboxes.push(selectAllCheckbox);
-		this.formGroup.addControl(
-			'selectAll' + this.section.key,
-			this.inputsGenerator.generateFormControl(selectAllCheckbox),
-		);
-		for (const item of this.section.children) {
+		checkboxes.push(selectAllCheckbox);
+		formGroup.addControl('selectAll' + section.key, this.inputsGenerator.generateFormControl(selectAllCheckbox));
+		for (const item of section.children) {
 			const checkbox = new Checkbox({
-				key: item.id,
+				key: (item as FilterAccordionSectionBasicChild).id || '',
 				label: '',
 				value: false,
 				config: {
 					hideTopLabel: true,
 				},
 			});
-			this.checkboxes.push(checkbox);
-			// TODO:: i don't know why we have formGroup and form i think we should have one formGroup as Input
-			this.formGroup.addControl(item.id, this.inputsGenerator.generateFormControl(checkbox));
+			checkboxes.push(checkbox);
+			formGroup.addControl(
+				(item as FilterAccordionSectionBasicChild).id || '',
+				this.inputsGenerator.generateFormControl(checkbox),
+			);
 		}
+		return checkboxes;
 	}
 	toggleShowMore(): void {
 		this.showMore = !this.showMore;

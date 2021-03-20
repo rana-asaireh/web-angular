@@ -47,13 +47,20 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 			this.getCountriesList().pipe(catchError(error => of(error))),
 			this.loadFunctionalArea().pipe(catchError(error => of(error))),
 			this.loadExperienceLevels().pipe(catchError(error => of(error))),
-		]).subscribe(([countriesList, sectorsList, functionalAreasList, experienceLevelsList]) => {
+		]).subscribe(([sectorsList, countriesList, functionalAreasList, experienceLevelsList]) => {
 			this.filterSections = [
 				{
-					type: 'accordion',
+					type: 'custom',
 					key: 'location',
 					title: this.translate.instant('talent_acquisition.location'),
-					children: this.getSectionChildren(countriesList),
+					children: [
+						{
+							type: 'subSection',
+							key: 'country',
+							title: this.translate.instant('talent_acquisition.location'),
+							children: this.getSectionChildren(countriesList),
+						},
+					],
 				},
 				{
 					type: 'custom',
