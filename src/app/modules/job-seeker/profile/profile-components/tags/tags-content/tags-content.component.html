@@ -1,5 +1,10 @@
 <div class="d-flex">
-	<div *ngFor="let tag of tags">
-		<hyr-tags-item [tag]="tag"></hyr-tags-item>
+	<div class="mr-2" *ngFor="let tag of tags; index as i">
+		<hyr-tags-item
+			[tag]="tag"
+			[index]="i"
+			[enableRemove]="enableRemove"
+			(tagRemoved)="tagRemoved.emit($event)"
+		></hyr-tags-item>
 	</div>
 </div>

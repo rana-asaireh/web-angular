@@ -1,4 +1,8 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { FormGroup } from '@angular/forms';
 
 @Component({
 	selector: 'hyr-tags-modal',
@@ -6,10 +10,28 @@ import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 	styleUrls: ['./tags-modal.component.scss'],
 })
 export class TagsModalComponent implements OnInit {
-	constructor() {}
+	constructor(private inputsGeneratorService: InputsGeneratorService) {}
 
 	@Output() submitTags = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
+	@Input() formGroup = new FormGroup({});
+	tags: InputBase<string> = new Dropdown({
+		key: 'tags',
+		label: 'job_seeker.tags_label',
+		value: '',
+		placeholder: 'job_seeker.tags_placeholder',
+		validation: {
+			required: true,
+		},
+		config: {
+			multiple: true,
+			isSearchable: true,
+			addTag: true,
+			canClearAll: false,
+		},
+	});
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.formGroup.addControl('tags', this.inputsGeneratorService.generateFormControl(this.tags));
+	}
 }

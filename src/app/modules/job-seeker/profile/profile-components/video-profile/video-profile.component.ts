@@ -1,8 +1,7 @@
 import { ProfileBaseComponent } from '../profile-base/profile-base.component';
 import { Component, OnInit } from '@angular/core';
-import { DomSanitizer } from '@angular/platform-browser';
-import { ProfileService } from '../../services/profile.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-video-profile',
@@ -15,7 +14,7 @@ export class VideoProfileComponent extends ProfileBaseComponent implements OnIni
 	};
 	profileVideo: any;
 
-	constructor(private profileService: ProfileService, private sanitizer: DomSanitizer, modalService: NgbModal) {
+	constructor(modalService: NgbModal) {
 		super(modalService);
 	}
 
@@ -26,10 +25,7 @@ export class VideoProfileComponent extends ProfileBaseComponent implements OnIni
 
 	getProfileVideo(): void {
 		if (this.fields?.profile_video) {
-			this.profileService.getFile(this.fields?.profile_video).subscribe(res => {
-				const objectURL = URL.createObjectURL(res);
-				this.profileVideo = this.sanitizer.bypassSecurityTrustUrl(objectURL);
-			});
+			this.profileVideo = apiPaths.files.getFile.replace('{file_key}', this.fields?.profile_video);
 		}
 	}
 }

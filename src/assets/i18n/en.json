@@ -870,6 +870,8 @@
         "candidate_has_been_shared_to_hiring_manager_by": "Candidate has been shared to hiring manager by",
         "candidate_has_been_sent_to_junk": "Candidate has been sent to junk",
         "candidate_has_been_sent_to": "Candidate has been sent to",
-        "by": "by"
+        "by": "by",
+        "add_new": "Add New",
+        "are_you_sure_want_to_remove_this_tag": "Are you sure you want to remove this tag?"
     }
 }

@@ -2,7 +2,10 @@
 	<div class="page-head px-3 py-2">
 		<hyr-form-input [input]="selectApplicant" [form]="formGroup"></hyr-form-input>
 		<div class="d-flex flex-row align-items-center">
-			<hyr-applicant-actions-list [applicantData]="applicantData"></hyr-applicant-actions-list>
+			<hyr-applicant-actions-list
+				[applicantData]="applicantData"
+				(tagsAdded)="concatenateTags($event)"
+			></hyr-applicant-actions-list>
 			<span class="primary-text fs-13 pl-3">{{ applicantData.current_stage?.stage?.name }}</span>
 		</div>
 	</div>
@@ -77,5 +80,22 @@
 				</div>
 			</div>
 		</div>
+		<div class="d-flex py-3 px-2">
+			<hyr-tags-content
+				[tags]="applicantData.jobseeker.tags"
+				enableRemove="true"
+				(tagRemoved)="confirmRemoveTag($event)"
+			></hyr-tags-content>
+			<hyr-button
+				classes="btn-sm fs-13"
+				label="talent_acquisition.add_new"
+				(clicked)="showAddTagsModal()"
+			></hyr-button>
+		</div>
 	</div>
 </div>
+
+<!--Add tag modal-->
+<ng-template #addTagModal>
+	<hyr-tags-modal (closeModal)="closeModal()" (submitTags)="concatenateTags($event)"></hyr-tags-modal>
+</ng-template>

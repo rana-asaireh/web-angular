@@ -1,5 +1,5 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { Tag } from '@shared/models/profile.model';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Tag } from '@shared/models/tag.model';
 
 @Component({
 	selector: 'hyr-tags-item',
@@ -8,6 +8,9 @@ import { Tag } from '@shared/models/profile.model';
 })
 export class TagsItemComponent implements OnInit {
 	@Input() tag: Tag | undefined;
+	@Input() enableRemove = false;
+	@Input() index: number | undefined;
+	@Output() tagRemoved = new EventEmitter();
 
 	constructor() {}
 
