@@ -855,7 +855,7 @@
 		"functional_areas": "Functional Areas",
 		"job_types": "Job Types",
 		"admins": "Admins",
-		"functionalAreas": "Functional Areas",
+		"functional_area": "Functional Area",
 		"experience_levels": "Experience Levels",
 		"incomplete_profile": "Incomplete Profile",
 		"reference_id": "Reference id",
@@ -890,6 +890,7 @@
 		"last_active": "Last active",
 		"profile_picture": "Profile picture",
 		"elevator_pitch": "Elevator pitch",
-		"driving_license": "Driving license"
+		"driving_license": "Driving license",
+		"age": "Age"
 	}
 }

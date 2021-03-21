@@ -34,7 +34,7 @@
 					[min]="child.min"
 					[max]="child.max"
 					class="w-100"
-					(changed)="form.get(section.key)?.get(child.key)?.setValue($event); filterChanged.emit()"
+					(changed)="rangeChanged(child, $event)"
 				>
 				</hyr-slider-range>
 			</div>

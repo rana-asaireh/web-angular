@@ -87,7 +87,8 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 					this.isDropdown(child) ||
 					this.isTextBox(child) ||
 					this.isPhoneInput(child) ||
-					this.isCheckbox(child)
+					this.isCheckbox(child) ||
+					child.isRange
 				) {
 					sectionFormGroup.addControl(child.key, this.inputsGenerator.generateFormControl(child));
 				} else if (child.type === 'subSection') {
@@ -223,5 +224,13 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 
 	getSubSectionFormGroup(child: FilterAccordionSectionBasicChild): FormGroup {
 		return this.formGroup.get(child.key || '') as FormGroup;
+	}
+
+	rangeChanged(child: FilterAccordionSectionBasicChild, $event: any): void {
+		this.form
+			.get(this.section.key)
+			?.get(child.key || '')
+			?.setValue($event);
+		this.filterChanged.emit();
 	}
 }

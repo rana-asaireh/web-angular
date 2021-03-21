@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { combineLatest, Observable, of } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { DROPDOWN_VALUES_SECTION_TYPES, NOTICE_PERIODS } from '@shared/constants';
@@ -52,6 +52,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 
 	filterSections: FilterAccordionSection[] = [];
 	searchTerm = '';
+	@Output() filter: EventEmitter<any> = new EventEmitter();
 
 	ngOnInit(): void {
 		this.loadFiltersData();
@@ -133,13 +134,13 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 							}),
 							new Dropdown({
 								key: 'functionalAreas',
-								label: 'talent_acquisition.functionalAreas',
+								label: 'talent_acquisition.functional_area',
 								value: '',
 								config: {
 									isSearchable: true,
 									classes: 'w-100',
 								},
-								placeholder: 'talent_acquisition.functionalAreas',
+								placeholder: 'talent_acquisition.functional_area',
 								options: this.getDropdownOptions(functionalAreasList),
 							}),
 							{
@@ -257,6 +258,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 								config: {
 									isSearchable: true,
 									classes: 'w-100',
+									multiple: true,
 								},
 								placeholder: 'talent_acquisition.languages',
 								options: this.getDropdownOptions(languagesList),
@@ -265,7 +267,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 					},
 					{
 						type: 'custom',
-						key: 'demographically_information',
+						key: 'demographicallyInformation',
 						title: this.translate.instant('talent_acquisition.demographically_information'),
 						children: [
 							new Dropdown({
@@ -301,6 +303,14 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 								placeholder: 'talent_acquisition.gender',
 								options: this.getDropdownOptions(gendersList),
 							}),
+							{
+								isRange: true,
+								min: 0,
+								step: 18,
+								max: 100,
+								key: 'ageRange',
+								label: 'talent_acquisition.age',
+							},
 							new Dropdown({
 								key: 'maritalStatuses',
 								label: 'talent_acquisition.marital_status',
@@ -316,7 +326,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 					},
 					{
 						type: 'custom',
-						key: 'personal_information',
+						key: 'personalInformation',
 						title: this.translate.instant('talent_acquisition.personal_information'),
 						children: [
 							new TextBox({
@@ -369,7 +379,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 					},
 					{
 						type: 'custom',
-						key: 'other_information',
+						key: 'otherInformation',
 						title: this.translate.instant('talent_acquisition.other_information'),
 						children: [
 							new TextBox({
@@ -413,68 +423,11 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 	}
 
 	filterChanged(data: { section: FilterAccordionSection; formGroupValue: any }): void {
-		console.log('sectionFormValue', data.formGroupValue);
-		/* const selectedCountries = Object.keys(data.formGroupValue.location.country).filter(
-			(key: string) =>
-				data.formGroupValue.location.country[key] &&
-				!data.formGroupValue.location.country[key].includes('selectAll'),
-		); */
-		// const years_of_experience_from = data.formGroupValue.
-
-		//  here we need to prepare request object
-		// country:604f3a773062873aa777863a
-		// years_of_experience_from:6
-		// years_of_experience_to:8
-		// functional_area:604f3a7a3062873aa777b310
-		// sector_experience:604f3a7a3062873aa777b299
-		// highest_education:604f3a7a3062873aa777b31d
-		// experience_level:604f3a863062873aa7787c65
-		// salary_from:1000
-		// salary_to:1000
-		// expected_salary_from:2000
-		// expected_salary_to:4000
-		// company_name:bloovo
-		// university:604f3a783062873aa7778dc9
-		// study_field:604f3a863062873aa7787c6f
-		// languages:604f3a7a3062873aa777b256
-		// nationality:604f3a773062873aa7778632
-		// visa_status:604f3a863062873aa7787cfd
-		// gender:604f3a863062873aa7787cfa
-		// marital_status:604f3a863062873aa7787c6a
-		// name:bader
-		// mobile:+97127272772
-		// email:hofeyo6064@ichkoch.coM
-		// ref_id:2
-		// driving_license:true
-		// profile_pic:true
-		// elevator_pitch:true
-		// last_active_in_days:9
-		// age_from:20
-		// age_to:30
-		// job_post:604f40355efbd642bd6ba7e8
-		// stage:604f3a873062873aa7787db8
-		// term:+97127272772
+		this.filterFormSubmitted(data.formGroupValue);
 	}
 
-	filterFormSubmitted(filtersData: any[]): void {
-		let params = '';
-
-		// generate query string
-		for (const key of Object.keys(filtersData)) {
-			if (key === 'country' || key === 'city' || key === 'sector') {
-				Object.keys(filtersData[key])
-					.filter(k => filtersData[key][k] === true)
-					.map(filter => {
-						if (filter) {
-							params += `${key}=${filter}&`;
-						}
-					});
-			} else if (filtersData[key]) {
-				params += `${key}=${filtersData[key]}&`;
-			}
-		}
-
-		params = params.replace('query', 'title');
+	filterFormSubmitted(formGroupValue: any): void {
+		this.filter.emit(formGroupValue);
 	}
 
 	getFilterItemIndex(key: string): number {

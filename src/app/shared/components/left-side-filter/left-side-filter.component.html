@@ -1,11 +1,7 @@
 <div class="bg-white border-top border-left border-right border-bottom">
 	<form (ngSubmit)="emitFormData()" [formGroup]="formGroup" (reset)="emitFormData()">
 		<div class="d-flex justify-content-center align-items-center p-3">
-			<hyr-search-bar
-				[hideFilter]="true"
-				[form]="formGroup"
-				(queryFieldChange)="searchChanged($event)"
-			></hyr-search-bar>
+			<hyr-search-bar [hideFilter]="true" [form]="formGroup" (formSubmitted)="emitFormData()"></hyr-search-bar>
 		</div>
 
 		<ngb-accordion #a="ngbAccordion" [activeIds]="expandedSections" [destroyOnHide]="false">
