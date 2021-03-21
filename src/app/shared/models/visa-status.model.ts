@@ -1,13 +1,13 @@
 export interface VisaStatus {
 	deleted?: boolean;
-	_id?: string;
-	name?: string;
-	order?: number;
+	_id: string;
+	name: string;
+	job_post: string;
+	job_seeker: string;
 	type?: string;
-	job_post?: string;
-	job_seeker?: string;
 	createdAt?: string;
 	updatedAt?: string;
+	order?: number;
 }
 
 export interface VisaStatusesList {

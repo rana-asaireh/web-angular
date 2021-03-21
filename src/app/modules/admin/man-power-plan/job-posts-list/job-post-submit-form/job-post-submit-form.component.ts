@@ -101,7 +101,6 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				this.loadJobTypes(event.data.term);
 			},
 			dropdownChanged: (event: any) => {
-				// here we need to load cities for selected country
 				this.loadJobTypes(event.id);
 			},
 			validation: { required: true },

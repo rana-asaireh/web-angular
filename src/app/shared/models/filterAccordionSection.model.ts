@@ -14,9 +14,15 @@ export interface RangSlider {
 	min: number;
 	max: number;
 }
+export type FilterAccordionSectionChild =
+	| FilterAccordionSection
+	| FilterAccordionSectionBasicChild
+	| TextBox
+	| Dropdown
+	| RangSlider;
 export interface FilterAccordionSection {
 	type: 'accordion' | 'dropdown' | 'custom' | 'input-range';
 	key: string;
 	title: string;
-	children: (FilterAccordionSection | FilterAccordionSectionBasicChild | TextBox | Dropdown | RangSlider)[];
+	children: FilterAccordionSectionChild[];
 }

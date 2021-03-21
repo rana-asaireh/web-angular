@@ -130,7 +130,6 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 	}
 
 	dropDownSearch(event: any): void {
-		console.log('dropDownSearch on left side filter', event);
 		this.dropDownSearched.emit(event);
 	}
 

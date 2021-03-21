@@ -3,6 +3,7 @@ import { FormGroup, Validators } from '@angular/forms';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
+import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { FilterAccordionSection, FilterAccordionSectionBasicChild } from '@shared/models/filterAccordionSection.model';
@@ -70,7 +71,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 			return;
 		}
 		if (this.section.type === 'custom') {
-			this.addControlsToForm(this.section);
+			this.addControlsToForm(this.section, this.formGroup);
 		} else {
 			this.checkboxes = this.generateCheckboxes(this.section, this.formGroup);
 		}
@@ -79,15 +80,21 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 		}
 	}
 
-	addControlsToForm(section: FilterAccordionSection): void {
-		const sectionFormGroup = this.form.get(section.key) as FormGroup;
+	addControlsToForm(section: FilterAccordionSection, sectionFormGroup: FormGroup): void {
 		if (sectionFormGroup) {
 			section.children.forEach((child: any) => {
-				if (this.isDropdown(child) || this.isTextBox(child)) {
+				if (
+					this.isDropdown(child) ||
+					this.isTextBox(child) ||
+					this.isPhoneInput(child) ||
+					this.isCheckbox(child)
+				) {
 					sectionFormGroup.addControl(child.key, this.inputsGenerator.generateFormControl(child));
 				} else if (child.type === 'subSection') {
+					const childFromGroup = new FormGroup({});
+					sectionFormGroup.addControl(child.key, childFromGroup);
 					// here we need to generate checkboxes for each child
-					child.checkboxes = this.generateCheckboxes(child, sectionFormGroup);
+					child.checkboxes = this.generateCheckboxes(child, childFromGroup);
 				}
 			});
 		}
@@ -195,6 +202,14 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 		return child instanceof TextBox;
 	}
 
+	isPhoneInput(child: any): boolean {
+		return child instanceof PhoneInput;
+	}
+
+	isCheckbox(child: any): boolean {
+		return child instanceof Checkbox;
+	}
+
 	ngOnDestroy(): void {
 		if (this.form.controls[this.section.key]) {
 			// remove control
@@ -203,7 +218,10 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 	}
 
 	emitDropDownSearch(event: any): void {
-		// console.log(event);
 		this.dropDownSearched.emit(event);
+	}
+
+	getSubSectionFormGroup(child: FilterAccordionSectionBasicChild): FormGroup {
+		return this.formGroup.get(child.key || '') as FormGroup;
 	}
 }

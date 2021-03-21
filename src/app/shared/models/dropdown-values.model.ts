@@ -18,11 +18,10 @@ export interface Item {
 	name: string;
 	job_post: string;
 	job_seeker: string;
-	order: number;
-	type: string;
-	__v: number;
-	createdAt: string;
-	updatedAt: string;
+	type?: string;
+	createdAt?: string;
+	updatedAt?: string;
+	order?: number;
 }
 
 export interface List {
