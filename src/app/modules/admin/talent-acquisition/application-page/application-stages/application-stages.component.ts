@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { APPLICATION_STAGES } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-application-stages',
@@ -8,19 +9,7 @@ import { Component, Input, OnInit } from '@angular/core';
 export class ApplicationStagesComponent implements OnInit {
 	@Input() jobItem = { stage: 'application' };
 
-	stages = [
-		{ name: 'application' },
-		{ name: 'reviewed' },
-		{ name: 'shortlisted' },
-		{ name: 'shared' },
-		{ name: 'interview' },
-		{ name: 'test' },
-		{ name: 'selected' },
-		{ name: 'under offer' },
-		{ name: 'hired' },
-		{ name: 'on boarding' },
-		{ name: 'unsuccessful' },
-	];
+	stages: { name: string }[] = APPLICATION_STAGES;
 
 	constructor() {}
 

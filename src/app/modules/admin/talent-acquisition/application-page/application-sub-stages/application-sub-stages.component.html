@@ -5,7 +5,7 @@
 				{{ 'talent_acquisition.profile' | translate }}
 			</a>
 			<ng-template ngbNavContent>
-				<hyr-profile-sub-stage></hyr-profile-sub-stage>
+				<hyr-application-profile [fields]="fields"></hyr-application-profile>
 			</ng-template>
 		</li>
 		<li ngbNavItem="hiring_process" (click)="changeTab('hiring_process')">
@@ -13,7 +13,7 @@
 				{{ 'talent_acquisition.hiring_process' | translate }}
 			</a>
 			<ng-template ngbNavContent>
-				<hyr-hiring-process-sub-stage></hyr-hiring-process-sub-stage>
+				<hyr-application-hiring-process></hyr-application-hiring-process>
 			</ng-template>
 		</li>
 		<li ngbNavItem="process_logs" (click)="changeTab('process_logs')">
@@ -21,7 +21,7 @@
 				{{ 'talent_acquisition.process_logs' | translate }}
 			</a>
 			<ng-template ngbNavContent>
-				<hyr-process-logs-sub-stage></hyr-process-logs-sub-stage>
+				<hyr-application-process-logs></hyr-application-process-logs>
 			</ng-template>
 		</li>
 		<li ngbNavItem="team_feeds" (click)="changeTab('team_feeds')">
@@ -29,7 +29,7 @@
 				{{ 'talent_acquisition.team_feeds' | translate }}
 			</a>
 			<ng-template ngbNavContent>
-				<hyr-team-feeds-sub-stage></hyr-team-feeds-sub-stage>
+				<hyr-application-team-feeds></hyr-application-team-feeds>
 			</ng-template>
 		</li>
 		<li ngbNavItem="rating" (click)="changeTab('rating')">
@@ -37,7 +37,7 @@
 				{{ 'talent_acquisition.rating' | translate }}
 			</a>
 			<ng-template ngbNavContent>
-				<hyr-rating-sub-stage></hyr-rating-sub-stage>
+				<hyr-application-rating></hyr-application-rating>
 			</ng-template>
 		</li>
 	</ul>
