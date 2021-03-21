@@ -14,7 +14,7 @@
 	<!--Profile video modal-->
 	<ng-template #videoModal>
 		<hyr-profile-video-modal
-			[video]="jobSeekerData?.profile_video"
+			[video]="applicantData?.jobseeker?.profile_video"
 			(closeModal)="closeModal()"
 			(shareVideo)="shareProfileVideo()"
 		></hyr-profile-video-modal>
@@ -22,7 +22,11 @@
 
 	<!--Rating modal-->
 	<ng-template #ratingModal>
-		<hyr-rating-modal (closeModal)="closeModal()" (confirmRating)="rateApplicant()"></hyr-rating-modal>
+		<hyr-rating-modal
+			(closeModal)="closeModal()"
+			(confirmRating)="rateJobSeeker($event)"
+			[jobSeekerData]="applicantData.jobseeker"
+		></hyr-rating-modal>
 	</ng-template>
 
 	<!--Add tag modal-->
@@ -32,7 +36,10 @@
 
 	<!--Short to a job modal-->
 	<ng-template #shortToJobModal>
-		<hyr-short-to-job-modal (closeModal)="closeModal()" (shortToJob)="shortToJob()"></hyr-short-to-job-modal>
+		<hyr-short-to-job-modal
+			(closeModal)="closeModal()"
+			(shortedToJob)="shortToJob($event)"
+		></hyr-short-to-job-modal>
 	</ng-template>
 
 	<!--Move to folder modal-->
