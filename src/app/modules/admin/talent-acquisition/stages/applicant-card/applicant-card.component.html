@@ -83,7 +83,7 @@
 		<div class="d-flex py-3 px-2">
 			<hyr-tags-content
 				[tags]="applicantData.jobseeker.tags"
-				enableRemove="true"
+				[enableRemove]="true"
 				(tagRemoved)="confirmRemoveTag($event)"
 			></hyr-tags-content>
 			<hyr-button
