@@ -1,10 +1,10 @@
-import { Tag } from '@shared/models/profile.model';
 import { TagsService } from '../services/tags.service';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputBase } from '@shared/components/form-inputs/input-base';
+import { Tag } from '@shared/models/tag.model';
 
 @Component({
 	selector: 'hyr-tags-form',
