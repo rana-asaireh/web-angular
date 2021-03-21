@@ -16,9 +16,9 @@ import { ShortToJobModalComponent } from './stages/action-modals/short-to-job-mo
 import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { TalentAcquisitionFiltersComponent } from './talent-acquisition-filters/talent-acquisition-filters.component';
 import { FoldersComponent } from './folders/folders.component';
-import { CandidateSearchPageComponent } from './candidate-search-page/candidate-search-page.component';
-import { CandidateCardComponent } from './candidate-search-page/candidate-card/candidate-card.component';
-import { JobApplicantLookingStatusComponent } from './candidate-search-page/job-applicant-looking-status/job-applicant-looking-status.component';
+import { SuggestedCandidatesComponent } from './suggested-candidates/suggested-candidates.component';
+import { CandidateCardComponent } from './suggested-candidates/candidate-card/candidate-card.component';
+import { JobApplicantLookingStatusComponent } from './suggested-candidates/job-applicant-looking-status/job-applicant-looking-status.component';
 import { ApplicantMainInfoComponent } from './components/applicant-main-info/applicant-main-info.component';
 
 @NgModule({
@@ -33,7 +33,7 @@ import { ApplicantMainInfoComponent } from './components/applicant-main-info/app
 		AddToFolderModalComponent,
 		ShortToJobModalComponent,
 		TalentAcquisitionFiltersComponent,
-		CandidateSearchPageComponent,
+		SuggestedCandidatesComponent,
 		CandidateCardComponent,
 		JobApplicantLookingStatusComponent,
 		FoldersComponent,

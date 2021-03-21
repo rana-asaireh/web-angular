@@ -6,11 +6,11 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { ActivatedRoute, ParamMap } from '@angular/router';
 
 @Component({
-	selector: 'hyr-candidate-search-page',
-	templateUrl: './candidate-search-page.component.html',
-	styleUrls: ['./candidate-search-page.component.scss'],
+	selector: 'hyr-suggested-candidates',
+	templateUrl: './suggested-candidates.component.html',
+	styleUrls: ['./suggested-candidates.component.scss'],
 })
-export class CandidateSearchPageComponent implements OnInit {
+export class SuggestedCandidatesComponent implements OnInit {
 	constructor(
 		private location: Location,
 		private inputsGenerator: InputsGeneratorService,
@@ -25,7 +25,6 @@ export class CandidateSearchPageComponent implements OnInit {
 		value: false,
 		config: {
 			hideTopLabel: true,
-			classes: 'bg-white',
 		},
 	});
 	selectAllPages = new Checkbox({
@@ -34,7 +33,6 @@ export class CandidateSearchPageComponent implements OnInit {
 		value: false,
 		config: {
 			hideTopLabel: true,
-			classes: 'bg-white',
 		},
 	});
 
