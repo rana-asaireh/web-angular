@@ -1,9 +1,11 @@
-<hyr-professional-information [fields]="fields" [editable]="false"></hyr-professional-information>
-<hyr-personal-information [fields]="fields" [editable]="false"></hyr-personal-information>
-<div class="mt-2">
-	<hyr-summary [fields]="fields" [editable]="false"></hyr-summary>
+<div *ngIf="fields">
+	<hyr-professional-information [fields]="fields" [editable]="false"></hyr-professional-information>
+	<hyr-personal-information [fields]="fields" [editable]="false"></hyr-personal-information>
+	<div class="mt-2">
+		<hyr-summary [fields]="fields" [editable]="false"></hyr-summary>
+	</div>
+	<hyr-work-experience [editable]="false" [fields]="fields"></hyr-work-experience>
+	<hyr-education [editable]="false" [fields]="fields"></hyr-education>
+	<hyr-certificates [editable]="false" [fields]="fields"></hyr-certificates>
+	<hyr-tags [editable]="false" [fields]="fields"></hyr-tags>
 </div>
-<hyr-work-experience [editable]="false" [fields]="fields"></hyr-work-experience>
-<hyr-education [editable]="false" [fields]="fields"></hyr-education>
-<hyr-certificates [editable]="false" [fields]="fields"></hyr-certificates>
-<hyr-tags [editable]="false" [fields]="fields"></hyr-tags>
