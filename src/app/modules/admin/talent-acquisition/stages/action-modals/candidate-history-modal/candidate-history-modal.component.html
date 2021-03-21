@@ -1,0 +1,21 @@
+<div class="modal-header p-4">
+	<h6 class="modal-title w-100 fs-15 font-weight-bold gray-text-600 mb-3">
+		{{ 'talent_acquisition.candidate_history' | translate }}
+	</h6>
+</div>
+<div class="modal-body pt-0 px-4">
+	<div
+		class="row no-gutters flex-row mb-2 primary-radius light-shadow bg-body py-4 px-3"
+		*ngFor="let historyItem of this.candidateHistoryList"
+	>
+		<hyr-candidate-history-item class="w-100" [historyItem]="historyItem"></hyr-candidate-history-item>
+	</div>
+</div>
+<div class="modal-footer d-flex">
+	<hyr-button
+		(clicked)="closeModal.emit()"
+		type="button"
+		classes="btn-outline-primary"
+		label="talent_acquisition.close"
+	></hyr-button>
+</div>
