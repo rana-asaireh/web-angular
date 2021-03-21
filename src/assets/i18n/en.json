@@ -405,7 +405,7 @@
 		}
 	},
 	"job_seeker": {
-		"work_experiences": "Work Experiences",
+		"work_experiences": "Work Experience",
 		"company": "Company",
 		"first_name": "First Name",
 		"last_name": "Last Name",
@@ -451,7 +451,7 @@
 		"skill_name": "Skill Name",
 		"highest_education": "Highest Education",
 		"prior_work_experience": "Do You Have Prior Experience?",
-		"professional_experience": "Professional Experience",
+		"professional_information": "Professional Information",
 		"personal_experience": "Personal Experience",
 		"yes": "Yes",
 		"no": "No",
@@ -499,8 +499,8 @@
 		"add_certificate": "Add certificate",
 		"months": "Months",
 		"years": "Years",
-		"current_job_type": "Current job type",
-		"notice_period": "notice period",
+		"current_job_type": "Current Job Type",
+		"notice_period": "Notice Period",
 		"professional_information_update_success": "professional information updated successfully",
 		"personal_information_update_success": "personal information updated successfully",
 		"residency_id": "residency id",
@@ -862,6 +862,10 @@
 		"hiring_process": "Hiring Process",
 		"process_logs": "Process Logs",
 		"team_feeds": "Team Feeds",
-		"rating": "Rating"
+		"rating": "Rating",
+		"applicants_for_the_job": "Applicants For The Job",
+		"job_id": "Job Id",
+		"hiring_manager": "Hiring Manager",
+		"recruiter": "Recruiter"
     }
 }

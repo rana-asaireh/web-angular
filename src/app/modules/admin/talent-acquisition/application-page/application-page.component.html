@@ -1,10 +1,19 @@
 <div class="d-flex flex-column" *ngIf="fields">
 	<div class="d-flex justify-content-between align-items-center border-bottom pb-2 text-capitalize">
-		<div class="d-flex flex-column fs-14">
-			<span class="text-body-color"> Applicants for this job</span>
-			<span class="text-headings"> Software development engineer (Job ID 012345)</span>
-			<span class="text-body-color"> hiring manager: <span class="text-primary">Lorem Ipsum</span></span>
-			<span class="text-body-color"> recruiter: <span class="text-primary">lorem ipsum</span></span>
+		<div class="d-flex flex-column fs-14" *ngIf="jobPost">
+			<span class="text-body-color">{{ 'talent_acquisition.applicants_for_the_job' | translate }}</span>
+			<span class="text-headings">
+				{{ jobPost.basic_details.title }} ({{ 'talent_acquisition.job_id' | translate }}
+				{{ jobPost.job_post_number }})</span
+			>
+			<span class="text-body-color">
+				{{ 'talent_acquisition.hiring_manager' | translate }}:
+				<span class="text-primary">{{ getHiringMgrString() }}</span></span
+			>
+			<span class="text-body-color">
+				{{ 'talent_acquisition.recruiter' | translate }}:
+				<span class="text-primary">{{ getRecruiterString() }}</span></span
+			>
 		</div>
 		<hyr-applicant-actions-list></hyr-applicant-actions-list>
 	</div>

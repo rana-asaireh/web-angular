@@ -6,7 +6,7 @@ import { StagesComponent } from './stages/stages.component';
 
 const routes: Routes = [
 	{ path: 'folders', component: FoldersComponent },
-	{ path: 'application-details/:jobPostId', component: ApplicationPageComponent },
+	{ path: 'application-details/:applicationId', component: ApplicationPageComponent },
 	{ path: 'application/:jobId', component: StagesComponent },
 ];
 
