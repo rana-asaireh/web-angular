@@ -1,12 +1,13 @@
 export interface StudyMajor {
-	deleted: boolean;
+	deleted?: boolean;
 	_id: string;
 	name: string;
-	order: number;
-	type: string;
-	__v: number;
-	createdAt: Date;
-	updatedAt: Date;
+	job_post: string;
+	job_seeker: string;
+	type?: string;
+	createdAt?: string;
+	updatedAt?: string;
+	order?: number;
 }
 
 export interface StudyMajorsList {

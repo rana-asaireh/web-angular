@@ -1,4 +1,4 @@
-<div *ngIf="inputData.isDateRange; else elseBlock">
+<div *ngIf="section.isDateRange">
 	<div class="my-2">
 		<hyr-form-input [input]="dateFrom" [form]="formGroup" (dateUpdated)="dateFromUpdated($event)"></hyr-form-input>
 	</div>
@@ -6,9 +6,73 @@
 		<hyr-form-input [input]="dateTo" [form]="formGroup" (dateUpdated)="dateToUpdated()"></hyr-form-input>
 	</div>
 </div>
-<ng-template #elseBlock>
+<div *ngIf="section.type === 'custom'">
+	<div *ngFor="let child of section.children">
+		<div class="d-flex justify-content-between align-items-baseline w-100 mb-3">
+			<hyr-form-input
+				*ngIf="isDropdown(child) || isTextBox(child) || isPhoneInput(child) || isCheckbox(child)"
+				[input]="child"
+				[form]="formGroup"
+				class="w-100"
+				(textBoxUpdated)="filterChanged.emit()"
+				(checkboxUpdated)="filterChanged.emit()"
+				(radioUpdated)="filterChanged.emit()"
+				(dateUpdated)="filterChanged.emit()"
+				(dropdownChanged)="filterChanged.emit()"
+				(dropdownRemove)="filterChanged.emit()"
+				(dropDownSearch)="emitDropDownSearch($event)"
+				(increment)="filterChanged.emit()"
+				(decrement)="filterChanged.emit()"
+				(datepickerUpdated)="filterChanged.emit()"
+			></hyr-form-input>
+			<div *ngIf="child.isRange" class="w-100">
+				<label [attr.for]="child.key" *ngIf="child?.label" class="w-100"
+					>{{ child['label'] | translate }}
+				</label>
+				<hyr-slider-range
+					[step]="child.step"
+					[min]="child.min"
+					[max]="child.max"
+					class="w-100"
+					(changed)="rangeChanged(child, $event)"
+				>
+				</hyr-slider-range>
+			</div>
+			<div *ngIf="child.type === 'subSection' && child.children?.length" class="w-100 border-bottom px-3">
+				<label class="font-weight-bold text-headings">{{ child.title }}</label>
+				<div *ngFor="let item of child.children; index as i">
+					<div
+						*ngIf="i < (child.itemLimit || itemLimit) || child.showMore"
+						class="d-flex justify-content-between align-items-baseline"
+					>
+						<label [for]="child.checkboxes[i + 1].key" class="text-headings text-capitalize opacity-3">{{
+							item.name
+						}}</label>
+						<div>
+							<hyr-form-input
+								[input]="child.checkboxes[i + 1]"
+								[form]="getSubSectionFormGroup(child)"
+								(checkboxUpdated)="
+									checkboxInputUpdated({ data: $event, key: section?.key, childKey: child.key })
+								"
+							></hyr-form-input>
+						</div>
+					</div>
+				</div>
+				<hyr-button
+					type="button"
+					classes="btn btn-link text-headings p-0 mx-n1"
+					(clicked)="child.showMore = !child.showMore"
+					*ngIf="child.children.length > (child.itemLimit || itemLimit)"
+					[label]="child.showMore ? 'man_power_plan.show_less' : 'man_power_plan.show_more'"
+				></hyr-button>
+			</div>
+		</div>
+	</div>
+</div>
+<div *ngIf="!section.isDateRange && section.type !== 'custom'">
 	<div class="d-flex justify-content-between align-items-baseline">
-		<label for="{{ checkboxes[0].key }}" class="text-headings text-capitalize opacity-3 text-wrap">
+		<label [for]="checkboxes[0].key" class="text-headings text-capitalize opacity-3 text-wrap">
 			{{ 'man_power_plan.all' | translate }}
 		</label>
 		<div>
@@ -17,8 +81,8 @@
 		</div>
 	</div>
 
-	<div *ngFor="let item of inputData.children; index as i">
-		<div *ngIf="expandCollapsedSection(i)" class="d-flex justify-content-between align-items-baseline">
+	<div *ngFor="let item of section.children; index as i">
+		<div *ngIf="i < itemLimit || showMore" class="d-flex justify-content-between align-items-baseline">
 			<div>
 				<label [for]="checkboxes[i + 1].key" class="text-headings text-capitalize opacity-3">{{
 					item.name
@@ -29,7 +93,7 @@
 				<hyr-form-input
 					[input]="checkboxes[i + 1]"
 					[form]="formGroup"
-					(checkboxUpdated)="checkboxInputUpdated({ data: $event, key: inputData?.key })"
+					(checkboxUpdated)="checkboxInputUpdated({ data: $event, key: section?.key })"
 				></hyr-form-input>
 			</div>
 		</div>
@@ -39,7 +103,7 @@
 		type="button"
 		classes="btn btn-link text-headings p-0 mx-n1"
 		(clicked)="toggleShowMore()"
-		*ngIf="showMoreButtonNeeded()"
-		[label]="getShowLabel()"
+		*ngIf="section.children.length > itemLimit"
+		[label]="showMore ? 'man_power_plan.show_less' : 'man_power_plan.show_more'"
 	></hyr-button>
-</ng-template>
+</div>
