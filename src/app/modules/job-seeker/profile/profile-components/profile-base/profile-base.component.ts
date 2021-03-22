@@ -9,6 +9,7 @@ import { Profile } from '@shared/models/profile.model';
 })
 export class ProfileBaseComponent implements OnInit {
 	@Input() fields: Profile | undefined;
+	@Input() editable = true;
 	@Output() sectionUpdated = new EventEmitter<any>();
 
 	schema = {};

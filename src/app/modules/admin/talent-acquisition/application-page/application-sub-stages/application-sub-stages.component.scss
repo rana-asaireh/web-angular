@@ -1,0 +1,11 @@
+@import 'src/app/styles/variables.scss';
+.nav-link {
+	color: $headings-color;
+	opacity: 50%;
+	&.active,
+	&:focus,
+	&:hover {
+		opacity: 100%;
+		font-weight: bold;
+	}
+}

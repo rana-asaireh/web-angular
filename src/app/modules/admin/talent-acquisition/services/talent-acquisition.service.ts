@@ -208,4 +208,20 @@ export class TalentAcquisitionService {
 			}),
 		);
 	}
+
+	getApplicationById(id: string): Observable<any> {
+		return this.http.get(`${apiPaths.admin.talentAcquisition.getApplication.replace('{id}', id)}`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	getJobPostById(id: string): Observable<any> {
+		return this.http.get(`${apiPaths.admin.jobPosting.getItem.replace('{job_post_id}', id)}`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
 }
