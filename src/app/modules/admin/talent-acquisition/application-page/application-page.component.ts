@@ -5,7 +5,7 @@ import { ActivatedRoute, ParamMap } from '@angular/router';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
-import { Jobseeker } from '@shared/models/applicant';
+import { Applicant, Jobseeker } from '@shared/models/applicant';
 
 @Component({
 	selector: 'hyr-application-page',
@@ -15,7 +15,7 @@ import { Jobseeker } from '@shared/models/applicant';
 export class ApplicationPageComponent implements OnInit {
 	fields: Profile | undefined;
 	applicationId = '';
-	application = {};
+	application!: Applicant;
 	jobPost!: JobPost;
 	jobSeeker!: Jobseeker;
 	constructor(
