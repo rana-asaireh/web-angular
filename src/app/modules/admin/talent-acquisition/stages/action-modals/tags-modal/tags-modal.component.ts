@@ -5,7 +5,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { FormGroup } from '@angular/forms';
 
 @Component({
-	selector: 'hyr-tags-modal',
+	selector: 'hyr-candidate-tags-modal',
 	templateUrl: './tags-modal.component.html',
 	styleUrls: ['./tags-modal.component.scss'],
 })
