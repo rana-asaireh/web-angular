@@ -29,7 +29,7 @@
 				{{ 'talent_acquisition.team_feeds' | translate }}
 			</a>
 			<ng-template ngbNavContent>
-				<hyr-application-team-feeds></hyr-application-team-feeds>
+				<hyr-application-team-feeds [applicationId]="applicationId"></hyr-application-team-feeds>
 			</ng-template>
 		</li>
 		<li ngbNavItem="rating" (click)="changeTab('rating')">

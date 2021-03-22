@@ -224,4 +224,14 @@ export class TalentAcquisitionService {
 			}),
 		);
 	}
+
+	getTeamFeeds(applicationId: string): Observable<any> {
+		return this.http
+			.get(`${apiPaths.admin.talentAcquisition.teamFeeds.replace('{applicationId}', applicationId)}`)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
 }

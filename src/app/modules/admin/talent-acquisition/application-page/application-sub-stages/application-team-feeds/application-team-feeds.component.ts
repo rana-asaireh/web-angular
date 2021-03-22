@@ -1,7 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 
 @Component({
 	selector: 'hyr-application-team-feeds',
@@ -9,8 +10,12 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 	styleUrls: ['./application-team-feeds.component.scss'],
 })
 export class ApplicationTeamFeedsComponent implements OnInit {
-	constructor(private inputsGenerator: InputsGeneratorService) {}
+	constructor(
+		private inputsGenerator: InputsGeneratorService,
+		private talentAcquisitionService: TalentAcquisitionService,
+	) {}
 
+	@Input() applicationId = '';
 	feeds = [
 		{ name: 'hala qadi', date: new Date(), note: 'the profile is fit for the job post' },
 		{ name: 'hala qadi', date: new Date(), note: 'the profile is fit for the job post' },
@@ -31,9 +36,16 @@ export class ApplicationTeamFeedsComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.form.addControl('notesTextArea', this.inputsGenerator.generateFormControl(this.notesTextArea));
+		this.getTeamFeeds();
 	}
 
 	onSubmit(): void {
 		console.log(this.form.value);
+	}
+
+	getTeamFeeds(): void {
+		this.talentAcquisitionService.getTeamFeeds(this.applicationId).subscribe(data => {
+			console.log(data);
+		});
 	}
 }

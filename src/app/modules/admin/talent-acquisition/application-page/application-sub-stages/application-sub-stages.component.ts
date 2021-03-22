@@ -10,6 +10,7 @@ export class ApplicationSubStagesComponent implements OnInit {
 	constructor() {}
 
 	@Input() fields: Profile | undefined;
+	@Input() applicationId = '';
 	activeTab = 'team_feeds';
 
 	ngOnInit(): void {}
