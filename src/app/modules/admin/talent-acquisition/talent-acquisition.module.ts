@@ -1,3 +1,4 @@
+import { JobSeekerModule } from '../../job-seeker/job-seeker.module';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
@@ -5,9 +6,18 @@ import { TalentAcquisitionRoutingModule } from './talent-acquisition-routing.mod
 import { StagesComponent } from './stages/stages.component';
 import { StagesListComponent } from './stages/stages-list/stages-list.component';
 import { SharedModule } from '@shared/shared.module';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { ApplicationPageComponent } from './application-page/application-page.component';
+import { ApplicationStagesComponent } from './application-page/application-stages/application-stages.component';
+import { ApplicationSubStagesComponent } from './application-page/application-sub-stages/application-sub-stages.component';
+import { ApplicationGeneralInformationComponent } from './application-page/application-general-information/application-general-information.component';
+import { ApplicationProfileComponent } from './application-page/application-sub-stages/application-profile/application-profile.component';
+import { ApplicationHiringProcessComponent } from './application-page/application-sub-stages/application-hiring-process/application-hiring-process.component';
+import { ApplicationProcessLogsComponent } from './application-page/application-sub-stages/application-process-logs/application-process-logs.component';
+import { ApplicationTeamFeedsComponent } from './application-page/application-sub-stages/application-team-feeds/application-team-feeds.component';
+import { ApplicationRatingComponent } from './application-page/application-sub-stages/application-rating/application-rating.component';
 import { ApplicantCardComponent } from './stages/applicant-card/applicant-card.component';
 import { ApplicantActionsListComponent } from './stages/applicant-card/applicant-actions-list/applicant-actions-list.component';
-import { JobSeekerModule } from '../../job-seeker/job-seeker.module';
 import { RatingModalComponent } from './stages/action-modals/rating-modal/rating-modal.component';
 import { ProfileVideoModalComponent } from './stages/action-modals/profile-video-modal/profile-video-modal.component';
 import { TagsModalComponent } from './stages/action-modals/tags-modal/tags-modal.component';
@@ -25,6 +35,15 @@ import { CandidateHistoryItemComponent } from './stages/action-modals/candidate-
 	declarations: [
 		StagesComponent,
 		StagesListComponent,
+		ApplicationPageComponent,
+		ApplicationStagesComponent,
+		ApplicationSubStagesComponent,
+		ApplicationGeneralInformationComponent,
+		ApplicationProfileComponent,
+		ApplicationHiringProcessComponent,
+		ApplicationProcessLogsComponent,
+		ApplicationTeamFeedsComponent,
+		ApplicationRatingComponent,
 		ApplicantCardComponent,
 		ApplicantActionsListComponent,
 		RatingModalComponent,
@@ -43,6 +62,7 @@ import { CandidateHistoryItemComponent } from './stages/action-modals/candidate-
 		TalentAcquisitionRoutingModule,
 		SharedModule,
 		JobSeekerModule,
+		NgbModule,
 		NgbTooltipModule,
 		ReactiveFormsModule,
 		NgbCollapseModule,

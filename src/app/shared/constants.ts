@@ -150,3 +150,16 @@ export const NOTICE_PERIODS = [
 		value: '2 months',
 	},
 ];
+export const APPLICATION_STAGES = [
+	{ name: 'application' },
+	{ name: 'reviewed' },
+	{ name: 'shortlisted' },
+	{ name: 'shared' },
+	{ name: 'interview' },
+	{ name: 'test' },
+	{ name: 'selected' },
+	{ name: 'under offer' },
+	{ name: 'hired' },
+	{ name: 'on boarding' },
+	{ name: 'unsuccessful' },
+];
