@@ -234,4 +234,12 @@ export class TalentAcquisitionService {
 				}),
 			);
 	}
+
+	getApplicantProfile(id: string): Observable<any> {
+		return this.http.get(`${apiPaths.admin.talentAcquisition.applicantProfile.replace('{id}', id)}`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
 }

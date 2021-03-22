@@ -1,11 +1,10 @@
-import { MockDataService } from './../services/mock-data.service';
 import { Profile } from '@shared/models/profile.model';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
-import { Applicant, Jobseeker } from '@shared/models/applicant';
+import { Applicant } from '@shared/models/applicant';
 
 @Component({
 	selector: 'hyr-application-page',
@@ -17,32 +16,25 @@ export class ApplicationPageComponent implements OnInit {
 	applicationId = '';
 	application!: Applicant;
 	jobPost!: JobPost;
-	jobSeeker!: Jobseeker;
-	constructor(
-		private mock: MockDataService,
-		private route: ActivatedRoute,
-		private talentAcquisitionService: TalentAcquisitionService,
-	) {}
+	constructor(private route: ActivatedRoute, private talentAcquisitionService: TalentAcquisitionService) {}
 
 	ngOnInit(): void {
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			this.applicationId = params.get('applicationId') as string;
 		});
 		this.loadApplication();
-		this.loadFields();
 	}
 
-	loadFields(): void {
-		// TODO: this will be removed when BE is ready
-		this.mock.getData().subscribe((result: any) => {
-			this.fields = result;
+	loadFields(id: string): void {
+		this.talentAcquisitionService.getApplicantProfile(id).subscribe(data => {
+			this.fields = data;
 		});
 	}
 
 	loadApplication(): void {
 		this.talentAcquisitionService.getApplicationById(this.applicationId).subscribe(data => {
 			this.application = data;
-			this.jobSeeker = data.jobseeker;
+			this.loadFields(data.jobseeker._id);
 			this.loadJobPost(data.job_post._id);
 		});
 	}
