@@ -1,6 +1,7 @@
 <div class="d-flex">
-	<div class="d-flex justify-content-center align-items-center">
+	<div class="d-flex flex-column justify-content-center align-items-center">
 		<img class="primary-radius" [src]="applicantAvatar" alt="applicant-photo" />
+		<hyr-rating class="w-100" [rate]="jobSeekerData.total_rating"></hyr-rating>
 	</div>
 	<div class="d-flex flex-column mx-2 text-capitalize">
 		<h6 class="fs-14 mb-0">{{ jobSeekerData | fullName }}</h6>
@@ -25,7 +26,7 @@
 			</span>
 		</span>
 		<span
-			class="px-2 mt-2 col-md-8 primary-border primary-border-color fs-13 primary-radius primary-text text-capitalize"
+			class="flex-auto-basis px-2 mt-2 col-md-8 primary-border primary-border-color fs-13 primary-radius primary-text text-capitalize"
 		>
 			{{ 'talent_acquisition.reference_id' | translate }}: {{ jobSeekerData?.job_seeker_sequential_id }}
 		</span>

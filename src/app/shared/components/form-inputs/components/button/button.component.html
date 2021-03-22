@@ -10,7 +10,7 @@
 		<span class="icon material-icons" [ngClass]="font" *ngIf="icon || font">
 			{{ icon }}
 		</span>
-		<span class="mx-1" *ngIf="label">
+		<span class="mx-1 label" *ngIf="label">
 			{{ label | translate }}
 		</span>
 		<hyr-btn-spinner *ngIf="loading"></hyr-btn-spinner>

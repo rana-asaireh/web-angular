@@ -5,6 +5,7 @@ import { City, Country } from '@shared/models/countries-and-cities.model';
 import { Stage } from '@shared/models/stage';
 import { WorkExperience } from '@shared/models/work-experience.model';
 import { ProfileSkill } from '@shared/models/profile.model';
+import { Tag } from '@shared/models/tag.model';
 
 export interface Jobseeker {
 	complete_step: number;
@@ -55,7 +56,7 @@ export interface Jobseeker {
 	work_experiences: WorkExperience[];
 	education_information: Education[];
 	certificates: any[];
-	tags: any[];
+	tags: Tag[];
 	__v: number;
 	confirmation_token?: any;
 	date_of_birth: Date;

@@ -14,7 +14,7 @@ export class FieldParserPipe implements PipeTransform {
 			case 'languages':
 				return this.parseLanguages(value);
 			case 'dropdown':
-				return value.job_seeker || value.job_post;
+				return value?.job_seeker || value?.job_post;
 			default:
 				return value;
 		}
@@ -24,7 +24,7 @@ export class FieldParserPipe implements PipeTransform {
 	parseLanguages(langs: []): string {
 		let text = '';
 		langs.forEach((lang: any, index: number) => {
-			text += (index ? ', ' : '') + lang.language.job_seeker;
+			text += (index ? ', ' : '') + lang?.language?.job_seeker;
 		});
 		return text;
 	}

@@ -94,6 +94,20 @@ export class TalentAcquisitionService {
 	}
 
 	/**
+	 * update tags
+	 * @return Observable
+	 */
+	submitTags(jobApplicationId: string, tagsList: any): Observable<Applicants> {
+		return this.http
+			.put(`${apiPaths.jobSeeker.submitTags}`, { job_application: jobApplicationId, tags: tagsList })
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	/**
 	 * rate candidate
 	 * @return Observable
 	 */
