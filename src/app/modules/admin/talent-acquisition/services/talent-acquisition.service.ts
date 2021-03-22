@@ -39,14 +39,25 @@ export class TalentAcquisitionService {
 	 * get applicants list
 	 * @return Observable
 	 */
-	getApplicantsList(jobId: string, stage: string = '', page: number = 1): Observable<Applicants> {
+	getApplicantsList(
+		jobId: string,
+		stage: string = '',
+		page: number = 1,
+		otherParam?: string,
+	): Observable<Applicants> {
 		let stageQuery = '';
+		let otherQuery = '';
 		if (stage) {
 			stageQuery = `&stage=${stage}`;
 		}
+		if (otherParam) {
+			otherQuery = `&${otherParam}`;
+		}
 
 		return this.http
-			.get(`${apiPaths.admin.talentAcquisition.applicantsList}?job_post=${jobId}&page=${page}${stageQuery}`)
+			.get(
+				`${apiPaths.admin.talentAcquisition.applicantsList}?job_post=${jobId}&page=${page}${stageQuery}${otherQuery}`,
+			)
 			.pipe(
 				map((data: any) => {
 					return data as Applicants;
@@ -203,6 +214,22 @@ export class TalentAcquisitionService {
 	 */
 	getCandidateHistory(jobSeekerId: string): Observable<any> {
 		return this.http.get(`${apiPaths.admin.talentAcquisition.candidateHistory.replace('{id}', jobSeekerId)}`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	getApplicationById(id: string): Observable<any> {
+		return this.http.get(`${apiPaths.admin.talentAcquisition.getApplication.replace('{id}', id)}`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	getJobPostById(id: string): Observable<any> {
+		return this.http.get(`${apiPaths.admin.jobPosting.getItem.replace('{job_post_id}', id)}`).pipe(
 			map((data: any) => {
 				return data;
 			}),

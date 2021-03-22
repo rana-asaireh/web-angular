@@ -1,10 +1,15 @@
 import { FilterStatusOptions } from './dropdown-values.model';
 
 export interface Language {
-	name?: string;
-	job_post?: string;
-	job_seeker?: string;
-	_id?: string;
+	deleted?: boolean;
+	_id: string;
+	name: string;
+	job_post: string;
+	job_seeker: string;
+	type?: string;
+	createdAt?: string;
+	updatedAt?: string;
+	order?: number;
 }
 
 export interface JobSeekerLanguage {
@@ -14,11 +19,14 @@ export interface JobSeekerLanguage {
 }
 
 export interface LanguagesList {
-	docs?: Language[];
+	docs: Language[];
 	totalDocs: number;
 	limit: number;
-	page: number;
 	totalPages: number;
+	page: number;
+	pagingCounter: number;
+	prevPage?: any;
+	nextPage: number;
 }
 
 export interface FilterOptions {

@@ -53,6 +53,7 @@
 	<!--Move to folder modal-->
 	<ng-template #addToFolderModal>
 		<hyr-add-to-folder-modal
+			[applicantId]="applicantData.jobseeker._id"
 			[folderList]="folderList"
 			(closeModal)="closeFolderModal()"
 			(addToFolder)="addToFolder($event)"

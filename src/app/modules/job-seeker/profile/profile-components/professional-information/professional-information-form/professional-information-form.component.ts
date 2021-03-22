@@ -5,7 +5,7 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
+import { DROPDOWN_VALUES_SECTION_TYPES, NOTICE_PERIODS } from '@shared/constants';
 import {
 	ExperienceLevel,
 	FunctionalArea,
@@ -100,34 +100,7 @@ export class ProfessionalInformationFormComponent implements OnInit {
 		value: '',
 		label: 'job_seeker.notice_period',
 		placeholder: 'job_seeker.notice_period',
-		options: [
-			// hardcoded based on BE team request
-			{
-				id: 0,
-				key: '1 week',
-				value: '1 week',
-			},
-			{
-				id: 1,
-				key: '2 weeks',
-				value: '2 weeks',
-			},
-			{
-				id: 2,
-				key: '3 weeks',
-				value: '3 weeks',
-			},
-			{
-				id: 3,
-				key: '1 month',
-				value: '1 month',
-			},
-			{
-				id: 4,
-				key: '2 months',
-				value: '2 months',
-			},
-		],
+		options: NOTICE_PERIODS.slice(),
 		config: {
 			isSearchable: true,
 		},

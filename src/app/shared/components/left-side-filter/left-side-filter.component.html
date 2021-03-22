@@ -1,11 +1,7 @@
 <div class="bg-white border-top border-left border-right border-bottom">
 	<form (ngSubmit)="emitFormData()" [formGroup]="formGroup" (reset)="emitFormData()">
 		<div class="d-flex justify-content-center align-items-center p-3">
-			<hyr-search-bar
-				[hideFilter]="true"
-				[form]="formGroup"
-				(queryFieldChange)="searchChanged($event)"
-			></hyr-search-bar>
+			<hyr-search-bar [hideFilter]="true" [form]="formGroup" (formSubmitted)="emitFormData()"></hyr-search-bar>
 		</div>
 
 		<ngb-accordion #a="ngbAccordion" [activeIds]="expandedSections" [destroyOnHide]="false">
@@ -36,11 +32,12 @@
 							</hyr-form-input>
 						</div>
 						<hyr-job-post-accordion-content
-							[inputData]="section"
+							[section]="section"
 							[form]="formGroup"
 							[searchTerm]="searchTerm"
 							[isStatus]="section.isStatus ? section.isStatus : false"
 							(filterChanged)="emitFilterChanged(section, formGroup.value)"
+							(dropDownSearch)="dropDownSearch({ event: $event, key: section.key })"
 						>
 						</hyr-job-post-accordion-content>
 					</div>
@@ -70,6 +67,15 @@
 							>
 							</hyr-form-input>
 						</div>
+					</div>
+					<div *ngSwitchCase="'custom'">
+						<hyr-job-post-accordion-content
+							[section]="section"
+							[form]="formGroup"
+							[searchTerm]="searchTerm"
+							(filterChanged)="emitFilterChanged(section, formGroup.value)"
+						>
+						</hyr-job-post-accordion-content>
 					</div>
 				</ng-template>
 			</ngb-panel>

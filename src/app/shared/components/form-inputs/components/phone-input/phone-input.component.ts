@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import { FormGroup, NgForm } from '@angular/forms';
-import { PhoneCountriesISO, PHONE_INPUT_INITIALS } from '@shared/constants';
+import { PHONE_INPUT_INITIALS } from '@shared/constants';
 import { InputBase } from '../../input-base';
 @Component({
 	selector: 'hyr-phone-input',
@@ -15,7 +15,6 @@ export class PhoneInputComponent implements OnInit, AfterViewInit, OnDestroy {
 	enableAutoCountrySelect = PHONE_INPUT_INITIALS.enableAutoCountrySelect;
 	enablePlaceholder = PHONE_INPUT_INITIALS.enablePlaceholder;
 	searchCountryFlag = PHONE_INPUT_INITIALS.searchCountryFlag;
-	allowedCountries = PhoneCountriesISO;
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() inputUpdated = new EventEmitter<any>();
