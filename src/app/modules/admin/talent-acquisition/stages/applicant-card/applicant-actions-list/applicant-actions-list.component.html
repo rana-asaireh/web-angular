@@ -42,6 +42,14 @@
 		></hyr-short-to-job-modal>
 	</ng-template>
 
+	<!--Candidate history modal-->
+	<ng-template #candidateHistoryModal>
+		<hyr-candidate-history-modal
+			[jobSeekerData]="applicantData.jobseeker"
+			(closeModal)="closeModal()"
+		></hyr-candidate-history-modal>
+	</ng-template>
+
 	<!--Move to folder modal-->
 	<ng-template #addToFolderModal>
 		<hyr-add-to-folder-modal
