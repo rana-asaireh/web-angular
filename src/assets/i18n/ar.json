@@ -423,6 +423,6 @@
 		"delete_folder_confirmation_title": "حذف المجلد",
 		"delete_folder_confirmation_body": "هل أنت متأكد أنك تريد حذف هذا المجلد؟",
 		"folder_deleted_successfully": "تم حذف المجلد بنجاح",
-		"folder_updated_successfully": "تم تعديل المجلد بنجاح"
+		"folder_updated_successfully": "تم تعديل المجلد بنجاح",
     }
 }
