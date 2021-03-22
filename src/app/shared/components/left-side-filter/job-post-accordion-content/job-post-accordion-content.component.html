@@ -42,7 +42,7 @@
 				<label class="font-weight-bold text-headings">{{ child.title }}</label>
 				<div *ngFor="let item of child.children; index as i">
 					<div
-						*ngIf="i < itemLimit || child.showMore"
+						*ngIf="i < (child.itemLimit || itemLimit) || child.showMore"
 						class="d-flex justify-content-between align-items-baseline"
 					>
 						<label [for]="child.checkboxes[i + 1].key" class="text-headings text-capitalize opacity-3">{{
@@ -63,8 +63,8 @@
 					type="button"
 					classes="btn btn-link text-headings p-0 mx-n1"
 					(clicked)="child.showMore = !child.showMore"
-					*ngIf="section.children.length > itemLimit"
-					[label]="showMore ? 'man_power_plan.show_less' : 'man_power_plan.show_more'"
+					*ngIf="child.children.length > (child.itemLimit || itemLimit)"
+					[label]="child.showMore ? 'man_power_plan.show_less' : 'man_power_plan.show_more'"
 				></hyr-button>
 			</div>
 		</div>

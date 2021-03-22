@@ -25,6 +25,8 @@ import { GendersService } from '../../dropdown-values/genders/genders.service';
 import { MaritalStatusesService } from '../../dropdown-values/marital-status/marital-statuses.service';
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-talent-acquisition-filters',
@@ -48,6 +50,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 		private visaStatusesService: VisaStatusesService,
 		private gendersService: GendersService,
 		private maritalStatusesService: MaritalStatusesService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	filterSections: FilterAccordionSection[] = [];
@@ -72,6 +75,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 			this.loadVisaStatusesList().pipe(catchError(error => of(error))),
 			this.loadGendersList().pipe(catchError(error => of(error))),
 			this.loadMaritalStatusesList().pipe(catchError(error => of(error))),
+			this.websiteSettingsService.getWebsiteSettings(),
 		]).subscribe(
 			([
 				countriesList,
@@ -86,12 +90,14 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 				visaStatusesList,
 				gendersList,
 				maritalStatusList,
+				websiteSettings,
 			]) => {
 				this.filterSections = [
 					{
 						type: 'custom',
 						key: 'location',
 						title: this.translate.instant('talent_acquisition.location'),
+						itemLimit: 1000,
 						children: [
 							{
 								type: 'subSection',
@@ -123,13 +129,13 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 							}),
 							new Dropdown({
 								key: 'sectors',
-								label: 'talent_acquisition.sectors',
+								label: 'talent_acquisition.sector',
 								value: '',
 								config: {
 									isSearchable: true,
 									classes: 'w-100',
 								},
-								placeholder: 'talent_acquisition.sectors',
+								placeholder: 'talent_acquisition.sector',
 								options: this.getDropdownOptions(sectorsList),
 							}),
 							new Dropdown({
@@ -153,13 +159,13 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 							},
 							new Dropdown({
 								key: 'experienceLevels',
-								label: 'talent_acquisition.experience_levels',
+								label: 'talent_acquisition.experience_level',
 								value: '',
 								config: {
 									isSearchable: true,
 									classes: 'w-100',
 								},
-								placeholder: 'talent_acquisition.experience_levels',
+								placeholder: 'talent_acquisition.experience_level',
 								options: this.getDropdownOptions(experienceLevelsList),
 							}),
 							new Dropdown({
@@ -175,13 +181,13 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 							}),
 							new Dropdown({
 								key: 'jobTypes',
-								label: 'talent_acquisition.job_types',
+								label: 'talent_acquisition.current_job_type',
 								value: '',
 								config: {
 									isSearchable: true,
 									classes: 'w-100',
 								},
-								placeholder: 'talent_acquisition.job_types',
+								placeholder: 'talent_acquisition.current_job_type',
 								options: this.getDropdownOptions(jobTypesList),
 							}),
 							{
@@ -190,7 +196,11 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 								step: 1,
 								max: 100000,
 								key: 'currentlyMonthlySalary',
-								label: 'talent_acquisition.currently_monthly_salary',
+								label:
+									this.translate.instant('talent_acquisition.currently_monthly_salary') +
+									' (' +
+									(websiteSettings as WebsiteSettings).default_currency +
+									')',
 							},
 							{
 								isRange: true,
@@ -198,7 +208,11 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 								step: 1,
 								max: 100000,
 								key: 'expectedMonthlySalary',
-								label: 'talent_acquisition.expected_monthly_salary',
+								label:
+									this.translate.instant('talent_acquisition.expected_monthly_salary') +
+									' (' +
+									(websiteSettings as WebsiteSettings).default_currency +
+									')',
 							},
 							new Dropdown({
 								key: 'notice_period',
@@ -242,13 +256,13 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 							}),
 							new Dropdown({
 								key: 'studyMajorsList',
-								label: 'talent_acquisition.study_majors',
+								label: 'talent_acquisition.field_of_study',
 								value: '',
 								config: {
 									isSearchable: true,
 									classes: 'w-100',
 								},
-								placeholder: 'talent_acquisition.study_majors',
+								placeholder: 'talent_acquisition.field_of_study',
 								options: this.getDropdownOptions(studyMajorsList),
 							}),
 							new Dropdown({

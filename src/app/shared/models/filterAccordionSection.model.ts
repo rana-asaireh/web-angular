@@ -25,4 +25,5 @@ export interface FilterAccordionSection {
 	key: string;
 	title: string;
 	children: FilterAccordionSectionChild[];
+	itemLimit?: number;
 }

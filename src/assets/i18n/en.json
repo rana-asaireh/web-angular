@@ -851,12 +851,12 @@
 		"create_new": "Create New",
 		"company_name": "Company Name",
 		"enter_company_name": "Enter Company Name",
-		"sectors": "Sectors",
+		"sector": "Sector",
 		"functional_areas": "Functional Areas",
-		"job_types": "Job Types",
+		"current_job_type": "Current Job Type",
 		"admins": "Admins",
 		"functional_area": "Functional Area",
-		"experience_levels": "Experience Levels",
+		"experience_level": "Experience Level",
 		"incomplete_profile": "Incomplete Profile",
 		"reference_id": "Reference id",
 		"no_applicants_in_this_stage": "no applicants in this stage",
@@ -904,6 +904,7 @@
 		"candidate_has_been_shared_to_hiring_manager_by": "Candidate has been shared to hiring manager by",
 		"candidate_has_been_sent_to_junk": "Candidate has been sent to junk",
 		"candidate_has_been_sent_to": "Candidate has been sent to",
-		"by": "by"
+		"by": "by",
+		"field_of_study": "Field Of Study"
 	}
 }
