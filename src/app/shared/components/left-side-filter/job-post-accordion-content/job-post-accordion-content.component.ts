@@ -2,7 +2,11 @@ import { Component, OnInit, Input, OnChanges, SimpleChanges, Output, EventEmitte
 import { FormGroup, Validators } from '@angular/forms';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
+import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
+import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
+import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { FilterAccordionSection, FilterAccordionSectionBasicChild } from '@shared/models/filterAccordionSection.model';
 
 @Component({
 	selector: 'hyr-job-post-accordion-content',
@@ -10,11 +14,12 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 	styleUrls: ['./job-post-accordion-content.component.scss'],
 })
 export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDestroy {
-	@Input() inputData: any;
+	@Input() section: any;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isStatus = false;
 	@Input() searchTerm = '';
 	@Output() filterChanged = new EventEmitter<any>();
+	@Output() dropDownSearched = new EventEmitter<any>();
 	formGroup: FormGroup = new FormGroup({});
 	sendDateTo = true;
 	itemLimit = 5;
@@ -55,75 +60,82 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 		this.showMore = false;
 		this.statusInfo = [];
 		this.formGroup = new FormGroup({});
-		if (this.form.controls[this.inputData.key]) {
+		if (this.form.controls[this.section.key]) {
 			// remove control
-			this.form.removeControl(this.inputData.key);
+			this.form.removeControl(this.section.key);
 		}
-		this.form.addControl(this.inputData.key, this.formGroup);
-		if (this.inputData.isDateRange) {
+		this.form.addControl(this.section.key, this.formGroup);
+		if (this.section.isDateRange) {
 			this.formGroup.addControl('dateFrom', this.inputsGenerator.generateFormControl(this.dateFrom));
 			this.formGroup.addControl('dateTo', this.inputsGenerator.generateFormControl(this.dateTo));
 			return;
 		}
-		this.generateCheckboxes();
+		if (this.section.type === 'custom') {
+			this.addControlsToForm(this.section, this.formGroup);
+		} else {
+			this.checkboxes = this.generateCheckboxes(this.section, this.formGroup);
+		}
 		if (this.isStatus) {
 			this.styleStatusText();
 		}
 	}
 
-	generateCheckboxes(): void {
+	addControlsToForm(section: FilterAccordionSection, sectionFormGroup: FormGroup): void {
+		if (sectionFormGroup) {
+			section.children.forEach((child: any) => {
+				if (
+					this.isDropdown(child) ||
+					this.isTextBox(child) ||
+					this.isPhoneInput(child) ||
+					this.isCheckbox(child) ||
+					child.isRange
+				) {
+					sectionFormGroup.addControl(child.key, this.inputsGenerator.generateFormControl(child));
+				} else if (child.type === 'subSection') {
+					const childFromGroup = new FormGroup({});
+					sectionFormGroup.addControl(child.key, childFromGroup);
+					// here we need to generate checkboxes for each child
+					child.checkboxes = this.generateCheckboxes(child, childFromGroup);
+				}
+			});
+		}
+	}
+
+	generateCheckboxes(section: FilterAccordionSection, formGroup: FormGroup): Checkbox[] {
+		const checkboxes = [];
 		const selectAllCheckbox = new Checkbox({
-			key: 'selectAll' + this.inputData.key,
+			key: 'selectAll' + section.key,
 			label: '',
 			value: false,
 			config: {
 				hideTopLabel: true,
 			},
 		});
-		this.checkboxes.push(selectAllCheckbox);
-		this.formGroup.addControl(
-			'selectAll' + this.inputData.key,
-			this.inputsGenerator.generateFormControl(selectAllCheckbox),
-		);
-		for (const item of this.inputData.children) {
+		checkboxes.push(selectAllCheckbox);
+		formGroup.addControl('selectAll' + section.key, this.inputsGenerator.generateFormControl(selectAllCheckbox));
+		for (const item of section.children) {
 			const checkbox = new Checkbox({
-				key: item.id,
+				key: (item as FilterAccordionSectionBasicChild).id || '',
 				label: '',
 				value: false,
 				config: {
 					hideTopLabel: true,
 				},
 			});
-			this.checkboxes.push(checkbox);
-			// TODO:: i don't know why we have formGroup and form i think we should have one formGroup as Input
-			this.formGroup.addControl(item.id, this.inputsGenerator.generateFormControl(checkbox));
+			checkboxes.push(checkbox);
+			formGroup.addControl(
+				(item as FilterAccordionSectionBasicChild).id || '',
+				this.inputsGenerator.generateFormControl(checkbox),
+			);
 		}
+		return checkboxes;
 	}
-
-	expandCollapsedSection(index: number): boolean {
-		if (index < this.itemLimit || this.showMore) {
-			return true;
-		}
-		return false;
-	}
-
 	toggleShowMore(): void {
 		this.showMore = !this.showMore;
 	}
 
-	getShowLabel(): string {
-		if (this.showMore) {
-			return 'man_power_plan.show_less';
-		}
-		return 'man_power_plan.show_more';
-	}
-
-	showMoreButtonNeeded(): boolean {
-		return this.inputData.children.length > this.itemLimit;
-	}
-
 	styleStatusText(): void {
-		for (const status of this.inputData.children) {
+		for (const status of this.section.children) {
 			const arr = status.name.split(' - ');
 			if (arr.length === 2) {
 				status.name = arr[0] + ' - ';
@@ -183,10 +195,42 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 		}
 	}
 
+	isDropdown(child: any): boolean {
+		return child instanceof Dropdown;
+	}
+
+	isTextBox(child: any): boolean {
+		return child instanceof TextBox;
+	}
+
+	isPhoneInput(child: any): boolean {
+		return child instanceof PhoneInput;
+	}
+
+	isCheckbox(child: any): boolean {
+		return child instanceof Checkbox;
+	}
+
+	emitDropDownSearch(event: any): void {
+		this.dropDownSearched.emit(event);
+	}
+
+	getSubSectionFormGroup(child: FilterAccordionSectionBasicChild): FormGroup {
+		return this.formGroup.get(child.key || '') as FormGroup;
+	}
+
+	rangeChanged(child: FilterAccordionSectionBasicChild, $event: any): void {
+		this.form
+			.get(this.section.key)
+			?.get(child.key || '')
+			?.setValue($event);
+		this.filterChanged.emit();
+	}
+
 	ngOnDestroy(): void {
-		if (this.form.controls[this.inputData.key]) {
+		if (this.form.controls[this.section.key]) {
 			// remove control
-			this.form.removeControl(this.inputData.key);
+			this.form.removeControl(this.section.key);
 		}
 	}
 }

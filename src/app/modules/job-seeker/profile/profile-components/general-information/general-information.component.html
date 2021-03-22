@@ -7,6 +7,7 @@
 			classes="px-2 py-1 rounded border text-body"
 			[font]="'fs-16'"
 			(clicked)="openModal()"
+			*ngIf="editable"
 		></hyr-button>
 	</div>
 	<div class="card-body d-flex flex-column pt-2">
@@ -16,7 +17,7 @@
 			</div>
 			<div class="col-12 col-md-6 col-lg-8">
 				<div class="d-flex flex-column fs-14">
-					<span class="font-weight-bold fs-16">{{ fields.first_name }} {{ fields.last_name }}</span>
+					<span class="font-weight-bold fs-16">{{ fields?.first_name }} {{ fields?.last_name }}</span>
 					<span class="text-body-color" *ngIf="currentWorkExperience">{{ currentWorkExperience?.job }}</span>
 					<span class="text-body-color" *ngIf="currentWorkExperience">{{
 						currentWorkExperience?.company
@@ -27,7 +28,7 @@
 					>
 					<span class="text-body-color"
 						>{{ 'job_seeker.reference' | translate }}
-						{{ fields.job_seeker_sequential_id | number: '8.0' }}</span
+						{{ fields.job_seeker_sequential_id | number: '9.0' }}</span
 					>
 					<hyr-button
 						type="button"
@@ -45,12 +46,12 @@
 					<span class="font-weight-bold fs-16">{{ 'job_seeker.contact_information' | translate }}</span>
 					<span
 						class="text-body-color"
-						*ngIf="schema.current_city_of_residence && schema.current_country_of_residence"
-						>{{ fields.current_city_of_residence.job_seeker }},
-						{{ fields.current_country_of_residence.job_seeker }}</span
+						*ngIf="schema?.current_city_of_residence && schema?.current_country_of_residence"
+						>{{ fields?.current_city_of_residence?.job_seeker }},
+						{{ fields?.current_country_of_residence?.job_seeker }}</span
 					>
 					<span class="text-body-color" *ngIf="schema.email">{{ fields.email }}</span>
-					<span class="text-body-color" *ngIf="schema.mobile_number">{{ fields.mobile_number }}</span>
+					<span class="text-body-color" *ngIf="schema.mobile_number">{{ fields?.mobile_number }}</span>
 					<div class="d-flex social-links mt-2">
 						<div *ngFor="let social of socialLinks()">
 							<a

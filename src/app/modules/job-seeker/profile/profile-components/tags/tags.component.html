@@ -7,6 +7,7 @@
 			classes="px-2 py-1 rounded border text-body"
 			[font]="'fs-16'"
 			(clicked)="openModal()"
+			*ngIf="editable"
 		></hyr-button>
 	</div>
 	<div class="card-body" *ngIf="fields?.tags && fields?.tags?.length">

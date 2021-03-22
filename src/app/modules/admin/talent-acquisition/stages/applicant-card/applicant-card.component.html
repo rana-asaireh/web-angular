@@ -99,5 +99,8 @@
 
 <!--Add tag modal-->
 <ng-template #addTagModal>
-	<hyr-tags-modal (closeModal)="closeModal()" (submitTags)="concatenateTags($event)"></hyr-tags-modal>
+	<hyr-candidate-tags-modal
+		(closeModal)="closeModal()"
+		(submitTags)="concatenateTags($event)"
+	></hyr-candidate-tags-modal>
 </ng-template>

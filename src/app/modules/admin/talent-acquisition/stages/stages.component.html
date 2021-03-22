@@ -3,7 +3,7 @@
 		<hyr-stages-list [stagesList]="stagesList" (stageSelected)="stageSelected($event)"></hyr-stages-list>
 	</div>
 	<div class="col-md-3">
-		<hyr-talent-acquisition-filters></hyr-talent-acquisition-filters>
+		<hyr-talent-acquisition-filters (filter)="filterApplicationList($event)"></hyr-talent-acquisition-filters>
 	</div>
 	<div class="col-md-9" *ngIf="applicantsList">
 		<div class="mb-3">
