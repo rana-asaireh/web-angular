@@ -208,4 +208,15 @@ export class TalentAcquisitionService {
 			}),
 		);
 	}
+	/**
+	 * get candidate history
+	 * @return Observable
+	 */
+	getCandidateHistory(jobSeekerId: string): Observable<any> {
+		return this.http.get(`${apiPaths.admin.talentAcquisition.candidateHistory.replace('{id}', jobSeekerId)}`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
 }
