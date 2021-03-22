@@ -1,7 +1,7 @@
 <div class="mb-3 p-2">
-	<ul ngbNav #nav="ngbNav" class="border-bottom py-4 mb-3" [(activeId)]="activeTab" [destroyOnHide]="false">
+	<ul ngbNav #nav="ngbNav" class="mb-2 fs-14" [(activeId)]="activeTab" [destroyOnHide]="false">
 		<li ngbNavItem="profile" (click)="changeTab('profile')">
-			<a ngbNavLink class="text-body">
+			<a ngbNavLink>
 				{{ 'talent_acquisition.profile' | translate }}
 			</a>
 			<ng-template ngbNavContent>
@@ -9,7 +9,7 @@
 			</ng-template>
 		</li>
 		<li ngbNavItem="hiring_process" (click)="changeTab('hiring_process')">
-			<a ngbNavLink class="text-body">
+			<a ngbNavLink>
 				{{ 'talent_acquisition.hiring_process' | translate }}
 			</a>
 			<ng-template ngbNavContent>
@@ -17,7 +17,7 @@
 			</ng-template>
 		</li>
 		<li ngbNavItem="process_logs" (click)="changeTab('process_logs')">
-			<a ngbNavLink class="text-body">
+			<a ngbNavLink>
 				{{ 'talent_acquisition.process_logs' | translate }}
 			</a>
 			<ng-template ngbNavContent>
@@ -25,7 +25,7 @@
 			</ng-template>
 		</li>
 		<li ngbNavItem="team_feeds" (click)="changeTab('team_feeds')">
-			<a ngbNavLink class="text-body">
+			<a ngbNavLink>
 				{{ 'talent_acquisition.team_feeds' | translate }}
 			</a>
 			<ng-template ngbNavContent>
@@ -33,7 +33,7 @@
 			</ng-template>
 		</li>
 		<li ngbNavItem="rating" (click)="changeTab('rating')">
-			<a ngbNavLink class="text-body">
+			<a ngbNavLink>
 				{{ 'talent_acquisition.rating' | translate }}
 			</a>
 			<ng-template ngbNavContent>
