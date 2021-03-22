@@ -13,13 +13,15 @@ import { ProfileVideoModalComponent } from './stages/action-modals/profile-video
 import { TagsModalComponent } from './stages/action-modals/tags-modal/tags-modal.component';
 import { AddToFolderModalComponent } from './stages/action-modals/add-to-folder-modal/add-to-folder-modal.component';
 import { ShortToJobModalComponent } from './stages/action-modals/short-to-job-modal/short-to-job-modal.component';
-import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
+import { NgbCollapseModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { TalentAcquisitionFiltersComponent } from './talent-acquisition-filters/talent-acquisition-filters.component';
 import { FoldersComponent } from './folders/folders.component';
 import { SuggestedCandidatesComponent } from './suggested-candidates/suggested-candidates.component';
 import { CandidateCardComponent } from './suggested-candidates/candidate-card/candidate-card.component';
 import { JobApplicantLookingStatusComponent } from './suggested-candidates/job-applicant-looking-status/job-applicant-looking-status.component';
 import { ApplicantMainInfoComponent } from './components/applicant-main-info/applicant-main-info.component';
+import { CandidateHistoryModalComponent } from './stages/action-modals/candidate-history-modal/candidate-history-modal.component';
+import { CandidateHistoryItemComponent } from './stages/action-modals/candidate-history-modal/candidate-history-item/candidate-history-item.component';
 
 @NgModule({
 	declarations: [
@@ -38,6 +40,8 @@ import { ApplicantMainInfoComponent } from './components/applicant-main-info/app
 		JobApplicantLookingStatusComponent,
 		FoldersComponent,
 		ApplicantMainInfoComponent,
+		CandidateHistoryModalComponent,
+		CandidateHistoryItemComponent,
 	],
 	imports: [
 		CommonModule,
@@ -46,6 +50,7 @@ import { ApplicantMainInfoComponent } from './components/applicant-main-info/app
 		JobSeekerModule,
 		NgbTooltipModule,
 		ReactiveFormsModule,
+		NgbCollapseModule,
 	],
 })
 export class TalentAcquisitionModule {}

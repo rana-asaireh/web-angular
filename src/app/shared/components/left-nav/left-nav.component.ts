@@ -18,7 +18,7 @@ export class LeftNavComponent implements OnInit {
 
 	constructor(
 		private leftNavService: LeftNavService,
-		private router: Router,
+		public router: Router,
 		private currentUserService: CurrentUserService,
 	) {}
 

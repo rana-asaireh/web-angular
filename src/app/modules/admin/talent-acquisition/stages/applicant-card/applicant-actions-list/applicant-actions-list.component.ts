@@ -28,6 +28,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	@ViewChild('shortToJobModal') shortToJobModal: any;
 	@ViewChild('addToFolderModal') addToFolderModal: any;
 	@Input() actions: any[] = [];
+	@ViewChild('candidateHistoryModal') candidateHistoryModal: any;
 	@Input() applicantData!: Applicant;
 	actionsList: any = [];
 	activeModalAction = '';
@@ -115,7 +116,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				key: 'show_applicant_history',
 				icon: 'format_align_justify',
 				title: `talent_acquisition.show_history`,
-				modal: 'history',
+				modal: this.candidateHistoryModal,
 				actionName: 'showHistory',
 				isAllowed: this.permissionsService.isAllowedAction(),
 			},
@@ -139,6 +140,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 
 	showModal(action: any): void {
 		this.activeModalAction = action.action;
+		const modalSize = action.actionName === 'showHistory' ? 'lg' : 'md';
 
 		switch (action.type) {
 			case 'confirmation':
@@ -147,7 +149,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			case 'link':
 				break;
 			default:
-				this.modalService.open(action.modal, { centered: true }).result.then(
+				this.modalService.open(action.modal, { centered: true, size: modalSize }).result.then(
 					() => {},
 					() => {},
 				);
