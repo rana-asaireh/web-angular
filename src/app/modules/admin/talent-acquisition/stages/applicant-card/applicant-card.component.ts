@@ -6,8 +6,6 @@ import { Applicant } from '@shared/models/applicant';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TalentAcquisitionService } from '../../services/talent-acquisition.service';
 import { Tag } from '@shared/models/tag.model';
-import { ModalComponent } from '@shared/components/modal/modal.component';
-import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-applicant-card',
@@ -18,7 +16,6 @@ export class ApplicantCardComponent implements OnInit {
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private talentAcquisitionService: TalentAcquisitionService,
-		private translateService: TranslateService,
 		public modalService: NgbModal,
 	) {}
 
@@ -51,20 +48,8 @@ export class ApplicantCardComponent implements OnInit {
 	}
 
 	confirmRemoveTag($event: Tag): void {
-		const modal = this.modalService.open(ModalComponent, { centered: true });
-		modal.componentInstance.body = this.translateService.instant(
-			`talent_acquisition.are_you_sure_want_to_remove_this_tag`,
-		);
-
-		modal.result
-			.then(() => {
-				if ($event.index) {
-					this.applicantData.jobseeker.tags.splice($event.index, 1);
-					this.submitTags(this.applicantData.jobseeker.tags);
-				}
-			})
-			.catch(() => {})
-			.finally();
+		this.applicantData.jobseeker.tags.splice($event.index as number, 1);
+		this.submitTags(this.applicantData.jobseeker.tags);
 	}
 
 	showAddTagsModal(): void {

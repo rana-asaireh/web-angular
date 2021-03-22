@@ -10,9 +10,9 @@ import { EducationLevelsService } from '../../../admin/dropdown-values/education
 import { Pagination } from '@shared/models/pagination.model';
 import { combineLatest, of } from 'rxjs';
 import { catchError } from 'rxjs/operators';
-import { Filter } from '@shared/models/filter';
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { JobPosts } from '@shared/models/job-post.model';
+import { FilterAccordionSection } from '@shared/models/filterAccordionSection.model';
 
 @Component({
 	selector: 'hyr-all-jobs',
@@ -39,7 +39,7 @@ export class AllJobsComponent implements OnInit {
 	};
 	searchTerm = '';
 	pagination: Pagination = getPaginationInitials();
-	filterSections: Filter[] = [];
+	filterSections: FilterAccordionSection[] = [];
 
 	ngOnInit(): void {
 		this.getJobsList(1);
@@ -152,7 +152,7 @@ export class AllJobsComponent implements OnInit {
 	}
 
 	getFilterItemIndex(key: string): number {
-		return this.filterSections.findIndex((filter: Filter) => {
+		return this.filterSections.findIndex((filter: FilterAccordionSection) => {
 			return filter?.key === key;
 		});
 	}

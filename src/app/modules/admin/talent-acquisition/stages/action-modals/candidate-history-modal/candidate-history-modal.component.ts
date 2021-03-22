@@ -14,7 +14,6 @@ export class CandidateHistoryModalComponent implements OnInit {
 	candidateHistoryList = [];
 
 	ngOnInit(): void {
-		console.log(this.jobSeekerData);
 		this.getCandidateHistory(this.jobSeekerData._id);
 	}
 

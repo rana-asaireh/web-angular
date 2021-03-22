@@ -205,6 +205,7 @@ export const apiPaths = {
 			rejectCandidate: `${environment.apiPath}/job-applications/{id}/unsuccessful`,
 			rateCandidate: `${environment.apiPath}/job-seeker/{id}/rate`,
 			shareToHiringManager: `${environment.apiPath}/job-applications/{id}/share-with-manager`,
+			getApplication: `${environment.apiPath}/job-applications/{id}`,
 			candidateHistory: environment.apiPath + '/job-seeker/{id}/history',
 			uploadCandidateCV: environment.apiPath + '/job-applications/createJobseeker',
 		},
