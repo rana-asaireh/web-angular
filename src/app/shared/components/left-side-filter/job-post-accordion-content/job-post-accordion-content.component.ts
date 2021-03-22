@@ -211,13 +211,6 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 		return child instanceof Checkbox;
 	}
 
-	ngOnDestroy(): void {
-		if (this.form.controls[this.section.key]) {
-			// remove control
-			this.form.removeControl(this.section.key);
-		}
-	}
-
 	emitDropDownSearch(event: any): void {
 		this.dropDownSearched.emit(event);
 	}
@@ -232,5 +225,12 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 			?.get(child.key || '')
 			?.setValue($event);
 		this.filterChanged.emit();
+	}
+
+	ngOnDestroy(): void {
+		if (this.form.controls[this.section.key]) {
+			// remove control
+			this.form.removeControl(this.section.key);
+		}
 	}
 }

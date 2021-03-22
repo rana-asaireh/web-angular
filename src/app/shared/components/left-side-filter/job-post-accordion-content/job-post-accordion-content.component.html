@@ -72,7 +72,7 @@
 </div>
 <div *ngIf="!section.isDateRange && section.type !== 'custom'">
 	<div class="d-flex justify-content-between align-items-baseline">
-		<label for="{{ checkboxes[0].key }}" class="text-headings text-capitalize opacity-3 text-wrap">
+		<label [for]="checkboxes[0].key" class="text-headings text-capitalize opacity-3 text-wrap">
 			{{ 'man_power_plan.all' | translate }}
 		</label>
 		<div>
