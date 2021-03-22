@@ -1,4 +1,4 @@
-import { GeneralInformationComponent } from './../../../../job-seeker/profile/profile-components/general-information/general-information.component';
+import { GeneralInformationComponent } from 'src/app/modules/job-seeker/profile/profile-components/general-information/general-information.component';
 import { Component } from '@angular/core';
 
 @Component({

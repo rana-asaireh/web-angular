@@ -5,6 +5,7 @@ import { ActivatedRoute, ParamMap } from '@angular/router';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
+import { Jobseeker } from '@shared/models/applicant';
 
 @Component({
 	selector: 'hyr-application-page',
@@ -16,7 +17,7 @@ export class ApplicationPageComponent implements OnInit {
 	applicationId = '';
 	application = {};
 	jobPost!: JobPost;
-	jobseeker = {};
+	jobSeeker!: Jobseeker;
 	constructor(
 		private mock: MockDataService,
 		private route: ActivatedRoute,
@@ -32,6 +33,7 @@ export class ApplicationPageComponent implements OnInit {
 	}
 
 	loadFields(): void {
+		// TODO: this will be removed when BE is ready
 		this.mock.getData().subscribe((result: any) => {
 			this.fields = result;
 		});
@@ -40,7 +42,7 @@ export class ApplicationPageComponent implements OnInit {
 	loadApplication(): void {
 		this.talentAcquisitionService.getApplicationById(this.applicationId).subscribe(data => {
 			this.application = data;
-			this.jobseeker = data.jobseeker;
+			this.jobSeeker = data.jobseeker;
 			this.loadJobPost(data.job_post._id);
 		});
 	}
@@ -51,6 +53,7 @@ export class ApplicationPageComponent implements OnInit {
 		});
 	}
 
+	// format hiring managers as string
 	getHiringMgrString(): string {
 		const arr = [];
 		const fullNamePipe = new FullNamePipe();
@@ -63,6 +66,7 @@ export class ApplicationPageComponent implements OnInit {
 		return arr.join(', ');
 	}
 
+	// format recruiters as string
 	getRecruiterString(): string {
 		const arr = [];
 		const fullNamePipe = new FullNamePipe();

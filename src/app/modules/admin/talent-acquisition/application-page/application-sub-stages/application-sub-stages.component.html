@@ -1,5 +1,5 @@
 <div class="mb-3 p-2">
-	<ul ngbNav #nav="ngbNav" class="mb-2 fs-14" [(activeId)]="activeTab" [destroyOnHide]="false">
+	<ul ngbNav #nav="ngbNav" class="mb-2 fs-14" [(activeId)]="activeTab">
 		<li ngbNavItem="profile" (click)="changeTab('profile')">
 			<a ngbNavLink>
 				{{ 'talent_acquisition.profile' | translate }}

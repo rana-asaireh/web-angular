@@ -8,7 +8,6 @@ import { APPLICATION_STAGES } from '@shared/constants';
 })
 export class ApplicationStagesComponent implements OnInit {
 	@Input() jobItem = { stage: 'application' };
-
 	stages: { name: string }[] = APPLICATION_STAGES;
 
 	constructor() {}

@@ -1,4 +1,4 @@
-import { JobSeekerModule } from './../../job-seeker/job-seeker.module';
+import { JobSeekerModule } from '../../job-seeker/job-seeker.module';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 

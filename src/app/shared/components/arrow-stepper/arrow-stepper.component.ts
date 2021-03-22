@@ -12,7 +12,6 @@ export class ArrowStepperComponent implements OnInit {
 	@Input() activeStepIndex = -1;
 	@Input() steps: any;
 	@Input() clickable = false;
-
 	@Output() stepSelected = new EventEmitter();
 
 	constructor() {}
