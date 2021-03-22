@@ -421,6 +421,7 @@
 		"marital_status": "Marital Status",
 		"gender": "Gender",
 		"title": "Title",
+        "experience": "Experience",
 		"enter_title": "Enter Title",
 		"sector": "Sector",
 		"country": "Country",
@@ -872,6 +873,15 @@
         "candidate_has_been_sent_to": "Candidate has been sent to",
         "by": "by",
         "add_new": "Add New",
-        "are_you_sure_want_to_remove_this_tag": "Are you sure you want to remove this tag?"
+        "are_you_sure_want_to_remove_this_tag": "Are you sure you want to remove this tag?",
+        "suggested_Candidates": "Suggested Candidates",
+        "bulk_feedback": "Bulk Feedback",
+        "export_to_excel": "Export to Excel",
+        "upload_cv": "Upload CV",
+        "evaluation_form": "Evaluation Form",
+        "offer_letter_issued": "Offer Letter Issued",
+        "scheduled_interviews": "Scheduled Interviews",
+        "applicant_analysis": "Applicant Analysis",
+        "new_job_seeker_has_been_created": "New job seeker has been created"
     }
 }

@@ -19,7 +19,7 @@
 			</hyr-applicant-main-info>
 		</div>
 		<div class="col-md-7 d-flex justify-content-md-end p-3">
-			<div class="d-flex flex-column col-md-5">
+			<div class="d-flex flex-column col-md-5" *ngIf="applicantData?.jobseeker?.skills.length">
 				<span class="text-black fs-14 font-weight-bold">{{ 'talent_acquisition.skills' | translate }}</span>
 				<div *ngFor="let field of applicantData?.jobseeker?.skills" class="mb-1 fs-12">
 					<hyr-skill-item height="5px" [field]="field"></hyr-skill-item>
@@ -46,6 +46,7 @@
 					class="primary-radius primary-border d-flex flex-column align-items-center justify-content-center bg-white p-3 mx-md-1"
 				>
 					<h6 class="fs-14 text-black">{{ applicantData.jobseeker?.highest_education?.job_post }}</h6>
+					<h6 class="fs-14 text-black" *ngIf="!applicantData.jobseeker?.highest_education?.job_post">-</h6>
 					<span *ngIf="!applicantData.jobseeker?.highest_education?.job_post"></span>
 					<span class="fs-13">{{ 'talent_acquisition.highest_education' | translate }}</span>
 				</div>
@@ -64,7 +65,8 @@
 					class="primary-radius primary-border d-flex flex-column align-items-center justify-content-center bg-white p-3 mx-md-1"
 				>
 					<h6 class="fs-14 text-black">
-						{{ defaultCurrency }} {{ applicantData.jobseeker?.expected_monthly_salary }}
+						<span *ngIf="applicantData.jobseeker?.expected_monthly_salary"> {{ defaultCurrency }} </span>
+						{{ applicantData.jobseeker?.expected_monthly_salary }}
 					</h6>
 					<span *ngIf="!applicantData.jobseeker?.expected_monthly_salary">-</span>
 					<span class="fs-13">{{ 'talent_acquisition.salary_expectations' | translate }}</span>
