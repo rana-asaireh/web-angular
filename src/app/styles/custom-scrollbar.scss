@@ -10,9 +10,9 @@
 }
 
 .custom-scroll-bar::-webkit-scrollbar-thumb {
-	background: $primary;
+	background: var(--primary);
 }
 
 .custom-scroll-bar::-webkit-scrollbar-thumb:hover {
-	background: darken($primary, 10%);
+	//background: darken(--primary, 10%);
 }
