@@ -1,0 +1,46 @@
+<div class="row text-headings">
+	<div class="col-12 mb-4">
+		<div class="d-flex justify-content-between align-items-center pb-2 border-bottom">
+			<div class="fs-14 d-flex justify-content-center align-items-center">
+				<span class="opacity-3 mr-1"> Quality Engineer / Applicants / Applicant / Analysis / </span>
+				<span class="font-weight-bold"> Suggested Candidates </span>
+			</div>
+			<hyr-button
+				type="button"
+				classes="btn-primary btn-sm py-2 px-3"
+				label="talent_acquisition.back"
+				(clicked)="goBack()"
+			>
+			</hyr-button>
+		</div>
+	</div>
+	<div class="col-md-3">
+		<hyr-talent-acquisition-filters></hyr-talent-acquisition-filters>
+	</div>
+	<div class="col-md-9">
+		<div class="d-flex border-bottom pb-2">
+			<div class="d-flex justify-content-center align-items-center mr-3">
+				<hyr-form-input [input]="selectFirstPage" [form]="form"></hyr-form-input>
+				<div class="fs-13 text-headings">{{ 'talent_acquisition.select_first_page' | translate }}</div>
+			</div>
+			<div class="d-flex justify-content-center align-items-center">
+				<hyr-form-input [input]="selectAllPages" [form]="form"></hyr-form-input>
+				<div class="fs-13 text-headings">{{ 'talent_acquisition.select_all_pages' | translate }}</div>
+			</div>
+		</div>
+		<div class="d-flex mt-3 mb-4">
+			<div class="d-flex justify-content-center align-items-center mr-2 pr-2 border-right">
+				<hyr-button type="button" classes="btn-link btn-sm p-0" fontIcon="icomoon-export-to-excel fs-20">
+				</hyr-button>
+				<div class="fs-13 text-headings ml-1">{{ 'talent_acquisition.export_to_excel' | translate }}</div>
+			</div>
+			<div class="d-flex justify-content-center align-items-center">
+				<hyr-button type="button" classes="btn-link btn-sm p-0" icon="save"> </hyr-button>
+				<div class="fs-13 text-headings ml-1">{{ 'talent_acquisition.save_search' | translate }}</div>
+			</div>
+		</div>
+		<div *ngFor="let candidate of [1, 2, 3, 4, 5]">
+			<hyr-candidate-card></hyr-candidate-card>
+		</div>
+	</div>
+</div>
