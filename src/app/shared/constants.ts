@@ -373,7 +373,7 @@ export const APPLICATION_STAGES = [
 	{ name: 'reviewed' },
 	{ name: 'shortlisted' },
 	{ name: 'shared' },
-	{ name: 'interview' },
+	{ name: 'Interview' },
 	{ name: 'test' },
 	{ name: 'selected' },
 	{ name: 'under offer' },
