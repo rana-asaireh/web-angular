@@ -195,6 +195,10 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 		}
 	}
 
+	isDatePicker(child: any): boolean {
+		return child instanceof Datepicker;
+	}
+
 	isDropdown(child: any): boolean {
 		return child instanceof Dropdown;
 	}

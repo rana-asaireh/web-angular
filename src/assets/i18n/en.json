@@ -934,6 +934,18 @@
         "back": "Back",
         "candidate_with_matching_percentage": "Candidate with a Matching Percentage",
         "move_to": "Move To",
-        "send": "Send"
+        "send": "Send",
+        "interview_details": "Interview Details",
+        "view_recording": "View Recording",
+        "interview_date_time": "Interview Data & Time",
+        "duration": "Duration",
+        "interview_s": "Interviewer(S)",
+        "type": "Type",
+        "interview_date": "Interview Date",
+        "view_evaluation_form": "View Evaluation Form",
+        "name_of_evaluator": "Name of Evaluator",
+        "date_shared": "Date Shared",
+        "date_submitted": "Date Submitted",
+        "evaluation_details": "Evaluation Details"
     }
 }
