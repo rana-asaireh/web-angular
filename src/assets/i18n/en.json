@@ -421,6 +421,7 @@
         "marital_status": "Marital Status",
         "gender": "Gender",
         "title": "Title",
+        "experience": "Experience",
         "enter_title": "Enter Title",
         "sector": "Sector",
         "country": "Country",
@@ -926,6 +927,10 @@
         "offer_letter_issued": "Offer Letter Issued",
         "scheduled_interviews": "Scheduled Interviews",
         "applicant_analysis": "Applicant Analysis",
-        "new_job_seeker_has_been_created": "New job seeker has been created"
+        "new_job_seeker_has_been_created": "New job seeker has been created",
+        "success_ratio": "Success Ratio",
+        "days_to_hire": "Days to Hire",
+        "average_cost_hired_candidates": "Average Cost / Hired Candidates",
+        "back": "Back"
     }
 }

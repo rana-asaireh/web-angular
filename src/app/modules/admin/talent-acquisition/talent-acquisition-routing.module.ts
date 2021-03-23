@@ -3,11 +3,13 @@ import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { FoldersComponent } from './folders/folders.component';
 import { StagesComponent } from './stages/stages.component';
+import { ApplicantAnalysisComponent } from './applicant-analysis/applicant-analysis.component';
 
 const routes: Routes = [
 	{ path: 'folders', component: FoldersComponent },
-	{ path: 'application-details/:applicationId', component: ApplicationPageComponent },
+	{ path: 'applicant-analysis/:jobId', component: ApplicantAnalysisComponent },
 	{ path: 'application/:jobId', component: StagesComponent },
+	{ path: 'application-details/:applicationId', component: ApplicationPageComponent },
 ];
 
 @NgModule({

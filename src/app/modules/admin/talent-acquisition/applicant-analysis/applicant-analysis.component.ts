@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Location } from '@angular/common';
 
 @Component({
 	selector: 'hyr-applicant-analysis',
@@ -6,7 +7,11 @@ import { Component, OnInit } from '@angular/core';
 	styleUrls: ['./applicant-analysis.component.scss'],
 })
 export class ApplicantAnalysisComponent implements OnInit {
-	constructor() {}
+	constructor(private location: Location) {}
 
 	ngOnInit(): void {}
+
+	goBack(): void {
+		this.location.back();
+	}
 }
