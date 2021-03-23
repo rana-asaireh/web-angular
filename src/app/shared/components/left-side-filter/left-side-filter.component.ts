@@ -56,9 +56,11 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 		}
 		// expand all
 		this.expandedSections = [];
-		(changes.sections.currentValue || []).forEach((_: any, index: number) => {
-			this.expandedSections.push('panel-' + (index + 1));
-		});
+		if (changes.sections) {
+			(changes.sections.currentValue || []).forEach((_: any, index: number) => {
+				this.expandedSections.push('panel-' + (index + 1));
+			});
+		}
 	}
 
 	generateFieldsInputs(): void {
