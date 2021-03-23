@@ -1,43 +1,50 @@
 <div class="bg-white p-4 primary-border primary-radius">
-	<!--TODO:: this section will replaced by main info component when the backend ready -->
-	<div class="d-flex">
-		<div class="d-flex flex-column justify-content-center align-items-center">
-			<img class="primary-radius" [src]="'https://picsum.photos/80'" alt="applicant-photo" />
+	<div class="d-flex justify-content-between">
+		<!--TODO:: this section will replaced by main info component when the backend ready -->
+		<div class="d-flex">
+			<div class="d-flex flex-column justify-content-center align-items-center">
+				<img class="primary-radius" [src]="'https://picsum.photos/80'" alt="applicant-photo" />
+			</div>
+			<div class="d-flex flex-column mx-2 text-capitalize">
+				<h6 class="fs-14 mb-0">Ihab hajii</h6>
+				<span class="fs-13">Front End Engineer</span>
+				<span class="fs-13">Bloovo</span>
+				<span class="fs-13">{{ 'talent_acquisition.application_date' | translate }}: 6 Jan, 2021</span>
+			</div>
 		</div>
-		<div class="d-flex flex-column mx-2 text-capitalize">
-			<h6 class="fs-14 mb-0">Ihab hajii</h6>
-			<span class="fs-13">Front End Engineer</span>
-			<span class="fs-13">Bloovo</span>
-			<span class="fs-13">{{ 'talent_acquisition.application_date' | translate }}: 6 Jan, 2021</span>
+
+		<div class="col-md-4 d-flex flex-column align-items-md-end">
+			<label class="fs-14 font-weight-bold text-success">Completed</label>
+			<hyr-button
+				label="talent_acquisition.view_evaluation_form"
+				classes="btn-sm btn-outline-primary"
+			></hyr-button>
 		</div>
 	</div>
 
 	<div class="row mt-4">
 		<div class="row w-100">
-			<div class="col-12 mb-3">
-				<h6 class="fs-16 col-12">{{ 'talent_acquisition.interview_details' | translate }}</h6>
+			<div class="col-12 mb-2">
+				<h6 class="fs-16 col-12">{{ 'talent_acquisition.evaluation_details' | translate }}</h6>
 			</div>
-			<div class="col-md-8 d-flex flex-column fs-13">
+			<div class="col-md-12 d-flex flex-column fs-13">
 				<div class="d-flex">
-					<div class="col-lg-4">{{ 'talent_acquisition.interview_date_time' | translate }}:</div>
-					<span>Nov 12. 2019 - 12:00 PM (Asia/Dubai)</span>
-				</div>
-				<div class="d-flex">
-					<div class="col-lg-4">{{ 'talent_acquisition.interview_s' | translate }}:</div>
+					<div class="col-lg-4">{{ 'talent_acquisition.name_of_evaluator' | translate }}:</div>
 					<span>Ihab Hajii</span>
 				</div>
 				<div class="d-flex">
-					<div class="col-lg-4">{{ 'talent_acquisition.duration' | translate }}:</div>
-					<span>60 Min</span>
+					<div class="col-lg-4">{{ 'talent_acquisition.date_shared' | translate }}:</div>
+					<span>2 Jan, 2019</span>
 				</div>
 				<div class="d-flex">
-					<div class="col-lg-4">{{ 'talent_acquisition.type' | translate }}:</div>
-					<span>Online</span>
+					<div class="col-lg-4">{{ 'talent_acquisition.date_submitted' | translate }}:</div>
+					<span>9 Jan, 2019</span>
 				</div>
-			</div>
-			<div class="col-md-4 d-flex flex-column align-items-md-end">
-				<label class="fs-14 font-weight-bold text-success">ShortListed</label>
-				<hyr-button label="talent_acquisition.view_recording" classes="btn-sm btn-outline-primary"></hyr-button>
+
+				<div class="mx-md-3 bg-body px-2 pt-2 mt-3">
+					<h6>Comments</h6>
+					<p>This is test comment on this applicant</p>
+				</div>
 			</div>
 		</div>
 	</div>
