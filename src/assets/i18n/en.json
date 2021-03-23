@@ -938,6 +938,7 @@
         "move_to_unsuccessful": "Move to unsuccessful",
         "shared_with_hiring_manager_successfully": "Shared with hiring manager successfully",
         "candidate_moved_to_interview": "Candidate moved to interview stage",
-        "candidate_moved_to_unsuccessful": "Candidate moved to unsuccessful stage"
+        "candidate_moved_to_unsuccessful": "Candidate moved to unsuccessful stage",
+		"comment_posted_successfully": "Comment Posted Successfully"
     }
 }

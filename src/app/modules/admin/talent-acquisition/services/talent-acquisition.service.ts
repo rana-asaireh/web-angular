@@ -267,4 +267,13 @@ export class TalentAcquisitionService {
 			}),
 		);
 	}
+
+	// post a comment in team feeds
+	postComment(body: any): Observable<any> {
+		return this.http.post(apiPaths.admin.talentAcquisition.postAComment, body).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
 }
