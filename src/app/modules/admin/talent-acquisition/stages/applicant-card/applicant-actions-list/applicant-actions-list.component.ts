@@ -27,6 +27,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	@ViewChild('addTagModal') addTagModal: any;
 	@ViewChild('shortToJobModal') shortToJobModal: any;
 	@ViewChild('addToFolderModal') addToFolderModal: any;
+	@Input() actions: any[] = [];
 	@ViewChild('candidateHistoryModal') candidateHistoryModal: any;
 	@Input() applicantData!: Applicant;
 	actionsList: any = [];
@@ -45,12 +46,14 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	ngAfterViewInit(): void {
 		this.actionsList = [
 			{
+				key: 'profile_video',
 				icon: 'videocam',
 				modal: this.videoModal,
 				title: 'talent_acquisition.profile_video',
 				isAllowed: this.permissionsService.isAllowedAction(),
 			},
 			{
+				key: 'shortlist_applicant',
 				icon: 'filter_alt',
 				type: 'confirmation',
 				title: `talent_acquisition.shortlist`,
@@ -59,6 +62,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				isAllowed: this.permissionsService.isAllowedAction(),
 			},
 			{
+				key: 'reject_applicant',
 				icon: 'highlight_off',
 				type: 'confirmation',
 				title: `talent_acquisition.reject_candidate`,
@@ -67,6 +71,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				isAllowed: this.permissionsService.isAllowedAction(),
 			},
 			{
+				key: 'short_to_job',
 				icon: 'fact_check',
 				title: `talent_acquisition.short_to_job`,
 				message: 'short_candidate_to_job',
@@ -75,6 +80,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				isAllowed: this.permissionsService.isAllowedAction(),
 			},
 			{
+				key: 'show_applicant_cv',
 				icon: 'attach_file',
 				title: `talent_acquisition.show_cv`,
 				actionName: 'showCV',
@@ -82,6 +88,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				isAllowed: this.permissionsService.isAllowedAction(),
 			},
 			{
+				key: 'share_to_hiring_manager',
 				icon: 'people_alt',
 				title: `talent_acquisition.share_to_hiring_manager`,
 				message: 'sure_share_to_hiring_manager',
@@ -90,6 +97,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				isAllowed: this.permissionsService.isAllowedAction(),
 			},
 			{
+				key: 'add_tag',
 				icon: 'local_offer',
 				title: `talent_acquisition.add_tags`,
 				modal: this.addTagModal,
@@ -97,6 +105,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				isAllowed: this.permissionsService.isAllowedAction(),
 			},
 			{
+				key: 'rate_applicant',
 				icon: 'stars',
 				title: `talent_acquisition.rate_candidate`,
 				modal: this.ratingModal,
@@ -104,6 +113,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				isAllowed: this.permissionsService.isAllowedAction(),
 			},
 			{
+				key: 'show_applicant_history',
 				icon: 'format_align_justify',
 				title: `talent_acquisition.show_history`,
 				modal: this.candidateHistoryModal,
@@ -111,6 +121,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				isAllowed: this.permissionsService.isAllowedAction(),
 			},
 			{
+				key: 'add_to_folder',
 				icon: 'move_to_inbox',
 				title: 'talent_acquisition.add_to_folder',
 				modal: this.addToFolderModal,
@@ -118,6 +129,13 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				isAllowed: this.permissionsService.isAllowedAction(),
 			},
 		];
+
+		// show only the required icons if actions input is passed
+		if (!this.actions.length) {
+			this.actions = this.actionsList;
+		} else {
+			this.actions = this.actionsList.filter((action: any) => this.actions.indexOf(action.key) > -1);
+		}
 	}
 
 	showModal(action: any): void {

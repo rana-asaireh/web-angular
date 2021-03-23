@@ -1,0 +1,9 @@
+@import 'src/app/styles/variables';
+
+.status {
+	background-color: $body-bg;
+	width: 7px;
+	height: 15px;
+	border-radius: 2px;
+	margin-left: 2px;
+}
