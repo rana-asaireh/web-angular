@@ -100,6 +100,7 @@
 <!--Add tag modal-->
 <ng-template #addTagModal>
 	<hyr-candidate-tags-modal
+		[isDisabled]="isTagSubmitButtonDisabled"
 		(closeModal)="closeModal()"
 		(submitTags)="concatenateTags($event)"
 	></hyr-candidate-tags-modal>

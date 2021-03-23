@@ -32,6 +32,7 @@ export class ApplicantCardComponent implements OnInit {
 			classes: 'text-headings fs-14',
 		},
 	});
+	isTagSubmitButtonDisabled = false;
 
 	ngOnInit(): void {
 		this.formGroup.addControl('selectApplicant', this.inputsGenerator.generateFormControl(this.selectApplicant));
@@ -60,7 +61,8 @@ export class ApplicantCardComponent implements OnInit {
 	}
 
 	concatenateTags($event: any): void {
-		const tags = $event?.tags.map((tag: any) => {
+		this.isTagSubmitButtonDisabled = true;
+		const tags = $event?.tags?.map((tag: any) => {
 			return {
 				name: tag.label,
 			};
@@ -71,14 +73,24 @@ export class ApplicantCardComponent implements OnInit {
 				name: tag.name,
 			};
 		});
-		this.submitTags([...oldTags, ...tags]);
+		console.log(oldTags);
+
+		const newTags = tags ? [...tags] : [];
+		console.log(newTags);
+		this.submitTags([...oldTags, ...newTags]);
 	}
 
 	submitTags(tags: any): void {
-		this.talentAcquisitionService.submitTags(this.applicantData._id, tags).subscribe((data: any) => {
-			this.formatTags(data.tags);
-			this.closeModal();
-		});
+		this.talentAcquisitionService.submitTags(this.applicantData._id, tags).subscribe(
+			(data: any) => {
+				this.formatTags(data.tags);
+				this.isTagSubmitButtonDisabled = false;
+				this.closeModal();
+			},
+			() => {
+				this.isTagSubmitButtonDisabled = false;
+			},
+		);
 	}
 
 	closeModal(): void {

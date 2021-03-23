@@ -15,6 +15,7 @@ export class TagsModalComponent implements OnInit {
 	@Output() submitTags = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
 	@Input() formGroup = new FormGroup({});
+	@Input() isDisabled = false;
 	tags: InputBase<string> = new Dropdown({
 		key: 'tags',
 		label: 'job_seeker.tags_label',
