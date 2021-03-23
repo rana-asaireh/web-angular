@@ -11,7 +11,7 @@ export class ApplicationSubStagesComponent implements OnInit {
 	@Input() fields!: Profile;
 	@Input() application!: Applicant;
 	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
-	activeTab = 'profile';
+	activeTab = 'process_logs';
 
 	constructor() {}
 
