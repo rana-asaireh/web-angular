@@ -1,5 +1,6 @@
-import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { Stage } from '@shared/models/stage';
 
 @Component({
 	selector: 'hyr-applicants-top-bar',
@@ -8,13 +9,16 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 })
 export class ApplicantsTopBarComponent implements OnInit {
 	constructor(public modalService: NgbModal) {}
+
+	@Input() stagesList: Stage[] = [];
 	@Output() cvUploaded = new EventEmitter<any>();
 	@ViewChild('uploadCvModal') uploadCvModal: any;
+	@ViewChild('bulkFeedbackModal') bulkFeedbackModal: any;
 
 	ngOnInit(): void {}
 
-	showUploadCvModal(): void {
-		this.modalService.open(this.uploadCvModal, { centered: true, size: 'lg' }).result.then(
+	showModal(modalRef: any, size: string = 'lg'): void {
+		this.modalService.open(modalRef, { centered: true, size }).result.then(
 			() => {},
 			() => {},
 		);

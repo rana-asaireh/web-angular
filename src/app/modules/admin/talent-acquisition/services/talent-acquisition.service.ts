@@ -161,7 +161,7 @@ export class TalentAcquisitionService {
 				this.optionsList.push({
 					id: index,
 					key: item._id,
-					value: item.job_seeker,
+					value: item.job_seeker || item.name,
 				});
 				resolve(this.optionsList);
 			});

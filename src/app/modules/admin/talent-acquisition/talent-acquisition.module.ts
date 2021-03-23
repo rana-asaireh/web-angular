@@ -33,6 +33,7 @@ import { CandidateHistoryItemComponent } from './stages/action-modals/candidate-
 import { ApplicantsTopBarComponent } from './components/applicants-top-bar/applicants-top-bar.component';
 import { UploadCandidateCvModalComponent } from './components/upload-candidate-cv-modal/upload-candidate-cv-modal.component';
 import { ApplicantAnalysisComponent } from './applicant-analysis/applicant-analysis.component';
+import { BulkFeedbackModalComponent } from './components/bulk-feedback-modal/bulk-feedback-modal.component';
 
 @NgModule({
 	declarations: [
@@ -62,6 +63,7 @@ import { ApplicantAnalysisComponent } from './applicant-analysis/applicant-analy
 		ApplicantsTopBarComponent,
 		UploadCandidateCvModalComponent,
 		ApplicantAnalysisComponent,
+		BulkFeedbackModalComponent,
 	],
 	imports: [
 		CommonModule,

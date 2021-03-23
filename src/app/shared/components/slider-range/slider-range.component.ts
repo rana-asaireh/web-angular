@@ -11,10 +11,13 @@ export class SliderRangeComponent implements OnInit {
 	@Input() step = 1;
 	@Input() min = 0;
 	@Input() max = 10000;
-	from = this.min;
-	to = this.max;
+	from = 0;
+	to = 10000;
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.from = this.min;
+		this.to = this.max;
+	}
 
 	sliderChanged(): void {
 		if (this.from > this.to) {
