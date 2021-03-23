@@ -6,6 +6,45 @@ import { Component, OnInit } from '@angular/core';
 	styleUrls: ['./application-process-logs.component.scss'],
 })
 export class ApplicationProcessLogsComponent implements OnInit {
+	logs = [
+		{
+			action: 'has moved to selected',
+			by: 'Roshan James',
+			at: new Date(),
+			details: 'his profile is fit for the job post',
+		},
+		{
+			action: 'has moved to selected',
+			by: 'Roshan James',
+			at: new Date(),
+			details: 'his profile is fit for the job post',
+		},
+		{
+			action: 'has moved to selected',
+			by: 'Roshan James',
+			at: new Date(),
+			details: 'his profile is fit for the job post',
+		},
+		{
+			action: 'has moved to selected',
+			by: 'Roshan James',
+			at: new Date(),
+			details: 'his profile is fit for the job post',
+		},
+		{
+			action: 'has moved to selected',
+			by: 'Roshan James',
+			at: new Date(),
+			details: 'his profile is fit for the job post',
+		},
+		{
+			action: 'has moved to selected',
+			by: 'Roshan James',
+			at: new Date(),
+			details: 'his profile is fit for the job post',
+		},
+	];
+
 	constructor() {}
 
 	ngOnInit(): void {}

@@ -1,1 +1,20 @@
-<p>process-logs-sub-stage works!</p>
+<div class="text-headings bg-white fs-14">
+	<div class="page-head fs-14 p-3">
+		{{ 'talent_acquisition.logs' | translate }}
+	</div>
+
+	<div class="p-3 scroll custom-scroll-bar">
+		<div
+			class="pb-3 border-bottom d-flex flex-column"
+			[ngClass]="isLast ? 'mb-1' : 'mb-3'"
+			*ngFor="let log of logs; last as isLast"
+		>
+			<span class="fs-13 opacity-2">{{ log.at | date: 'd MMM, y - h:mm a' }}</span>
+			<div>
+				<span class="font-weight-bold text-capitalize mr-1">{{ log.by }}</span>
+				<span class="font-weight-bold text-primary">{{ log.action }}</span>
+			</div>
+			<span class="font-italic opacity-4">"{{ log.details }}"</span>
+		</div>
+	</div>
+</div>
