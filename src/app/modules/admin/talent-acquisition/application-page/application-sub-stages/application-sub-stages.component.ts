@@ -1,4 +1,5 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Applicant } from '@shared/models/applicant';
 import { Profile } from '@shared/models/profile.model';
 
 @Component({
@@ -7,10 +8,12 @@ import { Profile } from '@shared/models/profile.model';
 	styleUrls: ['./application-sub-stages.component.scss'],
 })
 export class ApplicationSubStagesComponent implements OnInit {
-	constructor() {}
-
-	@Input() fields: Profile | undefined;
+	@Input() fields!: Profile;
+	@Input() application!: Applicant;
+	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
 	activeTab = 'profile';
+
+	constructor() {}
 
 	ngOnInit(): void {}
 

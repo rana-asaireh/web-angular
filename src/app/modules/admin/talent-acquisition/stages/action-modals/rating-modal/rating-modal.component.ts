@@ -4,7 +4,7 @@ import { TextArea } from '@shared/components/form-inputs/components/textarea/tex
 import { FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { Jobseeker } from '@shared/models/applicant';
+import { JobSeeker } from '@shared/models/applicant';
 
 @Component({
 	selector: 'hyr-rating-modal',
@@ -25,7 +25,7 @@ export class RatingModalComponent implements OnInit {
 			rows: 5,
 		},
 	});
-	@Input() jobSeekerData!: Jobseeker;
+	@Input() jobSeekerData!: JobSeeker;
 
 	ngOnInit(): void {
 		this.formGroup.addControl('comments', this.inputsGenerator.generateFormControl(this.comments));

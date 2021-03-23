@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { Stage } from '@shared/models/stage';
-import { Applicants } from '@shared/models/applicant';
+import { Applicant, Applicants } from '@shared/models/applicant';
 
 @Injectable({
 	providedIn: 'root',
@@ -234,7 +234,7 @@ export class TalentAcquisitionService {
 		);
 	}
 
-	getApplicationById(id: string): Observable<any> {
+	getApplicationById(id: string): Observable<Applicant> {
 		return this.http.get(`${apiPaths.admin.talentAcquisition.getApplication.replace('{id}', id)}`).pipe(
 			map((data: any) => {
 				return data;

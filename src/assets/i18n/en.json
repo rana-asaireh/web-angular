@@ -917,6 +917,12 @@
         "candidate_has_been_sent_to": "Candidate has been sent to",
         "by": "by",
         "add_new": "Add New",
-        "are_you_sure_want_to_remove_this_tag": "Are you sure you want to remove this tag?"
+        "are_you_sure_want_to_remove_this_tag": "Are you sure you want to remove this tag?",
+        "sharing_with_hiring_manager": "Sharing with hiring manager",
+        "move_to_interview": "Move to interview",
+        "move_to_unsuccessful": "Move to unsuccessful",
+        "shared_with_hiring_manager_successfully": "Shared with hiring manager successfully",
+        "candidate_moved_to_interview": "Candidate moved to interview stage",
+        "candidate_moved_to_unsuccessful": "Candidate moved to unsuccessful stage"
     }
 }
