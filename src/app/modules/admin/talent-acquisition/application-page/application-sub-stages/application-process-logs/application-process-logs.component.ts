@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
+import { Applicant } from '@shared/models/applicant';
 
 @Component({
 	selector: 'hyr-application-process-logs',
@@ -6,46 +7,13 @@ import { Component, OnInit } from '@angular/core';
 	styleUrls: ['./application-process-logs.component.scss'],
 })
 export class ApplicationProcessLogsComponent implements OnInit {
-	logs = [
-		{
-			action: 'has moved to selected',
-			by: 'Roshan James',
-			at: new Date(),
-			details: 'his profile is fit for the job post',
-		},
-		{
-			action: 'has moved to selected',
-			by: 'Roshan James',
-			at: new Date(),
-			details: 'his profile is fit for the job post',
-		},
-		{
-			action: 'has moved to selected',
-			by: 'Roshan James',
-			at: new Date(),
-			details: 'his profile is fit for the job post',
-		},
-		{
-			action: 'has moved to selected',
-			by: 'Roshan James',
-			at: new Date(),
-			details: 'his profile is fit for the job post',
-		},
-		{
-			action: 'has moved to selected',
-			by: 'Roshan James',
-			at: new Date(),
-			details: 'his profile is fit for the job post',
-		},
-		{
-			action: 'has moved to selected',
-			by: 'Roshan James',
-			at: new Date(),
-			details: 'his profile is fit for the job post',
-		},
-	];
+	@Input() application!: Applicant;
+	logs: any[] = [];
 
 	constructor() {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.logs = this.application.process_logs;
+		console.log(this.logs);
+	}
 }

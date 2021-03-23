@@ -939,6 +939,7 @@
         "shared_with_hiring_manager_successfully": "Shared with hiring manager successfully",
         "candidate_moved_to_interview": "Candidate moved to interview stage",
         "candidate_moved_to_unsuccessful": "Candidate moved to unsuccessful stage",
-		"logs": "Logs"
+		"logs": "Logs",
+		"moved_to": "Moved to"
     }
 }

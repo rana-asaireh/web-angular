@@ -24,7 +24,7 @@
 			</a>
 			<span class="separator font-weight-normal">|</span>
 			<ng-template ngbNavContent>
-				<hyr-application-process-logs></hyr-application-process-logs>
+				<hyr-application-process-logs [application]="application"></hyr-application-process-logs>
 			</ng-template>
 		</li>
 		<li ngbNavItem="team_feeds" (click)="changeTab('team_feeds')">

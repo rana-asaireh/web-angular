@@ -15,7 +15,10 @@ export class ApplicationSubStagesComponent implements OnInit {
 
 	constructor() {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		console.log('sub stages');
+		console.log(this.application);
+	}
 
 	changeTab(tabId: string): void {
 		this.activeTab = tabId;
