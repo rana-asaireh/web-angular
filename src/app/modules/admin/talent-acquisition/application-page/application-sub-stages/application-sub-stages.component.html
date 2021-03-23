@@ -18,7 +18,10 @@
 			</a>
 			<span class="separator font-weight-normal">|</span>
 			<ng-template ngbNavContent>
-				<hyr-application-hiring-process [application]="application"></hyr-application-hiring-process>
+				<hyr-application-hiring-process
+					[application]="application"
+					(refreshApplicant)="emitRefreshApplicant()"
+				></hyr-application-hiring-process>
 			</ng-template>
 		</li>
 		<li ngbNavItem="process_logs" (click)="changeTab('process_logs')">

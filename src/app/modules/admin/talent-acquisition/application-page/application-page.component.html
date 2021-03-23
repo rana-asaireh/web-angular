@@ -26,11 +26,12 @@
 			</div>
 		</div>
 		<div class="col-9 px-1">
-			<hyr-application-stages
+			<hyr-application-stages [application]="application"></hyr-application-stages>
+			<hyr-application-sub-stages
+				[fields]="profile"
 				[application]="application"
 				(refreshApplicant)="loadApplication()"
-			></hyr-application-stages>
-			<hyr-application-sub-stages [fields]="profile" [application]="application"></hyr-application-sub-stages>
+			></hyr-application-sub-stages>
 		</div>
 	</div>
 </div>

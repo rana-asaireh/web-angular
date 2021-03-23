@@ -8,17 +8,14 @@
 			activatePrevious && i <= activeStepIndex ? 'bg-primary text-white' : ''
 		]"
 	>
-		<div
-			class="d-flex flex-column align-items-start justify-content-center h-100 py-2"
-			[ngClass]="[clickable ? 'p-4' : 'p-5']"
-		>
+		<div class="d-flex flex-column align-items-start justify-content-center h-100 p-4">
 			<span [ngClass]="[size === 'lg' ? 'fs-13' : 'fs-12']" *ngIf="subTitle">
 				{{ subTitle | translate }}
 				{{ i + 1 }}
 			</span>
 			<span
 				*ngIf="!clickable"
-				class="text-capitalize text-primary"
+				class="text-capitalize"
 				[ngClass]="[
 					activatePrevious && i <= activeStepIndex ? 'text-white' : '',
 					size === 'lg' ? 'fs-14 font-weight-bold' : 'fs-13'
@@ -32,7 +29,7 @@
 				[classes]="
 					'text-capitalize btn' +
 					(activatePrevious && i <= activeStepIndex ? 'btn-primary text-white ' : '') +
-					(size === 'lg' ? 'fs-14 font-weight-bold' : 'fs-1')
+					(size === 'lg' ? 'fs-14 font-weight-bold' : 'fs-13')
 				"
 				[label]="step.name"
 				(clicked)="setActiveStep(i)"
