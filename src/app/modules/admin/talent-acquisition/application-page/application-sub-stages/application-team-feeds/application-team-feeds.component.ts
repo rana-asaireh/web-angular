@@ -16,10 +16,11 @@ export class ApplicationTeamFeedsComponent implements OnInit {
 	) {}
 
 	@Input() applicationId = '';
+	// TODO: this will be removed when BE is ready
 	feeds = [
-		{ name: 'hala qadi', date: new Date(), note: 'the profile is fit for the job post' },
-		{ name: 'hala qadi', date: new Date(), note: 'the profile is fit for the job post' },
-		{ name: 'hala qadi', date: new Date(), note: 'the profile is fit for the job post' },
+		{ name: 'name name', date: new Date(), note: 'the profile is fit for the job post' },
+		{ name: 'name name', date: new Date(), note: 'the profile is fit for the job post' },
+		{ name: 'name name', date: new Date(), note: 'the profile is fit for the job post' },
 	];
 	form: FormGroup = new FormGroup({});
 	notesTextArea: TextArea = new TextArea({
@@ -39,6 +40,7 @@ export class ApplicationTeamFeedsComponent implements OnInit {
 		this.getTeamFeeds();
 	}
 
+	// TODO: this will be implemented when BE is ready
 	onSubmit(): void {
 		console.log(this.form.value);
 	}
