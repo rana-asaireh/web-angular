@@ -4,7 +4,9 @@
 	</h6>
 </div>
 <div class="modal-body pt-0 px-4">
-	<hyr-tags-form></hyr-tags-form>
+	<form [formGroup]="formGroup">
+		<hyr-form-input [controlName]="'tags'" [input]="tags" [form]="formGroup"></hyr-form-input>
+	</form>
 </div>
 <div class="modal-footer d-flex justify-content-center">
 	<hyr-button
@@ -14,7 +16,7 @@
 		label="talent_acquisition.cancel"
 	></hyr-button>
 	<hyr-button
-		(clicked)="submitTags.emit()"
+		(clicked)="submitTags.emit(formGroup.value)"
 		type="button"
 		classes="btn-primary"
 		label="talent_acquisition.add"

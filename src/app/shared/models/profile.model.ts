@@ -1,4 +1,5 @@
 import { Skill } from '@shared/models/skills.model';
+import { Tag } from '@shared/models/tag.model';
 
 export interface ProfileSkill {
 	_id: string;
@@ -267,13 +268,6 @@ export interface JobType {
 	createdAt: Date;
 	updatedAt: Date;
 }
-
-export interface Tag {
-	tag_name: string;
-	name: string;
-	_id: string;
-}
-
 export interface ProfileCertificate {
 	start_date: string;
 	end_date: string;

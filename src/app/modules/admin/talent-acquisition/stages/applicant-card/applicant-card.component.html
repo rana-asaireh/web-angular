@@ -2,8 +2,11 @@
 	<div class="page-head px-3 py-2">
 		<hyr-form-input [input]="selectApplicant" [form]="formGroup"></hyr-form-input>
 		<div class="d-flex flex-row align-items-center">
-			<hyr-applicant-actions-list [applicantData]="applicantData"></hyr-applicant-actions-list>
-			<span class="primary-text fs-13 pl-3">{{ applicantData.current_stage?.stage?.name }}</span>
+			<hyr-applicant-actions-list
+				[applicantData]="applicantData"
+				(tagsAdded)="concatenateTags($event)"
+			></hyr-applicant-actions-list>
+			<span class="text-primary fs-13 pl-3">{{ applicantData.current_stage?.stage?.name }}</span>
 		</div>
 	</div>
 
@@ -26,14 +29,14 @@
 				<div class="d-flex flex-column justify-content-center px-md-3">
 					<hyr-circle-progress-bar [value]="40" color="#816fd5"></hyr-circle-progress-bar>
 					<span class="text-black font-weight-bold">{{ 'talent_acquisition.test_score' | translate }}</span>
-					<span class="primary-text">{{ 'talent_acquisition.pass' | translate }}</span>
+					<span class="text-primary">{{ 'talent_acquisition.pass' | translate }}</span>
 				</div>
 				<div class="d-flex flex-column justify-content-center border-left px-md-3 ml-md-3">
 					<hyr-circle-progress-bar [value]="90"></hyr-circle-progress-bar>
 					<span class="text-black font-weight-bold">{{
 						'talent_acquisition.matching_percentage' | translate
 					}}</span>
-					<span class="primary-text">{{ 'talent_acquisition.may_be_relevant' | translate }}</span>
+					<span class="text-primary">{{ 'talent_acquisition.may_be_relevant' | translate }}</span>
 				</div>
 			</div>
 		</div>
@@ -77,5 +80,22 @@
 				</div>
 			</div>
 		</div>
+		<div class="d-flex py-3 px-2">
+			<hyr-tags-content
+				[tags]="applicantData.jobseeker.tags"
+				[enableRemove]="true"
+				(tagRemoved)="confirmRemoveTag($event)"
+			></hyr-tags-content>
+			<hyr-button
+				classes="btn-sm fs-13"
+				label="talent_acquisition.add_new"
+				(clicked)="showAddTagsModal()"
+			></hyr-button>
+		</div>
 	</div>
 </div>
+
+<!--Add tag modal-->
+<ng-template #addTagModal>
+	<hyr-tags-modal (closeModal)="closeModal()" (submitTags)="concatenateTags($event)"></hyr-tags-modal>
+</ng-template>

@@ -1,5 +1,8 @@
-import { Tag } from '@shared/models/profile.model';
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Tag } from '@shared/models/tag.model';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-tags-content',
@@ -8,8 +11,23 @@ import { Component, Input, OnInit } from '@angular/core';
 })
 export class TagsContentComponent implements OnInit {
 	@Input() tags: Tag[] | undefined;
-
-	constructor() {}
+	@Input() enableRemove = false;
+	@Output() tagRemoved = new EventEmitter();
+	constructor(public modalService: NgbModal, private translateService: TranslateService) {}
 
 	ngOnInit(): void {}
+
+	confirmRemoveTag($event: Tag): void {
+		const modal = this.modalService.open(ModalComponent, { centered: true });
+		modal.componentInstance.body = this.translateService.instant(
+			`talent_acquisition.are_you_sure_want_to_remove_this_tag`,
+		);
+
+		modal.result
+			.then(() => {
+				this.tagRemoved.emit($event);
+			})
+			.catch(() => {})
+			.finally();
+	}
 }

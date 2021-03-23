@@ -20,7 +20,7 @@ li {
 
 	&::before {
 		content: '\2022';
-		color: $primary;
+		color: var(--primary);
 		font-weight: bold;
 		display: inline-block;
 		width: 14px;

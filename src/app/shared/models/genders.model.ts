@@ -1,14 +1,13 @@
 export interface Gender {
 	deleted?: boolean;
-	_id?: string;
-	name?: string;
-	job_post?: string;
-	job_seeker?: string;
-	order?: number;
+	_id: string;
+	name: string;
+	job_post: string;
+	job_seeker: string;
 	type?: string;
-	__v?: number;
 	createdAt?: string;
 	updatedAt?: string;
+	order?: number;
 }
 
 export interface GendersList {

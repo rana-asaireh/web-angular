@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { Stage } from '@shared/models/stage';
-import { Applicants } from '@shared/models/applicant';
+import { Applicant, Applicants } from '@shared/models/applicant';
 
 @Injectable({
 	providedIn: 'root',
@@ -39,14 +39,25 @@ export class TalentAcquisitionService {
 	 * get applicants list
 	 * @return Observable
 	 */
-	getApplicantsList(jobId: string, stage: string = '', page: number = 1): Observable<Applicants> {
+	getApplicantsList(
+		jobId: string,
+		stage: string = '',
+		page: number = 1,
+		otherParam?: string,
+	): Observable<Applicants> {
 		let stageQuery = '';
+		let otherQuery = '';
 		if (stage) {
 			stageQuery = `&stage=${stage}`;
 		}
+		if (otherParam) {
+			otherQuery = `&${otherParam}`;
+		}
 
 		return this.http
-			.get(`${apiPaths.admin.talentAcquisition.applicantsList}?job_post=${jobId}&page=${page}${stageQuery}`)
+			.get(
+				`${apiPaths.admin.talentAcquisition.applicantsList}?job_post=${jobId}&page=${page}${stageQuery}${otherQuery}`,
+			)
 			.pipe(
 				map((data: any) => {
 					return data as Applicants;
@@ -75,6 +86,20 @@ export class TalentAcquisitionService {
 	rejectCandidate(applicationId: string): Observable<Applicants> {
 		return this.http
 			.put(`${apiPaths.admin.talentAcquisition.rejectCandidate.replace('{id}', applicationId)}`, {})
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	/**
+	 * update tags
+	 * @return Observable
+	 */
+	submitTags(jobApplicationId: string, tagsList: any): Observable<Applicants> {
+		return this.http
+			.put(`${apiPaths.jobSeeker.submitTags}`, { job_application: jobApplicationId, tags: tagsList })
 			.pipe(
 				map((data: any) => {
 					return data;
@@ -209,7 +234,7 @@ export class TalentAcquisitionService {
 		);
 	}
 
-	getApplicationById(id: string): Observable<any> {
+	getApplicationById(id: string): Observable<Applicant> {
 		return this.http.get(`${apiPaths.admin.talentAcquisition.getApplication.replace('{id}', id)}`).pipe(
 			map((data: any) => {
 				return data;

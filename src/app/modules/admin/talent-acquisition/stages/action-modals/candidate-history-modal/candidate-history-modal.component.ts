@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { Jobseeker } from '@shared/models/applicant';
+import { JobSeeker } from '@shared/models/applicant';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 
 @Component({
@@ -10,7 +10,7 @@ import { TalentAcquisitionService } from '../../../services/talent-acquisition.s
 export class CandidateHistoryModalComponent implements OnInit {
 	constructor(private talentAcquisitionService: TalentAcquisitionService) {}
 	@Output() closeModal = new EventEmitter<any>();
-	@Input() jobSeekerData!: Jobseeker;
+	@Input() jobSeekerData!: JobSeeker;
 	candidateHistoryList = [];
 
 	ngOnInit(): void {

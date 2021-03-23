@@ -19,7 +19,7 @@
 
 .stepper-item {
 	flex: 100%;
-	background: $body-bg;
+	background: var(--body);
 	margin-bottom: 15px;
 	margin-left: -10px;
 	clip-path: polygon(20px 50%, 0% 0%, calc(100% - 20px) 0%, 100% 50%, calc(100% - 20px) 100%, 0% 100%);

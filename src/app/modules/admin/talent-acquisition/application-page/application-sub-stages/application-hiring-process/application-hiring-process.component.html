@@ -1,1 +1,29 @@
-<p>hiring-process-sub-stage works!</p>
+<div class="bg-white">
+	<!-- REVIEWED stage logic -->
+	<div
+		*ngIf="application.current_stage.stage.name === APPLICATION_STAGES.REVIEWED"
+		class="d-flex align-items-center py-4 px-3"
+	>
+		<hyr-button
+			type="button"
+			classes="btn btn-primary mr-3"
+			label="talent_acquisition.sharing_with_hiring_manager"
+			(clicked)="shareWithHiringManager()"
+		>
+		</hyr-button>
+		<hyr-button
+			type="button"
+			classes="btn btn-outline-primary mr-3"
+			label="talent_acquisition.move_to_interview"
+			(clicked)="moveToInterview()"
+		>
+		</hyr-button>
+		<hyr-button
+			type="button"
+			classes="btn btn-outline-primary"
+			label="talent_acquisition.move_to_unsuccessful"
+			(clicked)="moveToUnsuccessful()"
+		>
+		</hyr-button>
+	</div>
+</div>
