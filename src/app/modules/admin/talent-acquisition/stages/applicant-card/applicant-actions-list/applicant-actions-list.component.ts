@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, Input, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { PermissionsService } from '../../../services/permissions.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -21,7 +21,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
 	) {}
-
+	@Output() tagsAdded = new EventEmitter<any>();
 	@ViewChild('videoModal') videoModal: any;
 	@ViewChild('ratingModal') ratingModal: any;
 	@ViewChild('addTagModal') addTagModal: any;
@@ -179,10 +179,9 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				classname: 'bg-success text-light',
 				delay: TOAST_DEFAULT_DELAY,
 			});
+			this.closeModal();
 		});
 	}
-
-	addTags(): void {}
 
 	moveToShortList(): void {
 		this.talentAcquisitionService.moveCandidateToShortList(this.applicantData._id).subscribe(() => {

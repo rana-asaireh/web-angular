@@ -1,8 +1,11 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Applicant } from '@shared/models/applicant';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TalentAcquisitionService } from '../../services/talent-acquisition.service';
+import { Tag } from '@shared/models/tag.model';
 
 @Component({
 	selector: 'hyr-applicant-card',
@@ -10,11 +13,16 @@ import { Applicant } from '@shared/models/applicant';
 	styleUrls: ['./applicant-card.component.scss'],
 })
 export class ApplicantCardComponent implements OnInit {
-	constructor(private inputsGenerator: InputsGeneratorService) {}
+	constructor(
+		private inputsGenerator: InputsGeneratorService,
+		private talentAcquisitionService: TalentAcquisitionService,
+		public modalService: NgbModal,
+	) {}
 
 	@Input() applicantData!: Applicant;
 	@Input() defaultCurrency = '';
 	@Input() formGroup: FormGroup = new FormGroup({});
+	@ViewChild('addTagModal') addTagModal: any;
 	selectApplicant = new Checkbox({
 		key: 'selectApplicant',
 		label: 'talent_acquisition.select',
@@ -27,5 +35,53 @@ export class ApplicantCardComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.formGroup.addControl('selectApplicant', this.inputsGenerator.generateFormControl(this.selectApplicant));
+		this.formatTags(this.applicantData.jobseeker.tags);
+	}
+
+	formatTags(tagsToFormat: Tag[]): void {
+		this.applicantData.jobseeker.tags = tagsToFormat.map((tag: Tag) => {
+			return {
+				...tag,
+				can_remove: tag.created_by_employer,
+			};
+		});
+	}
+
+	confirmRemoveTag($event: Tag): void {
+		this.applicantData.jobseeker.tags.splice($event.index as number, 1);
+		this.submitTags(this.applicantData.jobseeker.tags);
+	}
+
+	showAddTagsModal(): void {
+		this.modalService.open(this.addTagModal, { centered: true }).result.then(
+			() => {},
+			() => {},
+		);
+	}
+
+	concatenateTags($event: any): void {
+		const tags = $event?.tags.map((tag: any) => {
+			return {
+				name: tag.label,
+			};
+		});
+
+		const oldTags = this.applicantData.jobseeker?.tags?.map((tag: Tag) => {
+			return {
+				name: tag.name,
+			};
+		});
+		this.submitTags([...oldTags, ...tags]);
+	}
+
+	submitTags(tags: any): void {
+		this.talentAcquisitionService.submitTags(this.applicantData._id, tags).subscribe((data: any) => {
+			this.formatTags(data.tags);
+			this.closeModal();
+		});
+	}
+
+	closeModal(): void {
+		this.modalService.dismissAll();
 	}
 }

@@ -1,4 +1,4 @@
-import { MockDataService } from './../services/mock-data.service';
+import { MockDataService } from '../services/mock-data.service';
 import { Profile } from '@shared/models/profile.model';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, ParamMap } from '@angular/router';

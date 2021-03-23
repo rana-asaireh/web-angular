@@ -31,7 +31,7 @@
 
 	<!--Add tag modal-->
 	<ng-template #addTagModal>
-		<hyr-tags-modal (closeModal)="closeModal()" (submitTags)="addTags()"></hyr-tags-modal>
+		<hyr-tags-modal (closeModal)="closeModal()" (submitTags)="tagsAdded.emit($event)"></hyr-tags-modal>
 	</ng-template>
 
 	<!--Short to a job modal-->
