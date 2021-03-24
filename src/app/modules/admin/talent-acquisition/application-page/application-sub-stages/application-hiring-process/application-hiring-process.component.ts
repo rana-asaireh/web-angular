@@ -21,6 +21,16 @@ export class ApplicationHiringProcessComponent implements OnInit {
 	) {}
 	ngOnInit(): void {}
 
+	moveToShortList(): void {
+		this.talentAcquisitionService.moveCandidateToShortList(this.application._id).subscribe(() => {
+			this.toastService.show('talent_acquisition.candidate_moved_to_shortlist_successfully', {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+			this.refreshApplicant.emit({});
+		});
+	}
+
 	shareWithHiringManager(): void {
 		this.talentAcquisitionService.shareToHiringManager(this.application._id).subscribe(_ => {
 			this.toastService.show(
@@ -30,11 +40,13 @@ export class ApplicationHiringProcessComponent implements OnInit {
 					delay: TOAST_DEFAULT_DELAY,
 				},
 			);
+			this.refreshApplicant.emit({});
 		});
 	}
-	moveToShortList(): void {
-		this.talentAcquisitionService.moveCandidateToShortList(this.application._id).subscribe(() => {
-			this.toastService.show('talent_acquisition.candidate_moved_to_shortlist_successfully', {
+
+	moveToInterview(): void {
+		this.talentAcquisitionService.moveCandidateToInterview(this.application._id).subscribe(_ => {
+			this.toastService.show(this.translateService.instant('talent_acquisition.moved_interview_successfully'), {
 				classname: 'bg-success text-light',
 				delay: TOAST_DEFAULT_DELAY,
 			});
@@ -50,6 +62,7 @@ export class ApplicationHiringProcessComponent implements OnInit {
 					delay: TOAST_DEFAULT_DELAY,
 				},
 			);
+			this.refreshApplicant.emit({});
 		});
 	}
 }

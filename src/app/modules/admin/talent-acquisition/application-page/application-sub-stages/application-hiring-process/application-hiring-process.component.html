@@ -10,6 +10,22 @@
 			>
 			</hyr-button>
 		</div>
+		<div *ngIf="application.current_stage.stage.name === APPLICATION_STAGES.SHORTLISTED">
+			<hyr-button
+				type="button"
+				classes="btn btn-primary mr-3"
+				label="talent_acquisition.share_with_hiring_manager"
+				(clicked)="shareWithHiringManager()"
+			>
+			</hyr-button>
+			<hyr-button
+				type="button"
+				classes="btn btn-outline-primary mr-3"
+				label="talent_acquisition.move_to_interview"
+				(clicked)="moveToInterview()"
+			>
+			</hyr-button>
+		</div>
 		<div *ngIf="application.current_stage.stage.name !== APPLICATION_STAGES.UNSUCCESSFUL">
 			<hyr-button
 				type="button"
