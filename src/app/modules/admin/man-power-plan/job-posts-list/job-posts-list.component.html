@@ -35,6 +35,14 @@
 				></hyr-published-post-wrapper>
 			</ng-template>
 		</li>
+		<li ngbNavItem="interviews" (click)="changeTab('interviews')">
+			<a ngbNavLink class="text-body">
+				{{ 'man_power_plan.interviews' | translate }}
+			</a>
+			<ng-template ngbNavContent>
+				<hyr-scheduled-interviews></hyr-scheduled-interviews>
+			</ng-template>
+		</li>
 	</ul>
 	<div [ngbNavOutlet]="nav"></div>
 </div>
