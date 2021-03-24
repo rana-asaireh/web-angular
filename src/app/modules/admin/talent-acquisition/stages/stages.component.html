@@ -8,6 +8,7 @@
 	<div class="col-md-9" *ngIf="applicantsList">
 		<div class="mb-3">
 			<hyr-applicants-top-bar
+				[jobId]="jobId"
 				(cvUploaded)="cvUploaded($event)"
 				[stagesList]="stagesList"
 			></hyr-applicants-top-bar>

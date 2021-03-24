@@ -11,6 +11,7 @@ export class ApplicantsTopBarComponent implements OnInit {
 	constructor(public modalService: NgbModal) {}
 
 	@Input() stagesList: Stage[] = [];
+	@Input() jobId = '';
 	@Output() cvUploaded = new EventEmitter<any>();
 	@ViewChild('uploadCvModal') uploadCvModal: any;
 	@ViewChild('bulkFeedbackModal') bulkFeedbackModal: any;
