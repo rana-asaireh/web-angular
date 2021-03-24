@@ -19,7 +19,7 @@
 
 .stepper-item {
 	flex: 100%;
-	background: var(--body);
+	background: $body-bg;
 	margin-bottom: 15px;
 	margin-left: -10px;
 	clip-path: polygon(20px 50%, 0% 0%, calc(100% - 20px) 0%, 100% 50%, calc(100% - 20px) 100%, 0% 100%);
@@ -57,5 +57,8 @@
 	span {
 		display: inline-block;
 		max-width: 82%;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
 	}
 }
