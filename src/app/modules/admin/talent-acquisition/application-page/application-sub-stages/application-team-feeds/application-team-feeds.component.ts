@@ -51,6 +51,7 @@ export class ApplicationTeamFeedsComponent implements OnInit {
 					delay: TOAST_DEFAULT_DELAY,
 				});
 			});
+		this.form.reset();
 	}
 
 	getTeamFeeds(): void {
