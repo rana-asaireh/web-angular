@@ -933,13 +933,16 @@
 		"post": "Post",
         "add_new": "Add New",
         "are_you_sure_want_to_remove_this_tag": "Are you sure you want to remove this tag?",
-        "sharing_with_hiring_manager": "Sharing with hiring manager",
+        "share_with_hiring_manager": "Share with hiring manager",
         "move_to_interview": "Move to interview",
         "move_to_unsuccessful": "Move to unsuccessful",
         "shared_with_hiring_manager_successfully": "Shared with hiring manager successfully",
         "candidate_moved_to_interview": "Candidate moved to interview stage",
         "candidate_moved_to_unsuccessful": "Candidate moved to unsuccessful stage",
 		"logs": "Logs",
-		"moved_to": "Moved to"
+		"moved_to": "Moved to",
+		"comment_posted_successfully": "Comment Posted Successfully",
+		"move_to_short_list": "Move to short list",
+        "moved_interview_successfully": "Moved interview successfully"
     }
 }
