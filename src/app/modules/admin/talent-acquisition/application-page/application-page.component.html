@@ -17,7 +17,6 @@
 		</div>
 		<hyr-applicant-actions-list [applicantData]="application"></hyr-applicant-actions-list>
 	</div>
-	<hr />
 	<div class="row">
 		<div class="col-3" *ngIf="profile">
 			<hyr-application-general-information [fields]="profile"></hyr-application-general-information>
@@ -26,12 +25,12 @@
 			</div>
 		</div>
 		<div class="col-9 px-1">
-			<hyr-application-stages
-				*ngIf="application"
+			<hyr-application-stages *ngIf="application" [application]="application"></hyr-application-stages>
+			<hyr-application-sub-stages
+				[fields]="profile"
 				[application]="application"
 				(refreshApplicant)="loadApplication()"
-			></hyr-application-stages>
-			<hyr-application-sub-stages [fields]="profile" [application]="application"></hyr-application-sub-stages>
+			></hyr-application-sub-stages>
 		</div>
 	</div>
 </div>

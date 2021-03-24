@@ -20,4 +20,8 @@ export class ApplicationSubStagesComponent implements OnInit {
 	changeTab(tabId: string): void {
 		this.activeTab = tabId;
 	}
+
+	emitRefreshApplicant(): void {
+		this.refreshApplicant.emit({});
+	}
 }

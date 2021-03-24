@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { APPLICATION_STAGES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
@@ -12,6 +12,7 @@ import { TalentAcquisitionService } from '../../../services/talent-acquisition.s
 })
 export class ApplicationHiringProcessComponent implements OnInit {
 	@Input() application!: Applicant;
+	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
 	APPLICATION_STAGES = APPLICATION_STAGES;
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -19,6 +20,16 @@ export class ApplicationHiringProcessComponent implements OnInit {
 		private translateService: TranslateService,
 	) {}
 	ngOnInit(): void {}
+
+	moveToShortList(): void {
+		this.talentAcquisitionService.moveCandidateToShortList(this.application._id).subscribe(() => {
+			this.toastService.show('talent_acquisition.candidate_moved_to_shortlist_successfully', {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+			this.refreshApplicant.emit({});
+		});
+	}
 
 	shareWithHiringManager(): void {
 		this.talentAcquisitionService.shareToHiringManager(this.application._id).subscribe(_ => {
@@ -29,18 +40,21 @@ export class ApplicationHiringProcessComponent implements OnInit {
 					delay: TOAST_DEFAULT_DELAY,
 				},
 			);
+			this.refreshApplicant.emit({});
 		});
 	}
+
 	moveToInterview(): void {
-		this.talentAcquisitionService.rejectCandidate(this.application._id).subscribe(_ => {
-			this.toastService.show(this.translateService.instant('talent_acquisition.candidate_moved_to_interview'), {
+		this.talentAcquisitionService.moveCandidateToInterview(this.application._id).subscribe(_ => {
+			this.toastService.show(this.translateService.instant('talent_acquisition.moved_interview_successfully'), {
 				classname: 'bg-success text-light',
 				delay: TOAST_DEFAULT_DELAY,
 			});
+			this.refreshApplicant.emit({});
 		});
 	}
 	moveToUnsuccessful(): void {
-		this.talentAcquisitionService.shareToHiringManager(this.application._id).subscribe(_ => {
+		this.talentAcquisitionService.rejectCandidate(this.application._id).subscribe(_ => {
 			this.toastService.show(
 				this.translateService.instant('talent_acquisition.candidate_moved_to_unsuccessful'),
 				{
@@ -48,6 +62,7 @@ export class ApplicationHiringProcessComponent implements OnInit {
 					delay: TOAST_DEFAULT_DELAY,
 				},
 			);
+			this.refreshApplicant.emit({});
 		});
 	}
 }

@@ -9,7 +9,6 @@ import { Applicant } from '@shared/models/applicant';
 })
 export class ApplicationStagesComponent implements OnInit {
 	@Input() application!: Applicant;
-
 	stages: { name: string }[] = Object.values(APPLICATION_STAGES).map(stage => {
 		return { name: stage };
 	});
