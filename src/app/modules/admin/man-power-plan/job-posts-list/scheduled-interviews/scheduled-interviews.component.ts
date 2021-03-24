@@ -1,23 +1,18 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
-import { Location } from '@angular/common';
-import { TranslateService } from '@ngx-translate/core';
-import { CountriesAndCitiesService } from '../../dropdown-values/countries-and-cities/countries-and-cities.service';
 import { FilterAccordionSection } from '@shared/models/filterAccordionSection.model';
-import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { combineLatest, of } from 'rxjs';
 import { catchError } from 'rxjs/operators';
+import { TranslateService } from '@ngx-translate/core';
+import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
+import { CountriesAndCitiesService } from '../../../dropdown-values/countries-and-cities/countries-and-cities.service';
 
 @Component({
-	selector: 'hyr-applicant-evaluation-form',
-	templateUrl: './applicant-evaluation-form.component.html',
-	styleUrls: ['./applicant-evaluation-form.component.scss'],
+	selector: 'hyr-scheduled-interviews',
+	templateUrl: './scheduled-interviews.component.html',
+	styleUrls: ['./scheduled-interviews.component.scss'],
 })
-export class ApplicantEvaluationFormComponent implements OnInit {
-	constructor(
-		private location: Location,
-		private translate: TranslateService,
-		private countriesAndCitiesService: CountriesAndCitiesService,
-	) {}
+export class ScheduledInterviewsComponent implements OnInit {
+	constructor(private translate: TranslateService, private countriesAndCitiesService: CountriesAndCitiesService) {}
 
 	filterSections: FilterAccordionSection[] = [];
 	searchTerm = '';
@@ -25,10 +20,6 @@ export class ApplicantEvaluationFormComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.loadFiltersData();
-	}
-
-	goBack(): void {
-		this.location.back();
 	}
 
 	getCountriesList(query: string = ''): any {
