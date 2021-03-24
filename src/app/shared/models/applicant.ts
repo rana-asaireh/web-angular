@@ -75,17 +75,29 @@ export interface JobSeeker {
 
 export interface CurrentStage {
 	_id: string;
-	actions: any[];
+	actions: Action[];
 	comments: any[];
 	stage: Stage;
 	by: string;
 	at: Date;
 }
 
+export interface Action {
+	name: string;
+	data: [
+		{
+			name: string;
+			value: string;
+			by: string;
+			at: string;
+		},
+	];
+}
+
 export interface Stage2 {
 	_id: string;
 	stage: string;
-	actions: any[];
+	actions: Action[];
 	comments: any[];
 	by: string;
 	at: Date;

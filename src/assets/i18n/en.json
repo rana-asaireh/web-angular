@@ -935,7 +935,9 @@
 		"shared_with_hiring_manager_successfully": "Shared with hiring manager successfully",
 		"candidate_moved_to_interview": "Candidate moved to interview stage",
 		"candidate_moved_to_unsuccessful": "Candidate moved to unsuccessful stage",
-		"move_to_short_list": "Move to short list",
+		"move_to_shortlisted": "Move to short listed",
+		"move_to_shared": "Move to shared",
+		"move_to_test": "Move to test",
 		"moved_interview_successfully": "Moved interview successfully"
 	}
 }

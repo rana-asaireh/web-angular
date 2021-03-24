@@ -5,6 +5,7 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { Applicant, JobSeeker } from '@shared/models/applicant';
 import { Profile } from '@shared/models/profile.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
+import { Stage } from '@shared/models/stage';
 
 @Component({
 	selector: 'hyr-application-page',
@@ -17,6 +18,7 @@ export class ApplicationPageComponent implements OnInit {
 	jobPost!: JobPostGETModel;
 	jobSeeker!: JobSeeker;
 	profile!: Profile;
+	stages: Stage[] = [];
 	constructor(private route: ActivatedRoute, private talentAcquisitionService: TalentAcquisitionService) {}
 
 	ngOnInit(): void {
@@ -28,12 +30,19 @@ export class ApplicationPageComponent implements OnInit {
 		});
 	}
 
+	getStages(jobId: string): void {
+		this.talentAcquisitionService.getStagesList(jobId).subscribe((data: Stage[]) => {
+			this.stages = data;
+		});
+	}
+
 	loadApplication(): void {
 		this.talentAcquisitionService.getApplicationById(this.applicationId).subscribe(data => {
 			this.application = data;
 			this.jobSeeker = data.jobseeker;
 			this.profile = data.jobseeker as any;
 			this.jobPost = data.job_post;
+			this.getStages(data.job_post._id);
 		});
 	}
 

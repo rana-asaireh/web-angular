@@ -1,21 +1,26 @@
 <div class="bg-white">
+	<div class="d-flex">
+		<!-- interview section start -->
+		<div *ngIf="isCurrentStageContainsInterviewAction()"></div>
+	</div>
 	<div class="d-flex align-items-center py-4 px-3">
-		<!-- REVIEWED stage logic -->
-		<div *ngIf="application.current_stage.stage.name === APPLICATION_STAGES.REVIEWED">
+		<div>
 			<hyr-button
+				*ngIf="nextStage"
 				type="button"
 				classes="btn-primary mr-3"
-				label="talent_acquisition.move_to_short_list"
-				(clicked)="moveToShortList()"
+				label="talent_acquisition.move_to_{{ (nextStage.name || '').toLowerCase() }}"
+				(clicked)="moveToTheNextStage()"
 			>
 			</hyr-button>
 		</div>
-		<div *ngIf="application.current_stage.stage.name === APPLICATION_STAGES.SHORTLISTED">
+		<div>
 			<hyr-button
 				type="button"
 				classes="btn-primary mr-3"
 				label="talent_acquisition.share_with_hiring_manager"
 				(clicked)="shareWithHiringManager()"
+				*ngIf="isActionsVisible(ACTIONS.PROFILE_APPROVAL)"
 			>
 			</hyr-button>
 			<hyr-button
@@ -23,10 +28,11 @@
 				classes="btn-outline-primary mr-3"
 				label="talent_acquisition.move_to_interview"
 				(clicked)="moveToInterview()"
+				*ngIf="isInterviewActionVisible()"
 			>
 			</hyr-button>
 		</div>
-		<div *ngIf="application.current_stage.stage.name !== APPLICATION_STAGES.UNSUCCESSFUL">
+		<div *ngIf="application.current_stage.stage.final_stage">
 			<hyr-button
 				type="button"
 				classes="btn btn-outline-primary"

@@ -25,9 +25,10 @@
 			</div>
 		</div>
 		<div class="col-9 px-1">
-			<hyr-application-stages [application]="application"></hyr-application-stages>
+			<hyr-application-stages [application]="application" [stages]="stages"></hyr-application-stages>
 			<hyr-application-sub-stages
 				[fields]="profile"
+				[stages]="stages"
 				[application]="application"
 				(refreshApplicant)="loadApplication()"
 			></hyr-application-sub-stages>
