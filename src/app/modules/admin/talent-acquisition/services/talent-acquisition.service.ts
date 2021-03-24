@@ -283,12 +283,14 @@ export class TalentAcquisitionService {
 	}
 
 	// post a comment in team feeds
-	postComment(body: any): Observable<any> {
-		return this.http.post(apiPaths.admin.talentAcquisition.postAComment, body).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
+	postComment(applicationId: string, comment: string): Observable<any> {
+		return this.http
+			.post(apiPaths.admin.talentAcquisition.postAComment.replace('{applicationId}', applicationId), { comment })
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
 	}
 
 	getProcessLogs(id: string): Observable<any> {
