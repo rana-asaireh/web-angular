@@ -27,6 +27,6 @@ export class ApplicantAnalysisComponent implements OnInit {
 	}
 
 	getApplicantAnalysis(jobId: string): void {
-		this.talentAcquisitionService.getApplicantAnalysis(jobId).subscribe(() => {});
+		this.talentAcquisitionService.getApplicantAnalysis(jobId).subscribe((data: any) => {});
 	}
 }
