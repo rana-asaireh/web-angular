@@ -267,4 +267,12 @@ export class TalentAcquisitionService {
 			}),
 		);
 	}
+
+	getProcessLogs(id: string): Observable<any> {
+		return this.http.get(`${apiPaths.admin.talentAcquisition.processLogs.replace('{id}', id)}`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
 }

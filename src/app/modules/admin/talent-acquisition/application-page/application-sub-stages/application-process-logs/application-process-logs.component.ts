@@ -1,5 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { Applicant } from '@shared/models/applicant';
+import { ProcessLogs } from '@shared/models/process-logs.model';
+import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 
 @Component({
 	selector: 'hyr-application-process-logs',
@@ -8,12 +10,17 @@ import { Applicant } from '@shared/models/applicant';
 })
 export class ApplicationProcessLogsComponent implements OnInit {
 	@Input() application!: Applicant;
-	logs: any[] = [];
+	logs!: ProcessLogs;
 
-	constructor() {}
+	constructor(private talentAcquisitionService: TalentAcquisitionService) {}
 
 	ngOnInit(): void {
-		this.logs = this.application.process_logs;
-		console.log(this.logs);
+		this.getProcessLogs(this.application._id);
+	}
+
+	getProcessLogs(applicationId: string): void {
+		this.talentAcquisitionService.getProcessLogs(applicationId).subscribe(data => {
+			this.logs = data;
+		});
 	}
 }

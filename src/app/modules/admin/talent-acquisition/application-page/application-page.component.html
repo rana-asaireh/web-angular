@@ -25,9 +25,8 @@
 				<hyr-skills [fields]="profile" class="mt-3" [editable]="false"></hyr-skills>
 			</div>
 		</div>
-		<div class="col-9 px-1">
+		<div class="col-9 px-1" *ngIf="application">
 			<hyr-application-stages
-				*ngIf="application"
 				[application]="application"
 				(refreshApplicant)="loadApplication()"
 			></hyr-application-stages>
