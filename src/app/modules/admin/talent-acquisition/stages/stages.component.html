@@ -9,11 +9,15 @@
 		<div class="mb-3">
 			<hyr-applicants-top-bar
 				[jobId]="jobId"
+				[activeStage]="activeStage"
 				(cvUploaded)="cvUploaded($event)"
+				(bulkFeedbackSubmitted)="bulkFeedbackSubmitted($event)"
 				[stagesList]="stagesList"
+				[selectedApplicantsIdsLength]="selectedApplicantsIds.length"
 			></hyr-applicants-top-bar>
 		</div>
 		<hyr-applicant-card
+			(applicantToggled)="applicantToggled($event)"
 			[applicantData]="applicantData"
 			[defaultCurrency]="defaultCurrency"
 			*ngFor="let applicantData of applicantsList.docs"

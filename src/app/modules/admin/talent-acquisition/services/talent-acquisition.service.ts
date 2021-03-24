@@ -230,6 +230,14 @@ export class TalentAcquisitionService {
 			);
 	}
 
+	submitBulkFeedback(bulkFeedbackData: any): Observable<any> {
+		return this.http.put(apiPaths.admin.talentAcquisition.bulkFeedBack, bulkFeedbackData).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
 	/**
 	 * get all jobs [published & expired]
 	 * @return Observable

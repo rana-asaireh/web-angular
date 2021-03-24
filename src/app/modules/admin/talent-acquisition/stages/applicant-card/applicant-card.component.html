@@ -1,6 +1,10 @@
 <div class="row no-gutters mb-2 bg-white primary-radius light-shadow">
 	<div class="page-head px-3 py-2">
-		<hyr-form-input [input]="selectApplicant" [form]="formGroup"></hyr-form-input>
+		<hyr-form-input
+			[input]="selectApplicant"
+			[form]="formGroup"
+			(checkboxUpdated)="applicantToggled.emit(applicantData)"
+		></hyr-form-input>
 		<div class="d-flex flex-row align-items-center">
 			<hyr-applicant-actions-list
 				[applicantData]="applicantData"

@@ -10,6 +10,13 @@
 			classes="btn-sm fs-12  border-left"
 			label="talent_acquisition.bulk_feedback"
 			(clicked)="showModal(bulkFeedbackModal, 'md')"
+			*ngIf="
+				activeStage.name !== applicationStages.APPLICATION &&
+				activeStage.name !== applicationStages.REVIEWED &&
+				activeStage.name !== applicationStages.UNSUCCESSFUL &&
+				activeStage.name !== applicationStages.JUNK &&
+				selectedApplicantsIdsLength
+			"
 		></hyr-button>
 		<hyr-button
 			fontIcon="icomoon-export-to-excel"
@@ -50,7 +57,8 @@
 <ng-template #bulkFeedbackModal>
 	<hyr-bulk-feedback-modal
 		[stagesList]="stagesList"
-		(formSubmitted)="cvUploaded.emit($event)"
+		[activeStage]="activeStage"
+		(formSubmitted)="bulkFeedbackSubmitted.emit($event)"
 		(closeModal)="closeModal()"
 	></hyr-bulk-feedback-modal>
 </ng-template>
