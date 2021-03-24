@@ -43,7 +43,10 @@ export class ApplicationTeamFeedsComponent implements OnInit {
 
 	onSubmit(): void {
 		this.talentAcquisitionService
-			.postComment({ job_application: this.applicationId, comment: this.form.value.notesTextArea })
+			.postComment({
+				job_application: this.applicationId,
+				comment: (this.form.value.notesTextArea as string).trim(),
+			})
 			.subscribe(() => {
 				this.getTeamFeeds();
 				this.toastService.show(this.translate.instant('talent_acquisition.comment_posted_successfully'), {
