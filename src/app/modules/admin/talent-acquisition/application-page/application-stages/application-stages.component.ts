@@ -1,5 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { APPLICATION_STAGES } from '@shared/constants';
+import { Applicant } from '@shared/models/applicant';
 
 @Component({
 	selector: 'hyr-application-stages',
@@ -7,8 +8,10 @@ import { APPLICATION_STAGES } from '@shared/constants';
 	styleUrls: ['./application-stages.component.scss'],
 })
 export class ApplicationStagesComponent implements OnInit {
-	@Input() jobItem = { stage: 'application' };
-	stages: { name: string }[] = APPLICATION_STAGES;
+	@Input() application!: Applicant;
+	stages: { name: string }[] = Object.values(APPLICATION_STAGES).map(stage => {
+		return { name: stage };
+	});
 
 	constructor() {}
 
@@ -16,7 +19,7 @@ export class ApplicationStagesComponent implements OnInit {
 
 	getActiveStageIndex(): number {
 		return this.stages.findIndex((stage: any) => {
-			return this.jobItem.stage === stage.name;
+			return this.application.current_stage.stage.name === stage.name;
 		});
 	}
 

@@ -4,7 +4,7 @@
 			(click)="stepActivated(i, step)"
 			[disabled]="step.isDisabled"
 			class="btn px-3 mx-1 font-weight-bold"
-			[ngClass]="[step.isDisabled ? 'primary-text  disabled' : '', step.isActive ? 'btn-primary' : 'bg-light']"
+			[ngClass]="[step.isDisabled ? 'text-primary  disabled' : '', step.isActive ? 'btn-primary' : 'bg-light']"
 		>
 			{{ i + 1 }}
 		</button>

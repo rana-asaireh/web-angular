@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { Stage } from '@shared/models/stage';
-import { Applicants } from '@shared/models/applicant';
+import { Applicant, Applicants } from '@shared/models/applicant';
 
 @Injectable({
 	providedIn: 'root',
@@ -72,6 +72,20 @@ export class TalentAcquisitionService {
 	moveCandidateToShortList(applicationId: string): Observable<Applicants> {
 		return this.http
 			.put(`${apiPaths.admin.talentAcquisition.shortlistCandidate.replace('{id}', applicationId)}`, {})
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	/**
+	 * move candidate to interview
+	 * @return Observable
+	 */
+	moveCandidateToInterview(applicationId: string): Observable<Applicants> {
+		return this.http
+			.put(`${apiPaths.admin.talentAcquisition.moveToInterview.replace('{id}', applicationId)}`, {})
 			.pipe(
 				map((data: any) => {
 					return data;
@@ -234,7 +248,7 @@ export class TalentAcquisitionService {
 		);
 	}
 
-	getApplicationById(id: string): Observable<any> {
+	getApplicationById(id: string): Observable<Applicant> {
 		return this.http.get(`${apiPaths.admin.talentAcquisition.getApplication.replace('{id}', id)}`).pipe(
 			map((data: any) => {
 				return data;

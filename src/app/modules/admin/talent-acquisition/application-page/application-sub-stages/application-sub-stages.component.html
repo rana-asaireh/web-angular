@@ -1,25 +1,34 @@
 <div class="mb-3 p-2">
-	<ul ngbNav #nav="ngbNav" class="mb-2 fs-14" [(activeId)]="activeTab">
+	<ul ngbNav #nav="ngbNav" class="mb-2 fs-16" [(activeId)]="activeTab">
 		<li ngbNavItem="profile" (click)="changeTab('profile')">
 			<a ngbNavLink>
 				{{ 'talent_acquisition.profile' | translate }}
 			</a>
+			<span class="separator font-weight-normal">|</span>
 			<ng-template ngbNavContent>
-				<hyr-application-profile [fields]="fields"></hyr-application-profile>
+				<hyr-application-profile
+					[fields]="fields"
+					(refreshApplicant)="refreshApplicant.emit({})"
+				></hyr-application-profile>
 			</ng-template>
 		</li>
 		<li ngbNavItem="hiring_process" (click)="changeTab('hiring_process')">
 			<a ngbNavLink>
 				{{ 'talent_acquisition.hiring_process' | translate }}
 			</a>
+			<span class="separator font-weight-normal">|</span>
 			<ng-template ngbNavContent>
-				<hyr-application-hiring-process></hyr-application-hiring-process>
+				<hyr-application-hiring-process
+					[application]="application"
+					(refreshApplicant)="emitRefreshApplicant()"
+				></hyr-application-hiring-process>
 			</ng-template>
 		</li>
 		<li ngbNavItem="process_logs" (click)="changeTab('process_logs')">
 			<a ngbNavLink>
 				{{ 'talent_acquisition.process_logs' | translate }}
 			</a>
+			<span class="separator font-weight-normal">|</span>
 			<ng-template ngbNavContent>
 				<hyr-application-process-logs></hyr-application-process-logs>
 			</ng-template>
@@ -28,6 +37,7 @@
 			<a ngbNavLink>
 				{{ 'talent_acquisition.team_feeds' | translate }}
 			</a>
+			<span class="separator font-weight-normal">|</span>
 			<ng-template ngbNavContent>
 				<hyr-application-team-feeds></hyr-application-team-feeds>
 			</ng-template>
@@ -36,6 +46,7 @@
 			<a ngbNavLink>
 				{{ 'talent_acquisition.rating' | translate }}
 			</a>
+			<span class="separator font-weight-normal">|</span>
 			<ng-template ngbNavContent>
 				<hyr-application-rating></hyr-application-rating>
 			</ng-template>

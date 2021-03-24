@@ -10,7 +10,7 @@ a {
 		color: $black;
 
 		&.active {
-			color: $primary;
+			color: var(--primary);
 		}
 	}
 }

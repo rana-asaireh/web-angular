@@ -3,7 +3,7 @@
 .dnd-placeholder {
 	height: 60px;
 	min-height: 60px;
-	border: 1px dashed $primary;
+	border: 1px dashed var(--primary);
 }
 
 .dnd-list {
@@ -16,7 +16,7 @@
 }
 
 .dndDragging {
-	border: 1px solid $primary;
+	border: 1px solid var(--primary);
 }
 
 .dndDraggingSource {
