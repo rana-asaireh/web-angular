@@ -7,6 +7,7 @@ import { TalentAcquisitionService } from '../../../services/talent-acquisition.s
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
+import { downloadFile } from '@shared/utilities/download-file';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -41,6 +42,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 
 	ngOnInit(): void {
 		this.getAllFolders();
+		console.log(this.applicantData);
 	}
 
 	ngAfterViewInit(): void {
@@ -141,12 +143,13 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	showModal(action: any): void {
 		this.activeModalAction = action.action;
 		const modalSize = action.actionName === 'showHistory' ? 'lg' : 'md';
-
 		switch (action.type) {
 			case 'confirmation':
 				this.showConfirmModal(action.actionName, action.message);
 				break;
 			case 'link':
+				// show applicant cv
+				this.downloadApplicantCV();
 				break;
 			default:
 				this.modalService.open(action.modal, { centered: true, size: modalSize }).result.then(
@@ -285,5 +288,19 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 
 	closeModal(): void {
 		this.modalService.dismissAll();
+	}
+
+	downloadApplicantCV(): void {
+		const fileKey = this.applicantData.job_seeker_cv;
+		if (!fileKey) {
+			this.toastService.show(this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'), {
+				classname: 'bg-danger text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+			return;
+		}
+		this.talentAcquisitionService.getFile(fileKey).subscribe(data => {
+			downloadFile(fileKey, data);
+		});
 	}
 }
