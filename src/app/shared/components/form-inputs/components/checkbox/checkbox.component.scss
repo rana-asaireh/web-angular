@@ -31,7 +31,7 @@
 		}
 
 		&.checked {
-			border: 1px solid $primary;
+			border: 1px solid var(--primary);
 		}
 	}
 	&.is-icon {
@@ -41,7 +41,7 @@
 		justify-content: center;
 		min-height: 100px;
 		&.checked {
-			color: $primary;
+			color: var(--primary);
 		}
 	}
 
@@ -101,7 +101,7 @@
 
 	/* When the checkbox is checked, add a blue background */
 	input:checked ~ .checkmark {
-		background-color: $primary;
+		background-color: var(--primary);
 	}
 
 	/* Show the checkmark when checked */

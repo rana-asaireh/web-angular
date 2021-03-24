@@ -5,7 +5,7 @@
 		a {
 			color: $headings-color;
 			&.active {
-				color: $primary;
+				color: var(--primary);
 			}
 		}
 	}

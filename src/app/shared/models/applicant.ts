@@ -6,8 +6,9 @@ import { Stage } from '@shared/models/stage';
 import { WorkExperience } from '@shared/models/work-experience.model';
 import { ProfileSkill } from '@shared/models/profile.model';
 import { Tag } from '@shared/models/tag.model';
+import { JobPostGETModel } from './job-post.model';
 
-export interface Jobseeker {
+export interface JobSeeker {
 	complete_step: number;
 	completed: boolean;
 	total_rating: number;
@@ -81,14 +82,24 @@ export interface CurrentStage {
 	at: Date;
 }
 
+export interface Stage2 {
+	_id: string;
+	stage: string;
+	actions: any[];
+	comments: any[];
+	by: string;
+	at: Date;
+}
+
 export interface Applicant {
 	deleted: boolean;
 	_id: string;
-	jobseeker: Jobseeker;
-	job_post: string;
+	jobseeker: JobSeeker;
+	job_post: JobPostGETModel;
 	job_seeker_cv?: any;
 	current_stage: CurrentStage;
-	stages: Stage[];
+	stages: Stage2[];
+	shared: any[];
 	createdAt: Date;
 	updatedAt: Date;
 	__v: number;

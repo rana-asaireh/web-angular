@@ -1,6 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
-import { Jobseeker } from '@shared/models/applicant';
+import { JobSeeker } from '@shared/models/applicant';
 import { WorkExperience } from '@shared/models/work-experience.model';
 
 @Component({
@@ -11,7 +11,7 @@ import { WorkExperience } from '@shared/models/work-experience.model';
 export class ApplicantMainInfoComponent implements OnInit {
 	constructor() {}
 
-	@Input() jobSeekerData!: Jobseeker;
+	@Input() jobSeekerData!: JobSeeker;
 	@Input() applicationDate = new Date();
 	applicantAvatar = '';
 	currentCompany!: WorkExperience;

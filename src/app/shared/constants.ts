@@ -150,16 +150,16 @@ export const NOTICE_PERIODS = [
 		value: '2 months',
 	},
 ];
-export const APPLICATION_STAGES = [
-	{ name: 'application' },
-	{ name: 'reviewed' },
-	{ name: 'shortlisted' },
-	{ name: 'shared' },
-	{ name: 'interview' },
-	{ name: 'test' },
-	{ name: 'selected' },
-	{ name: 'under offer' },
-	{ name: 'hired' },
-	{ name: 'on boarding' },
-	{ name: 'unsuccessful' },
-];
+export const APPLICATION_STAGES = {
+	APPLIED: 'Applied',
+	REVIEWED: 'Reviewed',
+	SHORTLISTED: 'Shortlisted',
+	SHARED: 'Shared',
+	INTERVIEW: 'Interview',
+	TEST: 'Test',
+	SELECTED: 'Selected',
+	UNDER: 'Under Offer',
+	HIRED: 'Hired',
+	ON: 'On Boarding',
+	UNSUCCESSFUL: 'Unsuccessful',
+};
