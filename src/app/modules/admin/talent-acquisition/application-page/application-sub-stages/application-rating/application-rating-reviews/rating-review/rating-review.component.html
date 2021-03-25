@@ -14,7 +14,7 @@
 				<div class="text-body-color">
 					<span *ngFor="let role of fields?.by?.roles; let i = index">
 						{{ role?.name }}
-						<span *ngIf="i < fields?.by?.roles.length - 1">|</span>
+						<span *ngIf="role?.name && i < fields?.by?.roles.length - 1">|</span>
 					</span>
 				</div>
 			</div>
