@@ -910,14 +910,13 @@
 		"job_id": "Job Id",
 		"hiring_manager": "Hiring Manager",
 		"recruiter": "Recruiter",
-        "suggested_Candidates": "Suggested Candidates",
-        "bulk_feedback": "Bulk Feedback",
-        "upload_cv": "Upload CV",
-        "evaluation_form": "Evaluation Form",
-        "offer_letter_issued": "Offer Letter Issued",
-        "scheduled_interviews": "Scheduled Interviews",
-        "applicant_analysis": "Applicant Analysis",
-        "new_job_seeker_has_been_created": "New job seeker has been created",
+		"feeds": "Feeds",
+		"add_new_notes": "Add New Notes",
+		"press_enter_to_post": "Press Enter To Post",
+		"post": "Post",
+		"logs": "Logs",
+		"moved_to": "Moved to",
+		"comment_posted_successfully": "Comment Posted Successfully",
         "success_ratio": "Success Ratio",
         "days_to_hire": "Days to Hire",
         "average_cost_hired_candidates": "Average Cost / Hired Candidates",
@@ -972,6 +971,7 @@
         "offer_letter_issued": "Offer Letter Issued",
         "scheduled_interviews": "Scheduled Interviews",
         "applicant_analysis": "Applicant Analysis",
-        "new_job_seeker_has_been_created": "New job seeker has been created"
+        "new_job_seeker_has_been_created": "New job seeker has been created",
+		"at_stage": "At stage"
 	}
 }
