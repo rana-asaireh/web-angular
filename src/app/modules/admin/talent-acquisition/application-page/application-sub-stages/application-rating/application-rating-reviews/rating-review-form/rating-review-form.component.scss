@@ -1,7 +1,9 @@
+@import 'src/app/styles/variables';
+
 ::ng-deep {
 	.review-rating {
 		ngb-rating {
-			color: blue !important;
+			color: $primary !important;
 		}
 	}
 }
