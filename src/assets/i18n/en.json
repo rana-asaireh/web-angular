@@ -964,6 +964,7 @@
 		"candidate_moved_to_interview": "Candidate moved to interview stage",
 		"candidate_moved_to_unsuccessful": "Candidate moved to unsuccessful stage",
 		"move_to_short_list": "Move to short list",
-		"moved_interview_successfully": "Moved interview successfully"
+		"moved_interview_successfully": "Moved interview successfully",
+        "funnel_analytics" : "Funnel Analytics"
 	}
 }

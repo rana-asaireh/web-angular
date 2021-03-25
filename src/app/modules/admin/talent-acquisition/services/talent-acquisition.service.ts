@@ -283,11 +283,34 @@ export class TalentAcquisitionService {
 	}
 
 	getApplicantAnalysis(jobId: string): Observable<any> {
+		const otherBars = ['Applications Received By Stage', 'Success Ratio', 'Days To Hire'];
+
 		return this.http.get(`${apiPaths.admin.talentAcquisition.getApplicantAnalysis.replace('{id}', jobId)}`).pipe(
 			map((data: any) => {
-				// let analyticsData = data.map
+				const otherBarsData = data.filter((item: any) => {
+					return otherBars.includes(item.name);
+				});
 
-				return data;
+				const mainBarsData = data.filter((item: any) => {
+					return !otherBars.includes(item.name);
+				});
+
+				// calculate totlal and other value
+				mainBarsData.forEach((value: any) => {
+					value.total = 0;
+					value.values.forEach((item: any) => {
+						value.total += Number(item.percentage);
+					});
+
+					if (100 - Math.ceil(value.total)) {
+						value.values.push({
+							name: 'Other',
+							percentage: 100 - Math.ceil(value.total),
+						});
+					}
+				});
+
+				return { mainBarsData, otherBarsData };
 			}),
 		);
 	}

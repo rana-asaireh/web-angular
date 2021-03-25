@@ -15,6 +15,8 @@ export class ApplicantAnalysisComponent implements OnInit {
 		private talentAcquisitionService: TalentAcquisitionService,
 	) {}
 
+	analysisData: any;
+
 	ngOnInit(): void {
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			const jobId = params.get('jobId') as string;
@@ -27,6 +29,8 @@ export class ApplicantAnalysisComponent implements OnInit {
 	}
 
 	getApplicantAnalysis(jobId: string): void {
-		this.talentAcquisitionService.getApplicantAnalysis(jobId).subscribe(() => {});
+		this.talentAcquisitionService.getApplicantAnalysis(jobId).subscribe((data: any) => {
+			this.analysisData = data;
+		});
 	}
 }
