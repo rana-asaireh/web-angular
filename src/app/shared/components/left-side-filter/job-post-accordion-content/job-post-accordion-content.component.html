@@ -1,4 +1,4 @@
-<div *ngIf="section.isDateRange">
+<div *ngIf="section.isDateRange || section.type === 'date-range'">
 	<div class="my-2">
 		<hyr-form-input [input]="dateFrom" [form]="formGroup" (dateUpdated)="dateFromUpdated($event)"></hyr-form-input>
 	</div>
@@ -10,7 +10,13 @@
 	<div *ngFor="let child of section.children">
 		<div class="d-flex justify-content-between align-items-baseline w-100 mb-3">
 			<hyr-form-input
-				*ngIf="isDropdown(child) || isTextBox(child) || isPhoneInput(child) || isCheckbox(child)"
+				*ngIf="
+					isDatePicker(child) ||
+					isDropdown(child) ||
+					isTextBox(child) ||
+					isPhoneInput(child) ||
+					isCheckbox(child)
+				"
 				[input]="child"
 				[form]="formGroup"
 				class="w-100"
