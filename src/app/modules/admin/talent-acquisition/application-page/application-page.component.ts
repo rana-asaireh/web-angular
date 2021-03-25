@@ -16,6 +16,8 @@ export class ApplicationPageComponent implements OnInit {
 	application!: Applicant;
 	jobPost!: JobPost;
 	profile!: Profile;
+	hiringMgrsStr = '';
+	recruitersStr = '';
 	constructor(private route: ActivatedRoute, private talentAcquisitionService: TalentAcquisitionService) {}
 
 	ngOnInit(): void {
@@ -29,7 +31,7 @@ export class ApplicationPageComponent implements OnInit {
 
 	loadProfile(id: string): void {
 		this.talentAcquisitionService.getApplicantProfile(id).subscribe(data => {
-			this.profile = data;
+			this.profile = data as Profile;
 		});
 	}
 
@@ -44,11 +46,13 @@ export class ApplicationPageComponent implements OnInit {
 	loadJobPost(id: string): void {
 		this.talentAcquisitionService.getJobPostById(id).subscribe(data => {
 			this.jobPost = data;
+			this.getHiringMgrString();
+			this.getRecruiterString();
 		});
 	}
 
 	// format hiring managers as string
-	getHiringMgrString(): string {
+	getHiringMgrString(): void {
 		const arr = [];
 		const fullNamePipe = new FullNamePipe();
 		for (const hiringMgr of this.jobPost.basic_details.hiring_managers) {
@@ -57,11 +61,11 @@ export class ApplicationPageComponent implements OnInit {
 				arr.push(hiringMgrStr);
 			}
 		}
-		return arr.join(', ');
+		this.hiringMgrsStr = arr.join(', ');
 	}
 
 	// format recruiters as string
-	getRecruiterString(): string {
+	getRecruiterString(): void {
 		const arr = [];
 		if (this.jobPost.basic_details.recruiters) {
 			const fullNamePipe = new FullNamePipe();
@@ -69,8 +73,7 @@ export class ApplicationPageComponent implements OnInit {
 				const recruiterStr = fullNamePipe.transform(recruiter as any);
 				arr.push(recruiterStr);
 			}
-			return arr.join(', ');
+			this.recruitersStr = arr.join(', ');
 		}
-		return '';
 	}
 }

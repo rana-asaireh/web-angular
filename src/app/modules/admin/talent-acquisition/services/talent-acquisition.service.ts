@@ -5,6 +5,7 @@ import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { Stage } from '@shared/models/stage';
 import { Applicant, Applicants } from '@shared/models/applicant';
+import { Profile } from '@shared/models/profile.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -274,7 +275,7 @@ export class TalentAcquisitionService {
 			);
 	}
 
-	getApplicantProfile(id: string): Observable<any> {
+	getApplicantProfile(id: string): Observable<Profile> {
 		return this.http.get(`${apiPaths.admin.talentAcquisition.applicantProfile.replace('{id}', id)}`).pipe(
 			map((data: any) => {
 				return data;
