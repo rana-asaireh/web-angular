@@ -48,7 +48,11 @@
 			</a>
 			<span class="separator font-weight-normal">|</span>
 			<ng-template ngbNavContent>
-				<hyr-application-rating></hyr-application-rating>
+				<hyr-application-rating
+					*ngIf="fields"
+					[fields]="fields"
+					(ratingSubmitted)="emitRefreshApplicant()"
+				></hyr-application-rating>
 			</ng-template>
 		</li>
 	</ul>

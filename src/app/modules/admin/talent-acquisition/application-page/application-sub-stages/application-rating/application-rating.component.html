@@ -1,1 +1,9 @@
-<p>rating-sub-stage works!</p>
+<div *ngIf="fields">
+	<hyr-application-rating-header [fields]="fields"></hyr-application-rating-header>
+	<div class="mt-3">
+		<hyr-application-rating-reviews
+			[fields]="fields"
+			(ratingSubmitted)="ratingUpdated($event)"
+		></hyr-application-rating-reviews>
+	</div>
+</div>

@@ -30,6 +30,11 @@ import { FoldersComponent } from './folders/folders.component';
 import { ApplicantMainInfoComponent } from './components/applicant-main-info/applicant-main-info.component';
 import { CandidateHistoryModalComponent } from './stages/action-modals/candidate-history-modal/candidate-history-modal.component';
 import { CandidateHistoryItemComponent } from './stages/action-modals/candidate-history-modal/candidate-history-item/candidate-history-item.component';
+import { ApplicationRatingHeaderComponent } from './application-page/application-sub-stages/application-rating/application-rating-header/application-rating-header.component';
+import { ReivewsBarComponent } from './application-page/application-sub-stages/application-rating/application-rating-header/reivews-bar/reivews-bar.component';
+import { ApplicationRatingReviewsComponent } from './application-page/application-sub-stages/application-rating/application-rating-reviews/application-rating-reviews.component';
+import { RatingReviewComponent } from './application-page/application-sub-stages/application-rating/application-rating-reviews/rating-review/rating-review.component';
+import { RatingReviewFormComponent } from './application-page/application-sub-stages/application-rating/application-rating-reviews/rating-review-form/rating-review-form.component';
 
 @NgModule({
 	declarations: [
@@ -56,6 +61,11 @@ import { CandidateHistoryItemComponent } from './stages/action-modals/candidate-
 		ApplicantMainInfoComponent,
 		CandidateHistoryModalComponent,
 		CandidateHistoryItemComponent,
+		ApplicationRatingHeaderComponent,
+		ReivewsBarComponent,
+		ApplicationRatingReviewsComponent,
+		RatingReviewComponent,
+		RatingReviewFormComponent,
 	],
 	imports: [
 		CommonModule,
