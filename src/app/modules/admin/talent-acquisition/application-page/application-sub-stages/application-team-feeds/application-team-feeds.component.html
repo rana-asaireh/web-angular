@@ -22,14 +22,14 @@
 	</div>
 
 	<div class="px-3 pb-3">
-		<form (ngSubmit)="onSubmit()" [formGroup]="form">
+		<form (ngSubmit)="onSubmit()" [formGroup]="formGroup">
 			<div class="font-weight-bold">
 				{{ 'talent_acquisition.add_new_notes' | translate }}
 			</div>
-			<hyr-form-input [input]="notesTextArea" [form]="form"></hyr-form-input>
+			<hyr-form-input [input]="notesTextArea" [form]="formGroup"></hyr-form-input>
 			<hyr-button
-				[disabled]="!form.valid"
-				classes="btn btn-primary fs-14 py-2 px-3 mt-3 mb-2"
+				[disabled]="!formGroup.valid"
+				classes="btn-primary fs-14 py-2 px-3 mt-3 mb-2"
 				label="talent_acquisition.post"
 			>
 			</hyr-button>

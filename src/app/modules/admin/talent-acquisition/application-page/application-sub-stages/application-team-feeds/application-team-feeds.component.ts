@@ -23,7 +23,7 @@ export class ApplicationTeamFeedsComponent implements OnInit {
 
 	@Input() applicationId = '';
 	feeds: TeamFeed[] = [];
-	form: FormGroup = new FormGroup({});
+	formGroup: FormGroup = new FormGroup({});
 	notesTextArea: TextArea = new TextArea({
 		key: 'notesTextArea',
 		label: '',
@@ -37,13 +37,13 @@ export class ApplicationTeamFeedsComponent implements OnInit {
 	});
 
 	ngOnInit(): void {
-		this.form.addControl('notesTextArea', this.inputsGenerator.generateFormControl(this.notesTextArea));
+		this.formGroup.addControl('notesTextArea', this.inputsGenerator.generateFormControl(this.notesTextArea));
 		this.getTeamFeeds();
 	}
 
 	onSubmit(): void {
 		this.talentAcquisitionService
-			.postComment(this.applicationId, (this.form.value.notesTextArea as string).trim())
+			.postComment(this.applicationId, (this.formGroup.value.notesTextArea as string).trim())
 			.subscribe(() => {
 				this.getTeamFeeds();
 				this.toastService.show(this.translate.instant('talent_acquisition.comment_posted_successfully'), {
@@ -51,7 +51,7 @@ export class ApplicationTeamFeedsComponent implements OnInit {
 					delay: TOAST_DEFAULT_DELAY,
 				});
 			});
-		this.form.reset();
+		this.formGroup.reset();
 	}
 
 	getTeamFeeds(): void {
