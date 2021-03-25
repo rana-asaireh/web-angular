@@ -6,14 +6,19 @@
 				{{ jobPost.basic_details.title }} ({{ 'talent_acquisition.job_id' | translate }}
 				{{ jobPost.job_post_number }})</span
 			>
-			<span class="text-body-color">
-				{{ 'talent_acquisition.hiring_manager' | translate }}:
-				<span class="text-primary">{{ getHiringMgrString() }}</span></span
-			>
-			<span class="text-body-color">
-				{{ 'talent_acquisition.recruiter' | translate }}:
-				<span class="text-primary">{{ getRecruiterString() }}</span></span
-			>
+			<div *ngIf="hiringMgrsStr !== ''">
+				<span class="text-body-color">
+					{{ 'talent_acquisition.hiring_manager' | translate }}:
+					<span class="text-primary">{{ hiringMgrsStr }}</span></span
+				>
+			</div>
+
+			<div *ngIf="recruitersStr !== ''">
+				<span class="text-body-color">
+					{{ 'talent_acquisition.recruiter' | translate }}:
+					<span class="text-primary">{{ recruitersStr }}</span></span
+				>
+			</div>
 		</div>
 		<hyr-applicant-actions-list [applicantData]="application"></hyr-applicant-actions-list>
 	</div>

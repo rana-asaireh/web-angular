@@ -20,6 +20,8 @@ import { PublishedPostItemComponent } from './job-posts-list/published-post-wrap
 import { JobPostPrettyStatusComponent } from './job-posts-list/job-post-pretty-status/job-post-pretty-status.component';
 import { JobPostDetailsPageComponent } from './job-posts-list/job-post-details-page/job-post-details-page.component';
 import { ReasonForRejectionComponent } from './job-posts-list/reason-for-rejection/reason-for-rejection.component';
+import { ScheduledInterviewsComponent } from './job-posts-list/scheduled-interviews/scheduled-interviews.component';
+import { ScheduledInterviewItemComponent } from './job-posts-list/scheduled-interviews/scheduled-interview-item/scheduled-interview-item.component';
 
 @NgModule({
 	declarations: [
@@ -38,6 +40,8 @@ import { ReasonForRejectionComponent } from './job-posts-list/reason-for-rejecti
 		JobPostPrettyStatusComponent,
 		JobPostDetailsPageComponent,
 		ReasonForRejectionComponent,
+		ScheduledInterviewsComponent,
+		ScheduledInterviewItemComponent,
 	],
 	imports: [CommonModule, ManPowerPlanRoutingModule, SharedModule, NgbModule, ReactiveFormsModule],
 })

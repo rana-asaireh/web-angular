@@ -212,6 +212,7 @@ export const apiPaths = {
 			applicantProfile: `${environment.apiPath}/job-seeker/profile/{id}`,
 			processLogs: `${environment.apiPath}/job-applications/{id}/application-process-logs`,
 			postAComment: `${environment.apiPath}/job-applications/{applicationId}/comment`,
+			uploadCandidateCV: environment.apiPath + '/job-applications/createJobseeker',
 		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,

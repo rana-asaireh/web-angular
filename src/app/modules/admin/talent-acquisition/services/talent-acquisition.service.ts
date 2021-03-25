@@ -5,6 +5,7 @@ import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { Stage } from '@shared/models/stage';
 import { Applicant, Applicants } from '@shared/models/applicant';
+import { Profile } from '@shared/models/profile.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -167,12 +168,17 @@ export class TalentAcquisitionService {
 	}
 
 	// fill options list of drop down
-	fillDropDownOption(listArray: any): any {
+	// we need to return it as promise to wait the the drop schema before init values
+	fillDropDownOption(listArray: any): Promise<any> {
 		this.optionsList = [];
-		return listArray.map((item: any) => {
-			this.optionsList.push({
-				id: item._id,
-				name: item.job_seeker,
+		return new Promise(resolve => {
+			listArray.map((item: any, index: number) => {
+				this.optionsList.push({
+					id: index,
+					key: item._id,
+					value: item.job_seeker || item.name,
+				});
+				resolve(this.optionsList);
 			});
 		});
 	}
@@ -236,12 +242,25 @@ export class TalentAcquisitionService {
 			}),
 		);
 	}
+
 	/**
 	 * get candidate history
 	 * @return Observable
 	 */
 	getCandidateHistory(jobSeekerId: string): Observable<any> {
 		return this.http.get(`${apiPaths.admin.talentAcquisition.candidateHistory.replace('{id}', jobSeekerId)}`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	/**
+	 * upload and register new candidate to job post
+	 * @return Observable
+	 */
+	uploadCandidateCV(cvFormData: any): Observable<any> {
+		return this.http.post(`${apiPaths.admin.talentAcquisition.uploadCandidateCV}`, cvFormData).pipe(
 			map((data: any) => {
 				return data;
 			}),
@@ -274,7 +293,7 @@ export class TalentAcquisitionService {
 			);
 	}
 
-	getApplicantProfile(id: string): Observable<any> {
+	getApplicantProfile(id: string): Observable<Profile> {
 		return this.http.get(`${apiPaths.admin.talentAcquisition.applicantProfile.replace('{id}', id)}`).pipe(
 			map((data: any) => {
 				return data;

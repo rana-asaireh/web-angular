@@ -5,7 +5,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { FormGroup } from '@angular/forms';
 
 @Component({
-	selector: 'hyr-tags-modal',
+	selector: 'hyr-candidate-tags-modal',
 	templateUrl: './tags-modal.component.html',
 	styleUrls: ['./tags-modal.component.scss'],
 })
@@ -15,6 +15,7 @@ export class TagsModalComponent implements OnInit {
 	@Output() submitTags = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
 	@Input() formGroup = new FormGroup({});
+	@Input() isDisabled = false;
 	tags: InputBase<string> = new Dropdown({
 		key: 'tags',
 		label: 'job_seeker.tags_label',
