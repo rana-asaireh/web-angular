@@ -928,6 +928,7 @@
         "grade": "{{total}} out of 5",
         "hiring_team_reviews": "hiring team reviews ({{reviews}})",
         "add_new_rating": "add new rating",
-        "rating_submit_success": "rating submitted successfully"
+        "rating_submit_success": "rating submitted successfully",
+        "number_of_stars": "{{stars}} Stars"
     }
 }
