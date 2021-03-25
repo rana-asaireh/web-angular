@@ -144,6 +144,10 @@ export class StagesComponent implements OnInit {
 						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
+
+				// refresh the stages
+				this.getStagesList(this.jobId);
+				this.getApplicantsList(this.jobId, this.activeStage._id);
 				this.closeModal();
 			});
 		}
