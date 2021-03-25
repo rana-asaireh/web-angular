@@ -28,6 +28,7 @@ export const ADMIN_ROLES = {
 	SALARY_SCALE_LEVEL_UPDATE: 'salaryScaleLevel_upsert',
 	EMAIL_TEMPLATE_LIST: 'emailTemplates_list',
 	EMAIL_TEMPLATE_UPDATE: 'emailTemplates_update',
+	JOB_APPLICATION_VIEW: 'jobApplication_list',
 };
 
 export function getPaginationInitials(): Pagination {

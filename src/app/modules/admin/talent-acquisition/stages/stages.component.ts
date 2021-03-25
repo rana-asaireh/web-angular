@@ -10,6 +10,7 @@ import { Applicants } from '@shared/models/applicant';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { PermissionsService } from '../services/permissions.service';
 
 @Component({
 	selector: 'hyr-stages',
@@ -24,6 +25,7 @@ export class StagesComponent implements OnInit {
 		private toastService: ToastService,
 		private translateService: TranslateService,
 		public modalService: NgbModal,
+		private permissionsService: PermissionsService,
 	) {}
 
 	stagesList: Stage[] = [];
@@ -38,7 +40,6 @@ export class StagesComponent implements OnInit {
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			this.jobId = params.get('jobId') as string;
 			this.getStagesList(this.jobId);
-			this.getApplicantsList(this.jobId);
 		});
 		this.getWebsiteSettings();
 	}
@@ -52,10 +53,35 @@ export class StagesComponent implements OnInit {
 	getStagesList(jobId: string): void {
 		this.talentAcquisitionService.getStagesList(jobId).subscribe((data: Stage[]) => {
 			this.stagesList = data;
+			if (this.permissionsService.isHiringManager()) {
+				this.goToSharedStage();
+			} else {
+				this.getApplicantsList(this.jobId);
+			}
 		});
 	}
 
+	goToSharedStage(): void {
+		const stage = this.stagesList.find(stageObj => {
+			return stageObj.name === 'Shared';
+		});
+
+		this.activeStage = stage ? stage._id : '';
+		this.getApplicantsList(this.jobId, this.activeStage);
+	}
+
 	stageSelected(stage: Stage): void {
+		if (this.permissionsService.isHiringManager() && stage.name !== 'Shared') {
+			// if the user is a hiring manager and the stage is not shared do not allow access
+			this.toastService.show(
+				this.translateService.instant('talent_acquisition.not_allowed_to_access_this_stage'),
+				{
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				},
+			);
+			return;
+		}
 		this.activeStage = stage._id;
 		this.getApplicantsList(this.jobId, this.activeStage);
 	}

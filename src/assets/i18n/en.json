@@ -967,6 +967,7 @@
 		"moved_interview_successfully": "Moved interview successfully",
 		"no_cv_found_for_this_candidate": "No CV found for this candidate",
 		"hiring_managers": "Hiring Managers",
-		"no_hiring_manager_for_job": "There are no hiring managers for this job"
+		"no_hiring_manager_for_job": "There are no hiring managers for this job",
+		"not_allowed_to_access_this_stage": "You are not allowed to access this stage"
 	}
 }
