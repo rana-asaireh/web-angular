@@ -73,10 +73,8 @@ export class ApplicantCardComponent implements OnInit {
 				name: tag.name,
 			};
 		});
-		console.log(oldTags);
 
 		const newTags = tags ? [...tags] : [];
-		console.log(newTags);
 		this.submitTags([...oldTags, ...newTags]);
 	}
 
