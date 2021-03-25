@@ -14,7 +14,5 @@ export class StagesListComponent implements OnInit {
 	@Input() activeStage: Stage = { _id: '', name: APPLICATION_STAGES.APPLICATION, total_job_applications: 0 };
 	@Output() stageSelected = new EventEmitter();
 
-	ngOnInit(): void {
-		console.log(this.activeStage);
-	}
+	ngOnInit(): void {}
 }

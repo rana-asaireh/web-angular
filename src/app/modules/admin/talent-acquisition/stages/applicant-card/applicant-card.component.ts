@@ -40,8 +40,6 @@ export class ApplicantCardComponent implements OnInit {
 		this.formatTags(this.applicantData.jobseeker.tags);
 	}
 
-	goToApplicantDetails(): void {}
-
 	formatTags(tagsToFormat: Tag[]): void {
 		this.applicantData.jobseeker.tags = tagsToFormat.map((tag: Tag) => {
 			return {
