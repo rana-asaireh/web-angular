@@ -929,6 +929,7 @@
         "hiring_team_reviews": "hiring team reviews ({{reviews}})",
         "add_new_rating": "add new rating",
         "rating_submit_success": "rating submitted successfully",
-        "number_of_stars": "{{stars}} Stars"
+        "number_of_stars": "{{stars}} Stars",
+        "fields_rating": "{{rating}} rating"
     }
 }

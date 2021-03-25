@@ -20,7 +20,7 @@
 			</div>
 			<div class="d-flex flex-column review-rating">
 				<hyr-rating [rate]="fields.rating" class="text-primary"></hyr-rating>
-				<span>{{ fields.rating }} Rating</span>
+				<span>{{ 'talent_acquisition.fields_rating' | translate: { rating: fields.rating } }}</span>
 			</div>
 		</div>
 		<div class="bg-body px-2 py-1 font-italic border text-body-color fs-14">
