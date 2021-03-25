@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -22,6 +22,7 @@ export class ApplicantCardComponent implements OnInit {
 	@Input() applicantData!: Applicant;
 	@Input() defaultCurrency = '';
 	@Input() formGroup: FormGroup = new FormGroup({});
+	@Output() applicantToggled = new EventEmitter();
 	@ViewChild('addTagModal') addTagModal: any;
 	selectApplicant = new Checkbox({
 		key: 'selectApplicant',

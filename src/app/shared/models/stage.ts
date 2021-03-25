@@ -1,6 +1,7 @@
 export interface Stage {
 	_id?: string;
 	name: string;
+	order?: number;
 	final_stage?: boolean;
 	total_job_applications: number;
 }

@@ -5,6 +5,7 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Stage } from '@shared/models/stage';
 import { TalentAcquisitionService } from '../../services/talent-acquisition.service';
+import { APPLICATION_STAGES } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-bulk-feedback-modal',
@@ -18,9 +19,11 @@ export class BulkFeedbackModalComponent implements OnInit {
 	) {}
 
 	@Input() stagesList: Stage[] = [];
+	@Input() activeStage: Stage = { _id: '', name: '', order: 0, total_job_applications: 0 };
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
+	sliderRange = { from: 0, to: 100 };
 	stage: InputBase<string> = new Dropdown({
 		key: 'stage',
 		label: 'talent_acquisition.move_to',
@@ -33,8 +36,36 @@ export class BulkFeedbackModalComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.formGroup.addControl('stage', this.inputsGenerator.generateFormControl(this.stage));
+		this.getDestinationStages();
+	}
+
+	// get destination stages wants to move into
+	getDestinationStages(): void {
+		// if in applied stage the destination stage will be reviewed, shortlisted, unsuccessful
+		if (this.activeStage.name === APPLICATION_STAGES.APPLIED) {
+			const stagesDestinationList = [
+				APPLICATION_STAGES.REVIEWED,
+				APPLICATION_STAGES.SHORTLISTED,
+				APPLICATION_STAGES.UNSUCCESSFUL,
+			];
+
+			this.stagesList = this.stagesList.filter((item: Stage) => {
+				return stagesDestinationList.includes(item.name);
+			});
+		}
+		// if in shortlist stage or later the destination stage will be unsuccessful
+		else if (this.activeStage.order && this.activeStage.order >= 3) {
+			this.stagesList = this.stagesList.filter((item: Stage) => {
+				return item.name === APPLICATION_STAGES.UNSUCCESSFUL;
+			});
+		}
+
 		this.talentAcquisitionService.fillDropDownOption(this.stagesList).then((arrayList: any) => {
 			this.stage.options = arrayList;
 		});
+	}
+
+	sliderRangeChanged($event: any): void {
+		this.sliderRange = $event;
 	}
 }

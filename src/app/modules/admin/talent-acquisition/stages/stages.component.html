@@ -1,6 +1,10 @@
 <div class="row">
 	<div class="col-12 mb-4">
-		<hyr-stages-list [stagesList]="stagesList" (stageSelected)="stageSelected($event)"></hyr-stages-list>
+		<hyr-stages-list
+			[activeStage]="activeStage"
+			[stagesList]="stagesList"
+			(stageSelected)="stageSelected($event)"
+		></hyr-stages-list>
 	</div>
 	<div class="col-md-3">
 		<hyr-talent-acquisition-filters (filter)="filterApplicationList($event)"></hyr-talent-acquisition-filters>
@@ -9,11 +13,15 @@
 		<div class="mb-3">
 			<hyr-applicants-top-bar
 				[jobId]="jobId"
+				[activeStage]="activeStage"
 				(cvUploaded)="cvUploaded($event)"
+				(bulkFeedbackSubmitted)="bulkFeedbackSubmitted($event)"
 				[stagesList]="stagesList"
+				[selectedApplicantsIdsLength]="selectedApplicantsIds.length"
 			></hyr-applicants-top-bar>
 		</div>
 		<hyr-applicant-card
+			(applicantToggled)="applicantToggled($event)"
 			[applicantData]="applicantData"
 			[defaultCurrency]="defaultCurrency"
 			*ngFor="let applicantData of applicantsList.docs"
