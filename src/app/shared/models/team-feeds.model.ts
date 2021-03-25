@@ -5,10 +5,15 @@ export interface By {
 	last_name: string;
 }
 
-export interface TeamFeed {
+export interface Comment {
 	team_feeds: boolean;
 	_id: string;
 	by: By;
 	comment: string;
 	at: Date;
+}
+
+export interface TeamFeed {
+	comment: Comment;
+	stage: string;
 }
