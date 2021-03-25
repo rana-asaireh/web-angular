@@ -3,5 +3,5 @@ export interface Stage {
 	name: string;
 	order?: number;
 	final_stage?: boolean;
-	total_job_applications: number;
+	total_job_applications?: number;
 }

@@ -5,6 +5,7 @@ import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { Stage } from '@shared/models/stage';
 import { Applicant, Applicants } from '@shared/models/applicant';
+import { Profile } from '@shared/models/profile.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -284,6 +285,43 @@ export class TalentAcquisitionService {
 
 	getJobPostById(id: string): Observable<any> {
 		return this.http.get(`${apiPaths.admin.jobPosting.getItem.replace('{job_post_id}', id)}`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	getTeamFeeds(applicationId: string): Observable<any> {
+		return this.http
+			.get(`${apiPaths.admin.talentAcquisition.teamFeeds.replace('{applicationId}', applicationId)}`)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	getApplicantProfile(id: string): Observable<Profile> {
+		return this.http.get(`${apiPaths.admin.talentAcquisition.applicantProfile.replace('{id}', id)}`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	// post a comment in team feeds
+	postComment(applicationId: string, comment: string): Observable<any> {
+		return this.http
+			.post(apiPaths.admin.talentAcquisition.postAComment.replace('{applicationId}', applicationId), { comment })
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	getProcessLogs(id: string): Observable<any> {
+		return this.http.get(`${apiPaths.admin.talentAcquisition.processLogs.replace('{id}', id)}`).pipe(
 			map((data: any) => {
 				return data;
 			}),
