@@ -1,6 +1,10 @@
 <div class="row">
 	<div class="col-12 mb-4">
-		<hyr-stages-list [stagesList]="stagesList" (stageSelected)="stageSelected($event)"></hyr-stages-list>
+		<hyr-stages-list
+			[activeStage]="activeStage"
+			[stagesList]="stagesList"
+			(stageSelected)="stageSelected($event)"
+		></hyr-stages-list>
 	</div>
 	<div class="col-md-3">
 		<hyr-talent-acquisition-filters (filter)="filterApplicationList($event)"></hyr-talent-acquisition-filters>

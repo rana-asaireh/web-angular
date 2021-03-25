@@ -151,7 +151,7 @@ export const NOTICE_PERIODS = [
 	},
 ];
 export const APPLICATION_STAGES = {
-	APPLICATION: 'Application',
+	APPLICATION: 'Applications',
 	APPLIED: 'Applied',
 	REVIEWED: 'Reviewed',
 	SHORTLISTED: 'Shortlisted',
