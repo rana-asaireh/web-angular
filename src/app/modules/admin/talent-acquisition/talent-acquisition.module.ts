@@ -6,7 +6,7 @@ import { TalentAcquisitionRoutingModule } from './talent-acquisition-routing.mod
 import { StagesComponent } from './stages/stages.component';
 import { StagesListComponent } from './stages/stages-list/stages-list.component';
 import { SharedModule } from '@shared/shared.module';
-import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { NgbButtonsModule, NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { ApplicationPageComponent } from './application-page/application-page.component';
 import { ApplicationStagesComponent } from './application-page/application-stages/application-stages.component';
 import { ApplicationSubStagesComponent } from './application-page/application-sub-stages/application-sub-stages.component';
@@ -71,6 +71,7 @@ import { CandidateHistoryItemComponent } from './stages/action-modals/candidate-
 		NgbTooltipModule,
 		ReactiveFormsModule,
 		NgbCollapseModule,
+		NgbButtonsModule,
 	],
 })
 export class TalentAcquisitionModule {}

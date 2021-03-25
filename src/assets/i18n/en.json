@@ -938,6 +938,19 @@
 		"move_to_shortlisted": "Move to short listed",
 		"move_to_shared": "Move to shared",
 		"move_to_test": "Move to test",
-		"moved_interview_successfully": "Moved interview successfully"
+		"moved_interview_successfully": "Moved interview successfully",
+		"interview_type": "Interview type",
+		"interview_duration": "Interview duration",
+		"interviewers": "Interviewers",
+		"interview_channel": "Interview channel",
+		"interview_channel.online_interview": "Online interview",
+		"interview_channel.face_to_face_interview": "Face To Face Interview",
+		"address_details": "Address details",
+		"evaluation_form": "Evaluation form",
+		"time_zone": "Time zone",
+		"date": "Date",
+		"time": "Time",
+		"custom_duration": "Custom duration",
+		"invite_to_interview": "Invite to interview"
 	}
 }

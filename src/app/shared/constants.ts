@@ -89,38 +89,38 @@ export enum OFFER_REQUISITION_TYPE {
 	FIXED = 'fixed',
 }
 
-export const FIXED_ROLES = [
-	{
+export const FIXED_ROLES = {
+	hiring_manager: {
 		name: 'Hiring Manager',
 		permissions: [],
 		fixed: true,
 		key: 'hiring_manager',
 	},
-	{
+	recruiter: {
 		name: 'Recruiter',
 		permissions: [],
 		fixed: true,
 		key: 'recruiter',
 	},
-	{
+	interviewer: {
 		name: 'Interviewer',
 		permissions: [],
 		fixed: true,
 		key: 'interviewer',
 	},
-	{
+	super_admin: {
 		name: 'Super Admin',
 		permissions: [],
 		fixed: true,
 		key: 'super_admin',
 	},
-	{
+	approver: {
 		name: 'Approver',
 		permissions: [],
 		fixed: true,
 		key: 'approver',
 	},
-];
+};
 
 export const NOTICE_PERIODS = [
 	// hardcoded based on BE team request
@@ -155,3 +155,10 @@ export const ACTIONS = {
 	INTERVIEW: 'interview',
 	PROFILE_APPROVAL: 'profile_approval',
 };
+
+export const INTERVIEW_TIME_TYPE = {
+	FIXED: 'fixed',
+	CALENDER: 'calender',
+};
+
+export const INTERVIEW_CHANNEL = { ONLINE: 'Online', FACE_TO_FACE: 'Face to Face' };

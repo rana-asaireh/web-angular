@@ -80,20 +80,6 @@ export class TalentAcquisitionService {
 	}
 
 	/**
-	 * move candidate to interview
-	 * @return Observable
-	 */
-	moveCandidateToInterview(applicationId: string): Observable<Applicants> {
-		return this.http
-			.put(`${apiPaths.admin.talentAcquisition.moveToInterview.replace('{id}', applicationId)}`, {})
-			.pipe(
-				map((data: any) => {
-					return data;
-				}),
-			);
-	}
-
-	/**
 	 * reject candidate
 	 * @return Observable
 	 */
@@ -258,6 +244,31 @@ export class TalentAcquisitionService {
 
 	getJobPostById(id: string): Observable<any> {
 		return this.http.get(`${apiPaths.admin.jobPosting.getItem.replace('{job_post_id}', id)}`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	/**
+	 * move candidate to interview
+	 * @return Observable
+	 */
+	moveCandidateToInterview(applicationId: string, interview: any): Observable<Applicants> {
+		return this.http
+			.put(`${apiPaths.admin.talentAcquisition.moveToInterview.replace('{id}', applicationId)}`, interview)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+	/**
+	 * move candidate to interview
+	 * @return Observable
+	 */
+	inviteCandidate(interview: any): Observable<Applicants> {
+		return this.http.post(apiPaths.admin.talentAcquisition.interviews.replace('{id}', ''), interview).pipe(
 			map((data: any) => {
 				return data;
 			}),

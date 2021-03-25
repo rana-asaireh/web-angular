@@ -3,6 +3,7 @@ export * from './text-box';
 export * from './textarea';
 export * from './checkbox';
 export * from './datepicker';
+export * from './time-picker';
 export * from './dropdown';
 export * from './radio';
 export * from './counter';
