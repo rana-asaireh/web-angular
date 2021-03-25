@@ -10,7 +10,7 @@
 	.nav-link {
 		&.active {
 			.material-icons {
-				background-color: $primary;
+				background-color: var(--primary);
 				color: $white;
 			}
 		}
@@ -53,7 +53,7 @@
 		border-radius: 5px;
 		&:hover,
 		&.selected {
-			background-color: $primary;
+			background-color: var(--primary);
 			color: $white;
 		}
 	}
