@@ -1,0 +1,68 @@
+<div class="modal-header p-4">
+	<h6 class="modal-title w-100 fs-20 font-weight-bold gray-text-600 mb-3 text-center">
+		{{ 'talent_acquisition.upload_cv' | translate }}
+	</h6>
+</div>
+<div class="modal-body pt-0 px-4">
+	<form class="row" [formGroup]="formGroup">
+		<div class="col-md-6">
+			<hyr-form-input [form]="formGroup" [input]="firstName"></hyr-form-input>
+		</div>
+		<div class="col-md-6">
+			<hyr-form-input [form]="formGroup" [input]="lastName"></hyr-form-input>
+		</div>
+		<div class="col-md-6 mb-2">
+			<hyr-form-input [form]="formGroup" [input]="email"></hyr-form-input>
+		</div>
+		<div class="col-md-6 mb-2">
+			<hyr-form-input [form]="formGroup" [input]="mobileNumber"></hyr-form-input>
+		</div>
+		<div class="col-md-6 mb-2">
+			<hyr-form-input [form]="formGroup" [input]="title"></hyr-form-input>
+		</div>
+		<div class="col-md-6 mb-2">
+			<hyr-form-input
+				[form]="formGroup"
+				[input]="experience"
+				(dropDownSearch)="getSectorsList($event)"
+			></hyr-form-input>
+		</div>
+		<div class="col-md-6 mb-2">
+			<hyr-form-input
+				[form]="formGroup"
+				[input]="country"
+				(dropdownChanged)="countryChanged($event)"
+				(dropDownSearch)="getCountriesList($event)"
+			></hyr-form-input>
+		</div>
+		<div class="col-md-6 mb-2">
+			<hyr-form-input [form]="formGroup" [input]="city" (dropDownSearch)="getCitiesList($event)"></hyr-form-input>
+		</div>
+		<div class="col-md-6 mb-2">
+			<hyr-form-input [form]="formGroup" [input]="gender"></hyr-form-input>
+		</div>
+		<div class="d-flex w-100 mt-3">
+			<div class="col-md-6 mb-2">
+				<hyr-form-input [form]="formGroup" [input]="photo"></hyr-form-input>
+			</div>
+			<div class="col-md-6 mb-2">
+				<hyr-form-input [form]="formGroup" [input]="cv"></hyr-form-input>
+			</div>
+		</div>
+	</form>
+</div>
+<div class="modal-footer d-flex justify-content-center">
+	<hyr-button
+		(clicked)="closeModal.emit()"
+		type="button"
+		classes="btn-outline-primary"
+		label="talent_acquisition.cancel"
+	></hyr-button>
+	<hyr-button
+		(clicked)="formSubmitted.emit(formGroup.value)"
+		[disabled]="formGroup.valid"
+		type="button"
+		classes="btn-primary"
+		label="talent_acquisition.add"
+	></hyr-button>
+</div>
