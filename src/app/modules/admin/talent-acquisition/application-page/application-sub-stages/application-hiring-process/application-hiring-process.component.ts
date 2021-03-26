@@ -321,8 +321,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		}
 	}
 
-	interviewDurationsClicked(): void {
-		if (this.form.value.interviewDurations === this.INTERVIEW_DURATIONS_CUSTOM) {
+	interviewDurationsClicked($event: any): void {
+		if ($event.srcElement?.value === this.INTERVIEW_DURATIONS_CUSTOM) {
 			// here we need to custom duration input
 			this.form.addControl(
 				'customDuration',
@@ -342,9 +342,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				.inviteCandidate({
 					job_application: this.application._id,
 					type: formValue.interviewTimeType,
+					interviewers: formValue.interviewers,
 					slots: [
 						{
-							interviewers: formValue.interviewers,
 							type: formValue.interviewChannel,
 							duration: formValue.interviewDuration,
 							time: new Date(yearMonthDay(formValue.date) + ' ' + hoursMinutesSeconds(formValue.time)),

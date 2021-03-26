@@ -21,7 +21,7 @@
 					class="btn-outline-primary d-flex align-items-center justify-content-center"
 					*ngFor="let duration of interviewDurations"
 				>
-					<input ngbButton type="radio" [value]="duration" (click)="interviewDurationsClicked()" />
+					<input ngbButton type="radio" [value]="duration" (click)="interviewDurationsClicked($event)" />
 					{{ duration }}
 					<div class="mx-1" *ngIf="duration != INTERVIEW_DURATIONS_CUSTOM">{{ 'Min' | translate }}</div>
 				</label>
