@@ -59,6 +59,8 @@ import { IntlTelInputNgModule } from 'intl-tel-input-ng';
 import { CircleProgressBarComponent } from './components/circle-progress-bar/circle-progress-bar.component';
 import { RatingComponent } from './components/rating/rating.component';
 import { SliderRangeComponent } from './components/slider-range/slider-range.component';
+import { AnalysisBarsComponent } from './components/analysis-bars/analysis-bars.component';
+import { StairsChartComponent } from './components/stairs-chart/stairs-chart.component';
 
 const components = [
 	TextBoxComponent,
@@ -105,6 +107,8 @@ const components = [
 	RatingComponent,
 	CircleProgressBarComponent,
 	SliderRangeComponent,
+	AnalysisBarsComponent,
+	StairsChartComponent,
 ];
 
 @NgModule({

@@ -6,10 +6,7 @@
 			</a>
 			<span class="separator font-weight-normal">|</span>
 			<ng-template ngbNavContent>
-				<hyr-application-profile
-					[fields]="fields"
-					(refreshApplicant)="refreshApplicant.emit({})"
-				></hyr-application-profile>
+				<hyr-application-profile [fields]="fields"></hyr-application-profile>
 			</ng-template>
 		</li>
 		<li ngbNavItem="hiring_process" (click)="changeTab('hiring_process')">
@@ -31,7 +28,7 @@
 			</a>
 			<span class="separator font-weight-normal">|</span>
 			<ng-template ngbNavContent>
-				<hyr-application-process-logs></hyr-application-process-logs>
+				<hyr-application-process-logs [application]="application"></hyr-application-process-logs>
 			</ng-template>
 		</li>
 		<li ngbNavItem="team_feeds" (click)="changeTab('team_feeds')">
@@ -40,7 +37,7 @@
 			</a>
 			<span class="separator font-weight-normal">|</span>
 			<ng-template ngbNavContent>
-				<hyr-application-team-feeds></hyr-application-team-feeds>
+				<hyr-application-team-feeds [applicationId]="application._id"></hyr-application-team-feeds>
 			</ng-template>
 		</li>
 		<li ngbNavItem="rating" (click)="changeTab('rating')">

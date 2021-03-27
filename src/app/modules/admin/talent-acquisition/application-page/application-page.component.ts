@@ -1,11 +1,11 @@
+import { Profile } from '@shared/models/profile.model';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
-import { Applicant, JobSeeker } from '@shared/models/applicant';
-import { Profile } from '@shared/models/profile.model';
-import { JobPostGETModel } from '@shared/models/job-post.model';
+import { Applicant } from '@shared/models/applicant';
 import { Stage } from '@shared/models/stage';
+import { JobPost } from '@shared/models/job-post-item.model';
 
 @Component({
 	selector: 'hyr-application-page',
@@ -15,10 +15,11 @@ import { Stage } from '@shared/models/stage';
 export class ApplicationPageComponent implements OnInit {
 	applicationId = '';
 	application!: Applicant;
-	jobPost!: JobPostGETModel;
-	jobSeeker!: JobSeeker;
+	jobPost!: JobPost;
 	profile!: Profile;
 	stages: Stage[] = [];
+	hiringMgrsStr = '';
+	recruitersStr = '';
 	constructor(private route: ActivatedRoute, private talentAcquisitionService: TalentAcquisitionService) {}
 
 	ngOnInit(): void {
@@ -35,19 +36,30 @@ export class ApplicationPageComponent implements OnInit {
 			this.stages = data;
 		});
 	}
+	loadProfile(id: string): void {
+		this.talentAcquisitionService.getApplicantProfile(id).subscribe(data => {
+			this.profile = data as Profile;
+		});
+	}
 
 	loadApplication(): void {
 		this.talentAcquisitionService.getApplicationById(this.applicationId).subscribe(data => {
 			this.application = data;
-			this.jobSeeker = data.jobseeker;
-			this.profile = data.jobseeker as any;
-			this.jobPost = data.job_post;
-			this.getStages(data.job_post._id);
+			this.loadProfile(data.jobseeker._id);
+			this.loadJobPost(data.job_post._id);
+		});
+	}
+
+	loadJobPost(id: string): void {
+		this.talentAcquisitionService.getJobPostById(id).subscribe(data => {
+			this.jobPost = data;
+			this.getHiringMgrString();
+			this.getRecruiterString();
 		});
 	}
 
 	// format hiring managers as string
-	getHiringMgrString(): string {
+	getHiringMgrString(): void {
 		const arr = [];
 		const fullNamePipe = new FullNamePipe();
 		for (const hiringMgr of this.jobPost.basic_details.hiring_managers) {
@@ -56,11 +68,11 @@ export class ApplicationPageComponent implements OnInit {
 				arr.push(hiringMgrStr);
 			}
 		}
-		return arr.join(', ');
+		this.hiringMgrsStr = arr.join(', ');
 	}
 
 	// format recruiters as string
-	getRecruiterString(): string {
+	getRecruiterString(): void {
 		const arr = [];
 		if (this.jobPost.basic_details.recruiters) {
 			const fullNamePipe = new FullNamePipe();
@@ -68,8 +80,7 @@ export class ApplicationPageComponent implements OnInit {
 				const recruiterStr = fullNamePipe.transform(recruiter as any);
 				arr.push(recruiterStr);
 			}
-			return arr.join(', ');
+			this.recruitersStr = arr.join(', ');
 		}
-		return '';
 	}
 }

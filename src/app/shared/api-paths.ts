@@ -210,6 +210,11 @@ export const apiPaths = {
 			getApplication: `${environment.apiPath}/job-applications/{id}`,
 			candidateHistory: environment.apiPath + '/job-seeker/{id}/history',
 			moveToStage: environment.apiPath + '/job-applications/{id}/move-to-stage',
+			teamFeeds: `${environment.apiPath}/job-applications/{applicationId}/team-feeds`,
+			applicantProfile: `${environment.apiPath}/job-seeker/profile/{id}`,
+			processLogs: `${environment.apiPath}/job-applications/{id}/application-process-logs`,
+			postAComment: `${environment.apiPath}/job-applications/{applicationId}/comment`,
+			uploadCandidateCV: environment.apiPath + '/job-applications/createJobseeker',
 		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,

@@ -52,7 +52,7 @@
 	<div
 		class="bg-body text-body sub-nav overflow-y-auto"
 		[ngClass]="{
-			'd-none': userType !== 'Admin' || router.url.startsWith('/admin/talent-acquisition/application'),
+			'd-none': userType !== 'Admin' || router.url.startsWith('/admin/talent-acquisition/'),
 			expanded: !isMenuCollapsed,
 			hasChildren: activeSection && activeSection.children && activeSection.children.length
 		}"

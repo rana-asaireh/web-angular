@@ -22,7 +22,7 @@
 				</ng-template>
 				<ng-template ngbPanelContent>
 					<div *ngSwitchCase="'accordion'">
-						<div class="mb-2">
+						<div class="mb-2" *ngIf="!section.isDateRange">
 							<hyr-form-input
 								*ngIf="section.hideSearchBar ? !section.hideSearchBar : true"
 								[input]="searchInput"

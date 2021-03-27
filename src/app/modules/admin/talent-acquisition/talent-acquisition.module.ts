@@ -33,6 +33,10 @@ import { ApplicantMainInfoComponent } from './components/applicant-main-info/app
 import { CandidateHistoryModalComponent } from './stages/action-modals/candidate-history-modal/candidate-history-modal.component';
 import { CandidateHistoryItemComponent } from './stages/action-modals/candidate-history-modal/candidate-history-item/candidate-history-item.component';
 import { InterviewActionComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-from/interview-action-from.component';
+import { ApplicantsTopBarComponent } from './components/applicants-top-bar/applicants-top-bar.component';
+import { UploadCandidateCvModalComponent } from './components/upload-candidate-cv-modal/upload-candidate-cv-modal.component';
+import { ApplicantAnalysisComponent } from './applicant-analysis/applicant-analysis.component';
+import { BulkFeedbackModalComponent } from './components/bulk-feedback-modal/bulk-feedback-modal.component';
 
 @NgModule({
 	declarations: [
@@ -63,6 +67,10 @@ import { InterviewActionComponent } from './application-page/application-sub-sta
 		CandidateHistoryModalComponent,
 		CandidateHistoryItemComponent,
 		InterviewActionComponent,
+		ApplicantsTopBarComponent,
+		UploadCandidateCvModalComponent,
+		ApplicantAnalysisComponent,
+		BulkFeedbackModalComponent,
 	],
 	imports: [
 		CommonModule,

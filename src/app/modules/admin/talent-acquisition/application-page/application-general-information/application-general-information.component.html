@@ -28,6 +28,9 @@
 					</hyr-button>
 				</div>
 			</div>
+			<div *ngIf="fields.total_rating" class="mx-3">
+				<hyr-rating [rate]="fields.total_rating"></hyr-rating>
+			</div>
 		</div>
 		<div class="row pt-2 pb-3 px-2 px-lg-0">
 			<div class="col-8">

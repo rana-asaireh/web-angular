@@ -21,9 +21,10 @@ export type FilterAccordionSectionChild =
 	| Dropdown
 	| RangSlider;
 export interface FilterAccordionSection {
-	type: 'accordion' | 'dropdown' | 'custom' | 'input-range';
+	type: 'accordion' | 'dropdown' | 'custom' | 'input-range' | 'date-range';
 	key: string;
 	title: string;
 	children: FilterAccordionSectionChild[];
 	itemLimit?: number;
+	isDateRange?: boolean;
 }

@@ -110,7 +110,7 @@ export interface Applicant {
 	job_post: JobPostGETModel;
 	job_seeker_cv?: any;
 	current_stage: CurrentStage;
-	stages: Stage2[];
+	process_logs: Stage2[];
 	shared: any[];
 	createdAt: Date;
 	updatedAt: Date;

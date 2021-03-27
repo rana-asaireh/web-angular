@@ -455,7 +455,9 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 			this.getCountriesList(event?.event?.control?.value).subscribe((data: any) => {
 				const filterIndex = this.getFilterItemIndex(event.key);
 				this.searchTerm = event?.event?.control?.value;
-				this.filterSections[filterIndex].children = this.talentAcquisitionService.fillDropDownOption(data.docs);
+				this.talentAcquisitionService.fillDropDownOption(data.docs).then((list: any) => {
+					this.filterSections[filterIndex].children = list;
+				});
 			});
 		}
 	}
