@@ -951,6 +951,8 @@
 		"date": "Date",
 		"time": "Time",
 		"custom_duration": "Custom duration",
-		"invite_to_interview": "Invite to interview"
+		"invite_to_interview": "Invite to interview",
+		"invitation_to_interview_sent": "Invitation to interview sent",
+		"move_to_the_next_stage_successful": "Move to the next stage successful"
 	}
 }

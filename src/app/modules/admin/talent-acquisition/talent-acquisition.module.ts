@@ -32,6 +32,7 @@ import { JobApplicantLookingStatusComponent } from './suggested-candidates/job-a
 import { ApplicantMainInfoComponent } from './components/applicant-main-info/applicant-main-info.component';
 import { CandidateHistoryModalComponent } from './stages/action-modals/candidate-history-modal/candidate-history-modal.component';
 import { CandidateHistoryItemComponent } from './stages/action-modals/candidate-history-modal/candidate-history-item/candidate-history-item.component';
+import { InterviewActionComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-from/interview-action-from.component';
 
 @NgModule({
 	declarations: [
@@ -61,6 +62,7 @@ import { CandidateHistoryItemComponent } from './stages/action-modals/candidate-
 		ApplicantMainInfoComponent,
 		CandidateHistoryModalComponent,
 		CandidateHistoryItemComponent,
+		InterviewActionComponent,
 	],
 	imports: [
 		CommonModule,

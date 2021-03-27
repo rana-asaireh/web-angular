@@ -274,4 +274,10 @@ export class TalentAcquisitionService {
 			}),
 		);
 	}
+
+	moveToStage(applicationId: string, stageId: string): Observable<any> {
+		return this.http.put(`${apiPaths.admin.talentAcquisition.moveToStage.replace('{id}', applicationId)}`, {
+			stage: stageId,
+		});
+	}
 }
