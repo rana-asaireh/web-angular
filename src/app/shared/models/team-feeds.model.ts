@@ -1,0 +1,19 @@
+export interface By {
+	type: string;
+	_id: string;
+	first_name: string;
+	last_name: string;
+}
+
+export interface Comment {
+	team_feeds: boolean;
+	_id: string;
+	by: By;
+	comment: string;
+	at: Date;
+}
+
+export interface TeamFeed {
+	comment: Comment;
+	stage: string;
+}

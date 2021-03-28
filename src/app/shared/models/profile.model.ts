@@ -319,4 +319,5 @@ export interface Profile {
 	profile_video: string;
 	job_seeker_sequential_id: number;
 	summary: string;
+	total_rating?: number;
 }
