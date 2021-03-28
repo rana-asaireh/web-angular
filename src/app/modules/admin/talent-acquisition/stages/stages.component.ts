@@ -11,6 +11,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { PermissionsService } from '../services/permissions.service';
+import { Admin } from '@shared/models/admin.model';
 
 @Component({
 	selector: 'hyr-stages',
@@ -31,6 +32,7 @@ export class StagesComponent implements OnInit {
 	stagesList: Stage[] = [];
 	applicantsList!: Applicants;
 	jobId = '';
+	jobRecruiters: Admin[] = [];
 	formGroup: FormGroup = new FormGroup({});
 	pagination: Pagination = getPaginationInitials();
 	activeStage: string | undefined;
@@ -39,9 +41,16 @@ export class StagesComponent implements OnInit {
 	ngOnInit(): void {
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			this.jobId = params.get('jobId') as string;
+			this.getJobRecruiters(this.jobId);
 			this.getStagesList(this.jobId);
 		});
 		this.getWebsiteSettings();
+	}
+
+	getJobRecruiters(jobId: string): void {
+		this.talentAcquisitionService.getJobPostById(jobId).subscribe(data => {
+			this.jobRecruiters = data.basic_details.recruiters;
+		});
 	}
 
 	getWebsiteSettings(): void {
@@ -53,7 +62,7 @@ export class StagesComponent implements OnInit {
 	getStagesList(jobId: string): void {
 		this.talentAcquisitionService.getStagesList(jobId).subscribe((data: Stage[]) => {
 			this.stagesList = data;
-			if (this.permissionsService.isHiringManager()) {
+			if (this.permissionsService.isHiringManager(this.jobRecruiters)) {
 				this.goToSharedStage();
 			} else {
 				this.getApplicantsList(this.jobId);
@@ -71,7 +80,7 @@ export class StagesComponent implements OnInit {
 	}
 
 	stageSelected(stage: Stage): void {
-		if (this.permissionsService.isHiringManager() && stage.name !== 'Shared') {
+		if (this.permissionsService.isHiringManager(this.jobRecruiters) && stage.name !== 'Shared') {
 			// if the user is a hiring manager and the stage is not shared do not allow access
 			this.toastService.show(
 				this.translateService.instant('talent_acquisition.not_allowed_to_access_this_stage'),

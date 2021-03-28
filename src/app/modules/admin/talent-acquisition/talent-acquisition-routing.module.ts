@@ -6,16 +6,15 @@ import { StagesComponent } from './stages/stages.component';
 import { ApplicantAnalysisComponent } from './applicant-analysis/applicant-analysis.component';
 import { SuggestedCandidatesComponent } from './suggested-candidates/suggested-candidates.component';
 import { AccessGuard } from './guards/access.guard';
-import { RecruiterGuard } from './guards/recruiter.guard';
 
 const routes: Routes = [
 	{ path: 'suggested-candidates/:jobId', component: SuggestedCandidatesComponent },
 	{ path: 'folders', component: FoldersComponent },
 	{ path: 'applicant-analysis/:jobId', component: ApplicantAnalysisComponent },
-	{ path: 'application/:jobId', canActivate: [AccessGuard, RecruiterGuard], component: StagesComponent },
+	{ path: 'application/:jobId', canActivate: [AccessGuard], component: StagesComponent },
 	{
 		path: 'application-details/:applicationId',
-		canActivate: [AccessGuard, RecruiterGuard],
+		canActivate: [AccessGuard],
 		component: ApplicationPageComponent,
 	},
 ];
