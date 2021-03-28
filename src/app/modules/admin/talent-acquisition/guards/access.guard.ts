@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { CanActivate, ActivatedRouteSnapshot, UrlTree } from '@angular/router';
-import { ADMIN_ROLES } from '@shared/constants';
+import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable } from 'rxjs';
@@ -19,7 +19,7 @@ export class AccessGuard implements CanActivate {
 	): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
 		if (
 			this.currentUserService.isSuperAdmin() ||
-			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_VIEW)
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_LIST)
 		) {
 			return true;
 		}
@@ -59,7 +59,7 @@ export class AccessGuard implements CanActivate {
 	}
 
 	checkRecruitersAndHiringManagers(recruiters: any[], hiringMgrs: any[]): boolean {
-		if (this.currentUserService.hasFixedRole('recruiter')) {
+		if (this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER)) {
 			// if the user is a recruiter check if they are assigned for this job
 			if (!recruiters.length) {
 				// if no recruiters assigned, allow all recruiters to access
@@ -73,7 +73,7 @@ export class AccessGuard implements CanActivate {
 			}
 			// if the recruiter is no assigned for this job, check the next case
 		}
-		if (this.currentUserService.hasFixedRole('hiring_manager')) {
+		if (this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER)) {
 			// if the user is a hiring manager, check if they are assigned to this job
 			for (const hiringMgr of hiringMgrs) {
 				for (const admin of hiringMgr.admins) {

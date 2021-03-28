@@ -9,6 +9,7 @@ import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
 import { downloadFile } from '@shared/utilities/download-file';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
+import { FilesService } from '@shared/services/files.service';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -22,6 +23,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		private translateService: TranslateService,
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
+		private filesService: FilesService,
 	) {}
 	@Output() tagsAdded = new EventEmitter<any>();
 	@ViewChild('videoModal') videoModal: any;
@@ -202,9 +204,10 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 
 	formatHiringMgrStr(): string {
 		const arr = [];
+		const fullNamePipe = new FullNamePipe();
 		for (const hiringMgr of this.applicantData.job_post.basic_details.hiring_managers) {
 			for (const admin of hiringMgr.admins) {
-				arr.push(admin.first_name + ' ' + admin.last_name);
+				arr.push(fullNamePipe.transform(admin));
 			}
 		}
 		if (!arr.length) {
@@ -341,7 +344,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			});
 			return;
 		}
-		this.talentAcquisitionService.getFile(fileKey).subscribe(data => {
+		this.filesService.getFile(fileKey).subscribe(data => {
 			downloadFile(fileName, data);
 		});
 	}

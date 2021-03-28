@@ -42,15 +42,18 @@ export class StagesComponent implements OnInit {
 	ngOnInit(): void {
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			this.jobId = params.get('jobId') as string;
-			this.getJobRecruiters(this.jobId);
+			this.loadJobRecruiters(this.jobId);
 			this.getStagesList(this.jobId);
 		});
 		this.getWebsiteSettings();
 	}
 
-	getJobRecruiters(jobId: string): void {
+	loadJobRecruiters(jobId: string): void {
 		this.talentAcquisitionService.getJobPostById(jobId).subscribe(data => {
 			this.jobRecruiters = data.basic_details.recruiters;
+			/* here job recruiters are passed to the service to avoid reloading the job post each time the check is needed
+			   the recruiters are used to make sure that when the admin is a hiring manager and a recruiter, the admin is given
+			   access correctly */
 			if (this.permissionsService.isHiringManager(this.jobRecruiters)) {
 				// show only the download cv action
 				this.actions.push('show_applicant_cv');

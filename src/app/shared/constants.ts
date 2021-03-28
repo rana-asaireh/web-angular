@@ -28,7 +28,7 @@ export const ADMIN_ROLES = {
 	SALARY_SCALE_LEVEL_UPDATE: 'salaryScaleLevel_upsert',
 	EMAIL_TEMPLATE_LIST: 'emailTemplates_list',
 	EMAIL_TEMPLATE_UPDATE: 'emailTemplates_update',
-	JOB_APPLICATION_VIEW: 'jobApplication_list',
+	JOB_APPLICATION_LIST: 'jobApplication_list',
 };
 
 export function getPaginationInitials(): Pagination {
@@ -122,6 +122,14 @@ export const FIXED_ROLES = [
 		key: 'approver',
 	},
 ];
+
+export const FIXED_ROLES_KEYS = {
+	HIRING_MANAGER: 'hiring_manager',
+	RECRUITER: 'recruiter',
+	INTERVIEWER: 'interviewer',
+	SUPER_ADMIN: 'super_admin',
+	APPROVER: 'approver',
+};
 
 export const NOTICE_PERIODS = [
 	// hardcoded based on BE team request
