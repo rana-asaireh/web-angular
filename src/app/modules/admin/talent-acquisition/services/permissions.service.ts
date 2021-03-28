@@ -12,7 +12,11 @@ export class PermissionsService {
 	}
 
 	isHiringManager(): boolean {
-		// check if the current user is a hiring manager and not a super admin
-		return this.userService.hasFixedRole('hiring_manager') && !this.userService.isSuperAdmin();
+		// check if the current user is a hiring manager and not a super admin or a recruiter
+		return (
+			this.userService.hasFixedRole('hiring_manager') &&
+			!this.userService.isSuperAdmin() &&
+			!this.userService.hasFixedRole('recruiter')
+		);
 	}
 }
