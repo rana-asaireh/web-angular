@@ -27,6 +27,7 @@ export class ApplicationPageComponent implements OnInit {
 			this.applicationId = params.get('applicationId') || '';
 			if (this.applicationId) {
 				this.loadApplication();
+				this.getStages(this.applicationId);
 			}
 		});
 	}
