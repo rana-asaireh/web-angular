@@ -22,6 +22,7 @@ export class ApplicantCardComponent implements OnInit {
 	@Input() applicantData!: Applicant;
 	@Input() defaultCurrency = '';
 	@Input() formGroup: FormGroup = new FormGroup({});
+	@Input() actions: string[] = [];
 	@ViewChild('addTagModal') addTagModal: any;
 	selectApplicant = new Checkbox({
 		key: 'selectApplicant',

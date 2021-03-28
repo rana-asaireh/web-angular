@@ -13,6 +13,7 @@
 			></hyr-applicants-top-bar>
 		</div>
 		<hyr-applicant-card
+			[actions]="actions"
 			[applicantData]="applicantData"
 			[defaultCurrency]="defaultCurrency"
 			*ngFor="let applicantData of applicantsList.docs"

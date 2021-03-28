@@ -30,6 +30,7 @@ export class StagesComponent implements OnInit {
 	) {}
 
 	stagesList: Stage[] = [];
+	actions: string[] = [];
 	applicantsList!: Applicants;
 	jobId = '';
 	jobRecruiters: Admin[] = [];
@@ -50,6 +51,12 @@ export class StagesComponent implements OnInit {
 	getJobRecruiters(jobId: string): void {
 		this.talentAcquisitionService.getJobPostById(jobId).subscribe(data => {
 			this.jobRecruiters = data.basic_details.recruiters;
+			if (this.permissionsService.isHiringManager(this.jobRecruiters)) {
+				// show only the download cv action
+				this.actions.push('show_applicant_cv');
+			} else {
+				this.actions = [];
+			}
 		});
 	}
 

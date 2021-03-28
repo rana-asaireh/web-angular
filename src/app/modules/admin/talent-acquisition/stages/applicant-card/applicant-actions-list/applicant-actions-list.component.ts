@@ -8,6 +8,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
 import { downloadFile } from '@shared/utilities/download-file';
+import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -331,6 +332,8 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 
 	downloadApplicantCV(): void {
 		const fileKey = this.applicantData.job_seeker_cv;
+		const fullNamePipe = new FullNamePipe();
+		const fileName = `${fullNamePipe.transform(this.applicantData.jobseeker)}_cv`;
 		if (!fileKey) {
 			this.toastService.show(this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'), {
 				classname: 'bg-danger text-light',
@@ -339,7 +342,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			return;
 		}
 		this.talentAcquisitionService.getFile(fileKey).subscribe(data => {
-			downloadFile(fileKey, data);
+			downloadFile(fileName, data);
 		});
 	}
 }
