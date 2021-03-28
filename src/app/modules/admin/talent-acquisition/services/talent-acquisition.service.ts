@@ -14,6 +14,11 @@ export class TalentAcquisitionService {
 	constructor(private http: HttpClient) {}
 
 	optionsList: any[] = [];
+	MORE_ANALYSIS = {
+		REVIEWED_STAGES: 'Applications Received By Stage',
+		SUCCESS_RATIO: 'Success Ratio',
+		DAYS_TO_HIRE: 'Days To Hire',
+	};
 
 	/**
 	 * get stages list
@@ -329,7 +334,11 @@ export class TalentAcquisitionService {
 	}
 
 	getApplicantAnalysis(jobId: string): Observable<any> {
-		const otherBars = ['Applications Received By Stage', 'Success Ratio', 'Days To Hire'];
+		const otherBars = [
+			this.MORE_ANALYSIS.REVIEWED_STAGES,
+			this.MORE_ANALYSIS.SUCCESS_RATIO,
+			this.MORE_ANALYSIS.DAYS_TO_HIRE,
+		];
 
 		return this.http.get(`${apiPaths.admin.talentAcquisition.getApplicantAnalysis.replace('{id}', jobId)}`).pipe(
 			map((data: any) => {
@@ -341,7 +350,7 @@ export class TalentAcquisitionService {
 					return !otherBars.includes(item.name);
 				});
 
-				// calculate totlal and other value
+				// calculate total and other value
 				mainBarsData.forEach((value: any) => {
 					value.total = 0;
 					value.values.forEach((item: any) => {

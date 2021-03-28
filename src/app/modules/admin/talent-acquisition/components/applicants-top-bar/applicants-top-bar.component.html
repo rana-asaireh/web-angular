@@ -7,15 +7,14 @@
 		></hyr-button>
 		<hyr-button
 			icon="app_registration"
-			classes="btn-sm fs-12  border-left"
+			classes="btn-sm fs-12 border-left"
 			label="talent_acquisition.bulk_feedback"
 			(clicked)="showModal(bulkFeedbackModal, 'md')"
 			*ngIf="
 				activeStage.name !== applicationStages.APPLICATION &&
 				activeStage.name !== applicationStages.REVIEWED &&
 				activeStage.name !== applicationStages.UNSUCCESSFUL &&
-				activeStage.name !== applicationStages.JUNK &&
-				selectedApplicantsIdsLength
+				activeStage.name !== applicationStages.JUNK
 			"
 		></hyr-button>
 		<hyr-button

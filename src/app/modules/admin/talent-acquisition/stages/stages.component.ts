@@ -128,29 +128,24 @@ export class StagesComponent implements OnInit {
 	}
 
 	bulkFeedbackSubmitted($event: any): void {
-		if (this.selectedApplicantsIds.length) {
-			const bulkFeedbackData = {
-				from: $event.range?.from,
-				to: $event.range?.to,
-				application_stage: $event?.selectedStage.stage,
-				job_applications: this.selectedApplicantsIds,
-			};
+		const bulkFeedbackData = {
+			from: $event.range?.from,
+			to: $event.range?.to,
+			application_stage: $event?.selectedStage.stage,
+		};
 
-			this.talentAcquisitionService.submitBulkFeedback(bulkFeedbackData).subscribe(() => {
-				this.toastService.show(
-					this.translateService.instant('talent_acquisition.candidate_s_moved_successfully'),
-					{
-						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					},
-				);
+		this.closeModal();
 
-				// refresh the stages
-				this.getStagesList(this.jobId);
-				this.getApplicantsList(this.jobId, this.activeStage._id);
-				this.closeModal();
+		this.talentAcquisitionService.submitBulkFeedback(bulkFeedbackData).subscribe(() => {
+			this.toastService.show(this.translateService.instant('talent_acquisition.candidate_s_moved_successfully'), {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
 			});
-		}
+
+			// refresh the stages
+			this.getStagesList(this.jobId);
+			this.getApplicantsList(this.jobId, this.activeStage._id);
+		});
 	}
 
 	filterApplicationList(formGroupValue: any): void {

@@ -12,7 +12,7 @@ export class ApplicantAnalysisComponent implements OnInit {
 	constructor(
 		private location: Location,
 		private route: ActivatedRoute,
-		private talentAcquisitionService: TalentAcquisitionService,
+		public talentAcquisitionService: TalentAcquisitionService,
 	) {}
 
 	analysisData: any;
