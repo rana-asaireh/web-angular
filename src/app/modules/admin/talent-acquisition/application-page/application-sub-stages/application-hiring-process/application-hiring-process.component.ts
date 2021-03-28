@@ -162,8 +162,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 							type: formValue.interviewChannel,
 							duration: formValue.interviewDuration,
 							time: new Date(yearMonthDay(formValue.date) + ' ' + hoursMinutesSeconds(formValue.time)),
-							// TODO: read from timezone dropdown
-							timezone: 'Asia/Dubai',
+
+							timezone: formValue.timeZone,
 						},
 					],
 				})

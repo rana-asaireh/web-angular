@@ -989,6 +989,8 @@
 		"scheduled_interviews": "Scheduled Interviews",
 		"applicant_analysis": "Applicant Analysis",
 		"new_job_seeker_has_been_created": "New job seeker has been created",
-		"at_stage": "At stage"
+		"at_stage": "At stage",
+		"interview_id": "Interview Id",
+		"interview_pass_code": "Interview Pass Code"
 	}
 }

@@ -16,6 +16,8 @@ import { EvaluationFormService } from 'src/app/modules/admin/evaluation-form/ser
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Applicant } from '@shared/models/applicant';
+import { TimezonesService } from '@shared/services/timezones/timezones.service';
+import { Timezone } from '@shared/models/timezones';
 @Component({
 	selector: 'hyr-interview-action-from',
 	templateUrl: './interview-action-from.component.html',
@@ -32,25 +34,32 @@ export class InterviewActionComponent implements OnInit {
 	interviewChannel!: InputBase<string | boolean>;
 	addressDetails!: InputBase<string>;
 	evaluationFormsDropdown!: Dropdown<{}>;
+	interviewId!: InputBase<string>;
+	interviewPassCode!: InputBase<string>;
 	interviewTimeType = Object.values(INTERVIEW_TIME_TYPE);
+
 	INTERVIEW_TIME_TYPE = INTERVIEW_TIME_TYPE;
 	date!: Datepicker;
 	time!: TimePicker;
 	timeZoneDropdown!: Dropdown<{}>;
 	interviewTabInitialized = false;
 	customDuration!: TextBox<string>;
+	timezones: Timezone[] = [];
+	INTERVIEW_CHANNEL = INTERVIEW_CHANNEL;
 
 	constructor(
 		private usersService: UsersService,
 		private evaluationFormsService: EvaluationFormService,
 		private inputsGeneratorService: InputsGeneratorService,
+		private timezonesService: TimezonesService,
 	) {}
 
 	ngOnInit(): void {
-		combineLatest([this.loadInterviewers(), this.loadEvaluationForms()]).subscribe(
-			([adminsList, evaluationFormsList]) => {
+		combineLatest([this.loadInterviewers(), this.loadEvaluationForms(), this.loadTimeZones()]).subscribe(
+			([adminsList, evaluationFormsList, timezones]) => {
 				this.adminsList = adminsList;
 				this.evaluationFormsList = evaluationFormsList;
+				this.timezones = timezones;
 				this.prepareInterViewForm();
 			},
 		);
@@ -79,7 +88,7 @@ export class InterviewActionComponent implements OnInit {
 		});
 		this.interviewChannel = new Radio({
 			key: 'interviewChannel',
-			value: false,
+			value: INTERVIEW_CHANNEL.ONLINE,
 			label: 'talent_acquisition.interview_channel.',
 			config: {
 				hideTopLabel: true,
@@ -90,7 +99,6 @@ export class InterviewActionComponent implements OnInit {
 			},
 			validation: { required: true },
 		});
-
 		this.addressDetails = new TextArea({
 			key: 'addressDetails',
 			label: 'talent_acquisition.address_details',
@@ -99,7 +107,16 @@ export class InterviewActionComponent implements OnInit {
 			},
 			validation: { required: true },
 		});
-
+		this.interviewId = new TextBox({
+			key: 'interviewId',
+			label: 'talent_acquisition.interview_id',
+			validation: { required: true },
+		});
+		this.interviewPassCode = new TextBox({
+			key: 'interviewPassCode',
+			label: 'talent_acquisition.interview_pass_code',
+			validation: { required: true },
+		});
 		this.evaluationFormsDropdown = new Dropdown({
 			key: 'evaluationForms',
 			label: 'talent_acquisition.evaluation_form',
@@ -136,14 +153,16 @@ export class InterviewActionComponent implements OnInit {
 		this.timeZoneDropdown = new Dropdown({
 			key: 'timeZone',
 			label: 'talent_acquisition.time_zone',
-			config: {
-				multiple: true,
-			},
 			validation: {
-				// TODO: make it required
-				// required: true,
+				required: true,
 			},
-			options: [],
+			options: this.timezones.map((timezone, index) => {
+				return {
+					id: index,
+					key: timezone.name,
+					value: timezone.name,
+				};
+			}),
 		});
 		this.customDuration = new TextBox({
 			key: 'customDuration',
@@ -163,19 +182,19 @@ export class InterviewActionComponent implements OnInit {
 			this.interviewChannel.key,
 			this.inputsGeneratorService.generateFormControl(this.interviewChannel),
 		);
+		this.form.addControl(this.interviewId.key, this.inputsGeneratorService.generateFormControl(this.interviewId));
 		this.form.addControl(
-			this.addressDetails.key,
-			this.inputsGeneratorService.generateFormControl(this.addressDetails),
+			this.interviewPassCode.key,
+			this.inputsGeneratorService.generateFormControl(this.interviewPassCode),
 		);
 		this.form.addControl(
 			this.evaluationFormsDropdown.key,
 			this.inputsGeneratorService.generateFormControl(this.evaluationFormsDropdown),
 		);
-
 		this.form.addControl('interviewDuration', new FormControl(''));
 		// simulate selecting fixed time interview
 		this.form.addControl('interviewTimeType', new FormControl(INTERVIEW_TIME_TYPE.FIXED));
-		this.interViewTimeTypeClicked();
+		this.interviewTimeTypeClicked();
 	}
 
 	loadInterviewers(): Observable<any> {
@@ -186,7 +205,11 @@ export class InterviewActionComponent implements OnInit {
 		return this.evaluationFormsService.getAll({});
 	}
 
-	interViewTimeTypeClicked(): void {
+	loadTimeZones(): Observable<any> {
+		return this.timezonesService.loadTimeZones();
+	}
+
+	interviewTimeTypeClicked(): void {
 		if (this.form.value.interviewTimeType === INTERVIEW_TIME_TYPE.FIXED) {
 			// here we have to add some inputs for fix time interview
 			this.form.addControl(this.date.key, this.inputsGeneratorService.generateFormControl(this.date));
@@ -202,6 +225,28 @@ export class InterviewActionComponent implements OnInit {
 		}
 	}
 
+	interviewChannelUpdated($event: any): void {
+		if ($event.value === INTERVIEW_CHANNEL.FACE_TO_FACE) {
+			// here we need to addressDetails input
+			this.form.removeControl(this.interviewId.key);
+			this.form.removeControl(this.interviewPassCode.key);
+			this.form.addControl(
+				this.addressDetails.key,
+				this.inputsGeneratorService.generateFormControl(this.addressDetails),
+			);
+		} else {
+			// here we need to remove addressDetails input if it exist
+			this.form.removeControl(this.addressDetails.key);
+			this.form.addControl(
+				this.interviewId.key,
+				this.inputsGeneratorService.generateFormControl(this.interviewId),
+			);
+			this.form.addControl(
+				this.interviewPassCode.key,
+				this.inputsGeneratorService.generateFormControl(this.interviewPassCode),
+			);
+		}
+	}
 	interviewDurationsClicked($event: any): void {
 		if ($event.srcElement?.value === this.INTERVIEW_DURATIONS_CUSTOM) {
 			// here we need to custom duration input

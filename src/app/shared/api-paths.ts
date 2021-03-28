@@ -259,4 +259,5 @@ export const apiPaths = {
 		getTheme: environment.apiPath + '/theme-settings/',
 		getWebsiteSettings: environment.apiPath + '/website-settings',
 	},
+	timezones: environment.apiPath + '/timezones',
 };
