@@ -19,6 +19,7 @@ export class ApplicantsTopBarComponent implements OnInit {
 	@Output() cvUploaded = new EventEmitter<any>();
 	@ViewChild('uploadCvModal') uploadCvModal: any;
 	@ViewChild('bulkFeedbackModal') bulkFeedbackModal: any;
+	// TODO:: here this should be refactored to depend on stages actions
 	applicationStages = APPLICATION_STAGES;
 
 	ngOnInit(): void {}
