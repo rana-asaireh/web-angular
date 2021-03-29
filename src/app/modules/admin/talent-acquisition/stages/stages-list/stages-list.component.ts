@@ -11,7 +11,12 @@ export class StagesListComponent implements OnInit {
 	constructor() {}
 
 	@Input() stagesList: Stage[] = [];
-	@Input() activeStage: Stage = { _id: '', name: APPLICATION_STAGES.APPLICATION, total_job_applications: 0 };
+	@Input() activeStage: Stage = {
+		_id: '',
+		name: APPLICATION_STAGES.APPLICATION,
+		total_job_applications: 0,
+		actions: [],
+	};
 	@Output() stageSelected = new EventEmitter();
 
 	ngOnInit(): void {}

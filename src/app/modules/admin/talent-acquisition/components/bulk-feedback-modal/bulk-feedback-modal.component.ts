@@ -19,7 +19,7 @@ export class BulkFeedbackModalComponent implements OnInit {
 	) {}
 
 	@Input() stagesList: Stage[] = [];
-	@Input() activeStage: Stage = { _id: '', name: '', order: 0, total_job_applications: 0 };
+	@Input() activeStage: Stage = { _id: '', name: '', order: 0, total_job_applications: 0, actions: [] };
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
