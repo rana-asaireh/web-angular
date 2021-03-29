@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { Stage } from '@shared/models/stage';
 
 @Component({
 	selector: 'hyr-my-job-item',
@@ -8,27 +9,26 @@ import { Component, Input, OnInit } from '@angular/core';
 export class MyJobItemComponent implements OnInit {
 	constructor() {}
 
-	@Input() jobItem = { stage: 'shortlisted' };
+	@Input() jobItem: any;
+	@Input() stages: Stage[] = [];
 	public isCollapsed = true;
-	stages = [
-		{ name: 'application' },
-		{ name: 'reviewed' },
-		{ name: 'shortlisted' },
-		{ name: 'shared' },
-		{ name: 'interview' },
-		{ name: 'test' },
-		{ name: 'selected' },
-		{ name: 'under offer' },
-		{ name: 'hired' },
-		{ name: 'on boarding' },
-		{ name: 'unsuccessful' },
-	];
+
+	ngOnInit(): void {
+		this.jobItem.stages = (this.jobItem.stages as Array<any>).reverse();
+	}
 
 	getActiveStageIndex(): number {
-		return this.stages.findIndex((stage: any) => {
-			return this.jobItem.stage === stage.name;
+		return this.stages.findIndex((stage: Stage) => {
+			return (this.jobItem.current_stage.stage.name as string) === stage.name;
 		});
 	}
 
-	ngOnInit(): void {}
+	isStage(actionName: string): boolean {
+		for (const action of this.jobItem.current_stage.stage.actions) {
+			if (actionName === action.name) {
+				return true;
+			}
+		}
+		return false;
+	}
 }

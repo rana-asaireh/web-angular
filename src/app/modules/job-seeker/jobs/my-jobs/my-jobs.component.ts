@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Stage } from '@shared/models/stage';
 import { JobsService } from '../services/jobs.service';
 
 @Component({
@@ -9,21 +10,23 @@ import { JobsService } from '../services/jobs.service';
 export class MyJobsComponent implements OnInit {
 	constructor(private jobsService: JobsService) {}
 
-	myJobsList = [
-		{ stage: 'shortlisted' },
-		{ stage: 'interview' },
-		{ stage: 'test' },
-		{ stage: 'selected' },
-		{ stage: 'under offer' },
-	];
+	myJobsList = [];
+	stages: Stage[] = [];
 
 	ngOnInit(): void {
-		this.loadJobs();
+		this.loadMyJobs();
+		this.loadStages();
 	}
 
-	loadJobs(): void {
+	loadMyJobs(): void {
 		this.jobsService.getJobs().subscribe(data => {
-			console.log(data);
+			this.myJobsList = data;
+		});
+	}
+
+	loadStages(): void {
+		this.jobsService.getStagesList().subscribe(data => {
+			this.stages = data;
 		});
 	}
 }
