@@ -155,6 +155,21 @@ export const ACTIONS = {
 	INTERVIEW: 'interview',
 	PROFILE_APPROVAL: 'profile_approval',
 };
+export const APPLICATION_STAGES = {
+	APPLICATION: 'Applications',
+	APPLIED: 'Applied',
+	REVIEWED: 'Reviewed',
+	SHORTLISTED: 'Shortlisted',
+	SHARED: 'Shared',
+	INTERVIEW: 'Interview',
+	TEST: 'Test',
+	SELECTED: 'Selected',
+	UNDER: 'Under Offer',
+	HIRED: 'Hired',
+	ON: 'On Boarding',
+	UNSUCCESSFUL: 'Unsuccessful',
+	JUNK: 'Junk',
+};
 
 export const INTERVIEW_TIME_TYPE = {
 	FIXED: 'fixed',
