@@ -20,6 +20,7 @@
 			></hyr-applicants-top-bar>
 		</div>
 		<hyr-applicant-card
+			[actions]="actions"
 			(applicantToggled)="applicantToggled($event)"
 			[applicantData]="applicantData"
 			[defaultCurrency]="defaultCurrency"

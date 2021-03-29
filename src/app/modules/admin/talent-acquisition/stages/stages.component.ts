@@ -10,6 +10,8 @@ import { Applicant, Applicants } from '@shared/models/applicant';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { PermissionsService } from '../services/permissions.service';
+import { Admin } from '@shared/models/admin.model';
 import { APPLICATION_STAGES } from '@shared/constants';
 
 @Component({
@@ -25,11 +27,14 @@ export class StagesComponent implements OnInit {
 		private toastService: ToastService,
 		private translateService: TranslateService,
 		public modalService: NgbModal,
+		private permissionsService: PermissionsService,
 	) {}
 
 	stagesList: Stage[] = [];
+	actions: string[] = [];
 	applicantsList!: Applicants;
 	jobId = '';
+	jobRecruiters: Admin[] = [];
 	formGroup: FormGroup = new FormGroup({});
 	pagination: Pagination = getPaginationInitials();
 	activeStage: Stage = { _id: '', name: APPLICATION_STAGES.APPLICATION, total_job_applications: 0 };
@@ -39,10 +44,26 @@ export class StagesComponent implements OnInit {
 	ngOnInit(): void {
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			this.jobId = params.get('jobId') as string;
+			this.loadJobRecruiters(this.jobId);
 			this.getStagesList(this.jobId);
-			this.getApplicantsList(this.jobId);
 		});
 		this.getWebsiteSettings();
+	}
+
+	loadJobRecruiters(jobId: string): void {
+		this.talentAcquisitionService.getJobPostById(jobId).subscribe(data => {
+			this.jobRecruiters = data.basic_details.recruiters;
+			/* here job recruiters are passed to the service to avoid reloading the job post each time the check is needed
+			   the recruiters are used to make sure that when the admin is a hiring manager and a recruiter, the admin is given
+			   access correctly */
+			if (!this.permissionsService.hasAccessToAllStages(this.jobRecruiters)) {
+				// this means this is the hiring manager of the job
+				// show only the download cv action
+				this.actions.push('show_applicant_cv');
+			} else {
+				this.actions = [];
+			}
+		});
 	}
 
 	getWebsiteSettings(): void {
@@ -54,10 +75,59 @@ export class StagesComponent implements OnInit {
 	getStagesList(jobId: string): void {
 		this.talentAcquisitionService.getStagesList(jobId).subscribe((data: Stage[]) => {
 			this.stagesList = data;
+			if (!this.permissionsService.hasAccessToAllStages(this.jobRecruiters)) {
+				// this means this is the hiring manager of the job so show only the shared stage
+				this.goToSharedStage();
+			} else {
+				this.getApplicantsList(this.jobId);
+			}
 		});
 	}
 
+	goToSharedStage(): void {
+		const stage = this.getStage('shared');
+		if (stage) {
+			this.activeStage = stage;
+			this.getApplicantsList(this.jobId, this.activeStage._id);
+		}
+	}
+
+	getStage(actionName: string): Stage | null {
+		for (const stageObj of this.stagesList) {
+			if (stageObj.actions) {
+				for (const action of stageObj.actions) {
+					if (action.name === actionName) {
+						return stageObj;
+					}
+				}
+			}
+		}
+		return null;
+	}
+
+	isSharedStage(stage: Stage): boolean {
+		if (stage.actions) {
+			for (const action of stage.actions) {
+				if (action.name === 'shared') {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
 	stageSelected(stage: Stage): void {
+		if (!this.permissionsService.hasAccessToAllStages(this.jobRecruiters) && !this.isSharedStage(stage)) {
+			// this means this is the hiring manager of the job so show only the shared stage
+			this.toastService.show(
+				this.translateService.instant('talent_acquisition.not_allowed_to_access_this_stage'),
+				{
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				},
+			);
+			return;
+		}
 		this.selectedApplicantsIds = [];
 		this.activeStage = stage;
 		this.getApplicantsList(this.jobId, this.activeStage._id);
