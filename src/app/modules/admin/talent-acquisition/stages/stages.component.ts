@@ -54,7 +54,8 @@ export class StagesComponent implements OnInit {
 			/* here job recruiters are passed to the service to avoid reloading the job post each time the check is needed
 			   the recruiters are used to make sure that when the admin is a hiring manager and a recruiter, the admin is given
 			   access correctly */
-			if (this.permissionsService.isHiringManager(this.jobRecruiters)) {
+			if (!this.permissionsService.hasAccessToAllStages(this.jobRecruiters)) {
+				// this means this is the hiring manager of the job
 				// show only the download cv action
 				this.actions.push('show_applicant_cv');
 			} else {
@@ -72,7 +73,8 @@ export class StagesComponent implements OnInit {
 	getStagesList(jobId: string): void {
 		this.talentAcquisitionService.getStagesList(jobId).subscribe((data: Stage[]) => {
 			this.stagesList = data;
-			if (this.permissionsService.isHiringManager(this.jobRecruiters)) {
+			if (!this.permissionsService.hasAccessToAllStages(this.jobRecruiters)) {
+				// this means this is the hiring manager of the job so show only the shared stage
 				this.goToSharedStage();
 			} else {
 				this.getApplicantsList(this.jobId);
@@ -81,26 +83,27 @@ export class StagesComponent implements OnInit {
 	}
 
 	goToSharedStage(): void {
-		let stage = null;
-
-		for (const stageObj of this.stagesList) {
-			if (stageObj.actions) {
-				for (const action of stageObj.actions) {
-					if (action.name === 'shared') {
-						stage = stageObj;
-						break;
-					}
-				}
-			}
-		}
-
+		const stage = this.getStage('shared');
 		this.activeStage = stage ? stage._id : '';
 		this.getApplicantsList(this.jobId, this.activeStage);
 	}
 
+	getStage(actionName: string): Stage | null {
+		for (const stageObj of this.stagesList) {
+			if (stageObj.actions) {
+				for (const action of stageObj.actions) {
+					if (action.name === actionName) {
+						return stageObj;
+					}
+				}
+			}
+		}
+		return null;
+	}
+
 	stageSelected(stage: Stage): void {
-		if (this.permissionsService.isHiringManager(this.jobRecruiters) && stage.name !== 'Shared') {
-			// if the user is a hiring manager and the stage is not shared do not allow access
+		if (!this.permissionsService.hasAccessToAllStages(this.jobRecruiters) && this.getStage('shared')) {
+			// this means this is the hiring manager of the job so show only the shared stage
 			this.toastService.show(
 				this.translateService.instant('talent_acquisition.not_allowed_to_access_this_stage'),
 				{

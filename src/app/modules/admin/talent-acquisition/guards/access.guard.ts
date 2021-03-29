@@ -4,6 +4,7 @@ import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 
 @Injectable({
@@ -34,28 +35,26 @@ export class AccessGuard implements CanActivate {
 		return false;
 	}
 
-	checkInJob(jobId: string): Promise<boolean> {
-		return this.talentAcquisitionService
-			.getJobPostById(jobId)
-			.toPromise()
-			.then((data: JobPost) => {
+	checkInJob(jobId: string): Observable<boolean> {
+		return this.talentAcquisitionService.getJobPostById(jobId).pipe(
+			map((data: JobPost) => {
 				return this.checkRecruitersAndHiringManagers(
 					data.basic_details.recruiters,
 					data.basic_details.hiring_managers,
 				);
-			});
+			}),
+		);
 	}
 
-	checkInApplication(applicationId: string): Promise<boolean> {
-		return this.talentAcquisitionService
-			.getApplicationById(applicationId)
-			.toPromise()
-			.then(data => {
+	checkInApplication(applicationId: string): Observable<boolean> {
+		return this.talentAcquisitionService.getApplicationById(applicationId).pipe(
+			map(data => {
 				return this.checkRecruitersAndHiringManagers(
 					data.job_post.basic_details.recruiters,
 					data.job_post.basic_details.hiring_managers,
 				);
-			});
+			}),
+		);
 	}
 
 	checkRecruitersAndHiringManagers(recruiters: any[], hiringMgrs: any[]): boolean {
