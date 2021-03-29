@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 
 @Component({
 	selector: 'hyr-stairs-chart',
@@ -7,6 +7,8 @@ import { Component, OnInit } from '@angular/core';
 })
 export class StairsChartComponent implements OnInit {
 	constructor() {}
+
+	@Input() analysisItem: any;
 
 	ngOnInit(): void {}
 }

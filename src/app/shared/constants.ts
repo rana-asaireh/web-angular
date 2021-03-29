@@ -160,6 +160,7 @@ export const NOTICE_PERIODS = [
 	},
 ];
 export const APPLICATION_STAGES = {
+	APPLICATION: 'Applications',
 	APPLIED: 'Applied',
 	REVIEWED: 'Reviewed',
 	SHORTLISTED: 'Shortlisted',
@@ -171,4 +172,5 @@ export const APPLICATION_STAGES = {
 	HIRED: 'Hired',
 	ON: 'On Boarding',
 	UNSUCCESSFUL: 'Unsuccessful',
+	JUNK: 'Junk',
 };
