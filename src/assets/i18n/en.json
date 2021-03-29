@@ -989,6 +989,13 @@
 		"scheduled_interviews": "Scheduled Interviews",
 		"applicant_analysis": "Applicant Analysis",
 		"new_job_seeker_has_been_created": "New job seeker has been created",
-		"at_stage": "At stage"
+		"at_stage": "At stage",
+        "reject": "Reject",
+        "approve": "Approve",
+        "view": "View",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "passport_copy": "Passport Copy",
+        "move_to_under_offer": "Move to under offer"
 	}
 }

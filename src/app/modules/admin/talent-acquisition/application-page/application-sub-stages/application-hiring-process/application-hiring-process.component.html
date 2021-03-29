@@ -5,6 +5,8 @@
 		*ngIf="isCurrentStageContainsInterviewAction()"
 	></hyr-interview-action-from>
 
+	<hyr-selected-action-form *ngIf="isActionsVisible(ACTIONS.DOCUMENT_UPLOAD)"> </hyr-selected-action-form>
+
 	<div class="row p-4">
 		<div class="col-12">
 			<hyr-button
