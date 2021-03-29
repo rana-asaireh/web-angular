@@ -9,7 +9,12 @@
 <div class="modal-body mt-3 px-4">
 	<form class="row" [formGroup]="formGroup">
 		<div class="col-12">
-			<hyr-slider-range [min]="0" [max]="100" class="w-100"></hyr-slider-range>
+			<hyr-slider-range
+				[min]="0"
+				[max]="100"
+				class="w-100"
+				(changed)="sliderRangeChanged($event)"
+			></hyr-slider-range>
 		</div>
 		<div class="col-12 mt-5">
 			<hyr-form-input [form]="formGroup" [input]="stage"></hyr-form-input>
@@ -24,7 +29,7 @@
 		label="talent_acquisition.cancel"
 	></hyr-button>
 	<hyr-button
-		(clicked)="formSubmitted.emit(formGroup.value)"
+		(clicked)="formSubmitted.emit({ selectedStage: formGroup.value, range: sliderRange })"
 		[disabled]="!formGroup.valid"
 		type="button"
 		classes="btn-primary"

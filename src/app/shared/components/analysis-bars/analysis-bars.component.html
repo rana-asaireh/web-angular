@@ -1,12 +1,12 @@
 <div class="bg-white primary-border light-shadow">
-	<div class="p-3 font-weight-bold text-center border-bottom mb-2">Application Received by Country</div>
-	<div class="py-3 px-4">
-		<div class="mb-2" *ngFor="let i of ['Dubai', 'Jordan', 'Palestine', 'Egypt', 'London']">
-			<div class="d-flex justify-content-between">
-				<span>{{ i }}</span>
-				<span>40%</span>
+	<div class="p-3 font-weight-bold text-center border-bottom mb-2">{{ analysisItem?.name }}</div>
+	<div class="py-3 px-4 body-container">
+		<div class="my-2" *ngFor="let value of analysisItem?.values">
+			<div class="d-flex justify-content-between fs-13">
+				<span>{{ value?.name }}</span>
+				<span>{{ value?.percentage | number: '1.2-2' }}%</span>
 			</div>
-			<ngb-progressbar height="6px" [value]="40"></ngb-progressbar>
+			<ngb-progressbar height="6px" [value]="value?.percentage"></ngb-progressbar>
 		</div>
 	</div>
 </div>
