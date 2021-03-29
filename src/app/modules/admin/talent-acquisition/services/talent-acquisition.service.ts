@@ -81,20 +81,6 @@ export class TalentAcquisitionService {
 	}
 
 	/**
-	 * move candidate to interview
-	 * @return Observable
-	 */
-	moveCandidateToInterview(applicationId: string): Observable<Applicants> {
-		return this.http
-			.put(`${apiPaths.admin.talentAcquisition.moveToInterview.replace('{id}', applicationId)}`, {})
-			.pipe(
-				map((data: any) => {
-					return data;
-				}),
-			);
-	}
-
-	/**
 	 * reject candidate
 	 * @return Observable
 	 */
@@ -283,6 +269,19 @@ export class TalentAcquisitionService {
 		);
 	}
 
+	/**
+	 * move candidate to interview
+	 * @return Observable
+	 */
+	moveCandidateToInterview(applicationId: string, interview: any): Observable<Applicants> {
+		return this.http
+			.put(`${apiPaths.admin.talentAcquisition.moveToInterview.replace('{id}', applicationId)}`, interview)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
 	getTeamFeeds(applicationId: string): Observable<any> {
 		return this.http
 			.get(`${apiPaths.admin.talentAcquisition.teamFeeds.replace('{applicationId}', applicationId)}`)
@@ -292,7 +291,17 @@ export class TalentAcquisitionService {
 				}),
 			);
 	}
-
+	/**
+	 * move candidate to interview
+	 * @return Observable
+	 */
+	inviteCandidate(interview: any): Observable<Applicants> {
+		return this.http.post(apiPaths.admin.talentAcquisition.interviews.replace('{id}', ''), interview).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
 	getApplicantProfile(id: string): Observable<Profile> {
 		return this.http.get(`${apiPaths.admin.talentAcquisition.applicantProfile.replace('{id}', id)}`).pipe(
 			map((data: any) => {
@@ -301,6 +310,11 @@ export class TalentAcquisitionService {
 		);
 	}
 
+	moveToStage(applicationId: string, stageId: string): Observable<any> {
+		return this.http.put(`${apiPaths.admin.talentAcquisition.moveToStage.replace('{id}', applicationId)}`, {
+			stage: stageId,
+		});
+	}
 	// post a comment in team feeds
 	postComment(applicationId: string, comment: string): Observable<any> {
 		return this.http

@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Applicant } from '@shared/models/applicant';
 import { Profile } from '@shared/models/profile.model';
+import { Stage } from '@shared/models/stage';
 
 @Component({
 	selector: 'hyr-application-sub-stages',
@@ -10,6 +11,8 @@ import { Profile } from '@shared/models/profile.model';
 export class ApplicationSubStagesComponent implements OnInit {
 	@Input() fields!: Profile;
 	@Input() application!: Applicant;
+	@Input() stages: Stage[] = [];
+
 	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
 	activeTab = 'profile';
 

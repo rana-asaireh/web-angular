@@ -46,14 +46,23 @@ div {
 	}
 }
 
-.btn-outline-primary:hover {
-	background-color: initial !important;
-	color: var(--primary) !important;
-}
-
 .btn-outline-primary {
 	color: var(--primary) !important;
 	border-color: var(--primary) !important;
+	&:hover {
+		background-color: initial !important;
+		color: var(--primary) !important;
+	}
+	&:not(:disabled):not(.disabled):active {
+		color: var(--white) !important;
+		background-color: var(--primary) !important;
+		border-color: var(--primary) !important;
+	}
+	&:not(:disabled):not(.disabled).active {
+		color: var(--white) !important;
+		background-color: var(--primary) !important;
+		border-color: var(--primary) !important;
+	}
 }
 
 .text-primary {

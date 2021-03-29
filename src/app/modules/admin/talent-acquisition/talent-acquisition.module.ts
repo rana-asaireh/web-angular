@@ -6,7 +6,7 @@ import { TalentAcquisitionRoutingModule } from './talent-acquisition-routing.mod
 import { StagesComponent } from './stages/stages.component';
 import { StagesListComponent } from './stages/stages-list/stages-list.component';
 import { SharedModule } from '@shared/shared.module';
-import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { NgbButtonsModule, NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { ApplicationPageComponent } from './application-page/application-page.component';
 import { ApplicationStagesComponent } from './application-page/application-stages/application-stages.component';
 import { ApplicationSubStagesComponent } from './application-page/application-sub-stages/application-sub-stages.component';
@@ -32,6 +32,7 @@ import { JobApplicantLookingStatusComponent } from './suggested-candidates/job-a
 import { ApplicantMainInfoComponent } from './components/applicant-main-info/applicant-main-info.component';
 import { CandidateHistoryModalComponent } from './stages/action-modals/candidate-history-modal/candidate-history-modal.component';
 import { CandidateHistoryItemComponent } from './stages/action-modals/candidate-history-modal/candidate-history-item/candidate-history-item.component';
+import { InterviewActionComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-from/interview-action-from.component';
 import { ApplicantsTopBarComponent } from './components/applicants-top-bar/applicants-top-bar.component';
 import { UploadCandidateCvModalComponent } from './components/upload-candidate-cv-modal/upload-candidate-cv-modal.component';
 import { ApplicantAnalysisComponent } from './applicant-analysis/applicant-analysis.component';
@@ -65,6 +66,7 @@ import { BulkFeedbackModalComponent } from './components/bulk-feedback-modal/bul
 		ApplicantMainInfoComponent,
 		CandidateHistoryModalComponent,
 		CandidateHistoryItemComponent,
+		InterviewActionComponent,
 		ApplicantsTopBarComponent,
 		UploadCandidateCvModalComponent,
 		ApplicantAnalysisComponent,
@@ -79,6 +81,7 @@ import { BulkFeedbackModalComponent } from './components/bulk-feedback-modal/bul
 		NgbTooltipModule,
 		ReactiveFormsModule,
 		NgbCollapseModule,
+		NgbButtonsModule,
 	],
 })
 export class TalentAcquisitionModule {}

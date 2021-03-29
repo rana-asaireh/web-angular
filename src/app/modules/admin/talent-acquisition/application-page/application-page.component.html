@@ -30,9 +30,14 @@
 			</div>
 		</div>
 		<div class="col-9 px-1" *ngIf="application">
-			<hyr-application-stages *ngIf="application" [application]="application"></hyr-application-stages>
+			<hyr-application-stages
+				*ngIf="application"
+				[application]="application"
+				[stages]="stages"
+			></hyr-application-stages>
 			<hyr-application-sub-stages
 				[fields]="profile"
+				[stages]="stages"
 				[application]="application"
 				(refreshApplicant)="loadApplication()"
 			></hyr-application-sub-stages>

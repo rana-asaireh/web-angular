@@ -206,8 +206,10 @@ export const apiPaths = {
 			rateCandidate: `${environment.apiPath}/job-seeker/{id}/rate`,
 			shareToHiringManager: `${environment.apiPath}/job-applications/{id}/share-with-manager`,
 			moveToInterview: `${environment.apiPath}/job-applications/{id}/move-to-interview`,
+			interviews: `${environment.apiPath}/interviews/{id}`,
 			getApplication: `${environment.apiPath}/job-applications/{id}`,
 			candidateHistory: environment.apiPath + '/job-seeker/{id}/history',
+			moveToStage: environment.apiPath + '/job-applications/{id}/move-to-stage',
 			teamFeeds: `${environment.apiPath}/job-applications/{applicationId}/team-feeds`,
 			applicantProfile: `${environment.apiPath}/job-seeker/profile/{id}`,
 			processLogs: `${environment.apiPath}/job-applications/{id}/application-process-logs`,
@@ -258,4 +260,5 @@ export const apiPaths = {
 		getTheme: environment.apiPath + '/theme-settings/',
 		getWebsiteSettings: environment.apiPath + '/website-settings',
 	},
+	timezones: environment.apiPath + '/timezones',
 };
