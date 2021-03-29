@@ -980,7 +980,10 @@
 		"invitation_to_interview_sent": "Invitation to interview sent",
 		"move_to_the_next_stage_successful": "Move to the next stage successful",
 		"move_to_short_list": "Move to short list",
+		"candidate_s_moved_successfully": "Candidate(s) moved successfully",
 		"moved_interview_successfully": "Moved interview successfully",
+		"interview_id": "Interview Id",
+		"interview_pass_code": "Interview Pass Code",
 		"suggested_Candidates": "Suggested Candidates",
 		"bulk_feedback": "Bulk Feedback",
 		"upload_cv": "Upload CV",
@@ -990,7 +993,6 @@
 		"applicant_analysis": "Applicant Analysis",
 		"new_job_seeker_has_been_created": "New job seeker has been created",
 		"at_stage": "At stage",
-		"interview_id": "Interview Id",
-		"interview_pass_code": "Interview Pass Code"
+		"funnel_analytics": "Funnel Analytics"
 	}
 }

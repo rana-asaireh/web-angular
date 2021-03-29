@@ -4,9 +4,10 @@
 		<div
 			class="bg-primary text-center text-white my-1 primary-radius py-2"
 			[ngStyle]="{ width: 100 - i * 10 + '%' }"
-			*ngFor="let item of [1, 2, 3, 4, 5, 6, 7]; index as i"
+			*ngFor="let item of analysisItem.values; index as i"
 		>
-			523 Application
+			{{ item.count }} {{ item.total_application }} {{ item.name }}
+			<span *ngIf="item.percentage">({{ item.percentage | number: '1.2-2' }}%)</span>
 		</div>
 	</div>
 </div>

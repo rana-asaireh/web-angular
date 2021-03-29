@@ -14,6 +14,11 @@ export class TalentAcquisitionService {
 	constructor(private http: HttpClient) {}
 
 	optionsList: any[] = [];
+	MORE_ANALYSIS = {
+		REVIEWED_STAGES: 'Applications Received By Stage',
+		SUCCESS_RATIO: 'Success Ratio',
+		DAYS_TO_HIRE: 'Days To Hire',
+	};
 
 	/**
 	 * get stages list
@@ -217,6 +222,14 @@ export class TalentAcquisitionService {
 			);
 	}
 
+	submitBulkFeedback(bulkFeedbackData: any): Observable<any> {
+		return this.http.put(apiPaths.admin.talentAcquisition.bulkFeedBack, bulkFeedbackData).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
 	/**
 	 * get all jobs [published & expired]
 	 * @return Observable
@@ -330,6 +343,43 @@ export class TalentAcquisitionService {
 		return this.http.get(`${apiPaths.admin.talentAcquisition.processLogs.replace('{id}', id)}`).pipe(
 			map((data: any) => {
 				return data;
+			}),
+		);
+	}
+
+	getApplicantAnalysis(jobId: string): Observable<any> {
+		const otherBars = [
+			this.MORE_ANALYSIS.REVIEWED_STAGES,
+			this.MORE_ANALYSIS.SUCCESS_RATIO,
+			this.MORE_ANALYSIS.DAYS_TO_HIRE,
+		];
+
+		return this.http.get(`${apiPaths.admin.talentAcquisition.getApplicantAnalysis.replace('{id}', jobId)}`).pipe(
+			map((data: any) => {
+				const otherBarsData = data.filter((item: any) => {
+					return otherBars.includes(item.name);
+				});
+
+				const mainBarsData = data.filter((item: any) => {
+					return !otherBars.includes(item.name);
+				});
+
+				// calculate total and other value
+				mainBarsData.forEach((value: any) => {
+					value.total = 0;
+					value.values.forEach((item: any) => {
+						value.total += Number(item.percentage);
+					});
+
+					if (100 - Math.ceil(value.total)) {
+						value.values.push({
+							name: 'Other',
+							percentage: 100 - Math.ceil(value.total),
+						});
+					}
+				});
+
+				return { mainBarsData, otherBarsData };
 			}),
 		);
 	}

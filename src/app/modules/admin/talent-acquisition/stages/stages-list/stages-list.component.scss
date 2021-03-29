@@ -2,6 +2,9 @@
 	height: 65px;
 	min-width: 115px;
 	border-radius: 0;
+	&:hover {
+		filter: brightness(95%);
+	}
 }
 .stage-head {
 	width: 34%;
@@ -9,4 +12,8 @@
 	margin-right: -4px;
 	-webkit-transform: skewX(-30deg);
 	transform: skewX(-30deg);
+}
+.active-stage {
+	filter: brightness(95%);
+	font-weight: bold;
 }
