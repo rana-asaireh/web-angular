@@ -3,4 +3,14 @@ export interface Stage {
 	name: string;
 	final_stage?: boolean;
 	total_job_applications?: number;
+	actions?: Action[];
+}
+
+export interface Action {
+	_id?: string;
+	name: string;
+	list: any[];
+	__v: number;
+	createdAt: Date;
+	updatedAt: Date;
 }

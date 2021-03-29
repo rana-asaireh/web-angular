@@ -81,9 +81,18 @@ export class StagesComponent implements OnInit {
 	}
 
 	goToSharedStage(): void {
-		const stage = this.stagesList.find(stageObj => {
-			return stageObj.name === 'Shared';
-		});
+		let stage = null;
+
+		for (const stageObj of this.stagesList) {
+			if (stageObj.actions) {
+				for (const action of stageObj.actions) {
+					if (action.name === 'shared') {
+						stage = stageObj;
+						break;
+					}
+				}
+			}
+		}
 
 		this.activeStage = stage ? stage._id : '';
 		this.getApplicantsList(this.jobId, this.activeStage);
