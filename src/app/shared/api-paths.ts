@@ -244,6 +244,7 @@ export const apiPaths = {
 		applyForJob: environment.apiPath + '/job-applications',
 		changePassword: environment.apiPath + '/job-seeker/change-password',
 		filterJobs: environment.apiPath + '/job-post/published/?',
+		getJobs: `${environment.apiPath}/job-seeker/{jobSeekerId}/history`,
 	},
 	files: {
 		upload: environment.apiPath + '/files/',

@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { JobsService } from '../services/jobs.service';
 
 @Component({
 	selector: 'hyr-my-jobs',
@@ -6,7 +7,7 @@ import { Component, OnInit } from '@angular/core';
 	styleUrls: ['./my-jobs.component.scss'],
 })
 export class MyJobsComponent implements OnInit {
-	constructor() {}
+	constructor(private jobsService: JobsService) {}
 
 	myJobsList = [
 		{ stage: 'shortlisted' },
@@ -16,5 +17,13 @@ export class MyJobsComponent implements OnInit {
 		{ stage: 'under offer' },
 	];
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.loadJobs();
+	}
+
+	loadJobs(): void {
+		this.jobsService.getJobs().subscribe(data => {
+			console.log(data);
+		});
+	}
 }
