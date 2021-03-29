@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Applicant } from '@shared/models/applicant';
 import { Stage } from '@shared/models/stage';
 import { JobsService } from '../services/jobs.service';
 
@@ -10,7 +11,7 @@ import { JobsService } from '../services/jobs.service';
 export class MyJobsComponent implements OnInit {
 	constructor(private jobsService: JobsService) {}
 
-	myJobsList = [];
+	myJobsList: Applicant[] = [];
 	stages: Stage[] = [];
 
 	ngOnInit(): void {

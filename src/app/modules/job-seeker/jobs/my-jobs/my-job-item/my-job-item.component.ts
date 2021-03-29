@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { Applicant, Stage2 } from '@shared/models/applicant';
 import { Stage } from '@shared/models/stage';
 
 @Component({
@@ -9,12 +10,12 @@ import { Stage } from '@shared/models/stage';
 export class MyJobItemComponent implements OnInit {
 	constructor() {}
 
-	@Input() jobItem: any;
+	@Input() jobItem!: Applicant;
 	@Input() stages: Stage[] = [];
 	public isCollapsed = true;
 
 	ngOnInit(): void {
-		this.jobItem.stages = (this.jobItem.stages as Array<any>).reverse();
+		this.jobItem.stages = (this.jobItem.stages as Array<Stage2>).reverse();
 	}
 
 	getActiveStageIndex(): number {
