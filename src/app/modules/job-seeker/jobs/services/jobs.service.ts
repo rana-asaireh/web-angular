@@ -28,4 +28,22 @@ export class JobsService {
 			}),
 		);
 	}
+
+	getTeamFeeds(applicationId: string): Observable<any> {
+		return this.http
+			.get(`${apiPaths.admin.talentAcquisition.teamFeeds.replace('{applicationId}', applicationId)}`)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	getInterview(id: string): Observable<any> {
+		return this.http.get(`${apiPaths.jobSeeker.interview.replace('{id}', id)}`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
 }

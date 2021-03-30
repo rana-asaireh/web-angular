@@ -47,7 +47,7 @@ export class InterviewActionComponent implements OnInit {
 	customDuration!: TextBox<string>;
 	timezones: Timezone[] = [];
 	INTERVIEW_CHANNEL = INTERVIEW_CHANNEL;
-	editMode = false;
+	editMode = true;
 
 	constructor(
 		private usersService: UsersService,

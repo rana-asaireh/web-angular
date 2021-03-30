@@ -16,6 +16,7 @@ import { MyJobSelectedStageComponent } from './my-jobs/my-job-selected-stage/my-
 import { MyJobOfferStageComponent } from './my-jobs/my-job-offer-stage/my-job-offer-stage.component';
 import { MyJobInterviewStageComponent } from './my-jobs/my-job-interview-stage/my-job-interview-stage.component';
 import { EmployerFeedbackComponent } from './my-jobs/employer-feedback/employer-feedback.component';
+import { EmployerCommentsComponent } from './my-jobs/employer-comments/employer-comments.component';
 
 @NgModule({
 	declarations: [
@@ -31,6 +32,7 @@ import { EmployerFeedbackComponent } from './my-jobs/employer-feedback/employer-
 		MyJobOfferStageComponent,
 		MyJobInterviewStageComponent,
 		EmployerFeedbackComponent,
+		EmployerCommentsComponent,
 	],
 	imports: [CommonModule, JobsRoutingModule, SharedModule, NgbNavModule, NgbCollapseModule],
 })

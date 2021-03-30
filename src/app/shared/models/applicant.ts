@@ -99,7 +99,7 @@ export interface Stage2 {
 	stage: any;
 	actions: Action[];
 	comments: any[];
-	by: string;
+	by: any;
 	at: Date;
 }
 

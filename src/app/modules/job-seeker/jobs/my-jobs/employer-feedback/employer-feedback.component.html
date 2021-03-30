@@ -2,7 +2,7 @@
 	<div
 		class="pb-3 border-bottom d-flex flex-column"
 		[ngClass]="isLast ? 'mb-1' : 'mb-3'"
-		*ngFor="let log of jobItem.stages | reverseArray; last as isLast"
+		*ngFor="let log of jobItem.stages; last as isLast"
 	>
 		<span class="fs-13 opacity-2">{{ log.at | date: 'd MMM, y - h:mm a' }}</span>
 		<div *ngIf="log.by; else elseBlock" class="font-weight-bold">

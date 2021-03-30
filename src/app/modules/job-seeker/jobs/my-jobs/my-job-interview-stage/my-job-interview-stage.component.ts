@@ -1,4 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
+import { Applicant } from '@shared/models/applicant';
+import { JobsService } from '../../services/jobs.service';
 
 @Component({
 	selector: 'hyr-my-job-interview-stage',
@@ -6,7 +8,16 @@ import { Component, OnInit } from '@angular/core';
 	styleUrls: ['./my-job-interview-stage.component.scss'],
 })
 export class MyJobInterviewStageComponent implements OnInit {
-	constructor() {}
+	@Input() jobItem!: Applicant;
+	constructor(private jobsService: JobsService) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		console.log(this.jobItem);
+	}
+
+	loadInterview(id: string): void {
+		this.jobsService.getInterview(id).subscribe(data => {
+			console.log(data);
+		});
+	}
 }
