@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
 
+// TODO: prevent services injection to the root
 @Injectable({
 	providedIn: 'root',
 })
