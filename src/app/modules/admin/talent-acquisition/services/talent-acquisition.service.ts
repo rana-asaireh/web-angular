@@ -383,4 +383,13 @@ export class TalentAcquisitionService {
 			}),
 		);
 	}
+
+	getInterviews(jobApplicationId?: string, jobPostId?: string): Observable<any> {
+		const params = [jobApplicationId, jobPostId].filter(param => param).join('&');
+		return this.http.get(`${apiPaths.admin.talentAcquisition.interviews.replace('{id}', '')}? ${params}`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
 }

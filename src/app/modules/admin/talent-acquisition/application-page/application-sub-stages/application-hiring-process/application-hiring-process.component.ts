@@ -29,7 +29,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	) {}
 	ngOnInit(): void {
 		if (this.application) {
-			this.nextStage = this.getNextStage(this.application);
+			this.nextStage = this.getNextStage(this.application, this.stages);
 			const currentStage = this.getCurrentStage(this.application, this.stages);
 			if (currentStage) {
 				this.currentStage = currentStage;
@@ -40,7 +40,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	ngOnChanges(simpleChanges: SimpleChanges): void {
 		if (simpleChanges.application?.currentValue) {
 			if (this.application) {
-				this.nextStage = this.getNextStage(this.application);
+				this.nextStage = this.getNextStage(this.application, this.stages);
 				const currentStage = this.getCurrentStage(this.application, this.stages);
 				if (currentStage) {
 					this.currentStage = currentStage;
@@ -97,12 +97,12 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		});
 	}
 
-	getNextStage(application: Applicant): Stage | null {
-		const currentStageIndex = this.stages.findIndex((stage: Stage) => {
+	getNextStage(application: Applicant, stages: Stage[]): Stage | null {
+		const currentStageIndex = stages.findIndex((stage: Stage) => {
 			return stage._id === application.current_stage.stage._id;
 		});
-		if (currentStageIndex > -1 && this.stages[currentStageIndex + 1]) {
-			return this.stages[currentStageIndex + 1];
+		if (currentStageIndex > -1 && stages[currentStageIndex + 1]) {
+			return stages[currentStageIndex + 1];
 		}
 		return null;
 	}
@@ -130,7 +130,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		if (newCurrentStage) {
 			this.application.current_stage.stage = newCurrentStage;
 		}
-		this.nextStage = this.getNextStage(this.application);
+		this.nextStage = this.getNextStage(this.application, this.stages);
 	}
 
 	isCurrentStageContainsInterviewAction(): boolean {
