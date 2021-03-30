@@ -25,7 +25,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { TalentAcquisitionService } from '../../../../services/talent-acquisition.service';
 import { hoursMinutesSeconds, yearMonthDay } from '@shared/utilities/dates';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { NgbDateStruct } from '@ng-bootstrap/ng-bootstrap';
+import { NgbDate } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
 	selector: 'hyr-interview-action-from',
@@ -59,6 +59,8 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	INTERVIEW_CHANNEL = INTERVIEW_CHANNEL;
 	editMode = false;
 	fullNamePipe: FullNamePipe;
+	selectedDates: { [key: string]: (NgbDate & { slots: string[] }) | null } = {};
+	lastSelectedDate!: NgbDate & { slots: string[] };
 
 	constructor(
 		private usersService: UsersService,
@@ -348,5 +350,30 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 
 	enableInterviewEditMode(): void {
 		this.editMode = true;
+	}
+
+	onDateSelection(date: NgbDate): void {
+		this.lastSelectedDate = {
+			...date,
+			slots: ['test'],
+			after: date.after,
+			before: date.before,
+			equals: date.equals,
+		};
+		if (this.selectedDates[`${date.day}-${date.month}-${date.year}`]) {
+			this.selectedDates[`${date.day}-${date.month}-${date.year}`] = null;
+		} else {
+			this.selectedDates[`${date.day}-${date.month}-${date.year}`] = {
+				...date,
+				slots: ['test'],
+				after: date.after,
+				before: date.before,
+				equals: date.equals,
+			};
+		}
+	}
+
+	isDaySelected(date: any): boolean {
+		return !!this.selectedDates[`${date.day}-${date.month}-${date.year}`];
 	}
 }
