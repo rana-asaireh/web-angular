@@ -18,6 +18,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { Applicant } from '@shared/models/applicant';
 import { TimezonesService } from '@shared/services/timezones/timezones.service';
 import { Timezone } from '@shared/models/timezones';
+import { TalentAcquisitionService } from '../../../../services/talent-acquisition.service';
 @Component({
 	selector: 'hyr-interview-action-from',
 	templateUrl: './interview-action-from.component.html',
@@ -46,23 +47,35 @@ export class InterviewActionComponent implements OnInit {
 	customDuration!: TextBox<string>;
 	timezones: Timezone[] = [];
 	INTERVIEW_CHANNEL = INTERVIEW_CHANNEL;
+	editMode = false;
 
 	constructor(
 		private usersService: UsersService,
 		private evaluationFormsService: EvaluationFormService,
 		private inputsGeneratorService: InputsGeneratorService,
 		private timezonesService: TimezonesService,
+		private talentAcquisitionService: TalentAcquisitionService,
 	) {}
 
 	ngOnInit(): void {
-		combineLatest([this.loadInterviewers(), this.loadEvaluationForms(), this.loadTimeZones()]).subscribe(
-			([adminsList, evaluationFormsList, timezones]) => {
-				this.adminsList = adminsList;
-				this.evaluationFormsList = evaluationFormsList;
-				this.timezones = timezones;
-				this.prepareInterViewForm();
-			},
-		);
+		this.loadInterviews(this.application).subscribe((interviews: any) => {
+			if (interviews.length) {
+			} else {
+				// if we do not have any interview, then show setup interview form
+				combineLatest([this.loadInterviewers(), this.loadEvaluationForms(), this.loadTimeZones()]).subscribe(
+					([adminsList, evaluationFormsList, timezones]) => {
+						this.adminsList = adminsList;
+						this.evaluationFormsList = evaluationFormsList;
+						this.timezones = timezones;
+						this.prepareInterViewForm();
+					},
+				);
+			}
+		});
+	}
+
+	loadInterviews(application: Applicant): Observable<any> {
+		return this.talentAcquisitionService.getInterviews(application._id);
 	}
 
 	prepareInterViewForm(): void {
