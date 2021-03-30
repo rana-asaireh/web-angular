@@ -25,9 +25,11 @@ export class MyJobItemComponent implements OnInit {
 	}
 
 	isStage(actionName: string): boolean {
-		for (const action of this.jobItem.current_stage.stage.actions) {
-			if (actionName === action.name) {
-				return true;
+		if (this.jobItem.current_stage.stage.actions) {
+			for (const action of this.jobItem.current_stage.stage.actions) {
+				if (actionName === action.name) {
+					return true;
+				}
 			}
 		}
 		return false;

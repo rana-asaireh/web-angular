@@ -113,7 +113,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		// return !!actions.find((act: Action) => act.name === action);
 	}
 
-	isInterviewActionVisible(nextStageActions?: Action[]): boolean {
+	isInterviewActionVisible(nextStageActions?: any[]): boolean {
 		// this should check for interview action in the next stage, if so show it here
 		return !!(nextStageActions || []).find((action: Action) => action.name === ACTIONS.INTERVIEW);
 	}
