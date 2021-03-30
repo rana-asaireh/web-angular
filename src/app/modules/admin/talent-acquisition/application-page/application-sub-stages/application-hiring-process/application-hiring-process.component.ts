@@ -157,13 +157,17 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					job_application: this.application._id,
 					type: formValue.interviewTimeType,
 					interviewers: formValue.interviewers,
+					passCode: formValue.interviewPassCode,
+					link: formValue.interviewIdk,
 					slots: [
 						{
 							type: formValue.interviewChannel,
 							duration: formValue.interviewDuration,
 							time: new Date(yearMonthDay(formValue.date) + ' ' + hoursMinutesSeconds(formValue.time)),
-
 							timezone: formValue.timeZone,
+							// TODO: change this to what backend built
+							online_meetings: [{ link: formValue.interviewId }],
+							evaluation_form: formValue.evaluationForms,
 						},
 					],
 				})
