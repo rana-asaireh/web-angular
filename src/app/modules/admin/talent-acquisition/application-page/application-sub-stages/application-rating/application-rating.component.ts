@@ -6,7 +6,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 	styleUrls: ['./application-rating.component.scss'],
 })
 export class ApplicationRatingComponent implements OnInit {
-	@Input() fields!: any;
+	@Input() profileFields!: any;
 	@Output() ratingSubmitted = new EventEmitter();
 
 	constructor() {}

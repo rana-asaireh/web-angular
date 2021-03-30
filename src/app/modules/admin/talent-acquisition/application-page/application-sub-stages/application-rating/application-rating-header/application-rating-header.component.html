@@ -3,16 +3,17 @@
 		<hyr-rating [rate]="total" class="fs-20"></hyr-rating>
 		<span class="font-weight-bold">{{ 'talent_acquisition.grade' | translate: { total: total } }}</span>
 		<span class="text-body-color">{{
-			'talent_acquisition.hiring_team_reviews' | translate: { reviews: fields.ratings.length }
+			'talent_acquisition.hiring_team_reviews' | translate: { reviews: profileFields.ratings.length }
 		}}</span>
 	</div>
 	<div class="col-9">
 		<div class="row">
-			<hyr-reivews-bar [stars]="5" [rate]="ratio[4]" class="col-4 mb-4"></hyr-reivews-bar>
-			<hyr-reivews-bar [stars]="4" [rate]="ratio[3]" class="col-4 mb-4"></hyr-reivews-bar>
-			<hyr-reivews-bar [stars]="3" [rate]="ratio[2]" class="col-4 mb-4"></hyr-reivews-bar>
-			<hyr-reivews-bar [stars]="2" [rate]="ratio[1]" class="col-4 mb-4"></hyr-reivews-bar>
-			<hyr-reivews-bar [stars]="1" [rate]="ratio[0]" class="col-4 mb-4"></hyr-reivews-bar>
+			<hyr-reviews-bar
+				*ngFor="let item of ratio; let index = index"
+				[stars]="5 - index"
+				[rate]="ratio[4 - index]"
+				class="col-4 mb-4"
+			></hyr-reviews-bar>
 		</div>
 	</div>
 </div>

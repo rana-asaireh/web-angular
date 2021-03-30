@@ -1,6 +1,6 @@
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { FormGroup, FormBuilder, FormControl } from '@angular/forms';
-import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 
@@ -10,7 +10,6 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 	styleUrls: ['./rating-review-form.component.scss'],
 })
 export class RatingReviewFormComponent implements OnInit {
-	@Input() fields!: any;
 	@Output() ratingSubmitted = new EventEmitter();
 
 	formGroup = new FormGroup({});
@@ -18,9 +17,7 @@ export class RatingReviewFormComponent implements OnInit {
 	comment: InputBase<string> = new TextArea({
 		key: 'comment',
 		value: '',
-		type: 'text',
 		label: '',
-		placeholder: '',
 		validation: {
 			required: true,
 		},

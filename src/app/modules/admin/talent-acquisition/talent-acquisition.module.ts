@@ -33,7 +33,6 @@ import { ApplicantMainInfoComponent } from './components/applicant-main-info/app
 import { CandidateHistoryModalComponent } from './stages/action-modals/candidate-history-modal/candidate-history-modal.component';
 import { CandidateHistoryItemComponent } from './stages/action-modals/candidate-history-modal/candidate-history-item/candidate-history-item.component';
 import { ApplicationRatingHeaderComponent } from './application-page/application-sub-stages/application-rating/application-rating-header/application-rating-header.component';
-import { ReivewsBarComponent } from './application-page/application-sub-stages/application-rating/application-rating-header/reivews-bar/reivews-bar.component';
 import { ApplicationRatingReviewsComponent } from './application-page/application-sub-stages/application-rating/application-rating-reviews/application-rating-reviews.component';
 import { RatingReviewComponent } from './application-page/application-sub-stages/application-rating/application-rating-reviews/rating-review/rating-review.component';
 import { RatingReviewFormComponent } from './application-page/application-sub-stages/application-rating/application-rating-reviews/rating-review-form/rating-review-form.component';
@@ -41,6 +40,7 @@ import { ApplicantsTopBarComponent } from './components/applicants-top-bar/appli
 import { UploadCandidateCvModalComponent } from './components/upload-candidate-cv-modal/upload-candidate-cv-modal.component';
 import { ApplicantAnalysisComponent } from './applicant-analysis/applicant-analysis.component';
 import { BulkFeedbackModalComponent } from './components/bulk-feedback-modal/bulk-feedback-modal.component';
+import { ReviewsBarComponent } from './application-page/application-sub-stages/application-rating/application-rating-header/reviews-bar/reviews-bar.component';
 
 @NgModule({
 	declarations: [
@@ -71,7 +71,7 @@ import { BulkFeedbackModalComponent } from './components/bulk-feedback-modal/bul
 		CandidateHistoryModalComponent,
 		CandidateHistoryItemComponent,
 		ApplicationRatingHeaderComponent,
-		ReivewsBarComponent,
+		ReviewsBarComponent,
 		ApplicationRatingReviewsComponent,
 		RatingReviewComponent,
 		RatingReviewFormComponent,

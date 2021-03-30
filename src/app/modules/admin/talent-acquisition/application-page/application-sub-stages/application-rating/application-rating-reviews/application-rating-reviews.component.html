@@ -1,8 +1,11 @@
 <div class="row flex-column bg-white p-3 text-capitalize">
-	<hyr-rating-review *ngFor="let review of fields.ratings" class="mt-4" [fields]="review"></hyr-rating-review>
+	<hyr-rating-review
+		*ngFor="let review of profileFields.ratings"
+		class="mt-4"
+		[profileFields]="review"
+	></hyr-rating-review>
 	<hyr-rating-review-form
 		class="border-top mt-4 pt-4"
-		[fields]="fields"
 		(ratingSubmitted)="ratingSubmit($event)"
 	></hyr-rating-review-form>
 </div>

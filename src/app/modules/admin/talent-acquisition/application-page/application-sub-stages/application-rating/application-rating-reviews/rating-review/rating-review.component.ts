@@ -7,7 +7,7 @@ import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants';
 	styleUrls: ['./rating-review.component.scss'],
 })
 export class RatingReviewComponent implements OnInit {
-	@Input() fields: any;
+	@Input() profileFields: any;
 	DEFAULT_USER_LOGO_CLASS = DEFAULT_USER_LOGO_CLASS;
 
 	constructor() {}

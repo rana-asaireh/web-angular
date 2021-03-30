@@ -9,7 +9,7 @@ import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 	styleUrls: ['./application-rating-reviews.component.scss'],
 })
 export class ApplicationRatingReviewsComponent implements OnInit {
-	@Input() fields!: any;
+	@Input() profileFields!: any;
 	@Output() ratingSubmitted = new EventEmitter();
 
 	constructor(private ratingService: ApplicationRatingService, private toastService: ToastService) {}
@@ -17,7 +17,7 @@ export class ApplicationRatingReviewsComponent implements OnInit {
 	ngOnInit(): void {}
 
 	ratingSubmit(event: any): void {
-		this.ratingService.submitRating(this.fields._id, event).subscribe((result: any) => {
+		this.ratingService.submitRating(this.profileFields._id, event).subscribe((result: any) => {
 			this.ratingSubmitted.emit(result);
 			this.toastService.show('talent_acquisition.rating_submit_success', {
 				classname: 'bg-success text-light',

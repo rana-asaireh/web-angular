@@ -8,7 +8,7 @@ import { Profile } from '@shared/models/profile.model';
 	styleUrls: ['./application-sub-stages.component.scss'],
 })
 export class ApplicationSubStagesComponent implements OnInit {
-	@Input() fields!: Profile;
+	@Input() profileFields!: Profile;
 	@Input() application!: Applicant;
 	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
 	activeTab = 'profile';

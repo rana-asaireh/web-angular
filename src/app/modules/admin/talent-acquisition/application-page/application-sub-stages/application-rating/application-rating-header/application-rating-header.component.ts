@@ -1,12 +1,13 @@
-import { Component, Input, OnChanges } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, OnChanges } from '@angular/core';
 
 @Component({
 	selector: 'hyr-application-rating-header',
 	templateUrl: './application-rating-header.component.html',
 	styleUrls: ['./application-rating-header.component.scss'],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ApplicationRatingHeaderComponent implements OnChanges {
-	@Input() fields!: any;
+	@Input() profileFields!: any;
 	total = 0;
 	ratings = [0, 0, 0, 0, 0];
 	ratio = [0, 0, 0, 0, 0];
@@ -20,13 +21,15 @@ export class ApplicationRatingHeaderComponent implements OnChanges {
 		this.total = 0;
 		this.ratio.fill(0);
 		this.ratings.fill(0);
-		this.fields.ratings.forEach((rating: any) => {
+		this.profileFields.ratings.forEach((rating: any) => {
 			this.total += rating.rating;
+			// aggregate ratings in an array of index = rating stars, value = ratings number
 			this.ratings[rating.rating - 1] += 1;
 		});
 		this.ratings.map((rating: any, index: number) => {
-			this.ratio[index] = (rating * 100) / this.fields.ratings.length;
+			// calculate rating ratio according to the total number of ratings
+			this.ratio[index] = (rating * 100) / this.profileFields.ratings.length;
 		});
-		this.total = this.total / this.fields.ratings.length;
+		this.total = this.total / this.profileFields.ratings.length;
 	}
 }
