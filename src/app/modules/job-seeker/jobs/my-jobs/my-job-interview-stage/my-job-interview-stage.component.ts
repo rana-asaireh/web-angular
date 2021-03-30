@@ -13,6 +13,7 @@ export class MyJobInterviewStageComponent implements OnInit {
 
 	ngOnInit(): void {
 		console.log(this.jobItem);
+		this.loadInterview('60632efb10984b08c95f5d27');
 	}
 
 	loadInterview(id: string): void {

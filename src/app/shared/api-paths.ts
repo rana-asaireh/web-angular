@@ -249,7 +249,7 @@ export const apiPaths = {
 		changePassword: environment.apiPath + '/job-seeker/change-password',
 		filterJobs: environment.apiPath + '/job-post/published/?',
 		getJobs: `${environment.apiPath}/job-seeker/{jobSeekerId}/history`,
-		interview: `${environment.apiPath}/interviews/{id}`,
+		interview: `${environment.apiPath}/interviews`,
 	},
 	files: {
 		upload: environment.apiPath + '/files/',

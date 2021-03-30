@@ -19,7 +19,6 @@ export class EmployerCommentsComponent implements OnInit {
 
 	loadTeamFeeds(applicationId: string): void {
 		this.jobsService.getTeamFeeds(applicationId).subscribe(data => {
-			console.log(data);
 			this.feeds = data;
 		});
 	}

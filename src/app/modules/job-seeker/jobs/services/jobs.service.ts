@@ -40,7 +40,8 @@ export class JobsService {
 	}
 
 	getInterview(id: string): Observable<any> {
-		return this.http.get(`${apiPaths.jobSeeker.interview.replace('{id}', id)}`).pipe(
+		console.log(id);
+		return this.http.get(`${apiPaths.jobSeeker.interview}`).pipe(
 			map((data: any) => {
 				return data;
 			}),
