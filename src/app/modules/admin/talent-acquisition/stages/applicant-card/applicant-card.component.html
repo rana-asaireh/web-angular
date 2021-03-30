@@ -1,8 +1,13 @@
 <div class="row no-gutters mb-2 bg-white primary-radius light-shadow">
 	<div class="page-head px-3 py-2">
-		<hyr-form-input [input]="selectApplicant" [form]="formGroup"></hyr-form-input>
+		<hyr-form-input
+			[input]="selectApplicant"
+			[form]="formGroup"
+			(checkboxUpdated)="applicantToggled.emit(applicantData)"
+		></hyr-form-input>
 		<div class="d-flex flex-row align-items-center">
 			<hyr-applicant-actions-list
+				[actions]="actions"
 				[applicantData]="applicantData"
 				(tagsAdded)="concatenateTags($event)"
 			></hyr-applicant-actions-list>
@@ -11,7 +16,10 @@
 	</div>
 
 	<div class="row no-gutters w-100 mt-4">
-		<div class="col-md-5 d-flex p-3">
+		<div
+			class="col-md-5 d-flex p-3 outline-none cursor-pointer"
+			routerLink="/admin/talent-acquisition/application-details/{{ applicantData._id }}"
+		>
 			<hyr-applicant-main-info
 				[applicationDate]="applicantData.createdAt"
 				[jobSeekerData]="applicantData.jobseeker"
@@ -19,7 +27,7 @@
 			</hyr-applicant-main-info>
 		</div>
 		<div class="col-md-7 d-flex justify-content-md-end p-3">
-			<div class="d-flex flex-column col-md-5">
+			<div class="d-flex flex-column col-md-5" *ngIf="applicantData?.jobseeker?.skills?.length">
 				<span class="text-black fs-14 font-weight-bold">{{ 'talent_acquisition.skills' | translate }}</span>
 				<div *ngFor="let field of applicantData?.jobseeker?.skills" class="mb-1 fs-12">
 					<hyr-skill-item height="5px" [field]="field"></hyr-skill-item>
@@ -46,6 +54,7 @@
 					class="primary-radius primary-border d-flex flex-column align-items-center justify-content-center bg-white p-3 mx-md-1"
 				>
 					<h6 class="fs-14 text-black">{{ applicantData.jobseeker?.highest_education?.job_post }}</h6>
+					<h6 class="fs-14 text-black" *ngIf="!applicantData.jobseeker?.highest_education?.job_post">-</h6>
 					<span *ngIf="!applicantData.jobseeker?.highest_education?.job_post"></span>
 					<span class="fs-13">{{ 'talent_acquisition.highest_education' | translate }}</span>
 				</div>
@@ -64,7 +73,8 @@
 					class="primary-radius primary-border d-flex flex-column align-items-center justify-content-center bg-white p-3 mx-md-1"
 				>
 					<h6 class="fs-14 text-black">
-						{{ defaultCurrency }} {{ applicantData.jobseeker?.expected_monthly_salary }}
+						<span *ngIf="applicantData.jobseeker?.expected_monthly_salary"> {{ defaultCurrency }} </span>
+						{{ applicantData.jobseeker?.expected_monthly_salary }}
 					</h6>
 					<span *ngIf="!applicantData.jobseeker?.expected_monthly_salary">-</span>
 					<span class="fs-13">{{ 'talent_acquisition.salary_expectations' | translate }}</span>
@@ -80,7 +90,7 @@
 				</div>
 			</div>
 		</div>
-		<div class="d-flex py-3 px-2">
+		<div class="d-flex py-3 px-2 flex-wrap">
 			<hyr-tags-content
 				[tags]="applicantData.jobseeker.tags"
 				[enableRemove]="true"
@@ -97,5 +107,9 @@
 
 <!--Add tag modal-->
 <ng-template #addTagModal>
-	<hyr-tags-modal (closeModal)="closeModal()" (submitTags)="concatenateTags($event)"></hyr-tags-modal>
+	<hyr-candidate-tags-modal
+		[isDisabled]="isTagSubmitButtonDisabled"
+		(closeModal)="closeModal()"
+		(submitTags)="concatenateTags($event)"
+	></hyr-candidate-tags-modal>
 </ng-template>

@@ -328,4 +328,5 @@ export interface Profile {
 	job_seeker_sequential_id: number;
 	summary: string;
 	ratings: ApplicationRating[];
+	total_rating?: number;
 }

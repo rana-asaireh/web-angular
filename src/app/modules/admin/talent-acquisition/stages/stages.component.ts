@@ -3,10 +3,16 @@ import { Stage } from '@shared/models/stage';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap } from '@angular/router';
-import { getPaginationInitials } from '@shared/constants';
+import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { Applicants } from '@shared/models/applicant';
+import { Applicant, Applicants } from '@shared/models/applicant';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TranslateService } from '@ngx-translate/core';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { PermissionsService } from '../services/permissions.service';
+import { Admin } from '@shared/models/admin.model';
+import { APPLICATION_STAGES } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-stages',
@@ -18,23 +24,46 @@ export class StagesComponent implements OnInit {
 		private talentAcquisitionService: TalentAcquisitionService,
 		private route: ActivatedRoute,
 		private websiteSettingsService: WebsiteSettingsService,
+		private toastService: ToastService,
+		private translateService: TranslateService,
+		public modalService: NgbModal,
+		private permissionsService: PermissionsService,
 	) {}
 
 	stagesList: Stage[] = [];
+	actions: string[] = [];
 	applicantsList!: Applicants;
 	jobId = '';
+	jobRecruiters: Admin[] = [];
 	formGroup: FormGroup = new FormGroup({});
 	pagination: Pagination = getPaginationInitials();
-	activeStage: string | undefined;
+	activeStage: Stage = { _id: '', name: APPLICATION_STAGES.APPLICATION, total_job_applications: 0 };
 	defaultCurrency = '';
+	selectedApplicantsIds: string[] = [];
 
 	ngOnInit(): void {
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			this.jobId = params.get('jobId') as string;
+			this.loadJobRecruiters(this.jobId);
 			this.getStagesList(this.jobId);
-			this.getApplicantsList(this.jobId);
 		});
 		this.getWebsiteSettings();
+	}
+
+	loadJobRecruiters(jobId: string): void {
+		this.talentAcquisitionService.getJobPostById(jobId).subscribe(data => {
+			this.jobRecruiters = data.basic_details.recruiters;
+			/* here job recruiters are passed to the service to avoid reloading the job post each time the check is needed
+			   the recruiters are used to make sure that when the admin is a hiring manager and a recruiter, the admin is given
+			   access correctly */
+			if (!this.permissionsService.hasAccessToAllStages(this.jobRecruiters)) {
+				// this means this is the hiring manager of the job
+				// show only the download cv action
+				this.actions.push('show_applicant_cv');
+			} else {
+				this.actions = [];
+			}
+		});
 	}
 
 	getWebsiteSettings(): void {
@@ -46,12 +75,62 @@ export class StagesComponent implements OnInit {
 	getStagesList(jobId: string): void {
 		this.talentAcquisitionService.getStagesList(jobId).subscribe((data: Stage[]) => {
 			this.stagesList = data;
+			if (!this.permissionsService.hasAccessToAllStages(this.jobRecruiters)) {
+				// this means this is the hiring manager of the job so show only the shared stage
+				this.goToSharedStage();
+			} else {
+				this.getApplicantsList(this.jobId);
+			}
 		});
 	}
 
+	goToSharedStage(): void {
+		const stage = this.getStage('shared');
+		if (stage) {
+			this.activeStage = stage;
+			this.getApplicantsList(this.jobId, this.activeStage._id);
+		}
+	}
+
+	getStage(actionName: string): Stage | null {
+		for (const stageObj of this.stagesList) {
+			if (stageObj.actions) {
+				for (const action of stageObj.actions) {
+					if (action.name === actionName) {
+						return stageObj;
+					}
+				}
+			}
+		}
+		return null;
+	}
+
+	isSharedStage(stage: Stage): boolean {
+		if (stage.actions) {
+			for (const action of stage.actions) {
+				if (action.name === 'shared') {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
 	stageSelected(stage: Stage): void {
-		this.activeStage = stage._id;
-		this.getApplicantsList(this.jobId, this.activeStage);
+		if (!this.permissionsService.hasAccessToAllStages(this.jobRecruiters) && !this.isSharedStage(stage)) {
+			// this means this is the hiring manager of the job so show only the shared stage
+			this.toastService.show(
+				this.translateService.instant('talent_acquisition.not_allowed_to_access_this_stage'),
+				{
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				},
+			);
+			return;
+		}
+		this.selectedApplicantsIds = [];
+		this.activeStage = stage;
+		this.getApplicantsList(this.jobId, this.activeStage._id);
 	}
 
 	getApplicantsList(jobId: string, stageId: string = '', page: number = 1): void {
@@ -71,7 +150,72 @@ export class StagesComponent implements OnInit {
 
 	changePage(page: any): void {
 		this.setPagination(page, this.pagination.collectionSize, this.pagination.pageSize);
-		this.getApplicantsList(this.jobId, this.activeStage, page);
+		this.getApplicantsList(this.jobId, this.activeStage._id, page);
+	}
+
+	cvUploaded(formData: any): void {
+		if (this.jobId) {
+			formData.cvs = [
+				{
+					file: formData.cv,
+					default: true,
+				},
+			];
+
+			const candidateCvData = {
+				jobseeker: formData,
+				job_post: this.jobId,
+			};
+
+			this.talentAcquisitionService.uploadCandidateCV(candidateCvData).subscribe(() => {
+				this.toastService.show(
+					this.translateService.instant('talent_acquisition.new_job_seeker_has_been_created'),
+					{
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
+
+				this.closeModal();
+			});
+		}
+	}
+
+	closeModal(): void {
+		this.modalService.dismissAll();
+	}
+
+	applicantToggled(applicantData: Applicant): void {
+		const selectedApplicationIndex = this.selectedApplicantsIds.findIndex((id: string) => {
+			return applicantData._id === id;
+		});
+
+		if (selectedApplicationIndex < 0) {
+			this.selectedApplicantsIds.push(applicantData._id);
+		} else {
+			this.selectedApplicantsIds.splice(selectedApplicationIndex, 1);
+		}
+	}
+
+	bulkFeedbackSubmitted($event: any): void {
+		const bulkFeedbackData = {
+			from: $event.range?.from,
+			to: $event.range?.to,
+			application_stage: $event?.selectedStage.stage,
+		};
+
+		this.closeModal();
+
+		this.talentAcquisitionService.submitBulkFeedback(bulkFeedbackData).subscribe(() => {
+			this.toastService.show(this.translateService.instant('talent_acquisition.candidate_s_moved_successfully'), {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+
+			// refresh the stages
+			this.getStagesList(this.jobId);
+			this.getApplicantsList(this.jobId, this.activeStage._id);
+		});
 	}
 
 	filterApplicationList(formGroupValue: any): void {
@@ -280,7 +424,7 @@ export class StagesComponent implements OnInit {
 			.join('&');
 
 		this.talentAcquisitionService
-			.getApplicantsList(this.jobId, this.activeStage, 1, paramArray)
+			.getApplicantsList(this.jobId, this.activeStage._id, 1, paramArray)
 			.subscribe((data: any) => {
 				this.applicantsList = data as Applicants;
 				this.setPagination(1, data.totalDocs, data.limit);

@@ -1,6 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { FilesService } from '@shared/services/files.service';
 import { downloadFile } from '@shared/utilities/download-file';
-import { ProfileService } from '../../../services/profile.service';
 
 @Component({
 	selector: 'hyr-preview-link',
@@ -13,11 +13,11 @@ export class PreviewLinkComponent implements OnInit {
 		name: '',
 		link: '',
 	};
-	constructor(private profileService: ProfileService) {}
+	constructor(private filesService: FilesService) {}
 
 	ngOnInit(): void {}
 	getCertificate(): void {
-		this.profileService.getFile(this.fileName).subscribe(res => {
+		this.filesService.getFile(this.fileName).subscribe(res => {
 			downloadFile(this.fileName, res);
 		});
 	}

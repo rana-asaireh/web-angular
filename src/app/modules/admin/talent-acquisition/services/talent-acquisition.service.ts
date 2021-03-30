@@ -5,6 +5,7 @@ import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { Stage } from '@shared/models/stage';
 import { Applicant, Applicants } from '@shared/models/applicant';
+import { Profile } from '@shared/models/profile.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -13,6 +14,11 @@ export class TalentAcquisitionService {
 	constructor(private http: HttpClient) {}
 
 	optionsList: any[] = [];
+	MORE_ANALYSIS = {
+		REVIEWED_STAGES: 'Applications Received By Stage',
+		SUCCESS_RATIO: 'Success Ratio',
+		DAYS_TO_HIRE: 'Days To Hire',
+	};
 
 	/**
 	 * get stages list
@@ -167,12 +173,17 @@ export class TalentAcquisitionService {
 	}
 
 	// fill options list of drop down
-	fillDropDownOption(listArray: any): any {
+	// we need to return it as promise to wait the the drop schema before init values
+	fillDropDownOption(listArray: any): Promise<any> {
 		this.optionsList = [];
-		return listArray.map((item: any) => {
-			this.optionsList.push({
-				id: item._id,
-				name: item.job_seeker,
+		return new Promise(resolve => {
+			listArray.map((item: any, index: number) => {
+				this.optionsList.push({
+					id: index,
+					key: item._id,
+					value: item.job_seeker || item.name,
+				});
+				resolve(this.optionsList);
 			});
 		});
 	}
@@ -225,6 +236,14 @@ export class TalentAcquisitionService {
 			);
 	}
 
+	submitBulkFeedback(bulkFeedbackData: any): Observable<any> {
+		return this.http.put(apiPaths.admin.talentAcquisition.bulkFeedBack, bulkFeedbackData).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
 	/**
 	 * get all jobs [published & expired]
 	 * @return Observable
@@ -236,12 +255,25 @@ export class TalentAcquisitionService {
 			}),
 		);
 	}
+
 	/**
 	 * get candidate history
 	 * @return Observable
 	 */
 	getCandidateHistory(jobSeekerId: string): Observable<any> {
 		return this.http.get(`${apiPaths.admin.talentAcquisition.candidateHistory.replace('{id}', jobSeekerId)}`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	/**
+	 * upload and register new candidate to job post
+	 * @return Observable
+	 */
+	uploadCandidateCV(cvFormData: any): Observable<any> {
+		return this.http.post(`${apiPaths.admin.talentAcquisition.uploadCandidateCV}`, cvFormData).pipe(
 			map((data: any) => {
 				return data;
 			}),
@@ -260,6 +292,80 @@ export class TalentAcquisitionService {
 		return this.http.get(`${apiPaths.admin.jobPosting.getItem.replace('{job_post_id}', id)}`).pipe(
 			map((data: any) => {
 				return data;
+			}),
+		);
+	}
+
+	getTeamFeeds(applicationId: string): Observable<any> {
+		return this.http
+			.get(`${apiPaths.admin.talentAcquisition.teamFeeds.replace('{applicationId}', applicationId)}`)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	getApplicantProfile(id: string): Observable<Profile> {
+		return this.http.get(`${apiPaths.admin.talentAcquisition.applicantProfile.replace('{id}', id)}`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	// post a comment in team feeds
+	postComment(applicationId: string, comment: string): Observable<any> {
+		return this.http
+			.post(apiPaths.admin.talentAcquisition.postAComment.replace('{applicationId}', applicationId), { comment })
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	getProcessLogs(id: string): Observable<any> {
+		return this.http.get(`${apiPaths.admin.talentAcquisition.processLogs.replace('{id}', id)}`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	getApplicantAnalysis(jobId: string): Observable<any> {
+		const otherBars = [
+			this.MORE_ANALYSIS.REVIEWED_STAGES,
+			this.MORE_ANALYSIS.SUCCESS_RATIO,
+			this.MORE_ANALYSIS.DAYS_TO_HIRE,
+		];
+
+		return this.http.get(`${apiPaths.admin.talentAcquisition.getApplicantAnalysis.replace('{id}', jobId)}`).pipe(
+			map((data: any) => {
+				const otherBarsData = data.filter((item: any) => {
+					return otherBars.includes(item.name);
+				});
+
+				const mainBarsData = data.filter((item: any) => {
+					return !otherBars.includes(item.name);
+				});
+
+				// calculate total and other value
+				mainBarsData.forEach((value: any) => {
+					value.total = 0;
+					value.values.forEach((item: any) => {
+						value.total += Number(item.percentage);
+					});
+
+					if (100 - Math.ceil(value.total)) {
+						value.values.push({
+							name: 'Other',
+							percentage: 100 - Math.ceil(value.total),
+						});
+					}
+				});
+
+				return { mainBarsData, otherBarsData };
 			}),
 		);
 	}

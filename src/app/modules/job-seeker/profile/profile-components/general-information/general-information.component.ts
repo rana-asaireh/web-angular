@@ -1,11 +1,11 @@
 import { GeneralInformationModalComponent } from './general-information-modal/general-information-modal.component';
 import { ProfileBaseComponent } from '../profile-base/profile-base.component';
-import { ProfileService } from '../../services/profile.service';
 import { Component, OnInit, OnChanges } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { WorkExperience } from '@shared/models/profile.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { downloadFile } from '@shared/utilities/download-file';
+import { FilesService } from '@shared/services/files.service';
 
 @Component({
 	selector: 'hyr-general-information',
@@ -35,7 +35,7 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 	currentWorkExperience: WorkExperience | undefined;
 	profileImage: any;
 
-	constructor(private profileService: ProfileService, private sanitizer: DomSanitizer, modalService: NgbModal) {
+	constructor(private sanitizer: DomSanitizer, modalService: NgbModal, private filesService: FilesService) {
 		super(modalService);
 	}
 	ngOnChanges(): void {
@@ -53,7 +53,7 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 
 	getProfileImage(): void {
 		if (this.fields?.profile_picture) {
-			this.profileService.getFile(this.fields?.profile_picture).subscribe(res => {
+			this.filesService.getFile(this.fields?.profile_picture).subscribe(res => {
 				const objectURL = URL.createObjectURL(res);
 				this.profileImage = this.sanitizer.bypassSecurityTrustUrl(objectURL);
 			});
@@ -61,7 +61,7 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 	}
 	getCv(): void {
 		if (this.fields && this.fields.cvs && this.fields.cvs.find(item => item.default)) {
-			this.profileService.getFile(this.fields.cvs.find(item => item.default).file).subscribe(res => {
+			this.filesService.getFile(this.fields.cvs.find(item => item.default).file).subscribe(res => {
 				downloadFile(this.fields?.cvs.find(item => item.default)?.file, res);
 			});
 		}

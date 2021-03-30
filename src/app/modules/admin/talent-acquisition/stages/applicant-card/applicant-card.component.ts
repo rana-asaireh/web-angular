@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -22,6 +22,8 @@ export class ApplicantCardComponent implements OnInit {
 	@Input() applicantData!: Applicant;
 	@Input() defaultCurrency = '';
 	@Input() formGroup: FormGroup = new FormGroup({});
+	@Input() actions: string[] = [];
+	@Output() applicantToggled = new EventEmitter();
 	@ViewChild('addTagModal') addTagModal: any;
 	selectApplicant = new Checkbox({
 		key: 'selectApplicant',
@@ -32,6 +34,7 @@ export class ApplicantCardComponent implements OnInit {
 			classes: 'text-headings fs-14',
 		},
 	});
+	isTagSubmitButtonDisabled = false;
 
 	ngOnInit(): void {
 		this.formGroup.addControl('selectApplicant', this.inputsGenerator.generateFormControl(this.selectApplicant));
@@ -60,7 +63,8 @@ export class ApplicantCardComponent implements OnInit {
 	}
 
 	concatenateTags($event: any): void {
-		const tags = $event?.tags.map((tag: any) => {
+		this.isTagSubmitButtonDisabled = true;
+		const tags = $event?.tags?.map((tag: any) => {
 			return {
 				name: tag.label,
 			};
@@ -71,14 +75,22 @@ export class ApplicantCardComponent implements OnInit {
 				name: tag.name,
 			};
 		});
-		this.submitTags([...oldTags, ...tags]);
+
+		const newTags = tags ? [...tags] : [];
+		this.submitTags([...oldTags, ...newTags]);
 	}
 
 	submitTags(tags: any): void {
-		this.talentAcquisitionService.submitTags(this.applicantData._id, tags).subscribe((data: any) => {
-			this.formatTags(data.tags);
-			this.closeModal();
-		});
+		this.talentAcquisitionService.submitTags(this.applicantData._id, tags).subscribe(
+			(data: any) => {
+				this.formatTags(data);
+				this.isTagSubmitButtonDisabled = false;
+				this.closeModal();
+			},
+			() => {
+				this.isTagSubmitButtonDisabled = false;
+			},
+		);
 	}
 
 	closeModal(): void {

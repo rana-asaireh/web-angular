@@ -1,0 +1,13 @@
+<div class="position-relative">
+	<div class="stairs-chart-overlay h-100 w-100 position-absolute"></div>
+	<div class="d-flex flex-column justify-content-center align-items-center">
+		<div
+			class="bg-primary text-center text-white my-1 primary-radius py-2"
+			[ngStyle]="{ width: 100 - i * 10 + '%' }"
+			*ngFor="let item of analysisItem.values; index as i"
+		>
+			{{ item.count }} {{ item.total_application }} {{ item.name }}
+			<span *ngIf="item.percentage">({{ item.percentage | number: '1.2-2' }}%)</span>
+		</div>
+	</div>
+</div>
