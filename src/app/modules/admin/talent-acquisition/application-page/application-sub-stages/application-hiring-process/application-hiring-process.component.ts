@@ -1,11 +1,11 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
-import { FormGroup } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Action, Applicant } from '@shared/models/applicant';
+import { InterviewGETModel } from '@shared/models/interview.model';
 import { Stage } from '@shared/models/stage';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { hoursMinutesSeconds, yearMonthDay } from '@shared/utilities/dates';
+import { Observable } from 'rxjs';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 
 @Component({
@@ -19,8 +19,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
 	nextStage: Stage | null = null;
 	ACTIONS = ACTIONS;
-	interviewForm: FormGroup = new FormGroup({});
 	currentStage!: Stage;
+	interviewsList: InterviewGETModel[] = [];
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -34,6 +34,13 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			if (currentStage) {
 				this.currentStage = currentStage;
 			}
+
+			if (this.isCurrentStageContainsInterviewAction() && !this.interviewsList.length) {
+				// here we need to load interviews list
+				this.loadInterviews(this.application).subscribe((interviews: any) => {
+					this.interviewsList = interviews;
+				});
+			}
 		}
 	}
 
@@ -45,8 +52,18 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				if (currentStage) {
 					this.currentStage = currentStage;
 				}
+				if (this.isCurrentStageContainsInterviewAction() && !this.interviewsList.length) {
+					// here we need to load interviews list
+					this.loadInterviews(this.application).subscribe((interviews: any) => {
+						this.interviewsList = interviews;
+					});
+				}
 			}
 		}
+	}
+
+	loadInterviews(application: Applicant): Observable<InterviewGETModel> {
+		return this.talentAcquisitionService.getInterviews(application._id);
 	}
 
 	moveToShortList(): void {
@@ -146,40 +163,5 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		return stages.find(stage => {
 			return stage._id === application.current_stage.stage._id;
 		});
-	}
-
-	inviteToInterview(): void {
-		this.interviewForm.markAllAsTouched();
-		if (this.interviewForm.valid) {
-			const formValue = this.interviewForm.value;
-			this.talentAcquisitionService
-				.inviteCandidate({
-					job_application: this.application._id,
-					type: formValue.interviewTimeType,
-					interviewers: formValue.interviewers,
-					passCode: formValue.interviewPassCode,
-					link: formValue.interviewIdk,
-					slots: [
-						{
-							type: formValue.interviewChannel,
-							duration: formValue.interviewDuration,
-							time: new Date(yearMonthDay(formValue.date) + ' ' + hoursMinutesSeconds(formValue.time)),
-							timezone: formValue.timeZone,
-							// TODO: change this to what backend built
-							online_meetings: [{ link: formValue.interviewId }],
-							evaluation_form: formValue.evaluationForms,
-						},
-					],
-				})
-				.subscribe(() => {
-					this.toastService.show(
-						this.translateService.instant('talent_acquisition.invitation_to_interview_sent'),
-						{
-							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						},
-					);
-				});
-		}
 	}
 }

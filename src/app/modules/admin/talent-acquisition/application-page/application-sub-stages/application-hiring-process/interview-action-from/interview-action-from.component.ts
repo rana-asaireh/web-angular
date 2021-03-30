@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -7,7 +7,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { TimePicker } from '@shared/components/form-inputs/components/time-picker/time-picker';
 import { InputBase } from '@shared/components/form-inputs/input-base';
-import { FIXED_ROLES, INTERVIEW_CHANNEL, INTERVIEW_TIME_TYPE } from '@shared/constants';
+import { FIXED_ROLES, INTERVIEW_CHANNEL, INTERVIEW_TIME_TYPE, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { AdminsList } from '@shared/models/admin.model';
 import { EvaluationForms } from '@shared/models/evaluation-forms.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
@@ -18,15 +18,25 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { Applicant } from '@shared/models/applicant';
 import { TimezonesService } from '@shared/services/timezones/timezones.service';
 import { Timezone } from '@shared/models/timezones';
+import { Interview, InterviewGETModel } from '@shared/models/interview.model';
+import { User } from '@shared/models/user.model';
+import { formatDate } from '@angular/common';
+import { TranslateService } from '@ngx-translate/core';
 import { TalentAcquisitionService } from '../../../../services/talent-acquisition.service';
+import { hoursMinutesSeconds, yearMonthDay } from '@shared/utilities/dates';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { NgbDateStruct } from '@ng-bootstrap/ng-bootstrap';
+
 @Component({
 	selector: 'hyr-interview-action-from',
 	templateUrl: './interview-action-from.component.html',
 	styleUrls: ['./interview-action-from.component.scss'],
 })
-export class InterviewActionComponent implements OnInit {
+export class InterviewActionComponent implements OnInit, OnChanges {
 	@Input() application!: Applicant;
-	@Input() form: FormGroup = new FormGroup({});
+	@Input() interviewsList: InterviewGETModel[] = [];
+	interviewForm: FormGroup = new FormGroup({});
+
 	INTERVIEW_DURATIONS_CUSTOM = 'custom';
 	interviewDurations: any = [15, 30, 45, 60, this.INTERVIEW_DURATIONS_CUSTOM];
 	adminsList!: AdminsList;
@@ -48,34 +58,39 @@ export class InterviewActionComponent implements OnInit {
 	timezones: Timezone[] = [];
 	INTERVIEW_CHANNEL = INTERVIEW_CHANNEL;
 	editMode = false;
+	fullNamePipe: FullNamePipe;
 
 	constructor(
 		private usersService: UsersService,
 		private evaluationFormsService: EvaluationFormService,
 		private inputsGeneratorService: InputsGeneratorService,
 		private timezonesService: TimezonesService,
+		private translateService: TranslateService,
 		private talentAcquisitionService: TalentAcquisitionService,
-	) {}
-
-	ngOnInit(): void {
-		this.loadInterviews(this.application).subscribe((interviews: any) => {
-			if (interviews.length) {
-			} else {
-				// if we do not have any interview, then show setup interview form
-				combineLatest([this.loadInterviewers(), this.loadEvaluationForms(), this.loadTimeZones()]).subscribe(
-					([adminsList, evaluationFormsList, timezones]) => {
-						this.adminsList = adminsList;
-						this.evaluationFormsList = evaluationFormsList;
-						this.timezones = timezones;
-						this.prepareInterViewForm();
-					},
-				);
-			}
-		});
+		private toastService: ToastService,
+	) {
+		this.fullNamePipe = new FullNamePipe();
 	}
 
-	loadInterviews(application: Applicant): Observable<any> {
-		return this.talentAcquisitionService.getInterviews(application._id);
+	ngOnInit(): void {
+		if (!this.interviewsList.length) {
+			// if we do not have any interview, then show setup interview form
+			this.editMode = true;
+			combineLatest([this.loadInterviewers(), this.loadEvaluationForms(), this.loadTimeZones()]).subscribe(
+				([adminsList, evaluationFormsList, timezones]) => {
+					this.adminsList = adminsList;
+					this.evaluationFormsList = evaluationFormsList;
+					this.timezones = timezones;
+					this.prepareInterViewForm();
+				},
+			);
+		}
+	}
+
+	ngOnChanges(simpleChanges: SimpleChanges): void {
+		if (simpleChanges.interviewsList?.currentValue?.length) {
+			this.editMode = false;
+		}
 	}
 
 	prepareInterViewForm(): void {
@@ -187,31 +202,54 @@ export class InterviewActionComponent implements OnInit {
 				min: 1,
 			},
 		});
-		this.form.addControl(
+		this.interviewForm.addControl(
 			this.interviewersDropdown.key,
 			this.inputsGeneratorService.generateFormControl(this.interviewersDropdown),
 		);
-		this.form.addControl(
+		this.interviewForm.addControl(
 			this.interviewChannel.key,
 			this.inputsGeneratorService.generateFormControl(this.interviewChannel),
 		);
-		this.form.addControl(this.interviewId.key, this.inputsGeneratorService.generateFormControl(this.interviewId));
-		this.form.addControl(
+		this.interviewForm.addControl(
+			this.interviewId.key,
+			this.inputsGeneratorService.generateFormControl(this.interviewId),
+		);
+		this.interviewForm.addControl(
 			this.interviewPassCode.key,
 			this.inputsGeneratorService.generateFormControl(this.interviewPassCode),
 		);
-		this.form.addControl(
+		this.interviewForm.addControl(
 			this.evaluationFormsDropdown.key,
 			this.inputsGeneratorService.generateFormControl(this.evaluationFormsDropdown),
 		);
-		this.form.addControl('interviewDuration', new FormControl(''));
+		this.interviewForm.addControl('interviewDuration', new FormControl(''));
 		// simulate selecting fixed time interview
-		this.form.addControl('interviewTimeType', new FormControl(INTERVIEW_TIME_TYPE.FIXED));
+		this.interviewForm.addControl('interviewTimeType', new FormControl(INTERVIEW_TIME_TYPE.FIXED));
 		this.interviewTimeTypeClicked();
 	}
 
 	loadInterviewers(): Observable<any> {
 		return this.usersService.getAdminWithRole(FIXED_ROLES.interviewer.key);
+	}
+
+	getInterviewDescription(interview: Interview): string {
+		return `${this.fullNamePipe.transform(interview.created_by as User)} setup a${
+			interview.type === INTERVIEW_CHANNEL.FACE_TO_FACE
+				? ' ' + INTERVIEW_CHANNEL.FACE_TO_FACE
+				: 'n ' + INTERVIEW_CHANNEL.ONLINE
+		} interview at ${this.getInterviewTimeString(interview)}`;
+	}
+
+	getInterviewTimeString(interview: Interview): string {
+		return interview.slots
+			.map(slot => {
+				return formatDate(
+					slot.time,
+					'd MMM, y - h:m:sa',
+					this.translateService.currentLang || this.translateService.langs[0],
+				);
+			})
+			.join(',');
 	}
 
 	loadEvaluationForms(): Observable<any> {
@@ -223,38 +261,38 @@ export class InterviewActionComponent implements OnInit {
 	}
 
 	interviewTimeTypeClicked(): void {
-		if (this.form.value.interviewTimeType === INTERVIEW_TIME_TYPE.FIXED) {
+		if (this.interviewForm.value.interviewTimeType === INTERVIEW_TIME_TYPE.FIXED) {
 			// here we have to add some inputs for fix time interview
-			this.form.addControl(this.date.key, this.inputsGeneratorService.generateFormControl(this.date));
-			this.form.addControl(
+			this.interviewForm.addControl(this.date.key, this.inputsGeneratorService.generateFormControl(this.date));
+			this.interviewForm.addControl(
 				this.timeZoneDropdown.key,
 				this.inputsGeneratorService.generateFormControl(this.timeZoneDropdown),
 			);
-			this.form.addControl(this.time.key, this.inputsGeneratorService.generateFormControl(this.time));
+			this.interviewForm.addControl(this.time.key, this.inputsGeneratorService.generateFormControl(this.time));
 		} else {
-			this.form.removeControl(this.date.key);
-			this.form.removeControl(this.timeZoneDropdown.key);
-			this.form.removeControl(this.time.key);
+			this.interviewForm.removeControl(this.date.key);
+			this.interviewForm.removeControl(this.timeZoneDropdown.key);
+			this.interviewForm.removeControl(this.time.key);
 		}
 	}
 
 	interviewChannelUpdated($event: any): void {
 		if ($event.value === INTERVIEW_CHANNEL.FACE_TO_FACE) {
 			// here we need to addressDetails input
-			this.form.removeControl(this.interviewId.key);
-			this.form.removeControl(this.interviewPassCode.key);
-			this.form.addControl(
+			this.interviewForm.removeControl(this.interviewId.key);
+			this.interviewForm.removeControl(this.interviewPassCode.key);
+			this.interviewForm.addControl(
 				this.addressDetails.key,
 				this.inputsGeneratorService.generateFormControl(this.addressDetails),
 			);
 		} else {
 			// here we need to remove addressDetails input if it exist
-			this.form.removeControl(this.addressDetails.key);
-			this.form.addControl(
+			this.interviewForm.removeControl(this.addressDetails.key);
+			this.interviewForm.addControl(
 				this.interviewId.key,
 				this.inputsGeneratorService.generateFormControl(this.interviewId),
 			);
-			this.form.addControl(
+			this.interviewForm.addControl(
 				this.interviewPassCode.key,
 				this.inputsGeneratorService.generateFormControl(this.interviewPassCode),
 			);
@@ -263,13 +301,52 @@ export class InterviewActionComponent implements OnInit {
 	interviewDurationsClicked($event: any): void {
 		if ($event.srcElement?.value === this.INTERVIEW_DURATIONS_CUSTOM) {
 			// here we need to custom duration input
-			this.form.addControl(
+			this.interviewForm.addControl(
 				this.customDuration.key,
 				this.inputsGeneratorService.generateFormControl(this.customDuration),
 			);
 		} else {
 			// here we need to remove customDuration input if it exist
-			this.form.removeControl(this.customDuration.key);
+			this.interviewForm.removeControl(this.customDuration.key);
 		}
+	}
+
+	inviteToInterview(): void {
+		this.interviewForm.markAllAsTouched();
+		if (this.interviewForm.valid) {
+			const formValue = this.interviewForm.value;
+			this.talentAcquisitionService
+				.inviteCandidate({
+					job_application: this.application._id,
+					type: formValue.interviewTimeType,
+					interviewers: formValue.interviewers,
+					passCode: formValue.interviewPassCode,
+					link: formValue.interviewIdk,
+					slots: [
+						{
+							type: formValue.interviewChannel,
+							duration: formValue.interviewDuration,
+							time: new Date(yearMonthDay(formValue.date) + ' ' + hoursMinutesSeconds(formValue.time)),
+							timezone: formValue.timeZone,
+							// TODO: change this to what backend built
+							online_meetings: [{ link: formValue.interviewId }],
+							evaluation_form: formValue.evaluationForms,
+						},
+					],
+				})
+				.subscribe(() => {
+					this.toastService.show(
+						this.translateService.instant('talent_acquisition.invitation_to_interview_sent'),
+						{
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						},
+					);
+				});
+		}
+	}
+
+	enableInterviewEditMode(): void {
+		this.editMode = true;
 	}
 }

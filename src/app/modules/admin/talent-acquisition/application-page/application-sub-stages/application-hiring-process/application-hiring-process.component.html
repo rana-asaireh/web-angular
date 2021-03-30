@@ -1,12 +1,12 @@
 <div class="bg-white">
 	<hyr-interview-action-from
 		[application]="application"
-		[form]="interviewForm"
+		[interviewsList]="interviewsList"
 		*ngIf="isCurrentStageContainsInterviewAction()"
 	></hyr-interview-action-from>
 
 	<div class="p-4">
-		<div class="col-12">
+		<div class="d-flex col-md-6 justify-content-end">
 			<hyr-button
 				*ngIf="nextStage"
 				type="button"
@@ -31,14 +31,7 @@
 				*ngIf="isInterviewActionVisible(nextStage?.actions)"
 			>
 			</hyr-button>
-			<hyr-button
-				type="button"
-				classes="btn-primary mr-3"
-				label="talent_acquisition.invite_to_interview"
-				(clicked)="inviteToInterview()"
-				*ngIf="isCurrentStageContainsInterviewAction()"
-			>
-			</hyr-button>
+
 			<hyr-button
 				type="button"
 				classes="btn btn-outline-primary"
