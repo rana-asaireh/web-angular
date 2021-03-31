@@ -3,10 +3,12 @@
 		[application]="application"
 		[interviewsList]="interviewsList"
 		*ngIf="isCurrentStageContainsInterviewAction()"
+		#interviewActionFormComponentReference
+		(refreshApplicant)="refreshApplicant.emit({})"
 	></hyr-interview-action-from>
 
 	<div class="p-4">
-		<div class="d-flex col-md-6 justify-content-end">
+		<div class="d-flex justify-content-end">
 			<hyr-button
 				*ngIf="nextStage"
 				type="button"
@@ -29,6 +31,25 @@
 				label="talent_acquisition.move_to_interview"
 				(clicked)="moveToInterview()"
 				*ngIf="isInterviewActionVisible(nextStage?.actions)"
+			>
+			</hyr-button>
+
+			<hyr-button
+				type="submit"
+				classes="btn-primary mr-3"
+				*ngIf="interviewActionFormComponentReference"
+				(clicked)="
+					interviewActionFormComponentReference.interviewsList.length &&
+					!interviewActionFormComponentReference.editMode
+						? interviewActionFormComponentReference.enableInterviewEditMode()
+						: interviewActionFormComponentReference.inviteToInterview()
+				"
+				[label]="
+					interviewActionFormComponentReference.interviewsList.length &&
+					!interviewActionFormComponentReference.editMode
+						? 'talent_acquisition.reschedule_interview'
+						: 'talent_acquisition.invite_candidate'
+				"
 			>
 			</hyr-button>
 
