@@ -481,4 +481,8 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	get selectedDatesLength(): number {
 		return Object.keys(this.selectedDates).length;
 	}
+
+	getInterviewersList(interview: Interview): string {
+		return interview.interviewers.map(interviewer => this.fullNamePipe.transform(interviewer)).join(',');
+	}
 }
