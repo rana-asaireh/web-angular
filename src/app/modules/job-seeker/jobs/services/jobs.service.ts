@@ -39,9 +39,18 @@ export class JobsService {
 			);
 	}
 
-	getInterview(id: string): Observable<any> {
-		console.log(id);
-		return this.http.get(`${apiPaths.jobSeeker.interview}`).pipe(
+	getInterview(jobPostId: string, jobApplicationId: string): Observable<any> {
+		return this.http
+			.get(`${apiPaths.jobSeeker.interview}?job_post=${jobPostId}&job_application=${jobApplicationId}`)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	acceptOrRejectInterview(interviewId: string, body: any): Observable<any> {
+		return this.http.put(`${apiPaths.jobSeeker.interviewAction.replace('{id}', interviewId)}`, body).pipe(
 			map((data: any) => {
 				return data;
 			}),

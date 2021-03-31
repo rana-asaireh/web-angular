@@ -1,24 +1,157 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { Applicant } from '@shared/models/applicant';
 import { JobsService } from '../../services/jobs.service';
+import { Interview, Slot } from '@shared/models/interview.model';
+import { TranslateService } from '@ngx-translate/core';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { FormGroup } from '@angular/forms';
+import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { Radio } from '@shared/components/form-inputs/components/radio/radio';
+import { DatePipe } from '@angular/common';
 
 @Component({
 	selector: 'hyr-my-job-interview-stage',
 	templateUrl: './my-job-interview-stage.component.html',
 	styleUrls: ['./my-job-interview-stage.component.scss'],
+	providers: [DatePipe],
 })
 export class MyJobInterviewStageComponent implements OnInit {
 	@Input() jobItem!: Applicant;
-	constructor(private jobsService: JobsService) {}
+	interview!: Interview;
+	interviewEndTime!: Date;
+	@ViewChild('reasonForRejection') reasonForRejection: any;
+	reasonForm: FormGroup = new FormGroup({});
+	slotForm: FormGroup = new FormGroup({});
+	reason = new TextArea({
+		key: 'reason',
+		label: '',
+		validation: { required: true },
+		config: {
+			rows: 7,
+		},
+	});
+	slots: Slot[] = [];
+	slotsRadio!: Radio;
+	selectedSlotId = '';
+
+	constructor(
+		private jobsService: JobsService,
+		private translate: TranslateService,
+		private toastService: ToastService,
+		private inputsGeneratorService: InputsGeneratorService,
+		private modalService: NgbModal,
+		private datePipe: DatePipe,
+	) {}
 
 	ngOnInit(): void {
-		console.log(this.jobItem);
-		this.loadInterview('60632efb10984b08c95f5d27');
+		this.reasonForm.addControl('reason', this.inputsGeneratorService.generateFormControl(this.reason));
+		this.loadInterview(this.jobItem.job_post._id, this.jobItem._id);
 	}
 
-	loadInterview(id: string): void {
-		this.jobsService.getInterview(id).subscribe(data => {
-			console.log(data);
+	loadInterview(jobPostId: string, jobApplicationId: string): void {
+		this.jobsService.getInterview(jobPostId, jobApplicationId).subscribe(data => {
+			this.interview = data[data.length - 1]; // check this **************
+			this.interviewEndTime = new Date(this.interview.interview.details.time);
+			this.interviewEndTime.setMinutes(
+				this.interviewEndTime.getMinutes() + this.interview.interview.details.duration,
+			);
+			this.slots = this.interview.interview.slots;
+			if (this.interview.interview.type === 'calender') {
+				this.slotsRadio = new Radio({
+					key: 'slotsRadio',
+					value: false,
+					label: '',
+					config: {
+						values: this.slots.map((slot: Slot) => {
+							return { value: slot._id, label: this.formatSlotTime(slot) };
+						}),
+						vertical: true,
+					},
+					validation: { required: true },
+				});
+				this.slotForm.addControl(
+					'slotsRadio',
+					this.inputsGeneratorService.generateFormControl(this.slotsRadio),
+				);
+			}
 		});
+	}
+
+	formatSlotTime(slot: Slot): string {
+		const startTime = this.datePipe.transform(slot.time, 'h:mm a');
+		const endTimeDateObj = new Date(slot.time);
+		endTimeDateObj.setMinutes(endTimeDateObj.getMinutes() + slot.duration);
+		const endTime = this.datePipe.transform(endTimeDateObj, 'h:mm a');
+		const date = this.datePipe.transform(endTimeDateObj, 'd MMM, y');
+		let str = '';
+		if (startTime && endTime && date) {
+			str = `${startTime} - ${endTime} (${slot.timezone}) ${date}`;
+		}
+
+		return str;
+	}
+
+	acceptOrRejectInterview(action: string, selectedSlot: string, reason: string): void {
+		let body = {};
+		if (selectedSlot === '') {
+			body = { action, reason };
+		} else {
+			body = { action, selected_slot: selectedSlot, reason };
+		}
+
+		this.jobsService.acceptOrRejectInterview(this.interview._id, body).subscribe(data => {
+			if (data) {
+				const msg =
+					action === 'accept'
+						? 'job_seeker.interview_accepted_successfully'
+						: 'job_seeker.interview_rejected_successfully';
+				this.toastService.show(this.translate.instant(msg), {
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+				this.loadInterview(this.jobItem.job_post._id, this.jobItem._id);
+			}
+		});
+	}
+
+	acceptInterview(): void {
+		const modalReference = this.modalService.open(ModalComponent, {
+			ariaLabelledBy: 'modal-basic-title',
+			centered: true,
+		});
+		modalReference.componentInstance.header = this.translate.instant(
+			'job_seeker.accept_interview_confirmation_title',
+		);
+		modalReference.componentInstance.body = this.translate.instant('job_seeker.accept_interview_confirmation_body');
+		modalReference.result
+			.then(() => {
+				// accept interview
+				if (this.interview.interview.type === 'fixed') {
+					this.acceptOrRejectInterview('accept', this.interview.interview.slots[0]._id, '');
+				} else {
+					this.acceptOrRejectInterview('accept', this.slotForm.value.slotsRadio, '');
+				}
+			})
+			.catch(() => {});
+	}
+
+	rejectInterview(): void {
+		this.reasonForm.reset();
+		this.modalService
+			.open(this.reasonForRejection, { ariaLabelledBy: 'modal-basic-title', centered: true })
+			.result.then(
+				() => {
+					this.acceptOrRejectInterview('reject', '', this.reasonForm.value.reason);
+				},
+				() => {},
+			);
+	}
+
+	slotSelected(event: any): void {
+		this.selectedSlotId = event.value;
 	}
 }

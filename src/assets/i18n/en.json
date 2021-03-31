@@ -583,7 +583,17 @@
 		"confirm_new_password": "Confirm New Password",
 		"password_changed_successfully": "Password Changed Successfully",
 		"change_password": "Change Password",
-		"applied": "Applied"
+		"applied": "Applied",
+		"interview_accepted_successfully": "Interview Accepted Successfully",
+		"interview_rejected_successfully": "Interview Rejected Successfully",
+		"reason_for_rejection_title": "Reason For Rejection",
+		"save": "Save",
+		"you_have_accepted_this_interview": "You have accepted this interview",
+		"you_have_rejected_this_interview": "You have rejected this interview",
+		"pending_recruiter_action": "pending recruiter's action",
+		"accept_interview_confirmation_title": "Accept Interview",
+		"accept_interview_confirmation_body": "Are you sure you want to accept this interview?",
+		"select_time_slot": "Select your preferred time slot"
 	},
 	"others": {
 		"submit": "Submit",
