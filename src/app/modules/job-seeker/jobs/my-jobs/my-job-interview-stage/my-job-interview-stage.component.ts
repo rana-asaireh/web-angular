@@ -36,7 +36,7 @@ export class MyJobInterviewStageComponent implements OnInit {
 	});
 	slots: Slot[] = [];
 	slotsRadio!: Radio;
-	selectedSlotId = '';
+	selectedSlot = '';
 
 	constructor(
 		private jobsService: JobsService,
@@ -77,6 +77,7 @@ export class MyJobInterviewStageComponent implements OnInit {
 					'slotsRadio',
 					this.inputsGeneratorService.generateFormControl(this.slotsRadio),
 				);
+				this.getSelectedSlot();
 			}
 		});
 	}
@@ -151,7 +152,11 @@ export class MyJobInterviewStageComponent implements OnInit {
 			);
 	}
 
-	slotSelected(event: any): void {
-		this.selectedSlotId = event.value;
+	getSelectedSlot(): void {
+		for (const slot of this.slots) {
+			if (slot.response && slot.response.accepted) {
+				this.selectedSlot = this.formatSlotTime(slot);
+			}
+		}
 	}
 }

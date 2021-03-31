@@ -593,7 +593,8 @@
 		"pending_recruiter_action": "pending recruiter's action",
 		"accept_interview_confirmation_title": "Accept Interview",
 		"accept_interview_confirmation_body": "Are you sure you want to accept this interview?",
-		"select_time_slot": "Select your preferred time slot"
+		"select_time_slot": "Select your preferred time slot",
+		"selected_time_slot": "Selected time slot"
 	},
 	"others": {
 		"submit": "Submit",

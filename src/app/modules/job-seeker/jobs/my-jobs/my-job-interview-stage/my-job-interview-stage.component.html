@@ -15,25 +15,33 @@
 				<span *ngIf="interview.interview.details.type === 'Online'">
 					{{ 'job_seeker.online_video_interview' | translate }}
 				</span>
+				<span
+					*ngIf="interview.interview.details.type === 'Face to Face' && interview.interview.details.address"
+				>
+					{{ interview.interview.details.address }}
+				</span>
 			</li>
 		</ul>
+		<div
+			class="fs-14"
+			*ngIf="
+				interview.interview.type === 'calender' &&
+				interview.interview.details.response &&
+				interview.interview.details.response.accepted
+			"
+		>
+			<span class="mr-1">{{ 'job_seeker.selected_time_slot' | translate }}:</span>
+			{{ selectedSlot }}
+		</div>
 		<div *ngIf="interview.interview.type === 'calender' && !interview.interview.details.response" class="fs-14">
 			<div class="text-headings">{{ 'job_seeker.select_time_slot' | translate }}:</div>
-			<hyr-form-input
-				*ngIf="slotsRadio"
-				[input]="slotsRadio"
-				[form]="slotForm"
-				(radioUpdated)="slotSelected($event)"
-			>
-			</hyr-form-input>
+			<hyr-form-input *ngIf="slotsRadio" [input]="slotsRadio" [form]="slotForm"> </hyr-form-input>
 		</div>
 		<div class="mt-4">
-			<h6>{{ 'job_seeker.employer_feedback' | translate }}</h6>
 			<hyr-employer-feedback [jobItem]="jobItem"></hyr-employer-feedback>
 		</div>
 	</div>
 	<div class="col-md-6 pl-md-5">
-		<h6>{{ 'job_seeker.employer_comments' | translate }}</h6>
 		<hyr-employer-comments [applicationId]="jobItem._id"></hyr-employer-comments>
 	</div>
 	<div *ngIf="!interview.interview.details.response" class="w-100 border-top mt-4 pt-4">

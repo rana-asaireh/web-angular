@@ -15,6 +15,13 @@ export interface Response {
 	updated_at: Date;
 }
 
+export interface SlotResponse {
+	_id: string;
+	accepted: boolean;
+	created_at: Date;
+	updated_at: Date;
+}
+
 export interface InterviewDetails {
 	_id: string;
 	type: string;
@@ -25,6 +32,7 @@ export interface InterviewDetails {
 	evaluation_form: string;
 	created_at: Date;
 	updated_at: Date;
+	address?: string;
 	response?: Response;
 }
 
@@ -38,6 +46,7 @@ export interface Slot {
 	evaluation_form: string;
 	created_at: Date;
 	updated_at: Date;
+	response?: SlotResponse;
 }
 
 export interface Interview {
