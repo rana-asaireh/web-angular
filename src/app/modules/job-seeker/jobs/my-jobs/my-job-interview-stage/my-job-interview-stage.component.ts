@@ -1,7 +1,7 @@
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { Applicant } from '@shared/models/applicant';
 import { JobsService } from '../../services/jobs.service';
-import { Interview, Slot } from '@shared/models/interview.model';
+import { InterviewGETModel, Slot } from '@shared/models/interview.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
@@ -21,7 +21,7 @@ import { DatePipe } from '@angular/common';
 })
 export class MyJobInterviewStageComponent implements OnInit {
 	@Input() jobItem!: Applicant;
-	interview!: Interview;
+	interview!: InterviewGETModel;
 	interviewEndTime!: Date;
 	@ViewChild('reasonForRejection') reasonForRejection: any;
 	reasonForm: FormGroup = new FormGroup({});

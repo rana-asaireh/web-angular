@@ -1,26 +1,4 @@
-export interface Jobseeker {
-	_id: string;
-	first_name: string;
-	last_name: string;
-	country: string;
-	city: string;
-	profile_picture: string;
-	work_experiences: any[];
-}
-
-export interface JobPost {
-	_id: string;
-	title: string;
-	recruiters: string[];
-	recruiters_size: number;
-}
-
-export interface JobApplication {
-	jobseeker: Jobseeker;
-	job_post: JobPost;
-	_id: string;
-	created_at: Date;
-}
+import { Applicant } from './applicant';
 
 export interface OnlineMeeting {
 	_id: string;
@@ -37,7 +15,7 @@ export interface Response {
 	updated_at: Date;
 }
 
-export interface Details {
+export interface InterviewDetails {
 	_id: string;
 	type: string;
 	duration: number;
@@ -50,36 +28,35 @@ export interface Details {
 	response?: Response;
 }
 
-export interface OnlineMeeting2 {
-	_id: string;
-	link: string;
-	created_at: Date;
-	updated_at: Date;
-}
-
 export interface Slot {
 	_id: string;
 	type: string;
 	duration: number;
 	time: Date;
 	timezone: string;
-	online_meetings: OnlineMeeting2[];
+	online_meetings: OnlineMeeting[];
 	evaluation_form: string;
 	created_at: Date;
 	updated_at: Date;
 }
 
-export interface InterviewObj {
+export interface Interview {
 	_id: string;
 	type: string;
-	details: Details;
+	details: InterviewDetails;
 	slots: Slot[];
-	created_at: Date;
+	created_at: string;
+	created_by: {
+		_id: string;
+		first_name: string;
+		middle_name: string;
+		last_name: string;
+	};
 	interviewers: any[];
 }
 
-export interface Interview {
+export interface InterviewGETModel {
 	_id: string;
-	job_application: JobApplication;
-	interview: InterviewObj;
+	job_application: Applicant;
+	interview: Interview;
 }

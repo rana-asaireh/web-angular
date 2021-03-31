@@ -6,6 +6,7 @@ import { map } from 'rxjs/operators';
 import { Stage } from '@shared/models/stage';
 import { Applicant, Applicants } from '@shared/models/applicant';
 import { Profile } from '@shared/models/profile.model';
+import { InterviewGETModel } from '@shared/models/interview.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -384,9 +385,9 @@ export class TalentAcquisitionService {
 		);
 	}
 
-	getInterviews(jobApplicationId?: string, jobPostId?: string): Observable<any> {
+	getInterviews(jobApplicationId?: string, jobPostId?: string): Observable<InterviewGETModel> {
 		const params = [jobApplicationId, jobPostId].filter(param => param).join('&');
-		return this.http.get(`${apiPaths.admin.talentAcquisition.interviews.replace('{id}', '')}? ${params}`).pipe(
+		return this.http.get(`${apiPaths.admin.talentAcquisition.interviews.replace('{id}', '')}?${params}`).pipe(
 			map((data: any) => {
 				return data;
 			}),
