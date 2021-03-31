@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { SelectedActionFormComponent } from './selected-action-form.component';
+import { SelectedActionFormComponent } from './checklist-with-upload-action-form.component';
 
 describe('SelectedActionFormComponent', () => {
 	let component: SelectedActionFormComponent;

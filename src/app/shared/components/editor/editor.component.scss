@@ -1,0 +1,20 @@
+@import 'src/app/styles/variables';
+
+::ng-deep {
+	.ck .ck-toolbar__items {
+		background-color: $body-bg !important;
+	}
+	.ck-rounded-corners .ck.ck-editor__top .ck-sticky-panel .ck-toolbar {
+		border-color: $body-bg !important;
+	}
+	.ck.ck-editor__main > .ck-editor__editable {
+		border-color: $border-color !important;
+	}
+
+	.height-md {
+		.ck-rounded-corners .ck.ck-editor__main > .ck-editor__editable,
+		.ck.ck-editor__main > .ck-editor__editable.ck-rounded-corners {
+			min-height: 400px;
+		}
+	}
+}

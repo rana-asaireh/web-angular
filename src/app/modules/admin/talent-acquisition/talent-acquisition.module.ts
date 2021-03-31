@@ -37,7 +37,14 @@ import { ApplicantsTopBarComponent } from './components/applicants-top-bar/appli
 import { UploadCandidateCvModalComponent } from './components/upload-candidate-cv-modal/upload-candidate-cv-modal.component';
 import { ApplicantAnalysisComponent } from './applicant-analysis/applicant-analysis.component';
 import { BulkFeedbackModalComponent } from './components/bulk-feedback-modal/bulk-feedback-modal.component';
-import { SelectedActionFormComponent } from './application-page/application-sub-stages/application-hiring-process/selected-action-form/selected-action-form.component';
+import { OfferActionFormComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/offer-action-form.component';
+import { OfferDetailsFormComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/offer-details-form/offer-details-form.component';
+import { CandidateOfferLettersListComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/candidate-offer-letters-list/candidate-offer-letters-list.component';
+import { StatusApprovalsListComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/status-approvals-list/status-approvals-list.component';
+import { SubmittedOfferStatusCardComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/submitted-offer-status-card/submitted-offer-status-card.component';
+import { BoardingActionFormComponent } from './application-page/application-sub-stages/application-hiring-process/boarding-action-form/boarding-action-form.component';
+import { ChecklistWithUploadFormComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-with-upload-action-form.component';
+import { ActionsListPipe } from './application-page/application-sub-stages/application-hiring-process/actions-list.pipe';
 
 @NgModule({
 	declarations: [
@@ -72,7 +79,14 @@ import { SelectedActionFormComponent } from './application-page/application-sub-
 		UploadCandidateCvModalComponent,
 		ApplicantAnalysisComponent,
 		BulkFeedbackModalComponent,
-		SelectedActionFormComponent,
+		ChecklistWithUploadFormComponent,
+		OfferActionFormComponent,
+		OfferDetailsFormComponent,
+		CandidateOfferLettersListComponent,
+		StatusApprovalsListComponent,
+		SubmittedOfferStatusCardComponent,
+		BoardingActionFormComponent,
+		ActionsListPipe,
 	],
 	imports: [
 		CommonModule,

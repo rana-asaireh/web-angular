@@ -108,7 +108,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	isActionsVisible(action: string /* , actions: Action[] */): boolean {
-		return action === ACTIONS.DOCUMENT_UPLOAD;
+		return action === ACTIONS.OFFER;
 		// TODO: this should check for action instead of fixed interview action
 		// return !!actions.find((act: Action) => act.name === action);
 	}

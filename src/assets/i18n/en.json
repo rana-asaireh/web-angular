@@ -996,6 +996,27 @@
         "approved": "Approved",
         "rejected": "Rejected",
         "passport_copy": "Passport Copy",
-        "move_to_under_offer": "Move to under offer"
+        "move_to_under_offer": "Move to under offer",
+        "offer_details": "Offer Details",
+        "function" : "Function",
+        "sub_function": "Sub-Function",
+        "grade": "Grade",
+        "level": "Level",
+        "internal_benchmark": "Internal Benchmark",
+        "salary_structure": "Salary Structure",
+        "generate": "Generate",
+        "submit_for_approvers": "Submit for Approvers",
+        "generate_new_offer_letter": "Generate New Offer",
+        "reason": "Reason",
+        "status_of_approvals": "Status of Approvals",
+        "offer_information": "Offer Inforamtion",
+        "select_offer_letter": "Select Offer Letter",
+        "offer_letter": "Offer Letter",
+        "name_of_issuer": "Name of Issuer",
+        "pending": "Pending",
+        "view_offer_letter": "View Offer Letter",
+        "send_again": "Send Again",
+        "on_boarding": "On Boarding",
+        "rerequest": "Re-request"
 	}
 }

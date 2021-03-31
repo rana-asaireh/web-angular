@@ -154,7 +154,9 @@ export const NOTICE_PERIODS = [
 export const ACTIONS = {
 	INTERVIEW: 'interview',
 	PROFILE_APPROVAL: 'profile_approval',
-	DOCUMENT_UPLOAD: 'document_upload',
+	CHECKLIST_WITH_UPLOAD: 'checklist_with_upload',
+	OFFER: 'offer',
+	BOARDING_LIST: 'boarding_list',
 };
 
 export const INTERVIEW_TIME_TYPE = {

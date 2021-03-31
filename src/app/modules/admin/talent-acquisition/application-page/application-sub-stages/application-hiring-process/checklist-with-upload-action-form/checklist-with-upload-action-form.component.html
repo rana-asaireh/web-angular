@@ -1,0 +1,35 @@
+<div class="d-flex flex-wrap">
+	<div class="w-100 p-4">
+		<div class="d-flex justify-content-between w-100 mb-4" *ngFor="let item of actions.list">
+			<div>
+				<h6 class="mb-0">{{ item.name }}</h6>
+				<span class="fs-13">18 Oct, 2019 - 12:00 PM</span>
+			</div>
+			<div class="d-flex flex-wrap">
+				<hyr-button
+					label="talent_acquisition.reject"
+					classes="btn-sm mx-1 btn-outline-danger"
+					*ngIf="item.details[0]?.document?.path && !item.details[0].response?.by"
+					(clicked)="submitActionOnItem(item, 'reject')"
+				></hyr-button>
+				<hyr-button
+					label="talent_acquisition.approve"
+					(clicked)="submitActionOnItem(item, 'approve')"
+					*ngIf="item.details[0]?.document?.path && !item.details[0].response?.by"
+					classes="btn-sm mx-1 btn-outline-success"
+				></hyr-button>
+				<hyr-button
+					label="talent_acquisition.rerequest"
+					(clicked)="submitActionOnItem(item, 're-request')"
+					*ngIf="!item.details[0]?.document?.path && item.details[0].requested?.by"
+					classes="btn-sm mx-1 btn-outline-primary"
+				></hyr-button>
+				<hyr-button
+					label="talent_acquisition.view"
+					classes="btn-sm mx-1 btn-primary"
+					*ngIf="item.details[0]?.document?.path"
+				></hyr-button>
+			</div>
+		</div>
+	</div>
+</div>

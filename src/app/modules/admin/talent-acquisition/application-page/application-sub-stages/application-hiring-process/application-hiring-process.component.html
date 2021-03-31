@@ -5,9 +5,17 @@
 		*ngIf="isCurrentStageContainsInterviewAction()"
 	></hyr-interview-action-from>
 
-	<hyr-selected-action-form *ngIf="isActionsVisible(ACTIONS.DOCUMENT_UPLOAD)"> </hyr-selected-action-form>
+	<hyr-checklist-with-upload-action-form
+		[actions]="application.current_stage.actions"
+		*ngIf="isActionsVisible(ACTIONS.CHECKLIST_WITH_UPLOAD)"
+	>
+	</hyr-checklist-with-upload-action-form>
 
-	<div class="row p-4">
+	<hyr-offer-action-form *ngIf="isActionsVisible(ACTIONS.OFFER)"> </hyr-offer-action-form>
+
+	<hyr-boarding-action-form *ngIf="isActionsVisible(ACTIONS.BOARDING_LIST)"></hyr-boarding-action-form>
+
+	<div class="row no-gutters p-4">
 		<div class="col-12">
 			<hyr-button
 				*ngIf="nextStage"
