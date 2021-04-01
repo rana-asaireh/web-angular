@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Action, Applicant } from '@shared/models/applicant';
@@ -17,6 +17,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	@Input() application!: Applicant;
 	@Input() stages: Stage[] = [];
 	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
+	@ViewChild('interviewActionFormComponentReference')
+	interviewActionFormComponentReference!: any;
 	nextStage: Stage | null = null;
 	ACTIONS = ACTIONS;
 	currentStage!: Stage;

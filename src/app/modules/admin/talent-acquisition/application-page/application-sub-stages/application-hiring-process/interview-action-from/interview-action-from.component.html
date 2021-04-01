@@ -1,13 +1,41 @@
 <div>
-	<div *ngIf="!editMode">
-		<div *ngFor="let interview of interviewsList" class="border-bottom col-6">
-			<div class="p-4 mx-2">{{ getInterviewDescription(interview.interview) }}</div>
+	<div *ngIf="!editMode" class="bg-body pb-4">
+		<div *ngFor="let interview of interviewsList" class="card w-100 mb-4 p-4">
+			<h6>
+				{{ 'talent_acquisition.interview_details' | translate }}
+			</h6>
+
+			<div class="d-flex w-100 align-content-center">
+				<label class="mr-1"> {{ 'talent_acquisition.interview_date_and_time' | translate }}: </label>
+				<div>
+					{{ getInterviewTimeString(interview.interview) }}
+				</div>
+			</div>
+			<div class="d-flex w-100 align-content-center">
+				<label class="mr-1"> {{ 'talent_acquisition.interviewers' | translate }}: </label>
+				<div>
+					{{ getInterviewersList(interview.interview) }}
+				</div>
+			</div>
+			<div class="d-flex w-100 align-content-center">
+				<label class="mr-1"> {{ 'talent_acquisition.duration' | translate }}: </label>
+				<div>
+					{{ interview.interview.details.duration }}
+				</div>
+			</div>
+			<div class="d-flex w-100 align-content-center">
+				<label class="mr-1"> {{ 'talent_acquisition.type' | translate }}: </label>
+				<div>
+					{{ interview.interview.details.type }}
+				</div>
+			</div>
 		</div>
 	</div>
 	<div
 		[formGroup]="interviewForm"
+		(ngSubmit)="interviewsList.length && !editMode ? enableInterviewEditMode() : inviteToInterview()"
 		*ngIf="interviewTabInitialized && editMode"
-		class="d-flex flex-column align-items-start p-4"
+		class="d-flex flex-column align-items-start p-4 bg-white"
 	>
 		<hyr-form-input
 			[input]="interviewersDropdown"
@@ -38,6 +66,14 @@
 		<div class="col-md-6" *ngIf="interviewForm.get('interviewDuration')?.value === INTERVIEW_DURATIONS_CUSTOM">
 			<hyr-form-input [input]="customDuration" [form]="interviewForm" class="mt-3 col-md-6"></hyr-form-input>
 		</div>
+		<div
+			class="error-messages text-danger fs-11 col-md-6"
+			*ngIf="interviewFormSubmitted && !interviewForm.get('interviewDuration')?.value"
+		>
+			<div class="my-1">
+				{{ 'talent_acquisition.interview_durations' | translate }}
+			</div>
+		</div>
 		<div class="col-md-6 mt-3">
 			<div
 				class="btn-group btn-group-toggle w-100"
@@ -46,7 +82,8 @@
 				formControlName="interviewTimeType"
 			>
 				<label ngbButtonLabel class="btn-outline-primary" *ngFor="let type of interviewTimeType">
-					<input ngbButton type="radio" [value]="type" /> {{ type | translate }}
+					<input ngbButton type="radio" [value]="type" (click)="interviewTimeTypeClicked($event)" />
+					{{ type | translate }}
 				</label>
 			</div>
 			<div class="w-100">
@@ -66,19 +103,49 @@
 							</ng-template>
 						</div>
 						<div class="col-md-6" *ngIf="lastSelectedDate">
-							<div *ngFor="let daySlot of lastSelectedDate.slots">
-								{{ daySlot | json }}
+							<div class="my3 d-flex justify-content-between">
+								<div class="mx-2">
+									{{ fromNgbDateToDate(lastSelectedDate.date) | date: 'd MMM, y' }}
+								</div>
+								<hyr-button
+									classes="btn-primary"
+									type="button"
+									label="talent_acquisition.add"
+									icon="add"
+									(clicked)="addTimeSlot()"
+								>
+								</hyr-button>
 							</div>
+							<div *ngFor="let control of lastSelectedDate.slots.controls; index as i">
+								<div class="d-flex justify-content-between">
+									<hyr-form-input
+										[input]="timeSlotSchema"
+										[form]="getFromGroup(control)"
+									></hyr-form-input>
+									<div *ngIf="lastSelectedDate.slots.controls.length > 1">
+										<hyr-button
+											classes="text-danger mt-4"
+											type="button"
+											icon="delete"
+											(clicked)="removeTimeSlot(i)"
+										>
+										</hyr-button>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div
+						class="error-messages text-danger fs-11"
+						*ngIf="interviewFormSubmitted && !selectedDatesLength"
+					>
+						<div class="my-1">
+							{{ 'talent_acquisition.one_date_should_be_selected_at_least' | translate }}
 						</div>
 					</div>
 				</div>
 				<div *ngIf="interviewForm.get('interviewTimeType')?.value === INTERVIEW_TIME_TYPE.FIXED" class="row">
 					<hyr-form-input [input]="date" [form]="interviewForm" class="mt-3 col-md-12"></hyr-form-input>
-					<hyr-form-input
-						[input]="timeZoneDropdown"
-						[form]="interviewForm"
-						class="mt-3 col-md-6"
-					></hyr-form-input>
 					<hyr-form-input [input]="time" [form]="interviewForm" class="mt-3 col-md-6"></hyr-form-input>
 				</div>
 			</div>
@@ -94,7 +161,7 @@
 			>
 			</hyr-form-input>
 		</div>
-
+		<hyr-form-input [input]="timeZoneDropdown" [form]="interviewForm" class="mt-3 col-md-6"></hyr-form-input>
 		<hyr-form-input
 			[input]="addressDetails"
 			[form]="interviewForm"
@@ -108,18 +175,5 @@
 		</div>
 
 		<hyr-form-input [input]="evaluationFormsDropdown" [form]="interviewForm" class="mt-3 col-md-6"></hyr-form-input>
-	</div>
-	<div class="d-flex justify-content-end mt-3 col-md-6">
-		<hyr-button
-			type="button"
-			classes="btn-primary"
-			[label]="
-				interviewsList.length && !editMode
-					? 'talent_acquisition.reschedule_interview'
-					: 'talent_acquisition.move_to_interview'
-			"
-			(clicked)="interviewsList.length && !editMode ? enableInterviewEditMode() : inviteToInterview()"
-		>
-		</hyr-button>
 	</div>
 </div>

@@ -1009,6 +1009,9 @@
         "new_job_seeker_has_been_created": "New job seeker has been created",
 		"at_stage": "At stage",
 		"funnel_analytics": "Funnel Analytics",
-		"reschedule_interview": "Reschedule Interview"
+		"reschedule_interview": "Reschedule Interview",
+		"one_date_should_be_selected_at_least": "One date should be selected at least",
+		"interview_date_and_time": "Interview date and time",
+		"invite_candidate": "Invite candidate"
 	}
 }
