@@ -28,7 +28,7 @@
 			</ng-template>
 			<div *ngFor="let comment of log.comments">
 				<div class="d-flex flex-column mt-2 ml-3">
-					<span class="text-capitalize font-weight-bold">{{
+					<span class="text-capitalize font-weight-bold" *ngIf="comment.by">{{
 						comment.by.first_name + ' ' + comment.by.last_name
 					}}</span>
 					<span class="fs-13 opacity-2">{{ comment.at | date: 'd MMM, y h:mm a' }}</span>

@@ -1,38 +1,33 @@
-<div class="row no-gutters">
-	<div class="col-md-5">
-		<div class="mt-4">
-			<h6>{{ 'job_seeker.employer_feedback' | translate }}</h6>
-			<div class="p-3 mt-3 bg-body">
-				Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
-				industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and
-				scrambled it to make a type specimen book. It has survived not only five centuries
+<form [formGroup]="form" (ngSubmit)="uploadDocuments()">
+	<div class="row no-gutters" *ngIf="jobItem">
+		<div class="col-md-5">
+			<div class="mt-4">
+				<hyr-employer-feedback [jobItem]="jobItem"></hyr-employer-feedback>
 			</div>
-		</div>
 
-		<ul class="list-unstyled text-headings font-weight-bold fs-16 mt-3">
-			<li class="my-3">{{ 'job_seeker.passport_copy' | translate }}</li>
-			<li class="my-3">{{ 'job_seeker.id_copy' | translate }}</li>
-			<li class="my-3">{{ 'job_seeker.education_certificates' | translate }}</li>
-			<li class="my-3">{{ 'job_seeker.health_certificates' | translate }}</li>
-		</ul>
-	</div>
-	<div class="col-md-6 pl-md-5">
-		<h6>{{ 'job_seeker.employer_comments' | translate }}</h6>
-		<div class="p-3 mt-3 bg-body employer-comments">
-			Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
-			industry's standard dummy text ever since the 1500s, when an unknown printer Lorem Ipsum is simply dummy
-			text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever
-			since the 1500s, when an unknown printer Lorem Ipsum is simply dummy text of the printing and typesetting
-			industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown
-			printer Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
-			industry's standard dummy text ever since the 1500s, when an unknown printer Lorem Ipsum is simply dummy
-			text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever
-			since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen
-			book. It has survived not only five centuries
+			<ul class="list-unstyled text-headings font-weight-bold fs-16 mt-3">
+				<div *ngIf="!showForm || response">
+					<li class="my-3" *ngFor="let document of documentList">
+						{{ document.name }}
+					</li>
+				</div>
+				<div *ngIf="showForm">
+					<li class="my-3" *ngFor="let documentInput of documentInputs">
+						<hyr-form-input [input]="documentInput" [form]="form"> </hyr-form-input>
+					</li>
+				</div>
+			</ul>
+		</div>
+		<div class="col-md-6 pl-md-5">
+			<hyr-employer-comments [applicationId]="jobItem._id"></hyr-employer-comments>
+		</div>
+		<div class="w-100 border-top mt-4 pt-4">
+			<hyr-button
+				[disabled]="!form.valid"
+				classes="mx-3 btn-primary"
+				type="submit"
+				label="job_seeker.upload_documents"
+			></hyr-button>
 		</div>
 	</div>
-	<div class="w-100 border-top mt-4 pt-4">
-		<hyr-button type="button" classes="btn-outline-primary" label="job_seeker.reject_interview"></hyr-button>
-		<hyr-button type="button" classes="mx-3 btn-primary" label="job_seeker.accept_interview"></hyr-button>
-	</div>
-</div>
+</form>

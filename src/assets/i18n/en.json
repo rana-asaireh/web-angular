@@ -594,7 +594,8 @@
 		"accept_interview_confirmation_title": "Accept Interview",
 		"accept_interview_confirmation_body": "Are you sure you want to accept this interview?",
 		"select_time_slot": "Select your preferred time slot",
-		"selected_time_slot": "Selected time slot"
+		"selected_time_slot": "Selected time slot",
+		"upload_documents": "Upload Documents"
 	},
 	"others": {
 		"submit": "Submit",

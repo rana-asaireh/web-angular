@@ -73,6 +73,22 @@ export interface JobSeeker {
 	ratings: any[];
 }
 
+export interface Requested {
+	by: string;
+	at: number;
+}
+
+export interface Detail {
+	requested: Requested;
+}
+
+export interface ListItem {
+	_id: string;
+	name: string;
+	document?: boolean;
+	details: Detail[];
+}
+
 export interface CurrentStage {
 	_id: string;
 	actions: Action[];
@@ -92,6 +108,7 @@ export interface Action {
 			at: string;
 		},
 	];
+	list?: ListItem[];
 }
 
 export interface Stage2 {
