@@ -5,6 +5,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ACTIONS, INTERVIEW_TIME_TYPE, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Action, Applicant } from '@shared/models/applicant';
 import { InterviewGETModel } from '@shared/models/interview.model';
+import { JobPostGETModel } from '@shared/models/job-post.model';
 import { Stage } from '@shared/models/stage';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { hoursMinutesSeconds, yearMonthDay } from '@shared/utilities/dates';
@@ -19,6 +20,7 @@ import { SelectedDates } from './interview-action-from/interview-action-from.com
 })
 export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	@Input() application!: Applicant;
+	@Input() jobPost!: JobPostGETModel;
 	@Input() stages: Stage[] = [];
 	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
 	interviewActionFormComponentReference!: any;
@@ -134,10 +136,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		return null;
 	}
 
-	isActionsVisible(action: string /* , actions: Action[] */): boolean {
-		return action === ACTIONS.INTERVIEW;
-		// TODO: this should check for action instead of fixed interview action
-		// return !!actions.find((act: Action) => act.name === action);
+	isActionsVisible(action: string, actions: Action[]): boolean {
+		return !!actions.find((act: Action) => act.name === action);
 	}
 
 	isInterviewActionVisible(nextStageActions?: Action[]): boolean {
@@ -146,27 +146,20 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	moveToInterview(): void {
-		/* this.talentAcquisitionService.moveCandidateToInterview(this.application._id).subscribe(_ => {
-			this.toastService.show(this.translateService.instant('talent_acquisition.moved_interview_successfully'), {
-				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
-			});
-			this.refreshApplicant.emit({});
-		}); */
 		const newCurrentStage = this.stages.find(stage => stage._id === this.nextStage?._id);
 		if (newCurrentStage) {
 			this.application.current_stage.stage = newCurrentStage;
+			this.currentStage = newCurrentStage;
 		}
 		this.nextStage = this.getNextStage(this.application, this.stages);
+		this.interviewActionFromEditMode = true;
 	}
 
 	isCurrentStageContainsInterviewAction(): boolean {
-		// TODO: remove test code
-		return this.application.current_stage.stage.name === 'Interview';
-		/* const currentStage = this.stages.find(stage => stage._id === this.application.current_stage.stage?._id);
+		const currentStage = this.stages.find(stage => stage._id === this.application.current_stage.stage?._id);
 		return !!currentStage?.actions?.find(action => {
 			return action.name === ACTIONS.INTERVIEW;
-		}); */
+		});
 	}
 
 	getCurrentStage(application: Applicant, stages: Stage[]): Stage | undefined {

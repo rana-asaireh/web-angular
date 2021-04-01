@@ -8,6 +8,12 @@
 		[editMode]="interviewActionFromEditMode"
 	></hyr-interview-action-from>
 
+	<hyr-shared-action
+		[application]="application"
+		[jobPost]="jobPost"
+		*ngIf="isActionsVisible(ACTIONS.SHARED, currentStage.actions)"
+	></hyr-shared-action>
+
 	<div class="p-4">
 		<div class="d-flex justify-content-end">
 			<hyr-button
@@ -20,24 +26,19 @@
 			</hyr-button>
 			<hyr-button
 				type="button"
-				classes="btn-primary mr-3"
-				label="talent_acquisition.share_with_hiring_manager"
-				(clicked)="shareWithHiringManager()"
-				*ngIf="isActionsVisible(ACTIONS.PROFILE_APPROVAL)"
-			>
-			</hyr-button>
-			<hyr-button
-				type="button"
 				classes="btn-outline-primary mr-3"
 				label="talent_acquisition.move_to_interview"
 				(clicked)="moveToInterview()"
 				*ngIf="isInterviewActionVisible(nextStage?.actions)"
 			>
 			</hyr-button>
-
 			<hyr-button
 				type="submit"
 				classes="btn-primary mr-3"
+				*ngIf="
+					isActionsVisible(ACTIONS.INTERVIEW, currentStage.actions) &&
+					!isInterviewActionVisible(nextStage?.actions)
+				"
 				(clicked)="
 					interviewsList.length && !interviewActionFromEditMode
 						? enableInterviewEditMode()
@@ -50,7 +51,6 @@
 				"
 			>
 			</hyr-button>
-
 			<hyr-button
 				type="button"
 				classes="btn btn-outline-primary"

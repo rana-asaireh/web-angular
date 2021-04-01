@@ -12,6 +12,7 @@ export class ApplicationSubStagesComponent implements OnInit {
 	@Input() fields!: Profile;
 	@Input() application!: Applicant;
 	@Input() stages: Stage[] = [];
+	@Input() jobPost!: any;
 
 	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
 	activeTab = 'profile';

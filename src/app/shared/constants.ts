@@ -154,6 +154,7 @@ export const NOTICE_PERIODS = [
 export const ACTIONS = {
 	INTERVIEW: 'interview',
 	PROFILE_APPROVAL: 'profile_approval',
+	SHARED: 'shared',
 };
 export const APPLICATION_STAGES = {
 	APPLICATION: 'Applications',

@@ -997,6 +997,9 @@
 		"reschedule_interview": "Reschedule Interview",
 		"one_date_should_be_selected_at_least": "One date should be selected at least",
 		"interview_date_and_time": "Interview date and time",
-		"invite_candidate": "Invite candidate"
+		"invite_candidate": "Invite candidate",
+		"profile_shared_with_hiring_managers": "profile shared with hiring managers",
+		"on": "on",
+		"by_recruiter": "by recruiter"
 	}
 }
