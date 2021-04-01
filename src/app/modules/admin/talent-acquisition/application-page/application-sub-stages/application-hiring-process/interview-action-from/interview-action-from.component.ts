@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -7,7 +7,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { TimePicker } from '@shared/components/form-inputs/components/time-picker/time-picker';
 import { InputBase } from '@shared/components/form-inputs/input-base';
-import { FIXED_ROLES, INTERVIEW_CHANNEL, INTERVIEW_TIME_TYPE, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { FIXED_ROLES, INTERVIEW_CHANNEL, INTERVIEW_TIME_TYPE } from '@shared/constants';
 import { AdminsList } from '@shared/models/admin.model';
 import { EvaluationForms } from '@shared/models/evaluation-forms.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
@@ -22,10 +22,8 @@ import { Interview, InterviewGETModel } from '@shared/models/interview.model';
 import { User } from '@shared/models/user.model';
 import { formatDate } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
-import { TalentAcquisitionService } from '../../../../services/talent-acquisition.service';
-import { fromNgbDateToDate, hoursMinutesSeconds, yearMonthDay } from '@shared/utilities/dates';
-import { ToastService } from '@shared/services/toast/toast.service';
-import { NgbDate, NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
+import { fromNgbDateToDate } from '@shared/utilities/dates';
+import { NgbDate } from '@ng-bootstrap/ng-bootstrap';
 
 export interface SelectedDates {
 	[key: string]: (NgbDate & { slots: FormArray }) | null;
@@ -42,9 +40,10 @@ export interface LastSelectedDate {
 export class InterviewActionComponent implements OnInit, OnChanges {
 	@Input() application!: Applicant;
 	@Input() interviewsList: InterviewGETModel[] = [];
-	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
-
-	interviewForm: FormGroup = new FormGroup({});
+	@Input() interviewForm: FormGroup = new FormGroup({});
+	@Input() editMode = false;
+	@Input() interviewFormSubmitted = false;
+	@Input() selectedDates: SelectedDates = {};
 	INTERVIEW_DURATIONS_CUSTOM = 'custom';
 	interviewDurations: any = [15, 30, 45, 60, this.INTERVIEW_DURATIONS_CUSTOM];
 	adminsList!: AdminsList;
@@ -65,9 +64,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	customDuration!: TextBox<string>;
 	timezones: Timezone[] = [];
 	INTERVIEW_CHANNEL = INTERVIEW_CHANNEL;
-	editMode = false;
 	fullNamePipe: FullNamePipe;
-	selectedDates: SelectedDates = {};
 	lastSelectedDate!: LastSelectedDate | null;
 	timeSlotSchema = new TimePicker({
 		key: 'time',
@@ -81,7 +78,6 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		},
 	});
 	fromNgbDateToDate = fromNgbDateToDate;
-	interviewFormSubmitted = false;
 
 	constructor(
 		private usersService: UsersService,
@@ -89,17 +85,14 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		private inputsGeneratorService: InputsGeneratorService,
 		private timezonesService: TimezonesService,
 		private translateService: TranslateService,
-		private talentAcquisitionService: TalentAcquisitionService,
-		private toastService: ToastService,
 		private fb: FormBuilder,
 	) {
 		this.fullNamePipe = new FullNamePipe();
 	}
 
 	ngOnInit(): void {
-		if (!this.interviewsList.length) {
+		if (this.editMode) {
 			// if we do not have any interview, then show setup interview form
-			this.editMode = true;
 			combineLatest([this.loadInterviewers(), this.loadEvaluationForms(), this.loadTimeZones()]).subscribe(
 				([adminsList, evaluationFormsList, timezones]) => {
 					this.adminsList = adminsList;
@@ -112,8 +105,18 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
-		if (simpleChanges.interviewsList?.currentValue?.length) {
-			this.editMode = false;
+		if (simpleChanges.editMode?.currentValue) {
+			if (this.editMode) {
+				// if we do not have any interview, then show setup interview form
+				combineLatest([this.loadInterviewers(), this.loadEvaluationForms(), this.loadTimeZones()]).subscribe(
+					([adminsList, evaluationFormsList, timezones]) => {
+						this.adminsList = adminsList;
+						this.evaluationFormsList = evaluationFormsList;
+						this.timezones = timezones;
+						this.prepareInterViewForm();
+					},
+				);
+			}
 		}
 	}
 
@@ -336,83 +339,6 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			// here we need to remove customDuration input if it exist
 			this.interviewForm.removeControl(this.customDuration.key);
 		}
-	}
-
-	inviteToInterview(): void {
-		this.interviewFormSubmitted = true;
-		this.interviewForm.markAllAsTouched();
-		if (
-			this.interviewForm.valid &&
-			(this.interviewForm.value.interviewTimeType === INTERVIEW_TIME_TYPE.FIXED ||
-				Object.keys(this.selectedDates).length)
-		) {
-			const formValue = this.interviewForm.value;
-			this.talentAcquisitionService
-				.inviteCandidate({
-					job_application: this.application._id,
-					type: formValue.interviewTimeType,
-					interviewers: formValue.interviewers,
-					passCode: formValue.interviewPassCode,
-					link: formValue.interviewIdk,
-					slots: this.getPayloadSlots(formValue, this.selectedDates),
-				})
-				.subscribe(() => {
-					this.toastService.show(
-						this.translateService.instant('talent_acquisition.invitation_to_interview_sent'),
-						{
-							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						},
-					);
-					this.refreshApplicant.emit();
-					this.editMode = false;
-				});
-		}
-	}
-
-	getPayloadSlots(formValue: any, selectedDates: SelectedDates): any {
-		if (formValue.interviewTimeType === INTERVIEW_TIME_TYPE.FIXED) {
-			return [
-				{
-					type: formValue.interviewChannel,
-					duration: formValue.interviewDuration,
-					time: new Date(yearMonthDay(formValue.date) + ' ' + hoursMinutesSeconds(formValue.time)),
-					timezone: formValue.timeZone,
-					// TODO: change this to what backend built
-					online_meetings: [{ link: formValue.interviewId }],
-					evaluation_form: formValue.evaluationForms,
-				},
-			];
-		} else {
-			const slotsArray: any[] = [];
-			Object.keys(selectedDates).forEach(selectedDateString => {
-				if (selectedDates[selectedDateString]) {
-					selectedDates[selectedDateString]?.slots.value.forEach((slotTime: { time: NgbTimeStruct }) => {
-						slotsArray.push({
-							type: formValue.interviewChannel,
-							duration: formValue.interviewDuration,
-							time: new Date(
-								selectedDates[selectedDateString]?.year || 0,
-								selectedDates[selectedDateString]?.month || 0,
-								selectedDates[selectedDateString]?.day || 0,
-								slotTime.time.hour,
-								slotTime.time.minute,
-								slotTime.time.second,
-							),
-							timezone: formValue.timeZone,
-							// TODO: change this to what backend built
-							online_meetings: [{ link: formValue.interviewId }],
-							evaluation_form: formValue.evaluationForms,
-						});
-					});
-				}
-			});
-			return slotsArray;
-		}
-	}
-
-	enableInterviewEditMode(): void {
-		this.editMode = true;
 	}
 
 	onDateSelection(date: NgbDate): void {

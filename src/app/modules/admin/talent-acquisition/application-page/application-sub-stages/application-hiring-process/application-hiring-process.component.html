@@ -1,10 +1,11 @@
 <div class="bg-white">
 	<hyr-interview-action-from
 		[application]="application"
+		[interviewForm]="interviewForm"
 		[interviewsList]="interviewsList"
 		*ngIf="isCurrentStageContainsInterviewAction()"
-		#interviewActionFormComponentReference
-		(refreshApplicant)="refreshApplicant.emit({})"
+		[interviewFormSubmitted]="interviewFormSubmitted"
+		[editMode]="interviewActionFromEditMode"
 	></hyr-interview-action-from>
 
 	<div class="p-4">
@@ -37,16 +38,13 @@
 			<hyr-button
 				type="submit"
 				classes="btn-primary mr-3"
-				*ngIf="interviewActionFormComponentReference"
 				(clicked)="
-					interviewActionFormComponentReference.interviewsList.length &&
-					!interviewActionFormComponentReference.editMode
-						? interviewActionFormComponentReference.enableInterviewEditMode()
-						: interviewActionFormComponentReference.inviteToInterview()
+					interviewsList.length && !interviewActionFromEditMode
+						? enableInterviewEditMode()
+						: inviteToInterview()
 				"
 				[label]="
-					interviewActionFormComponentReference.interviewsList.length &&
-					!interviewActionFormComponentReference.editMode
+					interviewsList.length && !enableInterviewEditMode
 						? 'talent_acquisition.reschedule_interview'
 						: 'talent_acquisition.invite_candidate'
 				"

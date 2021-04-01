@@ -1,12 +1,16 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import { FormGroup } from '@angular/forms';
+import { NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { ACTIONS, INTERVIEW_TIME_TYPE, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Action, Applicant } from '@shared/models/applicant';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { Stage } from '@shared/models/stage';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { hoursMinutesSeconds, yearMonthDay } from '@shared/utilities/dates';
 import { Observable } from 'rxjs';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
+import { SelectedDates } from './interview-action-from/interview-action-from.component';
 
 @Component({
 	selector: 'hyr-application-hiring-process',
@@ -17,12 +21,15 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	@Input() application!: Applicant;
 	@Input() stages: Stage[] = [];
 	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
-	@ViewChild('interviewActionFormComponentReference')
 	interviewActionFormComponentReference!: any;
 	nextStage: Stage | null = null;
 	ACTIONS = ACTIONS;
 	currentStage!: Stage;
 	interviewsList: InterviewGETModel[] = [];
+	interviewActionFromEditMode = false;
+	interviewFormSubmitted = false;
+	interviewForm: FormGroup = new FormGroup({});
+	selectedDates: SelectedDates = {};
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -41,6 +48,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				// here we need to load interviews list
 				this.loadInterviews(this.application).subscribe((interviews: any) => {
 					this.interviewsList = interviews;
+					this.interviewActionFromEditMode = !this.interviewsList.length;
 				});
 			}
 		}
@@ -165,5 +173,84 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		return stages.find(stage => {
 			return stage._id === application.current_stage.stage._id;
 		});
+	}
+
+	enableInterviewEditMode(): void {
+		this.interviewActionFromEditMode = true;
+	}
+
+	inviteToInterview(): void {
+		this.interviewFormSubmitted = true;
+		this.interviewForm.markAllAsTouched();
+		if (
+			this.interviewForm.valid &&
+			(this.interviewForm.value.interviewTimeType === INTERVIEW_TIME_TYPE.FIXED ||
+				Object.keys(this.selectedDates).length)
+		) {
+			const formValue = this.interviewForm.value;
+			this.talentAcquisitionService
+				.inviteCandidate({
+					job_application: this.application._id,
+					type: formValue.interviewTimeType,
+					interviewers: formValue.interviewers,
+					passCode: formValue.interviewPassCode,
+					link: formValue.interviewIdk,
+					slots: this.getInterviewPayloadSlots(formValue, this.selectedDates),
+				})
+				.subscribe(() => {
+					this.toastService.show(
+						this.translateService.instant('talent_acquisition.invitation_to_interview_sent'),
+						{
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						},
+					);
+					this.refreshApplicant.emit();
+					this.interviewActionFromEditMode = false;
+					this.loadInterviews(this.application).subscribe((interviews: any) => {
+						this.interviewsList = interviews;
+					});
+				});
+		}
+	}
+	getInterviewPayloadSlots(formValue: any, selectedDates: SelectedDates): any {
+		if (formValue.interviewTimeType === INTERVIEW_TIME_TYPE.FIXED) {
+			return [
+				{
+					type: formValue.interviewChannel,
+					duration: formValue.interviewDuration,
+					time: new Date(yearMonthDay(formValue.date) + ' ' + hoursMinutesSeconds(formValue.time)),
+					timezone: formValue.timeZone,
+					// TODO: change this to what backend built
+					online_meetings: [{ link: formValue.interviewId }],
+					evaluation_form: formValue.evaluationForms,
+				},
+			];
+		} else {
+			const slotsArray: any[] = [];
+			Object.keys(selectedDates).forEach(selectedDateString => {
+				if (selectedDates[selectedDateString]) {
+					selectedDates[selectedDateString]?.slots.value.forEach((slotTime: { time: NgbTimeStruct }) => {
+						slotsArray.push({
+							type: formValue.interviewChannel,
+							duration: formValue.interviewDuration,
+							time: new Date(
+								selectedDates[selectedDateString]?.year || 0,
+								selectedDates[selectedDateString]?.month || 0,
+								selectedDates[selectedDateString]?.day || 0,
+								slotTime.time.hour,
+								slotTime.time.minute,
+								slotTime.time.second,
+							),
+							timezone: formValue.timeZone,
+							// TODO: change this to what backend built
+							online_meetings: [{ link: formValue.interviewId }],
+							evaluation_form: formValue.evaluationForms,
+						});
+					});
+				}
+			});
+			return slotsArray;
+		}
 	}
 }
