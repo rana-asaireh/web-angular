@@ -1,9 +1,11 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { FIXED_ROLES } from '@shared/constants';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { FIXED_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TalentAcquisitionService } from '../../../../services/talent-acquisition.service';
 
 @Component({
 	selector: 'hyr-shared-action',
@@ -13,8 +15,14 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 export class SharedActionComponent implements OnInit {
 	@Input() application!: Applicant;
 	@Input() jobPost!: JobPostGETModel;
+	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
 
-	constructor(private fullNamePipe: FullNamePipe, private currentUserService: CurrentUserService) {}
+	constructor(
+		private fullNamePipe: FullNamePipe,
+		private currentUserService: CurrentUserService,
+		private talentAcquisitionService: TalentAcquisitionService,
+		private toastService: ToastService,
+	) {}
 
 	ngOnInit(): void {}
 	getHiringManagerString(jobPost: JobPostGETModel): string {
@@ -25,5 +33,14 @@ export class SharedActionComponent implements OnInit {
 
 	isCurrentUserHiringManager(): boolean {
 		return this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key);
+	}
+
+	acceptProfile(): void {
+		this.talentAcquisitionService.acceptApplicant(this.application._id).subscribe(() => {
+			this.toastService.show('talent_acquisition.candidate_moved_to_shortlist_successfully', {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+		});
 	}
 }

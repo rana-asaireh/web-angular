@@ -1,6 +1,14 @@
 <div class="bg-body d-flex flex-column pb-4">
 	<div *ngIf="application.shared[0]" class="card p-4">
-		<div *ngIf="isCurrentUserHiringManager(); else elseBlock"></div>
+		<div *ngIf="isCurrentUserHiringManager(); else elseBlock">
+			<hyr-button
+				type="button"
+				classes="btn-primary mr-3"
+				label="talent_acquisition.accept"
+				(clicked)="acceptProfile()"
+			>
+			</hyr-button>
+		</div>
 		<ng-template #elseBlock>
 			<div class="d-flex flex-wrap">
 				<span class="text-primary mr-1">
