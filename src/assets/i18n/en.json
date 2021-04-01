@@ -1000,6 +1000,8 @@
 		"invite_candidate": "Invite candidate",
 		"profile_shared_with_hiring_managers": "profile shared with hiring managers",
 		"on": "on",
-		"by_recruiter": "by recruiter"
+		"by_recruiter": "by recruiter",
+		"profile_has_been_rejected_by_hiring_manager": "profile has been rejected by hiring manager",
+		"profile_has_been_accepted_by_hiring_manager": "profile has been accepted by hiring manager"
 	}
 }

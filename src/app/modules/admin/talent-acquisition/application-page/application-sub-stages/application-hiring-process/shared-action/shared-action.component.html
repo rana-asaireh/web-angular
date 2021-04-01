@@ -1,34 +1,38 @@
 <div class="bg-body d-flex flex-column pb-4">
 	<div *ngIf="application.shared[0]" class="card p-4">
-		<div class="d-flex flex-wrap">
-			<span class="text-primary mr-1">
-				{{ application.jobseeker | fullName }}
-			</span>
-			{{ 'talent_acquisition.profile_shared_with_hiring_managers' | translate }}
-			(<span class="text-primary mx-1"> {{ getHiringManagerString(jobPost) }} </span>)
-			{{ 'talent_acquisition.on' | translate }}
-			<!-- TODO: user language instead of hard coded  -->
-			{{ application.shared[0].at | date: 'long':undefined:'en' }}
-			{{ 'talent_acquisition.by_recruiter' | translate }}
-			<span class="text-primary mx-1">
-				{{ application.shared[0].by | fullName }}
-			</span>
-		</div>
+		<div *ngIf="isCurrentUserHiringManager(); else elseBlock"></div>
+		<ng-template #elseBlock>
+			<div class="d-flex flex-wrap">
+				<span class="text-primary mr-1">
+					{{ application.jobseeker | fullName }}
+				</span>
+				{{ 'talent_acquisition.profile_shared_with_hiring_managers' | translate }}
+				(<span class="text-primary mx-1"> {{ getHiringManagerString(jobPost) }} </span>)
+				{{ 'talent_acquisition.on' | translate }}
+				<!-- TODO: user language instead of hard coded  -->
+				{{ application.shared[0].at | date: 'long':undefined:'en' }}
+				{{ 'talent_acquisition.by_recruiter' | translate }}
+				<span class="text-primary mx-1"> ({{ application.shared[0].by | fullName }}) </span>
+			</div>
+		</ng-template>
 	</div>
 	<div *ngIf="application.shared[1]" class="card p-4">
 		<div class="d-flex flex-wrap">
 			<span class="text-primary mr-1">
 				{{ application.jobseeker | fullName }}
 			</span>
-			{{ 'talent_acquisition.profile_has_been_accepted_by_hiring_manager' | translate }}
+			<span *ngIf="application.shared[1].accepted">
+				{{ 'talent_acquisition.profile_has_been_accepted_by_hiring_manager' | translate }}
+			</span>
+			<span *ngIf="application.shared[1].accepted">
+				{{ 'talent_acquisition.profile_has_been_rejected_by_hiring_manager' | translate }}
+			</span>
 			(<span class="text-primary mx-1"> {{ getHiringManagerString(jobPost) }} </span>)
 			{{ 'talent_acquisition.on' | translate }}
 			<!-- TODO: user language instead of hard coded  -->
-			{{ application.shared[0].at | date: 'long':undefined:'en' }}
+			{{ application.shared[1].at | date: 'long':undefined:'en' }}
 			{{ 'talent_acquisition.by_recruiter' | translate }}
-			<span class="text-primary mx-1">
-				{{ application.shared[0].by | fullName }}
-			</span>
+			(<span class="text-primary mx-1"> ({{ application.shared[1].by | fullName }}) </span>)
 		</div>
 	</div>
 </div>

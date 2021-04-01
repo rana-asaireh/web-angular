@@ -10,7 +10,7 @@
 			*ngFor="let feed of feeds; last as isLast"
 		>
 			<span class="text-capitalize font-weight-bold">
-				{{ feed.comment.by.first_name + ' ' + feed.comment.by.last_name }}
+				{{ feed.comment.by && feed.comment.by.first_name + ' ' + feed.comment.by.last_name }}
 			</span>
 			<span class="fs-13 opacity-2">{{ feed.comment.at | date: 'd MMM, y h:mm a' }}</span>
 			<span class="font-italic opacity-4">"{{ feed.comment.comment }}"</span>
