@@ -78,8 +78,22 @@ export interface Requested {
 	at: number;
 }
 
+export interface Response {
+	accepted: boolean;
+	by: string;
+	at: number;
+	reason?: any;
+}
+
+export interface Document {
+	path: string;
+	uploaded_at: number;
+}
+
 export interface Detail {
 	requested: Requested;
+	document?: Document;
+	response?: Response;
 }
 
 export interface ListItem {
@@ -99,6 +113,7 @@ export interface CurrentStage {
 }
 
 export interface Action {
+	_id: string;
 	name: string;
 	data: [
 		{

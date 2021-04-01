@@ -4,6 +4,7 @@ import { FileUpload } from '@shared/components/form-inputs/components/file-uploa
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Applicant, ListItem } from '@shared/models/applicant';
+import { JobsService } from '../../services/jobs.service';
 
 @Component({
 	selector: 'hyr-my-job-selected-stage',
@@ -15,10 +16,10 @@ export class MyJobSelectedStageComponent implements OnInit {
 	form: FormGroup = new FormGroup({});
 	documentList: ListItem[] = [];
 	documentInputs: InputBase<string>[] = [];
-	showForm = true;
-	response = false;
+	stageActionId = '';
+	showForm = false;
 
-	constructor(private inputsGenerator: InputsGeneratorService) {}
+	constructor(private inputsGenerator: InputsGeneratorService, private jobsService: JobsService) {}
 
 	ngOnInit(): void {
 		this.getdocumentList();
@@ -29,6 +30,7 @@ export class MyJobSelectedStageComponent implements OnInit {
 			return actionObj.name === 'checklist_with_upload';
 		});
 		if (action && action.list) {
+			this.stageActionId = action._id;
 			this.documentList = action.list.filter(listItem => {
 				return listItem.document;
 			});
@@ -56,8 +58,41 @@ export class MyJobSelectedStageComponent implements OnInit {
 		}
 	}
 
+	uploadDocument(
+		applicationId: string,
+		stageAction: string,
+		actionItem: string,
+		fileKey: string,
+		retry: { count: number },
+	): void {
+		if (!retry.count) {
+			return;
+		}
+		const data = {
+			stage_action: stageAction,
+			action_item: actionItem,
+			file_key: fileKey,
+		};
+		this.jobsService.uploadDocument(applicationId, data).subscribe(
+			res => {
+				console.log(fileKey);
+				console.log(res);
+				this.jobItem = res;
+				retry.count = 0;
+			},
+			() => {
+				retry.count = retry.count - 1;
+				this.uploadDocument(applicationId, stageAction, actionItem, fileKey, retry);
+			},
+		);
+	}
+
 	uploadDocuments(): void {
-		console.log(this.form.value);
+		const formValue = this.form.value;
+		console.log(formValue);
+		for (const key of Object.keys(formValue)) {
+			this.uploadDocument(this.jobItem._id, this.stageActionId, key, formValue[key], { count: 2 });
+		}
 		// this.form.reset();
 		// this.showForm = false;
 	}

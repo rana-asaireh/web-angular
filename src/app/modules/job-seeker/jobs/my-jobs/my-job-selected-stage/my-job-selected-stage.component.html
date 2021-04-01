@@ -6,9 +6,9 @@
 			</div>
 
 			<ul class="list-unstyled text-headings font-weight-bold fs-16 mt-3">
-				<div *ngIf="!showForm || response">
+				<div *ngIf="!showForm">
 					<li class="my-3" *ngFor="let document of documentList">
-						{{ document.name }}
+						<hyr-document-details [document]="document"></hyr-document-details>
 					</li>
 				</div>
 				<div *ngIf="showForm">
@@ -23,6 +23,7 @@
 		</div>
 		<div class="w-100 border-top mt-4 pt-4">
 			<hyr-button
+				*ngIf="showForm"
 				[disabled]="!form.valid"
 				classes="mx-3 btn-primary"
 				type="submit"

@@ -1,0 +1,6 @@
+<div *ngIf="status && status.response" class="font-weight-bold d-flex align-items-center">
+	<span class="material-icons" aria-hidden="true" *ngIf="status.response.accepted"> check_circle </span>
+	<span class="material-icons" aria-hidden="true" *ngIf="!status.response.accepted"> highlight_off </span>
+	<span class="mx-2"> {{ document.name }} </span>
+</div>
+<div *ngIf="status && !status.response">requested again</div>
