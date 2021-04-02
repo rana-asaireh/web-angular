@@ -28,15 +28,30 @@ export class SharedActionComponent implements OnInit {
 	getHiringManagerString(jobPost: JobPostGETModel): string {
 		return jobPost.basic_details.hiring_managers
 			.map(hiringManager => this.fullNamePipe.transform(hiringManager.admins[0] as any))
-			.join(',');
+			.join(', ');
 	}
 
-	isCurrentUserHiringManager(): boolean {
-		return this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key);
+	isCurrentUserAHiringManagerAtThisJobPost(): boolean {
+		return (
+			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
+			!!this.jobPost.basic_details.hiring_managers.find(
+				hiringManager => hiringManager._id === this.currentUserService.getUserData().user._id,
+			)
+		);
 	}
 
 	acceptProfile(): void {
 		this.talentAcquisitionService.acceptApplicant(this.application._id).subscribe(() => {
+			this.refreshApplicant.emit({});
+			this.toastService.show('talent_acquisition.candidate_moved_to_shortlist_successfully', {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+		});
+	}
+	rejectProfile(): void {
+		this.talentAcquisitionService.rejectApplicant(this.application._id).subscribe(() => {
+			this.refreshApplicant.emit({});
 			this.toastService.show('talent_acquisition.candidate_moved_to_shortlist_successfully', {
 				classname: 'bg-success text-light',
 				delay: TOAST_DEFAULT_DELAY,

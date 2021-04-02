@@ -978,7 +978,7 @@
 		"custom_duration": "Custom duration",
 		"invite_to_interview": "Invite to interview",
 		"invitation_to_interview_sent": "Invitation to interview sent",
-		"move_to_the_next_stage_successful": "Move to the next stage successful",
+		"candidate_moved_to_next_stage_successfully": "Candidate moved to {next_stage} stage successfully",
 		"move_to_short_list": "Move to short list",
 		"candidate_s_moved_successfully": "Candidate(s) moved successfully",
 		"moved_interview_successfully": "Moved interview successfully",
@@ -1002,6 +1002,12 @@
 		"on": "on",
 		"by_recruiter": "by recruiter",
 		"profile_has_been_rejected_by_hiring_manager": "profile has been rejected by hiring manager",
-		"profile_has_been_accepted_by_hiring_manager": "profile has been accepted by hiring manager"
+		"profile_has_been_accepted_by_hiring_manager": "profile has been accepted by hiring manager",
+		"move_to_stage_confirmation_popup_header": "Move to {next_stage} stage confirmation",
+		"move_to_stage_confirmation_popup_body": "Are you sure you want to move this candidate to {next_stage} stage?",
+		"accept": "Accept",
+		"reject": "Reject",
+		"has_shared_with_you": "has shared with you",
+		"for_approval": "For approval"
 	}
 }

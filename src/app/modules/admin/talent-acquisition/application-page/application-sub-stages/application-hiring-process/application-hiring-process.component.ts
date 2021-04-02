@@ -1,12 +1,14 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { ACTIONS, INTERVIEW_TIME_TYPE, TOAST_DEFAULT_DELAY } from '@shared/constants';
-import { Action, Applicant } from '@shared/models/applicant';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { ACTIONS, FIXED_ROLES, INTERVIEW_TIME_TYPE, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { Action, Applicant, CurrentStage } from '@shared/models/applicant';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { Stage } from '@shared/models/stage';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { hoursMinutesSeconds, yearMonthDay } from '@shared/utilities/dates';
 import { Observable } from 'rxjs';
@@ -37,6 +39,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
 		private translateService: TranslateService,
+		private modalService: NgbModal,
+		private currentUserService: CurrentUserService,
 	) {}
 	ngOnInit(): void {
 		if (this.application) {
@@ -46,7 +50,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				this.currentStage = currentStage;
 			}
 
-			if (this.isCurrentStageContainsInterviewAction() && !this.interviewsList.length) {
+			if (this.isInterviewActionVisible() && !this.interviewsList.length) {
 				// here we need to load interviews list
 				this.loadInterviews(this.application).subscribe((interviews: any) => {
 					this.interviewsList = interviews;
@@ -64,7 +68,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				if (currentStage) {
 					this.currentStage = currentStage;
 				}
-				if (this.isCurrentStageContainsInterviewAction() && !this.interviewsList.length) {
+				if (this.isInterviewActionVisible() && !this.interviewsList.length) {
 					// here we need to load interviews list
 					this.loadInterviews(this.application).subscribe((interviews: any) => {
 						this.interviewsList = interviews;
@@ -78,28 +82,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		return this.talentAcquisitionService.getInterviews(application._id);
 	}
 
-	moveToShortList(): void {
-		this.talentAcquisitionService.moveCandidateToShortList(this.application._id).subscribe(() => {
-			this.toastService.show('talent_acquisition.candidate_moved_to_shortlist_successfully', {
-				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
-			});
-			this.refreshApplicant.emit({});
-		});
-	}
-
-	shareWithHiringManager(): void {
-		this.talentAcquisitionService.shareToHiringManager(this.application._id).subscribe(_ => {
-			this.toastService.show(
-				this.translateService.instant('talent_acquisition.shared_with_hiring_manager_successfully'),
-				{
-					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				},
-			);
-			this.refreshApplicant.emit({});
-		});
-	}
 	moveToUnsuccessful(): void {
 		this.talentAcquisitionService.rejectCandidate(this.application._id).subscribe(_ => {
 			this.toastService.show(
@@ -114,16 +96,34 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	moveToTheNextStage(): void {
-		this.talentAcquisitionService.moveToStage(this.application._id, this.nextStage?._id || '').subscribe(() => {
-			this.toastService.show(
-				this.translateService.instant('talent_acquisition.move_to_the_next_stage_successful'),
-				{
-					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				},
-			);
-			this.refreshApplicant.emit({});
+		const modalReference = this.modalService.open(ModalComponent, {
+			size: 'lg',
 		});
+		modalReference.componentInstance.header = this.translateService
+			.instant('talent_acquisition.move_to_stage_confirmation_popup_header')
+			.replace('{next_stage}', this.nextStage?.name);
+		modalReference.componentInstance.body = this.translateService
+			.instant('talent_acquisition.move_to_stage_confirmation_popup_body')
+			.replace('{next_stage}', this.nextStage?.name);
+		modalReference.result.then(
+			() => {
+				this.talentAcquisitionService
+					.moveToStage(this.application._id, this.nextStage?._id || '')
+					.subscribe(() => {
+						this.toastService.show(
+							this.translateService
+								.instant('talent_acquisition.candidate_moved_to_next_stage_successfully')
+								.replace('{next_stage}', this.nextStage?.name),
+							{
+								classname: 'bg-success text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							},
+						);
+						this.refreshApplicant.emit({});
+					});
+			},
+			() => {},
+		);
 	}
 
 	getNextStage(application: Applicant, stages: Stage[]): Stage | null {
@@ -136,11 +136,16 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		return null;
 	}
 
-	isActionsVisible(action: string, actions: Action[]): boolean {
-		return !!actions.find((act: Action) => act.name === action);
+	isActionVisible(action: string, stage: CurrentStage): boolean {
+		// TODO: do not depend on fixed_name
+		return (
+			(!!stage.actions.find((act: Action) => act.name === action) ||
+				stage.stage.fixed_name?.toLowerCase() === action.toLowerCase()) &&
+			this.currentUserIsJobPostRecruiter()
+		);
 	}
 
-	isInterviewActionVisible(nextStageActions?: Action[]): boolean {
+	isMoveToInterviewVisible(nextStageActions?: Action[]): boolean {
 		// this should check for interview action in the next stage, if so show it here
 		return !!(nextStageActions || []).find((action: Action) => action.name === ACTIONS.INTERVIEW);
 	}
@@ -155,11 +160,13 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		this.interviewActionFromEditMode = true;
 	}
 
-	isCurrentStageContainsInterviewAction(): boolean {
+	isInterviewActionVisible(): boolean {
 		const currentStage = this.stages.find(stage => stage._id === this.application.current_stage.stage?._id);
-		return !!currentStage?.actions?.find(action => {
-			return action.name === ACTIONS.INTERVIEW;
-		});
+		return (
+			!!currentStage?.actions?.find(action => {
+				return action.name === ACTIONS.INTERVIEW;
+			}) && this.currentUserIsJobPostRecruiter()
+		);
 	}
 
 	getCurrentStage(application: Applicant, stages: Stage[]): Stage | undefined {
@@ -217,6 +224,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					// TODO: change this to what backend built
 					online_meetings: [{ link: formValue.interviewId }],
 					evaluation_form: formValue.evaluationForms,
+					address: formValue.address,
 				},
 			];
 		} else {
@@ -239,11 +247,24 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 							// TODO: change this to what backend built
 							online_meetings: [{ link: formValue.interviewId }],
 							evaluation_form: formValue.evaluationForms,
+							address: formValue.address,
 						});
 					});
 				}
 			});
 			return slotsArray;
 		}
+	}
+
+	currentUserIsJobPostRecruiter(): boolean {
+		return (
+			this.currentUserService.hasFixedRole(FIXED_ROLES.super_admin.name) ||
+			// if there is no recruiters, allow any one
+			!this.jobPost.basic_details.recruiters.length ||
+			(this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.name) &&
+				!!this.jobPost.basic_details.recruiters.find(
+					recruiter => recruiter._id === this.currentUserService.getUserData().user._id,
+				))
+		);
 	}
 }
