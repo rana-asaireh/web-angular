@@ -1017,6 +1017,8 @@
         "view_offer_letter": "View Offer Letter",
         "send_again": "Send Again",
         "on_boarding": "On Boarding",
-        "rerequest": "Re-request"
+        "rerequest": "Re-request",
+        "action_done_successfully": "Action done successfully",
+        "move_to_under offer": "Move under  offer"
 	}
 }

@@ -3,9 +3,16 @@
 		<div class="d-flex justify-content-between w-100 mb-4" *ngFor="let item of actions.list">
 			<div>
 				<h6 class="mb-0">{{ item.name }}</h6>
-				<span class="fs-13">18 Oct, 2019 - 12:00 PM</span>
 			</div>
 			<div class="d-flex flex-wrap">
+				<label
+					class="font-weight-bold text-danger px-2"
+					*ngIf="item.details[0].response && item.details[0].response?.accepted === false"
+					>{{ 'talent_acquisition.rejected' | translate }}</label
+				>
+				<label class="font-weight-bold text-success px-2" *ngIf="item.details[0].response?.accepted">{{
+					'talent_acquisition.approved' | translate
+				}}</label>
 				<hyr-button
 					label="talent_acquisition.reject"
 					classes="btn-sm mx-1 btn-outline-danger"
@@ -20,14 +27,15 @@
 				></hyr-button>
 				<hyr-button
 					label="talent_acquisition.rerequest"
-					(clicked)="submitActionOnItem(item, 're-request')"
 					*ngIf="!item.details[0]?.document?.path && item.details[0].requested?.by"
+					(clicked)="submitActionOnItem(item, 're-request')"
 					classes="btn-sm mx-1 btn-outline-primary"
 				></hyr-button>
 				<hyr-button
 					label="talent_acquisition.view"
 					classes="btn-sm mx-1 btn-primary"
 					*ngIf="item.details[0]?.document?.path"
+					(clicked)="viewFile(item.details[0]?.document?.path)"
 				></hyr-button>
 			</div>
 		</div>
