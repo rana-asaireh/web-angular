@@ -35,7 +35,7 @@ export class SharedActionComponent implements OnInit {
 		return (
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
 			!!this.jobPost.basic_details.hiring_managers.find(
-				hiringManager => hiringManager._id === this.currentUserService.getUserData().user._id,
+				hiringManager => hiringManager.admins[0]._id === this.currentUserService.getUserData().user._id,
 			)
 		);
 	}

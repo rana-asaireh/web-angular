@@ -7,18 +7,20 @@
 		[interviewFormSubmitted]="interviewFormSubmitted"
 		[editMode]="interviewActionFromEditMode"
 		[selectedDates]="selectedDates"
+		(refreshApplicant)="refreshApplicant.emit({})"
 	></hyr-interview-action-from>
 
 	<hyr-shared-action
 		[application]="application"
 		[jobPost]="jobPost"
 		*ngIf="isActionVisible(ACTIONS.SHARED, application.current_stage)"
+		(refreshApplicant)="refreshApplicant.emit({})"
 	></hyr-shared-action>
 
 	<div class="p-4">
 		<div class="d-flex justify-content-end">
 			<hyr-button
-				*ngIf="currentUserIsJobPostRecruiter() && nextStage && !isMoveToInterviewVisible(nextStage?.actions)"
+				*ngIf="isCurrentUseAJobPostRecruiter() && nextStage && !isMoveToInterviewVisible(nextStage?.actions)"
 				type="button"
 				classes="btn-primary mr-3"
 				label="talent_acquisition.move_to_{{ (nextStage.name || '').toLowerCase() }}"
@@ -28,7 +30,7 @@
 			<!-- this button needed to show interview form if the next stage contains interview action, we need to show the form without moving to interview stage, if the user save the form (created an interview) we need to hid this button and show the reschedule one -->
 			<hyr-button
 				type="button"
-				classes="btn-primary mr-3 isInterviewActionVisible"
+				classes="btn-primary mr-3"
 				label="talent_acquisition.move_to_interview"
 				(clicked)="moveToInterview()"
 				*ngIf="isMoveToInterviewVisible(nextStage?.actions)"
@@ -37,7 +39,7 @@
 			<hyr-button
 				type="submit"
 				classes="btn-primary mr-3 inviteToInterview"
-				*ngIf="isActionVisible(ACTIONS.INTERVIEW, application.current_stage) && !isInterviewActionVisible()"
+				*ngIf="isActionVisible(ACTIONS.INTERVIEW, application.current_stage)"
 				(clicked)="
 					interviewsList.length && !interviewActionFromEditMode
 						? enableInterviewEditMode()
@@ -55,7 +57,7 @@
 				classes="btn btn-outline-primary"
 				label="talent_acquisition.move_to_unsuccessful"
 				(clicked)="moveToUnsuccessful()"
-				*ngIf="currentUserIsJobPostRecruiter() && !application.current_stage.stage.final_stage"
+				*ngIf="isCurrentUseAJobPostRecruiter() && !application.current_stage.stage.final_stage"
 			>
 			</hyr-button>
 		</div>

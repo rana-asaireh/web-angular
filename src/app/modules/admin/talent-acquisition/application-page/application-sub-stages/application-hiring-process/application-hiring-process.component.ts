@@ -138,16 +138,24 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 	isActionVisible(action: string, stage: CurrentStage): boolean {
 		// TODO: do not depend on fixed_name
-		return (
-			(!!stage.actions.find((act: Action) => act.name === action) ||
-				stage.stage.fixed_name?.toLowerCase() === action.toLowerCase()) &&
-			this.currentUserIsJobPostRecruiter()
-		);
+		if (
+			!!stage.actions.find((act: Action) => act.name === action) ||
+			stage.stage.fixed_name?.toLowerCase() === action.toLowerCase()
+		) {
+			return (
+				this.isCurrentUseAJobPostRecruiter() ||
+				(action === ACTIONS.SHARED && this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key))
+			);
+		}
+		return false;
 	}
 
 	isMoveToInterviewVisible(nextStageActions?: Action[]): boolean {
 		// this should check for interview action in the next stage, if so show it here
-		return !!(nextStageActions || []).find((action: Action) => action.name === ACTIONS.INTERVIEW);
+		return (
+			this.isCurrentUseAJobPostRecruiter() &&
+			!!(nextStageActions || []).find((action: Action) => action.name === ACTIONS.INTERVIEW)
+		);
 	}
 
 	moveToInterview(): void {
@@ -165,14 +173,17 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		return (
 			!!currentStage?.actions?.find(action => {
 				return action.name === ACTIONS.INTERVIEW;
-			}) && this.currentUserIsJobPostRecruiter()
+			}) && this.isCurrentUseAJobPostRecruiter()
 		);
 	}
 
 	getCurrentStage(application: Applicant, stages: Stage[]): Stage | undefined {
-		return stages.find(stage => {
-			return stage._id === application.current_stage.stage._id;
-		});
+		return {
+			...stages.find(stage => {
+				return stage._id === application.current_stage.stage._id;
+			}),
+			...application.current_stage,
+		} as any;
 	}
 
 	enableInterviewEditMode(): void {
@@ -256,9 +267,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		}
 	}
 
-	currentUserIsJobPostRecruiter(): boolean {
+	isCurrentUseAJobPostRecruiter(): boolean {
 		return (
-			this.currentUserService.hasFixedRole(FIXED_ROLES.super_admin.name) ||
+			this.currentUserService.isSuperAdmin() ||
 			// if there is no recruiters, allow any one
 			!this.jobPost.basic_details.recruiters.length ||
 			(this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.name) &&
