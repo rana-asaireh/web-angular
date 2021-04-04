@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { JobsRoutingModule } from './jobs-routing.module';
 import { JobsComponent } from './jobs.component';
 import { AllJobsComponent } from './all-jobs/all-jobs.component';
@@ -36,6 +37,14 @@ import { DocumentDetailsComponent } from './my-jobs/my-job-selected-stage/docume
 		EmployerCommentsComponent,
 		DocumentDetailsComponent,
 	],
-	imports: [CommonModule, JobsRoutingModule, SharedModule, NgbNavModule, NgbCollapseModule, ReactiveFormsModule],
+	imports: [
+		CommonModule,
+		JobsRoutingModule,
+		SharedModule,
+		NgbNavModule,
+		NgbCollapseModule,
+		ReactiveFormsModule,
+		NgbModule,
+	],
 })
 export class JobsModule {}

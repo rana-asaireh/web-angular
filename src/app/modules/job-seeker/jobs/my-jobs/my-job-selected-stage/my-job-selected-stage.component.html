@@ -1,29 +1,27 @@
 <form [formGroup]="form" (ngSubmit)="uploadDocuments()">
 	<div class="row no-gutters" *ngIf="jobItem">
 		<div class="col-md-5">
-			<div class="mt-4">
+			<!-- <div class="mt-4">
 				<hyr-employer-feedback [jobItem]="jobItem"></hyr-employer-feedback>
-			</div>
+			</div> -->
 
 			<ul class="list-unstyled text-headings font-weight-bold fs-16 mt-3">
-				<div *ngIf="!showForm">
-					<li class="my-3" *ngFor="let document of documentList">
-						<hyr-document-details [document]="document"></hyr-document-details>
-					</li>
-				</div>
-				<div *ngIf="showForm">
+				<li class="mt-3" *ngFor="let document of documentList">
+					<hyr-document-details [document]="document" [form]="form"></hyr-document-details>
+				</li>
+				<!-- <div *ngIf="showForm">
 					<li class="my-3" *ngFor="let documentInput of documentInputs">
 						<hyr-form-input [input]="documentInput" [form]="form"> </hyr-form-input>
 					</li>
-				</div>
+				</div> -->
 			</ul>
 		</div>
-		<div class="col-md-6 pl-md-5">
+		<!-- <div class="col-md-6 pl-md-5">
 			<hyr-employer-comments [applicationId]="jobItem._id"></hyr-employer-comments>
-		</div>
+		</div> -->
 		<div class="w-100 border-top mt-4 pt-4">
 			<hyr-button
-				*ngIf="showForm"
+				*ngIf="showUploadBtn"
 				[disabled]="!form.valid"
 				classes="mx-3 btn-primary"
 				type="submit"

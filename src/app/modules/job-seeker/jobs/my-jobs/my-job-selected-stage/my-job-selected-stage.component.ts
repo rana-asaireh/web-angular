@@ -1,8 +1,5 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, AfterViewInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
-import { InputBase } from '@shared/components/form-inputs/input-base';
-import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Applicant, ListItem } from '@shared/models/applicant';
 import { JobsService } from '../../services/jobs.service';
 
@@ -11,18 +8,23 @@ import { JobsService } from '../../services/jobs.service';
 	templateUrl: './my-job-selected-stage.component.html',
 	styleUrls: ['./my-job-selected-stage.component.scss'],
 })
-export class MyJobSelectedStageComponent implements OnInit {
+export class MyJobSelectedStageComponent implements OnInit, AfterViewInit {
 	@Input() jobItem!: Applicant;
 	form: FormGroup = new FormGroup({});
 	documentList: ListItem[] = [];
-	documentInputs: InputBase<string>[] = [];
 	stageActionId = '';
-	showForm = false;
+	showUploadBtn = false;
 
-	constructor(private inputsGenerator: InputsGeneratorService, private jobsService: JobsService) {}
+	constructor(private jobsService: JobsService) {}
 
 	ngOnInit(): void {
 		this.getdocumentList();
+	}
+
+	ngAfterViewInit(): void {
+		if (Object.keys(this.form.controls).length) {
+			this.showUploadBtn = true;
+		}
 	}
 
 	getdocumentList(): void {
@@ -37,25 +39,25 @@ export class MyJobSelectedStageComponent implements OnInit {
 		} else {
 			this.documentList = [];
 		}
-		for (const documentItem of this.documentList) {
-			const document: InputBase<string> = new FileUpload({
-				key: documentItem._id,
-				label: '',
-				value: '',
-				config: {
-					hideTopLabel: true,
-					accept: 'pdf/*',
-					icon: 'upload_file',
-					classes: 'text-primary fs-40',
-					bg: '#ffffff',
-					fileMaxSize: 3,
-					mainHint: documentItem.name,
-				},
-				validation: { required: true },
-			});
-			this.form.addControl(documentItem._id, this.inputsGenerator.generateFormControl(document));
-			this.documentInputs.push(document);
-		}
+		// for (const documentItem of this.documentList) {
+		// 	const document: InputBase<string> = new FileUpload({
+		// 		key: documentItem._id,
+		// 		label: '',
+		// 		value: '',
+		// 		config: {
+		// 			hideTopLabel: true,
+		// 			accept: 'pdf/*',
+		// 			icon: 'upload_file',
+		// 			classes: 'text-primary fs-40',
+		// 			bg: '#ffffff',
+		// 			fileMaxSize: 3,
+		// 			mainHint: documentItem.name,
+		// 		},
+		// 		validation: { required: true },
+		// 	});
+		// 	this.form.addControl(documentItem._id, this.inputsGenerator.generateFormControl(document));
+		// 	this.documentInputs.push(document);
+		// }
 	}
 
 	uploadDocument(
@@ -78,6 +80,7 @@ export class MyJobSelectedStageComponent implements OnInit {
 				console.log(fileKey);
 				console.log(res);
 				this.jobItem = res;
+				this.getdocumentList();
 				retry.count = 0;
 			},
 			() => {
