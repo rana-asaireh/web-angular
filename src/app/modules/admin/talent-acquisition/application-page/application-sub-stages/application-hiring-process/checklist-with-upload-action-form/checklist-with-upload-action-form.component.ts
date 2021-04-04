@@ -35,8 +35,8 @@ export class ChecklistWithUploadFormComponent implements OnInit {
 		this.talentAcquisitionService
 			.checklistWithDocumentAction({
 				applicationId: this.applicationId,
-				stage_action: item._id,
-				action_item: this.currentStage._id,
+				stage_action: this.currentStage.actions[0]._id,
+				action_item: item._id,
 				action: actionName,
 			})
 			.subscribe(
