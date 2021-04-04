@@ -6,7 +6,7 @@
 			</a>
 			<span class="separator font-weight-normal">|</span>
 			<ng-template ngbNavContent>
-				<hyr-application-profile [fields]="fields"></hyr-application-profile>
+				<hyr-application-profile [fields]="profileFields"></hyr-application-profile>
 			</ng-template>
 		</li>
 		<li ngbNavItem="hiring_process" (click)="changeTab('hiring_process')">
@@ -45,7 +45,11 @@
 			</a>
 			<span class="separator font-weight-normal">|</span>
 			<ng-template ngbNavContent>
-				<hyr-application-rating></hyr-application-rating>
+				<hyr-application-rating
+					*ngIf="profileFields"
+					[profileFields]="profileFields"
+					(ratingSubmitted)="emitRefreshApplicant()"
+				></hyr-application-rating>
 			</ng-template>
 		</li>
 	</ul>

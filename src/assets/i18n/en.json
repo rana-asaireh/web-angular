@@ -962,9 +962,15 @@
 		"shared_with_hiring_manager_successfully": "Shared with hiring manager successfully",
 		"candidate_moved_to_interview": "Candidate moved to interview stage",
 		"candidate_moved_to_unsuccessful": "Candidate moved to unsuccessful stage",
-		"move_to_short_list": "Move to short list",
-        "candidate_s_moved_successfully": "Candidate(s) moved successfully",
 		"moved_interview_successfully": "Moved interview successfully",
+        "move_to_short_list": "Move to short list",
+        "grade": "{{total}} out of 5",
+        "hiring_team_reviews": "hiring team reviews ({{reviews}})",
+        "add_new_rating": "add new rating",
+        "rating_submit_success": "rating submitted successfully",
+        "number_of_stars": "{{stars}} Stars",
+        "fields_rating": "{{rating}} rating",
+        "candidate_s_moved_successfully": "Candidate(s) moved successfully",
 		"no_cv_found_for_this_candidate": "No CV found for this candidate",
 		"hiring_managers": "Hiring Managers",
 		"no_hiring_manager_for_job": "There are no hiring managers for this job",
@@ -978,6 +984,7 @@
         "applicant_analysis": "Applicant Analysis",
         "new_job_seeker_has_been_created": "New job seeker has been created",
 		"at_stage": "At stage",
-        "funnel_analytics" : "Funnel Analytics"
+        "funnel_analytics" : "Funnel Analytics",
+        "rate": "Rate"
 	}
 }
