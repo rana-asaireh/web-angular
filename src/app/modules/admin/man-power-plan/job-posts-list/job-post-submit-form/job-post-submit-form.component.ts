@@ -393,13 +393,13 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				hideTopLabel: true,
 			},
 		},
-		{
-			classes: 'col-3 mt-3',
-			key: 'criteriaAge',
-			configs: {
-				hideTopLabel: true,
-			},
-		},
+		// {
+		// 	classes: 'col-3 mt-3',
+		// 	key: 'criteriaAge',
+		// 	configs: {
+		// 		hideTopLabel: true,
+		// 	},
+		// },
 		{
 			classes: 'col-3 mt-3',
 			key: 'criteriaApplicantCity',
