@@ -12,7 +12,8 @@
 	>
 	</hyr-checklist-with-upload-action-form>
 
-	<hyr-offer-action-form *ngIf="isActionsVisible(ACTIONS.OFFER)"> </hyr-offer-action-form>
+	<hyr-offer-action-form *ngIf="isActionsVisible(ACTIONS.OFFER)" [applicationId]="application._id">
+	</hyr-offer-action-form>
 
 	<hyr-boarding-action-form *ngIf="isActionsVisible(ACTIONS.BOARDING_LIST)"></hyr-boarding-action-form>
 

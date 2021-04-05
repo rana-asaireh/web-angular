@@ -20,7 +20,12 @@
 					<span>2700 - 4900</span>
 				</div>
 
-				<hyr-button label="talent_acquisition.generate" classes="btn-primary mt-3 px-3 w-100"> </hyr-button>
+				<hyr-button
+					label="talent_acquisition.generate"
+					classes="btn-primary mt-3 px-3 w-100"
+					[disabled]="!editorContent && formGroup.invalid"
+				>
+				</hyr-button>
 			</div>
 		</div>
 		<div class="col-12 col-md-8 col-lg-9 pt-3">

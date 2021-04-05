@@ -4,6 +4,8 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { ApplicationDetailService } from '../../../../application-detail.service';
+import { TalentAcquisitionService } from '../../../../../services/talent-acquisition.service';
 
 @Component({
 	selector: 'hyr-offer-details-form',
@@ -11,7 +13,11 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 	styleUrls: ['./offer-details-form.component.scss'],
 })
 export class OfferDetailsFormComponent implements OnInit {
-	constructor(private inputsGenerator: InputsGeneratorService) {}
+	constructor(
+		private inputsGenerator: InputsGeneratorService,
+		private applicationDetailService: ApplicationDetailService,
+		private talentAcquisitionService: TalentAcquisitionService,
+	) {}
 
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Input() formGroup: FormGroup = new FormGroup({});
@@ -20,19 +26,26 @@ export class OfferDetailsFormComponent implements OnInit {
 		key: 'offerLetters',
 		label: 'talent_acquisition.select_offer_letter',
 		options: [],
-	});
-	function: InputBase<string> = new TextBox({
-		key: 'function',
-		label: 'talent_acquisition.function',
 		config: {
-			classes: 'mb-3',
+			isSearchable: true,
 		},
 	});
-	subFunction: InputBase<string> = new TextBox({
-		key: 'subFunction',
-		label: 'talent_acquisition.sub_function',
+	function = new Dropdown({
+		key: 'function',
+		label: 'talent_acquisition.function',
+		options: [],
 		config: {
 			classes: 'mb-3',
+			isSearchable: true,
+		},
+	});
+	subFunction = new Dropdown({
+		key: 'subFunction',
+		label: 'talent_acquisition.sub_function',
+		options: [],
+		config: {
+			classes: 'mb-3',
+			isSearchable: true,
 		},
 	});
 	grade: InputBase<string> = new TextBox({
@@ -52,6 +65,8 @@ export class OfferDetailsFormComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.initializeForm();
+		this.getOfferLetters();
+		this.getSalaryScaleUnits();
 	}
 
 	initializeForm(): void {
@@ -64,11 +79,32 @@ export class OfferDetailsFormComponent implements OnInit {
 		]);
 	}
 
+	getOfferLetters(): void {
+		this.applicationDetailService.getOfferLetters().subscribe((data: any) => {
+			this.talentAcquisitionService.fillDropDownOption(data.docs).then((list: any) => {
+				this.offerLetters.options = list;
+			});
+		});
+	}
+
+	getSalaryScaleUnits(): void {
+		this.applicationDetailService.getSalaryScaleUnits().subscribe((data: any) => {
+			this.talentAcquisitionService.fillDropDownOption(data).then((list: any) => {
+				this.function.options = list;
+				this.subFunction.options = list;
+			});
+		});
+	}
+
 	editorInputChanged(editorContent: string): void {
 		this.editorContent = editorContent;
 	}
 
 	onSubmit(): void {
-		this.formSubmitted.emit(this.formGroup.value);
+		this.formSubmitted.emit({
+			offer_letter: this.formGroup.value.offerLetters,
+			salary_scale_units: [this.formGroup.value.function, this.formGroup.value.subFunction],
+			offer_letter_content: this.editorContent,
+		});
 	}
 }

@@ -216,6 +216,9 @@ export const apiPaths = {
 			postAComment: `${environment.apiPath}/job-applications/{applicationId}/comment`,
 			uploadCandidateCV: environment.apiPath + '/job-applications/createJobseeker',
 			checklistWithDocumentAction: environment.apiPath + '/job-applications/{id}/stage-action',
+			generateJobOffer: environment.apiPath + '/job-offer/{id}',
+			shareOfferLetter: environment.apiPath + '/job-offer/{id}/send-for-approvers',
+			getApplicationOffers: environment.apiPath + '/job-offer/{id}',
 		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,
