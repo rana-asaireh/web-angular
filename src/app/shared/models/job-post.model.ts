@@ -172,7 +172,7 @@ export interface Approver {
 	unit_id: string;
 }
 export interface HiringManager {
-	admins: Admin[];
+	admins: any[];
 	_id: string;
 	unit_id: string;
 }
