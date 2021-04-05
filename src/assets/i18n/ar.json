@@ -288,7 +288,8 @@
 			"from": "من",
 			"to": "إلى",
 			"show_more": "إظهار أكثر",
-			"show_less": "إظهار أقل"
+			"show_less": "إظهار أقل",
+			"org_structure": "نظام المؤسسة"
 		}
 	},
 	"forget_password": {
