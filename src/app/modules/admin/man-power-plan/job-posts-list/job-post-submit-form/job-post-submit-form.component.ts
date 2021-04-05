@@ -135,7 +135,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			dropdownChanged: (event: any) => {
 				// here we need to load cities for selected country
 				this.selectedCountry = event.id;
-				this.loadCountryCities(event.id);
+				this.loadCountryCities();
 			},
 			validation: { required: true },
 		},
@@ -740,10 +740,10 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		}
 	}
 
-	loadCountryCities(country: string, term?: string): void {
-		if (country) {
+	loadCountryCities(term?: string): void {
+		if (this.selectedCountry) {
 			this.countriesAndCitiesService
-				.getCitiesList(country, { name: term || '' }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+				.getCitiesList(this.selectedCountry, { name: term || '' }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
 				.subscribe(response => {
 					this.populateDropdownValues(response, 'cityOfTheJob');
 				});
@@ -894,22 +894,18 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			return field.key === fieldName;
 		});
 		if (fieldIndex >= 0 && this.extraDetailsFields[fieldIndex].options) {
-			if (!response.docs.length) {
-				this.extraDetailsFields[fieldIndex].options = [];
-			} else {
-				// i have to use splice to maintain options array reference
-				this.extraDetailsFields[fieldIndex].options?.splice(
-					0,
-					this.extraDetailsFields[fieldIndex].options?.length || 0,
-					...response.docs.map((fieldObject: any, index: number) => {
-						return {
-							id: index,
-							key: fieldObject._id,
-							value: fieldObject.job_post,
-						};
-					}),
-				);
-			}
+			// i have to use splice to maintain options array reference
+			this.extraDetailsFields[fieldIndex].options?.splice(
+				0,
+				this.extraDetailsFields[fieldIndex].options?.length || 0,
+				...response.docs.map((fieldObject: any, index: number) => {
+					return {
+						id: index,
+						key: fieldObject._id,
+						value: fieldObject.job_post,
+					};
+				}),
+			);
 
 			this.checkIfOptionsContainItem(this.extraDetailsFields[fieldIndex].options || [], fieldName);
 		}
