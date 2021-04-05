@@ -795,7 +795,8 @@
 		"add_vacancy": "Add Vacancy",
 		"publish_job_post_confirmation_title": "Publish Job Post",
 		"publish_job_post_confirmation_body": "Are you sure you want to publish this job post?",
-        "interviews": "Interviews"
+        "interviews": "Interviews",
+		"create_successful": "Job created successfully"
 	},
 	"talent_acquisition": {
 		"location": "Location",
