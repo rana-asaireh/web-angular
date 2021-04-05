@@ -355,7 +355,8 @@
 		"input.label.role_id": "الدور",
 		"range_from": "من",
 		"range_to": "الى",
-		"go_to_homepage": "الذهاب الى الصفحة الرئيسية"
+		"go_to_homepage": "الذهاب الى الصفحة الرئيسية",
+		"no_results_found": "لم يتم العثور على نتائج"
 	},
 	"page_not_found": {
 		"head": "Oops! This Page Could Not Be Found",

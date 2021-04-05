@@ -55,6 +55,9 @@
 			(edit)="onEdit(form._id)"
 		></hyr-list-card>
 	</div>
+	<div *ngIf="noResultsFound" class="text-headings d-flex justify-content-center opacity-2 m-5">
+		{{ 'others.no_results_found' | translate }}
+	</div>
 	<hyr-pagination
 		*ngIf="forms.docs && forms.totalDocs"
 		class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
