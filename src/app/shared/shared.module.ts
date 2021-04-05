@@ -60,6 +60,7 @@ import { RatingComponent } from './components/rating/rating.component';
 import { SliderRangeComponent } from './components/slider-range/slider-range.component';
 import { AnalysisBarsComponent } from './components/analysis-bars/analysis-bars.component';
 import { StairsChartComponent } from './components/stairs-chart/stairs-chart.component';
+import { NoResultsFoundComponent } from './components/no-results-found/no-results-found.component';
 
 const components = [
 	TextBoxComponent,
@@ -107,6 +108,7 @@ const components = [
 	SliderRangeComponent,
 	AnalysisBarsComponent,
 	StairsChartComponent,
+	NoResultsFoundComponent,
 ];
 
 @NgModule({
