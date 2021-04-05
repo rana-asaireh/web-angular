@@ -288,7 +288,9 @@
 			"from": "من",
 			"to": "إلى",
 			"show_more": "إظهار أكثر",
-			"show_less": "إظهار أقل"
+			"show_less": "إظهار أقل",
+			"org_structure": "نظام المؤسسة",
+			"create_successful": "تم إنشاء الوظيفة بنجاح"
 		}
 	},
 	"forget_password": {
