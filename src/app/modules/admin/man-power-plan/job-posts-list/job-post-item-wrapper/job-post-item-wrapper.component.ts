@@ -121,10 +121,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 			});
 			this.form.addControl('orgStructDropdown', this.inputsGenerator.generateFormControl(this.orgStructDropdown));
 			this.ref.detectChanges();
-			if (this.orgStructDropdown.options[0]) {
-				this.form.controls.orgStructDropdown.setValue(this.orgStructDropdown.options[0].key);
-				this.orgStructureChange({ id: this.orgStructDropdown.options[0].key });
-			}
+			this.resetSections();
 		});
 	}
 
