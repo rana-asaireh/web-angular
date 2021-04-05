@@ -129,7 +129,9 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	}
 
 	loadPosts(): void {
-		this.params.unshift({ name: 'org_structures', value: this.selectedOrgStructId });
+		if (this.selectedOrgStructId !== '') {
+			this.params.unshift({ name: 'org_structures', value: this.selectedOrgStructId });
+		}
 		if (this.type === 'budgeted_vacancies') {
 			this.params.unshift({ name: 'planned', value: true });
 		} else if (!this.received) {
@@ -169,9 +171,6 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	resetSections(): void {
 		this.filterSections = [];
 		this.statuses = [];
-		if (!this.selectedOrgStructId) {
-			return;
-		}
 		const statusSection = {
 			type: 'accordion',
 			key: this.type + 'status',
@@ -224,6 +223,11 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		this.params = [];
 		this.resetFormData();
 		if (this.selectedOrgStructId === '') {
+			if (event[this.type + 'status']) {
+				this.addSelectedStatuses(event[this.type + 'status']);
+			}
+			this.formData.name = event.query;
+			this.sendFiltersData();
 			return;
 		}
 		this.formData.name = event.query;
