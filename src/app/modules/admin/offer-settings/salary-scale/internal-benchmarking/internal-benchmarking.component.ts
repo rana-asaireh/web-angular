@@ -20,10 +20,12 @@ export class InternalBenchmarkingComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	uploadCSV: InputBase<string> = new FileUpload({
 		key: 'uploadCSV',
-		label: 'settings.internal_benchmarking.upload_csv_file',
+		label: '',
 		config: {
 			hideTopLabel: true,
 			accept: '.csv',
+			icon: 'upload_file',
+			classes: 'text-primary fs-40',
 		},
 	});
 	constructor(
