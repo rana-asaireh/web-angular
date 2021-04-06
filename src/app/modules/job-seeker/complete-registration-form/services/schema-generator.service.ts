@@ -112,8 +112,11 @@ export class SchemaGeneratorService {
 				key: fieldLabel,
 				label: 'job_seeker.' + fieldLabel,
 				value: '',
+				type: fieldLabel === 'grade' ? 'number' : 'text',
 				validation: {
 					required: true,
+					max: 100,
+					min: 0,
 				},
 				config: {
 					isReadOnly: false,

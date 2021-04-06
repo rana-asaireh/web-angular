@@ -18,6 +18,7 @@ export class CompleteRegistrationFormComponent implements OnInit {
 	wizardSteps: Step[] = [];
 	activeStep = 0;
 	sectionFormData: any;
+	selectedHighestEducation: any;
 	fields = [{ first_name: '' }, { last_name: '' }, { birth_date: '' }];
 	constructor(
 		private completeRegistrationFormService: CompleteRegistrationFormService,
@@ -27,6 +28,7 @@ export class CompleteRegistrationFormComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.activeStep = this.currentUserService.getCompleteRegistrationStep();
 		// activate next step to already completed one
 		this.getFormValues();
 	}
@@ -73,6 +75,7 @@ export class CompleteRegistrationFormComponent implements OnInit {
 	}
 
 	onSubmit(): void {
+		this.formGroup.markAllAsTouched();
 		this.completeRegistrationFormService
 			.update(
 				this.completeRegistrationFormService.generatePayload(
@@ -99,5 +102,9 @@ export class CompleteRegistrationFormComponent implements OnInit {
 					this.router.navigate(['/job-seeker/profile']);
 				}
 			});
+	}
+
+	updateSelectedHighestEducation(selectedHighestEducation: any): void {
+		this.selectedHighestEducation = selectedHighestEducation;
 	}
 }

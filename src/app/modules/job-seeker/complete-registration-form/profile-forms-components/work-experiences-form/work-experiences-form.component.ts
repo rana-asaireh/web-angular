@@ -52,6 +52,9 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	ngOnInit(): void {
 		this.getCountriesList();
 		this.getSectorsList();
+		if (this.startDate.validation && this.endDate.validation) {
+			this.endDate.validation.min = this.startDate.validation.max;
+		}
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -81,14 +84,17 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 					city: item.city?._id,
 					company: item.company,
 					country: item.country?._id,
+					start_date: generateDateObject(item.start_date),
 					end_date: generateDateObject(item.end_date),
+					currently_working: item.currently_working,
 					job: item.job,
 					roles_and_responsibilities: item.roles_and_responsibilities,
 					sector: item.sector?._id,
-					start_date: generateDateObject(item.start_date),
-					currently_working: item.currently_working,
 					default: item.default,
 				});
+
+				console.log(generateDateObject(item.start_date));
+				console.log(generateDateObject(item.end_date));
 			});
 
 			this.ref.detectChanges();
@@ -202,7 +208,11 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	}
 
 	dateUpdated(event: any): void {
-		this.endDate.validation = { min: event.date };
+		if (event.input.key === 'start_date') {
+			this.endDate.validation = { min: event.date };
+		} else if (event.input.key === 'end_date') {
+			this.startDate.validation = { max: event.date };
+		}
 	}
 
 	// if selected option not available in response page then push it

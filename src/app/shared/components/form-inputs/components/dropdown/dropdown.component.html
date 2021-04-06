@@ -12,6 +12,7 @@
 			[clearable]="input?.config?.canClearAll !== false"
 			(search)="search($event)"
 			(remove)="remove($event)"
+			(clear)="cleared($event)"
 			[readonly]="input?.config?.isReadOnly"
 			[placeholder]="input['placeholder'] || '' | translate"
 			[addTag]="input?.config?.addTag"

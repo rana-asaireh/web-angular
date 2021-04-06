@@ -35,7 +35,6 @@
 			<hyr-search-bar
 				class="mt-1 mr-1"
 				[isLoading]="false"
-				[hideFilter]="true"
 				(formSubmitted)="submitSearch($event)"
 			></hyr-search-bar>
 			<button class="btn btn-primary text-capitalize rounded px-4 my-1" routerLink="./create">
@@ -51,8 +50,9 @@
 			*ngFor="let form of forms.docs; index as i"
 			[label]="form.name"
 			[id]="form._id"
-			(delete)="onDelete(form)"
+			(delete)="deleteModal(form)"
 			(edit)="onEdit(form._id)"
+			[deleted]="form.deleted"
 		></hyr-list-card>
 	</div>
 	<hyr-pagination

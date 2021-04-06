@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { EvaluationFormService } from '../service/evaluation-form.service';
-import { ActivatedRoute } from '@angular/router';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { ActivatedRoute, Router } from '@angular/router';
+import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 
@@ -21,6 +21,7 @@ export class SubmitEvaluationComponent implements OnInit {
 		private activatedRoute: ActivatedRoute,
 		private toastService: ToastService,
 		private translate: TranslateService,
+		private router: Router,
 	) {
 		// Get evaluation id
 		this.evaluationFormId = this.activatedRoute.snapshot.paramMap.get('id');
@@ -63,6 +64,10 @@ export class SubmitEvaluationComponent implements OnInit {
 							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
+
+					setTimeout(() => {
+						this.router.navigate(['/admin/evaluation-form']);
+					}, REDIRECT_AFTER_TIME);
 				},
 				_ => {
 					this.isLoading = false;
@@ -71,6 +76,7 @@ export class SubmitEvaluationComponent implements OnInit {
 		} else {
 			this.evaluationForm.update(evaluationFormData, this.evaluationFormId).subscribe(
 				() => {
+					this.isLoading = false;
 					this.toastService.show(
 						this.translate.instant('settings.evaluation_form.evaluation_form_updated_successfully'),
 						{
@@ -78,8 +84,9 @@ export class SubmitEvaluationComponent implements OnInit {
 							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
-					this.isLoading = false;
-
+					setTimeout(() => {
+						this.router.navigate(['/admin/evaluation-form']);
+					}, REDIRECT_AFTER_TIME);
 					this.getEvaluationFormDetails();
 				},
 				_ => {

@@ -25,6 +25,7 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 	@Input() experiencesLevels: ExperienceLevel[] = [];
 	@Input() fields: any;
 	@Input() sectionFormData: any;
+	@Input() selectedHighestEducation = { order: 1, id: 1, key: '' };
 	educationsList: any = [];
 	fieldsList = [];
 	selectedCountryId = '';
@@ -61,14 +62,23 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 		this.getEducationQualificationsList();
 		this.fillGradingSystemList();
 		this.getStudyMajorsList();
+		if (this.startDate.validation && this.endDate.validation) {
+			this.endDate.validation.min = this.startDate.validation.max;
+		}
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
 		// fill fields from the api
-		if (changes.fields.currentValue) {
+		if (changes.fields?.currentValue) {
 			this.fieldsList = changes.fields.currentValue;
+		} else if (changes.selectedHighestEducation?.currentValue) {
+			this.getEducationQualificationsList();
+			this.educationForms.controls.forEach((_, index: number) => {
+				setTimeout(() => {
+					this.educationFormGroup(index).controls.educational_qualification.patchValue([]);
+				});
+			});
 		}
-
 		this.initializeForm();
 
 		// for new user registration
@@ -154,7 +164,13 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 
 	getEducationQualificationsList(searchQuery: any = ''): void {
 		this.educationLevelsService
-			.getEducationLevelsList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+			.getEducationLevelsList(
+				{
+					name: searchQuery?.data?.term,
+					max_order: this.selectedHighestEducation?.id || this.selectedHighestEducation?.order,
+				},
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
 			.subscribe((data: any) => {
 				this.fillDropDownOptions(data.docs, 'educationalQualification');
 			});
@@ -204,6 +220,18 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 			this.getCitiesList();
 			this.getUniversitiesList();
 		}
+	}
+
+	// match grade value when grading changed
+	gradingChanged(): void {
+		this.educationForms.controls.forEach((_, index: number) => {
+			if (this.grade.validation) {
+				this.grade.validation.max = this.educationFormGroup(index).controls.grading_system.value;
+			}
+			this.educationFormGroup(index).controls.grade.patchValue(
+				this.educationFormGroup(index).controls.grading_system.value,
+			);
+		});
 	}
 
 	generateNewGroup(): FormGroup {
@@ -260,6 +288,10 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 	}
 
 	dateUpdated(event: any): void {
-		this.endDate.validation = { min: event.date };
+		if (event.input.key === 'start_date') {
+			this.endDate.validation = { min: event.date };
+		} else if (event.input.key === 'end_date') {
+			this.startDate.validation = { max: event.date };
+		}
 	}
 }

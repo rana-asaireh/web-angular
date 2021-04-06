@@ -146,6 +146,8 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 	}
 
 	onSubmit(): void {
+		this.formGroup.markAllAsTouched();
+
 		if (!this.checkInnerWeightsCount()) {
 			this.toastService.show(this.translate.instant('settings.evaluation_form.inner_weights_should_equal_100'), {
 				classname: 'bg-danger text-light',

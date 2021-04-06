@@ -188,6 +188,22 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 		}
 	}
 
+	// on list cleared  reset the search items list
+	dropDownCleared(event: any): void {
+		console.log(event);
+		switch (event.input.key) {
+			case 'current_country_of_residence':
+				this.getCountriesList();
+				break;
+			case 'current_city_of_residence':
+				this.getCountriesList();
+				break;
+			case 'nationality':
+				this.getCountriesList();
+				break;
+		}
+	}
+
 	getFieldValue(fieldName: string): any {
 		const fieldData = this.sectionFormData.filter((field: any) => field.name === fieldName);
 

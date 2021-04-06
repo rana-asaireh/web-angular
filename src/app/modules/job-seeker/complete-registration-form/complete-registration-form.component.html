@@ -65,6 +65,7 @@
 					<hyr-education-form
 						[formGroup]="formGroup"
 						[fields]="section.fields"
+						[selectedHighestEducation]="selectedHighestEducation"
 						[sectionFormData]="sectionFormData && sectionFormData[section.label]"
 						*ngSwitchCase="'education_information'"
 					></hyr-education-form>
@@ -72,6 +73,7 @@
 					<hyr-highest-education-form
 						[formGroup]="formGroup"
 						[sectionFormData]="sectionFormData && sectionFormData[section.label]"
+						(selectedEducationChanged)="updateSelectedHighestEducation($event)"
 						*ngSwitchCase="'highest_education'"
 					></hyr-highest-education-form>
 

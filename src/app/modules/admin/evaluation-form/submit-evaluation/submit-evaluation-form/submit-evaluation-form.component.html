@@ -30,7 +30,6 @@
 					"
 					classes="btn-primary mt-2 px-3"
 					[loading]="isLoading"
-					[disabled]="!formGroup.valid"
 					*ngIf="criteriaFormsList.categories.length"
 				>
 				</hyr-button>
@@ -40,7 +39,6 @@
 					classes="btn-primary mt-2 px-3 ml-2"
 					[loading]="isLoading"
 					type="button"
-					[disabled]="!formGroup.valid"
 					(click)="previewEvaluationForm()"
 					*ngIf="criteriaFormsList.categories.length"
 				>
