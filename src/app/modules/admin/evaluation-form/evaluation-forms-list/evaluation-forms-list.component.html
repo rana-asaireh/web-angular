@@ -52,7 +52,7 @@
 			[id]="form._id"
 			(delete)="deleteModal(form)"
 			(edit)="onEdit(form._id)"
-			[deleted]="form.deleted"
+			[deleted]="form.deleted || false"
 		></hyr-list-card>
 	</div>
 	<hyr-pagination
