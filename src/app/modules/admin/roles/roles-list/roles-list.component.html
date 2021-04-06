@@ -46,7 +46,7 @@
 			[id]="role._id"
 			(delete)="onDelete(role)"
 			(edit)="onEdit(role._id)"
-			[canEdit]="canEdit"
+			[canEdit]="canEdit && !role.deleted"
 			[canDelete]="canDelete && !role.fixed"
 			[deleted]="role.deleted"
 		></hyr-list-card>
