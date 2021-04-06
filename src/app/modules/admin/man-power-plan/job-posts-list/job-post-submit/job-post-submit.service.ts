@@ -71,7 +71,7 @@ export class JobPostSubmitService {
 				internal_hiring: !!formData.internalHiring,
 				job_description: formData.jobDescription,
 				job_requirements: formData.jobRequirements,
-				joining_date: yearMonthDay(formData.joiningDate),
+				joining_date: formData.joiningDate ? yearMonthDay(formData.joiningDate) : '',
 				immediately: !!formData.immediately,
 			},
 			preferable: {

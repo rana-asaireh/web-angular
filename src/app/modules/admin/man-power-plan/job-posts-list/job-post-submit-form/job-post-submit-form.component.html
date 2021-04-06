@@ -173,6 +173,7 @@
 						[ngClass]="field.classes || field.groupClasses || ''"
 						(dropdownChanged)="dropdownChanged($event, field)"
 						(dropDownSearch)="dropDownSearch($event, field)"
+						(checkboxUpdated)="checkboxUpdated($event, field)"
 					>
 					</hyr-job-post-field>
 				</div>

@@ -525,6 +525,10 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 					this.checkIfOptionsContainItem(fieldObject.options || [], fieldName);
 				}
 			});
+			if (this.formInitialValue.immediately) {
+				this.form.get('immediately')?.setValue(true);
+				this.form.controls.joiningDate.disable();
+			}
 		}
 		if (changes.recruitersList?.currentValue) {
 			this.setRecruitersInDropdown();
@@ -965,6 +969,16 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 
 	jobDescriptionChanged(event: string): void {
 		this.jobDescription.setValue(event);
+	}
+
+	checkboxUpdated(event: any, field: JobPostField): void {
+		if (field.groupLabel === 'joining_date') {
+			if (event.control.value) {
+				this.form.controls.joiningDate.disable();
+			} else {
+				this.form.controls.joiningDate.enable();
+			}
+		}
 	}
 
 	get jobDescription(): AbstractControl {
