@@ -614,7 +614,8 @@
 		"api_error": "API error occurred",
 		"profile": "Profile",
 		"sign_out": "Sign Out",
-		"settings": "Settings"
+		"settings": "Settings",
+		"no_results_found": "No results found"
 	},
 	"forget_password": {
 		"forget_password": "Forget Password",

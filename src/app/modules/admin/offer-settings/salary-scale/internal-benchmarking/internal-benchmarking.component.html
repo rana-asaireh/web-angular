@@ -28,8 +28,11 @@
 		<div class="modal-header d-flex justify-content-center align-items-center">
 			<h4 class="modal-title">{{ 'settings.internal_benchmarking.upload_csv_file' | translate }}</h4>
 		</div>
-		<div class="modal-body m-4 align-self-center">
+		<div class="modal-body d-flex justify-content-center align-items-center">
 			<hyr-form-input [input]="uploadCSV" [form]="formGroup" (fileUpdated)="fileUpdated($event)"></hyr-form-input>
+			<div class="mx-1 mb-3">
+				{{ 'settings.internal_benchmarking.upload_csv_file' | translate }}
+			</div>
 		</div>
 		<div class="modal-footer">
 			<hyr-button

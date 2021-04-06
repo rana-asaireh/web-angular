@@ -163,6 +163,19 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 	}
 
 	previewEvaluationForm(): void {
+		if (!this.checkInnerWeightsCount()) {
+			this.toastService.show(this.translate.instant('settings.evaluation_form.inner_weights_should_equal_100'), {
+				classname: 'bg-danger text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+			return;
+		} else if (this.generateEvaluationFormPayload().msg === 'totalShouldBeEqual100') {
+			this.toastService.show(this.translate.instant('settings.evaluation_form.total_weight_should_equal_100'), {
+				classname: 'bg-danger text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+			return;
+		}
 		const categories = this.generateEvaluationFormPayload().categories;
 		const modal = this.modalService.open(StandardEvaluationFormComponent, { size: 'xl' });
 
