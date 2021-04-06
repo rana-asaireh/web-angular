@@ -7,6 +7,7 @@ import { Stage } from '@shared/models/stage';
 import { Applicant, Applicants } from '@shared/models/applicant';
 import { Profile } from '@shared/models/profile.model';
 import { InterviewGETModel } from '@shared/models/interview.model';
+import { APPLICATION_STAGES } from '@shared/constants';
 
 @Injectable({
 	providedIn: 'root',
@@ -36,6 +37,7 @@ export class TalentAcquisitionService {
 				stages.unshift({
 					name: 'Applications',
 					total_job_applications: totalCount,
+					fixed_name: APPLICATION_STAGES.APPLICATION,
 				});
 				return stages as Stage[];
 			}),

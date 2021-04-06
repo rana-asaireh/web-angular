@@ -14,10 +14,41 @@ export class StagesListComponent implements OnInit {
 	@Input() activeStage: Stage = {
 		_id: '',
 		name: APPLICATION_STAGES.APPLICATION,
+		fixed_name: APPLICATION_STAGES.APPLICATION,
 		total_job_applications: 0,
 		actions: [],
 	};
 	@Output() stageSelected = new EventEmitter();
 
+	APPLICATION_STAGES = APPLICATION_STAGES;
+
 	ngOnInit(): void {}
+
+	getStageHeadClass(stage: string = ''): string {
+		if (stage === APPLICATION_STAGES.JUNK) {
+			return 'btn-danger';
+		} else if (stage === APPLICATION_STAGES.APPLICATION) {
+			return 'btn-primary';
+		} else {
+			return 'bg-light-blue-300';
+		}
+	}
+
+	getStageClass(stage: string = ''): string {
+		if (stage === APPLICATION_STAGES.JUNK) {
+			return 'bg-light-danger';
+		} else if (stage === APPLICATION_STAGES.APPLICATION) {
+			return 'bg-primary';
+		} else {
+			return 'bg-light-blue-200';
+		}
+	}
+
+	getTextClass(stage: string = ''): string {
+		if (stage === APPLICATION_STAGES.APPLICATION) {
+			return 'text-white';
+		} else {
+			return 'text-primary';
+		}
+	}
 }
