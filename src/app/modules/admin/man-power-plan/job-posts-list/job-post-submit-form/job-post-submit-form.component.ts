@@ -129,16 +129,6 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			classes: 'col-3 mt-3',
 			validation: {
 				required: true,
-				custom: {
-					to: (control: AbstractControl) => {
-						if (new Date(control.value) > new Date(this.form.get('jobStartDate')?.value)) {
-							return {
-								lessThanExpiryDate: true,
-							};
-						}
-						return null;
-					},
-				},
 			},
 		},
 		{

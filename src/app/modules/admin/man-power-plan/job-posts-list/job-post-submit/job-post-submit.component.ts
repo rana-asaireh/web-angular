@@ -65,6 +65,13 @@ export class JobPostSubmitComponent implements OnInit {
 	closeModal(): void {
 		this.form.markAllAsTouched();
 		if (this.form.valid) {
+			if (!this.startAndExpiryDatesValid()) {
+				this.toastService.show(this.translateService.instant('man_power_plan.start_expiry_dates_validation'), {
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+				return;
+			}
 			const formData = this.form.value;
 			const levelsApprovers: UnitApprover[] = [];
 			const orgStructure = this.orgStructureList?.find(org => {
@@ -105,6 +112,18 @@ export class JobPostSubmitComponent implements OnInit {
 				}
 			}
 		}
+	}
+
+	startAndExpiryDatesValid(): boolean {
+		const startDateValue = this.form.controls.jobStartDate.value;
+		const expiryDateValue = this.form.controls.jobExpiryDate.value;
+		if (
+			new Date(startDateValue.year, startDateValue.month, startDateValue.day) <
+			new Date(expiryDateValue.year, expiryDateValue.month, expiryDateValue.day)
+		) {
+			return true;
+		}
+		return false;
 	}
 
 	createWithFullDetails(formData: any, levelsApprovers: UnitApprover[], hiringManagers: any[]): void {
