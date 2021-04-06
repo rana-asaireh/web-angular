@@ -115,6 +115,9 @@ export class JobPostSubmitComponent implements OnInit {
 	}
 
 	startAndExpiryDatesValid(): boolean {
+		if (!this.form.controls.jobStartDate || !this.form.controls.jobExpiryDate) {
+			return true;
+		}
 		const startDateValue = this.form.controls.jobStartDate.value;
 		const expiryDateValue = this.form.controls.jobExpiryDate.value;
 		if (

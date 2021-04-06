@@ -345,50 +345,50 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			],
 		},
 	];
-	assessmentTestForCandidatesFields: JobPostField[] = [
-		{
-			classes: 'col-6 mt-3',
-			key: 'assessmentTestForCandidatesFlag',
-			label: 'assessment_test_for_candidates',
-			configs: {
-				hideTopLabel: true,
-				values: [
-					{
-						value: true,
-						label: 'yes',
-					},
-					{
-						value: false,
-						label: 'no',
-					},
-				],
-			},
-		},
-		{
-			classes: 'col-6 mt-3',
-			key: 'assessmentTestForCandidates',
-			label: '',
-			// its important to define options here so the field take it when you edit on it
-			options: [],
-			dropDownSearch: (/* event: any */) => {
-				this.loadAssessmentTestForCandidates(/* event.data.term */);
-			},
-			configs: {
-				multiple: true,
-				hideTopLabel: true,
-				values: [
-					{
-						value: true,
-						label: 'yes',
-					},
-					{
-						value: false,
-						label: 'no',
-					},
-				],
-			},
-		},
-	];
+	// assessmentTestForCandidatesFields: JobPostField[] = [
+	// 	{
+	// 		classes: 'col-6 mt-3',
+	// 		key: 'assessmentTestForCandidatesFlag',
+	// 		label: 'assessment_test_for_candidates',
+	// 		configs: {
+	// 			hideTopLabel: true,
+	// 			values: [
+	// 				{
+	// 					value: true,
+	// 					label: 'yes',
+	// 				},
+	// 				{
+	// 					value: false,
+	// 					label: 'no',
+	// 				},
+	// 			],
+	// 		},
+	// 	},
+	// 	{
+	// 		classes: 'col-6 mt-3',
+	// 		key: 'assessmentTestForCandidates',
+	// 		label: '',
+	// 		// its important to define options here so the field take it when you edit on it
+	// 		options: [],
+	// 		dropDownSearch: (/* event: any */) => {
+	// 			this.loadAssessmentTestForCandidates(/* event.data.term */);
+	// 		},
+	// 		configs: {
+	// 			multiple: true,
+	// 			hideTopLabel: true,
+	// 			values: [
+	// 				{
+	// 					value: true,
+	// 					label: 'yes',
+	// 				},
+	// 				{
+	// 					value: false,
+	// 					label: 'no',
+	// 				},
+	// 			],
+	// 		},
+	// 	},
+	// ];
 	countries: Country[] = [];
 	selectedCountry = '';
 	benefitsCheckBoxes: Checkbox[] = [];
