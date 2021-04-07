@@ -1,7 +1,7 @@
 import { Admin } from '@shared/models/admin.model';
 
 export interface Approver {
-	admins?: Admin[];
+	admins: Admin[];
 	approved: number;
 	_id: string;
 	approver: string;

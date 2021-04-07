@@ -31,7 +31,7 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 		);
 
 		modal.result
-			.then(result => {
+			.then(() => {
 				this.shareOfferLetter();
 			})
 			.catch(() => {})
