@@ -14,7 +14,8 @@
 						controlName="language"
 						[input]="language"
 						(dropDownSearch)="getLanguagesList($event)"
-						(dropdownCleared)="getLanguagesList()"
+						(dropdownOpened)="getLanguagesList($event)"
+						(dropdownCleared)="resetLanguagesList()"
 						[form]="languageGroup(index)"
 					></hyr-form-input>
 					<div class="position-absolute remove-btn" *ngIf="this.languages.length > 1">

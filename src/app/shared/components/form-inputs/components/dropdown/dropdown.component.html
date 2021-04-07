@@ -13,6 +13,7 @@
 			(search)="search($event)"
 			(remove)="remove($event)"
 			(clear)="cleared($event)"
+			(open)="opened($event)"
 			[readonly]="input?.config?.isReadOnly"
 			[placeholder]="input['placeholder'] || '' | translate"
 			[addTag]="input?.config?.addTag"

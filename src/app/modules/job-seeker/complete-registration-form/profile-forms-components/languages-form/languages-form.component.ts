@@ -110,16 +110,35 @@ export class LanguagesFormComponent implements OnInit, OnChanges {
 		return this.formGroup.get('languages') as FormArray;
 	}
 
+	resetLanguagesList(): void {
+		this.languagesList = [];
+		this.languages.value.forEach((item: any) => {
+			if (item.language) {
+				this.languagesList.push(item);
+			}
+		});
+
+		this.getLanguagesList();
+	}
+
 	getLanguagesList(searchQuery: any = ''): void {
 		this.languagesService
 			.getLanguagesList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {
+				this.languagesList.forEach((selectedLanguage: any) => {
+					data.docs.forEach((item: any, index: number) => {
+						if (selectedLanguage.language === item._id) {
+							data.docs.splice(index, 1);
+						}
+					});
+				});
 				this.fillLanguagesList(data.docs);
 			});
 	}
 
 	fillLanguagesList(languagesList: Language[]): void {
 		this.ref.detectChanges();
+
 		this.language.options = languagesList.map((language, index) => {
 			return {
 				id: index,
@@ -143,5 +162,6 @@ export class LanguagesFormComponent implements OnInit, OnChanges {
 
 	removeLanguage(index: number): void {
 		this.languages.removeAt(index);
+		this.resetLanguagesList();
 	}
 }

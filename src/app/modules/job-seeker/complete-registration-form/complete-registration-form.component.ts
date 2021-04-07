@@ -75,6 +75,7 @@ export class CompleteRegistrationFormComponent implements OnInit {
 	}
 
 	onSubmit(): void {
+		console.log(this.formGroup);
 		this.formGroup.markAllAsTouched();
 		this.completeRegistrationFormService
 			.update(

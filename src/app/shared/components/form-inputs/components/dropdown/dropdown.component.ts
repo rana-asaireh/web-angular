@@ -12,6 +12,7 @@ export class DropdownComponent implements OnInit {
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() dropdownChanged = new EventEmitter<any>();
+	@Output() dropdownOpened = new EventEmitter<any>();
 	@Output() dropdownCleared = new EventEmitter<any>();
 	@Output() dropdownRemove = new EventEmitter<any>();
 	@Output() dropdownSearch = new EventEmitter<any>();
@@ -46,6 +47,10 @@ export class DropdownComponent implements OnInit {
 	}
 
 	cleared(id: string): void {
+		this.dropdownCleared.emit({ id, input: this.input });
+	}
+
+	opened(id: string): void {
 		this.dropdownCleared.emit({ id, input: this.input });
 	}
 

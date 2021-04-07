@@ -43,7 +43,7 @@ export class PreviousEmployeeFormComponent implements OnInit, OnChanges {
 
 	ngOnChanges(): void {
 		// prefilled the value
-		if (this.getFieldValue('ex_employee')) {
+		if (this.getFieldValue('ex_employee') && this.previousEmployeeControl && this.employeeIdControl) {
 			this.previousEmployeeControl.patchValue(this.getFieldValue('ex_employee'));
 			this.employeeIdControl.patchValue(this.getFieldValue('employee_id'));
 		} else {
