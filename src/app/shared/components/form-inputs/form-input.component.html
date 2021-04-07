@@ -64,6 +64,14 @@
 		>
 		</hyr-datepicker>
 
+		<hyr-time-picker
+			*ngSwitchCase="'timePicker'"
+			[input]="input"
+			[form]="form"
+			(inputUpdated)="timePickerInputUpdated($event)"
+		>
+		</hyr-time-picker>
+
 		<hyr-textarea *ngSwitchCase="'textarea'" [input]="input" [form]="form"> </hyr-textarea>
 
 		<hyr-counter

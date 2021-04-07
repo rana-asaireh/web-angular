@@ -3,9 +3,12 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
-import { Stage } from '@shared/models/stage';
+import { Stage } from '@shared/models/stage.model';
 import { Applicant, Applicants } from '@shared/models/applicant';
 import { Profile } from '@shared/models/profile.model';
+import { InterviewGETModel } from '@shared/models/interview.model';
+import { APPLICATION_STAGES } from '@shared/constants';
+import { SharedApplicationsList } from '@shared/models/shared-application.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -35,6 +38,7 @@ export class TalentAcquisitionService {
 				stages.unshift({
 					name: 'Applications',
 					total_job_applications: totalCount,
+					fixed_name: APPLICATION_STAGES.APPLICATION,
 				});
 				return stages as Stage[];
 			}),
@@ -78,20 +82,6 @@ export class TalentAcquisitionService {
 	moveCandidateToShortList(applicationId: string): Observable<Applicants> {
 		return this.http
 			.put(`${apiPaths.admin.talentAcquisition.shortlistCandidate.replace('{id}', applicationId)}`, {})
-			.pipe(
-				map((data: any) => {
-					return data;
-				}),
-			);
-	}
-
-	/**
-	 * move candidate to interview
-	 * @return Observable
-	 */
-	moveCandidateToInterview(applicationId: string): Observable<Applicants> {
-		return this.http
-			.put(`${apiPaths.admin.talentAcquisition.moveToInterview.replace('{id}', applicationId)}`, {})
 			.pipe(
 				map((data: any) => {
 					return data;
@@ -296,6 +286,19 @@ export class TalentAcquisitionService {
 		);
 	}
 
+	/**
+	 * move candidate to interview
+	 * @return Observable
+	 */
+	moveCandidateToInterview(applicationId: string, interview: any): Observable<Applicants> {
+		return this.http
+			.put(`${apiPaths.admin.talentAcquisition.moveToInterview.replace('{id}', applicationId)}`, interview)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
 	getTeamFeeds(applicationId: string): Observable<any> {
 		return this.http
 			.get(`${apiPaths.admin.talentAcquisition.teamFeeds.replace('{applicationId}', applicationId)}`)
@@ -305,7 +308,17 @@ export class TalentAcquisitionService {
 				}),
 			);
 	}
-
+	/**
+	 * move candidate to interview
+	 * @return Observable
+	 */
+	inviteCandidate(interview: any): Observable<Applicants> {
+		return this.http.post(apiPaths.admin.talentAcquisition.interviews.replace('{id}', ''), interview).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
 	getApplicantProfile(id: string): Observable<Profile> {
 		return this.http.get(`${apiPaths.admin.talentAcquisition.applicantProfile.replace('{id}', id)}`).pipe(
 			map((data: any) => {
@@ -314,6 +327,11 @@ export class TalentAcquisitionService {
 		);
 	}
 
+	moveToStage(applicationId: string, stageId: string): Observable<any> {
+		return this.http.put(`${apiPaths.admin.talentAcquisition.moveToStage.replace('{id}', applicationId)}`, {
+			stage: stageId,
+		});
+	}
 	// post a comment in team feeds
 	postComment(applicationId: string, comment: string): Observable<any> {
 		return this.http
@@ -367,6 +385,40 @@ export class TalentAcquisitionService {
 
 				return { mainBarsData, otherBarsData };
 			}),
+		);
+	}
+
+	getInterviews(jobApplicationId?: string, jobPostId?: string): Observable<InterviewGETModel> {
+		const params = [jobApplicationId, jobPostId].filter(param => param).join('&');
+		return this.http.get(`${apiPaths.admin.talentAcquisition.interviews.replace('{id}', '')}?${params}`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	/**
+	 * accept profile by hiring manager
+	 * @return Observable
+	 */
+	acceptApplicant(applicant: string): Observable<any> {
+		return this.http.put(apiPaths.admin.talentAcquisition.acceptApplicant.replace('{id}', applicant), {}).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+	rejectApplicant(applicant: string): Observable<any> {
+		return this.http.put(apiPaths.admin.talentAcquisition.acceptApplicant.replace('{id}', applicant), {}).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	getSharedApplications(options: any): Observable<SharedApplicationsList> {
+		return this.http.get<SharedApplicationsList>(
+			`${apiPaths.admin.talentAcquisition.sharedJobApplications}?page=${options?.page || '1'}`,
 		);
 	}
 }

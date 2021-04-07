@@ -35,8 +35,14 @@ export class RadioComponent implements OnInit {
 	ngOnInit(): void {}
 
 	inputChanged(event: any): void {
-		this.form.controls[this.input.key].patchValue(event.target.value);
-		this.input.value = event.target.value;
-		this.inputUpdated.emit({ input: this.input, value: event.target.value });
+		let value = '';
+		if (event.target) {
+			value = event.target.value;
+		} else {
+			value = event;
+		}
+		this.form.controls[this.input.key].patchValue(value);
+		this.input.value = value;
+		this.inputUpdated.emit({ input: this.input, value });
 	}
 }

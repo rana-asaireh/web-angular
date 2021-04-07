@@ -6,6 +6,7 @@
 			[formControlName]="input.key"
 			[value]="radio.value"
 			aria-label="radio"
+			(change)="inputChanged(radio.value)"
 		/>
 		<label class="form-check-label px-2" [for]="input.key + i">
 			{{ input.label + radio.label | translate }}
