@@ -39,20 +39,9 @@ export class PreviousEmployeeFormComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		this.initializeForm();
-		if (this.employeeId.validation) {
-			this.employeeId.validation.required = this.getFieldValue('ex_employee');
-			console.log(this.employeeId.validation);
-			console.log(this.employeeId.validation.required);
-		}
 	}
 
 	ngOnChanges(): void {
-		if (this.employeeId.validation) {
-			this.employeeId.validation.required = this.getFieldValue('ex_employee');
-			console.log(this.employeeId.validation);
-			console.log(this.employeeId.validation.required);
-		}
-
 		// prefilled the value
 		if (this.getFieldValue('ex_employee')) {
 			this.previousEmployeeControl.patchValue(this.getFieldValue('ex_employee'));
@@ -62,6 +51,12 @@ export class PreviousEmployeeFormComponent implements OnInit, OnChanges {
 			setTimeout(() => {
 				this.previousEmployeeControl.patchValue(false);
 			});
+		}
+	}
+
+	radioUpdated($event: any): void {
+		if (this.employeeId.validation) {
+			this.employeeId.validation.required = $event.value;
 		}
 	}
 
@@ -75,11 +70,6 @@ export class PreviousEmployeeFormComponent implements OnInit, OnChanges {
 
 	initializeForm(): void {
 		this.formGroup.addControl('ex_employee', this.inputsGenerator.generateFormControl(this.previousEmployee));
-		if (this.employeeId.validation) {
-			this.employeeId.validation.required = this.getFieldValue('ex_employee');
-			console.log(this.employeeId.validation);
-			console.log(this.employeeId.validation.required);
-		}
 		this.formGroup.addControl('employee_id', this.inputsGenerator.generateFormControl(this.employeeId));
 	}
 
