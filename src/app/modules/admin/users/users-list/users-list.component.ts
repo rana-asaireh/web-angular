@@ -10,6 +10,7 @@ import { ADMIN_ROLES, getPaginationInitials } from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
 import { ActivatedRoute } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
+import { FormGroup } from '@angular/forms';
 @Component({
 	selector: 'hyr-users-list',
 	templateUrl: './users-list.component.html',
@@ -31,6 +32,7 @@ export class UsersListComponent implements OnInit {
 	};
 	loaded = false;
 	noResultsFound = false;
+	form: FormGroup = new FormGroup({});
 
 	constructor(
 		private usersService: UsersService,
@@ -108,6 +110,8 @@ export class UsersListComponent implements OnInit {
 							this.alertMessage = error.error?.errors[0]?.msg;
 						},
 						() => {
+							// set search bar filter to active
+							this.form.controls.filter.setValue('active');
 							this.usersService.getUsersList({ page: 1 }).subscribe((res: UsersList) => {
 								this.setPagination(1, res.totalDocs, res.limit);
 								this.usersList = res;
