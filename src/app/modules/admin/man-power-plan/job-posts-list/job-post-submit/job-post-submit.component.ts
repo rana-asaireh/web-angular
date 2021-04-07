@@ -22,6 +22,7 @@ import { TranslateService } from '@ngx-translate/core';
 export class JobPostSubmitComponent implements OnInit {
 	@Input() id = '';
 	@Input() formInitialValue: any = null;
+	@Input() isEdit = false;
 	@Output() fullDetailsOpened: EventEmitter<any> = new EventEmitter();
 	isFullDetails = false;
 	form: FormGroup = new FormGroup({});

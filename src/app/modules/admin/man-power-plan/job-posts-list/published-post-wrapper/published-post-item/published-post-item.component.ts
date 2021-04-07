@@ -96,6 +96,7 @@ export class PublishedPostItemComponent implements OnInit {
 		});
 
 		this.jobPostModalReference.componentInstance.id = this.id;
+		this.jobPostModalReference.componentInstance.isEdit = true;
 
 		if (this.id) {
 			this.jobPostModalReference.shown.subscribe(() => {

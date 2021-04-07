@@ -798,7 +798,8 @@
 		"publish_job_post_confirmation_body": "Are you sure you want to publish this job post?",
         "interviews": "Interviews",
 		"create_successful": "Job created successfully",
-		"start_expiry_dates_validation": "Job start date must be less then job expiry date"
+		"start_expiry_dates_validation": "Job start date must be less then job expiry date",
+		"edit_budgeted_vacancy": "Edit Vacancy"
 	},
 	"talent_acquisition": {
 		"location": "Location",
