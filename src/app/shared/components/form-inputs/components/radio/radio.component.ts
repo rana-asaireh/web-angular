@@ -34,7 +34,7 @@ export class RadioComponent implements OnInit {
 
 	ngOnInit(): void {}
 
-	inputChanged(value: boolean): void {
+	inputChanged(value: any): void {
 		this.inputUpdated.emit({ input: this.input, value });
 	}
 }
