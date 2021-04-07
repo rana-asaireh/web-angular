@@ -1,4 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
+import { ModalComponent } from '@shared/components/modal/modal.component';
 import { FIXED_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
 import { JobPostGETModel } from '@shared/models/job-post.model';
@@ -22,6 +25,8 @@ export class SharedActionComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
+		private modalService: NgbModal,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {}
@@ -41,21 +46,53 @@ export class SharedActionComponent implements OnInit {
 	}
 
 	acceptProfile(): void {
-		this.talentAcquisitionService.acceptApplicant(this.application._id).subscribe(() => {
-			this.refreshApplicant.emit({});
-			this.toastService.show('talent_acquisition.candidate_moved_to_shortlist_successfully', {
-				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
-			});
+		const modalReference = this.modalService.open(ModalComponent, {
+			size: 'lg',
 		});
+		modalReference.componentInstance.header = this.translateService.instant(
+			'talent_acquisition.accept_application_confirmation_popup_header',
+		);
+
+		modalReference.componentInstance.body = this.translateService.instant(
+			'talent_acquisition.accept_application_confirmation_popup_body',
+		);
+
+		modalReference.result.then(
+			() => {
+				this.talentAcquisitionService.acceptApplicant(this.application._id).subscribe(() => {
+					this.refreshApplicant.emit({});
+					this.toastService.show('talent_acquisition.candidate_moved_to_shortlist_successfully', {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+				});
+			},
+			() => {},
+		);
 	}
 	rejectProfile(): void {
-		this.talentAcquisitionService.rejectApplicant(this.application._id).subscribe(() => {
-			this.refreshApplicant.emit({});
-			this.toastService.show('talent_acquisition.candidate_moved_to_shortlist_successfully', {
-				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
-			});
+		const modalReference = this.modalService.open(ModalComponent, {
+			size: 'lg',
 		});
+		modalReference.componentInstance.header = this.translateService.instant(
+			'talent_acquisition.reject_application_confirmation_popup_header',
+		);
+
+		modalReference.componentInstance.body = this.translateService.instant(
+			'talent_acquisition.reject_application_confirmation_popup_body',
+		);
+
+		modalReference.result.then(
+			() => {
+				this.talentAcquisitionService.rejectApplicant(this.application._id).subscribe(() => {
+					this.refreshApplicant.emit({});
+					this.toastService.show('talent_acquisition.candidate_moved_to_shortlist_successfully', {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+				});
+			},
+			() => {},
+		);
 	}
 }

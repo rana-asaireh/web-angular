@@ -106,14 +106,13 @@ export class StagesComponent implements OnInit {
 	}
 
 	isSharedStage(stage: Stage): boolean {
-		if (stage.actions) {
-			for (const action of stage.actions) {
-				if (action.name === 'shared') {
-					return true;
-				}
-			}
+		// TODO: remove test code
+		console.log('stage', stage);
+		return true;
+		/* 	if (stage.actions) {
+			return !!stage.actions.find(action => action.name === 'shared');
 		}
-		return false;
+		return false; */
 	}
 
 	stageSelected(stage: Stage): void {

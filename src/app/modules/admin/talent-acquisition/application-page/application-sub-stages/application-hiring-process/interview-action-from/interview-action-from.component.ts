@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges, ViewChild } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -23,14 +23,11 @@ import { User } from '@shared/models/user.model';
 import { formatDate } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
 import { fromNgbDateToDate } from '@shared/utilities/dates';
-import { NgbDate } from '@ng-bootstrap/ng-bootstrap';
+import { NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
+type SelectedDate = NgbDate & { slots: FormArray; dateString: string };
 export interface SelectedDates {
-	[key: string]: (NgbDate & { slots: FormArray }) | null;
-}
-export interface LastSelectedDate {
-	date: NgbDate;
-	slots: FormArray;
+	[key: string]: SelectedDate;
 }
 @Component({
 	selector: 'hyr-interview-action-from',
@@ -65,7 +62,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	timezones: Timezone[] = [];
 	INTERVIEW_CHANNEL = INTERVIEW_CHANNEL;
 	fullNamePipe: FullNamePipe;
-	lastSelectedDate!: LastSelectedDate | null;
+	lastSelectedDate!: SelectedDate | null;
 	timeSlotSchema = new TimePicker({
 		key: 'time',
 		label: '',
@@ -78,7 +75,10 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		},
 	});
 	fromNgbDateToDate = fromNgbDateToDate;
-
+	expandedDates: string[] = [];
+	selectedInterview: InterviewGETModel | null = null;
+	@ViewChild('interviewDateTimePopup') interviewDateTimePopup: any;
+	dateTimeDetailsForInterviewModalReference: any;
 	constructor(
 		private usersService: UsersService,
 		private evaluationFormsService: EvaluationFormService,
@@ -86,6 +86,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		private timezonesService: TimezonesService,
 		private translateService: TranslateService,
 		private fb: FormBuilder,
+		private modalService: NgbModal,
 	) {
 		this.fullNamePipe = new FullNamePipe();
 	}
@@ -175,9 +176,6 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		this.evaluationFormsDropdown = new Dropdown({
 			key: 'evaluationForms',
 			label: 'talent_acquisition.evaluation_form',
-			config: {
-				multiple: true,
-			},
 			validation: {
 				required: true,
 			},
@@ -271,16 +269,20 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		} interview at: <br> ${this.getInterviewTimeString(interview)}`;
 	}
 
-	getInterviewTimeString(interview: Interview): string {
-		return interview.slots
-			.map(slot => {
-				return formatDate(
-					slot.time,
-					'd MMM, y - h:m:sa',
-					this.translateService.currentLang || this.translateService.langs[0],
-				);
-			})
-			.join(', ');
+	getInterviewTimeString(interview?: Interview): string {
+		return (
+			(interview &&
+				interview.slots
+					.map(slot => {
+						return formatDate(
+							slot.time,
+							'd MMM, y - h:m:sa',
+							this.translateService.currentLang || this.translateService.langs[0],
+						);
+					})
+					.join('<br>')) ||
+			''
+		);
 	}
 
 	loadEvaluationForms(): Observable<any> {
@@ -342,21 +344,31 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	}
 
 	onDateSelection(date: NgbDate): void {
+		const dateString = this.getDateString(date);
+		const lastSelectedDateString = this.lastSelectedDate && this.getDateString(this.lastSelectedDate);
 		// unselect if the current selected date get clicked on it
-		if (
-			this.selectedDates[this.getDateString(date)] &&
-			this.lastSelectedDate &&
-			this.getDateString(this.lastSelectedDate.date) === this.getDateString(date)
-		) {
+		if (this.selectedDates[dateString] && this.lastSelectedDate && lastSelectedDateString === dateString) {
 			this.lastSelectedDate = null;
-			this.selectedDates[this.getDateString(date)] = null;
-		} else if (this.selectedDates[this.getDateString(date)]) {
+			const expandId = this.expandedDates.indexOf(dateString);
+			if (expandId > -1) {
+				this.expandedDates.splice(expandId, 1);
+			}
+			delete this.selectedDates[dateString];
+		} else if (this.selectedDates[dateString]) {
 			this.lastSelectedDate = {
-				date,
-				slots: this.selectedDates[this.getDateString(date)]?.slots || new FormArray([]),
+				...date,
+				equals: date.equals,
+				before: date.before,
+				after: date.after,
+				slots: this.selectedDates[dateString]?.slots || new FormArray([]),
+				dateString,
 			};
+			const expandId = this.expandedDates.indexOf(dateString);
+			if (expandId < 0 && dateString) {
+				this.expandedDates.push(dateString);
+			}
 		} else {
-			this.selectedDates[this.getDateString(date)] = {
+			this.selectedDates[dateString] = {
 				...date,
 				after: date.after,
 				before: date.before,
@@ -366,25 +378,34 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 						time: this.inputsGeneratorService.generateFormControl(this.timeSlotSchema),
 					}),
 				]),
+				dateString,
 			};
 
 			this.lastSelectedDate = {
-				date,
-				slots: this.selectedDates[this.getDateString(date)]?.slots || new FormArray([]),
+				...date,
+				after: date.after,
+				before: date.before,
+				equals: date.equals,
+				slots: this.selectedDates[dateString]?.slots || new FormArray([]),
+				dateString,
 			};
+			const expandId = this.expandedDates.indexOf(dateString);
+			if (expandId < 0 && dateString) {
+				this.expandedDates.push(dateString);
+			}
 		}
 	}
 
 	isDaySelected(date: any): boolean {
-		return !!this.selectedDates[`${date.day}-${date.month}-${date.year}`];
+		return !!this.selectedDates[this.getDateString(date)];
 	}
 
 	getDateString(date: NgbDate): string {
-		return `${date.day}-${date.month}-${date.year}`;
+		return `a${date.day}a${date.month}a${date.year}a`;
 	}
 
-	getSelectedDateFormGroup(selectedDate: LastSelectedDate): FormArray {
-		return selectedDate.slots.get('slots') as FormArray;
+	getSelectedDateFormGroup(selectedDate: SelectedDate): FormArray {
+		return selectedDate?.slots.get('slots') as FormArray;
 	}
 
 	// just to skip type validation here
@@ -392,8 +413,8 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		return formGroup;
 	}
 
-	addTimeSlot(): void {
-		this.lastSelectedDate?.slots.push(
+	addTimeSlot(dateObject: SelectedDate): void {
+		dateObject?.slots.push(
 			new FormGroup({
 				time: this.inputsGeneratorService.generateFormControl(this.timeSlotSchema),
 			}),
@@ -404,11 +425,33 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		this.lastSelectedDate?.slots.removeAt(index);
 	}
 
+	get selectedDatesAsAnArray(): SelectedDate[] {
+		return Object.values(this.selectedDates);
+	}
 	get selectedDatesLength(): number {
-		return Object.keys(this.selectedDates).length;
+		return this.selectedDatesAsAnArray.length;
 	}
 
 	getInterviewersList(interview: Interview): string {
 		return interview.interviewers.map(interviewer => this.fullNamePipe.transform(interviewer)).join(',');
+	}
+
+	selectedDatesTrackByFunction(_: number, item: SelectedDate): string {
+		return item.dateString;
+	}
+
+	openTimeDetailsForInterview(interview: InterviewGETModel): void {
+		this.selectedInterview = interview;
+		this.dateTimeDetailsForInterviewModalReference = this.modalService.open(this.interviewDateTimePopup, {
+			size: 'sm',
+		});
+		this.dateTimeDetailsForInterviewModalReference.result.then(
+			() => {},
+			() => {},
+		);
+	}
+
+	closeInterviewDateTimePopup(): void {
+		this.dateTimeDetailsForInterviewModalReference.close();
 	}
 }

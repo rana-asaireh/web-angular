@@ -220,6 +220,7 @@ export const apiPaths = {
 			bulkFeedBack: environment.apiPath + '/job-applications/bulk-feedback',
 			acceptApplicant: environment.apiPath + '/job-applications/{id}/accept',
 			rejectApplicant: environment.apiPath + '/job-applications/{id}/reject',
+			sharedJobApplications: environment.apiPath + '/job-applications/current-user/shared',
 		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,
