@@ -55,14 +55,14 @@
 						<span class="p-2 material-icons fs-16"> create </span>
 					</button>
 					<button
-						(click)="deleteModal(user)"
+						(click)="deleteModal(user, false)"
 						class="btn btn-delete p-0 primary-border"
 						*ngIf="canDelete && !user.deleted"
 					>
 						<span class="p-2 material-icons fs-16">delete</span>
 					</button>
 					<button
-						(click)="deleteModal(user)"
+						(click)="deleteModal(user, true)"
 						class="btn btn-delete p-0 primary-border"
 						*ngIf="canDelete && user.deleted"
 					>

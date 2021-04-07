@@ -71,7 +71,7 @@ export class UsersListComponent implements OnInit {
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_DELETE);
 		this.canEdit = this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_UPDATE);
 	}
-	async deleteModal(user: User): Promise<void> {
+	async deleteModal(user: User, isRestore: boolean): Promise<void> {
 		const name = user.first_name + ' ' + user.last_name;
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 		if (user.deleted) {
@@ -90,10 +90,17 @@ export class UsersListComponent implements OnInit {
 					this.loading = true;
 					this.usersService.deleteUser(user._id, user.deleted).subscribe(
 						() => {
-							this.alertMessage = this.translateService.instant(
-								'settings.admin.users.deleted_user_success_body',
-								{ user: name },
-							);
+							if (isRestore) {
+								this.alertMessage = this.translateService.instant(
+									'settings.admin.users.restored_user_success_body',
+									{ user: name },
+								);
+							} else {
+								this.alertMessage = this.translateService.instant(
+									'settings.admin.users.deleted_user_success_body',
+									{ user: name },
+								);
+							}
 						},
 						(error: HttpErrorResponse) => {
 							this.loading = false;
