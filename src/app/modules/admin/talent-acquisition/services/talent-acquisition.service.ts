@@ -3,10 +3,12 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
-import { Stage } from '@shared/models/stage';
+import { Stage } from '@shared/models/stage.model';
 import { Applicant, Applicants } from '@shared/models/applicant';
 import { Profile } from '@shared/models/profile.model';
 import { InterviewGETModel } from '@shared/models/interview.model';
+import { APPLICATION_STAGES } from '@shared/constants';
+import { SharedApplicationsList } from '@shared/models/shared-application.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -36,6 +38,7 @@ export class TalentAcquisitionService {
 				stages.unshift({
 					name: 'Applications',
 					total_job_applications: totalCount,
+					fixed_name: APPLICATION_STAGES.APPLICATION,
 				});
 				return stages as Stage[];
 			}),
@@ -391,6 +394,31 @@ export class TalentAcquisitionService {
 			map((data: any) => {
 				return data;
 			}),
+		);
+	}
+
+	/**
+	 * accept profile by hiring manager
+	 * @return Observable
+	 */
+	acceptApplicant(applicant: string): Observable<any> {
+		return this.http.put(apiPaths.admin.talentAcquisition.acceptApplicant.replace('{id}', applicant), {}).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+	rejectApplicant(applicant: string): Observable<any> {
+		return this.http.put(apiPaths.admin.talentAcquisition.acceptApplicant.replace('{id}', applicant), {}).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	getSharedApplications(options: any): Observable<SharedApplicationsList> {
+		return this.http.get<SharedApplicationsList>(
+			`${apiPaths.admin.talentAcquisition.sharedJobApplications}?page=${options?.page || '1'}`,
 		);
 	}
 }

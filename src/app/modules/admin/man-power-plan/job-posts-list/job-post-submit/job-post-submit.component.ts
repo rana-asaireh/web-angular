@@ -137,7 +137,7 @@ export class JobPostSubmitComponent implements OnInit {
 			)
 			.subscribe(
 				() => {
-					this.toastService.show('man_power_plan.create_successful', {
+					this.toastService.show(this.translateService.instant('man_power_plan.create_successful'), {
 						classname: 'bg-success text-light',
 						delay: TOAST_DEFAULT_DELAY,
 					});

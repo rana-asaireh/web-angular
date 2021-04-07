@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Stage } from '@shared/models/stage';
+import { Stage } from '@shared/models/stage.model';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap } from '@angular/router';
@@ -106,14 +106,13 @@ export class StagesComponent implements OnInit {
 	}
 
 	isSharedStage(stage: Stage): boolean {
-		if (stage.actions) {
-			for (const action of stage.actions) {
-				if (action.name === 'shared') {
-					return true;
-				}
-			}
+		// TODO: remove test code
+		console.log('stage', stage);
+		return true;
+		/* 	if (stage.actions) {
+			return !!stage.actions.find(action => action.name === 'shared');
 		}
-		return false;
+		return false; */
 	}
 
 	stageSelected(stage: Stage): void {

@@ -159,7 +159,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			this.openShareToHiringMgrModal(action);
 			return;
 		}
-
 		switch (action.type) {
 			case 'confirmation':
 				this.showConfirmModal(action.actionName, action.message);

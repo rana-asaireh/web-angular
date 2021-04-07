@@ -36,9 +36,10 @@
 				[stages]="stages"
 			></hyr-application-stages>
 			<hyr-application-sub-stages
-				[fields]="profile"
 				[stages]="stages"
+				[profileFields]="profile"
 				[application]="application"
+				[jobPost]="jobPost"
 				(refreshApplicant)="loadApplication()"
 			></hyr-application-sub-stages>
 		</div>

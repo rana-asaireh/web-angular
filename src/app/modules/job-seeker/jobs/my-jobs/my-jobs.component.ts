@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Applicant } from '@shared/models/applicant';
-import { Stage } from '@shared/models/stage';
+import { Stage } from '@shared/models/stage.model';
 import { JobsService } from '../services/jobs.service';
 
 @Component({

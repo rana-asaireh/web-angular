@@ -144,7 +144,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			label: 'city_of_the_job',
 			classes: 'col-3 mt-3',
 			dropDownSearch: (event: any) => {
-				this.loadCountryCities(event.data.term);
+				this.loadCountryCities(this.selectedCountry, event.data.term);
 			},
 			// its important to define options here so the field take it when you edit on it
 			options: [],
@@ -393,13 +393,13 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				hideTopLabel: true,
 			},
 		},
-		{
-			classes: 'col-3 mt-3',
-			key: 'criteriaAge',
-			configs: {
-				hideTopLabel: true,
-			},
-		},
+		// {
+		// 	classes: 'col-3 mt-3',
+		// 	key: 'criteriaAge',
+		// 	configs: {
+		// 		hideTopLabel: true,
+		// 	},
+		// },
 		{
 			classes: 'col-3 mt-3',
 			key: 'criteriaApplicantCity',
@@ -894,18 +894,22 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			return field.key === fieldName;
 		});
 		if (fieldIndex >= 0 && this.extraDetailsFields[fieldIndex].options) {
-			// i have to use splice to maintain options array reference
-			this.extraDetailsFields[fieldIndex].options?.splice(
-				0,
-				this.extraDetailsFields[fieldIndex].options?.length || 0,
-				...response.docs.map((fieldObject: any, index: number) => {
-					return {
-						id: index,
-						key: fieldObject._id,
-						value: fieldObject.job_post,
-					};
-				}),
-			);
+			if (!response.docs.length) {
+				this.extraDetailsFields[fieldIndex].options?.splice(0, 0, ...[]);
+			} else {
+				// i have to use splice to maintain options array reference
+				this.extraDetailsFields[fieldIndex].options?.splice(
+					0,
+					this.extraDetailsFields[fieldIndex].options?.length || 0,
+					...response.docs.map((fieldObject: any, index: number) => {
+						return {
+							id: index,
+							key: fieldObject._id,
+							value: fieldObject.job_post,
+						};
+					}),
+				);
+			}
 
 			this.checkIfOptionsContainItem(this.extraDetailsFields[fieldIndex].options || [], fieldName);
 		}
