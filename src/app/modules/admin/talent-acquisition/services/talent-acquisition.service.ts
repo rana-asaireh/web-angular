@@ -8,7 +8,7 @@ import { Applicant, Applicants } from '@shared/models/applicant';
 import { Profile } from '@shared/models/profile.model';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { APPLICATION_STAGES } from '@shared/constants';
-import { SharedApplicantsList } from '@shared/models/shared-application.model';
+import { SharedApplicationsList } from '@shared/models/shared-application.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -416,7 +416,9 @@ export class TalentAcquisitionService {
 		);
 	}
 
-	getSharedApplications(): Observable<SharedApplicantsList> {
-		return this.http.get<SharedApplicantsList>(`${apiPaths.admin.talentAcquisition.sharedJobApplications}`);
+	getSharedApplications(options: any): Observable<SharedApplicationsList> {
+		return this.http.get<SharedApplicationsList>(
+			`${apiPaths.admin.talentAcquisition.sharedJobApplications}?page=${options?.page || '1'}`,
+		);
 	}
 }

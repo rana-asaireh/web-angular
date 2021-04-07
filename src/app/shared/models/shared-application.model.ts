@@ -1,6 +1,6 @@
 import { Applicant } from './applicant';
 
-export interface SharedApplicantsList {
+export interface SharedApplicationsList {
 	docs: Applicant[];
 	totalDocs: number;
 	limit: number;

@@ -1,5 +1,8 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { getPaginationInitials } from '@shared/constants';
 import { FilterAccordionSection } from '@shared/models/filterAccordionSection.model';
+import { Pagination } from '@shared/models/pagination.model';
+import { SharedApplicationsList } from '@shared/models/shared-application.model';
 import { TalentAcquisitionService } from '../../../talent-acquisition/services/talent-acquisition.service';
 
 @Component({
@@ -11,7 +14,8 @@ export class SharedApplicationsListComponent implements OnInit {
 	@Output() filterChanged: EventEmitter<any> = new EventEmitter();
 	filterSections: FilterAccordionSection[] = [];
 	searchTerm = '';
-	sharedApplicationsList: any;
+	sharedApplicationsList: SharedApplicationsList | null = null;
+	pagination: Pagination = getPaginationInitials();
 	constructor(private talentAcquisitionService: TalentAcquisitionService) {}
 
 	ngOnInit(): void {
@@ -23,8 +27,25 @@ export class SharedApplicationsListComponent implements OnInit {
 	}
 
 	loadSharedApplications(): void {
-		this.talentAcquisitionService.getSharedApplications().subscribe(response => {
-			this.sharedApplicationsList = response.docs;
-		});
+		this.talentAcquisitionService
+			.getSharedApplications({
+				page: this.pagination.page,
+			})
+			.subscribe(response => {
+				this.sharedApplicationsList = response;
+			});
+	}
+
+	changePage(event: any): void {
+		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+		this.loadSharedApplications();
+	}
+
+	setPagination(page: number, collectionSize: number, pageSize: number): void {
+		if (this.pagination) {
+			this.pagination.page = page;
+			this.pagination.collectionSize = collectionSize;
+			this.pagination.pageSize = pageSize;
+		}
 	}
 }
