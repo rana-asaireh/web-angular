@@ -133,7 +133,12 @@ export class UsersListComponent implements OnInit {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
 		this.loading = true;
 		this.usersService
-			.getUsersList({ page: event, email: this.searchQuery.query, status: this.searchQuery.status })
+			.getUsersList({
+				page: event,
+				name: this.searchQuery.query,
+				email: this.searchQuery.query,
+				status: this.searchQuery.status,
+			})
 			.subscribe((res: UsersList) => {
 				this.usersList = res;
 				this.loading = false;
@@ -143,15 +148,17 @@ export class UsersListComponent implements OnInit {
 		this.searchQuery.query = $event.query;
 		this.searchQuery.status = $event.filter;
 		this.searchLoading = true;
-		this.usersService.getUsersList({ email: $event.query, status: $event.filter }).subscribe((res: UsersList) => {
-			this.setPagination(1, res.totalDocs, res.limit);
-			this.usersList = res;
-			if (this.usersList.docs && !this.usersList.docs.length) {
-				this.noResultsFound = true;
-			} else {
-				this.noResultsFound = false;
-			}
-			this.searchLoading = false;
-		});
+		this.usersService
+			.getUsersList({ name: $event.query, email: $event.query, status: $event.filter })
+			.subscribe((res: UsersList) => {
+				this.setPagination(1, res.totalDocs, res.limit);
+				this.usersList = res;
+				if (this.usersList.docs && !this.usersList.docs.length) {
+					this.noResultsFound = true;
+				} else {
+					this.noResultsFound = false;
+				}
+				this.searchLoading = false;
+			});
 	}
 }
