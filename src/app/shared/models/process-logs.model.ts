@@ -1,5 +1,5 @@
 import { Comment } from './team-feeds.model';
-import { Stage } from './stage';
+import { Stage } from './stage.model';
 
 export interface CurrentStage {
 	_id: string;

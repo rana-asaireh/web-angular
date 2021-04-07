@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Stage } from '@shared/models/stage';
+import { Stage } from '@shared/models/stage.model';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap } from '@angular/router';

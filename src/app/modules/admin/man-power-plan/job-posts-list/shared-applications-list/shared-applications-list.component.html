@@ -8,7 +8,7 @@
 			(filterChanged)="filterChanged.emit($event)"
 		></hyr-left-side-filter>
 	</div> -->
-	<div class="col-md-8 col-lg-9">
+	<div class="col-md-8 col-lg-9" *ngIf="sharedApplicationsList">
 		<hyr-shared-application-item
 			[application]="sharedApplication"
 			*ngFor="let sharedApplication of sharedApplicationsList.docs"

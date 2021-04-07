@@ -1,13 +1,12 @@
 <div class="bg-white">
 	<hyr-interview-action-from
+		*ngIf="isInterviewActionVisible()"
 		[application]="application"
 		[interviewForm]="interviewForm"
 		[interviewsList]="interviewsList"
-		*ngIf="isInterviewActionVisible()"
 		[interviewFormSubmitted]="interviewFormSubmitted"
 		[editMode]="interviewActionFromEditMode"
 		[selectedDates]="selectedDates"
-		(refreshApplicant)="refreshApplicant.emit({})"
 	></hyr-interview-action-from>
 
 	<hyr-shared-action
@@ -37,7 +36,6 @@
 			>
 			</hyr-button>
 			<hyr-button
-				type="submit"
 				classes="btn-primary mr-3 inviteToInterview"
 				*ngIf="isActionVisible(ACTIONS.INTERVIEW, application.current_stage)"
 				(clicked)="
@@ -54,7 +52,7 @@
 			</hyr-button>
 			<hyr-button
 				type="button"
-				classes="btn btn-outline-primary"
+				classes="btn-outline-primary"
 				label="talent_acquisition.move_to_unsuccessful"
 				(clicked)="moveToUnsuccessful()"
 				*ngIf="isCurrentUseAJobPostRecruiter() && !application.current_stage.stage.final_stage"

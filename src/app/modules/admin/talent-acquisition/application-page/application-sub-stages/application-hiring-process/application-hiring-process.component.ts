@@ -7,7 +7,7 @@ import { ACTIONS, FIXED_ROLES, INTERVIEW_TIME_TYPE, TOAST_DEFAULT_DELAY } from '
 import { Action, Applicant, CurrentStage } from '@shared/models/applicant';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
-import { Stage } from '@shared/models/stage';
+import { Stage } from '@shared/models/stage.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { hoursMinutesSeconds, yearMonthDay } from '@shared/utilities/dates';
@@ -25,7 +25,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	@Input() jobPost!: JobPostGETModel;
 	@Input() stages: Stage[] = [];
 	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
-	interviewActionFormComponentReference!: any;
 	nextStage: Stage | null = null;
 	ACTIONS = ACTIONS;
 	currentStage!: Stage;
