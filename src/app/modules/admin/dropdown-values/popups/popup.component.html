@@ -27,6 +27,8 @@
 				[input]="icon"
 				[form]="form"
 				class="mb-3"
+				(fileUpdated)="fileUpdated()"
+				(fileRemoved)="fileRemoved()"
 			></hyr-form-input>
 		</div>
 	</form>
@@ -36,7 +38,13 @@
 	<button type="button" class="btn btn-outline-primary" (click)="modal.dismiss(false)">
 		{{ 'others.cancel' | translate }}
 	</button>
-	<button type="button" ngbAutofocus class="btn btn-primary" (click)="closeModal()">
+	<button
+		type="button"
+		ngbAutofocus
+		class="btn btn-primary"
+		(click)="closeModal()"
+		[disabled]="!form.valid || !fileUploadDone"
+	>
 		{{ 'others.ok' | translate }}
 	</button>
 </div>

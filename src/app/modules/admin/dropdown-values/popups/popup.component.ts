@@ -60,6 +60,7 @@ export class CreatePopupComponent implements OnInit {
 		},
 	});
 	uploadedLogo: any;
+	fileUploadDone = true;
 
 	constructor(public activeModal: NgbActiveModal, private inputsGeneratorService: InputsGeneratorService) {
 		this.modal = activeModal;
@@ -92,6 +93,11 @@ export class CreatePopupComponent implements OnInit {
 			}
 		});
 		this.form = this.inputsGeneratorService.generateFormGroup(inputsArray);
+		if (this.inputNames.indexOf('icon') > -1) {
+			this.fileUploadDone = false;
+		} else {
+			this.fileUploadDone = true;
+		}
 	}
 
 	onSubmit(): void {
@@ -104,5 +110,13 @@ export class CreatePopupComponent implements OnInit {
 				this.modal.close(this.form.value);
 			}
 		}, 0);
+	}
+
+	fileUpdated(): void {
+		this.fileUploadDone = true;
+	}
+
+	fileRemoved(): void {
+		this.fileUploadDone = false;
 	}
 }
