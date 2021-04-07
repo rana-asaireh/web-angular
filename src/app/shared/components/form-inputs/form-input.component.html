@@ -2,6 +2,12 @@
 	<label [attr.for]="input.key" *ngIf="!input?.config?.hideTopLabel"
 		>{{ input['label'] | translate }}
 		<span *ngIf="input['subLabel']" class="text-body">({{ input['subLabel'] | translate }})</span>
+		<span
+			*ngIf="input?.validation?.required"
+			[ngbTooltip]="'validation.is_required' | translate"
+			class="text-danger fs-13"
+			>*</span
+		>
 	</label>
 
 	<div [ngSwitch]="input.controlType">

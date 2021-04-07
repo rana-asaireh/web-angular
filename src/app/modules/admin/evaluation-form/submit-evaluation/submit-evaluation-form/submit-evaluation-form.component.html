@@ -1,5 +1,5 @@
 <section class="bg-white p-4">
-	<form (ngSubmit)="onSubmit()" [formGroup]="formGroup">
+	<form [formGroup]="formGroup">
 		<div class="row">
 			<div class="col-12 fs-10 mb-4">
 				<hyr-form-top-section [evaluationNameVal]="evaluationFormDetails.name" [formGroup]="formGroup">
@@ -29,15 +29,14 @@
 						action === 'create' ? 'settings.evaluation_form.create' : 'settings.evaluation_form.update'
 					"
 					classes="btn-primary mt-2 px-3"
-					[loading]="isLoading"
-					*ngIf="criteriaFormsList.categories.length"
+					type="button"
+					(clicked)="onSubmit()"
 				>
 				</hyr-button>
 
 				<hyr-button
 					[label]="'settings.evaluation_form.evaluation_form_preview'"
 					classes="btn-primary mt-2 px-3 ml-2"
-					[loading]="isLoading"
 					type="button"
 					(click)="previewEvaluationForm()"
 					*ngIf="criteriaFormsList.categories.length"
