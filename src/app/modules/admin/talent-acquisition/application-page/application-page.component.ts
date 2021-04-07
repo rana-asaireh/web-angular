@@ -4,6 +4,7 @@ import { ActivatedRoute, ParamMap } from '@angular/router';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { Applicant } from '@shared/models/applicant';
+import { Stage } from '@shared/models/stage.model';
 import { JobPost } from '@shared/models/job-post-item.model';
 
 @Component({
@@ -16,6 +17,7 @@ export class ApplicationPageComponent implements OnInit {
 	application!: Applicant;
 	jobPost!: JobPost;
 	profile!: Profile;
+	stages: Stage[] = [];
 	hiringMgrsStr = '';
 	recruitersStr = '';
 	constructor(private route: ActivatedRoute, private talentAcquisitionService: TalentAcquisitionService) {}
@@ -25,10 +27,16 @@ export class ApplicationPageComponent implements OnInit {
 			this.applicationId = params.get('applicationId') || '';
 			if (this.applicationId) {
 				this.loadApplication();
+				this.getStages(this.applicationId);
 			}
 		});
 	}
 
+	getStages(jobId: string): void {
+		this.talentAcquisitionService.getStagesList(jobId).subscribe((data: Stage[]) => {
+			this.stages = data;
+		});
+	}
 	loadProfile(id: string): void {
 		this.talentAcquisitionService.getApplicantProfile(id).subscribe(data => {
 			this.profile = data as Profile;

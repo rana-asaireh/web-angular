@@ -2,7 +2,7 @@ import { Education } from '@shared/models/education.model';
 import { Language } from '@shared/models/languages.model';
 import { EducationLevel } from '@shared/models/education-levels.model';
 import { City, Country } from '@shared/models/countries-and-cities.model';
-import { Stage } from '@shared/models/stage';
+import { Stage } from '@shared/models/stage.model';
 import { WorkExperience } from '@shared/models/work-experience.model';
 import { ProfileSkill } from '@shared/models/profile.model';
 import { Tag } from '@shared/models/tag.model';
@@ -75,17 +75,29 @@ export interface JobSeeker {
 
 export interface CurrentStage {
 	_id: string;
-	actions: any[];
+	actions: Action[];
 	comments: any[];
 	stage: Stage;
 	by: string;
 	at: Date;
 }
 
+export interface Action {
+	name: string;
+	data: [
+		{
+			name: string;
+			value: string;
+			by: string;
+			at: string;
+		},
+	];
+}
+
 export interface Stage2 {
 	_id: string;
 	stage: string;
-	actions: any[];
+	actions: Action[];
 	comments: any[];
 	by: string;
 	at: Date;

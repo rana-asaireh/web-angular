@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { Stage } from '@shared/models/stage';
+import { Stage } from '@shared/models/stage.model';
 import { APPLICATION_STAGES } from '@shared/constants';
 
 @Component({
@@ -13,7 +13,7 @@ export class ApplicantsTopBarComponent implements OnInit {
 
 	@Input() jobId = '';
 	@Input() stagesList: Stage[] = [];
-	@Input() activeStage: Stage = { _id: '', name: '', order: 0, total_job_applications: 0 };
+	@Input() activeStage: Stage = { _id: '', name: '', order: 0, total_job_applications: 0, actions: [] };
 	@Input() selectedApplicantsIdsLength = 0;
 	@Output() bulkFeedbackSubmitted = new EventEmitter<any>();
 	@Output() cvUploaded = new EventEmitter<any>();
