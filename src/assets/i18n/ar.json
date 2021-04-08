@@ -348,6 +348,8 @@
 		"add": "إضافة",
 		"no": "لا",
 		"yes": "نعم",
+		"shared.pagination.first": "الصفحة الأولى",
+		"shared.pagination.last": "الصفحة الأخيرة",
 		"shared.pagination.next": "التالي",
 		"shared.pagination.previous": "السابق",
 		"shared.search_bar.label": "إبحث",

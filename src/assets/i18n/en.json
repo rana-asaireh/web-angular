@@ -598,6 +598,8 @@
 		"ok": "ok",
 		"cancel": "cancel",
 		"add": "add",
+		"shared.pagination.first": "first",
+		"shared.pagination.last": "last",
 		"shared.pagination.next": "next",
 		"shared.pagination.previous": "previous",
 		"shared.search_bar.label": "search",
