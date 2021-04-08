@@ -146,6 +146,8 @@ export class OfferRequisitionSubmitFormComponent implements OnChanges {
 	}
 
 	removeLastLevel(): void {
+		this.levels.controls[this.levels.length - 1].reset();
+		this.updateSelectedUsers();
 		this.levels.removeAt(this.levels.length - 1);
 	}
 

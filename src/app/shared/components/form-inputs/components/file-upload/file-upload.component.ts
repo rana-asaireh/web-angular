@@ -18,6 +18,7 @@ export class FileUploadComponent implements OnInit, OnChanges {
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() inputUpdated = new EventEmitter<any>();
+	@Output() fileRemoved = new EventEmitter<any>();
 	@ViewChild('uploader', { static: true }) uploader: FilePickerComponent | undefined;
 	maxFileSize = FILE_MAX_SIZE;
 
@@ -72,6 +73,7 @@ export class FileUploadComponent implements OnInit, OnChanges {
 			this.form?.controls[this.input.key]?.setValue('');
 		}
 		this.form?.controls[this.input.key]?.markAsTouched();
+		this.fileRemoved.emit();
 	}
 	showUploadFileDialog(): void {
 		document.getElementById('dropzoneTemplate')?.click();

@@ -18,7 +18,7 @@ export class RolesService {
 		);
 	}
 	delete(role: Role): Observable<any> {
-		return this.http.delete(`${apiPaths.admin.roles}/${role._id}?undelete=${role.deleted}`);
+		return this.http.delete(`${apiPaths.admin.roles}/${role._id}?_restore=${role.deleted}`);
 	}
 
 	create(formData: {}): Observable<any> {

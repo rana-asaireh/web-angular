@@ -29,6 +29,7 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 		_id: '',
 		name: '',
 		content: '',
+		deleted: false,
 	};
 	name: InputBase<string> = new TextBox({
 		key: 'name',
