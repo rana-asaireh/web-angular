@@ -22,6 +22,7 @@
 			(dropdownChanged)="dropdownChanged.emit($event)"
 			(radioUpdated)="radioUpdated.emit($event)"
 			(textBoxUpdated)="textBoxUpdated.emit($event)"
+			(checkboxUpdated)="checkboxUpdated.emit($event)"
 			[ngClass]="(field && field.children && field.children[index].classes) || ''"
 		>
 		</hyr-form-input>

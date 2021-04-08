@@ -123,7 +123,14 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				},
 			},
 		},
-		{ key: 'jobExpiryDate', label: 'job_expiry_date', classes: 'col-3 mt-3', validation: { required: true } },
+		{
+			key: 'jobExpiryDate',
+			label: 'job_expiry_date',
+			classes: 'col-3 mt-3',
+			validation: {
+				required: true,
+			},
+		},
 		{
 			key: 'countryOfTheJob',
 			label: 'country_of_the_job',
@@ -135,7 +142,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			dropdownChanged: (event: any) => {
 				// here we need to load cities for selected country
 				this.selectedCountry = event.id;
-				this.loadCountryCities(event.id);
+				this.loadCountryCities();
 			},
 			validation: { required: true },
 		},
@@ -144,7 +151,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			label: 'city_of_the_job',
 			classes: 'col-3 mt-3',
 			dropDownSearch: (event: any) => {
-				this.loadCountryCities(this.selectedCountry, event.data.term);
+				this.loadCountryCities(event.data.term);
 			},
 			// its important to define options here so the field take it when you edit on it
 			options: [],
@@ -184,8 +191,18 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			groupLabel: 'years_of_experience',
 			groupClasses: 'col-3 mt-3',
 			children: [
-				{ classes: 'col-6', key: 'yearsOfExperienceFrom', placeHolder: 'years_of_experience_from' },
-				{ classes: 'col-6', key: 'yearsOfExperienceTo', placeHolder: 'years_of_experience_to' },
+				{
+					classes: 'col-6',
+					key: 'yearsOfExperienceFrom',
+					placeHolder: 'years_of_experience_from',
+					validation: { required: true, min: 1 },
+				},
+				{
+					classes: 'col-6',
+					key: 'yearsOfExperienceTo',
+					placeHolder: 'years_of_experience_to',
+					validation: { required: true, min: 1 },
+				},
 			],
 			validation: { required: true },
 		},
@@ -207,13 +224,13 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 					classes: 'col-6',
 					key: 'expectedMonthlySalaryFrom',
 					placeHolder: 'expected_monthly_salary_from',
-					validation: { required: true },
+					validation: { required: true, min: 1 },
 				},
 				{
 					classes: 'col-6',
 					key: 'expectedMonthlySalaryTo',
 					placeHolder: 'expected_monthly_salary_to',
-					validation: { required: true },
+					validation: { required: true, min: 1 },
 				},
 			],
 		},
@@ -338,50 +355,50 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			],
 		},
 	];
-	assessmentTestForCandidatesFields: JobPostField[] = [
-		{
-			classes: 'col-6 mt-3',
-			key: 'assessmentTestForCandidatesFlag',
-			label: 'assessment_test_for_candidates',
-			configs: {
-				hideTopLabel: true,
-				values: [
-					{
-						value: true,
-						label: 'yes',
-					},
-					{
-						value: false,
-						label: 'no',
-					},
-				],
-			},
-		},
-		{
-			classes: 'col-6 mt-3',
-			key: 'assessmentTestForCandidates',
-			label: '',
-			// its important to define options here so the field take it when you edit on it
-			options: [],
-			dropDownSearch: (/* event: any */) => {
-				this.loadAssessmentTestForCandidates(/* event.data.term */);
-			},
-			configs: {
-				multiple: true,
-				hideTopLabel: true,
-				values: [
-					{
-						value: true,
-						label: 'yes',
-					},
-					{
-						value: false,
-						label: 'no',
-					},
-				],
-			},
-		},
-	];
+	// assessmentTestForCandidatesFields: JobPostField[] = [
+	// 	{
+	// 		classes: 'col-6 mt-3',
+	// 		key: 'assessmentTestForCandidatesFlag',
+	// 		label: 'assessment_test_for_candidates',
+	// 		configs: {
+	// 			hideTopLabel: true,
+	// 			values: [
+	// 				{
+	// 					value: true,
+	// 					label: 'yes',
+	// 				},
+	// 				{
+	// 					value: false,
+	// 					label: 'no',
+	// 				},
+	// 			],
+	// 		},
+	// 	},
+	// 	{
+	// 		classes: 'col-6 mt-3',
+	// 		key: 'assessmentTestForCandidates',
+	// 		label: '',
+	// 		// its important to define options here so the field take it when you edit on it
+	// 		options: [],
+	// 		dropDownSearch: (/* event: any */) => {
+	// 			this.loadAssessmentTestForCandidates(/* event.data.term */);
+	// 		},
+	// 		configs: {
+	// 			multiple: true,
+	// 			hideTopLabel: true,
+	// 			values: [
+	// 				{
+	// 					value: true,
+	// 					label: 'yes',
+	// 				},
+	// 				{
+	// 					value: false,
+	// 					label: 'no',
+	// 				},
+	// 			],
+	// 		},
+	// 	},
+	// ];
 	countries: Country[] = [];
 	selectedCountry = '';
 	benefitsCheckBoxes: Checkbox[] = [];
@@ -518,6 +535,10 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 					this.checkIfOptionsContainItem(fieldObject.options || [], fieldName);
 				}
 			});
+			if (this.formInitialValue.immediately) {
+				this.form.get('immediately')?.setValue(true);
+				this.form.controls.joiningDate.disable();
+			}
 		}
 		if (changes.recruitersList?.currentValue) {
 			this.setRecruitersInDropdown();
@@ -740,10 +761,10 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		}
 	}
 
-	loadCountryCities(country: string, term?: string): void {
-		if (country) {
+	loadCountryCities(term?: string): void {
+		if (this.selectedCountry) {
 			this.countriesAndCitiesService
-				.getCitiesList(country, { name: term || '' }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+				.getCitiesList(this.selectedCountry, { name: term || '' }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
 				.subscribe(response => {
 					this.populateDropdownValues(response, 'cityOfTheJob');
 				});
@@ -894,22 +915,18 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			return field.key === fieldName;
 		});
 		if (fieldIndex >= 0 && this.extraDetailsFields[fieldIndex].options) {
-			if (!response.docs.length) {
-				this.extraDetailsFields[fieldIndex].options?.splice(0, 0, ...[]);
-			} else {
-				// i have to use splice to maintain options array reference
-				this.extraDetailsFields[fieldIndex].options?.splice(
-					0,
-					this.extraDetailsFields[fieldIndex].options?.length || 0,
-					...response.docs.map((fieldObject: any, index: number) => {
-						return {
-							id: index,
-							key: fieldObject._id,
-							value: fieldObject.job_post,
-						};
-					}),
-				);
-			}
+			// i have to use splice to maintain options array reference
+			this.extraDetailsFields[fieldIndex].options?.splice(
+				0,
+				this.extraDetailsFields[fieldIndex].options?.length || 0,
+				...response.docs.map((fieldObject: any, index: number) => {
+					return {
+						id: index,
+						key: fieldObject._id,
+						value: fieldObject.job_post,
+					};
+				}),
+			);
 
 			this.checkIfOptionsContainItem(this.extraDetailsFields[fieldIndex].options || [], fieldName);
 		}
@@ -962,6 +979,16 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 
 	jobDescriptionChanged(event: string): void {
 		this.jobDescription.setValue(event);
+	}
+
+	checkboxUpdated(event: any, field: JobPostField): void {
+		if (field.groupLabel === 'joining_date') {
+			if (event.control.value) {
+				this.form.controls.joiningDate.disable();
+			} else {
+				this.form.controls.joiningDate.enable();
+			}
+		}
 	}
 
 	get jobDescription(): AbstractControl {

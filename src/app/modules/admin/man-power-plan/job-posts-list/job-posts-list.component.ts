@@ -55,7 +55,7 @@ export class JobPostsListComponent implements OnInit {
 		});
 	}
 
-	openJobPostSubmit(id?: string): void {
+	openJobPostSubmit(id?: string, isEdit?: boolean): void {
 		this.jobPostModalReference = this.modalService.open(JobPostSubmitComponent, {
 			size: 'xl',
 			windowClass: 'jop-post-modal',
@@ -71,6 +71,9 @@ export class JobPostsListComponent implements OnInit {
 		});
 
 		this.jobPostModalReference.componentInstance.id = id;
+		if (isEdit) {
+			this.jobPostModalReference.componentInstance.isEdit = true;
+		}
 
 		if (id) {
 			this.jobPostModalReference.shown.subscribe(() => {

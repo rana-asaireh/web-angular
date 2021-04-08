@@ -1,6 +1,9 @@
 <div class="modal-header border-0">
-	<h5 class="modal-title m-auto" id="modal-title">
+	<h5 class="modal-title m-auto" id="modal-title" *ngIf="!isEdit">
 		{{ 'man_power_plan.add_budgeted_vacancy' | translate }}
+	</h5>
+	<h5 class="modal-title m-auto" id="modal-title" *ngIf="isEdit">
+		{{ 'man_power_plan.edit_budgeted_vacancy' | translate }}
 	</h5>
 </div>
 <div class="modal-body">
