@@ -4,8 +4,9 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { FIXED_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { OrgStructure } from '@shared/models/org-structure';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { Subject } from 'rxjs';
 import { OrgStructureService } from '../../org-structure/service/org-structure.service';
@@ -38,6 +39,7 @@ export class JobPostsListComponent implements OnInit {
 		private jobPostListService: JobPostListService,
 		private toastService: ToastService,
 		private orgStructureService: OrgStructureService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -136,5 +138,18 @@ export class JobPostsListComponent implements OnInit {
 
 	changeTab(tabId: string): void {
 		this.activeTab = tabId;
+	}
+
+	isInterviewTabVisible(): boolean {
+		return (
+			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.name) || this.currentUserService.isSuperAdmin()
+		);
+	}
+
+	isSharedTabVisible(): boolean {
+		return (
+			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+			this.currentUserService.isSuperAdmin()
+		);
 	}
 }
