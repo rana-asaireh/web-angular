@@ -29,6 +29,7 @@ export class RolesListComponent implements OnInit {
 	canDelete = false;
 	loaded = false;
 	canEdit = false;
+	noResultsFound = false;
 
 	constructor(
 		private rolesService: RolesService,
@@ -45,6 +46,7 @@ export class RolesListComponent implements OnInit {
 			roles => {
 				this.loaded = true;
 				this.roles = roles;
+				this.noResultsFound = !this.roles.docs.length;
 				this.setPagination(1, roles.totalDocs, roles.limit);
 			},
 			() => {
@@ -68,6 +70,7 @@ export class RolesListComponent implements OnInit {
 		this.rolesService.get(this.searchQuery).subscribe((res: Roles) => {
 			this.setPagination(1, res.totalDocs, res.limit);
 			this.roles = res;
+			this.noResultsFound = !this.roles.docs.length;
 			this.loading = false;
 		});
 	}

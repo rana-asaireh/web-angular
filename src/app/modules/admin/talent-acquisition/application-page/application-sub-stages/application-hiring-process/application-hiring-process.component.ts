@@ -1,12 +1,19 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
+import { NgbModal, NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
-import { Action, Applicant } from '@shared/models/applicant';
-import { Stage } from '@shared/models/stage';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { ACTIONS, FIXED_ROLES, INTERVIEW_TIME_TYPE, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { Action, Applicant, CurrentStage } from '@shared/models/applicant';
+import { InterviewGETModel } from '@shared/models/interview.model';
+import { JobPostGETModel } from '@shared/models/job-post.model';
+import { Stage } from '@shared/models/stage.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { hoursMinutesSeconds, yearMonthDay } from '@shared/utilities/dates';
+import { Observable } from 'rxjs';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
+import { SelectedDates } from './interview-action-from/interview-action-from.component';
 
 @Component({
 	selector: 'hyr-application-hiring-process',
@@ -15,24 +22,39 @@ import { TalentAcquisitionService } from '../../../services/talent-acquisition.s
 })
 export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	@Input() application!: Applicant;
+	@Input() jobPost!: JobPostGETModel;
 	@Input() stages: Stage[] = [];
 	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
 	nextStage: Stage | null = null;
 	ACTIONS = ACTIONS;
-	interviewForm: FormGroup = new FormGroup({});
 	currentStage!: Stage;
+	interviewsList: InterviewGETModel[] = [];
+	interviewActionFromEditMode = false;
+	interviewFormSubmitted = false;
+	interviewForm: FormGroup = new FormGroup({});
+	selectedDates: SelectedDates = {};
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
 		private translateService: TranslateService,
+		private modalService: NgbModal,
+		private currentUserService: CurrentUserService,
 	) {}
 	ngOnInit(): void {
 		if (this.application) {
-			this.nextStage = this.getNextStage(this.application);
+			this.nextStage = this.getNextStage(this.application, this.stages);
 			const currentStage = this.getCurrentStage(this.application, this.stages);
 			if (currentStage) {
 				this.currentStage = currentStage;
+			}
+
+			if (this.isInterviewActionVisible() && !this.interviewsList.length) {
+				// here we need to load interviews list
+				this.loadInterviews(this.application).subscribe((interviews: any) => {
+					this.interviewsList = interviews;
+					this.interviewActionFromEditMode = !this.interviewsList.length;
+				});
 			}
 		}
 	}
@@ -40,37 +62,25 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	ngOnChanges(simpleChanges: SimpleChanges): void {
 		if (simpleChanges.application?.currentValue) {
 			if (this.application) {
-				this.nextStage = this.getNextStage(this.application);
+				this.nextStage = this.getNextStage(this.application, this.stages);
 				const currentStage = this.getCurrentStage(this.application, this.stages);
 				if (currentStage) {
 					this.currentStage = currentStage;
+				}
+				if (this.isInterviewActionVisible() && !this.interviewsList.length) {
+					// here we need to load interviews list
+					this.loadInterviews(this.application).subscribe((interviews: any) => {
+						this.interviewsList = interviews;
+					});
 				}
 			}
 		}
 	}
 
-	moveToShortList(): void {
-		this.talentAcquisitionService.moveCandidateToShortList(this.application._id).subscribe(() => {
-			this.toastService.show('talent_acquisition.candidate_moved_to_shortlist_successfully', {
-				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
-			});
-			this.refreshApplicant.emit({});
-		});
+	loadInterviews(application: Applicant): Observable<InterviewGETModel> {
+		return this.talentAcquisitionService.getInterviews(application._id);
 	}
 
-	shareWithHiringManager(): void {
-		this.talentAcquisitionService.shareToHiringManager(this.application._id).subscribe(_ => {
-			this.toastService.show(
-				this.translateService.instant('talent_acquisition.shared_with_hiring_manager_successfully'),
-				{
-					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				},
-			);
-			this.refreshApplicant.emit({});
-		});
-	}
 	moveToUnsuccessful(): void {
 		this.talentAcquisitionService.rejectCandidate(this.application._id).subscribe(_ => {
 			this.toastService.show(
@@ -85,87 +95,117 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	moveToTheNextStage(): void {
-		this.talentAcquisitionService.moveToStage(this.application._id, this.nextStage?._id || '').subscribe(() => {
-			this.toastService.show(
-				this.translateService.instant('talent_acquisition.move_to_the_next_stage_successful'),
-				{
-					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				},
-			);
-			this.refreshApplicant.emit({});
+		const modalReference = this.modalService.open(ModalComponent, {
+			size: 'lg',
 		});
+		modalReference.componentInstance.header = this.translateService
+			.instant('talent_acquisition.move_to_stage_confirmation_popup_header')
+			.replace('{next_stage}', this.nextStage?.name);
+		modalReference.componentInstance.body = this.translateService
+			.instant('talent_acquisition.move_to_stage_confirmation_popup_body')
+			.replace('{next_stage}', this.nextStage?.name);
+		modalReference.result.then(
+			() => {
+				this.talentAcquisitionService
+					.moveToStage(this.application._id, this.nextStage?._id || '')
+					.subscribe(() => {
+						this.toastService.show(
+							this.translateService
+								.instant('talent_acquisition.candidate_moved_to_next_stage_successfully')
+								.replace('{next_stage}', this.nextStage?.name),
+							{
+								classname: 'bg-success text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							},
+						);
+						this.refreshApplicant.emit({});
+					});
+			},
+			() => {},
+		);
 	}
 
-	getNextStage(application: Applicant): Stage | null {
-		const currentStageIndex = this.stages.findIndex((stage: Stage) => {
+	getNextStage(application: Applicant, stages: Stage[]): Stage | null {
+		const currentStageIndex = stages.findIndex((stage: Stage) => {
 			return stage._id === application.current_stage.stage._id;
 		});
-		if (currentStageIndex > -1 && this.stages[currentStageIndex + 1]) {
-			return this.stages[currentStageIndex + 1];
+		if (currentStageIndex > -1 && stages[currentStageIndex + 1]) {
+			return stages[currentStageIndex + 1];
 		}
 		return null;
 	}
 
-	isActionsVisible(action: string /* , actions: Action[] */): boolean {
-		return action === ACTIONS.OFFER;
-		// TODO: this should check for action instead of fixed interview action
-		// return !!actions.find((act: Action) => act.name === action);
+	isActionVisible(action: string, stage: CurrentStage): boolean {
+		// TODO: do not depend on fixed_name
+		if (
+			!!stage.actions.find((act: Action) => act.name === action) ||
+			stage.stage.fixed_name?.toLowerCase() === action.toLowerCase()
+		) {
+			return (
+				this.isCurrentUseAJobPostRecruiter() ||
+				(action === ACTIONS.SHARED && this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key))
+			);
+		}
+		return false;
 	}
 
-	isInterviewActionVisible(nextStageActions?: Action[]): boolean {
+	isMoveToInterviewVisible(nextStageActions?: Action[]): boolean {
 		// this should check for interview action in the next stage, if so show it here
-		return !!(nextStageActions || []).find((action: Action) => action.name === ACTIONS.INTERVIEW);
+		return (
+			this.isCurrentUseAJobPostRecruiter() &&
+			!!(nextStageActions || []).find((action: Action) => action.name === ACTIONS.INTERVIEW)
+		);
 	}
 
 	moveToInterview(): void {
-		/* this.talentAcquisitionService.moveCandidateToInterview(this.application._id).subscribe(_ => {
-			this.toastService.show(this.translateService.instant('talent_acquisition.moved_interview_successfully'), {
-				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
-			});
-			this.refreshApplicant.emit({});
-		}); */
 		const newCurrentStage = this.stages.find(stage => stage._id === this.nextStage?._id);
 		if (newCurrentStage) {
 			this.application.current_stage.stage = newCurrentStage;
+			this.currentStage = newCurrentStage;
 		}
-		this.nextStage = this.getNextStage(this.application);
+		this.nextStage = this.getNextStage(this.application, this.stages);
+		this.interviewActionFromEditMode = true;
 	}
 
-	isCurrentStageContainsInterviewAction(): boolean {
-		// TODO: remove test code
-		return this.application.current_stage.stage.name === 'Interview';
-		/* const currentStage = this.stages.find(stage => stage._id === this.application.current_stage.stage?._id);
-		return !!currentStage?.actions?.find(action => {
-			return action.name === ACTIONS.INTERVIEW;
-		}); */
+	isInterviewActionVisible(): boolean {
+		const currentStage = this.stages.find(stage => stage._id === this.application.current_stage.stage?._id);
+		return (
+			!!currentStage?.actions?.find(action => {
+				return action.name === ACTIONS.INTERVIEW;
+			}) && this.isCurrentUseAJobPostRecruiter()
+		);
 	}
 
 	getCurrentStage(application: Applicant, stages: Stage[]): Stage | undefined {
-		return stages.find(stage => {
-			return stage._id === application.current_stage.stage._id;
-		});
+		return {
+			...stages.find(stage => {
+				return stage._id === application.current_stage.stage._id;
+			}),
+			...application.current_stage,
+		} as any;
+	}
+
+	enableInterviewEditMode(): void {
+		this.interviewActionFromEditMode = true;
 	}
 
 	inviteToInterview(): void {
+		this.interviewFormSubmitted = true;
 		this.interviewForm.markAllAsTouched();
-		if (this.interviewForm.valid) {
+		if (
+			this.interviewForm.valid &&
+			(this.interviewForm.value.interviewTimeType === INTERVIEW_TIME_TYPE.FIXED ||
+				Object.keys(this.selectedDates).length)
+		) {
 			const formValue = this.interviewForm.value;
 			this.talentAcquisitionService
 				.inviteCandidate({
 					job_application: this.application._id,
 					type: formValue.interviewTimeType,
 					interviewers: formValue.interviewers,
-					slots: [
-						{
-							type: formValue.interviewChannel,
-							duration: formValue.interviewDuration,
-							time: new Date(yearMonthDay(formValue.date) + ' ' + hoursMinutesSeconds(formValue.time)),
-							// TODO: read from timezone dropdown
-							timezone: 'Asia/Dubai',
-						},
-					],
+					passCode: formValue.interviewPassCode,
+					link: formValue.interviewIdk,
+					slots: this.getInterviewPayloadSlots(formValue, this.selectedDates),
 				})
 				.subscribe(() => {
 					this.toastService.show(
@@ -175,7 +215,66 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
+					this.refreshApplicant.emit();
+					this.interviewActionFromEditMode = false;
+					this.loadInterviews(this.application).subscribe((interviews: any) => {
+						this.interviewsList = interviews;
+					});
 				});
 		}
+	}
+	getInterviewPayloadSlots(formValue: any, selectedDates: SelectedDates): any {
+		if (formValue.interviewTimeType === INTERVIEW_TIME_TYPE.FIXED) {
+			return [
+				{
+					type: formValue.interviewChannel,
+					duration: formValue.interviewDuration,
+					time: new Date(yearMonthDay(formValue.date) + ' ' + hoursMinutesSeconds(formValue.time)),
+					timezone: formValue.timeZone,
+					// TODO: change this to what backend built
+					online_meetings: [{ link: formValue.interviewId }],
+					evaluation_form: formValue.evaluationForms,
+					address: formValue.address,
+				},
+			];
+		} else {
+			const slotsArray: any[] = [];
+			Object.keys(selectedDates).forEach(selectedDateString => {
+				if (selectedDates[selectedDateString]) {
+					selectedDates[selectedDateString]?.slots.value.forEach((slotTime: { time: NgbTimeStruct }) => {
+						slotsArray.push({
+							type: formValue.interviewChannel,
+							duration: formValue.interviewDuration,
+							time: new Date(
+								selectedDates[selectedDateString]?.year || 0,
+								selectedDates[selectedDateString]?.month || 0,
+								selectedDates[selectedDateString]?.day || 0,
+								slotTime.time.hour,
+								slotTime.time.minute,
+								slotTime.time.second,
+							),
+							timezone: formValue.timeZone,
+							// TODO: change this to what backend built
+							online_meetings: [{ link: formValue.interviewId }],
+							evaluation_form: formValue.evaluationForms,
+							address: formValue.address,
+						});
+					});
+				}
+			});
+			return slotsArray;
+		}
+	}
+
+	isCurrentUseAJobPostRecruiter(): boolean {
+		return (
+			this.currentUserService.isSuperAdmin() ||
+			// if there is no recruiters, allow any one
+			!this.jobPost.basic_details.recruiters.length ||
+			(this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.name) &&
+				!!this.jobPost.basic_details.recruiters.find(
+					recruiter => recruiter._id === this.currentUserService.getUserData().user._id,
+				))
+		);
 	}
 }

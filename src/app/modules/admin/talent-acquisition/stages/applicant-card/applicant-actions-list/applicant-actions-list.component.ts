@@ -1,12 +1,17 @@
 import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { PermissionsService } from '../../../services/permissions.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { ModalComponent } from '@shared/components/modal/modal.component';
+import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
+import { map } from 'rxjs/operators';
+import { Observable } from 'rxjs';
+import { downloadFile } from '@shared/utilities/download-file';
+import { FullNamePipe } from '@shared/pipes/full-name.pipe';
+import { FilesService } from '@shared/services/files.service';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -20,6 +25,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		private translateService: TranslateService,
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
+		private filesService: FilesService,
 	) {}
 	@Output() tagsAdded = new EventEmitter<any>();
 	@ViewChild('videoModal') videoModal: any;
@@ -39,9 +45,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	};
 	folderList: any = {};
 
-	ngOnInit(): void {
-		this.getAllFolders();
-	}
+	ngOnInit(): void {}
 
 	ngAfterViewInit(): void {
 		this.actionsList = [
@@ -141,12 +145,26 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	showModal(action: any): void {
 		this.activeModalAction = action.action;
 		const modalSize = action.actionName === 'showHistory' ? 'lg' : 'md';
-
+		if (action.actionName === 'addToFolder') {
+			this.getAllFolders().subscribe(() => {
+				this.modalService.open(action.modal, { centered: true, size: modalSize }).result.then(
+					() => {},
+					() => {},
+				);
+			});
+			return;
+		}
+		if (action.actionName === 'shareToHiringManager') {
+			this.openShareToHiringMgrModal(action);
+			return;
+		}
 		switch (action.type) {
 			case 'confirmation':
 				this.showConfirmModal(action.actionName, action.message);
 				break;
 			case 'link':
+				// show applicant cv
+				this.downloadApplicantCV();
 				break;
 			default:
 				this.modalService.open(action.modal, { centered: true, size: modalSize }).result.then(
@@ -160,7 +178,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	showConfirmModal(actionName: string, message: string): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 		modal.componentInstance.body = this.translateService.instant(`talent_acquisition.${message}`);
-
 		modal.result
 			.then(result => {
 				if (result) {
@@ -169,6 +186,43 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			})
 			.catch(() => {})
 			.finally();
+	}
+
+	openShareToHiringMgrModal(action: any): void {
+		const modal = this.modalService.open(ModalComponent, { centered: true });
+		const hiringMgrStr = this.formatHiringMgrStr();
+		if (hiringMgrStr === '') {
+			// no hiring managers for this job
+			modal.componentInstance.body = this.translateService.instant(
+				`talent_acquisition.no_hiring_manager_for_job`,
+			);
+			modal.componentInstance.type = MODAL_TYPES.ERROR;
+		} else {
+			modal.componentInstance.header = this.translateService.instant(`talent_acquisition.${action.message}`);
+			modal.componentInstance.body = hiringMgrStr;
+		}
+		modal.result
+			.then(result => {
+				if (result) {
+					this.actionsMethods[action.actionName]();
+				}
+			})
+			.catch(() => {})
+			.finally();
+	}
+
+	formatHiringMgrStr(): string {
+		const arr = [];
+		const fullNamePipe = new FullNamePipe();
+		for (const hiringMgr of this.applicantData.job_post.basic_details.hiring_managers) {
+			for (const admin of hiringMgr.admins) {
+				arr.push(fullNamePipe.transform(admin));
+			}
+		}
+		if (!arr.length) {
+			return '';
+		}
+		return `${this.translateService.instant('talent_acquisition.hiring_managers')}: ${arr.join(', ')}`;
 	}
 
 	shareProfileVideo(): void {}
@@ -224,11 +278,14 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		});
 	}
 
-	getAllFolders(page?: number): void {
+	getAllFolders(page?: number): Observable<any> {
 		const pageToSend = page ? page : 1;
-		this.talentAcquisitionService.getFolders({ page: pageToSend, limit: 3 }).subscribe(data => {
-			this.folderList = data;
-		});
+		return this.talentAcquisitionService.getFolders({ page: pageToSend, limit: 3 }).pipe(
+			map(data => {
+				this.folderList = data;
+				return this.folderList;
+			}),
+		);
 	}
 
 	createFolder(event: any): void {
@@ -285,5 +342,21 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 
 	closeModal(): void {
 		this.modalService.dismissAll();
+	}
+
+	downloadApplicantCV(): void {
+		const fileKey = this.applicantData.job_seeker_cv;
+		const fullNamePipe = new FullNamePipe();
+		const fileName = `${fullNamePipe.transform(this.applicantData.jobseeker)}_cv`;
+		if (!fileKey) {
+			this.toastService.show(this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'), {
+				classname: 'bg-danger text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+			return;
+		}
+		this.filesService.getFile(fileKey).subscribe(data => {
+			downloadFile(fileName, data);
+		});
 	}
 }

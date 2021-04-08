@@ -1,16 +1,26 @@
 <div class="row mx-n2">
-	<div class="m-2 overflow-x-hidden" *ngFor="let stage of stagesList">
-		<div
-			[ngClass]="stage.name === 'Junk' ? 'btn-danger' : 'bg-light-blue-300'"
-			class="stage-head float-right"
-		></div>
+	<div
+		class="m-2 overflow-x-hidden"
+		[ngClass]="activeStage.name === stage.name ? 'active-stage' : ''"
+		*ngFor="let stage of stagesList"
+	>
+		<div [ngClass]="getStageHeadClass(stage.fixed_name || '')" class="stage-head float-right"></div>
 		<button
-			[ngClass]="stage.name === 'Junk' ? 'bg-light-danger' : 'bg-light-blue-200'"
+			[ngClass]="getStageClass(stage.fixed_name || '')"
 			class="d-flex flex-column fs-13 btn align-items-center justify-content-center stage p-2"
 			(click)="stageSelected.emit(stage)"
 		>
-			<span class="text-primary font-weight-bold">{{ stage.total_job_applications }}</span>
-			<span class="text-capitalize">{{ stage.name }}</span>
+			<span class="font-weight-bold" [ngClass]="getTextClass(stage.fixed_name)">{{
+				stage.total_job_applications
+			}}</span>
+			<span
+				class="text-capitalize"
+				[ngClass]="{
+					'font-weight-bold': activeStage.name === stage.name,
+					'text-white': stage.fixed_name === APPLICATION_STAGES.APPLICATION
+				}"
+				>{{ stage.name }}</span
+			>
 		</button>
 	</div>
 </div>

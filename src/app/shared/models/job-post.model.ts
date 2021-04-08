@@ -168,7 +168,7 @@ export interface Admin {
 }
 
 export interface HiringManager {
-	admins: Admin[];
+	admins: any[];
 	_id: string;
 	unit_id: string;
 }

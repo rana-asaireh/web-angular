@@ -6,7 +6,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { downloadFile } from '@shared/utilities/download-file';
-import { ProfileService } from '../../../../../../job-seeker/profile/services/profile.service';
+import { FilesService } from '@shared/services/files.service';
 
 @Component({
 	selector: 'hyr-checklist-with-upload-action-form',
@@ -19,7 +19,7 @@ export class ChecklistWithUploadFormComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private toastService: ToastService,
 		private translateService: TranslateService,
-		private profileService: ProfileService,
+		private filesService: FilesService,
 	) {}
 
 	@Input() applicationId = '';
@@ -62,7 +62,7 @@ export class ChecklistWithUploadFormComponent implements OnInit {
 	}
 
 	viewFile(fileName: string): void {
-		this.profileService.getFile(fileName).subscribe(res => {
+		this.filesService.getFile(fileName).subscribe(res => {
 			downloadFile(fileName, res);
 		});
 	}

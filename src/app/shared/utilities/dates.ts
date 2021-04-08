@@ -1,4 +1,4 @@
-import { NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
+import { NgbDate, NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
 
 /**
  * format date y-m-d
@@ -11,7 +11,7 @@ export function yearMonthDay(dateObject: any): string {
 }
 
 /**
- * format date y-m-d
+ * format date hh:mm:ss
  */
 export function hoursMinutesSeconds(timeObject: NgbTimeStruct): string {
 	return `${timeObject.hour}:${timeObject.minute}:${timeObject.second}`;
@@ -33,4 +33,8 @@ export function generateTimeObject(dateObject: any): any {
 		minute: date.getUTCMinutes(),
 		second: date.getUTCSeconds(),
 	};
+}
+
+export function fromNgbDateToDate(ngbDate: NgbDate): Date {
+	return new Date(ngbDate.year, ngbDate.month, ngbDate.day);
 }

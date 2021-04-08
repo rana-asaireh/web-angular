@@ -30,6 +30,7 @@ export class UsersListComponent implements OnInit {
 		status: FilterStatusOptions.ACTIVE,
 	};
 	loaded = false;
+	noResultsFound = false;
 
 	constructor(
 		private usersService: UsersService,
@@ -55,6 +56,7 @@ export class UsersListComponent implements OnInit {
 				this.loaded = true;
 				this.loading = false;
 				this.usersList = res;
+				this.noResultsFound = !!(this.usersList.docs && !this.usersList.docs.length);
 				this.setPagination(res.page, res.totalDocs, res.limit);
 			},
 			() => {
@@ -129,6 +131,7 @@ export class UsersListComponent implements OnInit {
 		this.usersService.getUsersList({ email: $event.query, status: $event.filter }).subscribe((res: UsersList) => {
 			this.setPagination(1, res.totalDocs, res.limit);
 			this.usersList = res;
+			this.noResultsFound = !!(this.usersList.docs && !this.usersList.docs.length);
 			this.searchLoading = false;
 		});
 	}

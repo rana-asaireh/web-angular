@@ -25,6 +25,7 @@ export class EvaluationFormsListComponent implements OnInit {
 	alertMessage = '';
 	alertType = ALERT_TYPES.SUCCESS;
 	loaded = false;
+	noResultsFound = false;
 
 	constructor(
 		private evaluationForms: EvaluationFormService,
@@ -40,6 +41,7 @@ export class EvaluationFormsListComponent implements OnInit {
 				this.loading = false;
 				this.loaded = true;
 				this.forms = forms;
+				this.noResultsFound = !this.forms.docs.length;
 			},
 			() => {
 				this.loaded = true;
@@ -70,6 +72,8 @@ export class EvaluationFormsListComponent implements OnInit {
 		this.evaluationForms.getAll({ name: query }).subscribe((res: EvaluationForms) => {
 			this.setPagination(1, res.totalDocs, res.limit);
 			this.forms = res;
+			this.noResultsFound = !this.forms.docs.length;
+
 			this.loading = false;
 		});
 	}

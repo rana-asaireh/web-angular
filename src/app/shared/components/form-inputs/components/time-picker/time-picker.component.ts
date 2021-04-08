@@ -2,9 +2,6 @@ import { Component, Input, OnInit, EventEmitter, Output } from '@angular/core';
 import { NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
 import { InputBase } from '../../input-base';
 import { FormGroup } from '@angular/forms';
-
-import { generateDateObject } from '@shared/utilities/dates';
-
 @Component({
 	selector: 'hyr-time-picker',
 	templateUrl: './time-picker.component.html',
@@ -12,14 +9,19 @@ import { generateDateObject } from '@shared/utilities/dates';
 })
 export class TimePickerComponent implements OnInit {
 	timeModel: NgbTimeStruct;
-	@Input() input: InputBase<string>;
+	@Input() input: InputBase<NgbTimeStruct>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() inputUpdated = new EventEmitter<any>();
 
 	constructor() {
-		this.timeModel = generateDateObject(new Date());
+		const date = new Date();
+		this.timeModel = {
+			hour: date.getHours(),
+			minute: date.getMinutes(),
+			second: date.getSeconds(),
+		};
 		this.input = {
-			value: '',
+			value: this.timeModel,
 			controlType: '',
 			key: '',
 			label: '',
@@ -30,7 +32,18 @@ export class TimePickerComponent implements OnInit {
 			config: {},
 		};
 	}
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		if (this.form?.controls[this.input.key].value) {
+			this.timeModel = this.form?.controls[this.input.key].value;
+		} else {
+			const date = new Date();
+			this.timeModel = {
+				hour: date.getHours(),
+				minute: date.getMinutes(),
+				second: date.getSeconds(),
+			};
+		}
+	}
 
 	onTimeChange(date: any): void {
 		this.inputUpdated.emit({ date, input: this.input });

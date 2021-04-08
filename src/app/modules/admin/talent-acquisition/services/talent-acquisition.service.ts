@@ -3,9 +3,12 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
-import { Stage } from '@shared/models/stage';
+import { Stage } from '@shared/models/stage.model';
 import { Applicant, Applicants } from '@shared/models/applicant';
 import { Profile } from '@shared/models/profile.model';
+import { InterviewGETModel } from '@shared/models/interview.model';
+import { APPLICATION_STAGES } from '@shared/constants';
+import { SharedApplicationsList } from '@shared/models/shared-application.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -14,6 +17,11 @@ export class TalentAcquisitionService {
 	constructor(private http: HttpClient) {}
 
 	optionsList: any[] = [];
+	MORE_ANALYSIS = {
+		REVIEWED_STAGES: 'Applications Received By Stage',
+		SUCCESS_RATIO: 'Success Ratio',
+		DAYS_TO_HIRE: 'Days To Hire',
+	};
 
 	/**
 	 * get stages list
@@ -30,6 +38,7 @@ export class TalentAcquisitionService {
 				stages.unshift({
 					name: 'Applications',
 					total_job_applications: totalCount,
+					fixed_name: APPLICATION_STAGES.APPLICATION,
 				});
 				return stages as Stage[];
 			}),
@@ -217,6 +226,14 @@ export class TalentAcquisitionService {
 			);
 	}
 
+	submitBulkFeedback(bulkFeedbackData: any): Observable<any> {
+		return this.http.put(apiPaths.admin.talentAcquisition.bulkFeedBack, bulkFeedbackData).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
 	/**
 	 * get all jobs [published & expired]
 	 * @return Observable
@@ -332,6 +349,77 @@ export class TalentAcquisitionService {
 			map((data: any) => {
 				return data;
 			}),
+		);
+	}
+
+	getApplicantAnalysis(jobId: string): Observable<any> {
+		const otherBars = [
+			this.MORE_ANALYSIS.REVIEWED_STAGES,
+			this.MORE_ANALYSIS.SUCCESS_RATIO,
+			this.MORE_ANALYSIS.DAYS_TO_HIRE,
+		];
+
+		return this.http.get(`${apiPaths.admin.talentAcquisition.getApplicantAnalysis.replace('{id}', jobId)}`).pipe(
+			map((data: any) => {
+				const otherBarsData = data.filter((item: any) => {
+					return otherBars.includes(item.name);
+				});
+
+				const mainBarsData = data.filter((item: any) => {
+					return !otherBars.includes(item.name);
+				});
+
+				// calculate total and other value
+				mainBarsData.forEach((value: any) => {
+					value.total = 0;
+					value.values.forEach((item: any) => {
+						value.total += Number(item.percentage);
+					});
+
+					if (100 - Math.ceil(value.total)) {
+						value.values.push({
+							name: 'Other',
+							percentage: 100 - Math.ceil(value.total),
+						});
+					}
+				});
+
+				return { mainBarsData, otherBarsData };
+			}),
+		);
+	}
+
+	getInterviews(jobApplicationId?: string, jobPostId?: string): Observable<InterviewGETModel> {
+		const params = [jobApplicationId, jobPostId].filter(param => param).join('&');
+		return this.http.get(`${apiPaths.admin.talentAcquisition.interviews.replace('{id}', '')}?${params}`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	/**
+	 * accept profile by hiring manager
+	 * @return Observable
+	 */
+	acceptApplicant(applicant: string): Observable<any> {
+		return this.http.put(apiPaths.admin.talentAcquisition.acceptApplicant.replace('{id}', applicant), {}).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+	rejectApplicant(applicant: string): Observable<any> {
+		return this.http.put(apiPaths.admin.talentAcquisition.acceptApplicant.replace('{id}', applicant), {}).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	getSharedApplications(options: any): Observable<SharedApplicationsList> {
+		return this.http.get<SharedApplicationsList>(
+			`${apiPaths.admin.talentAcquisition.sharedJobApplications}?page=${options?.page || '1'}`,
 		);
 	}
 
