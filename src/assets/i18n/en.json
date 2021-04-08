@@ -632,7 +632,14 @@
 		"profile": "Profile",
 		"sign_out": "Sign Out",
 		"settings": "Settings",
-		"no_results_found": "No results found"
+		"no_results_found": "No results found",
+		"sunday": "Sunday",
+		"monday": "Monday",
+		"tuesday": "Tuesday",
+		"wednesday": "Wednesday",
+		"thursday": "Thursday",
+		"friday": "Friday",
+		"saturday": "Saturday"
 	},
 	"forget_password": {
 		"forget_password": "Forget Password",

@@ -1,6 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { Applicant, Stage2 } from '@shared/models/applicant';
 import { Stage } from '@shared/models/stage.model';
+import { STAGE_ACTIONS } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-my-job-item',
@@ -13,6 +14,7 @@ export class MyJobItemComponent implements OnInit {
 	@Input() jobItem!: Applicant;
 	@Input() stages: Stage[] = [];
 	public isCollapsed = true;
+	stageActions = STAGE_ACTIONS;
 
 	ngOnInit(): void {
 		this.jobItem.stages = (this.jobItem.stages as Array<Stage2>).reverse();
@@ -26,11 +28,9 @@ export class MyJobItemComponent implements OnInit {
 
 	isStage(actionName: string): boolean {
 		if (this.jobItem.current_stage.stage.actions) {
-			for (const action of this.jobItem.current_stage.stage.actions) {
-				if (actionName === action.name) {
-					return true;
-				}
-			}
+			return !!this.jobItem.current_stage.stage.actions.find(actionItem => {
+				return actionItem.name === actionName;
+			});
 		}
 		return false;
 	}
