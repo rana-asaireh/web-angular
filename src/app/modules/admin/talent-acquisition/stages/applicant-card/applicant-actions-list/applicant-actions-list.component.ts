@@ -145,7 +145,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	showModal(action: any): void {
 		this.activeModalAction = action.action;
 		const modalSize = action.actionName === 'showHistory' ? 'lg' : 'md';
-
 		if (action.actionName === 'addToFolder') {
 			this.getAllFolders().subscribe(() => {
 				this.modalService.open(action.modal, { centered: true, size: modalSize }).result.then(
@@ -159,7 +158,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			this.openShareToHiringMgrModal(action);
 			return;
 		}
-
 		switch (action.type) {
 			case 'confirmation':
 				this.showConfirmModal(action.actionName, action.message);

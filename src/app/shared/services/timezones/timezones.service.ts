@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
-import { Timezone } from '@shared/models/timezones';
+import { Timezone } from '@shared/models/timezones.model';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 

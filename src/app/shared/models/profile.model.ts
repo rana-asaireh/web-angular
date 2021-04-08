@@ -1,3 +1,4 @@
+import { Rating } from './ratings.model';
 import { Skill } from '@shared/models/skills.model';
 import { Tag } from '@shared/models/tag.model';
 
@@ -275,6 +276,7 @@ export interface ProfileCertificate {
 	institute_name: string;
 	certificate: string;
 }
+
 export interface Profile {
 	sequential_id: number;
 	complete_step: number;
@@ -319,5 +321,6 @@ export interface Profile {
 	profile_video: string;
 	job_seeker_sequential_id: number;
 	summary: string;
+	ratings: Rating[];
 	total_rating?: number;
 }
