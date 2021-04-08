@@ -88,14 +88,19 @@ export class Actions {
 	filterActions(status: string): any[] {
 		let filteredActions = [];
 		if (status === 'Requested - Pending') {
-			// cancel, put on hold
+			// cancel, put on hold, details
 			filteredActions = this.actions.filter(action => {
-				return action.key === 'cancel_job' || action.key === 'put_on_hold';
+				return action.key === 'cancel_job' || action.key === 'put_on_hold' || action.key === 'details';
 			});
 		} else if (status === 'Requested - Approved') {
-			// publish, cancel, put on hold
+			// publish, cancel, put on hold, details
 			filteredActions = this.actions.filter(action => {
-				return action.key === 'publish_job' || action.key === 'cancel_job' || action.key === 'put_on_hold';
+				return (
+					action.key === 'publish_job' ||
+					action.key === 'cancel_job' ||
+					action.key === 'put_on_hold' ||
+					action.key === 'details'
+				);
 			});
 		} else if (status === 'Requested - Rejected') {
 			// details, cancel, put on hold, request again
