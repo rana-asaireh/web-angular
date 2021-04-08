@@ -36,8 +36,13 @@ export class EvaluationFormsListComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.loading = true;
+		this.getEvaluationFormsList();
+	}
+
+	getEvaluationFormsList(): void {
 		this.evaluationForms.getAll({}).subscribe(
 			(forms: EvaluationForms) => {
+				this.setPagination(1, forms.totalDocs, forms.limit);
 				this.loading = false;
 				this.loaded = true;
 				this.forms = forms;
@@ -50,6 +55,7 @@ export class EvaluationFormsListComponent implements OnInit {
 			},
 		);
 	}
+
 	setPagination(page: number, collectionSize: number, pageSize: number): void {
 		if (this.pagination) {
 			this.pagination.page = page;
