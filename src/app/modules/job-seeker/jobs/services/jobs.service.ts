@@ -4,7 +4,7 @@ import { apiPaths } from '@shared/api-paths';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { Stage } from '@shared/models/stage';
+import { Stage } from '@shared/models/stage.model';
 
 @Injectable({
 	providedIn: 'root',
