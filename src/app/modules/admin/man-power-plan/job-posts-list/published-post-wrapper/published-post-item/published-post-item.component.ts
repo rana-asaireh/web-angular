@@ -11,6 +11,8 @@ import { Actions } from '../../job-post-item/info-section/actions';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { formatDate } from '@angular/common';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-published-post-item',
@@ -38,6 +40,7 @@ export class PublishedPostItemComponent implements OnInit {
 		private route: ActivatedRoute,
 		private router: Router,
 		private currentUserService: CurrentUserService,
+		private translate: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -133,8 +136,19 @@ export class PublishedPostItemComponent implements OnInit {
 		if (action.key === 're_open_job') {
 			this.openExpiryDateModal();
 		} else {
-			this.actOnJob(action.key);
+			this.openConfirmation(action);
 		}
+	}
+
+	openConfirmation(action: any): void {
+		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
+		modalReference.componentInstance.body = this.translate.instant(action.confirmationLabel);
+		modalReference.result
+			.then(() => {
+				// perform action on job
+				this.actOnJob(action.key);
+			})
+			.catch(() => {});
 	}
 
 	openExpiryDateModal(): void {
