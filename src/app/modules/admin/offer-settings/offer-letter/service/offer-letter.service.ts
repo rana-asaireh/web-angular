@@ -76,11 +76,13 @@ export class OfferLetterService {
 	 * delete offer letter
 	 * @return Observable
 	 */
-	delete(id: string): Observable<any> {
-		return this.http.delete(apiPaths.admin.offerSettings.delete.replace('{id}', id as string)).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
+	delete(id: string, restored: boolean = false): Observable<any> {
+		return this.http
+			.delete(`${apiPaths.admin.offerSettings.delete.replace('{id}', id as string)}?_restore=${restored}`)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
 	}
 }

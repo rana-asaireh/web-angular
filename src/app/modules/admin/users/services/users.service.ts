@@ -32,8 +32,12 @@ export class UsersService {
 	deleteUser(id: string, restored: boolean = false): Observable<any> {
 		return this.http.delete(`${apiPaths.admin.users.delete}/${id}?_restore=${restored}`);
 	}
-	getRolesList(): Observable<any> {
-		return this.http.get(`${apiPaths.admin.roles}`);
+	getRolesList(name?: string): Observable<any> {
+		let url = apiPaths.admin.roles;
+		if (name) {
+			url += `?name=${name}`;
+		}
+		return this.http.get(url);
 	}
 
 	getAdminWithRole(role: string): Observable<any> {

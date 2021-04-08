@@ -13,6 +13,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { OfferLetters } from '@shared/models/offer-letter';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { HttpErrorResponse } from '@angular/common/http';
+import { FormGroup } from '@angular/forms';
 
 @Component({
 	selector: 'hyr-offer-letters-list',
@@ -23,7 +24,7 @@ export class OfferLettersListComponent implements OnInit {
 	offerLettersList: OfferLetters = {
 		_id: '',
 		name: '',
-		docs: [{ _id: '', name: '', content: '' }],
+		docs: [{ _id: '', name: '', content: '', deleted: false }],
 		totalDocs: 0,
 		limit: 0,
 	};
@@ -31,12 +32,14 @@ export class OfferLettersListComponent implements OnInit {
 	pagination: Pagination = getPaginationInitials();
 	searchQuery: any = {
 		name: '',
+		status: 'active',
 	};
 	alertMessage = '';
 	alertType = ALERT_TYPES.SUCCESS;
 	canCreate = false;
 	canEdit = false;
 	canDelete = false;
+	form: FormGroup = new FormGroup({});
 
 	constructor(
 		private offerLetterService: OfferLetterService,
@@ -71,10 +74,11 @@ export class OfferLettersListComponent implements OnInit {
 		this.router.navigate([`admin/offer-settings/offer-letter/update/${id}`]);
 	}
 
-	submitSearch({ query }: any): void {
+	submitSearch({ query, filter }: any): void {
 		this.loading = true;
 		this.searchQuery.name = query;
-		this.offerLetterService.getAll({ name: query }).subscribe(res => {
+		this.searchQuery.status = filter;
+		this.offerLetterService.getAll({ name: query, status: filter }).subscribe(res => {
 			this.setPagination(1, res.totalDocs, res.limit);
 			this.offerLettersList = res;
 			this.loading = false;
@@ -94,32 +98,54 @@ export class OfferLettersListComponent implements OnInit {
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
 
-		this.offerLetterService.getAll({ page: event, name: this.searchQuery.name }).subscribe(
-			data => {
-				this.offerLettersList = data;
-			},
-			() => {},
-		);
+		this.offerLetterService
+			.getAll({ page: event, name: this.searchQuery.name, status: this.searchQuery.status })
+			.subscribe(
+				data => {
+					this.offerLettersList = data;
+				},
+				() => {},
+			);
 	}
 
 	onDelete(form: any): void {
+		const deleted = form.deleted;
 		const name = form.name;
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 
-		modal.componentInstance.body = this.translateService.instant('settings.offer_settings.delete_form_modal_text', {
-			form: name,
-		});
+		if (deleted) {
+			modal.componentInstance.body = this.translateService.instant(
+				'settings.offer_settings.restore_form_modal_text',
+				{
+					form: name,
+				},
+			);
+		} else {
+			modal.componentInstance.body = this.translateService.instant(
+				'settings.offer_settings.delete_form_modal_text',
+				{
+					form: name,
+				},
+			);
+		}
 
 		modal.result
 			.then(result => {
 				if (result) {
 					this.loading = true;
-					this.offerLetterService.delete(form._id).subscribe(
+					this.offerLetterService.delete(form._id, deleted).subscribe(
 						() => {
-							this.alertMessage = this.translateService.instant(
-								'settings.offer_settings.delete_form_success',
-								{ form: name },
-							);
+							if (deleted) {
+								this.alertMessage = this.translateService.instant(
+									'settings.offer_settings.restore_form_success',
+									{ form: name },
+								);
+							} else {
+								this.alertMessage = this.translateService.instant(
+									'settings.offer_settings.delete_form_success',
+									{ form: name },
+								);
+							}
 						},
 						(error: HttpErrorResponse) => {
 							this.loading = false;
@@ -127,6 +153,8 @@ export class OfferLettersListComponent implements OnInit {
 							this.alertMessage = error.error?.errors[0]?.msg;
 						},
 						() => {
+							// set search bar filter to active
+							this.form.controls.filter.setValue('active');
 							this.getAllList();
 							this.loading = false;
 						},
