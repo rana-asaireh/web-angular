@@ -12,6 +12,7 @@ export class OfferLetterPreviewComponent implements OnInit {
 		_id: '',
 		name: '',
 		content: '',
+		deleted: false,
 	};
 
 	constructor() {}
