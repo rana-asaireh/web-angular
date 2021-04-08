@@ -70,6 +70,7 @@
 		"dropdown_values.country": "Country",
 		"dropdown_values.study_major": "Study Majors",
 		"dropdown_values.experience_level": "Experience Level",
+		"dropdown_values.experience_from_should_be_less_than_to": "Experience From should be less than Experience To",
 		"dropdown_values.drag_tip": "Make Order Using Click Hold And Move",
 		"dropdown_values.gender": "Gender",
 		"dropdown_values.visa_status": "Visa Status",

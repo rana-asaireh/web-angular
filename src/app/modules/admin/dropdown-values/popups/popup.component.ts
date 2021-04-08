@@ -39,7 +39,7 @@ export class CreatePopupComponent implements OnInit {
 		key: 'experienceTo',
 		type: 'number',
 		label: 'settings.dropdown_values.experience_to',
-		validation: { required: true },
+		validation: { required: true, min: 0 },
 		config: {
 			classes: 'w-100',
 		},
@@ -48,7 +48,7 @@ export class CreatePopupComponent implements OnInit {
 		key: 'experienceFrom',
 		type: 'number',
 		label: 'settings.dropdown_values.experience_from',
-		validation: { required: true },
+		validation: { required: true, min: 0 },
 		config: {
 			classes: 'w-100',
 		},
@@ -115,6 +115,13 @@ export class CreatePopupComponent implements OnInit {
 		this.form.markAllAsTouched();
 		if (!this.fileUploadDone) {
 			this.toast.show(this.translate.instant('settings.upload_not_done'), {
+				classname: 'bg-danger text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+			return;
+		}
+		if (this.form.get('experienceFrom')?.value >= this.form.get('experienceTo')?.value) {
+			this.toast.show(this.translate.instant('settings.dropdown_values.experience_from_should_be_less_than_to'), {
 				classname: 'bg-danger text-light',
 				delay: TOAST_DEFAULT_DELAY,
 			});
