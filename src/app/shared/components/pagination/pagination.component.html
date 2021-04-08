@@ -6,7 +6,10 @@
 		[(page)]="page"
 		aria-label="Custom pagination"
 		[maxSize]="maxSize"
+		[boundaryLinks]="true"
 	>
+		<ng-template ngbPaginationFirst>{{ 'others.shared.pagination.first' | translate }}</ng-template>
+		<ng-template ngbPaginationLast>{{ 'others.shared.pagination.last' | translate }}</ng-template>
 		<ng-template ngbPaginationPrevious>{{ 'others.shared.pagination.previous' | translate }}</ng-template>
 		<ng-template ngbPaginationNext>{{ 'others.shared.pagination.next' | translate }}</ng-template>
 		<ng-template ngbPaginationNumber let-p>{{ p }}</ng-template>
