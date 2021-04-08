@@ -290,7 +290,9 @@
 			"show_more": "إظهار أكثر",
 			"show_less": "إظهار أقل",
 			"org_structure": "نظام المؤسسة",
-			"create_successful": "تم إنشاء الوظيفة بنجاح"
+			"create_successful": "تم إنشاء الوظيفة بنجاح",
+			"start_expiry_dates_validation": "يجب أن يكون تاريخ بدء الوظيفة أقل من تاريخ انتهاء الوظيفة",
+			"edit_budgeted_vacancy": "Edit Budgeted Vacancy"
 		}
 	},
 	"forget_password": {
