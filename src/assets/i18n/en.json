@@ -95,6 +95,7 @@
 		"dropdown_values.departments": "Departments",
 		"dropdown_values.job_types": "Job Types",
 		"dropdown_values.add": "Add",
+		"upload_not_done": "File upload is not done yet",
 		"roles.list.header_text": "Roles list",
 		"theme": {
 			"logo_theme": "Logo & theme",

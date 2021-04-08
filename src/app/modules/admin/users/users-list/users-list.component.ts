@@ -73,7 +73,8 @@ export class UsersListComponent implements OnInit {
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_DELETE);
 		this.canEdit = this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_UPDATE);
 	}
-	async deleteModal(user: User, isRestore: boolean): Promise<void> {
+
+	deleteModal(user: User, isRestore: boolean): void {
 		const name = user.first_name + ' ' + user.last_name;
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 		if (user.deleted) {
