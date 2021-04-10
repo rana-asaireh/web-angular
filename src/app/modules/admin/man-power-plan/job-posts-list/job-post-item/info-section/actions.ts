@@ -20,9 +20,9 @@ export class Actions {
 			label: 'man_power_plan.details',
 			roles: ['hiring_manager', 'recruiter'],
 		},
-		{ key: 'put_on_hold', label: 'man_power_plan.put_on_hold', roles: ['hiring_manager'] },
-		{ key: 'cancel_job', label: 'man_power_plan.cancel_job', roles: ['hiring_manager'] },
-		{ key: 'close_job', label: 'man_power_plan.close_job', roles: ['hiring_manager'] },
+		{ key: 'put_on_hold', label: 'man_power_plan.put_on_hold', roles: ['hiring_manager'], icon: 'block' },
+		{ key: 'cancel_job', label: 'man_power_plan.cancel_job', roles: ['hiring_manager'], icon: 'remove' },
+		{ key: 'close_job', label: 'man_power_plan.close_job', roles: ['hiring_manager'], icon: 'close' },
 		{ key: 're_open_job', label: 'man_power_plan.open_job', roles: ['hiring_manager'] },
 		{ key: 'publish_job', label: 'man_power_plan.publish_job', roles: ['recruiter'] },
 	];

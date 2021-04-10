@@ -7,22 +7,25 @@
 		<div class="d-flex">
 			<hyr-button
 				*ngFor="let action of actions"
-				classes="btn-outline-primary btn-sm btn-block py-0 px-1 m-1"
-				[label]="action.label"
+				[label]="(action.icon ? '' : action.label) | translate"
+				classes="p-1 m-1 text-body border-body"
 				[ngbTooltip]="action.label | translate"
 				placement="bottom"
+				[icon]="action.icon"
 				(clicked)="performAction(action)"
 			></hyr-button>
 			<hyr-button
 				type="button"
 				classes="p-1 m-1 text-body border-body"
 				icon="delete"
+				[ngbTooltip]="'others.delete' | translate"
 				(clicked)="deleteJobPostItem.emit(jobPost)"
 			></hyr-button>
 			<hyr-button
 				type="button"
 				classes="p-1 m-1 text-body border-body"
 				icon="edit"
+				[ngbTooltip]="'others.edit' | translate"
 				(clicked)="openJobPostSubmit()"
 			></hyr-button>
 		</div>

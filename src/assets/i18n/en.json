@@ -639,7 +639,9 @@
 		"wednesday": "Wednesday",
 		"thursday": "Thursday",
 		"friday": "Friday",
-		"saturday": "Saturday"
+		"saturday": "Saturday",
+		"edit": "Edit",
+		"delete": "Delete"
 	},
 	"forget_password": {
 		"forget_password": "Forget Password",
@@ -820,7 +822,7 @@
 		"add_vacancy": "Add Vacancy",
 		"publish_job_post_confirmation_title": "Publish Job Post",
 		"publish_job_post_confirmation_body": "Are you sure you want to publish this job post?",
-        "interviews": "Interviews",
+		"interviews": "Interviews",
 		"create_successful": "Job created successfully",
 		"start_expiry_dates_validation": "Job start date must be less then job expiry date",
 		"edit_budgeted_vacancy": "Edit Vacancy"
