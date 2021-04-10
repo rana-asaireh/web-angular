@@ -32,7 +32,7 @@ export class OrgStructureUnitsService {
 			);
 	}
 	getAdmins(limit?: number): Observable<AdminsList> {
-		return this.http.get(`${apiPaths.admin.orgStructure.admins}?limit=${limit}`).pipe(
+		return this.http.get(`${apiPaths.admin.orgStructure.admins}?limit=${limit}&status=active`).pipe(
 			map((response: any) => {
 				return response;
 			}),
