@@ -52,9 +52,6 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	ngOnInit(): void {
 		this.getCountriesList();
 		this.getSectorsList();
-		if (this.startDate.validation && this.endDate.validation) {
-			this.endDate.validation.min = this.startDate.validation.max;
-		}
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -78,6 +75,10 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 				// if selected option not available in response page then push it
 				for (const [key] of Object.entries(item)) {
 					this.pushAlreadySelectedItemToOptions(key, item);
+				}
+
+				if (item.start_date && this.endDate.validation) {
+					this.endDate.validation.min = generateDateObject(item.start_date);
 				}
 
 				this.workExperiencesList.push({
