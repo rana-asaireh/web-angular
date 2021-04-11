@@ -134,7 +134,7 @@ export class PublishedPostItemComponent implements OnInit {
 
 	performAction(action: any): void {
 		if (action.key === 're_open_job') {
-			this.openExpiryDateModal();
+			this.openExpiryDateModal(action);
 		} else {
 			this.openConfirmation(action);
 		}
@@ -151,7 +151,14 @@ export class PublishedPostItemComponent implements OnInit {
 			.catch(() => {});
 	}
 
-	openExpiryDateModal(): void {
+	openExpiryDateModal(action: any): void {
+		const today = new Date();
+		const expiryDate = new Date(this.jobPost.extra_details?.expiry_date || '');
+		if (today < expiryDate) {
+			// if the job is not expired yet open it, else open expiry date modal
+			this.openConfirmation(action);
+			return;
+		}
 		this.initExpiryDateForm();
 		this.modalService.open(this.expiryDateModal, { ariaLabelledBy: 'modal-basic-title' }).result.then(
 			() => {
