@@ -47,7 +47,7 @@ export class JobPostSubmitComponent implements OnInit {
 	loadData(): void {
 		combineLatest([
 			this.orgStructureService.getCurrentUserOrgStructures(),
-			this.orgStructureUnitsService.getAdmins(1000),
+			this.orgStructureUnitsService.getAdmins('active', 1000),
 		]).subscribe(([currentUserOrgStructures, admins]) => {
 			this.orgStructureList = currentUserOrgStructures;
 			this.admins = admins;

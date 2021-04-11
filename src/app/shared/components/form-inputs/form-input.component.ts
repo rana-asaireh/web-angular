@@ -10,6 +10,7 @@ import { FormGroup } from '@angular/forms';
 export class FormInputComponent implements OnInit, OnChanges {
 	@Input() input: InputBase<any>;
 	@Input() form: FormGroup = new FormGroup({});
+	@Input() datepickerDefaultEmpty = false;
 	@Output() textBoxUpdated = new EventEmitter<any>();
 	@Output() checkboxUpdated = new EventEmitter<any>();
 	@Output() radioUpdated = new EventEmitter<any>();
