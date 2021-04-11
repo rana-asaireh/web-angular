@@ -22,7 +22,9 @@ export class FormInputComponent implements OnInit, OnChanges {
 	@Output() increment = new EventEmitter<any>();
 	@Output() decrement = new EventEmitter<any>();
 	@Output() fileUpdated = new EventEmitter<any>();
+	@Output() fileRemoved = new EventEmitter<any>();
 	@Output() datepickerUpdated = new EventEmitter<any>();
+	@Output() timePickerUpdated = new EventEmitter<any>();
 	@Input() controlName: any;
 	@Input() fGroupName = '';
 
@@ -54,6 +56,10 @@ export class FormInputComponent implements OnInit, OnChanges {
 		this.textBoxUpdated.emit(event);
 	}
 
+	// dropdownOpened(event: any): void {
+	// 	console.log(event);
+	// }
+
 	checkboxInputUpdated(event: any): void {
 		this.checkboxUpdated.emit(event);
 	}
@@ -84,6 +90,10 @@ export class FormInputComponent implements OnInit, OnChanges {
 
 	datepickerInputUpdated(event: any): void {
 		this.datepickerUpdated.emit(event);
+	}
+
+	timePickerInputUpdated(event: any): void {
+		this.timePickerUpdated.emit(event);
 	}
 
 	ngOnInit(): void {}

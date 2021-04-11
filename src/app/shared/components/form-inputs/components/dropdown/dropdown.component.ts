@@ -51,7 +51,7 @@ export class DropdownComponent implements OnInit {
 	}
 
 	opened(id: string): void {
-		this.dropdownCleared.emit({ id, input: this.input });
+		this.dropdownOpened.emit({ id, input: this.input });
 	}
 
 	// for tags menu

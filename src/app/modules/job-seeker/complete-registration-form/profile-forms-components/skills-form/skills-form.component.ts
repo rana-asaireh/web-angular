@@ -130,6 +130,7 @@ export class SkillsFormComponent implements OnInit, OnChanges {
 					data.docs.forEach((item: any, index: number) => {
 						if (selectedSkill.skill === item._id) {
 							data.docs.splice(index, 1);
+							return;
 						}
 					});
 				});

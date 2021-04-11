@@ -55,6 +55,7 @@
 			[deleted]="form.deleted || false"
 		></hyr-list-card>
 	</div>
+	<hyr-no-results-found [noResultsFound]="noResultsFound"></hyr-no-results-found>
 	<hyr-pagination
 		*ngIf="forms.docs && forms.totalDocs"
 		class="d-flex align-items-end justify-content-end text-capitalize flex-fill"

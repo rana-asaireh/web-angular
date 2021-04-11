@@ -90,38 +90,38 @@ export enum OFFER_REQUISITION_TYPE {
 	FIXED = 'fixed',
 }
 
-export const FIXED_ROLES = [
-	{
+export const FIXED_ROLES = {
+	hiring_manager: {
 		name: 'Hiring Manager',
 		permissions: [],
 		fixed: true,
 		key: 'hiring_manager',
 	},
-	{
+	recruiter: {
 		name: 'Recruiter',
 		permissions: [],
 		fixed: true,
 		key: 'recruiter',
 	},
-	{
+	interviewer: {
 		name: 'Interviewer',
 		permissions: [],
 		fixed: true,
 		key: 'interviewer',
 	},
-	{
+	super_admin: {
 		name: 'Super Admin',
 		permissions: [],
 		fixed: true,
 		key: 'super_admin',
 	},
-	{
+	approver: {
 		name: 'Approver',
 		permissions: [],
 		fixed: true,
 		key: 'approver',
 	},
-];
+};
 
 export const FIXED_ROLES_KEYS = {
 	HIRING_MANAGER: 'hiring_manager',
@@ -159,6 +159,12 @@ export const NOTICE_PERIODS = [
 		value: '2 months',
 	},
 ];
+
+export const ACTIONS = {
+	INTERVIEW: 'interview',
+	PROFILE_APPROVAL: 'profile_approval',
+	SHARED: 'shared',
+};
 export const APPLICATION_STAGES = {
 	APPLICATION: 'Applications',
 	APPLIED: 'Applied',
@@ -174,3 +180,45 @@ export const APPLICATION_STAGES = {
 	UNSUCCESSFUL: 'Unsuccessful',
 	JUNK: 'Junk',
 };
+
+export const INTERVIEW_TIME_TYPE = {
+	FIXED: 'fixed',
+	CALENDER: 'calender',
+};
+
+export const INTERVIEW_CHANNEL = { ONLINE: 'Online', FACE_TO_FACE: 'Face to Face' };
+
+export const STAGE_ACTIONS = {
+	APPLIED: 'applied',
+	REVIEWED: 'reviewed',
+	SHORTLISTED: 'shortlisted',
+	SHARED: 'shared',
+	INTERVIEW: 'interview',
+	TEST: 'test',
+	CHECKLIST_WITH_UPLOAD: 'checklist_with_upload',
+	OFFER_CYCLE: 'offer_cycle',
+	HIRED: 'hired',
+	MEDICAL_PROCESS_CHECKLIST: 'medical_process_checklist',
+	VISA_APPLICATION_PROCESS_CHECKLIST: 'visa_application_process_checklist',
+	UNSUCCESSFUL: 'unsuccessful',
+	JUNK: 'junk',
+};
+
+export const STAGE_FIXED_NAMES = {
+	APPLIED: 'Applied',
+	REVIEWED: 'Reviewed',
+	SHARED: 'Shared',
+	INTERVIEW: 'Interview',
+	UNSUCCESSFUL: 'Unsuccessful',
+	JUNK: 'Junk',
+};
+
+export const DAYS_OF_WEEK = [
+	'others.sunday',
+	'others.monday',
+	'others.tuesday',
+	'others.wednesday',
+	'others.thursday',
+	'others.friday',
+	'others.saturday',
+];

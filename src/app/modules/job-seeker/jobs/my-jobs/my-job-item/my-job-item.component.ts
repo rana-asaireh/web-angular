@@ -1,4 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { Applicant, Stage2 } from '@shared/models/applicant';
+import { Stage } from '@shared/models/stage.model';
+import { STAGE_ACTIONS } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-my-job-item',
@@ -8,27 +11,27 @@ import { Component, Input, OnInit } from '@angular/core';
 export class MyJobItemComponent implements OnInit {
 	constructor() {}
 
-	@Input() jobItem = { stage: 'shortlisted' };
+	@Input() jobItem!: Applicant;
+	@Input() stages: Stage[] = [];
 	public isCollapsed = true;
-	stages = [
-		{ name: 'application' },
-		{ name: 'reviewed' },
-		{ name: 'shortlisted' },
-		{ name: 'shared' },
-		{ name: 'interview' },
-		{ name: 'test' },
-		{ name: 'selected' },
-		{ name: 'under offer' },
-		{ name: 'hired' },
-		{ name: 'on boarding' },
-		{ name: 'unsuccessful' },
-	];
+	stageActions = STAGE_ACTIONS;
+
+	ngOnInit(): void {
+		this.jobItem.stages = (this.jobItem.stages as Array<Stage2>).reverse();
+	}
 
 	getActiveStageIndex(): number {
-		return this.stages.findIndex((stage: any) => {
-			return this.jobItem.stage === stage.name;
+		return this.stages.findIndex((stage: Stage) => {
+			return (this.jobItem.current_stage.stage.name as string) === stage.name;
 		});
 	}
 
-	ngOnInit(): void {}
+	isStage(actionName: string): boolean {
+		if (this.jobItem.current_stage.stage.actions) {
+			return !!this.jobItem.current_stage.stage.actions.find(actionItem => {
+				return actionItem.name === actionName;
+			});
+		}
+		return false;
+	}
 }

@@ -23,6 +23,7 @@ import {
 	CheckboxComponent,
 	CounterComponent,
 	DatepickerComponent,
+	TimePickerComponent,
 	DropdownComponent,
 	FileUploadComponent,
 	FormInputComponent,
@@ -60,6 +61,8 @@ import { RatingComponent } from './components/rating/rating.component';
 import { SliderRangeComponent } from './components/slider-range/slider-range.component';
 import { AnalysisBarsComponent } from './components/analysis-bars/analysis-bars.component';
 import { StairsChartComponent } from './components/stairs-chart/stairs-chart.component';
+import { ReverseArrayPipe } from './pipes/reverse-array.pipe';
+import { NoResultsFoundComponent } from './components/no-results-found/no-results-found.component';
 
 const components = [
 	TextBoxComponent,
@@ -68,6 +71,7 @@ const components = [
 	CheckboxComponent,
 	TextareaComponent,
 	DatepickerComponent,
+	TimePickerComponent,
 	ButtonComponent,
 	FormInputComponent,
 	BtnSpinnerComponent,
@@ -107,6 +111,8 @@ const components = [
 	SliderRangeComponent,
 	AnalysisBarsComponent,
 	StairsChartComponent,
+	ReverseArrayPipe,
+	NoResultsFoundComponent,
 ];
 
 @NgModule({
@@ -126,7 +132,7 @@ const components = [
 		CKEditorModule,
 		IntlTelInputNgModule.forRoot(),
 	],
-	providers: [NgbActiveModal, NgbAlert, FullNamePipe],
+	providers: [NgbActiveModal, NgbAlert, FullNamePipe, ReverseArrayPipe],
 	exports: [...components, TranslateModule],
 })
 export class SharedModule {}

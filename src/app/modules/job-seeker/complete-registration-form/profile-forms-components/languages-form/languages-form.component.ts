@@ -129,6 +129,7 @@ export class LanguagesFormComponent implements OnInit, OnChanges {
 					data.docs.forEach((item: any, index: number) => {
 						if (selectedLanguage.language === item._id) {
 							data.docs.splice(index, 1);
+							return;
 						}
 					});
 				});

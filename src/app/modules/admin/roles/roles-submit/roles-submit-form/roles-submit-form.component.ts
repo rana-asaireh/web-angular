@@ -27,6 +27,9 @@ export class RolesSubmitFormComponent implements OnInit {
 		key: 'name',
 		label: 'Role name',
 		validation: { required: true },
+		config: {
+			isReadOnly: false,
+		},
 	});
 	selectedCategory = 0;
 
@@ -47,6 +50,9 @@ export class RolesSubmitFormComponent implements OnInit {
 			this.rolesService.get({ id: this.roleId }).subscribe((role: any) => {
 				this.formGroup.controls.name.patchValue(role.name);
 				this.permissionsList = role.permissions;
+				if (role.fixed && this.name.config) {
+					this.name.config.isReadOnly = true;
+				}
 			});
 		}
 	}

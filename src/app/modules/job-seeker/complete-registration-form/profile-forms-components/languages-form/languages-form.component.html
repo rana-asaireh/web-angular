@@ -14,7 +14,7 @@
 						controlName="language"
 						[input]="language"
 						(dropDownSearch)="getLanguagesList($event)"
-						(dropdownOpened)="getLanguagesList($event)"
+						(dropdownOpened)="resetLanguagesList()"
 						(dropdownCleared)="resetLanguagesList()"
 						[form]="languageGroup(index)"
 					></hyr-form-input>

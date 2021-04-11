@@ -14,6 +14,7 @@
 						[controlName]="'skill'"
 						[input]="skill"
 						(dropDownSearch)="getSkillsList($event)"
+						(dropdownOpened)="resetSkillsList()"
 						(dropdownCleared)="resetSkillsList()"
 						[form]="skillGroup(index)"
 					></hyr-form-input>

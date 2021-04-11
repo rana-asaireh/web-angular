@@ -3,7 +3,6 @@ import { FormGroup } from '@angular/forms';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { JobPost } from '@shared/models/job-post-item.model';
-import { User } from '@shared/models/user.model';
 import { JobPostListService } from '../../job-post-list.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { JobPostSubmitComponent } from '../../job-post-submit/job-post-submit.component';
@@ -24,7 +23,6 @@ export class PublishedPostItemComponent implements OnInit {
 	@Output() deleteJobPostItem: EventEmitter<JobPost> = new EventEmitter();
 	@ViewChild('expiryDateModal') expiryDateModal: any;
 	selectCheckbox: any = {};
-	admin!: User;
 	status = '';
 	jobPostModalReference: NgbModalRef | null = null;
 	id = '';
@@ -60,15 +58,8 @@ export class PublishedPostItemComponent implements OnInit {
 	}
 
 	init(): void {
-		this.loadAdmin(this.jobPost.created_by);
 		this.getStatus();
 		this.actions = this.actionsObj.filterActions(this.status);
-	}
-
-	loadAdmin(id: string): void {
-		this.jobPostListService.getAdminById(id).subscribe((data: any) => {
-			this.admin = data;
-		});
 	}
 
 	getStatus(): void {
@@ -96,6 +87,7 @@ export class PublishedPostItemComponent implements OnInit {
 		});
 
 		this.jobPostModalReference.componentInstance.id = this.id;
+		this.jobPostModalReference.componentInstance.isEdit = true;
 
 		if (this.id) {
 			this.jobPostModalReference.shown.subscribe(() => {

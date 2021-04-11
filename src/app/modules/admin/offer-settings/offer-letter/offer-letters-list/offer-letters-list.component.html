@@ -22,8 +22,8 @@
 				<hyr-search-bar
 					class="mr-1"
 					[isLoading]="false"
-					[hideFilter]="true"
 					(formSubmitted)="submitSearch($event)"
+					[form]="form"
 				></hyr-search-bar>
 				<hyr-button
 					classes="btn-primary"
@@ -45,6 +45,9 @@
 				[id]="form._id"
 				(delete)="onDelete(form)"
 				(edit)="onEdit(form._id)"
+				[canEdit]="canEdit && !form.deleted"
+				[canDelete]="canDelete"
+				[deleted]="form.deleted"
 			></hyr-list-card>
 		</div>
 		<hyr-pagination

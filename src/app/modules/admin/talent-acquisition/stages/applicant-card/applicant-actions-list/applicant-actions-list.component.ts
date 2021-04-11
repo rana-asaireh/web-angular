@@ -7,6 +7,8 @@ import { TalentAcquisitionService } from '../../../services/talent-acquisition.s
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
+import { map } from 'rxjs/operators';
+import { Observable } from 'rxjs';
 import { downloadFile } from '@shared/utilities/download-file';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { FilesService } from '@shared/services/files.service';
@@ -43,9 +45,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	};
 	folderList: any = {};
 
-	ngOnInit(): void {
-		this.getAllFolders();
-	}
+	ngOnInit(): void {}
 
 	ngAfterViewInit(): void {
 		this.actionsList = [
@@ -145,6 +145,15 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	showModal(action: any): void {
 		this.activeModalAction = action.action;
 		const modalSize = action.actionName === 'showHistory' ? 'lg' : 'md';
+		if (action.actionName === 'addToFolder') {
+			this.getAllFolders().subscribe(() => {
+				this.modalService.open(action.modal, { centered: true, size: modalSize }).result.then(
+					() => {},
+					() => {},
+				);
+			});
+			return;
+		}
 		if (action.actionName === 'shareToHiringManager') {
 			this.openShareToHiringMgrModal(action);
 			return;
@@ -213,8 +222,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		if (!arr.length) {
 			return '';
 		}
-		const str = `${this.translateService.instant('talent_acquisition.hiring_managers')}: ${arr.join(', ')}`;
-		return str;
+		return `${this.translateService.instant('talent_acquisition.hiring_managers')}: ${arr.join(', ')}`;
 	}
 
 	shareProfileVideo(): void {}
@@ -270,11 +278,14 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		});
 	}
 
-	getAllFolders(page?: number): void {
+	getAllFolders(page?: number): Observable<any> {
 		const pageToSend = page ? page : 1;
-		this.talentAcquisitionService.getFolders({ page: pageToSend, limit: 3 }).subscribe(data => {
-			this.folderList = data;
-		});
+		return this.talentAcquisitionService.getFolders({ page: pageToSend, limit: 3 }).pipe(
+			map(data => {
+				this.folderList = data;
+				return this.folderList;
+			}),
+		);
 	}
 
 	createFolder(event: any): void {
