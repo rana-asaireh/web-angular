@@ -136,6 +136,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		} else {
 			this.params.unshift({ name: 'received', value: true });
 		}
+		this.params.unshift({ name: 'sort', value: 'created_at:-1' });
 		this.jobPostListService
 			.getJobPosts({ page: this.pagination.page, params: this.params })
 			.subscribe((data: any) => {
