@@ -59,6 +59,7 @@
 			*ngSwitchCase="'datepicker'"
 			[input]="input"
 			[form]="form"
+			[defaultEmpty]="datepickerDefaultEmpty"
 			(dateSelected)="dateInputUpdated($event)"
 			(inputUpdated)="datepickerInputUpdated($event)"
 		>
