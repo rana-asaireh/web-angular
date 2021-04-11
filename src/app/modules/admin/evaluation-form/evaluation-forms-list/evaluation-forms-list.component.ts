@@ -69,22 +69,9 @@ export class EvaluationFormsListComponent implements OnInit {
 		this.router.navigate([`admin/evaluation-form/update/${id}`]);
 	}
 	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
-		console.log($event);
 		this.loading = true;
-
-		// this.evaluationForms.getAll({ name: query }).subscribe((res: EvaluationForms) => {
-		// 	this.setPagination(1, res.totalDocs, res.limit);
-		// 	this.forms = res;
-		// 	this.loading = false;
-		// });
 		this.searchQuery.query = $event.query;
 		this.searchQuery.status = $event.filter;
-		// this.searchLoading = true;
-		// this.usersService.getUsersList({ email: $event.query, status: $event.filter }).subscribe((res: UsersList) => {
-		//     this.setPagination(1, res.totalDocs, res.limit);
-		//     this.usersList = res;
-		//     this.searchLoading = false;
-		// });
 		this.evaluationForms.getAll({ name: $event.query, status: $event.filter }).subscribe((res: EvaluationForms) => {
 			this.setPagination(1, res.totalDocs, res.limit);
 			this.forms = res;
@@ -101,7 +88,6 @@ export class EvaluationFormsListComponent implements OnInit {
 		});
 	}
 	deleteModal(form: EvaluationForm): void {
-		console.log(form);
 		const name = form.name;
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 

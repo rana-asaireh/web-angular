@@ -14,6 +14,7 @@ import { generateDateObject } from '@shared/utilities/dates';
 import { SchemaGeneratorService } from '../../services/schema-generator.service';
 import { CompleteRegistrationFormService } from '../../services/complete-registration-form.service';
 import { camelCase } from '@shared/utilities/string';
+import { HighestEducation } from '@shared/models/profile.model';
 
 @Component({
 	selector: 'hyr-education-form',
@@ -25,7 +26,17 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 	@Input() experiencesLevels: ExperienceLevel[] = [];
 	@Input() fields: any;
 	@Input() sectionFormData: any;
-	@Input() selectedHighestEducation = { order: 1, id: 1, key: '' };
+	@Input() selectedHighestEducation: HighestEducation = {
+		__v: 0,
+		_id: '',
+		job_post: '',
+		job_post_enabled: false,
+		job_seeker: '',
+		job_seeker_enabled: false,
+		order: 1,
+		id: 1,
+		key: '',
+	};
 	educationsList: any = [];
 	fieldsList = [];
 	selectedCountryId = '';

@@ -72,7 +72,6 @@ export class SubmitEvaluationComponent implements OnInit {
 					},
 					_ => {
 						this.isLoading = false;
-						console.log(this.isLoading);
 					},
 				);
 			} else {

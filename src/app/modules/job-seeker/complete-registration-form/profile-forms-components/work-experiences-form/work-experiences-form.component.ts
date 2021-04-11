@@ -92,9 +92,6 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 					sector: item.sector?._id,
 					default: item.default,
 				});
-
-				console.log(generateDateObject(item.start_date));
-				console.log(generateDateObject(item.end_date));
 			});
 
 			this.ref.detectChanges();

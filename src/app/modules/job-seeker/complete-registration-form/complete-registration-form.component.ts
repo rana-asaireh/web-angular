@@ -5,6 +5,7 @@ import { Step } from '@shared/models/wizard-step.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Router } from '@angular/router';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
+import { HighestEducation } from '@shared/models/profile.model';
 
 @Component({
 	selector: 'hyr-complete-registration-form',
@@ -18,7 +19,7 @@ export class CompleteRegistrationFormComponent implements OnInit {
 	wizardSteps: Step[] = [];
 	activeStep = 0;
 	sectionFormData: any;
-	selectedHighestEducation: any;
+	selectedHighestEducation!: HighestEducation;
 	fields = [{ first_name: '' }, { last_name: '' }, { birth_date: '' }];
 	constructor(
 		private completeRegistrationFormService: CompleteRegistrationFormService,
