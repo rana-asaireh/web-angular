@@ -16,6 +16,8 @@ export class FormInputComponent implements OnInit, OnChanges {
 	@Output() radioUpdated = new EventEmitter<any>();
 	@Output() dateUpdated = new EventEmitter<any>();
 	@Output() dropdownChanged = new EventEmitter<any>();
+	@Output() dropdownOpened = new EventEmitter<any>();
+	@Output() dropdownCleared = new EventEmitter<any>();
 	@Output() dropdownRemove = new EventEmitter<any>();
 	@Output() dropDownSearch = new EventEmitter<any>();
 	@Output() increment = new EventEmitter<any>();
@@ -54,6 +56,10 @@ export class FormInputComponent implements OnInit, OnChanges {
 	textBoxInputUpdated(event: any): void {
 		this.textBoxUpdated.emit(event);
 	}
+
+	// dropdownOpened(event: any): void {
+	// 	console.log(event);
+	// }
 
 	checkboxInputUpdated(event: any): void {
 		this.checkboxUpdated.emit(event);
