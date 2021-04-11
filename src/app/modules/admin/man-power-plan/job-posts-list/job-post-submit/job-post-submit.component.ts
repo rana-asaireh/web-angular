@@ -121,13 +121,10 @@ export class JobPostSubmitComponent implements OnInit {
 		}
 		const startDateValue = this.form.controls.jobStartDate.value;
 		const expiryDateValue = this.form.controls.jobExpiryDate.value;
-		if (
+		return (
 			new Date(startDateValue.year, startDateValue.month, startDateValue.day) <
 			new Date(expiryDateValue.year, expiryDateValue.month, expiryDateValue.day)
-		) {
-			return true;
-		}
-		return false;
+		);
 	}
 
 	createWithFullDetails(formData: any, levelsApprovers: UnitApprover[], hiringManagers: any[]): void {

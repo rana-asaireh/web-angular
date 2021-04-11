@@ -8,6 +8,10 @@ body {
 .iti--allow-dropdown {
 	width: 100%;
 }
+.iti__country-list {
+	max-width: 340px;
+	overflow-x: auto;
+}
 
 .btn {
 	line-height: 1.4 !important;

@@ -222,8 +222,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		if (!arr.length) {
 			return '';
 		}
-		const str = `${this.translateService.instant('talent_acquisition.hiring_managers')}: ${arr.join(', ')}`;
-		return str;
+		return `${this.translateService.instant('talent_acquisition.hiring_managers')}: ${arr.join(', ')}`;
 	}
 
 	shareProfileVideo(): void {}
