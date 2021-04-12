@@ -132,7 +132,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		if (this.type === 'budgeted_vacancies') {
 			this.params.unshift({ name: 'planned', value: true });
 		} else if (!this.received) {
-			this.params.unshift({ name: 'requested', value: true });
+			this.params.unshift({ name: 'sent', value: true });
 		} else {
 			this.params.unshift({ name: 'received', value: true });
 		}
