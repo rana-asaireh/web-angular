@@ -50,20 +50,20 @@ export class MyJobSelectedStageComponent implements OnInit, AfterViewInit {
 				classname: 'bg-success text-light',
 				delay: TOAST_DEFAULT_DELAY,
 			});
-			console.log('here');
-			console.log(data);
 			this.jobItem = data;
 			this.getdocumentList();
 		});
 	}
 
 	uploadDocuments(): void {
-		const formValue = this.form.value;
-		console.log(formValue);
-		const documentArr = [];
-		for (const key of Object.keys(formValue)) {
-			documentArr.push({ stage_action: this.stageActionId, action_item: key, file_key: formValue[key] });
+		this.form.markAllAsTouched();
+		if (this.form.valid) {
+			const formValue = this.form.value;
+			const documentArr = [];
+			for (const key of Object.keys(formValue)) {
+				documentArr.push({ stage_action: this.stageActionId, action_item: key, file_key: formValue[key] });
+			}
+			this.uploadDocument(this.jobItem._id, documentArr);
 		}
-		this.uploadDocument(this.jobItem._id, documentArr);
 	}
 }

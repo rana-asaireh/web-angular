@@ -32,7 +32,7 @@ export class DocumentDetailsComponent implements OnInit {
 				value: '',
 				config: {
 					hideTopLabel: true,
-					accept: 'pdf/*',
+					accept: '.pdf, image/*, .doc, .docx',
 					icon: 'upload_file',
 					classes: 'text-primary fs-25',
 					bg: '#ffffff',

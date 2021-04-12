@@ -73,12 +73,12 @@ export interface JobSeeker {
 	ratings: any[];
 }
 
-export interface Requested {
+export interface DocumentDetailRequested {
 	by: string;
 	at: number;
 }
 
-export interface Response {
+export interface DocumentDetailResponse {
 	accepted: boolean;
 	by: string;
 	at: number;
@@ -91,9 +91,9 @@ export interface Document {
 }
 
 export interface Detail {
-	requested: Requested;
+	requested: DocumentDetailRequested;
 	document?: Document;
-	response?: Response;
+	response?: DocumentDetailResponse;
 }
 
 export interface ListItem {
