@@ -5,7 +5,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Component, OnInit } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormGroup, FormControl } from '@angular/forms';
 import { UsersService } from '../services/users.service';
 import { Role, User } from '@shared/models/user.model';
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
@@ -104,6 +104,10 @@ export class UserDetailComponent implements OnInit {
 		]);
 	}
 
+	get selectedRoles(): FormControl {
+		return this.form.get('roles') as FormControl;
+	}
+
 	setUserData(user: User): void {
 		this.form.get('email')?.patchValue(user.email);
 		this.form.get('first_name')?.patchValue(user.first_name);
@@ -112,7 +116,7 @@ export class UserDetailComponent implements OnInit {
 		const roles = user.roles.map((role: Role) => {
 			return role._id;
 		});
-		this.form.get('roles')?.patchValue(roles);
+		this.selectedRoles?.patchValue(roles);
 	}
 
 	onSubmit = async () => {
@@ -150,8 +154,12 @@ export class UserDetailComponent implements OnInit {
 	};
 
 	dropDownSearch(event: any): void {
-		this.userService.getRolesList(event.data.term).subscribe((result: any) => {
+		this.userService.getRolesList(event?.data?.term).subscribe((result: any) => {
 			if (result.docs.length) {
+				// get dropdown options objects of the selected roles
+				const selectedRolesOptions = this.roles.options?.filter(
+					(option: any) => this.selectedRoles.value.findIndex((roleId: string) => option.key === roleId) > -1,
+				);
 				this.roles.options?.splice(
 					0,
 					this.roles.options?.length || 0,
@@ -163,6 +171,13 @@ export class UserDetailComponent implements OnInit {
 						};
 					}),
 				);
+				this.roles.options = [
+					...(this.roles.options || []),
+					// append distinct selected options to the new options
+					...(selectedRolesOptions?.filter(
+						item => this.roles.options?.findIndex(option => option.key === item.key) === -1,
+					) || []),
+				];
 			}
 		});
 	}
