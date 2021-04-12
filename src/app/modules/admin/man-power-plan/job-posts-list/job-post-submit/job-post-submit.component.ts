@@ -220,7 +220,7 @@ export class JobPostSubmitComponent implements OnInit {
 				// request job approval
 				this.jobPostListService.performAction(this.id, JOB_POST_ITEM_ACTIONS.REQUEST_JOB).subscribe(_ => {
 					resolve({});
-					this.toastService.show(this.translateService.instant('man_power_plan.success'), {
+					this.toastService.show(this.translateService.instant('man_power_plan.request_successfully'), {
 						classname: 'bg-success text-light',
 						delay: TOAST_DEFAULT_DELAY,
 					});
