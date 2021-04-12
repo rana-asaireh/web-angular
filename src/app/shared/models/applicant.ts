@@ -73,6 +73,36 @@ export interface JobSeeker {
 	ratings: any[];
 }
 
+export interface DocumentDetailRequested {
+	by: string;
+	at: number;
+}
+
+export interface DocumentDetailResponse {
+	accepted: boolean;
+	by: string;
+	at: number;
+	reason?: any;
+}
+
+export interface Document {
+	path: string;
+	uploaded_at: number;
+}
+
+export interface Detail {
+	requested: DocumentDetailRequested;
+	document?: Document;
+	response?: DocumentDetailResponse;
+}
+
+export interface ListItem {
+	_id: string;
+	name: string;
+	document?: boolean;
+	details: Detail[];
+}
+
 export interface CurrentStage {
 	_id: string;
 	actions: Action[];
@@ -83,6 +113,7 @@ export interface CurrentStage {
 }
 
 export interface Action {
+	_id: string;
 	name: string;
 	data: [
 		{
@@ -92,6 +123,7 @@ export interface Action {
 			at: string;
 		},
 	];
+	list?: ListItem[];
 }
 
 export interface Stage2 {
