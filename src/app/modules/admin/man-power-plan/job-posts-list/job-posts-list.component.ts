@@ -5,9 +5,13 @@ import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { FIXED_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { Status } from '@shared/models/job-post-item.model';
+import { OrgStructure } from '@shared/models/org-structure';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { Subject } from 'rxjs';
+import { OrgStructureService } from '../../org-structure/service/org-structure.service';
 import { JobPostListService } from './job-post-list.service';
 import { JobPostSubmitComponent } from './job-post-submit/job-post-submit.component';
 
@@ -27,7 +31,9 @@ export class JobPostsListComponent implements OnInit {
 	reloadBudgetedVacanciesPostsSubject: Subject<void> = new Subject<void>();
 	reloadJobRequisitionsPostsSubject: Subject<void> = new Subject<void>();
 	reloadPublishedPostsSubject: Subject<void> = new Subject<void>();
-	statusList!: any[];
+	statusList!: Status[];
+	userOrgStructures!: OrgStructure[];
+	websiteSettings: any;
 
 	constructor(
 		private modalService: NgbModal,
@@ -37,6 +43,8 @@ export class JobPostsListComponent implements OnInit {
 		private jobPostListService: JobPostListService,
 		private toastService: ToastService,
 		private currentUserService: CurrentUserService,
+		private orgStructureService: OrgStructureService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
@@ -48,6 +56,16 @@ export class JobPostsListComponent implements OnInit {
 		});
 		this.jobPostListService.getStatuses().subscribe((data: any) => {
 			this.statusList = data;
+		});
+		this.loadOrganizationStructures();
+		this.websiteSettingsService.getWebsiteSettings().subscribe((data: any) => {
+			this.websiteSettings = data;
+		});
+	}
+
+	loadOrganizationStructures(): void {
+		this.orgStructureService.getCurrentUserOrgStructures().subscribe(data => {
+			this.userOrgStructures = data;
 		});
 	}
 

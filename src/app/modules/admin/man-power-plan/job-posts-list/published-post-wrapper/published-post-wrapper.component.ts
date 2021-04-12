@@ -14,7 +14,6 @@ import { JobTypesService } from '../../../dropdown-values/job-types/job-types.se
 import { UsersService } from '../../../users/services/users.service';
 import { TranslateService } from '@ngx-translate/core';
 import { List } from '@shared/models/dropdown-values.model';
-import { OrgStructureService } from '../../../org-structure/service/org-structure.service';
 import { OrgStructure } from '@shared/models/org-structure';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { catchError } from 'rxjs/operators';
@@ -22,6 +21,7 @@ import { FormGroup } from '@angular/forms';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { yearMonthDay } from '@shared/utilities/dates';
+import { Status } from '@shared/models/job-post-item.model';
 
 @Component({
 	selector: 'hyr-published-post-wrapper',
@@ -30,13 +30,13 @@ import { yearMonthDay } from '@shared/utilities/dates';
 })
 export class PublishedPostWrapperComponent implements OnInit {
 	@Input() events: Observable<void> | undefined;
-	@Input() statusList!: any[];
+	@Input() statusList!: Status[];
+	@Input() userOrgStructures: OrgStructure[] = [];
 	jobPostsList: any = {};
 	filterSections: any[] = [];
 	pagination: Pagination = getPaginationInitials();
 	postCount = 0;
 	statuses: any[] = [];
-	userOrgStructures: OrgStructure[] = [];
 	form: FormGroup = new FormGroup({});
 	reloadSubscription: any;
 
@@ -49,7 +49,6 @@ export class PublishedPostWrapperComponent implements OnInit {
 		private jobTypesService: JobTypesService,
 		private usersService: UsersService,
 		private translate: TranslateService,
-		private orgStructureService: OrgStructureService,
 		private fullNamePipe: FullNamePipe,
 		private modalService: NgbModal,
 	) {}
@@ -272,9 +271,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 			this.loadFunctionalArea().pipe(catchError(error => of(error))),
 			this.loadAdmins().pipe(catchError(error => of(error))),
 			this.loadJobTypes().pipe(catchError(error => of(error))),
-			this.loadOrganizationStructures().pipe(catchError(error => of(error))),
-		]).subscribe(([sectorsList, functionalAreaList, adminsList, jobTypesList, orgStructures]) => {
-			this.userOrgStructures = orgStructures;
+		]).subscribe(([sectorsList, functionalAreaList, adminsList, jobTypesList]) => {
 			this.statuses = this.statusList.filter((status: any) => status.name.includes('Published'));
 			this.filterSections = [
 				{
@@ -308,7 +305,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 					key: 'orgStructures',
 					hideSearchBar: true,
 					title: this.translate.instant('man_power_plan.orgStructures'),
-					children: orgStructures.map((item: any) => {
+					children: this.userOrgStructures.map((item: any) => {
 						return { name: item.name, id: item._id };
 					}),
 				},
@@ -354,10 +351,6 @@ export class PublishedPostWrapperComponent implements OnInit {
 
 	loadAdmins(term?: string): Observable<List> {
 		return this.usersService.getUsersList({ name: term });
-	}
-
-	loadOrganizationStructures(): Observable<OrgStructure[]> {
-		return this.orgStructureService.getCurrentUserOrgStructures();
 	}
 
 	getSectionChildren(
