@@ -9,6 +9,7 @@
 				class="mt-1 mr-0 mr-sm-1"
 				(formSubmitted)="submitSearch($event)"
 				[isLoading]="searchLoading"
+				[form]="form"
 			></hyr-search-bar>
 			<button class="btn btn-primary text-capitalize rounded px-4 my-1" routerLink="./create">
 				{{ 'settings.admin.users.create_new' | translate }}
@@ -47,18 +48,22 @@
 					</div>
 				</div>
 				<div class="d-flex user-actions justify-content-md-end justify-content-sm-start align-items-start">
-					<button [routerLink]="'./' + user._id" class="btn btn-edit p-0 primary-border" *ngIf="canEdit">
+					<button
+						[routerLink]="'./' + user._id"
+						class="btn btn-edit p-0 primary-border"
+						*ngIf="canEdit && !user.deleted"
+					>
 						<span class="p-2 material-icons fs-16"> create </span>
 					</button>
 					<button
-						(click)="deleteModal(user)"
+						(click)="deleteModal(user, false)"
 						class="btn btn-delete p-0 primary-border"
 						*ngIf="canDelete && !user.deleted"
 					>
 						<span class="p-2 material-icons fs-16">delete</span>
 					</button>
 					<button
-						(click)="deleteModal(user)"
+						(click)="deleteModal(user, true)"
 						class="btn btn-delete p-0 primary-border"
 						*ngIf="canDelete && user.deleted"
 					>

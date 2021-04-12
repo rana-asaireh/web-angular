@@ -1,10 +1,13 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { ToastService } from '@shared/services/toast/toast.service';
 
 @Component({
 	selector: 'hyr-create-popup',
@@ -36,7 +39,7 @@ export class CreatePopupComponent implements OnInit {
 		key: 'experienceTo',
 		type: 'number',
 		label: 'settings.dropdown_values.experience_to',
-		validation: { required: true },
+		validation: { required: true, min: 0 },
 		config: {
 			classes: 'w-100',
 		},
@@ -45,7 +48,7 @@ export class CreatePopupComponent implements OnInit {
 		key: 'experienceFrom',
 		type: 'number',
 		label: 'settings.dropdown_values.experience_from',
-		validation: { required: true },
+		validation: { required: true, min: 0 },
 		config: {
 			classes: 'w-100',
 		},
@@ -60,8 +63,14 @@ export class CreatePopupComponent implements OnInit {
 		},
 	});
 	uploadedLogo: any;
+	fileUploadDone = true;
 
-	constructor(public activeModal: NgbActiveModal, private inputsGeneratorService: InputsGeneratorService) {
+	constructor(
+		public activeModal: NgbActiveModal,
+		private inputsGeneratorService: InputsGeneratorService,
+		private toast: ToastService,
+		private translate: TranslateService,
+	) {
 		this.modal = activeModal;
 	}
 
@@ -92,6 +101,11 @@ export class CreatePopupComponent implements OnInit {
 			}
 		});
 		this.form = this.inputsGeneratorService.generateFormGroup(inputsArray);
+		if (this.inputNames.indexOf('icon') > -1) {
+			this.fileUploadDone = false;
+		} else {
+			this.fileUploadDone = true;
+		}
 	}
 
 	onSubmit(): void {
@@ -99,10 +113,32 @@ export class CreatePopupComponent implements OnInit {
 	}
 	closeModal(): void {
 		this.form.markAllAsTouched();
+		if (!this.fileUploadDone) {
+			this.toast.show(this.translate.instant('settings.upload_not_done'), {
+				classname: 'bg-danger text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+			return;
+		}
+		if (this.form.get('experienceFrom')?.value >= this.form.get('experienceTo')?.value) {
+			this.toast.show(this.translate.instant('settings.dropdown_values.experience_from_should_be_less_than_to'), {
+				classname: 'bg-danger text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+			return;
+		}
 		setTimeout(() => {
 			if (!this.form.invalid) {
 				this.modal.close(this.form.value);
 			}
 		}, 0);
+	}
+
+	fileUpdated(): void {
+		this.fileUploadDone = true;
+	}
+
+	fileRemoved(): void {
+		this.fileUploadDone = false;
 	}
 }

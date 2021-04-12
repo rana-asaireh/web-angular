@@ -59,6 +59,7 @@ export class UserDetailComponent implements OnInit {
 		label: 'others.input.label.role_id',
 		config: {
 			multiple: true,
+			isSearchable: true,
 		},
 		validation: { required: true },
 	});
@@ -147,4 +148,22 @@ export class UserDetailComponent implements OnInit {
 			);
 		}
 	};
+
+	dropDownSearch(event: any): void {
+		this.userService.getRolesList(event.data.term).subscribe((result: any) => {
+			if (result.docs.length) {
+				this.roles.options?.splice(
+					0,
+					this.roles.options?.length || 0,
+					...result.docs.map((role: any) => {
+						return {
+							id: role._id,
+							key: role._id,
+							value: role.name,
+						};
+					}),
+				);
+			}
+		});
+	}
 }
