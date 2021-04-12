@@ -190,7 +190,7 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 			// if current working changed to false for a default experience, change experience to false and find another current working experience and set it to default
 			if (this.workExperiencesFormGroup(index).controls.default.value) {
 				const currentlyWorkingForm = this.workExperiencesForms.controls.find(
-					(item: AbstractControl) => item.get('currently_working')?.value === true,
+					(item: AbstractControl) => item.get('currently_working')?.value,
 				);
 				currentlyWorkingForm?.get('default')?.patchValue(true);
 			}
