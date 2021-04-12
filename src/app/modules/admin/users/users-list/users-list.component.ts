@@ -58,11 +58,7 @@ export class UsersListComponent implements OnInit {
 				this.loaded = true;
 				this.loading = false;
 				this.usersList = res;
-				if (this.usersList.docs && !this.usersList.docs.length) {
-					this.noResultsFound = true;
-				} else {
-					this.noResultsFound = false;
-				}
+				this.noResultsFound = !!(this.usersList.docs && !this.usersList.docs.length);
 				this.setPagination(res.page, res.totalDocs, res.limit);
 			},
 			() => {
@@ -154,11 +150,7 @@ export class UsersListComponent implements OnInit {
 			.subscribe((res: UsersList) => {
 				this.setPagination(1, res.totalDocs, res.limit);
 				this.usersList = res;
-				if (this.usersList.docs && !this.usersList.docs.length) {
-					this.noResultsFound = true;
-				} else {
-					this.noResultsFound = false;
-				}
+				this.noResultsFound = !!(this.usersList.docs && !this.usersList.docs.length);
 				this.searchLoading = false;
 			});
 	}

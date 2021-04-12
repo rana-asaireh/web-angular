@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { EvaluationFormService } from '../service/evaluation-form.service';
-import { ActivatedRoute } from '@angular/router';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { ActivatedRoute, Router } from '@angular/router';
+import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 
@@ -21,6 +21,7 @@ export class SubmitEvaluationComponent implements OnInit {
 		private activatedRoute: ActivatedRoute,
 		private toastService: ToastService,
 		private translate: TranslateService,
+		private router: Router,
 	) {
 		// Get evaluation id
 		this.evaluationFormId = this.activatedRoute.snapshot.paramMap.get('id');
@@ -50,42 +51,50 @@ export class SubmitEvaluationComponent implements OnInit {
 	}
 
 	submitEvaluationForm = (evaluationFormData: any) => {
-		this.isLoading = true;
+		if (!this.isLoading) {
+			this.isLoading = true;
+			if (this.action === 'create') {
+				this.isLoading = true;
+				this.evaluationForm.create(evaluationFormData).subscribe(
+					() => {
+						this.isLoading = false;
+						this.toastService.show(
+							this.translate.instant('settings.evaluation_form.new_evaluation_form_added_successfully'),
+							{
+								classname: 'bg-success text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							},
+						);
 
-		if (this.action === 'create') {
-			this.evaluationForm.create(evaluationFormData).subscribe(
-				() => {
-					this.isLoading = false;
-					this.toastService.show(
-						this.translate.instant('settings.evaluation_form.new_evaluation_form_added_successfully'),
-						{
-							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						},
-					);
-				},
-				_ => {
-					this.isLoading = false;
-				},
-			);
-		} else {
-			this.evaluationForm.update(evaluationFormData, this.evaluationFormId).subscribe(
-				() => {
-					this.toastService.show(
-						this.translate.instant('settings.evaluation_form.evaluation_form_updated_successfully'),
-						{
-							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						},
-					);
-					this.isLoading = false;
-
-					this.getEvaluationFormDetails();
-				},
-				_ => {
-					this.isLoading = false;
-				},
-			);
+						setTimeout(() => {
+							this.router.navigate(['/admin/evaluation-form']);
+						}, REDIRECT_AFTER_TIME);
+					},
+					_ => {
+						this.isLoading = false;
+					},
+				);
+			} else {
+				this.evaluationForm.update(evaluationFormData, this.evaluationFormId).subscribe(
+					() => {
+						this.isLoading = false;
+						this.toastService.show(
+							this.translate.instant('settings.evaluation_form.evaluation_form_updated_successfully'),
+							{
+								classname: 'bg-success text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							},
+						);
+						setTimeout(() => {
+							this.router.navigate(['/admin/evaluation-form']);
+						}, REDIRECT_AFTER_TIME);
+						this.getEvaluationFormDetails();
+					},
+					_ => {
+						this.isLoading = false;
+					},
+				);
+			}
 		}
 	};
 }

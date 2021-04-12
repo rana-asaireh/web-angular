@@ -37,7 +37,7 @@ export class OrgUnitSubmitComponent implements OnInit {
 	}
 
 	ngOnInit(): void {
-		this.orgStructureUnitsService.getAdmins(1000).subscribe(
+		this.orgStructureUnitsService.getAdmins('active', 1000).subscribe(
 			data => {
 				this.adminsList = { ...data };
 				this.hiringManagersList = { ...data };

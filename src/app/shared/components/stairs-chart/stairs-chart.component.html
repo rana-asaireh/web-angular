@@ -6,7 +6,8 @@
 			[ngStyle]="{ width: 100 - i * 10 + '%' }"
 			*ngFor="let item of analysisItem.values; index as i"
 		>
-			{{ item.count }} {{ item.total_application }} {{ item.name }}
+			{{ item.count }} {{ item.name }}
+			<span *ngIf="item.total_applications">({{ item.total_applications }})</span>
 			<span *ngIf="item.percentage">({{ item.percentage | number: '1.2-2' }}%)</span>
 		</div>
 	</div>

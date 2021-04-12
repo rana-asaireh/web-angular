@@ -111,12 +111,8 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 			this.showDetails();
 		} else if (action.key === 'reject_job') {
 			this.openReasonForRejectionModal();
-		} else if (action.key === 'approve_job') {
-			this.approveJob(action.key);
-		} else if (action.key === 'publish_job') {
-			this.publishJob(action.key);
 		} else {
-			this.actOnJob(action.key);
+			this.openConfirmation(action);
 		}
 	}
 
@@ -133,40 +129,21 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		const form = new FormGroup({});
 		const modal = this.modalService.open(ReasonForRejectionComponent, { centered: true });
 		modal.componentInstance.form = form;
-		modal.result.then(() => {
-			// save button clicked
-			this.actOnJob('reject_job', form.value.reason);
-		});
-	}
-
-	approveJob(action: string): void {
-		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
-		modalReference.componentInstance.header = this.translate.instant(
-			'man_power_plan.approve_job_post_confirmation_title',
-		);
-		modalReference.componentInstance.body = this.translate.instant(
-			'man_power_plan.approve_job_post_confirmation_body',
-		);
-		modalReference.result
+		modal.result
 			.then(() => {
-				// approve job
-				this.actOnJob(action);
+				// save button clicked
+				this.actOnJob('reject_job', form.value.reason);
 			})
 			.catch(() => {});
 	}
 
-	publishJob(action: string): void {
+	openConfirmation(action: any): void {
 		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
-		modalReference.componentInstance.header = this.translate.instant(
-			'man_power_plan.publish_job_post_confirmation_title',
-		);
-		modalReference.componentInstance.body = this.translate.instant(
-			'man_power_plan.publish_job_post_confirmation_body',
-		);
+		modalReference.componentInstance.body = this.translate.instant(action.confirmationLabel);
 		modalReference.result
 			.then(() => {
-				// publish job
-				this.actOnJob(action);
+				// perform action on job
+				this.actOnJob(action.key);
 			})
 			.catch(() => {});
 	}

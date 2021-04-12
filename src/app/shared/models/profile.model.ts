@@ -248,6 +248,7 @@ export interface SectorExperience {
 }
 
 export interface HighestEducation {
+	id?: number;
 	order: number;
 	job_post_enabled: boolean;
 	job_seeker_enabled: boolean;
@@ -255,8 +256,9 @@ export interface HighestEducation {
 	job_post: string;
 	job_seeker: string;
 	__v: number;
-	createdAt: Date;
-	updatedAt: Date;
+	key?: string;
+	createdAt?: Date;
+	updatedAt?: Date;
 }
 export interface JobType {
 	order: number;

@@ -87,7 +87,7 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 	});
 	yearOfExperience: InputBase<string> = new TextBox({
 		key: 'years_of_experience',
-		value: '',
+		type: 'number',
 		label: 'job_seeker.year_of_experience',
 		placeholder: 'job_seeker.please_enter_your_total_years_of_experience',
 		validation: {
@@ -96,7 +96,7 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 	});
 	lastMonthSalary: InputBase<string> = new TextBox({
 		key: 'last_month_salary',
-		value: '',
+		type: 'number',
 		label: 'job_seeker.last_month_salary',
 		placeholder: 'job_seeker.last_month_salary',
 		validation: {
@@ -105,7 +105,7 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 	});
 	expectedMonthlySalary: InputBase<string> = new TextBox({
 		key: 'expected_monthly_salary',
-		value: '',
+		type: 'number',
 		label: 'job_seeker.expected_monthly_salary',
 		placeholder: 'job_seeker.expected_monthly_salary',
 		validation: {
