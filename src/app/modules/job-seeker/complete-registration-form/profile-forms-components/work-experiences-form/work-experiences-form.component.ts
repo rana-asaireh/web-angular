@@ -189,14 +189,16 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	currentlyWorkingUpdated(index: number): void {
 		if (this.workExperiencesFormGroup(index).controls.currently_working.value) {
 			this.workExperiencesFormGroup(index).controls.end_date.patchValue(generateDateObject(new Date()));
+			this.defaultUpdated({ control: this.workExperiencesFormGroup(index).controls.default }, index);
 		} else {
-			// in case of deselecting the currently working checkbox, set the first currently working form as default
-			const currentlyWorkingForm = this.workExperiencesForms.controls.find(
-				(item: AbstractControl) => item.get('currently_working')?.value,
-			);
-			if (currentlyWorkingForm) {
-				currentlyWorkingForm.get('default')?.patchValue(true);
+			// if current working changed to false for a default experience, change experience to false and find another current working experience and set it to default
+			if (this.workExperiencesFormGroup(index).controls.default.value) {
+				const currentlyWorkingForm = this.workExperiencesForms.controls.find(
+					(item: AbstractControl) => item.get('currently_working')?.value,
+				);
+				currentlyWorkingForm?.get('default')?.patchValue(true);
 			}
+			this.workExperiencesFormGroup(index).controls.default.patchValue(false);
 		}
 	}
 
