@@ -222,8 +222,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		if (!arr.length) {
 			return '';
 		}
-		const str = `${this.translateService.instant('talent_acquisition.hiring_managers')}: ${arr.join(', ')}`;
-		return str;
+		return `${this.translateService.instant('talent_acquisition.hiring_managers')}: ${arr.join(', ')}`;
 	}
 
 	shareProfileVideo(): void {}
@@ -291,7 +290,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 
 	createFolder(event: any): void {
 		this.talentAcquisitionService.createFolder(event).subscribe(() => {
-			this.getAllFolders();
+			this.getAllFolders().subscribe(() => {});
 			this.toastService.show(this.translateService.instant('talent_acquisition.folder_added_successfully'), {
 				classname: 'bg-success text-light',
 				delay: TOAST_DEFAULT_DELAY,
@@ -308,7 +307,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				delay: TOAST_DEFAULT_DELAY,
 			});
 		});
-		this.getAllFolders(1); // go back to page 1
+		this.getAllFolders(1).subscribe(() => {}); // go back to page 1
 		this.modalService.dismissAll();
 	}
 
@@ -318,7 +317,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				classname: 'bg-success text-light',
 				delay: TOAST_DEFAULT_DELAY,
 			});
-			this.getAllFolders(1); // reload folders after deletion
+			this.getAllFolders(1).subscribe(() => {}); // reload folders after deletion
 		});
 	}
 
@@ -328,16 +327,16 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				classname: 'bg-success text-light',
 				delay: TOAST_DEFAULT_DELAY,
 			});
-			this.getAllFolders(1); // reload folders after update
+			this.getAllFolders(1).subscribe(() => {}); // reload folders after update
 		});
 	}
 
 	folderPageChanged(event: any): void {
-		this.getAllFolders(event);
+		this.getAllFolders(event).subscribe(() => {});
 	}
 
 	closeFolderModal(): void {
-		this.getAllFolders(1); // go back to page 1
+		this.getAllFolders(1).subscribe(() => {}); // go back to page 1
 		this.modalService.dismissAll();
 	}
 

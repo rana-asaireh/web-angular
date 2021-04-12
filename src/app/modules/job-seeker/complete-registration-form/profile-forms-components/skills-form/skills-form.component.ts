@@ -111,10 +111,29 @@ export class SkillsFormComponent implements OnInit, OnChanges {
 		return this.skills.controls[index] as FormGroup;
 	}
 
+	resetSkillsList(): void {
+		this.skillsList = [];
+		this.skills.value.forEach((item: any) => {
+			if (item.skill) {
+				this.skillsList.push(item);
+			}
+		});
+
+		this.getSkillsList();
+	}
+
 	getSkillsList(searchQuery: any = ''): void {
 		this.skillsService
 			.getSkillsList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {
+				this.skillsList.forEach((selectedSkill: any) => {
+					data.docs.forEach((item: any, index: number) => {
+						if (selectedSkill.skill === item._id) {
+							data.docs.splice(index, 1);
+							return;
+						}
+					});
+				});
 				this.fillSkillsList(data.docs);
 			});
 	}
@@ -142,6 +161,7 @@ export class SkillsFormComponent implements OnInit, OnChanges {
 	removeSkill(index: number): void {
 		if (this.skills.length > 1) {
 			this.skills.removeAt(index);
+			this.resetSkillsList();
 		}
 	}
 }
