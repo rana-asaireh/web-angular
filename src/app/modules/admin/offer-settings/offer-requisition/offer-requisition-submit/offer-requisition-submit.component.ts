@@ -35,7 +35,6 @@ export class OfferRequisitionSubmitComponent implements OnInit {
 	}
 
 	loadUsers(searchQuery: any = ''): void {
-		console.log(searchQuery);
 		this.usersService.getUsersList({ name: searchQuery?.data?.term }).subscribe((users: any) => {
 			this.users = users.docs;
 		});
