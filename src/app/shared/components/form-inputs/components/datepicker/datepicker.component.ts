@@ -11,8 +11,9 @@ import { generateDateObject } from '@shared/utilities/dates';
 	styleUrls: ['./datepicker.component.scss'],
 })
 export class DatepickerComponent implements OnInit {
-	dateModel: NgbDateStruct;
+	dateModel: NgbDateStruct | null;
 	@Input() input: InputBase<string>;
+	@Input() defaultEmpty = false;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() dateSelected = new EventEmitter<any>();
 	@Output() inputUpdated = new EventEmitter<any>();
@@ -31,7 +32,11 @@ export class DatepickerComponent implements OnInit {
 			config: {},
 		};
 	}
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		if (this.defaultEmpty) {
+			this.dateModel = null;
+		}
+	}
 
 	onDateSelected(date: any): void {
 		this.dateSelected.emit({ date, input: this.input });
