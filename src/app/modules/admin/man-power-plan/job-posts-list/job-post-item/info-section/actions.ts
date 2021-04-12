@@ -7,11 +7,13 @@ export class Actions {
 			key: 'request_job',
 			label: 'man_power_plan.request_job',
 			roles: ['hiring_manager', 'recruiter'],
+			confirmationLabel: 'man_power_plan.request_job_post_confirmation',
 		},
 		{
 			key: 're_request_job',
 			label: 'man_power_plan.request_again',
 			roles: ['hiring_manager', 'recruiter'],
+			confirmationLabel: 'man_power_plan.re_request_job_post_confirmation',
 		},
 		{ key: 'delete_job', roles: ['hiring_manager'] },
 		{ key: 'modify_job', roles: ['hiring_manager'] },
@@ -20,15 +22,45 @@ export class Actions {
 			label: 'man_power_plan.details',
 			roles: ['hiring_manager', 'recruiter'],
 		},
-		{ key: 'put_on_hold', label: 'man_power_plan.put_on_hold', roles: ['hiring_manager'] },
-		{ key: 'cancel_job', label: 'man_power_plan.cancel_job', roles: ['hiring_manager'] },
-		{ key: 'close_job', label: 'man_power_plan.close_job', roles: ['hiring_manager'] },
-		{ key: 're_open_job', label: 'man_power_plan.open_job', roles: ['hiring_manager'] },
-		{ key: 'publish_job', label: 'man_power_plan.publish_job', roles: ['recruiter'] },
+		{
+			key: 'put_on_hold',
+			label: 'man_power_plan.put_on_hold',
+			roles: ['hiring_manager'],
+			confirmationLabel: 'man_power_plan.put_on_hold_job_post_confirmation',
+		},
+		{
+			key: 'cancel_job',
+			label: 'man_power_plan.cancel_job',
+			roles: ['hiring_manager'],
+			confirmationLabel: 'man_power_plan.cancel_job_post_confirmation',
+		},
+		{
+			key: 'close_job',
+			label: 'man_power_plan.close_job',
+			roles: ['hiring_manager'],
+			confirmationLabel: 'man_power_plan.close_job_post_confirmation',
+		},
+		{
+			key: 're_open_job',
+			label: 'man_power_plan.open_job',
+			roles: ['hiring_manager'],
+			confirmationLabel: 'man_power_plan.open_job_post_confirmation',
+		},
+		{
+			key: 'publish_job',
+			label: 'man_power_plan.publish_job',
+			roles: ['recruiter'],
+			confirmationLabel: 'man_power_plan.publish_job_post_confirmation',
+		},
 	];
 
 	receivedJobActionsArr = [
-		{ key: 'approve_job', label: 'man_power_plan.approve_job', roles: [] },
+		{
+			key: 'approve_job',
+			label: 'man_power_plan.approve_job',
+			roles: [],
+			confirmationLabel: 'man_power_plan.approve_job_post_confirmation',
+		},
 		{ key: 'reject_job', label: 'man_power_plan.reject_job', roles: [] },
 	];
 
@@ -56,14 +88,19 @@ export class Actions {
 	filterActions(status: string): any[] {
 		let filteredActions = [];
 		if (status === 'Requested - Pending') {
-			// cancel, put on hold
+			// cancel, put on hold, details
 			filteredActions = this.actions.filter(action => {
-				return action.key === 'cancel_job' || action.key === 'put_on_hold';
+				return action.key === 'cancel_job' || action.key === 'put_on_hold' || action.key === 'details';
 			});
 		} else if (status === 'Requested - Approved') {
-			// publish, cancel, put on hold
+			// publish, cancel, put on hold, details
 			filteredActions = this.actions.filter(action => {
-				return action.key === 'publish_job' || action.key === 'cancel_job' || action.key === 'put_on_hold';
+				return (
+					action.key === 'publish_job' ||
+					action.key === 'cancel_job' ||
+					action.key === 'put_on_hold' ||
+					action.key === 'details'
+				);
 			});
 		} else if (status === 'Requested - Rejected') {
 			// details, cancel, put on hold, request again

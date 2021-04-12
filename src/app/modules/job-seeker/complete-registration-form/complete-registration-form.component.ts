@@ -5,6 +5,7 @@ import { Step } from '@shared/models/wizard-step.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Router } from '@angular/router';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
+import { HighestEducation } from '@shared/models/profile.model';
 
 @Component({
 	selector: 'hyr-complete-registration-form',
@@ -18,6 +19,7 @@ export class CompleteRegistrationFormComponent implements OnInit {
 	wizardSteps: Step[] = [];
 	activeStep = 0;
 	sectionFormData: any;
+	selectedHighestEducation!: HighestEducation;
 	fields = [{ first_name: '' }, { last_name: '' }, { birth_date: '' }];
 	constructor(
 		private completeRegistrationFormService: CompleteRegistrationFormService,
@@ -27,6 +29,7 @@ export class CompleteRegistrationFormComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.activeStep = this.currentUserService.getCompleteRegistrationStep();
 		// activate next step to already completed one
 		this.getFormValues();
 	}
@@ -73,6 +76,8 @@ export class CompleteRegistrationFormComponent implements OnInit {
 	}
 
 	onSubmit(): void {
+		console.log(this.formGroup);
+		this.formGroup.markAllAsTouched();
 		this.completeRegistrationFormService
 			.update(
 				this.completeRegistrationFormService.generatePayload(
@@ -99,5 +104,9 @@ export class CompleteRegistrationFormComponent implements OnInit {
 					this.router.navigate(['/job-seeker/profile']);
 				}
 			});
+	}
+
+	updateSelectedHighestEducation(selectedHighestEducation: any): void {
+		this.selectedHighestEducation = selectedHighestEducation;
 	}
 }

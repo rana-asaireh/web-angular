@@ -96,10 +96,10 @@ export interface Action {
 
 export interface Stage2 {
 	_id: string;
-	stage: string;
+	stage: any;
 	actions: Action[];
 	comments: any[];
-	by: string;
+	by: any;
 	at: Date;
 }
 
@@ -111,6 +111,7 @@ export interface Applicant {
 	job_seeker_cv?: any;
 	current_stage: CurrentStage;
 	process_logs: Stage2[];
+	stages?: Stage2[];
 	shared: any[];
 	createdAt: Date;
 	updatedAt: Date;

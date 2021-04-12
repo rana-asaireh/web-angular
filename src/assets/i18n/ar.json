@@ -364,7 +364,14 @@
 		"range_from": "من",
 		"range_to": "الى",
 		"go_to_homepage": "الذهاب الى الصفحة الرئيسية",
-		"no_results_found": "لم يتم العثور على نتائج"
+		"no_results_found": "لم يتم العثور على نتائج",
+		"sunday": "الأحد",
+		"monday": "الاثنين",
+		"tuesday": "الثلاثاء",
+		"wednesday": "الأربعاء",
+		"thursday": "الخميس",
+		"friday": "الجمعة",
+		"saturday": "السبت"
 	},
 	"page_not_found": {
 		"head": "Oops! This Page Could Not Be Found",

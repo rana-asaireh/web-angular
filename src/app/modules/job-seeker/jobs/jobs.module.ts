@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-
+import { ReactiveFormsModule } from '@angular/forms';
 import { JobsRoutingModule } from './jobs-routing.module';
 import { JobsComponent } from './jobs.component';
 import { AllJobsComponent } from './all-jobs/all-jobs.component';
@@ -15,6 +15,8 @@ import { MyJobsStatisticsComponent } from './my-jobs/my-jobs-statistics/my-jobs-
 import { MyJobSelectedStageComponent } from './my-jobs/my-job-selected-stage/my-job-selected-stage.component';
 import { MyJobOfferStageComponent } from './my-jobs/my-job-offer-stage/my-job-offer-stage.component';
 import { MyJobInterviewStageComponent } from './my-jobs/my-job-interview-stage/my-job-interview-stage.component';
+import { EmployerFeedbackComponent } from './my-jobs/employer-feedback/employer-feedback.component';
+import { EmployerCommentsComponent } from './my-jobs/employer-comments/employer-comments.component';
 
 @NgModule({
 	declarations: [
@@ -29,7 +31,9 @@ import { MyJobInterviewStageComponent } from './my-jobs/my-job-interview-stage/m
 		MyJobSelectedStageComponent,
 		MyJobOfferStageComponent,
 		MyJobInterviewStageComponent,
+		EmployerFeedbackComponent,
+		EmployerCommentsComponent,
 	],
-	imports: [CommonModule, JobsRoutingModule, SharedModule, NgbNavModule, NgbCollapseModule],
+	imports: [CommonModule, JobsRoutingModule, SharedModule, NgbNavModule, NgbCollapseModule, ReactiveFormsModule],
 })
 export class JobsModule {}
