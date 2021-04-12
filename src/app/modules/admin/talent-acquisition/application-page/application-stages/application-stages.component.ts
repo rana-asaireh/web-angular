@@ -1,6 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { Applicant } from '@shared/models/applicant';
-import { Stage } from '@shared/models/stage';
+import { Stage } from '@shared/models/stage.model';
 
 @Component({
 	selector: 'hyr-application-stages',

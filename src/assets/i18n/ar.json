@@ -217,7 +217,9 @@
 			"exit_preview": "خروج من المعاينة",
 			"loading_failed_message": "حدث خطأ أثناء تحميل البيانات",
 			"delete_form_modal_text": "هل انت متأكد من حذف {{form}}?",
+			"restore_form_modal_text": "هل انت متأكد من استرجاع {{form}}?",
 			"delete_form_success": "{{form}} تم حذف بنجاح",
+			"restore_form_success": "{{form}} تم استرجاع بنجاح",
 			"update_salary_scale": "تحديث مقياس الراتب",
 			"level": "المستوى",
 			"delete_salary_range": "حذف مدى راتب",
@@ -288,7 +290,11 @@
 			"from": "من",
 			"to": "إلى",
 			"show_more": "إظهار أكثر",
-			"show_less": "إظهار أقل"
+			"show_less": "إظهار أقل",
+			"org_structure": "نظام المؤسسة",
+			"create_successful": "تم إنشاء الوظيفة بنجاح",
+			"start_expiry_dates_validation": "يجب أن يكون تاريخ بدء الوظيفة أقل من تاريخ انتهاء الوظيفة",
+			"edit_budgeted_vacancy": "Edit Budgeted Vacancy"
 		}
 	},
 	"forget_password": {
@@ -344,6 +350,8 @@
 		"add": "إضافة",
 		"no": "لا",
 		"yes": "نعم",
+		"shared.pagination.first": "الصفحة الأولى",
+		"shared.pagination.last": "الصفحة الأخيرة",
 		"shared.pagination.next": "التالي",
 		"shared.pagination.previous": "السابق",
 		"shared.search_bar.label": "إبحث",
@@ -355,7 +363,15 @@
 		"input.label.role_id": "الدور",
 		"range_from": "من",
 		"range_to": "الى",
-		"go_to_homepage": "الذهاب الى الصفحة الرئيسية"
+		"go_to_homepage": "الذهاب الى الصفحة الرئيسية",
+		"no_results_found": "لم يتم العثور على نتائج",
+		"sunday": "الأحد",
+		"monday": "الاثنين",
+		"tuesday": "الثلاثاء",
+		"wednesday": "الأربعاء",
+		"thursday": "الخميس",
+		"friday": "الجمعة",
+		"saturday": "السبت"
 	},
 	"page_not_found": {
 		"head": "Oops! This Page Could Not Be Found",

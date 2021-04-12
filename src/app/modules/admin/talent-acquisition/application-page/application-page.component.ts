@@ -4,7 +4,7 @@ import { ActivatedRoute, ParamMap } from '@angular/router';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { Applicant } from '@shared/models/applicant';
-import { Stage } from '@shared/models/stage';
+import { Stage } from '@shared/models/stage.model';
 import { JobPost } from '@shared/models/job-post-item.model';
 
 @Component({

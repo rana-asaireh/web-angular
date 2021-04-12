@@ -3,7 +3,6 @@ import { FormGroup } from '@angular/forms';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { JobPost } from '@shared/models/job-post-item.model';
-import { User } from '@shared/models/user.model';
 import { JobPostListService } from '../../job-post-list.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { JobPostSubmitComponent } from '../../job-post-submit/job-post-submit.component';
@@ -12,6 +11,8 @@ import { Actions } from '../../job-post-item/info-section/actions';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { formatDate } from '@angular/common';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-published-post-item',
@@ -24,7 +25,6 @@ export class PublishedPostItemComponent implements OnInit {
 	@Output() deleteJobPostItem: EventEmitter<JobPost> = new EventEmitter();
 	@ViewChild('expiryDateModal') expiryDateModal: any;
 	selectCheckbox: any = {};
-	admin!: User;
 	status = '';
 	jobPostModalReference: NgbModalRef | null = null;
 	id = '';
@@ -40,6 +40,7 @@ export class PublishedPostItemComponent implements OnInit {
 		private route: ActivatedRoute,
 		private router: Router,
 		private currentUserService: CurrentUserService,
+		private translate: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -60,15 +61,8 @@ export class PublishedPostItemComponent implements OnInit {
 	}
 
 	init(): void {
-		this.loadAdmin(this.jobPost.created_by);
 		this.getStatus();
 		this.actions = this.actionsObj.filterActions(this.status);
-	}
-
-	loadAdmin(id: string): void {
-		this.jobPostListService.getAdminById(id).subscribe((data: any) => {
-			this.admin = data;
-		});
 	}
 
 	getStatus(): void {
@@ -96,6 +90,7 @@ export class PublishedPostItemComponent implements OnInit {
 		});
 
 		this.jobPostModalReference.componentInstance.id = this.id;
+		this.jobPostModalReference.componentInstance.isEdit = true;
 
 		if (this.id) {
 			this.jobPostModalReference.shown.subscribe(() => {
@@ -139,13 +134,31 @@ export class PublishedPostItemComponent implements OnInit {
 
 	performAction(action: any): void {
 		if (action.key === 're_open_job') {
-			this.openExpiryDateModal();
+			this.openExpiryDateModal(action);
 		} else {
-			this.actOnJob(action.key);
+			this.openConfirmation(action);
 		}
 	}
 
-	openExpiryDateModal(): void {
+	openConfirmation(action: any): void {
+		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
+		modalReference.componentInstance.body = this.translate.instant(action.confirmationLabel);
+		modalReference.result
+			.then(() => {
+				// perform action on job
+				this.actOnJob(action.key);
+			})
+			.catch(() => {});
+	}
+
+	openExpiryDateModal(action: any): void {
+		const today = new Date();
+		const expiryDate = new Date(this.jobPost.extra_details?.expiry_date || '');
+		if (today < expiryDate) {
+			// if the job is not expired yet open it, else open expiry date modal
+			this.openConfirmation(action);
+			return;
+		}
 		this.initExpiryDateForm();
 		this.modalService.open(this.expiryDateModal, { ariaLabelledBy: 'modal-basic-title' }).result.then(
 			() => {

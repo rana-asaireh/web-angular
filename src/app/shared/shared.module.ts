@@ -62,6 +62,7 @@ import { SliderRangeComponent } from './components/slider-range/slider-range.com
 import { AnalysisBarsComponent } from './components/analysis-bars/analysis-bars.component';
 import { StairsChartComponent } from './components/stairs-chart/stairs-chart.component';
 import { ReverseArrayPipe } from './pipes/reverse-array.pipe';
+import { NoResultsFoundComponent } from './components/no-results-found/no-results-found.component';
 
 const components = [
 	TextBoxComponent,
@@ -111,6 +112,7 @@ const components = [
 	AnalysisBarsComponent,
 	StairsChartComponent,
 	ReverseArrayPipe,
+	NoResultsFoundComponent,
 ];
 
 @NgModule({

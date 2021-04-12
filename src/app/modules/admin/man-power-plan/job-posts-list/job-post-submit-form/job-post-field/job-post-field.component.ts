@@ -17,6 +17,7 @@ export class JobPostFieldComponent implements OnInit, OnChanges {
 	@Output() dropdownChanged = new EventEmitter();
 	@Output() radioUpdated = new EventEmitter();
 	@Output() textBoxUpdated = new EventEmitter();
+	@Output() checkboxUpdated = new EventEmitter();
 	inputSchema: InputBase = {
 		value: '',
 		controlType: '',

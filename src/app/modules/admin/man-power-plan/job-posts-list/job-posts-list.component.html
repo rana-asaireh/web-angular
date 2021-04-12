@@ -9,7 +9,7 @@
 					[type]="'budgeted_vacancies'"
 					(addBudgetedVacanciesClicked)="openJobPostSubmit()"
 					[events]="reloadBudgetedVacanciesPostsSubject.asObservable()"
-					(editJobPostItem)="openJobPostSubmit($event._id)"
+					(editJobPostItem)="openJobPostSubmit($event._id, true)"
 					(deleteJobPostItem)="deleteJobPostItem($event._id)"
 				></hyr-job-post-item-wrapper>
 			</ng-template>
@@ -35,12 +35,20 @@
 				></hyr-published-post-wrapper>
 			</ng-template>
 		</li>
-		<li ngbNavItem="interviews" (click)="changeTab('interviews')">
+		<li ngbNavItem="interviews" (click)="changeTab('interviews')" *ngIf="isInterviewTabVisible()">
 			<a ngbNavLink class="text-body">
 				{{ 'man_power_plan.interviews' | translate }}
 			</a>
 			<ng-template ngbNavContent>
 				<hyr-scheduled-interviews></hyr-scheduled-interviews>
+			</ng-template>
+		</li>
+		<li ngbNavItem="shared" (click)="changeTab('shared')" *ngIf="isSharedTabVisible()">
+			<a ngbNavLink class="text-body">
+				{{ 'talent_acquisition.shared' | translate }}
+			</a>
+			<ng-template ngbNavContent>
+				<hyr-shared-applications-list></hyr-shared-applications-list>
 			</ng-template>
 		</li>
 	</ul>

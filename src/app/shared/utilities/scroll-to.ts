@@ -5,5 +5,9 @@ export function scrollTo(): void {
 export function scrollToFirstInvalidControl(): void {
 	const firstInvalidControl = document.querySelector('input.ng-invalid');
 
-	firstInvalidControl?.scrollIntoView();
+	if (firstInvalidControl) {
+		const yOffset = -85;
+		const y = firstInvalidControl.getBoundingClientRect().top + window.pageYOffset + yOffset;
+		window.scrollTo({ top: y, behavior: 'smooth' });
+	}
 }

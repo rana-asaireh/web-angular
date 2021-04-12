@@ -23,6 +23,7 @@
 				[form]="educationFormGroup(index)"
 				(dropdownChanged)="countryChanged($event, index)"
 				(dropDownSearch)="getCountriesList($event)"
+				(dropdownCleared)="getCountriesList()"
 			></hyr-form-input>
 		</div>
 		<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('city')">
@@ -31,6 +32,7 @@
 				[form]="educationFormGroup(index)"
 				[input]="city"
 				(dropDownSearch)="getCitiesList($event)"
+				(dropdownCleared)="getCitiesList()"
 			>
 			</hyr-form-input>
 		</div>
@@ -40,6 +42,7 @@
 				[form]="educationFormGroup(index)"
 				[input]="universityOrSchool"
 				(dropDownSearch)="getUniversitiesList($event)"
+				(dropdownCleared)="getUniversitiesList()"
 			></hyr-form-input>
 		</div>
 		<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('field_of_study')">
@@ -47,12 +50,14 @@
 				controlName="field_of_study"
 				[form]="educationFormGroup(index)"
 				[input]="fieldOfStudy"
+				(dropdownCleared)="getStudyMajorsList()"
 			></hyr-form-input>
 		</div>
 		<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('educational_qualification')">
 			<hyr-form-input
 				controlName="educational_qualification"
 				[form]="educationFormGroup(index)"
+				(dropdownCleared)="getEducationQualificationsList()"
 				[input]="educationalQualification"
 			>
 			</hyr-form-input>
@@ -62,6 +67,7 @@
 				controlName="grading_system"
 				[form]="educationFormGroup(index)"
 				[input]="gradingSystem"
+				(dropdownChanged)="gradingChanged()"
 			></hyr-form-input>
 		</div>
 		<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('grade')">
@@ -81,7 +87,12 @@
 				educationFormGroup(index).controls.currently_studying.value || !checkFieldAvailable('end_date')
 			"
 		>
-			<hyr-form-input controlName="end_date" [form]="educationFormGroup(index)" [input]="endDate">
+			<hyr-form-input
+				controlName="end_date"
+				(dateUpdated)="dateUpdated($event)"
+				[form]="educationFormGroup(index)"
+				[input]="endDate"
+			>
 			</hyr-form-input>
 		</div>
 		<div class="col-md-4 col-lg-3 my-2 align-self-end" *ngIf="checkFieldAvailable('currently_studying')">

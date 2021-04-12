@@ -6,6 +6,7 @@ import { StandardEvaluationFormComponent } from '../../standard-evaluation/stand
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 
 @Component({
 	selector: 'hyr-submit-evaluation-form',
@@ -16,7 +17,6 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 	formGroup: FormGroup = new FormGroup({});
 	@Output() formSubmitted = new EventEmitter<any>();
 	criteriaFormsList = { name: '', categories: [] as any };
-	@Input() isLoading = false;
 	@Input() action = 'create';
 	@Input() evaluationFormDetails = { name: '', categories: [] };
 	categoriesList = [];
@@ -146,6 +146,33 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 	}
 
 	onSubmit(): void {
+		this.formGroup.markAllAsTouched();
+		scrollToFirstInvalidControl();
+		if (this.formGroup.valid) {
+			if (!this.checkInnerWeightsCount()) {
+				this.toastService.show(
+					this.translate.instant('settings.evaluation_form.inner_weights_should_equal_100'),
+					{
+						classname: 'bg-danger text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
+				return;
+			} else if (this.generateEvaluationFormPayload().msg === 'totalShouldBeEqual100') {
+				this.toastService.show(
+					this.translate.instant('settings.evaluation_form.total_weight_should_equal_100'),
+					{
+						classname: 'bg-danger text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
+			} else {
+				this.formSubmitted.emit(this.generateEvaluationFormPayload());
+			}
+		}
+	}
+
+	previewEvaluationForm(): void {
 		if (!this.checkInnerWeightsCount()) {
 			this.toastService.show(this.translate.instant('settings.evaluation_form.inner_weights_should_equal_100'), {
 				classname: 'bg-danger text-light',
@@ -157,12 +184,8 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 				classname: 'bg-danger text-light',
 				delay: TOAST_DEFAULT_DELAY,
 			});
-		} else {
-			this.formSubmitted.emit(this.generateEvaluationFormPayload());
+			return;
 		}
-	}
-
-	previewEvaluationForm(): void {
 		const categories = this.generateEvaluationFormPayload().categories;
 		const modal = this.modalService.open(StandardEvaluationFormComponent, { size: 'xl' });
 

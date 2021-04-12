@@ -22,6 +22,8 @@ import { JobPostDetailsPageComponent } from './job-posts-list/job-post-details-p
 import { ReasonForRejectionComponent } from './job-posts-list/reason-for-rejection/reason-for-rejection.component';
 import { ScheduledInterviewsComponent } from './job-posts-list/scheduled-interviews/scheduled-interviews.component';
 import { ScheduledInterviewItemComponent } from './job-posts-list/scheduled-interviews/scheduled-interview-item/scheduled-interview-item.component';
+import { SharedApplicationsListComponent } from './job-posts-list/shared-applications-list/shared-applications-list.component';
+import { SharedApplicationItemComponent } from './job-posts-list/shared-applications-list/shared-application-item/shared-application-item.component';
 
 @NgModule({
 	declarations: [
@@ -42,6 +44,8 @@ import { ScheduledInterviewItemComponent } from './job-posts-list/scheduled-inte
 		ReasonForRejectionComponent,
 		ScheduledInterviewsComponent,
 		ScheduledInterviewItemComponent,
+		SharedApplicationsListComponent,
+		SharedApplicationItemComponent,
 	],
 	imports: [CommonModule, ManPowerPlanRoutingModule, SharedModule, NgbModule, ReactiveFormsModule],
 })

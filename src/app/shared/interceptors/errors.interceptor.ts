@@ -24,7 +24,12 @@ export class ErrorsInterceptor implements HttpInterceptor {
 					let errorMessage = error?.error?.message || '';
 					if (error?.error?.errors?.length) {
 						error?.error?.errors.forEach((er: any, index: number) => {
-							errorMessage += '<br>' + (index + 1) + '. ' + this.translateService?.instant(er?.msg || '');
+							// limit mat errors to 3 at once
+							if (index <= 2) {
+								errorMessage +=
+									'<br>' + (index + 1) + '. ' + this.translateService?.instant(er?.msg || '');
+							}
+							return;
 						});
 					}
 

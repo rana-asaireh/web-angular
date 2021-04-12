@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { Applicant } from '@shared/models/applicant';
+import { Applicant, Stage2 } from '@shared/models/applicant';
 import { User } from '@shared/models/user.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
@@ -11,12 +11,12 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 export class EmployerFeedbackComponent implements OnInit {
 	@Input() jobItem!: Applicant;
 	jobSeeker!: User;
-	stages: any[] = [];
+	stages: Stage2[] = [];
 
 	constructor(private userService: CurrentUserService) {}
 
 	ngOnInit(): void {
 		this.jobSeeker = this.userService.getUserData().user;
-		this.stages = this.jobItem.stages ? this.jobItem.stages : [];
+		this.stages = this.jobItem.stages || [];
 	}
 }

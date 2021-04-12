@@ -1,64 +1,61 @@
 <div class="bg-white">
 	<hyr-interview-action-from
+		*ngIf="isInterviewActionVisible()"
 		[application]="application"
+		[interviewForm]="interviewForm"
 		[interviewsList]="interviewsList"
-		*ngIf="isCurrentStageContainsInterviewAction()"
-		#interviewActionFormComponentReference
-		(refreshApplicant)="refreshApplicant.emit({})"
+		[interviewFormSubmitted]="interviewFormSubmitted"
+		[editMode]="interviewActionFromEditMode"
+		[selectedDates]="selectedDates"
 	></hyr-interview-action-from>
+
+	<hyr-shared-action
+		[application]="application"
+		[jobPost]="jobPost"
+		*ngIf="isActionVisible(ACTIONS.SHARED, application.current_stage)"
+		(refreshApplicant)="refreshApplicant.emit({})"
+	></hyr-shared-action>
 
 	<div class="p-4">
 		<div class="d-flex justify-content-end">
 			<hyr-button
-				*ngIf="nextStage"
+				*ngIf="isCurrentUseAJobPostRecruiter() && nextStage && !isMoveToInterviewVisible(nextStage?.actions)"
 				type="button"
 				classes="btn-primary mr-3"
 				label="talent_acquisition.move_to_{{ (nextStage.name || '').toLowerCase() }}"
 				(clicked)="moveToTheNextStage()"
 			>
 			</hyr-button>
+			<!-- this button needed to show interview form if the next stage contains interview action, we need to show the form without moving to interview stage, if the user save the form (created an interview) we need to hid this button and show the reschedule one -->
 			<hyr-button
 				type="button"
 				classes="btn-primary mr-3"
-				label="talent_acquisition.share_with_hiring_manager"
-				(clicked)="shareWithHiringManager()"
-				*ngIf="isActionsVisible(ACTIONS.PROFILE_APPROVAL)"
-			>
-			</hyr-button>
-			<hyr-button
-				type="button"
-				classes="btn-outline-primary mr-3"
 				label="talent_acquisition.move_to_interview"
 				(clicked)="moveToInterview()"
-				*ngIf="isInterviewActionVisible(nextStage?.actions)"
+				*ngIf="isMoveToInterviewVisible(nextStage?.actions)"
 			>
 			</hyr-button>
-
 			<hyr-button
-				type="submit"
-				classes="btn-primary mr-3"
-				*ngIf="interviewActionFormComponentReference"
+				classes="btn-primary mr-3 inviteToInterview"
+				*ngIf="isActionVisible(ACTIONS.INTERVIEW, application.current_stage)"
 				(clicked)="
-					interviewActionFormComponentReference.interviewsList.length &&
-					!interviewActionFormComponentReference.editMode
-						? interviewActionFormComponentReference.enableInterviewEditMode()
-						: interviewActionFormComponentReference.inviteToInterview()
+					interviewsList.length && !interviewActionFromEditMode
+						? enableInterviewEditMode()
+						: inviteToInterview()
 				"
 				[label]="
-					interviewActionFormComponentReference.interviewsList.length &&
-					!interviewActionFormComponentReference.editMode
+					interviewsList.length && !interviewActionFromEditMode
 						? 'talent_acquisition.reschedule_interview'
 						: 'talent_acquisition.invite_candidate'
 				"
 			>
 			</hyr-button>
-
 			<hyr-button
 				type="button"
-				classes="btn btn-outline-primary"
+				classes="btn-outline-primary"
 				label="talent_acquisition.move_to_unsuccessful"
 				(clicked)="moveToUnsuccessful()"
-				*ngIf="!application.current_stage.stage.final_stage"
+				*ngIf="isCurrentUseAJobPostRecruiter() && !application.current_stage.stage.final_stage"
 			>
 			</hyr-button>
 		</div>

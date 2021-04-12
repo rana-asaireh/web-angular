@@ -10,16 +10,20 @@ import { FormGroup } from '@angular/forms';
 export class FormInputComponent implements OnInit, OnChanges {
 	@Input() input: InputBase<any>;
 	@Input() form: FormGroup = new FormGroup({});
+	@Input() datepickerDefaultEmpty = false;
 	@Output() textBoxUpdated = new EventEmitter<any>();
 	@Output() checkboxUpdated = new EventEmitter<any>();
 	@Output() radioUpdated = new EventEmitter<any>();
 	@Output() dateUpdated = new EventEmitter<any>();
 	@Output() dropdownChanged = new EventEmitter<any>();
+	@Output() dropdownOpened = new EventEmitter<any>();
+	@Output() dropdownCleared = new EventEmitter<any>();
 	@Output() dropdownRemove = new EventEmitter<any>();
 	@Output() dropDownSearch = new EventEmitter<any>();
 	@Output() increment = new EventEmitter<any>();
 	@Output() decrement = new EventEmitter<any>();
 	@Output() fileUpdated = new EventEmitter<any>();
+	@Output() fileRemoved = new EventEmitter<any>();
 	@Output() datepickerUpdated = new EventEmitter<any>();
 	@Output() timePickerUpdated = new EventEmitter<any>();
 	@Input() controlName: any;
@@ -52,6 +56,10 @@ export class FormInputComponent implements OnInit, OnChanges {
 	textBoxInputUpdated(event: any): void {
 		this.textBoxUpdated.emit(event);
 	}
+
+	// dropdownOpened(event: any): void {
+	// 	console.log(event);
+	// }
 
 	checkboxInputUpdated(event: any): void {
 		this.checkboxUpdated.emit(event);

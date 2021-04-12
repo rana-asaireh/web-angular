@@ -12,15 +12,15 @@ export class EducationLevelsService {
 	constructor(private http: HttpClient) {}
 
 	getEducationLevelsList(
-		options: FilterOptions = { page: 1, name: '', status: FilterStatusOptions.ACTIVE },
+		options: FilterOptions = { page: 1, name: '', status: FilterStatusOptions.ACTIVE, max_order: 6 },
 		type: string = '',
 	): Observable<EducationLevelsList> {
 		return this.http.get<EducationLevelsList>(
 			`${apiPaths.admin.dropdownValues.educationLevels.list.replace('{type}', type)}&page=${
 				options?.page || '1'
-			}${options.name ? '&name=' + encodeURIComponent(options.name) : ''}${
-				options.status ? '&status=' + encodeURIComponent(options.status) : ''
-			}`,
+			}&max_order=${options?.max_order || '12'}${
+				options.name ? '&name=' + encodeURIComponent(options.name) : ''
+			}${options.status ? '&status=' + encodeURIComponent(options.status) : ''}`,
 		);
 	}
 	createEducationLevel(name: string, type: string, order: number): Observable<any> {

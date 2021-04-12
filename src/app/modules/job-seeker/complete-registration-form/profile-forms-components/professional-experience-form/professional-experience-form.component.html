@@ -3,7 +3,7 @@
 		<label class="w-100">
 			<span class="text-headings">{{ 'job_seeker.prior_work_experience' | translate }} </span>
 		</label>
-		<div class="d-flex flex-row">
+		<div class="d-flex">
 			<hyr-form-input [input]="priorExperience" [form]="professionalExperiencesForms"></hyr-form-input>
 		</div>
 	</div>
@@ -20,6 +20,7 @@
 				[input]="sector"
 				[form]="professionalExperiencesForms"
 				(dropDownSearch)="getSectorsList($event)"
+				(dropdownCleared)="getSectorsList()"
 			></hyr-form-input>
 		</div>
 		<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('functional_area')">
@@ -27,6 +28,7 @@
 				[input]="functionalArea"
 				[form]="professionalExperiencesForms"
 				(dropDownSearch)="getFunctionalAreasList($event)"
+				(dropdownCleared)="getFunctionalAreasList()"
 			>
 			</hyr-form-input>
 		</div>
@@ -35,6 +37,7 @@
 				[input]="experienceLevel"
 				[form]="professionalExperiencesForms"
 				(dropDownSearch)="getExperienceLevelsList($event)"
+				(dropdownCleared)="getExperienceLevelsList()"
 			>
 			</hyr-form-input>
 		</div>

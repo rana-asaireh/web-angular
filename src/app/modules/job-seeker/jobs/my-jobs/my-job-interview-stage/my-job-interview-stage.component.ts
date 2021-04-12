@@ -4,7 +4,7 @@ import { JobsService } from '../../services/jobs.service';
 import { InterviewGETModel, Slot } from '@shared/models/interview.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { TOAST_DEFAULT_DELAY, INTERVIEW_TIME_TYPE, INTERVIEW_CHANNEL, DAYS_OF_WEEK } from '@shared/constants';
 import { FormGroup } from '@angular/forms';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -37,6 +37,8 @@ export class MyJobInterviewStageComponent implements OnInit {
 	slots: Slot[] = [];
 	slotsRadio!: Radio;
 	selectedSlot = '';
+	interviewTimeType = INTERVIEW_TIME_TYPE;
+	interviewChannel = INTERVIEW_CHANNEL;
 
 	constructor(
 		private jobsService: JobsService,
@@ -60,7 +62,7 @@ export class MyJobInterviewStageComponent implements OnInit {
 				this.interviewEndTime.getMinutes() + this.interview.interview.details.duration,
 			);
 			this.slots = this.interview.interview.slots;
-			if (this.interview.interview.type === 'calender') {
+			if (this.interview.interview.type === INTERVIEW_TIME_TYPE.CALENDER) {
 				this.slotsRadio = new Radio({
 					key: 'slotsRadio',
 					value: false,
@@ -88,9 +90,10 @@ export class MyJobInterviewStageComponent implements OnInit {
 		endTimeDateObj.setMinutes(endTimeDateObj.getMinutes() + slot.duration);
 		const endTime = this.datePipe.transform(endTimeDateObj, 'h:mm a');
 		const date = this.datePipe.transform(endTimeDateObj, 'd MMM, y');
+		const dayOfWeek = this.translate.instant(DAYS_OF_WEEK[endTimeDateObj.getDay()]);
 		let str = '';
 		if (startTime && endTime && date) {
-			str = `${startTime} - ${endTime} (${slot.timezone}) ${date}`;
+			str = `${dayOfWeek} ${startTime} - ${endTime} (${slot.timezone}) ${date}`;
 		}
 
 		return str;
@@ -98,7 +101,7 @@ export class MyJobInterviewStageComponent implements OnInit {
 
 	acceptOrRejectInterview(action: string, selectedSlot: string, reason: string): void {
 		let body = {};
-		if (selectedSlot === '') {
+		if (!selectedSlot) {
 			body = { action, reason };
 		} else {
 			body = { action, selected_slot: selectedSlot, reason };
@@ -153,10 +156,11 @@ export class MyJobInterviewStageComponent implements OnInit {
 	}
 
 	getSelectedSlot(): void {
-		for (const slot of this.slots) {
-			if (slot.response && slot.response.accepted) {
-				this.selectedSlot = this.formatSlotTime(slot);
-			}
+		const slot = this.slots.find(slotItem => {
+			return slotItem.response && slotItem.response.accepted;
+		});
+		if (slot) {
+			this.selectedSlot = this.formatSlotTime(slot);
 		}
 	}
 }

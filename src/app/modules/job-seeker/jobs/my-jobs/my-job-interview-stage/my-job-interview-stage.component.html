@@ -2,21 +2,24 @@
 	<div class="col-md-5">
 		<h6>{{ 'job_seeker.interview_call' | translate }}</h6>
 		<ul class="list-unstyled fs-14">
-			<li class="my-1" *ngIf="interview.interview.type === 'fixed'">
+			<li class="my-1" *ngIf="interview.interview.type === interviewTimeType.FIXED">
 				{{ 'job_seeker.interview_date' | translate }}: {{ interview.interview.details.time | date: 'd MMM, y' }}
 			</li>
-			<li class="my-1" *ngIf="interview.interview.type === 'fixed'">
+			<li class="my-1" *ngIf="interview.interview.type === interviewTimeType.FIXED">
 				{{ 'job_seeker.interview_time' | translate }}:
 				{{ interview.interview.details.time | date: 'h:mm a' }} ({{ interview.interview.details.timezone }}) -
 				{{ interviewEndTime | date: 'h:mm a' }} ({{ interview.interview.details.timezone }})
 			</li>
 			<li class="my-1">
 				{{ 'job_seeker.interview_venue' | translate }}:
-				<span *ngIf="interview.interview.details.type === 'Online'">
+				<span *ngIf="interview.interview.details.type === interviewChannel.ONLINE">
 					{{ 'job_seeker.online_video_interview' | translate }}
 				</span>
 				<span
-					*ngIf="interview.interview.details.type === 'Face to Face' && interview.interview.details.address"
+					*ngIf="
+						interview.interview.details.type === interviewChannel.FACE_TO_FACE &&
+						interview.interview.details.address
+					"
 				>
 					{{ interview.interview.details.address }}
 				</span>
@@ -25,7 +28,7 @@
 		<div
 			class="fs-14"
 			*ngIf="
-				interview.interview.type === 'calender' &&
+				interview.interview.type === interviewTimeType.CALENDER &&
 				interview.interview.details.response &&
 				interview.interview.details.response.accepted
 			"
@@ -37,12 +40,6 @@
 			<div class="text-headings">{{ 'job_seeker.select_time_slot' | translate }}:</div>
 			<hyr-form-input *ngIf="slotsRadio" [input]="slotsRadio" [form]="slotForm"> </hyr-form-input>
 		</div>
-		<div class="mt-4">
-			<hyr-employer-feedback [jobItem]="jobItem"></hyr-employer-feedback>
-		</div>
-	</div>
-	<div class="col-md-6 pl-md-5">
-		<hyr-employer-comments [applicationId]="jobItem._id"></hyr-employer-comments>
 	</div>
 	<div *ngIf="!interview.interview.details.response" class="w-100 border-top mt-4 pt-4">
 		<hyr-button
