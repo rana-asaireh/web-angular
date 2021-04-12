@@ -36,7 +36,7 @@
 		ngbAutofocus
 		classes="btn btn-primary"
 		(clicked)="closeModal()"
-		label="man_power_plan.save_job"
+		[label]="requestJob ? 'man_power_plan.save_and_request_job' : 'man_power_plan.save_job'"
 		[loading]="loading"
 	>
 	</hyr-button>

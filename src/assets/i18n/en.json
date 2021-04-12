@@ -831,7 +831,8 @@
 		"put_on_hold_job_post_confirmation": "Are you sure you want to put this job post on hold?",
 		"cancel_job_post_confirmation": "Are you sure you want to cancel this job post?",
 		"close_job_post_confirmation": "Are you sure you want to close this job post?",
-		"open_job_post_confirmation": "Are you sure you want to open this job post?"
+		"open_job_post_confirmation": "Are you sure you want to open this job post?",
+		"save_and_request_job": "Save and request job"
 	},
 	"talent_acquisition": {
 		"location": "Location",

@@ -10,7 +10,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { TranslateService } from '@ngx-translate/core';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { Observable, Subscription } from 'rxjs';
-import { JobPost } from '@shared/models/job-post-item.model';
+import { EditJobPostEvent, JobPost } from '@shared/models/job-post-item.model';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
@@ -23,7 +23,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	@Input() type = '';
 	@Input() events: Observable<void> | undefined;
 	@Output() addBudgetedVacanciesClicked = new EventEmitter<any>();
-	@Output() editJobPostItem: EventEmitter<JobPost> = new EventEmitter();
+	@Output() editJobPostItem: EventEmitter<EditJobPostEvent> = new EventEmitter();
 	@Output() deleteJobPostItem: EventEmitter<JobPost> = new EventEmitter();
 
 	private reloadSubscription: Subscription | undefined;

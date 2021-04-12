@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { JOB_POST_ITEM_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { JobPost, UnitApprover } from '@shared/models/job-post.model';
 import { AdminsList } from '@shared/models/admin.model';
 import { OrgStructure, Unit } from '@shared/models/org-structure';
@@ -23,6 +23,7 @@ export class JobPostSubmitComponent implements OnInit {
 	@Input() id = '';
 	@Input() formInitialValue: any = null;
 	@Input() isEdit = false;
+	@Input() requestJob = false;
 	@Output() fullDetailsOpened: EventEmitter<any> = new EventEmitter();
 	isFullDetails = false;
 	form: FormGroup = new FormGroup({});
@@ -30,6 +31,7 @@ export class JobPostSubmitComponent implements OnInit {
 	loading = false;
 	admins: AdminsList | null = null;
 	recruitersList: AdminsList | null = null;
+
 	constructor(
 		public activeModal: NgbActiveModal,
 		private jobPostListService: JobPostListService,
@@ -141,7 +143,10 @@ export class JobPostSubmitComponent implements OnInit {
 						classname: 'bg-success text-light',
 						delay: TOAST_DEFAULT_DELAY,
 					});
-					this.activeModal.close();
+					this.doExtraActions().then(() => {
+						this.activeModal.close();
+						this.loading = false;
+					});
 				},
 				_ => {
 					this.loading = false;
@@ -188,7 +193,10 @@ export class JobPostSubmitComponent implements OnInit {
 						classname: 'bg-success text-light',
 						delay: TOAST_DEFAULT_DELAY,
 					});
-					this.activeModal.close();
+					this.doExtraActions().then(() => {
+						this.activeModal.close();
+						this.loading = false;
+					});
 				},
 				_ => {
 					this.loading = false;
@@ -203,5 +211,23 @@ export class JobPostSubmitComponent implements OnInit {
 		// here we need to save the data already entered and bring it up on the full form\
 		this.isFullDetails = true;
 		this.fullDetailsOpened.emit(true);
+	}
+
+	doExtraActions(): Promise<any> {
+		return new Promise(resolve => {
+			// here we need to check if there is additional actions to be done, like approving
+			if (this.requestJob) {
+				// request job approval
+				this.jobPostListService.performAction(this.id, JOB_POST_ITEM_ACTIONS.REQUEST_JOB).subscribe(_ => {
+					resolve({});
+					this.toastService.show(this.translateService.instant('man_power_plan.success'), {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+				});
+			} else {
+				resolve({});
+			}
+		});
 	}
 }
