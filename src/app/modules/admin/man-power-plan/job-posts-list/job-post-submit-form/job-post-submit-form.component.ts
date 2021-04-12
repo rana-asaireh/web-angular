@@ -914,7 +914,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		const fieldIndex = this.extraDetailsFields.findIndex(field => {
 			return field.key === fieldName;
 		});
-		if (fieldIndex >= 0 && this.extraDetailsFields[fieldIndex].options) {
+		if (fieldIndex >= 0 && this.extraDetailsFields[fieldIndex].options && response.docs.length) {
 			// i have to use splice to maintain options array reference
 			this.extraDetailsFields[fieldIndex].options?.splice(
 				0,
