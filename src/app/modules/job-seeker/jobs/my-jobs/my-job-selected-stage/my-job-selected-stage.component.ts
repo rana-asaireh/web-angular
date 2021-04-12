@@ -1,6 +1,9 @@
 import { Component, Input, OnInit, AfterViewInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
+import { TranslateService } from '@ngx-translate/core';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Applicant, ListItem } from '@shared/models/applicant';
+import { ToastService } from '@shared/services/toast/toast.service';
 import { JobsService } from '../../services/jobs.service';
 
 @Component({
@@ -15,7 +18,7 @@ export class MyJobSelectedStageComponent implements OnInit, AfterViewInit {
 	stageActionId = '';
 	showUploadBtn = false;
 
-	constructor(private jobsService: JobsService) {}
+	constructor(private jobsService: JobsService, private toast: ToastService, private translate: TranslateService) {}
 
 	ngOnInit(): void {
 		this.getdocumentList();
@@ -39,64 +42,28 @@ export class MyJobSelectedStageComponent implements OnInit, AfterViewInit {
 		} else {
 			this.documentList = [];
 		}
-		// for (const documentItem of this.documentList) {
-		// 	const document: InputBase<string> = new FileUpload({
-		// 		key: documentItem._id,
-		// 		label: '',
-		// 		value: '',
-		// 		config: {
-		// 			hideTopLabel: true,
-		// 			accept: 'pdf/*',
-		// 			icon: 'upload_file',
-		// 			classes: 'text-primary fs-40',
-		// 			bg: '#ffffff',
-		// 			fileMaxSize: 3,
-		// 			mainHint: documentItem.name,
-		// 		},
-		// 		validation: { required: true },
-		// 	});
-		// 	this.form.addControl(documentItem._id, this.inputsGenerator.generateFormControl(document));
-		// 	this.documentInputs.push(document);
-		// }
 	}
 
-	uploadDocument(
-		applicationId: string,
-		stageAction: string,
-		actionItem: string,
-		fileKey: string,
-		retry: { count: number },
-	): void {
-		if (!retry.count) {
-			return;
-		}
-		const data = {
-			stage_action: stageAction,
-			action_item: actionItem,
-			file_key: fileKey,
-		};
-		this.jobsService.uploadDocument(applicationId, data).subscribe(
-			res => {
-				console.log(fileKey);
-				console.log(res);
-				this.jobItem = res;
-				this.getdocumentList();
-				retry.count = 0;
-			},
-			() => {
-				retry.count = retry.count - 1;
-				this.uploadDocument(applicationId, stageAction, actionItem, fileKey, retry);
-			},
-		);
+	uploadDocument(applicationId: string, arr: any[]): void {
+		this.jobsService.uploadDocument(applicationId, arr).subscribe(data => {
+			this.toast.show(this.translate.instant('job_seeker.files_uploaded_successfully'), {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+			console.log('here');
+			console.log(data);
+			this.jobItem = data;
+			this.getdocumentList();
+		});
 	}
 
 	uploadDocuments(): void {
 		const formValue = this.form.value;
 		console.log(formValue);
+		const documentArr = [];
 		for (const key of Object.keys(formValue)) {
-			this.uploadDocument(this.jobItem._id, this.stageActionId, key, formValue[key], { count: 2 });
+			documentArr.push({ stage_action: this.stageActionId, action_item: key, file_key: formValue[key] });
 		}
-		// this.form.reset();
-		// this.showForm = false;
+		this.uploadDocument(this.jobItem._id, documentArr);
 	}
 }

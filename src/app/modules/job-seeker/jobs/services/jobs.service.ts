@@ -46,7 +46,7 @@ export class JobsService {
 		);
 	}
 
-	uploadDocument(applicationId: string, data: any): Observable<any> {
+	uploadDocument(applicationId: string, data: any[]): Observable<any> {
 		return this.http
 			.put(`${apiPaths.jobSeeker.uploadDocument.replace('{applicationId}', applicationId)}`, data)
 			.pipe(

@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Detail, ListItem } from '@shared/models/applicant';
@@ -13,6 +13,8 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 export class DocumentDetailsComponent implements OnInit {
 	@Input() document!: ListItem;
 	@Input() form: FormGroup = new FormGroup({});
+	@Output() fileUpdated: EventEmitter<any> = new EventEmitter();
+	@Output() fileRemoved: EventEmitter<any> = new EventEmitter();
 	status!: Detail;
 	documentInput!: InputBase<string>;
 
@@ -34,8 +36,6 @@ export class DocumentDetailsComponent implements OnInit {
 					icon: 'upload_file',
 					classes: 'text-primary fs-25',
 					bg: '#ffffff',
-					fileMaxSize: 3,
-					// mainHint: this.document.name,
 				},
 				validation: { required: true },
 			});

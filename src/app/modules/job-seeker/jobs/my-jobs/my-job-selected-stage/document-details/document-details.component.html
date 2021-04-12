@@ -14,19 +14,23 @@
 		>
 			cancel
 		</span>
-		<span
-			class="mx-2"
-			[ngbTooltip]="status.response && status.response.reason ? status.response.reason : ''"
-			*ngIf="status.document"
-		>
+		<span class="mx-2" *ngIf="status.document">
 			{{ document.name }}
 		</span>
+	</div>
+	<div class="mx-4 my-2 text-danger opacity-4 fs-14" *ngIf="status.response && !status.response.accepted">
+		({{ status.response.reason }})
 	</div>
 	<div
 		class="mt-2 d-flex justify-content-start align-items-center"
 		*ngIf="(!status.response && !status.document) || (status.response && !status.response.accepted)"
 	>
-		<hyr-form-input [input]="documentInput" [form]="form"> </hyr-form-input>
+		<hyr-form-input
+			[input]="documentInput"
+			[form]="form"
+			(fileUpdated)="fileUpdated.emit()"
+			(fileRemoved)="fileRemoved.emit()"
+		></hyr-form-input>
 		<span class="mx-2"> {{ document.name }} </span>
 	</div>
 </div>
