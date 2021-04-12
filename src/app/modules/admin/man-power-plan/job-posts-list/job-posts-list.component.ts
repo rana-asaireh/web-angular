@@ -27,6 +27,7 @@ export class JobPostsListComponent implements OnInit {
 	reloadBudgetedVacanciesPostsSubject: Subject<void> = new Subject<void>();
 	reloadJobRequisitionsPostsSubject: Subject<void> = new Subject<void>();
 	reloadPublishedPostsSubject: Subject<void> = new Subject<void>();
+	statusList!: any[];
 
 	constructor(
 		private modalService: NgbModal,
@@ -44,6 +45,9 @@ export class JobPostsListComponent implements OnInit {
 			if (params['jop-post-popup'] && !this.jobPostModalReference) {
 				this.openJobPostSubmit(params['jop-post-id']);
 			}
+		});
+		this.jobPostListService.getStatuses().subscribe((data: any) => {
+			this.statusList = data;
 		});
 	}
 

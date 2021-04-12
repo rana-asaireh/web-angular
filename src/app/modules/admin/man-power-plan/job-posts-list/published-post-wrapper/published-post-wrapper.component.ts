@@ -30,6 +30,7 @@ import { yearMonthDay } from '@shared/utilities/dates';
 })
 export class PublishedPostWrapperComponent implements OnInit {
 	@Input() events: Observable<void> | undefined;
+	@Input() statusList!: any[];
 	jobPostsList: any = {};
 	filterSections: any[] = [];
 	pagination: Pagination = getPaginationInitials();
@@ -272,10 +273,9 @@ export class PublishedPostWrapperComponent implements OnInit {
 			this.loadAdmins().pipe(catchError(error => of(error))),
 			this.loadJobTypes().pipe(catchError(error => of(error))),
 			this.loadOrganizationStructures().pipe(catchError(error => of(error))),
-			this.loadStatuses().pipe(catchError(error => of(error))),
-		]).subscribe(([sectorsList, functionalAreaList, adminsList, jobTypesList, orgStructures, statuses]) => {
+		]).subscribe(([sectorsList, functionalAreaList, adminsList, jobTypesList, orgStructures]) => {
 			this.userOrgStructures = orgStructures;
-			statuses = statuses.filter((status: any) => status.name.includes('Published'));
+			this.statuses = this.statusList.filter((status: any) => status.name.includes('Published'));
 			this.filterSections = [
 				{
 					type: 'accordion',
@@ -325,7 +325,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 					hideSearchBar: true,
 					title: this.translate.instant('man_power_plan.status'),
 					isStatus: true,
-					children: statuses.map((item: any) => {
+					children: this.statuses.map((item: any) => {
 						return { name: item.name, id: item._id };
 					}),
 				},
@@ -354,10 +354,6 @@ export class PublishedPostWrapperComponent implements OnInit {
 
 	loadAdmins(term?: string): Observable<List> {
 		return this.usersService.getUsersList({ name: term });
-	}
-
-	loadStatuses(): Observable<List> {
-		return this.jobPostListService.getStatuses();
 	}
 
 	loadOrganizationStructures(): Observable<OrgStructure[]> {

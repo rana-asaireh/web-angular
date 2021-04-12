@@ -22,6 +22,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	@Input() type = '';
 	@Input() events: Observable<void> | undefined;
+	@Input() statusList!: any[];
 	@Output() addBudgetedVacanciesClicked = new EventEmitter<any>();
 	@Output() editJobPostItem: EventEmitter<JobPost> = new EventEmitter();
 	@Output() deleteJobPostItem: EventEmitter<JobPost> = new EventEmitter();
@@ -176,16 +177,14 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 			isStatus: true,
 			children: [],
 		};
-		this.jobPostListService.getStatuses().subscribe((data: any) => {
-			for (const status of data) {
-				if (status.name.includes('Requested')) {
-					(statusSection.children as Array<any>).push({ name: status.name, id: this.type + status._id });
-					this.statuses.push({ name: status.name, id: this.type + status._id });
-				}
+		for (const status of this.statusList) {
+			if (status.name.includes('Requested')) {
+				(statusSection.children as Array<any>).push({ name: status.name, id: this.type + status._id });
+				this.statuses.push({ name: status.name, id: this.type + status._id });
 			}
-			this.filterSections.push(statusSection);
-			this.filterSections = this.filterSections.slice();
-		});
+		}
+		this.filterSections.push(statusSection);
+		this.filterSections = this.filterSections.slice();
 	}
 
 	orgStructureChange(event: any): void {

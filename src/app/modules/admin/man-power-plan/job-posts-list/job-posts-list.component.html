@@ -6,11 +6,13 @@
 			</a>
 			<ng-template ngbNavContent>
 				<hyr-job-post-item-wrapper
+					*ngIf="statusList"
 					[type]="'budgeted_vacancies'"
 					(addBudgetedVacanciesClicked)="openJobPostSubmit()"
 					[events]="reloadBudgetedVacanciesPostsSubject.asObservable()"
 					(editJobPostItem)="openJobPostSubmit($event._id, true)"
 					(deleteJobPostItem)="deleteJobPostItem($event._id)"
+					[statusList]="statusList"
 				></hyr-job-post-item-wrapper>
 			</ng-template>
 		</li>
@@ -20,8 +22,10 @@
 			</a>
 			<ng-template ngbNavContent>
 				<hyr-job-post-item-wrapper
+					*ngIf="statusList"
 					[type]="'job_requisitions'"
 					[events]="reloadJobRequisitionsPostsSubject.asObservable()"
+					[statusList]="statusList"
 				></hyr-job-post-item-wrapper>
 			</ng-template>
 		</li>
@@ -31,6 +35,8 @@
 			</a>
 			<ng-template ngbNavContent>
 				<hyr-published-post-wrapper
+					*ngIf="statusList"
+					[statusList]="statusList"
 					[events]="reloadPublishedPostsSubject.asObservable()"
 				></hyr-published-post-wrapper>
 			</ng-template>
