@@ -46,11 +46,7 @@ export class RolesListComponent implements OnInit {
 			roles => {
 				this.loaded = true;
 				this.roles = roles;
-				if (!this.roles.docs.length) {
-					this.noResultsFound = true;
-				} else {
-					this.noResultsFound = false;
-				}
+				this.noResultsFound = !this.roles.docs.length;
 				this.setPagination(1, roles.totalDocs, roles.limit);
 			},
 			() => {
@@ -74,11 +70,7 @@ export class RolesListComponent implements OnInit {
 		this.rolesService.get(this.searchQuery).subscribe((res: Roles) => {
 			this.setPagination(1, res.totalDocs, res.limit);
 			this.roles = res;
-			if (!this.roles.docs.length) {
-				this.noResultsFound = true;
-			} else {
-				this.noResultsFound = false;
-			}
+			this.noResultsFound = !this.roles.docs.length;
 			this.loading = false;
 		});
 	}

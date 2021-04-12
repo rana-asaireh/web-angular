@@ -62,64 +62,67 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 	ngOnInit(): void {}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		// update cities when change selected country
-		if (changes?.selectedCountryId?.currentValue && this.fieldName === 'current_city_of_residence') {
-			// reset cities
-			this.formGroup.controls[this.fieldName].patchValue([]);
-			this.getCitiesList(changes?.selectedCountryId?.currentValue);
-		}
-
-		if (changes?.field?.currentValue.name) {
-			this.fieldName = changes.field.currentValue.name;
-			this.inputSchema = this.singleRegistrationFieldService.generateInputFieldSchema(this.fieldName);
-			this.formGroup.addControl(this.fieldName, this.inputsGenerator.generateFormControl(this.inputSchema));
-
-			// filling dropdowns dynamically
-			if (changes.field.currentValue.name === 'current_country_of_residence') {
-				this.getCountriesList();
-			} else if (changes.field.currentValue.name === 'marital_status') {
-				this.getMaritalStatuses();
-			} else if (changes.field.currentValue.name === 'gender') {
-				this.getGendersList();
-			} else if (changes.field.currentValue.name === 'nationality') {
-				this.getCountriesList();
-			} else if (changes.field.currentValue.name === 'visa_status') {
-				this.getVisaStatusesList();
-			} else if (changes.field.currentValue.name === 'email') {
-				this.inputSchema.config = { isReadOnly: true };
+		// TODO: resolved Expression has changed error, to investigate another way for this https://blog.angular-university.io/angular-debugging/
+		setTimeout(() => {
+			// update cities when change selected country
+			if (changes?.selectedCountryId?.currentValue && this.fieldName === 'current_city_of_residence') {
+				// reset cities
+				this.formGroup.controls[this.fieldName].patchValue([]);
+				this.getCitiesList(changes?.selectedCountryId?.currentValue);
 			}
-		}
 
-		// filling form data
-		if (changes?.sectionFormData?.currentValue) {
-			if (this.formGroup.controls[this.fieldName]) {
-				this.ref.detectChanges();
-				if (this.getFieldValue(this.fieldName)) {
-					if (this.inputSchema.type === 'dropdown' && this.getFieldValue(this.fieldName)?._id) {
-						this.inputSchema.options?.push({
-							id: this.inputSchema?.options.length,
-							key: this.getFieldValue(this.fieldName)?._id,
-							value: this.getFieldValue(this.fieldName)?.job_seeker,
-						});
+			if (changes?.field?.currentValue.name) {
+				this.fieldName = changes.field.currentValue.name;
+				this.inputSchema = this.singleRegistrationFieldService.generateInputFieldSchema(this.fieldName);
+				this.formGroup.addControl(this.fieldName, this.inputsGenerator.generateFormControl(this.inputSchema));
 
-						if (changes.field.currentValue.name === 'current_country_of_residence') {
-							this.dropDownChanged({
-								input: { key: 'current_country_of_residence' },
-								id: this.getFieldValue(this.fieldName)?._id,
+				// filling dropdowns dynamically
+				if (changes.field.currentValue.name === 'current_country_of_residence') {
+					this.getCountriesList();
+				} else if (changes.field.currentValue.name === 'marital_status') {
+					this.getMaritalStatuses();
+				} else if (changes.field.currentValue.name === 'gender') {
+					this.getGendersList();
+				} else if (changes.field.currentValue.name === 'nationality') {
+					this.getCountriesList();
+				} else if (changes.field.currentValue.name === 'visa_status') {
+					this.getVisaStatusesList();
+				} else if (changes.field.currentValue.name === 'email') {
+					this.inputSchema.config = { isReadOnly: true };
+				}
+			}
+
+			// filling form data
+			if (changes?.sectionFormData?.currentValue) {
+				if (this.formGroup.controls[this.fieldName]) {
+					this.ref.detectChanges();
+					if (this.getFieldValue(this.fieldName)) {
+						if (this.inputSchema.type === 'dropdown' && this.getFieldValue(this.fieldName)?._id) {
+							this.inputSchema.options?.push({
+								id: this.inputSchema?.options.length,
+								key: this.getFieldValue(this.fieldName)?._id,
+								value: this.getFieldValue(this.fieldName)?.job_seeker,
 							});
-						}
 
-						this.formGroup.controls[this.fieldName].patchValue(this.getFieldValue(this.fieldName)._id);
-					} else if (this.inputSchema.type === 'date') {
-						this.formGroup.controls[this.fieldName].patchValue(
-							generateDateObject(this.getFieldValue(this.fieldName)),
-						);
-					} else {
-						this.formGroup.controls[this.fieldName].patchValue(this.getFieldValue(this.fieldName));
+							if (changes.field.currentValue.name === 'current_country_of_residence') {
+								this.dropDownChanged({
+									input: { key: 'current_country_of_residence' },
+									id: this.getFieldValue(this.fieldName)?._id,
+								});
+							}
+
+							this.formGroup.controls[this.fieldName].patchValue(this.getFieldValue(this.fieldName)._id);
+						} else if (this.inputSchema.type === 'date') {
+							this.formGroup.controls[this.fieldName].patchValue(
+								generateDateObject(this.getFieldValue(this.fieldName)),
+							);
+						} else {
+							this.formGroup.controls[this.fieldName].patchValue(this.getFieldValue(this.fieldName));
+						}
 					}
 				}
 			}
-		}
+		}, 0);
 	}
 
 	getCountriesList(searchQuery: any = ''): void {
@@ -185,6 +188,21 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 	dropDownChanged(event: any): void {
 		if (event.input.key === 'current_country_of_residence') {
 			this.countryChanged.emit(event.id);
+		}
+	}
+
+	// on list cleared  reset the search items list
+	dropDownCleared(event: any): void {
+		switch (event.input.key) {
+			case 'current_country_of_residence':
+				this.getCountriesList();
+				break;
+			case 'current_city_of_residence':
+				this.getCountriesList();
+				break;
+			case 'nationality':
+				this.getCountriesList();
+				break;
 		}
 	}
 

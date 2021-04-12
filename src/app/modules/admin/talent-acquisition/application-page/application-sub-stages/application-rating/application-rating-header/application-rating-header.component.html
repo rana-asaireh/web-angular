@@ -1,7 +1,7 @@
 <div class="bg-white p-3 text-capitalize">
 	<div class="d-flex flex-column col-3">
 		<hyr-rating [rate]="total" class="fs-20"></hyr-rating>
-		<span class="font-weight-bold">{{ 'talent_acquisition.grade' | translate: { total: total } }}</span>
+		<span class="font-weight-bold">{{ 'talent_acquisition.grade_ratio' | translate: { total: total } }}</span>
 		<span class="text-body-color">{{
 			'talent_acquisition.hiring_team_reviews' | translate: { reviews: profileFields.ratings.length }
 		}}</span>

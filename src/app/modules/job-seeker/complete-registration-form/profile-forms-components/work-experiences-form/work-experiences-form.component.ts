@@ -77,16 +77,20 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 					this.pushAlreadySelectedItemToOptions(key, item);
 				}
 
+				if (item.start_date && this.endDate.validation) {
+					this.endDate.validation.min = generateDateObject(item.start_date);
+				}
+
 				this.workExperiencesList.push({
 					city: item.city?._id,
 					company: item.company,
 					country: item.country?._id,
+					start_date: generateDateObject(item.start_date),
 					end_date: generateDateObject(item.end_date),
+					currently_working: item.currently_working,
 					job: item.job,
 					roles_and_responsibilities: item.roles_and_responsibilities,
 					sector: item.sector?._id,
-					start_date: generateDateObject(item.start_date),
-					currently_working: item.currently_working,
 					default: item.default,
 				});
 			});
@@ -185,14 +189,16 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	currentlyWorkingUpdated(index: number): void {
 		if (this.workExperiencesFormGroup(index).controls.currently_working.value) {
 			this.workExperiencesFormGroup(index).controls.end_date.patchValue(generateDateObject(new Date()));
+			this.defaultUpdated({ control: this.workExperiencesFormGroup(index).controls.default }, index);
 		} else {
-			// in case of deselecting the currently working checkbox, set the first currently working form as default
-			const currentlyWorkingForm = this.workExperiencesForms.controls.find(
-				(item: AbstractControl) => item.get('currently_working')?.value,
-			);
-			if (currentlyWorkingForm) {
-				currentlyWorkingForm.get('default')?.patchValue(true);
+			// if current working changed to false for a default experience, change experience to false and find another current working experience and set it to default
+			if (this.workExperiencesFormGroup(index).controls.default.value) {
+				const currentlyWorkingForm = this.workExperiencesForms.controls.find(
+					(item: AbstractControl) => item.get('currently_working')?.value,
+				);
+				currentlyWorkingForm?.get('default')?.patchValue(true);
 			}
+			this.workExperiencesFormGroup(index).controls.default.patchValue(false);
 		}
 	}
 
@@ -202,7 +208,11 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	}
 
 	dateUpdated(event: any): void {
-		this.endDate.validation = { min: event.date };
+		if (event.input.key === 'start_date') {
+			this.endDate.validation = { min: event.date };
+		} else if (event.input.key === 'end_date') {
+			this.startDate.validation = { max: event.date };
+		}
 	}
 
 	// if selected option not available in response page then push it

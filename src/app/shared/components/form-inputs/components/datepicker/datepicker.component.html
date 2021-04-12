@@ -8,6 +8,7 @@
 		[maxDate]="input.validation?.max ? input.validation?.max : { year: 2040, month: 1, day: 1 }"
 		[ngClass]="input.config?.classes"
 		ngbDatepicker
+		readonly
 		(dateSelect)="onDateSelected($event)"
 		#date="ngbDatepicker"
 		aria-label="datepicker"

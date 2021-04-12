@@ -53,7 +53,9 @@ export class EvaluationFormService {
 			);
 	}
 
-	delete(id: string): Observable<any> {
-		return this.http.delete(apiPaths.admin.evaluationForm.delete.replace('{id}', id as string));
+	delete(id: string, isDeleted: boolean): Observable<any> {
+		return this.http.delete(
+			`${apiPaths.admin.evaluationForm.delete.replace('{id}', id as string)}?_restore=${isDeleted}`,
+		);
 	}
 }

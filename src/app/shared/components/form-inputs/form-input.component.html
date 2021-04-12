@@ -2,6 +2,12 @@
 	<label [attr.for]="input.key" *ngIf="!input?.config?.hideTopLabel"
 		>{{ input['label'] | translate }}
 		<span *ngIf="input['subLabel']" class="text-body">({{ input['subLabel'] | translate }})</span>
+		<span
+			*ngIf="input?.validation?.required && input.label"
+			[ngbTooltip]="'validation.is_required' | translate"
+			class="text-danger fs-13"
+			>*</span
+		>
 	</label>
 
 	<div [ngSwitch]="input.controlType">
@@ -28,6 +34,8 @@
 			[form]="form"
 			(dropdownSearch)="onSearchDropDown($event)"
 			(dropdownChanged)="dropdownChanged.emit($event)"
+			(dropdownOpened)="dropdownOpened.emit($event)"
+			(dropdownCleared)="dropdownCleared.emit($event)"
 		>
 		</hyr-dropdown>
 
@@ -59,6 +67,7 @@
 			*ngSwitchCase="'datepicker'"
 			[input]="input"
 			[form]="form"
+			[defaultEmpty]="datepickerDefaultEmpty"
 			(dateSelected)="dateInputUpdated($event)"
 			(inputUpdated)="datepickerInputUpdated($event)"
 		>

@@ -49,7 +49,7 @@ export class JobPostSubmitComponent implements OnInit {
 	loadData(): void {
 		combineLatest([
 			this.orgStructureService.getCurrentUserOrgStructures(),
-			this.orgStructureUnitsService.getAdmins(1000),
+			this.orgStructureUnitsService.getAdmins('active', 1000),
 		]).subscribe(([currentUserOrgStructures, admins]) => {
 			this.orgStructureList = currentUserOrgStructures;
 			this.admins = admins;
@@ -123,13 +123,10 @@ export class JobPostSubmitComponent implements OnInit {
 		}
 		const startDateValue = this.form.controls.jobStartDate.value;
 		const expiryDateValue = this.form.controls.jobExpiryDate.value;
-		if (
+		return (
 			new Date(startDateValue.year, startDateValue.month, startDateValue.day) <
 			new Date(expiryDateValue.year, expiryDateValue.month, expiryDateValue.day)
-		) {
-			return true;
-		}
-		return false;
+		);
 	}
 
 	createWithFullDetails(formData: any, levelsApprovers: UnitApprover[], hiringManagers: any[]): void {
