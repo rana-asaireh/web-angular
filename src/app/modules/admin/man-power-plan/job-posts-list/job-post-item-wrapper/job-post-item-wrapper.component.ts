@@ -3,16 +3,14 @@ import { OrgStructure } from '@shared/models/org-structure';
 import { JobPostListService } from '../job-post-list.service';
 import { Pagination } from 'src/app/shared/models/pagination.model';
 import { getPaginationInitials } from 'src/app/shared/constants';
-import { OrgStructureService } from '../../../org-structure/service/org-structure.service';
 import { FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { TranslateService } from '@ngx-translate/core';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { Observable, Subscription } from 'rxjs';
-import { JobPost } from '@shared/models/job-post-item.model';
+import { JobPost, Status } from '@shared/models/job-post-item.model';
 import { yearMonthDay } from '@shared/utilities/dates';
-import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-job-post-item-wrapper',
@@ -22,6 +20,9 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	@Input() type = '';
 	@Input() events: Observable<void> | undefined;
+	@Input() statusList!: Status[];
+	@Input() userOrgStructures: OrgStructure[] = [];
+	@Input() websiteSettings: any;
 	@Output() addBudgetedVacanciesClicked = new EventEmitter<any>();
 	@Output() editJobPostItem: EventEmitter<JobPost> = new EventEmitter();
 	@Output() deleteJobPostItem: EventEmitter<JobPost> = new EventEmitter();
@@ -32,7 +33,6 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	form: FormGroup = new FormGroup({});
 	postsFormGroup: FormGroup = new FormGroup({});
 	orgStructDropdown: any;
-	userOrgStructures: OrgStructure[] = [];
 	selectedOrgStructId = '';
 	filterSections: any[] = [];
 	statuses: any[] = [];
@@ -72,15 +72,12 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 			classes: 'bg-white',
 		},
 	});
-	websiteSettings: any;
 
 	constructor(
 		private jobPostListService: JobPostListService,
-		private orgStructureService: OrgStructureService,
 		private inputsGenerator: InputsGeneratorService,
 		private translate: TranslateService,
 		private ref: ChangeDetectorRef,
-		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
@@ -92,37 +89,30 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 			setTimeout(() => this.form.controls.jobRequisitionType.setValue('sent'));
 		}
 		this.loadPosts();
-		this.loadUserOrgStructures();
+		this.initUserOrgStructuresDropdown();
 		if (this.events !== undefined) {
 			this.reloadSubscription = this.events.subscribe(() => this.loadPosts());
 		}
-
-		this.websiteSettingsService.getWebsiteSettings().subscribe((data: any) => {
-			this.websiteSettings = data;
-		});
 	}
 
-	loadUserOrgStructures(): void {
-		this.orgStructureService.getCurrentUserOrgStructures().subscribe((data: any) => {
-			this.userOrgStructures = data;
-			this.orgStructDropdown = new Dropdown({
-				key: 'orgStructDropdown',
-				label: '',
-				options: data.map((value: any, index: any) => {
-					return {
-						id: index,
-						key: value._id,
-						value: value.name,
-					};
-				}),
-				config: {
-					classes: 'mx-3',
-				},
-			});
-			this.form.addControl('orgStructDropdown', this.inputsGenerator.generateFormControl(this.orgStructDropdown));
-			this.ref.detectChanges();
-			this.resetSections();
+	initUserOrgStructuresDropdown(): void {
+		this.orgStructDropdown = new Dropdown({
+			key: 'orgStructDropdown',
+			label: '',
+			options: this.userOrgStructures.map((value: any, index: any) => {
+				return {
+					id: index,
+					key: value._id,
+					value: value.name,
+				};
+			}),
+			config: {
+				classes: 'mx-3',
+			},
 		});
+		this.form.addControl('orgStructDropdown', this.inputsGenerator.generateFormControl(this.orgStructDropdown));
+		this.ref.detectChanges();
+		this.resetSections();
 	}
 
 	loadPosts(): void {
@@ -176,16 +166,14 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 			isStatus: true,
 			children: [],
 		};
-		this.jobPostListService.getStatuses().subscribe((data: any) => {
-			for (const status of data) {
-				if (status.name.includes('Requested')) {
-					(statusSection.children as Array<any>).push({ name: status.name, id: this.type + status._id });
-					this.statuses.push({ name: status.name, id: this.type + status._id });
-				}
+		for (const status of this.statusList) {
+			if (status.name.includes('Requested')) {
+				(statusSection.children as Array<any>).push({ name: status.name, id: this.type + status._id });
+				this.statuses.push({ name: status.name, id: this.type + status._id });
 			}
-			this.filterSections.push(statusSection);
-			this.filterSections = this.filterSections.slice();
-		});
+		}
+		this.filterSections.push(statusSection);
+		this.filterSections = this.filterSections.slice();
 	}
 
 	orgStructureChange(event: any): void {
@@ -211,7 +199,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 			for (const unit of level.units) {
 				(section.children as Array<any>).push({ name: unit.name, id: this.type + unit._id });
 			}
-			this.filterSections.push(section);
+			this.filterSections.splice(this.filterSections.length - 1, 0, section);
 		}
 	}
 
