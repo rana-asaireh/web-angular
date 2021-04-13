@@ -293,7 +293,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 					type: 'accordion',
 					key: 'byUsers',
 					title: this.translate.instant('man_power_plan.by_users'),
-					children: adminsList.docs.map((item: any) => {
+					children: adminsList?.docs?.map((item: any) => {
 						return { name: this.fullNamePipe.transform(item), id: item._id };
 					}),
 				},

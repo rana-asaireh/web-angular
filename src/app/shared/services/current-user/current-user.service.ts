@@ -53,10 +53,13 @@ export class CurrentUserService {
 
 	hasPermission(permission: string): boolean {
 		const userPermissions = this.getUserPermissions();
-		return (
-			userPermissions.indexOf(permission.toLocaleLowerCase()) > -1 ||
-			this.hasSuperAdminPermission(userPermissions)
-		);
+		if (userPermissions && permission) {
+			return (
+				userPermissions.indexOf(permission.toLocaleLowerCase()) > -1 ||
+				this.hasSuperAdminPermission(userPermissions)
+			);
+		}
+		return false;
 	}
 
 	isSuperAdmin(): boolean {

@@ -12,7 +12,7 @@
 </div>
 <div *ngIf="folderList" class="bg-white h-100">
 	<div
-		class="p-1 d-flex justify-content-between align-items-center border-top"
+		class="py-2 px-3 d-flex justify-content-between align-items-center border-top"
 		[class.bg-body]="selectedFolderId === folder._id"
 		*ngFor="let folder of folderList.docs"
 	>

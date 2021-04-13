@@ -4,6 +4,7 @@ export interface LeftNavChild {
 	children?: LeftNavChild[];
 	expanded?: boolean;
 	active?: boolean;
+	hasPermission?: boolean;
 }
 
 export interface LeftNavItem {
@@ -15,4 +16,5 @@ export interface LeftNavItem {
 	children: LeftNavChild[];
 	active?: boolean;
 	userType?: string;
+	hasPermission?: boolean;
 }

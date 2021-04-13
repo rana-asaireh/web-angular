@@ -135,7 +135,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			validation: {
 				required: true,
 			},
-			options: this.adminsList.docs.map((admin, index) => {
+			options: this.adminsList?.docs?.map((admin, index) => {
 				return {
 					id: index,
 					key: admin._id,

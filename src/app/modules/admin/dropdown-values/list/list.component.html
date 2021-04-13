@@ -8,6 +8,7 @@
 			[classes]="'btn btn-primary'"
 			label="settings.dropdown_values.create_new"
 			(click)="createNew()"
+			*ngIf="canCreate"
 		>
 		</hyr-button>
 	</div>
@@ -35,7 +36,8 @@
 					[id]="item._id"
 					(delete)="onDelete(item)"
 					(edit)="onEdit(item)"
-					[canEdit]="item[type + '_enabled']"
+					[canDelete]="canDelete"
+					[canEdit]="item[type + '_enabled'] && canUpdate"
 					[deleted]="!item[type + '_enabled']"
 				></hyr-list-card>
 			</div>
@@ -65,7 +67,8 @@
 							[id]="item._id"
 							(delete)="onDelete(item)"
 							(edit)="onEdit(item)"
-							[canEdit]="item[type + '_enabled']"
+							[canDelete]="canDelete"
+							[canEdit]="item[type + '_enabled'] && canUpdate"
 							[deleted]="!item[type + '_enabled']"
 							class="d-flex flex-grow-1"
 						></hyr-list-card>
