@@ -44,6 +44,9 @@ export class UserDetailComponent implements OnInit {
 		type: 'email',
 		label: 'others.input.label.email',
 		validation: { required: true },
+		config: {
+			isReadOnly: false,
+		},
 	});
 	mobileNumber: InputBase<string> = new PhoneInput({
 		key: 'phone_number',
@@ -91,6 +94,9 @@ export class UserDetailComponent implements OnInit {
 			this.userService.getUserData(id).subscribe((result: User) => {
 				this.setUserData(result);
 			});
+			if (this.email.config) {
+				this.email.config.isReadOnly = true;
+			}
 		}
 	}
 
