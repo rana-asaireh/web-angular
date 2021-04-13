@@ -172,7 +172,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			label: 'functional_area',
 			classes: 'col-3 mt-3',
 			dropDownSearch: (event: any) => {
-				this.loadSectors(event.data.term);
+				this.loadFunctionalArea(event.data.term);
 			},
 			options: [],
 			validation: { required: true },
