@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, OnInit } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
@@ -30,6 +30,9 @@ export class PreviousEmployeeFormComponent implements OnInit, OnChanges {
 		value: '',
 		label: 'job_seeker.enter_your_id_number',
 		placeholder: 'job_seeker.enter_your_id_number',
+		validation: {
+			required: false,
+		},
 	});
 
 	constructor(private inputsGenerator: InputsGeneratorService) {}
@@ -38,10 +41,22 @@ export class PreviousEmployeeFormComponent implements OnInit, OnChanges {
 		this.initializeForm();
 	}
 
-	ngOnChanges(changes: SimpleChanges): void {
+	ngOnChanges(): void {
 		// prefilled the value
-		if (changes.sectionFormData?.currentValue && this.previousEmployeeControl) {
-			this.previousEmployeeControl.patchValue(changes.sectionFormData?.currentValue[0]?.value);
+		if (this.getFieldValue('ex_employee') && this.previousEmployeeControl && this.employeeIdControl) {
+			this.previousEmployeeControl.patchValue(this.getFieldValue('ex_employee'));
+			this.employeeIdControl.patchValue(this.getFieldValue('employee_id'));
+		} else {
+			// set default value if no already filled value
+			setTimeout(() => {
+				this.previousEmployeeControl.patchValue(false);
+			});
+		}
+	}
+
+	radioUpdated($event: any): void {
+		if (this.employeeId.validation) {
+			this.employeeId.validation.required = $event.value;
 		}
 	}
 
@@ -49,8 +64,21 @@ export class PreviousEmployeeFormComponent implements OnInit, OnChanges {
 		return this.formGroup.get('ex_employee') as FormControl;
 	}
 
+	get employeeIdControl(): FormControl {
+		return this.formGroup.get('employee_id') as FormControl;
+	}
+
 	initializeForm(): void {
 		this.formGroup.addControl('ex_employee', this.inputsGenerator.generateFormControl(this.previousEmployee));
 		this.formGroup.addControl('employee_id', this.inputsGenerator.generateFormControl(this.employeeId));
+	}
+
+	getFieldValue(fieldName: string): any {
+		const fieldData = this.sectionFormData.filter((field: any) => field.name === fieldName);
+
+		if (fieldData) {
+			return fieldData[0]?.value;
+		}
+		return '';
 	}
 }

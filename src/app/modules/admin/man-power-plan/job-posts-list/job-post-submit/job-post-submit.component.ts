@@ -22,6 +22,7 @@ import { TranslateService } from '@ngx-translate/core';
 export class JobPostSubmitComponent implements OnInit {
 	@Input() id = '';
 	@Input() formInitialValue: any = null;
+	@Input() isEdit = false;
 	@Output() fullDetailsOpened: EventEmitter<any> = new EventEmitter();
 	isFullDetails = false;
 	form: FormGroup = new FormGroup({});
@@ -46,7 +47,7 @@ export class JobPostSubmitComponent implements OnInit {
 	loadData(): void {
 		combineLatest([
 			this.orgStructureService.getCurrentUserOrgStructures(),
-			this.orgStructureUnitsService.getAdmins(1000),
+			this.orgStructureUnitsService.getAdmins('active', 1000),
 		]).subscribe(([currentUserOrgStructures, admins]) => {
 			this.orgStructureList = currentUserOrgStructures;
 			this.admins = admins;
@@ -65,6 +66,13 @@ export class JobPostSubmitComponent implements OnInit {
 	closeModal(): void {
 		this.form.markAllAsTouched();
 		if (this.form.valid) {
+			if (!this.startAndExpiryDatesValid()) {
+				this.toastService.show(this.translateService.instant('man_power_plan.start_expiry_dates_validation'), {
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+				return;
+			}
 			const formData = this.form.value;
 			const levelsApprovers: UnitApprover[] = [];
 			const orgStructure = this.orgStructureList?.find(org => {
@@ -105,6 +113,18 @@ export class JobPostSubmitComponent implements OnInit {
 				}
 			}
 		}
+	}
+
+	startAndExpiryDatesValid(): boolean {
+		if (!this.form.controls.jobStartDate || !this.form.controls.jobExpiryDate) {
+			return true;
+		}
+		const startDateValue = this.form.controls.jobStartDate.value;
+		const expiryDateValue = this.form.controls.jobExpiryDate.value;
+		return (
+			new Date(startDateValue.year, startDateValue.month, startDateValue.day) <
+			new Date(expiryDateValue.year, expiryDateValue.month, expiryDateValue.day)
+		);
 	}
 
 	createWithFullDetails(formData: any, levelsApprovers: UnitApprover[], hiringManagers: any[]): void {

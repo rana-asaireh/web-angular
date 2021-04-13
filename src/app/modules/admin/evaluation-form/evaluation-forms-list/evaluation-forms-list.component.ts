@@ -9,6 +9,7 @@ import { ALERT_TYPES } from '@shared/components/alert/alert.component';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { EvaluationFormService } from '../service/evaluation-form.service';
+import { FilterStatusOptions } from '@shared/models/user.model';
 
 @Component({
 	selector: 'hyr-evaluation-forms-list',
@@ -36,8 +37,13 @@ export class EvaluationFormsListComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.loading = true;
+		this.getEvaluationFormsList();
+	}
+
+	getEvaluationFormsList(): void {
 		this.evaluationForms.getAll({}).subscribe(
 			(forms: EvaluationForms) => {
+				this.setPagination(1, forms.totalDocs, forms.limit);
 				this.loading = false;
 				this.loaded = true;
 				this.forms = forms;
@@ -51,6 +57,7 @@ export class EvaluationFormsListComponent implements OnInit {
 			},
 		);
 	}
+
 	setPagination(page: number, collectionSize: number, pageSize: number): void {
 		if (this.pagination) {
 			this.pagination.page = page;
@@ -60,16 +67,14 @@ export class EvaluationFormsListComponent implements OnInit {
 			this.pagination = getPaginationInitials();
 		}
 	}
-	onDelete(form: EvaluationForm): void {
-		this.deleteModal(form);
-	}
 	onEdit(id: string): void {
 		this.router.navigate([`admin/evaluation-form/update/${id}`]);
 	}
-	submitSearch({ query }: any): void {
+	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
 		this.loading = true;
-		this.searchQuery.name = query;
-		this.evaluationForms.getAll({ name: query }).subscribe((res: EvaluationForms) => {
+		this.searchQuery.query = $event.query;
+		this.searchQuery.status = $event.filter;
+		this.evaluationForms.getAll({ name: $event.query, status: $event.filter }).subscribe((res: EvaluationForms) => {
 			this.setPagination(1, res.totalDocs, res.limit);
 			this.forms = res;
 			this.noResultsFound = !this.forms.docs.length;
@@ -101,7 +106,7 @@ export class EvaluationFormsListComponent implements OnInit {
 			.then(result => {
 				if (result) {
 					this.loading = true;
-					this.evaluationForms.delete(form._id).subscribe(
+					this.evaluationForms.delete(form._id, form.deleted || false).subscribe(
 						() => {
 							this.alertMessage = this.translateService.instant(
 								'settings.evaluation_form.delete_form_success',

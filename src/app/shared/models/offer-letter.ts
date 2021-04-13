@@ -5,6 +5,7 @@ export interface OfferLetterVariables {
 }
 
 export interface OfferLetter {
+	deleted: boolean;
 	_id: string;
 	name: string;
 	content: string;

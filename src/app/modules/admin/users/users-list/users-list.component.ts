@@ -10,6 +10,7 @@ import { ADMIN_ROLES, getPaginationInitials } from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
 import { ActivatedRoute } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
+import { FormGroup } from '@angular/forms';
 @Component({
 	selector: 'hyr-users-list',
 	templateUrl: './users-list.component.html',
@@ -31,6 +32,7 @@ export class UsersListComponent implements OnInit {
 	};
 	loaded = false;
 	noResultsFound = false;
+	form: FormGroup = new FormGroup({});
 
 	constructor(
 		private usersService: UsersService,
@@ -67,7 +69,8 @@ export class UsersListComponent implements OnInit {
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_DELETE);
 		this.canEdit = this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_UPDATE);
 	}
-	async deleteModal(user: User): Promise<void> {
+
+	deleteModal(user: User, isRestore: boolean): void {
 		const name = user.first_name + ' ' + user.last_name;
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 		if (user.deleted) {
@@ -86,10 +89,17 @@ export class UsersListComponent implements OnInit {
 					this.loading = true;
 					this.usersService.deleteUser(user._id, user.deleted).subscribe(
 						() => {
-							this.alertMessage = this.translateService.instant(
-								'settings.admin.users.deleted_user_success_body',
-								{ user: name },
-							);
+							if (isRestore) {
+								this.alertMessage = this.translateService.instant(
+									'settings.admin.users.restored_user_success_body',
+									{ user: name },
+								);
+							} else {
+								this.alertMessage = this.translateService.instant(
+									'settings.admin.users.deleted_user_success_body',
+									{ user: name },
+								);
+							}
 						},
 						(error: HttpErrorResponse) => {
 							this.loading = false;
@@ -97,6 +107,8 @@ export class UsersListComponent implements OnInit {
 							this.alertMessage = error.error?.errors[0]?.msg;
 						},
 						() => {
+							// set search bar filter to active
+							this.form.controls.filter.setValue('active');
 							this.usersService.getUsersList({ page: 1 }).subscribe((res: UsersList) => {
 								this.setPagination(1, res.totalDocs, res.limit);
 								this.usersList = res;
@@ -118,7 +130,12 @@ export class UsersListComponent implements OnInit {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
 		this.loading = true;
 		this.usersService
-			.getUsersList({ page: event, email: this.searchQuery.query, status: this.searchQuery.status })
+			.getUsersList({
+				page: event,
+				name: this.searchQuery.query,
+				email: this.searchQuery.query,
+				status: this.searchQuery.status,
+			})
 			.subscribe((res: UsersList) => {
 				this.usersList = res;
 				this.loading = false;
@@ -128,11 +145,13 @@ export class UsersListComponent implements OnInit {
 		this.searchQuery.query = $event.query;
 		this.searchQuery.status = $event.filter;
 		this.searchLoading = true;
-		this.usersService.getUsersList({ email: $event.query, status: $event.filter }).subscribe((res: UsersList) => {
-			this.setPagination(1, res.totalDocs, res.limit);
-			this.usersList = res;
-			this.noResultsFound = !!(this.usersList.docs && !this.usersList.docs.length);
-			this.searchLoading = false;
-		});
+		this.usersService
+			.getUsersList({ name: $event.query, email: $event.query, status: $event.filter })
+			.subscribe((res: UsersList) => {
+				this.setPagination(1, res.totalDocs, res.limit);
+				this.usersList = res;
+				this.noResultsFound = !!(this.usersList.docs && !this.usersList.docs.length);
+				this.searchLoading = false;
+			});
 	}
 }

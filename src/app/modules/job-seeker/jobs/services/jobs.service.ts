@@ -1,0 +1,48 @@
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { apiPaths } from '@shared/api-paths';
+import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
+
+@Injectable({
+	providedIn: 'root',
+})
+export class JobsService {
+	constructor(private http: HttpClient) {}
+
+	getMyJobs(jobSeekerId: string): Observable<any> {
+		return this.http.get(`${apiPaths.jobSeeker.getJobs.replace('{jobSeekerId}', jobSeekerId)}`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	getTeamFeeds(applicationId: string): Observable<any> {
+		return this.http
+			.get(`${apiPaths.admin.talentAcquisition.teamFeeds.replace('{applicationId}', applicationId)}`)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	getInterview(jobPostId: string, jobApplicationId: string): Observable<any> {
+		return this.http
+			.get(`${apiPaths.jobSeeker.interview}?job_post=${jobPostId}&job_application=${jobApplicationId}`)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	acceptOrRejectInterview(interviewId: string, body: any): Observable<any> {
+		return this.http.put(`${apiPaths.jobSeeker.interviewAction.replace('{id}', interviewId)}`, body).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+}

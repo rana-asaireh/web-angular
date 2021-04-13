@@ -97,7 +97,7 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 		// get inner inputs total weight
 		this.criterias.controls.forEach((weight: FormGroup) => {
 			if (weight?.controls?.weight?.value) {
-				this.innerCriteriasWeights += parseInt(weight?.controls?.weight?.value, 10);
+				this.innerCriteriasWeights += Number(weight?.controls?.weight?.value);
 			}
 		});
 	}
@@ -108,7 +108,7 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 
 		// validate and correct the input
 		if (this.innerCriteriasWeights > 100) {
-			event.control.patchValue(100 - (this.innerCriteriasWeights - parseInt(event.control.value, 10)));
+			event.control.patchValue(100 - (this.innerCriteriasWeights - Number(event.control.value)));
 		}
 	}
 
