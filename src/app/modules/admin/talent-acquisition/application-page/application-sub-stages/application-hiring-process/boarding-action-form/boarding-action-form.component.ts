@@ -86,8 +86,6 @@ export class BoardingActionFormComponent implements OnInit {
 			this.formGroup.addControl(item.name, this.fb.array([]));
 			this.generateFormGroup(item.name, item.checklist);
 		});
-
-		console.log(this.formGroup);
 	}
 
 	// get list form array
@@ -98,7 +96,6 @@ export class BoardingActionFormComponent implements OnInit {
 	generateFormGroup(name: string, checklist: any): any {
 		if (checklist.type === 'checkbox') {
 			checklist.map((forGroupItem: any) => {
-				console.log(this.categoryListArrayForm(name).controls);
 				this.categoryListArrayForm(name).controls.push(
 					new FormGroup({
 						[forGroupItem.name]: this.inputsGenerator.generateFormControl(this.checkbox),

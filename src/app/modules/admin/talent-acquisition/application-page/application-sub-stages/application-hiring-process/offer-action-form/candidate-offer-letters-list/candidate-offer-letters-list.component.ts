@@ -13,13 +13,13 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 	constructor(public modalService: NgbModal, private translateService: TranslateService) {}
 
 	@Output() offerShared = new EventEmitter<any>();
-	@Input() ApplicationOffers!: ApplicationOffer[];
+	@Input() applicationOffers!: ApplicationOffer[];
 	selectedOfferId = '';
 
 	ngOnInit(): void {}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		this.ApplicationOffers = changes.ApplicationOffers.currentValue;
+		this.applicationOffers = changes.applicationOffers.currentValue;
 	}
 
 	showShareOfferModal(offerId: string): void {
@@ -39,8 +39,6 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 	}
 
 	shareOfferLetter(): void {
-		console.log(this.selectedOfferId);
-		console.log('shareOfferLetter');
 		this.offerShared.emit(this.selectedOfferId);
 	}
 }

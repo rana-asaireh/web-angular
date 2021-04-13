@@ -18,7 +18,7 @@ export class OfferActionFormComponent implements OnInit {
 	) {}
 
 	@Input() applicationId = '';
-	ApplicationOffers: ApplicationOffer[] = [];
+	applicationOffers: ApplicationOffer[] = [];
 
 	ngOnInit(): void {
 		this.getApplicationOffers();
@@ -43,7 +43,7 @@ export class OfferActionFormComponent implements OnInit {
 	getApplicationOffers(): void {
 		if (this.applicationId) {
 			this.applicationDetailService.getApplicationOffers(this.applicationId).subscribe((data: any) => {
-				this.ApplicationOffers = data;
+				this.applicationOffers = data;
 			});
 		}
 	}
