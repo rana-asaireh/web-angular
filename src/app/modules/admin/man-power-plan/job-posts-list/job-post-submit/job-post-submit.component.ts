@@ -13,6 +13,8 @@ import { combineLatest } from 'rxjs';
 import { OrgStructureUnitsService } from '../../../org-structure/org-structure-units/services/org-structure-units.service';
 import { User } from '@shared/models/user.model';
 import { TranslateService } from '@ngx-translate/core';
+import { SalaryScaleService } from '../../../offer-settings/salary-scale/service/salary-scale.service';
+import { ScaleLevel } from '@shared/models/salary-scale';
 
 @Component({
 	selector: 'hyr-job-post-submit',
@@ -31,6 +33,7 @@ export class JobPostSubmitComponent implements OnInit {
 	loading = false;
 	admins: AdminsList | null = null;
 	recruitersList: AdminsList | null = null;
+	salaryScaleLevels: ScaleLevel[] = [];
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -39,6 +42,7 @@ export class JobPostSubmitComponent implements OnInit {
 		private jobPostSubmitService: JobPostSubmitService,
 		private orgStructureService: OrgStructureService,
 		private orgStructureUnitsService: OrgStructureUnitsService,
+		private salaryScaleService: SalaryScaleService,
 		private translateService: TranslateService,
 	) {}
 
@@ -61,8 +65,20 @@ export class JobPostSubmitComponent implements OnInit {
 				this.jobPostSubmitService.getJobPost(this.id).subscribe(response => {
 					this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(response);
 				});
+
+				// here we need to load salary scale levels
+				this.getSalaryScalesLevels();
 			}
 		});
+	}
+
+	getSalaryScalesLevels(): void {
+		this.salaryScaleService.getSalaryScaleLevels().subscribe(
+			(data: ScaleLevel[]) => {
+				this.salaryScaleLevels = data;
+			},
+			() => {},
+		);
 	}
 
 	closeModal(): void {

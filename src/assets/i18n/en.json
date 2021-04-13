@@ -835,7 +835,8 @@
 		"close_job_post_confirmation": "Are you sure you want to close this job post?",
 		"open_job_post_confirmation": "Are you sure you want to open this job post?",
 		"save_and_request_job": "Save and request job",
-		"request_successfully": "Request successfully"
+		"request_successfully": "Request successfully",
+		"salary_scale_structure": "Salary scale structure"
 	},
 	"talent_acquisition": {
 		"location": "Location",
