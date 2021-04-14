@@ -24,6 +24,7 @@
 			(textBoxUpdated)="textBoxUpdated.emit($event)"
 			(checkboxUpdated)="checkboxUpdated.emit($event)"
 			[ngClass]="(field && field.children && field.children[index].classes) || ''"
+			[datepickerDisabled]="(field && field.disabled) || false"
 		>
 		</hyr-form-input>
 	</div>
