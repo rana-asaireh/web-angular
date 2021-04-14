@@ -19,6 +19,7 @@
 			{{ 'man_power_plan.vacancy_details' | translate }}
 			<div>
 				<hyr-button
+					*ngIf="showDeleteButton"
 					type="button"
 					classes="p-1 m-1 text-body border-body"
 					icon="delete"
