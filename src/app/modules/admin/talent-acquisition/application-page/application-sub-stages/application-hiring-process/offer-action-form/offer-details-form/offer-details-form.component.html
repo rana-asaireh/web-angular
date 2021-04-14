@@ -1,0 +1,41 @@
+<form (ngSubmit)="onSubmit()" [formGroup]="formGroup" class="h-100 pb-4 border-bottom">
+	<div class="row no-gutters justify-content-between h-100">
+		<div class="col-12 col-md-4 col-lg-3 py-3 border-right">
+			<div class="mx-3">
+				<h5 class="pb-3 border-bottom fs-16">{{ 'talent_acquisition.offer_details' | translate }}</h5>
+				<hyr-form-input [input]="offerLetters" [form]="formGroup"></hyr-form-input>
+				<div class="mt-3 font-weight-bold border-top pt-3">
+					<h5 class="fs-16">{{ 'talent_acquisition.offer_information' | translate }}</h5>
+					<hyr-form-input [input]="function" [form]="formGroup"></hyr-form-input>
+					<hyr-form-input [input]="subFunction" [form]="formGroup"></hyr-form-input>
+					<hyr-form-input [input]="grade" [form]="formGroup"></hyr-form-input>
+					<hyr-form-input [input]="level" [form]="formGroup"></hyr-form-input>
+				</div>
+				<div class="mt-3 mb-2">
+					<h6>{{ 'talent_acquisition.internal_benchmark' | translate }}</h6>
+					<span>2700 - 4500</span>
+				</div>
+				<div class="pb-4 border-bottom">
+					<h6>{{ 'talent_acquisition.salary_structure' | translate }}</h6>
+					<span>2700 - 4900</span>
+				</div>
+
+				<hyr-button
+					label="talent_acquisition.generate"
+					classes="btn-primary mt-3 px-3 w-100"
+					[disabled]="!editorContent && formGroup.invalid"
+				>
+				</hyr-button>
+			</div>
+		</div>
+		<div class="col-12 col-md-8 col-lg-9 pt-3">
+			<div class="d-flex justify-content-end mt-2 px-4">
+				<hyr-logo></hyr-logo>
+			</div>
+			<h4 class="text-center my-5 mx-2 fs-20">{{ 'talent_acquisition.offer_letter' | translate }}</h4>
+			<div class="mb-5 mx-4 height-md">
+				<hyr-editor (changed)="editorInputChanged($event)" [editorData]="editorContent"></hyr-editor>
+			</div>
+		</div>
+	</div>
+</form>
