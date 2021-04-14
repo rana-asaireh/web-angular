@@ -598,7 +598,9 @@
 		"accept_interview_confirmation_title": "Accept Interview",
 		"accept_interview_confirmation_body": "Are you sure you want to accept this interview?",
 		"select_time_slot": "Select your preferred time slot",
-		"selected_time_slot": "Selected time slot"
+		"selected_time_slot": "Selected time slot",
+		"upload_documents": "Upload Documents",
+		"files_uploaded_successfully": "Files uploaded successfully"
 	},
 	"others": {
 		"submit": "Submit",
@@ -639,7 +641,9 @@
 		"wednesday": "Wednesday",
 		"thursday": "Thursday",
 		"friday": "Friday",
-		"saturday": "Saturday"
+		"saturday": "Saturday",
+		"edit": "Edit",
+		"delete": "Delete"
 	},
 	"forget_password": {
 		"forget_password": "Forget Password",
@@ -816,7 +820,9 @@
 		"select_expiry_date": "Select Expiry Date",
 		"success": "Success",
 		"add_vacancy": "Add Vacancy",
-        "interviews": "Interviews",
+		"publish_job_post_confirmation_title": "Publish Job Post",
+		"publish_job_post_confirmation_body": "Are you sure you want to publish this job post?",
+		"interviews": "Interviews",
 		"create_successful": "Job created successfully",
 		"start_expiry_dates_validation": "Job start date must be less then job expiry date",
 		"edit_budgeted_vacancy": "Edit Vacancy",
@@ -827,7 +833,10 @@
 		"put_on_hold_job_post_confirmation": "Are you sure you want to put this job post on hold?",
 		"cancel_job_post_confirmation": "Are you sure you want to cancel this job post?",
 		"close_job_post_confirmation": "Are you sure you want to close this job post?",
-		"open_job_post_confirmation": "Are you sure you want to open this job post?"
+		"open_job_post_confirmation": "Are you sure you want to open this job post?",
+		"save_and_request_job": "Save and request job",
+		"request_successfully": "Request successfully",
+		"salary_scale_structure": "Salary scale structure"
 	},
 	"talent_acquisition": {
 		"location": "Location",
