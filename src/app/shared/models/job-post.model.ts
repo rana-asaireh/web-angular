@@ -102,6 +102,7 @@ export interface JobPostField {
 		[key: string]: any;
 	};
 	values?: { value: any; label: string }[];
+	disabled?: boolean;
 }
 
 export interface OrgStructureUnit {

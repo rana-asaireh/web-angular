@@ -174,7 +174,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			label: 'functional_area',
 			classes: 'col-3 mt-3',
 			dropDownSearch: (event: any) => {
-				this.loadSectors(event.data.term);
+				this.loadFunctionalArea(event.data.term);
 			},
 			options: [],
 			validation: { required: true },
@@ -243,6 +243,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				{ classes: 'col-6', key: 'joiningDate', placeHolder: 'joining_date' },
 				{ classes: 'col-6 d-flex align-items-center', key: 'immediately' },
 			],
+			disabled: false,
 		},
 		{
 			classes: 'col-12 mt-3',
@@ -537,7 +538,13 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			});
 			if (this.formInitialValue.immediately) {
 				this.form.get('immediately')?.setValue(true);
-				this.form.controls.joiningDate.disable();
+				const joiningDate = this.extraDetailsFields.find(field => {
+					return field.groupLabel === 'joining_date';
+				});
+				if (joiningDate) {
+					joiningDate.disabled = true;
+					this.form.controls.joiningDate.disable();
+				}
 			}
 		}
 		if (changes.recruitersList?.currentValue) {
@@ -1029,8 +1036,10 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 	checkboxUpdated(event: any, field: JobPostField): void {
 		if (field.groupLabel === 'joining_date') {
 			if (event.control.value) {
+				field.disabled = true;
 				this.form.controls.joiningDate.disable();
 			} else {
+				field.disabled = false;
 				this.form.controls.joiningDate.enable();
 			}
 		}
