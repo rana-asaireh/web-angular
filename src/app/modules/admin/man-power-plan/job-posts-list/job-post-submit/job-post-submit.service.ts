@@ -130,7 +130,9 @@ export class JobPostSubmitService {
 				hiringManagersFormGroup[
 					this.getLevelControlName('orgStructureLevelHiringManagers', hiringManagerUnit?.level as Level)
 				] || [];
-			unitHiringManagers.push(hiringManager.admins[0]._id);
+			if (hiringManager.admins[0]?._id) {
+				unitHiringManagers.push(hiringManager.admins[0]._id);
+			}
 			hiringManagersFormGroup[
 				this.getLevelControlName('orgStructureLevelHiringManagers', hiringManagerUnit?.level as Level)
 			] = unitHiringManagers;
