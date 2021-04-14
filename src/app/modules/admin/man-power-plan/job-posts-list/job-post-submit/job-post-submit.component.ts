@@ -34,6 +34,7 @@ export class JobPostSubmitComponent implements OnInit {
 	admins: AdminsList | null = null;
 	recruitersList: AdminsList | null = null;
 	salaryScaleLevels: ScaleLevel[] = [];
+	salaryScaleLevelsCopy: ScaleLevel[] = [];
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -60,10 +61,11 @@ export class JobPostSubmitComponent implements OnInit {
 			this.orgStructureList = currentUserOrgStructures;
 			this.admins = admins;
 			this.recruitersList = { ...admins };
+			this.salaryScaleLevelsCopy = salaryScaleStructure;
 			// if id passed, then we are editing job post
 			if (this.id) {
-				this.isFullDetails = true;
 				this.salaryScaleLevels = salaryScaleStructure;
+				this.isFullDetails = true;
 				// here we need to load job post data
 				this.jobPostSubmitService.getJobPost(this.id).subscribe(response => {
 					this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(response);
@@ -212,6 +214,7 @@ export class JobPostSubmitComponent implements OnInit {
 	}
 
 	seeFullDetails(): void {
+		this.salaryScaleLevels = this.salaryScaleLevelsCopy;
 		// here we need to save the data already entered and bring it up on the full form\
 		this.isFullDetails = true;
 		this.fullDetailsOpened.emit(true);
