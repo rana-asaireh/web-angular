@@ -122,36 +122,39 @@ export class UserDetailComponent implements OnInit {
 	}
 
 	onSubmit = async () => {
-		this.alertMessage = '';
-		this.formData = this.form.value;
-		if (this.action === 'create') {
-			this.loading = true;
-			this.userService.createUser(this.formData).subscribe(
-				() => {
-					this.router.navigate(['/admin/users'], {
-						queryParams: { status: 'success', action: 'user_created_success' },
-					});
-				},
-				(error: HttpErrorResponse) => {
-					this.loading = false;
-					this.errors = error.error?.errors;
-				},
-			);
-		} else if (this.action === 'edit') {
-			this.loading = true;
-			this.userService.updateUser(this.userId, this.formData).subscribe(
-				(result: User) => {
-					this.alertType = ALERT_TYPES.SUCCESS;
-					this.alertMessage = 'settings.admin.users.create.user_updated_success';
-					this.loading = false;
-					this.setUserData(result);
-				},
-				(error: HttpErrorResponse) => {
-					this.loading = false;
-					this.alertType = ALERT_TYPES.ERROR;
-					this.alertMessage = error.error?.errors[0]?.msg;
-				},
-			);
+		this.form.markAllAsTouched();
+		if (this.form.valid) {
+			this.alertMessage = '';
+			this.formData = this.form.value;
+			if (this.action === 'create') {
+				this.loading = true;
+				this.userService.createUser(this.formData).subscribe(
+					() => {
+						this.router.navigate(['/admin/users'], {
+							queryParams: { status: 'success', action: 'user_created_success' },
+						});
+					},
+					(error: HttpErrorResponse) => {
+						this.loading = false;
+						this.errors = error.error?.errors;
+					},
+				);
+			} else if (this.action === 'edit') {
+				this.loading = true;
+				this.userService.updateUser(this.userId, this.formData).subscribe(
+					(result: User) => {
+						this.alertType = ALERT_TYPES.SUCCESS;
+						this.alertMessage = 'settings.admin.users.create.user_updated_success';
+						this.loading = false;
+						this.setUserData(result);
+					},
+					(error: HttpErrorResponse) => {
+						this.loading = false;
+						this.alertType = ALERT_TYPES.ERROR;
+						this.alertMessage = error.error?.errors[0]?.msg;
+					},
+				);
+			}
 		}
 	};
 
