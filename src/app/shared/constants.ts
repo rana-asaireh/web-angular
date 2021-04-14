@@ -222,3 +222,19 @@ export const DAYS_OF_WEEK = [
 	'others.friday',
 	'others.saturday',
 ];
+
+export const JOB_POST_ITEM_ACTIONS = {
+	CREATE_JOB: 'create_job',
+	REQUEST_JOB: 'request_job',
+	RE_REQUEST_JOB: 're_request_job',
+	DELETE_JOB: 'delete_job',
+	MODIFY_JOB: 'modify_job',
+	DETAILS: 'details',
+	PUT_ON_HOLD: 'put_on_hold',
+	CANCEL_JOB: 'cancel_job',
+	CLOSE_JOB: 'close_job',
+	RE_OPEN_JOB: 're_open_job',
+	PUBLISH_JOB: 'publish_job',
+	APPROVE_JOB: 'approve_job',
+	REJECT_JOB: 'reject_job',
+};

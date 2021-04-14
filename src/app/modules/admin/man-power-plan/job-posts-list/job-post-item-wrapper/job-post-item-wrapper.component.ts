@@ -9,6 +9,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { TranslateService } from '@ngx-translate/core';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { Observable, Subscription } from 'rxjs';
+import { EditJobPostEvent } from '@shared/models/job-post-item.model';
 import { JobPost, Status } from '@shared/models/job-post-item.model';
 import { yearMonthDay } from '@shared/utilities/dates';
 
@@ -24,7 +25,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	@Input() userOrgStructures: OrgStructure[] = [];
 	@Input() websiteSettings: any;
 	@Output() addBudgetedVacanciesClicked = new EventEmitter<any>();
-	@Output() editJobPostItem: EventEmitter<JobPost> = new EventEmitter();
+	@Output() editJobPostItem: EventEmitter<EditJobPostEvent> = new EventEmitter();
 	@Output() deleteJobPostItem: EventEmitter<JobPost> = new EventEmitter();
 
 	private reloadSubscription: Subscription | undefined;
@@ -122,10 +123,11 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		if (this.type === 'budgeted_vacancies') {
 			this.params.unshift({ name: 'planned', value: true });
 		} else if (!this.received) {
-			this.params.unshift({ name: 'requested', value: true });
+			this.params.unshift({ name: 'sent', value: true });
 		} else {
 			this.params.unshift({ name: 'received', value: true });
 		}
+		this.params.unshift({ name: 'sort', value: 'created_at:-1' });
 		this.jobPostListService
 			.getJobPosts({ page: this.pagination.page, params: this.params })
 			.subscribe((data: any) => {
