@@ -108,6 +108,7 @@ export const ADMIN_ROLES = {
 	JOB_POST_CREATE: 'jobPost_create',
 	JOB_POST_UPDATE: 'jobPost_update',
 	JOB_POST_DELETE: 'jobPost_delete',
+	PERMISSIONS_LIST: 'permissions_list',
 };
 
 export function getPaginationInitials(): Pagination {

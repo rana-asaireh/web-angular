@@ -28,6 +28,7 @@ export class PermissionsListComponent implements OnInit {
 	active = 0;
 	controls: any;
 	forms: any = {};
+
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,

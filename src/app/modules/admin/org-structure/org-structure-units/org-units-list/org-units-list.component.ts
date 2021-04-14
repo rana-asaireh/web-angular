@@ -4,12 +4,13 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { combineLatest } from 'rxjs';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { ADMIN_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Level, OrgStructure, Unit } from '@shared/models/org-structure';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { OrgStructureService } from '../../service/org-structure.service';
 import { OrgUnitSubmitComponent } from '../org-unit-submit/org-unit-submit.component';
 import { OrgStructureUnitsService } from '../services/org-structure-units.service';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-org-units-list',
@@ -22,6 +23,9 @@ export class OrgUnitsListComponent implements OnInit {
 	orgStructureId = '';
 	orgStructure: OrgStructure | null = null;
 	loading = false;
+	canCreate = false;
+	canUpdate = false;
+	canDelete = false;
 
 	constructor(
 		private orgUnitsList: OrgStructureUnitsService,
@@ -30,6 +34,7 @@ export class OrgUnitsListComponent implements OnInit {
 		private toastService: ToastService,
 		private modalService: NgbModal,
 		private route: ActivatedRoute,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -42,7 +47,16 @@ export class OrgUnitsListComponent implements OnInit {
 			this.orgStructure = orgStructure;
 			this.levels = orgStructure.levels;
 		});
+
+		this.initRoles();
 	}
+
+	initRoles(): void {
+		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.ORG_STRUCTURE_CREATE);
+		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.ORG_STRUCTURE_UPDATE);
+		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.ORG_STRUCTURE_DELETE);
+	}
+
 	openCreateOrgUnitPopup(): void {
 		const modalReference = this.modalService.open(OrgUnitSubmitComponent, { ariaLabelledBy: 'modal-basic-title' });
 		modalReference.componentInstance.organization = this.orgStructure;
