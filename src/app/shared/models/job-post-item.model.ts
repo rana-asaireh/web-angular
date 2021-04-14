@@ -1,6 +1,7 @@
 import { Admin } from './admin.model';
 import { Unit } from './org-structure';
 import { ExtraDetails } from './job-post.model';
+import { Approver } from '@shared/models/approver.model';
 
 export interface Recruiter {
 	roles: string[];
@@ -24,12 +25,6 @@ export interface JobPostOrgStructure {
 	_id: string;
 	org_structure: string;
 	unit: string;
-}
-
-export interface Approver {
-	admins: Admin[];
-	_id: string;
-	unit_id: string;
 }
 
 export interface JobPostHiringManager {
@@ -81,4 +76,9 @@ export interface JobPost {
 	job_post_number: number;
 	__v: number;
 	latest_status: StatusHistory;
+}
+
+export interface EditJobPostEvent {
+	jobPost: JobPost;
+	requestJob?: boolean;
 }

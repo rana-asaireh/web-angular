@@ -132,8 +132,14 @@ export class PublishedPostItemComponent implements OnInit {
 		});
 	}
 
+	showDetails(): void {
+		this.router.navigate(['admin/man-power-plan/details', { jobPostId: this.jobPost._id }]);
+	}
+
 	performAction(action: any): void {
-		if (action.key === 're_open_job') {
+		if (action.key === 'details') {
+			this.showDetails();
+		} else if (action.key === 're_open_job') {
 			this.openExpiryDateModal(action);
 		} else {
 			this.openConfirmation(action);

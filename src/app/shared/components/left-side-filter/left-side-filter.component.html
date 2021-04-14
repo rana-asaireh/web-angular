@@ -5,11 +5,7 @@
 		</div>
 
 		<ngb-accordion #a="ngbAccordion" [activeIds]="expandedSections" [destroyOnHide]="false">
-			<ngb-panel
-				id="panel-{{ i + 1 }}"
-				*ngFor="let section of sections; index as i; trackBy: tracker"
-				[ngSwitch]="section.type"
-			>
+			<ngb-panel id="panel-{{ i + 1 }}" *ngFor="let section of sections; index as i" [ngSwitch]="section.type">
 				<ng-template ngbPanelHeader let-opened="opened">
 					<button
 						class="text-headings text-capitalize font-weight-bold d-flex align-items-center justify-content-between w-100 border-0"

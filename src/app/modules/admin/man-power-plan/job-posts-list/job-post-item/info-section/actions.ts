@@ -1,53 +1,57 @@
+import { JOB_POST_ITEM_ACTIONS } from '@shared/constants';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 export class Actions {
 	allActions = [
-		{ key: 'create_job', roles: ['hiring_manager'] },
+		{ key: JOB_POST_ITEM_ACTIONS.CREATE_JOB, roles: ['hiring_manager'] },
 		{
-			key: 'request_job',
+			key: JOB_POST_ITEM_ACTIONS.REQUEST_JOB,
 			label: 'man_power_plan.request_job',
 			roles: ['hiring_manager', 'recruiter'],
 			confirmationLabel: 'man_power_plan.request_job_post_confirmation',
 		},
 		{
-			key: 're_request_job',
+			key: JOB_POST_ITEM_ACTIONS.RE_REQUEST_JOB,
 			label: 'man_power_plan.request_again',
 			roles: ['hiring_manager', 'recruiter'],
 			confirmationLabel: 'man_power_plan.re_request_job_post_confirmation',
 		},
-		{ key: 'delete_job', roles: ['hiring_manager'] },
-		{ key: 'modify_job', roles: ['hiring_manager'] },
+		{ key: JOB_POST_ITEM_ACTIONS.DELETE_JOB, roles: ['hiring_manager'] },
+		{ key: JOB_POST_ITEM_ACTIONS.MODIFY_JOB, roles: ['hiring_manager'] },
 		{
-			key: 'details',
+			key: JOB_POST_ITEM_ACTIONS.DETAILS,
 			label: 'man_power_plan.details',
 			roles: ['hiring_manager', 'recruiter'],
 		},
 		{
-			key: 'put_on_hold',
+			key: JOB_POST_ITEM_ACTIONS.PUT_ON_HOLD,
 			label: 'man_power_plan.put_on_hold',
 			roles: ['hiring_manager'],
 			confirmationLabel: 'man_power_plan.put_on_hold_job_post_confirmation',
+			icon: 'block',
 		},
 		{
-			key: 'cancel_job',
+			key: JOB_POST_ITEM_ACTIONS.CANCEL_JOB,
 			label: 'man_power_plan.cancel_job',
 			roles: ['hiring_manager'],
 			confirmationLabel: 'man_power_plan.cancel_job_post_confirmation',
+			icon: 'remove',
 		},
 		{
-			key: 'close_job',
+			key: JOB_POST_ITEM_ACTIONS.CLOSE_JOB,
 			label: 'man_power_plan.close_job',
 			roles: ['hiring_manager'],
 			confirmationLabel: 'man_power_plan.close_job_post_confirmation',
+			icon: 'close',
 		},
 		{
-			key: 're_open_job',
+			key: JOB_POST_ITEM_ACTIONS.RE_OPEN_JOB,
 			label: 'man_power_plan.open_job',
 			roles: ['hiring_manager'],
 			confirmationLabel: 'man_power_plan.open_job_post_confirmation',
 		},
 		{
-			key: 'publish_job',
+			key: JOB_POST_ITEM_ACTIONS.PUBLISH_JOB,
 			label: 'man_power_plan.publish_job',
 			roles: ['recruiter'],
 			confirmationLabel: 'man_power_plan.publish_job_post_confirmation',
@@ -56,12 +60,12 @@ export class Actions {
 
 	receivedJobActionsArr = [
 		{
-			key: 'approve_job',
+			key: JOB_POST_ITEM_ACTIONS.APPROVE_JOB,
 			label: 'man_power_plan.approve_job',
 			roles: [],
 			confirmationLabel: 'man_power_plan.approve_job_post_confirmation',
 		},
-		{ key: 'reject_job', label: 'man_power_plan.reject_job', roles: [] },
+		{ key: JOB_POST_ITEM_ACTIONS.REJECT_JOB, label: 'man_power_plan.reject_job', roles: [] },
 	];
 
 	actions: any[] = [];
@@ -123,23 +127,30 @@ export class Actions {
 				return action.key === 'details';
 			});
 		} else if (status === 'Published - Active') {
-			// close, cancel, put on hold
+			// close, cancel, put on hold, details
 			filteredActions = this.actions.filter(action => {
-				return action.key === 'close_job' || action.key === 'cancel_job' || action.key === 'put_on_hold';
+				return (
+					action.key === 'close_job' ||
+					action.key === 'cancel_job' ||
+					action.key === 'put_on_hold' ||
+					action.key === 'details'
+				);
 			});
 		} else if (status === 'Published - Expired') {
-			// close, cancel, open
+			// close, cancel, open, details
 			filteredActions = this.actions.filter(action => {
-				return action.key === 'cancel_job' || action.key === 're_open_job';
+				return action.key === 'cancel_job' || action.key === 're_open_job' || action.key === 'details';
 			});
 		} else if (status === 'Published - On Hold') {
-			// cancel, open
+			// cancel, open, details
 			filteredActions = this.actions.filter(action => {
-				return action.key === 'cancel_job' || action.key === 're_open_job';
+				return action.key === 'cancel_job' || action.key === 're_open_job' || action.key === 'details';
 			});
 		} else if (status === 'Published - Cancelled') {
-			// no action is allowed
-			return [];
+			// details
+			filteredActions = this.actions.filter(action => {
+				return action.key === 'details';
+			});
 		} else {
 			// request
 			filteredActions = this.actions.filter(action => {
