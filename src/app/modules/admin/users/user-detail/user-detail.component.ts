@@ -72,16 +72,6 @@ export class UserDetailComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.userService.getRolesList().subscribe((result: any) => {
-			this.roles.options = result.docs.map((role: Role) => {
-				return {
-					id: role._id,
-					key: role._id,
-					value: role.name,
-				};
-			});
-			this.generateInputs();
-		});
 		const params = this.route.snapshot.paramMap;
 		const id = params ? params.get('id') : null;
 		this.userId = id || '';
@@ -89,9 +79,15 @@ export class UserDetailComponent implements OnInit {
 
 		if (id) {
 			this.userService.getUserData(id).subscribe((result: User) => {
+				this.setRolesOptions(result.roles);
 				this.setUserData(result);
 			});
+		} else {
+			this.userService.getRolesList().subscribe((result: any) => {
+				this.setRolesOptions(result.docs);
+			});
 		}
+		this.generateInputs();
 	}
 
 	generateInputs(): void {
@@ -108,15 +104,25 @@ export class UserDetailComponent implements OnInit {
 		return this.form.get('roles') as FormControl;
 	}
 
-	setUserData(user: User): void {
-		this.form.get('email')?.patchValue(user.email);
-		this.form.get('first_name')?.patchValue(user.first_name);
-		this.form.get('last_name')?.patchValue(user.last_name);
-		this.form.get('phone_number')?.patchValue(user.phone_number);
-		const roles = user.roles.map((role: Role) => {
-			return role._id;
+	setRolesOptions(roles: Role[]): void {
+		this.roles.options = roles.map((role: any) => {
+			return {
+				id: role._id,
+				key: role._id,
+				value: role.name,
+			};
 		});
-		this.selectedRoles?.patchValue(roles);
+	}
+
+	setUserData(user: User): void {
+		setTimeout(() => {
+			this.form.get('email')?.patchValue(user.email);
+			this.form.get('first_name')?.patchValue(user.first_name);
+			this.form.get('last_name')?.patchValue(user.last_name);
+			this.form.get('phone_number')?.patchValue(user.phone_number);
+			const roles = user.roles.map((role: Role) => role._id);
+			this.selectedRoles?.patchValue(roles);
+		}, 0);
 	}
 
 	onSubmit = async () => {
@@ -156,28 +162,27 @@ export class UserDetailComponent implements OnInit {
 	dropDownSearch(event: any): void {
 		this.userService.getRolesList(event?.data?.term).subscribe((result: any) => {
 			if (result.docs.length) {
-				// get dropdown options objects of the selected roles
+				// generate dropdown options object of the search result
+				const searchResultOptions: any[] = result.docs.map((role: any) => {
+					return {
+						id: role._id,
+						key: role._id,
+						value: role.name,
+					};
+				});
+
+				// get dropdown options objects of the selected roles that aren't existed in the search result options array
 				const selectedRolesOptions = this.roles.options?.filter(
-					(option: any) => this.selectedRoles.value.findIndex((roleId: string) => option.key === roleId) > -1,
+					(option: any) =>
+						this.selectedRoles.value.findIndex((roleId: string) => option.key === roleId) > -1 &&
+						searchResultOptions.findIndex((searchOption: any) => searchOption.key === option.key) === -1,
 				);
+
 				this.roles.options?.splice(
 					0,
 					this.roles.options?.length || 0,
-					...result.docs.map((role: any) => {
-						return {
-							id: role._id,
-							key: role._id,
-							value: role.name,
-						};
-					}),
+					...(selectedRolesOptions?.concat(...(searchResultOptions || [])) || []),
 				);
-				this.roles.options = [
-					...(this.roles.options || []),
-					// append distinct selected options to the new options
-					...(selectedRolesOptions?.filter(
-						item => this.roles.options?.findIndex(option => option.key === item.key) === -1,
-					) || []),
-				];
 			}
 		});
 	}
