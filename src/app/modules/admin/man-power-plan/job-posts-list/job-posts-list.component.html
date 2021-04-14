@@ -1,6 +1,10 @@
 <div class="d-flex flex-column">
 	<ul ngbNav #nav="ngbNav" class="border-bottom py-4 mb-3" [(activeId)]="activeTab" [destroyOnHide]="false">
-		<li ngbNavItem="budgeted_vacancies" (click)="changeTab('budgeted_vacancies')">
+		<li
+			ngbNavItem="budgeted_vacancies"
+			(click)="changeTab('budgeted_vacancies')"
+			*ngIf="isBudgetedVacanciesTabVisible"
+		>
 			<a ngbNavLink class="text-body">
 				{{ 'man_power_plan.budgeted_vacancies' | translate }}
 			</a>
@@ -18,7 +22,7 @@
 				></hyr-job-post-item-wrapper>
 			</ng-template>
 		</li>
-		<li ngbNavItem="job_requisitions" (click)="changeTab('job_requisitions')">
+		<li ngbNavItem="job_requisitions" (click)="changeTab('job_requisitions')" *ngIf="isJobRequisitionsTabVisible">
 			<a ngbNavLink class="text-body">
 				{{ 'man_power_plan.job_requisitions' | translate }}
 			</a>
@@ -33,7 +37,7 @@
 				></hyr-job-post-item-wrapper>
 			</ng-template>
 		</li>
-		<li ngbNavItem="published_jobs" (click)="changeTab('published_jobs')">
+		<li ngbNavItem="published_jobs" (click)="changeTab('published_jobs')" *ngIf="isPublishedJobsTabVisible">
 			<a ngbNavLink class="text-body">
 				{{ 'man_power_plan.published_jobs' | translate }}
 			</a>
@@ -46,7 +50,7 @@
 				></hyr-published-post-wrapper>
 			</ng-template>
 		</li>
-		<li ngbNavItem="interviews" (click)="changeTab('interviews')" *ngIf="isInterviewTabVisible()">
+		<li ngbNavItem="interviews" (click)="changeTab('interviews')" *ngIf="isInterviewTabVisible">
 			<a ngbNavLink class="text-body">
 				{{ 'man_power_plan.interviews' | translate }}
 			</a>
@@ -54,7 +58,7 @@
 				<hyr-scheduled-interviews></hyr-scheduled-interviews>
 			</ng-template>
 		</li>
-		<li ngbNavItem="shared" (click)="changeTab('shared')" *ngIf="isSharedTabVisible()">
+		<li ngbNavItem="shared" (click)="changeTab('shared')" *ngIf="isSharedTabVisible">
 			<a ngbNavLink class="text-body">
 				{{ 'talent_acquisition.shared' | translate }}
 			</a>
