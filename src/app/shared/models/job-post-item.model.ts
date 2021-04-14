@@ -77,3 +77,8 @@ export interface JobPost {
 	__v: number;
 	latest_status: StatusHistory;
 }
+
+export interface EditJobPostEvent {
+	jobPost: JobPost;
+	requestJob?: boolean;
+}
