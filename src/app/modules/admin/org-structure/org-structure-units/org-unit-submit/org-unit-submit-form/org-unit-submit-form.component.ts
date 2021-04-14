@@ -162,6 +162,9 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 				hiringManagers: this.unit?.hiring_managers,
 				approvers: this.unit?.approvers,
 			});
+			if (this.level?.config) {
+				this.level.config.isReadOnly = true;
+			}
 			this.onLevelChanged({ id: this.unit?.level });
 		}
 		if (changes.parentUintList && this.parentUintList?.length) {
