@@ -47,6 +47,7 @@
 }
 
 .material-icons {
+	color: var(--primary);
 	&:not(.minimal) {
 		width: 48px;
 		height: 48px;
