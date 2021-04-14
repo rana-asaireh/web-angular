@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { OrgStructureService } from '../service/org-structure.service';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { OrgStructure } from '@shared/models/org-structure';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -25,6 +25,7 @@ export class SubmitOrgStructureComponent implements OnInit {
 		private activatedRoute: ActivatedRoute,
 		private toastService: ToastService,
 		private translate: TranslateService,
+		private router: Router,
 	) {
 		this.orgItemId = this.activatedRoute.snapshot.paramMap.get('id');
 	}
@@ -60,6 +61,7 @@ export class SubmitOrgStructureComponent implements OnInit {
 						},
 					);
 					this.isLoading = false;
+					this.router.navigate(['admin/org-structure']);
 				},
 				_ => {
 					this.isLoading = false;
@@ -77,6 +79,7 @@ export class SubmitOrgStructureComponent implements OnInit {
 					);
 					this.isLoading = false;
 					this.orgItemDetails = data;
+					this.router.navigate(['admin/org-structure']);
 				},
 				_ => {
 					this.isLoading = false;
