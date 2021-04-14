@@ -200,7 +200,8 @@
 			"unit.you_can_select_multiple": "تستطيع اختيار متعدد",
 			"delete_unit_confirmation_body": "هل أنت متأكد أنك تريد حذف هذه الوحدة؟",
 			"unit.deleted_successfully": "تم حذف الوحدة بنجاح",
-			"delete_unit_confirmation_header": "حذف وحدة"
+			"delete_unit_confirmation_header": "حذف وحدة",
+			"at_least_one_level_required": "مطلوب مستوى واحد على الأقل"
 		},
 		"offer_settings": {
 			"create_new_offer_letter": "انشاء رسالة عرض جديدة",
