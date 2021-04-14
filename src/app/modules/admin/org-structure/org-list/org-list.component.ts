@@ -53,11 +53,7 @@ export class OrgListComponent implements OnInit {
 			.subscribe(
 				data => {
 					this.organizationList = data;
-					if (!this.organizationList.docs.length) {
-						this.noResultsFound = true;
-					} else {
-						this.noResultsFound = false;
-					}
+					this.noResultsFound = !this.organizationList.docs.length;
 					this.setPagination(this.pagination.page, data.totalDocs, data.limit);
 				},
 				() => {},
@@ -75,11 +71,7 @@ export class OrgListComponent implements OnInit {
 		this.orgStructureService.getAll({ name: query, status: filter }).subscribe(res => {
 			this.setPagination(1, res.totalDocs, res.limit);
 			this.organizationList = res;
-			if (!this.organizationList.docs.length) {
-				this.noResultsFound = true;
-			} else {
-				this.noResultsFound = false;
-			}
+			this.noResultsFound = !this.organizationList.docs.length;
 			this.loading = false;
 		});
 	}
