@@ -64,8 +64,6 @@ export class ListComponent implements OnInit {
 	}
 
 	initRoles(): void {
-		console.log(ADMIN_ROLES[this.rolePrefix + '_CREATE']);
-
 		if (this.rolePrefix) {
 			this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES[this.rolePrefix + '_CREATE']);
 			this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES[this.rolePrefix + '_UPDATE']);

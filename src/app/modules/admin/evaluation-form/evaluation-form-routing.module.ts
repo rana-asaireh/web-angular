@@ -7,9 +7,9 @@ import { ListGuard } from './guards/list.guard';
 
 const routes: Routes = [
 	{ path: '', component: EvaluationFormsListComponent, canActivate: [ListGuard] },
-	{ path: 'standard', component: StandardEvaluationComponent },
-	{ path: 'create', component: SubmitEvaluationComponent },
-	{ path: 'update/:id', component: SubmitEvaluationComponent },
+	{ path: 'standard', component: StandardEvaluationComponent, canActivate: [ListGuard] },
+	{ path: 'create', component: SubmitEvaluationComponent, canActivate: [ListGuard] },
+	{ path: 'update/:id', component: SubmitEvaluationComponent, canActivate: [ListGuard] },
 ];
 
 @NgModule({
