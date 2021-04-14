@@ -159,7 +159,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 				hiringManagers: this.unit?.hiring_managers,
 				approvers: this.unit?.approvers,
 			});
-			this.onLevelChanged({ id: this.unit?.level });
+			this.form.get('level')?.disable();
 		}
 		if (changes.parentUintList && this.parentUintList?.length) {
 			this.parent.options = this.mapUnitsToDropOptions(this.parentUintList);
