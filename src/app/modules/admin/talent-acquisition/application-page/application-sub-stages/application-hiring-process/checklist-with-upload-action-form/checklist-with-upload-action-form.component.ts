@@ -27,6 +27,7 @@ export class ChecklistWithUploadFormComponent implements OnInit {
 	actions: any;
 
 	ngOnInit(): void {
+		// TODO:: check why used pipe here
 		const actionsListPipe = new ActionsListPipe();
 		this.actions = actionsListPipe.transform(ACTIONS.CHECKLIST_WITH_UPLOAD, this.currentStage.actions);
 	}
