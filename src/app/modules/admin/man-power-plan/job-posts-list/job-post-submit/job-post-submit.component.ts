@@ -34,7 +34,7 @@ export class JobPostSubmitComponent implements OnInit {
 	admins: AdminsList | null = null;
 	recruitersList: AdminsList | null = null;
 	salaryScaleLevels: ScaleLevel[] = [];
-	salaryScaleLevelsCopy: import('d:/Bloovo/repos/master-web/src/app/shared/models/salary-scale.model').SalaryScaleLevel[];
+	salaryScaleLevelsCopy: ScaleLevel[] = [];
 
 	constructor(
 		public activeModal: NgbActiveModal,
