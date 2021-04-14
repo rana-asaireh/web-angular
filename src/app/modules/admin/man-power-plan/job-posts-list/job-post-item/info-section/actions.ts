@@ -127,23 +127,30 @@ export class Actions {
 				return action.key === 'details';
 			});
 		} else if (status === 'Published - Active') {
-			// close, cancel, put on hold
+			// close, cancel, put on hold, details
 			filteredActions = this.actions.filter(action => {
-				return action.key === 'close_job' || action.key === 'cancel_job' || action.key === 'put_on_hold';
+				return (
+					action.key === 'close_job' ||
+					action.key === 'cancel_job' ||
+					action.key === 'put_on_hold' ||
+					action.key === 'details'
+				);
 			});
 		} else if (status === 'Published - Expired') {
-			// close, cancel, open
+			// close, cancel, open, details
 			filteredActions = this.actions.filter(action => {
-				return action.key === 'cancel_job' || action.key === 're_open_job';
+				return action.key === 'cancel_job' || action.key === 're_open_job' || action.key === 'details';
 			});
 		} else if (status === 'Published - On Hold') {
-			// cancel, open
+			// cancel, open, details
 			filteredActions = this.actions.filter(action => {
-				return action.key === 'cancel_job' || action.key === 're_open_job';
+				return action.key === 'cancel_job' || action.key === 're_open_job' || action.key === 'details';
 			});
 		} else if (status === 'Published - Cancelled') {
-			// no action is allowed
-			return [];
+			// details
+			filteredActions = this.actions.filter(action => {
+				return action.key === 'details';
+			});
 		} else {
 			// request
 			filteredActions = this.actions.filter(action => {

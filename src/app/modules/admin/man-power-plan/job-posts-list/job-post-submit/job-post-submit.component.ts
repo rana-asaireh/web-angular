@@ -54,31 +54,22 @@ export class JobPostSubmitComponent implements OnInit {
 		combineLatest([
 			this.orgStructureService.getCurrentUserOrgStructures(),
 			this.orgStructureUnitsService.getAdmins('active', 1000),
-		]).subscribe(([currentUserOrgStructures, admins]) => {
+			// here we need to load salary scale levels
+			this.salaryScaleService.getSalaryScaleLevels(),
+		]).subscribe(([currentUserOrgStructures, admins, salaryScaleStructure]) => {
 			this.orgStructureList = currentUserOrgStructures;
 			this.admins = admins;
 			this.recruitersList = { ...admins };
 			// if id passed, then we are editing job post
 			if (this.id) {
 				this.isFullDetails = true;
+				this.salaryScaleLevels = salaryScaleStructure;
 				// here we need to load job post data
 				this.jobPostSubmitService.getJobPost(this.id).subscribe(response => {
 					this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(response);
 				});
-
-				// here we need to load salary scale levels
-				this.getSalaryScalesLevels();
 			}
 		});
-	}
-
-	getSalaryScalesLevels(): void {
-		this.salaryScaleService.getSalaryScaleLevels().subscribe(
-			(data: ScaleLevel[]) => {
-				this.salaryScaleLevels = data;
-			},
-			() => {},
-		);
 	}
 
 	closeModal(): void {

@@ -1,0 +1,18 @@
+<div>
+	<h5 class="border-bottom p-3">{{ 'talent_acquisition.on_boarding' | translate }}</h5>
+
+	<ul ngbNav #nav="ngbNav" class="mb-2 fs-16" [(activeId)]="activeTab">
+		<li
+			[ngbNavItem]="step.name"
+			(click)="changeTab(step.name)"
+			class="text-black"
+			*ngFor="let step of boardingSchema"
+		>
+			<a ngbNavLink>
+				{{ step.name }}
+			</a>
+			<ng-template ngbNavContent> test content </ng-template>
+		</li>
+	</ul>
+	<div [ngbNavOutlet]="nav"></div>
+</div>

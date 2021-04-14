@@ -221,6 +221,10 @@ export const apiPaths = {
 			acceptApplicant: `${environment.apiPath}/job-applications/{id}/accept`,
 			rejectApplicant: `${environment.apiPath}/job-applications/{id}/reject`,
 			sharedJobApplications: environment.apiPath + '/job-applications/current-user/shared',
+			checklistWithDocumentAction: environment.apiPath + '/job-applications/{id}/stage-action',
+			generateJobOffer: environment.apiPath + '/job-offer/{id}',
+			shareOfferLetter: environment.apiPath + '/job-offer/{id}/send-for-approvers',
+			getApplicationOffers: environment.apiPath + '/job-offer/{id}',
 		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,
@@ -241,6 +245,7 @@ export const apiPaths = {
 		profile: environment.apiPath + '/job-seeker/profile/',
 		submitSkills: `${environment.apiPath}/job-seeker/skills/`,
 		submitTags: `${environment.apiPath}/job-seeker/tags/`,
+		getTags: `${environment.apiPath}/tags/`,
 		submitCertificates: `${environment.apiPath}/job-seeker/certificates/`,
 		educationInformation: `${environment.apiPath}/job-seeker/education-information/`,
 		workExperiences: `${environment.apiPath}/job-seeker/work-experiences/`,

@@ -17,7 +17,7 @@ export class JobPostDetailsComponent implements OnInit, OnChanges {
 	ngOnInit(): void {}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.userOrgStructures) {
+		if (changes.userOrgStructures && this.jobPost.basic_details.org_structure) {
 			const jobPostOrgStructure = this.userOrgStructures.find(
 				org => this.jobPost.basic_details.org_structure._id === org._id,
 			);
