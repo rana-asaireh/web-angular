@@ -47,11 +47,11 @@
 					[form]="postsFormGroup"
 					[type]="type"
 					[received]="received"
+					[userOrgStructures]="userOrgStructures"
+					[websiteSettings]="websiteSettings"
 					(editJobPostItem)="editJobPostItem.emit($event)"
 					(deleteJobPostItem)="deleteJobPostItem.emit($event)"
 					(jobPostUpdated)="jobPostUpdated()"
-					[userOrgStructures]="userOrgStructures"
-					[websiteSettings]="websiteSettings"
 				></hyr-job-post-item>
 			</div>
 			<hyr-pagination

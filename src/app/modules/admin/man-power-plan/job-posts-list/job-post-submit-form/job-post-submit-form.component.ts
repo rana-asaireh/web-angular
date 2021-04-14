@@ -23,11 +23,12 @@ import { SkillsService } from 'src/app/modules/admin/dropdown-values/skills/skil
 import { VisaStatusesService } from 'src/app/modules/admin/dropdown-values/visa-status/visa-statuses.service';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { apiPaths } from '@shared/api-paths';
-import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { JobPostSubmitService } from '../job-post-submit/job-post-submit.service';
 import { Role, User } from '@shared/models/user.model';
 import { JobPostFieldService } from './job-post-field/job-post-field.service';
 import { Country } from '@shared/models/countries-and-cities.model';
+import { ScaleLevel } from '@shared/models/salary-scale';
+import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 
 @Component({
 	selector: 'hyr-job-post-submit-form',
@@ -40,6 +41,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 	@Input() orgStructureList: OrgStructure[] = [];
 	@Input() adminList: AdminsList | null = null;
 	@Input() recruitersList: AdminsList | null = null;
+	@Input() salaryScaleLevels: ScaleLevel[] = [];
 
 	@Input() form: FormGroup = new FormGroup({});
 	title: InputBase<string> = new TextBox({
@@ -460,10 +462,8 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			},
 		},
 	];
-
-	salaryScaleLevels: SalaryScaleLevel[] = [];
 	dropdownValuesLoaded = false;
-
+	salaryScaleLevelsSchemas: any[] = [];
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
@@ -545,6 +545,10 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		}
 		if (changes.isFullDetails?.currentValue) {
 			this.loadFullDetailsDropdownValues();
+		}
+		if (changes.salaryScaleLevels?.currentValue?.length) {
+			// add salaryScaleLevels
+			this.addSalaryScaleLevels(changes.salaryScaleLevels.currentValue);
 		}
 	}
 
@@ -731,6 +735,47 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				.join(',');
 		}
 		return '';
+	}
+
+	get salaryScaleLevelsFormGroup(): FormGroup {
+		return this.form.get('salaryScaleLevels') as FormGroup;
+	}
+
+	addSalaryScaleLevels(salaryScaleLevels: ScaleLevel[]): void {
+		// delete all salaryScaleLevel controls
+		this.form.removeControl('salaryScaleLevels');
+		// add Approvers controls from the new selected ogr structure
+		this.salaryScaleLevelsSchemas = [];
+		const formGroup = {};
+
+		salaryScaleLevels.forEach(level => {
+			const salaryScaleLevelKey = this.jobPostSubmitService.getLevelControlName(
+				'salaryScaleLevels',
+				level as SalaryScaleLevel,
+			);
+			const schema = new Dropdown({
+				key: salaryScaleLevelKey,
+				label: '',
+				config: {
+					hideTopLabel: true,
+				},
+				validation: {
+					required: true,
+				},
+				// here we need to filter approvers dropdown to show the selected
+				options: level.units?.map((unit, unitIndex) => {
+					return {
+						id: unitIndex,
+						key: unit._id,
+						value: unit.name,
+					};
+				}),
+			});
+			this.salaryScaleLevelsSchemas.push(schema);
+			formGroup[salaryScaleLevelKey] = this.inputsGenerator.generateFormControl(schema);
+		});
+		const levelsFormControlsGroup = this.fb.group(formGroup);
+		this.form.addControl('salaryScaleLevels', levelsFormControlsGroup);
 	}
 
 	onSubmit(): void {}

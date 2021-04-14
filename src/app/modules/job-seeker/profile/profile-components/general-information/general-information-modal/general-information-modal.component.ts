@@ -34,7 +34,7 @@ export class GeneralInformationModalComponent implements OnInit {
 				const data = {
 					...this.formGroup.value.general_information,
 					...this.formGroup.value.general_information.visual_information,
-					mobile_number: this.formGroup.value.general_information.mobile_number.number,
+					mobile_number: this.formGroup.value.general_information.mobile_number,
 					cv: {
 						file: this.formGroup.value.general_information.cv,
 						default: true,

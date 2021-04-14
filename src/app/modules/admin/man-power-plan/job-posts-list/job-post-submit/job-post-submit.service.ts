@@ -73,6 +73,7 @@ export class JobPostSubmitService {
 				job_requirements: formData.jobRequirements,
 				joining_date: formData.joiningDate ? yearMonthDay(formData.joiningDate) : '',
 				immediately: !!formData.immediately,
+				salary_scale_units: Object.values(formData.salaryScaleLevels),
 			},
 			preferable: {
 				skills: formData.skills,
@@ -133,6 +134,12 @@ export class JobPostSubmitService {
 			] = unitHiringManagers;
 		});
 
+		// create salaryScaleLevels form group
+		const salaryScaleLevels = {};
+		jobPost.extra_details.salary_scale_units.forEach((unit: any) => {
+			salaryScaleLevels[this.getLevelControlName('salaryScaleLevels', unit.level)] = unit._id;
+		});
+
 		const extraDetails = jobPost.extra_details
 			? {
 					jobType: jobPost.extra_details.job_type?._id,
@@ -164,6 +171,7 @@ export class JobPostSubmitService {
 					jobRequirements: jobPost.extra_details.job_requirements,
 					joiningDate: generateDateObject(jobPost.extra_details.joining_date),
 					immediately: jobPost.extra_details.immediately,
+					salaryScaleLevels,
 			  }
 			: null;
 		const preferable = jobPost.preferable
