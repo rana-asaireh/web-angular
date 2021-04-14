@@ -55,7 +55,11 @@ export class EditorFormComponent implements OnInit, OnChanges {
 	constructor(private inputsGenerator: InputsGeneratorService, private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
-		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.EMAIL_TEMPLATE_UPDATE);
+		this.initRoles();
+	}
+
+	initRoles(): void {
+		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.EMAIL_TEMPLATES_UPDATE);
 	}
 
 	ngOnChanges(): void {

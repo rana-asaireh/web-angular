@@ -31,9 +31,13 @@
 				[hideFilter]="false"
 				(formSubmitted)="submitSearch($event)"
 			></hyr-search-bar>
-			<button class="btn btn-primary text-capitalize rounded px-4 my-1" routerLink="./create">
-				{{ 'settings.admin.users.create_new' | translate }}
-			</button>
+			<hyr-button
+				classes="btn-primary text-capitalize rounded px-4 my-1"
+				label="settings.admin.users.create_new"
+				routerLink="./create"
+				*ngIf="canCreate"
+			>
+			</hyr-button>
 		</div>
 	</div>
 	<hyr-alert *ngIf="alertMessage" [alertType]="alertType" [message]="alertMessage"></hyr-alert>

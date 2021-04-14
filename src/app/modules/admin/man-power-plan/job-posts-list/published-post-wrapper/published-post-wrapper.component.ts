@@ -308,7 +308,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 					key: 'orgStructures',
 					hideSearchBar: true,
 					title: this.translate.instant('man_power_plan.orgStructures'),
-					children: orgStructures.map((item: any) => {
+					children: orgStructures?.map((item: any) => {
 						return { name: item.name, id: item._id };
 					}),
 				},

@@ -15,6 +15,10 @@ export class LeftNavService {
 				section: 'settings',
 				id: '1',
 				icon: '<span class="material-icons">settings</span>',
+				link: '/admin/users',
+				userType: USER_TYPES.ADMIN,
+				// TODO:: this need to be discussed
+				hasPermission: true,
 				children: [
 					{
 						title: 'User Roles',
@@ -233,8 +237,9 @@ export class LeftNavService {
 									{
 										title: 'Salary Range',
 										link: '/admin/offer-settings/salary-scale/salary-range',
-										// TODO:: make this dynamic when backend ready
-										hasPermission: true,
+										hasPermission: this.currentUserService.hasPermission(
+											ADMIN_ROLES.SALARY_RANGE_LIST,
+										),
 									},
 								],
 							},
@@ -256,10 +261,6 @@ export class LeftNavService {
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LIST),
 					},
 				],
-				link: '/admin/users',
-				userType: USER_TYPES.ADMIN,
-				// TODO:: this need to be discussed
-				hasPermission: true,
 			},
 			{
 				section: 'man_power_plane',
