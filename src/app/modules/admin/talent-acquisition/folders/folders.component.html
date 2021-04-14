@@ -6,7 +6,8 @@
 		type="button"
 		[classes]="'btn btn-primary'"
 		label="talent_acquisition.create_new"
-		(click)="openCreateNewFolder()"
+		(clicked)="openCreateNewFolder()"
+		*ngIf="canCreate"
 	>
 	</hyr-button>
 </div>
@@ -31,12 +32,14 @@
 				classes="p-1 m-1 text-body border-body"
 				icon="delete"
 				(clicked)="deleteFolder(folder)"
+				*ngIf="canUpdate"
 			></hyr-button>
 			<hyr-button
 				type="button"
 				classes="p-1 m-1 text-body border-body"
 				icon="edit"
 				(clicked)="renameFolder(folder)"
+				*ngIf="canDelete"
 			></hyr-button>
 		</div>
 	</div>

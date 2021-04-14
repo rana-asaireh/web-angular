@@ -2,7 +2,7 @@ import { Component, Input, OnInit, Output, EventEmitter, OnDestroy, ChangeDetect
 import { OrgStructure } from '@shared/models/org-structure';
 import { JobPostListService } from '../job-post-list.service';
 import { Pagination } from 'src/app/shared/models/pagination.model';
-import { getPaginationInitials } from 'src/app/shared/constants';
+import { ADMIN_ROLES, getPaginationInitials } from 'src/app/shared/constants';
 import { OrgStructureService } from '../../../org-structure/service/org-structure.service';
 import { FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -13,6 +13,7 @@ import { Observable, Subscription } from 'rxjs';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-job-post-item-wrapper',
@@ -73,7 +74,9 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		},
 	});
 	websiteSettings: any;
-
+	canCreate = false;
+	canUpdate = false;
+	canDelete = false;
 	constructor(
 		private jobPostListService: JobPostListService,
 		private orgStructureService: OrgStructureService,
@@ -81,6 +84,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		private translate: TranslateService,
 		private ref: ChangeDetectorRef,
 		private websiteSettingsService: WebsiteSettingsService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -100,6 +104,13 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		this.websiteSettingsService.getWebsiteSettings().subscribe((data: any) => {
 			this.websiteSettings = data;
 		});
+		this.initRoles();
+	}
+
+	initRoles(): void {
+		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CREATE);
+		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE);
+		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_DELETE);
 	}
 
 	loadUserOrgStructures(): void {

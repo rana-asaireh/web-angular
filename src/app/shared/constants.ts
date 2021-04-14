@@ -24,6 +24,7 @@ export const ADMIN_ROLES = {
 	EVALUATION_FORM_LIST: 'evaluationForms_list',
 	EVALUATION_FORM_CREATE: 'evaluationForms_create',
 	EVALUATION_FORM_UPDATE: 'evaluationForms_update',
+	EVALUATION_FORM_DELETE: 'evaluationForms_delete',
 	OFFER_LETTER_LIST: 'offerLetter_list',
 	INTERNAL_BENCHMARK_LIST: 'internalBenchmark_list',
 	INTERNAL_BENCHMARK_DELETE: 'internalBenchmark_delete',
@@ -103,6 +104,10 @@ export const ADMIN_ROLES = {
 	SALARY_SCALE_UNITS_CREATE: 'salaryScaleUnits_create',
 	SALARY_SCALE_UNITS_UPDATE: 'salaryScaleUnits_update',
 	SALARY_SCALE_UNITS_DELETE: 'salaryScaleUnits_delete',
+	JOB_POST_LIST: 'jobPost_list',
+	JOB_POST_CREATE: 'jobPost_create',
+	JOB_POST_UPDATE: 'jobPost_update',
+	JOB_POST_DELETE: 'jobPost_delete',
 };
 
 export function getPaginationInitials(): Pagination {

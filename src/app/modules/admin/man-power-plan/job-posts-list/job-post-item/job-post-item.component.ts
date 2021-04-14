@@ -14,6 +14,8 @@ import { JobPostListService } from '../job-post-list.service';
 export class JobPostItemComponent implements OnInit {
 	@Input() type = '';
 	@Input() received = false;
+	@Input() canUpdate = false;
+	@Input() canDelete = false;
 	@Input() jobPost!: JobPost;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() userOrgStructures: OrgStructure[] = [];
