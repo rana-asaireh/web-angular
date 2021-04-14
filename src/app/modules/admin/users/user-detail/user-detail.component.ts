@@ -1,3 +1,4 @@
+import { combineLatest } from 'rxjs';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -76,14 +77,18 @@ export class UserDetailComponent implements OnInit {
 		const id = params ? params.get('id') : null;
 		this.userId = id || '';
 		this.action = id ? 'edit' : 'create';
-
+		const rolesServiceCall = this.userService.getRolesList();
 		if (id) {
-			this.userService.getUserData(id).subscribe((result: User) => {
-				this.setRolesOptions(result.roles);
-				this.setUserData(result);
+			combineLatest([this.userService.getUserData(id), rolesServiceCall]).subscribe(([userData, roles]) => {
+				const rolesList: Role[] = roles.docs;
+				const cleanUserRoles = userData.roles.filter(
+					(userRole: Role) => rolesList.findIndex((role: Role) => role._id === userRole._id) === -1,
+				);
+				this.setRolesOptions(rolesList.concat(cleanUserRoles));
+				this.setUserData(userData);
 			});
 		} else {
-			this.userService.getRolesList().subscribe((result: any) => {
+			rolesServiceCall.subscribe((result: any) => {
 				this.setRolesOptions(result.docs);
 			});
 		}
