@@ -1,0 +1,13 @@
+@import 'src/app/styles/variables.scss';
+.nav-item {
+	.nav-link {
+		color: $headings-color;
+		opacity: 50%;
+		text-transform: capitalize;
+		&.active,
+		&:focus,
+		&:hover {
+			opacity: 100%;
+		}
+	}
+}

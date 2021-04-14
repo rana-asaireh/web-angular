@@ -10,6 +10,7 @@ import { Level } from './org-structure';
 import { Sector } from './sectors.model';
 import { Skill } from './skills.model';
 import { VisaStatus } from './visa-status.model';
+import { Approver } from '@shared/models/approver.model';
 
 export interface UnitApprover {
 	unit_id: string;
@@ -101,6 +102,7 @@ export interface JobPostField {
 		[key: string]: any;
 	};
 	values?: { value: any; label: string }[];
+	disabled?: boolean;
 }
 
 export interface OrgStructureUnit {
@@ -166,11 +168,6 @@ export interface Admin {
 	org_structures: OrgStructure[];
 }
 
-export interface Approver {
-	admins: Admin[];
-	_id: string;
-	unit_id: string;
-}
 export interface HiringManager {
 	admins: any[];
 	_id: string;

@@ -19,6 +19,7 @@ export class JobPostDetailsPageComponent implements OnInit {
 	id = '';
 	units: { unitName: string; levelName: string }[] = [];
 	jobPostModalReference: NgbModalRef | null = null;
+	showDeleteButton = true;
 
 	constructor(
 		private route: ActivatedRoute,
@@ -39,6 +40,9 @@ export class JobPostDetailsPageComponent implements OnInit {
 	loadJobPost(): void {
 		this.jobPostListService.getJobPostById(this.id).subscribe((data: any) => {
 			this.jobPost = data as JobPost;
+			if (this.jobPost.status_history[this.jobPost.status_history.length - 1].status.name.includes('Published')) {
+				this.showDeleteButton = false;
+			}
 			for (const unit of data.basic_details.org_structure_units) {
 				this.units.push({ unitName: unit.name, levelName: unit.level.name });
 			}

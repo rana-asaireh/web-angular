@@ -73,7 +73,7 @@ export class JobPostSubmitService {
 				job_requirements: formData.jobRequirements,
 				joining_date: formData.joiningDate ? yearMonthDay(formData.joiningDate) : '',
 				immediately: !!formData.immediately,
-				salary_scale_units: Object.values(formData.salaryScaleLevels),
+				salary_scale_units: formData.salaryScaleLevels ? Object.values(formData.salaryScaleLevels) : [],
 			},
 			preferable: {
 				skills: formData.skills,
@@ -136,9 +136,11 @@ export class JobPostSubmitService {
 
 		// create salaryScaleLevels form group
 		const salaryScaleLevels = {};
-		jobPost.extra_details.salary_scale_units.forEach((unit: any) => {
-			salaryScaleLevels[this.getLevelControlName('salaryScaleLevels', unit.level)] = unit._id;
-		});
+		if (jobPost.extra_details?.salary_scale_units) {
+			jobPost.extra_details.salary_scale_units.forEach((unit: any) => {
+				salaryScaleLevels[this.getLevelControlName('salaryScaleLevels', unit.level)] = unit._id;
+			});
+		}
 
 		const extraDetails = jobPost.extra_details
 			? {

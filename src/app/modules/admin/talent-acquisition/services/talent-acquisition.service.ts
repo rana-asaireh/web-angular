@@ -332,6 +332,7 @@ export class TalentAcquisitionService {
 			stage: stageId,
 		});
 	}
+
 	// post a comment in team feeds
 	postComment(applicationId: string, comment: string): Observable<any> {
 		return this.http
@@ -420,5 +421,25 @@ export class TalentAcquisitionService {
 		return this.http.get<SharedApplicationsList>(
 			`${apiPaths.admin.talentAcquisition.sharedJobApplications}?page=${options?.page || '1'}`,
 		);
+	}
+
+	/**
+	 * send action request on checklist with upload
+	 * @return Observable
+	 */
+	checklistWithDocumentAction(actionData: any): Observable<Applicants> {
+		return this.http
+			.put(
+				`${apiPaths.admin.talentAcquisition.checklistWithDocumentAction.replace(
+					'{id}',
+					actionData.applicationId,
+				)}`,
+				actionData,
+			)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
 	}
 }

@@ -135,11 +135,11 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		return null;
 	}
 
-	isActionVisible(action: string, stage: CurrentStage): boolean {
+	isActionVisible(action: string, currentStage: CurrentStage): boolean {
 		// TODO: do not depend on fixed_name
 		if (
-			!!stage.actions.find((act: Action) => act.name === action) ||
-			stage.stage.fixed_name?.toLowerCase() === action.toLowerCase()
+			!!currentStage?.stage?.actions?.find((act: Action) => act.name === action) ||
+			currentStage.stage.fixed_name?.toLowerCase() === action.toLowerCase()
 		) {
 			return (
 				this.isCurrentUseAJobPostRecruiter() ||
