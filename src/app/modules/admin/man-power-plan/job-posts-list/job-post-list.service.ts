@@ -35,8 +35,13 @@ export class JobPostListService {
 		let params = new HttpParams();
 		params = params.append('page', options?.page || '1');
 		if (options.params) {
+			const paramsCopy = {};
 			for (const param of options.params) {
-				params = params.append(param.name, param.value);
+				// push the params if they are not pushed
+				if (!paramsCopy[param.name]) {
+					paramsCopy[param.name] = param.value;
+					params = params.append(param.name, param.value);
+				}
 			}
 		}
 		return this.http.get(`${apiPaths.admin.jobPosting.getAll}`, { params }).pipe(

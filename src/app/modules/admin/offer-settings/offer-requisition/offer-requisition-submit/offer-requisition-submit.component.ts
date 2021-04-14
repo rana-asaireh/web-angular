@@ -28,11 +28,15 @@ export class OfferRequisitionSubmitComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.type = this.activatedRoute.snapshot.paramMap.get('type');
-		this.usersService.getUsersList({}).subscribe((users: any) => {
-			this.users = users.docs;
-		});
+		this.loadUsers();
 		this.offerRequisitionService.get().subscribe((result: OfferRequisition) => {
 			this.currentOfferRequisition = result;
+		});
+	}
+
+	loadUsers(searchQuery: any = ''): void {
+		this.usersService.getUsersList({ name: searchQuery?.data?.term }).subscribe((users: any) => {
+			this.users = users.docs;
 		});
 	}
 

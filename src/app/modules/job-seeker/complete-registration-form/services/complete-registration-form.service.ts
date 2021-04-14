@@ -67,6 +67,9 @@ export class CompleteRegistrationFormService {
 									if (!experience.currently_working) {
 										experience.currently_working = false;
 									}
+									if (!experience.default) {
+										experience.default = false;
+									}
 									if (experience.start_date) {
 										experience.start_date = yearMonthDay(experience.start_date);
 									}

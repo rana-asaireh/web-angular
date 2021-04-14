@@ -27,6 +27,8 @@
 				[input]="icon"
 				[form]="form"
 				class="mb-3"
+				(fileUpdated)="fileUpdated()"
+				(fileRemoved)="fileRemoved()"
 			></hyr-form-input>
 		</div>
 	</form>

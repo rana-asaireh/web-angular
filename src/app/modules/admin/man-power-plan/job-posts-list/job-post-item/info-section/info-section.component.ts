@@ -2,10 +2,10 @@ import { Component, Input, OnInit, OnChanges, SimpleChanges, Output, EventEmitte
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobPostListService } from '../../job-post-list.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { JOB_POST_ITEM_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { Actions } from './actions';
-import { JobPost } from '@shared/models/job-post-item.model';
+import { EditJobPostEvent, JobPost } from '@shared/models/job-post-item.model';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ReasonForRejectionComponent } from '../../reason-for-rejection/reason-for-rejection.component';
@@ -25,6 +25,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	@Input() jobPost!: JobPost;
 	@Input() websiteSettings: any = null;
 	@Output() jobPostUpdated = new EventEmitter<any>();
+	@Output() editJobPostItem = new EventEmitter<EditJobPostEvent>();
 	recruiterStr = '';
 	hiringMgrStr = '';
 	status = '';
@@ -89,7 +90,11 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	actOnJob(action: string, reason?: string): void {
 		this.jobPostListService.performAction(this.jobPost._id, action, { reason }).subscribe(data => {
 			this.jobPost = data;
-			if (action === 'publish_job' || action === 'approve_job' || action === 'reject_job') {
+			if (
+				action === JOB_POST_ITEM_ACTIONS.PUBLISH_JOB ||
+				action === JOB_POST_ITEM_ACTIONS.APPROVE_JOB ||
+				action === JOB_POST_ITEM_ACTIONS.REJECT_JOB
+			) {
 				this.jobPostUpdated.emit();
 			} else {
 				this.jobPostUpdated.emit(data._id);
@@ -106,17 +111,18 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		this.router.navigate(['admin/man-power-plan/details', { jobPostId: this.jobPost._id }]);
 	}
 
-	performAction(action: any): void {
-		if (action.key === 'details') {
+	performAction(action: { key: string }): void {
+		if (action.key === JOB_POST_ITEM_ACTIONS.DETAILS) {
 			this.showDetails();
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.REQUEST_JOB) {
+			this.editJobPostItem.emit({
+				jobPost: this.jobPost,
+				requestJob: true,
+			});
 		} else if (action.key === 'reject_job') {
 			this.openReasonForRejectionModal();
-		} else if (action.key === 'approve_job') {
-			this.approveJob(action.key);
-		} else if (action.key === 'publish_job') {
-			this.publishJob(action.key);
 		} else {
-			this.actOnJob(action.key);
+			this.openConfirmation(action);
 		}
 	}
 
@@ -133,40 +139,21 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		const form = new FormGroup({});
 		const modal = this.modalService.open(ReasonForRejectionComponent, { centered: true });
 		modal.componentInstance.form = form;
-		modal.result.then(() => {
-			// save button clicked
-			this.actOnJob('reject_job', form.value.reason);
-		});
-	}
-
-	approveJob(action: string): void {
-		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
-		modalReference.componentInstance.header = this.translate.instant(
-			'man_power_plan.approve_job_post_confirmation_title',
-		);
-		modalReference.componentInstance.body = this.translate.instant(
-			'man_power_plan.approve_job_post_confirmation_body',
-		);
-		modalReference.result
+		modal.result
 			.then(() => {
-				// approve job
-				this.actOnJob(action);
+				// save button clicked
+				this.actOnJob(JOB_POST_ITEM_ACTIONS.REJECT_JOB, form.value.reason);
 			})
 			.catch(() => {});
 	}
 
-	publishJob(action: string): void {
+	openConfirmation(action: any): void {
 		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
-		modalReference.componentInstance.header = this.translate.instant(
-			'man_power_plan.publish_job_post_confirmation_title',
-		);
-		modalReference.componentInstance.body = this.translate.instant(
-			'man_power_plan.publish_job_post_confirmation_body',
-		);
+		modalReference.componentInstance.body = this.translate.instant(action.confirmationLabel);
 		modalReference.result
 			.then(() => {
-				// publish job
-				this.actOnJob(action);
+				// perform action on job
+				this.actOnJob(action.key);
 			})
 			.catch(() => {});
 	}

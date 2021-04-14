@@ -210,6 +210,7 @@ export interface ExtraDetailsPopulated {
 	job_requirements: string;
 	joining_date: string;
 	immediately: boolean;
+	salary_scale_units: any;
 }
 
 export interface PreferablePopulated {

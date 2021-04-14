@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, Input, OnChanges, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { FormControl, FormGroup } from '@angular/forms';
@@ -15,6 +15,7 @@ import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 export class HighestEducationFormComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() sectionFormData: any;
+	@Output() selectedEducationChanged = new EventEmitter<any>();
 	highestEducation: InputBase<string> = new Dropdown({
 		key: 'highest_education',
 		value: '',
@@ -45,6 +46,7 @@ export class HighestEducationFormComponent implements OnInit, OnChanges {
 		if (this.getFieldValue('highest_education')?._id) {
 			this.ref.detectChanges();
 			this.highestEducationControl.patchValue(this.getFieldValue('highest_education')._id);
+			this.selectedEducationChanged.emit(this.getFieldValue('highest_education'));
 		}
 	}
 
@@ -61,9 +63,9 @@ export class HighestEducationFormComponent implements OnInit, OnChanges {
 	}
 
 	fillHighestEducationList(sectorsList: EducationLevel[]): void {
-		this.highestEducation.options = sectorsList.map((educationalQualification, index) => {
+		this.highestEducation.options = sectorsList.map(educationalQualification => {
 			return {
-				id: index,
+				id: Number(educationalQualification.order),
 				key: educationalQualification._id || '',
 				value: educationalQualification.job_seeker || '',
 			};
@@ -77,5 +79,13 @@ export class HighestEducationFormComponent implements OnInit, OnChanges {
 			return fieldData[0]?.value;
 		}
 		return '';
+	}
+
+	dropDownChanged($event: any): void {
+		const selectedEducation = $event.input.options.find((item: any) => {
+			return item.key === $event.id;
+		});
+
+		this.selectedEducationChanged.emit(selectedEducation);
 	}
 }

@@ -187,3 +187,54 @@ export const INTERVIEW_TIME_TYPE = {
 };
 
 export const INTERVIEW_CHANNEL = { ONLINE: 'Online', FACE_TO_FACE: 'Face to Face' };
+
+export const STAGE_ACTIONS = {
+	APPLIED: 'applied',
+	REVIEWED: 'reviewed',
+	SHORTLISTED: 'shortlisted',
+	SHARED: 'shared',
+	INTERVIEW: 'interview',
+	TEST: 'test',
+	CHECKLIST_WITH_UPLOAD: 'checklist_with_upload',
+	OFFER_CYCLE: 'offer_cycle',
+	HIRED: 'hired',
+	MEDICAL_PROCESS_CHECKLIST: 'medical_process_checklist',
+	VISA_APPLICATION_PROCESS_CHECKLIST: 'visa_application_process_checklist',
+	UNSUCCESSFUL: 'unsuccessful',
+	JUNK: 'junk',
+};
+
+export const STAGE_FIXED_NAMES = {
+	APPLIED: 'Applied',
+	REVIEWED: 'Reviewed',
+	SHARED: 'Shared',
+	INTERVIEW: 'Interview',
+	UNSUCCESSFUL: 'Unsuccessful',
+	JUNK: 'Junk',
+};
+
+export const DAYS_OF_WEEK = [
+	'others.sunday',
+	'others.monday',
+	'others.tuesday',
+	'others.wednesday',
+	'others.thursday',
+	'others.friday',
+	'others.saturday',
+];
+
+export const JOB_POST_ITEM_ACTIONS = {
+	CREATE_JOB: 'create_job',
+	REQUEST_JOB: 'request_job',
+	RE_REQUEST_JOB: 're_request_job',
+	DELETE_JOB: 'delete_job',
+	MODIFY_JOB: 'modify_job',
+	DETAILS: 'details',
+	PUT_ON_HOLD: 'put_on_hold',
+	CANCEL_JOB: 'cancel_job',
+	CLOSE_JOB: 'close_job',
+	RE_OPEN_JOB: 're_open_job',
+	PUBLISH_JOB: 'publish_job',
+	APPROVE_JOB: 'approve_job',
+	REJECT_JOB: 'reject_job',
+};

@@ -22,6 +22,7 @@ export class SubmitOfferLetterComponent implements OnInit {
 		_id: '',
 		name: '',
 		content: '',
+		deleted: false,
 	};
 	constructor(
 		private offerLetterService: OfferLetterService,

@@ -71,7 +71,7 @@ export interface JobPost {
 	_id: string;
 	basic_details: JobPostBasicDetails;
 	extra_details?: ExtraDetails;
-	created_by: string;
+	created_by: any;
 	status_history: StatusHistory[];
 	created_at: Date;
 	updated_at: Date;
@@ -81,4 +81,9 @@ export interface JobPost {
 	job_post_number: number;
 	__v: number;
 	latest_status: StatusHistory;
+}
+
+export interface EditJobPostEvent {
+	jobPost: JobPost;
+	requestJob?: boolean;
 }

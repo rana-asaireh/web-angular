@@ -73,6 +73,36 @@ export interface JobSeeker {
 	ratings: any[];
 }
 
+export interface DocumentDetailRequested {
+	by: string;
+	at: number;
+}
+
+export interface DocumentDetailResponse {
+	accepted: boolean;
+	by: string;
+	at: number;
+	reason?: any;
+}
+
+export interface Document {
+	path: string;
+	uploaded_at: number;
+}
+
+export interface Detail {
+	requested: DocumentDetailRequested;
+	document?: Document;
+	response?: DocumentDetailResponse;
+}
+
+export interface ListItem {
+	_id: string;
+	name: string;
+	document?: boolean;
+	details: Detail[];
+}
+
 export interface CurrentStage {
 	_id: string;
 	actions: Action[];
@@ -83,6 +113,7 @@ export interface CurrentStage {
 }
 
 export interface Action {
+	_id: string;
 	name: string;
 	data: [
 		{
@@ -92,14 +123,15 @@ export interface Action {
 			at: string;
 		},
 	];
+	list?: ListItem[];
 }
 
 export interface Stage2 {
 	_id: string;
-	stage: string;
+	stage: any;
 	actions: Action[];
 	comments: any[];
-	by: string;
+	by: any;
 	at: Date;
 }
 
@@ -111,6 +143,7 @@ export interface Applicant {
 	job_seeker_cv?: any;
 	current_stage: CurrentStage;
 	process_logs: Stage2[];
+	stages?: Stage2[];
 	shared: any[];
 	createdAt: Date;
 	updatedAt: Date;

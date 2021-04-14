@@ -17,6 +17,7 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 export class OfferRequisitionSubmitFormComponent implements OnChanges {
 	formGroup: FormGroup = new FormGroup({});
 	@Output() formSubmitted = new EventEmitter<any>();
+	@Output() usersSearched = new EventEmitter<any>();
 	@Input() type: string | null = '';
 	@Input() users = [];
 	@Input() loading = false;
@@ -45,6 +46,7 @@ export class OfferRequisitionSubmitFormComponent implements OnChanges {
 		config: {
 			hideTopLabel: true,
 			multiple: true,
+			isSearchable: true,
 		},
 	});
 
@@ -146,6 +148,8 @@ export class OfferRequisitionSubmitFormComponent implements OnChanges {
 	}
 
 	removeLastLevel(): void {
+		this.levels.controls[this.levels.length - 1].reset();
+		this.updateSelectedUsers();
 		this.levels.removeAt(this.levels.length - 1);
 	}
 
