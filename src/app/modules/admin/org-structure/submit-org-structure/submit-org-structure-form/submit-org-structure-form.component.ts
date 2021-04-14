@@ -5,6 +5,9 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 import { OrgStructure } from '@shared/models/org-structure';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-submit-org-structure-form',
@@ -55,7 +58,12 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 		},
 	});
 
-	constructor(private inputsGenerator: InputsGeneratorService, private fb: FormBuilder) {}
+	constructor(
+		private inputsGenerator: InputsGeneratorService,
+		private fb: FormBuilder,
+		private toastService: ToastService,
+		private translate: TranslateService,
+	) {}
 
 	ngOnInit(): void {}
 
@@ -121,13 +129,23 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 	}
 
 	onSubmit(): void {
-		this.formGroup.value.levels.map((level: any, index: number) => {
-			level.order = index + 1;
-			if (this.action === 'update') {
-				level.id = this.orgItemDetails.levels.filter((item: any) => item.order === index + 1)[0]?._id;
-			}
-		});
-		this.formGroup.value.main = false;
-		this.formSubmitted.emit(this.formGroup.value);
+		this.formGroup.markAllAsTouched();
+		if (this.levels.controls.length < 1) {
+			this.toastService.show(this.translate.instant('settings.org_structure.at_least_one_level_required'), {
+				classname: 'bg-danger text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+			return;
+		}
+		if (this.formGroup.valid) {
+			this.formGroup.value.levels.map((level: any, index: number) => {
+				level.order = index + 1;
+				if (this.action === 'update') {
+					level.id = this.orgItemDetails.levels.filter((item: any) => item.order === index + 1)[0]?._id;
+				}
+			});
+			this.formGroup.value.main = false;
+			this.formSubmitted.emit(this.formGroup.value);
+		}
 	}
 }

@@ -120,7 +120,7 @@ export class CreatePopupComponent implements OnInit {
 			});
 			return;
 		}
-		if (this.form.get('experienceFrom')?.value >= this.form.get('experienceTo')?.value) {
+		if (Number(this.form.get('experienceFrom')?.value) >= Number(this.form.get('experienceTo')?.value)) {
 			this.toast.show(this.translate.instant('settings.dropdown_values.experience_from_should_be_less_than_to'), {
 				classname: 'bg-danger text-light',
 				delay: TOAST_DEFAULT_DELAY,
