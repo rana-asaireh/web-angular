@@ -67,7 +67,7 @@
 						*ngFor="let level of selectedOrgStructure.levels; index as i"
 						class="d-flex flex-column mt-1 mr-2"
 					>
-						<label class="text-headings mb-0">
+						<label class="mb-0">
 							{{ level.name }}
 						</label>
 						<span class="text-primary">{{ getLevelSelectedUnitHiringManagers(level) }}</span>
@@ -85,7 +85,7 @@
 						*ngFor="let level of selectedOrgStructure.levels; index as i"
 						class="d-flex flex-column mt-1 mr-2"
 					>
-						<label class="text-headings mb-0">
+						<label class="mb-0">
 							{{ level.name }}
 						</label>
 						<div>
@@ -113,7 +113,7 @@
 						*ngFor="let level of selectedOrgStructure.levels; index as i"
 						class="d-flex flex-column mt-1 mr-2"
 					>
-						<label class="text-headings mb-0">
+						<label class="mb-0">
 							{{ level.name }}
 						</label>
 						<span class="text-primary">{{ getLevelSelectedUnitHiringManagers(level) }}</span>
@@ -129,7 +129,7 @@
 						*ngFor="let level of selectedOrgStructure.levels; index as i"
 						class="d-flex flex-column mt-1 mr-2"
 					>
-						<label class="text-headings mb-0">
+						<label class="mb-0">
 							{{ level.name }}
 						</label>
 						<div>
@@ -164,7 +164,25 @@
 			</div>
 		</div>
 		<div *ngIf="isFullDetails">
-			<div class="mb-2">
+			<div *ngIf="salaryScaleLevels.length">
+				<label class="text-headings mb-0 border-bottom w-100">
+					{{ 'man_power_plan.salary_scale_structure' | translate }}
+				</label>
+				<div class="mt-2 d-flex">
+					<div *ngFor="let level of salaryScaleLevels; index as i" class="d-flex flex-column mt-1 mr-2">
+						<label class="b-0">
+							{{ level.name }}
+						</label>
+						<div>
+							<hyr-form-input
+								[input]="salaryScaleLevelsSchemas[i]"
+								[form]="salaryScaleLevelsFormGroup"
+							></hyr-form-input>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="mb-2 mt-2">
 				<div class="row w-100">
 					<hyr-job-post-field
 						*ngFor="let field of extraDetailsFields"

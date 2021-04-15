@@ -1,7 +1,18 @@
 export interface ScaleLevel {
+	units?: Unit[];
+	deleted?: boolean;
 	_id: string;
 	name: string;
 	order: number;
+}
+
+export interface Unit {
+	deleted: boolean;
+	_id: string;
+	name: string;
+	level: string;
+	parent: string;
+	__v: number;
 }
 
 export interface ScaleUnit {

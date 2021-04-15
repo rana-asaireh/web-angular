@@ -73,6 +73,7 @@ export class JobPostSubmitService {
 				job_requirements: formData.jobRequirements,
 				joining_date: formData.joiningDate ? yearMonthDay(formData.joiningDate) : '',
 				immediately: !!formData.immediately,
+				salary_scale_units: formData.salaryScaleLevels ? Object.values(formData.salaryScaleLevels) : [],
 			},
 			preferable: {
 				skills: formData.skills,
@@ -85,14 +86,14 @@ export class JobPostSubmitService {
 				marital_status: formData.martialStatus,
 			},
 			selection_criteria: {
-				applicant_location: !!formData.criteriaApplicantLocation,
-				age: !!formData.criteriaAge,
-				applicant_city: !!formData.criteriaApplicantCity,
-				years_of_experience: !!formData.criteriaYearOfExperience,
-				applicant_nationality: !!formData.criteriaApplicantNationality,
-				experience_level: !!formData.criteriaExperienceLevel,
-				gender: !!formData.criteriaGender,
-				language: !!formData.criteriaLanguage,
+				applicant_location: formData.criteriaApplicantLocation,
+				age: formData.criteriaAge,
+				applicant_city: formData.criteriaApplicantCity,
+				years_of_experience: formData.criteriaYearOfExperience,
+				applicant_nationality: formData.criteriaApplicantNationality,
+				experience_level: formData.criteriaExperienceLevel,
+				gender: formData.criteriaGender,
+				language: formData.criteriaLanguage,
 			},
 		} as JobPost;
 	}
@@ -111,7 +112,9 @@ export class JobPostSubmitService {
 				approversFormGroup[
 					this.getLevelControlName('orgStructureLevelApprovers', approverUnit?.level as Level)
 				] || [];
-			unitApprovers.push(approver.admins[0]._id);
+			if (approver.admins[0]?._id) {
+				unitApprovers.push(approver.admins[0]._id);
+			}
 			approversFormGroup[
 				this.getLevelControlName('orgStructureLevelApprovers', approverUnit?.level as Level)
 			] = unitApprovers;
@@ -127,11 +130,21 @@ export class JobPostSubmitService {
 				hiringManagersFormGroup[
 					this.getLevelControlName('orgStructureLevelHiringManagers', hiringManagerUnit?.level as Level)
 				] || [];
-			unitHiringManagers.push(hiringManager.admins[0]._id);
+			if (hiringManager.admins[0]?._id) {
+				unitHiringManagers.push(hiringManager.admins[0]._id);
+			}
 			hiringManagersFormGroup[
 				this.getLevelControlName('orgStructureLevelHiringManagers', hiringManagerUnit?.level as Level)
 			] = unitHiringManagers;
 		});
+
+		// create salaryScaleLevels form group
+		const salaryScaleLevels = {};
+		if (jobPost.extra_details?.salary_scale_units) {
+			jobPost.extra_details.salary_scale_units.forEach((unit: any) => {
+				salaryScaleLevels[this.getLevelControlName('salaryScaleLevels', unit.level)] = unit._id;
+			});
+		}
 
 		const extraDetails = jobPost.extra_details
 			? {
@@ -164,6 +177,7 @@ export class JobPostSubmitService {
 					jobRequirements: jobPost.extra_details.job_requirements,
 					joiningDate: generateDateObject(jobPost.extra_details.joining_date),
 					immediately: jobPost.extra_details.immediately,
+					salaryScaleLevels,
 			  }
 			: null;
 		const preferable = jobPost.preferable

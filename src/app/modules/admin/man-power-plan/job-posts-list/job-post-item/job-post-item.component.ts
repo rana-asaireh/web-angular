@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { JobPost } from '@shared/models/job-post-item.model';
+import { EditJobPostEvent, JobPost } from '@shared/models/job-post-item.model';
 import { OrgStructure } from '@shared/models/org-structure';
 import { JobPostListService } from '../job-post-list.service';
 
@@ -20,7 +20,7 @@ export class JobPostItemComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() userOrgStructures: OrgStructure[] = [];
 	@Input() websiteSettings: any = null;
-	@Output() editJobPostItem: EventEmitter<JobPost> = new EventEmitter();
+	@Output() editJobPostItem: EventEmitter<EditJobPostEvent> = new EventEmitter();
 	@Output() deleteJobPostItem: EventEmitter<JobPost> = new EventEmitter();
 	@Output() jobPostUpdated = new EventEmitter<any>();
 	selectCheckbox: any = {};

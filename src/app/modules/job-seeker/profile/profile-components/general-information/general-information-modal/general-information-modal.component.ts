@@ -1,5 +1,5 @@
 import { ToastService } from '@shared/services/toast/toast.service';
-import { ProfileService } from './../../../services/profile.service';
+import { ProfileService } from '../../../services/profile.service';
 import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
@@ -34,7 +34,7 @@ export class GeneralInformationModalComponent implements OnInit {
 				const data = {
 					...this.formGroup.value.general_information,
 					...this.formGroup.value.general_information.visual_information,
-					mobile_number: this.formGroup.value.general_information.mobile_number.number,
+					mobile_number: this.formGroup.value.general_information.mobile_number,
 					cv: {
 						file: this.formGroup.value.general_information.cv,
 						default: true,

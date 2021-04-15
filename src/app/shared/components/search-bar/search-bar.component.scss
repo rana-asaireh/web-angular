@@ -9,3 +9,12 @@
 		width: auto;
 	}
 }
+
+::ng-deep {
+	.btn-primary {
+		&.material-icons {
+			color: $white !important;
+			font-size: inherit !important;
+		}
+	}
+}

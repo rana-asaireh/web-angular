@@ -14,6 +14,7 @@
 			[formGroup]="formGroup"
 			[selectedCategory]="selectedCategory"
 			[permissionsList]="permissionsList"
+			*ngIf="(roleId && permissionsList.length) || !roleId"
 		></hyr-permissions-list>
 
 		<div class="mt-5" *ngIf="canCreate || canUpdate">

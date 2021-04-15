@@ -1,4 +1,4 @@
-<div class="bg-white" *ngIf="organizationList">
+<div class="bg-white h-100" *ngIf="organizationList">
 	<div
 		*ngIf="!organizationList.docs.length && !searchFilter.query"
 		class="d-flex flex-column align-items-center justify-content-center h-100 text-capitalize"
@@ -11,10 +11,14 @@
 				link="./create"
 				fontIcon="icomoon-project-base"
 				label="settings.org_structure.project_based_structure"
+				classes="d-flex justify-content-center"
 			></hyr-box-card>
 		</div>
 	</div>
-	<div *ngIf="organizationList.docs.length" class="h-100 d-flex flex-column">
+	<div
+		*ngIf="organizationList.docs.length || (noResultsFound && searchFilter.query)"
+		class="h-100 d-flex flex-column"
+	>
 		<div class="page-head d-block d-md-flex">
 			<h2 class="fs-20 text-headings mb-2 mb-md-0">
 				{{ 'settings.org_structure.project_based_structure' | translate }}
@@ -37,9 +41,14 @@
 		</div>
 
 		<hyr-alert *ngIf="alertMessage" [alertType]="alertType" [message]="alertMessage"></hyr-alert>
+		<hyr-no-results-found [noResultsFound]="noResultsFound"></hyr-no-results-found>
 
 		<div class="row no-gutters p-4">
-			<div class="col-12 d-flex flex-column border-bottom py-4" *ngFor="let orgItem of organizationList.docs">
+			<div
+				class="col-12 d-flex flex-column py-4"
+				[ngClass]="[index ? 'border-top' : '']"
+				*ngFor="let orgItem of organizationList.docs; let index = index"
+			>
 				<h5 class="w-100">{{ orgItem.name }}</h5>
 				<div class="row justify-content-between">
 					<div class="col-md-9">
@@ -84,4 +93,3 @@
 		></hyr-pagination>
 	</div>
 </div>
-<hyr-no-results-found [noResultsFound]="noResultsFound"></hyr-no-results-found>

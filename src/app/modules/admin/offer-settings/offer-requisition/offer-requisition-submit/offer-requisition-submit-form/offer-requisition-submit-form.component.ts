@@ -8,6 +8,7 @@ import { OFFER_REQUISITION_TYPE } from '@shared/constants';
 import { OfferRequisition } from '@shared/models/offer-requisition.model';
 import { User } from '@shared/models/user.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
+import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 
 @Component({
 	selector: 'hyr-offer-requisition-submit-form',
@@ -17,6 +18,7 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 export class OfferRequisitionSubmitFormComponent implements OnChanges {
 	formGroup: FormGroup = new FormGroup({});
 	@Output() formSubmitted = new EventEmitter<any>();
+	@Output() usersSearched = new EventEmitter<any>();
 	@Input() type: string | null = '';
 	@Input() users = [];
 	@Input() loading = false;
@@ -45,6 +47,7 @@ export class OfferRequisitionSubmitFormComponent implements OnChanges {
 		config: {
 			hideTopLabel: true,
 			multiple: true,
+			isSearchable: true,
 		},
 	});
 
@@ -53,6 +56,7 @@ export class OfferRequisitionSubmitFormComponent implements OnChanges {
 		private fb: FormBuilder,
 		private ref: ChangeDetectorRef,
 		private fullName: FullNamePipe,
+		private usersService: UsersService,
 	) {}
 
 	ngOnChanges(): void {
@@ -174,5 +178,17 @@ export class OfferRequisitionSubmitFormComponent implements OnChanges {
 				value: this.fullName.transform(user),
 			};
 		});
+	}
+
+	loadUsers(searchQuery: any = ''): void {
+		this.usersService.getUsersList({ name: searchQuery?.data?.term }).subscribe((users: any) => {
+			this.users = users.docs;
+			this.setApprvoers();
+			this.updateSelectedUsers();
+		});
+	}
+
+	dropdownSearched(event: any): void {
+		this.loadUsers(event);
 	}
 }

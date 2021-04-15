@@ -16,7 +16,7 @@
 				type="button"
 				classes="p-1 m-1 text-body border-body"
 				icon="edit"
-				(clicked)="editJobPostItem.emit(jobPost)"
+				(clicked)="editJobPostItem.emit({ jobPost: jobPost })"
 				*ngIf="canUpdate"
 			></hyr-button>
 		</div>
@@ -28,6 +28,7 @@
 			[received]="received"
 			(jobPostUpdated)="jobPostUpdate($event)"
 			[websiteSettings]="websiteSettings"
+			(editJobPostItem)="editJobPostItem.emit($event)"
 		></hyr-info-section>
 		<hr />
 

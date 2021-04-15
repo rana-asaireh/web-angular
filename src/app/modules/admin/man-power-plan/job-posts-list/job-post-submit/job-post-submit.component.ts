@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { JOB_POST_ITEM_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { JobPost, UnitApprover } from '@shared/models/job-post.model';
 import { AdminsList } from '@shared/models/admin.model';
 import { OrgStructure, Unit } from '@shared/models/org-structure';
@@ -13,6 +13,8 @@ import { combineLatest } from 'rxjs';
 import { OrgStructureUnitsService } from '../../../org-structure/org-structure-units/services/org-structure-units.service';
 import { User } from '@shared/models/user.model';
 import { TranslateService } from '@ngx-translate/core';
+import { SalaryScaleService } from '../../../offer-settings/salary-scale/service/salary-scale.service';
+import { ScaleLevel } from '@shared/models/salary-scale';
 
 @Component({
 	selector: 'hyr-job-post-submit',
@@ -23,6 +25,7 @@ export class JobPostSubmitComponent implements OnInit {
 	@Input() id = '';
 	@Input() formInitialValue: any = null;
 	@Input() isEdit = false;
+	@Input() requestJob = false;
 	@Output() fullDetailsOpened: EventEmitter<any> = new EventEmitter();
 	isFullDetails = false;
 	form: FormGroup = new FormGroup({});
@@ -30,6 +33,9 @@ export class JobPostSubmitComponent implements OnInit {
 	loading = false;
 	admins: AdminsList | null = null;
 	recruitersList: AdminsList | null = null;
+	salaryScaleLevels: ScaleLevel[] = [];
+	salaryScaleLevelsCopy: ScaleLevel[] = [];
+
 	constructor(
 		public activeModal: NgbActiveModal,
 		private jobPostListService: JobPostListService,
@@ -37,6 +43,7 @@ export class JobPostSubmitComponent implements OnInit {
 		private jobPostSubmitService: JobPostSubmitService,
 		private orgStructureService: OrgStructureService,
 		private orgStructureUnitsService: OrgStructureUnitsService,
+		private salaryScaleService: SalaryScaleService,
 		private translateService: TranslateService,
 	) {}
 
@@ -48,12 +55,16 @@ export class JobPostSubmitComponent implements OnInit {
 		combineLatest([
 			this.orgStructureService.getCurrentUserOrgStructures(),
 			this.orgStructureUnitsService.getAdmins('active', 1000),
-		]).subscribe(([currentUserOrgStructures, admins]) => {
+			// here we need to load salary scale levels
+			this.salaryScaleService.getSalaryScaleLevels(),
+		]).subscribe(([currentUserOrgStructures, admins, salaryScaleStructure]) => {
 			this.orgStructureList = currentUserOrgStructures;
 			this.admins = admins;
 			this.recruitersList = { ...admins };
+			this.salaryScaleLevelsCopy = salaryScaleStructure;
 			// if id passed, then we are editing job post
 			if (this.id) {
+				this.salaryScaleLevels = salaryScaleStructure;
 				this.isFullDetails = true;
 				// here we need to load job post data
 				this.jobPostSubmitService.getJobPost(this.id).subscribe(response => {
@@ -138,7 +149,10 @@ export class JobPostSubmitComponent implements OnInit {
 						classname: 'bg-success text-light',
 						delay: TOAST_DEFAULT_DELAY,
 					});
-					this.activeModal.close();
+					this.doExtraActions().then(() => {
+						this.activeModal.close();
+						this.loading = false;
+					});
 				},
 				_ => {
 					this.loading = false;
@@ -185,7 +199,10 @@ export class JobPostSubmitComponent implements OnInit {
 						classname: 'bg-success text-light',
 						delay: TOAST_DEFAULT_DELAY,
 					});
-					this.activeModal.close();
+					this.doExtraActions().then(() => {
+						this.activeModal.close();
+						this.loading = false;
+					});
 				},
 				_ => {
 					this.loading = false;
@@ -197,8 +214,27 @@ export class JobPostSubmitComponent implements OnInit {
 	}
 
 	seeFullDetails(): void {
+		this.salaryScaleLevels = this.salaryScaleLevelsCopy;
 		// here we need to save the data already entered and bring it up on the full form\
 		this.isFullDetails = true;
 		this.fullDetailsOpened.emit(true);
+	}
+
+	doExtraActions(): Promise<any> {
+		return new Promise(resolve => {
+			// here we need to check if there is additional actions to be done, like approving
+			if (this.requestJob) {
+				// request job approval
+				this.jobPostListService.performAction(this.id, JOB_POST_ITEM_ACTIONS.REQUEST_JOB).subscribe(_ => {
+					resolve({});
+					this.toastService.show(this.translateService.instant('man_power_plan.request_successfully'), {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+				});
+			} else {
+				resolve({});
+			}
+		});
 	}
 }

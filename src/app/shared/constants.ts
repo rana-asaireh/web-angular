@@ -243,6 +243,9 @@ export const NOTICE_PERIODS = [
 export const ACTIONS = {
 	INTERVIEW: 'interview',
 	PROFILE_APPROVAL: 'profile_approval',
+	CHECKLIST_WITH_UPLOAD: 'checklist_with_upload',
+	OFFER_CYCLE: 'offer_cycle',
+	BOARDING_LIST: 'boarding_list',
 	SHARED: 'shared',
 };
 export const APPLICATION_STAGES = {
@@ -301,4 +304,26 @@ export const DAYS_OF_WEEK = [
 	'others.thursday',
 	'others.friday',
 	'others.saturday',
+];
+
+export const JOB_POST_ITEM_ACTIONS = {
+	CREATE_JOB: 'create_job',
+	REQUEST_JOB: 'request_job',
+	RE_REQUEST_JOB: 're_request_job',
+	DELETE_JOB: 'delete_job',
+	MODIFY_JOB: 'modify_job',
+	DETAILS: 'details',
+	PUT_ON_HOLD: 'put_on_hold',
+	CANCEL_JOB: 'cancel_job',
+	CLOSE_JOB: 'close_job',
+	RE_OPEN_JOB: 're_open_job',
+	PUBLISH_JOB: 'publish_job',
+	APPROVE_JOB: 'approve_job',
+	REJECT_JOB: 'reject_job',
+};
+
+export const SEARCH_BAR_FILTER_OPTIONS = [
+	{ id: 1, key: 'all', value: 'all' },
+	{ id: 2, key: 'active', value: 'active' },
+	{ id: 3, key: 'deleted', value: 'deleted' },
 ];
