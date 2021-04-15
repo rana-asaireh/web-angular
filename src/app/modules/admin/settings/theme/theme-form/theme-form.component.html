@@ -48,7 +48,7 @@
 			</div>
 		</div>
 	</section>
-	<div class="px-4 py-3 border-top bg-white d-flex justify-content-end">
+	<div class="px-4 py-3 border-top bg-white d-flex justify-content-end" *ngIf="canUpdate">
 		<hyr-button
 			label="{{ 'settings.theme.update' | translate }}"
 			type="button"

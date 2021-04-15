@@ -8,6 +8,8 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { RolesService } from '../../services/roles.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
+import { ADMIN_ROLES } from '@shared/constants';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 @Component({
 	selector: 'hyr-roles-submit-form',
 	templateUrl: './roles-submit-form.component.html',
@@ -32,12 +34,15 @@ export class RolesSubmitFormComponent implements OnInit {
 		},
 	});
 	selectedCategory = 0;
+	canCreate = false;
+	canUpdate = false;
 
 	constructor(
 		private rolesService: RolesService,
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
 		private router: Router,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -55,6 +60,12 @@ export class RolesSubmitFormComponent implements OnInit {
 				}
 			});
 		}
+		this.initRoles();
+	}
+
+	initRoles(): void {
+		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_CREATE);
+		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_UPDATE);
 	}
 
 	onSubmit(): void {

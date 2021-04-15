@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { ThemeService } from './theme.service';
 import { Theme } from '@shared/models/theme.model';
 import { FormGroup } from '@angular/forms';
+import { ADMIN_ROLES } from '@shared/constants';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-theme',
@@ -14,14 +16,21 @@ export class ThemeComponent implements OnInit {
 	errorMsg = '';
 	theme: any;
 	formGroup: FormGroup = new FormGroup({});
+	canUpdate = false;
 
-	constructor(private themeService: ThemeService) {
+	constructor(private themeService: ThemeService, private currentUserService: CurrentUserService) {}
+
+	ngOnInit(): void {
 		this.themeService.getTheme().subscribe((data: Theme) => {
 			this.theme = data;
 		});
+
+		this.initRoles();
 	}
 
-	ngOnInit(): void {}
+	initRoles(): void {
+		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.THEME_SETTINGS_UPDATE);
+	}
 
 	onSubmit(themeData: any): void {
 		this.isLoading = true;

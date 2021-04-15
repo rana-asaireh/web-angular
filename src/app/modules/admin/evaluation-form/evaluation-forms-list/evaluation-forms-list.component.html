@@ -37,7 +37,7 @@
 				[isLoading]="false"
 				(formSubmitted)="submitSearch($event)"
 			></hyr-search-bar>
-			<button class="btn btn-primary text-capitalize rounded px-4 my-1" routerLink="./create">
+			<button class="btn btn-primary text-capitalize rounded px-4 my-1" routerLink="./create" *ngIf="canCreate">
 				{{ 'settings.admin.users.create_new' | translate }}
 			</button>
 		</div>
@@ -53,6 +53,8 @@
 			(delete)="deleteModal(form)"
 			(edit)="onEdit(form._id)"
 			[deleted]="form.deleted || false"
+			[canEdit]="canUpdate"
+			[canDelete]="canDelete"
 		></hyr-list-card>
 	</div>
 	<hyr-no-results-found [noResultsFound]="noResultsFound"></hyr-no-results-found>

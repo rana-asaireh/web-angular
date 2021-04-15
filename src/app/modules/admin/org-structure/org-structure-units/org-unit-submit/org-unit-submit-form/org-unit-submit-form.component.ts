@@ -61,6 +61,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 		validation: { required: true },
 		config: {
 			classes: 'w-100',
+			isSearchable: true,
 		},
 	});
 	hiringManagers: InputBase<string[]> = new Dropdown({
@@ -70,6 +71,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 		config: {
 			classes: 'w-100',
 			multiple: true,
+			isSearchable: true,
 		},
 	});
 	approvers: Dropdown<string[]> = new Dropdown({
@@ -79,6 +81,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 		config: {
 			classes: 'w-100',
 			multiple: true,
+			isSearchable: true,
 		},
 	});
 	selectedLevel: Level | undefined;
@@ -159,6 +162,9 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 				hiringManagers: this.unit?.hiring_managers,
 				approvers: this.unit?.approvers,
 			});
+			if (this.level?.config) {
+				this.level.config.isReadOnly = true;
+			}
 			this.onLevelChanged({ id: this.unit?.level });
 		}
 		if (changes.parentUintList && this.parentUintList?.length) {

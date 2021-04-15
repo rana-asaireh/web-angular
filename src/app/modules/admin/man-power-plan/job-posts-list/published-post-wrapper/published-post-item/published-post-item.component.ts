@@ -13,6 +13,7 @@ import { Datepicker } from '@shared/components/form-inputs/components/datepicker
 import { formatDate } from '@angular/common';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
+import { JOB_POST_ITEM_ACTIONS } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-published-post-item',
@@ -132,9 +133,17 @@ export class PublishedPostItemComponent implements OnInit {
 		});
 	}
 
+	showDetails(): void {
+		this.router.navigate(['admin/man-power-plan/details', { jobPostId: this.jobPost._id }]);
+	}
+
 	performAction(action: any): void {
-		if (action.key === 're_open_job') {
+		if (action.key === JOB_POST_ITEM_ACTIONS.DETAILS) {
+			this.showDetails();
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.RE_OPEN_JOB) {
 			this.openExpiryDateModal(action);
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.MODIFY_JOB) {
+			this.openJobPostSubmit();
 		} else {
 			this.openConfirmation(action);
 		}

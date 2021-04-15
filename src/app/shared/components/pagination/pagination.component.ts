@@ -12,6 +12,7 @@ export class PaginationComponent implements OnChanges {
 	@Input() pageSize = getPaginationInitials().pageSize;
 	@Input() collectionSize = getPaginationInitials().collectionSize;
 	@Input() maxSize = getPaginationInitials().collectionSize;
+	@Input() size!: 'lg' | 'sm';
 
 	@Output() valueChange = new EventEmitter();
 

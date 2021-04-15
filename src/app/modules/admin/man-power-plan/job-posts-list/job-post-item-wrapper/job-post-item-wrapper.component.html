@@ -28,7 +28,7 @@
 				></hyr-form-input>
 			</div>
 			<hyr-button
-				*ngIf="type === 'budgeted_vacancies'"
+				*ngIf="type === 'budgeted_vacancies' && canCreate"
 				classes="btn btn-primary mt-4"
 				label="man_power_plan.add_vacancy"
 				(clicked)="addBudgetedVacancies()"
@@ -52,6 +52,8 @@
 					(jobPostUpdated)="jobPostUpdated()"
 					[userOrgStructures]="userOrgStructures"
 					[websiteSettings]="websiteSettings"
+					[canUpdate]="canUpdate"
+					[canDelete]="canDelete"
 				></hyr-job-post-item>
 			</div>
 			<hyr-pagination

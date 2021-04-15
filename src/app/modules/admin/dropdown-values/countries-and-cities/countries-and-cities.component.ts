@@ -8,12 +8,14 @@ import {
 	DROPDOWN_VALUES_SECTION_TYPES,
 	getPaginationInitials,
 	TOAST_DEFAULT_DELAY,
+	ADMIN_ROLES,
 } from '@shared/constants';
 import { CitiesList, CountriesList, Country } from '@shared/models/countries-and-cities.model';
 import { DropdownValuesPopupService } from '../popups/popup.service';
 import { CountriesAndCitiesService } from './countries-and-cities.service';
 import { UniversitiesService } from '../universities/universities.service';
 import { Observable } from 'rxjs';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-countries-and-cities',
@@ -39,6 +41,15 @@ export class CountriesAndCitiesComponent implements OnInit {
 	type = DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER;
 	countriesSelectedFilter = 'Active';
 	citiesSelectedFilter = 'Active';
+	canCreateCountry = false;
+	canUpdateCountry = false;
+	canDeleteCountry = false;
+	canCreateCity = false;
+	canUpdateCity = false;
+	canDeleteCity = false;
+	canCreateUniversity = false;
+	canUpdateUniversity = false;
+	canDeleteUniversity = false;
 
 	constructor(
 		private countriesAndCitiesService: CountriesAndCitiesService,
@@ -47,6 +58,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 		private dropdownValuesPopupService: DropdownValuesPopupService,
 		private toastService: ToastService,
 		private universitiesService: UniversitiesService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -54,6 +66,20 @@ export class CountriesAndCitiesComponent implements OnInit {
 			? DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER
 			: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST;
 		this.loadCountries();
+		this.initRoles();
+	}
+
+	initRoles(): void {
+		this.canCreateCountry = this.currentUserService.hasPermission(ADMIN_ROLES.COUNTRIES_CREATE);
+		this.canUpdateCountry = this.currentUserService.hasPermission(ADMIN_ROLES.COUNTRIES_UPDATE);
+		this.canDeleteCountry = this.currentUserService.hasPermission(ADMIN_ROLES.COUNTRIES_DELETE);
+		this.canCreateCity = this.currentUserService.hasPermission(ADMIN_ROLES.CITIES_CREATE);
+		this.canUpdateCity = this.currentUserService.hasPermission(ADMIN_ROLES.CITIES_UPDATE);
+		this.canDeleteCity = this.currentUserService.hasPermission(ADMIN_ROLES.CITIES_DELETE);
+		this.canCreateUniversity = this.currentUserService.hasPermission(ADMIN_ROLES.UNIVERSITIES_CREATE);
+		this.canUpdateUniversity = this.currentUserService.hasPermission(ADMIN_ROLES.UNIVERSITIES_UPDATE);
+		this.canDeleteUniversity = this.currentUserService.hasPermission(ADMIN_ROLES.UNIVERSITIES_DELETE);
+		console.log(this.canCreateCountry);
 	}
 
 	loadCountries(): void {

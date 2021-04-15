@@ -22,18 +22,23 @@
 	*ngIf="(loaded && roles.docs.length) || searchQuery.name || searchQuery.status"
 	class="bg-white h-100 d-flex flex-column"
 >
-	<div class="page-head d-md-flex">
-		<h2 class="fs-20 text-capitalize m-0">{{ 'settings.roles.list.header_text' | translate }}</h2>
+	<div class="page-head d-md-flex text-capitalize">
+		<h2 class="fs-20 m-0">{{ 'settings.roles.list.header_text' | translate }}</h2>
 		<div class="d-flex flex-column flex-md-row">
 			<hyr-search-bar
 				class="mt-1 mr-1"
 				[isLoading]="false"
 				[hideFilter]="false"
 				(formSubmitted)="submitSearch($event)"
+				[filter]="'active'"
 			></hyr-search-bar>
-			<button class="btn btn-primary text-capitalize rounded px-4 my-1" routerLink="./create">
-				{{ 'settings.admin.users.create_new' | translate }}
-			</button>
+			<hyr-button
+				classes="btn-primary text-capitalize rounded px-4 my-1"
+				label="settings.admin.users.create_new"
+				routerLink="./create"
+				*ngIf="canCreate"
+			>
+			</hyr-button>
 		</div>
 	</div>
 	<hyr-alert *ngIf="alertMessage" [alertType]="alertType" [message]="alertMessage"></hyr-alert>
