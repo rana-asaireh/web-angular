@@ -21,7 +21,8 @@ export class Actions {
 		{
 			key: JOB_POST_ITEM_ACTIONS.DETAILS,
 			label: 'man_power_plan.details',
-			roles: ['hiring_manager', 'recruiter'],
+			roles: ['hiring_manager'],
+			icon: 'visibility',
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.PUT_ON_HOLD,
