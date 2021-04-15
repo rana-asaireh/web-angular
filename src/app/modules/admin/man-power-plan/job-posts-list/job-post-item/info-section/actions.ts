@@ -1,60 +1,60 @@
-import { JOB_POST_ITEM_ACTIONS } from '@shared/constants';
+import { FIXED_ROLES, JOB_POST_ITEM_ACTIONS } from '@shared/constants';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 export class Actions {
 	allActions = [
-		{ key: JOB_POST_ITEM_ACTIONS.CREATE_JOB, roles: ['hiring_manager'] },
+		{ key: JOB_POST_ITEM_ACTIONS.CREATE_JOB, roles: [FIXED_ROLES.hiring_manager.key] },
 		{
 			key: JOB_POST_ITEM_ACTIONS.REQUEST_JOB,
 			label: 'man_power_plan.request_job',
-			roles: ['hiring_manager', 'recruiter'],
+			roles: [FIXED_ROLES.hiring_manager.key, FIXED_ROLES.recruiter.key],
 			confirmationLabel: 'man_power_plan.request_job_post_confirmation',
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.RE_REQUEST_JOB,
 			label: 'man_power_plan.request_again',
-			roles: ['hiring_manager', 'recruiter'],
+			roles: [FIXED_ROLES.hiring_manager.key, FIXED_ROLES.recruiter.key],
 			confirmationLabel: 'man_power_plan.re_request_job_post_confirmation',
 		},
-		{ key: JOB_POST_ITEM_ACTIONS.DELETE_JOB, roles: ['hiring_manager'] },
-		{ key: JOB_POST_ITEM_ACTIONS.MODIFY_JOB, roles: ['hiring_manager'] },
+		{ key: JOB_POST_ITEM_ACTIONS.DELETE_JOB, roles: [FIXED_ROLES.hiring_manager.key] },
+		{ key: JOB_POST_ITEM_ACTIONS.MODIFY_JOB, roles: [FIXED_ROLES.hiring_manager.key] },
 		{
 			key: JOB_POST_ITEM_ACTIONS.DETAILS,
 			label: 'man_power_plan.details',
-			roles: ['hiring_manager'],
+			roles: [FIXED_ROLES.hiring_manager.key],
 			icon: 'visibility',
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.PUT_ON_HOLD,
 			label: 'man_power_plan.put_on_hold',
-			roles: ['hiring_manager'],
+			roles: [FIXED_ROLES.hiring_manager.key],
 			confirmationLabel: 'man_power_plan.put_on_hold_job_post_confirmation',
 			icon: 'block',
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.CANCEL_JOB,
 			label: 'man_power_plan.cancel_job',
-			roles: ['hiring_manager'],
+			roles: [FIXED_ROLES.hiring_manager.key],
 			confirmationLabel: 'man_power_plan.cancel_job_post_confirmation',
 			icon: 'remove',
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.CLOSE_JOB,
 			label: 'man_power_plan.close_job',
-			roles: ['hiring_manager'],
+			roles: [FIXED_ROLES.hiring_manager.key],
 			confirmationLabel: 'man_power_plan.close_job_post_confirmation',
 			icon: 'close',
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.RE_OPEN_JOB,
 			label: 'man_power_plan.open_job',
-			roles: ['hiring_manager'],
+			roles: [FIXED_ROLES.hiring_manager.key],
 			confirmationLabel: 'man_power_plan.open_job_post_confirmation',
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.PUBLISH_JOB,
 			label: 'man_power_plan.publish_job',
-			roles: ['recruiter'],
+			roles: [FIXED_ROLES.recruiter.key],
 			confirmationLabel: 'man_power_plan.publish_job_post_confirmation',
 		},
 	];
