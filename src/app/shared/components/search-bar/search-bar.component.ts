@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
+import { SEARCH_BAR_FILTER_OPTIONS } from '@shared/constants';
 import { Dropdown } from '../form-inputs/components/dropdown/dropdown';
 import { TextBox } from '../form-inputs/components/text-box/text-box';
 import { InputBase } from '../form-inputs/input-base';
@@ -41,14 +42,7 @@ export class SearchBarComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 		},
-		options:
-			this.filterOptions && this.filterOptions.length
-				? this.filterOptions
-				: [
-						{ id: 1, key: 'All', value: 'All' },
-						{ id: 2, key: 'active', value: 'Active' },
-						{ id: 3, key: 'deleted', value: 'Deleted' },
-				  ],
+		options: this.filterOptions && this.filterOptions.length ? this.filterOptions : SEARCH_BAR_FILTER_OPTIONS,
 		validation: { required: false },
 		placeholder: this.filterPlaceHolder || 'settings.admin.status',
 		value: this.filter || '',
@@ -79,13 +73,7 @@ export class SearchBarComponent implements OnInit {
 			return item;
 		});
 		this.filterInput.options =
-			this.filterOptions && this.filterOptions.length
-				? this.filterOptions
-				: [
-						{ id: 1, key: 'All', value: 'all' },
-						{ id: 2, key: 'active', value: 'active' },
-						{ id: 3, key: 'deleted', value: 'deleted' },
-				  ];
+			this.filterOptions && this.filterOptions.length ? this.filterOptions : SEARCH_BAR_FILTER_OPTIONS;
 		setTimeout(() => this.form.controls.filter.setValue(this.filter));
 	}
 	ngOnChange(changes: SimpleChanges): void {
