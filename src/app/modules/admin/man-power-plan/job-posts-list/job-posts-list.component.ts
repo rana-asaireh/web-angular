@@ -69,10 +69,12 @@ export class JobPostsListComponent implements OnInit {
 
 		this.isBudgetedVacanciesTabVisible =
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 			this.currentUserService.isSuperAdmin();
 
 		this.isJobRequisitionsTabVisible =
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 			this.currentUserService.isSuperAdmin();
 
 		this.isPublishedJobsTabVisible =
