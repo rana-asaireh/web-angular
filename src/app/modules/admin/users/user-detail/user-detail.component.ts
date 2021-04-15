@@ -77,6 +77,10 @@ export class UserDetailComponent implements OnInit {
 		const id = params ? params.get('id') : null;
 		this.userId = id || '';
 		this.action = id ? 'edit' : 'create';
+		this.loadData(id || undefined);
+	}
+
+	loadData(id?: string): void {
 		const rolesServiceCall = this.userService.getRolesList();
 		if (id) {
 			combineLatest([this.userService.getUserData(id), rolesServiceCall]).subscribe(([userData, roles]) => {
@@ -84,15 +88,20 @@ export class UserDetailComponent implements OnInit {
 				const cleanUserRoles = userData.roles.filter(
 					(userRole: Role) => rolesList.findIndex((role: Role) => role._id === userRole._id) === -1,
 				);
+				// merge user roles with first page roles
 				this.setRolesOptions(rolesList.concat(cleanUserRoles));
-				this.setUserData(userData);
+				this.generateInputs();
+				// TODO fix change detection without using setTimeout
+				setTimeout(() => {
+					this.setUserData(userData);
+				}, 0);
 			});
 		} else {
 			rolesServiceCall.subscribe((result: any) => {
 				this.setRolesOptions(result.docs);
+				this.generateInputs();
 			});
 		}
-		this.generateInputs();
 	}
 
 	generateInputs(): void {
@@ -120,17 +129,13 @@ export class UserDetailComponent implements OnInit {
 	}
 
 	setUserData(user: User): void {
-		setTimeout(() => {
-			this.form.get('email')?.patchValue(user.email);
-			this.form.get('first_name')?.patchValue(user.first_name);
-			this.form.get('last_name')?.patchValue(user.last_name);
-			this.form.get('phone_number')?.patchValue(user.phone_number);
-			const roles = user.roles.map((role: Role) => role._id);
-			this.selectedRoles?.patchValue(roles);
-		}, 0);
+		this.form.patchValue({
+			...user,
+			roles: user.roles.map((role: Role) => role._id),
+		});
 	}
 
-	onSubmit = async () => {
+	onSubmit = () => {
 		this.alertMessage = '';
 		this.formData = this.form.value;
 		if (this.action === 'create') {
