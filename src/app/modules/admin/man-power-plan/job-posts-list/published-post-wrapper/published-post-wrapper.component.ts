@@ -39,6 +39,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 	statuses: any[] = [];
 	form: FormGroup = new FormGroup({});
 	reloadSubscription: any;
+	searchTerm = '';
 
 	constructor(
 		private jobPostListService: JobPostListService,
@@ -158,13 +159,13 @@ export class PublishedPostWrapperComponent implements OnInit {
 			this.loadSectors(event?.event?.control?.value).subscribe((data: any) => {
 				const section = this.getFilterSectionByKey(event.key);
 				section.children = this.getSectionChildren(data);
-				this.reSetFilterSections();
+				this.searchTerm = event?.event?.control?.value;
 			});
 		} else if (event.key === 'functionalAreas') {
 			this.loadFunctionalArea(event?.event?.control?.value).subscribe((data: any) => {
 				const section = this.getFilterSectionByKey(event.key);
 				section.children = this.getSectionChildren(data);
-				this.reSetFilterSections();
+				this.searchTerm = event?.event?.control?.value;
 			});
 		} else if (event.key === 'byUsers') {
 			this.loadAdmins(event?.event?.control?.value).subscribe((data: any) => {
@@ -172,21 +173,15 @@ export class PublishedPostWrapperComponent implements OnInit {
 				section.children = data.docs.map((item: any) => {
 					return { name: this.fullNamePipe.transform(item), id: item._id };
 				});
-				this.reSetFilterSections();
+				this.searchTerm = event?.event?.control?.value;
 			});
 		} else if (event.key === 'jobTypes') {
 			this.loadJobTypes(event?.event?.control?.value).subscribe((data: any) => {
 				const section = this.getFilterSectionByKey(event.key);
 				section.children = this.getSectionChildren(data);
-				this.reSetFilterSections();
+				this.searchTerm = event?.event?.control?.value;
 			});
 		}
-	}
-
-	reSetFilterSections(): void {
-		// this is a trick to make left-side-filter component detect the changes
-		const sectionsTemp = JSON.parse(JSON.stringify(this.filterSections));
-		this.filterSections = sectionsTemp;
 	}
 
 	getFilterSectionByKey(key: string): any {
