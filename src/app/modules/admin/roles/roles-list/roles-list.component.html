@@ -11,9 +11,13 @@
 				</div>
 			</div>
 			<div class="create-user-action">
-				<button class="btn btn-primary text-capitalize px-4 py-2 fs-16" routerLink="./create">
-					{{ 'settings.admin.users.create_button' | translate }}
-				</button>
+				<hyr-button
+					classes="btn-primary text-capitalize px-4 py-2 fs-16"
+					label="settings.admin.users.create_button"
+					routerLink="./create"
+					*ngIf="canCreate"
+				>
+				</hyr-button>
 			</div>
 		</div>
 	</div>
@@ -22,9 +26,9 @@
 	*ngIf="(loaded && roles.docs.length) || searchQuery.name || searchQuery.status"
 	class="bg-white h-100 d-flex flex-column"
 >
-	<div class="page-head d-md-flex text-capitalize">
+	<div class="page-head">
 		<h2 class="fs-20 m-0">{{ 'settings.roles.list.header_text' | translate }}</h2>
-		<div class="d-flex flex-column flex-md-row">
+		<div class="d-flex flex-column flex-md-row form-control-md">
 			<hyr-search-bar
 				class="mt-1 mr-1"
 				[isLoading]="false"

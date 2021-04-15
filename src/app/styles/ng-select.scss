@@ -9,3 +9,21 @@
 		min-height: 45px;
 	}
 }
+
+.form-control-md {
+	.ng-select.ng-select-single {
+		.ng-select-container {
+			height: 42px;
+		}
+	}
+
+	.ng-select.ng-select-multiple {
+		.ng-select-container {
+			min-height: 42px;
+		}
+	}
+
+	.ng-value-container {
+		font-size: 16px;
+	}
+}
