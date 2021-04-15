@@ -241,3 +241,9 @@ export const JOB_POST_ITEM_ACTIONS = {
 	APPROVE_JOB: 'approve_job',
 	REJECT_JOB: 'reject_job',
 };
+
+export const SEARCH_BAR_FILTER_OPTIONS = [
+	{ id: 1, key: 'all', value: 'all' },
+	{ id: 2, key: 'active', value: 'active' },
+	{ id: 3, key: 'deleted', value: 'deleted' },
+];
