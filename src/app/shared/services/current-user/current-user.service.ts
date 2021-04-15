@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 import { BehaviorSubject } from 'rxjs';
-import { ADMIN_ROLES } from '@shared/constants';
+import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants';
 import { UserData } from '../../models/user.model';
 import { LocalStorageService } from '../local-storage/local-storage.service';
 
@@ -159,7 +159,16 @@ export class CurrentUserService {
 	getUserDefaultPage(): string {
 		switch (this.getUserType()) {
 			case 'Admin':
-				return '/admin/man-power-plan';
+				if (
+					this.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+					this.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+					this.hasFixedRole(FIXED_ROLES.interviewer.key) ||
+					this.isSuperAdmin()
+				) {
+					return '/admin/man-power-plan';
+				} else {
+					return '/admin/dropdown-values/job-seeker/sectors';
+				}
 			case 'Jobseeker':
 				if (this.isProfileCompleted()) {
 					return '/job-seeker/profile';

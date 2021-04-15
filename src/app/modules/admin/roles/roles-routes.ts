@@ -2,6 +2,8 @@ import { Routes } from '@angular/router';
 import { ListGuard } from './guards/list.guard';
 import { RolesListComponent } from './roles-list/roles-list.component';
 import { RolesSubmitComponent } from './roles-submit/roles-submit.component';
+import { UpdateGuard } from './guards/update.guard';
+import { CreateGuard } from './guards/create.guard';
 
 const routes: Routes = [
 	{
@@ -12,12 +14,12 @@ const routes: Routes = [
 	{
 		path: 'create',
 		component: RolesSubmitComponent,
-		canActivate: [ListGuard],
+		canActivate: [CreateGuard],
 	},
 	{
 		path: 'update/:id',
 		component: RolesSubmitComponent,
-		canActivate: [ListGuard],
+		canActivate: [UpdateGuard],
 	},
 ];
 

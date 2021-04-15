@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { LeftNavItem } from '../../models/left-nav.model';
-import { ADMIN_ROLES, USER_TYPES } from '@shared/constants';
+import { ADMIN_ROLES, FIXED_ROLES, USER_TYPES } from '@shared/constants';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Injectable({
@@ -38,6 +38,7 @@ export class LeftNavService {
 					{
 						title: 'Dropdown Values ',
 						link: '/admin/dropdown-values',
+						// drop downs always will have list permission
 						hasPermission: true,
 						children: [
 							{
@@ -269,8 +270,11 @@ export class LeftNavService {
 				children: [],
 				link: '/admin/man-power-plan',
 				userType: USER_TYPES.ADMIN,
-				// TODO:: need to be discussed to know correct roles here
-				hasPermission: true,
+				hasPermission:
+					this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+					this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+					this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
+					this.currentUserService.isSuperAdmin(),
 			},
 			{
 				section: 'man_power_plane',
