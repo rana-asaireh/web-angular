@@ -73,7 +73,7 @@ export class JobPostSubmitService {
 				job_requirements: formData.jobRequirements,
 				joining_date: formData.joiningDate ? yearMonthDay(formData.joiningDate) : '',
 				immediately: !!formData.immediately,
-				salary_scale_units: Object.values(formData.salaryScaleLevels),
+				salary_scale_units: formData.salaryScaleLevels ? Object.values(formData.salaryScaleLevels) : [],
 			},
 			preferable: {
 				skills: formData.skills,
@@ -112,7 +112,9 @@ export class JobPostSubmitService {
 				approversFormGroup[
 					this.getLevelControlName('orgStructureLevelApprovers', approverUnit?.level as Level)
 				] || [];
-			unitApprovers.push(approver.admins[0]._id);
+			if (approver.admins[0]?._id) {
+				unitApprovers.push(approver.admins[0]._id);
+			}
 			approversFormGroup[
 				this.getLevelControlName('orgStructureLevelApprovers', approverUnit?.level as Level)
 			] = unitApprovers;
@@ -128,7 +130,9 @@ export class JobPostSubmitService {
 				hiringManagersFormGroup[
 					this.getLevelControlName('orgStructureLevelHiringManagers', hiringManagerUnit?.level as Level)
 				] || [];
-			unitHiringManagers.push(hiringManager.admins[0]._id);
+			if (hiringManager.admins[0]?._id) {
+				unitHiringManagers.push(hiringManager.admins[0]._id);
+			}
 			hiringManagersFormGroup[
 				this.getLevelControlName('orgStructureLevelHiringManagers', hiringManagerUnit?.level as Level)
 			] = unitHiringManagers;
@@ -136,9 +140,11 @@ export class JobPostSubmitService {
 
 		// create salaryScaleLevels form group
 		const salaryScaleLevels = {};
-		jobPost.extra_details.salary_scale_units.forEach((unit: any) => {
-			salaryScaleLevels[this.getLevelControlName('salaryScaleLevels', unit.level)] = unit._id;
-		});
+		if (jobPost.extra_details?.salary_scale_units) {
+			jobPost.extra_details.salary_scale_units.forEach((unit: any) => {
+				salaryScaleLevels[this.getLevelControlName('salaryScaleLevels', unit.level)] = unit._id;
+			});
+		}
 
 		const extraDetails = jobPost.extra_details
 			? {

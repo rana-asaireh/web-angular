@@ -1,3 +1,4 @@
+import { Unit } from '@shared/models/org-structure';
 import { Component, OnInit } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
@@ -69,7 +70,7 @@ export class OrgUnitSubmitComponent implements OnInit {
 		if (dropdownChangeEvent && dropdownChangeEvent.id) {
 			this.orgStructureUnitsService.getParentLevelUnits(dropdownChangeEvent.id).subscribe(
 				data => {
-					this.parentUintList = data?.units;
+					this.parentUintList = data?.units?.filter((unit: Unit) => unit._id !== this.unitId);
 				},
 				() => {},
 			);
