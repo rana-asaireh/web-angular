@@ -318,6 +318,7 @@
 			"at_least_one_level_required": "At least one level is required"
 		},
 		"offer_settings": {
+            "salary_range": "Salary Range",
 			"create_new_offer_letter": "Create New Offer Letter",
 			"update_offer_letter": "Update Offer Letter",
 			"name_offer_letter": "Name of Offer Letter",
@@ -385,7 +386,13 @@
 			"notify_candidates": "Notify Candidates",
 			"email_template_updated_successfully": "Email template updated successfully",
 			"general": "General",
-			"user_emails": "User Emails"
+			"user_emails": "User Emails",
+            "offer_approval": "Offer Approval",
+            "jobseeker_offer_approval": "Job Seeker Offer Approval",
+            "recruiter_assignment_email": "Recruiter Assignment Email",
+            "approver_approval_email": "Approver Approval Email",
+            "notification_on_publish": "Notification On Publish"
+
 		},
 		"internal_benchmarking": {
 			"internal_benchmarking": "Internal Benchmarking",
@@ -644,7 +651,8 @@
 		"friday": "Friday",
 		"saturday": "Saturday",
 		"edit": "Edit",
-		"delete": "Delete"
+		"delete": "Delete",
+        "search": "Search"
 	},
 	"forget_password": {
 		"forget_password": "Forget Password",
