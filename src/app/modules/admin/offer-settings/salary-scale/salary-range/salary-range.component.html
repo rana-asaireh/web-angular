@@ -1,27 +1,23 @@
 <div class="h-100 light-shadow bg-white">
 	<header class="page-head">
-		<div class="d-flex flex-column w-100">
-			<div class="d-flex justify-content-between align-items-center w-100">
-				<h2 class="fs-20 m-0">
-					{{ 'Salary Range' | translate }}
-				</h2>
-				<hyr-button
-					type="button"
-					[classes]="'btn btn-primary'"
-					label="settings.offer_settings.create_new"
-					(clicked)="openAddRangePopup()"
-				>
-				</hyr-button>
-			</div>
-			<div class="d-flex flex-column flex-md-row">
-				<hyr-search-bar
-					class="mt-1 mr-1"
-					(formSubmitted)="submitSearch($event)"
-					[hideFilter]="true"
-					[showRangeFrom]="true"
-					[showRangeTo]="true"
-				></hyr-search-bar>
-			</div>
+		<h2 class="fs-20 m-0">
+			{{ 'settings.offer_settings.salary_range' | translate }}
+		</h2>
+		<div class="d-flex align-items-center">
+			<hyr-search-bar
+				class="mr-1"
+				(formSubmitted)="submitSearch($event)"
+				[hideFilter]="true"
+				[showRangeFrom]="true"
+				[showRangeTo]="true"
+			></hyr-search-bar>
+			<hyr-button
+				type="button"
+				classes="btn-primary"
+				label="settings.offer_settings.create_new"
+				(clicked)="openAddRangePopup()"
+			>
+			</hyr-button>
 		</div>
 	</header>
 	<div class="p-3">

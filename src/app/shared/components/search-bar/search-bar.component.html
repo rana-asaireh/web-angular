@@ -1,6 +1,6 @@
 <form
 	(ngSubmit)="onSubmit()"
-	class="d-flex flex-md-wrap flex-column align-content-center ng-untouched ng-pristine ng-valid justify flex-sm-row"
+	class="d-flex flex-md-wrap flex-column align-content-center justify flex-sm-row"
 	[formGroup]="form"
 >
 	<hyr-form-input
@@ -23,8 +23,8 @@
 	<hyr-button
 		type="submit"
 		[disabled]="!form.valid"
-		[classes]="'btn btn-primary material-icons btn-block mt-2 mt-sm-0'"
-		label="search"
+		classes="btn-primary material-icons"
+		icon="search"
 		[loading]="isLoading"
 	>
 	</hyr-button>
