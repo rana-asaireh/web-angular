@@ -19,11 +19,11 @@
 		*ngIf="organizationList.docs.length || (noResultsFound && searchFilter.query)"
 		class="h-100 d-flex flex-column"
 	>
-		<div class="page-head d-block d-md-flex">
+		<div class="page-head">
 			<h2 class="fs-20 text-headings mb-2 mb-md-0">
 				{{ 'settings.org_structure.project_based_structure' | translate }}
 			</h2>
-			<div class="d-flex flex-column flex-md-row">
+			<div class="d-flex flex-column flex-md-row form-control-md">
 				<hyr-search-bar
 					class="mr-1"
 					[isLoading]="false"

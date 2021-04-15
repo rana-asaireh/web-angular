@@ -29,9 +29,10 @@ export class SearchBarComponent implements OnInit {
 
 	query: InputBase<string> = new TextBox({
 		key: 'query',
-		label: 'Search',
+		label: 'others.search',
 		config: {
 			hideTopLabel: true,
+			classes: 'form-control-md',
 		},
 		validation: { required: false },
 	});
@@ -52,6 +53,7 @@ export class SearchBarComponent implements OnInit {
 		label: 'others.range_from',
 		config: {
 			hideTopLabel: true,
+			classes: 'form-control-md',
 		},
 		validation: { required: false },
 	});
@@ -60,6 +62,7 @@ export class SearchBarComponent implements OnInit {
 		label: 'others.range_to',
 		config: {
 			hideTopLabel: true,
+			classes: 'form-control-md',
 		},
 		validation: { required: false },
 	});
