@@ -33,7 +33,7 @@ $card-user-role-text: #0844a6;
 				}
 			}
 			hr {
-				border: $border-width dashed $card-buttons-border-color;
+				border-top: $border-width dashed $card-buttons-border-color;
 			}
 			.user-roles {
 				&-title {
