@@ -2,11 +2,11 @@
 	<div class="w-35 mr-3">
 		<h6 class="text-headings opacity-4 font-weight-normal">{{ '#' + jobPost.job_post_number }}</h6>
 		<h6 class="text-headings">{{ jobPost.basic_details.title }}</h6>
-		<div>
+		<div *ngIf="recruiterStr">
 			<span class="mr-1 text-headings">{{ 'man_power_plan.recruiters' | translate }}:</span>
 			<span class="text-headings opacity-4">{{ recruiterStr }}</span>
 		</div>
-		<div>
+		<div *ngIf="hiringMgrStr">
 			<span class="mr-1 text-headings">{{ 'man_power_plan.hiring_managers' | translate }}:</span>
 			<span class="text-headings opacity-4">{{ hiringMgrStr }}</span>
 		</div>

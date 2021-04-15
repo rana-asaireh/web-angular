@@ -24,6 +24,7 @@ export class JobPostItemComponent implements OnInit {
 	@Output() deleteJobPostItem: EventEmitter<JobPost> = new EventEmitter();
 	@Output() jobPostUpdated = new EventEmitter<any>();
 	selectCheckbox: any = {};
+	showApproversComponent = true;
 	constructor(private inputsGenerator: InputsGeneratorService, private jobPostListService: JobPostListService) {}
 
 	ngOnInit(): void {
@@ -38,6 +39,14 @@ export class JobPostItemComponent implements OnInit {
 			},
 		});
 		this.form.addControl(this.jobPost._id, this.inputsGenerator.generateFormControl(this.selectCheckbox));
+		if (
+			!this.jobPost.basic_details.approvers.length ||
+			(this.jobPost.basic_details.approvers.length === 1 &&
+				!this.jobPost.basic_details.approvers[0].admins.length)
+		) {
+			// if there are no approvers set, do not show the approvers component
+			this.showApproversComponent = false;
+		}
 	}
 
 	jobPostUpdate(id: string): void {
@@ -47,6 +56,14 @@ export class JobPostItemComponent implements OnInit {
 		}
 		this.jobPostListService.getJobPostById(id).subscribe(data => {
 			this.jobPost = data;
+			if (
+				!this.jobPost.basic_details.approvers.length ||
+				(this.jobPost.basic_details.approvers.length === 1 &&
+					!this.jobPost.basic_details.approvers[0].admins.length)
+			) {
+				// if there are no approvers set, do not show the approvers component
+				this.showApproversComponent = false;
+			}
 		});
 	}
 }
