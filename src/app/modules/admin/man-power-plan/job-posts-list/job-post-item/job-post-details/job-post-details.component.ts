@@ -40,9 +40,11 @@ export class JobPostDetailsComponent implements OnInit, OnChanges {
 
 	addSelectedUnits(): void {
 		for (const unit of this.jobPost.basic_details.org_structure_units) {
-			const level = this.getLevelById((unit.level as any)._id);
-			if (level) {
-				level.selectedUnits.push({ name: unit.name, id: unit._id });
+			if (unit.level) {
+				const level = this.getLevelById((unit.level as any)._id);
+				if (level) {
+					level.selectedUnits.push({ name: unit.name, id: unit._id });
+				}
 			}
 		}
 	}

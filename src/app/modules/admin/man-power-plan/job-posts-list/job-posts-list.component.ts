@@ -34,6 +34,11 @@ export class JobPostsListComponent implements OnInit {
 	statusList!: Status[];
 	userOrgStructures!: OrgStructure[];
 	websiteSettings: any;
+	isBudgetedVacanciesTabVisible = false;
+	isJobRequisitionsTabVisible = false;
+	isPublishedJobsTabVisible = false;
+	isInterviewTabVisible = false;
+	isSharedTabVisible = false;
 
 	constructor(
 		private modalService: NgbModal,
@@ -61,12 +66,50 @@ export class JobPostsListComponent implements OnInit {
 		this.websiteSettingsService.getWebsiteSettings().subscribe((data: any) => {
 			this.websiteSettings = data;
 		});
+
+		this.isBudgetedVacanciesTabVisible =
+			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+			this.currentUserService.isSuperAdmin();
+
+		this.isJobRequisitionsTabVisible =
+			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+			this.currentUserService.isSuperAdmin();
+
+		this.isPublishedJobsTabVisible =
+			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
+			this.currentUserService.isSuperAdmin();
+
+		this.isInterviewTabVisible =
+			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.name) ||
+			this.currentUserService.isSuperAdmin();
+
+		this.isSharedTabVisible =
+			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+			this.currentUserService.isSuperAdmin();
+
+		this.setActiveTab();
 	}
 
 	loadOrganizationStructures(): void {
 		this.orgStructureService.getCurrentUserOrgStructures().subscribe(data => {
 			this.userOrgStructures = data;
 		});
+	}
+
+	setActiveTab(): void {
+		if (this.isBudgetedVacanciesTabVisible) {
+			this.activeTab = 'budgeted_vacancies';
+		} else if (this.isJobRequisitionsTabVisible) {
+			this.activeTab = 'job_requisitions';
+		} else if (this.isPublishedJobsTabVisible) {
+			this.activeTab = 'published_jobs';
+		} else if (this.isInterviewTabVisible) {
+			this.activeTab = 'interviews';
+		} else if (this.isSharedTabVisible) {
+			this.activeTab = 'shared';
+		}
 	}
 
 	openJobPostSubmit(id?: string, isEdit?: boolean, requestJob?: boolean): void {
@@ -153,18 +196,5 @@ export class JobPostsListComponent implements OnInit {
 
 	changeTab(tabId: string): void {
 		this.activeTab = tabId;
-	}
-
-	isInterviewTabVisible(): boolean {
-		return (
-			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.name) || this.currentUserService.isSuperAdmin()
-		);
-	}
-
-	isSharedTabVisible(): boolean {
-		return (
-			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
-			this.currentUserService.isSuperAdmin()
-		);
 	}
 }
