@@ -720,6 +720,37 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			this.orgStructureLevelHiringManagers
 				.get(this.jobPostSubmitService.getLevelControlName('orgStructureLevelHiringManagers', level))
 				?.setValue((selectedUnit?.hiring_managers as Array<User>)?.map((approver: any) => approver._id));
+
+			if (this.selectedOrgStructure) {
+				// for the next level, only show units that selectedUnit is its parent
+				const nextLevelIndex = this.selectedOrgStructure.levels.indexOf(level) + 1;
+				const nextLevel = this.selectedOrgStructure.levels[nextLevelIndex];
+				if (nextLevel) {
+					const schema = this.orgStructureLevelSchemas.find(item => {
+						return (
+							item.key === this.jobPostSubmitService.getLevelControlName('orgStructureLevels', nextLevel)
+						);
+					});
+					const control = this.orgStructureLevelControlLevels.get(
+						this.jobPostSubmitService.getLevelControlName('orgStructureLevels', nextLevel),
+					);
+					control?.reset();
+					if (schema) {
+						schema.options = [];
+						let i = 0;
+						for (const unit of nextLevel.units) {
+							if (unit.parent === selectedUnitId) {
+								schema.options.push({
+									id: i,
+									key: unit._id || '',
+									value: unit.name || '',
+								});
+								i++;
+							}
+						}
+					}
+				}
+			}
 		}
 	}
 
