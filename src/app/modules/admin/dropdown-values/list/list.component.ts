@@ -8,12 +8,14 @@ import {
 	DROPDOWN_VALUES_SECTION_TYPES,
 	getPaginationInitials,
 	TOAST_DEFAULT_DELAY,
+	ADMIN_ROLES,
 } from '@shared/constants';
 import { DropdownValuesPopupService } from '../popups/popup.service';
 import { ListService } from './list.service';
 import { ApiPaths, Item, List } from '@shared/models/dropdown-values.model';
 import { DndDropEvent, DropEffect } from 'ngx-drag-drop';
 import { apiPaths } from '@shared/api-paths';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-list',
@@ -28,6 +30,7 @@ export class ListComponent implements OnInit {
 		update: '',
 	};
 	@Input() title = '';
+	@Input() rolePrefix = '';
 	@Input() isDragAndDrop = false;
 	@Input() showLettersFilter = false;
 	pagination: Pagination = getPaginationInitials();
@@ -39,6 +42,9 @@ export class ListComponent implements OnInit {
 	type: string = DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER;
 	selectedFilter = 'Active';
 	startWith = '';
+	canCreate = false;
+	canUpdate = false;
+	canDelete = false;
 
 	constructor(
 		private listService: ListService,
@@ -46,6 +52,7 @@ export class ListComponent implements OnInit {
 		private dropdownValuesPopupService: DropdownValuesPopupService,
 		private translate: TranslateService,
 		private toastService: ToastService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -53,6 +60,15 @@ export class ListComponent implements OnInit {
 			? DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER
 			: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST;
 		this.loadItems();
+		this.initRoles();
+	}
+
+	initRoles(): void {
+		if (this.rolePrefix) {
+			this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES[this.rolePrefix + '_CREATE']);
+			this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES[this.rolePrefix + '_UPDATE']);
+			this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES[this.rolePrefix + '_DELETE']);
+		}
 	}
 
 	loadItems(): void {

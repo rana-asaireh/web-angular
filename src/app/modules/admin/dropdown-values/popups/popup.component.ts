@@ -101,11 +101,7 @@ export class CreatePopupComponent implements OnInit {
 			}
 		});
 		this.form = this.inputsGeneratorService.generateFormGroup(inputsArray);
-		if (this.inputNames.indexOf('icon') > -1) {
-			this.fileUploadDone = false;
-		} else {
-			this.fileUploadDone = true;
-		}
+		this.fileUploadDone = this.inputNames.indexOf('icon') <= -1;
 	}
 
 	onSubmit(): void {

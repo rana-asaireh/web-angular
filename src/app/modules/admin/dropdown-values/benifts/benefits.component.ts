@@ -10,9 +10,11 @@ import {
 	DROPDOWN_VALUES_SECTION_TYPES,
 	getPaginationInitials,
 	TOAST_DEFAULT_DELAY,
+	ADMIN_ROLES,
 } from '@shared/constants';
 import { DropdownValuesPopupService } from '../popups/popup.service';
 import { BenefitsService } from './benefits.service';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-benefits',
@@ -26,7 +28,9 @@ export class BenefitsComponent implements OnInit {
 		name: '',
 		status: '',
 	};
-	startWith = '';
+	canCreate = false;
+	canUpdate = false;
+	canDelete = false;
 	type = '';
 	iconUrl = '';
 	apiPaths = apiPaths;
@@ -36,6 +40,7 @@ export class BenefitsComponent implements OnInit {
 		private translate: TranslateService,
 		private toastService: ToastService,
 		private dropdownValuesPopupService: DropdownValuesPopupService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -43,6 +48,13 @@ export class BenefitsComponent implements OnInit {
 			? DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER
 			: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST;
 		this.loadBenefits();
+		this.initRoles();
+	}
+
+	initRoles(): void {
+		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.BENEFITS_CREATE);
+		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.BENEFITS_UPDATE);
+		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.BENEFITS_DELETE);
 	}
 
 	loadBenefits(): void {

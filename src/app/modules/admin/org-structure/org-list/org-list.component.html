@@ -55,7 +55,7 @@
 						<hyr-arrow-stepper class="w-100" [steps]="orgItem.levels"></hyr-arrow-stepper>
 					</div>
 					<div class="d-flex flex-row col-md-3 justify-content-md-end mt-3 mt-md-0">
-						<div class="mx-1" *ngIf="canEdit && !orgItem.deleted">
+						<div class="mx-1" *ngIf="canUpdateUnit && !orgItem.deleted">
 							<hyr-button
 								icon="create"
 								(clicked)="onEdit(orgItem._id)"
@@ -71,7 +71,7 @@
 							>
 							</hyr-button>
 						</div>
-						<div class="mx-1" *ngIf="!orgItem.deleted">
+						<div class="mx-1" *ngIf="!orgItem.deleted && canPreview">
 							<hyr-button
 								font="icomoon-org-view"
 								classes="w-100 fs-14 px-1 light-shadow text-primary"

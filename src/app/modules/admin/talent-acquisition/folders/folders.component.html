@@ -6,13 +6,14 @@
 		type="button"
 		[classes]="'btn btn-primary'"
 		label="talent_acquisition.create_new"
-		(click)="openCreateNewFolder()"
+		(clicked)="openCreateNewFolder()"
+		*ngIf="canCreate"
 	>
 	</hyr-button>
 </div>
 <div *ngIf="folderList" class="bg-white h-100">
 	<div
-		class="p-1 d-flex justify-content-between align-items-center border-top"
+		class="py-2 px-3 d-flex justify-content-between align-items-center border-top"
 		[class.bg-body]="selectedFolderId === folder._id"
 		*ngFor="let folder of folderList.docs"
 	>
@@ -31,12 +32,14 @@
 				classes="p-1 m-1 text-body border-body"
 				icon="delete"
 				(clicked)="deleteFolder(folder)"
+				*ngIf="canUpdate"
 			></hyr-button>
 			<hyr-button
 				type="button"
 				classes="p-1 m-1 text-body border-body"
 				icon="edit"
 				(clicked)="renameFolder(folder)"
+				*ngIf="canDelete"
 			></hyr-button>
 		</div>
 	</div>

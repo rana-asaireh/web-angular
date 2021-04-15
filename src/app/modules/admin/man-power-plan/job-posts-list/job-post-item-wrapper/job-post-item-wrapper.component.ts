@@ -2,7 +2,7 @@ import { Component, Input, OnInit, Output, EventEmitter, OnDestroy, ChangeDetect
 import { OrgStructure } from '@shared/models/org-structure';
 import { JobPostListService } from '../job-post-list.service';
 import { Pagination } from 'src/app/shared/models/pagination.model';
-import { getPaginationInitials } from 'src/app/shared/constants';
+import { ADMIN_ROLES, getPaginationInitials } from 'src/app/shared/constants';
 import { FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -12,6 +12,7 @@ import { Observable, Subscription } from 'rxjs';
 import { EditJobPostEvent } from '@shared/models/job-post-item.model';
 import { JobPost, Status } from '@shared/models/job-post-item.model';
 import { yearMonthDay } from '@shared/utilities/dates';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-job-post-item-wrapper',
@@ -73,12 +74,16 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 			classes: 'bg-white',
 		},
 	});
+	canCreate = false;
+	canUpdate = false;
+	canDelete = false;
 
 	constructor(
 		private jobPostListService: JobPostListService,
 		private inputsGenerator: InputsGeneratorService,
 		private translate: TranslateService,
 		private ref: ChangeDetectorRef,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -94,6 +99,14 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		if (this.events !== undefined) {
 			this.reloadSubscription = this.events.subscribe(() => this.loadPosts());
 		}
+
+		this.initRoles();
+	}
+
+	initRoles(): void {
+		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CREATE);
+		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE);
+		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_DELETE);
 	}
 
 	initUserOrgStructuresDropdown(): void {

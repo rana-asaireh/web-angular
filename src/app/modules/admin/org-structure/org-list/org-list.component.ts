@@ -27,7 +27,8 @@ export class OrgListComponent implements OnInit {
 	alertType = ALERT_TYPES.SUCCESS;
 	loading = false;
 	canCreate = false;
-	canEdit = false;
+	canUpdateUnit = false;
+	canPreview = false;
 	canDelete = false;
 	noResultsFound = false;
 
@@ -42,9 +43,14 @@ export class OrgListComponent implements OnInit {
 	ngOnInit(): void {
 		// get org list
 		this.getAllList();
+		this.initRoles();
+	}
+
+	initRoles(): void {
 		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.ORG_STRUCTURE_CREATE);
-		this.canEdit = this.currentUserService.hasPermission(ADMIN_ROLES.ORG_STRUCTURE_UPDATE);
+		this.canUpdateUnit = this.currentUserService.hasPermission(ADMIN_ROLES.ORG_STRUCTURE_UPDATE);
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.ORG_STRUCTURE_DELETE);
+		this.canPreview = this.currentUserService.hasPermission(ADMIN_ROLES.ORG_STRUCTURE_LIST);
 	}
 
 	getAllList(): any {

@@ -12,9 +12,13 @@
 				[form]="form"
 				[filter]="'active'"
 			></hyr-search-bar>
-			<button class="btn btn-primary text-capitalize rounded px-4 my-1" routerLink="./create">
-				{{ 'settings.admin.users.create_new' | translate }}
-			</button>
+			<hyr-button
+				classes="btn-primary text-capitalize rounded px-4 my-1"
+				label="settings.admin.users.create_new"
+				routerLink="./create"
+				*ngIf="canCreate"
+			>
+			</hyr-button>
 		</div>
 	</div>
 
@@ -28,9 +32,13 @@
 				</div>
 			</div>
 			<div class="create-user-action">
-				<button class="btn btn-primary text-capitalize px-4 py-2 fs-16" routerLink="./create">
-					{{ 'settings.admin.users.create_button' | translate }}
-				</button>
+				<hyr-button
+					classes="btn-primary text-capitalize px-4 py-2 fs-16"
+					label="settings.admin.users.create_button"
+					routerLink="./create"
+					*ngIf="canCreate"
+				>
+				</hyr-button>
 			</div>
 		</div>
 	</div>

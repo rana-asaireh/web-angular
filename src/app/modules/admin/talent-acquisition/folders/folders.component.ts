@@ -5,11 +5,12 @@ import { TranslateService } from '@ngx-translate/core';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { ADMIN_ROLES, getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Folder } from '@shared/models/folder.model';
 import { Pagination } from '@shared/models/pagination.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-folders',
@@ -31,6 +32,9 @@ export class FoldersComponent implements OnInit {
 	});
 	@ViewChild('createNewFolderModal') createNewFolderModal: any;
 	pagination: Pagination = getPaginationInitials();
+	canCreate = false;
+	canUpdate = false;
+	canDelete = false;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -38,11 +42,19 @@ export class FoldersComponent implements OnInit {
 		private translateService: TranslateService,
 		private toastService: ToastService,
 		private inputsGeneratorService: InputsGeneratorService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
 		this.form.addControl('folderName', this.inputsGeneratorService.generateFormControl(this.folderName));
 		this.getFolders();
+		this.initRoles();
+	}
+
+	initRoles(): void {
+		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.FOLDERS_CREATE);
+		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.FOLDERS_UPDATE);
+		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.FOLDERS_DELETE);
 	}
 
 	getFolders(): void {

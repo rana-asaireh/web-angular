@@ -7,7 +7,8 @@
 			type="button"
 			classes="btn btn-primary"
 			label="settings.dropdown_values.create_new"
-			(click)="createNew()"
+			(clicked)="createNew()"
+			*ngIf="canCreate"
 		>
 		</hyr-button>
 	</div>
@@ -32,12 +33,14 @@
 								(clicked)="onEdit(benefit)"
 								classes="btn-edit p-1 mt-1  mr-1 primary-border"
 								icon="create"
+								*ngIf="canUpdate"
 							>
 								<span class="p-2 material-icons fs-16"> create </span>
 							</hyr-button>
 							<hyr-button
 								(clicked)="onDelete(benefit)"
 								classes="btn-delete p-1 mt-1 mr-1  primary-border"
+								*ngIf="canDelete"
 								icon="delete"
 							>
 							</hyr-button>

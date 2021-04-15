@@ -10,6 +10,6 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 export class OrgUnitsListGuard implements CanActivate {
 	constructor(private currentUserService: CurrentUserService) {}
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
-		return this.currentUserService.hasPermission(ADMIN_ROLES.ORG_STRUCTURES_UNIT_LIST);
+		return this.currentUserService.hasPermission(ADMIN_ROLES.ORG_STRUCTURE_LIST);
 	}
 }

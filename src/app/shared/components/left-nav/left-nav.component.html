@@ -17,7 +17,7 @@
 		<ng-container *ngFor="let section of leftNavSections; index as i">
 			<li
 				[ngbNavItem]="section.id"
-				*ngIf="section.icon && section.userType === userType"
+				*ngIf="section.icon && section.userType === userType && section.hasPermission"
 				(click)="isMenuCollapsed = !isMenuCollapsed; activeSection = section"
 				class="mt-3"
 			>
