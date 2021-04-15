@@ -1,12 +1,15 @@
 <div class="h-100">
-    <header class="page-head">
-        {{'settings.theme.logo_theme' | translate}}
-    </header>
-    <hyr-theme-form (formSubmitted)="onSubmit($event)"
-                    [theme]="theme"
-                    [formGroup]="formGroup"
-                    [isLoading]="isLoading"
-                    [successMsg] = "successMsg"
-                    [errorMsg]="errorMsg">
-    </hyr-theme-form>
+	<header class="page-head">
+		{{ 'settings.theme.logo_theme' | translate }}
+	</header>
+	<hyr-theme-form
+		(formSubmitted)="onSubmit($event)"
+		[theme]="theme"
+		[formGroup]="formGroup"
+		[isLoading]="isLoading"
+		[successMsg]="successMsg"
+		[canUpdate]="canUpdate"
+		[errorMsg]="errorMsg"
+	>
+	</hyr-theme-form>
 </div>

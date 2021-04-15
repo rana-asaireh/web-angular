@@ -5,8 +5,9 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { StandardEvaluationFormComponent } from '../../standard-evaluation/standard-evaluation-form/standard-evaluation-form.component';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { ADMIN_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-submit-evaluation-form',
@@ -21,14 +22,39 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 	@Input() evaluationFormDetails = { name: '', categories: [] };
 	categoriesList = [];
 	criteriaNamesList: string[];
+	canCreate = false;
+	canUpdate = false;
+	canDelete = false;
 
 	constructor(
 		private categoriesService: CategoriesService,
 		public modalService: NgbModal,
 		private toastService: ToastService,
 		private translate: TranslateService,
+		private currentUserService: CurrentUserService,
 	) {
 		this.criteriaNamesList = [];
+	}
+
+	ngOnInit(): void {
+		this.getCategories();
+		this.initRoles();
+	}
+
+	ngOnChanges(): void {
+		// for update case
+		this.criteriaFormsList.categories = this.evaluationFormDetails.categories.map((criteriaForm: any) => {
+			return {
+				_id: this.removeSpaces(criteriaForm.name),
+				name: criteriaForm.name,
+			};
+		});
+	}
+
+	initRoles(): void {
+		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_CREATE);
+		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_UPDATE);
+		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_DELETE);
 	}
 
 	removeSpaces(name: string): string {
@@ -82,20 +108,6 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 			this.evaluationFormDetails.categories.splice(index, 1);
 			this.criteriaForms.removeControl(event.input.key);
 		}
-	}
-
-	ngOnInit(): void {
-		this.getCategories();
-	}
-
-	ngOnChanges(): void {
-		// for update case
-		this.criteriaFormsList.categories = this.evaluationFormDetails.categories.map((criteriaForm: any) => {
-			return {
-				_id: this.removeSpaces(criteriaForm.name),
-				name: criteriaForm.name,
-			};
-		});
 	}
 
 	generateEvaluationFormPayload(): any {

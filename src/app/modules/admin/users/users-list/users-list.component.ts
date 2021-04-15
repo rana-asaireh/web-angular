@@ -24,8 +24,9 @@ export class UsersListComponent implements OnInit {
 	currentLocale = 'en';
 	pagination: Pagination = getPaginationInitials();
 	searchLoading = false;
-	canDelete = false;
+	canCreate = false;
 	canEdit = false;
+	canDelete = false;
 	searchQuery = {
 		query: '',
 		status: FilterStatusOptions.ACTIVE,
@@ -66,10 +67,15 @@ export class UsersListComponent implements OnInit {
 				this.loaded = true;
 			},
 		);
-		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_DELETE);
-		this.canEdit = this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_UPDATE);
+
+		this.initRoles();
 	}
 
+	initRoles(): void {
+		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_CREATE);
+		this.canEdit = this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_UPDATE);
+		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_DELETE);
+	}
 	deleteModal(user: User, isRestore: boolean): void {
 		const name = user.first_name + ' ' + user.last_name;
 		const modal = this.modalService.open(ModalComponent, { centered: true });

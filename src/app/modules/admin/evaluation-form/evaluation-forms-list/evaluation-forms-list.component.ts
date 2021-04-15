@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { getPaginationInitials } from '@shared/constants';
+import { ADMIN_ROLES, getPaginationInitials } from '@shared/constants';
 import { EvaluationForm, EvaluationForms } from '@shared/models/evaluation-forms.model';
 import { Pagination } from '@shared/models/pagination.model';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -10,6 +10,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { EvaluationFormService } from '../service/evaluation-form.service';
 import { FilterStatusOptions } from '@shared/models/user.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-evaluation-forms-list',
@@ -27,17 +28,28 @@ export class EvaluationFormsListComponent implements OnInit {
 	alertType = ALERT_TYPES.SUCCESS;
 	loaded = false;
 	noResultsFound = false;
+	canCreate = false;
+	canUpdate = false;
+	canDelete = false;
 
 	constructor(
 		private evaluationForms: EvaluationFormService,
 		public modalService: NgbModal,
 		public translateService: TranslateService,
 		private router: Router,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
 		this.loading = true;
 		this.getEvaluationFormsList();
+		this.initRoles();
+	}
+
+	initRoles(): void {
+		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_CREATE);
+		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_UPDATE);
+		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_DELETE);
 	}
 
 	getEvaluationFormsList(): void {

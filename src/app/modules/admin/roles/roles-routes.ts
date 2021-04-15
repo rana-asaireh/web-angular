@@ -1,9 +1,9 @@
 import { Routes } from '@angular/router';
-import { CreateGuard } from './guards/create.guard';
 import { ListGuard } from './guards/list.guard';
-import { UpdateGuard } from './guards/update.guard';
 import { RolesListComponent } from './roles-list/roles-list.component';
 import { RolesSubmitComponent } from './roles-submit/roles-submit.component';
+import { UpdateGuard } from './guards/update.guard';
+import { CreateGuard } from './guards/create.guard';
 
 const routes: Routes = [
 	{

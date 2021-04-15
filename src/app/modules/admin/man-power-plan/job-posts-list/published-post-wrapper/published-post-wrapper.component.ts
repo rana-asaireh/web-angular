@@ -285,7 +285,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 					type: 'accordion',
 					key: 'byUsers',
 					title: this.translate.instant('man_power_plan.by_users'),
-					children: adminsList.docs.map((item: any) => {
+					children: adminsList?.docs?.map((item: any) => {
 						return { name: this.fullNamePipe.transform(item), id: item._id };
 					}),
 				},
@@ -300,7 +300,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 					key: 'orgStructures',
 					hideSearchBar: true,
 					title: this.translate.instant('man_power_plan.orgStructures'),
-					children: this.userOrgStructures.map((item: any) => {
+					children: this.userOrgStructures?.map((item: any) => {
 						return { name: item.name, id: item._id };
 					}),
 				},

@@ -23,6 +23,7 @@ export class ThemeFormComponent implements OnInit, OnChanges {
 	@Input() isLoading = false;
 	@Input() successMsg = '';
 	@Input() errorMsg = '';
+	@Input() canUpdate = false;
 	formGroup: FormGroup = new FormGroup({});
 	logo: InputBase<string> = new FileUpload({
 		key: 'logo',
