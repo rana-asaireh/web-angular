@@ -10,8 +10,6 @@ import { OrgUnitsListGuard } from './org-structure-units/guards/org-units-list.g
 import { OrgStructureListGuard } from './guards/list.guard';
 
 const routes: Routes = [
-	{ path: 'create', component: SubmitOrgStructureComponent },
-	{ path: 'update/:id', component: SubmitOrgStructureComponent },
 	{ path: 'preview/:id', component: OrgStructurePreviewComponent, canActivate: [OrgUnitsListGuard] },
 	{ path: 'units/:id', component: OrgUnitsListComponent, canActivate: [OrgUnitsListGuard] },
 	{ path: '', component: OrgListComponent, canActivate: [OrgStructureListGuard] },
