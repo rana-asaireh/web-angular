@@ -38,8 +38,10 @@ export class RatingModalComponent implements OnInit {
 		const ratingData = this.jobSeekerData.ratings.find((myRating: any) => {
 			return myRating.by === this.currentUserService.getUserData().user._id;
 		});
-		this.ratingValue = this.jobSeekerData.total_rating;
-		this.formGroup.controls?.comments?.patchValue(ratingData?.comment);
+		if (ratingData) {
+			this.ratingValue = ratingData.rating;
+			this.formGroup.controls?.comments?.patchValue(ratingData?.comment);
+		}
 	}
 
 	rateChanged($event: any): void {
@@ -47,6 +49,12 @@ export class RatingModalComponent implements OnInit {
 	}
 
 	submitRating(): void {
+		const ratingData = this.jobSeekerData.ratings.find((myRating: any) => {
+			return myRating.by === this.currentUserService.getUserData().user._id;
+		});
+		ratingData.comment = this.formGroup.value?.comments;
+		ratingData.rating = this.ratingValue;
+		this.formGroup.controls?.comments?.patchValue(ratingData?.comment);
 		this.confirmRating.emit({ comment: this.formGroup.value?.comments, rating: this.ratingValue });
 	}
 }
