@@ -7,7 +7,7 @@ import { SectorsService } from '../../../../admin/dropdown-values/sectors/sector
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { fromNgbDateToDate, generateDateObject, generateTimeObject } from '@shared/utilities/dates';
+import { fromNgbDateToDate, generateDateObject } from '@shared/utilities/dates';
 import { SchemaGeneratorService } from '../../services/schema-generator.service';
 import { CompleteRegistrationFormService } from '../../services/complete-registration-form.service';
 import { camelCase } from '@shared/utilities/string';
