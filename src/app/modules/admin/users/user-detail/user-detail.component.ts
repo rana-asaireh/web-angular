@@ -1,3 +1,4 @@
+import { combineLatest } from 'rxjs';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -5,7 +6,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Component, OnInit } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormGroup, FormControl } from '@angular/forms';
 import { UsersService } from '../services/users.service';
 import { Role, User } from '@shared/models/user.model';
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
@@ -75,28 +76,37 @@ export class UserDetailComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.userService.getRolesList().subscribe((result: any) => {
-			this.roles.options = result.docs.map((role: Role) => {
-				return {
-					id: role._id,
-					key: role._id,
-					value: role.name,
-				};
-			});
-			this.generateInputs();
-		});
 		const params = this.route.snapshot.paramMap;
 		const id = params ? params.get('id') : null;
 		this.userId = id || '';
 		this.action = id ? 'edit' : 'create';
+		this.loadData(id || undefined);
+	}
 
+	loadData(id?: string): void {
+		const rolesServiceCall = this.userService.getRolesList();
 		if (id) {
-			this.userService.getUserData(id).subscribe((result: User) => {
-				this.setUserData(result);
+			combineLatest([this.userService.getUserData(id), rolesServiceCall]).subscribe(([userData, roles]) => {
+				const rolesList: Role[] = roles.docs;
+				const cleanUserRoles = userData.roles.filter(
+					(userRole: Role) => rolesList.findIndex((role: Role) => role._id === userRole._id) === -1,
+				);
+				// merge user roles with first page roles
+				this.setRolesOptions(rolesList.concat(cleanUserRoles));
+				this.generateInputs();
+				if (this.email.config) {
+					this.email.config.isReadOnly = true;
+				}
+				// TODO fix change detection without using setTimeout
+				setTimeout(() => {
+					this.setUserData(userData);
+				}, 0);
 			});
-			if (this.email.config) {
-				this.email.config.isReadOnly = true;
-			}
+		} else {
+			rolesServiceCall.subscribe((result: any) => {
+				this.setRolesOptions(result.docs);
+				this.generateInputs();
+			});
 		}
 	}
 
@@ -110,18 +120,28 @@ export class UserDetailComponent implements OnInit {
 		]);
 	}
 
-	setUserData(user: User): void {
-		this.form.get('email')?.patchValue(user.email);
-		this.form.get('first_name')?.patchValue(user.first_name);
-		this.form.get('last_name')?.patchValue(user.last_name);
-		this.form.get('phone_number')?.patchValue(user.phone_number);
-		const roles = user.roles.map((role: Role) => {
-			return role._id;
-		});
-		this.form.get('roles')?.patchValue(roles);
+	get selectedRoles(): FormControl {
+		return this.form.get('roles') as FormControl;
 	}
 
-	onSubmit = async () => {
+	setRolesOptions(roles: Role[]): void {
+		this.roles.options = roles.map((role: any) => {
+			return {
+				id: role._id,
+				key: role._id,
+				value: role.name,
+			};
+		});
+	}
+
+	setUserData(user: User): void {
+		this.form.patchValue({
+			...user,
+			roles: user.roles.map((role: Role) => role._id),
+		});
+	}
+
+	onSubmit = () => {
 		this.form.markAllAsTouched();
 		if (this.form.valid) {
 			this.alertMessage = '';
@@ -159,18 +179,28 @@ export class UserDetailComponent implements OnInit {
 	};
 
 	dropDownSearch(event: any): void {
-		this.userService.getRolesList(event.data.term).subscribe((result: any) => {
+		this.userService.getRolesList(event?.data?.term).subscribe((result: any) => {
 			if (result.docs.length) {
+				// generate dropdown options object of the search result
+				const searchResultOptions: any[] = result.docs.map((role: any) => {
+					return {
+						id: role._id,
+						key: role._id,
+						value: role.name,
+					};
+				});
+
+				// get dropdown options objects of the selected roles that aren't existed in the search result options array
+				const selectedRolesOptions = this.roles.options?.filter(
+					(option: any) =>
+						this.selectedRoles.value.findIndex((roleId: string) => option.key === roleId) > -1 &&
+						searchResultOptions.findIndex((searchOption: any) => searchOption.key === option.key) === -1,
+				);
+
 				this.roles.options?.splice(
 					0,
 					this.roles.options?.length || 0,
-					...result.docs.map((role: any) => {
-						return {
-							id: role._id,
-							key: role._id,
-							value: role.name,
-						};
-					}),
+					...(selectedRolesOptions?.concat(...(searchResultOptions || [])) || []),
 				);
 			}
 		});
