@@ -80,7 +80,9 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		for (const mgr of this.jobPost.basic_details.hiring_managers) {
 			for (const admin of mgr.admins) {
 				const adminSt = fullNamePipe.transform(admin as any);
-				arr.push(adminSt);
+				if (arr.indexOf(adminSt) === -1) {
+					arr.push(adminSt);
+				}
 			}
 		}
 		this.hiringMgrStr = arr.join(', ');
