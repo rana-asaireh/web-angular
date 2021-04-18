@@ -49,7 +49,12 @@ export class OrgListComponent implements OnInit {
 
 	getAllList(): any {
 		this.orgStructureService
-			.getAll({ name: this.searchFilter.query, status: this.searchFilter.filter, page: this.pagination.page })
+			.getAll({
+				name: this.searchFilter.query,
+				status: this.searchFilter.filter,
+				page: this.pagination.page,
+				sort: 'createdAt:desc',
+			})
 			.subscribe(
 				data => {
 					this.organizationList = data;
