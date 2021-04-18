@@ -12,7 +12,6 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 export class StandardEvaluationFormCategoryComponent implements OnInit {
 	@Input() public category: any;
 	@Input() form: FormGroup = new FormGroup({});
-
 	comments!: InputBase<string>;
 
 	constructor(private inputsGeneratorService: InputsGeneratorService) {}

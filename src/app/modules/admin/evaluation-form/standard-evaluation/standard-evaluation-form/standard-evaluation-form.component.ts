@@ -14,7 +14,6 @@ export class StandardEvaluationFormComponent implements OnInit {
 	@Input() categories: any;
 	form: FormGroup = new FormGroup({});
 	categoryFormGroups: FormGroup[] = [];
-
 	generalComments: InputBase<string> = new TextArea({
 		key: 'general_comments',
 		label: '',
@@ -26,6 +25,10 @@ export class StandardEvaluationFormComponent implements OnInit {
 	constructor(public modal: NgbActiveModal, private inputsGeneratorService: InputsGeneratorService) {}
 
 	ngOnInit(): void {
+		this.init();
+	}
+
+	init(): void {
 		this.form.addControl('general_comments', this.inputsGeneratorService.generateFormControl(this.generalComments));
 		if (this.categories) {
 			for (const category of this.categories) {

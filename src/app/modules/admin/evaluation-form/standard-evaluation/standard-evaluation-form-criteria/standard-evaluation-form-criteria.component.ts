@@ -12,12 +12,15 @@ import { FormGroup } from '@angular/forms';
 export class StandardEvaluationFormCriteriaComponent implements OnInit {
 	@Input() criteria: any;
 	@Input() form: FormGroup = new FormGroup({});
-
 	criteriaValue!: InputBase<string | boolean>;
 
 	constructor(private inputsGeneratorService: InputsGeneratorService) {}
 
 	ngOnInit(): void {
+		this.init();
+	}
+
+	init(): void {
 		this.criteriaValue = new Radio({
 			key: this.criteria.display_name,
 			value: false,
