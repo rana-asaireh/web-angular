@@ -39,7 +39,7 @@ export class RatingModalComponent implements OnInit {
 			return myRating.by === this.currentUserService.getUserData().user._id;
 		});
 		this.ratingValue = this.jobSeekerData.total_rating;
-		this.formGroup.controls.comments.patchValue(ratingData.comment);
+		this.formGroup.controls?.comments?.patchValue(ratingData?.comment);
 	}
 
 	rateChanged($event: any): void {
