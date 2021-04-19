@@ -46,7 +46,7 @@
 		</li>
 	</ul>
 	<div
-		*ngIf="isMenuCollapsed && activeSection.children && activeSection.children.length"
+		*ngIf="isMenuCollapsed && activeSection && activeSection.children && activeSection.children.length"
 		class="bg-body text-body sub-nav overflow-y-auto slider"
 		[ngClass]="isMenuCollapsed ? 'slide-out' : 'slide-in'"
 	>
