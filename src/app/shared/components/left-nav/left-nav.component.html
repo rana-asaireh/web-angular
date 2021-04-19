@@ -47,11 +47,11 @@
 	</ul>
 	<div
 		*ngIf="isMenuCollapsed && activeSection && activeSection.children && activeSection.children.length"
-		class="bg-body text-body sub-nav overflow-y-auto slider"
+		class="bg-body text-body sub-nav overflow-y-auto slider p-4 px-md-3 py-md-5"
 		[ngClass]="isMenuCollapsed ? 'slide-out' : 'slide-in'"
 	>
 		<div
-			class="mt-2"
+			class="mt-3"
 			[ngClass]="{
 				'd-none': userType !== 'Admin',
 				expanded: !isMenuCollapsed,
@@ -59,7 +59,8 @@
 			}"
 		>
 			<span
-				class="material-icons align-items-center justify-content-center cursor-pointer menu-collapsed-button mb-2"
+				(click)="isMenuCollapsed = !isMenuCollapsed"
+				class="material-icons d-flex d-lg-none align-items-center justify-content-center cursor-pointer mb-2"
 			>
 				arrow_back
 			</span>

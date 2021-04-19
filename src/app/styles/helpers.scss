@@ -99,9 +99,10 @@ ngb-pagination {
 	padding: 1.5rem;
 	border-bottom: $border;
 }
-@include media-breakpoint-down('sm') {
+@include media-breakpoint-down('md') {
 	.page-head {
-		display: block;
+		flex-direction: column;
+		align-items: start;
 	}
 }
 
@@ -172,9 +173,17 @@ ngb-pagination {
 .form-control {
 	font-size: 16px !important;
 }
+
 .form-control-md {
-	height: 42px;
+	input,
+	button {
+		height: 42px;
+	}
 }
+
 .form-control-sm {
-	height: 35px;
+	input,
+	button {
+		height: 35px;
+	}
 }

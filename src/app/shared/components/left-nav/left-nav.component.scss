@@ -26,23 +26,13 @@
 
 	@include media-breakpoint-down('md') {
 		width: 96px;
-		.menu-collapsed-button {
-			display: flex;
-		}
 		.sub-nav {
 			position: absolute;
-			width: 0;
 			padding: 0;
-			overflow: hidden;
-			z-index: 0;
-			&.expanded {
-				margin: initial;
-				padding: 64px;
-				z-index: 10;
-				width: 300px;
-				min-height: 100%;
-				overflow: auto;
-			}
+			overflow: auto;
+			z-index: 10;
+			min-width: 100%;
+			min-height: 100%;
 		}
 	}
 }
