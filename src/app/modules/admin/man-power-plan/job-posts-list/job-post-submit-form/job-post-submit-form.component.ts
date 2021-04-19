@@ -522,7 +522,6 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			});
 		}
 		if (changes.formInitialValue?.currentValue) {
-			console.log(this.formInitialValue);
 			if (this.formInitialValue.orgStructure && this.adminList?.docs?.length) {
 				this.form.get('orgStructure')?.setValue(this.formInitialValue.orgStructure);
 				this.ref.detectChanges();
@@ -530,6 +529,9 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				this.ref.detectChanges();
 			}
 			this.form.patchValue(this.formInitialValue);
+			this.selectedOrgStructure?.levels.forEach(level => {
+				this.onOrgStructureLevelUnitSelected(level, true);
+			});
 
 			[...this.jobPostFieldService.dropdownFields, ...this.jobPostFieldService.tagsFields].forEach(fieldName => {
 				const fieldObject = this.extraDetailsFields.find(field => field.key === fieldName);
@@ -704,7 +706,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		return this.form.controls.orgStructureLevelHiringManagers as FormGroup;
 	}
 
-	onOrgStructureLevelUnitSelected(level: Level): void {
+	onOrgStructureLevelUnitSelected(level: Level, firstCall?: boolean): void {
 		// here we need to set the selected approver in the approvers list in the corresponding level
 		const selectedUnitId = this.orgStructureLevelControlLevels.get(
 			this.jobPostSubmitService.getLevelControlName('orgStructureLevels', level),
@@ -733,10 +735,13 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 							item.key === this.jobPostSubmitService.getLevelControlName('orgStructureLevels', nextLevel)
 						);
 					});
-					const control = this.orgStructureLevelControlLevels.get(
-						this.jobPostSubmitService.getLevelControlName('orgStructureLevels', nextLevel),
-					);
-					control?.reset();
+					if (!firstCall) {
+						const control = this.orgStructureLevelControlLevels.get(
+							this.jobPostSubmitService.getLevelControlName('orgStructureLevels', nextLevel),
+						);
+						control?.reset();
+						this.onOrgStructureLevelUnitremoved(nextLevel);
+					}
 					if (schema) {
 						schema.options = [];
 						let i = 0;
