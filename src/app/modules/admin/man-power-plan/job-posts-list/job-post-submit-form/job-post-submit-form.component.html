@@ -31,6 +31,11 @@
 								selectedOrgStructure.levels &&
 								onOrgStructureLevelUnitSelected(selectedOrgStructure.levels[i])
 						"
+						(dropdownCleared)="
+							selectedOrgStructure &&
+								selectedOrgStructure.levels &&
+								onOrgStructureLevelUnitremoved(selectedOrgStructure.levels[i])
+						"
 					></hyr-form-input>
 				</div>
 			</ng-container>
