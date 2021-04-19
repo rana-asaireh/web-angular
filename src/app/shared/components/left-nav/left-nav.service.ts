@@ -252,6 +252,12 @@ export class LeftNavService {
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.EMAIL_TEMPLATES_LIST),
 					},
 					{
+						title: 'Stages Builder',
+						link: '/admin/stages-builder',
+						// TODO: remove test code
+						hasPermission: true, // this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER),
+					},
+					{
 						title: 'Logo and Theme',
 						link: '/admin/settings/theme',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.THEME_SETTINGS_LIST),
