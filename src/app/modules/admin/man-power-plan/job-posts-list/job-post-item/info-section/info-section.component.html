@@ -50,3 +50,29 @@
 		</div>
 	</div>
 </div>
+
+<ng-template #expiryDateModal let-modal>
+	<div>
+		<div class="modal-header">
+			<h4 class="modal-title" id="modal-basic-title">
+				{{ 'man_power_plan.select_expiry_date' | translate }}
+			</h4>
+			<button type="button" class="close btn btn-outline-primary" aria-label="Close" (click)="modal.dismiss()">
+				<span class="material-icons" aria-hidden="true"> close </span>
+			</button>
+		</div>
+		<form [formGroup]="expiryDateForm">
+			<div class="modal-body">
+				<hyr-form-input [input]="expiryDate" [form]="expiryDateForm"></hyr-form-input>
+			</div>
+			<div class="modal-footer">
+				<hyr-button
+					label="man_power_plan.save"
+					classes="btn-outline-primary"
+					[disabled]="expiryDateForm.invalid"
+					(clicked)="modal.close()"
+				></hyr-button>
+			</div>
+		</form>
+	</div>
+</ng-template>

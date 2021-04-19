@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, OnChanges, SimpleChanges, Output, EventEmitter } from '@angular/core';
+import { Component, Input, OnInit, OnChanges, SimpleChanges, Output, EventEmitter, ViewChild } from '@angular/core';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobPostListService } from '../../job-post-list.service';
@@ -12,6 +12,9 @@ import { ReasonForRejectionComponent } from '../../reason-for-rejection/reason-f
 import { FormGroup } from '@angular/forms';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
+import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { formatDate } from '@angular/common';
 
 @Component({
 	selector: 'hyr-info-section',
@@ -26,12 +29,15 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	@Input() websiteSettings: any = null;
 	@Output() jobPostUpdated = new EventEmitter<any>();
 	@Output() editJobPostItem = new EventEmitter<EditJobPostEvent>();
+	@ViewChild('expiryDateModal') expiryDateModal: any;
 	recruiterStr = '';
 	hiringMgrStr = '';
 	status = '';
 	actionsObj!: Actions;
 	actions: any[] = [];
 	currency = '';
+	expiryDateForm: FormGroup = new FormGroup({});
+	expiryDate!: Datepicker;
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -40,6 +46,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		private router: Router,
 		private modalService: NgbModal,
 		private translate: TranslateService,
+		private inputsGenerator: InputsGeneratorService,
 	) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -89,9 +96,15 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	}
 
 	// preform an action on job post like: approve, publish or cancel
-	actOnJob(action: string, reason?: string): void {
-		this.jobPostListService.performAction(this.jobPost._id, action, { reason }).subscribe(data => {
-			this.jobPost = data;
+	actOnJob(action: string, data?: string): void {
+		let body = {};
+		if (action === JOB_POST_ITEM_ACTIONS.REJECT_JOB) {
+			body = { reason: data };
+		} else if (action === JOB_POST_ITEM_ACTIONS.RE_OPEN_JOB) {
+			body = { expiry_date: data };
+		}
+		this.jobPostListService.performAction(this.jobPost._id, action, body).subscribe(res => {
+			this.jobPost = res;
 			if (
 				action === JOB_POST_ITEM_ACTIONS.PUBLISH_JOB ||
 				action === JOB_POST_ITEM_ACTIONS.APPROVE_JOB ||
@@ -99,7 +112,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 			) {
 				this.jobPostUpdated.emit();
 			} else {
-				this.jobPostUpdated.emit(data._id);
+				this.jobPostUpdated.emit(res._id);
 			}
 			this.init();
 			this.toastService.show(this.translate.instant('man_power_plan.success'), {
@@ -123,9 +136,59 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 			});
 		} else if (action.key === 'reject_job') {
 			this.openReasonForRejectionModal();
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.RE_OPEN_JOB) {
+			this.openExpiryDateModal(action);
 		} else {
 			this.openConfirmation(action);
 		}
+	}
+
+	openExpiryDateModal(action: any): void {
+		const today = new Date();
+		const expiryDate = new Date(this.jobPost.extra_details?.expiry_date || '');
+		if (today < expiryDate) {
+			// if the job is not expired yet open it, else open expiry date modal
+			this.openConfirmation(action);
+			return;
+		}
+		this.initExpiryDateForm();
+		this.modalService.open(this.expiryDateModal, { ariaLabelledBy: 'modal-basic-title' }).result.then(
+			() => {
+				const value = this.expiryDateForm.value.expiryDate;
+				const date = new Date(value.year, value.month - 1, value.day);
+				const formattedDate = formatDate(date, 'yyyy-MM-dd', 'en-US');
+				this.actOnJob('re_open_job', formattedDate);
+			},
+			() => {},
+		);
+	}
+
+	initExpiryDateForm(): void {
+		const oldExpiryDate = new Date(this.jobPost.extra_details?.expiry_date || '');
+		const today = new Date();
+		let maxDate: any;
+		const minValue: any = {};
+		if (oldExpiryDate > today) {
+			maxDate = oldExpiryDate;
+		} else {
+			maxDate = today;
+		}
+		maxDate.setDate(maxDate.getDate() + 1);
+		minValue.day = maxDate.getDate();
+		minValue.month = maxDate.getMonth() + 1;
+		minValue.year = maxDate.getFullYear();
+		this.expiryDate = new Datepicker({
+			key: 'expiryDate',
+			label: '',
+			value: minValue,
+			placeholder: '',
+			validation: { required: true, min: minValue },
+			config: {
+				hideTopLabel: true,
+			},
+		});
+		this.expiryDateForm = new FormGroup({});
+		this.expiryDateForm.addControl('expiryDate', this.inputsGenerator.generateFormControl(this.expiryDate));
 	}
 
 	getStatus(): void {
