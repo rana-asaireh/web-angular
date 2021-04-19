@@ -19,6 +19,8 @@
 		display: none;
 	}
 	.sub-nav {
+		min-width: 300px;
+		min-height: 100%;
 		padding: 55px 24px;
 		transition: width 0.15s ease-in-out, padding 0.15s ease-in-out;
 	}
@@ -58,8 +60,43 @@
 			color: $white;
 		}
 	}
+	&:active {
+		-moz-transform: scale(0.95);
+		-webkit-transform: scale(0.95);
+		-o-transform: scale(0.95);
+		-ms-transform: scale(0.95);
+		transform: scale(0.95);
+	}
 }
 
 .svg-icon {
 	fill: #808d93 !important;
+}
+
+.slider {
+	transform: translateX(0%);
+	-webkit-transform: translateX(0%);
+}
+
+.slide-out {
+	animation: slide-out 0.5s forwards;
+	-webkit-animation: slide-out 0.5s forwards;
+}
+
+@keyframes slide-out {
+	0% {
+		transform: translateX(-10%);
+	}
+	100% {
+		transform: translateX(0%);
+	}
+}
+
+@-webkit-keyframes slide-out {
+	0% {
+		-webkit-transform: translateX(-10%);
+	}
+	100% {
+		-webkit-transform: translateX(0%);
+	}
 }
