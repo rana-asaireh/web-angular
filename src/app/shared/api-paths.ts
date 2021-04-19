@@ -275,4 +275,12 @@ export const apiPaths = {
 		getWebsiteSettings: environment.apiPath + '/website-settings',
 	},
 	timezones: `${environment.apiPath}/timezones`,
+	stagesBuilder: {
+		// TODO: update to the right paths
+		list: environment.apiPath + '/stages-list/',
+		create: environment.apiPath + '/stages-list/',
+		update: environment.apiPath + '/stages-list/',
+		delete: environment.apiPath + '/stages-list/',
+		getActions: environment.apiPath + '/stages-list/',
+	},
 };

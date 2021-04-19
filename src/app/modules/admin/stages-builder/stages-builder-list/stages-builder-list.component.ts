@@ -1,7 +1,15 @@
 import { Component, OnInit } from '@angular/core';
-import { ADMIN_ROLES } from '@shared/constants';
-import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { DndDropEvent } from 'ngx-drag-drop';
+import { Router } from '@angular/router';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { Pagination } from '@shared/models/pagination.model';
+import { Stage, StagesList } from '@shared/models/stages.model';
+// import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { DndDropEvent, DropEffect } from 'ngx-drag-drop';
+import { StagesBuilderService } from '../stages-builder.service';
 
 @Component({
 	selector: 'hyr-stages-builder-list',
@@ -9,21 +17,91 @@ import { DndDropEvent } from 'ngx-drag-drop';
 	styleUrls: ['./stages-builder-list.component.scss'],
 })
 export class StagesBuilderListComponent implements OnInit {
-	list: any = {
+	list: StagesList = {
 		docs: [],
 	};
 	canCreate = false;
 	canUpdate = false;
 	canDelete = false;
+	selectedFilter = 'Active';
+	searchQuery: any = {
+		name: '',
+		status: 'Active',
+	};
 
-	constructor(private currentUserService: CurrentUserService) {}
+	pagination: Pagination = getPaginationInitials();
 
-	ngOnInit(): void {}
+	constructor(
+		// private currentUserService: CurrentUserService,
+		private stagesBuilderService: StagesBuilderService,
+		private modalService: NgbModal,
+		private translate: TranslateService,
+		private toastService: ToastService,
+		private router: Router,
+	) {}
+
+	ngOnInit(): void {
+		this.initRoles();
+		this.loadStages();
+	}
 
 	initRoles(): void {
-		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_CREATE);
-		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_UPDATE);
-		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_DELETE);
+		// TODO: remove test code
+		this.canCreate = true; // this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_CREATE);
+		this.canUpdate = true; // this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_UPDATE);
+		this.canDelete = true; // this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_DELETE);
+	}
+
+	submitSearch({ query, filter }: any): void {
+		this.searchQuery.name = query;
+		this.searchQuery.status = filter;
+		this.loadStages();
+	}
+
+	loadStages(): void {
+		this.stagesBuilderService
+			.getList({
+				page: this.pagination.page,
+				name: this.searchQuery.name,
+				status: this.searchQuery.status,
+				sortBy: 'order:asc',
+			})
+			.subscribe(
+				(res: StagesList) => {
+					this.list = res;
+					this.setPagination(res.page, res.totalDocs, res.limit);
+				},
+				() => {},
+				() => {},
+			);
+	}
+
+	setPagination(page: number, collectionSize: number, pageSize: number): void {
+		if (this.pagination) {
+			this.pagination.page = page;
+			this.pagination.collectionSize = collectionSize;
+			this.pagination.pageSize = pageSize;
+		}
+	}
+
+	changePage(event: any): void {
+		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+		this.loadStages();
+	}
+
+	createNew(): void {
+		this.router.navigate([`admin/stages-builder/create`]);
+	}
+
+	onEdit(item: Stage): void {
+		this.router.navigate([`admin/stages-builder/update/${item._id}`]);
+	}
+
+	onDragged(item: any, list: any[], effect: DropEffect): void {
+		if (effect === 'move') {
+			const index = list.indexOf(item);
+			list.splice(index, 1);
+		}
 	}
 
 	onDrop(event: DndDropEvent, list?: any[]): void {
@@ -39,13 +117,47 @@ export class StagesBuilderListComponent implements OnInit {
 				const item = list[index];
 				const objectToSave = {
 					...item,
-					name: item[this.type],
+					name: item.name,
 					order: index,
 				};
-				this.listService.updateItem(this.apiPathsObject, item._id, this.type, objectToSave).subscribe(() => {});
+				this.stagesBuilderService.updateItem(item._id, objectToSave).subscribe(() => {});
 			}
 		}
 	}
 
-	createNew(): void {}
+	onDelete(item: Stage): void {
+		this.openDeleteConfirmation(
+			item.deleted ? this.translate.instant('Delete') : this.translate.instant('Restore'),
+			item.deleted
+				? this.translate.instant('settings.stages_builder.are_you_sure_you_want_to_delete')
+				: this.translate.instant('settings.stages_builder.are_you_sure_you_want_to_restore'),
+		).result.then(
+			() => {
+				this.stagesBuilderService.deleteItem(item._id).subscribe(
+					() => {
+						this.toastService.show(
+							item.deleted
+								? this.translate.instant('settings.stages_builder.deleted_successfully')
+								: this.translate.instant('settings.stages_builder.restored_successfully'),
+							{
+								classname: 'bg-success text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							},
+						);
+						this.loadStages();
+					},
+					_ => {},
+					() => {},
+				);
+			},
+			() => {},
+		);
+	}
+
+	openDeleteConfirmation(header: string, message: string): NgbModalRef {
+		const modalReference = this.modalService.open(ModalComponent);
+		modalReference.componentInstance.header = header;
+		modalReference.componentInstance.body = message;
+		return modalReference;
+	}
 }

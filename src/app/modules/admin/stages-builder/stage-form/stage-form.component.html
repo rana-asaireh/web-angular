@@ -1,0 +1,21 @@
+<div>
+	<div class="page-head">
+		<h2 class="fs-20 text-capitalize mb-2 mb-md-0">
+			{{ 'settings.stages_builder.stages_builder' | translate }}
+		</h2>
+		<div class="d-flex flex-column flex-md-row form-control-md">
+			<hyr-button type="button" classes="btn-primary" label="settings.stages_builder.back" (click)="back()">
+			</hyr-button>
+		</div>
+	</div>
+	<div *ngIf="form" class="bg-white p-4">
+		<div class="d-flex">
+			<hyr-form-input [input]="stageName" [form]="form" class="mr-4"></hyr-form-input>
+			<hyr-form-input [input]="canBeSkipped" [form]="form"></hyr-form-input>
+		</div>
+		<div class="d-flex mt-4">
+			<hyr-form-input [input]="associatedAccess" [form]="form" class="mr-4"></hyr-form-input>
+			<hyr-form-input [input]="stageType" [form]="form"></hyr-form-input>
+		</div>
+	</div>
+</div>
