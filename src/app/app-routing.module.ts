@@ -58,6 +58,13 @@ const routes: Routes = [
 						m => m.TalentAcquisitionModule,
 					),
 			},
+			{
+				path: 'candidate-search',
+				loadChildren: () =>
+					import('./modules/admin/candidate-search/candidate-search.module').then(
+						m => m.CandidateSearchModule,
+					),
+			},
 		],
 	},
 	{
