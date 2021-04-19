@@ -23,6 +23,7 @@ export class LeftNavComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.leftNavSections = this.leftNavService.getLeftNavSections();
+		console.log(this.leftNavSections);
 		const activeSection = this.getSelectedSection(this.leftNavSections, location.pathname);
 		if (activeSection) {
 			this.activeSection = activeSection;

@@ -72,6 +72,7 @@ export class GeneralInformationFormComponent implements OnInit {
 		label: 'others.input.label.email',
 		config: {
 			hideTopLabel: false,
+			isReadOnly: true,
 		},
 		validation: { required: true },
 	});

@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants';
+import { DEFAULT_USER_LOGO_CLASS, USER_TYPES } from '@shared/constants';
 import { User } from '../../models/user.model';
 import { properCase, removeNonWord } from '../../utilities/string';
 import { Router } from '@angular/router';
@@ -17,6 +17,7 @@ export class UserCardComponent implements OnInit {
 	isMenuActive = false;
 	DEFAULT_USER_LOGO_CLASS = DEFAULT_USER_LOGO_CLASS;
 	userLogoLoadingError = false;
+	userTypes = USER_TYPES;
 	constructor(public currentUserService: CurrentUserService, private router: Router) {}
 
 	ngOnInit(): void {
