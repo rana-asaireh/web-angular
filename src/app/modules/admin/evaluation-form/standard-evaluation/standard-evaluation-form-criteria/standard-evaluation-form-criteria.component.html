@@ -1,13 +1,11 @@
-<div class="w-100 mb-5">
-	<div class="d-flex align-items-center">
-		<h5 class="text-headings my-4">{{ criteria.display_name }}</h5>
-		<h6 class="text-headings my-4 opacity-3 mx-2">({{ criteria.weight }}%)</h6>
-	</div>
+<div class="w-100 mb-4">
+	<div class="d-flex justify-content-between align-items-center mb-1">
+		<div class="d-flex align-items-center mt-2">
+			<h5 class="text-headings">{{ criteria.display_name }}</h5>
+			<h6 class="text-headings opacity-3 mx-2">({{ criteria.weight }}%)</h6>
+		</div>
 
-	<div class="d-flex justify-content-between align-items-center mt-4 mb-5">
-		<span class="text-capitalize text-secondary">{{ '' }}</span>
-		<!--{{criteria.description}} or sth like this-->
-		<div class="d-flex justify-content-between flex-nowrap">
+		<div class="d-flex justify-content-between flex-nowrap align-items-center">
 			<hyr-form-input [input]="radio1" [form]="form"></hyr-form-input>
 			<hyr-form-input [input]="radio1" [form]="form"></hyr-form-input>
 			<hyr-form-input [input]="radio1" [form]="form"></hyr-form-input>
@@ -16,8 +14,8 @@
 		</div>
 	</div>
 
-	<div class="form-group">
-		<h5 class="text-headings mb-4">{{ 'settings.evaluation_form.comments' | translate }}</h5>
+	<div>
+		<h5 class="text-headings fs-18">{{ 'settings.evaluation_form.comments' | translate }}</h5>
 		<hyr-form-input [input]="comments" [form]="form"></hyr-form-input>
 	</div>
 </div>

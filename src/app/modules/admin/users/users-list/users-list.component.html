@@ -1,10 +1,7 @@
 <div class="user-list-container h-100 d-flex flex-column" *ngIf="loaded">
-	<div
-		*ngIf="usersList && usersList.page"
-		class="user-list-container-header rounded-bottom py-3 px-3 mt-2 mb-2 d-lg-flex flex-column flex-sm-row justify-content-between align-items-center"
-	>
-		<h2 class="fs-20 text-capitalize mb-2 mb-md-0">{{ 'settings.admin.users.all_users' | translate }}</h2>
-		<div class="d-flex flex-column flex-md-row">
+	<div *ngIf="usersList && usersList.page" class="page-head">
+		<h2 class="fs-20 text-capitalize">{{ 'settings.admin.users.all_users' | translate }}</h2>
+		<div class="d-flex flex-column flex-md-row form-control-md">
 			<hyr-search-bar
 				class="mt-1 mr-0 mr-sm-1"
 				(formSubmitted)="submitSearch($event)"
@@ -12,9 +9,13 @@
 				[form]="form"
 				[filter]="'active'"
 			></hyr-search-bar>
-			<button class="btn btn-primary text-capitalize rounded px-4 my-1" routerLink="./create">
-				{{ 'settings.admin.users.create_new' | translate }}
-			</button>
+			<hyr-button
+				classes="btn-primary text-capitalize rounded px-4 my-1"
+				label="settings.admin.users.create_new"
+				routerLink="./create"
+				*ngIf="canCreate"
+			>
+			</hyr-button>
 		</div>
 	</div>
 
@@ -28,9 +29,13 @@
 				</div>
 			</div>
 			<div class="create-user-action">
-				<button class="btn btn-primary text-capitalize px-4 py-2 fs-16" routerLink="./create">
-					{{ 'settings.admin.users.create_button' | translate }}
-				</button>
+				<hyr-button
+					classes="btn-primary text-capitalize px-4 py-2 fs-16"
+					label="settings.admin.users.create_button"
+					routerLink="./create"
+					*ngIf="canCreate"
+				>
+				</hyr-button>
 			</div>
 		</div>
 	</div>

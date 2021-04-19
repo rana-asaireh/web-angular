@@ -3,27 +3,23 @@
 		<h2 class="fs-20 text-capitalize mb-2 mb-md-0">
 			{{ title | translate }}
 		</h2>
-		<hyr-button
-			type="button"
-			[classes]="'btn btn-primary'"
-			label="settings.dropdown_values.create_new"
-			(click)="createNew()"
-		>
-		</hyr-button>
-	</div>
-	<div class="px-4 py-3 border-bottom border-top">
-		<div
-			class="item-list-container-header rounded-bottom my-2 d-flex flex-column flex-md-row justify-content-between align-items-center"
-		>
-			<div class="d-flex flex-column flex-md-row w-100 w-sm-auto">
-				<hyr-search-bar
-					class="mt-1 mr-1"
-					(formSubmitted)="submitSearch($event)"
-					[filter]="selectedFilter"
-				></hyr-search-bar>
-			</div>
+		<div class="d-flex flex-column flex-md-row form-control-md">
+			<hyr-search-bar
+				class="mr-1"
+				(formSubmitted)="submitSearch($event)"
+				[filter]="selectedFilter"
+			></hyr-search-bar>
+			<hyr-button
+				type="button"
+				classes="btn-primary"
+				label="settings.dropdown_values.create_new"
+				(click)="createNew()"
+				*ngIf="canCreate"
+			>
+			</hyr-button>
 		</div>
 	</div>
+
 	<div class="px-4 py-3 border-bottom border-top" *ngIf="showLettersFilter">
 		<hyr-letters-selector (letterSelected)="letterSelected($event)"></hyr-letters-selector>
 	</div>
@@ -35,7 +31,8 @@
 					[id]="item._id"
 					(delete)="onDelete(item)"
 					(edit)="onEdit(item)"
-					[canEdit]="item[type + '_enabled']"
+					[canDelete]="canDelete"
+					[canEdit]="item[type + '_enabled'] && canUpdate"
 					[deleted]="!item[type + '_enabled']"
 				></hyr-list-card>
 			</div>
@@ -65,7 +62,8 @@
 							[id]="item._id"
 							(delete)="onDelete(item)"
 							(edit)="onEdit(item)"
-							[canEdit]="item[type + '_enabled']"
+							[canDelete]="canDelete"
+							[canEdit]="item[type + '_enabled'] && canUpdate"
 							[deleted]="!item[type + '_enabled']"
 							class="d-flex flex-grow-1"
 						></hyr-list-card>

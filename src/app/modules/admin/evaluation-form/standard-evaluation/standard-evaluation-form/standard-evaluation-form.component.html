@@ -1,20 +1,18 @@
-<div class="modal-header">
-	<button type="button" class="close p-1" aria-label="Close" (click)="modal.dismiss('Cross click')">
-		<span class="material-icons" aria-hidden="true"> close </span>
-	</button>
-</div>
 <div class="w-100 h-100 bg-white d-flex flex-column justify-content-center align-items-center p-5">
-	<div class="w-100 d-flex justify-content-end">
+	<div class="w-100 d-flex justify-content-between align-items-center">
 		<hyr-logo></hyr-logo>
+		<button type="button" class="close p-1" aria-label="Close" (click)="modal.dismiss('Cross click')">
+			<span class="material-icons" aria-hidden="true"> close </span>
+		</button>
 	</div>
 
-	<div class="w-100 d-flex flex-column justify-content-center align-items-center p-5">
-		<div class="w-100">
+	<div class="w-100 d-flex flex-column justify-content-center align-items-center px-5 pb-2">
+		<div class="w-100 mb-2">
 			<hyr-standard-evaluation-form-head></hyr-standard-evaluation-form-head>
 		</div>
-		<div class="w-100 scroll px-4 mt-3 custom-scroll-bar">
+		<div class="w-100 scroll mt-1 custom-scroll-bar">
 			<form [formGroup]="form">
-				<div class="mt-2" *ngFor="let category of categories">
+				<div *ngFor="let category of categories">
 					<hyr-standard-evaluation-form-category [category]="category">
 					</hyr-standard-evaluation-form-category>
 

@@ -1,5 +1,5 @@
 import { ToastService } from '@shared/services/toast/toast.service';
-import { ProfileService } from './../../../services/profile.service';
+import { ProfileService } from '../../../services/profile.service';
 import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';

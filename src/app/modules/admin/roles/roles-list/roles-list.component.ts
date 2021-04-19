@@ -26,9 +26,10 @@ export class RolesListComponent implements OnInit {
 	};
 	alertMessage = '';
 	alertType = ALERT_TYPES.SUCCESS;
-	canDelete = false;
 	loaded = false;
+	canCreate = false;
 	canEdit = false;
+	canDelete = false;
 	noResultsFound = false;
 
 	constructor(
@@ -40,8 +41,6 @@ export class RolesListComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_DELETE);
-		this.canEdit = this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_UPDATE);
 		this.rolesService.get({}).subscribe(
 			roles => {
 				this.loaded = true;
@@ -53,7 +52,15 @@ export class RolesListComponent implements OnInit {
 				this.loaded = true;
 			},
 		);
+		this.initRoles();
 	}
+
+	initRoles(): void {
+		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_CREATE);
+		this.canEdit = this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_UPDATE);
+		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_DELETE);
+	}
+
 	setPagination(page: number, collectionSize: number, pageSize: number): void {
 		if (this.pagination) {
 			this.pagination.page = page;
