@@ -86,14 +86,14 @@ export class JobPostSubmitService {
 				marital_status: formData.martialStatus,
 			},
 			selection_criteria: {
-				applicant_location: formData.criteriaApplicantLocation,
-				age: formData.criteriaAge,
-				applicant_city: formData.criteriaApplicantCity,
-				years_of_experience: formData.criteriaYearOfExperience,
-				applicant_nationality: formData.criteriaApplicantNationality,
-				experience_level: formData.criteriaExperienceLevel,
-				gender: formData.criteriaGender,
-				language: formData.criteriaLanguage,
+				applicant_location: !!formData.criteriaApplicantLocation,
+				age: !!formData.criteriaAge,
+				applicant_city: !!formData.criteriaApplicantCity,
+				years_of_experience: !!formData.criteriaYearOfExperience,
+				applicant_nationality: !!formData.criteriaApplicantNationality,
+				experience_level: !!formData.criteriaExperienceLevel,
+				gender: !!formData.criteriaGender,
+				language: !!formData.criteriaLanguage,
 			},
 		} as JobPost;
 	}
