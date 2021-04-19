@@ -98,7 +98,7 @@
 			*ngSwitchCase="'file-upload'"
 			[input]="input"
 			(inputUpdated)="fileInputUpdated($event)"
-			(fileRemoved)="fileRemoved.emit()"
+			(fileRemoved)="fileRemoved.emit($event)"
 			[form]="form"
 		>
 		</hyr-file-upload>
