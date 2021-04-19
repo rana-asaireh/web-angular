@@ -522,6 +522,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			});
 		}
 		if (changes.formInitialValue?.currentValue) {
+			console.log(this.formInitialValue);
 			if (this.formInitialValue.orgStructure && this.adminList?.docs?.length) {
 				this.form.get('orgStructure')?.setValue(this.formInitialValue.orgStructure);
 				this.ref.detectChanges();
