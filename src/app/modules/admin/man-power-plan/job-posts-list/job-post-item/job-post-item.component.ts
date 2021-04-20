@@ -1,7 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
-import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { EditJobPostEvent, JobPost } from '@shared/models/job-post-item.model';
 import { OrgStructure } from '@shared/models/org-structure';
 import { JobPostListService } from '../job-post-list.service';
@@ -23,30 +21,36 @@ export class JobPostItemComponent implements OnInit {
 	@Output() editJobPostItem: EventEmitter<EditJobPostEvent> = new EventEmitter();
 	@Output() deleteJobPostItem: EventEmitter<JobPost> = new EventEmitter();
 	@Output() jobPostUpdated = new EventEmitter<any>();
-	selectCheckbox: any = {};
-	constructor(private inputsGenerator: InputsGeneratorService, private jobPostListService: JobPostListService) {}
+	showApproversComponent = true;
+	constructor(private jobPostListService: JobPostListService) {}
 
 	ngOnInit(): void {
-		this.selectCheckbox = new Checkbox({
-			key: this.jobPost._id,
-			label: '',
-			value: false,
-			config: {
-				hideTopLabel: true,
-				classes: 'text-headings fs-14',
-				isCard: false,
-			},
-		});
-		this.form.addControl(this.jobPost._id, this.inputsGenerator.generateFormControl(this.selectCheckbox));
+		this.showOrHideApprovers();
 	}
 
-	jobPostUpdate(id: string): void {
+	showOrHideApprovers(): void {
+		if (
+			!this.jobPost.basic_details.approvers.length ||
+			(this.jobPost.basic_details.approvers.length === 1 &&
+				!this.jobPost.basic_details.approvers[0].admins.length)
+		) {
+			// if there are no approvers set, do not show the approvers component
+			this.showApproversComponent = false;
+		}
+	}
+
+	loadJobPost(id: string): void {
+		this.jobPostListService.getJobPostById(id).subscribe(data => {
+			this.jobPost = data;
+			this.showOrHideApprovers();
+		});
+	}
+
+	updateJobPost(id: string): void {
 		if (!id) {
 			this.jobPostUpdated.emit();
 			return;
 		}
-		this.jobPostListService.getJobPostById(id).subscribe(data => {
-			this.jobPost = data;
-		});
+		this.loadJobPost(id);
 	}
 }
