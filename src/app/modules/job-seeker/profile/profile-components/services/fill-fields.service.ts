@@ -9,9 +9,11 @@ export class FillFieldsService {
 	constructor() {}
 
 	fillDropDownValues(inputField: InputBase, formData: any[], dropDownValues: any[]): void {
-		inputField.options = dropDownValues.map((item: any, index: number) => {
-			return populateDropDownItem(item, index);
-		});
+		inputField.options?.splice(
+			0,
+			inputField.options?.length || 0,
+			...dropDownValues?.map((item: any, index: number) => populateDropDownItem(item, index)),
+		);
 		this.pushPreSelectedItemToOptions(inputField, formData);
 	}
 
