@@ -1,6 +1,10 @@
 @import 'src/app/styles/variables';
+.btn-container {
+	min-height: inherit;
+}
 
 button {
+	min-height: inherit;
 	&:active {
 		-moz-transform: scale(0.95);
 		-webkit-transform: scale(0.95);

@@ -62,13 +62,15 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 	ngOnInit(): void {}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		// TODO: resolved Expression has changed error, to investigate another way for this https://blog.angular-university.io/angular-debugging/
-		setTimeout(() => {
+		Promise.resolve().then(() => {
 			// update cities when change selected country
 			if (changes?.selectedCountryId?.currentValue && this.fieldName === 'current_city_of_residence') {
 				// reset cities
-				this.formGroup.controls[this.fieldName].patchValue([]);
-				this.getCitiesList(changes?.selectedCountryId?.currentValue);
+				this.getCitiesList(changes?.selectedCountryId?.previousValue);
+
+				if (changes?.selectedCountryId?.previousValue) {
+					this.formGroup.controls[this.fieldName].patchValue([]);
+				}
 			}
 
 			if (changes?.field?.currentValue.name) {
@@ -122,7 +124,7 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 					}
 				}
 			}
-		}, 0);
+		});
 	}
 
 	getCountriesList(searchQuery: any = ''): void {

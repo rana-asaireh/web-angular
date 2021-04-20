@@ -28,9 +28,9 @@
 >
 	<div class="page-head">
 		<h2 class="fs-20 m-0">{{ 'settings.roles.list.header_text' | translate }}</h2>
-		<div class="d-flex flex-column flex-md-row form-control-md">
+		<div class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center">
 			<hyr-search-bar
-				class="mt-1 mr-1"
+				class="mr-1"
 				[isLoading]="false"
 				[hideFilter]="false"
 				(formSubmitted)="submitSearch($event)"

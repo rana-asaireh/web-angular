@@ -36,5 +36,5 @@ export function generateTimeObject(dateObject: any): any {
 }
 
 export function fromNgbDateToDate(ngbDate: NgbDate): Date {
-	return new Date(ngbDate.year, ngbDate.month, ngbDate.day);
+	return new Date(ngbDate.year, ngbDate.month - 1, ngbDate.day);
 }
