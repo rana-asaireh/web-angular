@@ -17,7 +17,6 @@ import { AlertComponent } from './components/alert/alert.component';
 import { ArrowStepperComponent } from './components/arrow-stepper/arrow-stepper.component';
 import { FooterComponent } from './components/footer/footer.component';
 import { CKEditorModule } from '@ckeditor/ckeditor5-angular';
-
 import {
 	ButtonComponent,
 	CheckboxComponent,

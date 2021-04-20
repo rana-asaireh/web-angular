@@ -10,7 +10,7 @@ import { OrgStructure } from '@shared/models/org-structure';
 export class JobPostDetailsComponent implements OnInit, OnChanges {
 	@Input() jobPost!: JobPost;
 	@Input() userOrgStructures: OrgStructure[] = [];
-	levels: { name: string; id: string; selectedUnits: any[] }[] = [];
+	levels: { name: string; id: string; selectedUnits: any[]; unitsStr: string }[] = [];
 
 	constructor() {}
 
@@ -23,7 +23,7 @@ export class JobPostDetailsComponent implements OnInit, OnChanges {
 			);
 			if (jobPostOrgStructure?.levels.length) {
 				for (const level of jobPostOrgStructure.levels) {
-					this.levels.push({ name: level.name, id: level._id, selectedUnits: [] });
+					this.levels.push({ name: level.name, id: level._id, selectedUnits: [], unitsStr: '' });
 				}
 				this.addSelectedUnits();
 			}
@@ -44,19 +44,21 @@ export class JobPostDetailsComponent implements OnInit, OnChanges {
 				const level = this.getLevelById((unit.level as any)._id);
 				if (level) {
 					level.selectedUnits.push({ name: unit.name, id: unit._id });
+					this.formatUnits(level);
 				}
 			}
 		}
 	}
 
-	formatUnits(level: any): string {
+	formatUnits(level: any): void {
 		if (level.selectedUnits.length === 0) {
-			return '';
+			level.unitsStr = '';
+			return;
 		}
 		const arr = [];
 		for (const unit of level.selectedUnits) {
 			arr.push(unit.name);
 		}
-		return ':' + arr.join(', ');
+		level.unitsStr = ':' + arr.join(', ');
 	}
 }

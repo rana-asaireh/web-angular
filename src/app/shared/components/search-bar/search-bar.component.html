@@ -1,10 +1,10 @@
 <form
 	(ngSubmit)="onSubmit()"
-	class="d-flex flex-md-wrap flex-column align-content-center justify flex-sm-row"
+	class="d-flex flex-column flex-md-row align-content-start align-items-md-stretch"
 	[formGroup]="form"
 >
 	<hyr-form-input
-		class="mr-0 mr-sm-1 mb-1 mb-md-0"
+		class="flex-fill mr-0 mr-sm-1 mb-1 mb-lg-0"
 		[input]="query"
 		[form]="form"
 		(textBoxUpdated)="queryFieldChanged($event)"
@@ -12,20 +12,33 @@
 	</hyr-form-input>
 	<hyr-form-input
 		*ngIf="!hideFilter"
-		class="mr-0 mr-sm-1"
+		class="mr-0 mr-sm-1 mb-1 mb-lg-0"
 		[input]="filterInput"
 		[form]="form"
 		(dropdownChanged)="filterChange.emit($event.id)"
 	></hyr-form-input>
-	<hyr-form-input *ngIf="showRangeFrom" class="mr-0 mr-sm-1" [input]="rangeFrom" [form]="form"></hyr-form-input>
-	<hyr-form-input *ngIf="showRangeTo" class="mr-0 mr-sm-1" [input]="rangeTo" [form]="form"></hyr-form-input>
+	<hyr-form-input
+		*ngIf="showRangeFrom"
+		class="mr-0 mr-sm-1 mb-1 mb-lg-0"
+		[input]="rangeFrom"
+		[form]="form"
+	></hyr-form-input>
+	<hyr-form-input
+		*ngIf="showRangeTo"
+		class="mr-0 mr-sm-1 mb-1 mb-lg-0"
+		[input]="rangeTo"
+		[form]="form"
+	></hyr-form-input>
 
-	<hyr-button
-		type="submit"
-		[disabled]="!form.valid"
-		classes="btn-primary material-icons"
-		icon="search"
-		[loading]="isLoading"
-	>
-	</hyr-button>
+	<div class="search-button d-flex mb-1 mb-lg-0">
+		<hyr-button
+			type="submit"
+			[disabled]="!form.valid"
+			class="search-button d-flex"
+			classes="btn-primary material-icons"
+			icon="search"
+			[loading]="isLoading"
+		>
+		</hyr-button>
+	</div>
 </form>

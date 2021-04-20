@@ -12,8 +12,8 @@ import { Gender, Language, MaritalStatus, Nationality, VisaStatus } from '@share
 import { MaritalStatusesService } from 'src/app/modules/admin/dropdown-values/marital-status/marital-statuses.service';
 import { GendersService } from 'src/app/modules/admin/dropdown-values/genders/genders.service';
 import { VisaStatusesService } from 'src/app/modules/admin/dropdown-values/visa-status/visa-statuses.service';
-import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { populateDropDownItem } from '@shared/utilities/drop-down-items';
+import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 
 @Component({
 	selector: 'hyr-profile-personal-information-form',
@@ -99,13 +99,16 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 		},
 	});
 
-	drivingLicense = new Checkbox({
+	drivingLicense: InputBase<string | boolean> = new Radio({
 		key: 'driving_license',
-		label: 'job_seeker.driving_license',
 		value: false,
+		label: 'job_seeker.',
 		config: {
 			hideTopLabel: true,
-			isCard: true,
+			values: [
+				{ value: true, label: 'yes' },
+				{ value: false, label: 'no' },
+			],
 		},
 	});
 
@@ -160,6 +163,9 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 						data[item.name] = item.value;
 						if (item.name === 'date_of_birth') {
 							data[item.name] = generateDateObject(item.value);
+						}
+						if (item.name === 'driving_license') {
+							data[item.name] = item.value || false;
 						}
 					}
 				}

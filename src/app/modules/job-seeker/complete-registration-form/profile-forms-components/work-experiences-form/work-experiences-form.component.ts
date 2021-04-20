@@ -7,7 +7,7 @@ import { SectorsService } from '../../../../admin/dropdown-values/sectors/sector
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { generateDateObject } from '@shared/utilities/dates';
+import { fromNgbDateToDate, generateDateObject } from '@shared/utilities/dates';
 import { SchemaGeneratorService } from '../../services/schema-generator.service';
 import { CompleteRegistrationFormService } from '../../services/complete-registration-form.service';
 import { camelCase } from '@shared/utilities/string';
@@ -77,8 +77,14 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 					this.pushAlreadySelectedItemToOptions(key, item);
 				}
 
-				if (item.start_date && this.endDate.validation) {
-					this.endDate.validation.min = generateDateObject(item.start_date);
+				if (item.start_date && this.endDate.validation && this.startDate.validation) {
+					const minStartDate = new Date(item.start_date);
+					// add a day
+					minStartDate.setDate(minStartDate.getDate() + 1);
+					this.endDate.validation.min = generateDateObject(minStartDate);
+					this.startDate.validation.max = generateDateObject(
+						minStartDate.setDate(minStartDate.getDate()) - 1,
+					);
 				}
 
 				this.workExperiencesList.push({
@@ -132,9 +138,11 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	}
 
 	getSectorsList(searchQuery: any = ''): void {
-		this.sectorsService.getSectorsList({ name: searchQuery?.data?.term }).subscribe((data: any) => {
-			this.fillDropDownOptions(data.docs, 'sector');
-		});
+		this.sectorsService
+			.getSectorsList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+			.subscribe((data: any) => {
+				this.fillDropDownOptions(data.docs, 'sector');
+			});
 	}
 
 	fillDropDownOptions(list: any, dropDown: string): void {
@@ -208,10 +216,15 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	}
 
 	dateUpdated(event: any): void {
+		const date = new Date(fromNgbDateToDate(event.date));
+
+		// update min max for start / end dates
 		if (event.input.key === 'start_date') {
-			this.endDate.validation = { min: event.date };
+			date.setDate(date.getDate() + 2);
+			this.endDate.validation = { min: generateDateObject(date) };
 		} else if (event.input.key === 'end_date') {
-			this.startDate.validation = { max: event.date };
+			date.setDate(date.getDate());
+			this.startDate.validation = { max: generateDateObject(date) };
 		}
 	}
 

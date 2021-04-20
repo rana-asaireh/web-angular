@@ -1,21 +1,8 @@
-<div class="w-100 mb-4">
-	<div class="d-flex justify-content-between align-items-center mb-1">
-		<div class="d-flex align-items-center mt-2">
-			<h5 class="text-headings">{{ criteria.display_name }}</h5>
-			<h6 class="text-headings opacity-3 mx-2">({{ criteria.weight }}%)</h6>
-		</div>
-
-		<div class="d-flex justify-content-between flex-nowrap align-items-center">
-			<hyr-form-input [input]="radio1" [form]="form"></hyr-form-input>
-			<hyr-form-input [input]="radio1" [form]="form"></hyr-form-input>
-			<hyr-form-input [input]="radio1" [form]="form"></hyr-form-input>
-			<hyr-form-input [input]="radio1" [form]="form"></hyr-form-input>
-			<hyr-form-input [input]="radio1" [form]="form"></hyr-form-input>
-		</div>
+<div class="w-100 mb-4 d-flex justify-content-between align-items-center">
+	<div class="d-flex align-items-center mt-2">
+		<h5>{{ criteria.display_name }}</h5>
+		<h6 class="opacity-3 mx-2">({{ criteria.weight }}%)</h6>
 	</div>
 
-	<div>
-		<h5 class="text-headings fs-18">{{ 'settings.evaluation_form.comments' | translate }}</h5>
-		<hyr-form-input [input]="comments" [form]="form"></hyr-form-input>
-	</div>
+	<hyr-form-input [input]="criteriaValue" [form]="form"> </hyr-form-input>
 </div>
