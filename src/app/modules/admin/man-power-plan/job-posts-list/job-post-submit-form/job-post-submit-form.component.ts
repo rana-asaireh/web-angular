@@ -744,7 +744,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 						this.onOrgStructureLevelUnitRemoved(nextLevel);
 					}
 					if (schema) {
-						schema.options = [];
+						schema.options?.splice(0, schema.options?.length);
 						nextLevel.units.forEach((un, index) => {
 							if (un.parent === selectedUnitId) {
 								schema.options?.push({
@@ -808,22 +808,20 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				this.jobPostSubmitService.getLevelControlName('orgStructureLevelApprovers', level)
 			);
 		});
-		let i = 0;
 		if (approverSchema && this.adminList?.docs) {
-			approverSchema.options = [];
-			for (const admin of this.adminList?.docs) {
+			approverSchema.options?.splice(0, approverSchema.options.length);
+			this.adminList?.docs.forEach((admin, index) => {
 				const approver = unit.approvers?.find(approv => {
 					return approv._id === admin._id;
 				});
 				if (approver) {
-					approverSchema.options.push({
-						id: i,
+					approverSchema.options?.push({
+						id: index,
 						key: admin._id,
 						value: this.fullNamePipe.transform(admin as any),
 					});
-					i++;
 				}
-			}
+			});
 		}
 	}
 
@@ -834,22 +832,21 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				this.jobPostSubmitService.getLevelControlName('orgStructureLevelHiringManagers', level)
 			);
 		});
-		let i = 0;
 		if (hiringMgrSchema && this.adminList?.docs) {
-			hiringMgrSchema.options = [];
-			for (const admin of this.adminList?.docs) {
+			hiringMgrSchema.options.splice(0, hiringMgrSchema.options.length);
+
+			this.adminList?.docs.forEach((admin, index) => {
 				const hiringMgr = unit.hiring_managers?.find(manager => {
 					return manager._id === admin._id;
 				});
 				if (hiringMgr) {
 					hiringMgrSchema.options.push({
-						id: i,
+						id: index,
 						key: admin._id,
 						value: this.fullNamePipe.transform(admin as any),
 					});
-					i++;
 				}
-			}
+			});
 		}
 	}
 
