@@ -261,6 +261,7 @@ export const apiPaths = {
 		interview: `${environment.apiPath}/interviews`,
 		interviewAction: `${environment.apiPath}/interviews/{id}`,
 		uploadDocument: `${environment.apiPath}/job-applications/{applicationId}/document`,
+		myJobsStatistics: `${environment.apiPath}/application-stages/jobseeker`,
 	},
 	files: {
 		upload: environment.apiPath + '/files/',
