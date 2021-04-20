@@ -17,10 +17,10 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 	constructor(private inputsGeneratorService: InputsGeneratorService) {}
 
 	ngOnInit(): void {
-		this.init();
+		this.addCriteriaValueToForm();
 	}
 
-	init(): void {
+	addCriteriaValueToForm(): void {
 		this.criteriaValue = new Radio({
 			key: this.criteria.display_name,
 			value: false,

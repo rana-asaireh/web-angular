@@ -25,10 +25,10 @@ export class StandardEvaluationFormComponent implements OnInit {
 	constructor(public modal: NgbActiveModal, private inputsGeneratorService: InputsGeneratorService) {}
 
 	ngOnInit(): void {
-		this.init();
+		this.initializeFormGroup();
 	}
 
-	init(): void {
+	initializeFormGroup(): void {
 		this.form.addControl('general_comments', this.inputsGeneratorService.generateFormControl(this.generalComments));
 		if (this.categories) {
 			for (const category of this.categories) {
