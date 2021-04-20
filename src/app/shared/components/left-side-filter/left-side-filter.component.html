@@ -76,11 +76,17 @@
 				</ng-template>
 			</ngb-panel>
 		</ngb-accordion>
-		<div class="d-flex justify-content-center w-100">
-			<hyr-button type="reset" classes="btn-outline-primary m-2" label="man_power_plan.reset"></hyr-button>
+		<div class="d-flex justify-content-between w-100 px-3 py-2">
+			<hyr-button
+				type="reset"
+				class="flex-fill"
+				classes="flex-fill btn-outline-primary m-2"
+				label="man_power_plan.reset"
+			></hyr-button>
 			<hyr-button
 				type="submit"
-				classes="btn-primary m-2"
+				class="flex-fill"
+				classes="flex-fill btn-primary m-2"
 				label="man_power_plan.submit"
 				[disabled]="!formGroup.valid"
 			></hyr-button>
