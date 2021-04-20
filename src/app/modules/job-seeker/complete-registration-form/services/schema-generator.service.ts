@@ -29,15 +29,15 @@ export class SchemaGeneratorService {
 	sliderCheckbox = ['default'];
 	phoneFields = ['mobile_number'];
 
-	generateSchema(fieldLabel: string): InputBase {
+	generateSchema(fieldLabel: string, required: boolean = true, moreParams: any = ''): InputBase {
 		if (this.datePickerFields.includes(fieldLabel)) {
 			return new Datepicker({
 				key: fieldLabel,
 				label: 'job_seeker.' + fieldLabel,
-				value: '',
+				value: moreParams ? moreParams : generateDateObject(new Date()),
 				type: 'date',
 				validation: {
-					required: true,
+					required,
 					max: generateDateObject(new Date()),
 				},
 			});
@@ -48,7 +48,7 @@ export class SchemaGeneratorService {
 				value: '',
 				type: 'dropdown',
 				validation: {
-					required: true,
+					required,
 				},
 				config: {
 					isSearchable: true,
@@ -60,7 +60,7 @@ export class SchemaGeneratorService {
 				label: 'job_seeker.' + fieldLabel,
 				value: '',
 				validation: {
-					required: true,
+					required,
 				},
 			});
 		} else if (this.phoneFields.includes(fieldLabel)) {
@@ -70,7 +70,7 @@ export class SchemaGeneratorService {
 				label: 'job_seeker.' + fieldLabel,
 				value: '',
 				validation: {
-					required: true,
+					required,
 				},
 			});
 		} else if (this.checkboxFields.includes(fieldLabel)) {
@@ -100,7 +100,7 @@ export class SchemaGeneratorService {
 				value: '',
 				type: 'dropdown',
 				validation: {
-					required: true,
+					required,
 				},
 				config: {
 					isTagMenu: true,
@@ -114,7 +114,7 @@ export class SchemaGeneratorService {
 				value: '',
 				type: fieldLabel === 'grade' ? 'number' : 'text',
 				validation: {
-					required: true,
+					required,
 					max: 100,
 					min: 0,
 				},

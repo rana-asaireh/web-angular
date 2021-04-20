@@ -32,7 +32,11 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	country = this.schemaGeneratorService.generateSchema('country');
 	city = this.schemaGeneratorService.generateSchema('city');
 	roles = this.schemaGeneratorService.generateSchema('roles_and_responsibilities');
-	startDate = this.schemaGeneratorService.generateSchema('start_date');
+	startDate = this.schemaGeneratorService.generateSchema('start_date', true, {
+		year: new Date().getFullYear(),
+		month: new Date().getMonth() + 1,
+		day: new Date().getDate() - 1,
+	});
 	endDate = this.schemaGeneratorService.generateSchema('end_date');
 	currentlyWorking = this.schemaGeneratorService.generateSchema('currently_working');
 	default = this.schemaGeneratorService.generateSchema('default');
@@ -78,12 +82,11 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 				}
 
 				if (item.start_date && this.endDate.validation && this.startDate.validation) {
-					const minStartDate = new Date(item.start_date);
-					// add a day
-					minStartDate.setDate(minStartDate.getDate() + 1);
-					this.endDate.validation.min = generateDateObject(minStartDate);
 					this.startDate.validation.max = generateDateObject(
-						minStartDate.setDate(minStartDate.getDate()) - 1,
+						new Date(item.end_date).setDate(new Date(item.end_date).getDate() - 1),
+					);
+					this.endDate.validation.min = generateDateObject(
+						new Date(item.start_date).setDate(new Date(item.start_date).getDate() + 1),
 					);
 				}
 
@@ -197,6 +200,13 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	currentlyWorkingUpdated(index: number): void {
 		if (this.workExperiencesFormGroup(index).controls.currently_working.value) {
 			this.workExperiencesFormGroup(index).controls.end_date.patchValue(generateDateObject(new Date()));
+			if (this.startDate && this.startDate.validation) {
+				this.startDate.validation.max = {
+					year: new Date().getFullYear(),
+					month: new Date().getMonth() + 1,
+					day: new Date().getDate() - 1,
+				};
+			}
 			this.defaultUpdated({ control: this.workExperiencesFormGroup(index).controls.default }, index);
 		} else {
 			// if current working changed to false for a default experience, change experience to false and find another current working experience and set it to default
@@ -222,6 +232,7 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 		if (event.input.key === 'start_date') {
 			date.setDate(date.getDate() + 2);
 			this.endDate.validation = { min: generateDateObject(date) };
+			this.endDate.validation.max = generateDateObject(new Date());
 		} else if (event.input.key === 'end_date') {
 			date.setDate(date.getDate());
 			this.startDate.validation = { max: generateDateObject(date) };
