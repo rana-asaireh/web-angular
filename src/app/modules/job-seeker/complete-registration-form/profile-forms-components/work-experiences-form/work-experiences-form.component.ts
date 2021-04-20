@@ -138,9 +138,11 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	}
 
 	getSectorsList(searchQuery: any = ''): void {
-		this.sectorsService.getSectorsList({ name: searchQuery?.data?.term }).subscribe((data: any) => {
-			this.fillDropDownOptions(data.docs, 'sector');
-		});
+		this.sectorsService
+			.getSectorsList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+			.subscribe((data: any) => {
+				this.fillDropDownOptions(data.docs, 'sector');
+			});
 	}
 
 	fillDropDownOptions(list: any, dropDown: string): void {
