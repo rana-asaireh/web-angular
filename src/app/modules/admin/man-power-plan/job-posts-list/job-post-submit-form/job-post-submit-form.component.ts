@@ -740,7 +740,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 							this.jobPostSubmitService.getLevelControlName('orgStructureLevels', nextLevel),
 						);
 						control?.reset();
-						this.onOrgStructureLevelUnitremoved(nextLevel);
+						this.onOrgStructureLevelUnitRemoved(nextLevel);
 					}
 					if (schema) {
 						schema.options = [];
@@ -761,7 +761,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		}
 	}
 
-	onOrgStructureLevelUnitremoved(level: Level): void {
+	onOrgStructureLevelUnitRemoved(level: Level): void {
 		const approverSchema = this.orgStructureLevelApproverSchemas.find(approverSchemaItem => {
 			return (
 				approverSchemaItem.key ===

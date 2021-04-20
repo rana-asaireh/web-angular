@@ -129,7 +129,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		this.resetSections();
 	}
 
-	resetParams(): void {
+	loadPosts(): void {
 		this.params = this.params.filter(param => {
 			return (
 				param.name !== 'org_structures' &&
@@ -139,10 +139,6 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 				param.name !== 'sort'
 			);
 		});
-	}
-
-	loadPosts(): void {
-		this.resetParams();
 		if (this.selectedOrgStructId !== '') {
 			this.params.unshift({ name: 'org_structures', value: this.selectedOrgStructId });
 		}
