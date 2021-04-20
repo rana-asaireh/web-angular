@@ -39,8 +39,8 @@ export class CurrentUserService {
 	getUserPermissions(): string[] {
 		const userData = this.getUserData();
 		let permissions: Array<string> = [];
-		if (userData && !this.permissions.length) {
-			for (const role of userData.user.roles || []) {
+		if (userData && !this.permissions.length && userData.user.roles) {
+			for (const role of userData.user.roles) {
 				permissions = permissions.concat(role.permissions.map((perm: any) => perm.name.toLocaleLowerCase()));
 			}
 			return permissions;
@@ -70,8 +70,8 @@ export class CurrentUserService {
 	getUserRoles(): string[] {
 		const userData = this.getUserData();
 		const fixedRoles: Array<string> = [];
-		if (userData) {
-			for (const role of userData.user.roles || []) {
+		if (userData && userData.user.roles) {
+			for (const role of userData.user.roles) {
 				if (role.fixed && role.key) {
 					fixedRoles.push(role.key);
 				}

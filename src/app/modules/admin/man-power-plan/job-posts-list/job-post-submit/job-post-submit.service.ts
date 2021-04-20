@@ -86,14 +86,14 @@ export class JobPostSubmitService {
 				marital_status: formData.martialStatus,
 			},
 			selection_criteria: {
-				applicant_location: formData.criteriaApplicantLocation,
-				age: formData.criteriaAge,
-				applicant_city: formData.criteriaApplicantCity,
-				years_of_experience: formData.criteriaYearOfExperience,
-				applicant_nationality: formData.criteriaApplicantNationality,
-				experience_level: formData.criteriaExperienceLevel,
-				gender: formData.criteriaGender,
-				language: formData.criteriaLanguage,
+				applicant_location: !!formData.criteriaApplicantLocation,
+				age: !!formData.criteriaAge,
+				applicant_city: !!formData.criteriaApplicantCity,
+				years_of_experience: !!formData.criteriaYearOfExperience,
+				applicant_nationality: !!formData.criteriaApplicantNationality,
+				experience_level: !!formData.criteriaExperienceLevel,
+				gender: !!formData.criteriaGender,
+				language: !!formData.criteriaLanguage,
 			},
 		} as JobPost;
 	}
@@ -130,9 +130,9 @@ export class JobPostSubmitService {
 				hiringManagersFormGroup[
 					this.getLevelControlName('orgStructureLevelHiringManagers', hiringManagerUnit?.level as Level)
 				] || [];
-			if (hiringManager.admins[0]?._id) {
-				unitHiringManagers.push(hiringManager.admins[0]._id);
-			}
+			hiringManager.admins.forEach(admin => {
+				unitHiringManagers.push(admin._id);
+			});
 			hiringManagersFormGroup[
 				this.getLevelControlName('orgStructureLevelHiringManagers', hiringManagerUnit?.level as Level)
 			] = unitHiringManagers;

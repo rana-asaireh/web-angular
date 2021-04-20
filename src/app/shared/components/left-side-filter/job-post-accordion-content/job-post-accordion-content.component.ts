@@ -138,15 +138,18 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 		for (const status of this.section.children) {
 			const arr = status.name.split(' - ');
 			if (arr.length === 2) {
-				status.name = arr[0] + ' - ';
 				if (arr[1] === 'Pending') {
-					this.statusInfo.push({ name: arr[1], color: 'text-warning' });
+					this.statusInfo.push({ name: arr[0] + ' - ', coloredName: arr[1], color: 'text-warning' });
 				} else if (arr[1] === 'Approved' || arr[1] === 'Active') {
-					this.statusInfo.push({ name: arr[1], color: 'text-success' });
+					this.statusInfo.push({ name: arr[0] + ' - ', coloredName: arr[1], color: 'text-success' });
 				} else if (arr[1] === 'Rejected' || arr[1] === 'Expired') {
-					this.statusInfo.push({ name: arr[1], color: 'text-danger' });
+					this.statusInfo.push({ name: arr[0] + ' - ', coloredName: arr[1], color: 'text-danger' });
 				} else {
-					this.statusInfo.push({ name: arr[1], color: 'text-headings opacity-3' });
+					this.statusInfo.push({
+						name: arr[0] + ' - ',
+						coloredName: arr[1],
+						color: 'text-headings opacity-3',
+					});
 				}
 			}
 		}
