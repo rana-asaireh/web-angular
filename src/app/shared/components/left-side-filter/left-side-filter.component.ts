@@ -22,6 +22,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 export class LeftSideFilterComponent implements OnInit, OnChanges {
 	@Input() sections: any[] = [];
 	@Input() searchTerm = '';
+	@Input() hideSearchBar = false;
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() dropdownUpdated = new EventEmitter<any>();
 	@Output() dropDownSearched = new EventEmitter<any>();

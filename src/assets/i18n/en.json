@@ -1109,5 +1109,8 @@
 		"reject_application_confirmation_popup_header": "Reject application confirmation",
 		"reject_application_confirmation_popup_body": "Are you sure you want to reject this job application?",
 		"shared_profiles": "Shared profiles"
-	}
+	},
+    "candidate_search" : {
+        "all_candidates": "All candidates"
+    }
 }

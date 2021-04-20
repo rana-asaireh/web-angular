@@ -1,1 +1,19 @@
-<p>candidates-list works!</p>
+<div class="d-flex flex-column">
+	<!-- Search page header -->
+	<div class="d-flex flex-column">
+		<span class="font-weight-bold text-dark px-4 mb-2">
+			{{ 'candidate_search.all_candidates' | translate }}
+		</span>
+		<hyr-search-bar [hideFilter]="true"></hyr-search-bar>
+	</div>
+	<hr />
+	<!-- Search page content -->
+	<div class="row">
+		<div class="col-3">
+			<hyr-talent-acquisition-filters [hideSearchBar]="true"></hyr-talent-acquisition-filters>
+		</div>
+		<div class="col-9">
+			<hyr-candidate-card></hyr-candidate-card>
+		</div>
+	</div>
+</div>
