@@ -29,6 +29,7 @@ import { JobPostFieldService } from './job-post-field/job-post-field.service';
 import { Country } from '@shared/models/countries-and-cities.model';
 import { ScaleLevel } from '@shared/models/salary-scale';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-job-post-submit-form',
@@ -89,9 +90,8 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 	selectedOrgStructure: OrgStructure | null = null;
 	orgStructureLevelApproverSchemas: Dropdown<{}>[] = [];
 	orgStructureLevelHiringManagersSchemas: any[] = [];
-	// TODO: should be set based on current user
-	canEditHiringManagers = true;
-	canEditApprovers = true;
+	canEditHiringManagers = false;
+	canEditApprovers = false;
 
 	extraDetailsFields: JobPostField[] = [
 		{
@@ -485,9 +485,12 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		private listService: ListService,
 		private formBuilder: FormBuilder,
 		private jobPostFieldService: JobPostFieldService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
+		this.canEditHiringManagers = this.currentUserService.isSuperAdmin();
+		this.canEditApprovers = this.currentUserService.isSuperAdmin();
 		this.form.addControl('orgStructure', this.inputsGenerator.generateFormControl(this.orgStructure));
 		this.form.addControl('title', this.inputsGenerator.generateFormControl(this.title));
 		this.form.addControl('recruiters', this.inputsGenerator.generateFormControl(this.recruiters));
@@ -590,9 +593,12 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				return orgStructure._id === event.id;
 			}) || null;
 		this.addLevelsFormGroup();
-		this.addLevelApproversFormGroup();
-		// TODO: if current user has the right permissions we need to allow him to edit hiring_managers
-		this.addLevelHiringManagersFormGroup();
+		if (this.canEditApprovers) {
+			this.addLevelApproversFormGroup();
+		}
+		if (this.canEditHiringManagers) {
+			this.addLevelHiringManagersFormGroup();
+		}
 	}
 
 	addLevelsFormGroup(): void {

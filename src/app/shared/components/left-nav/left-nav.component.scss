@@ -70,7 +70,8 @@
 	-webkit-transform: translateX(0%);
 }
 
-.slide-out {
+.slide-out,
+.slide-in {
 	animation: slide-out 0.5s forwards;
 	-webkit-animation: slide-out 0.5s forwards;
 }
@@ -90,5 +91,22 @@
 	}
 	100% {
 		-webkit-transform: translateX(0%);
+	}
+}
+@keyframes slide-in {
+	0% {
+		transform: translateX(110%);
+	}
+	100% {
+		transform: translateX(-100%);
+	}
+}
+
+@-webkit-keyframes slide-in {
+	0% {
+		-webkit-transform: translateX(110%);
+	}
+	100% {
+		-webkit-transform: translateX(-100%);
 	}
 }
