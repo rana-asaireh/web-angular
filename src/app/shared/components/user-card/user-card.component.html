@@ -36,7 +36,11 @@
 					<ul [ngClass]="isMenuActive ? 'menu-dropdown light-shadow bg-white pt-2 pb-1 px-4' : 'd-none'">
 						<li
 							class="my-2 border-bottom font-weight-bold d-flex flex-row align-items-center"
-							*ngIf="currentUserService.isProfileCompleted()"
+							*ngIf="
+								currentUserService.isProfileCompleted() &&
+								currentUserService.getUserType() === userTypes.JOB_SEEKER
+							"
+							routerLink="/job-seeker/profile"
 						>
 							<span class="material-icons fs-19"> perm_identity </span>
 							<span class="fs-13 px-2">{{ 'others.profile' | translate }}</span>
@@ -44,8 +48,10 @@
 						<li
 							class="my-2 border-bottom fs-13 font-weight-bold d-flex flex-row align-items-center"
 							*ngIf="
-								currentUserService.isProfileCompleted() || currentUserService.getUserType() === 'Admin'
+								currentUserService.isProfileCompleted() &&
+								currentUserService.getUserType() === userTypes.JOB_SEEKER
 							"
+							routerLink="/job-seeker/settings/change-password"
 						>
 							<span class="material-icons fs-19"> settings </span>
 							<span class="fs-13 px-2">{{ 'others.settings' | translate }}</span>

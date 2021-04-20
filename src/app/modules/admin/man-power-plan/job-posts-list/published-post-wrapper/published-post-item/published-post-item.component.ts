@@ -1,6 +1,5 @@
 import { Component, Input, OnInit, Output, EventEmitter, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { JobPostListService } from '../../job-post-list.service';
@@ -25,7 +24,6 @@ export class PublishedPostItemComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() deleteJobPostItem: EventEmitter<JobPost> = new EventEmitter();
 	@ViewChild('expiryDateModal') expiryDateModal: any;
-	selectCheckbox: any = {};
 	status = '';
 	jobPostModalReference: NgbModalRef | null = null;
 	id = '';
@@ -47,16 +45,6 @@ export class PublishedPostItemComponent implements OnInit {
 	ngOnInit(): void {
 		this.actionsObj = new Actions(this.currentUserService);
 		this.actionsObj.getActions();
-		this.selectCheckbox = new Checkbox({
-			key: 'select',
-			label: '',
-			value: false,
-			config: {
-				hideTopLabel: true,
-				classes: 'text-headings fs-14',
-			},
-		});
-		this.form.addControl('select', this.inputsGenerator.generateFormControl(this.selectCheckbox));
 		this.id = this.jobPost._id;
 		this.init();
 	}

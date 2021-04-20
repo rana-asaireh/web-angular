@@ -130,6 +130,15 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	}
 
 	loadPosts(): void {
+		this.params = this.params.filter(param => {
+			return (
+				param.name !== 'org_structures' &&
+				param.name !== 'planned' &&
+				param.name !== 'sent' &&
+				param.name !== 'received' &&
+				param.name !== 'sort'
+			);
+		});
 		if (this.selectedOrgStructId !== '') {
 			this.params.unshift({ name: 'org_structures', value: this.selectedOrgStructId });
 		}

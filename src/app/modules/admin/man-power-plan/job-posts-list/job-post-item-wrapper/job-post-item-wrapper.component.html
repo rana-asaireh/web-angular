@@ -1,6 +1,7 @@
 <div class="row">
 	<div class="col-3">
 		<hyr-left-side-filter
+			[showSubmitButton]="false"
 			[sections]="filterSections"
 			(formSubmitted)="filterFormSubmitted($event)"
 			(filterChanged)="filterFormSubmitted($event)"
