@@ -1,7 +1,6 @@
-import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
-import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { FormGroup } from '@angular/forms';
 
@@ -12,32 +11,35 @@ import { FormGroup } from '@angular/forms';
 })
 export class StandardEvaluationFormCriteriaComponent implements OnInit {
 	@Input() criteria: any;
-	@Output() criteriaFormCreated = new EventEmitter();
-
-	form: FormGroup = new FormGroup({});
-
-	radio1: InputBase<string | boolean> = new Radio({
-		key: 'radio1',
-		label: '',
-		validation: {},
-		config: {
-			classes: 'container-radio xlg mx-0',
-		},
-	});
-
-	comments: InputBase<string> = new TextArea({
-		key: 'comments',
-		label: '',
-		config: {
-			rows: 7,
-		},
-	});
+	@Input() form: FormGroup = new FormGroup({});
+	criteriaValue!: InputBase<string | boolean>;
 
 	constructor(private inputsGeneratorService: InputsGeneratorService) {}
 
 	ngOnInit(): void {
-		this.form = this.inputsGeneratorService.generateFormGroup([this.radio1, this.comments]);
+		this.addCriteriaValueToForm();
+	}
 
-		this.criteriaFormCreated.emit({ form: this.form, name: this.criteria.display_name });
+	addCriteriaValueToForm(): void {
+		this.criteriaValue = new Radio({
+			key: this.criteria.display_name,
+			value: false,
+			label: '',
+			config: {
+				classes: 'container-radio xlg mx-0',
+				values: [
+					{ value: 'excellent', label: '' },
+					{ value: 'veryGood', label: '' },
+					{ value: 'good', label: '' },
+					{ value: 'fair', label: '' },
+					{ value: 'poor', label: '' },
+				],
+			},
+			validation: { required: true },
+		});
+		this.form.addControl(
+			this.criteria.display_name,
+			this.inputsGeneratorService.generateFormControl(this.criteriaValue),
+		);
 	}
 }
