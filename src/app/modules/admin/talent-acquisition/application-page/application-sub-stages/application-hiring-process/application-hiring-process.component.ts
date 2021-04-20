@@ -192,7 +192,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	inviteToInterview(): void {
 		this.interviewFormSubmitted = true;
 		this.interviewForm.markAllAsTouched();
-		console.log(this.interviewForm.value);
 		if (
 			this.interviewForm.valid &&
 			(this.interviewForm.value.interviewTimeType === INTERVIEW_TIME_TYPE.FIXED ||
