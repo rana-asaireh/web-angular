@@ -3,7 +3,6 @@ import { Router, Event, NavigationEnd } from '@angular/router';
 import { LeftNavItem } from '../../models/left-nav.model';
 import { CurrentUserService } from '../../services/current-user/current-user.service';
 import { LeftNavService } from './left-nav.service';
-
 @Component({
 	selector: 'hyr-left-nav',
 	templateUrl: './left-nav.component.html',
@@ -12,7 +11,7 @@ import { LeftNavService } from './left-nav.service';
 export class LeftNavComponent implements OnInit {
 	leftNavSections: LeftNavItem[] = [];
 	activeSection: LeftNavItem | null = null;
-	isMenuCollapsed = true;
+	isMenuCollapsed = false;
 	userType = '';
 	@ViewChild('nav') ngbNav: any;
 
@@ -63,6 +62,16 @@ export class LeftNavComponent implements OnInit {
 				}
 			});
 		}
+	}
+
+	activateSection(section: any): void {
+		if (section.children.length) {
+			this.isMenuCollapsed = !this.isMenuCollapsed;
+		} else {
+			this.isMenuCollapsed = false;
+		}
+
+		this.activeSection = section;
 	}
 
 	logout(): void {

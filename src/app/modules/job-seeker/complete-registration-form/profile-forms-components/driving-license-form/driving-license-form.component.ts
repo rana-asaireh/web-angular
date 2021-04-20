@@ -1,5 +1,5 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormControl, FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -10,6 +10,8 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 	styleUrls: ['./driving-license-form.component.scss'],
 })
 export class DrivingLicenseFormComponent implements OnInit, OnChanges {
+	constructor(private inputsGenerator: InputsGeneratorService) {}
+
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() sectionFormData: any;
 	drivingLicense: InputBase<string | boolean> = new Radio({
@@ -25,14 +27,15 @@ export class DrivingLicenseFormComponent implements OnInit, OnChanges {
 		},
 	});
 
-	get drivingLicenceControl(): FormGroup {
-		return this.formGroup.get('driving_license') as FormGroup;
+	get drivingLicenceControl(): FormControl {
+		return this.formGroup.get('driving_license') as FormControl;
 	}
-
-	constructor(private inputsGenerator: InputsGeneratorService) {}
 
 	ngOnInit(): void {
 		this.initializeForm();
+		if (this.drivingLicenceControl) {
+			this.drivingLicenceControl.patchValue(this.sectionFormData[0].value);
+		}
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
