@@ -1,8 +1,7 @@
 @import '../../../styles/variables.scss';
 @import 'node_modules/bootstrap/scss/mixins/_breakpoints.scss';
 .left-nav {
-	overflow: hidden;
-
+	position: relative;
 	.top-ul {
 		width: 96px;
 	}
@@ -21,6 +20,9 @@
 	.sub-nav {
 		padding: 55px 24px;
 		transition: width 0.15s ease-in-out, padding 0.15s ease-in-out;
+		position: absolute;
+		left: 96px;
+		top: 0;
 	}
 
 	@include media-breakpoint-down('md') {
