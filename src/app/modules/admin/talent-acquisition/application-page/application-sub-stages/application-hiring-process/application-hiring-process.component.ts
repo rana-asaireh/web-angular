@@ -192,6 +192,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	inviteToInterview(): void {
 		this.interviewFormSubmitted = true;
 		this.interviewForm.markAllAsTouched();
+		console.log(this.interviewForm.value);
 		if (
 			this.interviewForm.valid &&
 			(this.interviewForm.value.interviewTimeType === INTERVIEW_TIME_TYPE.FIXED ||
@@ -232,9 +233,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					time: new Date(yearMonthDay(formValue.date) + ' ' + hoursMinutesSeconds(formValue.time)),
 					timezone: formValue.timeZone,
 					// TODO: change this to what backend built
-					online_meetings: [{ link: formValue.interviewId }],
+					online_meetings: [{ link: formValue.interviewId || '' }],
 					evaluation_form: formValue.evaluationForms,
-					address: formValue.address,
+					address: formValue.addressDetails,
 				},
 			];
 		} else {
