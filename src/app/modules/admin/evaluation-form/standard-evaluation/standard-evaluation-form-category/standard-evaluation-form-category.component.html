@@ -1,28 +1,40 @@
-<div class="d-flex justify-content-between align-items-center">
-	<div class="d-flex justify-content-center align-items-center">
-		<h4 class="text-headings my-2">{{ category.name }}</h4>
-		<h5 class="text-headings my-2 opacity-3 mx-2">({{ category.weight }}%)</h5>
+<div class="mb-4 border-bottom pb-4">
+	<div class="d-flex justify-content-between align-items-center">
+		<div class="d-flex justify-content-center align-items-center">
+			<h4 class="my-2">{{ category.name }}</h4>
+			<h5 class="my-2 mx-2 opacity-3">({{ category.weight }}%)</h5>
+		</div>
+
+		<div class="my-2">
+			<span class="mr-2 opacity-5 bg-primary text-white d-inline-block square-span text-center p-3">{{
+				'settings.evaluation_form.abbr_excellent' | translate
+			}}</span>
+
+			<span class="mr-2 opacity-4 bg-primary text-white d-inline-block square-span text-center p-3">{{
+				'settings.evaluation_form.abbr_very_good' | translate
+			}}</span>
+
+			<span class="mr-2 opacity-3 bg-primary text-white d-inline-block square-span text-center p-3">{{
+				'settings.evaluation_form.abbr_good' | translate
+			}}</span>
+
+			<span class="mr-2 opacity-2 bg-primary text-white d-inline-block square-span text-center p-3">{{
+				'settings.evaluation_form.abbr_fair' | translate
+			}}</span>
+
+			<span class="opacity-1 bg-primary text-white d-inline-block square-span text-center p-3">{{
+				'settings.evaluation_form.abbr_poor' | translate
+			}}</span>
+		</div>
 	</div>
 
-	<div class="my-2">
-		<span class="mr-2 opacity-5 bg-primary text-white d-inline-block square-span text-center p-3">{{
-			'settings.evaluation_form.abbr_excellent' | translate
-		}}</span>
+	<div *ngFor="let criObj of category.criteria">
+		<hyr-standard-evaluation-form-criteria [criteria]="criObj" [form]="form">
+		</hyr-standard-evaluation-form-criteria>
+	</div>
 
-		<span class="mr-2 opacity-4 bg-primary text-white d-inline-block square-span text-center p-3">{{
-			'settings.evaluation_form.abbr_very_good' | translate
-		}}</span>
-
-		<span class="mr-2 opacity-3 bg-primary text-white d-inline-block square-span text-center p-3">{{
-			'settings.evaluation_form.abbr_good' | translate
-		}}</span>
-
-		<span class="mr-2 opacity-2 bg-primary text-white d-inline-block square-span text-center p-3">{{
-			'settings.evaluation_form.abbr_fair' | translate
-		}}</span>
-
-		<span class="opacity-1 bg-primary text-white d-inline-block square-span text-center p-3">{{
-			'settings.evaluation_form.abbr_poor' | translate
-		}}</span>
+	<div>
+		<h5 class="text-headings fs-18">{{ 'settings.evaluation_form.comments' | translate }}</h5>
+		<hyr-form-input [input]="comments" [form]="form"></hyr-form-input>
 	</div>
 </div>

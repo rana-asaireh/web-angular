@@ -1,10 +1,13 @@
 <div class="mb-3" *ngIf="application">
 	<div class="p-4 bg-white">
-		<div class="d-flex flex-wrap mb-3">
+		<div class="d-flex align-items-center flex-wrap mb-3">
 			<span class="mr-1">{{ 'talent_acquisition.recruiter' | translate }}</span>
-			<span class="text-primary mr-1"> ({{ application.shared[0].by | fullName }}) </span>
+			<span class="font-weight-bold mr-1" *ngIf="application.by"> ({{ application.by[0] | fullName }}) </span>
 			<span class="mr-1">{{ 'talent_acquisition.has_shared_with_you' | translate }}</span>
-			<span class="text-primary mr-1">
+			<span
+				class="text-primary mr-1 cursor-pointer text-decoration-underline"
+				[routerLink]="'/admin/talent-acquisition/application-details/' + application._id"
+			>
 				{{ application.jobseeker | fullName }}
 				{{ "'s" | translate }}
 				<span class="ml-1">

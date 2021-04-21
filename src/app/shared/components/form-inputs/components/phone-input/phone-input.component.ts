@@ -38,17 +38,19 @@ export class PhoneInputComponent implements OnInit, AfterViewInit, OnDestroy {
 	ngAfterViewInit(): void {
 		if (this.ngF?.form) {
 			this.ngF.form.valueChanges.subscribe(newValue => {
-				if (this.form.controls[this.input.key]) {
-					this.form.controls[this.input.key].markAsTouched();
-					if (newValue !== this.form.controls[this.input.key].value && this.tellInputInstance) {
-						this.tellInputInstance.isValidNumber();
-						this.form.controls[this.input.key].setValue(this.tellInputInstance.getNumber());
-						this.inputUpdated.emit(this.tellInputInstance.getNumber());
-						if (this.tellInputInstance && newValue[this.input.key]) {
-							if (!this.tellInputInstance.isValidNumber()) {
-								this.form.controls[this.input.key].setErrors({
-									phone: true,
-								});
+				if (this.form.controls[this.input.key].touched) {
+					if (this.form.controls[this.input.key]) {
+						this.form.controls[this.input.key].markAsTouched();
+						if (newValue !== this.form.controls[this.input.key].value && this.tellInputInstance) {
+							this.tellInputInstance.isValidNumber();
+							this.form.controls[this.input.key].setValue(this.tellInputInstance.getNumber());
+							this.inputUpdated.emit(this.tellInputInstance.getNumber());
+							if (this.tellInputInstance && newValue[this.input.key]) {
+								if (!this.tellInputInstance.isValidNumber()) {
+									this.form.controls[this.input.key].setErrors({
+										phone: true,
+									});
+								}
 							}
 						}
 					}
