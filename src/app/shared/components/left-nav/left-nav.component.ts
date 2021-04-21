@@ -34,6 +34,10 @@ export class LeftNavComponent implements OnInit {
 				if (newActiveSection) {
 					this.activeSection = newActiveSection;
 				}
+				setTimeout(() => {
+					// collapse after navigation
+					this.isMenuCollapsed = false;
+				});
 			}
 		});
 

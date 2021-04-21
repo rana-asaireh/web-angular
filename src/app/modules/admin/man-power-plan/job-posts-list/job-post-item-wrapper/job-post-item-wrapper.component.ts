@@ -2,7 +2,7 @@ import { Component, Input, OnInit, Output, EventEmitter, OnDestroy, ChangeDetect
 import { OrgStructure } from '@shared/models/org-structure';
 import { JobPostListService } from '../job-post-list.service';
 import { Pagination } from 'src/app/shared/models/pagination.model';
-import { ADMIN_ROLES, getPaginationInitials } from 'src/app/shared/constants';
+import { ADMIN_ROLES, FIXED_ROLES, getPaginationInitials } from 'src/app/shared/constants';
 import { FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -104,9 +104,23 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	}
 
 	initRoles(): void {
-		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CREATE);
-		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE);
-		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_DELETE);
+		this.canCreate =
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CREATE) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+			this.currentUserService.isSuperAdmin();
+
+		this.canUpdate =
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+			this.currentUserService.isSuperAdmin();
+
+		this.canDelete =
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_DELETE) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+			this.currentUserService.isSuperAdmin();
 	}
 
 	initUserOrgStructuresDropdown(): void {
@@ -130,6 +144,15 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	}
 
 	loadPosts(): void {
+		this.params = this.params.filter(param => {
+			return (
+				param.name !== 'org_structures' &&
+				param.name !== 'planned' &&
+				param.name !== 'sent' &&
+				param.name !== 'received' &&
+				param.name !== 'sort'
+			);
+		});
 		if (this.selectedOrgStructId !== '') {
 			this.params.unshift({ name: 'org_structures', value: this.selectedOrgStructId });
 		}
