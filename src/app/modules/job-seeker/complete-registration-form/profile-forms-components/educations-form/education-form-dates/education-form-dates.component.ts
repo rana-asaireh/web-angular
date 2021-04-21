@@ -1,7 +1,8 @@
 import { AfterViewInit, Component, Input, OnChanges, OnInit } from '@angular/core';
 import { fromNgbDateToDate, generateDateObject } from '@shared/utilities/dates';
-import { FormGroup } from '@angular/forms';
+import { FormArray, FormGroup } from '@angular/forms';
 import { SchemaGeneratorService } from '../../../services/schema-generator.service';
+import { NgbDate } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
 	selector: 'hyr-education-form-dates',
@@ -11,13 +12,13 @@ import { SchemaGeneratorService } from '../../../services/schema-generator.servi
 export class EducationFormDatesComponent implements OnInit, AfterViewInit, OnChanges {
 	constructor(private schemaGeneratorService: SchemaGeneratorService) {}
 
-	@Input() form: any;
-	@Input() educationForms: any;
-	@Input() startDateValue: any;
-	@Input() endDateValue: any;
+	@Input() form!: FormGroup;
+	@Input() educationForms!: FormArray;
+	@Input() startDateValue!: NgbDate;
+	@Input() endDateValue!: NgbDate;
 	@Input() fieldsList: any;
-	@Input() currentlyStudying: any;
 	@Input() index = 0;
+	@Input() currentlyStudying = this.schemaGeneratorService.generateSchema('currently_studying', false);
 	startDateInputSchema = this.schemaGeneratorService.generateSchema('start_date', true, {
 		year: new Date().getFullYear(),
 		month: new Date().getMonth() + 1,
@@ -61,9 +62,6 @@ export class EducationFormDatesComponent implements OnInit, AfterViewInit, OnCha
 			date.setDate(date.getDate() + 2);
 			if (this.endDateInputSchema.validation) {
 				this.endDateInputSchema.validation.min = generateDateObject(date);
-			}
-
-			if (this.endDateInputSchema.validation) {
 				this.endDateInputSchema.validation.max = generateDateObject(new Date());
 			}
 		} else if (event.input.key === 'end_date') {
@@ -74,12 +72,14 @@ export class EducationFormDatesComponent implements OnInit, AfterViewInit, OnCha
 
 	currentlyStudyingUpdated(index: number): void {
 		if (this.educationFormGroup(index).controls.currently_studying.value) {
+			// fill end date value with date of today
 			this.educationFormGroup(index).controls.end_date.patchValue({
 				year: new Date().getFullYear(),
 				month: new Date().getMonth() + 1,
 				day: new Date().getDate(),
 			});
 
+			// add max validation to start date
 			if (this.startDateInputSchema && this.startDateInputSchema.validation) {
 				this.startDateInputSchema.validation.max = {
 					year: new Date().getFullYear(),
@@ -88,6 +88,7 @@ export class EducationFormDatesComponent implements OnInit, AfterViewInit, OnCha
 				};
 			}
 
+			// add max validation to end date
 			if (this.endDateInputSchema && this.endDateInputSchema.validation) {
 				this.endDateInputSchema.validation.max = {
 					year: new Date().getFullYear(),

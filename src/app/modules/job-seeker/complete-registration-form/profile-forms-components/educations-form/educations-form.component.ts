@@ -49,7 +49,7 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 	educationalQualification = this.schemaGeneratorService.generateSchema('educational_qualification');
 	gradingSystem = this.schemaGeneratorService.generateSchema('grading_system');
 	grade = this.schemaGeneratorService.generateSchema('grade');
-	startDate = this.schemaGeneratorService.generateSchema('start_date', true);
+	startDate = this.schemaGeneratorService.generateSchema('start_date');
 	endDate = this.schemaGeneratorService.generateSchema('end_date');
 	currentlyStudying = this.schemaGeneratorService.generateSchema('currently_studying', false);
 

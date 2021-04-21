@@ -32,7 +32,7 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	country = this.schemaGeneratorService.generateSchema('country');
 	city = this.schemaGeneratorService.generateSchema('city');
 	roles = this.schemaGeneratorService.generateSchema('roles_and_responsibilities');
-	startDate = this.schemaGeneratorService.generateSchema('start_date', true);
+	startDate = this.schemaGeneratorService.generateSchema('start_date');
 	endDate = this.schemaGeneratorService.generateSchema('end_date');
 	currentlyWorking = this.schemaGeneratorService.generateSchema('currently_working');
 	default = this.schemaGeneratorService.generateSchema('default');
