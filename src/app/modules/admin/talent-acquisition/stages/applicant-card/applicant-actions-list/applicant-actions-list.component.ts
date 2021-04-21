@@ -12,6 +12,7 @@ import { Observable } from 'rxjs';
 import { downloadFile } from '@shared/utilities/download-file';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { FilesService } from '@shared/services/files.service';
+import { Rating } from '@shared/models/ratings.model';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -44,6 +45,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		shareToHiringManager: () => this.shareToHiringManager(),
 	};
 	folderList: any = {};
+	candidateRating!: Rating[];
 
 	ngOnInit(): void {}
 
@@ -256,14 +258,18 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	}
 
 	rateJobSeeker(ratingData: any): void {
-		this.talentAcquisitionService.rateCandidate(this.applicantData.jobseeker._id, ratingData).subscribe(() => {
-			this.toastService.show('talent_acquisition.candidate_rated_successfully', {
-				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
-			});
+		this.talentAcquisitionService
+			.rateCandidate(this.applicantData.jobseeker._id, ratingData)
+			.subscribe((candidateRating: any) => {
+				this.candidateRating = candidateRating.ratings;
 
-			this.closeModal();
-		});
+				this.toastService.show('talent_acquisition.candidate_rated_successfully', {
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+
+				this.closeModal();
+			});
 	}
 
 	shareToHiringManager(): void {

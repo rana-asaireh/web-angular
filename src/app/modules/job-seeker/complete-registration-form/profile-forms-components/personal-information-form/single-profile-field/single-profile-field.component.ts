@@ -200,7 +200,7 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 				this.getCountriesList();
 				break;
 			case 'current_city_of_residence':
-				this.getCountriesList();
+				this.getCitiesList();
 				break;
 			case 'nationality':
 				this.getCountriesList();
