@@ -4,6 +4,7 @@ import { apiPaths } from '@shared/api-paths';
 import { JobPost, JobPostGETModel } from '@shared/models/job-post.model';
 import { Level } from '@shared/models/org-structure';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { removeSpaces } from '@shared/utilities/string';
 import { Observable } from 'rxjs';
@@ -12,7 +13,12 @@ import { Observable } from 'rxjs';
 	providedIn: 'root',
 })
 export class JobPostSubmitService {
-	constructor(private http: HttpClient) {}
+	canEditHiringManagers = false;
+	canEditApprovers = false;
+	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {
+		this.canEditHiringManagers = this.currentUserService.isSuperAdmin();
+		this.canEditApprovers = this.currentUserService.isSuperAdmin();
+	}
 
 	getJobPost(id: string): Observable<JobPostGETModel> {
 		return this.http.get<JobPostGETModel>(apiPaths.admin.jobPosting.getItem.replace('{job_post_id}', id));
