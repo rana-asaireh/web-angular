@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { CandidateSearchService } from '../services/candidate-search.service';
 
 @Component({
 	selector: 'hyr-candidates-list',
@@ -6,7 +7,9 @@ import { Component, OnInit } from '@angular/core';
 	styleUrls: ['./candidates-list.component.scss'],
 })
 export class CandidatesListComponent implements OnInit {
-	constructor() {}
+	constructor(private candidateSearchService: CandidateSearchService) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.candidateSearchService.get().subscribe(result => console.log(result));
+	}
 }
