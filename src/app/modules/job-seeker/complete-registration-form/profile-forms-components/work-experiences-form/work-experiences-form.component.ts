@@ -7,7 +7,7 @@ import { SectorsService } from '../../../../admin/dropdown-values/sectors/sector
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { fromNgbDateToDate, generateDateObject } from '@shared/utilities/dates';
+import { generateDateObject } from '@shared/utilities/dates';
 import { SchemaGeneratorService } from '../../services/schema-generator.service';
 import { CompleteRegistrationFormService } from '../../services/complete-registration-form.service';
 import { camelCase } from '@shared/utilities/string';
@@ -32,11 +32,7 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	country = this.schemaGeneratorService.generateSchema('country');
 	city = this.schemaGeneratorService.generateSchema('city');
 	roles = this.schemaGeneratorService.generateSchema('roles_and_responsibilities');
-	startDate = this.schemaGeneratorService.generateSchema('start_date', true, {
-		year: new Date().getFullYear(),
-		month: new Date().getMonth() + 1,
-		day: new Date().getDate() - 1,
-	});
+	startDate = this.schemaGeneratorService.generateSchema('start_date', true);
 	endDate = this.schemaGeneratorService.generateSchema('end_date');
 	currentlyWorking = this.schemaGeneratorService.generateSchema('currently_working');
 	default = this.schemaGeneratorService.generateSchema('default');
@@ -81,14 +77,14 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 					this.pushAlreadySelectedItemToOptions(key, item);
 				}
 
-				if (item.start_date && this.endDate.validation && this.startDate.validation) {
-					this.startDate.validation.max = generateDateObject(
-						new Date(item.end_date).setDate(new Date(item.end_date).getDate() - 1),
-					);
-					this.endDate.validation.min = generateDateObject(
-						new Date(item.start_date).setDate(new Date(item.start_date).getDate() + 1),
-					);
-				}
+				// if (item.start_date && this.endDate.validation && this.startDate.validation) {
+				// 	this.startDate.validation.max = generateDateObject(
+				// 		new Date(item.end_date).setDate(new Date(item.end_date).getDate() - 1),
+				// 	);
+				// 	this.endDate.validation.min = generateDateObject(
+				// 		new Date(item.start_date).setDate(new Date(item.start_date).getDate() + 1),
+				// 	);
+				// }
 
 				this.workExperiencesList.push({
 					city: item.city?._id,
@@ -155,9 +151,19 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	}
 
 	// update cities list on country change
-	countryChanged(event: any): void {
+	countryChanged(event: any, workExperienceIndex: number = 0): void {
 		this.selectedCountryId = event.id;
-		this.getCitiesList();
+
+		if (this.selectedCountryId) {
+			// reset cities and universities
+			this.workExperiencesFormGroup(workExperienceIndex).controls.city.patchValue([]);
+			this.getCitiesList();
+		}
+	}
+
+	countryCleared(workExperienceIndex: number = 0): void {
+		this.workExperiencesFormGroup(workExperienceIndex).controls.city.patchValue([]);
+		this.getCountriesList();
 	}
 
 	generateNewGroup(): FormGroup {
@@ -197,47 +203,47 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 			.finally();
 	}
 
-	currentlyWorkingUpdated(index: number): void {
-		if (this.workExperiencesFormGroup(index).controls.currently_working.value) {
-			this.workExperiencesFormGroup(index).controls.end_date.patchValue(generateDateObject(new Date()));
-			if (this.startDate && this.startDate.validation) {
-				this.startDate.validation.max = {
-					year: new Date().getFullYear(),
-					month: new Date().getMonth() + 1,
-					day: new Date().getDate() - 1,
-				};
-			}
-			this.defaultUpdated({ control: this.workExperiencesFormGroup(index).controls.default }, index);
-		} else {
-			// if current working changed to false for a default experience, change experience to false and find another current working experience and set it to default
-			if (this.workExperiencesFormGroup(index).controls.default.value) {
-				const currentlyWorkingForm = this.workExperiencesForms.controls.find(
-					(item: AbstractControl) => item.get('currently_working')?.value,
-				);
-				currentlyWorkingForm?.get('default')?.patchValue(true);
-			}
-			this.workExperiencesFormGroup(index).controls.default.patchValue(false);
-		}
-	}
+	// currentlyWorkingUpdated(index: number): void {
+	// 	if (this.workExperiencesFormGroup(index).controls.currently_working.value) {
+	// 		this.workExperiencesFormGroup(index).controls.end_date.patchValue(generateDateObject(new Date()));
+	// 		if (this.startDate && this.startDate.validation) {
+	// 			this.startDate.validation.max = {
+	// 				year: new Date().getFullYear(),
+	// 				month: new Date().getMonth() + 1,
+	// 				day: new Date().getDate() - 1,
+	// 			};
+	// 		}
+	// 		this.defaultUpdated({ control: this.workExperiencesFormGroup(index).controls.default }, index);
+	// 	} else {
+	// 		// if current working changed to false for a default experience, change experience to false and find another current working experience and set it to default
+	// 		if (this.workExperiencesFormGroup(index).controls.default.value) {
+	// 			const currentlyWorkingForm = this.workExperiencesForms.controls.find(
+	// 				(item: AbstractControl) => item.get('currently_working')?.value,
+	// 			);
+	// 			currentlyWorkingForm?.get('default')?.patchValue(true);
+	// 		}
+	// 		this.workExperiencesFormGroup(index).controls.default.patchValue(false);
+	// 	}
+	// }
 
 	// check if should show the field based on the backend
 	checkFieldAvailable(fieldName: string): number {
 		return this.fieldsList.filter((field: any) => field.name === fieldName).length;
 	}
 
-	dateUpdated(event: any): void {
-		const date = new Date(fromNgbDateToDate(event.date));
-
-		// update min max for start / end dates
-		if (event.input.key === 'start_date') {
-			date.setDate(date.getDate() + 2);
-			this.endDate.validation = { min: generateDateObject(date) };
-			this.endDate.validation.max = generateDateObject(new Date());
-		} else if (event.input.key === 'end_date') {
-			date.setDate(date.getDate());
-			this.startDate.validation = { max: generateDateObject(date) };
-		}
-	}
+	// dateUpdated(event: any): void {
+	// 	const date = new Date(fromNgbDateToDate(event.date));
+	//
+	// 	// update min max for start / end dates
+	// 	if (event.input.key === 'start_date') {
+	// 		date.setDate(date.getDate() + 2);
+	// 		this.endDate.validation = { min: generateDateObject(date) };
+	// 		this.endDate.validation.max = generateDateObject(new Date());
+	// 	} else if (event.input.key === 'end_date') {
+	// 		date.setDate(date.getDate());
+	// 		this.startDate.validation = { max: generateDateObject(date) };
+	// 	}
+	// }
 
 	// if selected option not available in response page then push it
 	pushAlreadySelectedItemToOptions(key: string, item: any): void {

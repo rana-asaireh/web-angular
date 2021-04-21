@@ -29,16 +29,16 @@ export class SchemaGeneratorService {
 	sliderCheckbox = ['default'];
 	phoneFields = ['mobile_number'];
 
-	generateSchema(fieldLabel: string, required: boolean = true, moreParams: any = ''): InputBase {
+	generateSchema(fieldLabel: string, required: boolean = true, moreInfo: any = ''): InputBase {
 		if (this.datePickerFields.includes(fieldLabel)) {
 			return new Datepicker({
 				key: fieldLabel,
 				label: 'job_seeker.' + fieldLabel,
-				value: moreParams ? moreParams : generateDateObject(new Date()),
+				value: moreInfo ? moreInfo : '',
 				type: 'date',
 				validation: {
 					required,
-					max: generateDateObject(new Date()),
+					max: moreInfo ? moreInfo : generateDateObject(new Date()),
 				},
 			});
 		} else if (this.dropdownFields.includes(fieldLabel)) {
@@ -91,6 +91,7 @@ export class SchemaGeneratorService {
 					hideTopLabel: true,
 					isSwitch: true,
 					noSpacing: true,
+					classes: 'text-capitalize',
 				},
 			});
 		} else if (this.tagMenuFields.includes(fieldLabel)) {
