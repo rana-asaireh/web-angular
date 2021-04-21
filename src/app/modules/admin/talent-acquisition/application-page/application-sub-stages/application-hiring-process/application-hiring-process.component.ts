@@ -192,6 +192,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	inviteToInterview(): void {
 		this.interviewFormSubmitted = true;
 		this.interviewForm.markAllAsTouched();
+		if (!this.interviewForm.get('interviewDuration')?.value) {
+			return;
+		}
 		if (
 			this.interviewForm.valid &&
 			(this.interviewForm.value.interviewTimeType === INTERVIEW_TIME_TYPE.FIXED ||
@@ -257,7 +260,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 							// TODO: change this to what backend built
 							online_meetings: [{ link: formValue.interviewId }],
 							evaluation_form: formValue.evaluationForms,
-							address: formValue.address,
+							address: formValue.addressDetails,
 						});
 					});
 				}
@@ -276,5 +279,20 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					recruiter => recruiter._id === this.currentUserService.getUserData().user._id,
 				))
 		);
+	}
+
+	isScheduleInterviewAllowed(): boolean {
+		if (!this.interviewsList.length) {
+			return true;
+		}
+		const lastInterview = this.interviewsList[this.interviewsList.length - 1];
+		if (
+			this.interviewsList &&
+			lastInterview.interview.details.response &&
+			!lastInterview.interview.details.response.accepted
+		) {
+			return true;
+		}
+		return false;
 	}
 }

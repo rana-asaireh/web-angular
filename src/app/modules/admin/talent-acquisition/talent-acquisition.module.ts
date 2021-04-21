@@ -51,7 +51,6 @@ import { SubmittedOfferStatusCardComponent } from './application-page/applicatio
 import { BoardingActionFormComponent } from './application-page/application-sub-stages/application-hiring-process/boarding-action-form/boarding-action-form.component';
 import { ChecklistWithUploadFormComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-with-upload-action-form.component';
 import { ActionsListPipe } from './application-page/application-sub-stages/application-hiring-process/actions-list.pipe';
-import { InterviewDetailsComponent } from './application-page/application-sub-stages/interview-details/interview-details.component';
 
 @NgModule({
 	declarations: [
@@ -100,7 +99,6 @@ import { InterviewDetailsComponent } from './application-page/application-sub-st
 		BoardingActionFormComponent,
 		ActionsListPipe,
 		SharedActionComponent,
-		InterviewDetailsComponent,
 	],
 	imports: [
 		CommonModule,
