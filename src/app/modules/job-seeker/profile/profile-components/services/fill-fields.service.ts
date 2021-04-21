@@ -8,13 +8,15 @@ import { populateDropDownItem } from '@shared/utilities/drop-down-items';
 export class FillFieldsService {
 	constructor() {}
 
-	fillDropDownValues(inputField: InputBase, formData: any[], dropDownValues: any[]): void {
+	fillDropDownValues(inputField: InputBase, formData: any[], dropDownValues: any[], keepSelected = true): void {
 		inputField.options?.splice(
 			0,
 			inputField.options?.length || 0,
 			...dropDownValues?.map((item: any, index: number) => populateDropDownItem(item, index)),
 		);
-		this.pushPreSelectedItemToOptions(inputField, formData);
+		if (keepSelected) {
+			this.pushPreSelectedItemToOptions(inputField, formData);
+		}
 	}
 
 	pushPreSelectedItemToOptions(inputField: InputBase, formData: any[]): void {
