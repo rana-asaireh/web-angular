@@ -8,7 +8,7 @@
 				: 'border-bottom pb-3 mb-3'
 		"
 	>
-		<div class="position-absolute remove-btn" *ngIf="educationForms.controls.length > 1">
+		<div class="position-absolute remove-btn z-index-1" *ngIf="educationForms.controls.length > 1">
 			<hyr-button
 				type="button"
 				icon="close"
@@ -23,7 +23,7 @@
 				[form]="educationFormGroup(index)"
 				(dropdownChanged)="countryChanged($event, index)"
 				(dropDownSearch)="getCountriesList($event)"
-				(dropdownCleared)="getCountriesList()"
+				(dropdownCleared)="countryCleared(index)"
 			></hyr-form-input>
 		</div>
 		<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('city')">
@@ -50,6 +50,7 @@
 				controlName="field_of_study"
 				[form]="educationFormGroup(index)"
 				[input]="fieldOfStudy"
+				(dropDownSearch)="getStudyMajorsList($event)"
 				(dropdownCleared)="getStudyMajorsList()"
 			></hyr-form-input>
 		</div>
@@ -57,6 +58,7 @@
 			<hyr-form-input
 				controlName="educational_qualification"
 				[form]="educationFormGroup(index)"
+				(dropDownSearch)="getEducationQualificationsList($event)"
 				(dropdownCleared)="getEducationQualificationsList()"
 				[input]="educationalQualification"
 			>
@@ -73,36 +75,16 @@
 		<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('grade')">
 			<hyr-form-input controlName="grade" [form]="educationFormGroup(index)" [input]="grade"> </hyr-form-input>
 		</div>
-		<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('start_date')">
-			<hyr-form-input
-				controlName="start_date"
-				(dateUpdated)="dateUpdated($event)"
-				[form]="educationFormGroup(index)"
-				[input]="startDate"
-			></hyr-form-input>
-		</div>
-		<div
-			class="col-md-4 col-lg-3 my-2"
-			[class.d-none]="
-				educationFormGroup(index).controls.currently_studying.value || !checkFieldAvailable('end_date')
-			"
-		>
-			<hyr-form-input
-				controlName="end_date"
-				(dateUpdated)="dateUpdated($event)"
-				[form]="educationFormGroup(index)"
-				[input]="endDate"
-			>
-			</hyr-form-input>
-		</div>
-		<div class="col-md-4 col-lg-3 my-2 align-self-end" *ngIf="checkFieldAvailable('currently_studying')">
-			<hyr-form-input
-				controlName="currently_studying"
-				[form]="educationFormGroup(index)"
-				[input]="currentlyStudying"
-				(checkboxUpdated)="currentlyStudyingUpdated(index)"
-			></hyr-form-input>
-		</div>
+		<hyr-education-form-dates
+			[startDateValue]="educationForms.controls[index].value.start_date"
+			[endDateValue]="educationForms.controls[index].value.end_date"
+			[educationForms]="educationForms"
+			[form]="educationFormGroup(index)"
+			[currentlyStudying]="currentlyStudying"
+			[fieldsList]="fieldsList"
+			[index]="index"
+			class="d-flex w-100"
+		></hyr-education-form-dates>
 	</div>
 
 	<div class="col-12 px-0 mt-3">

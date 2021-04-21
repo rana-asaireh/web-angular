@@ -1,17 +1,18 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobSeeker } from '@shared/models/applicant';
+import { Rating } from '@shared/models/ratings.model';
 
 @Component({
 	selector: 'hyr-rating-modal',
 	templateUrl: './rating-modal.component.html',
 	styleUrls: ['./rating-modal.component.scss'],
 })
-export class RatingModalComponent implements OnInit {
+export class RatingModalComponent implements OnInit, OnChanges {
 	constructor(private inputsGenerator: InputsGeneratorService, private currentUserService: CurrentUserService) {}
 
 	@Output() confirmRating = new EventEmitter<any>();
@@ -26,12 +27,19 @@ export class RatingModalComponent implements OnInit {
 		},
 	});
 	@Input() jobSeekerData!: JobSeeker;
+	@Input() candidateRating!: Rating[];
 
 	ngOnInit(): void {
 		this.formGroup.addControl('comments', this.inputsGenerator.generateFormControl(this.comments));
 
 		// get my already added rating data
 		this.getRatingData();
+	}
+
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.candidateRating.currentValue) {
+			this.getRatingData();
+		}
 	}
 
 	getRatingData(): void {
@@ -41,6 +49,14 @@ export class RatingModalComponent implements OnInit {
 		if (ratingData) {
 			this.ratingValue = ratingData.rating;
 			this.formGroup.controls?.comments?.patchValue(ratingData?.comment);
+		} else if (this.candidateRating) {
+			const newRating = this.candidateRating.find((myRating: any) => {
+				return myRating.by === this.currentUserService.getUserData().user._id;
+			});
+			if (newRating) {
+				this.formGroup.controls?.comments?.patchValue(newRating?.comment);
+				this.ratingValue = newRating.rating;
+			}
 		}
 	}
 
@@ -52,9 +68,12 @@ export class RatingModalComponent implements OnInit {
 		const ratingData = this.jobSeekerData.ratings.find((myRating: any) => {
 			return myRating.by === this.currentUserService.getUserData().user._id;
 		});
-		ratingData.comment = this.formGroup.value?.comments;
-		ratingData.rating = this.ratingValue;
-		this.formGroup.controls?.comments?.patchValue(ratingData?.comment);
+		if (ratingData) {
+			ratingData.comment = this.formGroup.value?.comments;
+			ratingData.rating = this.ratingValue;
+			this.formGroup.controls?.comments?.patchValue(ratingData?.comment);
+		}
+
 		this.confirmRating.emit({ comment: this.formGroup.value?.comments, rating: this.ratingValue });
 	}
 }

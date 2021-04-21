@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
@@ -10,7 +10,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 	templateUrl: './previous-employee-form.component.html',
 	styleUrls: ['./previous-employee-form.component.scss'],
 })
-export class PreviousEmployeeFormComponent implements OnInit, OnChanges {
+export class PreviousEmployeeFormComponent implements OnInit {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() sectionFormData: any;
 	previousEmployee: InputBase<string | boolean> = new Radio({
@@ -41,19 +41,6 @@ export class PreviousEmployeeFormComponent implements OnInit, OnChanges {
 		this.initializeForm();
 	}
 
-	ngOnChanges(): void {
-		// prefilled the value
-		if (this.getFieldValue('ex_employee') && this.previousEmployeeControl && this.employeeIdControl) {
-			this.previousEmployeeControl.patchValue(this.getFieldValue('ex_employee'));
-			this.employeeIdControl.patchValue(this.getFieldValue('employee_id'));
-		} else {
-			// set default value if no already filled value
-			setTimeout(() => {
-				this.previousEmployeeControl.patchValue(false);
-			});
-		}
-	}
-
 	radioUpdated($event: any): void {
 		if (this.employeeId.validation) {
 			this.employeeId.validation.required = $event.value;
@@ -71,6 +58,15 @@ export class PreviousEmployeeFormComponent implements OnInit, OnChanges {
 	initializeForm(): void {
 		this.formGroup.addControl('ex_employee', this.inputsGenerator.generateFormControl(this.previousEmployee));
 		this.formGroup.addControl('employee_id', this.inputsGenerator.generateFormControl(this.employeeId));
+		Promise.resolve().then(() => {
+			if (this.previousEmployeeControl) {
+				this.formGroup.patchValue({ ex_employee: this.getFieldValue('ex_employee') });
+			}
+
+			if (this.employeeIdControl && this.getFieldValue('ex_employee')) {
+				this.formGroup.patchValue({ employee_id: this.getFieldValue('employee_id') });
+			}
+		});
 	}
 
 	getFieldValue(fieldName: string): any {

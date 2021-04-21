@@ -8,7 +8,7 @@
 				: 'border-bottom pb-3 mb-3'
 		"
 	>
-		<div class="position-absolute remove-btn" *ngIf="workExperiencesForms.controls.length > 1">
+		<div class="position-absolute remove-btn z-index-1" *ngIf="workExperiencesForms.controls.length > 1">
 			<hyr-button
 				type="button"
 				icon="close"
@@ -38,8 +38,9 @@
 				[input]="country"
 				controlName="country"
 				[form]="workExperiencesFormGroup(index)"
-				(dropdownChanged)="countryChanged($event)"
+				(dropdownChanged)="countryChanged($event, index)"
 				(dropDownSearch)="getCountriesList($event)"
+				(dropdownCleared)="countryCleared(index)"
 			></hyr-form-input>
 		</div>
 		<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('city')">
@@ -51,39 +52,17 @@
 			>
 			</hyr-form-input>
 		</div>
-
-		<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('start_date')">
-			<hyr-form-input
-				[input]="startDate"
-				[controlName]="'start_date'"
-				(dateUpdated)="dateUpdated($event)"
-				[form]="workExperiencesFormGroup(index)"
-			>
-			</hyr-form-input>
-		</div>
-		<div
-			class="col-md-4 col-lg-3 my-2"
-			[class.d-none]="
-				workExperiencesFormGroup(index).controls.currently_working.value || !checkFieldAvailable('end_date')
-			"
+		<hyr-work-experience-date-form
+			[startDateValue]="workExperiencesForms.controls[index].value.start_date"
+			[endDateValue]="workExperiencesForms.controls[index].value.end_date"
+			[workExperiencesForms]="workExperiencesForms"
+			[form]="workExperiencesFormGroup(index)"
+			[currentlyWorking]="currentlyWorking"
+			[fieldsList]="fieldsList"
+			[index]="index"
+			class="d-flex w-100"
 		>
-			<hyr-form-input
-				[input]="endDate"
-				[controlName]="'end_date'"
-				(dateUpdated)="dateUpdated($event)"
-				[form]="workExperiencesFormGroup(index)"
-			>
-			</hyr-form-input>
-		</div>
-		<div class="col-md-4 col-lg-3 my-2 align-self-end" *ngIf="checkFieldAvailable('currently_working')">
-			<hyr-form-input
-				[input]="currentlyWorking"
-				[controlName]="'currently_working'"
-				[form]="workExperiencesFormGroup(index)"
-				(checkboxUpdated)="currentlyWorkingUpdated(index)"
-			>
-			</hyr-form-input>
-		</div>
+		</hyr-work-experience-date-form>
 		<div
 			class="col-12 my-2 d-flex justify-content-start"
 			*ngIf="checkFieldAvailable('default') && workExperiencesFormGroup(index).controls.currently_working.value"
