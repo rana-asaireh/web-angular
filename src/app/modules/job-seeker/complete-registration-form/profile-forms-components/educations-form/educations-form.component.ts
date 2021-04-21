@@ -103,16 +103,6 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 					this.pushAlreadySelectedItemToOptions(key, item);
 				}
 
-				// if (item.start_date && this.endDate.validation && this.startDate.validation) {
-				// 	console.log('innnnnnnnnn');
-				// 	this.startDate.validation.max = generateDateObject(
-				// 		new Date(item.end_date).setDate(new Date(item.end_date).getDate() - 1),
-				// 	);
-				// 	this.endDate.validation.min = generateDateObject(
-				// 		new Date(item.start_date).setDate(new Date(item.start_date).getDate() + 1),
-				// 	);
-				// }
-
 				this.educationsList.push({
 					city: item.city?._id,
 					country: item.country?._id,
@@ -294,39 +284,6 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 			.catch(() => {})
 			.finally();
 	}
-
-	// currentlyStudyingUpdated(index: number): void {
-	// 	if (this.educationFormGroup(index).controls.currently_studying.value) {
-	// 		console.log(this.educationForms);
-	// 		this.educationFormGroup(index).controls.end_date.patchValue({
-	// 			year: new Date().getFullYear(),
-	// 			month: new Date().getMonth() + 1,
-	// 			day: new Date().getDate(),
-	// 		});
-	//
-	// 		if (this.startDate && this.startDate.validation) {
-	// 			this.startDate.validation.max = {
-	// 				year: new Date().getFullYear(),
-	// 				month: new Date().getMonth() + 1,
-	// 				day: new Date().getDate() - 1,
-	// 			};
-	// 		}
-	// 	}
-	// }
-
-	// dateUpdated(event: any): void {
-	// 	const date = new Date(fromNgbDateToDate(event.date));
-	//
-	// 	// update min max for start / end dates
-	// 	if (event.input.key === 'start_date') {
-	// 		date.setDate(date.getDate() + 2);
-	// 		this.endDate.validation = { min: generateDateObject(date) };
-	// 		this.endDate.validation.max = generateDateObject(new Date());
-	// 	} else if (event.input.key === 'end_date') {
-	// 		date.setDate(date.getDate());
-	// 		this.startDate.validation = { max: generateDateObject(date) };
-	// 	}
-	// }
 
 	// check if should show the field based on the backend
 	checkFieldAvailable(fieldName: string): number {
