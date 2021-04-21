@@ -71,7 +71,7 @@ export class PhoneInputComponent implements OnInit, AfterViewInit, OnDestroy {
 
 		const input = document.querySelector(`#${this.input.key}`);
 		input?.addEventListener('countrychange', () => {
-			this.form.controls[this.input.key].reset();
+			this.form.controls[this.input.key].setValue('');
 		});
 	}
 	get tellInputInstance(): any {
