@@ -148,6 +148,7 @@ export interface Applicant {
 	createdAt: Date;
 	updatedAt: Date;
 	__v: number;
+	by?: any[];
 }
 
 export interface Applicants {
