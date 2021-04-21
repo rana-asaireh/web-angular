@@ -29,7 +29,12 @@
 		(dropDownSearch)="getCountriesList($event)"
 		(dropdownChanged)="countryChanged($event)"
 	></hyr-form-input>
-	<hyr-form-input class="col-lg-6 mb-2" [form]="generalInformationForm" [input]="city"></hyr-form-input>
+	<hyr-form-input
+		class="col-lg-6 mb-2"
+		[form]="generalInformationForm"
+		[input]="city"
+		(dropDownSearch)="getCititesList(getSelectedCountry?.value, $event)"
+	></hyr-form-input>
 </div>
 <hr />
 
