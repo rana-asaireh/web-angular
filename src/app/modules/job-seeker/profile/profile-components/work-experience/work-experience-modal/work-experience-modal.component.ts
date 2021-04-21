@@ -26,12 +26,8 @@ export class WorkExperienceModalComponent implements OnInit {
 			this.formGroup.markAllAsTouched();
 			if (this.formGroup.valid) {
 				this.formGroup.value.work_experiences.map((item: any) => {
-					if (item.currently_working === '') {
-						item.currently_working = false;
-					}
-					if (item.default === '') {
-						item.default = false;
-					}
+					item.currently_studying = !!item.currently_studying;
+					item.default = !!item.default;
 				});
 				this.profileService.submitWorkExpereiences(this.formGroup.value).subscribe(() => {
 					this.toastService.show('job_seeker.education_update_success', {

@@ -26,9 +26,7 @@ export class EducationModalComponent implements OnInit {
 			this.formGroup.markAllAsTouched();
 			if (this.formGroup.valid) {
 				this.formGroup.value.education_information.map((item: any) => {
-					if (item.currently_studying === '') {
-						item.currently_studying = false;
-					}
+					item.currently_studying = !!item.currently_studying;
 				});
 				this.profileService.submitEducation(this.formGroup.value).subscribe(() => {
 					this.toastService.show('job_seeker.education_update_success', {
