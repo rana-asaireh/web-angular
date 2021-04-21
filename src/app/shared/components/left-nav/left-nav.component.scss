@@ -1,7 +1,7 @@
 @import '../../../styles/variables.scss';
 @import 'node_modules/bootstrap/scss/mixins/_breakpoints.scss';
 .left-nav {
-	overflow: hidden;
+	position: relative;
 	.top-ul {
 		width: 96px;
 	}
@@ -22,6 +22,9 @@
 		min-height: 100%;
 		padding: 55px 24px;
 		transition: width 0.15s ease-in-out, padding 0.15s ease-in-out;
+		position: absolute;
+		left: 96px;
+		top: 0;
 	}
 
 	@include media-breakpoint-down('md') {
@@ -67,7 +70,8 @@
 	-webkit-transform: translateX(0%);
 }
 
-.slide-out {
+.slide-out,
+.slide-in {
 	animation: slide-out 0.5s forwards;
 	-webkit-animation: slide-out 0.5s forwards;
 }
@@ -87,5 +91,22 @@
 	}
 	100% {
 		-webkit-transform: translateX(0%);
+	}
+}
+@keyframes slide-in {
+	0% {
+		transform: translateX(110%);
+	}
+	100% {
+		transform: translateX(-100%);
+	}
+}
+
+@-webkit-keyframes slide-in {
+	0% {
+		-webkit-transform: translateX(110%);
+	}
+	100% {
+		-webkit-transform: translateX(-100%);
 	}
 }

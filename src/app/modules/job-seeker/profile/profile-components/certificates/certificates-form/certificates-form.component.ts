@@ -6,7 +6,7 @@ import { Datepicker } from '@shared/components/form-inputs/components/datepicker
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
-import { generateDateObject } from '@shared/utilities/dates';
+import { fromNgbDateToDate, generateDateObject } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-certificates-form',
@@ -122,5 +122,18 @@ export class CertificatesFormComponent implements OnInit {
 
 	removeCertificate(index: number): void {
 		this.certificatesForms.removeAt(index);
+	}
+
+	dateUpdated(event: any): void {
+		const date = new Date(fromNgbDateToDate(event.date));
+
+		// update min max for start / end dates
+		if (event.input.key === 'start_date') {
+			date.setDate(date.getDate() + 2);
+			this.endDate.validation = { min: generateDateObject(date) };
+		} else if (event.input.key === 'end_date') {
+			date.setDate(date.getDate());
+			this.startDate.validation = { max: generateDateObject(date) };
+		}
 	}
 }
