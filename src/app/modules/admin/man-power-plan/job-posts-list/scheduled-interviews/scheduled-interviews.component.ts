@@ -5,6 +5,8 @@ import { catchError } from 'rxjs/operators';
 import { TranslateService } from '@ngx-translate/core';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { CountriesAndCitiesService } from '../../../dropdown-values/countries-and-cities/countries-and-cities.service';
+import { TalentAcquisitionService } from '../../../talent-acquisition/services/talent-acquisition.service';
+import { InterviewGETModel } from '@shared/models/interview.model';
 
 @Component({
 	selector: 'hyr-scheduled-interviews',
@@ -12,14 +14,26 @@ import { CountriesAndCitiesService } from '../../../dropdown-values/countries-an
 	styleUrls: ['./scheduled-interviews.component.scss'],
 })
 export class ScheduledInterviewsComponent implements OnInit {
-	constructor(private translate: TranslateService, private countriesAndCitiesService: CountriesAndCitiesService) {}
+	constructor(
+		private translate: TranslateService,
+		private countriesAndCitiesService: CountriesAndCitiesService,
+		private talentAcquisitionService: TalentAcquisitionService,
+	) {}
 
 	filterSections: FilterAccordionSection[] = [];
 	searchTerm = '';
+	interviewList: InterviewGETModel[] = [];
 	@Output() filter: EventEmitter<any> = new EventEmitter();
 
 	ngOnInit(): void {
 		this.loadFiltersData();
+		this.loadInterviews();
+	}
+
+	loadInterviews(): void {
+		this.talentAcquisitionService.getInterviews().subscribe((data: any) => {
+			this.interviewList = data;
+		});
 	}
 
 	getCountriesList(query: string = ''): any {
