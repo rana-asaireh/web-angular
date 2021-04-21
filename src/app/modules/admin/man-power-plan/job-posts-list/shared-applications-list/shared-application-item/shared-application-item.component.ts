@@ -51,6 +51,7 @@ export class SharedApplicationItemComponent implements OnInit {
 			() => {},
 		);
 	}
+
 	rejectProfile(): void {
 		const modalReference = this.modalService.open(ModalComponent, {
 			size: 'lg',

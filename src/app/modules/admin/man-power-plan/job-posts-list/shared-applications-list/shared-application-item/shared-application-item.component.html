@@ -4,14 +4,16 @@
 			<span class="mr-1">{{ 'talent_acquisition.recruiter' | translate }}</span>
 			<span class="text-primary mr-1"> ({{ application.shared[0].by | fullName }}) </span>
 			<span class="mr-1">{{ 'talent_acquisition.has_shared_with_you' | translate }}</span>
-			<span class="text-primary mr-1">
+			<span
+				class="text-primary mr-1 cursor-pointer text-decoration-underline"
+				[routerLink]="'/admin/talent-acquisition/application-details/' + application._id"
+			>
 				{{ application.jobseeker | fullName }}
 				{{ "'s" | translate }}
-				<!-- <span class="ml-1">
+				<span class="ml-1">
 					{{ 'talent_acquisition.profile' | translate }}
-				</span> -->
+				</span>
 			</span>
-			<hyr-button type="button" classes="btn-link p-0" label="talent_acquisition.profile"> </hyr-button>
 			<span class="mr-1">{{ 'talent_acquisition.for_approval' | translate }}</span
 			>.
 		</div>
