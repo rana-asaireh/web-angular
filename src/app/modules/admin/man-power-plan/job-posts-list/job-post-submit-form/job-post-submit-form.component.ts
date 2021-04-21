@@ -89,9 +89,6 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 	selectedOrgStructure: OrgStructure | null = null;
 	orgStructureLevelApproverSchemas: Dropdown<{}>[] = [];
 	orgStructureLevelHiringManagersSchemas: any[] = [];
-	// TODO: should be set based on current user
-	canEditHiringManagers = true;
-	canEditApprovers = true;
 
 	extraDetailsFields: JobPostField[] = [
 		{
@@ -469,7 +466,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
 		private fullNamePipe: FullNamePipe,
-		private jobPostSubmitService: JobPostSubmitService,
+		public jobPostSubmitService: JobPostSubmitService,
 		private ref: ChangeDetectorRef,
 		private countriesAndCitiesService: CountriesAndCitiesService,
 		private sectorsService: SectorsService,
@@ -590,9 +587,12 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				return orgStructure._id === event.id;
 			}) || null;
 		this.addLevelsFormGroup();
-		this.addLevelApproversFormGroup();
-		// TODO: if current user has the right permissions we need to allow him to edit hiring_managers
-		this.addLevelHiringManagersFormGroup();
+		if (this.jobPostSubmitService.canEditApprovers) {
+			this.addLevelApproversFormGroup();
+		}
+		if (this.jobPostSubmitService.canEditHiringManagers) {
+			this.addLevelHiringManagersFormGroup();
+		}
 	}
 
 	addLevelsFormGroup(): void {
@@ -716,12 +716,12 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		});
 		if (selectedUnit) {
 			this.orgStructureLevelControlLevelApprover
-				.get(this.jobPostSubmitService.getLevelControlName('orgStructureLevelApprovers', level))
+				?.get(this.jobPostSubmitService.getLevelControlName('orgStructureLevelApprovers', level))
 				?.setValue((selectedUnit?.approvers as Array<User>)?.map((approver: any) => approver._id));
 			this.filterApproverOptions(selectedUnit, level);
 
 			this.orgStructureLevelHiringManagers
-				.get(this.jobPostSubmitService.getLevelControlName('orgStructureLevelHiringManagers', level))
+				?.get(this.jobPostSubmitService.getLevelControlName('orgStructureLevelHiringManagers', level))
 				?.setValue((selectedUnit?.hiring_managers as Array<User>)?.map((approver: any) => approver._id));
 			this.filterHiringMgrOptions(selectedUnit, level);
 
@@ -730,6 +730,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				const nextLevelIndex = this.selectedOrgStructure.levels.indexOf(level) + 1;
 				const nextLevel = this.selectedOrgStructure.levels[nextLevelIndex];
 				if (nextLevel) {
+					// get next level schema
 					const schema = this.orgStructureLevelSchemas.find(item => {
 						return (
 							item.key === this.jobPostSubmitService.getLevelControlName('orgStructureLevels', nextLevel)
@@ -743,18 +744,16 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 						this.onOrgStructureLevelUnitRemoved(nextLevel);
 					}
 					if (schema) {
-						schema.options = [];
-						let i = 0;
-						for (const unit of nextLevel.units) {
-							if (unit.parent === selectedUnitId) {
-								schema.options.push({
-									id: i,
-									key: unit._id || '',
-									value: unit.name || '',
+						schema.options?.splice(0, schema.options?.length);
+						nextLevel.units.forEach((un, index) => {
+							if (un.parent === selectedUnitId) {
+								schema.options?.push({
+									id: index,
+									key: un._id || '',
+									value: un.name || '',
 								});
-								i++;
 							}
-						}
+						});
 					}
 				}
 			}
@@ -768,27 +767,37 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				this.jobPostSubmitService.getLevelControlName('orgStructureLevelApprovers', level)
 			);
 		});
+		if (approverSchema) {
+			approverSchema.options?.splice(
+				0,
+				approverSchema.options.length,
+				...(this.adminList?.docs.map((admin, adminIndex) => {
+					return {
+						id: adminIndex,
+						key: admin._id,
+						value: this.fullNamePipe.transform(admin as any),
+					};
+				}) || []),
+			);
+		}
 		const hiringMgrSchema = this.orgStructureLevelHiringManagersSchemas.find(hiringMgrSchemaItem => {
 			return (
 				hiringMgrSchemaItem.key ===
 				this.jobPostSubmitService.getLevelControlName('orgStructureLevelHiringManagers', level)
 			);
 		});
-		if (approverSchema && hiringMgrSchema) {
-			approverSchema.options = this.adminList?.docs.map((admin, adminIndex) => {
-				return {
-					id: adminIndex,
-					key: admin._id,
-					value: this.fullNamePipe.transform(admin as any),
-				};
-			});
-			hiringMgrSchema.options = this.adminList?.docs.map((admin, adminIndex) => {
-				return {
-					id: adminIndex,
-					key: admin._id,
-					value: this.fullNamePipe.transform(admin as any),
-				};
-			});
+		if (hiringMgrSchema) {
+			hiringMgrSchema.options.splice(
+				0,
+				hiringMgrSchema.options.length,
+				...(this.adminList?.docs.map((admin, adminIndex) => {
+					return {
+						id: adminIndex,
+						key: admin._id,
+						value: this.fullNamePipe.transform(admin as any),
+					};
+				}) || []),
+			);
 		}
 	}
 
@@ -799,22 +808,20 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				this.jobPostSubmitService.getLevelControlName('orgStructureLevelApprovers', level)
 			);
 		});
-		let i = 0;
 		if (approverSchema && this.adminList?.docs) {
-			approverSchema.options = [];
-			for (const admin of this.adminList?.docs) {
+			approverSchema.options?.splice(0, approverSchema.options.length);
+			this.adminList?.docs.forEach((admin, index) => {
 				const approver = unit.approvers?.find(approv => {
 					return approv._id === admin._id;
 				});
 				if (approver) {
-					approverSchema.options.push({
-						id: i,
+					approverSchema.options?.push({
+						id: index,
 						key: admin._id,
 						value: this.fullNamePipe.transform(admin as any),
 					});
-					i++;
 				}
-			}
+			});
 		}
 	}
 
@@ -825,22 +832,21 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				this.jobPostSubmitService.getLevelControlName('orgStructureLevelHiringManagers', level)
 			);
 		});
-		let i = 0;
 		if (hiringMgrSchema && this.adminList?.docs) {
-			hiringMgrSchema.options = [];
-			for (const admin of this.adminList?.docs) {
+			hiringMgrSchema.options.splice(0, hiringMgrSchema.options.length);
+
+			this.adminList?.docs.forEach((admin, index) => {
 				const hiringMgr = unit.hiring_managers?.find(manager => {
 					return manager._id === admin._id;
 				});
 				if (hiringMgr) {
 					hiringMgrSchema.options.push({
-						id: i,
+						id: index,
 						key: admin._id,
 						value: this.fullNamePipe.transform(admin as any),
 					});
-					i++;
 				}
-			}
+			});
 		}
 	}
 
