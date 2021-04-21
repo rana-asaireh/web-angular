@@ -882,7 +882,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		this.salaryScaleLevelsSchemas = [];
 		const formGroup = {};
 
-		salaryScaleLevels.forEach(level => {
+		salaryScaleLevels.forEach((level, index) => {
 			const salaryScaleLevelKey = this.jobPostSubmitService.getLevelControlName(
 				'salaryScaleLevels',
 				level as SalaryScaleLevel,
@@ -894,7 +894,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 					hideTopLabel: true,
 				},
 				validation: {
-					required: true,
+					required: !index,
 				},
 				// here we need to filter approvers dropdown to show the selected
 				options: level.units?.map((unit, unitIndex) => {
