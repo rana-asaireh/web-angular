@@ -8,12 +8,12 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { generateDateObject } from '@shared/utilities/dates';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
-import { Gender, Language, MaritalStatus, Nationality, VisaStatus } from '@shared/models/profile.model';
+import { Language } from '@shared/models/profile.model';
 import { MaritalStatusesService } from 'src/app/modules/admin/dropdown-values/marital-status/marital-statuses.service';
 import { GendersService } from 'src/app/modules/admin/dropdown-values/genders/genders.service';
 import { VisaStatusesService } from 'src/app/modules/admin/dropdown-values/visa-status/visa-statuses.service';
-import { populateDropDownItem } from '@shared/utilities/drop-down-items';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
+import { FillFieldsService } from '../../services/fill-fields.service';
 
 @Component({
 	selector: 'hyr-profile-personal-information-form',
@@ -121,6 +121,7 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 		private maritalStatusService: MaritalStatusesService,
 		private visaStatusService: VisaStatusesService,
 		private genderService: GendersService,
+		private fillFieldsService: FillFieldsService,
 	) {}
 
 	ngOnInit(): void {
@@ -183,9 +184,7 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 		this.nationalityService
 			.getCountriesList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {
-				this.nationality.options = data.docs.map((item: Nationality, index: number) => {
-					return populateDropDownItem(item, index);
-				});
+				this.fillFieldsService.fillDropDownValues(this.nationality, this.sectionFormData, data.docs);
 			});
 	}
 
@@ -193,27 +192,21 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 		this.maritalStatusService
 			.getMaritalStatusesList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {
-				this.maritalStatus.options = data.docs.map((item: MaritalStatus, index: number) => {
-					return populateDropDownItem(item, index);
-				});
+				this.fillFieldsService.fillDropDownValues(this.maritalStatus, this.sectionFormData, data.docs);
 			});
 	}
 	getGenderList(searchQuery: any = ''): void {
 		this.genderService
 			.getGendersList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {
-				this.gender.options = data.docs.map((item: Gender, index: number) => {
-					return populateDropDownItem(item, index);
-				});
+				this.fillFieldsService.fillDropDownValues(this.gender, this.sectionFormData, data.docs);
 			});
 	}
 	getVisaStatus(searchQuery: any = ''): void {
 		this.visaStatusService
 			.getVisaStatusesList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {
-				this.visaStatus.options = data.docs.map((item: VisaStatus, index: number) => {
-					return populateDropDownItem(item, index);
-				});
+				this.fillFieldsService.fillDropDownValues(this.visaStatus, this.sectionFormData, data.docs);
 			});
 	}
 }

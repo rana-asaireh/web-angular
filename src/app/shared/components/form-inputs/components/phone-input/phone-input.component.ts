@@ -38,20 +38,20 @@ export class PhoneInputComponent implements OnInit, AfterViewInit, OnDestroy {
 	ngAfterViewInit(): void {
 		if (this.ngF?.form) {
 			this.ngF.form.valueChanges.subscribe(newValue => {
-				if (this.form.controls[this.input.key].touched) {
-					if (this.form.controls[this.input.key]) {
-						this.form.controls[this.input.key].markAsTouched();
-						if (newValue !== this.form.controls[this.input.key].value && this.tellInputInstance) {
-							this.tellInputInstance.isValidNumber();
-							this.form.controls[this.input.key].setValue(this.tellInputInstance.getNumber());
-							this.inputUpdated.emit(this.tellInputInstance.getNumber());
-							if (this.tellInputInstance && newValue[this.input.key]) {
-								if (!this.tellInputInstance.isValidNumber()) {
-									this.form.controls[this.input.key].setErrors({
-										phone: true,
-									});
-								}
-							}
+				if (
+					this.ngF?.form?.controls[this.input.key]?.dirty &&
+					newValue[this.input.key] !== this.form.controls[this.input.key].value &&
+					this.tellInputInstance
+				) {
+					this.form.controls[this.input.key].markAsTouched();
+					this.tellInputInstance.isValidNumber();
+					this.form.controls[this.input.key].setValue(this.tellInputInstance.getNumber());
+					this.inputUpdated.emit(this.tellInputInstance.getNumber());
+					if (this.tellInputInstance && newValue[this.input.key]) {
+						if (!this.tellInputInstance.isValidNumber()) {
+							this.form.controls[this.input.key].setErrors({
+								phone: true,
+							});
 						}
 					}
 				}
@@ -62,13 +62,16 @@ export class PhoneInputComponent implements OnInit, AfterViewInit, OnDestroy {
 			this.form.controls[this.input.key].valueChanges.subscribe(value => {
 				if (this.ngF?.form?.controls[this.input.key]?.value !== value) {
 					this.ngF?.form?.controls[this.input.key]?.setValue(value);
+					Promise.resolve().then(() => {
+						this.tellInputInstance.setNumber(value);
+					});
 				}
 			});
 		}
 
 		const input = document.querySelector(`#${this.input.key}`);
 		input?.addEventListener('countrychange', () => {
-			this.form.controls[this.input.key].reset();
+			this.form.controls[this.input.key].setValue('');
 		});
 	}
 	get tellInputInstance(): any {

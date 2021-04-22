@@ -41,7 +41,13 @@ export class DrivingLicenseFormComponent implements OnInit, OnChanges {
 	ngOnChanges(changes: SimpleChanges): void {
 		// prefilled the value
 		if (changes.sectionFormData?.currentValue && this.drivingLicenceControl) {
-			this.drivingLicenceControl.patchValue(changes.sectionFormData?.currentValue[0]?.value);
+			setTimeout(() => {
+				this.drivingLicenceControl.patchValue(
+					typeof changes.sectionFormData?.currentValue[0]?.value === 'undefined'
+						? false
+						: changes.sectionFormData?.currentValue[0]?.value,
+				);
+			});
 		}
 	}
 

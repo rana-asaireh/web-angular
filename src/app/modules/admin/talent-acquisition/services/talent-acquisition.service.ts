@@ -410,7 +410,7 @@ export class TalentAcquisitionService {
 		);
 	}
 	rejectApplicant(applicant: string): Observable<any> {
-		return this.http.put(apiPaths.admin.talentAcquisition.acceptApplicant.replace('{id}', applicant), {}).pipe(
+		return this.http.put(apiPaths.admin.talentAcquisition.rejectApplicant.replace('{id}', applicant), {}).pipe(
 			map((data: any) => {
 				return data;
 			}),

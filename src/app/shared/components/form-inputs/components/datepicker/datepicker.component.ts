@@ -22,7 +22,7 @@ export class DatepickerComponent implements OnInit {
 	constructor() {
 		this.dateModel = generateDateObject(new Date());
 		this.input = {
-			value: '',
+			value: generateDateObject(new Date()),
 			controlType: '',
 			key: '',
 			label: '',

@@ -200,9 +200,10 @@ export class StagesComponent implements OnInit {
 		const bulkFeedbackData = {
 			from: $event.range?.from,
 			to: $event.range?.to,
-			application_stage: $event?.selectedStage.stage,
+			new_application_stage: $event?.selectedStage.stage,
+			current_application_stage: this.activeStage._id,
+			job_post: this.jobId,
 		};
-
 		this.closeModal();
 
 		this.talentAcquisitionService.submitBulkFeedback(bulkFeedbackData).subscribe(() => {
