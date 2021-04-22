@@ -60,7 +60,12 @@ export class PreviousEmployeeFormComponent implements OnInit {
 		this.formGroup.addControl('employee_id', this.inputsGenerator.generateFormControl(this.employeeId));
 		Promise.resolve().then(() => {
 			if (this.previousEmployeeControl) {
-				this.formGroup.patchValue({ ex_employee: this.getFieldValue('ex_employee') });
+				this.formGroup.patchValue({
+					ex_employee:
+						typeof this.getFieldValue('ex_employee') === 'undefined'
+							? false
+							: this.getFieldValue('ex_employee'),
+				});
 			}
 
 			if (this.employeeIdControl && this.getFieldValue('ex_employee')) {
