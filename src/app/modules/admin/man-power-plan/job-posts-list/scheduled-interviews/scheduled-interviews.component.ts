@@ -32,7 +32,9 @@ export class ScheduledInterviewsComponent implements OnInit {
 
 	loadInterviews(): void {
 		this.talentAcquisitionService.getInterviews().subscribe((data: any) => {
-			this.interviewList = data;
+			this.interviewList = data.filter((interview: any) => {
+				return interview.interview.details.response && interview.interview.details.response.accepted;
+			});
 		});
 	}
 
@@ -72,6 +74,18 @@ export class ScheduledInterviewsComponent implements OnInit {
 					title: this.translate.instant('talent_acquisition.interview_date'),
 					isDateRange: true,
 					children: [],
+				},
+				{
+					type: 'dropdown',
+					key: 'filter_by',
+					title: this.translate.instant('talent_acquisition.filter_by'),
+					children: [
+						{ name: 'talent_acquisition.all', id: 'all' },
+						{ name: 'talent_acquisition.active', id: 'active' },
+						{ name: 'talent_acquisition.today', id: 'today' },
+						{ name: 'talent_acquisition.this_week', id: 'this_week' },
+						{ name: 'talent_acquisition.done', id: 'done' },
+					],
 				},
 			];
 		});

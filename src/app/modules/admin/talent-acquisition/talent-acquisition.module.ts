@@ -112,5 +112,6 @@ import { ActionsListPipe } from './application-page/application-sub-stages/appli
 		NgbButtonsModule,
 		NgbDatepickerModule,
 	],
+	exports: [ApplicantMainInfoComponent],
 })
 export class TalentAcquisitionModule {}

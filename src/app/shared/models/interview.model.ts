@@ -68,4 +68,5 @@ export interface InterviewGETModel {
 	_id: string;
 	job_application: Applicant;
 	interview: Interview;
+	evaluation?: any;
 }

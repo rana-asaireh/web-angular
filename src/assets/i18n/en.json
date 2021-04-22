@@ -976,13 +976,13 @@
 		"send": "Send",
 		"interview_details": "Interview Details",
 		"view_recording": "View Recording",
-		"interview_date_time": "Interview Data & Time",
+		"interview_date_time": "Interview Date & Time",
 		"duration": "Duration",
 		"interview_s": "Interviewer(S)",
 		"type": "Type",
 		"interview_date": "Interview Date",
 		"view_evaluation_form": "View Evaluation Form",
-		"name_of_evaluator": "Name of Evaluator",
+		"name_of_evaluator": "Name of Evaluator(s)",
 		"date_shared": "Date Shared",
 		"date_submitted": "Date Submitted",
 		"evaluation_details": "Evaluation Details",
@@ -1110,6 +1110,14 @@
 		"reject_application_confirmation_popup_header": "Reject application confirmation",
 		"reject_application_confirmation_popup_body": "Are you sure you want to reject this job application?",
 		"shared_profiles": "Shared profiles",
-		"no_shared_profiles": "You have no shared profiles"
+		"no_shared_profiles": "You have no shared profiles",
+		"interviewer": "Interviewer(s)",
+		"filter_by": "Filter By",
+		"all": "All",
+		"active": "Active",
+		"today": "Today",
+		"this_week": "This Week",
+		"completed": "Completed",
+		"fill_evaluation": "Fill Evaluation"
 	}
 }
