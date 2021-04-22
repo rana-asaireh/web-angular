@@ -47,44 +47,46 @@ export class ScheduledInterviewsComponent implements OnInit {
 
 	loadFiltersData(): void {
 		combineLatest([this.getCountriesList().pipe(catchError(error => of(error)))]).subscribe(([countriesList]) => {
+			console.log(countriesList);
 			this.filterSections = [
-				{
-					type: 'custom',
-					key: 'location',
-					title: this.translate.instant('talent_acquisition.location'),
-					itemLimit: 1000,
-					children: [
-						{
-							type: 'subSection',
-							key: 'country',
-							title: this.translate.instant('talent_acquisition.country'),
-							children: this.getSectionChildren(countriesList),
-						},
-						{
-							type: 'subSection',
-							key: 'city',
-							title: this.translate.instant('talent_acquisition.city'),
-							children: [],
-						},
-					],
-				},
+				// {
+				// 	type: 'custom',
+				// 	key: 'location',
+				// 	title: this.translate.instant('talent_acquisition.location'),
+				// 	itemLimit: 1000,
+				// 	children: [
+				// 		{
+				// 			type: 'subSection',
+				// 			key: 'country',
+				// 			title: this.translate.instant('talent_acquisition.country'),
+				// 			children: this.getSectionChildren(countriesList),
+				// 		},
+				// 		{
+				// 			type: 'subSection',
+				// 			key: 'city',
+				// 			title: this.translate.instant('talent_acquisition.city'),
+				// 			children: [],
+				// 		},
+				// 	],
+				// },
+				// {
+				// 	type: 'accordion',
+				// 	key: 'dateRange',
+				// 	title: this.translate.instant('talent_acquisition.interview_date'),
+				// 	isDateRange: true,
+				// 	children: [],
+				// },
 				{
 					type: 'accordion',
-					key: 'dateRange',
-					title: this.translate.instant('talent_acquisition.interview_date'),
-					isDateRange: true,
-					children: [],
-				},
-				{
-					type: 'dropdown',
 					key: 'filter_by',
+					hideSearchBar: true,
 					title: this.translate.instant('talent_acquisition.filter_by'),
 					children: [
-						{ name: 'talent_acquisition.all', id: 'all' },
-						{ name: 'talent_acquisition.active', id: 'active' },
-						{ name: 'talent_acquisition.today', id: 'today' },
-						{ name: 'talent_acquisition.this_week', id: 'this_week' },
-						{ name: 'talent_acquisition.done', id: 'done' },
+						// { name: this.translate.instant('talent_acquisition.all'), id: 'all' },
+						{ name: this.translate.instant('talent_acquisition.active'), id: 'active' },
+						{ name: this.translate.instant('talent_acquisition.today'), id: 'today' },
+						{ name: this.translate.instant('talent_acquisition.this_week'), id: 'this_week' },
+						{ name: this.translate.instant('talent_acquisition.done'), id: 'done' },
 					],
 				},
 			];
