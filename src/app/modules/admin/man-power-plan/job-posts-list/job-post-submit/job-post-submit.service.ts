@@ -79,7 +79,9 @@ export class JobPostSubmitService {
 				job_requirements: formData.jobRequirements,
 				joining_date: formData.joiningDate ? yearMonthDay(formData.joiningDate) : '',
 				immediately: !!formData.immediately,
-				salary_scale_units: formData.salaryScaleLevels ? Object.values(formData.salaryScaleLevels) : [],
+				salary_scale_units: formData.salaryScaleLevels
+					? Object.values(formData.salaryScaleLevels).filter(levelUnit => levelUnit)
+					: [],
 			},
 			preferable: {
 				skills: formData.skills,
