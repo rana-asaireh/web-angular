@@ -9,7 +9,7 @@ import { TextArea } from '@shared/components/form-inputs/components/textarea/tex
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
-import { Country } from '@shared/models/profile.model';
+import { FillFieldsService } from '../../services/fill-fields.service';
 
 @Component({
 	selector: 'hyr-general-information-form',
@@ -72,6 +72,7 @@ export class GeneralInformationFormComponent implements OnInit {
 		label: 'others.input.label.email',
 		config: {
 			hideTopLabel: false,
+			isReadOnly: true,
 		},
 		validation: { required: true },
 	});
@@ -102,6 +103,7 @@ export class GeneralInformationFormComponent implements OnInit {
 		label: 'city',
 		config: {
 			hideTopLabel: false,
+			isSearchable: true,
 		},
 		options: [],
 		validation: { required: true },
@@ -149,6 +151,7 @@ export class GeneralInformationFormComponent implements OnInit {
 		private inputsGenerator: InputsGeneratorService,
 		private ref: ChangeDetectorRef,
 		private countriesService: CountriesAndCitiesService,
+		private fillFieldsService: FillFieldsService,
 	) {}
 
 	ngOnInit(): void {
@@ -190,37 +193,28 @@ export class GeneralInformationFormComponent implements OnInit {
 	get profileVideoControl(): FormControl {
 		return this.visualInformation.controls.profile_video as FormControl;
 	}
+	get getSelectedCountry(): FormControl {
+		return this.generalInformationForm.controls.current_country_of_residence as FormControl;
+	}
 
 	getCountriesList(searchQuery: any = ''): void {
 		this.countriesService
-			.getCountriesList({ name: searchQuery?.data?.term, limit: 200 }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+			.getCountriesList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {
-				this.country.options = data.docs.map((item: Country, index: number) => {
-					return {
-						id: index,
-						value: item.job_seeker,
-						key: item._id,
-					};
-				});
+				this.fillFieldsService.fillDropDownValues(this.country, this.sectionFormData, data.docs);
 			});
 	}
-	getCititesList(countryId: string): void {
+	getCititesList(countryId: string, searchQuery: any = '', keepSelected = true): void {
 		this.countriesService
-			.getCitiesList(countryId, {}, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+			.getCitiesList(countryId, { name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {
-				this.city.options = data.docs.map((item: Country, index: number) => {
-					return {
-						id: index,
-						value: item.job_seeker,
-						key: item._id,
-					};
-				});
+				this.fillFieldsService.fillDropDownValues(this.city, this.sectionFormData, data.docs, keepSelected);
 			});
 	}
 
 	countryChanged(event: any): void {
 		this.generalInformationForm.get('current_city_of_residence')?.patchValue('');
-		this.getCititesList(event.id);
+		this.getCititesList(event.id, null, false);
 	}
 
 	fillFormValues(): void {

@@ -223,7 +223,12 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 							this.getFieldValue(item.name)._id,
 						);
 					} else if (item.name === 'prior_work_experience') {
-						this.priorExperienceControl.patchValue(this.getFieldValue(item.name));
+						this.professionalExperiencesForms.patchValue({
+							prior_work_experience:
+								typeof this.getFieldValue(item.name) === 'undefined'
+									? true
+									: this.getFieldValue(item.name),
+						});
 					} else {
 						this.professionalExperiencesForms.controls[item.name].patchValue(this.getFieldValue(item.name));
 					}

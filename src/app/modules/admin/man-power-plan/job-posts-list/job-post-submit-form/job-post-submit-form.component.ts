@@ -89,9 +89,6 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 	selectedOrgStructure: OrgStructure | null = null;
 	orgStructureLevelApproverSchemas: Dropdown<{}>[] = [];
 	orgStructureLevelHiringManagersSchemas: any[] = [];
-	// TODO: should be set based on current user
-	canEditHiringManagers = true;
-	canEditApprovers = true;
 
 	extraDetailsFields: JobPostField[] = [
 		{
@@ -469,7 +466,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
 		private fullNamePipe: FullNamePipe,
-		private jobPostSubmitService: JobPostSubmitService,
+		public jobPostSubmitService: JobPostSubmitService,
 		private ref: ChangeDetectorRef,
 		private countriesAndCitiesService: CountriesAndCitiesService,
 		private sectorsService: SectorsService,
@@ -529,6 +526,9 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				this.ref.detectChanges();
 			}
 			this.form.patchValue(this.formInitialValue);
+			this.selectedOrgStructure?.levels.forEach(level => {
+				this.onOrgStructureLevelUnitSelected(level, true);
+			});
 
 			[...this.jobPostFieldService.dropdownFields, ...this.jobPostFieldService.tagsFields].forEach(fieldName => {
 				const fieldObject = this.extraDetailsFields.find(field => field.key === fieldName);
@@ -586,11 +586,13 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			this.orgStructureList.find(orgStructure => {
 				return orgStructure._id === event.id;
 			}) || null;
-
 		this.addLevelsFormGroup();
-		this.addLevelApproversFormGroup();
-		// TODO: if current user has the right permissions we need to allow him to edit hiring_managers
-		this.addLevelHiringManagersFormGroup();
+		if (this.jobPostSubmitService.canEditApprovers) {
+			this.addLevelApproversFormGroup();
+		}
+		if (this.jobPostSubmitService.canEditHiringManagers) {
+			this.addLevelHiringManagersFormGroup();
+		}
 	}
 
 	addLevelsFormGroup(): void {
@@ -704,7 +706,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		return this.form.controls.orgStructureLevelHiringManagers as FormGroup;
 	}
 
-	onOrgStructureLevelUnitSelected(level: Level): void {
+	onOrgStructureLevelUnitSelected(level: Level, firstCall?: boolean): void {
 		// here we need to set the selected approver in the approvers list in the corresponding level
 		const selectedUnitId = this.orgStructureLevelControlLevels.get(
 			this.jobPostSubmitService.getLevelControlName('orgStructureLevels', level),
@@ -714,12 +716,137 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		});
 		if (selectedUnit) {
 			this.orgStructureLevelControlLevelApprover
-				.get(this.jobPostSubmitService.getLevelControlName('orgStructureLevelApprovers', level))
+				?.get(this.jobPostSubmitService.getLevelControlName('orgStructureLevelApprovers', level))
 				?.setValue((selectedUnit?.approvers as Array<User>)?.map((approver: any) => approver._id));
+			this.filterApproverOptions(selectedUnit, level);
 
 			this.orgStructureLevelHiringManagers
-				.get(this.jobPostSubmitService.getLevelControlName('orgStructureLevelHiringManagers', level))
+				?.get(this.jobPostSubmitService.getLevelControlName('orgStructureLevelHiringManagers', level))
 				?.setValue((selectedUnit?.hiring_managers as Array<User>)?.map((approver: any) => approver._id));
+			this.filterHiringMgrOptions(selectedUnit, level);
+
+			if (this.selectedOrgStructure) {
+				// for the next level, only show units that selectedUnit is its parent
+				const nextLevelIndex = this.selectedOrgStructure.levels.indexOf(level) + 1;
+				const nextLevel = this.selectedOrgStructure.levels[nextLevelIndex];
+				if (nextLevel) {
+					// get next level schema
+					const schema = this.orgStructureLevelSchemas.find(item => {
+						return (
+							item.key === this.jobPostSubmitService.getLevelControlName('orgStructureLevels', nextLevel)
+						);
+					});
+					if (!firstCall) {
+						const control = this.orgStructureLevelControlLevels.get(
+							this.jobPostSubmitService.getLevelControlName('orgStructureLevels', nextLevel),
+						);
+						control?.reset();
+						this.onOrgStructureLevelUnitRemoved(nextLevel);
+					}
+					if (schema) {
+						schema.options?.splice(0, schema.options?.length);
+						nextLevel.units.forEach((un, index) => {
+							if (un.parent === selectedUnitId) {
+								schema.options?.push({
+									id: index,
+									key: un._id || '',
+									value: un.name || '',
+								});
+							}
+						});
+					}
+				}
+			}
+		}
+	}
+
+	onOrgStructureLevelUnitRemoved(level: Level): void {
+		const approverSchema = this.orgStructureLevelApproverSchemas.find(approverSchemaItem => {
+			return (
+				approverSchemaItem.key ===
+				this.jobPostSubmitService.getLevelControlName('orgStructureLevelApprovers', level)
+			);
+		});
+		if (approverSchema) {
+			approverSchema.options?.splice(
+				0,
+				approverSchema.options.length,
+				...(this.adminList?.docs.map((admin, adminIndex) => {
+					return {
+						id: adminIndex,
+						key: admin._id,
+						value: this.fullNamePipe.transform(admin as any),
+					};
+				}) || []),
+			);
+		}
+		const hiringMgrSchema = this.orgStructureLevelHiringManagersSchemas.find(hiringMgrSchemaItem => {
+			return (
+				hiringMgrSchemaItem.key ===
+				this.jobPostSubmitService.getLevelControlName('orgStructureLevelHiringManagers', level)
+			);
+		});
+		if (hiringMgrSchema) {
+			hiringMgrSchema.options.splice(
+				0,
+				hiringMgrSchema.options.length,
+				...(this.adminList?.docs.map((admin, adminIndex) => {
+					return {
+						id: adminIndex,
+						key: admin._id,
+						value: this.fullNamePipe.transform(admin as any),
+					};
+				}) || []),
+			);
+		}
+	}
+
+	filterApproverOptions(unit: Unit, level: Level): void {
+		const approverSchema = this.orgStructureLevelApproverSchemas.find(approverSchemaItem => {
+			return (
+				approverSchemaItem.key ===
+				this.jobPostSubmitService.getLevelControlName('orgStructureLevelApprovers', level)
+			);
+		});
+		if (approverSchema && this.adminList?.docs) {
+			approverSchema.options?.splice(0, approverSchema.options.length);
+			this.adminList?.docs.forEach((admin, index) => {
+				const approver = unit.approvers?.find(approv => {
+					return approv._id === admin._id;
+				});
+				if (approver) {
+					approverSchema.options?.push({
+						id: index,
+						key: admin._id,
+						value: this.fullNamePipe.transform(admin as any),
+					});
+				}
+			});
+		}
+	}
+
+	filterHiringMgrOptions(unit: Unit, level: Level): void {
+		const hiringMgrSchema = this.orgStructureLevelHiringManagersSchemas.find(hiringMgrSchemaItem => {
+			return (
+				hiringMgrSchemaItem.key ===
+				this.jobPostSubmitService.getLevelControlName('orgStructureLevelHiringManagers', level)
+			);
+		});
+		if (hiringMgrSchema && this.adminList?.docs) {
+			hiringMgrSchema.options.splice(0, hiringMgrSchema.options.length);
+
+			this.adminList?.docs.forEach((admin, index) => {
+				const hiringMgr = unit.hiring_managers?.find(manager => {
+					return manager._id === admin._id;
+				});
+				if (hiringMgr) {
+					hiringMgrSchema.options.push({
+						id: index,
+						key: admin._id,
+						value: this.fullNamePipe.transform(admin as any),
+					});
+				}
+			});
 		}
 	}
 
@@ -755,7 +882,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		this.salaryScaleLevelsSchemas = [];
 		const formGroup = {};
 
-		salaryScaleLevels.forEach(level => {
+		salaryScaleLevels.forEach((level, index) => {
 			const salaryScaleLevelKey = this.jobPostSubmitService.getLevelControlName(
 				'salaryScaleLevels',
 				level as SalaryScaleLevel,
@@ -767,7 +894,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 					hideTopLabel: true,
 				},
 				validation: {
-					required: true,
+					required: !index,
 				},
 				// here we need to filter approvers dropdown to show the selected
 				options: level.units?.map((unit, unitIndex) => {

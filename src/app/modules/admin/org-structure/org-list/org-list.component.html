@@ -1,5 +1,5 @@
 <div class="bg-white h-100" *ngIf="organizationList">
-	<div
+	<!-- <div
 		*ngIf="!organizationList.docs.length && !searchFilter.query"
 		class="d-flex flex-column align-items-center justify-content-center h-100 text-capitalize"
 	>
@@ -14,16 +14,13 @@
 				classes="d-flex justify-content-center"
 			></hyr-box-card>
 		</div>
-	</div>
-	<div
-		*ngIf="organizationList.docs.length || (noResultsFound && searchFilter.query)"
-		class="h-100 d-flex flex-column"
-	>
+	</div> -->
+	<div class="h-100 d-flex flex-column">
 		<div class="page-head">
 			<h2 class="fs-20 text-headings mb-2 mb-md-0">
 				{{ 'settings.org_structure.project_based_structure' | translate }}
 			</h2>
-			<div class="d-flex flex-column flex-md-row form-control-md">
+			<div class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center">
 				<hyr-search-bar
 					class="mr-1"
 					[isLoading]="false"

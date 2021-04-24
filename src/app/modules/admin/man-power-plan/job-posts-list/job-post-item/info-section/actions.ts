@@ -7,13 +7,13 @@ export class Actions {
 		{
 			key: JOB_POST_ITEM_ACTIONS.REQUEST_JOB,
 			label: 'man_power_plan.request_job',
-			roles: [FIXED_ROLES.hiring_manager.key, FIXED_ROLES.recruiter.key],
+			roles: [FIXED_ROLES.hiring_manager.key],
 			confirmationLabel: 'man_power_plan.request_job_post_confirmation',
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.RE_REQUEST_JOB,
 			label: 'man_power_plan.request_again',
-			roles: [FIXED_ROLES.hiring_manager.key, FIXED_ROLES.recruiter.key],
+			roles: [FIXED_ROLES.hiring_manager.key],
 			confirmationLabel: 'man_power_plan.re_request_job_post_confirmation',
 		},
 		{ key: JOB_POST_ITEM_ACTIONS.DELETE_JOB, roles: [FIXED_ROLES.hiring_manager.key] },

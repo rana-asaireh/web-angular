@@ -6,6 +6,10 @@ ngb-pagination ::ng-deep ul > li:not(.active) > a {
 	background-color: transparent !important;
 }
 
+ngb-pagination ::ng-deep ul > li.active > a {
+	z-index: 0 !important;
+}
+
 ngb-pagination ::ng-deep ul > li.disabled {
 	&:first-child,
 	&:last-child {

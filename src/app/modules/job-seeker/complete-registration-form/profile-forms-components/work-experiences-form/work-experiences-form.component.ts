@@ -77,10 +77,6 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 					this.pushAlreadySelectedItemToOptions(key, item);
 				}
 
-				if (item.start_date && this.endDate.validation) {
-					this.endDate.validation.min = generateDateObject(item.start_date);
-				}
-
 				this.workExperiencesList.push({
 					city: item.city?._id,
 					company: item.company,
@@ -132,9 +128,11 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	}
 
 	getSectorsList(searchQuery: any = ''): void {
-		this.sectorsService.getSectorsList({ name: searchQuery?.data?.term }).subscribe((data: any) => {
-			this.fillDropDownOptions(data.docs, 'sector');
-		});
+		this.sectorsService
+			.getSectorsList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+			.subscribe((data: any) => {
+				this.fillDropDownOptions(data.docs, 'sector');
+			});
 	}
 
 	fillDropDownOptions(list: any, dropDown: string): void {
@@ -144,9 +142,19 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	}
 
 	// update cities list on country change
-	countryChanged(event: any): void {
+	countryChanged(event: any, workExperienceIndex: number = 0): void {
 		this.selectedCountryId = event.id;
-		this.getCitiesList();
+
+		if (this.selectedCountryId) {
+			// reset cities and universities
+			this.workExperiencesFormGroup(workExperienceIndex).controls.city.patchValue([]);
+			this.getCitiesList();
+		}
+	}
+
+	countryCleared(workExperienceIndex: number = 0): void {
+		this.workExperiencesFormGroup(workExperienceIndex).controls.city.patchValue([]);
+		this.getCountriesList();
 	}
 
 	generateNewGroup(): FormGroup {
@@ -186,33 +194,9 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 			.finally();
 	}
 
-	currentlyWorkingUpdated(index: number): void {
-		if (this.workExperiencesFormGroup(index).controls.currently_working.value) {
-			this.workExperiencesFormGroup(index).controls.end_date.patchValue(generateDateObject(new Date()));
-			this.defaultUpdated({ control: this.workExperiencesFormGroup(index).controls.default }, index);
-		} else {
-			// if current working changed to false for a default experience, change experience to false and find another current working experience and set it to default
-			if (this.workExperiencesFormGroup(index).controls.default.value) {
-				const currentlyWorkingForm = this.workExperiencesForms.controls.find(
-					(item: AbstractControl) => item.get('currently_working')?.value,
-				);
-				currentlyWorkingForm?.get('default')?.patchValue(true);
-			}
-			this.workExperiencesFormGroup(index).controls.default.patchValue(false);
-		}
-	}
-
 	// check if should show the field based on the backend
 	checkFieldAvailable(fieldName: string): number {
 		return this.fieldsList.filter((field: any) => field.name === fieldName).length;
-	}
-
-	dateUpdated(event: any): void {
-		if (event.input.key === 'start_date') {
-			this.endDate.validation = { min: event.date };
-		} else if (event.input.key === 'end_date') {
-			this.startDate.validation = { max: event.date };
-		}
 	}
 
 	// if selected option not available in response page then push it

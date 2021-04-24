@@ -278,6 +278,7 @@
 			"exit_preview": "Exit Preview",
 			"back": "Back",
 			"comments": "Comments",
+			"general_comments": "General Comments",
 			"evaluation_form_preview": "Evaluation Form Preview"
 		},
 		"org_structure": {
@@ -1084,7 +1085,7 @@
 		"generate_new_offer_letter": "Generate New Offer",
 		"reason": "Reason",
 		"status_of_approvals": "Status of Approvals",
-		"offer_information": "Offer Inforamtion",
+		"offer_information": "Offer Information",
 		"select_offer_letter": "Select Offer Letter",
 		"offer_letter": "Offer Letter",
 		"name_of_issuer": "Name of Issuer",
@@ -1108,7 +1109,8 @@
 		"accept_application_confirmation_popup_body": "Are you sure you want to accept this job application?",
 		"reject_application_confirmation_popup_header": "Reject application confirmation",
 		"reject_application_confirmation_popup_body": "Are you sure you want to reject this job application?",
-		"shared_profiles": "Shared profiles"
+		"shared_profiles": "Shared profiles",
+        "no_shared_profiles": "You have no shared profiles"
 	},
     "candidate_search" : {
         "all_candidates": "All candidates"

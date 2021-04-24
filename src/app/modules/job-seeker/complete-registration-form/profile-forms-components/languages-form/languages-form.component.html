@@ -18,10 +18,10 @@
 						(dropdownCleared)="resetLanguagesList()"
 						[form]="languageGroup(index)"
 					></hyr-form-input>
-					<div class="position-absolute remove-btn" *ngIf="this.languages.length > 1">
+					<div class="position-absolute remove-btn z-index-1" *ngIf="this.languages.length > 1">
 						<hyr-button
 							icon="delete"
-							classes="text-danger px-1 border-left"
+							classes="text-danger px-1 border-left fs-20"
 							(clicked)="removeLanguage(index)"
 						></hyr-button>
 					</div>

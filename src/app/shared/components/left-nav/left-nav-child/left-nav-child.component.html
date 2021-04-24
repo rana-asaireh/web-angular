@@ -11,7 +11,7 @@
 				class="d-flex w-100 justify-content-between"
 				[ngClass]="{ 'pb-3 mb-3 border-bottom': isWithChildren(child) }"
 			>
-				<span class="title">{{ child.title }}</span>
+				<span class="title fs-14 font-weight-bold">{{ child.title }}</span>
 				<span class="material-icons minimal" *ngIf="isWithChildren(child) && !child.expanded"> add </span>
 				<span class="material-icons minimal" *ngIf="isWithChildren(child) && child.expanded"> remove </span>
 			</div>

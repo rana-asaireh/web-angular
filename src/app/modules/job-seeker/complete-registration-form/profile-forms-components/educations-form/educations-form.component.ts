@@ -51,7 +51,7 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 	grade = this.schemaGeneratorService.generateSchema('grade');
 	startDate = this.schemaGeneratorService.generateSchema('start_date');
 	endDate = this.schemaGeneratorService.generateSchema('end_date');
-	currentlyStudying = this.schemaGeneratorService.generateSchema('currently_studying');
+	currentlyStudying = this.schemaGeneratorService.generateSchema('currently_studying', false);
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -68,7 +68,6 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnInit(): void {
-		// this.initializeForm();
 		this.getCountriesList();
 		this.getEducationQualificationsList();
 		this.fillGradingSystemList();
@@ -102,10 +101,6 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 				// if selected option not available in response page then push it
 				for (const [key] of Object.entries(item)) {
 					this.pushAlreadySelectedItemToOptions(key, item);
-				}
-
-				if (item.start_date && this.endDate.validation) {
-					this.endDate.validation.min = generateDateObject(item.start_date);
 				}
 
 				this.educationsList.push({
@@ -234,6 +229,12 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 		}
 	}
 
+	countryCleared(educationIndex: number = 0): void {
+		this.educationFormGroup(educationIndex).controls.city.patchValue([]);
+		this.educationFormGroup(educationIndex).controls.university_or_school.patchValue([]);
+		this.getCountriesList();
+	}
+
 	// match grade value when grading changed
 	gradingChanged(): void {
 		this.educationForms.controls.forEach((_, index: number) => {
@@ -284,26 +285,8 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 			.finally();
 	}
 
-	currentlyStudyingUpdated(index: number): void {
-		if (this.educationFormGroup(index).controls.currently_studying.value) {
-			this.educationFormGroup(index).controls.end_date.patchValue({
-				year: new Date().getFullYear(),
-				month: new Date().getMonth() + 1,
-				day: new Date().getDay(),
-			});
-		}
-	}
-
 	// check if should show the field based on the backend
 	checkFieldAvailable(fieldName: string): number {
 		return this.fieldsList.filter((field: any) => field.name === fieldName).length;
-	}
-
-	dateUpdated(event: any): void {
-		if (event.input.key === 'start_date') {
-			this.endDate.validation = { min: event.date };
-		} else if (event.input.key === 'end_date') {
-			this.startDate.validation = { max: event.date };
-		}
 	}
 }

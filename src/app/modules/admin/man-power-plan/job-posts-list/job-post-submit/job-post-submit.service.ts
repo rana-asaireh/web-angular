@@ -4,6 +4,7 @@ import { apiPaths } from '@shared/api-paths';
 import { JobPost, JobPostGETModel } from '@shared/models/job-post.model';
 import { Level } from '@shared/models/org-structure';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { removeSpaces } from '@shared/utilities/string';
 import { Observable } from 'rxjs';
@@ -12,7 +13,12 @@ import { Observable } from 'rxjs';
 	providedIn: 'root',
 })
 export class JobPostSubmitService {
-	constructor(private http: HttpClient) {}
+	canEditHiringManagers = false;
+	canEditApprovers = false;
+	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {
+		this.canEditHiringManagers = this.currentUserService.isSuperAdmin();
+		this.canEditApprovers = this.currentUserService.isSuperAdmin();
+	}
 
 	getJobPost(id: string): Observable<JobPostGETModel> {
 		return this.http.get<JobPostGETModel>(apiPaths.admin.jobPosting.getItem.replace('{job_post_id}', id));
@@ -73,7 +79,9 @@ export class JobPostSubmitService {
 				job_requirements: formData.jobRequirements,
 				joining_date: formData.joiningDate ? yearMonthDay(formData.joiningDate) : '',
 				immediately: !!formData.immediately,
-				salary_scale_units: formData.salaryScaleLevels ? Object.values(formData.salaryScaleLevels) : [],
+				salary_scale_units: formData.salaryScaleLevels
+					? Object.values(formData.salaryScaleLevels).filter(levelUnit => levelUnit)
+					: [],
 			},
 			preferable: {
 				skills: formData.skills,
@@ -86,14 +94,14 @@ export class JobPostSubmitService {
 				marital_status: formData.martialStatus,
 			},
 			selection_criteria: {
-				applicant_location: formData.criteriaApplicantLocation,
-				age: formData.criteriaAge,
-				applicant_city: formData.criteriaApplicantCity,
-				years_of_experience: formData.criteriaYearOfExperience,
-				applicant_nationality: formData.criteriaApplicantNationality,
-				experience_level: formData.criteriaExperienceLevel,
-				gender: formData.criteriaGender,
-				language: formData.criteriaLanguage,
+				applicant_location: !!formData.criteriaApplicantLocation,
+				age: !!formData.criteriaAge,
+				applicant_city: !!formData.criteriaApplicantCity,
+				years_of_experience: !!formData.criteriaYearOfExperience,
+				applicant_nationality: !!formData.criteriaApplicantNationality,
+				experience_level: !!formData.criteriaExperienceLevel,
+				gender: !!formData.criteriaGender,
+				language: !!formData.criteriaLanguage,
 			},
 		} as JobPost;
 	}
@@ -130,9 +138,9 @@ export class JobPostSubmitService {
 				hiringManagersFormGroup[
 					this.getLevelControlName('orgStructureLevelHiringManagers', hiringManagerUnit?.level as Level)
 				] || [];
-			if (hiringManager.admins[0]?._id) {
-				unitHiringManagers.push(hiringManager.admins[0]._id);
-			}
+			hiringManager.admins.forEach(admin => {
+				unitHiringManagers.push(admin._id);
+			});
 			hiringManagersFormGroup[
 				this.getLevelControlName('orgStructureLevelHiringManagers', hiringManagerUnit?.level as Level)
 			] = unitHiringManagers;

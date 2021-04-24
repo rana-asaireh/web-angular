@@ -29,16 +29,16 @@ export class SchemaGeneratorService {
 	sliderCheckbox = ['default'];
 	phoneFields = ['mobile_number'];
 
-	generateSchema(fieldLabel: string): InputBase {
+	generateSchema(fieldLabel: string, required: boolean = true, moreInfo: any = ''): InputBase {
 		if (this.datePickerFields.includes(fieldLabel)) {
 			return new Datepicker({
 				key: fieldLabel,
 				label: 'job_seeker.' + fieldLabel,
-				value: '',
+				value: moreInfo ? moreInfo : '',
 				type: 'date',
 				validation: {
-					required: true,
-					max: generateDateObject(new Date()),
+					required,
+					max: moreInfo ? moreInfo : generateDateObject(new Date()),
 				},
 			});
 		} else if (this.dropdownFields.includes(fieldLabel)) {
@@ -48,7 +48,7 @@ export class SchemaGeneratorService {
 				value: '',
 				type: 'dropdown',
 				validation: {
-					required: true,
+					required,
 				},
 				config: {
 					isSearchable: true,
@@ -60,7 +60,7 @@ export class SchemaGeneratorService {
 				label: 'job_seeker.' + fieldLabel,
 				value: '',
 				validation: {
-					required: true,
+					required,
 				},
 			});
 		} else if (this.phoneFields.includes(fieldLabel)) {
@@ -70,7 +70,7 @@ export class SchemaGeneratorService {
 				label: 'job_seeker.' + fieldLabel,
 				value: '',
 				validation: {
-					required: true,
+					required,
 				},
 			});
 		} else if (this.checkboxFields.includes(fieldLabel)) {
@@ -91,6 +91,7 @@ export class SchemaGeneratorService {
 					hideTopLabel: true,
 					isSwitch: true,
 					noSpacing: true,
+					classes: 'text-capitalize',
 				},
 			});
 		} else if (this.tagMenuFields.includes(fieldLabel)) {
@@ -100,7 +101,7 @@ export class SchemaGeneratorService {
 				value: '',
 				type: 'dropdown',
 				validation: {
-					required: true,
+					required,
 				},
 				config: {
 					isTagMenu: true,
@@ -114,7 +115,7 @@ export class SchemaGeneratorService {
 				value: '',
 				type: fieldLabel === 'grade' ? 'number' : 'text',
 				validation: {
-					required: true,
+					required,
 					max: 100,
 					min: 0,
 				},

@@ -28,6 +28,7 @@ import { LanguagesFormComponent } from './complete-registration-form/profile-for
 import { SkillsFormComponent } from './complete-registration-form/profile-forms-components/skills-form/skills-form.component';
 import { WorkExperiencesFormComponent } from './complete-registration-form/profile-forms-components/work-experiences-form/work-experiences-form.component';
 import { EducationsFormComponent } from './complete-registration-form/profile-forms-components/educations-form/educations-form.component';
+import { EducationFormDatesComponent } from './complete-registration-form/profile-forms-components/educations-form/education-form-dates/education-form-dates.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { SingleProfileFieldComponent } from './complete-registration-form/profile-forms-components/personal-information-form/single-profile-field/single-profile-field.component';
 import { ProfessionalExperienceFormComponent } from './complete-registration-form/profile-forms-components/professional-experience-form/professional-experience-form.component';
@@ -55,6 +56,7 @@ import { CertificatesFormComponent } from './profile/profile-components/certific
 import { PreviewLinkComponent } from './profile/profile-components/certificates/preview-link/preview-link.component';
 import { SocialMediaFormComponent } from './profile/profile-components/general-information/social-media-form/social-media-form.component';
 import { TagsContentComponent } from './profile/profile-components/tags/tags-content/tags-content.component';
+import { WorkExperienceDateFormComponent } from './complete-registration-form/profile-forms-components/work-experiences-form/work-experience-date-form/work-experience-date-form.component';
 
 const components = [
 	CompleteRegistrationFormComponent,
@@ -62,6 +64,7 @@ const components = [
 	SkillsFormComponent,
 	WorkExperiencesFormComponent,
 	EducationsFormComponent,
+	EducationFormDatesComponent,
 	SingleProfileFieldComponent,
 	ProfessionalExperienceFormComponent,
 	DrivingLicenseFormComponent,
@@ -107,7 +110,7 @@ const components = [
 	TagsContentComponent,
 ];
 @NgModule({
-	declarations: components,
+	declarations: [components, WorkExperienceDateFormComponent],
 	imports: [CommonModule, JobSeekerRoutingModule, SharedModule, ReactiveFormsModule, NgbNavModule, NgbModule],
 	providers: [AgePipe],
 	exports: [components],

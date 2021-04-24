@@ -1,43 +1,41 @@
-import { Component, OnInit, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormGroup } from '@angular/forms';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 
 @Component({
 	selector: 'hyr-standard-evaluation-form',
 	templateUrl: './standard-evaluation-form.component.html',
 	styleUrls: ['./standard-evaluation-form.component.scss'],
 })
-export class StandardEvaluationFormComponent implements OnInit, OnChanges {
+export class StandardEvaluationFormComponent implements OnInit {
 	@Input() categories: any;
 	form: FormGroup = new FormGroup({});
+	categoryFormGroups: FormGroup[] = [];
+	generalComments: InputBase<string> = new TextArea({
+		key: 'general_comments',
+		label: '',
+		config: {
+			rows: 7,
+		},
+	});
 
-	constructor(public modal: NgbActiveModal) {}
-
-	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.categories && this.categories) {
-			for (const category of this.categories) {
-				const catFormGroup = new FormGroup({});
-				this.form.addControl(category.name, catFormGroup);
-			}
-		}
-	}
+	constructor(public modal: NgbActiveModal, private inputsGeneratorService: InputsGeneratorService) {}
 
 	ngOnInit(): void {
+		this.initializeFormGroup();
+	}
+
+	initializeFormGroup(): void {
+		this.form.addControl('general_comments', this.inputsGeneratorService.generateFormControl(this.generalComments));
 		if (this.categories) {
 			for (const category of this.categories) {
 				const catFormGroup = new FormGroup({});
+				this.categoryFormGroups.push(catFormGroup);
 				this.form.addControl(category.name, catFormGroup);
 			}
-		}
-	}
-	getCatFormGroup(catName: string): FormGroup {
-		return this.form.get(catName) as FormGroup;
-	}
-
-	addToForm(event: any, catName: string): void {
-		const catFormGroup: FormGroup = this.getCatFormGroup(catName);
-		if (catFormGroup != null) {
-			catFormGroup.addControl(event.name, event.form);
 		}
 	}
 }
