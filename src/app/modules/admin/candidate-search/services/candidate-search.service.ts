@@ -12,4 +12,8 @@ export class CandidateSearchService {
 	get(): Observable<any> {
 		return this.http.get(apiPaths.candidate_search.get);
 	}
+
+	getSiteSettings(): Observable<any> {
+		return this.http.get(apiPaths.settings.getWebsiteSettings);
+	}
 }

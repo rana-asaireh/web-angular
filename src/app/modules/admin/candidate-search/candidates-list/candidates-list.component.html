@@ -10,10 +10,14 @@
 	<!-- Search page content -->
 	<div class="row">
 		<div class="col-3">
-			<hyr-talent-acquisition-filters [hideSearchBar]="true"></hyr-talent-acquisition-filters>
+			<hyr-talent-acquisition-filters [hideSearchBar]="true" (filter)="filter()"></hyr-talent-acquisition-filters>
 		</div>
 		<div class="col-9">
-			<hyr-candidate-card></hyr-candidate-card>
+			<hyr-candidate-card
+				*ngFor="let candidate of candidates"
+				[profile]="candidate"
+				[currency]="currency"
+			></hyr-candidate-card>
 		</div>
 	</div>
 </div>

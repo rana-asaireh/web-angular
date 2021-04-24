@@ -53,6 +53,7 @@ export interface JobSeeker {
 	email: string;
 	cvs: any[];
 	skills: ProfileSkill[];
+	last_activity_date: Date;
 	languages: Language[];
 	work_experiences: WorkExperience[];
 	education_information: Education[];

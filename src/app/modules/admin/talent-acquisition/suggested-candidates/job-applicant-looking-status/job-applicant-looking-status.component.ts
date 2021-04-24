@@ -16,11 +16,11 @@ export class JobApplicantLookingStatusComponent implements OnInit {
 	constructor() {}
 
 	ngOnInit(): void {
-		if (this.status === 1) {
+		if (this.status < 3) {
 			this.label = 'talent_acquisition.not_looking_but_open';
 			this.classText = 'text-danger';
 			this.setClassesArr('bg-danger');
-		} else if (this.status === 3) {
+		} else if (this.status <= 5) {
 			this.label = 'talent_acquisition.casually_looking';
 			this.classText = 'text-warning';
 			this.setClassesArr('bg-warning');
