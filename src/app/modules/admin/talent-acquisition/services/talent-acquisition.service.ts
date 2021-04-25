@@ -389,7 +389,11 @@ export class TalentAcquisitionService {
 		);
 	}
 
-	getInterviews(filters: string[], jobApplicationId?: string, jobPostId?: string): Observable<InterviewGETModel> {
+	getInterviews(
+		filters: { key: string; value: string }[],
+		jobApplicationId?: string,
+		jobPostId?: string,
+	): Observable<InterviewGETModel> {
 		let params = new HttpParams();
 		if (jobApplicationId) {
 			params = params.append('job_application', jobApplicationId);
@@ -398,7 +402,7 @@ export class TalentAcquisitionService {
 			params = params.append('job_post', jobPostId);
 		}
 		for (const filter of filters) {
-			params = params.append('date', filter);
+			params = params.append(filter.key, filter.value);
 		}
 		return this.http.get(`${apiPaths.admin.talentAcquisition.interviews.replace('{id}', '')}`, { params }).pipe(
 			map((data: any) => {

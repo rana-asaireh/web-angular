@@ -1120,6 +1120,7 @@
 		"completed": "Completed",
 		"fill_evaluation": "Fill Evaluation",
 		"min": "Min",
-		"in_number_of_days": "In {{days}} days"
+		"in_number_of_days": "In {{days}} days",
+		"status": "Status"
 	}
 }
