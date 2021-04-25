@@ -14,6 +14,7 @@ import { hoursMinutesSeconds, yearMonthDay } from '@shared/utilities/dates';
 import { Observable } from 'rxjs';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { SelectedDates } from './interview-action-from/interview-action-from.component';
+import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 
 @Component({
 	selector: 'hyr-application-hiring-process',
@@ -192,7 +193,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	inviteToInterview(): void {
 		this.interviewFormSubmitted = true;
 		this.interviewForm.markAllAsTouched();
+		scrollToFirstInvalidControl();
 		if (!this.interviewForm.get('interviewDuration')?.value) {
+			// if interviewDuration is not set do not allow submission
 			return;
 		}
 		if (
@@ -282,11 +285,10 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	isScheduleInterviewAllowed(): boolean {
+		const lastInterview = this.interviewsList[this.interviewsList.length - 1];
 		if (!this.interviewsList.length) {
 			return true;
-		}
-		const lastInterview = this.interviewsList[this.interviewsList.length - 1];
-		if (
+		} else if (
 			this.interviewsList &&
 			lastInterview.interview.details.response &&
 			!lastInterview.interview.details.response.accepted
