@@ -9,8 +9,8 @@ import { apiPaths } from '@shared/api-paths';
 export class CandidateSearchService {
 	constructor(private http: HttpClient) {}
 
-	get(): Observable<any> {
-		return this.http.get(apiPaths.candidate_search.get);
+	get(params = '', page = 1): Observable<any> {
+		return this.http.get(apiPaths.candidate_search.get + '?page=' + page + (params || ''));
 	}
 
 	getSiteSettings(): Observable<any> {

@@ -1,23 +1,39 @@
 <div class="d-flex flex-column">
 	<!-- Search page header -->
 	<div class="d-flex flex-column">
-		<span class="font-weight-bold text-dark px-4 mb-2">
+		<span class="font-weight-bold text-dark mb-2">
 			{{ 'candidate_search.all_candidates' | translate }}
 		</span>
-		<hyr-search-bar [hideFilter]="true"></hyr-search-bar>
+		<hyr-search-bar
+			[hideFilter]="true"
+			[searchLabel]="'candidate_search.search_by'"
+			(formSubmitted)="search($event)"
+		></hyr-search-bar>
 	</div>
 	<hr />
 	<!-- Search page content -->
 	<div class="row">
-		<div class="col-3">
-			<hyr-talent-acquisition-filters [hideSearchBar]="true" (filter)="filter()"></hyr-talent-acquisition-filters>
+		<div class="col-3 pl-3">
+			<hyr-talent-acquisition-filters
+				[hideSearchBar]="true"
+				(filter)="filter($event)"
+			></hyr-talent-acquisition-filters>
 		</div>
-		<div class="col-9">
+		<div class="col-9" *ngIf="candidates">
 			<hyr-candidate-card
-				*ngFor="let candidate of candidates"
+				*ngFor="let candidate of candidates.docs"
 				[profile]="candidate"
 				[currency]="currency"
 			></hyr-candidate-card>
+			<hyr-pagination
+				*ngIf="candidates && candidates.totalPages > 1"
+				[page]="pagination.page"
+				[collectionSize]="pagination.collectionSize"
+				[pageSize]="pagination.pageSize"
+				class="d-flex align-items-end justify-content-end flex-fill text-capitalize m-1"
+				[maxSize]="5"
+			>
+			</hyr-pagination>
 		</div>
 	</div>
 </div>

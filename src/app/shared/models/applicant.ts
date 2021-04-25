@@ -9,6 +9,8 @@ import { Tag } from '@shared/models/tag.model';
 import { JobPostGETModel } from './job-post.model';
 
 export interface JobSeeker {
+	updatedAt: Date;
+	createdAt: Date;
 	complete_step: number;
 	completed: boolean;
 	total_rating: number;

@@ -351,7 +351,8 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	}
 
 	downloadApplicantCV(): void {
-		const fileKey = this.applicantData.job_seeker_cv;
+		const fileKey =
+			this.applicantData.job_seeker_cv || this.applicantData.jobseeker.cvs.find(cv => cv.default)?.file;
 		const fullNamePipe = new FullNamePipe();
 		const fileName = `${fullNamePipe.transform(this.applicantData.jobseeker)}_cv`;
 		if (!fileKey) {
@@ -362,7 +363,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			return;
 		}
 		this.filesService.getFile(fileKey).subscribe(data => {
-			downloadFile(fileName, data);
+			downloadFile(fileName + '.' + fileKey.split('.')[1], data);
 		});
 	}
 }

@@ -2,7 +2,10 @@
 	<div class="d-flex justify-content-end page-head px-3 py-2">
 		<!-- <hyr-form-input [input]="selectApplicant" [form]="formGroup"></hyr-form-input> -->
 		<div class="d-flex flex-row align-items-center">
-			<!-- <hyr-applicant-actions-list [actions]="actions"></hyr-applicant-actions-list> -->
+			<hyr-applicant-actions-list
+				[applicantData]="fakeApplicant"
+				[actions]="actions"
+			></hyr-applicant-actions-list>
 		</div>
 	</div>
 

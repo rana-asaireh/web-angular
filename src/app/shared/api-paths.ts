@@ -275,7 +275,7 @@ export const apiPaths = {
 		getWebsiteSettings: environment.apiPath + '/website-settings',
 	},
 	candidate_search: {
-		get: `${environment.apiPath}/candidate-search/`,
+		get: `${environment.apiPath}/candidate-search`,
 	},
 	timezones: `${environment.apiPath}/timezones`,
 };

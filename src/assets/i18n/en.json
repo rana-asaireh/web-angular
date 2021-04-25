@@ -1113,6 +1113,7 @@
         "no_shared_profiles": "You have no shared profiles"
 	},
     "candidate_search" : {
-        "all_candidates": "All candidates"
+        "all_candidates": "All candidates",
+        "search_by": "Search by Reference ID, Mobile ..."
     }
 }
