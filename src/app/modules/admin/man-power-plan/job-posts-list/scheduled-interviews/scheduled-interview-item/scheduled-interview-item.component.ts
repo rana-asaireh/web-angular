@@ -2,8 +2,10 @@ import { DatePipe } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { DAYS_OF_WEEK, INTERVIEW_TIME_TYPE } from '@shared/constants';
+import { EvaluationForm } from '@shared/models/evaluation-forms.model';
 import { InterviewGETModel, Slot } from '@shared/models/interview.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
+import { EvaluationFormService } from 'src/app/modules/admin/evaluation-form/service/evaluation-form.service';
 
 @Component({
 	selector: 'hyr-scheduled-interview-item',
@@ -18,7 +20,13 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	interviewDate!: Date;
 	canFillEvaluation = false;
 	daysUntilInterview = 0;
-	constructor(private datePipe: DatePipe, private translate: TranslateService) {}
+	evaluationForm: EvaluationForm | undefined;
+
+	constructor(
+		private datePipe: DatePipe,
+		private translate: TranslateService,
+		private evaluationFormService: EvaluationFormService,
+	) {}
 
 	ngOnInit(): void {
 		this.formatInterviewerStr();
@@ -74,9 +82,16 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		if (this.interviewDate < now && !this.interview.evaluation) {
 			// if interview time passed and evaluation form not filled allow filling evaluation form
 			this.canFillEvaluation = true;
+			this.loadEvaluationForm(this.interview.interview.details.evaluation_form);
 		} else if (this.interviewDate >= now) {
 			// if interview time hasn't passed yet set number of days until interview
 			this.daysUntilInterview = this.getDifferenceInDays(this.interviewDate, now);
 		}
+	}
+
+	loadEvaluationForm(id: string): void {
+		this.evaluationFormService.getItem(id).subscribe(data => {
+			this.evaluationForm = data;
+		});
 	}
 }
