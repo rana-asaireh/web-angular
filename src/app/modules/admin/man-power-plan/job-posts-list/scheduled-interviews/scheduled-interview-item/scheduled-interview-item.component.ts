@@ -17,11 +17,20 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	interviewTimeStr = '';
 	interviewDate!: Date;
 	canFillEvaluation = false;
+	daysUntilInterview = 0;
 	constructor(private datePipe: DatePipe, private translate: TranslateService) {}
 
 	ngOnInit(): void {
 		this.formatInterviewerStr();
 		this.getInterviewTime();
+	}
+
+	getDifferenceInDays(date1: any, date2: any): number {
+		const _MS_PER_DAY = 1000 * 60 * 60 * 24;
+		// discard the time and time-zone information.
+		const utc1 = Date.UTC(date1.getFullYear(), date1.getMonth(), date1.getDate());
+		const utc2 = Date.UTC(date2.getFullYear(), date2.getMonth(), date2.getDate());
+		return Math.floor(Math.abs(utc2 - utc1) / _MS_PER_DAY);
 	}
 
 	formatInterviewerStr(): void {
@@ -61,9 +70,13 @@ export class ScheduledInterviewItemComponent implements OnInit {
 				this.interviewDate = new Date(selectedSlot.time);
 			}
 		}
-		if (this.interviewDate < new Date() && !this.interview.evaluation) {
+		const now = new Date();
+		if (this.interviewDate < now && !this.interview.evaluation) {
 			// if interview time passed and evaluation form not filled allow filling evaluation form
 			this.canFillEvaluation = true;
+		} else if (this.interviewDate >= now) {
+			// if interview time hasn't passed yet set number of days until interview
+			this.daysUntilInterview = this.getDifferenceInDays(this.interviewDate, now);
 		}
 	}
 }

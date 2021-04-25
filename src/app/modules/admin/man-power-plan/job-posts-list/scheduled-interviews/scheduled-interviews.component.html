@@ -8,6 +8,9 @@
 			(filterChanged)="filterChanged($event)"
 		></hyr-left-side-filter>
 	</div>
+	<div class="col-md-8 col-lg-9 d-flex justify-content-center align-items-center" *ngIf="noResultsFound">
+		<hyr-no-results-found [noResultsFound]="noResultsFound"></hyr-no-results-found>
+	</div>
 	<div class="col-md-8 col-lg-9">
 		<div class="mt-2" *ngFor="let interview of interviewList">
 			<hyr-scheduled-interview-item [interview]="interview"></hyr-scheduled-interview-item>

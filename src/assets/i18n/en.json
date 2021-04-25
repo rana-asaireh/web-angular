@@ -1118,6 +1118,8 @@
 		"today": "Today",
 		"this_week": "This Week",
 		"completed": "Completed",
-		"fill_evaluation": "Fill Evaluation"
+		"fill_evaluation": "Fill Evaluation",
+		"min": "Min",
+		"in_number_of_days": "In {{days}} days"
 	}
 }

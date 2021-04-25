@@ -10,9 +10,12 @@
 			<label class="fs-14 font-weight-bold text-success" *ngIf="interview.evaluation">{{
 				'talent_acquisition.completed' | translate
 			}}</label>
-			<label class="fs-14 font-weight-bold text-warning" *ngIf="!interview.evaluation">{{
-				'talent_acquisition.pending' | translate
-			}}</label>
+			<label class="fs-14 font-weight-bold text-warning" *ngIf="!interview.evaluation"
+				>{{ 'talent_acquisition.pending' | translate }}
+			</label>
+			<span class="fs-14" *ngIf="daysUntilInterview"
+				>({{ 'talent_acquisition.in_number_of_days' | translate: { days: daysUntilInterview } }})</span
+			>
 			<hyr-button
 				*ngIf="interview.evaluation"
 				label="talent_acquisition.view_evaluation_form"
@@ -42,7 +45,7 @@
 				</div>
 				<div class="d-flex">
 					<div class="col-lg-4">{{ 'talent_acquisition.duration' | translate }}:</div>
-					<span>{{ interview.interview.details.duration }}</span>
+					<span>{{ interview.interview.details.duration }} {{ 'talent_acquisition.min' | translate }}</span>
 				</div>
 				<div class="d-flex">
 					<div class="col-lg-4">{{ 'talent_acquisition.type' | translate }}:</div>

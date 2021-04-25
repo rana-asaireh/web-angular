@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FilterAccordionSection } from '@shared/models/filterAccordionSection.model';
 import { combineLatest, of } from 'rxjs';
 import { catchError } from 'rxjs/operators';
@@ -23,18 +23,23 @@ export class ScheduledInterviewsComponent implements OnInit {
 	filterSections: FilterAccordionSection[] = [];
 	searchTerm = '';
 	interviewList: InterviewGETModel[] = [];
-	@Output() filter: EventEmitter<any> = new EventEmitter();
+	noResultsFound = false;
 
 	ngOnInit(): void {
 		this.loadFiltersData();
-		this.loadInterviews();
+		this.loadInterviews([]);
 	}
 
-	loadInterviews(): void {
-		this.talentAcquisitionService.getInterviews().subscribe((data: any) => {
+	loadInterviews(filters: string[]): void {
+		this.talentAcquisitionService.getInterviews(filters).subscribe((data: any) => {
 			this.interviewList = data.filter((interview: any) => {
 				return interview.interview.details.response && interview.interview.details.response.accepted;
 			});
+			if (!this.interviewList.length) {
+				this.noResultsFound = true;
+			} else {
+				this.noResultsFound = false;
+			}
 		});
 	}
 
@@ -94,11 +99,19 @@ export class ScheduledInterviewsComponent implements OnInit {
 	}
 
 	filterChanged(data: { section: FilterAccordionSection; formGroupValue: any }): void {
-		this.filterFormSubmitted(data.formGroupValue);
+		const filters: string[] = [];
+		const value = data.formGroupValue.filter_by;
+		for (const filter of Object.keys(value)) {
+			if (value[filter] && filter !== 'selectAllfilter_by') {
+				filters.push(filter);
+			}
+		}
+		this.loadInterviews(filters);
+		// this.filterFormSubmitted(data.formGroupValue);
 	}
 
 	filterFormSubmitted(formGroupValue: any): void {
-		this.filter.emit(formGroupValue);
+		console.log(formGroupValue);
 	}
 
 	getSectionChildren(list: any): any {

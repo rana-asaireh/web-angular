@@ -78,7 +78,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	loadInterviews(application: Applicant): Observable<InterviewGETModel> {
-		return this.talentAcquisitionService.getInterviews(application._id);
+		return this.talentAcquisitionService.getInterviews([], application._id);
 	}
 
 	moveToUnsuccessful(): void {
