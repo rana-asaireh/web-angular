@@ -29,7 +29,6 @@ export class CandidateCardComponent implements OnInit {
 	actions = [
 		'rate_applicant',
 		'add_to_folder',
-		'short_to_job',
 		'show_applicant_cv',
 		'add_tag',
 		'profile_video',
