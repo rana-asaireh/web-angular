@@ -136,4 +136,7 @@ export class StageFormComponent implements OnInit {
 			() => {},
 		);
 	}
+
+	editCategory(): void {}
+	deleteCategory(): void {}
 }

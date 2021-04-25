@@ -53,7 +53,4 @@ export class StageActionCategoryFormComponent implements OnInit {
 			this.modal.close(this.form.value);
 		}
 	}
-
-	editCategory(): void {}
-	deleteCategory(): void {}
 }
