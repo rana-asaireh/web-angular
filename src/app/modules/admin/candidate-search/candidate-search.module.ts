@@ -5,9 +5,11 @@ import { CommonModule } from '@angular/common';
 
 import { CandidateSearchRoutingModule } from './candidate-search-routing.module';
 import { CandidatesListComponent } from './candidates-list/candidates-list.component';
+import { CandidateProfileComponent } from './candidate-profile/candidate-profile.component';
+import { JobSeekerModule } from '../../job-seeker/job-seeker.module';
 
 @NgModule({
-	declarations: [CandidatesListComponent],
-	imports: [CommonModule, SharedModule, CandidateSearchRoutingModule, TalentAcquisitionModule],
+	declarations: [CandidatesListComponent, CandidateProfileComponent],
+	imports: [CommonModule, SharedModule, CandidateSearchRoutingModule, TalentAcquisitionModule, JobSeekerModule],
 })
 export class CandidateSearchModule {}

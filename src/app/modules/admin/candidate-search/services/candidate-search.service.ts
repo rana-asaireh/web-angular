@@ -2,6 +2,7 @@ import { Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
+import { map } from 'rxjs/operators';
 
 @Injectable({
 	providedIn: 'root',
@@ -15,5 +16,13 @@ export class CandidateSearchService {
 
 	getSiteSettings(): Observable<any> {
 		return this.http.get(apiPaths.settings.getWebsiteSettings);
+	}
+
+	profile(id = ''): Observable<any> {
+		return this.http.get(`${apiPaths.jobSeeker.profile}${id}`).pipe(
+			map((result: any) => {
+				return result;
+			}),
+		);
 	}
 }

@@ -6,7 +6,7 @@
 				[icon]="item.icon"
 				[disabled]="!item.isAllowed"
 				classes="primary-border px-1 fs-16 btn-sm"
-				(clicked)="showModal(item)"
+				(clicked)="item.type != 'redirect' ? showModal(item) : item.function()"
 				[ngbTooltip]="item.title | translate"
 			></hyr-button>
 		</div>

@@ -1,5 +1,5 @@
-<div class="card light-shadow h-100" *ngIf="sectionExisted && fields">
-	<div class="card-header d-flex justify-content-between">
+<div class="card light-shadow {{ fullHeight ? 'h-100' : '' }}" *ngIf="sectionExisted && fields">
+	<div class="card-header d-flex justify-content-between" *ngIf="fullHeight">
 		<span class="font-weight-bold">{{ 'job_seeker.general_information' | translate }}</span>
 		<hyr-button
 			type="button"

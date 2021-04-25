@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { PermissionsService } from '../../../services/permissions.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -27,6 +28,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
 		private filesService: FilesService,
+		private router: Router,
 	) {}
 	@Output() tagsAdded = new EventEmitter<any>();
 	@ViewChild('videoModal') videoModal: any;
@@ -51,6 +53,16 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 
 	ngAfterViewInit(): void {
 		this.actionsList = [
+			{
+				key: 'show_profile',
+				icon: 'person',
+				type: 'redirect',
+				action: () => {
+					this.router.navigate([`/admin/candidate-search/profile/${this.applicantData?.jobseeker?._id}`]);
+				},
+				title: 'candidate_search.show_profile',
+				isAllowed: this.permissionsService.isAllowedAction(),
+			},
 			{
 				key: 'profile_video',
 				icon: 'videocam',

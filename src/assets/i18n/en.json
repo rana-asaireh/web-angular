@@ -1114,6 +1114,8 @@
 	},
     "candidate_search" : {
         "all_candidates": "All candidates",
-        "search_by": "Search by Reference ID, Mobile ..."
+        "search_by": "Search by Reference ID, Mobile ...",
+        "show_profile": "Show profile",
+        "details": "candidate details"
     }
 }

@@ -13,7 +13,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 export class CandidateCardComponent implements OnInit {
 	@Input() profile!: JobSeeker;
 	// TODO: allow job seeker actions list
-	@Input() fakeApplicant!: Applicant;
+	fakeApplicant!: Applicant;
 	@Input() currency!: string;
 
 	currentExperience: WorkExperience | undefined;
@@ -29,6 +29,7 @@ export class CandidateCardComponent implements OnInit {
 	actions = [
 		'rate_applicant',
 		'add_to_folder',
+		'show_profile',
 		'show_applicant_cv',
 		'add_tag',
 		'profile_video',
@@ -47,11 +48,15 @@ export class CandidateCardComponent implements OnInit {
 	}
 
 	generateFakeApplicant(): void {
-		this.fakeApplicant._id = this.profile?._id;
-		this.fakeApplicant.createdAt = this.profile?.createdAt;
-		this.fakeApplicant.updatedAt = this.profile?.updatedAt;
-		this.fakeApplicant.__v = this.profile?.__v;
-		this.fakeApplicant.jobseeker = this.profile;
+		// @ts-ignore: Unreachable code error
+		this.fakeApplicant = {
+			_id: this.profile?._id,
+			createdAt: this.profile?.createdAt,
+			updatedAt: this.profile?.updatedAt,
+			__v: this.profile?.__v,
+			jobseeker: this.profile,
+			deleted: this.profile.deleted,
+		};
 	}
 	getProfileImage(): void {
 		if (this.profile?.profile_picture) {

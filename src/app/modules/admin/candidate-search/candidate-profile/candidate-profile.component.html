@@ -1,0 +1,41 @@
+<div class="d-flex flex-column flex-wrap flex-md-row mt-3 text-capitalize" *ngIf="profile">
+	<div class="col-12">
+		<span class="font-weight-bold text-dark fs-20 mb-4">{{ 'candidate_search.details' | translate }}</span>
+	</div>
+	<div class="col-12 col-lg-4 col-xl-3 p-0 fs-14">
+		<div class="d-flex page-head px-3 py-2">
+			<!-- <hyr-form-input [input]="selectApplicant" [form]="formGroup"></hyr-form-input> -->
+			<div class="d-flex flex-row align-items-center">
+				<hyr-applicant-actions-list
+					*ngIf="fakeApplicant"
+					[applicantData]="fakeApplicant"
+					[actions]="actions"
+				></hyr-applicant-actions-list>
+			</div>
+		</div>
+		<hyr-general-information [fields]="profile" [editable]="false" [fullHeight]="false"></hyr-general-information>
+		<hyr-skills [fields]="profile" [editable]="false"></hyr-skills>
+	</div>
+	<div class="col-12 col-lg-8 col-xl-9 p-0 px-lg-3">
+		<div>
+			<div>
+				<hyr-professional-information [fields]="profile" [editable]="false"></hyr-professional-information>
+			</div>
+			<div>
+				<hyr-personal-information [fields]="profile" [editable]="false"></hyr-personal-information>
+			</div>
+			<div>
+				<hyr-work-experience [fields]="profile" [editable]="false"></hyr-work-experience>
+			</div>
+			<div>
+				<hyr-summary [fields]="profile" [editable]="false"></hyr-summary>
+			</div>
+			<div>
+				<hyr-education [fields]="profile" [editable]="false"></hyr-education>
+			</div>
+			<div>
+				<hyr-certificates [fields]="profile" [editable]="false"></hyr-certificates>
+			</div>
+		</div>
+	</div>
+</div>

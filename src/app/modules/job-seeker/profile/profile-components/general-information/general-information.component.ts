@@ -1,6 +1,6 @@
 import { GeneralInformationModalComponent } from './general-information-modal/general-information-modal.component';
 import { ProfileBaseComponent } from '../profile-base/profile-base.component';
-import { Component, OnInit, OnChanges } from '@angular/core';
+import { Component, OnInit, OnChanges, Input } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { WorkExperience } from '@shared/models/profile.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -34,6 +34,7 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 	};
 	currentWorkExperience: WorkExperience | undefined;
 	profileImage: any;
+	@Input() fullHeight = true;
 
 	constructor(private sanitizer: DomSanitizer, modalService: NgbModal, private filesService: FilesService) {
 		super(modalService);
