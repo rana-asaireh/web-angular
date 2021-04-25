@@ -28,7 +28,7 @@ export class TalentAcquisitionService {
 	 * @return Observable
 	 */
 	getStagesList(jobId: string): Observable<Stage[]> {
-		return this.http.get(`${apiPaths.admin.talentAcquisition.stagesList}?id=${jobId}`).pipe(
+		return this.http.get(`${apiPaths.admin.stagesBuilder.stagesList}?id=${jobId}`).pipe(
 			map((stages: any) => {
 				let totalCount = 0;
 				// always add new static stage at the beginning applications

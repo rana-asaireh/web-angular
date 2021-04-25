@@ -3,9 +3,10 @@ import { Router } from '@angular/router';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { ADMIN_ROLES, getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
 import { Stage, StagesList } from '@shared/models/stages.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 // import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { DndDropEvent, DropEffect } from 'ngx-drag-drop';
@@ -37,6 +38,7 @@ export class StagesBuilderListComponent implements OnInit {
 		private modalService: NgbModal,
 		private translate: TranslateService,
 		private toastService: ToastService,
+		private currentUserService: CurrentUserService,
 		private router: Router,
 	) {}
 
@@ -46,10 +48,10 @@ export class StagesBuilderListComponent implements OnInit {
 	}
 
 	initRoles(): void {
-		// TODO: remove test code
-		this.canCreate = true; // this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_CREATE);
-		this.canUpdate = true; // this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_UPDATE);
-		this.canDelete = true; // this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_DELETE);
+		// TODO: use the new permissions
+		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_STAGES_CONTROL);
+		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_STAGES_CONTROL);
+		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_STAGES_CONTROL);
 	}
 
 	submitSearch({ query, filter }: any): void {
@@ -68,7 +70,8 @@ export class StagesBuilderListComponent implements OnInit {
 			})
 			.subscribe(
 				(res: StagesList) => {
-					this.list = res;
+					// TODO: backend should return it paginated
+					this.list = { docs: res };
 					this.setPagination(res.page, res.totalDocs, res.limit);
 				},
 				() => {},

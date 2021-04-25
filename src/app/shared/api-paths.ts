@@ -193,7 +193,6 @@ export const apiPaths = {
 			downloadTemplate: `${environment.apiPath}/internal-benchmark/download-template`,
 		},
 		talentAcquisition: {
-			stagesList: `${environment.apiPath}/application-stages`,
 			foldersList: `${environment.apiPath}/folders`,
 			createFolder: `${environment.apiPath}/folders`,
 			deleteFolder: `${environment.apiPath}/folders/{id}`,
@@ -237,6 +236,15 @@ export const apiPaths = {
 			action: `${environment.apiPath}/job-post/{id}/action/{action}`,
 			getAdminById: `${environment.apiPath}/admins/{id}`,
 		},
+		stagesBuilder: {
+			// TODO: update to the right paths
+			stagesList: `${environment.apiPath}/application-stages`,
+			stagesDetails: `${environment.apiPath}/application-stages/{id}`,
+			create: environment.apiPath + '/application-stages/',
+			update: environment.apiPath + '/application-stages/{id}',
+			delete: environment.apiPath + '/stages-list/',
+			getActions: environment.apiPath + '/application-stages/actions',
+		},
 	},
 	jobSeeker: {
 		getCompleteSignupSchema: environment.apiPath + '/job-seeker-registration-from/main',
@@ -275,12 +283,4 @@ export const apiPaths = {
 		getWebsiteSettings: environment.apiPath + '/website-settings',
 	},
 	timezones: `${environment.apiPath}/timezones`,
-	stagesBuilder: {
-		// TODO: update to the right paths
-		list: environment.apiPath + '/stages-list/',
-		create: environment.apiPath + '/stages-list/',
-		update: environment.apiPath + '/stages-list/',
-		delete: environment.apiPath + '/stages-list/',
-		getActions: environment.apiPath + '/stages-list/',
-	},
 };

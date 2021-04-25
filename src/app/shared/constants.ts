@@ -109,10 +109,7 @@ export const ADMIN_ROLES = {
 	JOB_POST_UPDATE: 'jobPost_update',
 	JOB_POST_DELETE: 'jobPost_delete',
 	PERMISSIONS_LIST: 'permissions_list',
-	STAGES_LIST: 'stages_list',
-	STAGE_CREATE: 'stage_create',
-	STAGE_UPDATE: 'stage_update',
-	STAGE_DELETE: 'stage_delete',
+	JOB_APPLICATION_STAGES_CONTROL: 'jobApplication_stages_control',
 };
 
 export function getPaginationInitials(): Pagination {

@@ -1,14 +1,19 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
-import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { ACTIONS } from '@shared/constants';
+import { Action } from '@shared/models/stage';
+import { Stage } from '@shared/models/stage.model';
 import { StageAction } from '@shared/models/stages.model';
+import { combineLatest, Observable } from 'rxjs';
 import { StagesBuilderService } from '../stages-builder.service';
+import { StageActionCategoryFormComponent } from './stage-action-category-form/stage-action-category-form.component';
 
 @Component({
 	selector: 'hyr-stage-form',
@@ -18,8 +23,8 @@ import { StagesBuilderService } from '../stages-builder.service';
 export class StageFormComponent implements OnInit {
 	id = '';
 	form: FormGroup | null = null;
-	stageName: InputBase<string> = new TextBox({
-		key: 'stageName',
+	name: InputBase<string> = new TextBox({
+		key: 'name',
 		label: 'settings.stages_builder.stage_name',
 		placeholder: 'settings.stages_builder.enter_stage_name',
 		validation: {
@@ -37,67 +42,98 @@ export class StageFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	});
-	associatedAccess: InputBase<string> = new Dropdown({
+	associatedAction: InputBase<string> = new Dropdown({
 		key: 'associatedAccess',
 		label: 'settings.stages_builder.associated_access',
 		options: [],
 		validation: { required: true },
 	});
-	stageType: InputBase<string | boolean> = new Radio({
+	finalStage: InputBase<boolean> = new Checkbox({
 		key: 'stageType',
-		value: false,
-		label: 'settings.stages_builder.',
+		label: 'settings.stages_builder.final_stage',
+		placeholder: '',
+		validation: {
+			required: true,
+		},
 		config: {
 			hideTopLabel: true,
-			values: [
-				{ value: true, label: 'normal_stage' },
-				{ value: false, label: 'final_stage' },
-			],
 		},
-		validation: { required: true },
 	});
+	selectedAction: Action | null = null;
+	ACTIONS = ACTIONS;
+	categories: any[] = [];
+	associatedActionsList: Action[] = [];
+	// TODO: remove test code
+	canEditCategory = true;
+	canDeleteCategory = true;
 
 	constructor(
 		private route: ActivatedRoute,
 		private router: Router,
 		private inputsGeneratorService: InputsGeneratorService,
 		private stagesBuilderService: StagesBuilderService,
+		private modalService: NgbModal,
 	) {}
 
 	ngOnInit(): void {
-		this.route.queryParams.subscribe(params => {
-			this.id = params.id;
+		this.route.paramMap.subscribe(params => {
+			this.id = params.get('id') || '';
+			// load stage data
+			combineLatest([this.loadStageInfo(this.id), this.loadActions()]).subscribe(([stageDetails, actions]) => {
+				this.associatedActionsList = actions;
+				this.associatedAction.options?.splice(
+					0,
+					this.associatedAction.options.length,
+					...actions.map((action: StageAction, index: number) => {
+						return {
+							id: index,
+							value: action.name,
+							key: action._id,
+						};
+					}),
+				);
+				this.form?.patchValue({
+					name: stageDetails.name,
+				});
+			});
 		});
 		this.buildForm();
-		this.loadActions();
+	}
+
+	loadStageInfo(id: string): Observable<Stage> {
+		return this.stagesBuilderService.getStageDetails(id);
 	}
 
 	buildForm(): void {
 		this.form = this.inputsGeneratorService.generateFormGroup([
-			this.stageName,
+			this.name,
 			this.canBeSkipped,
-			this.associatedAccess,
-			this.stageType,
+			this.associatedAction,
+			this.finalStage,
 		]);
 	}
 
-	loadActions(): void {
-		this.stagesBuilderService.loadActions().subscribe((actions: { docs: StageAction[] }) => {
-			this.associatedAccess.options?.splice(
-				0,
-				this.associatedAccess.options.length,
-				...actions.docs.map((action, index) => {
-					return {
-						id: index,
-						value: action.name,
-						key: action._id,
-					};
-				}),
-			);
-		});
+	loadActions(): Observable<StageAction[]> {
+		return this.stagesBuilderService.loadActions();
 	}
 
 	back(): void {
 		this.router.navigate(['admin/stages-builder']);
+	}
+
+	associatedActionDropdownChanged(event: any): void {
+		this.selectedAction = this.associatedActionsList.find(action => action._id === event.id) || null;
+	}
+
+	openAddNewCategoryPopup(): void {
+		const modalReference = this.modalService.open(StageActionCategoryFormComponent, {
+			size: 'lg',
+		});
+		modalReference.result.then(
+			category => {
+				this.categories.push(category);
+			},
+			() => {},
+		);
 	}
 }

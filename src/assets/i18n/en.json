@@ -430,7 +430,15 @@
 			"can_be_skipped": "Can be skipped",
 			"associated_access": "Associated access",
 			"normal_stage": "Normal stage",
-			"final_stage": "Final stage"
+			"final_stage": "Final stage",
+			"drag_tip": "Make Order Using Click Hold And Move",
+			"add_new_category": "Add new category",
+			"Project location": "Project location",
+			"project_location": "Project location",
+			"candidate_nationality": "Candidate nationality",
+			"cancel": "Cancel",
+			"category_name": "Category name",
+			"enter_category_name": "Enter category name"
 		}
 	},
 	"job_seeker": {

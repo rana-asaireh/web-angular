@@ -8,7 +8,7 @@ import { StagesBuilderListComponent } from './stages-builder-list/stages-builder
 const routes: Routes = [
 	{ path: '', component: StagesBuilderListComponent, canActivate: [ListGuard] },
 	{ path: 'create', component: StageFormComponent, canActivate: [EditGuard] },
-	{ path: 'edit/:id', component: StageFormComponent, canActivate: [EditGuard] },
+	{ path: 'update/:id', component: StageFormComponent, canActivate: [EditGuard] },
 ];
 
 @NgModule({

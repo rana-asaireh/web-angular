@@ -14,15 +14,19 @@ export class StagesBuilderService {
 
 	getList(options: FilterOptions): Observable<StagesList> {
 		return this.http.get<StagesList>(
-			`${apiPaths.stagesBuilder.list}&page=${options?.page || '1'}
+			`${apiPaths.admin.stagesBuilder.stagesList}?page=${options?.page || '1'}
 			${options.name ? '&name=' + encodeURIComponent(options.name) : ''}
 			${options.status ? '&status=' + encodeURIComponent(options.status) : ''}
 			${options.sortBy ? '&sort=' + encodeURIComponent(options.sortBy) : ''}`,
 		);
 	}
 
+	getStageDetails(id: string): Observable<Stage> {
+		return this.http.get<Stage>(`${apiPaths.admin.stagesBuilder.stagesDetails.replace('{id}', id)}`);
+	}
+
 	createItem(body: any, order: number): Observable<any> {
-		return this.http.post(`${apiPaths.stagesBuilder.create}`, {
+		return this.http.post(`${apiPaths.admin.stagesBuilder.create}`, {
 			...body,
 			order,
 		});
@@ -31,14 +35,14 @@ export class StagesBuilderService {
 		const saveObject = {
 			...item,
 		};
-		return this.http.put(`${apiPaths.stagesBuilder.update.replace('{id}', id)}`, saveObject);
+		return this.http.put(`${apiPaths.admin.stagesBuilder.update.replace('{id}', id)}`, saveObject);
 	}
 
 	deleteItem(id: string, restore?: boolean): Observable<any> {
-		return this.http.delete(`${apiPaths.stagesBuilder.delete.replace('{id}', id)}&_restore=${restore}`);
+		return this.http.delete(`${apiPaths.admin.stagesBuilder.delete.replace('{id}', id)}&_restore=${restore}`);
 	}
 
 	loadActions(): Observable<any> {
-		return this.http.get(`${apiPaths.stagesBuilder.getActions}`);
+		return this.http.get(`${apiPaths.admin.stagesBuilder.getActions}`);
 	}
 }
