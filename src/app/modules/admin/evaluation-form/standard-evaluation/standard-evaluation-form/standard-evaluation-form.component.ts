@@ -12,7 +12,8 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 })
 export class StandardEvaluationFormComponent implements OnInit {
 	@Input() categories: any;
-	form: FormGroup = new FormGroup({});
+	@Input() form: FormGroup = new FormGroup({});
+	@Input() isPreview = true;
 	categoryFormGroups: FormGroup[] = [];
 	generalComments: InputBase<string> = new TextArea({
 		key: 'general_comments',
@@ -34,7 +35,11 @@ export class StandardEvaluationFormComponent implements OnInit {
 			for (const category of this.categories) {
 				const catFormGroup = new FormGroup({});
 				this.categoryFormGroups.push(catFormGroup);
-				this.form.addControl(category.name, catFormGroup);
+				if (this.isPreview) {
+					this.form.addControl(category.name, catFormGroup);
+				} else {
+					this.form.addControl(category._id, catFormGroup);
+				}
 			}
 		}
 	}

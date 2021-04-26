@@ -8,3 +8,26 @@ export interface EvaluationForm {
 	name: string;
 	deleted?: boolean;
 }
+
+export interface Criterion {
+	_id: string;
+	display_name: string;
+	weight: number;
+}
+
+export interface Category {
+	_id: string;
+	name: string;
+	criteria: Criterion[];
+	weight: number;
+}
+
+export interface EvaluationFormGetModel {
+	deleted: boolean;
+	_id: string;
+	name: string;
+	categories: Category[];
+	__v: number;
+	createdAt: Date;
+	updatedAt: Date;
+}

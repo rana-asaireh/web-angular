@@ -1,11 +1,14 @@
 import { DatePipe } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
+import { FormGroup } from '@angular/forms';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { DAYS_OF_WEEK, INTERVIEW_TIME_TYPE } from '@shared/constants';
-import { EvaluationForm } from '@shared/models/evaluation-forms.model';
+import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
 import { InterviewGETModel, Slot } from '@shared/models/interview.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { EvaluationFormService } from 'src/app/modules/admin/evaluation-form/service/evaluation-form.service';
+import { StandardEvaluationFormComponent } from 'src/app/modules/admin/evaluation-form/standard-evaluation/standard-evaluation-form/standard-evaluation-form.component';
 
 @Component({
 	selector: 'hyr-scheduled-interview-item',
@@ -20,12 +23,14 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	interviewDate!: Date;
 	canFillEvaluation = false;
 	daysUntilInterview = 0;
-	evaluationForm: EvaluationForm | undefined;
+	evaluationForm: EvaluationFormGetModel | undefined;
+	form: FormGroup = new FormGroup({});
 
 	constructor(
 		private datePipe: DatePipe,
 		private translate: TranslateService,
 		private evaluationFormService: EvaluationFormService,
+		public modalService: NgbModal,
 	) {}
 
 	ngOnInit(): void {
@@ -93,5 +98,21 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		this.evaluationFormService.getItem(id).subscribe(data => {
 			this.evaluationForm = data;
 		});
+	}
+
+	openEvaluationFormModal(): void {
+		const modal = this.modalService.open(StandardEvaluationFormComponent, { size: 'xl' });
+		modal.componentInstance.categories = this.evaluationForm?.categories;
+		modal.componentInstance.form = this.form;
+		modal.componentInstance.isPreview = false;
+		modal.result
+			.then(
+				() => {
+					// submit evaluation form
+				},
+				() => {},
+			)
+			.catch(() => {})
+			.finally();
 	}
 }

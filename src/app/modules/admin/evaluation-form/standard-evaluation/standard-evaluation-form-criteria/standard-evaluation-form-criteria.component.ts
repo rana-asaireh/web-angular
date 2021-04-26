@@ -12,6 +12,7 @@ import { FormGroup } from '@angular/forms';
 export class StandardEvaluationFormCriteriaComponent implements OnInit {
 	@Input() criteria: any;
 	@Input() form: FormGroup = new FormGroup({});
+	@Input() isPreview = true;
 	criteriaValue!: InputBase<string | boolean>;
 
 	constructor(private inputsGeneratorService: InputsGeneratorService) {}
@@ -21,8 +22,14 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 	}
 
 	addCriteriaValueToForm(): void {
+		let inputKey = '';
+		if (this.isPreview) {
+			inputKey = this.criteria.display_name;
+		} else {
+			inputKey = this.criteria._id;
+		}
 		this.criteriaValue = new Radio({
-			key: this.criteria.display_name,
+			key: inputKey,
 			value: false,
 			label: '',
 			config: {
@@ -37,9 +44,6 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 			},
 			validation: { required: true },
 		});
-		this.form.addControl(
-			this.criteria.display_name,
-			this.inputsGeneratorService.generateFormControl(this.criteriaValue),
-		);
+		this.form.addControl(inputKey, this.inputsGeneratorService.generateFormControl(this.criteriaValue));
 	}
 }

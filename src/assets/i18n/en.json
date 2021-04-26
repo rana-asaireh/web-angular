@@ -279,7 +279,8 @@
 			"back": "Back",
 			"comments": "Comments",
 			"general_comments": "General Comments",
-			"evaluation_form_preview": "Evaluation Form Preview"
+			"evaluation_form_preview": "Evaluation Form Preview",
+			"submit": "Submit"
 		},
 		"org_structure": {
 			"select_type_of_org": "Select Type Of Organization",
