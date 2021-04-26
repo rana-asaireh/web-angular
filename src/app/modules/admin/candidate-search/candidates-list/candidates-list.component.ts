@@ -4,6 +4,7 @@ import { CandidateSearchService } from '../services/candidate-search.service';
 import { Pagination } from '@shared/models/pagination.model';
 import { getPaginationInitials } from '@shared/constants';
 import { JobSeekers } from '@shared/models/applicant';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-candidates-list',
@@ -15,10 +16,13 @@ export class CandidatesListComponent implements OnInit {
 	currency = '';
 	pagination: Pagination = getPaginationInitials();
 	searchQuery = '';
-	constructor(private candidateSearchService: CandidateSearchService) {}
+	constructor(
+		private candidateSearchService: CandidateSearchService,
+		private websiteSettingsService: WebsiteSettingsService,
+	) {}
 
 	ngOnInit(): void {
-		this.candidateSearchService.getSiteSettings().subscribe((settings: WebsiteSettings) => {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.currency = settings.default_currency;
 		});
 	}

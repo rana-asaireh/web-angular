@@ -14,10 +14,6 @@ export class CandidateSearchService {
 		return this.http.get(apiPaths.candidate_search.get + '?page=' + page + '&' + (params || ''));
 	}
 
-	getSiteSettings(): Observable<any> {
-		return this.http.get(apiPaths.settings.getWebsiteSettings);
-	}
-
 	profile(id = ''): Observable<any> {
 		return this.http.get(`${apiPaths.jobSeeker.profile}${id}`).pipe(
 			map((result: any) => {
