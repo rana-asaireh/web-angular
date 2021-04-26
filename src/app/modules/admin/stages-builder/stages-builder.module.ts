@@ -8,6 +8,7 @@ import { StageFormComponent } from './stage-form/stage-form.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { StageActionCategoryFormComponent } from './stage-form/stage-action-category-form/stage-action-category-form.component';
 import { StageActionCategoryItemFormComponent } from './stage-form/stage-action-category-item-form/stage-action-category-item-form.component';
+import { StageChecklistItemFormComponent } from './stage-form/stage-checklist-item-form/stage-checklist-item-form.component';
 
 @NgModule({
 	declarations: [
@@ -15,6 +16,7 @@ import { StageActionCategoryItemFormComponent } from './stage-form/stage-action-
 		StageFormComponent,
 		StageActionCategoryFormComponent,
 		StageActionCategoryItemFormComponent,
+		StageChecklistItemFormComponent,
 	],
 	imports: [CommonModule, StagesBuilderRoutingModule, SharedModule, DndModule, ReactiveFormsModule],
 })
