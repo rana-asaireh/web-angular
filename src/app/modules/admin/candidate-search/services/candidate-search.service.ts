@@ -11,7 +11,7 @@ export class CandidateSearchService {
 	constructor(private http: HttpClient) {}
 
 	get(params = '', page = 1): Observable<any> {
-		return this.http.get(apiPaths.candidate_search.get + '?page=' + page + (params || ''));
+		return this.http.get(apiPaths.candidate_search.get + '?page=' + page + '&' + (params || ''));
 	}
 
 	getSiteSettings(): Observable<any> {

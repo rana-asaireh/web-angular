@@ -9,25 +9,34 @@ export class JobApplicantLookingStatusComponent implements OnInit {
 	// 1 => Not Looking But Open
 	// 3 => Casually Looking
 	// 5 => Actively Looking
-	@Input() status = 5;
+	@Input() loginDate!: any;
 	label = '';
 	classesArr = ['bg-body', 'bg-body', 'bg-body', 'bg-body', 'bg-body'];
 	classText = '';
+	status = 0;
 	constructor() {}
 
 	ngOnInit(): void {
-		if (this.status < 3) {
-			this.label = 'talent_acquisition.not_looking_but_open';
-			this.classText = 'text-danger';
-			this.setClassesArr('bg-danger');
-		} else if (this.status <= 5) {
-			this.label = 'talent_acquisition.casually_looking';
-			this.classText = 'text-warning';
-			this.setClassesArr('bg-warning');
-		} else {
-			this.label = 'talent_acquisition.actively_looking';
-			this.classText = 'text-success';
-			this.setClassesArr('bg-success');
+		if (this.loginDate) {
+			const currentTime: any = new Date().getTime();
+			const loginDate = new Date(this.loginDate).getTime();
+			const timeDiff = (currentTime - loginDate) / (1000 * 3600 * 24);
+			if (timeDiff > 90) {
+				this.label = 'talent_acquisition.not_looking_but_open';
+				this.classText = 'text-danger';
+				this.status = 1;
+				this.setClassesArr('bg-danger');
+			} else if (timeDiff > 30) {
+				this.label = 'talent_acquisition.casually_looking';
+				this.classText = 'text-warning';
+				this.status = 3;
+				this.setClassesArr('bg-warning');
+			} else {
+				this.label = 'talent_acquisition.actively_looking';
+				this.classText = 'text-success';
+				this.status = 5;
+				this.setClassesArr('bg-success');
+			}
 		}
 	}
 

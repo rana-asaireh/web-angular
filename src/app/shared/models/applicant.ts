@@ -18,6 +18,7 @@ export interface JobSeeker {
 	deleted: boolean;
 	type: string;
 	_id: string;
+	last_login_date: Date;
 	summary: string;
 	are_you_an_ex_employee: boolean;
 	employee_id: string;

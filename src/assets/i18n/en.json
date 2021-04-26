@@ -1116,6 +1116,7 @@
         "all_candidates": "All candidates",
         "search_by": "Search by Reference ID, Mobile ...",
         "show_profile": "Show profile",
-        "details": "candidate details"
+        "details": "candidate details",
+        "results": "Results"
     }
 }

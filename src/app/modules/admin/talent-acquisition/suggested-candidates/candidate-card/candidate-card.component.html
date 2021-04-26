@@ -42,7 +42,9 @@
 				</div>
 			</div>
 			<div class="pt-4 pb-4 pl-4">
-				<hyr-job-applicant-looking-status [status]="profile.login_count"></hyr-job-applicant-looking-status>
+				<hyr-job-applicant-looking-status
+					[loginDate]="profile.last_login_date"
+				></hyr-job-applicant-looking-status>
 			</div>
 		</div>
 		<div class="row no-gutters w-100 mt-4 py-3 px-2 page-heading-bg-color border-top border-bottom">

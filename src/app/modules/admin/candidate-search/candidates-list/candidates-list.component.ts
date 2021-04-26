@@ -1,4 +1,4 @@
-import { combineLatest } from 'rxjs';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { Component, OnInit } from '@angular/core';
 import { CandidateSearchService } from '../services/candidate-search.service';
 import { Pagination } from '@shared/models/pagination.model';
@@ -17,12 +17,9 @@ export class CandidatesListComponent implements OnInit {
 	constructor(private candidateSearchService: CandidateSearchService) {}
 
 	ngOnInit(): void {
-		combineLatest([this.candidateSearchService.get(), this.candidateSearchService.getSiteSettings()]).subscribe(
-			([candidates, settings]) => {
-				this.candidates = candidates;
-				this.currency = settings?.default_currency;
-			},
-		);
+		this.candidateSearchService.getSiteSettings().subscribe((settings: WebsiteSettings) => {
+			this.currency = settings.default_currency;
+		});
 	}
 	// TODO: enhance filters form keys
 	filter(formGroupValue: any): void {
