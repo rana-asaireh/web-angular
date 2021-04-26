@@ -63,7 +63,6 @@ export class CandidateCardComponent implements OnInit {
 			this.filesService.getFile(this.profile?.profile_picture).subscribe(res => {
 				const objectURL = URL.createObjectURL(res);
 				this.profileImage = this.sanitizer.bypassSecurityTrustUrl(objectURL);
-				console.log(this.profileImage);
 			});
 		}
 	}
