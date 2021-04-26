@@ -9,6 +9,7 @@ import { InterviewGETModel, Slot } from '@shared/models/interview.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { EvaluationFormService } from 'src/app/modules/admin/evaluation-form/service/evaluation-form.service';
 import { StandardEvaluationFormComponent } from 'src/app/modules/admin/evaluation-form/standard-evaluation/standard-evaluation-form/standard-evaluation-form.component';
+import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 
 @Component({
 	selector: 'hyr-scheduled-interview-item',
@@ -24,13 +25,13 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	canFillEvaluation = false;
 	daysUntilInterview = 0;
 	evaluationForm: EvaluationFormGetModel | undefined;
-	form: FormGroup = new FormGroup({});
 
 	constructor(
 		private datePipe: DatePipe,
 		private translate: TranslateService,
 		private evaluationFormService: EvaluationFormService,
 		public modalService: NgbModal,
+		private talentAcquisitionService: TalentAcquisitionService,
 	) {}
 
 	ngOnInit(): void {
@@ -101,18 +102,51 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	}
 
 	openEvaluationFormModal(): void {
+		const form: FormGroup = new FormGroup({});
 		const modal = this.modalService.open(StandardEvaluationFormComponent, { size: 'xl' });
 		modal.componentInstance.categories = this.evaluationForm?.categories;
-		modal.componentInstance.form = this.form;
+		modal.componentInstance.form = form;
 		modal.componentInstance.isPreview = false;
 		modal.result
 			.then(
 				() => {
 					// submit evaluation form
+					const evaluationData = this.formatSubmitEvaluationData(form.value);
+					this.submitEvaluation(this.interview._id, evaluationData);
 				},
 				() => {},
 			)
 			.catch(() => {})
 			.finally();
+	}
+
+	formatSubmitEvaluationData(formValue: any): any {
+		// define type
+		return {
+			evaluation_form: {
+				name: this.evaluationForm?.name,
+				categories: this.evaluationForm?.categories.map(category => {
+					return {
+						_id: category._id,
+						name: category.name,
+						weight: category.weight,
+						criteria: category.criteria.map(criterion => {
+							return {
+								_id: criterion._id,
+								display_name: criterion.display_name,
+								weight: criterion.weight,
+								value: formValue[category._id][criterion._id],
+							};
+						}),
+					};
+				}),
+			},
+		};
+	}
+
+	submitEvaluation(interviewId: string, evaluationData: any): void {
+		this.talentAcquisitionService.submitEvaluation(interviewId, evaluationData).subscribe(data => {
+			console.log(data);
+		});
 	}
 }

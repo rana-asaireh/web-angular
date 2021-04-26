@@ -3,6 +3,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { FormGroup } from '@angular/forms';
+import { EVALUATION_FORM_VALUES } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-standard-evaluation-form-criteria',
@@ -35,11 +36,11 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 			config: {
 				classes: 'container-radio xlg mx-0',
 				values: [
-					{ value: 'excellent', label: '' },
-					{ value: 'veryGood', label: '' },
-					{ value: 'good', label: '' },
-					{ value: 'fair', label: '' },
-					{ value: 'poor', label: '' },
+					{ value: EVALUATION_FORM_VALUES.EXCELLENT, label: '' },
+					{ value: EVALUATION_FORM_VALUES.VERY_GOOD, label: '' },
+					{ value: EVALUATION_FORM_VALUES.GOOD, label: '' },
+					{ value: EVALUATION_FORM_VALUES.FAIR, label: '' },
+					{ value: EVALUATION_FORM_VALUES.POOR, label: '' },
 				],
 			},
 			validation: { required: true },

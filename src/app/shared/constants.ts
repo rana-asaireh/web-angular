@@ -327,3 +327,11 @@ export const SEARCH_BAR_FILTER_OPTIONS = [
 	{ id: 2, key: 'active', value: 'active' },
 	{ id: 3, key: 'deleted', value: 'deleted' },
 ];
+
+export const EVALUATION_FORM_VALUES = {
+	EXCELLENT: 100,
+	VERY_GOOD: 80,
+	GOOD: 60,
+	FAIR: 40,
+	POOR: 20,
+};

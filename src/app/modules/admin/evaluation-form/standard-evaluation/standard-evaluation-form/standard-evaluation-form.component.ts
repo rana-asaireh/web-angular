@@ -4,6 +4,7 @@ import { FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+// import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 
 @Component({
 	selector: 'hyr-standard-evaluation-form',
@@ -41,6 +42,14 @@ export class StandardEvaluationFormComponent implements OnInit {
 					this.form.addControl(category._id, catFormGroup);
 				}
 			}
+		}
+	}
+
+	submitEvaluationForm(): void {
+		this.form.markAllAsTouched();
+		// scrollToFirstInvalidControl();
+		if (this.form.valid) {
+			this.modal.close();
 		}
 	}
 }
