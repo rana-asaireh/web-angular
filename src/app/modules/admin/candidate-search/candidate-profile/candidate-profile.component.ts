@@ -15,7 +15,6 @@ export class CandidateProfileComponent implements OnInit {
 	actions = [
 		'rate_applicant',
 		'add_to_folder',
-		'show_profile',
 		'show_applicant_cv',
 		'add_tag',
 		'profile_video',
