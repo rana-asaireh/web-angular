@@ -438,7 +438,9 @@
 			"candidate_nationality": "Candidate nationality",
 			"cancel": "Cancel",
 			"category_name": "Category name",
-			"enter_category_name": "Enter category name"
+			"enter_category_name": "Enter category name",
+			"create": "Create",
+			"created_successfully": "Created successfully"
 		}
 	},
 	"job_seeker": {

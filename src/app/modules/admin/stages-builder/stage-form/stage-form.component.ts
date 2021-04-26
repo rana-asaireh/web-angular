@@ -2,15 +2,17 @@ import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { ACTIONS } from '@shared/constants';
+import { ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Action } from '@shared/models/stage';
 import { Stage } from '@shared/models/stage.model';
 import { StageAction } from '@shared/models/stages.model';
+import { ToastService } from '@shared/services/toast/toast.service';
 import { combineLatest, Observable } from 'rxjs';
 import { StagesBuilderService } from '../stages-builder.service';
 import { StageActionCategoryFormComponent } from './stage-action-category-form/stage-action-category-form.component';
@@ -49,7 +51,7 @@ export class StageFormComponent implements OnInit {
 		validation: { required: true },
 	});
 	finalStage: InputBase<boolean> = new Checkbox({
-		key: 'stageType',
+		key: 'finalStage',
 		label: 'settings.stages_builder.final_stage',
 		placeholder: '',
 		validation: {
@@ -66,6 +68,7 @@ export class StageFormComponent implements OnInit {
 	// TODO: remove test code
 	canEditCategory = true;
 	canDeleteCategory = true;
+	creatingNewStage = false;
 
 	constructor(
 		private route: ActivatedRoute,
@@ -73,6 +76,8 @@ export class StageFormComponent implements OnInit {
 		private inputsGeneratorService: InputsGeneratorService,
 		private stagesBuilderService: StagesBuilderService,
 		private modalService: NgbModal,
+		private toastService: ToastService,
+		private translate: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -121,6 +126,49 @@ export class StageFormComponent implements OnInit {
 		this.router.navigate(['admin/stages-builder']);
 	}
 
+	createStage(): void {
+		this.form?.markAsDirty();
+		if (this.form?.valid) {
+			const payload = {
+				stage: {
+					name: this.form.value.name,
+					skippable: this.form.value.canBeSkipped,
+					final_stage: this.form.value.finalStage,
+					action: this.form.value.associatedAccess,
+					order: 3,
+				},
+				categories: this.categories.map(category => {
+					return {
+						name: category.name,
+						project_location: category.selectedProjectLocation,
+						candidate_nationality: category.selectedCandidateNationality,
+						check_list: category.checkList.map((checkListItem: any) => {
+							return {
+								name: checkListItem.name,
+								document: checkListItem.isDocument,
+								two_way_upload: checkListItem.isTwoWayUpload,
+								in_charge: checkListItem.inCharge,
+							};
+						}),
+					};
+				}),
+			};
+			this.creatingNewStage = true;
+			this.stagesBuilderService.createStage(payload).subscribe(
+				_ => {
+					this.toastService.show(this.translate.instant('settings.stages_builder.created_successfully'), {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+					this.creatingNewStage = false;
+				},
+				() => {
+					this.creatingNewStage = false;
+				},
+			);
+		}
+	}
+
 	associatedActionDropdownChanged(event: any): void {
 		this.selectedAction = this.associatedActionsList.find(action => action._id === event.id) || null;
 	}
@@ -137,6 +185,19 @@ export class StageFormComponent implements OnInit {
 		);
 	}
 
-	editCategory(): void {}
-	deleteCategory(): void {}
+	editCategory(categoryToEdit: any): void {
+		const modalReference = this.modalService.open(StageActionCategoryFormComponent, {
+			size: 'lg',
+		});
+		modalReference.componentInstance.categoryObject = categoryToEdit;
+		modalReference.result.then(
+			category => {
+				this.categories.push(category);
+			},
+			() => {},
+		);
+	}
+	deleteCategory(index: number): void {
+		this.categories.splice(index, 1);
+	}
 }

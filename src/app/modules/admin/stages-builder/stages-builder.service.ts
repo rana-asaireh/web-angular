@@ -25,10 +25,9 @@ export class StagesBuilderService {
 		return this.http.get<Stage>(`${apiPaths.admin.stagesBuilder.stagesDetails.replace('{id}', id)}`);
 	}
 
-	createItem(body: any, order: number): Observable<any> {
+	createStage(body: any): Observable<any> {
 		return this.http.post(`${apiPaths.admin.stagesBuilder.create}`, {
 			...body,
-			order,
 		});
 	}
 	updateItem(id: string, item: Stage): Observable<any> {
