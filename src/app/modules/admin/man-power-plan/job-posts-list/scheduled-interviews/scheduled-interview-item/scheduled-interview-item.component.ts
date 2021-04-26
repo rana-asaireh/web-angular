@@ -1,11 +1,11 @@
 import { DatePipe } from '@angular/common';
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { DAYS_OF_WEEK, INTERVIEW_TIME_TYPE } from '@shared/constants';
 import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
-import { InterviewGETModel, Slot } from '@shared/models/interview.model';
+import { Evaluation, InterviewGETModel, Slot } from '@shared/models/interview.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { EvaluationFormService } from 'src/app/modules/admin/evaluation-form/service/evaluation-form.service';
 import { StandardEvaluationFormComponent } from 'src/app/modules/admin/evaluation-form/standard-evaluation/standard-evaluation-form/standard-evaluation-form.component';
@@ -19,12 +19,14 @@ import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisiti
 })
 export class ScheduledInterviewItemComponent implements OnInit {
 	@Input() interview!: InterviewGETModel;
+	@Output() evaluationFormSubmitted: EventEmitter<any> = new EventEmitter<any>();
 	interviewerStr = '';
 	interviewTimeStr = '';
 	interviewDate!: Date;
 	canFillEvaluation = false;
 	daysUntilInterview = 0;
 	evaluationForm: EvaluationFormGetModel | undefined;
+	lastEvaluation: Evaluation | undefined;
 
 	constructor(
 		private datePipe: DatePipe,
@@ -37,6 +39,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	ngOnInit(): void {
 		this.formatInterviewerStr();
 		this.getInterviewTime();
+		this.getLastEvaluation();
 	}
 
 	getDifferenceInDays(date1: any, date2: any): number {
@@ -85,7 +88,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 			}
 		}
 		const now = new Date();
-		if (this.interviewDate < now && !this.interview.evaluation) {
+		if (this.interviewDate < now && !this.interview.interview.evaluation?.length) {
 			// if interview time passed and evaluation form not filled allow filling evaluation form
 			this.canFillEvaluation = true;
 			this.loadEvaluationForm(this.interview.interview.details.evaluation_form);
@@ -125,11 +128,13 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		return {
 			evaluation_form: {
 				name: this.evaluationForm?.name,
+				comment: formValue.general_comments || '',
 				categories: this.evaluationForm?.categories.map(category => {
 					return {
 						_id: category._id,
 						name: category.name,
 						weight: category.weight,
+						comment: formValue[category._id][category._id + 'Comments'] || '',
 						criteria: category.criteria.map(criterion => {
 							return {
 								_id: criterion._id,
@@ -145,8 +150,15 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	}
 
 	submitEvaluation(interviewId: string, evaluationData: any): void {
-		this.talentAcquisitionService.submitEvaluation(interviewId, evaluationData).subscribe(data => {
-			console.log(data);
+		this.talentAcquisitionService.submitEvaluation(interviewId, evaluationData).subscribe(() => {
+			this.evaluationFormSubmitted.emit();
 		});
+	}
+
+	getLastEvaluation(): void {
+		const evaluation = this.interview.interview.evaluation;
+		if (evaluation && evaluation.length) {
+			this.lastEvaluation = evaluation[evaluation.length - 1];
+		}
 	}
 }

@@ -80,12 +80,10 @@ export class JobPostsListComponent implements OnInit {
 		this.isPublishedJobsTabVisible =
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
 			this.currentUserService.isSuperAdmin();
 
 		this.isInterviewTabVisible =
-			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.name) ||
-			this.currentUserService.isSuperAdmin();
+			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) || this.currentUserService.isSuperAdmin();
 
 		this.isSharedTabVisible =
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||

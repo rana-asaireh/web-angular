@@ -13,6 +13,7 @@ export interface Criterion {
 	_id: string;
 	display_name: string;
 	weight: number;
+	value?: number;
 }
 
 export interface Category {
@@ -20,6 +21,7 @@ export interface Category {
 	name: string;
 	criteria: Criterion[];
 	weight: number;
+	comment?: string;
 }
 
 export interface EvaluationFormGetModel {
@@ -30,4 +32,5 @@ export interface EvaluationFormGetModel {
 	__v: number;
 	createdAt: Date;
 	updatedAt: Date;
+	comment?: string;
 }

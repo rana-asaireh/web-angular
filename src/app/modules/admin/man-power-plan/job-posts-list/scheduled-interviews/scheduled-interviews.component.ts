@@ -18,6 +18,7 @@ export class ScheduledInterviewsComponent implements OnInit {
 	noResultsFound = false;
 	dateFiltersModel: any = {};
 	statusFiltersModel: any = {};
+	filters: { key: string; value: string }[] = [];
 
 	ngOnInit(): void {
 		this.loadInterviews([]);
@@ -49,17 +50,21 @@ export class ScheduledInterviewsComponent implements OnInit {
 	}
 
 	filterChanged(): void {
-		const params: { key: string; value: string }[] = [];
+		this.filters = [];
 		if (this.dateFiltersModel.today.value) {
-			params.push({ key: 'date', value: 'today' });
+			this.filters.push({ key: 'date', value: 'today' });
 		} else if (this.dateFiltersModel.week.value) {
-			params.push({ key: 'date', value: 'week' });
+			this.filters.push({ key: 'date', value: 'week' });
 		}
 		if (this.statusFiltersModel.active.value) {
-			params.push({ key: 'status', value: 'active' });
+			this.filters.push({ key: 'status', value: 'active' });
 		} else if (this.statusFiltersModel.done.value) {
-			params.push({ key: 'status', value: 'completed' });
+			this.filters.push({ key: 'status', value: 'completed' });
 		}
-		this.loadInterviews(params);
+		this.loadInterviews(this.filters);
+	}
+
+	evaluationFormSubmitted(): void {
+		this.loadInterviews(this.filters);
 	}
 }

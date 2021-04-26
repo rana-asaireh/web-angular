@@ -1,5 +1,5 @@
 <div>
-	<div class="d-flex justify-content-center align-items-center">
+	<div class="d-flex justify-content-center align-items-center my-3">
 		<div class="mx-1">
 			<span class="mx-1"> {{ 'talent_acquisition.date' | translate }}: </span>
 			<hyr-checkbox-buttons [model]="dateFiltersModel" (modelChanged)="filterChanged()"></hyr-checkbox-buttons>
@@ -9,12 +9,15 @@
 			<hyr-checkbox-buttons [model]="statusFiltersModel" (modelChanged)="filterChanged()"></hyr-checkbox-buttons>
 		</div>
 	</div>
-	<div class="d-flex justify-content-center align-items-center" *ngIf="noResultsFound">
+	<div class="d-flex justify-content-center align-items-center mt-2" *ngIf="noResultsFound">
 		<hyr-no-results-found [noResultsFound]="noResultsFound"></hyr-no-results-found>
 	</div>
 	<div>
 		<div class="mt-2" *ngFor="let interview of interviewList">
-			<hyr-scheduled-interview-item [interview]="interview"></hyr-scheduled-interview-item>
+			<hyr-scheduled-interview-item
+				[interview]="interview"
+				(evaluationFormSubmitted)="evaluationFormSubmitted()"
+			></hyr-scheduled-interview-item>
 		</div>
 	</div>
 </div>
