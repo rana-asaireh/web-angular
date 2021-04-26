@@ -1,6 +1,5 @@
 <div class="row no-gutters mb-2 bg-white primary-radius light-shadow">
-	<div class="d-flex justify-content-end page-head px-3 py-2">
-		<!-- <hyr-form-input [input]="selectApplicant" [form]="formGroup"></hyr-form-input> -->
+	<div class="justify-content-end page-head px-3 py-2">
 		<div class="d-flex flex-row align-items-center">
 			<hyr-applicant-actions-list
 				*ngIf="fakeApplicant"
@@ -35,7 +34,7 @@
 		</div>
 		<div class="col-md-7 d-flex justify-content-md-end p-3">
 			<div class="d-flex flex-column col-md-5">
-				<span class="text-headings fs-14">{{ 'talent_acquisition.skills' | translate }}</span>
+				<span class="fs-14">{{ 'talent_acquisition.skills' | translate }}</span>
 				<!-- this will be updated when data from BE is ready -->
 				<div *ngFor="let field of profile.skills" class="mb-1 fs-12">
 					<hyr-skill-item height="5px" [field]="field"></hyr-skill-item>
@@ -52,7 +51,7 @@
 				<div
 					class="primary-radius primary-border d-flex flex-column align-items-center justify-content-center bg-white p-3 mx-md-1"
 				>
-					<h6 class="fs-14 text-headings">{{ profile.highest_education.job_seeker }}</h6>
+					<h6 class="fs-14">{{ profile.highest_education.job_seeker }}</h6>
 					<span class="fs-13 opacity-3">{{ 'talent_acquisition.highest_education' | translate }}</span>
 				</div>
 			</div>
@@ -60,7 +59,7 @@
 				<div
 					class="primary-radius primary-border d-flex flex-column align-items-center justify-content-center bg-white p-3 mx-md-1"
 				>
-					<h6 class="fs-14 text-headings">{{ profile.years_of_experience }}</h6>
+					<h6 class="fs-14">{{ profile.years_of_experience }}</h6>
 					<span class="fs-13 opacity-3">{{ 'talent_acquisition.years_of_experience' | translate }}</span>
 				</div>
 			</div>
@@ -68,7 +67,7 @@
 				<div
 					class="primary-radius primary-border d-flex flex-column align-items-center justify-content-center bg-white p-3 mx-md-1"
 				>
-					<h6 class="fs-14 text-headings">{{ currency }} {{ profile.expected_monthly_salary }} / Month</h6>
+					<h6 class="fs-14">{{ currency }} {{ profile.expected_monthly_salary }} / Month</h6>
 					<span class="fs-13 opacity-3">{{ 'talent_acquisition.salary_expectations' | translate }}</span>
 				</div>
 			</div>
@@ -76,7 +75,7 @@
 				<div
 					class="primary-radius primary-border d-flex flex-column align-items-center justify-content-center bg-white p-3 mx-md-1"
 				>
-					<h6 class="fs-14 text-headings">{{ profile.nationality.job_seeker }}</h6>
+					<h6 class="fs-14">{{ profile.nationality.job_seeker }}</h6>
 					<span class="fs-13 opacity-3">{{ 'talent_acquisition.nationality' | translate }}</span>
 				</div>
 			</div>

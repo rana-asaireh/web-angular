@@ -6,7 +6,7 @@
 		</span>
 		<hyr-search-bar
 			[hideFilter]="true"
-			[searchLabel]="'candidate_search.search_by'"
+			searchLabel="candidate_search.search_by"
 			(formSubmitted)="search($event)"
 		></hyr-search-bar>
 		<div *ngIf="candidates" class="text-dark mt-2">
@@ -17,13 +17,13 @@
 	<hr />
 	<!-- Search page content -->
 	<div class="row">
-		<div class="col-3 pl-3">
+		<div class="col-12 col-md-3 pl-3">
 			<hyr-talent-acquisition-filters
 				[hideSearchBar]="true"
 				(filter)="filter($event)"
 			></hyr-talent-acquisition-filters>
 		</div>
-		<div class="col-9" *ngIf="candidates">
+		<div class="col-12 col-md-9" *ngIf="candidates">
 			<hyr-candidate-card
 				*ngFor="let candidate of candidates.docs"
 				[profile]="candidate"

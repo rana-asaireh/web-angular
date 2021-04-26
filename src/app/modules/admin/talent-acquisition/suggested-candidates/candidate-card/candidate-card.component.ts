@@ -15,7 +15,6 @@ export class CandidateCardComponent implements OnInit {
 	// TODO: allow job seeker actions list
 	fakeApplicant!: Applicant;
 	@Input() currency!: string;
-
 	currentExperience: WorkExperience | undefined;
 	selectApplicant = new Checkbox({
 		key: 'selectApplicant',
@@ -49,6 +48,7 @@ export class CandidateCardComponent implements OnInit {
 
 	generateFakeApplicant(): void {
 		// @ts-ignore: Unreachable code error
+		// TODO: allow job seeker actions list
 		this.fakeApplicant = {
 			_id: this.profile?._id,
 			createdAt: this.profile?.createdAt,
@@ -63,6 +63,7 @@ export class CandidateCardComponent implements OnInit {
 			this.filesService.getFile(this.profile?.profile_picture).subscribe(res => {
 				const objectURL = URL.createObjectURL(res);
 				this.profileImage = this.sanitizer.bypassSecurityTrustUrl(objectURL);
+				console.log(this.profileImage);
 			});
 		}
 	}

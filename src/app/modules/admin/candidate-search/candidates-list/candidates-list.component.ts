@@ -3,6 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { CandidateSearchService } from '../services/candidate-search.service';
 import { Pagination } from '@shared/models/pagination.model';
 import { getPaginationInitials } from '@shared/constants';
+import { JobSeekers } from '@shared/models/applicant';
 
 @Component({
 	selector: 'hyr-candidates-list',
@@ -10,8 +11,8 @@ import { getPaginationInitials } from '@shared/constants';
 	styleUrls: ['./candidates-list.component.scss'],
 })
 export class CandidatesListComponent implements OnInit {
-	candidates!: any;
-	currency!: any;
+	candidates!: JobSeekers;
+	currency = '';
 	pagination: Pagination = getPaginationInitials();
 	searchQuery = '';
 	constructor(private candidateSearchService: CandidateSearchService) {}
