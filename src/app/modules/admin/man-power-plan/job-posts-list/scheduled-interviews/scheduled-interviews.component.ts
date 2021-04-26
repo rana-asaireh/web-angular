@@ -29,11 +29,7 @@ export class ScheduledInterviewsComponent implements OnInit {
 			this.interviewList = data.filter((interview: any) => {
 				return interview.interview.details.response && interview.interview.details.response.accepted;
 			});
-			if (!this.interviewList.length) {
-				this.noResultsFound = true;
-			} else {
-				this.noResultsFound = false;
-			}
+			this.noResultsFound = !this.interviewList.length;
 		});
 	}
 

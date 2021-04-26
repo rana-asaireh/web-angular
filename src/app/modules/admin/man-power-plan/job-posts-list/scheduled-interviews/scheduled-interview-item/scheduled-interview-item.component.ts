@@ -49,12 +49,12 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		const endTime = this.datePipe.transform(endTimeDateObj, 'h:mm a');
 		const date = this.datePipe.transform(endTimeDateObj, 'd MMM, y');
 		const dayOfWeek = this.translate.instant(DAYS_OF_WEEK[endTimeDateObj.getDay()]);
-		let str = '';
+		let slotStr = '';
 		if (startTime && endTime && date) {
-			str = `${dayOfWeek} ${startTime} - ${endTime} (${slot.timezone}) ${date}`;
+			slotStr = `${dayOfWeek} ${startTime} - ${endTime} (${slot.timezone}) ${date}`;
 		}
 
-		return str;
+		return slotStr;
 	}
 
 	getInterviewTime(): void {
