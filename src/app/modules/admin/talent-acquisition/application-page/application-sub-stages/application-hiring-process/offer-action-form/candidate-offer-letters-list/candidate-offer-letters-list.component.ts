@@ -1,8 +1,5 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { ApplicationOffer } from '@shared/models/application-offer.model';
-import { ModalComponent } from '@shared/components/modal/modal.component';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-candidate-offer-letters-list',
@@ -10,35 +7,13 @@ import { TranslateService } from '@ngx-translate/core';
 	styleUrls: ['./candidate-offer-letters-list.component.scss'],
 })
 export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
-	constructor(public modalService: NgbModal, private translateService: TranslateService) {}
+	constructor() {}
 
-	@Output() offerShared = new EventEmitter<any>();
 	@Input() applicationOffers!: ApplicationOffer[];
-	selectedOfferId = '';
 
 	ngOnInit(): void {}
 
 	ngOnChanges(changes: SimpleChanges): void {
 		this.applicationOffers = changes.applicationOffers.currentValue;
-	}
-
-	showShareOfferModal(offerId: string): void {
-		this.selectedOfferId = offerId;
-
-		const modal = this.modalService.open(ModalComponent, { centered: true });
-		modal.componentInstance.body = this.translateService.instant(
-			`talent_acquisition.are_you_sure_want_to_share_this_offer_with_approvers`,
-		);
-
-		modal.result
-			.then(() => {
-				this.shareOfferLetter();
-			})
-			.catch(() => {})
-			.finally();
-	}
-
-	shareOfferLetter(): void {
-		this.offerShared.emit(this.selectedOfferId);
 	}
 }

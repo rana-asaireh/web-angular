@@ -27,7 +27,7 @@ export class ApplicationDetailService {
 	 * @return Observable
 	 */
 	getSalaryScaleUnits(): Observable<any> {
-		return this.http.get(apiPaths.admin.offerSettings.getScaleUnits).pipe(
+		return this.http.get(apiPaths.admin.offerSettings.salaryScaleLevels).pipe(
 			map((data: any) => {
 				return data;
 			}),
@@ -66,6 +66,82 @@ export class ApplicationDetailService {
 	 */
 	shareOfferLetterWithApprovals(offerId: string): Observable<any> {
 		return this.http.put(apiPaths.admin.talentAcquisition.shareOfferLetter.replace('{id}', offerId), {}).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	/**
+	 * generate salary scale
+	 * @return Observable
+	 */
+	generateSalaryScale(scaleRangeParam: string): Observable<any> {
+		return this.http.get(`${apiPaths.admin.offerSettings.generateSalaryRange}${scaleRangeParam}`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	/**
+	 * get offer information
+	 * @return Observable
+	 */
+	getOfferInformation(applicationId: string): Observable<any> {
+		return this.http.get(apiPaths.admin.talentAcquisition.offerInformation.replace('{id}', applicationId)).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	/**
+	 * get offer approvers list
+	 * @return Observable
+	 */
+	getOfferAprroversList(applicationId: string): Observable<any> {
+		return this.http.get(apiPaths.admin.talentAcquisition.listOfOfferApprovers.replace('{id}', applicationId)).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	/**
+	 * share offer with approvers
+	 * @return Observable
+	 */
+	shareOfferWithApprovers(applicationId: string): Observable<any> {
+		return this.http
+			.put(apiPaths.admin.talentAcquisition.shareOfferWithApprovers.replace('{id}', applicationId), {})
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	/**
+	 * do action on offer from recruiter side
+	 * @return Observable
+	 */
+	offerActionForApprovers(applicationId: string): Observable<any> {
+		return this.http
+			.get(apiPaths.admin.talentAcquisition.offerActionForApprovers.replace('{id}', applicationId))
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	/**
+	 * do action on offer from jobseeker side
+	 * @return Observable
+	 */
+	offerActionForSeeker(applicationId: string): Observable<any> {
+		return this.http.get(apiPaths.admin.talentAcquisition.offerActionForSeeker.replace('{id}', applicationId)).pipe(
 			map((data: any) => {
 				return data;
 			}),

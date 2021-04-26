@@ -1,5 +1,8 @@
 <section class="bg-white border-top h-100">
-	<hyr-offer-details-form (formSubmitted)="offerSubmitted($event)"></hyr-offer-details-form>
+	<hyr-offer-details-form
+		[applicationId]="applicationId"
+		(formSubmitted)="offerSubmitted($event)"
+	></hyr-offer-details-form>
 	<hyr-candidate-offer-letters-list
 		[applicationOffers]="applicationOffers"
 		(offerShared)="offerShared($event)"

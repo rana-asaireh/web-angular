@@ -180,6 +180,7 @@ export const apiPaths = {
 			getScaleUnits: `${environment.apiPath}/salary-scale-units/`,
 			deleteScaleUnits: `${environment.apiPath}/salary-scale-units/`,
 			createScaleUnits: `${environment.apiPath}/salary-scale-units/`,
+			generateSalaryRange: `${environment.apiPath}/salary-ranges/range`,
 		},
 		emailTemplates: {
 			getAll: `${environment.apiPath}/email-templates/`,
@@ -225,6 +226,11 @@ export const apiPaths = {
 			generateJobOffer: environment.apiPath + '/job-offer/{id}',
 			shareOfferLetter: environment.apiPath + '/job-offer/{id}/send-for-approvers',
 			getApplicationOffers: environment.apiPath + '/job-offer/{id}',
+			offerInformation: `${environment.apiPath}/job-offer/{id}/offer-information`,
+			shareOfferWithApprovers: `${environment.apiPath}/job-offer/{id}/send-for-approvers`,
+			listOfOfferApprovers: `${environment.apiPath}/job-offer/{id}/approvers`,
+			offerActionForApprovers: `${environment.apiPath}/job-offer/{id}/approver-action`,
+			offerActionForSeeker: `${environment.apiPath}/job-offer/{id}/jobseeker-action`,
 		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,
