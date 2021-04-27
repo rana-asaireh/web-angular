@@ -16,6 +16,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { combineLatest, Observable } from 'rxjs';
 import { StagesBuilderService } from '../stages-builder.service';
 import { StageActionCategoryFormComponent } from './stage-action-category-form/stage-action-category-form.component';
+import { StageChecklistItemFormComponent } from './stage-checklist-item-form/stage-checklist-item-form.component';
 
 @Component({
 	selector: 'hyr-stage-form',
@@ -69,6 +70,8 @@ export class StageFormComponent implements OnInit {
 	canEditCategory = true;
 	canDeleteCategory = true;
 	creatingNewStage = false;
+	canEditCheckListItem = true;
+	canDeleteCheckListItem = true;
 
 	constructor(
 		private route: ActivatedRoute,
@@ -199,5 +202,34 @@ export class StageFormComponent implements OnInit {
 	}
 	deleteCategory(index: number): void {
 		this.categories.splice(index, 1);
+	}
+
+	openAddNewCheckListItem(category: any): void {
+		const modalReference = this.modalService.open(StageChecklistItemFormComponent, {
+			size: 'xl',
+		});
+		modalReference.componentInstance.category = category;
+		modalReference.result.then(
+			cheListItem => {
+				category.check_list.push(cheListItem);
+			},
+			() => {},
+		);
+	}
+
+	editCheckListItem(checkListToEdit: any): void {
+		const modalReference = this.modalService.open(StageChecklistItemFormComponent, {
+			size: 'lg',
+		});
+		modalReference.componentInstance.checkListItemObject = checkListToEdit;
+		modalReference.result.then(
+			category => {
+				this.categories.push(category);
+			},
+			() => {},
+		);
+	}
+	deleteCheckListItem(category: any, index: number): void {
+		category.check_list.splice(index, 1);
 	}
 }

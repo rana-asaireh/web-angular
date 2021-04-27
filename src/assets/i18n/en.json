@@ -440,7 +440,18 @@
 			"category_name": "Category name",
 			"enter_category_name": "Enter category name",
 			"create": "Create",
-			"created_successfully": "Created successfully"
+			"created_successfully": "Created successfully",
+			"edit_category": "Edit category",
+			"delete_category": "Delete category",
+			"edit_check_list_item": "Edit check list item",
+			"delete_check_list_item": "Delete check list item",
+			"add_new_check_list_item": "Add check list item",
+			"document_upload": "Document upload",
+			"two_way_upload": "Two way upload",
+			"recruiter": "Recruiter",
+			"agency": "Agency",
+			"candidate": "Candidate",
+			"in_charge": "In charge"
 		}
 	},
 	"job_seeker": {
