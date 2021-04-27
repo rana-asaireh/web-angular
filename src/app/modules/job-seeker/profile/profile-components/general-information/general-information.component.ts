@@ -6,6 +6,7 @@ import { WorkExperience } from '@shared/models/profile.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { downloadFile } from '@shared/utilities/download-file';
 import { FilesService } from '@shared/services/files.service';
+import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-general-information',
@@ -34,7 +35,7 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 	};
 	currentWorkExperience: WorkExperience | undefined;
 	profileImage: any;
-
+	DEFAULT_USER_LOGO_CLASS = DEFAULT_USER_LOGO_CLASS;
 	constructor(private sanitizer: DomSanitizer, modalService: NgbModal, private filesService: FilesService) {
 		super(modalService);
 	}
