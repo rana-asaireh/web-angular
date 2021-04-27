@@ -6,8 +6,8 @@
 		<div class="d-flex page-head px-3 py-2">
 			<div class="d-flex flex-row align-items-center">
 				<hyr-applicant-actions-list
-					*ngIf="fakeApplicant"
-					[applicantData]="fakeApplicant"
+					*ngIf="applicantObject"
+					[applicantData]="applicantObject"
 					[actions]="actions"
 				></hyr-applicant-actions-list>
 			</div>
@@ -16,25 +16,11 @@
 		<hyr-skills [fields]="profile" [editable]="false"></hyr-skills>
 	</div>
 	<div class="col-12 col-lg-8 col-xl-9 p-0 px-lg-3">
-		<div>
-			<div>
-				<hyr-professional-information [fields]="profile" [editable]="false"></hyr-professional-information>
-			</div>
-			<div>
-				<hyr-personal-information [fields]="profile" [editable]="false"></hyr-personal-information>
-			</div>
-			<div>
-				<hyr-work-experience [fields]="profile" [editable]="false"></hyr-work-experience>
-			</div>
-			<div>
-				<hyr-summary [fields]="profile" [editable]="false"></hyr-summary>
-			</div>
-			<div>
-				<hyr-education [fields]="profile" [editable]="false"></hyr-education>
-			</div>
-			<div>
-				<hyr-certificates [fields]="profile" [editable]="false"></hyr-certificates>
-			</div>
-		</div>
+		<hyr-professional-information [fields]="profile" [editable]="false"></hyr-professional-information>
+		<hyr-personal-information [fields]="profile" [editable]="false"></hyr-personal-information>
+		<hyr-work-experience [fields]="profile" [editable]="false"></hyr-work-experience>
+		<hyr-summary [fields]="profile" [editable]="false"></hyr-summary>
+		<hyr-education [fields]="profile" [editable]="false"></hyr-education>
+		<hyr-certificates [fields]="profile" [editable]="false"></hyr-certificates>
 	</div>
 </div>

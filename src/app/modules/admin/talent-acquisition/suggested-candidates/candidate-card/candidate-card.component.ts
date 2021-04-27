@@ -1,7 +1,7 @@
 import { WorkExperience } from '@shared/models/work-experience.model';
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
-import { JobSeeker, Applicant } from '@shared/models/applicant';
+import { JobSeeker } from '@shared/models/applicant';
 import { FilesService } from '@shared/services/files.service';
 import { DomSanitizer } from '@angular/platform-browser';
 
@@ -12,9 +12,9 @@ import { DomSanitizer } from '@angular/platform-browser';
 })
 export class CandidateCardComponent implements OnInit {
 	@Input() profile!: JobSeeker;
-	// TODO: allow job seeker actions list
-	fakeApplicant!: Applicant;
+	applicantObject!: any;
 	@Input() currency!: string;
+	@Output() tagsAdded = new EventEmitter<any>();
 	currentExperience: WorkExperience | undefined;
 	selectApplicant = new Checkbox({
 		key: 'selectApplicant',
@@ -42,20 +42,17 @@ export class CandidateCardComponent implements OnInit {
 			this.profile?.work_experiences.find((item: any) => item.default) ??
 			this.profile?.work_experiences.find((item: any) => item.currently_working);
 		this.getProfileImage();
-		// TODO: allow job seeker actions list
-		this.generateFakeApplicant();
+		this.applicantObject = this.generateApplicantObject(this.profile);
 	}
 
-	generateFakeApplicant(): void {
-		// @ts-ignore: Unreachable code error
-		// TODO: allow job seeker actions list
-		this.fakeApplicant = {
-			_id: this.profile?._id,
-			createdAt: this.profile?.createdAt,
-			updatedAt: this.profile?.updatedAt,
-			__v: this.profile?.__v,
-			jobseeker: this.profile,
-			deleted: this.profile.deleted,
+	generateApplicantObject(profile: JobSeeker): any {
+		return {
+			_id: profile?._id,
+			createdAt: profile?.createdAt,
+			updatedAt: profile?.updatedAt,
+			__v: profile?.__v,
+			jobseeker: profile,
+			deleted: profile.deleted,
 		};
 	}
 	getProfileImage(): void {

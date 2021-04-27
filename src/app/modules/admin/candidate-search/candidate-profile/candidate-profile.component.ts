@@ -1,8 +1,7 @@
-import { Profile } from '@shared/models/profile.model';
-import { Applicant } from '@shared/models/applicant';
 import { ActivatedRoute } from '@angular/router';
 import { Component, OnInit } from '@angular/core';
 import { CandidateSearchService } from '../services/candidate-search.service';
+import { Profile } from '@shared/models/profile.model';
 
 @Component({
 	selector: 'hyr-candidate-profile',
@@ -11,7 +10,7 @@ import { CandidateSearchService } from '../services/candidate-search.service';
 })
 export class CandidateProfileComponent implements OnInit {
 	profile!: Profile;
-	fakeApplicant!: Applicant;
+	applicantObject!: any;
 	actions = [
 		'rate_applicant',
 		'add_to_folder',
@@ -26,22 +25,17 @@ export class CandidateProfileComponent implements OnInit {
 		const id = this.route.snapshot.params.id;
 		this.candidateSearchService.profile(id).subscribe(result => {
 			this.profile = result;
-			this.generateFakeApplicant();
+			this.applicantObject = this.generateApplicantObject(this.profile);
 		});
 	}
-	generateFakeApplicant(): void {
-		// @ts-ignore: Unreachable code error
-		this.fakeApplicant = {
-			_id: this.profile?._id,
-			// @ts-ignore: Unreachable code error
-			createdAt: this.profile?.createdAt,
-			// @ts-ignore: Unreachable code error
-			updatedAt: this.profile?.updatedAt,
-			__v: this.profile?.__v,
-			// @ts-ignore: Unreachable code error
-			jobseeker: this.profile,
-			// @ts-ignore: Unreachable code error
-			deleted: this.profile?.deleted,
+	generateApplicantObject(profile: Profile): any {
+		return {
+			_id: profile?._id,
+			createdAt: profile?.createdAt,
+			updatedAt: profile?.updatedAt,
+			__v: profile?.__v,
+			jobseeker: profile,
+			deleted: profile.deleted,
 		};
 	}
 }

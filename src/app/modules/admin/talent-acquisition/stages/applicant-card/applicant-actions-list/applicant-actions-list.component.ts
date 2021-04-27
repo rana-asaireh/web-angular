@@ -56,9 +56,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				icon: 'person',
 				type: 'redirect',
 				action: () => {
-					window.open(
-						`/admin/talent-acquisition/candidate-search/profile/${this.applicantData?.jobseeker?._id}`,
-					);
+					window.open(`/admin/talent-acquisition/candidate-search/profile/${this.applicantData?._id}`);
 				},
 				title: 'candidate_search.show_profile',
 				isAllowed: this.permissionsService.isAllowedAction(),
@@ -271,7 +269,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 
 	rateJobSeeker(ratingData: any): void {
 		this.talentAcquisitionService
-			.rateCandidate(this.applicantData.jobseeker._id, ratingData)
+			.rateCandidate(this.applicantData._id, ratingData)
 			.subscribe((candidateRating: any) => {
 				this.candidateRating = candidateRating.ratings;
 
