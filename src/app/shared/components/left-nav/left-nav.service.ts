@@ -311,7 +311,7 @@ export class LeftNavService {
 				link: '/admin/talent-acquisition/candidate-search',
 				userType: USER_TYPES.ADMIN,
 				hasPermission:
-					this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_VIEW) ||
+					this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_LIST) ||
 					this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER),
 			},
 		];

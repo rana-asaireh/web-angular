@@ -11,7 +11,7 @@ export class CandidateSearchGuard implements CanActivate {
 	constructor(private currentUserService: CurrentUserService) {}
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
 		return (
-			this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_VIEW) ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_LIST) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER)
 		);
 	}
