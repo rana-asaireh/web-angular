@@ -23,11 +23,11 @@ export class CandidateProfileComponent implements OnInit {
 
 	ngOnInit(): void {
 		const id = this.route.snapshot.params.id;
-		this.candidateSearchService.profile(id).subscribe(result => {
-			this.profile = result;
-			this.applicantObject = this.generateApplicantObject(this.profile);
-		});
+		if (id) {
+			this.loadCandidateData(id);
+		}
 	}
+
 	generateApplicantObject(profile: Profile): any {
 		return {
 			_id: profile?._id,
@@ -37,5 +37,12 @@ export class CandidateProfileComponent implements OnInit {
 			jobseeker: profile,
 			deleted: profile.deleted,
 		};
+	}
+
+	loadCandidateData(id: string): void {
+		this.candidateSearchService.profile(id).subscribe(result => {
+			this.profile = result;
+			this.applicantObject = this.generateApplicantObject(this.profile);
+		});
 	}
 }
