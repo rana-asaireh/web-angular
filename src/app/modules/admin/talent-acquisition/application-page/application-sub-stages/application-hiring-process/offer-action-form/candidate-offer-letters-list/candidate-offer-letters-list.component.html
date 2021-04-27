@@ -6,6 +6,13 @@
 				<span class="fs-13">{{ offer.createdAt | date: 'mediumDate' }}</span>
 			</div>
 			<div class="d-flex flex-wrap">
+				<div class="mx-2">
+					<hyr-button
+						label="talent_acquisition.share_with_approvers"
+						classes=" btn-sm btn-primary"
+						(clicked)="showShareOfferModal(offer._id)"
+					></hyr-button>
+				</div>
 				<hyr-button icon="edit" classes="btn-sm primary-border primary-radius py-2"></hyr-button>
 			</div>
 		</div>

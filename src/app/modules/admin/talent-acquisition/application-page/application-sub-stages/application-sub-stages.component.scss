@@ -11,11 +11,11 @@
 	.nav-link {
 		color: $headings-color;
 		opacity: 50%;
+		font-weight: bold;
 		&.active,
 		&:focus,
 		&:hover {
 			opacity: 100%;
-			font-weight: bold;
 		}
 	}
 }

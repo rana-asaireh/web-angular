@@ -3,7 +3,11 @@
 		<div class="col-12 col-md-4 col-lg-3 py-3 border-right">
 			<div class="mx-3">
 				<h5 class="pb-3 border-bottom fs-16">{{ 'talent_acquisition.offer_details' | translate }}</h5>
-				<hyr-form-input [input]="offerLettersInput" [form]="formGroup"></hyr-form-input>
+				<hyr-form-input
+					[input]="offerLettersInput"
+					[form]="formGroup"
+					(dropdownChanged)="offerLetterChanged($event)"
+				></hyr-form-input>
 				<div class="mt-3 font-weight-bold border-top pt-3">
 					<h5 class="fs-16">{{ 'talent_acquisition.offer_information' | translate }}</h5>
 					<div *ngFor="let level of salaryScaleLevels.controls; let index = index">
@@ -15,12 +19,16 @@
 								[controlName]="'name'"
 								[input]="salaryScaleLevelInputs[index]"
 								[form]="levelGroup(index)"
-								(dropdownChanged)="generateSalaryScale($event)"
+								(dropdownChanged)="generateSalaryScale()"
 							></hyr-form-input>
 						</div>
 					</div>
 				</div>
 				<div *ngIf="offerInformation">
+					<div class="mt-3 mb-2">
+						<h6>{{ 'talent_acquisition.salary_scale' | translate }}</h6>
+						<span>{{ salaryScale }}</span>
+					</div>
 					<div class="mt-3 mb-2">
 						<h6>{{ 'talent_acquisition.project_name' | translate }}</h6>
 						<span>{{ offerInformation?.job_post?.basic_details?.org_structure?.name }}</span>
@@ -41,10 +49,6 @@
 					<div class="mt-3 mb-2">
 						<h6>{{ 'talent_acquisition.candidate_nationality' | translate }}</h6>
 						<span>{{ offerInformation?.jobseeker?.nationality?.job_post }}</span>
-					</div>
-					<div class="mt-3 mb-2">
-						<h6>{{ 'talent_acquisition.salary_scale' | translate }}</h6>
-						<span>2700 - 4900</span>
 					</div>
 					<div class="mt-3 mb-2">
 						<h6>{{ 'talent_acquisition.current_salary' | translate }}</h6>
@@ -75,20 +79,8 @@
 				<hyr-logo></hyr-logo>
 			</div>
 			<h4 class="text-center my-5 mx-2 fs-20">{{ 'talent_acquisition.offer_letter' | translate }}</h4>
-			<div class="mb-3 mx-4 height-md d-flex flex-column justify-content-between h-100">
+			<div class="mb-3 mx-4 height-md d-flex flex-column h-100">
 				<hyr-editor (changed)="editorInputChanged($event)" [editorData]="editorContent"></hyr-editor>
-				<div class="d-flex justify-content-end">
-					<hyr-button
-						label="others.save"
-						classes="btn-primary mx-3"
-						(clicked)="showShareOfferModal()"
-					></hyr-button>
-					<hyr-button
-						label="talent_acquisition.share_with_approvers"
-						classes="btn-primary"
-						(clicked)="showShareOfferModal()"
-					></hyr-button>
-				</div>
 			</div>
 		</div>
 	</div>
