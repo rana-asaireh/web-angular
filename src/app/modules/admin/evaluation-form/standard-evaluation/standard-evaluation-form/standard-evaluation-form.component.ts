@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, AfterViewInit, ChangeDetectorRef } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
@@ -11,10 +11,11 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 	templateUrl: './standard-evaluation-form.component.html',
 	styleUrls: ['./standard-evaluation-form.component.scss'],
 })
-export class StandardEvaluationFormComponent implements OnInit {
+export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
 	@Input() categories: any;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isPreview = true;
+	@Input() formValue: any;
 	categoryFormGroups: FormGroup[] = [];
 	generalComments: InputBase<string> = new TextArea({
 		key: 'general_comments',
@@ -24,10 +25,21 @@ export class StandardEvaluationFormComponent implements OnInit {
 		},
 	});
 
-	constructor(public modal: NgbActiveModal, private inputsGeneratorService: InputsGeneratorService) {}
+	constructor(
+		public modal: NgbActiveModal,
+		private inputsGeneratorService: InputsGeneratorService,
+		private ref: ChangeDetectorRef,
+	) {}
 
 	ngOnInit(): void {
 		this.initializeFormGroup();
+	}
+
+	ngAfterViewInit(): void {
+		if (this.formValue) {
+			this.form.patchValue(this.formValue);
+			this.ref.detectChanges();
+		}
 	}
 
 	initializeFormGroup(): void {

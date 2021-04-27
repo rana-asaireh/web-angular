@@ -3,10 +3,11 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { DAYS_OF_WEEK, INTERVIEW_TIME_TYPE } from '@shared/constants';
-import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
+import { DAYS_OF_WEEK, INTERVIEW_TIME_TYPE, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { EvaluationFormGetModel, EvaluationSubmitModel } from '@shared/models/evaluation-forms.model';
 import { Evaluation, InterviewGETModel, Slot } from '@shared/models/interview.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
+import { ToastService } from '@shared/services/toast/toast.service';
 import { EvaluationFormService } from 'src/app/modules/admin/evaluation-form/service/evaluation-form.service';
 import { StandardEvaluationFormComponent } from 'src/app/modules/admin/evaluation-form/standard-evaluation/standard-evaluation-form/standard-evaluation-form.component';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
@@ -34,6 +35,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		private evaluationFormService: EvaluationFormService,
 		public modalService: NgbModal,
 		private talentAcquisitionService: TalentAcquisitionService,
+		private toastService: ToastService,
 	) {}
 
 	ngOnInit(): void {
@@ -104,12 +106,15 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		});
 	}
 
-	openEvaluationFormModal(): void {
+	openEvaluationFormModal(formValue?: any): void {
 		const form: FormGroup = new FormGroup({});
 		const modal = this.modalService.open(StandardEvaluationFormComponent, { size: 'xl' });
 		modal.componentInstance.categories = this.evaluationForm?.categories;
 		modal.componentInstance.form = form;
 		modal.componentInstance.isPreview = false;
+		if (formValue) {
+			modal.componentInstance.formValue = formValue;
+		}
 		modal.result
 			.then(
 				() => {
@@ -123,34 +128,38 @@ export class ScheduledInterviewItemComponent implements OnInit {
 			.finally();
 	}
 
-	formatSubmitEvaluationData(formValue: any): any {
-		// define type
+	formatSubmitEvaluationData(formValue: any): EvaluationSubmitModel {
 		return {
 			evaluation_form: {
-				name: this.evaluationForm?.name,
+				name: this.evaluationForm?.name || '',
 				comment: formValue.general_comments || '',
-				categories: this.evaluationForm?.categories.map(category => {
-					return {
-						_id: category._id,
-						name: category.name,
-						weight: category.weight,
-						comment: formValue[category._id][category._id + 'Comments'] || '',
-						criteria: category.criteria.map(criterion => {
-							return {
-								_id: criterion._id,
-								display_name: criterion.display_name,
-								weight: criterion.weight,
-								value: formValue[category._id][criterion._id],
-							};
-						}),
-					};
-				}),
+				categories:
+					this.evaluationForm?.categories.map(category => {
+						return {
+							_id: category._id,
+							name: category.name,
+							weight: category.weight,
+							comment: formValue[category._id][category._id + 'Comments'] || '',
+							criteria: category.criteria.map(criterion => {
+								return {
+									_id: criterion._id,
+									display_name: criterion.display_name,
+									weight: criterion.weight,
+									value: formValue[category._id][criterion._id],
+								};
+							}),
+						};
+					}) || [],
 			},
 		};
 	}
 
 	submitEvaluation(interviewId: string, evaluationData: any): void {
 		this.talentAcquisitionService.submitEvaluation(interviewId, evaluationData).subscribe(() => {
+			this.toastService.show(this.translate.instant('talent_acquisition.evaluation_submitted_successfully'), {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
 			this.evaluationFormSubmitted.emit();
 		});
 	}
@@ -159,6 +168,23 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		const evaluation = this.interview.interview.evaluation;
 		if (evaluation && evaluation.length) {
 			this.lastEvaluation = evaluation[evaluation.length - 1];
+			this.evaluationForm = this.lastEvaluation.evaluation_form;
+		}
+	}
+
+	viewEvaluation(): void {
+		if (this.lastEvaluation && this.evaluationForm) {
+			const formValue: any = {
+				general_comments: this.evaluationForm.comment || '',
+			};
+			this.evaluationForm.categories.forEach(category => {
+				formValue[category._id] = {};
+				formValue[category._id][category._id + 'Comments'] = category.comment || '';
+				category.criteria.forEach(criterion => {
+					formValue[category._id][criterion._id] = criterion.value;
+				});
+			});
+			this.openEvaluationFormModal(formValue);
 		}
 	}
 }

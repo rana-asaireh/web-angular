@@ -34,3 +34,13 @@ export interface EvaluationFormGetModel {
 	updatedAt: Date;
 	comment?: string;
 }
+
+export interface EvaluationFormSubmitModel {
+	name: string;
+	comment: string;
+	categories: Category[];
+}
+
+export interface EvaluationSubmitModel {
+	evaluation_form: EvaluationFormSubmitModel;
+}

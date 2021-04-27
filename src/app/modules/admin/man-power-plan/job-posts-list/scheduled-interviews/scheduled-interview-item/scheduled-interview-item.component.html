@@ -20,6 +20,7 @@
 				*ngIf="interview.interview.evaluation?.length"
 				label="talent_acquisition.view_evaluation_form"
 				classes="btn-sm btn-outline-primary"
+				(clicked)="viewEvaluation()"
 			></hyr-button>
 			<hyr-button
 				*ngIf="canFillEvaluation"
