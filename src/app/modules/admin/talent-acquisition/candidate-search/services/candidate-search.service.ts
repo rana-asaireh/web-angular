@@ -21,4 +21,12 @@ export class CandidateSearchService {
 			}),
 		);
 	}
+
+	submitTags(jobApplicationId: string, tagsList: any): Observable<any> {
+		return this.http.put(`${apiPaths.jobSeeker.submitTags}`, { job_seeker: jobApplicationId, tags: tagsList }).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
 }

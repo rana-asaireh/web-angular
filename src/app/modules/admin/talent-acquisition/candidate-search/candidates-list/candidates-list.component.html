@@ -28,6 +28,7 @@
 				*ngFor="let candidate of candidates.docs"
 				[profile]="candidate"
 				[currency]="currency"
+				(tagsAdded)="addTags($event, candidate)"
 			></hyr-candidate-card>
 			<hyr-pagination
 				*ngIf="candidates && candidates.totalPages > 1"

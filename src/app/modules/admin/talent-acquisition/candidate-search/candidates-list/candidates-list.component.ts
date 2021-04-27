@@ -1,3 +1,5 @@
+import { JobSeeker } from '@shared/models/applicant';
+import { TalentAcquisitionService } from '../../services/talent-acquisition.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { Component, OnInit } from '@angular/core';
 import { CandidateSearchService } from '../services/candidate-search.service';
@@ -5,6 +7,8 @@ import { Pagination } from '@shared/models/pagination.model';
 import { getPaginationInitials } from '@shared/constants';
 import { JobSeekers } from '@shared/models/applicant';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { Tag } from '@shared/models/tag.model';
 
 @Component({
 	selector: 'hyr-candidates-list',
@@ -19,6 +23,8 @@ export class CandidatesListComponent implements OnInit {
 	constructor(
 		private candidateSearchService: CandidateSearchService,
 		private websiteSettingsService: WebsiteSettingsService,
+		public modalService: NgbModal,
+		public talentAcquisitionService: TalentAcquisitionService,
 	) {}
 
 	ngOnInit(): void {
@@ -36,6 +42,7 @@ export class CandidatesListComponent implements OnInit {
 			countryParam = country.join('&country=');
 			countryParam = 'country=' + countryParam;
 		}
+
 		const yearsOfExperienceFrom = formGroupValue.professionalInformation.yearsOfExperience?.from;
 		let yearsOfExperienceFromParam = '';
 		if (yearsOfExperienceFrom) {
@@ -257,5 +264,35 @@ export class CandidatesListComponent implements OnInit {
 		} else {
 			this.pagination = getPaginationInitials();
 		}
+	}
+
+	addTags(event: any, jobseeker: JobSeeker): void {
+		const tags = this.concatenateTags(event, jobseeker);
+		this.submitTags(tags, jobseeker._id);
+	}
+
+	submitTags(tags: any, id: string): void {
+		this.candidateSearchService.submitTags(id, tags).subscribe(() => {
+			this.closeModal();
+		});
+	}
+	concatenateTags($event: any, jobseeker: JobSeeker): Tag[] {
+		const tags = $event?.tags?.map((tag: any) => {
+			return {
+				name: tag.label,
+			};
+		});
+
+		const oldTags = jobseeker?.tags?.map((tag: Tag) => {
+			return {
+				name: tag.name,
+			};
+		});
+
+		const newTags = tags ? [...tags] : [];
+		return [...oldTags, ...newTags];
+	}
+	closeModal(): void {
+		this.modalService.dismissAll();
 	}
 }

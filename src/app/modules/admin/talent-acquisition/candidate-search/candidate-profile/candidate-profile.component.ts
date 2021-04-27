@@ -31,11 +31,7 @@ export class CandidateProfileComponent implements OnInit {
 	generateApplicantObject(profile: Profile): any {
 		return {
 			_id: profile?._id,
-			createdAt: profile?.createdAt,
-			updatedAt: profile?.updatedAt,
-			__v: profile?.__v,
 			jobseeker: profile,
-			deleted: profile.deleted,
 		};
 	}
 

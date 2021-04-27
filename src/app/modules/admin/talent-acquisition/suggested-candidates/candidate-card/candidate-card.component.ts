@@ -48,11 +48,7 @@ export class CandidateCardComponent implements OnInit {
 	generateApplicantObject(profile: JobSeeker): any {
 		return {
 			_id: profile?._id,
-			createdAt: profile?.createdAt,
-			updatedAt: profile?.updatedAt,
-			__v: profile?.__v,
 			jobseeker: profile,
-			deleted: profile.deleted,
 		};
 	}
 	getProfileImage(): void {
