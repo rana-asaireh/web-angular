@@ -9,7 +9,6 @@ import { JobSeekerLayoutComponent } from './layout/job-seeker-layout/job-seeker-
 import { IsAdminGuard } from './modules/admin/guards/isAdmin.guard';
 import { IsJobSeekerGuard } from './modules/job-seeker/guards/is-job-seeker.guard';
 import { AuthGuard } from './modules/auth/guards/auth.guard';
-import { CandidateSearchGuard } from './modules/admin/candidate-search/guards/candidate-search.guard';
 
 const routes: Routes = [
 	{
@@ -57,14 +56,6 @@ const routes: Routes = [
 				loadChildren: () =>
 					import('./modules/admin/talent-acquisition/talent-acquisition.module').then(
 						m => m.TalentAcquisitionModule,
-					),
-			},
-			{
-				path: 'candidate-search',
-				canActivate: [CandidateSearchGuard],
-				loadChildren: () =>
-					import('./modules/admin/candidate-search/candidate-search.module').then(
-						m => m.CandidateSearchModule,
 					),
 			},
 		],

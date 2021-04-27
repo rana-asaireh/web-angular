@@ -308,7 +308,7 @@ export class LeftNavService {
 				id: '6',
 				icon: '<span class="icomoon-candidates"></span>',
 				children: [],
-				link: '/admin/candidate-search',
+				link: '/admin/talent-acquisition/candidate-search',
 				userType: USER_TYPES.ADMIN,
 				hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_VIEW),
 			},
