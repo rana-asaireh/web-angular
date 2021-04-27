@@ -56,7 +56,9 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				icon: 'person',
 				type: 'redirect',
 				action: () => {
-					window.open(`/admin/candidate-search/profile/${this.applicantData?.jobseeker?._id}`);
+					window.open(
+						`/admin/talent-acquisition/candidate-search/profile/${this.applicantData?.jobseeker?._id}`,
+					);
 				},
 				title: 'candidate_search.show_profile',
 				isAllowed: this.permissionsService.isAllowedAction(),
