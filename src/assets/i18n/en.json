@@ -1112,5 +1112,13 @@
 		"shared_profiles": "Shared profiles",
 		"interview_durations": "Interview Duration Required",
 		"no_shared_profiles": "You have no shared profiles"
-	}
+	},
+    "candidate_search" : {
+        "all_candidates": "All candidates",
+        "search_by": "Search by Reference ID, Mobile ...",
+        "show_profile": "Show profile",
+        "details": "candidate details",
+        "results": "Results",
+        "tags_success": "Tags has been added successfully"
+    }
 }
