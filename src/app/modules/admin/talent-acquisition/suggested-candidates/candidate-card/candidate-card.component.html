@@ -2,8 +2,8 @@
 	<div class="justify-content-end page-head px-3 py-2">
 		<div class="d-flex flex-row align-items-center">
 			<hyr-applicant-actions-list
-				*ngIf="fakeApplicant"
-				[applicantData]="fakeApplicant"
+				*ngIf="applicantObject"
+				[applicantData]="applicantObject"
 				[actions]="actions"
 			></hyr-applicant-actions-list>
 		</div>
@@ -19,7 +19,8 @@
 				<span class="fs-13">{{ currentExperience?.job }}</span>
 				<span class="fs-13">{{ currentExperience?.company }}</span>
 				<span class="fs-13"
-					>{{ currentExperience?.city?.job_seeker }}, {{ currentExperience?.country?.job_seeker }}</span
+					>{{ currentExperience?.city?.job_seeker }} {{ currentExperience?.country?.job_seeker ? ',' : '' }}
+					{{ currentExperience?.country?.job_seeker }}</span
 				>
 
 				<span class="fs-13"
@@ -40,7 +41,7 @@
 					<hyr-skill-item height="5px" [field]="field"></hyr-skill-item>
 				</div>
 			</div>
-			<div class="pt-4 pb-4 pl-4">
+			<div class="py-4 pl-4">
 				<hyr-job-applicant-looking-status
 					[loginDate]="profile.last_login_date"
 				></hyr-job-applicant-looking-status>
