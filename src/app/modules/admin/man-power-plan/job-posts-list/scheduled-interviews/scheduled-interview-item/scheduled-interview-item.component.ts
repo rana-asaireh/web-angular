@@ -5,7 +5,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { DAYS_OF_WEEK, INTERVIEW_TIME_TYPE, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { EvaluationFormGetModel, EvaluationSubmitModel } from '@shared/models/evaluation-forms.model';
-import { Evaluation, InterviewGETModel, Slot } from '@shared/models/interview.model';
+import { InterviewGETModel, Slot } from '@shared/models/interview.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { EvaluationFormService } from 'src/app/modules/admin/evaluation-form/service/evaluation-form.service';
@@ -27,7 +27,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	canFillEvaluation = false;
 	daysUntilInterview = 0;
 	evaluationForm: EvaluationFormGetModel | undefined;
-	lastEvaluation: Evaluation | undefined;
+	evaluator = '';
 
 	constructor(
 		private datePipe: DatePipe,
@@ -90,7 +90,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 			}
 		}
 		const now = new Date();
-		if (this.interviewDate < now && !this.interview.interview.evaluation?.length) {
+		if (this.interviewDate < now && !this.interview.interview.evaluation.evaluation_form.length) {
 			// if interview time passed and evaluation form not filled allow filling evaluation form
 			this.canFillEvaluation = true;
 			this.loadEvaluationForm(this.interview.interview.details.evaluation_form);
@@ -165,15 +165,20 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	}
 
 	getLastEvaluation(): void {
-		const evaluation = this.interview.interview.evaluation;
-		if (evaluation && evaluation.length) {
-			this.lastEvaluation = evaluation[evaluation.length - 1];
-			this.evaluationForm = this.lastEvaluation.evaluation_form;
+		const evaluationForms = this.interview.interview.evaluation.evaluation_form;
+		if (evaluationForms.length) {
+			this.evaluationForm = evaluationForms[evaluationForms.length - 1];
+			const fullNamePipe = new FullNamePipe();
+			this.evaluator = fullNamePipe.transform({
+				first_name: this.interview.interview.evaluation.by[0].first_name[0],
+				middle_name: this.interview.interview.evaluation.by[0].middle_name[0],
+				last_name: this.interview.interview.evaluation.by[0].last_name[0],
+			} as any);
 		}
 	}
 
 	viewEvaluation(): void {
-		if (this.lastEvaluation && this.evaluationForm) {
+		if (this.evaluationForm) {
 			const formValue: any = {
 				general_comments: this.evaluationForm.comment || '',
 			};

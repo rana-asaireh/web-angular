@@ -50,13 +50,17 @@ export interface Slot {
 	response?: SlotResponse;
 }
 
+export interface By {
+	first_name: string[];
+	middle_name: string[];
+	last_name: string[];
+}
+
 export interface Evaluation {
 	_id: string;
-	evaluation_form: EvaluationFormGetModel;
-	score: number;
-	by: string;
-	created_at: Date;
-	updated_at: Date;
+	evaluation_form: EvaluationFormGetModel[];
+	score: number[];
+	by: By[];
 }
 
 export interface Interview {
@@ -72,7 +76,7 @@ export interface Interview {
 		last_name: string;
 	};
 	interviewers: any[];
-	evaluation?: Evaluation[];
+	evaluation: Evaluation;
 }
 
 export interface InterviewGETModel {
