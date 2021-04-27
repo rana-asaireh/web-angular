@@ -1118,6 +1118,7 @@
         "search_by": "Search by Reference ID, Mobile ...",
         "show_profile": "Show profile",
         "details": "candidate details",
-        "results": "Results"
+        "results": "Results",
+        "tags_success": "Tags has been added successfully"
     }
 }

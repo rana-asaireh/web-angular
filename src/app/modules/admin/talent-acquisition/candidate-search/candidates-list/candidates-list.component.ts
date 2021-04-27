@@ -4,11 +4,12 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { Component, OnInit } from '@angular/core';
 import { CandidateSearchService } from '../services/candidate-search.service';
 import { Pagination } from '@shared/models/pagination.model';
-import { getPaginationInitials } from '@shared/constants';
+import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { JobSeekers } from '@shared/models/applicant';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Tag } from '@shared/models/tag.model';
+import { ToastService } from '@shared/services/toast/toast.service';
 
 @Component({
 	selector: 'hyr-candidates-list',
@@ -25,6 +26,7 @@ export class CandidatesListComponent implements OnInit {
 		private websiteSettingsService: WebsiteSettingsService,
 		public modalService: NgbModal,
 		public talentAcquisitionService: TalentAcquisitionService,
+		private toastService: ToastService,
 	) {}
 
 	ngOnInit(): void {
@@ -273,6 +275,10 @@ export class CandidatesListComponent implements OnInit {
 
 	submitTags(tags: any, id: string): void {
 		this.candidateSearchService.submitTags(id, tags).subscribe(() => {
+			this.toastService.show('candidate_search.tags_success', {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
 			this.closeModal();
 		});
 	}

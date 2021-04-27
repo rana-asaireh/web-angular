@@ -5,6 +5,7 @@
 				*ngIf="applicantObject"
 				[applicantData]="applicantObject"
 				[actions]="actions"
+				(tagsAdded)="tagsAdded.emit($event)"
 			></hyr-applicant-actions-list>
 		</div>
 	</div>
