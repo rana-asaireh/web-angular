@@ -37,9 +37,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 		key: 'twoWayUpload',
 		label: 'settings.stages_builder.two_way_upload',
 		placeholder: '',
-		validation: {
-			required: true,
-		},
 		config: {
 			hideTopLabel: true,
 		},
@@ -84,14 +81,33 @@ export class StageChecklistItemFormComponent implements OnInit {
 	}
 
 	buildForm(): void {
-		this.form = this.inputsGeneratorService.generateFormGroup([
-			this.name,
-			this.documentUpload,
-			this.twoWayUpload,
-			this.uploadFromRecruiter,
-			this.uploadFromAgency,
-			this.uploadFromCandidate,
-		]);
+		this.form = this.inputsGeneratorService.generateFormGroup([this.name, this.documentUpload]);
+	}
+
+	documentUploadUpdated($event: any): void {
+		if ($event.control.value) {
+			this.form?.addControl(
+				this.twoWayUpload.key,
+				this.inputsGeneratorService.generateFormControl(this.twoWayUpload),
+			);
+			this.form?.addControl(
+				this.uploadFromRecruiter.key,
+				this.inputsGeneratorService.generateFormControl(this.uploadFromRecruiter),
+			);
+			this.form?.addControl(
+				this.uploadFromAgency.key,
+				this.inputsGeneratorService.generateFormControl(this.uploadFromAgency),
+			);
+			this.form?.addControl(
+				this.uploadFromCandidate.key,
+				this.inputsGeneratorService.generateFormControl(this.uploadFromCandidate),
+			);
+		} else {
+			this.form?.removeControl(this.twoWayUpload.key);
+			this.form?.removeControl(this.uploadFromRecruiter.key);
+			this.form?.removeControl(this.uploadFromAgency.key);
+			this.form?.removeControl(this.uploadFromCandidate.key);
+		}
 	}
 
 	closePopup(): void {

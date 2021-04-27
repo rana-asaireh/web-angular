@@ -72,6 +72,7 @@ export class StageFormComponent implements OnInit {
 	creatingNewStage = false;
 	canEditCheckListItem = true;
 	canDeleteCheckListItem = true;
+	canAddNewItemList = true;
 
 	constructor(
 		private route: ActivatedRoute,
@@ -211,7 +212,7 @@ export class StageFormComponent implements OnInit {
 		modalReference.componentInstance.category = category;
 		modalReference.result.then(
 			cheListItem => {
-				category.check_list.push(cheListItem);
+				category.check_list ? category.check_list.push(cheListItem) : (category.check_list = [cheListItem]);
 			},
 			() => {},
 		);
