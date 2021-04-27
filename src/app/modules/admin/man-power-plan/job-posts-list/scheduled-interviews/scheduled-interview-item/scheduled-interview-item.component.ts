@@ -114,6 +114,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		modal.componentInstance.isPreview = false;
 		if (formValue) {
 			modal.componentInstance.formValue = formValue;
+			modal.componentInstance.disableForm = true;
 		}
 		modal.result
 			.then(

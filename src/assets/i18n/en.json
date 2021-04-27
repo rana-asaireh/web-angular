@@ -1123,6 +1123,7 @@
 		"min": "Min",
 		"in_number_of_days": "In {{days}} days",
 		"status": "Status",
-		"evaluation_submitted_successfully": "Evaluation submitted successfully"
+		"evaluation_submitted_successfully": "Evaluation submitted successfully",
+		"submit_evaluation_confirmation_body": "Are you sure you want to submit your evaluation?"
 	}
 }

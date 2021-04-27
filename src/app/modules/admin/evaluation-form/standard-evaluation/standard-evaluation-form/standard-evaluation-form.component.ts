@@ -1,10 +1,12 @@
 import { Component, OnInit, Input, AfterViewInit, ChangeDetectorRef } from '@angular/core';
-import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-// import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { TranslateService } from '@ngx-translate/core';
+import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 
 @Component({
 	selector: 'hyr-standard-evaluation-form',
@@ -16,6 +18,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isPreview = true;
 	@Input() formValue: any;
+	@Input() disableForm = false;
 	categoryFormGroups: FormGroup[] = [];
 	generalComments: InputBase<string> = new TextArea({
 		key: 'general_comments',
@@ -29,6 +32,8 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
 		public modal: NgbActiveModal,
 		private inputsGeneratorService: InputsGeneratorService,
 		private ref: ChangeDetectorRef,
+		private modalService: NgbModal,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -38,6 +43,10 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
 	ngAfterViewInit(): void {
 		if (this.formValue) {
 			this.form.patchValue(this.formValue);
+			this.ref.detectChanges();
+		}
+		if (this.disableForm) {
+			this.form.disable();
 			this.ref.detectChanges();
 		}
 	}
@@ -59,9 +68,18 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
 
 	submitEvaluationForm(): void {
 		this.form.markAllAsTouched();
-		// scrollToFirstInvalidControl();
+		scrollToFirstInvalidControl();
 		if (this.form.valid) {
-			this.modal.close();
+			const modalReference = this.modalService.open(ModalComponent);
+			modalReference.componentInstance.body = this.translateService.instant(
+				'talent_acquisition.submit_evaluation_confirmation_body',
+			);
+			modalReference.result.then(
+				() => {
+					this.modal.close();
+				},
+				() => {},
+			);
 		}
 	}
 }

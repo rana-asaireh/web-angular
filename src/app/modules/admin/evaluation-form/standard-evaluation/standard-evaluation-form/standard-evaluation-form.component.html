@@ -28,7 +28,7 @@
 		<h5>{{ 'settings.evaluation_form.general_comments' | translate }}</h5>
 		<hyr-form-input [input]="generalComments" [form]="form"></hyr-form-input>
 	</div>
-	<div class="d-flex justify-content-center align-items-center my-3" *ngIf="!isPreview">
+	<div class="d-flex justify-content-center align-items-center my-3" *ngIf="!isPreview && !disableForm">
 		<hyr-button
 			type="button"
 			classes="btn-outline-primary mx-1"
