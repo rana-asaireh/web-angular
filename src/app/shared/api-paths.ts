@@ -276,6 +276,7 @@ export const apiPaths = {
 	},
 	candidate_search: {
 		get: `${environment.apiPath}/candidate-search`,
+		apply: `${environment.apiPath}/candidate-search/apply`,
 	},
 	timezones: `${environment.apiPath}/timezones`,
 };

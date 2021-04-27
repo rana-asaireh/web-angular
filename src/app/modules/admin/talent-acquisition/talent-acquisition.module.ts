@@ -51,6 +51,7 @@ import { SubmittedOfferStatusCardComponent } from './application-page/applicatio
 import { BoardingActionFormComponent } from './application-page/application-sub-stages/application-hiring-process/boarding-action-form/boarding-action-form.component';
 import { ChecklistWithUploadFormComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-with-upload-action-form.component';
 import { ActionsListPipe } from './application-page/application-sub-stages/application-hiring-process/actions-list.pipe';
+import { ApplyToJobModalComponent } from './stages/action-modals/apply-to-job-modal/apply-to-job-modal.component';
 const declarations = [
 	StagesComponent,
 	StagesListComponent,
@@ -97,6 +98,7 @@ const declarations = [
 	BoardingActionFormComponent,
 	ActionsListPipe,
 	SharedActionComponent,
+	ApplyToJobModalComponent,
 ];
 @NgModule({
 	declarations,

@@ -9,6 +9,7 @@
 					*ngIf="applicantObject"
 					[applicantData]="applicantObject"
 					[actions]="actions"
+					(tagsAdded)="addTags($event)"
 				></hyr-applicant-actions-list>
 			</div>
 		</div>
@@ -19,7 +20,7 @@
 		<hyr-professional-information [fields]="profile" [editable]="false"></hyr-professional-information>
 		<hyr-personal-information [fields]="profile" [editable]="false"></hyr-personal-information>
 		<hyr-work-experience [fields]="profile" [editable]="false"></hyr-work-experience>
-		<hyr-summary [fields]="profile" [editable]="false"></hyr-summary>
+		<hyr-summary [fields]="profile" [editable]="false" [fullHeight]="false"></hyr-summary>
 		<hyr-education [fields]="profile" [editable]="false"></hyr-education>
 		<hyr-certificates [fields]="profile" [editable]="false"></hyr-certificates>
 	</div>

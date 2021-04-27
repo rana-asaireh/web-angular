@@ -1119,6 +1119,10 @@
         "show_profile": "Show profile",
         "details": "candidate details",
         "results": "Results",
-        "tags_success": "Tags has been added successfully"
+        "tags_success": "Tags has been added successfully",
+        "apply": "Apply candidate",
+        "select_job": "Select job",
+        "no_video_found": "no video was uploaded for this profile",
+        "candidate_added_to_job_successfully": "Candidate added to job successfully"
     }
 }

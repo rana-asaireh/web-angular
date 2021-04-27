@@ -67,4 +67,12 @@
 			(folderUpdated)="updateFolder($event)"
 		></hyr-add-to-folder-modal>
 	</ng-template>
+
+	<!--apply to a job modal-->
+	<ng-template #applyToJobModal>
+		<hyr-apply-to-job-modal
+			(closeModal)="closeModal()"
+			(appliedToJob)="applyToJob($event)"
+		></hyr-apply-to-job-modal>
+	</ng-template>
 </div>
