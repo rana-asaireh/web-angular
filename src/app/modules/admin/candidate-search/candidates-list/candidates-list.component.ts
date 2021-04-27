@@ -198,7 +198,7 @@ export class CandidatesListComponent implements OnInit {
 			termParam = 'const=' + term;
 		}
 
-		const paramArray = [
+		this.searchQuery = [
 			countryParam,
 			yearsOfExperienceFromParam,
 			yearsOfExperienceToParam,
@@ -231,7 +231,6 @@ export class CandidatesListComponent implements OnInit {
 		]
 			.filter((param: string) => param)
 			.join('&');
-		this.searchQuery = paramArray;
 		this.loadCandidates();
 	}
 
