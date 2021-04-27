@@ -146,7 +146,6 @@ export interface Applicant {
 	stages?: Stage2[];
 	shared: any[];
 	createdAt: Date;
-	created_at?: Date;
 	updatedAt: Date;
 	__v: number;
 	by?: any[];

@@ -92,7 +92,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		this.form.addControl('selectAllPages', this.inputsGenerator.generateFormControl(this.selectAllPages));
 		this.form.addControl('posts', this.postsFormGroup);
 		if (this.type === 'job_requisitions') {
-			setTimeout(() => this.form.controls.jobRequisitionType.setValue('sent'));
+			this.checkPermissions();
 		}
 		this.loadPosts();
 		this.initUserOrgStructuresDropdown();
@@ -101,6 +101,21 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		}
 
 		this.initRoles();
+	}
+
+	checkPermissions(): void {
+		if (
+			!this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
+			!this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) &&
+			!this.currentUserService.isSuperAdmin()
+		) {
+			setTimeout(() => this.form.controls.jobRequisitionType.setValue('received'));
+			this.form.controls.jobRequisitionType.disable();
+			this.received = true;
+		} else {
+			setTimeout(() => this.form.controls.jobRequisitionType.setValue('sent'));
+			this.received = false;
+		}
 	}
 
 	initRoles(): void {

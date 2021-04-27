@@ -3,10 +3,11 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { DAYS_OF_WEEK, INTERVIEW_TIME_TYPE, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { DAYS_OF_WEEK, FIXED_ROLES, INTERVIEW_TIME_TYPE, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { EvaluationFormGetModel, EvaluationSubmitModel } from '@shared/models/evaluation-forms.model';
 import { InterviewGETModel, Slot } from '@shared/models/interview.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { EvaluationFormService } from 'src/app/modules/admin/evaluation-form/service/evaluation-form.service';
 import { StandardEvaluationFormComponent } from 'src/app/modules/admin/evaluation-form/standard-evaluation/standard-evaluation-form/standard-evaluation-form.component';
@@ -28,6 +29,8 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	daysUntilInterview = 0;
 	evaluationForm: EvaluationFormGetModel | undefined;
 	evaluator = '';
+	evaluationFilled = false;
+	hasPermission = false;
 
 	constructor(
 		private datePipe: DatePipe,
@@ -36,9 +39,11 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		public modalService: NgbModal,
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
+		this.checkPermissions();
 		this.formatInterviewerStr();
 		this.getInterviewTime();
 		this.getLastEvaluation();
@@ -90,7 +95,8 @@ export class ScheduledInterviewItemComponent implements OnInit {
 			}
 		}
 		const now = new Date();
-		if (this.interviewDate < now && !this.interview.interview.evaluation.evaluation_form.length) {
+		this.evaluationFilled = !!this.interview.interview.evaluation.evaluation_form.length;
+		if (this.interviewDate < now && !this.evaluationFilled) {
 			// if interview time passed and evaluation form not filled allow filling evaluation form
 			this.canFillEvaluation = true;
 			this.loadEvaluationForm(this.interview.interview.details.evaluation_form);
@@ -192,5 +198,10 @@ export class ScheduledInterviewItemComponent implements OnInit {
 			});
 			this.openEvaluationFormModal(formValue);
 		}
+	}
+
+	checkPermissions(): void {
+		this.hasPermission =
+			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) || this.currentUserService.isSuperAdmin();
 	}
 }
