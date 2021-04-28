@@ -37,6 +37,7 @@
 				[pageSize]="pagination.pageSize"
 				class="d-flex align-items-end justify-content-end flex-fill text-capitalize m-1"
 				[maxSize]="5"
+				(valueChange)="changePage($event)"
 			>
 			</hyr-pagination>
 		</div>
