@@ -3,7 +3,7 @@ import { FormGroup } from '@angular/forms';
 import { NgbModal, NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { ACTIONS, FIXED_ROLES, INTERVIEW_TIME_TYPE, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { STAGE_ACTIONS, FIXED_ROLES, INTERVIEW_TIME_TYPE, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Action, Applicant, CurrentStage } from '@shared/models/applicant';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
@@ -28,7 +28,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	@Input() stages: Stage[] = [];
 	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
 	nextStage: Stage | null = null;
-	ACTIONS = ACTIONS;
+	ACTIONS = STAGE_ACTIONS;
 	currentStage!: Stage;
 	interviewsList: InterviewGETModel[] = [];
 	interviewActionFromEditMode = false;
@@ -153,7 +153,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		) {
 			return (
 				this.isCurrentUseAJobPostRecruiter() ||
-				(action === ACTIONS.SHARED && this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key))
+				(action === STAGE_ACTIONS.SHARED &&
+					this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key))
 			);
 		}
 		return false;
@@ -163,7 +164,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		// this should check for interview action in the next stage, if so show it here
 		return (
 			this.isCurrentUseAJobPostRecruiter() &&
-			!!(nextStageActions || []).find((action: Action) => action.name === ACTIONS.INTERVIEW)
+			!!(nextStageActions || []).find((action: Action) => action.name === STAGE_ACTIONS.INTERVIEW)
 		);
 	}
 
@@ -181,7 +182,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		const currentStage = this.stages.find(stage => stage._id === this.application.current_stage.stage?._id);
 		return (
 			!!currentStage?.actions?.find(action => {
-				return action.name === ACTIONS.INTERVIEW;
+				return action.name === STAGE_ACTIONS.INTERVIEW;
 			}) && this.isCurrentUseAJobPostRecruiter()
 		);
 	}
