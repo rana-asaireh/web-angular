@@ -37,4 +37,18 @@ export class CandidateSearchService {
 			}),
 		);
 	}
+
+	/**
+	 * get all jobs [published & expired]
+	 * @return Observable
+	 */
+	getJobsList(title: string): Observable<any> {
+		return this.http
+			.get(`${apiPaths.jobSeeker.jobPost}?published=${true}&expired=${false}&title=${title || ''}`)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
 }

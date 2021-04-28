@@ -1,9 +1,9 @@
+import { CandidateSearchService } from './../../../candidate-search/services/candidate-search.service';
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 
 @Component({
 	selector: 'hyr-apply-to-job-modal',
@@ -25,7 +25,7 @@ export class ApplyToJobModalComponent implements OnInit {
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
-		private talentAcquisitionService: TalentAcquisitionService,
+		private candidateSearchService: CandidateSearchService,
 	) {}
 
 	ngOnInit(): void {
@@ -33,9 +33,9 @@ export class ApplyToJobModalComponent implements OnInit {
 		this.getJobsList();
 	}
 
-	// get list of jobs to select the shortlist destination
-	getJobsList(title: string = ''): any {
-		this.talentAcquisitionService.getJobsList(title).subscribe((jobsList: any) => {
+	// get list of jobs to select the applied stage destination
+	getJobsList(event?: any): any {
+		this.candidateSearchService.getJobsList(event?.data?.term).subscribe((jobsList: any) => {
 			this.jobsList.options = jobsList.docs.map((job: any) => {
 				return {
 					id: this.jobsList?.options?.length,
