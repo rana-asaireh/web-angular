@@ -1,6 +1,6 @@
 import { GeneralInformationModalComponent } from './general-information-modal/general-information-modal.component';
 import { ProfileBaseComponent } from '../profile-base/profile-base.component';
-import { Component, OnInit, OnChanges } from '@angular/core';
+import { Component, OnInit, OnChanges, Input } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { WorkExperience } from '@shared/models/profile.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -14,6 +14,11 @@ import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants';
 	styleUrls: ['./general-information.component.scss'],
 })
 export class GeneralInformationComponent extends ProfileBaseComponent implements OnInit, OnChanges {
+	constructor(private sanitizer: DomSanitizer, modalService: NgbModal, private filesService: FilesService) {
+		super(modalService);
+	}
+
+	@Input() fullHeight = true;
 	schema = {
 		profile_picture: { existed: false, type: 'text' },
 		profile_video: { existed: false, type: 'text' },
@@ -36,9 +41,7 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 	currentWorkExperience: WorkExperience | undefined;
 	profileImage: any;
 	DEFAULT_USER_LOGO_CLASS = DEFAULT_USER_LOGO_CLASS;
-	constructor(private sanitizer: DomSanitizer, modalService: NgbModal, private filesService: FilesService) {
-		super(modalService);
-	}
+
 	ngOnChanges(): void {
 		this.currentWorkExperience = this.fields?.work_experiences.find((item: any) => item.default);
 	}

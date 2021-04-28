@@ -52,6 +52,16 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	ngAfterViewInit(): void {
 		this.actionsList = [
 			{
+				key: 'show_profile',
+				icon: 'person',
+				type: 'redirect',
+				action: () => {
+					window.open(`/admin/talent-acquisition/candidate-search/profile/${this.applicantData?._id}`);
+				},
+				title: 'candidate_search.show_profile',
+				isAllowed: this.permissionsService.isAllowedAction(),
+			},
+			{
 				key: 'profile_video',
 				icon: 'videocam',
 				modal: this.videoModal,
@@ -259,7 +269,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 
 	rateJobSeeker(ratingData: any): void {
 		this.talentAcquisitionService
-			.rateCandidate(this.applicantData.jobseeker._id, ratingData)
+			.rateCandidate(this.applicantData._id, ratingData)
 			.subscribe((candidateRating: any) => {
 				this.candidateRating = candidateRating.ratings;
 
@@ -351,7 +361,8 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	}
 
 	downloadApplicantCV(): void {
-		const fileKey = this.applicantData.job_seeker_cv;
+		const fileKey =
+			this.applicantData.job_seeker_cv || this.applicantData.jobseeker.cvs.find(cv => cv.default)?.file;
 		const fullNamePipe = new FullNamePipe();
 		const fileName = `${fullNamePipe.transform(this.applicantData.jobseeker)}_cv`;
 		if (!fileKey) {
@@ -362,7 +373,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			return;
 		}
 		this.filesService.getFile(fileKey).subscribe(data => {
-			downloadFile(fileName, data);
+			downloadFile(fileName + '.' + fileKey.split('.')[1], data);
 		});
 	}
 }

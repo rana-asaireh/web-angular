@@ -1,7 +1,9 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { WorkExperience } from '@shared/models/work-experience.model';
+import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
-import { FormGroup } from '@angular/forms';
-import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { JobSeeker } from '@shared/models/applicant';
+import { FilesService } from '@shared/services/files.service';
+import { DomSanitizer } from '@angular/platform-browser';
 
 @Component({
 	selector: 'hyr-candidate-card',
@@ -9,7 +11,11 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 	styleUrls: ['./candidate-card.component.scss'],
 })
 export class CandidateCardComponent implements OnInit {
-	@Input() formGroup: FormGroup = new FormGroup({});
+	@Input() profile!: JobSeeker;
+	applicantObject!: any;
+	@Input() currency!: string;
+	@Output() tagsAdded = new EventEmitter<any>();
+	currentExperience: WorkExperience | undefined;
 	selectApplicant = new Checkbox({
 		key: 'selectApplicant',
 		label: 'talent_acquisition.select',
@@ -19,11 +25,38 @@ export class CandidateCardComponent implements OnInit {
 			classes: 'text-headings fs-14',
 		},
 	});
-	actions = ['rate_applicant', 'add_to_folder', 'short_to_job', 'show_applicant_cv', 'add_tag'];
-
-	constructor(private inputsGenerator: InputsGeneratorService) {}
+	actions = [
+		'rate_applicant',
+		'add_to_folder',
+		'show_profile',
+		'show_applicant_cv',
+		'add_tag',
+		'profile_video',
+		'show_applicant_history',
+	];
+	profileImage!: any;
+	constructor(private filesService: FilesService, private sanitizer: DomSanitizer) {}
 
 	ngOnInit(): void {
-		this.formGroup.addControl('selectApplicant', this.inputsGenerator.generateFormControl(this.selectApplicant));
+		this.currentExperience =
+			this.profile?.work_experiences.find((item: any) => item.default) ??
+			this.profile?.work_experiences.find((item: any) => item.currently_working);
+		this.getProfileImage();
+		this.applicantObject = this.generateApplicantObject(this.profile);
+	}
+
+	generateApplicantObject(profile: JobSeeker): any {
+		return {
+			_id: profile?._id,
+			jobseeker: profile,
+		};
+	}
+	getProfileImage(): void {
+		if (this.profile?.profile_picture) {
+			this.filesService.getFile(this.profile?.profile_picture).subscribe(res => {
+				const objectURL = URL.createObjectURL(res);
+				this.profileImage = this.sanitizer.bypassSecurityTrustUrl(objectURL);
+			});
+		}
 	}
 }
