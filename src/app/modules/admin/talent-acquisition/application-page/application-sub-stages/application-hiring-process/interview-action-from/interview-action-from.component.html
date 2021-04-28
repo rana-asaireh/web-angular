@@ -1,9 +1,25 @@
 <div>
 	<div *ngIf="!editMode" class="bg-body pb-4">
 		<div *ngFor="let interview of interviewsList" class="card w-100 mb-4 p-4">
-			<h6>
-				{{ 'talent_acquisition.interview_details' | translate }}
-			</h6>
+			<div class="d-flex justify-content-between align-items-center">
+				<h6>
+					{{ 'talent_acquisition.interview_details' | translate }}
+				</h6>
+				<h6
+					class="text-success"
+					*ngIf="interview.interview.details.response && interview.interview.details.response.accepted"
+				>
+					{{ 'talent_acquisition.approved' | translate }}
+				</h6>
+				<h6
+					class="text-danger"
+					*ngIf="interview.interview.details.response && !interview.interview.details.response.accepted"
+					[ngbTooltip]="interview.interview.details.response.reason"
+					placement="bottom"
+				>
+					{{ 'talent_acquisition.rejected' | translate }}
+				</h6>
+			</div>
 
 			<div class="d-flex">
 				<div class="d-flex flex-column mr-2">
@@ -126,7 +142,7 @@
 								</ng-template>
 								<ng-template ngbPanelContent>
 									<div class="w-100">
-										<div class="my3 d-flex justify-content-between">
+										<div class="d-flex justify-content-between">
 											<hyr-button
 												classes="btn-primary"
 												type="button"

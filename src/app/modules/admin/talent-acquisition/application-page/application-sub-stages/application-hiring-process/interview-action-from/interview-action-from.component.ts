@@ -277,7 +277,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 					.map(slot => {
 						return formatDate(
 							slot.time,
-							'd MMM, y - h:m:sa',
+							'd MMM, y - h:m a',
 							this.translateService.currentLang || this.translateService.langs[0],
 						);
 					})
