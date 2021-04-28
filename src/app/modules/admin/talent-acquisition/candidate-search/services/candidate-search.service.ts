@@ -39,7 +39,7 @@ export class CandidateSearchService {
 	}
 
 	/**
-	 * get all jobs [published & expired]
+	 * get all jobs [published & not expired]
 	 * @return Observable
 	 */
 	getJobsList(title: string): Observable<any> {
