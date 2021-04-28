@@ -19,7 +19,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 	@Input() isStatus = false;
 	@Input() searchTerm = '';
 	@Output() filterChanged = new EventEmitter<any>();
-	@Output() dropDownSearched = new EventEmitter<any>();
+	@Output() dropDownSearch = new EventEmitter<any>();
 	formGroup: FormGroup = new FormGroup({});
 	sendDateTo = true;
 	itemLimit = 5;
@@ -219,7 +219,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 	}
 
 	emitDropDownSearch(event: any): void {
-		this.dropDownSearched.emit(event);
+		this.dropDownSearch.emit(event);
 	}
 
 	getSubSectionFormGroup(child: FilterAccordionSectionBasicChild): FormGroup {

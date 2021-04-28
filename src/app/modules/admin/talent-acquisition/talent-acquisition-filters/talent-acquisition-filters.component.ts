@@ -6,7 +6,11 @@ import { TranslateService } from '@ngx-translate/core';
 import { CountriesAndCitiesService } from '../../dropdown-values/countries-and-cities/countries-and-cities.service';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
-import { FilterAccordionSection } from '@shared/models/filterAccordionSection.model';
+import {
+	FilterAccordionSection,
+	FilterAccordionSectionBasicChild,
+	FilterAccordionSectionChild,
+} from '@shared/models/filterAccordionSection.model';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { SectorsList } from '@shared/models/sectors.model';
 import { FunctionalAreasList } from '@shared/models/functional-areas.model';
@@ -464,8 +468,52 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 		}
 	}
 
-	dropDownSearched(event: any): void {
-		console.log('dropDownSearched', event);
+	dropDownSearch(event: any): void {
+		let loadOptionsCall: any = null;
+		switch (event.event.input.key) {
+			case 'sectors':
+				loadOptionsCall = this.loadSectors(event.event.data.term);
+				break;
+			case 'functionalAreas':
+				loadOptionsCall = this.loadFunctionalArea(event.event.data.term);
+				break;
+			case 'experienceLevels':
+				loadOptionsCall = this.loadExperienceLevels(event.event.data.term);
+				break;
+			case 'highestEducation':
+				loadOptionsCall = this.loadHighestEducationList(event.event.data.term);
+				break;
+			case 'jobTypes':
+				loadOptionsCall = this.loadJobTypes(event.event.data.term);
+				break;
+			case 'university':
+				loadOptionsCall = this.loadUniversitiesList(event.event.data.term);
+				break;
+			case 'studyMajorsList':
+				loadOptionsCall = this.loadStudyMajorsList(event.event.data.term);
+				break;
+			case 'languages':
+				loadOptionsCall = this.loadLanguagesList(event.event.data.term);
+				break;
+			case 'visaStatuses':
+				loadOptionsCall = this.loadVisaStatusesList(event.event.data.term);
+				break;
+			case 'gender':
+				loadOptionsCall = this.loadGendersList(event.event.data.term);
+				break;
+			case 'maritalStatuses':
+				loadOptionsCall = this.loadMaritalStatusesList(event.event.data.term);
+				break;
+
+			default:
+				break;
+		}
+		if (loadOptionsCall) {
+			loadOptionsCall.subscribe((options: any) => {
+				const dropdown = this.getAccordionSectionChildObject(event.key, event.event.input.key) as Dropdown;
+				dropdown.options?.splice(0, dropdown.options.length, ...this.getDropdownOptions(options));
+			});
+		}
 	}
 
 	getCountriesList(query: string = ''): any {
@@ -555,5 +603,19 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 			{ name: term },
 			DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 		);
+	}
+
+	getAccordionSectionChildObject(sectionKey: string, inputKey: string): FilterAccordionSectionChild | null {
+		const section = this.filterSections.find(sectionObj => {
+			return sectionObj.key === sectionKey;
+		});
+		if (section) {
+			return (
+				section.children.find(child => {
+					return (child as FilterAccordionSectionBasicChild).key === inputKey;
+				}) || null
+			);
+		}
+		return null;
 	}
 }

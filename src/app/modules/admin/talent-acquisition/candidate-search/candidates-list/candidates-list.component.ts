@@ -36,6 +36,38 @@ export class CandidatesListComponent implements OnInit {
 	}
 	// TODO: enhance filters form keys
 	filter(formGroupValue: any): void {
+		// term
+		// mobile
+		// email
+		// country
+		// city
+		// sector
+		// functional_area
+		// years_of_experience_from
+		// years_of_experience_to
+		// experience_level
+		// highest_education
+		// current_job_type
+		// salary_from
+		// salary_to
+		// expected_salary_from
+		// expected_salary_to
+		// university
+		// study_field
+		// company_name
+		// languages
+		// nationality
+		// visa_status
+		// gender
+		// age_from
+		// age_to
+		// marital_status
+		// name
+		// national_id
+		// driving_license
+		// profile_pic
+		// elevator_pitch
+		// type
 		const country = Object.keys(formGroupValue.location.country).filter(
 			(key: string) => formGroupValue.location.country[key] && !key.includes('selectAll'),
 		);
@@ -67,12 +99,17 @@ export class CandidatesListComponent implements OnInit {
 		if (sectors) {
 			sectorsParam = 'sectors=' + sectors;
 		}
-		const highestEducation = formGroupValue.professionalInformation.highest_education;
+		const highestEducation = formGroupValue.professionalInformation.highestEducation;
 		let highestEducationParam = '';
 		if (highestEducation) {
 			highestEducationParam = 'highest_education=' + highestEducation;
 		}
-		const experienceLevel = formGroupValue.professionalInformation.experience_level;
+		const jobType = formGroupValue.professionalInformation.jobTypes;
+		let jobTypeParam = '';
+		if (jobType) {
+			jobTypeParam = 'job_type=' + jobType;
+		}
+		const experienceLevel = formGroupValue.professionalInformation.experienceLevels;
 		let experienceLevelParam = '';
 		if (experienceLevel) {
 			experienceLevelParam = 'experience_level=' + experienceLevel;
@@ -89,12 +126,18 @@ export class CandidatesListComponent implements OnInit {
 			salaryToParam = 'salary_to=' + salaryTo;
 		}
 
-		const expectedSalaryFrom = formGroupValue.professionalInformation.currentlyMonthlySalary?.from;
+		const noticePeriod = formGroupValue.professionalInformation.notice_period;
+		let noticePeriodParam = '';
+		if (noticePeriod) {
+			noticePeriodParam = 'notice_period=' + noticePeriod;
+		}
+
+		const expectedSalaryFrom = formGroupValue.professionalInformation.expectedMonthlySalary?.from;
 		let expectedSalaryFromParam = '';
 		if (expectedSalaryFrom) {
 			expectedSalaryFromParam = 'expected_salary_from=' + expectedSalaryFrom;
 		}
-		const expectedSalaryTo = formGroupValue.professionalInformation.currentlyMonthlySalary?.to;
+		const expectedSalaryTo = formGroupValue.professionalInformation.expectedMonthlySalary?.to;
 		let expectedSalaryToParam = '';
 		if (expectedSalaryTo) {
 			expectedSalaryToParam = 'expected_salary_to=' + expectedSalaryTo;
@@ -124,7 +167,7 @@ export class CandidatesListComponent implements OnInit {
 			languagesParam = 'languages=' + languages;
 		}
 
-		const nationality = formGroupValue.demographicallyInformation.nationality;
+		const nationality = formGroupValue.demographicallyInformation.nationalities;
 		let nationalityParam = '';
 		if (nationality) {
 			nationalityParam = 'nationality=' + nationality;
@@ -159,11 +202,10 @@ export class CandidatesListComponent implements OnInit {
 		if (maritalStatus) {
 			maritalStatusParam = 'marital_status=' + maritalStatus;
 		}
-
 		const name = formGroupValue.personalInformation.name;
 		let nameParam = '';
 		if (name) {
-			nameParam = 'const=' + name;
+			nameParam = 'name=' + name;
 		}
 
 		const mobile = formGroupValue.personalInformation.mobileNumber;
@@ -175,7 +217,19 @@ export class CandidatesListComponent implements OnInit {
 		const email = formGroupValue.personalInformation.email;
 		let emailParam = '';
 		if (email) {
-			emailParam = 'const=' + email;
+			emailParam = 'email=' + email;
+		}
+
+		const nationalNumber = formGroupValue.personalInformation.nationalNumber;
+		let nationalNumberParam = '';
+		if (nationalNumber) {
+			nationalNumberParam = 'national_number=' + nationalNumber;
+		}
+
+		const referenceIdNumber = formGroupValue.personalInformation.referenceIdNumber;
+		let referenceIdNumberParam = '';
+		if (referenceIdNumber) {
+			referenceIdNumberParam = 'reference_id=' + referenceIdNumber;
 		}
 
 		const drivingLicense = formGroupValue.otherInformation.drivingLicense;
@@ -214,6 +268,7 @@ export class CandidatesListComponent implements OnInit {
 			functionalAreaParam,
 			sectorsParam,
 			highestEducationParam,
+			jobTypeParam,
 			experienceLevelParam,
 			salaryFromParam,
 			salaryToParam,
@@ -237,6 +292,9 @@ export class CandidatesListComponent implements OnInit {
 			elevatorPitchParam,
 			lastActiveInDaysParam,
 			termParam,
+			noticePeriodParam,
+			nationalNumberParam,
+			referenceIdNumberParam,
 		]
 			.filter((param: string) => param)
 			.join('&');
