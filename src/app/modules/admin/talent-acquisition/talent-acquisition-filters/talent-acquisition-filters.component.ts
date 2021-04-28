@@ -175,17 +175,6 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 								options: this.getDropdownOptions(experienceLevelsList),
 							}),
 							new Dropdown({
-								key: 'highestEducation',
-								label: 'talent_acquisition.highest_education',
-								value: '',
-								config: {
-									isSearchable: true,
-									classes: 'w-100',
-								},
-								placeholder: 'talent_acquisition.highest_education',
-								options: this.getDropdownOptions(highestEducationList),
-							}),
-							new Dropdown({
 								key: 'jobTypes',
 								label: 'talent_acquisition.current_job_type',
 								value: '',
@@ -339,7 +328,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 									isSearchable: true,
 									classes: 'w-100',
 								},
-								placeholder: 'talent_acquisition.gender',
+								placeholder: 'talent_acquisition.marital_status',
 								options: this.getDropdownOptions(maritalStatusList),
 							}),
 						],
@@ -503,6 +492,9 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 				break;
 			case 'maritalStatuses':
 				loadOptionsCall = this.loadMaritalStatusesList(event.event.data.term);
+				break;
+			case 'nationalities':
+				loadOptionsCall = this.getCountriesList(event.event.data.term);
 				break;
 
 			default:

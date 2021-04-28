@@ -70,7 +70,7 @@
 							[form]="formGroup"
 							[searchTerm]="searchTerm"
 							(filterChanged)="emitFilterChanged(section, formGroup.value)"
-							(dropDownSearch)="emitDropDownSearch($event)"
+							(dropDownSearch)="emitDropDownSearch({ event: $event, key: section.key })"
 						>
 						</hyr-job-post-accordion-content>
 					</div>
