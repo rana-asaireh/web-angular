@@ -21,6 +21,8 @@ export class CandidatesListComponent implements OnInit {
 	currency = '';
 	pagination: Pagination = getPaginationInitials();
 	searchQuery = '';
+	term = '';
+	filterFormGroupValue = '';
 	constructor(
 		private candidateSearchService: CandidateSearchService,
 		private websiteSettingsService: WebsiteSettingsService,
@@ -36,7 +38,8 @@ export class CandidatesListComponent implements OnInit {
 	}
 	// TODO: enhance filters form keys
 	filter(formGroupValue: any): void {
-		// city
+		this.filterFormGroupValue = formGroupValue;
+
 		const country = Object.keys(formGroupValue.location.country).filter(
 			(key: string) => formGroupValue.location.country[key] && !key.includes('selectAll'),
 		);
@@ -224,10 +227,9 @@ export class CandidatesListComponent implements OnInit {
 		if (lastActiveInDays) {
 			lastActiveInDaysParam = 'last_active_in_days=' + lastActiveInDays;
 		}
-		const term = formGroupValue.query;
 		let termParam = '';
-		if (term) {
-			termParam = 'const=' + term;
+		if (this.term) {
+			termParam = 'term=' + this.term;
 		}
 
 		this.searchQuery = [
@@ -271,20 +273,27 @@ export class CandidatesListComponent implements OnInit {
 	}
 
 	search($event: any): void {
-		this.searchQuery = this.searchQuery ? `term=${$event?.query}` : `&term=${$event?.query}`;
-		this.loadCandidates();
+		this.term = $event?.query;
+		if (this.filterFormGroupValue) {
+			this.filter(this.filterFormGroupValue);
+		} else {
+			this.searchQuery = `term=${$event?.query}`;
+			this.loadCandidates();
+		}
 	}
 
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
 		this.loadCandidates();
 	}
+
 	loadCandidates(): void {
 		this.candidateSearchService.get(this.searchQuery, this.pagination.page).subscribe((result: any) => {
 			this.candidates = result;
 			this.setPagination(result.page, result.totalDocs, result.limit);
 		});
 	}
+
 	setPagination(page: number, collectionSize: number, pageSize: number): void {
 		if (this.pagination) {
 			this.pagination.page = page;
