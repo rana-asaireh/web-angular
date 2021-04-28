@@ -5,7 +5,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { DAYS_OF_WEEK, FIXED_ROLES, INTERVIEW_TIME_TYPE, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { EvaluationFormGetModel, EvaluationSubmitModel } from '@shared/models/evaluation-forms.model';
-import { InterviewGETModel, Slot } from '@shared/models/interview.model';
+import { InterviewGETModel } from '@shared/models/interview.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -66,16 +66,16 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		this.interviewerStr = arr.join(', ');
 	}
 
-	formatSlotTime(slot: Slot): string {
-		const startTime = this.datePipe.transform(slot.time, 'h:mm a');
-		const endTimeDateObj = new Date(slot.time);
+	formatSlotTime(slot: any): string {
+		const startTime = this.datePipe.transform(slot, 'h:mm a');
+		const endTimeDateObj = new Date(slot);
 		endTimeDateObj.setMinutes(endTimeDateObj.getMinutes() + slot.duration);
 		const endTime = this.datePipe.transform(endTimeDateObj, 'h:mm a');
 		const date = this.datePipe.transform(endTimeDateObj, 'd MMM, y');
 		const dayOfWeek = this.translate.instant(DAYS_OF_WEEK[endTimeDateObj.getDay()]);
 		let slotStr = '';
 		if (startTime && endTime && date) {
-			slotStr = `${dayOfWeek} ${startTime} - ${endTime} (${slot.timezone}) ${date}`;
+			slotStr = `${dayOfWeek} ${startTime} - ${endTime} ${date}`;
 		}
 
 		return slotStr;
@@ -83,15 +83,15 @@ export class ScheduledInterviewItemComponent implements OnInit {
 
 	getInterviewTime(): void {
 		if (this.interview.interview.type === INTERVIEW_TIME_TYPE.FIXED) {
-			this.interviewTimeStr = this.formatSlotTime(this.interview.interview.slots[0]);
-			this.interviewDate = new Date(this.interview.interview.slots[0].time);
+			this.interviewTimeStr = this.formatSlotTime(this.interview.interview.details.time);
+			this.interviewDate = new Date(this.interview.interview.details.time);
 		} else {
 			const selectedSlot = this.interview.interview.slots.find(slot => {
 				return slot.response && slot.response.accepted;
 			});
 			if (selectedSlot) {
-				this.interviewTimeStr = this.formatSlotTime(selectedSlot);
-				this.interviewDate = new Date(selectedSlot.time);
+				this.interviewTimeStr = this.formatSlotTime(this.interview.interview.details.time);
+				this.interviewDate = new Date(this.interview.interview.details.time);
 			}
 		}
 		const now = new Date();
