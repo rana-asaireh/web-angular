@@ -325,4 +325,6 @@ export interface Profile {
 	summary: string;
 	ratings: Rating[];
 	total_rating?: number;
+	createdAt: Date;
+	updatedAt: Date;
 }

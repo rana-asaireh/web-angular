@@ -538,7 +538,7 @@
 		"reference": "Reference Id:",
 		"summary": "Summary",
 		"tags": "#Tags",
-		"video_profile": "Video Profile",
+		"video_profile": "Profile Video",
 		"age": "age",
 		"view_certificate": "View certificate",
 		"view_cv": "View CV",
@@ -609,8 +609,9 @@
 		"select_time_slot": "Select your preferred time slot",
 		"selected_time_slot": "Selected time slot",
 		"upload_documents": "Upload Documents",
-		"files_uploaded_successfully": "Files uploaded successfully"
-	},
+		"files_uploaded_successfully": "Files uploaded successfully",
+        "no_profile_video_uploaded": "No Profile Video Uploaded"
+    },
 	"others": {
 		"submit": "Submit",
 		"shared.modals.ok": "ok",
@@ -1110,7 +1111,6 @@
 		"reject_application_confirmation_popup_header": "Reject application confirmation",
 		"reject_application_confirmation_popup_body": "Are you sure you want to reject this job application?",
 		"shared_profiles": "Shared profiles",
-		"no_shared_profiles": "You have no shared profiles",
 		"interviewer": "Interviewer(s)",
 		"filter_by": "Filter By",
 		"all": "All",
@@ -1121,6 +1121,20 @@
 		"fill_evaluation": "Fill Evaluation",
 		"min": "Min",
 		"in_number_of_days": "In {{days}} days",
-		"status": "Status"
-	}
+		"status": "Status",
+		"interview_durations": "Interview Duration Required",
+		"no_shared_profiles": "You have no shared profiles"
+	},
+    "candidate_search" : {
+        "all_candidates": "All candidates",
+        "search_by": "Search by Reference ID, Mobile ...",
+        "show_profile": "Show profile",
+        "details": "candidate details",
+        "results": "Results",
+        "tags_success": "Tags has been added successfully",
+        "apply": "Apply candidate",
+        "select_job": "Select job",
+        "no_video_found": "no video was uploaded for this profile",
+        "candidate_added_to_job_successfully": "Candidate added to job successfully"
+    }
 }

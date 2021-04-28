@@ -115,6 +115,10 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 					start_date: generateDateObject(item.start_date),
 					university_or_school: item.university_or_school?._id,
 				});
+
+				if (this.grade.validation) {
+					this.grade.validation.max = item.grading_system;
+				}
 			});
 
 			this.ref.detectChanges();

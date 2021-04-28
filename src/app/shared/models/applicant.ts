@@ -9,6 +9,8 @@ import { Tag } from '@shared/models/tag.model';
 import { JobPostGETModel } from './job-post.model';
 
 export interface JobSeeker {
+	updatedAt: Date;
+	createdAt: Date;
 	complete_step: number;
 	completed: boolean;
 	total_rating: number;
@@ -16,6 +18,7 @@ export interface JobSeeker {
 	deleted: boolean;
 	type: string;
 	_id: string;
+	last_login_date: Date;
 	summary: string;
 	are_you_an_ex_employee: boolean;
 	employee_id: string;
@@ -53,6 +56,7 @@ export interface JobSeeker {
 	email: string;
 	cvs: any[];
 	skills: ProfileSkill[];
+	last_activity_date: Date;
 	languages: Language[];
 	work_experiences: WorkExperience[];
 	education_information: Education[];
@@ -153,6 +157,18 @@ export interface Applicant {
 
 export interface Applicants {
 	docs: Applicant[];
+	totalDocs: number;
+	limit: number;
+	totalPages: number;
+	page: number;
+	pagingCounter: number;
+	hasPrevPage: boolean;
+	hasNextPage: boolean;
+	prevPage?: any;
+	nextPage?: any;
+}
+export interface JobSeekers {
+	docs: JobSeeker[];
 	totalDocs: number;
 	limit: number;
 	totalPages: number;

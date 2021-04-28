@@ -274,5 +274,9 @@ export const apiPaths = {
 		getTheme: environment.apiPath + '/theme-settings/',
 		getWebsiteSettings: environment.apiPath + '/website-settings',
 	},
+	candidate_search: {
+		get: `${environment.apiPath}/candidate-search`,
+		apply: `${environment.apiPath}/candidate-search/apply`,
+	},
 	timezones: `${environment.apiPath}/timezones`,
 };

@@ -20,6 +20,7 @@ export class SearchBarComponent implements OnInit {
 	@Input() filterOptions: { id: number; key: string; value: string }[] = [];
 	@Input() filterPlaceHolder = '';
 	@Input() filter = '';
+	@Input() searchLabel = '';
 	@Output() filterChange = new EventEmitter();
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() queryFieldChange = new EventEmitter<any>();
@@ -29,7 +30,7 @@ export class SearchBarComponent implements OnInit {
 
 	query: InputBase<string> = new TextBox({
 		key: 'query',
-		label: 'others.search',
+		label: this.searchLabel || 'others.search',
 		config: {
 			hideTopLabel: true,
 			classes: 'text-capitalize form-control-md',
@@ -70,7 +71,7 @@ export class SearchBarComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.addFormInputs();
-		this.query.label = this.translateService.instant('others.shared.search_bar.label');
+		this.query.label = this.searchLabel || this.translateService.instant('others.shared.search_bar.label');
 		this.filterInput.options = this.filterInput?.options?.map((item: any) => {
 			item.value = `settings.admin.status.${item.key}`;
 			return item;
