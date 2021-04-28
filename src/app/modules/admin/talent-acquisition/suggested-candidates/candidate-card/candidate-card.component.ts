@@ -33,6 +33,7 @@ export class CandidateCardComponent implements OnInit {
 		'add_tag',
 		'profile_video',
 		'show_applicant_history',
+		'apply_applicant',
 	];
 	profileImage!: any;
 	constructor(private filesService: FilesService, private sanitizer: DomSanitizer) {}

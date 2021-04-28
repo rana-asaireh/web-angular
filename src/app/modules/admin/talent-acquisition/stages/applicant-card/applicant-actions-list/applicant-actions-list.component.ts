@@ -13,6 +13,7 @@ import { downloadFile } from '@shared/utilities/download-file';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { FilesService } from '@shared/services/files.service';
 import { Rating } from '@shared/models/ratings.model';
+import { CandidateSearchService } from '../../../candidate-search/services/candidate-search.service';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -27,6 +28,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
 		private filesService: FilesService,
+		private candidateSearchService: CandidateSearchService,
 	) {}
 	@Output() tagsAdded = new EventEmitter<any>();
 	@ViewChild('videoModal') videoModal: any;
@@ -34,6 +36,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	@ViewChild('addTagModal') addTagModal: any;
 	@ViewChild('shortToJobModal') shortToJobModal: any;
 	@ViewChild('addToFolderModal') addToFolderModal: any;
+	@ViewChild('applyToJobModal') applyToJobModal: any;
 	@Input() actions: any[] = [];
 	@ViewChild('candidateHistoryModal') candidateHistoryModal: any;
 	@Input() applicantData!: Applicant;
@@ -142,6 +145,15 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				title: 'talent_acquisition.add_to_folder',
 				modal: this.addToFolderModal,
 				actionName: 'addToFolder',
+				isAllowed: this.permissionsService.isAllowedAction(),
+			},
+			{
+				actionName: 'apply',
+				key: 'apply_applicant',
+				icon: 'fact_check',
+				title: `candidate_search.apply`,
+				message: 'supre_to_move_this_candidate_to_applied',
+				modal: this.applyToJobModal,
 				isAllowed: this.permissionsService.isAllowedAction(),
 			},
 		];
@@ -302,6 +314,18 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				return this.folderList;
 			}),
 		);
+	}
+
+	applyToJob(selectedJob: string): void {
+		this.candidateSearchService
+			.moveToAppliedStage({ job_post: selectedJob, job_seeker: this.applicantData._id })
+			.subscribe(() => {
+				this.toastService.show('candidate_search.candidate_added_to_job_successfully', {
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+				this.closeModal();
+			});
 	}
 
 	createFolder(event: any): void {

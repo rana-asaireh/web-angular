@@ -29,4 +29,26 @@ export class CandidateSearchService {
 			}),
 		);
 	}
+
+	moveToAppliedStage(params: any): Observable<any> {
+		return this.http.post(`${apiPaths.candidate_search.apply}`, params).pipe(
+			map((result: any) => {
+				return result;
+			}),
+		);
+	}
+
+	/**
+	 * get all jobs [published & not expired]
+	 * @return Observable
+	 */
+	getJobsList(title: string): Observable<any> {
+		return this.http
+			.get(`${apiPaths.jobSeeker.jobPost}?published=${true}&expired=${false}&title=${title || ''}`)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
 }
