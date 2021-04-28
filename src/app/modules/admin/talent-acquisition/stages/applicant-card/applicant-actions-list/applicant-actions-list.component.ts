@@ -13,6 +13,7 @@ import { downloadFile } from '@shared/utilities/download-file';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { FilesService } from '@shared/services/files.service';
 import { Rating } from '@shared/models/ratings.model';
+import { CandidateSearchService } from '../../../candidate-search/services/candidate-search.service';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -27,6 +28,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
 		private filesService: FilesService,
+		private candidateSearchService: CandidateSearchService,
 	) {}
 	@Output() tagsAdded = new EventEmitter<any>();
 	@ViewChild('videoModal') videoModal: any;
@@ -34,6 +36,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	@ViewChild('addTagModal') addTagModal: any;
 	@ViewChild('shortToJobModal') shortToJobModal: any;
 	@ViewChild('addToFolderModal') addToFolderModal: any;
+	@ViewChild('applyToJobModal') applyToJobModal: any;
 	@Input() actions: any[] = [];
 	@ViewChild('candidateHistoryModal') candidateHistoryModal: any;
 	@Input() applicantData!: Applicant;
@@ -51,6 +54,16 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 
 	ngAfterViewInit(): void {
 		this.actionsList = [
+			{
+				key: 'show_profile',
+				icon: 'person',
+				type: 'redirect',
+				action: () => {
+					window.open(`/admin/talent-acquisition/candidate-search/profile/${this.applicantData?._id}`);
+				},
+				title: 'candidate_search.show_profile',
+				isAllowed: this.permissionsService.isAllowedAction(),
+			},
 			{
 				key: 'profile_video',
 				icon: 'videocam',
@@ -132,6 +145,15 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				title: 'talent_acquisition.add_to_folder',
 				modal: this.addToFolderModal,
 				actionName: 'addToFolder',
+				isAllowed: this.permissionsService.isAllowedAction(),
+			},
+			{
+				actionName: 'apply',
+				key: 'apply_applicant',
+				icon: 'fact_check',
+				title: `candidate_search.apply`,
+				message: 'supre_to_move_this_candidate_to_applied',
+				modal: this.applyToJobModal,
 				isAllowed: this.permissionsService.isAllowedAction(),
 			},
 		];
@@ -259,7 +281,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 
 	rateJobSeeker(ratingData: any): void {
 		this.talentAcquisitionService
-			.rateCandidate(this.applicantData.jobseeker._id, ratingData)
+			.rateCandidate(this.applicantData._id, ratingData)
 			.subscribe((candidateRating: any) => {
 				this.candidateRating = candidateRating.ratings;
 
@@ -292,6 +314,18 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				return this.folderList;
 			}),
 		);
+	}
+
+	applyToJob(selectedJob: string): void {
+		this.candidateSearchService
+			.moveToAppliedStage({ job_post: selectedJob, job_seeker: this.applicantData._id })
+			.subscribe(() => {
+				this.toastService.show('candidate_search.candidate_added_to_job_successfully', {
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+				this.closeModal();
+			});
 	}
 
 	createFolder(event: any): void {
@@ -351,7 +385,8 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	}
 
 	downloadApplicantCV(): void {
-		const fileKey = this.applicantData.job_seeker_cv;
+		const fileKey =
+			this.applicantData.job_seeker_cv || this.applicantData.jobseeker.cvs.find(cv => cv.default)?.file;
 		const fullNamePipe = new FullNamePipe();
 		const fileName = `${fullNamePipe.transform(this.applicantData.jobseeker)}_cv`;
 		if (!fileKey) {
@@ -362,7 +397,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			return;
 		}
 		this.filesService.getFile(fileKey).subscribe(data => {
-			downloadFile(fileName, data);
+			downloadFile(fileName + '.' + fileKey.split('.')[1], data);
 		});
 	}
 }

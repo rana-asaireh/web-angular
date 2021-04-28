@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { ProfileBaseComponent } from '../profile-base/profile-base.component';
 
 @Component({
@@ -7,6 +7,7 @@ import { ProfileBaseComponent } from '../profile-base/profile-base.component';
 	styleUrls: ['./summary.component.scss'],
 })
 export class SummaryComponent extends ProfileBaseComponent {
+	@Input() fullHeight = true;
 	schema = {
 		summary: { existed: false, type: 'text' },
 	};

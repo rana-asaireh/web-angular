@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { CheckboxButtonsComponent } from './checkbox-buttons.component';
+import { CandidateProfileComponent } from './candidate-profile.component';
 
-describe('CheckboxButtonsComponent', () => {
-	let component: CheckboxButtonsComponent;
-	let fixture: ComponentFixture<CheckboxButtonsComponent>;
+describe('CandidateProfileComponent', () => {
+	let component: CandidateProfileComponent;
+	let fixture: ComponentFixture<CandidateProfileComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [CheckboxButtonsComponent],
+			declarations: [CandidateProfileComponent],
 		}).compileComponents();
 	});
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(CheckboxButtonsComponent);
+		fixture = TestBed.createComponent(CandidateProfileComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});

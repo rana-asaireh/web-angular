@@ -62,7 +62,6 @@ import { AnalysisBarsComponent } from './components/analysis-bars/analysis-bars.
 import { StairsChartComponent } from './components/stairs-chart/stairs-chart.component';
 import { ReverseArrayPipe } from './pipes/reverse-array.pipe';
 import { NoResultsFoundComponent } from './components/no-results-found/no-results-found.component';
-import { CheckboxButtonsComponent } from './components/checkbox-buttons/checkbox-buttons.component';
 
 const components = [
 	TextBoxComponent,
@@ -113,7 +112,6 @@ const components = [
 	StairsChartComponent,
 	ReverseArrayPipe,
 	NoResultsFoundComponent,
-	CheckboxButtonsComponent,
 ];
 
 @NgModule({

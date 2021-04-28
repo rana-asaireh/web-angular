@@ -174,3 +174,8 @@
 		border-radius: 50%;
 	}
 }
+
+.btn:focus,
+.btn.focus {
+	box-shadow: none;
+}

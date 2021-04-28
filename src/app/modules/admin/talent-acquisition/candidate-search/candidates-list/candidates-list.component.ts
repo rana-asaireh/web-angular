@@ -1,0 +1,304 @@
+import { JobSeeker } from '@shared/models/applicant';
+import { TalentAcquisitionService } from '../../services/talent-acquisition.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { Component, OnInit } from '@angular/core';
+import { CandidateSearchService } from '../services/candidate-search.service';
+import { Pagination } from '@shared/models/pagination.model';
+import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { JobSeekers } from '@shared/models/applicant';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { Tag } from '@shared/models/tag.model';
+import { ToastService } from '@shared/services/toast/toast.service';
+
+@Component({
+	selector: 'hyr-candidates-list',
+	templateUrl: './candidates-list.component.html',
+	styleUrls: ['./candidates-list.component.scss'],
+})
+export class CandidatesListComponent implements OnInit {
+	candidates!: JobSeekers;
+	currency = '';
+	pagination: Pagination = getPaginationInitials();
+	searchQuery = '';
+	constructor(
+		private candidateSearchService: CandidateSearchService,
+		private websiteSettingsService: WebsiteSettingsService,
+		public modalService: NgbModal,
+		public talentAcquisitionService: TalentAcquisitionService,
+		private toastService: ToastService,
+	) {}
+
+	ngOnInit(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
+			this.currency = settings.default_currency;
+		});
+	}
+	// TODO: enhance filters form keys
+	filter(formGroupValue: any): void {
+		const country = Object.keys(formGroupValue.location.country).filter(
+			(key: string) => formGroupValue.location.country[key] && !key.includes('selectAll'),
+		);
+		let countryParam = '';
+		if (country?.length) {
+			countryParam = country.join('&country=');
+			countryParam = 'country=' + countryParam;
+		}
+
+		const yearsOfExperienceFrom = formGroupValue.professionalInformation.yearsOfExperience?.from;
+		let yearsOfExperienceFromParam = '';
+		if (yearsOfExperienceFrom) {
+			yearsOfExperienceFromParam = 'years_of_experience_from=' + yearsOfExperienceFrom;
+		}
+		const yearsOfExperienceTo = formGroupValue.professionalInformation.yearsOfExperience?.to;
+		let yearsOfExperienceToParam = '';
+		if (yearsOfExperienceTo) {
+			yearsOfExperienceToParam = 'years_of_experience_to=' + yearsOfExperienceTo;
+		}
+
+		const functionalArea = formGroupValue.professionalInformation.functionalAreas;
+		let functionalAreaParam = '';
+		if (functionalArea) {
+			functionalAreaParam = 'functional_area=' + functionalArea;
+		}
+
+		const sectors = formGroupValue.professionalInformation.sectors;
+		let sectorsParam = '';
+		if (sectors) {
+			sectorsParam = 'sectors=' + sectors;
+		}
+		const highestEducation = formGroupValue.professionalInformation.highest_education;
+		let highestEducationParam = '';
+		if (highestEducation) {
+			highestEducationParam = 'highest_education=' + highestEducation;
+		}
+		const experienceLevel = formGroupValue.professionalInformation.experience_level;
+		let experienceLevelParam = '';
+		if (experienceLevel) {
+			experienceLevelParam = 'experience_level=' + experienceLevel;
+		}
+
+		const salaryFrom = formGroupValue.professionalInformation.currentlyMonthlySalary?.from;
+		let salaryFromParam = '';
+		if (salaryFrom) {
+			salaryFromParam = 'salary_from=' + salaryFrom;
+		}
+		const salaryTo = formGroupValue.professionalInformation.currentlyMonthlySalary?.to;
+		let salaryToParam = '';
+		if (salaryTo) {
+			salaryToParam = 'salary_to=' + salaryTo;
+		}
+
+		const expectedSalaryFrom = formGroupValue.professionalInformation.currentlyMonthlySalary?.from;
+		let expectedSalaryFromParam = '';
+		if (expectedSalaryFrom) {
+			expectedSalaryFromParam = 'expected_salary_from=' + expectedSalaryFrom;
+		}
+		const expectedSalaryTo = formGroupValue.professionalInformation.currentlyMonthlySalary?.to;
+		let expectedSalaryToParam = '';
+		if (expectedSalaryTo) {
+			expectedSalaryToParam = 'expected_salary_to=' + expectedSalaryTo;
+		}
+
+		const companyName = formGroupValue.professionalInformation.companyName;
+		let companyNameParam = '';
+		if (companyName) {
+			companyNameParam = 'company_name=' + companyName;
+		}
+
+		const university = formGroupValue.educationalInformation.university;
+		let universityParam = '';
+		if (university) {
+			universityParam = 'university=' + university;
+		}
+
+		const studyField = formGroupValue.educationalInformation.studyMajorsList;
+		let studyFieldParam = '';
+		if (studyField) {
+			studyFieldParam = 'study_field=' + studyField;
+		}
+
+		const languages = formGroupValue.educationalInformation.languages;
+		let languagesParam = '';
+		if (languages) {
+			languagesParam = 'languages=' + languages;
+		}
+
+		const nationality = formGroupValue.demographicallyInformation.nationality;
+		let nationalityParam = '';
+		if (nationality) {
+			nationalityParam = 'nationality=' + nationality;
+		}
+
+		const visaStatus = formGroupValue.demographicallyInformation.visaStatuses;
+		let visaStatusParam = '';
+		if (visaStatus) {
+			visaStatusParam = 'visa_status=' + visaStatus;
+		}
+
+		const gender = formGroupValue.demographicallyInformation.gender;
+		let genderParam = '';
+		if (gender) {
+			genderParam = 'gender=' + gender;
+		}
+
+		const ageFrom = formGroupValue.demographicallyInformation.ageRange.from;
+		let ageFromParam = '';
+		if (ageFrom) {
+			ageFromParam = 'age_from=' + ageFrom;
+		}
+
+		const ageTo = formGroupValue.demographicallyInformation.ageRange.to;
+		let ageToParam = '';
+		if (ageTo) {
+			ageToParam = 'age_to=' + ageTo;
+		}
+
+		const maritalStatus = formGroupValue.demographicallyInformation.maritalStatuses;
+		let maritalStatusParam = '';
+		if (maritalStatus) {
+			maritalStatusParam = 'marital_status=' + maritalStatus;
+		}
+
+		const name = formGroupValue.personalInformation.name;
+		let nameParam = '';
+		if (name) {
+			nameParam = 'const=' + name;
+		}
+
+		const mobile = formGroupValue.personalInformation.mobileNumber;
+		let mobileParam = '';
+		if (mobile) {
+			mobileParam = 'mobile=' + mobile;
+		}
+
+		const email = formGroupValue.personalInformation.email;
+		let emailParam = '';
+		if (email) {
+			emailParam = 'const=' + email;
+		}
+
+		const drivingLicense = formGroupValue.otherInformation.drivingLicense;
+		let drivingLicenseParam = '';
+		if (drivingLicense) {
+			drivingLicenseParam = 'driving_license=' + drivingLicense;
+		}
+
+		const profilePic = formGroupValue.otherInformation.profilePicture;
+		let profilePicParam = '';
+		if (profilePic) {
+			profilePicParam = 'profile_picture=' + profilePic;
+		}
+
+		const elevatorPitch = formGroupValue.otherInformation.elevatorPitch;
+		let elevatorPitchParam = '';
+		if (elevatorPitch) {
+			elevatorPitchParam = 'elevator_pitch=' + elevatorPitch;
+		}
+
+		const lastActiveInDays = formGroupValue.otherInformation.lastActive;
+		let lastActiveInDaysParam = '';
+		if (lastActiveInDays) {
+			lastActiveInDaysParam = 'last_active_in_days=' + lastActiveInDays;
+		}
+		const term = formGroupValue.query;
+		let termParam = '';
+		if (term) {
+			termParam = 'const=' + term;
+		}
+
+		this.searchQuery = [
+			countryParam,
+			yearsOfExperienceFromParam,
+			yearsOfExperienceToParam,
+			functionalAreaParam,
+			sectorsParam,
+			highestEducationParam,
+			experienceLevelParam,
+			salaryFromParam,
+			salaryToParam,
+			expectedSalaryFromParam,
+			expectedSalaryToParam,
+			companyNameParam,
+			universityParam,
+			studyFieldParam,
+			languagesParam,
+			nationalityParam,
+			visaStatusParam,
+			genderParam,
+			ageFromParam,
+			ageToParam,
+			maritalStatusParam,
+			nameParam,
+			mobileParam,
+			emailParam,
+			drivingLicenseParam,
+			profilePicParam,
+			elevatorPitchParam,
+			lastActiveInDaysParam,
+			termParam,
+		]
+			.filter((param: string) => param)
+			.join('&');
+		this.loadCandidates();
+	}
+
+	search($event: any): void {
+		this.searchQuery = this.searchQuery ? `term=${$event?.query}` : `&term=${$event?.query}`;
+		this.loadCandidates();
+	}
+
+	changePage(event: any): void {
+		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+		this.loadCandidates();
+	}
+	loadCandidates(): void {
+		this.candidateSearchService.get(this.searchQuery, this.pagination.page).subscribe((result: any) => {
+			this.candidates = result;
+			this.setPagination(result.page, result.totalDocs, result.limit);
+		});
+	}
+	setPagination(page: number, collectionSize: number, pageSize: number): void {
+		if (this.pagination) {
+			this.pagination.page = page;
+			this.pagination.collectionSize = collectionSize;
+			this.pagination.pageSize = pageSize;
+		} else {
+			this.pagination = getPaginationInitials();
+		}
+	}
+
+	addTags(event: any, jobseeker: JobSeeker): void {
+		const tags = this.concatenateTags(event, jobseeker);
+		this.submitTags(tags, jobseeker._id);
+	}
+
+	submitTags(tags: any, id: string): void {
+		this.candidateSearchService.submitTags(id, tags).subscribe(() => {
+			this.toastService.show('candidate_search.tags_success', {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+			this.closeModal();
+		});
+	}
+	concatenateTags($event: any, jobseeker: JobSeeker): Tag[] {
+		const tags = $event?.tags?.map((tag: any) => {
+			return {
+				name: tag.label,
+			};
+		});
+
+		const oldTags = jobseeker?.tags?.map((tag: Tag) => {
+			return {
+				name: tag.name,
+			};
+		});
+
+		const newTags = tags ? [...tags] : [];
+		return [...oldTags, ...newTags];
+	}
+	closeModal(): void {
+		this.modalService.dismissAll();
+	}
+}
