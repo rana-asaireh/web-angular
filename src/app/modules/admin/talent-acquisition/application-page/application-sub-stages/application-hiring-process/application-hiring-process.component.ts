@@ -15,6 +15,7 @@ import { Observable } from 'rxjs';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { SelectedDates } from './interview-action-from/interview-action-from.component';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
+import { EvaluationResult } from '@shared/models/evaluation-results.model';
 
 @Component({
 	selector: 'hyr-application-hiring-process',
@@ -34,6 +35,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	interviewFormSubmitted = false;
 	interviewForm: FormGroup = new FormGroup({});
 	selectedDates: SelectedDates = {};
+	evaluationResults: EvaluationResult[] = [];
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -72,6 +74,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					// here we need to load interviews list
 					this.loadInterviews(this.application).subscribe((interviews: any) => {
 						this.interviewsList = interviews;
+						this.loadEvaluationResults(this.interviewsList[this.interviewsList.length - 1]._id);
 					});
 				}
 			}
@@ -80,6 +83,12 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 	loadInterviews(application: Applicant): Observable<InterviewGETModel> {
 		return this.talentAcquisitionService.getInterviews([], application._id);
+	}
+
+	loadEvaluationResults(interviewId: string): void {
+		this.talentAcquisitionService.getEvaluationResults(interviewId).subscribe(data => {
+			this.evaluationResults = data;
+		});
 	}
 
 	moveToUnsuccessful(): void {

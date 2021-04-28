@@ -52,6 +52,8 @@ import { BoardingActionFormComponent } from './application-page/application-sub-
 import { ChecklistWithUploadFormComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-with-upload-action-form.component';
 import { ActionsListPipe } from './application-page/application-sub-stages/application-hiring-process/actions-list.pipe';
 import { ApplyToJobModalComponent } from './stages/action-modals/apply-to-job-modal/apply-to-job-modal.component';
+import { EvaluationResultsComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-from/evaluation-results/evaluation-results.component';
+
 const declarations = [
 	StagesComponent,
 	StagesListComponent,
@@ -99,6 +101,7 @@ const declarations = [
 	ActionsListPipe,
 	SharedActionComponent,
 	ApplyToJobModalComponent,
+	EvaluationResultsComponent,
 ];
 @NgModule({
 	declarations,

@@ -9,6 +9,7 @@ import { Profile } from '@shared/models/profile.model';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { APPLICATION_STAGES } from '@shared/constants';
 import { SharedApplicationsList } from '@shared/models/shared-application.model';
+import { EvaluationResult } from '@shared/models/evaluation-results.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -460,6 +461,14 @@ export class TalentAcquisitionService {
 		return this.http.post(
 			`${apiPaths.admin.talentAcquisition.submitEvaluation.replace('{id}', interviewId)}`,
 			evaluationData,
+		);
+	}
+
+	getEvaluationResults(interviewId: string): Observable<EvaluationResult[]> {
+		return this.http.get(apiPaths.admin.talentAcquisition.evaluationResults.replace('{id}', interviewId)).pipe(
+			map((data: any) => {
+				return data;
+			}),
 		);
 	}
 }
