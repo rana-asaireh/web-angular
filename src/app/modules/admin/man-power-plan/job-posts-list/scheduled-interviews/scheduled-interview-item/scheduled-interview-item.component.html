@@ -1,9 +1,8 @@
 <div class="bg-white p-4 primary-border primary-radius">
 	<div class="d-flex justify-content-between">
 		<hyr-applicant-main-info
-			*ngIf="interview.job_application.created_at"
 			[jobSeekerData]="interview.job_application.jobseeker"
-			[applicationDate]="interview.job_application.created_at"
+			[applicationDate]="interview.job_application.createdAt"
 		></hyr-applicant-main-info>
 
 		<div class="col-md-4 d-flex flex-column align-items-md-end">
@@ -17,12 +16,12 @@
 				>({{ 'talent_acquisition.in_number_of_days' | translate: { days: daysUntilInterview } }})</span
 			>
 			<hyr-button
-				*ngIf="interview.evaluation"
+				*ngIf="interview.evaluation && hasPermission"
 				label="talent_acquisition.view_evaluation_form"
 				classes="btn-sm btn-outline-primary"
 			></hyr-button>
 			<hyr-button
-				*ngIf="canFillEvaluation"
+				*ngIf="canFillEvaluation && hasPermission"
 				label="talent_acquisition.fill_evaluation"
 				classes="btn-sm btn-outline-primary"
 			></hyr-button>

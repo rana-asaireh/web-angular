@@ -1,6 +1,0 @@
-<div class="btn-group btn-group-toggle">
-	<label class="btn-primary" ngbButtonLabel *ngFor="let key of modelKeys">
-		<input type="checkbox" ngbButton [(ngModel)]="model[key].value" (change)="modelChange(key)" />
-		{{ model[key].label }}
-	</label>
-</div>

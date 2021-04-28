@@ -1,9 +1,10 @@
 import { DatePipe } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { DAYS_OF_WEEK, INTERVIEW_TIME_TYPE } from '@shared/constants';
+import { DAYS_OF_WEEK, FIXED_ROLES, INTERVIEW_TIME_TYPE } from '@shared/constants';
 import { InterviewGETModel, Slot } from '@shared/models/interview.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-scheduled-interview-item',
@@ -18,7 +19,12 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	interviewDate!: Date;
 	canFillEvaluation = false;
 	daysUntilInterview = 0;
-	constructor(private datePipe: DatePipe, private translate: TranslateService) {}
+	hasPermission = false;
+	constructor(
+		private datePipe: DatePipe,
+		private translate: TranslateService,
+		private currentUserService: CurrentUserService,
+	) {}
 
 	ngOnInit(): void {
 		this.formatInterviewerStr();
@@ -78,5 +84,10 @@ export class ScheduledInterviewItemComponent implements OnInit {
 			// if interview time hasn't passed yet set number of days until interview
 			this.daysUntilInterview = this.getDifferenceInDays(this.interviewDate, now);
 		}
+	}
+
+	checkPermissions(): void {
+		this.hasPermission =
+			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) || this.currentUserService.isSuperAdmin();
 	}
 }
