@@ -433,8 +433,8 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		return this.selectedDatesAsAnArray.length;
 	}
 
-	getInterviewersList(interview: Interview): string {
-		return interview.interviewers.map(interviewer => this.fullNamePipe.transform(interviewer)).join(',');
+	getInterviewersList(interview: InterviewGETModel): string {
+		return interview.interviewers.map(interviewer => this.fullNamePipe.transform(interviewer as any)).join(',');
 	}
 
 	selectedDatesTrackByFunction(_: number, item: SelectedDate): string {

@@ -24,7 +24,7 @@
 			<div class="d-flex">
 				<div class="d-flex flex-column mr-2">
 					<label> {{ 'talent_acquisition.interview_date_and_time' | translate }}: </label>
-					<label *ngIf="getInterviewersList(interview.interview)">
+					<label *ngIf="getInterviewersList(interview)">
 						{{ 'talent_acquisition.interviewers' | translate }}:
 					</label>
 					<label> {{ 'talent_acquisition.duration' | translate }}: </label>
@@ -36,8 +36,8 @@
 							{{ 'talent_acquisition.open_interview_date_time' | translate }}
 						</a>
 					</div>
-					<div class="mb-2" *ngIf="getInterviewersList(interview.interview)">
-						{{ getInterviewersList(interview.interview) }}
+					<div class="mb-2" *ngIf="getInterviewersList(interview)">
+						{{ getInterviewersList(interview) }}
 					</div>
 					<div class="mb-2">
 						{{ interview.interview.details.duration }}
