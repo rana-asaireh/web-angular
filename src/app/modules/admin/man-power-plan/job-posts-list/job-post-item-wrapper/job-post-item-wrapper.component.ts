@@ -109,11 +109,15 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 			!this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) &&
 			!this.currentUserService.isSuperAdmin()
 		) {
-			setTimeout(() => this.form.controls.jobRequisitionType.setValue('received'));
+			Promise.resolve().then(() => {
+				this.form.controls.jobRequisitionType.setValue('received');
+			});
 			this.form.controls.jobRequisitionType.disable();
 			this.received = true;
 		} else {
-			setTimeout(() => this.form.controls.jobRequisitionType.setValue('sent'));
+			Promise.resolve().then(() => {
+				this.form.controls.jobRequisitionType.setValue('sent');
+			});
 			this.received = false;
 		}
 	}
