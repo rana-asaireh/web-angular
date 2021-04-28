@@ -23,7 +23,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		},
 	});
 	documentUpload: InputBase<boolean> = new Checkbox({
-		key: 'document',
+		key: 'documentUpload',
 		label: 'settings.stages_builder.document_upload',
 		placeholder: '',
 		validation: {

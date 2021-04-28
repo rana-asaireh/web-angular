@@ -144,14 +144,14 @@ export class StageFormComponent implements OnInit {
 				categories: this.categories.map(category => {
 					return {
 						name: category.name,
-						project_location: category.selectedProjectLocation,
-						candidate_nationality: category.selectedCandidateNationality,
-						check_list: category.checkList.map((checkListItem: any) => {
+						project_location: category.selectedProjectLocation?.id,
+						candidate_nationality: category.selectedCandidateNationality?.id,
+						check_list: category.check_list.map((checkListItem: any) => {
 							return {
 								name: checkListItem.name,
-								document: checkListItem.isDocument,
-								two_way_upload: checkListItem.isTwoWayUpload,
-								in_charge: checkListItem.inCharge,
+								document: checkListItem.documentUpload,
+								two_way_upload: checkListItem.twoWayUpload,
+								incharge: this.getInCharge(checkListItem),
 							};
 						}),
 					};
@@ -171,6 +171,20 @@ export class StageFormComponent implements OnInit {
 				},
 			);
 		}
+	}
+
+	getInCharge(checkListItem: any): string[] {
+		const inCharge = [];
+		if (checkListItem.uploadFromRecruiter) {
+			inCharge.push('Recruiter');
+		}
+		if (checkListItem.uploadFromAgency) {
+			inCharge.push('Agency');
+		}
+		if (checkListItem.uploadFromCandidate) {
+			inCharge.push('Candidate');
+		}
+		return inCharge;
 	}
 
 	associatedActionDropdownChanged(event: any): void {
@@ -207,7 +221,7 @@ export class StageFormComponent implements OnInit {
 
 	openAddNewCheckListItem(category: any): void {
 		const modalReference = this.modalService.open(StageChecklistItemFormComponent, {
-			size: 'xl',
+			size: 'w-full',
 		});
 		modalReference.componentInstance.category = category;
 		modalReference.result.then(
@@ -220,7 +234,7 @@ export class StageFormComponent implements OnInit {
 
 	editCheckListItem(checkListToEdit: any): void {
 		const modalReference = this.modalService.open(StageChecklistItemFormComponent, {
-			size: 'lg',
+			size: 'w-full',
 		});
 		modalReference.componentInstance.checkListItemObject = checkListToEdit;
 		modalReference.result.then(

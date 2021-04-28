@@ -16,10 +16,10 @@
 					(checkboxUpdated)="documentUploadUpdated($event)"
 				></hyr-form-input>
 			</div>
-			<div class="col-12 col-md-3" *ngIf="form.value.document">
+			<div class="col-12 col-md-3" *ngIf="form.value.documentUpload">
 				<hyr-form-input [input]="twoWayUpload" [form]="form"></hyr-form-input>
 			</div>
-			<div class="col-12 col-md-3" *ngIf="form.value.document">
+			<div class="col-12 col-md-3" *ngIf="form.value.documentUpload">
 				<div class="d-flex flex-column">
 					<label>{{ 'settings.stages_builder.in_charge' | translate }}</label>
 					<div class="d-flex justify-content-between mt-3">
