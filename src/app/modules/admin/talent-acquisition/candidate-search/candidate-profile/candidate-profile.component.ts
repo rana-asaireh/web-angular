@@ -26,6 +26,7 @@ export class CandidateProfileComponent implements OnInit {
 		'apply_applicant',
 		'show_profile',
 	];
+
 	constructor(
 		private route: ActivatedRoute,
 		private candidateSearchService: CandidateSearchService,
@@ -69,6 +70,7 @@ export class CandidateProfileComponent implements OnInit {
 			this.closeModal();
 		});
 	}
+
 	concatenateTags($event: any, jobseeker: Profile): Tag[] {
 		const tags = $event?.tags?.map((tag: any) => {
 			return {
@@ -85,6 +87,7 @@ export class CandidateProfileComponent implements OnInit {
 		const newTags = tags ? [...tags] : [];
 		return [...oldTags, ...newTags];
 	}
+
 	closeModal(): void {
 		this.modalService.dismissAll();
 	}

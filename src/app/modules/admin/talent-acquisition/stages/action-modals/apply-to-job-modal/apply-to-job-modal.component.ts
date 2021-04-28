@@ -1,4 +1,4 @@
-import { CandidateSearchService } from './../../../candidate-search/services/candidate-search.service';
+import { CandidateSearchService } from '../../../candidate-search/services/candidate-search.service';
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -11,9 +11,9 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 	styleUrls: ['./apply-to-job-modal.component.scss'],
 })
 export class ApplyToJobModalComponent implements OnInit {
-	formGroup = new FormGroup({});
 	@Output() appliedToJob = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
+	formGroup = new FormGroup({});
 	jobsList: InputBase<string> = new Dropdown({
 		key: 'jobsList',
 		label: 'candidate_search.select_job',
@@ -36,15 +36,16 @@ export class ApplyToJobModalComponent implements OnInit {
 	// get list of jobs to select the applied stage destination
 	getJobsList(event?: any): any {
 		this.candidateSearchService.getJobsList(event?.data?.term).subscribe((jobsList: any) => {
-			this.jobsList.options = jobsList.docs.map((job: any) => {
+			this.jobsList.options = jobsList.docs.map((job: any, index: any) => {
 				return {
-					id: this.jobsList?.options?.length,
+					id: index,
 					key: job._id,
 					value: job.basic_details.title,
 				};
 			});
 		});
 	}
+
 	applyToJob(): void {
 		// emit id of selected job
 		this.appliedToJob.emit(this.formGroup.value?.jobsList);

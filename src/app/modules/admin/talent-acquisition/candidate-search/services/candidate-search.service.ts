@@ -30,7 +30,7 @@ export class CandidateSearchService {
 		);
 	}
 
-	apply(params: any): Observable<any> {
+	moveToAppliedStage(params: any): Observable<any> {
 		return this.http.post(`${apiPaths.candidate_search.apply}`, params).pipe(
 			map((result: any) => {
 				return result;

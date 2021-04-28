@@ -3,21 +3,21 @@
 		{{ 'candidate_search.apply' | translate }}
 	</h6>
 </div>
-<div class="modal-body pt-0 fs-14 px-4">
+<div class="modal-body px-4 pt-0 fs-14">
 	<hyr-form-input [input]="jobsList" [form]="formGroup" (dropDownSearch)="getJobsList($event)"></hyr-form-input>
 </div>
-<div class="modal-footer d-flex justify-content-center">
+<div class="modal-footer justify-content-center">
 	<hyr-button
 		(clicked)="closeModal.emit()"
 		type="button"
 		classes="btn-outline-primary"
-		label="talent_acquisition.cancel"
+		label="others.cancel"
 	></hyr-button>
 	<hyr-button
 		(clicked)="applyToJob()"
 		type="button"
 		[disabled]="!formGroup.valid"
 		classes="btn-primary"
-		label="talent_acquisition.submit"
+		label="others.submit"
 	></hyr-button>
 </div>
