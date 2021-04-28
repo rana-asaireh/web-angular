@@ -79,8 +79,15 @@ export interface Interview {
 	evaluation: Evaluation;
 }
 
+export interface Interviewer {
+	first_name: string;
+	middle_name: string;
+	last_name: string;
+}
+
 export interface InterviewGETModel {
 	_id: string;
 	job_application: Applicant;
 	interview: Interview;
+	interviewers: Interviewer[];
 }

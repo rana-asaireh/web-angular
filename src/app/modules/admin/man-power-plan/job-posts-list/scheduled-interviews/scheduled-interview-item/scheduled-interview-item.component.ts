@@ -60,8 +60,8 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	formatInterviewerStr(): void {
 		const arr: string[] = [];
 		const fullNamePipe = new FullNamePipe();
-		this.interview.interview.interviewers.forEach(interviewer => {
-			arr.push(fullNamePipe.transform(interviewer));
+		this.interview.interviewers.forEach(interviewer => {
+			arr.push(fullNamePipe.transform(interviewer as any));
 		});
 		this.interviewerStr = arr.join(', ');
 	}
