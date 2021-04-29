@@ -198,6 +198,12 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 			return;
 		}
 		this.status = status_history[status_history.length - 1].status.name;
+
+		// check for expiry date
+		const expiryDate = new Date(this.jobPost.extra_details?.expiry_date || '');
+		if (expiryDate < new Date()) {
+			this.status = this.status.split(' - ')[0] + ' - Expired';
+		}
 	}
 
 	openReasonForRejectionModal(): void {
