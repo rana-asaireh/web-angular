@@ -40,7 +40,7 @@
 				(increment)="filterChanged.emit()"
 				(decrement)="filterChanged.emit()"
 				(datepickerUpdated)="filterChanged.emit()"
-				(inputUpdated)="filterChanged.emit()"
+				(phoneInputUpdate)="emitFilterChanged()"
 			></hyr-form-input>
 			<div *ngIf="child.isRange" class="w-100">
 				<label [attr.for]="child.key" *ngIf="child?.label" class="w-100"

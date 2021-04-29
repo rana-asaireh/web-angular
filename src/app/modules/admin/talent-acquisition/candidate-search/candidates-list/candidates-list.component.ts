@@ -10,6 +10,8 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Tag } from '@shared/models/tag.model';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { interval, Subject } from 'rxjs';
+import { debounce } from 'rxjs/operators';
 
 @Component({
 	selector: 'hyr-candidates-list',
@@ -23,6 +25,9 @@ export class CandidatesListComponent implements OnInit {
 	searchQuery = '';
 	term = '';
 	filterFormGroupValue = '';
+	loadCandidateSubject = new Subject<any>();
+	inProgressLoadCandidateRequest = false;
+
 	constructor(
 		private candidateSearchService: CandidateSearchService,
 		private websiteSettingsService: WebsiteSettingsService,
@@ -35,6 +40,11 @@ export class CandidatesListComponent implements OnInit {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.currency = settings.default_currency;
 		});
+		this.loadCandidateSubject
+			.pipe(debounce(_ => interval(this.inProgressLoadCandidateRequest ? 2000 : 0)))
+			.subscribe(() => {
+				this.loadCandidates();
+			});
 	}
 	// TODO: enhance filters form keys
 	filter(formGroupValue: any): void {
@@ -269,7 +279,7 @@ export class CandidatesListComponent implements OnInit {
 		]
 			.filter((param: string) => param)
 			.join('&');
-		this.loadCandidates();
+		this.loadCandidateSubject.next();
 	}
 
 	search($event: any): void {
@@ -278,7 +288,7 @@ export class CandidatesListComponent implements OnInit {
 			this.filter(this.filterFormGroupValue);
 		} else {
 			this.searchQuery = `term=${$event?.query}`;
-			this.loadCandidates();
+			this.loadCandidateSubject.next();
 		}
 	}
 
@@ -288,9 +298,11 @@ export class CandidatesListComponent implements OnInit {
 	}
 
 	loadCandidates(): void {
+		this.inProgressLoadCandidateRequest = true;
 		this.candidateSearchService.get(this.searchQuery, this.pagination.page).subscribe((result: any) => {
 			this.candidates = result;
 			this.setPagination(result.page, result.totalDocs, result.limit);
+			this.inProgressLoadCandidateRequest = false;
 		});
 	}
 

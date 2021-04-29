@@ -188,8 +188,8 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 							{
 								isRange: true,
 								min: 0,
-								step: 1,
-								max: 100000,
+								step: 100,
+								max: 50000,
 								key: 'currentlyMonthlySalary',
 								label:
 									this.translate.instant('talent_acquisition.currently_monthly_salary') +
@@ -200,8 +200,8 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 							{
 								isRange: true,
 								min: 0,
-								step: 1,
-								max: 100000,
+								step: 100,
+								max: 50000,
 								key: 'expectedMonthlySalary',
 								label:
 									this.translate.instant('talent_acquisition.expected_monthly_salary') +
@@ -315,7 +315,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 							{
 								isRange: true,
 								min: 0,
-								step: 18,
+								step: 10,
 								max: 100,
 								key: 'ageRange',
 								label: 'talent_acquisition.age',
@@ -375,7 +375,8 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 								},
 								placeholder: 'talent_acquisition.enter_reference_id_number',
 							}),
-							new TextBox({
+							// TODO: should we should national_number
+							/* new TextBox({
 								key: 'nationalNumber',
 								label: 'talent_acquisition.national_number',
 								value: '',
@@ -383,7 +384,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 									classes: 'w-100',
 								},
 								placeholder: 'talent_acquisition.enter_national_number',
-							}),
+							}), */
 						],
 					},
 					{

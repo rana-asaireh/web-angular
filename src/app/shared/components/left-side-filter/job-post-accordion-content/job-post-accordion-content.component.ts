@@ -240,4 +240,8 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 			this.form.removeControl(this.section.key);
 		}
 	}
+
+	emitFilterChanged(): void {
+		this.filterChanged.emit();
+	}
 }
