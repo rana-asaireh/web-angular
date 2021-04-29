@@ -18,7 +18,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { Applicant } from '@shared/models/applicant';
 import { TimezonesService } from '@shared/services/timezones/timezones.service';
 import { Timezone } from '@shared/models/timezones.model';
-import { Interview, InterviewGETModel } from '@shared/models/interview.model';
+import { InterviewGETModel } from '@shared/models/interview.model';
 import { User } from '@shared/models/user.model';
 import { formatDate } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
@@ -262,7 +262,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		return this.usersService.getAdminWithRole(FIXED_ROLES.interviewer.key);
 	}
 
-	getInterviewDescription(interview: Interview): string {
+	getInterviewDescription(interview: InterviewGETModel): string {
 		return `<strong>${this.fullNamePipe.transform(interview.created_by as User)}</strong> setup a${
 			interview.type === INTERVIEW_CHANNEL.FACE_TO_FACE
 				? ' ' + INTERVIEW_CHANNEL.FACE_TO_FACE
@@ -270,7 +270,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		} interview at: <br> ${this.getInterviewTimeString(interview)}`;
 	}
 
-	getInterviewTimeString(interview?: Interview): string {
+	getInterviewTimeString(interview?: InterviewGETModel): string {
 		return (
 			(interview &&
 				interview.slots

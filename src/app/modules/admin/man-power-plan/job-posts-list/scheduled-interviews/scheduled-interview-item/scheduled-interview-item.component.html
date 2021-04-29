@@ -46,11 +46,11 @@
 				</div>
 				<div class="d-flex">
 					<div class="col-lg-4">{{ 'talent_acquisition.duration' | translate }}:</div>
-					<span>{{ interview.interview.details.duration }} {{ 'talent_acquisition.min' | translate }}</span>
+					<span>{{ interview.details.duration }} {{ 'talent_acquisition.min' | translate }}</span>
 				</div>
 				<div class="d-flex">
 					<div class="col-lg-4">{{ 'talent_acquisition.type' | translate }}:</div>
-					<span>{{ interview.interview.details.type }}</span>
+					<span>{{ interview.details.type }}</span>
 				</div>
 			</div>
 		</div>
@@ -65,7 +65,7 @@
 				</div>
 				<div class="d-flex">
 					<div class="col-lg-4">{{ 'talent_acquisition.date_shared' | translate }}:</div>
-					<span>{{ interview.interview.created_at | date: 'd MMMM, y' }}</span>
+					<span>{{ interview.created_at | date: 'd MMMM, y' }}</span>
 				</div>
 				<div class="d-flex" *ngIf="evaluationForm">
 					<div class="col-lg-4">{{ 'talent_acquisition.date_submitted' | translate }}:</div>

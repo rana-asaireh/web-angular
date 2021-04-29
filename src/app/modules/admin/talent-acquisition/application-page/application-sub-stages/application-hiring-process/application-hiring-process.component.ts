@@ -298,11 +298,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		const lastInterview = this.interviewsList[this.interviewsList.length - 1];
 		if (!this.interviewsList.length) {
 			return true;
-		} else if (
-			this.interviewsList &&
-			lastInterview.interview.details.response &&
-			!lastInterview.interview.details.response.accepted
-		) {
+		} else if (this.interviewsList && lastInterview.details.response && !lastInterview.details.response.accepted) {
 			return true;
 		}
 		return false;

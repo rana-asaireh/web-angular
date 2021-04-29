@@ -5,16 +5,13 @@
 				<h6>
 					{{ 'talent_acquisition.interview_details' | translate }}
 				</h6>
-				<h6
-					class="text-success"
-					*ngIf="interview.interview.details.response && interview.interview.details.response.accepted"
-				>
+				<h6 class="text-success" *ngIf="interview.details.response && interview.details.response.accepted">
 					{{ 'talent_acquisition.approved' | translate }}
 				</h6>
 				<h6
 					class="text-danger"
-					*ngIf="interview.interview.details.response && !interview.interview.details.response.accepted"
-					[ngbTooltip]="interview.interview.details.response.reason"
+					*ngIf="interview.details.response && !interview.details.response.accepted"
+					[ngbTooltip]="interview.details.response.reason"
 					placement="bottom"
 				>
 					{{ 'talent_acquisition.rejected' | translate }}
@@ -40,10 +37,10 @@
 						{{ getInterviewersList(interview) }}
 					</div>
 					<div class="mb-2">
-						{{ interview.interview.details.duration }}
+						{{ interview.details.duration }}
 					</div>
 					<div class="mb-2">
-						{{ interview.interview.details.type }}
+						{{ interview.details.type }}
 					</div>
 				</div>
 			</div>
@@ -222,9 +219,9 @@
 
 <ng-template #interviewDateTimePopup>
 	<div
-		*ngIf="selectedInterview && selectedInterview.interview"
+		*ngIf="selectedInterview"
 		class="d-flex p-4 justify-content-center"
-		[innerHtml]="getInterviewTimeString(selectedInterview.interview)"
+		[innerHtml]="getInterviewTimeString(selectedInterview)"
 	></div>
 	<div class="d-flex justify-content-center p-4">
 		<hyr-button

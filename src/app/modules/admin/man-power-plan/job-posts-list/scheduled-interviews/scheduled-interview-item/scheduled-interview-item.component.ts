@@ -82,11 +82,11 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	}
 
 	getInterviewTime(): void {
-		if (this.interview.interview.type === INTERVIEW_TIME_TYPE.FIXED) {
-			this.interviewTimeStr = this.formatSlotTime(this.interview.interview.slots[0]);
-			this.interviewDate = new Date(this.interview.interview.slots[0].time);
+		if (this.interview.type === INTERVIEW_TIME_TYPE.FIXED) {
+			this.interviewTimeStr = this.formatSlotTime(this.interview.slots[0]);
+			this.interviewDate = new Date(this.interview.slots[0].time);
 		} else {
-			const selectedSlot = this.interview.interview.slots.find(slot => {
+			const selectedSlot = this.interview.slots.find(slot => {
 				return slot.response && slot.response.accepted;
 			});
 			if (selectedSlot) {
@@ -95,11 +95,11 @@ export class ScheduledInterviewItemComponent implements OnInit {
 			}
 		}
 		const now = new Date();
-		this.evaluationFilled = !!this.interview.interview.evaluation.evaluation_form.length;
+		this.evaluationFilled = !!this.interview.evaluation.length;
 		if (this.interviewDate < now && !this.evaluationFilled) {
 			// if interview time passed and evaluation form not filled allow filling evaluation form
 			this.canFillEvaluation = true;
-			this.loadEvaluationForm(this.interview.interview.details.evaluation_form);
+			this.loadEvaluationForm(this.interview.details.evaluation_form);
 		} else if (this.interviewDate >= now) {
 			// if interview time hasn't passed yet set number of days until interview
 			this.daysUntilInterview = this.getDifferenceInDays(this.interviewDate, now);
@@ -172,15 +172,14 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	}
 
 	getLastEvaluation(): void {
-		const evaluationForms = this.interview.interview.evaluation.evaluation_form;
-		if (evaluationForms.length) {
-			this.evaluationForm = evaluationForms[evaluationForms.length - 1];
-			const fullNamePipe = new FullNamePipe();
-			this.evaluator = fullNamePipe.transform({
-				first_name: this.interview.interview.evaluation.by[0].first_name[0],
-				middle_name: this.interview.interview.evaluation.by[0].middle_name[0],
-				last_name: this.interview.interview.evaluation.by[0].last_name[0],
-			} as any);
+		if (this.interview.evaluation.length) {
+			this.evaluationForm = this.interview.evaluation[0].evaluation_form;
+			// const fullNamePipe = new FullNamePipe();
+			this.evaluator = ''; // fullNamePipe.transform({
+			// first_name: this.interview.evaluation.by[0].first_name[0],
+			// middle_name: this.interview.evaluation.by[0].middle_name[0],
+			// last_name: this.interview.evaluation.by[0].last_name[0],
+			// } as any);
 		}
 	}
 

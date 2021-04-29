@@ -57,12 +57,10 @@ export class MyJobInterviewStageComponent implements OnInit {
 	loadInterview(jobPostId: string, jobApplicationId: string): void {
 		this.jobsService.getInterview(jobPostId, jobApplicationId).subscribe(data => {
 			this.interview = data[data.length - 1]; // check this **************
-			this.interviewEndTime = new Date(this.interview.interview.details.time);
-			this.interviewEndTime.setMinutes(
-				this.interviewEndTime.getMinutes() + this.interview.interview.details.duration,
-			);
-			this.slots = this.interview.interview.slots;
-			if (this.interview.interview.type === INTERVIEW_TIME_TYPE.CALENDER) {
+			this.interviewEndTime = new Date(this.interview.details.time);
+			this.interviewEndTime.setMinutes(this.interviewEndTime.getMinutes() + this.interview.details.duration);
+			this.slots = this.interview.slots;
+			if (this.interview.type === INTERVIEW_TIME_TYPE.CALENDER) {
 				this.slotsRadio = new Radio({
 					key: 'slotsRadio',
 					value: false,
@@ -134,8 +132,8 @@ export class MyJobInterviewStageComponent implements OnInit {
 		modalReference.result
 			.then(() => {
 				// accept interview
-				if (this.interview.interview.type === 'fixed') {
-					this.acceptOrRejectInterview('accept', this.interview.interview.slots[0]._id, '');
+				if (this.interview.type === 'fixed') {
+					this.acceptOrRejectInterview('accept', this.interview.slots[0]._id, '');
 				} else {
 					this.acceptOrRejectInterview('accept', this.slotForm.value.slotsRadio, '');
 				}
