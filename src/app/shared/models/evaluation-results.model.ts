@@ -4,7 +4,7 @@ export interface EvaluationResult {
 	_id: string;
 	evaluation_form: EvaluationFormGetModel;
 	score: number;
-	by: string;
+	by: any;
 	created_at: Date;
 	updated_at: Date;
 }

@@ -1,5 +1,5 @@
 <div>
-	<div *ngIf="!editMode" class="bg-body pb-4">
+	<div *ngIf="!editMode && !evaluationResults.length" class="bg-body pb-4">
 		<div *ngFor="let interview of interviewsList" class="card w-100 mb-4 p-4">
 			<div class="d-flex justify-content-between align-items-center">
 				<h6>
@@ -46,8 +46,8 @@
 			</div>
 		</div>
 	</div>
-	<div>
-		<hyr-evaluation-results></hyr-evaluation-results>
+	<div *ngIf="evaluationResults.length" class="bg-body">
+		<hyr-evaluation-results [evaluationResults]="evaluationResults"></hyr-evaluation-results>
 	</div>
 	<div
 		[formGroup]="interviewForm"

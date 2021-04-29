@@ -24,6 +24,7 @@ import { formatDate } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
 import { fromNgbDateToDate } from '@shared/utilities/dates';
 import { NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { EvaluationResult } from '@shared/models/evaluation-results.model';
 
 type SelectedDate = NgbDate & { slots: FormArray; dateString: string };
 export interface SelectedDates {
@@ -41,6 +42,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	@Input() editMode = false;
 	@Input() interviewFormSubmitted = false;
 	@Input() selectedDates: SelectedDates = {};
+	@Input() evaluationResults: EvaluationResult[] = [];
 
 	INTERVIEW_DURATIONS_CUSTOM = 'custom';
 	interviewDurations: any = [15, 30, 45, 60, this.INTERVIEW_DURATIONS_CUSTOM];
