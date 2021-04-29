@@ -81,6 +81,8 @@ export class ApplicationDetailService {
 								approverToformat.reason = matchedApprover.reason;
 							}
 						});
+
+						offer.Approvers = offer.Approvers.reverse();
 					});
 
 					return data as HiringOfferModel[];

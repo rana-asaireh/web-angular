@@ -1,9 +1,6 @@
 <div class="d-flex flex-wrap">
 	<div class="w-100 p-4 border-bottom" *ngIf="activeOffer">
-		<div
-			class="d-flex justify-content-between w-100 mb-4"
-			*ngFor="let approver of activeOffer?.Approvers.reverse()"
-		>
+		<div class="d-flex justify-content-between w-100 mb-4" *ngFor="let approver of activeOffer?.Approvers">
 			<div>
 				<h6 class="mb-0">{{ approver.first_name + ' ' + approver.last_name }}</h6>
 				<span class="fs-13">18 Oct, 2019 - 12:00 PM we need share time here</span>
