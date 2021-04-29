@@ -12,6 +12,7 @@
 		<hyr-shared-application-item
 			[application]="sharedApplication"
 			*ngFor="let sharedApplication of sharedApplicationsList.docs"
+			(applicationUpdated)="loadSharedApplications()"
 		></hyr-shared-application-item>
 	</div>
 	<hyr-pagination
@@ -23,4 +24,7 @@
 		class="d-flex align-items-end justify-content-end flex-fill mt-3"
 		[maxSize]="2"
 	></hyr-pagination>
+</div>
+<div class="no-results-msg" *ngIf="!sharedApplicationsList || !sharedApplicationsList.docs.length">
+	{{ 'talent_acquisition.no_shared_profiles' | translate }}
 </div>

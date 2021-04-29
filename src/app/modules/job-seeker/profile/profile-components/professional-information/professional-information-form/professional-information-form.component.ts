@@ -1,4 +1,4 @@
-import { populateDropDownItem } from '@shared/utilities/drop-down-items';
+import { FillFieldsService } from './../../services/fill-fields.service';
 import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -6,13 +6,6 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { DROPDOWN_VALUES_SECTION_TYPES, NOTICE_PERIODS } from '@shared/constants';
-import {
-	ExperienceLevel,
-	FunctionalArea,
-	HighestEducation,
-	JobType,
-	SectorExperience,
-} from '@shared/models/profile.model';
 import { EducationLevelsService } from 'src/app/modules/admin/dropdown-values/education-levels/education-levels.service';
 import { ExperienceLevelsService } from 'src/app/modules/admin/dropdown-values/experience-levels/experience-levels.service';
 import { FunctionalAreasService } from 'src/app/modules/admin/dropdown-values/functional-area/functional-areas.service';
@@ -28,7 +21,7 @@ import { apiPaths } from '@shared/api-paths';
 export class ProfessionalInformationFormComponent implements OnInit {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() fields: any;
-	@Input() sectionFormData: any;
+	@Input() sectionFormData: any[] = [];
 	fieldsList = [];
 	sector: InputBase<string> = new Dropdown({
 		key: 'sector_experience',
@@ -146,6 +139,7 @@ export class ProfessionalInformationFormComponent implements OnInit {
 		private educationLevelsService: EducationLevelsService,
 		private dropDownListService: ListService,
 		private ref: ChangeDetectorRef,
+		private fillFieldsService: FillFieldsService,
 	) {}
 
 	ngOnInit(): void {
@@ -200,9 +194,7 @@ export class ProfessionalInformationFormComponent implements OnInit {
 		this.sectorsService
 			.getSectorsList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {
-				this.sector.options = data.docs.map((item: SectorExperience, index: number) => {
-					return populateDropDownItem(item, index);
-				});
+				this.fillFieldsService.fillDropDownValues(this.sector, this.sectionFormData, data.docs);
 			});
 	}
 
@@ -210,28 +202,26 @@ export class ProfessionalInformationFormComponent implements OnInit {
 		this.educationLevelsService
 			.getEducationLevelsList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {
-				this.highestEducation.options = data.docs.map((item: HighestEducation, index: number) => {
-					return populateDropDownItem(item, index);
-				});
+				this.fillFieldsService.fillDropDownValues(this.highestEducation, this.sectionFormData, data.docs);
 			});
 	}
 
-	getJobTypes(): void {
+	getJobTypes(searchQuery: any = ''): void {
 		this.dropDownListService
-			.getList(apiPaths.admin.dropdownValues.jobTypes, {}, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+			.getList(
+				apiPaths.admin.dropdownValues.jobTypes,
+				{ name: searchQuery?.data?.term },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
 			.subscribe((data: any) => {
-				this.jobType.options = data.docs.map((item: JobType, index: number) => {
-					return populateDropDownItem(item, index);
-				});
+				this.fillFieldsService.fillDropDownValues(this.jobType, this.sectionFormData, data.docs);
 			});
 	}
 	getExperienceLevelsList(searchQuery: any = ''): void {
 		this.experienceLevelsService
 			.getExperienceLevelsList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {
-				this.experienceLevel.options = data.docs.map((item: ExperienceLevel, index: number) => {
-					return populateDropDownItem(item, index);
-				});
+				this.fillFieldsService.fillDropDownValues(this.experienceLevel, this.sectionFormData, data.docs);
 			});
 	}
 
@@ -239,9 +229,7 @@ export class ProfessionalInformationFormComponent implements OnInit {
 		this.functionalAreasService
 			.getFunctionalAreasList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {
-				this.functionalArea.options = data.docs.map((item: FunctionalArea, index: number) => {
-					return populateDropDownItem(item, index);
-				});
+				this.fillFieldsService.fillDropDownValues(this.functionalArea, this.sectionFormData, data.docs);
 			});
 	}
 }

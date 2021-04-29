@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { LeftNavItem } from '../../models/left-nav.model';
-import { ADMIN_ROLES, FIXED_ROLES, USER_TYPES } from '@shared/constants';
+import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS, USER_TYPES } from '@shared/constants';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Injectable({
@@ -302,6 +302,17 @@ export class LeftNavService {
 				link: '/admin/talent-acquisition/folders',
 				userType: USER_TYPES.ADMIN,
 				hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.FOLDERS_LIST),
+			},
+			{
+				section: 'candidate-saerch',
+				id: '6',
+				icon: '<span class="icomoon-candidates"></span>',
+				children: [],
+				link: '/admin/talent-acquisition/candidate-search',
+				userType: USER_TYPES.ADMIN,
+				hasPermission:
+					this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_LIST) ||
+					this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER),
 			},
 		];
 	}

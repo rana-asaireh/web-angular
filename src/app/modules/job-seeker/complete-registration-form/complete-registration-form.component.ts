@@ -6,6 +6,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { Router } from '@angular/router';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 import { HighestEducation } from '@shared/models/profile.model';
+import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 
 @Component({
 	selector: 'hyr-complete-registration-form',
@@ -76,8 +77,8 @@ export class CompleteRegistrationFormComponent implements OnInit {
 	}
 
 	onSubmit(): void {
-		console.log(this.formGroup);
 		this.formGroup.markAllAsTouched();
+		scrollToFirstInvalidControl();
 		this.completeRegistrationFormService
 			.update(
 				this.completeRegistrationFormService.generatePayload(

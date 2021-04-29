@@ -10,7 +10,7 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { StudyMajorsService } from '../../../../admin/dropdown-values/study-majors/study-majors.service';
-import { fromNgbDateToDate, generateDateObject } from '@shared/utilities/dates';
+import { generateDateObject } from '@shared/utilities/dates';
 import { SchemaGeneratorService } from '../../services/schema-generator.service';
 import { CompleteRegistrationFormService } from '../../services/complete-registration-form.service';
 import { camelCase } from '@shared/utilities/string';
@@ -51,7 +51,7 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 	grade = this.schemaGeneratorService.generateSchema('grade');
 	startDate = this.schemaGeneratorService.generateSchema('start_date');
 	endDate = this.schemaGeneratorService.generateSchema('end_date');
-	currentlyStudying = this.schemaGeneratorService.generateSchema('currently_studying');
+	currentlyStudying = this.schemaGeneratorService.generateSchema('currently_studying', false);
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -68,7 +68,6 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnInit(): void {
-		// this.initializeForm();
 		this.getCountriesList();
 		this.getEducationQualificationsList();
 		this.fillGradingSystemList();
@@ -104,16 +103,6 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 					this.pushAlreadySelectedItemToOptions(key, item);
 				}
 
-				if (item.start_date && this.endDate.validation && this.startDate.validation) {
-					const minStartDate = new Date(item.start_date);
-					// add a day
-					minStartDate.setDate(minStartDate.getDate() + 1);
-					this.endDate.validation.min = generateDateObject(minStartDate);
-					this.startDate.validation.max = generateDateObject(
-						minStartDate.setDate(minStartDate.getDate()) - 1,
-					);
-				}
-
 				this.educationsList.push({
 					city: item.city?._id,
 					country: item.country?._id,
@@ -126,6 +115,10 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 					start_date: generateDateObject(item.start_date),
 					university_or_school: item.university_or_school?._id,
 				});
+
+				if (this.grade.validation) {
+					this.grade.validation.max = item.grading_system;
+				}
 			});
 
 			this.ref.detectChanges();
@@ -240,6 +233,12 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 		}
 	}
 
+	countryCleared(educationIndex: number = 0): void {
+		this.educationFormGroup(educationIndex).controls.city.patchValue([]);
+		this.educationFormGroup(educationIndex).controls.university_or_school.patchValue([]);
+		this.getCountriesList();
+	}
+
 	// match grade value when grading changed
 	gradingChanged(): void {
 		this.educationForms.controls.forEach((_, index: number) => {
@@ -290,31 +289,8 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 			.finally();
 	}
 
-	currentlyStudyingUpdated(index: number): void {
-		if (this.educationFormGroup(index).controls.currently_studying.value) {
-			this.educationFormGroup(index).controls.end_date.patchValue({
-				year: new Date().getFullYear(),
-				month: new Date().getMonth() + 1,
-				day: new Date().getDay(),
-			});
-		}
-	}
-
 	// check if should show the field based on the backend
 	checkFieldAvailable(fieldName: string): number {
 		return this.fieldsList.filter((field: any) => field.name === fieldName).length;
-	}
-
-	dateUpdated(event: any): void {
-		const date = new Date(fromNgbDateToDate(event.date));
-
-		// update min max for start / end dates
-		if (event.input.key === 'start_date') {
-			date.setDate(date.getDate() + 2);
-			this.endDate.validation = { min: generateDateObject(date) };
-		} else if (event.input.key === 'end_date') {
-			date.setDate(date.getDate());
-			this.startDate.validation = { max: generateDateObject(date) };
-		}
 	}
 }
