@@ -14,6 +14,7 @@ import { Tag } from '@shared/models/tag.model';
 export class TagsFormComponent implements OnInit {
 	@Input() formGroup = new FormGroup({});
 	@Input() sectionData: any;
+	@Input() isJobseeker = false;
 	tags: InputBase<string> = new Dropdown({
 		key: 'tags',
 		label: 'job_seeker.tags_label',
@@ -48,7 +49,13 @@ export class TagsFormComponent implements OnInit {
 		});
 		this.ref.detectChanges();
 		if (this.sectionData?.value) {
-			this.formGroup.get('tags')?.patchValue(this.sectionData.value.map((item: any) => item.name));
+			this.formGroup
+				.get('tags')
+				?.patchValue(
+					this.sectionData.value
+						.filter((item: Tag) => !item?.created_by_employer)
+						.map((item: any) => item.name),
+				);
 		}
 	}
 }
