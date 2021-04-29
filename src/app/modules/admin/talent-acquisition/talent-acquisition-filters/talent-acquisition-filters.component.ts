@@ -238,7 +238,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 								placeholder: 'talent_acquisition.highest_education',
 								options: this.getDropdownOptions(highestEducationList),
 							}),
-							new Dropdown({
+							/* new Dropdown({
 								key: 'university',
 								label: 'talent_acquisition.graduation_university',
 								value: '',
@@ -248,7 +248,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 								},
 								placeholder: 'talent_acquisition.graduation_university',
 								options: [],
-							}),
+							}), */
 							new Dropdown({
 								key: 'studyMajorsList',
 								label: 'talent_acquisition.field_of_study',
