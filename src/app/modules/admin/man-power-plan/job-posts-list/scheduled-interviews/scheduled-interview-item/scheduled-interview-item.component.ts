@@ -5,7 +5,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { DAYS_OF_WEEK, FIXED_ROLES, INTERVIEW_TIME_TYPE, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { EvaluationFormGetModel, EvaluationSubmitModel } from '@shared/models/evaluation-forms.model';
-import { InterviewGETModel, Slot } from '@shared/models/interview.model';
+import { Evaluation, InterviewGETModel, Slot } from '@shared/models/interview.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -31,6 +31,8 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	evaluator = '';
 	evaluationFilled = false;
 	hasPermission = false;
+	currentEvaluation: Evaluation | undefined;
+	fullNamePipe = new FullNamePipe();
 
 	constructor(
 		private datePipe: DatePipe,
@@ -46,7 +48,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		this.checkPermissions();
 		this.formatInterviewerStr();
 		this.getInterviewTime();
-		this.getLastEvaluation();
+		// this.getLastEvaluation();
 	}
 
 	getDifferenceInDays(date1: any, date2: any): number {
@@ -59,9 +61,8 @@ export class ScheduledInterviewItemComponent implements OnInit {
 
 	formatInterviewerStr(): void {
 		const arr: string[] = [];
-		const fullNamePipe = new FullNamePipe();
 		this.interview.interviewers.forEach(interviewer => {
-			arr.push(fullNamePipe.transform(interviewer as any));
+			arr.push(this.fullNamePipe.transform(interviewer as any));
 		});
 		this.interviewerStr = arr.join(', ');
 	}
@@ -95,7 +96,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 			}
 		}
 		const now = new Date();
-		this.evaluationFilled = !!this.interview.evaluation.length;
+		this.evaluationFilled = this.checkIfCurrentUserFilledEvaluation();
 		if (this.interviewDate < now && !this.evaluationFilled) {
 			// if interview time passed and evaluation form not filled allow filling evaluation form
 			this.canFillEvaluation = true;
@@ -104,6 +105,21 @@ export class ScheduledInterviewItemComponent implements OnInit {
 			// if interview time hasn't passed yet set number of days until interview
 			this.daysUntilInterview = this.getDifferenceInDays(this.interviewDate, now);
 		}
+	}
+
+	checkIfCurrentUserFilledEvaluation(): boolean {
+		const currentUserId = this.currentUserService.getUserData().user._id;
+		this.currentEvaluation = this.interview.evaluation.find(evaluation => {
+			return evaluation.by === currentUserId;
+		});
+		if (this.currentEvaluation) {
+			this.evaluator = this.fullNamePipe.transform(
+				this.interview.evaluators.find(evaluator => evaluator._id === currentUserId) as any,
+			);
+			this.evaluationForm = this.currentEvaluation.evaluation_form;
+			return true;
+		}
+		return false;
 	}
 
 	loadEvaluationForm(id: string): void {
@@ -171,17 +187,17 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		});
 	}
 
-	getLastEvaluation(): void {
-		if (this.interview.evaluation.length) {
-			this.evaluationForm = this.interview.evaluation[0].evaluation_form;
-			// const fullNamePipe = new FullNamePipe();
-			this.evaluator = ''; // fullNamePipe.transform({
-			// first_name: this.interview.evaluation.by[0].first_name[0],
-			// middle_name: this.interview.evaluation.by[0].middle_name[0],
-			// last_name: this.interview.evaluation.by[0].last_name[0],
-			// } as any);
-		}
-	}
+	// getLastEvaluation(): void {
+	// 	if (this.interview.evaluation.length) {
+	// 		this.evaluationForm = this.interview.evaluation[0].evaluation_form;
+	// 		// const fullNamePipe = new FullNamePipe();
+	// 		this.evaluator = ''; // fullNamePipe.transform({
+	// 		// first_name: this.interview.evaluation.by[0].first_name[0],
+	// 		// middle_name: this.interview.evaluation.by[0].middle_name[0],
+	// 		// last_name: this.interview.evaluation.by[0].last_name[0],
+	// 		// } as any);
+	// 	}
+	// }
 
 	viewEvaluation(): void {
 		if (this.evaluationForm) {

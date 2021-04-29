@@ -68,6 +68,13 @@ export interface Interviewer {
 	last_name: string;
 }
 
+export interface Evaluator {
+	_id: string;
+	first_name: string;
+	last_name: string;
+	middle_name: string;
+}
+
 export interface InterviewGETModel {
 	_id: string;
 	job_application: Applicant;
@@ -83,4 +90,5 @@ export interface InterviewGETModel {
 		last_name: string;
 	};
 	evaluation: Evaluation[];
+	evaluators: Evaluator[];
 }
