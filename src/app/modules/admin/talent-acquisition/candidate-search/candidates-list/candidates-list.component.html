@@ -23,7 +23,7 @@
 				(filter)="filter($event)"
 			></hyr-talent-acquisition-filters>
 		</div>
-		<div class="col-12 col-md-9" *ngIf="candidates">
+		<div class="col-12 col-md-9" *ngIf="candidates && candidates.docs && candidates.docs.length">
 			<hyr-candidate-card
 				*ngFor="let candidate of candidates.docs"
 				[profile]="candidate"
@@ -41,5 +41,8 @@
 			>
 			</hyr-pagination>
 		</div>
+		<hyr-no-results-found
+			[noResultsFound]="!candidates || !candidates.docs || !candidates.docs.length"
+		></hyr-no-results-found>
 	</div>
 </div>

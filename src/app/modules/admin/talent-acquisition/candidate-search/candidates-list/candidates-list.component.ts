@@ -37,6 +37,7 @@ export class CandidatesListComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.loadCandidates();
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.currency = settings.default_currency;
 		});
