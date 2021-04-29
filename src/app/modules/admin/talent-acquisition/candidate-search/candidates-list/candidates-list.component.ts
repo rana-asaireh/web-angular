@@ -280,11 +280,13 @@ export class CandidatesListComponent implements OnInit {
 		]
 			.filter((param: string) => param)
 			.join('&');
+		this.pagination.page = 1;
 		this.loadCandidateSubject.next();
 	}
 
 	search($event: any): void {
 		this.term = $event?.query;
+		this.pagination.page = 1;
 		if (this.filterFormGroupValue) {
 			this.filter(this.filterFormGroupValue);
 		} else {
