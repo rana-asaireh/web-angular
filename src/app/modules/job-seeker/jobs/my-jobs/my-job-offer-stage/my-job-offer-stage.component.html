@@ -1,5 +1,16 @@
 <div class="row no-gutters">
-	<div class="col-md-5">
+	<div
+		class="col-md-5"
+		*ngIf="
+			(this.jobItem.job_offer.shared_with_approvers &&
+				this.jobItem.job_offer.approved_by_approvers === 1 &&
+				this.jobItem.job_offer.shared_with_candidate &&
+				this.jobItem.job_offer.approved_by_jobseeker.approved === 2) ||
+			(this.jobItem.job_offer.shared_with_candidate &&
+				this.jobItem.job_offer.approved_by_jobseeker.approved === 2 &&
+				!this.jobItem.job_offer.shared_with_approvers)
+		"
+	>
 		<h6>{{ 'job_seeker.employer_feedback' | translate }}</h6>
 		<div class="mt-4">
 			<div class="d-flex flex-row p-3 mt-3 bg-body">
@@ -8,7 +19,12 @@
 				</div>
 				<div class="d-flex flex-column justify-content-center mx-2 mx-md-4">
 					<h6>{{ 'job_seeker.offer_letter' | translate }}</h6>
-					<hyr-button type="button" classes="btn-primary px-3" label="job_seeker.preview"></hyr-button>
+					<hyr-button
+						type="button"
+						classes="btn-primary px-3"
+						label="job_seeker.preview"
+						(clicked)="previewOffer()"
+					></hyr-button>
 				</div>
 			</div>
 		</div>
@@ -28,8 +44,45 @@
 			book. It has survived not only five centuries
 		</div>
 	</div>
-	<div class="w-100 border-top mt-4 pt-4">
-		<hyr-button type="button" classes="btn-outline-primary" label="job_seeker.reject_offer"></hyr-button>
-		<hyr-button type="button" classes="mx-3 btn-primary" label="job_seeker.accept_offer"></hyr-button>
+	<div
+		class="w-100 border-top mt-4 pt-4"
+		*ngIf="
+			(this.jobItem.job_offer.shared_with_approvers &&
+				this.jobItem.job_offer.approved_by_approvers === 1 &&
+				this.jobItem.job_offer.shared_with_candidate &&
+				this.jobItem.job_offer.approved_by_jobseeker.approved === 2) ||
+			(this.jobItem.job_offer.shared_with_candidate &&
+				this.jobItem.job_offer.approved_by_jobseeker.approved === 2 &&
+				!this.jobItem.job_offer.shared_with_approvers)
+		"
+	>
+		<hyr-button
+			type="button"
+			classes="btn-outline-primary"
+			label="job_seeker.reject_offer"
+			(clicked)="showRejectOfferModal()"
+		></hyr-button>
+		<hyr-button
+			type="button"
+			classes="mx-3 btn-primary"
+			label="job_seeker.accept_offer"
+			(clicked)="acceptOffer()"
+		></hyr-button>
 	</div>
+
+	<div class="w-100 mt-4 pt-4">
+		<span class="text-success" *ngIf="this.jobItem.job_offer.approved_by_jobseeker.approved === 1">{{
+			'job_seeker.accepted' | translate
+		}}</span>
+		<span class="text-danger" *ngIf="this.jobItem.job_offer.approved_by_jobseeker.approved === 0">{{
+			'job_seeker.rejected' | translate
+		}}</span>
+	</div>
+	<!--Reject offer modal-->
+	<ng-template #rejectOfferModal>
+		<hyr-reject-offer-modal
+			(closeModal)="closeModal()"
+			(confirmReject)="confirmReject($event)"
+		></hyr-reject-offer-modal>
+	</ng-template>
 </div>

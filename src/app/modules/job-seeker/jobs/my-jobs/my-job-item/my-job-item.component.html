@@ -2,7 +2,6 @@
 	<div class="d-flex flex-row justify-content-between w-100 pb-4 mx-2">
 		<div class="d-flex flex-column mx-3">
 			<h6 class="font-weight-bold fs-15 text-capitalize">{{ jobItem.job_post.basic_details.title }}</h6>
-			<span class="font-weight-bold">Samsung</span>
 			<span class="fs-14">{{
 				jobItem.job_post.extra_details.job_city.job_post +
 					', ' +
@@ -49,7 +48,10 @@
 			<hyr-my-job-selected-stage [jobItem]="jobItem"></hyr-my-job-selected-stage>
 		</div>
 		<div class="py-3" *ngIf="isStage(stageActions.OFFER_CYCLE)">
-			<hyr-my-job-offer-stage></hyr-my-job-offer-stage>
+			<hyr-my-job-offer-stage
+				[jobItem]="jobItem"
+				(offerActionDone)="offerActionDone.emit()"
+			></hyr-my-job-offer-stage>
 		</div>
 	</div>
 </div>

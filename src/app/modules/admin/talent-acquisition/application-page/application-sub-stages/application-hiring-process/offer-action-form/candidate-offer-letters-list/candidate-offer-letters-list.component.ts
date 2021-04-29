@@ -3,6 +3,8 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { HiringOfferModel } from '@shared/models/hiring-offer.model';
+import { downloadFile } from '@shared/utilities/download-file';
+import { FilesService } from '@shared/services/files.service';
 
 @Component({
 	selector: 'hyr-candidate-offer-letters-list',
@@ -10,7 +12,11 @@ import { HiringOfferModel } from '@shared/models/hiring-offer.model';
 	styleUrls: ['./candidate-offer-letters-list.component.scss'],
 })
 export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
-	constructor(public modalService: NgbModal, private translateService: TranslateService) {}
+	constructor(
+		public modalService: NgbModal,
+		private filesService: FilesService,
+		private translateService: TranslateService,
+	) {}
 
 	@Output() offerShared = new EventEmitter<any>();
 	@Output() regenerateNewOfferClicked = new EventEmitter<any>();
@@ -22,6 +28,16 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 	ngOnInit(): void {}
 
 	ngOnChanges(): void {}
+
+	previewOffer(): void {
+		if (this.activeOffer.offer_file) {
+			this.filesService.getFile(this.activeOffer.offer_file).subscribe(res => {
+				if (this.activeOffer.offer_file) {
+					downloadFile(this.activeOffer.offer_file, res);
+				}
+			});
+		}
+	}
 
 	showShareOfferModal(offerId: string, isApproversFirst: boolean): void {
 		this.selectedOfferId = offerId;

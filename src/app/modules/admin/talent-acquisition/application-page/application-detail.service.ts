@@ -174,12 +174,14 @@ export class ApplicationDetailService {
 	 * do action on offer from jobseeker side
 	 * @return Observable
 	 */
-	offerActionForSeeker(offerId: string): Observable<any> {
-		return this.http.put(apiPaths.admin.talentAcquisition.offerActionForSeeker.replace('{id}', offerId), {}).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
+	offerActionForSeeker(body: any): Observable<any> {
+		return this.http
+			.put(apiPaths.admin.talentAcquisition.offerActionForSeeker.replace('{id}', body.offerId), body)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
 	}
 
 	/**

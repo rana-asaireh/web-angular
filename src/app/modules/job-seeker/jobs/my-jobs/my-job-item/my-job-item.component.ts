@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Applicant, Stage2 } from '@shared/models/applicant';
 import { Stage } from '@shared/models/stage.model';
 import { STAGE_ACTIONS } from '@shared/constants';
@@ -11,6 +11,7 @@ import { STAGE_ACTIONS } from '@shared/constants';
 export class MyJobItemComponent implements OnInit {
 	constructor() {}
 
+	@Output() offerActionDone = new EventEmitter<any>();
 	@Input() jobItem!: Applicant;
 	@Input() stages: Stage[] = [];
 	public isCollapsed = true;

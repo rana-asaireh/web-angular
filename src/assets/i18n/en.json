@@ -611,7 +611,9 @@
 		"select_time_slot": "Select your preferred time slot",
 		"selected_time_slot": "Selected time slot",
 		"upload_documents": "Upload Documents",
-		"files_uploaded_successfully": "Files uploaded successfully"
+		"files_uploaded_successfully": "Files uploaded successfully",
+        "accepted": "Accepted",
+        "rejected": "Rejected"
 	},
 	"others": {
 		"submit": "Submit",
@@ -1148,7 +1150,8 @@
         "active": "Active",
         "inactive": "InActive",
         "no_shared_Offers": "No Shared Offers",
-        "waiting_candidate_action": "Waiting Candidate Action"
+        "waiting_candidate_action": "Waiting Candidate Action",
+        "candidate": "Candidate"
 
 	},
     "candidate_search" : {

@@ -51,4 +51,5 @@ export interface HiringOfferModel {
 	shared_with_candidate: boolean;
 	job_seeker: JobSeeker;
 	Approvers: ApproversData[];
+	offer_file?: string;
 }

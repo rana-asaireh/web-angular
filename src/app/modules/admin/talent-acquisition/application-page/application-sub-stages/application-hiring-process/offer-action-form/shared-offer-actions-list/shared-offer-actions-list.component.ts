@@ -5,6 +5,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from '@shared/components/modal/modal.component';
+import { downloadFile } from '@shared/utilities/download-file';
+import { FilesService } from '@shared/services/files.service';
 
 @Component({
 	selector: 'hyr-shared-offer-actions-list',
@@ -17,6 +19,7 @@ export class SharedOfferActionsListComponent implements OnInit {
 		private toastService: ToastService,
 		public modalService: NgbModal,
 		private translateService: TranslateService,
+		private filesService: FilesService,
 	) {}
 
 	@ViewChild('rejectOfferModal') rejectOfferModal: any;
@@ -30,6 +33,12 @@ export class SharedOfferActionsListComponent implements OnInit {
 	getSharedOffersList(): void {
 		this.applicationDetailService.sharedOffersList().subscribe(data => {
 			this.sharedOffersList = data;
+		});
+	}
+
+	previewOffer(fileName: string): void {
+		this.filesService.getFile(fileName).subscribe(res => {
+			downloadFile(fileName, res);
 		});
 	}
 

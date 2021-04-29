@@ -2,5 +2,10 @@
 	<hyr-my-jobs-statistics></hyr-my-jobs-statistics>
 </div>
 <div class="mx-1">
-	<hyr-my-job-item [jobItem]="jobItem" [stages]="stages" *ngFor="let jobItem of myJobsList"></hyr-my-job-item>
+	<hyr-my-job-item
+		[jobItem]="jobItem"
+		[stages]="stages"
+		*ngFor="let jobItem of myJobsList"
+		(offerActionDone)="loadMyJobs()"
+	></hyr-my-job-item>
 </div>
