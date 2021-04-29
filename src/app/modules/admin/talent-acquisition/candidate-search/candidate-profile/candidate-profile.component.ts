@@ -24,7 +24,6 @@ export class CandidateProfileComponent implements OnInit {
 		'profile_video',
 		'show_applicant_history',
 		'apply_applicant',
-		'show_profile',
 	];
 
 	constructor(
