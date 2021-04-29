@@ -28,7 +28,7 @@ export class OfferActionFormComponent implements OnInit {
 
 	offerSubmitted($event: any): void {
 		if (this.applicationId) {
-			this.applicationDetailService.generateOfferLetter(this.applicationId, $event).subscribe((data: any) => {
+			this.applicationDetailService.generateOfferLetter(this.applicationId, $event).subscribe(() => {
 				this.isGenerateNewOfferShown = false;
 				this.getApplicationOffers();
 
