@@ -1,20 +1,23 @@
 <div class="pb-4">
-	<div class="bg-white p-4 primary-border primary-radius mb-3 w-100" *ngFor="let evaluation of evaluationResults">
+	<div
+		class="bg-white p-4 primary-border primary-radius mb-3 w-100"
+		*ngFor="let evaluationResult of evaluationResults"
+	>
 		<div class="d-flex justify-content-between">
 			<div>
 				<h6 class="fs-16">{{ 'talent_acquisition.evaluation_details' | translate }}</h6>
 				<div class="d-flex flex-column fs-13">
 					<div class="d-flex">
 						<div class="col-8">{{ 'talent_acquisition.name_of_evaluator' | translate }}:</div>
-						<span class="col-8">{{ evaluation.by | fullName }}</span>
+						<span class="col-8">{{ evaluationResult.by | fullName }}</span>
 					</div>
 					<div class="d-flex">
-						<div class="col-8">{{ 'talent_acquisition.date_shared' | translate }}:</div>
-						<span class="col-8">{{ evaluation.created_at | date: 'd MMMM, y' }}</span>
+						<div class="col-8">{{ 'talent_acquisition.score' | translate }}:</div>
+						<span class="col-8">{{ evaluationResult.score }}</span>
 					</div>
 					<div class="d-flex">
 						<div class="col-8">{{ 'talent_acquisition.date_submitted' | translate }}:</div>
-						<span class="col-8">{{ evaluation.created_at | date: 'd MMMM, y' }}</span>
+						<span class="col-8">{{ evaluationResult.created_at | date: 'd MMMM, y' }}</span>
 					</div>
 				</div>
 			</div>
@@ -23,15 +26,17 @@
 					'talent_acquisition.completed' | translate
 				}}</label>
 				<hyr-button
+					*ngIf="canViewEvaluation"
 					label="talent_acquisition.view_evaluation_form"
 					classes="btn-sm btn-outline-primary"
+					(clicked)="viewEvaluationForm(evaluationResult)"
 				></hyr-button>
 			</div>
 		</div>
 		<div class="d-flex flex-column fs-13">
-			<div class="mx-md-3 mt-3 bg-body px-2 pt-2" *ngIf="evaluation.evaluation_form.comment">
+			<div class="mx-md-3 mt-3 bg-body px-2 pt-2" *ngIf="evaluationResult.evaluation_form.comment">
 				<h6>{{ 'talent_acquisition.comments' | translate }}</h6>
-				<p>{{ evaluation.evaluation_form.comment }}</p>
+				<p>{{ evaluationResult.evaluation_form.comment }}</p>
 			</div>
 		</div>
 	</div>

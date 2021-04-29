@@ -1126,7 +1126,8 @@
 		"evaluation_submitted_successfully": "Evaluation submitted successfully",
 		"submit_evaluation_confirmation_body": "Are you sure you want to submit your evaluation?",
 		"interview_durations": "Interview Duration Required",
-		"no_shared_profiles": "You have no shared profiles"
+		"no_shared_profiles": "You have no shared profiles",
+		"score": "Score"
 	},
     "candidate_search" : {
         "all_candidates": "All candidates",
