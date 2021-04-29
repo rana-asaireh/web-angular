@@ -66,12 +66,4 @@ export class MyJobSelectedStageComponent implements OnInit, AfterViewInit {
 			this.uploadDocument(this.jobItem._id, documentArr);
 		}
 	}
-
-	fileUpdated(event: any): void {
-		console.log(event);
-	}
-
-	fileRemoved(event: any): void {
-		console.log(event);
-	}
 }
