@@ -24,6 +24,7 @@ export class OfferDetailsFormComponent implements OnInit {
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() applicationId = '';
+	@Input() isGenerateNewOfferDisabled = false;
 	editorContent = '';
 	selectedOfferId = '';
 	offerLettersInput = new Dropdown({
@@ -41,6 +42,7 @@ export class OfferDetailsFormComponent implements OnInit {
 		placeholder: 'talent_acquisition.monthly_salary',
 		validation: {
 			min: 1,
+			required: true,
 		},
 		config: {
 			hideTopLabel: true,
@@ -193,8 +195,11 @@ export class OfferDetailsFormComponent implements OnInit {
 	onSubmit(): void {
 		this.formSubmitted.emit({
 			offer_letter: this.formGroup.value.offerLetters,
-			salary_scale_units: [this.formGroup.value.function, this.formGroup.value.subFunction],
+			salary_scale_units: this.formGroup.value.salaryScaleLevels.map((item: any) => {
+				return item.name;
+			}),
 			offer_letter_content: this.editorContent,
+			salary_to_be_offered: this.formGroup.controls.salaryToBeOffer.value,
 		});
 	}
 }

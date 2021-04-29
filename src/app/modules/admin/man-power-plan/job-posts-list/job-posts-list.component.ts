@@ -39,6 +39,7 @@ export class JobPostsListComponent implements OnInit {
 	isPublishedJobsTabVisible = false;
 	isInterviewTabVisible = false;
 	isSharedTabVisible = false;
+	isSharedOffersVisible = false;
 
 	constructor(
 		private modalService: NgbModal,
@@ -91,6 +92,11 @@ export class JobPostsListComponent implements OnInit {
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 			this.currentUserService.isSuperAdmin();
 
+		// TODO:: check suitable roles
+		this.isSharedOffersVisible =
+			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+			this.currentUserService.isSuperAdmin();
+
 		this.setActiveTab();
 	}
 
@@ -111,6 +117,8 @@ export class JobPostsListComponent implements OnInit {
 			this.activeTab = 'interviews';
 		} else if (this.isSharedTabVisible) {
 			this.activeTab = 'shared';
+		} else if (this.isSharedOffersVisible) {
+			this.activeTab = 'shared_offers';
 		}
 	}
 

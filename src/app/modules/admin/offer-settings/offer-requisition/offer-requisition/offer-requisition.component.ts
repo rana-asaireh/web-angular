@@ -7,6 +7,8 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { OfferRequisition } from '@shared/models/offer-requisition.model';
 import { OfferRequisitionService } from '../services/offer-requisition.service';
 import { OfferRequisitionOrgModalComponent } from './offer-requisition-org-modal/offer-requisition-org-modal.component';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 
 @Component({
 	selector: 'hyr-offer-requisition',
@@ -32,6 +34,21 @@ export class OfferRequisitionComponent implements OnInit {
 			isCard: false,
 		},
 	});
+	isApproverFirst: InputBase<string | boolean> = new Radio({
+		key: 'is_approver_first',
+		value: true,
+		label: 'settings.offer_settings.',
+		config: {
+			hideTopLabel: true,
+			values: [
+				{ value: true, label: 'approver_first' },
+				{ value: false, label: 'candidate_first' },
+			],
+		},
+		validation: {
+			required: true,
+		},
+	});
 	constructor(
 		public modalService: NgbModal,
 		private inputsService: InputsGeneratorService,
@@ -40,7 +57,11 @@ export class OfferRequisitionComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.formGroup = this.inputsService.generateFormGroup([this.fixedCheckBox, this.orgCheckBox]);
+		this.formGroup = this.inputsService.generateFormGroup([
+			this.fixedCheckBox,
+			this.orgCheckBox,
+			this.isApproverFirst,
+		]);
 		this.loadData();
 	}
 	loadData(): void {

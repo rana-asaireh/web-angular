@@ -1,0 +1,54 @@
+export interface ApprovedByJobseeker {
+	approved: number;
+	reason?: string;
+}
+
+export interface CreatedBy {
+	first_name: string;
+	middle_name: string;
+	last_name: string;
+}
+
+export interface Approver {
+	approved: number;
+	_id: string;
+	approver: string;
+	reason?: string;
+}
+
+export interface ApproversData {
+	_id: string;
+	first_name: string;
+	middle_name: string;
+	last_name: string;
+	approved?: number;
+	reason?: string;
+}
+export interface OfferLetter {
+	_id: string;
+	name: string;
+}
+interface JobSeeker {
+	_id: string;
+	first_name: string;
+	middle_name?: string;
+	last_name: string;
+}
+
+export interface HiringOfferModel {
+	_id: string;
+	approved_by_jobseeker: ApprovedByJobseeker;
+	approved_by_approvers: number;
+	approvers_first: boolean;
+	active_offer: boolean;
+	offer_letter: OfferLetter;
+	offer_letter_content: string;
+	created_by: CreatedBy;
+	approvers: Approver[];
+	salary_to_be_offered: number;
+	createdAt: Date;
+	shared_with_approvers: boolean;
+	shared_with_candidate: boolean;
+	job_seeker: JobSeeker;
+	Approvers: ApproversData[];
+}

@@ -69,7 +69,7 @@
 				<hyr-button
 					label="talent_acquisition.generate"
 					classes="btn-primary mt-3 px-3 w-100"
-					[disabled]="!editorContent && formGroup.invalid"
+					[disabled]="!editorContent || formGroup.invalid || isGenerateNewOfferDisabled"
 				>
 				</hyr-button>
 			</div>

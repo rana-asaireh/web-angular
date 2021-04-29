@@ -1,0 +1,49 @@
+<div class="row" *ngIf="sharedOffersList">
+	<div class="col-md-8 col-lg-9" *ngFor="let sharedOffer of sharedOffersList">
+		<div class="mb-3">
+			<div class="d-flex flex-row justify-content-between p-4 bg-white">
+				<div class="d-flex flex-column align-items-start flex-wrap mb-3">
+					<div class="text-capitalize">
+						<span class="mr-1">{{ 'talent_acquisition.recruiter' | translate }}</span>
+						<span class="font-weight-bold mr-1"> {{ sharedOffer.created_by | fullName }} </span>
+						<span class="mr-1">{{ 'talent_acquisition.has_shared' | translate }}</span>
+						<a routerLink="#">{{ sharedOffer.offer_letter?.name }} </a>
+						<span class="mr-1">{{ 'talent_acquisition.with_you' | translate }}</span>
+					</div>
+					<span class="mt-1 fs-12 text-black">
+						{{ 'talent_acquisition.requested_at' | translate }}
+						{{ sharedOffer.updatedAt | date: 'mediumDate' }}
+						{{ sharedOffer.updatedAt | date: 'shortTime' }}
+					</span>
+				</div>
+				<div class="d-flex justify-content-end">
+					<hyr-button
+						type="button"
+						classes="btn-outline-danger mr-3"
+						label="talent_acquisition.reject"
+						(clicked)="showRejectOfferModal(sharedOffer._id)"
+					>
+					</hyr-button>
+					<hyr-button
+						type="button"
+						classes="btn-outline-success mr-3"
+						label="talent_acquisition.approve"
+						(clicked)="acceptOffer(sharedOffer._id)"
+					>
+					</hyr-button>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!--Reject offer modal-->
+	<ng-template #rejectOfferModal>
+		<hyr-reject-offer-modal
+			(closeModal)="closeModal()"
+			(confirmReject)="confirmReject($event)"
+		></hyr-reject-offer-modal>
+	</ng-template>
+</div>
+<div class="no-results-msg" *ngIf="!sharedOffersList || !sharedOffersList.length">
+	<span class="material-icons fs-60"> description </span>
+	<p>{{ 'talent_acquisition.no_shared_Offers' | translate }}</p>
+</div>

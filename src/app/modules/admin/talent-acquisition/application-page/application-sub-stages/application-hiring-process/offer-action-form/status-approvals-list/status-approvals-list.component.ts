@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
+import { HiringOfferModel } from '@shared/models/hiring-offer.model';
 
 @Component({
 	selector: 'hyr-status-approvals-list',
@@ -8,5 +9,9 @@ import { Component, OnInit } from '@angular/core';
 export class StatusApprovalsListComponent implements OnInit {
 	constructor() {}
 
-	ngOnInit(): void {}
+	@Input() activeOffer!: HiringOfferModel;
+
+	ngOnInit(): void {
+		console.log(this.activeOffer);
+	}
 }
