@@ -25,7 +25,6 @@ import { TranslateService } from '@ngx-translate/core';
 import { fromNgbDateToDate } from '@shared/utilities/dates';
 import { NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
-import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 
 type SelectedDate = NgbDate & { slots: FormArray; dateString: string };
 export interface SelectedDates {
@@ -46,7 +45,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	@Input() evaluationResults: EvaluationResult[] = [];
 
 	INTERVIEW_DURATIONS_CUSTOM = 'custom';
-	interviewDurations: any[] = [15, 30, 45, 60, this.INTERVIEW_DURATIONS_CUSTOM];
+	interviewDurations: any = [15, 30, 45, 60, this.INTERVIEW_DURATIONS_CUSTOM];
 	adminsList!: AdminsList;
 	evaluationFormsList!: EvaluationForms;
 	interviewersDropdown!: Dropdown;
@@ -56,7 +55,6 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	interviewId!: InputBase<string>;
 	interviewPassCode!: InputBase<string>;
 	interviewTimeType = Object.values(INTERVIEW_TIME_TYPE);
-	durationCheckboxes: Checkbox[] = [];
 	INTERVIEW_TIME_TYPE = INTERVIEW_TIME_TYPE;
 	date!: Datepicker;
 	time!: TimePicker;
@@ -258,32 +256,6 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			srcElement: {
 				value: INTERVIEW_TIME_TYPE.FIXED,
 			},
-		});
-		this.initializeDurationCheckboxes();
-	}
-
-	initializeDurationCheckboxes(): void {
-		this.durationCheckboxes = [];
-		this.interviewDurations.forEach(duration => {
-			let label = '';
-			if (duration === this.INTERVIEW_DURATIONS_CUSTOM) {
-				label = duration;
-			} else {
-				label = `${duration} ${this.translateService.instant('Min')}`;
-			}
-			const checkbox = new Checkbox({
-				key: 'duration' + duration,
-				label,
-				config: {
-					hideTopLabel: true,
-					isCheckboxButton: true,
-				},
-			});
-			this.interviewForm.addControl(
-				'duration' + duration,
-				this.inputsGeneratorService.generateFormControl(checkbox),
-			);
-			this.durationCheckboxes.push(checkbox);
 		});
 	}
 
