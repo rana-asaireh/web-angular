@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { combineLatest, Observable, of } from 'rxjs';
-import { catchError } from 'rxjs/operators';
+import { catchError, subscribeOn } from 'rxjs/operators';
 import { DROPDOWN_VALUES_SECTION_TYPES, NOTICE_PERIODS } from '@shared/constants';
 import { TranslateService } from '@ngx-translate/core';
 import { CountriesAndCitiesService } from '../../dropdown-values/countries-and-cities/countries-and-cities.service';
@@ -31,6 +31,8 @@ import { PhoneInput } from '@shared/components/form-inputs/components/phone-inpu
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { AbstractControl } from '@angular/forms';
+import { InputBase } from '@shared/components/form-inputs/input-base';
 
 @Component({
 	selector: 'hyr-talent-acquisition-filters',
@@ -110,6 +112,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 								key: 'country',
 								title: this.translate.instant('talent_acquisition.country'),
 								children: this.getSectionChildren(countriesList),
+								showSearchBar: true,
 							},
 							{
 								type: 'subSection',
@@ -446,18 +449,6 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 		});
 	}
 
-	searchUpdated(event: any): void {
-		if (event.key === 'country') {
-			this.getCountriesList(event?.event?.control?.value).subscribe((data: any) => {
-				const filterIndex = this.getFilterItemIndex(event.key);
-				this.searchTerm = event?.event?.control?.value;
-				this.talentAcquisitionService.fillDropDownOption(data.docs).then((list: any) => {
-					this.filterSections[filterIndex].children = list;
-				});
-			});
-		}
-	}
-
 	dropDownSearch(event: any): void {
 		let loadOptionsCall: any = null;
 		switch (event.event.input.key) {
@@ -505,6 +496,27 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 			loadOptionsCall.subscribe((options: any) => {
 				const dropdown = this.getAccordionSectionChildObject(event.key, event.event.input.key) as Dropdown;
 				dropdown.options?.splice(0, dropdown.options.length, ...this.getDropdownOptions(options));
+			});
+		}
+	}
+
+	subSectionSearchChanged($event: {
+		key: string;
+		subSectionKey?: string;
+		event: {
+			control?: AbstractControl;
+			input?: InputBase<any>;
+		};
+	}): void {
+		if ($event.key === 'location' && $event.subSectionKey === 'country') {
+			this.getCountriesList($event?.event.control?.value).subscribe((data: any) => {
+				const filterIndex = this.getFilterItemIndex($event.key);
+				const subSection = this.filterSections[filterIndex].children.find(subSec => {
+					return (subSec as FilterAccordionSectionBasicChild).key === $event.subSectionKey;
+				});
+				if (subSection) {
+					(subSection as FilterAccordionSection).children = this.getDropdownOptions(data);
+				}
 			});
 		}
 	}

@@ -1,10 +1,11 @@
 import { Component, OnInit, Input, OnChanges, SimpleChanges, Output, EventEmitter, OnDestroy } from '@angular/core';
-import { FormGroup, Validators } from '@angular/forms';
+import { AbstractControl, FormGroup, Validators } from '@angular/forms';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { FilterAccordionSection, FilterAccordionSectionBasicChild } from '@shared/models/filterAccordionSection.model';
 
@@ -20,6 +21,8 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 	@Input() searchTerm = '';
 	@Output() filterChanged = new EventEmitter<any>();
 	@Output() dropDownSearch = new EventEmitter<any>();
+	@Output() subSectionSearchChanged = new EventEmitter<any>();
+
 	formGroup: FormGroup = new FormGroup({});
 	sendDateTo = true;
 	itemLimit = 5;
@@ -94,6 +97,17 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 				} else if (child.type === 'subSection') {
 					const childFromGroup = new FormGroup({});
 					sectionFormGroup.addControl(child.key, childFromGroup);
+					child.searchInputSchema = new TextBox({
+						key: 'searchInput',
+						label: 'search',
+						config: {
+							hideTopLabel: true,
+						},
+					});
+					childFromGroup.addControl(
+						child.searchInputSchema.key,
+						this.inputsGenerator.generateFormControl(child.searchInputSchema),
+					);
 					// here we need to generate checkboxes for each child
 					child.checkboxes = this.generateCheckboxes(child, childFromGroup);
 				}
@@ -243,5 +257,14 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 
 	emitFilterChanged(): void {
 		this.filterChanged.emit();
+	}
+	emitSubSectionSearchChanged($event: {
+		subSectionKey?: string;
+		event: {
+			control?: AbstractControl;
+			input?: InputBase<any>;
+		};
+	}): void {
+		this.subSectionSearchChanged.emit($event);
 	}
 }

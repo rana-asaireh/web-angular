@@ -55,8 +55,15 @@
 				>
 				</hyr-slider-range>
 			</div>
-			<div *ngIf="child.type === 'subSection' && child.children?.length" class="w-100 border-bottom px-3">
+			<div *ngIf="child.type === 'subSection'" class="w-100 border-bottom px-3">
 				<label class="font-weight-bold text-headings">{{ child.title }}</label>
+				<hyr-form-input
+					*ngIf="child.showSearchBar"
+					[input]="child.searchInputSchema"
+					[form]="getSubSectionFormGroup(child)"
+					(textBoxUpdated)="emitSubSectionSearchChanged({ event: $event, subSectionKey: child.key })"
+				>
+				</hyr-form-input>
 				<div *ngFor="let item of child.children; index as i">
 					<div
 						*ngIf="i < (child.itemLimit || itemLimit) || child.showMore"
