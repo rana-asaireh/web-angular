@@ -1,6 +1,5 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { combineLatest, Observable, of } from 'rxjs';
-import { catchError } from 'rxjs/operators';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Observable } from 'rxjs';
 import { DROPDOWN_VALUES_SECTION_TYPES, NOTICE_PERIODS } from '@shared/constants';
 import { TranslateService } from '@ngx-translate/core';
 import { CountriesAndCitiesService } from '../../dropdown-values/countries-and-cities/countries-and-cities.service';
@@ -9,6 +8,7 @@ import {
 	FilterAccordionSection,
 	FilterAccordionSectionBasicChild,
 	FilterAccordionSectionChild,
+	Filters,
 } from '@shared/models/filterAccordionSection.model';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { SectorsList } from '@shared/models/sectors.model';
@@ -38,8 +38,9 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 	templateUrl: './talent-acquisition-filters.component.html',
 	styleUrls: ['./talent-acquisition-filters.component.scss'],
 })
-export class TalentAcquisitionFiltersComponent implements OnInit {
+export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 	@Input() hideSearchBar = false;
+	webSiteSettings: WebsiteSettings | null = null;
 
 	constructor(
 		private translate: TranslateService,
@@ -58,379 +59,360 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 		private maritalStatusesService: MaritalStatusesService,
 		private websiteSettingsService: WebsiteSettingsService,
 	) {}
-
+	@Output() filter: EventEmitter<any> = new EventEmitter();
+	@Input() filters: Filters | null = null;
 	filterSections: FilterAccordionSection[] = [];
 	searchTerm = '';
-	@Output() filter: EventEmitter<any> = new EventEmitter();
 
 	ngOnInit(): void {
-		this.loadFiltersData();
+		// this.loadFiltersData();
+		this.websiteSettingsService.getWebsiteSettings().subscribe(webSiteSettings => {
+			this.webSiteSettings = webSiteSettings;
+			if (this.filters) {
+				this.fillFilterSections();
+			}
+		});
 	}
 
-	loadFiltersData(): void {
-		combineLatest([
-			this.getCountriesList().pipe(catchError(error => of(error))),
-			this.loadSectors().pipe(catchError(error => of(error))),
-			this.loadFunctionalArea().pipe(catchError(error => of(error))),
-			this.loadExperienceLevels().pipe(catchError(error => of(error))),
-			this.loadHighestEducationList().pipe(catchError(error => of(error))),
-			this.loadJobTypes().pipe(catchError(error => of(error))),
-			// this.loadUniversitiesList().pipe(catchError(error => of(error))),
-			this.loadStudyMajorsList().pipe(catchError(error => of(error))),
-			this.loadLanguagesList().pipe(catchError(error => of(error))),
-			this.loadVisaStatusesList().pipe(catchError(error => of(error))),
-			this.loadGendersList().pipe(catchError(error => of(error))),
-			this.loadMaritalStatusesList().pipe(catchError(error => of(error))),
-			this.websiteSettingsService.getWebsiteSettings(),
-		]).subscribe(
-			([
-				countriesList,
-				sectorsList,
-				functionalAreasList,
-				experienceLevelsList,
-				highestEducationList,
-				jobTypesList,
-				// universitiesList,
-				studyMajorsList,
-				languagesList,
-				visaStatusesList,
-				gendersList,
-				maritalStatusList,
-				websiteSettings,
-			]) => {
-				this.filterSections = [
-					{
-						type: 'custom',
-						key: 'location',
-						title: this.translate.instant('talent_acquisition.location'),
-						itemLimit: 1000,
-						children: [
-							{
-								type: 'subSection',
-								key: 'country',
-								title: this.translate.instant('talent_acquisition.country'),
-								children: this.getSectionChildren(countriesList),
-								showSearchBar: true,
+	ngOnChanges(simpleChanges: SimpleChanges): void {
+		if (simpleChanges.filters?.currentValue && this.filters && this.webSiteSettings) {
+			this.fillFilterSections();
+		}
+	}
+
+	fillFilterSections(): void {
+		if (this.filters && !this.filterSections.length) {
+			this.filterSections = [
+				{
+					type: 'custom',
+					key: 'location',
+					title: this.translate.instant('talent_acquisition.location'),
+					itemLimit: 1000,
+					children: [
+						{
+							type: 'subSection',
+							key: 'country',
+							title: this.translate.instant('talent_acquisition.country'),
+							children: this.getFiltersDropdownOptions(this.filters.countries, 'country'),
+						},
+						{
+							type: 'subSection',
+							key: 'city',
+							title: this.translate.instant('talent_acquisition.city'),
+							children: [],
+						},
+					],
+				},
+				{
+					type: 'custom',
+					key: 'professionalInformation',
+					title: this.translate.instant('talent_acquisition.professional_information'),
+					children: [
+						new TextBox({
+							key: 'companyName',
+							label: 'talent_acquisition.company_name',
+							value: '',
+							config: {
+								classes: 'w-100',
 							},
-							{
-								type: 'subSection',
-								key: 'city',
-								title: this.translate.instant('talent_acquisition.city'),
-								children: [],
+							placeholder: 'talent_acquisition.enter_company_name',
+						}),
+						new Dropdown({
+							key: 'sectors',
+							label: 'talent_acquisition.sector',
+							value: '',
+							config: {
+								isSearchable: true,
+								classes: 'w-100',
 							},
-						],
-					},
-					{
-						type: 'custom',
-						key: 'professionalInformation',
-						title: this.translate.instant('talent_acquisition.professional_information'),
-						children: [
-							new TextBox({
-								key: 'companyName',
-								label: 'talent_acquisition.company_name',
-								value: '',
-								config: {
-									classes: 'w-100',
-								},
-								placeholder: 'talent_acquisition.enter_company_name',
-							}),
-							new Dropdown({
-								key: 'sectors',
-								label: 'talent_acquisition.sector',
-								value: '',
-								config: {
-									isSearchable: true,
-									classes: 'w-100',
-								},
-								placeholder: 'talent_acquisition.sector',
-								options: this.getDropdownOptions(sectorsList),
-							}),
-							new Dropdown({
-								key: 'functionalAreas',
-								label: 'talent_acquisition.functional_area',
-								value: '',
-								config: {
-									isSearchable: true,
-									classes: 'w-100',
-								},
-								placeholder: 'talent_acquisition.functional_area',
-								options: this.getDropdownOptions(functionalAreasList),
-							}),
-							{
-								isRange: true,
-								min: 0,
-								max: 50,
-								step: 1,
-								key: 'yearsOfExperience',
-								label: 'talent_acquisition.years_of_experience',
+							placeholder: 'talent_acquisition.sector',
+							options: this.getFiltersDropdownOptions(this.filters.sectors, 'sector'),
+						}),
+						new Dropdown({
+							key: 'functionalAreas',
+							label: 'talent_acquisition.functional_area',
+							value: '',
+							config: {
+								isSearchable: true,
+								classes: 'w-100',
 							},
-							new Dropdown({
-								key: 'experienceLevels',
-								label: 'talent_acquisition.experience_level',
-								value: '',
-								config: {
-									isSearchable: true,
-									classes: 'w-100',
-								},
-								placeholder: 'talent_acquisition.experience_level',
-								options: this.getDropdownOptions(experienceLevelsList),
-							}),
-							new Dropdown({
-								key: 'jobTypes',
-								label: 'talent_acquisition.current_job_type',
-								value: '',
-								config: {
-									isSearchable: true,
-									classes: 'w-100',
-								},
-								placeholder: 'talent_acquisition.current_job_type',
-								options: this.getDropdownOptions(jobTypesList),
-							}),
-							{
-								isRange: true,
-								min: 0,
-								step: 100,
-								max: 50000,
-								key: 'currentlyMonthlySalary',
-								label:
-									this.translate.instant('talent_acquisition.currently_monthly_salary') +
-									' (' +
-									(websiteSettings as WebsiteSettings).default_currency +
-									')',
+							placeholder: 'talent_acquisition.functional_area',
+							options: this.getFiltersDropdownOptions(this.filters.functional_areas, 'functional_area'),
+						}),
+						{
+							isRange: true,
+							min: 0,
+							max: 50,
+							step: 1,
+							key: 'yearsOfExperience',
+							label: 'talent_acquisition.years_of_experience',
+						},
+						new Dropdown({
+							key: 'experienceLevels',
+							label: 'talent_acquisition.experience_level',
+							value: '',
+							config: {
+								isSearchable: true,
+								classes: 'w-100',
 							},
-							{
-								isRange: true,
-								min: 0,
-								step: 100,
-								max: 50000,
-								key: 'expectedMonthlySalary',
-								label:
-									this.translate.instant('talent_acquisition.expected_monthly_salary') +
-									' (' +
-									(websiteSettings as WebsiteSettings).default_currency +
-									')',
+							placeholder: 'talent_acquisition.experience_level',
+							options: this.getFiltersDropdownOptions(this.filters.experience_levels, 'experience_level'),
+						}),
+						new Dropdown({
+							key: 'jobTypes',
+							label: 'talent_acquisition.current_job_type',
+							value: '',
+							config: {
+								isSearchable: true,
+								classes: 'w-100',
 							},
-							new Dropdown({
-								key: 'notice_period',
-								label: 'talent_acquisition.notice_period',
-								value: '',
-								config: {
-									isSearchable: true,
-									classes: 'w-100',
-								},
-								placeholder: 'talent_acquisition.notice_period',
-								options: NOTICE_PERIODS.slice(),
-							}),
-						],
-					},
-					{
-						type: 'custom',
-						key: 'educationalInformation',
-						title: this.translate.instant('talent_acquisition.educational_information'),
-						children: [
-							new Dropdown({
-								key: 'highestEducation',
-								label: 'talent_acquisition.highest_education',
-								value: '',
-								config: {
-									isSearchable: true,
-									classes: 'w-100',
-								},
-								placeholder: 'talent_acquisition.highest_education',
-								options: this.getDropdownOptions(highestEducationList),
-							}),
-							/* new Dropdown({
-								key: 'university',
-								label: 'talent_acquisition.graduation_university',
-								value: '',
-								config: {
-									isSearchable: true,
-									classes: 'w-100',
-								},
-								placeholder: 'talent_acquisition.graduation_university',
-								options: [],
-							}), */
-							new Dropdown({
-								key: 'studyMajorsList',
-								label: 'talent_acquisition.field_of_study',
-								value: '',
-								config: {
-									isSearchable: true,
-									classes: 'w-100',
-								},
-								placeholder: 'talent_acquisition.field_of_study',
-								options: this.getDropdownOptions(studyMajorsList),
-							}),
-							new Dropdown({
-								key: 'languages',
-								label: 'talent_acquisition.languages',
-								value: '',
-								config: {
-									isSearchable: true,
-									classes: 'w-100',
-									multiple: true,
-								},
-								placeholder: 'talent_acquisition.languages',
-								options: this.getDropdownOptions(languagesList),
-							}),
-						],
-					},
-					{
-						type: 'custom',
-						key: 'demographicallyInformation',
-						title: this.translate.instant('talent_acquisition.demographically_information'),
-						children: [
-							new Dropdown({
-								key: 'nationalities',
-								label: 'talent_acquisition.nationality',
-								value: '',
-								config: {
-									isSearchable: true,
-									classes: 'w-100',
-								},
-								placeholder: 'talent_acquisition.nationality',
-								options: this.getDropdownOptions(countriesList),
-							}),
-							new Dropdown({
-								key: 'visaStatuses',
-								label: 'talent_acquisition.visa_status',
-								value: '',
-								config: {
-									isSearchable: true,
-									classes: 'w-100',
-								},
-								placeholder: 'talent_acquisition.visa_status',
-								options: this.getDropdownOptions(visaStatusesList),
-							}),
-							new Dropdown({
-								key: 'gender',
-								label: 'talent_acquisition.gender',
-								value: '',
-								config: {
-									isSearchable: true,
-									classes: 'w-100',
-								},
-								placeholder: 'talent_acquisition.gender',
-								options: this.getDropdownOptions(gendersList),
-							}),
-							{
-								isRange: true,
-								min: 0,
-								step: 10,
-								max: 100,
-								key: 'ageRange',
-								label: 'talent_acquisition.age',
+							placeholder: 'talent_acquisition.current_job_type',
+							options: this.getFiltersDropdownOptions(this.filters.current_job_type, 'current_job_type'),
+						}),
+						{
+							isRange: true,
+							min: 0,
+							step: 100,
+							max: 50000,
+							key: 'currentlyMonthlySalary',
+							label:
+								this.translate.instant('talent_acquisition.currently_monthly_salary') +
+								' (' +
+								(this.webSiteSettings as WebsiteSettings).default_currency +
+								')',
+						},
+						{
+							isRange: true,
+							min: 0,
+							step: 100,
+							max: 50000,
+							key: 'expectedMonthlySalary',
+							label:
+								this.translate.instant('talent_acquisition.expected_monthly_salary') +
+								' (' +
+								(this.webSiteSettings as WebsiteSettings).default_currency +
+								')',
+						},
+						new Dropdown({
+							key: 'notice_period',
+							label: 'talent_acquisition.notice_period',
+							value: '',
+							config: {
+								isSearchable: true,
+								classes: 'w-100',
 							},
-							new Dropdown({
-								key: 'maritalStatuses',
-								label: 'talent_acquisition.marital_status',
-								value: '',
-								config: {
-									isSearchable: true,
-									classes: 'w-100',
-								},
-								placeholder: 'talent_acquisition.marital_status',
-								options: this.getDropdownOptions(maritalStatusList),
-							}),
-						],
-					},
-					{
-						type: 'custom',
-						key: 'personalInformation',
-						title: this.translate.instant('talent_acquisition.personal_information'),
-						children: [
-							new TextBox({
-								key: 'name',
-								label: 'talent_acquisition.name',
-								value: '',
-								config: {
-									classes: 'w-100',
-								},
-								placeholder: 'talent_acquisition.enter_name',
-							}),
-							new PhoneInput({
-								key: 'mobileNumber',
-								label: 'talent_acquisition.mobile_number',
-								value: '',
-								config: {
-									classes: 'w-100',
-								},
-								placeholder: 'talent_acquisition.enter_mobile_number',
-							}),
-							new TextBox({
-								key: 'email',
-								label: 'talent_acquisition.email',
-								value: '',
-								type: 'email',
-								config: {
-									classes: 'w-100',
-								},
-								placeholder: 'talent_acquisition.enter_email',
-							}),
-							new TextBox({
-								key: 'referenceIdNumber',
-								label: 'talent_acquisition.reference_id_number',
-								value: '',
-								config: {
-									classes: 'w-100',
-								},
-								placeholder: 'talent_acquisition.enter_reference_id_number',
-							}),
-							// TODO: should we should national_number
-							/* new TextBox({
-								key: 'nationalNumber',
-								label: 'talent_acquisition.national_number',
-								value: '',
-								config: {
-									classes: 'w-100',
-								},
-								placeholder: 'talent_acquisition.enter_national_number',
-							}), */
-						],
-					},
-					{
-						type: 'custom',
-						key: 'otherInformation',
-						title: this.translate.instant('talent_acquisition.other_information'),
-						children: [
-							new TextBox({
-								key: 'lastActive',
-								label: 'talent_acquisition.last_active',
-								type: 'number',
-								config: {
-									classes: 'w-100',
-								},
-								placeholder: 'talent_acquisition.enter_last_active_in_days',
-							}),
-							new Checkbox({
-								key: 'profilePicture',
-								label: 'talent_acquisition.profile_picture',
-								config: {
-									classes: 'w-100',
-									hideTopLabel: true,
-								},
-							}),
-							new Checkbox({
-								key: 'elevatorPitch',
-								label: 'talent_acquisition.elevator_pitch',
-								config: {
-									classes: 'w-100',
-									hideTopLabel: true,
-								},
-							}),
-							new Checkbox({
-								key: 'drivingLicense',
-								label: 'talent_acquisition.driving_license',
-								config: {
-									classes: 'w-100',
-									hideTopLabel: true,
-								},
-							}),
-						],
-					},
-				];
-			},
-		);
+							placeholder: 'talent_acquisition.notice_period',
+							options: NOTICE_PERIODS.slice(),
+						}),
+					],
+				},
+				{
+					type: 'custom',
+					key: 'educationalInformation',
+					title: this.translate.instant('talent_acquisition.educational_information'),
+					children: [
+						new Dropdown({
+							key: 'highestEducation',
+							label: 'talent_acquisition.highest_education',
+							value: '',
+							config: {
+								isSearchable: true,
+								classes: 'w-100',
+							},
+							placeholder: 'talent_acquisition.highest_education',
+							options: this.getFiltersDropdownOptions(this.filters.education, 'highest_education'),
+						}),
+						/* new Dropdown({
+						key: 'university',
+						label: 'talent_acquisition.graduation_university',
+						value: '',
+						config: {
+							isSearchable: true,
+							classes: 'w-100',
+						},
+						placeholder: 'talent_acquisition.graduation_university',
+						options: [],
+					}), */
+						new Dropdown({
+							key: 'studyMajorsList',
+							label: 'talent_acquisition.field_of_study',
+							value: '',
+							config: {
+								isSearchable: true,
+								classes: 'w-100',
+							},
+							placeholder: 'talent_acquisition.field_of_study',
+							options: this.getFiltersDropdownOptions(this.filters.fields_of_study, 'field_of_study'),
+						}),
+						new Dropdown({
+							key: 'languages',
+							label: 'talent_acquisition.languages',
+							value: '',
+							config: {
+								isSearchable: true,
+								classes: 'w-100',
+								multiple: true,
+							},
+							placeholder: 'talent_acquisition.languages',
+							options: this.getFiltersDropdownOptions(this.filters.languages, 'language'),
+						}),
+					],
+				},
+				{
+					type: 'custom',
+					key: 'demographicallyInformation',
+					title: this.translate.instant('talent_acquisition.demographically_information'),
+					children: [
+						new Dropdown({
+							key: 'nationalities',
+							label: 'talent_acquisition.nationality',
+							value: '',
+							config: {
+								isSearchable: true,
+								classes: 'w-100',
+							},
+							placeholder: 'talent_acquisition.nationality',
+							options: this.getFiltersDropdownOptions(this.filters.countries, 'country'),
+						}),
+						new Dropdown({
+							key: 'visaStatuses',
+							label: 'talent_acquisition.visa_status',
+							value: '',
+							config: {
+								isSearchable: true,
+								classes: 'w-100',
+							},
+							placeholder: 'talent_acquisition.visa_status',
+							options: this.getFiltersDropdownOptions(this.filters.visa_statuses, 'visa_status'),
+						}),
+						new Dropdown({
+							key: 'gender',
+							label: 'talent_acquisition.gender',
+							value: '',
+							config: {
+								isSearchable: true,
+								classes: 'w-100',
+							},
+							placeholder: 'talent_acquisition.gender',
+							options: this.getFiltersDropdownOptions(this.filters.gender, 'gender'),
+						}),
+						{
+							isRange: true,
+							min: 0,
+							step: 10,
+							max: 100,
+							key: 'ageRange',
+							label: 'talent_acquisition.age',
+						},
+						new Dropdown({
+							key: 'maritalStatuses',
+							label: 'talent_acquisition.marital_status',
+							value: '',
+							config: {
+								isSearchable: true,
+								classes: 'w-100',
+							},
+							placeholder: 'talent_acquisition.marital_status',
+							options: this.getFiltersDropdownOptions(this.filters.marital_statuses, 'marital_status'),
+						}),
+					],
+				},
+				{
+					type: 'custom',
+					key: 'personalInformation',
+					title: this.translate.instant('talent_acquisition.personal_information'),
+					children: [
+						new TextBox({
+							key: 'name',
+							label: 'talent_acquisition.name',
+							value: '',
+							config: {
+								classes: 'w-100',
+							},
+							placeholder: 'talent_acquisition.enter_name',
+						}),
+						new PhoneInput({
+							key: 'mobileNumber',
+							label: 'talent_acquisition.mobile_number',
+							value: '',
+							config: {
+								classes: 'w-100',
+							},
+							placeholder: 'talent_acquisition.enter_mobile_number',
+						}),
+						new TextBox({
+							key: 'email',
+							label: 'talent_acquisition.email',
+							value: '',
+							type: 'email',
+							config: {
+								classes: 'w-100',
+							},
+							placeholder: 'talent_acquisition.enter_email',
+						}),
+						new TextBox({
+							key: 'referenceIdNumber',
+							label: 'talent_acquisition.reference_id_number',
+							value: '',
+							config: {
+								classes: 'w-100',
+							},
+							placeholder: 'talent_acquisition.enter_reference_id_number',
+						}),
+						// TODO: should we should national_number
+						/* new TextBox({
+						key: 'nationalNumber',
+						label: 'talent_acquisition.national_number',
+						value: '',
+						config: {
+							classes: 'w-100',
+						},
+						placeholder: 'talent_acquisition.enter_national_number',
+					}), */
+					],
+				},
+				{
+					type: 'custom',
+					key: 'otherInformation',
+					title: this.translate.instant('talent_acquisition.other_information'),
+					children: [
+						new TextBox({
+							key: 'lastActive',
+							label: 'talent_acquisition.last_active',
+							type: 'number',
+							config: {
+								classes: 'w-100',
+							},
+							placeholder: 'talent_acquisition.enter_last_active_in_days',
+						}),
+						new Checkbox({
+							key: 'profilePicture',
+							label: 'talent_acquisition.profile_picture',
+							config: {
+								classes: 'w-100',
+								hideTopLabel: true,
+							},
+						}),
+						new Checkbox({
+							key: 'elevatorPitch',
+							label: 'talent_acquisition.elevator_pitch',
+							config: {
+								classes: 'w-100',
+								hideTopLabel: true,
+							},
+						}),
+						new Checkbox({
+							key: 'drivingLicense',
+							label: 'talent_acquisition.driving_license',
+							config: {
+								classes: 'w-100',
+								hideTopLabel: true,
+							},
+						}),
+					],
+				},
+			];
+		}
 	}
 
 	filterChanged(data: { section: FilterAccordionSection; formGroupValue: any }): void {
@@ -526,21 +508,25 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 		);
 	}
 
+	getFiltersDropdownOptions(list: any, fieldKey: string): any {
+		return (
+			(list &&
+				list.map((item: any, index: number) => {
+					return {
+						id: index.toString(),
+						key: item._id,
+						value: item[fieldKey].job_seeker,
+					};
+				})) ||
+			[]
+		);
+	}
 	getDropdownOptions(list: any): any {
-		return list.docs.map((item: any, index: number) => {
+		return list.map((item: any, index: number) => {
 			return {
-				id: index,
+				id: index.toString(),
 				key: item._id,
 				value: item.job_seeker,
-			};
-		});
-	}
-
-	getSectionChildren(list: any): any {
-		return list.docs.map((item: any) => {
-			return {
-				id: item._id,
-				name: item.job_seeker,
 			};
 		});
 	}

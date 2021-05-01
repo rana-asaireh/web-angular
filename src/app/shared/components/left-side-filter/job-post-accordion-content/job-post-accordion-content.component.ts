@@ -97,17 +97,19 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 				} else if (child.type === 'subSection') {
 					const childFromGroup = new FormGroup({});
 					sectionFormGroup.addControl(child.key, childFromGroup);
-					child.searchInputSchema = new TextBox({
-						key: 'searchInput',
-						label: 'search',
-						config: {
-							hideTopLabel: true,
-						},
-					});
-					childFromGroup.addControl(
-						child.searchInputSchema.key,
-						this.inputsGenerator.generateFormControl(child.searchInputSchema),
-					);
+					if (child.showSearchBar) {
+						child.searchInputSchema = new TextBox({
+							key: 'searchInput',
+							label: 'search',
+							config: {
+								hideTopLabel: true,
+							},
+						});
+						childFromGroup.addControl(
+							child.searchInputSchema.key,
+							this.inputsGenerator.generateFormControl(child.searchInputSchema),
+						);
+					}
 					// here we need to generate checkboxes for each child
 					child.checkboxes = this.generateCheckboxes(child, childFromGroup);
 				}
