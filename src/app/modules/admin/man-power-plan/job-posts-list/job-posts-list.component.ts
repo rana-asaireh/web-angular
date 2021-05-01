@@ -92,7 +92,7 @@ export class JobPostsListComponent implements OnInit {
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 			this.currentUserService.isSuperAdmin();
 
-		// TODO:: check suitable roles
+		// TODO:: check suitable roles who can approve
 		this.isSharedOffersVisible =
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 			this.currentUserService.isSuperAdmin();

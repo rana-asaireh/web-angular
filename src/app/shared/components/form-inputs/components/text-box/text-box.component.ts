@@ -29,7 +29,7 @@ export class TextBoxComponent implements OnInit {
 
 	validateMin(): void {
 		if (this.form.controls[this.input.key]?.value < this.input?.validation?.min) {
-			// this.form.controls[this.input.key].patchValue(this.input?.validation?.min);
+			this.form.controls[this.input.key].patchValue(this.input?.validation?.min);
 		}
 	}
 
@@ -37,7 +37,7 @@ export class TextBoxComponent implements OnInit {
 		if (this.form.controls[this.input.key]?.value > this.input?.validation?.max) {
 			console.log(this.input);
 			console.log(this.input?.validation?.max);
-			// this.form.controls[this.input.key].patchValue(this.input?.validation?.max);
+			this.form.controls[this.input.key].patchValue(this.input?.validation?.max);
 		}
 	}
 

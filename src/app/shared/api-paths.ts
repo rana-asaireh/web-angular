@@ -229,7 +229,7 @@ export const apiPaths = {
 			getApplicationOffersHistory: environment.apiPath + '/job-offer/{id}/history',
 			offerInformation: `${environment.apiPath}/job-offer/{id}/offer-information`,
 			listOfOfferApprovers: `${environment.apiPath}/job-offer/{id}/approvers`,
-			sharedOffersList: `${environment.apiPath}/job-offer/list-approver-job-offers`,
+			sharedOffersList: `${environment.apiPath}/job-offer/approver-job-offers`,
 			offerActionForApprovers: `${environment.apiPath}/job-offer/{id}/approver-action`,
 			offerActionForSeeker: `${environment.apiPath}/job-offer/{id}/candidate-action`,
 		},

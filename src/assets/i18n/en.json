@@ -613,7 +613,9 @@
 		"upload_documents": "Upload Documents",
 		"files_uploaded_successfully": "Files uploaded successfully",
         "accepted": "Accepted",
-        "rejected": "Rejected"
+        "rejected": "Rejected",
+        "shared_at": "Shared at",
+        "no_shared_offers" : "No Shared Offers with you yet"
 	},
 	"others": {
 		"submit": "Submit",

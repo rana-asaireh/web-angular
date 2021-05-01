@@ -14,6 +14,7 @@ export interface Approver {
 	_id: string;
 	approver: string;
 	reason?: string;
+	shared_at: Date;
 }
 
 export interface ApproversData {
@@ -23,6 +24,7 @@ export interface ApproversData {
 	last_name: string;
 	approved?: number;
 	reason?: string;
+	shared_at: Date;
 }
 export interface OfferLetter {
 	_id: string;

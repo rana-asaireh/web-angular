@@ -79,6 +79,7 @@ export class ApplicationDetailService {
 							if (matchedApprover) {
 								approverToformat.approved = matchedApprover.approved;
 								approverToformat.reason = matchedApprover.reason;
+								approverToformat.shared_at = matchedApprover.shared_at;
 							}
 						});
 
@@ -128,32 +129,6 @@ export class ApplicationDetailService {
 				return data;
 			}),
 		);
-	}
-
-	/**
-	 * get offer approvers list
-	 * @return Observable
-	 */
-	getOfferAprroversList(applicationId: string): Observable<any> {
-		return this.http.get(apiPaths.admin.talentAcquisition.listOfOfferApprovers.replace('{id}', applicationId)).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
-	}
-
-	/**
-	 * share offer with approvers
-	 * @return Observable
-	 */
-	shareOfferWithApprovers(applicationId: string): Observable<any> {
-		return this.http
-			.put(apiPaths.admin.talentAcquisition.shareOfferWithApprovers.replace('{id}', applicationId), {})
-			.pipe(
-				map((data: any) => {
-					return data;
-				}),
-			);
 	}
 
 	/**

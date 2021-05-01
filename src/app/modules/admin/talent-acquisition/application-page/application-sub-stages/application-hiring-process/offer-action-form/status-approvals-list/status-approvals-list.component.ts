@@ -11,7 +11,5 @@ export class StatusApprovalsListComponent implements OnInit {
 
 	@Input() activeOffer!: HiringOfferModel;
 
-	ngOnInit(): void {
-		console.log(this.activeOffer);
-	}
+	ngOnInit(): void {}
 }
