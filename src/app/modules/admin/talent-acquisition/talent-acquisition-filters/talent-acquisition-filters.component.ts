@@ -1,10 +1,9 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { combineLatest, Observable, of } from 'rxjs';
-import { catchError, subscribeOn } from 'rxjs/operators';
+import { catchError } from 'rxjs/operators';
 import { DROPDOWN_VALUES_SECTION_TYPES, NOTICE_PERIODS } from '@shared/constants';
 import { TranslateService } from '@ngx-translate/core';
 import { CountriesAndCitiesService } from '../../dropdown-values/countries-and-cities/countries-and-cities.service';
-import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import {
 	FilterAccordionSection,
@@ -45,7 +44,6 @@ export class TalentAcquisitionFiltersComponent implements OnInit {
 	constructor(
 		private translate: TranslateService,
 		private countriesAndCitiesService: CountriesAndCitiesService,
-		private talentAcquisitionService: TalentAcquisitionService,
 		private sectorsService: SectorsService,
 		private functionalAreasService: FunctionalAreasService,
 		private departmentsService: DepartmentsService,
