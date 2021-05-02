@@ -14,6 +14,7 @@ import { hoursMinutesSeconds, yearMonthDay } from '@shared/utilities/dates';
 import { Observable } from 'rxjs';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { SelectedDates } from './interview-action-from/interview-action-from.component';
+import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 
 @Component({
 	selector: 'hyr-application-hiring-process',
@@ -78,7 +79,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	loadInterviews(application: Applicant): Observable<InterviewGETModel> {
-		return this.talentAcquisitionService.getInterviews(application._id);
+		return this.talentAcquisitionService.getInterviews([], application._id);
 	}
 
 	moveToUnsuccessful(): void {
@@ -192,6 +193,11 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	inviteToInterview(): void {
 		this.interviewFormSubmitted = true;
 		this.interviewForm.markAllAsTouched();
+		scrollToFirstInvalidControl();
+		if (!this.interviewForm.get('interviewDuration')?.value) {
+			// if interviewDuration is not set do not allow submission
+			return;
+		}
 		if (
 			this.interviewForm.valid &&
 			(this.interviewForm.value.interviewTimeType === INTERVIEW_TIME_TYPE.FIXED ||
@@ -232,9 +238,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					time: new Date(yearMonthDay(formValue.date) + ' ' + hoursMinutesSeconds(formValue.time)),
 					timezone: formValue.timeZone,
 					// TODO: change this to what backend built
-					online_meetings: [{ link: formValue.interviewId }],
+					online_meetings: [{ link: formValue.interviewId || '' }],
 					evaluation_form: formValue.evaluationForms,
-					address: formValue.address,
+					address: formValue.addressDetails,
 				},
 			];
 		} else {
@@ -257,7 +263,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 							// TODO: change this to what backend built
 							online_meetings: [{ link: formValue.interviewId }],
 							evaluation_form: formValue.evaluationForms,
-							address: formValue.address,
+							address: formValue.addressDetails,
 						});
 					});
 				}
@@ -276,5 +282,19 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					recruiter => recruiter._id === this.currentUserService.getUserData().user._id,
 				))
 		);
+	}
+
+	isScheduleInterviewAllowed(): boolean {
+		const lastInterview = this.interviewsList[this.interviewsList.length - 1];
+		if (!this.interviewsList.length) {
+			return true;
+		} else if (
+			this.interviewsList &&
+			lastInterview.interview.details.response &&
+			!lastInterview.interview.details.response.accepted
+		) {
+			return true;
+		}
+		return false;
 	}
 }

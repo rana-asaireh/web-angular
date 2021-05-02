@@ -6,7 +6,7 @@
 				[icon]="item.icon"
 				[disabled]="!item.isAllowed"
 				classes="primary-border px-1 fs-16 btn-sm"
-				(clicked)="showModal(item)"
+				(clicked)="item.type !== 'redirect' ? showModal(item) : item.action()"
 				[ngbTooltip]="item.title | translate"
 			></hyr-button>
 		</div>
@@ -66,5 +66,13 @@
 			(folderDeleted)="deleteFolder($event)"
 			(folderUpdated)="updateFolder($event)"
 		></hyr-add-to-folder-modal>
+	</ng-template>
+
+	<!--apply to a job modal-->
+	<ng-template #applyToJobModal>
+		<hyr-apply-to-job-modal
+			(closeModal)="closeModal()"
+			(appliedToJob)="applyToJob($event)"
+		></hyr-apply-to-job-modal>
 	</ng-template>
 </div>

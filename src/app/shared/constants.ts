@@ -110,6 +110,7 @@ export const ADMIN_ROLES = {
 	JOB_POST_DELETE: 'jobPost_delete',
 	PERMISSIONS_LIST: 'permissions_list',
 	JOB_APPLICATION_STAGES_CONTROL: 'jobApplication_stages_control',
+	CANDIDATE_SEARCH_LIST: 'candidateSearch_list',
 };
 
 export function getPaginationInitials(): Pagination {
@@ -328,3 +329,11 @@ export const SEARCH_BAR_FILTER_OPTIONS = [
 	{ id: 2, key: 'active', value: 'active' },
 	{ id: 3, key: 'deleted', value: 'deleted' },
 ];
+
+export const EVALUATION_FORM_VALUES = {
+	EXCELLENT: 100,
+	VERY_GOOD: 80,
+	GOOD: 60,
+	FAIR: 40,
+	POOR: 20,
+};

@@ -1,6 +1,6 @@
 <div class="bg-white border-top border-left border-right border-bottom">
 	<form (ngSubmit)="emitFormData()" [formGroup]="formGroup" (reset)="emitFormData()">
-		<div class="d-flex justify-content-center align-items-center p-3">
+		<div *ngIf="!hideSearchBar" class="d-flex justify-content-center align-items-center p-3">
 			<hyr-search-bar [hideFilter]="true" [form]="formGroup" (formSubmitted)="emitFormData()"></hyr-search-bar>
 		</div>
 
@@ -83,14 +83,6 @@
 				class="flex-fill"
 				classes="flex-fill btn-outline-primary m-2"
 				label="man_power_plan.reset"
-			></hyr-button>
-			<hyr-button
-				*ngIf="showSubmitButton"
-				type="submit"
-				class="flex-fill"
-				classes="flex-fill btn-primary m-2"
-				label="man_power_plan.submit"
-				[disabled]="!formGroup.valid"
 			></hyr-button>
 		</div>
 	</form>

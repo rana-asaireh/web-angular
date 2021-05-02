@@ -224,6 +224,7 @@ export const apiPaths = {
 			generateJobOffer: environment.apiPath + '/job-offer/{id}',
 			shareOfferLetter: environment.apiPath + '/job-offer/{id}/send-for-approvers',
 			getApplicationOffers: environment.apiPath + '/job-offer/{id}',
+			submitEvaluation: `${environment.apiPath}/interviews/{id}/evaluation`,
 		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,
@@ -281,6 +282,10 @@ export const apiPaths = {
 		updateTheme: environment.apiPath + '/theme-settings/',
 		getTheme: environment.apiPath + '/theme-settings/',
 		getWebsiteSettings: environment.apiPath + '/website-settings',
+	},
+	candidate_search: {
+		get: `${environment.apiPath}/candidate-search`,
+		apply: `${environment.apiPath}/candidate-search/apply`,
 	},
 	timezones: `${environment.apiPath}/timezones`,
 };

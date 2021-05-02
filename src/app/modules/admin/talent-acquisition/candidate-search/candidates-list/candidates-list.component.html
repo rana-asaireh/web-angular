@@ -1,0 +1,45 @@
+<div class="d-flex flex-column">
+	<!-- Search page header -->
+	<div class="d-flex flex-column">
+		<span class="font-weight-bold text-dark mb-2">
+			{{ 'candidate_search.all_candidates' | translate }}
+		</span>
+		<hyr-search-bar
+			[hideFilter]="true"
+			searchLabel="candidate_search.search_by"
+			(formSubmitted)="search($event)"
+		></hyr-search-bar>
+		<div *ngIf="candidates" class="text-dark mt-2">
+			<span>{{ 'candidate_search.results' | translate }}: </span>
+			<span>{{ candidates.totalDocs }}</span>
+		</div>
+	</div>
+	<hr />
+	<!-- Search page content -->
+	<div class="row">
+		<div class="col-12 col-md-3 pl-3">
+			<hyr-talent-acquisition-filters
+				[hideSearchBar]="true"
+				(filter)="filter($event)"
+			></hyr-talent-acquisition-filters>
+		</div>
+		<div class="col-12 col-md-9" *ngIf="candidates">
+			<hyr-candidate-card
+				*ngFor="let candidate of candidates.docs"
+				[profile]="candidate"
+				[currency]="currency"
+				(tagsAdded)="addTags($event, candidate)"
+			></hyr-candidate-card>
+			<hyr-pagination
+				*ngIf="candidates && candidates.totalPages > 1"
+				[page]="pagination.page"
+				[collectionSize]="pagination.collectionSize"
+				[pageSize]="pagination.pageSize"
+				class="d-flex align-items-end justify-content-end flex-fill text-capitalize m-1"
+				[maxSize]="5"
+				(valueChange)="changePage($event)"
+			>
+			</hyr-pagination>
+		</div>
+	</div>
+</div>
