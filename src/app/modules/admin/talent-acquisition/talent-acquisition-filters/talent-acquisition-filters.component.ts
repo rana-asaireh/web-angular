@@ -30,7 +30,7 @@ import { PhoneInput } from '@shared/components/form-inputs/components/phone-inpu
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { AbstractControl } from '@angular/forms';
+import { AbstractControl, FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 
 @Component({
@@ -61,6 +61,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 	) {}
 	@Output() filter: EventEmitter<any> = new EventEmitter();
 	@Input() filters: Filters | null = null;
+	formGroup: FormGroup = new FormGroup({});
 	filterSections: FilterAccordionSection[] = [];
 	searchTerm = '';
 
@@ -81,7 +82,9 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 	}
 
 	fillFilterSections(): void {
-		if (this.filters && !this.filterSections.length) {
+		if (this.filters) {
+			// make a copy of teh previous selected filters
+			const preFilters = { ...this.formGroup.value };
 			this.filterSections = [
 				{
 					type: 'custom',
@@ -93,13 +96,13 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 							type: 'subSection',
 							key: 'country',
 							title: this.translate.instant('talent_acquisition.country'),
-							children: this.getFiltersDropdownOptions(this.filters.countries, 'country'),
+							children: this.getSectionCheckboxesList(this.filters.countries, 'country'),
 						},
 						{
 							type: 'subSection',
 							key: 'city',
 							title: this.translate.instant('talent_acquisition.city'),
-							children: [],
+							children: this.getSectionCheckboxesList(this.filters.cities, 'city'),
 						},
 					],
 				},
@@ -251,7 +254,6 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 							config: {
 								isSearchable: true,
 								classes: 'w-100',
-								multiple: true,
 							},
 							placeholder: 'talent_acquisition.languages',
 							options: this.getFiltersDropdownOptions(this.filters.languages, 'language'),
@@ -412,7 +414,29 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 					],
 				},
 			];
+
+			// if any dropdown do not have options, we need to reset its value so we do not have id appear in dropdown box
+			this.filterSections.forEach(section => {
+				section.children.forEach(child => {
+					if (
+						this.isDropdown(child) &&
+						!(child as Dropdown).options?.length &&
+						preFilters[section.key] &&
+						preFilters[section.key][(child as Dropdown).key]
+					) {
+						preFilters[section.key][(child as Dropdown).key] = '';
+					}
+				});
+			});
+			// give some time for left-side-filter to re-render
+			Promise.resolve().then(() => {
+				this.formGroup.patchValue(preFilters);
+			});
 		}
+	}
+
+	isDropdown(child: any): boolean {
+		return child instanceof Dropdown;
 	}
 
 	filterChanged(data: { section: FilterAccordionSection; formGroupValue: any }): void {
@@ -515,7 +539,19 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 					return {
 						id: index.toString(),
 						key: item._id,
-						value: item[fieldKey].job_seeker,
+						value: item[fieldKey].job_seeker + ` (${item.count})`,
+					};
+				})) ||
+			[]
+		);
+	}
+	getSectionCheckboxesList(list: any, fieldKey: string): any {
+		return (
+			(list &&
+				list.map((item: any) => {
+					return {
+						id: item._id,
+						name: item[fieldKey].job_seeker + ` (${item.count})`,
 					};
 				})) ||
 			[]

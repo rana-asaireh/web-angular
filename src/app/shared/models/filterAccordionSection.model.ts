@@ -7,6 +7,7 @@ export interface FilterAccordionSectionBasicChild {
 	key?: string;
 	type?: string;
 	title?: string;
+	value?: string;
 }
 export interface RangSlider {
 	isRange: boolean;
@@ -17,6 +18,7 @@ export interface RangSlider {
 export type FilterAccordionSectionChild =
 	| FilterAccordionSection
 	| FilterAccordionSectionBasicChild
+	| TextBox
 	| TextBox
 	| Dropdown
 	| RangSlider;

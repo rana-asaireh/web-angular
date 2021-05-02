@@ -20,6 +20,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 	styleUrls: ['./left-side-filter.component.scss'],
 })
 export class LeftSideFilterComponent implements OnInit, OnChanges {
+	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() sections: any[] = [];
 	@Input() searchTerm = '';
 	@Input() hideSearchBar = false;
@@ -32,7 +33,6 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 	@Output() searchUpdated = new EventEmitter<any>();
 	@Output() filterChanged = new EventEmitter<any>();
 	@Output() queryChanged = new EventEmitter<any>();
-	formGroup: FormGroup = new FormGroup({});
 	dropdowns: any = {};
 	inputRanges: any = [];
 	searchInput: InputBase<string> = new TextBox({
