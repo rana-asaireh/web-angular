@@ -1,12 +1,93 @@
-import { Component, OnInit } from '@angular/core';
+import { DatePipe } from '@angular/common';
+import { Component, Input, OnInit } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
+import { DAYS_OF_WEEK, FIXED_ROLES, INTERVIEW_TIME_TYPE } from '@shared/constants';
+import { InterviewGETModel, Slot } from '@shared/models/interview.model';
+import { FullNamePipe } from '@shared/pipes/full-name.pipe';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-scheduled-interview-item',
 	templateUrl: './scheduled-interview-item.component.html',
 	styleUrls: ['./scheduled-interview-item.component.scss'],
+	providers: [DatePipe],
 })
 export class ScheduledInterviewItemComponent implements OnInit {
-	constructor() {}
+	@Input() interview!: InterviewGETModel;
+	interviewerStr = '';
+	interviewTimeStr = '';
+	interviewDate!: Date;
+	canFillEvaluation = false;
+	daysUntilInterview = 0;
+	hasPermission = false;
+	constructor(
+		private datePipe: DatePipe,
+		private translate: TranslateService,
+		private currentUserService: CurrentUserService,
+	) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.formatInterviewerStr();
+		this.getInterviewTime();
+	}
+
+	getDifferenceInDays(date1: any, date2: any): number {
+		const _MS_PER_DAY = 1000 * 60 * 60 * 24;
+		// discard the time and time-zone information.
+		const utc1 = Date.UTC(date1.getFullYear(), date1.getMonth(), date1.getDate());
+		const utc2 = Date.UTC(date2.getFullYear(), date2.getMonth(), date2.getDate());
+		return Math.floor(Math.abs(utc2 - utc1) / _MS_PER_DAY);
+	}
+
+	formatInterviewerStr(): void {
+		const arr: string[] = [];
+		const fullNamePipe = new FullNamePipe();
+		this.interview.interview.interviewers.forEach(interviewer => {
+			arr.push(fullNamePipe.transform(interviewer));
+		});
+		this.interviewerStr = arr.join(', ');
+	}
+
+	formatSlotTime(slot: Slot): string {
+		const startTime = this.datePipe.transform(slot.time, 'h:mm a');
+		const endTimeDateObj = new Date(slot.time);
+		endTimeDateObj.setMinutes(endTimeDateObj.getMinutes() + slot.duration);
+		const endTime = this.datePipe.transform(endTimeDateObj, 'h:mm a');
+		const date = this.datePipe.transform(endTimeDateObj, 'd MMM, y');
+		const dayOfWeek = this.translate.instant(DAYS_OF_WEEK[endTimeDateObj.getDay()]);
+		let slotStr = '';
+		if (startTime && endTime && date) {
+			slotStr = `${dayOfWeek} ${startTime} - ${endTime} (${slot.timezone}) ${date}`;
+		}
+
+		return slotStr;
+	}
+
+	getInterviewTime(): void {
+		if (this.interview.interview.type === INTERVIEW_TIME_TYPE.FIXED) {
+			this.interviewTimeStr = this.formatSlotTime(this.interview.interview.slots[0]);
+			this.interviewDate = new Date(this.interview.interview.slots[0].time);
+		} else {
+			const selectedSlot = this.interview.interview.slots.find(slot => {
+				return slot.response && slot.response.accepted;
+			});
+			if (selectedSlot) {
+				this.interviewTimeStr = this.formatSlotTime(selectedSlot);
+				this.interviewDate = new Date(selectedSlot.time);
+			}
+		}
+		const now = new Date();
+		if (this.interviewDate < now && !this.interview.evaluation) {
+			// if interview time passed and evaluation form not filled allow filling evaluation form
+			this.canFillEvaluation = true;
+		} else if (this.interviewDate >= now) {
+			// if interview time hasn't passed yet set number of days until interview
+			this.daysUntilInterview = this.getDifferenceInDays(this.interviewDate, now);
+		}
+	}
+
+	checkPermissions(): void {
+		this.hasPermission =
+			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) || this.currentUserService.isSuperAdmin();
+	}
 }
