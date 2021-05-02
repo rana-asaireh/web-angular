@@ -61,7 +61,7 @@ export class PublishedPostItemComponent implements OnInit {
 		}
 		// check for expiry date
 		const expiryDate = new Date(this.jobPost.extra_details?.expiry_date || '');
-		if (expiryDate < new Date()) {
+		if (this.jobPost.extra_details?.expiry_date && expiryDate < new Date()) {
 			this.status = this.status.split(' - ')[0] + ' - Expired';
 		}
 	}
