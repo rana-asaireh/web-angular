@@ -7,6 +7,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { downloadFile } from '@shared/utilities/download-file';
 import { FilesService } from '@shared/services/files.service';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-shared-offer-actions-list',
@@ -20,14 +21,18 @@ export class SharedOfferActionsListComponent implements OnInit {
 		public modalService: NgbModal,
 		private translateService: TranslateService,
 		private filesService: FilesService,
+		private userService: CurrentUserService,
 	) {}
 
 	@ViewChild('rejectOfferModal') rejectOfferModal: any;
 	sharedOffersList: any;
 	offerToBeRejected = '';
+	currentUserId = '';
 
 	ngOnInit(): void {
 		this.getSharedOffersList();
+		console.log(this.userService.getUserData().user._id);
+		this.currentUserId = this.userService.getUserData().user._id;
 	}
 
 	getSharedOffersList(): void {

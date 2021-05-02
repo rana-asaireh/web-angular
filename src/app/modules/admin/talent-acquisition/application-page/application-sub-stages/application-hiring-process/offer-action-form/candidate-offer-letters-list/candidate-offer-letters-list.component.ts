@@ -79,7 +79,10 @@ export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
 	canShareOfferToApprovers(): boolean {
 		return (
 			(this.activeOffer.approvers_first && !this.activeOffer.shared_with_approvers) ||
-			(!this.activeOffer.approvers_first && this.activeOffer.approved_by_jobseeker.approved === 1)
+			(!this.activeOffer.approvers_first &&
+				this.activeOffer.approved_by_jobseeker.approved === 1 &&
+				this.activeOffer.approved_by_jobseeker.approved !== 1 &&
+				this.activeOffer.approved_by_approvers !== 1)
 		);
 	}
 

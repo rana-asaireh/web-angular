@@ -14,7 +14,6 @@ export class OfferRequisitionService {
 	}
 
 	update(payload = {}): Observable<any> {
-		// payload.approvers_first = true;
 		return this.http.put(`${apiPaths.admin.offerSettings.offerRequisition}`, payload);
 	}
 }

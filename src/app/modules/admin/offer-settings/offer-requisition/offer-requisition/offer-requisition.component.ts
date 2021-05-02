@@ -35,13 +35,13 @@ export class OfferRequisitionComponent implements OnInit {
 		},
 	});
 	isApproverFirst: InputBase<string | boolean> = new Radio({
-		key: 'is_approver_first',
+		key: 'approvers_first',
 		value: true,
 		label: 'settings.offer_settings.',
 		config: {
 			hideTopLabel: true,
 			values: [
-				{ value: true, label: 'approver_first' },
+				{ value: true, label: 'approvers_first' },
 				{ value: false, label: 'candidate_first' },
 			],
 		},
@@ -69,6 +69,9 @@ export class OfferRequisitionComponent implements OnInit {
 			this.currentRequisition = result;
 			this.formGroup.get('org-check')?.patchValue(this.currentRequisition.org_structure);
 			this.formGroup.get('fixed-check')?.patchValue(!this.currentRequisition.org_structure);
+			console.log(this.currentRequisition.approvers_first);
+			console.log(this.formGroup.get('approvers_first'));
+			this.formGroup.get('approvers_first')?.patchValue(this.currentRequisition.approvers_first);
 		});
 	}
 	orgStructureModal(): void {
@@ -79,15 +82,26 @@ export class OfferRequisitionComponent implements OnInit {
 					if (this.currentRequisition && this.currentRequisition.hasOwnProperty('org_structure')) {
 						this.currentRequisition.org_structure = true;
 						this.currentRequisition.org_structure_approvers = [];
+						console.log(typeof this.formGroup.controls.approvers_first.value);
+						this.currentRequisition.approvers_first = this.formGroup.controls.approvers_first.value;
 					}
+
 					this.offerService.update(this.currentRequisition).subscribe(() => {
 						this.loadData();
 					});
 				} else {
-					this.router.navigate(['/admin/offer-settings/offer-requisition/org']);
+					this.router.navigate(['/admin/offer-settings/offer-requisition/org'], {
+						queryParams: { approvers_first: this.formGroup.controls.approvers_first.value },
+					});
 				}
 			},
 			() => {},
 		);
+	}
+
+	isApproverUpdated($event: any): void {
+		console.log($event.value);
+		console.log(this.formGroup.controls.approvers_first);
+		this.formGroup.controls.approvers_first.patchValue($event.value);
 	}
 }

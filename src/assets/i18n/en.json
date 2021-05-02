@@ -376,7 +376,7 @@
 			"number_of_approvers": "Number of approvers",
 			"no_results_found": "No results found",
 			"to_should_be_grater_than_from": "To should be grater than from",
-            "approver_first": "Approver First",
+            "approvers_first": "Approvers First",
             "candidate_first": "Candidate First"
 		},
 		"email_templates": {
@@ -615,7 +615,8 @@
         "accepted": "Accepted",
         "rejected": "Rejected",
         "shared_at": "Shared at",
-        "no_shared_offers" : "No Shared Offers with you yet"
+        "no_shared_offers" : "No Shared Offers with you yet",
+        "history": "History"
 	},
 	"others": {
 		"submit": "Submit",
@@ -1153,7 +1154,8 @@
         "inactive": "InActive",
         "no_shared_Offers": "No Shared Offers",
         "waiting_candidate_action": "Waiting Candidate Action",
-        "candidate": "Candidate"
+        "candidate": "Candidate",
+        "move_to_on boarding": "Move To On Boarding"
 
 	},
     "candidate_search" : {

@@ -17,7 +17,11 @@
 				</a>
 			</div>
 			<div class="card px-4 py-3 mx-2 light-shadow">
-				<a class="text-decoration-none position-relative" routerLink="./fixed">
+				<a
+					class="text-decoration-none position-relative"
+					routerLink="./fixed"
+					[queryParams]="{ approvers_first: formGroup.controls.approvers_first.value }"
+				>
 					<div class="card-body">
 						<span class="material-icons fs-40"> list </span>
 						<p class="card-text mt-3">
@@ -32,7 +36,12 @@
 			</div>
 		</div>
 		<div class="mt-4">
-			<hyr-form-input controlName="is_approver_first" [input]="isApproverFirst" [form]="formGroup">
+			<hyr-form-input
+				controlName="approvers_first"
+				[input]="isApproverFirst"
+				[form]="formGroup"
+				(radioUpdated)="isApproverUpdated($event)"
+			>
 			</hyr-form-input>
 		</div>
 	</div>
