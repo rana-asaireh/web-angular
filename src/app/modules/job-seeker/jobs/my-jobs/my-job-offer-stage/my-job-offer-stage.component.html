@@ -9,17 +9,7 @@
 				{{ 'job_seeker.no_shared_offers' | translate }}
 			</span>
 		</div>
-		<div
-			*ngIf="
-				(jobItem.job_offer.shared_with_approvers &&
-					jobItem.job_offer.approved_by_approvers === 1 &&
-					jobItem.job_offer.shared_with_candidate &&
-					jobItem.job_offer.approved_by_jobseeker.approved === 2) ||
-				(jobItem.job_offer.shared_with_candidate &&
-					jobItem.job_offer.approved_by_jobseeker.approved === 2 &&
-					!jobItem.job_offer.shared_with_approvers)
-			"
-		>
+		<div *ngIf="jobItem && jobItem.job_offer && jobItem.job_offer.shared_with_candidate">
 			<h6>{{ 'job_seeker.employer_feedback' | translate }}</h6>
 			<div class="mt-4">
 				<div class="d-flex flex-row p-3 mt-3 bg-body">
@@ -46,14 +36,14 @@
 			</div>
 		</div>
 		<div class="w-100 mt-4 pt-4">
-			<span
-				class="text-success font-weight-bold"
-				*ngIf="jobItem.job_offer.approved_by_jobseeker.approved === 1"
-				>{{ 'job_seeker.accepted' | translate }}</span
-			>
-			<span class="text-danger font-weight-bold" *ngIf="jobItem.job_offer.approved_by_jobseeker.approved === 0"
-				>{{ 'job_seeker.rejected' | translate }}
-			</span>
+			<div class="d-flex align-items-center" *ngIf="jobItem.job_offer.approved_by_jobseeker.approved === 1">
+				<span class="material-icons text-success" aria-hidden="true"> check_circle </span>
+				<span class="text-success font-weight-bold">{{ 'job_seeker.accepted' | translate }}</span>
+			</div>
+			<div class="d-flex align-items-center" *ngIf="jobItem.job_offer.approved_by_jobseeker.approved === 0">
+				<span class="material-icons text-danger fs-18"> cancel </span>
+				<span class="text-danger font-weight-bold">{{ 'job_seeker.rejected' | translate }} </span>
+			</div>
 		</div>
 	</div>
 
