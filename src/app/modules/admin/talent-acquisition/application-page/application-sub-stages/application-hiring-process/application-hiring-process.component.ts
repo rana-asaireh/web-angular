@@ -74,7 +74,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					// here we need to load interviews list
 					this.loadInterviews(this.application).subscribe((interviews: any) => {
 						this.interviewsList = interviews;
-						this.loadEvaluationResults(this.interviewsList[this.interviewsList.length - 1]._id);
+						if (this.interviewsList.length) {
+							this.loadEvaluationResults(this.interviewsList[this.interviewsList.length - 1]._id);
+						}
 					});
 				}
 			}
