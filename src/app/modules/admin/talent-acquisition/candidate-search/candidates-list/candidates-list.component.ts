@@ -27,7 +27,6 @@ export class CandidatesListComponent implements OnInit {
 	term = '';
 	filterFormGroupValue = '';
 	loadCandidateSubject = new Subject<any>();
-	inProgressLoadCandidateRequest = false;
 	filters: Filters | null = null;
 
 	constructor(
@@ -311,13 +310,11 @@ export class CandidatesListComponent implements OnInit {
 	}
 
 	loadCandidates(): Observable<any> {
-		this.inProgressLoadCandidateRequest = true;
 		return this.candidateSearchService.get(this.searchQuery, this.pagination.page).pipe(
 			map((result: any) => {
 				this.candidates = result.data;
 				this.filters = result.filter;
 				this.setPagination(result.data.page, result.data.totalDocs, result.data.limit);
-				this.inProgressLoadCandidateRequest = false;
 			}),
 		);
 	}

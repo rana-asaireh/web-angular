@@ -100,7 +100,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 					if (child.showSearchBar) {
 						child.searchInputSchema = new TextBox({
 							key: 'searchInput',
-							label: 'search',
+							label: '',
 							config: {
 								hideTopLabel: true,
 							},
