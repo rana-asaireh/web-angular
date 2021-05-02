@@ -287,7 +287,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			this.currentUserService.isSuperAdmin() ||
 			// if there is no recruiters, allow any one
 			!this.jobPost.basic_details.recruiters.length ||
-			(this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.name) &&
+			(this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) &&
 				!!this.jobPost.basic_details.recruiters.find(
 					recruiter => recruiter._id === this.currentUserService.getUserData().user._id,
 				))
