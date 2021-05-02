@@ -106,4 +106,8 @@ export class ScheduledInterviewsComponent implements OnInit {
 			});
 		}
 	}
+
+	evaluationFormSubmitted(): void {
+		this.loadInterviews(this.filterParams);
+	}
 }

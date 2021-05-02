@@ -279,7 +279,8 @@
 			"back": "Back",
 			"comments": "Comments",
 			"general_comments": "General Comments",
-			"evaluation_form_preview": "Evaluation Form Preview"
+			"evaluation_form_preview": "Evaluation Form Preview",
+			"submit": "Submit"
 		},
 		"org_structure": {
 			"select_type_of_org": "Select Type Of Organization",
@@ -983,7 +984,7 @@
 		"type": "Type",
 		"interview_date": "Interview Date",
 		"view_evaluation_form": "View Evaluation Form",
-		"name_of_evaluator": "Name of Evaluator(s)",
+		"name_of_evaluator": "Name of Evaluator",
 		"date_shared": "Date Shared",
 		"date_submitted": "Date Submitted",
 		"evaluation_details": "Evaluation Details",
@@ -1122,6 +1123,8 @@
 		"min": "Min",
 		"in_number_of_days": "In {{days}} days",
 		"status": "Status",
+		"evaluation_submitted_successfully": "Evaluation submitted successfully",
+		"submit_evaluation_confirmation_body": "Are you sure you want to submit your evaluation?",
 		"interview_durations": "Interview Duration Required",
 		"no_shared_profiles": "You have no shared profiles"
 	},

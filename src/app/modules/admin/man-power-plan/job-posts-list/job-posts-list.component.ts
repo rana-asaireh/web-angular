@@ -35,7 +35,6 @@ export class JobPostsListComponent implements OnInit {
 	userOrgStructures!: OrgStructure[];
 	websiteSettings: any;
 	isBudgetedVacanciesTabVisible = false;
-	isJobRequisitionsTabVisible = false;
 	isPublishedJobsTabVisible = false;
 	isInterviewTabVisible = false;
 	isSharedTabVisible = false;
@@ -72,20 +71,13 @@ export class JobPostsListComponent implements OnInit {
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 			this.currentUserService.isSuperAdmin();
 
-		this.isJobRequisitionsTabVisible =
-			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
-			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-			this.currentUserService.isSuperAdmin();
-
 		this.isPublishedJobsTabVisible =
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
 			this.currentUserService.isSuperAdmin();
 
 		this.isInterviewTabVisible =
-			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.name) ||
-			this.currentUserService.isSuperAdmin();
+			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) || this.currentUserService.isSuperAdmin();
 
 		this.isSharedTabVisible =
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
@@ -103,14 +95,14 @@ export class JobPostsListComponent implements OnInit {
 	setActiveTab(): void {
 		if (this.isBudgetedVacanciesTabVisible) {
 			this.activeTab = 'budgeted_vacancies';
-		} else if (this.isJobRequisitionsTabVisible) {
-			this.activeTab = 'job_requisitions';
 		} else if (this.isPublishedJobsTabVisible) {
 			this.activeTab = 'published_jobs';
 		} else if (this.isInterviewTabVisible) {
 			this.activeTab = 'interviews';
 		} else if (this.isSharedTabVisible) {
 			this.activeTab = 'shared';
+		} else {
+			this.activeTab = 'job_requisitions';
 		}
 	}
 

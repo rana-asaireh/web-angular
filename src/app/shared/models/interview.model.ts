@@ -1,4 +1,5 @@
 import { Applicant } from './applicant';
+import { EvaluationFormGetModel } from './evaluation-forms.model';
 
 export interface OnlineMeeting {
 	_id: string;
@@ -49,6 +50,19 @@ export interface Slot {
 	response?: SlotResponse;
 }
 
+export interface By {
+	first_name: string[];
+	middle_name: string[];
+	last_name: string[];
+}
+
+export interface Evaluation {
+	_id: string;
+	evaluation_form: EvaluationFormGetModel[];
+	score: number[];
+	by: By[];
+}
+
 export interface Interview {
 	_id: string;
 	type: string;
@@ -62,11 +76,18 @@ export interface Interview {
 		last_name: string;
 	};
 	interviewers: any[];
+	evaluation: Evaluation;
+}
+
+export interface Interviewer {
+	first_name: string;
+	middle_name: string;
+	last_name: string;
 }
 
 export interface InterviewGETModel {
 	_id: string;
 	job_application: Applicant;
 	interview: Interview;
-	evaluation?: any;
+	interviewers: Interviewer[];
 }
