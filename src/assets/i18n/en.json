@@ -279,7 +279,8 @@
 			"back": "Back",
 			"comments": "Comments",
 			"general_comments": "General Comments",
-			"evaluation_form_preview": "Evaluation Form Preview"
+			"evaluation_form_preview": "Evaluation Form Preview",
+			"submit": "Submit"
 		},
 		"org_structure": {
 			"select_type_of_org": "Select Type Of Organization",
@@ -977,7 +978,7 @@
 		"send": "Send",
 		"interview_details": "Interview Details",
 		"view_recording": "View Recording",
-		"interview_date_time": "Interview Data & Time",
+		"interview_date_time": "Interview Date & Time",
 		"duration": "Duration",
 		"interview_s": "Interviewer(S)",
 		"type": "Type",
@@ -1111,6 +1112,19 @@
 		"reject_application_confirmation_popup_header": "Reject application confirmation",
 		"reject_application_confirmation_popup_body": "Are you sure you want to reject this job application?",
 		"shared_profiles": "Shared profiles",
+		"interviewer": "Interviewer(s)",
+		"filter_by": "Filter By",
+		"all": "All",
+		"active": "Active",
+		"today": "Today",
+		"this_week": "This Week",
+		"completed": "Completed",
+		"fill_evaluation": "Fill Evaluation",
+		"min": "Min",
+		"in_number_of_days": "In {{days}} days",
+		"status": "Status",
+		"evaluation_submitted_successfully": "Evaluation submitted successfully",
+		"submit_evaluation_confirmation_body": "Are you sure you want to submit your evaluation?",
 		"interview_durations": "Interview Duration Required",
 		"no_shared_profiles": "You have no shared profiles"
 	},
