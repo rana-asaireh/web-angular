@@ -10,8 +10,8 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Tag } from '@shared/models/tag.model';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { interval, Subject } from 'rxjs';
-import { debounce } from 'rxjs/operators';
+import { Observable, Subject } from 'rxjs';
+import { debounceTime, map, switchMap } from 'rxjs/operators';
 import { Filters } from '@shared/models/filterAccordionSection.model';
 
 @Component({
@@ -39,15 +39,16 @@ export class CandidatesListComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.loadCandidates();
+		this.loadCandidates().subscribe(() => {});
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.currency = settings.default_currency;
 		});
 		this.loadCandidateSubject
-			.pipe(debounce(_ => interval(this.inProgressLoadCandidateRequest ? 2000 : 0)))
-			.subscribe(() => {
-				this.loadCandidates();
-			});
+			.pipe(
+				debounceTime(200),
+				switchMap(() => this.loadCandidates()),
+			)
+			.subscribe(() => {});
 	}
 	// TODO: enhance filters form keys
 	filter(formGroupValue: any): void {
@@ -309,14 +310,16 @@ export class CandidatesListComponent implements OnInit {
 		this.loadCandidates();
 	}
 
-	loadCandidates(): void {
+	loadCandidates(): Observable<any> {
 		this.inProgressLoadCandidateRequest = true;
-		this.candidateSearchService.get(this.searchQuery, this.pagination.page).subscribe((result: any) => {
-			this.candidates = result.data;
-			this.filters = result.filter;
-			this.setPagination(result.data.page, result.data.totalDocs, result.data.limit);
-			this.inProgressLoadCandidateRequest = false;
-		});
+		return this.candidateSearchService.get(this.searchQuery, this.pagination.page).pipe(
+			map((result: any) => {
+				this.candidates = result.data;
+				this.filters = result.filter;
+				this.setPagination(result.data.page, result.data.totalDocs, result.data.limit);
+				this.inProgressLoadCandidateRequest = false;
+			}),
+		);
 	}
 
 	setPagination(page: number, collectionSize: number, pageSize: number): void {
