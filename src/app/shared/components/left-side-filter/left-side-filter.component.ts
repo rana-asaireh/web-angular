@@ -20,18 +20,19 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 	styleUrls: ['./left-side-filter.component.scss'],
 })
 export class LeftSideFilterComponent implements OnInit, OnChanges {
+	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() sections: any[] = [];
 	@Input() searchTerm = '';
 	@Input() hideSearchBar = false;
 	@Input() showSubmitButton = true;
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() dropdownUpdated = new EventEmitter<any>();
-	@Output() dropDownSearched = new EventEmitter<any>();
+	@Output() dropDownSearch = new EventEmitter<any>();
+	@Output() subSectionSearchChanged = new EventEmitter<any>();
 	@Output() checkBoxUpdated = new EventEmitter<any>();
 	@Output() searchUpdated = new EventEmitter<any>();
 	@Output() filterChanged = new EventEmitter<any>();
 	@Output() queryChanged = new EventEmitter<any>();
-	formGroup: FormGroup = new FormGroup({});
 	dropdowns: any = {};
 	inputRanges: any = [];
 	searchInput: InputBase<string> = new TextBox({
@@ -133,8 +134,13 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 		this.dropdownUpdated.emit(event);
 	}
 
-	dropDownSearch(event: any): void {
-		this.dropDownSearched.emit(event);
+	emitDropDownSearch(event: any): void {
+		this.dropDownSearch.emit(event);
+	}
+
+	emitSubSectionSearchChanged(event: any): void {
+		event.event.key = event.key;
+		this.subSectionSearchChanged.emit(event.event);
 	}
 
 	checkBoxChanged(event: any): void {

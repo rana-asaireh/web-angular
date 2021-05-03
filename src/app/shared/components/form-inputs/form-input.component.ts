@@ -25,6 +25,7 @@ export class FormInputComponent implements OnInit, OnChanges {
 	@Output() increment = new EventEmitter<any>();
 	@Output() decrement = new EventEmitter<any>();
 	@Output() fileUpdated = new EventEmitter<any>();
+	@Output() phoneInputUpdate = new EventEmitter<any>();
 	@Output() fileRemoved = new EventEmitter<any>();
 	@Output() datepickerUpdated = new EventEmitter<any>();
 	@Output() timePickerUpdated = new EventEmitter<any>();
@@ -85,6 +86,10 @@ export class FormInputComponent implements OnInit, OnChanges {
 
 	fileInputUpdated(event: any): void {
 		this.fileUpdated.emit(event);
+	}
+
+	phoneInputUpdated(event: any): void {
+		this.phoneInputUpdate.emit(event);
 	}
 
 	onSearchDropDown(event: any): void {

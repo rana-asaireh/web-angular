@@ -1,10 +1,11 @@
 import { Component, OnInit, Input, OnChanges, SimpleChanges, Output, EventEmitter, OnDestroy } from '@angular/core';
-import { FormGroup, Validators } from '@angular/forms';
+import { AbstractControl, FormGroup, Validators } from '@angular/forms';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { FilterAccordionSection, FilterAccordionSectionBasicChild } from '@shared/models/filterAccordionSection.model';
 
@@ -19,7 +20,9 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 	@Input() isStatus = false;
 	@Input() searchTerm = '';
 	@Output() filterChanged = new EventEmitter<any>();
-	@Output() dropDownSearched = new EventEmitter<any>();
+	@Output() dropDownSearch = new EventEmitter<any>();
+	@Output() subSectionSearchChanged = new EventEmitter<any>();
+
 	formGroup: FormGroup = new FormGroup({});
 	sendDateTo = true;
 	itemLimit = 5;
@@ -94,6 +97,19 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 				} else if (child.type === 'subSection') {
 					const childFromGroup = new FormGroup({});
 					sectionFormGroup.addControl(child.key, childFromGroup);
+					if (child.showSearchBar) {
+						child.searchInputSchema = new TextBox({
+							key: 'searchInput',
+							label: '',
+							config: {
+								hideTopLabel: true,
+							},
+						});
+						childFromGroup.addControl(
+							child.searchInputSchema.key,
+							this.inputsGenerator.generateFormControl(child.searchInputSchema),
+						);
+					}
 					// here we need to generate checkboxes for each child
 					child.checkboxes = this.generateCheckboxes(child, childFromGroup);
 				}
@@ -113,7 +129,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 		});
 		checkboxes.push(selectAllCheckbox);
 		formGroup.addControl('selectAll' + section.key, this.inputsGenerator.generateFormControl(selectAllCheckbox));
-		for (const item of section.children) {
+		section.children.forEach(item => {
 			const checkbox = new Checkbox({
 				key: (item as FilterAccordionSectionBasicChild).id || '',
 				label: '',
@@ -127,7 +143,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 				(item as FilterAccordionSectionBasicChild).id || '',
 				this.inputsGenerator.generateFormControl(checkbox),
 			);
-		}
+		});
 		return checkboxes;
 	}
 	toggleShowMore(): void {
@@ -157,14 +173,19 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 
 	checkboxInputUpdated($event: any): void {
 		if ($event?.input?.key?.includes('selectAll')) {
-			this.checkIfWeNeedToSelectAllCheckboxes();
+			this.checkIfWeNeedToSelectAllCheckboxes(this.checkboxes, this.formGroup);
+		} else if ($event?.data?.input?.key?.includes('selectAll')) {
+			const child = this.section.children.find((c: any) => {
+				return c.key === $event.childKey;
+			});
+			this.checkIfWeNeedToSelectAllCheckboxes(child.checkboxes, this.getSubSectionFormGroup(child));
 		}
 		this.filterChanged.emit($event);
 	}
 
-	checkIfWeNeedToSelectAllCheckboxes(): void {
-		const formGroupControls = this.formGroup.controls;
-		const selectAllValue = formGroupControls[this.checkboxes[0].key].value;
+	checkIfWeNeedToSelectAllCheckboxes(checkboxes: Checkbox[], formGroup: FormGroup): void {
+		const formGroupControls = formGroup.controls;
+		const selectAllValue = formGroupControls[checkboxes[0].key].value;
 		const keys = Object.keys(formGroupControls);
 		for (const key of keys) {
 			// if selectAllValue = true, select, else, unselect all
@@ -219,7 +240,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 	}
 
 	emitDropDownSearch(event: any): void {
-		this.dropDownSearched.emit(event);
+		this.dropDownSearch.emit(event);
 	}
 
 	getSubSectionFormGroup(child: FilterAccordionSectionBasicChild): FormGroup {
@@ -238,6 +259,25 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 		if (this.form.controls[this.section.key]) {
 			// remove control
 			this.form.removeControl(this.section.key);
+		}
+	}
+
+	emitFilterChanged(): void {
+		this.filterChanged.emit();
+	}
+	emitSubSectionSearchChanged($event: {
+		subSectionKey?: string;
+		event: {
+			control?: AbstractControl;
+			input?: InputBase<any>;
+		};
+	}): void {
+		this.subSectionSearchChanged.emit($event);
+	}
+
+	inputFocusOut(input: InputBase<any>): void {
+		if (this.isPhoneInput(input) || this.isTextBox(input)) {
+			this.emitFilterChanged();
 		}
 	}
 }

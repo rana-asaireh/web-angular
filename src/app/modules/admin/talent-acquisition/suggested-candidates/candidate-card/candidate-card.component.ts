@@ -4,6 +4,7 @@ import { Checkbox } from '@shared/components/form-inputs/components/checkbox/che
 import { JobSeeker } from '@shared/models/applicant';
 import { FilesService } from '@shared/services/files.service';
 import { DomSanitizer } from '@angular/platform-browser';
+import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-candidate-card',
@@ -16,9 +17,10 @@ export class CandidateCardComponent implements OnInit {
 	@Input() currency!: string;
 	@Output() tagsAdded = new EventEmitter<any>();
 	currentExperience: WorkExperience | undefined;
+	DEFAULT_USER_LOGO_CLASS = DEFAULT_USER_LOGO_CLASS;
 	selectApplicant = new Checkbox({
 		key: 'selectApplicant',
-		label: 'talent_acquisition.select',
+		label: '',
 		value: false,
 		config: {
 			hideTopLabel: true,
