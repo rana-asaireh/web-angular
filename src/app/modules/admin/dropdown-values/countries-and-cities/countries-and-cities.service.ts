@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { apiPaths } from '@shared/api-paths';
-import { CountriesList, FilterOptions } from '@shared/models/countries-and-cities.model';
+import { CitiesList, CountriesList, FilterOptions } from '@shared/models/countries-and-cities.model';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 
 @Injectable({
@@ -56,7 +56,7 @@ export class CountriesAndCitiesService {
 		options: FilterOptions = { page: 1, name: '', status: FilterStatusOptions.ACTIVE },
 		type: string,
 	): Observable<CountriesList> {
-		return this.http.get<CountriesList>(
+		return this.http.get<CitiesList>(
 			`${apiPaths.admin.dropdownValues.cities.list
 				.replace('{country_id}', countryId)
 				.replace('{type}', type)}&page=${options?.page || '1'}${

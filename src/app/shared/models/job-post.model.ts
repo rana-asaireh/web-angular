@@ -95,6 +95,7 @@ export interface JobPostField {
 	}[];
 	dropdownChanged?: (data: any) => void;
 	dropDownSearch?: (data: any) => void;
+	dropdownScrolledToEnd?: () => void;
 	configs?: {
 		[key: string]: any;
 	};

@@ -26,9 +26,18 @@ import { apiPaths } from '@shared/api-paths';
 import { JobPostSubmitService } from '../job-post-submit/job-post-submit.service';
 import { Role, User } from '@shared/models/user.model';
 import { JobPostFieldService } from './job-post-field/job-post-field.service';
-import { Country } from '@shared/models/countries-and-cities.model';
+import { CitiesList, CountriesList } from '@shared/models/countries-and-cities.model';
 import { ScaleLevel } from '@shared/models/salary-scale';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { SectorsList } from '@shared/models/sectors.model';
+import { FunctionalAreasList } from '@shared/models/functional-areas.model';
+import { List } from '@shared/models/dropdown-values.model';
+import { ExperienceLevelsList } from '@shared/models/experience-levels.model';
+import { SkillsList } from '@shared/models/skills.model';
+import { LanguagesList } from '@shared/models/languages.model';
+import { VisaStatusesList } from '@shared/models/visa-status.model';
+import { GendersList } from '@shared/models/genders.model';
+import { MaritalStatusesList } from '@shared/models/marital.model';
 
 @Component({
 	selector: 'hyr-job-post-submit-form',
@@ -97,10 +106,15 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			classes: 'col-3 mt-3',
 			options: [],
 			dropDownSearch: (event: any) => {
-				this.loadJobTypes(event.data.term);
+				this.loadJobTypes(1, false, event.data.term);
 			},
 			dropdownChanged: (event: any) => {
-				this.loadJobTypes(event.id);
+				this.loadJobTypes(1, false, event.id);
+			},
+			dropdownScrolledToEnd: () => {
+				if (this.jobTypeInfo.jobTypeList.nextPage) {
+					this.loadJobTypes(this.jobTypeInfo.jobTypeList.nextPage, true, this.jobTypeInfo.term);
+				}
 			},
 			validation: { required: true },
 		},
@@ -136,12 +150,22 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			classes: 'col-3 mt-3',
 			options: [],
 			dropDownSearch: (event: any) => {
-				this.loadCountries('countryOfTheJob', event.data.term);
+				this.loadCountries(1, false, 'countryOfTheJob', event.data.term);
 			},
 			dropdownChanged: (event: any) => {
 				// here we need to load cities for selected country
 				this.selectedCountry = event.id;
-				this.loadCountryCities();
+				this.loadCountryCities(1, false);
+			},
+			dropdownScrolledToEnd: () => {
+				if (this.countryOfTheJobJInfo.countryOfTheJobList.hasNextPage) {
+					this.loadCountries(
+						this.countryOfTheJobJInfo.countryOfTheJobList.nextPage,
+						true,
+						'countryOfTheJob',
+						this.countryOfTheJobJInfo.term,
+					);
+				}
 			},
 			validation: { required: true },
 		},
@@ -150,7 +174,16 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			label: 'city_of_the_job',
 			classes: 'col-3 mt-3',
 			dropDownSearch: (event: any) => {
-				this.loadCountryCities(event.data.term);
+				this.loadCountryCities(1, false, event.data.term);
+			},
+			dropdownScrolledToEnd: () => {
+				if (this.cityOfTheJobInfo.cityOfTheJobList.hasNextPage) {
+					this.loadCountryCities(
+						this.cityOfTheJobInfo.cityOfTheJobList.nextPage,
+						true,
+						this.cityOfTheJobInfo.term,
+					);
+				}
 			},
 			// its important to define options here so the field take it when you edit on it
 			options: [],
@@ -162,7 +195,12 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			classes: 'col-3 mt-3',
 			options: [],
 			dropDownSearch: (event: any) => {
-				this.loadSectors(event.data.term);
+				this.loadSectors(1, false, event.data.term);
+			},
+			dropdownScrolledToEnd: () => {
+				if (this.sectorsInfo.sectorList.hasNextPage) {
+					this.loadSectors(this.sectorsInfo.sectorList.nextPage, true, this.sectorsInfo.term);
+				}
 			},
 			validation: { required: true },
 		},
@@ -171,7 +209,16 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			label: 'functional_area',
 			classes: 'col-3 mt-3',
 			dropDownSearch: (event: any) => {
-				this.loadFunctionalArea(event.data.term);
+				this.loadFunctionalArea(1, false, event.data.term);
+			},
+			dropdownScrolledToEnd: () => {
+				if (this.functionalAreaInfo.functionalAreaList.hasNextPage) {
+					this.loadFunctionalArea(
+						this.functionalAreaInfo.functionalAreaList.nextPage,
+						true,
+						this.functionalAreaInfo.term,
+					);
+				}
 			},
 			options: [],
 			validation: { required: true },
@@ -182,7 +229,16 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			classes: 'col-3 mt-3',
 			options: [],
 			dropDownSearch: (event: any) => {
-				this.loadMinimumEducation(event.data.term);
+				this.loadMinimumEducation(1, false, event.data.term);
+			},
+			dropdownScrolledToEnd: () => {
+				if (this.minEducationInfo.minEducationList.nextPage) {
+					this.loadMinimumEducation(
+						this.minEducationInfo.minEducationList.nextPage,
+						true,
+						this.minEducationInfo.term,
+					);
+				}
 			},
 			validation: { required: true },
 		},
@@ -211,7 +267,16 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			label: 'experience_level',
 			options: [],
 			dropDownSearch: (event: any) => {
-				this.loadExperienceLevels(event.data.term);
+				this.loadExperienceLevels(1, false, event.data.term);
+			},
+			dropdownScrolledToEnd: () => {
+				if (this.experienceLevelInfo.experienceLevelList.nextPage) {
+					this.loadExperienceLevels(
+						this.experienceLevelInfo.experienceLevelList.nextPage,
+						true,
+						this.experienceLevelInfo.term,
+					);
+				}
 			},
 			validation: { required: true },
 		},
@@ -249,7 +314,12 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			// its important to define options here so the field take it when you edit on it
 			options: [],
 			dropDownSearch: (event: any) => {
-				this.loadSkills(event.data.term);
+				this.loadSkills(1, false, event.data.term);
+			},
+			dropdownScrolledToEnd: () => {
+				if (this.skillsInfo.skillsList.nextPage) {
+					this.loadSkills(this.skillsInfo.skillsList.nextPage, true, this.skillsInfo.term);
+				}
 			},
 			configs: {
 				multiple: true,
@@ -264,7 +334,12 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			// its important to define options here so the field take it when you edit on it
 			options: [],
 			dropDownSearch: (event: any) => {
-				this.loadLanguages(event.data.term);
+				this.loadLanguages(1, false, event.data.term);
+			},
+			dropdownScrolledToEnd: () => {
+				if (this.languagesInfo.languageList.nextPage) {
+					this.loadLanguages(this.languagesInfo.languageList.nextPage, true, this.languagesInfo.term);
+				}
 			},
 			configs: {
 				multiple: true,
@@ -278,7 +353,12 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			// its important to define options here so the field take it when you edit on it
 			options: [],
 			dropDownSearch: (event: any) => {
-				this.loadVisaStatus(event.data.term);
+				this.loadVisaStatus(1, false, event.data.term);
+			},
+			dropdownScrolledToEnd: () => {
+				if (this.visaInfo.visaList.hasNextPage) {
+					this.loadVisaStatus(this.visaInfo.visaList.nextPage, true, this.visaInfo.term);
+				}
 			},
 			validation: { required: true },
 		},
@@ -289,7 +369,17 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			// its important to define options here so the field take it when you edit on it
 			options: [],
 			dropDownSearch: (event: any) => {
-				this.loadCountries('nationalities', event.data.term);
+				this.loadCountries(1, false, 'nationalities', event.data.term);
+			},
+			dropdownScrolledToEnd: () => {
+				if (this.nationalitiesInfo.nationalitiesList.hasNextPage) {
+					this.loadCountries(
+						this.nationalitiesInfo.nationalitiesList.nextPage,
+						true,
+						'nationalities',
+						this.nationalitiesInfo.term,
+					);
+				}
 			},
 			configs: {
 				multiple: true,
@@ -311,7 +401,12 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			// its important to define options here so the field take it when you edit on it
 			options: [],
 			dropDownSearch: (event: any) => {
-				this.loadCountries('country', event.data.term);
+				this.loadCountries(1, false, 'country', event.data.term);
+			},
+			dropdownScrolledToEnd: () => {
+				if (this.countryInfo.countryList.hasNextPage) {
+					this.loadCountries(this.countryInfo.countryList.nextPage, true, 'country', this.countryInfo.term);
+				}
 			},
 			validation: { required: true },
 		},
@@ -322,7 +417,12 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			// its important to define options here so the field take it when you edit on it
 			options: [],
 			dropDownSearch: (event: any) => {
-				this.loadGender(event.data.term);
+				this.loadGender(1, false, event.data.term);
+			},
+			dropdownScrolledToEnd: () => {
+				if (this.genderInfo.genderList.hasNextPage) {
+					this.loadGender(this.genderInfo.genderList.nextPage, true, this.genderInfo.term);
+				}
 			},
 			validation: { required: true },
 		},
@@ -333,7 +433,16 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			// its important to define options here so the field take it when you edit on it
 			options: [],
 			dropDownSearch: (event: any) => {
-				this.loadMartialStatuses(event.data.term);
+				this.loadMartialStatuses(1, false, event.data.term);
+			},
+			dropdownScrolledToEnd: () => {
+				if (this.maritalStatusInfo.maritalStatusList.hasNextPage) {
+					this.loadMartialStatuses(
+						this.maritalStatusInfo.maritalStatusList.nextPage,
+						true,
+						this.maritalStatusInfo.term,
+					);
+				}
 			},
 			validation: { required: true },
 		},
@@ -399,7 +508,6 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 	// 		},
 	// 	},
 	// ];
-	countries: Country[] = [];
 	selectedCountry = '';
 	benefitsCheckBoxes: Checkbox[] = [];
 	selectionCriteria: JobPostField[] = [
@@ -462,6 +570,21 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 	];
 	dropdownValuesLoaded = false;
 	salaryScaleLevelsSchemas: any[] = [];
+	sectorsInfo!: { sectorList: SectorsList; term: string };
+	functionalAreaInfo!: { functionalAreaList: FunctionalAreasList; term: string };
+	minEducationInfo!: { minEducationList: List; term: string };
+	experienceLevelInfo!: { experienceLevelList: ExperienceLevelsList; term: string };
+	skillsInfo!: { skillsList: SkillsList; term: string };
+	languagesInfo!: { languageList: LanguagesList; term: string };
+	visaInfo!: { visaList: VisaStatusesList; term: string };
+	genderInfo!: { genderList: GendersList; term: string };
+	maritalStatusInfo!: { maritalStatusList: MaritalStatusesList; term: string };
+	jobTypeInfo!: { jobTypeList: List; term: string };
+	countryOfTheJobJInfo!: { countryOfTheJobList: CountriesList; term: string };
+	cityOfTheJobInfo!: { cityOfTheJobList: CitiesList; term: string };
+	nationalitiesInfo!: { nationalitiesList: CountriesList; term: string };
+	countryInfo!: { countryList: CountriesList; term: string };
+
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
@@ -563,21 +686,21 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		// make sure to load them one time only
 		if (!this.dropdownValuesLoaded) {
 			this.dropdownValuesLoaded = true;
-			this.loadCountries('countryOfTheJob');
-			this.loadCountries('country');
-			this.loadCountries('nationalities');
-			this.loadSectors();
-			this.loadFunctionalArea();
-			this.loadExperienceLevels();
-			this.loadSkills();
-			this.loadLanguages();
-			this.loadVisaStatus();
-			this.loadGender();
-			this.loadMartialStatuses();
+			this.loadCountries(1, false, 'countryOfTheJob');
+			this.loadCountries(1, false, 'country');
+			this.loadCountries(1, false, 'nationalities');
+			this.loadSectors(1, false);
+			this.loadFunctionalArea(1, false);
+			this.loadExperienceLevels(1, false);
+			this.loadSkills(1, false);
+			this.loadLanguages(1, false);
+			this.loadVisaStatus(1, false);
+			this.loadGender(1, false);
+			this.loadMartialStatuses(1, false);
 			this.loadAssessmentTestForCandidates();
 			this.loadBenefits();
-			this.loadJobTypes();
-			this.loadMinimumEducation();
+			this.loadJobTypes(1, false);
+			this.loadMinimumEducation(1, false);
 		}
 	}
 
@@ -928,99 +1051,120 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			});
 	}
 
-	loadCountries(fieldName: string, term?: string): void {
-		if (!term && this.countries.length) {
-			this.populateDropdownValues({ docs: this.countries.slice() }, fieldName);
-		} else {
-			this.countriesAndCitiesService
-				.getCountriesList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
-				.subscribe(response => {
-					this.populateDropdownValues(response, fieldName);
-				});
-		}
+	loadCountries(page: number, keepOldValues: boolean, fieldName: string, term?: string): void {
+		this.countriesAndCitiesService
+			.getCountriesList({ name: term, page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+			.subscribe(response => {
+				if (fieldName === 'countryOfTheJob') {
+					this.countryOfTheJobJInfo = { countryOfTheJobList: response, term: term || '' };
+				} else if (fieldName === 'nationalities') {
+					this.nationalitiesInfo = { nationalitiesList: response, term: term || '' };
+				} else {
+					// country
+					this.countryInfo = { countryList: response, term: term || '' };
+				}
+				this.populateDropdownValues(response, fieldName, keepOldValues);
+			});
 	}
 
-	loadCountryCities(term?: string): void {
+	loadCountryCities(page: number, keepOldValues: boolean, term?: string): void {
 		if (this.selectedCountry) {
 			this.countriesAndCitiesService
-				.getCitiesList(this.selectedCountry, { name: term || '' }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+				.getCitiesList(this.selectedCountry, { name: term || '', page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
 				.subscribe(response => {
-					this.populateDropdownValues(response, 'cityOfTheJob');
+					this.cityOfTheJobInfo = { cityOfTheJobList: response, term: term || '' };
+					this.populateDropdownValues(response, 'cityOfTheJob', keepOldValues);
 				});
 		} else {
 			this.populateDropdownValues({ docs: [] }, 'cityOfTheJob');
 		}
 	}
-	loadSectors(term?: string): void {
+	loadSectors(page: number, keepOldValues: boolean, term?: string): void {
 		this.sectorsService
-			.getSectorsList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+			.getSectorsList({ name: term, page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
 			.subscribe(response => {
-				this.populateDropdownValues(response, 'sector');
+				this.sectorsInfo = { sectorList: response, term: term || '' };
+				this.populateDropdownValues(response, 'sector', keepOldValues);
 			});
 	}
-	loadFunctionalArea(term?: string): void {
+	loadFunctionalArea(page: number, keepOldValues: boolean, term?: string): void {
 		this.functionalAreasService
-			.getFunctionalAreasList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+			.getFunctionalAreasList({ name: term, page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
 			.subscribe(response => {
-				this.populateDropdownValues(response, 'functionalArea');
+				this.functionalAreaInfo = { functionalAreaList: response, term: term || '' };
+				this.populateDropdownValues(response, 'functionalArea', keepOldValues);
 			});
 	}
-	loadExperienceLevels(term?: string): void {
+	loadExperienceLevels(page: number, keepOldValues: boolean, term?: string): void {
 		this.experienceLevelsService
-			.getExperienceLevelsList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+			.getExperienceLevelsList({ name: term, page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
 			.subscribe(response => {
-				this.populateDropdownValues(response, 'experienceLevel');
+				this.experienceLevelInfo = { experienceLevelList: response, term: term || '' };
+				this.populateDropdownValues(response, 'experienceLevel', keepOldValues);
 			});
 	}
-	loadSkills(term?: string): void {
-		this.skillsService.getSkillsList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST).subscribe(response => {
-			this.populateDropdownValues(response, 'skills');
-		});
+	loadSkills(page: number, keepOldValues: boolean, term?: string): void {
+		this.skillsService
+			.getSkillsList({ name: term, page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+			.subscribe(response => {
+				this.skillsInfo = { skillsList: response, term: term || '' };
+				this.populateDropdownValues(response, 'skills', keepOldValues);
+			});
 	}
-	loadGender(term?: string): void {
+	loadGender(page: number, keepOldValues: boolean, term?: string): void {
 		this.gendersService
-			.getGendersList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+			.getGendersList({ name: term, page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
 			.subscribe(response => {
-				this.populateDropdownValues(response, 'gender');
+				this.genderInfo = { genderList: response, term: term || '' };
+				this.populateDropdownValues(response, 'gender', keepOldValues);
 			});
 	}
-	loadLanguages(term?: string): void {
+	loadLanguages(page: number, keepOldValues: boolean, term?: string): void {
 		this.languagesService
-			.getLanguagesList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+			.getLanguagesList({ name: term, page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
 			.subscribe(response => {
-				this.populateDropdownValues(response, 'languagesKnown');
+				this.languagesInfo = { languageList: response, term: term || '' };
+				this.populateDropdownValues(response, 'languagesKnown', keepOldValues);
 			});
 	}
-	loadVisaStatus(term?: string): void {
+	loadVisaStatus(page: number, keepOldValues: boolean, term?: string): void {
 		this.visaStatusesService
-			.getVisaStatusesList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+			.getVisaStatusesList({ name: term, page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
 			.subscribe(response => {
-				this.populateDropdownValues(response, 'visaStatus');
+				this.visaInfo = { visaList: response, term: term || '' };
+				this.populateDropdownValues(response, 'visaStatus', keepOldValues);
 			});
 	}
-	loadMartialStatuses(term?: string): void {
+	loadMartialStatuses(page: number, keepOldValues: boolean, term?: string): void {
 		this.martialStatusService
-			.getMaritalStatusesList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+			.getMaritalStatusesList({ name: term, page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
 			.subscribe(response => {
-				this.populateDropdownValues(response, 'martialStatus');
+				this.maritalStatusInfo = { maritalStatusList: response, term: term || '' };
+				this.populateDropdownValues(response, 'martialStatus', keepOldValues);
 			});
 	}
-	loadJobTypes(term?: string): void {
-		this.listService
-			.getList(apiPaths.admin.dropdownValues.jobTypes, { name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
-			.subscribe(response => {
-				this.populateDropdownValues(response, 'jobType');
-			});
-	}
-	loadMinimumEducation(term?: string): void {
+	loadJobTypes(page: number, keepOldValues: boolean, term?: string): void {
 		this.listService
 			.getList(
-				apiPaths.admin.dropdownValues.educationLevels,
-				{ name: term },
+				apiPaths.admin.dropdownValues.jobTypes,
+				{ name: term, page },
 				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 			)
 			.subscribe(response => {
-				this.populateDropdownValues(response, 'minimumEducation');
+				this.jobTypeInfo = { jobTypeList: response, term: term || '' };
+				this.populateDropdownValues(response, 'jobType', keepOldValues);
+			});
+	}
+	loadMinimumEducation(page: number, keepOldValues: boolean, term?: string): void {
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.educationLevels,
+				{ name: term, page },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+			)
+			.subscribe(response => {
+				this.minEducationInfo = { minEducationList: response, term: term || '' };
+				this.populateDropdownValues(response, 'minimumEducation', keepOldValues);
 			});
 	}
 	loadAssessmentTestForCandidates(/* term?: string */): void {
@@ -1089,23 +1233,33 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		return this.form.controls.benefitsFormGroup as FormGroup;
 	}
 
-	populateDropdownValues(response: any, fieldName: string): void {
+	populateDropdownValues(response: any, fieldName: string, keepOldValues?: boolean): void {
 		const fieldIndex = this.extraDetailsFields.findIndex(field => {
 			return field.key === fieldName;
 		});
 		if (fieldIndex >= 0 && this.extraDetailsFields[fieldIndex].options && response.docs.length) {
-			// i have to use splice to maintain options array reference
-			this.extraDetailsFields[fieldIndex].options?.splice(
-				0,
-				this.extraDetailsFields[fieldIndex].options?.length || 0,
-				...response.docs.map((fieldObject: any, index: number) => {
-					return {
+			if (keepOldValues) {
+				response.docs.forEach((fieldObject: any, index: number) => {
+					this.extraDetailsFields[fieldIndex].options?.push({
 						id: index,
 						key: fieldObject._id,
 						value: fieldObject.job_post,
-					};
-				}),
-			);
+					});
+				});
+			} else {
+				// i have to use splice to maintain options array reference
+				this.extraDetailsFields[fieldIndex].options?.splice(
+					0,
+					this.extraDetailsFields[fieldIndex].options?.length || 0,
+					...response.docs.map((fieldObject: any, index: number) => {
+						return {
+							id: index,
+							key: fieldObject._id,
+							value: fieldObject.job_post,
+						};
+					}),
+				);
+			}
 
 			this.checkIfOptionsContainItem(this.extraDetailsFields[fieldIndex].options || [], fieldName);
 		}
@@ -1169,6 +1323,12 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				field.disabled = false;
 				this.form.controls.joiningDate.enable();
 			}
+		}
+	}
+
+	dropdownScrolledToEnd(field: JobPostField): void {
+		if (typeof field.dropdownScrolledToEnd === 'function') {
+			field.dropdownScrolledToEnd();
 		}
 	}
 

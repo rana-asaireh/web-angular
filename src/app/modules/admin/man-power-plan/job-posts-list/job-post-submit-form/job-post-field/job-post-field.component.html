@@ -4,6 +4,7 @@
 	[form]="formGroup"
 	(dropDownSearch)="dropDownSearch.emit($event)"
 	(dropdownChanged)="dropdownChanged.emit($event)"
+	(dropdownScrolledToEnd)="dropdownScrolledToEnd.emit()"
 	(radioUpdated)="radioUpdated.emit($event)"
 	(textBoxUpdated)="textBoxUpdated.emit($event)"
 >
@@ -20,6 +21,7 @@
 			[form]="formGroup"
 			(dropDownSearch)="dropDownSearch.emit($event)"
 			(dropdownChanged)="dropdownChanged.emit($event)"
+			(dropdownScrolledToEnd)="dropdownScrolledToEnd.emit()"
 			(radioUpdated)="radioUpdated.emit($event)"
 			(textBoxUpdated)="textBoxUpdated.emit($event)"
 			(checkboxUpdated)="checkboxUpdated.emit($event)"
