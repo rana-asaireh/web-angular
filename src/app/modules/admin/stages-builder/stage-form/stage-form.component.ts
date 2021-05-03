@@ -276,7 +276,7 @@ export class StageFormComponent implements OnInit {
 
 				if (this.stageDetails?._id) {
 					this.stagesBuilderService
-						.updateStageCategory(this.stageDetails._id, category._id, category)
+						.updateStageCategory(this.stageDetails._id, categoryToEdit._id, category)
 						.subscribe(() => {
 							this.toastService.show(
 								this.translate.instant('settings.stages_builder.updated_successfully'),

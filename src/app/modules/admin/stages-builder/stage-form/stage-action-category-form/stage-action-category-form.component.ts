@@ -113,6 +113,7 @@ export class StageActionCategoryFormComponent implements OnInit, OnChanges {
 		this.form?.markAllAsTouched();
 		if (this.form?.valid) {
 			this.modal.close({
+				...this.categoryObject,
 				name: this.form.value.name,
 				selectedProjectLocation: this.selectedProjectLocation,
 				selectedCandidateNationality: this.selectedCandidateNationality,
