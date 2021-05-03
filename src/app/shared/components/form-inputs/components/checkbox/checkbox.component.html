@@ -1,14 +1,18 @@
 <div *ngIf="!fGroupName">
-	<div class="form-check form-switch" [formGroup]="form">
+	<div
+		[ngClass]="input.config?.isCheckboxButton ? 'btn-group btn-group-toggle' : 'form-check form-switch'"
+		[formGroup]="form"
+	>
 		<label
-			class="container-checkbox"
+			ngbButtonLabel
 			[ngClass]="[
 				form.controls[this.input.key].value ? 'checked' : '',
 				input.config?.isCard ? 'is-card lg light-shadow primary-radius' : '',
 				input.config?.icon || input.config?.withImage
 					? 'is-icon d-flex flex-column p-4 m-1 font-weight-bold text-capitalize'
 					: '',
-				input.config?.isSwitch ? 'switch-checkbox switch' : ''
+				input.config?.isSwitch ? 'switch-checkbox switch' : '',
+				input.config?.isCheckboxButton ? 'btn-primary' : 'container-checkbox'
 			]"
 		>
 			<span
@@ -30,6 +34,7 @@
 			</span>
 			<input
 				type="checkbox"
+				ngbButton
 				[formControlName]="input['key']"
 				[id]="input['key']"
 				[value]="input['value']"

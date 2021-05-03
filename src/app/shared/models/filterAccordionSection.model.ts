@@ -1,12 +1,13 @@
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
-
+import { Item } from './dropdown-values.model';
 export interface FilterAccordionSectionBasicChild {
 	name?: string;
 	id?: string;
 	key?: string;
 	type?: string;
 	title?: string;
+	value?: string;
 }
 export interface RangSlider {
 	isRange: boolean;
@@ -18,6 +19,7 @@ export type FilterAccordionSectionChild =
 	| FilterAccordionSection
 	| FilterAccordionSectionBasicChild
 	| TextBox
+	| TextBox
 	| Dropdown
 	| RangSlider;
 export interface FilterAccordionSection {
@@ -27,4 +29,108 @@ export interface FilterAccordionSection {
 	children: FilterAccordionSectionChild[];
 	itemLimit?: number;
 	isDateRange?: boolean;
+	showSearchBar?: boolean;
+}
+
+export interface Country {
+	_id: string;
+	count: number;
+	country: Item;
+}
+export interface City {
+	_id: string;
+	count: number;
+	city: Item;
+}
+
+export interface University {
+	_id: string[];
+	count: number;
+	university: Item;
+}
+
+export interface Sector {
+	_id: string;
+	count: number;
+	sector: Item;
+}
+export interface FunctionalArea {
+	_id: string;
+	count: number;
+	functional_area: Item;
+}
+
+export interface ExperienceLevel {
+	_id: string;
+	count: number;
+	experience_level: Item;
+}
+
+export interface Education {
+	_id: string;
+	count: number;
+	highest_education: Item;
+}
+
+export interface FieldsOfStudy {
+	_id: string[];
+	count: number;
+	field_of_study: Item;
+}
+
+export interface Language {
+	_id: string[];
+	count: number;
+	language: Item;
+}
+
+export interface Nationality {
+	_id: string;
+	count: number;
+	nationality: Item;
+}
+
+export interface VisaStatus {
+	_id: string;
+	count: number;
+	visa_status: Item;
+}
+
+export interface Gender {
+	_id: string;
+	count: number;
+	gender: Item;
+}
+
+export interface MaritalStatus {
+	_id: string;
+	count: number;
+	marital_status: Item;
+}
+export interface CurrentJobType {
+	_id: string;
+	count: number;
+	current_job_type: Item;
+}
+export interface TypeOfUser {
+	_id: string;
+	count: number;
+}
+
+export interface Filters {
+	countries: Country[];
+	cities: City[];
+	universities: University[];
+	sectors: Sector[];
+	functional_areas: FunctionalArea[];
+	experience_levels: ExperienceLevel[];
+	education: Education[];
+	fields_of_study: FieldsOfStudy[];
+	languages: Language[];
+	nationalities: Nationality[];
+	visa_statuses: VisaStatus[];
+	gender: Gender[];
+	marital_statuses: MaritalStatus[];
+	type_of_user: TypeOfUser[];
+	current_job_type: CurrentJobType[];
 }
