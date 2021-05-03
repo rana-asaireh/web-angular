@@ -279,7 +279,8 @@
 			"back": "Back",
 			"comments": "Comments",
 			"general_comments": "General Comments",
-			"evaluation_form_preview": "Evaluation Form Preview"
+			"evaluation_form_preview": "Evaluation Form Preview",
+			"submit": "Submit"
 		},
 		"org_structure": {
 			"select_type_of_org": "Select Type Of Organization",
@@ -540,7 +541,7 @@
 		"reference": "Reference Id:",
 		"summary": "Summary",
 		"tags": "#Tags",
-		"video_profile": "Video Profile",
+		"video_profile": "Profile Video",
 		"age": "age",
 		"view_certificate": "View certificate",
 		"view_cv": "View CV",
@@ -612,6 +613,7 @@
 		"selected_time_slot": "Selected time slot",
 		"upload_documents": "Upload Documents",
 		"files_uploaded_successfully": "Files uploaded successfully",
+        "no_profile_video_uploaded": "No Profile Video Uploaded",
         "accepted": "Accepted",
         "rejected": "Rejected",
         "shared_at": "Shared at",
@@ -986,7 +988,7 @@
 		"send": "Send",
 		"interview_details": "Interview Details",
 		"view_recording": "View Recording",
-		"interview_date_time": "Interview Data & Time",
+		"interview_date_time": "Interview Date & Time",
 		"duration": "Duration",
 		"interview_s": "Interviewer(S)",
 		"type": "Type",
@@ -1133,6 +1135,18 @@
 		"reject_application_confirmation_popup_header": "Reject application confirmation",
 		"reject_application_confirmation_popup_body": "Are you sure you want to reject this job application?",
 		"shared_profiles": "Shared profiles",
+		"interviewer": "Interviewer(s)",
+		"filter_by": "Filter By",
+		"all": "All",
+		"today": "Today",
+		"this_week": "This Week",
+		"completed": "Completed",
+		"fill_evaluation": "Fill Evaluation",
+		"min": "Min",
+		"in_number_of_days": "In {{days}} days",
+		"status": "Status",
+		"evaluation_submitted_successfully": "Evaluation submitted successfully",
+		"submit_evaluation_confirmation_body": "Are you sure you want to submit your evaluation?",
 		"interview_durations": "Interview Duration Required",
 		"no_shared_profiles": "You have no shared profiles",
         "project_name": "Project name",
@@ -1164,6 +1178,10 @@
         "show_profile": "Show profile",
         "details": "candidate details",
         "results": "Results",
-        "tags_success": "Tags has been added successfully"
+        "tags_success": "Tags has been added successfully",
+        "apply": "Apply candidate",
+        "select_job": "Select job",
+        "no_video_found": "no video was uploaded for this profile",
+        "candidate_added_to_job_successfully": "Candidate added to job successfully"
     }
 }

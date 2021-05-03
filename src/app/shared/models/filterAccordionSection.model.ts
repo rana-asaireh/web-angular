@@ -27,4 +27,5 @@ export interface FilterAccordionSection {
 	children: FilterAccordionSectionChild[];
 	itemLimit?: number;
 	isDateRange?: boolean;
+	hideSearchBar?: boolean;
 }

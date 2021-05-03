@@ -224,6 +224,9 @@ export const apiPaths = {
 			sharedJobApplications: environment.apiPath + '/job-applications/current-user/shared',
 			checklistWithDocumentAction: environment.apiPath + '/job-applications/{id}/stage-action',
 			generateJobOffer: environment.apiPath + '/job-offer/{id}',
+			shareOfferLetter: environment.apiPath + '/job-offer/{id}/send-for-approvers',
+			getApplicationOffers: environment.apiPath + '/job-offer/{id}',
+			submitEvaluation: `${environment.apiPath}/interviews/{id}/evaluation`,
 			shareOfferWithApprovers: environment.apiPath + '/job-offer/{id}/share-with-approvers',
 			shareOfferWithCandidate: environment.apiPath + '/job-offer/{id}/share-with-candidate',
 			getApplicationOffersHistory: environment.apiPath + '/job-offer/{id}/history',
@@ -283,6 +286,7 @@ export const apiPaths = {
 	},
 	candidate_search: {
 		get: `${environment.apiPath}/candidate-search`,
+		apply: `${environment.apiPath}/candidate-search/apply`,
 	},
 	timezones: `${environment.apiPath}/timezones`,
 };
