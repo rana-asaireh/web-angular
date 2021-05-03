@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { apiPaths } from '@shared/api-paths';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
+import { StatisticsItem } from '@shared/models/my-jobs-statistics.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -54,5 +55,13 @@ export class JobsService {
 					return res;
 				}),
 			);
+	}
+
+	getMyJobsStatistics(): Observable<StatisticsItem[]> {
+		return this.http.get(apiPaths.jobSeeker.myJobsStatistics).pipe(
+			map((data: any) => {
+				return data as StatisticsItem[];
+			}),
+		);
 	}
 }

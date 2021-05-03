@@ -28,8 +28,8 @@
 		<hyr-form-input
 			[input]="documentInput"
 			[form]="form"
-			(fileUpdated)="fileUpdated.emit()"
-			(fileRemoved)="fileRemoved.emit()"
+			(fileUpdated)="fileUpdated.emit($event)"
+			(fileRemoved)="fileRemoved.emit($event)"
 		></hyr-form-input>
 		<span class="mx-2"> {{ document.name }} </span>
 	</div>
