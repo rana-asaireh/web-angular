@@ -80,7 +80,9 @@
 				<div
 					class="primary-radius primary-border d-flex flex-column align-items-center justify-content-center bg-white p-3 mx-md-1"
 				>
-					<h6 class="fs-14">{{ currency }} {{ profile?.expected_monthly_salary }} / Month</h6>
+					<h6 class="fs-14">
+						{{ currency }} {{ profile?.expected_monthly_salary }} / {{ 'others.month' | translate }}
+					</h6>
 					<span class="fs-13 opacity-3">{{ 'talent_acquisition.salary_expectations' | translate }}</span>
 				</div>
 			</div>
