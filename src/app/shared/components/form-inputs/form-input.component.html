@@ -103,7 +103,13 @@
 		>
 		</hyr-file-upload>
 
-		<hyr-phone-input *ngSwitchCase="'phone-input'" [input]="input" [form]="form"> </hyr-phone-input>
+		<hyr-phone-input
+			*ngSwitchCase="'phone-input'"
+			[input]="input"
+			[form]="form"
+			(inputUpdated)="phoneInputUpdated($event)"
+		>
+		</hyr-phone-input>
 	</div>
 
 	<!--Validation messages-->
