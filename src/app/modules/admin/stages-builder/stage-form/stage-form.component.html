@@ -50,7 +50,7 @@
 				</div>
 			</div>
 		</div>
-		<div class="border-top mt-3">
+		<div class="border-top mt-3" *ngIf="selectedAction && selectedAction.name === ACTIONS.CHECKLIST_WITH_UPLOAD">
 			<div *ngFor="let category of categories; let i = index" class="mt-3 col-12 col-md-6">
 				<div class="d-flex justify-content-between">
 					<h3>

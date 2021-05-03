@@ -1,8 +1,21 @@
+export interface StagesList {
+	docs: Stage[];
+	hasNextPage: boolean;
+	hasPrevPage: boolean;
+	limit: number;
+	page: number;
+	pagingCounter: number;
+	totalDocs: number;
+	totalPages: number;
+}
 export interface Stage {
 	_id: string;
 	fixed: boolean;
-	actions: string[];
-	action_categories: ActionCategory[];
+	actions: {
+		name: string;
+		_id: string;
+	}[];
+	action_categories?: ActionCategory[];
 	skippable: boolean;
 	deletable: boolean;
 	applications_count: number;
@@ -56,7 +69,7 @@ export interface ActionCategory {
 	name: string;
 	project_location: string;
 	candidate_nationality: string;
-	check_list: CheckListItem[];
+	check_list?: CheckListItem[];
 	stage: string;
 	__v: number;
 	createdAt: Date;

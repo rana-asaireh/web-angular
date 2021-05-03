@@ -5,7 +5,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ADMIN_ROLES, getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
-import { Stage } from '@shared/models/stages.model';
+import { Stage, StagesList } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 // import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -18,7 +18,7 @@ import { StagesBuilderService } from '../stages-builder.service';
 	styleUrls: ['./stages-builder-list.component.scss'],
 })
 export class StagesBuilderListComponent implements OnInit {
-	list: Stage[] = [];
+	list: StagesList | null = null;
 	canCreate = false;
 	canUpdate = false;
 	canDelete = false;
@@ -67,9 +67,9 @@ export class StagesBuilderListComponent implements OnInit {
 				sortBy: 'order:asc',
 			})
 			.subscribe(
-				(res: Stage[]) => {
+				(res: StagesList) => {
 					this.list = res;
-					// this.setPagination(res.page, res.totalDocs, res.limit);
+					this.setPagination(res.page, res.totalDocs, res.limit);
 				},
 				() => {},
 				() => {},
@@ -116,9 +116,10 @@ export class StagesBuilderListComponent implements OnInit {
 			if (list[index]) {
 				const item = list[index];
 				const objectToSave = {
-					...item,
-					name: item.name,
-					order: index,
+					stage: {
+						...item,
+						order: index,
+					},
 				};
 				this.stagesBuilderService.updateStage(item._id, objectToSave).subscribe(() => {});
 			}

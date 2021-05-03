@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
 import { FilterOptions } from '@shared/models/dropdown-values.model';
-import { Stage, UpdateStageRequest } from '@shared/models/stages.model';
+import { Stage, StagesList, UpdateStageRequest } from '@shared/models/stages.model';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -11,8 +11,8 @@ import { Observable } from 'rxjs';
 export class StagesBuilderService {
 	constructor(private http: HttpClient) {}
 
-	getList(options: FilterOptions): Observable<Stage[]> {
-		return this.http.get<Stage[]>(
+	getList(options: FilterOptions): Observable<StagesList> {
+		return this.http.get<StagesList>(
 			`${apiPaths.admin.stagesBuilder.stagesList}?page=${options?.page || '1'}
 			${options.name ? '&name=' + encodeURIComponent(options.name) : ''}
 			${options.status ? '&status=' + encodeURIComponent(options.status) : ''}
