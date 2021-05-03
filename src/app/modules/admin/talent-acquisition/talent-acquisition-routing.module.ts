@@ -1,3 +1,4 @@
+import { FoldersDetailsComponent } from './folders/folders-details/folders-details.component';
 import { ApplicationPageComponent } from './application-page/application-page.component';
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
@@ -12,6 +13,7 @@ import { CandidateSearchGuard } from './candidate-search/guards/candidate-search
 const routes: Routes = [
 	{ path: 'suggested-candidates/:jobId', component: SuggestedCandidatesComponent },
 	{ path: 'folders', component: FoldersComponent, canActivate: [FoldersListGuard] },
+	{ path: 'folders/:id', component: FoldersDetailsComponent, canActivate: [FoldersListGuard] },
 	{ path: 'applicant-analysis/:jobId', component: ApplicantAnalysisComponent },
 	{ path: 'application/:jobId', canActivate: [AccessGuard], component: StagesComponent },
 	{

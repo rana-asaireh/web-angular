@@ -195,6 +195,7 @@ export const apiPaths = {
 		talentAcquisition: {
 			stagesList: `${environment.apiPath}/application-stages`,
 			foldersList: `${environment.apiPath}/folders`,
+			foldersJobseekers: `${environment.apiPath}/folders/{id}/jobseekers`,
 			createFolder: `${environment.apiPath}/folders`,
 			deleteFolder: `${environment.apiPath}/folders/{id}`,
 			updateFolder: `${environment.apiPath}/folders/{id}`,
