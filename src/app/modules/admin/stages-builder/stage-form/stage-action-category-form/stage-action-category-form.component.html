@@ -37,7 +37,15 @@
 				label="settings.stages_builder.cancel"
 			>
 			</hyr-button>
-			<hyr-button classes="btn-primary" (clicked)="closePopup()" label="settings.stages_builder.add_new_category">
+			<hyr-button
+				classes="btn-primary"
+				(clicked)="closePopup()"
+				[label]="
+					categoryObject._id
+						? 'settings.stages_builder.edit_category'
+						: 'settings.stages_builder.add_new_category'
+				"
+			>
 			</hyr-button>
 		</div>
 	</div>

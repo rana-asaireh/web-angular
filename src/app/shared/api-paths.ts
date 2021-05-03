@@ -242,8 +242,16 @@ export const apiPaths = {
 			stagesList: `${environment.apiPath}/application-stages`,
 			stagesDetails: `${environment.apiPath}/application-stages/{id}`,
 			create: environment.apiPath + '/application-stages/',
+			createCategory: environment.apiPath + '/application-stages/{id}/category',
+			createCategoryItem: environment.apiPath + '/application-stages/{id}/category/{categoryId}/category-item',
 			update: environment.apiPath + '/application-stages/{id}',
+			updateCategory: environment.apiPath + '/application-stages/{id}/category/{categoryId}',
+			updateCategoryItem:
+				environment.apiPath + '/application-stages/{id}/category/{categoryId}/category-item/{itemId}',
 			delete: environment.apiPath + '/application-stages/{id}',
+			deleteCategory: environment.apiPath + '/application-stages/{id}/category/{categoryId}',
+			deleteCategoryItem:
+				environment.apiPath + '/application-stages/{id}/category/{categoryId}/category-item/{itemId}',
 			getActions: environment.apiPath + '/application-stages/actions',
 		},
 	},

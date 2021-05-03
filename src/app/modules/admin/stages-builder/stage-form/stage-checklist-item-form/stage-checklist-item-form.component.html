@@ -6,7 +6,7 @@
 	</div>
 	<div class="p-4">
 		<div class="row" *ngIf="form">
-			<div class="col-12 col-md-3">
+			<div class="col-12 col-md-6">
 				<hyr-form-input [input]="name" [form]="form"></hyr-form-input>
 			</div>
 			<hyr-form-input
@@ -15,31 +15,23 @@
 				(checkboxUpdated)="documentUploadUpdated($event)"
 				class="col-auto"
 			></hyr-form-input>
-			<hyr-form-input
-				[input]="twoWayUpload"
-				[form]="form"
-				class="col-auto"
-				*ngIf="form.value.document"
-			></hyr-form-input>
-			<div class="col-12 col-md-3" *ngIf="form.value.document">
-				<div class="d-flex flex-column">
-					<label>{{ 'settings.stages_builder.in_charge' | translate }}</label>
-					<div class="d-flex justify-content-between mt-3">
-						<hyr-form-input
-							[input]="uploadFromRecruiter"
-							[form]="form"
-							(checkboxUpdated)="inChargeCheckBoxUpdated()"
-						></hyr-form-input>
-						<hyr-form-input
-							[input]="uploadFromAgency"
-							[form]="form"
-							(checkboxUpdated)="inChargeCheckBoxUpdated()"
-						></hyr-form-input>
-						<hyr-form-input
-							[input]="uploadFromCandidate"
-							[form]="form"
-							(checkboxUpdated)="inChargeCheckBoxUpdated()"
-						></hyr-form-input>
+			<div class="col-12">
+				<div class="row">
+					<hyr-form-input
+						[input]="twoWayUpload"
+						[form]="form"
+						class="col-auto"
+						*ngIf="form.value.document"
+					></hyr-form-input>
+					<div class="col-12 col-md-6" *ngIf="form.value.document">
+						<div class="d-flex flex-column">
+							<label class="mt-2">{{ 'settings.stages_builder.in_charge' | translate }}</label>
+							<div class="d-flex justify-content-between">
+								<hyr-form-input [input]="uploadFromRecruiter" [form]="form"></hyr-form-input>
+								<hyr-form-input [input]="uploadFromAgency" [form]="form"></hyr-form-input>
+								<hyr-form-input [input]="uploadFromCandidate" [form]="form"></hyr-form-input>
+							</div>
+						</div>
 					</div>
 				</div>
 			</div>
@@ -51,7 +43,15 @@
 				label="settings.stages_builder.cancel"
 			>
 			</hyr-button>
-			<hyr-button classes="btn-primary" (clicked)="closePopup()" label="settings.stages_builder.add_new_category">
+			<hyr-button
+				classes="btn-primary"
+				(clicked)="closePopup()"
+				[label]="
+					itemObject && itemObject._id
+						? 'settings.stages_builder.edit_category'
+						: 'settings.stages_builder.add_new_category'
+				"
+			>
 			</hyr-button>
 		</div>
 	</div>

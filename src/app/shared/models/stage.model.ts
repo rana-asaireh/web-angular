@@ -8,4 +8,5 @@ export interface Stage {
 	final_stage?: boolean;
 	total_job_applications?: number;
 	actions?: Action[];
+	action_categories?: any[];
 }

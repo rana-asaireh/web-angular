@@ -2,8 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
 import { FilterOptions } from '@shared/models/dropdown-values.model';
-import { Stage } from '@shared/models/stage.model';
-import { StagesList, UpdateStageRequest } from '@shared/models/stages.model';
+import { Stage, UpdateStageRequest } from '@shared/models/stages.model';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -12,8 +11,8 @@ import { Observable } from 'rxjs';
 export class StagesBuilderService {
 	constructor(private http: HttpClient) {}
 
-	getList(options: FilterOptions): Observable<StagesList> {
-		return this.http.get<StagesList>(
+	getList(options: FilterOptions): Observable<Stage[]> {
+		return this.http.get<Stage[]>(
 			`${apiPaths.admin.stagesBuilder.stagesList}?page=${options?.page || '1'}
 			${options.name ? '&name=' + encodeURIComponent(options.name) : ''}
 			${options.status ? '&status=' + encodeURIComponent(options.status) : ''}
@@ -30,16 +29,67 @@ export class StagesBuilderService {
 			...body,
 		});
 	}
+	createStageCategory(id: string, body: any): Observable<any> {
+		return this.http.post(`${apiPaths.admin.stagesBuilder.createCategory.replace('{id}', id)}`, {
+			...body,
+		});
+	}
+	createStageCategoryItem(id: string, categoryId: string, body: any): Observable<any> {
+		return this.http.post(
+			`${apiPaths.admin.stagesBuilder.createCategoryItem
+				.replace('{id}', id)
+				.replace('{categoryId}', categoryId)}`,
+			{
+				...body,
+			},
+		);
+	}
 	updateStage(id: string, body: UpdateStageRequest): Observable<any> {
 		const saveObject = {
 			...body,
 		};
 		return this.http.put(`${apiPaths.admin.stagesBuilder.update.replace('{id}', id)}`, saveObject);
 	}
+	updateStageCategory(id: string, categoryId: string, body: UpdateStageRequest): Observable<any> {
+		const saveObject = {
+			...body,
+		};
+		return this.http.put(
+			`${apiPaths.admin.stagesBuilder.updateCategory.replace('{id}', id).replace('categoryId', categoryId)}`,
+			saveObject,
+		);
+	}
+	updateStageCategoryItem(id: string, categoryId: string, itemId: string, body: UpdateStageRequest): Observable<any> {
+		const saveObject = {
+			...body,
+		};
+		return this.http.put(
+			`${apiPaths.admin.stagesBuilder.updateCategoryItem
+				.replace('{id}', id)
+				.replace('categoryId', categoryId)
+				.replace('itemId', itemId)}`,
+			saveObject,
+		);
+	}
 
 	deleteStage(id: string, restore?: boolean): Observable<any> {
 		return this.http.delete(
 			`${apiPaths.admin.stagesBuilder.delete.replace('{id}', id)}${restore ? '&_restore' + restore : ''}`,
+		);
+	}
+	deleteStageCategory(stageId: string, categoryId: string): Observable<any> {
+		return this.http.delete(
+			`${apiPaths.admin.stagesBuilder.deleteCategory
+				.replace('{id}', stageId)
+				.replace('{categoryId}', categoryId)}`,
+		);
+	}
+	deleteStageCategoryItem(stageId: string, categoryId: string, itemId: string): Observable<any> {
+		return this.http.delete(
+			`${apiPaths.admin.stagesBuilder.deleteCategory
+				.replace('{id}', stageId)
+				.replace('{categoryId}', categoryId)
+				.replace('{itemId}', itemId)}`,
 		);
 	}
 

@@ -1,12 +1,20 @@
-// TODO: set the right type
-export interface StagesList {
-	[key: string]: any;
-}
-
 export interface Stage {
-	[key: string]: any;
+	_id: string;
+	fixed: boolean;
+	actions: string[];
+	action_categories: ActionCategory[];
+	skippable: boolean;
+	deletable: boolean;
+	applications_count: number;
+	deleted: boolean;
+	name: string;
+	final_stage: boolean;
+	order: number;
+	createdAt: Date;
+	updatedAt: Date;
+	__v: number;
+	count: number;
 }
-
 export interface StageActionList {
 	_id: string;
 	name: string;
@@ -31,4 +39,26 @@ export interface UpdateStageRequest {
 		action: string;
 		order: number;
 	};
+}
+
+export interface CheckListItem {
+	incharge: string[];
+	_id: string;
+	name: string;
+	document: boolean;
+	two_way_upload: boolean;
+	details: any[];
+	deleted?: boolean;
+}
+
+export interface ActionCategory {
+	_id: string;
+	name: string;
+	project_location: string;
+	candidate_nationality: string;
+	check_list: CheckListItem[];
+	stage: string;
+	__v: number;
+	createdAt: Date;
+	updatedAt: Date;
 }

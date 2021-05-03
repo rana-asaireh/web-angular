@@ -19,7 +19,7 @@
 			</hyr-button>
 		</div>
 	</div>
-	<div class="p-4" *ngIf="list && list.docs && list.docs.length">
+	<div class="p-4" *ngIf="list && list && list.length">
 		<div class="row justify-content-between">
 			<div class="col-6">
 				<div
@@ -27,16 +27,16 @@
 					[dndDropzone]
 					[dndHorizontal]="false"
 					dndEffectAllowed="move"
-					(dndDrop)="onDrop($event, list.docs)"
+					(dndDrop)="onDrop($event, list)"
 				>
 					<div dndPlaceholderRef class="dnd-placeholder bg-body w-100"></div>
 					<div
 						class="d-flex align-items-center w-100"
-						*ngFor="let item of list.docs; index as i"
+						*ngFor="let item of list; index as i"
 						dndEffectAllowed="move"
 						[dndDraggable]="item"
-						(dndMoved)="onDragged(item, list.docs, 'move')"
-						(dndCanceled)="onDragged(item, list.docs, 'none')"
+						(dndMoved)="onDragged(item, list, 'move')"
+						(dndCanceled)="onDragged(item, list, 'none')"
 					>
 						<span>{{ i + 1 }}</span>
 						<span class="material-icons mx-1 cursor-move"> drag_indicator </span>
@@ -61,7 +61,7 @@
 				</span>
 			</div>
 		</div>
-		<hyr-pagination
+		<!-- <hyr-pagination
 			*ngIf="list.docs && list.totalDocs"
 			(valueChange)="changePage($event)"
 			[page]="pagination.page"
@@ -69,6 +69,6 @@
 			[pageSize]="pagination.pageSize"
 			class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
 			[maxSize]="5"
-		></hyr-pagination>
+		></hyr-pagination> -->
 	</div>
 </div>

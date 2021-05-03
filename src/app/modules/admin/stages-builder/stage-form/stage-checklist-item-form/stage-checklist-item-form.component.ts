@@ -1,18 +1,19 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { CheckListItem } from '@shared/models/stages.model';
 
 @Component({
 	selector: 'hyr-stage-checklist-item-form',
 	templateUrl: './stage-checklist-item-form.component.html',
 	styleUrls: ['./stage-checklist-item-form.component.scss'],
 })
-export class StageChecklistItemFormComponent implements OnInit {
-	@Input() categoryObject: any = {};
+export class StageChecklistItemFormComponent implements OnInit, OnChanges {
+	@Input() itemObject: CheckListItem | null = null;
 	form: FormGroup | null = null;
 	name: InputBase<string> = new TextBox({
 		key: 'name',
@@ -26,9 +27,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 		key: 'document',
 		label: 'settings.stages_builder.document_upload',
 		placeholder: '',
-		validation: {
-			required: true,
-		},
 		config: {
 			hideTopLabel: true,
 		},
@@ -45,9 +43,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 		key: 'uploadFromRecruiter',
 		label: 'settings.stages_builder.recruiter',
 		placeholder: '',
-		validation: {
-			required: true,
-		},
 		config: {
 			hideTopLabel: true,
 		},
@@ -56,9 +51,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 		key: 'uploadFromAgency',
 		label: 'settings.stages_builder.agency',
 		placeholder: '',
-		validation: {
-			required: true,
-		},
 		config: {
 			hideTopLabel: true,
 		},
@@ -67,9 +59,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 		key: 'uploadFromCandidate',
 		label: 'settings.stages_builder.candidate',
 		placeholder: '',
-		validation: {
-			required: true,
-		},
 		config: {
 			hideTopLabel: true,
 		},
@@ -78,10 +67,46 @@ export class StageChecklistItemFormComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.buildForm();
+		Promise.resolve().then(() => {
+			if (this.itemObject) {
+				this.form?.patchValue({
+					name: this.itemObject.name,
+					document: this.itemObject.document,
+					two_way_upload: this.itemObject.two_way_upload,
+					uploadFromRecruiter: !!this.itemObject.incharge.find(inCharge => inCharge.includes('Recruiter')),
+					uploadFromAgency: !!this.itemObject.incharge.find(inCharge => inCharge.includes('Agency')),
+					uploadFromCandidate: !!this.itemObject.incharge.find(inCharge => inCharge.includes('Candidate')),
+				});
+			}
+		});
+	}
+
+	ngOnChanges(simpleChanges: SimpleChanges): void {
+		if (this.itemObject && simpleChanges.itemObject?.currentValue) {
+			this.form?.patchValue({
+				name: this.itemObject.name,
+				document: this.itemObject.document,
+				two_way_upload: this.itemObject.two_way_upload,
+				uploadFromRecruiter: !!this.itemObject.incharge?.find(inCharge => inCharge.includes('Recruiter')),
+				uploadFromAgency: !!this.itemObject.incharge?.find(inCharge => inCharge.includes('Agency')),
+				uploadFromCandidate: !!this.itemObject.incharge?.find(inCharge => inCharge.includes('Candidate')),
+			});
+		}
 	}
 
 	buildForm(): void {
-		this.form = this.inputsGeneratorService.generateFormGroup([this.name, this.documentUpload]);
+		if (this.itemObject?.document) {
+			this.form = this.inputsGeneratorService.generateFormGroup([
+				this.name,
+				this.documentUpload,
+				this.twoWayUpload,
+				this.uploadFromRecruiter,
+				this.uploadFromAgency,
+				this.uploadFromCandidate,
+			]);
+		} else {
+			this.form = this.inputsGeneratorService.generateFormGroup([this.name, this.documentUpload]);
+		}
 	}
 
 	documentUploadUpdated($event: any): void {
@@ -110,7 +135,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		}
 	}
 
-	inChargeCheckBoxUpdated(): void {
+	/* inChargeCheckBoxUpdated(): void {
 		const formValue = this.form?.value;
 		if (formValue[this.uploadFromRecruiter.key] && formValue[this.uploadFromAgency.key]) {
 			this.form?.get(this.uploadFromCandidate.key)?.disable();
@@ -124,7 +149,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			this.form?.get(this.uploadFromRecruiter.key)?.enable();
 		}
 	}
-
+ */
 	closePopup(): void {
 		this.form?.markAllAsTouched();
 		if (this.form?.valid) {

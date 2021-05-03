@@ -458,7 +458,9 @@
 			"are_you_sure_you_want_to_delete": "Are you sure you want to delete?",
 			"are_you_sure_you_want_to_restore": "Are you sure you want to restore?",
 			"restored_successfully": "Deleted Successfully",
-			"deleted_successfully": "Deleted Successfully"
+			"deleted_successfully": "Deleted Successfully",
+			"category_deleted_successfully": "Category deleted successfully",
+			"category_item_deleted_successfully": "Category item deleted successfully"
 		}
 	},
 	"job_seeker": {
