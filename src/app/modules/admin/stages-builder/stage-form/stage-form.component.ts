@@ -35,12 +35,9 @@ export class StageFormComponent implements OnInit {
 		},
 	});
 	canBeSkipped: InputBase<boolean> = new Checkbox({
-		key: 'canBeSkipped',
+		key: 'skippable',
 		label: 'settings.stages_builder.can_be_skipped',
 		placeholder: '',
-		validation: {
-			required: true,
-		},
 		config: {
 			hideTopLabel: true,
 		},
@@ -52,12 +49,9 @@ export class StageFormComponent implements OnInit {
 		validation: { required: true },
 	});
 	finalStage: InputBase<boolean> = new Checkbox({
-		key: 'finalStage',
+		key: 'final_stage',
 		label: 'settings.stages_builder.final_stage',
 		placeholder: '',
-		validation: {
-			required: true,
-		},
 		config: {
 			hideTopLabel: true,
 		},
@@ -88,16 +82,17 @@ export class StageFormComponent implements OnInit {
 		this.route.paramMap.subscribe(params => {
 			this.id = params.get('id') || '';
 			// load stage data
+
 			combineLatest([this.loadStageInfo(this.id), this.loadActions()]).subscribe(([stageDetails, actions]) => {
 				this.associatedActionsList = actions;
 				this.associatedAction.options?.splice(
 					0,
 					this.associatedAction.options.length,
-					...actions.map((action: StageAction, index: number) => {
+					...actions.map((item: StageAction, index: number) => {
 						return {
-							id: index,
-							value: action.name,
-							key: action._id,
+							id: index + 1,
+							value: item.name,
+							key: item._id,
 						};
 					}),
 				);
@@ -131,29 +126,22 @@ export class StageFormComponent implements OnInit {
 	}
 
 	createStage(): void {
-		this.form?.markAsDirty();
+		this.form?.markAllAsTouched();
 		if (this.form?.valid) {
 			const payload = {
 				stage: {
 					name: this.form.value.name,
-					skippable: this.form.value.canBeSkipped,
-					final_stage: this.form.value.finalStage,
+					skippable: !!this.form.value.skippable,
+					final_stage: !!this.form.value.final_stage,
 					action: this.form.value.associatedAccess,
 					order: 3,
 				},
 				categories: this.categories.map(category => {
 					return {
 						name: category.name,
-						project_location: category.selectedProjectLocation?.id,
-						candidate_nationality: category.selectedCandidateNationality?.id,
-						check_list: category.check_list.map((checkListItem: any) => {
-							return {
-								name: checkListItem.name,
-								document: checkListItem.documentUpload,
-								two_way_upload: checkListItem.twoWayUpload,
-								incharge: this.getInCharge(checkListItem),
-							};
-						}),
+						project_location: category.selectedProjectLocation?.key,
+						candidate_nationality: category.selectedCandidateNationality?.key,
+						check_list: category.check_list,
 					};
 				}),
 			};
@@ -171,20 +159,6 @@ export class StageFormComponent implements OnInit {
 				},
 			);
 		}
-	}
-
-	getInCharge(checkListItem: any): string[] {
-		const inCharge = [];
-		if (checkListItem.uploadFromRecruiter) {
-			inCharge.push('Recruiter');
-		}
-		if (checkListItem.uploadFromAgency) {
-			inCharge.push('Agency');
-		}
-		if (checkListItem.uploadFromCandidate) {
-			inCharge.push('Candidate');
-		}
-		return inCharge;
 	}
 
 	associatedActionDropdownChanged(event: any): void {

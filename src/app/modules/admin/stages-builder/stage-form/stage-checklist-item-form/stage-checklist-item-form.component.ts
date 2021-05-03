@@ -16,14 +16,14 @@ export class StageChecklistItemFormComponent implements OnInit {
 	form: FormGroup | null = null;
 	name: InputBase<string> = new TextBox({
 		key: 'name',
-		label: 'settings.stages_builder.category_name',
-		placeholder: 'settings.stages_builder.enter_category_name',
+		label: 'settings.stages_builder.item_name',
+		placeholder: 'settings.stages_builder.enter_item_name',
 		validation: {
 			required: true,
 		},
 	});
 	documentUpload: InputBase<boolean> = new Checkbox({
-		key: 'documentUpload',
+		key: 'document',
 		label: 'settings.stages_builder.document_upload',
 		placeholder: '',
 		validation: {
@@ -34,7 +34,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		},
 	});
 	twoWayUpload: InputBase<boolean> = new Checkbox({
-		key: 'twoWayUpload',
+		key: 'two_way_upload',
 		label: 'settings.stages_builder.two_way_upload',
 		placeholder: '',
 		config: {
@@ -42,7 +42,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		},
 	});
 	uploadFromRecruiter: InputBase<boolean> = new Checkbox({
-		key: 'twoWayUpload',
+		key: 'uploadFromRecruiter',
 		label: 'settings.stages_builder.recruiter',
 		placeholder: '',
 		validation: {
@@ -53,7 +53,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		},
 	});
 	uploadFromAgency: InputBase<boolean> = new Checkbox({
-		key: 'twoWayUpload',
+		key: 'uploadFromAgency',
 		label: 'settings.stages_builder.agency',
 		placeholder: '',
 		validation: {
@@ -64,7 +64,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		},
 	});
 	uploadFromCandidate: InputBase<boolean> = new Checkbox({
-		key: 'twoWayUpload',
+		key: 'uploadFromCandidate',
 		label: 'settings.stages_builder.candidate',
 		placeholder: '',
 		validation: {
@@ -110,17 +110,44 @@ export class StageChecklistItemFormComponent implements OnInit {
 		}
 	}
 
+	inChargeCheckBoxUpdated(): void {
+		const formValue = this.form?.value;
+		if (formValue[this.uploadFromRecruiter.key] && formValue[this.uploadFromAgency.key]) {
+			this.form?.get(this.uploadFromCandidate.key)?.disable();
+		} else if (formValue[this.uploadFromRecruiter.key] && formValue[this.uploadFromCandidate.key]) {
+			this.form?.get(this.uploadFromAgency.key)?.disable();
+		} else if (formValue[this.uploadFromAgency.key] && formValue[this.uploadFromCandidate.key]) {
+			this.form?.get(this.uploadFromRecruiter.key)?.disable();
+		} else {
+			this.form?.get(this.uploadFromCandidate.key)?.enable();
+			this.form?.get(this.uploadFromAgency.key)?.enable();
+			this.form?.get(this.uploadFromRecruiter.key)?.enable();
+		}
+	}
+
 	closePopup(): void {
 		this.form?.markAllAsTouched();
 		if (this.form?.valid) {
 			this.modal.close({
 				name: this.form.value.name,
-				documentUpload: this.form.value.twoWayUpload,
-				twoWayUpload: this.form.value.twoWayUpload,
-				uploadFromRecruiter: this.form.value.uploadFromRecruiter,
-				uploadFromAgency: this.form.value.uploadFromAgency,
-				uploadFromCandidate: this.form.value.uploadFromCandidate,
+				document: !!this.form.value.document,
+				two_way_upload: !!this.form.value.two_way_upload,
+				incharge: this.getInCharge(this.form.value),
 			});
 		}
+	}
+
+	getInCharge(checkListItem: any): string[] {
+		const inCharge = [];
+		if (checkListItem.uploadFromRecruiter) {
+			inCharge.push('Recruiter');
+		}
+		if (checkListItem.uploadFromAgency) {
+			inCharge.push('Agency');
+		}
+		if (checkListItem.uploadFromCandidate) {
+			inCharge.push('Candidate');
+		}
+		return inCharge;
 	}
 }

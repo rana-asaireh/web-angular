@@ -12,8 +12,8 @@
 		<div class="row">
 			<div class="col-12 col-md-6">
 				<div class="row">
-					<hyr-form-input [input]="name" [form]="form" class="col-12 col-md-6"></hyr-form-input>
-					<hyr-form-input [input]="canBeSkipped" [form]="form" class="col-12 col-md-6"></hyr-form-input>
+					<hyr-form-input [input]="name" [form]="form" class="col-12 col-md-4"></hyr-form-input>
+					<hyr-form-input [input]="canBeSkipped" [form]="form" class="col-auto"></hyr-form-input>
 				</div>
 				<div class="row mt-4">
 					<hyr-form-input
@@ -22,7 +22,7 @@
 						class="col-12 col-md-4"
 						(dropdownChanged)="associatedActionDropdownChanged($event)"
 					></hyr-form-input>
-					<hyr-form-input [input]="finalStage" [form]="form" class="col-12 col-md-4"></hyr-form-input>
+					<hyr-form-input [input]="finalStage" [form]="form" class="col-auto"></hyr-form-input>
 					<div class="col-12 col-md-4">
 						<hyr-button
 							*ngIf="selectedAction && selectedAction.name === ACTIONS.CHECKLIST_WITH_UPLOAD"
