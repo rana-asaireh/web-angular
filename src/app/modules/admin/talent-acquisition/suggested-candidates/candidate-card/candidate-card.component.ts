@@ -20,7 +20,7 @@ export class CandidateCardComponent implements OnInit {
 	DEFAULT_USER_LOGO_CLASS = DEFAULT_USER_LOGO_CLASS;
 	selectApplicant = new Checkbox({
 		key: 'selectApplicant',
-		label: 'talent_acquisition.select',
+		label: '',
 		value: false,
 		config: {
 			hideTopLabel: true,
