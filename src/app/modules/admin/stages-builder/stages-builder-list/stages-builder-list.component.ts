@@ -123,25 +123,25 @@ export class StagesBuilderListComponent implements OnInit {
 					name: item.name,
 					order: index,
 				};
-				this.stagesBuilderService.updateItem(item._id, objectToSave).subscribe(() => {});
+				this.stagesBuilderService.updateStage(item._id, objectToSave).subscribe(() => {});
 			}
 		}
 	}
 
 	onDelete(item: Stage): void {
 		this.openDeleteConfirmation(
-			item.deleted ? this.translate.instant('Delete') : this.translate.instant('Restore'),
+			item.deleted ? this.translate.instant('Restore') : this.translate.instant('Delete'),
 			item.deleted
-				? this.translate.instant('settings.stages_builder.are_you_sure_you_want_to_delete')
-				: this.translate.instant('settings.stages_builder.are_you_sure_you_want_to_restore'),
+				? this.translate.instant('settings.stages_builder.are_you_sure_you_want_to_restore')
+				: this.translate.instant('settings.stages_builder.are_you_sure_you_want_to_delete'),
 		).result.then(
 			() => {
-				this.stagesBuilderService.deleteItem(item._id).subscribe(
+				this.stagesBuilderService.deleteStage(item._id).subscribe(
 					() => {
 						this.toastService.show(
 							item.deleted
-								? this.translate.instant('settings.stages_builder.deleted_successfully')
-								: this.translate.instant('settings.stages_builder.restored_successfully'),
+								? this.translate.instant('settings.stages_builder.restored_successfully')
+								: this.translate.instant('settings.stages_builder.deleted_successfully'),
 							{
 								classname: 'bg-success text-light',
 								delay: TOAST_DEFAULT_DELAY,

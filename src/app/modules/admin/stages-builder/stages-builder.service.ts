@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
 import { FilterOptions } from '@shared/models/dropdown-values.model';
 import { Stage } from '@shared/models/stage.model';
-import { StagesList } from '@shared/models/stages.model';
+import { StagesList, UpdateStageRequest } from '@shared/models/stages.model';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -30,15 +30,17 @@ export class StagesBuilderService {
 			...body,
 		});
 	}
-	updateItem(id: string, item: Stage): Observable<any> {
+	updateStage(id: string, body: UpdateStageRequest): Observable<any> {
 		const saveObject = {
-			...item,
+			...body,
 		};
 		return this.http.put(`${apiPaths.admin.stagesBuilder.update.replace('{id}', id)}`, saveObject);
 	}
 
-	deleteItem(id: string, restore?: boolean): Observable<any> {
-		return this.http.delete(`${apiPaths.admin.stagesBuilder.delete.replace('{id}', id)}&_restore=${restore}`);
+	deleteStage(id: string, restore?: boolean): Observable<any> {
+		return this.http.delete(
+			`${apiPaths.admin.stagesBuilder.delete.replace('{id}', id)}${restore ? '&_restore' + restore : ''}`,
+		);
 	}
 
 	loadActions(): Observable<any> {

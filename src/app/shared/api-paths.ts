@@ -243,7 +243,7 @@ export const apiPaths = {
 			stagesDetails: `${environment.apiPath}/application-stages/{id}`,
 			create: environment.apiPath + '/application-stages/',
 			update: environment.apiPath + '/application-stages/{id}',
-			delete: environment.apiPath + '/stages-list/',
+			delete: environment.apiPath + '/application-stages/{id}',
 			getActions: environment.apiPath + '/application-stages/actions',
 		},
 	},

@@ -43,7 +43,7 @@ export class StageFormComponent implements OnInit {
 		},
 	});
 	associatedAction: InputBase<string> = new Dropdown({
-		key: 'associatedAccess',
+		key: 'action',
 		label: 'settings.stages_builder.associated_access',
 		options: [],
 		validation: { required: true },
@@ -98,6 +98,7 @@ export class StageFormComponent implements OnInit {
 				);
 				this.form?.patchValue({
 					name: stageDetails.name,
+					action: stageDetails.actions ? stageDetails.actions[0] : '',
 				});
 			});
 		});
@@ -133,7 +134,7 @@ export class StageFormComponent implements OnInit {
 					name: this.form.value.name,
 					skippable: !!this.form.value.skippable,
 					final_stage: !!this.form.value.final_stage,
-					action: this.form.value.associatedAccess,
+					action: this.form.value.action,
 					order: 3,
 				},
 				categories: this.categories.map(category => {
@@ -161,8 +162,43 @@ export class StageFormComponent implements OnInit {
 		}
 	}
 
+	updateStage(): void {
+		this.form?.markAllAsTouched();
+		if (this.form?.valid) {
+			const payload = {
+				stage: {
+					name: this.form.value.name,
+					skippable: !!this.form.value.skippable,
+					final_stage: !!this.form.value.final_stage,
+					action: this.form.value.action,
+					order: 3,
+				},
+			};
+			this.stagesBuilderService.updateStage(this.id, payload).subscribe(
+				_ => {
+					this.toastService.show(this.translate.instant('settings.stages_builder.created_successfully'), {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+				},
+				() => {},
+			);
+		}
+	}
+
+	updateNameIfNeeded(): void {
+		const nameFormControl = this.form?.get('name');
+		if (nameFormControl?.dirty) {
+			nameFormControl?.markAsPristine();
+			this.updateStage();
+		}
+	}
+
 	associatedActionDropdownChanged(event: any): void {
 		this.selectedAction = this.associatedActionsList.find(action => action._id === event.id) || null;
+		if (this.id) {
+			this.updateStage();
+		}
 	}
 
 	openAddNewCategoryPopup(): void {

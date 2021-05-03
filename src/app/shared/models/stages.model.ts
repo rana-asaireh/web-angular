@@ -22,3 +22,13 @@ export interface StageAction {
 	createdAt: Date;
 	updatedAt: Date;
 }
+
+export interface UpdateStageRequest {
+	stage: {
+		name: string;
+		skippable: boolean;
+		final_stage: boolean;
+		action: string;
+		order: number;
+	};
+}
