@@ -655,7 +655,8 @@
 		"saturday": "Saturday",
 		"edit": "Edit",
 		"delete": "Delete",
-        "search": "Search"
+        "search": "Search",
+        "month": "Month"
 	},
 	"forget_password": {
 		"forget_password": "Forget Password",
