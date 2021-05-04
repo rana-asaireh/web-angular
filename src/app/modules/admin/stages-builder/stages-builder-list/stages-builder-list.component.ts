@@ -103,18 +103,14 @@ export class StagesBuilderListComponent implements OnInit {
 			return it._id === item._id;
 		});
 		this.currentlyDraggedIndex = index || -1;
-		console.log('onDragStart => currentlyDraggedIndex', this.currentlyDraggedIndex);
 	}
 
-	onDragMoved(event: DragEvent, item: any, list: any[]): void {
+	onDragMoved(item: any, list: any[]): void {
 		const index = list.indexOf(item);
 		list.splice(index, 1);
-		console.log('onDragMoved => index', index);
-		console.log('onDragMoved => event', event);
 	}
 
 	onDrop(event: DndDropEvent, list?: any[]): boolean {
-		console.log('onDrop ==> event', event);
 		if (list) {
 			let index = event.index;
 			if (typeof index === 'undefined') {
@@ -131,7 +127,7 @@ export class StagesBuilderListComponent implements OnInit {
 				const objectToSave = {
 					stage: {
 						...item,
-						order: index,
+						order: index + 1,
 					},
 				};
 				this.stagesBuilderService.updateStage(item._id, objectToSave).subscribe(() => {});
@@ -149,7 +145,7 @@ export class StagesBuilderListComponent implements OnInit {
 				: this.translate.instant('settings.stages_builder.are_you_sure_you_want_to_delete'),
 		).result.then(
 			() => {
-				this.stagesBuilderService.deleteStage(item._id).subscribe(
+				this.stagesBuilderService.deleteStage(item._id, item.deleted).subscribe(
 					() => {
 						this.toastService.show(
 							item.deleted

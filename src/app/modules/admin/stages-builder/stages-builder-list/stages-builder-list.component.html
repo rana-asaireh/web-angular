@@ -37,7 +37,7 @@
 						[dndDraggable]="item"
 						[dndDisableIf]="item.fixed"
 						(dndStart)="onDragStart(item)"
-						(dndMoved)="onDragMoved($event, item, list.docs)"
+						(dndMoved)="onDragMoved(item, list.docs)"
 						class="d-flex align-items-center w-100"
 					>
 						<span class="mx-2">{{ i + 1 }}</span>
@@ -46,7 +46,8 @@
 							[label]="item.name"
 							[id]="item._id"
 							[canDelete]="!item.fixed"
-							[canReorder]="!item.fixed"
+							[canReorder]="!item.fixed && !item.deleted"
+							[deleted]="item.deleted"
 							[canEdit]="item && canUpdate"
 							(delete)="onDelete(item)"
 							(edit)="onEdit(item)"

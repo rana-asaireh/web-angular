@@ -86,47 +86,23 @@ export class StageFormComponent implements OnInit {
 				this.stageDetails = stageDetails;
 				this.buildForm();
 				this.associatedActionsList = actions;
-				this.associatedAction.options?.splice(
-					0,
-					this.associatedAction.options.length,
-					...actions.map((item: StageAction, index: number) => {
-						return {
-							id: index + 1,
-							value: JSON.stringify(item.name),
-							key: item._id,
-						};
-					}),
-				);
-				this.form?.patchValue({
-					name: stageDetails.name,
-					action: stageDetails.actions && stageDetails.actions[0] ? stageDetails.actions[0]._id : '',
-				});
 				if (stageDetails.actions && stageDetails.actions[0]) {
 					this.selectedAction = actions.find(action => action._id === stageDetails.actions[0]._id) || null;
 				}
-				this.categories =
-					stageDetails.categories?.map(category => {
-						return {
-							_id: category._id,
-							name: category.name,
-							selectedProjectLocation: {
-								key: category.project_location,
-								// TODO: set value
-							},
-							selectedCandidateNationality: {
-								key: category.candidate_nationality,
-							},
-							check_list: category.check_list?.map(item => {
-								return {
-									_id: item._id,
-									name: item.name,
-									document: item.document,
-									two_way_upload: item.two_way_upload,
-									incharge: item.incharge,
-								};
-							}),
-						};
-					}) || [];
+				this.setActionsDropdownOptions(actions);
+				this.form?.patchValue({
+					name: stageDetails.name,
+					action: stageDetails.actions && stageDetails.actions[0] ? stageDetails.actions[0]._id : '',
+					skippable: stageDetails.skippable,
+					final_stage: stageDetails.final_stage,
+				});
+				// disable all inputs except name if fixed stage
+				if (this.stageDetails.fixed) {
+					this.form?.get('action')?.disable();
+					this.form?.get('skippable')?.disable();
+					this.form?.get('final_stage')?.disable();
+				}
+				this.categories = this.parseCategoriesFromAPIToFormModel(this.stageDetails);
 			});
 		});
 	}
@@ -146,6 +122,47 @@ export class StageFormComponent implements OnInit {
 
 	loadActions(): Observable<StageAction[]> {
 		return this.stagesBuilderService.loadActions();
+	}
+
+	setActionsDropdownOptions(actions: StageAction[]): void {
+		this.associatedAction.options?.splice(
+			0,
+			this.associatedAction.options.length,
+			...actions.map((item: StageAction, index: number) => {
+				return {
+					id: index + 1,
+					value: JSON.stringify(item.name),
+					key: item._id,
+				};
+			}),
+		);
+	}
+
+	parseCategoriesFromAPIToFormModel(stageDetails: Stage): any[] {
+		return (
+			stageDetails.categories?.map(category => {
+				return {
+					_id: category._id,
+					name: category.name,
+					selectedProjectLocation: {
+						key: category.project_location,
+						// TODO: set value
+					},
+					selectedCandidateNationality: {
+						key: category.candidate_nationality,
+					},
+					check_list: category.check_list?.map(item => {
+						return {
+							_id: item._id,
+							name: item.name,
+							document: item.document,
+							two_way_upload: item.two_way_upload,
+							incharge: item.incharge,
+						};
+					}),
+				};
+			}) || []
+		);
 	}
 
 	back(): void {
