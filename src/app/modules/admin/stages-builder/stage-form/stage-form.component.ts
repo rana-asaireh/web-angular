@@ -12,6 +12,7 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ActionCategory, Stage, StageAction } from '@shared/models/stages.model';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { properCase, removeNonWord } from '@shared/utilities/string';
 import { combineLatest, Observable } from 'rxjs';
 import { StagesBuilderService } from '../stages-builder.service';
 import { StageActionCategoryFormComponent } from './stage-action-category-form/stage-action-category-form.component';
@@ -131,7 +132,7 @@ export class StageFormComponent implements OnInit {
 			...actions.map((item: StageAction, index: number) => {
 				return {
 					id: index + 1,
-					value: JSON.stringify(item.name),
+					value: removeNonWord(properCase(item.name), ' '),
 					key: item._id,
 				};
 			}),
