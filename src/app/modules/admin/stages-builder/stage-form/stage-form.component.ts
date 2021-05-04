@@ -181,7 +181,7 @@ export class StageFormComponent implements OnInit {
 						delay: TOAST_DEFAULT_DELAY,
 					});
 					this.creatingNewStage = false;
-					this.router.navigate(['admin/stages-builder/list']);
+					this.router.navigate(['admin/stages-builder']);
 				},
 				() => {
 					this.creatingNewStage = false;
@@ -344,7 +344,9 @@ export class StageFormComponent implements OnInit {
 						});
 				}
 			},
-			() => {},
+			() => {
+				this.categories.splice(index, 1);
+			},
 		);
 	}
 
@@ -443,6 +445,8 @@ export class StageFormComponent implements OnInit {
 									},
 								);
 							});
+					} else {
+						category.check_list?.splice(index, 1);
 					}
 				},
 				() => {},

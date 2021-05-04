@@ -29,6 +29,7 @@ export class StagesBuilderListComponent implements OnInit {
 	};
 
 	pagination: Pagination = getPaginationInitials();
+	currentlyDraggedIndex = -1;
 
 	constructor(
 		// private currentUserService: CurrentUserService,
@@ -97,19 +98,35 @@ export class StagesBuilderListComponent implements OnInit {
 		this.router.navigate([`admin/stages-builder/update/${item._id}`]);
 	}
 
+	onDragStart(item: any): void {
+		const index = this.list?.docs.findIndex(it => {
+			return it._id === item._id;
+		});
+		this.currentlyDraggedIndex = index || -1;
+	}
+
 	onDragged(item: any, list: any[], effect: DropEffect): void {
 		if (effect === 'move') {
-			const index = list.indexOf(item);
+			const index = list.findIndex(it => {
+				return it._id === item._id;
+			});
 			list.splice(index, 1);
 		}
 	}
 
-	onDrop(event: DndDropEvent, list?: any[]): void {
+	onDrop(event: DndDropEvent, list?: any[]): boolean {
+		console.log('onDrop ==> event', event);
 		if (list && (event.dropEffect === 'copy' || event.dropEffect === 'move')) {
 			let index = event.index;
 
 			if (typeof index === 'undefined') {
 				index = list.length;
+			}
+
+			if (list[index] && list[index].fixed) {
+				event.event.preventDefault();
+				list.splice(this.currentlyDraggedIndex, 0, list[index]);
+				return false;
 			}
 
 			list.splice(index, 0, event.data);
@@ -123,7 +140,9 @@ export class StagesBuilderListComponent implements OnInit {
 				};
 				this.stagesBuilderService.updateStage(item._id, objectToSave).subscribe(() => {});
 			}
+			return true;
 		}
+		return false;
 	}
 
 	onDelete(item: Stage): void {
