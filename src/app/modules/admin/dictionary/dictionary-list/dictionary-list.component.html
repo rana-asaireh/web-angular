@@ -1,1 +1,54 @@
-<p>dictionary-list works!</p>
+<div class="w-100 h-100 bg-white">
+	<div class="page-head">
+		<span class="font-weight-bold">{{ 'settings.dictionary.dashboard' | translate }}</span>
+		<div class="d-flex align-items-center">
+			<hyr-button
+				type="button"
+				classes="btn-outline-primary mr-2"
+				fontIcon="icomoon-export-to-excel"
+				label="settings.dictionary.export_excel_file"
+			>
+			</hyr-button>
+			<hyr-button *ngIf="canCreate" type="button" classes="btn-primary" label="settings.dictionary.create_new">
+			</hyr-button>
+		</div>
+	</div>
+	<div class="p-4 col-4">
+		<hyr-search-bar (formSubmitted)="searchSubmitted($event)" [hideFilter]="true"></hyr-search-bar>
+	</div>
+	<div class="p-4">
+		<table class="table">
+			<tr>
+				<th scope="col" class="text-headings border-bottom border-primary border-top-0">
+					{{ 'settings.dictionary.key' | translate }}
+				</th>
+				<th scope="col" class="text-headings border-bottom border-primary border-top-0">
+					{{ 'settings.dictionary.english' | translate }}
+				</th>
+				<th scope="col" class="text-headings border-bottom border-primary border-top-0">
+					{{ 'settings.dictionary.arabic' | translate }}
+				</th>
+				<th scope="col" class="text-headings border-bottom border-primary border-top-0">
+					{{ 'settings.dictionary.actions' | translate }}
+				</th>
+			</tr>
+			<tbody>
+				<tr class="border rounded my-2" *ngFor="let item of [1, 2, 3, 4, 5]">
+					<td class="text-headings">key</td>
+					<td class="text-headings">en</td>
+					<td class="text-headings">ar</td>
+					<td>
+						<hyr-button *ngIf="canEdit" type="button" classes="p-1 text-headings border-body" icon="edit">
+						</hyr-button>
+						<hyr-button
+							*ngIf="canDelete"
+							type="button"
+							classes="p-1 mr-1 text-headings border-body"
+							icon="delete"
+						></hyr-button>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+</div>

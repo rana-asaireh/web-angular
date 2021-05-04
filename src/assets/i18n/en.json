@@ -416,6 +416,15 @@
 			"deleted_successfully": "Deleted Successfully",
 			"are_you_sure_you_want_to_delete": "Are you sure you want to delete?",
 			"import_successful": "Import Completed Successfully"
+		},
+		"dictionary": {
+			"dashboard": "Dashboard",
+			"create_new": "Create New",
+			"export_excel_file": "Export Excel File",
+			"key": "Key",
+			"english": "English",
+			"arabic": "Arabic",
+			"actions": "Actions"
 		}
 	},
 	"job_seeker": {

@@ -283,20 +283,8 @@
 			"deleted_successfully": "تمت عملية الحذف بنجاح",
 			"are_you_sure_you_want_to_delete": "هل أنت متأكد أنك تريد الحذف؟"
 		},
-		"man_power_plan": {
-			"date_published": "تاريخ النشر",
-			"status": "الحالة",
-			"reset": "إعادة تعيين",
-			"submit": "إرسال",
-			"all": "الكل",
-			"from": "من",
-			"to": "إلى",
-			"show_more": "إظهار أكثر",
-			"show_less": "إظهار أقل",
-			"org_structure": "نظام المؤسسة",
-			"create_successful": "تم إنشاء الوظيفة بنجاح",
-			"start_expiry_dates_validation": "يجب أن يكون تاريخ بدء الوظيفة أقل من تاريخ انتهاء الوظيفة",
-			"edit_budgeted_vacancy": "Edit Budgeted Vacancy"
+		"dictionary": {
+			
 		}
 	},
 	"forget_password": {
