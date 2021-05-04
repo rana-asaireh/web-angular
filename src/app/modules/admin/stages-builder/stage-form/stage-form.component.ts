@@ -43,7 +43,7 @@ export class StageFormComponent implements OnInit {
 	});
 	associatedAction: InputBase<string> = new Dropdown({
 		key: 'action',
-		label: 'settings.stages_builder.associated_access',
+		label: 'settings.stages_builder.associated_action',
 		options: [],
 		validation: { required: true },
 	});
@@ -85,6 +85,7 @@ export class StageFormComponent implements OnInit {
 
 			combineLatest([this.loadStageInfo(this.id), this.loadActions()]).subscribe(([stageDetails, actions]) => {
 				this.stageDetails = stageDetails;
+				this.buildForm();
 				this.associatedActionsList = actions;
 				this.associatedAction.options?.splice(
 					0,
@@ -105,7 +106,7 @@ export class StageFormComponent implements OnInit {
 					this.selectedAction = actions.find(action => action._id === stageDetails.actions[0]._id) || null;
 				}
 				this.categories =
-					stageDetails.action_categories?.map(category => {
+					stageDetails.categories?.map(category => {
 						return {
 							_id: category._id,
 							name: category.name,
@@ -129,7 +130,6 @@ export class StageFormComponent implements OnInit {
 					}) || [];
 			});
 		});
-		this.buildForm();
 	}
 
 	loadStageInfo(id: string): Observable<Stage> {
@@ -342,11 +342,11 @@ export class StageFormComponent implements OnInit {
 								},
 							);
 						});
+				} else {
+					this.categories.splice(index, 1);
 				}
 			},
-			() => {
-				this.categories.splice(index, 1);
-			},
+			() => {},
 		);
 	}
 

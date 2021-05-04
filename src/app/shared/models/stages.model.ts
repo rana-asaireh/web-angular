@@ -15,7 +15,7 @@ export interface Stage {
 		name: string;
 		_id: string;
 	}[];
-	action_categories?: ActionCategory[];
+	categories?: ActionCategory[];
 	skippable: boolean;
 	deletable: boolean;
 	applications_count: number;

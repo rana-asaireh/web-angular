@@ -429,7 +429,7 @@
 			"stage_name": "Stage name",
 			"enter_stage_name": "Enter stage name",
 			"can_be_skipped": "Can be skipped",
-			"associated_access": "Associated access",
+			"associated_action": "Associated action",
 			"normal_stage": "Normal stage",
 			"final_stage": "Final stage",
 			"drag_tip": "Make Order Using Click Hold And Move",
