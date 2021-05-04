@@ -261,6 +261,11 @@ export class LeftNavService {
 						link: '/admin/evaluation-form',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LIST),
 					},
+					{
+						title: 'Dictionary',
+						link: '/admin/dictionary',
+						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_LIST),
+					},
 				],
 			},
 			{

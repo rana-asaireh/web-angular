@@ -110,6 +110,11 @@ export const ADMIN_ROLES = {
 	JOB_POST_DELETE: 'jobPost_delete',
 	PERMISSIONS_LIST: 'permissions_list',
 	CANDIDATE_SEARCH_LIST: 'candidateSearch_list',
+	DICTIONARY_SYNC: 'dictionary_sync',
+	DICTIONARY_LIST: 'dictionary_list',
+	DICTIONARY_CREATE: 'dictionary_create',
+	DICTIONARY_UPDATE: 'dictionary_update',
+	DICTIONARY_DELETE: 'dictionary_delete',
 };
 
 export function getPaginationInitials(): Pagination {
