@@ -36,8 +36,8 @@
 						dndEffectAllowed="move"
 						[dndDraggable]="item"
 						[dndDisableIf]="item.fixed"
-						(dndStart)="onDragStart($event)"
-						(dndMoved)="onDragged(item, list.docs, 'move')"
+						(dndStart)="onDragStart(item)"
+						(dndMoved)="onDragMoved($event, item, list.docs)"
 						class="d-flex align-items-center w-100"
 					>
 						<span class="mx-2">{{ i + 1 }}</span>

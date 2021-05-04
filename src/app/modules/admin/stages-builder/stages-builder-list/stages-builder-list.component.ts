@@ -9,7 +9,7 @@ import { Stage, StagesList } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 // import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { DndDropEvent, DropEffect } from 'ngx-drag-drop';
+import { DndDropEvent } from 'ngx-drag-drop';
 import { StagesBuilderService } from '../stages-builder.service';
 
 @Component({
@@ -103,32 +103,28 @@ export class StagesBuilderListComponent implements OnInit {
 			return it._id === item._id;
 		});
 		this.currentlyDraggedIndex = index || -1;
+		console.log('onDragStart => currentlyDraggedIndex', this.currentlyDraggedIndex);
 	}
 
-	onDragged(item: any, list: any[], effect: DropEffect): void {
-		if (effect === 'move') {
-			const index = list.findIndex(it => {
-				return it._id === item._id;
-			});
-			list.splice(index, 1);
-		}
+	onDragMoved(event: DragEvent, item: any, list: any[]): void {
+		const index = list.indexOf(item);
+		list.splice(index, 1);
+		console.log('onDragMoved => index', index);
+		console.log('onDragMoved => event', event);
 	}
 
 	onDrop(event: DndDropEvent, list?: any[]): boolean {
 		console.log('onDrop ==> event', event);
-		if (list && (event.dropEffect === 'copy' || event.dropEffect === 'move')) {
+		if (list) {
 			let index = event.index;
-
 			if (typeof index === 'undefined') {
 				index = list.length;
 			}
-
-			if (list[index] && list[index].fixed) {
-				event.event.preventDefault();
-				list.splice(this.currentlyDraggedIndex, 0, list[index]);
+			// prevent dropping on fixed or after fixed stage
+			if ((list[index] && list[index].fixed) || !list[index]) {
+				list.splice(this.currentlyDraggedIndex, 0, event.data);
 				return false;
 			}
-
 			list.splice(index, 0, event.data);
 			if (list[index]) {
 				const item = list[index];

@@ -82,7 +82,6 @@ export class StageFormComponent implements OnInit {
 		this.route.paramMap.subscribe(params => {
 			this.id = params.get('id') || '';
 			// load stage data
-
 			combineLatest([this.loadStageInfo(this.id), this.loadActions()]).subscribe(([stageDetails, actions]) => {
 				this.stageDetails = stageDetails;
 				this.buildForm();
@@ -93,7 +92,7 @@ export class StageFormComponent implements OnInit {
 					...actions.map((item: StageAction, index: number) => {
 						return {
 							id: index + 1,
-							value: item.name,
+							value: JSON.stringify(item.name),
 							key: item._id,
 						};
 					}),

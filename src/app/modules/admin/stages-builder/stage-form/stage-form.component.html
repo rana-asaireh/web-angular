@@ -38,7 +38,7 @@
 						class="col-auto"
 						(checkboxUpdated)="id ? updateStage() : ''"
 					></hyr-form-input>
-					<div class="col-12 col-md-4">
+					<div class="col-12 col-md-4 d-flex align-items-end">
 						<hyr-button
 							*ngIf="selectedAction && selectedAction.name === ACTIONS.CHECKLIST_WITH_UPLOAD"
 							classes="btn-primary"
