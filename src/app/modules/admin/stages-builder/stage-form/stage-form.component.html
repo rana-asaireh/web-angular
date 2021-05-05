@@ -54,7 +54,7 @@
 			</div>
 		</div>
 		<div class="border-top mt-3" *ngIf="selectedAction && selectedAction.name === ACTIONS.CHECKLIST_WITH_UPLOAD">
-			<div *ngFor="let category of categories; let i = index" class="mt-3 col-12 col-md-6">
+			<div *ngFor="let category of categories; let categoryIndex = index" class="mt-3 col-12 col-md-6">
 				<div class="d-flex justify-content-between">
 					<h3>
 						{{ category.name }}
@@ -69,7 +69,7 @@
 						</hyr-button>
 						<hyr-button
 							*ngIf="canDeleteCategory"
-							(clicked)="deleteCategory(i)"
+							(clicked)="deleteCategory(categoryIndex)"
 							icon="delete"
 							ngbTooltip="{{ 'settings.stages_builder.delete_category' | translate }}"
 						>
@@ -77,23 +77,23 @@
 					</div>
 				</div>
 				<div
-					class="d-flex justify-content-between pl-3"
-					*ngFor="let checkListItem of category.check_list; let i = index"
+					class="d-flex justify-content-between pl-3 align-items-center"
+					*ngFor="let checkListItem of category.check_list; let itemIndex = index"
 				>
-					<h6>
+					<h6 class="d-flex align-items-center mb-0">
 						{{ checkListItem.name }}
 					</h6>
 					<div class="d-flex user-actions justify-content-md-end justify-content-sm-start align-items-start">
 						<hyr-button
 							*ngIf="canEditCheckListItem"
-							(clicked)="editCheckListItem(category, checkListItem, i)"
+							(clicked)="editCheckListItem(category, checkListItem, itemIndex)"
 							icon="create"
 							ngbTooltip="{{ 'settings.stages_builder.edit_check_list_item' | translate }}"
 						>
 						</hyr-button>
 						<hyr-button
 							*ngIf="canDeleteCheckListItem"
-							(clicked)="deleteCheckListItem(category, i)"
+							(clicked)="deleteCheckListItem(category, itemIndex)"
 							icon="delete"
 							ngbTooltip="{{ 'settings.stages_builder.delete_check_list_item' | translate }}"
 						>
@@ -104,7 +104,7 @@
 					<hyr-button
 						*ngIf="canAddNewCheckListItem"
 						classes="btn-outline-primary"
-						(clicked)="openAddNewCheckListItem(category)"
+						(clicked)="openAddNewCheckListItem(category, categoryIndex)"
 						label="settings.stages_builder.add_new_check_list_item"
 					>
 					</hyr-button>

@@ -74,8 +74,8 @@ export class StagesBuilderService {
 		return this.http.put(
 			`${apiPaths.admin.stagesBuilder.updateCategoryItem
 				.replace('{id}', id)
-				.replace('categoryId', categoryId)
-				.replace('itemId', itemId)}`,
+				.replace('{categoryId}', categoryId)
+				.replace('{itemId}', itemId)}`,
 			saveObject,
 		);
 	}

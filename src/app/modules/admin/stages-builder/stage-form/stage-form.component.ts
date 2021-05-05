@@ -212,7 +212,7 @@ export class StageFormComponent implements OnInit {
 		}
 	}
 
-	updateStage(options?: { withCategories: boolean }): void {
+	updateStage(): void {
 		this.form?.markAllAsTouched();
 		if (this.form?.valid) {
 			const payload = {
@@ -224,16 +224,6 @@ export class StageFormComponent implements OnInit {
 					order: this.stageDetails?.order || 3,
 				},
 			};
-			if (options?.withCategories) {
-				(payload as any).categories = this.categories.map(category => {
-					return {
-						name: category.name,
-						project_locations: category.selectedProjectLocation?.key,
-						candidate_nationalities: category.selectedCandidateNationality?.key,
-						check_list: category.check_list?.length ? category.check_list : undefined,
-					};
-				});
-			}
 			this.stagesBuilderService.updateStage(this.id, payload as any).subscribe(
 				_ => {
 					this.toastService.show(this.translate.instant('settings.stages_builder.updated_successfully'), {
@@ -255,53 +245,35 @@ export class StageFormComponent implements OnInit {
 	}
 
 	associatedActionDropdownChanged(event: any): void {
-		// const previousAction = { ...this.selectedAction } as StageAction;
 		this.selectedAction = this.associatedActionsList.find(action => action._id === event.id) || null;
-		if (this.id) {
-			/* if (this.selectedAction?.name === ACTIONS.CHECKLIST_WITH_UPLOAD) {
-				this.openAddNewCategoryPopup({ updateStage: true, previousAction });
-			} else { */
-			this.updateStage();
-			// }
-		}
 	}
 
-	openAddNewCategoryPopup(options?: { updateStage: boolean; previousAction?: StageAction }): void {
+	openAddNewCategoryPopup(): void {
 		const modalReference = this.modalService.open(StageActionCategoryFormComponent, {
 			size: 'lg',
 		});
 		modalReference.result.then(
 			category => {
-				this.categories.push(category);
 				if (this.stageDetails?._id) {
-					if (options?.updateStage) {
-						this.updateStage({ withCategories: true });
-					} else {
-						const categoryPayload = this.getCategoryPayload(category);
-						this.stagesBuilderService
-							.createStageCategory(this.stageDetails._id, categoryPayload)
-							.subscribe(response => {
-								category._id = response._id;
-								this.toastService.show(
-									this.translate.instant('settings.stages_builder.created_successfully'),
-									{
-										classname: 'bg-success text-light',
-										delay: TOAST_DEFAULT_DELAY,
-									},
-								);
-							});
-					}
+					const categoryPayload = this.getCategoryPayload(category);
+					this.stagesBuilderService
+						.createStageCategory(this.stageDetails._id, categoryPayload)
+						.subscribe(response => {
+							category._id = response._id;
+							this.categories.push(category);
+							this.toastService.show(
+								this.translate.instant('settings.stages_builder.created_successfully'),
+								{
+									classname: 'bg-success text-light',
+									delay: TOAST_DEFAULT_DELAY,
+								},
+							);
+						});
+				} else {
+					this.categories.push(category);
 				}
 			},
-			() => {
-				if (this.stageDetails?._id && options?.updateStage) {
-					// role back to previous action if the user did not add category
-					this.selectedAction = options?.previousAction || null;
-					this.form?.patchValue({
-						action: this.selectedAction?._id,
-					});
-				}
-			},
+			() => {},
 		);
 	}
 
@@ -313,18 +285,17 @@ export class StageFormComponent implements OnInit {
 		modalReference.componentInstance.editMode = true;
 		modalReference.result.then(
 			category => {
-				const index = this.categories.findIndex(cat => {
-					return cat._id === categoryToEdit._id;
-				});
-				if (index > -1) {
-					this.categories.splice(index, 1, category);
-				}
-
 				if (this.stageDetails?._id) {
 					const categoryPayload = this.getCategoryPayload(category);
 					this.stagesBuilderService
 						.updateStageCategory(this.stageDetails._id, categoryToEdit._id, categoryPayload)
 						.subscribe(() => {
+							const index = this.categories.findIndex(cat => {
+								return cat._id === categoryToEdit._id;
+							});
+							if (index > -1) {
+								this.categories.splice(index, 1, category);
+							}
 							this.toastService.show(
 								this.translate.instant('settings.stages_builder.updated_successfully'),
 								{
@@ -333,6 +304,13 @@ export class StageFormComponent implements OnInit {
 								},
 							);
 						});
+				} else {
+					const index = this.categories.findIndex(cat => {
+						return cat._id === categoryToEdit._id;
+					});
+					if (index > -1) {
+						this.categories.splice(index, 1, category);
+					}
 				}
 			},
 			() => {},
@@ -380,19 +358,21 @@ export class StageFormComponent implements OnInit {
 		};
 	}
 
-	openAddNewCheckListItem(category: any): void {
+	openAddNewCheckListItem(category: any, categoryIndex: number): void {
 		const modalReference = this.modalService.open(StageChecklistItemFormComponent, {
 			size: 'lg',
 		});
 		modalReference.componentInstance.category = category;
 		modalReference.result.then(
 			cheListItem => {
-				category.check_list ? category.check_list.push(cheListItem) : (category.check_list = [cheListItem]);
 				if (this.stageDetails?._id) {
 					this.stagesBuilderService
 						.createStageCategoryItem(this.stageDetails._id, category._id, cheListItem)
 						.subscribe(response => {
-							cheListItem._id = response._id;
+							this.stageDetails?.categories?.splice(categoryIndex, 1, response);
+							if (this.stageDetails) {
+								this.categories = this.parseCategoriesFromAPIToFormModel(this.stageDetails);
+							}
 							this.toastService.show(
 								this.translate.instant('settings.stages_builder.created_successfully'),
 								{
@@ -401,6 +381,8 @@ export class StageFormComponent implements OnInit {
 								},
 							);
 						});
+				} else {
+					category.check_list ? category.check_list.push(cheListItem) : (category.check_list = [cheListItem]);
 				}
 			},
 			() => {},
@@ -415,11 +397,11 @@ export class StageFormComponent implements OnInit {
 		modalReference.componentInstance.editMode = true;
 		modalReference.result.then(
 			item => {
-				category.check_list?.splice(index, 1, item);
 				if (this.stageDetails?._id) {
 					this.stagesBuilderService
 						.updateStageCategoryItem(this.stageDetails._id, category._id, item._id, item)
 						.subscribe(() => {
+							category.check_list?.splice(index, 1, item);
 							this.toastService.show(
 								this.translate.instant('settings.stages_builder.updated_successfully'),
 								{
@@ -428,6 +410,8 @@ export class StageFormComponent implements OnInit {
 								},
 							);
 						});
+				} else {
+					category.check_list?.splice(index, 1, item);
 				}
 			},
 			() => {},
@@ -449,16 +433,11 @@ export class StageFormComponent implements OnInit {
 						this.stagesBuilderService
 							.deleteStageCategoryItem(
 								this.stageDetails._id,
-								this.categories[index]._id,
+								category._id,
 								category.check_list[index]._id,
 							)
 							.subscribe(() => {
 								category.check_list?.splice(index, 1);
-								if (!category.check_list?.length) {
-									// if there is no items in this category, we need to remove that category
-									this.categories.splice(index, 1);
-								}
-
 								this.toastService.show(
 									this.translate.instant(
 										'settings.stages_builder.category_item_deleted_successfully',
