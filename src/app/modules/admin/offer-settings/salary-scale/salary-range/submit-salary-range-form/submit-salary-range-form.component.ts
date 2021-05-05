@@ -95,6 +95,7 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 				});
 			});
 
+			// TODO:: check for better solution to prevent validation issue appear for numbers
 			setTimeout(() => {
 				this.levels.forEach(level => {
 					this.form.get(this.getLevelControlName(level))?.setValidators(() => {
