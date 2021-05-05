@@ -428,7 +428,8 @@
 			"add_new_dictionary": "Add New Dictionary",
 			"edit_dictionary": "Edit Dictionary",
 			"submit": "Submit",
-			"cancel": "Cancel"
+			"cancel": "Cancel",
+			"dictionary_entry_created_successfully": "Dictionary entry created successfully"
 		}
 	},
 	"job_seeker": {

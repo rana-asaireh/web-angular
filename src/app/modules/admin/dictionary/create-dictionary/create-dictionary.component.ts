@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
@@ -10,7 +10,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 	styleUrls: ['./create-dictionary.component.scss'],
 })
 export class CreateDictionaryComponent implements OnInit {
-	form: FormGroup = new FormGroup({});
+	@Input() form: FormGroup = new FormGroup({});
 	key = new TextBox({
 		key: 'key',
 		label: 'settings.dictionary.key',
@@ -44,7 +44,6 @@ export class CreateDictionaryComponent implements OnInit {
 	submitForm(): void {
 		this.form.markAllAsTouched();
 		if (this.form.valid) {
-			console.log(this.form.value);
 			this.modal.close();
 		}
 	}
