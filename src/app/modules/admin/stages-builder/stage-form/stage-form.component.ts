@@ -255,14 +255,14 @@ export class StageFormComponent implements OnInit {
 	}
 
 	associatedActionDropdownChanged(event: any): void {
-		const previousAction = { ...this.selectedAction } as StageAction;
+		// const previousAction = { ...this.selectedAction } as StageAction;
 		this.selectedAction = this.associatedActionsList.find(action => action._id === event.id) || null;
 		if (this.id) {
-			if (this.selectedAction?.name === ACTIONS.CHECKLIST_WITH_UPLOAD) {
+			/* if (this.selectedAction?.name === ACTIONS.CHECKLIST_WITH_UPLOAD) {
 				this.openAddNewCategoryPopup({ updateStage: true, previousAction });
-			} else {
-				this.updateStage();
-			}
+			} else { */
+			this.updateStage();
+			// }
 		}
 	}
 
