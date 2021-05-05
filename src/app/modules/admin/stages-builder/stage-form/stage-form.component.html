@@ -42,15 +42,17 @@
 							label="settings.stages_builder.add_new_category"
 						>
 						</hyr-button>
-						<hyr-button
-							*ngIf="id"
-							classes="btn-primary mx-3"
-							(clicked)="updateStage()"
-							label="settings.stages_builder.update"
-						>
-						</hyr-button>
 					</div>
 				</div>
+			</div>
+			<div class="col-12 col-md-6 d-flex align-items-end justify-content-end">
+				<hyr-button
+					*ngIf="id"
+					classes="btn-primary mx-3"
+					(clicked)="updateStage()"
+					label="settings.stages_builder.update"
+				>
+				</hyr-button>
 			</div>
 		</div>
 		<div class="border-top mt-3" *ngIf="selectedAction && selectedAction.name === ACTIONS.CHECKLIST_WITH_UPLOAD">
