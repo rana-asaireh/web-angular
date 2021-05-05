@@ -47,8 +47,8 @@
 							[id]="item._id"
 							[canDelete]="!item.fixed"
 							[canReorder]="!item.fixed && !item.deleted"
+							[canEdit]="item && canUpdate && !item.deleted"
 							[deleted]="item.deleted"
-							[canEdit]="item && canUpdate"
 							(delete)="onDelete(item)"
 							(edit)="onEdit(item)"
 						></hyr-list-card>
