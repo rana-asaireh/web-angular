@@ -145,13 +145,14 @@ export class StageFormComponent implements OnInit {
 				return {
 					_id: category._id,
 					name: category.name,
-					selectedProjectLocation: {
-						key: category.project_location,
-						// TODO: set value
-					},
-					selectedCandidateNationality: {
-						key: category.candidate_nationality,
-					},
+					selectedProjectLocations: category.project_locations?.map((projectLocation: any) => {
+						return { key: projectLocation._id, value: projectLocation.job_seeker };
+					}),
+					selectedCandidateNationalities: category.candidate_nationalities?.map(
+						(candidateNationality: any) => {
+							return { key: candidateNationality._id, value: candidateNationality.job_seeker };
+						},
+					),
 					check_list: category.check_list?.map(item => {
 						return {
 							_id: item._id,
@@ -184,8 +185,12 @@ export class StageFormComponent implements OnInit {
 				categories: this.categories.map(category => {
 					return {
 						name: category.name,
-						project_location: category.selectedProjectLocation?.key,
-						candidate_nationality: category.selectedCandidateNationality?.key,
+						project_locations: category.selectedProjectLocations?.map(
+							(projectLocation: any) => projectLocation.key,
+						),
+						candidate_nationalities: category.selectedCandidateNationalities?.map(
+							(nationality: any) => nationality.key,
+						),
 						check_list: category.check_list,
 					};
 				}),
@@ -223,8 +228,8 @@ export class StageFormComponent implements OnInit {
 				(payload as any).categories = this.categories.map(category => {
 					return {
 						name: category.name,
-						project_location: category.selectedProjectLocation?.key,
-						candidate_nationality: category.selectedCandidateNationality?.key,
+						project_locations: category.selectedProjectLocation?.key,
+						candidate_nationalities: category.selectedCandidateNationality?.key,
 						check_list: category.check_list?.length ? category.check_list : undefined,
 					};
 				});
@@ -272,12 +277,7 @@ export class StageFormComponent implements OnInit {
 					if (options?.updateStage) {
 						this.updateStage({ withCategories: true });
 					} else {
-						const categoryPayload = {
-							name: category.name,
-							project_location: category.selectedProjectLocation?.key,
-							candidate_nationality: category.selectedCandidateNationality?.key,
-							check_list: category.check_list || [],
-						};
+						const categoryPayload = this.getCategoryPayload(category);
 						this.stagesBuilderService
 							.createStageCategory(this.stageDetails._id, categoryPayload)
 							.subscribe(response => {
@@ -321,8 +321,9 @@ export class StageFormComponent implements OnInit {
 				}
 
 				if (this.stageDetails?._id) {
+					const categoryPayload = this.getCategoryPayload(category);
 					this.stagesBuilderService
-						.updateStageCategory(this.stageDetails._id, categoryToEdit._id, category)
+						.updateStageCategory(this.stageDetails._id, categoryToEdit._id, categoryPayload)
 						.subscribe(() => {
 							this.toastService.show(
 								this.translate.instant('settings.stages_builder.updated_successfully'),
@@ -366,6 +367,17 @@ export class StageFormComponent implements OnInit {
 			},
 			() => {},
 		);
+	}
+
+	getCategoryPayload(category: any): any {
+		return {
+			name: category.name,
+			project_locations: category.selectedProjectLocations?.map((projectLocation: any) => projectLocation.key),
+			candidate_nationalities: category.selectedCandidateNationalities?.map(
+				(nationality: any) => nationality.key,
+			),
+			check_list: category.check_list || [],
+		};
 	}
 
 	openAddNewCheckListItem(category: any): void {

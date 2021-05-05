@@ -28,26 +28,28 @@ export class StageActionCategoryFormComponent implements OnInit, OnChanges {
 			required: true,
 		},
 	});
-	projectLocation: InputBase<string> = new Dropdown({
-		key: 'projectLocation',
-		label: 'settings.stages_builder.project_location',
-		value: this.form?.value.projectLocation,
+	projectLocations: InputBase<string> = new Dropdown({
+		key: 'projectLocations',
+		label: 'settings.stages_builder.project_locations',
+		value: this.form?.value.projectLocations,
 		options: [],
 		config: {
 			isSearchable: true,
+			multiple: true,
 		},
 	});
-	candidateNationality: InputBase<string> = new Dropdown({
-		key: 'candidateNationality',
-		label: 'settings.stages_builder.candidate_nationality',
-		value: this.form?.value.candidateNationality,
+	candidateNationalities: InputBase<string> = new Dropdown({
+		key: 'candidateNationalities',
+		label: 'settings.stages_builder.candidate_nationalities',
+		value: this.form?.value.candidateNationalities,
 		options: [],
 		config: {
 			isSearchable: true,
+			multiple: true,
 		},
 	});
-	selectedProjectLocation: any = null;
-	selectedCandidateNationality: any = null;
+	selectedProjectLocations: any = null;
+	selectedCandidateNationalities: any = null;
 
 	constructor(
 		private inputsGeneratorService: InputsGeneratorService,
@@ -57,41 +59,44 @@ export class StageActionCategoryFormComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		this.buildForm();
-
 		Promise.resolve().then(() => {
 			if (this.categoryObject && this.form) {
 				this.form.patchValue({
 					name: this.categoryObject.name,
-					projectLocation: this.categoryObject.selectedProjectLocation?.key,
-					candidateNationality: this.categoryObject.selectedCandidateNationality?.key,
+					projectLocations: this.categoryObject.selectedProjectLocations?.map(
+						(projectLocation: any) => projectLocation?.key,
+					),
+					candidateNationalities: this.categoryObject.selectedCandidateNationalities?.map(
+						(nationality: any) => nationality?.key,
+					),
 				});
 			}
 			// here we need to load countries for both dropdown: nationality and project location and we need to make sure that the selected values are in the dropdown first 10 items, else we need to add them
 			this.loadCountries({ term: '', field: 'both' }).subscribe(() => {
-				if (this.categoryObject.selectedProjectLocation) {
-					const nationalityExist = this.projectLocation.options?.find(country => {
-						return country.key === this.categoryObject.selectedProjectLocation.key;
+				this.categoryObject.selectedProjectLocations?.forEach((projectLocation: any) => {
+					const projectLocationExist = this.projectLocations.options?.find(country => {
+						return country.key === projectLocation.key;
 					});
-					if (!nationalityExist) {
-						this.projectLocation.options?.push({
-							id: this.projectLocation.options.length,
-							key: this.categoryObject.selectedProjectLocation.key,
-							value: this.categoryObject.selectedProjectLocation.value,
+					if (!projectLocationExist) {
+						this.projectLocations.options?.push({
+							id: this.projectLocations.options.length,
+							key: projectLocation.key,
+							value: projectLocation.value,
 						});
 					}
-				}
-				if (this.categoryObject.selectedCandidateNationality) {
-					const nationalityExist = this.candidateNationality.options?.find(country => {
-						return country.key === this.categoryObject.selectedCandidateNationality.key;
+				});
+				this.categoryObject.selectedCandidateNationalities?.forEach((nationality: any) => {
+					const nationalityExist = this.candidateNationalities.options?.find(country => {
+						return country.key === nationality.key;
 					});
 					if (!nationalityExist) {
-						this.candidateNationality.options?.push({
-							id: this.candidateNationality.options.length,
-							key: this.categoryObject.selectedCandidateNationality.key,
-							value: this.categoryObject.selectedCandidateNationality.value,
+						this.candidateNationalities.options?.push({
+							id: this.candidateNationalities.options.length,
+							key: nationality.key,
+							value: nationality.value,
 						});
 					}
-				}
+				});
 			});
 		});
 	}
@@ -105,8 +110,8 @@ export class StageActionCategoryFormComponent implements OnInit, OnChanges {
 	buildForm(): void {
 		this.form = this.inputsGeneratorService.generateFormGroup([
 			this.name,
-			this.projectLocation,
-			this.candidateNationality,
+			this.projectLocations,
+			this.candidateNationalities,
 		]);
 	}
 
@@ -116,8 +121,8 @@ export class StageActionCategoryFormComponent implements OnInit, OnChanges {
 			this.modal.close({
 				...this.categoryObject,
 				name: this.form.value.name,
-				selectedProjectLocation: this.selectedProjectLocation,
-				selectedCandidateNationality: this.selectedCandidateNationality,
+				selectedProjectLocations: this.selectedProjectLocations,
+				selectedCandidateNationalities: this.selectedCandidateNationalities,
 				checkList: [],
 			});
 		}
@@ -129,9 +134,9 @@ export class StageActionCategoryFormComponent implements OnInit, OnChanges {
 			.pipe(
 				map(response => {
 					if (option.field === 'projectLocation' || option.field === 'both') {
-						this.projectLocation.options?.splice(
+						this.projectLocations.options?.splice(
 							0,
-							this.projectLocation.options?.length || 0,
+							this.projectLocations.options?.length || 0,
 							...response.docs.map((fieldObject: any, index: number) => {
 								return {
 									id: index,
@@ -142,17 +147,17 @@ export class StageActionCategoryFormComponent implements OnInit, OnChanges {
 						);
 						if (this.form?.value.projectLocation) {
 							// check if the location exit in the current page
-							const exitingOption = this.projectLocation.options?.find(projectLocationOption => {
+							const exitingOption = this.projectLocations.options?.find(projectLocationOption => {
 								return projectLocationOption.id === this.form?.value.projectLocation;
 							});
 							if (!exitingOption) {
 							}
 						}
 					}
-					if (option.field === 'candidateNationality' || option.field === 'both') {
-						this.candidateNationality.options?.splice(
+					if (option.field === 'candidateNationalities' || option.field === 'both') {
+						this.candidateNationalities.options?.splice(
 							0,
-							this.candidateNationality.options?.length || 0,
+							this.candidateNationalities.options?.length || 0,
 							...response.docs.map((fieldObject: any, index: number) => {
 								return {
 									id: index,
@@ -167,14 +172,18 @@ export class StageActionCategoryFormComponent implements OnInit, OnChanges {
 			);
 	}
 
-	projectLocationChanged($event: any): void {
-		this.selectedProjectLocation = this.projectLocation.options?.find(option => {
-			return option.key === $event.id;
+	projectLocationsChanged($event: any): void {
+		this.selectedProjectLocations = $event.id.map((id: string) => {
+			return this.projectLocations.options?.find(option => {
+				return option.key === id;
+			});
 		});
 	}
-	candidateNationalityChanged($event: any): void {
-		this.selectedCandidateNationality = this.projectLocation.options?.find(option => {
-			return option.key === $event.id;
+	candidateNationalitiesChanged($event: any): void {
+		this.selectedCandidateNationalities = $event.id.map((id: string) => {
+			return this.candidateNationalities.options?.find(option => {
+				return option.key === id;
+			});
 		});
 	}
 }

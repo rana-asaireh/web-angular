@@ -11,22 +11,22 @@
 			</div>
 			<div class="col-12 col-md-4">
 				<hyr-form-input
-					[input]="projectLocation"
+					[input]="projectLocations"
 					[form]="form"
 					class="col-12 col-md-4"
 					(dropDownSearch)="loadCountries({ term: $event.data.term, field: 'projectLocation' }).subscribe()"
-					(dropdownChanged)="projectLocationChanged($event)"
+					(dropdownChanged)="projectLocationsChanged($event)"
 				></hyr-form-input>
 			</div>
 			<div class="col-12 col-md-4">
 				<hyr-form-input
-					[input]="candidateNationality"
+					[input]="candidateNationalities"
 					[form]="form"
 					class="col-12 col-md-4"
 					(dropDownSearch)="
 						loadCountries({ term: $event.data.term, field: 'candidateNationality' }).subscribe()
 					"
-					(dropdownChanged)="candidateNationalityChanged($event)"
+					(dropdownChanged)="candidateNationalitiesChanged($event)"
 				></hyr-form-input>
 			</div>
 		</div>

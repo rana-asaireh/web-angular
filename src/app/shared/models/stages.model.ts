@@ -67,8 +67,8 @@ export interface CheckListItem {
 export interface ActionCategory {
 	_id: string;
 	name: string;
-	project_location: string;
-	candidate_nationality: string;
+	project_locations: string[];
+	candidate_nationalities: string[];
 	check_list?: CheckListItem[];
 	stage: string;
 	__v: number;
