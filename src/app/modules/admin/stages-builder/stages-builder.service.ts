@@ -94,7 +94,7 @@ export class StagesBuilderService {
 	}
 	deleteStageCategoryItem(stageId: string, categoryId: string, itemId: string): Observable<any> {
 		return this.http.delete(
-			`${apiPaths.admin.stagesBuilder.deleteCategory
+			`${apiPaths.admin.stagesBuilder.deleteCategoryItem
 				.replace('{id}', stageId)
 				.replace('{categoryId}', categoryId)
 				.replace('{itemId}', itemId)}`,
