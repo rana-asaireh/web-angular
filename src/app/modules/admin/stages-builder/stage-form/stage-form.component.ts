@@ -63,10 +63,10 @@ export class StageFormComponent implements OnInit {
 	// TODO: remove test code
 	canEditCategory = true;
 	canDeleteCategory = true;
-	creatingNewStage = false;
 	canEditCheckListItem = true;
 	canDeleteCheckListItem = true;
-	canAddNewItemList = true;
+	canAddNewCheckListItem = true;
+	creatingNewStage = false;
 	stageDetails: Stage | null = null;
 
 	constructor(

@@ -53,7 +53,10 @@ export class StagesBuilderService {
 			order: number;
 		},
 	): Observable<any> {
-		return this.http.put(`${apiPaths.admin.stagesBuilder.updateOrder.replace('{id}', id)}`, body);
+		return this.http.put(
+			`${apiPaths.admin.stagesBuilder.updateOrder.replace('{id}', id).replace('{order}', body.order.toString())}`,
+			{},
+		);
 	}
 	updateStageCategory(id: string, categoryId: string, body: UpdateStageRequest): Observable<any> {
 		const saveObject = {
