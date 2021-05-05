@@ -424,7 +424,11 @@
 			"key": "Key",
 			"english": "English",
 			"arabic": "Arabic",
-			"actions": "Actions"
+			"actions": "Actions",
+			"add_new_dictionary": "Add New Dictionary",
+			"edit_dictionary": "Edit Dictionary",
+			"submit": "Submit",
+			"cancel": "Cancel"
 		}
 	},
 	"job_seeker": {

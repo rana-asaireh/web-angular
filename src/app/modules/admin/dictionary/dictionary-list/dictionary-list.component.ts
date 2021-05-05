@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ADMIN_ROLES } from '@shared/constants';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { CreateDictionaryComponent } from '../create-dictionary/create-dictionary.component';
 
 @Component({
 	selector: 'hyr-dictionary-list',
@@ -12,7 +14,7 @@ export class DictionaryListComponent implements OnInit {
 	canEdit = false;
 	canDelete = false;
 
-	constructor(private currentUserService: CurrentUserService) {}
+	constructor(private currentUserService: CurrentUserService, public modalService: NgbModal) {}
 
 	ngOnInit(): void {
 		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_CREATE);
@@ -22,5 +24,18 @@ export class DictionaryListComponent implements OnInit {
 
 	searchSubmitted(event: any): void {
 		console.log(event);
+	}
+
+	openCreateDictionaryModal(): void {
+		const modal = this.modalService.open(CreateDictionaryComponent);
+		modal.result
+			.then(
+				() => {
+					// submit
+				},
+				() => {},
+			)
+			.catch(() => {})
+			.finally();
 	}
 }

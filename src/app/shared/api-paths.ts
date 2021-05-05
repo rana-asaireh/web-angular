@@ -238,6 +238,12 @@ export const apiPaths = {
 			action: `${environment.apiPath}/job-post/{id}/action/{action}`,
 			getAdminById: `${environment.apiPath}/admins/{id}`,
 		},
+		dictionary: {
+			getAll: `${environment.apiPath}/dictionary/`,
+			create: `${environment.apiPath}/dictionary/`,
+			update: `${environment.apiPath}/dictionary/{id}`,
+			delete: `${environment.apiPath}/dictionary/{id}`,
+		},
 	},
 	jobSeeker: {
 		getCompleteSignupSchema: environment.apiPath + '/job-seeker-registration-from/main',

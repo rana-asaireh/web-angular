@@ -9,7 +9,13 @@
 				label="settings.dictionary.export_excel_file"
 			>
 			</hyr-button>
-			<hyr-button *ngIf="canCreate" type="button" classes="btn-primary" label="settings.dictionary.create_new">
+			<hyr-button
+				*ngIf="canCreate"
+				type="button"
+				classes="btn-primary"
+				label="settings.dictionary.create_new"
+				(clicked)="openCreateDictionaryModal()"
+			>
 			</hyr-button>
 		</div>
 	</div>
@@ -33,7 +39,7 @@
 				</th>
 			</tr>
 			<tbody>
-				<tr class="border rounded my-2" *ngFor="let item of [1, 2, 3, 4, 5]">
+				<tr class="border-bottom" *ngFor="let item of [1, 2, 3, 4, 5]">
 					<td class="text-headings">key</td>
 					<td class="text-headings">en</td>
 					<td class="text-headings">ar</td>
