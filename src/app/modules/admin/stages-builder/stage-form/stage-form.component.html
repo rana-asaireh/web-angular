@@ -12,17 +12,11 @@
 		<div class="row">
 			<div class="col-12 col-md-6">
 				<div class="row">
-					<hyr-form-input
-						[input]="name"
-						[form]="form"
-						class="col-12 col-md-4"
-						(focusout)="updateNameIfNeeded()"
-					></hyr-form-input>
+					<hyr-form-input [input]="name" [form]="form" class="col-12 col-md-4"></hyr-form-input>
 					<hyr-form-input
 						[input]="canBeSkipped"
 						[form]="form"
 						class="col-auto"
-						(checkboxUpdated)="id ? updateStage() : ''"
 						*ngIf="!stageDetails?.fixed"
 					></hyr-form-input>
 				</div>
@@ -38,7 +32,6 @@
 						[input]="finalStage"
 						[form]="form"
 						class="col-auto"
-						(checkboxUpdated)="id ? updateStage() : ''"
 						*ngIf="!stageDetails?.fixed"
 					></hyr-form-input>
 					<div class="col-12 col-md-4 d-flex align-items-end">
@@ -47,6 +40,13 @@
 							classes="btn-primary"
 							(clicked)="openAddNewCategoryPopup()"
 							label="settings.stages_builder.add_new_category"
+						>
+						</hyr-button>
+						<hyr-button
+							*ngIf="id"
+							classes="btn-primary mx-3"
+							(clicked)="updateStage()"
+							label="settings.stages_builder.update"
 						>
 						</hyr-button>
 					</div>

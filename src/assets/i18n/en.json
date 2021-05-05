@@ -462,7 +462,8 @@
 			"updated_successfully": "Updated Successfully",
 			"category_deleted_successfully": "Category deleted successfully",
 			"category_item_deleted_successfully": "Category item deleted successfully",
-			"in_charge_required": "In charge required"
+			"in_charge_required": "In charge required",
+			"update": "Update"
 		}
 	},
 	"job_seeker": {

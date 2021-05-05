@@ -236,14 +236,6 @@ export class StageFormComponent implements OnInit {
 		}
 	}
 
-	updateNameIfNeeded(): void {
-		const nameFormControl = this.form?.get('name');
-		if (nameFormControl?.dirty && this.stageDetails?._id) {
-			nameFormControl?.markAsPristine();
-			this.updateStage();
-		}
-	}
-
 	associatedActionDropdownChanged(event: any): void {
 		this.selectedAction = this.associatedActionsList.find(action => action._id === event.id) || null;
 	}
