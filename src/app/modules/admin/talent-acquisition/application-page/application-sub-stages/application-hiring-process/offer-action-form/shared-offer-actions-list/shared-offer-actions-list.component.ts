@@ -31,7 +31,6 @@ export class SharedOfferActionsListComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.getSharedOffersList();
-		console.log(this.userService.getUserData().user._id);
 		this.currentUserId = this.userService.getUserData().user._id;
 	}
 

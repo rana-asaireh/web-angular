@@ -27,8 +27,7 @@
 						<div class="fs-13">
 							<span>{{ 'job_seeker.shared_at' | translate }}: </span>
 							<span>
-								{{ jobItem.job_offer.approved_by_jobseeker.shared_at | date: 'd MMM, y' }}
-								{{ jobItem.job_offer.approved_by_jobseeker.shared_at | date: 'shortTime' }}
+								{{ jobItem.job_offer.approved_by_jobseeker.shared_at | date: 'd MMM, y h:mm a' }}
 							</span>
 						</div>
 					</div>

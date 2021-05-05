@@ -29,7 +29,6 @@ export class MyJobsComponent implements OnInit {
 	loadMyJobs(): void {
 		this.jobsService.getMyJobs(this.userService.getUserData().user._id).subscribe(data => {
 			this.myJobsList = data;
-			// test
 		});
 	}
 

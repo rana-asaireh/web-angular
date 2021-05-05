@@ -69,8 +69,6 @@ export class OfferRequisitionComponent implements OnInit {
 			this.currentRequisition = result;
 			this.formGroup.get('org-check')?.patchValue(this.currentRequisition.org_structure);
 			this.formGroup.get('fixed-check')?.patchValue(!this.currentRequisition.org_structure);
-			console.log(this.currentRequisition.approvers_first);
-			console.log(this.formGroup.get('approvers_first'));
 			this.formGroup.get('approvers_first')?.patchValue(this.currentRequisition.approvers_first);
 		});
 	}
@@ -82,7 +80,6 @@ export class OfferRequisitionComponent implements OnInit {
 					if (this.currentRequisition && this.currentRequisition.hasOwnProperty('org_structure')) {
 						this.currentRequisition.org_structure = true;
 						this.currentRequisition.org_structure_approvers = [];
-						console.log(typeof this.formGroup.controls.approvers_first.value);
 						this.currentRequisition.approvers_first = this.formGroup.controls.approvers_first.value;
 					}
 
@@ -100,8 +97,6 @@ export class OfferRequisitionComponent implements OnInit {
 	}
 
 	isApproverUpdated($event: any): void {
-		console.log($event.value);
-		console.log(this.formGroup.controls.approvers_first);
 		this.formGroup.controls.approvers_first.patchValue($event.value);
 	}
 }
