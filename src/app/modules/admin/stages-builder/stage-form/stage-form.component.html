@@ -83,7 +83,7 @@
 					<div class="d-flex user-actions justify-content-md-end justify-content-sm-start align-items-start">
 						<hyr-button
 							*ngIf="canEditCheckListItem"
-							(clicked)="editCheckListItem(category, checkListItem)"
+							(clicked)="editCheckListItem(category, checkListItem, i)"
 							icon="create"
 							ngbTooltip="{{ 'settings.stages_builder.edit_check_list_item' | translate }}"
 						>

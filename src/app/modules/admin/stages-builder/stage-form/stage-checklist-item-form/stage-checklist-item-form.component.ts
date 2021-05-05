@@ -14,6 +14,7 @@ import { CheckListItem } from '@shared/models/stages.model';
 })
 export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 	@Input() itemObject: CheckListItem | null = null;
+	@Input() editMode = false;
 	form: FormGroup | null = null;
 	name: InputBase<string> = new TextBox({
 		key: 'name',

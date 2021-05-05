@@ -47,9 +47,7 @@
 				classes="btn-primary"
 				(clicked)="closePopup()"
 				[label]="
-					itemObject && itemObject._id
-						? 'settings.stages_builder.edit_category'
-						: 'settings.stages_builder.add_new_category'
+					editMode ? 'settings.stages_builder.edit_category' : 'settings.stages_builder.add_new_category'
 				"
 			>
 			</hyr-button>

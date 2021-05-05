@@ -80,12 +80,12 @@ export class StageFormComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.buildForm();
 		this.route.paramMap.subscribe(params => {
 			this.id = params.get('id') || '';
 			// load stage data
 			combineLatest([this.loadStageInfo(this.id), this.loadActions()]).subscribe(([stageDetails, actions]) => {
 				this.stageDetails = stageDetails;
-				this.buildForm();
 				this.associatedActionsList = actions;
 				if (stageDetails.actions && stageDetails.actions[0]) {
 					this.selectedAction = actions.find(action => action._id === stageDetails.actions[0]._id) || null;
@@ -98,12 +98,12 @@ export class StageFormComponent implements OnInit {
 					final_stage: stageDetails.final_stage,
 				});
 				// disable all inputs except name if fixed stage
-				if (this.stageDetails.fixed) {
+				if (this.stageDetails?.fixed) {
 					this.form?.get('action')?.disable();
 					this.form?.get('skippable')?.disable();
 					this.form?.get('final_stage')?.disable();
 				}
-				this.categories = this.parseCategoriesFromAPIToFormModel(this.stageDetails);
+				this.categories = this.stageDetails ? this.parseCategoriesFromAPIToFormModel(this.stageDetails) : [];
 			});
 		});
 	}
@@ -243,7 +243,7 @@ export class StageFormComponent implements OnInit {
 
 	updateNameIfNeeded(): void {
 		const nameFormControl = this.form?.get('name');
-		if (nameFormControl?.dirty) {
+		if (nameFormControl?.dirty && this.stageDetails?._id) {
 			nameFormControl?.markAsPristine();
 			this.updateStage();
 		}
@@ -310,6 +310,7 @@ export class StageFormComponent implements OnInit {
 			size: 'lg',
 		});
 		modalReference.componentInstance.categoryObject = categoryToEdit;
+		modalReference.componentInstance.editMode = true;
 		modalReference.result.then(
 			category => {
 				const index = this.categories.findIndex(cat => {
@@ -394,21 +395,15 @@ export class StageFormComponent implements OnInit {
 		);
 	}
 
-	editCheckListItem(category: ActionCategory, checkListToEdit: any): void {
+	editCheckListItem(category: ActionCategory, checkListToEdit: any, index: number): void {
 		const modalReference = this.modalService.open(StageChecklistItemFormComponent, {
 			size: 'lg',
 		});
 		modalReference.componentInstance.itemObject = checkListToEdit;
+		modalReference.componentInstance.editMode = true;
 		modalReference.result.then(
 			item => {
-				const index =
-					category.check_list?.findIndex(it => {
-						return it._id === checkListToEdit._id;
-					}) || -1;
-				if (index > -1) {
-					category.check_list?.splice(index, 1, item);
-				}
-
+				category.check_list?.splice(index, 1, item);
 				if (this.stageDetails?._id) {
 					this.stagesBuilderService
 						.updateStageCategoryItem(this.stageDetails._id, category._id, item._id, item)

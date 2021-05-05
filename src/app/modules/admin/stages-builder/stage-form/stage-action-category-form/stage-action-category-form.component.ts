@@ -18,6 +18,7 @@ import { CountriesAndCitiesService } from '../../../dropdown-values/countries-an
 })
 export class StageActionCategoryFormComponent implements OnInit, OnChanges {
 	@Input() categoryObject: any = {};
+	@Input() editMode = false;
 	form: FormGroup | null = null;
 	name: InputBase<string> = new TextBox({
 		key: 'name',
