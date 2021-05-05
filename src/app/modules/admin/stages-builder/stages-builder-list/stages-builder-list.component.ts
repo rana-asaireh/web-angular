@@ -124,7 +124,7 @@ export class StagesBuilderListComponent implements OnInit {
 			list.splice(index, 0, event.data);
 			if (list[index]) {
 				const item = list[index];
-				this.stagesBuilderService.updateStageOrder(item._id, { order: index }).subscribe(() => {});
+				this.stagesBuilderService.updateStageOrder(item._id, { order: index + 1 }).subscribe(() => {});
 			}
 		}
 	}
