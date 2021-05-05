@@ -70,6 +70,10 @@ export class StageActionCategoryFormComponent implements OnInit, OnChanges {
 						(nationality: any) => nationality?.key,
 					),
 				});
+
+				// set initial value for this.selectedProjectLocations and this.selectedCandidateNationalities
+				this.selectedProjectLocations = this.categoryObject.selectedProjectLocations?.slice();
+				this.selectedCandidateNationalities = this.categoryObject.selectedCandidateNationalities?.slice();
 			}
 			// here we need to load countries for both dropdown: nationality and project location and we need to make sure that the selected values are in the dropdown first 10 items, else we need to add them
 			this.loadCountries({ term: '', field: 'both' }).subscribe(() => {
