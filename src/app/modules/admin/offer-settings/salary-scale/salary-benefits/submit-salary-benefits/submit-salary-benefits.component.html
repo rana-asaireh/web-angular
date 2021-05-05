@@ -1,0 +1,13 @@
+<div class="h-100 light-shadow">
+	<header class="page-head">
+		<span *ngIf="action === 'create'">{{ 'settings.offer_settings.add_new_benefits' | translate }}</span>
+		<span *ngIf="action === 'update'">{{ 'settings.offer_settings.edit_benefits' | translate }}</span>
+	</header>
+	<!--    <hyr-submit-evaluation-form-->
+	<!--        (formSubmitted)="submitEvaluationForm($event)"-->
+	<!--        [evaluationFormDetails]="evaluationFormDetails"-->
+	<!--        [action]="action"-->
+	<!--    ></hyr-submit-evaluation-form>-->
+	<hyr-submit-salary-benefits-form (formSubmitted)="submitSalaryBenefitForm($event)" [action]="action">
+	</hyr-submit-salary-benefits-form>
+</div>

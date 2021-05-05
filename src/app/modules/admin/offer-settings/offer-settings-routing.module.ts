@@ -17,6 +17,8 @@ import { OfferRequisitionCreateGuard } from './offer-requisition/guards/create.g
 import { InternalBenchmarkListGuard } from './salary-scale/guards/internal-benchmark-list.guard';
 import { SalaryRangeListGuard } from './salary-scale/guards/salary-range-list.guard';
 import { SalaryScaleUnitsListGuard } from './salary-scale/guards/salary-scale-units-list.guard';
+import { SubmitSalaryBenefitsComponent } from './salary-scale/salary-benefits/submit-salary-benefits/submit-salary-benefits.component';
+import { SalaryBenefitsListComponent } from './salary-scale/salary-benefits/salary-benefits-list/salary-benefits-list.component';
 
 const routes: Routes = [
 	{ path: 'offer-letter', component: OfferLettersListComponent, canActivate: [OfferLetterListGuard] },
@@ -30,6 +32,11 @@ const routes: Routes = [
 		canActivate: [InternalBenchmarkListGuard],
 	},
 	{ path: 'salary-scale/salary-range', component: SalaryRangeComponent, canActivate: [SalaryRangeListGuard] },
+	// TODO :: should add guard for benefits creation
+	{ path: 'salary-scale/benefits', component: SalaryBenefitsListComponent },
+	{ path: 'salary-scale/benefits/submit', component: SubmitSalaryBenefitsComponent },
+	{ path: 'salary-scale/benefits/submit/:id', component: SubmitSalaryBenefitsComponent },
+
 	{ path: 'offer-requisition', component: OfferRequisitionComponent, canActivate: [OfferRequisitionCreateGuard] },
 	{
 		path: 'offer-requisition/:type',

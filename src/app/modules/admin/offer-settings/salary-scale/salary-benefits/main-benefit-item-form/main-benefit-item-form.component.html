@@ -1,0 +1,46 @@
+<div class="mt-4">
+	<h6 class="fs-16 border-bottom pb-3 mb-3">
+		{{ 'settings.offer_settings.add_benefits_list' | translate }} <span class="text-black">(100%)</span>
+	</h6>
+	<div
+		class="row mb-3 pb-3 border-bottom"
+		*ngFor="let benefit of mainBenefits.controls; let last = last; let index = index"
+	>
+		<div class="col-md-6 col-lg-4">
+			<hyr-form-input [controlName]="'name'" [input]="name" [form]="benefit"></hyr-form-input>
+		</div>
+		<div class="col-md-2">
+			<hyr-form-input
+				[controlName]="'percentage'"
+				[input]="percentage"
+				[form]="benefit"
+				(textBoxUpdated)="percentageUpdated($event)"
+			></hyr-form-input>
+		</div>
+		<div class="col-md-2">
+			<hyr-form-input [controlName]="'amount'" [input]="amount" [form]="benefit"></hyr-form-input>
+		</div>
+		<div class="mt-4 pt-2">
+			<hyr-button
+				icon="delete_outline"
+				classes="btn-outline-danger btn-sm p-1 fs-33"
+				type="button"
+				*ngIf="mainBenefits.controls.length > 1"
+				(clicked)="removeMainBenefit(index)"
+			>
+			</hyr-button>
+			<hyr-button
+				icon="add"
+				classes="btn-outline-primary btn-sm p-1 mx-2 font-weight-bold fs-32"
+				type="button"
+				*ngIf="last"
+				(clicked)="addNewBenefit()"
+			>
+			</hyr-button>
+		</div>
+
+		<div class="col-12 mt-3">
+			<hyr-sub-benefit-item-form [mainBenefit]="benefit"></hyr-sub-benefit-item-form>
+		</div>
+	</div>
+</div>

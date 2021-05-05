@@ -242,6 +242,14 @@ export class LeftNavService {
 											ADMIN_ROLES.SALARY_RANGE_LIST,
 										),
 									},
+									{
+										title: 'Benefits',
+										link: '/admin/offer-settings/salary-scale/benefits',
+										// TODO:: should implement correct permession
+										hasPermission: this.currentUserService.hasPermission(
+											ADMIN_ROLES.SALARY_RANGE_LIST,
+										),
+									},
 								],
 							},
 						],

@@ -8,7 +8,6 @@ import { AdminRoutingModule } from './modules/admin/admin-routing.module';
 import { JobSeekerLayoutComponent } from './layout/job-seeker-layout/job-seeker-layout.component';
 import { IsAdminGuard } from './modules/admin/guards/isAdmin.guard';
 import { IsJobSeekerGuard } from './modules/job-seeker/guards/is-job-seeker.guard';
-import { AuthGuard } from './modules/auth/guards/auth.guard';
 
 const routes: Routes = [
 	{
@@ -71,7 +70,7 @@ const routes: Routes = [
 			},
 		],
 	},
-	{ path: '', redirectTo: !AuthGuard ? 'auth' : 'admin/dropdown-values/job-seeker/sectors', pathMatch: 'full' },
+	{ path: '', redirectTo: 'admin/dropdown-values/job-seeker/sectors', pathMatch: 'full' },
 	{ path: '**', component: PageNotFoundLayoutComponent },
 ];
 

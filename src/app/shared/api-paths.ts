@@ -148,7 +148,7 @@ export const apiPaths = {
 			delete: `${environment.apiPath}/evaluation-forms/{id}`,
 		},
 		orgStructure: {
-			getAll: `${environment.apiPath}/org-structures/`,
+			getAll: `${environment.apiPath}/org-structures`,
 			create: `${environment.apiPath}/org-structures/`,
 			getItem: `${environment.apiPath}/org-structures/{id}`,
 			update: `${environment.apiPath}/org-structures/{id}`,
@@ -181,6 +181,10 @@ export const apiPaths = {
 			deleteScaleUnits: `${environment.apiPath}/salary-scale-units/`,
 			createScaleUnits: `${environment.apiPath}/salary-scale-units/`,
 			generateSalaryRange: `${environment.apiPath}/salary-ranges/range`,
+			salaryBenefitsList: `${environment.apiPath}/salary-ranges/range`,
+			createSalaryBenefit: `${environment.apiPath}/salary-ranges/range`,
+			updateSalaryBenefit: `${environment.apiPath}/salary-ranges/range/{id}`,
+			deleteSalaryBenefit: `${environment.apiPath}/salary-ranges/range/{id}`,
 		},
 		emailTemplates: {
 			getAll: `${environment.apiPath}/email-templates/`,
