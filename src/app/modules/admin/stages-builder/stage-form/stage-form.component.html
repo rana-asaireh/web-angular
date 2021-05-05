@@ -23,6 +23,7 @@
 						[form]="form"
 						class="col-auto"
 						(checkboxUpdated)="id ? updateStage() : ''"
+						*ngIf="!stageDetails?.fixed"
 					></hyr-form-input>
 				</div>
 				<div class="row mt-4">
@@ -31,12 +32,14 @@
 						[form]="form"
 						class="col-12 col-md-4"
 						(dropdownChanged)="associatedActionDropdownChanged($event)"
+						*ngIf="!stageDetails?.fixed"
 					></hyr-form-input>
 					<hyr-form-input
 						[input]="finalStage"
 						[form]="form"
 						class="col-auto"
 						(checkboxUpdated)="id ? updateStage() : ''"
+						*ngIf="!stageDetails?.fixed"
 					></hyr-form-input>
 					<div class="col-12 col-md-4 d-flex align-items-end">
 						<hyr-button

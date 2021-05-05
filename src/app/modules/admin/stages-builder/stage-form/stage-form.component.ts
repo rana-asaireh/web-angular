@@ -376,7 +376,7 @@ export class StageFormComponent implements OnInit {
 			candidate_nationalities: category.selectedCandidateNationalities?.map(
 				(nationality: any) => nationality.key,
 			),
-			check_list: category.check_list || [],
+			check_list: category.check_list && category.check_list.length ? category.check_list : undefined,
 		};
 	}
 
