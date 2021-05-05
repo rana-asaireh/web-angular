@@ -110,7 +110,7 @@ export class StagesBuilderListComponent implements OnInit {
 		list.splice(index, 1);
 	}
 
-	onDrop(event: DndDropEvent, list?: any[]): boolean {
+	onDrop(event: DndDropEvent, list?: any[]): void {
 		if (list) {
 			let index = event.index;
 			if (typeof index === 'undefined') {
@@ -119,22 +119,14 @@ export class StagesBuilderListComponent implements OnInit {
 			// prevent dropping on fixed or after fixed stage
 			if ((list[index] && list[index].fixed) || !list[index]) {
 				list.splice(this.currentlyDraggedIndex, 0, event.data);
-				return false;
+				return;
 			}
 			list.splice(index, 0, event.data);
 			if (list[index]) {
 				const item = list[index];
-				const objectToSave = {
-					stage: {
-						...item,
-						order: index + 1,
-					},
-				};
-				this.stagesBuilderService.updateStage(item._id, objectToSave).subscribe(() => {});
+				this.stagesBuilderService.updateStageOrder(item._id, { order: index }).subscribe(() => {});
 			}
-			return true;
 		}
-		return false;
 	}
 
 	onDelete(item: Stage): void {

@@ -8,6 +8,7 @@
 				class="mr-1"
 				(formSubmitted)="submitSearch($event)"
 				[filter]="selectedFilter"
+				[hideFilter]="true"
 			></hyr-search-bar>
 			<hyr-button
 				type="button"
@@ -48,7 +49,6 @@
 							[canDelete]="!item.fixed"
 							[canReorder]="!item.fixed && !item.deleted"
 							[canEdit]="item && canUpdate && !item.deleted"
-							[deleted]="item.deleted"
 							(delete)="onDelete(item)"
 							(edit)="onEdit(item)"
 						></hyr-list-card>

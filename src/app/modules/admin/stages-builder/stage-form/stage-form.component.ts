@@ -221,7 +221,7 @@ export class StageFormComponent implements OnInit {
 					skippable: !!this.form.value.skippable,
 					final_stage: !!this.form.value.final_stage,
 					action: this.form.value.action,
-					order: 3,
+					order: this.stageDetails?.order || 3,
 				},
 			};
 			if (options?.withCategories) {
@@ -234,9 +234,9 @@ export class StageFormComponent implements OnInit {
 					};
 				});
 			}
-			this.stagesBuilderService.updateStage(this.id, payload).subscribe(
+			this.stagesBuilderService.updateStage(this.id, payload as any).subscribe(
 				_ => {
-					this.toastService.show(this.translate.instant('settings.stages_builder.created_successfully'), {
+					this.toastService.show(this.translate.instant('settings.stages_builder.updated_successfully'), {
 						classname: 'bg-success text-light',
 						delay: TOAST_DEFAULT_DELAY,
 					});

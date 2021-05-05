@@ -45,10 +45,15 @@ export class StagesBuilderService {
 		);
 	}
 	updateStage(id: string, body: UpdateStageRequest): Observable<any> {
-		const saveObject = {
-			...body,
-		};
-		return this.http.put(`${apiPaths.admin.stagesBuilder.update.replace('{id}', id)}`, saveObject);
+		return this.http.put(`${apiPaths.admin.stagesBuilder.update.replace('{id}', id)}`, body);
+	}
+	updateStageOrder(
+		id: string,
+		body: {
+			order: number;
+		},
+	): Observable<any> {
+		return this.http.put(`${apiPaths.admin.stagesBuilder.updateOrder.replace('{id}', id)}`, body);
 	}
 	updateStageCategory(id: string, categoryId: string, body: UpdateStageRequest): Observable<any> {
 		const saveObject = {
@@ -74,7 +79,7 @@ export class StagesBuilderService {
 
 	deleteStage(id: string, restore?: boolean): Observable<any> {
 		return this.http.delete(
-			`${apiPaths.admin.stagesBuilder.delete.replace('{id}', id)}${restore ? '&_restore' + restore : ''}`,
+			`${apiPaths.admin.stagesBuilder.delete.replace('{id}', id)}${restore ? '?_restore=' + restore : ''}`,
 		);
 	}
 	deleteStageCategory(stageId: string, categoryId: string): Observable<any> {

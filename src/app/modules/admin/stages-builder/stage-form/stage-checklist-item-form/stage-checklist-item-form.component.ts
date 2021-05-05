@@ -64,6 +64,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			hideTopLabel: true,
 		},
 	});
+	inChargeRequiredError = false;
 	constructor(public modal: NgbActiveModal, private inputsGeneratorService: InputsGeneratorService) {}
 
 	ngOnInit(): void {
@@ -106,7 +107,13 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 				this.uploadFromCandidate,
 			]);
 		} else {
-			this.form = this.inputsGeneratorService.generateFormGroup([this.name, this.documentUpload]);
+			this.form = this.inputsGeneratorService.generateFormGroup([
+				this.name,
+				this.documentUpload,
+				this.uploadFromRecruiter,
+				this.uploadFromAgency,
+				this.uploadFromCandidate,
+			]);
 		}
 	}
 
@@ -116,44 +123,33 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 				this.twoWayUpload.key,
 				this.inputsGeneratorService.generateFormControl(this.twoWayUpload),
 			);
-			this.form?.addControl(
-				this.uploadFromRecruiter.key,
-				this.inputsGeneratorService.generateFormControl(this.uploadFromRecruiter),
-			);
-			this.form?.addControl(
-				this.uploadFromAgency.key,
-				this.inputsGeneratorService.generateFormControl(this.uploadFromAgency),
-			);
-			this.form?.addControl(
-				this.uploadFromCandidate.key,
-				this.inputsGeneratorService.generateFormControl(this.uploadFromCandidate),
-			);
 		} else {
 			this.form?.removeControl(this.twoWayUpload.key);
-			this.form?.removeControl(this.uploadFromRecruiter.key);
-			this.form?.removeControl(this.uploadFromAgency.key);
-			this.form?.removeControl(this.uploadFromCandidate.key);
 		}
+		this.inChargeCheckBoxUpdated();
 	}
 
-	/* inChargeCheckBoxUpdated(): void {
+	inChargeCheckBoxUpdated(): void {
 		const formValue = this.form?.value;
-		if (formValue[this.uploadFromRecruiter.key] && formValue[this.uploadFromAgency.key]) {
-			this.form?.get(this.uploadFromCandidate.key)?.disable();
-		} else if (formValue[this.uploadFromRecruiter.key] && formValue[this.uploadFromCandidate.key]) {
-			this.form?.get(this.uploadFromAgency.key)?.disable();
-		} else if (formValue[this.uploadFromAgency.key] && formValue[this.uploadFromCandidate.key]) {
-			this.form?.get(this.uploadFromRecruiter.key)?.disable();
+		if (formValue[this.twoWayUpload.key]) {
+			if (formValue[this.uploadFromRecruiter.key] && formValue[this.uploadFromAgency.key]) {
+				this.form?.get(this.uploadFromCandidate.key)?.disable();
+			} else if (formValue[this.uploadFromRecruiter.key] && formValue[this.uploadFromCandidate.key]) {
+				this.form?.get(this.uploadFromAgency.key)?.disable();
+			} else if (formValue[this.uploadFromAgency.key] && formValue[this.uploadFromCandidate.key]) {
+				this.form?.get(this.uploadFromRecruiter.key)?.disable();
+			}
 		} else {
 			this.form?.get(this.uploadFromCandidate.key)?.enable();
 			this.form?.get(this.uploadFromAgency.key)?.enable();
 			this.form?.get(this.uploadFromRecruiter.key)?.enable();
 		}
 	}
- */
+
 	closePopup(): void {
 		this.form?.markAllAsTouched();
-		if (this.form?.valid) {
+		this.inChargeRequiredError = !this.isInChargeValid();
+		if (this.form?.valid && !this.inChargeRequiredError) {
 			this.modal.close({
 				name: this.form.value.name,
 				document: !!this.form.value.document,
@@ -161,6 +157,16 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 				incharge: this.getInCharge(this.form.value),
 			});
 		}
+	}
+
+	isInChargeValid(): boolean {
+		const incharge = this.getInCharge(this.form?.value);
+		// if we have two way upload checked, then we need it ti be exactly two incharge
+		if (incharge && this.form?.value[this.twoWayUpload.key]) {
+			return incharge.length === 2;
+		}
+		// else one incharge at least required
+		return !!incharge.length;
 	}
 
 	getInCharge(checkListItem: any): string[] {

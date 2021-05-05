@@ -49,7 +49,7 @@ export interface UpdateStageRequest {
 		name: string;
 		skippable: boolean;
 		final_stage: boolean;
-		action: string;
+		actions: string[];
 		order: number;
 	};
 }

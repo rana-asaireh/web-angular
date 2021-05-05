@@ -245,6 +245,7 @@ export const apiPaths = {
 			createCategory: environment.apiPath + '/application-stages/{id}/category',
 			createCategoryItem: environment.apiPath + '/application-stages/{id}/category/{categoryId}/category-item',
 			update: environment.apiPath + '/application-stages/{id}',
+			updateOrder: environment.apiPath + '/application-stages/{id}/order',
 			updateCategory: environment.apiPath + '/application-stages/{id}/category/{categoryId}',
 			updateCategoryItem:
 				environment.apiPath + '/application-stages/{id}/category/{categoryId}/category-item/{itemId}',
