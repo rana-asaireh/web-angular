@@ -243,6 +243,8 @@ export const apiPaths = {
 			create: `${environment.apiPath}/dictionary/`,
 			update: `${environment.apiPath}/dictionary/{id}`,
 			delete: `${environment.apiPath}/dictionary/{id}`,
+			categories: `${environment.apiPath}/dictionary/categories`,
+			getByCategory: `${environment.apiPath}/dictionary/categories/{name}`, // change this
 		},
 	},
 	jobSeeker: {

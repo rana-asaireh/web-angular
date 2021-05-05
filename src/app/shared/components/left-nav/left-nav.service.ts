@@ -9,7 +9,8 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 export class LeftNavService {
 	constructor(private currentUserService: CurrentUserService) {}
 
-	getLeftNavSections(): LeftNavItem[] {
+	dictionaryCategories: string[] = [];
+	getLeftNavSections(dictionaryCategories: string[]): LeftNavItem[] {
 		return [
 			{
 				section: 'settings',
@@ -265,6 +266,13 @@ export class LeftNavService {
 						title: 'Dictionary',
 						link: '/admin/dictionary',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_LIST),
+						children: dictionaryCategories.map(category => {
+							return {
+								title: category,
+								link: `/admin/dictionary/dictionary-list/${category}`,
+								hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_LIST),
+							};
+						}),
 					},
 				],
 			},

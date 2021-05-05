@@ -11,25 +11,24 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 })
 export class CreateDictionaryComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
+	@Input() disableKey = false;
 	key = new TextBox({
 		key: 'key',
 		label: 'settings.dictionary.key',
 		placeholder: '',
-		config: { classes: '' },
+		config: { isReadOnly: false },
 		validation: { required: true },
 	});
 	english = new TextBox({
 		key: 'english',
 		label: 'settings.dictionary.english',
 		placeholder: '',
-		config: { classes: '' },
 		validation: { required: true },
 	});
 	arabic = new TextBox({
 		key: 'arabic',
 		label: 'settings.dictionary.arabic',
 		placeholder: '',
-		config: { classes: '' },
 		validation: { required: true },
 	});
 
@@ -39,6 +38,9 @@ export class CreateDictionaryComponent implements OnInit {
 		this.form.addControl('key', this.inputsGeneratorService.generateFormControl(this.key));
 		this.form.addControl('english', this.inputsGeneratorService.generateFormControl(this.english));
 		this.form.addControl('arabic', this.inputsGeneratorService.generateFormControl(this.arabic));
+		if (this.key.config) {
+			this.key.config.isReadOnly = this.disableKey;
+		}
 	}
 
 	submitForm(): void {

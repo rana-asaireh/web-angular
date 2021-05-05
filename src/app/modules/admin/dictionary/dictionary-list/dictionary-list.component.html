@@ -44,7 +44,13 @@
 					<td class="text-headings">en</td>
 					<td class="text-headings">ar</td>
 					<td>
-						<hyr-button *ngIf="canEdit" type="button" classes="p-1 text-headings border-body" icon="edit">
+						<hyr-button
+							*ngIf="canEdit"
+							type="button"
+							classes="p-1 text-headings border-body"
+							icon="edit"
+							(clicked)="openCreateDictionaryModal(true)"
+						>
 						</hyr-button>
 						<hyr-button
 							*ngIf="canDelete"
@@ -56,5 +62,14 @@
 				</tr>
 			</tbody>
 		</table>
+		<hyr-pagination
+			*ngIf="dictionaryItemsList && dictionaryItemsList.totalPages > 1"
+			(valueChange)="changePage($event)"
+			[page]="pagination.page"
+			[collectionSize]="pagination.collectionSize"
+			[pageSize]="pagination.pageSize"
+			class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
+			[maxSize]="2"
+		></hyr-pagination>
 	</div>
 </div>

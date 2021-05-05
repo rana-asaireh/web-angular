@@ -8,3 +8,21 @@ export interface DictionaryItem {
 	createdAt?: Date;
 	updatedAt?: Date;
 }
+
+export interface CategoryDictionaryItem {
+	en: DictionaryItem;
+	ar: DictionaryItem;
+}
+
+export interface CategoryDictionaryItemsGetModel {
+	docs: CategoryDictionaryItem[];
+	totalDocs: number;
+	limit: number;
+	totalPages: number;
+	page: number;
+	pagingCounter: number;
+	hasPrevPage: boolean;
+	hasNextPage: boolean;
+	prevPage?: any;
+	nextPage: number;
+}

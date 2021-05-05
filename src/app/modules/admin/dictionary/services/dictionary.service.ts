@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
+import { CategoryDictionaryItemsGetModel, DictionaryItem } from '@shared/models/dictionary.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -18,7 +19,7 @@ export class DictionaryService {
 		);
 	}
 
-	createItem(dictionaryItem: any): Observable<any> {
+	createItem(dictionaryItem: DictionaryItem): Observable<any> {
 		return this.http.post(apiPaths.admin.dictionary.create, dictionaryItem).pipe(
 			map((data: any) => {
 				return data;
@@ -36,6 +37,22 @@ export class DictionaryService {
 
 	deleteItem(id: string): Observable<any> {
 		return this.http.delete(apiPaths.admin.dictionary.delete.replace('{id}', id)).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	getCategories(): Observable<string[]> {
+		return this.http.get(apiPaths.admin.dictionary.categories).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	getItemsByCategory(category: string): Observable<CategoryDictionaryItemsGetModel> {
+		return this.http.get(apiPaths.admin.dictionary.getByCategory.replace('{name}', category)).pipe(
 			map((data: any) => {
 				return data;
 			}),

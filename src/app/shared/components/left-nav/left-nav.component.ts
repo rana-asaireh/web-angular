@@ -1,5 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { Router, Event, NavigationEnd } from '@angular/router';
+import { DictionaryService } from 'src/app/modules/admin/dictionary/services/dictionary.service';
 import { LeftNavItem } from '../../models/left-nav.model';
 import { CurrentUserService } from '../../services/current-user/current-user.service';
 import { LeftNavService } from './left-nav.service';
@@ -19,14 +20,11 @@ export class LeftNavComponent implements OnInit {
 		private leftNavService: LeftNavService,
 		public router: Router,
 		private currentUserService: CurrentUserService,
+		private dictionaryService: DictionaryService,
 	) {}
 
 	ngOnInit(): void {
-		this.leftNavSections = this.leftNavService.getLeftNavSections();
-		const activeSection = this.getSelectedSection(this.leftNavSections, location.pathname);
-		if (activeSection) {
-			this.activeSection = activeSection;
-		}
+		this.getLeftNavSections();
 		this.router.events.subscribe((event: Event) => {
 			if (event instanceof NavigationEnd) {
 				// here we need to search for which parent to select
@@ -43,6 +41,16 @@ export class LeftNavComponent implements OnInit {
 
 		// get user type
 		this.userType = this.currentUserService.getUserType();
+	}
+
+	getLeftNavSections(): void {
+		this.dictionaryService.getCategories().subscribe(categories => {
+			this.leftNavSections = this.leftNavService.getLeftNavSections(categories);
+			const activeSection = this.getSelectedSection(this.leftNavSections, location.pathname);
+			if (activeSection) {
+				this.activeSection = activeSection;
+			}
+		});
 	}
 
 	getSelectedSection(leftNav: any, currentRout: string): any {
