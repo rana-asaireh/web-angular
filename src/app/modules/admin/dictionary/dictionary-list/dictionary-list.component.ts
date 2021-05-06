@@ -2,7 +2,11 @@ import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ADMIN_ROLES, TOAST_DEFAULT_DELAY, getPaginationInitials } from '@shared/constants';
-import { CategoryDictionaryItemsGetModel, DictionaryItem } from '@shared/models/dictionary.model';
+import {
+	CategoryDictionaryItem,
+	CategoryDictionaryItemsGetModel,
+	DictionaryItem,
+} from '@shared/models/dictionary.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { CreateDictionaryComponent } from '../create-dictionary/create-dictionary.component';
 import { DictionaryService } from '../services/dictionary.service';
@@ -24,6 +28,7 @@ export class DictionaryListComponent implements OnInit {
 	category = '';
 	dictionaryItemsList!: CategoryDictionaryItemsGetModel;
 	pagination: Pagination = getPaginationInitials();
+	list: CategoryDictionaryItem[] = []; // change this
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -40,6 +45,7 @@ export class DictionaryListComponent implements OnInit {
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_DELETE);
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			this.category = params.get('category') as string;
+			this.loadDictionaryItems();
 		});
 	}
 
@@ -47,21 +53,38 @@ export class DictionaryListComponent implements OnInit {
 		console.log(event);
 	}
 
-	openCreateDictionaryModal(editMode = false): void {
+	openCreateDictionaryModal(formValue?: any, dictionaryItem?: CategoryDictionaryItem): void {
 		const modal = this.modalService.open(CreateDictionaryComponent);
 		const form = new FormGroup({});
 		modal.componentInstance.form = form;
-		modal.componentInstance.disableKey = editMode;
+		if (formValue) {
+			modal.componentInstance.formValue = formValue;
+		}
 		modal.result
 			.then(
 				() => {
 					// submit
-					this.createDictionaryItem(form.value);
+					if (formValue && dictionaryItem) {
+						// edit dictionary Item
+						this.editDictionaryItem(form.value, dictionaryItem);
+					} else {
+						// create new dictionary item
+						this.createDictionaryItem(form.value);
+					}
 				},
 				() => {},
 			)
 			.catch(() => {})
 			.finally();
+	}
+
+	openEditDictionaryModal(dictionaryItem: CategoryDictionaryItem): void {
+		const formValue = {
+			key: dictionaryItem.en.key,
+			english: dictionaryItem.en.value,
+			arabic: dictionaryItem.ar.value,
+		};
+		this.openCreateDictionaryModal(formValue, dictionaryItem);
 	}
 
 	createDictionaryItem(formValue: any): void {
@@ -85,14 +108,41 @@ export class DictionaryListComponent implements OnInit {
 				this.translateService.instant('settings.dictionary.dictionary_entry_created_successfully'),
 				{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
 			);
+			this.loadDictionaryItems();
+		});
+	}
+
+	editDictionaryItem(formValue: any, dictionaryItem: CategoryDictionaryItem): void {
+		const englishEntry: DictionaryItem = {
+			lang: 'en',
+			category: dictionaryItem.en.category,
+			key: dictionaryItem.en.key,
+			value: formValue.english,
+		};
+		const arabicEntry: DictionaryItem = {
+			lang: 'ar',
+			category: dictionaryItem.ar.category,
+			key: dictionaryItem.ar.key,
+			value: formValue.arabic,
+		};
+		combineLatest([
+			this.dictionaryService.updateItem(dictionaryItem.en._id || '', englishEntry),
+			this.dictionaryService.updateItem(dictionaryItem.ar._id || '', arabicEntry),
+		]).subscribe(([]) => {
+			this.toastService.show(
+				this.translateService.instant('settings.dictionary.dictionary_entry_updated_successfully'),
+				{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+			);
+			this.loadDictionaryItems();
 		});
 	}
 
 	loadDictionaryItems(): void {
 		// send params
 		this.dictionaryService.getItemsByCategory(this.category).subscribe(res => {
-			this.dictionaryItemsList = res;
-			this.setPagination(res.page, res.totalDocs, res.limit);
+			// this.dictionaryItemsList = res;
+			// this.setPagination(res.page, res.totalDocs, res.limit);
+			this.list = res;
 		});
 	}
 

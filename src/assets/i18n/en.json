@@ -429,7 +429,8 @@
 			"edit_dictionary": "Edit Dictionary",
 			"submit": "Submit",
 			"cancel": "Cancel",
-			"dictionary_entry_created_successfully": "Dictionary entry created successfully"
+			"dictionary_entry_created_successfully": "Dictionary entry created successfully",
+			"dictionary_entry_updated_successfully": "Dictionary entry updated successfully"
 		}
 	},
 	"job_seeker": {

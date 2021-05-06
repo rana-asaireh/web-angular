@@ -11,7 +11,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 })
 export class CreateDictionaryComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
-	@Input() disableKey = false;
+	@Input() formValue: any;
 	key = new TextBox({
 		key: 'key',
 		label: 'settings.dictionary.key',
@@ -38,8 +38,9 @@ export class CreateDictionaryComponent implements OnInit {
 		this.form.addControl('key', this.inputsGeneratorService.generateFormControl(this.key));
 		this.form.addControl('english', this.inputsGeneratorService.generateFormControl(this.english));
 		this.form.addControl('arabic', this.inputsGeneratorService.generateFormControl(this.arabic));
-		if (this.key.config) {
-			this.key.config.isReadOnly = this.disableKey;
+		if (this.formValue && this.key.config) {
+			this.form.patchValue(this.formValue);
+			this.key.config.isReadOnly = true;
 		}
 	}
 

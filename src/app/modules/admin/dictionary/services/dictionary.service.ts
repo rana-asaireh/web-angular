@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
-import { CategoryDictionaryItemsGetModel, DictionaryItem } from '@shared/models/dictionary.model';
+import { DictionaryItem } from '@shared/models/dictionary.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -27,7 +27,7 @@ export class DictionaryService {
 		);
 	}
 
-	updateItem(id: string, dictionaryItem: any): Observable<any> {
+	updateItem(id: string, dictionaryItem: DictionaryItem): Observable<any> {
 		return this.http.put(apiPaths.admin.dictionary.update.replace('{id}', id), dictionaryItem).pipe(
 			map((data: any) => {
 				return data;
@@ -51,7 +51,8 @@ export class DictionaryService {
 		);
 	}
 
-	getItemsByCategory(category: string): Observable<CategoryDictionaryItemsGetModel> {
+	getItemsByCategory(category: string): Observable<any> {
+		// set this back to CategoryDictionaryItemsGetModel
 		return this.http.get(apiPaths.admin.dictionary.getByCategory.replace('{name}', category)).pipe(
 			map((data: any) => {
 				return data;

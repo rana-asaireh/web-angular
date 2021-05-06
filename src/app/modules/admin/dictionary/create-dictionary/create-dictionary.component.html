@@ -1,6 +1,7 @@
 <div>
 	<div class="modal-header d-flex justify-content-center align-items-center">
-		<h4 class="text-headings">{{ 'settings.dictionary.add_new_dictionary' | translate }}</h4>
+		<h4 class="text-headings" *ngIf="!formValue">{{ 'settings.dictionary.add_new_dictionary' | translate }}</h4>
+		<h4 class="text-headings" *ngIf="formValue">{{ 'settings.dictionary.edit_dictionary' | translate }}</h4>
 	</div>
 	<div class="text-headings p-5">
 		<div class="my-3">

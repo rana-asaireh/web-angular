@@ -39,17 +39,17 @@
 				</th>
 			</tr>
 			<tbody>
-				<tr class="border-bottom" *ngFor="let item of [1, 2, 3, 4, 5]">
-					<td class="text-headings">key</td>
-					<td class="text-headings">en</td>
-					<td class="text-headings">ar</td>
+				<tr class="border-bottom" *ngFor="let dictionaryItem of list">
+					<td class="text-headings">{{ dictionaryItem.en.key }}</td>
+					<td class="text-headings">{{ dictionaryItem.en.value }}</td>
+					<td class="text-headings">{{ dictionaryItem.ar.value }}</td>
 					<td>
 						<hyr-button
 							*ngIf="canEdit"
 							type="button"
 							classes="p-1 text-headings border-body"
 							icon="edit"
-							(clicked)="openCreateDictionaryModal(true)"
+							(clicked)="openEditDictionaryModal(dictionaryItem)"
 						>
 						</hyr-button>
 						<hyr-button
