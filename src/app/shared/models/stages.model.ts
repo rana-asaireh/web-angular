@@ -1,4 +1,20 @@
-import { Stage } from './stage.model';
+export interface Stage {
+	total_job_applications?: number;
+	actions?: StageAction[];
+	fixed_name: string;
+	action_categories?: any[];
+	_id: string;
+	fixed: boolean;
+	categories?: ActionCategory[];
+	skippable: boolean;
+	deletable: boolean;
+	applications_count: number;
+	deleted: boolean;
+	name: string;
+	final_stage: boolean;
+	order: number;
+	count: number;
+}
 
 export interface StagesList {
 	docs: Stage[];
@@ -21,6 +37,14 @@ export interface StageAction {
 	_id: string;
 	name: string;
 	list: StageActionList[];
+	data: [
+		{
+			name: string;
+			value: string;
+			by: string;
+			at: string;
+		},
+	];
 	__v: number;
 	createdAt: Date;
 	updatedAt: Date;

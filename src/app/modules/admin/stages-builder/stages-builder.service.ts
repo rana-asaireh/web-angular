@@ -2,8 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
 import { FilterOptions } from '@shared/models/dropdown-values.model';
-import { Stage } from '@shared/models/stage.model';
-import { StagesList, UpdateStageRequest } from '@shared/models/stages.model';
+import { Stage, StagesList, UpdateStageRequest } from '@shared/models/stages.model';
 import { Observable } from 'rxjs';
 
 @Injectable({

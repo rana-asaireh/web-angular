@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { Stage } from '@shared/models/stage.model';
 import { APPLICATION_STAGES } from '@shared/constants';
+import { Stage } from '@shared/models/stages.model';
 
 @Component({
 	selector: 'hyr-applicants-top-bar',
