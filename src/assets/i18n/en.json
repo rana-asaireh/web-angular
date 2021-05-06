@@ -34,22 +34,20 @@
 	},
 	"settings": {
 		"admin": {
-			"users": {
-				"create_label": "Create Users",
-				"create_button": "create now",
-				"last_active_on": "Last active on",
-				"user_roles_title": "User roles",
-				"delete_user_label": "delete user",
-				"delete_user_text": "are you sure you want to delete {{user}} ?",
-				"restore_user_text": "are you sure you want to restore {{user}} ?",
-				"deleted_user_success_header": "Success",
-				"deleted_user_success_body": "{{user}} was deleted successfully",
-				"restored_user_success_body": "{{user}} was restored successfully",
-				"all_users": "all users",
-				"create_new": "create new",
-				"user_details.create": "create new",
-				"user_details.edit": "user details"
-			},
+			"users.create_label": "Create Users",
+			"users.create_button": "create now",
+			"users.last_active_on": "Last active on",
+			"users.user_roles_title": "User roles",
+			"users.delete_user_label": "delete user",
+			"users.delete_user_text": "are you sure you want to delete {{user}} ?",
+			"users.restore_user_text": "are you sure you want to restore {{user}} ?",
+			"users.deleted_user_success_header": "Success",
+			"users.deleted_user_success_body": "{{user}} was deleted successfully",
+			"users.restored_user_success_body": "{{user}} was restored successfully",
+			"users.all_users": "all users",
+			"users.create_new": "create new",
+			"users.user_details.create": "create new",
+			"users.user_details.edit": "user details",
 			"roles.super_admin": "super admin",
 			"roles.restore_text": "are you sure you want to restore {{role}} ?",
 			"roles.restored_success_body": "{{role}} was restored successfully",
@@ -480,7 +478,8 @@
 			"dictionary_entry_created_successfully": "Dictionary entry created successfully",
 			"dictionary_entry_updated_successfully": "Dictionary entry updated successfully",
 			"dictionary_entry_deleted_successfully": "Dictionary entry deleted successfully",
-			"delete_dictionary_confirmation_body": "Are you sure you want to delete this dictionary entry?"
+			"delete_dictionary_confirmation_body": "Are you sure you want to delete this dictionary entry?",
+			"sync_translations": "Sync Translations"
 		}
 	},
 	"job_seeker": {

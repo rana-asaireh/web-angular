@@ -4,6 +4,8 @@ import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { DictionaryItem } from '@shared/models/dictionary.model';
+// import * as en from 'src/assets/i18n/en.json';
+// import * as ar from 'src/assets/i18n/ar.json';
 
 @Injectable({
 	providedIn: 'root',
@@ -58,5 +60,31 @@ export class DictionaryService {
 				return data;
 			}),
 		);
+	}
+
+	syncTranslations(translations: any): Observable<any> {
+		return this.http.put(apiPaths.admin.dictionary.sync, translations).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	prepareTranslationsForSync(translationsObj: any): any {
+		const result: any = {};
+		Object.keys(translationsObj).forEach(key => {
+			result[key] = {};
+			Object.keys(translationsObj[key]).forEach(subKey => {
+				if (typeof translationsObj[key][subKey] === 'object') {
+					Object.keys(translationsObj[key][subKey]).forEach(innerKey => {
+						result[key][`${subKey}.${innerKey}`] = translationsObj[key][subKey][innerKey];
+					});
+				} else {
+					result[key][subKey] = translationsObj[key][subKey];
+				}
+			});
+		});
+		console.log(result);
+		return result;
 	}
 }

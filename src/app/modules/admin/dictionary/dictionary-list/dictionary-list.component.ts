@@ -26,6 +26,7 @@ export class DictionaryListComponent implements OnInit {
 	canCreate = false;
 	canEdit = false;
 	canDelete = false;
+	canSync = false;
 	category = '';
 	dictionaryItemsList!: CategoryDictionaryItemsGetModel;
 	pagination: Pagination = getPaginationInitials();
@@ -45,6 +46,7 @@ export class DictionaryListComponent implements OnInit {
 		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_CREATE);
 		this.canEdit = this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_UPDATE);
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_DELETE);
+		this.canSync = this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_SYNC);
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			this.category = params.get('category') as string;
 			this.loadDictionaryItems();
@@ -192,4 +194,6 @@ export class DictionaryListComponent implements OnInit {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
 		this.loadDictionaryItems();
 	}
+
+	syncTranslations(): void {}
 }

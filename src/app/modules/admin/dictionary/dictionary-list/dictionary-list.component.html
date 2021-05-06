@@ -12,9 +12,17 @@
 			<hyr-button
 				*ngIf="canCreate"
 				type="button"
-				classes="btn-primary"
+				classes="btn-primary mr-2"
 				label="settings.dictionary.create_new"
 				(clicked)="openCreateDictionaryModal()"
+			>
+			</hyr-button>
+			<hyr-button
+				*ngIf="canSync"
+				type="button"
+				classes="btn-primary"
+				label="settings.dictionary.sync_translations"
+				(clicked)="syncTranslations()"
 			>
 			</hyr-button>
 		</div>
