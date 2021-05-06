@@ -57,7 +57,7 @@ export class OfferRequisitionComponent implements OnInit {
 				if (!result) {
 					if (this.currentRequisition && this.currentRequisition.hasOwnProperty('org_structure')) {
 						this.currentRequisition.org_structure = true;
-						this.currentRequisition.org_structure_approvers = [];
+						this.currentRequisition.final_approvers = [];
 					}
 					this.offerService.update(this.currentRequisition).subscribe(() => {
 						this.loadData();

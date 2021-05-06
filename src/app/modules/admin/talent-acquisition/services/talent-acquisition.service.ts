@@ -3,12 +3,12 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
-import { Stage } from '@shared/models/stage.model';
 import { Applicant, Applicants } from '@shared/models/applicant';
 import { Profile } from '@shared/models/profile.model';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { APPLICATION_STAGES } from '@shared/constants';
 import { SharedApplicationsList } from '@shared/models/shared-application.model';
+import { Stage } from '@shared/models/stages.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -28,7 +28,7 @@ export class TalentAcquisitionService {
 	 * @return Observable
 	 */
 	getStagesList(jobId: string): Observable<Stage[]> {
-		return this.http.get(`${apiPaths.admin.talentAcquisition.stagesList}?id=${jobId}`).pipe(
+		return this.http.get(`${apiPaths.admin.stagesBuilder.stagesList}?id=${jobId}`).pipe(
 			map((stages: any) => {
 				let totalCount = 0;
 				// always add new static stage at the beginning applications

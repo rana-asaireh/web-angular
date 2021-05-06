@@ -44,23 +44,8 @@ export class OfferRequisitionSubmitComponent implements OnInit {
 		// initialize request payload
 		const request: OfferRequisition = {
 			org_structure: this.type === OFFER_REQUISITION_TYPE.ORGANIZATION,
-			org_structure_approvers: [],
-			final_approvers: [],
+			final_approvers: data.levels,
 		};
-		// if requisition type equals fixed then add final approvers
-		if (this.type === OFFER_REQUISITION_TYPE.FIXED) {
-			request.final_approvers = data.levels;
-			// if requisition type equals fixed then add current org structure approvers to the request
-			if (this.currentOfferRequisition && this.currentOfferRequisition.final_approvers) {
-				request.org_structure_approvers = this.currentOfferRequisition?.org_structure_approvers;
-			}
-			// if requisition type equals org then add org structure approvers
-		} else if (this.type === OFFER_REQUISITION_TYPE.ORGANIZATION) {
-			if (this.currentOfferRequisition && this.currentOfferRequisition.final_approvers) {
-				request.final_approvers = this.currentOfferRequisition?.final_approvers;
-			}
-			request.org_structure_approvers = data.levels;
-		}
 		this.currentOfferRequisition = request;
 		this.loading = true;
 		this.offerRequisitionService.update(request).subscribe(

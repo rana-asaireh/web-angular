@@ -193,7 +193,6 @@ export const apiPaths = {
 			downloadTemplate: `${environment.apiPath}/internal-benchmark/download-template`,
 		},
 		talentAcquisition: {
-			stagesList: `${environment.apiPath}/application-stages`,
 			foldersList: `${environment.apiPath}/folders`,
 			createFolder: `${environment.apiPath}/folders`,
 			deleteFolder: `${environment.apiPath}/folders/{id}`,
@@ -237,6 +236,24 @@ export const apiPaths = {
 			getItem: `${environment.apiPath}/job-post/{job_post_id}`,
 			action: `${environment.apiPath}/job-post/{id}/action/{action}`,
 			getAdminById: `${environment.apiPath}/admins/{id}`,
+		},
+		stagesBuilder: {
+			// TODO: update to the right paths
+			stagesList: `${environment.apiPath}/application-stages`,
+			stagesDetails: `${environment.apiPath}/application-stages/{id}`,
+			create: environment.apiPath + '/application-stages/',
+			update: environment.apiPath + '/application-stages/{id}',
+			updateOrder: environment.apiPath + '/application-stages/{id}/reorder/{order}',
+			delete: environment.apiPath + '/application-stages/{id}',
+			createCategory: environment.apiPath + '/application-stages/{id}/category',
+			updateCategory: environment.apiPath + '/application-stages/{id}/category/{categoryId}',
+			deleteCategory: environment.apiPath + '/application-stages/{id}/category/{categoryId}',
+			createCategoryItem: environment.apiPath + '/application-stages/{id}/category/{categoryId}/category-item',
+			updateCategoryItem:
+				environment.apiPath + '/application-stages/{id}/category/{categoryId}/category-item/{itemId}',
+			deleteCategoryItem:
+				environment.apiPath + '/application-stages/{id}/category/{categoryId}/category-item/{itemId}',
+			getActions: environment.apiPath + '/application-stages/actions',
 		},
 	},
 	jobSeeker: {

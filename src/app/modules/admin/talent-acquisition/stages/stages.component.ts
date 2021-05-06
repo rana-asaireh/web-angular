@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { Stage } from '@shared/models/stage.model';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap } from '@angular/router';
@@ -13,6 +12,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { PermissionsService } from '../services/permissions.service';
 import { Admin } from '@shared/models/admin.model';
 import { APPLICATION_STAGES } from '@shared/constants';
+import { Stage } from '@shared/models/stages.model';
 
 @Component({
 	selector: 'hyr-stages',
@@ -37,7 +37,21 @@ export class StagesComponent implements OnInit {
 	jobRecruiters: Admin[] = [];
 	formGroup: FormGroup = new FormGroup({});
 	pagination: Pagination = getPaginationInitials();
-	activeStage: Stage = { _id: '', name: APPLICATION_STAGES.APPLICATION, total_job_applications: 0, actions: [] };
+	activeStage: Stage = {
+		_id: '',
+		name: APPLICATION_STAGES.APPLICATION,
+		total_job_applications: 0,
+		actions: [],
+		order: 0,
+		fixed_name: '',
+		fixed: false,
+		skippable: false,
+		deletable: false,
+		applications_count: 0,
+		deleted: false,
+		final_stage: false,
+		count: 0,
+	};
 	defaultCurrency = '';
 	selectedApplicantsIds: string[] = [];
 
