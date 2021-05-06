@@ -15,6 +15,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { Pagination } from '@shared/models/pagination.model';
+import { ModalComponent } from '@shared/components/modal/modal.component';
 
 @Component({
 	selector: 'hyr-dictionary-list',
@@ -135,6 +136,32 @@ export class DictionaryListComponent implements OnInit {
 			);
 			this.loadDictionaryItems();
 		});
+	}
+
+	deleteDictionaryItem(dictionaryItem: CategoryDictionaryItem): void {
+		const modal = this.modalService.open(ModalComponent);
+		modal.componentInstance.body = this.translateService.instant(
+			'settings.dictionary.delete_dictionary_confirmation_body',
+		);
+		modal.result
+			.then(
+				() => {
+					// delete
+					combineLatest([
+						this.dictionaryService.deleteItem(dictionaryItem.en._id || ''),
+						this.dictionaryService.deleteItem(dictionaryItem.ar._id || ''),
+					]).subscribe(([]) => {
+						this.toastService.show(
+							this.translateService.instant('settings.dictionary.dictionary_entry_deleted_successfully'),
+							{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+						);
+						this.loadDictionaryItems();
+					});
+				},
+				() => {},
+			)
+			.catch(() => {})
+			.finally();
 	}
 
 	loadDictionaryItems(): void {
