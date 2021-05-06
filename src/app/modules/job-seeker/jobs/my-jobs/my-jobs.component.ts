@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { Applicant } from '@shared/models/applicant';
-import { Stage } from '@shared/models/stage.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { JobsService } from '../services/jobs.service';
 import { STAGE_FIXED_NAMES } from '@shared/constants';
+import { Stage } from '@shared/models/stages.model';
 
 @Component({
 	selector: 'hyr-my-jobs',
