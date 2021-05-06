@@ -1,3 +1,5 @@
+import { Stage } from './stage.model';
+
 export interface StagesList {
 	docs: Stage[];
 	hasNextPage: boolean;
@@ -7,26 +9,6 @@ export interface StagesList {
 	pagingCounter: number;
 	totalDocs: number;
 	totalPages: number;
-}
-export interface Stage {
-	_id: string;
-	fixed: boolean;
-	actions: {
-		name: string;
-		_id: string;
-	}[];
-	categories?: ActionCategory[];
-	skippable: boolean;
-	deletable: boolean;
-	applications_count: number;
-	deleted: boolean;
-	name: string;
-	final_stage: boolean;
-	order: number;
-	createdAt: Date;
-	updatedAt: Date;
-	__v: number;
-	count: number;
 }
 export interface StageActionList {
 	_id: string;

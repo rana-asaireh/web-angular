@@ -71,29 +71,26 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 		this.buildForm();
 		Promise.resolve().then(() => {
 			if (this.itemObject) {
-				this.form?.patchValue({
-					name: this.itemObject.name,
-					document: this.itemObject.document,
-					two_way_upload: this.itemObject.two_way_upload,
-					uploadFromRecruiter: !!this.itemObject.incharge.find(inCharge => inCharge.includes('Recruiter')),
-					uploadFromAgency: !!this.itemObject.incharge.find(inCharge => inCharge.includes('Agency')),
-					uploadFromCandidate: !!this.itemObject.incharge.find(inCharge => inCharge.includes('Candidate')),
-				});
+				this.fillFormWithCheckListItem(this.itemObject);
 			}
 		});
 	}
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
 		if (this.itemObject && simpleChanges.itemObject?.currentValue) {
-			this.form?.patchValue({
-				name: this.itemObject.name,
-				document: this.itemObject.document,
-				two_way_upload: this.itemObject.two_way_upload,
-				uploadFromRecruiter: !!this.itemObject.incharge?.find(inCharge => inCharge.includes('Recruiter')),
-				uploadFromAgency: !!this.itemObject.incharge?.find(inCharge => inCharge.includes('Agency')),
-				uploadFromCandidate: !!this.itemObject.incharge?.find(inCharge => inCharge.includes('Candidate')),
-			});
+			this.fillFormWithCheckListItem(this.itemObject);
 		}
+	}
+
+	fillFormWithCheckListItem(itemObject: CheckListItem): void {
+		this.form?.patchValue({
+			name: itemObject.name,
+			document: itemObject.document,
+			two_way_upload: itemObject.two_way_upload,
+			uploadFromRecruiter: !!itemObject.incharge.find(inCharge => inCharge.includes('Recruiter')),
+			uploadFromAgency: !!itemObject.incharge.find(inCharge => inCharge.includes('Agency')),
+			uploadFromCandidate: !!itemObject.incharge.find(inCharge => inCharge.includes('Candidate')),
+		});
 	}
 
 	buildForm(): void {

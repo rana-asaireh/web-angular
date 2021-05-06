@@ -5,9 +5,9 @@ import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ADMIN_ROLES, getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
-import { Stage, StagesList } from '@shared/models/stages.model';
+import { Stage } from '@shared/models/stage.model';
+import { StagesList } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-// import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { DndDropEvent } from 'ngx-drag-drop';
 import { StagesBuilderService } from '../stages-builder.service';
@@ -32,7 +32,6 @@ export class StagesBuilderListComponent implements OnInit {
 	currentlyDraggedIndex = -1;
 
 	constructor(
-		// private currentUserService: CurrentUserService,
 		private stagesBuilderService: StagesBuilderService,
 		private modalService: NgbModal,
 		private translate: TranslateService,
@@ -47,10 +46,9 @@ export class StagesBuilderListComponent implements OnInit {
 	}
 
 	initRoles(): void {
-		// TODO: use the new permissions
-		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_STAGES_CONTROL);
-		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_STAGES_CONTROL);
-		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_STAGES_CONTROL);
+		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER_CREATE);
+		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER_UPDATE);
+		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER_UPDATE);
 	}
 
 	submitSearch({ query, filter }: any): void {

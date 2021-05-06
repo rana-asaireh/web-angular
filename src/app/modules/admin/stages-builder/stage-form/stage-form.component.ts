@@ -10,7 +10,8 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
-import { ActionCategory, Stage, StageAction } from '@shared/models/stages.model';
+import { Stage } from '@shared/models/stage.model';
+import { ActionCategory, StageAction } from '@shared/models/stages.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { properCase, removeNonWord } from '@shared/utilities/string';
 import { combineLatest, Observable } from 'rxjs';
@@ -88,7 +89,9 @@ export class StageFormComponent implements OnInit {
 				this.stageDetails = stageDetails;
 				this.associatedActionsList = actions;
 				if (stageDetails.actions && stageDetails.actions[0]) {
-					this.selectedAction = actions.find(action => action._id === stageDetails.actions[0]._id) || null;
+					this.selectedAction =
+						actions.find(action => action._id === (stageDetails.actions && stageDetails.actions[0]._id)) ||
+						null;
 				}
 				this.setActionsDropdownOptions(actions);
 				this.form?.patchValue({

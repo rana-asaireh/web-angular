@@ -149,14 +149,6 @@ export class StageActionCategoryFormComponent implements OnInit, OnChanges {
 								};
 							}),
 						);
-						if (this.form?.value.projectLocation) {
-							// check if the location exit in the current page
-							const exitingOption = this.projectLocations.options?.find(projectLocationOption => {
-								return projectLocationOption.id === this.form?.value.projectLocation;
-							});
-							if (!exitingOption) {
-							}
-						}
 					}
 					if (option.field === 'candidateNationalities' || option.field === 'both') {
 						this.candidateNationalities.options?.splice(

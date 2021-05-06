@@ -254,8 +254,8 @@ export class LeftNavService {
 					{
 						title: 'Stages Builder',
 						link: '/admin/stages-builder',
-						// TODO: remove test code
-						hasPermission: true, // this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER),
+						// stages list is public as its used in job seeker area, the delete and update is handled inside the list and the forms
+						hasPermission: true,
 					},
 					{
 						title: 'Logo and Theme',

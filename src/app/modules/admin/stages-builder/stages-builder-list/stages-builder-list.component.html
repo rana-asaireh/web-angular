@@ -22,7 +22,7 @@
 	</div>
 	<div class="p-4" *ngIf="list && list.docs && list.docs.length">
 		<div class="row justify-content-between">
-			<div class="col-6">
+			<div class="col-12 col-lg-6">
 				<div
 					class="flex-column align-items-start row dnd-list"
 					[dndDropzone]
@@ -30,7 +30,7 @@
 					dndEffectAllowed="move"
 					(dndDrop)="onDrop($event, list.docs)"
 				>
-					<div dndPlaceholderRef class="dnd-placeholder bg-body w-100"></div>
+					<div dndPlaceholderRef class="list-dnd-placeholder bg-body w-100"></div>
 
 					<div
 						*ngFor="let item of list.docs; index as i"
@@ -55,7 +55,7 @@
 					</div>
 				</div>
 			</div>
-			<div class="col-3 drag-tip d-flex flex-column justify-content-center align-items-center">
+			<div class="col-12 col-lg-3 drag-tip d-flex flex-column justify-content-center align-items-center">
 				<div class="w-100 d-flex justify-content-center align-items-center">
 					<span class="material-icons p-2 bg-white cursor-move"> drag_indicator </span>
 				</div>

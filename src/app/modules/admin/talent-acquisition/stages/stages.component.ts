@@ -37,7 +37,21 @@ export class StagesComponent implements OnInit {
 	jobRecruiters: Admin[] = [];
 	formGroup: FormGroup = new FormGroup({});
 	pagination: Pagination = getPaginationInitials();
-	activeStage: Stage = { _id: '', name: APPLICATION_STAGES.APPLICATION, total_job_applications: 0, actions: [] };
+	activeStage: Stage = {
+		_id: '',
+		name: APPLICATION_STAGES.APPLICATION,
+		total_job_applications: 0,
+		actions: [],
+		order: 0,
+		fixed_name: '',
+		fixed: false,
+		skippable: false,
+		deletable: false,
+		applications_count: 0,
+		deleted: false,
+		final_stage: false,
+		count: 0,
+	};
 	defaultCurrency = '';
 	selectedApplicantsIds: string[] = [];
 
