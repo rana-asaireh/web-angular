@@ -29,7 +29,8 @@ export class DictionaryListComponent implements OnInit {
 	category = '';
 	dictionaryItemsList!: CategoryDictionaryItemsGetModel;
 	pagination: Pagination = getPaginationInitials();
-	list: CategoryDictionaryItem[] = []; // change this
+	list: CategoryDictionaryItem[] = []; // remove this
+	searchQuery = '';
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -50,8 +51,10 @@ export class DictionaryListComponent implements OnInit {
 		});
 	}
 
-	searchSubmitted(event: any): void {
-		console.log(event);
+	searchSubmitted({ query }: any): void {
+		this.searchQuery = query;
+		this.pagination.page = 1;
+		this.loadDictionaryItems();
 	}
 
 	openCreateDictionaryModal(formValue?: any, dictionaryItem?: CategoryDictionaryItem): void {
@@ -166,6 +169,8 @@ export class DictionaryListComponent implements OnInit {
 
 	loadDictionaryItems(): void {
 		// send params
+		// this.pagination.page
+		// this.searchQuery
 		this.dictionaryService.getItemsByCategory(this.category).subscribe(res => {
 			// this.dictionaryItemsList = res;
 			// this.setPagination(res.page, res.totalDocs, res.limit);

@@ -24,7 +24,13 @@ export class LeftNavComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.getLeftNavSections();
+		if (this.currentUserService.getUserType() === 'Admin') {
+			this.dictionaryService.getCategories().subscribe(categories => {
+				this.getLeftNavSections(categories);
+			});
+		} else {
+			this.getLeftNavSections([]);
+		}
 		this.router.events.subscribe((event: Event) => {
 			if (event instanceof NavigationEnd) {
 				// here we need to search for which parent to select
@@ -43,14 +49,12 @@ export class LeftNavComponent implements OnInit {
 		this.userType = this.currentUserService.getUserType();
 	}
 
-	getLeftNavSections(): void {
-		this.dictionaryService.getCategories().subscribe(categories => {
-			this.leftNavSections = this.leftNavService.getLeftNavSections(categories);
-			const activeSection = this.getSelectedSection(this.leftNavSections, location.pathname);
-			if (activeSection) {
-				this.activeSection = activeSection;
-			}
-		});
+	getLeftNavSections(dictionaryCategories: string[]): void {
+		this.leftNavSections = this.leftNavService.getLeftNavSections(dictionaryCategories);
+		const activeSection = this.getSelectedSection(this.leftNavSections, location.pathname);
+		if (activeSection) {
+			this.activeSection = activeSection;
+		}
 	}
 
 	getSelectedSection(leftNav: any, currentRout: string): any {
