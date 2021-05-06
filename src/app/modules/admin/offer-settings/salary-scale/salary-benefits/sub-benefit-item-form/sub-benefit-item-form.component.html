@@ -1,9 +1,9 @@
 <div class="d-flex flex-column">
-	<div class="row mb-3" *ngFor="let subBenefit of subBenefits.controls; let index = index">
+	<div class="d-flex mb-2 bg-body py-3 col-md-5" *ngFor="let subBenefit of subBenefits.controls; let index = index">
 		<div class="col-md-6 col-lg-4">
 			<hyr-form-input [controlName]="'name'" [input]="name" [form]="subBenefit"></hyr-form-input>
 		</div>
-		<div class="col-md-2">
+		<div class="col-md-4">
 			<hyr-form-input [controlName]="'percentage'" [input]="percentage" [form]="subBenefit"></hyr-form-input>
 		</div>
 		<div class="mt-4 pt-2">

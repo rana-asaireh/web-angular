@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { SalaryBenefitsService } from '../service/salary-benefits.service';
+import { Location } from '@angular/common';
 
 @Component({
 	selector: 'hyr-submit-salary-benefits',
@@ -7,7 +8,7 @@ import { SalaryBenefitsService } from '../service/salary-benefits.service';
 	styleUrls: ['./submit-salary-benefits.component.scss'],
 })
 export class SubmitSalaryBenefitsComponent implements OnInit {
-	constructor(private salaryBenefitsService: SalaryBenefitsService) {}
+	constructor(private salaryBenefitsService: SalaryBenefitsService, private location: Location) {}
 
 	benefitsFormId: string | null = '';
 	action = 'create';
@@ -19,5 +20,9 @@ export class SubmitSalaryBenefitsComponent implements OnInit {
 		this.salaryBenefitsService.createSalaryBenefits($event).subscribe((data: any) => {
 			console.log(data);
 		});
+	}
+
+	goBack(): void {
+		this.location.back();
 	}
 }

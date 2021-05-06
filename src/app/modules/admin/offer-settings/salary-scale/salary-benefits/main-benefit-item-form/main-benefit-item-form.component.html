@@ -2,6 +2,9 @@
 	<h6 class="fs-16 border-bottom pb-3 mb-3">
 		{{ 'settings.offer_settings.add_benefits_list' | translate }} <span class="text-black">(100%)</span>
 	</h6>
+	<h5 class="text-warning fs-16 mb-3" *ngIf="showPercentageTotalWarningMessage">
+		{{ 'settings.offer_settings.total_main_percentage_should_equal_100' | translate }}
+	</h5>
 	<div
 		class="row mb-3 pb-3 border-bottom"
 		*ngFor="let benefit of mainBenefits.controls; let last = last; let index = index"
@@ -9,15 +12,15 @@
 		<div class="col-md-6 col-lg-4">
 			<hyr-form-input [controlName]="'name'" [input]="name" [form]="benefit"></hyr-form-input>
 		</div>
-		<div class="col-md-2">
+		<div class="col-md-2" *ngIf="benefit.get('percentage')">
 			<hyr-form-input
 				[controlName]="'percentage'"
 				[input]="percentage"
 				[form]="benefit"
-				(textBoxUpdated)="percentageUpdated($event)"
+				(textBoxUpdated)="percentageUpdated()"
 			></hyr-form-input>
 		</div>
-		<div class="col-md-2">
+		<div class="col-md-2" *ngIf="benefit.get('amount')">
 			<hyr-form-input [controlName]="'amount'" [input]="amount" [form]="benefit"></hyr-form-input>
 		</div>
 		<div class="mt-4 pt-2">
@@ -34,13 +37,35 @@
 				classes="btn-outline-primary btn-sm p-1 mx-2 font-weight-bold fs-32"
 				type="button"
 				*ngIf="last"
-				(clicked)="addNewBenefit()"
+				(clicked)="showSelectBenefitType()"
 			>
 			</hyr-button>
 		</div>
 
 		<div class="col-12 mt-3">
-			<hyr-sub-benefit-item-form [mainBenefit]="benefit"></hyr-sub-benefit-item-form>
+			<hyr-sub-benefit-item-form
+				[mainBenefit]="benefit"
+				*ngIf="benefit.get('subBenefits')"
+			></hyr-sub-benefit-item-form>
 		</div>
 	</div>
+
+	<div
+		class="d-flex justify-content-center align-items-center my-5"
+		*ngIf="!formGroup.get('mainBenefits').value.length"
+	>
+		<hyr-box-card
+			icon="add"
+			label="settings.offer_settings.add_new_benefit"
+			(click)="showSelectBenefitType()"
+		></hyr-box-card>
+	</div>
+
+	<!--Rating modal-->
+	<ng-template #selectBenefitTypeModal>
+		<hyr-benefit-type-modal
+			(closeModal)="closeModal()"
+			(confirmSelect)="addNewBenefit($event)"
+		></hyr-benefit-type-modal>
+	</ng-template>
 </div>

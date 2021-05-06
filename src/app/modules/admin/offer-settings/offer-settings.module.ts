@@ -29,6 +29,7 @@ import { SubBenefitItemFormComponent } from './salary-scale/salary-benefits/sub-
 import { SubmitSalaryBenefitsComponent } from './salary-scale/salary-benefits/submit-salary-benefits/submit-salary-benefits.component';
 import { SubmitSalaryBenefitsFormComponent } from './salary-scale/salary-benefits/submit-salary-benefits/submit-salary-benefits-form/submit-salary-benefits-form.component';
 import { SalaryBenefitsListComponent } from './salary-scale/salary-benefits/salary-benefits-list/salary-benefits-list.component';
+import { BenefitTypeModalComponent } from './salary-scale/salary-benefits/main-benefit-item-form/benefit-type-modal/benefit-type-modal.component';
 
 @NgModule({
 	declarations: [
@@ -59,6 +60,7 @@ import { SalaryBenefitsListComponent } from './salary-scale/salary-benefits/sala
 		SubmitSalaryBenefitsComponent,
 		SubmitSalaryBenefitsFormComponent,
 		SalaryBenefitsListComponent,
+		BenefitTypeModalComponent,
 	],
 	imports: [CommonModule, SharedModule, OfferSettingsRoutingModule, ReactiveFormsModule],
 })

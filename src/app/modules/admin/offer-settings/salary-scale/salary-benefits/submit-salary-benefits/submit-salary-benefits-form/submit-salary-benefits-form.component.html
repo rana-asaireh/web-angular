@@ -9,13 +9,13 @@
 				<hyr-button
 					[label]="
 						action === 'create'
-							? 'settings.offer_settings.add_new_benefits'
+							? 'settings.offer_settings.create_new_benefits'
 							: 'settings.offer_settings.edit_benefits'
 					"
 					classes="btn-primary mt-2 px-3"
 					type="button"
 					(clicked)="onSubmit()"
-					*ngIf="canCreate || canUpdate"
+					*ngIf="(canCreate || canUpdate) && formGroup.get('mainBenefits').value.length"
 				>
 				</hyr-button>
 			</div>

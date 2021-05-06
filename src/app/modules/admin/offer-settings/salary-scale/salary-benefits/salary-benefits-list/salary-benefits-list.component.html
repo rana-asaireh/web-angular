@@ -1,1 +1,99 @@
-<p>salary-benefits-list works!</p>
+<div class="h-100 d-flex flex-column bg-body mh-100">
+	<div class="page-head">
+		<h2 class="fs-20 text-capitalize">{{ 'settings.offer_settings.benefits_list' | translate }}</h2>
+		<div class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center">
+			<hyr-search-bar
+				class="mr-0 mr-sm-1"
+				(formSubmitted)="submitSearch($event)"
+				[isLoading]="searchLoading"
+				[form]="formGroup"
+				filter="active"
+			></hyr-search-bar>
+			<hyr-button
+				classes="btn-primary text-capitalize rounded px-4 my-1"
+				label="settings.offer_settings.create_new_benefits"
+				routerLink="./submit"
+				*ngIf="canCreate"
+			>
+			</hyr-button>
+		</div>
+	</div>
+
+	<!--    <div class="d-flex align-items-center justify-content-center h-100 bg-white">-->
+	<!--        <hyr-box-card icon="add" label="settings.offer_settings.add_new_benefit" routerLink="./submit"> </hyr-box-card>-->
+	<!--    </div>-->
+	<div class="d-flex flex-column pt-2">
+		<div class="p-3 bg-white primary-border">
+			<div class="row text-capitalize">
+				<div class="d-flex w-100">
+					<div class="d-flex flex-column col-md-6 col-lg-4">
+						<div class="border-bottom py-2 mb-2">
+							<label class="font-weight-bold">function</label>
+							<span class="text-black px-3">:Software engineer</span>
+						</div>
+						<div class="border-bottom py-2 mb-2">
+							<label class="font-weight-bold">sub function</label>
+							<span class="text-black px-3">:Software engineer</span>
+						</div>
+						<div class="border-bottom py-2 mb-2">
+							<label class="font-weight-bold">grade</label>
+							<span class="text-black px-3">:Software engineer</span>
+						</div>
+					</div>
+					<div class="d-flex flex-column col-md-6 col-lg-4">
+						<div class="border-bottom py-2 mb-2">
+							<label class="font-weight-bold">{{
+								'settings.offer_settings.project_name' | translate
+							}}</label>
+							<span class="text-black px-3">:Samsung</span>
+						</div>
+						<div class="border-bottom py-2 mb-2">
+							<label class="font-weight-bold">{{
+								'settings.offer_settings.project_location' | translate
+							}}</label>
+							<span class="text-black px-3">:Dubai, United Arab Emirates</span>
+						</div>
+						<div class="border-bottom py-2 mb-2">
+							<label class="font-weight-bold">{{
+								'settings.offer_settings.candidate_nationality' | translate
+							}}</label>
+							<span class="text-black px-3">:Software engineer</span>
+						</div>
+					</div>
+				</div>
+				<div class="d-flex flex-column col-md-6 col-lg-4">
+					<label class="my-2 py-2 font-weight-bold">{{
+						'settings.offer_settings.benefits' | translate
+					}}</label>
+					<div class="row w-100">
+						<div class="col-md-6 col-lg-4 py-2 mb-2">
+							<label class="font-weight-bold">Basic Salary</label>
+							<span class="text-black px-3">55%</span>
+						</div>
+						<div class="col-md-6 col-lg-4 py-2 mb-2">
+							<label class="font-weight-bold">Housing Allowance</label>
+							<span class="text-black px-3">5%</span>
+						</div>
+						<div class="col-md-6 col-lg-4 py-2 mb-2">
+							<label class="font-weight-bold">Mobile Allowance</label>
+							<span class="text-black px-3">25%</span>
+						</div>
+						<div class="col-md-6 col-lg-4 py-2 mb-2">
+							<label class="font-weight-bold">Medical Allowance</label>
+							<span class="text-black px-3">15%</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!--    <hyr-no-results-found [noResultsFound]="noResultsFound"></hyr-no-results-found>-->
+	<!--    <hyr-pagination-->
+	<!--        *ngIf="benefitsList && benefitsList.page"-->
+	<!--        (valueChange)="changePage($event)"-->
+	<!--        [page]="pagination.page"-->
+	<!--        [collectionSize]="pagination.collectionSize"-->
+	<!--        [pageSize]="pagination.pageSize"-->
+	<!--        class="d-flex align-items-end justify-content-end flex-fill text-capitalize"-->
+	<!--    ></hyr-pagination>-->
+</div>

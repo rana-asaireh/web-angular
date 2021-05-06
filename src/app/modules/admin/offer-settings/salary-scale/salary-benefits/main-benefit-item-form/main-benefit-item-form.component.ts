@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { InputBase } from '@shared/components/form-inputs/input-base';
@@ -19,9 +19,11 @@ export class MainBenefitItemFormComponent implements OnInit {
 		public modalService: NgbModal,
 		public translateService: TranslateService,
 	) {}
+
+	@ViewChild('selectBenefitTypeModal') selectBenefitTypeModal: any;
+	@Input() formGroup: FormGroup = new FormGroup({});
 	percentageTotal = 0;
 	showPercentageTotalWarningMessage = false;
-	@Input() formGroup: FormGroup = new FormGroup({});
 	name: InputBase<string> = new TextBox({
 		key: 'name',
 		label: 'settings.offer_settings.name_of_benefit',
@@ -50,24 +52,41 @@ export class MainBenefitItemFormComponent implements OnInit {
 		},
 	});
 
-	ngOnInit(): void {
-		this.addNewBenefitForm();
-	}
+	ngOnInit(): void {}
 
 	get mainBenefits(): FormArray {
 		return this.formGroup.get('mainBenefits') as FormArray;
 	}
 
-	addNewBenefitForm(): void {
+	addNewBenefitForm(benefitType: string): void {
 		console.log(this.mainBenefits);
-		this.mainBenefits.push(
-			new FormGroup({
-				name: this.inputsGenerator.generateFormControl(this.name),
-				percentage: this.inputsGenerator.generateFormControl(this.percentage),
-				amount: this.inputsGenerator.generateFormControl(this.amount),
-				subBenefits: this.fb.array([]),
-			}),
-		);
+		switch (benefitType) {
+			case 'free_text':
+				this.mainBenefits.push(
+					new FormGroup({
+						name: this.inputsGenerator.generateFormControl(this.name),
+					}),
+				);
+				break;
+			case 'amount':
+				this.mainBenefits.push(
+					new FormGroup({
+						name: this.inputsGenerator.generateFormControl(this.name),
+						amount: this.inputsGenerator.generateFormControl(this.amount),
+					}),
+				);
+				break;
+			case 'percentage':
+				this.mainBenefits.push(
+					new FormGroup({
+						name: this.inputsGenerator.generateFormControl(this.name),
+						percentage: this.inputsGenerator.generateFormControl(this.percentage),
+						subBenefits: this.fb.array([]),
+					}),
+				);
+				break;
+		}
+		this.closeModal();
 	}
 
 	removeMainBenefit(index: number): void {
@@ -86,20 +105,20 @@ export class MainBenefitItemFormComponent implements OnInit {
 			.finally();
 	}
 
-	addNewBenefit(): void {
-		this.addNewBenefitForm();
+	showSelectBenefitType(): void {
+		this.modalService.open(this.selectBenefitTypeModal, { centered: true }).result.then(
+			() => {},
+			() => {},
+		);
 	}
 
-	validatePercentageTotal(event: any): void {
-		// show warning message if total not equal 100
-		this.showPercentageTotalWarningMessage = this.percentageTotal !== 100;
+	addNewBenefit($event: any): void {
+		this.addNewBenefitForm($event.benefitTypes);
+	}
 
-		console.log(event);
-		console.log(this.percentageTotal);
-		// validate and correct the input
-		if (this.percentageTotal > 100) {
-			event.control.patchValue(100 - (this.percentageTotal - Number(event.control.value)));
-		}
+	validatePercentageTotal(): void {
+		// show warning message if total percentages not equal 100
+		this.showPercentageTotalWarningMessage = this.percentageTotal !== 100;
 	}
 
 	getPercentageTotal(): void {
@@ -114,9 +133,12 @@ export class MainBenefitItemFormComponent implements OnInit {
 		});
 	}
 
-	percentageUpdated($event: any): void {
-		console.log($event);
+	percentageUpdated(): void {
 		this.getPercentageTotal();
-		this.validatePercentageTotal(event);
+		this.validatePercentageTotal();
+	}
+
+	closeModal(): void {
+		this.modalService.dismissAll();
 	}
 }
