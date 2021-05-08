@@ -9,7 +9,7 @@ export class ListCardComponent implements OnInit {
 	@Input() label: any = null;
 	@Input() canDelete = true;
 	@Input() canEdit = true;
-	@Input() canReorder = true;
+	@Input() canReorder = false;
 	@Input() deleted = false;
 	@Output() delete = new EventEmitter();
 	@Output() edit = new EventEmitter();
