@@ -3,9 +3,9 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
-import { DictionaryItem } from '@shared/models/dictionary.model';
-// import * as en from 'src/assets/i18n/en.json';
-// import * as ar from 'src/assets/i18n/ar.json';
+import { CategoryDictionaryItemsGetModel, DictionaryItem } from '@shared/models/dictionary.model';
+import * as en from 'src/assets/i18n/en.json';
+import * as ar from 'src/assets/i18n/ar.json';
 
 @Injectable({
 	providedIn: 'root',
@@ -53,16 +53,23 @@ export class DictionaryService {
 		);
 	}
 
-	getItemsByCategory(category: string): Observable<any> {
-		// set this back to CategoryDictionaryItemsGetModel
-		return this.http.get(apiPaths.admin.dictionary.getByCategory.replace('{name}', category)).pipe(
+	getItemsByCategory(category: string, options: any): Observable<CategoryDictionaryItemsGetModel> {
+		const url = `${apiPaths.admin.dictionary.getByCategory.replace('{name}', category)}
+		?sort=${options.sort || ''}&page=${options.page || ''}&key=${options.filterValue || ''}&value=${
+			options.filterValue || ''
+		}`;
+		return this.http.get(url).pipe(
 			map((data: any) => {
 				return data;
 			}),
 		);
 	}
 
-	syncTranslations(translations: any): Observable<any> {
+	syncTranslations(): Observable<any> {
+		const translations = {
+			en: this.prepareTranslationsForSync(en.default),
+			ar: this.prepareTranslationsForSync(ar.default),
+		};
 		return this.http.put(apiPaths.admin.dictionary.sync, translations).pipe(
 			map((data: any) => {
 				return data;
@@ -84,7 +91,6 @@ export class DictionaryService {
 				}
 			});
 		});
-		console.log(result);
 		return result;
 	}
 }

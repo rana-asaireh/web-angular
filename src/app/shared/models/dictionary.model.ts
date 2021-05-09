@@ -9,13 +9,13 @@ export interface DictionaryItem {
 	updatedAt?: Date;
 }
 
-export interface CategoryDictionaryItem {
-	en: DictionaryItem;
-	ar: DictionaryItem;
+export interface DictionaryItemGetModel {
+	key: string;
+	value: DictionaryItem[];
 }
 
 export interface CategoryDictionaryItemsGetModel {
-	docs: CategoryDictionaryItem[];
+	docs: DictionaryItemGetModel[];
 	totalDocs: number;
 	limit: number;
 	totalPages: number;

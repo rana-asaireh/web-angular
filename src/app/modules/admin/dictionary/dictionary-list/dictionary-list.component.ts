@@ -3,7 +3,7 @@ import { FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ADMIN_ROLES, TOAST_DEFAULT_DELAY, getPaginationInitials } from '@shared/constants';
 import {
-	CategoryDictionaryItem,
+	DictionaryItemGetModel,
 	CategoryDictionaryItemsGetModel,
 	DictionaryItem,
 } from '@shared/models/dictionary.model';
@@ -30,8 +30,10 @@ export class DictionaryListComponent implements OnInit {
 	category = '';
 	dictionaryItemsList!: CategoryDictionaryItemsGetModel;
 	pagination: Pagination = getPaginationInitials();
-	list: CategoryDictionaryItem[] = []; // remove this
 	searchQuery = '';
+	form: FormGroup = new FormGroup({});
+	noResultsFound = false;
+	// languageValues: { key: string, en: any, ar: any }[] = [];
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -49,6 +51,8 @@ export class DictionaryListComponent implements OnInit {
 		this.canSync = this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_SYNC);
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			this.category = params.get('category') as string;
+			this.searchQuery = '';
+			this.form.reset();
 			this.loadDictionaryItems();
 		});
 	}
@@ -59,7 +63,7 @@ export class DictionaryListComponent implements OnInit {
 		this.loadDictionaryItems();
 	}
 
-	openCreateDictionaryModal(formValue?: any, dictionaryItem?: CategoryDictionaryItem): void {
+	openCreateDictionaryModal(formValue?: any, dictionaryItem?: DictionaryItemGetModel): void {
 		const modal = this.modalService.open(CreateDictionaryComponent);
 		const form = new FormGroup({});
 		modal.componentInstance.form = form;
@@ -84,11 +88,13 @@ export class DictionaryListComponent implements OnInit {
 			.finally();
 	}
 
-	openEditDictionaryModal(dictionaryItem: CategoryDictionaryItem): void {
+	openEditDictionaryModal(dictionaryItem: DictionaryItemGetModel): void {
+		const englishItem = dictionaryItem.value.find(item => item.lang === 'en');
+		const arabicItem = dictionaryItem.value.find(item => item.lang === 'ar');
 		const formValue = {
-			key: dictionaryItem.en.key,
-			english: dictionaryItem.en.value,
-			arabic: dictionaryItem.ar.value,
+			key: dictionaryItem.key,
+			english: englishItem?.value,
+			arabic: arabicItem?.value,
 		};
 		this.openCreateDictionaryModal(formValue, dictionaryItem);
 	}
@@ -114,36 +120,58 @@ export class DictionaryListComponent implements OnInit {
 				this.translateService.instant('settings.dictionary.dictionary_entry_created_successfully'),
 				{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
 			);
-			this.loadDictionaryItems();
+			this.loadDictionaryItems(this.pagination.page);
 		});
 	}
 
-	editDictionaryItem(formValue: any, dictionaryItem: CategoryDictionaryItem): void {
+	editDictionaryItem(formValue: any, dictionaryItem: DictionaryItemGetModel): void {
+		const englishItem = dictionaryItem.value.find(item => item.lang === 'en');
+		const arabicItem = dictionaryItem.value.find(item => item.lang === 'ar');
 		const englishEntry: DictionaryItem = {
 			lang: 'en',
-			category: dictionaryItem.en.category,
-			key: dictionaryItem.en.key,
+			category: this.category,
+			key: dictionaryItem.key,
 			value: formValue.english,
 		};
 		const arabicEntry: DictionaryItem = {
 			lang: 'ar',
-			category: dictionaryItem.ar.category,
-			key: dictionaryItem.ar.key,
+			category: this.category,
+			key: dictionaryItem.key,
 			value: formValue.arabic,
 		};
-		combineLatest([
-			this.dictionaryService.updateItem(dictionaryItem.en._id || '', englishEntry),
-			this.dictionaryService.updateItem(dictionaryItem.ar._id || '', arabicEntry),
-		]).subscribe(([]) => {
+		const requests = [];
+
+		if (englishItem) {
+			requests.push(this.dictionaryService.updateItem(englishItem?._id || '', englishEntry));
+		} else {
+			requests.push(this.dictionaryService.createItem(englishEntry));
+		}
+
+		if (arabicItem) {
+			requests.push(this.dictionaryService.updateItem(arabicItem?._id || '', arabicEntry));
+		} else {
+			requests.push(this.dictionaryService.createItem(arabicEntry));
+		}
+
+		combineLatest(requests).subscribe(([]) => {
 			this.toastService.show(
 				this.translateService.instant('settings.dictionary.dictionary_entry_updated_successfully'),
 				{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
 			);
-			this.loadDictionaryItems();
+			this.loadDictionaryItems(this.pagination.page);
 		});
 	}
 
-	deleteDictionaryItem(dictionaryItem: CategoryDictionaryItem): void {
+	deleteDictionaryItem(dictionaryItem: DictionaryItemGetModel): void {
+		const englishItem = dictionaryItem.value.find(item => item.lang === 'en');
+		const arabicItem = dictionaryItem.value.find(item => item.lang === 'ar');
+		const requests: any[] = [];
+		if (englishItem) {
+			requests.push(this.dictionaryService.deleteItem(englishItem?._id || ''));
+		}
+		if (arabicItem) {
+			requests.push(this.dictionaryService.deleteItem(arabicItem?._id || ''));
+		}
 		const modal = this.modalService.open(ModalComponent);
 		modal.componentInstance.body = this.translateService.instant(
 			'settings.dictionary.delete_dictionary_confirmation_body',
@@ -152,15 +180,12 @@ export class DictionaryListComponent implements OnInit {
 			.then(
 				() => {
 					// delete
-					combineLatest([
-						this.dictionaryService.deleteItem(dictionaryItem.en._id || ''),
-						this.dictionaryService.deleteItem(dictionaryItem.ar._id || ''),
-					]).subscribe(([]) => {
+					combineLatest(requests).subscribe(([]) => {
 						this.toastService.show(
 							this.translateService.instant('settings.dictionary.dictionary_entry_deleted_successfully'),
 							{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
 						);
-						this.loadDictionaryItems();
+						this.loadDictionaryItems(this.pagination.page);
 					});
 				},
 				() => {},
@@ -169,15 +194,27 @@ export class DictionaryListComponent implements OnInit {
 			.finally();
 	}
 
-	loadDictionaryItems(): void {
-		// send params
-		// this.pagination.page
-		// this.searchQuery
-		this.dictionaryService.getItemsByCategory(this.category).subscribe(res => {
-			// this.dictionaryItemsList = res;
-			// this.setPagination(res.page, res.totalDocs, res.limit);
-			this.list = res;
-		});
+	loadDictionaryItems(page?: number): void {
+		this.dictionaryService
+			.getItemsByCategory(this.category, { sort: 'key:asc', page: page || 1, filterValue: this.searchQuery })
+			.subscribe(res => {
+				// this.languageValues = [];
+				this.dictionaryItemsList = res;
+				this.noResultsFound = !res.docs.length;
+				// this.dictionaryItemsList.docs.forEach(
+				// 	(dictionaryItem) => {
+				// 		const englishItem = dictionaryItem.value.find((item) => { return item.lang === 'en'});
+				// 		const arabicItem = dictionaryItem.value.find((item) => { return item.lang === 'ar'});
+				// 		console.log("englishItem");
+				// 		console.log(englishItem);
+				// 		console.log("arabicItem");
+				// 		console.log(arabicItem);
+				// 		console.log({key: dictionaryItem.key, en: englishItem, ar: arabicItem})
+				// 		this.languageValues.push({key: dictionaryItem.key, en: englishItem, ar: arabicItem});
+				// 	}
+				// );
+				this.setPagination(res.page, res.totalDocs, res.limit);
+			});
 	}
 
 	setPagination(page: number, collectionSize: number, pageSize: number): void {
@@ -192,8 +229,20 @@ export class DictionaryListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.loadDictionaryItems();
+		this.loadDictionaryItems(this.pagination.page);
 	}
 
-	syncTranslations(): void {}
+	syncTranslations(): void {
+		this.dictionaryService.syncTranslations().subscribe(data => {
+			console.log(data);
+		});
+	}
+
+	getEnglishValue(dictionaryItem: DictionaryItemGetModel): string {
+		return dictionaryItem.value.find(item => item.lang === 'en')?.value || '';
+	}
+
+	getArabicValue(dictionaryItem: DictionaryItemGetModel): string {
+		return dictionaryItem.value.find(item => item.lang === 'ar')?.value || '';
+	}
 }

@@ -1,14 +1,7 @@
 <div class="w-100 h-100 bg-white">
 	<div class="page-head">
-		<span class="font-weight-bold">{{ 'settings.dictionary.dashboard' | translate }}</span>
+		<span class="font-weight-bold text-capitalize">{{ category }}</span>
 		<div class="d-flex align-items-center">
-			<hyr-button
-				type="button"
-				classes="btn-outline-primary mr-2"
-				fontIcon="icomoon-export-to-excel"
-				label="settings.dictionary.export_excel_file"
-			>
-			</hyr-button>
 			<hyr-button
 				*ngIf="canCreate"
 				type="button"
@@ -28,7 +21,7 @@
 		</div>
 	</div>
 	<div class="p-4 col-4">
-		<hyr-search-bar (formSubmitted)="searchSubmitted($event)" [hideFilter]="true"></hyr-search-bar>
+		<hyr-search-bar (formSubmitted)="searchSubmitted($event)" [hideFilter]="true" [form]="form"></hyr-search-bar>
 	</div>
 	<div class="p-4">
 		<table class="table">
@@ -46,11 +39,17 @@
 					{{ 'settings.dictionary.actions' | translate }}
 				</th>
 			</tr>
-			<tbody>
-				<tr class="border-bottom" *ngFor="let dictionaryItem of list">
-					<td class="text-headings">{{ dictionaryItem.en.key }}</td>
-					<td class="text-headings">{{ dictionaryItem.en.value }}</td>
-					<td class="text-headings">{{ dictionaryItem.ar.value }}</td>
+			<tbody *ngIf="dictionaryItemsList">
+				<tr class="border-bottom" *ngFor="let dictionaryItem of dictionaryItemsList.docs; index as i">
+					<td class="text-headings">{{ dictionaryItem.key }}</td>
+					<td class="text-headings">
+						<span>{{ getEnglishValue(dictionaryItem) }}</span>
+						<!-- <span *ngIf="languageValues[i].en && languageValues[i].en.value">{{ languageValues[i].en.value }}</span> -->
+					</td>
+					<td class="text-headings">
+						<span>{{ getArabicValue(dictionaryItem) }}</span>
+						<!-- <span *ngIf="languageValues[i].ar && languageValues[i].ar.value">{{ languageValues[i].en.value }}</span> -->
+					</td>
 					<td>
 						<hyr-button
 							*ngIf="canEdit"
@@ -71,6 +70,7 @@
 				</tr>
 			</tbody>
 		</table>
+		<hyr-no-results-found [noResultsFound]="noResultsFound"></hyr-no-results-found>
 		<hyr-pagination
 			*ngIf="dictionaryItemsList && dictionaryItemsList.totalPages > 1"
 			(valueChange)="changePage($event)"

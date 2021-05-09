@@ -284,7 +284,21 @@
 			"are_you_sure_you_want_to_delete": "هل أنت متأكد أنك تريد الحذف؟"
 		},
 		"dictionary": {
-			
+			"create_new": "Create New",
+			"export_excel_file": "Export Excel File",
+			"key": "Key",
+			"english": "English",
+			"arabic": "Arabic",
+			"actions": "Actions",
+			"add_new_dictionary": "Add New Dictionary",
+			"edit_dictionary": "Edit Dictionary",
+			"submit": "Submit",
+			"cancel": "Cancel",
+			"dictionary_entry_created_successfully": "Dictionary entry created successfully",
+			"dictionary_entry_updated_successfully": "Dictionary entry updated successfully",
+			"dictionary_entry_deleted_successfully": "Dictionary entry deleted successfully",
+			"delete_dictionary_confirmation_body": "Are you sure you want to delete this dictionary entry?",
+			"sync_translations": "Sync Translations"
 		}
 	},
 	"forget_password": {
