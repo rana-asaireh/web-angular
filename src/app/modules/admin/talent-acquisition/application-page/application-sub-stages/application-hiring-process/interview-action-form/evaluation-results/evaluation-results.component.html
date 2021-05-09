@@ -4,20 +4,20 @@
 		*ngFor="let evaluationResult of evaluationResults"
 	>
 		<div class="d-flex justify-content-between">
-			<div>
-				<h6 class="fs-16">{{ 'talent_acquisition.evaluation_details' | translate }}</h6>
-				<div class="d-flex flex-column fs-13">
+			<div class="row w-75">
+				<h6 class="fs-16 mx-2">{{ 'talent_acquisition.evaluation_details' | translate }}</h6>
+				<div class="col-12 d-flex flex-column fs-13">
 					<div class="d-flex">
-						<div class="col-8">{{ 'talent_acquisition.name_of_evaluator' | translate }}:</div>
-						<span class="col-8">{{ evaluationResult.by | fullName }}</span>
+						<div class="col-3">{{ 'talent_acquisition.name_of_evaluator' | translate }}:</div>
+						<span>{{ evaluationResult.by | fullName }}</span>
 					</div>
 					<div class="d-flex">
-						<div class="col-8">{{ 'talent_acquisition.score' | translate }}:</div>
-						<span class="col-8">{{ evaluationResult.score }}</span>
+						<div class="col-3">{{ 'talent_acquisition.score' | translate }}:</div>
+						<span>{{ evaluationResult.score }}</span>
 					</div>
 					<div class="d-flex">
-						<div class="col-8">{{ 'talent_acquisition.date_submitted' | translate }}:</div>
-						<span class="col-8">{{ evaluationResult.created_at | date: 'd MMMM, y' }}</span>
+						<div class="col-3">{{ 'talent_acquisition.date_submitted' | translate }}:</div>
+						<span>{{ evaluationResult.created_at | date: 'd MMMM, y' }}</span>
 					</div>
 				</div>
 			</div>
@@ -28,7 +28,7 @@
 				<hyr-button
 					*ngIf="canViewEvaluation"
 					label="talent_acquisition.view_evaluation_form"
-					classes="btn-sm btn-outline-primary"
+					classes="btn-sm btn-outline-primary fs-13"
 					(clicked)="viewEvaluationForm(evaluationResult)"
 				></hyr-button>
 			</div>

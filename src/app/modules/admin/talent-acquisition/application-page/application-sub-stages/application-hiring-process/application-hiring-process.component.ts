@@ -13,7 +13,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { hoursMinutesSeconds, yearMonthDay } from '@shared/utilities/dates';
 import { Observable } from 'rxjs';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
-import { SelectedDates } from './interview-action-from/interview-action-from.component';
+import { SelectedDates } from './interview-action-form/interview-action-form.component';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
 

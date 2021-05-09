@@ -25,15 +25,16 @@ import { TranslateService } from '@ngx-translate/core';
 import { fromNgbDateToDate } from '@shared/utilities/dates';
 import { NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
+import { JobPostGETModel } from '@shared/models/job-post.model';
 
 type SelectedDate = NgbDate & { slots: FormArray; dateString: string };
 export interface SelectedDates {
 	[key: string]: SelectedDate;
 }
 @Component({
-	selector: 'hyr-interview-action-from',
-	templateUrl: './interview-action-from.component.html',
-	styleUrls: ['./interview-action-from.component.scss'],
+	selector: 'hyr-interview-action-form',
+	templateUrl: './interview-action-form.component.html',
+	styleUrls: ['./interview-action-form.component.scss'],
 })
 export class InterviewActionComponent implements OnInit, OnChanges {
 	@Input() application!: Applicant;
@@ -43,6 +44,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	@Input() interviewFormSubmitted = false;
 	@Input() selectedDates: SelectedDates = {};
 	@Input() evaluationResults: EvaluationResult[] = [];
+	@Input() jobPost!: JobPostGETModel;
 
 	INTERVIEW_DURATIONS_CUSTOM = 'custom';
 	interviewDurations: any = [15, 30, 45, 60, this.INTERVIEW_DURATIONS_CUSTOM];

@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
+import { JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { StandardEvaluationFormComponent } from 'src/app/modules/admin/evaluation-form/standard-evaluation/standard-evaluation-form/standard-evaluation-form.component';
 
@@ -12,6 +13,7 @@ import { StandardEvaluationFormComponent } from 'src/app/modules/admin/evaluatio
 })
 export class EvaluationResultsComponent implements OnInit {
 	@Input() evaluationResults: EvaluationResult[] = [];
+	@Input() jobPost!: JobPostGETModel;
 	canViewEvaluation = false;
 
 	constructor(private currentUserService: CurrentUserService, public modalService: NgbModal) {}
@@ -20,7 +22,10 @@ export class EvaluationResultsComponent implements OnInit {
 		this.canViewEvaluation =
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_LIST) ||
-			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key);
+			(this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) &&
+				!!this.jobPost.basic_details.recruiters.find(
+					recruiter => recruiter._id === this.currentUserService.getUserData().user._id,
+				));
 	}
 
 	viewEvaluationForm(evaluationResult: EvaluationResult): void {

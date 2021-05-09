@@ -47,7 +47,7 @@
 		</div>
 	</div>
 	<div *ngIf="evaluationResults.length" class="bg-body">
-		<hyr-evaluation-results [evaluationResults]="evaluationResults"></hyr-evaluation-results>
+		<hyr-evaluation-results [evaluationResults]="evaluationResults" [jobPost]="jobPost"></hyr-evaluation-results>
 	</div>
 	<div
 		[formGroup]="interviewForm"
