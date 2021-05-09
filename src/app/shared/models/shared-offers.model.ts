@@ -13,6 +13,7 @@ export interface SharedOffersModel {
 	_id: string;
 	approved_by_jobseeker: ApprovedByJobseeker;
 	approved_by_approvers: number;
+	current_approver: string;
 	offer_letter: OfferLetter;
 	created_by: WithFullName;
 	offer_file: string;
