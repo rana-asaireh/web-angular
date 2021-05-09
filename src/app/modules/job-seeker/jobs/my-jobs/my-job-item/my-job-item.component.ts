@@ -1,7 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { Applicant, Stage2 } from '@shared/models/applicant';
-import { Stage } from '@shared/models/stage.model';
 import { STAGE_ACTIONS } from '@shared/constants';
+import { Stage } from '@shared/models/stages.model';
 
 @Component({
 	selector: 'hyr-my-job-item',

@@ -7,9 +7,10 @@ import { InputColorComponent } from './theme/input-color/input-color.component';
 import { ThemeFormComponent } from './theme/theme-form/theme-form.component';
 import { SettingsComponent } from './settings.component';
 import { RouterModule } from '@angular/router';
+import { AdminSettingsRoutingModule } from './admin-settings-routing.module';
 
 @NgModule({
 	declarations: [ThemeComponent, InputColorComponent, ThemeFormComponent, SettingsComponent],
-	imports: [CommonModule, SharedModule, ReactiveFormsModule, RouterModule],
+	imports: [CommonModule, SharedModule, ReactiveFormsModule, RouterModule, AdminSettingsRoutingModule],
 })
 export class SettingsModule {}

@@ -20,20 +20,22 @@
 					<div *ngSwitchCase="'accordion'">
 						<div class="mb-2" *ngIf="!section.isDateRange">
 							<hyr-form-input
-								*ngIf="section.hideSearchBar ? !section.hideSearchBar : true"
+								*ngIf="!section.hideSearchBar"
 								[input]="searchInput"
 								[form]="formGroup"
 								(textBoxUpdated)="searchChanged({ event: $event, key: section.key })"
 							>
 							</hyr-form-input>
 						</div>
+						<!-- TODO: change dropDownSearch to dropDownSearched  -->
 						<hyr-job-post-accordion-content
 							[section]="section"
 							[form]="formGroup"
 							[searchTerm]="searchTerm"
-							[isStatus]="section.isStatus ? section.isStatus : false"
+							[isStatus]="!!section.isStatus"
 							(filterChanged)="emitFilterChanged(section, formGroup.value)"
-							(dropDownSearch)="dropDownSearch({ event: $event, key: section.key })"
+							(dropDownSearch)="emitDropDownSearch({ event: $event, key: section.key })"
+							(subSectionSearchChanged)="emitSubSectionSearchChanged({ event: $event, key: section.key })"
 						>
 						</hyr-job-post-accordion-content>
 					</div>
@@ -42,7 +44,7 @@
 							[input]="dropdowns[section.key]"
 							[form]="formGroup"
 							(dropdownChanged)="dropdownChanged($event)"
-							(dropDownSearch)="dropDownSearch({ event: $event, key: section.key })"
+							(dropDownSearch)="emitDropDownSearch({ event: $event, key: section.key })"
 						>
 						</hyr-form-input>
 					</div>
@@ -70,6 +72,8 @@
 							[form]="formGroup"
 							[searchTerm]="searchTerm"
 							(filterChanged)="emitFilterChanged(section, formGroup.value)"
+							(dropDownSearch)="emitDropDownSearch({ event: $event, key: section.key })"
+							(subSectionSearchChanged)="emitSubSectionSearchChanged({ event: $event, key: section.key })"
 						>
 						</hyr-job-post-accordion-content>
 					</div>

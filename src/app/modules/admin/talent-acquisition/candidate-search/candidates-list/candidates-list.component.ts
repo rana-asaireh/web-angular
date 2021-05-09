@@ -10,6 +10,9 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Tag } from '@shared/models/tag.model';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { Observable, Subject } from 'rxjs';
+import { debounceTime, map, switchMap } from 'rxjs/operators';
+import { Filters } from '@shared/models/filterAccordionSection.model';
 
 @Component({
 	selector: 'hyr-candidates-list',
@@ -21,6 +24,11 @@ export class CandidatesListComponent implements OnInit {
 	currency = '';
 	pagination: Pagination = getPaginationInitials();
 	searchQuery = '';
+	term = '';
+	filterFormGroupValue = '';
+	loadCandidateSubject = new Subject<any>();
+	filters: Filters | null = null;
+
 	constructor(
 		private candidateSearchService: CandidateSearchService,
 		private websiteSettingsService: WebsiteSettingsService,
@@ -30,13 +38,21 @@ export class CandidatesListComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.loadCandidates().subscribe(() => {});
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.currency = settings.default_currency;
 		});
+		this.loadCandidateSubject
+			.pipe(
+				debounceTime(200),
+				switchMap(() => this.loadCandidates()),
+			)
+			.subscribe(() => {});
 	}
 	// TODO: enhance filters form keys
 	filter(formGroupValue: any): void {
-		const country = Object.keys(formGroupValue.location.country).filter(
+		this.filterFormGroupValue = formGroupValue;
+		const country = Object.keys(formGroupValue.location?.country).filter(
 			(key: string) => formGroupValue.location.country[key] && !key.includes('selectAll'),
 		);
 		let countryParam = '';
@@ -44,176 +60,206 @@ export class CandidatesListComponent implements OnInit {
 			countryParam = country.join('&country=');
 			countryParam = 'country=' + countryParam;
 		}
-
-		const yearsOfExperienceFrom = formGroupValue.professionalInformation.yearsOfExperience?.from;
+		const city = Object.keys(formGroupValue.location?.city).filter(
+			(key: string) => formGroupValue.location.city[key] && !key.includes('selectAll'),
+		);
+		let cityParam = '';
+		if (city?.length) {
+			cityParam = city.join('&city=');
+			cityParam = 'city=' + cityParam;
+		}
+		const yearsOfExperienceFrom = formGroupValue.professionalInformation?.yearsOfExperience?.from;
 		let yearsOfExperienceFromParam = '';
 		if (yearsOfExperienceFrom) {
 			yearsOfExperienceFromParam = 'years_of_experience_from=' + yearsOfExperienceFrom;
 		}
-		const yearsOfExperienceTo = formGroupValue.professionalInformation.yearsOfExperience?.to;
+		const yearsOfExperienceTo = formGroupValue.professionalInformation?.yearsOfExperience?.to;
 		let yearsOfExperienceToParam = '';
 		if (yearsOfExperienceTo) {
 			yearsOfExperienceToParam = 'years_of_experience_to=' + yearsOfExperienceTo;
 		}
 
-		const functionalArea = formGroupValue.professionalInformation.functionalAreas;
+		const functionalArea = formGroupValue.professionalInformation?.functionalAreas;
 		let functionalAreaParam = '';
 		if (functionalArea) {
 			functionalAreaParam = 'functional_area=' + functionalArea;
 		}
 
-		const sectors = formGroupValue.professionalInformation.sectors;
+		const sectors = formGroupValue.professionalInformation?.sectors;
 		let sectorsParam = '';
 		if (sectors) {
-			sectorsParam = 'sectors=' + sectors;
+			sectorsParam = 'sector=' + sectors;
 		}
-		const highestEducation = formGroupValue.professionalInformation.highest_education;
+		const highestEducation = formGroupValue.educationalInformation?.highestEducation;
 		let highestEducationParam = '';
 		if (highestEducation) {
 			highestEducationParam = 'highest_education=' + highestEducation;
 		}
-		const experienceLevel = formGroupValue.professionalInformation.experience_level;
+		const jobType = formGroupValue.professionalInformation?.jobTypes;
+		let jobTypeParam = '';
+		if (jobType) {
+			jobTypeParam = 'current_job_type=' + jobType;
+		}
+		const experienceLevel = formGroupValue.professionalInformation?.experienceLevels;
 		let experienceLevelParam = '';
 		if (experienceLevel) {
 			experienceLevelParam = 'experience_level=' + experienceLevel;
 		}
 
-		const salaryFrom = formGroupValue.professionalInformation.currentlyMonthlySalary?.from;
+		const salaryFrom = formGroupValue.professionalInformation?.currentlyMonthlySalary?.from;
 		let salaryFromParam = '';
 		if (salaryFrom) {
 			salaryFromParam = 'salary_from=' + salaryFrom;
 		}
-		const salaryTo = formGroupValue.professionalInformation.currentlyMonthlySalary?.to;
+		const salaryTo = formGroupValue.professionalInformation?.currentlyMonthlySalary?.to;
 		let salaryToParam = '';
 		if (salaryTo) {
 			salaryToParam = 'salary_to=' + salaryTo;
 		}
 
-		const expectedSalaryFrom = formGroupValue.professionalInformation.currentlyMonthlySalary?.from;
+		const noticePeriod = formGroupValue.professionalInformation?.notice_period;
+		let noticePeriodParam = '';
+		if (noticePeriod) {
+			noticePeriodParam = 'notice_period=' + noticePeriod;
+		}
+
+		const expectedSalaryFrom = formGroupValue.professionalInformation?.expectedMonthlySalary?.from;
 		let expectedSalaryFromParam = '';
 		if (expectedSalaryFrom) {
 			expectedSalaryFromParam = 'expected_salary_from=' + expectedSalaryFrom;
 		}
-		const expectedSalaryTo = formGroupValue.professionalInformation.currentlyMonthlySalary?.to;
+		const expectedSalaryTo = formGroupValue.professionalInformation?.expectedMonthlySalary?.to;
 		let expectedSalaryToParam = '';
 		if (expectedSalaryTo) {
 			expectedSalaryToParam = 'expected_salary_to=' + expectedSalaryTo;
 		}
 
-		const companyName = formGroupValue.professionalInformation.companyName;
+		const companyName = formGroupValue.professionalInformation?.companyName;
 		let companyNameParam = '';
 		if (companyName) {
 			companyNameParam = 'company_name=' + companyName;
 		}
 
-		const university = formGroupValue.educationalInformation.university;
+		const university = formGroupValue.educationalInformation?.university;
 		let universityParam = '';
 		if (university) {
 			universityParam = 'university=' + university;
 		}
 
-		const studyField = formGroupValue.educationalInformation.studyMajorsList;
+		const studyField = formGroupValue.educationalInformation?.studyMajorsList;
 		let studyFieldParam = '';
 		if (studyField) {
 			studyFieldParam = 'study_field=' + studyField;
 		}
 
-		const languages = formGroupValue.educationalInformation.languages;
+		const languages = formGroupValue.educationalInformation?.languages;
 		let languagesParam = '';
 		if (languages) {
 			languagesParam = 'languages=' + languages;
 		}
 
-		const nationality = formGroupValue.demographicallyInformation.nationality;
+		const nationality = formGroupValue.demographicallyInformation?.nationalities;
 		let nationalityParam = '';
 		if (nationality) {
 			nationalityParam = 'nationality=' + nationality;
 		}
 
-		const visaStatus = formGroupValue.demographicallyInformation.visaStatuses;
+		const visaStatus = formGroupValue.demographicallyInformation?.visaStatuses;
 		let visaStatusParam = '';
 		if (visaStatus) {
 			visaStatusParam = 'visa_status=' + visaStatus;
 		}
 
-		const gender = formGroupValue.demographicallyInformation.gender;
+		const gender = formGroupValue.demographicallyInformation?.gender;
 		let genderParam = '';
 		if (gender) {
 			genderParam = 'gender=' + gender;
 		}
 
-		const ageFrom = formGroupValue.demographicallyInformation.ageRange.from;
+		const ageFrom = formGroupValue.demographicallyInformation?.ageRange?.from;
 		let ageFromParam = '';
 		if (ageFrom) {
 			ageFromParam = 'age_from=' + ageFrom;
 		}
 
-		const ageTo = formGroupValue.demographicallyInformation.ageRange.to;
+		const ageTo = formGroupValue.demographicallyInformation?.ageRange?.to;
 		let ageToParam = '';
 		if (ageTo) {
 			ageToParam = 'age_to=' + ageTo;
 		}
 
-		const maritalStatus = formGroupValue.demographicallyInformation.maritalStatuses;
+		const maritalStatus = formGroupValue.demographicallyInformation?.maritalStatuses;
 		let maritalStatusParam = '';
 		if (maritalStatus) {
 			maritalStatusParam = 'marital_status=' + maritalStatus;
 		}
-
-		const name = formGroupValue.personalInformation.name;
+		const name = formGroupValue.personalInformation?.name;
 		let nameParam = '';
 		if (name) {
-			nameParam = 'const=' + name;
+			nameParam = 'name=' + name;
 		}
 
-		const mobile = formGroupValue.personalInformation.mobileNumber;
+		const mobile = formGroupValue.personalInformation?.mobileNumber;
 		let mobileParam = '';
 		if (mobile) {
 			mobileParam = 'mobile=' + mobile;
 		}
 
-		const email = formGroupValue.personalInformation.email;
+		const email = formGroupValue.personalInformation?.email;
 		let emailParam = '';
 		if (email) {
-			emailParam = 'const=' + email;
+			emailParam = 'email=' + email;
 		}
 
-		const drivingLicense = formGroupValue.otherInformation.drivingLicense;
+		const nationalNumber = formGroupValue.personalInformation?.nationalNumber;
+		let nationalNumberParam = '';
+		if (nationalNumber) {
+			nationalNumberParam = 'national_id=' + nationalNumber;
+		}
+
+		const referenceIdNumber = formGroupValue.personalInformation?.referenceIdNumber;
+		let referenceIdNumberParam = '';
+		if (referenceIdNumber) {
+			referenceIdNumberParam = 'reference_id=' + referenceIdNumber;
+		}
+
+		const drivingLicense = formGroupValue.otherInformation?.drivingLicense;
 		let drivingLicenseParam = '';
 		if (drivingLicense) {
 			drivingLicenseParam = 'driving_license=' + drivingLicense;
 		}
 
-		const profilePic = formGroupValue.otherInformation.profilePicture;
+		const profilePic = formGroupValue.otherInformation?.profilePicture;
 		let profilePicParam = '';
 		if (profilePic) {
-			profilePicParam = 'profile_picture=' + profilePic;
+			profilePicParam = 'profile_pic=' + profilePic;
 		}
 
-		const elevatorPitch = formGroupValue.otherInformation.elevatorPitch;
+		const elevatorPitch = formGroupValue.otherInformation?.elevatorPitch;
 		let elevatorPitchParam = '';
 		if (elevatorPitch) {
 			elevatorPitchParam = 'elevator_pitch=' + elevatorPitch;
 		}
 
-		const lastActiveInDays = formGroupValue.otherInformation.lastActive;
+		const lastActiveInDays = formGroupValue.otherInformation?.lastActive;
 		let lastActiveInDaysParam = '';
 		if (lastActiveInDays) {
 			lastActiveInDaysParam = 'last_active_in_days=' + lastActiveInDays;
 		}
-		const term = formGroupValue.query;
 		let termParam = '';
-		if (term) {
-			termParam = 'const=' + term;
+		if (this.term) {
+			termParam = 'term=' + this.term;
 		}
 
 		this.searchQuery = [
 			countryParam,
+			cityParam,
 			yearsOfExperienceFromParam,
 			yearsOfExperienceToParam,
 			functionalAreaParam,
 			sectorsParam,
 			highestEducationParam,
+			jobTypeParam,
 			experienceLevelParam,
 			salaryFromParam,
 			salaryToParam,
@@ -237,27 +283,42 @@ export class CandidatesListComponent implements OnInit {
 			elevatorPitchParam,
 			lastActiveInDaysParam,
 			termParam,
+			noticePeriodParam,
+			nationalNumberParam,
+			referenceIdNumberParam,
 		]
 			.filter((param: string) => param)
 			.join('&');
-		this.loadCandidates();
+		this.pagination.page = 1;
+		this.loadCandidateSubject.next();
 	}
 
 	search($event: any): void {
-		this.searchQuery = this.searchQuery ? `term=${$event?.query}` : `&term=${$event?.query}`;
-		this.loadCandidates();
+		this.term = $event?.query;
+		this.pagination.page = 1;
+		if (this.filterFormGroupValue) {
+			this.filter(this.filterFormGroupValue);
+		} else {
+			this.searchQuery = `term=${$event?.query}`;
+			this.loadCandidateSubject.next();
+		}
 	}
 
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
 		this.loadCandidates();
 	}
-	loadCandidates(): void {
-		this.candidateSearchService.get(this.searchQuery, this.pagination.page).subscribe((result: any) => {
-			this.candidates = result;
-			this.setPagination(result.page, result.totalDocs, result.limit);
-		});
+
+	loadCandidates(): Observable<any> {
+		return this.candidateSearchService.get(this.searchQuery, this.pagination.page).pipe(
+			map((result: any) => {
+				this.candidates = result.data;
+				this.filters = result.filter;
+				this.setPagination(result.data.page, result.data.totalDocs, result.data.limit);
+			}),
+		);
 	}
+
 	setPagination(page: number, collectionSize: number, pageSize: number): void {
 		if (this.pagination) {
 			this.pagination.page = page;

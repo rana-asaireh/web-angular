@@ -187,3 +187,9 @@ ngb-pagination {
 		height: 35px;
 	}
 }
+
+.list-dnd-placeholder {
+	height: 60px;
+	min-height: 60px;
+	border: 1px dashed var(--primary);
+}

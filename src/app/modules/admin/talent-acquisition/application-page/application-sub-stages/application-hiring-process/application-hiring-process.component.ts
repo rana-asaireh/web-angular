@@ -4,10 +4,9 @@ import { NgbModal, NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { STAGE_ACTIONS, FIXED_ROLES, INTERVIEW_TIME_TYPE, TOAST_DEFAULT_DELAY } from '@shared/constants';
-import { Action, Applicant, CurrentStage } from '@shared/models/applicant';
+import { Applicant, CurrentStage } from '@shared/models/applicant';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
-import { Stage } from '@shared/models/stage.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { hoursMinutesSeconds, yearMonthDay } from '@shared/utilities/dates';
@@ -16,6 +15,7 @@ import { TalentAcquisitionService } from '../../../services/talent-acquisition.s
 import { SelectedDates } from './interview-action-form/interview-action-form.component';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
+import { Stage, StageAction } from '@shared/models/stages.model';
 
 @Component({
 	selector: 'hyr-application-hiring-process',
@@ -150,7 +150,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	isActionVisible(action: string, currentStage: CurrentStage): boolean {
 		// TODO: do not depend on fixed_name
 		if (
-			!!currentStage?.stage?.actions?.find((act: Action) => act.name === action) ||
+			!!currentStage?.stage?.actions?.find((act: StageAction) => act.name === action) ||
 			currentStage.stage.fixed_name?.toLowerCase() === action.toLowerCase()
 		) {
 			return (
@@ -162,11 +162,11 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		return false;
 	}
 
-	isMoveToInterviewVisible(nextStageActions?: Action[]): boolean {
+	isMoveToInterviewVisible(nextStageActions?: StageAction[]): boolean {
 		// this should check for interview action in the next stage, if so show it here
 		return (
 			this.isCurrentUseAJobPostRecruiter() &&
-			!!(nextStageActions || []).find((action: Action) => action.name === STAGE_ACTIONS.INTERVIEW)
+			!!(nextStageActions || []).find((action: StageAction) => action.name === STAGE_ACTIONS.INTERVIEW)
 		);
 	}
 
