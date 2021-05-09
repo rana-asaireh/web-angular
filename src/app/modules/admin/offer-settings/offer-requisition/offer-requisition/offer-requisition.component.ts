@@ -95,8 +95,4 @@ export class OfferRequisitionComponent implements OnInit {
 			() => {},
 		);
 	}
-
-	isApproverUpdated($event: any): void {
-		this.formGroup.controls.approvers_first.patchValue($event.value);
-	}
 }

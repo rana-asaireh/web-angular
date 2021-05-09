@@ -8,6 +8,7 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { downloadFile } from '@shared/utilities/download-file';
 import { FilesService } from '@shared/services/files.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { SharedOffersModel } from '@shared/models/shared-offers.model';
 
 @Component({
 	selector: 'hyr-shared-offer-actions-list',
@@ -25,7 +26,7 @@ export class SharedOfferActionsListComponent implements OnInit {
 	) {}
 
 	@ViewChild('rejectOfferModal') rejectOfferModal: any;
-	sharedOffersList: any;
+	sharedOffersList!: SharedOffersModel[];
 	offerToBeRejected = '';
 	currentUserId = '';
 
@@ -35,7 +36,7 @@ export class SharedOfferActionsListComponent implements OnInit {
 	}
 
 	getSharedOffersList(): void {
-		this.applicationDetailService.sharedOffersList().subscribe(data => {
+		this.applicationDetailService.sharedOffersList().subscribe((data: SharedOffersModel[]) => {
 			this.sharedOffersList = data;
 		});
 	}

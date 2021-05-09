@@ -2,14 +2,14 @@
 	<div class="col-md-5" *ngIf="jobItem && jobItem.job_offer">
 		<div
 			class="d-flex flex-column align-items-center text-capitalize w-100 py-4 justify-content-center col-md-5 mt-5 bg-body"
-			*ngIf="jobItem && jobItem.job_offer && !jobItem.job_offer.shared_with_candidate"
+			*ngIf="!jobItem.job_offer.shared_with_candidate"
 		>
 			<span class="material-icons fs-60"> description </span>
 			<span class="font-weight-bold">
 				{{ 'job_seeker.no_shared_offers' | translate }}
 			</span>
 		</div>
-		<div *ngIf="jobItem && jobItem.job_offer && jobItem.job_offer.shared_with_candidate">
+		<div *ngIf="jobItem.job_offer.shared_with_candidate">
 			<h6>{{ 'job_seeker.employer_feedback' | translate }}</h6>
 			<div class="mt-4">
 				<div class="d-flex flex-row p-3 mt-3 bg-body">
