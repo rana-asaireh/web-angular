@@ -57,14 +57,28 @@ export interface By {
 }
 
 export interface Evaluation {
-	_id: string;
-	evaluation_form: EvaluationFormGetModel[];
-	score: number[];
-	by: By[];
+	evaluation_form: EvaluationFormGetModel;
+	score: number;
+	by: any;
 }
 
-export interface Interview {
+export interface Interviewer {
+	first_name: string;
+	middle_name: string;
+	last_name: string;
+}
+
+export interface Evaluator {
 	_id: string;
+	first_name: string;
+	last_name: string;
+	middle_name: string;
+}
+
+export interface InterviewGETModel {
+	_id: string;
+	job_application: Applicant;
+	interviewers: Interviewer[];
 	type: string;
 	details: InterviewDetails;
 	slots: Slot[];
@@ -75,19 +89,6 @@ export interface Interview {
 		middle_name: string;
 		last_name: string;
 	};
-	interviewers: any[];
-	evaluation: Evaluation;
-}
-
-export interface Interviewer {
-	first_name: string;
-	middle_name: string;
-	last_name: string;
-}
-
-export interface InterviewGETModel {
-	_id: string;
-	job_application: Applicant;
-	interview: Interview;
-	interviewers: Interviewer[];
+	evaluation: Evaluation[];
+	evaluators: Evaluator[];
 }

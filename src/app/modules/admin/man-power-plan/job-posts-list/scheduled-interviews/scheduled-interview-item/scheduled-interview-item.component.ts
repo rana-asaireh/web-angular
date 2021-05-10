@@ -3,9 +3,9 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { DAYS_OF_WEEK, FIXED_ROLES, INTERVIEW_TIME_TYPE, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { DAYS_OF_WEEK, FIXED_ROLES, INTERVIEW_CHANNEL, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { EvaluationFormGetModel, EvaluationSubmitModel } from '@shared/models/evaluation-forms.model';
-import { InterviewGETModel, Slot } from '@shared/models/interview.model';
+import { Evaluation, InterviewGETModel } from '@shared/models/interview.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -31,6 +31,9 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	evaluator = '';
 	evaluationFilled = false;
 	hasPermission = false;
+	currentEvaluation: Evaluation | undefined;
+	fullNamePipe = new FullNamePipe();
+	interviewChannel = INTERVIEW_CHANNEL;
 
 	constructor(
 		private datePipe: DatePipe,
@@ -46,10 +49,9 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		this.checkPermissions();
 		this.formatInterviewerStr();
 		this.getInterviewTime();
-		this.getLastEvaluation();
 	}
 
-	getDifferenceInDays(date1: any, date2: any): number {
+	getDifferenceInDays(date1: Date, date2: Date): number {
 		const _MS_PER_DAY = 1000 * 60 * 60 * 24;
 		// discard the time and time-zone information.
 		const utc1 = Date.UTC(date1.getFullYear(), date1.getMonth(), date1.getDate());
@@ -59,51 +61,59 @@ export class ScheduledInterviewItemComponent implements OnInit {
 
 	formatInterviewerStr(): void {
 		const arr: string[] = [];
-		const fullNamePipe = new FullNamePipe();
 		this.interview.interviewers.forEach(interviewer => {
-			arr.push(fullNamePipe.transform(interviewer as any));
+			arr.push(this.fullNamePipe.transform(interviewer as any));
 		});
 		this.interviewerStr = arr.join(', ');
 	}
 
-	formatSlotTime(slot: Slot): string {
-		const startTime = this.datePipe.transform(slot.time, 'h:mm a');
-		const endTimeDateObj = new Date(slot.time);
-		endTimeDateObj.setMinutes(endTimeDateObj.getMinutes() + slot.duration);
+	formatSlotTime(time: Date, duration: number, timezone: string): string {
+		const startTime = this.datePipe.transform(time, 'h:mm a');
+		const endTimeDateObj = new Date(time);
+		endTimeDateObj.setMinutes(endTimeDateObj.getMinutes() + duration);
 		const endTime = this.datePipe.transform(endTimeDateObj, 'h:mm a');
 		const date = this.datePipe.transform(endTimeDateObj, 'd MMM, y');
 		const dayOfWeek = this.translate.instant(DAYS_OF_WEEK[endTimeDateObj.getDay()]);
 		let slotStr = '';
 		if (startTime && endTime && date) {
-			slotStr = `${dayOfWeek} ${startTime} - ${endTime} (${slot.timezone}) ${date}`;
+			slotStr = `${dayOfWeek} ${startTime} - ${endTime} (${timezone}) ${date}`;
 		}
 
 		return slotStr;
 	}
 
 	getInterviewTime(): void {
-		if (this.interview.interview.type === INTERVIEW_TIME_TYPE.FIXED) {
-			this.interviewTimeStr = this.formatSlotTime(this.interview.interview.slots[0]);
-			this.interviewDate = new Date(this.interview.interview.slots[0].time);
-		} else {
-			const selectedSlot = this.interview.interview.slots.find(slot => {
-				return slot.response && slot.response.accepted;
-			});
-			if (selectedSlot) {
-				this.interviewTimeStr = this.formatSlotTime(selectedSlot);
-				this.interviewDate = new Date(selectedSlot.time);
-			}
-		}
+		this.interviewTimeStr = this.formatSlotTime(
+			this.interview.details.time,
+			this.interview.details.duration,
+			this.interview.details.timezone,
+		);
+		this.interviewDate = new Date(this.interview.details.time);
 		const now = new Date();
-		this.evaluationFilled = !!this.interview.interview.evaluation.evaluation_form.length;
+		this.evaluationFilled = this.checkIfCurrentUserFilledEvaluation();
 		if (this.interviewDate < now && !this.evaluationFilled) {
 			// if interview time passed and evaluation form not filled allow filling evaluation form
 			this.canFillEvaluation = true;
-			this.loadEvaluationForm(this.interview.interview.details.evaluation_form);
+			this.loadEvaluationForm(this.interview.details.evaluation_form);
 		} else if (this.interviewDate >= now) {
 			// if interview time hasn't passed yet set number of days until interview
 			this.daysUntilInterview = this.getDifferenceInDays(this.interviewDate, now);
 		}
+	}
+
+	checkIfCurrentUserFilledEvaluation(): boolean {
+		const currentUserId = this.currentUserService.getUserData().user._id;
+		this.currentEvaluation = this.interview.evaluation.find(evaluation => {
+			return evaluation.by === currentUserId;
+		});
+		if (this.currentEvaluation) {
+			this.evaluator = this.fullNamePipe.transform(
+				this.interview.evaluators.find(evaluator => evaluator._id === currentUserId) as any,
+			);
+			this.evaluationForm = this.currentEvaluation.evaluation_form;
+			return true;
+		}
+		return false;
 	}
 
 	loadEvaluationForm(id: string): void {
@@ -169,19 +179,6 @@ export class ScheduledInterviewItemComponent implements OnInit {
 			});
 			this.evaluationFormSubmitted.emit();
 		});
-	}
-
-	getLastEvaluation(): void {
-		const evaluationForms = this.interview.interview.evaluation.evaluation_form;
-		if (evaluationForms.length) {
-			this.evaluationForm = evaluationForms[evaluationForms.length - 1];
-			const fullNamePipe = new FullNamePipe();
-			this.evaluator = fullNamePipe.transform({
-				first_name: this.interview.interview.evaluation.by[0].first_name[0],
-				middle_name: this.interview.interview.evaluation.by[0].middle_name[0],
-				last_name: this.interview.interview.evaluation.by[0].last_name[0],
-			} as any);
-		}
 	}
 
 	viewEvaluation(): void {

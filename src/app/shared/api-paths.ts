@@ -225,6 +225,7 @@ export const apiPaths = {
 			shareOfferLetter: environment.apiPath + '/job-offer/{id}/send-for-approvers',
 			getApplicationOffers: environment.apiPath + '/job-offer/{id}',
 			submitEvaluation: `${environment.apiPath}/interviews/{id}/evaluation`,
+			evaluationResults: `${environment.apiPath}/interviews/{id}/evaluation`,
 		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,

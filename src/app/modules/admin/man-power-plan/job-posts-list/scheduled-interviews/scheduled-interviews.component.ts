@@ -2,8 +2,10 @@ import { Component, OnInit } from '@angular/core';
 import { TalentAcquisitionService } from '../../../talent-acquisition/services/talent-acquisition.service';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
-import { FormGroup } from '@angular/forms';
+import { FormGroup, Validators } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
+import { yearMonthDay } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-scheduled-interviews',
@@ -18,18 +20,30 @@ export class ScheduledInterviewsComponent implements OnInit {
 
 	interviewList: InterviewGETModel[] = [];
 	noResultsFound = false;
-	dateFilters: { key: string; label: string; value: string }[] = [
-		{ key: 'today', label: 'talent_acquisition.today', value: 'today' },
-		{ key: 'week', label: 'talent_acquisition.this_week', value: 'week' },
-	];
 	statusFilters: { key: string; label: string; value: string }[] = [
-		{ key: 'active', label: 'talent_acquisition.active', value: 'active' },
-		{ key: 'done', label: 'talent_acquisition.done', value: 'completed' },
+		{ key: 'scheduled', label: 'talent_acquisition.scheduled', value: 'scheduled' },
+		{ key: 'completed', label: 'talent_acquisition.completed', value: 'completed' },
 	];
-	dateCheckBoxes: Checkbox[] = [];
 	statusCheckBoxes: Checkbox[] = [];
 	form: FormGroup = new FormGroup({});
 	filterParams: { key: string; value: string }[] = [];
+	dateFrom = new Datepicker({
+		key: 'dateFrom',
+		label: 'talent_acquisition.from',
+		placeholder: 'talent_acquisition.from',
+		config: {
+			hideTopLabel: true,
+		},
+	});
+	dateTo = new Datepicker({
+		key: 'dateTo',
+		label: 'talent_acquisition.to',
+		placeholder: 'talent_acquisition.to',
+		validation: {},
+		config: {
+			hideTopLabel: true,
+		},
+	});
 
 	ngOnInit(): void {
 		this.loadInterviews([]);
@@ -39,25 +53,13 @@ export class ScheduledInterviewsComponent implements OnInit {
 	loadInterviews(filters: { key: string; value: string }[]): void {
 		this.talentAcquisitionService.getInterviews(filters).subscribe((data: any) => {
 			this.interviewList = data.filter((interview: any) => {
-				return interview.interview.details.response && interview.interview.details.response.accepted;
+				return interview.details.response && interview.details.response.accepted;
 			});
 			this.noResultsFound = !this.interviewList.length;
 		});
 	}
 
 	initializeFilters(): void {
-		this.dateFilters.forEach(dateFilter => {
-			const dateCheckbox = new Checkbox({
-				key: dateFilter.key,
-				label: dateFilter.label,
-				config: {
-					hideTopLabel: true,
-					isCheckboxButton: true,
-				},
-			});
-			this.form.addControl(dateFilter.key, this.inputsGeneratorService.generateFormControl(dateCheckbox));
-			this.dateCheckBoxes.push(dateCheckbox);
-		});
 		this.statusFilters.forEach(statusFilter => {
 			const statusCheckbox = new Checkbox({
 				key: statusFilter.key,
@@ -71,11 +73,41 @@ export class ScheduledInterviewsComponent implements OnInit {
 			this.form.addControl(statusFilter.key, this.inputsGeneratorService.generateFormControl(statusCheckbox));
 			this.statusCheckBoxes.push(statusCheckbox);
 		});
+		this.form.addControl('dateFrom', this.inputsGeneratorService.generateFormControl(this.dateFrom));
+		this.form.addControl('dateTo', this.inputsGeneratorService.generateFormControl(this.dateTo));
 	}
 
-	dateFilterUpdated(event: any, index: number): void {
-		this.addOrRemoveFilters(event, index, this.dateCheckBoxes, this.dateFilters, 'date');
+	dateFromUpdated(event: any): void {
+		this.dateTo.validation = { min: event.date };
+		this.form.controls.dateTo.setValidators(Validators.min(event.date));
+		if (this.dateToIsLessThanFrom(event.date, this.form.controls.dateTo.value)) {
+			this.form.controls.dateTo.reset();
+			this.filterParams = this.filterParams.filter(filter => {
+				return filter.key !== 'date_to';
+			});
+		}
+		const dateFrom = 'dateFrom';
+		if (this.form.controls[dateFrom].dirty) {
+			this.filterParams = this.filterParams.filter(filter => {
+				return filter.key !== 'date_from';
+			});
+			this.filterParams.push({ key: 'date_from', value: yearMonthDay(this.form.value.dateFrom) });
+			this.loadInterviews(this.filterParams);
+		}
+	}
+
+	dateToUpdated(): void {
+		this.filterParams = this.filterParams.filter(filter => {
+			return filter.key !== 'date_to';
+		});
+		this.filterParams.push({ key: 'date_to', value: yearMonthDay(this.form.value.dateTo) });
 		this.loadInterviews(this.filterParams);
+	}
+
+	dateToIsLessThanFrom(dateFrom: any, dateTo: any): boolean {
+		const dateFromObj = new Date(dateFrom?.year, dateFrom?.month, dateFrom?.day);
+		const dateToObj = new Date(dateTo?.year, dateTo?.month, dateTo?.day);
+		return dateToObj < dateFromObj;
 	}
 
 	statusFilterUpdated(event: any, index: number): void {
@@ -92,7 +124,7 @@ export class ScheduledInterviewsComponent implements OnInit {
 	): void {
 		if (this.form.value[event.input.key]) {
 			// reset the other filter
-			this.form.controls[checkboxesArr[1 - index].key].reset(); // we only have 2 filters per type
+			this.form.controls[checkboxesArr[checkboxesArr.length - 1 - index].key].reset(); // we only have 2 filters per type
 			// remove the other filter from params
 			this.filterParams = this.filterParams.filter(filter => {
 				return filter.value !== filtersArr[1 - index].value;
@@ -105,6 +137,11 @@ export class ScheduledInterviewsComponent implements OnInit {
 				return filter.value !== filtersArr[index].value;
 			});
 		}
+	}
+
+	resetFilters(): void {
+		this.filterParams = [];
+		this.loadInterviews(this.filterParams);
 	}
 
 	evaluationFormSubmitted(): void {
