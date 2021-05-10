@@ -8,6 +8,7 @@ import { Profile } from '@shared/models/profile.model';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { APPLICATION_STAGES } from '@shared/constants';
 import { SharedApplicationsList } from '@shared/models/shared-application.model';
+import { EvaluationResult } from '@shared/models/evaluation-results.model';
 import { Stage } from '@shared/models/stages.model';
 
 @Injectable({
@@ -28,14 +29,15 @@ export class TalentAcquisitionService {
 	 * @return Observable
 	 */
 	getStagesList(jobId: string): Observable<Stage[]> {
-		return this.http.get(`${apiPaths.admin.stagesBuilder.stagesList}?id=${jobId}`).pipe(
-			map((stages: any) => {
+		return this.http.get(`${apiPaths.admin.stagesBuilder.stagesList}?limit=20&id=${jobId}`).pipe(
+			map((response: any) => {
+				const stages = response?.docs;
 				let totalCount = 0;
 				// always add new static stage at the beginning applications
-				stages.forEach((stage: any) => {
-					totalCount += stage.total_job_applications;
+				stages?.forEach((stage: any) => {
+					totalCount += stage.applications_count;
 				});
-				stages.unshift({
+				stages?.unshift({
 					name: 'Applications',
 					total_job_applications: totalCount,
 					fixed_name: APPLICATION_STAGES.APPLICATION,
@@ -460,6 +462,14 @@ export class TalentAcquisitionService {
 		return this.http.post(
 			`${apiPaths.admin.talentAcquisition.submitEvaluation.replace('{id}', interviewId)}`,
 			evaluationData,
+		);
+	}
+
+	getEvaluationResults(interviewId: string): Observable<EvaluationResult[]> {
+		return this.http.get(apiPaths.admin.talentAcquisition.evaluationResults.replace('{id}', interviewId)).pipe(
+			map((data: any) => {
+				return data;
+			}),
 		);
 	}
 }
