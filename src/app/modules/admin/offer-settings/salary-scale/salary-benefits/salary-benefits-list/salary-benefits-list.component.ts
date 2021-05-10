@@ -21,13 +21,13 @@ export class SalaryBenefitsListComponent implements OnInit {
 	) {}
 
 	// TODO:: add type
-	benefitsList = [{}];
+	benefitsList = [];
 	pagination: Pagination = getPaginationInitials();
 	searchLoading = false;
 	// TODO:: make false is default
 	canCreate = true;
-	canEdit = false;
-	canDelete = false;
+	canEdit = true;
+	canDelete = true;
 	searchQuery = {
 		query: '',
 		status: FilterStatusOptions.ACTIVE,
@@ -37,12 +37,13 @@ export class SalaryBenefitsListComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 
 	ngOnInit(): void {
-		// this.getSalaryBenefits();
+		this.getSalaryBenefits();
 	}
 
 	getSalaryBenefits(): void {
 		this.salaryBenefitsService.getSalaryBenefits().subscribe((data: any) => {
 			console.log(data);
+			this.benefitsList = data.docs;
 		});
 	}
 

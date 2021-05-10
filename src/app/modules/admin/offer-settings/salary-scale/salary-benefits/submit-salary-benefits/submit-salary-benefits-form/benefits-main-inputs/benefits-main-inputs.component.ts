@@ -1,13 +1,13 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
-import { SalaryBenefitsService } from '../service/salary-benefits.service';
+import { SalaryBenefitsService } from '../../../service/salary-benefits.service';
 import { FormArray, FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { SalaryScaleService } from '../../service/salary-scale.service';
+import { SalaryScaleService } from '../../../../service/salary-scale.service';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
-import { CountriesAndCitiesService } from '../../../../dropdown-values/countries-and-cities/countries-and-cities.service';
-import { OrgStructureService } from '../../../../org-structure/service/org-structure.service';
+import { CountriesAndCitiesService } from '../../../../../../dropdown-values/countries-and-cities/countries-and-cities.service';
+import { OrgStructureService } from '../../../../../../org-structure/service/org-structure.service';
 
 @Component({
 	selector: 'hyr-benefits-main-inputs',
@@ -24,12 +24,16 @@ export class BenefitsMainInputsComponent implements OnInit {
 	) {}
 
 	@Input() formGroup: FormGroup = new FormGroup({});
+	@Input() benefitDetails = null;
 	salaryScaleLevelInputs: any = [];
 	selectedCountryId = '';
 	offerLettersInput = new Dropdown({
 		key: 'offerLetters',
 		label: 'settings.offer_settings.organization_structure',
 		options: [],
+		validation: {
+			required: true,
+		},
 		config: {
 			isSearchable: true,
 		},
@@ -38,6 +42,9 @@ export class BenefitsMainInputsComponent implements OnInit {
 		key: 'org_structure',
 		label: 'settings.offer_settings.organization_structure',
 		options: [],
+		validation: {
+			required: true,
+		},
 		config: {
 			isSearchable: true,
 		},
@@ -46,6 +53,9 @@ export class BenefitsMainInputsComponent implements OnInit {
 		key: 'country',
 		label: 'settings.offer_settings.country',
 		options: [],
+		validation: {
+			required: true,
+		},
 		config: {
 			isSearchable: true,
 		},
@@ -54,6 +64,9 @@ export class BenefitsMainInputsComponent implements OnInit {
 		key: 'city',
 		label: 'settings.offer_settings.city',
 		options: [],
+		validation: {
+			required: true,
+		},
 		config: {
 			isSearchable: true,
 		},
@@ -62,6 +75,9 @@ export class BenefitsMainInputsComponent implements OnInit {
 		key: 'nationality',
 		label: 'settings.offer_settings.candidate_nationality',
 		options: [],
+		validation: {
+			required: true,
+		},
 		config: {
 			isSearchable: true,
 		},
@@ -69,10 +85,12 @@ export class BenefitsMainInputsComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.getSalaryScaleLevels();
-		this.generateMainInfoControls();
 		this.getOrgStructuresList();
 		this.getCountriesList();
 		this.getNationalitiesList();
+		if (!this.benefitDetails) {
+			this.generateMainInfoControls();
+		}
 	}
 
 	generateMainInfoControls(): void {

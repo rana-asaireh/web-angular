@@ -44,6 +44,10 @@ export class SubBenefitItemFormComponent implements OnInit {
 		return this.mainBenefit.get('subBenefits') as FormArray;
 	}
 
+	subBenefitFormGroup(index: number): FormGroup {
+		return this.subBenefits.controls[index] as FormGroup;
+	}
+
 	addNewSubBenefitForm(): void {
 		console.log(this.subBenefits);
 		this.subBenefits.push(

@@ -390,7 +390,8 @@
             "benefits_list": "Benefits List",
             "add_new_benefit": "Add New Benefit",
             "name_of_benefit": "Name of benefit",
-            "percentage": "Percentage (%)",
+            "percentage_100": "Percentage (%)",
+            "percentage": "Percentage",
             "amount": "Amount",
             "add_sub_benefit": "Add Sub Benefit",
             "name_of_sub_benefit": "Name Of Sub Benefit",
@@ -401,7 +402,9 @@
             "are_you_sure_want_to_delete_this_benefit": "Are you sure you want to delete this benefit?",
             "project_name": "Project Name",
             "project_location": "Project Location",
-            "benefits": "Benefits"
+            "benefits": "Benefits",
+            "free_text": "Free Text",
+            "new_benefit_created_successfully": "New benefit created successfully"
         },
 		"email_templates": {
 			"email_templates": "Email Templates",

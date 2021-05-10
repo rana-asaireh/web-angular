@@ -25,11 +25,58 @@ export class SalaryBenefitsService {
 	}
 
 	/**
+	 * get salary benefit item
+	 * @return Observable
+	 */
+	getSalaryBenefitItem(id: string): Observable<any> {
+		return this.http.get(apiPaths.admin.offerSettings.getSalaryBenefit.replace('{id}', id)).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	/**
 	 * create salary benefits
 	 * @return Observable
 	 */
 	createSalaryBenefits(salaryBenefitsData: any): Observable<any> {
-		return this.http.post(apiPaths.admin.offerSettings.createSalaryBenefit, salaryBenefitsData).pipe(
+		const payload = {
+			salary_scale_units: salaryBenefitsData.salaryScaleLevels.map((level: any) => {
+				return level.name;
+			}),
+			organization_structure: salaryBenefitsData.mainInfo.org_structure,
+			country: [salaryBenefitsData.mainInfo.country],
+			city: [salaryBenefitsData.mainInfo.city],
+			candidate_nationality: [salaryBenefitsData.mainInfo.nationality],
+			benefits: salaryBenefitsData.mainBenefits.map((benefit: any) => {
+				return {
+					name: benefit.name,
+					type: benefit.percentage ? 1 : benefit.amount ? 2 : 3,
+					sub_benefit: benefit?.subBenefits?.map((subBenefit: any) => {
+						return {
+							name: subBenefit.name,
+							percentage: subBenefit.percentage,
+						};
+					}),
+					details: {
+						percentage: benefit.percentage ? benefit.percentage : null,
+						amount: benefit.amount ? benefit.amount : null,
+					},
+				};
+			}),
+			//         [
+			//     {
+			//         "name": "Test",
+			//         "sub_benefit": [],
+			//         "type": 1,
+			//         "details": {
+			//             "percentage": 15
+			//         }
+			//     }
+			// ]
+		};
+		return this.http.post(apiPaths.admin.offerSettings.createSalaryBenefit, payload).pipe(
 			map((data: any) => {
 				return data;
 			}),

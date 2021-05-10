@@ -336,3 +336,9 @@ export const EVALUATION_FORM_VALUES = {
 	FAIR: 40,
 	POOR: 20,
 };
+
+export const SALARY_BENEFITS_TYPES = {
+	FREE_TEXT: 'free_text',
+	PERCENTAGE: 'percentage',
+	AMOUNT: 'amount',
+};

@@ -1,18 +1,18 @@
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { InputBase } from '@shared/components/form-inputs/input-base';
-import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
+import { SALARY_BENEFITS_TYPES } from '@shared/constants';
+import { InputBase } from '@shared/components/form-inputs/input-base';
 
 @Component({
-	selector: 'hyr-main-benefit-item-form',
-	templateUrl: './main-benefit-item-form.component.html',
-	styleUrls: ['./main-benefit-item-form.component.scss'],
+	selector: 'hyr-main-benefit-items-form',
+	templateUrl: './main-benefit-items-form.component.html',
+	styleUrls: ['./main-benefit-items-form.component.scss'],
 })
-export class MainBenefitItemFormComponent implements OnInit {
+export class MainBenefitItemsFormComponent implements OnInit {
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
@@ -22,35 +22,20 @@ export class MainBenefitItemFormComponent implements OnInit {
 
 	@ViewChild('selectBenefitTypeModal') selectBenefitTypeModal: any;
 	@Input() formGroup: FormGroup = new FormGroup({});
+	@Input() name!: InputBase;
+	@Input() amount!: InputBase;
+	@Input() percentage!: InputBase;
 	percentageTotal = 0;
 	showPercentageTotalWarningMessage = false;
-	name: InputBase<string> = new TextBox({
-		key: 'name',
-		label: 'settings.offer_settings.name_of_benefit',
-		validation: {
-			required: true,
-		},
-	});
-	percentage: InputBase<string> = new TextBox({
-		key: 'percentage',
-		label: 'settings.offer_settings.percentage',
-		type: 'number',
-		validation: {
-			required: true,
-			min: 0,
-			max: 100,
-		},
-	});
-	amount: InputBase<string> = new TextBox({
-		key: 'amount',
-		label: 'settings.offer_settings.amount',
-		type: 'number',
-		validation: {
-			required: true,
-			min: 0,
-			max: 100,
-		},
-	});
+	salaryBenefitsTypes = SALARY_BENEFITS_TYPES;
+	activeTab = SALARY_BENEFITS_TYPES.FREE_TEXT;
+	benefitTypesArray = Object.keys(SALARY_BENEFITS_TYPES);
+
+	benefitsToShow: any = {
+		free_text: [],
+		amount: [],
+		percentage: [],
+	};
 
 	ngOnInit(): void {}
 
@@ -58,25 +43,76 @@ export class MainBenefitItemFormComponent implements OnInit {
 		return this.formGroup.get('mainBenefits') as FormArray;
 	}
 
+	// mainBenefitFormGroup(index: number): FormGroup {
+	//     return this.mainBenefits.controls[index] as FormGroup;
+	// }
+
+	benefitsToShowFormGroup(index: number, type: string): FormGroup {
+		return this.benefitsToShow[type][index] as FormGroup;
+	}
+
+	getBenefitsList(type: string): void {
+		switch (type) {
+			case this.salaryBenefitsTypes.FREE_TEXT:
+				this.getFreeTextBenefits();
+				break;
+			case this.salaryBenefitsTypes.AMOUNT:
+				this.getAmountBenefits();
+				break;
+			case this.salaryBenefitsTypes.PERCENTAGE:
+				this.getPercentageBenefits();
+				break;
+		}
+	}
+
+	getFreeTextBenefits(): any {
+		console.log('free text');
+		this.benefitsToShow.free_text = this.mainBenefits.controls.filter((benefit: any) => {
+			return !benefit.controls.amount && !benefit.controls.percentage;
+		});
+		console.log(this.benefitsToShow);
+	}
+
+	getAmountBenefits(): any {
+		console.log('amount');
+		this.benefitsToShow.amount = this.mainBenefits.controls.filter((benefit: any) => {
+			return benefit.controls.amount;
+		});
+		console.log(this.benefitsToShow);
+	}
+	//
+	getPercentageBenefits(): any {
+		console.log('percentage');
+		this.benefitsToShow.percentage = this.mainBenefits.controls.filter((benefit: any) => {
+			return benefit.controls.percentage;
+		});
+
+		console.log(this.benefitsToShow);
+	}
+
 	addNewBenefitForm(benefitType: string): void {
-		console.log(this.mainBenefits);
 		switch (benefitType) {
-			case 'free_text':
+			case this.salaryBenefitsTypes.FREE_TEXT:
 				this.mainBenefits.push(
 					new FormGroup({
 						name: this.inputsGenerator.generateFormControl(this.name),
 					}),
 				);
+				this.activeTab = this.salaryBenefitsTypes.FREE_TEXT;
+				this.getFreeTextBenefits();
 				break;
-			case 'amount':
+			case this.salaryBenefitsTypes.AMOUNT:
 				this.mainBenefits.push(
 					new FormGroup({
 						name: this.inputsGenerator.generateFormControl(this.name),
 						amount: this.inputsGenerator.generateFormControl(this.amount),
 					}),
 				);
+				this.activeTab = this.salaryBenefitsTypes.AMOUNT;
+				this.getAmountBenefits();
 				break;
-			case 'percentage':
+			case this.salaryBenefitsTypes.PERCENTAGE:
+				this.activeTab = this.salaryBenefitsTypes.PERCENTAGE;
 				this.mainBenefits.push(
 					new FormGroup({
 						name: this.inputsGenerator.generateFormControl(this.name),
@@ -84,9 +120,13 @@ export class MainBenefitItemFormComponent implements OnInit {
 						subBenefits: this.fb.array([]),
 					}),
 				);
+				this.getPercentageBenefits();
 				break;
 		}
 		this.closeModal();
+		//
+		//
+		//
 	}
 
 	removeMainBenefit(index: number): void {
@@ -129,7 +169,6 @@ export class MainBenefitItemFormComponent implements OnInit {
 			if (weight?.controls?.percentage?.value) {
 				this.percentageTotal += Number(weight?.controls?.percentage?.value);
 			}
-			console.log(this.percentageTotal);
 		});
 	}
 

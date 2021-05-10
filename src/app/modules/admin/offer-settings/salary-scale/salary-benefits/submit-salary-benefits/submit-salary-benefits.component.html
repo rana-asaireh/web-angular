@@ -4,6 +4,10 @@
 		<span *ngIf="action === 'update'">{{ 'settings.offer_settings.edit_benefits' | translate }}</span>
 		<hyr-button classes="btn-sm btn-primary" label="talent_acquisition.back" (clicked)="goBack()"> </hyr-button>
 	</header>
-	<hyr-submit-salary-benefits-form (formSubmitted)="submitSalaryBenefitForm($event)" [action]="action">
+	<hyr-submit-salary-benefits-form
+		(formSubmitted)="submitSalaryBenefitForm($event)"
+		[isLoading]="isLoading"
+		[action]="action"
+	>
 	</hyr-submit-salary-benefits-form>
 </div>
