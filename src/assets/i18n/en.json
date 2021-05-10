@@ -478,7 +478,8 @@
 			"dictionary_entry_updated_successfully": "Dictionary entry updated successfully",
 			"dictionary_entry_deleted_successfully": "Dictionary entry deleted successfully",
 			"delete_dictionary_confirmation_body": "Are you sure you want to delete this dictionary entry?",
-			"sync_translations": "Sync Translations"
+			"sync_translations": "Sync Translations",
+			"dictionary_synced_successfully": "Dictionary synced successfully"
 		}
 	},
 	"job_seeker": {

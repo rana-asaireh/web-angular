@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { EventEmitter, Injectable, Output } from '@angular/core';
 import { LeftNavItem } from '../../models/left-nav.model';
 import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS, USER_TYPES } from '@shared/constants';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -8,6 +8,8 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 })
 export class LeftNavService {
 	constructor(private currentUserService: CurrentUserService) {}
+
+	@Output() reloadDictionaryCategoriesEvent: EventEmitter<any> = new EventEmitter<any>();
 
 	dictionaryCategories: string[] = [];
 	getLeftNavSections(dictionaryCategories: string[]): LeftNavItem[] {
@@ -334,5 +336,9 @@ export class LeftNavService {
 					this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER),
 			},
 		];
+	}
+
+	reloadDictionaryCategories(): void {
+		this.reloadDictionaryCategoriesEvent.emit();
 	}
 }

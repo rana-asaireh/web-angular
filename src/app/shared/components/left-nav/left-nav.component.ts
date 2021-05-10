@@ -44,6 +44,11 @@ export class LeftNavComponent implements OnInit {
 				});
 			}
 		});
+		this.leftNavService.reloadDictionaryCategoriesEvent.subscribe(() => {
+			this.dictionaryService.getCategories().subscribe(categories => {
+				this.getLeftNavSections(categories);
+			});
+		});
 
 		// get user type
 		this.userType = this.currentUserService.getUserType();
