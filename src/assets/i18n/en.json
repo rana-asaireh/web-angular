@@ -910,6 +910,7 @@
 	},
 	"talent_acquisition": {
 		"location": "Location",
+        "active": "Active",
 		"professional_information": "Professional Information",
 		"educational_information": "Educational Information",
 		"demographically_information": "Demographically Information",
