@@ -32,15 +32,15 @@ export class TalentAcquisitionService {
 			map((stages: any) => {
 				let totalCount = 0;
 				// always add new static stage at the beginning applications
-				stages.forEach((stage: any) => {
-					totalCount += stage.total_job_applications;
+				stages?.docs?.forEach((stage: any) => {
+					totalCount += stage.applications_count;
 				});
-				stages.unshift({
+				stages?.docs?.unshift({
 					name: 'Applications',
 					total_job_applications: totalCount,
 					fixed_name: APPLICATION_STAGES.APPLICATION,
 				});
-				return stages as Stage[];
+				return stages.docs as Stage[];
 			}),
 		);
 	}
