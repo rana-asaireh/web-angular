@@ -24,7 +24,8 @@ import { ScheduledInterviewsComponent } from './job-posts-list/scheduled-intervi
 import { ScheduledInterviewItemComponent } from './job-posts-list/scheduled-interviews/scheduled-interview-item/scheduled-interview-item.component';
 import { SharedApplicationsListComponent } from './job-posts-list/shared-applications-list/shared-applications-list.component';
 import { SharedApplicationItemComponent } from './job-posts-list/shared-applications-list/shared-application-item/shared-application-item.component';
-import { TalentAcquisitionModule } from 'src/app/modules/admin/talent-acquisition/talent-acquisition.module';
+import { TalentAcquisitionModule } from '../talent-acquisition/talent-acquisition.module';
+
 @NgModule({
 	declarations: [
 		JobPostsListComponent,
