@@ -125,6 +125,20 @@ export interface Stage2 {
 	at: Date;
 }
 
+export interface ApprovedByJobSeeker {
+	approved: number;
+	shared_at: Date;
+}
+
+export interface JobOffer {
+	_id: string;
+	offer_file: string;
+	approved_by_approvers: number;
+	approved_by_jobseeker: ApprovedByJobSeeker;
+	shared_with_approvers: boolean;
+	shared_with_candidate: boolean;
+}
+
 export interface Applicant {
 	deleted: boolean;
 	_id: string;
@@ -137,6 +151,7 @@ export interface Applicant {
 	shared: any[];
 	createdAt: Date;
 	updatedAt: Date;
+	job_offer?: JobOffer;
 	__v: number;
 	by?: any[];
 }
