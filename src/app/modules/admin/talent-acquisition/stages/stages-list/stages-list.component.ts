@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { Stage } from '@shared/models/stage.model';
 import { APPLICATION_STAGES } from '@shared/constants';
+import { Stage } from '@shared/models/stages.model';
 
 @Component({
 	selector: 'hyr-stages-list',
@@ -17,6 +17,14 @@ export class StagesListComponent implements OnInit {
 		fixed_name: APPLICATION_STAGES.APPLICATION,
 		total_job_applications: 0,
 		actions: [],
+		order: 1,
+		fixed: false,
+		skippable: false,
+		deletable: false,
+		applications_count: 0,
+		deleted: false,
+		final_stage: false,
+		count: 0,
 	};
 	@Output() stageSelected = new EventEmitter();
 

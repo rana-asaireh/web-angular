@@ -1,6 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { ActionsListPipe } from '../actions-list.pipe';
-import { ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { STAGE_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { TalentAcquisitionService } from '../../../../services/talent-acquisition.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -29,7 +29,7 @@ export class ChecklistWithUploadFormComponent implements OnInit {
 	ngOnInit(): void {
 		// TODO:: check why used pipe here
 		const actionsListPipe = new ActionsListPipe();
-		this.actions = actionsListPipe.transform(ACTIONS.CHECKLIST_WITH_UPLOAD, this.currentStage.actions);
+		this.actions = actionsListPipe.transform(STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD, this.currentStage.actions);
 	}
 
 	submitActionOnItem(item: any, actionName: string): void {

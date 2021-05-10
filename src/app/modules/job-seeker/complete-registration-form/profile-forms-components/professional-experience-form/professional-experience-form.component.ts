@@ -24,7 +24,7 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 	professionalExperiencesValue: any;
 	priorExperience: InputBase<string | boolean> = new Radio({
 		key: 'prior_work_experience',
-		value: true,
+		value: false,
 		label: 'job_seeker.',
 		config: {
 			hideTopLabel: true,
@@ -226,7 +226,7 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 						this.professionalExperiencesForms.patchValue({
 							prior_work_experience:
 								typeof this.getFieldValue(item.name) === 'undefined'
-									? true
+									? false
 									: this.getFieldValue(item.name),
 						});
 					} else {

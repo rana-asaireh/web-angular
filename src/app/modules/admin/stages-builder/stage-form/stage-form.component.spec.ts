@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { InterviewActionComponent } from './interview-action-from.component';
+import { StageFormComponent } from './stage-form.component';
 
-describe('InterviewActionComponent', () => {
-	let component: InterviewActionComponent;
-	let fixture: ComponentFixture<InterviewActionComponent>;
+describe('StageFormComponent', () => {
+	let component: StageFormComponent;
+	let fixture: ComponentFixture<StageFormComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [InterviewActionComponent],
+			declarations: [StageFormComponent],
 		}).compileComponents();
 	});
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(InterviewActionComponent);
+		fixture = TestBed.createComponent(StageFormComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});

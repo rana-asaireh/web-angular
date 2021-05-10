@@ -81,6 +81,7 @@ export class OfferRequisitionComponent implements OnInit {
 						this.currentRequisition.org_structure = true;
 						this.currentRequisition.org_structure_approvers = [];
 						this.currentRequisition.approvers_first = this.formGroup.controls.approvers_first.value;
+						this.currentRequisition.final_approvers = [];
 					}
 
 					this.offerService.update(this.currentRequisition).subscribe(() => {

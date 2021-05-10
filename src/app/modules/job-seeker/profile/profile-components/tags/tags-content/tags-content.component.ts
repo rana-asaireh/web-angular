@@ -12,6 +12,7 @@ import { TranslateService } from '@ngx-translate/core';
 export class TagsContentComponent implements OnInit {
 	@Input() tags: Tag[] | undefined;
 	@Input() enableRemove = false;
+	@Input() isJobseeker = false;
 	@Output() tagRemoved = new EventEmitter();
 	constructor(public modalService: NgbModal, private translateService: TranslateService) {}
 
