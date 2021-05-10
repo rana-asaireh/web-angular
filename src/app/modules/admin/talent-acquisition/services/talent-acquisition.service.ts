@@ -29,18 +29,19 @@ export class TalentAcquisitionService {
 	 */
 	getStagesList(jobId: string): Observable<Stage[]> {
 		return this.http.get(`${apiPaths.admin.stagesBuilder.stagesList}?id=${jobId}`).pipe(
-			map((stages: any) => {
+			map((response: any) => {
+				const stages = response?.docs;
 				let totalCount = 0;
 				// always add new static stage at the beginning applications
-				stages?.docs?.forEach((stage: any) => {
+				stages?.forEach((stage: any) => {
 					totalCount += stage.applications_count;
 				});
-				stages?.docs?.unshift({
+				stages?.unshift({
 					name: 'Applications',
 					total_job_applications: totalCount,
 					fixed_name: APPLICATION_STAGES.APPLICATION,
 				});
-				return stages.docs as Stage[];
+				return stages as Stage[];
 			}),
 		);
 	}
