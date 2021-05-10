@@ -28,7 +28,7 @@ export class TalentAcquisitionService {
 	 * @return Observable
 	 */
 	getStagesList(jobId: string): Observable<Stage[]> {
-		return this.http.get(`${apiPaths.admin.stagesBuilder.stagesList}?id=${jobId}`).pipe(
+		return this.http.get(`${apiPaths.admin.stagesBuilder.stagesList}?limit=20&id=${jobId}`).pipe(
 			map((response: any) => {
 				const stages = response?.docs;
 				let totalCount = 0;
