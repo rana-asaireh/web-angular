@@ -137,7 +137,7 @@ export class StageActionCategoryFormComponent implements OnInit, OnChanges {
 			.getCountriesList({ name: option.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
 			.pipe(
 				map(response => {
-					if (option.field === 'projectLocation' || option.field === 'both') {
+					if (option.field === 'projectLocations' || option.field === 'both') {
 						this.projectLocations.options?.splice(
 							0,
 							this.projectLocations.options?.length || 0,
