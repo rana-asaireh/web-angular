@@ -24,12 +24,13 @@ export class LeftNavComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		// get leftNavSections first so that the user is not blocked from navigation
+		this.getLeftNavSections([]);
+		// check if loading dictionary categories is needed
 		if (this.currentUserService.getUserType() === 'Admin') {
 			this.dictionaryService.getCategories().subscribe(categories => {
 				this.getLeftNavSections(categories);
 			});
-		} else {
-			this.getLeftNavSections([]);
 		}
 		this.router.events.subscribe((event: Event) => {
 			if (event instanceof NavigationEnd) {

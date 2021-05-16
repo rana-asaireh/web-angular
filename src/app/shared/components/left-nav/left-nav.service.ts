@@ -277,7 +277,7 @@ export class LeftNavService {
 						children: dictionaryCategories.map(category => {
 							return {
 								title: category,
-								link: `/admin/dictionary/dictionary-list/${category}`,
+								link: `/admin/dictionary/${category}`,
 								hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_LIST),
 							};
 						}),

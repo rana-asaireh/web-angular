@@ -24,7 +24,7 @@
 		<hyr-search-bar (formSubmitted)="searchSubmitted($event)" [hideFilter]="true" [form]="form"></hyr-search-bar>
 	</div>
 	<div class="p-4">
-		<table class="table">
+		<table class="table" *ngIf="dictionaryItemsList">
 			<tr>
 				<th scope="col" class="text-headings border-bottom border-primary border-top-0">
 					{{ 'settings.dictionary.key' | translate }}
@@ -39,16 +39,14 @@
 					{{ 'settings.dictionary.actions' | translate }}
 				</th>
 			</tr>
-			<tbody *ngIf="dictionaryItemsList">
+			<tbody>
 				<tr class="border-bottom" *ngFor="let dictionaryItem of dictionaryItemsList.docs; index as i">
 					<td class="text-headings">{{ dictionaryItem.key }}</td>
 					<td class="text-headings">
-						<span>{{ getEnglishValue(dictionaryItem) }}</span>
-						<!-- <span *ngIf="languageValues[i].en && languageValues[i].en.value">{{ languageValues[i].en.value }}</span> -->
+						{{ getEnglishValue(dictionaryItem) }}
 					</td>
 					<td class="text-headings">
-						<span>{{ getArabicValue(dictionaryItem) }}</span>
-						<!-- <span *ngIf="languageValues[i].ar && languageValues[i].ar.value">{{ languageValues[i].en.value }}</span> -->
+						{{ getArabicValue(dictionaryItem) }}
 					</td>
 					<td>
 						<hyr-button

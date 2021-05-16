@@ -209,13 +209,9 @@ export class DictionaryListComponent implements OnInit {
 	}
 
 	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		if (this.pagination) {
-			this.pagination.page = page;
-			this.pagination.collectionSize = collectionSize;
-			this.pagination.pageSize = pageSize;
-		} else {
-			this.pagination = getPaginationInitials();
-		}
+		this.pagination.page = page;
+		this.pagination.collectionSize = collectionSize;
+		this.pagination.pageSize = pageSize;
 	}
 
 	changePage(event: any): void {
