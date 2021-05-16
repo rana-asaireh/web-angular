@@ -63,7 +63,7 @@
 				<div class="d-flex justify-content-md-end justify-content-sm-start align-items-start">
 					<hyr-button
 						*ngIf="canEditCategory"
-						(clicked)="editCategory(category)"
+						(clicked)="editCategory(categoryIndex)"
 						icon="create"
 						ngbTooltip="{{ 'settings.stages_builder.edit_category' | translate }}"
 					>
