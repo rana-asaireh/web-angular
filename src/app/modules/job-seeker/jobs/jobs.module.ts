@@ -19,6 +19,7 @@ import { MyJobInterviewStageComponent } from './my-jobs/my-job-interview-stage/m
 import { EmployerFeedbackComponent } from './my-jobs/employer-feedback/employer-feedback.component';
 import { EmployerCommentsComponent } from './my-jobs/employer-comments/employer-comments.component';
 import { DocumentDetailsComponent } from './my-jobs/my-job-selected-stage/document-details/document-details.component';
+import { TalentAcquisitionModule } from '../../admin/talent-acquisition/talent-acquisition.module';
 
 @NgModule({
 	declarations: [
@@ -45,6 +46,7 @@ import { DocumentDetailsComponent } from './my-jobs/my-job-selected-stage/docume
 		NgbCollapseModule,
 		ReactiveFormsModule,
 		NgbModule,
+		TalentAcquisitionModule,
 	],
 })
 export class JobsModule {}

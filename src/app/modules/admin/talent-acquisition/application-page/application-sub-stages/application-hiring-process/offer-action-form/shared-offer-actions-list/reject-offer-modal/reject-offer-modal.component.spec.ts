@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { InterviewActionComponent } from './interview-action-from.component';
+import { RejectOfferModalComponent } from './reject-offer-modal.component';
 
-describe('InterviewActionComponent', () => {
-	let component: InterviewActionComponent;
-	let fixture: ComponentFixture<InterviewActionComponent>;
+describe('RejectOfferModalComponent', () => {
+	let component: RejectOfferModalComponent;
+	let fixture: ComponentFixture<RejectOfferModalComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [InterviewActionComponent],
+			declarations: [RejectOfferModalComponent],
 		}).compileComponents();
 	});
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(InterviewActionComponent);
+		fixture = TestBed.createComponent(RejectOfferModalComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});

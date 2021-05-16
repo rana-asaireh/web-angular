@@ -250,14 +250,6 @@ export const NOTICE_PERIODS = [
 	},
 ];
 
-export const ACTIONS = {
-	INTERVIEW: 'interview',
-	PROFILE_APPROVAL: 'profile_approval',
-	CHECKLIST_WITH_UPLOAD: 'checklist_with_upload',
-	OFFER_CYCLE: 'offer_cycle',
-	BOARDING_LIST: 'boarding_list',
-	SHARED: 'shared',
-};
 export const APPLICATION_STAGES = {
 	APPLICATION: 'Applications',
 	APPLIED: 'Applied',
@@ -295,6 +287,8 @@ export const STAGE_ACTIONS = {
 	VISA_APPLICATION_PROCESS_CHECKLIST: 'visa_application_process_checklist',
 	UNSUCCESSFUL: 'unsuccessful',
 	JUNK: 'junk',
+	PROFILE_APPROVAL: 'profile_approval',
+	BOARDING_LIST: 'boarding_list',
 };
 
 export const STAGE_FIXED_NAMES = {

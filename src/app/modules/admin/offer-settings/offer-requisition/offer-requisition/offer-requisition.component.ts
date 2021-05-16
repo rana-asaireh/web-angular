@@ -7,6 +7,8 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { OfferRequisition } from '@shared/models/offer-requisition.model';
 import { OfferRequisitionService } from '../services/offer-requisition.service';
 import { OfferRequisitionOrgModalComponent } from './offer-requisition-org-modal/offer-requisition-org-modal.component';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 
 @Component({
 	selector: 'hyr-offer-requisition',
@@ -32,6 +34,21 @@ export class OfferRequisitionComponent implements OnInit {
 			isCard: false,
 		},
 	});
+	isApproverFirst: InputBase<string | boolean> = new Radio({
+		key: 'approvers_first',
+		value: true,
+		label: 'settings.offer_settings.',
+		config: {
+			hideTopLabel: true,
+			values: [
+				{ value: true, label: 'approvers_first' },
+				{ value: false, label: 'candidate_first' },
+			],
+		},
+		validation: {
+			required: true,
+		},
+	});
 	constructor(
 		public modalService: NgbModal,
 		private inputsService: InputsGeneratorService,
@@ -40,7 +57,11 @@ export class OfferRequisitionComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.formGroup = this.inputsService.generateFormGroup([this.fixedCheckBox, this.orgCheckBox]);
+		this.formGroup = this.inputsService.generateFormGroup([
+			this.fixedCheckBox,
+			this.orgCheckBox,
+			this.isApproverFirst,
+		]);
 		this.loadData();
 	}
 	loadData(): void {
@@ -48,6 +69,7 @@ export class OfferRequisitionComponent implements OnInit {
 			this.currentRequisition = result;
 			this.formGroup.get('org-check')?.patchValue(this.currentRequisition.org_structure);
 			this.formGroup.get('fixed-check')?.patchValue(!this.currentRequisition.org_structure);
+			this.formGroup.get('approvers_first')?.patchValue(this.currentRequisition.approvers_first);
 		});
 	}
 	orgStructureModal(): void {
@@ -57,13 +79,18 @@ export class OfferRequisitionComponent implements OnInit {
 				if (!result) {
 					if (this.currentRequisition && this.currentRequisition.hasOwnProperty('org_structure')) {
 						this.currentRequisition.org_structure = true;
+						this.currentRequisition.org_structure_approvers = [];
+						this.currentRequisition.approvers_first = this.formGroup.controls.approvers_first.value;
 						this.currentRequisition.final_approvers = [];
 					}
+
 					this.offerService.update(this.currentRequisition).subscribe(() => {
 						this.loadData();
 					});
 				} else {
-					this.router.navigate(['/admin/offer-settings/offer-requisition/org']);
+					this.router.navigate(['/admin/offer-settings/offer-requisition/org'], {
+						queryParams: { approvers_first: this.formGroup.controls.approvers_first.value },
+					});
 				}
 			},
 			() => {},

@@ -71,6 +71,9 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
 		scrollToFirstInvalidControl();
 		if (this.form.valid) {
 			const modalReference = this.modalService.open(ModalComponent);
+			modalReference.componentInstance.header = this.translateService.instant(
+				'talent_acquisition.submit_evaluation_confirmation_header',
+			);
 			modalReference.componentInstance.body = this.translateService.instant(
 				'talent_acquisition.submit_evaluation_confirmation_body',
 			);

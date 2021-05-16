@@ -32,7 +32,7 @@ import { JobApplicantLookingStatusComponent } from './suggested-candidates/job-a
 import { ApplicantMainInfoComponent } from './components/applicant-main-info/applicant-main-info.component';
 import { CandidateHistoryModalComponent } from './stages/action-modals/candidate-history-modal/candidate-history-modal.component';
 import { CandidateHistoryItemComponent } from './stages/action-modals/candidate-history-modal/candidate-history-item/candidate-history-item.component';
-import { InterviewActionComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-from/interview-action-from.component';
+import { InterviewActionComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/interview-action-form.component';
 import { ApplicationRatingHeaderComponent } from './application-page/application-sub-stages/application-rating/application-rating-header/application-rating-header.component';
 import { ApplicationRatingReviewsComponent } from './application-page/application-sub-stages/application-rating/application-rating-reviews/application-rating-reviews.component';
 import { RatingReviewComponent } from './application-page/application-sub-stages/application-rating/application-rating-reviews/rating-review/rating-review.component';
@@ -52,6 +52,11 @@ import { BoardingActionFormComponent } from './application-page/application-sub-
 import { ChecklistWithUploadFormComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-with-upload-action-form.component';
 import { ActionsListPipe } from './application-page/application-sub-stages/application-hiring-process/actions-list.pipe';
 import { ApplyToJobModalComponent } from './stages/action-modals/apply-to-job-modal/apply-to-job-modal.component';
+import { SharedOfferActionsListComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/shared-offer-actions-list/shared-offer-actions-list.component';
+import { RejectOfferModalComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/shared-offer-actions-list/reject-offer-modal/reject-offer-modal.component';
+import { OffersListHistoryComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/candidate-offer-letters-list/offers-list-history/offers-list-history.component';
+import { EvaluationResultsComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/evaluation-results/evaluation-results.component';
+
 const declarations = [
 	StagesComponent,
 	StagesListComponent,
@@ -99,6 +104,10 @@ const declarations = [
 	ActionsListPipe,
 	SharedActionComponent,
 	ApplyToJobModalComponent,
+	SharedOfferActionsListComponent,
+	RejectOfferModalComponent,
+	OffersListHistoryComponent,
+	EvaluationResultsComponent,
 ];
 @NgModule({
 	declarations,

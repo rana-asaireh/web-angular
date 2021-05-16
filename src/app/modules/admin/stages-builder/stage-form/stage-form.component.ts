@@ -9,7 +9,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { STAGE_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ActionCategory, Stage, StageAction } from '@shared/models/stages.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { properCase, removeNonWord } from '@shared/utilities/string';
@@ -57,7 +57,7 @@ export class StageFormComponent implements OnInit {
 		},
 	});
 	selectedAction: StageAction | null = null;
-	ACTIONS = ACTIONS;
+	ACTIONS = STAGE_ACTIONS;
 	categories: any[] = [];
 	associatedActionsList: StageAction[] = [];
 	// TODO: remove test code
@@ -271,21 +271,21 @@ export class StageFormComponent implements OnInit {
 		);
 	}
 
-	editCategory(categoryToEdit: any): void {
+	editCategory(categoryIndex: number): void {
 		const modalReference = this.modalService.open(StageActionCategoryFormComponent, {
 			size: 'lg',
 		});
-		modalReference.componentInstance.categoryObject = categoryToEdit;
+		modalReference.componentInstance.categoryObject = this.categories[categoryIndex];
 		modalReference.componentInstance.editMode = true;
 		modalReference.result.then(
 			category => {
 				if (this.stageDetails?._id) {
 					const categoryPayload = this.getCategoryPayload(category);
 					this.stagesBuilderService
-						.updateStageCategory(this.stageDetails._id, categoryToEdit._id, categoryPayload)
+						.updateStageCategory(this.stageDetails._id, this.categories[categoryIndex]._id, categoryPayload)
 						.subscribe(() => {
 							const index = this.categories.findIndex(cat => {
-								return cat._id === categoryToEdit._id;
+								return cat._id === this.categories[categoryIndex]._id;
 							});
 							if (index > -1) {
 								this.categories.splice(index, 1, category);
@@ -299,12 +299,7 @@ export class StageFormComponent implements OnInit {
 							);
 						});
 				} else {
-					const index = this.categories.findIndex(cat => {
-						return cat._id === categoryToEdit._id;
-					});
-					if (index > -1) {
-						this.categories.splice(index, 1, category);
-					}
+					this.categories.splice(categoryIndex, 1, category);
 				}
 			},
 			() => {},

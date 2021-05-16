@@ -57,19 +57,20 @@ export class MyJobInterviewStageComponent implements OnInit {
 	loadInterview(jobPostId: string, jobApplicationId: string): void {
 		this.jobsService.getInterview(jobPostId, jobApplicationId).subscribe(data => {
 			this.interview = data[data.length - 1]; // check this **************
-			this.interviewEndTime = new Date(this.interview.interview.details.time);
-			this.interviewEndTime.setMinutes(
-				this.interviewEndTime.getMinutes() + this.interview.interview.details.duration,
-			);
-			this.slots = this.interview.interview.slots;
-			if (this.interview.interview.type === INTERVIEW_TIME_TYPE.CALENDER) {
+			this.interviewEndTime = new Date(this.interview.details.time);
+			this.interviewEndTime.setMinutes(this.interviewEndTime.getMinutes() + this.interview.details.duration);
+			this.slots = this.interview.slots;
+			if (this.interview.type === INTERVIEW_TIME_TYPE.CALENDER) {
 				this.slotsRadio = new Radio({
 					key: 'slotsRadio',
 					value: false,
 					label: '',
 					config: {
 						values: this.slots.map((slot: Slot) => {
-							return { value: slot._id, label: this.formatSlotTime(slot) };
+							return {
+								value: slot._id,
+								label: this.formatSlotTime(slot.time, slot.duration, slot.timezone),
+							};
 						}),
 						vertical: true,
 					},
@@ -79,21 +80,25 @@ export class MyJobInterviewStageComponent implements OnInit {
 					'slotsRadio',
 					this.inputsGeneratorService.generateFormControl(this.slotsRadio),
 				);
-				this.getSelectedSlot();
+				this.selectedSlot = this.formatSlotTime(
+					this.interview.details.time,
+					this.interview.details.duration,
+					this.interview.details.timezone,
+				);
 			}
 		});
 	}
 
-	formatSlotTime(slot: Slot): string {
-		const startTime = this.datePipe.transform(slot.time, 'h:mm a');
-		const endTimeDateObj = new Date(slot.time);
-		endTimeDateObj.setMinutes(endTimeDateObj.getMinutes() + slot.duration);
+	formatSlotTime(time: Date, duration: number, timezone: string): string {
+		const startTime = this.datePipe.transform(time, 'h:mm a');
+		const endTimeDateObj = new Date(time);
+		endTimeDateObj.setMinutes(endTimeDateObj.getMinutes() + duration);
 		const endTime = this.datePipe.transform(endTimeDateObj, 'h:mm a');
 		const date = this.datePipe.transform(endTimeDateObj, 'd MMM, y');
 		const dayOfWeek = this.translate.instant(DAYS_OF_WEEK[endTimeDateObj.getDay()]);
 		let str = '';
 		if (startTime && endTime && date) {
-			str = `${dayOfWeek} ${startTime} - ${endTime} (${slot.timezone}) ${date}`;
+			str = `${dayOfWeek} ${startTime} - ${endTime} (${timezone}) ${date}`;
 		}
 
 		return str;
@@ -134,8 +139,8 @@ export class MyJobInterviewStageComponent implements OnInit {
 		modalReference.result
 			.then(() => {
 				// accept interview
-				if (this.interview.interview.type === 'fixed') {
-					this.acceptOrRejectInterview('accept', this.interview.interview.slots[0]._id, '');
+				if (this.interview.type === 'fixed') {
+					this.acceptOrRejectInterview('accept', this.interview.slots[0]._id, '');
 				} else {
 					this.acceptOrRejectInterview('accept', this.slotForm.value.slotsRadio, '');
 				}
@@ -153,14 +158,5 @@ export class MyJobInterviewStageComponent implements OnInit {
 				},
 				() => {},
 			);
-	}
-
-	getSelectedSlot(): void {
-		const slot = this.slots.find(slotItem => {
-			return slotItem.response && slotItem.response.accepted;
-		});
-		if (slot) {
-			this.selectedSlot = this.formatSlotTime(slot);
-		}
 	}
 }

@@ -15,7 +15,7 @@ export class ApplicationSubStagesComponent implements OnInit {
 	@Input() jobPost!: any;
 
 	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
-	activeTab = 'profile';
+	activeTab = 'hiring_process';
 
 	constructor() {}
 
