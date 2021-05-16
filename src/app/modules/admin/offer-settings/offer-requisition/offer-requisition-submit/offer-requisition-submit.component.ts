@@ -17,6 +17,8 @@ export class OfferRequisitionSubmitComponent implements OnInit {
 	users = [];
 	loading = false;
 	currentOfferRequisition: OfferRequisition | undefined;
+	isApproverFirst = true;
+
 	constructor(
 		private activatedRoute: ActivatedRoute,
 		private router: Router,
@@ -32,6 +34,10 @@ export class OfferRequisitionSubmitComponent implements OnInit {
 		this.offerRequisitionService.get().subscribe((result: OfferRequisition) => {
 			this.currentOfferRequisition = result;
 		});
+
+		this.activatedRoute.queryParams.subscribe(params => {
+			this.isApproverFirst = params.approvers_first;
+		});
 	}
 
 	loadUsers(searchQuery: any = ''): void {
@@ -44,10 +50,14 @@ export class OfferRequisitionSubmitComponent implements OnInit {
 		// initialize request payload
 		const request: OfferRequisition = {
 			org_structure: this.type === OFFER_REQUISITION_TYPE.ORGANIZATION,
+			org_structure_approvers: [],
+			approvers_first: true,
 			final_approvers: data.levels,
 		};
 		this.currentOfferRequisition = request;
 		this.loading = true;
+
+		request.approvers_first = this.isApproverFirst;
 		this.offerRequisitionService.update(request).subscribe(
 			() => {
 				this.toast.show(this.translate.instant('settings.offer_settings.offer_requisition_success'), {

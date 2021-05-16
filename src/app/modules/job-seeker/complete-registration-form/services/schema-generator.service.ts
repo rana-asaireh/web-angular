@@ -116,8 +116,6 @@ export class SchemaGeneratorService {
 				type: fieldLabel === 'grade' ? 'number' : 'text',
 				validation: {
 					required,
-					max: 100,
-					min: 0,
 				},
 				config: {
 					isReadOnly: false,

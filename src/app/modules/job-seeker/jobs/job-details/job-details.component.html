@@ -15,12 +15,11 @@
 				{{ jobDetails?.extra_details?.job_country?.job_post }}</span
 			>
 			<span *ngIf="jobDetails?.publishing_date"
-				>{{ 'job_seeker.job_posted_on' | translate }}
-				{{ jobDetails?.publishing_date | date: 'mediumDate' }}</span
+				>{{ 'job_seeker.job_posted_on' | translate }} {{ jobDetails?.publishing_date | date: 'd MMM, y' }}</span
 			>
 			<span *ngIf="jobDetails?.extra_details?.expiry_date"
 				>{{ 'job_seeker.closes_on' | translate }}
-				{{ jobDetails?.extra_details?.expiry_date | date: 'mediumDate' }}</span
+				{{ jobDetails?.extra_details?.expiry_date | date: 'd MMM, y' }}</span
 			>
 			<div class="d-flex align-items-center mt-3">
 				<hyr-button
@@ -43,7 +42,7 @@
 			<div class="my-1 mx-1 p-3 bg-white light-shadow primary-border primary-radius main-info-card">
 				<h6 class="text-capitalize">{{ 'job_seeker.' + item.label | translate }}</h6>
 				<span class="fs-14" *ngIf="item.label !== 'joining_date'">{{ item.value }}</span>
-				<span class="fs-14" *ngIf="item.label === 'joining_date'">{{ item.value | date: 'mediumDate' }}</span>
+				<span class="fs-14" *ngIf="item.label === 'joining_date'">{{ item.value | date: 'd MMM, y' }}</span>
 			</div>
 		</div>
 	</div>

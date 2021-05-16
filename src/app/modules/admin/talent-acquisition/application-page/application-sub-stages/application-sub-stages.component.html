@@ -1,14 +1,5 @@
 <div class="mb-3 p-2">
 	<ul ngbNav #nav="ngbNav" class="mb-2 fs-16" [(activeId)]="activeTab">
-		<li ngbNavItem="profile" (click)="changeTab('profile')">
-			<a ngbNavLink>
-				{{ 'talent_acquisition.profile' | translate }}
-			</a>
-			<span class="separator font-weight-normal">|</span>
-			<ng-template ngbNavContent>
-				<hyr-application-profile [fields]="profileFields"></hyr-application-profile>
-			</ng-template>
-		</li>
 		<li ngbNavItem="hiring_process" (click)="changeTab('hiring_process')">
 			<a ngbNavLink>
 				{{ 'talent_acquisition.hiring_process' | translate }}
@@ -21,6 +12,15 @@
 					[jobPost]="jobPost"
 					(refreshApplicant)="emitRefreshApplicant()"
 				></hyr-application-hiring-process>
+			</ng-template>
+		</li>
+		<li ngbNavItem="profile" (click)="changeTab('profile')">
+			<a ngbNavLink>
+				{{ 'talent_acquisition.profile' | translate }}
+			</a>
+			<span class="separator font-weight-normal">|</span>
+			<ng-template ngbNavContent>
+				<hyr-application-profile [fields]="profileFields"></hyr-application-profile>
 			</ng-template>
 		</li>
 		<li ngbNavItem="process_logs" (click)="changeTab('process_logs')">
