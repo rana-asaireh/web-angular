@@ -666,7 +666,8 @@
         "rejected": "Rejected",
         "shared_at": "Shared at",
         "no_shared_offers" : "No Shared Offers with you yet",
-        "history": "History"
+        "history": "History",
+		"you_have_no_scheduled_interviews_yet": "You have no scheduled interviews yet"
 	},
 	"others": {
 		"submit": "Submit",
@@ -1222,8 +1223,8 @@
         "no_shared_Offers": "No Shared Offers",
         "waiting_candidate_action": "Waiting Candidate Action",
         "candidate": "Candidate",
-        "move_to_on boarding": "Move To On Boarding"
-
+        "move_to_on boarding": "Move To On Boarding",
+		"move_to_stage": "Move to {{stage}}"
 	},
 	"candidate_search": {
 		"all_candidates": "All candidates",

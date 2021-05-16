@@ -48,7 +48,6 @@
 			classes="mx-3 btn-primary"
 			label="job_seeker.accept_interview"
 			(clicked)="acceptInterview()"
-			[disabled]="!slotForm.valid"
 		></hyr-button>
 	</div>
 	<div *ngIf="interview.details.response" class="w-100 border-top mt-4 pt-4">
@@ -62,6 +61,9 @@
 			</span>
 		</div>
 	</div>
+</div>
+<div *ngIf="!interview" class="text-headings fs-16">
+	{{ 'job_seeker.you_have_no_scheduled_interviews_yet' | translate }}
 </div>
 
 <ng-template #reasonForRejection let-modal>
@@ -81,8 +83,7 @@
 			<hyr-button
 				label="job_seeker.save"
 				classes="btn-outline-primary"
-				[disabled]="!reasonForm.valid"
-				(clicked)="modal.close()"
+				(clicked)="reasonFormSubmitted(modal)"
 			></hyr-button>
 		</div>
 	</form>
