@@ -1,0 +1,14 @@
+<div>
+	<!-- TODO: Hide empty categories -->
+	<!-- Category Item -->
+	<div class="card-header">
+		<h6>{{ category.name }}</h6>
+	</div>
+	<div
+		class="w-100 card-body {{ itemsIndex ? 'border-top' : '' }}"
+		*ngFor="let item of category.check_list; let itemsIndex = index"
+	>
+		<!-- Checklist item -->
+		<hyr-checklist-item [item]="item"></hyr-checklist-item>
+	</div>
+</div>

@@ -1,0 +1,40 @@
+<div class="row" *ngIf="showChecklistItem()">
+	<div class="col-12 col-sm-4">
+		{{ item.name }}
+	</div>
+	<div class="col-12 col-sm-8">
+		<form [formGroup]="formGroup" class="d-flex">
+			<hyr-form-input
+				class="{{ item.document ? 'd-none' : '' }}"
+				[form]="formGroup"
+				[input]="inputField"
+				(checkboxUpdated)="checkboxUpdated($event)"
+				(fileUpdated)="checkboxUpdated($event)"
+			></hyr-form-input>
+			<div *ngIf="item.document" class="d-flex">
+				<hyr-button
+					*ngIf="!readonlyChecklistItem()"
+					label="upload"
+					classes="btn-sm mx-1 btn-primary"
+					(clicked)="showUploadFileDialog()"
+				></hyr-button>
+
+				<!-- view document if uploaded and pending if not + accept / reject document + status -->
+				<ng-container class="d-flex" *ngIf="readonlyChecklistItem()">
+					<hyr-button label="talent_acquisition.view" classes="btn-sm mx-1 btn-primary"></hyr-button>
+					<!-- rejected action allows lower role to re upload doc -->
+					<hyr-button label="talent_acquisition.reject" classes="btn-sm mx-1 btn-outline-danger"></hyr-button>
+					<hyr-button
+						label="talent_acquisition.approve"
+						classes="btn-sm mx-1 btn-outline-success"
+					></hyr-button>
+				</ng-container>
+				<label class="font-weight-bold text-warning px-2">{{ 'talent_acquisition.pending' | translate }}</label>
+				<label class="font-weight-bold text-danger px-2">{{ 'talent_acquisition.rejected' | translate }}</label>
+				<label class="font-weight-bold text-success px-2">{{
+					'talent_acquisition.approved' | translate
+				}}</label>
+			</div>
+		</form>
+	</div>
+</div>
