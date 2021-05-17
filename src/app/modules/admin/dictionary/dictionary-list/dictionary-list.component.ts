@@ -10,7 +10,7 @@ import {
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { CreateDictionaryComponent } from '../create-dictionary/create-dictionary.component';
 import { DictionaryService } from '../services/dictionary.service';
-import { combineLatest } from 'rxjs';
+import { combineLatest, Observable } from 'rxjs';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ActivatedRoute, ParamMap } from '@angular/router';
@@ -34,6 +34,11 @@ export class DictionaryListComponent implements OnInit {
 	searchQuery = '';
 	form: FormGroup = new FormGroup({});
 	noResultsFound = false;
+	// TODO: this will be loaded from BE
+	languages: { key: string; value: string }[] = [
+		{ key: 'en', value: 'English' },
+		{ key: 'ar', value: 'Arabic' },
+	];
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -66,21 +71,20 @@ export class DictionaryListComponent implements OnInit {
 
 	openCreateDictionaryModal(formValue?: any, dictionaryItem?: DictionaryItemGetModel): void {
 		const modal = this.modalService.open(CreateDictionaryComponent);
-		const form = new FormGroup({});
-		modal.componentInstance.form = form;
+		modal.componentInstance.languages = this.languages;
 		if (formValue) {
 			modal.componentInstance.formValue = formValue;
 		}
 		modal.result
 			.then(
-				() => {
+				submittedFormValue => {
 					// submit
 					if (formValue && dictionaryItem) {
 						// edit dictionary Item
-						this.editDictionaryItem(form.value, dictionaryItem);
+						this.editDictionaryItem(submittedFormValue, dictionaryItem);
 					} else {
 						// create new dictionary item
-						this.createDictionaryItem(form.value);
+						this.createDictionaryItem(submittedFormValue);
 					}
 				},
 				() => {},
@@ -90,33 +94,29 @@ export class DictionaryListComponent implements OnInit {
 	}
 
 	openEditDictionaryModal(dictionaryItem: DictionaryItemGetModel): void {
-		const englishItem = dictionaryItem.value.find(item => item.lang === 'en');
-		const arabicItem = dictionaryItem.value.find(item => item.lang === 'ar');
 		const formValue = {
 			key: dictionaryItem.key,
-			english: englishItem?.value,
-			arabic: arabicItem?.value,
 		};
+		dictionaryItem.value.forEach(langValue => {
+			formValue[langValue.lang] = langValue.value;
+		});
 		this.openCreateDictionaryModal(formValue, dictionaryItem);
 	}
 
 	createDictionaryItem(formValue: any): void {
-		const englishEntry: DictionaryItem = {
-			lang: 'en',
-			category: this.category,
-			key: formValue.key,
-			value: formValue.english,
-		};
-		const arabicEntry: DictionaryItem = {
-			lang: 'ar',
-			category: this.category,
-			key: formValue.key,
-			value: formValue.arabic,
-		};
-		combineLatest([
-			this.dictionaryService.createItem(englishEntry),
-			this.dictionaryService.createItem(arabicEntry),
-		]).subscribe(([]) => {
+		const requests: Observable<any>[] = [];
+		Object.keys(formValue).forEach(formValueKey => {
+			if (formValueKey !== 'key') {
+				const dictionaryEntry: DictionaryItem = {
+					lang: formValueKey,
+					category: this.category,
+					key: formValue.key,
+					value: formValue[formValueKey],
+				};
+				requests.push(this.dictionaryService.createItem(dictionaryEntry));
+			}
+		});
+		combineLatest(requests).subscribe(([]) => {
 			this.toastService.show(
 				this.translateService.instant('settings.dictionary.dictionary_entry_created_successfully'),
 				{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
@@ -127,33 +127,21 @@ export class DictionaryListComponent implements OnInit {
 	}
 
 	editDictionaryItem(formValue: any, dictionaryItem: DictionaryItemGetModel): void {
-		const englishItem = dictionaryItem.value.find(item => item.lang === 'en');
-		const arabicItem = dictionaryItem.value.find(item => item.lang === 'ar');
-		const englishEntry: DictionaryItem = {
-			lang: 'en',
-			category: this.category,
-			key: dictionaryItem.key,
-			value: formValue.english,
-		};
-		const arabicEntry: DictionaryItem = {
-			lang: 'ar',
-			category: this.category,
-			key: dictionaryItem.key,
-			value: formValue.arabic,
-		};
-		const requests = [];
-
-		if (englishItem) {
-			requests.push(this.dictionaryService.updateItem(englishItem?._id || '', englishEntry));
-		} else {
-			requests.push(this.dictionaryService.createItem(englishEntry));
-		}
-
-		if (arabicItem) {
-			requests.push(this.dictionaryService.updateItem(arabicItem?._id || '', arabicEntry));
-		} else {
-			requests.push(this.dictionaryService.createItem(arabicEntry));
-		}
+		const requests: Observable<any>[] = [];
+		this.languages.forEach(language => {
+			const dictionaryEntry: DictionaryItem = {
+				lang: language.key,
+				category: this.category,
+				key: dictionaryItem.key,
+				value: formValue[language.key],
+			};
+			const langItem = dictionaryItem.value.find(langValue => langValue.lang === language.key);
+			if (langItem) {
+				requests.push(this.dictionaryService.updateItem(langItem?._id || '', dictionaryEntry));
+			} else {
+				requests.push(this.dictionaryService.createItem(dictionaryEntry));
+			}
+		});
 
 		combineLatest(requests).subscribe(([]) => {
 			this.toastService.show(
@@ -166,15 +154,6 @@ export class DictionaryListComponent implements OnInit {
 	}
 
 	deleteDictionaryItem(dictionaryItem: DictionaryItemGetModel): void {
-		const englishItem = dictionaryItem.value.find(item => item.lang === 'en');
-		const arabicItem = dictionaryItem.value.find(item => item.lang === 'ar');
-		const requests: any[] = [];
-		if (englishItem) {
-			requests.push(this.dictionaryService.deleteItem(englishItem?._id || ''));
-		}
-		if (arabicItem) {
-			requests.push(this.dictionaryService.deleteItem(arabicItem?._id || ''));
-		}
 		const modal = this.modalService.open(ModalComponent);
 		modal.componentInstance.body = this.translateService.instant(
 			'settings.dictionary.delete_dictionary_confirmation_body',
@@ -183,6 +162,10 @@ export class DictionaryListComponent implements OnInit {
 			.then(
 				() => {
 					// delete
+					const requests: Observable<any>[] = [];
+					dictionaryItem.value.forEach(langItem => {
+						requests.push(this.dictionaryService.deleteItem(langItem?._id || ''));
+					});
 					combineLatest(requests).subscribe(([]) => {
 						this.toastService.show(
 							this.translateService.instant('settings.dictionary.dictionary_entry_deleted_successfully'),
@@ -239,11 +222,7 @@ export class DictionaryListComponent implements OnInit {
 		});
 	}
 
-	getEnglishValue(dictionaryItem: DictionaryItemGetModel): string {
-		return dictionaryItem.value.find(item => item.lang === 'en')?.value || '';
-	}
-
-	getArabicValue(dictionaryItem: DictionaryItemGetModel): string {
-		return dictionaryItem.value.find(item => item.lang === 'ar')?.value || '';
+	getLanguageValue(lang: { key: string; value: string }, dictionaryItem: DictionaryItemGetModel): string {
+		return dictionaryItem.value.find(value => value.lang === lang.key)?.value || '';
 	}
 }

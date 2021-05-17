@@ -10,8 +10,10 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 	styleUrls: ['./create-dictionary.component.scss'],
 })
 export class CreateDictionaryComponent implements OnInit {
-	@Input() form: FormGroup = new FormGroup({});
 	@Input() formValue: any;
+	@Input() languages: { key: string; value: string }[] = [];
+	form!: FormGroup;
+	languageSchemas: TextBox[] = [];
 	key = new TextBox({
 		key: 'key',
 		label: 'settings.dictionary.key',
@@ -19,35 +21,34 @@ export class CreateDictionaryComponent implements OnInit {
 		config: { isReadOnly: false },
 		validation: { required: true },
 	});
-	english = new TextBox({
-		key: 'english',
-		label: 'settings.dictionary.english',
-		placeholder: '',
-		validation: { required: true },
-	});
-	arabic = new TextBox({
-		key: 'arabic',
-		label: 'settings.dictionary.arabic',
-		placeholder: '',
-		validation: { required: true },
-	});
 
 	constructor(public modal: NgbActiveModal, private inputsGeneratorService: InputsGeneratorService) {}
 
 	ngOnInit(): void {
-		this.form.addControl('key', this.inputsGeneratorService.generateFormControl(this.key));
-		this.form.addControl('english', this.inputsGeneratorService.generateFormControl(this.english));
-		this.form.addControl('arabic', this.inputsGeneratorService.generateFormControl(this.arabic));
+		this.generateForm();
 		if (this.formValue && this.key.config) {
 			this.form.patchValue(this.formValue);
 			this.key.config.isReadOnly = true;
 		}
 	}
 
+	generateForm(): void {
+		this.languages.forEach(language => {
+			const textBox = new TextBox({
+				key: language.key,
+				label: language.value,
+				placeholder: '',
+				validation: { required: true },
+			});
+			this.languageSchemas.push(textBox);
+		});
+		this.form = this.inputsGeneratorService.generateFormGroup([this.key, ...this.languageSchemas]);
+	}
+
 	submitForm(): void {
 		this.form.markAllAsTouched();
 		if (this.form.valid) {
-			this.modal.close();
+			this.modal.close(this.form.value);
 		}
 	}
 }

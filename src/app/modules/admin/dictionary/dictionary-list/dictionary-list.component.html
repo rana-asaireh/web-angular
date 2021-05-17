@@ -29,11 +29,12 @@
 				<th scope="col" class="text-headings border-bottom border-primary border-top-0">
 					{{ 'settings.dictionary.key' | translate }}
 				</th>
-				<th scope="col" class="text-headings border-bottom border-primary border-top-0">
-					{{ 'settings.dictionary.english' | translate }}
-				</th>
-				<th scope="col" class="text-headings border-bottom border-primary border-top-0">
-					{{ 'settings.dictionary.arabic' | translate }}
+				<th
+					scope="col"
+					*ngFor="let lang of languages"
+					class="text-headings border-bottom border-primary border-top-0"
+				>
+					{{ lang.value }}
 				</th>
 				<th scope="col" class="text-headings border-bottom border-primary border-top-0">
 					{{ 'settings.dictionary.actions' | translate }}
@@ -42,11 +43,8 @@
 			<tbody>
 				<tr class="border-bottom" *ngFor="let dictionaryItem of dictionaryItemsList.docs; index as i">
 					<td class="text-headings">{{ dictionaryItem.key }}</td>
-					<td class="text-headings">
-						{{ getEnglishValue(dictionaryItem) }}
-					</td>
-					<td class="text-headings">
-						{{ getArabicValue(dictionaryItem) }}
+					<td class="text-headings" *ngFor="let lang of languages; index as i">
+						{{ getLanguageValue(lang, dictionaryItem) }}
 					</td>
 					<td>
 						<hyr-button
