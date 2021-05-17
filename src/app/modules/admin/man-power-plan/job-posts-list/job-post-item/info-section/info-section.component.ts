@@ -53,7 +53,6 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	}
 
 	ngOnInit(): void {
-		this.jobPostListService.getActionsBasedOnRole();
 		this.init();
 	}
 
