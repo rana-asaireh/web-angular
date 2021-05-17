@@ -610,13 +610,17 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 					validation: {
 						required: index === 0,
 					},
-					options: (level.units as Array<Unit>).map((unit, unitIndex) => {
-						return {
-							id: unitIndex,
-							key: unit._id || '',
-							value: unit.name || '',
-						};
-					}),
+					// show units for the first level only, other levels' units will be shown based on the parent level selection
+					options:
+						index === 0
+							? (level.units as Array<Unit>).map((unit, unitIndex) => {
+									return {
+										id: unitIndex,
+										key: unit._id || '',
+										value: unit.name || '',
+									};
+							  })
+							: [],
 				});
 				this.orgStructureLevelSchemas.push(schema);
 				formGroup[
@@ -741,7 +745,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 							this.jobPostSubmitService.getLevelControlName('orgStructureLevels', nextLevel),
 						);
 						control?.reset();
-						this.onOrgStructureLevelUnitRemoved(nextLevel);
+						this.onOrgStructureLevelUnitRemoved(nextLevel, nextLevelIndex);
 					}
 					if (schema) {
 						schema.options?.splice(0, schema.options?.length);
@@ -760,7 +764,21 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		}
 	}
 
-	onOrgStructureLevelUnitRemoved(level: Level): void {
+	onOrgStructureLevelUnitRemoved(level: Level, index: number): void {
+		if (this.selectedOrgStructure) {
+			// remove the options for the lower levels
+			for (let i = index + 1; i < this.orgStructureLevelSchemas.length; i++) {
+				this.orgStructureLevelSchemas[i].options = [];
+				const control = this.orgStructureLevelControlLevels.get(
+					this.jobPostSubmitService.getLevelControlName(
+						'orgStructureLevels',
+						this.selectedOrgStructure.levels[i],
+					),
+				);
+				control?.reset();
+			}
+		}
+
 		const approverSchema = this.orgStructureLevelApproverSchemas.find(approverSchemaItem => {
 			return (
 				approverSchemaItem.key ===
