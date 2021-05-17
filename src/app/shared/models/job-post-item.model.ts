@@ -74,6 +74,7 @@ export interface JobPost {
 	publishing_date?: Date;
 	closing_date?: Date;
 	job_post_number: number;
+	applicants_count: number;
 	__v: number;
 	latest_status: StatusHistory;
 }

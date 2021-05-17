@@ -14,7 +14,7 @@ export class DefaultPathGuard implements CanActivate {
 		} else if (this.currentUserService.getUserType() === 'Jobseeker') {
 			return this.router.parseUrl('job-seeker/profile');
 		} else if (this.currentUserService.getUserType() === 'Admin') {
-			return this.router.parseUrl('admin/dropdown-values/job-seeker/sectors');
+			return this.router.parseUrl('/admin/users');
 		}
 		return false;
 	}

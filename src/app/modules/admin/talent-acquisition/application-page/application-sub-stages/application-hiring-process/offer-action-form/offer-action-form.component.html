@@ -1,9 +1,30 @@
 <section class="bg-white border-top h-100">
-	<hyr-offer-details-form (formSubmitted)="offerSubmitted($event)"></hyr-offer-details-form>
-	<hyr-candidate-offer-letters-list
-		[applicationOffers]="applicationOffers"
-		(offerShared)="offerShared($event)"
-	></hyr-candidate-offer-letters-list>
-	<hyr-status-approvals-list></hyr-status-approvals-list>
-	<hyr-submitted-offer-status-card></hyr-submitted-offer-status-card>
+	<div
+		*ngIf="
+			(!activeOffer ||
+				activeOffer.approved_by_jobseeker.approved === 0 ||
+				activeOffer.approved_by_approvers === 0) &&
+			isGenerateNewOfferShown
+		"
+		class="mb-3"
+	>
+		<hyr-offer-details-form
+			[applicationId]="applicationId"
+			(formSubmitted)="offerSubmitted($event)"
+		></hyr-offer-details-form>
+	</div>
+	<div *ngIf="activeOffer && isOffersListShown" class="mb-3">
+		<hyr-candidate-offer-letters-list
+			(offerShared)="offerShared($event)"
+			(regenerateNewOfferClicked)="regenerateNewOfferClicked()"
+			[activeOffer]="activeOffer"
+			[applicationId]="applicationId"
+		></hyr-candidate-offer-letters-list>
+	</div>
+	<div *ngIf="activeOffer && activeOffer.shared_with_approvers" class="mb-3">
+		<hyr-status-approvals-list [activeOffer]="activeOffer"></hyr-status-approvals-list>
+	</div>
+	<div *ngIf="activeOffer && activeOffer.shared_with_candidate">
+		<hyr-submitted-offer-status-card [activeOffer]="activeOffer"> </hyr-submitted-offer-status-card>
+	</div>
 </section>

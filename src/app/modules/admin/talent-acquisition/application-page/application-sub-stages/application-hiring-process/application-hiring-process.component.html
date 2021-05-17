@@ -1,13 +1,15 @@
 <div class="bg-white">
-	<hyr-interview-action-from
+	<hyr-interview-action-form
 		*ngIf="isInterviewActionVisible()"
 		[application]="application"
 		[interviewForm]="interviewForm"
 		[interviewsList]="interviewsList"
+		[evaluationResults]="evaluationResults"
 		[interviewFormSubmitted]="interviewFormSubmitted"
 		[editMode]="interviewActionFromEditMode"
 		[selectedDates]="selectedDates"
-	></hyr-interview-action-from>
+		[jobPost]="jobPost"
+	></hyr-interview-action-form>
 
 	<hyr-checklist-with-upload-action-form
 		[currentStage]="application.current_stage"
@@ -41,11 +43,12 @@
 						*ngIf="
 							isCurrentUseAJobPostRecruiter() &&
 							nextStage &&
+							!nextStage.fixed &&
 							!isMoveToInterviewVisible(nextStage?.actions)
 						"
 						type="button"
 						classes="btn-primary mr-3"
-						label="talent_acquisition.move_to_{{ (nextStage.name || '').toLowerCase() }}"
+						[label]="'talent_acquisition.move_to_stage' | translate: { stage: nextStage.name }"
 						(clicked)="moveToTheNextStage()"
 					>
 					</hyr-button>

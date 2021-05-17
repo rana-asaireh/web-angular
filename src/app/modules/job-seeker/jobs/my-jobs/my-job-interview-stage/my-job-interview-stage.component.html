@@ -2,46 +2,41 @@
 	<div class="col-md-5">
 		<h6>{{ 'job_seeker.interview_call' | translate }}</h6>
 		<ul class="list-unstyled fs-14">
-			<li class="my-1" *ngIf="interview.interview.type === interviewTimeType.FIXED">
-				{{ 'job_seeker.interview_date' | translate }}: {{ interview.interview.details.time | date: 'd MMM, y' }}
+			<li class="my-1" *ngIf="interview.type === interviewTimeType.FIXED">
+				{{ 'job_seeker.interview_date' | translate }}: {{ interview.details.time | date: 'd MMM, y' }}
 			</li>
-			<li class="my-1" *ngIf="interview.interview.type === interviewTimeType.FIXED">
-				{{ 'job_seeker.interview_time' | translate }}:
-				{{ interview.interview.details.time | date: 'h:mm a' }} ({{ interview.interview.details.timezone }}) -
-				{{ interviewEndTime | date: 'h:mm a' }} ({{ interview.interview.details.timezone }})
+			<li class="my-1" *ngIf="interview.type === interviewTimeType.FIXED">
+				{{ 'job_seeker.interview_time' | translate }}: {{ interview.details.time | date: 'h:mm a' }} ({{
+					interview.details.timezone
+				}}) - {{ interviewEndTime | date: 'h:mm a' }} ({{ interview.details.timezone }})
 			</li>
 			<li class="my-1">
 				{{ 'job_seeker.interview_venue' | translate }}:
-				<span *ngIf="interview.interview.details.type === interviewChannel.ONLINE">
+				<span *ngIf="interview.details.type === interviewChannel.ONLINE">
 					{{ 'job_seeker.online_video_interview' | translate }}
 				</span>
-				<span
-					*ngIf="
-						interview.interview.details.type === interviewChannel.FACE_TO_FACE &&
-						interview.interview.details.address
-					"
-				>
-					{{ interview.interview.details.address }}
+				<span *ngIf="interview.details.type === interviewChannel.FACE_TO_FACE && interview.details.address">
+					{{ interview.details.address }}
 				</span>
 			</li>
 		</ul>
 		<div
 			class="fs-14"
 			*ngIf="
-				interview.interview.type === interviewTimeType.CALENDER &&
-				interview.interview.details.response &&
-				interview.interview.details.response.accepted
+				interview.type === interviewTimeType.CALENDER &&
+				interview.details.response &&
+				interview.details.response.accepted
 			"
 		>
 			<span class="mr-1">{{ 'job_seeker.selected_time_slot' | translate }}:</span>
 			{{ selectedSlot }}
 		</div>
-		<div *ngIf="interview.interview.type === 'calender' && !interview.interview.details.response" class="fs-14">
+		<div *ngIf="interview.type === 'calender' && !interview.details.response" class="fs-14">
 			<div class="text-headings">{{ 'job_seeker.select_time_slot' | translate }}:</div>
 			<hyr-form-input *ngIf="slotsRadio" [input]="slotsRadio" [form]="slotForm"> </hyr-form-input>
 		</div>
 	</div>
-	<div *ngIf="!interview.interview.details.response" class="w-100 border-top mt-4 pt-4">
+	<div *ngIf="!interview.details.response" class="w-100 border-top mt-4 pt-4">
 		<hyr-button
 			type="button"
 			classes="btn-outline-primary"
@@ -53,20 +48,22 @@
 			classes="mx-3 btn-primary"
 			label="job_seeker.accept_interview"
 			(clicked)="acceptInterview()"
-			[disabled]="!slotForm.valid"
 		></hyr-button>
 	</div>
-	<div *ngIf="interview.interview.details.response" class="w-100 border-top mt-4 pt-4">
-		<div *ngIf="interview.interview.details.response.accepted" class="text-success opacity-3">
+	<div *ngIf="interview.details.response" class="w-100 border-top mt-4 pt-4">
+		<div *ngIf="interview.details.response.accepted" class="text-success opacity-3">
 			{{ 'job_seeker.you_have_accepted_this_interview' | translate }}
 		</div>
-		<div *ngIf="!interview.interview.details.response.accepted" class="text-danger opacity-3">
+		<div *ngIf="!interview.details.response.accepted" class="text-danger opacity-3">
 			<span> {{ 'job_seeker.you_have_rejected_this_interview' | translate }}, </span>
 			<span>
 				{{ 'job_seeker.pending_recruiter_action' | translate }}
 			</span>
 		</div>
 	</div>
+</div>
+<div *ngIf="!interview" class="text-headings fs-16">
+	{{ 'job_seeker.you_have_no_scheduled_interviews_yet' | translate }}
 </div>
 
 <ng-template #reasonForRejection let-modal>
@@ -86,8 +83,7 @@
 			<hyr-button
 				label="job_seeker.save"
 				classes="btn-outline-primary"
-				[disabled]="!reasonForm.valid"
-				(clicked)="modal.close()"
+				(clicked)="reasonFormSubmitted(modal)"
 			></hyr-button>
 		</div>
 	</form>

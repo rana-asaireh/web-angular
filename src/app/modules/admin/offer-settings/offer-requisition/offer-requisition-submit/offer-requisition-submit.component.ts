@@ -17,6 +17,8 @@ export class OfferRequisitionSubmitComponent implements OnInit {
 	users = [];
 	loading = false;
 	currentOfferRequisition: OfferRequisition | undefined;
+	isApproverFirst = true;
+
 	constructor(
 		private activatedRoute: ActivatedRoute,
 		private router: Router,
@@ -32,6 +34,10 @@ export class OfferRequisitionSubmitComponent implements OnInit {
 		this.offerRequisitionService.get().subscribe((result: OfferRequisition) => {
 			this.currentOfferRequisition = result;
 		});
+
+		this.activatedRoute.queryParams.subscribe(params => {
+			this.isApproverFirst = params.approvers_first;
+		});
 	}
 
 	loadUsers(searchQuery: any = ''): void {
@@ -45,24 +51,13 @@ export class OfferRequisitionSubmitComponent implements OnInit {
 		const request: OfferRequisition = {
 			org_structure: this.type === OFFER_REQUISITION_TYPE.ORGANIZATION,
 			org_structure_approvers: [],
-			final_approvers: [],
+			approvers_first: true,
+			final_approvers: data.levels,
 		};
-		// if requisition type equals fixed then add final approvers
-		if (this.type === OFFER_REQUISITION_TYPE.FIXED) {
-			request.final_approvers = data.levels;
-			// if requisition type equals fixed then add current org structure approvers to the request
-			if (this.currentOfferRequisition && this.currentOfferRequisition.final_approvers) {
-				request.org_structure_approvers = this.currentOfferRequisition?.org_structure_approvers;
-			}
-			// if requisition type equals org then add org structure approvers
-		} else if (this.type === OFFER_REQUISITION_TYPE.ORGANIZATION) {
-			if (this.currentOfferRequisition && this.currentOfferRequisition.final_approvers) {
-				request.final_approvers = this.currentOfferRequisition?.final_approvers;
-			}
-			request.org_structure_approvers = data.levels;
-		}
 		this.currentOfferRequisition = request;
 		this.loading = true;
+
+		request.approvers_first = this.isApproverFirst;
 		this.offerRequisitionService.update(request).subscribe(
 			() => {
 				this.toast.show(this.translate.instant('settings.offer_settings.offer_requisition_success'), {

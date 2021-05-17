@@ -18,6 +18,7 @@ export class DropdownComponent implements OnInit {
 	@Output() dropdownSearch = new EventEmitter<any>();
 	@Output() dropdownScrolledToEnd = new EventEmitter<any>();
 	@Input() tagsList: any[] = [];
+	@Input() controlName: any;
 
 	constructor() {
 		this.input = {

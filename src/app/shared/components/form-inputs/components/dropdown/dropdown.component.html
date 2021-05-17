@@ -4,7 +4,7 @@
 			class="select-menu w-100"
 			[multiple]="input?.config?.multiple"
 			[(ngModel)]="menuModel"
-			[formControlName]="input.key"
+			[formControlName]="controlName || controlName === 0 ? controlName : input['key']"
 			[ngClass]="input.config?.classes"
 			[selectableGroup]="true"
 			(change)="changed($event)"

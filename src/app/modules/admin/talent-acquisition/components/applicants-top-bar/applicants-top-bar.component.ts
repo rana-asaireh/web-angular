@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { Stage } from '@shared/models/stage.model';
 import { APPLICATION_STAGES } from '@shared/constants';
+import { Stage } from '@shared/models/stages.model';
 
 @Component({
 	selector: 'hyr-applicants-top-bar',
@@ -13,7 +13,21 @@ export class ApplicantsTopBarComponent implements OnInit {
 
 	@Input() jobId = '';
 	@Input() stagesList: Stage[] = [];
-	@Input() activeStage: Stage = { _id: '', name: '', order: 0, total_job_applications: 0, actions: [] };
+	@Input() activeStage: Stage = {
+		_id: '',
+		name: '',
+		order: 0,
+		total_job_applications: 0,
+		actions: [],
+		fixed_name: '',
+		fixed: false,
+		skippable: false,
+		deletable: false,
+		applications_count: 0,
+		deleted: false,
+		final_stage: false,
+		count: 0,
+	};
 	@Input() selectedApplicantsIdsLength = 0;
 	@Output() bulkFeedbackSubmitted = new EventEmitter<any>();
 	@Output() cvUploaded = new EventEmitter<any>();

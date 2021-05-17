@@ -32,6 +32,7 @@
 			*ngSwitchCase="'dropdown'"
 			[input]="input"
 			[form]="form"
+			[controlName]="controlName"
 			(dropdownSearch)="onSearchDropDown($event)"
 			(dropdownChanged)="dropdownChanged.emit($event)"
 			(dropdownOpened)="dropdownOpened.emit($event)"

@@ -2,12 +2,14 @@
 .nav-item {
 	.nav-link {
 		color: $headings-color;
-		opacity: 50%;
+		opacity: 60%;
 		text-transform: capitalize;
+		font-weight: bold;
 		&.active,
 		&:focus,
 		&:hover {
 			opacity: 100%;
+			color: $black !important;
 		}
 	}
 }
