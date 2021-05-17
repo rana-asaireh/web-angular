@@ -355,50 +355,6 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			],
 		},
 	];
-	// assessmentTestForCandidatesFields: JobPostField[] = [
-	// 	{
-	// 		classes: 'col-6 mt-3',
-	// 		key: 'assessmentTestForCandidatesFlag',
-	// 		label: 'assessment_test_for_candidates',
-	// 		configs: {
-	// 			hideTopLabel: true,
-	// 			values: [
-	// 				{
-	// 					value: true,
-	// 					label: 'yes',
-	// 				},
-	// 				{
-	// 					value: false,
-	// 					label: 'no',
-	// 				},
-	// 			],
-	// 		},
-	// 	},
-	// 	{
-	// 		classes: 'col-6 mt-3',
-	// 		key: 'assessmentTestForCandidates',
-	// 		label: '',
-	// 		// its important to define options here so the field take it when you edit on it
-	// 		options: [],
-	// 		dropDownSearch: (/* event: any */) => {
-	// 			this.loadAssessmentTestForCandidates(/* event.data.term */);
-	// 		},
-	// 		configs: {
-	// 			multiple: true,
-	// 			hideTopLabel: true,
-	// 			values: [
-	// 				{
-	// 					value: true,
-	// 					label: 'yes',
-	// 				},
-	// 				{
-	// 					value: false,
-	// 					label: 'no',
-	// 				},
-	// 			],
-	// 		},
-	// 	},
-	// ];
 	countries: Country[] = [];
 	selectedCountry = '';
 	benefitsCheckBoxes: Checkbox[] = [];
@@ -410,13 +366,6 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				hideTopLabel: true,
 			},
 		},
-		// {
-		// 	classes: 'col-3 mt-3',
-		// 	key: 'criteriaAge',
-		// 	configs: {
-		// 		hideTopLabel: true,
-		// 	},
-		// },
 		{
 			classes: 'col-3 mt-3',
 			key: 'criteriaApplicantCity',
@@ -722,12 +671,12 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			this.orgStructureLevelControlLevelApprover
 				?.get(this.jobPostSubmitService.getLevelControlName('orgStructureLevelApprovers', level))
 				?.setValue((selectedUnit?.approvers as Array<User>)?.map((approver: any) => approver._id));
-			this.filterApproverOptions(selectedUnit, level);
+			// this.filterApproverOptions(selectedUnit, level);
 
 			this.orgStructureLevelHiringManagers
 				?.get(this.jobPostSubmitService.getLevelControlName('orgStructureLevelHiringManagers', level))
 				?.setValue((selectedUnit?.hiring_managers as Array<User>)?.map((approver: any) => approver._id));
-			this.filterHiringMgrOptions(selectedUnit, level);
+			// this.filterHiringMgrOptions(selectedUnit, level);
 
 			if (this.selectedOrgStructure) {
 				// for the next level, only show units that selectedUnit is its parent
