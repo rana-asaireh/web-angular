@@ -39,7 +39,7 @@ export class TalentAcquisitionService {
 				});
 				stages?.unshift({
 					name: 'Applications',
-					total_job_applications: totalCount,
+					applications_count: totalCount,
 					fixed_name: APPLICATION_STAGES.APPLICATION,
 				});
 				return stages as Stage[];
