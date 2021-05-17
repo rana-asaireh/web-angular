@@ -1,5 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { Router, Event, NavigationEnd } from '@angular/router';
+import { DictionaryService } from 'src/app/modules/admin/dictionary/services/dictionary.service';
 import { LeftNavItem } from '../../models/left-nav.model';
 import { CurrentUserService } from '../../services/current-user/current-user.service';
 import { LeftNavService } from './left-nav.service';
@@ -19,13 +20,17 @@ export class LeftNavComponent implements OnInit {
 		private leftNavService: LeftNavService,
 		public router: Router,
 		private currentUserService: CurrentUserService,
+		private dictionaryService: DictionaryService,
 	) {}
 
 	ngOnInit(): void {
-		this.leftNavSections = this.leftNavService.getLeftNavSections();
-		const activeSection = this.getSelectedSection(this.leftNavSections, location.pathname);
-		if (activeSection) {
-			this.activeSection = activeSection;
+		// get leftNavSections first so that the user is not blocked from navigation
+		this.getLeftNavSections([]);
+		// check if loading dictionary categories is needed
+		if (this.currentUserService.getUserType() === 'Admin') {
+			this.dictionaryService.getCategories().subscribe(categories => {
+				this.getLeftNavSections(categories);
+			});
 		}
 		this.router.events.subscribe((event: Event) => {
 			if (event instanceof NavigationEnd) {
@@ -40,9 +45,22 @@ export class LeftNavComponent implements OnInit {
 				});
 			}
 		});
+		this.leftNavService.reloadDictionaryCategoriesEvent.subscribe(() => {
+			this.dictionaryService.getCategories().subscribe(categories => {
+				this.getLeftNavSections(categories);
+			});
+		});
 
 		// get user type
 		this.userType = this.currentUserService.getUserType();
+	}
+
+	getLeftNavSections(dictionaryCategories: string[]): void {
+		this.leftNavSections = this.leftNavService.getLeftNavSections(dictionaryCategories);
+		const activeSection = this.getSelectedSection(this.leftNavSections, location.pathname);
+		if (activeSection) {
+			this.activeSection = activeSection;
+		}
 	}
 
 	getSelectedSection(leftNav: any, currentRout: string): any {

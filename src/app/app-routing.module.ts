@@ -74,6 +74,11 @@ const routes: Routes = [
 						m => m.TalentAcquisitionModule,
 					),
 			},
+			{
+				path: 'dictionary',
+				loadChildren: () =>
+					import('./modules/admin/dictionary/dictionary.module').then(m => m.DictionaryModule),
+			},
 		],
 	},
 	{
