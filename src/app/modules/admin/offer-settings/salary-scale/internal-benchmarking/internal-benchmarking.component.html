@@ -15,6 +15,7 @@
 			>
 			</hyr-button>
 			<hyr-button
+				*ngIf="canImport"
 				type="button"
 				[classes]="'btn btn-primary ml-2'"
 				fontIcon="icomoon-import-to-excel fs-20"
@@ -29,17 +30,28 @@
 			<h4 class="modal-title">{{ 'settings.internal_benchmarking.upload_csv_file' | translate }}</h4>
 		</div>
 		<div class="modal-body d-flex justify-content-center align-items-center">
-			<hyr-form-input [input]="uploadCSV" [form]="formGroup" (fileUpdated)="fileUpdated($event)"></hyr-form-input>
-			<div class="mx-1 mb-3">
-				{{ 'settings.internal_benchmarking.upload_csv_file' | translate }}
+			<div class="mx-5 px-5">
+				<hyr-form-input
+					[input]="uploadCSV"
+					[form]="formGroup"
+					(fileUpdated)="fileUpdated()"
+					(fileRemoved)="fileRemoved()"
+				></hyr-form-input>
 			</div>
 		</div>
-		<div class="modal-footer">
+		<div class="modal-footer d-flex justify-content-center align-items-center">
 			<hyr-button
 				type="button"
 				[classes]="'btn btn-primary'"
 				label="settings.internal_benchmarking.close"
-				(click)="modal.close('Close click')"
+				(clicked)="modal.dismiss()"
+			>
+			</hyr-button>
+			<hyr-button
+				type="button"
+				[classes]="'btn btn-primary'"
+				label="settings.internal_benchmarking.submit"
+				(clicked)="fileSubmitted()"
 			>
 			</hyr-button>
 		</div>
