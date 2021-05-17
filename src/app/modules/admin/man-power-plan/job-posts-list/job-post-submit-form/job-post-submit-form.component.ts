@@ -765,10 +765,10 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	onOrgStructureLevelUnitRemoved(level: Level, index: number): void {
-		if (this.selectedOrgStructure) {
-			// remove the options for the lower levels
-			for (let i = index + 1; i < this.orgStructureLevelSchemas.length; i++) {
-				this.orgStructureLevelSchemas[i].options = [];
+		// remove the options for the lower levels
+		this.orgStructureLevelSchemas.forEach((levelSchema, i) => {
+			if (i >= index + 1 && this.selectedOrgStructure) {
+				levelSchema.options = [];
 				const control = this.orgStructureLevelControlLevels.get(
 					this.jobPostSubmitService.getLevelControlName(
 						'orgStructureLevels',
@@ -777,7 +777,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				);
 				control?.reset();
 			}
-		}
+		});
 
 		const approverSchema = this.orgStructureLevelApproverSchemas.find(approverSchemaItem => {
 			return (
