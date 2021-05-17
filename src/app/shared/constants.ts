@@ -278,7 +278,7 @@ export const STAGE_ACTIONS = {
 	REVIEWED: 'reviewed',
 	SHORTLISTED: 'shortlisted',
 	SHARED: 'shared',
-	INTERVIEW: 'interview',
+	INTERVIEW: 'Interview',
 	TEST: 'test',
 	CHECKLIST_WITH_UPLOAD: 'checklist_with_upload',
 	OFFER_CYCLE: 'offer_cycle',

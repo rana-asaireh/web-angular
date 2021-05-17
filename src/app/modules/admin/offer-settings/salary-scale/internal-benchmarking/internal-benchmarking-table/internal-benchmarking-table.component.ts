@@ -1,7 +1,7 @@
 import { Component, Input, OnInit, OnChanges, SimpleChanges } from '@angular/core';
 import { SalaryScaleService } from '../../service/salary-scale.service';
 import { ToastService } from 'src/app/shared/services/toast/toast.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { ADMIN_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Pagination } from 'src/app/shared/models/pagination.model';
 import { getPaginationInitials } from '@shared/constants';
 import { InternalBenchmarkService } from '../service/internal-benchmark.service';
@@ -9,6 +9,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-internal-benchmarking-table',
@@ -28,6 +29,7 @@ export class InternalBenchmarkingTableComponent implements OnInit, OnChanges {
 	];
 	searchQuery: any = { value: '', filter: '' };
 	noResultsFound = false;
+	canDelete = false;
 
 	constructor(
 		private salaryScaleService: SalaryScaleService,
@@ -35,6 +37,7 @@ export class InternalBenchmarkingTableComponent implements OnInit, OnChanges {
 		private internalBenchmarkService: InternalBenchmarkService,
 		private translate: TranslateService,
 		private modalService: NgbModal,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -44,6 +47,7 @@ export class InternalBenchmarkingTableComponent implements OnInit, OnChanges {
 	}
 
 	ngOnInit(): void {
+		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_BENCHMARK_DELETE);
 		this.loadSalaryScaleLevels();
 		this.loadTableRows();
 	}

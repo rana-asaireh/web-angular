@@ -43,11 +43,12 @@
 						*ngIf="
 							isCurrentUseAJobPostRecruiter() &&
 							nextStage &&
+							!nextStage.fixed &&
 							!isMoveToInterviewVisible(nextStage?.actions)
 						"
 						type="button"
 						classes="btn-primary mr-3"
-						label="talent_acquisition.move_to_{{ (nextStage.name || '').toLowerCase() }}"
+						[label]="'talent_acquisition.move_to_stage' | translate: { stage: nextStage.name }"
 						(clicked)="moveToTheNextStage()"
 					>
 					</hyr-button>
