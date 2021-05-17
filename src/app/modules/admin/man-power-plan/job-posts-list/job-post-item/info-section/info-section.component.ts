@@ -1,10 +1,8 @@
 import { Component, Input, OnInit, OnChanges, SimpleChanges, Output, EventEmitter, ViewChild } from '@angular/core';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
-import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobPostListService } from '../../job-post-list.service';
 import { JOB_POST_ITEM_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { Actions } from './actions';
 import { EditJobPostEvent, JobPost } from '@shared/models/job-post-item.model';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -33,14 +31,12 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	recruiterStr = '';
 	hiringMgrStr = '';
 	status = '';
-	actionsObj!: Actions;
 	actions: any[] = [];
 	currency = '';
 	expiryDateForm: FormGroup = new FormGroup({});
 	expiryDate!: Datepicker;
 
 	constructor(
-		private currentUserService: CurrentUserService,
 		private jobPostListService: JobPostListService,
 		private toastService: ToastService,
 		private router: Router,
@@ -57,17 +53,16 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	}
 
 	ngOnInit(): void {
-		this.actionsObj = new Actions(this.currentUserService);
-		this.actionsObj.getActions();
+		this.jobPostListService.getActionsBasedOnRole();
 		this.init();
 	}
 
 	init(): void {
 		this.getStatus();
 		if (this.type === 'job_requisitions' && this.received) {
-			this.actions = this.actionsObj.getReceivedJobActions();
+			this.actions = this.jobPostListService.getReceivedJobActions(this.jobPost as any);
 		} else {
-			this.actions = this.actionsObj.filterActions(this.status);
+			this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(this.status);
 		}
 	}
 
