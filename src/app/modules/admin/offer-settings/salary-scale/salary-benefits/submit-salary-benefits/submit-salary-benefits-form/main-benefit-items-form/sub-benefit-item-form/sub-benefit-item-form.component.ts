@@ -49,7 +49,6 @@ export class SubBenefitItemFormComponent implements OnInit {
 	}
 
 	addNewSubBenefitForm(): void {
-		console.log(this.subBenefits);
 		this.subBenefits.push(
 			new FormGroup({
 				name: this.inputsGenerator.generateFormControl(this.name),

@@ -110,6 +110,10 @@ export const ADMIN_ROLES = {
 	JOB_POST_DELETE: 'jobPost_delete',
 	PERMISSIONS_LIST: 'permissions_list',
 	CANDIDATE_SEARCH_LIST: 'candidateSearch_list',
+	SALARY_BENEFITS_LIST: 'jobBenefits_list',
+	SALARY_BENEFITS_CREATE: 'jobBenefits_create',
+	SALARY_BENEFITS_UPDATE: 'jobBenefits_update',
+	SALARY_BENEFITS_DELETE: 'jobBenefits_delete',
 };
 
 export function getPaginationInitials(): Pagination {

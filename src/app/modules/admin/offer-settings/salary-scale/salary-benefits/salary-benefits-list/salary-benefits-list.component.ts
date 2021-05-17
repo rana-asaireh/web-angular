@@ -1,12 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { SalaryBenefitsService } from '../service/salary-benefits.service';
 import { Pagination } from '@shared/models/pagination.model';
-import { getPaginationInitials } from '@shared/constants';
+import { ADMIN_ROLES, getPaginationInitials } from '@shared/constants';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { FormGroup } from '@angular/forms';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-salary-benefits-list',
@@ -18,59 +19,75 @@ export class SalaryBenefitsListComponent implements OnInit {
 		private salaryBenefitsService: SalaryBenefitsService,
 		public modalService: NgbModal,
 		public translateService: TranslateService,
+		public activeModal: NgbActiveModal,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	// TODO:: add type
 	benefitsList = [];
 	pagination: Pagination = getPaginationInitials();
 	searchLoading = false;
-	// TODO:: make false is default
-	canCreate = true;
-	canEdit = true;
-	canDelete = true;
-	searchQuery = {
-		query: '',
-		status: FilterStatusOptions.ACTIVE,
-	};
-	loaded = false;
+	canCreate = false;
+	canUpdate = false;
+	canDelete = false;
 	noResultsFound = false;
 	formGroup: FormGroup = new FormGroup({});
 
 	ngOnInit(): void {
 		this.getSalaryBenefits();
+		this.initRoles();
 	}
 
-	getSalaryBenefits(): void {
-		this.salaryBenefitsService.getSalaryBenefits().subscribe((data: any) => {
+	initRoles(): void {
+		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_BENEFITS_CREATE);
+		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_BENEFITS_UPDATE);
+		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_BENEFITS_DELETE);
+	}
+
+	getSalaryBenefits(status: string = FilterStatusOptions.ACTIVE): void {
+		this.salaryBenefitsService.getSalaryBenefits(status).subscribe((data: any) => {
 			console.log(data);
+			this.setPagination(1, data.totalDocs, data.limit);
 			this.benefitsList = data.docs;
+			this.searchLoading = false;
 		});
 	}
 
-	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
-		this.searchQuery.query = $event.query;
-		this.searchQuery.status = $event.filter;
-		this.searchLoading = true;
-		// this.usersService
-		//     .getUsersList({ name: $event.query, email: $event.query, status: $event.filter })
-		//     .subscribe((res: UsersList) => {
-		//         this.setPagination(1, res.totalDocs, res.limit);
-		//         this.usersList = res;
-		//         this.noResultsFound = !!(this.usersList.docs && !this.usersList.docs.length);
-		//         this.searchLoading = false;
-		//     });
+	setPagination(page: number, collectionSize: number, pageSize: number): void {
+		if (this.pagination) {
+			this.pagination.page = page;
+			this.pagination.collectionSize = collectionSize;
+			this.pagination.pageSize = pageSize;
+		} else {
+			this.pagination = getPaginationInitials();
+		}
 	}
 
-	showConfirmDeleteModal(index: number): void {
+	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
+		this.searchLoading = true;
+		this.getSalaryBenefits($event.filter);
+	}
+
+	changePage(event: any): void {
+		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+		this.getSalaryBenefits();
+	}
+
+	showConfirmDeleteRestoreModal(benefit: any, index: number): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 		modal.componentInstance.body = this.translateService.instant(
-			'settings.offer_settings.are_you_sure_want_to_delete_this_benefit',
+			benefit.deleted
+				? 'settings.offer_settings.are_you_sure_want_to_restore_this_benefit'
+				: 'settings.offer_settings.are_you_sure_want_to_delete_this_benefit',
 		);
 
 		modal.result
 			.then(result => {
 				if (result) {
-					this.benefitsList.splice(index, 1);
+					this.salaryBenefitsService.deleteSalaryBenefits(benefit).subscribe((data: any) => {
+						console.log(data);
+						this.benefitsList.splice(index, 1);
+					});
 				}
 			})
 			.catch(() => {})

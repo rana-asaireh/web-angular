@@ -381,7 +381,7 @@
             "candidate_first": "Candidate First",
             "add_new_benefits": "Add New Benefits",
             "create_new_benefits": "Create New Benefits",
-            "edit_benefits": "Edit Benefits",
+            "update_benefits": "Update Benefits",
             "country": "Country",
             "city": "City",
             "candidate_nationality": "Candidate Nationality",
@@ -397,6 +397,7 @@
             "name_of_sub_benefit": "Name Of Sub Benefit",
             "are_you_sure_want_to_delete_this_main_benefit": "Are you sure you want to delete this main benefits?",
             "are_you_sure_want_to_delete_this_sub_benefit": "Are you sure you want to delete this sub benefits?",
+            "are_you_sure_want_to_restore_this_benefit": "Are you sure you want to restore this benefits?",
             "select_benefit_type": "Select Benefit Type",
             "total_main_percentage_should_equal_100": "Total Of Main Percentages Should Equal 100",
             "are_you_sure_want_to_delete_this_benefit": "Are you sure you want to delete this benefit?",
@@ -404,7 +405,8 @@
             "project_location": "Project Location",
             "benefits": "Benefits",
             "free_text": "Free Text",
-            "new_benefit_created_successfully": "New benefit created successfully"
+            "new_benefit_created_successfully": "New benefit created successfully",
+            "benefit_updated_successfully": "Benefit updated successfully"
         },
 		"email_templates": {
 			"email_templates": "Email Templates",

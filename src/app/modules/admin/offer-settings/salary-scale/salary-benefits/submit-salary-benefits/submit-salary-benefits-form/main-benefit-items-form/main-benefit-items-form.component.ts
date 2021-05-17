@@ -6,6 +6,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { SALARY_BENEFITS_TYPES } from '@shared/constants';
 import { InputBase } from '@shared/components/form-inputs/input-base';
+import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 
 @Component({
 	selector: 'hyr-main-benefit-items-form',
@@ -28,7 +29,7 @@ export class MainBenefitItemsFormComponent implements OnInit {
 	percentageTotal = 0;
 	showPercentageTotalWarningMessage = false;
 	salaryBenefitsTypes = SALARY_BENEFITS_TYPES;
-	activeTab = SALARY_BENEFITS_TYPES.FREE_TEXT;
+	activeTab = '';
 	benefitTypesArray = Object.keys(SALARY_BENEFITS_TYPES);
 
 	benefitsToShow: any = {
@@ -37,7 +38,10 @@ export class MainBenefitItemsFormComponent implements OnInit {
 		percentage: [],
 	};
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.activeTab = SALARY_BENEFITS_TYPES.FREE_TEXT;
+		this.getBenefitsList(this.activeTab);
+	}
 
 	get mainBenefits(): FormArray {
 		return this.formGroup.get('mainBenefits') as FormArray;
@@ -66,28 +70,21 @@ export class MainBenefitItemsFormComponent implements OnInit {
 	}
 
 	getFreeTextBenefits(): any {
-		console.log('free text');
-		this.benefitsToShow.free_text = this.mainBenefits.controls.filter((benefit: any) => {
+		this.benefitsToShow.free_text = this.mainBenefits?.controls.filter((benefit: any) => {
 			return !benefit.controls.amount && !benefit.controls.percentage;
 		});
-		console.log(this.benefitsToShow);
 	}
 
 	getAmountBenefits(): any {
-		console.log('amount');
 		this.benefitsToShow.amount = this.mainBenefits.controls.filter((benefit: any) => {
 			return benefit.controls.amount;
 		});
-		console.log(this.benefitsToShow);
 	}
 	//
 	getPercentageBenefits(): any {
-		console.log('percentage');
 		this.benefitsToShow.percentage = this.mainBenefits.controls.filter((benefit: any) => {
 			return benefit.controls.percentage;
 		});
-
-		console.log(this.benefitsToShow);
 	}
 
 	addNewBenefitForm(benefitType: string): void {
@@ -96,6 +93,13 @@ export class MainBenefitItemsFormComponent implements OnInit {
 				this.mainBenefits.push(
 					new FormGroup({
 						name: this.inputsGenerator.generateFormControl(this.name),
+						index: this.inputsGenerator.generateFormControl(
+							new TextBox({
+								key: 'index',
+								label: '',
+								value: this.mainBenefits.length,
+							}),
+						),
 					}),
 				);
 				this.activeTab = this.salaryBenefitsTypes.FREE_TEXT;
@@ -106,6 +110,13 @@ export class MainBenefitItemsFormComponent implements OnInit {
 					new FormGroup({
 						name: this.inputsGenerator.generateFormControl(this.name),
 						amount: this.inputsGenerator.generateFormControl(this.amount),
+						index: this.inputsGenerator.generateFormControl(
+							new TextBox({
+								key: 'index',
+								label: '',
+								value: this.mainBenefits.length,
+							}),
+						),
 					}),
 				);
 				this.activeTab = this.salaryBenefitsTypes.AMOUNT;
@@ -117,6 +128,13 @@ export class MainBenefitItemsFormComponent implements OnInit {
 					new FormGroup({
 						name: this.inputsGenerator.generateFormControl(this.name),
 						percentage: this.inputsGenerator.generateFormControl(this.percentage),
+						index: this.inputsGenerator.generateFormControl(
+							new TextBox({
+								key: 'index',
+								label: '',
+								value: this.mainBenefits.length,
+							}),
+						),
 						subBenefits: this.fb.array([]),
 					}),
 				);
@@ -124,12 +142,9 @@ export class MainBenefitItemsFormComponent implements OnInit {
 				break;
 		}
 		this.closeModal();
-		//
-		//
-		//
 	}
 
-	removeMainBenefit(index: number): void {
+	removeMainBenefit(index: number, benefitTypeTab: string): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 		modal.componentInstance.body = this.translateService.instant(
 			'settings.offer_settings.are_you_sure_want_to_delete_this_main_benefit',
@@ -138,7 +153,13 @@ export class MainBenefitItemsFormComponent implements OnInit {
 		modal.result
 			.then(result => {
 				if (result) {
-					this.mainBenefits.removeAt(index);
+					// reflect the removed item on main benefit group
+					this.mainBenefits.removeAt(
+						this.benefitsToShow[this.salaryBenefitsTypes[benefitTypeTab]][index].controls.index.value - 1,
+					);
+
+					// remove the item from the show benefits list
+					this.benefitsToShow[this.salaryBenefitsTypes[benefitTypeTab]].splice(index);
 				}
 			})
 			.catch(() => {})
@@ -178,6 +199,7 @@ export class MainBenefitItemsFormComponent implements OnInit {
 	}
 
 	closeModal(): void {
+		// TODO:: SHOULD REFACTOR THIS
 		this.modalService.dismissAll();
 	}
 }

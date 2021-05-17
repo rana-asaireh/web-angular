@@ -3,6 +3,7 @@ import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
+import { FilterStatusOptions } from '@shared/models/user.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -16,8 +17,8 @@ export class SalaryBenefitsService {
 	 * get salary benefits
 	 * @return Observable
 	 */
-	getSalaryBenefits(): Observable<any> {
-		return this.http.get(apiPaths.admin.offerSettings.salaryBenefitsList).pipe(
+	getSalaryBenefits(status: string = FilterStatusOptions.ACTIVE): Observable<any> {
+		return this.http.get(`${apiPaths.admin.offerSettings.salaryBenefitsList}?status=${status}`).pipe(
 			map((data: any) => {
 				return data;
 			}),
@@ -37,23 +38,24 @@ export class SalaryBenefitsService {
 	}
 
 	/**
-	 * create salary benefits
+	 * submit salary benefits
 	 * @return Observable
 	 */
-	createSalaryBenefits(salaryBenefitsData: any): Observable<any> {
+	submitSalaryBenefits(salaryBenefitsData: any, benefitId: string = '', action: string = 'create'): Observable<any> {
 		const payload = {
 			salary_scale_units: salaryBenefitsData.salaryScaleLevels.map((level: any) => {
 				return level.name;
 			}),
 			organization_structure: salaryBenefitsData.mainInfo.org_structure,
-			country: [salaryBenefitsData.mainInfo.country],
-			city: [salaryBenefitsData.mainInfo.city],
-			candidate_nationality: [salaryBenefitsData.mainInfo.nationality],
+			countries: [salaryBenefitsData.mainInfo.country],
+			cities: [salaryBenefitsData.mainInfo.city],
+			candidate_nationalities: [salaryBenefitsData.mainInfo.nationality],
 			benefits: salaryBenefitsData.mainBenefits.map((benefit: any) => {
 				return {
 					name: benefit.name,
-					type: benefit.percentage ? 1 : benefit.amount ? 2 : 3,
-					sub_benefit: benefit?.subBenefits?.map((subBenefit: any) => {
+
+					type: benefit.percentage ? 1 : benefit.amount ? 2 : 3, // PERCENTAGE = 1, FIXED = 2, FREE_TEXT = 3
+					sub_benefits: benefit?.subBenefits?.map((subBenefit: any) => {
 						return {
 							name: subBenefit.name,
 							percentage: subBenefit.percentage,
@@ -65,46 +67,40 @@ export class SalaryBenefitsService {
 					},
 				};
 			}),
-			//         [
-			//     {
-			//         "name": "Test",
-			//         "sub_benefit": [],
-			//         "type": 1,
-			//         "details": {
-			//             "percentage": 15
-			//         }
-			//     }
-			// ]
 		};
-		return this.http.post(apiPaths.admin.offerSettings.createSalaryBenefit, payload).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
+
+		if (action === 'create') {
+			return this.http.post(apiPaths.admin.offerSettings.createSalaryBenefit, payload).pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+		} else {
+			return this.http
+				.put(apiPaths.admin.offerSettings.updateSalaryBenefit.replace('{id}', benefitId), payload)
+				.pipe(
+					map((data: any) => {
+						return data;
+					}),
+				);
+		}
 	}
 
 	/**
-	 * update salary benefits
+	 * delete / restore salary benefits
 	 * @return Observable
 	 */
-	updateSalaryBenefits(): Observable<any> {
-		return this.http.put(apiPaths.admin.offerSettings.updateSalaryBenefit, {}).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
-	}
-
-	/**
-	 * delete salary benefits
-	 * @return Observable
-	 */
-	deleteSalaryBenefits(): Observable<any> {
-		return this.http.delete(apiPaths.admin.offerSettings.deleteSalaryBenefit).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
+	deleteSalaryBenefits(benefit: any): Observable<any> {
+		return this.http
+			.delete(
+				apiPaths.admin.offerSettings.deleteSalaryBenefit.replace('{id}', benefit._id) +
+					(benefit.deleted ? '?_restore=' + true : ''),
+			)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
 	}
 
 	/**

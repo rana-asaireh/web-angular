@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { SalaryBenefitsService } from '../service/salary-benefits.service';
 import { Location } from '@angular/common';
 import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
-import { Router } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 
@@ -18,22 +18,35 @@ export class SubmitSalaryBenefitsComponent implements OnInit {
 		private toastService: ToastService,
 		private translate: TranslateService,
 		private router: Router,
+		private route: ActivatedRoute,
 	) {}
 
-	benefitsFormId: string | null = '';
+	benefitId = '';
 	action = 'create';
 	isLoading = false;
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.route.paramMap.subscribe((params: ParamMap) => {
+			const benefitId = params.get('id') as string;
+
+			if (benefitId) {
+				this.action = 'update';
+				this.benefitId = benefitId;
+			}
+		});
+	}
 
 	submitSalaryBenefitForm($event: any): void {
-		console.log($event);
 		this.isLoading = true;
-		this.salaryBenefitsService.createSalaryBenefits($event).subscribe(
-			(data: any) => {
+		this.salaryBenefitsService.submitSalaryBenefits($event, this.benefitId, this.action).subscribe(
+			() => {
 				this.isLoading = false;
 				this.toastService.show(
-					this.translate.instant('settings.offer_settings.new_benefit_created_successfully'),
+					this.translate.instant(
+						this.action === 'create'
+							? 'settings.offer_settings.new_benefit_created_successfully'
+							: 'settings.offer_settings.benefit_updated_successfully',
+					),
 					{
 						classname: 'bg-success text-light',
 						delay: TOAST_DEFAULT_DELAY,
@@ -41,9 +54,8 @@ export class SubmitSalaryBenefitsComponent implements OnInit {
 				);
 
 				setTimeout(() => {
-					this.router.navigate(['/admin/evaluation-form']);
+					this.router.navigate(['/admin/offer-settings/salary-scale/benefits']);
 				}, REDIRECT_AFTER_TIME);
-				console.log(data);
 			},
 			() => {
 				this.isLoading = false;

@@ -2,8 +2,14 @@
 	<form [formGroup]="formGroup">
 		<div class="row">
 			<div class="col-12 mb-4">
-				<!--				<hyr-benefits-main-inputs [benefitDetails]="benefitDetails" [formGroup]="formGroup"></hyr-benefits-main-inputs>-->
+				<hyr-benefits-main-inputs
+					*ngIf="action === 'create' || (action === 'update' && benefitDetails)"
+					[action]="action"
+					[benefitDetails]="benefitDetails"
+					[formGroup]="formGroup"
+				></hyr-benefits-main-inputs>
 				<hyr-main-benefit-items-form
+					*ngIf="mainBenefits"
 					[formGroup]="formGroup"
 					[name]="name"
 					[amount]="amount"
@@ -15,7 +21,7 @@
 					[label]="
 						action === 'create'
 							? 'settings.offer_settings.create_new_benefits'
-							: 'settings.offer_settings.edit_benefits'
+							: 'settings.offer_settings.update_benefits'
 					"
 					classes="btn-primary mt-2 px-3"
 					type="button"

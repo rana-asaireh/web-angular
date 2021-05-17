@@ -1,11 +1,12 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
-import { FormBuilder, FormGroup } from '@angular/forms';
-import { ActivatedRoute, ParamMap } from '@angular/router';
+import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { SalaryBenefitsService } from '../../service/salary-benefits.service';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { ADMIN_ROLES } from '@shared/constants';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-submit-salary-benefits-form',
@@ -15,20 +16,19 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 export class SubmitSalaryBenefitsFormComponent implements OnInit {
 	constructor(
 		private fb: FormBuilder,
-		private route: ActivatedRoute,
 		private salaryBenefitsService: SalaryBenefitsService,
 		private inputsGenerator: InputsGeneratorService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	formGroup: FormGroup = new FormGroup({});
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Input() action = 'create';
 	@Input() isLoading = false;
-
+	@Input() benefitId = '';
 	benefitDetails = null;
-	// TODO:: validate actions
-	canCreate = true; // should be false
-	canUpdate = true; // should be false
+	canCreate = false;
+	canUpdate = false;
 	name: InputBase<string> = new TextBox({
 		key: 'name',
 		label: 'settings.offer_settings.name_of_benefit',
@@ -57,18 +57,28 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 	});
 
 	ngOnInit(): void {
-		// this.initializeForm();
-		this.route.paramMap.subscribe((params: ParamMap) => {
-			const benefitId = params.get('id') as string;
-			this.getBenefitDetails(benefitId);
-		});
+		this.initRoles();
+
+		if (this.action === 'update' && this.benefitId) {
+			this.getBenefitDetails(this.benefitId);
+		} else {
+			this.initializeForm();
+		}
+	}
+
+	initRoles(): void {
+		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_BENEFITS_CREATE);
+		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_BENEFITS_UPDATE);
+	}
+
+	get mainBenefits(): FormArray {
+		return this.formGroup.get('mainBenefits') as FormArray;
 	}
 
 	initializeForm(): void {
 		this.formGroup = this.fb.group({
 			salaryScaleLevels: this.fb.array([]),
 			mainBenefits: this.fb.array([]),
-			// mainInfo: this.fb.group({})
 		});
 	}
 
@@ -77,13 +87,20 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 		this.formGroup = this.fb.group({
 			salaryScaleLevels: this.fb.array([]),
 			mainBenefits: this.fb.array(
-				details.benefits.map((benefit: any) => {
+				details.benefits.map((benefit: any, index: number) => {
 					if (benefit.details.percentage) {
 						return new FormGroup({
 							name: this.inputsGenerator.generateFormControl(this.name),
 							percentage: this.inputsGenerator.generateFormControl(this.percentage),
+							index: this.inputsGenerator.generateFormControl(
+								new TextBox({
+									key: 'index',
+									label: '',
+									value: index + 1,
+								}),
+							),
 							subBenefits: this.fb.array(
-								benefit.sub_benefit.map(() => {
+								benefit?.sub_benefits?.map(() => {
 									return new FormGroup({
 										name: this.inputsGenerator.generateFormControl(this.name),
 										percentage: this.inputsGenerator.generateFormControl(this.percentage),
@@ -95,53 +112,49 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 						return new FormGroup({
 							name: this.inputsGenerator.generateFormControl(this.name),
 							amount: this.inputsGenerator.generateFormControl(this.amount),
+							index: this.inputsGenerator.generateFormControl(
+								new TextBox({
+									key: 'index',
+									label: '',
+									value: index + 1,
+								}),
+							),
 						});
 					} else {
 						return new FormGroup({
 							name: this.inputsGenerator.generateFormControl(this.name),
+							index: this.inputsGenerator.generateFormControl(
+								new TextBox({
+									key: 'index',
+									label: '',
+									value: index + 1,
+								}),
+							),
 						});
 					}
 				}),
 			),
-			// mainInfo: this.fb.group({})
 		});
-		console.log(this.formGroup);
 
-		// this.formGroup.addControl(
-		//     this.removeSpaces(this.criteriaFormItem.name),
-		//     this.fb.group({
-		//         name: new FormControl(this.criteriaFormItem.name),
-		//         totalCriteriaWeight: this.inputsGenerator.generateFormControl(this.totalCriteriaWeight),
-		//         criteriaCount: this.inputsGenerator.generateFormControl(this.criteriaCount),
-		//         criterias: this.fb.array(
-		//             this.evaluationFormDetails.categories[this.getItemIndex()].criteria.map(() => {
-		//                 return new FormGroup({
-		//                     name: this.inputsGenerator.generateFormControl(this.criteriaName),
-		//                     weight: this.inputsGenerator.generateFormControl(this.criteriaWeight),
-		//                 });
-		//             }),
-		//         ),
-		//     }),
-		// );
-		//
-		// this.totalCriteriaWeightControl.patchValue(this.evaluationFormDetails.categories[this.getItemIndex()].weight);
-		// this.criterias.patchValue(
-		//     this.evaluationFormDetails.categories[this.getItemIndex()].criteria.map((item: any) => {
-		//         return {
-		//             name: item.display_name,
-		//             weight: item.weight,
-		//         };
-		//     }),
-		// );
-		//
-		// this.changeDetectRef.detectChanges();
-		// this.criteriaListCount.patchValue(this.criterias.length);
+		this.mainBenefits.patchValue(
+			details.benefits.map((benefit: any) => {
+				return {
+					name: benefit.name,
+					percentage: benefit.details.percentage,
+					amount: benefit.details.amount,
+					subBenefits: benefit?.sub_benefits?.map((subBenefit: any) => {
+						return {
+							name: subBenefit.name,
+							percentage: subBenefit.percentage,
+						};
+					}),
+				};
+			}),
+		);
 	}
 
 	getBenefitDetails(benefitId: string): void {
-		console.log(benefitId);
 		this.salaryBenefitsService.getSalaryBenefitItem(benefitId).subscribe((data: any) => {
-			console.log(data);
 			this.benefitDetails = data;
 			this.generateUpdateBenefitForm(data);
 		});
@@ -150,8 +163,8 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 	onSubmit(): void {
 		this.formGroup.markAllAsTouched();
 		scrollToFirstInvalidControl();
-		this.formSubmitted.emit(this.formGroup.value);
-		console.log(this.formGroup);
-		console.log(this.formGroup.value);
+		if (this.formGroup.valid) {
+			this.formSubmitted.emit(this.formGroup.value);
+		}
 	}
 }

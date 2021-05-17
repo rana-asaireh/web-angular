@@ -14,7 +14,7 @@
 	<h5 class="text-warning fs-16 mb-3" *ngIf="showPercentageTotalWarningMessage">
 		{{ 'settings.offer_settings.total_main_percentage_should_equal_100' | translate }}
 	</h5>
-	<ul ngbNav #nav="ngbNav" [(activeId)]="activeTab" class="nav-tabs">
+	<ul ngbNav #nav="ngbNav" [(activeId)]="activeTab" class="nav-tabs mb-4 border-bottom">
 		<li
 			ngbNavItem
 			[domId]="salaryBenefitsTypes[benefitTypeTab]"
@@ -35,12 +35,12 @@
 						[mainBenefits]="mainBenefits"
 						[mainBenefitFormGroup]="benefitsToShowFormGroup(index, salaryBenefitsTypes[benefitTypeTab])"
 						(percentageUpdated)="percentageUpdated()"
-						(removeMainBenefit)="removeMainBenefit($event)"
+						(removeMainBenefit)="removeMainBenefit($event, benefitTypeTab)"
 						(showSelectBenefitType)="showSelectBenefitType()"
 						[name]="name"
 						[amount]="amount"
 						[percentage]="percentage"
-						[last]="last"
+						[index]="index"
 						class="row w-100 mb-3 pb-3 border-bottom"
 					></hyr-main-benefit-item-form>
 				</div>
