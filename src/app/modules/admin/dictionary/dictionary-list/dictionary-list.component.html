@@ -1,0 +1,80 @@
+<div class="w-100 h-100 bg-white">
+	<div class="page-head">
+		<span class="font-weight-bold text-capitalize">{{ category }}</span>
+		<div class="d-flex align-items-center">
+			<hyr-button
+				*ngIf="canCreate"
+				type="button"
+				classes="btn-primary mr-2"
+				label="settings.dictionary.create_new"
+				(clicked)="openCreateDictionaryModal()"
+			>
+			</hyr-button>
+			<hyr-button
+				*ngIf="canSync"
+				type="button"
+				classes="btn-primary"
+				label="settings.dictionary.sync_translations"
+				(clicked)="syncTranslations()"
+			>
+			</hyr-button>
+		</div>
+	</div>
+	<div class="p-4 col-4">
+		<hyr-search-bar (formSubmitted)="searchSubmitted($event)" [hideFilter]="true" [form]="form"></hyr-search-bar>
+	</div>
+	<div class="p-4">
+		<table class="table" *ngIf="dictionaryItemsList">
+			<tr>
+				<th scope="col" class="text-headings border-bottom border-primary border-top-0">
+					{{ 'settings.dictionary.key' | translate }}
+				</th>
+				<th
+					scope="col"
+					*ngFor="let lang of languages"
+					class="text-headings border-bottom border-primary border-top-0"
+				>
+					{{ lang.value }}
+				</th>
+				<th scope="col" class="text-headings border-bottom border-primary border-top-0">
+					{{ 'settings.dictionary.actions' | translate }}
+				</th>
+			</tr>
+			<tbody>
+				<tr class="border-bottom" *ngFor="let dictionaryItem of dictionaryItemsList.docs; index as i">
+					<td class="text-headings">{{ dictionaryItem.key }}</td>
+					<td class="text-headings" *ngFor="let lang of languages; index as i">
+						{{ getLanguageValue(lang, dictionaryItem) }}
+					</td>
+					<td>
+						<hyr-button
+							*ngIf="canEdit"
+							type="button"
+							classes="p-1 text-headings border-body"
+							icon="edit"
+							(clicked)="openEditDictionaryModal(dictionaryItem)"
+						>
+						</hyr-button>
+						<hyr-button
+							*ngIf="canDelete"
+							type="button"
+							classes="p-1 mr-1 text-headings border-body"
+							icon="delete"
+							(clicked)="deleteDictionaryItem(dictionaryItem)"
+						></hyr-button>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+		<hyr-no-results-found [noResultsFound]="noResultsFound"></hyr-no-results-found>
+		<hyr-pagination
+			*ngIf="dictionaryItemsList && dictionaryItemsList.totalPages > 1"
+			(valueChange)="changePage($event)"
+			[page]="pagination.page"
+			[collectionSize]="pagination.collectionSize"
+			[pageSize]="pagination.pageSize"
+			class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
+			[maxSize]="2"
+		></hyr-pagination>
+	</div>
+</div>
