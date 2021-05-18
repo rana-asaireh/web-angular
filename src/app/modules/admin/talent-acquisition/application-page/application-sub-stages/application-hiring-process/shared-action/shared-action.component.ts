@@ -29,7 +29,9 @@ export class SharedActionComponent implements OnInit {
 		private translateService: TranslateService,
 	) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		console.log(this.application);
+	}
 	getHiringManagerString(jobPost: JobPostGETModel): string {
 		return jobPost.basic_details.hiring_managers
 			.map(hiringManager => this.fullNamePipe.transform(hiringManager.admins[0] as any))
