@@ -19,6 +19,7 @@ export class ChecklistItemService {
 				config: {
 					accept: '*',
 					hideTopLabel: true,
+					asButton: true,
 				},
 			});
 		}

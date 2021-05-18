@@ -21,7 +21,7 @@
 				<!--Single file uploader container-->
 				<div
 					class="d-flex flex-column justify-content-center align-items-center file-placeholder primary-radius primary-border w-100"
-					*ngIf="!uploader!.files.length && !input.config?.multiple"
+					*ngIf="!uploader!.files.length && !input.config?.multiple && !input.config?.asButton"
 					[ngStyle]="{ background: input.config?.bg }"
 				>
 					{{ input['label'] | translate }}
@@ -29,6 +29,7 @@
 						{{ input.config?.icon }}
 					</span>
 				</div>
+				<hyr-button *ngIf="input.config?.asButton" [label]="input.label" classes="btn-primary"></hyr-button>
 			</div>
 		</ngx-awesome-uploader>
 

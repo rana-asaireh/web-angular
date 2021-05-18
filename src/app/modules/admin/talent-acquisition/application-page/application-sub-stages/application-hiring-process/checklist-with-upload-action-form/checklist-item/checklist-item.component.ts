@@ -71,13 +71,13 @@ export class ChecklistItemComponent implements OnInit {
 	}
 
 	readonlyChecklistItem(): boolean {
-		// TODO set read only for already submitted items
+		/* 		// TODO: set read only for already submitted items
 		if (this.itemValue && this.itemValue.actions && this.itemValue.actions.length) {
 			if (!this.item.document) {
 				this.formGroup.get(this.inputField.key)?.patchValue(this.itemValue.actions[0].checked);
 			}
 			return true && !this.item.two_way_upload;
-		}
+		} */
 		// return true if the current user role is listed in the "incharge" roles
 		// check if recruiter
 		if (this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key)) {
@@ -90,31 +90,6 @@ export class ChecklistItemComponent implements OnInit {
 		// TODO: check if agency
 		return false;
 	}
-
-	showChecklistItem(): boolean {
-		// return true if the current user role is listed in the "incharge" roles
-		// check if recruiter
-		if (this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key)) {
-			return true;
-			// return this.item.incharge.includes(FIXED_ROLES.recruiter.name)
-		}
-		// check if candidate
-		if (this.currentUserService.getUserType() === 'Jobseeker') {
-			// TODO: set user types as constants
-			return this.item.incharge.includes('Candidate');
-		}
-		// check for agency
-		if (this.currentUserService.getUserType() === 'Agency') {
-			// TODO: set user types as constants
-			return this.item.incharge.includes('Agency') || this.item.incharge.includes('Candidate');
-		}
-		return false;
-	}
-
-	showUploadFileDialog($event: any): void {
-		$event.target.closest('hyr-checklist-item').querySelector('#dropzoneTemplate').click();
-	}
-
 	viewFile(): void {
 		if (this.itemValue && this.itemValue.actions && this.itemValue.actions.length) {
 			const fileName = this.itemValue.actions[0].file || '';

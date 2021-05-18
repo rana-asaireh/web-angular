@@ -1,6 +1,8 @@
 import { ChecklistResponse } from '@shared/models/checklist.mode';
 import { ActionCategory, Stage } from '@shared/models/stages.model';
 import { Component, Input, OnInit } from '@angular/core';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { FIXED_ROLES } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-checklist-category',
@@ -12,11 +14,30 @@ export class ChecklistCategoryComponent implements OnInit {
 	@Input() currentStage!: Stage;
 	@Input() applicationId = '';
 	@Input() checklistValues!: ChecklistResponse[];
-	constructor() {}
+	constructor(private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {}
 
 	getChecklistItemValueById(checklistItemId: string): ChecklistResponse | undefined {
 		return this.checklistValues?.find((item: ChecklistResponse) => item.checklist._id === checklistItemId);
+	}
+
+	showChecklistItem(item: any): boolean {
+		// return true if the current user role is listed in the "incharge" roles
+		// if super admin, can do anything
+		if (this.currentUserService.isSuperAdmin() || this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key)) {
+			return true;
+		}
+		// check if candidate
+		if (this.currentUserService.getUserType() === 'Jobseeker') {
+			// TODO: set user types as constants
+			return item.incharge.includes('Candidate');
+		}
+		// check for agency
+		if (this.currentUserService.getUserType() === 'Agency') {
+			// TODO: set user types as constants
+			return item.incharge.includes('Agency') || item.incharge.includes('Candidate');
+		}
+		return false;
 	}
 }

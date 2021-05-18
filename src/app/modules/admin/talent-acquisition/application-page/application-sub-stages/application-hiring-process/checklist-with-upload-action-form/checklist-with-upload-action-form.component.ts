@@ -14,6 +14,12 @@ import { ChecklistResponse } from '@shared/models/checklist.mode';
 	styleUrls: ['./checklist-with-upload-action-form.component.scss'],
 })
 export class ChecklistWithUploadFormComponent implements OnInit {
+	@Input() applicationId = '';
+	@Input() currentStage!: any;
+	checklistValues!: ChecklistResponse[];
+	loaded = false;
+	stage!: Stage;
+
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		private currentUserService: CurrentUserService,
@@ -22,11 +28,6 @@ export class ChecklistWithUploadFormComponent implements OnInit {
 		private checklistActionService: ChecklistActionService,
 	) {}
 
-	@Input() applicationId = '';
-	@Input() currentStage!: any;
-	checklistValues!: ChecklistResponse[];
-	loaded = false;
-	stage!: Stage;
 	ngOnInit(): void {
 		this.stage = this.currentStage.stage ? this.currentStage.stage : this.currentStage;
 		this.checklistActionService.getChecklistValues(this.applicationId, this.stage._id).subscribe(
