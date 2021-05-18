@@ -1,6 +1,6 @@
 <div class="bg-body d-flex flex-column pb-4">
 	<div *ngIf="application.shared[0]" class="card p-4">
-		<div *ngIf="isCurrentUserAHiringManagerAtThisJobPost(); else elseBlock">
+		<div *ngIf="isCurrentUserAHiringManagerAtThisJobPost() && application.shared.length <= 1; else elseBlock">
 			<div class="d-flex flex-wrap mb-3">
 				<span class="mr-1">{{ 'talent_acquisition.recruiter' | translate }}</span>
 				<span class="text-primary mr-1"> ({{ application.shared[0].by | fullName }}) </span>
@@ -55,7 +55,7 @@
 			<span *ngIf="application.shared[1].accepted">
 				{{ 'talent_acquisition.profile_has_been_accepted_by_hiring_manager' | translate }}
 			</span>
-			<span *ngIf="application.shared[1].accepted">
+			<span *ngIf="!application.shared[1].accepted">
 				{{ 'talent_acquisition.profile_has_been_rejected_by_hiring_manager' | translate }}
 			</span>
 			(<span class="text-primary mx-1"> {{ getHiringManagerString(jobPost) }} </span>)

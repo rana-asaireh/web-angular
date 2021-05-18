@@ -40,7 +40,7 @@ export class SharedApplicationItemComponent implements OnInit {
 			() => {
 				if (this.application) {
 					this.talentAcquisitionService.acceptApplicant(this.application._id).subscribe(() => {
-						this.toastService.show('talent_acquisition.candidate_moved_to_shortlist_successfully', {
+						this.toastService.show('talent_acquisition.profile_accepted_successfully', {
 							classname: 'bg-success text-light',
 							delay: TOAST_DEFAULT_DELAY,
 						});
@@ -68,7 +68,7 @@ export class SharedApplicationItemComponent implements OnInit {
 			() => {
 				if (this.application) {
 					this.talentAcquisitionService.rejectApplicant(this.application._id).subscribe(() => {
-						this.toastService.show('talent_acquisition.candidate_moved_to_unsuccessful', {
+						this.toastService.show('talent_acquisition.profile_rejected_successfully', {
 							classname: 'bg-success text-light',
 							delay: TOAST_DEFAULT_DELAY,
 						});
