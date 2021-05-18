@@ -8,6 +8,7 @@
 				[isLoading]="searchLoading"
 				[form]="formGroup"
 				filter="active"
+				[hideInputSearch]="true"
 			></hyr-search-bar>
 			<hyr-button
 				classes="btn-primary text-capitalize rounded px-4 my-1"
@@ -18,8 +19,8 @@
 			</hyr-button>
 		</div>
 	</div>
-	<div class="d-flex flex-column pt-2">
-		<div class="p-3 bg-white primary-border" *ngFor="let benefit of benefitsList.docs; let index = index">
+	<div class="d-flex flex-column pt-2" *ngIf="benefitsList">
+		<div class="p-3 bg-white primary-border mb-2" *ngFor="let benefit of benefitsList.docs; let index = index">
 			<div class="d-flex justify-content-between text-capitalize">
 				<div class="col-md-8">
 					<div class="d-flex w-100">

@@ -2,11 +2,11 @@ import { Education } from '@shared/models/education.model';
 import { Language } from '@shared/models/languages.model';
 import { EducationLevel } from '@shared/models/education-levels.model';
 import { City, Country } from '@shared/models/countries-and-cities.model';
-import { Stage } from '@shared/models/stage.model';
 import { WorkExperience } from '@shared/models/work-experience.model';
 import { ProfileSkill } from '@shared/models/profile.model';
 import { Tag } from '@shared/models/tag.model';
 import { JobPostGETModel } from './job-post.model';
+import { Stage, StageAction } from './stages.model';
 
 export interface JobSeeker {
 	updatedAt: Date;
@@ -109,31 +109,17 @@ export interface ListItem {
 
 export interface CurrentStage {
 	_id: string;
-	actions: Action[];
+	actions: StageAction[];
 	comments: any[];
 	stage: Stage;
 	by: string;
 	at: Date;
 }
 
-export interface Action {
-	_id: string;
-	name: string;
-	data: [
-		{
-			name: string;
-			value: string;
-			by: string;
-			at: string;
-		},
-	];
-	list?: ListItem[];
-}
-
 export interface Stage2 {
 	_id: string;
 	stage: any;
-	actions: Action[];
+	actions: StageAction[];
 	comments: any[];
 	by: any;
 	at: Date;

@@ -1,74 +1,71 @@
 <div class="row" *ngIf="sharedOffersList">
-	<div class="col-md-8 col-lg-9" *ngFor="let sharedOffer of sharedOffersList">
-		<div class="mb-3">
-			<div class="d-flex flex-row justify-content-between p-4 bg-white">
-				<div class="d-flex flex-column align-items-start flex-wrap mb-3">
-					<div class="text-capitalize">
-						<span class="mr-1">{{ 'talent_acquisition.recruiter' | translate }}</span>
-						<span class="font-weight-bold mr-1"> {{ sharedOffer.created_by | fullName }} </span>
-						<span class="mr-1">{{ 'talent_acquisition.has_shared' | translate }}</span>
-						<div class="d-inline-block">
-							<hyr-button
-								classes="btn-sm px-0 font-weight-bold"
-								[label]="sharedOffer.offer_letter?.name"
-								(clicked)="previewOffer(sharedOffer.offer_file)"
-							></hyr-button>
-						</div>
-						<span class="mr-1">{{ 'talent_acquisition.with_you' | translate }}</span>
+	<div class="col-md-8 col-lg-9 mb-3" *ngFor="let sharedOffer of sharedOffersList">
+		<div class="d-flex flex-row justify-content-between p-4 bg-white">
+			<div class="d-flex flex-column align-items-start flex-wrap mb-3">
+				<div class="text-capitalize">
+					<span class="mr-1">{{ 'talent_acquisition.recruiter' | translate }}</span>
+					<span class="font-weight-bold mr-1"> {{ sharedOffer.created_by | fullName }} </span>
+					<span class="mr-1">{{ 'talent_acquisition.has_shared' | translate }}</span>
+					<div class="d-inline-block" *ngIf="sharedOffer.offer_letter">
+						<hyr-button
+							classes="btn-sm px-0 font-weight-bold"
+							[label]="sharedOffer.offer_letter.name"
+							(clicked)="previewOffer(sharedOffer.offer_file)"
+						></hyr-button>
 					</div>
-					<span class="mt-1 fs-12 text-black">
-						{{ 'talent_acquisition.requested_at' | translate }}
-						{{ sharedOffer.updatedAt | date: 'd MMM, y' }}
-						{{ sharedOffer.updatedAt | date: 'shortTime' }}
-					</span>
+					<span class="mr-1">{{ 'talent_acquisition.with_you' | translate }}</span>
 				</div>
-				<div
-					class="d-flex align-items-center"
-					*ngIf="sharedOffer.approved_by_jobseeker.approved === 0 || sharedOffer.approved_by_approvers === 0"
+				<span class="mt-1 fs-12 text-black">
+					{{ 'talent_acquisition.requested_at' | translate }}
+					{{ sharedOffer.updatedAt | date: 'd MMM, y h:mm a' }}
+				</span>
+			</div>
+			<div
+				class="d-flex align-items-center"
+				*ngIf="sharedOffer.approved_by_jobseeker.approved === 0 || sharedOffer.approved_by_approvers === 0"
+			>
+				<span class="material-icons text-danger fs-18"> cancel </span>
+				<span class="font-weight-bold text-danger">
+					{{ 'talent_acquisition.rejected' | translate }}
+				</span>
+			</div>
+			<div
+				class="d-flex align-items-center"
+				*ngIf="sharedOffer.approved_by_jobseeker.approved === 1 && sharedOffer.approved_by_approvers === 1"
+			>
+				<span class="material-icons text-success" aria-hidden="true"> check_circle </span>
+				<span class="text-success font-weight-bold">{{ 'talent_acquisition.approved' | translate }}</span>
+			</div>
+			<div
+				class="d-flex align-items-center mx-1 text-warning"
+				*ngIf="
+					(sharedOffer.approved_by_jobseeker.approved === 2 || sharedOffer.approved_by_approvers === 2) &&
+					sharedOffer.current_approver !== currentUserId
+				"
+			>
+				<span class="material-icons fs-18"> hourglass_top </span>
+				<span class="font-weight-bold">
+					{{ 'talent_acquisition.pending' | translate }}
+				</span>
+			</div>
+			<div
+				class="d-flex justify-content-end"
+				*ngIf="sharedOffer.current_approver && sharedOffer.current_approver === currentUserId"
+			>
+				<hyr-button
+					type="button"
+					classes="btn-outline-danger mr-3"
+					label="talent_acquisition.reject"
+					(clicked)="showRejectOfferModal(sharedOffer._id)"
 				>
-					<span class="material-icons text-danger fs-18"> cancel </span>
-					<span class="font-weight-bold text-danger">
-						{{ 'talent_acquisition.rejected' | translate }}
-					</span>
-				</div>
-				<div
-					class="d-flex align-items-center"
-					*ngIf="sharedOffer.approved_by_jobseeker.approved === 1 && sharedOffer.approved_by_approvers === 1"
+				</hyr-button>
+				<hyr-button
+					type="button"
+					classes="btn-outline-success mr-3"
+					label="talent_acquisition.approve"
+					(clicked)="acceptOffer(sharedOffer._id)"
 				>
-					<span class="material-icons text-success" aria-hidden="true"> check_circle </span>
-					<span class="text-success font-weight-bold">{{ 'talent_acquisition.approved' | translate }}</span>
-				</div>
-				<div
-					class="d-flex align-items-center mx-1 text-warning"
-					*ngIf="
-						(sharedOffer.approved_by_jobseeker.approved === 2 || sharedOffer.approved_by_approvers === 2) &&
-						sharedOffer.current_approver !== currentUserId
-					"
-				>
-					<span class="material-icons fs-18"> hourglass_top </span>
-					<span class="font-weight-bold">
-						{{ 'talent_acquisition.pending' | translate }}
-					</span>
-				</div>
-				<div
-					class="d-flex justify-content-end"
-					*ngIf="sharedOffer.current_approver && sharedOffer.current_approver === currentUserId"
-				>
-					<hyr-button
-						type="button"
-						classes="btn-outline-danger mr-3"
-						label="talent_acquisition.reject"
-						(clicked)="showRejectOfferModal(sharedOffer._id)"
-					>
-					</hyr-button>
-					<hyr-button
-						type="button"
-						classes="btn-outline-success mr-3"
-						label="talent_acquisition.approve"
-						(clicked)="acceptOffer(sharedOffer._id)"
-					>
-					</hyr-button>
-				</div>
+				</hyr-button>
 			</div>
 		</div>
 	</div>
@@ -80,7 +77,9 @@
 		></hyr-reject-offer-modal>
 	</ng-template>
 </div>
-<div class="no-results-msg" *ngIf="!sharedOffersList || !sharedOffersList.length">
-	<span class="material-icons fs-60"> description </span>
-	<p>{{ 'talent_acquisition.no_shared_Offers' | translate }}</p>
-</div>
+
+<hyr-no-results-found
+	label="talent_acquisition.no_shared_Offers"
+	[icon]="{ size: 'fs-50', name: 'description' }"
+	[noResultsFound]="!sharedOffersList || !sharedOffersList.length"
+></hyr-no-results-found>

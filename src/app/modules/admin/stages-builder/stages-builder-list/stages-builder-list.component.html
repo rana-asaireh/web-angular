@@ -1,0 +1,77 @@
+<div class="w-100 h-100 bg-white">
+	<div class="page-head">
+		<h2 class="fs-20 text-capitalize mb-2 mb-md-0">
+			{{ 'settings.stages_builder.stages_builder' | translate }}
+		</h2>
+		<div class="d-flex flex-column flex-md-row form-control-md">
+			<hyr-search-bar
+				class="mr-1"
+				(formSubmitted)="submitSearch($event)"
+				[filter]="selectedFilter"
+				[hideFilter]="true"
+			></hyr-search-bar>
+			<hyr-button
+				type="button"
+				classes="btn-primary"
+				label="settings.stages_builder.create_new"
+				(click)="createNew()"
+				*ngIf="canCreate"
+			>
+			</hyr-button>
+		</div>
+	</div>
+	<div class="p-4" *ngIf="list && list.docs && list.docs.length">
+		<div class="row justify-content-between">
+			<div class="col-12 col-lg-6">
+				<div
+					class="flex-column align-items-start row dnd-list"
+					[dndDropzone]
+					[dndHorizontal]="false"
+					dndEffectAllowed="move"
+					(dndDrop)="onDrop($event, list.docs)"
+				>
+					<div dndPlaceholderRef class="list-dnd-placeholder bg-body w-100"></div>
+
+					<div
+						*ngFor="let item of list.docs; index as i"
+						dndEffectAllowed="move"
+						[dndDraggable]="item"
+						[dndDisableIf]="item.fixed"
+						(dndStart)="onDragStart(item)"
+						(dndMoved)="onDragMoved(item, list.docs)"
+						class="d-flex align-items-center w-100"
+					>
+						<span class="mx-2">{{ i + 1 }}</span>
+						<hyr-list-card
+							class="d-flex flex-grow-1"
+							[label]="item.name"
+							[id]="item._id"
+							[canDelete]="!item.fixed"
+							[canReorder]="!item.fixed && !item.deleted"
+							[canEdit]="item && canUpdate && !item.deleted"
+							(delete)="onDelete(item)"
+							(edit)="onEdit(item)"
+						></hyr-list-card>
+					</div>
+				</div>
+			</div>
+			<div class="col-12 col-lg-3 drag-tip d-flex flex-column justify-content-center align-items-center">
+				<div class="w-100 d-flex justify-content-center align-items-center">
+					<span class="material-icons p-2 bg-white cursor-move"> drag_indicator </span>
+				</div>
+				<span class="text-headings">
+					{{ 'settings.stages_builder.drag_tip' | translate }}
+				</span>
+			</div>
+		</div>
+		<hyr-pagination
+			*ngIf="list.docs && list.totalDocs"
+			(valueChange)="changePage($event)"
+			[page]="pagination.page"
+			[collectionSize]="pagination.collectionSize"
+			[pageSize]="pagination.pageSize"
+			class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
+			[maxSize]="5"
+		></hyr-pagination>
+	</div>
+</div>

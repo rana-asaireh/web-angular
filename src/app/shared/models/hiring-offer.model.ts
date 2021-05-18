@@ -1,3 +1,5 @@
+import { WithFullName } from './with-full-name.model';
+
 export interface ApprovedByJobseeker {
 	approved: number;
 	reason?: string;
@@ -17,7 +19,7 @@ export interface Approver {
 	shared_at: Date;
 }
 
-export interface ApproversData {
+export interface ApproversData extends WithFullName {
 	_id: string;
 	first_name: string;
 	middle_name: string;

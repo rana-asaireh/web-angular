@@ -1,15 +1,15 @@
 <div class="row fs-14" *ngIf="field">
 	<div class="col-4 d-flex flex-column">
-		<span class="font-weight-bold">{{ field.university_or_school.job_seeker }}</span>
-		<span class="text-body-color">{{ field.educational_qualification.job_seeker }}</span>
-		<span class="text-body-color">{{ field.university_or_school.job_seeker }}</span>
+		<span class="font-weight-bold">{{ field?.university_or_school?.job_seeker }}</span>
+		<span class="text-body-color">{{ field?.educational_qualification?.job_seeker }}</span>
+		<span class="text-body-color">{{ field?.field_of_study?.job_seeker }}</span>
 	</div>
 	<div class="col-4 d-flex flex-column">
-		<span class="text-body-color">{{ field.city.job_seeker }}, {{ field.country.job_seeker }}</span>
+		<span class="text-body-color">{{ field?.city?.job_seeker }}, {{ field?.country?.job_seeker }}</span>
 		<span class="text-body-color"
-			>{{ field.start_date | date: 'mediumDate' }} {{ field.currently_studying ? '' : ' - ' }}
-			{{ field.currently_studying ? '' : (field.end_date | date: 'mediumDate') }}
-			(<span *ngFor="let sec of field | period: (field.currently_studying ? true : false)">
+			>{{ field?.start_date | date: 'mediumDate' }} {{ field?.currently_studying ? '' : ' - ' }}
+			{{ field?.currently_studying ? '' : (field?.end_date | date: 'mediumDate') }}
+			(<span *ngFor="let sec of field | period: (field?.currently_studying ? true : false)">
 				{{ sec | translate }} </span
 			>)
 		</span>

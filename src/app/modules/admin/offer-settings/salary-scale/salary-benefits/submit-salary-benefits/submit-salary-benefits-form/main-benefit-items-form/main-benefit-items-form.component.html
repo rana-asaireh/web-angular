@@ -11,9 +11,7 @@
 		>
 		</hyr-button>
 	</div>
-	<h5 class="text-warning fs-16 my-3" *ngIf="showPercentageTotalWarningMessage">
-		{{ 'settings.offer_settings.total_main_percentage_should_equal_100' | translate }}
-	</h5>
+
 	<ul ngbNav #nav="ngbNav" [(activeId)]="activeTab" class="nav-tabs mb-4 border-bottom">
 		<li
 			ngbNavItem
@@ -31,6 +29,10 @@
 						let index = index
 					"
 				>
+					<h5 class="text-warning fs-16 my-3" *ngIf="showPercentageTotalWarningMessage && index === 0">
+						{{ 'settings.offer_settings.total_main_percentage_should_equal_100' | translate }}
+					</h5>
+
 					<hyr-main-benefit-item-form
 						[mainBenefits]="mainBenefits"
 						[mainBenefitFormGroup]="benefitsToShowFormGroup(index, salaryBenefitsTypes[benefitTypeTab])"

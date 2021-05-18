@@ -21,6 +21,12 @@
 				jobItem.current_stage.stage.name
 			}}</label>
 			<hyr-button
+				*ngIf="
+					isStage(stageActions.TEST) ||
+					isStage(stageActions.INTERVIEW) ||
+					isStage(stageActions.CHECKLIST_WITH_UPLOAD) ||
+					isStage(stageActions.OFFER_CYCLE)
+				"
 				[label]="isCollapsed ? 'job_seeker.view_employer_feedback' : 'job_seeker.hide_employer_feedback'"
 				classes="fs-14 btn-primary"
 				(click)="collapse.toggle()"

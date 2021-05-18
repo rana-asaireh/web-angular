@@ -68,7 +68,6 @@ export class OfferActionFormComponent implements OnInit {
 	}
 
 	offerShared($event: any): void {
-		console.log($event);
 		this.applicationDetailService.shareOfferLetter($event).subscribe(() => {
 			this.getApplicationOffers();
 			this.toastService.show(this.translationService.instant('talent_acquisition.offer_shared_with_approver'), {

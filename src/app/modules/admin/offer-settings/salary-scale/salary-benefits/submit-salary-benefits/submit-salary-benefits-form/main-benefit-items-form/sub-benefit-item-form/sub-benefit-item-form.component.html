@@ -1,4 +1,7 @@
 <div class="d-flex flex-column">
+	<h5 class="text-warning fs-16 my-3" *ngIf="showSubPercentageTotalWarningMessage">
+		{{ 'settings.offer_settings.total_sub_percentage_should_be_less_than_100' | translate }}
+	</h5>
 	<div class="d-flex mb-2 bg-body py-3 col-md-5" *ngFor="let subBenefit of subBenefits.controls; let index = index">
 		<div class="col-md-6 col-lg-4">
 			<hyr-form-input [controlName]="'name'" [input]="name" [form]="subBenefitFormGroup(index)"></hyr-form-input>
@@ -8,6 +11,7 @@
 				[controlName]="'percentage'"
 				[input]="percentage"
 				[form]="subBenefitFormGroup(index)"
+				(textBoxUpdated)="percentageUpdated()"
 			></hyr-form-input>
 		</div>
 		<div class="mt-4 pt-2">

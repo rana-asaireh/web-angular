@@ -20,7 +20,19 @@ const routes: Routes = [
 		component: AdminLayoutComponent,
 		canActivate: [AuthenticatedGuard, IsAdminGuard],
 		children: [
-			{ path: '', loadChildren: () => import('./modules/admin/admin.module').then(m => m.AdminModule) },
+			{
+				path: 'users',
+				loadChildren: () => import('./modules/admin/users/users.module').then(m => m.UsersModule),
+			},
+			{
+				path: 'roles',
+				loadChildren: () => import('./modules/admin/roles/roles.module').then(m => m.RolesModule),
+			},
+			{
+				path: 'dropdown-values',
+				loadChildren: () =>
+					import('./modules/admin/dropdown-values/dropdown-values.module').then(m => m.DropdownValuesModule),
+			},
 			{
 				path: 'settings',
 				loadChildren: () => import('./modules/admin/settings/settings.module').then(m => m.SettingsModule),
@@ -44,6 +56,11 @@ const routes: Routes = [
 				path: 'email-templates',
 				loadChildren: () =>
 					import('./modules/admin/email-templates/email-templates.module').then(m => m.EmailTemplatesModule),
+			},
+			{
+				path: 'stages-builder',
+				loadChildren: () =>
+					import('./modules/admin/stages-builder/stages-builder.module').then(m => m.StagesBuilderModule),
 			},
 			{
 				path: 'man-power-plan',
@@ -70,7 +87,7 @@ const routes: Routes = [
 			},
 		],
 	},
-	{ path: '', redirectTo: 'admin/dropdown-values/job-seeker/sectors', pathMatch: 'full' },
+	{ path: '', redirectTo: '/admin/users', pathMatch: 'full' },
 	{ path: '**', component: PageNotFoundLayoutComponent },
 ];
 

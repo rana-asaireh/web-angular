@@ -45,10 +45,10 @@ export class SalaryBenefitsListComponent implements OnInit {
 	}
 
 	getSalaryBenefits(status: string = FilterStatusOptions.ACTIVE): void {
+		this.noResultsFound = false;
 		this.salaryBenefitsService.getSalaryBenefits(status).subscribe((data: any) => {
 			this.setPagination(1, data.totalDocs, data.limit);
 			this.benefitsList = data;
-			console.log(!data.docs.length);
 			if (data.docs.length === 0) {
 				this.noResultsFound = true;
 			}
@@ -88,9 +88,11 @@ export class SalaryBenefitsListComponent implements OnInit {
 		modal.result
 			.then(result => {
 				if (result) {
-					this.salaryBenefitsService.deleteSalaryBenefits(benefit).subscribe((data: any) => {
-						console.log(data);
+					this.salaryBenefitsService.deleteSalaryBenefits(benefit).subscribe(() => {
 						this.benefitsList.docs.splice(index, 1);
+						this.getSalaryBenefits(
+							benefit.deleted ? FilterStatusOptions.DELETED : FilterStatusOptions.ACTIVE,
+						);
 					});
 				}
 			})

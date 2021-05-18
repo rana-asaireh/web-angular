@@ -8,6 +8,7 @@ import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { downloadFile } from '@shared/utilities/download-file';
 import { FilesService } from '@shared/services/files.service';
 import { Applicant } from '@shared/models/applicant';
+import { SharedOffersModel } from '@shared/models/shared-offers.model';
 
 @Component({
 	selector: 'hyr-my-job-offer-stage',
@@ -25,7 +26,7 @@ export class MyJobOfferStageComponent implements OnInit {
 
 	@Input() jobItem!: Applicant;
 	@ViewChild('rejectOfferModal') rejectOfferModal: any;
-	sharedOffersList: any;
+	sharedOffersList!: SharedOffersModel[];
 	isOfferActionButtonShown = true;
 	ngOnInit(): void {}
 

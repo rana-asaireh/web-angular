@@ -79,7 +79,6 @@ export class CountriesAndCitiesComponent implements OnInit {
 		this.canCreateUniversity = this.currentUserService.hasPermission(ADMIN_ROLES.UNIVERSITIES_CREATE);
 		this.canUpdateUniversity = this.currentUserService.hasPermission(ADMIN_ROLES.UNIVERSITIES_UPDATE);
 		this.canDeleteUniversity = this.currentUserService.hasPermission(ADMIN_ROLES.UNIVERSITIES_DELETE);
-		console.log(this.canCreateCountry);
 	}
 
 	loadCountries(): void {

@@ -7,13 +7,12 @@
 					<span class="fs-12">
 						{{ 'talent_acquisition.requested_at' | translate }}
 						<span>
-							{{ activeOffer.createdAt | date: 'd MMM, y' }}
-							{{ activeOffer.createdAt | date: 'shortTime' }}
+							{{ activeOffer.createdAt | date: 'd MMM, y h:mm a' }}
 						</span>
 					</span>
 					<span class="d-flex flex-md-nowrap fs-12"
 						>{{ 'talent_acquisition.created_by' | translate }}:
-						{{ activeOffer.created_by.first_name + ' ' + activeOffer.created_by.last_name }}</span
+						{{ activeOffer.created_by | fullName }}</span
 					>
 				</div>
 			</div>

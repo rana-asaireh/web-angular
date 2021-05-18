@@ -11,14 +11,14 @@ import { FilesService } from '@shared/services/files.service';
 	styleUrls: ['./offers-list-history.component.scss'],
 })
 export class OffersListHistoryComponent implements OnInit {
+	@Input() applicationId!: string;
+	offersList!: HiringOfferModel[];
+
 	constructor(
 		public modalService: NgbModal,
 		private applicationDetailService: ApplicationDetailService,
 		private filesService: FilesService,
 	) {}
-
-	@Input() applicationId!: string;
-	offersList!: HiringOfferModel[];
 
 	ngOnInit(): void {
 		this.getOffersList();

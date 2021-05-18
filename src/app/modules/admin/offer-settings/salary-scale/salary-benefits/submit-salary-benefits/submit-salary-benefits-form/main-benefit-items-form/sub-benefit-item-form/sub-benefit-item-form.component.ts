@@ -20,6 +20,8 @@ export class SubBenefitItemFormComponent implements OnInit {
 	) {}
 
 	@Input() mainBenefit: FormGroup = new FormGroup({});
+	subPercentageTotal = 0;
+	showSubPercentageTotalWarningMessage = false;
 	name: InputBase<string> = new TextBox({
 		key: 'name',
 		label: 'settings.offer_settings.name_of_sub_benefit',
@@ -71,5 +73,26 @@ export class SubBenefitItemFormComponent implements OnInit {
 			})
 			.catch(() => {})
 			.finally();
+	}
+
+	validateSubPercentageTotal(): void {
+		// show warning message if total percentages not equal 100
+		this.showSubPercentageTotalWarningMessage = this.subPercentageTotal > 100;
+	}
+
+	getSubPercentageTotal(): void {
+		this.subPercentageTotal = 0;
+
+		// get percentage inputs total
+		this.subBenefits.controls.forEach((weight: any) => {
+			if (weight?.controls?.percentage?.value) {
+				this.subPercentageTotal += Number(weight?.controls?.percentage?.value);
+			}
+		});
+	}
+
+	percentageUpdated(): void {
+		this.getSubPercentageTotal();
+		this.validateSubPercentageTotal();
 	}
 }

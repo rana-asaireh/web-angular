@@ -260,6 +260,12 @@ export class LeftNavService {
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.EMAIL_TEMPLATES_LIST),
 					},
 					{
+						title: 'Stages Builder',
+						link: '/admin/stages-builder',
+						// stages list is public as its used in job seeker area, the delete and update is handled inside the list and the forms
+						hasPermission: true,
+					},
+					{
 						title: 'Logo and Theme',
 						link: '/admin/settings/theme',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.THEME_SETTINGS_LIST),

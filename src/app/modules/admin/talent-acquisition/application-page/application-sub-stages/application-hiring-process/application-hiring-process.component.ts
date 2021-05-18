@@ -3,18 +3,19 @@ import { FormGroup } from '@angular/forms';
 import { NgbModal, NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { ACTIONS, FIXED_ROLES, INTERVIEW_TIME_TYPE, TOAST_DEFAULT_DELAY } from '@shared/constants';
-import { Action, Applicant, CurrentStage } from '@shared/models/applicant';
+import { STAGE_ACTIONS, FIXED_ROLES, INTERVIEW_TIME_TYPE, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { Applicant, CurrentStage } from '@shared/models/applicant';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
-import { Stage } from '@shared/models/stage.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { hoursMinutesSeconds, yearMonthDay } from '@shared/utilities/dates';
 import { Observable } from 'rxjs';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
-import { SelectedDates } from './interview-action-from/interview-action-from.component';
+import { SelectedDates } from './interview-action-form/interview-action-form.component';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
+import { EvaluationResult } from '@shared/models/evaluation-results.model';
+import { Stage, StageAction } from '@shared/models/stages.model';
 
 @Component({
 	selector: 'hyr-application-hiring-process',
@@ -27,13 +28,14 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	@Input() stages: Stage[] = [];
 	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
 	nextStage: Stage | null = null;
-	ACTIONS = ACTIONS;
+	ACTIONS = STAGE_ACTIONS;
 	currentStage!: Stage;
 	interviewsList: InterviewGETModel[] = [];
 	interviewActionFromEditMode = false;
 	interviewFormSubmitted = false;
 	interviewForm: FormGroup = new FormGroup({});
 	selectedDates: SelectedDates = {};
+	evaluationResults: EvaluationResult[] = [];
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -72,6 +74,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					// here we need to load interviews list
 					this.loadInterviews(this.application).subscribe((interviews: any) => {
 						this.interviewsList = interviews;
+						if (this.interviewsList.length) {
+							this.loadEvaluationResults(this.interviewsList[this.interviewsList.length - 1]._id);
+						}
 					});
 				}
 			}
@@ -80,6 +85,12 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 	loadInterviews(application: Applicant): Observable<InterviewGETModel> {
 		return this.talentAcquisitionService.getInterviews([], application._id);
+	}
+
+	loadEvaluationResults(interviewId: string): void {
+		this.talentAcquisitionService.getEvaluationResults(interviewId).subscribe(data => {
+			this.evaluationResults = data;
+		});
 	}
 
 	moveToUnsuccessful(): void {
@@ -139,22 +150,23 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	isActionVisible(action: string, currentStage: CurrentStage): boolean {
 		// TODO: do not depend on fixed_name
 		if (
-			!!currentStage?.stage?.actions?.find((act: Action) => act.name === action) ||
+			!!currentStage?.stage?.actions?.find((act: StageAction) => act.name === action) ||
 			currentStage.stage.fixed_name?.toLowerCase() === action.toLowerCase()
 		) {
 			return (
 				this.isCurrentUseAJobPostRecruiter() ||
-				(action === ACTIONS.SHARED && this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key))
+				(action === STAGE_ACTIONS.SHARED &&
+					this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key))
 			);
 		}
 		return false;
 	}
 
-	isMoveToInterviewVisible(nextStageActions?: Action[]): boolean {
+	isMoveToInterviewVisible(nextStageActions?: StageAction[]): boolean {
 		// this should check for interview action in the next stage, if so show it here
 		return (
 			this.isCurrentUseAJobPostRecruiter() &&
-			!!(nextStageActions || []).find((action: Action) => action.name === ACTIONS.INTERVIEW)
+			!!(nextStageActions || []).find((action: StageAction) => action.name === STAGE_ACTIONS.INTERVIEW)
 		);
 	}
 
@@ -172,7 +184,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		const currentStage = this.stages.find(stage => stage._id === this.application.current_stage.stage?._id);
 		return (
 			!!currentStage?.actions?.find(action => {
-				return action.name === ACTIONS.INTERVIEW;
+				return action.name === STAGE_ACTIONS.INTERVIEW;
 			}) && this.isCurrentUseAJobPostRecruiter()
 		);
 	}
@@ -277,7 +289,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			this.currentUserService.isSuperAdmin() ||
 			// if there is no recruiters, allow any one
 			!this.jobPost.basic_details.recruiters.length ||
-			(this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.name) &&
+			(this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) &&
 				!!this.jobPost.basic_details.recruiters.find(
 					recruiter => recruiter._id === this.currentUserService.getUserData().user._id,
 				))
@@ -288,11 +300,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		const lastInterview = this.interviewsList[this.interviewsList.length - 1];
 		if (!this.interviewsList.length) {
 			return true;
-		} else if (
-			this.interviewsList &&
-			lastInterview.interview.details.response &&
-			!lastInterview.interview.details.response.accepted
-		) {
+		} else if (this.interviewsList && lastInterview.details.response && !lastInterview.details.response.accepted) {
 			return true;
 		}
 		return false;

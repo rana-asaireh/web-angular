@@ -69,17 +69,17 @@ export class ApplicationDetailService {
 					 * approved = 0 => rejected
 					 * */
 
-					// till the backend fix this , need to get approved value from approver and add it to matched Approver
+					// TODO:: till the backend fix this , need to get approved value from approver and add it to matched Approver
 					data.forEach((offer: HiringOfferModel) => {
-						offer.Approvers.map((approverToformat: ApproversData) => {
+						offer.Approvers.map((approverToFormat: ApproversData) => {
 							const matchedApprover = offer.approvers.find((approver: Approver) => {
-								return approver.approver === approverToformat._id;
+								return approver.approver === approverToFormat._id;
 							});
 
 							if (matchedApprover) {
-								approverToformat.approved = matchedApprover.approved;
-								approverToformat.reason = matchedApprover.reason;
-								approverToformat.shared_at = matchedApprover.shared_at;
+								approverToFormat.approved = matchedApprover.approved;
+								approverToFormat.reason = matchedApprover.reason;
+								approverToFormat.shared_at = matchedApprover.shared_at;
 							}
 						});
 
