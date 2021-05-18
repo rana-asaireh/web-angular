@@ -29,21 +29,21 @@ export class SharedActionComponent implements OnInit {
 		private translateService: TranslateService,
 	) {}
 
-	ngOnInit(): void {
-		console.log(this.application);
-	}
+	ngOnInit(): void {}
 	getHiringManagerString(jobPost: JobPostGETModel): string {
-		return jobPost.basic_details.hiring_managers
-			.map(hiringManager => this.fullNamePipe.transform(hiringManager.admins[0] as any))
-			.join(', ');
+		const arr: string[] = [];
+		jobPost.basic_details.hiring_managers.forEach(hiringManager =>
+			hiringManager.admins.forEach(admin => arr.push(this.fullNamePipe.transform(admin as any))),
+		);
+		return arr.join(', ');
 	}
 
 	isCurrentUserAHiringManagerAtThisJobPost(): boolean {
 		return (
 			this.currentUserService.isSuperAdmin() ||
 			(this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
-				!!this.jobPost.basic_details.hiring_managers.find(
-					hiringManager => hiringManager.admins[0]?._id === this.currentUserService.getUserData().user._id,
+				!!this.jobPost.basic_details.hiring_managers.find(hiringManager =>
+					hiringManager.admins.find(admin => admin._id === this.currentUserService.getUserData().user._id),
 				))
 		);
 	}
