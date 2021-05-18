@@ -184,18 +184,24 @@ export class StageFormComponent implements OnInit {
 					action: this.form.value.action,
 					order: 3,
 				},
-				categories: this.categories.map(category => {
-					return {
-						name: category.name,
-						project_locations: category.selectedProjectLocations?.map(
-							(projectLocation: any) => projectLocation.key,
-						),
-						candidate_nationalities: category.selectedCandidateNationalities?.map(
-							(nationality: any) => nationality.key,
-						),
-						check_list: category.check_list,
-					};
-				}),
+				categories: this.categories?.length
+					? this.categories.map(category => {
+							const projectLocations = category.selectedProjectLocations?.map(
+								(projectLocation: any) => projectLocation.key,
+							);
+							const candidateNationalities = category.selectedCandidateNationalities?.map(
+								(nationality: any) => nationality.key,
+							);
+							return {
+								name: category.name,
+								project_locations: projectLocations?.length ? projectLocations : undefined,
+								candidate_nationalities: candidateNationalities?.length
+									? candidateNationalities
+									: undefined,
+								check_list: category.check_list,
+							};
+					  })
+					: undefined,
 			};
 			this.creatingNewStage = true;
 			this.stagesBuilderService.createStage(payload).subscribe(
