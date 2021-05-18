@@ -1,6 +1,3 @@
-import { apiPaths } from '@shared/api-paths';
-import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { CheckListItem } from '@shared/models/stages.model';
 import { Injectable } from '@angular/core';
@@ -11,7 +8,7 @@ import { Checkbox } from '@shared/components/form-inputs/components/checkbox/che
 	providedIn: 'root',
 })
 export class ChecklistItemService {
-	constructor(private http: HttpClient) {}
+	constructor() {}
 
 	getItemInput(item: CheckListItem): InputBase {
 		if (item.document) {
@@ -34,12 +31,5 @@ export class ChecklistItemService {
 				hideTopLabel: true,
 			},
 		});
-	}
-
-	updateChecklistItemValue(applicationId: string, params: any): Observable<any> {
-		return this.http.put(
-			apiPaths.admin.talentAcquisition.updateChecklistItem.replace('{id}', applicationId),
-			params,
-		);
 	}
 }

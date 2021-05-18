@@ -21,7 +21,11 @@
 
 				<!-- view document if uploaded and pending if not + accept / reject document + status -->
 				<ng-container class="d-flex" *ngIf="readonlyChecklistItem()">
-					<hyr-button label="talent_acquisition.view" classes="btn-sm mx-1 btn-primary"></hyr-button>
+					<hyr-button
+						label="talent_acquisition.view"
+						classes="btn-sm mx-1 btn-primary"
+						(clicked)="viewFile()"
+					></hyr-button>
 					<!-- rejected action allows lower role to re upload doc -->
 					<hyr-button label="talent_acquisition.reject" classes="btn-sm mx-1 btn-outline-danger"></hyr-button>
 					<hyr-button

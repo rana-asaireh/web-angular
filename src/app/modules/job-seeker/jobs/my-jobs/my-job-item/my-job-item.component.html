@@ -43,15 +43,11 @@
 			[activeStepIndex]="getActiveStageIndex()"
 		></hyr-arrow-stepper>
 		<div *ngIf="isStage(stageActions.CHECKLIST_WITH_UPLOAD)">
-			<div *ngFor="let category of stages[getActiveStageIndex()].categories; let index = index">
-				<hr *ngIf="index" />
-				<div>
-					<h6>{{ category.name }}</h6>
-				</div>
-				<div class="w-100" *ngFor="let item of category.check_list">
-					<hyr-checklist-item [item]="item"></hyr-checklist-item>
-				</div>
-			</div>
+			<hyr-checklist-with-upload-action-form
+				*ngIf="stages[getActiveStageIndex()]"
+				[currentStage]="stages[getActiveStageIndex()]"
+				[applicationId]="jobItem._id"
+			></hyr-checklist-with-upload-action-form>
 		</div>
 		<div #collapse="ngbCollapse" [(ngbCollapse)]="isCollapsed" class="px-4 w-100">
 			<div class="py-3" *ngIf="isStage(stageActions.TEST)">

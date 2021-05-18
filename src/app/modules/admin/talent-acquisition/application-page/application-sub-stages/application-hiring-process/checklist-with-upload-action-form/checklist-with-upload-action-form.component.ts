@@ -1,11 +1,12 @@
+import { Stage } from '@shared/models/stages.model';
+import { ChecklistActionService } from './checklist-action.service';
 import { Component, Input, OnInit } from '@angular/core';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { TalentAcquisitionService } from '../../../../services/talent-acquisition.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { downloadFile } from '@shared/utilities/download-file';
-import { FilesService } from '@shared/services/files.service';
+import { ChecklistResponse } from '@shared/models/checklist.mode';
 
 @Component({
 	selector: 'hyr-checklist-with-upload-action-form',
@@ -18,14 +19,32 @@ export class ChecklistWithUploadFormComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private toastService: ToastService,
 		private translateService: TranslateService,
-		private filesService: FilesService,
+		private checklistActionService: ChecklistActionService,
 	) {}
 
 	@Input() applicationId = '';
-	@Input() currentStage: any;
+	@Input() currentStage!: any;
+	checklistValues!: ChecklistResponse[];
+	loaded = false;
+	stage!: Stage;
+	ngOnInit(): void {
+		this.stage = this.currentStage.stage ? this.currentStage.stage : this.currentStage;
+		this.checklistActionService.getChecklistValues(this.applicationId, this.stage._id).subscribe(
+			(response: ChecklistResponse[]) => {
+				this.checklistValues = response;
+			},
+			() => {},
+			() => {
+				this.loaded = true;
+			},
+		);
+	}
 
-	ngOnInit(): void {}
+	getChecklistValueByCategory(categoryId: string): ChecklistResponse[] {
+		return this.checklistValues.filter((item: ChecklistResponse) => item.category._id === categoryId);
+	}
 
+	// TODO: to be removed
 	submitActionOnItem(item: any, actionName: string): void {
 		this.talentAcquisitionService
 			.checklistWithDocumentAction({
@@ -54,11 +73,5 @@ export class ChecklistWithUploadFormComponent implements OnInit {
 				},
 				() => {},
 			);
-	}
-
-	viewFile(fileName: string): void {
-		this.filesService.getFile(fileName).subscribe(res => {
-			downloadFile(fileName, res);
-		});
 	}
 }
