@@ -1,7 +1,9 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
-import { JobPost } from '@shared/models/job-post.model';
+import { FIXED_ROLES, JOB_POST_ITEM_ACTIONS } from '@shared/constants';
+import { JobPost, JobPostGETModel } from '@shared/models/job-post.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 
@@ -9,7 +11,74 @@ import { map } from 'rxjs/operators';
 	providedIn: 'root',
 })
 export class JobPostListService {
-	constructor(private http: HttpClient) {}
+	allJobPostActions = [
+		{ key: JOB_POST_ITEM_ACTIONS.CREATE_JOB, roles: [FIXED_ROLES.hiring_manager.key] },
+		{
+			key: JOB_POST_ITEM_ACTIONS.REQUEST_JOB,
+			label: 'man_power_plan.request_job',
+			roles: [FIXED_ROLES.hiring_manager.key],
+			confirmationLabel: 'man_power_plan.request_job_post_confirmation',
+		},
+		{
+			key: JOB_POST_ITEM_ACTIONS.RE_REQUEST_JOB,
+			label: 'man_power_plan.request_again',
+			roles: [FIXED_ROLES.hiring_manager.key],
+			confirmationLabel: 'man_power_plan.re_request_job_post_confirmation',
+		},
+		{ key: JOB_POST_ITEM_ACTIONS.DELETE_JOB, roles: [FIXED_ROLES.hiring_manager.key] },
+		{ key: JOB_POST_ITEM_ACTIONS.MODIFY_JOB, roles: [FIXED_ROLES.hiring_manager.key] },
+		{
+			key: JOB_POST_ITEM_ACTIONS.DETAILS,
+			label: 'man_power_plan.details',
+			roles: [FIXED_ROLES.hiring_manager.key],
+			icon: 'visibility',
+		},
+		{
+			key: JOB_POST_ITEM_ACTIONS.PUT_ON_HOLD,
+			label: 'man_power_plan.put_on_hold',
+			roles: [FIXED_ROLES.hiring_manager.key],
+			confirmationLabel: 'man_power_plan.put_on_hold_job_post_confirmation',
+			icon: 'block',
+		},
+		{
+			key: JOB_POST_ITEM_ACTIONS.CANCEL_JOB,
+			label: 'man_power_plan.cancel_job',
+			roles: [FIXED_ROLES.hiring_manager.key],
+			confirmationLabel: 'man_power_plan.cancel_job_post_confirmation',
+			icon: 'remove',
+		},
+		{
+			key: JOB_POST_ITEM_ACTIONS.CLOSE_JOB,
+			label: 'man_power_plan.close_job',
+			roles: [FIXED_ROLES.hiring_manager.key],
+			confirmationLabel: 'man_power_plan.close_job_post_confirmation',
+			icon: 'close',
+		},
+		{
+			key: JOB_POST_ITEM_ACTIONS.RE_OPEN_JOB,
+			label: 'man_power_plan.open_job',
+			roles: [FIXED_ROLES.hiring_manager.key],
+			confirmationLabel: 'man_power_plan.open_job_post_confirmation',
+		},
+		{
+			key: JOB_POST_ITEM_ACTIONS.PUBLISH_JOB,
+			label: 'man_power_plan.publish_job',
+			roles: [FIXED_ROLES.recruiter.key],
+			confirmationLabel: 'man_power_plan.publish_job_post_confirmation',
+		},
+	];
+
+	receivedJobActionsArr = [
+		{
+			key: JOB_POST_ITEM_ACTIONS.APPROVE_JOB,
+			label: 'man_power_plan.approve_job',
+			roles: [],
+			confirmationLabel: 'man_power_plan.approve_job_post_confirmation',
+		},
+		{ key: JOB_POST_ITEM_ACTIONS.REJECT_JOB, label: 'man_power_plan.reject_job', roles: [] },
+	];
+
+	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {}
 
 	createWithBasicDetails(data: JobPost): Observable<any> {
 		return this.http.post(`${apiPaths.admin.jobPosting.createWithBasicDetails}`, data);
@@ -85,5 +154,99 @@ export class JobPostListService {
 				return data;
 			}),
 		);
+	}
+
+	getActionsBasedOnRole(): any[] {
+		if (this.currentUserService.isSuperAdmin()) {
+			return this.allJobPostActions;
+		}
+		const roles = this.currentUserService.getUserRoles();
+		return this.allJobPostActions.filter(action => {
+			return roles.find(role => {
+				return action.roles.indexOf(role) > -1;
+			});
+		});
+	}
+
+	filterActionsBasedOnJobPostStatus(status: string): any[] {
+		const actionsBasedOnRole = this.getActionsBasedOnRole();
+		if (status === 'Requested - Pending') {
+			// cancel, put on hold, details
+			return actionsBasedOnRole.filter(action => {
+				return action.key === 'cancel_job' || action.key === 'put_on_hold' || action.key === 'details';
+			});
+		} else if (status === 'Requested - Approved') {
+			// publish, cancel, put on hold, details
+			return actionsBasedOnRole.filter(action => {
+				return (
+					action.key === 'publish_job' ||
+					action.key === 'cancel_job' ||
+					action.key === 'put_on_hold' ||
+					action.key === 'details'
+				);
+			});
+		} else if (status === 'Requested - Rejected') {
+			// details, cancel, put on hold, request again
+			return actionsBasedOnRole.filter(action => {
+				return (
+					action.key === 'details' ||
+					action.key === 'cancel_job' ||
+					action.key === 'put_on_hold' ||
+					action.key === 're_request_job'
+				);
+			});
+		} else if (status === 'Requested - On Hold') {
+			// request, cancel, details
+			return actionsBasedOnRole.filter(action => {
+				return action.key === 'request_job' || action.key === 'cancel_job' || action.key === 'details';
+			});
+		} else if (status === 'Requested - Cancelled') {
+			// details
+			return actionsBasedOnRole.filter(action => {
+				return action.key === 'details';
+			});
+		} else if (status === 'Published - Active') {
+			// close, cancel, put on hold, details
+			return actionsBasedOnRole.filter(action => {
+				return (
+					action.key === 'close_job' ||
+					action.key === 'cancel_job' ||
+					action.key === 'put_on_hold' ||
+					action.key === 'details'
+				);
+			});
+		} else if (status === 'Published - Expired') {
+			// close, cancel, open, details
+			return actionsBasedOnRole.filter(action => {
+				return action.key === 'cancel_job' || action.key === 're_open_job' || action.key === 'details';
+			});
+		} else if (status === 'Published - On Hold') {
+			// cancel, open, details
+			return actionsBasedOnRole.filter(action => {
+				return action.key === 'cancel_job' || action.key === 're_open_job' || action.key === 'details';
+			});
+		} else if (status === 'Published - Cancelled') {
+			// details
+			return actionsBasedOnRole.filter(action => {
+				return action.key === 'details';
+			});
+		} else {
+			// request
+			return actionsBasedOnRole.filter(action => {
+				return action.key === 'request_job';
+			});
+		}
+	}
+
+	getReceivedJobActions(jobPost: JobPostGETModel): any[] {
+		// here we need to check if the current user is approver on job post else we should not show him approve/reject actions
+		if (
+			jobPost.basic_details.approvers.some(approver => {
+				return approver.admins[0]._id === this.currentUserService.getUserData().user._id;
+			})
+		) {
+			return this.receivedJobActionsArr;
+		}
+		return [];
 	}
 }
