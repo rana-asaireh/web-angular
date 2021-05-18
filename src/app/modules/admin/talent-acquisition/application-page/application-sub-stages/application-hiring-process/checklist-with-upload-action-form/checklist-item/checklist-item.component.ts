@@ -1,11 +1,14 @@
+import { ActionCategory } from './../../../../../../../../shared/models/stages.model';
 import { ChecklistItemService } from './checklist-item.service';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Component, OnInit, Input } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { CheckListItem } from '@shared/models/stages.model';
+import { CheckListItem, Stage } from '@shared/models/stages.model';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { FIXED_ROLES } from '@shared/constants';
+import { FIXED_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { TranslateService } from '@ngx-translate/core';
+import { ToastService } from '@shared/services/toast/toast.service';
 
 @Component({
 	selector: 'hyr-checklist-item',
@@ -14,12 +17,18 @@ import { FIXED_ROLES } from '@shared/constants';
 })
 export class ChecklistItemComponent implements OnInit {
 	@Input() item!: CheckListItem;
+	@Input() currentStage!: Stage;
+	@Input() currentCategory!: ActionCategory;
+	@Input() applicationId = '';
+
 	formGroup: FormGroup = new FormGroup({});
 	inputField!: InputBase;
 	constructor(
 		private checklistItemService: ChecklistItemService,
 		private inputsGeneratorService: InputsGeneratorService,
 		private currentUserService: CurrentUserService,
+		private toastService: ToastService,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -32,7 +41,27 @@ export class ChecklistItemComponent implements OnInit {
 
 	checkboxUpdated(event: any): void {
 		// TODO: integrate with BE
-		console.log(event);
+		const updateChecklistItemPayload = {
+			stage_id: this.currentStage._id,
+			category_id: this.currentCategory._id,
+			checklist_id: this.item._id,
+			checked: false,
+			file: '',
+		};
+
+		if (this.item.document) {
+			updateChecklistItemPayload.file = event?.uploadResponse?.file_key || '';
+		} else {
+			updateChecklistItemPayload.checked = event?.control?.value || false;
+		}
+		this.checklistItemService
+			.updateChecklistItemValue(this.applicationId, updateChecklistItemPayload)
+			.subscribe(() => {
+				this.toastService.show(this.translateService.instant('talent_acquisition.action_done_successfully'), {
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+			});
 	}
 
 	readonlyChecklistItem(): boolean {
@@ -70,7 +99,7 @@ export class ChecklistItemComponent implements OnInit {
 		return false;
 	}
 
-	showUploadFileDialog(): void {
-		document.getElementById('dropzoneTemplate')?.click();
+	showUploadFileDialog($event: any): void {
+		$event.target.closest('hyr-checklist-item').querySelector('#dropzoneTemplate').click();
 	}
 }

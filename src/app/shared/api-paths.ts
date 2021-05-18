@@ -235,6 +235,8 @@ export const apiPaths = {
 			sharedOffersList: `${environment.apiPath}/job-offer/approver-job-offers`,
 			offerActionForApprovers: `${environment.apiPath}/job-offer/{id}/approver-action`,
 			offerActionForSeeker: `${environment.apiPath}/job-offer/{id}/candidate-action`,
+			updateChecklistItem: `${environment.apiPath}/job-applications/{id}/checklist`,
+			getChecklistItems: `${environment.apiPath}/job-applications/{application_id}/checklist/{stage_id}`,
 		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,

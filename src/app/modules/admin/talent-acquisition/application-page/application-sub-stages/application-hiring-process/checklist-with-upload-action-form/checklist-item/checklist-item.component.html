@@ -16,7 +16,7 @@
 					*ngIf="!readonlyChecklistItem()"
 					label="upload"
 					classes="btn-sm mx-1 btn-primary"
-					(clicked)="showUploadFileDialog()"
+					(clicked)="showUploadFileDialog($event)"
 				></hyr-button>
 
 				<!-- view document if uploaded and pending if not + accept / reject document + status -->

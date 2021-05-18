@@ -9,6 +9,11 @@
 		*ngFor="let item of category.check_list; let itemsIndex = index"
 	>
 		<!-- Checklist item -->
-		<hyr-checklist-item [item]="item"></hyr-checklist-item>
+		<hyr-checklist-item
+			[item]="item"
+			[currentStage]="currentStage"
+			[currentCategory]="category"
+			[applicationId]="applicationId"
+		></hyr-checklist-item>
 	</div>
 </div>

@@ -4,7 +4,11 @@
 			class="card {{ categoriesIndex ? 'mt-2' : '' }}"
 			*ngFor="let category of currentStage.stage.categories; let categoriesIndex = index"
 		>
-			<hyr-checklist-category [category]="category"></hyr-checklist-category>
+			<hyr-checklist-category
+				[category]="category"
+				[currentStage]="currentStage.stage"
+				[applicationId]="applicationId"
+			></hyr-checklist-category>
 		</div>
 	</div>
 </div>

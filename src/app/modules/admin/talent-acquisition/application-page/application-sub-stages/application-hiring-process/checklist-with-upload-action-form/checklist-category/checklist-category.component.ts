@@ -1,4 +1,4 @@
-import { ActionCategory } from '@shared/models/stages.model';
+import { ActionCategory, Stage } from '@shared/models/stages.model';
 import { Component, Input, OnInit } from '@angular/core';
 
 @Component({
@@ -8,6 +8,8 @@ import { Component, Input, OnInit } from '@angular/core';
 })
 export class ChecklistCategoryComponent implements OnInit {
 	@Input() category!: ActionCategory;
+	@Input() currentStage!: Stage;
+	@Input() applicationId = '';
 
 	constructor() {}
 
