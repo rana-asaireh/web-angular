@@ -1,13 +1,15 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { SalaryBenefitsService } from '../../../service/salary-benefits.service';
-import { FormArray, FormGroup } from '@angular/forms';
+import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { SalaryScaleService } from '../../../../service/salary-scale.service';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { CountriesAndCitiesService } from '../../../../../../dropdown-values/countries-and-cities/countries-and-cities.service';
 import { OrgStructureService } from '../../../../../../org-structure/service/org-structure.service';
+import { BenefitItem } from '@shared/models/job-benefit.model';
+import { removeSpaces } from '@shared/utilities/string';
 
 @Component({
 	selector: 'hyr-benefits-main-inputs',
@@ -25,7 +27,8 @@ export class BenefitsMainInputsComponent implements OnInit {
 
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() action = 'create';
-	@Input() benefitDetails: any;
+	@Input() atLeastOneUnitRequired = false;
+	@Input() benefitDetails!: BenefitItem;
 	salaryScaleLevelInputs: any = [];
 	selectedCountryId = '';
 	offerLettersInput = new Dropdown({
@@ -85,6 +88,7 @@ export class BenefitsMainInputsComponent implements OnInit {
 			isSearchable: true,
 		},
 	});
+	levelSchemas: any = [];
 
 	ngOnInit(): void {
 		this.getSalaryScaleLevels();
@@ -127,6 +131,22 @@ export class BenefitsMainInputsComponent implements OnInit {
 		});
 	}
 
+	getLevelFormInput(level: SalaryScaleLevel): FormControl {
+		const schema = new Dropdown({
+			key: this.getLevelControlName(level),
+			label: level.name,
+			config: {
+				classes: 'w-100',
+			},
+		});
+
+		return this.inputsGenerator.generateFormControl(schema);
+	}
+
+	getLevelControlName(level: SalaryScaleLevel): string {
+		return removeSpaces(level.name) + level.order;
+	}
+
 	generateSalaryScaleLevelsDropDowns(scalesLevelsList: SalaryScaleLevel[]): void {
 		scalesLevelsList.forEach((scaleLevel: SalaryScaleLevel, index: number) => {
 			this.salaryScaleLevels.push(
@@ -136,15 +156,12 @@ export class BenefitsMainInputsComponent implements OnInit {
 			);
 
 			this.salaryBenefitsService.fillDropDownOptions(scaleLevel.units).then((list: any) => {
-				this.salaryScaleLevelInputs.push(
+				this.levelSchemas.push(
 					new Dropdown({
 						key: 'salaryScaleLevel',
 						label: scaleLevel.name,
 						value: this.benefitDetails?.salary_scale_units[index]?._id,
 						placeholder: '',
-						validation: {
-							required: true,
-						},
 						options: list.map((unit: any) => {
 							return {
 								id: index,
@@ -153,10 +170,20 @@ export class BenefitsMainInputsComponent implements OnInit {
 							};
 						}),
 						config: {
-							hideTopLabel: true,
+							readonly: true,
 						},
 					}),
 				);
+
+				this.salaryScaleLevelInputs.push(this.levelSchemas[index]);
+
+				this.validateSalaryScalesLevels();
+			});
+		});
+
+		this.salaryScaleLevels.controls.forEach(level => {
+			level.setValidators(() => {
+				return this.oneUnitRequired();
 			});
 		});
 	}
@@ -278,5 +305,48 @@ export class BenefitsMainInputsComponent implements OnInit {
 		this.mainInfo.controls.city.patchValue([]);
 		this.city.options = [];
 		this.getCountriesList();
+	}
+
+	validateSalaryScalesLevels(): void {
+		for (let index = 0; index < this.salaryScaleLevels.controls.length; index++) {
+			if (this.levelSchemas && this.levelSchemas[index]) {
+				this.levelSchemas[index].config.isReadOnly = false;
+			}
+		}
+
+		// disable all next salary scales if previous one is empty
+		for (let i = 0; i < this.salaryScaleLevels.controls.length; i++) {
+			const level = this.salaryScaleLevels.controls[i];
+
+			if (!level.value.name) {
+				this.disableScaleLevelsInRange(i + 1, this.salaryScaleLevels.controls.length);
+				break;
+			}
+		}
+	}
+
+	// disable all next salary scales if previous one is empty
+	disableScaleLevelsInRange(from: number, to: number): void {
+		for (let index = from; index < to; index++) {
+			if (this.levelSchemas && this.levelSchemas[index]) {
+				this.levelSchemas[index].config.isReadOnly = true;
+			}
+			this.levelGroup(index).setValue({ name: null });
+		}
+	}
+
+	oneUnitRequired(): { [key: string]: any } | null {
+		if (this.salaryScaleLevels.controls?.length) {
+			const someHaveValue = this.salaryScaleLevels.controls.some(level => {
+				return !!level.value.name && !level.value.name.length;
+			});
+
+			if (!someHaveValue) {
+				return {
+					required: true,
+				};
+			}
+		}
+		return null;
 	}
 }

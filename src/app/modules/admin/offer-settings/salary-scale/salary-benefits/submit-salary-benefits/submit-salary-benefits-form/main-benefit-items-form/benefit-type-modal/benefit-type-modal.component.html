@@ -10,13 +10,13 @@
 </div>
 <div class="modal-footer d-flex justify-content-center">
 	<hyr-button
-		(clicked)="closeModal.emit()"
+		(clicked)="activeModal.dismiss()"
 		type="button"
 		classes="btn-outline-primary"
 		label="others.cancel"
 	></hyr-button>
 	<hyr-button
-		(clicked)="confirmSelect.emit(formGroup.value)"
+		(clicked)="confirmSelection(formGroup.value)"
 		type="button"
 		classes="btn-primary"
 		label="others.add"

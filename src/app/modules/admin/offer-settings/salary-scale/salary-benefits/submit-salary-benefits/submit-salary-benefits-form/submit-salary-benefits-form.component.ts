@@ -1,12 +1,13 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
-import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
+import { AbstractControl, FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { SalaryBenefitsService } from '../../service/salary-benefits.service';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { ADMIN_ROLES } from '@shared/constants';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { BenefitItem } from '@shared/models/job-benefit.model';
 
 @Component({
 	selector: 'hyr-submit-salary-benefits-form',
@@ -26,9 +27,10 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 	@Input() action = 'create';
 	@Input() isLoading = false;
 	@Input() benefitId = '';
-	benefitDetails = null;
+	benefitDetails!: BenefitItem;
 	canCreate = false;
 	canUpdate = false;
+	atLeastOneUnitRequired = false;
 	name: InputBase<string> = new TextBox({
 		key: 'name',
 		label: 'settings.offer_settings.name_of_benefit',
@@ -160,11 +162,25 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 		});
 	}
 
+	get salaryScaleLevels(): FormArray {
+		return this.formGroup.get('salaryScaleLevels') as FormArray;
+	}
+
 	onSubmit(): void {
 		this.formGroup.markAllAsTouched();
 		scrollToFirstInvalidControl();
-		if (this.formGroup.valid) {
-			this.formSubmitted.emit(this.formGroup.value);
+
+		// check if at least one unit is selected
+		this.atLeastOneUnitRequired = false;
+		const oneLevelRequired = this.salaryScaleLevels.controls.find((level: AbstractControl) => {
+			return level.value.name;
+		});
+
+		// show error if no level selected
+		if (!oneLevelRequired) {
+			this.atLeastOneUnitRequired = true;
 		}
+
+		this.formSubmitted.emit(this.formGroup.value);
 	}
 }

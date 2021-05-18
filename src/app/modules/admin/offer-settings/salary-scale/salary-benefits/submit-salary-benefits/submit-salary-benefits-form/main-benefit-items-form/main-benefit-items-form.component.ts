@@ -1,12 +1,13 @@
-import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { SALARY_BENEFITS_TYPES } from '@shared/constants';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { BenefitTypeModalComponent } from './benefit-type-modal/benefit-type-modal.component';
 
 @Component({
 	selector: 'hyr-main-benefit-items-form',
@@ -21,17 +22,16 @@ export class MainBenefitItemsFormComponent implements OnInit {
 		public translateService: TranslateService,
 	) {}
 
-	@ViewChild('selectBenefitTypeModal') selectBenefitTypeModal: any;
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() name!: InputBase;
 	@Input() amount!: InputBase;
 	@Input() percentage!: InputBase;
+	benefitTypeModalReference: NgbModalRef | null = null;
 	percentageTotal = 0;
 	showPercentageTotalWarningMessage = false;
 	salaryBenefitsTypes = SALARY_BENEFITS_TYPES;
-	activeTab = '';
 	benefitTypesArray = Object.keys(SALARY_BENEFITS_TYPES);
-
+	activeTab = '';
 	benefitsToShow: any = {
 		free_text: [],
 		amount: [],
@@ -46,10 +46,6 @@ export class MainBenefitItemsFormComponent implements OnInit {
 	get mainBenefits(): FormArray {
 		return this.formGroup.get('mainBenefits') as FormArray;
 	}
-
-	// mainBenefitFormGroup(index: number): FormGroup {
-	//     return this.mainBenefits.controls[index] as FormGroup;
-	// }
 
 	benefitsToShowFormGroup(index: number, type: string): FormGroup {
 		return this.benefitsToShow[type][index] as FormGroup;
@@ -80,7 +76,7 @@ export class MainBenefitItemsFormComponent implements OnInit {
 			return benefit.controls.amount;
 		});
 	}
-	//
+
 	getPercentageBenefits(): any {
 		this.benefitsToShow.percentage = this.mainBenefits.controls.filter((benefit: any) => {
 			return benefit.controls.percentage;
@@ -141,7 +137,6 @@ export class MainBenefitItemsFormComponent implements OnInit {
 				this.getPercentageBenefits();
 				break;
 		}
-		this.closeModal();
 	}
 
 	removeMainBenefit(index: number, benefitTypeTab: string): void {
@@ -167,14 +162,17 @@ export class MainBenefitItemsFormComponent implements OnInit {
 	}
 
 	showSelectBenefitType(): void {
-		this.modalService.open(this.selectBenefitTypeModal, { centered: true }).result.then(
-			() => {},
+		this.benefitTypeModalReference = this.modalService.open(BenefitTypeModalComponent, {
+			size: 'md',
+			centered: true,
+		});
+
+		this.benefitTypeModalReference.result.then(
+			(value: any) => {
+				this.addNewBenefitForm(value.benefitTypes);
+			},
 			() => {},
 		);
-	}
-
-	addNewBenefit($event: any): void {
-		this.addNewBenefitForm($event.benefitTypes);
 	}
 
 	validatePercentageTotal(): void {
@@ -196,10 +194,5 @@ export class MainBenefitItemsFormComponent implements OnInit {
 	percentageUpdated(): void {
 		this.getPercentageTotal();
 		this.validatePercentageTotal();
-	}
-
-	closeModal(): void {
-		// TODO:: SHOULD REFACTOR THIS
-		this.modalService.dismissAll();
 	}
 }

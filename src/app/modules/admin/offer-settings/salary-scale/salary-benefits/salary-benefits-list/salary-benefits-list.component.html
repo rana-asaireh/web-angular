@@ -19,7 +19,7 @@
 		</div>
 	</div>
 	<div class="d-flex flex-column pt-2">
-		<div class="p-3 bg-white primary-border" *ngFor="let benefit of benefitsList; let index = index">
+		<div class="p-3 bg-white primary-border" *ngFor="let benefit of benefitsList.docs; let index = index">
 			<div class="d-flex justify-content-between text-capitalize">
 				<div class="col-md-8">
 					<div class="d-flex w-100">
@@ -57,21 +57,31 @@
 							'settings.offer_settings.benefits' | translate
 						}}</label>
 						<div class="row w-100">
-							<div class="col-md-6 col-lg-3 py-2 mb-2">
-								<label class="font-weight-bold">Basic Salary</label>
-								<span class="text-black px-3">55%</span>
-							</div>
-							<div class="col-md-6 col-lg-3 py-2 mb-2">
-								<label class="font-weight-bold">Housing Allowance</label>
-								<span class="text-black px-3">5%</span>
-							</div>
-							<div class="col-md-6 col-lg-3 py-2 mb-2">
-								<label class="font-weight-bold">Mobile Allowance</label>
-								<span class="text-black px-3">25%</span>
-							</div>
-							<div class="col-md-6 col-lg-3 py-2 mb-2">
-								<label class="font-weight-bold">Medical Allowance</label>
-								<span class="text-black px-3">15%</span>
+							<div
+								class="d-flex flex-column col-md-6 col-lg-3 py-2 mb-2"
+								*ngFor="let jobBenefit of benefit.benefits"
+							>
+								<div class="p-3 bg-body">
+									<label class="font-weight-bold pr-2">{{ jobBenefit.name }}</label>
+									<span class="text-black px-3" *ngIf="jobBenefit.details.amount">
+										:{{ jobBenefit.details.amount }}
+									</span>
+									<span class="text-black px-3" *ngIf="jobBenefit.details.percentage">
+										:{{ jobBenefit.details.percentage }} %
+									</span>
+								</div>
+								<div
+									class="px-3 pb-2 bg-body"
+									*ngIf="jobBenefit.sub_benefits && jobBenefit.sub_benefits.length"
+								>
+									<label class="font-weight-bold">{{
+										'settings.offer_settings.sub_benefits' | translate
+									}}</label>
+									<div class="d-flex" *ngFor="let subBenefits of jobBenefit.sub_benefits">
+										<label class="font-weight-bold pr-2">{{ subBenefits.name }}: </label>
+										<span>{{ subBenefits.percentage }} %</span>
+									</div>
+								</div>
 							</div>
 						</div>
 					</div>
@@ -95,9 +105,9 @@
 			</div>
 		</div>
 	</div>
-	<!--    <hyr-no-results-found [noResultsFound]="noResultsFound"></hyr-no-results-found>-->
+	<hyr-no-results-found [noResultsFound]="noResultsFound"></hyr-no-results-found>
 	<hyr-pagination
-		*ngIf="benefitsList && benefitsList.page"
+		*ngIf="benefitsList && benefitsList.totalPages > 1"
 		(valueChange)="changePage($event)"
 		[page]="pagination.page"
 		[collectionSize]="pagination.collectionSize"

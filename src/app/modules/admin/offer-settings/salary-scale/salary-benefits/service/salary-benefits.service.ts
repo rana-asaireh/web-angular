@@ -4,6 +4,7 @@ import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
 import { FilterStatusOptions } from '@shared/models/user.model';
+import { JobBenefit } from '@shared/models/job-benefit.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -17,10 +18,10 @@ export class SalaryBenefitsService {
 	 * get salary benefits
 	 * @return Observable
 	 */
-	getSalaryBenefits(status: string = FilterStatusOptions.ACTIVE): Observable<any> {
+	getSalaryBenefits(status: string = FilterStatusOptions.ACTIVE): Observable<JobBenefit> {
 		return this.http.get(`${apiPaths.admin.offerSettings.salaryBenefitsList}?status=${status}`).pipe(
 			map((data: any) => {
-				return data;
+				return data as JobBenefit;
 			}),
 		);
 	}
@@ -29,10 +30,10 @@ export class SalaryBenefitsService {
 	 * get salary benefit item
 	 * @return Observable
 	 */
-	getSalaryBenefitItem(id: string): Observable<any> {
+	getSalaryBenefitItem(id: string): Observable<JobBenefit> {
 		return this.http.get(apiPaths.admin.offerSettings.getSalaryBenefit.replace('{id}', id)).pipe(
 			map((data: any) => {
-				return data;
+				return data as JobBenefit;
 			}),
 		);
 	}
@@ -43,9 +44,11 @@ export class SalaryBenefitsService {
 	 */
 	submitSalaryBenefits(salaryBenefitsData: any, benefitId: string = '', action: string = 'create'): Observable<any> {
 		const payload = {
-			salary_scale_units: salaryBenefitsData.salaryScaleLevels.map((level: any) => {
-				return level.name;
-			}),
+			salary_scale_units: salaryBenefitsData.salaryScaleLevels
+				.map((level: any) => {
+					return level.name;
+				})
+				.filter((level: string) => level),
 			organization_structure: salaryBenefitsData.mainInfo.org_structure,
 			countries: [salaryBenefitsData.mainInfo.country],
 			cities: [salaryBenefitsData.mainInfo.city],

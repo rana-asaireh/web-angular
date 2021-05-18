@@ -8,6 +8,7 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { JobBenefit } from '@shared/models/job-benefit.model';
 
 @Component({
 	selector: 'hyr-salary-benefits-list',
@@ -23,8 +24,7 @@ export class SalaryBenefitsListComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 	) {}
 
-	// TODO:: add type
-	benefitsList = [];
+	benefitsList!: JobBenefit;
 	pagination: Pagination = getPaginationInitials();
 	searchLoading = false;
 	canCreate = false;
@@ -46,9 +46,13 @@ export class SalaryBenefitsListComponent implements OnInit {
 
 	getSalaryBenefits(status: string = FilterStatusOptions.ACTIVE): void {
 		this.salaryBenefitsService.getSalaryBenefits(status).subscribe((data: any) => {
-			console.log(data);
 			this.setPagination(1, data.totalDocs, data.limit);
-			this.benefitsList = data.docs;
+			this.benefitsList = data;
+			console.log(!data.docs.length);
+			if (data.docs.length === 0) {
+				this.noResultsFound = true;
+			}
+
 			this.searchLoading = false;
 		});
 	}
@@ -86,7 +90,7 @@ export class SalaryBenefitsListComponent implements OnInit {
 				if (result) {
 					this.salaryBenefitsService.deleteSalaryBenefits(benefit).subscribe((data: any) => {
 						console.log(data);
-						this.benefitsList.splice(index, 1);
+						this.benefitsList.docs.splice(index, 1);
 					});
 				}
 			})
