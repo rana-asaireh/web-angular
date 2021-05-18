@@ -265,6 +265,15 @@ export const apiPaths = {
 				environment.apiPath + '/application-stages/{id}/category/{categoryId}/category-item/{itemId}',
 			getActions: environment.apiPath + '/application-stages/actions',
 		},
+		dictionary: {
+			getAll: `${environment.apiPath}/dictionary/`,
+			create: `${environment.apiPath}/dictionary/`,
+			update: `${environment.apiPath}/dictionary/{id}`,
+			delete: `${environment.apiPath}/dictionary/{id}`,
+			categories: `${environment.apiPath}/dictionary/categories`,
+			getByCategory: `${environment.apiPath}/dictionary/categories/{name}`,
+			sync: `${environment.apiPath}/dictionary/sync`,
+		},
 	},
 	jobSeeker: {
 		getCompleteSignupSchema: environment.apiPath + '/job-seeker-registration-from/main',
