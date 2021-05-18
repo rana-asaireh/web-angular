@@ -98,7 +98,8 @@
 			"experience_to": "Experience To",
 			"departments": "Departments",
 			"job_types": "Job Types",
-			"add": "Add"
+			"add": "Add",
+			"universities_linked_with_country_deleted": "Universities linked with this country will be deleted automatically"
 		},
 		"upload_not_done": "File upload is not done yet",
 		"roles.list.header_text": "Roles list",
