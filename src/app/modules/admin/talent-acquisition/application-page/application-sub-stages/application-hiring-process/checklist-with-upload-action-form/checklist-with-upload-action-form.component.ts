@@ -25,6 +25,7 @@ export class ChecklistWithUploadFormComponent implements OnInit {
 	loadChecklistValues(): void {
 		this.checklistActionService.getChecklistValues(this.applicationId, this.stage._id).subscribe(
 			(response: ChecklistResponse[]) => {
+				// TODO: show re uploaded docs
 				this.checklistValues = response;
 			},
 			() => {},

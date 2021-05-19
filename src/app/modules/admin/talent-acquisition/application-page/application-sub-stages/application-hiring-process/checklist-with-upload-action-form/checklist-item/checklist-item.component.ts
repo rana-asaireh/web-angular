@@ -145,14 +145,23 @@ export class ChecklistItemComponent implements OnChanges {
 			return true;
 		}
 
+		if (this.getFieldStatus() === 'accepted') {
+			return false;
+		}
+
 		if (this.item.document && !this.item.two_way_upload) {
 			if (this.item.incharge.find((userType: string) => userType === this.currentUserType)) {
 				return true;
 			}
 		}
+
 		if (this.item.document && this.item.two_way_upload) {
-			if (!this.itemValue?.actions || this.itemValue?.actions?.length) {
-				return this.currentUserType === 'Recruiter';
+			if (
+				this.currentUserType === 'Recruiter' &&
+				this.itemValue?.actions?.length &&
+				this.itemValue?.actions[this.itemValue?.actions?.length - 1]?.created_by.type === 'Admin'
+			) {
+				return true;
 			}
 			if (this.itemValue?.actions && this.itemValue?.actions?.length) {
 				return this.currentUserType === 'Candidate';

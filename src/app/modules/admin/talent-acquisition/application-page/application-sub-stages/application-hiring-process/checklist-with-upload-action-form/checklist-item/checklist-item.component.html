@@ -35,9 +35,12 @@
 			<label class="font-weight-bold text-warning px-2" *ngIf="!isFileUploaded() && !canViewField()">{{
 				'talent_acquisition.pending' | translate
 			}}</label>
-			<label class="font-weight-bold text-danger px-2" *ngIf="getFieldStatus() === 'rejected'">{{
-				'talent_acquisition.rejected' | translate
-			}}</label>
+			<label class="font-weight-bold text-danger px-2" *ngIf="getFieldStatus() === 'rejected'"
+				>{{ 'talent_acquisition.rejected' | translate }}
+				<span class="font-italic" *ngIf="itemValue?.response?.reason">
+					({{ itemValue?.response?.reason }})
+				</span></label
+			>
 			<label class="font-weight-bold text-success px-2" *ngIf="getFieldStatus() === 'accepted'">{{
 				'talent_acquisition.approved' | translate
 			}}</label>
