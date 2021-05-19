@@ -83,7 +83,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	selectedInterview: InterviewGETModel | null = null;
 	@ViewChild('interviewDateTimePopup') interviewDateTimePopup: any;
 	dateTimeDetailsForInterviewModalReference: any;
-	INTERVIEW_DURATIONS_CUSTOM: any;
+
 	constructor(
 		private usersService: UsersService,
 		private evaluationFormsService: EvaluationFormService,
