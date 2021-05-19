@@ -7,7 +7,7 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { downloadFile } from '@shared/utilities/download-file';
 import { FilesService } from '@shared/services/files.service';
-import { Applicant } from '@shared/models/applicant';
+import { Applicant, JobOffer } from '@shared/models/applicant';
 import { SharedOffersModel } from '@shared/models/shared-offers.model';
 
 @Component({
@@ -28,13 +28,21 @@ export class MyJobOfferStageComponent implements OnInit {
 	@ViewChild('rejectOfferModal') rejectOfferModal: any;
 	sharedOffersList!: SharedOffersModel[];
 	isOfferActionButtonShown = true;
-	ngOnInit(): void {}
+	activeOffer: JobOffer | undefined;
+
+	ngOnInit(): void {
+		if (this.jobItem.job_offers) {
+			this.activeOffer = this.jobItem.job_offers.find((offer: JobOffer) => {
+				return offer.active_offer;
+			});
+		}
+	}
 
 	previewOffer(): void {
-		if (this.jobItem.job_offer && this.jobItem.job_offer.offer_file) {
-			this.filesService.getFile(this.jobItem.job_offer.offer_file).subscribe(res => {
-				if (this.jobItem.job_offer) {
-					downloadFile(this.jobItem.job_offer.offer_file, res);
+		if (this.activeOffer && this.activeOffer.offer_file) {
+			this.filesService.getFile(this.activeOffer.offer_file).subscribe(res => {
+				if (this.activeOffer) {
+					downloadFile(this.activeOffer.offer_file, res);
 				}
 			});
 		}
@@ -49,7 +57,7 @@ export class MyJobOfferStageComponent implements OnInit {
 			.then(result => {
 				if (result) {
 					this.applicationDetailService
-						.offerActionForSeeker({ status: 1, offerId: this.jobItem.job_offer?._id })
+						.offerActionForSeeker({ status: 1, offerId: this.activeOffer?._id })
 						.subscribe(() => {
 							this.isOfferActionButtonShown = false;
 							this.toastService.show(
@@ -80,7 +88,7 @@ export class MyJobOfferStageComponent implements OnInit {
 			.offerActionForSeeker({
 				status: 0,
 				reason: $event,
-				offerId: this.jobItem.job_offer?._id,
+				offerId: this.activeOffer?._id,
 			})
 			.subscribe(() => {
 				this.isOfferActionButtonShown = false;
