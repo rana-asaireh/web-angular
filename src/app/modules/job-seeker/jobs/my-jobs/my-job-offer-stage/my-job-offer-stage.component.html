@@ -1,5 +1,5 @@
 <div class="row no-gutters">
-	<div class="col-md-5" *ngIf="jobItem && jobItem.job_offers">
+	<div class="col-md-5" *ngIf="jobItem && activeOffer">
 		<div
 			class="d-flex flex-column align-items-center text-capitalize w-100 py-4 justify-content-center col-md-5 mt-5 bg-body"
 			*ngIf="!activeOffer.shared_with_candidate"
