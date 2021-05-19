@@ -4,6 +4,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
+import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 
@@ -40,7 +41,7 @@ export class SharedApplicationItemComponent implements OnInit {
 			() => {
 				if (this.application) {
 					this.talentAcquisitionService.acceptApplicant(this.application._id).subscribe(() => {
-						this.toastService.show('talent_acquisition.candidate_moved_to_shortlist_successfully', {
+						this.toastService.show('talent_acquisition.profile_accepted_successfully', {
 							classname: 'bg-success text-light',
 							delay: TOAST_DEFAULT_DELAY,
 						});
@@ -68,7 +69,7 @@ export class SharedApplicationItemComponent implements OnInit {
 			() => {
 				if (this.application) {
 					this.talentAcquisitionService.rejectApplicant(this.application._id).subscribe(() => {
-						this.toastService.show('talent_acquisition.candidate_moved_to_unsuccessful', {
+						this.toastService.show('talent_acquisition.profile_rejected_successfully', {
 							classname: 'bg-success text-light',
 							delay: TOAST_DEFAULT_DELAY,
 						});
@@ -78,5 +79,19 @@ export class SharedApplicationItemComponent implements OnInit {
 			},
 			() => {},
 		);
+	}
+
+	getHiringManagerName(): string {
+		const fullNamePipe = new FullNamePipe();
+		if (this.application && this.application.by) {
+			if (this.application.by[1]) {
+				// if this exists then it's the hiring manager who performed the action on the profile, use it directly
+				return fullNamePipe.transform(this.application.by[1]);
+			} else if (this.application.by.length !== this.application.shared.length) {
+				// in this case, this.application.by[0] is the hiring manager who performed the action on the profile
+				return fullNamePipe.transform(this.application.by[0]);
+			}
+		}
+		return '';
 	}
 }
