@@ -1246,7 +1246,9 @@
 		"profile_accepted_successfully": "Profile accepted successfully",
 		"profile_rejected_successfully": "Profile rejected successfully",
 		"accepted_profile": "accepted",
-		"rejected_profile": "rejected"
+		"rejected_profile": "rejected",
+		"interview_link": "Interview link",
+		"interview_venue": "Interview Venue"
 	},
 	"candidate_search": {
 		"all_candidates": "All candidates",
