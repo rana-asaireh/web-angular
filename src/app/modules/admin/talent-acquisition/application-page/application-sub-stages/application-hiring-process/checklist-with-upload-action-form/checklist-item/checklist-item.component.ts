@@ -70,6 +70,7 @@ export class ChecklistItemComponent implements OnChanges {
 				classname: 'bg-success text-light',
 				delay: TOAST_DEFAULT_DELAY,
 			});
+			this.formGroup.get(this.inputField.key)?.disable();
 			this.checklistItemUpdated.emit();
 		});
 	}
