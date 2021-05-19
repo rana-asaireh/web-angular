@@ -307,6 +307,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	canShowMoveToNextStageButtons(currentStage: CurrentStage): boolean {
+		if (this.currentUserService.isSuperAdmin()) {
+			return true;
+		}
 		if (currentStage.actions.find(action => action.name === STAGE_ACTIONS.PROFILE_APPROVAL)) {
 			// if in shared stage, show move to next stage button only if the profile is accepted
 			return this.application.shared[1] && this.application.shared[1].accepted;

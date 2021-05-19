@@ -251,8 +251,9 @@ export class JobPostListService {
 	getReceivedJobActions(jobPost: JobPostGETModel): any[] {
 		// here we need to check if the current user is approver on job post else we should not show him approve/reject actions
 		if (
+			this.currentUserService.isSuperAdmin() ||
 			jobPost.basic_details.approvers.some(approver => {
-				return approver.admins[0]._id === this.currentUserService.getUserData().user._id;
+				return approver.admins.some(admin => admin._id === this.currentUserService.getUserData().user._id);
 			})
 		) {
 			return this.receivedJobActionsArr.filter(action => {

@@ -19,7 +19,7 @@
 		</div>
 		<div class="d-flex align-items-center flex-wrap mb-3" *ngIf="application.shared.length > 1">
 			<span class="mr-1">{{ 'talent_acquisition.hiring_manager' | translate }}</span>
-			<span class="font-weight-bold mr-1" *ngIf="application.by"> ({{ getHiringManager() }}) </span>
+			<span class="font-weight-bold mr-1" *ngIf="application.by"> ({{ getHiringManagerName() }}) </span>
 			<span class="mr-1" *ngIf="application.shared[1].accepted">{{
 				'talent_acquisition.accepted_profile' | translate
 			}}</span>
@@ -42,7 +42,7 @@
 		</div>
 		<div class="d-flex justify-content-end">
 			<hyr-button
-				*ngIf="hasPermission && application.shared.length <= 1"
+				*ngIf="application.shared.length <= 1"
 				type="button"
 				classes="btn-outline-danger mr-3"
 				label="talent_acquisition.reject"
@@ -50,7 +50,7 @@
 			>
 			</hyr-button>
 			<hyr-button
-				*ngIf="hasPermission && application.shared.length <= 1"
+				*ngIf="application.shared.length <= 1"
 				type="button"
 				classes="btn-outline-success mr-3"
 				label="talent_acquisition.accept"
