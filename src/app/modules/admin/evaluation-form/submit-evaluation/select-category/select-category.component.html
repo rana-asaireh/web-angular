@@ -26,5 +26,8 @@
 			(clicked)="openAddCategoryModal(content)"
 		>
 		</hyr-button>
+		<div class="error-messages text-danger fs-11 mt-2" *ngIf="atLeastOneCriteriaFormError">
+			{{ 'settings.evaluation_form.at_least_one_category_should_be_selected' | translate }}
+		</div>
 	</form>
 </div>

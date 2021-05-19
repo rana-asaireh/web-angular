@@ -137,6 +137,7 @@ export interface JobOffer {
 	approved_by_jobseeker: ApprovedByJobSeeker;
 	shared_with_approvers: boolean;
 	shared_with_candidate: boolean;
+	active_offer: boolean;
 }
 
 export interface Applicant {
@@ -151,7 +152,7 @@ export interface Applicant {
 	shared: any[];
 	createdAt: Date;
 	updatedAt: Date;
-	job_offer?: JobOffer;
+	job_offers?: JobOffer[];
 	__v: number;
 	by?: any[];
 }
