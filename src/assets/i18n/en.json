@@ -262,6 +262,7 @@
 			"update": "Update Evaluation Form",
 			"total_weight_should_equal_100": "Total weight sum should be equal 100",
 			"inner_weights_should_equal_100": "Inner weights sum should be equal 100",
+            "at_least_one_category_should_be_selected": "At least one category should be selected",
 			"add_new_category": "Add new category",
 			"new_evaluation_form_added_successfully": "New evaluation form has been added successfully",
 			"evaluation_form_updated_successfully": "Evaluation form has been updated successfully",
@@ -1245,7 +1246,13 @@
         "document_confirmation_message_rejection": "are you sure you want to reject this document?",
         "rejection_reason_placeholder": "Please enter rejection reason",
         "rejection_done_successfully": "Document rejected successfully",
-        "approved_done_successfully": "Document approved successfully"
+        "approved_done_successfully": "Document approved successfully",
+		"profile_accepted_successfully": "Profile accepted successfully",
+		"profile_rejected_successfully": "Profile rejected successfully",
+		"accepted_profile": "accepted",
+		"rejected_profile": "rejected",
+		"interview_link": "Interview link",
+		"interview_venue": "Interview Venue"
 	},
 	"candidate_search": {
 		"all_candidates": "All candidates",
