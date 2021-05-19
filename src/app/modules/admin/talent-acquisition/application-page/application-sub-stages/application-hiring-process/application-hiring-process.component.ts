@@ -155,7 +155,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		) {
 			return (
 				this.isCurrentUseAJobPostRecruiter() ||
-				(action === STAGE_ACTIONS.SHARED &&
+				(action === STAGE_ACTIONS.PROFILE_APPROVAL &&
 					this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key))
 			);
 		}
@@ -304,5 +304,16 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			return true;
 		}
 		return false;
+	}
+
+	canShowMoveToNextStageButtons(currentStage: CurrentStage): boolean {
+		if (this.currentUserService.isSuperAdmin()) {
+			return true;
+		}
+		if (currentStage.actions.find(action => action.name === STAGE_ACTIONS.PROFILE_APPROVAL)) {
+			// if in shared stage, show move to next stage button only if the profile is accepted
+			return this.application.shared[1] && this.application.shared[1].accepted;
+		}
+		return true;
 	}
 }
