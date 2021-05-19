@@ -1241,7 +1241,11 @@
         "waiting_candidate_action": "Waiting Candidate Action",
         "candidate": "Candidate",
         "move_to_on boarding": "Move To On Boarding",
-		"move_to_stage": "Move to {{stage}}"
+		"move_to_stage": "Move to {{stage}}",
+        "document_confirmation_message_rejection": "are you sure you want to reject this document?",
+        "rejection_reason_placeholder": "Please enter rejection reason",
+        "rejection_done_successfully": "Document rejected successfully",
+        "approved_done_successfully": "Document approved successfully"
 	},
 	"candidate_search": {
 		"all_candidates": "All candidates",

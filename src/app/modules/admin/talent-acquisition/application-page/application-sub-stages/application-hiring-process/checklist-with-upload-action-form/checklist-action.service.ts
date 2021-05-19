@@ -35,4 +35,17 @@ export class ChecklistActionService {
 			params,
 		);
 	}
+
+	/**
+	 * approve/reject checklist document
+	 * @param applicationId string | job application id
+	 * @param params object | stage_id, category_id, checklist_id and file/checked value
+	 * @return Observable
+	 */
+	checklistDocumentApproval(applicationId: string, params: any): Observable<any> {
+		return this.http.put(
+			apiPaths.admin.talentAcquisition.checklistItemApproval.replace('{id}', applicationId),
+			params,
+		);
+	}
 }

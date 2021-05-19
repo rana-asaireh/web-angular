@@ -13,6 +13,7 @@
 				[currentCategory]="category"
 				[applicationId]="applicationId"
 				[itemValue]="getChecklistItemValueById(item._id)"
+				(checklistItemUpdated)="checklistItemUpdated.emit()"
 			></hyr-checklist-item>
 		</div>
 	</ng-container>

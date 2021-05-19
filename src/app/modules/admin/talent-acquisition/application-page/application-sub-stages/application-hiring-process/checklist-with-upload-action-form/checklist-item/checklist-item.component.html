@@ -4,25 +4,50 @@
 	</label>
 	<form [formGroup]="formGroup" class="d-flex">
 		<hyr-form-input
+			*ngIf="canViewField()"
 			[form]="formGroup"
 			[input]="inputField"
+			class="disabled"
 			(checkboxUpdated)="checkboxUpdated($event)"
 			(fileUpdated)="checkboxUpdated($event)"
 		></hyr-form-input>
 		<div *ngIf="item.document" class="d-flex">
-			<ng-container class="d-flex" *ngIf="readonlyChecklistItem()">
+			<ng-container class="d-flex" *ngIf="isFileUploaded()">
 				<hyr-button
 					label="talent_acquisition.view"
 					classes="mx-1 btn-primary"
 					(clicked)="viewFile()"
 				></hyr-button>
 				<!-- rejected action allows lower role to re upload doc -->
-				<hyr-button label="talent_acquisition.reject" classes="mx-1 btn-outline-danger"></hyr-button>
-				<hyr-button label="talent_acquisition.approve" classes="mx-1 btn-outline-success"></hyr-button>
+				<hyr-button
+					label="talent_acquisition.approve"
+					classes="mx-1 btn-outline-success"
+					(clicked)="checklistItemApproval(true)"
+					*ngIf="getFieldStatus() === 'pending' && canApproveReject()"
+				></hyr-button>
+				<hyr-button
+					label="talent_acquisition.reject"
+					classes="mx-1 btn-outline-danger"
+					(clicked)="showChecklistItemRejectionModal(rejectChecklistItemModal)"
+					*ngIf="getFieldStatus() === 'pending' && canApproveReject()"
+				></hyr-button>
 			</ng-container>
-			<label class="font-weight-bold text-warning px-2">{{ 'talent_acquisition.pending' | translate }}</label>
-			<label class="font-weight-bold text-danger px-2">{{ 'talent_acquisition.rejected' | translate }}</label>
-			<label class="font-weight-bold text-success px-2">{{ 'talent_acquisition.approved' | translate }}</label>
+			<label class="font-weight-bold text-warning px-2" *ngIf="!isFileUploaded() && !canViewField()">{{
+				'talent_acquisition.pending' | translate
+			}}</label>
+			<label class="font-weight-bold text-danger px-2" *ngIf="getFieldStatus() === 'rejected'">{{
+				'talent_acquisition.rejected' | translate
+			}}</label>
+			<label class="font-weight-bold text-success px-2" *ngIf="getFieldStatus() === 'accepted'">{{
+				'talent_acquisition.approved' | translate
+			}}</label>
 		</div>
 	</form>
+	<!--Reject offer modal-->
+	<ng-template #rejectChecklistItemModal>
+		<hyr-checklist-item-rejection-modal
+			(dismissModal)="closeModal()"
+			(submitModal)="confirmReject($event)"
+		></hyr-checklist-item-rejection-modal>
+	</ng-template>
 </div>

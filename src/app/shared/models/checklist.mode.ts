@@ -4,9 +4,13 @@ export interface ChecklistAction {
 	file?: string;
 }
 
+export interface StatusResponse {
+	accepted?: boolean;
+}
 export interface ChecklistResponse {
 	category: ActionCategory;
 	checklist: CheckListItem;
 	actions: ChecklistAction[];
+	response: StatusResponse;
 	_id: string;
 }

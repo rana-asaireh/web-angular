@@ -1,6 +1,6 @@
 import { ChecklistResponse } from '@shared/models/checklist.mode';
 import { ActionCategory, Stage } from '@shared/models/stages.model';
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { FIXED_ROLES } from '@shared/constants';
 
@@ -9,14 +9,16 @@ import { FIXED_ROLES } from '@shared/constants';
 	templateUrl: './checklist-category.component.html',
 	styleUrls: ['./checklist-category.component.scss'],
 })
-export class ChecklistCategoryComponent implements OnInit {
+export class ChecklistCategoryComponent implements OnChanges {
 	@Input() category!: ActionCategory;
 	@Input() currentStage!: Stage;
 	@Input() applicationId = '';
 	@Input() checklistValues!: ChecklistResponse[];
+	@Output() checklistItemUpdated = new EventEmitter();
+
 	constructor(private currentUserService: CurrentUserService) {}
 
-	ngOnInit(): void {}
+	ngOnChanges(): void {}
 
 	getChecklistItemValueById(checklistItemId: string): ChecklistResponse | undefined {
 		return this.checklistValues?.find((item: ChecklistResponse) => item.checklist._id === checklistItemId);

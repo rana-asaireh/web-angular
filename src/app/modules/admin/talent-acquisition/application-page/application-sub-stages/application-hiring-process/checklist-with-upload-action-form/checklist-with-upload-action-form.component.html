@@ -9,6 +9,7 @@
 				[currentStage]="stage"
 				[applicationId]="applicationId"
 				[checklistValues]="getChecklistValueByCategory(category._id)"
+				(checklistItemUpdated)="loadChecklistValues()"
 			></hyr-checklist-category>
 		</div>
 	</div>
