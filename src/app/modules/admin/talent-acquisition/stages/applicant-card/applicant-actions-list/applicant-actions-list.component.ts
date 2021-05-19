@@ -89,15 +89,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				actionName: 'reject',
 				isAllowed: this.permissionsService.isAllowedAction(),
 			},
-			// {
-			// 	key: 'short_to_job',
-			// 	icon: 'fact_check',
-			// 	title: `talent_acquisition.short_to_job`,
-			// 	message: 'short_candidate_to_job',
-			// 	actionName: 'shortToJob',
-			// 	modal: this.shortToJobModal,
-			// 	isAllowed: this.permissionsService.isAllowedAction(),
-			// },
 			{
 				key: 'show_applicant_cv',
 				icon: 'attach_file',
@@ -106,15 +97,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				type: 'link',
 				isAllowed: this.permissionsService.isAllowedAction(),
 			},
-			// {
-			// 	key: 'share_to_hiring_manager',
-			// 	icon: 'people_alt',
-			// 	title: `talent_acquisition.share_to_hiring_manager`,
-			// 	message: 'sure_share_to_hiring_manager',
-			// 	actionName: 'shareToHiringManager',
-			// 	type: 'confirmation',
-			// 	isAllowed: this.permissionsService.isAllowedAction(),
-			// },
 			{
 				key: 'add_tag',
 				icon: 'local_offer',
