@@ -1242,7 +1242,11 @@
         "waiting_candidate_action": "Waiting Candidate Action",
         "candidate": "Candidate",
         "move_to_on boarding": "Move To On Boarding",
-		"move_to_stage": "Move to {{stage}}"
+		"move_to_stage": "Move to {{stage}}",
+		"profile_accepted_successfully": "Profile accepted successfully",
+		"profile_rejected_successfully": "Profile rejected successfully",
+		"accepted_profile": "accepted",
+		"rejected_profile": "rejected"
 	},
 	"candidate_search": {
 		"all_candidates": "All candidates",
