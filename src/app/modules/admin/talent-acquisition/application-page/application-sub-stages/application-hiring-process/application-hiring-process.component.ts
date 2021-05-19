@@ -297,16 +297,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		);
 	}
 
-	/* 	isScheduleInterviewAllowed(): boolean {
-		const lastInterview = this.interviewsList[this.interviewsList.length - 1];
-		if (!this.interviewsList.length) {
-			return true;
-		} else if (this.interviewsList && lastInterview.details.response && !lastInterview.details.response.accepted) {
-			return true;
-		}
-		return false;
-	} */
-
 	canShowMoveToNextStageButtons(currentStage: CurrentStage): boolean {
 		if (this.currentUserService.isSuperAdmin()) {
 			return true;
