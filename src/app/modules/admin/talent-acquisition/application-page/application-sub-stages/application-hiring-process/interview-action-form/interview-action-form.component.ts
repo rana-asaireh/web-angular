@@ -425,8 +425,8 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		);
 	}
 
-	removeTimeSlot(index: number): void {
-		this.lastSelectedDate?.slots.removeAt(index);
+	removeTimeSlot(index: number, dateObjectIndex: number): void {
+		this.selectedDatesAsAnArray[dateObjectIndex]?.slots.removeAt(index);
 	}
 
 	get selectedDatesAsAnArray(): SelectedDate[] {
