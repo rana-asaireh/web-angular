@@ -7,6 +7,7 @@
 			<span class="separator font-weight-normal">|</span>
 			<ng-template ngbNavContent>
 				<hyr-application-hiring-process
+					*ngIf="application && jobPost && stages"
 					[application]="application"
 					[stages]="stages"
 					[jobPost]="jobPost"

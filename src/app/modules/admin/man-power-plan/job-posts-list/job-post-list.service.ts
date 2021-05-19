@@ -72,10 +72,20 @@ export class JobPostListService {
 		{
 			key: JOB_POST_ITEM_ACTIONS.APPROVE_JOB,
 			label: 'man_power_plan.approve_job',
-			roles: [],
+			roles: [FIXED_ROLES.recruiter.key],
 			confirmationLabel: 'man_power_plan.approve_job_post_confirmation',
 		},
-		{ key: JOB_POST_ITEM_ACTIONS.REJECT_JOB, label: 'man_power_plan.reject_job', roles: [] },
+		{
+			key: JOB_POST_ITEM_ACTIONS.REJECT_JOB,
+			label: 'man_power_plan.reject_job',
+			roles: [FIXED_ROLES.recruiter.key],
+		},
+		{
+			key: JOB_POST_ITEM_ACTIONS.PUBLISH_JOB,
+			label: 'man_power_plan.publish_job',
+			roles: [FIXED_ROLES.recruiter.key],
+			confirmationLabel: 'man_power_plan.publish_job_post_confirmation',
+		},
 	];
 
 	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {}
@@ -241,10 +251,28 @@ export class JobPostListService {
 	getReceivedJobActions(jobPost: JobPostGETModel): any[] {
 		// here we need to check if the current user is approver on job post else we should not show him approve/reject actions
 		if (
+			this.currentUserService.isSuperAdmin() ||
 			jobPost.basic_details.approvers.some(approver => {
-				return approver.admins[0]._id === this.currentUserService.getUserData().user._id;
+				return approver.admins.some(admin => admin._id === this.currentUserService.getUserData().user._id);
 			})
 		) {
+			return this.receivedJobActionsArr.filter(action => {
+				return (
+					action.key.includes(JOB_POST_ITEM_ACTIONS.APPROVE_JOB) ||
+					action.key.includes(JOB_POST_ITEM_ACTIONS.REJECT_JOB)
+				);
+			});
+		}
+		// here we need to check if the current user is recruiter so we show him publish action if job post was approved
+		else if (
+			jobPost.basic_details.recruiters.some(recruiter => {
+				return recruiter._id === this.currentUserService.getUserData().user._id;
+			})
+		) {
+			return this.receivedJobActionsArr.filter(action => {
+				return action.key.includes(JOB_POST_ITEM_ACTIONS.PUBLISH_JOB);
+			});
+		} else if (this.currentUserService.isSuperAdmin()) {
 			return this.receivedJobActionsArr;
 		}
 		return [];

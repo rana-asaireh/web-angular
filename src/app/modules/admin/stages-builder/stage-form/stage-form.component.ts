@@ -46,7 +46,6 @@ export class StageFormComponent implements OnInit {
 		key: 'action',
 		label: 'settings.stages_builder.associated_action',
 		options: [],
-		validation: { required: true },
 	});
 	finalStage: InputBase<boolean> = new Checkbox({
 		key: 'final_stage',
@@ -181,7 +180,7 @@ export class StageFormComponent implements OnInit {
 					name: this.form.value.name,
 					skippable: !!this.form.value.skippable,
 					final_stage: !!this.form.value.final_stage,
-					action: this.form.value.action,
+					action: this.form.value.action || undefined,
 					order: 3,
 				},
 				categories: this.categories?.length

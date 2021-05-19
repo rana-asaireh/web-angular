@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap } from '@angular/router';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { getPaginationInitials, STAGE_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { Applicant, Applicants } from '@shared/models/applicant';
@@ -99,7 +99,7 @@ export class StagesComponent implements OnInit {
 	}
 
 	goToSharedStage(): void {
-		const stage = this.getStage('shared');
+		const stage = this.getStage(STAGE_ACTIONS.PROFILE_APPROVAL);
 		if (stage) {
 			this.activeStage = stage;
 			this.getApplicantsList(this.jobId, this.activeStage._id);

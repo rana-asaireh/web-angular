@@ -20,7 +20,10 @@
 				>
 			</div>
 		</div>
-		<hyr-applicant-actions-list [applicantData]="application"></hyr-applicant-actions-list>
+		<hyr-applicant-actions-list
+			[applicantData]="application"
+			(applicationRated)="loadApplication()"
+		></hyr-applicant-actions-list>
 	</div>
 	<div class="row">
 		<div class="col-3" *ngIf="profile">

@@ -13,6 +13,7 @@
 				[actions]="actions"
 				[applicantData]="applicantData"
 				(tagsAdded)="concatenateTags($event)"
+				(applicationRated)="reloadApplication.emit()"
 			></hyr-applicant-actions-list>
 			<span class="text-primary fs-13 pl-3">{{ applicantData.current_stage?.stage?.name }}</span>
 		</div>
