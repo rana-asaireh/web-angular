@@ -7,10 +7,10 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 
 @Component({
 	selector: 'hyr-checklist-item-rejection-modal',
-	templateUrl: './checklist-item-rejection-modal.component.html',
-	styleUrls: ['./checklist-item-rejection-modal.component.scss'],
+	templateUrl: './checklist-modal.component.html',
+	styleUrls: ['./checklist-modal.component.scss'],
 })
-export class ChecklistItemRejectionModalComponent implements OnInit {
+export class ChecklistModalComponent implements OnInit {
 	@Output() dismissModal = new EventEmitter();
 	@Output() submitModal = new EventEmitter();
 	formGroup: FormGroup = new FormGroup({});

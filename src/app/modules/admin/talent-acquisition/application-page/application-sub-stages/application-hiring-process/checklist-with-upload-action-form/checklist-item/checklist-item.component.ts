@@ -1,6 +1,6 @@
 import { ChecklistResponse } from '@shared/models/checklist.mode';
 import { ChecklistActionService } from './../checklist-action.service';
-import { ActionCategory } from './../../../../../../../../shared/models/stages.model';
+import { ActionCategory } from '@shared/models/stages.model';
 import { ChecklistItemService } from './checklist-item.service';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Component, Input, ViewChild, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
