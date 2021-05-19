@@ -52,7 +52,7 @@ export class ScheduledInterviewsComponent implements OnInit {
 
 	loadInterviews(filters: { key: string; value: string }[]): void {
 		this.talentAcquisitionService.getInterviews(filters).subscribe((data: any) => {
-			this.interviewList = data.filter((interview: any) => {
+			this.interviewList = data.docs.filter((interview: any) => {
 				return interview.details.response && interview.details.response.accepted;
 			});
 			this.noResultsFound = !this.interviewList.length;
