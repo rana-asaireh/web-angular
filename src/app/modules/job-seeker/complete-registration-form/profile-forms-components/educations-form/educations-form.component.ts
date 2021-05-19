@@ -99,7 +99,7 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 				}
 
 				// if selected option not available in response page then push it
-				for (const [key] of Object.entries(item)) {
+				for (const [key] of Object?.entries(item)) {
 					this.pushAlreadySelectedItemToOptions(key, item);
 				}
 

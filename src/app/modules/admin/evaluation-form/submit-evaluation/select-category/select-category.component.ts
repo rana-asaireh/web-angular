@@ -16,6 +16,7 @@ export class SelectCategoryComponent implements OnInit, OnChanges {
 	@Output() addCategoryClicked = new EventEmitter<any>();
 	@Input() categoriesList = [];
 	@Input() preselectedCategories: any = [];
+	@Input() atLeastOneCriteriaFormError = false;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
