@@ -31,9 +31,16 @@ export class ChecklistCategoryComponent implements OnChanges {
 			return true;
 		}
 		// check if candidate
-		if (this.currentUserService.getUserType() === 'Jobseeker') {
+		if (this.currentUserService.getUserType() === 'Jobseeker' && item.incharge.includes('Candidate')) {
 			// TODO: set user types as constants
-			return item.incharge.includes('Candidate');
+			// country restrictions for candidates
+			const userNationality = this.currentUserService.getUserData()?.user?.nationality;
+			if (userNationality) {
+				const matchedNationality = this.category.candidate_nationalities?.find(
+					(nationality: any) => nationality._id === userNationality,
+				);
+				return !!matchedNationality;
+			}
 		}
 		// check for agency
 		if (this.currentUserService.getUserType() === 'Agency') {
