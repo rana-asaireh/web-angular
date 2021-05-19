@@ -248,9 +248,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				{
 					type: formValue.interviewChannel,
 					duration: formValue.interviewDuration,
-					time: dayjs(yearMonthDay(formValue.date) + ' ' + hoursMinutesSeconds(formValue.time))
-						.add(dayjs().utcOffset(), 'minute')
-						.toJSON(),
+					time: new Date(yearMonthDay(formValue.date) + ' ' + hoursMinutesSeconds(formValue.time)),
 					timezone: formValue.timeZone,
 					// TODO: change this to what backend built
 					online_meetings: [{ link: formValue.interviewId || '' }],
@@ -266,18 +264,15 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 						slotsArray.push({
 							type: formValue.interviewChannel,
 							duration: formValue.interviewDuration,
-							time: dayjs(
-								new Date(
-									selectedDates[selectedDateString]?.year || 0,
-									selectedDates[selectedDateString]?.month || 0,
-									selectedDates[selectedDateString]?.day || 0,
-									slotTime.time.hour,
-									slotTime.time.minute,
-									slotTime.time.second,
-								),
-							)
-								.add(dayjs().utcOffset(), 'minute')
-								.toJSON(),
+							time: new Date(
+								selectedDates[selectedDateString]?.year || 0,
+								selectedDates[selectedDateString]?.month || 0,
+								selectedDates[selectedDateString]?.day || 0,
+								slotTime.time.hour,
+								slotTime.time.minute,
+								slotTime.time.second,
+							),
+
 							timezone: formValue.timeZone,
 							// TODO: change this to what backend built
 							online_meetings: [{ link: formValue.interviewId }],
