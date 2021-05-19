@@ -55,7 +55,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			if (this.isInterviewActionVisible() && !this.interviewsList.length) {
 				// here we need to load interviews list
 				this.loadInterviews(this.application).subscribe((interviews: any) => {
-					this.interviewsList = interviews;
+					this.interviewsList = interviews.docs;
 					this.interviewActionFromEditMode = !this.interviewsList.length;
 				});
 			}
@@ -73,7 +73,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				if (this.isInterviewActionVisible() && !this.interviewsList.length) {
 					// here we need to load interviews list
 					this.loadInterviews(this.application).subscribe((interviews: any) => {
-						this.interviewsList = interviews;
+						this.interviewsList = interviews.docs;
 						if (this.interviewsList.length) {
 							this.loadEvaluationResults(this.interviewsList[this.interviewsList.length - 1]._id);
 						}
@@ -236,7 +236,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					this.refreshApplicant.emit();
 					this.interviewActionFromEditMode = false;
 					this.loadInterviews(this.application).subscribe((interviews: any) => {
-						this.interviewsList = interviews;
+						this.interviewsList = interviews.docs;
 					});
 				});
 		}
@@ -271,6 +271,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 								slotTime.time.minute,
 								slotTime.time.second,
 							),
+
 							timezone: formValue.timeZone,
 							// TODO: change this to what backend built
 							online_meetings: [{ link: formValue.interviewId }],
@@ -294,16 +295,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					recruiter => recruiter._id === this.currentUserService.getUserData().user._id,
 				))
 		);
-	}
-
-	isScheduleInterviewAllowed(): boolean {
-		const lastInterview = this.interviewsList[this.interviewsList.length - 1];
-		if (!this.interviewsList.length) {
-			return true;
-		} else if (this.interviewsList && lastInterview.details.response && !lastInterview.details.response.accepted) {
-			return true;
-		}
-		return false;
 	}
 
 	canShowMoveToNextStageButtons(currentStage: CurrentStage): boolean {

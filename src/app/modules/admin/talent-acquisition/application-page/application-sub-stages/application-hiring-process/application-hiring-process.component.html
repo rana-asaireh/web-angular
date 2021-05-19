@@ -63,10 +63,7 @@
 						</hyr-button>
 						<hyr-button
 							classes="btn-primary mr-3 inviteToInterview"
-							*ngIf="
-								isActionVisible(ACTIONS.INTERVIEW, application.current_stage) &&
-								isScheduleInterviewAllowed()
-							"
+							*ngIf="isActionVisible(ACTIONS.INTERVIEW, application.current_stage)"
 							(clicked)="
 								interviewsList.length && !interviewActionFromEditMode
 									? enableInterviewEditMode()
