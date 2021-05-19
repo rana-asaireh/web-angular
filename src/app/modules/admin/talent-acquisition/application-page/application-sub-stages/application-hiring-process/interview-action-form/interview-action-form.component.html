@@ -142,7 +142,11 @@
 							class="flex-grow-1"
 						>
 							<ngb-panel
-								*ngFor="let dateObject of selectedDatesAsAnArray; trackBy: selectedDatesTrackByFunction"
+								*ngFor="
+									let dateObject of selectedDatesAsAnArray;
+									trackBy: selectedDatesTrackByFunction;
+									index as dateObjectIndex
+								"
 								[id]="dateObject.dateString"
 								class="mb-3"
 							>
@@ -181,7 +185,7 @@
 														classes="text-danger mt-4"
 														type="button"
 														icon="delete"
-														(clicked)="removeTimeSlot(i)"
+														(clicked)="removeTimeSlot(i, dateObjectIndex)"
 													>
 													</hyr-button>
 												</div>
