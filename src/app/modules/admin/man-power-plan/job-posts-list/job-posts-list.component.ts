@@ -101,7 +101,7 @@ export class JobPostsListComponent implements OnInit {
 
 	setActiveTab(): void {
 		const currentRoute = this.router.url;
-		if (currentRoute.includes('job_requisitions') && this.isSharedOffersTabVisible) {
+		if (currentRoute.includes('job_requisitions')) {
 			this.activeTab = 'job_requisitions';
 		} else if (currentRoute.includes('published_jobs') && this.isPublishedJobsTabVisible) {
 			this.activeTab = 'published_jobs';

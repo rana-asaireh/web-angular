@@ -271,6 +271,8 @@ export class JobPostListService {
 			return this.receivedJobActionsArr.filter(action => {
 				return action.key.includes(JOB_POST_ITEM_ACTIONS.PUBLISH_JOB);
 			});
+		} else if (this.currentUserService.isSuperAdmin()) {
+			return this.receivedJobActionsArr;
 		}
 		return [];
 	}
