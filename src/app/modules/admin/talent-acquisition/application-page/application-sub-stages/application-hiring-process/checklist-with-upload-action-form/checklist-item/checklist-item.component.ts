@@ -159,7 +159,6 @@ export class ChecklistItemComponent implements OnChanges {
 		if (this.item.document && this.item.two_way_upload) {
 			if (
 				this.currentUserType === 'Recruiter' &&
-				this.itemValue?.actions?.length &&
 				this.itemValue?.actions[this.itemValue?.actions?.length - 1]?.created_by.type === 'Admin'
 			) {
 				return true;
