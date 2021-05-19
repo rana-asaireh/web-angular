@@ -16,7 +16,6 @@ import { SelectedDates } from './interview-action-form/interview-action-form.com
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
 import { Stage, StageAction } from '@shared/models/stages.model';
-import * as dayjs from 'dayjs';
 
 @Component({
 	selector: 'hyr-application-hiring-process',
