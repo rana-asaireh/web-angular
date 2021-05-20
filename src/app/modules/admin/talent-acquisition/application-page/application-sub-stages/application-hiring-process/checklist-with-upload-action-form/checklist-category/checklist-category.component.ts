@@ -48,6 +48,7 @@ export class ChecklistCategoryComponent implements OnChanges {
 				this.showCategory = !!matchedNationality;
 				return !!matchedNationality;
 			}
+			this.showCategory = true;
 			return true;
 		}
 		// check for agency
