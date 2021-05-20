@@ -56,7 +56,7 @@ export class MyJobInterviewStageComponent implements OnInit {
 
 	loadInterview(jobPostId: string, jobApplicationId: string): void {
 		this.jobsService.getInterview(jobPostId, jobApplicationId).subscribe(data => {
-			this.interview = data[data.length - 1];
+			this.interview = data.docs[data.docs.length - 1];
 			if (this.interview) {
 				this.interviewEndTime = new Date(this.interview.details.time);
 				this.interviewEndTime.setMinutes(this.interviewEndTime.getMinutes() + this.interview.details.duration);

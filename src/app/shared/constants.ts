@@ -339,3 +339,5 @@ export const EVALUATION_FORM_VALUES = {
 	FAIR: 40,
 	POOR: 20,
 };
+
+export const INTERVIEW_DURATIONS_CUSTOM = 'custom';
