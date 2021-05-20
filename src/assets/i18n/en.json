@@ -1248,7 +1248,8 @@
 		"accepted_profile": "accepted",
 		"rejected_profile": "rejected",
 		"interview_link": "Interview link",
-		"interview_venue": "Interview Venue"
+		"interview_venue": "Interview Venue",
+		"grade_ratio": "Grade Ratio"
 	},
 	"candidate_search": {
 		"all_candidates": "All candidates",
