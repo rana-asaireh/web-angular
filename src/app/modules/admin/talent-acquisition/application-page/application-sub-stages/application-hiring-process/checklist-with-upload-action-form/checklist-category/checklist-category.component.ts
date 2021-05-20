@@ -37,13 +37,18 @@ export class ChecklistCategoryComponent implements OnChanges {
 			// TODO: set user types as constants
 			// country restrictions for candidates
 			const userNationality = this.currentUserService.getUserData()?.user?.nationality;
-			if (userNationality) {
+			if (
+				this.category.candidate_nationalities &&
+				this.category.candidate_nationalities.length &&
+				userNationality
+			) {
 				const matchedNationality = this.category.candidate_nationalities?.find(
 					(nationality: any) => nationality._id === userNationality,
 				);
 				this.showCategory = !!matchedNationality;
 				return !!matchedNationality;
 			}
+			return true;
 		}
 		// check for agency
 		if (this.currentUserService.getUserType() === 'Agency') {
