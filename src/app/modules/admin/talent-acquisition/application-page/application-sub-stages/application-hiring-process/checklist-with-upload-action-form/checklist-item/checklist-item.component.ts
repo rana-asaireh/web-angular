@@ -171,7 +171,11 @@ export class ChecklistItemComponent implements OnChanges {
 	}
 	canApproveReject(): boolean {
 		if (this.item.document) {
-			if (this.item.two_way_upload && this.itemValue?.actions && this.itemValue.actions.length < 2) {
+			if (
+				this.item.two_way_upload &&
+				this.itemValue?.actions &&
+				this.itemValue.actions[0].created_by.type === 'Admin'
+			) {
 				return false;
 			}
 			return this.currentUserType === 'Recruiter';
