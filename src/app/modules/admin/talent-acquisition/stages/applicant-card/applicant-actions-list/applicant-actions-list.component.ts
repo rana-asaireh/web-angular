@@ -31,6 +31,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		private candidateSearchService: CandidateSearchService,
 	) {}
 	@Output() tagsAdded = new EventEmitter<any>();
+	@Output() applicationRated = new EventEmitter<any>();
 	@ViewChild('videoModal') videoModal: any;
 	@ViewChild('ratingModal') ratingModal: any;
 	@ViewChild('addTagModal') addTagModal: any;
@@ -59,7 +60,9 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				icon: 'person',
 				type: 'redirect',
 				action: () => {
-					window.open(`/admin/talent-acquisition/candidate-search/profile/${this.applicantData?._id}`);
+					window.open(
+						`/admin/talent-acquisition/candidate-search/profile/${this.applicantData.jobseeker._id}`,
+					);
 				},
 				title: 'candidate_search.show_profile',
 				isAllowed: this.permissionsService.isAllowedAction(),
@@ -71,15 +74,15 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				title: 'talent_acquisition.profile_video',
 				isAllowed: this.permissionsService.isAllowedAction(),
 			},
-			{
-				key: 'shortlist_applicant',
-				icon: 'filter_alt',
-				type: 'confirmation',
-				title: `talent_acquisition.shortlist`,
-				message: 'sure_to_move_this_candidate_into_shortlist',
-				actionName: 'shortlist',
-				isAllowed: this.permissionsService.isAllowedAction(),
-			},
+			// {
+			// 	key: 'shortlist_applicant',
+			// 	icon: 'filter_alt',
+			// 	type: 'confirmation',
+			// 	title: `talent_acquisition.shortlist`,
+			// 	message: 'sure_to_move_this_candidate_into_shortlist',
+			// 	actionName: 'shortlist',
+			// 	isAllowed: this.permissionsService.isAllowedAction(),
+			// },
 			{
 				key: 'reject_applicant',
 				icon: 'highlight_off',
@@ -90,29 +93,11 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				isAllowed: this.permissionsService.isAllowedAction(),
 			},
 			{
-				key: 'short_to_job',
-				icon: 'fact_check',
-				title: `talent_acquisition.short_to_job`,
-				message: 'short_candidate_to_job',
-				actionName: 'shortToJob',
-				modal: this.shortToJobModal,
-				isAllowed: this.permissionsService.isAllowedAction(),
-			},
-			{
 				key: 'show_applicant_cv',
 				icon: 'attach_file',
 				title: `talent_acquisition.show_cv`,
 				actionName: 'showCV',
 				type: 'link',
-				isAllowed: this.permissionsService.isAllowedAction(),
-			},
-			{
-				key: 'share_to_hiring_manager',
-				icon: 'people_alt',
-				title: `talent_acquisition.share_to_hiring_manager`,
-				message: 'sure_share_to_hiring_manager',
-				actionName: 'shareToHiringManager',
-				type: 'confirmation',
 				isAllowed: this.permissionsService.isAllowedAction(),
 			},
 			{
@@ -281,7 +266,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 
 	rateJobSeeker(ratingData: any): void {
 		this.talentAcquisitionService
-			.rateCandidate(this.applicantData._id, ratingData)
+			.rateCandidate(this.applicantData.jobseeker._id, ratingData)
 			.subscribe((candidateRating: any) => {
 				this.candidateRating = candidateRating.ratings;
 
@@ -289,7 +274,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 					classname: 'bg-success text-light',
 					delay: TOAST_DEFAULT_DELAY,
 				});
-
+				this.applicationRated.emit();
 				this.closeModal();
 			});
 	}

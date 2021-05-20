@@ -1,6 +1,9 @@
 <div class="row no-gutters mb-2 bg-white primary-radius light-shadow">
 	<div class="page-head px-3 py-2">
+		<!--TODO:: will be shown after demo-->
+		<div></div>
 		<hyr-form-input
+			class="d-none"
 			[input]="selectApplicant"
 			[form]="formGroup"
 			(checkboxUpdated)="applicantToggled.emit(applicantData)"
@@ -10,6 +13,7 @@
 				[actions]="actions"
 				[applicantData]="applicantData"
 				(tagsAdded)="concatenateTags($event)"
+				(applicationRated)="reloadApplication.emit()"
 			></hyr-applicant-actions-list>
 			<span class="text-primary fs-13 pl-3">{{ applicantData.current_stage?.stage?.name }}</span>
 		</div>

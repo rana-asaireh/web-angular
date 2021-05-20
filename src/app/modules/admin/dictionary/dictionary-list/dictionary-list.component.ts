@@ -1,0 +1,228 @@
+import { Component, OnInit } from '@angular/core';
+import { FormGroup } from '@angular/forms';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { ADMIN_ROLES, TOAST_DEFAULT_DELAY, getPaginationInitials } from '@shared/constants';
+import {
+	DictionaryItemGetModel,
+	CategoryDictionaryItemsGetModel,
+	DictionaryItem,
+} from '@shared/models/dictionary.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { CreateDictionaryComponent } from '../create-dictionary/create-dictionary.component';
+import { DictionaryService } from '../services/dictionary.service';
+import { combineLatest, Observable } from 'rxjs';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TranslateService } from '@ngx-translate/core';
+import { ActivatedRoute, ParamMap } from '@angular/router';
+import { Pagination } from '@shared/models/pagination.model';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { LeftNavService } from '@shared/components/left-nav/left-nav.service';
+
+@Component({
+	selector: 'hyr-dictionary-list',
+	templateUrl: './dictionary-list.component.html',
+	styleUrls: ['./dictionary-list.component.scss'],
+})
+export class DictionaryListComponent implements OnInit {
+	canCreate = false;
+	canEdit = false;
+	canDelete = false;
+	canSync = false;
+	category = '';
+	dictionaryItemsList!: CategoryDictionaryItemsGetModel;
+	pagination: Pagination = getPaginationInitials();
+	searchQuery = '';
+	form: FormGroup = new FormGroup({});
+	noResultsFound = false;
+	// TODO: this will be loaded from BE
+	languages: { key: string; value: string }[] = [
+		{ key: 'en', value: 'English' },
+		{ key: 'ar', value: 'Arabic' },
+	];
+
+	constructor(
+		private currentUserService: CurrentUserService,
+		public modalService: NgbModal,
+		private dictionaryService: DictionaryService,
+		private toastService: ToastService,
+		private translateService: TranslateService,
+		private route: ActivatedRoute,
+		private leftNavService: LeftNavService,
+	) {}
+
+	ngOnInit(): void {
+		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_CREATE);
+		this.canEdit = this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_UPDATE);
+		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_DELETE);
+		this.canSync = this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_SYNC);
+		this.route.paramMap.subscribe((params: ParamMap) => {
+			this.category = params.get('category') as string;
+			this.searchQuery = '';
+			this.form.reset();
+			this.loadDictionaryItems();
+		});
+	}
+
+	searchSubmitted({ query }: any): void {
+		this.searchQuery = query;
+		this.pagination.page = 1;
+		this.loadDictionaryItems();
+	}
+
+	openCreateDictionaryModal(formValue?: any, dictionaryItem?: DictionaryItemGetModel): void {
+		const modal = this.modalService.open(CreateDictionaryComponent);
+		modal.componentInstance.languages = this.languages;
+		if (formValue) {
+			modal.componentInstance.formValue = formValue;
+		}
+		modal.result
+			.then(
+				submittedFormValue => {
+					// submit
+					if (formValue && dictionaryItem) {
+						// edit dictionary Item
+						this.editDictionaryItem(submittedFormValue, dictionaryItem);
+					} else {
+						// create new dictionary item
+						this.createDictionaryItem(submittedFormValue);
+					}
+				},
+				() => {},
+			)
+			.catch(() => {})
+			.finally();
+	}
+
+	openEditDictionaryModal(dictionaryItem: DictionaryItemGetModel): void {
+		const formValue = {
+			key: dictionaryItem.key,
+		};
+		dictionaryItem.value.forEach(langValue => {
+			formValue[langValue.lang] = langValue.value;
+		});
+		this.openCreateDictionaryModal(formValue, dictionaryItem);
+	}
+
+	createDictionaryItem(formValue: any): void {
+		const requests: Observable<any>[] = [];
+		Object.keys(formValue).forEach(formValueKey => {
+			if (formValueKey !== 'key') {
+				const dictionaryEntry: DictionaryItem = {
+					lang: formValueKey,
+					category: this.category,
+					key: formValue.key,
+					value: formValue[formValueKey],
+				};
+				requests.push(this.dictionaryService.createItem(dictionaryEntry));
+			}
+		});
+		combineLatest(requests).subscribe(([]) => {
+			this.toastService.show(
+				this.translateService.instant('settings.dictionary.dictionary_entry_created_successfully'),
+				{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+			);
+			this.loadDictionaryItems(this.pagination.page);
+			this.refreshTranslations();
+		});
+	}
+
+	editDictionaryItem(formValue: any, dictionaryItem: DictionaryItemGetModel): void {
+		const requests: Observable<any>[] = [];
+		this.languages.forEach(language => {
+			const dictionaryEntry: DictionaryItem = {
+				lang: language.key,
+				category: this.category,
+				key: dictionaryItem.key,
+				value: formValue[language.key],
+			};
+			const langItem = dictionaryItem.value.find(langValue => langValue.lang === language.key);
+			if (langItem) {
+				requests.push(this.dictionaryService.updateItem(langItem?._id || '', dictionaryEntry));
+			} else {
+				requests.push(this.dictionaryService.createItem(dictionaryEntry));
+			}
+		});
+
+		combineLatest(requests).subscribe(([]) => {
+			this.toastService.show(
+				this.translateService.instant('settings.dictionary.dictionary_entry_updated_successfully'),
+				{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+			);
+			this.loadDictionaryItems(this.pagination.page);
+			this.refreshTranslations();
+		});
+	}
+
+	deleteDictionaryItem(dictionaryItem: DictionaryItemGetModel): void {
+		const modal = this.modalService.open(ModalComponent);
+		modal.componentInstance.body = this.translateService.instant(
+			'settings.dictionary.delete_dictionary_confirmation_body',
+		);
+		modal.result
+			.then(
+				() => {
+					// delete
+					const requests: Observable<any>[] = [];
+					dictionaryItem.value.forEach(langItem => {
+						requests.push(this.dictionaryService.deleteItem(langItem?._id || ''));
+					});
+					combineLatest(requests).subscribe(([]) => {
+						this.toastService.show(
+							this.translateService.instant('settings.dictionary.dictionary_entry_deleted_successfully'),
+							{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+						);
+						this.loadDictionaryItems(this.pagination.page);
+						this.refreshTranslations();
+					});
+				},
+				() => {},
+			)
+			.catch(() => {})
+			.finally();
+	}
+
+	loadDictionaryItems(page?: number): void {
+		this.dictionaryService
+			.getItemsByCategory(this.category, { sort: 'key:asc', page: page || 1, term: this.searchQuery })
+			.subscribe(res => {
+				this.dictionaryItemsList = res;
+				this.noResultsFound = !res.docs.length;
+				this.setPagination(res.page, res.totalDocs, res.limit);
+			});
+	}
+
+	setPagination(page: number, collectionSize: number, pageSize: number): void {
+		this.pagination.page = page;
+		this.pagination.collectionSize = collectionSize;
+		this.pagination.pageSize = pageSize;
+	}
+
+	changePage(event: any): void {
+		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+		this.loadDictionaryItems(this.pagination.page);
+	}
+
+	syncTranslations(): void {
+		this.dictionaryService.syncTranslations().subscribe(() => {
+			this.toastService.show(
+				this.translateService.instant('settings.dictionary.dictionary_synced_successfully'),
+				{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+			);
+			this.refreshTranslations();
+			// let left-nav component reload dictionary categories after sync
+			this.leftNavService.reloadDictionaryCategories();
+		});
+	}
+
+	refreshTranslations(): void {
+		this.translateService.use(this.translateService.currentLang || this.translateService.getDefaultLang());
+		this.translateService.reloadLang(this.translateService.currentLang).subscribe(res => {
+			// set the translations after reload to trigger onTranslationChange
+			this.translateService.setTranslation(this.translateService.currentLang, res);
+		});
+	}
+
+	getLanguageValue(lang: { key: string; value: string }, dictionaryItem: DictionaryItemGetModel): string {
+		return dictionaryItem.value.find(value => value.lang === lang.key)?.value || '';
+	}
+}

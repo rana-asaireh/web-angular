@@ -31,7 +31,7 @@ export class JobsService {
 
 	getInterview(jobPostId: string, jobApplicationId: string): Observable<any> {
 		return this.http
-			.get(`${apiPaths.jobSeeker.interview}?job_post=${jobPostId}&job_application=${jobApplicationId}`)
+			.get(`${apiPaths.jobSeeker.interview}?job_post=${jobPostId}&job_application=${jobApplicationId}&limit=1000`)
 			.pipe(
 				map((data: any) => {
 					return data;

@@ -24,6 +24,7 @@ export class ApplicantCardComponent implements OnInit {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() actions: string[] = [];
 	@Output() applicantToggled = new EventEmitter();
+	@Output() reloadApplication = new EventEmitter();
 	@ViewChild('addTagModal') addTagModal: any;
 	selectApplicant = new Checkbox({
 		key: 'selectApplicant',

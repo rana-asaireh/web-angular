@@ -46,7 +46,6 @@ export class StageFormComponent implements OnInit {
 		key: 'action',
 		label: 'settings.stages_builder.associated_action',
 		options: [],
-		validation: { required: true },
 	});
 	finalStage: InputBase<boolean> = new Checkbox({
 		key: 'final_stage',
@@ -181,21 +180,27 @@ export class StageFormComponent implements OnInit {
 					name: this.form.value.name,
 					skippable: !!this.form.value.skippable,
 					final_stage: !!this.form.value.final_stage,
-					action: this.form.value.action,
+					action: this.form.value.action || undefined,
 					order: 3,
 				},
-				categories: this.categories.map(category => {
-					return {
-						name: category.name,
-						project_locations: category.selectedProjectLocations?.map(
-							(projectLocation: any) => projectLocation.key,
-						),
-						candidate_nationalities: category.selectedCandidateNationalities?.map(
-							(nationality: any) => nationality.key,
-						),
-						check_list: category.check_list,
-					};
-				}),
+				categories: this.categories?.length
+					? this.categories.map(category => {
+							const projectLocations = category.selectedProjectLocations?.map(
+								(projectLocation: any) => projectLocation.key,
+							);
+							const candidateNationalities = category.selectedCandidateNationalities?.map(
+								(nationality: any) => nationality.key,
+							);
+							return {
+								name: category.name,
+								project_locations: projectLocations?.length ? projectLocations : undefined,
+								candidate_nationalities: candidateNationalities?.length
+									? candidateNationalities
+									: undefined,
+								check_list: category.check_list,
+							};
+					  })
+					: undefined,
 			};
 			this.creatingNewStage = true;
 			this.stagesBuilderService.createStage(payload).subscribe(

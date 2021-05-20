@@ -114,6 +114,11 @@ export const ADMIN_ROLES = {
 	STAGE_BUILDER_CREATE: 'stageBuilder_create',
 	STAGE_BUILDER_UPDATE: 'stageBuilder_update',
 	STAGE_BUILDER_DELETE: 'stageBuilder_delete',
+	DICTIONARY_SYNC: 'dictionary_sync',
+	DICTIONARY_LIST: 'dictionary_list',
+	DICTIONARY_CREATE: 'dictionary_create',
+	DICTIONARY_UPDATE: 'dictionary_update',
+	DICTIONARY_DELETE: 'dictionary_delete',
 };
 
 export function getPaginationInitials(): Pagination {
@@ -334,3 +339,5 @@ export const EVALUATION_FORM_VALUES = {
 	FAIR: 40,
 	POOR: 20,
 };
+
+export const INTERVIEW_DURATIONS_CUSTOM = 'custom';

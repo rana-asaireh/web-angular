@@ -26,21 +26,39 @@
 					</label>
 					<label> {{ 'talent_acquisition.duration' | translate }}: </label>
 					<label> {{ 'talent_acquisition.type' | translate }}: </label>
+					<label *ngIf="interview.details.type === INTERVIEW_CHANNEL.ONLINE">
+						{{ 'talent_acquisition.interview_link' | translate }}:
+					</label>
+					<label *ngIf="interview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE">
+						{{ 'talent_acquisition.interview_venue' | translate }}:
+					</label>
 				</div>
 				<div class="d-flex flex-column">
-					<div class="mb-2">
+					<div class="mb-2" *ngIf="interview.slots.length > 1">
 						<a role="button" class="text-primary" (click)="openTimeDetailsForInterview(interview)">
 							{{ 'talent_acquisition.open_interview_date_time' | translate }}
 						</a>
+					</div>
+					<div class="mb-2" *ngIf="interview.slots.length === 1">
+						{{ interview.slots[0].time | date: 'd MMM, y  h:mm a' }}
 					</div>
 					<div class="mb-2" *ngIf="getInterviewersList(interview)">
 						{{ getInterviewersList(interview) }}
 					</div>
 					<div class="mb-2">
 						{{ interview.details.duration }}
+						{{ 'talent_acquisition.min' | translate }}
 					</div>
 					<div class="mb-2">
 						{{ interview.details.type }}
+					</div>
+					<div class="mb-2" *ngIf="interview.details.type === INTERVIEW_CHANNEL.ONLINE">
+						<a [href]="interview.details.online_meetings[0].link" target="_blank">
+							{{ interview.details.online_meetings[0].link }}
+						</a>
+					</div>
+					<div class="mb-2" *ngIf="interview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE">
+						{{ interview.details.address }}
 					</div>
 				</div>
 			</div>
@@ -124,7 +142,11 @@
 							class="flex-grow-1"
 						>
 							<ngb-panel
-								*ngFor="let dateObject of selectedDatesAsAnArray; trackBy: selectedDatesTrackByFunction"
+								*ngFor="
+									let dateObject of selectedDatesAsAnArray;
+									trackBy: selectedDatesTrackByFunction;
+									index as dateObjectIndex
+								"
 								[id]="dateObject.dateString"
 								class="mb-3"
 							>
@@ -163,7 +185,7 @@
 														classes="text-danger mt-4"
 														type="button"
 														icon="delete"
-														(clicked)="removeTimeSlot(i)"
+														(clicked)="removeTimeSlot(i, dateObjectIndex)"
 													>
 													</hyr-button>
 												</div>
