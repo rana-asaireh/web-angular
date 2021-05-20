@@ -263,6 +263,7 @@
 			"update": "Update Evaluation Form",
 			"total_weight_should_equal_100": "Total weight sum should be equal 100",
 			"inner_weights_should_equal_100": "Inner weights sum should be equal 100",
+            "at_least_one_category_should_be_selected": "At least one category should be selected",
 			"add_new_category": "Add new category",
 			"new_evaluation_form_added_successfully": "New evaluation form has been added successfully",
 			"evaluation_form_updated_successfully": "Evaluation form has been updated successfully",
@@ -1242,7 +1243,13 @@
         "waiting_candidate_action": "Waiting Candidate Action",
         "candidate": "Candidate",
         "move_to_on boarding": "Move To On Boarding",
-		"move_to_stage": "Move to {{stage}}"
+		"move_to_stage": "Move to {{stage}}",
+		"profile_accepted_successfully": "Profile accepted successfully",
+		"profile_rejected_successfully": "Profile rejected successfully",
+		"accepted_profile": "accepted",
+		"rejected_profile": "rejected",
+		"interview_link": "Interview link",
+		"interview_venue": "Interview Venue"
 	},
 	"candidate_search": {
 		"all_candidates": "All candidates",
