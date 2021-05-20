@@ -7,7 +7,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { TimePicker } from '@shared/components/form-inputs/components/time-picker/time-picker';
 import { InputBase } from '@shared/components/form-inputs/input-base';
-import { FIXED_ROLES, INTERVIEW_CHANNEL, INTERVIEW_TIME_TYPE } from '@shared/constants';
+import { FIXED_ROLES, INTERVIEW_CHANNEL, INTERVIEW_DURATIONS_CUSTOM, INTERVIEW_TIME_TYPE } from '@shared/constants';
 import { AdminsList } from '@shared/models/admin.model';
 import { EvaluationForms } from '@shared/models/evaluation-forms.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
@@ -46,8 +46,8 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	@Input() evaluationResults: EvaluationResult[] = [];
 	@Input() jobPost!: JobPostGETModel;
 
-	INTERVIEW_DURATIONS_CUSTOM = 'custom';
-	interviewDurations: any = [15, 30, 45, 60, this.INTERVIEW_DURATIONS_CUSTOM];
+	INTERVIEW_DURATIONS_CUSTOM = INTERVIEW_DURATIONS_CUSTOM;
+	interviewDurations: any = [15, 30, 45, 60, INTERVIEW_DURATIONS_CUSTOM];
 	adminsList!: AdminsList;
 	evaluationFormsList!: EvaluationForms;
 	interviewersDropdown!: Dropdown;
@@ -83,6 +83,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	selectedInterview: InterviewGETModel | null = null;
 	@ViewChild('interviewDateTimePopup') interviewDateTimePopup: any;
 	dateTimeDetailsForInterviewModalReference: any;
+
 	constructor(
 		private usersService: UsersService,
 		private evaluationFormsService: EvaluationFormService,
