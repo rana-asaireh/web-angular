@@ -38,9 +38,9 @@ export class AccessGuard implements CanActivate {
 	checkInJob(jobId: string): Observable<boolean> {
 		return this.talentAcquisitionService.getJobPostById(jobId).pipe(
 			map((data: JobPost) => {
-				return this.checkRecruitersAndHiringManagers(
-					data.basic_details.recruiters,
-					data.basic_details.hiring_managers,
+				return (
+					this.checkRecruiters(data.basic_details.recruiters) ||
+					this.checkHiringManagers(data.basic_details.hiring_managers)
 				);
 			}),
 		);
@@ -49,15 +49,12 @@ export class AccessGuard implements CanActivate {
 	checkInApplication(applicationId: string): Observable<boolean> {
 		return this.talentAcquisitionService.getApplicationById(applicationId).pipe(
 			map(data => {
-				return this.checkRecruitersAndHiringManagers(
-					data.job_post.basic_details.recruiters,
-					data.job_post.basic_details.hiring_managers,
-				);
+				return this.checkRecruiters(data.job_post.basic_details.recruiters);
 			}),
 		);
 	}
 
-	checkRecruitersAndHiringManagers(recruiters: any[], hiringMgrs: any[]): boolean {
+	checkRecruiters(recruiters: any[]): boolean {
 		if (this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER)) {
 			// if the user is a recruiter check if they are assigned for this job
 			if (!recruiters.length) {
@@ -70,20 +67,25 @@ export class AccessGuard implements CanActivate {
 			if (rec) {
 				return true;
 			}
-			// if the recruiter is no assigned for this job, check the next case
 		}
-		if (this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER)) {
-			// if the user is a hiring manager, check if they are assigned to this job
-			for (const hiringMgr of hiringMgrs) {
-				for (const admin of hiringMgr.admins) {
-					if (this.currentUserService.getUserData().user._id === (admin._id ? admin._id : admin)) {
-						return true;
-					}
-				}
-			}
-			return false;
-		}
+		// if we reach here, the user does not have access to this page
+		return false;
+	}
 
+	checkHiringManagers(hiringManagers: any[]): boolean {
+		if (this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER)) {
+			// if the user is a hiring manager check if they are assigned for this job
+			if (!hiringManagers.length) {
+				// if no recruiters assigned, allow all recruiters to access
+				return true;
+			}
+			return !!hiringManagers.find(hiringManager => {
+				return (
+					(hiringManager.admins[0] ? hiringManager.admins[0]._id : hiringManager._id) ===
+					this.currentUserService.getUserData().user._id
+				);
+			});
+		}
 		// if we reach here, the user does not have access to this page
 		return false;
 	}
