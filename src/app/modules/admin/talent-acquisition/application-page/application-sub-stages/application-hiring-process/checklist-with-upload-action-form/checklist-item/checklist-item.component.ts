@@ -157,11 +157,10 @@ export class ChecklistItemComponent implements OnChanges {
 		}
 
 		if (this.item.document && this.item.two_way_upload) {
-			if (
-				this.currentUserType === 'Recruiter' &&
-				this.itemValue?.actions[this.itemValue?.actions?.length - 1]?.created_by.type === 'Admin'
-			) {
-				return true;
+			if (this.currentUserType === 'Recruiter') {
+				if (!this.itemValue?.actions?.length || this.itemValue?.actions[0]?.created_by.type === 'Admin') {
+					return true;
+				}
 			}
 			if (this.itemValue?.actions && this.itemValue?.actions?.length) {
 				return this.currentUserType === 'Candidate';
@@ -196,13 +195,28 @@ export class ChecklistItemComponent implements OnChanges {
 	}
 
 	getFieldStatus(): string {
-		if (this.itemValue?.response && 'accepted' in this.itemValue?.response) {
-			if (this.itemValue.response.accepted) {
+		if (
+			this.itemValue?.actions?.length &&
+			this.itemValue?.actions[0]?.response &&
+			'accepted' in this.itemValue?.actions[0]?.response
+		) {
+			if (this.itemValue.actions[0]?.response.accepted) {
 				return 'accepted';
 			} else {
 				return 'rejected';
 			}
 		}
 		return 'pending';
+	}
+
+	hasReason(): any {
+		return this.itemValue?.actions?.length && this.itemValue?.actions[0]?.response?.reason;
+	}
+
+	getReason(): any {
+		if (this.hasReason()) {
+			return this.itemValue?.actions[0]?.response?.reason;
+		}
+		return '';
 	}
 }

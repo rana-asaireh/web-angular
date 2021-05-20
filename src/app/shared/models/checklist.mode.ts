@@ -4,6 +4,7 @@ export interface ChecklistAction {
 	checked?: boolean;
 	file?: string;
 	created_by: User;
+	response?: StatusResponse;
 }
 
 export interface StatusResponse {
@@ -14,6 +15,5 @@ export interface ChecklistResponse {
 	category: ActionCategory;
 	checklist: CheckListItem;
 	actions: ChecklistAction[];
-	response: StatusResponse;
 	_id: string;
 }

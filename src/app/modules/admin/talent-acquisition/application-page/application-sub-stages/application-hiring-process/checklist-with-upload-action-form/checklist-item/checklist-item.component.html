@@ -1,4 +1,4 @@
-<div class="d-flex flex-column">
+<div class="d-flex align-items-center">
 	<label class="mr-4">
 		{{ item.name }}
 	</label>
@@ -37,9 +37,7 @@
 			}}</label>
 			<label class="font-weight-bold text-danger px-2" *ngIf="getFieldStatus() === 'rejected'"
 				>{{ 'talent_acquisition.rejected' | translate }}
-				<span class="font-italic" *ngIf="itemValue?.response?.reason">
-					({{ itemValue?.response?.reason }})
-				</span></label
+				<span class="font-italic" *ngIf="hasReason()"> ({{ getReason() }}) </span></label
 			>
 			<label class="font-weight-bold text-success px-2" *ngIf="getFieldStatus() === 'accepted'">{{
 				'talent_acquisition.approved' | translate
