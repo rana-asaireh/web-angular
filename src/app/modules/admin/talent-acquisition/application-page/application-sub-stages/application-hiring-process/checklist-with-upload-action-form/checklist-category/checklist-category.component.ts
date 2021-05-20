@@ -15,6 +15,7 @@ export class ChecklistCategoryComponent implements OnChanges {
 	@Input() applicationId = '';
 	@Input() checklistValues!: ChecklistResponse[];
 	@Output() checklistItemUpdated = new EventEmitter();
+	showCategory = false;
 
 	constructor(private currentUserService: CurrentUserService) {}
 
@@ -28,6 +29,7 @@ export class ChecklistCategoryComponent implements OnChanges {
 		// return true if the current user role is listed in the "incharge" roles
 		// if super admin, can do anything
 		if (this.currentUserService.isSuperAdmin() || this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key)) {
+			this.showCategory = true;
 			return true;
 		}
 		// check if candidate
@@ -39,6 +41,7 @@ export class ChecklistCategoryComponent implements OnChanges {
 				const matchedNationality = this.category.candidate_nationalities?.find(
 					(nationality: any) => nationality._id === userNationality,
 				);
+				this.showCategory = !!matchedNationality;
 				return !!matchedNationality;
 			}
 		}
