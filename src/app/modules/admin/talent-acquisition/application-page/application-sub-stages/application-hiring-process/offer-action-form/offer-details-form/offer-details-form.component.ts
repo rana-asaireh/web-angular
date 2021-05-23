@@ -7,6 +7,9 @@ import { TalentAcquisitionService } from '../../../../../services/talent-acquisi
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { OfferLetter } from '@shared/models/offer-letter';
+import { Subject } from 'rxjs';
+import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-offer-details-form',
@@ -19,6 +22,7 @@ export class OfferDetailsFormComponent implements OnInit {
 		private applicationDetailService: ApplicationDetailService,
 		private talentAcquisitionService: TalentAcquisitionService,
 		private fb: FormBuilder,
+		private translateService: TranslateService,
 	) {}
 	@Output() offerShared = new EventEmitter<any>();
 	@Output() formSubmitted = new EventEmitter<any>();
@@ -53,6 +57,7 @@ export class OfferDetailsFormComponent implements OnInit {
 	offerInformation: any;
 	salaryScale = '';
 	offerLettersList!: OfferLetter[];
+	salaryChanged: Subject<string> = new Subject<string>();
 
 	ngOnInit(): void {
 		this.initializeForm();
@@ -89,8 +94,9 @@ export class OfferDetailsFormComponent implements OnInit {
 
 				// preselect first offer
 				if (data.docs && data.docs[0]) {
+					this.selectedOfferId = data.docs[0]._id;
 					this.offerLetters.patchValue(data.docs[0]._id);
-					this.offerLetterChanged({ id: data.docs[0]._id });
+					this.offerLetterChanged({ id: this.selectedOfferId });
 				}
 			});
 		});
@@ -98,6 +104,40 @@ export class OfferDetailsFormComponent implements OnInit {
 
 	initDefaultOfferLetter(offerId: string): void {
 		this.offerLetters.patchValue([offerId]);
+	}
+
+	salaryToBeOfferUpdated(filterText: any): void {
+		if (this.salaryChanged.observers.length === 0) {
+			this.salaryChanged.pipe(debounceTime(1000), distinctUntilChanged()).subscribe(filterQuery => {
+				this.calculateBenefits(filterQuery);
+			});
+		}
+		this.salaryChanged.next(filterText);
+	}
+
+	calculateBenefits(event: any): void {
+		this.applicationDetailService.calculateBenefits(event.control.value, this.applicationId).subscribe(data => {
+			this.editorContent = '';
+			// get the original offer template
+			this.offerLetterChanged({ id: this.selectedOfferId });
+
+			// append generated benefits to offer editor
+			let benefitsList = `<br/> </br> <strong> ${this.translateService.instant(
+				'settings.offer_settings.benefits_list',
+			)} </strong> <br/>`;
+			data.forEach((benefit: any) => {
+				benefitsList += `<br/> <strong>${benefit?.name}  ${
+					benefit.value ? parseFloat(benefit?.value).toFixed(2) : ''
+				} </strong>`;
+
+				if (benefit.sub_benefits && benefit.sub_benefits.length) {
+					benefit.sub_benefits.forEach((info: any) => {
+						benefitsList += `<p>&nbsp;&nbsp; ${info.name}  ${parseFloat(info?.value).toFixed(2)}</p>`;
+					});
+				}
+			});
+			this.editorContent += benefitsList;
+		});
 	}
 
 	getSalaryScaleUnits(): void {

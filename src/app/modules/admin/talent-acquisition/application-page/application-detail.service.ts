@@ -36,6 +36,24 @@ export class ApplicationDetailService {
 	}
 
 	/**
+	 * calculate benefits
+	 * @return Observable
+	 */
+	calculateBenefits(salary: string, applicationId: string): Observable<any> {
+		return this.http
+			.get(
+				`${apiPaths.admin.offerSettings.calculateBenefits
+					.replace('{id}', applicationId)
+					.replace('{salary}', salary)}`,
+			)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	/**
 	 * generate new offer letter
 	 * @return Observable
 	 */

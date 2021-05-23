@@ -19,11 +19,13 @@ export class SalaryBenefitsService {
 	 * @return Observable
 	 */
 	getSalaryBenefits(status: string = FilterStatusOptions.ACTIVE): Observable<JobBenefit> {
-		return this.http.get(`${apiPaths.admin.offerSettings.salaryBenefitsList}?status=${status}`).pipe(
-			map((data: any) => {
-				return data as JobBenefit;
-			}),
-		);
+		return this.http
+			.get(`${apiPaths.admin.offerSettings.salaryBenefitsList}?status=${status}&sort=createdAt:-1`)
+			.pipe(
+				map((data: any) => {
+					return data as JobBenefit;
+				}),
+			);
 	}
 
 	/**
