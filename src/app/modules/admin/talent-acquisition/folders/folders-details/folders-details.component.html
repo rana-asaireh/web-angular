@@ -8,11 +8,11 @@
 	<hr />
 	<!-- folder page content -->
 	<div class="row">
-		<div class="col-12 col-md-9" *ngIf="candidates && candidates.docs && candidates.docs.length">
+		<div class="col-12 col-md-9" *ngIf="folderJobseekers && folderJobseekers.docs && folderJobseekers.docs.length">
 			<hyr-candidate-card
-				*ngFor="let candidate of candidates.docs"
-				[profile]="candidate"
-				[currency]="currency"
+				*ngFor="let candidate of folderJobseekers.docs"
+				[profile]="candidate.job_seeker"
+				[currency]="'usd'"
 			></hyr-candidate-card>
 			<hyr-pagination
 				*ngIf="candidates && candidates.totalPages > 1"

@@ -19,6 +19,7 @@ export class FoldersDetailsComponent implements OnInit {
 	searchQuery = '';
 	term = '';
 	filterFormGroupValue = '';
+	folderJobseekers!: any;
 	loadCandidateSubject = new Subject<any>();
 	filters: Filters | null = null;
 
@@ -26,6 +27,9 @@ export class FoldersDetailsComponent implements OnInit {
 
 	ngOnInit(): void {
 		const id = this.route.snapshot.paramMap.get('id') || '';
-		this.talentAcquisitionService.getJobseekersInFolder(id, {}).subscribe(result => console.log(result));
+		this.talentAcquisitionService.getJobseekersInFolder(id, {}).subscribe((result: any) => {
+			this.folderJobseekers = result;
+			console.log(result);
+		});
 	}
 }
