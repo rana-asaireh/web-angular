@@ -9,6 +9,7 @@ import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobBenefit } from '@shared/models/job-benefit.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-salary-benefits-list',
@@ -22,6 +23,7 @@ export class SalaryBenefitsListComponent implements OnInit {
 		public translateService: TranslateService,
 		public activeModal: NgbActiveModal,
 		private currentUserService: CurrentUserService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	benefitsList!: JobBenefit;
@@ -32,10 +34,18 @@ export class SalaryBenefitsListComponent implements OnInit {
 	canDelete = false;
 	noResultsFound = false;
 	formGroup: FormGroup = new FormGroup({});
+	defaultCurrency = '';
 
 	ngOnInit(): void {
 		this.getSalaryBenefits();
 		this.initRoles();
+		this.getWebsiteSettings();
+	}
+
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.getWebsiteSettings().subscribe((settings: any) => {
+			this.defaultCurrency = settings.default_currency;
+		});
 	}
 
 	initRoles(): void {

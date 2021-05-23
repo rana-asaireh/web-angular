@@ -8,7 +8,7 @@ import { InputBase } from '../../input-base';
 	styleUrls: ['./dropdown.component.scss'],
 })
 export class DropdownComponent implements OnInit, OnChanges {
-	menuModel: null | string = '';
+	menuModel: null | string = null;
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() dropdownChanged = new EventEmitter<any>();
@@ -80,9 +80,12 @@ export class DropdownComponent implements OnInit, OnChanges {
 			if (
 				selectedOptionIndex === -1 &&
 				this.input.options &&
-				changes.input.currentValue.config.currentOption._id !== -1
+				changes.input.currentValue.config.currentOption._id !== -1 &&
+				Object.keys(changes.input.currentValue.config.currentOption).length
 			) {
-				this.input.options.push(changes.input.currentValue.config.currentOption);
+				if (changes.input.currentValue.config.currentOption.value) {
+					this.input.options.push(changes.input.currentValue.config.currentOption);
+				}
 			}
 		}
 	}
