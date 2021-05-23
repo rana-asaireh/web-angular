@@ -1,7 +1,7 @@
 import { JobSeeker } from '@shared/models/applicant';
 import { TalentAcquisitionService } from '../../services/talent-acquisition.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { CandidateSearchService } from '../services/candidate-search.service';
 import { Pagination } from '@shared/models/pagination.model';
 import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
@@ -20,6 +20,8 @@ import { Filters } from '@shared/models/filterAccordionSection.model';
 	styleUrls: ['./candidates-list.component.scss'],
 })
 export class CandidatesListComponent implements OnInit {
+	@Input() candidatesPage = true;
+	@Input() candidatesData: any;
 	candidates!: JobSeekers;
 	currency = '';
 	pagination: Pagination = getPaginationInitials();
@@ -28,7 +30,6 @@ export class CandidatesListComponent implements OnInit {
 	filterFormGroupValue = '';
 	loadCandidateSubject = new Subject<any>();
 	filters: Filters | null = null;
-
 	constructor(
 		private candidateSearchService: CandidateSearchService,
 		private websiteSettingsService: WebsiteSettingsService,
@@ -38,16 +39,30 @@ export class CandidatesListComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.loadCandidates().subscribe(() => {});
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.currency = settings.default_currency;
 		});
-		this.loadCandidateSubject
-			.pipe(
-				debounceTime(200),
-				switchMap(() => this.loadCandidates()),
-			)
-			.subscribe(() => {});
+		if (this.candidatesPage) {
+			this.loadCandidates().subscribe(() => {});
+
+			this.loadCandidateSubject
+				.pipe(
+					debounceTime(200),
+					switchMap(() => this.loadCandidates()),
+				)
+				.subscribe(() => {});
+		} else {
+			console.log(this.candidatesData);
+			if (this.candidatesData?.docs?.length) {
+				this.candidatesData.docs = this.candidatesData?.docs.map((response: any) => response.job_seeker);
+				this.candidates = this.candidatesData;
+				this.setPagination(
+					this.candidatesData?.page,
+					this.candidatesData?.totalDocs,
+					this.candidatesData?.limit,
+				);
+			}
+		}
 	}
 	// TODO: enhance filters form keys
 	filter(formGroupValue: any): void {

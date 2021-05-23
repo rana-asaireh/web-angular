@@ -1,7 +1,7 @@
 <div class="d-flex flex-column">
 	<!-- Search page header -->
 	<div class="d-flex flex-column">
-		<span class="font-weight-bold text-dark mb-2">
+		<span class="font-weight-bold text-dark mb-2" *ngIf="candidatesPage">
 			{{ 'candidate_search.all_candidates' | translate }}
 		</span>
 		<hyr-search-bar
@@ -20,7 +20,7 @@
 		<div class="col-12 col-md-3 pl-3">
 			<hyr-talent-acquisition-filters
 				[hideSearchBar]="true"
-				[filters]="filters"
+				[filters]="candidatesPage ? filters : null"
 				(filter)="filter($event)"
 			></hyr-talent-acquisition-filters>
 		</div>

@@ -929,6 +929,7 @@
 		"salary_scale_structure": "Salary scale structure"
 	},
 	"talent_acquisition": {
+        "folder_header": "Folder",
 		"location": "Location",
         "active": "Active",
 		"professional_information": "Professional Information",

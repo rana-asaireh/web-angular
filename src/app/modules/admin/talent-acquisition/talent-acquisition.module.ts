@@ -1,3 +1,5 @@
+import { CandidateProfileComponent } from './candidate-search/candidate-profile/candidate-profile.component';
+import { CandidatesListComponent } from './candidate-search/candidates-list/candidates-list.component';
 import { JobSeekerModule } from '../../job-seeker/job-seeker.module';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -111,6 +113,8 @@ const declarations = [
 	RejectOfferModalComponent,
 	OffersListHistoryComponent,
 	EvaluationResultsComponent,
+	CandidatesListComponent,
+	CandidateProfileComponent,
 ];
 @NgModule({
 	declarations,

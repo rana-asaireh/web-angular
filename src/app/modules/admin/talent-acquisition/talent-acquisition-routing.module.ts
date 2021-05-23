@@ -9,6 +9,8 @@ import { SuggestedCandidatesComponent } from './suggested-candidates/suggested-c
 import { AccessGuard } from './guards/access.guard';
 import { FoldersListGuard } from './guards/folders-list.guard';
 import { CandidateSearchGuard } from './candidate-search/guards/candidate-search.guard';
+import { CandidatesListComponent } from './candidate-search/candidates-list/candidates-list.component';
+import { CandidateProfileComponent } from './candidate-search/candidate-profile/candidate-profile.component';
 
 const routes: Routes = [
 	{ path: 'suggested-candidates/:jobId', component: SuggestedCandidatesComponent },
@@ -24,7 +26,11 @@ const routes: Routes = [
 	{
 		path: 'candidate-search',
 		canActivate: [CandidateSearchGuard],
-		loadChildren: () => import('./candidate-search/candidate-search.module').then(m => m.CandidateSearchModule),
+		component: CandidatesListComponent,
+	},
+	{
+		path: 'candidate-search/profile/:id',
+		component: CandidateProfileComponent,
 	},
 ];
 

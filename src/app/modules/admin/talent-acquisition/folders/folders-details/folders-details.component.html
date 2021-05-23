@@ -1,28 +1,20 @@
 <div class="d-flex flex-column">
 	<!-- Search page header -->
 	<div class="d-flex flex-column">
-		<span class="font-weight-bold text-dark mb-2">
-			{{ 'candidate_search.all_candidates' }}
+		<span class="font-weight-bold text-dark">
+			{{ 'talent_acquisition.folder_header' | translate }}:
+			{{ folderName }}
 		</span>
 	</div>
 	<hr />
 	<!-- folder page content -->
 	<div class="row">
-		<div class="col-12 col-md-9" *ngIf="folderJobseekers && folderJobseekers.docs && folderJobseekers.docs.length">
-			<hyr-candidate-card
-				*ngFor="let candidate of folderJobseekers.docs"
-				[profile]="candidate.job_seeker"
-				[currency]="'usd'"
-			></hyr-candidate-card>
-			<hyr-pagination
-				*ngIf="candidates && candidates.totalPages > 1"
-				[page]="pagination.page"
-				[collectionSize]="pagination.collectionSize"
-				[pageSize]="pagination.pageSize"
-				class="d-flex align-items-end justify-content-end flex-fill text-capitalize m-1"
-				[maxSize]="5"
-			>
-			</hyr-pagination>
+		<div class="col-12">
+			<hyr-candidates-list
+				*ngIf="folderJobseekers"
+				[candidatesPage]="false"
+				[candidatesData]="folderJobseekers"
+			></hyr-candidates-list>
 		</div>
 	</div>
 </div>
