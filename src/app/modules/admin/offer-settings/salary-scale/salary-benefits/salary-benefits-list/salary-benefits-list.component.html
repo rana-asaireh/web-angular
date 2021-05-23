@@ -92,7 +92,7 @@
 						[routerLink]="'./submit/' + benefit._id"
 						classes="primary-border mx-2"
 						icon="create"
-						*ngIf="canUpdate"
+						*ngIf="canUpdate && !benefit.deleted"
 					>
 					</hyr-button>
 					<hyr-button
