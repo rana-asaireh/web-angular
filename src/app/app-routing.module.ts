@@ -10,6 +10,7 @@ import { IsAdminGuard } from './modules/admin/guards/isAdmin.guard';
 import { IsJobSeekerGuard } from './modules/job-seeker/guards/is-job-seeker.guard';
 import { AgencyLayoutComponent } from './layout/agency-layout/agency-layout.component';
 import { IsAgencyGuard } from './modules/agency/guards/isAgency.guard';
+import { DefaultPathGuard } from './guards/default-path.guard';
 
 const routes: Routes = [
 	{
@@ -104,6 +105,7 @@ const routes: Routes = [
 	},
 	{ path: '', redirectTo: '/admin/users', pathMatch: 'full' },
 
+	{ path: '', canActivate: [DefaultPathGuard], children: [], pathMatch: 'full' },
 	{ path: '**', component: PageNotFoundLayoutComponent },
 ];
 
