@@ -6,6 +6,7 @@ import { UnauthenticatedLayoutComponent } from './unauthenticated-layout/unauthe
 import { RouterModule } from '@angular/router';
 import { SharedModule } from '../shared/shared.module';
 import { JobSeekerLayoutComponent } from './job-seeker-layout/job-seeker-layout.component';
+import { AgencyLayoutComponent } from './agency-layout/agency-layout.component';
 // import { HeaderComponent } from '../shared/components/header/header.component';
 // import { LeftNavComponent } from '../shared/components/left-nav/left-nav.component';
 
@@ -15,6 +16,7 @@ import { JobSeekerLayoutComponent } from './job-seeker-layout/job-seeker-layout.
 		PageNotFoundLayoutComponent,
 		UnauthenticatedLayoutComponent,
 		JobSeekerLayoutComponent,
+		AgencyLayoutComponent,
 	],
 	imports: [CommonModule, RouterModule, SharedModule],
 })

@@ -8,6 +8,8 @@ import { AdminRoutingModule } from './modules/admin/admin-routing.module';
 import { JobSeekerLayoutComponent } from './layout/job-seeker-layout/job-seeker-layout.component';
 import { IsAdminGuard } from './modules/admin/guards/isAdmin.guard';
 import { IsJobSeekerGuard } from './modules/job-seeker/guards/is-job-seeker.guard';
+import { AgencyLayoutComponent } from './layout/agency-layout/agency-layout.component';
+import { IsAgencyGuard } from './modules/agency/guards/isAdmin.guard';
 
 const routes: Routes = [
 	{
@@ -92,8 +94,16 @@ const routes: Routes = [
 			},
 		],
 	},
+	{
+		path: 'agency',
+		component: AgencyLayoutComponent,
+		canActivate: [AuthenticatedGuard, IsAgencyGuard],
+		children: [
+			{ path: '', loadChildren: () => import('./modules/agency/agency.module').then(m => m.AgencyModule) },
+		],
+	},
 	{ path: '', redirectTo: '/admin/users', pathMatch: 'full' },
-	{ path: 'agency', loadChildren: () => import('./modules/agency/agency.module').then(m => m.AgencyModule) },
+
 	{ path: '**', component: PageNotFoundLayoutComponent },
 ];
 
