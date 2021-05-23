@@ -14,7 +14,7 @@
 							classes="btn-primary"
 							label="settings.dropdown_values.create_new"
 							(clicked)="createNewCountry()"
-							*ngIf="canCreateCountry"
+							*ngIf="canCreateCountry && !isUniversity"
 						>
 						</hyr-button>
 					</div>
@@ -41,14 +41,14 @@
 							<hyr-button
 								(click)="onEditCountry(country)"
 								classes="btn-edit p-1 mr-1 primary-border"
-								*ngIf="country[type + '_enabled'] && canUpdateCountry"
+								*ngIf="country[type + '_enabled'] && canUpdateCountry && !isUniversity"
 								icon=" create"
 							>
 							</hyr-button>
 							<hyr-button
 								(click)="onDeleteCountry(country)"
 								classes="btn-delete p-1 primary-border"
-								*ngIf="country[type + '_enabled'] && canDeleteCountry"
+								*ngIf="country[type + '_enabled'] && canDeleteCountry && !isUniversity"
 								icon="delete"
 							>
 							</hyr-button>
