@@ -109,7 +109,16 @@ export const ADMIN_ROLES = {
 	JOB_POST_UPDATE: 'jobPost_update',
 	JOB_POST_DELETE: 'jobPost_delete',
 	PERMISSIONS_LIST: 'permissions_list',
+	JOB_APPLICATION_STAGES_CONTROL: 'jobApplication_stages_control',
 	CANDIDATE_SEARCH_LIST: 'candidateSearch_list',
+	STAGE_BUILDER_CREATE: 'stageBuilder_create',
+	STAGE_BUILDER_UPDATE: 'stageBuilder_update',
+	STAGE_BUILDER_DELETE: 'stageBuilder_delete',
+	DICTIONARY_SYNC: 'dictionary_sync',
+	DICTIONARY_LIST: 'dictionary_list',
+	DICTIONARY_CREATE: 'dictionary_create',
+	DICTIONARY_UPDATE: 'dictionary_update',
+	DICTIONARY_DELETE: 'dictionary_delete',
 };
 
 export function getPaginationInitials(): Pagination {
@@ -241,14 +250,6 @@ export const NOTICE_PERIODS = [
 	},
 ];
 
-export const ACTIONS = {
-	INTERVIEW: 'interview',
-	PROFILE_APPROVAL: 'profile_approval',
-	CHECKLIST_WITH_UPLOAD: 'checklist_with_upload',
-	OFFER_CYCLE: 'offer_cycle',
-	BOARDING_LIST: 'boarding_list',
-	SHARED: 'shared',
-};
 export const APPLICATION_STAGES = {
 	APPLICATION: 'Applications',
 	APPLIED: 'Applied',
@@ -277,7 +278,7 @@ export const STAGE_ACTIONS = {
 	REVIEWED: 'reviewed',
 	SHORTLISTED: 'shortlisted',
 	SHARED: 'shared',
-	INTERVIEW: 'interview',
+	INTERVIEW: 'Interview',
 	TEST: 'test',
 	CHECKLIST_WITH_UPLOAD: 'checklist_with_upload',
 	OFFER_CYCLE: 'offer_cycle',
@@ -286,6 +287,8 @@ export const STAGE_ACTIONS = {
 	VISA_APPLICATION_PROCESS_CHECKLIST: 'visa_application_process_checklist',
 	UNSUCCESSFUL: 'unsuccessful',
 	JUNK: 'junk',
+	PROFILE_APPROVAL: 'profile_approval',
+	BOARDING_LIST: 'boarding_list',
 };
 
 export const STAGE_FIXED_NAMES = {
@@ -336,3 +339,5 @@ export const EVALUATION_FORM_VALUES = {
 	FAIR: 40,
 	POOR: 20,
 };
+
+export const INTERVIEW_DURATIONS_CUSTOM = 'custom';

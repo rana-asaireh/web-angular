@@ -38,6 +38,7 @@ export class JobPostsListComponent implements OnInit {
 	isPublishedJobsTabVisible = false;
 	isInterviewTabVisible = false;
 	isSharedTabVisible = false;
+	isSharedOffersTabVisible = false;
 
 	constructor(
 		private modalService: NgbModal,
@@ -58,6 +59,7 @@ export class JobPostsListComponent implements OnInit {
 				this.openJobPostSubmit(params['jop-post-id']);
 			}
 		});
+
 		this.jobPostListService.getStatuses().subscribe((data: any) => {
 			this.statusList = data;
 		});
@@ -83,6 +85,11 @@ export class JobPostsListComponent implements OnInit {
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 			this.currentUserService.isSuperAdmin();
 
+		this.isSharedOffersTabVisible =
+			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+			this.currentUserService.isSuperAdmin();
+
 		this.setActiveTab();
 	}
 
@@ -93,14 +100,19 @@ export class JobPostsListComponent implements OnInit {
 	}
 
 	setActiveTab(): void {
-		if (this.isBudgetedVacanciesTabVisible) {
-			this.activeTab = 'budgeted_vacancies';
-		} else if (this.isPublishedJobsTabVisible) {
+		const currentRoute = this.router.url;
+		if (currentRoute.includes('job_requisitions')) {
+			this.activeTab = 'job_requisitions';
+		} else if (currentRoute.includes('published_jobs') && this.isPublishedJobsTabVisible) {
 			this.activeTab = 'published_jobs';
-		} else if (this.isInterviewTabVisible) {
+		} else if (currentRoute.includes('interviews') && this.isInterviewTabVisible) {
 			this.activeTab = 'interviews';
-		} else if (this.isSharedTabVisible) {
+		} else if (currentRoute.includes('shared') && this.isSharedTabVisible) {
 			this.activeTab = 'shared';
+		} else if (currentRoute.includes('shared_offers') && this.isSharedOffersTabVisible) {
+			this.activeTab = 'shared_offers';
+		} else if (this.isBudgetedVacanciesTabVisible) {
+			this.activeTab = 'budgeted_vacancies';
 		} else {
 			this.activeTab = 'job_requisitions';
 		}
@@ -138,9 +150,11 @@ export class JobPostsListComponent implements OnInit {
 				this.reloadAllTabsPosts();
 				// clear rout parmas, as the popup is no longer open
 				this.clearRouteParameters('jop-post-popup');
+				this.clearRouteParameters('jop-post-id');
 			},
 			() => {
 				// clear rout parmas, as the popup is no longer open
+				this.clearRouteParameters('jop-post-id');
 				this.clearRouteParameters('jop-post-popup');
 			},
 		);
@@ -190,5 +204,10 @@ export class JobPostsListComponent implements OnInit {
 
 	changeTab(tabId: string): void {
 		this.activeTab = tabId;
+		this.router.navigate([], {
+			relativeTo: this.activatedRoute,
+			queryParams: { 'selected-tab': tabId },
+			queryParamsHandling: 'merge',
+		});
 	}
 }

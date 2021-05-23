@@ -1,20 +1,17 @@
 <div>
-	<div *ngIf="!editMode" class="bg-body pb-4">
+	<div *ngIf="!editMode && !evaluationResults.length" class="bg-body pb-4">
 		<div *ngFor="let interview of interviewsList" class="card w-100 mb-4 p-4">
 			<div class="d-flex justify-content-between align-items-center">
 				<h6>
 					{{ 'talent_acquisition.interview_details' | translate }}
 				</h6>
-				<h6
-					class="text-success"
-					*ngIf="interview.interview.details.response && interview.interview.details.response.accepted"
-				>
+				<h6 class="text-success" *ngIf="interview.details.response && interview.details.response.accepted">
 					{{ 'talent_acquisition.approved' | translate }}
 				</h6>
 				<h6
 					class="text-danger"
-					*ngIf="interview.interview.details.response && !interview.interview.details.response.accepted"
-					[ngbTooltip]="interview.interview.details.response.reason"
+					*ngIf="interview.details.response && !interview.details.response.accepted"
+					[ngbTooltip]="interview.details.response.reason"
 					placement="bottom"
 				>
 					{{ 'talent_acquisition.rejected' | translate }}
@@ -24,30 +21,51 @@
 			<div class="d-flex">
 				<div class="d-flex flex-column mr-2">
 					<label> {{ 'talent_acquisition.interview_date_and_time' | translate }}: </label>
-					<label *ngIf="getInterviewersList(interview.interview)">
+					<label *ngIf="getInterviewersList(interview)">
 						{{ 'talent_acquisition.interviewers' | translate }}:
 					</label>
 					<label> {{ 'talent_acquisition.duration' | translate }}: </label>
 					<label> {{ 'talent_acquisition.type' | translate }}: </label>
+					<label *ngIf="interview.details.type === INTERVIEW_CHANNEL.ONLINE">
+						{{ 'talent_acquisition.interview_link' | translate }}:
+					</label>
+					<label *ngIf="interview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE">
+						{{ 'talent_acquisition.interview_venue' | translate }}:
+					</label>
 				</div>
 				<div class="d-flex flex-column">
-					<div class="mb-2">
+					<div class="mb-2" *ngIf="interview.slots.length > 1">
 						<a role="button" class="text-primary" (click)="openTimeDetailsForInterview(interview)">
 							{{ 'talent_acquisition.open_interview_date_time' | translate }}
 						</a>
 					</div>
-					<div class="mb-2" *ngIf="getInterviewersList(interview.interview)">
-						{{ getInterviewersList(interview.interview) }}
+					<div class="mb-2" *ngIf="interview.slots.length === 1">
+						{{ interview.slots[0].time | date: 'd MMM, y  h:mm a' }}
+					</div>
+					<div class="mb-2" *ngIf="getInterviewersList(interview)">
+						{{ getInterviewersList(interview) }}
 					</div>
 					<div class="mb-2">
-						{{ interview.interview.details.duration }}
+						{{ interview.details.duration }}
+						{{ 'talent_acquisition.min' | translate }}
 					</div>
 					<div class="mb-2">
-						{{ interview.interview.details.type }}
+						{{ interview.details.type }}
+					</div>
+					<div class="mb-2" *ngIf="interview.details.type === INTERVIEW_CHANNEL.ONLINE">
+						<a [href]="interview.details.online_meetings[0].link" target="_blank">
+							{{ interview.details.online_meetings[0].link }}
+						</a>
+					</div>
+					<div class="mb-2" *ngIf="interview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE">
+						{{ interview.details.address }}
 					</div>
 				</div>
 			</div>
 		</div>
+	</div>
+	<div *ngIf="evaluationResults.length" class="bg-body">
+		<hyr-evaluation-results [evaluationResults]="evaluationResults" [jobPost]="jobPost"></hyr-evaluation-results>
 	</div>
 	<div
 		[formGroup]="interviewForm"
@@ -124,7 +142,11 @@
 							class="flex-grow-1"
 						>
 							<ngb-panel
-								*ngFor="let dateObject of selectedDatesAsAnArray; trackBy: selectedDatesTrackByFunction"
+								*ngFor="
+									let dateObject of selectedDatesAsAnArray;
+									trackBy: selectedDatesTrackByFunction;
+									index as dateObjectIndex
+								"
 								[id]="dateObject.dateString"
 								class="mb-3"
 							>
@@ -163,7 +185,7 @@
 														classes="text-danger mt-4"
 														type="button"
 														icon="delete"
-														(clicked)="removeTimeSlot(i)"
+														(clicked)="removeTimeSlot(i, dateObjectIndex)"
 													>
 													</hyr-button>
 												</div>
@@ -219,9 +241,9 @@
 
 <ng-template #interviewDateTimePopup>
 	<div
-		*ngIf="selectedInterview && selectedInterview.interview"
+		*ngIf="selectedInterview"
 		class="d-flex p-4 justify-content-center"
-		[innerHtml]="getInterviewTimeString(selectedInterview.interview)"
+		[innerHtml]="getInterviewTimeString(selectedInterview)"
 	></div>
 	<div class="d-flex justify-content-center p-4">
 		<hyr-button

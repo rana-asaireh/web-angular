@@ -1,0 +1,45 @@
+<div class="modal-header p-4">
+	<h6 class="modal-title w-100 fs-15 font-weight-bold gray-text-600 mb-3 text-center">
+		{{ 'talent_acquisition.offers_history_list' | translate }}
+	</h6>
+</div>
+<div class="modal-body pt-0 px-4">
+	<div
+		class="d-flex justify-content-between w-100 border-bottom mb-2 pb-2"
+		[ngClass]="{ 'border-bottom': !last }"
+		*ngFor="let offer of offersList; let last = last"
+	>
+		<div class="d-flex justify-content-between w-100">
+			<div class="col-6">
+				<h6 class="mb-0">{{ offer.offer_letter?.name }}</h6>
+				<span class="fs-13">
+					{{ offer.createdAt | date: 'd MMM, y h:mm' }}
+				</span>
+			</div>
+			<div class="d-flex justify-content-start col-5">
+				<hyr-button
+					type="button"
+					classes="btn-sm primary-border primary-radius px-3 mb-2"
+					label="job_seeker.preview"
+					(clicked)="previewOffer(offer)"
+				></hyr-button>
+				<div class="ml-2">
+					<span *ngIf="offer.active_offer" class="text-success">{{
+						'talent_acquisition.active' | translate
+					}}</span>
+					<span *ngIf="!offer.active_offer" class="text-danger">{{
+						'talent_acquisition.inactive' | translate
+					}}</span>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal-footer d-flex justify-content-end">
+	<hyr-button
+		(clicked)="closeModal()"
+		type="button"
+		classes="btn-sm btn-outline-primary"
+		label="others.close"
+	></hyr-button>
+</div>

@@ -3,6 +3,7 @@ import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
+import { Approver, ApproversData, HiringOfferModel } from '@shared/models/hiring-offer.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -27,7 +28,7 @@ export class ApplicationDetailService {
 	 * @return Observable
 	 */
 	getSalaryScaleUnits(): Observable<any> {
-		return this.http.get(apiPaths.admin.offerSettings.getScaleUnits).pipe(
+		return this.http.get(apiPaths.admin.offerSettings.salaryScaleLevels).pipe(
 			map((data: any) => {
 				return data;
 			}),
@@ -52,8 +53,52 @@ export class ApplicationDetailService {
 	 * get applications offers
 	 * @return Observable
 	 */
-	getApplicationOffers(applicationId: string): Observable<any> {
-		return this.http.get(apiPaths.admin.talentAcquisition.getApplicationOffers.replace('{id}', applicationId)).pipe(
+	getApplicationOffersHistory(applicationId: string, active: boolean = true): Observable<any> {
+		return this.http
+			.get(
+				apiPaths.admin.talentAcquisition.getApplicationOffersHistory.replace('{id}', applicationId) +
+					'?active=' +
+					active,
+			)
+			.pipe(
+				map((data: any) => {
+					/*
+					 * approved = 3 => waiting [approver , jobseeker] still not required from them to approve
+					 * approved = 2 => pending should do action [accept, reject]
+					 * approved = 1 => accepted
+					 * approved = 0 => rejected
+					 * */
+
+					// TODO:: till the backend fix this , need to get approved value from approver and add it to matched Approver
+					data.forEach((offer: HiringOfferModel) => {
+						offer.Approvers.map((approverToFormat: ApproversData) => {
+							const matchedApprover = offer.approvers.find((approver: Approver) => {
+								return approver.approver === approverToFormat._id;
+							});
+
+							if (matchedApprover) {
+								approverToFormat.approved = matchedApprover.approved;
+								approverToFormat.reason = matchedApprover.reason;
+								approverToFormat.shared_at = matchedApprover.shared_at;
+							}
+						});
+					});
+
+					return data as HiringOfferModel[];
+				}),
+			);
+	}
+
+	/**
+	 * share offer letter with approvals | candidate
+	 * @return Observable
+	 */
+	shareOfferLetter($event: any): Observable<any> {
+		const shareWithApi = $event.isApproversFirst
+			? apiPaths.admin.talentAcquisition.shareOfferWithApprovers.replace('{id}', $event.selectedOfferId)
+			: apiPaths.admin.talentAcquisition.shareOfferWithCandidate.replace('{id}', $event.selectedOfferId);
+
+		return this.http.put(shareWithApi, {}).pipe(
 			map((data: any) => {
 				return data;
 			}),
@@ -61,11 +106,63 @@ export class ApplicationDetailService {
 	}
 
 	/**
-	 * share offer letter with approvals
+	 * generate salary scale
 	 * @return Observable
 	 */
-	shareOfferLetterWithApprovals(offerId: string): Observable<any> {
-		return this.http.put(apiPaths.admin.talentAcquisition.shareOfferLetter.replace('{id}', offerId), {}).pipe(
+	generateSalaryScale(scaleRangeParam: string): Observable<any> {
+		return this.http.get(`${apiPaths.admin.offerSettings.generateSalaryRange}${scaleRangeParam}`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	/**
+	 * get offer information
+	 * @return Observable
+	 */
+	getOfferInformation(applicationId: string): Observable<any> {
+		return this.http.get(apiPaths.admin.talentAcquisition.offerInformation.replace('{id}', applicationId)).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	/**
+	 * do action on offer from recruiter side
+	 * @return Observable
+	 */
+	offerActionForApprovers(body: any): Observable<any> {
+		return this.http
+			.put(apiPaths.admin.talentAcquisition.offerActionForApprovers.replace('{id}', body.offerId), body)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	/**
+	 * do action on offer from jobseeker side
+	 * @return Observable
+	 */
+	offerActionForSeeker(body: any): Observable<any> {
+		return this.http
+			.put(apiPaths.admin.talentAcquisition.offerActionForSeeker.replace('{id}', body.offerId), body)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	/**
+	 * get list of shared offers
+	 * @return Observable
+	 */
+	sharedOffersList(): Observable<any> {
+		return this.http.get(apiPaths.admin.talentAcquisition.sharedOffersList).pipe(
 			map((data: any) => {
 				return data;
 			}),

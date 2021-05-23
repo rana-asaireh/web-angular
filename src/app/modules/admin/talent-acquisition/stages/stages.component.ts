@@ -1,9 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { Stage } from '@shared/models/stage.model';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap } from '@angular/router';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { getPaginationInitials, STAGE_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { Applicant, Applicants } from '@shared/models/applicant';
@@ -13,6 +12,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { PermissionsService } from '../services/permissions.service';
 import { Admin } from '@shared/models/admin.model';
 import { APPLICATION_STAGES } from '@shared/constants';
+import { Stage } from '@shared/models/stages.model';
 
 @Component({
 	selector: 'hyr-stages',
@@ -37,7 +37,21 @@ export class StagesComponent implements OnInit {
 	jobRecruiters: Admin[] = [];
 	formGroup: FormGroup = new FormGroup({});
 	pagination: Pagination = getPaginationInitials();
-	activeStage: Stage = { _id: '', name: APPLICATION_STAGES.APPLICATION, total_job_applications: 0, actions: [] };
+	activeStage: Stage = {
+		_id: '',
+		name: APPLICATION_STAGES.APPLICATION,
+		total_job_applications: 0,
+		actions: [],
+		order: 0,
+		fixed_name: '',
+		fixed: false,
+		skippable: false,
+		deletable: false,
+		applications_count: 0,
+		deleted: false,
+		final_stage: false,
+		count: 0,
+	};
 	defaultCurrency = '';
 	selectedApplicantsIds: string[] = [];
 
@@ -85,7 +99,7 @@ export class StagesComponent implements OnInit {
 	}
 
 	goToSharedStage(): void {
-		const stage = this.getStage('shared');
+		const stage = this.getStage(STAGE_ACTIONS.PROFILE_APPROVAL);
 		if (stage) {
 			this.activeStage = stage;
 			this.getApplicantsList(this.jobId, this.activeStage._id);

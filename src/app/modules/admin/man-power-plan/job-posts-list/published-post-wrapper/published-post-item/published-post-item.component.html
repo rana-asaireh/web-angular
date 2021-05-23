@@ -40,7 +40,7 @@
 			class="border border-primary flex-grow-1 mr-2 d-flex flex-column justify-content-center align-items-center p-4 cursor-pointer"
 			[routerLink]="'/admin/talent-acquisition/application/' + jobPost._id"
 		>
-			<div class="text-primary font-weight-bold"></div>
+			<div class="text-primary font-weight-bold">{{ jobPost.applicants_count }}</div>
 			<div class="text-primary opacity-4">{{ 'man_power_plan.no_of_applications' | translate }}</div>
 		</div>
 		<div class="primary-border flex-grow-1 mr-2 d-flex flex-column justify-content-center align-items-center p-4">

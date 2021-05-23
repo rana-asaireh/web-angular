@@ -7,7 +7,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { TimePicker } from '@shared/components/form-inputs/components/time-picker/time-picker';
 import { InputBase } from '@shared/components/form-inputs/input-base';
-import { FIXED_ROLES, INTERVIEW_CHANNEL, INTERVIEW_TIME_TYPE } from '@shared/constants';
+import { FIXED_ROLES, INTERVIEW_CHANNEL, INTERVIEW_DURATIONS_CUSTOM, INTERVIEW_TIME_TYPE } from '@shared/constants';
 import { AdminsList } from '@shared/models/admin.model';
 import { EvaluationForms } from '@shared/models/evaluation-forms.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
@@ -18,21 +18,23 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { Applicant } from '@shared/models/applicant';
 import { TimezonesService } from '@shared/services/timezones/timezones.service';
 import { Timezone } from '@shared/models/timezones.model';
-import { Interview, InterviewGETModel } from '@shared/models/interview.model';
+import { InterviewGETModel } from '@shared/models/interview.model';
 import { User } from '@shared/models/user.model';
 import { formatDate } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
 import { fromNgbDateToDate } from '@shared/utilities/dates';
 import { NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { EvaluationResult } from '@shared/models/evaluation-results.model';
+import { JobPostGETModel } from '@shared/models/job-post.model';
 
 type SelectedDate = NgbDate & { slots: FormArray; dateString: string };
 export interface SelectedDates {
 	[key: string]: SelectedDate;
 }
 @Component({
-	selector: 'hyr-interview-action-from',
-	templateUrl: './interview-action-from.component.html',
-	styleUrls: ['./interview-action-from.component.scss'],
+	selector: 'hyr-interview-action-form',
+	templateUrl: './interview-action-form.component.html',
+	styleUrls: ['./interview-action-form.component.scss'],
 })
 export class InterviewActionComponent implements OnInit, OnChanges {
 	@Input() application!: Applicant;
@@ -41,9 +43,11 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	@Input() editMode = false;
 	@Input() interviewFormSubmitted = false;
 	@Input() selectedDates: SelectedDates = {};
+	@Input() evaluationResults: EvaluationResult[] = [];
+	@Input() jobPost!: JobPostGETModel;
 
-	INTERVIEW_DURATIONS_CUSTOM = 'custom';
-	interviewDurations: any = [15, 30, 45, 60, this.INTERVIEW_DURATIONS_CUSTOM];
+	INTERVIEW_DURATIONS_CUSTOM = INTERVIEW_DURATIONS_CUSTOM;
+	interviewDurations: any = [15, 30, 45, 60, INTERVIEW_DURATIONS_CUSTOM];
 	adminsList!: AdminsList;
 	evaluationFormsList!: EvaluationForms;
 	interviewersDropdown!: Dropdown;
@@ -53,7 +57,6 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	interviewId!: InputBase<string>;
 	interviewPassCode!: InputBase<string>;
 	interviewTimeType = Object.values(INTERVIEW_TIME_TYPE);
-
 	INTERVIEW_TIME_TYPE = INTERVIEW_TIME_TYPE;
 	date!: Datepicker;
 	time!: TimePicker;
@@ -80,6 +83,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	selectedInterview: InterviewGETModel | null = null;
 	@ViewChild('interviewDateTimePopup') interviewDateTimePopup: any;
 	dateTimeDetailsForInterviewModalReference: any;
+
 	constructor(
 		private usersService: UsersService,
 		private evaluationFormsService: EvaluationFormService,
@@ -262,7 +266,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		return this.usersService.getAdminWithRole(FIXED_ROLES.interviewer.key);
 	}
 
-	getInterviewDescription(interview: Interview): string {
+	getInterviewDescription(interview: InterviewGETModel): string {
 		return `<strong>${this.fullNamePipe.transform(interview.created_by as User)}</strong> setup a${
 			interview.type === INTERVIEW_CHANNEL.FACE_TO_FACE
 				? ' ' + INTERVIEW_CHANNEL.FACE_TO_FACE
@@ -270,7 +274,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		} interview at: <br> ${this.getInterviewTimeString(interview)}`;
 	}
 
-	getInterviewTimeString(interview?: Interview): string {
+	getInterviewTimeString(interview?: InterviewGETModel): string {
 		return (
 			(interview &&
 				interview.slots
@@ -422,8 +426,8 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		);
 	}
 
-	removeTimeSlot(index: number): void {
-		this.lastSelectedDate?.slots.removeAt(index);
+	removeTimeSlot(index: number, dateObjectIndex: number): void {
+		this.selectedDatesAsAnArray[dateObjectIndex]?.slots.removeAt(index);
 	}
 
 	get selectedDatesAsAnArray(): SelectedDate[] {
@@ -433,8 +437,8 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		return this.selectedDatesAsAnArray.length;
 	}
 
-	getInterviewersList(interview: Interview): string {
-		return interview.interviewers.map(interviewer => this.fullNamePipe.transform(interviewer)).join(',');
+	getInterviewersList(interview: InterviewGETModel): string {
+		return interview.interviewers.map(interviewer => this.fullNamePipe.transform(interviewer as any)).join(',');
 	}
 
 	selectedDatesTrackByFunction(_: number, item: SelectedDate): string {

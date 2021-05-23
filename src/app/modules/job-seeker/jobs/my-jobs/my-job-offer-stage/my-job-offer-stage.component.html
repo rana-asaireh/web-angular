@@ -1,20 +1,85 @@
 <div class="row no-gutters">
-	<div class="col-md-5">
-		<h6>{{ 'job_seeker.employer_feedback' | translate }}</h6>
-		<div class="mt-4">
-			<div class="d-flex flex-row p-3 mt-3 bg-body">
-				<div class="d-flex align-items-center bg-light-blue p-3 primary-radius">
-					<span class="material-icons fs-64 text-primary"> description </span>
-				</div>
-				<div class="d-flex flex-column justify-content-center mx-2 mx-md-4">
-					<h6>{{ 'job_seeker.offer_letter' | translate }}</h6>
-					<hyr-button type="button" classes="btn-primary px-3" label="job_seeker.preview"></hyr-button>
+	<div class="col-md-5" *ngIf="jobItem && activeOffer">
+		<div
+			class="d-flex flex-column align-items-center text-capitalize w-100 py-4 justify-content-center col-md-5 mt-5 bg-body"
+			*ngIf="!activeOffer.shared_with_candidate"
+		>
+			<span class="material-icons fs-60"> description </span>
+			<span class="font-weight-bold">
+				{{ 'job_seeker.no_shared_offers' | translate }}
+			</span>
+		</div>
+		<div *ngIf="activeOffer.shared_with_candidate">
+			<h6>{{ 'job_seeker.employer_feedback' | translate }}</h6>
+			<div class="mt-4">
+				<div class="d-flex flex-row p-3 mt-3 bg-body">
+					<div class="d-flex align-items-center bg-light-blue p-3 primary-radius">
+						<span class="material-icons fs-64 text-primary"> description </span>
+					</div>
+					<div class="d-flex flex-column justify-content-center mx-2 mx-md-4">
+						<h6>{{ 'job_seeker.offer_letter' | translate }}</h6>
+						<hyr-button
+							type="button"
+							classes="btn-primary px-3 mb-2"
+							label="job_seeker.preview"
+							(clicked)="previewOffer()"
+						></hyr-button>
+						<div class="fs-13">
+							<span>{{ 'job_seeker.shared_at' | translate }}: </span>
+							<span>
+								{{ activeOffer.approved_by_jobseeker.shared_at | date: 'd MMM, y h:mm a' }}
+							</span>
+						</div>
+					</div>
 				</div>
 			</div>
 		</div>
+		<div class="w-100 mt-4 pt-4">
+			<div class="d-flex align-items-center" *ngIf="activeOffer.approved_by_jobseeker.approved === 1">
+				<span class="material-icons text-success" aria-hidden="true"> check_circle </span>
+				<span class="text-success font-weight-bold">{{ 'job_seeker.accepted' | translate }}</span>
+			</div>
+			<div class="d-flex align-items-center" *ngIf="activeOffer.approved_by_jobseeker.approved === 0">
+				<span class="material-icons text-danger fs-18"> cancel </span>
+				<span class="text-danger font-weight-bold">{{ 'job_seeker.rejected' | translate }} </span>
+			</div>
+		</div>
 	</div>
-	<div class="w-100 border-top mt-4 pt-4">
-		<hyr-button type="button" classes="btn-outline-primary" label="job_seeker.reject_offer"></hyr-button>
-		<hyr-button type="button" classes="mx-3 btn-primary" label="job_seeker.accept_offer"></hyr-button>
+
+	<div class="w-100 border-top mt-4 pt-4" *ngIf="jobItem && activeOffer">
+		<div
+			*ngIf="
+				(activeOffer.shared_with_approvers &&
+					activeOffer.approved_by_approvers === 1 &&
+					activeOffer.shared_with_candidate &&
+					activeOffer.approved_by_jobseeker.approved === 2) ||
+				(activeOffer.shared_with_candidate &&
+					activeOffer.approved_by_jobseeker.approved === 2 &&
+					!activeOffer.shared_with_approvers)
+			"
+		>
+			<hyr-button
+				type="button"
+				classes="btn-outline-primary"
+				label="job_seeker.reject_offer"
+				(clicked)="showRejectOfferModal()"
+				*ngIf="isOfferActionButtonShown"
+			></hyr-button>
+			<hyr-button
+				type="button"
+				classes="mx-3 btn-primary"
+				label="job_seeker.accept_offer"
+				(clicked)="acceptOffer()"
+				*ngIf="isOfferActionButtonShown"
+			></hyr-button>
+		</div>
 	</div>
+
+	<!--Reject offer modal-->
+	<ng-template #rejectOfferModal>
+		<hyr-reject-offer-modal
+			(closeModal)="closeModal()"
+			(confirmReject)="confirmReject($event)"
+		></hyr-reject-offer-modal>
+	</ng-template>
 </div>

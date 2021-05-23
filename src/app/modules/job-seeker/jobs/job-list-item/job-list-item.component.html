@@ -16,7 +16,7 @@
 			>
 			<span class="fs-14" *ngIf="jobPost?.extra_details?.expiry_date"
 				>{{ 'job_seeker.closes_on' | translate }}
-				{{ jobPost?.extra_details?.expiry_date | date: 'mediumDate' }}</span
+				{{ jobPost?.extra_details?.expiry_date | date: 'd MMM, y' }}</span
 			>
 		</div>
 	</div>

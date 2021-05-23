@@ -11,7 +11,7 @@
 			(click)="stageSelected.emit(stage)"
 		>
 			<span class="font-weight-bold" [ngClass]="getTextClass(stage.fixed_name)">{{
-				stage.total_job_applications
+				stage.applications_count
 			}}</span>
 			<span
 				class="text-capitalize"

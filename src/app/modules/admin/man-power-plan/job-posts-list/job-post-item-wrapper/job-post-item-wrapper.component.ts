@@ -55,6 +55,9 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 			{ id: 0, key: 'sent', value: 'man_power_plan.sent' },
 			{ id: 1, key: 'received', value: 'man_power_plan.received' },
 		],
+		config: {
+			classes: 'mt-2',
+		},
 	});
 	selectFirstPage = new Checkbox({
 		key: 'selectFirstPage',
@@ -145,7 +148,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	initUserOrgStructuresDropdown(): void {
 		this.orgStructDropdown = new Dropdown({
 			key: 'orgStructDropdown',
-			label: '',
+			label: 'man_power_plan.org_structure',
 			options: this.userOrgStructures.map((value: any, index: any) => {
 				return {
 					id: index,
@@ -153,9 +156,6 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 					value: value.name,
 				};
 			}),
-			config: {
-				classes: 'mx-3',
-			},
 		});
 		this.form.addControl('orgStructDropdown', this.inputsGenerator.generateFormControl(this.orgStructDropdown));
 		this.ref.detectChanges();

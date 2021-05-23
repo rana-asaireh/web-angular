@@ -8,7 +8,7 @@ import { TOAST_DEFAULT_DELAY, INTERVIEW_TIME_TYPE, INTERVIEW_CHANNEL, DAYS_OF_WE
 import { FormGroup } from '@angular/forms';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { DatePipe } from '@angular/common';
@@ -56,44 +56,51 @@ export class MyJobInterviewStageComponent implements OnInit {
 
 	loadInterview(jobPostId: string, jobApplicationId: string): void {
 		this.jobsService.getInterview(jobPostId, jobApplicationId).subscribe(data => {
-			this.interview = data[data.length - 1]; // check this **************
-			this.interviewEndTime = new Date(this.interview.interview.details.time);
-			this.interviewEndTime.setMinutes(
-				this.interviewEndTime.getMinutes() + this.interview.interview.details.duration,
-			);
-			this.slots = this.interview.interview.slots;
-			if (this.interview.interview.type === INTERVIEW_TIME_TYPE.CALENDER) {
-				this.slotsRadio = new Radio({
-					key: 'slotsRadio',
-					value: false,
-					label: '',
-					config: {
-						values: this.slots.map((slot: Slot) => {
-							return { value: slot._id, label: this.formatSlotTime(slot) };
-						}),
-						vertical: true,
-					},
-					validation: { required: true },
-				});
-				this.slotForm.addControl(
-					'slotsRadio',
-					this.inputsGeneratorService.generateFormControl(this.slotsRadio),
-				);
-				this.getSelectedSlot();
+			this.interview = data.docs[data.docs.length - 1];
+			if (this.interview) {
+				this.interviewEndTime = new Date(this.interview.details.time);
+				this.interviewEndTime.setMinutes(this.interviewEndTime.getMinutes() + this.interview.details.duration);
+				this.slots = this.interview.slots;
+				if (this.interview.type === INTERVIEW_TIME_TYPE.CALENDER) {
+					this.slotsRadio = new Radio({
+						key: 'slotsRadio',
+						value: false,
+						label: '',
+						config: {
+							values: this.slots.map((slot: Slot) => {
+								return {
+									value: slot._id,
+									label: this.formatSlotTime(slot.time, slot.duration, slot.timezone),
+								};
+							}),
+							vertical: true,
+						},
+						validation: { required: true },
+					});
+					this.slotForm.addControl(
+						'slotsRadio',
+						this.inputsGeneratorService.generateFormControl(this.slotsRadio),
+					);
+					this.selectedSlot = this.formatSlotTime(
+						this.interview.details.time,
+						this.interview.details.duration,
+						this.interview.details.timezone,
+					);
+				}
 			}
 		});
 	}
 
-	formatSlotTime(slot: Slot): string {
-		const startTime = this.datePipe.transform(slot.time, 'h:mm a');
-		const endTimeDateObj = new Date(slot.time);
-		endTimeDateObj.setMinutes(endTimeDateObj.getMinutes() + slot.duration);
+	formatSlotTime(time: Date, duration: number, timezone: string): string {
+		const startTime = this.datePipe.transform(time, 'h:mm a');
+		const endTimeDateObj = new Date(time);
+		endTimeDateObj.setMinutes(endTimeDateObj.getMinutes() + duration);
 		const endTime = this.datePipe.transform(endTimeDateObj, 'h:mm a');
 		const date = this.datePipe.transform(endTimeDateObj, 'd MMM, y');
 		const dayOfWeek = this.translate.instant(DAYS_OF_WEEK[endTimeDateObj.getDay()]);
 		let str = '';
 		if (startTime && endTime && date) {
-			str = `${dayOfWeek} ${startTime} - ${endTime} (${slot.timezone}) ${date}`;
+			str = `${dayOfWeek} ${startTime} - ${endTime} (${timezone}) ${date}`;
 		}
 
 		return str;
@@ -123,24 +130,29 @@ export class MyJobInterviewStageComponent implements OnInit {
 	}
 
 	acceptInterview(): void {
-		const modalReference = this.modalService.open(ModalComponent, {
-			ariaLabelledBy: 'modal-basic-title',
-			centered: true,
-		});
-		modalReference.componentInstance.header = this.translate.instant(
-			'job_seeker.accept_interview_confirmation_title',
-		);
-		modalReference.componentInstance.body = this.translate.instant('job_seeker.accept_interview_confirmation_body');
-		modalReference.result
-			.then(() => {
-				// accept interview
-				if (this.interview.interview.type === 'fixed') {
-					this.acceptOrRejectInterview('accept', this.interview.interview.slots[0]._id, '');
-				} else {
-					this.acceptOrRejectInterview('accept', this.slotForm.value.slotsRadio, '');
-				}
-			})
-			.catch(() => {});
+		this.slotForm.markAllAsTouched();
+		if (this.slotForm.valid) {
+			const modalReference = this.modalService.open(ModalComponent, {
+				ariaLabelledBy: 'modal-basic-title',
+				centered: true,
+			});
+			modalReference.componentInstance.header = this.translate.instant(
+				'job_seeker.accept_interview_confirmation_title',
+			);
+			modalReference.componentInstance.body = this.translate.instant(
+				'job_seeker.accept_interview_confirmation_body',
+			);
+			modalReference.result
+				.then(() => {
+					// accept interview
+					if (this.interview.type === 'fixed') {
+						this.acceptOrRejectInterview('accept', this.interview.slots[0]._id, '');
+					} else {
+						this.acceptOrRejectInterview('accept', this.slotForm.value.slotsRadio, '');
+					}
+				})
+				.catch(() => {});
+		}
 	}
 
 	rejectInterview(): void {
@@ -155,12 +167,10 @@ export class MyJobInterviewStageComponent implements OnInit {
 			);
 	}
 
-	getSelectedSlot(): void {
-		const slot = this.slots.find(slotItem => {
-			return slotItem.response && slotItem.response.accepted;
-		});
-		if (slot) {
-			this.selectedSlot = this.formatSlotTime(slot);
+	reasonFormSubmitted(modal: NgbActiveModal): void {
+		this.reasonForm.markAllAsTouched();
+		if (this.reasonForm.valid) {
+			modal.close();
 		}
 	}
 }

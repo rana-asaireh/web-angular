@@ -76,7 +76,9 @@ export class OfferRequisitionSubmitFormComponent implements OnChanges {
 		);
 
 		this.formGroup.addControl('org_structure', new FormControl(true));
-		this.populateOfferRequisitionData();
+		if (this.currentOfferRequisition) {
+			this.populateOfferRequisitionData();
+		}
 		this.updateSelectedUsers();
 	}
 
@@ -110,12 +112,9 @@ export class OfferRequisitionSubmitFormComponent implements OnChanges {
 			return;
 		}
 		const req = {
-			approvers: [{}],
+			approvers: this.currentOfferRequisition.final_approvers,
 		};
-		req.approvers =
-			this.type === OFFER_REQUISITION_TYPE.ORGANIZATION
-				? this.currentOfferRequisition.org_structure_approvers
-				: this.currentOfferRequisition.final_approvers;
+
 		if (req && req.approvers) {
 			this.formGroup.controls.approversLevelsCounter.patchValue(req.approvers.length);
 			this.formGroup = this.fb.group({

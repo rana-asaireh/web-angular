@@ -180,6 +180,7 @@ export const apiPaths = {
 			getScaleUnits: `${environment.apiPath}/salary-scale-units/`,
 			deleteScaleUnits: `${environment.apiPath}/salary-scale-units/`,
 			createScaleUnits: `${environment.apiPath}/salary-scale-units/`,
+			generateSalaryRange: `${environment.apiPath}/salary-ranges/range`,
 		},
 		emailTemplates: {
 			getAll: `${environment.apiPath}/email-templates/`,
@@ -193,7 +194,6 @@ export const apiPaths = {
 			downloadTemplate: `${environment.apiPath}/internal-benchmark/download-template`,
 		},
 		talentAcquisition: {
-			stagesList: `${environment.apiPath}/application-stages`,
 			foldersList: `${environment.apiPath}/folders`,
 			foldersJobseekers: `${environment.apiPath}/folders/{id}/jobseekers`,
 			createFolder: `${environment.apiPath}/folders`,
@@ -227,6 +227,15 @@ export const apiPaths = {
 			shareOfferLetter: environment.apiPath + '/job-offer/{id}/send-for-approvers',
 			getApplicationOffers: environment.apiPath + '/job-offer/{id}',
 			submitEvaluation: `${environment.apiPath}/interviews/{id}/evaluation`,
+			evaluationResults: `${environment.apiPath}/interviews/{id}/evaluation`,
+			shareOfferWithApprovers: environment.apiPath + '/job-offer/{id}/share-with-approvers',
+			shareOfferWithCandidate: environment.apiPath + '/job-offer/{id}/share-with-candidate',
+			getApplicationOffersHistory: environment.apiPath + '/job-offer/{id}/history',
+			offerInformation: `${environment.apiPath}/job-offer/{id}/offer-information`,
+			listOfOfferApprovers: `${environment.apiPath}/job-offer/{id}/approvers`,
+			sharedOffersList: `${environment.apiPath}/job-offer/approver-job-offers`,
+			offerActionForApprovers: `${environment.apiPath}/job-offer/{id}/approver-action`,
+			offerActionForSeeker: `${environment.apiPath}/job-offer/{id}/candidate-action`,
 		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,
@@ -238,6 +247,33 @@ export const apiPaths = {
 			getItem: `${environment.apiPath}/job-post/{job_post_id}`,
 			action: `${environment.apiPath}/job-post/{id}/action/{action}`,
 			getAdminById: `${environment.apiPath}/admins/{id}`,
+		},
+		stagesBuilder: {
+			// TODO: update to the right paths
+			stagesList: `${environment.apiPath}/application-stages`,
+			stagesDetails: `${environment.apiPath}/application-stages/{id}`,
+			create: environment.apiPath + '/application-stages/',
+			update: environment.apiPath + '/application-stages/{id}',
+			updateOrder: environment.apiPath + '/application-stages/{id}/reorder/{order}',
+			delete: environment.apiPath + '/application-stages/{id}',
+			createCategory: environment.apiPath + '/application-stages/{id}/category',
+			updateCategory: environment.apiPath + '/application-stages/{id}/category/{categoryId}',
+			deleteCategory: environment.apiPath + '/application-stages/{id}/category/{categoryId}',
+			createCategoryItem: environment.apiPath + '/application-stages/{id}/category/{categoryId}/category-item',
+			updateCategoryItem:
+				environment.apiPath + '/application-stages/{id}/category/{categoryId}/category-item/{itemId}',
+			deleteCategoryItem:
+				environment.apiPath + '/application-stages/{id}/category/{categoryId}/category-item/{itemId}',
+			getActions: environment.apiPath + '/application-stages/actions',
+		},
+		dictionary: {
+			getAll: `${environment.apiPath}/dictionary/`,
+			create: `${environment.apiPath}/dictionary/`,
+			update: `${environment.apiPath}/dictionary/{id}`,
+			delete: `${environment.apiPath}/dictionary/{id}`,
+			categories: `${environment.apiPath}/dictionary/categories`,
+			getByCategory: `${environment.apiPath}/dictionary/categories/{name}`,
+			sync: `${environment.apiPath}/dictionary/sync`,
 		},
 	},
 	jobSeeker: {
