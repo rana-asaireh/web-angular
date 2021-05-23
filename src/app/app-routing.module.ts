@@ -93,6 +93,7 @@ const routes: Routes = [
 		],
 	},
 	{ path: '', redirectTo: '/admin/users', pathMatch: 'full' },
+	{ path: 'agency', loadChildren: () => import('./modules/agency/agency.module').then(m => m.AgencyModule) },
 	{ path: '**', component: PageNotFoundLayoutComponent },
 ];
 
