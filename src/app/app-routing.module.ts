@@ -9,7 +9,7 @@ import { JobSeekerLayoutComponent } from './layout/job-seeker-layout/job-seeker-
 import { IsAdminGuard } from './modules/admin/guards/isAdmin.guard';
 import { IsJobSeekerGuard } from './modules/job-seeker/guards/is-job-seeker.guard';
 import { AgencyLayoutComponent } from './layout/agency-layout/agency-layout.component';
-import { IsAgencyGuard } from './modules/agency/guards/isAdmin.guard';
+import { IsAgencyGuard } from './modules/agency/guards/isAgency.guard';
 
 const routes: Routes = [
 	{
