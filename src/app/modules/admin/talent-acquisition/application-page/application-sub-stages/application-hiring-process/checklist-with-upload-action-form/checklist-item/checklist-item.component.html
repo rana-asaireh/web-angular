@@ -20,7 +20,7 @@
 				<hyr-button
 					label="talent_acquisition.reject"
 					classes="mx-1 btn-outline-danger"
-					(clicked)="showChecklistItemRejectionModal(rejectChecklistItemModal)"
+					(clicked)="showChecklistItemRejectionModal()"
 					*ngIf="getFieldStatus() === CHECKLSIT_STATUS.PENDING && canApproveReject()"
 				></hyr-button>
 			</ng-container>
@@ -58,11 +58,4 @@
 	<label class="font-weight-bold text-success px-2" *ngIf="getFieldStatus() === CHECKLSIT_STATUS.ACCEPTED">{{
 		'talent_acquisition.approved' | translate
 	}}</label>
-	<!--Reject offer modal-->
-	<ng-template #rejectChecklistItemModal>
-		<hyr-checklist-item-rejection-modal
-			(dismissModal)="closeModal()"
-			(submitModal)="confirmReject($event)"
-		></hyr-checklist-item-rejection-modal>
-	</ng-template>
 </div>

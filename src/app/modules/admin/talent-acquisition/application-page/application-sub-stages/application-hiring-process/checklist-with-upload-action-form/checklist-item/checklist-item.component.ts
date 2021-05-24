@@ -4,7 +4,7 @@ import { ChecklistActionService } from '../checklist-action.service';
 import { ActionCategory } from '@shared/models/stages.model';
 import { ChecklistItemService } from './checklist-item.service';
 import { InputBase } from '@shared/components/form-inputs/input-base';
-import { Component, Input, ViewChild, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { CheckListItem, Stage } from '@shared/models/stages.model';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -15,6 +15,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { FilesService } from '@shared/services/files.service';
 import { downloadFile } from '@shared/utilities/download-file';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { ChecklistModalComponent } from './checklist-modal/checklist-modal.component';
 
 @Component({
 	selector: 'hyr-checklist-item',
@@ -29,7 +30,6 @@ export class ChecklistItemComponent implements OnChanges {
 	@Input() applicationId = '';
 	CHECKLSIT_STATUS = CHECKLIST_STATUS;
 	@Output() checklistItemUpdated = new EventEmitter();
-	@ViewChild('rejectChecklistItemModal') rejectChecklistItemModal: any;
 	formGroup: FormGroup = new FormGroup({});
 	inputField!: InputBase;
 	currentUserType = '';
@@ -78,16 +78,17 @@ export class ChecklistItemComponent implements OnChanges {
 			this.checklistItemUpdated.emit();
 		});
 	}
-	closeModal(): void {
-		this.modalService.dismissAll();
+
+	showChecklistItemRejectionModal(): void {
+		const modal = this.modalService.open(ChecklistModalComponent, { centered: true });
+		modal.result.then(
+			(result: any) => {
+				this.checklistItemApproval(false, result?.reason);
+			},
+			() => {},
+		);
 	}
-	confirmReject($event: any): void {
-		this.closeModal();
-		this.checklistItemApproval(false, $event?.reason);
-	}
-	showChecklistItemRejectionModal(modalRef: any): void {
-		this.modalService.open(modalRef, { centered: true });
-	}
+
 	checklistItemApproval(accepted = false, reason = ''): void {
 		const checklistApprovalPayload = {
 			stage_id: this.currentStage._id,
