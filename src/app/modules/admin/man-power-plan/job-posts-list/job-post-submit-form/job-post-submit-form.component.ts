@@ -38,6 +38,7 @@ import { LanguagesList } from '@shared/models/languages.model';
 import { VisaStatusesList } from '@shared/models/visa-status.model';
 import { GendersList } from '@shared/models/genders.model';
 import { MaritalStatusesList } from '@shared/models/marital.model';
+import { isScrolledNearEndBy } from '@shared/utilities/dropdown-scroll';
 @Component({
 	selector: 'hyr-job-post-submit-form',
 	templateUrl: './job-post-submit-form.component.html',
@@ -122,6 +123,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			},
 			validation: { required: true },
 			lastRequestedPage: 0,
+			lastScroll: 0,
 		},
 		{
 			key: 'jobStartDate',
@@ -179,6 +181,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			},
 			validation: { required: true },
 			lastRequestedPage: 0,
+			lastScroll: 0,
 		},
 		{
 			key: 'cityOfTheJob',
@@ -205,6 +208,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			options: [],
 			validation: { required: true },
 			lastRequestedPage: 0,
+			lastScroll: 0,
 		},
 		{
 			key: 'sector',
@@ -226,6 +230,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			},
 			validation: { required: true },
 			lastRequestedPage: 0,
+			lastScroll: 0,
 		},
 		{
 			key: 'functionalArea',
@@ -251,6 +256,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			options: [],
 			validation: { required: true },
 			lastRequestedPage: 0,
+			lastScroll: 0,
 		},
 		{
 			key: 'minimumEducation',
@@ -276,6 +282,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			},
 			validation: { required: true },
 			lastRequestedPage: 0,
+			lastScroll: 0,
 		},
 		{
 			groupLabel: 'years_of_experience',
@@ -320,6 +327,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			},
 			validation: { required: true },
 			lastRequestedPage: 0,
+			lastScroll: 0,
 		},
 		{
 			groupLabel: 'expected_monthly_salary',
@@ -372,6 +380,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			},
 			validation: { required: true },
 			lastRequestedPage: 0,
+			lastScroll: 0,
 		},
 
 		{
@@ -398,6 +407,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			},
 			validation: { required: true },
 			lastRequestedPage: 0,
+			lastScroll: 0,
 		},
 		{
 			classes: 'col-3 mt-3',
@@ -420,6 +430,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			},
 			validation: { required: true },
 			lastRequestedPage: 0,
+			lastScroll: 0,
 		},
 		{
 			classes: 'col-3 mt-3',
@@ -450,6 +461,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			},
 			validation: { required: true },
 			lastRequestedPage: 0,
+			lastScroll: 0,
 		},
 		{
 			classes: 'col-3 mt-3',
@@ -480,6 +492,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			},
 			validation: { required: true },
 			lastRequestedPage: 0,
+			lastScroll: 0,
 		},
 		{
 			classes: 'col-3 mt-3',
@@ -502,6 +515,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			},
 			validation: { required: true },
 			lastRequestedPage: 0,
+			lastScroll: 0,
 		},
 		{
 			classes: 'col-3 mt-3',
@@ -528,6 +542,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			},
 			validation: { required: true },
 			lastRequestedPage: 0,
+			lastScroll: 0,
 		},
 	];
 	internalHiringFields: JobPostField[] = [
@@ -1379,6 +1394,12 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 	dropdownScrolledToEnd(field: JobPostField): void {
 		if (typeof field.dropdownScrolledToEnd === 'function') {
 			field.dropdownScrolledToEnd(field);
+		}
+	}
+
+	dropdownScrolled({ scrollContainer }: any, field: JobPostField): void {
+		if (isScrolledNearEndBy(scrollContainer, field.lastScroll || 0)) {
+			this.dropdownScrolledToEnd(field);
 		}
 	}
 

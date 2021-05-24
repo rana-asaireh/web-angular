@@ -22,7 +22,7 @@ export class FormInputComponent implements OnInit, OnChanges {
 	@Output() dropdownRemove = new EventEmitter<any>();
 	@Output() dropDownSearch = new EventEmitter<any>();
 	@Output() dropdownScrolledToEnd = new EventEmitter<any>();
-	@Output() dropdownScrolledNearEnd = new EventEmitter<any>();
+	@Output() dropdownScrolled = new EventEmitter<any>();
 	@Output() increment = new EventEmitter<any>();
 	@Output() decrement = new EventEmitter<any>();
 	@Output() fileUpdated = new EventEmitter<any>();

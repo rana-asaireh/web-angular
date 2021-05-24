@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '../../input-base';
 
@@ -17,10 +17,10 @@ export class DropdownComponent implements OnInit {
 	@Output() dropdownRemove = new EventEmitter<any>();
 	@Output() dropdownSearch = new EventEmitter<any>();
 	@Output() dropdownScrolledToEnd = new EventEmitter<any>();
-	@Output() dropdownScrolledNearEnd = new EventEmitter<any>();
+	@Output() dropdownScrolled = new EventEmitter<any>();
 	@Input() tagsList: any[] = [];
 	@Input() controlName: any;
-	lastScroll = 0;
+	@ViewChild('select') select!: any;
 
 	constructor() {
 		this.input = {
@@ -39,7 +39,8 @@ export class DropdownComponent implements OnInit {
 
 	search(event: any): any {
 		// scroll all the way up before firing the dropdownSearch event
-		const scrollContainer = document.querySelector('.ng-dropdown-panel-items');
+
+		const scrollContainer = this.select.element.querySelector('.ng-dropdown-panel-items');
 		scrollContainer?.scrollTo({
 			left: 0,
 			top: 0,
@@ -75,19 +76,8 @@ export class DropdownComponent implements OnInit {
 	}
 
 	scrolled(event: any): void {
-		const scrollContainer = document.querySelector('.ng-dropdown-panel-items');
-		if (scrollContainer?.scrollTop && scrollContainer?.scrollHeight) {
-			if (scrollContainer?.scrollTop < this.lastScroll) {
-				// scrolled up, do not fire event
-				this.lastScroll = scrollContainer?.scrollTop;
-				return;
-			}
-			this.lastScroll = scrollContainer?.scrollTop;
-			if (scrollContainer?.scrollHeight - scrollContainer?.scrollTop <= 370) {
-				// here we're somewhere near the end, fire the event
-				this.dropdownScrolledNearEnd.emit({ event, input: this.input });
-			}
-		}
+		const scrollContainer = this.select.element.querySelector('.ng-dropdown-panel-items');
+		this.dropdownScrolled.emit({ event, input: this.input, scrollContainer });
 	}
 
 	ngOnInit(): void {}
