@@ -1,5 +1,15 @@
-<div class="user color-headings d-inline-block px-3 py-2 rounded">
-	<div class="name fs-16 mt-1 mb-0 font-weight-bold">{{ node.name }}</div>
+<div class="user color-headings d-inline-block px-3 py-2 rounded position-relative">
+	<div class="d-flex w-100 justify-content-between">
+		<div class="name fs-16 mt-1 mb-0 font-weight-bold text-wrap">{{ node.name }}</div>
+
+		<div *ngIf="node.name">
+			<hyr-chart-action
+				[node]="node"
+				(deleteNode)="deleteNode.emit($event)"
+				(updateNode)="updateNode.emit($event)"
+			></hyr-chart-action>
+		</div>
+	</div>
 	<hr *ngIf="node.name" />
 	<div class="text-left fs-11" *ngIf="node.name">
 		<div class="d-flex flex-wrap">
@@ -16,6 +26,10 @@
 </div>
 <ul class="d-flex flex-row w-100 list-unstyled">
 	<li *ngFor="let node of node.children" class="py-2 px-3 position-relative float-left">
-		<hyr-chart-unit [node]="node"></hyr-chart-unit>
+		<hyr-chart-unit
+			[node]="node"
+			(deleteNode)="deleteNode.emit($event)"
+			(updateNode)="updateNode.emit($event)"
+		></hyr-chart-unit>
 	</li>
 </ul>

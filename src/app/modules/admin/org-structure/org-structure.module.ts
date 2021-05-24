@@ -12,6 +12,7 @@ import { OrgUnitsListComponent } from './org-structure-units/org-units-list/org-
 import { OrgUnitSubmitComponent } from './org-structure-units/org-unit-submit/org-unit-submit.component';
 import { OrgUnitSubmitFormComponent } from './org-structure-units/org-unit-submit/org-unit-submit-form/org-unit-submit-form.component';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
+import { ChartActionComponent } from './org-structure-preview/chart-action/chart-action.component';
 
 @NgModule({
 	declarations: [
@@ -23,6 +24,7 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 		OrgUnitsListComponent,
 		OrgUnitSubmitComponent,
 		OrgUnitSubmitFormComponent,
+		ChartActionComponent,
 	],
 	providers: [FullNamePipe],
 	imports: [CommonModule, OrgStructureRoutingModule, SharedModule, ReactiveFormsModule],

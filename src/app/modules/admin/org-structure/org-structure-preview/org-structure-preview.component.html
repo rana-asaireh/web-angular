@@ -1,4 +1,4 @@
-<div class="h-100 dark-shadow bg-white w-100 d-flex flex-column">
+<div class="h-100 dark-shadow bg-white w-100 d-flex flex-column text-capitalize">
 	<header class="page-head">
 		{{ 'settings.org_structure.preview' | translate }}
 	</header>
@@ -6,7 +6,11 @@
 		<div class="org-chart">
 			<ul class="list-unstyled">
 				<li class="parent-node px-4 py-2">
-					<hyr-chart-unit [node]="node"></hyr-chart-unit>
+					<hyr-chart-unit
+						[node]="node"
+						(deleteNode)="openDeleteUnit($event)"
+						(updateNode)="openEditUnit($event)"
+					></hyr-chart-unit>
 				</li>
 			</ul>
 		</div>
