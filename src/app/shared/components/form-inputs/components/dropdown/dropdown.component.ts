@@ -70,7 +70,11 @@ export class DropdownComponent implements OnInit {
 		return name;
 	}
 
-	onScroll(event: any): void {
+	scrolledToEnd(): void {
+		this.dropdownScrolledToEnd.emit({ input: this.input });
+	}
+
+	scrolled(event: any): void {
 		const scrollContainer = document.querySelector('.ng-dropdown-panel-items');
 		if (scrollContainer?.scrollTop && scrollContainer?.scrollHeight) {
 			if (scrollContainer?.scrollTop < this.lastScroll) {
@@ -81,7 +85,7 @@ export class DropdownComponent implements OnInit {
 			this.lastScroll = scrollContainer?.scrollTop;
 			if (scrollContainer?.scrollHeight - scrollContainer?.scrollTop <= 370) {
 				// here we're somewhere near the end, fire the event
-				this.dropdownScrolledNearEnd.emit(event);
+				this.dropdownScrolledNearEnd.emit({ event, input: this.input });
 			}
 		}
 	}

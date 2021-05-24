@@ -19,8 +19,8 @@
 			[placeholder]="input['placeholder'] || '' | translate"
 			[addTag]="input?.config?.addTag"
 			[virtualScroll]="true"
-			(scroll)="onScroll($event)"
-			(scrollToEnd)="dropdownScrolledToEnd.emit()"
+			(scroll)="scrolled($event)"
+			(scrollToEnd)="scrolledToEnd()"
 		>
 			<ng-option [value]="''" [disabled]="true">{{ 'others.shared.select.placeholder' | translate }}</ng-option>
 			<ng-option *ngFor="let input of input.options" [value]="input.key">{{ input.value | translate }}</ng-option>
@@ -39,7 +39,7 @@
 			[clearable]="input?.config?.canClearAll"
 			bindLabel="name"
 			[placeholder]="input['placeholder'] || '' | translate"
-			(scrollToEnd)="dropdownScrolledToEnd.emit()"
+			(scrollToEnd)="scrolledToEnd()"
 		>
 		</ng-select>
 	</div>

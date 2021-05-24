@@ -1382,12 +1382,6 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		}
 	}
 
-	dropdownScrolledNearEnd(field: JobPostField): void {
-		if (typeof field.dropdownScrolledToEnd === 'function') {
-			field.dropdownScrolledToEnd(field);
-		}
-	}
-
 	get jobDescription(): AbstractControl {
 		return this.form.controls.jobDescription;
 	}

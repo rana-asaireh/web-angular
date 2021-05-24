@@ -55,7 +55,7 @@ export class CountriesAndCitiesService {
 		countryId: string = '',
 		options: FilterOptions = { page: 1, name: '', status: FilterStatusOptions.ACTIVE },
 		type: string,
-	): Observable<CountriesList> {
+	): Observable<CitiesList> {
 		return this.http.get<CitiesList>(
 			`${apiPaths.admin.dropdownValues.cities.list
 				.replace('{country_id}', countryId)
