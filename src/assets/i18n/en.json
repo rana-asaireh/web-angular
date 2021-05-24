@@ -1249,7 +1249,10 @@
 		"accepted_profile": "accepted",
 		"rejected_profile": "rejected",
 		"interview_link": "Interview link",
-		"interview_venue": "Interview Venue"
+		"interview_venue": "Interview Venue",
+        "remove_from_folder": "Remove from folder",
+        "confirm_remove_from_folder": "Are you sure you want to remove this candidate from the current folder ?",
+        "job_seeker_removed_from_folder": "job seeker has been removed from folder successfully"
 	},
 	"candidate_search": {
 		"all_candidates": "All candidates",

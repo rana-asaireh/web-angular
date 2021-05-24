@@ -15,7 +15,9 @@ export class CandidateCardComponent implements OnInit {
 	@Input() profile!: JobSeeker;
 	applicantObject!: any;
 	@Input() currency!: string;
+	@Input() candidatesPage = true;
 	@Output() tagsAdded = new EventEmitter<any>();
+	@Output() removedFromFolder = new EventEmitter<any>();
 	currentExperience: WorkExperience | undefined;
 	DEFAULT_USER_LOGO_CLASS = DEFAULT_USER_LOGO_CLASS;
 	selectApplicant = new Checkbox({
@@ -46,6 +48,9 @@ export class CandidateCardComponent implements OnInit {
 			this.profile?.work_experiences.find((item: any) => item.currently_working);
 		this.getProfileImage();
 		this.applicantObject = this.generateApplicantObject(this.profile);
+		if (this.profile.current_folder) {
+			this.actions.push('remove_from_folder');
+		}
 	}
 
 	generateApplicantObject(profile: JobSeeker): any {

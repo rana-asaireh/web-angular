@@ -30,6 +30,8 @@
 				[profile]="candidate"
 				[currency]="currency"
 				(tagsAdded)="addTags($event, candidate)"
+				(removedFromFolder)="cardChanged.emit()"
+				[candidatesPage]="candidatesPage"
 			></hyr-candidate-card>
 			<hyr-pagination
 				*ngIf="candidates && candidates.totalPages > 1"

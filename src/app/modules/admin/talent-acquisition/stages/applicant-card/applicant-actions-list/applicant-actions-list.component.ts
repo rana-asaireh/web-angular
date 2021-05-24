@@ -32,6 +32,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	) {}
 	@Output() tagsAdded = new EventEmitter<any>();
 	@Output() applicationRated = new EventEmitter<any>();
+	@Output() removedFromFolder = new EventEmitter<any>();
 	@ViewChild('videoModal') videoModal: any;
 	@ViewChild('ratingModal') ratingModal: any;
 	@ViewChild('addTagModal') addTagModal: any;
@@ -47,6 +48,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		shortlist: () => this.moveToShortList(),
 		reject: () => this.rejectCandidate(),
 		shareToHiringManager: () => this.shareToHiringManager(),
+		removeFromFolder: () => this.removeFromFolder(),
 	};
 	folderList: any = {};
 	candidateRating!: Rating[];
@@ -130,6 +132,15 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				title: 'talent_acquisition.add_to_folder',
 				modal: this.addToFolderModal,
 				actionName: 'addToFolder',
+				isAllowed: this.permissionsService.isAllowedAction(),
+			},
+			{
+				key: 'remove_from_folder',
+				icon: 'unarchive',
+				type: 'confirmation',
+				title: `talent_acquisition.remove_from_folder`,
+				message: 'confirm_remove_from_folder',
+				actionName: 'removeFromFolder',
 				isAllowed: this.permissionsService.isAllowedAction(),
 			},
 			{
@@ -384,5 +395,20 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		this.filesService.getFile(fileKey).subscribe(data => {
 			downloadFile(fileName + '.' + fileKey.split('.')[1], data);
 		});
+	}
+
+	removeFromFolder(): void {
+		this.talentAcquisitionService
+			.removeJobseekerFromFolder(this.applicantData?.jobseeker.current_folder || '', this.applicantData._id)
+			.subscribe(() => {
+				this.toastService.show(
+					this.translateService.instant('talent_acquisition.job_seeker_removed_from_folder'),
+					{
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
+				this.removedFromFolder.emit();
+			});
 	}
 }

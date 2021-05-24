@@ -238,6 +238,20 @@ export class TalentAcquisitionService {
 			);
 	}
 
+	removeJobseekerFromFolder(folderId: string, jobseekers: string): Observable<any> {
+		return this.http
+			.delete(
+				apiPaths.admin.talentAcquisition.removeFromFolder
+					.replace('{id}', folderId)
+					.replace('{jobseekerId}', jobseekers),
+			)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
 	submitBulkFeedback(bulkFeedbackData: any): Observable<any> {
 		return this.http.put(apiPaths.admin.talentAcquisition.bulkFeedBack, bulkFeedbackData).pipe(
 			map((data: any) => {

@@ -12,6 +12,8 @@
 			<hyr-candidates-list
 				*ngIf="folderJobseekers"
 				[candidatesPage]="false"
+				(cardChanged)="loadFolderJobseekers()"
+				(pageChanged)="loadFolderJobseekers($event)"
 				[candidatesData]="folderJobseekers"
 			></hyr-candidates-list>
 		</div>

@@ -1,3 +1,5 @@
+import { JobSeeker } from '@shared/models/applicant';
+import { Folder } from './../../../../../shared/models/folder.model';
 import { ActivatedRoute } from '@angular/router';
 import { TalentAcquisitionService } from './../../services/talent-acquisition.service';
 import { Component, OnInit } from '@angular/core';
@@ -10,16 +12,33 @@ import { Component, OnInit } from '@angular/core';
 export class FoldersDetailsComponent implements OnInit {
 	folderJobseekers!: any;
 	folderName = '';
+	folderId = '';
 	constructor(private talentAcquisitionService: TalentAcquisitionService, private route: ActivatedRoute) {}
 
 	ngOnInit(): void {
-		const id = this.route.snapshot.paramMap.get('id') || '';
-		this.talentAcquisitionService.getJobseekersInFolder(id, {}).subscribe((result: any) => {
-			// TODO: load folder name if empty
-			// TODO: filters
-			// TODO: remove jobseeker from folder
-			this.folderName = result?.docs?.length ? result?.docs[0].folder?.name : '';
-			this.folderJobseekers = result;
-		});
+		this.folderId = this.route.snapshot.paramMap.get('id') || '';
+		this.loadFolderJobseekers();
+	}
+
+	loadFolderJobseekers(event?: any): void {
+		this.talentAcquisitionService
+			.getJobseekersInFolder(this.folderId, event?.page || '')
+			.subscribe((result: any) => {
+				// TODO: load folder name if empty
+				// TODO: filters
+				this.folderName = result?.docs?.length ? result?.docs[0].folder?.name : '';
+				result.docs = result.docs?.reduce(
+					(
+						arr: { folder: Folder; job_seeker: JobSeeker }[],
+						currentItem: { folder: Folder; job_seeker: JobSeeker },
+					) => {
+						currentItem.job_seeker.current_folder = currentItem.folder._id;
+						arr.push(currentItem);
+						return arr;
+					},
+					[],
+				);
+				this.folderJobseekers = result;
+			});
 	}
 }
