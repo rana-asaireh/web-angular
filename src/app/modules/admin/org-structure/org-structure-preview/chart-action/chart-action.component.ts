@@ -12,7 +12,5 @@ export class ChartActionComponent implements OnInit {
 
 	constructor() {}
 
-	ngOnInit(): void {
-		console.log(this.node);
-	}
+	ngOnInit(): void {}
 }
