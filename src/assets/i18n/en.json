@@ -1253,7 +1253,9 @@
 		"accepted_profile": "accepted",
 		"rejected_profile": "rejected",
 		"interview_link": "Interview link",
-		"interview_venue": "Interview Venue"
+		"interview_venue": "Interview Venue",
+        "waiting_to_submit": "this field should be submitted by {{userType}} first",
+        "waiting_to_upload": "this file should be uploaded by {{userType}} first"
 	},
 	"candidate_search": {
 		"all_candidates": "All candidates",

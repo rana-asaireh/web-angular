@@ -31,6 +31,7 @@ export class ChecklistItemComponent implements OnChanges {
 	formGroup: FormGroup = new FormGroup({});
 	inputField!: InputBase;
 	currentUserType = '';
+	readonly = false;
 	constructor(
 		private checklistItemService: ChecklistItemService,
 		private inputsGeneratorService: InputsGeneratorService,
@@ -47,7 +48,8 @@ export class ChecklistItemComponent implements OnChanges {
 		this.inputField = this.checklistItemService.getItemInput(this.item);
 		this.formGroup = this.inputsGeneratorService.generateFormGroup([this.inputField]);
 		this.currentUserType = this.getCurrentUserType();
-		if (this.readonlyChecklistItem()) {
+		this.readonly = this.readonlyChecklistItem();
+		if (this.readonly) {
 			this.formGroup.get(this.inputField.key)?.disable();
 		}
 	}
@@ -170,14 +172,11 @@ export class ChecklistItemComponent implements OnChanges {
 		return false;
 	}
 	canApproveReject(): boolean {
-		if (this.item.document) {
-			if (
-				this.item.two_way_upload &&
-				this.itemValue?.actions &&
-				this.itemValue.actions[0].created_by.type === 'Admin'
-			) {
-				return false;
-			}
+		if (
+			this.item.document &&
+			this.itemValue?.actions?.length &&
+			this.itemValue?.actions[0]?.created_by?.type !== 'Admin'
+		) {
 			return this.currentUserType === 'Recruiter';
 		}
 		return false;

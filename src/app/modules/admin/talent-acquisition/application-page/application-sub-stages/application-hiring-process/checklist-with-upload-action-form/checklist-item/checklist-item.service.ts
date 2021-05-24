@@ -15,11 +15,12 @@ export class ChecklistItemService {
 			return new FileUpload({
 				key: 'file',
 				label: 'upload',
-				validation: { required: true },
+				validation: { required: false },
 				config: {
 					accept: '*',
 					hideTopLabel: true,
 					asButton: true,
+					showPreviewContainer: false,
 				},
 			});
 		}
@@ -27,7 +28,7 @@ export class ChecklistItemService {
 		return new Checkbox({
 			key: item.name,
 			value: false,
-			label: '',
+			label: item.name,
 			config: {
 				hideTopLabel: true,
 			},

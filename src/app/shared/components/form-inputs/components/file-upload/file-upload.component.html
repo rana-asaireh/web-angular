@@ -14,6 +14,7 @@
 			[accept]="input.config?.accept ? input.config?.accept : ''"
 			(uploadSuccess)="fileUploaded($event)"
 			class="uploader-wrapper d-flex"
+			[showPreviewContainer]="input.config?.showPreviewContainer ? true : false"
 			[ngClass]="input.config?.bottomPreview ? '' : 'flex-column-reverse'"
 		>
 			<!--Custom template -->

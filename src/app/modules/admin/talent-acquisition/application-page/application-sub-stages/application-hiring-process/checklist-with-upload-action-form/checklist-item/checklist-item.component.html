@@ -1,21 +1,13 @@
-<div class="d-flex align-items-center">
-	<label class="mr-4">
+<div class="d-flex align-items-center fs-14">
+	<label class="mr-4" *ngIf="item.document">
 		{{ item.name }}
 	</label>
-	<form [formGroup]="formGroup" class="d-flex">
-		<hyr-form-input
-			*ngIf="canViewField()"
-			[form]="formGroup"
-			[input]="inputField"
-			class="disabled"
-			(checkboxUpdated)="checkboxUpdated($event)"
-			(fileUpdated)="checkboxUpdated($event)"
-		></hyr-form-input>
-		<div *ngIf="item.document" class="d-flex">
-			<ng-container class="d-flex" *ngIf="isFileUploaded()">
+	<form [formGroup]="formGroup" class="d-flex align-items-center">
+		<div *ngIf="item.document" class="d-flex align-items-center">
+			<ng-container *ngIf="isFileUploaded()">
 				<hyr-button
 					label="talent_acquisition.view"
-					classes="mx-1 btn-primary"
+					classes="mx-1 btn-outline-primary"
 					(clicked)="viewFile()"
 				></hyr-button>
 				<!-- rejected action allows lower role to re upload doc -->
@@ -32,18 +24,40 @@
 					*ngIf="getFieldStatus() === 'pending' && canApproveReject()"
 				></hyr-button>
 			</ng-container>
-			<label class="font-weight-bold text-warning px-2" *ngIf="!isFileUploaded() && !canViewField()">{{
-				'talent_acquisition.pending' | translate
-			}}</label>
-			<label class="font-weight-bold text-danger px-2" *ngIf="getFieldStatus() === 'rejected'"
-				>{{ 'talent_acquisition.rejected' | translate }}
-				<span class="font-italic" *ngIf="hasReason()"> ({{ getReason() }}) </span></label
-			>
-			<label class="font-weight-bold text-success px-2" *ngIf="getFieldStatus() === 'accepted'">{{
-				'talent_acquisition.approved' | translate
-			}}</label>
 		</div>
+		<hyr-form-input
+			*ngIf="canViewField()"
+			[form]="formGroup"
+			[input]="inputField"
+			class="d-flex"
+			(checkboxUpdated)="checkboxUpdated($event)"
+			(fileUpdated)="checkboxUpdated($event)"
+		></hyr-form-input>
 	</form>
+	<!-- STATUS -->
+	<div class="font-italic fs-12" *ngIf="!item.document && !item.incharge.includes(currentUserType)">
+		({{
+			'talent_acquisition.waiting_to_submit'
+				| translate: { userType: item.two_way_upload ? item.incharge[0] : item.incharge.join(', ') }
+		}})
+	</div>
+	<label class="font-weight-bold text-warning px-2" *ngIf="!isFileUploaded() && !canViewField()"
+		>{{ 'talent_acquisition.pending' | translate }}
+		<span class="fs-12 font-italic">
+			({{
+				'talent_acquisition.waiting_to_upload'
+					| translate: { userType: item.two_way_upload ? item.incharge[0] : item.incharge.join(', ') }
+			}})
+		</span>
+	</label>
+
+	<label class="font-weight-bold text-danger px-2" *ngIf="getFieldStatus() === 'rejected'"
+		>{{ 'talent_acquisition.rejected' | translate }}
+		<span class="font-italic" *ngIf="hasReason()"> ({{ getReason() }}) </span></label
+	>
+	<label class="font-weight-bold text-success px-2" *ngIf="getFieldStatus() === 'accepted'">{{
+		'talent_acquisition.approved' | translate
+	}}</label>
 	<!--Reject offer modal-->
 	<ng-template #rejectChecklistItemModal>
 		<hyr-checklist-item-rejection-modal
