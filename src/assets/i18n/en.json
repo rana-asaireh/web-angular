@@ -733,7 +733,8 @@
 		"edit": "Edit",
 		"delete": "Delete",
 		"search": "Search",
-		"month": "Month"
+		"month": "Month",
+		"more_than_max": "More than {{max}}"
 	},
 	"forget_password": {
 		"forget_password": "Forget Password",

@@ -233,6 +233,7 @@ export class StagesComponent implements OnInit {
 	}
 
 	filterApplicationList(formGroupValue: any): void {
+		console.log(formGroupValue);
 		const country = Object.keys(formGroupValue.location.country).filter(
 			(key: string) => formGroupValue.location.country[key] && !key.includes('selectAll'),
 		);
@@ -248,9 +249,10 @@ export class StagesComponent implements OnInit {
 		}
 		const yearsOfExperienceTo = formGroupValue.professionalInformation.yearsOfExperience?.to;
 		let yearsOfExperienceToParam = '';
-		if (yearsOfExperienceTo) {
+		if (yearsOfExperienceTo && !formGroupValue.professionalInformation.yearsOfExperience?.toEqualsMax) {
 			yearsOfExperienceToParam = 'years_of_experience_to=' + yearsOfExperienceTo;
 		}
+		console.log(yearsOfExperienceToParam);
 
 		const functionalArea = formGroupValue.professionalInformation.functionalAreas;
 		let functionalAreaParam = '';
@@ -281,18 +283,18 @@ export class StagesComponent implements OnInit {
 		}
 		const salaryTo = formGroupValue.professionalInformation.currentlyMonthlySalary?.to;
 		let salaryToParam = '';
-		if (salaryTo) {
+		if (salaryTo && !formGroupValue.professionalInformation.currentlyMonthlySalary?.toEqualsMax) {
 			salaryToParam = 'salary_to=' + salaryTo;
 		}
 
-		const expectedSalaryFrom = formGroupValue.professionalInformation.currentlyMonthlySalary?.from;
+		const expectedSalaryFrom = formGroupValue.professionalInformation.expectedMonthlySalary?.from;
 		let expectedSalaryFromParam = '';
 		if (expectedSalaryFrom) {
 			expectedSalaryFromParam = 'expected_salary_from=' + expectedSalaryFrom;
 		}
-		const expectedSalaryTo = formGroupValue.professionalInformation.currentlyMonthlySalary?.to;
+		const expectedSalaryTo = formGroupValue.professionalInformation.expectedMonthlySalary?.to;
 		let expectedSalaryToParam = '';
-		if (expectedSalaryTo) {
+		if (expectedSalaryTo && !formGroupValue.professionalInformation.expectedMonthlySalary?.toEqualsMax) {
 			expectedSalaryToParam = 'expected_salary_to=' + expectedSalaryTo;
 		}
 
@@ -346,7 +348,7 @@ export class StagesComponent implements OnInit {
 
 		const ageTo = formGroupValue.demographicallyInformation.ageRange.to;
 		let ageToParam = '';
-		if (ageTo) {
+		if (ageTo && !formGroupValue.demographicallyInformation.ageRange.toEqualsMax) {
 			ageToParam = 'age_to=' + ageTo;
 		}
 

@@ -11,6 +11,7 @@ export class SliderRangeComponent implements OnInit {
 	@Input() step = 1;
 	@Input() min = 0;
 	@Input() max = 10000;
+	@Input() showPlusOnMax = false;
 	from = 0;
 	to = 10000;
 
@@ -23,7 +24,11 @@ export class SliderRangeComponent implements OnInit {
 		if (this.from > this.to) {
 			[this.from, this.to] = [this.to, this.from];
 		}
-
-		this.changed.emit({ from: this.from, to: this.to });
+		let toEqualsMax = false;
+		if (this.to === this.max) {
+			toEqualsMax = true;
+		}
+		console.log(toEqualsMax);
+		this.changed.emit({ from: this.from, to: this.to, toEqualsMax });
 	}
 }
