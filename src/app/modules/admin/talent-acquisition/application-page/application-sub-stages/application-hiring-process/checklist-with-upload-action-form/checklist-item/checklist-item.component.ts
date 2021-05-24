@@ -1,5 +1,6 @@
+import { USER_TYPES, CHECKLIST_STATUS } from '@shared/constants';
 import { ChecklistResponse } from '@shared/models/checklist.mode';
-import { ChecklistActionService } from './../checklist-action.service';
+import { ChecklistActionService } from '../checklist-action.service';
 import { ActionCategory } from '@shared/models/stages.model';
 import { ChecklistItemService } from './checklist-item.service';
 import { InputBase } from '@shared/components/form-inputs/input-base';
@@ -26,6 +27,7 @@ export class ChecklistItemComponent implements OnChanges {
 	@Input() currentCategory!: ActionCategory;
 	@Input() itemValue!: ChecklistResponse | undefined;
 	@Input() applicationId = '';
+	CHECKLSIT_STATUS = CHECKLIST_STATUS;
 	@Output() checklistItemUpdated = new EventEmitter();
 	@ViewChild('rejectChecklistItemModal') rejectChecklistItemModal: any;
 	formGroup: FormGroup = new FormGroup({});
@@ -43,8 +45,8 @@ export class ChecklistItemComponent implements OnChanges {
 		private modalService: NgbModal,
 	) {}
 
-	ngOnChanges(simepleChanges: SimpleChanges): void {
-		this.itemValue = simepleChanges?.itemValue?.currentValue;
+	ngOnChanges(simpleChanges: SimpleChanges): void {
+		this.itemValue = simpleChanges?.itemValue?.currentValue;
 		this.inputField = this.checklistItemService.getItemInput(this.item);
 		this.formGroup = this.inputsGeneratorService.generateFormGroup([this.inputField]);
 		this.currentUserType = this.getCurrentUserType();
@@ -115,12 +117,11 @@ export class ChecklistItemComponent implements OnChanges {
 		return false;
 	}
 	readonlyChecklistItem(): boolean {
-		// TODO: set read only for already submitted items
 		if (this.itemValue && this.itemValue.actions && this.itemValue.actions.length) {
 			if (!this.item.document) {
 				this.formGroup.get(this.inputField.key)?.patchValue(this.itemValue.actions[0].checked);
 			}
-			return true && !this.item.two_way_upload;
+			return !this.item.two_way_upload;
 		}
 		// return true if the current user role is listed in the "incharge" roles
 		// check if recruiter
@@ -128,8 +129,8 @@ export class ChecklistItemComponent implements OnChanges {
 			return !this.item.incharge.includes(FIXED_ROLES.recruiter.name);
 		}
 		// check if candidate
-		if (this.currentUserService.getUserType() === 'Jobseeker') {
-			return !this.item.incharge.includes('Candidate');
+		if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER) {
+			return !this.item.incharge.includes(USER_TYPES.CANDIDATE);
 		}
 		// TODO: check if agency
 		return false;
@@ -148,7 +149,7 @@ export class ChecklistItemComponent implements OnChanges {
 			return true;
 		}
 
-		if (this.getFieldStatus() === 'accepted') {
+		if (this.getFieldStatus() === CHECKLIST_STATUS.ACCEPTED) {
 			return false;
 		}
 
@@ -160,12 +161,15 @@ export class ChecklistItemComponent implements OnChanges {
 
 		if (this.item.document && this.item.two_way_upload) {
 			if (this.currentUserType === 'Recruiter') {
-				if (!this.itemValue?.actions?.length || this.itemValue?.actions[0]?.created_by.type === 'Admin') {
+				if (
+					!this.itemValue?.actions?.length ||
+					this.itemValue?.actions[0]?.created_by.type === USER_TYPES.ADMIN
+				) {
 					return true;
 				}
 			}
 			if (this.itemValue?.actions && this.itemValue?.actions?.length) {
-				return this.currentUserType === 'Candidate';
+				return this.currentUserType === USER_TYPES.CANDIDATE;
 			}
 		}
 
@@ -175,7 +179,7 @@ export class ChecklistItemComponent implements OnChanges {
 		if (
 			this.item.document &&
 			this.itemValue?.actions?.length &&
-			this.itemValue?.actions[0]?.created_by?.type !== 'Admin'
+			this.itemValue?.actions[0]?.created_by?.type !== USER_TYPES.ADMIN
 		) {
 			return this.currentUserType === 'Recruiter';
 		}
@@ -187,12 +191,12 @@ export class ChecklistItemComponent implements OnChanges {
 			return 'Recruiter';
 		}
 		// check if candidate
-		if (this.currentUserService.getUserType() === 'Jobseeker') {
-			return 'Candidate';
+		if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER) {
+			return USER_TYPES.CANDIDATE;
 		}
 		// check for agency
-		if (this.currentUserService.getUserType() === 'Agency') {
-			return 'Agency';
+		if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
+			return USER_TYPES.AGENCY;
 		}
 		return '';
 	}
@@ -201,15 +205,15 @@ export class ChecklistItemComponent implements OnChanges {
 		if (
 			this.itemValue?.actions?.length &&
 			this.itemValue?.actions[0]?.response &&
-			'accepted' in this.itemValue?.actions[0]?.response
+			CHECKLIST_STATUS.ACCEPTED in this.itemValue?.actions[0]?.response
 		) {
 			if (this.itemValue.actions[0]?.response.accepted) {
-				return 'accepted';
+				return CHECKLIST_STATUS.ACCEPTED;
 			} else {
-				return 'rejected';
+				return CHECKLIST_STATUS.REJECTED;
 			}
 		}
-		return 'pending';
+		return CHECKLIST_STATUS.PENDING;
 	}
 
 	hasReason(): any {
