@@ -112,13 +112,13 @@ export class ChecklistItemComponent implements OnChanges {
 		});
 	}
 	isFileUploaded(): boolean {
-		if (this.itemValue && this.item.document && this.itemValue.actions && this.itemValue.actions.length) {
+		if (this.item.document && this.itemValue?.actions?.length) {
 			return true;
 		}
 		return false;
 	}
 	readonlyChecklistItem(): boolean {
-		if (this.itemValue && this.itemValue.actions && this.itemValue.actions.length) {
+		if (this.itemValue?.actions?.length) {
 			if (!this.item.document) {
 				this.formGroup.get(this.inputField.key)?.patchValue(this.itemValue.actions[0].checked);
 			}
@@ -137,7 +137,7 @@ export class ChecklistItemComponent implements OnChanges {
 		return false;
 	}
 	viewFile(): void {
-		if (this.itemValue && this.itemValue.actions && this.itemValue.actions.length) {
+		if (this.itemValue?.actions?.length) {
 			const fileName = this.itemValue.actions[this.itemValue.actions.length - 1].file || '';
 			this.filesService.getFile(fileName).subscribe(res => {
 				downloadFile(fileName, res);
