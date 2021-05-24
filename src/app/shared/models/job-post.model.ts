@@ -94,8 +94,8 @@ export interface JobPostField {
 		id: number;
 	}[];
 	dropdownChanged?: (data: any) => void;
-	dropDownSearch?: (data: any) => void;
-	dropdownScrolledToEnd?: () => void;
+	dropDownSearch?: (data: any, field: JobPostField) => void;
+	dropdownScrolledToEnd?: (field: JobPostField) => void;
 	configs?: {
 		[key: string]: any;
 	};
@@ -104,6 +104,7 @@ export interface JobPostField {
 	};
 	values?: { value: any; label: string }[];
 	disabled?: boolean;
+	lastRequestedPage?: number;
 }
 
 export interface OrgStructureUnit {

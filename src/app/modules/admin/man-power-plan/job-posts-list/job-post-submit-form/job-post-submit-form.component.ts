@@ -38,7 +38,6 @@ import { LanguagesList } from '@shared/models/languages.model';
 import { VisaStatusesList } from '@shared/models/visa-status.model';
 import { GendersList } from '@shared/models/genders.model';
 import { MaritalStatusesList } from '@shared/models/marital.model';
-
 @Component({
 	selector: 'hyr-job-post-submit-form',
 	templateUrl: './job-post-submit-form.component.html',
@@ -105,18 +104,24 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			label: 'job_type',
 			classes: 'col-3 mt-3',
 			options: [],
-			dropDownSearch: (event: any) => {
+			dropDownSearch: (event: any, field: JobPostField) => {
+				field.lastRequestedPage = 0;
 				this.loadJobTypes(1, false, event.data.term);
 			},
 			dropdownChanged: (event: any) => {
 				this.loadJobTypes(1, false, event.id);
 			},
-			dropdownScrolledToEnd: () => {
+			dropdownScrolledToEnd: (field: JobPostField) => {
+				if (field.lastRequestedPage === this.jobTypeInfo.jobTypeList.nextPage) {
+					return;
+				}
 				if (this.jobTypeInfo.jobTypeList.nextPage) {
+					field.lastRequestedPage = this.jobTypeInfo.jobTypeList.nextPage;
 					this.loadJobTypes(this.jobTypeInfo.jobTypeList.nextPage, true, this.jobTypeInfo.term);
 				}
 			},
 			validation: { required: true },
+			lastRequestedPage: 0,
 		},
 		{
 			key: 'jobStartDate',
@@ -149,7 +154,8 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			label: 'country_of_the_job',
 			classes: 'col-3 mt-3',
 			options: [],
-			dropDownSearch: (event: any) => {
+			dropDownSearch: (event: any, field: JobPostField) => {
+				field.lastRequestedPage = 0;
 				this.loadCountries(1, false, 'countryOfTheJob', event.data.term);
 			},
 			dropdownChanged: (event: any) => {
@@ -157,8 +163,12 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				this.selectedCountry = event.id;
 				this.loadCountryCities(1, false);
 			},
-			dropdownScrolledToEnd: () => {
+			dropdownScrolledToEnd: (field: JobPostField) => {
+				if (field.lastRequestedPage === this.countryOfTheJobJInfo.countryOfTheJobList.nextPage) {
+					return;
+				}
 				if (this.countryOfTheJobJInfo.countryOfTheJobList.hasNextPage) {
+					field.lastRequestedPage = this.countryOfTheJobJInfo.countryOfTheJobList.nextPage;
 					this.loadCountries(
 						this.countryOfTheJobJInfo.countryOfTheJobList.nextPage,
 						true,
@@ -168,16 +178,22 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				}
 			},
 			validation: { required: true },
+			lastRequestedPage: 0,
 		},
 		{
 			key: 'cityOfTheJob',
 			label: 'city_of_the_job',
 			classes: 'col-3 mt-3',
-			dropDownSearch: (event: any) => {
+			dropDownSearch: (event: any, field: JobPostField) => {
+				field.lastRequestedPage = 0;
 				this.loadCountryCities(1, false, event.data.term);
 			},
-			dropdownScrolledToEnd: () => {
+			dropdownScrolledToEnd: (field: JobPostField) => {
+				if (field.lastRequestedPage === this.cityOfTheJobInfo.cityOfTheJobList.nextPage) {
+					return;
+				}
 				if (this.cityOfTheJobInfo.cityOfTheJobList.hasNextPage) {
+					field.lastRequestedPage = this.cityOfTheJobInfo.cityOfTheJobList.nextPage;
 					this.loadCountryCities(
 						this.cityOfTheJobInfo.cityOfTheJobList.nextPage,
 						true,
@@ -188,31 +204,43 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			// its important to define options here so the field take it when you edit on it
 			options: [],
 			validation: { required: true },
+			lastRequestedPage: 0,
 		},
 		{
 			key: 'sector',
 			label: 'sector',
 			classes: 'col-3 mt-3',
 			options: [],
-			dropDownSearch: (event: any) => {
+			dropDownSearch: (event: any, field: JobPostField) => {
+				field.lastRequestedPage = 0;
 				this.loadSectors(1, false, event.data.term);
 			},
-			dropdownScrolledToEnd: () => {
+			dropdownScrolledToEnd: (field: JobPostField) => {
+				if (field.lastRequestedPage === this.sectorsInfo.sectorList.nextPage) {
+					return;
+				}
 				if (this.sectorsInfo.sectorList.hasNextPage) {
+					field.lastRequestedPage = this.sectorsInfo.sectorList.nextPage;
 					this.loadSectors(this.sectorsInfo.sectorList.nextPage, true, this.sectorsInfo.term);
 				}
 			},
 			validation: { required: true },
+			lastRequestedPage: 0,
 		},
 		{
 			key: 'functionalArea',
 			label: 'functional_area',
 			classes: 'col-3 mt-3',
-			dropDownSearch: (event: any) => {
+			dropDownSearch: (event: any, field: JobPostField) => {
+				field.lastRequestedPage = 0;
 				this.loadFunctionalArea(1, false, event.data.term);
 			},
-			dropdownScrolledToEnd: () => {
+			dropdownScrolledToEnd: (field: JobPostField) => {
+				if (field.lastRequestedPage === this.functionalAreaInfo.functionalAreaList.nextPage) {
+					return;
+				}
 				if (this.functionalAreaInfo.functionalAreaList.hasNextPage) {
+					field.lastRequestedPage = this.functionalAreaInfo.functionalAreaList.nextPage;
 					this.loadFunctionalArea(
 						this.functionalAreaInfo.functionalAreaList.nextPage,
 						true,
@@ -222,17 +250,23 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			},
 			options: [],
 			validation: { required: true },
+			lastRequestedPage: 0,
 		},
 		{
 			key: 'minimumEducation',
 			label: 'minimum_education',
 			classes: 'col-3 mt-3',
 			options: [],
-			dropDownSearch: (event: any) => {
+			dropDownSearch: (event: any, field: JobPostField) => {
+				field.lastRequestedPage = 0;
 				this.loadMinimumEducation(1, false, event.data.term);
 			},
-			dropdownScrolledToEnd: () => {
+			dropdownScrolledToEnd: (field: JobPostField) => {
+				if (field.lastRequestedPage === this.minEducationInfo.minEducationList.nextPage) {
+					return;
+				}
 				if (this.minEducationInfo.minEducationList.nextPage) {
+					field.lastRequestedPage = this.minEducationInfo.minEducationList.nextPage;
 					this.loadMinimumEducation(
 						this.minEducationInfo.minEducationList.nextPage,
 						true,
@@ -241,6 +275,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				}
 			},
 			validation: { required: true },
+			lastRequestedPage: 0,
 		},
 		{
 			groupLabel: 'years_of_experience',
@@ -266,11 +301,16 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			key: 'experienceLevel',
 			label: 'experience_level',
 			options: [],
-			dropDownSearch: (event: any) => {
+			dropDownSearch: (event: any, field: JobPostField) => {
+				field.lastRequestedPage = 0;
 				this.loadExperienceLevels(1, false, event.data.term);
 			},
-			dropdownScrolledToEnd: () => {
+			dropdownScrolledToEnd: (field: JobPostField) => {
+				if (field.lastRequestedPage === this.experienceLevelInfo.experienceLevelList.nextPage) {
+					return;
+				}
 				if (this.experienceLevelInfo.experienceLevelList.nextPage) {
+					field.lastRequestedPage = this.experienceLevelInfo.experienceLevelList.nextPage;
 					this.loadExperienceLevels(
 						this.experienceLevelInfo.experienceLevelList.nextPage,
 						true,
@@ -279,6 +319,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				}
 			},
 			validation: { required: true },
+			lastRequestedPage: 0,
 		},
 		{
 			groupLabel: 'expected_monthly_salary',
@@ -313,11 +354,16 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			label: 'skills',
 			// its important to define options here so the field take it when you edit on it
 			options: [],
-			dropDownSearch: (event: any) => {
+			dropDownSearch: (event: any, field: JobPostField) => {
+				field.lastRequestedPage = 0;
 				this.loadSkills(1, false, event.data.term);
 			},
-			dropdownScrolledToEnd: () => {
+			dropdownScrolledToEnd: (field: JobPostField) => {
+				if (field.lastRequestedPage === this.skillsInfo.skillsList.nextPage) {
+					return;
+				}
 				if (this.skillsInfo.skillsList.nextPage) {
+					field.lastRequestedPage = this.skillsInfo.skillsList.nextPage;
 					this.loadSkills(this.skillsInfo.skillsList.nextPage, true, this.skillsInfo.term);
 				}
 			},
@@ -325,6 +371,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				multiple: true,
 			},
 			validation: { required: true },
+			lastRequestedPage: 0,
 		},
 
 		{
@@ -333,11 +380,16 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			label: 'languages_known',
 			// its important to define options here so the field take it when you edit on it
 			options: [],
-			dropDownSearch: (event: any) => {
+			dropDownSearch: (event: any, field: JobPostField) => {
+				field.lastRequestedPage = 0;
 				this.loadLanguages(1, false, event.data.term);
 			},
-			dropdownScrolledToEnd: () => {
+			dropdownScrolledToEnd: (field: JobPostField) => {
+				if (field.lastRequestedPage === this.languagesInfo.languageList.nextPage) {
+					return;
+				}
 				if (this.languagesInfo.languageList.nextPage) {
+					field.lastRequestedPage = this.languagesInfo.languageList.nextPage;
 					this.loadLanguages(this.languagesInfo.languageList.nextPage, true, this.languagesInfo.term);
 				}
 			},
@@ -345,6 +397,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				multiple: true,
 			},
 			validation: { required: true },
+			lastRequestedPage: 0,
 		},
 		{
 			classes: 'col-3 mt-3',
@@ -352,15 +405,21 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			label: 'visa_status',
 			// its important to define options here so the field take it when you edit on it
 			options: [],
-			dropDownSearch: (event: any) => {
+			dropDownSearch: (event: any, field: JobPostField) => {
+				field.lastRequestedPage = 0;
 				this.loadVisaStatus(1, false, event.data.term);
 			},
-			dropdownScrolledToEnd: () => {
+			dropdownScrolledToEnd: (field: JobPostField) => {
+				if (field.lastRequestedPage === this.visaInfo.visaList.nextPage) {
+					return;
+				}
 				if (this.visaInfo.visaList.hasNextPage) {
+					field.lastRequestedPage = this.visaInfo.visaList.nextPage;
 					this.loadVisaStatus(this.visaInfo.visaList.nextPage, true, this.visaInfo.term);
 				}
 			},
 			validation: { required: true },
+			lastRequestedPage: 0,
 		},
 		{
 			classes: 'col-3 mt-3',
@@ -368,11 +427,16 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			label: 'nationalities',
 			// its important to define options here so the field take it when you edit on it
 			options: [],
-			dropDownSearch: (event: any) => {
+			dropDownSearch: (event: any, field: JobPostField) => {
+				field.lastRequestedPage = 0;
 				this.loadCountries(1, false, 'nationalities', event.data.term);
 			},
-			dropdownScrolledToEnd: () => {
+			dropdownScrolledToEnd: (field: JobPostField) => {
+				if (field.lastRequestedPage === this.nationalitiesInfo.nationalitiesList.nextPage) {
+					return;
+				}
 				if (this.nationalitiesInfo.nationalitiesList.hasNextPage) {
+					field.lastRequestedPage = this.nationalitiesInfo.nationalitiesList.nextPage;
 					this.loadCountries(
 						this.nationalitiesInfo.nationalitiesList.nextPage,
 						true,
@@ -385,6 +449,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				multiple: true,
 			},
 			validation: { required: true },
+			lastRequestedPage: 0,
 		},
 		{
 			classes: 'col-3 mt-3',
@@ -400,15 +465,21 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			label: 'country',
 			// its important to define options here so the field take it when you edit on it
 			options: [],
-			dropDownSearch: (event: any) => {
+			dropDownSearch: (event: any, field: JobPostField) => {
+				field.lastRequestedPage = 0;
 				this.loadCountries(1, false, 'country', event.data.term);
 			},
-			dropdownScrolledToEnd: () => {
+			dropdownScrolledToEnd: (field: JobPostField) => {
+				if (field.lastRequestedPage === this.countryInfo.countryList.nextPage) {
+					return;
+				}
 				if (this.countryInfo.countryList.hasNextPage) {
+					field.lastRequestedPage = this.countryInfo.countryList.nextPage;
 					this.loadCountries(this.countryInfo.countryList.nextPage, true, 'country', this.countryInfo.term);
 				}
 			},
 			validation: { required: true },
+			lastRequestedPage: 0,
 		},
 		{
 			classes: 'col-3 mt-3',
@@ -416,15 +487,21 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			label: 'gender',
 			// its important to define options here so the field take it when you edit on it
 			options: [],
-			dropDownSearch: (event: any) => {
+			dropDownSearch: (event: any, field: JobPostField) => {
+				field.lastRequestedPage = 0;
 				this.loadGender(1, false, event.data.term);
 			},
-			dropdownScrolledToEnd: () => {
+			dropdownScrolledToEnd: (field: JobPostField) => {
+				if (field.lastRequestedPage === this.genderInfo.genderList.nextPage) {
+					return;
+				}
 				if (this.genderInfo.genderList.hasNextPage) {
+					field.lastRequestedPage = this.genderInfo.genderList.nextPage;
 					this.loadGender(this.genderInfo.genderList.nextPage, true, this.genderInfo.term);
 				}
 			},
 			validation: { required: true },
+			lastRequestedPage: 0,
 		},
 		{
 			classes: 'col-3 mt-3',
@@ -432,11 +509,16 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			label: 'martial_status',
 			// its important to define options here so the field take it when you edit on it
 			options: [],
-			dropDownSearch: (event: any) => {
+			dropDownSearch: (event: any, field: JobPostField) => {
+				field.lastRequestedPage = 0;
 				this.loadMartialStatuses(1, false, event.data.term);
 			},
-			dropdownScrolledToEnd: () => {
+			dropdownScrolledToEnd: (field: JobPostField) => {
+				if (field.lastRequestedPage === this.maritalStatusInfo.maritalStatusList.nextPage) {
+					return;
+				}
 				if (this.maritalStatusInfo.maritalStatusList.hasNextPage) {
+					field.lastRequestedPage = this.maritalStatusInfo.maritalStatusList.nextPage;
 					this.loadMartialStatuses(
 						this.maritalStatusInfo.maritalStatusList.nextPage,
 						true,
@@ -445,6 +527,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 				}
 			},
 			validation: { required: true },
+			lastRequestedPage: 0,
 		},
 	];
 	internalHiringFields: JobPostField[] = [
@@ -1273,7 +1356,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 	}
 	dropDownSearch(event: any, field: JobPostField): void {
 		if (typeof field.dropDownSearch === 'function') {
-			field.dropDownSearch(event);
+			field.dropDownSearch(event, field);
 		}
 	}
 
@@ -1295,7 +1378,13 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 
 	dropdownScrolledToEnd(field: JobPostField): void {
 		if (typeof field.dropdownScrolledToEnd === 'function') {
-			field.dropdownScrolledToEnd();
+			field.dropdownScrolledToEnd(field);
+		}
+	}
+
+	dropdownScrolledNearEnd(field: JobPostField): void {
+		if (typeof field.dropdownScrolledToEnd === 'function') {
+			field.dropdownScrolledToEnd(field);
 		}
 	}
 

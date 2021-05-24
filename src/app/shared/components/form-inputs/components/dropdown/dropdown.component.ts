@@ -17,8 +17,10 @@ export class DropdownComponent implements OnInit {
 	@Output() dropdownRemove = new EventEmitter<any>();
 	@Output() dropdownSearch = new EventEmitter<any>();
 	@Output() dropdownScrolledToEnd = new EventEmitter<any>();
+	@Output() dropdownScrolledNearEnd = new EventEmitter<any>();
 	@Input() tagsList: any[] = [];
 	@Input() controlName: any;
+	lastScroll = 0;
 
 	constructor() {
 		this.input = {
@@ -36,6 +38,13 @@ export class DropdownComponent implements OnInit {
 	}
 
 	search(event: any): any {
+		// scroll all the way up before firing the dropdownSearch event
+		const scrollContainer = document.querySelector('.ng-dropdown-panel-items');
+		scrollContainer?.scrollTo({
+			left: 0,
+			top: 0,
+			behavior: 'auto',
+		});
 		this.dropdownSearch.emit({ data: event, input: this.input });
 	}
 
@@ -59,6 +68,22 @@ export class DropdownComponent implements OnInit {
 	// for tags menu
 	addNewTag(name: string): any {
 		return name;
+	}
+
+	onScroll(event: any): void {
+		const scrollContainer = document.querySelector('.ng-dropdown-panel-items');
+		if (scrollContainer?.scrollTop && scrollContainer?.scrollHeight) {
+			if (scrollContainer?.scrollTop < this.lastScroll) {
+				// scrolled up, do not fire event
+				this.lastScroll = scrollContainer?.scrollTop;
+				return;
+			}
+			this.lastScroll = scrollContainer?.scrollTop;
+			if (scrollContainer?.scrollHeight - scrollContainer?.scrollTop <= 370) {
+				// here we're somewhere near the end, fire the event
+				this.dropdownScrolledNearEnd.emit(event);
+			}
+		}
 	}
 
 	ngOnInit(): void {}
