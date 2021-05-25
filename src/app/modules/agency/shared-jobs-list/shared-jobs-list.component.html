@@ -1,1 +1,14 @@
-<p>shared-jobs-list works!</p>
+<div class="row">
+	<div class="col-3">
+		<hyr-left-side-filter
+			[sections]="filterSections"
+			(formSubmitted)="filterFormSubmitted($event)"
+			(filterChanged)="filterChanged($event)"
+			(dropDownSearch)="dropDownSearch($event)"
+		>
+		</hyr-left-side-filter>
+	</div>
+	<div class="col-9">
+		<hyr-shared-job-item *ngFor="let item of [1, 2, 3, 4, 5]"></hyr-shared-job-item>
+	</div>
+</div>

@@ -7,9 +7,10 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { AgencyComponent } from './agency.component';
 import { SharedJobsListComponent } from './shared-jobs-list/shared-jobs-list.component';
 import { SharedApplicationsListComponent } from './shared-applications-list/shared-applications-list.component';
+import { SharedJobItemComponent } from './shared-jobs-list/shared-job-item/shared-job-item.component';
 
 @NgModule({
-	declarations: [AgencyComponent, SharedJobsListComponent, SharedApplicationsListComponent],
+	declarations: [AgencyComponent, SharedJobsListComponent, SharedApplicationsListComponent, SharedJobItemComponent],
 	imports: [CommonModule, AgencyRoutingModule, NgbModule, SharedModule, ReactiveFormsModule],
 })
 export class AgencyModule {}

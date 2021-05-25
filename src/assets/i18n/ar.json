@@ -469,6 +469,15 @@
     },
 	"agency": {
 		"no_of_jobs_assigned": "No. Of Jobs Assigned",
-		"no_of_profiles_uploaded": "No. Of Profiles Uploaded"
+		"no_of_profiles_uploaded": "No. Of Profiles Uploaded",
+		"shared_jobs": "Shared Jobs",
+		"shared_applications": "Shared Applications",
+		"no_of_uploaded_cvs": "No. Of Uploaded CVs",
+		"upload_a_cv": "Upload a CV",
+		"import_bulk_cv": "Import Bulk CV",
+		"sector": "Sector",
+		"functional_area": "Functional Area",
+		"job_type":"Job Type",
+		"professional_information": "Professional Information"
 	}
 }
