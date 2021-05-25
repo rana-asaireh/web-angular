@@ -115,6 +115,7 @@ export class SharedJobsListComponent implements OnInit {
 	}
 
 	filterFormSubmitted(formGroupValue: any): void {
+		// TODO: call filter APIs
 		console.log(formGroupValue);
 	}
 
