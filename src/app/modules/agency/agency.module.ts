@@ -1,10 +1,15 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AgencyRoutingModule } from './agency-routing.module';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { SharedModule } from '@shared/shared.module';
+import { ReactiveFormsModule } from '@angular/forms';
 import { AgencyComponent } from './agency.component';
+import { SharedJobsListComponent } from './shared-jobs-list/shared-jobs-list.component';
+import { SharedApplicationsListComponent } from './shared-applications-list/shared-applications-list.component';
 
 @NgModule({
-	declarations: [AgencyComponent],
-	imports: [CommonModule, AgencyRoutingModule],
+	declarations: [AgencyComponent, SharedJobsListComponent, SharedApplicationsListComponent],
+	imports: [CommonModule, AgencyRoutingModule, NgbModule, SharedModule, ReactiveFormsModule],
 })
 export class AgencyModule {}

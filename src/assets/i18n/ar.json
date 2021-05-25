@@ -6,7 +6,6 @@
 	"candidates": {},
 	"call": {},
 	"centre": {},
-	"agency": {},
 	"employees": {},
 	"interview": {},
 	"registration": {},
@@ -467,5 +466,9 @@
 		"save_search": "حفظ البحث",
 		"last_seen": "آخر ظهور",
 		"reference_id": "Reference ID"
-    }
+    },
+	"agency": {
+		"no_of_jobs_assigned": "No. Of Jobs Assigned",
+		"no_of_profiles_uploaded": "No. Of Profiles Uploaded"
+	}
 }
