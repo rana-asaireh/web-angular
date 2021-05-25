@@ -303,7 +303,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 
 	applyToJob(selectedJob: string): void {
 		this.candidateSearchService
-			.moveToAppliedStage({ job_post: selectedJob, job_seeker: this.applicantData._id })
+			.moveToAppliedStage({ job_post: selectedJob, job_seeker: this.applicantData?.jobseeker?._id })
 			.subscribe(() => {
 				this.toastService.show('candidate_search.candidate_added_to_job_successfully', {
 					classname: 'bg-success text-light',
