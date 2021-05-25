@@ -47,7 +47,7 @@ export class CandidateSearchService {
 			.get(
 				`${apiPaths.jobSeeker.jobPost}?published=${true}&expired=${false}&title=${
 					title || ''
-				}&current_job_post=${currentJobPost}`,
+				}&current_job_post=${currentJobPost || ''}`,
 			)
 			.pipe(
 				map((data: any) => {
