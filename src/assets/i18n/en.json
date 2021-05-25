@@ -770,7 +770,6 @@
 	"candidates": {},
 	"call": {},
 	"centre": {},
-	"agency": {},
 	"employees": {},
 	"interview": {},
 	"registration": {},
@@ -1263,5 +1262,22 @@
 		"select_job": "Select job",
 		"no_video_found": "no video was uploaded for this profile",
 		"candidate_added_to_job_successfully": "Candidate added to job successfully"
-	}
+	},
+    "agency": {
+        "all_agencies": "All Agencies",
+        "no_of_jobs_assigned": "No. Of Jobs Assigned",
+        "no_of_profiles_uploaded": "No. Of Profiles Uploaded",
+        "add_new_agency": "Add New Agency",
+        "country": "Country",
+        "personal_information": "Personal Information",
+        "first_name": "First Name",
+        "enter_first_name": "Enter First Name",
+        "mobile_number": "Enter Mobile Number",
+        "email": "Email",
+        "enter_email": "Enter Email",
+        "agency_name": "Agency Name",
+        "are_you_sure_want_to_remove_this_agency": "Are you sure you want to remove this agency?",
+        "agency_added_successfully": "Agency added successfully",
+        "agency_removed_successfully": "Agency removed successfully"
+    }
 }

@@ -1,8 +1,12 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { AgencyComponent } from './agency.component';
+import { AgenciesListComponent } from './agencies-list/agencies-list.component';
 
-const routes: Routes = [{ path: '', component: AgencyComponent }];
+const routes: Routes = [
+	{ path: 'list', component: AgenciesListComponent },
+	{ path: '', component: AgencyComponent },
+];
 
 @NgModule({
 	imports: [RouterModule.forChild(routes)],
