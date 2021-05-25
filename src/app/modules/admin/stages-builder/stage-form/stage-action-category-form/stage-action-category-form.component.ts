@@ -48,8 +48,8 @@ export class StageActionCategoryFormComponent implements OnInit, OnChanges {
 			multiple: true,
 		},
 	});
-	selectedProjectLocations: any = null;
-	selectedCandidateNationalities: any = null;
+	selectedProjectLocations: any[] = [];
+	selectedCandidateNationalities: any[] = [];
 
 	constructor(
 		private inputsGeneratorService: InputsGeneratorService,
@@ -72,8 +72,8 @@ export class StageActionCategoryFormComponent implements OnInit, OnChanges {
 				});
 
 				// set initial value for this.selectedProjectLocations and this.selectedCandidateNationalities
-				this.selectedProjectLocations = this.categoryObject.selectedProjectLocations?.slice();
-				this.selectedCandidateNationalities = this.categoryObject.selectedCandidateNationalities?.slice();
+				this.selectedProjectLocations = this.categoryObject.selectedProjectLocations?.slice() || [];
+				this.selectedCandidateNationalities = this.categoryObject.selectedCandidateNationalities?.slice() || [];
 			}
 			// here we need to load countries for both dropdown: nationality and project location and we need to make sure that the selected values are in the dropdown first 10 items, else we need to add them
 			this.loadCountries({ term: '', field: 'both' }).subscribe(() => {
@@ -169,17 +169,54 @@ export class StageActionCategoryFormComponent implements OnInit, OnChanges {
 	}
 
 	projectLocationsChanged($event: any): void {
-		this.selectedProjectLocations = $event.id.map((id: string) => {
-			return this.projectLocations.options?.find(option => {
+		$event.id.forEach((id: string) => {
+			const addedProjectLocation = this.projectLocations.options?.find(option => {
 				return option.key === id;
 			});
+			if (addedProjectLocation) {
+				this.selectedProjectLocations.push(addedProjectLocation);
+			}
 		});
 	}
+
+	projectLocationsRemoved($event: any): void {
+		$event.id.map((id: string) => {
+			const removeLocationIndex = this.selectedProjectLocations.findIndex((selectedLocation: any) => {
+				return selectedLocation.key === id;
+			});
+			if (removeLocationIndex > -1) {
+				this.selectedProjectLocations.splice(removeLocationIndex, 1);
+			}
+		});
+	}
+
+	projectLocationsCleared(): void {
+		this.selectedProjectLocations = [];
+	}
+
 	candidateNationalitiesChanged($event: any): void {
-		this.selectedCandidateNationalities = $event.id.map((id: string) => {
-			return this.candidateNationalities.options?.find(option => {
+		$event.id.forEach((id: string) => {
+			const addedNationality = this.candidateNationalities.options?.find(option => {
 				return option.key === id;
 			});
+			if (addedNationality) {
+				this.selectedCandidateNationalities.push(addedNationality);
+			}
 		});
+	}
+
+	candidateNationalitiesRemoved($event: any): void {
+		$event.id.map((id: string) => {
+			const removeNationalityIndex = this.selectedCandidateNationalities.findIndex((selectedNationality: any) => {
+				return selectedNationality.key === id;
+			});
+			if (removeNationalityIndex > -1) {
+				this.selectedCandidateNationalities.splice(removeNationalityIndex, 1);
+			}
+		});
+	}
+
+	candidateNationalitiesCleared(): void {
+		this.selectedCandidateNationalities = [];
 	}
 }
