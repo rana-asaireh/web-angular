@@ -63,7 +63,11 @@
 							{{ 'talent_acquisition.salary_to_be_offer' | translate }}
 							<span class="fs-13 text-black">({{ 'talent_acquisition.monthly' | translate }})</span>
 						</h6>
-						<hyr-form-input [input]="salaryToBeOffer" [form]="formGroup"></hyr-form-input>
+						<hyr-form-input
+							[input]="salaryToBeOffer"
+							[form]="formGroup"
+							(textBoxUpdated)="salaryToBeOfferUpdated($event)"
+						></hyr-form-input>
 					</div>
 				</div>
 				<hyr-button

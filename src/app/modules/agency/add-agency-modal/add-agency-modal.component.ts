@@ -9,6 +9,7 @@ import { CountriesAndCitiesService } from '../../admin/dropdown-values/countries
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { AgencyService } from '../agency.service';
+import { Agency } from '@shared/models/agency.model';
 
 @Component({
 	selector: 'hyr-add-agency-modal',
@@ -16,8 +17,8 @@ import { AgencyService } from '../agency.service';
 	styleUrls: ['./add-agency-modal.component.scss'],
 })
 export class AddAgencyModalComponent implements OnInit {
-	@Input() agencyId = '';
-	formGroup: FormGroup = new FormGroup({});
+	@Input() agency!: Agency;
+	formGroup!: FormGroup;
 	name: InputBase<string> = new TextBox({
 		key: 'name',
 		value: '',
@@ -82,6 +83,7 @@ export class AddAgencyModalComponent implements OnInit {
 		options: [],
 		validation: { required: true },
 	});
+	action = 'create';
 
 	constructor(
 		private countriesAndCitiesService: CountriesAndCitiesService,
@@ -92,8 +94,8 @@ export class AddAgencyModalComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.getCountriesList();
-		console.log(this.agencyId);
-		if (this.agencyId) {
+		if (this.agency) {
+			this.action = 'update';
 			this.fillFormValues();
 		} else {
 			this.initializeForm();
@@ -113,25 +115,42 @@ export class AddAgencyModalComponent implements OnInit {
 	}
 
 	fillFormValues(): void {
-		this.formGroup = this.inputsGenerator.generateFormGroup([
-			{
-				...this.firstName,
-				config: {},
-			},
-			this.lastName,
-			this.email,
-			this.phoneNumber,
-			this.name,
-			this.city,
-			this.country,
-		]);
+		this.name.value = this.agency.name;
+		this.firstName.value = this.agency.first_name;
+		this.lastName.value = this.agency.last_name;
+		this.email.value = this.agency.email;
+		this.phoneNumber.value = this.agency.phone_number;
+		this.country.value = this.agency.country._id;
+		this.city.value = this.agency.city._id;
+
+		// to populate country if selected not in countries page
+		if (this.city.config) {
+			this.city.config.currentOption = {
+				id: this.agency ? 0 : -1,
+				key: this.agency?.country._id,
+				value: this.agency?.country.job_post,
+			};
+		}
+		// to populate city if selected not in cities page
+		if (this.city.config) {
+			this.city.config.currentOption = {
+				id: this.agency ? 0 : -1,
+				key: this.agency?.city._id,
+				value: this.agency?.city.job_post,
+			};
+		}
+
+		this.initializeForm();
+
+		setTimeout(() => {
+			this.formGroup.patchValue({ phone_number: this.agency.phone_number });
+		});
 	}
 
 	getCountriesList(searchQuery: any = ''): void {
 		this.countriesAndCitiesService
 			.getCountriesList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {
-				console.log(data.docs);
 				this.fillDropDownOptions(data.docs, 'country');
 			});
 	}
@@ -139,7 +158,6 @@ export class AddAgencyModalComponent implements OnInit {
 	// update city list on countries change
 	countryChanged($event: any): void {
 		if ($event.id) {
-			console.log(this.formGroup);
 			// reset city
 			this.formGroup.controls.city.patchValue([]);
 			this.getCitiesList($event.id);
@@ -147,7 +165,6 @@ export class AddAgencyModalComponent implements OnInit {
 	}
 
 	countryCleared(): void {
-		console.log(this.formGroup.controls);
 		this.formGroup.controls.city.patchValue([]);
 		this.city.options = [];
 		this.getCountriesList();

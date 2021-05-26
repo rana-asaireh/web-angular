@@ -12,12 +12,15 @@ export class AgencyService {
 
 	constructor(private http: HttpClient) {}
 
-	getAgenciesList(): Observable<any> {
-		return this.http.get(apiPaths.agency.getAll).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
+	getAgenciesList(page: number = 1, filters: string = '', status: string): Observable<any> {
+		console.log(filters);
+		return this.http
+			.get(`${apiPaths.agency.getAll}?page=${page}&${filters}&status=${status}&sort=createdAt:-1`)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
 	}
 
 	addNewAgency(body: any): Observable<any> {
@@ -28,20 +31,22 @@ export class AgencyService {
 		);
 	}
 
-	updateAgency(body: any): Observable<any> {
-		return this.http.put(`${apiPaths.agency.update.replace('{id}', '')}`, body).pipe(
+	updateAgency(body: any, agencyId: string): Observable<any> {
+		return this.http.put(`${apiPaths.agency.update.replace('{id}', agencyId)}`, body).pipe(
 			map((data: any) => {
 				return data;
 			}),
 		);
 	}
 
-	deleteAgency(id: any): Observable<any> {
-		return this.http.delete(`${apiPaths.agency.delete.replace('{id}', id)}`).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
+	deleteAgency(body: any): Observable<any> {
+		return this.http
+			.delete(`${apiPaths.agency.delete.replace('{id}', body._id)}${body.deleted ? '?_restore=' + true : ''}`)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
 	}
 
 	// fill options list of drop down

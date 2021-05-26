@@ -42,7 +42,7 @@
 		label="others.cancel"
 	></hyr-button>
 	<hyr-button
-		(clicked)="activeModal.close(formGroup.value)"
+		(clicked)="activeModal.close({ value: formGroup.value, action: action })"
 		type="button"
 		classes="btn-primary"
 		label="others.add"

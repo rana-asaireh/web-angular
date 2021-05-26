@@ -158,6 +158,7 @@ export class AllJobsComponent implements OnInit {
 	}
 
 	searchUpdated(event: any): void {
+		console.log(event);
 		if (event.key === 'country') {
 			this.getCountriesList(event?.event?.control?.value).subscribe((data: any) => {
 				const filterIndex = this.getFilterItemIndex(event.key);
@@ -177,6 +178,7 @@ export class AllJobsComponent implements OnInit {
 	}
 
 	dropDownSearched(event: any): void {
+		console.log(event);
 		this.searchTerm = event?.event?.data?.term;
 		if (event?.key === 'functional_area') {
 			this.getFunctionalAreasList(event?.event?.data?.term).subscribe((data: any) => {
