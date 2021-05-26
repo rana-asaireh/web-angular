@@ -8,9 +8,18 @@ import { AgencyComponent } from './agency.component';
 import { SharedJobsListComponent } from './shared-jobs-list/shared-jobs-list.component';
 import { SharedApplicationsListComponent } from './shared-applications-list/shared-applications-list.component';
 import { SharedJobItemComponent } from './shared-jobs-list/shared-job-item/shared-job-item.component';
+import { UploadCvSubmitComponent } from './shared-jobs-list/shared-job-item/upload-cv-submit/upload-cv-submit.component';
+import { UploadCvSubmitFormComponent } from './shared-jobs-list/shared-job-item/upload-cv-submit/upload-cv-submit-form/upload-cv-submit-form.component';
 
 @NgModule({
-	declarations: [AgencyComponent, SharedJobsListComponent, SharedApplicationsListComponent, SharedJobItemComponent],
+	declarations: [
+		AgencyComponent,
+		SharedJobsListComponent,
+		SharedApplicationsListComponent,
+		SharedJobItemComponent,
+		UploadCvSubmitComponent,
+		UploadCvSubmitFormComponent,
+	],
 	imports: [CommonModule, AgencyRoutingModule, NgbModule, SharedModule, ReactiveFormsModule],
 })
 export class AgencyModule {}

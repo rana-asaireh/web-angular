@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'hyr-shared-job-item',
@@ -6,7 +7,11 @@ import { Component, OnInit } from '@angular/core';
 	styleUrls: ['./shared-job-item.component.scss'],
 })
 export class SharedJobItemComponent implements OnInit {
-	constructor() {}
+	constructor(private router: Router) {}
 
 	ngOnInit(): void {}
+
+	uploadCV(): void {
+		this.router.navigate(['agency/upload_cv']);
+	}
 }

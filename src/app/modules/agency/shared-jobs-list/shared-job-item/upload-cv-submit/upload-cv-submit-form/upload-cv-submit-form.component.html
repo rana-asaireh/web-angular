@@ -1,0 +1,5 @@
+<form class="row" [formGroup]="form">
+	<div class="col-3 my-2" *ngFor="let schema of schemas">
+		<hyr-form-input [form]="form" [input]="schema"></hyr-form-input>
+	</div>
+</form>
