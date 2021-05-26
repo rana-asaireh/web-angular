@@ -16,7 +16,6 @@
 					class="col-12 col-md-4"
 					(dropDownSearch)="loadCountries({ term: $event.data.term, field: 'projectLocations' }).subscribe()"
 					(dropdownChanged)="projectLocationsChanged($event)"
-					(dropdownRemove)="projectLocationsRemoved($event)"
 					(dropdownCleared)="projectLocationsCleared()"
 				></hyr-form-input>
 			</div>
@@ -29,7 +28,6 @@
 						loadCountries({ term: $event.data.term, field: 'candidateNationalities' }).subscribe()
 					"
 					(dropdownChanged)="candidateNationalitiesChanged($event)"
-					(dropdownRemove)="candidateNationalitiesRemoved($event)"
 					(dropdownCleared)="candidateNationalitiesCleared()"
 				></hyr-form-input>
 			</div>
