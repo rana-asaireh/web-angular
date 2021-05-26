@@ -11,11 +11,8 @@ export class DefaultPathGuard implements CanActivate {
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
 		if (!this.currentUserService.isCurrentUserLoggedIn()) {
 			return this.router.parseUrl('/auth');
-		} else if (this.currentUserService.getUserType() === 'Jobseeker') {
-			return this.router.parseUrl('job-seeker/profile');
-		} else if (this.currentUserService.getUserType() === 'Admin') {
-			return this.router.parseUrl('admin/dropdown-values/job-seeker/sectors');
+		} else {
+			return this.router.parseUrl(this.currentUserService.getUserDefaultPage());
 		}
-		return false;
 	}
 }
