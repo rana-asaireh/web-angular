@@ -1,6 +1,6 @@
 export interface DictionaryItem {
 	_id?: string;
-	lang: string;
+	lang: DictionaryLanguage;
 	category: string;
 	key: string;
 	value: string;
@@ -25,4 +25,10 @@ export interface CategoryDictionaryItemsGetModel {
 	hasNextPage: boolean;
 	prevPage?: any;
 	nextPage: number;
+}
+
+export interface DictionaryLanguage {
+	_id: string;
+	name: string;
+	abbreviation: string;
 }
