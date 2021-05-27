@@ -243,7 +243,7 @@ export const apiPaths = {
 			delete: `${environment.apiPath}/job-post/{job_post_id}`,
 			getStatuses: `${environment.apiPath}/job-post/statuses`,
 			getAll: `${environment.apiPath}/job-post`,
-			getItem: `${environment.apiPath}/job-post/{job_post_id}`,
+			getItem: `${environment.apiPath}/job-post/{job_post_id}/details`,
 			action: `${environment.apiPath}/job-post/{id}/action/{action}`,
 			getAdminById: `${environment.apiPath}/admins/{id}`,
 		},
@@ -317,4 +317,7 @@ export const apiPaths = {
 		apply: `${environment.apiPath}/candidate-search/apply`,
 	},
 	timezones: `${environment.apiPath}/timezones`,
+	agency: {
+		sharedJobs: `${environment.apiPath}/agencies/shared-jobs`,
+	},
 };

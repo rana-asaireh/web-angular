@@ -1274,6 +1274,8 @@
 		"sector": "Sector",
 		"functional_area": "Functional Area",
 		"job_type":"Job Type",
-		"professional_information": "Professional Information"
+		"professional_information": "Professional Information",
+		"assigned_on": "Assigned on",
+		"download_cv_template": "Download CV Template"
 	}
 }
