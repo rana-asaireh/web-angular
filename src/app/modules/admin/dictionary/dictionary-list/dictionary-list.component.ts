@@ -6,6 +6,7 @@ import {
 	DictionaryItemGetModel,
 	CategoryDictionaryItemsGetModel,
 	DictionaryLanguage,
+	Dictionary,
 } from '@shared/models/dictionary.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { CreateDictionaryComponent } from '../create-dictionary/create-dictionary.component';
@@ -104,7 +105,7 @@ export class DictionaryListComponent implements OnInit {
 		const requests: Observable<any>[] = [];
 		Object.keys(formValue).forEach(formValueKey => {
 			if (formValueKey !== 'key') {
-				const dictionaryEntry = {
+				const dictionaryEntry: Dictionary = {
 					lang: formValueKey,
 					category: this.category,
 					key: formValue.key,
@@ -126,7 +127,7 @@ export class DictionaryListComponent implements OnInit {
 	editDictionaryItem(formValue: any, dictionaryItem: DictionaryItemGetModel): void {
 		const requests: Observable<any>[] = [];
 		this.languages.forEach(language => {
-			const dictionaryEntry = {
+			const dictionaryEntry: Dictionary = {
 				lang: language._id,
 				category: this.category,
 				key: dictionaryItem.key,
