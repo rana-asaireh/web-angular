@@ -8,6 +8,8 @@
 			[hideFilter]="true"
 			searchLabel="candidate_search.search_by"
 			(formSubmitted)="search($event)"
+			[hasReset]="true"
+			(searchReset)="reset()"
 		></hyr-search-bar>
 		<div *ngIf="candidates" class="text-dark mt-2">
 			<span>{{ 'candidate_search.results' | translate }}: </span>

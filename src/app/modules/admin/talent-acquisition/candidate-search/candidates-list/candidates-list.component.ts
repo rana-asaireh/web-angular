@@ -20,7 +20,7 @@ import { Filters } from '@shared/models/filterAccordionSection.model';
 	styleUrls: ['./candidates-list.component.scss'],
 })
 export class CandidatesListComponent implements OnInit {
-	candidates!: JobSeekers;
+	candidates!: JobSeekers | null;
 	currency = '';
 	pagination: Pagination = getPaginationInitials();
 	searchQuery = '';
@@ -38,7 +38,6 @@ export class CandidatesListComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.loadCandidates().subscribe(() => {});
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.currency = settings.default_currency;
 		});
@@ -361,5 +360,13 @@ export class CandidatesListComponent implements OnInit {
 	}
 	closeModal(): void {
 		this.modalService.dismissAll();
+	}
+
+	reset(): void {
+		this.filters = null;
+		this.candidates = null;
+		this.searchQuery = '';
+		this.term = '';
+		this.filterFormGroupValue = '';
 	}
 }

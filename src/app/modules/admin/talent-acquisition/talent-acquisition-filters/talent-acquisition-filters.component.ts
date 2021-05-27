@@ -80,6 +80,8 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 	ngOnChanges(simpleChanges: SimpleChanges): void {
 		if (simpleChanges.filters?.currentValue && this.filters && this.webSiteSettings) {
 			this.fillFilterSections();
+		} else {
+			this.setupDefaultFiltersData();
 		}
 	}
 

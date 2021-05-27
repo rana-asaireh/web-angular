@@ -41,5 +41,15 @@
 			[loading]="isLoading"
 		>
 		</hyr-button>
+		<hyr-button
+			type="button"
+			class="search-button d-flex pl-1"
+			classes="btn-primary material-icons "
+			icon="restart_alt"
+			*ngIf="hasReset"
+			(clicked)="searchReset.emit()"
+			[ngbTooltip]="'others.reset' | translate"
+		>
+		</hyr-button>
 	</div>
 </form>
