@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { JobDetailsComponent } from './job-details.component';
+import { PublicJobDetailsComponent } from './public-job-details.component';
 
-describe('JobDetailsComponent', () => {
-	let component: JobDetailsComponent;
-	let fixture: ComponentFixture<JobDetailsComponent>;
+describe('PublicJobDetailsComponent', () => {
+	let component: PublicJobDetailsComponent;
+	let fixture: ComponentFixture<PublicJobDetailsComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [JobDetailsComponent],
+			declarations: [PublicJobDetailsComponent],
 		}).compileComponents();
 	});
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(JobDetailsComponent);
+		fixture = TestBed.createComponent(PublicJobDetailsComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});

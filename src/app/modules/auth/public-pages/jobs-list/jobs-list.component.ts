@@ -124,11 +124,11 @@ export class JobsListComponent implements OnInit {
 		});
 	}
 
-	filterFormSubmitted(filtersData: any[]): void {
+	filterFormSubmitted(filtersData: any): void {
+		filtersData = filtersData.formGroupValue ? filtersData.formGroupValue : filtersData;
 		let params = '';
-
 		// generate query string
-		for (const key of Object.keys(filtersData)) {
+		Object.keys(filtersData).forEach(key => {
 			if (key === 'country' || key === 'city' || key === 'sector') {
 				Object.keys(filtersData[key])
 					.filter(k => filtersData[key][k] === true)
@@ -140,8 +140,7 @@ export class JobsListComponent implements OnInit {
 			} else if (filtersData[key]) {
 				params += `${key}=${filtersData[key]}&`;
 			}
-		}
-
+		});
 		params = params.replace('query', 'title');
 		this.jobSeekerJobsService.filterJobsList(params.substring(0, params.length - 1)).subscribe((data: any) => {
 			this.jobPosts = data;
@@ -149,13 +148,6 @@ export class JobsListComponent implements OnInit {
 			scrollTo();
 		});
 	}
-
-	getFilterItemIndex(key: string): number {
-		return this.filterSections.findIndex((filter: FilterAccordionSection) => {
-			return filter?.key === key;
-		});
-	}
-
 	searchUpdated(event: any): void {
 		if (event.key === 'country') {
 			this.getCountriesList(event?.event?.control?.value).subscribe((data: any) => {
@@ -187,6 +179,12 @@ export class JobsListComponent implements OnInit {
 				});
 			});
 		}
+	}
+
+	getFilterItemIndex(key: string): number {
+		return this.filterSections.findIndex((filter: FilterAccordionSection) => {
+			return filter?.key === key;
+		});
 	}
 
 	getCountriesList(query: string = ''): any {

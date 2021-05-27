@@ -5,15 +5,16 @@
 			[searchTerm]="searchTerm"
 			[sections]="filterSections"
 			(formSubmitted)="filterFormSubmitted($event)"
-			(searchUpdated)="searchUpdated($event)"
+			(filterChanged)="filterFormSubmitted($event)"
+			(dropdownUpdated)="searchUpdated($event)"
 			(dropDownSearched)="dropDownSearched($event)"
 		></hyr-left-side-filter>
 	</div>
 	<div class="col-md-8 col-lg-9">
 		<h6 class="border-bottom py-2 mb-3">{{ 'job_seeker.all_jobs' | translate }}</h6>
 		<div class="row no-gutters flex-column w-100" *ngIf="jobPosts?.docs?.length">
-			<hyr-job-list-item [jobPost]="jobPost" class="d-flex w-100" *ngFor="let jobPost of jobPosts.docs">
-			</hyr-job-list-item>
+			<hyr-public-job-list-item [jobPost]="jobPost" class="d-flex w-100" *ngFor="let jobPost of jobPosts.docs">
+			</hyr-public-job-list-item>
 		</div>
 		<div class="no-results-msg" *ngIf="!jobPosts?.docs?.length">
 			<span class="material-icons fs-40"> plagiarism </span>
