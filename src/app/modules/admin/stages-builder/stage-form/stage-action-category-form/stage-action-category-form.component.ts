@@ -177,17 +177,17 @@ export class StageActionCategoryFormComponent implements OnInit, OnChanges {
 				this.selectedProjectLocations.push(addedProjectLocation);
 			}
 		});
+		this.syncSelectedProjectLocations($event.id);
 	}
 
-	projectLocationsRemoved($event: any): void {
-		$event.id.map((id: string) => {
-			const removeLocationIndex = this.selectedProjectLocations.findIndex((selectedLocation: any) => {
-				return selectedLocation.key === id;
-			});
-			if (removeLocationIndex > -1) {
-				this.selectedProjectLocations.splice(removeLocationIndex, 1);
+	syncSelectedProjectLocations(locationsIds: string[]): void {
+		this.selectedProjectLocations.forEach((selectedLocation, index) => {
+			if (locationsIds.findIndex((locationId: string) => locationId === selectedLocation.key) < 0) {
+				this.selectedProjectLocations.splice(index, 1);
 			}
 		});
+		// make sure its unique
+		this.selectedProjectLocations = this.uniqueDropdownResult(this.selectedProjectLocations);
 	}
 
 	projectLocationsCleared(): void {
@@ -203,20 +203,26 @@ export class StageActionCategoryFormComponent implements OnInit, OnChanges {
 				this.selectedCandidateNationalities.push(addedNationality);
 			}
 		});
+		this.syncSelectedCandidateNationalities($event.id);
 	}
 
-	candidateNationalitiesRemoved($event: any): void {
-		$event.id.map((id: string) => {
-			const removeNationalityIndex = this.selectedCandidateNationalities.findIndex((selectedNationality: any) => {
-				return selectedNationality.key === id;
-			});
-			if (removeNationalityIndex > -1) {
-				this.selectedCandidateNationalities.splice(removeNationalityIndex, 1);
+	syncSelectedCandidateNationalities(nationalitiesIds: string[]): void {
+		this.selectedCandidateNationalities.forEach((nationality, index) => {
+			if (nationalitiesIds.indexOf(nationality.key) < 0) {
+				this.selectedCandidateNationalities.splice(index, 1);
 			}
 		});
+		this.selectedCandidateNationalities = this.uniqueDropdownResult(this.selectedCandidateNationalities);
 	}
 
 	candidateNationalitiesCleared(): void {
 		this.selectedCandidateNationalities = [];
+	}
+
+	uniqueDropdownResult(selectObjects: any[]): any[] {
+		return selectObjects.filter(
+			(obj: { key: string; value: string }, index: number, arrayItSelf: any[]) =>
+				arrayItSelf.findIndex((item: { key: string; value: string }) => item.key === obj.key) === index,
+		);
 	}
 }
