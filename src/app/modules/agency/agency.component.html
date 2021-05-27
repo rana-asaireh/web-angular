@@ -25,18 +25,18 @@
 			<div class="d-flex">
 				<div class="fixed-rectangle bg-body mr-2 d-flex flex-column justify-content-center align-items-center">
 					<div class="font-weight-bold fs-17">{{ agency.jobs_assigned }}</div>
-					<div class="opacity-4 fs-14">{{ 'agency.no_of_jobs_assigned' | translate }}</div>
+					<div class="opacity-4 fs-16">{{ 'agency.no_of_jobs_assigned' | translate }}</div>
 				</div>
 				<div class="fixed-rectangle bg-body mr-2 d-flex flex-column justify-content-center align-items-center">
 					<div class="font-weight-bold fs-17">{{ agency.profiles_uploaded }}</div>
-					<div class="opacity-4 fs-14">{{ 'agency.no_of_profiles_uploaded' | translate }}</div>
+					<div class="opacity-4 fs-16">{{ 'agency.no_of_profiles_uploaded' | translate }}</div>
 				</div>
 			</div>
 		</div>
 	</div>
-	<ul ngbNav #nav="ngbNav" class="border-bottom fs-15 py-2 mb-3" [(activeId)]="activeTab">
+	<ul ngbNav #nav="ngbNav" class="border-bottom fs-15 py-2 mt-3" [(activeId)]="activeTab">
 		<li ngbNavItem="shared_jobs" (click)="changeTab('shared_jobs')">
-			<a ngbNavLink class="text-body">
+			<a ngbNavLink class="text-body pl-0">
 				{{ 'agency.shared_jobs' | translate }}
 			</a>
 			<span class="separator font-weight-normal">|</span>

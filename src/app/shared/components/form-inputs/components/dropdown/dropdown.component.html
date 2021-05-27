@@ -1,6 +1,7 @@
 <div [formGroup]="form">
 	<div class="input-group" *ngIf="!input?.config?.isTagMenu">
 		<ng-select
+			#select
 			class="select-menu w-100"
 			[multiple]="input?.config?.multiple"
 			[(ngModel)]="menuModel"
@@ -17,6 +18,9 @@
 			[readonly]="input?.config?.isReadOnly"
 			[placeholder]="input['placeholder'] || '' | translate"
 			[addTag]="input?.config?.addTag"
+			[virtualScroll]="true"
+			(scroll)="scrolled($event)"
+			(scrollToEnd)="scrolledToEnd()"
 		>
 			<ng-option [value]="''" [disabled]="true">{{ 'others.shared.select.placeholder' | translate }}</ng-option>
 			<ng-option *ngFor="let input of input.options" [value]="input.key">{{ input.value | translate }}</ng-option>
@@ -35,6 +39,7 @@
 			[clearable]="input?.config?.canClearAll"
 			bindLabel="name"
 			[placeholder]="input['placeholder'] || '' | translate"
+			(scrollToEnd)="scrolledToEnd()"
 		>
 		</ng-select>
 	</div>
