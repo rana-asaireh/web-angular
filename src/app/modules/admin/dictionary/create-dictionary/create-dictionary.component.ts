@@ -3,6 +3,7 @@ import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { DictionaryLanguage } from '@shared/models/dictionary.model';
 
 @Component({
 	selector: 'hyr-create-dictionary',
@@ -11,7 +12,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 })
 export class CreateDictionaryComponent implements OnInit {
 	@Input() formValue: any;
-	@Input() languages: { key: string; value: string }[] = [];
+	@Input() languages: DictionaryLanguage[] = [];
 	form!: FormGroup;
 	languageSchemas: TextBox[] = [];
 	key = new TextBox({
@@ -35,8 +36,8 @@ export class CreateDictionaryComponent implements OnInit {
 	generateForm(): void {
 		this.languages.forEach(language => {
 			const textBox = new TextBox({
-				key: language.key,
-				label: language.value,
+				key: language._id,
+				label: language.name,
 				placeholder: '',
 				validation: { required: true },
 			});
