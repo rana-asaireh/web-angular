@@ -233,7 +233,6 @@ export class StagesComponent implements OnInit {
 	}
 
 	filterApplicationList(formGroupValue: any): void {
-		console.log(formGroupValue);
 		const country = Object.keys(formGroupValue.location.country).filter(
 			(key: string) => formGroupValue.location.country[key] && !key.includes('selectAll'),
 		);

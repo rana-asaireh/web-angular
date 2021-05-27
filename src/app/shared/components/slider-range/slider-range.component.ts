@@ -26,9 +26,10 @@ export class SliderRangeComponent implements OnInit {
 		}
 		let toEqualsMax = false;
 		if (this.to === this.max) {
+			// if the value of to equals the max value set toEqualsMax flag to true
 			toEqualsMax = true;
 		}
-		console.log(toEqualsMax);
+		// send toEqualsMax flag with the event, in case someone needs it
 		this.changed.emit({ from: this.from, to: this.to, toEqualsMax });
 	}
 }
