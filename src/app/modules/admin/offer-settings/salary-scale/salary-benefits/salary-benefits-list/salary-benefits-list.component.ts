@@ -32,7 +32,6 @@ export class SalaryBenefitsListComponent implements OnInit {
 	canCreate = false;
 	canUpdate = false;
 	canDelete = false;
-	noResultsFound = false;
 	formGroup: FormGroup = new FormGroup({});
 	defaultCurrency = '';
 
@@ -55,14 +54,9 @@ export class SalaryBenefitsListComponent implements OnInit {
 	}
 
 	getSalaryBenefits(status: string = FilterStatusOptions.ACTIVE): void {
-		this.noResultsFound = false;
 		this.salaryBenefitsService.getSalaryBenefits(status).subscribe((data: any) => {
 			this.setPagination(1, data.totalDocs, data.limit);
 			this.benefitsList = data;
-			if (data.docs.length === 0) {
-				this.noResultsFound = true;
-			}
-
 			this.searchLoading = false;
 		});
 	}

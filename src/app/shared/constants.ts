@@ -344,3 +344,9 @@ export const SALARY_BENEFITS_TYPES = {
 	PERCENTAGE: 'percentage',
 	AMOUNT: 'amount',
 };
+
+export const SALARY_BENEFITS_VALUES = {
+	PERCENTAGE: 1,
+	AMOUNT: 2,
+	FREE_TEXT: 3,
+};

@@ -122,7 +122,7 @@ export class OfferDetailsFormComponent implements OnInit {
 			this.offerLetterChanged({ id: this.selectedOfferId });
 
 			// append generated benefits to offer editor
-			let benefitsList = `<br/> </br> <strong> ${this.translateService.instant(
+			let benefitsList = `<br/> <br/> <strong> ${this.translateService.instant(
 				'settings.offer_settings.benefits_list',
 			)} </strong> <br/>`;
 			data.forEach((benefit: any) => {
