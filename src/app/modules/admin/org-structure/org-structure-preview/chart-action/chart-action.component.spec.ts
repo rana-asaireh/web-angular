@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { JobDetailsComponent } from './job-details.component';
+import { ChartActionComponent } from './chart-action.component';
 
-describe('JobDetailsComponent', () => {
-	let component: JobDetailsComponent;
-	let fixture: ComponentFixture<JobDetailsComponent>;
+describe('ChartActionComponent', () => {
+	let component: ChartActionComponent;
+	let fixture: ComponentFixture<ChartActionComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [JobDetailsComponent],
+			declarations: [ChartActionComponent],
 		}).compileComponents();
 	});
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(JobDetailsComponent);
+		fixture = TestBed.createComponent(ChartActionComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});
