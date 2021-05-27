@@ -5,7 +5,8 @@ import { ADMIN_ROLES, TOAST_DEFAULT_DELAY, getPaginationInitials } from '@shared
 import {
 	DictionaryItemGetModel,
 	CategoryDictionaryItemsGetModel,
-	DictionaryItem,
+	DictionaryLanguage,
+	Dictionary,
 } from '@shared/models/dictionary.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { CreateDictionaryComponent } from '../create-dictionary/create-dictionary.component';
@@ -34,11 +35,7 @@ export class DictionaryListComponent implements OnInit {
 	searchQuery = '';
 	form: FormGroup = new FormGroup({});
 	noResultsFound = false;
-	// TODO: this will be loaded from BE
-	languages: { key: string; value: string }[] = [
-		{ key: 'en', value: 'English' },
-		{ key: 'ar', value: 'Arabic' },
-	];
+	languages: DictionaryLanguage[] = [];
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -61,6 +58,7 @@ export class DictionaryListComponent implements OnInit {
 			this.form.reset();
 			this.loadDictionaryItems();
 		});
+		this.getAllLanguages();
 	}
 
 	searchSubmitted({ query }: any): void {
@@ -98,7 +96,7 @@ export class DictionaryListComponent implements OnInit {
 			key: dictionaryItem.key,
 		};
 		dictionaryItem.value.forEach(langValue => {
-			formValue[langValue.lang] = langValue.value;
+			formValue[langValue.lang._id] = langValue.value;
 		});
 		this.openCreateDictionaryModal(formValue, dictionaryItem);
 	}
@@ -107,7 +105,7 @@ export class DictionaryListComponent implements OnInit {
 		const requests: Observable<any>[] = [];
 		Object.keys(formValue).forEach(formValueKey => {
 			if (formValueKey !== 'key') {
-				const dictionaryEntry: DictionaryItem = {
+				const dictionaryEntry: Dictionary = {
 					lang: formValueKey,
 					category: this.category,
 					key: formValue.key,
@@ -129,13 +127,13 @@ export class DictionaryListComponent implements OnInit {
 	editDictionaryItem(formValue: any, dictionaryItem: DictionaryItemGetModel): void {
 		const requests: Observable<any>[] = [];
 		this.languages.forEach(language => {
-			const dictionaryEntry: DictionaryItem = {
-				lang: language.key,
+			const dictionaryEntry: Dictionary = {
+				lang: language._id,
 				category: this.category,
 				key: dictionaryItem.key,
-				value: formValue[language.key],
+				value: formValue[language._id],
 			};
-			const langItem = dictionaryItem.value.find(langValue => langValue.lang === language.key);
+			const langItem = dictionaryItem.value.find(langValue => langValue.lang._id === language._id);
 			if (langItem) {
 				requests.push(this.dictionaryService.updateItem(langItem?._id || '', dictionaryEntry));
 			} else {
@@ -222,7 +220,13 @@ export class DictionaryListComponent implements OnInit {
 		});
 	}
 
-	getLanguageValue(lang: { key: string; value: string }, dictionaryItem: DictionaryItemGetModel): string {
-		return dictionaryItem.value.find(value => value.lang === lang.key)?.value || '';
+	getLanguageValue(lang: DictionaryLanguage, dictionaryItem: DictionaryItemGetModel): string {
+		return dictionaryItem.value.find(value => value.lang._id === lang._id)?.value || '';
+	}
+
+	getAllLanguages(): void {
+		this.dictionaryService.getAllLanguages().subscribe(data => {
+			this.languages = data;
+		});
 	}
 }
