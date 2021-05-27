@@ -733,7 +733,8 @@
 		"edit": "Edit",
 		"delete": "Delete",
 		"search": "Search",
-		"month": "Month"
+		"month": "Month",
+		"more_than_max": "More than {{max}}"
 	},
 	"forget_password": {
 		"forget_password": "Forget Password",
@@ -770,7 +771,6 @@
 	"candidates": {},
 	"call": {},
 	"centre": {},
-	"agency": {},
 	"employees": {},
 	"interview": {},
 	"registration": {},
@@ -1263,5 +1263,18 @@
 		"select_job": "Select job",
 		"no_video_found": "no video was uploaded for this profile",
 		"candidate_added_to_job_successfully": "Candidate added to job successfully"
+	},
+	"agency": {
+		"no_of_jobs_assigned": "No. Of Jobs Assigned",
+		"no_of_profiles_uploaded": "No. Of Profiles Uploaded",
+		"shared_jobs": "Shared Jobs",
+		"shared_applications": "Shared Applications",
+		"no_of_uploaded_cvs": "No. Of Uploaded CVs",
+		"upload_a_cv": "Upload a CV",
+		"import_bulk_cv": "Import Bulk CV",
+		"sector": "Sector",
+		"functional_area": "Functional Area",
+		"job_type":"Job Type",
+		"professional_information": "Professional Information"
 	}
 }
