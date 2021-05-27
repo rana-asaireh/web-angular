@@ -18,13 +18,20 @@
 					filter="active"
 					[hideInputSearch]="true"
 				></hyr-search-bar>
-				<hyr-button classes="btn-primary" label="agency.add_new_agency" (clicked)="showAddNewAgencyModal()">
+				<hyr-button
+					classes="btn-primary"
+					label="agency.add_new_agency"
+					(clicked)="showAddNewAgencyModal()"
+					*ngIf="canCreate"
+				>
 				</hyr-button>
 			</div>
 		</div>
 		<div class="row no-gutters flex-column w-100 mt-4" *ngIf="agenciesList">
 			<hyr-agency-item
 				[agency]="agency"
+				[canUpdate]="canUpdate"
+				[canDelete]="canDelete"
 				*ngFor="let agency of agenciesList.docs"
 				(editAgency)="showAddNewAgencyModal($event)"
 				(deleteAgency)="deleteAgency($event)"

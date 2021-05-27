@@ -10,6 +10,8 @@ export class AgencyItemComponent implements OnInit {
 	@Output() editAgency = new EventEmitter<any>();
 	@Output() deleteAgency = new EventEmitter<any>();
 	@Input() agency!: Agency;
+	@Input() canUpdate = false;
+	@Input() canDelete = false;
 
 	constructor() {}
 

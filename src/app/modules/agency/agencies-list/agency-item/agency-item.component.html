@@ -4,13 +4,14 @@
 		<hyr-button
 			[icon]="agency.deleted ? 'restore' : 'delete'"
 			type="button"
+			*ngIf="canDelete"
 			classes="primary-border px-1 fs-16 btn-sm mx-2"
 			(clicked)="deleteAgency.emit(agency)"
 		></hyr-button>
 		<hyr-button
 			icon="edit"
 			type="button"
-			*ngIf="!agency.deleted"
+			*ngIf="!agency.deleted && canUpdate"
 			classes="primary-border px-1 fs-16 btn-sm"
 			(clicked)="editAgency.emit(agency)"
 		></hyr-button>

@@ -2,7 +2,12 @@ import { Component, OnInit } from '@angular/core';
 import { FilterAccordionSection } from '@shared/models/filterAccordionSection.model';
 import { combineLatest, of } from 'rxjs';
 import { catchError } from 'rxjs/operators';
-import { DROPDOWN_VALUES_SECTION_TYPES, getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import {
+	ADMIN_ROLES,
+	DROPDOWN_VALUES_SECTION_TYPES,
+	getPaginationInitials,
+	TOAST_DEFAULT_DELAY,
+} from '@shared/constants';
 import { TranslateService } from '@ngx-translate/core';
 import { CountriesAndCitiesService } from '../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
@@ -16,6 +21,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { Pagination } from '@shared/models/pagination.model';
 import { FormGroup } from '@angular/forms';
 import { FilterStatusOptions } from '@shared/models/user.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-agencies-list',
@@ -29,6 +35,9 @@ export class AgenciesListComponent implements OnInit {
 	pagination: Pagination = getPaginationInitials();
 	formGroup: FormGroup = new FormGroup({});
 	searchLoading = false;
+	canCreate = false;
+	canUpdate = false;
+	canDelete = false;
 
 	constructor(
 		private translateService: TranslateService,
@@ -36,11 +45,19 @@ export class AgenciesListComponent implements OnInit {
 		public modalService: NgbModal,
 		private agencyService: AgencyService,
 		private toastService: ToastService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
 		this.loadFiltersData();
 		this.getAgenciesList();
+		this.initRoles();
+	}
+
+	initRoles(): void {
+		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.AGENCY_CREATE);
+		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.AGENCY_UPDATE);
+		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.AGENCY_DELETE);
 	}
 
 	loadFiltersData(): void {
