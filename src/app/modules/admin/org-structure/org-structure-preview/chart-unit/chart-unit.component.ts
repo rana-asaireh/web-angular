@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
 
 @Component({
 	selector: 'hyr-chart-unit',
@@ -7,7 +7,8 @@ import { Component, Input, OnInit } from '@angular/core';
 })
 export class ChartUnitComponent implements OnInit {
 	@Input() node: any;
-
+	@Output() deleteNode = new EventEmitter();
+	@Output() updateNode = new EventEmitter();
 	constructor() {}
 
 	ngOnInit(): void {}
