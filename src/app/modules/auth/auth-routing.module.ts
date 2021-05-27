@@ -4,7 +4,6 @@ import { LoginComponent } from './login/login.component';
 import { ForgetPasswordComponent } from './forget-password/forget-password.component';
 import { ResetPasswordComponent } from './reset-password/reset-password.component';
 import { JobseekerSignupComponent } from './jobseeker-signup/jobseeker-signup.component';
-import { JobsListComponent } from './public-pages/jobs-list/jobs-list.component';
 
 const routes: Routes = [
 	{ path: '', component: LoginComponent },
@@ -12,7 +11,6 @@ const routes: Routes = [
 	{ path: 'jobseeker/signup', component: JobseekerSignupComponent },
 	{ path: 'forget-password', component: ForgetPasswordComponent },
 	{ path: 'reset-password/:id/:token', component: ResetPasswordComponent },
-	{ path: 'jobs', component: JobsListComponent },
 ];
 
 @NgModule({
