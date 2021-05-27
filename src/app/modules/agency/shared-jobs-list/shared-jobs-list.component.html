@@ -1,4 +1,4 @@
-<div class="row">
+<div class="row my-3">
 	<div class="col-3">
 		<hyr-left-side-filter
 			[sections]="filterSections"
@@ -9,6 +9,27 @@
 		</hyr-left-side-filter>
 	</div>
 	<div class="col-9">
-		<hyr-shared-job-item *ngFor="let item of [1, 2, 3, 4, 5]"></hyr-shared-job-item>
+		<div class="d-flex justify-content-end">
+			<hyr-button
+				classes="btn-outline-primary"
+				label="agency.download_cv_template"
+				fontIcon="icomoon-export-to-excel fs-20"
+			></hyr-button>
+		</div>
+		<div *ngIf="sharedJobsList" class="my-3">
+			<hyr-shared-job-item
+				*ngFor="let sharedJob of sharedJobsList.docs"
+				[sharedJob]="sharedJob"
+			></hyr-shared-job-item>
+		</div>
+		<hyr-pagination
+			*ngIf="sharedJobsList && sharedJobsList.totalPages > 1"
+			(valueChange)="changePage($event)"
+			[page]="pagination.page"
+			[collectionSize]="pagination.collectionSize"
+			[pageSize]="pagination.pageSize"
+			class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
+			[maxSize]="5"
+		></hyr-pagination>
 	</div>
 </div>

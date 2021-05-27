@@ -1,5 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { AgencySharedJob } from '@shared/models/agency-shared-jobs.model';
 
 @Component({
 	selector: 'hyr-shared-job-item',
@@ -7,6 +8,8 @@ import { Router } from '@angular/router';
 	styleUrls: ['./shared-job-item.component.scss'],
 })
 export class SharedJobItemComponent implements OnInit {
+	@Input() sharedJob!: AgencySharedJob;
+
 	constructor(private router: Router) {}
 
 	ngOnInit(): void {}

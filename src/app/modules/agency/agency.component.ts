@@ -8,10 +8,10 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 	styleUrls: ['./agency.component.scss'],
 })
 export class AgencyComponent implements OnInit {
-	constructor(private currentUserService: CurrentUserService) {}
-
 	agency!: Agency;
 	activeTab = 'shared_jobs';
+
+	constructor(private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
 		this.agency = (this.currentUserService.getUserData().user as any) as Agency; // fix this

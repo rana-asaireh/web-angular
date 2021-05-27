@@ -1297,6 +1297,8 @@
 		"visa_status": "Visa Status",
 		"visa_category": "Visa Category",
 		"visa_expiry_date": "Visa Expiry Date",
-		"profile_picture": "Profile Picture"
+		"profile_picture": "Profile Picture",
+		"assigned_on": "Assigned on",
+		"download_cv_template": "Download CV Template"
 	}
 }
