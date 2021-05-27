@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
-import { CategoryDictionaryItemsGetModel, DictionaryItem } from '@shared/models/dictionary.model';
+import { CategoryDictionaryItemsGetModel, Dictionary, DictionaryLanguage } from '@shared/models/dictionary.model';
 import * as en from 'src/assets/i18n/en.json';
 import * as ar from 'src/assets/i18n/ar.json';
 
@@ -21,7 +21,7 @@ export class DictionaryService {
 		);
 	}
 
-	createItem(dictionaryItem: DictionaryItem): Observable<any> {
+	createItem(dictionaryItem: Dictionary): Observable<any> {
 		return this.http.post(apiPaths.admin.dictionary.create, dictionaryItem).pipe(
 			map((data: any) => {
 				return data;
@@ -29,7 +29,7 @@ export class DictionaryService {
 		);
 	}
 
-	updateItem(id: string, dictionaryItem: DictionaryItem): Observable<any> {
+	updateItem(id: string, dictionaryItem: Dictionary): Observable<any> {
 		return this.http.put(apiPaths.admin.dictionary.update.replace('{id}', id), dictionaryItem).pipe(
 			map((data: any) => {
 				return data;
@@ -90,5 +90,13 @@ export class DictionaryService {
 			});
 		});
 		return result;
+	}
+
+	getAllLanguages(): Observable<DictionaryLanguage[]> {
+		return this.http.get(apiPaths.admin.dictionary.getAllLanguages).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
 	}
 }
