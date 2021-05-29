@@ -320,5 +320,6 @@ export const apiPaths = {
 	timezones: `${environment.apiPath}/timezones`,
 	agency: {
 		sharedJobs: `${environment.apiPath}/agencies/shared-jobs`,
+		statistics: `${environment.apiPath}/agencies/statistics`,
 	},
 };
