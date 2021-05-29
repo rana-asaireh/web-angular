@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, ParamMap } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { apiPaths } from '@shared/api-paths';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
@@ -9,7 +9,11 @@ import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker
 	styleUrls: ['./public-job-details.component.scss'],
 })
 export class PublicJobDetailsComponent implements OnInit {
-	constructor(private jobSeekerJobsService: JobSeekerJobsService, private route: ActivatedRoute) {}
+	constructor(
+		private jobSeekerJobsService: JobSeekerJobsService,
+		private route: ActivatedRoute,
+		private router: Router,
+	) {}
 
 	mainInfoList: any[] = [];
 	jobId: string | null = '';
@@ -68,15 +72,12 @@ export class PublicJobDetailsComponent implements OnInit {
 	}
 
 	applyJob(): void {
-		this.isLoading = true;
-		this.jobSeekerJobsService.applyForJob(this.jobId).subscribe(
-			() => {
-				this.jobDetails.applied = true;
-				this.isLoading = false;
+		const urlTree = this.router.createUrlTree(['/auth'], {
+			queryParams: {
+				returnUrl: `/job-seeker/jobs/details/${this.jobId}`,
 			},
-			() => {
-				this.isLoading = false;
-			},
-		);
+			queryParamsHandling: 'merge',
+		});
+		this.router.navigateByUrl(urlTree.toString());
 	}
 }

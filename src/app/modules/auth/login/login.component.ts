@@ -14,6 +14,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 export class LoginComponent implements OnInit {
 	isLoading = false;
 	errorMsg = '';
+	returnUrl = '';
 
 	constructor(
 		private authService: AuthService,
@@ -26,6 +27,7 @@ export class LoginComponent implements OnInit {
 
 	ngOnInit(): void {
 		const confirmationToken = this.activatedRoute.snapshot.paramMap.get('confirmation-token');
+		this.returnUrl = this.activatedRoute.snapshot.queryParams.returnUrl || '';
 		if (confirmationToken) {
 			this.authService.confirmAccount(confirmationToken).subscribe(
 				(result: { confirmed: boolean }) => {
@@ -50,7 +52,11 @@ export class LoginComponent implements OnInit {
 		this.authService.login(loginData).subscribe(
 			() => {
 				this.isLoading = false;
-				this.router.navigate([this.currentUserService.getUserDefaultPage()]);
+				if (this.returnUrl) {
+					this.router.navigate([this.returnUrl]);
+				} else {
+					this.router.navigate([this.currentUserService.getUserDefaultPage()]);
+				}
 			},
 			error => {
 				this.isLoading = false;
