@@ -1,4 +1,4 @@
-import { TalentAcquisitionModule } from './../talent-acquisition.module';
+import { TalentAcquisitionModule } from '../talent-acquisition.module';
 import { SharedModule } from '@shared/shared.module';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';

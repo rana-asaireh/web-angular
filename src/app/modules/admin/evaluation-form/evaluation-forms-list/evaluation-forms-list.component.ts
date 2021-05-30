@@ -103,6 +103,7 @@ export class EvaluationFormsListComponent implements OnInit {
 			this.loading = false;
 		});
 	}
+
 	deleteModal(form: EvaluationForm): void {
 		const name = form.name;
 		const modal = this.modalService.open(ModalComponent, { centered: true });

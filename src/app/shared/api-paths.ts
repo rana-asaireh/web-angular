@@ -148,7 +148,7 @@ export const apiPaths = {
 			delete: `${environment.apiPath}/evaluation-forms/{id}`,
 		},
 		orgStructure: {
-			getAll: `${environment.apiPath}/org-structures/`,
+			getAll: `${environment.apiPath}/org-structures`,
 			create: `${environment.apiPath}/org-structures/`,
 			getItem: `${environment.apiPath}/org-structures/{id}`,
 			update: `${environment.apiPath}/org-structures/{id}`,
@@ -181,6 +181,13 @@ export const apiPaths = {
 			deleteScaleUnits: `${environment.apiPath}/salary-scale-units/`,
 			createScaleUnits: `${environment.apiPath}/salary-scale-units/`,
 			generateSalaryRange: `${environment.apiPath}/salary-ranges/range`,
+			salaryBenefitsList: `${environment.apiPath}/job-benefits`,
+			getSalaryBenefit: `${environment.apiPath}/job-benefits/{id}`,
+			createSalaryBenefit: `${environment.apiPath}/job-benefits`,
+			updateSalaryBenefit: `${environment.apiPath}/job-benefits/{id}`,
+			deleteSalaryBenefit: `${environment.apiPath}/job-benefits/{id}`,
+			restoreSalaryBenefit: `${environment.apiPath}/job-benefits/{id}?_restore=true`,
+			calculateBenefits: `${environment.apiPath}/job-benefits/calculate/{id}?salary={salary}`,
 		},
 		emailTemplates: {
 			getAll: `${environment.apiPath}/email-templates/`,
@@ -276,6 +283,7 @@ export const apiPaths = {
 			categories: `${environment.apiPath}/dictionary/categories`,
 			getByCategory: `${environment.apiPath}/dictionary/categories/{name}`,
 			sync: `${environment.apiPath}/dictionary/sync`,
+			getAllLanguages: `${environment.apiPath}/dictionary-languages`,
 		},
 	},
 	jobSeeker: {

@@ -1,0 +1,124 @@
+<div class="h-100 d-flex flex-column bg-body mh-100">
+	<div class="page-head">
+		<h2 class="fs-20 text-capitalize">{{ 'settings.offer_settings.benefits_list' | translate }}</h2>
+		<div class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center">
+			<hyr-search-bar
+				class="mr-0 mr-sm-1"
+				(formSubmitted)="submitSearch($event)"
+				[isLoading]="searchLoading"
+				[form]="formGroup"
+				filter="active"
+				[hideInputSearch]="true"
+			></hyr-search-bar>
+			<hyr-button
+				classes="btn-primary text-capitalize rounded px-4 my-1"
+				label="settings.offer_settings.create_new_benefits"
+				routerLink="./submit"
+				*ngIf="canCreate"
+			>
+			</hyr-button>
+		</div>
+	</div>
+	<div class="d-flex flex-column pt-2" *ngIf="benefitsList && benefitsList.docs.length">
+		<div class="p-3 bg-white primary-border mb-2" *ngFor="let benefit of benefitsList.docs; let index = index">
+			<div class="d-flex justify-content-between text-capitalize">
+				<div class="col-md-8">
+					<div class="d-flex w-100">
+						<div class="d-flex flex-column col-md-6 px-md-0">
+							<div class="border-bottom py-2 mb-2" *ngFor="let unit of benefit.salary_scale_units">
+								<label class="font-weight-bold">{{ unit.level.name }}</label>
+								<span class="text-black px-3">: {{ unit.name }}</span>
+							</div>
+						</div>
+						<div class="d-flex flex-column col-md-6">
+							<div class="border-bottom py-2 mb-2">
+								<label class="font-weight-bold">{{
+									'settings.offer_settings.project_name' | translate
+								}}</label>
+								<span class="text-black px-3">: {{ benefit.organization_structure.name }}</span>
+							</div>
+							<div class="border-bottom py-2 mb-2">
+								<label class="font-weight-bold">{{
+									'settings.offer_settings.project_location' | translate
+								}}</label>
+								<span class="text-black px-3"
+									>: {{ benefit.cities[0].job_post }}, {{ benefit.countries[0].job_post }}</span
+								>
+							</div>
+							<div class="border-bottom py-2 mb-2">
+								<label class="font-weight-bold">{{
+									'settings.offer_settings.candidate_nationality' | translate
+								}}</label>
+								<span class="text-black px-3"> {{ benefit.candidate_nationalities[0].job_post }}</span>
+							</div>
+						</div>
+					</div>
+					<div class="d-flex flex-column w-100">
+						<label class="my-2 py-2 font-weight-bold">{{
+							'settings.offer_settings.benefits' | translate
+						}}</label>
+						<div class="row w-100">
+							<div
+								class="d-flex flex-column col-md-6 col-lg-4 py-2 mb-2 fs-14"
+								*ngFor="let jobBenefit of benefit.benefits"
+							>
+								<div class="p-3 bg-body">
+									<label class="font-weight-bold pr-2">{{ jobBenefit.name }}</label>
+									<span class="text-black px-3" *ngIf="jobBenefit.details.amount">
+										{{ jobBenefit.details.amount }} {{ defaultCurrency }}
+									</span>
+									<span class="text-black px-3" *ngIf="jobBenefit.details.percentage">
+										{{ jobBenefit.details.percentage }} %
+									</span>
+								</div>
+								<div
+									class="px-3 pb-2 bg-body"
+									*ngIf="jobBenefit.sub_benefits && jobBenefit.sub_benefits.length"
+								>
+									<label class="font-weight-bold">{{
+										'settings.offer_settings.sub_benefits' | translate
+									}}</label>
+									<div class="d-flex" *ngFor="let subBenefits of jobBenefit.sub_benefits">
+										<label class="pr-2">{{ subBenefits.name }} </label>
+										<span>{{ subBenefits.percentage }} %</span>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="d-flex">
+					<label class="text-danger px-3" *ngIf="benefit.deleted">{{
+						'settings.offer_settings.deleted' | translate
+					}}</label>
+					<hyr-button
+						[routerLink]="'./submit/' + benefit._id"
+						classes="primary-border mx-2"
+						icon="create"
+						*ngIf="canUpdate && !benefit.deleted"
+					>
+					</hyr-button>
+					<hyr-button
+						[icon]="benefit.deleted ? 'restore' : 'delete'"
+						classes="primary-border"
+						*ngIf="canDelete"
+						(clicked)="showConfirmDeleteRestoreModal(benefit, index)"
+					>
+					</hyr-button>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div *ngIf="benefitsList && benefitsList.docs">
+		<hyr-no-results-found [noResultsFound]="!benefitsList.docs.length"></hyr-no-results-found>
+	</div>
+
+	<hyr-pagination
+		*ngIf="benefitsList && benefitsList.totalPages > 1"
+		(valueChange)="changePage($event)"
+		[page]="pagination.page"
+		[collectionSize]="pagination.collectionSize"
+		[pageSize]="pagination.pageSize"
+		class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
+	></hyr-pagination>
+</div>
