@@ -6,7 +6,6 @@
 	"candidates": {},
 	"call": {},
 	"centre": {},
-	"agency": {},
 	"employees": {},
 	"interview": {},
 	"registration": {},
@@ -283,20 +282,22 @@
 			"deleted_successfully": "تمت عملية الحذف بنجاح",
 			"are_you_sure_you_want_to_delete": "هل أنت متأكد أنك تريد الحذف؟"
 		},
-		"man_power_plan": {
-			"date_published": "تاريخ النشر",
-			"status": "الحالة",
-			"reset": "إعادة تعيين",
-			"submit": "إرسال",
-			"all": "الكل",
-			"from": "من",
-			"to": "إلى",
-			"show_more": "إظهار أكثر",
-			"show_less": "إظهار أقل",
-			"org_structure": "نظام المؤسسة",
-			"create_successful": "تم إنشاء الوظيفة بنجاح",
-			"start_expiry_dates_validation": "يجب أن يكون تاريخ بدء الوظيفة أقل من تاريخ انتهاء الوظيفة",
-			"edit_budgeted_vacancy": "Edit Budgeted Vacancy"
+		"dictionary": {
+			"create_new": "Create New",
+			"export_excel_file": "Export Excel File",
+			"key": "Key",
+			"english": "English",
+			"arabic": "Arabic",
+			"actions": "Actions",
+			"add_new_dictionary": "Add New Dictionary",
+			"edit_dictionary": "Edit Dictionary",
+			"submit": "Submit",
+			"cancel": "Cancel",
+			"dictionary_entry_created_successfully": "Dictionary entry created successfully",
+			"dictionary_entry_updated_successfully": "Dictionary entry updated successfully",
+			"dictionary_entry_deleted_successfully": "Dictionary entry deleted successfully",
+			"delete_dictionary_confirmation_body": "Are you sure you want to delete this dictionary entry?",
+			"sync_translations": "Sync Translations"
 		}
 	},
 	"forget_password": {
@@ -465,5 +466,18 @@
 		"save_search": "حفظ البحث",
 		"last_seen": "آخر ظهور",
 		"reference_id": "Reference ID"
-    }
+    },
+	"agency": {
+		"no_of_jobs_assigned": "No. Of Jobs Assigned",
+		"no_of_profiles_uploaded": "No. Of Profiles Uploaded",
+		"shared_jobs": "Shared Jobs",
+		"shared_applications": "Shared Applications",
+		"no_of_uploaded_cvs": "No. Of Uploaded CVs",
+		"upload_a_cv": "Upload a CV",
+		"import_bulk_cv": "Import Bulk CV",
+		"sector": "Sector",
+		"functional_area": "Functional Area",
+		"job_type":"Job Type",
+		"professional_information": "Professional Information"
+	}
 }

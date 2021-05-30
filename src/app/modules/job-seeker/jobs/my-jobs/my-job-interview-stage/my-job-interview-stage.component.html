@@ -6,9 +6,8 @@
 				{{ 'job_seeker.interview_date' | translate }}: {{ interview.details.time | date: 'd MMM, y' }}
 			</li>
 			<li class="my-1" *ngIf="interview.type === interviewTimeType.FIXED">
-				{{ 'job_seeker.interview_time' | translate }}: {{ interview.details.time | date: 'h:mm a' }} ({{
-					interview.details.timezone
-				}}) - {{ interviewEndTime | date: 'h:mm a' }} ({{ interview.details.timezone }})
+				{{ 'job_seeker.interview_time' | translate }}: {{ interview.details.time | date: 'h:mm a' }} -
+				{{ interviewEndTime | date: 'h:mm a' }} ({{ interview.details.timezone }})
 			</li>
 			<li class="my-1">
 				{{ 'job_seeker.interview_venue' | translate }}:

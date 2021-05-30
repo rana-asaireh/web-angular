@@ -6,8 +6,6 @@ import { JobPostListService } from '../../job-post-list.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { JobPostSubmitComponent } from '../../job-post-submit/job-post-submit.component';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Actions } from '../../job-post-item/info-section/actions';
-import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { formatDate } from '@angular/common';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -27,7 +25,6 @@ export class PublishedPostItemComponent implements OnInit {
 	status = '';
 	jobPostModalReference: NgbModalRef | null = null;
 	id = '';
-	actionsObj!: Actions;
 	actions: any[] = [];
 	expiryDateForm: FormGroup = new FormGroup({});
 	expiryDate!: Datepicker;
@@ -38,20 +35,17 @@ export class PublishedPostItemComponent implements OnInit {
 		private modalService: NgbModal,
 		private route: ActivatedRoute,
 		private router: Router,
-		private currentUserService: CurrentUserService,
 		private translate: TranslateService,
 	) {}
 
 	ngOnInit(): void {
-		this.actionsObj = new Actions(this.currentUserService);
-		this.actionsObj.getActions();
 		this.id = this.jobPost._id;
 		this.init();
 	}
 
 	init(): void {
 		this.getStatus();
-		this.actions = this.actionsObj.filterActions(this.status);
+		this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(this.status);
 	}
 
 	getStatus(): void {

@@ -9,6 +9,7 @@
 				<hyr-select-category
 					[categoriesList]="categoriesList"
 					[preselectedCategories]="[criteriaFormsList.categories]"
+					[atLeastOneCriteriaFormError]="atLeastOneCriteriaFormError"
 					(addCategoryClicked)="addNewCategory($event)"
 					(categoryClicked)="categoryClicked($event)"
 					*ngIf="canCreate || canUpdate"

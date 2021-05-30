@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { EventEmitter, Injectable, Output } from '@angular/core';
 import { LeftNavItem } from '../../models/left-nav.model';
 import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS, USER_TYPES } from '@shared/constants';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -9,7 +9,10 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 export class LeftNavService {
 	constructor(private currentUserService: CurrentUserService) {}
 
-	getLeftNavSections(): LeftNavItem[] {
+	@Output() reloadDictionaryCategoriesEvent: EventEmitter<any> = new EventEmitter<any>();
+
+	dictionaryCategories: string[] = [];
+	getLeftNavSections(dictionaryCategories: string[]): LeftNavItem[] {
 		return [
 			{
 				section: 'settings',
@@ -275,6 +278,18 @@ export class LeftNavService {
 						link: '/admin/evaluation-form',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LIST),
 					},
+					{
+						title: 'Dictionary',
+						link: '/admin/dictionary',
+						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_LIST),
+						children: dictionaryCategories.map(category => {
+							return {
+								title: category,
+								link: `/admin/dictionary/${category}`,
+								hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_LIST),
+							};
+						}),
+					},
 				],
 			},
 			{
@@ -329,5 +344,9 @@ export class LeftNavService {
 					this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER),
 			},
 		];
+	}
+
+	reloadDictionaryCategories(): void {
+		this.reloadDictionaryCategoriesEvent.emit();
 	}
 }

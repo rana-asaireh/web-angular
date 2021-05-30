@@ -111,13 +111,14 @@ export const ADMIN_ROLES = {
 	PERMISSIONS_LIST: 'permissions_list',
 	JOB_APPLICATION_STAGES_CONTROL: 'jobApplication_stages_control',
 	CANDIDATE_SEARCH_LIST: 'candidateSearch_list',
-	SALARY_BENEFITS_LIST: 'jobBenefits_list',
-	SALARY_BENEFITS_CREATE: 'jobBenefits_create',
-	SALARY_BENEFITS_UPDATE: 'jobBenefits_update',
-	SALARY_BENEFITS_DELETE: 'jobBenefits_delete',
 	STAGE_BUILDER_CREATE: 'stageBuilder_create',
 	STAGE_BUILDER_UPDATE: 'stageBuilder_update',
 	STAGE_BUILDER_DELETE: 'stageBuilder_delete',
+	DICTIONARY_SYNC: 'dictionary_sync',
+	DICTIONARY_LIST: 'dictionary_list',
+	DICTIONARY_CREATE: 'dictionary_create',
+	DICTIONARY_UPDATE: 'dictionary_update',
+	DICTIONARY_DELETE: 'dictionary_delete',
 };
 
 export function getPaginationInitials(): Pagination {
@@ -339,14 +340,4 @@ export const EVALUATION_FORM_VALUES = {
 	POOR: 20,
 };
 
-export const SALARY_BENEFITS_TYPES = {
-	FREE_TEXT: 'free_text',
-	PERCENTAGE: 'percentage',
-	AMOUNT: 'amount',
-};
-
-export const SALARY_BENEFITS_VALUES = {
-	PERCENTAGE: 1,
-	AMOUNT: 2,
-	FREE_TEXT: 3,
-};
+export const INTERVIEW_DURATIONS_CUSTOM = 'custom';
