@@ -15,6 +15,6 @@ export class SharedJobItemComponent implements OnInit {
 	ngOnInit(): void {}
 
 	uploadCV(): void {
-		this.router.navigate(['agency/upload_cv']);
+		this.router.navigate(['agency/upload_cv', { jobPost: this.sharedJob.job_post._id }]);
 	}
 }

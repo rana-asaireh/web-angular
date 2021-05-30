@@ -10,7 +10,9 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { CountriesAndCitiesService } from 'src/app/modules/admin/dropdown-values/countries-and-cities/countries-and-cities.service';
+import { GendersService } from 'src/app/modules/admin/dropdown-values/genders/genders.service';
 import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.service';
+import { SectorsService } from 'src/app/modules/admin/dropdown-values/sectors/sectors.service';
 import { VisaStatusesService } from 'src/app/modules/admin/dropdown-values/visa-status/visa-statuses.service';
 
 @Component({
@@ -39,10 +41,29 @@ export class UploadCvSubmitFormComponent implements OnInit {
 				required: true,
 			},
 		}),
+		new TextBox({
+			key: 'job_title',
+			value: '',
+			label: 'agency.title',
+			placeholder: 'agency.title',
+			validation: {
+				required: true,
+			},
+		}),
 		new Datepicker({
 			key: 'date_of_birth',
 			label: 'agency.date_of_birth',
 			placeholder: '',
+			validation: { required: true },
+		}),
+		new Dropdown({
+			key: 'gender',
+			label: 'agency.gender',
+			placeholder: 'agency.gender',
+			config: {
+				isSearchable: true,
+			},
+			options: [],
 			validation: { required: true },
 		}),
 		new Dropdown({
@@ -56,7 +77,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			validation: { required: true },
 		}),
 		new Dropdown({
-			key: 'educational_qualification',
+			key: 'highest_education',
 			label: 'agency.educational_qualification',
 			placeholder: 'agency.educational_qualification',
 			config: {
@@ -66,7 +87,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			validation: { required: true },
 		}),
 		new Dropdown({
-			key: 'country',
+			key: 'current_country_of_residence',
 			label: 'agency.current_location',
 			placeholder: 'agency.country',
 			config: {
@@ -76,7 +97,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			validation: { required: true },
 		}),
 		new Dropdown({
-			key: 'city',
+			key: 'current_city_of_residence',
 			label: 'agency.city',
 			placeholder: 'agency.city',
 			config: {
@@ -85,21 +106,31 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			options: [],
 			validation: { required: true },
 		}),
-		new TextBox({
-			key: 'experience',
-			type: 'number',
+		new Dropdown({
+			key: 'sector_experience',
 			label: 'agency.experience',
 			placeholder: 'agency.experience',
+			config: {
+				isSearchable: true,
+			},
+			options: [],
+			validation: { required: true },
+		}),
+		new TextBox({
+			key: 'years_of_experience',
+			type: 'number',
+			label: 'agency.years_of_experience',
+			placeholder: 'agency.years_of_experience',
 			validation: { required: true, min: 0 },
 		}),
 		new TextBox({
-			key: 'current_salary',
+			key: 'last_month_salary',
 			type: 'number',
 			label: 'agency.current_salary',
 			validation: { required: true, min: 0 },
 		}),
 		new TextBox({
-			key: 'expected_salary',
+			key: 'expected_monthly_salary',
 			type: 'number',
 			label: 'agency.expected_salary',
 			validation: { required: true, min: 0 },
@@ -111,14 +142,14 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			validation: { required: true },
 		}),
 		new PhoneInput({
-			key: 'phone',
+			key: 'phone_number',
 			type: 'phone-input',
 			label: 'agency.phone',
 			value: '',
 			validation: { required: true },
 		}),
 		new TextBox({
-			key: 'email_id',
+			key: 'email',
 			type: 'email',
 			label: 'agency.email_id',
 			validation: { required: true },
@@ -131,23 +162,26 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			validation: { required: true },
 		}),
 		new Datepicker({
-			key: 'visa_expiry_date',
+			key: 'visa_expiry_data',
 			label: 'agency.visa_expiry_date',
 			placeholder: '',
 			validation: { required: true },
 		}),
+	];
+	fileUploadInputs: FileUpload[] = [
 		new FileUpload({
 			key: 'certification',
-			label: '',
+			label: 'agency.add_a_certificate',
 			value: '',
 			config: {
 				hideTopLabel: true,
-				accept: 'pdf/*',
+				accept: '.pdf',
 				icon: 'upload_file',
 				classes: 'text-primary fs-40',
 				mainHint: 'agency.certification',
 				subHint: 'job_seeker.maximum_upload_3_mb',
 				fileMaxSize: 3,
+				multiple: true,
 			},
 		}),
 		new FileUpload({
@@ -171,7 +205,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			value: '',
 			config: {
 				hideTopLabel: true,
-				accept: 'pdf/*',
+				accept: '.pdf',
 				icon: 'upload_file',
 				classes: 'text-primary fs-40',
 				mainHint: 'agency.upload_cv',
@@ -182,25 +216,33 @@ export class UploadCvSubmitFormComponent implements OnInit {
 		}),
 	];
 	selectedCountry = '';
+	@Input() filesUploaded!: { profilePictureUploaded: boolean; cvUploaded: boolean };
 
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private countriesAndCitiesService: CountriesAndCitiesService,
 		private listService: ListService,
 		private visaStatusesService: VisaStatusesService,
+		private sectorService: SectorsService,
+		private genderService: GendersService,
 	) {}
 
 	ngOnInit(): void {
 		this.initializeForm();
-		this.loadCountries(1, 'country');
+		this.loadCountries(1, 'current_country_of_residence');
 		this.loadCountries(1, 'nationality');
 		this.loadEducationalQualification(1);
 		this.loadVisaStatus(1);
+		this.loadExperienceSector(1);
+		this.loadGenders(1);
 	}
 
 	initializeForm(): void {
 		this.schemas.forEach(schema => {
 			this.form.addControl(schema.key, this.inputGeneratorService.generateFormControl(schema));
+		});
+		this.fileUploadInputs.forEach(fileUploadInput => {
+			this.form.addControl(fileUploadInput.key, this.inputGeneratorService.generateFormControl(fileUploadInput));
 		});
 	}
 
@@ -221,11 +263,10 @@ export class UploadCvSubmitFormComponent implements OnInit {
 					DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 				)
 				.subscribe(response => {
-					this.populateDropdownValues(response, 'city');
+					this.populateDropdownValues(response, 'current_city_of_residence');
 				});
 		} else {
-			console.log('no country');
-			this.populateDropdownValues({ docs: [] }, 'city');
+			this.populateDropdownValues({ docs: [] }, 'current_city_of_residence');
 		}
 	}
 
@@ -234,18 +275,34 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			.getList(
 				apiPaths.admin.dropdownValues.educationLevels,
 				{ name: term, page },
-				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 			)
 			.subscribe(response => {
-				this.populateDropdownValues(response, 'educational_qualification');
+				this.populateDropdownValues(response, 'highest_education');
 			});
 	}
 
 	loadVisaStatus(page: number, term?: string): void {
 		this.visaStatusesService
-			.getVisaStatusesList({ name: term, page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+			.getVisaStatusesList({ name: term, page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe(response => {
 				this.populateDropdownValues(response, 'visa_status');
+			});
+	}
+
+	loadExperienceSector(page: number, term?: string): void {
+		this.sectorService
+			.getSectorsList({ name: term, page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+			.subscribe((response: any) => {
+				this.populateDropdownValues(response, 'sector_experience');
+			});
+	}
+
+	loadGenders(page: number, term?: string): void {
+		this.genderService
+			.getGendersList({ name: term, page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+			.subscribe((response: any) => {
+				this.populateDropdownValues(response, 'gender');
 			});
 	}
 
@@ -270,22 +327,46 @@ export class UploadCvSubmitFormComponent implements OnInit {
 	}
 
 	dropDownSearch(event: any, schema: InputBase<string>): void {
-		if (schema.key === 'nationality' || schema.key === 'country') {
+		if (schema.key === 'nationality' || schema.key === 'current_country_of_residence') {
 			this.loadCountries(1, schema.key, event.data.term);
-		} else if (schema.key === 'city') {
+		} else if (schema.key === 'current_city_of_residence') {
 			this.loadCountryCities(1, event.data.term);
-		} else if (schema.key === 'educational_qualification') {
+		} else if (schema.key === 'highest_education') {
 			this.loadEducationalQualification(1, event.data.term);
 		} else if (schema.key === 'visa_status') {
 			this.loadVisaStatus(1, event.data.term);
+		} else if (schema.key === 'sector_experience') {
+			this.loadExperienceSector(1, event.data.term);
+		} else if (schema.key === 'gender') {
+			this.loadGenders(1, event.data.term);
 		}
 	}
 
 	dropDownChanged(event: any, schema: InputBase<string>): void {
-		if (schema.key === 'country') {
+		if (schema.key === 'current_country_of_residence') {
 			this.selectedCountry = event.id || '';
-			this.form.get('city')?.reset();
+			this.form.get('current_city_of_residence')?.reset();
 			this.loadCountryCities(1);
+		}
+	}
+
+	fileUploaded(fileUploadInput: FileUpload): void {
+		if (fileUploadInput.key === 'profile_picture') {
+			this.filesUploaded.profilePictureUploaded = true;
+		} else if (fileUploadInput.key === 'cv') {
+			this.filesUploaded.cvUploaded = true;
+		} else if (fileUploadInput.key === 'certification') {
+			console.log(this.form.value);
+		}
+	}
+
+	fileRemoved(fileUploadInput: FileUpload): void {
+		if (fileUploadInput.key === 'profile_picture') {
+			this.filesUploaded.profilePictureUploaded = false;
+		} else if (fileUploadInput.key === 'cv') {
+			this.filesUploaded.cvUploaded = false;
+		} else if (fileUploadInput.key === 'certification') {
+			console.log(this.form.value);
 		}
 	}
 }

@@ -251,7 +251,6 @@ export class StagesComponent implements OnInit {
 		if (yearsOfExperienceTo && !formGroupValue.professionalInformation.yearsOfExperience?.toEqualsMax) {
 			yearsOfExperienceToParam = 'years_of_experience_to=' + yearsOfExperienceTo;
 		}
-		console.log(yearsOfExperienceToParam);
 
 		const functionalArea = formGroupValue.professionalInformation.functionalAreas;
 		let functionalAreaParam = '';

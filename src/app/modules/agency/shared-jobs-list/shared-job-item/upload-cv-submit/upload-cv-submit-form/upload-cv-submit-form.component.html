@@ -1,10 +1,22 @@
-<form class="row" [formGroup]="form">
-	<div class="col-3 my-2" *ngFor="let schema of schemas">
-		<hyr-form-input
-			[form]="form"
-			[input]="schema"
-			(dropDownSearch)="dropDownSearch($event, schema)"
-			(dropdownChanged)="dropDownChanged($event, schema)"
-		></hyr-form-input>
+<form [formGroup]="form">
+	<div class="row">
+		<div class="col-3 my-2" *ngFor="let schema of schemas">
+			<hyr-form-input
+				[form]="form"
+				[input]="schema"
+				(dropDownSearch)="dropDownSearch($event, schema)"
+				(dropdownChanged)="dropDownChanged($event, schema)"
+			></hyr-form-input>
+		</div>
+	</div>
+	<div class="row">
+		<div class="col-4 my-3" *ngFor="let fileUploadInput of fileUploadInputs">
+			<hyr-form-input
+				[form]="form"
+				[input]="fileUploadInput"
+				(fileUpdated)="fileUploaded(fileUploadInput)"
+				(fileRemoved)="fileRemoved(fileUploadInput)"
+			></hyr-form-input>
+		</div>
 	</div>
 </form>

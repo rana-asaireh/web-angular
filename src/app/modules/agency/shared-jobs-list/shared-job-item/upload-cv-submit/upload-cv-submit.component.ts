@@ -1,7 +1,14 @@
 import { Location } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
+import { ActivatedRoute, ParamMap } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { ToastService } from '@shared/services/toast/toast.service';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
+import { yearMonthDay } from '@shared/utilities/dates';
+import { CandidateData } from '@shared/models/agency.model';
+import { AgencyService } from '../../../service/agency.service';
 
 @Component({
 	selector: 'hyr-upload-cv-submit',
@@ -10,20 +17,71 @@ import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 })
 export class UploadCvSubmitComponent implements OnInit {
 	form: FormGroup = new FormGroup({});
+	jobPostId = '';
+	filesUploaded = { profilePictureUploaded: false, cvUploaded: false };
 
-	constructor(private location: Location) {}
+	constructor(
+		private location: Location,
+		private route: ActivatedRoute,
+		private translateService: TranslateService,
+		private toastService: ToastService,
+		private agencyService: AgencyService,
+	) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.route.paramMap.subscribe((params: ParamMap) => {
+			this.jobPostId = params.get('jobPost') as string;
+		});
+	}
 
 	upload(): void {
 		this.form.markAllAsTouched();
 		scrollToFirstInvalidControl();
+		if (!this.filesUploaded.profilePictureUploaded || !this.filesUploaded.cvUploaded) {
+			this.toastService.show(this.translateService.instant('agency.file_upload_not_complete'), {
+				classname: 'bg-danger text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+			return;
+		}
 		if (this.form.valid) {
-			this.location.back();
+			console.log(this.form.value);
+			const candidateData: CandidateData = {
+				first_name: this.form.value.first_name,
+				last_name: this.form.value.last_name,
+				date_of_birth: yearMonthDay(this.form.value.date_of_birth),
+				nationality: this.form.value.nationality,
+				highest_education: this.form.value.highest_education,
+				certificates: [{ certificate: this.form.value.certification }], /////////////////////////
+				current_country_of_residence: this.form.value.current_country_of_residence,
+				current_city_of_residence: this.form.value.current_city_of_residence,
+				years_of_experience: this.form.value.years_of_experience,
+				last_month_salary: this.form.value.last_month_salary,
+				expected_monthly_salary: this.form.value.expected_monthly_salary,
+				availability: yearMonthDay(this.form.value.availability),
+				phone_number: this.form.value.phone_number,
+				email: this.form.value.email,
+				visa_status: this.form.value.visa_status,
+				visa_expiry_data: yearMonthDay(this.form.value.visa_expiry_data),
+				profile_picture: this.form.value.profile_picture,
+				cvs: [{ file: this.form.value.cv, default: true }], ///////////////////////////
+				job_title: this.form.value.job_title,
+				sector_experience: this.form.value.sector_experience,
+				gender: this.form.value.gender,
+				job_post: this.jobPostId,
+			};
+			this.uploadCV(candidateData);
+			// this.location.back();
 		}
 	}
 
 	cancel(): void {
 		this.location.back();
+	}
+
+	uploadCV(candidateData: CandidateData): void {
+		this.agencyService.applyToJob(candidateData).subscribe(data => {
+			console.log(data);
+		});
 	}
 }
