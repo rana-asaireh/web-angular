@@ -273,6 +273,7 @@ export const apiPaths = {
 			categories: `${environment.apiPath}/dictionary/categories`,
 			getByCategory: `${environment.apiPath}/dictionary/categories/{name}`,
 			sync: `${environment.apiPath}/dictionary/sync`,
+			getAllLanguages: `${environment.apiPath}/dictionary-languages`,
 		},
 	},
 	jobSeeker: {

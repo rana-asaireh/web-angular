@@ -13,6 +13,7 @@ export interface SkillsList {
 	limit: number;
 	page: number;
 	totalPages: number;
+	nextPage: number;
 }
 
 export interface FilterOptions {
