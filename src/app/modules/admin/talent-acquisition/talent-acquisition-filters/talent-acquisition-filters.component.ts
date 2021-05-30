@@ -466,6 +466,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 					(subSection as FilterAccordionSection).children = this.getSectionChildren(data);
 				}
 			});
+			this.filterSections = [...this.filterSections];
 		}
 	}
 
@@ -742,7 +743,6 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 								key: 'highestEducation',
 								title: this.translate.instant('talent_acquisition.highest_education'),
 								children: this.getSectionChildren(highestEducationList),
-								showSearchBar: true,
 							},
 							/* new Dropdown({
 								key: 'university',
