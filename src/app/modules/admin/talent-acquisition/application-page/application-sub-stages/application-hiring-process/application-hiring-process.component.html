@@ -21,6 +21,8 @@
 	<hyr-offer-action-form
 		*ngIf="isActionVisible(ACTIONS.OFFER_CYCLE, application.current_stage)"
 		[applicationId]="application._id"
+		[application]="application"
+		[jobPost]="jobPost"
 	>
 	</hyr-offer-action-form>
 
