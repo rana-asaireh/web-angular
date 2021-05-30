@@ -49,11 +49,14 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 	}
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.sections) {
-			const sections = [...this.sections];
-			this.sections = [];
-			setTimeout(() => {
-				this.sections = sections;
-			}, 0);
+			if (changes?.searchTerm?.currentValue) {
+				const sections = [...this.sections];
+				this.sections = [];
+				setTimeout(() => {
+					this.sections = sections;
+				}, 0);
+			}
+
 			if (changes.sections.previousValue) {
 				this.removeOldControls(changes.sections.previousValue);
 			}

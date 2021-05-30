@@ -103,6 +103,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 					(subSection as FilterAccordionSection).children = this.getSectionChildren(data);
 				}
 			});
+			this.searchTerm = $event.event.control?.value;
 			this.filterSections = [...this.filterSections];
 		}
 	}
