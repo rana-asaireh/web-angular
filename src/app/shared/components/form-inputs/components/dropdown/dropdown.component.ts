@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, OnChanges, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '../../input-base';
 
@@ -16,8 +16,11 @@ export class DropdownComponent implements OnInit, OnChanges {
 	@Output() dropdownCleared = new EventEmitter<any>();
 	@Output() dropdownRemove = new EventEmitter<any>();
 	@Output() dropdownSearch = new EventEmitter<any>();
+	@Output() dropdownScrolledToEnd = new EventEmitter<any>();
+	@Output() dropdownScrolled = new EventEmitter<any>();
 	@Input() tagsList: any[] = [];
 	@Input() controlName: any;
+	@ViewChild('select') select!: any;
 
 	constructor() {
 		this.input = {
@@ -38,6 +41,14 @@ export class DropdownComponent implements OnInit, OnChanges {
 	}
 
 	search(event: any): any {
+		// scroll all the way up before firing the dropdownSearch event
+
+		const scrollContainer = this.select.element.querySelector('.ng-dropdown-panel-items');
+		scrollContainer?.scrollTo({
+			left: 0,
+			top: 0,
+			behavior: 'auto',
+		});
 		this.dropdownSearch.emit({ data: event, input: this.input });
 	}
 
@@ -61,6 +72,15 @@ export class DropdownComponent implements OnInit, OnChanges {
 	// for tags menu
 	addNewTag(name: string): any {
 		return name;
+	}
+
+	scrolledToEnd(): void {
+		this.dropdownScrolledToEnd.emit({ input: this.input });
+	}
+
+	scrolled(event: any): void {
+		const scrollContainer = this.select.element.querySelector('.ng-dropdown-panel-items');
+		this.dropdownScrolled.emit({ event, input: this.input, scrollContainer });
 	}
 
 	ngOnInit(): void {

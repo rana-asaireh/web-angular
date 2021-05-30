@@ -34,7 +34,7 @@
 						(dropdownCleared)="
 							selectedOrgStructure &&
 								selectedOrgStructure.levels &&
-								onOrgStructureLevelUnitRemoved(selectedOrgStructure.levels[i])
+								onOrgStructureLevelUnitRemoved(selectedOrgStructure.levels[i], i)
 						"
 					></hyr-form-input>
 				</div>
@@ -197,6 +197,8 @@
 						(dropdownChanged)="dropdownChanged($event, field)"
 						(dropDownSearch)="dropDownSearch($event, field)"
 						(checkboxUpdated)="checkboxUpdated($event, field)"
+						(dropdownScrolledToEnd)="dropdownScrolledToEnd(field)"
+						(dropdownScrolled)="dropdownScrolled($event, field)"
 					>
 					</hyr-job-post-field>
 				</div>

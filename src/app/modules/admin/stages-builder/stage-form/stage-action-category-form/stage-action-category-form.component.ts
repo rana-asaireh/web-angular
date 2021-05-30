@@ -48,8 +48,8 @@ export class StageActionCategoryFormComponent implements OnInit, OnChanges {
 			multiple: true,
 		},
 	});
-	selectedProjectLocations: any = null;
-	selectedCandidateNationalities: any = null;
+	selectedProjectLocations: any[] = [];
+	selectedCandidateNationalities: any[] = [];
 
 	constructor(
 		private inputsGeneratorService: InputsGeneratorService,
@@ -72,8 +72,8 @@ export class StageActionCategoryFormComponent implements OnInit, OnChanges {
 				});
 
 				// set initial value for this.selectedProjectLocations and this.selectedCandidateNationalities
-				this.selectedProjectLocations = this.categoryObject.selectedProjectLocations?.slice();
-				this.selectedCandidateNationalities = this.categoryObject.selectedCandidateNationalities?.slice();
+				this.selectedProjectLocations = this.categoryObject.selectedProjectLocations?.slice() || [];
+				this.selectedCandidateNationalities = this.categoryObject.selectedCandidateNationalities?.slice() || [];
 			}
 			// here we need to load countries for both dropdown: nationality and project location and we need to make sure that the selected values are in the dropdown first 10 items, else we need to add them
 			this.loadCountries({ term: '', field: 'both' }).subscribe(() => {
@@ -169,17 +169,60 @@ export class StageActionCategoryFormComponent implements OnInit, OnChanges {
 	}
 
 	projectLocationsChanged($event: any): void {
-		this.selectedProjectLocations = $event.id.map((id: string) => {
-			return this.projectLocations.options?.find(option => {
+		$event.id.forEach((id: string) => {
+			const addedProjectLocation = this.projectLocations.options?.find(option => {
 				return option.key === id;
 			});
+			if (addedProjectLocation) {
+				this.selectedProjectLocations.push(addedProjectLocation);
+			}
 		});
+		this.syncSelectedProjectLocations($event.id);
 	}
+
+	syncSelectedProjectLocations(locationsIds: string[]): void {
+		this.selectedProjectLocations.forEach((selectedLocation, index) => {
+			if (locationsIds.findIndex((locationId: string) => locationId === selectedLocation.key) < 0) {
+				this.selectedProjectLocations.splice(index, 1);
+			}
+		});
+		// make sure its unique
+		this.selectedProjectLocations = this.uniqueDropdownResult(this.selectedProjectLocations);
+	}
+
+	projectLocationsCleared(): void {
+		this.selectedProjectLocations = [];
+	}
+
 	candidateNationalitiesChanged($event: any): void {
-		this.selectedCandidateNationalities = $event.id.map((id: string) => {
-			return this.candidateNationalities.options?.find(option => {
+		$event.id.forEach((id: string) => {
+			const addedNationality = this.candidateNationalities.options?.find(option => {
 				return option.key === id;
 			});
+			if (addedNationality) {
+				this.selectedCandidateNationalities.push(addedNationality);
+			}
 		});
+		this.syncSelectedCandidateNationalities($event.id);
+	}
+
+	syncSelectedCandidateNationalities(nationalitiesIds: string[]): void {
+		this.selectedCandidateNationalities.forEach((nationality, index) => {
+			if (nationalitiesIds.indexOf(nationality.key) < 0) {
+				this.selectedCandidateNationalities.splice(index, 1);
+			}
+		});
+		this.selectedCandidateNationalities = this.uniqueDropdownResult(this.selectedCandidateNationalities);
+	}
+
+	candidateNationalitiesCleared(): void {
+		this.selectedCandidateNationalities = [];
+	}
+
+	uniqueDropdownResult(selectObjects: any[]): any[] {
+		return selectObjects.filter(
+			(obj: { key: string; value: string }, index: number, arrayItSelf: any[]) =>
+				arrayItSelf.findIndex((item: { key: string; value: string }) => item.key === obj.key) === index,
+		);
 	}
 }

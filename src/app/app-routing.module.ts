@@ -8,6 +8,9 @@ import { AdminRoutingModule } from './modules/admin/admin-routing.module';
 import { JobSeekerLayoutComponent } from './layout/job-seeker-layout/job-seeker-layout.component';
 import { IsAdminGuard } from './modules/admin/guards/isAdmin.guard';
 import { IsJobSeekerGuard } from './modules/job-seeker/guards/is-job-seeker.guard';
+import { AgencyLayoutComponent } from './layout/agency-layout/agency-layout.component';
+import { IsAgencyGuard } from './modules/agency/guards/isAgency.guard';
+import { DefaultPathGuard } from './guards/default-path.guard';
 
 const routes: Routes = [
 	{
@@ -74,6 +77,11 @@ const routes: Routes = [
 						m => m.TalentAcquisitionModule,
 					),
 			},
+			{
+				path: 'dictionary',
+				loadChildren: () =>
+					import('./modules/admin/dictionary/dictionary.module').then(m => m.DictionaryModule),
+			},
 		],
 	},
 	{
@@ -87,7 +95,17 @@ const routes: Routes = [
 			},
 		],
 	},
+	{
+		path: 'agency',
+		component: AgencyLayoutComponent,
+		canActivate: [AuthenticatedGuard, IsAgencyGuard],
+		children: [
+			{ path: '', loadChildren: () => import('./modules/agency/agency.module').then(m => m.AgencyModule) },
+		],
+	},
 	{ path: '', redirectTo: '/admin/users', pathMatch: 'full' },
+
+	{ path: '', canActivate: [DefaultPathGuard], children: [], pathMatch: 'full' },
 	{ path: '**', component: PageNotFoundLayoutComponent },
 ];
 

@@ -39,7 +39,7 @@ export class TalentAcquisitionService {
 				});
 				stages?.unshift({
 					name: 'Applications',
-					total_job_applications: totalCount,
+					applications_count: totalCount,
 					fixed_name: APPLICATION_STAGES.APPLICATION,
 				});
 				return stages as Stage[];
@@ -406,11 +406,13 @@ export class TalentAcquisitionService {
 		for (const filter of filters) {
 			params = params.append(filter.key, filter.value);
 		}
-		return this.http.get(`${apiPaths.admin.talentAcquisition.interviews.replace('{id}', '')}`, { params }).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
+		return this.http
+			.get<InterviewGETModel>(`${apiPaths.admin.talentAcquisition.interviews.replace('{id}', '')}`, { params })
+			.pipe(
+				map((data: InterviewGETModel) => {
+					return data;
+				}),
+			);
 	}
 
 	/**

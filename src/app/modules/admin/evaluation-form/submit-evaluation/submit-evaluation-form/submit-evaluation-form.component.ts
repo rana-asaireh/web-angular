@@ -25,6 +25,7 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 	canCreate = false;
 	canUpdate = false;
 	canDelete = false;
+	atLeastOneCriteriaFormError = false;
 
 	constructor(
 		private categoriesService: CategoriesService,
@@ -160,6 +161,15 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 	onSubmit(): void {
 		this.formGroup.markAllAsTouched();
 		scrollToFirstInvalidControl();
+		this.atLeastOneCriteriaFormError = !this.formGroup.controls.criteriaForms;
+
+		if (
+			this.formGroup.controls.criteriaForms &&
+			Object.keys(this.formGroup.controls.criteriaForms.value).length === 0
+		) {
+			this.atLeastOneCriteriaFormError = true;
+		}
+
 		if (this.formGroup.valid) {
 			if (!this.checkInnerWeightsCount()) {
 				this.toastService.show(

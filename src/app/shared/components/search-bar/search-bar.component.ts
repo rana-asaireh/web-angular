@@ -34,7 +34,7 @@ export class SearchBarComponent implements OnInit {
 		label: this.searchLabel || 'others.search',
 		config: {
 			hideTopLabel: true,
-			classes: 'text-capitalize form-control-md',
+			classes: 'form-control-md',
 		},
 		validation: { required: false },
 	});

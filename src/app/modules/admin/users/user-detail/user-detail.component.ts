@@ -193,7 +193,7 @@ export class UserDetailComponent implements OnInit {
 				// get dropdown options objects of the selected roles that aren't existed in the search result options array
 				const selectedRolesOptions = this.roles.options?.filter(
 					(option: any) =>
-						this.selectedRoles.value.findIndex((roleId: string) => option.key === roleId) > -1 &&
+						this.selectedRoles.value?.findIndex((roleId: string) => option.key === roleId) > -1 &&
 						searchResultOptions.findIndex((searchOption: any) => searchOption.key === option.key) === -1,
 				);
 

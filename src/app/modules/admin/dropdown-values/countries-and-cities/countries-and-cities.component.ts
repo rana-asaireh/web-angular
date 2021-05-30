@@ -280,36 +280,41 @@ export class CountriesAndCitiesComponent implements OnInit {
 	onDeleteCountry(item: any): void {
 		this.dropdownValuesPopupService
 			.openDeleteConfirmation(
-				item[this.type + '_enabled'] ? this.translate.instant('Delete') : this.translate.instant('Restore'),
 				item[this.type + '_enabled']
 					? this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_delete')
+					: this.translate.instant('Restore'),
+				item[this.type + '_enabled']
+					? this.translate.instant('settings.dropdown_values.universities_cities_linked_with_country_deleted')
 					: this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_restore'),
 			)
-			.result.then(() => {
-				this.countriesAndCitiesService
-					.deleteCountry(item._id, this.type, !item[this.type + '_enabled'])
-					.subscribe(
-						() => {
-							this.toastService.show(
-								item[this.type + '_enabled']
-									? this.translate.instant('settings.dropdown_values.deleted_successfully')
-									: this.translate.instant('settings.dropdown_values.restored_successfully'),
-								{
-									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
-								},
-							);
-							this.selectedCountry = null;
-							this.loadCountries();
-						},
-						() => {
-							this.loading = false;
-						},
-						() => {
-							this.loading = false;
-						},
-					);
-			});
+			.result.then(
+				() => {
+					this.countriesAndCitiesService
+						.deleteCountry(item._id, this.type, !item[this.type + '_enabled'])
+						.subscribe(
+							() => {
+								this.toastService.show(
+									item[this.type + '_enabled']
+										? this.translate.instant('settings.dropdown_values.deleted_successfully')
+										: this.translate.instant('settings.dropdown_values.restored_successfully'),
+									{
+										classname: 'bg-success text-light',
+										delay: TOAST_DEFAULT_DELAY,
+									},
+								);
+								this.selectedCountry = null;
+								this.loadCountries();
+							},
+							() => {
+								this.loading = false;
+							},
+							() => {
+								this.loading = false;
+							},
+						);
+				},
+				() => {},
+			);
 	}
 	createNewCity(): void {
 		if (this.selectedCountry) {

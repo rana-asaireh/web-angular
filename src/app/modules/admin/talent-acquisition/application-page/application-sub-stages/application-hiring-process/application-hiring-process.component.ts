@@ -3,7 +3,13 @@ import { FormGroup } from '@angular/forms';
 import { NgbModal, NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { STAGE_ACTIONS, FIXED_ROLES, INTERVIEW_TIME_TYPE, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import {
+	STAGE_ACTIONS,
+	FIXED_ROLES,
+	INTERVIEW_TIME_TYPE,
+	TOAST_DEFAULT_DELAY,
+	INTERVIEW_DURATIONS_CUSTOM,
+} from '@shared/constants';
 import { Applicant, CurrentStage } from '@shared/models/applicant';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
@@ -55,7 +61,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			if (this.isInterviewActionVisible() && !this.interviewsList.length) {
 				// here we need to load interviews list
 				this.loadInterviews(this.application).subscribe((interviews: any) => {
-					this.interviewsList = interviews;
+					this.interviewsList = interviews.docs;
 					this.interviewActionFromEditMode = !this.interviewsList.length;
 				});
 			}
@@ -73,7 +79,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				if (this.isInterviewActionVisible() && !this.interviewsList.length) {
 					// here we need to load interviews list
 					this.loadInterviews(this.application).subscribe((interviews: any) => {
-						this.interviewsList = interviews;
+						this.interviewsList = interviews.docs;
 						if (this.interviewsList.length) {
 							this.loadEvaluationResults(this.interviewsList[this.interviewsList.length - 1]._id);
 						}
@@ -155,7 +161,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		) {
 			return (
 				this.isCurrentUseAJobPostRecruiter() ||
-				(action === STAGE_ACTIONS.SHARED &&
+				(action === STAGE_ACTIONS.PROFILE_APPROVAL &&
 					this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key))
 			);
 		}
@@ -236,7 +242,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					this.refreshApplicant.emit();
 					this.interviewActionFromEditMode = false;
 					this.loadInterviews(this.application).subscribe((interviews: any) => {
-						this.interviewsList = interviews;
+						this.interviewsList = interviews.docs;
 					});
 				});
 		}
@@ -246,7 +252,10 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			return [
 				{
 					type: formValue.interviewChannel,
-					duration: formValue.interviewDuration,
+					duration:
+						formValue.interviewDuration === INTERVIEW_DURATIONS_CUSTOM
+							? formValue.customDuration
+							: formValue.interviewDuration,
 					time: new Date(yearMonthDay(formValue.date) + ' ' + hoursMinutesSeconds(formValue.time)),
 					timezone: formValue.timeZone,
 					// TODO: change this to what backend built
@@ -262,15 +271,19 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					selectedDates[selectedDateString]?.slots.value.forEach((slotTime: { time: NgbTimeStruct }) => {
 						slotsArray.push({
 							type: formValue.interviewChannel,
-							duration: formValue.interviewDuration,
+							duration:
+								formValue.interviewDuration === INTERVIEW_DURATIONS_CUSTOM
+									? formValue.customDuration
+									: formValue.interviewDuration,
 							time: new Date(
 								selectedDates[selectedDateString]?.year || 0,
-								selectedDates[selectedDateString]?.month || 0,
+								selectedDates[selectedDateString]?.month - 1 || 0,
 								selectedDates[selectedDateString]?.day || 0,
 								slotTime.time.hour,
 								slotTime.time.minute,
 								slotTime.time.second,
 							),
+
 							timezone: formValue.timeZone,
 							// TODO: change this to what backend built
 							online_meetings: [{ link: formValue.interviewId }],
@@ -296,13 +309,14 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		);
 	}
 
-	isScheduleInterviewAllowed(): boolean {
-		const lastInterview = this.interviewsList[this.interviewsList.length - 1];
-		if (!this.interviewsList.length) {
-			return true;
-		} else if (this.interviewsList && lastInterview.details.response && !lastInterview.details.response.accepted) {
+	canShowMoveToNextStageButtons(currentStage: CurrentStage): boolean {
+		if (this.currentUserService.isSuperAdmin()) {
 			return true;
 		}
-		return false;
+		if (currentStage.actions.find(action => action.name === STAGE_ACTIONS.PROFILE_APPROVAL)) {
+			// if in shared stage, show move to next stage button only if the profile is accepted
+			return this.application.shared[1] && this.application.shared[1].accepted;
+		}
+		return true;
 	}
 }
