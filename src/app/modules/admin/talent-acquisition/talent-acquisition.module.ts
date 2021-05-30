@@ -56,6 +56,9 @@ import { SharedOfferActionsListComponent } from './application-page/application-
 import { RejectOfferModalComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/shared-offer-actions-list/reject-offer-modal/reject-offer-modal.component';
 import { OffersListHistoryComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/candidate-offer-letters-list/offers-list-history/offers-list-history.component';
 import { EvaluationResultsComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/evaluation-results/evaluation-results.component';
+import { ChecklistItemComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-item.component';
+import { ChecklistCategoryComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-category/checklist-category.component';
+import { ChecklistModalComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-modal/checklist-modal.component';
 
 const declarations = [
 	StagesComponent,
@@ -108,6 +111,9 @@ const declarations = [
 	RejectOfferModalComponent,
 	OffersListHistoryComponent,
 	EvaluationResultsComponent,
+	ChecklistItemComponent,
+	ChecklistCategoryComponent,
+	ChecklistModalComponent,
 ];
 @NgModule({
 	declarations,
