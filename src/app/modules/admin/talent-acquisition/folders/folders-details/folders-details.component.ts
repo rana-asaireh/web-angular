@@ -13,32 +13,27 @@ export class FoldersDetailsComponent implements OnInit {
 	folderJobseekers!: any;
 	folderName = '';
 	folderId = '';
+	page = 1;
 	constructor(private talentAcquisitionService: TalentAcquisitionService, private route: ActivatedRoute) {}
 
 	ngOnInit(): void {
 		this.folderId = this.route.snapshot.paramMap.get('id') || '';
+		this.talentAcquisitionService.getFolderData(this.folderId).subscribe((data: any) => {
+			this.folderName = data.name || '';
+		});
 		this.loadFolderJobseekers();
 	}
 
 	loadFolderJobseekers(event?: any): void {
-		this.talentAcquisitionService
-			.getJobseekersInFolder(this.folderId, event?.page || '')
-			.subscribe((result: any) => {
-				// TODO: load folder name if empty
-				// TODO: filters
-				this.folderName = result?.docs?.length ? result?.docs[0].folder?.name : '';
-				result.docs = result.docs?.reduce(
-					(
-						arr: { folder: Folder; job_seeker: JobSeeker }[],
-						currentItem: { folder: Folder; job_seeker: JobSeeker },
-					) => {
-						currentItem.job_seeker.current_folder = currentItem.folder._id;
-						arr.push(currentItem);
-						return arr;
-					},
-					[],
-				);
-				this.folderJobseekers = result;
+		this.talentAcquisitionService.getJobseekersInFolder(this.folderId, { page: event }).subscribe((result: any) => {
+			// TODO: filters fix
+			result.docs = result.docs?.map((item: { folder: Folder; job_seeker: JobSeeker }) => {
+				return {
+					...item.job_seeker,
+					current_folder: item.folder._id,
+				};
 			});
+			this.folderJobseekers = result;
+		});
 	}
 }

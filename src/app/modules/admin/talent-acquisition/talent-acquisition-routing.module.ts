@@ -1,3 +1,4 @@
+import { CandidateSearchComponent } from './candidate-search/candidate-search.component';
 import { FoldersDetailsComponent } from './folders/folders-details/folders-details.component';
 import { ApplicationPageComponent } from './application-page/application-page.component';
 import { NgModule } from '@angular/core';
@@ -9,7 +10,6 @@ import { SuggestedCandidatesComponent } from './suggested-candidates/suggested-c
 import { AccessGuard } from './guards/access.guard';
 import { FoldersListGuard } from './guards/folders-list.guard';
 import { CandidateSearchGuard } from './candidate-search/guards/candidate-search.guard';
-import { CandidatesListComponent } from './candidate-search/candidates-list/candidates-list.component';
 import { CandidateProfileComponent } from './candidate-search/candidate-profile/candidate-profile.component';
 
 const routes: Routes = [
@@ -26,7 +26,7 @@ const routes: Routes = [
 	{
 		path: 'candidate-search',
 		canActivate: [CandidateSearchGuard],
-		component: CandidatesListComponent,
+		component: CandidateSearchComponent,
 	},
 	{
 		path: 'candidate-search/profile/:id',

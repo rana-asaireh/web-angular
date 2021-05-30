@@ -180,7 +180,7 @@ export class TalentAcquisitionService {
 		});
 	}
 
-	getJobseekersInFolder(id = '', options: any = {}): Observable<any> {
+	getJobseekersInFolder(id: string = '', options: any = {}): Observable<any> {
 		return this.http
 			.get(`${apiPaths.admin.talentAcquisition.foldersJobseekers.replace('{id}', id)}`, { params: options })
 			.pipe(
@@ -188,6 +188,14 @@ export class TalentAcquisitionService {
 					return data;
 				}),
 			);
+	}
+
+	getFolderData(id: string = ''): Observable<any> {
+		return this.http.get(`${apiPaths.admin.talentAcquisition.getFolder.replace('{id}', id)}`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
 	}
 
 	getFolders(options: any = {}): Observable<any> {

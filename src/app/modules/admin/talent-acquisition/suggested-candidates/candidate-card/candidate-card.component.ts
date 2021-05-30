@@ -15,7 +15,7 @@ export class CandidateCardComponent implements OnInit {
 	@Input() profile!: JobSeeker;
 	applicantObject!: any;
 	@Input() currency!: string;
-	@Input() candidatesPage = true;
+	@Input() hideStatus = false;
 	@Output() tagsAdded = new EventEmitter<any>();
 	@Output() removedFromFolder = new EventEmitter<any>();
 	currentExperience: WorkExperience | undefined;

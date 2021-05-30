@@ -1,20 +1,14 @@
 <div class="d-flex flex-column">
-	<!-- Search page header -->
-	<div class="d-flex flex-column">
-		<span class="font-weight-bold text-dark">
-			{{ folderName }}
-		</span>
-	</div>
-	<hr />
 	<!-- folder page content -->
 	<div class="row">
 		<div class="col-12">
 			<hyr-candidates-list
 				*ngIf="folderJobseekers"
-				[candidatesPage]="false"
+				[candidates]="folderJobseekers"
+				[title]="folderName"
+				[hideStatus]="true"
 				(cardChanged)="loadFolderJobseekers()"
 				(pageChanged)="loadFolderJobseekers($event)"
-				[candidatesData]="folderJobseekers"
 			></hyr-candidates-list>
 		</div>
 	</div>
