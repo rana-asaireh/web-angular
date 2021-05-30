@@ -14,15 +14,17 @@ export class ApplicationRatingHeaderComponent implements OnChanges {
 
 	constructor() {}
 	ngOnChanges(): void {
-		this.fillRatingBars();
+		if (this.profileFields?.ratings?.length) {
+			this.fillRatingBars();
+		}
 	}
 
 	fillRatingBars(): void {
 		this.total = 0;
 		this.ratio.fill(0);
 		this.ratings.fill(0);
-		this.profileFields.ratings.forEach((rating: any) => {
-			this.total += rating.rating;
+		this.profileFields?.ratings?.forEach((rating: any) => {
+			this.total += rating?.rating;
 			// aggregate ratings in an array of index = rating stars, value = ratings number
 			this.ratings[rating.rating - 1] += 1;
 		});

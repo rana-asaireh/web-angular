@@ -171,6 +171,8 @@ export const DROPDOWN_VALUES_SECTION_TYPES = {
 export const USER_TYPES = {
 	ADMIN: 'Admin',
 	JOB_SEEKER: 'Jobseeker',
+	CANDIDATE: 'Candidate',
+	AGENCY: 'Agency',
 };
 export const GRADES = [4, 5, 7, 100];
 export const TOAST_DEFAULT_DELAY = 5000;
@@ -345,6 +347,12 @@ export const EVALUATION_FORM_VALUES = {
 };
 
 export const INTERVIEW_DURATIONS_CUSTOM = 'custom';
+
+export const CHECKLIST_STATUS = {
+	PENDING: 'pending',
+	ACCEPTED: 'accepted',
+	REJECTED: 'rejected',
+};
 
 export const SALARY_BENEFITS_TYPES = {
 	FREE_TEXT: 'free_text',
