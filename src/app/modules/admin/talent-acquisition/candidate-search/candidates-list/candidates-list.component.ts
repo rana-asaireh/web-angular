@@ -116,10 +116,16 @@ export class CandidatesListComponent implements OnInit {
 			highestEducationParam = 'highest_education=' + highestEducationParam;
 		}
 
-		const jobType = formGroupValue.professionalInformation?.jobTypes;
+		const jobType = Object.keys(formGroupValue.professionalInformation?.jobTypes).filter(
+			(key: string) =>
+				formGroupValue.professionalInformation?.jobTypes[key] &&
+				!key.includes('selectAll') &&
+				!key.includes('searchInput'),
+		);
 		let jobTypeParam = '';
-		if (jobType) {
-			jobTypeParam = 'current_job_type=' + jobType;
+		if (jobType?.length) {
+			jobTypeParam = jobType.join('&current_job_type=');
+			jobTypeParam = 'current_job_type=' + jobTypeParam;
 		}
 
 		const experienceLevel = Object.keys(formGroupValue.professionalInformation?.experienceLevels).filter(

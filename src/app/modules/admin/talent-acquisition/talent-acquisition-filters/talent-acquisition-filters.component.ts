@@ -150,18 +150,12 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 							title: this.translate.instant('talent_acquisition.experience_level'),
 							children: this.getSectionCheckboxesList(this.filters.experience_levels, 'experience_level'),
 						},
-						// TODO: FETCH FROM BE
-						new Dropdown({
+						{
+							type: 'subSection',
 							key: 'jobTypes',
-							label: 'talent_acquisition.current_job_type',
-							value: '',
-							config: {
-								isSearchable: true,
-								classes: 'w-100',
-							},
-							placeholder: 'talent_acquisition.current_job_type',
-							options: this.getFiltersDropdownOptions(this.filters.current_job_type, 'current_job_type'),
-						}),
+							title: this.translate.instant('talent_acquisition.current_job_type'),
+							children: this.getSectionCheckboxesList(this.filters.current_job_type, 'current_job_type'),
+						},
 						{
 							isRange: true,
 							min: 0,
@@ -186,12 +180,11 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 								(this.webSiteSettings as WebsiteSettings).default_currency +
 								')',
 						},
-						// TODO: connect with BE filters
 						{
 							type: 'subSection',
 							key: 'notice_period',
 							title: this.translate.instant('talent_acquisition.notice_period'),
-							children: this.getSectionChildren({ docs: NOTICE_PERIODS.slice() }),
+							children: this.getSectionCheckboxesList(this.filters.notice_period, 'notice_period'),
 						},
 					],
 				},
@@ -502,7 +495,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 				list.map((item: any) => {
 					return {
 						id: item._id,
-						name: item[fieldKey].job_seeker + ` (${item.count})`,
+						name: (item[fieldKey]?.job_seeker || item[fieldKey]?.job_post || item._id) + ` (${item.count})`,
 					};
 				})) ||
 			[]
@@ -537,7 +530,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 	}
 
 	loadJobTypes(term?: string): Observable<List> {
-		return this.jobTypesService.getJobTypesList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER);
+		return this.jobTypesService.getJobTypesList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST);
 	}
 
 	loadExperienceLevels(term?: string): Observable<List> {
@@ -601,7 +594,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 		return list.docs.map((item: any) => {
 			return {
 				id: item._id,
-				name: item.job_seeker || item.value,
+				name: item.job_seeker || item.job_post || item.value,
 			};
 		});
 	}
@@ -701,18 +694,12 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 								children: this.getSectionChildren(experienceLevelsList),
 								showSearchBar: true,
 							},
-							// TODO: fetch from be
-							new Dropdown({
+							{
+								type: 'subSection',
 								key: 'jobTypes',
-								label: 'talent_acquisition.current_job_type',
-								value: '',
-								config: {
-									isSearchable: true,
-									classes: 'w-100',
-								},
-								placeholder: 'talent_acquisition.current_job_type',
-								options: this.getDropdownOptions(jobTypesList),
-							}),
+								title: this.translate.instant('talent_acquisition.current_job_type'),
+								children: this.getSectionChildren(jobTypesList),
+							},
 							{
 								isRange: true,
 								min: 0,
