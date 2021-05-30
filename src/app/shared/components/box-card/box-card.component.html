@@ -1,7 +1,7 @@
 <div
-	class="card-container m-2 primary-border primary-radius d-flex flex-column justify-content-center align-items-center py-4 px-3"
+	class="card-container cursor-pointer m-2 primary-border primary-radius d-flex flex-column justify-content-center align-items-center py-4 px-3"
 >
-	<a class="m-3 text-decoration-none" routerLink="./create">
+	<a class="d-flex flex-column align-items-center justify-content-center m-3 text-decoration-none">
 		<i [ngClass]="[fontIcon, classes]" class="fs-30" *ngIf="fontIcon"></i>
 		<i [ngClass]="classes" class="material-icons" *ngIf="icon">{{ icon }}</i>
 		<p class="add-action card-text text-black mt-2">{{ label | translate }}</p>

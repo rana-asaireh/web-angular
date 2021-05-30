@@ -60,10 +60,14 @@
 					</div>
 					<div class="mt-3 mb-2">
 						<h6>
-							{{ 'talent_acquisition.salary_to_be_offer' | translate }}
+							{{ 'talent_acquisition.salary_to_be_offer' | translate }} ({{ defaultCurrency }})
 							<span class="fs-13 text-black">({{ 'talent_acquisition.monthly' | translate }})</span>
 						</h6>
-						<hyr-form-input [input]="salaryToBeOffer" [form]="formGroup"></hyr-form-input>
+						<hyr-form-input
+							[input]="salaryToBeOffer"
+							[form]="formGroup"
+							(textBoxUpdated)="salaryToBeOfferUpdated($event)"
+						></hyr-form-input>
 					</div>
 				</div>
 				<hyr-button
@@ -81,6 +85,16 @@
 			<h4 class="text-center my-5 mx-2 fs-20">{{ 'talent_acquisition.offer_letter' | translate }}</h4>
 			<div class="mb-3 mx-4 height-md d-flex flex-column h-100">
 				<hyr-editor (changed)="editorInputChanged($event)" [editorData]="editorContent"></hyr-editor>
+
+				<h6 class="my-3">
+					{{ 'settings.offer_settings.benefits_list' | translate }}
+				</h6>
+				<div
+					#benefitsEditor
+					class="p-4 primary-border primary-radius benefits-area"
+					contenteditable
+					[innerHTML]="benefits.value"
+				></div>
 			</div>
 		</div>
 	</div>

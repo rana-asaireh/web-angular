@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -7,6 +7,13 @@ import { TalentAcquisitionService } from '../../../../../services/talent-acquisi
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { OfferLetter } from '@shared/models/offer-letter';
+import { Subject } from 'rxjs';
+import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { JobPostGETModel } from '@shared/models/job-post.model';
+import { Applicant } from '@shared/models/applicant';
 
 @Component({
 	selector: 'hyr-offer-details-form',
@@ -19,12 +26,16 @@ export class OfferDetailsFormComponent implements OnInit {
 		private applicationDetailService: ApplicationDetailService,
 		private talentAcquisitionService: TalentAcquisitionService,
 		private fb: FormBuilder,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 	@Output() offerShared = new EventEmitter<any>();
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() applicationId = '';
+	@Input() application!: Applicant;
+	@Input() jobPost!: JobPostGETModel;
 	@Input() isGenerateNewOfferDisabled = false;
+	@ViewChild('benefitsEditor') benefitsEditor: any;
 	editorContent = '';
 	selectedOfferId = '';
 	offerLettersInput = new Dropdown({
@@ -48,17 +59,24 @@ export class OfferDetailsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	});
+	benefitsInput: InputBase<string> = new TextArea({
+		key: 'benefitsInput',
+		label: '',
+	});
 	salaryScaleLevelInputs: any = [];
 	scaleRangeParam = '';
 	offerInformation: any;
 	salaryScale = '';
 	offerLettersList!: OfferLetter[];
+	salaryChanged: Subject<string> = new Subject<string>();
+	defaultCurrency = '';
 
 	ngOnInit(): void {
 		this.initializeForm();
 		this.getOfferLetters();
 		this.getSalaryScaleUnits();
 		this.getOfferInformation();
+		this.getWebsiteSettings();
 	}
 
 	get offerLetters(): FormArray {
@@ -78,6 +96,7 @@ export class OfferDetailsFormComponent implements OnInit {
 			offerLetters: new FormControl(this.offerLetters),
 			salaryScaleLevels: this.fb.array([]),
 			salaryToBeOffer: this.inputsGenerator.generateFormControl(this.salaryToBeOffer),
+			benefitsInput: this.inputsGenerator.generateFormControl(this.benefitsInput),
 		});
 	}
 
@@ -89,8 +108,9 @@ export class OfferDetailsFormComponent implements OnInit {
 
 				// preselect first offer
 				if (data.docs && data.docs[0]) {
+					this.selectedOfferId = data.docs[0]._id;
 					this.offerLetters.patchValue(data.docs[0]._id);
-					this.offerLetterChanged({ id: data.docs[0]._id });
+					this.offerLetterChanged({ id: this.selectedOfferId });
 				}
 			});
 		});
@@ -98,6 +118,38 @@ export class OfferDetailsFormComponent implements OnInit {
 
 	initDefaultOfferLetter(offerId: string): void {
 		this.offerLetters.patchValue([offerId]);
+	}
+
+	salaryToBeOfferUpdated(filterText: any): void {
+		if (this.salaryChanged.observers.length === 0) {
+			this.salaryChanged.pipe(debounceTime(1000), distinctUntilChanged()).subscribe(filterQuery => {
+				this.calculateBenefits(filterQuery);
+			});
+		}
+		this.salaryChanged.next(filterText);
+	}
+
+	calculateBenefits(event: any): void {
+		this.applicationDetailService.calculateBenefits(event.control.value, this.applicationId).subscribe(data => {
+			let benefitsList = '';
+			data.forEach((benefit: any) => {
+				benefitsList += `<br/><strong>${benefit?.name}  ${
+					benefit.value ? parseFloat(benefit?.value).toFixed(2) : ''
+				} </strong><br/>`;
+
+				if (benefit.sub_benefits && benefit.sub_benefits.length) {
+					benefit.sub_benefits.forEach((info: any) => {
+						benefitsList += `<p>&nbsp;&nbsp; ${info.name}  ${parseFloat(info?.value).toFixed(2)}</p>`;
+					});
+				}
+			});
+
+			this.formGroup.controls.benefitsInput.patchValue(benefitsList);
+		});
+	}
+
+	get benefits(): FormControl {
+		return this.formGroup.controls.benefitsInput as FormControl;
 	}
 
 	getSalaryScaleUnits(): void {
@@ -147,6 +199,12 @@ export class OfferDetailsFormComponent implements OnInit {
 		});
 	}
 
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.getWebsiteSettings().subscribe((settings: any) => {
+			this.defaultCurrency = settings.default_currency;
+		});
+	}
+
 	fillPreselectedLevelsUnits(unitsList: any): void {
 		unitsList.forEach((unit: any, index: number) => {
 			if (this.levelGroup(index)) {
@@ -163,7 +221,15 @@ export class OfferDetailsFormComponent implements OnInit {
 		});
 
 		if (offer) {
-			this.editorContent = offer.content;
+			this.editorContent = offer.content
+				.replace('${Job_Title}', this.jobPost.basic_details.title)
+				.replace(
+					'${Company_Name}',
+					this.jobPost.basic_details.org_structure?.name
+						? this.jobPost.basic_details.org_structure?.name
+						: '${Company_Name}',
+				)
+				.replace('${Applicant_Name}', this.application.jobseeker.full_name);
 		}
 	}
 
@@ -198,7 +264,7 @@ export class OfferDetailsFormComponent implements OnInit {
 			salary_scale_units: this.formGroup.value.salaryScaleLevels.map((item: any) => {
 				return item.name;
 			}),
-			offer_letter_content: this.editorContent,
+			offer_letter_content: this.editorContent + this.benefitsEditor.nativeElement.innerText,
 			salary_to_be_offered: this.formGroup.controls.salaryToBeOffer.value,
 		});
 	}
