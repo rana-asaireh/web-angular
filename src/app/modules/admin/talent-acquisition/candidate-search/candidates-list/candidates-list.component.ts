@@ -52,7 +52,8 @@ export class CandidatesListComponent implements OnInit {
 	filter(formGroupValue: any): void {
 		this.filterFormGroupValue = formGroupValue;
 		const country = Object.keys(formGroupValue.location?.country).filter(
-			(key: string) => formGroupValue.location.country[key] && !key.includes('selectAll'),
+			(key: string) =>
+				formGroupValue.location.country[key] && !key.includes('selectAll') && !key.includes('searchInput'),
 		);
 		let countryParam = '';
 		if (country?.length) {
@@ -60,7 +61,8 @@ export class CandidatesListComponent implements OnInit {
 			countryParam = 'country=' + countryParam;
 		}
 		const city = Object.keys(formGroupValue.location?.city).filter(
-			(key: string) => formGroupValue.location.city[key] && !key.includes('selectAll'),
+			(key: string) =>
+				formGroupValue.location.city[key] && !key.includes('selectAll') && !key.includes('searchInput'),
 		);
 		let cityParam = '';
 		if (city?.length) {
@@ -78,31 +80,58 @@ export class CandidatesListComponent implements OnInit {
 			yearsOfExperienceToParam = 'years_of_experience_to=' + yearsOfExperienceTo;
 		}
 
-		const functionalArea = formGroupValue.professionalInformation?.functionalAreas;
+		const functionalArea = Object.keys(formGroupValue.professionalInformation?.functionalAreas).filter(
+			(key: string) =>
+				formGroupValue.professionalInformation.functionalAreas[key] &&
+				!key.includes('selectAll') &&
+				!key.includes('searchInput'),
+		);
 		let functionalAreaParam = '';
-		if (functionalArea) {
+		if (functionalArea?.length) {
+			functionalAreaParam = functionalArea.join('&functional_area=');
 			functionalAreaParam = 'functional_area=' + functionalArea;
 		}
 
-		const sectors = formGroupValue.professionalInformation?.sectors;
+		const sectors = Object.keys(formGroupValue.professionalInformation?.sectors).filter(
+			(key: string) =>
+				formGroupValue.professionalInformation.sectors[key] &&
+				!key.includes('selectAll') &&
+				!key.includes('searchInput'),
+		);
 		let sectorsParam = '';
-		if (sectors) {
-			sectorsParam = 'sector=' + sectors;
+		if (sectors?.length) {
+			sectorsParam = sectors.join('&sector=');
+			sectorsParam = 'sector=' + sectorsParam;
 		}
-		const highestEducation = formGroupValue.educationalInformation?.highestEducation;
+
+		const highestEducation = Object.keys(formGroupValue.educationalInformation?.highestEducation).filter(
+			(key: string) =>
+				formGroupValue.educationalInformation.highestEducation[key] &&
+				!key.includes('selectAll') &&
+				!key.includes('searchInput'),
+		);
 		let highestEducationParam = '';
-		if (highestEducation) {
-			highestEducationParam = 'highest_education=' + highestEducation;
+		if (highestEducation?.length) {
+			highestEducationParam = highestEducation.join('&highest_education=');
+			highestEducationParam = 'highest_education=' + highestEducationParam;
 		}
+
 		const jobType = formGroupValue.professionalInformation?.jobTypes;
 		let jobTypeParam = '';
 		if (jobType) {
 			jobTypeParam = 'current_job_type=' + jobType;
 		}
-		const experienceLevel = formGroupValue.professionalInformation?.experienceLevels;
+
+		const experienceLevel = Object.keys(formGroupValue.professionalInformation?.experienceLevels).filter(
+			(key: string) =>
+				formGroupValue.professionalInformation.sectors[key] &&
+				!key.includes('selectAll') &&
+				!key.includes('searchInput'),
+		);
 		let experienceLevelParam = '';
-		if (experienceLevel) {
-			experienceLevelParam = 'experience_level=' + experienceLevel;
+		if (experienceLevel?.length) {
+			experienceLevelParam = experienceLevel.join('&experience_level=');
+			experienceLevelParam = 'experience_level=' + experienceLevelParam;
 		}
 
 		const salaryFrom = formGroupValue.professionalInformation?.currentlyMonthlySalary?.from;
@@ -116,10 +145,16 @@ export class CandidatesListComponent implements OnInit {
 			salaryToParam = 'salary_to=' + salaryTo;
 		}
 
-		const noticePeriod = formGroupValue.professionalInformation?.notice_period;
+		const noticePeriod = Object.keys(formGroupValue.professionalInformation?.notice_period).filter(
+			(key: string) =>
+				formGroupValue.professionalInformation?.notice_period[key] &&
+				!key.includes('selectAll') &&
+				!key.includes('searchInput'),
+		);
 		let noticePeriodParam = '';
-		if (noticePeriod) {
-			noticePeriodParam = 'notice_period=' + noticePeriod;
+		if (noticePeriod?.length) {
+			noticePeriodParam = noticePeriod.join('&notice_period=');
+			noticePeriodParam = 'notice_period=' + noticePeriodParam;
 		}
 
 		const expectedSalaryFrom = formGroupValue.professionalInformation?.expectedMonthlySalary?.from;
@@ -145,34 +180,64 @@ export class CandidatesListComponent implements OnInit {
 			universityParam = 'university=' + university;
 		}
 
-		const studyField = formGroupValue.educationalInformation?.studyMajorsList;
+		const studyField = Object.keys(formGroupValue.educationalInformation?.studyMajorsList).filter(
+			(key: string) =>
+				formGroupValue.educationalInformation.studyMajorsList[key] &&
+				!key.includes('selectAll') &&
+				!key.includes('searchInput'),
+		);
 		let studyFieldParam = '';
-		if (studyField) {
-			studyFieldParam = 'study_field=' + studyField;
+		if (studyField?.length) {
+			studyFieldParam = studyField.join('&study_field=');
+			studyFieldParam = 'study_field=' + studyFieldParam;
 		}
 
-		const languages = formGroupValue.educationalInformation?.languages;
+		const languages = Object.keys(formGroupValue.educationalInformation?.languages).filter(
+			(key: string) =>
+				formGroupValue.educationalInformation?.languages[key] &&
+				!key.includes('selectAll') &&
+				!key.includes('searchInput'),
+		);
 		let languagesParam = '';
-		if (languages) {
-			languagesParam = 'languages=' + languages;
+		if (languages?.length) {
+			languagesParam = languages.join('&languages=');
+			languagesParam = 'languages=' + languagesParam;
 		}
 
-		const nationality = formGroupValue.demographicallyInformation?.nationalities;
+		const nationality = Object.keys(formGroupValue.demographicallyInformation?.nationalities).filter(
+			(key: string) =>
+				formGroupValue.demographicallyInformation?.nationalities[key] &&
+				!key.includes('selectAll') &&
+				!key.includes('searchInput'),
+		);
 		let nationalityParam = '';
-		if (nationality) {
-			nationalityParam = 'nationality=' + nationality;
+		if (nationality?.length) {
+			nationalityParam = nationality.join('&nationality=');
+			nationalityParam = 'nationality=' + nationalityParam;
 		}
 
-		const visaStatus = formGroupValue.demographicallyInformation?.visaStatuses;
+		const visaStatus = Object.keys(formGroupValue.demographicallyInformation?.visaStatuses).filter(
+			(key: string) =>
+				formGroupValue.demographicallyInformation?.visaStatuses[key] &&
+				!key.includes('selectAll') &&
+				!key.includes('searchInput'),
+		);
 		let visaStatusParam = '';
-		if (visaStatus) {
-			visaStatusParam = 'visa_status=' + visaStatus;
+		if (visaStatus?.length) {
+			visaStatusParam = visaStatus.join('&visa_status=');
+			visaStatusParam = 'visa_status=' + visaStatusParam;
 		}
 
-		const gender = formGroupValue.demographicallyInformation?.gender;
+		const gender = Object.keys(formGroupValue.demographicallyInformation?.gender).filter(
+			(key: string) =>
+				formGroupValue.demographicallyInformation?.gender[key] &&
+				!key.includes('selectAll') &&
+				!key.includes('searchInput'),
+		);
 		let genderParam = '';
-		if (gender) {
-			genderParam = 'gender=' + gender;
+		if (gender?.length) {
+			genderParam = gender.join('&gender=');
+			genderParam = 'gender=' + genderParam;
 		}
 
 		const ageFrom = formGroupValue.demographicallyInformation?.ageRange?.from;
@@ -187,11 +252,18 @@ export class CandidatesListComponent implements OnInit {
 			ageToParam = 'age_to=' + ageTo;
 		}
 
-		const maritalStatus = formGroupValue.demographicallyInformation?.maritalStatuses;
+		const maritalStatus = Object.keys(formGroupValue.demographicallyInformation?.maritalStatuses).filter(
+			(key: string) =>
+				formGroupValue.demographicallyInformation?.maritalStatuses[key] &&
+				!key.includes('selectAll') &&
+				!key.includes('searchInput'),
+		);
 		let maritalStatusParam = '';
-		if (maritalStatus) {
-			maritalStatusParam = 'marital_status=' + maritalStatus;
+		if (maritalStatus?.length) {
+			maritalStatusParam = maritalStatus.join('&marital_status=');
+			maritalStatusParam = 'marital_status=' + maritalStatusParam;
 		}
+
 		const name = formGroupValue.personalInformation?.name;
 		let nameParam = '';
 		if (name) {

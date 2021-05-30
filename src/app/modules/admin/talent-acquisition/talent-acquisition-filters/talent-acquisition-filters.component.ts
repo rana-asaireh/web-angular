@@ -124,28 +124,18 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 							},
 							placeholder: 'talent_acquisition.enter_company_name',
 						}),
-						new Dropdown({
+						{
+							type: 'subSection',
 							key: 'sectors',
-							label: 'talent_acquisition.sector',
-							value: '',
-							config: {
-								isSearchable: true,
-								classes: 'w-100',
-							},
-							placeholder: 'talent_acquisition.sector',
-							options: this.getFiltersDropdownOptions(this.filters.sectors, 'sector'),
-						}),
-						new Dropdown({
+							title: this.translate.instant('talent_acquisition.sector'),
+							children: this.getSectionCheckboxesList(this.filters.sectors, 'sector'),
+						},
+						{
+							type: 'subSection',
 							key: 'functionalAreas',
-							label: 'talent_acquisition.functional_area',
-							value: '',
-							config: {
-								isSearchable: true,
-								classes: 'w-100',
-							},
-							placeholder: 'talent_acquisition.functional_area',
-							options: this.getFiltersDropdownOptions(this.filters.functional_areas, 'functional_area'),
-						}),
+							title: this.translate.instant('talent_acquisition.functional_area'),
+							children: this.getSectionCheckboxesList(this.filters.functional_areas, 'functional_area'),
+						},
 						{
 							isRange: true,
 							min: 0,
@@ -154,17 +144,13 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 							key: 'yearsOfExperience',
 							label: 'talent_acquisition.years_of_experience',
 						},
-						new Dropdown({
+						{
+							type: 'subSection',
 							key: 'experienceLevels',
-							label: 'talent_acquisition.experience_level',
-							value: '',
-							config: {
-								isSearchable: true,
-								classes: 'w-100',
-							},
-							placeholder: 'talent_acquisition.experience_level',
-							options: this.getFiltersDropdownOptions(this.filters.experience_levels, 'experience_level'),
-						}),
+							title: this.translate.instant('talent_acquisition.experience_level'),
+							children: this.getSectionCheckboxesList(this.filters.experience_levels, 'experience_level'),
+						},
+						// TODO: FETCH FROM BE
 						new Dropdown({
 							key: 'jobTypes',
 							label: 'talent_acquisition.current_job_type',
@@ -200,17 +186,13 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 								(this.webSiteSettings as WebsiteSettings).default_currency +
 								')',
 						},
-						new Dropdown({
+						// TODO: connect with BE filters
+						{
+							type: 'subSection',
 							key: 'notice_period',
-							label: 'talent_acquisition.notice_period',
-							value: '',
-							config: {
-								isSearchable: true,
-								classes: 'w-100',
-							},
-							placeholder: 'talent_acquisition.notice_period',
-							options: NOTICE_PERIODS.slice(),
-						}),
+							title: this.translate.instant('talent_acquisition.notice_period'),
+							children: this.getSectionChildren({ docs: NOTICE_PERIODS.slice() }),
+						},
 					],
 				},
 				{
@@ -218,17 +200,12 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 					key: 'educationalInformation',
 					title: this.translate.instant('talent_acquisition.educational_information'),
 					children: [
-						new Dropdown({
+						{
+							type: 'subSection',
 							key: 'highestEducation',
-							label: 'talent_acquisition.highest_education',
-							value: '',
-							config: {
-								isSearchable: true,
-								classes: 'w-100',
-							},
-							placeholder: 'talent_acquisition.highest_education',
-							options: this.getFiltersDropdownOptions(this.filters.education, 'highest_education'),
-						}),
+							title: this.translate.instant('talent_acquisition.highest_education'),
+							children: this.getSectionCheckboxesList(this.filters.education, 'highest_education'),
+						},
 						/* new Dropdown({
 						key: 'university',
 						label: 'talent_acquisition.graduation_university',
@@ -240,28 +217,18 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 						placeholder: 'talent_acquisition.graduation_university',
 						options: [],
 					}), */
-						new Dropdown({
+						{
+							type: 'subSection',
 							key: 'studyMajorsList',
-							label: 'talent_acquisition.field_of_study',
-							value: '',
-							config: {
-								isSearchable: true,
-								classes: 'w-100',
-							},
-							placeholder: 'talent_acquisition.field_of_study',
-							options: this.getFiltersDropdownOptions(this.filters.fields_of_study, 'field_of_study'),
-						}),
-						new Dropdown({
+							title: this.translate.instant('talent_acquisition.field_of_study'),
+							children: this.getSectionCheckboxesList(this.filters.fields_of_study, 'field_of_study'),
+						},
+						{
+							type: 'subSection',
 							key: 'languages',
-							label: 'talent_acquisition.languages',
-							value: '',
-							config: {
-								isSearchable: true,
-								classes: 'w-100',
-							},
-							placeholder: 'talent_acquisition.languages',
-							options: this.getFiltersDropdownOptions(this.filters.languages, 'language'),
-						}),
+							title: this.translate.instant('talent_acquisition.languages'),
+							children: this.getSectionCheckboxesList(this.filters.languages, 'language'),
+						},
 					],
 				},
 				{
@@ -269,39 +236,24 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 					key: 'demographicallyInformation',
 					title: this.translate.instant('talent_acquisition.demographically_information'),
 					children: [
-						new Dropdown({
+						{
+							type: 'subSection',
 							key: 'nationalities',
-							label: 'talent_acquisition.nationality',
-							value: '',
-							config: {
-								isSearchable: true,
-								classes: 'w-100',
-							},
-							placeholder: 'talent_acquisition.nationality',
-							options: this.getFiltersDropdownOptions(this.filters.countries, 'country'),
-						}),
-						new Dropdown({
+							title: this.translate.instant('talent_acquisition.nationality'),
+							children: this.getSectionCheckboxesList(this.filters.countries, 'country'),
+						},
+						{
+							type: 'subSection',
 							key: 'visaStatuses',
-							label: 'talent_acquisition.visa_status',
-							value: '',
-							config: {
-								isSearchable: true,
-								classes: 'w-100',
-							},
-							placeholder: 'talent_acquisition.visa_status',
-							options: this.getFiltersDropdownOptions(this.filters.visa_statuses, 'visa_status'),
-						}),
-						new Dropdown({
+							title: this.translate.instant('talent_acquisition.visa_status'),
+							children: this.getSectionCheckboxesList(this.filters.visa_statuses, 'visa_status'),
+						},
+						{
+							type: 'subSection',
 							key: 'gender',
-							label: 'talent_acquisition.gender',
-							value: '',
-							config: {
-								isSearchable: true,
-								classes: 'w-100',
-							},
-							placeholder: 'talent_acquisition.gender',
-							options: this.getFiltersDropdownOptions(this.filters.gender, 'gender'),
-						}),
+							title: this.translate.instant('talent_acquisition.gender'),
+							children: this.getSectionCheckboxesList(this.filters.gender, 'gender'),
+						},
 						{
 							isRange: true,
 							min: 0,
@@ -310,17 +262,12 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 							key: 'ageRange',
 							label: 'talent_acquisition.age',
 						},
-						new Dropdown({
+						{
+							type: 'subSection',
 							key: 'maritalStatuses',
-							label: 'talent_acquisition.marital_status',
-							value: '',
-							config: {
-								isSearchable: true,
-								classes: 'w-100',
-							},
-							placeholder: 'talent_acquisition.marital_status',
-							options: this.getFiltersDropdownOptions(this.filters.marital_statuses, 'marital_status'),
-						}),
+							title: this.translate.instant('talent_acquisition.marital_status'),
+							children: this.getSectionCheckboxesList(this.filters.marital_statuses, 'marital_status'),
+						},
 					],
 				},
 				{
@@ -523,7 +470,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 					return (subSec as FilterAccordionSectionBasicChild).key === $event.subSectionKey;
 				});
 				if (subSection) {
-					(subSection as FilterAccordionSection).children = this.getDropdownOptions(data);
+					(subSection as FilterAccordionSection).children = this.getSectionChildren(data);
 				}
 			});
 		}
@@ -654,7 +601,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 		return list.docs.map((item: any) => {
 			return {
 				id: item._id,
-				name: item.job_seeker,
+				name: item.job_seeker || item.value,
 			};
 		});
 	}
@@ -716,6 +663,13 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 						key: 'professionalInformation',
 						title: this.translate.instant('talent_acquisition.professional_information'),
 						children: [
+							{
+								type: 'subSection',
+								key: 'sectors',
+								title: this.translate.instant('talent_acquisition.sector'),
+								children: this.getSectionChildren(sectorsList),
+								showSearchBar: true,
+							},
 							new TextBox({
 								key: 'companyName',
 								label: 'talent_acquisition.company_name',
@@ -725,28 +679,13 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 								},
 								placeholder: 'talent_acquisition.enter_company_name',
 							}),
-							new Dropdown({
-								key: 'sectors',
-								label: 'talent_acquisition.sector',
-								value: '',
-								config: {
-									isSearchable: true,
-									classes: 'w-100',
-								},
-								placeholder: 'talent_acquisition.sector',
-								options: this.getDropdownOptions(sectorsList),
-							}),
-							new Dropdown({
+							{
+								type: 'subSection',
 								key: 'functionalAreas',
-								label: 'talent_acquisition.functional_area',
-								value: '',
-								config: {
-									isSearchable: true,
-									classes: 'w-100',
-								},
-								placeholder: 'talent_acquisition.functional_area',
-								options: this.getDropdownOptions(functionalAreasList),
-							}),
+								title: this.translate.instant('talent_acquisition.functional_area'),
+								children: this.getSectionChildren(functionalAreasList),
+								showSearchBar: true,
+							},
 							{
 								isRange: true,
 								min: 0,
@@ -755,17 +694,14 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 								key: 'yearsOfExperience',
 								label: 'talent_acquisition.years_of_experience',
 							},
-							new Dropdown({
+							{
+								type: 'subSection',
 								key: 'experienceLevels',
-								label: 'talent_acquisition.experience_level',
-								value: '',
-								config: {
-									isSearchable: true,
-									classes: 'w-100',
-								},
-								placeholder: 'talent_acquisition.experience_level',
-								options: this.getDropdownOptions(experienceLevelsList),
-							}),
+								title: this.translate.instant('talent_acquisition.experience_level'),
+								children: this.getSectionChildren(experienceLevelsList),
+								showSearchBar: true,
+							},
+							// TODO: fetch from be
 							new Dropdown({
 								key: 'jobTypes',
 								label: 'talent_acquisition.current_job_type',
@@ -801,17 +737,12 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 									(websiteSettings as WebsiteSettings).default_currency +
 									')',
 							},
-							new Dropdown({
+							{
+								type: 'subSection',
 								key: 'notice_period',
-								label: 'talent_acquisition.notice_period',
-								value: '',
-								config: {
-									isSearchable: true,
-									classes: 'w-100',
-								},
-								placeholder: 'talent_acquisition.notice_period',
-								options: NOTICE_PERIODS.slice(),
-							}),
+								title: this.translate.instant('talent_acquisition.notice_period'),
+								children: this.getSectionChildren({ docs: NOTICE_PERIODS.slice() }),
+							},
 						],
 					},
 					{
@@ -819,17 +750,13 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 						key: 'educationalInformation',
 						title: this.translate.instant('talent_acquisition.educational_information'),
 						children: [
-							new Dropdown({
+							{
+								type: 'subSection',
 								key: 'highestEducation',
-								label: 'talent_acquisition.highest_education',
-								value: '',
-								config: {
-									isSearchable: true,
-									classes: 'w-100',
-								},
-								placeholder: 'talent_acquisition.highest_education',
-								options: this.getDropdownOptions(highestEducationList),
-							}),
+								title: this.translate.instant('talent_acquisition.highest_education'),
+								children: this.getSectionChildren(highestEducationList),
+								showSearchBar: true,
+							},
 							/* new Dropdown({
 								key: 'university',
 								label: 'talent_acquisition.graduation_university',
@@ -841,29 +768,20 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 								placeholder: 'talent_acquisition.graduation_university',
 								options: [],
 							}), */
-							new Dropdown({
+							{
+								type: 'subSection',
 								key: 'studyMajorsList',
-								label: 'talent_acquisition.field_of_study',
-								value: '',
-								config: {
-									isSearchable: true,
-									classes: 'w-100',
-								},
-								placeholder: 'talent_acquisition.field_of_study',
-								options: this.getDropdownOptions(studyMajorsList),
-							}),
-							new Dropdown({
+								title: this.translate.instant('talent_acquisition.field_of_study'),
+								children: this.getSectionChildren(studyMajorsList),
+								showSearchBar: true,
+							},
+							{
+								type: 'subSection',
 								key: 'languages',
-								label: 'talent_acquisition.languages',
-								value: '',
-								config: {
-									isSearchable: true,
-									classes: 'w-100',
-									multiple: true,
-								},
-								placeholder: 'talent_acquisition.languages',
-								options: this.getDropdownOptions(languagesList),
-							}),
+								title: this.translate.instant('talent_acquisition.languages'),
+								children: this.getSectionChildren(languagesList),
+								showSearchBar: true,
+							},
 						],
 					},
 					{
@@ -871,39 +789,27 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 						key: 'demographicallyInformation',
 						title: this.translate.instant('talent_acquisition.demographically_information'),
 						children: [
-							new Dropdown({
+							{
+								type: 'subSection',
 								key: 'nationalities',
-								label: 'talent_acquisition.nationality',
-								value: '',
-								config: {
-									isSearchable: true,
-									classes: 'w-100',
-								},
-								placeholder: 'talent_acquisition.nationality',
-								options: this.getDropdownOptions(countriesList),
-							}),
-							new Dropdown({
+								title: this.translate.instant('talent_acquisition.nationality'),
+								children: this.getSectionChildren(countriesList),
+								showSearchBar: true,
+							},
+							{
+								type: 'subSection',
 								key: 'visaStatuses',
-								label: 'talent_acquisition.visa_status',
-								value: '',
-								config: {
-									isSearchable: true,
-									classes: 'w-100',
-								},
-								placeholder: 'talent_acquisition.visa_status',
-								options: this.getDropdownOptions(visaStatusesList),
-							}),
-							new Dropdown({
+								title: this.translate.instant('talent_acquisition.visa_status'),
+								children: this.getSectionChildren(visaStatusesList),
+								showSearchBar: true,
+							},
+							{
+								type: 'subSection',
 								key: 'gender',
-								label: 'talent_acquisition.gender',
-								value: '',
-								config: {
-									isSearchable: true,
-									classes: 'w-100',
-								},
-								placeholder: 'talent_acquisition.gender',
-								options: this.getDropdownOptions(gendersList),
-							}),
+								title: this.translate.instant('talent_acquisition.gender'),
+								children: this.getSectionChildren(gendersList),
+								showSearchBar: true,
+							},
 							{
 								isRange: true,
 								min: 0,
@@ -912,17 +818,13 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 								key: 'ageRange',
 								label: 'talent_acquisition.age',
 							},
-							new Dropdown({
+							{
+								type: 'subSection',
 								key: 'maritalStatuses',
-								label: 'talent_acquisition.marital_status',
-								value: '',
-								config: {
-									isSearchable: true,
-									classes: 'w-100',
-								},
-								placeholder: 'talent_acquisition.marital_status',
-								options: this.getDropdownOptions(maritalStatusList),
-							}),
+								title: this.translate.instant('talent_acquisition.marital_status'),
+								children: this.getSectionChildren(maritalStatusList),
+								showSearchBar: true,
+							},
 						],
 					},
 					{
