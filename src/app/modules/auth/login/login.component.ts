@@ -53,7 +53,16 @@ export class LoginComponent implements OnInit {
 			() => {
 				this.isLoading = false;
 				if (this.returnUrl) {
-					this.router.navigate([this.returnUrl]);
+					this.router.navigate([this.returnUrl]).then(
+						success => {
+							if (!success) {
+								this.router.navigate([this.currentUserService.getUserDefaultPage()]);
+							}
+						},
+						() => {
+							this.router.navigate([this.currentUserService.getUserDefaultPage()]);
+						},
+					);
 				} else {
 					this.router.navigate([this.currentUserService.getUserDefaultPage()]);
 				}

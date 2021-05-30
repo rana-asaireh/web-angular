@@ -14,11 +14,11 @@ import { JobPosts } from '@shared/models/job-post.model';
 import { FilterAccordionSection } from '@shared/models/filterAccordionSection.model';
 import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
 @Component({
-	selector: 'hyr-jobs-list',
-	templateUrl: './jobs-list.component.html',
-	styleUrls: ['./jobs-list.component.scss'],
+	selector: 'hyr-public-jobs-list',
+	templateUrl: './public-jobs-list.component.html',
+	styleUrls: ['./public-jobs-list.component.scss'],
 })
-export class JobsListComponent implements OnInit {
+export class PublicJobsListComponent implements OnInit {
 	constructor(
 		private jobSeekerJobsService: JobSeekerJobsService,
 		private translate: TranslateService,
