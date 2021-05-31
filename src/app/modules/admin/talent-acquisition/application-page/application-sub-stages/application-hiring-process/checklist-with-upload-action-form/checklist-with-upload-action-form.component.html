@@ -1,43 +1,16 @@
-<div class="d-flex flex-wrap">
+<div class="d-flex flex-wrap text-capitalize" *ngIf="loaded">
 	<div class="w-100 p-4">
-		<div class="d-flex justify-content-between w-100 mb-4" *ngFor="let item of actions.list">
-			<div>
-				<h6 class="mb-0">{{ item.name }}</h6>
-			</div>
-			<div class="d-flex flex-wrap">
-				<label
-					class="font-weight-bold text-danger px-2"
-					*ngIf="item.details[0].response && item.details[0].response?.accepted === false"
-					>{{ 'talent_acquisition.rejected' | translate }}</label
-				>
-				<label class="font-weight-bold text-success px-2" *ngIf="item.details[0].response?.accepted">{{
-					'talent_acquisition.approved' | translate
-				}}</label>
-				<hyr-button
-					label="talent_acquisition.reject"
-					classes="btn-sm mx-1 btn-outline-danger"
-					*ngIf="item.details[0]?.document?.path && !item.details[0].response?.by"
-					(clicked)="submitActionOnItem(item, 'reject')"
-				></hyr-button>
-				<hyr-button
-					label="talent_acquisition.approve"
-					(clicked)="submitActionOnItem(item, 'approve')"
-					*ngIf="item.details[0]?.document?.path && !item.details[0].response?.by"
-					classes="btn-sm mx-1 btn-outline-success"
-				></hyr-button>
-				<hyr-button
-					label="talent_acquisition.rerequest"
-					*ngIf="!item.details[0]?.document?.path && item.details[0].requested?.by"
-					(clicked)="submitActionOnItem(item, 're-request')"
-					classes="btn-sm mx-1 btn-outline-primary"
-				></hyr-button>
-				<hyr-button
-					label="talent_acquisition.view"
-					classes="btn-sm mx-1 btn-primary"
-					*ngIf="item.details[0]?.document?.path"
-					(clicked)="viewFile(item.details[0]?.document?.path)"
-				></hyr-button>
-			</div>
+		<div
+			class="{{ categoriesIndex ? 'mt-2' : '' }}"
+			*ngFor="let category of stage.categories; let categoriesIndex = index"
+		>
+			<hyr-checklist-category
+				[category]="category"
+				[currentStage]="stage"
+				[applicationId]="applicationId"
+				[checklistValues]="getChecklistValueByCategory(category._id)"
+				(checklistItemUpdated)="loadChecklistValues()"
+			></hyr-checklist-category>
 		</div>
 	</div>
 </div>
