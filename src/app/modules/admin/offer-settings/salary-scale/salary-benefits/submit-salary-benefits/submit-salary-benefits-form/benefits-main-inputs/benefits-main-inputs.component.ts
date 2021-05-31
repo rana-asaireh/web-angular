@@ -138,31 +138,23 @@ export class BenefitsMainInputsComponent implements OnInit {
 				}),
 			);
 
-			this.salaryBenefitsService.fillDropDownOptions(scaleLevel.units).then((list: any) => {
-				this.levelSchemas.push(
-					new Dropdown({
-						key: 'salaryScaleLevel',
-						label: scaleLevel.name,
-						value: this.benefitDetails?.salary_scale_units[index],
-						placeholder: '',
-						options: list.map((unit: any) => {
-							return {
-								id: index,
-								key: unit.key,
-								value: unit.value,
-							};
-						}),
-						config: {
-							readonly: true,
-						},
-					}),
-				);
+			this.levelSchemas.push(
+				new Dropdown({
+					key: 'salaryScaleLevel',
+					label: scaleLevel.name,
+					value: this.benefitDetails?.salary_scale_units[index],
+					placeholder: '',
+					options: this.salaryBenefitsService.fillDropDownOptions(scaleLevel.units),
+					config: {
+						readonly: true,
+					},
+				}),
+			);
 
-				this.salaryScaleLevelInputs.push(this.levelSchemas[index]);
+			this.salaryScaleLevelInputs.push(this.levelSchemas[index]);
 
-				setTimeout(() => {
-					this.validateSalaryScalesLevels();
-				});
+			setTimeout(() => {
+				this.validateSalaryScalesLevels();
 			});
 		});
 
@@ -174,54 +166,49 @@ export class BenefitsMainInputsComponent implements OnInit {
 	}
 
 	getOrgStructuresList(searchQuery: any = ''): any {
-		this.orgStructureService.getAll({ name: searchQuery?.data?.term ? searchQuery?.data?.term : '' }).subscribe(
-			(data: any) => {
-				this.salaryBenefitsService.fillDropDownOptions(data.docs).then((list: any) => {
-					if (this.orgStructure.config) {
-						this.orgStructure = {
-							...this.orgStructure,
-							options: list,
-							config: {
-								isSearchable: true,
-								currentOption: {
-									id: this.benefitDetails ? 0 : -1,
-									key: this.benefitDetails?.organization_structure._id,
-									value: this.benefitDetails?.organization_structure.name,
-								},
+		this.orgStructureService
+			.getAll({ name: searchQuery?.data?.term ? searchQuery?.data?.term : '' })
+			.subscribe((data: any) => {
+				if (this.orgStructure.config) {
+					this.orgStructure = {
+						...this.orgStructure,
+						options: this.salaryBenefitsService.fillDropDownOptions(data.docs),
+						config: {
+							isSearchable: true,
+							currentOption: {
+								id: this.benefitDetails ? 0 : -1,
+								key: this.benefitDetails?.organization_structure._id,
+								value: this.benefitDetails?.organization_structure.name,
 							},
-						};
-					}
-				});
-			},
-			() => {},
-		);
+						},
+					};
+				}
+			});
 	}
 
 	getCountriesList(searchQuery: any = ''): void {
 		this.countriesAndCitiesService
 			.getCountriesList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {
-				this.salaryBenefitsService.fillDropDownOptions(data.docs).then((list: any) => {
-					if (this.country.config) {
-						this.country = {
-							...this.country,
-							options: list,
-							config: {
-								isSearchable: true,
-								currentOption: {
-									id: this.benefitDetails ? 0 : -1,
-									key: this.benefitDetails?.countries[0]._id,
-									value: this.benefitDetails?.countries[0].job_post,
-								},
+				if (this.country.config) {
+					this.country = {
+						...this.country,
+						options: this.salaryBenefitsService.fillDropDownOptions(data.docs),
+						config: {
+							isSearchable: true,
+							currentOption: {
+								id: this.benefitDetails ? 0 : -1,
+								key: this.benefitDetails?.countries[0]._id,
+								value: this.benefitDetails?.countries[0].job_post,
 							},
-						};
+						},
+					};
 
-						if (this.benefitDetails?.countries[0]._id) {
-							this.selectedCountryId = this.benefitDetails?.countries[0]._id;
-							this.getCitiesList();
-						}
+					if (this.benefitDetails?.countries[0]._id) {
+						this.selectedCountryId = this.benefitDetails?.countries[0]._id;
+						this.getCitiesList();
 					}
-				});
+				}
 			});
 	}
 
@@ -229,22 +216,20 @@ export class BenefitsMainInputsComponent implements OnInit {
 		this.countriesAndCitiesService
 			.getCountriesList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {
-				this.salaryBenefitsService.fillDropDownOptions(data.docs).then((list: any) => {
-					if (this.nationality.config) {
-						this.nationality = {
-							...this.nationality,
-							options: list,
-							config: {
-								isSearchable: true,
-								currentOption: {
-									id: this.benefitDetails ? 0 : -1,
-									key: this.benefitDetails?.candidate_nationalities[0]._id,
-									value: this.benefitDetails?.candidate_nationalities[0].job_post,
-								},
+				if (this.nationality.config) {
+					this.nationality = {
+						...this.nationality,
+						options: this.salaryBenefitsService.fillDropDownOptions(data.docs),
+						config: {
+							isSearchable: true,
+							currentOption: {
+								id: this.benefitDetails ? 0 : -1,
+								key: this.benefitDetails?.candidate_nationalities[0]._id,
+								value: this.benefitDetails?.candidate_nationalities[0].job_post,
 							},
-						};
-					}
-				});
+						},
+					};
+				}
 			});
 	}
 
@@ -256,22 +241,20 @@ export class BenefitsMainInputsComponent implements OnInit {
 				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 			)
 			.subscribe((data: any) => {
-				this.salaryBenefitsService.fillDropDownOptions(data.docs).then((list: any) => {
-					if (this.city.config) {
-						this.city = {
-							...this.city,
-							options: list,
-							config: {
-								isSearchable: true,
-								currentOption: {
-									id: this.benefitDetails ? 0 : -1,
-									key: this.benefitDetails?.cities[0]._id,
-									value: this.benefitDetails?.cities[0].job_post,
-								},
+				if (this.city.config) {
+					this.city = {
+						...this.city,
+						options: this.salaryBenefitsService.fillDropDownOptions(data.docs),
+						config: {
+							isSearchable: true,
+							currentOption: {
+								id: this.benefitDetails ? 0 : -1,
+								key: this.benefitDetails?.cities[0]._id,
+								value: this.benefitDetails?.cities[0].job_post,
 							},
-						};
-					}
-				});
+						},
+					};
+				}
 			});
 	}
 

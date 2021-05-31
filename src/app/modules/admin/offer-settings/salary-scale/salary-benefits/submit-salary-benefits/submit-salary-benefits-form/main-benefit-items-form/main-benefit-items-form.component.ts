@@ -29,7 +29,7 @@ export class MainBenefitItemsFormComponent implements OnInit {
 	benefitTypeModalReference: NgbModalRef | null = null;
 	percentageTotal = 0;
 	showPercentageTotalWarningMessage = false;
-	salaryBenefitsTypes = SALARY_BENEFITS_TYPES;
+	SALARY_BENEFITS_TYPES = SALARY_BENEFITS_TYPES;
 	benefitTypesArray = Object.keys(SALARY_BENEFITS_TYPES);
 	activeTab = '';
 	benefitsToShow: any = {
@@ -53,13 +53,13 @@ export class MainBenefitItemsFormComponent implements OnInit {
 
 	getBenefitsList(type: string): void {
 		switch (type) {
-			case this.salaryBenefitsTypes.FREE_TEXT:
+			case this.SALARY_BENEFITS_TYPES.FREE_TEXT:
 				this.getFreeTextBenefits();
 				break;
-			case this.salaryBenefitsTypes.AMOUNT:
+			case this.SALARY_BENEFITS_TYPES.AMOUNT:
 				this.getAmountBenefits();
 				break;
-			case this.salaryBenefitsTypes.PERCENTAGE:
+			case this.SALARY_BENEFITS_TYPES.PERCENTAGE:
 				this.getPercentageBenefits();
 				break;
 		}
@@ -85,7 +85,7 @@ export class MainBenefitItemsFormComponent implements OnInit {
 
 	addNewBenefitForm(benefitType: string): void {
 		switch (benefitType) {
-			case this.salaryBenefitsTypes.FREE_TEXT:
+			case this.SALARY_BENEFITS_TYPES.FREE_TEXT:
 				this.mainBenefits.push(
 					new FormGroup({
 						name: this.inputsGenerator.generateFormControl(this.name),
@@ -98,10 +98,10 @@ export class MainBenefitItemsFormComponent implements OnInit {
 						),
 					}),
 				);
-				this.activeTab = this.salaryBenefitsTypes.FREE_TEXT;
+				this.activeTab = this.SALARY_BENEFITS_TYPES.FREE_TEXT;
 				this.getFreeTextBenefits();
 				break;
-			case this.salaryBenefitsTypes.AMOUNT:
+			case this.SALARY_BENEFITS_TYPES.AMOUNT:
 				this.mainBenefits.push(
 					new FormGroup({
 						name: this.inputsGenerator.generateFormControl(this.name),
@@ -115,11 +115,11 @@ export class MainBenefitItemsFormComponent implements OnInit {
 						),
 					}),
 				);
-				this.activeTab = this.salaryBenefitsTypes.AMOUNT;
+				this.activeTab = this.SALARY_BENEFITS_TYPES.AMOUNT;
 				this.getAmountBenefits();
 				break;
-			case this.salaryBenefitsTypes.PERCENTAGE:
-				this.activeTab = this.salaryBenefitsTypes.PERCENTAGE;
+			case this.SALARY_BENEFITS_TYPES.PERCENTAGE:
+				this.activeTab = this.SALARY_BENEFITS_TYPES.PERCENTAGE;
 				this.mainBenefits.push(
 					new FormGroup({
 						name: this.inputsGenerator.generateFormControl(this.name),
@@ -150,11 +150,11 @@ export class MainBenefitItemsFormComponent implements OnInit {
 				if (result) {
 					// reflect the removed item on main benefit group
 					this.mainBenefits.removeAt(
-						this.benefitsToShow[this.salaryBenefitsTypes[benefitTypeTab]][index].controls.index.value - 1,
+						this.benefitsToShow[this.SALARY_BENEFITS_TYPES[benefitTypeTab]][index].controls.index.value - 1,
 					);
 
 					// remove the item from the show benefits list
-					this.benefitsToShow[this.salaryBenefitsTypes[benefitTypeTab]].splice(index);
+					this.benefitsToShow[this.SALARY_BENEFITS_TYPES[benefitTypeTab]].splice(index);
 				}
 			})
 			.catch(() => {})

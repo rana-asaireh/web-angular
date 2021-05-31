@@ -7,7 +7,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 @Injectable({
 	providedIn: 'root',
 })
-export class SalaryBeneiftsListGuard implements CanActivate {
+export class SalaryBenefitsListGuard implements CanActivate {
 	constructor(private currentUserService: CurrentUserService) {}
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
 		return this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_BENEFITS_LIST);

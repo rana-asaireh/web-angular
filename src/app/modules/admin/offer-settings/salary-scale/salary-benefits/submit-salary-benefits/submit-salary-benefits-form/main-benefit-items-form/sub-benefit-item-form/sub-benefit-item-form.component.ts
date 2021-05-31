@@ -65,14 +65,11 @@ export class SubBenefitItemFormComponent implements OnInit {
 			'settings.offer_settings.are_you_sure_want_to_delete_this_sub_benefit',
 		);
 
-		modal.result
-			.then(result => {
-				if (result) {
-					this.subBenefits.removeAt(index);
-				}
-			})
-			.catch(() => {})
-			.finally();
+		modal.result.then(result => {
+			if (result) {
+				this.subBenefits.removeAt(index);
+			}
+		});
 	}
 
 	validateSubPercentageTotal(): void {

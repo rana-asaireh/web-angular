@@ -348,10 +348,16 @@ export const EVALUATION_FORM_VALUES = {
 	POOR: 20,
 };
 
+export const INTERVIEW_DURATIONS_CUSTOM = 'custom';
+
 export const SALARY_BENEFITS_TYPES = {
 	FREE_TEXT: 'free_text',
 	PERCENTAGE: 'percentage',
 	AMOUNT: 'amount',
 };
 
-export const INTERVIEW_DURATIONS_CUSTOM = 'custom';
+export const SALARY_BENEFITS_VALUES = {
+	PERCENTAGE: 1,
+	AMOUNT: 2,
+	FREE_TEXT: 3,
+};

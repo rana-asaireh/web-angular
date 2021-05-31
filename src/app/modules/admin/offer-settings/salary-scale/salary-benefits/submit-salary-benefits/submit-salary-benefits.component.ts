@@ -38,29 +38,47 @@ export class SubmitSalaryBenefitsComponent implements OnInit {
 
 	submitSalaryBenefitForm($event: any): void {
 		this.isLoading = true;
-		this.salaryBenefitsService.submitSalaryBenefits($event, this.benefitId, this.action).subscribe(
-			() => {
-				this.isLoading = false;
-				this.toastService.show(
-					this.translate.instant(
-						this.action === 'create'
-							? 'settings.offer_settings.new_benefit_created_successfully'
-							: 'settings.offer_settings.benefit_updated_successfully',
-					),
-					{
-						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					},
-				);
+		if (this.action === 'create') {
+			this.salaryBenefitsService.createBenefit($event).subscribe(
+				() => {
+					this.isLoading = false;
+					this.toastService.show(
+						this.translate.instant('settings.offer_settings.new_benefit_created_successfully'),
+						{
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						},
+					);
 
-				setTimeout(() => {
-					this.router.navigate(['/admin/offer-settings/salary-scale/benefits']);
-				}, REDIRECT_AFTER_TIME);
-			},
-			() => {
-				this.isLoading = false;
-			},
-		);
+					setTimeout(() => {
+						this.router.navigate(['/admin/offer-settings/salary-scale/benefits']);
+					}, REDIRECT_AFTER_TIME);
+				},
+				() => {
+					this.isLoading = false;
+				},
+			);
+		} else {
+			this.salaryBenefitsService.updateBenefit($event, this.benefitId).subscribe(
+				() => {
+					this.isLoading = false;
+					this.toastService.show(
+						this.translate.instant('settings.offer_settings.benefit_updated_successfully'),
+						{
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						},
+					);
+
+					setTimeout(() => {
+						this.router.navigate(['/admin/offer-settings/salary-scale/benefits']);
+					}, REDIRECT_AFTER_TIME);
+				},
+				() => {
+					this.isLoading = false;
+				},
+			);
+		}
 	}
 
 	goBack(): void {

@@ -1,0 +1,12 @@
+<div class="d-flex">
+	<hyr-button
+		icon="edit"
+		classes="primary-border px-1 fs-16 btn-sm mr-1"
+		(clicked)="updateNode.emit(node._id)"
+	></hyr-button>
+	<hyr-button
+		icon="delete"
+		classes="primary-border px-1 fs-16 btn-sm"
+		(clicked)="deleteNode.emit(node._id)"
+	></hyr-button>
+</div>

@@ -5,6 +5,7 @@ import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { JobBenefit } from '@shared/models/job-benefit.model';
+import { SALARY_BENEFITS_VALUES } from '@shared/constants';
 
 @Injectable({
 	providedIn: 'root',
@@ -40,12 +41,8 @@ export class SalaryBenefitsService {
 		);
 	}
 
-	/**
-	 * submit salary benefits
-	 * @return Observable
-	 */
-	submitSalaryBenefits(salaryBenefitsData: any, benefitId: string = '', action: string = 'create'): Observable<any> {
-		const payload = {
+	generateBenefitPayload(salaryBenefitsData: any): any {
+		return {
 			salary_scale_units: salaryBenefitsData.salaryScaleLevels
 				.map((level: any) => {
 					return level.name;
@@ -59,7 +56,11 @@ export class SalaryBenefitsService {
 				return {
 					name: benefit.name,
 
-					type: benefit.percentage ? 1 : benefit.amount ? 2 : 3, // PERCENTAGE = 1, FIXED = 2, FREE_TEXT = 3
+					type: benefit.percentage
+						? SALARY_BENEFITS_VALUES.PERCENTAGE
+						: benefit.amount
+						? SALARY_BENEFITS_VALUES.AMOUNT
+						: SALARY_BENEFITS_VALUES.FREE_TEXT,
 					sub_benefits: benefit?.subBenefits?.map((subBenefit: any) => {
 						return {
 							name: subBenefit.name,
@@ -73,22 +74,32 @@ export class SalaryBenefitsService {
 				};
 			}),
 		};
+	}
 
-		if (action === 'create') {
-			return this.http.post(apiPaths.admin.offerSettings.createSalaryBenefit, payload).pipe(
-				map((data: any) => {
-					return data;
-				}),
-			);
-		} else {
-			return this.http
-				.put(apiPaths.admin.offerSettings.updateSalaryBenefit.replace('{id}', benefitId), payload)
-				.pipe(
-					map((data: any) => {
-						return data;
-					}),
-				);
-		}
+	/**
+	 * create salary benefits
+	 * @return Observable
+	 */
+	createBenefit(salaryBenefitsData: any): Observable<any> {
+		const payload = this.generateBenefitPayload(salaryBenefitsData);
+		return this.http.post(apiPaths.admin.offerSettings.createSalaryBenefit, payload).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	/**
+	 * update salary benefits
+	 * @return Observable
+	 */
+	updateBenefit(salaryBenefitsData: any, benefitId: string): Observable<any> {
+		const payload = this.generateBenefitPayload(salaryBenefitsData);
+		return this.http.put(apiPaths.admin.offerSettings.updateSalaryBenefit.replace('{id}', benefitId), payload).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
 	}
 
 	/**
@@ -121,18 +132,16 @@ export class SalaryBenefitsService {
 	}
 
 	// fill options list of drop down
-	// we need to return it as promise to wait the the drop schema before init values
-	fillDropDownOptions(listArray: any): Promise<any> {
+	fillDropDownOptions(listArray: any): any {
 		this.optionsList = [];
-		return new Promise(resolve => {
-			listArray.map((item: any, index: number) => {
-				this.optionsList.push({
-					id: index,
-					key: item._id,
-					value: item.job_seeker || item.name,
-				});
-				resolve(this.optionsList);
+		listArray.map((item: any, index: number) => {
+			this.optionsList.push({
+				id: index,
+				key: item._id,
+				value: item.job_seeker || item.name,
 			});
 		});
+
+		return this.optionsList;
 	}
 }

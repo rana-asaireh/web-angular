@@ -766,7 +766,8 @@
 		"delete": "Delete",
 		"search": "Search",
 		"month": "Month",
-        "deleted": "deleted"
+        "deleted": "deleted",
+		"more_than_max": "More than {{max}}"
 	},
 	"forget_password": {
 		"forget_password": "Forget Password",
@@ -1261,7 +1262,7 @@
         "salary_scale": "Salary Scale",
         "current_salary": "Current Salary",
         "expected_salary": "Expected Salary",
-        "salary_to_be_offer": "Salary To Be Offer (USD)",
+        "salary_to_be_offer": "Salary To Be Offer",
         "monthly": "Monthly",
         "add_extra_benefits": "Add Extra Benefits",
         "monthly_salary": "Monthly Salary",
@@ -1296,10 +1297,19 @@
 		"no_video_found": "no video was uploaded for this profile",
 		"candidate_added_to_job_successfully": "Candidate added to job successfully"
 	},
-    "agency": {
+	"agency": {
+		"no_of_jobs_assigned": "No. Of Jobs Assigned",
+		"no_of_profiles_uploaded": "No. Of Profiles Uploaded",
+		"shared_jobs": "Shared Jobs",
+		"shared_applications": "Shared Applications",
+		"no_of_uploaded_cvs": "No. Of Uploaded CVs",
+		"upload_a_cv": "Upload a CV",
+		"import_bulk_cv": "Import Bulk CV",
+		"sector": "Sector",
+		"functional_area": "Functional Area",
+		"job_type":"Job Type",
+		"professional_information": "Professional Information",
         "all_agencies": "All Agencies",
-        "no_of_jobs_assigned": "No. Of Jobs Assigned",
-        "no_of_profiles_uploaded": "No. Of Profiles Uploaded",
         "add_new_agency": "Add New Agency",
         "country": "Country",
         "personal_information": "Personal Information",
@@ -1320,4 +1330,5 @@
         "agency_removed_successfully": "Agency removed successfully",
         "agency_updated_successfully": "Agency Updated Successfully"
     }
+	}
 }

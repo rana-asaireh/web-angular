@@ -1,14 +1,4 @@
-export interface Country {
-	_id: string;
-	job_seeker: string;
-	job_post: string;
-}
-
-export interface City {
-	_id: string;
-	job_seeker: string;
-	job_post: string;
-}
+import { Country, City } from './countries-and-cities.model';
 
 export interface Agency {
 	country: Country;
@@ -30,6 +20,8 @@ export interface Agency {
 	last_activity_date: Date;
 	full_name: string;
 	__v: number;
+	last_login_date: Date;
+	last_sign_in_ip: string;
 }
 
 export interface AgencyModel {
