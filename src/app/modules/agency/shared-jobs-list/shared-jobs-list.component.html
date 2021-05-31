@@ -1,5 +1,5 @@
 <div class="row my-3">
-	<div class="col-3">
+	<div class="col-md-3">
 		<hyr-left-side-filter
 			[sections]="filterSections"
 			(formSubmitted)="filterFormSubmitted($event)"
@@ -8,7 +8,7 @@
 		>
 		</hyr-left-side-filter>
 	</div>
-	<div class="col-9">
+	<div class="col-md-9">
 		<div class="d-flex justify-content-end">
 			<hyr-button
 				classes="btn-outline-primary"
@@ -22,6 +22,7 @@
 				[sharedJob]="sharedJob"
 			></hyr-shared-job-item>
 		</div>
+		<hyr-no-results-found [noResultsFound]="noResultsFound"></hyr-no-results-found>
 		<hyr-pagination
 			*ngIf="sharedJobsList && sharedJobsList.totalPages > 1"
 			(valueChange)="changePage($event)"

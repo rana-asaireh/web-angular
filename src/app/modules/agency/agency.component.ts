@@ -16,7 +16,7 @@ export class AgencyComponent implements OnInit {
 	constructor(private currentUserService: CurrentUserService, private agencyService: AgencyService) {}
 
 	ngOnInit(): void {
-		this.agency = (this.currentUserService.getUserData().user as any) as Agency; // fix this
+		this.agency = (this.currentUserService.getUserData().user as any) as Agency;
 		this.getAgencyStatistics();
 	}
 
