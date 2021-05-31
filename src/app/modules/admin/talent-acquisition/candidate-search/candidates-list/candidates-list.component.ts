@@ -81,33 +81,44 @@ export class CandidatesListComponent implements OnInit, OnChanges {
 
 	// TODO: enhance filters form keys
 	filter(formGroupValue: any): void {
+		let params = {};
 		const country = Object.keys(formGroupValue.location?.country).filter(
 			(key: string) =>
 				formGroupValue.location.country[key] && !key.includes('selectAll') && !key.includes('searchInput'),
 		);
-		let countryParam = '';
 		if (country?.length) {
-			countryParam = country.join('&country=');
-			countryParam = 'country=' + countryParam;
+			params = {
+				...params,
+				country,
+			};
 		}
+
 		const city = Object.keys(formGroupValue.location?.city).filter(
 			(key: string) =>
 				formGroupValue.location.city[key] && !key.includes('selectAll') && !key.includes('searchInput'),
 		);
-		let cityParam = '';
+
 		if (city?.length) {
-			cityParam = city.join('&city=');
-			cityParam = 'city=' + cityParam;
+			params = {
+				...params,
+				city,
+			};
 		}
+
 		const yearsOfExperienceFrom = formGroupValue.professionalInformation?.yearsOfExperience?.from;
-		let yearsOfExperienceFromParam = '';
 		if (yearsOfExperienceFrom) {
-			yearsOfExperienceFromParam = 'years_of_experience_from=' + yearsOfExperienceFrom;
+			params = {
+				...params,
+				years_of_experience_from: yearsOfExperienceFrom,
+			};
 		}
+
 		const yearsOfExperienceTo = formGroupValue.professionalInformation?.yearsOfExperience?.to;
-		let yearsOfExperienceToParam = '';
 		if (yearsOfExperienceTo && !formGroupValue.professionalInformation.yearsOfExperience?.toEqualsMax) {
-			yearsOfExperienceToParam = 'years_of_experience_to=' + yearsOfExperienceTo;
+			params = {
+				...params,
+				years_of_experience_to: yearsOfExperienceTo,
+			};
 		}
 
 		const functionalArea = Object.keys(formGroupValue.professionalInformation?.functionalAreas).filter(
@@ -116,22 +127,25 @@ export class CandidatesListComponent implements OnInit, OnChanges {
 				!key.includes('selectAll') &&
 				!key.includes('searchInput'),
 		);
-		let functionalAreaParam = '';
+
 		if (functionalArea?.length) {
-			functionalAreaParam = functionalArea.join('&functional_area=');
-			functionalAreaParam = 'functional_area=' + functionalArea;
+			params = {
+				...params,
+				functional_area: functionalArea,
+			};
 		}
 
-		const sectors = Object.keys(formGroupValue.professionalInformation?.sectors).filter(
+		const sector = Object.keys(formGroupValue.professionalInformation?.sectors).filter(
 			(key: string) =>
 				formGroupValue.professionalInformation.sectors[key] &&
 				!key.includes('selectAll') &&
 				!key.includes('searchInput'),
 		);
-		let sectorsParam = '';
-		if (sectors?.length) {
-			sectorsParam = sectors.join('&sector=');
-			sectorsParam = 'sector=' + sectorsParam;
+		if (sector?.length) {
+			params = {
+				...params,
+				sector,
+			};
 		}
 
 		const highestEducation = Object.keys(formGroupValue.educationalInformation?.highestEducation).filter(
@@ -140,10 +154,11 @@ export class CandidatesListComponent implements OnInit, OnChanges {
 				!key.includes('selectAll') &&
 				!key.includes('searchInput'),
 		);
-		let highestEducationParam = '';
 		if (highestEducation?.length) {
-			highestEducationParam = highestEducation.join('&highest_education=');
-			highestEducationParam = 'highest_education=' + highestEducationParam;
+			params = {
+				...params,
+				highest_education: highestEducation,
+			};
 		}
 
 		const jobType = Object.keys(formGroupValue.professionalInformation?.jobTypes).filter(
@@ -152,10 +167,11 @@ export class CandidatesListComponent implements OnInit, OnChanges {
 				!key.includes('selectAll') &&
 				!key.includes('searchInput'),
 		);
-		let jobTypeParam = '';
 		if (jobType?.length) {
-			jobTypeParam = jobType.join('&current_job_type=');
-			jobTypeParam = 'current_job_type=' + jobTypeParam;
+			params = {
+				...params,
+				current_job_type: jobType,
+			};
 		}
 
 		const experienceLevel = Object.keys(formGroupValue.professionalInformation?.experienceLevels).filter(
@@ -164,21 +180,27 @@ export class CandidatesListComponent implements OnInit, OnChanges {
 				!key.includes('selectAll') &&
 				!key.includes('searchInput'),
 		);
-		let experienceLevelParam = '';
 		if (experienceLevel?.length) {
-			experienceLevelParam = experienceLevel.join('&experience_level=');
-			experienceLevelParam = 'experience_level=' + experienceLevelParam;
+			params = {
+				...params,
+				experience_level: experienceLevel,
+			};
 		}
 
 		const salaryFrom = formGroupValue.professionalInformation?.currentlyMonthlySalary?.from;
-		let salaryFromParam = '';
 		if (salaryFrom) {
-			salaryFromParam = 'salary_from=' + salaryFrom;
+			params = {
+				...params,
+				salary_from: salaryFrom,
+			};
 		}
+
 		const salaryTo = formGroupValue.professionalInformation?.currentlyMonthlySalary?.to;
-		let salaryToParam = '';
 		if (salaryTo && !formGroupValue.professionalInformation.currentlyMonthlySalary?.toEqualsMax) {
-			salaryToParam = 'salary_to=' + salaryTo;
+			params = {
+				...params,
+				salary_to: salaryTo,
+			};
 		}
 
 		const noticePeriod = Object.keys(formGroupValue.professionalInformation?.notice_period).filter(
@@ -187,33 +209,43 @@ export class CandidatesListComponent implements OnInit, OnChanges {
 				!key.includes('selectAll') &&
 				!key.includes('searchInput'),
 		);
-		let noticePeriodParam = '';
 		if (noticePeriod?.length) {
-			noticePeriodParam = noticePeriod.join('&notice_period=');
-			noticePeriodParam = 'notice_period=' + noticePeriodParam;
+			params = {
+				...params,
+				notice_period: noticePeriod,
+			};
 		}
 
 		const expectedSalaryFrom = formGroupValue.professionalInformation?.expectedMonthlySalary?.from;
-		let expectedSalaryFromParam = '';
 		if (expectedSalaryFrom) {
-			expectedSalaryFromParam = 'expected_salary_from=' + expectedSalaryFrom;
+			params = {
+				...params,
+				expected_salary_from: expectedSalaryFrom,
+			};
 		}
+
 		const expectedSalaryTo = formGroupValue.professionalInformation?.expectedMonthlySalary?.to;
-		let expectedSalaryToParam = '';
 		if (expectedSalaryTo && !formGroupValue.professionalInformation.expectedMonthlySalary?.toEqualsMax) {
-			expectedSalaryToParam = 'expected_salary_to=' + expectedSalaryTo;
+			params = {
+				...params,
+				expected_salary_to: expectedSalaryTo,
+			};
 		}
 
 		const companyName = formGroupValue.professionalInformation?.companyName;
-		let companyNameParam = '';
 		if (companyName) {
-			companyNameParam = 'company_name=' + companyName;
+			params = {
+				...params,
+				company_name: companyName,
+			};
 		}
 
 		const university = formGroupValue.educationalInformation?.university;
-		let universityParam = '';
 		if (university) {
-			universityParam = 'university=' + university;
+			params = {
+				...params,
+				university,
+			};
 		}
 
 		const studyField = Object.keys(formGroupValue.educationalInformation?.studyMajorsList).filter(
@@ -222,10 +254,11 @@ export class CandidatesListComponent implements OnInit, OnChanges {
 				!key.includes('selectAll') &&
 				!key.includes('searchInput'),
 		);
-		let studyFieldParam = '';
 		if (studyField?.length) {
-			studyFieldParam = studyField.join('&study_field=');
-			studyFieldParam = 'study_field=' + studyFieldParam;
+			params = {
+				...params,
+				study_field: studyField,
+			};
 		}
 
 		const languages = Object.keys(formGroupValue.educationalInformation?.languages).filter(
@@ -234,10 +267,11 @@ export class CandidatesListComponent implements OnInit, OnChanges {
 				!key.includes('selectAll') &&
 				!key.includes('searchInput'),
 		);
-		let languagesParam = '';
 		if (languages?.length) {
-			languagesParam = languages.join('&languages=');
-			languagesParam = 'languages=' + languagesParam;
+			params = {
+				...params,
+				languages,
+			};
 		}
 
 		const nationality = Object.keys(formGroupValue.demographicallyInformation?.nationalities).filter(
@@ -246,10 +280,11 @@ export class CandidatesListComponent implements OnInit, OnChanges {
 				!key.includes('selectAll') &&
 				!key.includes('searchInput'),
 		);
-		let nationalityParam = '';
 		if (nationality?.length) {
-			nationalityParam = nationality.join('&nationality=');
-			nationalityParam = 'nationality=' + nationalityParam;
+			params = {
+				...params,
+				nationality,
+			};
 		}
 
 		const visaStatus = Object.keys(formGroupValue.demographicallyInformation?.visaStatuses).filter(
@@ -258,10 +293,11 @@ export class CandidatesListComponent implements OnInit, OnChanges {
 				!key.includes('selectAll') &&
 				!key.includes('searchInput'),
 		);
-		let visaStatusParam = '';
 		if (visaStatus?.length) {
-			visaStatusParam = visaStatus.join('&visa_status=');
-			visaStatusParam = 'visa_status=' + visaStatusParam;
+			params = {
+				...params,
+				visa_status: visaStatus,
+			};
 		}
 
 		const gender = Object.keys(formGroupValue.demographicallyInformation?.gender).filter(
@@ -270,22 +306,27 @@ export class CandidatesListComponent implements OnInit, OnChanges {
 				!key.includes('selectAll') &&
 				!key.includes('searchInput'),
 		);
-		let genderParam = '';
 		if (gender?.length) {
-			genderParam = gender.join('&gender=');
-			genderParam = 'gender=' + genderParam;
+			params = {
+				...params,
+				gender,
+			};
 		}
 
 		const ageFrom = formGroupValue.demographicallyInformation?.ageRange?.from;
-		let ageFromParam = '';
 		if (ageFrom) {
-			ageFromParam = 'age_from=' + ageFrom;
+			params = {
+				...params,
+				age_from: ageFrom,
+			};
 		}
 
 		const ageTo = formGroupValue.demographicallyInformation?.ageRange?.to;
-		let ageToParam = '';
 		if (ageTo && !formGroupValue.demographicallyInformation.ageRange.toEqualsMax) {
-			ageToParam = 'age_to=' + ageTo;
+			params = {
+				...params,
+				age_to: ageTo,
+			};
 		}
 
 		const maritalStatus = Object.keys(formGroupValue.demographicallyInformation?.maritalStatuses).filter(
@@ -294,103 +335,85 @@ export class CandidatesListComponent implements OnInit, OnChanges {
 				!key.includes('selectAll') &&
 				!key.includes('searchInput'),
 		);
-		let maritalStatusParam = '';
 		if (maritalStatus?.length) {
-			maritalStatusParam = maritalStatus.join('&marital_status=');
-			maritalStatusParam = 'marital_status=' + maritalStatusParam;
+			params = {
+				...params,
+				marital_status: maritalStatus,
+			};
 		}
 
 		const name = formGroupValue.personalInformation?.name;
-		let nameParam = '';
 		if (name) {
-			nameParam = 'name=' + name;
+			params = {
+				...params,
+				name,
+			};
 		}
 
 		const mobile = formGroupValue.personalInformation?.mobileNumber;
-		let mobileParam = '';
 		if (mobile) {
-			mobileParam = 'mobile=' + mobile;
+			params = {
+				...params,
+				mobile,
+			};
 		}
 
 		const email = formGroupValue.personalInformation?.email;
-		let emailParam = '';
 		if (email) {
-			emailParam = 'email=' + email;
+			params = {
+				...params,
+				email,
+			};
 		}
 
 		const nationalNumber = formGroupValue.personalInformation?.nationalNumber;
-		let nationalNumberParam = '';
 		if (nationalNumber) {
-			nationalNumberParam = 'national_id=' + nationalNumber;
+			params = {
+				...params,
+				national_id: nationalNumber,
+			};
 		}
 
 		const referenceIdNumber = formGroupValue.personalInformation?.referenceIdNumber;
-		let referenceIdNumberParam = '';
 		if (referenceIdNumber) {
-			referenceIdNumberParam = 'reference_id=' + referenceIdNumber;
+			params = {
+				...params,
+				reference_id: referenceIdNumber,
+			};
 		}
 
 		const drivingLicense = formGroupValue.otherInformation?.drivingLicense;
-		let drivingLicenseParam = '';
 		if (drivingLicense) {
-			drivingLicenseParam = 'driving_license=' + drivingLicense;
+			params = {
+				...params,
+				driving_license: drivingLicense,
+			};
 		}
 
 		const profilePic = formGroupValue.otherInformation?.profilePicture;
-		let profilePicParam = '';
 		if (profilePic) {
-			profilePicParam = 'profile_pic=' + profilePic;
+			params = {
+				...params,
+				profile_pic: profilePic,
+			};
 		}
 
 		const elevatorPitch = formGroupValue.otherInformation?.elevatorPitch;
-		let elevatorPitchParam = '';
 		if (elevatorPitch) {
-			elevatorPitchParam = 'elevator_pitch=' + elevatorPitch;
+			params = {
+				...params,
+				elevator_pitch: elevatorPitch,
+			};
 		}
 
 		const lastActiveInDays = formGroupValue.otherInformation?.lastActive;
-		let lastActiveInDaysParam = '';
 		if (lastActiveInDays) {
-			lastActiveInDaysParam = 'last_active_in_days=' + lastActiveInDays;
+			params = {
+				...params,
+				last_active_in_days: lastActiveInDays,
+			};
 		}
 
-		const searchQuery = [
-			countryParam,
-			cityParam,
-			yearsOfExperienceFromParam,
-			yearsOfExperienceToParam,
-			functionalAreaParam,
-			sectorsParam,
-			highestEducationParam,
-			jobTypeParam,
-			experienceLevelParam,
-			salaryFromParam,
-			salaryToParam,
-			expectedSalaryFromParam,
-			expectedSalaryToParam,
-			companyNameParam,
-			universityParam,
-			studyFieldParam,
-			languagesParam,
-			nationalityParam,
-			visaStatusParam,
-			genderParam,
-			ageFromParam,
-			ageToParam,
-			maritalStatusParam,
-			nameParam,
-			mobileParam,
-			emailParam,
-			drivingLicenseParam,
-			profilePicParam,
-			elevatorPitchParam,
-			lastActiveInDaysParam,
-			noticePeriodParam,
-			nationalNumberParam,
-			referenceIdNumberParam,
-		]
-			.filter((param: string) => param)
-			.join('&');
-		this.filterSubmitted.emit(searchQuery);
+		this.filterSubmitted.emit(params);
 	}
 }

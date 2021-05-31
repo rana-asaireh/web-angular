@@ -16,12 +16,12 @@ import { CandidateSearchService } from './services/candidate-search.service';
 })
 export class CandidateSearchComponent implements OnInit {
 	pagination: Pagination = getPaginationInitials();
-	searchQuery = '';
+	searchQuery = {};
 	candidates!: JobSeekers | undefined;
 	filters: Filters | null = null;
 	loadCandidateSubject = new Subject<any>();
 	term = '';
-	filterFormGroupValue = '';
+	filterFormGroupValue = {};
 
 	constructor(
 		private candidateSearchService: CandidateSearchService,
@@ -40,7 +40,11 @@ export class CandidateSearchComponent implements OnInit {
 	}
 
 	loadCandidates(): Observable<any> {
-		return this.candidateSearchService.get(this.searchQuery, this.pagination.page).pipe(
+		this.searchQuery = {
+			...this.searchQuery,
+			page: this.pagination.page,
+		};
+		return this.candidateSearchService.get(this.searchQuery).pipe(
 			map((result: any) => {
 				this.candidates = result.data;
 				this.filters = result.filter;
@@ -63,9 +67,14 @@ export class CandidateSearchComponent implements OnInit {
 
 	search($event?: any): void {
 		this.pagination.page = 1;
-		this.searchQuery = `term=${$event?.query || ''}`;
+		this.searchQuery = {
+			term: $event?.query || '',
+		};
 		if (this.filterFormGroupValue) {
-			this.searchQuery += `&${this.filterFormGroupValue}`;
+			this.searchQuery = {
+				...this.searchQuery,
+				...this.filterFormGroupValue,
+			};
 		}
 		this.loadCandidateSubject.next();
 	}
