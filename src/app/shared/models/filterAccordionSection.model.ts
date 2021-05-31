@@ -135,3 +135,10 @@ export interface Filters {
 	current_job_type: CurrentJobType[];
 	notice_period: any[];
 }
+
+export interface FilterValueSchema {
+	name: string;
+	control: any;
+	single?: boolean;
+	limit?: boolean;
+}

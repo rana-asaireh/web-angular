@@ -9,7 +9,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Tag } from '@shared/models/tag.model';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { Filters } from '@shared/models/filterAccordionSection.model';
+import { Filters, FilterValueSchema } from '@shared/models/filterAccordionSection.model';
 
 @Component({
 	selector: 'hyr-candidates-list',
@@ -28,6 +28,7 @@ export class CandidatesListComponent implements OnInit, OnChanges {
 	@Output() searchReset = new EventEmitter();
 
 	currency = '';
+	params = {};
 
 	constructor(
 		private candidateSearchService: CandidateSearchService,
@@ -79,218 +80,189 @@ export class CandidatesListComponent implements OnInit, OnChanges {
 		this.modalService.dismissAll();
 	}
 
-	// TODO: enhance filters form keys
 	filter(formGroupValue: any): void {
-		let params = {};
-		params = this.filterDropDownValue(formGroupValue.location?.country, 'country', params);
-		params = this.filterDropDownValue(formGroupValue.location?.city, 'city', params);
-		params = this.filterDropDownValue(
-			formGroupValue.professionalInformation?.functionalAreas,
-			'functional_area',
-			params,
-		);
-		params = this.filterDropDownValue(formGroupValue.professionalInformation?.sectors, 'sector', params);
-		params = this.filterDropDownValue(
-			formGroupValue.educationalInformation?.highestEducation,
-			'highest_education',
-			params,
-		);
-		params = this.filterDropDownValue(formGroupValue.professionalInformation?.jobTypes, 'current_job_type', params);
-		params = this.filterDropDownValue(
-			formGroupValue.professionalInformation?.experienceLevels,
-			'experience_level',
-			params,
-		);
-		params = this.filterDropDownValue(
-			formGroupValue.professionalInformation?.notice_period,
-			'notice_period',
-			params,
-		);
-		params = this.filterDropDownValue(
-			formGroupValue.educationalInformation?.studyMajorsList,
-			'study_field',
-			params,
-		);
-		params = this.filterDropDownValue(formGroupValue.educationalInformation?.languages, 'languages', params);
-		params = this.filterDropDownValue(
-			formGroupValue.demographicallyInformation?.nationalities,
-			'nationality',
-			params,
-		);
-		params = this.filterDropDownValue(
-			formGroupValue.demographicallyInformation?.visaStatuses,
-			'visa_status',
-			params,
-		);
-		params = this.filterDropDownValue(formGroupValue.demographicallyInformation?.gender, 'gender', params);
-		params = this.filterDropDownValue(
-			formGroupValue.demographicallyInformation?.maritalStatuses,
-			'marital_status',
-			params,
-		);
+		this.params = {};
+		const filterSchema = [
+			{
+				name: 'country',
+				control: formGroupValue.location?.country,
+			},
+			{
+				name: 'city',
+				control: formGroupValue.location?.city,
+			},
+			{
+				name: 'functional_area',
+				control: formGroupValue.professionalInformation?.functionalAreas,
+			},
+			{
+				name: 'sector',
+				control: formGroupValue.professionalInformation?.sectors,
+			},
+			{
+				name: 'highest_education',
+				control: formGroupValue.educationalInformation?.highestEducation,
+			},
+			{
+				name: 'current_job_type',
+				control: formGroupValue.professionalInformation?.jobTypes,
+			},
+			{
+				name: 'experience_level',
+				control: formGroupValue.professionalInformation?.experienceLevels,
+			},
+			{
+				name: 'notice_period',
+				control: formGroupValue.professionalInformation?.notice_period,
+			},
+			{
+				name: 'study_field',
+				control: formGroupValue.educationalInformation?.studyMajorsList,
+			},
+			{
+				name: 'languages',
+				control: formGroupValue.educationalInformation?.languages,
+			},
+			{
+				name: 'nationality',
+				control: formGroupValue.demographicallyInformation?.nationalities,
+			},
+			{
+				name: 'visa_status',
+				control: formGroupValue.demographicallyInformation?.visaStatuses,
+			},
+			{
+				name: 'gender',
+				control: formGroupValue.demographicallyInformation?.gender,
+			},
+			{
+				name: 'marital_status',
+				control: formGroupValue.demographicallyInformation?.maritalStatuses,
+			},
+			{
+				name: 'years_of_experience_from',
+				control: formGroupValue.professionalInformation?.yearsOfExperience?.from,
+				single: true,
+			},
+			{
+				name: 'years_of_experience_to',
+				control: formGroupValue.professionalInformation?.yearsOfExperience?.to,
+				single: true,
+				limit: formGroupValue.professionalInformation.yearsOfExperience?.toEqualsMax,
+			},
+			{
+				name: 'salary_from',
+				control: formGroupValue.professionalInformation?.currentlyMonthlySalary?.from,
+				single: true,
+			},
+			{
+				name: 'salary_to',
+				control: formGroupValue.professionalInformation?.currentlyMonthlySalary?.to,
+				single: true,
+				limit: formGroupValue.professionalInformation.currentlyMonthlySalary?.toEqualsMax,
+			},
+			{
+				name: 'expected_salary_from',
+				control: formGroupValue.professionalInformation?.expectedMonthlySalary?.from,
+				single: true,
+			},
+			{
+				name: 'expected_salary_to',
+				control: formGroupValue.professionalInformation?.expectedMonthlySalary?.to,
+				single: true,
+				limit: formGroupValue.professionalInformation.expectedMonthlySalary?.toEqualsMax,
+			},
+			{
+				name: 'company_name',
+				control: formGroupValue.professionalInformation?.companyName,
+				single: true,
+			},
+			{
+				name: 'university',
+				control: formGroupValue.educationalInformation?.university,
+				single: true,
+			},
+			{
+				name: 'age_from',
+				control: formGroupValue.demographicallyInformation?.ageRange?.from,
+				single: true,
+			},
+			{
+				name: 'age_to',
+				control: formGroupValue.demographicallyInformation?.ageRange?.to,
+				single: true,
+				limit: formGroupValue.demographicallyInformation.ageRange.toEqualsMax,
+			},
+			{
+				name: 'name',
+				control: formGroupValue.personalInformation?.name,
+				single: true,
+			},
+			{
+				name: 'mobile',
+				control: formGroupValue.personalInformation?.mobileNumber,
+				single: true,
+			},
+			{
+				name: 'email',
+				control: formGroupValue.personalInformation?.email,
+				single: true,
+			},
+			{
+				name: 'national_id',
+				control: formGroupValue.personalInformation?.nationalNumber,
+				single: true,
+			},
+			{
+				name: 'reference_id',
+				control: formGroupValue.personalInformation?.referenceIdNumber,
+				single: true,
+			},
+			{
+				name: 'driving_license',
+				control: formGroupValue.otherInformation?.drivingLicense,
+				single: true,
+			},
+			{
+				name: 'elevator_pitch',
+				control: formGroupValue.otherInformation?.elevatorPitch,
+				single: true,
+			},
+			{
+				name: 'profile_pic',
+				control: formGroupValue.otherInformation?.profilePicture,
+				single: true,
+			},
+			{
+				name: 'last_active_in_days',
+				control: formGroupValue.otherInformation?.lastActive,
+				single: true,
+			},
+		];
 
-		const yearsOfExperienceFrom = formGroupValue.professionalInformation?.yearsOfExperience?.from;
-		if (yearsOfExperienceFrom) {
-			params = {
-				...params,
-				years_of_experience_from: yearsOfExperienceFrom,
-			};
-		}
+		this.processFilters(filterSchema);
 
-		const yearsOfExperienceTo = formGroupValue.professionalInformation?.yearsOfExperience?.to;
-		if (yearsOfExperienceTo && !formGroupValue.professionalInformation.yearsOfExperience?.toEqualsMax) {
-			params = {
-				...params,
-				years_of_experience_to: yearsOfExperienceTo,
-			};
-		}
-
-		const salaryFrom = formGroupValue.professionalInformation?.currentlyMonthlySalary?.from;
-		if (salaryFrom) {
-			params = {
-				...params,
-				salary_from: salaryFrom,
-			};
-		}
-
-		const salaryTo = formGroupValue.professionalInformation?.currentlyMonthlySalary?.to;
-		if (salaryTo && !formGroupValue.professionalInformation.currentlyMonthlySalary?.toEqualsMax) {
-			params = {
-				...params,
-				salary_to: salaryTo,
-			};
-		}
-
-		const expectedSalaryFrom = formGroupValue.professionalInformation?.expectedMonthlySalary?.from;
-		if (expectedSalaryFrom) {
-			params = {
-				...params,
-				expected_salary_from: expectedSalaryFrom,
-			};
-		}
-
-		const expectedSalaryTo = formGroupValue.professionalInformation?.expectedMonthlySalary?.to;
-		if (expectedSalaryTo && !formGroupValue.professionalInformation.expectedMonthlySalary?.toEqualsMax) {
-			params = {
-				...params,
-				expected_salary_to: expectedSalaryTo,
-			};
-		}
-
-		const companyName = formGroupValue.professionalInformation?.companyName;
-		if (companyName) {
-			params = {
-				...params,
-				company_name: companyName,
-			};
-		}
-
-		const university = formGroupValue.educationalInformation?.university;
-		if (university) {
-			params = {
-				...params,
-				university,
-			};
-		}
-
-		const ageFrom = formGroupValue.demographicallyInformation?.ageRange?.from;
-		if (ageFrom) {
-			params = {
-				...params,
-				age_from: ageFrom,
-			};
-		}
-
-		const ageTo = formGroupValue.demographicallyInformation?.ageRange?.to;
-		if (ageTo && !formGroupValue.demographicallyInformation.ageRange.toEqualsMax) {
-			params = {
-				...params,
-				age_to: ageTo,
-			};
-		}
-
-		const name = formGroupValue.personalInformation?.name;
-		if (name) {
-			params = {
-				...params,
-				name,
-			};
-		}
-
-		const mobile = formGroupValue.personalInformation?.mobileNumber;
-		if (mobile) {
-			params = {
-				...params,
-				mobile,
-			};
-		}
-
-		const email = formGroupValue.personalInformation?.email;
-		if (email) {
-			params = {
-				...params,
-				email,
-			};
-		}
-
-		const nationalNumber = formGroupValue.personalInformation?.nationalNumber;
-		if (nationalNumber) {
-			params = {
-				...params,
-				national_id: nationalNumber,
-			};
-		}
-
-		const referenceIdNumber = formGroupValue.personalInformation?.referenceIdNumber;
-		if (referenceIdNumber) {
-			params = {
-				...params,
-				reference_id: referenceIdNumber,
-			};
-		}
-
-		const drivingLicense = formGroupValue.otherInformation?.drivingLicense;
-		if (drivingLicense) {
-			params = {
-				...params,
-				driving_license: drivingLicense,
-			};
-		}
-
-		const profilePic = formGroupValue.otherInformation?.profilePicture;
-		if (profilePic) {
-			params = {
-				...params,
-				profile_pic: profilePic,
-			};
-		}
-
-		const elevatorPitch = formGroupValue.otherInformation?.elevatorPitch;
-		if (elevatorPitch) {
-			params = {
-				...params,
-				elevator_pitch: elevatorPitch,
-			};
-		}
-
-		const lastActiveInDays = formGroupValue.otherInformation?.lastActive;
-		if (lastActiveInDays) {
-			params = {
-				...params,
-				last_active_in_days: lastActiveInDays,
-			};
-		}
-
-		this.filterSubmitted.emit(params);
+		this.filterSubmitted.emit(this.params);
 	}
 
-	filterDropDownValue(control: any, controlKey: string, params: {}): {} {
-		const controlValues = Object.keys(control).filter(
-			(key: string) => control[key] && !key.includes('selectAll') && !key.includes('searchInput'),
-		);
-		if (controlValues?.length) {
-			params[controlKey] = controlValues;
+	processFilters(schema: FilterValueSchema[]): void {
+		schema.forEach((item: FilterValueSchema) => {
+			this.setupFilterValue(item.control, item.name, item.single, item.limit);
+		});
+	}
+
+	setupFilterValue(control: any, controlKey: string, single = false, limit = false): void {
+		if (single) {
+			if (control && !limit) {
+				this.params[controlKey] = control;
+			}
+		} else {
+			const controlValues = Object.keys(control).filter(
+				(key: string) => control[key] && !key.includes('selectAll') && !key.includes('searchInput'),
+			);
+			if (controlValues?.length) {
+				this.params[controlKey] = controlValues;
+			}
 		}
-		return params;
 	}
 }
