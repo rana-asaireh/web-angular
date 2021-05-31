@@ -1,17 +1,14 @@
 import { JobSeeker } from '@shared/models/applicant';
 import { TalentAcquisitionService } from '../../services/talent-acquisition.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit, Output, EventEmitter, OnChanges } from '@angular/core';
 import { CandidateSearchService } from '../services/candidate-search.service';
-import { Pagination } from '@shared/models/pagination.model';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { JobSeekers } from '@shared/models/applicant';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Tag } from '@shared/models/tag.model';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { Observable, Subject } from 'rxjs';
-import { debounceTime, map, switchMap } from 'rxjs/operators';
 import { Filters } from '@shared/models/filterAccordionSection.model';
 
 @Component({
@@ -19,15 +16,16 @@ import { Filters } from '@shared/models/filterAccordionSection.model';
 	templateUrl: './candidates-list.component.html',
 	styleUrls: ['./candidates-list.component.scss'],
 })
-export class CandidatesListComponent implements OnInit {
-	candidates!: JobSeekers;
+export class CandidatesListComponent implements OnInit, OnChanges {
+	@Input() candidates!: JobSeekers;
+	@Input() title = '';
+	@Input() hideStatus = false;
+	@Input() filters: Filters | null = null;
+	@Output() removedFromFolder = new EventEmitter();
+	@Output() pageChanged = new EventEmitter();
+	@Output() searchSubmitted = new EventEmitter();
+	@Output() filterSubmitted = new EventEmitter();
 	currency = '';
-	pagination: Pagination = getPaginationInitials();
-	searchQuery = '';
-	term = '';
-	filterFormGroupValue = '';
-	loadCandidateSubject = new Subject<any>();
-	filters: Filters | null = null;
 
 	constructor(
 		private candidateSearchService: CandidateSearchService,
@@ -36,22 +34,51 @@ export class CandidatesListComponent implements OnInit {
 		public talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
 	) {}
+	ngOnChanges(): void {}
 
 	ngOnInit(): void {
-		this.loadCandidates().subscribe(() => {});
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.currency = settings.default_currency;
 		});
-		this.loadCandidateSubject
-			.pipe(
-				debounceTime(200),
-				switchMap(() => this.loadCandidates()),
-			)
-			.subscribe(() => {});
 	}
+
+	addTags(event: any, jobseeker: JobSeeker): void {
+		const tags = this.concatenateTags(event, jobseeker);
+		this.submitTags(tags, jobseeker._id);
+	}
+
+	submitTags(tags: any, id: string): void {
+		this.candidateSearchService.submitTags(id, tags).subscribe(() => {
+			this.toastService.show('candidate_search.tags_success', {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+			this.closeModal();
+		});
+	}
+	concatenateTags($event: any, jobseeker: JobSeeker): Tag[] {
+		const tags = $event?.tags?.map((tag: any) => {
+			return {
+				name: tag.label,
+			};
+		});
+
+		const oldTags = jobseeker?.tags?.map((tag: Tag) => {
+			return {
+				name: tag.name,
+			};
+		});
+
+		const newTags = tags ? [...tags] : [];
+		return [...oldTags, ...newTags];
+	}
+
+	closeModal(): void {
+		this.modalService.dismissAll();
+	}
+
 	// TODO: enhance filters form keys
 	filter(formGroupValue: any): void {
-		this.filterFormGroupValue = formGroupValue;
 		const country = Object.keys(formGroupValue.location?.country).filter(
 			(key: string) => formGroupValue.location.country[key] && !key.includes('selectAll'),
 		);
@@ -246,12 +273,8 @@ export class CandidatesListComponent implements OnInit {
 		if (lastActiveInDays) {
 			lastActiveInDaysParam = 'last_active_in_days=' + lastActiveInDays;
 		}
-		let termParam = '';
-		if (this.term) {
-			termParam = 'term=' + this.term;
-		}
 
-		this.searchQuery = [
+		const searchQuery = [
 			countryParam,
 			cityParam,
 			yearsOfExperienceFromParam,
@@ -282,84 +305,12 @@ export class CandidatesListComponent implements OnInit {
 			profilePicParam,
 			elevatorPitchParam,
 			lastActiveInDaysParam,
-			termParam,
 			noticePeriodParam,
 			nationalNumberParam,
 			referenceIdNumberParam,
 		]
 			.filter((param: string) => param)
 			.join('&');
-		this.pagination.page = 1;
-		this.loadCandidateSubject.next();
-	}
-
-	search($event: any): void {
-		this.term = $event?.query;
-		this.pagination.page = 1;
-		if (this.filterFormGroupValue) {
-			this.filter(this.filterFormGroupValue);
-		} else {
-			this.searchQuery = `term=${$event?.query}`;
-			this.loadCandidateSubject.next();
-		}
-	}
-
-	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.loadCandidates();
-	}
-
-	loadCandidates(): Observable<any> {
-		return this.candidateSearchService.get(this.searchQuery, this.pagination.page).pipe(
-			map((result: any) => {
-				this.candidates = result.data;
-				this.filters = result.filter;
-				this.setPagination(result.data.page, result.data.totalDocs, result.data.limit);
-			}),
-		);
-	}
-
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		if (this.pagination) {
-			this.pagination.page = page;
-			this.pagination.collectionSize = collectionSize;
-			this.pagination.pageSize = pageSize;
-		} else {
-			this.pagination = getPaginationInitials();
-		}
-	}
-
-	addTags(event: any, jobseeker: JobSeeker): void {
-		const tags = this.concatenateTags(event, jobseeker);
-		this.submitTags(tags, jobseeker._id);
-	}
-
-	submitTags(tags: any, id: string): void {
-		this.candidateSearchService.submitTags(id, tags).subscribe(() => {
-			this.toastService.show('candidate_search.tags_success', {
-				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
-			});
-			this.closeModal();
-		});
-	}
-	concatenateTags($event: any, jobseeker: JobSeeker): Tag[] {
-		const tags = $event?.tags?.map((tag: any) => {
-			return {
-				name: tag.label,
-			};
-		});
-
-		const oldTags = jobseeker?.tags?.map((tag: Tag) => {
-			return {
-				name: tag.name,
-			};
-		});
-
-		const newTags = tags ? [...tags] : [];
-		return [...oldTags, ...newTags];
-	}
-	closeModal(): void {
-		this.modalService.dismissAll();
+		this.filterSubmitted.emit(searchQuery);
 	}
 }

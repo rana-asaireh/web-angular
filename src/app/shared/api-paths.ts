@@ -202,10 +202,13 @@ export const apiPaths = {
 		},
 		talentAcquisition: {
 			foldersList: `${environment.apiPath}/folders`,
+			getFolder: `${environment.apiPath}/folders/{id}`,
+			foldersJobseekers: `${environment.apiPath}/folders/{id}/jobseekers`,
 			createFolder: `${environment.apiPath}/folders`,
 			deleteFolder: `${environment.apiPath}/folders/{id}`,
 			updateFolder: `${environment.apiPath}/folders/{id}`,
 			addToFolder: `${environment.apiPath}/folders/{id}/jobseekers`,
+			removeFromFolder: `${environment.apiPath}/folders/{id}/jobseekers/{jobseekerId}`,
 			applicantsList: `${environment.apiPath}/job-applications`,
 			shortlistCandidate: `${environment.apiPath}/job-applications/{id}/shortlist`,
 			shortCandidateToJob: `${environment.apiPath}/job-applications/shortlist`,

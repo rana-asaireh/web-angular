@@ -75,8 +75,6 @@ export class EvaluationFormsListComponent implements OnInit {
 			this.pagination.page = page;
 			this.pagination.collectionSize = collectionSize;
 			this.pagination.pageSize = pageSize;
-		} else {
-			this.pagination = getPaginationInitials();
 		}
 	}
 	onEdit(id: string): void {
