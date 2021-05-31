@@ -1,0 +1,14 @@
+<div class="d-flex flex-column">
+	<div class="row">
+		<div class="col-12">
+			<hyr-candidates-list
+				(searchSubmitted)="search($event)"
+				(filterSubmitted)="filter($event)"
+				(pageChanged)="changePage($event)"
+				[filters]="filters"
+				[title]="'candidate_search.all_candidates'"
+				[candidates]="candidates"
+			></hyr-candidates-list>
+		</div>
+	</div>
+</div>

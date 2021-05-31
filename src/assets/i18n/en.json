@@ -1287,6 +1287,9 @@
 		"rejected_profile": "rejected",
 		"interview_link": "Interview link",
 		"interview_venue": "Interview Venue",
+        "remove_from_folder": "Remove from folder",
+        "confirm_remove_from_folder": "Are you sure you want to remove this candidate from the current folder ?",
+        "job_seeker_removed_from_folder": "job seeker has been removed from folder successfully",
         "waiting_to_submit": "this field should be submitted by {{userType}} first",
         "waiting_to_upload": "this file should be uploaded by {{userType}} first"
 	},

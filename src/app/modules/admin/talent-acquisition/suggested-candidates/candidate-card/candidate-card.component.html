@@ -6,6 +6,7 @@
 				[applicantData]="applicantObject"
 				[actions]="actions"
 				(tagsAdded)="tagsAdded.emit($event)"
+				(removedFromFolder)="removedFromFolder.emit()"
 			></hyr-applicant-actions-list>
 		</div>
 	</div>
@@ -53,7 +54,7 @@
 					<hyr-skill-item height="5px" [field]="field"></hyr-skill-item>
 				</div>
 			</div>
-			<div class="py-4 pl-4">
+			<div class="py-4 pl-4" *ngIf="!hideStatus">
 				<hyr-job-applicant-looking-status
 					[loginDate]="profile.last_login_date"
 				></hyr-job-applicant-looking-status>

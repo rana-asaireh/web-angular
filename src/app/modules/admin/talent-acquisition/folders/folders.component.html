@@ -22,9 +22,9 @@
 				<div class="folder-head rounded-top"></div>
 				<div class="folder rounded-right rounded-bottom"></div>
 			</div>
-			<label class="mb-0 mx-2">
+			<a class="mb-0 mx-2" [routerLink]="'./' + folder._id">
 				{{ folder.name }}
-			</label>
+			</a>
 		</div>
 		<div class="mx-3">
 			<hyr-button
