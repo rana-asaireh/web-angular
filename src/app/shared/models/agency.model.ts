@@ -25,6 +25,11 @@ export interface Agency {
 	last_sign_in_ip: string;
 }
 
+export interface AgencyStatistics {
+	profiles_uploaded: number;
+	job_application_uploaded: number;
+	jobs_assigned: number;
+}
 export interface AgencyModel extends PaginatedResponse {
 	docs: Agency[];
 }

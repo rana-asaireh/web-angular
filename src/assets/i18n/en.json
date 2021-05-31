@@ -1318,6 +1318,8 @@
 		"functional_area": "Functional Area",
 		"job_type":"Job Type",
 		"professional_information": "Professional Information",
+		"assigned_on": "Assigned on",
+		"download_cv_template": "Download CV Template",
         "all_agencies": "All Agencies",
         "add_new_agency": "Add New Agency",
         "country": "Country",

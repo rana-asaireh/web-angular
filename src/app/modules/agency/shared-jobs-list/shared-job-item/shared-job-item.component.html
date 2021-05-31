@@ -1,19 +1,21 @@
 <div class="bg-white d-flex justify-content-between align-items-center p-3 mb-2 fs-15">
 	<div class="d-flex justify-content-between align-items-center">
-		<!-- TODO: this will be loaded from BE when ready -->
 		<div class="bg-body fixed-square mr-2 d-flex justify-content-center align-items-center">
 			<span class="material-icons opacity-3"> work_outline </span>
 		</div>
 		<div>
-			<div class="font-weight-bold">UI/UX Designer</div>
-			<div>BLOOVO Middle East FZ LLC</div>
-			<div>Dubai, United Arab Emirates</div>
-			<div>Assigned on 11 Jan, 2021</div>
+			<div class="font-weight-bold text-capitalize">{{ sharedJob.job_post.basic_details.title }}</div>
+			<div class="text-capitalize">{{ sharedJob.job_post.basic_details.org_structure.name }}</div>
+			<div>
+				{{ sharedJob.job_post.extra_details.job_city.job_post }},
+				{{ sharedJob.job_post.extra_details.job_country.job_post }}
+			</div>
+			<div>{{ 'agency.assigned_on' | translate }} {{ sharedJob.created_at | date: 'd MMMM, y' }}</div>
 		</div>
 	</div>
 	<div class="d-flex justify-content-between align-items-center">
-		<div class="fixed-rectangle bg-body mr-2 d-flex flex-column justify-content-center align-items-center">
-			<div class="font-weight-bold text-black">568</div>
+		<div class="fixed-rectangle bg-body mr-3 d-flex flex-column justify-content-center align-items-center">
+			<div class="font-weight-bold text-black">{{ sharedJob.cvs_uploaded }}</div>
 			<div class="opacity-4">{{ 'agency.no_of_uploaded_cvs' | translate }}</div>
 		</div>
 
