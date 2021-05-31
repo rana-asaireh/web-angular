@@ -70,6 +70,7 @@ export class RolesListComponent implements OnInit {
 			this.pagination = getPaginationInitials();
 		}
 	}
+
 	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
 		this.loading = true;
 		this.searchQuery.name = $event.query;

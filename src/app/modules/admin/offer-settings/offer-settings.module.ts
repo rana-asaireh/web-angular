@@ -22,6 +22,16 @@ import { OfferRequisitionOrgModalComponent } from './offer-requisition/offer-req
 import { OfferRequisitionSubmitComponent } from './offer-requisition/offer-requisition-submit/offer-requisition-submit.component';
 import { OfferRequisitionSubmitFormComponent } from './offer-requisition/offer-requisition-submit/offer-requisition-submit-form/offer-requisition-submit-form.component';
 import { SalaryScaleUnitsComponent } from './salary-scale/salary-scale-structure/salary-scale-units/salary-scale-units.component';
+import { SalaryBenefitsComponent } from './salary-scale/salary-benefits/salary-benefits.component';
+import { BenefitsMainInputsComponent } from './salary-scale/salary-benefits/submit-salary-benefits/submit-salary-benefits-form/benefits-main-inputs/benefits-main-inputs.component';
+import { MainBenefitItemsFormComponent } from './salary-scale/salary-benefits/submit-salary-benefits/submit-salary-benefits-form/main-benefit-items-form/main-benefit-items-form.component';
+import { SubBenefitItemFormComponent } from './salary-scale/salary-benefits/submit-salary-benefits/submit-salary-benefits-form/main-benefit-items-form/sub-benefit-item-form/sub-benefit-item-form.component';
+import { SubmitSalaryBenefitsComponent } from './salary-scale/salary-benefits/submit-salary-benefits/submit-salary-benefits.component';
+import { SubmitSalaryBenefitsFormComponent } from './salary-scale/salary-benefits/submit-salary-benefits/submit-salary-benefits-form/submit-salary-benefits-form.component';
+import { SalaryBenefitsListComponent } from './salary-scale/salary-benefits/salary-benefits-list/salary-benefits-list.component';
+import { BenefitTypeModalComponent } from './salary-scale/salary-benefits/submit-salary-benefits/submit-salary-benefits-form/main-benefit-items-form/benefit-type-modal/benefit-type-modal.component';
+import { NgbNavModule } from '@ng-bootstrap/ng-bootstrap';
+import { MainBenefitItemFormComponent } from './salary-scale/salary-benefits/submit-salary-benefits/submit-salary-benefits-form/main-benefit-items-form/main-benefit-item-form/main-benefit-item-form.component';
 
 @NgModule({
 	declarations: [
@@ -45,7 +55,16 @@ import { SalaryScaleUnitsComponent } from './salary-scale/salary-scale-structure
 		OfferRequisitionSubmitComponent,
 		OfferRequisitionSubmitFormComponent,
 		SalaryScaleUnitsComponent,
+		SalaryBenefitsComponent,
+		BenefitsMainInputsComponent,
+		MainBenefitItemsFormComponent,
+		SubBenefitItemFormComponent,
+		SubmitSalaryBenefitsComponent,
+		SubmitSalaryBenefitsFormComponent,
+		SalaryBenefitsListComponent,
+		BenefitTypeModalComponent,
+		MainBenefitItemFormComponent,
 	],
-	imports: [CommonModule, SharedModule, OfferSettingsRoutingModule, ReactiveFormsModule],
+	imports: [CommonModule, SharedModule, OfferSettingsRoutingModule, ReactiveFormsModule, NgbNavModule],
 })
 export class OfferSettingsModule {}

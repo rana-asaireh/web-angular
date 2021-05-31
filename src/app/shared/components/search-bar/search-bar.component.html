@@ -5,6 +5,7 @@
 >
 	<!-- TODO add input class here -->
 	<hyr-form-input
+		*ngIf="!hideInputSearch"
 		class="flex-fill mr-0 mr-sm-1 mb-1 mb-lg-0"
 		[input]="query"
 		[form]="form"

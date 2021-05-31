@@ -1,0 +1,19 @@
+<div *ngIf="category?.check_list?.length" class="card">
+	<!-- Category Item -->
+	<div class="card-header">
+		<h6>{{ category.name }}</h6>
+	</div>
+	<ng-container *ngFor="let item of category.check_list; let itemsIndex = index">
+		<div class="mx-4 mt-2" [ngClass]="[itemsIndex ? 'border-top' : '']">
+			<!-- Checklist item -->
+			<hyr-checklist-item
+				[item]="item"
+				[currentStage]="currentStage"
+				[currentCategory]="category"
+				[applicationId]="applicationId"
+				[itemValue]="getChecklistItemValueById(item._id)"
+				(checklistItemUpdated)="checklistItemUpdated.emit()"
+			></hyr-checklist-item>
+		</div>
+	</ng-container>
+</div>

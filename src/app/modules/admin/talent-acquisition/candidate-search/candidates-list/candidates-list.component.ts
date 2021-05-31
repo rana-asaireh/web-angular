@@ -102,7 +102,7 @@ export class CandidatesListComponent implements OnInit, OnChanges {
 		}
 		const yearsOfExperienceTo = formGroupValue.professionalInformation?.yearsOfExperience?.to;
 		let yearsOfExperienceToParam = '';
-		if (yearsOfExperienceTo) {
+		if (yearsOfExperienceTo && !formGroupValue.professionalInformation.yearsOfExperience?.toEqualsMax) {
 			yearsOfExperienceToParam = 'years_of_experience_to=' + yearsOfExperienceTo;
 		}
 
@@ -140,7 +140,7 @@ export class CandidatesListComponent implements OnInit, OnChanges {
 		}
 		const salaryTo = formGroupValue.professionalInformation?.currentlyMonthlySalary?.to;
 		let salaryToParam = '';
-		if (salaryTo) {
+		if (salaryTo && !formGroupValue.professionalInformation.currentlyMonthlySalary?.toEqualsMax) {
 			salaryToParam = 'salary_to=' + salaryTo;
 		}
 
@@ -157,7 +157,7 @@ export class CandidatesListComponent implements OnInit, OnChanges {
 		}
 		const expectedSalaryTo = formGroupValue.professionalInformation?.expectedMonthlySalary?.to;
 		let expectedSalaryToParam = '';
-		if (expectedSalaryTo) {
+		if (expectedSalaryTo && !formGroupValue.professionalInformation.expectedMonthlySalary?.toEqualsMax) {
 			expectedSalaryToParam = 'expected_salary_to=' + expectedSalaryTo;
 		}
 
@@ -211,7 +211,7 @@ export class CandidatesListComponent implements OnInit, OnChanges {
 
 		const ageTo = formGroupValue.demographicallyInformation?.ageRange?.to;
 		let ageToParam = '';
-		if (ageTo) {
+		if (ageTo && !formGroupValue.demographicallyInformation.ageRange.toEqualsMax) {
 			ageToParam = 'age_to=' + ageTo;
 		}
 

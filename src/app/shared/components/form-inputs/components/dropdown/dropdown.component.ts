@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, OnChanges, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '../../input-base';
 
@@ -7,8 +7,8 @@ import { InputBase } from '../../input-base';
 	templateUrl: './dropdown.component.html',
 	styleUrls: ['./dropdown.component.scss'],
 })
-export class DropdownComponent implements OnInit {
-	menuModel: null;
+export class DropdownComponent implements OnInit, OnChanges {
+	menuModel: null | string = null;
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() dropdownChanged = new EventEmitter<any>();
@@ -16,8 +16,11 @@ export class DropdownComponent implements OnInit {
 	@Output() dropdownCleared = new EventEmitter<any>();
 	@Output() dropdownRemove = new EventEmitter<any>();
 	@Output() dropdownSearch = new EventEmitter<any>();
+	@Output() dropdownScrolledToEnd = new EventEmitter<any>();
+	@Output() dropdownScrolled = new EventEmitter<any>();
 	@Input() tagsList: any[] = [];
 	@Input() controlName: any;
+	@ViewChild('select') select!: any;
 
 	constructor() {
 		this.input = {
@@ -29,12 +32,23 @@ export class DropdownComponent implements OnInit {
 			validation: {},
 			type: '',
 			options: [],
-			config: {},
+			config: {
+				// pass current option to populate option item if the selected option not in first page
+				currentOption: {},
+			},
 			subLabel: '',
 		};
 	}
 
 	search(event: any): any {
+		// scroll all the way up before firing the dropdownSearch event
+
+		const scrollContainer = this.select.element.querySelector('.ng-dropdown-panel-items');
+		scrollContainer?.scrollTo({
+			left: 0,
+			top: 0,
+			behavior: 'auto',
+		});
 		this.dropdownSearch.emit({ data: event, input: this.input });
 	}
 
@@ -60,5 +74,39 @@ export class DropdownComponent implements OnInit {
 		return name;
 	}
 
-	ngOnInit(): void {}
+	scrolledToEnd(): void {
+		this.dropdownScrolledToEnd.emit({ input: this.input });
+	}
+
+	scrolled(event: any): void {
+		const scrollContainer = this.select.element.querySelector('.ng-dropdown-panel-items');
+		this.dropdownScrolled.emit({ event, input: this.input, scrollContainer });
+	}
+
+	ngOnInit(): void {
+		// init the value
+		if (this.input.value) {
+			this.menuModel = this.input.value;
+		}
+	}
+
+	ngOnChanges(changes: SimpleChanges): void {
+		// if currentOption property available in config and the current value not available in options list , then will push it
+		if (changes.input && changes.input.currentValue.config && changes.input.currentValue.config.currentOption) {
+			const selectedOptionIndex = changes.input.currentValue.options.findIndex((option: any) => {
+				return option.key === changes.input.currentValue.config.currentOption.key;
+			});
+
+			if (
+				selectedOptionIndex === -1 &&
+				this.input.options &&
+				changes.input.currentValue.config.currentOption._id !== -1 &&
+				Object.keys(changes.input.currentValue.config.currentOption).length
+			) {
+				if (changes.input.currentValue.config.currentOption.value) {
+					this.input.options.push(changes.input.currentValue.config.currentOption);
+				}
+			}
+		}
+	}
 }
