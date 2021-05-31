@@ -57,8 +57,6 @@ export class InternalBenchmarkingTableComponent implements OnInit, OnChanges {
 			this.pagination.page = page;
 			this.pagination.collectionSize = collectionSize;
 			this.pagination.pageSize = pageSize;
-		} else {
-			this.pagination = getPaginationInitials();
 		}
 	}
 

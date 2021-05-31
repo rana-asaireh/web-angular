@@ -75,8 +75,6 @@ export class EvaluationFormsListComponent implements OnInit {
 			this.pagination.page = page;
 			this.pagination.collectionSize = collectionSize;
 			this.pagination.pageSize = pageSize;
-		} else {
-			this.pagination = getPaginationInitials();
 		}
 	}
 	onEdit(id: string): void {
@@ -103,6 +101,7 @@ export class EvaluationFormsListComponent implements OnInit {
 			this.loading = false;
 		});
 	}
+
 	deleteModal(form: EvaluationForm): void {
 		const name = form.name;
 		const modal = this.modalService.open(ModalComponent, { centered: true });

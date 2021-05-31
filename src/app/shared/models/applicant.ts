@@ -53,6 +53,7 @@ export interface JobSeeker {
 	first_name: string;
 	middle_name: string;
 	last_name: string;
+	full_name: string;
 	email: string;
 	cvs: any[];
 	skills: ProfileSkill[];
@@ -75,6 +76,7 @@ export interface JobSeeker {
 	reset_password_token: string;
 	job_seeker_sequential_id: number;
 	ratings: any[];
+	current_folder?: string;
 }
 
 export interface DocumentDetailRequested {

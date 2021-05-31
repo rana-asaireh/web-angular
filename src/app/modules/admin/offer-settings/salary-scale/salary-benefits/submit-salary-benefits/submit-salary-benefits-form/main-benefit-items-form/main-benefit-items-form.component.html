@@ -1,0 +1,63 @@
+<div class="mt-4">
+	<div class="d-flex justify-content-between align-items-center pb-3 border-bottom">
+		<h6 class="fs-16 mb-0">
+			{{ 'settings.offer_settings.add_benefits_list' | translate }}
+		</h6>
+		<hyr-button
+			icon="add"
+			classes="btn-outline-primary btn-sm p-1 mx-2 font-weight-bold fs-32"
+			type="button"
+			(clicked)="showSelectBenefitType()"
+		>
+		</hyr-button>
+	</div>
+
+	<ul ngbNav #nav="ngbNav" [(activeId)]="activeTab" class="nav-tabs mb-4 border-bottom">
+		<li
+			ngbNavItem
+			[domId]="SALARY_BENEFITS_TYPES[benefitTypeTab]"
+			*ngFor="let benefitTypeTab of benefitTypesArray"
+			(click)="getBenefitsList(SALARY_BENEFITS_TYPES[benefitTypeTab])"
+		>
+			<a ngbNavLink>{{ 'settings.offer_settings.' + SALARY_BENEFITS_TYPES[benefitTypeTab] | translate }}</a>
+
+			<ng-template ngbNavContent>
+				<div
+					*ngFor="
+						let benefit of benefitsToShow[SALARY_BENEFITS_TYPES[benefitTypeTab]];
+						let last = last;
+						let index = index
+					"
+				>
+					<h5 class="text-warning fs-16 my-3" *ngIf="showPercentageTotalWarningMessage && index === 0">
+						{{ 'settings.offer_settings.total_main_percentage_should_equal_100' | translate }}
+					</h5>
+
+					<hyr-main-benefit-item-form
+						[mainBenefits]="mainBenefits"
+						[mainBenefitFormGroup]="benefitsToShowFormGroup(index, SALARY_BENEFITS_TYPES[benefitTypeTab])"
+						(percentageUpdated)="percentageUpdated()"
+						(removeMainBenefit)="removeMainBenefit($event, benefitTypeTab)"
+						(showSelectBenefitType)="showSelectBenefitType()"
+						[name]="name"
+						[amount]="amount"
+						[percentage]="percentage"
+						[index]="index"
+						class="row w-100 mb-3 pb-3 border-bottom"
+					></hyr-main-benefit-item-form>
+				</div>
+			</ng-template>
+		</li>
+	</ul>
+	<div [ngbNavOutlet]="nav"></div>
+	<div
+		class="d-flex justify-content-center align-items-center my-5"
+		*ngIf="!formGroup.get('mainBenefits')?.value?.length"
+	>
+		<hyr-box-card
+			icon="add"
+			label="settings.offer_settings.add_new_benefit"
+			(click)="showSelectBenefitType()"
+		></hyr-box-card>
+	</div>
+</div>
