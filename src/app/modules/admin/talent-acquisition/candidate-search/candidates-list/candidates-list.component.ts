@@ -1,3 +1,4 @@
+import { ProccessFiltersService } from './proccess-filters.service';
 import { JobSeeker } from '@shared/models/applicant';
 import { TalentAcquisitionService } from '../../services/talent-acquisition.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -9,7 +10,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Tag } from '@shared/models/tag.model';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { Filters, FilterValueSchema } from '@shared/models/filterAccordionSection.model';
+import { Filters } from '@shared/models/filterAccordionSection.model';
 
 @Component({
 	selector: 'hyr-candidates-list',
@@ -28,7 +29,6 @@ export class CandidatesListComponent implements OnInit, OnChanges {
 	@Output() searchReset = new EventEmitter();
 
 	currency = '';
-	params = {};
 
 	constructor(
 		private candidateSearchService: CandidateSearchService,
@@ -36,6 +36,7 @@ export class CandidatesListComponent implements OnInit, OnChanges {
 		public modalService: NgbModal,
 		public talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
+		private proccessFilterService: ProccessFiltersService,
 	) {}
 	ngOnChanges(): void {}
 
@@ -81,7 +82,6 @@ export class CandidatesListComponent implements OnInit, OnChanges {
 	}
 
 	filter(formGroupValue: any): void {
-		this.params = {};
 		const filterSchema = [
 			{
 				name: 'country',
@@ -240,29 +240,6 @@ export class CandidatesListComponent implements OnInit, OnChanges {
 			},
 		];
 
-		this.processFilters(filterSchema);
-
-		this.filterSubmitted.emit(this.params);
-	}
-
-	processFilters(schema: FilterValueSchema[]): void {
-		schema.forEach((item: FilterValueSchema) => {
-			this.setupFilterValue(item.control, item.name, item.single, item.limit);
-		});
-	}
-
-	setupFilterValue(control: any, controlKey: string, single = false, limit = false): void {
-		if (single) {
-			if (control && !limit) {
-				this.params[controlKey] = control;
-			}
-		} else {
-			const controlValues = Object.keys(control).filter(
-				(key: string) => control[key] && !key.includes('selectAll') && !key.includes('searchInput'),
-			);
-			if (controlValues?.length) {
-				this.params[controlKey] = controlValues;
-			}
-		}
+		this.filterSubmitted.emit(this.proccessFilterService.proccess(filterSchema));
 	}
 }
