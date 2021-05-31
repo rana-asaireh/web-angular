@@ -339,7 +339,7 @@ export class LeftNavService {
 				children: [],
 				link: '/admin/agency/list',
 				userType: USER_TYPES.ADMIN,
-				// TODO :: give it agency show permession
+				// TODO: :: give it agency show permession
 				hasPermission: true,
 			},
 			{

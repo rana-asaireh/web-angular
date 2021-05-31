@@ -141,7 +141,7 @@ export class AddAgencyModalComponent implements OnInit {
 		}
 
 		this.initializeForm();
-
+		// TODO: no need for this after fixing phone issue
 		setTimeout(() => {
 			this.formGroup.patchValue({ phone_number: this.agency.phone_number });
 		});
