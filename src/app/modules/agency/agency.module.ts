@@ -11,6 +11,7 @@ import { AddAgencyModalComponent } from './add-agency-modal/add-agency-modal.com
 import { SharedJobsListComponent } from './shared-jobs-list/shared-jobs-list.component';
 import { SharedApplicationsListComponent } from './shared-applications-list/shared-applications-list.component';
 import { SharedJobItemComponent } from './shared-jobs-list/shared-job-item/shared-job-item.component';
+import { ShareToAgencyModalComponent } from './share-to-agency-modal/share-to-agency-modal.component';
 
 @NgModule({
 	declarations: [
@@ -21,6 +22,7 @@ import { SharedJobItemComponent } from './shared-jobs-list/shared-job-item/share
 		SharedApplicationsListComponent,
 		AddAgencyModalComponent,
 		SharedJobItemComponent,
+		ShareToAgencyModalComponent,
 	],
 	imports: [CommonModule, AgencyRoutingModule, NgbModule, SharedModule, ReactiveFormsModule],
 })

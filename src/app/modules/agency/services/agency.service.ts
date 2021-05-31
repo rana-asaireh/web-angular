@@ -12,7 +12,7 @@ export class AgencyService {
 
 	constructor(private http: HttpClient) {}
 
-	getAgenciesList(page: number = 1, filters: string = '', status: string): Observable<any> {
+	getAgenciesList(page: number = 1, filters: string = '', status: string = ''): Observable<any> {
 		console.log(filters);
 		return this.http.get(`${apiPaths.agency.getAll}?page=${page}&${filters}&status=${status}&sort=_id:-1`).pipe(
 			map((data: any) => {
@@ -47,18 +47,39 @@ export class AgencyService {
 			);
 	}
 
+	shareJobToAgency(jobId: string, body: any): Observable<any> {
+		return this.http
+			.post(`${apiPaths.agency.shareJobToAgency.replace('{job_id}', jobId)}`, {
+				agencies: body,
+			})
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	shareApplicationToAgency(applicationId: string, body: any): Observable<any> {
+		return this.http
+			.post(`${apiPaths.agency.shareApplicationToAgency.replace('{application_id}', applicationId)}`, body)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
 	// fill options list of drop down
-	fillDropDownOption(listArray: any): Promise<any> {
+	fillDropDownOption(listArray: any): any {
 		this.optionsList = [];
-		return new Promise(resolve => {
-			listArray.map((item: any, index: number) => {
-				this.optionsList.push({
-					id: index,
-					key: item._id,
-					value: item.job_seeker || item.name,
-				});
-				resolve(this.optionsList);
+		listArray.map((item: any, index: number) => {
+			this.optionsList.push({
+				id: index,
+				key: item._id,
+				value: item.job_seeker || item.name,
 			});
 		});
+
+		return this.optionsList;
 	}
 }

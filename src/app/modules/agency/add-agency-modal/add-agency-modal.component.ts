@@ -8,7 +8,7 @@ import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { CountriesAndCitiesService } from '../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { AgencyService } from '../agency.service';
+import { AgencyService } from '../services/agency.service';
 import { Agency } from '@shared/models/agency.model';
 
 @Component({
@@ -151,7 +151,7 @@ export class AddAgencyModalComponent implements OnInit {
 		this.countriesAndCitiesService
 			.getCountriesList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {
-				this.fillDropDownOptions(data.docs, 'country');
+				this.country.options = this.agencyService.fillDropDownOption(data.docs);
 			});
 	}
 
@@ -178,13 +178,7 @@ export class AddAgencyModalComponent implements OnInit {
 				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 			)
 			.subscribe((data: any) => {
-				this.fillDropDownOptions(data.docs, 'city');
+				this.city.options = this.agencyService.fillDropDownOption(data.docs);
 			});
-	}
-
-	fillDropDownOptions(list: any, dropDown: string): void {
-		this.agencyService.fillDropDownOption(list).then((arrayList: any) => {
-			this[dropDown].options = arrayList;
-		});
 	}
 }

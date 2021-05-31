@@ -28,6 +28,13 @@ export class JobPostListService {
 		{ key: JOB_POST_ITEM_ACTIONS.DELETE_JOB, roles: [FIXED_ROLES.hiring_manager.key] },
 		{ key: JOB_POST_ITEM_ACTIONS.MODIFY_JOB, roles: [FIXED_ROLES.hiring_manager.key] },
 		{
+			key: JOB_POST_ITEM_ACTIONS.SHARE_TO_AGENCY,
+			label: 'man_power_plan.share_to_agency',
+			roles: [FIXED_ROLES.recruiter.key],
+			confirmationLabel: 'man_power_plan.share_to_agency',
+			icon: 'ios_share',
+		},
+		{
 			key: JOB_POST_ITEM_ACTIONS.DETAILS,
 			label: 'man_power_plan.details',
 			roles: [FIXED_ROLES.hiring_manager.key],
@@ -179,7 +186,9 @@ export class JobPostListService {
 	}
 
 	filterActionsBasedOnJobPostStatus(status: string): any[] {
+		console.log(status);
 		const actionsBasedOnRole = this.getActionsBasedOnRole();
+		console.log(actionsBasedOnRole);
 		if (status === 'Requested - Pending') {
 			// cancel, put on hold, details
 			return actionsBasedOnRole.filter(action => {
@@ -222,7 +231,8 @@ export class JobPostListService {
 					action.key === 'close_job' ||
 					action.key === 'cancel_job' ||
 					action.key === 'put_on_hold' ||
-					action.key === 'details'
+					action.key === 'details' ||
+					action.key === 'share_to_agency'
 				);
 			});
 		} else if (status === 'Published - Expired') {

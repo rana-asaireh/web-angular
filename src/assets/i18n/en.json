@@ -945,6 +945,7 @@
 		"add_vacancy": "Add Vacancy",
 		"publish_job_post_confirmation_title": "Publish Job Post",
 		"publish_job_post_confirmation_body": "Are you sure you want to publish this job post?",
+        "share_to_agency": "Share to Agency",
 		"interviews": "Interviews",
 		"create_successful": "Job created successfully",
 		"start_expiry_dates_validation": "Job start date must be less then job expiry date",
@@ -1283,7 +1284,8 @@
 		"rejected_profile": "rejected",
 		"interview_link": "Interview link",
 		"interview_venue": "Interview Venue",
-		"grade_ratio": "Grade Ratio"
+		"grade_ratio": "Grade Ratio",
+        "share_to_agency": "Share to Agency"
 	},
 	"candidate_search": {
 		"all_candidates": "All candidates",
@@ -1328,6 +1330,9 @@
         "agency_restored_successfully": "Agency restored successfully",
         "agency_added_successfully": "Agency added successfully",
         "agency_removed_successfully": "Agency removed successfully",
-        "agency_updated_successfully": "Agency Updated Successfully"
+        "agency_updated_successfully": "Agency Updated Successfully",
+        "agencies": "Agencies",
+        "share_to_agency": "Share To Agency",
+        "job_shared_successfully": "Job Shared Successfully"
     }
 }

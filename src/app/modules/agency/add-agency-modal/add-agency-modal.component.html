@@ -45,6 +45,6 @@
 		(clicked)="activeModal.close({ value: formGroup.value, action: action })"
 		type="button"
 		classes="btn-primary"
-		label="others.add"
+		[label]="action === 'create' ? 'others.add' : 'others.update'"
 	></hyr-button>
 </div>

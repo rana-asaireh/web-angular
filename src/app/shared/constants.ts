@@ -332,6 +332,7 @@ export const JOB_POST_ITEM_ACTIONS = {
 	PUBLISH_JOB: 'publish_job',
 	APPROVE_JOB: 'approve_job',
 	REJECT_JOB: 'reject_job',
+	SHARE_TO_AGENCY: 'share_to_agency',
 };
 
 export const SEARCH_BAR_FILTER_OPTIONS = [

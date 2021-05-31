@@ -14,7 +14,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { AddAgencyModalComponent } from '../add-agency-modal/add-agency-modal.component';
-import { AgencyService } from '../agency.service';
+import { AgencyService } from '../services/agency.service';
 import { Agency, AgencyModel } from '@shared/models/agency.model';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ToastService } from '@shared/services/toast/toast.service';

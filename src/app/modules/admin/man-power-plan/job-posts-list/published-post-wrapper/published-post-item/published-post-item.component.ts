@@ -10,7 +10,10 @@ import { Datepicker } from '@shared/components/form-inputs/components/datepicker
 import { formatDate } from '@angular/common';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
-import { JOB_POST_ITEM_ACTIONS } from '@shared/constants';
+import { JOB_POST_ITEM_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { ShareToAgencyModalComponent } from '../../../../../agency/share-to-agency-modal/share-to-agency-modal.component';
+import { AgencyService } from '../../../../../agency/services/agency.service';
+import { ToastService } from '@shared/services/toast/toast.service';
 
 @Component({
 	selector: 'hyr-published-post-item',
@@ -24,6 +27,7 @@ export class PublishedPostItemComponent implements OnInit {
 	@ViewChild('expiryDateModal') expiryDateModal: any;
 	status = '';
 	jobPostModalReference: NgbModalRef | null = null;
+	shareToAgencyModalReference: NgbModalRef | null = null;
 	id = '';
 	actions: any[] = [];
 	expiryDateForm: FormGroup = new FormGroup({});
@@ -36,6 +40,8 @@ export class PublishedPostItemComponent implements OnInit {
 		private route: ActivatedRoute,
 		private router: Router,
 		private translate: TranslateService,
+		private agencyService: AgencyService,
+		private toastService: ToastService,
 	) {}
 
 	ngOnInit(): void {
@@ -46,6 +52,7 @@ export class PublishedPostItemComponent implements OnInit {
 	init(): void {
 		this.getStatus();
 		this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(this.status);
+		console.log(this.actions);
 	}
 
 	getStatus(): void {
@@ -99,6 +106,19 @@ export class PublishedPostItemComponent implements OnInit {
 		);
 	}
 
+	shareToAgency(): void {
+		this.shareToAgencyModalReference = this.modalService.open(ShareToAgencyModalComponent, { centered: true });
+
+		this.shareToAgencyModalReference.result.then((data: any) => {
+			this.agencyService.shareJobToAgency(this.id, data.agencies).subscribe(() => {
+				this.toastService.show(this.translate.instant('agency.job_shared_successfully'), {
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+			});
+		});
+	}
+
 	makeModalFullWidth(): void {
 		// i have to do so, there is no way to change modal size after creating it
 		const modalWindowElement = document.querySelector('.jop-post-modal')?.querySelector("[role='document']");
@@ -131,6 +151,8 @@ export class PublishedPostItemComponent implements OnInit {
 			this.openExpiryDateModal(action);
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.MODIFY_JOB) {
 			this.openJobPostSubmit();
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.SHARE_TO_AGENCY) {
+			this.shareToAgency();
 		} else {
 			this.openConfirmation(action);
 		}
