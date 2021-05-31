@@ -331,4 +331,12 @@ export const apiPaths = {
 		apply: `${environment.apiPath}/candidate-search/apply`,
 	},
 	timezones: `${environment.apiPath}/timezones`,
+	agency: {
+		sharedJobs: `${environment.apiPath}/agencies/shared-jobs`,
+		statistics: `${environment.apiPath}/agencies/statistics`,
+		getAll: `${environment.apiPath}/agencies`,
+		add: `${environment.apiPath}/agencies`,
+		update: `${environment.apiPath}/agencies/{id}`,
+		delete: `${environment.apiPath}/agencies/{id}`,
+	},
 };

@@ -1,7 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
-import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
+import { DROPDOWN_VALUES_SECTION_TYPES, getPaginationInitials } from '@shared/constants';
+import { AgencySharedJobsGetModel } from '@shared/models/agency-shared-jobs.model';
 import { List } from '@shared/models/dropdown-values.model';
 import {
 	FilterAccordionSection,
@@ -9,11 +10,13 @@ import {
 	FilterAccordionSectionChild,
 } from '@shared/models/filterAccordionSection.model';
 import { FunctionalAreasList } from '@shared/models/functional-areas.model';
+import { Pagination } from '@shared/models/pagination.model';
 import { SectorsList } from '@shared/models/sectors.model';
 import { combineLatest, Observable } from 'rxjs';
 import { FunctionalAreasService } from '../../admin/dropdown-values/functional-area/functional-areas.service';
 import { JobTypesService } from '../../admin/dropdown-values/job-types/job-types.service';
 import { SectorsService } from '../../admin/dropdown-values/sectors/sectors.service';
+import { AgencyService } from '../service/agency.service';
 
 @Component({
 	selector: 'hyr-shared-jobs-list',
@@ -21,16 +24,23 @@ import { SectorsService } from '../../admin/dropdown-values/sectors/sectors.serv
 	styleUrls: ['./shared-jobs-list.component.scss'],
 })
 export class SharedJobsListComponent implements OnInit {
+	filterSections: FilterAccordionSection[] = [];
+	sharedJobsList!: AgencySharedJobsGetModel;
+	pagination: Pagination = getPaginationInitials();
+	noResultsFound = false;
+	params: { name: string; value: string }[] = [];
+
 	constructor(
 		private translateService: TranslateService,
 		private sectorsService: SectorsService,
 		private functionalAreasService: FunctionalAreasService,
 		private jobTypesService: JobTypesService,
+		private agencyService: AgencyService,
 	) {}
-	filterSections: FilterAccordionSection[] = [];
 
 	ngOnInit(): void {
 		this.fillFilterSections();
+		this.loadSharedJobs(1, []);
 	}
 
 	fillFilterSections(): void {
@@ -43,7 +53,7 @@ export class SharedJobsListComponent implements OnInit {
 						title: this.translateService.instant('agency.professional_information'),
 						children: [
 							new Dropdown({
-								key: 'sectors',
+								key: 'sector',
 								label: 'agency.sector',
 								value: '',
 								config: {
@@ -54,7 +64,7 @@ export class SharedJobsListComponent implements OnInit {
 								options: this.getDropdownOptions(sectorsList),
 							}),
 							new Dropdown({
-								key: 'functionalAreas',
+								key: 'functional_area',
 								label: 'agency.functional_area',
 								value: '',
 								config: {
@@ -65,7 +75,7 @@ export class SharedJobsListComponent implements OnInit {
 								options: this.getDropdownOptions(functionalAreasList),
 							}),
 							new Dropdown({
-								key: 'jobTypes',
+								key: 'job_type',
 								label: 'agency.job_type',
 								value: '',
 								config: {
@@ -102,7 +112,7 @@ export class SharedJobsListComponent implements OnInit {
 	loadFunctionalArea(term?: string): Observable<FunctionalAreasList> {
 		return this.functionalAreasService.getFunctionalAreasList(
 			{ name: term },
-			DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 		);
 	}
 
@@ -115,20 +125,28 @@ export class SharedJobsListComponent implements OnInit {
 	}
 
 	filterFormSubmitted(formGroupValue: any): void {
-		// TODO: call filter APIs
-		console.log(formGroupValue);
+		this.params = [];
+		if (formGroupValue.query) {
+			this.params.push({ name: 'keyword', value: formGroupValue.query });
+		}
+		Object.keys(formGroupValue.professionalInformation).forEach(key => {
+			if (formGroupValue.professionalInformation[key]) {
+				this.params.push({ name: key, value: formGroupValue.professionalInformation[key] });
+			}
+		});
+		this.loadSharedJobs(1, this.params);
 	}
 
 	dropDownSearch(event: any): void {
 		let loadOptionsCall: any = null;
 		switch (event.event.input.key) {
-			case 'sectors':
+			case 'sector':
 				loadOptionsCall = this.loadSectors(event.event.data.term);
 				break;
-			case 'functionalAreas':
+			case 'functional_area':
 				loadOptionsCall = this.loadFunctionalArea(event.event.data.term);
 				break;
-			case 'jobTypes':
+			case 'job_type':
 				loadOptionsCall = this.loadJobTypes(event.event.data.term);
 				break;
 			default:
@@ -154,5 +172,24 @@ export class SharedJobsListComponent implements OnInit {
 			);
 		}
 		return null;
+	}
+
+	loadSharedJobs(page: number, params: { name: string; value: string }[]): void {
+		this.agencyService.getSharedJobs({ page, params }).subscribe(data => {
+			this.sharedJobsList = data;
+			this.noResultsFound = !data.docs.length;
+			this.setPagination(data.page || 1, data.totalDocs || 1, data.limit || 1);
+		});
+	}
+
+	setPagination(page: number, collectionSize: number, pageSize: number): void {
+		this.pagination.page = page;
+		this.pagination.collectionSize = collectionSize;
+		this.pagination.pageSize = pageSize;
+	}
+
+	changePage(event: any): void {
+		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+		this.loadSharedJobs(this.pagination.page, this.params);
 	}
 }
