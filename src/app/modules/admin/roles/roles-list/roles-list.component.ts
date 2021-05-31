@@ -66,10 +66,9 @@ export class RolesListComponent implements OnInit {
 			this.pagination.page = page;
 			this.pagination.collectionSize = collectionSize;
 			this.pagination.pageSize = pageSize;
-		} else {
-			this.pagination = getPaginationInitials();
 		}
 	}
+
 	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
 		this.loading = true;
 		this.searchQuery.name = $event.query;

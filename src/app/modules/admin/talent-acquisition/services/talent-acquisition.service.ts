@@ -10,6 +10,7 @@ import { APPLICATION_STAGES } from '@shared/constants';
 import { SharedApplicationsList } from '@shared/models/shared-application.model';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
 import { Stage } from '@shared/models/stages.model';
+import { Folder, FolderJobseekers } from '@shared/models/folder.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -180,6 +181,24 @@ export class TalentAcquisitionService {
 		});
 	}
 
+	getJobseekersInFolder(id: string = '', options: any = {}): Observable<FolderJobseekers> {
+		return this.http
+			.get(`${apiPaths.admin.talentAcquisition.foldersJobseekers.replace('{id}', id)}`, { params: options })
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	getFolderData(id: string = ''): Observable<Folder> {
+		return this.http.get(`${apiPaths.admin.talentAcquisition.getFolder.replace('{id}', id)}`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
 	getFolders(options: any = {}): Observable<any> {
 		return this.http
 			.get(
@@ -221,6 +240,20 @@ export class TalentAcquisitionService {
 	addJobseekerToFolder(folderId: string, jobseekers: string[]): Observable<any> {
 		return this.http
 			.put(apiPaths.admin.talentAcquisition.addToFolder.replace('{id}', folderId), { jobseekers })
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	removeJobseekerFromFolder(folderId: string, jobseekers: string): Observable<any> {
+		return this.http
+			.delete(
+				apiPaths.admin.talentAcquisition.removeFromFolder
+					.replace('{id}', folderId)
+					.replace('{jobseekerId}', jobseekers),
+			)
 			.pipe(
 				map((data: any) => {
 					return data;
