@@ -10,17 +10,22 @@
 		</div>
 	</div>
 	<div class="row">
-		<div
-			class="my-3"
-			[ngClass]="{ 'col-4': isAgency, 'col-6': !isAgency }"
-			*ngFor="let fileUploadInput of fileUploadInputs"
-		>
+		<div class="col-5 my-3" *ngFor="let fileUploadInput of fileUploadInputs">
 			<hyr-form-input
 				[form]="form"
 				[input]="fileUploadInput"
 				(fileUpdated)="fileUploaded(fileUploadInput)"
 				(fileRemoved)="fileRemoved(fileUploadInput)"
 			></hyr-form-input>
+		</div>
+		<div class="col-2 d-flex justify-content-center align-items-center">
+			<hyr-button
+				type="button"
+				label="agency.add_certificates"
+				classes="btn-primary fs-16"
+				[font]="'fs-16'"
+				(clicked)="openCertificatesModal()"
+			></hyr-button>
 		</div>
 	</div>
 </form>

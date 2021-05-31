@@ -34,7 +34,7 @@ export class DatepickerComponent implements OnInit {
 		};
 	}
 	ngOnInit(): void {
-		if (this.defaultEmpty) {
+		if (this.defaultEmpty || (this.input.config && this.input.config.defaultEmpty)) {
 			this.dateModel = null;
 		}
 	}

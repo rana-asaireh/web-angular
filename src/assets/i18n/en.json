@@ -1334,7 +1334,7 @@
 		"email_id": "Email ID",
 		"visa_status": "Visa Status",
 		"visa_category": "Visa Category",
-		"visa_expiry_date": "Visa Expiry Date",
+		"visa_expiry_date_if_any": "Visa Expiry Date (If Any)",
 		"profile_picture": "Profile Picture",
 		"assigned_on": "Assigned on",
 		"download_cv_template": "Download CV Template",
@@ -1342,6 +1342,7 @@
 		"years_of_experience": "Years Of Experience",
 		"gender": "Gender",
 		"file_upload_not_complete": "File upload is not done yet",
-		"add_a_certificate": "Add A Certificate"
+		"add_certificates": "Add Certificates",
+		"cv_uploaded_successfully": "CV uploaded successfully"
 	}
 }

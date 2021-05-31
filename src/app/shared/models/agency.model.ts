@@ -31,6 +31,9 @@ export interface AgencyStatistics {
 }
 export interface Certificate {
 	certificate: string;
+	start_date: Date;
+	end_date: Date;
+	institute_name: string;
 }
 export interface Cv {
 	file: string;
@@ -49,10 +52,10 @@ export interface CandidateData {
 	last_month_salary: number;
 	expected_monthly_salary: number;
 	availability: string;
-	phone_number: string;
+	mobile_number: string;
 	email: string;
 	visa_status: string;
-	visa_expiry_data: string;
+	visa_expiry_date?: string;
 	profile_picture: string;
 	cvs: Cv[];
 	job_title: string;

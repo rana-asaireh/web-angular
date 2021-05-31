@@ -1,5 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -9,11 +10,13 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
+import { Certificate } from '@shared/models/agency.model';
 import { CountriesAndCitiesService } from 'src/app/modules/admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { GendersService } from 'src/app/modules/admin/dropdown-values/genders/genders.service';
 import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.service';
 import { SectorsService } from 'src/app/modules/admin/dropdown-values/sectors/sectors.service';
 import { VisaStatusesService } from 'src/app/modules/admin/dropdown-values/visa-status/visa-statuses.service';
+import { CertificatesModalComponent } from 'src/app/modules/job-seeker/profile/profile-components/certificates/certificates-modal/certificates-modal.component';
 
 @Component({
 	selector: 'hyr-upload-cv-submit-form',
@@ -22,6 +25,7 @@ import { VisaStatusesService } from 'src/app/modules/admin/dropdown-values/visa-
 })
 export class UploadCvSubmitFormComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
+	@Input() filesUploaded!: { profilePictureUploaded: boolean; cvUploaded: boolean };
 	@Input() isAgency = true;
 	schemas: InputBase<string>[] = [
 		new TextBox({
@@ -143,7 +147,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			validation: { required: true },
 		}),
 		new PhoneInput({
-			key: 'phone_number',
+			key: 'mobile_number',
 			type: 'phone-input',
 			label: 'agency.phone',
 			value: '',
@@ -163,28 +167,13 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			validation: { required: true },
 		}),
 		new Datepicker({
-			key: 'visa_expiry_data',
-			label: 'agency.visa_expiry_date',
+			key: 'visa_expiry_date',
+			label: 'agency.visa_expiry_date_if_any',
 			placeholder: '',
-			validation: { required: true },
+			config: { defaultEmpty: true },
 		}),
 	];
 	fileUploadInputs: FileUpload[] = [
-		new FileUpload({
-			key: 'certification',
-			label: 'agency.add_a_certificate',
-			value: '',
-			config: {
-				hideTopLabel: true,
-				accept: '.pdf',
-				icon: 'upload_file',
-				classes: 'text-primary fs-40',
-				mainHint: 'agency.certification',
-				subHint: 'job_seeker.maximum_upload_3_mb',
-				fileMaxSize: 3,
-				multiple: true,
-			},
-		}),
 		new FileUpload({
 			key: 'profile_picture',
 			label: '',
@@ -217,7 +206,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 		}),
 	];
 	selectedCountry = '';
-	@Input() filesUploaded!: { profilePictureUploaded: boolean; cvUploaded: boolean };
+	certificates: Certificate[] = [];
 
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
@@ -226,6 +215,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 		private visaStatusesService: VisaStatusesService,
 		private sectorService: SectorsService,
 		private genderService: GendersService,
+		public modalService: NgbModal,
 	) {}
 
 	ngOnInit(): void {
@@ -356,8 +346,6 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			this.filesUploaded.profilePictureUploaded = true;
 		} else if (fileUploadInput.key === 'cv') {
 			this.filesUploaded.cvUploaded = true;
-		} else if (fileUploadInput.key === 'certification') {
-			console.log(this.form.value);
 		}
 	}
 
@@ -366,8 +354,26 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			this.filesUploaded.profilePictureUploaded = false;
 		} else if (fileUploadInput.key === 'cv') {
 			this.filesUploaded.cvUploaded = false;
-		} else if (fileUploadInput.key === 'certification') {
-			console.log(this.form.value);
 		}
+	}
+
+	openCertificatesModal(): void {
+		const modal = this.modalService.open(CertificatesModalComponent, {
+			ariaLabelledBy: 'modal-basic-title',
+			centered: true,
+			scrollable: true,
+			size: 'xl',
+			animation: true,
+			windowClass: 'modal-dialog-scrollable w-100 text-capitalize',
+		});
+		modal.componentInstance.submitCertificates = false;
+		modal.componentInstance.sectionData = { value: this.certificates };
+		modal.result.then(
+			certificates => {
+				this.certificates = certificates;
+				this.form.value.certificates = this.certificates;
+			},
+			() => {},
+		);
 	}
 }

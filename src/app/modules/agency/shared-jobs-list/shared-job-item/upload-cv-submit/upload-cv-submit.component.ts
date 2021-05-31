@@ -53,26 +53,27 @@ export class UploadCvSubmitComponent implements OnInit {
 			return;
 		}
 		if (this.form.valid) {
-			console.log(this.form.value);
 			const candidateData: CandidateData = {
 				first_name: this.form.value.first_name,
 				last_name: this.form.value.last_name,
 				date_of_birth: yearMonthDay(this.form.value.date_of_birth),
 				nationality: this.form.value.nationality,
 				highest_education: this.form.value.highest_education,
-				certificates: [{ certificate: this.form.value.certification }], /////////////////////////
+				certificates: this.form.value.certificates,
 				current_country_of_residence: this.form.value.current_country_of_residence,
 				current_city_of_residence: this.form.value.current_city_of_residence,
 				years_of_experience: this.form.value.years_of_experience,
 				last_month_salary: this.form.value.last_month_salary,
 				expected_monthly_salary: this.form.value.expected_monthly_salary,
 				availability: yearMonthDay(this.form.value.availability),
-				phone_number: this.form.value.phone_number,
+				mobile_number: this.form.value.mobile_number,
 				email: this.form.value.email,
 				visa_status: this.form.value.visa_status,
-				visa_expiry_data: yearMonthDay(this.form.value.visa_expiry_data),
+				...(this.form.value.visa_expiry_date && {
+					visa_expiry_date: yearMonthDay(this.form.value.visa_expiry_date),
+				}),
 				profile_picture: this.form.value.profile_picture,
-				cvs: [{ file: this.form.value.cv, default: true }], ///////////////////////////
+				cvs: [{ file: this.form.value.cv, default: true }],
 				job_title: this.form.value.job_title,
 				sector_experience: this.form.value.sector_experience,
 				gender: this.form.value.gender,
@@ -83,7 +84,6 @@ export class UploadCvSubmitComponent implements OnInit {
 			}
 			candidateData.job_post = this.jobPostId;
 			this.uploadCV(candidateData);
-			// this.location.back();
 		}
 	}
 
@@ -96,8 +96,12 @@ export class UploadCvSubmitComponent implements OnInit {
 	}
 
 	uploadCV(candidateData: CandidateData): void {
-		this.agencyService.applyToJob(candidateData).subscribe(data => {
-			console.log(data);
+		this.agencyService.applyToJob(candidateData).subscribe(() => {
+			this.toastService.show(this.translateService.instant('agency.cv_uploaded_successfully'), {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+			this.location.back();
 		});
 	}
 }
