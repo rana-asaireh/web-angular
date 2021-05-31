@@ -28,7 +28,7 @@
 		</div>
 		<div class="col-12 col-md-9" *ngIf="candidates?.docs?.length">
 			<hyr-candidate-card
-				*ngFor="let candidate of candidates.docs"
+				*ngFor="let candidate of candidates?.docs"
 				[profile]="candidate"
 				[currency]="currency"
 				[hideStatus]="hideStatus"
@@ -36,10 +36,10 @@
 				(removedFromFolder)="removedFromFolder.emit()"
 			></hyr-candidate-card>
 			<hyr-pagination
-				*ngIf="candidates && candidates.totalPages > 1"
-				[page]="candidates.page"
-				[collectionSize]="candidates.totalDocs"
-				[pageSize]="candidates.limit"
+				*ngIf="candidates && candidates.totalPages && candidates.totalPages > 1"
+				[page]="candidates?.page || 1"
+				[collectionSize]="candidates?.totalDocs || 1"
+				[pageSize]="candidates?.limit || 1"
 				class="d-flex align-items-end justify-content-end flex-fill text-capitalize m-1"
 				[maxSize]="5"
 				(valueChange)="pageChanged.emit($event)"
@@ -47,7 +47,7 @@
 			</hyr-pagination>
 		</div>
 		<hyr-no-results-found
-			[noResultsFound]="!candidates || !candidates.docs || !candidates.docs.length"
+			[noResultsFound]="!candidates || !candidates?.docs || !candidates?.docs?.length"
 		></hyr-no-results-found>
 	</div>
 </div>

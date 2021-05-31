@@ -17,7 +17,7 @@ import { Filters } from '@shared/models/filterAccordionSection.model';
 	styleUrls: ['./candidates-list.component.scss'],
 })
 export class CandidatesListComponent implements OnInit, OnChanges {
-	@Input() candidates!: JobSeekers;
+	@Input() candidates!: JobSeekers | undefined;
 	@Input() title = '';
 	@Input() hideStatus = false;
 	@Input() filters: Filters | null = null;
@@ -392,9 +392,5 @@ export class CandidatesListComponent implements OnInit, OnChanges {
 			.filter((param: string) => param)
 			.join('&');
 		this.filterSubmitted.emit(searchQuery);
-	}
-
-	reset(): void {
-		this.filters = null;
 	}
 }

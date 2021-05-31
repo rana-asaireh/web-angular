@@ -17,7 +17,7 @@ import { CandidateSearchService } from './services/candidate-search.service';
 export class CandidateSearchComponent implements OnInit {
 	pagination: Pagination = getPaginationInitials();
 	searchQuery = '';
-	candidates!: JobSeekers;
+	candidates!: JobSeekers | undefined;
 	filters: Filters | null = null;
 	loadCandidateSubject = new Subject<any>();
 	term = '';
@@ -31,8 +31,6 @@ export class CandidateSearchComponent implements OnInit {
 
 	ngOnInit(): void {
 		// in case of csearch
-		this.loadCandidates().subscribe(() => {});
-
 		this.loadCandidateSubject
 			.pipe(
 				debounceTime(200),
@@ -75,5 +73,12 @@ export class CandidateSearchComponent implements OnInit {
 	filter($event: any): void {
 		this.filterFormGroupValue = $event;
 		this.search();
+	}
+	reset(): void {
+		this.filters = null;
+		this.candidates = undefined;
+		this.searchQuery = '';
+		this.term = '';
+		this.filterFormGroupValue = '';
 	}
 }
