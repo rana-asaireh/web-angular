@@ -196,27 +196,24 @@ export class AgenciesListComponent implements OnInit {
 				: 'agency.are_you_sure_want_to_remove_this_agency',
 		);
 
-		modal.result
-			.then(result => {
-				if (result) {
-					this.agencyService.deleteAgency($event).subscribe(() => {
-						this.toastService.show(
-							this.translateService.instant(
-								$event.deleted
-									? 'agency.agency_restored_successfully'
-									: 'agency.agency_removed_successfully',
-							),
-							{
-								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
-							},
-						);
-						this.getAgenciesList();
-					});
-				}
-			})
-			.catch(() => {})
-			.finally();
+		modal.result.then(result => {
+			if (result) {
+				this.agencyService.deleteAgency($event).subscribe(() => {
+					this.toastService.show(
+						this.translateService.instant(
+							$event.deleted
+								? 'agency.agency_restored_successfully'
+								: 'agency.agency_removed_successfully',
+						),
+						{
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						},
+					);
+					this.getAgenciesList();
+				});
+			}
+		});
 	}
 
 	filterChanged(event: any): void {
