@@ -16,6 +16,7 @@ export class SearchBarComponent implements OnInit {
 	@Input() isLoading = false;
 	@Input() hideFilter = false;
 	@Input() hasReset = false;
+	@Input() hideInputSearch = false;
 	@Input() showRangeTo = false;
 	@Input() showRangeFrom = false;
 	@Input() filterOptions: { id: number; key: string; value: string }[] = [];

@@ -1,0 +1,61 @@
+<div class="d-flex align-items-center fs-14">
+	<label class="mr-4" *ngIf="item.document">
+		{{ item.name }}
+	</label>
+	<form [formGroup]="formGroup" class="d-flex align-items-center">
+		<div *ngIf="item.document" class="d-flex align-items-center">
+			<ng-container *ngIf="isFileUploaded()">
+				<hyr-button
+					label="talent_acquisition.view"
+					classes="mx-1 btn-outline-primary"
+					(clicked)="viewFile()"
+				></hyr-button>
+				<!-- rejected action allows lower role to re upload doc -->
+				<hyr-button
+					label="talent_acquisition.approve"
+					classes="mx-1 btn-outline-success"
+					(clicked)="checklistItemApproval(true)"
+					*ngIf="getFieldStatus() === CHECKLSIT_STATUS.PENDING && canApproveReject()"
+				></hyr-button>
+				<hyr-button
+					label="talent_acquisition.reject"
+					classes="mx-1 btn-outline-danger"
+					(clicked)="showChecklistItemRejectionModal()"
+					*ngIf="getFieldStatus() === CHECKLSIT_STATUS.PENDING && canApproveReject()"
+				></hyr-button>
+			</ng-container>
+		</div>
+		<hyr-form-input
+			*ngIf="canViewField()"
+			[form]="formGroup"
+			[input]="inputField"
+			class="d-flex pt-2"
+			(checkboxUpdated)="checkboxUpdated($event)"
+			(fileUpdated)="checkboxUpdated($event)"
+		></hyr-form-input>
+	</form>
+	<!-- STATUS -->
+	<div class="font-italic fs-12" *ngIf="!item.document && !item.incharge.includes(currentUserType)">
+		({{
+			'talent_acquisition.waiting_to_submit'
+				| translate: { userType: item.two_way_upload ? item.incharge[0] : item.incharge.join(', ') }
+		}})
+	</div>
+	<label class="font-weight-bold text-warning px-2" *ngIf="!isFileUploaded() && !canViewField()"
+		>{{ 'talent_acquisition.pending' | translate }}
+		<span class="fs-12 font-italic">
+			({{
+				'talent_acquisition.waiting_to_upload'
+					| translate: { userType: item.two_way_upload ? item.incharge[0] : item.incharge.join(', ') }
+			}})
+		</span>
+	</label>
+
+	<label class="font-weight-bold text-danger px-2" *ngIf="getFieldStatus() === CHECKLSIT_STATUS.REJECTED"
+		>{{ 'talent_acquisition.rejected' | translate }}
+		<span class="font-italic" *ngIf="hasReason()"> ({{ getReason() }}) </span></label
+	>
+	<label class="font-weight-bold text-success px-2" *ngIf="getFieldStatus() === CHECKLSIT_STATUS.ACCEPTED">{{
+		'talent_acquisition.approved' | translate
+	}}</label>
+</div>

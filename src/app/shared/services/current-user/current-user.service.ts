@@ -165,16 +165,18 @@ export class CurrentUserService {
 					this.hasFixedRole(FIXED_ROLES.interviewer.key) ||
 					this.isSuperAdmin()
 				) {
-					return '/admin/man-power-plan';
+					return 'admin/man-power-plan';
 				} else {
-					return '/admin/dropdown-values/job-seeker/sectors';
+					return 'admin/dropdown-values/job-seeker/sectors';
 				}
 			case 'Jobseeker':
 				if (this.isProfileCompleted()) {
-					return '/job-seeker/profile';
+					return 'job-seeker/profile';
 				} else {
-					return '/job-seeker';
+					return 'job-seeker';
 				}
+			case 'Agency':
+				return 'agency';
 		}
 		return '';
 	}

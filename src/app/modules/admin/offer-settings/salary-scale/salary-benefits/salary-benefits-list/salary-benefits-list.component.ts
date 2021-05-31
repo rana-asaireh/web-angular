@@ -1,0 +1,106 @@
+import { Component, OnInit } from '@angular/core';
+import { SalaryBenefitsService } from '../service/salary-benefits.service';
+import { Pagination } from '@shared/models/pagination.model';
+import { ADMIN_ROLES, getPaginationInitials } from '@shared/constants';
+import { FilterStatusOptions } from '@shared/models/user.model';
+import { FormGroup } from '@angular/forms';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { JobBenefit } from '@shared/models/job-benefit.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+
+@Component({
+	selector: 'hyr-salary-benefits-list',
+	templateUrl: './salary-benefits-list.component.html',
+	styleUrls: ['./salary-benefits-list.component.scss'],
+})
+export class SalaryBenefitsListComponent implements OnInit {
+	constructor(
+		private salaryBenefitsService: SalaryBenefitsService,
+		public modalService: NgbModal,
+		public translateService: TranslateService,
+		public activeModal: NgbActiveModal,
+		private currentUserService: CurrentUserService,
+		private websiteSettingsService: WebsiteSettingsService,
+	) {}
+
+	benefitsList!: JobBenefit;
+	pagination: Pagination = getPaginationInitials();
+	searchLoading = false;
+	canCreate = false;
+	canUpdate = false;
+	canDelete = false;
+	formGroup: FormGroup = new FormGroup({});
+	defaultCurrency = '';
+
+	ngOnInit(): void {
+		this.getSalaryBenefits();
+		this.initRoles();
+		this.getWebsiteSettings();
+	}
+
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.getWebsiteSettings().subscribe((settings: any) => {
+			this.defaultCurrency = settings.default_currency;
+		});
+	}
+
+	initRoles(): void {
+		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_BENEFITS_CREATE);
+		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_BENEFITS_UPDATE);
+		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_BENEFITS_DELETE);
+	}
+
+	getSalaryBenefits(status: string = FilterStatusOptions.ACTIVE): void {
+		this.salaryBenefitsService.getSalaryBenefits(status).subscribe((data: any) => {
+			this.setPagination(1, data.totalDocs, data.limit);
+			this.benefitsList = data;
+			this.searchLoading = false;
+		});
+	}
+
+	setPagination(page: number, collectionSize: number, pageSize: number): void {
+		if (this.pagination) {
+			this.pagination.page = page;
+			this.pagination.collectionSize = collectionSize;
+			this.pagination.pageSize = pageSize;
+		} else {
+			this.pagination = getPaginationInitials();
+		}
+	}
+
+	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
+		this.searchLoading = true;
+		this.getSalaryBenefits($event.filter);
+	}
+
+	changePage(event: any): void {
+		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+		this.getSalaryBenefits();
+	}
+
+	showConfirmDeleteRestoreModal(benefit: any, index: number): void {
+		const modal = this.modalService.open(ModalComponent, { centered: true });
+		modal.componentInstance.body = this.translateService.instant(
+			benefit.deleted
+				? 'settings.offer_settings.are_you_sure_want_to_restore_this_benefit'
+				: 'settings.offer_settings.are_you_sure_want_to_delete_this_benefit',
+		);
+
+		modal.result
+			.then(result => {
+				if (result) {
+					this.salaryBenefitsService.deleteSalaryBenefits(benefit).subscribe(() => {
+						this.benefitsList.docs.splice(index, 1);
+						this.getSalaryBenefits(
+							benefit.deleted ? FilterStatusOptions.DELETED : FilterStatusOptions.ACTIVE,
+						);
+					});
+				}
+			})
+			.catch(() => {})
+			.finally();
+	}
+}
