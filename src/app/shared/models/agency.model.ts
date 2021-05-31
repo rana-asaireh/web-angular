@@ -1,4 +1,5 @@
 import { Country, City } from './countries-and-cities.model';
+import { PaginatedResponse } from '@shared/models/paginated.model';
 
 export interface Agency {
 	country: Country;
@@ -24,15 +25,6 @@ export interface Agency {
 	last_sign_in_ip: string;
 }
 
-export interface AgencyModel {
+export interface AgencyModel extends PaginatedResponse {
 	docs: Agency[];
-	totalDocs: number;
-	limit: number;
-	totalPages: number;
-	page: number;
-	pagingCounter: number;
-	hasPrevPage: boolean;
-	hasNextPage: boolean;
-	prevPage?: any;
-	nextPage?: any;
 }
