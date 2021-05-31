@@ -24,7 +24,7 @@
 		</div>
 		<hyr-no-results-found [noResultsFound]="noResultsFound"></hyr-no-results-found>
 		<hyr-pagination
-			*ngIf="sharedJobsList && sharedJobsList.totalPages > 1"
+			*ngIf="sharedJobsList && sharedJobsList.totalPages && sharedJobsList.totalPages > 1"
 			(valueChange)="changePage($event)"
 			[page]="pagination.page"
 			[collectionSize]="pagination.collectionSize"

@@ -1,3 +1,5 @@
+import { PaginatedResponse } from './paginated.model';
+
 export interface OrgStructure {
 	_id: string;
 	name: string;
@@ -59,16 +61,6 @@ export interface AgencySharedJob {
 	updated_at: Date;
 	__v: number;
 }
-
-export interface AgencySharedJobsGetModel {
+export interface AgencySharedJobsGetModel extends PaginatedResponse {
 	docs: AgencySharedJob[];
-	totalDocs: number;
-	limit: number;
-	totalPages: number;
-	page: number;
-	pagingCounter: number;
-	hasPrevPage: boolean;
-	hasNextPage: boolean;
-	prevPage?: any;
-	nextPage?: any;
 }

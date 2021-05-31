@@ -178,7 +178,7 @@ export class SharedJobsListComponent implements OnInit {
 		this.agencyService.getSharedJobs({ page, params }).subscribe(data => {
 			this.sharedJobsList = data;
 			this.noResultsFound = !data.docs.length;
-			this.setPagination(data.page, data.totalDocs, data.limit);
+			this.setPagination(data.page || 1, data.totalDocs || 1, data.limit || 1);
 		});
 	}
 
