@@ -1,5 +1,5 @@
 import { Location } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
@@ -9,6 +9,7 @@ import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { CandidateData } from '@shared/models/agency.model';
 import { AgencyService } from '../../../service/agency.service';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-upload-cv-submit',
@@ -16,9 +17,12 @@ import { AgencyService } from '../../../service/agency.service';
 	styleUrls: ['./upload-cv-submit.component.scss'],
 })
 export class UploadCvSubmitComponent implements OnInit {
+	@Output() formSubmitted = new EventEmitter<any>();
+	@Output() closeModal = new EventEmitter<any>();
 	form: FormGroup = new FormGroup({});
 	jobPostId = '';
 	filesUploaded = { profilePictureUploaded: false, cvUploaded: false };
+	isAgency = true;
 
 	constructor(
 		private location: Location,
@@ -26,12 +30,16 @@ export class UploadCvSubmitComponent implements OnInit {
 		private translateService: TranslateService,
 		private toastService: ToastService,
 		private agencyService: AgencyService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			this.jobPostId = params.get('jobPost') as string;
 		});
+		if (this.currentUserService.getUserType() !== 'Agency') {
+			this.isAgency = false;
+		}
 	}
 
 	upload(): void {
@@ -68,14 +76,22 @@ export class UploadCvSubmitComponent implements OnInit {
 				job_title: this.form.value.job_title,
 				sector_experience: this.form.value.sector_experience,
 				gender: this.form.value.gender,
-				job_post: this.jobPostId,
 			};
+			if (!this.isAgency) {
+				this.formSubmitted.emit(candidateData);
+				return;
+			}
+			candidateData.job_post = this.jobPostId;
 			this.uploadCV(candidateData);
 			// this.location.back();
 		}
 	}
 
 	cancel(): void {
+		if (!this.isAgency) {
+			this.closeModal.emit();
+			return;
+		}
 		this.location.back();
 	}
 

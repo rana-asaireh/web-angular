@@ -59,6 +59,7 @@ import { EvaluationResultsComponent } from './application-page/application-sub-s
 import { ChecklistItemComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-item.component';
 import { ChecklistCategoryComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-category/checklist-category.component';
 import { ChecklistModalComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-modal/checklist-modal.component';
+import { AgencyModule } from 'src/app/modules/agency/agency.module';
 
 const declarations = [
 	StagesComponent,
@@ -128,6 +129,7 @@ const declarations = [
 		NgbCollapseModule,
 		NgbButtonsModule,
 		NgbDatepickerModule,
+		AgencyModule,
 	],
 	exports: [declarations],
 })

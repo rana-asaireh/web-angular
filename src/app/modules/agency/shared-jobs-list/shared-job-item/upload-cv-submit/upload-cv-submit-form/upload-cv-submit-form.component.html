@@ -1,5 +1,5 @@
 <form [formGroup]="form">
-	<div class="row">
+	<div class="row border-bottom pb-3 mb-3">
 		<div class="col-3 my-2" *ngFor="let schema of schemas">
 			<hyr-form-input
 				[form]="form"
@@ -10,7 +10,11 @@
 		</div>
 	</div>
 	<div class="row">
-		<div class="col-4 my-3" *ngFor="let fileUploadInput of fileUploadInputs">
+		<div
+			class="my-3"
+			[ngClass]="{ 'col-4': isAgency, 'col-6': !isAgency }"
+			*ngFor="let fileUploadInput of fileUploadInputs"
+		>
 			<hyr-form-input
 				[form]="form"
 				[input]="fileUploadInput"

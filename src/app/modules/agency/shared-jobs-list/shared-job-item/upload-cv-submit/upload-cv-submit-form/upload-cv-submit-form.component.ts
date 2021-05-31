@@ -22,6 +22,7 @@ import { VisaStatusesService } from 'src/app/modules/admin/dropdown-values/visa-
 })
 export class UploadCvSubmitFormComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
+	@Input() isAgency = true;
 	schemas: InputBase<string>[] = [
 		new TextBox({
 			key: 'first_name',

@@ -21,5 +21,6 @@ import { UploadCvSubmitFormComponent } from './shared-jobs-list/shared-job-item/
 		UploadCvSubmitFormComponent,
 	],
 	imports: [CommonModule, AgencyRoutingModule, NgbModule, SharedModule, ReactiveFormsModule],
+	exports: [UploadCvSubmitComponent],
 })
 export class AgencyModule {}

@@ -168,12 +168,12 @@ export class StagesComponent implements OnInit {
 
 	cvUploaded(formData: any): void {
 		if (this.jobId) {
-			formData.cvs = [
-				{
-					file: formData.cv,
-					default: true,
-				},
-			];
+			// formData.cvs = [
+			// 	{
+			// 		file: formData.cv,
+			// 		default: true,
+			// 	},
+			// ];
 
 			const candidateCvData = {
 				jobseeker: formData,

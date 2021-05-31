@@ -58,5 +58,5 @@ export interface CandidateData {
 	job_title: string;
 	sector_experience: string;
 	gender: string;
-	job_post: string;
+	job_post?: string;
 }
