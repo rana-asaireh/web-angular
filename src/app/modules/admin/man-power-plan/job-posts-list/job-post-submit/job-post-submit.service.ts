@@ -25,7 +25,7 @@ export class JobPostSubmitService {
 	}
 
 	getLevelControlName(prefix: string, level: SalaryScaleLevel | Level): string {
-		return prefix + removeSpaces(level.name) + level.order;
+		return prefix + removeSpaces(level?.name) + level?.order;
 	}
 
 	fromFormModelToAPIModel(
