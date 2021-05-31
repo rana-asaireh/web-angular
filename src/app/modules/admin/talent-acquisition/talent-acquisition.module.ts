@@ -1,3 +1,5 @@
+import { CandidateProfileComponent } from './candidate-search/candidate-profile/candidate-profile.component';
+import { CandidatesListComponent } from './candidate-search/candidates-list/candidates-list.component';
 import { JobSeekerModule } from '../../job-seeker/job-seeker.module';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -52,10 +54,12 @@ import { BoardingActionFormComponent } from './application-page/application-sub-
 import { ChecklistWithUploadFormComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-with-upload-action-form.component';
 import { ActionsListPipe } from './application-page/application-sub-stages/application-hiring-process/actions-list.pipe';
 import { ApplyToJobModalComponent } from './stages/action-modals/apply-to-job-modal/apply-to-job-modal.component';
+import { FoldersDetailsComponent } from './folders/folders-details/folders-details.component';
 import { SharedOfferActionsListComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/shared-offer-actions-list/shared-offer-actions-list.component';
 import { RejectOfferModalComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/shared-offer-actions-list/reject-offer-modal/reject-offer-modal.component';
 import { OffersListHistoryComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/candidate-offer-letters-list/offers-list-history/offers-list-history.component';
 import { EvaluationResultsComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/evaluation-results/evaluation-results.component';
+import { CandidateSearchComponent } from './candidate-search/candidate-search.component';
 import { ChecklistItemComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-item.component';
 import { ChecklistCategoryComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-category/checklist-category.component';
 import { ChecklistModalComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-modal/checklist-modal.component';
@@ -106,11 +110,16 @@ const declarations = [
 	BoardingActionFormComponent,
 	ActionsListPipe,
 	SharedActionComponent,
+	CandidateCardComponent,
 	ApplyToJobModalComponent,
+	FoldersDetailsComponent,
 	SharedOfferActionsListComponent,
 	RejectOfferModalComponent,
 	OffersListHistoryComponent,
 	EvaluationResultsComponent,
+	CandidatesListComponent,
+	CandidateProfileComponent,
+	CandidateSearchComponent,
 	ChecklistItemComponent,
 	ChecklistCategoryComponent,
 	ChecklistModalComponent,
