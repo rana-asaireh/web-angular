@@ -31,7 +31,7 @@
 				[currency]="currency"
 				[hideStatus]="hideStatus"
 				(tagsAdded)="addTags($event, candidate)"
-				(removedFromFolder)="cardChanged.emit()"
+				(removedFromFolder)="removedFromFolder.emit()"
 			></hyr-candidate-card>
 			<hyr-pagination
 				*ngIf="candidates && candidates.totalPages > 1"

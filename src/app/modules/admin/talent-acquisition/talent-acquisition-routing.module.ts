@@ -30,6 +30,7 @@ const routes: Routes = [
 	},
 	{
 		path: 'candidate-search/profile/:id',
+		canActivate: [CandidateSearchGuard],
 		component: CandidateProfileComponent,
 	},
 ];

@@ -7,7 +7,7 @@
 				[candidates]="folderJobseekers"
 				[title]="folderName"
 				[hideStatus]="true"
-				(cardChanged)="loadFolderJobseekers()"
+				(removedFromFolder)="loadFolderJobseekers()"
 				(pageChanged)="loadFolderJobseekers($event)"
 			></hyr-candidates-list>
 		</div>

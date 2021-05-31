@@ -21,7 +21,7 @@ export class CandidatesListComponent implements OnInit, OnChanges {
 	@Input() title = '';
 	@Input() hideStatus = false;
 	@Input() filters: Filters | null = null;
-	@Output() cardChanged = new EventEmitter();
+	@Output() removedFromFolder = new EventEmitter();
 	@Output() pageChanged = new EventEmitter();
 	@Output() searchSubmitted = new EventEmitter();
 	@Output() filterSubmitted = new EventEmitter();

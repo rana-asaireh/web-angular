@@ -1,6 +1,6 @@
 import { Folder, FolderJobseeker } from '@shared/models/folder.model';
 import { ActivatedRoute } from '@angular/router';
-import { TalentAcquisitionService } from './../../services/talent-acquisition.service';
+import { TalentAcquisitionService } from '../../services/talent-acquisition.service';
 import { Component, OnInit } from '@angular/core';
 
 @Component({
