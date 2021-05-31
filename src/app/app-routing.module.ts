@@ -82,6 +82,10 @@ const routes: Routes = [
 				loadChildren: () =>
 					import('./modules/admin/dictionary/dictionary.module').then(m => m.DictionaryModule),
 			},
+			{
+				path: 'agency',
+				loadChildren: () => import('./modules/agency/agency.module').then(m => m.AgencyModule),
+			},
 		],
 	},
 	{

@@ -333,8 +333,18 @@ export class LeftNavService {
 				hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.FOLDERS_LIST),
 			},
 			{
-				section: 'candidate-saerch',
+				section: 'agency',
 				id: '6',
+				icon: '<span class="material-icons">apps</span>',
+				children: [],
+				link: '/admin/agency/list',
+				userType: USER_TYPES.ADMIN,
+				// TODO: :: give it agency show permession
+				hasPermission: true,
+			},
+			{
+				section: 'candidate-saerch',
+				id: '7',
 				icon: '<span class="icomoon-candidates"></span>',
 				children: [],
 				link: '/admin/talent-acquisition/candidate-search',
