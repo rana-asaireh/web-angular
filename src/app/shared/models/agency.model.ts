@@ -1,4 +1,5 @@
 import { Country, City } from './countries-and-cities.model';
+import { PaginatedResponse } from '@shared/models/paginated.model';
 
 export interface Agency {
 	country: Country;
@@ -14,7 +15,7 @@ export interface Agency {
 	last_name: string;
 	email: string;
 	phone_number: string;
-	reset_password_token?: any;
+	reset_password_token: string;
 	created_at: Date;
 	updated_at: Date;
 	last_activity_date: Date;
@@ -62,4 +63,8 @@ export interface CandidateData {
 	sector_experience: string;
 	gender: string;
 	job_post?: string;
+}
+
+export interface AgencyModel extends PaginatedResponse {
+	docs: Agency[];
 }

@@ -123,6 +123,10 @@ export const ADMIN_ROLES = {
 	DICTIONARY_CREATE: 'dictionary_create',
 	DICTIONARY_UPDATE: 'dictionary_update',
 	DICTIONARY_DELETE: 'dictionary_delete',
+	AGENCY_CREATE: 'agency_create',
+	AGENCY_UPDATE: 'agency_update',
+	AGENCY_DELETE: 'agency_delete',
+	AGENCY_LIST: 'agency_list',
 };
 
 export function getPaginationInitials(): Pagination {

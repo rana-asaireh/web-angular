@@ -2,10 +2,13 @@ import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { AgencyComponent } from './agency.component';
 import { UploadCvSubmitComponent } from './shared-jobs-list/shared-job-item/upload-cv-submit/upload-cv-submit.component';
+import { AgenciesListComponent } from './agencies-list/agencies-list.component';
+import { ListGuard } from './guards/list.guard';
 
 const routes: Routes = [
-	{ path: '', component: AgencyComponent },
+	{ path: 'list', component: AgenciesListComponent, canActivate: [ListGuard] },
 	{ path: 'upload_cv', component: UploadCvSubmitComponent },
+	{ path: '', component: AgencyComponent },
 ];
 
 @NgModule({
