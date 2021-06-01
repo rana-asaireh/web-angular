@@ -1339,6 +1339,7 @@
         "agency_restored_successfully": "Agency restored successfully",
         "agency_added_successfully": "Agency added successfully",
         "agency_removed_successfully": "Agency removed successfully",
-        "agency_updated_successfully": "Agency Updated Successfully"
+        "agency_updated_successfully": "Agency Updated Successfully",
+		"back": "Back"
     }
 }
