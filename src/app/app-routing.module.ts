@@ -114,7 +114,12 @@ const routes: Routes = [
 ];
 
 @NgModule({
-	imports: [AdminRoutingModule, RouterModule.forRoot(routes)],
+	imports: [
+		AdminRoutingModule,
+		RouterModule.forRoot(routes, {
+			initialNavigation: 'enabled',
+		}),
+	],
 	exports: [RouterModule],
 })
 export class AppRoutingModule {}
