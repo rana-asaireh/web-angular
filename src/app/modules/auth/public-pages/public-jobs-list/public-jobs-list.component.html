@@ -16,10 +16,7 @@
 			<hyr-public-job-list-item [jobPost]="jobPost" class="d-flex w-100" *ngFor="let jobPost of jobPosts.docs">
 			</hyr-public-job-list-item>
 		</div>
-		<div class="no-results-msg" *ngIf="!jobPosts?.docs?.length">
-			<span class="material-icons fs-40"> plagiarism </span>
-			{{ 'others.no_results' | translate }}
-		</div>
+		<hyr-no-results-found [noResultsFound]="!jobPosts?.docs?.length"></hyr-no-results-found>
 		<hyr-pagination
 			*ngIf="jobPosts && jobPosts.totalPages > 1"
 			class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
