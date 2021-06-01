@@ -201,11 +201,12 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	}
 
 	shareToAgency(): void {
+		console.log(this.applicantData);
 		this.shareToAgencyModalReference = this.modalService.open(ShareToAgencyModalComponent, { centered: true });
 		this.shareToAgencyModalReference.componentInstance.isMultiple = false;
 
 		this.shareToAgencyModalReference.result.then((data: any) => {
-			this.agencyService.shareApplicationToAgency(data.agencies).subscribe(() => {
+			this.agencyService.shareApplicationToAgency(this.applicantData._id, data.agencies).subscribe(() => {
 				this.toastService.show(this.translateService.instant('agency.job_shared_successfully'), {
 					classname: 'bg-success text-light',
 					delay: TOAST_DEFAULT_DELAY,
