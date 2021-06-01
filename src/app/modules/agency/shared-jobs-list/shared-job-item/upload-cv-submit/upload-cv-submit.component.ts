@@ -63,7 +63,7 @@ export class UploadCvSubmitComponent implements OnInit {
 				current_country_of_residence: this.form.value.current_country_of_residence,
 				current_city_of_residence: this.form.value.current_city_of_residence,
 				years_of_experience: this.form.value.years_of_experience,
-				last_month_salary: this.form.value.last_month_salary,
+				last_month_salary: this.form.value.current_salary,
 				expected_monthly_salary: this.form.value.expected_monthly_salary,
 				availability: yearMonthDay(this.form.value.availability),
 				mobile_number: this.form.value.mobile_number,

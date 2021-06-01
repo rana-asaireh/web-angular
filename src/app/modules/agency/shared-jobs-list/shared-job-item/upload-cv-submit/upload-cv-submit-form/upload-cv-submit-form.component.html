@@ -1,6 +1,6 @@
 <form [formGroup]="form">
 	<div class="row border-bottom pb-3 mb-3">
-		<div class="col-3 my-2" *ngFor="let schema of schemas">
+		<div class="col-md-3 my-2" *ngFor="let schema of schemas">
 			<hyr-form-input
 				[form]="form"
 				[input]="schema"
@@ -10,7 +10,7 @@
 		</div>
 	</div>
 	<div class="row">
-		<div class="col-5 my-3" *ngFor="let fileUploadInput of fileUploadInputs">
+		<div class="col-md-5 my-3" *ngFor="let fileUploadInput of fileUploadInputs">
 			<hyr-form-input
 				[form]="form"
 				[input]="fileUploadInput"
@@ -18,12 +18,11 @@
 				(fileRemoved)="fileRemoved(fileUploadInput)"
 			></hyr-form-input>
 		</div>
-		<div class="col-2 d-flex justify-content-center align-items-center">
+		<div class="col-md-2 d-flex justify-content-center align-items-center">
 			<hyr-button
 				type="button"
 				label="agency.add_certificates"
 				classes="btn-primary fs-16"
-				[font]="'fs-16'"
 				(clicked)="openCertificatesModal()"
 			></hyr-button>
 		</div>

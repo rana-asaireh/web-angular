@@ -33,6 +33,7 @@ export class ScheduledInterviewsComponent implements OnInit {
 		placeholder: 'talent_acquisition.from',
 		config: {
 			hideTopLabel: true,
+			defaultEmpty: true,
 		},
 	});
 	dateTo = new Datepicker({
@@ -42,6 +43,7 @@ export class ScheduledInterviewsComponent implements OnInit {
 		validation: {},
 		config: {
 			hideTopLabel: true,
+			defaultEmpty: true,
 		},
 	});
 

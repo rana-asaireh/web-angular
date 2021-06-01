@@ -10,7 +10,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
-import { Certificate } from '@shared/models/agency.model';
+import { Certificate } from '@shared/models/certificate.model';
 import { CountriesAndCitiesService } from 'src/app/modules/admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { GendersService } from 'src/app/modules/admin/dropdown-values/genders/genders.service';
 import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.service';
@@ -32,7 +32,6 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			key: 'first_name',
 			value: '',
 			label: 'agency.first_name',
-			placeholder: 'agency.first_name',
 			validation: {
 				required: true,
 			},
@@ -41,7 +40,6 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			key: 'last_name',
 			value: '',
 			label: 'agency.last_name',
-			placeholder: 'agency.last_name',
 			validation: {
 				required: true,
 			},
@@ -50,7 +48,6 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			key: 'job_title',
 			value: '',
 			label: 'agency.title',
-			placeholder: 'agency.title',
 			validation: {
 				required: true,
 			},
@@ -58,15 +55,14 @@ export class UploadCvSubmitFormComponent implements OnInit {
 		new Datepicker({
 			key: 'date_of_birth',
 			label: 'agency.date_of_birth',
-			placeholder: '',
 			validation: { required: true },
 		}),
 		new Dropdown({
 			key: 'gender',
 			label: 'agency.gender',
-			placeholder: 'agency.gender',
 			config: {
 				isSearchable: true,
+				currentOption: {},
 			},
 			options: [],
 			validation: { required: true },
@@ -74,9 +70,9 @@ export class UploadCvSubmitFormComponent implements OnInit {
 		new Dropdown({
 			key: 'nationality',
 			label: 'agency.nationality',
-			placeholder: 'agency.nationality',
 			config: {
 				isSearchable: true,
+				currentOption: {},
 			},
 			options: [],
 			validation: { required: true },
@@ -84,9 +80,9 @@ export class UploadCvSubmitFormComponent implements OnInit {
 		new Dropdown({
 			key: 'highest_education',
 			label: 'agency.educational_qualification',
-			placeholder: 'agency.educational_qualification',
 			config: {
 				isSearchable: true,
+				currentOption: {},
 			},
 			options: [],
 			validation: { required: true },
@@ -97,6 +93,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			placeholder: 'agency.country',
 			config: {
 				isSearchable: true,
+				currentOption: {},
 			},
 			options: [],
 			validation: { required: true },
@@ -104,9 +101,9 @@ export class UploadCvSubmitFormComponent implements OnInit {
 		new Dropdown({
 			key: 'current_city_of_residence',
 			label: 'agency.city',
-			placeholder: 'agency.city',
 			config: {
 				isSearchable: true,
+				currentOption: {},
 			},
 			options: [],
 			validation: { required: true },
@@ -114,9 +111,9 @@ export class UploadCvSubmitFormComponent implements OnInit {
 		new Dropdown({
 			key: 'sector_experience',
 			label: 'agency.experience',
-			placeholder: 'agency.experience',
 			config: {
 				isSearchable: true,
+				currentOption: {},
 			},
 			options: [],
 			validation: { required: true },
@@ -125,11 +122,10 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			key: 'years_of_experience',
 			type: 'number',
 			label: 'agency.years_of_experience',
-			placeholder: 'agency.years_of_experience',
 			validation: { required: true, min: 0 },
 		}),
 		new TextBox({
-			key: 'last_month_salary',
+			key: 'current_salary',
 			type: 'number',
 			label: 'agency.current_salary',
 			validation: { required: true, min: 0 },
@@ -143,7 +139,6 @@ export class UploadCvSubmitFormComponent implements OnInit {
 		new Datepicker({
 			key: 'availability',
 			label: 'agency.availability',
-			placeholder: '',
 			validation: { required: true },
 		}),
 		new PhoneInput({
@@ -162,14 +157,16 @@ export class UploadCvSubmitFormComponent implements OnInit {
 		new Dropdown({
 			key: 'visa_status',
 			label: 'agency.visa_status',
-			placeholder: 'agency.visa_status',
+			config: {
+				isSearchable: true,
+				currentOption: {},
+			},
 			options: [],
 			validation: { required: true },
 		}),
 		new Datepicker({
 			key: 'visa_expiry_date',
 			label: 'agency.visa_expiry_date_if_any',
-			placeholder: '',
 			config: { defaultEmpty: true },
 		}),
 	];
@@ -318,18 +315,30 @@ export class UploadCvSubmitFormComponent implements OnInit {
 	}
 
 	dropDownSearch(event: any, schema: InputBase<string>): void {
-		if (schema.key === 'nationality' || schema.key === 'current_country_of_residence') {
-			this.loadCountries(1, schema.key, event.data.term);
-		} else if (schema.key === 'current_city_of_residence') {
-			this.loadCountryCities(1, event.data.term);
-		} else if (schema.key === 'highest_education') {
-			this.loadEducationalQualification(1, event.data.term);
-		} else if (schema.key === 'visa_status') {
-			this.loadVisaStatus(1, event.data.term);
-		} else if (schema.key === 'sector_experience') {
-			this.loadExperienceSector(1, event.data.term);
-		} else if (schema.key === 'gender') {
-			this.loadGenders(1, event.data.term);
+		switch (schema.key) {
+			case 'nationality':
+				this.loadCountries(1, schema.key, event.data.term);
+				break;
+			case 'current_country_of_residence':
+				this.loadCountries(1, schema.key, event.data.term);
+				break;
+			case 'current_city_of_residence':
+				this.loadCountryCities(1, event.data.term);
+				break;
+			case 'highest_education':
+				this.loadEducationalQualification(1, event.data.term);
+				break;
+			case 'visa_status':
+				this.loadVisaStatus(1, event.data.term);
+				break;
+			case 'sector_experience':
+				this.loadExperienceSector(1, event.data.term);
+				break;
+			case 'gender':
+				this.loadGenders(1, event.data.term);
+				break;
+			default:
+				break;
 		}
 	}
 

@@ -14,7 +14,6 @@ import { ProfileService } from '../../../services/profile.service';
 })
 export class CertificatesModalComponent implements OnInit {
 	formGroup = new FormGroup({});
-
 	@Input() sectionData: { value: ProfileCertificate[] } | undefined;
 	@Input() submitCertificates = true;
 

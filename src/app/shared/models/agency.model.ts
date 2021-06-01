@@ -1,6 +1,6 @@
 import { Country, City } from './countries-and-cities.model';
 import { PaginatedResponse } from '@shared/models/paginated.model';
-
+import { Certificate } from './certificate.model';
 export interface Agency {
 	country: Country;
 	city: City;
@@ -29,12 +29,6 @@ export interface AgencyStatistics {
 	profiles_uploaded: number;
 	job_application_uploaded: number;
 	jobs_assigned: number;
-}
-export interface Certificate {
-	certificate: string;
-	start_date: Date;
-	end_date: Date;
-	institute_name: string;
 }
 export interface Cv {
 	file: string;
