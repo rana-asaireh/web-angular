@@ -11,6 +11,7 @@ import { IsJobSeekerGuard } from './modules/job-seeker/guards/is-job-seeker.guar
 import { AgencyLayoutComponent } from './layout/agency-layout/agency-layout.component';
 import { IsAgencyGuard } from './modules/agency/guards/isAgency.guard';
 import { DefaultPathGuard } from './guards/default-path.guard';
+import { PublicPagesLayoutComponent } from './layout/public-pages-layout/public-pages-layout.component';
 
 const routes: Routes = [
 	{
@@ -105,6 +106,16 @@ const routes: Routes = [
 		canActivate: [AuthenticatedGuard, IsAgencyGuard],
 		children: [
 			{ path: '', loadChildren: () => import('./modules/agency/agency.module').then(m => m.AgencyModule) },
+		],
+	},
+	{
+		path: 'jobs',
+		component: PublicPagesLayoutComponent,
+		children: [
+			{
+				path: '',
+				loadChildren: () => import('./modules/public-pages/public-pages.module').then(m => m.PublicPagesModule),
+			},
 		],
 	},
 	{ path: '', canActivate: [DefaultPathGuard], children: [], pathMatch: 'full' },

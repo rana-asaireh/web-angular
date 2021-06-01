@@ -13,9 +13,6 @@ import { ResetPasswordFormComponent } from './reset-password/reset-password-form
 import { JobseekerSignupComponent } from './jobseeker-signup/jobseeker-signup.component';
 import { SignupFormComponent } from './jobseeker-signup/signup-form/signup-form.component';
 import { JobsModule } from '../job-seeker/jobs/jobs.module';
-import { PublicJobDetailsComponent } from './public-pages/public-job-details/public-job-details.component';
-import { PublicJobListItemComponent } from './public-pages/public-jobs-list/public-job-list-item/public-job-list-item.component';
-import { PublicJobsListComponent } from './public-pages/public-jobs-list/public-jobs-list.component';
 
 @NgModule({
 	declarations: [
@@ -27,9 +24,6 @@ import { PublicJobsListComponent } from './public-pages/public-jobs-list/public-
 		ResetPasswordFormComponent,
 		JobseekerSignupComponent,
 		SignupFormComponent,
-		PublicJobListItemComponent,
-		PublicJobDetailsComponent,
-		PublicJobsListComponent,
 	],
 	imports: [CommonModule, AuthRoutingModule, SharedModule, ReactiveFormsModule, JobsModule],
 	providers: [AuthService],
