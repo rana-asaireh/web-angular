@@ -121,7 +121,7 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 
 		let totalCount = 0;
 		criteriaListArray.map((criteriaForm: any) => {
-			totalCount = totalCount + parseInt(criteriaForm.totalCriteriaWeight, 0);
+			totalCount = totalCount + Number(criteriaForm.totalCriteriaWeight);
 		});
 
 		if (totalCount === 100) {
