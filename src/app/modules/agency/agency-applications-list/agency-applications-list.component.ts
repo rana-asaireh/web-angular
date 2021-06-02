@@ -1,7 +1,7 @@
 import { Location } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-// import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
+import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
@@ -22,8 +22,9 @@ import { GendersService } from '../../admin/dropdown-values/genders/genders.serv
 	styleUrls: ['./agency-applications-list.component.scss'],
 })
 export class AgencyApplicationsListComponent implements OnInit {
+	@Input() isSharedApplications = false;
+
 	filterSections: FilterAccordionSection[] = [];
-	searchTerm = '';
 
 	constructor(
 		private location: Location,
@@ -121,16 +122,38 @@ export class AgencyApplicationsListComponent implements OnInit {
 						],
 					},
 					{
-						type: 'dropdown',
+						type: 'custom',
 						key: 'experience_level',
 						title: this.translateService.instant('job_seeker.experience_level'),
-						children: this.getSectionChildren(experienceLevelsList),
+						children: [
+							new Dropdown({
+								key: 'experience_level',
+								label: 'job_seeker.experience_level',
+								value: '',
+								config: {
+									isSearchable: true,
+									classes: 'w-100',
+								},
+								options: this.getDropdownOptions(experienceLevelsList),
+							}),
+						],
 					},
 					{
-						type: 'dropdown',
+						type: 'custom',
 						key: 'gender',
 						title: this.translateService.instant('job_seeker.gender'),
-						children: this.getSectionChildren(gendersList),
+						children: [
+							new Dropdown({
+								key: 'gender',
+								label: 'job_seeker.gender',
+								value: '',
+								config: {
+									isSearchable: true,
+									classes: 'w-100',
+								},
+								options: this.getDropdownOptions(gendersList),
+							}),
+						],
 					},
 				];
 			},
@@ -173,37 +196,10 @@ export class AgencyApplicationsListComponent implements OnInit {
 		}
 		if (loadOptionsCall) {
 			loadOptionsCall.subscribe((options: any) => {
-				console.log(options);
-				this.searchTerm = event?.event?.data?.term;
-				const filterIndex = this.getFilterItemIndex(event.key);
-				this.fillDropDownOption(options.docs).then((list: any) => {
-					this.filterSections[filterIndex].children = list;
-					this.filterSections.push();
-					this.filterSections.slice();
-				});
-				// const dropdown = this.getAccordionSectionChildObject(event.key, event.event.input.key) as Dropdown;
-				// dropdown.options?.splice(0, dropdown.options.length, ...this.getDropdownOptions(options));
+				const dropdown = this.getAccordionSectionChildObject(event.key, event.event.input.key) as Dropdown;
+				dropdown.options?.splice(0, dropdown.options.length, ...this.getDropdownOptions(options));
 			});
 		}
-	}
-
-	fillDropDownOption(listArray: any): Promise<any> {
-		const optionsList: any[] = [];
-		return new Promise(resolve => {
-			listArray.map((item: any) => {
-				optionsList.push({
-					id: item._id,
-					name: item.job_seeker,
-				});
-				resolve(optionsList);
-			});
-		});
-	}
-
-	getFilterItemIndex(key: string): number {
-		return this.filterSections.findIndex((filter: FilterAccordionSection) => {
-			return filter?.key === key;
-		});
 	}
 
 	getAccordionSectionChildObject(sectionKey: string, inputKey: string): FilterAccordionSectionChild | null {
@@ -231,5 +227,14 @@ export class AgencyApplicationsListComponent implements OnInit {
 				value: item.job_seeker,
 			};
 		});
+	}
+
+	filterChanged(data: { section: FilterAccordionSection; formGroupValue: any }): void {
+		this.filterFormSubmitted(data.formGroupValue);
+	}
+
+	filterFormSubmitted(formGroupValue: any): void {
+		// TODO: will call filter api
+		console.log(formGroupValue);
 	}
 }

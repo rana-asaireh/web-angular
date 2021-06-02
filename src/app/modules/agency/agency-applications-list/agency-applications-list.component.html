@@ -1,27 +1,34 @@
-<div class="d-flex justify-content-between align-items-center pb-3 my-3 border-bottom">
-	<span class="text-black font-weight-bold"> UI/UX Designer </span>
-	<hyr-button type="button" label="agency.back" classes="btn-primary" (clicked)="goBack()"></hyr-button>
-</div>
-<div class="row">
-	<div class="col-md-3">
-		<hyr-left-side-filter
-			[sections]="filterSections"
-			[searchTerm]="searchTerm"
-			(dropDownSearch)="dropDownSearch($event)"
-		></hyr-left-side-filter>
+<div class="my-3">
+	<div
+		*ngIf="!isSharedApplications"
+		class="d-flex justify-content-between align-items-center pb-3 my-3 border-bottom"
+	>
+		<span class="text-black font-weight-bold"> UI/UX Designer </span>
+		<hyr-button type="button" label="agency.back" classes="btn-primary" (clicked)="goBack()"></hyr-button>
 	</div>
-	<div class="col-md-9">
-		<div class="d-flex justify-content-between align-items-center mb-3">
-			<hyr-button
-				classes="btn-outline-primary"
-				label="agency.download_cv_template"
-				fontIcon="icomoon-export-to-excel fs-20"
-			></hyr-button>
-			<div class="d-flex">
-				<hyr-button type="button" classes="btn-primary mr-2" label="agency.upload_a_cv"></hyr-button>
-				<hyr-button type="button" classes="btn-primary" label="agency.import_bulk_cv"></hyr-button>
-			</div>
+	<div class="row">
+		<div class="col-md-3">
+			<hyr-left-side-filter
+				[sections]="filterSections"
+				(dropDownSearch)="dropDownSearch($event)"
+				(formSubmitted)="filterFormSubmitted($event)"
+				(filterChanged)="filterChanged($event)"
+			></hyr-left-side-filter>
 		</div>
-		<hyr-agency-applications-list-item *ngFor="let item of [1, 2, 3, 4, 5]"></hyr-agency-applications-list-item>
+		<div class="col-md-9">
+			<div *ngIf="!isSharedApplications" class="d-flex justify-content-between align-items-center mb-3">
+				<hyr-button
+					type="button"
+					classes="btn-outline-primary"
+					label="agency.download_cv_template"
+					fontIcon="icomoon-export-to-excel fs-20"
+				></hyr-button>
+				<div class="d-flex">
+					<hyr-button type="button" classes="btn-primary mr-2" label="agency.upload_a_cv"></hyr-button>
+					<hyr-button type="button" classes="btn-primary" label="agency.import_bulk_cv"></hyr-button>
+				</div>
+			</div>
+			<hyr-agency-applications-list-item *ngFor="let item of [1, 2, 3, 4, 5]"></hyr-agency-applications-list-item>
+		</div>
 	</div>
 </div>

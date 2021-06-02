@@ -1,5 +1,6 @@
 <div class="bg-white light-shadow p-3 mb-2 d-flex justify-content-between align-items-center">
 	<hyr-applicant-main-info
+		*ngIf="applicant"
 		[jobSeekerData]="applicant.job_application.jobseeker"
 		[applicationDate]="applicant.job_application.createdAt"
 	></hyr-applicant-main-info>
