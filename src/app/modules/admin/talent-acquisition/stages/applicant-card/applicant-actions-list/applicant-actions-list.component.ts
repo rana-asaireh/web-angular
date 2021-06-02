@@ -16,6 +16,7 @@ import { Rating } from '@shared/models/ratings.model';
 import { CandidateSearchService } from '../../../candidate-search/services/candidate-search.service';
 import { ShareToAgencyModalComponent } from '../../../../../agency/share-to-agency-modal/share-to-agency-modal.component';
 import { AgencyService } from '../../../../../agency/services/agency.service';
+import { JobPost } from '@shared/models/job-post-item.model';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -44,6 +45,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	@Input() actions: any[] = [];
 	@ViewChild('candidateHistoryModal') candidateHistoryModal: any;
 	@Input() applicantData!: Applicant;
+	@Input() jobDetails!: JobPost;
 	shareToAgencyModalReference: NgbModalRef | null = null;
 	actionsList: any = [];
 	activeModalAction = '';
@@ -155,7 +157,10 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				title: `talent_acquisition.share_to_agency`,
 				message: 'share_to_agency',
 				type: 'custom',
-				isAllowed: this.permissionsService.isAllowedAction(),
+				isAllowed: this.permissionsService.isAllowedAction('share_to_agency', {
+					applicationData: this.applicantData,
+					jobDetails: this.jobDetails,
+				}),
 			},
 		];
 

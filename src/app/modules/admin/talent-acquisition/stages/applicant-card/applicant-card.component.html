@@ -12,6 +12,7 @@
 			<hyr-applicant-actions-list
 				[actions]="actions"
 				[applicantData]="applicantData"
+				[jobDetails]="jobDetails"
 				(tagsAdded)="concatenateTags($event)"
 				(applicationRated)="reloadApplication.emit()"
 			></hyr-applicant-actions-list>

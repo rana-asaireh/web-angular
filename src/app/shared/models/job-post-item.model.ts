@@ -2,6 +2,7 @@ import { Admin } from './admin.model';
 import { Unit } from './org-structure';
 import { ExtraDetails } from './job-post.model';
 import { Approver } from '@shared/models/approver.model';
+import { Stage } from '@shared/models/stages.model';
 
 export interface Recruiter {
 	roles: string[];
@@ -17,6 +18,7 @@ export interface Recruiter {
 	login_count: number;
 	confirmed: boolean;
 	org_structures: any[];
+	stages_clone: Stage[];
 	__v: number;
 	reset_password_token: string;
 }

@@ -175,6 +175,7 @@ export const DROPDOWN_VALUES_SECTION_TYPES = {
 export const USER_TYPES = {
 	ADMIN: 'Admin',
 	JOB_SEEKER: 'Jobseeker',
+	AGENCY: 'Agency',
 };
 export const GRADES = [4, 5, 7, 100];
 export const TOAST_DEFAULT_DELAY = 5000;

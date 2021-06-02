@@ -23,6 +23,7 @@
 			[actions]="actions"
 			(applicantToggled)="applicantToggled($event)"
 			[applicantData]="applicantData"
+			[jobDetails]="jobDetails"
 			[defaultCurrency]="defaultCurrency"
 			(reloadApplication)="getApplicantsList(jobId, activeStage._id, pagination.page)"
 			*ngFor="let applicantData of applicantsList.docs"
