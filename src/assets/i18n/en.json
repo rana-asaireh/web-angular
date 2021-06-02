@@ -1278,6 +1278,10 @@
         "candidate": "Candidate",
         "move_to_on boarding": "Move To On Boarding",
 		"move_to_stage": "Move to {{stage}}",
+        "document_confirmation_message_rejection": "are you sure you want to reject this document?",
+        "rejection_reason_placeholder": "Please enter rejection reason",
+        "rejection_done_successfully": "Document rejected successfully",
+        "approved_done_successfully": "Document approved successfully",
 		"profile_accepted_successfully": "Profile accepted successfully",
 		"profile_rejected_successfully": "Profile rejected successfully",
 		"accepted_profile": "accepted",
@@ -1286,6 +1290,11 @@
 		"interview_venue": "Interview Venue",
 		"grade_ratio": "Grade Ratio",
         "share_to_agency": "Share to Agency"
+        "remove_from_folder": "Remove from folder",
+        "confirm_remove_from_folder": "Are you sure you want to remove this candidate from the current folder ?",
+        "job_seeker_removed_from_folder": "job seeker has been removed from folder successfully",
+        "waiting_to_submit": "this field should be submitted by {{userType}} first",
+        "waiting_to_upload": "this file should be uploaded by {{userType}} first"
 	},
 	"candidate_search": {
 		"all_candidates": "All candidates",
@@ -1311,6 +1320,8 @@
 		"functional_area": "Functional Area",
 		"job_type":"Job Type",
 		"professional_information": "Professional Information",
+		"assigned_on": "Assigned on",
+		"download_cv_template": "Download CV Template",
         "all_agencies": "All Agencies",
         "add_new_agency": "Add New Agency",
         "country": "Country",

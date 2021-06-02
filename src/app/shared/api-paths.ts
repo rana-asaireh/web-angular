@@ -202,10 +202,13 @@ export const apiPaths = {
 		},
 		talentAcquisition: {
 			foldersList: `${environment.apiPath}/folders`,
+			getFolder: `${environment.apiPath}/folders/{id}`,
+			foldersJobseekers: `${environment.apiPath}/folders/{id}/jobseekers`,
 			createFolder: `${environment.apiPath}/folders`,
 			deleteFolder: `${environment.apiPath}/folders/{id}`,
 			updateFolder: `${environment.apiPath}/folders/{id}`,
 			addToFolder: `${environment.apiPath}/folders/{id}/jobseekers`,
+			removeFromFolder: `${environment.apiPath}/folders/{id}/jobseekers/{jobseekerId}`,
 			applicantsList: `${environment.apiPath}/job-applications`,
 			shortlistCandidate: `${environment.apiPath}/job-applications/{id}/shortlist`,
 			shortCandidateToJob: `${environment.apiPath}/job-applications/shortlist`,
@@ -242,6 +245,9 @@ export const apiPaths = {
 			sharedOffersList: `${environment.apiPath}/job-offer/approver-job-offers`,
 			offerActionForApprovers: `${environment.apiPath}/job-offer/{id}/approver-action`,
 			offerActionForSeeker: `${environment.apiPath}/job-offer/{id}/candidate-action`,
+			updateChecklistItem: `${environment.apiPath}/job-applications/{id}/checklist`,
+			getChecklistItems: `${environment.apiPath}/job-applications/{application_id}/checklist/{stage_id}`,
+			checklistItemApproval: `${environment.apiPath}/job-applications/{id}/accept-reject`,
 		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,
@@ -326,6 +332,8 @@ export const apiPaths = {
 	},
 	timezones: `${environment.apiPath}/timezones`,
 	agency: {
+		sharedJobs: `${environment.apiPath}/agencies/shared-jobs`,
+		statistics: `${environment.apiPath}/agencies/statistics`,
 		getAll: `${environment.apiPath}/agencies`,
 		add: `${environment.apiPath}/agencies`,
 		update: `${environment.apiPath}/agencies/{id}`,

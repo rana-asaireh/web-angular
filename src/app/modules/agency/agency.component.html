@@ -8,7 +8,7 @@
 		</div>
 		<div class="bg-white d-flex justify-content-between align-items-center p-3 fs-16">
 			<div class="d-flex justify-content-center align-items-center">
-				<div class="bg-body fixed-square mr-2 d-flex justify-content-center align-items-center">
+				<div class="bg-body fixed-square mr-3 d-flex justify-content-center align-items-center">
 					<span class="material-icons opacity-3"> view_module </span>
 				</div>
 				<div>
@@ -24,11 +24,15 @@
 
 			<div class="d-flex">
 				<div class="fixed-rectangle bg-body mr-2 d-flex flex-column justify-content-center align-items-center">
-					<div class="font-weight-bold fs-17">{{ agency.jobs_assigned }}</div>
+					<div class="font-weight-bold fs-17" *ngIf="agencyStatistics">
+						{{ agencyStatistics.jobs_assigned }}
+					</div>
 					<div class="opacity-4 fs-16">{{ 'agency.no_of_jobs_assigned' | translate }}</div>
 				</div>
 				<div class="fixed-rectangle bg-body mr-2 d-flex flex-column justify-content-center align-items-center">
-					<div class="font-weight-bold fs-17">{{ agency.profiles_uploaded }}</div>
+					<div class="font-weight-bold fs-17" *ngIf="agencyStatistics">
+						{{ agencyStatistics.profiles_uploaded }}
+					</div>
 					<div class="opacity-4 fs-16">{{ 'agency.no_of_profiles_uploaded' | translate }}</div>
 				</div>
 			</div>

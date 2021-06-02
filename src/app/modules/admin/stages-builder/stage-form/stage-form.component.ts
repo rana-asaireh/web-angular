@@ -344,10 +344,12 @@ export class StageFormComponent implements OnInit {
 	getCategoryPayload(category: any): any {
 		return {
 			name: category.name,
-			project_locations: category.selectedProjectLocations?.map((projectLocation: any) => projectLocation.key),
-			candidate_nationalities: category.selectedCandidateNationalities?.map(
-				(nationality: any) => nationality.key,
-			),
+			project_locations: category.selectedProjectLocations?.length
+				? category.selectedProjectLocations?.map((projectLocation: any) => projectLocation.key)
+				: undefined,
+			candidate_nationalities: category.selectedCandidateNationalities?.length
+				? category.selectedCandidateNationalities?.map((nationality: any) => nationality.key)
+				: undefined,
 			check_list: category.check_list && category.check_list.length ? category.check_list : undefined,
 		};
 	}

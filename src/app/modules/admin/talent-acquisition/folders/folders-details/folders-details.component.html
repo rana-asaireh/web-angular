@@ -1,0 +1,16 @@
+<div class="d-flex flex-column">
+	<!-- folder page content -->
+	<div class="row">
+		<div class="col-12">
+			<!-- TODO: listen for filtering -->
+			<hyr-candidates-list
+				*ngIf="folderJobseekers"
+				[candidates]="folderJobseekers"
+				[title]="folderName"
+				[hideStatus]="true"
+				(removedFromFolder)="loadFolderJobseekers()"
+				(pageChanged)="loadFolderJobseekers($event)"
+			></hyr-candidates-list>
+		</div>
+	</div>
+</div>

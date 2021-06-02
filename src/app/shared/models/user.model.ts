@@ -21,6 +21,7 @@ export interface User {
 	reset_password_sent_at?: any;
 	last_sign_in_ip: string;
 	preferred_lang: string;
+	nationality?: string;
 	__v: number;
 }
 export interface UsersList {

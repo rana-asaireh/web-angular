@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { Agency } from '@shared/models/agency.model';
+import { Agency, AgencyStatistics } from '@shared/models/agency.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { AgencyService } from './service/agency.service';
 
 @Component({
 	selector: 'hyr-agency',
@@ -8,16 +9,24 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 	styleUrls: ['./agency.component.scss'],
 })
 export class AgencyComponent implements OnInit {
-	constructor(private currentUserService: CurrentUserService) {}
-
 	agency!: Agency;
 	activeTab = 'shared_jobs';
+	agencyStatistics!: AgencyStatistics;
+
+	constructor(private currentUserService: CurrentUserService, private agencyService: AgencyService) {}
 
 	ngOnInit(): void {
-		this.agency = (this.currentUserService.getUserData().user as any) as Agency; // fix this
+		this.agency = (this.currentUserService.getUserData().user as any) as Agency;
+		this.getAgencyStatistics();
 	}
 
 	changeTab(tabId: string): void {
 		this.activeTab = tabId;
+	}
+
+	getAgencyStatistics(): void {
+		this.agencyService.getAgencyStatistics().subscribe(data => {
+			this.agencyStatistics = data;
+		});
 	}
 }
