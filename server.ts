@@ -1,3 +1,5 @@
+console.log('at the beginning of server.ts');
+
 import 'zone.js/dist/zone-node';
 
 import { ngExpressEngine } from '@nguniversal/express-engine';
@@ -6,10 +8,26 @@ import { join } from 'path';
 import { AppServerModule } from './src/main.server';
 import { APP_BASE_HREF } from '@angular/common';
 import { existsSync } from 'fs';
+
+(global as any).WebSocket = require('ws');
+(global as any).XMLHttpRequest = require('xhr2');
+const domino = require('domino');
+const fs = require('fs');
+const path = require('path');
+const distFolder = join(process.cwd(), 'dist/hyrdd/browser');
+const template = fs.readFileSync(path.join(distFolder, 'index.html')).toString();
+const win = domino.createWindow(template.toString());
+(global as any).window = win;
+(global as any).document = win.document;
+(global as any).self = win;
+(global as any).IDBIndex = win.IDBIndex;
+(global as any).document = win.document;
+(global as any).navigator = win.navigator;
+(global as any).getComputedStyle = win.getComputedStyle;
+
 // The Express app is exported so that it can be used by serverless Functions.
 export function app(): express.Express {
 	const server = express();
-	const distFolder = join(process.cwd(), 'dist/hyrdd/browser');
 	const indexHtml = existsSync(join(distFolder, 'index.original.html')) ? 'index.original.html' : 'index';
 
 	// Our Universal express-engine (found @ https://github.com/angular/universal/tree/master/modules/express-engine)

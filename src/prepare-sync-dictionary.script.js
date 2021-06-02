@@ -1,5 +1,4 @@
 console.log('parsing dictionary start');
-console.log(__dirname);
 const fs = require('fs');
 
 const en = fs.readFileSync(`${__dirname}/assets/i18n/en.json`, {
