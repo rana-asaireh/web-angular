@@ -15,6 +15,7 @@ import { InputsGeneratorService } from '../form-inputs/services/inputs-generator
 export class SearchBarComponent implements OnInit {
 	@Input() isLoading = false;
 	@Input() hideFilter = false;
+	@Input() hasReset = false;
 	@Input() hideInputSearch = false;
 	@Input() showRangeTo = false;
 	@Input() showRangeFrom = false;
@@ -25,6 +26,7 @@ export class SearchBarComponent implements OnInit {
 	@Output() filterChange = new EventEmitter();
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() queryFieldChange = new EventEmitter<any>();
+	@Output() searchReset = new EventEmitter<any>();
 
 	@Input() form: FormGroup = new FormGroup({});
 	formData = {};

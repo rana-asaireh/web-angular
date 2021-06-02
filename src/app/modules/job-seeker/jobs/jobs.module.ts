@@ -48,5 +48,6 @@ import { TalentAcquisitionModule } from '../../admin/talent-acquisition/talent-a
 		NgbModule,
 		TalentAcquisitionModule,
 	],
+	exports: [JobListItemComponent, AllJobsComponent],
 })
 export class JobsModule {}

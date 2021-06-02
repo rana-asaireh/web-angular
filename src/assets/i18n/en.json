@@ -766,6 +766,7 @@
 		"delete": "Delete",
 		"search": "Search",
 		"month": "Month",
+        "reset": "Reset",
         "deleted": "deleted",
 		"more_than_max": "More than {{max}}"
 	},

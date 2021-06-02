@@ -7,6 +7,7 @@ import { RouterModule } from '@angular/router';
 import { SharedModule } from '@shared/shared.module';
 import { JobSeekerLayoutComponent } from './job-seeker-layout/job-seeker-layout.component';
 import { AgencyLayoutComponent } from './agency-layout/agency-layout.component';
+import { PublicPagesLayoutComponent } from './public-pages-layout/public-pages-layout.component';
 @NgModule({
 	declarations: [
 		AdminLayoutComponent,
@@ -14,6 +15,7 @@ import { AgencyLayoutComponent } from './agency-layout/agency-layout.component';
 		UnauthenticatedLayoutComponent,
 		JobSeekerLayoutComponent,
 		AgencyLayoutComponent,
+		PublicPagesLayoutComponent,
 	],
 	imports: [CommonModule, RouterModule, SharedModule],
 })

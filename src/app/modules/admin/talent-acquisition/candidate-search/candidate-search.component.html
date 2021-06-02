@@ -3,6 +3,7 @@
 		<div class="col-12">
 			<hyr-candidates-list
 				(searchSubmitted)="search($event)"
+				(searchReset)="reset()"
 				(filterSubmitted)="filter($event)"
 				(pageChanged)="changePage($event)"
 				[filters]="filters"
