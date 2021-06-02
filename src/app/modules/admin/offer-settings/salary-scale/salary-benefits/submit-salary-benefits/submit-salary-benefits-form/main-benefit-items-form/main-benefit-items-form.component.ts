@@ -93,7 +93,7 @@ export class MainBenefitItemsFormComponent implements OnInit {
 							new TextBox({
 								key: 'index',
 								label: '',
-								value: this.mainBenefits.length,
+								value: this.mainBenefits.length + 1,
 							}),
 						),
 					}),
@@ -110,7 +110,7 @@ export class MainBenefitItemsFormComponent implements OnInit {
 							new TextBox({
 								key: 'index',
 								label: '',
-								value: this.mainBenefits.length,
+								value: this.mainBenefits.length + 1,
 							}),
 						),
 					}),
@@ -128,7 +128,7 @@ export class MainBenefitItemsFormComponent implements OnInit {
 							new TextBox({
 								key: 'index',
 								label: '',
-								value: this.mainBenefits.length,
+								value: this.mainBenefits.length + 1,
 							}),
 						),
 						subBenefits: this.fb.array([]),
@@ -145,20 +145,18 @@ export class MainBenefitItemsFormComponent implements OnInit {
 			'settings.offer_settings.are_you_sure_want_to_delete_this_main_benefit',
 		);
 
-		modal.result
-			.then(result => {
-				if (result) {
-					// reflect the removed item on main benefit group
-					this.mainBenefits.removeAt(
-						this.benefitsToShow[this.SALARY_BENEFITS_TYPES[benefitTypeTab]][index].controls.index.value - 1,
-					);
+		// get index of benefit to be deleted from main benefit
+		const indexOfItemToDelete = this.mainBenefits.controls.findIndex((mainBenefit: any) => {
+			// will get the index of its position on main benefit array
+			return mainBenefit.value.index === index;
+		});
 
-					// remove the item from the show benefits list
-					this.benefitsToShow[this.SALARY_BENEFITS_TYPES[benefitTypeTab]].splice(index);
-				}
-			})
-			.catch(() => {})
-			.finally();
+		modal.result.then(result => {
+			if (result) {
+				this.mainBenefits.removeAt(indexOfItemToDelete);
+				this.getBenefitsList(SALARY_BENEFITS_TYPES[benefitTypeTab]);
+			}
+		});
 	}
 
 	showSelectBenefitType(): void {
@@ -167,12 +165,9 @@ export class MainBenefitItemsFormComponent implements OnInit {
 			centered: true,
 		});
 
-		this.benefitTypeModalReference.result.then(
-			(value: any) => {
-				this.addNewBenefitForm(value.benefitTypes);
-			},
-			() => {},
-		);
+		this.benefitTypeModalReference.result.then((value: any) => {
+			this.addNewBenefitForm(value.benefitTypes);
+		});
 	}
 
 	validatePercentageTotal(): void {
