@@ -35,4 +35,25 @@ export class AgencyService {
 			}),
 		);
 	}
+
+	getUploadedApplicationsToJobPost(
+		jobPostId: string,
+		options: {
+			// add type
+			page: number;
+			params: { name: string; value: string }[];
+		},
+	): Observable<any> {
+		let params = new HttpParams();
+		params = params.append('job_post', jobPostId);
+		params = params.append('page', options.page + '');
+		options.params.forEach(param => {
+			params = params.append(param.name, param.value);
+		});
+		return this.http.get(apiPaths.agency.uploadedApplications, { params }).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
 }

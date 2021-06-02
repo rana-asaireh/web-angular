@@ -14,6 +14,7 @@ import { SharedJobItemComponent } from './shared-jobs-list/shared-job-item/share
 import { AgencyApplicationsListComponent } from './agency-applications-list/agency-applications-list.component';
 import { AgencyApplicationsListItemComponent } from './agency-applications-list/agency-applications-list-item/agency-applications-list-item.component';
 import { TalentAcquisitionModule } from 'src/app/modules/admin/talent-acquisition/talent-acquisition.module';
+import { SharedJobUploadedCvsListComponent } from './shared-jobs-list/shared-job-uploaded-cvs-list/shared-job-uploaded-cvs-list.component';
 
 @NgModule({
 	declarations: [
@@ -26,6 +27,7 @@ import { TalentAcquisitionModule } from 'src/app/modules/admin/talent-acquisitio
 		SharedJobItemComponent,
 		AgencyApplicationsListComponent,
 		AgencyApplicationsListItemComponent,
+		SharedJobUploadedCvsListComponent,
 	],
 	imports: [CommonModule, AgencyRoutingModule, NgbModule, SharedModule, ReactiveFormsModule, TalentAcquisitionModule],
 })
