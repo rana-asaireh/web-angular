@@ -1,16 +1,18 @@
 import { Location } from '@angular/common';
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
-import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
+import { DROPDOWN_VALUES_SECTION_TYPES, getPaginationInitials } from '@shared/constants';
+import { Applicants } from '@shared/models/applicant';
 import { List } from '@shared/models/dropdown-values.model';
 import {
 	FilterAccordionSection,
 	FilterAccordionSectionBasicChild,
 	FilterAccordionSectionChild,
 } from '@shared/models/filterAccordionSection.model';
+import { Pagination } from '@shared/models/pagination.model';
 import { combineLatest, Observable } from 'rxjs';
 import { CountriesAndCitiesService } from '../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { ExperienceLevelsService } from '../../admin/dropdown-values/experience-levels/experience-levels.service';
@@ -21,10 +23,15 @@ import { GendersService } from '../../admin/dropdown-values/genders/genders.serv
 	templateUrl: './agency-applications-list.component.html',
 	styleUrls: ['./agency-applications-list.component.scss'],
 })
-export class AgencyApplicationsListComponent implements OnInit {
+export class AgencyApplicationsListComponent implements OnInit, OnChanges {
 	@Input() isSharedApplications = false;
+	@Input() jobTitle = '';
+	@Input() applicationList!: Applicants;
+	@Output() pageChanged: EventEmitter<any> = new EventEmitter<any>();
 
 	filterSections: FilterAccordionSection[] = [];
+	pagination: Pagination = getPaginationInitials();
+	filterParams: { name: string; value: string }[] = [];
 
 	constructor(
 		private location: Location,
@@ -36,6 +43,12 @@ export class AgencyApplicationsListComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.fillFilterSections();
+	}
+
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.applicationList) {
+			// this.setPagination(this.applicationList.page, this.applicationList.totalDocs, this.applicationList.limit);
+		}
 	}
 
 	goBack(): void {
@@ -236,5 +249,16 @@ export class AgencyApplicationsListComponent implements OnInit {
 	filterFormSubmitted(formGroupValue: any): void {
 		// TODO: will call filter api
 		console.log(formGroupValue);
+	}
+
+	setPagination(page: number, collectionSize: number, pageSize: number): void {
+		this.pagination.page = page;
+		this.pagination.collectionSize = collectionSize;
+		this.pagination.pageSize = pageSize;
+	}
+
+	changePage(event: any): void {
+		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+		this.pageChanged.emit({ page: this.pagination.page, filters: this.filterParams });
 	}
 }

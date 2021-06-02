@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { Applicant } from '@shared/models/applicant';
 
 @Component({
 	selector: 'hyr-agency-applications-list-item',
@@ -6,8 +7,7 @@ import { Component, Input, OnInit } from '@angular/core';
 	styleUrls: ['./agency-applications-list-item.component.scss'],
 })
 export class AgencyApplicationsListItemComponent implements OnInit {
-	// TODO: add types when BE is ready
-	@Input() applicant: any;
+	@Input() applicant!: Applicant;
 
 	constructor() {}
 

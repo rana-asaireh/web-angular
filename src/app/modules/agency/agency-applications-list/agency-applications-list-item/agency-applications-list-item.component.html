@@ -1,11 +1,10 @@
 <div class="bg-white light-shadow p-3 mb-2 d-flex justify-content-between align-items-center">
-	<hyr-applicant-main-info
-		*ngIf="applicant"
-		[jobSeekerData]="applicant.job_application.jobseeker"
-		[applicationDate]="applicant.job_application.createdAt"
-	></hyr-applicant-main-info>
-	<div class="p-4 bg-body d-flex flex-column justify-content-center align-items-center">
-		<span class="text-black font-weight-bold">10</span>
+	<hyr-applicant-main-info *ngIf="applicant" [jobSeekerData]="applicant.jobseeker"></hyr-applicant-main-info>
+	<div
+		*ngIf="applicant.jobseeker.years_of_experience"
+		class="p-4 bg-body d-flex flex-column justify-content-center align-items-center"
+	>
+		<span class="text-black font-weight-bold">{{ applicant.jobseeker.years_of_experience }}</span>
 		<span class="fs-14 opacity-4">{{ 'agency.years_of_experience' | translate }}</span>
 	</div>
 </div>

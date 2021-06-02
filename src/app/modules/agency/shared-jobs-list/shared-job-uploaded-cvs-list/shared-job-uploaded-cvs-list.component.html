@@ -1,1 +1,5 @@
-<p>shared-job-uploaded-cvs-list works!</p>
+<hyr-agency-applications-list
+	[jobTitle]="jobTitle"
+	[applicationList]="uploadedApplications"
+	(pageChanged)="pageChanged($event)"
+></hyr-agency-applications-list>

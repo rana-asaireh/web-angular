@@ -3,7 +3,7 @@
 		*ngIf="!isSharedApplications"
 		class="d-flex justify-content-between align-items-center pb-3 my-3 border-bottom"
 	>
-		<span class="text-black font-weight-bold"> UI/UX Designer </span>
+		<span class="text-black font-weight-bold text-capitalize">{{ jobTitle }}</span>
 		<hyr-button type="button" label="agency.back" classes="btn-primary" (clicked)="goBack()"></hyr-button>
 	</div>
 	<div class="row">
@@ -28,7 +28,24 @@
 					<hyr-button type="button" classes="btn-primary" label="agency.import_bulk_cv"></hyr-button>
 				</div>
 			</div>
-			<hyr-agency-applications-list-item *ngFor="let item of [1, 2, 3, 4, 5]"></hyr-agency-applications-list-item>
+			<div *ngIf="applicationList">
+				<hyr-agency-applications-list-item
+					[applicant]="applicant"
+					*ngFor="let applicant of applicationList.docs"
+				></hyr-agency-applications-list-item>
+			</div>
+			<hyr-no-results-found
+				[noResultsFound]="!applicationList || !applicationList.docs.length"
+			></hyr-no-results-found>
+			<hyr-pagination
+				*ngIf="applicationList && applicationList.totalPages > 1"
+				(valueChange)="changePage($event)"
+				[page]="pagination.page"
+				[collectionSize]="pagination.collectionSize"
+				[pageSize]="pagination.pageSize"
+				class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
+				[maxSize]="2"
+			></hyr-pagination>
 		</div>
 	</div>
 </div>

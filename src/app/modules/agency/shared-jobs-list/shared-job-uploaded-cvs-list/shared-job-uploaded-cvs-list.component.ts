@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, ParamMap } from '@angular/router';
+import { Applicants } from '@shared/models/applicant';
 import { AgencyService } from '../../service/agency.service';
 
 @Component({
@@ -8,14 +10,27 @@ import { AgencyService } from '../../service/agency.service';
 })
 export class SharedJobUploadedCvsListComponent implements OnInit {
 	jobPostId = '';
+	jobTitle = '';
+	uploadedApplications!: Applicants;
 
-	constructor(private agencyService: AgencyService) {}
+	constructor(private agencyService: AgencyService, private route: ActivatedRoute) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.route.paramMap.subscribe((params: ParamMap) => {
+			this.jobPostId = params.get('jobId') as string;
+			this.jobTitle = params.get('jobTitle') as string;
+			this.loadUploadedCVsList(this.jobPostId, 1, []);
+		});
+	}
 
 	loadUploadedCVsList(jobPostId: string, page: number, params: { name: string; value: string }[]): void {
 		this.agencyService.getUploadedApplicationsToJobPost(jobPostId, { page, params }).subscribe(data => {
-			console.log(data);
+			this.uploadedApplications = data;
+			console.log(this.uploadedApplications);
 		});
+	}
+
+	pageChanged({ page, filterParams }: any): void {
+		this.loadUploadedCVsList(this.jobPostId, page, filterParams);
 	}
 }

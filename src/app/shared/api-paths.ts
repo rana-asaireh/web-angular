@@ -338,6 +338,6 @@ export const apiPaths = {
 		add: `${environment.apiPath}/agencies`,
 		update: `${environment.apiPath}/agencies/{id}`,
 		delete: `${environment.apiPath}/agencies/{id}`,
-		uploadedApplications: `${environment.apiPath}/agencies/job-applications`,
+		uploadedApplications: `${environment.apiPath}/agencies/uploaded-job-applications`,
 	},
 };
