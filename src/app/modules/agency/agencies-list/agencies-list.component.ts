@@ -173,7 +173,6 @@ export class AgenciesListComponent implements OnInit {
 						this.getAgenciesList();
 					});
 				} else if ($event) {
-					console.log(value.value);
 					this.agencyService.updateAgency(value.value, $event._id).subscribe(() => {
 						this.toastService.show(this.translateService.instant('agency.agency_updated_successfully'), {
 							classname: 'bg-success text-light',
@@ -276,7 +275,6 @@ export class AgenciesListComponent implements OnInit {
 	}
 
 	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
-		console.log($event);
 		this.searchLoading = true;
 		this.getAgenciesList(1, {}, $event.filter);
 	}

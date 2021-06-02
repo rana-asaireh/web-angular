@@ -52,7 +52,6 @@ export class PublishedPostItemComponent implements OnInit {
 	init(): void {
 		this.getStatus();
 		this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(this.status);
-		console.log(this.actions);
 	}
 
 	getStatus(): void {

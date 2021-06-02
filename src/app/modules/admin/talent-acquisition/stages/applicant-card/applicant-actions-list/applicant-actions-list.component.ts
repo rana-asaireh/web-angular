@@ -206,7 +206,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	}
 
 	shareToAgency(): void {
-		console.log(this.applicantData);
 		this.shareToAgencyModalReference = this.modalService.open(ShareToAgencyModalComponent, { centered: true });
 		this.shareToAgencyModalReference.componentInstance.isMultiple = false;
 

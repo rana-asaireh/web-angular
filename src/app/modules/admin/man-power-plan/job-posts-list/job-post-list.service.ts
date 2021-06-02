@@ -186,9 +186,7 @@ export class JobPostListService {
 	}
 
 	filterActionsBasedOnJobPostStatus(status: string): any[] {
-		console.log(status);
 		const actionsBasedOnRole = this.getActionsBasedOnRole();
-		console.log(actionsBasedOnRole);
 		if (status === 'Requested - Pending') {
 			// cancel, put on hold, details
 			return actionsBasedOnRole.filter(action => {
