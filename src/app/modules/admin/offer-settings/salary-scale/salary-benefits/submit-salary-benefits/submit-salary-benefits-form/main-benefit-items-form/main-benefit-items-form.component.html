@@ -22,13 +22,7 @@
 			<a ngbNavLink>{{ 'settings.offer_settings.' + SALARY_BENEFITS_TYPES[benefitTypeTab] | translate }}</a>
 
 			<ng-template ngbNavContent>
-				<div
-					*ngFor="
-						let benefit of benefitsToShow[SALARY_BENEFITS_TYPES[benefitTypeTab]];
-						let last = last;
-						let index = index
-					"
-				>
+				<div *ngFor="let benefit of benefitsToShow[SALARY_BENEFITS_TYPES[benefitTypeTab]]; let index = index">
 					<h5 class="text-warning fs-16 my-3" *ngIf="showPercentageTotalWarningMessage && index === 0">
 						{{ 'settings.offer_settings.total_main_percentage_should_equal_100' | translate }}
 					</h5>
@@ -37,12 +31,11 @@
 						[mainBenefits]="mainBenefits"
 						[mainBenefitFormGroup]="benefitsToShowFormGroup(index, SALARY_BENEFITS_TYPES[benefitTypeTab])"
 						(percentageUpdated)="percentageUpdated()"
-						(removeMainBenefit)="removeMainBenefit($event, benefitTypeTab)"
+						(removeMainBenefit)="removeMainBenefit(benefit.value.index, benefitTypeTab)"
 						(showSelectBenefitType)="showSelectBenefitType()"
 						[name]="name"
 						[amount]="amount"
 						[percentage]="percentage"
-						[index]="index"
 						class="row w-100 mb-3 pb-3 border-bottom"
 					></hyr-main-benefit-item-form>
 				</div>

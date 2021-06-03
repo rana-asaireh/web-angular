@@ -13,13 +13,19 @@ import { SharedApplicationsListComponent } from './shared-applications-list/shar
 import { SharedJobItemComponent } from './shared-jobs-list/shared-job-item/shared-job-item.component';
 import { AgencyApplicationsListComponent } from './agency-applications-list/agency-applications-list.component';
 import { AgencyApplicationsListItemComponent } from './agency-applications-list/agency-applications-list-item/agency-applications-list-item.component';
-import { TalentAcquisitionModule } from 'src/app/modules/admin/talent-acquisition/talent-acquisition.module';
 import { SharedJobUploadedCvsListComponent } from './shared-jobs-list/shared-job-uploaded-cvs-list/shared-job-uploaded-cvs-list.component';
+import { UploadCvSubmitComponent } from './shared-jobs-list/shared-job-item/upload-cv-submit/upload-cv-submit.component';
+import { UploadCvSubmitFormComponent } from './shared-jobs-list/shared-job-item/upload-cv-submit/upload-cv-submit-form/upload-cv-submit-form.component';
+import { AgencyApplicantInfoComponent } from './agency-applications-list/agency-applications-list-item/agency-applicant-info/agency-applicant-info.component';
 
 @NgModule({
 	declarations: [
 		AgencyComponent,
 		SharedJobsListComponent,
+		SharedApplicationsListComponent,
+		SharedJobItemComponent,
+		UploadCvSubmitComponent,
+		UploadCvSubmitFormComponent,
 		AgenciesListComponent,
 		AgencyItemComponent,
 		SharedApplicationsListComponent,
@@ -28,7 +34,9 @@ import { SharedJobUploadedCvsListComponent } from './shared-jobs-list/shared-job
 		AgencyApplicationsListComponent,
 		AgencyApplicationsListItemComponent,
 		SharedJobUploadedCvsListComponent,
+		AgencyApplicantInfoComponent,
 	],
-	imports: [CommonModule, AgencyRoutingModule, NgbModule, SharedModule, ReactiveFormsModule, TalentAcquisitionModule],
+	imports: [CommonModule, AgencyRoutingModule, NgbModule, SharedModule, ReactiveFormsModule],
+	exports: [UploadCvSubmitComponent],
 })
 export class AgencyModule {}

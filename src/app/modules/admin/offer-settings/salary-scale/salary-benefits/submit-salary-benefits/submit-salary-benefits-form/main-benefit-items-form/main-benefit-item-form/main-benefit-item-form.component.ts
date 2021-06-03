@@ -19,8 +19,6 @@ export class MainBenefitItemFormComponent implements OnInit {
 	@Input() name!: InputBase;
 	@Input() amount!: InputBase;
 	@Input() percentage!: InputBase;
-	@Input() last = false;
-	@Input() index!: number;
 
 	ngOnInit(): void {}
 }
