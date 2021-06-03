@@ -960,7 +960,8 @@
 		"open_job_post_confirmation": "Are you sure you want to open this job post?",
 		"save_and_request_job": "Save and request job",
 		"request_successfully": "Request successfully",
-		"salary_scale_structure": "Salary scale structure"
+		"salary_scale_structure": "Salary scale structure",
+		"back": "Back"
 	},
 	"talent_acquisition": {
 		"location": "Location",
@@ -1367,6 +1368,7 @@
         "agency_added_successfully": "Agency added successfully",
         "agency_removed_successfully": "Agency removed successfully",
         "agency_updated_successfully": "Agency Updated Successfully",
-		"back": "Back"
+		"back": "Back",
+		"view_job_details": "View Job Details"
     }
 }

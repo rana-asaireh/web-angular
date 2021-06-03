@@ -284,6 +284,10 @@ export class AgencyApplicationsListComponent implements OnInit {
 	}
 
 	redirectToUploadCV(): void {
-		this.router.navigate(['agency/upload_cv', { jobPost: this.jobInfo?.jobId }]);
+		this.router.navigate(['agency/upload-cv', { jobPost: this.jobInfo?.jobId }]);
+	}
+
+	redirectToJobDetails(): void {
+		this.router.navigate(['agency/job-details/' + this.jobInfo?.jobId]);
 	}
 }
