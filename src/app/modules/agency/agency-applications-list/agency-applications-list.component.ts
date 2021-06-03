@@ -19,7 +19,7 @@ import { combineLatest, Observable } from 'rxjs';
 import { CountriesAndCitiesService } from '../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { ExperienceLevelsService } from '../../admin/dropdown-values/experience-levels/experience-levels.service';
 import { GendersService } from '../../admin/dropdown-values/genders/genders.service';
-import { AgencyService } from '../service/agency.service';
+import { AgencyService } from '../agency.service';
 
 @Component({
 	selector: 'hyr-agency-applications-list',
@@ -27,7 +27,6 @@ import { AgencyService } from '../service/agency.service';
 	styleUrls: ['./agency-applications-list.component.scss'],
 })
 export class AgencyApplicationsListComponent implements OnInit {
-	@Input() isSharedApplications = false;
 	@Input() jobInfo: { jobId: string; jobTitle: string } | undefined;
 
 	applicationList!: Applicants;
@@ -51,11 +50,18 @@ export class AgencyApplicationsListComponent implements OnInit {
 	}
 
 	loadApplicationList(page: number, params: { name: string; value: string }[]): void {
-		if (this.isSharedApplications) {
-			// TODO: load shared applications
-		} else {
+		if (this.jobInfo) {
 			this.loadUploadedCVsList(this.jobInfo?.jobId || '', page, params);
+		} else {
+			this.loadSharedApplicationsList(page);
 		}
+	}
+
+	loadSharedApplicationsList(page: number): void {
+		this.agencyService.getSharedApplicationsWithAgency(page).subscribe(data => {
+			this.applicationList = data;
+			this.setPagination(data.page, data.totalDocs, data.limit);
+		});
 	}
 
 	loadUploadedCVsList(jobPostId: string, page: number, params: { name: string; value: string }[]): void {

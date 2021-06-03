@@ -9,7 +9,6 @@ import { AgenciesListComponent } from './agencies-list/agencies-list.component';
 import { AgencyItemComponent } from './agencies-list/agency-item/agency-item.component';
 import { AddAgencyModalComponent } from './add-agency-modal/add-agency-modal.component';
 import { SharedJobsListComponent } from './shared-jobs-list/shared-jobs-list.component';
-import { SharedApplicationsListComponent } from './shared-applications-list/shared-applications-list.component';
 import { SharedJobItemComponent } from './shared-jobs-list/shared-job-item/shared-job-item.component';
 import { AgencyApplicationsListComponent } from './agency-applications-list/agency-applications-list.component';
 import { AgencyApplicationsListItemComponent } from './agency-applications-list/agency-applications-list-item/agency-applications-list-item.component';
@@ -22,15 +21,12 @@ import { AgencyApplicantInfoComponent } from './agency-applications-list/agency-
 	declarations: [
 		AgencyComponent,
 		SharedJobsListComponent,
-		SharedApplicationsListComponent,
 		SharedJobItemComponent,
 		UploadCvSubmitComponent,
 		UploadCvSubmitFormComponent,
 		AgenciesListComponent,
 		AgencyItemComponent,
-		SharedApplicationsListComponent,
 		AddAgencyModalComponent,
-		SharedJobItemComponent,
 		AgencyApplicationsListComponent,
 		AgencyApplicationsListItemComponent,
 		SharedJobUploadedCvsListComponent,

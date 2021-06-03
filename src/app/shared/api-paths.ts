@@ -340,5 +340,6 @@ export const apiPaths = {
 		update: `${environment.apiPath}/agencies/{id}`,
 		delete: `${environment.apiPath}/agencies/{id}`,
 		uploadedApplications: `${environment.apiPath}/agencies/uploaded-job-applications`,
+		sharedApplications: `${environment.apiPath}/agencies/shared-applications`,
 	},
 };
