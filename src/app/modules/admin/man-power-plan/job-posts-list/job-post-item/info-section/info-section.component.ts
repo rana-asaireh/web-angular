@@ -59,6 +59,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	init(): void {
 		this.getStatus();
 		if (this.type === 'job_requisitions' && this.received) {
+			console.log(this.jobPost);
 			this.actions = this.jobPostListService.getReceivedJobActions(this.jobPost as any);
 		} else {
 			this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(this.status);
