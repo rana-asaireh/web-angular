@@ -1,4 +1,4 @@
-<div class="bg-white border-top border-left border-right border-bottom">
+<div class="bg-white border-top border-left border-right border-bottom left-side-filter">
 	<form (ngSubmit)="emitFormData()" [formGroup]="formGroup" (reset)="emitFormData()">
 		<div *ngIf="!hideSearchBar" class="d-flex justify-content-center align-items-center p-3">
 			<hyr-search-bar [hideFilter]="true" [form]="formGroup" (formSubmitted)="emitFormData()"></hyr-search-bar>

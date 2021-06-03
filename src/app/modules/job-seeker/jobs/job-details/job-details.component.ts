@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, ParamMap } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { JobSeekerJobsService } from '../job-seeker-jobs.service';
 import { apiPaths } from '@shared/api-paths';
 import { JobPostGETModel } from '@shared/models/job-post.model';
@@ -10,7 +10,11 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 	styleUrls: ['./job-details.component.scss'],
 })
 export class JobDetailsComponent implements OnInit {
-	constructor(private jobSeekerJobsService: JobSeekerJobsService, private route: ActivatedRoute) {}
+	constructor(
+		private jobSeekerJobsService: JobSeekerJobsService,
+		private route: ActivatedRoute,
+		private router: Router,
+	) {}
 
 	mainInfoList: any[] = [];
 	jobId: string | null = '';
@@ -69,15 +73,26 @@ export class JobDetailsComponent implements OnInit {
 	}
 
 	applyJob(): void {
-		this.isLoading = true;
-		this.jobSeekerJobsService.applyForJob(this.jobId).subscribe(
-			() => {
-				this.jobDetails.applied = true;
-				this.isLoading = false;
-			},
-			() => {
-				this.isLoading = false;
-			},
-		);
+		// if it contains job-seeker, then we are authenticated and we are on job seeker account
+		if (this.router.url.includes('job-seeker')) {
+			this.isLoading = true;
+			this.jobSeekerJobsService.applyForJob(this.jobId).subscribe(
+				() => {
+					this.jobDetails.applied = true;
+					this.isLoading = false;
+				},
+				() => {
+					this.isLoading = false;
+				},
+			);
+		} else {
+			const urlTree = this.router.createUrlTree(['/auth'], {
+				queryParams: {
+					returnUrl: `/job-seeker/jobs/details/${this.jobId}`,
+				},
+				queryParamsHandling: 'merge',
+			});
+			this.router.navigateByUrl(urlTree.toString());
+		}
 	}
 }

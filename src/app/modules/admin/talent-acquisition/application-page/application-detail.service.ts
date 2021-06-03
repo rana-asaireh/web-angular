@@ -87,7 +87,6 @@ export class ApplicationDetailService {
 					 * approved = 0 => rejected
 					 * */
 
-					// TODO:: till the backend fix this , need to get approved value from approver and add it to matched Approver
 					data.forEach((offer: HiringOfferModel) => {
 						offer.Approvers.map((approverToFormat: ApproversData) => {
 							const matchedApprover = offer.approvers.find((approver: Approver) => {
@@ -100,6 +99,7 @@ export class ApplicationDetailService {
 								approverToFormat.shared_at = matchedApprover.shared_at;
 							}
 						});
+						offer.Approvers = offer.Approvers.reverse();
 					});
 
 					return data as HiringOfferModel[];
