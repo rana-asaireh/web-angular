@@ -1,5 +1,6 @@
 import { Location } from '@angular/common';
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
@@ -13,22 +14,23 @@ import {
 	FilterAccordionSectionChild,
 } from '@shared/models/filterAccordionSection.model';
 import { Pagination } from '@shared/models/pagination.model';
+import { scrollTo } from '@shared/utilities/scroll-to';
 import { combineLatest, Observable } from 'rxjs';
 import { CountriesAndCitiesService } from '../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { ExperienceLevelsService } from '../../admin/dropdown-values/experience-levels/experience-levels.service';
 import { GendersService } from '../../admin/dropdown-values/genders/genders.service';
+import { AgencyService } from '../service/agency.service';
 
 @Component({
 	selector: 'hyr-agency-applications-list',
 	templateUrl: './agency-applications-list.component.html',
 	styleUrls: ['./agency-applications-list.component.scss'],
 })
-export class AgencyApplicationsListComponent implements OnInit, OnChanges {
+export class AgencyApplicationsListComponent implements OnInit {
 	@Input() isSharedApplications = false;
-	@Input() jobTitle = '';
-	@Input() applicationList!: Applicants;
-	@Output() pageChanged: EventEmitter<any> = new EventEmitter<any>();
+	@Input() jobInfo: { jobId: string; jobTitle: string } | undefined;
 
+	applicationList!: Applicants;
 	filterSections: FilterAccordionSection[] = [];
 	pagination: Pagination = getPaginationInitials();
 	filterParams: { name: string; value: string }[] = [];
@@ -39,16 +41,28 @@ export class AgencyApplicationsListComponent implements OnInit, OnChanges {
 		private countriesAndCitiesService: CountriesAndCitiesService,
 		private experienceLevelsService: ExperienceLevelsService,
 		private gendersService: GendersService,
+		private agencyService: AgencyService,
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {
 		this.fillFilterSections();
+		this.loadApplicationList(1, []);
 	}
 
-	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.applicationList) {
-			// this.setPagination(this.applicationList.page, this.applicationList.totalDocs, this.applicationList.limit);
+	loadApplicationList(page: number, params: { name: string; value: string }[]): void {
+		if (this.isSharedApplications) {
+			// TODO: load shared applications
+		} else {
+			this.loadUploadedCVsList(this.jobInfo?.jobId || '', page, params);
 		}
+	}
+
+	loadUploadedCVsList(jobPostId: string, page: number, params: { name: string; value: string }[]): void {
+		this.agencyService.getUploadedApplicationsToJobPost(jobPostId, { page, params }).subscribe(data => {
+			this.applicationList = data;
+			this.setPagination(data.page, data.totalDocs, data.limit);
+		});
 	}
 
 	goBack(): void {
@@ -95,7 +109,7 @@ export class AgencyApplicationsListComponent implements OnInit, OnChanges {
 								placeholder: 'talent_acquisition.enter_name',
 							}),
 							new PhoneInput({
-								key: 'mobileNumber',
+								key: 'mobile_number',
 								label: 'talent_acquisition.mobile_number',
 								value: '',
 								config: {
@@ -114,7 +128,7 @@ export class AgencyApplicationsListComponent implements OnInit, OnChanges {
 								placeholder: 'talent_acquisition.enter_email',
 							}),
 							new TextBox({
-								key: 'referenceIdNumber',
+								key: 'reference_id',
 								label: 'talent_acquisition.reference_id_number',
 								value: '',
 								config: {
@@ -259,6 +273,11 @@ export class AgencyApplicationsListComponent implements OnInit, OnChanges {
 
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.pageChanged.emit({ page: this.pagination.page, filters: this.filterParams });
+		scrollTo();
+		this.loadApplicationList(this.pagination.page, this.filterParams);
+	}
+
+	redirectToUploadCV(): void {
+		this.router.navigate(['agency/upload_cv', { jobPost: this.jobInfo?.jobId }]);
 	}
 }

@@ -1,5 +1,4 @@
 <hyr-agency-applications-list
-	[jobTitle]="jobTitle"
-	[applicationList]="uploadedApplications"
-	(pageChanged)="pageChanged($event)"
+	*ngIf="jobInfo.jobId && jobInfo.jobTitle"
+	[jobInfo]="jobInfo"
 ></hyr-agency-applications-list>

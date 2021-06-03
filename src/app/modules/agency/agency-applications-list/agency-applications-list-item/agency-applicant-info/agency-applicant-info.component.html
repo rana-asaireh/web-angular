@@ -1,34 +1,29 @@
 <div class="d-flex">
 	<div class="d-flex flex-column justify-content-center align-items-center">
 		<img class="primary-radius" [src]="applicantAvatar" alt="applicant-photo" />
-		<hyr-rating class="w-100" [rate]="jobSeekerData.total_rating"></hyr-rating>
+		<hyr-rating class="w-100" [rate]="applicant.jobseeker.total_rating"></hyr-rating>
 	</div>
 	<div class="d-flex flex-column mx-2 text-capitalize">
-		<h6 class="fs-14 mb-0">{{ jobSeekerData | fullName }}</h6>
-		<span class="fs-13">{{ currentCompany.job }}</span>
-		<span class="fs-13">{{ currentCompany.company }}</span>
+		<h6 class="fs-14 mb-0">{{ applicant.jobseeker | fullName }}</h6>
 		<span class="fs-13">
-			{{ jobSeekerData.current_city_of_residence?.job_post }}
-			<span *ngIf="jobSeekerData.current_country_of_residence?.job_post">,</span>
-			{{ jobSeekerData.current_country_of_residence?.job_post }}
+			{{ applicant.jobseeker.current_city_of_residence?.job_post }}
+			<span *ngIf="applicant.jobseeker.current_country_of_residence?.job_post">,</span>
+			{{ applicant.jobseeker.current_country_of_residence?.job_post }}
 		</span>
-		<span class="fs-13"
-			>{{ 'talent_acquisition.application_date' | translate }}: {{ applicationDate | date: 'd MMM, y' }}</span
-		>
+		<span class="fs-13" *ngIf="applicant.uploaded_by">
+			{{ 'talent_acquisition.upload_date' | translate }}: {{ applicant.uploaded_by.at | date: 'd MMM, y' }}
+		</span>
 		<span class="fs-13">
-			<span class="text-primary d-none">
+			<span *ngIf="applicant.uploaded_by">
 				{{ 'talent_acquisition.uploaded_by' | translate }}:
-				<!--TODO:: agency will be here when ready-->
-				-
+				<span class="text-primary">{{ applicant.uploaded_by.name }}</span>
 			</span>
-			<span class="text-danger px-2" *ngIf="!jobSeekerData?.completed">
-				{{ 'talent_acquisition.incomplete_profile' | translate }}
+			<span class="text-danger px-2" *ngIf="!applicant.jobseeker?.completed">
+				- {{ 'talent_acquisition.incomplete_profile' | translate }}
 			</span>
 		</span>
-		<span
-			class="flex-auto-basis px-2 mt-2 col-md-8 primary-border primary-border-color fs-13 primary-radius text-primary text-capitalize"
-		>
-			{{ 'talent_acquisition.reference_id' | translate }}: {{ jobSeekerData?.job_seeker_sequential_id }}
+		<span class="fs-13 primary-radius text-primary text-capitalize">
+			{{ 'talent_acquisition.reference_id' | translate }}: {{ applicant.jobseeker?.job_seeker_sequential_id }}
 		</span>
 	</div>
 </div>

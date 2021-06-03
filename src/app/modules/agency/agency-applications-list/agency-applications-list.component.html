@@ -3,7 +3,7 @@
 		*ngIf="!isSharedApplications"
 		class="d-flex justify-content-between align-items-center pb-3 my-3 border-bottom"
 	>
-		<span class="text-black font-weight-bold text-capitalize">{{ jobTitle }}</span>
+		<span *ngIf="jobInfo" class="text-black font-weight-bold text-capitalize">{{ jobInfo.jobTitle }}</span>
 		<hyr-button type="button" label="agency.back" classes="btn-primary" (clicked)="goBack()"></hyr-button>
 	</div>
 	<div class="row">
@@ -24,7 +24,12 @@
 					fontIcon="icomoon-export-to-excel fs-20"
 				></hyr-button>
 				<div class="d-flex">
-					<hyr-button type="button" classes="btn-primary mr-2" label="agency.upload_a_cv"></hyr-button>
+					<hyr-button
+						type="button"
+						classes="btn-primary mr-2"
+						label="agency.upload_a_cv"
+						(clicked)="redirectToUploadCV()"
+					></hyr-button>
 					<hyr-button type="button" classes="btn-primary" label="agency.import_bulk_cv"></hyr-button>
 				</div>
 			</div>
@@ -43,7 +48,7 @@
 				[page]="pagination.page"
 				[collectionSize]="pagination.collectionSize"
 				[pageSize]="pagination.pageSize"
-				class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
+				class="d-flex align-items-end justify-content-end flex-fill text-capitalize my-3"
 				[maxSize]="2"
 			></hyr-pagination>
 		</div>

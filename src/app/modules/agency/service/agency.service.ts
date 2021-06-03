@@ -52,6 +52,7 @@ export class AgencyService {
 		let params = new HttpParams();
 		params = params.append('job_post', jobPostId);
 		params = params.append('page', options.page + '');
+		params = params.append('sort', 'createdAt:-1');
 		options.params.forEach(param => {
 			params = params.append(param.name, param.value);
 		});
