@@ -168,13 +168,6 @@ export class StagesComponent implements OnInit {
 
 	cvUploaded(formData: any): void {
 		if (this.jobId) {
-			formData.cvs = [
-				{
-					file: formData.cv,
-					default: true,
-				},
-			];
-
 			const candidateCvData = {
 				jobseeker: formData,
 				job_post: this.jobId,
@@ -251,7 +244,6 @@ export class StagesComponent implements OnInit {
 		if (yearsOfExperienceTo && !formGroupValue.professionalInformation.yearsOfExperience?.toEqualsMax) {
 			yearsOfExperienceToParam = 'years_of_experience_to=' + yearsOfExperienceTo;
 		}
-		console.log(yearsOfExperienceToParam);
 
 		const functionalArea = formGroupValue.professionalInformation.functionalAreas;
 		let functionalAreaParam = '';

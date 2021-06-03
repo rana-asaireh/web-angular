@@ -19,9 +19,14 @@
 			<div class="opacity-4">{{ 'agency.no_of_uploaded_cvs' | translate }}</div>
 		</div>
 
-		<div>
-			<hyr-button classes="btn-primary w-100 mb-1" label="agency.upload_a_cv"></hyr-button>
-			<hyr-button classes="btn-primary w-100" label="agency.import_bulk_cv"></hyr-button>
+		<div class="d-flex flex-column">
+			<hyr-button
+				type="button"
+				classes="btn-primary w-100 mb-1"
+				label="agency.upload_a_cv"
+				(clicked)="redirectToUploadCV()"
+			></hyr-button>
+			<hyr-button type="button" classes="btn-primary w-100" label="agency.import_bulk_cv"></hyr-button>
 		</div>
 	</div>
 </div>
