@@ -12,11 +12,11 @@ import { AgencyService } from '../services/agency.service';
 import { Agency } from '@shared/models/agency.model';
 
 @Component({
-	selector: 'hyr-add-agency-modal',
-	templateUrl: './add-agency-modal.component.html',
-	styleUrls: ['./add-agency-modal.component.scss'],
+	selector: 'hyr-submit-agency-modal',
+	templateUrl: './submit-agency-modal.component.html',
+	styleUrls: ['./submit-agency-modal.component.scss'],
 })
-export class AddAgencyModalComponent implements OnInit {
+export class SubmitAgencyModalComponent implements OnInit {
 	@Input() agency!: Agency;
 	formGroup!: FormGroup;
 	name: InputBase<string> = new TextBox({
@@ -52,6 +52,7 @@ export class AddAgencyModalComponent implements OnInit {
 		label: 'others.input.label.email',
 		config: {
 			hideTopLabel: false,
+			isReadOnly: true,
 		},
 		validation: { required: true },
 	});

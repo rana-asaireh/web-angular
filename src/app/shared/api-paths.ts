@@ -335,6 +335,7 @@ export const apiPaths = {
 		sharedJobs: `${environment.apiPath}/agencies/shared-jobs`,
 		statistics: `${environment.apiPath}/agencies/statistics`,
 		getAll: `${environment.apiPath}/agencies`,
+		details: `${environment.apiPath}/agencies/{id}`,
 		add: `${environment.apiPath}/agencies`,
 		update: `${environment.apiPath}/agencies/{id}`,
 		delete: `${environment.apiPath}/agencies/{id}`,

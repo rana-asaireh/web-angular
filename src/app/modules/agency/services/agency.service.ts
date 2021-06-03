@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
+import { Agency, AgencyStatistics } from '@shared/models/agency.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -83,5 +84,25 @@ export class AgencyService {
 		});
 
 		return this.optionsList;
+	}
+
+	getAgencyStatistics(agencyId: string | undefined): Observable<AgencyStatistics> {
+		let param = '';
+		if (agencyId) {
+			param = `?id=${agencyId}`;
+		}
+		return this.http.get(`${apiPaths.agency.statistics}${param}`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	getAgencyDetails(agencyId: string): Observable<Agency> {
+		return this.http.get(`${apiPaths.agency.details.replace('{id}', agencyId)}`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
 	}
 }

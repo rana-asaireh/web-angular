@@ -13,7 +13,7 @@ import { CountriesAndCitiesService } from '../../admin/dropdown-values/countries
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { AddAgencyModalComponent } from '../add-agency-modal/add-agency-modal.component';
+import { SubmitAgencyModalComponent } from '../submit-agency-modal/submit-agency-modal.component';
 import { AgencyService } from '../services/agency.service';
 import { Agency, AgencyModel } from '@shared/models/agency.model';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -155,7 +155,7 @@ export class AgenciesListComponent implements OnInit {
 	}
 
 	showAddNewAgencyModal($event: Agency | null = null): void {
-		this.addAgencyModalReference = this.modalService.open(AddAgencyModalComponent, {
+		this.addAgencyModalReference = this.modalService.open(SubmitAgencyModalComponent, {
 			size: 'lg',
 			centered: true,
 		});
@@ -195,24 +195,26 @@ export class AgenciesListComponent implements OnInit {
 				: 'agency.are_you_sure_want_to_remove_this_agency',
 		);
 
-		modal.result.then(result => {
-			if (result) {
-				this.agencyService.deleteAgency($event).subscribe(() => {
-					this.toastService.show(
-						this.translateService.instant(
-							$event.deleted
-								? 'agency.agency_restored_successfully'
-								: 'agency.agency_removed_successfully',
-						),
-						{
-							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						},
-					);
-					this.getAgenciesList();
-				});
-			}
-		});
+		modal.result
+			.then(result => {
+				if (result) {
+					this.agencyService.deleteAgency($event).subscribe(() => {
+						this.toastService.show(
+							this.translateService.instant(
+								$event.deleted
+									? 'agency.agency_restored_successfully'
+									: 'agency.agency_removed_successfully',
+							),
+							{
+								classname: 'bg-success text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							},
+						);
+						this.getAgenciesList();
+					});
+				}
+			})
+			.catch(() => {});
 	}
 
 	filterChanged(event: any): void {

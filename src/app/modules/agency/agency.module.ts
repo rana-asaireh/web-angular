@@ -7,7 +7,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { AgencyComponent } from './agency.component';
 import { AgenciesListComponent } from './agencies-list/agencies-list.component';
 import { AgencyItemComponent } from './agencies-list/agency-item/agency-item.component';
-import { AddAgencyModalComponent } from './add-agency-modal/add-agency-modal.component';
+import { SubmitAgencyModalComponent } from './submit-agency-modal/submit-agency-modal.component';
 import { SharedJobsListComponent } from './shared-jobs-list/shared-jobs-list.component';
 import { SharedApplicationsListComponent } from './shared-applications-list/shared-applications-list.component';
 import { SharedJobItemComponent } from './shared-jobs-list/shared-job-item/shared-job-item.component';
@@ -20,7 +20,7 @@ import { ShareToAgencyModalComponent } from './share-to-agency-modal/share-to-ag
 		AgenciesListComponent,
 		AgencyItemComponent,
 		SharedApplicationsListComponent,
-		AddAgencyModalComponent,
+		SubmitAgencyModalComponent,
 		SharedJobItemComponent,
 		ShareToAgencyModalComponent,
 	],

@@ -1,7 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { Agency, AgencyStatistics } from '@shared/models/agency.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { AgencyService } from './service/agency.service';
+import { AgencyService } from './services/agency.service';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
+import { ADMIN_ROLES, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY, USER_TYPES } from '@shared/constants';
+import { SubmitAgencyModalComponent } from './submit-agency-modal/submit-agency-modal.component';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
+import { ToastService } from '@shared/services/toast/toast.service';
 
 @Component({
 	selector: 'hyr-agency',
@@ -12,21 +19,107 @@ export class AgencyComponent implements OnInit {
 	agency!: Agency;
 	activeTab = 'shared_jobs';
 	agencyStatistics!: AgencyStatistics;
+	agencyId = '';
+	canUpdate = false;
+	canDelete = false;
+	addAgencyModalReference: NgbModalRef | null = null;
 
-	constructor(private currentUserService: CurrentUserService, private agencyService: AgencyService) {}
+	constructor(
+		private currentUserService: CurrentUserService,
+		private agencyService: AgencyService,
+		private route: ActivatedRoute,
+		public modalService: NgbModal,
+		private translateService: TranslateService,
+		private toastService: ToastService,
+		private router: Router,
+	) {}
 
 	ngOnInit(): void {
-		this.agency = (this.currentUserService.getUserData().user as any) as Agency;
-		this.getAgencyStatistics();
+		this.route.paramMap.subscribe((params: ParamMap) => {
+			this.agencyId = params.get('id') as string;
+			console.log(this.agencyId);
+			this.getAgencyStatistics(this.agencyId);
+
+			// if user type is agency then get the agency from active user data
+			if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
+				this.agency = (this.currentUserService.getUserData().user as any) as Agency;
+			}
+			// if admin then get it from details api
+			else {
+				this.getAgencyDetails(this.agencyId);
+			}
+		});
+		this.initRoles();
+	}
+
+	initRoles(): void {
+		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.AGENCY_UPDATE);
+		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.AGENCY_DELETE);
 	}
 
 	changeTab(tabId: string): void {
 		this.activeTab = tabId;
 	}
 
-	getAgencyStatistics(): void {
-		this.agencyService.getAgencyStatistics().subscribe(data => {
+	getAgencyStatistics(agencyId: string | undefined): void {
+		this.agencyService.getAgencyStatistics(agencyId).subscribe(data => {
 			this.agencyStatistics = data;
 		});
+	}
+
+	getAgencyDetails(agencyId: string): void {
+		this.agencyService.getAgencyDetails(agencyId).subscribe(data => {
+			console.log(data);
+			this.agency = data;
+		});
+	}
+
+	showEditAgencyModal(): void {
+		this.addAgencyModalReference = this.modalService.open(SubmitAgencyModalComponent, {
+			size: 'lg',
+			centered: true,
+		});
+
+		this.addAgencyModalReference.componentInstance.agency = this.agency;
+
+		this.addAgencyModalReference.result.then(
+			(value: any) => {
+				this.agencyService.updateAgency(value.value, this.agencyId).subscribe(() => {
+					this.toastService.show(this.translateService.instant('agency.agency_updated_successfully'), {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+				});
+				this.getAgencyDetails(this.agencyId);
+			},
+			() => {},
+		);
+	}
+
+	deleteAgency(): void {
+		const modal = this.modalService.open(ModalComponent, { centered: true });
+		modal.componentInstance.body = this.translateService.instant('agency.are_you_sure_want_to_remove_this_agency');
+
+		console.log(this.agencyId);
+		modal.result
+			.then(result => {
+				if (result) {
+					this.agencyService
+						.deleteAgency({ deleted: this.agency.deleted, _id: this.agencyId })
+						.subscribe(() => {
+							this.toastService.show(
+								this.translateService.instant('agency.agency_removed_successfully'),
+								{
+									classname: 'bg-success text-light',
+									delay: TOAST_DEFAULT_DELAY,
+								},
+							);
+							setTimeout(() => {
+								this.router.navigate(['/admin/agency/list']);
+							}, REDIRECT_AFTER_TIME);
+						});
+				}
+			})
+			.catch(() => {});
 	}
 }

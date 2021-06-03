@@ -180,7 +180,7 @@ export const USER_TYPES = {
 };
 export const GRADES = [4, 5, 7, 100];
 export const TOAST_DEFAULT_DELAY = 5000;
-export const REDIRECT_AFTER_TIME = 2000;
+export const REDIRECT_AFTER_TIME = 1000;
 
 // max file upload size in MB
 export const FILE_MAX_SIZE = 10;
