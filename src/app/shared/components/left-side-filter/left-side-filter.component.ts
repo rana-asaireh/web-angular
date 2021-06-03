@@ -49,6 +49,14 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 	}
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.sections) {
+			if (changes?.searchTerm?.currentValue) {
+				const sections = [...this.sections];
+				this.sections = [];
+				setTimeout(() => {
+					this.sections = sections;
+				}, 0);
+			}
+
 			if (changes.sections.previousValue) {
 				this.removeOldControls(changes.sections.previousValue);
 			}
@@ -155,15 +163,7 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 		}
 	}
 
-	tracker(_: any, section: any): any {
-		return section?.key;
-	}
-
 	emitFilterChanged(section: any, formGroupValue: any): void {
 		this.filterChanged.emit({ section, formGroupValue });
-	}
-
-	trackByFn(_: number, item: any): string {
-		return item.key;
 	}
 }

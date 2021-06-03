@@ -10,8 +10,8 @@ import { map } from 'rxjs/operators';
 export class CandidateSearchService {
 	constructor(private http: HttpClient) {}
 
-	get(params = '', page = 1): Observable<any> {
-		return this.http.get(apiPaths.candidate_search.get + '?page=' + page + '&' + (params || ''));
+	get(params = {}): Observable<any> {
+		return this.http.get(apiPaths.candidate_search.get, { params });
 	}
 
 	profile(id = ''): Observable<any> {

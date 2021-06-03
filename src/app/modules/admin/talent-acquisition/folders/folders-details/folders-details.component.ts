@@ -12,7 +12,6 @@ export class FoldersDetailsComponent implements OnInit {
 	folderJobseekers!: any;
 	folderName = '';
 	folderId = '';
-	page = 1;
 	constructor(private talentAcquisitionService: TalentAcquisitionService, private route: ActivatedRoute) {}
 
 	ngOnInit(): void {
@@ -24,7 +23,8 @@ export class FoldersDetailsComponent implements OnInit {
 	}
 
 	loadFolderJobseekers(event?: any): void {
-		this.talentAcquisitionService.getJobseekersInFolder(this.folderId, { page: event }).subscribe((result: any) => {
+		const page = event || 1;
+		this.talentAcquisitionService.getJobseekersInFolder(this.folderId, { page }).subscribe((result: any) => {
 			// TODO: filters fix
 			if (result.docs?.length) {
 				result.docs = result.docs?.map((item: FolderJobseeker) => {

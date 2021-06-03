@@ -20,7 +20,7 @@
 				"build": {
 					"builder": "@angular-devkit/build-angular:browser",
 					"options": {
-						"outputPath": "dist/hyrdd",
+						"outputPath": "dist/hyrdd/browser",
 						"index": "src/index.html",
 						"main": "src/main.ts",
 						"polyfills": "src/polyfills.ts",
@@ -96,7 +96,12 @@
 				"lint": {
 					"builder": "@angular-devkit/build-angular:tslint",
 					"options": {
-						"tsConfig": ["tsconfig.app.json", "tsconfig.spec.json", "e2e/tsconfig.json"],
+						"tsConfig": [
+							"tsconfig.app.json",
+							"tsconfig.spec.json",
+							"e2e/tsconfig.json",
+							"tsconfig.server.json"
+						],
 						"exclude": ["**/node_modules/**"]
 					}
 				},
@@ -110,6 +115,52 @@
 						"production": {
 							"devServerTarget": "hyrdd:serve:production"
 						}
+					}
+				},
+				"server": {
+					"builder": "@angular-devkit/build-angular:server",
+					"options": {
+						"outputPath": "dist/hyrdd/server",
+						"main": "server.ts",
+						"tsConfig": "tsconfig.server.json"
+					},
+					"configurations": {
+						"production": {
+							"outputHashing": "media",
+							"fileReplacements": [
+								{
+									"replace": "src/environments/environment.ts",
+									"with": "src/environments/environment.prod.ts"
+								}
+							],
+							"sourceMap": false,
+							"optimization": true,
+							"externalDependencies": []
+						}
+					}
+				},
+				"serve-ssr": {
+					"builder": "@nguniversal/builders:ssr-dev-server",
+					"options": {
+						"browserTarget": "hyrdd:build",
+						"serverTarget": "hyrdd:server"
+					},
+					"configurations": {
+						"production": {
+							"browserTarget": "hyrdd:build:production",
+							"serverTarget": "hyrdd:server:production"
+						}
+					}
+				},
+				"prerender": {
+					"builder": "@nguniversal/builders:prerender",
+					"options": {
+						"browserTarget": "hyrdd:build:production",
+						"serverTarget": "hyrdd:server:production",
+						"routes": ["/"]
+					},
+					"configurations": {
+						"production": {}
 					}
 				}
 			}
