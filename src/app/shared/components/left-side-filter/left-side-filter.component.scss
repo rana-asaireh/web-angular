@@ -1,23 +1,24 @@
 @import '../../../styles/variables.scss';
-
-::ng-deep {
-	.card {
-		border-radius: 0 !important;
-	}
-
-	.accordion {
-		.card-header {
-			background-color: $white;
+.left-side-filter {
+	::ng-deep {
+		.card {
+			border-radius: 0 !important;
 		}
-		button {
-			background-color: transparent !important;
-			&:focus {
-				border: none;
-				outline: none;
+
+		.accordion {
+			.card-header {
+				background-color: $white;
 			}
-		}
-		> .card {
-			overflow: visible;
+			button {
+				background-color: transparent !important;
+				&:focus {
+					border: none;
+					outline: none;
+				}
+			}
+			> .card {
+				overflow: visible;
+			}
 		}
 	}
 }

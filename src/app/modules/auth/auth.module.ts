@@ -12,6 +12,7 @@ import { ResetPasswordComponent } from './reset-password/reset-password.componen
 import { ResetPasswordFormComponent } from './reset-password/reset-password-form/reset-password-form.component';
 import { JobseekerSignupComponent } from './jobseeker-signup/jobseeker-signup.component';
 import { SignupFormComponent } from './jobseeker-signup/signup-form/signup-form.component';
+import { JobsModule } from '../job-seeker/jobs/jobs.module';
 
 @NgModule({
 	declarations: [
@@ -24,7 +25,7 @@ import { SignupFormComponent } from './jobseeker-signup/signup-form/signup-form.
 		JobseekerSignupComponent,
 		SignupFormComponent,
 	],
-	imports: [CommonModule, AuthRoutingModule, SharedModule, ReactiveFormsModule],
+	imports: [CommonModule, AuthRoutingModule, SharedModule, ReactiveFormsModule, JobsModule],
 	providers: [AuthService],
 })
 export class AuthModule {}
