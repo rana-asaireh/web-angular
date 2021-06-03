@@ -1302,7 +1302,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		const fieldIndex = this.extraDetailsFields.findIndex(field => {
 			return field.key === fieldName;
 		});
-		if (fieldIndex >= 0 && this.extraDetailsFields[fieldIndex].options && response.docs.length) {
+		if (fieldIndex >= 0 && this.extraDetailsFields[fieldIndex].options) {
 			if (keepOldValues) {
 				response.docs.forEach((fieldObject: any, index: number) => {
 					this.extraDetailsFields[fieldIndex].options?.push({
