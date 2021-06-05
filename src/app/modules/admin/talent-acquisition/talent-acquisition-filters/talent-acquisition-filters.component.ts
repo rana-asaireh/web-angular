@@ -1,3 +1,4 @@
+import { Observable } from 'rxjs';
 import { TalentAcquisitionFiltersServiceService } from './talent-acquisition-filters-service.service';
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import {
@@ -30,7 +31,6 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 	searchTerm = '';
 
 	ngOnInit(): void {
-		// this.loadFiltersData();
 		this.websiteSettingsService.getWebsiteSettings().subscribe(webSiteSettings => {
 			this.webSiteSettings = webSiteSettings;
 			if (this.filters) {
@@ -93,8 +93,31 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 			input?: InputBase<any>;
 		};
 	}): void {
-		if ($event.key === 'location' && $event.subSectionKey === 'country') {
-			this.talentAquisitionFilterService.getCountriesList($event?.event.control?.value).subscribe((data: any) => {
+		let loadData: Observable<any> = new Observable();
+		switch ($event.subSectionKey) {
+			case 'country':
+				loadData = this.talentAquisitionFilterService.getCountriesList($event?.event.control?.value);
+				break;
+			case 'sectors':
+				loadData = this.talentAquisitionFilterService.loadSectors($event?.event.control?.value);
+				break;
+			case 'functionalAreas':
+				loadData = this.talentAquisitionFilterService.loadFunctionalArea($event?.event.control?.value);
+				break;
+			case 'studyMajorsList':
+				loadData = this.talentAquisitionFilterService.loadStudyMajorsList($event?.event.control?.value);
+				break;
+			case 'languages':
+				loadData = this.talentAquisitionFilterService.loadLanguagesList($event?.event.control?.value);
+				break;
+			case 'nationalities':
+				loadData = this.talentAquisitionFilterService.getCountriesList($event?.event.control?.value);
+				break;
+			default:
+				break;
+		}
+		if (loadData) {
+			loadData?.subscribe((data: any) => {
 				const filterIndex = this.getFilterItemIndex($event.key);
 				const subSection = this.filterSections[filterIndex].children.find(subSec => {
 					return (subSec as FilterAccordionSectionBasicChild).key === $event.subSectionKey;

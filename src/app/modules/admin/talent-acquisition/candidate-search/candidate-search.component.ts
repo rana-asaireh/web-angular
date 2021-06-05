@@ -1,3 +1,4 @@
+import { ElasticResponse, Hit, Aggregations, AggregationBucket } from './../../../../shared/models/paginated.model';
 import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { getPaginationInitials } from '@shared/constants';
@@ -41,10 +42,40 @@ export class CandidateSearchComponent implements OnInit {
 	loadCandidates(): Observable<any> {
 		this.searchQuery.page = this.pagination?.page;
 		return this.candidateSearchService.get(this.searchQuery).pipe(
-			map((result: any) => {
-				this.candidates = result.data;
-				this.filters = result.filter;
-				this.setPagination(result.data.page, result.data.totalDocs, result.data.limit);
+			map((result: ElasticResponse) => {
+				const jobSeekers = result?.hits?.hits?.map((item: Hit) => {
+					return {
+						...item._source,
+						_id: item._id,
+					};
+				});
+				this.candidates = {
+					docs: jobSeekers?.length ? jobSeekers : [],
+					page: 1,
+					limit: 1,
+					totalPages: 1,
+					totalDocs: result?.hits?.total?.value,
+				};
+				const filters = {};
+				if (result?.aggregations) {
+					Object.keys(result?.aggregations).forEach(key => {
+						const item: Aggregations = result.aggregations[key];
+
+						filters[key] = item.buckets.map((bucket: AggregationBucket) => {
+							return {
+								_id: bucket.key,
+								count: bucket.doc_count,
+								value: {
+									_id: bucket.key,
+									job_seeker: bucket.value.buckets[0].key,
+								},
+							};
+						});
+					});
+				}
+
+				this.filters = filters;
+				this.setPagination(1, 1, 1);
 			}),
 		);
 	}
@@ -62,10 +93,13 @@ export class CandidateSearchComponent implements OnInit {
 	}
 
 	search($event?: any): void {
+		if ($event) {
+			this.term = $event?.query || this.term || '';
+		}
 		this.pagination.page = 1;
 		this.searchQuery = {
 			page: this.pagination.page,
-			term: $event?.query || '',
+			term: this.term,
 		};
 		if (this.filterFormGroupValue) {
 			this.searchQuery = {
