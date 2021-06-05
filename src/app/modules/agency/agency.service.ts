@@ -1,8 +1,10 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
+import { AgencySharedJobsGetModel } from '@shared/models/agency-shared-jobs.model';
+import { AgencyStatistics, CandidateData } from '@shared/models/agency.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -60,5 +62,50 @@ export class AgencyService {
 				resolve(this.optionsList);
 			});
 		});
+	}
+
+	getSharedJobs(options: {
+		page: number;
+		params: { name: string; value: string }[];
+	}): Observable<AgencySharedJobsGetModel> {
+		let params = new HttpParams();
+		params = params.append('page', options.page + '');
+		options.params.forEach(param => {
+			params = params.append(param.name, param.value);
+		});
+		return this.http.get(apiPaths.agency.sharedJobs, { params }).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	getAgencyStatistics(): Observable<AgencyStatistics> {
+		return this.http.get(apiPaths.agency.statistics).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	applyToJob(candidateData: CandidateData): Observable<any> {
+		return this.http.post(apiPaths.agency.applyToJob, candidateData).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	getBulkCvTemplate(): Observable<any> {
+		const headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded; charset=UTF-8');
+		return this.http.get(apiPaths.agency.bulkCvsTemplate, { headers, responseType: 'blob' }).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	validateBulkCvs(cvs: any): Observable<any> {
+		return this.http.patch(apiPaths.agency.validateBulkCvs, cvs);
 	}
 }

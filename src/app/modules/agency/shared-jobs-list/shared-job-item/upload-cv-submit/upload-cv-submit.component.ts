@@ -8,8 +8,8 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { CandidateData } from '@shared/models/agency.model';
-import { AgencyService } from '../../../service/agency.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { AgencyService } from '../../../agency.service';
 
 @Component({
 	selector: 'hyr-upload-cv-submit',

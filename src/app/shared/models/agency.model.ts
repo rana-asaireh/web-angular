@@ -62,3 +62,35 @@ export interface CandidateData {
 export interface AgencyModel extends PaginatedResponse {
 	docs: Agency[];
 }
+
+export interface Cv {
+	file: string;
+}
+
+export interface Certificate {
+	certificate: string;
+}
+
+export interface BulkCVObject {
+	first_name: string;
+	last_name: string;
+	email: string;
+	mobile_number: string;
+	job_title: string;
+	sector_experience: string;
+	current_country_of_residence: string;
+	current_city_of_residence: string;
+	gender: string;
+	profile_picture: string;
+	cvs: Cv[];
+	certificates: Certificate[];
+	date_of_birth: string;
+	nationality: string;
+	highest_education: string;
+	years_of_experience: number;
+	last_month_salary: number;
+	expected_monthly_salary: number;
+	availability: string;
+	visa_status: string;
+	job_post: string;
+}

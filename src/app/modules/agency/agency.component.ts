@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Agency, AgencyStatistics } from '@shared/models/agency.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { AgencyService } from './service/agency.service';
+import { AgencyService } from './agency.service';
 
 @Component({
 	selector: 'hyr-agency',
