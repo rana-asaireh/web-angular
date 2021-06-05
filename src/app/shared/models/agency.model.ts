@@ -1,6 +1,5 @@
 import { Country, City } from './countries-and-cities.model';
 import { PaginatedResponse } from '@shared/models/paginated.model';
-import { Certificate } from './certificate.model';
 export interface Agency {
 	country: Country;
 	city: City;
