@@ -83,6 +83,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	selectedInterview: InterviewGETModel | null = null;
 	@ViewChild('interviewDateTimePopup') interviewDateTimePopup: any;
 	dateTimeDetailsForInterviewModalReference: any;
+	minDate!: { year: number; month: number; day: number };
 
 	constructor(
 		private usersService: UsersService,
@@ -97,6 +98,8 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	}
 
 	ngOnInit(): void {
+		const today = new Date();
+		this.minDate = { year: today.getFullYear(), month: today.getMonth() + 1, day: today.getDate() };
 		if (this.editMode) {
 			// if we do not have any interview, then show setup interview form
 			combineLatest([this.loadInterviewers(), this.loadEvaluationForms(), this.loadTimeZones()]).subscribe(
@@ -196,7 +199,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			key: 'date',
 			label: 'talent_acquisition.date',
 			placeholder: '',
-			validation: { required: true },
+			validation: { required: true, min: this.minDate },
 		});
 		this.time = new TimePicker({
 			key: 'time',
