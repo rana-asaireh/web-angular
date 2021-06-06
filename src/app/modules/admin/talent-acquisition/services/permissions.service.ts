@@ -13,27 +13,25 @@ export class PermissionsService {
 	isAllowedAction(action: string = '', additionalData: any = {}): boolean {
 		if (action === 'share_to_agency') {
 			// get matched object from stages_clone with current stage
-			const matchedObjectWithCurrentStage = additionalData.jobDetails?.stages_clone?.find((stage: Stage) => {
+			const matchedCurrentStageCopy = additionalData.jobDetails?.stages_clone?.find((stage: Stage) => {
 				return additionalData.applicationData.current_stage.stage._id === stage._id;
 			});
 
-			const checklistWithUploadAction = matchedObjectWithCurrentStage?.actions?.find((actionItem: any) => {
+			const checklistWithUploadAction = matchedCurrentStageCopy?.actions?.find((actionItem: any) => {
 				return actionItem.name === STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD;
 			});
 
-			let inChargeAgency = null;
-
-			// check if there is Agency in inCharge array
-			matchedObjectWithCurrentStage?.categories.find((category: ActionCategory) => {
+			// // check if there is Agency in inCharge array
+			const inChargeAgency = !!matchedCurrentStageCopy?.categories.some((category: ActionCategory) => {
 				if (category.check_list) {
-					category.check_list.find((checkListItem: CheckListItem) => {
-						inChargeAgency = checkListItem.incharge.find((incharge: string) => {
+					return category.check_list.some((checkListItem: CheckListItem) => {
+						return checkListItem.incharge.some((incharge: string) => {
 							return incharge === USER_TYPES.AGENCY;
 						});
 					});
 				}
+				return;
 			});
-
 			// show share to agency in case the object has action checlist with upload and categories - inCharge array has agency type
 			return !!(checklistWithUploadAction && inChargeAgency);
 		}

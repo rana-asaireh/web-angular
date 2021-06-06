@@ -15,7 +15,7 @@
 	<div class="d-flex justify-content-between mb-3 p-3">
 		<div class="w-50 fs-14">
 			<div class="text-headings opacity-4">{{ '#' + jobPost.job_post_number }}</div>
-			<div class="text-capitalize text-headings font-weight-bold fs-15">{{ jobPost.basic_details.title }}</div>
+			<div class="text-headings font-weight-bold fs-15">{{ jobPost.basic_details.title }}</div>
 			<div *ngIf="jobPost.extra_details" class="text-headings opacity-4">
 				{{ jobPost.extra_details.sector.job_post }}
 			</div>

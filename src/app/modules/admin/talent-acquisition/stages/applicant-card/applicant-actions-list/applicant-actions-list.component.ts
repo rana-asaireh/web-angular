@@ -120,7 +120,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				key: 'rate_applicant',
 				icon: 'stars',
 				title: `talent_acquisition.rate_candidate`,
-				// modal: this.ratingModal,
+				modal: this.ratingModal,
 				actionName: 'addRating',
 				isAllowed: this.permissionsService.isAllowedAction(),
 			},

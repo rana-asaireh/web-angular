@@ -37,9 +37,7 @@ export class AgencyComponent implements OnInit {
 	ngOnInit(): void {
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			this.agencyId = params.get('id') as string;
-			console.log(this.agencyId);
 			this.getAgencyStatistics(this.agencyId);
-
 			// if user type is agency then get the agency from active user data
 			if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
 				this.agency = (this.currentUserService.getUserData().user as any) as Agency;
@@ -69,7 +67,6 @@ export class AgencyComponent implements OnInit {
 
 	getAgencyDetails(agencyId: string): void {
 		this.agencyService.getAgencyDetails(agencyId).subscribe(data => {
-			console.log(data);
 			this.agency = data;
 		});
 	}
@@ -99,8 +96,6 @@ export class AgencyComponent implements OnInit {
 	deleteAgency(): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 		modal.componentInstance.body = this.translateService.instant('agency.are_you_sure_want_to_remove_this_agency');
-
-		console.log(this.agencyId);
 		modal.result
 			.then(result => {
 				if (result) {
