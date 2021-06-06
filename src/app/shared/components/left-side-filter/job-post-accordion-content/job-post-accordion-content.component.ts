@@ -1,3 +1,4 @@
+import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { Component, OnInit, Input, OnChanges, SimpleChanges, Output, EventEmitter, OnDestroy } from '@angular/core';
 import { AbstractControl, FormGroup, Validators } from '@angular/forms';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
@@ -35,6 +36,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 		placeholder: 'man_power_plan.from',
 		config: {
 			hideTopLabel: true,
+			defaultEmpty: true,
 		},
 	});
 	dateTo = new Datepicker({
@@ -44,6 +46,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 		validation: {},
 		config: {
 			hideTopLabel: true,
+			defaultEmpty: true,
 		},
 	});
 
@@ -109,6 +112,18 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 							child.searchInputSchema.key,
 							this.inputsGenerator.generateFormControl(child.searchInputSchema),
 						);
+						childFromGroup
+							.get(child.searchInputSchema.key)
+							?.valueChanges.pipe(debounceTime(500), distinctUntilChanged())
+							.subscribe(() => {
+								this.emitSubSectionSearchChanged({
+									event: {
+										control: childFromGroup.get(child.searchInputSchema.key) || undefined,
+										input: child.searchInputSchema,
+									},
+									subSectionKey: child.key,
+								});
+							});
 					}
 					// here we need to generate checkboxes for each child
 					child.checkboxes = this.generateCheckboxes(child, childFromGroup);

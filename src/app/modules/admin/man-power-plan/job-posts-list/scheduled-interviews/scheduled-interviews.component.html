@@ -9,16 +9,10 @@
 							[input]="dateFrom"
 							[form]="form"
 							(dateUpdated)="dateFromUpdated($event)"
-							[datepickerDefaultEmpty]="true"
 						></hyr-form-input>
 					</div>
 					<div class="mx-2">
-						<hyr-form-input
-							[input]="dateTo"
-							[form]="form"
-							(dateUpdated)="dateToUpdated()"
-							[datepickerDefaultEmpty]="true"
-						></hyr-form-input>
+						<hyr-form-input [input]="dateTo" [form]="form" (dateUpdated)="dateToUpdated()"></hyr-form-input>
 					</div>
 				</div>
 				<div class="my-1 d-flex justify-content-start align-items-center">

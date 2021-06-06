@@ -12,11 +12,17 @@ import { SharedJobsListComponent } from './shared-jobs-list/shared-jobs-list.com
 import { SharedApplicationsListComponent } from './shared-applications-list/shared-applications-list.component';
 import { SharedJobItemComponent } from './shared-jobs-list/shared-job-item/shared-job-item.component';
 import { ShareToAgencyModalComponent } from './share-to-agency-modal/share-to-agency-modal.component';
+import { UploadCvSubmitComponent } from './shared-jobs-list/shared-job-item/upload-cv-submit/upload-cv-submit.component';
+import { UploadCvSubmitFormComponent } from './shared-jobs-list/shared-job-item/upload-cv-submit/upload-cv-submit-form/upload-cv-submit-form.component';
 
 @NgModule({
 	declarations: [
 		AgencyComponent,
 		SharedJobsListComponent,
+		SharedApplicationsListComponent,
+		SharedJobItemComponent,
+		UploadCvSubmitComponent,
+		UploadCvSubmitFormComponent,
 		AgenciesListComponent,
 		AgencyItemComponent,
 		SharedApplicationsListComponent,
@@ -25,5 +31,6 @@ import { ShareToAgencyModalComponent } from './share-to-agency-modal/share-to-ag
 		ShareToAgencyModalComponent,
 	],
 	imports: [CommonModule, AgencyRoutingModule, NgbModule, SharedModule, ReactiveFormsModule],
+	exports: [UploadCvSubmitComponent],
 })
 export class AgencyModule {}
