@@ -21,7 +21,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
-		private talentAquisitionFilterService: TalentAcquisitionFiltersServiceService,
+		private talentAcquisitionFilterService: TalentAcquisitionFiltersServiceService,
 	) {}
 	@Output() filter: EventEmitter<any> = new EventEmitter();
 	@Input() filters: Filters | null = null;
@@ -30,7 +30,6 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 	searchTerm = '';
 
 	ngOnInit(): void {
-		// this.loadFiltersData();
 		this.websiteSettingsService.getWebsiteSettings().subscribe(webSiteSettings => {
 			this.webSiteSettings = webSiteSettings;
 			if (this.filters) {
@@ -53,11 +52,10 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 		if (this.filters) {
 			// make a copy of teh previous selected filters
 			const preFilters = { ...this.formGroup.value };
-			this.filterSections = this.talentAquisitionFilterService.getFilterFacets(
+			this.filterSections = this.talentAcquisitionFilterService.getFilterFacets(
 				this.filters,
 				this.webSiteSettings || undefined,
 			);
-
 			// give some time for left-side-filter to re-render
 			Promise.resolve().then(() => {
 				this.formGroup.patchValue(preFilters);
@@ -66,7 +64,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 	}
 
 	setupDefaultFiltersData(): void {
-		this.talentAquisitionFilterService.getDefaultFilters().subscribe((value: FilterAccordionSection[]) => {
+		this.talentAcquisitionFilterService.getDefaultFilters().subscribe((value: FilterAccordionSection[]) => {
 			this.filterSections = value;
 		});
 	}
@@ -94,15 +92,17 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 		};
 	}): void {
 		if ($event.key === 'location' && $event.subSectionKey === 'country') {
-			this.talentAquisitionFilterService.getCountriesList($event?.event.control?.value).subscribe((data: any) => {
-				const filterIndex = this.getFilterItemIndex($event.key);
-				const subSection = this.filterSections[filterIndex].children.find(subSec => {
-					return (subSec as FilterAccordionSectionBasicChild).key === $event.subSectionKey;
+			this.talentAcquisitionFilterService
+				.getCountriesList($event?.event.control?.value)
+				.subscribe((data: any) => {
+					const filterIndex = this.getFilterItemIndex($event.key);
+					const subSection = this.filterSections[filterIndex].children.find(subSec => {
+						return (subSec as FilterAccordionSectionBasicChild).key === $event.subSectionKey;
+					});
+					if (subSection) {
+						(subSection as FilterAccordionSection).children = this.getSectionChildren(data);
+					}
 				});
-				if (subSection) {
-					(subSection as FilterAccordionSection).children = this.getSectionChildren(data);
-				}
-			});
 			this.searchTerm = $event.event.control?.value;
 			this.filterSections = [...this.filterSections];
 		}
