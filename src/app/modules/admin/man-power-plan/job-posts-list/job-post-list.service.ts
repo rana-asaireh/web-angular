@@ -275,7 +275,8 @@ export class JobPostListService {
 		else if (
 			jobPost.basic_details.recruiters.some(recruiter => {
 				return recruiter._id === this.currentUserService.getUserData().user._id;
-			})
+			}) &&
+			this.isJobPostApproved(jobPost)
 		) {
 			return this.receivedJobActionsArr.filter(action => {
 				return action.key.includes(JOB_POST_ITEM_ACTIONS.PUBLISH_JOB);
@@ -284,5 +285,10 @@ export class JobPostListService {
 			return this.receivedJobActionsArr;
 		}
 		return [];
+	}
+
+	isJobPostApproved(jobPost: JobPostGETModel): boolean {
+		const latestStatus = jobPost.status_history[jobPost.status_history.length - 1];
+		return latestStatus.status.name === 'Requested - Approved';
 	}
 }
