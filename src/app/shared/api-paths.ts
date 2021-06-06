@@ -340,6 +340,6 @@ export const apiPaths = {
 		update: `${environment.apiPath}/agencies/{id}`,
 		delete: `${environment.apiPath}/agencies/{id}`,
 		bulkCvsTemplate: `${environment.apiPath}/agencies/bulk-cvs-template`,
-		validateBulkCvs: `${environment.apiPath}/agencies/validate-bulk-cvs`,
+		validateBulkCvs: `${environment.apiPath}/agencies/bulk-cvs-upload`,
 	},
 };

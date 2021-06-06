@@ -5,6 +5,7 @@ import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { AgencySharedJobsGetModel } from '@shared/models/agency-shared-jobs.model';
 import { AgencyStatistics, CandidateData } from '@shared/models/agency.model';
+import { SUPPRESS_ERRORS_FLAG } from '@shared/constants';
 
 @Injectable({
 	providedIn: 'root',
@@ -106,6 +107,8 @@ export class AgencyService {
 	}
 
 	validateBulkCvs(cvs: any): Observable<any> {
-		return this.http.patch(apiPaths.agency.validateBulkCvs, cvs);
+		return this.http.patch(apiPaths.agency.validateBulkCvs, cvs, {
+			params: new HttpParams().append(SUPPRESS_ERRORS_FLAG, 'true'),
+		});
 	}
 }

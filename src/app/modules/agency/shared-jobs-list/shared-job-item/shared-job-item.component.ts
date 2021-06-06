@@ -62,9 +62,10 @@ export class SharedJobItemComponent implements OnInit {
 					if (rows.length) {
 						this.agenciesService.validateBulkCvs(rows).subscribe(
 							() => {
-								subject.next(true);
+								subject.next(false);
 							},
-							() => {
+							(error: any) => {
+								console.log(error);
 								subject.next(false);
 							},
 						);
@@ -77,26 +78,26 @@ export class SharedJobItemComponent implements OnInit {
 
 	parseRow(row: Excel.Row): any {
 		return {
-			first_name: row.getCell(1).value || undefined,
-			last_name: row.getCell(2).value || undefined,
-			email: row.getCell(3).value || undefined,
-			mobile_number: row.getCell(4).value || undefined,
-			job_title: row.getCell(5).value || undefined,
-			sector_experience: row.getCell(6).value || undefined,
-			current_country_of_residence: row.getCell(7).value || undefined,
-			current_city_of_residence: row.getCell(8).value || undefined,
-			gender: row.getCell(9).value || undefined,
-			profile_picture: row.getCell(10).value || undefined,
-			cvs: row.getCell(11).value || undefined,
-			date_of_birth: row.getCell(12).value || undefined,
-			nationality: row.getCell(13).value || undefined,
-			highest_education: row.getCell(14).value || undefined,
-			years_of_experience: row.getCell(15).value || undefined,
-			last_month_salary: row.getCell(16).value || undefined,
-			expected_monthly_salary: row.getCell(17).value || undefined,
-			availability: row.getCell(18).value || undefined,
-			visa_status: row.getCell(19).value || undefined,
-			job_post: row.getCell(20).value || undefined,
+			first_name: row.getCell(1).text || undefined,
+			last_name: row.getCell(2).text || undefined,
+			email: row.getCell(3).text || undefined,
+			mobile_number: row.getCell(4).text || undefined,
+			job_title: row.getCell(5).text || undefined,
+			sector_experience: row.getCell(6).text || undefined,
+			current_country_of_residence: row.getCell(7).text || undefined,
+			current_city_of_residence: row.getCell(8).text || undefined,
+			gender: row.getCell(9).text || undefined,
+			profile_picture: row.getCell(10).text || undefined,
+			cvs: row.getCell(11).text || undefined,
+			date_of_birth: row.getCell(12).text || undefined,
+			nationality: row.getCell(13).text || undefined,
+			highest_education: row.getCell(14).text || undefined,
+			years_of_experience: row.getCell(15).text || undefined,
+			last_month_salary: row.getCell(16).text || undefined,
+			expected_monthly_salary: row.getCell(17).text || undefined,
+			availability: row.getCell(18).text || undefined,
+			visa_status: row.getCell(19).text || undefined,
+			job_post: row.getCell(20).text || undefined,
 		};
 	}
 
