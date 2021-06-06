@@ -54,7 +54,7 @@ export class SharedJobItemComponent implements OnInit {
 				const rows: BulkCVObject[] = [];
 				wb.xlsx.load(buffer as any).then(workbook => {
 					const sheet = workbook.getWorksheet(1);
-					sheet.eachRow((row, index) => {
+					sheet?.eachRow((row, index) => {
 						if (index > 1) {
 							rows.push(this.parseRow(row));
 						}
