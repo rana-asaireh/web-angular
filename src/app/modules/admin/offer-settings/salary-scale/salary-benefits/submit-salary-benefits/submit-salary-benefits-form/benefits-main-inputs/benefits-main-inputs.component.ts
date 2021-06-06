@@ -8,7 +8,7 @@ import { SalaryScaleService } from '../../../../service/salary-scale.service';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { CountriesAndCitiesService } from '../../../../../../dropdown-values/countries-and-cities/countries-and-cities.service';
 import { OrgStructureService } from '../../../../../../org-structure/service/org-structure.service';
-import { BenefitItem } from '@shared/models/job-benefit.model';
+import { BenefitItem, CandidateNationality } from '@shared/models/job-benefit.model';
 
 @Component({
 	selector: 'hyr-benefits-main-inputs',
@@ -56,9 +56,6 @@ export class BenefitsMainInputsComponent implements OnInit {
 		key: 'country',
 		label: 'settings.offer_settings.country',
 		options: [],
-		validation: {
-			required: true,
-		},
 		config: {
 			isSearchable: true,
 			currentOption: {},
@@ -69,9 +66,6 @@ export class BenefitsMainInputsComponent implements OnInit {
 		label: 'settings.offer_settings.city',
 		options: [],
 		value: '',
-		validation: {
-			required: true,
-		},
 		config: {
 			isSearchable: true,
 		},
@@ -80,11 +74,9 @@ export class BenefitsMainInputsComponent implements OnInit {
 		key: 'nationality',
 		label: 'settings.offer_settings.candidate_nationality',
 		options: [],
-		validation: {
-			required: true,
-		},
 		config: {
 			isSearchable: true,
+			multiple: true,
 		},
 	});
 	levelSchemas: any = [];
@@ -102,7 +94,9 @@ export class BenefitsMainInputsComponent implements OnInit {
 		if (this.benefitDetails && this.action === 'update') {
 			this.country.value = this.benefitDetails.countries[0]._id;
 			this.city.value = this.benefitDetails.cities[0]._id;
-			this.nationality.value = this.benefitDetails.candidate_nationalities[0]._id;
+			this.nationality.value = this.benefitDetails.candidate_nationalities.map((item: CandidateNationality) => {
+				return item._id;
+			});
 			this.orgStructure.value = this.benefitDetails.organization_structure._id;
 		}
 
@@ -222,6 +216,7 @@ export class BenefitsMainInputsComponent implements OnInit {
 						options: this.salaryBenefitsService.fillDropDownOptions(data.docs),
 						config: {
 							isSearchable: true,
+							multiple: true,
 							currentOption: {
 								id: this.benefitDetails ? 0 : -1,
 								key: this.benefitDetails?.candidate_nationalities[0]._id,
