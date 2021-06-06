@@ -48,7 +48,7 @@
 			classes="btn-primary material-icons "
 			icon="restart_alt"
 			*ngIf="hasReset"
-			(clicked)="searchReset.emit()"
+			(clicked)="reset()"
 			[ngbTooltip]="'others.reset' | translate"
 		>
 		</hyr-button>
