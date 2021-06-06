@@ -10,6 +10,7 @@ export class ProccessFiltersService {
 	constructor() {}
 
 	proccess(schema: FilterValueSchema[]): any {
+		this.params = {};
 		schema.forEach((item: FilterValueSchema) => {
 			this.setupFilterValue(item.control, item.name, item.single, item.limit);
 		});
