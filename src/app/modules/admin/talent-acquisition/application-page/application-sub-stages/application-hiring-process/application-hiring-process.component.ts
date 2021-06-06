@@ -257,7 +257,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 						formValue.interviewDuration === INTERVIEW_DURATIONS_CUSTOM
 							? formValue.customDuration
 							: formValue.interviewDuration,
-					time: new Date(yearMonthDay(formValue.date) + ' ' + hoursMinutesSeconds(formValue.time)),
+					time: new Date(yearMonthDay(formValue.date) + ' ' + hoursMinutesSeconds(formValue.time, true)),
 					timezone: formValue.timeZone,
 					// TODO: change this to what backend built
 					online_meetings: [{ link: formValue.interviewId || '' }],
@@ -282,7 +282,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 								selectedDates[selectedDateString]?.day || 0,
 								slotTime.time.hour,
 								slotTime.time.minute,
-								slotTime.time.second,
+								0,
 							),
 
 							timezone: formValue.timeZone,

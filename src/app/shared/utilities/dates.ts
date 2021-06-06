@@ -13,8 +13,8 @@ export function yearMonthDay(dateObject: any): string {
 /**
  * format date hh:mm:ss
  */
-export function hoursMinutesSeconds(timeObject: NgbTimeStruct): string {
-	return `${timeObject.hour}:${timeObject.minute}:${timeObject.second}`;
+export function hoursMinutesSeconds(timeObject: NgbTimeStruct, setSecondsZero = false): string {
+	return `${timeObject.hour}:${timeObject.minute}:${setSecondsZero ? 0 : timeObject.second}`;
 }
 
 export function generateDateObject(dateObject: any): any {

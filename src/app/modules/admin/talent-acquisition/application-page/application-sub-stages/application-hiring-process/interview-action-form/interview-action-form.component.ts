@@ -84,6 +84,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	@ViewChild('interviewDateTimePopup') interviewDateTimePopup: any;
 	dateTimeDetailsForInterviewModalReference: any;
 	minDate!: { year: number; month: number; day: number };
+	formPrepared = false;
 
 	constructor(
 		private usersService: UsersService,
@@ -100,22 +101,11 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	ngOnInit(): void {
 		const today = new Date();
 		this.minDate = { year: today.getFullYear(), month: today.getMonth() + 1, day: today.getDate() };
-		if (this.editMode) {
-			// if we do not have any interview, then show setup interview form
-			combineLatest([this.loadInterviewers(), this.loadEvaluationForms(), this.loadTimeZones()]).subscribe(
-				([adminsList, evaluationFormsList, timezones]) => {
-					this.adminsList = adminsList;
-					this.evaluationFormsList = evaluationFormsList;
-					this.timezones = timezones;
-					this.prepareInterViewForm();
-				},
-			);
-		}
 	}
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
 		if (simpleChanges.editMode?.currentValue) {
-			if (this.editMode) {
+			if (this.editMode && !this.formPrepared) {
 				// if we do not have any interview, then show setup interview form
 				combineLatest([this.loadInterviewers(), this.loadEvaluationForms(), this.loadTimeZones()]).subscribe(
 					([adminsList, evaluationFormsList, timezones]) => {
@@ -123,6 +113,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 						this.evaluationFormsList = evaluationFormsList;
 						this.timezones = timezones;
 						this.prepareInterViewForm();
+						this.formPrepared = true;
 					},
 				);
 			}
