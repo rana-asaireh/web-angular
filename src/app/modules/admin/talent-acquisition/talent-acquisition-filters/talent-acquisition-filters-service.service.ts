@@ -506,7 +506,7 @@ export class TalentAcquisitionFiltersServiceService {
 						type: 'subSection',
 						key: 'nationalities',
 						title: this.translate.instant('talent_acquisition.nationality'),
-						children: this.getSectionCheckboxesList(filters.countries, 'country'),
+						children: this.getSectionCheckboxesList(filters.nationalities, 'country'),
 					},
 					{
 						type: 'subSection',
