@@ -51,9 +51,10 @@ export class CandidateSearchComponent implements OnInit {
 				});
 				this.candidates = {
 					docs: jobSeekers?.length ? jobSeekers : [],
-					page: 1,
-					limit: 1,
-					totalPages: 1,
+					page: this.pagination?.page || 1,
+					limit: 10,
+					// TODO: convert limit to dynamic
+					totalPages: (result?.hits?.total?.value || 10) / 10,
 					totalDocs: result?.hits?.total?.value,
 				};
 				const filters = {};
@@ -93,8 +94,9 @@ export class CandidateSearchComponent implements OnInit {
 	}
 
 	search($event?: any): void {
+		console.log($event);
 		if ($event) {
-			this.term = $event?.query || this.term || '';
+			this.term = $event?.query || '';
 		}
 		this.pagination.page = 1;
 		this.searchQuery = {
