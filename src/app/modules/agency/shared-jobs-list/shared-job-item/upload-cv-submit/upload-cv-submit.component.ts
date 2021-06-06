@@ -21,7 +21,7 @@ export class UploadCvSubmitComponent implements OnInit {
 	@Output() closeModal = new EventEmitter<any>();
 	form: FormGroup = new FormGroup({});
 	jobPostId = '';
-	filesUploaded = { profilePictureUploaded: false, cvUploaded: false };
+	filesUploaded = { profilePictureUploaded: true, cvUploaded: false };
 	isAgency = true;
 
 	constructor(
