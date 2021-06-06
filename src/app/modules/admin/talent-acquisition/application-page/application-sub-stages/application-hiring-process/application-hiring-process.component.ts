@@ -206,6 +206,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 	enableInterviewEditMode(): void {
 		this.interviewActionFromEditMode = true;
+		this.interviewForm.markAsUntouched();
 	}
 
 	inviteToInterview(): void {
