@@ -13,6 +13,7 @@ import { PermissionsService } from '../services/permissions.service';
 import { Admin } from '@shared/models/admin.model';
 import { APPLICATION_STAGES } from '@shared/constants';
 import { Stage } from '@shared/models/stages.model';
+import { JobPost } from '@shared/models/job-post-item.model';
 
 @Component({
 	selector: 'hyr-stages',
@@ -34,6 +35,7 @@ export class StagesComponent implements OnInit {
 	actions: string[] = [];
 	applicantsList!: Applicants;
 	jobId = '';
+	jobDetails!: JobPost;
 	jobRecruiters: Admin[] = [];
 	formGroup: FormGroup = new FormGroup({});
 	pagination: Pagination = getPaginationInitials();
@@ -58,26 +60,31 @@ export class StagesComponent implements OnInit {
 	ngOnInit(): void {
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			this.jobId = params.get('jobId') as string;
-			this.loadJobRecruiters(this.jobId);
 			this.getStagesList(this.jobId);
+			this.getJobDetails(this.jobId);
 		});
 		this.getWebsiteSettings();
 	}
 
-	loadJobRecruiters(jobId: string): void {
+	getJobDetails(jobId: string): void {
 		this.talentAcquisitionService.getJobPostById(jobId).subscribe(data => {
-			this.jobRecruiters = data.basic_details.recruiters;
-			/* here job recruiters are passed to the service to avoid reloading the job post each time the check is needed
-			   the recruiters are used to make sure that when the admin is a hiring manager and a recruiter, the admin is given
-			   access correctly */
-			if (!this.permissionsService.hasAccessToAllStages(this.jobRecruiters)) {
-				// this means this is the hiring manager of the job
-				// show only the download cv action
-				this.actions.push('show_applicant_cv');
-			} else {
-				this.actions = [];
-			}
+			this.jobDetails = data;
+			this.loadJobRecruiters(data.basic_details.recruiters);
 		});
+	}
+
+	loadJobRecruiters(jobRecruiters: Admin[]): void {
+		this.jobRecruiters = jobRecruiters;
+		/* here job recruiters are passed to the service to avoid reloading the job post each time the check is needed
+           the recruiters are used to make sure that when the admin is a hiring manager and a recruiter, the admin is given
+           access correctly */
+		if (!this.permissionsService.hasAccessToAllStages(this.jobRecruiters)) {
+			// this means this is the hiring manager of the job
+			// show only the download cv action
+			this.actions.push('show_applicant_cv');
+		} else {
+			this.actions = [];
+		}
 	}
 
 	getWebsiteSettings(): void {
