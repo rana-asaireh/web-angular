@@ -8,15 +8,15 @@ import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { CountriesAndCitiesService } from '../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { AgencyService } from '../agency.service';
+import { AgencyService } from '../services/agency.service';
 import { Agency } from '@shared/models/agency.model';
 
 @Component({
-	selector: 'hyr-add-agency-modal',
-	templateUrl: './add-agency-modal.component.html',
-	styleUrls: ['./add-agency-modal.component.scss'],
+	selector: 'hyr-submit-agency-modal',
+	templateUrl: './submit-agency-modal.component.html',
+	styleUrls: ['./submit-agency-modal.component.scss'],
 })
-export class AddAgencyModalComponent implements OnInit {
+export class SubmitAgencyModalComponent implements OnInit {
 	@Input() agency!: Agency;
 	formGroup!: FormGroup;
 	name: InputBase<string> = new TextBox({
@@ -52,6 +52,7 @@ export class AddAgencyModalComponent implements OnInit {
 		label: 'others.input.label.email',
 		config: {
 			hideTopLabel: false,
+			isReadOnly: true,
 		},
 		validation: { required: true },
 	});
@@ -67,7 +68,7 @@ export class AddAgencyModalComponent implements OnInit {
 	});
 	country: InputBase<string> = new Dropdown({
 		key: 'country',
-		label: 'country',
+		label: 'agency.country',
 		config: {
 			hideTopLabel: false,
 			isSearchable: true,
@@ -76,14 +77,16 @@ export class AddAgencyModalComponent implements OnInit {
 	});
 	city: InputBase<string> = new Dropdown({
 		key: 'city',
-		label: 'city',
+		label: 'agency.city',
 		config: {
 			hideTopLabel: false,
+			isSearchable: true,
 		},
 		options: [],
 		validation: { required: true },
 	});
 	action = 'create';
+	selectedCountryId = '';
 
 	constructor(
 		private countriesAndCitiesService: CountriesAndCitiesService,
@@ -124,8 +127,8 @@ export class AddAgencyModalComponent implements OnInit {
 		this.city.value = this.agency.city._id;
 
 		// to populate country if selected not in countries page
-		if (this.city.config) {
-			this.city.config.currentOption = {
+		if (this.country.config) {
+			this.country.config.currentOption = {
 				id: this.agency ? 0 : -1,
 				key: this.agency?.country._id,
 				value: this.agency?.country.job_post,
@@ -149,18 +152,19 @@ export class AddAgencyModalComponent implements OnInit {
 
 	getCountriesList(searchQuery: any = ''): void {
 		this.countriesAndCitiesService
-			.getCountriesList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+			.getCountriesList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
 			.subscribe((data: any) => {
-				this.fillDropDownOptions(data.docs, 'country');
+				this.country.options = this.agencyService.fillDropDownOption(data.docs);
 			});
 	}
 
 	// update city list on countries change
 	countryChanged($event: any): void {
 		if ($event.id) {
+			this.selectedCountryId = $event.id;
 			// reset city
 			this.formGroup.controls.city.patchValue([]);
-			this.getCitiesList($event.id);
+			this.getCitiesList();
 		}
 	}
 
@@ -170,21 +174,21 @@ export class AddAgencyModalComponent implements OnInit {
 		this.getCountriesList();
 	}
 
-	getCitiesList(selectedCountryId: string, searchQuery: any = ''): void {
-		this.countriesAndCitiesService
-			.getCitiesList(
-				selectedCountryId,
-				{ name: searchQuery?.data?.term },
-				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
-			)
-			.subscribe((data: any) => {
-				this.fillDropDownOptions(data.docs, 'city');
-			});
+	getCitiesList(searchQuery: any = ''): void {
+		if (this.selectedCountryId) {
+			this.countriesAndCitiesService
+				.getCitiesList(
+					this.selectedCountryId,
+					{ name: searchQuery?.data?.term },
+					DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+				)
+				.subscribe((data: any) => {
+					this.fillDropDownOptions(data.docs, 'city');
+				});
+		}
 	}
 
 	fillDropDownOptions(list: any, dropDown: string): void {
-		this.agencyService.fillDropDownOption(list).then((arrayList: any) => {
-			this[dropDown].options = arrayList;
-		});
+		this[dropDown].options = this.agencyService.fillDropDownOption(list);
 	}
 }
