@@ -48,7 +48,7 @@ export class ShareToAgencyModalComponent implements OnInit {
 				return {
 					id: index,
 					key: agency._id,
-					value: agency.full_name,
+					value: agency.name,
 				};
 			});
 		});
