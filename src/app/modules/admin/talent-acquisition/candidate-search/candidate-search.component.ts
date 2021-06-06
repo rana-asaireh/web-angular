@@ -1,4 +1,4 @@
-import { ElasticResponse, Hit, Aggregations, AggregationBucket } from './../../../../shared/models/paginated.model';
+import { ElasticResponse, Hit, Aggregations, AggregationBucket } from '@shared/models/paginated.model';
 import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { getPaginationInitials } from '@shared/constants';
