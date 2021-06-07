@@ -32,6 +32,7 @@ export class AgencyComponent implements OnInit {
 		private translateService: TranslateService,
 		private toastService: ToastService,
 		private router: Router,
+		private activatedRoute: ActivatedRoute,
 	) {}
 
 	ngOnInit(): void {
@@ -41,6 +42,7 @@ export class AgencyComponent implements OnInit {
 			// if user type is agency then get the agency from active user data
 			if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
 				this.agency = (this.currentUserService.getUserData().user as any) as Agency;
+				this.setActiveTab();
 			}
 			// if admin then get it from details api
 			else {
@@ -55,8 +57,22 @@ export class AgencyComponent implements OnInit {
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.AGENCY_DELETE);
 	}
 
+	setActiveTab(): void {
+		const currentRoute = this.router.url;
+		if (currentRoute.includes('shared_applications')) {
+			this.activeTab = 'shared_applications';
+		} else {
+			this.activeTab = 'shared_jobs';
+		}
+	}
+
 	changeTab(tabId: string): void {
 		this.activeTab = tabId;
+		this.router.navigate([], {
+			relativeTo: this.activatedRoute,
+			queryParams: { 'selected-tab': tabId },
+			queryParamsHandling: 'merge',
+		});
 	}
 
 	getAgencyStatistics(agencyId: string | undefined): void {

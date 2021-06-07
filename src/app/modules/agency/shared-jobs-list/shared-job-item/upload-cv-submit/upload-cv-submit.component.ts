@@ -8,7 +8,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { CandidateData } from '@shared/models/agency.model';
-import { AgencyService } from '../../../service/agency.service';
+import { AgencyService } from '../../../services/agency.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
@@ -21,7 +21,7 @@ export class UploadCvSubmitComponent implements OnInit {
 	@Output() closeModal = new EventEmitter<any>();
 	form: FormGroup = new FormGroup({});
 	jobPostId = '';
-	filesUploaded = { profilePictureUploaded: false, cvUploaded: false };
+	filesUploaded = { profilePictureUploaded: true, cvUploaded: false };
 	isAgency = true;
 
 	constructor(
