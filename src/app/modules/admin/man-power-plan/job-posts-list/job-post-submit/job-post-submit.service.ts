@@ -48,6 +48,7 @@ export class JobPostSubmitService {
 				},
 			};
 		}
+		const nominatedCandidatesData: any[] = this.formatNominatedCandidatesData(formData.nominated_candidates);
 		return {
 			basic_details: {
 				org_structure_units: Object.values(formData.orgStructureLevels).filter(value => value) as string[],
@@ -103,6 +104,7 @@ export class JobPostSubmitService {
 				gender: !!formData.criteriaGender,
 				language: !!formData.criteriaLanguage,
 			},
+			...(nominatedCandidatesData.length && { nominated_candidates: nominatedCandidatesData }),
 		} as JobPost;
 	}
 
@@ -245,5 +247,16 @@ export class JobPostSubmitService {
 		};
 
 		return jobPostFormModel;
+	}
+
+	formatNominatedCandidatesData(nominatedCandidates: any[]): any[] {
+		const nominatedCandidatesToSend: any[] = [];
+		nominatedCandidates.forEach(nominatedCandidate => {
+			if (nominatedCandidate.first_name) {
+				// if first_name exists then the user filled this nominee's data
+				nominatedCandidatesToSend.push(nominatedCandidate);
+			}
+		});
+		return nominatedCandidatesToSend;
 	}
 }

@@ -25,6 +25,7 @@ import { ScheduledInterviewItemComponent } from './job-posts-list/scheduled-inte
 import { SharedApplicationsListComponent } from './job-posts-list/shared-applications-list/shared-applications-list.component';
 import { SharedApplicationItemComponent } from './job-posts-list/shared-applications-list/shared-application-item/shared-application-item.component';
 import { TalentAcquisitionModule } from '../talent-acquisition/talent-acquisition.module';
+import { JobPostNominationFormComponent } from './job-posts-list/job-post-submit-form/job-post-nomination-form/job-post-nomination-form.component';
 
 @NgModule({
 	declarations: [
@@ -47,6 +48,7 @@ import { TalentAcquisitionModule } from '../talent-acquisition/talent-acquisitio
 		ScheduledInterviewItemComponent,
 		SharedApplicationsListComponent,
 		SharedApplicationItemComponent,
+		JobPostNominationFormComponent,
 	],
 	imports: [
 		CommonModule,

@@ -962,7 +962,14 @@
 		"save_and_request_job": "Save and request job",
 		"request_successfully": "Request successfully",
 		"salary_scale_structure": "Salary scale structure",
-		"back": "Back"
+		"back": "Back",
+		"add_nominee_optional": "Add Nominee (Optional)",
+		"first_name": "First Name",
+		"last_name": "Last Name",
+		"email": "Email",
+		"phone_number": "Phone Number",
+		"upload_cv": "Upload CV",
+		"add_more": "Add More"
 	},
 	"talent_acquisition": {
 		"location": "Location",

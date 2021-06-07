@@ -1,0 +1,29 @@
+<div class="fs-16">
+	<div class="page-head fs-16">
+		{{ 'man_power_plan.add_nominee_optional' | translate }}
+	</div>
+	<div class="p-3">
+		<div
+			class="row p-4 mb-2 border-bottom"
+			*ngFor="let nominatedCandidateFormGroup of nominatedCandidates.controls; index as i"
+		>
+			<div class="col-md-3 my-1" [ngClass]="{ 'col-md-6': schema.key === 'cv' }" *ngFor="let schema of schemas">
+				<hyr-form-input
+					[input]="schema"
+					[form]="$any(nominatedCandidateFormGroup)"
+					(textBoxUpdated)="inputUpdated($event, $any(nominatedCandidateFormGroup))"
+					(phoneInputUpdate)="inputUpdated($event, $any(nominatedCandidateFormGroup))"
+					(fileUpdated)="inputUpdated($event, $any(nominatedCandidateFormGroup))"
+					(fileRemoved)="fileRemoved($event)"
+				></hyr-form-input>
+			</div>
+		</div>
+		<hyr-button
+			type="button"
+			classes="btn-outline-primary btn-sm my-2"
+			label="man_power_plan.add_more"
+			(clicked)="addNewNominateCandidateForm()"
+		>
+		</hyr-button>
+	</div>
+</div>
