@@ -26,11 +26,6 @@
 			classes="btn-primary"
 			[routerLink]="['details', jobPost._id]"
 		></hyr-button>
-		<hyr-button
-			*ngIf="showShareButton"
-			classes="btn-primary mt-1"
-			icon="share"
-			(clicked)="openSocialSharePopup()"
-		></hyr-button>
+		<hyr-button classes="btn-primary mt-1" icon="share" (clicked)="openSocialSharePopup()"></hyr-button>
 	</div>
 </div>
