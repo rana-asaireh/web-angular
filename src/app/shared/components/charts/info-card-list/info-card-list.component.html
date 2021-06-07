@@ -1,0 +1,32 @@
+<div class="d-flex justify-content-between bg-white p-4">
+	<div class="col-md-6 d-flex flex-column align-items-center justify-content-center p-4">
+		<h3 class="text-primary font-weight-bold fs-35">
+			{{ info.main?.value }}
+		</h3>
+		<label class="font-weight-bold fs-14">{{ info.main?.label | translate }}</label>
+	</div>
+	<div class="col-md-6 border-left">
+		<section *ngFor="let subList of info?.sub" class="mb-2">
+			<label
+				class="fs-15 bg-primary w-100 text-white primary-radius font-weight-bold px-2 py-1 mb-0"
+				*ngIf="subList.title"
+			>
+				{{ subList.title | translate }}
+			</label>
+			<div
+				class="d-flex align-items-center justify-content-between pb-1 pt-2"
+				[ngClass]="{ 'border-bottom': !last }"
+				*ngFor="let item of subList?.statistics; let last = last"
+			>
+				<label class="font-weight-bold fs-14 mb-0">
+					{{ item.label | translate }}
+				</label>
+				<label
+					class="fs-14 primary-radius primary-border text-primary font-weight-bold bg-body py-1 px-3 text-center value-label"
+				>
+					{{ item.value }}
+				</label>
+			</div>
+		</section>
+	</div>
+</div>

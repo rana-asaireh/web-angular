@@ -1,0 +1,24 @@
+<div class="row">
+	<div class="col-12">
+		<hyr-advanced-search></hyr-advanced-search>
+	</div>
+	<div class="d-flex w-100 mt-3">
+		<div class="col-md-3">
+			<hyr-info-card label="dashboard.total_to_of_job_views" value="1000"></hyr-info-card>
+		</div>
+		<div class="col-md-3">
+			<hyr-info-card label="dashboard.total_to_of_job_applications" value="800"></hyr-info-card>
+		</div>
+		<div class="col-md-3">
+			<hyr-info-card label="dashboard.average_application_ratio" value="20%"></hyr-info-card>
+		</div>
+	</div>
+	<div class="d-flex w-100 mt-3">
+		<div class="col-md-6">
+			<hyr-info-card-list [info]="requisitionStatistics"></hyr-info-card-list>
+		</div>
+		<div class="col-md-6">
+			<hyr-info-card-list [info]="publishJobsStatistics"></hyr-info-card-list>
+		</div>
+	</div>
+</div>

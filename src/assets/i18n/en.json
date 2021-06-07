@@ -1,6 +1,26 @@
 {
 	"dashboard": {
-		"add_new_role": "Add new Role"
+		"add_new_role": "Add new Role",
+        "advanced_filter": "Advanced Filter",
+        "export_as_excel": "Export as Excel",
+        "by_user": "By User",
+        "job_posted": "Job Posted",
+        "job_type": "Job Type",
+        "job_status": "Job Status",
+        "from": "From",
+        "to": "To",
+        "total_to_of_job_views": "Total No. of Job Views",
+        "total_to_of_job_applications": "Total No. of Job Application",
+        "average_application_ratio": "Average Application Ratio",
+        "application_by_locations": "Application By Location",
+        "total_number_of_requisition": "Total No. of Requisition",
+        "job_analysis": "Job Analysis",
+        "active_jobs": "Active Jobs",
+        "expired_jobs": "Expired Jobs",
+        "jobs_on_hold": "Jobs on Hold",
+        "hired": "Hired",
+        "non_hired": "Non Hired",
+        "publish_jobs": "Publish Jobs"
 	},
 	"signup": {
 		"first_name": "First Name",

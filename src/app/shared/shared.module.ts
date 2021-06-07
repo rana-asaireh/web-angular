@@ -62,6 +62,10 @@ import { AnalysisBarsComponent } from './components/analysis-bars/analysis-bars.
 import { StairsChartComponent } from './components/stairs-chart/stairs-chart.component';
 import { ReverseArrayPipe } from './pipes/reverse-array.pipe';
 import { NoResultsFoundComponent } from './components/no-results-found/no-results-found.component';
+import { InfoCardComponent } from './components/charts/info-card/info-card.component';
+import { InfoCardListComponent } from './components/charts/info-card-list/info-card-list.component';
+import { BoxInfoComponent } from './components/charts/box-info/box-info.component';
+import { VerticalBarsComponent } from './components/charts/vertical-bars/vertical-bars.component';
 
 const components = [
 	TextBoxComponent,
@@ -115,7 +119,7 @@ const components = [
 ];
 
 @NgModule({
-	declarations: [components],
+	declarations: [components, InfoCardComponent, InfoCardListComponent, BoxInfoComponent, VerticalBarsComponent],
 	imports: [
 		CommonModule,
 		FormsModule,
@@ -132,6 +136,6 @@ const components = [
 		IntlTelInputNgModule.forRoot(),
 	],
 	providers: [NgbActiveModal, NgbAlert, FullNamePipe, ReverseArrayPipe],
-	exports: [...components, TranslateModule],
+	exports: [...components, TranslateModule, InfoCardComponent, InfoCardListComponent],
 })
 export class SharedModule {}

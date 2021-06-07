@@ -25,6 +25,10 @@ const routes: Routes = [
 		canActivate: [AuthenticatedGuard, IsAdminGuard],
 		children: [
 			{
+				path: 'dashboard',
+				loadChildren: () => import('./modules/admin/dashboard/dashboard.module').then(m => m.DashboardModule),
+			},
+			{
 				path: 'users',
 				loadChildren: () => import('./modules/admin/users/users.module').then(m => m.UsersModule),
 			},
