@@ -10,8 +10,8 @@
 			[hasReset]="true"
 			(searchReset)="searchReset.emit()"
 			(formSubmitted)="searchSubmitted.emit($event)"
+			[ngbTooltip]="'others.search_bar_hint' | translate"
 		></hyr-search-bar>
-		<span class="font-italic fs-14 pl-2">{{ 'others.search_bar_hint' | translate }} </span>
 		<div *ngIf="candidates" class="text-dark mt-2">
 			<span>{{ 'candidate_search.results' | translate }}: </span>
 			<span>{{ candidates?.totalDocs }}</span>
