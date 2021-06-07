@@ -3,7 +3,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
-import { AgencyStatistics, CandidateData } from '@shared/models/agency.model';
+import { Agency, AgencyStatistics, CandidateData } from '@shared/models/agency.model';
 import { AgencySharedJobsGetModel } from '@shared/models/agency-shared-jobs.model';
 import { Applicants } from '@shared/models/applicant';
 
@@ -15,7 +15,7 @@ export class AgencyService {
 
 	constructor(private http: HttpClient) {}
 
-	getAgenciesList(page: number = 1, filters: string = '', status: string): Observable<any> {
+	getAgenciesList(page: number = 1, filters: string = '', status: string = ''): Observable<any> {
 		console.log(filters);
 		return this.http.get(`${apiPaths.agency.getAll}?page=${page}&${filters}&status=${status}&sort=_id:-1`).pipe(
 			map((data: any) => {
@@ -50,19 +50,62 @@ export class AgencyService {
 			);
 	}
 
+	shareJobToAgency(jobId: string, body: any): Observable<any> {
+		return this.http
+			.post(`${apiPaths.agency.shareJobToAgency.replace('{job_id}', jobId)}`, {
+				agencies: body,
+			})
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	shareApplicationToAgency(applicationId: string, body: any): Observable<any> {
+		return this.http
+			.put(`${apiPaths.agency.shareApplicationToAgency.replace('{application_id}', applicationId)}`, {
+				agency: body[0],
+			})
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
 	// fill options list of drop down
-	fillDropDownOption(listArray: any): Promise<any> {
+	fillDropDownOption(listArray: any): any {
 		this.optionsList = [];
-		return new Promise(resolve => {
-			listArray.map((item: any, index: number) => {
-				this.optionsList.push({
-					id: index,
-					key: item._id,
-					value: item.job_seeker || item.name,
-				});
-				resolve(this.optionsList);
+		listArray.map((item: any, index: number) => {
+			this.optionsList.push({
+				id: index,
+				key: item._id,
+				value: item.job_seeker || item.name,
 			});
 		});
+
+		return this.optionsList;
+	}
+
+	getAgencyStatistics(agencyId: string | undefined): Observable<AgencyStatistics> {
+		let param = '';
+		if (agencyId) {
+			param = `?id=${agencyId}`;
+		}
+		return this.http.get(`${apiPaths.agency.statistics}${param}`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	getAgencyDetails(agencyId: string): Observable<Agency> {
+		return this.http.get(`${apiPaths.agency.details.replace('{id}', agencyId)}`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
 	}
 
 	getSharedJobs(options: {
@@ -75,14 +118,6 @@ export class AgencyService {
 			params = params.append(param.name, param.value);
 		});
 		return this.http.get(apiPaths.agency.sharedJobs, { params }).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
-	}
-
-	getAgencyStatistics(): Observable<AgencyStatistics> {
-		return this.http.get(apiPaths.agency.statistics).pipe(
 			map((data: any) => {
 				return data;
 			}),

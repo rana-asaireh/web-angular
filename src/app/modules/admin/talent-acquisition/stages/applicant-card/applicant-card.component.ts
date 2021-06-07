@@ -6,6 +6,7 @@ import { Applicant } from '@shared/models/applicant';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TalentAcquisitionService } from '../../services/talent-acquisition.service';
 import { Tag } from '@shared/models/tag.model';
+import { JobPost } from '@shared/models/job-post-item.model';
 
 @Component({
 	selector: 'hyr-applicant-card',
@@ -20,6 +21,7 @@ export class ApplicantCardComponent implements OnInit {
 	) {}
 
 	@Input() applicantData!: Applicant;
+	@Input() jobDetails!: JobPost;
 	@Input() defaultCurrency = '';
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() actions: string[] = [];

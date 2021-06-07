@@ -13,8 +13,8 @@ import { CountriesAndCitiesService } from '../../admin/dropdown-values/countries
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { AddAgencyModalComponent } from '../add-agency-modal/add-agency-modal.component';
-import { AgencyService } from '../agency.service';
+import { SubmitAgencyModalComponent } from '../submit-agency-modal/submit-agency-modal.component';
+import { AgencyService } from '../services/agency.service';
 import { Agency, AgencyModel } from '@shared/models/agency.model';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -155,7 +155,7 @@ export class AgenciesListComponent implements OnInit {
 	}
 
 	showAddNewAgencyModal($event: Agency | null = null): void {
-		this.addAgencyModalReference = this.modalService.open(AddAgencyModalComponent, {
+		this.addAgencyModalReference = this.modalService.open(SubmitAgencyModalComponent, {
 			size: 'lg',
 			centered: true,
 		});
@@ -173,7 +173,6 @@ export class AgenciesListComponent implements OnInit {
 						this.getAgenciesList();
 					});
 				} else if ($event) {
-					console.log(value.value);
 					this.agencyService.updateAgency(value.value, $event._id).subscribe(() => {
 						this.toastService.show(this.translateService.instant('agency.agency_updated_successfully'), {
 							classname: 'bg-success text-light',
@@ -196,24 +195,26 @@ export class AgenciesListComponent implements OnInit {
 				: 'agency.are_you_sure_want_to_remove_this_agency',
 		);
 
-		modal.result.then(result => {
-			if (result) {
-				this.agencyService.deleteAgency($event).subscribe(() => {
-					this.toastService.show(
-						this.translateService.instant(
-							$event.deleted
-								? 'agency.agency_restored_successfully'
-								: 'agency.agency_removed_successfully',
-						),
-						{
-							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						},
-					);
-					this.getAgenciesList();
-				});
-			}
-		});
+		modal.result
+			.then(result => {
+				if (result) {
+					this.agencyService.deleteAgency($event).subscribe(() => {
+						this.toastService.show(
+							this.translateService.instant(
+								$event.deleted
+									? 'agency.agency_restored_successfully'
+									: 'agency.agency_removed_successfully',
+							),
+							{
+								classname: 'bg-success text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							},
+						);
+						this.getAgenciesList();
+					});
+				}
+			})
+			.catch(() => {});
 	}
 
 	filterChanged(event: any): void {
@@ -273,7 +274,6 @@ export class AgenciesListComponent implements OnInit {
 	}
 
 	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
-		console.log($event);
 		this.searchLoading = true;
 		this.getAgenciesList(1, {}, $event.filter);
 	}

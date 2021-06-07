@@ -7,9 +7,11 @@ import { ListGuard } from './guards/list.guard';
 import { SharedJobUploadedCvsListComponent } from './shared-jobs-list/shared-job-uploaded-cvs-list/shared-job-uploaded-cvs-list.component';
 import { JobPostDetailsPageComponent } from '../admin/man-power-plan/job-posts-list/job-post-details-page/job-post-details-page.component';
 import { IsAgencyGuard } from './guards/isAgency.guard';
+import { IsAdminGuard } from '../admin/guards/isAdmin.guard';
 
 const routes: Routes = [
 	{ path: 'list', component: AgenciesListComponent, canActivate: [ListGuard] },
+	{ path: 'details/:id', component: AgencyComponent, canActivate: [IsAdminGuard] },
 	{
 		path: 'uploaded-job-applications/:jobId',
 		component: SharedJobUploadedCvsListComponent,

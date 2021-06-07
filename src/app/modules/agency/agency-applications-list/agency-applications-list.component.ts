@@ -19,7 +19,7 @@ import { combineLatest, Observable } from 'rxjs';
 import { CountriesAndCitiesService } from '../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { ExperienceLevelsService } from '../../admin/dropdown-values/experience-levels/experience-levels.service';
 import { GendersService } from '../../admin/dropdown-values/genders/genders.service';
-import { AgencyService } from '../agency.service';
+import { AgencyService } from '../services/agency.service';
 
 @Component({
 	selector: 'hyr-agency-applications-list',
