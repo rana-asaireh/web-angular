@@ -1,14 +1,19 @@
 <div class="my-3">
 	<div *ngIf="jobInfo" class="d-flex justify-content-between align-items-center pb-3 my-3 border-bottom">
-		<span *ngIf="jobInfo" class="text-black font-weight-bold text-capitalize">{{ jobInfo.jobTitle }}</span>
+		<span class="text-black font-weight-bold text-capitalize">{{ jobInfo.jobTitle }}</span>
 		<div class="d-flex">
 			<hyr-button
 				type="button"
 				label="agency.view_job_details"
-				classes="btn-primary mr-2"
+				classes="btn-primary mr-2 btn-sm"
 				(clicked)="redirectToJobDetails()"
 			></hyr-button>
-			<hyr-button type="button" label="agency.back" classes="btn-primary" (clicked)="goBack()"></hyr-button>
+			<hyr-button
+				type="button"
+				label="agency.back"
+				classes="btn-primary btn-sm"
+				(clicked)="goBack()"
+			></hyr-button>
 		</div>
 	</div>
 	<div class="row">

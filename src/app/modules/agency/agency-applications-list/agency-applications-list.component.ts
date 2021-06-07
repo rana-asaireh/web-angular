@@ -28,7 +28,6 @@ import { AgencyService } from '../agency.service';
 })
 export class AgencyApplicationsListComponent implements OnInit {
 	@Input() jobInfo: { jobId: string; jobTitle: string } | undefined;
-
 	applicationList!: Applicants;
 	filterSections: FilterAccordionSection[] = [];
 	pagination: Pagination = getPaginationInitials();
@@ -51,8 +50,10 @@ export class AgencyApplicationsListComponent implements OnInit {
 
 	loadApplicationList(page: number, params: { name: string; value: string }[]): void {
 		if (this.jobInfo) {
+			// if jobInfo exists then load uploaded cvs for this job
 			this.loadUploadedCVsList(this.jobInfo?.jobId || '', page, params);
 		} else {
+			// else load shared applications with agency
 			this.loadSharedApplicationsList(page);
 		}
 	}
@@ -142,16 +143,6 @@ export class AgencyApplicationsListComponent implements OnInit {
 								},
 								placeholder: 'talent_acquisition.enter_reference_id_number',
 							}),
-							// TODO: should we should national_number
-							/* new TextBox({
-									key: 'nationalNumber',
-									label: 'talent_acquisition.national_number',
-									value: '',
-									config: {
-										classes: 'w-100',
-									},
-									placeholder: 'talent_acquisition.enter_national_number',
-								}), */
 						],
 					},
 					{

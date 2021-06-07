@@ -29,9 +29,7 @@ export class AgencyComponent implements OnInit {
 
 	setActiveTab(): void {
 		const currentRoute = this.router.url;
-		if (currentRoute.includes('shared_jobs')) {
-			this.activeTab = 'shared_jobs';
-		} else if (currentRoute.includes('shared_applications')) {
+		if (currentRoute.includes('shared_applications')) {
 			this.activeTab = 'shared_applications';
 		} else {
 			this.activeTab = 'shared_jobs';
