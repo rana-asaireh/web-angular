@@ -1,0 +1,66 @@
+<div class="my-3">
+	<div *ngIf="jobInfo" class="d-flex justify-content-between align-items-center pb-3 my-3 border-bottom">
+		<span class="text-black font-weight-bold text-capitalize">{{ jobInfo.jobTitle }}</span>
+		<div class="d-flex">
+			<hyr-button
+				type="button"
+				label="agency.view_job_details"
+				classes="btn-primary mr-2 btn-sm"
+				(clicked)="redirectToJobDetails()"
+			></hyr-button>
+			<hyr-button
+				type="button"
+				label="agency.back"
+				classes="btn-primary btn-sm"
+				(clicked)="goBack()"
+			></hyr-button>
+		</div>
+	</div>
+	<div class="row">
+		<div class="col-md-3">
+			<hyr-left-side-filter
+				[sections]="filterSections"
+				(dropDownSearch)="dropDownSearch($event)"
+				(formSubmitted)="filterFormSubmitted($event)"
+				(filterChanged)="filterChanged($event)"
+			></hyr-left-side-filter>
+		</div>
+		<div class="col-md-9">
+			<div *ngIf="jobInfo" class="d-flex justify-content-between align-items-center mb-3">
+				<hyr-button
+					type="button"
+					classes="btn-outline-primary"
+					label="agency.download_cv_template"
+					fontIcon="icomoon-export-to-excel fs-20"
+				></hyr-button>
+				<div class="d-flex">
+					<hyr-button
+						type="button"
+						classes="btn-primary mr-2"
+						label="agency.upload_a_cv"
+						(clicked)="redirectToUploadCV()"
+					></hyr-button>
+					<hyr-button type="button" classes="btn-primary" label="agency.import_bulk_cv"></hyr-button>
+				</div>
+			</div>
+			<div *ngIf="applicationList">
+				<hyr-agency-applications-list-item
+					[applicant]="applicant"
+					*ngFor="let applicant of applicationList.docs"
+				></hyr-agency-applications-list-item>
+			</div>
+			<hyr-no-results-found
+				[noResultsFound]="!applicationList || !applicationList.docs.length"
+			></hyr-no-results-found>
+			<hyr-pagination
+				*ngIf="applicationList && applicationList.totalPages > 1"
+				(valueChange)="changePage($event)"
+				[page]="pagination.page"
+				[collectionSize]="pagination.collectionSize"
+				[pageSize]="pagination.pageSize"
+				class="d-flex align-items-end justify-content-end flex-fill text-capitalize my-3"
+				[maxSize]="2"
+			></hyr-pagination>
+		</div>
+	</div>
+</div>
