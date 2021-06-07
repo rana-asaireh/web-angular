@@ -16,7 +16,7 @@ import { combineLatest, Observable } from 'rxjs';
 import { FunctionalAreasService } from '../../admin/dropdown-values/functional-area/functional-areas.service';
 import { JobTypesService } from '../../admin/dropdown-values/job-types/job-types.service';
 import { SectorsService } from '../../admin/dropdown-values/sectors/sectors.service';
-import { AgencyService } from '../service/agency.service';
+import { AgencyService } from '../services/agency.service';
 
 @Component({
 	selector: 'hyr-shared-jobs-list',
