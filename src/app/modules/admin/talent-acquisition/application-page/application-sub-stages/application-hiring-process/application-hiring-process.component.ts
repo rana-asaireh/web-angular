@@ -250,6 +250,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 	getInterviewPayloadSlots(formValue: any, selectedDates: SelectedDates): any {
 		if (formValue.interviewTimeType === INTERVIEW_TIME_TYPE.FIXED) {
+			formValue.time.second = 0;
 			return [
 				{
 					type: formValue.interviewChannel,
@@ -257,7 +258,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 						formValue.interviewDuration === INTERVIEW_DURATIONS_CUSTOM
 							? formValue.customDuration
 							: formValue.interviewDuration,
-					time: new Date(yearMonthDay(formValue.date) + ' ' + hoursMinutesSeconds(formValue.time, true)),
+					time: new Date(yearMonthDay(formValue.date) + ' ' + hoursMinutesSeconds(formValue.time)),
 					timezone: formValue.timeZone,
 					// TODO: change this to what backend built
 					online_meetings: [{ link: formValue.interviewId || '' }],
