@@ -3,6 +3,9 @@ import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { JobSeekerJobsService } from '../job-seeker-jobs.service';
 import { apiPaths } from '@shared/api-paths';
 import { JobPostGETModel } from '@shared/models/job-post.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { SocialButtonsComponent } from '@shared/components/social-buttons/social-buttons.component';
 
 @Component({
 	selector: 'hyr-job-details',
@@ -13,9 +16,10 @@ export class JobDetailsComponent implements OnInit {
 	constructor(
 		private jobSeekerJobsService: JobSeekerJobsService,
 		private route: ActivatedRoute,
-		private router: Router,
+		public router: Router,
+		private currentUserService: CurrentUserService,
+		private modalService: NgbModal,
 	) {}
-
 	mainInfoList: any[] = [];
 	jobId: string | null = '';
 	jobStatus = 'pending';
@@ -24,12 +28,15 @@ export class JobDetailsComponent implements OnInit {
 	apiPaths = apiPaths;
 	type = '';
 	iconUrl = '';
+	showShareButton = false;
 
 	ngOnInit(): void {
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			this.jobId = params.get('id') as string;
 			this.getJobDetails(this.jobId);
 		});
+		// show the share button if it was on public pages, not jop seeker
+		this.showShareButton = !this.currentUserService.isCurrentUserLoggedIn();
 	}
 
 	getJobDetails(id: null | string): any {
@@ -94,5 +101,11 @@ export class JobDetailsComponent implements OnInit {
 			});
 			this.router.navigateByUrl(urlTree.toString());
 		}
+	}
+
+	openSocialSharePopup(): void {
+		const modal = this.modalService.open(SocialButtonsComponent);
+		modal.componentInstance.url = window.location.href;
+		modal.result.then(() => {}).catch(() => {});
 	}
 }
