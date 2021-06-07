@@ -1,4 +1,4 @@
-import { ElasticResponse, Hit, Aggregations, AggregationBucket } from '@shared/models/paginated.model';
+import { ElasticResponse, Hit, Aggregations, AggregationBucket } from '@shared/models/elastic.model';
 import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { getPaginationInitials } from '@shared/constants';
@@ -43,6 +43,7 @@ export class CandidateSearchComponent implements OnInit {
 		this.searchQuery.page = this.pagination?.page;
 		return this.candidateSearchService.get(this.searchQuery).pipe(
 			map((result: ElasticResponse) => {
+				// TODO: extract parsing elasticsearch responses to a separate service
 				const jobSeekers = result?.hits?.hits?.map((item: Hit) => {
 					return {
 						...item._source,
@@ -57,7 +58,7 @@ export class CandidateSearchComponent implements OnInit {
 					totalPages: (result?.hits?.total?.value || 10) / 10,
 					totalDocs: result?.hits?.total?.value,
 				};
-				const filters = {};
+				const filters: Filters = {};
 				if (result?.aggregations) {
 					Object.keys(result?.aggregations).forEach(key => {
 						const item: Aggregations = result.aggregations[key];
@@ -68,7 +69,7 @@ export class CandidateSearchComponent implements OnInit {
 								count: bucket.doc_count,
 								value: {
 									_id: bucket.key,
-									job_seeker: bucket.value.buckets[0].key,
+									job_seeker: bucket.value?.buckets[0]?.key,
 								},
 							};
 						});
@@ -76,7 +77,7 @@ export class CandidateSearchComponent implements OnInit {
 				}
 
 				this.filters = filters;
-				this.setPagination(1, 1, 1);
+				this.setPagination(this.pagination?.page, result?.hits?.total?.value, 10);
 			}),
 		);
 	}
@@ -93,8 +94,7 @@ export class CandidateSearchComponent implements OnInit {
 		}
 	}
 
-	search($event?: any): void {
-		console.log($event);
+	searchForCandidate($event?: any): void {
 		if ($event) {
 			this.term = $event?.query || '';
 		}
@@ -114,7 +114,7 @@ export class CandidateSearchComponent implements OnInit {
 
 	filter($event: any): void {
 		this.filterFormGroupValue = $event;
-		this.search();
+		this.searchForCandidate();
 	}
 	reset(): void {
 		this.filters = null;

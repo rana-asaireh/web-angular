@@ -173,10 +173,10 @@ export interface Applicants {
 }
 export interface JobSeekers {
 	docs: JobSeeker[];
-	totalDocs?: number;
-	limit?: number;
-	totalPages?: number;
-	page?: number;
+	totalDocs: number;
+	limit: number;
+	totalPages: number;
+	page: number;
 	pagingCounter?: number;
 	hasPrevPage?: boolean;
 	hasNextPage?: boolean;
