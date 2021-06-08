@@ -2,14 +2,16 @@
 	<!-- folder page content -->
 	<div class="row">
 		<div class="col-12">
-			<!-- TODO: listen for filtering -->
 			<hyr-candidates-list
-				*ngIf="folderJobseekers"
 				[candidates]="folderJobseekers"
 				[title]="folderName"
 				[hideStatus]="true"
-				(removedFromFolder)="loadFolderJobseekers()"
-				(pageChanged)="loadFolderJobseekers($event)"
+				(removedFromFolder)="searchForCandidate($event)"
+				(pageChanged)="searchForCandidate($event)"
+				[filters]="filters"
+				(filterSubmitted)="filter($event)"
+				(searchSubmitted)="searchForCandidate($event)"
+				(searchReset)="reset()"
 			></hyr-candidates-list>
 		</div>
 	</div>
