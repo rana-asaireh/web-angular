@@ -70,7 +70,9 @@
 	<span
 		class="material-icons text-danger remove-btn"
 		(click)="removeFiles()"
-		*ngIf="uploader!.files.length && showDeleteIcon && !input.config?.multiple"
+		*ngIf="
+			uploader!.files.length && showDeleteIcon && !input.config?.multiple && !input.config?.disableDeleteButton
+		"
 	>
 		cancel
 	</span>

@@ -1,10 +1,13 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { FormArray, FormGroup } from '@angular/forms';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { ModalComponent } from '@shared/components/modal/modal.component';
 
 @Component({
 	selector: 'hyr-job-post-nomination-form',
@@ -22,7 +25,7 @@ export class JobPostNominationFormComponent implements OnInit, OnChanges {
 			value: '',
 			label: 'man_power_plan.first_name',
 			validation: {
-				required: false,
+				required: true,
 			},
 		}),
 		new TextBox({
@@ -30,7 +33,7 @@ export class JobPostNominationFormComponent implements OnInit, OnChanges {
 			value: '',
 			label: 'man_power_plan.last_name',
 			validation: {
-				required: false,
+				required: true,
 			},
 		}),
 		new PhoneInput({
@@ -38,13 +41,13 @@ export class JobPostNominationFormComponent implements OnInit, OnChanges {
 			type: 'phone-input',
 			label: 'man_power_plan.phone_number',
 			value: '',
-			validation: { required: false },
+			validation: { required: true },
 		}),
 		new TextBox({
 			key: 'email',
 			type: 'email',
 			label: 'man_power_plan.email',
-			validation: { required: false },
+			validation: { required: true },
 		}),
 		new FileUpload({
 			key: 'cv',
@@ -58,12 +61,17 @@ export class JobPostNominationFormComponent implements OnInit, OnChanges {
 				mainHint: 'man_power_plan.upload_cv',
 				subHint: 'job_seeker.maximum_upload_3_mb',
 				fileMaxSize: 3,
+				disableDeleteButton: false,
 			},
-			validation: { required: false },
+			validation: { required: true },
 		}),
 	];
 
-	constructor(private inputGeneratorService: InputsGeneratorService) {}
+	constructor(
+		private inputGeneratorService: InputsGeneratorService,
+		public modalService: NgbModal,
+		private translateService: TranslateService,
+	) {}
 
 	ngOnInit(): void {
 		this.initNominatedCandidatesFormArray();
@@ -80,19 +88,35 @@ export class JobPostNominationFormComponent implements OnInit, OnChanges {
 
 	initNominatedCandidatesFormArray(): void {
 		this.form.addControl('nominated_candidates', this.nominatedCandidatesFormArray);
-		// this.addNewNominateCandidateForm();
 	}
 
 	addNewNominateCandidateForm(formValue?: any): void {
 		const formGroup = this.inputGeneratorService.generateFormGroup(this.schemas);
 		if (formValue) {
+			const cvSchema = this.schemas.find(schema => schema.key === 'cv');
+			if (cvSchema && cvSchema.config) {
+				cvSchema.value = formValue.cv;
+				cvSchema.config.disableDeleteButton = true;
+			}
 			formGroup.patchValue(formValue);
+			formGroup.disable();
 		}
 		this.nominatedCandidatesFormArray.push(formGroup);
 	}
 
 	removeNominateCandidateForm(index: number): void {
-		this.nominatedCandidatesFormArray.removeAt(index);
+		console.log(this.nominatedCandidatesFormArray.at(index));
+		const modal = this.modalService.open(ModalComponent);
+		modal.componentInstance.body = this.translateService.instant('man_power_plan.remove_nominee_confirmation');
+		modal.result
+			.then(
+				() => {
+					this.nominatedCandidatesFormArray.removeAt(index);
+				},
+				() => {},
+			)
+			.catch(() => {})
+			.finally();
 	}
 
 	inputUpdated(event: any, nominatedCandidateFormGroup: FormGroup): void {

@@ -970,9 +970,11 @@
 		"phone_number": "Phone Number",
 		"upload_cv": "Upload CV",
 		"view_cv":"View CV",
-		"apply": "Apply",
+		"apply_to_this_job": "Apply To This Job",
 		"applied": "Applied",
-		"nominated_candidates": "Nominated Candidates"
+		"nominated_candidates": "Nominated Candidates",
+		"invite": "Invite",
+		"remove_nominee_confirmation": "Are you sure you want to remove this nominee?"
 	},
 	"talent_acquisition": {
 		"location": "Location",

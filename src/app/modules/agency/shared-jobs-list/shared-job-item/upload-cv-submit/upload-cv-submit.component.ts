@@ -10,6 +10,7 @@ import { yearMonthDay } from '@shared/utilities/dates';
 import { CandidateData } from '@shared/models/agency.model';
 import { AgencyService } from '../../../services/agency.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
 	selector: 'hyr-upload-cv-submit',
@@ -32,6 +33,7 @@ export class UploadCvSubmitComponent implements OnInit {
 		private toastService: ToastService,
 		private agencyService: AgencyService,
 		private currentUserService: CurrentUserService,
+		public modal: NgbActiveModal,
 	) {}
 
 	ngOnInit(): void {
@@ -40,6 +42,9 @@ export class UploadCvSubmitComponent implements OnInit {
 		});
 		if (this.currentUserService.getUserType() !== 'Agency') {
 			this.isAgency = false;
+		}
+		if (this.formValue && this.formValue.cv) {
+			this.filesUploaded.cvUploaded = true;
 		}
 	}
 
@@ -79,6 +84,10 @@ export class UploadCvSubmitComponent implements OnInit {
 				sector_experience: this.form.value.sector_experience,
 				gender: this.form.value.gender,
 			};
+			if (this.formValue) {
+				this.modal.close(candidateData);
+				return;
+			}
 			if (!this.isAgency) {
 				this.formSubmitted.emit(candidateData);
 				return;
@@ -89,6 +98,10 @@ export class UploadCvSubmitComponent implements OnInit {
 	}
 
 	cancel(): void {
+		if (this.formValue) {
+			this.modal.dismiss();
+			return;
+		}
 		if (!this.isAgency) {
 			this.closeModal.emit();
 			return;

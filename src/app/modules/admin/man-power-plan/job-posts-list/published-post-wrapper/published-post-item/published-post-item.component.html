@@ -47,7 +47,7 @@
 	<div #collapse="ngbCollapse" [(ngbCollapse)]="isCollapsed" class="px-4 w-100">
 		<hyr-nominated-candidate-item
 			[nominatedCandidate]="nominatedCandidate"
-			[jobPost]="jobPost"
+			[jobPostId]="jobPost._id"
 			*ngFor="let nominatedCandidate of jobPost.nominated_candidates"
 		></hyr-nominated-candidate-item>
 	</div>

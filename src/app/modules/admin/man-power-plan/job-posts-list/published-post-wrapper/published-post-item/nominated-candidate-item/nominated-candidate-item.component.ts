@@ -1,9 +1,12 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { JobPost } from '@shared/models/job-post-item.model';
+import { TranslateService } from '@ngx-translate/core';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
 import { FilesService } from '@shared/services/files.service';
+import { ToastService } from '@shared/services/toast/toast.service';
 import { downloadFile } from '@shared/utilities/download-file';
+import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { UploadCvSubmitComponent } from 'src/app/modules/agency/shared-jobs-list/shared-job-item/upload-cv-submit/upload-cv-submit.component';
 
 @Component({
@@ -13,9 +16,15 @@ import { UploadCvSubmitComponent } from 'src/app/modules/agency/shared-jobs-list
 })
 export class NominatedCandidateItemComponent implements OnInit {
 	@Input() nominatedCandidate!: NominatedCandidate;
-	@Input() jobPost!: JobPost;
+	@Input() jobPostId = '';
 
-	constructor(private filesService: FilesService, private modalService: NgbModal) {}
+	constructor(
+		private filesService: FilesService,
+		private modalService: NgbModal,
+		private talentAcquisitionService: TalentAcquisitionService,
+		private toastService: ToastService,
+		private translateService: TranslateService,
+	) {}
 
 	ngOnInit(): void {}
 
@@ -37,7 +46,21 @@ export class NominatedCandidateItemComponent implements OnInit {
 			cv: this.nominatedCandidate.cvs[0].file,
 		};
 		modalReference.result.then(
-			() => {},
+			formData => {
+				const candidateCvData = {
+					jobseeker: formData,
+					job_post: this.jobPostId,
+				};
+				this.talentAcquisitionService.uploadCandidateCV(candidateCvData).subscribe(() => {
+					this.toastService.show(
+						this.translateService.instant('talent_acquisition.new_job_seeker_has_been_created'),
+						{
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						},
+					);
+				});
+			},
 			() => {},
 		);
 	}
