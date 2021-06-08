@@ -401,7 +401,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 
 	removeFromFolder(): void {
 		this.talentAcquisitionService
-			.removeJobseekerFromFolder(this.applicantData?.jobseeker.current_folder || '', this.applicantData._id)
+			.removeJobseekerFromFolder(this.applicantData?.jobseeker.folder || '', this.applicantData._id)
 			.subscribe(() => {
 				this.toastService.show(
 					this.translateService.instant('talent_acquisition.job_seeker_removed_from_folder'),
