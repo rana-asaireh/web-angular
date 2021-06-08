@@ -3,6 +3,7 @@ import { Unit } from './org-structure';
 import { ExtraDetails } from './job-post.model';
 import { Approver } from '@shared/models/approver.model';
 import { Stage } from '@shared/models/stages.model';
+import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
 
 export interface Recruiter {
 	roles: string[];
@@ -79,6 +80,7 @@ export interface JobPost {
 	applicants_count: number;
 	__v: number;
 	latest_status: StatusHistory;
+	nominated_candidates: NominatedCandidate[];
 }
 
 export interface EditJobPostEvent {

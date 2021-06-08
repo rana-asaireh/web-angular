@@ -27,6 +27,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() filesUploaded!: { profilePictureUploaded: boolean; cvUploaded: boolean };
 	@Input() isAgency = true;
+	@Input() formValue: any;
 	schemas: InputBase<string>[] = [
 		new TextBox({
 			key: 'first_name',
@@ -229,12 +230,18 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			this.form.addControl(schema.key, this.inputGeneratorService.generateFormControl(schema));
 		});
 		this.fileUploadInputs.forEach(fileUploadInput => {
+			if (fileUploadInput.key === 'cv' && this.formValue) {
+				fileUploadInput.value = this.formValue.cv;
+			}
 			this.form.addControl(fileUploadInput.key, this.inputGeneratorService.generateFormControl(fileUploadInput));
 		});
 		this.form.get('profile_picture')?.valueChanges.subscribe(() => {
 			// profile_picture is not required, if uploaded make sure the upload is completed before submission
 			this.filesUploaded.profilePictureUploaded = !this.filesUploaded.profilePictureUploaded;
 		});
+		if (this.formValue) {
+			this.form.patchValue(this.formValue);
+		}
 	}
 
 	loadCountries(page: number, fieldName: string, term?: string): void {

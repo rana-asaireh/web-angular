@@ -319,7 +319,10 @@
 			</div>
 		</div>
 		<div *ngIf="isFullDetails">
-			<hyr-job-post-nomination-form [form]="form"></hyr-job-post-nomination-form>
+			<hyr-job-post-nomination-form
+				[form]="form"
+				[formInitialValue]="formInitialValue"
+			></hyr-job-post-nomination-form>
 		</div>
 	</div>
 </form>

@@ -969,7 +969,10 @@
 		"email": "Email",
 		"phone_number": "Phone Number",
 		"upload_cv": "Upload CV",
-		"add_more": "Add More"
+		"view_cv":"View CV",
+		"apply": "Apply",
+		"applied": "Applied",
+		"nominated_candidates": "Nominated Candidates"
 	},
 	"talent_acquisition": {
 		"location": "Location",

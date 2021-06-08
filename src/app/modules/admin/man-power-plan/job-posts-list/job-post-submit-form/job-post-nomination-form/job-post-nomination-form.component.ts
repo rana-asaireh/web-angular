@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { FormArray, FormGroup } from '@angular/forms';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
@@ -11,9 +11,11 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 	templateUrl: './job-post-nomination-form.component.html',
 	styleUrls: ['./job-post-nomination-form.component.scss'],
 })
-export class JobPostNominationFormComponent implements OnInit {
+export class JobPostNominationFormComponent implements OnInit, OnChanges {
 	@Input() form: FormGroup = new FormGroup({});
-	nominatedCandidates: FormArray = new FormArray([]);
+	@Input() formInitialValue: any;
+	nominatedCandidatesInitialValue: any;
+	nominatedCandidatesFormArray: FormArray = new FormArray([]);
 	schemas: InputBase<string>[] = [
 		new TextBox({
 			key: 'first_name',
@@ -67,14 +69,30 @@ export class JobPostNominationFormComponent implements OnInit {
 		this.initNominatedCandidatesFormArray();
 	}
 
-	initNominatedCandidatesFormArray(): void {
-		this.form.addControl('nominated_candidates', this.nominatedCandidates);
-		this.addNewNominateCandidateForm();
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.formInitialValue && this.formInitialValue && this.formInitialValue.nominated_candidates.length) {
+			console.log(this.formInitialValue.nominated_candidates);
+			this.formInitialValue.nominated_candidates.forEach((nominatedCandidateFormValue: any) => {
+				this.addNewNominateCandidateForm(nominatedCandidateFormValue);
+			});
+		}
 	}
 
-	addNewNominateCandidateForm(): void {
+	initNominatedCandidatesFormArray(): void {
+		this.form.addControl('nominated_candidates', this.nominatedCandidatesFormArray);
+		// this.addNewNominateCandidateForm();
+	}
+
+	addNewNominateCandidateForm(formValue?: any): void {
 		const formGroup = this.inputGeneratorService.generateFormGroup(this.schemas);
-		this.nominatedCandidates.push(formGroup);
+		if (formValue) {
+			formGroup.patchValue(formValue);
+		}
+		this.nominatedCandidatesFormArray.push(formGroup);
+	}
+
+	removeNominateCandidateForm(index: number): void {
+		this.nominatedCandidatesFormArray.removeAt(index);
 	}
 
 	inputUpdated(event: any, nominatedCandidateFormGroup: FormGroup): void {

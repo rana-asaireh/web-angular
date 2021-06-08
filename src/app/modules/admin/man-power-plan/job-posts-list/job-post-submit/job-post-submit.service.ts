@@ -244,6 +244,16 @@ export class JobPostSubmitService {
 			...preferable,
 			// selection_criteria
 			...selectionCriteria,
+			// nominated candidates
+			nominated_candidates: jobPost.nominated_candidates.map(nominatedCandidate => {
+				return {
+					first_name: nominatedCandidate.first_name,
+					last_name: nominatedCandidate.last_name,
+					email: nominatedCandidate.email,
+					phone_number: nominatedCandidate.phone_number,
+					cv: nominatedCandidate.cvs[0].file,
+				};
+			}),
 		};
 
 		return jobPostFormModel;
