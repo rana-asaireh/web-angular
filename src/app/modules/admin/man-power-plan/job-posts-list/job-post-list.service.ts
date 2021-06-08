@@ -28,6 +28,13 @@ export class JobPostListService {
 		{ key: JOB_POST_ITEM_ACTIONS.DELETE_JOB, roles: [FIXED_ROLES.hiring_manager.key] },
 		{ key: JOB_POST_ITEM_ACTIONS.MODIFY_JOB, roles: [FIXED_ROLES.hiring_manager.key] },
 		{
+			key: JOB_POST_ITEM_ACTIONS.SHARE_TO_AGENCY,
+			label: 'man_power_plan.share_to_agency',
+			roles: [FIXED_ROLES.recruiter.key],
+			confirmationLabel: 'man_power_plan.share_to_agency',
+			icon: 'ios_share',
+		},
+		{
 			key: JOB_POST_ITEM_ACTIONS.DETAILS,
 			label: 'man_power_plan.details',
 			roles: [FIXED_ROLES.hiring_manager.key],
@@ -222,7 +229,8 @@ export class JobPostListService {
 					action.key === 'close_job' ||
 					action.key === 'cancel_job' ||
 					action.key === 'put_on_hold' ||
-					action.key === 'details'
+					action.key === 'details' ||
+					action.key === 'share_to_agency'
 				);
 			});
 		} else if (status === 'Published - Expired') {
@@ -267,7 +275,8 @@ export class JobPostListService {
 		else if (
 			jobPost.basic_details.recruiters.some(recruiter => {
 				return recruiter._id === this.currentUserService.getUserData().user._id;
-			})
+			}) &&
+			this.isJobPostApproved(jobPost)
 		) {
 			return this.receivedJobActionsArr.filter(action => {
 				return action.key.includes(JOB_POST_ITEM_ACTIONS.PUBLISH_JOB);
@@ -276,5 +285,10 @@ export class JobPostListService {
 			return this.receivedJobActionsArr;
 		}
 		return [];
+	}
+
+	isJobPostApproved(jobPost: JobPostGETModel): boolean {
+		const latestStatus = jobPost.status_history[jobPost.status_history.length - 1];
+		return latestStatus.status.name === 'Requested - Approved';
 	}
 }

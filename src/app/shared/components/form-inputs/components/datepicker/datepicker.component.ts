@@ -13,7 +13,6 @@ import { generateDateObject } from '@shared/utilities/dates';
 export class DatepickerComponent implements OnInit {
 	dateModel: NgbDateStruct | null;
 	@Input() input: InputBase<string>;
-	@Input() defaultEmpty = false;
 	@Input() disabled = false;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() dateSelected = new EventEmitter<any>();
@@ -34,7 +33,7 @@ export class DatepickerComponent implements OnInit {
 		};
 	}
 	ngOnInit(): void {
-		if (this.defaultEmpty) {
+		if (this.input.config && this.input.config.defaultEmpty) {
 			this.dateModel = null;
 		}
 	}

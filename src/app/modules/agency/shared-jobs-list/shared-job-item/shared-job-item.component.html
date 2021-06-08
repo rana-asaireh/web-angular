@@ -1,5 +1,11 @@
 <div class="bg-white d-flex justify-content-between align-items-center p-3 mb-2 fs-15">
-	<div class="d-flex justify-content-between align-items-center">
+	<div
+		class="d-flex justify-content-between align-items-center cursor-pointer"
+		[routerLink]="[
+			'/agency/uploaded-job-applications/' + sharedJob.job_post._id,
+			{ jobTitle: sharedJob.job_post.basic_details.title }
+		]"
+	>
 		<div class="bg-body fixed-square mr-2 d-flex justify-content-center align-items-center">
 			<span class="material-icons opacity-3"> work_outline </span>
 		</div>
@@ -19,9 +25,14 @@
 			<div class="opacity-4">{{ 'agency.no_of_uploaded_cvs' | translate }}</div>
 		</div>
 
-		<div>
-			<hyr-button classes="btn-primary w-100 mb-1" label="agency.upload_a_cv"></hyr-button>
-			<hyr-button classes="btn-primary w-100" label="agency.import_bulk_cv"></hyr-button>
+		<div class="d-flex flex-column">
+			<hyr-button
+				type="button"
+				classes="btn-primary w-100 mb-1"
+				label="agency.upload_a_cv"
+				(clicked)="redirectToUploadCV()"
+			></hyr-button>
+			<hyr-button type="button" classes="btn-primary w-100" label="agency.import_bulk_cv"></hyr-button>
 		</div>
 	</div>
 </div>

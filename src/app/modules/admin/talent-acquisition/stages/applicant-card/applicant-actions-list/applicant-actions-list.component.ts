@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { PermissionsService } from '../../../services/permissions.service';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
@@ -14,6 +14,9 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { FilesService } from '@shared/services/files.service';
 import { Rating } from '@shared/models/ratings.model';
 import { CandidateSearchService } from '../../../candidate-search/services/candidate-search.service';
+import { ShareToAgencyModalComponent } from '../../../../../agency/share-to-agency-modal/share-to-agency-modal.component';
+import { AgencyService } from '../../../../../agency/services/agency.service';
+import { JobPost } from '@shared/models/job-post-item.model';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -29,6 +32,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		private toastService: ToastService,
 		private filesService: FilesService,
 		private candidateSearchService: CandidateSearchService,
+		private agencyService: AgencyService,
 	) {}
 	@Output() tagsAdded = new EventEmitter<any>();
 	@Output() applicationRated = new EventEmitter<any>();
@@ -42,6 +46,8 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	@Input() actions: any[] = [];
 	@ViewChild('candidateHistoryModal') candidateHistoryModal: any;
 	@Input() applicantData!: Applicant;
+	@Input() jobDetails!: JobPost;
+	shareToAgencyModalReference: NgbModalRef | null = null;
 	actionsList: any = [];
 	activeModalAction = '';
 	actionsMethods = {
@@ -60,7 +66,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			{
 				key: 'show_profile',
 				icon: 'person',
-				type: 'redirect',
+				type: 'custom',
 				action: () => {
 					window.open(
 						`/admin/talent-acquisition/candidate-search/profile/${this.applicantData.jobseeker._id}`,
@@ -152,6 +158,21 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				modal: this.applyToJobModal,
 				isAllowed: this.permissionsService.isAllowedAction(),
 			},
+			{
+				actionName: 'shareToAgency',
+				key: 'share_to_agency',
+				icon: 'ios_share',
+				action: () => {
+					this.shareToAgency();
+				},
+				title: `talent_acquisition.share_to_agency`,
+				message: 'share_to_agency',
+				type: 'custom',
+				isAllowed: this.permissionsService.isAllowedAction('share_to_agency', {
+					applicationData: this.applicantData,
+					jobDetails: this.jobDetails,
+				}),
+			},
 		];
 
 		// show only the required icons if actions input is passed
@@ -195,6 +216,20 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				);
 				break;
 		}
+	}
+
+	shareToAgency(): void {
+		this.shareToAgencyModalReference = this.modalService.open(ShareToAgencyModalComponent, { centered: true });
+		this.shareToAgencyModalReference.componentInstance.isMultiple = false;
+
+		this.shareToAgencyModalReference.result.then((data: any) => {
+			this.agencyService.shareApplicationToAgency(this.applicantData._id, data.agencies).subscribe(() => {
+				this.toastService.show(this.translateService.instant('agency.job_shared_successfully'), {
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+			});
+		});
 	}
 
 	showConfirmModal(actionName: string, message: string): void {

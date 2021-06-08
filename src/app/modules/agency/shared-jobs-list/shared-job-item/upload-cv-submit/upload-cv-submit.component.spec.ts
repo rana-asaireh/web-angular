@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { AddAgencyModalComponent } from './add-agency-modal.component';
+import { UploadCvSubmitComponent } from './upload-cv-submit.component';
 
-describe('AddAgencyModalComponent', () => {
-	let component: AddAgencyModalComponent;
-	let fixture: ComponentFixture<AddAgencyModalComponent>;
+describe('UploadCvSubmitComponent', () => {
+	let component: UploadCvSubmitComponent;
+	let fixture: ComponentFixture<UploadCvSubmitComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [AddAgencyModalComponent],
+			declarations: [UploadCvSubmitComponent],
 		}).compileComponents();
 	});
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(AddAgencyModalComponent);
+		fixture = TestBed.createComponent(UploadCvSubmitComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});

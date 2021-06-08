@@ -37,10 +37,7 @@
 				(deleteAgency)="deleteAgency($event)"
 			></hyr-agency-item>
 		</div>
-		<div class="no-results-msg" *ngIf="!agenciesList?.docs?.length">
-			<span class="material-icons fs-40"> plagiarism </span>
-			{{ 'others.no_results' | translate }}
-		</div>
+		<hyr-no-results-found [noResultsFound]="!agenciesList?.docs?.length"></hyr-no-results-found>
 		<hyr-pagination
 			*ngIf="agenciesList && agenciesList.totalPages && agenciesList.totalPages > 1"
 			class="d-flex align-items-end justify-content-end text-capitalize flex-fill"

@@ -157,6 +157,13 @@ export interface Applicant {
 	job_offers?: JobOffer[];
 	__v: number;
 	by?: any[];
+	uploaded_by?: UploadedBy;
+}
+
+export interface UploadedBy {
+	user: string;
+	at: Date;
+	name: string;
 }
 
 export interface Applicants {

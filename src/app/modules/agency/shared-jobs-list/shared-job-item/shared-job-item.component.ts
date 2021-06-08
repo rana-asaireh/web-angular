@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { AgencySharedJob } from '@shared/models/agency-shared-jobs.model';
 
 @Component({
@@ -9,7 +10,11 @@ import { AgencySharedJob } from '@shared/models/agency-shared-jobs.model';
 export class SharedJobItemComponent implements OnInit {
 	@Input() sharedJob!: AgencySharedJob;
 
-	constructor() {}
+	constructor(private router: Router) {}
 
 	ngOnInit(): void {}
+
+	redirectToUploadCV(): void {
+		this.router.navigate(['agency/upload-cv', { jobPost: this.sharedJob.job_post._id }]);
+	}
 }

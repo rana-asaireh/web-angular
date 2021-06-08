@@ -36,6 +36,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 		placeholder: 'man_power_plan.from',
 		config: {
 			hideTopLabel: true,
+			defaultEmpty: true,
 		},
 	});
 	dateTo = new Datepicker({
@@ -45,6 +46,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 		validation: {},
 		config: {
 			hideTopLabel: true,
+			defaultEmpty: true,
 		},
 	});
 
