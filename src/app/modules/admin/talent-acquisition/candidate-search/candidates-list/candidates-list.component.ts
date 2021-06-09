@@ -27,7 +27,6 @@ export class CandidatesListComponent implements OnInit, OnChanges {
 	@Output() searchSubmitted = new EventEmitter();
 	@Output() filterSubmitted = new EventEmitter();
 	@Output() searchReset = new EventEmitter();
-
 	currency = '';
 
 	constructor(

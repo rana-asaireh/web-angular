@@ -143,7 +143,6 @@ export class TalentAcquisitionFiltersServiceService {
 								key: 'experienceLevels',
 								title: this.translate.instant('talent_acquisition.experience_level'),
 								children: this.getSectionChildren(experienceLevelsList),
-								showSearchBar: true,
 							},
 							{
 								type: 'subSection',
@@ -238,14 +237,12 @@ export class TalentAcquisitionFiltersServiceService {
 								key: 'visaStatuses',
 								title: this.translate.instant('talent_acquisition.visa_status'),
 								children: this.getSectionChildren(visaStatusesList),
-								showSearchBar: true,
 							},
 							{
 								type: 'subSection',
 								key: 'gender',
 								title: this.translate.instant('talent_acquisition.gender'),
 								children: this.getSectionChildren(gendersList),
-								showSearchBar: true,
 							},
 							{
 								isRange: true,
@@ -260,7 +257,6 @@ export class TalentAcquisitionFiltersServiceService {
 								key: 'maritalStatuses',
 								title: this.translate.instant('talent_acquisition.marital_status'),
 								children: this.getSectionChildren(maritalStatusList),
-								showSearchBar: true,
 							},
 						],
 					},
@@ -510,7 +506,7 @@ export class TalentAcquisitionFiltersServiceService {
 						type: 'subSection',
 						key: 'nationalities',
 						title: this.translate.instant('talent_acquisition.nationality'),
-						children: this.getSectionCheckboxesList(filters.countries, 'country'),
+						children: this.getSectionCheckboxesList(filters.nationalities, 'country'),
 					},
 					{
 						type: 'subSection',
@@ -709,7 +705,7 @@ export class TalentAcquisitionFiltersServiceService {
 	getSectionChildren(list: any): any {
 		return list.docs.map((item: any) => {
 			return {
-				id: item._id,
+				id: item._id || item.value,
 				name: item.job_seeker || item.job_post || item.value,
 			};
 		});
@@ -721,7 +717,11 @@ export class TalentAcquisitionFiltersServiceService {
 				list.map((item: any) => {
 					return {
 						id: item._id,
-						name: (item[fieldKey]?.job_seeker || item[fieldKey]?.job_post || item._id) + ` (${item.count})`,
+						name:
+							(item.value?.job_seeker ||
+								item[fieldKey]?.job_seeker ||
+								item[fieldKey]?.job_post ||
+								item._id) + ` (${item.count})`,
 					};
 				})) ||
 			[]
