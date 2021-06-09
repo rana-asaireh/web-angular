@@ -103,9 +103,7 @@ export class JobPostSubmitService {
 				gender: !!formData.criteriaGender,
 				language: !!formData.criteriaLanguage,
 			},
-			...(formData.nominated_candidates.length && {
-				nominated_candidates: this.formatNominatedCandidates(formData.nominated_candidates),
-			}),
+			nominated_candidates: this.formatNominatedCandidates(formData.nominated_candidates),
 		} as JobPost;
 	}
 
