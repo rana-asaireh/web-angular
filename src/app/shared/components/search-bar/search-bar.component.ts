@@ -107,4 +107,9 @@ export class SearchBarComponent implements OnInit {
 			this.form.addControl('rangeTo', this.inputsGenerator.generateFormControl(this.rangeTo));
 		}
 	}
+
+	reset(): void {
+		this.form.reset();
+		this.searchReset.emit();
+	}
 }

@@ -768,7 +768,8 @@
 		"month": "Month",
         "reset": "Reset",
         "deleted": "deleted",
-		"more_than_max": "More than {{max}}"
+		"more_than_max": "More than {{max}}",
+        "search_bar_hint": "use * for autocomplete, ~ for fuzzy search, \"text here\" for exact match, AND for intersection and OR for union"
 	},
 	"forget_password": {
 		"forget_password": "Forget Password",

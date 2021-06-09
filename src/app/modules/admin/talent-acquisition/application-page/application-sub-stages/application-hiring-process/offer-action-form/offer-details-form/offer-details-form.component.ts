@@ -133,13 +133,18 @@ export class OfferDetailsFormComponent implements OnInit {
 		this.applicationDetailService.calculateBenefits(event.control.value, this.applicationId).subscribe(data => {
 			let benefitsList = '';
 			data.forEach((benefit: any) => {
-				benefitsList += `<br/><strong>${benefit?.name}  ${
-					benefit.value ? parseFloat(benefit?.value).toFixed(2) : ''
-				} </strong><br/>`;
+				benefitsList += `<br/><div class="row font-weight-bold pb-1"><span class="col-sm-6 font-weight-bold">${
+					benefit?.name
+				}</span>  ${benefit.value ? parseFloat(benefit?.value).toFixed(2) : ''}  ${
+					benefit.sub_benefits && benefit.sub_benefits ? '%' : ''
+				} ${benefit.value && !benefit.sub_benefits ? this.defaultCurrency : ''}</div>`;
 
 				if (benefit.sub_benefits && benefit.sub_benefits.length) {
 					benefit.sub_benefits.forEach((info: any) => {
-						benefitsList += `<p>&nbsp;&nbsp; ${info.name}  ${parseFloat(info?.value).toFixed(2)}</p>`;
+						benefitsList += `<div class="row">
+                        <span class="col-sm-6">${info.name}</span>  <span class="font-weight-bold">${parseFloat(
+							info?.value,
+						).toFixed(2)}%</span></div>`;
 					});
 				}
 			});
@@ -222,14 +227,16 @@ export class OfferDetailsFormComponent implements OnInit {
 
 		if (offer) {
 			this.editorContent = offer.content
-				.replace('${Job_Title}', this.jobPost.basic_details.title)
-				.replace(
-					'${Company_Name}',
+				.split('${Job_Title}')
+				.join(this.jobPost.basic_details.title)
+				.split('${Company_Name}')
+				.join(
 					this.jobPost.basic_details.org_structure?.name
 						? this.jobPost.basic_details.org_structure?.name
 						: '${Company_Name}',
 				)
-				.replace('${Applicant_Name}', this.application.jobseeker.full_name);
+				.split('${Applicant_Name}')
+				.join(this.application.jobseeker.full_name);
 		}
 	}
 
