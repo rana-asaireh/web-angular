@@ -206,6 +206,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 	enableInterviewEditMode(): void {
 		this.interviewActionFromEditMode = true;
+		this.interviewForm.markAsUntouched();
 	}
 
 	inviteToInterview(): void {
@@ -249,6 +250,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 	getInterviewPayloadSlots(formValue: any, selectedDates: SelectedDates): any {
 		if (formValue.interviewTimeType === INTERVIEW_TIME_TYPE.FIXED) {
+			formValue.time.second = 0;
 			return [
 				{
 					type: formValue.interviewChannel,
@@ -281,7 +283,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 								selectedDates[selectedDateString]?.day || 0,
 								slotTime.time.hour,
 								slotTime.time.minute,
-								slotTime.time.second,
+								0,
 							),
 
 							timezone: formValue.timeZone,
