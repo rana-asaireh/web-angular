@@ -31,11 +31,15 @@
 						{{ input.config?.icon }}
 					</span>
 				</div>
-				<hyr-button *ngIf="input.config?.asButton" [label]="input.label" classes="btn-primary"></hyr-button>
+				<hyr-button
+					*ngIf="input.config?.asButton"
+					[label]="input.label"
+					[classes]="input.config?.buttonClasses || 'btn-primary'"
+				></hyr-button>
 			</div>
 		</ngx-awesome-uploader>
 
-		<div class="mx-4 align-self-center">
+		<div class="mx-4 align-self-center" *ngIf="input.config?.mainHint || input.config?.subHint">
 			<h5 class="d-flex fs-20">{{ input.config?.mainHint | translate }}</h5>
 			<span class="d-flex fs-14 gray-text">{{ input.config?.subHint | translate }}</span>
 		</div>

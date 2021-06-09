@@ -44,10 +44,12 @@ export class SharedJobItemComponent implements OnInit {
 				accept: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel',
 				hideTopLabel: true,
 				asButton: true,
+				buttonClasses: 'btn-primary w-100',
 				showPreviewContainer: false,
 				customValidator: (file: File): Observable<boolean> => {
 					return this.validateCvsFile(file);
 				},
+				classes: 'w-100',
 			},
 		});
 		this.formGroup = this.inputsGeneratorService.generateFormGroup([this.bulCvs]);
