@@ -28,7 +28,7 @@ export class ChecklistItemComponent implements OnChanges {
 	@Input() currentCategory!: ActionCategory;
 	@Input() itemValue!: ChecklistResponse | undefined;
 	@Input() applicationId = '';
-	CHECKLSIT_STATUS = CHECKLIST_STATUS;
+	CHECKLIST_STATUS = CHECKLIST_STATUS;
 	@Output() checklistItemUpdated = new EventEmitter();
 	formGroup: FormGroup = new FormGroup({});
 	inputField!: InputBase;
@@ -146,21 +146,20 @@ export class ChecklistItemComponent implements OnChanges {
 	}
 
 	canViewField(): boolean {
+		/* if there is no document, then he can upload, notice we sure that he can upload because he can see this item */
 		if (!this.item.document) {
 			return true;
 		}
-
+		/* if accepted, then he can not upload it again */
 		if (this.getFieldStatus() === CHECKLIST_STATUS.ACCEPTED) {
 			return false;
 		}
-
-		if (this.item.document && !this.item.two_way_upload) {
-			if (this.item.incharge.find((userType: string) => userType === this.currentUserType)) {
-				return true;
-			}
+		/* if not accepted, then if he uploaded it before, he can upload a new one again */
+		if (this.item.document && this.item.incharge.find((userType: string) => userType === this.currentUserType)) {
+			return true;
 		}
-
-		if (this.item.document && this.item.two_way_upload) {
+		/*  */
+		if (this.item.two_way_upload) {
 			if (this.currentUserType === 'Recruiter') {
 				if (
 					!this.itemValue?.actions?.length ||
