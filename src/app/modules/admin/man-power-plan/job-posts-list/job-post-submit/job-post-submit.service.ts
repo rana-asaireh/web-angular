@@ -103,8 +103,27 @@ export class JobPostSubmitService {
 				gender: !!formData.criteriaGender,
 				language: !!formData.criteriaLanguage,
 			},
-			...(formData.nominated_candidates.length && { nominated_candidates: formData.nominated_candidates }),
+			...(formData.nominated_candidates.length && {
+				nominated_candidates: this.formatNominatedCandidates(formData.nominated_candidates),
+			}),
 		} as JobPost;
+	}
+
+	formatNominatedCandidates(nominatedCandidates: any[]): any[] {
+		return nominatedCandidates.map(nominatedCandidate => {
+			return {
+				first_name: nominatedCandidate.first_name,
+				last_name: nominatedCandidate.last_name,
+				email: nominatedCandidate.email,
+				phone_number: nominatedCandidate.phone_number,
+				cvs: [
+					{
+						file: nominatedCandidate.cv,
+						default: true,
+					},
+				],
+			};
+		});
 	}
 
 	fromAPIModelToFormModel(jobPost: JobPostGETModel): any {

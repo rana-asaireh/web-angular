@@ -24,6 +24,7 @@ export class PublishedPostItemComponent implements OnInit {
 	@Input() jobPost!: JobPost;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() deleteJobPostItem: EventEmitter<JobPost> = new EventEmitter();
+	@Output() reloadJobPost: EventEmitter<JobPost> = new EventEmitter();
 	@ViewChild('expiryDateModal') expiryDateModal: any;
 	status = '';
 	jobPostModalReference: NgbModalRef | null = null;

@@ -184,6 +184,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 				mainHint: 'agency.profile_picture',
 				subHint: 'job_seeker.maximum_upload_3_mb',
 				fileMaxSize: 3,
+				showPreviewContainer: true,
 			},
 		}),
 		new FileUpload({
@@ -198,6 +199,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 				mainHint: 'agency.upload_cv',
 				subHint: 'job_seeker.maximum_upload_3_mb',
 				fileMaxSize: 3,
+				showPreviewContainer: true,
 			},
 			validation: { required: true },
 		}),
@@ -240,7 +242,10 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			this.filesUploaded.profilePictureUploaded = !this.filesUploaded.profilePictureUploaded;
 		});
 		if (this.formValue) {
-			this.form.patchValue(this.formValue);
+			// TODO: find another way to detect changes
+			setTimeout(() => {
+				this.form.patchValue(this.formValue);
+			}, 0);
 		}
 	}
 

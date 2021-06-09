@@ -974,7 +974,10 @@
 		"applied": "Applied",
 		"nominated_candidates": "Nominated Candidates",
 		"invite": "Invite",
-		"remove_nominee_confirmation": "Are you sure you want to remove this nominee?"
+		"remove_nominee_confirmation": "Are you sure you want to remove this nominee?",
+		"nominated_candidate_invited_successfully": "Nominated candidate invited successfully",
+		"add_more": "Add More",
+		"invite_nominee_confirmation": "Are you sure you want to invite this nominated candidate?"
 	},
 	"talent_acquisition": {
 		"location": "Location",

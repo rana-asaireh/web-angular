@@ -291,4 +291,14 @@ export class JobPostListService {
 		const latestStatus = jobPost.status_history[jobPost.status_history.length - 1];
 		return latestStatus.status.name === 'Requested - Approved';
 	}
+
+	inviteNominatedCandidate(jobPostId: string, email: string): Observable<any> {
+		return this.http
+			.put(apiPaths.admin.jobPosting.inviteNominatedCandidate.replace('{id}', jobPostId), { email })
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
 }

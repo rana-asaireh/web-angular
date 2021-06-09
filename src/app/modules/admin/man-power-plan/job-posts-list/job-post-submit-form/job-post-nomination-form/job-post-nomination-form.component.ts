@@ -17,7 +17,7 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 export class JobPostNominationFormComponent implements OnInit, OnChanges {
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() formInitialValue: any;
-	nominatedCandidatesInitialValue: any;
+	@Input() cvsUploaded!: boolean[];
 	nominatedCandidatesFormArray: FormArray = new FormArray([]);
 	schemas: InputBase<string>[] = [
 		new TextBox({
@@ -62,6 +62,7 @@ export class JobPostNominationFormComponent implements OnInit, OnChanges {
 				subHint: 'job_seeker.maximum_upload_3_mb',
 				fileMaxSize: 3,
 				disableDeleteButton: false,
+				showPreviewContainer: true,
 			},
 			validation: { required: true },
 		}),
@@ -79,7 +80,6 @@ export class JobPostNominationFormComponent implements OnInit, OnChanges {
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.formInitialValue && this.formInitialValue && this.formInitialValue.nominated_candidates.length) {
-			console.log(this.formInitialValue.nominated_candidates);
 			this.formInitialValue.nominated_candidates.forEach((nominatedCandidateFormValue: any) => {
 				this.addNewNominateCandidateForm(nominatedCandidateFormValue);
 			});
@@ -93,25 +93,20 @@ export class JobPostNominationFormComponent implements OnInit, OnChanges {
 	addNewNominateCandidateForm(formValue?: any): void {
 		const formGroup = this.inputGeneratorService.generateFormGroup(this.schemas);
 		if (formValue) {
-			const cvSchema = this.schemas.find(schema => schema.key === 'cv');
-			if (cvSchema && cvSchema.config) {
-				cvSchema.value = formValue.cv;
-				cvSchema.config.disableDeleteButton = true;
-			}
 			formGroup.patchValue(formValue);
-			formGroup.disable();
 		}
+		this.cvsUploaded.push(!!formValue);
 		this.nominatedCandidatesFormArray.push(formGroup);
 	}
 
 	removeNominateCandidateForm(index: number): void {
-		console.log(this.nominatedCandidatesFormArray.at(index));
 		const modal = this.modalService.open(ModalComponent);
 		modal.componentInstance.body = this.translateService.instant('man_power_plan.remove_nominee_confirmation');
 		modal.result
 			.then(
 				() => {
 					this.nominatedCandidatesFormArray.removeAt(index);
+					this.cvsUploaded.splice(index, 1);
 				},
 				() => {},
 			)
@@ -119,12 +114,35 @@ export class JobPostNominationFormComponent implements OnInit, OnChanges {
 			.finally();
 	}
 
-	inputUpdated(event: any, nominatedCandidateFormGroup: FormGroup): void {
-		console.log(event);
-		console.log(nominatedCandidateFormGroup);
+	fileUploaded(formIndex: number): void {
+		this.cvsUploaded[formIndex] = true;
 	}
 
-	fileRemoved(event: any): void {
-		console.log(event);
+	fileRemoved(formIndex: number): void {
+		this.cvsUploaded[formIndex] = false;
+	}
+
+	prepareCandidateInformation(nominatedCandidateFormGroup: FormGroup): any {
+		const candidate = this.getCandidateInformation(nominatedCandidateFormGroup);
+		return {
+			first_name: candidate.first_name,
+			last_name: candidate.last_name,
+			email: candidate.email,
+			phone_number: candidate.phone_number,
+			cvs: [{ file: candidate.cv }],
+		};
+	}
+
+	getCandidateInformation(nominatedCandidateFormGroup: FormGroup): any {
+		if (!this.formInitialValue || !nominatedCandidateFormGroup.value.email) {
+			return null;
+		}
+		return (this.formInitialValue.nominated_candidates as any[]).find(
+			nominatedCandidate => nominatedCandidate.email === nominatedCandidateFormGroup.value.email,
+		);
+	}
+
+	logFormValue(): void {
+		console.log(this.form.value.nominated_candidates);
 	}
 }

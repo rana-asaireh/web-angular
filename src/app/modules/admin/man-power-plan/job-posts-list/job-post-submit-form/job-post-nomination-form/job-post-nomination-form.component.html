@@ -1,13 +1,6 @@
 <div class="fs-16">
 	<div class="page-head fs-16">
 		{{ 'man_power_plan.add_nominee_optional' | translate }}
-		<hyr-button
-			type="button"
-			classes="fs-18 text-headings btn-sm my-2"
-			icon="add"
-			(clicked)="addNewNominateCandidateForm()"
-		>
-		</hyr-button>
 	</div>
 	<div class="p-3">
 		<div
@@ -23,22 +16,42 @@
 				>
 				</hyr-button>
 			</div>
-			<div class="row">
-				<div
-					class="col-md-3 my-1"
-					[ngClass]="{ 'col-md-6': schema.key === 'cv' }"
-					*ngFor="let schema of schemas"
-				>
-					<hyr-form-input
-						[input]="schema"
-						[form]="$any(nominatedCandidateFormGroup)"
-						(textBoxUpdated)="inputUpdated($event, $any(nominatedCandidateFormGroup))"
-						(phoneInputUpdate)="inputUpdated($event, $any(nominatedCandidateFormGroup))"
-						(fileUpdated)="inputUpdated($event, $any(nominatedCandidateFormGroup))"
-						(fileRemoved)="fileRemoved($event)"
-					></hyr-form-input>
+			<div
+				*ngIf="getCandidateInformation($any(nominatedCandidateFormGroup)); then thenBlock; else elseBlock"
+			></div>
+			<ng-template #thenBlock>
+				<hyr-nominated-candidate-item
+					[showActions]="false"
+					[nominatedCandidate]="prepareCandidateInformation($any(nominatedCandidateFormGroup))"
+				></hyr-nominated-candidate-item>
+			</ng-template>
+			<ng-template #elseBlock>
+				<div class="row">
+					<div
+						class="col-md-3 my-2"
+						[ngClass]="{ 'col-md-6': schema.key === 'cv' }"
+						*ngFor="let schema of schemas"
+					>
+						<hyr-form-input
+							[input]="schema"
+							[form]="$any(nominatedCandidateFormGroup)"
+							(fileUpdated)="fileUploaded(i)"
+							(fileRemoved)="fileRemoved(i)"
+						></hyr-form-input>
+					</div>
 				</div>
-			</div>
+			</ng-template>
+		</div>
+		<div class="d-flex justify-content-end">
+			<hyr-button
+				type="button"
+				classes="btn-primary my-2"
+				label="man_power_plan.add_more"
+				(clicked)="addNewNominateCandidateForm()"
+			>
+			</hyr-button>
+			<hyr-button type="button" classes="btn-primary my-2" label="log form value" (clicked)="logFormValue()">
+			</hyr-button>
 		</div>
 	</div>
 </div>

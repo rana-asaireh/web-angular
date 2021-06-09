@@ -30,6 +30,7 @@
 				<hyr-published-post-item
 					[jobPost]="jobPost"
 					(deleteJobPostItem)="deleteJobPostItem($event._id)"
+					(reloadJobPost)="loadPublishedPosts()"
 				></hyr-published-post-item>
 			</div>
 			<hyr-pagination

@@ -12,4 +12,5 @@ export interface NominatedCandidate {
 	email: string;
 	phone_number: string;
 	cvs: Cv[];
+	applied: boolean;
 }
