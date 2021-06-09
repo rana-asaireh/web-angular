@@ -158,8 +158,8 @@ export class ChecklistItemComponent implements OnChanges {
 		if (this.item.document && this.item.incharge.find((userType: string) => userType === this.currentUserType)) {
 			return true;
 		}
-		/*  */
-		if (this.item.two_way_upload) {
+
+		/* 		if (this.item.two_way_upload) {
 			if (this.currentUserType === 'Recruiter') {
 				if (
 					!this.itemValue?.actions?.length ||
@@ -171,7 +171,7 @@ export class ChecklistItemComponent implements OnChanges {
 			if (this.itemValue?.actions && this.itemValue?.actions?.length) {
 				return this.currentUserType === USER_TYPES.CANDIDATE;
 			}
-		}
+		} */
 
 		return false;
 	}
