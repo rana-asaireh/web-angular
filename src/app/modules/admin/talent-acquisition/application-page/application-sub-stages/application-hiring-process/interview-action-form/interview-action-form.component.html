@@ -126,7 +126,12 @@
 				>
 					<div class="d-flex flex-wrap">
 						<div class="mr-3">
-							<ngb-datepicker #dp (dateSelect)="onDateSelection($event)" [dayTemplate]="dayTemplate">
+							<ngb-datepicker
+								#dp
+								(dateSelect)="onDateSelection($event)"
+								[dayTemplate]="dayTemplate"
+								[minDate]="minDate"
+							>
 							</ngb-datepicker>
 
 							<ng-template #dayTemplate let-date let-focused="focused">
