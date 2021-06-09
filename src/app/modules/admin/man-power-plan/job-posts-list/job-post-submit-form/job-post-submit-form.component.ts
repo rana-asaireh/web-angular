@@ -562,6 +562,23 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			],
 		},
 	];
+	visibleToJobseekerFields: JobPostField[] = [
+		{
+			classes: 'col-12 mt-3',
+			key: 'visibleToJobseeker',
+			label: '',
+			values: [
+				{
+					value: true,
+					label: 'yes',
+				},
+				{
+					value: false,
+					label: 'no',
+				},
+			],
+		},
+	];
 	selectedCountry = '';
 	benefitsCheckBoxes: Checkbox[] = [];
 	selectionCriteria: JobPostField[] = [

@@ -48,7 +48,7 @@ export class JobPostFieldService {
 		'criteriaLanguage',
 	];
 	// TODO: make sure they render correctly after getting Ihab
-	public radioButtons: string[] = ['internalHiring', 'assessmentTestForCandidatesFlag'];
+	public radioButtons: string[] = ['internalHiring', 'assessmentTestForCandidatesFlag', 'visibleToJobseeker'];
 
 	constructor() {}
 
