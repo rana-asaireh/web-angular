@@ -242,10 +242,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			this.filesUploaded.profilePictureUploaded = !this.filesUploaded.profilePictureUploaded;
 		});
 		if (this.formValue) {
-			// TODO: find another way to detect changes
-			setTimeout(() => {
-				this.form.patchValue(this.formValue);
-			}, 0);
+			this.form.patchValue(this.formValue);
 		}
 	}
 

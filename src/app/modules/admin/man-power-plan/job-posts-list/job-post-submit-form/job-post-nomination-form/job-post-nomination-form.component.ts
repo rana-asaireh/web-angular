@@ -141,8 +141,4 @@ export class JobPostNominationFormComponent implements OnInit, OnChanges {
 			nominatedCandidate => nominatedCandidate.email === nominatedCandidateFormGroup.value.email,
 		);
 	}
-
-	logFormValue(): void {
-		console.log(this.form.value.nominated_candidates);
-	}
 }
