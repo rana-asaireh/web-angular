@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 
 @Component({
 	selector: 'hyr-vertical-bars',
@@ -6,6 +6,10 @@ import { Component, OnInit } from '@angular/core';
 	styleUrls: ['./vertical-bars.component.scss'],
 })
 export class VerticalBarsComponent implements OnInit {
+	@Input() analysisItem: any;
+	@Input() showTopActions = true;
+	@Input() title = '';
+
 	constructor() {}
 
 	ngOnInit(): void {}

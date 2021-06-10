@@ -5,7 +5,9 @@
 
 <div class="row">
 	<div class="col-md-6 col-lg-4 mb-4" *ngFor="let analysisItem of analysisData?.mainBarsData">
-		<hyr-analysis-bars [analysisItem]="analysisItem"></hyr-analysis-bars>
+		<div class="bg-white primary-radius light-shadow h-100">
+			<hyr-analysis-bars [analysisItem]="analysisItem"></hyr-analysis-bars>
+		</div>
 	</div>
 	<div class="col-12">
 		<div class="bg-white pb-3">

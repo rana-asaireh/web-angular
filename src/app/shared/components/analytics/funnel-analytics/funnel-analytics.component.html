@@ -1,0 +1,20 @@
+<div class="">
+	<div class="page-head py-2 fs-16">
+		<span>
+			{{ title | translate }}
+		</span>
+	</div>
+	<div class="d-flex flex-column justify-content-between p-4">
+		<div class="d-flex align-items-center my-1 h-100" *ngFor="let item of analysisItem">
+			<label
+				class="bg-body text-center primary-radius primary-border font-weight-bold fs-14 text-primary mb-0 value-label"
+			>
+				{{ item?.value }}
+			</label>
+			<div
+				class="bg-primary mx-2 bar-container primary-radius overflow-y-hidden overflow-x-hidden"
+				[ngStyle]="{ width: item.percentage + '%' }"
+			></div>
+		</div>
+	</div>
+</div>

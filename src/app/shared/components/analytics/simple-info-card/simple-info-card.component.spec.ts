@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { InfoCardComponent } from './info-card.component';
+import { SimpleInfoCardComponent } from './simple-info-card.component';
 
-describe('InfoCardComponent', () => {
-	let component: InfoCardComponent;
-	let fixture: ComponentFixture<InfoCardComponent>;
+describe('SimpleInfoCardComponent', () => {
+	let component: SimpleInfoCardComponent;
+	let fixture: ComponentFixture<SimpleInfoCardComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [InfoCardComponent],
+			declarations: [SimpleInfoCardComponent],
 		}).compileComponents();
 	});
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(InfoCardComponent);
+		fixture = TestBed.createComponent(SimpleInfoCardComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});

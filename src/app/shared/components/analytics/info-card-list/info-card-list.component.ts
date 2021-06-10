@@ -6,11 +6,9 @@ import { Component, Input, OnInit } from '@angular/core';
 	styleUrls: ['./info-card-list.component.scss'],
 })
 export class InfoCardListComponent implements OnInit {
-	constructor() {}
-
 	@Input() info: any;
 
-	ngOnInit(): void {
-		console.log(this.info);
-	}
+	constructor() {}
+
+	ngOnInit(): void {}
 }
