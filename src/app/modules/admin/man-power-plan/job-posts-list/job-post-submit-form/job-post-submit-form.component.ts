@@ -578,6 +578,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 					label: 'no',
 				},
 			],
+			validation: { required: true },
 		},
 	];
 	selectedCountry = '';
