@@ -37,7 +37,6 @@ export class NominatedCandidateItemComponent implements OnInit {
 	ngOnInit(): void {
 		if (this.formInitialValue && this.nominatedCandidateFormGroup) {
 			const candidate = this.prepareCandidateInformation(this.nominatedCandidateFormGroup, this.formInitialValue);
-			console.log(candidate);
 			if (candidate) {
 				this.nominatedCandidate = candidate;
 			}
