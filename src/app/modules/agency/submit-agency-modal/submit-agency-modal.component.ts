@@ -52,7 +52,6 @@ export class SubmitAgencyModalComponent implements OnInit {
 		label: 'others.input.label.email',
 		config: {
 			hideTopLabel: false,
-			isReadOnly: true,
 		},
 		validation: { required: true },
 	});
@@ -100,6 +99,9 @@ export class SubmitAgencyModalComponent implements OnInit {
 		if (this.agency) {
 			this.action = 'update';
 			this.fillFormValues();
+			if (this.email.config) {
+				this.email.config.isReadOnly = true;
+			}
 		} else {
 			this.initializeForm();
 		}
