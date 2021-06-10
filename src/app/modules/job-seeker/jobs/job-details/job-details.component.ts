@@ -3,6 +3,8 @@ import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { JobSeekerJobsService } from '../job-seeker-jobs.service';
 import { apiPaths } from '@shared/api-paths';
 import { JobPostGETModel } from '@shared/models/job-post.model';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { SocialButtonsComponent } from '@shared/components/social-buttons/social-buttons.component';
 
 @Component({
 	selector: 'hyr-job-details',
@@ -13,9 +15,9 @@ export class JobDetailsComponent implements OnInit {
 	constructor(
 		private jobSeekerJobsService: JobSeekerJobsService,
 		private route: ActivatedRoute,
-		private router: Router,
+		public router: Router,
+		private modalService: NgbModal,
 	) {}
-
 	mainInfoList: any[] = [];
 	jobId: string | null = '';
 	jobStatus = 'pending';
@@ -94,5 +96,11 @@ export class JobDetailsComponent implements OnInit {
 			});
 			this.router.navigateByUrl(urlTree.toString());
 		}
+	}
+
+	openSocialSharePopup(): void {
+		const modal = this.modalService.open(SocialButtonsComponent);
+		modal.componentInstance.url = window.location.href;
+		modal.result.then(() => {}).catch(() => {});
 	}
 }
