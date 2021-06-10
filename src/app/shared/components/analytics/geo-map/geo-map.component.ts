@@ -16,13 +16,14 @@ export class GeoMapComponent implements OnInit {
 		const highmaps = document.createElement('script');
 		highmaps.setAttribute('src', 'assets/geo-map/highmaps.src.js');
 		document.body.appendChild(highmaps);
-
 		this.countriesData = this.geoMapDataService.loadMapCountries();
+
 		highmaps.addEventListener('load', () => {
 			const world = document.createElement('script');
 			world.setAttribute('src', 'assets/geo-map/world.js');
 			world.defer = true;
 			document.body.appendChild(world);
+
 			world.addEventListener('load', () => {
 				// The script is loaded completely
 				// Do something

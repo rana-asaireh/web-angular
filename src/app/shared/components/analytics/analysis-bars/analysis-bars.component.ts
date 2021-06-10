@@ -7,6 +7,7 @@ import { Component, Input, OnInit } from '@angular/core';
 })
 export class AnalysisBarsComponent implements OnInit {
 	@Input() analysisItem: any;
+	@Input() title = '';
 
 	constructor() {}
 

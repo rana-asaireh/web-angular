@@ -3,17 +3,17 @@
 		<hyr-advanced-search></hyr-advanced-search>
 	</div>
 	<div class="d-flex flex-wrap w-100 mt-3">
-		<div class="col-md-3 mb-2">
+		<div class="col-md-3 mb-2 mb-md-0">
 			<div class="p-4 bg-white primary-radius light-shadow h-100">
 				<hyr-simple-info-card label="dashboard.total_to_of_job_views" value="1000"></hyr-simple-info-card>
 			</div>
 		</div>
-		<div class="col-md-3 mb-2">
+		<div class="col-md-3 mb-2 mb-md-0">
 			<div class="p-4 bg-white primary-radius light-shadow h-100">
 				<hyr-simple-info-card label="dashboard.total_to_of_job_applications" value="800"></hyr-simple-info-card>
 			</div>
 		</div>
-		<div class="col-md-3 mb-2">
+		<div class="col-md-3 mb-2 mb-md-0">
 			<div class="p-4 bg-white primary-radius light-shadow h-100">
 				<hyr-simple-info-card label="dashboard.average_application_ratio" value="20%"></hyr-simple-info-card>
 			</div>
@@ -25,7 +25,7 @@
 		</div>
 	</div>
 	<div class="d-flex flex-wrap w-100 mt-3">
-		<div class="col-md-6 mb-2">
+		<div class="col-md-6 mb-2 mb-md-0">
 			<div class="p-4 bg-white primary-radius light-shadow h-100">
 				<hyr-info-card-list [info]="requisitionStatistics"></hyr-info-card-list>
 			</div>
@@ -37,12 +37,12 @@
 		</div>
 	</div>
 	<div class="d-flex flex-wrap w-100 mt-3">
-		<div class="col-md-4 mb-2">
+		<div class="col-md-4 mb-2 mb-md-0">
 			<div class="p-4 bg-white primary-radius light-shadow h-100">
 				<hyr-simple-info-card label="dashboard.candidate_searches_run" value="1000"></hyr-simple-info-card>
 			</div>
 		</div>
-		<div class="col-md-4 mb-2">
+		<div class="col-md-4 mb-2 mb-md-0">
 			<div class="p-4 bg-white primary-radius light-shadow h-100">
 				<hyr-box-info [list]="delayedVacancies"></hyr-box-info>
 			</div>
@@ -50,7 +50,7 @@
 		<div class="col-md-4"></div>
 	</div>
 	<div class="d-flex flex-wrap w-100 mt-3">
-		<div class="col-md-6 mb-2">
+		<div class="col-md-6 mb-2 mb-md-0">
 			<div class="bg-white primary-border light-shadow">
 				<hyr-vertical-bars [analysisItem]="jobPosting" title="dashboard.job_postings"></hyr-vertical-bars>
 			</div>
@@ -65,12 +65,12 @@
 		</div>
 	</div>
 	<div class="d-flex flex-wrap w-100 mt-3">
-		<div class="col-md-3 mb-2">
+		<div class="col-md-3 mb-2 mb-md-0">
 			<div class="p-4 bg-white primary-radius light-shadow h-100">
 				<hyr-simple-info-card label="dashboard.total_number_of_job_views" value="20%"></hyr-simple-info-card>
 			</div>
 		</div>
-		<div class="col-md-3 mb-2">
+		<div class="col-md-3 mb-2 mb-md-0">
 			<div class="p-4 bg-white primary-radius light-shadow h-100">
 				<hyr-simple-info-card
 					label="dashboard.total_number_of_jobs_applications"
@@ -78,7 +78,7 @@
 				></hyr-simple-info-card>
 			</div>
 		</div>
-		<div class="col-md-3 mb-2">
+		<div class="col-md-3 mb-2 mb-md-0">
 			<div class="p-4 bg-white primary-radius light-shadow h-100">
 				<hyr-simple-info-card label="dashboard.job_application_ratio" value="20%"></hyr-simple-info-card>
 			</div>
@@ -96,37 +96,55 @@
 	<div class="d-flex flex-wrap w-100 mt-3">
 		<div class="d-flex flex-column justify-content-between col-md-3 mb-2">
 			<div class="bg-white primary-radius light-shadow h-100">
-				<hyr-analysis-bars [analysisItem]="horizBar"></hyr-analysis-bars>
+				<hyr-analysis-bars
+					[analysisItem]="horizBar"
+					title="dashboard.application_received_by_country"
+				></hyr-analysis-bars>
 			</div>
 		</div>
 		<div class="d-flex flex-column justify-content-between col-md-3 mb-2">
 			<div class="bg-white primary-radius light-shadow h-100">
-				<hyr-analysis-bars [analysisItem]="horizBar"></hyr-analysis-bars>
+				<hyr-analysis-bars
+					[analysisItem]="horizBar"
+					title="dashboard.application_received_by_sector"
+				></hyr-analysis-bars>
 			</div>
 		</div>
 		<div class="d-flex flex-column justify-content-between col-md-3 mb-2">
 			<div class="bg-white primary-radius light-shadow h-100">
-				<hyr-analysis-bars [analysisItem]="horizBar"></hyr-analysis-bars>
+				<hyr-analysis-bars
+					[analysisItem]="horizBar"
+					title="dashboard.application_received_by_nationality"
+				></hyr-analysis-bars>
 			</div>
 		</div>
 		<div class="d-flex flex-column justify-content-between col-md-3 mb-2">
 			<div class="bg-white primary-radius light-shadow h-100">
-				<hyr-analysis-bars [analysisItem]="horizBar"></hyr-analysis-bars>
+				<hyr-analysis-bars
+					[analysisItem]="horizBar"
+					title="dashboard.application_received_by_age_group"
+				></hyr-analysis-bars>
 			</div>
 		</div>
 		<div class="d-flex flex-column justify-content-between col-md-3 mb-2">
 			<div class="bg-white primary-radius light-shadow h-100">
-				<hyr-analysis-bars [analysisItem]="horizBar"></hyr-analysis-bars>
+				<hyr-analysis-bars
+					[analysisItem]="horizBar"
+					title="dashboard.application_received_by_education"
+				></hyr-analysis-bars>
 			</div>
 		</div>
 		<div class="d-flex flex-column justify-content-between col-md-3 mb-2">
 			<div class="bg-white primary-radius light-shadow h-100">
-				<hyr-analysis-bars [analysisItem]="horizBar"></hyr-analysis-bars>
+				<hyr-analysis-bars
+					[analysisItem]="horizBar"
+					title="dashboard.application_received_by_gender"
+				></hyr-analysis-bars>
 			</div>
 		</div>
 	</div>
 	<div class="d-flex flex-wrap w-100 mt-3">
-		<div class="d-flex flex-column justify-content-between col-md-8 mb-2">
+		<div class="d-flex flex-column justify-content-between col-md-8 mb-2 mb-md-0">
 			<div class="bg-white primary-radius light-shadow h-100">
 				<hyr-funnel-analytics
 					[analysisItem]="funnelAnalytics"
