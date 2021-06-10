@@ -32,10 +32,19 @@
 	<div class="d-flex justify-content-center align-items-center mt-2" *ngIf="noResultsFound">
 		<hyr-no-results-found [noResultsFound]="noResultsFound"></hyr-no-results-found>
 	</div>
-	<div>
-		<div class="mt-2" *ngFor="let interview of interviewList">
+	<div *ngIf="interviewList">
+		<div class="mt-2" *ngFor="let interview of interviewList.docs">
 			<hyr-scheduled-interview-item [interview]="interview" (evaluationFormSubmitted)="evaluationFormSubmitted()">
 			</hyr-scheduled-interview-item>
 		</div>
 	</div>
+	<hyr-pagination
+		*ngIf="interviewList && interviewList.totalPages && interviewList.totalPages > 1"
+		(valueChange)="changePage($event)"
+		[page]="pagination.page"
+		[collectionSize]="pagination.collectionSize"
+		[pageSize]="pagination.pageSize"
+		class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
+		[maxSize]="2"
+	></hyr-pagination>
 </div>
