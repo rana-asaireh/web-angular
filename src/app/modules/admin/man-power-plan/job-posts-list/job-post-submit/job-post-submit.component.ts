@@ -155,11 +155,7 @@ export class JobPostSubmitComponent implements OnInit {
 	}
 
 	allNominatedCandidatesCVsUploaded(): boolean {
-		let allUploaded = true;
-		this.nominatedCandidatesCVsUploaded.forEach(cvUploaded => {
-			allUploaded = allUploaded && cvUploaded;
-		});
-		return allUploaded;
+		return this.nominatedCandidatesCVsUploaded.every(cvUploaded => cvUploaded);
 	}
 
 	startAndExpiryDatesValid(): boolean {

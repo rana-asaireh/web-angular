@@ -33,7 +33,7 @@ export class PublishedPostItemComponent implements OnInit {
 	actions: any[] = [];
 	expiryDateForm: FormGroup = new FormGroup({});
 	expiryDate!: Datepicker;
-	public isCollapsed = true;
+	public nominationSectionCollapsed = true;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,

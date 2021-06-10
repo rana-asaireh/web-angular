@@ -122,17 +122,6 @@ export class JobPostNominationFormComponent implements OnInit, OnChanges {
 		this.cvsUploaded[formIndex] = false;
 	}
 
-	prepareCandidateInformation(nominatedCandidateFormGroup: FormGroup): any {
-		const candidate = this.getCandidateInformation(nominatedCandidateFormGroup);
-		return {
-			first_name: candidate.first_name,
-			last_name: candidate.last_name,
-			email: candidate.email,
-			phone_number: candidate.phone_number,
-			cvs: [{ file: candidate.cv }],
-		};
-	}
-
 	getCandidateInformation(nominatedCandidateFormGroup: FormGroup): any {
 		if (!this.formInitialValue || !nominatedCandidateFormGroup.value.email) {
 			return null;

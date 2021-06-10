@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -18,6 +19,8 @@ import { JobPostListService } from '../../../job-post-list.service';
 })
 export class NominatedCandidateItemComponent implements OnInit {
 	@Input() nominatedCandidate!: NominatedCandidate;
+	@Input() formInitialValue: any;
+	@Input() nominatedCandidateFormGroup: FormGroup | undefined;
 	@Input() jobPostId = '';
 	@Input() showActions = true;
 	@Output() nominatedCandidateUpdate: EventEmitter<any> = new EventEmitter<any>();
@@ -31,11 +34,37 @@ export class NominatedCandidateItemComponent implements OnInit {
 		private jobPostListService: JobPostListService,
 	) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		if (this.formInitialValue && this.nominatedCandidateFormGroup) {
+			const candidate = this.prepareCandidateInformation(this.nominatedCandidateFormGroup, this.formInitialValue);
+			console.log(candidate);
+			if (candidate) {
+				this.nominatedCandidate = candidate;
+			}
+		}
+	}
+
+	prepareCandidateInformation(nominatedCandidateFormGroup: FormGroup, formInitialValue: any): any {
+		const candidate = (formInitialValue.nominated_candidates as any[]).find(
+			nominatedCandidate => nominatedCandidate.email === nominatedCandidateFormGroup.value.email,
+		);
+		if (candidate) {
+			return {
+				first_name: candidate.first_name,
+				last_name: candidate.last_name,
+				email: candidate.email,
+				phone_number: candidate.phone_number,
+				cv: candidate.cv,
+			};
+		}
+		return null;
+	}
 
 	downloadCandidateCV(): void {
-		const fileKey = this.nominatedCandidate.cvs[0].file;
-		const fileName = `${this.nominatedCandidate.first_name}_${this.nominatedCandidate.last_name}_cv`;
+		const fileKey = this.nominatedCandidate.cv;
+		const fileName = `${this.nominatedCandidate.first_name}_${
+			this.nominatedCandidate.last_name
+		}_${this.translateService.instant('man_power_plan.cv')}`;
 		this.filesService.getFile(fileKey).subscribe(data => {
 			downloadFile(fileName + '.' + fileKey.split('.')[1], data);
 		});
@@ -48,7 +77,7 @@ export class NominatedCandidateItemComponent implements OnInit {
 			last_name: this.nominatedCandidate.last_name,
 			mobile_number: this.nominatedCandidate.phone_number,
 			email: this.nominatedCandidate.email,
-			cv: this.nominatedCandidate.cvs[0].file,
+			cv: this.nominatedCandidate.cv,
 		};
 		modalReference.result.then(
 			formData => {

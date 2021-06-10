@@ -1,9 +1,3 @@
-export interface Cv {
-	default: boolean;
-	_id: string;
-	file: string;
-}
-
 export interface NominatedCandidate {
 	type: string;
 	_id: string;
@@ -11,6 +5,6 @@ export interface NominatedCandidate {
 	last_name: string;
 	email: string;
 	phone_number: string;
-	cvs: Cv[];
+	cv: string;
 	applied: boolean;
 }

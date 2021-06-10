@@ -16,15 +16,13 @@
 				>
 				</hyr-button>
 			</div>
-			<div
-				*ngIf="getCandidateInformation($any(nominatedCandidateFormGroup)); then thenBlock; else elseBlock"
-			></div>
-			<ng-template #thenBlock>
+			<div *ngIf="getCandidateInformation($any(nominatedCandidateFormGroup)); else elseBlock">
 				<hyr-nominated-candidate-item
 					[showActions]="false"
-					[nominatedCandidate]="prepareCandidateInformation($any(nominatedCandidateFormGroup))"
+					[formInitialValue]="formInitialValue"
+					[nominatedCandidateFormGroup]="$any(nominatedCandidateFormGroup)"
 				></hyr-nominated-candidate-item>
-			</ng-template>
+			</div>
 			<ng-template #elseBlock>
 				<div class="row">
 					<div
