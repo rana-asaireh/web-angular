@@ -964,7 +964,8 @@
 		"save_and_request_job": "Save and request job",
 		"request_successfully": "Request successfully",
 		"salary_scale_structure": "Salary scale structure",
-		"back": "Back"
+		"back": "Back",
+		"visible_to_jobseeker": "Visible To Jobseeker"
 	},
 	"talent_acquisition": {
 		"location": "Location",

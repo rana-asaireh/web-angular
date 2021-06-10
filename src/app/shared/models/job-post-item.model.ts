@@ -79,6 +79,7 @@ export interface JobPost {
 	applicants_count: number;
 	__v: number;
 	latest_status: StatusHistory;
+	visible_to_jobseeker: boolean;
 }
 
 export interface EditJobPostEvent {
