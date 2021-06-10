@@ -112,12 +112,10 @@ export class ChecklistItemComponent implements OnChanges {
 		});
 	}
 	isFileUploaded(): boolean {
-		if (this.item.document && this.itemValue?.actions?.length) {
-			return true;
-		}
-		return false;
+		return !!(this.item.document && this.itemValue?.actions?.length);
 	}
 	readonlyChecklistItem(): boolean {
+		// if there is an action, that mean one of the incharge uploaded or checked the item, so we allow for other interaction only if it two way upload or or if the admin rejected the uploaded file
 		if (this.itemValue?.actions?.length) {
 			if (!this.item.document) {
 				this.formGroup.get(this.inputField.key)?.patchValue(this.itemValue.actions[0].checked);
@@ -133,7 +131,10 @@ export class ChecklistItemComponent implements OnChanges {
 		if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER) {
 			return !this.item.incharge.includes(USER_TYPES.CANDIDATE);
 		}
-		// TODO: check if agency
+		// check if agency
+		if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
+			return !this.item.incharge.includes(USER_TYPES.AGENCY);
+		}
 		return false;
 	}
 	viewFile(): void {
