@@ -562,6 +562,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			],
 		},
 	];
+	// visibleToJobseeker radio button
 	visibleToJobseekerFields: JobPostField[] = [
 		{
 			classes: 'col-12 mt-3',
