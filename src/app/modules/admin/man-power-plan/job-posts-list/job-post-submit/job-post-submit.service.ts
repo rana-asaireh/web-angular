@@ -103,6 +103,7 @@ export class JobPostSubmitService {
 				gender: !!formData.criteriaGender,
 				language: !!formData.criteriaLanguage,
 			},
+			visible_to_jobseeker: formData.visibleToJobseeker,
 		} as JobPost;
 	}
 
@@ -242,6 +243,8 @@ export class JobPostSubmitService {
 			...preferable,
 			// selection_criteria
 			...selectionCriteria,
+			// visible_to_jobseeker
+			visibleToJobseeker: jobPost.visible_to_jobseeker,
 		};
 
 		return jobPostFormModel;

@@ -251,6 +251,7 @@ export interface JobPostGETModel {
 	applied?: boolean;
 	publishing_date?: Date;
 	job_post_number: number;
+	visible_to_jobseeker: boolean;
 }
 
 export interface JobPosts {
