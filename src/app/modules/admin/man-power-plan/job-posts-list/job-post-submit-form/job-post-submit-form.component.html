@@ -211,12 +211,13 @@
 						</div>
 						<div class="row p-3">
 							<hyr-job-post-field
-								*ngFor="let field of visibleToJobseekerFields"
 								[formGroup]="form"
-								[field]="field"
-								[ngClass]="field.classes || field.groupClasses || ''"
-								(dropdownChanged)="dropdownChanged($event, field)"
-								(dropDownSearch)="dropDownSearch($event, field)"
+								[field]="visibleToJobseekerField"
+								[ngClass]="
+									visibleToJobseekerField.classes || visibleToJobseekerField.groupClasses || ''
+								"
+								(dropdownChanged)="dropdownChanged($event, visibleToJobseekerField)"
+								(dropDownSearch)="dropDownSearch($event, visibleToJobseekerField)"
 							>
 							</hyr-job-post-field>
 						</div>

@@ -563,24 +563,22 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		},
 	];
 	// visibleToJobseeker radio button
-	visibleToJobseekerFields: JobPostField[] = [
-		{
-			classes: 'col-12 mt-3',
-			key: 'visibleToJobseeker',
-			label: '',
-			values: [
-				{
-					value: true,
-					label: 'yes',
-				},
-				{
-					value: false,
-					label: 'no',
-				},
-			],
-			validation: { required: true },
-		},
-	];
+	visibleToJobseekerField: JobPostField = {
+		classes: 'col-12 mt-3',
+		key: 'visibleToJobseeker',
+		label: '',
+		values: [
+			{
+				value: true,
+				label: 'yes',
+			},
+			{
+				value: false,
+				label: 'no',
+			},
+		],
+		validation: { required: true },
+	};
 	selectedCountry = '';
 	benefitsCheckBoxes: Checkbox[] = [];
 	selectionCriteria: JobPostField[] = [
