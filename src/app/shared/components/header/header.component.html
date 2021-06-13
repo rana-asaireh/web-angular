@@ -2,6 +2,17 @@
 	<div class="justify-content-between d-flex w-100 mx-2 align-items-center">
 		<hyr-logo></hyr-logo>
 		<hyr-user-card *ngIf="isAuthenticated"></hyr-user-card>
+		<div *ngIf="showLoginAndSignUp">
+			<hyr-button type="button" classes="btn-primary mx-1" label="login.login" (clicked)="redirectToLogin()">
+			</hyr-button>
+			<hyr-button
+				type="button"
+				classes="btn-outline-primary mx-1"
+				label="login.sign_up"
+				(clicked)="redirectToSignUp()"
+			>
+			</hyr-button>
+		</div>
 	</div>
 	<div
 		[ngbCollapse]="isNavbarCollapsed"

@@ -1,0 +1,158 @@
+<section class="home-banner">
+	<div class="container">
+		<div class="row sm-reverse">
+			<div class="col-md-6 flex-column text-center text-md-left">
+				<h3 class="fs-24">Create the future you want</h3>
+				<h1 class="font-weight-bold fs-65">Do what you love</h1>
+				<p>
+					A place where everyone belongs, thrives, and grows. A place where you’re trusted to make anything
+					possible.
+				</p>
+				<hyr-button
+					type="button"
+					classes="btn btn-primary px-3"
+					label="Explore Jobs"
+					(clicked)="redirectToAllJobs()"
+				></hyr-button>
+			</div>
+			<div class="col-md-6 text-center text-md-left">
+				<img src="./img/banner-img.png" class="img-fluid" alt="" />
+			</div>
+		</div>
+	</div>
+</section>
+<section class="home-overview section-padding-top section-padding-bottom">
+	<div class="container">
+		<div class="row">
+			<div class="col-md-12">
+				<div class="home-overview-box">
+					<h2 class="text-white">Overview</h2>
+					<h3 class="text-white">
+						Founded in 1970, Samsung Engineering has grown from a modest domestic engineering firm to a
+						globally recognized name in the EPC market.
+					</h3>
+					<p class="text-white fs-18">
+						By pairing innovative, cost-effective engineering with flexible, efficient management, Samsung
+						Engineering is able to provide significant, dependable value to our clients. Looking toward the
+						future, Samsung Engineering is primed to contribute to both emerging and established global
+						industries.
+					</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+<section class="section-padding-bottom">
+	<div class="container">
+		<div class="row">
+			<div class="col-md-12 text-center">
+				<h2 class="fs-42 mb-4 font-weight-bold">Job openings</h2>
+			</div>
+			<div class="col-md-12 col-lg-6 mb-3" *ngFor="let jobPost of jobPosts.docs">
+				<hyr-job-post-small-card [jobPost]="jobPost"></hyr-job-post-small-card>
+			</div>
+			<div class="col-md-12 text-center mt-5">
+				<hyr-button
+					type="button"
+					classes="btn-link"
+					label="View all"
+					(clicked)="redirectToAllJobs()"
+				></hyr-button>
+			</div>
+		</div>
+	</div>
+</section>
+<section class="home-key-numbers section-padding-top section-padding-bottom">
+	<div class="container">
+		<div class="col-md-12 text-center">
+			<h2 class="fs-42 mb-4 font-weight-bold">Key Numbers</h2>
+		</div>
+		<div class="col-md-12 d-md-flex">
+			<div class="box-key-number d-flex mr-4 flex-column justify-content-center align-items-center">
+				<h2>1,970</h2>
+				<span>Founded</span>
+			</div>
+			<div class="box-key-number d-flex mr-4 flex-column justify-content-center align-items-center">
+				<h2>5,602</h2>
+				<span>Workforce</span>
+			</div>
+			<div class="box-key-number d-flex mr-4 flex-column justify-content-center align-items-center">
+				<h2>40</h2>
+				<span>Countries</span>
+			</div>
+			<div class="box-key-number d-flex mr-4 flex-column justify-content-center align-items-center">
+				<div class="d-flex align-items-center">
+					<h2>6.2</h2>
+					<div class="text-primary">
+						<div class="line-h-8 font-weight-bold">Billion</div>
+						<div class="line-h-8 font-weight-bold">USD</div>
+					</div>
+				</div>
+				<span>Revenues</span>
+			</div>
+			<div class="box-key-number d-flex flex-column justify-content-center align-items-center">
+				<div class="d-flex align-items-center">
+					<h2>15.1</h2>
+					<div class="text-primary">
+						<div class="line-h-8 font-weight-bold">Billion</div>
+						<div class="line-h-8 font-weight-bold">USD</div>
+					</div>
+				</div>
+				<span>Order Backlog</span>
+			</div>
+		</div>
+	</div>
+</section>
+<footer class="home-footer d-md-flex">
+	<div class="footer-quick-links">
+		<div class="footer-logo mb-5">
+			<img src="./img/samsung-logo.png" alt="" />
+		</div>
+		<div class="mb-5">
+			<h3>Quick Links</h3>
+			<ul>
+				<li>
+					<a href="#">About Us</a>
+					<a href="#">Business</a>
+					<a href="#">Investors</a>
+					<a href="#">Sustainability</a>
+					<a href="#">Careers</a>
+					<a href="#">Media Center</a>
+				</li>
+			</ul>
+		</div>
+		<div class="fs-12">2013 Copyright(c) 2013 Samsung Engineering Tel +82-2-2053-3000</div>
+	</div>
+	<div class="footer-global-office">
+		<h2 class="text-white">Global Offices</h2>
+		<img src="./img/globel-offices.png" class="img-fluid" alt="" />
+		<div class="d-flex align-items-center">
+			<div class="bounding-box font-weight-bold mr-2">KOREAHE</div>
+			<div>Adquarters</div>
+		</div>
+		<div class="mt-3 mb-1">Samsung Engineering Co., Ltd.</div>
+		<div class="mb-1">Samsung GEC, 26, Sangil-ro 6-gil, Gangdong-gu, Seoul, Korea</div>
+		<div class="mb-1">
+			<a href="tel:+82-2-2053-3000" class="text-white">+82-2-2053-3000</a>
+		</div>
+		<div>
+			<ul class="d-flex mt-4">
+				<li>
+					<a href="#" class="text-white icomoon-facebook fs-40 mr-2"></a>
+				</li>
+				<li>
+					<a href="#" class="text-white icomoon-instagram fs-40 mr-2"></a>
+				</li>
+				<li>
+					<a href="#" class="text-white icomoon-twitter fs-40 mr-2"></a>
+				</li>
+				<li>
+					<a href="#" class="text-white icomoon-linkedin fs-40 mr-2"></a>
+				</li>
+				<li>
+					<a href="#" class="text-white icomoon-youtube fs-40"></a>
+				</li>
+			</ul>
+		</div>
+	</div>
+</footer>

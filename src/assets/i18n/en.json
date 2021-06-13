@@ -30,7 +30,8 @@
 		"cancel": "Cancel",
 		"dont_have_account": "Don't have an account?",
 		"sign_up": "Sign up",
-		"confirmation_success": "your account has been confirmed successfully"
+		"confirmation_success": "your account has been confirmed successfully",
+		"login": "login"
 	},
 	"settings": {
 		"admin": {
