@@ -769,6 +769,7 @@
 		"month": "Month",
 		"reset": "Reset",
 		"deleted": "deleted",
+		"share_on_social_media": "Share on social media",
 		"more_than_max": "More than {{max}}",
 		"search_bar_hint": "use * for autocomplete, ~ for fuzzy search, \"text here\" for exact match, AND for intersection and OR for union"
 	},
@@ -964,7 +965,8 @@
 		"save_and_request_job": "Save and request job",
 		"request_successfully": "Request successfully",
 		"salary_scale_structure": "Salary scale structure",
-		"back": "Back"
+		"back": "Back",
+		"visible_to_jobseeker": "Visible To Jobseeker"
 	},
 	"talent_acquisition": {
 		"location": "Location",
@@ -1297,8 +1299,8 @@
 		"remove_from_folder": "Remove from folder",
 		"confirm_remove_from_folder": "Are you sure you want to remove this candidate from the current folder ?",
 		"job_seeker_removed_from_folder": "job seeker has been removed from folder successfully",
-		"waiting_to_submit": "this field should be submitted by {{userType}}",
 		"waiting_to_upload": "this file should be uploaded by {{userType}}",
+		"waiting_to_submit": "this field should be submitted by {{userType}} first",
 		"upload_date": "Upload Date"
 	},
 	"candidate_search": {
