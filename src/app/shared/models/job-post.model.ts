@@ -253,6 +253,7 @@ export interface JobPostGETModel {
 	publishing_date?: Date;
 	job_post_number: number;
 	nominated_candidates: NominatedCandidate[];
+	visible_to_jobseeker: boolean;
 }
 
 export interface JobPosts {

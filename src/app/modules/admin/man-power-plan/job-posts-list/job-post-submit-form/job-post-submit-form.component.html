@@ -206,10 +206,29 @@
 					<div class="col-12">
 						<div class="page-head">
 							<h2 class="fs-16 m-0">
+								{{ 'man_power_plan.visible_to_jobseeker' | translate }}
+							</h2>
+						</div>
+						<div class="row p-3">
+							<hyr-job-post-field
+								[formGroup]="form"
+								[field]="visibleToJobseekerField"
+								[ngClass]="
+									visibleToJobseekerField.classes || visibleToJobseekerField.groupClasses || ''
+								"
+								(dropdownChanged)="dropdownChanged($event, visibleToJobseekerField)"
+								(dropDownSearch)="dropDownSearch($event, visibleToJobseekerField)"
+							>
+							</hyr-job-post-field>
+						</div>
+					</div>
+					<div class="col-12">
+						<div class="page-head">
+							<h2 class="fs-16 m-0">
 								{{ 'man_power_plan.internal_hiring' | translate }}
 							</h2>
 						</div>
-						<div class="row">
+						<div class="row p-3">
 							<hyr-job-post-field
 								*ngFor="let field of internalHiringFields"
 								[formGroup]="form"

@@ -104,6 +104,7 @@ export class JobPostSubmitService {
 				language: !!formData.criteriaLanguage,
 			},
 			nominated_candidates: formData.nominated_candidates,
+			visible_to_jobseeker: formData.visibleToJobseeker,
 		} as JobPost;
 	}
 
@@ -253,6 +254,8 @@ export class JobPostSubmitService {
 					cv: nominatedCandidate.cv,
 				};
 			}),
+			// visible_to_jobseeker
+			visibleToJobseeker: jobPost.visible_to_jobseeker,
 		};
 
 		return jobPostFormModel;

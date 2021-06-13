@@ -81,6 +81,7 @@ export interface JobPost {
 	__v: number;
 	latest_status: StatusHistory;
 	nominated_candidates: NominatedCandidate[];
+	visible_to_jobseeker: boolean;
 }
 
 export interface EditJobPostEvent {
