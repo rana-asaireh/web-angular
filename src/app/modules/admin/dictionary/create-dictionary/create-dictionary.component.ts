@@ -1,0 +1,55 @@
+import { Component, Input, OnInit } from '@angular/core';
+import { FormGroup } from '@angular/forms';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { DictionaryLanguage } from '@shared/models/dictionary.model';
+
+@Component({
+	selector: 'hyr-create-dictionary',
+	templateUrl: './create-dictionary.component.html',
+	styleUrls: ['./create-dictionary.component.scss'],
+})
+export class CreateDictionaryComponent implements OnInit {
+	@Input() formValue: any;
+	@Input() languages: DictionaryLanguage[] = [];
+	form!: FormGroup;
+	languageSchemas: TextBox[] = [];
+	key = new TextBox({
+		key: 'key',
+		label: 'settings.dictionary.key',
+		placeholder: '',
+		config: { isReadOnly: false },
+		validation: { required: true },
+	});
+
+	constructor(public modal: NgbActiveModal, private inputsGeneratorService: InputsGeneratorService) {}
+
+	ngOnInit(): void {
+		this.generateForm();
+		if (this.formValue && this.key.config) {
+			this.form.patchValue(this.formValue);
+			this.key.config.isReadOnly = true;
+		}
+	}
+
+	generateForm(): void {
+		this.languages.forEach(language => {
+			const textBox = new TextBox({
+				key: language._id,
+				label: language.name,
+				placeholder: '',
+				validation: { required: true },
+			});
+			this.languageSchemas.push(textBox);
+		});
+		this.form = this.inputsGeneratorService.generateFormGroup([this.key, ...this.languageSchemas]);
+	}
+
+	submitForm(): void {
+		this.form.markAllAsTouched();
+		if (this.form.valid) {
+			this.modal.close(this.form.value);
+		}
+	}
+}

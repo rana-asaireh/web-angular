@@ -1,0 +1,100 @@
+<div class="row no-gutters mb-2 bg-white primary-radius light-shadow">
+	<div class="justify-content-end page-head px-3 py-2">
+		<div class="d-flex flex-row align-items-center">
+			<hyr-applicant-actions-list
+				*ngIf="applicantObject"
+				[applicantData]="applicantObject"
+				[actions]="actions"
+				(tagsAdded)="tagsAdded.emit($event)"
+				(removedFromFolder)="removedFromFolder.emit()"
+			></hyr-applicant-actions-list>
+		</div>
+	</div>
+
+	<div class="row no-gutters w-100 mt-4">
+		<div class="col-md-5 d-flex p-3">
+			<div>
+				<img
+					class="primary-radius profile-image"
+					*ngIf="profileImage"
+					[src]="profileImage"
+					alt="applicant-photo"
+				/>
+				<div
+					*ngIf="!profileImage"
+					class="d-flex justify-content-center align-items-center primary-border primary-radius default-avatar py-3 profile-image"
+				>
+					<span class="rounded-circle gray-text fs-55 text-center" [ngClass]="DEFAULT_USER_LOGO_CLASS"></span>
+				</div>
+			</div>
+			<div class="d-flex flex-column mx-2">
+				<h6 class="fs-14 mb-0">{{ profile | fullName }}</h6>
+				<span class="fs-13">{{ currentExperience?.job }}</span>
+				<span class="fs-13">{{ currentExperience?.company }}</span>
+				<span class="fs-13"
+					>{{ currentExperience?.city?.job_seeker }} {{ currentExperience?.country?.job_seeker ? ',' : '' }}
+					{{ currentExperience?.country?.job_seeker }}</span
+				>
+
+				<span class="fs-13"
+					>{{ 'talent_acquisition.last_seen' | translate }}:
+					{{ profile.last_activity_date | date: 'd MMMM, y' }}</span
+				>
+				<span class="fs-13 text-primary"
+					>{{ 'talent_acquisition.reference_id' | translate }}:
+					<span class="text-primary">{{ profile.job_seeker_sequential_id | number: '9.0' }}</span>
+				</span>
+			</div>
+		</div>
+		<div class="col-md-7 d-flex justify-content-md-end p-3">
+			<div class="d-flex flex-column col-md-5">
+				<span class="fs-14">{{ 'talent_acquisition.skills' | translate }}</span>
+				<!-- this will be updated when data from BE is ready -->
+				<div *ngFor="let field of profile.skills" class="mb-1 fs-12">
+					<hyr-skill-item height="5px" [field]="field"></hyr-skill-item>
+				</div>
+			</div>
+			<div class="py-4 pl-4" *ngIf="!hideStatus">
+				<hyr-job-applicant-looking-status
+					[loginDate]="profile.last_login_date"
+				></hyr-job-applicant-looking-status>
+			</div>
+		</div>
+		<div class="row no-gutters w-100 mt-4 py-3 px-2 page-heading-bg-color border-top border-bottom">
+			<div class="col-md-3">
+				<div
+					class="primary-radius primary-border d-flex flex-column align-items-center justify-content-center bg-white p-3 mx-md-1"
+				>
+					<h6 class="fs-14">{{ profile.highest_education?.job_seeker }}</h6>
+					<span class="fs-13 opacity-3">{{ 'talent_acquisition.highest_education' | translate }}</span>
+				</div>
+			</div>
+			<div class="col-md-3">
+				<div
+					class="primary-radius primary-border d-flex flex-column align-items-center justify-content-center bg-white p-3 mx-md-1"
+				>
+					<h6 class="fs-14">{{ profile.years_of_experience }}</h6>
+					<span class="fs-13 opacity-3">{{ 'talent_acquisition.years_of_experience' | translate }}</span>
+				</div>
+			</div>
+			<div class="col-md-3">
+				<div
+					class="primary-radius primary-border d-flex flex-column align-items-center justify-content-center bg-white p-3 mx-md-1"
+				>
+					<h6 class="fs-14">
+						{{ currency }} {{ profile?.expected_monthly_salary }} / {{ 'others.month' | translate }}
+					</h6>
+					<span class="fs-13 opacity-3">{{ 'talent_acquisition.salary_expectations' | translate }}</span>
+				</div>
+			</div>
+			<div class="col-md-3">
+				<div
+					class="primary-radius primary-border d-flex flex-column align-items-center justify-content-center bg-white p-3 mx-md-1"
+				>
+					<h6 class="fs-14">{{ profile?.nationality?.job_seeker }}</h6>
+					<span class="fs-13 opacity-3">{{ 'talent_acquisition.nationality' | translate }}</span>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

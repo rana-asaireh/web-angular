@@ -1,0 +1,41 @@
+<div>
+	<form [formGroup]="form" (reset)="resetFilters()">
+		<div class="d-flex justify-content-between align-items-center">
+			<div class="d-flex">
+				<div class="my-1 mr-2 d-flex justify-content-start align-items-center">
+					<span class="mr-2"> {{ 'talent_acquisition.date' | translate }}: </span>
+					<div class="mx-2">
+						<hyr-form-input
+							[input]="dateFrom"
+							[form]="form"
+							(dateUpdated)="dateFromUpdated($event)"
+						></hyr-form-input>
+					</div>
+					<div class="mx-2">
+						<hyr-form-input [input]="dateTo" [form]="form" (dateUpdated)="dateToUpdated()"></hyr-form-input>
+					</div>
+				</div>
+				<div class="my-1 d-flex justify-content-start align-items-center">
+					<span class="mr-2"> {{ 'talent_acquisition.status' | translate }}: </span>
+					<div class="mr-1" *ngFor="let statusCheckBox of statusCheckBoxes; index as i">
+						<hyr-form-input
+							[input]="statusCheckBox"
+							(checkboxUpdated)="statusFilterUpdated($event, i)"
+							[form]="form"
+						></hyr-form-input>
+					</div>
+				</div>
+			</div>
+			<hyr-button type="reset" classes="btn-primary" label="talent_acquisition.reset"></hyr-button>
+		</div>
+	</form>
+	<div class="d-flex justify-content-center align-items-center mt-2" *ngIf="noResultsFound">
+		<hyr-no-results-found [noResultsFound]="noResultsFound"></hyr-no-results-found>
+	</div>
+	<div>
+		<div class="mt-2" *ngFor="let interview of interviewList">
+			<hyr-scheduled-interview-item [interview]="interview" (evaluationFormSubmitted)="evaluationFormSubmitted()">
+			</hyr-scheduled-interview-item>
+		</div>
+	</div>
+</div>

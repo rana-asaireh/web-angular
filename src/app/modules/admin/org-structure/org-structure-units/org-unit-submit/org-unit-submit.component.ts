@@ -1,0 +1,131 @@
+import { Unit } from '@shared/models/org-structure';
+import { Component, OnInit } from '@angular/core';
+import { NgForm } from '@angular/forms';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { AdminsList } from '@shared/models/admin.model';
+import { OrgStructure } from '@shared/models/org-structure';
+import { Role } from '@shared/models/user.model';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { OrgStructureUnitsService } from '../services/org-structure-units.service';
+
+@Component({
+	selector: 'hyr-org-unit-submit',
+	templateUrl: './org-unit-submit.component.html',
+	styleUrls: ['./org-unit-submit.component.scss'],
+})
+export class OrgUnitSubmitComponent implements OnInit {
+	modal: NgbActiveModal;
+	form: NgForm | null = null;
+	hiringManagersList: any;
+	parentUintList: any;
+	loading = false;
+	// should be passed from caller
+	unitId = '';
+	organization: OrgStructure | null = null;
+
+	currentUnit: any;
+	adminsList: AdminsList | null = null;
+
+	constructor(
+		public activeModal: NgbActiveModal,
+		private orgStructureUnitsService: OrgStructureUnitsService,
+		private toastService: ToastService,
+		private translate: TranslateService,
+	) {
+		this.modal = activeModal;
+	}
+
+	ngOnInit(): void {
+		this.orgStructureUnitsService.getAdmins('active', 1000).subscribe(
+			data => {
+				this.adminsList = { ...data };
+				this.hiringManagersList = { ...data };
+				this.hiringManagersList.docs = data.docs.filter(admin =>
+					(admin.roles as Role[]).some(role => role.name === 'Hiring Manager'),
+				);
+			},
+			() => {},
+		);
+		if (this.unitId) {
+			this.orgStructureUnitsService.getUnit(this.unitId).subscribe(result => {
+				this.currentUnit = result;
+			});
+		}
+	}
+
+	formCreated(from: NgForm | null): void {
+		this.form = from;
+	}
+
+	formSubmitted(): void {}
+
+	levelChanged(
+		dropdownChangeEvent: {
+			id: string;
+			input: any;
+		} | null,
+	): void {
+		if (dropdownChangeEvent && dropdownChangeEvent.id) {
+			this.orgStructureUnitsService.getParentLevelUnits(dropdownChangeEvent.id).subscribe(
+				data => {
+					this.parentUintList = data?.units?.filter((unit: Unit) => unit._id !== this.unitId);
+				},
+				() => {},
+			);
+		}
+	}
+
+	onSubmit(): void {
+		this.closeModal();
+	}
+
+	closeModal(): void {
+		if (this.form) {
+			this.form.control.markAllAsTouched();
+			if (!this.form.invalid) {
+				const formData = this.form.value;
+				formData.hiring_managers = formData.hiringManagers || [];
+				formData.approvers = formData.approvers || [];
+				this.loading = true;
+				if (this.unitId) {
+					formData._id = this.unitId;
+					this.orgStructureUnitsService.updateUnit(formData).subscribe(
+						() => {
+							this.modal.close();
+							this.toastService.show(
+								this.translate.instant('settings.org_structure.unit.updated_successfully'),
+								{
+									classname: 'bg-success text-light',
+									delay: TOAST_DEFAULT_DELAY,
+								},
+							);
+							this.loading = false;
+						},
+						_ => {
+							this.loading = false;
+						},
+					);
+				} else {
+					this.orgStructureUnitsService.createUnit(formData).subscribe(
+						() => {
+							this.modal.close();
+							this.toastService.show(
+								this.translate.instant('settings.org_structure.unit.created_successfully'),
+								{
+									classname: 'bg-success text-light',
+									delay: TOAST_DEFAULT_DELAY,
+								},
+							);
+							this.loading = false;
+						},
+						_ => {
+							this.loading = false;
+						},
+					);
+				}
+			}
+		}
+	}
+}

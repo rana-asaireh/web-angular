@@ -1,0 +1,472 @@
+import { Component, Input, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
+import { Pagination } from '@shared/models/pagination.model';
+import { ToastService } from '@shared/services/toast/toast.service';
+import {
+	DROPDOWN_VALUES_SECTIONS_ROUTES,
+	DROPDOWN_VALUES_SECTION_TYPES,
+	getPaginationInitials,
+	TOAST_DEFAULT_DELAY,
+	ADMIN_ROLES,
+} from '@shared/constants';
+import { CitiesList, CountriesList, Country } from '@shared/models/countries-and-cities.model';
+import { DropdownValuesPopupService } from '../popups/popup.service';
+import { CountriesAndCitiesService } from './countries-and-cities.service';
+import { UniversitiesService } from '../universities/universities.service';
+import { Observable } from 'rxjs';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+
+@Component({
+	selector: 'hyr-countries-and-cities',
+	templateUrl: './countries-and-cities.component.html',
+	styleUrls: ['./countries-and-cities.component.scss'],
+})
+export class CountriesAndCitiesComponent implements OnInit {
+	@Input() isUniversity = false;
+	loading = false;
+	countriesPagination: Pagination = getPaginationInitials();
+	countriesList: CountriesList | null = null;
+	selectedCountry: Country | null = null;
+	citiesPagination: Pagination = getPaginationInitials();
+	citiesList: CitiesList | null = null;
+	countrySearchQuery: any = {
+		name: '',
+		status: 'Active',
+	};
+	citySearchQuery: any = {
+		name: '',
+		status: 'Active',
+	};
+	type = DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER;
+	countriesSelectedFilter = 'Active';
+	citiesSelectedFilter = 'Active';
+	canCreateCountry = false;
+	canUpdateCountry = false;
+	canDeleteCountry = false;
+	canCreateCity = false;
+	canUpdateCity = false;
+	canDeleteCity = false;
+	canCreateUniversity = false;
+	canUpdateUniversity = false;
+	canDeleteUniversity = false;
+
+	constructor(
+		private countriesAndCitiesService: CountriesAndCitiesService,
+		private route: Router,
+		private translate: TranslateService,
+		private dropdownValuesPopupService: DropdownValuesPopupService,
+		private toastService: ToastService,
+		private universitiesService: UniversitiesService,
+		private currentUserService: CurrentUserService,
+	) {}
+
+	ngOnInit(): void {
+		this.type = this.route.url.includes(DROPDOWN_VALUES_SECTIONS_ROUTES.JOB_SEEKER)
+			? DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER
+			: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST;
+		this.loadCountries();
+		this.initRoles();
+	}
+
+	initRoles(): void {
+		this.canCreateCountry = this.currentUserService.hasPermission(ADMIN_ROLES.COUNTRIES_CREATE);
+		this.canUpdateCountry = this.currentUserService.hasPermission(ADMIN_ROLES.COUNTRIES_UPDATE);
+		this.canDeleteCountry = this.currentUserService.hasPermission(ADMIN_ROLES.COUNTRIES_DELETE);
+		this.canCreateCity = this.currentUserService.hasPermission(ADMIN_ROLES.CITIES_CREATE);
+		this.canUpdateCity = this.currentUserService.hasPermission(ADMIN_ROLES.CITIES_UPDATE);
+		this.canDeleteCity = this.currentUserService.hasPermission(ADMIN_ROLES.CITIES_DELETE);
+		this.canCreateUniversity = this.currentUserService.hasPermission(ADMIN_ROLES.UNIVERSITIES_CREATE);
+		this.canUpdateUniversity = this.currentUserService.hasPermission(ADMIN_ROLES.UNIVERSITIES_UPDATE);
+		this.canDeleteUniversity = this.currentUserService.hasPermission(ADMIN_ROLES.UNIVERSITIES_DELETE);
+	}
+
+	loadCountries(): void {
+		this.loading = true;
+		this.countriesAndCitiesService
+			.getCountriesList(
+				{
+					page: this.countriesPagination.page,
+					name: this.countrySearchQuery.name,
+					status: this.countrySearchQuery.status,
+				},
+				this.type,
+			)
+			.subscribe(
+				(res: CountriesList) => {
+					this.loading = false;
+					this.countriesList = res;
+					this.setPagination(this.countriesPagination, res.page, res.totalDocs, res.limit);
+				},
+				() => {
+					this.loading = false;
+				},
+				() => {
+					this.loading = false;
+				},
+			);
+	}
+
+	submitCountriesSearch({ query, filter }: any): void {
+		this.countrySearchQuery.name = query;
+		this.countrySearchQuery.status = filter;
+		this.countriesPagination.page = 1;
+		this.loadCountries();
+	}
+
+	changeCountriesPage(event: any): void {
+		this.setPagination(
+			this.countriesPagination,
+			event,
+			this.countriesPagination.collectionSize,
+			this.countriesPagination.pageSize,
+		);
+		this.loadCountries();
+	}
+
+	selectCountry(country: Country): void {
+		this.selectedCountry = country;
+		this.loadCountyCities();
+	}
+
+	loadCountyCities(): void {
+		if (this.selectedCountry) {
+			this.loading = true;
+			let observable: Observable<CountriesList>;
+			if (this.isUniversity) {
+				observable = this.universitiesService.geUniversitiesList(
+					{
+						page: this.citiesPagination.page,
+						name: this.citySearchQuery.name,
+						status: this.citySearchQuery.status,
+					},
+					this.selectedCountry?._id,
+					this.type,
+				);
+			} else {
+				observable = this.countriesAndCitiesService.getCitiesList(
+					this.selectedCountry?._id,
+					{
+						page: this.citiesPagination.page,
+						name: this.citySearchQuery.name,
+						status: this.citySearchQuery.status,
+					},
+					this.type,
+				);
+			}
+			observable.subscribe(
+				(res: CitiesList) => {
+					this.loading = false;
+					this.citiesList = res;
+					this.setPagination(this.citiesPagination, res.page, res.totalDocs, res.limit);
+				},
+				() => {
+					this.loading = false;
+				},
+				() => {
+					this.loading = false;
+				},
+			);
+		}
+	}
+	submitCitiesSearch({ query, filter }: any): void {
+		this.citySearchQuery.name = query;
+		this.citySearchQuery.status = filter;
+		this.citiesPagination.pageSize = 1;
+		this.loadCountyCities();
+	}
+
+	changeCitiesPage(event: any): void {
+		if (this.selectedCountry) {
+			this.loading = true;
+			let observable: Observable<CountriesList>;
+			if (this.isUniversity) {
+				observable = this.universitiesService.geUniversitiesList(
+					{ page: event, name: this.citySearchQuery.name, status: this.citySearchQuery.status },
+					this.selectedCountry?._id,
+					this.type,
+				);
+			} else {
+				observable = this.countriesAndCitiesService.getCitiesList(
+					this.selectedCountry?._id,
+					{ page: event, name: this.citySearchQuery.name, status: this.citySearchQuery.status },
+					this.type,
+				);
+			}
+			observable.subscribe((res: CitiesList) => {
+				this.citiesList = res;
+				this.loading = false;
+				this.setPagination(this.citiesPagination, res.page, res.totalDocs, res.limit);
+			});
+		}
+	}
+
+	setPagination(pagination: Pagination, page: number, collectionSize: number, pageSize: number): void {
+		if (pagination) {
+			pagination.page = page;
+			pagination.collectionSize = collectionSize;
+			pagination.pageSize = pageSize;
+		}
+	}
+
+	createNewCountry(): void {
+		this.dropdownValuesPopupService
+			.openCreatePopup(this.translate.instant('settings.dropdown_values.add'), [
+				{
+					inputName: 'name',
+					inputValue: '',
+				},
+			])
+			.result.then(
+				(result: any) => {
+					this.loading = true;
+					this.countriesAndCitiesService.createCountry(result.name, this.type, 0).subscribe(
+						() => {
+							this.toastService.show(
+								this.translate.instant('settings.dropdown_values.created_successfully'),
+								{
+									classname: 'bg-success text-light',
+									delay: TOAST_DEFAULT_DELAY,
+								},
+							);
+							this.loading = false;
+							this.loadCountries();
+						},
+						() => {
+							this.loading = false;
+						},
+						() => {
+							this.loading = false;
+						},
+					);
+				},
+				() => {},
+			);
+	}
+	onEditCountry(item: any): void {
+		this.dropdownValuesPopupService
+			.openCreatePopup(this.translate.instant('settings.dropdown_values.update'), [
+				{
+					inputName: 'name',
+					inputValue: item[this.type],
+				},
+			])
+			.result.then(
+				(result: any) => {
+					this.loading = true;
+					this.countriesAndCitiesService
+						.updateCountry(item._id, result.name, this.type, item.order)
+						.subscribe(
+							() => {
+								this.toastService.show(this.translate.instant('settings.dropdown_values.update'), {
+									classname: 'bg-success text-light',
+									delay: TOAST_DEFAULT_DELAY,
+								});
+								this.loading = false;
+								this.loadCountries();
+							},
+							() => {
+								this.loading = false;
+							},
+							() => {
+								this.loading = false;
+							},
+						);
+				},
+				() => {},
+			);
+	}
+
+	onDeleteCountry(item: any): void {
+		this.dropdownValuesPopupService
+			.openDeleteConfirmation(
+				item[this.type + '_enabled']
+					? this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_delete')
+					: this.translate.instant('Restore'),
+				item[this.type + '_enabled']
+					? this.translate.instant('settings.dropdown_values.universities_cities_linked_with_country_deleted')
+					: this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_restore'),
+			)
+			.result.then(
+				() => {
+					this.countriesAndCitiesService
+						.deleteCountry(item._id, this.type, !item[this.type + '_enabled'])
+						.subscribe(
+							() => {
+								this.toastService.show(
+									item[this.type + '_enabled']
+										? this.translate.instant('settings.dropdown_values.deleted_successfully')
+										: this.translate.instant('settings.dropdown_values.restored_successfully'),
+									{
+										classname: 'bg-success text-light',
+										delay: TOAST_DEFAULT_DELAY,
+									},
+								);
+								this.selectedCountry = null;
+								this.loadCountries();
+							},
+							() => {
+								this.loading = false;
+							},
+							() => {
+								this.loading = false;
+							},
+						);
+				},
+				() => {},
+			);
+	}
+	createNewCity(): void {
+		if (this.selectedCountry) {
+			this.dropdownValuesPopupService
+				.openCreatePopup(this.translate.instant('settings.dropdown_values.add'), [
+					{
+						inputName: 'name',
+						inputValue: '',
+					},
+				])
+				.result.then(
+					(result: any) => {
+						this.loading = true;
+						let observable;
+						if (this.isUniversity) {
+							observable = this.universitiesService.createUniversity(
+								result.name,
+								this.type,
+								0,
+								this.selectedCountry?._id || '',
+							);
+						} else {
+							observable = this.countriesAndCitiesService.createCity(
+								result.name,
+								this.type,
+								0,
+								this.selectedCountry?._id || '',
+							);
+						}
+						observable.subscribe(
+							() => {
+								this.toastService.show(
+									this.translate.instant('settings.dropdown_values.created_successfully'),
+									{
+										classname: 'bg-success text-light',
+										delay: TOAST_DEFAULT_DELAY,
+									},
+								);
+								this.loading = false;
+								this.loadCountyCities();
+							},
+							() => {
+								this.loading = false;
+							},
+							() => {
+								this.loading = false;
+							},
+						);
+					},
+					() => {},
+				);
+		}
+	}
+	onEditCity(item: any): void {
+		this.dropdownValuesPopupService
+			.openCreatePopup(this.translate.instant('settings.dropdown_values.update'), [
+				{
+					inputName: 'name',
+					inputValue: item[this.type],
+				},
+			])
+			.result.then(
+				(result: any) => {
+					this.loading = true;
+					let observable;
+					if (this.isUniversity) {
+						observable = this.universitiesService.updateUniversity(
+							item._id,
+							result.name,
+							this.type,
+							item.order,
+							this.selectedCountry?._id || '',
+						);
+					} else {
+						observable = this.countriesAndCitiesService.updateCity(
+							item._id,
+							result.name,
+							this.type,
+							item.order,
+						);
+					}
+
+					observable.subscribe(
+						() => {
+							this.toastService.show(
+								this.translate.instant('settings.dropdown_values.updated_successfully'),
+								{
+									classname: 'bg-success text-light',
+									delay: TOAST_DEFAULT_DELAY,
+								},
+							);
+							this.loading = false;
+							this.loadCountyCities();
+						},
+						() => {
+							this.loading = false;
+						},
+						() => {
+							this.loading = false;
+						},
+					);
+				},
+				() => {},
+			);
+	}
+
+	onDeleteCity(item: any): void {
+		this.dropdownValuesPopupService
+			.openDeleteConfirmation(
+				item[this.type + '_enabled'] ? this.translate.instant('Delete') : this.translate.instant('Restore'),
+				item[this.type + '_enabled']
+					? this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_delete')
+					: this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_restore'),
+			)
+			.result.then(
+				() => {
+					let observable;
+					if (this.isUniversity) {
+						observable = this.universitiesService.deleteUniversity(
+							item._id,
+							this.type,
+							!item[this.type + '_enabled'],
+						);
+					} else {
+						observable = this.countriesAndCitiesService.deleteCity(
+							item._id,
+							this.type,
+							!item[this.type + '_enabled'],
+						);
+					}
+					observable.subscribe(
+						() => {
+							this.toastService.show(
+								item[this.type + '_enabled']
+									? this.translate.instant('settings.dropdown_values.deleted_successfully')
+									: this.translate.instant('settings.dropdown_values.restored_successfully'),
+								{
+									classname: 'bg-success text-light',
+									delay: TOAST_DEFAULT_DELAY,
+								},
+							);
+							this.loadCountyCities();
+						},
+						() => {
+							this.loading = false;
+						},
+						() => {
+							this.loading = false;
+						},
+					);
+				},
+				() => {},
+			);
+	}
+}

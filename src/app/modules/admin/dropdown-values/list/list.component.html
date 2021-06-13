@@ -1,0 +1,92 @@
+<div class="w-100 h-100 bg-white">
+	<div class="page-head">
+		<h2 class="fs-20 text-capitalize mb-2 mb-md-0">
+			{{ title | translate }}
+		</h2>
+		<div class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center">
+			<hyr-search-bar
+				class="mr-1"
+				(formSubmitted)="submitSearch($event)"
+				[filter]="selectedFilter"
+			></hyr-search-bar>
+			<hyr-button
+				type="button"
+				classes="btn-primary"
+				label="settings.dropdown_values.create_new"
+				(click)="createNew()"
+				*ngIf="canCreate"
+			>
+			</hyr-button>
+		</div>
+	</div>
+
+	<div class="px-4 py-3 border-bottom border-top" *ngIf="showLettersFilter">
+		<hyr-letters-selector (letterSelected)="letterSelected($event)"></hyr-letters-selector>
+	</div>
+	<div class="p-4" *ngIf="list && list.docs && list.docs.length">
+		<div class="d-flex flex-wrap align-items-start row" *ngIf="!isDragAndDrop">
+			<div class="col-4 md-col-6" *ngFor="let item of list.docs; index as i">
+				<hyr-list-card
+					[label]="item[type] || item.name"
+					[id]="item._id"
+					(delete)="onDelete(item)"
+					(edit)="onEdit(item)"
+					[canDelete]="canDelete"
+					[canEdit]="item[type + '_enabled'] && canUpdate"
+					[deleted]="!item[type + '_enabled']"
+				></hyr-list-card>
+			</div>
+		</div>
+		<div class="row justify-content-between" *ngIf="isDragAndDrop">
+			<div class="col-6">
+				<div
+					class="flex-column align-items-start row dnd-list"
+					[dndDropzone]
+					[dndHorizontal]="false"
+					dndEffectAllowed="move"
+					(dndDrop)="onDrop($event, list.docs)"
+				>
+					<div dndPlaceholderRef class="list-dnd-placeholder bg-body w-100"></div>
+					<div
+						class="d-flex align-items-center w-100"
+						*ngFor="let item of list.docs; index as i"
+						dndEffectAllowed="move"
+						[dndDraggable]="item"
+						(dndMoved)="onDragged(item, list.docs, 'move')"
+						(dndCanceled)="onDragged(item, list.docs, 'none')"
+					>
+						<span>{{ i + 1 }}</span>
+						<span class="material-icons mx-1 cursor-move"> drag_indicator </span>
+						<hyr-list-card
+							[label]="item[type]"
+							[id]="item._id"
+							(delete)="onDelete(item)"
+							(edit)="onEdit(item)"
+							[canDelete]="canDelete"
+							[canEdit]="item[type + '_enabled'] && canUpdate"
+							[deleted]="!item[type + '_enabled']"
+							class="d-flex flex-grow-1"
+						></hyr-list-card>
+					</div>
+				</div>
+			</div>
+			<div class="col-3 drag-tip d-flex flex-column justify-content-center align-items-center">
+				<div class="w-100 d-flex justify-content-center align-items-center">
+					<span class="material-icons p-2 bg-white cursor-move"> drag_indicator </span>
+				</div>
+				<span class="text-headings">
+					{{ 'settings.dropdown_values.drag_tip' | translate }}
+				</span>
+			</div>
+		</div>
+		<hyr-pagination
+			*ngIf="list.docs && list.totalDocs"
+			(valueChange)="changePage($event)"
+			[page]="pagination.page"
+			[collectionSize]="pagination.collectionSize"
+			[pageSize]="pagination.pageSize"
+			class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
+			[maxSize]="5"
+		></hyr-pagination>
+	</div>
+</div>

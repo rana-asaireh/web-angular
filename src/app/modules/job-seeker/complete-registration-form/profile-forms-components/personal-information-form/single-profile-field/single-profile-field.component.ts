@@ -1,0 +1,219 @@
+import {
+	ChangeDetectorRef,
+	Component,
+	EventEmitter,
+	Input,
+	OnChanges,
+	OnInit,
+	Output,
+	SimpleChanges,
+} from '@angular/core';
+import { SingleProfileFieldService } from './single-profile-field.service';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { FormGroup } from '@angular/forms';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { GendersService } from '../../../../../admin/dropdown-values/genders/genders.service';
+import { Gender } from '@shared/models/genders.model';
+import { MaritalStatusesService } from '../../../../../admin/dropdown-values/marital-status/marital-statuses.service';
+import { CountriesAndCitiesService } from '../../../../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
+import { VisaStatusesService } from '../../../../../admin/dropdown-values/visa-status/visa-statuses.service';
+import { generateDateObject } from '@shared/utilities/dates';
+import { CompleteRegistrationFormService } from '../../../services/complete-registration-form.service';
+import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
+
+@Component({
+	selector: 'hyr-single-profile-field',
+	templateUrl: './single-profile-field.component.html',
+	styleUrls: ['./single-profile-field.component.scss'],
+})
+export class SingleProfileFieldComponent implements OnInit, OnChanges {
+	gendersList: Gender[] = [];
+	@Input() field: any;
+	@Input() sectionFormData: any;
+	@Input() formGroup: FormGroup = new FormGroup({});
+	@Output() countryChanged = new EventEmitter<any>();
+	@Input() selectedCountryId = '';
+	fieldName = '';
+	inputSchema: InputBase = {
+		value: '',
+		controlType: '',
+		key: '',
+		label: '',
+		placeholder: '',
+		validation: {},
+		type: '',
+		options: [],
+		config: {
+			isDisabled: false,
+		},
+	};
+
+	constructor(
+		private singleRegistrationFieldService: SingleProfileFieldService,
+		private inputsGenerator: InputsGeneratorService,
+		private gendersService: GendersService,
+		private maritalStatusesService: MaritalStatusesService,
+		private countriesAndCitiesService: CountriesAndCitiesService,
+		private visaStatusesService: VisaStatusesService,
+		private ref: ChangeDetectorRef,
+		private completeRegistrationFormService: CompleteRegistrationFormService,
+	) {}
+
+	ngOnInit(): void {}
+
+	ngOnChanges(changes: SimpleChanges): void {
+		Promise.resolve().then(() => {
+			// update cities when change selected country
+			if (changes?.selectedCountryId?.currentValue && this.fieldName === 'current_city_of_residence') {
+				// reset cities
+				this.getCitiesList(changes?.selectedCountryId?.previousValue);
+
+				if (changes?.selectedCountryId?.previousValue) {
+					this.formGroup.controls[this.fieldName].patchValue([]);
+				}
+			}
+
+			if (changes?.field?.currentValue.name) {
+				this.fieldName = changes.field.currentValue.name;
+				this.inputSchema = this.singleRegistrationFieldService.generateInputFieldSchema(this.fieldName);
+				this.formGroup.addControl(this.fieldName, this.inputsGenerator.generateFormControl(this.inputSchema));
+
+				// filling dropdowns dynamically
+				if (changes.field.currentValue.name === 'current_country_of_residence') {
+					this.getCountriesList();
+				} else if (changes.field.currentValue.name === 'marital_status') {
+					this.getMaritalStatuses();
+				} else if (changes.field.currentValue.name === 'gender') {
+					this.getGendersList();
+				} else if (changes.field.currentValue.name === 'nationality') {
+					this.getCountriesList();
+				} else if (changes.field.currentValue.name === 'visa_status') {
+					this.getVisaStatusesList();
+				} else if (changes.field.currentValue.name === 'email') {
+					this.inputSchema.config = { isReadOnly: true };
+				}
+			}
+
+			// filling form data
+			if (changes?.sectionFormData?.currentValue) {
+				if (this.formGroup.controls[this.fieldName]) {
+					this.ref.detectChanges();
+					if (this.getFieldValue(this.fieldName)) {
+						if (this.inputSchema.type === 'dropdown' && this.getFieldValue(this.fieldName)?._id) {
+							this.inputSchema.options?.push({
+								id: this.inputSchema?.options.length,
+								key: this.getFieldValue(this.fieldName)?._id,
+								value: this.getFieldValue(this.fieldName)?.job_seeker,
+							});
+
+							if (changes.field.currentValue.name === 'current_country_of_residence') {
+								this.dropDownChanged({
+									input: { key: 'current_country_of_residence' },
+									id: this.getFieldValue(this.fieldName)?._id,
+								});
+							}
+
+							this.formGroup.controls[this.fieldName].patchValue(this.getFieldValue(this.fieldName)._id);
+						} else if (this.inputSchema.type === 'date') {
+							this.formGroup.controls[this.fieldName].patchValue(
+								generateDateObject(this.getFieldValue(this.fieldName)),
+							);
+						} else {
+							this.formGroup.controls[this.fieldName].patchValue(this.getFieldValue(this.fieldName));
+						}
+					}
+				}
+			}
+		});
+	}
+
+	getCountriesList(searchQuery: any = ''): void {
+		this.countriesAndCitiesService
+			.getCountriesList({ name: searchQuery.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+			.subscribe((data: any) => {
+				this.fillDropDownOptions(data.docs);
+			});
+	}
+
+	fillDropDownOptions(list: any): void {
+		this.completeRegistrationFormService.fillDropDownOption(list).then((arrayList: any) => {
+			this.inputSchema.options = arrayList;
+		});
+	}
+
+	getCitiesList(searchQuery: any = ''): void {
+		if (this.selectedCountryId) {
+			this.countriesAndCitiesService
+				.getCitiesList(
+					this.selectedCountryId,
+					{ name: searchQuery.term },
+					DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+				)
+				.subscribe((data: any) => {
+					this.fillDropDownOptions(data.docs);
+				});
+		}
+	}
+
+	getGendersList(): void {
+		this.gendersService.getGendersList({}, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER).subscribe((data: any) => {
+			this.gendersList = data.docs;
+			this.fillDropDownOptions(this.gendersList);
+		});
+	}
+
+	getVisaStatusesList(): void {
+		this.visaStatusesService
+			.getVisaStatusesList({}, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+			.subscribe((data: any) => {
+				this.fillDropDownOptions(data.docs);
+			});
+	}
+
+	getMaritalStatuses(): void {
+		this.maritalStatusesService
+			.getMaritalStatusesList({}, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+			.subscribe((data: any) => {
+				this.fillDropDownOptions(data.docs);
+			});
+	}
+
+	dropDownSearch(event: any): void {
+		if (event.input.key === 'current_country_of_residence' || event.input.key === 'nationality') {
+			this.getCountriesList(event.data);
+		} else if (event.input.key === 'current_city_of_residence') {
+			this.getCitiesList(event.data);
+		}
+	}
+
+	// update cities list on country change
+	dropDownChanged(event: any): void {
+		if (event.input.key === 'current_country_of_residence') {
+			this.countryChanged.emit(event.id);
+		}
+	}
+
+	// on list cleared  reset the search items list
+	dropDownCleared(event: any): void {
+		switch (event.input.key) {
+			case 'current_country_of_residence':
+				this.getCountriesList();
+				break;
+			case 'current_city_of_residence':
+				this.getCitiesList();
+				break;
+			case 'nationality':
+				this.getCountriesList();
+				break;
+		}
+	}
+
+	getFieldValue(fieldName: string): any {
+		const fieldData = this.sectionFormData.filter((field: any) => field.name === fieldName);
+
+		if (fieldData) {
+			return fieldData[0]?.value;
+		}
+		return '';
+	}
+}

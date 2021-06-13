@@ -1,28 +1,50 @@
+import { registerLocaleData } from '@angular/common';
+import { HttpClient, HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
+import ar from '@angular/common/locales/ar';
+import en from '@angular/common/locales/en';
+import { APP_INITIALIZER, NgModule } from '@angular/core';
+import { ReactiveFormsModule } from '@angular/forms';
 import { BrowserModule } from '@angular/platform-browser';
-import { NgModule } from '@angular/core';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { SharedModule } from './shared/shared.module';
-import { ReactiveFormsModule } from '@angular/forms';
-import { AdminModule } from './modules/admin/admin.module';
 import { LayoutModule } from './layout/layout.module';
-import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
-import { HttpClient, HttpClientModule } from '@angular/common/http';
-import { TranslateHttpLoader } from '@ngx-translate/http-loader';
-import { CreateTranslateLoader } from './shared/services/create-translate-loader.service';
+import { AuthInterceptor } from '@shared/interceptors/auth.interceptor';
+import { AppConfigService } from '@shared/services/app-config.service';
+import { CreateTranslateLoader } from '@shared/services/create-translate-loader.service';
+import { SharedModule } from '@shared/shared.module';
+import { LoadingBarHttpClientModule } from '@ngx-loading-bar/http-client';
+import { LoadingBarRouterModule } from '@ngx-loading-bar/router';
+import { LOADING_BAR_CONFIG } from '@ngx-loading-bar/core';
+import { ErrorsInterceptor } from '@shared/interceptors/errors.interceptor';
+
+registerLocaleData(ar);
+registerLocaleData(en);
+
+// load theme on app launch
+export function appInit(appConfigService: AppConfigService): any {
+	return () => appConfigService.loadTheme();
+}
+const interceptors = [
+	{ provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true },
+	{ provide: HTTP_INTERCEPTORS, useClass: ErrorsInterceptor, multi: true },
+];
 
 @NgModule({
 	declarations: [AppComponent],
 	imports: [
-		HttpClientModule,
-		BrowserModule,
+		BrowserModule.withServerTransition({ appId: 'serverApp' }),
+		BrowserAnimationsModule,
 		NgbModule,
+		HttpClientModule,
 		ReactiveFormsModule,
-		AdminModule,
 		AppRoutingModule,
 		LayoutModule,
 		SharedModule,
+		LoadingBarHttpClientModule,
+		LoadingBarRouterModule,
 		TranslateModule.forRoot({
 			loader: {
 				provide: TranslateLoader,
@@ -32,12 +54,19 @@ import { CreateTranslateLoader } from './shared/services/create-translate-loader
 			defaultLanguage: 'en',
 		}),
 	],
-	providers: [],
+	providers: [
+		AppConfigService,
+		{
+			provide: APP_INITIALIZER,
+			useFactory: appInit,
+			multi: true,
+			deps: [AppConfigService],
+		},
+		{ provide: LOADING_BAR_CONFIG, useValue: { latencyThreshold: 100 } },
+		...interceptors,
+	],
 	bootstrap: [AppComponent],
 })
 export class AppModule {
-	constructor() {
-
-	}
-
+	constructor() {}
 }

@@ -1,0 +1,38 @@
+<div class="text-headings bg-white fs-14">
+	<div class="page-head fs-14 p-3">
+		{{ 'talent_acquisition.feeds' | translate }}
+	</div>
+
+	<div class="p-3 scroll custom-scroll-bar">
+		<div
+			class="pb-3 border-bottom d-flex flex-column"
+			[ngClass]="isLast ? 'mb-1' : 'mb-3'"
+			*ngFor="let feed of feeds; last as isLast"
+		>
+			<span class="text-capitalize font-weight-bold">
+				{{ feed.comment.by && feed.comment.by.first_name + ' ' + feed.comment.by.last_name }}
+			</span>
+			<span class="fs-13 opacity-2">{{ feed.comment.at | date: 'd MMM, y h:mm a' }}</span>
+			<span class="font-italic opacity-4">"{{ feed.comment.comment }}"</span>
+			<div>
+				<span class="mr-1">{{ 'talent_acquisition.at_stage' | translate }}:</span>
+				<span class="font-weight-bold">{{ feed.stage }}</span>
+			</div>
+		</div>
+	</div>
+
+	<div class="px-3 pb-3">
+		<form (ngSubmit)="onSubmit()" [formGroup]="formGroup">
+			<div class="font-weight-bold">
+				{{ 'talent_acquisition.add_new_notes' | translate }}
+			</div>
+			<hyr-form-input [input]="notesTextArea" [form]="formGroup"></hyr-form-input>
+			<hyr-button
+				[disabled]="!formGroup.valid"
+				classes="btn-primary fs-14 py-2 px-3 mt-3 mb-2"
+				label="talent_acquisition.post"
+			>
+			</hyr-button>
+		</form>
+	</div>
+</div>

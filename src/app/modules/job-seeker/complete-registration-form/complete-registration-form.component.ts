@@ -1,0 +1,113 @@
+import { Component, OnInit } from '@angular/core';
+import { FormGroup } from '@angular/forms';
+import { CompleteRegistrationFormService } from './services/complete-registration-form.service';
+import { Step } from '@shared/models/wizard-step.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { Router } from '@angular/router';
+import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
+import { HighestEducation } from '@shared/models/profile.model';
+import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
+
+@Component({
+	selector: 'hyr-complete-registration-form',
+	templateUrl: './complete-registration-form.component.html',
+	styleUrls: ['./complete-registration-form.component.scss'],
+})
+export class CompleteRegistrationFormComponent implements OnInit {
+	formGroup: FormGroup = new FormGroup({});
+	numberOfSteps = 0;
+	stepSections = [] as any;
+	wizardSteps: Step[] = [];
+	activeStep = 0;
+	sectionFormData: any;
+	selectedHighestEducation!: HighestEducation;
+	fields = [{ first_name: '' }, { last_name: '' }, { birth_date: '' }];
+	constructor(
+		private completeRegistrationFormService: CompleteRegistrationFormService,
+		private localStorageService: LocalStorageService,
+		private currentUserService: CurrentUserService,
+		private router: Router,
+	) {}
+
+	ngOnInit(): void {
+		this.activeStep = this.currentUserService.getCompleteRegistrationStep();
+		// activate next step to already completed one
+		this.getFormValues();
+	}
+
+	getFormValues(): any {
+		this.completeRegistrationFormService.getFormValues(this.activeStep).subscribe(data => {
+			if (!this.numberOfSteps) {
+				this.numberOfSteps = data.sectionSchema.numberOfSteps;
+				this.wizardGenerator(this.numberOfSteps);
+				this.activeStep = this.currentUserService.getCompleteRegistrationStep();
+				this.activateStep({ index: this.currentUserService.getCompleteRegistrationStep() });
+			}
+			this.stepSections = data.sectionSchema.sections;
+			this.sectionFormData = data.stepSectionsValues;
+		});
+	}
+
+	// generate top wizard based on schema
+	wizardGenerator(stepsNumber: number): void {
+		for (let i = 0; i < stepsNumber; i++) {
+			this.wizardSteps.push({ isDisabled: true, isActive: i === 0 });
+		}
+	}
+
+	activateStep(event: any): void {
+		for (let i = 0; i < this.numberOfSteps; i++) {
+			if (i <= event.index) {
+				if (i === event.index) {
+					this.activeStep = i;
+				}
+				this.wizardSteps[i].isActive = true;
+			} else {
+				this.wizardSteps[i].isActive = false;
+			}
+		}
+
+		this.getFormValues();
+	}
+
+	back(): void {
+		this.activateStep({
+			index: --this.activeStep,
+		});
+	}
+
+	onSubmit(): void {
+		this.formGroup.markAllAsTouched();
+		scrollToFirstInvalidControl();
+		this.completeRegistrationFormService
+			.update(
+				this.completeRegistrationFormService.generatePayload(
+					this.stepSections,
+					this.formGroup,
+					this.activeStep,
+				),
+			)
+			.subscribe(() => {
+				const userData = this.currentUserService.getUserData();
+				userData.user.complete_step = userData.user.complete_step + 1;
+
+				if (this.activeStep + 1 !== this.numberOfSteps) {
+					this.activateStep({ index: ++this.activeStep });
+					this.currentUserService.setUserData(userData, true);
+				} else {
+					userData.user.completed = true;
+
+					if (this.localStorageService.getLocalStorageItem('userData')) {
+						this.currentUserService.setUserData(userData, true);
+					} else {
+						this.currentUserService.setUserData(userData, false);
+					}
+					this.router.navigate(['/job-seeker/profile']);
+				}
+			});
+	}
+
+	updateSelectedHighestEducation(selectedHighestEducation: any): void {
+		this.selectedHighestEducation = selectedHighestEducation;
+	}
+}

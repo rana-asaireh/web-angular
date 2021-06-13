@@ -1,18 +1,39 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { InputBase } from './input-base';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormGroup } from '@angular/forms';
 
 @Component({
 	selector: 'hyr-form-input',
 	templateUrl: './form-input.component.html',
 	styleUrls: ['./form-input.component.scss'],
 })
-export class FormInputComponent implements OnInit {
+export class FormInputComponent implements OnInit, OnChanges {
 	@Input() input: InputBase<any>;
-	@Input() form: FormGroup = new FormGroup({
-		input: new FormControl(''),
-	});
-	@Output() updated = new EventEmitter<any>();
+	@Input() form: FormGroup = new FormGroup({});
+	@Input() datepickerDisabled = false;
+	@Output() textBoxUpdated = new EventEmitter<any>();
+	@Output() checkboxUpdated = new EventEmitter<any>();
+	@Output() radioUpdated = new EventEmitter<any>();
+	@Output() dateUpdated = new EventEmitter<any>();
+	@Output() dropdownChanged = new EventEmitter<any>();
+	@Output() dropdownOpened = new EventEmitter<any>();
+	@Output() dropdownCleared = new EventEmitter<any>();
+	@Output() dropdownRemove = new EventEmitter<any>();
+	@Output() dropDownSearch = new EventEmitter<any>();
+	@Output() dropdownScrolledToEnd = new EventEmitter<any>();
+	@Output() dropdownScrolled = new EventEmitter<any>();
+	@Output() increment = new EventEmitter<any>();
+	@Output() decrement = new EventEmitter<any>();
+	@Output() fileUpdated = new EventEmitter<any>();
+	@Output() phoneInputUpdate = new EventEmitter<any>();
+	@Output() fileRemoved = new EventEmitter<any>();
+	@Output() datepickerUpdated = new EventEmitter<any>();
+	@Output() timePickerUpdated = new EventEmitter<any>();
+	@Input() controlName: any;
+	@Input() fGroupName = '';
+
+	// for tags dropdown menu
+	@Input() tagsList: any[] = [];
 
 	constructor() {
 		this.input = {
@@ -20,6 +41,7 @@ export class FormInputComponent implements OnInit {
 			controlType: '',
 			key: '',
 			label: '',
+			placeholder: '',
 			validation: {},
 			type: '',
 			options: [],
@@ -31,13 +53,62 @@ export class FormInputComponent implements OnInit {
 		if (this.input.key) {
 			return this.form.controls[this.input.key].valid;
 		}
-
 		return false;
 	}
 
-	inputUpdated(event: any): void {
-		this.updated.emit(event);
+	textBoxInputUpdated(event: any): void {
+		this.textBoxUpdated.emit(event);
+	}
+
+	// dropdownOpened(event: any): void {
+	// 	console.log(event);
+	// }
+
+	checkboxInputUpdated(event: any): void {
+		this.checkboxUpdated.emit(event);
+	}
+
+	radioInputUpdated(event: any): void {
+		this.radioUpdated.emit(event);
+	}
+
+	dateInputUpdated(event: any): void {
+		this.dateUpdated.emit(event);
+	}
+
+	counterInputIncremented(): void {
+		this.increment.emit();
+	}
+
+	counterInputDecremented(): void {
+		this.decrement.emit();
+	}
+
+	fileInputUpdated(event: any): void {
+		this.fileUpdated.emit(event);
+	}
+
+	phoneInputUpdated(event: any): void {
+		this.phoneInputUpdate.emit(event);
+	}
+
+	onSearchDropDown(event: any): void {
+		this.dropDownSearch.emit(event);
+	}
+
+	datepickerInputUpdated(event: any): void {
+		this.datepickerUpdated.emit(event);
+	}
+
+	timePickerInputUpdated(event: any): void {
+		this.timePickerUpdated.emit(event);
 	}
 
 	ngOnInit(): void {}
+
+	ngOnChanges(): void {}
+
+	get field(): any {
+		return this.form.get(this.input.key);
+	}
 }

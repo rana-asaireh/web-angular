@@ -2,6 +2,7 @@
 {
 	"compileOnSave": false,
 	"compilerOptions": {
+		"suppressImplicitAnyIndexErrors": true,
 		"baseUrl": "./",
 		"outDir": "./dist/out-tsc",
 		"forceConsistentCasingInFileNames": true,
@@ -16,11 +17,18 @@
 		"importHelpers": true,
 		"target": "es2015",
 		"module": "es2020",
-		"lib": ["es2018", "dom"]
+		"lib": ["es2018", "dom"],
+		"noUnusedLocals": true /* Report errors on unused locals. */,
+		"noUnusedParameters": true /* Report errors on unused parameters. */,
+		"paths": {
+			"@shared/*": ["src/app/shared/*"]
+		}
 	},
 	"angularCompilerOptions": {
+		"suppressImplicitAnyIndexErrors": true,
 		"strictInjectionParameters": true,
 		"strictInputAccessModifiers": true,
-		"strictTemplates": true
+		"strictTemplates": true,
+		"types": ["node", "jest"]
 	}
 }

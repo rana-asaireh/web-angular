@@ -1,0 +1,209 @@
+import {
+	AfterViewInit,
+	Component,
+	EventEmitter,
+	Input,
+	OnChanges,
+	OnInit,
+	Output,
+	SimpleChanges,
+	ViewChild,
+} from '@angular/core';
+import { FormControl, FormGroup, NgForm, Validators } from '@angular/forms';
+import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
+import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { Level, OrgStructure, Unit } from '@shared/models/org-structure';
+import { FullNamePipe } from '@shared/pipes/full-name.pipe';
+
+@Component({
+	selector: 'hyr-org-unit-submit-form',
+	templateUrl: './org-unit-submit-form.component.html',
+	styleUrls: ['./org-unit-submit-form.component.scss'],
+})
+export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChanges {
+	@Input() unit: Unit | null = null;
+	@Input() organization: OrgStructure | null = null;
+	@Input() parentUintList: any | null = null;
+	@Input() hiringManagersList: any | null = null;
+	@Input() adminsList: any | null = null;
+
+	@Output() formSubmitted = new EventEmitter();
+	@Output() formCreated = new EventEmitter<NgForm | null>();
+	@Output() levelChanged = new EventEmitter<any>();
+
+	@ViewChild('f') formReference: NgForm | null = null;
+
+	inputNames: string[] = [];
+
+	form: FormGroup = new FormGroup({});
+
+	unitName: InputBase<string> = new TextBox({
+		key: 'name',
+		label: 'settings.org_structure.unit.name',
+		validation: { required: true },
+		config: {
+			classes: 'w-100',
+		},
+	});
+	level: InputBase<string> = new Dropdown({
+		key: 'level',
+		label: 'settings.org_structure.unit.levels',
+		validation: { required: true },
+		config: {
+			classes: 'w-100',
+		},
+	});
+	parent: InputBase<string> = new Dropdown({
+		key: 'parent',
+		label: 'settings.org_structure.unit.parent',
+		validation: { required: true },
+		config: {
+			classes: 'w-100',
+			isSearchable: true,
+		},
+	});
+	hiringManagers: InputBase<string[]> = new Dropdown({
+		key: 'hiringManagers',
+		label: 'settings.org_structure.unit.hiring_manager',
+		subLabel: 'settings.org_structure.unit.you_can_select_multiple',
+		config: {
+			classes: 'w-100',
+			multiple: true,
+			isSearchable: true,
+		},
+	});
+	approvers: Dropdown<string[]> = new Dropdown({
+		key: 'approvers',
+		label: 'settings.org_structure.unit.approvers',
+		subLabel: 'settings.org_structure.unit.you_can_select_multiple',
+		config: {
+			classes: 'w-100',
+			multiple: true,
+			isSearchable: true,
+		},
+	});
+	selectedLevel: Level | undefined;
+
+	constructor(private inputsGeneratorService: InputsGeneratorService, private fullNamePipe: FullNamePipe) {}
+
+	ngOnInit(): void {
+		this.form = this.inputsGeneratorService.generateFormGroup([
+			this.unitName,
+			this.level,
+			this.parent,
+			this.hiringManagers,
+			this.approvers,
+		]);
+	}
+
+	mapOrgToDropOptions(
+		orgList: OrgStructure[],
+	): {
+		id: number;
+		key: string;
+		value: string;
+	}[] {
+		return orgList.map((org, index) => {
+			return {
+				id: index,
+				key: org._id,
+				value: org.name,
+			};
+		});
+	}
+	mapUnitsToDropOptions(
+		unitList: any[],
+	): {
+		id: number;
+		key: string;
+		value: string;
+	}[] {
+		return unitList.map((unit, index) => {
+			return {
+				id: index,
+				key: unit._id,
+				value: unit.name,
+			};
+		});
+	}
+	mapHiringMangersToDropOptions(
+		hiringMangers: any[],
+	): {
+		id: number;
+		key: string;
+		value: string;
+	}[] {
+		return hiringMangers.map((hiringManger, index) => {
+			return {
+				id: index,
+				key: hiringManger._id,
+				value: this.fullNamePipe.transform(hiringManger),
+			};
+		});
+	}
+
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.organization?.currentValue) {
+			this.level.options = this.organization?.levels.map((level, $index) => {
+				return {
+					key: level._id,
+					value: level.name,
+					id: $index,
+				};
+			});
+		}
+		if (changes.unit?.currentValue) {
+			this.form.patchValue({
+				name: this.unit?.name,
+				level: this.unit?.level,
+				parent: this.unit?.parent,
+				hiringManagers: this.unit?.hiring_managers,
+				approvers: this.unit?.approvers,
+			});
+			if (this.level?.config) {
+				this.level.config.isReadOnly = true;
+			}
+			this.onLevelChanged({ id: this.unit?.level });
+		}
+		if (changes.parentUintList && this.parentUintList?.length) {
+			this.parent.options = this.mapUnitsToDropOptions(this.parentUintList);
+			const selectedParent = this.parent.options.find(parent => parent.key === this.form.controls.parent.value);
+			if (!selectedParent) {
+				this.form.controls.parent.setValue(null);
+			}
+		}
+		if (changes.hiringManagersList && this.hiringManagersList?.docs?.length) {
+			this.hiringManagers.options = this.mapHiringMangersToDropOptions(this.hiringManagersList.docs);
+		}
+		if (changes.adminsList && this.adminsList?.docs?.length) {
+			this.approvers.options = this.mapHiringMangersToDropOptions([...this.adminsList.docs]);
+		}
+	}
+
+	ngAfterViewInit(): void {
+		this.formCreated.emit(this.formReference);
+	}
+
+	onSubmit(): void {
+		this.form.markAsTouched();
+		if (this.form.valid) {
+			this.formSubmitted.emit(this.form.value);
+		}
+	}
+	onLevelChanged(event: any): void {
+		this.selectedLevel = this.organization?.levels.find(org => {
+			return org._id === event.id;
+		});
+		if (this.isSelectedLevelTheTopOne()) {
+			this.form.removeControl('parent');
+		} else {
+			this.form.addControl('parent', new FormControl('', Validators.required));
+		}
+		this.levelChanged.emit(event);
+	}
+	isSelectedLevelTheTopOne(): boolean {
+		return this.selectedLevel?.order === 1;
+	}
+}

@@ -2,15 +2,25 @@
 	<input
 		class="form-control"
 		[formControlName]="input['key']"
-		[(ngModel)]="dateModel"
-		[placeholder]="input['label'] | translate"
-		[minDate]="input.validation?.min"
-		[maxDate]="input.validation?.max"
+		[(ngModel)]="this.input.value || dateModel"
+		[placeholder]="input['placeholder'] || input['label'] | translate"
+		[minDate]="input.validation?.min ? input.validation?.min : { year: 1940, month: 1, day: 1 }"
+		[maxDate]="input.validation?.max ? input.validation?.max : { year: 2040, month: 1, day: 1 }"
+		[ngClass]="input.config?.classes"
 		ngbDatepicker
+		readonly
+		(dateSelect)="onDateSelected($event)"
 		#date="ngbDatepicker"
 		aria-label="datepicker"
 	/>
 	<div class="input-group-append">
-		<button class="btn btn-outline-secondary calendar" (click)="date.toggle()" type="button"></button>
+		<button
+			class="btn btn-outline-primary calendar py-0 px-2 d-flex align-items-center"
+			(click)="date.toggle()"
+			type="button"
+			[disabled]="disabled"
+		>
+			<span class="material-icons"> date_range </span>
+		</button>
 	</div>
 </div>

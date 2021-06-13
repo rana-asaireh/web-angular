@@ -7,9 +7,12 @@ import { CurrentUserService } from '../../services/current-user/current-user.ser
 	styleUrls: ['./header.component.scss'],
 })
 export class HeaderComponent implements OnInit {
-	isNavbarCollapsed = false;
+	isNavbarCollapsed = true;
+	isAuthenticated = false;
 
-	constructor(private currentUser: CurrentUserService) {}
+	constructor(private currentUserService: CurrentUserService) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.isAuthenticated = this.currentUserService.isCurrentUserLoggedIn();
+	}
 }

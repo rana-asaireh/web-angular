@@ -1,0 +1,252 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { apiPaths } from '@shared/api-paths';
+import { JobPost, JobPostGETModel } from '@shared/models/job-post.model';
+import { Level } from '@shared/models/org-structure';
+import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
+import { removeSpaces } from '@shared/utilities/string';
+import { Observable } from 'rxjs';
+
+@Injectable({
+	providedIn: 'root',
+})
+export class JobPostSubmitService {
+	canEditHiringManagers = false;
+	canEditApprovers = false;
+	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {
+		this.canEditHiringManagers = this.currentUserService.isSuperAdmin();
+		this.canEditApprovers = this.currentUserService.isSuperAdmin();
+	}
+
+	getJobPost(id: string): Observable<JobPostGETModel> {
+		return this.http.get<JobPostGETModel>(apiPaths.admin.jobPosting.getItem.replace('{job_post_id}', id));
+	}
+
+	getLevelControlName(prefix: string, level: SalaryScaleLevel | Level): string {
+		return prefix + removeSpaces(level?.name) + level?.order;
+	}
+
+	fromFormModelToAPIModel(
+		formData: any,
+		levelsApprovers: any[],
+		hiringManagers: any[],
+		basicDetailsOnly?: boolean,
+	): JobPost {
+		if (basicDetailsOnly) {
+			return {
+				basic_details: {
+					org_structure_units: Object.values(formData.orgStructureLevels).filter(value => value) as string[],
+					title: formData.title,
+					org_structure: formData.orgStructure,
+					recruiters: formData.recruiters,
+					approvers: levelsApprovers,
+					budgeted: !!formData.budgeted,
+					number_of_vacancies: formData.numberOfVacancies,
+					hiring_managers: hiringManagers,
+				},
+			};
+		}
+		return {
+			basic_details: {
+				org_structure_units: Object.values(formData.orgStructureLevels).filter(value => value) as string[],
+				title: formData.title,
+				org_structure: formData.orgStructure,
+				recruiters: formData.recruiters,
+				approvers: levelsApprovers,
+				budgeted: !!formData.budgeted,
+				number_of_vacancies: formData.numberOfVacancies,
+				hiring_managers: hiringManagers,
+			},
+			extra_details: {
+				job_type: formData.jobType,
+				job_country: formData.countryOfTheJob,
+				job_city: formData.cityOfTheJob,
+				sector: formData.sector,
+				functional_area: formData.functionalArea,
+				minimum_education: formData.minimumEducation,
+				experience_level: formData.experienceLevel,
+				benefits: Object.keys(formData.benefitsFormGroup || {}).filter(key => formData.benefitsFormGroup[key]),
+				start_date: yearMonthDay(formData.jobStartDate),
+				expiry_date: yearMonthDay(formData.jobExpiryDate),
+				years_of_experience_from: formData.yearsOfExperienceFrom,
+				years_of_experience_to: formData.yearsOfExperienceTo,
+				expected_monthly_salary_from: formData.expectedMonthlySalaryFrom,
+				expected_monthly_salary_to: formData.expectedMonthlySalaryTo,
+				internal_hiring: !!formData.internalHiring,
+				job_description: formData.jobDescription,
+				job_requirements: formData.jobRequirements,
+				joining_date: formData.joiningDate ? yearMonthDay(formData.joiningDate) : '',
+				immediately: !!formData.immediately,
+				salary_scale_units: formData.salaryScaleLevels
+					? Object.values(formData.salaryScaleLevels).filter(levelUnit => levelUnit)
+					: [],
+			},
+			preferable: {
+				skills: formData.skills,
+				languages: formData.languagesKnown,
+				nationalities: formData.nationalities,
+				visa_status: formData.visaStatus,
+				driving_license: !!formData.drivingLicense,
+				country: formData.country,
+				gender: formData.gender,
+				marital_status: formData.martialStatus,
+			},
+			selection_criteria: {
+				applicant_location: !!formData.criteriaApplicantLocation,
+				age: !!formData.criteriaAge,
+				applicant_city: !!formData.criteriaApplicantCity,
+				years_of_experience: !!formData.criteriaYearOfExperience,
+				applicant_nationality: !!formData.criteriaApplicantNationality,
+				experience_level: !!formData.criteriaExperienceLevel,
+				gender: !!formData.criteriaGender,
+				language: !!formData.criteriaLanguage,
+			},
+			visible_to_jobseeker: formData.visibleToJobseeker,
+		} as JobPost;
+	}
+
+	fromAPIModelToFormModel(jobPost: JobPostGETModel): any {
+		// create level units from group
+		const orgStructureLevels = {};
+		jobPost.basic_details.org_structure_units.forEach(unit => {
+			orgStructureLevels[this.getLevelControlName('orgStructureLevels', unit.level)] = unit._id;
+		});
+		// create approvers form groups values
+		const approversFormGroup = {};
+		jobPost.basic_details.approvers.forEach(approver => {
+			const approverUnit = jobPost.basic_details.org_structure_units.find(unit => unit._id === approver.unit_id);
+			const unitApprovers =
+				approversFormGroup[
+					this.getLevelControlName('orgStructureLevelApprovers', approverUnit?.level as Level)
+				] || [];
+			if (approver.admins[0]?._id) {
+				unitApprovers.push(approver.admins[0]._id);
+			}
+			approversFormGroup[
+				this.getLevelControlName('orgStructureLevelApprovers', approverUnit?.level as Level)
+			] = unitApprovers;
+		});
+
+		// create hiring managers form groups values
+		const hiringManagersFormGroup = {};
+		jobPost.basic_details.hiring_managers.forEach(hiringManager => {
+			const hiringManagerUnit = jobPost.basic_details.org_structure_units.find(
+				unit => unit._id === hiringManager.unit_id,
+			);
+			const unitHiringManagers =
+				hiringManagersFormGroup[
+					this.getLevelControlName('orgStructureLevelHiringManagers', hiringManagerUnit?.level as Level)
+				] || [];
+			hiringManager.admins.forEach(admin => {
+				unitHiringManagers.push(admin._id);
+			});
+			hiringManagersFormGroup[
+				this.getLevelControlName('orgStructureLevelHiringManagers', hiringManagerUnit?.level as Level)
+			] = unitHiringManagers;
+		});
+
+		// create salaryScaleLevels form group
+		const salaryScaleLevels = {};
+		if (jobPost.extra_details?.salary_scale_units) {
+			jobPost.extra_details.salary_scale_units.forEach((unit: any) => {
+				salaryScaleLevels[this.getLevelControlName('salaryScaleLevels', unit.level)] = unit._id;
+			});
+		}
+
+		const extraDetails = jobPost.extra_details
+			? {
+					jobType: jobPost.extra_details.job_type?._id,
+					jobTypeItem: jobPost.extra_details.job_type,
+					countryOfTheJob: jobPost.extra_details.job_country?._id,
+					countryOfTheJobItem: jobPost.extra_details.job_country,
+					cityOfTheJob: jobPost.extra_details.job_city?._id,
+					cityOfTheJobItem: jobPost.extra_details.job_city,
+					sector: jobPost.extra_details.sector?._id,
+					sectorItem: jobPost.extra_details.sector,
+					functionalArea: jobPost.extra_details.functional_area?._id,
+					functionalAreaItem: jobPost.extra_details.functional_area?._id,
+					minimumEducation: jobPost.extra_details.minimum_education?._id,
+					minimumEducationItem: jobPost.extra_details.minimum_education,
+					experienceLevel: jobPost.extra_details.experience_level?._id,
+					experienceLevelItem: jobPost.extra_details.experience_level,
+					benefitsFormGroup: jobPost.extra_details.benefits?.reduce((acc: any, benefit: any) => {
+						acc[benefit._id] = true;
+						return acc;
+					}, {}),
+					jobStartDate: generateDateObject(jobPost.extra_details.start_date),
+					jobExpiryDate: generateDateObject(jobPost.extra_details.expiry_date),
+					yearsOfExperienceFrom: jobPost.extra_details.years_of_experience_from,
+					yearsOfExperienceTo: jobPost.extra_details.years_of_experience_to,
+					expectedMonthlySalaryFrom: jobPost.extra_details.expected_monthly_salary_from,
+					expectedMonthlySalaryTo: jobPost.extra_details.expected_monthly_salary_to,
+					internalHiring: jobPost.extra_details.internal_hiring,
+					jobDescription: jobPost.extra_details.job_description,
+					jobRequirements: jobPost.extra_details.job_requirements,
+					joiningDate: generateDateObject(jobPost.extra_details.joining_date),
+					immediately: jobPost.extra_details.immediately,
+					salaryScaleLevels,
+			  }
+			: null;
+		const preferable = jobPost.preferable
+			? {
+					skills: jobPost.preferable.skills?.map((unit: any) => unit._id),
+					skillsItem: jobPost.preferable.skills,
+					languagesKnown: jobPost.preferable.languages?.map((unit: any) => unit._id),
+					languagesKnownItem: jobPost.preferable.languages,
+					nationalities: jobPost.preferable.nationalities?.map((unit: any) => unit._id),
+					nationalitiesItem: jobPost.preferable.nationalities,
+					visaStatus: jobPost.preferable.visa_status?._id,
+					visaStatusItem: jobPost.preferable.visa_status,
+					drivingLicense: jobPost.preferable.driving_license,
+					country: jobPost.preferable.country?._id,
+					countryItem: jobPost.preferable.country,
+					gender: jobPost.preferable.gender?._id,
+					genderItem: jobPost.preferable.gender,
+					martialStatus: jobPost.preferable.marital_status?._id,
+					martialStatusItem: jobPost.preferable.marital_status,
+			  }
+			: null;
+		const selectionCriteria = jobPost.selection_criteria
+			? {
+					criteriaApplicantLocation: !!jobPost.selection_criteria.applicant_location,
+					criteriaAge: !!jobPost.selection_criteria.age,
+					criteriaApplicantCity: !!jobPost.selection_criteria.applicant_city,
+					criteriaYearOfExperience: !!jobPost.selection_criteria.years_of_experience,
+					criteriaApplicantNationality: !!jobPost.selection_criteria.applicant_nationality,
+					criteriaExperienceLevel: !!jobPost.selection_criteria.experience_level,
+					criteriaGender: !!jobPost.selection_criteria.gender,
+					criteriaLanguage: !!jobPost.selection_criteria.language,
+			  }
+			: null;
+
+		const jobPostFormModel = {
+			// basic_details
+			orgStructureLevels,
+			orgStructureLevelsItem: jobPost.basic_details.org_structure_units,
+			title: jobPost.basic_details.title,
+			orgStructure: jobPost.basic_details.org_structure._id,
+			recruiters: jobPost.basic_details.recruiters?.map((unit: any) => unit._id),
+			recruitersItem: jobPost.basic_details.recruiters,
+			levelsApprovers: jobPost.basic_details.approvers?.map((unit: any) => unit._id),
+			orgStructureLevelApprovers: approversFormGroup,
+			orgStructureLevelHiringManagers: hiringManagersFormGroup,
+			levelsApproversItem: jobPost.basic_details.approvers,
+			budgeted: jobPost.basic_details.budgeted,
+			numberOfVacancies: jobPost.basic_details.number_of_vacancies,
+			hiringManagers: jobPost.basic_details.hiring_managers?.map((unit: any) => unit._id),
+			hiringManagersItem: jobPost.basic_details.hiring_managers,
+			// extra_details
+			...extraDetails,
+			// preferable
+			...preferable,
+			// selection_criteria
+			...selectionCriteria,
+			// visible_to_jobseeker
+			visibleToJobseeker: jobPost.visible_to_jobseeker,
+		};
+
+		return jobPostFormModel;
+	}
+}

@@ -1,0 +1,92 @@
+<div class="bg-white h-100" *ngIf="organizationList">
+	<!-- <div
+		*ngIf="!organizationList.docs.length && !searchFilter.query"
+		class="d-flex flex-column align-items-center justify-content-center h-100 text-capitalize"
+	>
+		<div class="fs-24 mb-5 font-weight-bold text-headings">
+			{{ 'settings.org_structure.select_type_of_org' | translate }}
+		</div>
+		<div class="d-flex flex-column flex-md-row mt-5 main-actions">
+			<hyr-box-card
+				link="./create"
+				fontIcon="icomoon-project-base"
+				label="settings.org_structure.project_based_structure"
+				classes="d-flex justify-content-center"
+			></hyr-box-card>
+		</div>
+	</div> -->
+	<div class="h-100 d-flex flex-column">
+		<div class="page-head">
+			<h2 class="fs-20 text-headings mb-2 mb-md-0">
+				{{ 'settings.org_structure.project_based_structure' | translate }}
+			</h2>
+			<div class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center">
+				<hyr-search-bar
+					class="mr-1"
+					[isLoading]="false"
+					(formSubmitted)="submitSearch($event)"
+					[filter]="searchFilter.filter"
+				></hyr-search-bar>
+				<hyr-button
+					classes="btn-primary mt-2 mt-md-0"
+					routerLink="./create"
+					label="settings.org_structure.create_new_org_structure"
+					*ngIf="canCreate"
+				>
+				</hyr-button>
+			</div>
+		</div>
+
+		<hyr-alert *ngIf="alertMessage" [alertType]="alertType" [message]="alertMessage"></hyr-alert>
+		<hyr-no-results-found [noResultsFound]="noResultsFound"></hyr-no-results-found>
+
+		<div class="row no-gutters p-4">
+			<div
+				class="col-12 d-flex flex-column py-4"
+				[ngClass]="[index ? 'border-top' : '']"
+				*ngFor="let orgItem of organizationList.docs; let index = index"
+			>
+				<h5 class="w-100">{{ orgItem.name }}</h5>
+				<div class="row justify-content-between">
+					<div class="col-md-9">
+						<hyr-arrow-stepper class="w-100" [steps]="orgItem.levels"></hyr-arrow-stepper>
+					</div>
+					<div class="d-flex flex-row col-md-3 justify-content-md-end mt-3 mt-md-0">
+						<div class="mx-1" *ngIf="canUpdateUnit && !orgItem.deleted">
+							<hyr-button
+								icon="create"
+								(clicked)="onEdit(orgItem._id)"
+								classes="w-100 fs-12 px-2 light-shadow text-primary primary-border"
+							>
+							</hyr-button>
+						</div>
+						<div class="mx-1" *ngIf="canDelete && !orgItem.deleted">
+							<hyr-button
+								icon="delete"
+								(clicked)="deleteModal(orgItem)"
+								classes="w-100 fs-12 px-2 light-shadow text-danger primary-border"
+							>
+							</hyr-button>
+						</div>
+						<div class="mx-1" *ngIf="!orgItem.deleted && canPreview">
+							<hyr-button
+								font="icomoon-org-view"
+								classes="w-100 fs-14 px-1 light-shadow text-primary"
+								[routerLink]="'/admin/org-structure/preview/' + orgItem._id"
+							>
+							</hyr-button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<hyr-pagination
+			class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
+			(valueChange)="changePage($event)"
+			[page]="pagination.page"
+			[collectionSize]="pagination.collectionSize"
+			[pageSize]="pagination.pageSize"
+			[maxSize]="5"
+		></hyr-pagination>
+	</div>
+</div>

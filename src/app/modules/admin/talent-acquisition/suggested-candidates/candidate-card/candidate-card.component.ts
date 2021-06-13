@@ -1,0 +1,70 @@
+import { WorkExperience } from '@shared/models/work-experience.model';
+import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
+import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
+import { JobSeeker } from '@shared/models/applicant';
+import { FilesService } from '@shared/services/files.service';
+import { DomSanitizer } from '@angular/platform-browser';
+import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants';
+
+@Component({
+	selector: 'hyr-candidate-card',
+	templateUrl: './candidate-card.component.html',
+	styleUrls: ['./candidate-card.component.scss'],
+})
+export class CandidateCardComponent implements OnInit {
+	@Input() profile!: JobSeeker;
+	applicantObject!: any;
+	@Input() currency!: string;
+	@Input() hideStatus = false;
+	@Output() tagsAdded = new EventEmitter<any>();
+	@Output() removedFromFolder = new EventEmitter<any>();
+	currentExperience: WorkExperience | undefined;
+	DEFAULT_USER_LOGO_CLASS = DEFAULT_USER_LOGO_CLASS;
+	selectApplicant = new Checkbox({
+		key: 'selectApplicant',
+		label: '',
+		value: false,
+		config: {
+			hideTopLabel: true,
+			classes: 'text-headings fs-14',
+		},
+	});
+	actions = [
+		'rate_applicant',
+		'add_to_folder',
+		'show_profile',
+		'show_applicant_cv',
+		'add_tag',
+		'profile_video',
+		'show_applicant_history',
+		'apply_applicant',
+	];
+	profileImage!: any;
+	constructor(private filesService: FilesService, private sanitizer: DomSanitizer) {}
+
+	ngOnInit(): void {
+		this.currentExperience =
+			this.profile?.work_experiences.find((item: any) => item.default) ??
+			this.profile?.work_experiences.find((item: any) => item.currently_working);
+		this.getProfileImage();
+		this.applicantObject = this.generateApplicantObject(this.profile);
+		if (this.profile.current_folder) {
+			this.actions.push('remove_from_folder');
+		}
+	}
+
+	generateApplicantObject(profile: JobSeeker): any {
+		return {
+			_id: profile?._id,
+			jobseeker: profile,
+		};
+	}
+	getProfileImage(): void {
+		if (this.profile?.profile_picture) {
+			this.filesService.getFile(this.profile?.profile_picture).subscribe(res => {
+				const objectURL = URL.createObjectURL(res);
+				this.profileImage = this.sanitizer.bypassSecurityTrustUrl(objectURL);
+			});
+		}
+	}
+}

@@ -1,0 +1,27 @@
+<div class="h-100 dark-shadow bg-white w-100 d-flex flex-column text-capitalize">
+	<header class="page-head">
+		{{ 'settings.org_structure.preview' | translate }}
+	</header>
+	<div class="pg-orgchart d-flex justify-content-center">
+		<div class="org-chart">
+			<ul class="list-unstyled">
+				<li class="parent-node px-4 py-2">
+					<hyr-chart-unit
+						[node]="node"
+						(deleteNode)="openDeleteUnit($event)"
+						(updateNode)="openEditUnit($event)"
+					></hyr-chart-unit>
+				</li>
+			</ul>
+		</div>
+	</div>
+	<div class="ml-3 mb-3 d-flex justify-content-center">
+		<hyr-button
+			type="button"
+			[classes]="'btn btn-primary text-capitalize p-2'"
+			label="settings.org_structure.edit_org"
+			routerLink="/admin/org-structure/units/{{ this.orgId }}"
+		>
+		</hyr-button>
+	</div>
+</div>

@@ -1,0 +1,62 @@
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import { FormGroup } from '@angular/forms';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { JobPostField } from '@shared/models/job-post.model';
+import { JobPostFieldService } from './job-post-field.service';
+
+@Component({
+	selector: 'hyr-job-post-field',
+	templateUrl: './job-post-field.component.html',
+	styleUrls: ['./job-post-field.component.scss'],
+})
+export class JobPostFieldComponent implements OnInit, OnChanges {
+	@Input() formGroup: FormGroup = new FormGroup({});
+	@Input() field: JobPostField | null = null;
+	@Output() dropDownSearch = new EventEmitter();
+	@Output() dropdownChanged = new EventEmitter();
+	@Output() dropdownScrolledToEnd = new EventEmitter();
+	@Output() dropdownScrolled = new EventEmitter();
+	@Output() radioUpdated = new EventEmitter();
+	@Output() textBoxUpdated = new EventEmitter();
+	@Output() checkboxUpdated = new EventEmitter();
+	inputSchema: InputBase = {
+		value: '',
+		controlType: '',
+		key: '',
+		label: '',
+		placeholder: '',
+		validation: {},
+		type: '',
+		options: [],
+		config: {},
+	};
+	inputSchemas: InputBase[] = [];
+	constructor(
+		public jobPostFieldService: JobPostFieldService,
+		private inputsGeneratorService: InputsGeneratorService,
+	) {}
+
+	ngOnInit(): void {}
+
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.field?.currentValue) {
+			// here we have two fields related such as date from / to
+			if (this.field?.children) {
+				this.field?.children.forEach((fieldKey: JobPostField, index: number) => {
+					this.inputSchemas.push(this.jobPostFieldService.generateInputFieldSchema(fieldKey));
+					this.formGroup.addControl(
+						fieldKey.key || '',
+						this.inputsGeneratorService.generateFormControl(this.inputSchemas[index]),
+					);
+				});
+			} else if (this.field) {
+				this.inputSchema = this.jobPostFieldService.generateInputFieldSchema(this.field);
+				this.formGroup.addControl(
+					this.field?.key || '',
+					this.inputsGeneratorService.generateFormControl(this.inputSchema),
+				);
+			}
+		}
+	}
+}

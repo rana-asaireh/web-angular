@@ -1,31 +1,134 @@
 import { NgModule } from '@angular/core';
-import { Routes, RouterModule } from '@angular/router';
-import { PageNotFoundLayoutComponent } from './layout/page-not-found-layout/page-not-found-layout.component';
-import { AdminRoutingModule } from './modules/admin/admin-routing.module';
-import { UnauthenticatedLayoutComponent } from './layout/unauthenticated-layout/unauthenticated-layout.component';
-import { AdminLayoutComponent } from './layout/admin-layout/admin-layout.component';
+import { RouterModule, Routes } from '@angular/router';
 import { AuthenticatedGuard } from './guards/authenticated.guard';
+import { AdminLayoutComponent } from './layout/admin-layout/admin-layout.component';
+import { PageNotFoundLayoutComponent } from './layout/page-not-found-layout/page-not-found-layout.component';
+import { UnauthenticatedLayoutComponent } from './layout/unauthenticated-layout/unauthenticated-layout.component';
+import { AdminRoutingModule } from './modules/admin/admin-routing.module';
+import { JobSeekerLayoutComponent } from './layout/job-seeker-layout/job-seeker-layout.component';
+import { IsAdminGuard } from './modules/admin/guards/isAdmin.guard';
+import { IsJobSeekerGuard } from './modules/job-seeker/guards/is-job-seeker.guard';
+import { AgencyLayoutComponent } from './layout/agency-layout/agency-layout.component';
+import { IsAgencyGuard } from './modules/agency/guards/isAgency.guard';
+import { DefaultPathGuard } from './guards/default-path.guard';
+import { PublicPagesLayoutComponent } from './layout/public-pages-layout/public-pages-layout.component';
 
 const routes: Routes = [
 	{
 		path: 'auth',
 		component: UnauthenticatedLayoutComponent,
-		children: [
-			{ path: '', loadChildren: () => import('./modules/auth/auth.module').then(m => m.AuthModule) }
-			],
+		children: [{ path: '', loadChildren: () => import('./modules/auth/auth.module').then(m => m.AuthModule) }],
 	},
 	{
 		path: 'admin',
 		component: AdminLayoutComponent,
-		canActivate: [AuthenticatedGuard],
-		children: [{ path: '', loadChildren: () => import('./modules/admin/admin.module').then(m => m.AdminModule) }],
+		canActivate: [AuthenticatedGuard, IsAdminGuard],
+		children: [
+			{
+				path: 'users',
+				loadChildren: () => import('./modules/admin/users/users.module').then(m => m.UsersModule),
+			},
+			{
+				path: 'roles',
+				loadChildren: () => import('./modules/admin/roles/roles.module').then(m => m.RolesModule),
+			},
+			{
+				path: 'dropdown-values',
+				loadChildren: () =>
+					import('./modules/admin/dropdown-values/dropdown-values.module').then(m => m.DropdownValuesModule),
+			},
+			{
+				path: 'settings',
+				loadChildren: () => import('./modules/admin/settings/settings.module').then(m => m.SettingsModule),
+			},
+			{
+				path: 'org-structure',
+				loadChildren: () =>
+					import('./modules/admin/org-structure/org-structure.module').then(m => m.OrgStructureModule),
+			},
+			{
+				path: 'evaluation-form',
+				loadChildren: () =>
+					import('./modules/admin/evaluation-form/evaluation-form.module').then(m => m.EvaluationFormModule),
+			},
+			{
+				path: 'offer-settings',
+				loadChildren: () =>
+					import('./modules/admin/offer-settings/offer-settings.module').then(m => m.OfferSettingsModule),
+			},
+			{
+				path: 'email-templates',
+				loadChildren: () =>
+					import('./modules/admin/email-templates/email-templates.module').then(m => m.EmailTemplatesModule),
+			},
+			{
+				path: 'stages-builder',
+				loadChildren: () =>
+					import('./modules/admin/stages-builder/stages-builder.module').then(m => m.StagesBuilderModule),
+			},
+			{
+				path: 'man-power-plan',
+				loadChildren: () =>
+					import('./modules/admin/man-power-plan/man-power-plan.module').then(m => m.ManPowerPlanModule),
+			},
+			{
+				path: 'talent-acquisition',
+				loadChildren: () =>
+					import('./modules/admin/talent-acquisition/talent-acquisition.module').then(
+						m => m.TalentAcquisitionModule,
+					),
+			},
+			{
+				path: 'dictionary',
+				loadChildren: () =>
+					import('./modules/admin/dictionary/dictionary.module').then(m => m.DictionaryModule),
+			},
+			{
+				path: 'agency',
+				loadChildren: () => import('./modules/agency/agency.module').then(m => m.AgencyModule),
+			},
+		],
 	},
-	{ path: '', redirectTo: '/admin', pathMatch: 'full' },
+	{
+		path: 'job-seeker',
+		component: JobSeekerLayoutComponent,
+		canActivate: [AuthenticatedGuard, IsJobSeekerGuard],
+		children: [
+			{
+				path: '',
+				loadChildren: () => import('./modules/job-seeker/job-seeker.module').then(m => m.JobSeekerModule),
+			},
+		],
+	},
+	{
+		path: 'agency',
+		component: AgencyLayoutComponent,
+		canActivate: [AuthenticatedGuard, IsAgencyGuard],
+		children: [
+			{ path: '', loadChildren: () => import('./modules/agency/agency.module').then(m => m.AgencyModule) },
+		],
+	},
+	{
+		path: 'jobs',
+		component: PublicPagesLayoutComponent,
+		children: [
+			{
+				path: '',
+				loadChildren: () => import('./modules/public-pages/public-pages.module').then(m => m.PublicPagesModule),
+			},
+		],
+	},
+	{ path: '', canActivate: [DefaultPathGuard], children: [], pathMatch: 'full' },
 	{ path: '**', component: PageNotFoundLayoutComponent },
 ];
 
 @NgModule({
-	imports: [AdminRoutingModule, RouterModule.forRoot(routes)],
+	imports: [
+		AdminRoutingModule,
+		RouterModule.forRoot(routes, {
+			initialNavigation: 'enabled',
+		}),
+	],
 	exports: [RouterModule],
 })
 export class AppRoutingModule {}

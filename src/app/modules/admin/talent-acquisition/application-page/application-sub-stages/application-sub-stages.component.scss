@@ -1,0 +1,23 @@
+@import 'src/app/styles/variables.scss';
+.nav-item {
+	display: flex;
+	align-items: center;
+	&:last-child {
+		.separator {
+			display: none;
+		}
+	}
+
+	.nav-link {
+		color: $headings-color;
+		opacity: 60%;
+		text-transform: capitalize;
+		font-weight: bold;
+		&.active,
+		&:focus,
+		&:hover {
+			opacity: 100%;
+			color: $black !important;
+		}
+	}
+}

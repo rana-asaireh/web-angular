@@ -1,3 +1,5 @@
+import { Pagination } from './models/pagination.model';
+
 // constants example
 export const USER_STATUS = {
 	ACTIVE: 'ACTIVE',
@@ -7,4 +9,364 @@ export const USER_STATUS = {
 export const ADMIN_ROLES = {
 	ADMINS_LIST: 'admins_list',
 	ADMINS_UPDATE: 'admins_update',
+	ADMINS_CREATE: 'admins_create',
+	ADMINS_DELETE: 'admins_delete',
+	ROLES_LIST: 'roles_list',
+	ROLES_DELETE: 'roles_delete',
+	ROLES_CREATE: 'roles_create',
+	ROLES_UPDATE: 'roles_update',
+	SUPER_ADMIN: 'super_admin',
+	ORG_STRUCTURE_LIST: 'orgStructures_list',
+	ORG_STRUCTURE_GET: 'orgStructures_get',
+	ORG_STRUCTURE_CREATE: 'orgStructures_create',
+	ORG_STRUCTURE_UPDATE: 'orgStructures_update',
+	ORG_STRUCTURE_DELETE: 'orgStructures_delete',
+	EVALUATION_FORM_LIST: 'evaluationForms_list',
+	EVALUATION_FORM_CREATE: 'evaluationForms_create',
+	EVALUATION_FORM_UPDATE: 'evaluationForms_update',
+	EVALUATION_FORM_DELETE: 'evaluationForms_delete',
+	OFFER_LETTER_LIST: 'offerLetter_list',
+	INTERNAL_BENCHMARK_LIST: 'internalBenchmark_list',
+	INTERNAL_BENCHMARK_DELETE: 'internalBenchmark_delete',
+	INTERNAL_BENCHMARK_IMPORT: 'internalBenchmark_import',
+	OFFER_LETTER_CREATE: 'offerLetter_create',
+	OFFER_LETTER_UPDATE: 'offerLetter_update',
+	OFFER_LETTER_DELETE: 'offerLetter_delete',
+	OFFER_REQUISITION_CREATE: 'offerRequisition_create',
+	// ORG_STRUCTURES_UNIT_LIST: 'orgStructureUnits_list',
+	// ORG_STRUCTURES_UNIT_GET: 'orgStructureUnits_get',
+	// ORG_STRUCTURES_UNIT_UPDATE: 'orgStructureUnits_update',
+	// ORG_STRUCTURES_UNIT_DELETE: 'orgStructureUnits_delete',
+	SALARY_SCALE_LEVEL_LIST: 'salaryScaleLevels_list',
+	SALARY_SCALE_LEVEL_UPDATE: 'salaryScaleLevel_upsert',
+	EMAIL_TEMPLATES_LIST: 'emailTemplates_list',
+	EMAIL_TEMPLATES_UPDATE: 'emailTemplates_update',
+	JOB_APPLICATION_LIST: 'jobApplication_list',
+	SECTORS_DELETE: 'sectors_delete',
+	SECTORS_UPDATE: 'sectors_update',
+	SECTORS_CREATE: 'sectors_create',
+	BENEFITS_DELETE: 'benefits_delete',
+	BENEFITS_UPDATE: 'benefits_update',
+	BENEFITS_CREATE: 'benefits_create',
+	EDUCATIONAL_LEVELS_DELETE: 'educationalLevels_delete',
+	EDUCATIONAL_LEVELS_UPDATE: 'educationalLevels_update',
+	EDUCATIONAL_LEVELS_CREATE: 'educationalLevels_create',
+	EXPERIENCE_LEVELS_DELETE: 'experienceLevels_delete',
+	EXPERIENCE_LEVELS_UPDATE: 'experienceLevels_update',
+	EXPERIENCE_LEVELS_CREATE: 'experienceLevels_create',
+	FUNCTIONAL_AREAS_DELETE: 'functionalAreas_delete',
+	FUNCTIONAL_AREAS_UPDATE: 'functionalAreas_update',
+	FUNCTIONAL_AREAS_CREATE: 'functionalAreas_create',
+	COUNTRIES_DELETE: 'countries_delete',
+	COUNTRIES_UPDATE: 'countries_update',
+	COUNTRIES_CREATE: 'countries_create',
+	CITIES_DELETE: 'cities_delete',
+	CITIES_UPDATE: 'cities_update',
+	CITIES_CREATE: 'cities_create',
+	UNIVERSITIES_DELETE: 'universities_delete',
+	UNIVERSITIES_UPDATE: 'universities_update',
+	UNIVERSITIES_CREATE: 'universities_create',
+	DEPARTMENTS_DELETE: 'departments_delete',
+	DEPARTMENTS_UPDATE: 'departments_update',
+	DEPARTMENTS_CREATE: 'departments_create',
+	JOB_TYPES_DELETE: 'jobTypes_delete',
+	JOB_TYPES_UPDATE: 'jobTypes_update',
+	JOB_TYPES_CREATE: 'jobTypes_create',
+	LANGUAGES_DELETE: 'languages_delete',
+	LANGUAGES_UPDATE: 'languages_update',
+	LANGUAGES_CREATE: 'languages_create',
+	GENDER_DELETE: 'gender_delete',
+	GENDER_UPDATE: 'gender_update',
+	GENDER_CREATE: 'gender_create',
+	SKILLS_DELETE: 'skills_delete',
+	SKILLS_UPDATE: 'skills_update',
+	SKILLS_CREATE: 'skills_create',
+	MARITAL_DELETE: 'maritalStatuses_delete',
+	MARITAL_UPDATE: 'maritalStatuses_update',
+	MARITAL_CREATE: 'maritalStatuses_create',
+	VISA_STATUSES_DELETE: 'visaStatuses_delete',
+	VISA_STATUSES_UPDATE: 'visaStatuses_update',
+	VISA_STATUSES_CREATE: 'visaStatuses_create',
+	STUDY_MAJORS_DELETE: 'studyMajors_delete',
+	STUDY_MAJORS_UPDATE: 'studyMajors_update',
+	STUDY_MAJORS_CREATE: 'studyMajors_create',
+	THEME_SETTINGS_LIST: 'themeSettings_list',
+	THEME_SETTINGS_UPDATE: 'themeSettings_create_update',
+	FOLDERS_LIST: 'folders_list',
+	FOLDERS_CREATE: 'folders_create',
+	FOLDERS_UPDATE: 'folders_update',
+	FOLDERS_DELETE: 'folders_delete',
+	SALARY_RANGE_LIST: 'salaryRange_list',
+	SALARY_RANGE_CREATE: 'salaryRange_create',
+	SALARY_RANGE_UPDATE: 'salaryRange_update',
+	SALARY_RANGE_DELETE: 'salaryRange_delete',
+	SALARY_SCALE_UNITS_LIST: 'salaryScaleUnits_list',
+	SALARY_SCALE_UNITS_CREATE: 'salaryScaleUnits_create',
+	SALARY_SCALE_UNITS_UPDATE: 'salaryScaleUnits_update',
+	SALARY_SCALE_UNITS_DELETE: 'salaryScaleUnits_delete',
+	JOB_POST_LIST: 'jobPost_list',
+	JOB_POST_CREATE: 'jobPost_create',
+	JOB_POST_UPDATE: 'jobPost_update',
+	JOB_POST_DELETE: 'jobPost_delete',
+	PERMISSIONS_LIST: 'permissions_list',
+	JOB_APPLICATION_STAGES_CONTROL: 'jobApplication_stages_control',
+	CANDIDATE_SEARCH_LIST: 'candidateSearch_list',
+	SALARY_BENEFITS_LIST: 'jobBenefits_list',
+	SALARY_BENEFITS_CREATE: 'jobBenefits_create',
+	SALARY_BENEFITS_UPDATE: 'jobBenefits_update',
+	SALARY_BENEFITS_DELETE: 'jobBenefits_delete',
+	STAGE_BUILDER_CREATE: 'stageBuilder_create',
+	STAGE_BUILDER_UPDATE: 'stageBuilder_update',
+	STAGE_BUILDER_DELETE: 'stageBuilder_delete',
+	DICTIONARY_SYNC: 'dictionary_sync',
+	DICTIONARY_LIST: 'dictionary_list',
+	DICTIONARY_CREATE: 'dictionary_create',
+	DICTIONARY_UPDATE: 'dictionary_update',
+	DICTIONARY_DELETE: 'dictionary_delete',
+	AGENCY_CREATE: 'agency_create',
+	AGENCY_UPDATE: 'agency_update',
+	AGENCY_DELETE: 'agency_delete',
+	AGENCY_LIST: 'agency_list',
+};
+
+export function getPaginationInitials(): Pagination {
+	return {
+		page: 1,
+		pageSize: 4,
+		collectionSize: 1,
+		maxSize: 100,
+	};
+}
+
+export const PHONE_INPUT_INITIALS = {
+	separateDialCode: false,
+	preferredCountries: ['AE', 'AC'],
+	selectFirstCountry: false,
+	phoneValidation: true,
+	enableAutoCountrySelect: true,
+	enablePlaceholder: true,
+	searchCountryFlag: true,
+};
+
+export const COLORS = {
+	primary: '--primary',
+	secondary: '--secondary',
+	headings: '--headings',
+	bodyColor: '--body-color',
+};
+
+export const DEFAULT_USER_LOGO_CLASS = 'icomoon-stander';
+
+export const LANGUAGE = {
+	AR: 'ar',
+	EN: 'en',
+};
+
+export const DROPDOWN_VALUES_SECTIONS_ROUTES = {
+	JOB_SEEKER: 'job-seeker',
+	JOB_POST: 'job-post',
+};
+export const DROPDOWN_VALUES_SECTION_TYPES = {
+	JOB_SEEKER: 'job_seeker',
+	JOB_POST: 'job_post',
+	JOB_POST_ENABLED: 'job_post_enabled',
+	JOB_SEEKER_ENABLED: 'job_seeker_enabled',
+};
+export const USER_TYPES = {
+	ADMIN: 'Admin',
+	JOB_SEEKER: 'Jobseeker',
+	CANDIDATE: 'Candidate',
+	AGENCY: 'Agency',
+};
+export const GRADES = [4, 5, 7, 100];
+export const TOAST_DEFAULT_DELAY = 5000;
+export const REDIRECT_AFTER_TIME = 1000;
+
+// max file upload size in MB
+export const FILE_MAX_SIZE = 10;
+
+export enum OFFER_REQUISITION_TYPE {
+	ORGANIZATION = 'org',
+	FIXED = 'fixed',
+}
+
+export const FIXED_ROLES = {
+	hiring_manager: {
+		name: 'Hiring Manager',
+		permissions: [],
+		fixed: true,
+		key: 'hiring_manager',
+	},
+	recruiter: {
+		name: 'Recruiter',
+		permissions: [],
+		fixed: true,
+		key: 'recruiter',
+	},
+	interviewer: {
+		name: 'Interviewer',
+		permissions: [],
+		fixed: true,
+		key: 'interviewer',
+	},
+	super_admin: {
+		name: 'Super Admin',
+		permissions: [],
+		fixed: true,
+		key: 'super_admin',
+	},
+	approver: {
+		name: 'Approver',
+		permissions: [],
+		fixed: true,
+		key: 'approver',
+	},
+};
+
+export const FIXED_ROLES_KEYS = {
+	HIRING_MANAGER: 'hiring_manager',
+	RECRUITER: 'recruiter',
+	INTERVIEWER: 'interviewer',
+	SUPER_ADMIN: 'super_admin',
+	APPROVER: 'approver',
+};
+
+export const NOTICE_PERIODS = [
+	// hardcoded based on BE team request
+	{
+		id: 0,
+		key: '1 week',
+		value: '1 week',
+	},
+	{
+		id: 1,
+		key: '2 weeks',
+		value: '2 weeks',
+	},
+	{
+		id: 2,
+		key: '3 weeks',
+		value: '3 weeks',
+	},
+	{
+		id: 3,
+		key: '1 month',
+		value: '1 month',
+	},
+	{
+		id: 4,
+		key: '2 months',
+		value: '2 months',
+	},
+];
+
+export const APPLICATION_STAGES = {
+	APPLICATION: 'Applications',
+	APPLIED: 'Applied',
+	REVIEWED: 'Reviewed',
+	SHORTLISTED: 'Shortlisted',
+	SHARED: 'Shared',
+	INTERVIEW: 'Interview',
+	TEST: 'Test',
+	SELECTED: 'Selected',
+	UNDER: 'Under Offer',
+	HIRED: 'Hired',
+	ON: 'On Boarding',
+	UNSUCCESSFUL: 'Unsuccessful',
+	JUNK: 'Junk',
+};
+
+export const INTERVIEW_TIME_TYPE = {
+	FIXED: 'fixed',
+	CALENDER: 'calender',
+};
+
+export const INTERVIEW_CHANNEL = { ONLINE: 'Online', FACE_TO_FACE: 'Face to Face' };
+
+export const STAGE_ACTIONS = {
+	APPLIED: 'applied',
+	REVIEWED: 'reviewed',
+	SHORTLISTED: 'shortlisted',
+	SHARED: 'shared',
+	INTERVIEW: 'Interview',
+	TEST: 'test',
+	CHECKLIST_WITH_UPLOAD: 'checklist_with_upload',
+	OFFER_CYCLE: 'offer_cycle',
+	HIRED: 'hired',
+	MEDICAL_PROCESS_CHECKLIST: 'medical_process_checklist',
+	VISA_APPLICATION_PROCESS_CHECKLIST: 'visa_application_process_checklist',
+	UNSUCCESSFUL: 'unsuccessful',
+	JUNK: 'junk',
+	PROFILE_APPROVAL: 'profile_approval',
+	BOARDING_LIST: 'boarding_list',
+};
+
+export const STAGE_FIXED_NAMES = {
+	APPLIED: 'Applied',
+	REVIEWED: 'Reviewed',
+	SHARED: 'Shared',
+	INTERVIEW: 'Interview',
+	UNSUCCESSFUL: 'Unsuccessful',
+	JUNK: 'Junk',
+};
+
+export const DAYS_OF_WEEK = [
+	'others.sunday',
+	'others.monday',
+	'others.tuesday',
+	'others.wednesday',
+	'others.thursday',
+	'others.friday',
+	'others.saturday',
+];
+
+export const JOB_POST_ITEM_ACTIONS = {
+	CREATE_JOB: 'create_job',
+	REQUEST_JOB: 'request_job',
+	RE_REQUEST_JOB: 're_request_job',
+	DELETE_JOB: 'delete_job',
+	MODIFY_JOB: 'modify_job',
+	DETAILS: 'details',
+	PUT_ON_HOLD: 'put_on_hold',
+	CANCEL_JOB: 'cancel_job',
+	CLOSE_JOB: 'close_job',
+	RE_OPEN_JOB: 're_open_job',
+	PUBLISH_JOB: 'publish_job',
+	APPROVE_JOB: 'approve_job',
+	REJECT_JOB: 'reject_job',
+	SHARE_TO_AGENCY: 'share_to_agency',
+};
+
+export const SEARCH_BAR_FILTER_OPTIONS = [
+	{ id: 1, key: 'all', value: 'all' },
+	{ id: 2, key: 'active', value: 'active' },
+	{ id: 3, key: 'deleted', value: 'deleted' },
+];
+
+export const EVALUATION_FORM_VALUES = {
+	EXCELLENT: 100,
+	VERY_GOOD: 80,
+	GOOD: 60,
+	FAIR: 40,
+	POOR: 20,
+};
+
+export const INTERVIEW_DURATIONS_CUSTOM = 'custom';
+
+export const CHECKLIST_STATUS = {
+	PENDING: 'pending',
+	ACCEPTED: 'accepted',
+	REJECTED: 'rejected',
+};
+
+export const SALARY_BENEFITS_TYPES = {
+	FREE_TEXT: 'free_text',
+	PERCENTAGE: 'percentage',
+	AMOUNT: 'amount',
+};
+
+export const SALARY_BENEFITS_VALUES = {
+	PERCENTAGE: 1,
+	AMOUNT: 2,
+	FREE_TEXT: 3,
 };

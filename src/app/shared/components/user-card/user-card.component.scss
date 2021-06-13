@@ -7,13 +7,50 @@
 .user-role {
 	font-size: 14px;
 	line-height: 16px;
+	max-width: 110px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
 }
 .user-logo-container {
-	width: 48px;
-	height: 48px;
+	width: 45px;
+	height: 45px;
+	background-color: $body-bg;
 
 	img {
 		max-width: 100%;
 		max-height: 100%;
 	}
+}
+.list-container {
+	right: 20px;
+	top: -2px;
+	min-width: 250px;
+}
+.menu {
+	display: block;
+	position: relative;
+	cursor: pointer;
+}
+.menu-title {
+	display: block;
+	height: 100%;
+	padding: 12px 0 0;
+	min-height: 68px;
+	transition: 0.3s background-color;
+}
+.menu-dropdown > * {
+	overflow: hidden;
+	height: 30px;
+	white-space: nowrap;
+}
+
+.menu:not(:hover) > .menu-dropdown > * {
+	visibility: hidden;
+	height: 0;
+	padding-top: 0;
+	padding-bottom: 0;
+	margin: 0;
+	color: rgba(25, 25, 25, 0);
+	z-index: 99;
 }

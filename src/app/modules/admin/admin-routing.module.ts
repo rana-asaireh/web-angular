@@ -1,15 +1,7 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-import { UsersComponent } from './users/users.component';
-import UsersRoutes from './users/users-routes';
 
-const routes: Routes = [
-	{
-		path: 'users',
-		component: UsersComponent,
-		children: UsersRoutes,
-	},
-];
+const routes: Routes = [];
 
 @NgModule({
 	imports: [RouterModule.forChild(routes)],

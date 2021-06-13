@@ -1,0 +1,81 @@
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
+import { InputBase } from '../../input-base';
+import { FormGroup } from '@angular/forms';
+import { HttpClient } from '@angular/common/http';
+import { FilePickerComponent } from 'ngx-awesome-uploader';
+import { FileUploadAdapter } from './file-upload.adapter';
+import { FilePreviewModel } from '@shared/models/FilePreview.model';
+import { UploadService } from './file-upload.service';
+import { FILE_MAX_SIZE } from '@shared/constants';
+@Component({
+	selector: 'hyr-file-upload',
+	templateUrl: './file-upload.component.html',
+	styleUrls: ['./file-upload.component.scss'],
+})
+export class FileUploadComponent implements OnInit, OnChanges {
+	showDeleteIcon = false;
+	adapter = new FileUploadAdapter(this.httpClient);
+	@Input() input: InputBase<string>;
+	@Input() form: FormGroup = new FormGroup({});
+	@Output() inputUpdated = new EventEmitter<any>();
+	@Output() fileRemoved = new EventEmitter<any>();
+	@ViewChild('uploader', { static: true }) uploader: FilePickerComponent | undefined;
+	maxFileSize = FILE_MAX_SIZE;
+
+	constructor(public httpClient: HttpClient, private uploadService: UploadService) {
+		this.input = {
+			value: '',
+			controlType: '',
+			key: '',
+			label: '',
+			placeholder: '',
+			validation: {},
+			type: '',
+			options: [],
+			config: {},
+		};
+	}
+
+	ngOnInit(): void {}
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.input && changes.input.currentValue && changes.input.currentValue.value) {
+			this.uploadService.loadFile(this.input.value || '').subscribe(file => {
+				if (this.uploader) {
+					this.uploader.files = [
+						{
+							fileName: this.input.value || '',
+							file,
+							skipUpload: true,
+						},
+					] as FilePreviewModel[];
+				}
+			});
+		}
+	}
+
+	fileAdded(): void {
+		if (this.uploader) {
+			this.form?.controls[this.input?.key]?.setValue(this.uploader.files.map(file => file.fileName).join(','));
+		}
+	}
+
+	fileUploaded(data: any): void {
+		this.form?.controls[this.input?.key]?.setValue(data.uploadResponse.file_key);
+		this.inputUpdated.emit(data);
+	}
+	getFiles(): any {
+		return this.uploader?.files;
+	}
+
+	removeFiles(): void {
+		if (this.uploader) {
+			this.uploader.files = [];
+			this.form?.controls[this.input.key]?.setValue('');
+		}
+		this.form?.controls[this.input.key]?.markAsTouched();
+		this.fileRemoved.emit(this.input);
+	}
+	showUploadFileDialog(): void {
+		document.getElementById('dropzoneTemplate')?.click();
+	}
+}

@@ -1,0 +1,216 @@
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
+import { FormGroup } from '@angular/forms';
+import { CategoriesService } from '../select-category/categories.service';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { StandardEvaluationFormComponent } from '../../standard-evaluation/standard-evaluation-form/standard-evaluation-form.component';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TranslateService } from '@ngx-translate/core';
+import { ADMIN_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+
+@Component({
+	selector: 'hyr-submit-evaluation-form',
+	templateUrl: './submit-evaluation-form.component.html',
+	styleUrls: ['./submit-evaluation-form.component.scss'],
+})
+export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
+	formGroup: FormGroup = new FormGroup({});
+	@Output() formSubmitted = new EventEmitter<any>();
+	criteriaFormsList = { name: '', categories: [] as any };
+	@Input() action = 'create';
+	@Input() evaluationFormDetails = { name: '', categories: [] };
+	categoriesList = [];
+	criteriaNamesList: string[];
+	canCreate = false;
+	canUpdate = false;
+	canDelete = false;
+	atLeastOneCriteriaFormError = false;
+
+	constructor(
+		private categoriesService: CategoriesService,
+		public modalService: NgbModal,
+		private toastService: ToastService,
+		private translate: TranslateService,
+		private currentUserService: CurrentUserService,
+	) {
+		this.criteriaNamesList = [];
+	}
+
+	ngOnInit(): void {
+		this.getCategories();
+		this.initRoles();
+	}
+
+	ngOnChanges(): void {
+		// for update case
+		this.criteriaFormsList.categories = this.evaluationFormDetails.categories.map((criteriaForm: any) => {
+			return {
+				_id: this.removeSpaces(criteriaForm.name),
+				name: criteriaForm.name,
+			};
+		});
+	}
+
+	initRoles(): void {
+		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_CREATE);
+		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_UPDATE);
+		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_DELETE);
+	}
+
+	removeSpaces(name: string): string {
+		if (name) {
+			return name.replace(/ /g, '');
+		}
+		return '';
+	}
+
+	// add new category locally
+	addNewCategory(categoryName: string): void {
+		this.categoriesService.addNewCategory(this.categoriesList, categoryName).subscribe(
+			data => {
+				this.categoriesList = data;
+				// activate the new custom checkbox
+				document?.getElementById(this.removeSpaces(categoryName))?.click();
+			},
+			() => {},
+		);
+	}
+
+	// get categories list
+	getCategories(): void {
+		this.categoriesService.getCategories().subscribe(
+			data => {
+				this.categoriesList = data;
+			},
+			() => {},
+		);
+	}
+
+	get criteriaForms(): any {
+		return this.formGroup.get('criteriaForms') as FormGroup;
+	}
+
+	categoryClicked(event: any): void {
+		if (event.control.value) {
+			// add new criteria form to the list
+			this.criteriaFormsList.categories.push({
+				_id: this.removeSpaces(event.input.key),
+				name: event.input.label,
+			});
+		} else {
+			// todo:: show alert on remove category
+			// remove criteria form from the list
+			const index = this.criteriaFormsList.categories.findIndex((element: any) => {
+				return this.removeSpaces(element?.name) === this.removeSpaces(event.input.key);
+			});
+
+			this.criteriaFormsList.categories.splice(index, 1);
+			this.evaluationFormDetails.categories.splice(index, 1);
+			this.criteriaForms.removeControl(event.input.key);
+		}
+	}
+
+	generateEvaluationFormPayload(): any {
+		const criteriaListArray: any = [];
+		const criteriaItems = Object.entries(this.formGroup.value.criteriaForms);
+
+		for (const [key] of criteriaItems) {
+			criteriaListArray.push(this.formGroup.value.criteriaForms[key]);
+		}
+
+		let totalCount = 0;
+		criteriaListArray.map((criteriaForm: any) => {
+			totalCount = totalCount + Number(criteriaForm.totalCriteriaWeight);
+		});
+
+		if (totalCount === 100) {
+			return {
+				name: this.formGroup.value.evaluationName,
+				categories: criteriaListArray.map((criteriaForm: any) => {
+					return {
+						name: criteriaForm.name,
+						weight: criteriaForm.totalCriteriaWeight,
+						criteria: criteriaForm.criterias.map((item: any) => {
+							return {
+								display_name: item.name,
+								weight: item.weight,
+							};
+						}),
+					};
+				}),
+			};
+		}
+		return { msg: 'totalShouldBeEqual100' };
+	}
+
+	checkInnerWeightsCount(): boolean {
+		for (const [key] of Object.entries(this.formGroup.value.criteriaForms)) {
+			let totalInnerWeight = 0;
+			for (const criteria of this.formGroup.value.criteriaForms[key].criterias) {
+				totalInnerWeight += Number(criteria.weight);
+			}
+
+			if (totalInnerWeight !== 100) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	onSubmit(): void {
+		this.formGroup.markAllAsTouched();
+		scrollToFirstInvalidControl();
+		this.atLeastOneCriteriaFormError = !this.formGroup.controls.criteriaForms;
+
+		if (
+			this.formGroup.controls.criteriaForms &&
+			Object.keys(this.formGroup.controls.criteriaForms.value).length === 0
+		) {
+			this.atLeastOneCriteriaFormError = true;
+		}
+
+		if (this.formGroup.valid) {
+			if (!this.checkInnerWeightsCount()) {
+				this.toastService.show(
+					this.translate.instant('settings.evaluation_form.inner_weights_should_equal_100'),
+					{
+						classname: 'bg-danger text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
+				return;
+			} else if (this.generateEvaluationFormPayload().msg === 'totalShouldBeEqual100') {
+				this.toastService.show(
+					this.translate.instant('settings.evaluation_form.total_weight_should_equal_100'),
+					{
+						classname: 'bg-danger text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
+			} else {
+				this.formSubmitted.emit(this.generateEvaluationFormPayload());
+			}
+		}
+	}
+
+	previewEvaluationForm(): void {
+		if (!this.checkInnerWeightsCount()) {
+			this.toastService.show(this.translate.instant('settings.evaluation_form.inner_weights_should_equal_100'), {
+				classname: 'bg-danger text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+			return;
+		} else if (this.generateEvaluationFormPayload().msg === 'totalShouldBeEqual100') {
+			this.toastService.show(this.translate.instant('settings.evaluation_form.total_weight_should_equal_100'), {
+				classname: 'bg-danger text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+			return;
+		}
+		const categories = this.generateEvaluationFormPayload().categories;
+		const modal = this.modalService.open(StandardEvaluationFormComponent, { size: 'xl' });
+
+		modal.componentInstance.categories = categories;
+	}
+}

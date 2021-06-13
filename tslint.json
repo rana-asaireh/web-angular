@@ -42,7 +42,7 @@
 		"template-no-negated-async": true,
 		"use-lifecycle-interface": true,
 		"use-pipe-transform-interface": true,
-		"directive-selector": [true, "attribute", "app", "camelCase"],
+		"directive-selector": [true, "attribute", "hyr", "camelCase"],
 		"component-selector": [true, "element", "hyr", "kebab-case"]
 	}
 }

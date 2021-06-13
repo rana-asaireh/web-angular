@@ -1,0 +1,54 @@
+import { CommonModule } from '@angular/common';
+import { NgModule } from '@angular/core';
+import { ReactiveFormsModule } from '@angular/forms';
+import { RouterModule } from '@angular/router';
+import { DndModule } from 'ngx-drag-drop';
+import { SharedModule } from '@shared/shared.module';
+import { BenefitsComponent } from './benifts/benefits.component';
+import { CountriesAndCitiesComponent } from './countries-and-cities/countries-and-cities.component';
+import { DropdownValuesComponent } from './dropdown-values.component';
+import { EducationLevelsComponent } from './education-levels/education-levels.component';
+import { ExperienceLevelsComponent } from './experience-levels/experience-levels.component';
+import { FunctionalAreasComponent } from './functional-area/functional-areas.component';
+import { GendersComponent } from './genders/genders.component';
+import { JobPostComponent } from './job-post/job-post.component';
+import { JobSeekerComponent } from './job-seeker/job-seeker.component';
+import { LanguagesComponent } from './languages/languages.component';
+import { MaritalStatusesComponent } from './marital-status/marital-statuses.component';
+import { CreatePopupComponent } from './popups/popup.component';
+import { SectorsComponent } from './sectors/sectors.component';
+import { SkillsComponent } from './skills/skills.component';
+import { StudyMajorsComponent } from './study-majors/study-majors.component';
+import { UniversitiesComponent } from './universities/universities.component';
+import { VisaStatusesComponent } from './visa-status/visa-statuses.component';
+import { ListComponent } from './list/list.component';
+import { DepartmentsComponent } from './departments/departments.component';
+import { JobTypesComponent } from './job-types/job-types.component';
+import { DropdownValuesRoutingModule } from './dropdown-values-routing.module';
+
+@NgModule({
+	declarations: [
+		JobPostComponent,
+		JobSeekerComponent,
+		DropdownValuesComponent,
+		SectorsComponent,
+		FunctionalAreasComponent,
+		CountriesAndCitiesComponent,
+		UniversitiesComponent,
+		EducationLevelsComponent,
+		StudyMajorsComponent,
+		ExperienceLevelsComponent,
+		GendersComponent,
+		MaritalStatusesComponent,
+		VisaStatusesComponent,
+		SkillsComponent,
+		LanguagesComponent,
+		BenefitsComponent,
+		CreatePopupComponent,
+		ListComponent,
+		DepartmentsComponent,
+		JobTypesComponent,
+	],
+	imports: [CommonModule, RouterModule, SharedModule, DndModule, ReactiveFormsModule, DropdownValuesRoutingModule],
+})
+export class DropdownValuesModule {}

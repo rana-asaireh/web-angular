@@ -1,0 +1,153 @@
+import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { apiPaths } from '@shared/api-paths';
+import { map } from 'rxjs/operators';
+import { HttpClient } from '@angular/common/http';
+import { FilterStatusOptions } from '@shared/models/user.model';
+import { JobBenefit } from '@shared/models/job-benefit.model';
+import { SALARY_BENEFITS_VALUES } from '@shared/constants';
+
+@Injectable({
+	providedIn: 'root',
+})
+export class SalaryBenefitsService {
+	constructor(private http: HttpClient) {}
+
+	optionsList: any[] = [];
+
+	/**
+	 * get salary benefits
+	 * @return Observable
+	 */
+	getSalaryBenefits(status: string = FilterStatusOptions.ACTIVE): Observable<JobBenefit> {
+		return this.http
+			.get(`${apiPaths.admin.offerSettings.salaryBenefitsList}?status=${status}&sort=createdAt:-1`)
+			.pipe(
+				map((data: any) => {
+					return data as JobBenefit;
+				}),
+			);
+	}
+
+	/**
+	 * get salary benefit item
+	 * @return Observable
+	 */
+	getSalaryBenefitItem(id: string): Observable<JobBenefit> {
+		return this.http.get(apiPaths.admin.offerSettings.getSalaryBenefit.replace('{id}', id)).pipe(
+			map((data: any) => {
+				return data as JobBenefit;
+			}),
+		);
+	}
+
+	generateBenefitPayload(salaryBenefitsData: any): any {
+		return {
+			salary_scale_units: salaryBenefitsData.salaryScaleLevels
+				.map((level: any) => {
+					return level.name;
+				})
+				.filter((level: string) => level),
+			organization_structure: salaryBenefitsData.mainInfo.org_structure,
+			countries:
+				salaryBenefitsData.mainInfo.country && salaryBenefitsData.mainInfo.country.length
+					? [salaryBenefitsData.mainInfo.country]
+					: [],
+			cities:
+				salaryBenefitsData.mainInfo.city && salaryBenefitsData.mainInfo.city.length
+					? [salaryBenefitsData.mainInfo.city]
+					: [],
+			candidate_nationalities: salaryBenefitsData.mainInfo.nationality,
+			benefits: salaryBenefitsData.mainBenefits.map((benefit: any) => {
+				return {
+					name: benefit.name,
+
+					type: benefit.percentage
+						? SALARY_BENEFITS_VALUES.PERCENTAGE
+						: benefit.amount
+						? SALARY_BENEFITS_VALUES.AMOUNT
+						: SALARY_BENEFITS_VALUES.FREE_TEXT,
+					sub_benefits: benefit?.subBenefits?.map((subBenefit: any) => {
+						return {
+							name: subBenefit.name,
+							percentage: subBenefit.percentage,
+						};
+					}),
+					details: {
+						percentage: benefit.percentage ? benefit.percentage : null,
+						amount: benefit.amount ? benefit.amount : null,
+					},
+				};
+			}),
+		};
+	}
+
+	/**
+	 * create salary benefits
+	 * @return Observable
+	 */
+	createBenefit(salaryBenefitsData: any): Observable<any> {
+		const payload = this.generateBenefitPayload(salaryBenefitsData);
+		return this.http.post(apiPaths.admin.offerSettings.createSalaryBenefit, payload).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	/**
+	 * update salary benefits
+	 * @return Observable
+	 */
+	updateBenefit(salaryBenefitsData: any, benefitId: string): Observable<any> {
+		const payload = this.generateBenefitPayload(salaryBenefitsData);
+		return this.http.put(apiPaths.admin.offerSettings.updateSalaryBenefit.replace('{id}', benefitId), payload).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	/**
+	 * delete / restore salary benefits
+	 * @return Observable
+	 */
+	deleteSalaryBenefits(benefit: any): Observable<any> {
+		return this.http
+			.delete(
+				apiPaths.admin.offerSettings.deleteSalaryBenefit.replace('{id}', benefit._id) +
+					(benefit.deleted ? '?_restore=' + true : ''),
+			)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	/**
+	 * get salary scale units
+	 * @return Observable
+	 */
+	getSalaryScaleUnits(): Observable<any> {
+		return this.http.get(apiPaths.admin.offerSettings.salaryScaleLevels).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	// fill options list of drop down
+	fillDropDownOptions(listArray: any): any {
+		this.optionsList = [];
+		listArray.map((item: any, index: number) => {
+			this.optionsList.push({
+				id: index,
+				key: item._id,
+				value: item.job_seeker || item.name,
+			});
+		});
+
+		return this.optionsList;
+	}
+}

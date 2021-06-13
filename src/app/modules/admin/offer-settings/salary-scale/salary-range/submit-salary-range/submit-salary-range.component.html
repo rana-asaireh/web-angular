@@ -1,0 +1,19 @@
+<div class="modal-header border-0">
+	<h5 class="modal-title m-auto" id="modal-title">
+		{{ 'settings.offer_settings.add_salary_rage' | translate }}
+	</h5>
+</div>
+<div class="modal-body">
+	<hyr-submit-salary-range-form
+		(formSubmitted)="onFormSubmitted()"
+		[levels]="levels"
+		[form]="form"
+		[salaryRange]="salaryRange"
+	></hyr-submit-salary-range-form>
+</div>
+<div class="modal-footer justify-content-center border-0 py-3">
+	<hyr-button type="button" classes="btn-outline-primary" (clicked)="modal.dismiss(false)" label="others.cancel">
+	</hyr-button>
+	<hyr-button type="button" ngbAutofocus classes="btn btn-primary" (clicked)="closeModal()" label="others.ok">
+	</hyr-button>
+</div>

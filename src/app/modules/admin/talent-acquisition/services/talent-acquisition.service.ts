@@ -1,0 +1,510 @@
+import { Injectable } from '@angular/core';
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { apiPaths } from '@shared/api-paths';
+import { map } from 'rxjs/operators';
+import { Applicant, Applicants } from '@shared/models/applicant';
+import { Profile } from '@shared/models/profile.model';
+import { InterviewGETModel } from '@shared/models/interview.model';
+import { APPLICATION_STAGES } from '@shared/constants';
+import { SharedApplicationsList } from '@shared/models/shared-application.model';
+import { EvaluationResult } from '@shared/models/evaluation-results.model';
+import { Stage } from '@shared/models/stages.model';
+import { Folder, FolderJobseekers } from '@shared/models/folder.model';
+
+@Injectable({
+	providedIn: 'root',
+})
+export class TalentAcquisitionService {
+	constructor(private http: HttpClient) {}
+
+	optionsList: any[] = [];
+	MORE_ANALYSIS = {
+		REVIEWED_STAGES: 'Applications Received By Stage',
+		SUCCESS_RATIO: 'Success Ratio',
+		DAYS_TO_HIRE: 'Days To Hire',
+	};
+
+	/**
+	 * get stages list
+	 * @return Observable
+	 */
+	getStagesList(jobId: string): Observable<Stage[]> {
+		return this.http.get(`${apiPaths.admin.stagesBuilder.stagesList}?sort=order:asc&limit=20&id=${jobId}`).pipe(
+			map((response: any) => {
+				const stages = response?.docs;
+				let totalCount = 0;
+				// always add new static stage at the beginning applications
+				stages?.forEach((stage: any) => {
+					totalCount += stage.applications_count;
+				});
+				stages?.unshift({
+					name: 'Applications',
+					applications_count: totalCount,
+					fixed_name: APPLICATION_STAGES.APPLICATION,
+				});
+				return stages as Stage[];
+			}),
+		);
+	}
+
+	/**
+	 * get applicants list
+	 * @return Observable
+	 */
+	getApplicantsList(
+		jobId: string,
+		stage: string = '',
+		page: number = 1,
+		otherParam?: string,
+	): Observable<Applicants> {
+		let stageQuery = '';
+		let otherQuery = '';
+		if (stage) {
+			stageQuery = `&stage=${stage}`;
+		}
+		if (otherParam) {
+			otherQuery = `&${otherParam}`;
+		}
+
+		return this.http
+			.get(
+				`${apiPaths.admin.talentAcquisition.applicantsList}?job_post=${jobId}&page=${page}${stageQuery}${otherQuery}`,
+			)
+			.pipe(
+				map((data: any) => {
+					return data as Applicants;
+				}),
+			);
+	}
+
+	/**
+	 * move candidate to shortlist
+	 * @return Observable
+	 */
+	moveCandidateToShortList(applicationId: string): Observable<Applicants> {
+		return this.http
+			.put(`${apiPaths.admin.talentAcquisition.shortlistCandidate.replace('{id}', applicationId)}`, {})
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	/**
+	 * reject candidate
+	 * @return Observable
+	 */
+	rejectCandidate(applicationId: string): Observable<Applicants> {
+		return this.http
+			.put(`${apiPaths.admin.talentAcquisition.rejectCandidate.replace('{id}', applicationId)}`, {})
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	/**
+	 * update tags
+	 * @return Observable
+	 */
+	submitTags(jobApplicationId: string, tagsList: any): Observable<Applicants> {
+		return this.http
+			.put(`${apiPaths.jobSeeker.submitTags}`, { job_application: jobApplicationId, tags: tagsList })
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	/**
+	 * rate candidate
+	 * @return Observable
+	 */
+	rateCandidate(jobSeekerId: string, ratingData: any): Observable<Applicants> {
+		return this.http
+			.put(`${apiPaths.admin.talentAcquisition.rateCandidate.replace('{id}', jobSeekerId)}`, ratingData)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	/**
+	 * share to hiring manager
+	 * @return Observable
+	 */
+	shareToHiringManager(applicationId: string): Observable<Applicants> {
+		return this.http
+			.put(`${apiPaths.admin.talentAcquisition.shareToHiringManager.replace('{id}', applicationId)}`, {})
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	/**
+	 * shotlist the candidate to another job
+	 * @return Observable
+	 */
+	shortToJob(applicationId: string, selectedJob: string): Observable<Applicants> {
+		return this.http
+			.put(`${apiPaths.admin.talentAcquisition.shortCandidateToJob}`, {
+				job_application: applicationId,
+				job_post: selectedJob,
+			})
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	// fill options list of drop down
+	// we need to return it as promise to wait the the drop schema before init values
+	fillDropDownOption(listArray: any): Promise<any> {
+		this.optionsList = [];
+		return new Promise(resolve => {
+			listArray.map((item: any, index: number) => {
+				this.optionsList.push({
+					id: index,
+					key: item._id,
+					value: item.job_seeker || item.name,
+				});
+				resolve(this.optionsList);
+			});
+		});
+	}
+
+	getJobseekersInFolder(id: string = '', options: any = {}): Observable<FolderJobseekers> {
+		return this.http
+			.get(`${apiPaths.admin.talentAcquisition.foldersJobseekers.replace('{id}', id)}`, { params: options })
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	getFolderData(id: string = ''): Observable<Folder> {
+		return this.http.get(`${apiPaths.admin.talentAcquisition.getFolder.replace('{id}', id)}`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	getFolders(options: any = {}): Observable<any> {
+		return this.http
+			.get(
+				`${apiPaths.admin.talentAcquisition.foldersList}
+				?${options.page ? 'page=' + options.page : ''}
+			    &${options.limit ? 'limit=' + options.limit : ''}`,
+			)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	createFolder(folder: { name: string }): Observable<any> {
+		return this.http.post(apiPaths.admin.talentAcquisition.foldersList, folder).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	deleteFolder(id: string): Observable<any> {
+		return this.http.delete(apiPaths.admin.talentAcquisition.deleteFolder.replace('{id}', id)).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	updateFolder(id: string, name: string): Observable<any> {
+		return this.http.put(apiPaths.admin.talentAcquisition.updateFolder.replace('{id}', id), { name }).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	addJobseekerToFolder(folderId: string, jobseekers: string[]): Observable<any> {
+		return this.http
+			.put(apiPaths.admin.talentAcquisition.addToFolder.replace('{id}', folderId), { jobseekers })
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	removeJobseekerFromFolder(folderId: string, jobseekers: string): Observable<any> {
+		return this.http
+			.delete(
+				apiPaths.admin.talentAcquisition.removeFromFolder
+					.replace('{id}', folderId)
+					.replace('{jobseekerId}', jobseekers),
+			)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	submitBulkFeedback(bulkFeedbackData: any): Observable<any> {
+		return this.http.put(apiPaths.admin.talentAcquisition.bulkFeedBack, bulkFeedbackData).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	/**
+	 * get all jobs [published & expired]
+	 * @return Observable
+	 */
+	getJobsList(title: string): Observable<any> {
+		return this.http.get(`${apiPaths.jobSeeker.jobPost}?expired=${true}&title=${title}`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	/**
+	 * get candidate history
+	 * @return Observable
+	 */
+	getCandidateHistory(jobSeekerId: string): Observable<any> {
+		return this.http.get(`${apiPaths.admin.talentAcquisition.candidateHistory.replace('{id}', jobSeekerId)}`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	/**
+	 * upload and register new candidate to job post
+	 * @return Observable
+	 */
+	uploadCandidateCV(cvFormData: any): Observable<any> {
+		return this.http.post(`${apiPaths.admin.talentAcquisition.uploadCandidateCV}`, cvFormData).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	getApplicationById(id: string): Observable<Applicant> {
+		return this.http.get(`${apiPaths.admin.talentAcquisition.getApplication.replace('{id}', id)}`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	getJobPostById(id: string): Observable<any> {
+		return this.http.get(`${apiPaths.admin.jobPosting.getItem.replace('{job_post_id}', id)}`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	/**
+	 * move candidate to interview
+	 * @return Observable
+	 */
+	moveCandidateToInterview(applicationId: string, interview: any): Observable<Applicants> {
+		return this.http
+			.put(`${apiPaths.admin.talentAcquisition.moveToInterview.replace('{id}', applicationId)}`, interview)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+	getTeamFeeds(applicationId: string): Observable<any> {
+		return this.http
+			.get(`${apiPaths.admin.talentAcquisition.teamFeeds.replace('{applicationId}', applicationId)}`)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+	/**
+	 * move candidate to interview
+	 * @return Observable
+	 */
+	inviteCandidate(interview: any): Observable<Applicants> {
+		return this.http.post(apiPaths.admin.talentAcquisition.interviews.replace('{id}', ''), interview).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+	getApplicantProfile(id: string): Observable<Profile> {
+		return this.http.get(`${apiPaths.admin.talentAcquisition.applicantProfile.replace('{id}', id)}`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	moveToStage(applicationId: string, stageId: string): Observable<any> {
+		return this.http.put(`${apiPaths.admin.talentAcquisition.moveToStage.replace('{id}', applicationId)}`, {
+			stage: stageId,
+		});
+	}
+
+	// post a comment in team feeds
+	postComment(applicationId: string, comment: string): Observable<any> {
+		return this.http
+			.post(apiPaths.admin.talentAcquisition.postAComment.replace('{applicationId}', applicationId), { comment })
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	getProcessLogs(id: string): Observable<any> {
+		return this.http.get(`${apiPaths.admin.talentAcquisition.processLogs.replace('{id}', id)}`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	getApplicantAnalysis(jobId: string): Observable<any> {
+		const otherBars = [
+			this.MORE_ANALYSIS.REVIEWED_STAGES,
+			this.MORE_ANALYSIS.SUCCESS_RATIO,
+			this.MORE_ANALYSIS.DAYS_TO_HIRE,
+		];
+
+		return this.http.get(`${apiPaths.admin.talentAcquisition.getApplicantAnalysis.replace('{id}', jobId)}`).pipe(
+			map((data: any) => {
+				const otherBarsData = data.filter((item: any) => {
+					return otherBars.includes(item.name);
+				});
+
+				const mainBarsData = data.filter((item: any) => {
+					return !otherBars.includes(item.name);
+				});
+
+				// calculate total and other value
+				mainBarsData.forEach((value: any) => {
+					value.total = 0;
+					value.values.forEach((item: any) => {
+						value.total += Number(item.percentage);
+					});
+
+					if (100 - Math.ceil(value.total)) {
+						value.values.push({
+							name: 'Other',
+							percentage: 100 - Math.ceil(value.total),
+						});
+					}
+				});
+
+				return { mainBarsData, otherBarsData };
+			}),
+		);
+	}
+
+	getInterviews(
+		filters: { key: string; value: string }[],
+		jobApplicationId?: string,
+		jobPostId?: string,
+	): Observable<InterviewGETModel> {
+		let params = new HttpParams();
+		if (jobApplicationId) {
+			params = params.append('job_application', jobApplicationId);
+		}
+		if (jobPostId) {
+			params = params.append('job_post', jobPostId);
+		}
+		for (const filter of filters) {
+			params = params.append(filter.key, filter.value);
+		}
+		return this.http
+			.get<InterviewGETModel>(`${apiPaths.admin.talentAcquisition.interviews.replace('{id}', '')}`, { params })
+			.pipe(
+				map((data: InterviewGETModel) => {
+					return data;
+				}),
+			);
+	}
+
+	/**
+	 * accept profile by hiring manager
+	 * @return Observable
+	 */
+	acceptApplicant(applicant: string): Observable<any> {
+		return this.http.put(apiPaths.admin.talentAcquisition.acceptApplicant.replace('{id}', applicant), {}).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+	rejectApplicant(applicant: string): Observable<any> {
+		return this.http.put(apiPaths.admin.talentAcquisition.rejectApplicant.replace('{id}', applicant), {}).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	getSharedApplications(options: any): Observable<SharedApplicationsList> {
+		return this.http.get<SharedApplicationsList>(
+			`${apiPaths.admin.talentAcquisition.sharedJobApplications}?page=${options?.page || '1'}`,
+		);
+	}
+
+	/**
+	 * send action request on checklist with upload
+	 * @return Observable
+	 */
+	checklistWithDocumentAction(actionData: any): Observable<Applicants> {
+		return this.http
+			.put(
+				`${apiPaths.admin.talentAcquisition.checklistWithDocumentAction.replace(
+					'{id}',
+					actionData.applicationId,
+				)}`,
+				actionData,
+			)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	submitEvaluation(interviewId: string, evaluationData: any): Observable<any> {
+		return this.http.post(
+			`${apiPaths.admin.talentAcquisition.submitEvaluation.replace('{id}', interviewId)}`,
+			evaluationData,
+		);
+	}
+
+	getEvaluationResults(interviewId: string): Observable<EvaluationResult[]> {
+		return this.http.get(apiPaths.admin.talentAcquisition.evaluationResults.replace('{id}', interviewId)).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+}

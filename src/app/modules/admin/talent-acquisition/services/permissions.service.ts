@@ -1,0 +1,59 @@
+import { Injectable } from '@angular/core';
+import { ADMIN_ROLES, FIXED_ROLES_KEYS, STAGE_ACTIONS, USER_TYPES } from '@shared/constants';
+import { Admin } from '@shared/models/admin.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ActionCategory, CheckListItem, Stage } from '@shared/models/stages.model';
+
+@Injectable({
+	providedIn: 'root',
+})
+export class PermissionsService {
+	constructor(private userService: CurrentUserService, private currentUserService: CurrentUserService) {}
+
+	isAllowedAction(action: string = '', additionalData: any = {}): boolean {
+		if (action === 'share_to_agency') {
+			// get matched object from stages_clone with current stage
+			const matchedCurrentStageCopy = additionalData.jobDetails?.stages_clone?.find((stage: Stage) => {
+				return additionalData.applicationData.current_stage.stage._id === stage._id;
+			});
+
+			const checklistWithUploadAction = matchedCurrentStageCopy?.actions?.find((actionItem: any) => {
+				return actionItem.name === STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD;
+			});
+
+			// // check if there is Agency in inCharge array
+			const inChargeAgency = !!matchedCurrentStageCopy?.categories.some((category: ActionCategory) => {
+				if (category.check_list) {
+					return category.check_list.some((checkListItem: CheckListItem) => {
+						return checkListItem.incharge.some((incharge: string) => {
+							return incharge === USER_TYPES.AGENCY;
+						});
+					});
+				}
+				return;
+			});
+			// show share to agency in case the object has action checlist with upload and categories - inCharge array has agency type
+			return !!(checklistWithUploadAction && inChargeAgency);
+		}
+		return true;
+	}
+
+	hasAccessToAllStages(recruiters: Admin[]): boolean {
+		return (
+			this.userService.isSuperAdmin() ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_LIST) ||
+			this.isRecruiterForJob(recruiters)
+		);
+	}
+
+	isRecruiterForJob(recruiters: Admin[]): boolean {
+		if (this.userService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER)) {
+			for (const recruiter of recruiters) {
+				if (this.currentUserService.getUserData().user._id === recruiter._id) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+}

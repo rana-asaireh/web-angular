@@ -1,0 +1,103 @@
+import { Component, Input, EventEmitter, OnChanges, OnInit, Output, ViewChild } from '@angular/core';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
+import { HiringOfferModel } from '@shared/models/hiring-offer.model';
+import { downloadFile } from '@shared/utilities/download-file';
+import { FilesService } from '@shared/services/files.service';
+
+@Component({
+	selector: 'hyr-candidate-offer-letters-list',
+	templateUrl: './candidate-offer-letters-list.component.html',
+	styleUrls: ['./candidate-offer-letters-list.component.scss'],
+})
+export class CandidateOfferLettersListComponent implements OnInit, OnChanges {
+	constructor(
+		public modalService: NgbModal,
+		private filesService: FilesService,
+		private translateService: TranslateService,
+	) {}
+
+	@Output() offerShared = new EventEmitter<any>();
+	@Output() regenerateNewOfferClicked = new EventEmitter<any>();
+	@Input() activeOffer!: HiringOfferModel;
+	@Input() applicationId!: string;
+	@ViewChild('offersHistoryListModal') offersHistoryListModal: any;
+	selectedOfferId = '';
+
+	ngOnInit(): void {}
+
+	ngOnChanges(): void {}
+
+	previewOffer(): void {
+		if (this.activeOffer.offer_file) {
+			this.filesService.getFile(this.activeOffer.offer_file).subscribe(res => {
+				if (this.activeOffer.offer_file) {
+					downloadFile(this.activeOffer.offer_file, res);
+				}
+			});
+		}
+	}
+
+	showShareOfferModal(offerId: string, isApproversFirst: boolean): void {
+		this.selectedOfferId = offerId;
+
+		const modal = this.modalService.open(ModalComponent, { centered: true });
+		modal.componentInstance.body = this.translateService.instant(
+			isApproversFirst
+				? `talent_acquisition.are_you_sure_want_to_share_this_offer_with_approvers`
+				: 'talent_acquisition.are_you_sure_want_to_share_this_offer_with_candidate',
+		);
+
+		modal.result
+			.then(() => {
+				this.shareOfferLetter(isApproversFirst);
+			})
+			.catch(() => {})
+			.finally();
+	}
+
+	shareOfferLetter(isApproversFirst: boolean): void {
+		this.offerShared.emit({
+			selectedOfferId: this.selectedOfferId,
+			isApproversFirst,
+		});
+	}
+
+	regenerateNewOffer(): void {
+		this.regenerateNewOfferClicked.emit();
+	}
+
+	canGenerateNewOffer(): boolean {
+		return (
+			!this.activeOffer ||
+			this.activeOffer.approved_by_approvers === 0 ||
+			this.activeOffer.approved_by_jobseeker.approved === 0
+		);
+	}
+
+	canShareOfferToApprovers(): boolean {
+		return (
+			(this.activeOffer.approvers_first && !this.activeOffer.shared_with_approvers) ||
+			(!this.activeOffer.approvers_first &&
+				this.activeOffer.approved_by_jobseeker.approved === 1 &&
+				this.activeOffer.approved_by_jobseeker.approved !== 1 &&
+				this.activeOffer.approved_by_approvers !== 1)
+		);
+	}
+
+	canShareOfferToCandidate(): boolean {
+		return (
+			!this.activeOffer.approvers_first &&
+			this.activeOffer.approved_by_jobseeker.approved === 3 &&
+			this.activeOffer.approved_by_approvers !== 0
+		);
+	}
+
+	showOffersHistoryModal(): void {
+		this.modalService.open(this.offersHistoryListModal, { centered: true }).result.then(
+			() => {},
+			() => {},
+		);
+	}
+}

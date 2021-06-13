@@ -1,7 +1,9 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, EventEmitter, Output } from '@angular/core';
 import { NgbDateStruct } from '@ng-bootstrap/ng-bootstrap';
 import { InputBase } from '../../input-base';
 import { FormGroup } from '@angular/forms';
+
+import { generateDateObject } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-datepicker',
@@ -9,22 +11,34 @@ import { FormGroup } from '@angular/forms';
 	styleUrls: ['./datepicker.component.scss'],
 })
 export class DatepickerComponent implements OnInit {
-	dateModel: NgbDateStruct;
+	dateModel: NgbDateStruct | null;
 	@Input() input: InputBase<string>;
+	@Input() disabled = false;
 	@Input() form: FormGroup = new FormGroup({});
+	@Output() dateSelected = new EventEmitter<any>();
+	@Output() inputUpdated = new EventEmitter<any>();
 
 	constructor() {
-		this.dateModel = { year: 2020, month: 1, day: 1 };
+		this.dateModel = generateDateObject(new Date());
 		this.input = {
-			value: '',
+			value: generateDateObject(new Date()),
 			controlType: '',
 			key: '',
 			label: '',
+			placeholder: '',
 			validation: {},
 			type: '',
 			options: [],
 			config: {},
 		};
 	}
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		if (this.input.config && this.input.config.defaultEmpty) {
+			this.dateModel = null;
+		}
+	}
+
+	onDateSelected(date: any): void {
+		this.dateSelected.emit({ date, input: this.input });
+	}
 }

@@ -1,0 +1,187 @@
+import { Component, OnInit } from '@angular/core';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { Pagination } from '@shared/models/pagination.model';
+import { SalaryRangesList, SalaryRange, SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { TableColumn, TableRow } from '@shared/models/table.model';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { SalaryScaleService } from '../service/salary-scale.service';
+import { SalaryRangeService } from './salary-range.service';
+import { SubmitSalaryRangeComponent } from './submit-salary-range/submit-salary-range.component';
+
+@Component({
+	selector: 'hyr-salary-range',
+	templateUrl: './salary-range.component.html',
+	styleUrls: ['./salary-range.component.scss'],
+})
+export class SalaryRangeComponent implements OnInit {
+	columns: TableColumn[] = [];
+	rows: TableRow[] = [];
+	salaryRangesList: SalaryRangesList | null = null;
+	loading = false;
+	levels: SalaryScaleLevel[] = [];
+	pagination: Pagination = getPaginationInitials();
+	searchQuery: any = {
+		name: '',
+	};
+	noResultsFound = false;
+
+	constructor(
+		private salaryScaleService: SalaryScaleService,
+		private modalService: NgbModal,
+		private translateService: TranslateService,
+		private salaryRangeService: SalaryRangeService,
+		private toastService: ToastService,
+	) {}
+
+	ngOnInit(): void {
+		this.salaryScaleService.getSalaryScaleLevels().subscribe(result => {
+			this.levels = result;
+			this.columns = result.map(level => {
+				return {
+					label: level.name,
+				};
+			});
+			this.columns.push({
+				label: this.translateService.instant('Range (USD)'),
+			});
+			this.columns.push({
+				label: this.translateService.instant('Action'),
+			});
+
+			this.loadSalaryRanges();
+		});
+	}
+
+	loadSalaryRanges(): void {
+		this.noResultsFound = false;
+		this.loading = true;
+		this.salaryRangeService
+			.getSalaryRanges({
+				page: this.pagination.page,
+				name: this.searchQuery.name,
+				rangeFrom: this.searchQuery.rangeFrom,
+				rangeTo: this.searchQuery.rangeTo,
+			})
+			.subscribe(
+				(salaryRanges: SalaryRangesList) => {
+					this.loading = false;
+					this.salaryRangesList = salaryRanges;
+					this.rows = this.salaryRangesList.docs.map((salaryRange: SalaryRange) => {
+						return this.buildRow(salaryRange);
+					});
+					this.setPagination(salaryRanges.page, salaryRanges.totalDocs, salaryRanges.limit);
+					if (salaryRanges.docs.length === 0) {
+						this.noResultsFound = true;
+					}
+				},
+				() => {
+					this.loading = false;
+				},
+			);
+	}
+
+	buildRow(salaryRange: SalaryRange): TableRow {
+		const rowData: TableRow = [
+			...this.levels.map((_, index) => {
+				return { value: salaryRange.units[index]?.name };
+			}),
+		];
+		rowData.push({
+			value: `${salaryRange.range_from} - ${salaryRange.range_to}` || '',
+		});
+		rowData.push({
+			DELETE: true,
+			EDIT: true,
+		});
+		rowData.push({
+			value: salaryRange._id,
+			HIDDEN: true,
+		});
+		return rowData;
+	}
+
+	openAddRangePopup(): void {
+		const modalReference = this.modalService.open(SubmitSalaryRangeComponent, {
+			size: 'lg',
+		});
+		modalReference.result.then(
+			() => {
+				modalReference.close();
+				this.loadSalaryRanges();
+			},
+			() => {
+				modalReference.close();
+			},
+		);
+	}
+
+	onEdit({ row }: { row: TableRow; index: number }): void {
+		const modal = this.modalService.open(SubmitSalaryRangeComponent, { size: 'xl' });
+		const salaryRange = this.getSalaryRangeFromRow(row);
+		modal.componentInstance.salaryRange = salaryRange;
+		modal.result.then(
+			() => {
+				this.loadSalaryRanges();
+				modal.close();
+			},
+			() => {
+				modal.close();
+			},
+		);
+	}
+
+	getSalaryRangeFromRow(row: TableRow): SalaryRange | undefined {
+		return this.salaryRangesList?.docs.find((range: SalaryRange) => {
+			return range._id === row.find(cell => cell.value === range._id)?.value;
+		});
+	}
+	onDelete({ row, index }: { row: TableRow; index: number }): void {
+		const salaryRange = this.getSalaryRangeFromRow(row);
+		const modalReference = this.modalService.open(ModalComponent);
+		modalReference.componentInstance.header = this.translateService.instant(
+			'settings.offer_settings.delete_salary_range',
+		);
+		modalReference.componentInstance.body = this.translateService.instant(
+			'settings.offer_settings.delete_salary_range_message',
+		);
+		modalReference.result.then(
+			() => {
+				this.salaryRangeService.delete(salaryRange?._id).subscribe(() => {
+					this.toastService.show('Deleted Successfully', {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+					this.rows.splice(index, 1);
+				});
+				modalReference.close();
+			},
+			() => {
+				modalReference.close();
+			},
+		);
+	}
+
+	changePage(event: any): void {
+		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+		this.loadSalaryRanges();
+	}
+
+	setPagination(page: number, collectionSize: number, pageSize: number): void {
+		if (this.pagination) {
+			this.pagination.page = page;
+			this.pagination.collectionSize = collectionSize;
+			this.pagination.pageSize = pageSize;
+		}
+	}
+
+	submitSearch({ query, rangeFrom, rangeTo }: any): void {
+		this.searchQuery.name = query;
+		this.searchQuery.rangeFrom = rangeFrom;
+		this.searchQuery.rangeTo = rangeTo;
+		this.pagination.page = 1;
+		this.loadSalaryRanges();
+	}
+}

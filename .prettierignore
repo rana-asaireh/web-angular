@@ -42,3 +42,11 @@ testem.log
 # System Files
 .DS_Store
 Thumbs.db
+
+# skip assets
+/src/assets/*
+
+.prettierignore
+.gitignore
+.editorconfig
+Dockerfile

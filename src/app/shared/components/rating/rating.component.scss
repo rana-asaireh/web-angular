@@ -1,0 +1,8 @@
+@import 'src/app/styles/variables';
+
+ngb-rating {
+	font-size: inherit;
+	&:focus {
+		outline: none;
+	}
+}

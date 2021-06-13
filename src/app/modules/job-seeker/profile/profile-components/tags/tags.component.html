@@ -1,0 +1,16 @@
+<div class="card light-shadow mt-2" *ngIf="sectionExisted && fields">
+	<div class="card-header d-flex justify-content-between">
+		<span class="font-weight-bold">{{ 'job_seeker.tags' | translate }}</span>
+		<hyr-button
+			type="button"
+			icon="edit"
+			classes="px-2 py-1 rounded border text-body"
+			[font]="'fs-16'"
+			(clicked)="openModal()"
+			*ngIf="editable"
+		></hyr-button>
+	</div>
+	<div class="card-body" *ngIf="fields?.tags && fields?.tags?.length">
+		<hyr-tags-content [tags]="fields?.tags" [isJobseeker]="true"></hyr-tags-content>
+	</div>
+</div>

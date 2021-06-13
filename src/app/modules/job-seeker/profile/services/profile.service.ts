@@ -1,0 +1,70 @@
+import { yearMonthDay } from '@shared/utilities/dates';
+import { apiPaths } from '@shared/api-paths';
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
+
+@Injectable({
+	providedIn: 'root',
+})
+export class ProfileService {
+	constructor(private http: HttpClient) {}
+
+	profile(): Observable<any> {
+		return this.http.get(`${apiPaths.jobSeeker.profile}`).pipe(
+			map((result: any) => {
+				return result;
+			}),
+		);
+	}
+
+	// submit skills modal data
+	submitSkills(data: {}): Observable<any> {
+		return this.http.put(apiPaths.jobSeeker.submitSkills, data);
+	}
+
+	// submit professional information modal data
+	submitProfessionalInformation(data: {}): Observable<any> {
+		return this.http.put(apiPaths.jobSeeker.professionalInformation, data);
+	}
+
+	// submit personal information modal data
+	submitPersonalInformation(data: {}): Observable<any> {
+		return this.http.put(apiPaths.jobSeeker.personalInformation, data);
+	}
+	// submit general information modal data
+	submitGeneralInformation(data: {}): Observable<any> {
+		return this.http.put(apiPaths.jobSeeker.generalInformation, data);
+	}
+
+	// submit tags modal data
+	submitTags(data: {}): Observable<any> {
+		return this.http.put(apiPaths.jobSeeker.submitTags, data);
+	}
+
+	// submit certificates modal data
+	submitCertificates(data: {}): Observable<any> {
+		return this.http.put(apiPaths.jobSeeker.submitCertificates, data);
+	}
+
+	// submit education modal data
+	submitEducation(data: { education_information: any[] }): Observable<any> {
+		data.education_information = data.education_information.map((education: any) => {
+			education.start_date = yearMonthDay(education.start_date);
+			education.end_date = yearMonthDay(education.end_date);
+			return education;
+		});
+		return this.http.put(apiPaths.jobSeeker.educationInformation, data);
+	}
+
+	// submit work experiences modal data
+	submitWorkExpereiences(data: { work_experiences: any[] }): Observable<any> {
+		data.work_experiences = data.work_experiences.map((experience: any) => {
+			experience.start_date = yearMonthDay(experience.start_date);
+			experience.end_date = yearMonthDay(experience.end_date);
+			return experience;
+		});
+		return this.http.put(apiPaths.jobSeeker.workExperiences, data);
+	}
+}

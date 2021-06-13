@@ -1,0 +1,266 @@
+import { Benefit } from './benefits.model';
+import { Country } from './countries-and-cities.model';
+import { EducationLevel } from './education-levels.model';
+import { ExperienceLevel } from './experience-levels.model';
+import { FunctionalArea } from './functional-areas.model';
+import { Gender } from './genders.model';
+import { Language } from './languages.model';
+import { MaritalStatus } from './marital.model';
+import { Level } from './org-structure';
+import { Sector } from './sectors.model';
+import { Skill } from './skills.model';
+import { VisaStatus } from './visa-status.model';
+import { Approver } from '@shared/models/approver.model';
+
+export interface UnitApprover {
+	unit_id: string;
+	admins: string[];
+}
+
+export interface BasicDetails {
+	title: string;
+	org_structure: string;
+	org_structure_units: string[];
+	recruiters: string[];
+	approvers: UnitApprover[];
+	hiring_managers: string[];
+	budgeted: boolean;
+	number_of_vacancies: number;
+}
+
+export interface ExtraDetails {
+	_id?: string;
+	job_type: any;
+	job_country: any;
+	job_city: any;
+	sector: any;
+	functional_area: any;
+	minimum_education: any;
+	experience_level: any;
+	benefits: any[];
+	start_date: string;
+	expiry_date: string;
+	years_of_experience_from: number;
+	years_of_experience_to: number;
+	expected_monthly_salary_from: number;
+	expected_monthly_salary_to: number;
+	internal_hiring: boolean;
+	job_description: string;
+	job_requirements: string;
+	joining_date: string;
+	immediately: boolean;
+}
+
+export interface Preferable {
+	skills: any[];
+	languages: any[];
+	nationalities: any[];
+	visa_status: string;
+	driving_license: boolean;
+	country: string;
+	gender: string;
+	marital_status: string;
+}
+
+export interface SelectionCriteria {
+	applicant_location: boolean;
+	age: boolean;
+	applicant_city: boolean;
+	years_of_experience: boolean;
+	applicant_nationality: boolean;
+	experience_level: boolean;
+	gender: boolean;
+	language: boolean;
+}
+
+export interface JobPost {
+	basic_details: BasicDetails;
+	extra_details?: ExtraDetails;
+	preferable?: Preferable;
+	selection_criteria?: SelectionCriteria;
+}
+
+export interface JobPostField {
+	label?: string;
+	key?: string;
+	placeHolder?: string;
+	classes?: string;
+	groupLabel?: string;
+	groupClasses?: string;
+	children?: JobPostField[];
+	options?: {
+		key: string;
+		value: string;
+		id: number;
+	}[];
+	dropdownChanged?: (data: any) => void;
+	dropDownSearch?: (data: any, field: JobPostField) => void;
+	dropdownScrolledToEnd?: (field: JobPostField) => void;
+	configs?: {
+		[key: string]: any;
+	};
+	validation?: {
+		[key: string]: any;
+	};
+	values?: { value: any; label: string }[];
+	disabled?: boolean;
+	lastRequestedPage?: number;
+	lastScroll?: number;
+}
+
+export interface OrgStructureUnit {
+	hiring_managers: string[];
+	approvers: string[];
+	deleted: boolean;
+	_id: string;
+	name: string;
+	level: Level;
+	created_by: string;
+	createdAt?: string;
+	updatedAt?: string;
+	parent?: string;
+}
+
+export interface Recruiter {
+	roles: string[];
+	job_seeker_sequential_id: number;
+	deleted: boolean;
+	type: string;
+	_id: string;
+	first_name: string;
+	last_name: string;
+	email: string;
+	phone_number: string;
+	created_at: string;
+	login_count: number;
+	confirmed: boolean;
+	org_structures: any[];
+	reset_password_token: string;
+	updated_at: string;
+}
+
+export interface OrgStructure {
+	_id: string;
+	org_structure: string;
+	unit: string;
+	name?: string;
+}
+
+export interface Admin {
+	roles: string[];
+	job_seeker_sequential_id: number;
+	deleted: boolean;
+	type: string;
+	_id: string;
+	first_name: string;
+	middle_name: string;
+	last_name: string;
+	email: string;
+	created_at: string;
+	updated_at: string;
+	phone_number: string;
+	mobile_number: string;
+	last_login_date: string;
+	login_count: number;
+	confirmed: boolean;
+	confirmation_token: string;
+	reset_password_token: string;
+	reset_password_sent_at?: any;
+	last_sign_in_ip: string;
+	preferred_lang: string;
+	org_structures: OrgStructure[];
+}
+
+export interface HiringManager {
+	admins: any[];
+	_id: string;
+	unit_id: string;
+}
+
+export interface BasicDetailsPopulated {
+	org_structure_units: OrgStructureUnit[];
+	recruiters: Recruiter[];
+	_id: string;
+	approvers: Approver[];
+	hiring_managers: HiringManager[];
+	title: string;
+	org_structure: OrgStructure;
+	budgeted: boolean;
+	number_of_vacancies: number;
+}
+
+export interface ExtraDetailsPopulated {
+	benefits: Benefit[];
+	_id: string;
+	job_type: Country;
+	job_country: Country;
+	job_city: any;
+	sector: Sector;
+	functional_area: FunctionalArea;
+	minimum_education: EducationLevel;
+	experience_level: ExperienceLevel;
+	start_date: string;
+	expiry_date: string;
+	years_of_experience_from: number;
+	years_of_experience_to: number;
+	expected_monthly_salary_from: number;
+	expected_monthly_salary_to: number;
+	internal_hiring: boolean;
+	job_description: string;
+	job_requirements: string;
+	joining_date: string;
+	immediately: boolean;
+	salary_scale_units: any;
+}
+
+export interface PreferablePopulated {
+	driving_license: boolean;
+	skills: Skill[];
+	languages: Language[];
+	nationalities: Country[];
+	_id: string;
+	visa_status: VisaStatus;
+	country: Country;
+	gender: Gender;
+	marital_status: MaritalStatus;
+}
+
+export interface SelectionCriteriaPopulated {
+	applicant_location: boolean;
+	age: boolean;
+	applicant_city: boolean;
+	years_of_experience: boolean;
+	applicant_nationality: boolean;
+	experience_level: boolean;
+	gender: boolean;
+	language: boolean;
+	_id: string;
+}
+
+export interface JobPostGETModel {
+	deleted: boolean;
+	_id: string;
+	basic_details: BasicDetailsPopulated;
+	extra_details: ExtraDetailsPopulated;
+	preferable: PreferablePopulated;
+	selection_criteria: SelectionCriteriaPopulated;
+	created_by: string;
+	status_history: any[];
+	created_at: string;
+	updated_at: string;
+	applied?: boolean;
+	publishing_date?: Date;
+	job_post_number: number;
+	visible_to_jobseeker: boolean;
+}
+
+export interface JobPosts {
+	docs: JobPostGETModel[];
+	totalDocs: number;
+	limit?: number;
+	totalPages: number;
+	page?: number;
+	pagingCounter?: number;
+	hasPrevPage?: boolean;
+	hasNextPage?: boolean;
+}

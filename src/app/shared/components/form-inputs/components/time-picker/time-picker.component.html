@@ -1,0 +1,11 @@
+<div class="input-group" [formGroup]="form">
+	<ngb-timepicker
+		[formControlName]="input['key']"
+		[meridian]="input.config?.meridian"
+		[ngModel]="timeModel"
+		[ngClass]="input.config?.classes"
+		(ngModelChange)="onTimeChange($event)"
+		aria-label="Time picker"
+		[spinners]="input.config?.spinners"
+	></ngb-timepicker>
+</div>

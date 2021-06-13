@@ -1,0 +1,196 @@
+import { Component, Input, OnInit } from '@angular/core';
+import { FormGroup } from '@angular/forms';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
+import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
+import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
+import { CountriesAndCitiesService } from '../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { AgencyService } from '../services/agency.service';
+import { Agency } from '@shared/models/agency.model';
+
+@Component({
+	selector: 'hyr-submit-agency-modal',
+	templateUrl: './submit-agency-modal.component.html',
+	styleUrls: ['./submit-agency-modal.component.scss'],
+})
+export class SubmitAgencyModalComponent implements OnInit {
+	@Input() agency!: Agency;
+	formGroup!: FormGroup;
+	name: InputBase<string> = new TextBox({
+		key: 'name',
+		value: '',
+		label: 'agency.agency_name',
+		placeholder: 'agency.agency_name',
+		validation: {
+			required: true,
+		},
+	});
+	firstName: InputBase<string> = new TextBox({
+		key: 'first_name',
+		value: '',
+		label: 'agency.first_name',
+		placeholder: 'agency.first_name',
+		validation: {
+			required: true,
+		},
+	});
+	lastName: InputBase<string> = new TextBox({
+		key: 'last_name',
+		value: '',
+		label: 'job_seeker.last_name',
+		placeholder: 'job_seeker.last_name',
+		validation: {
+			required: true,
+		},
+	});
+	email: InputBase<string> = new TextBox({
+		key: 'email',
+		type: 'email',
+		label: 'others.input.label.email',
+		config: {
+			hideTopLabel: false,
+		},
+		validation: { required: true },
+	});
+	phoneNumber: InputBase<string> = new PhoneInput({
+		key: 'phone_number',
+		type: 'phone-input',
+		label: 'others.input.label.mobile',
+		config: {
+			hideTopLabel: false,
+		},
+		value: '',
+		validation: { required: true },
+	});
+	country: InputBase<string> = new Dropdown({
+		key: 'country',
+		label: 'agency.country',
+		config: {
+			hideTopLabel: false,
+			isSearchable: true,
+		},
+		validation: { required: true },
+	});
+	city: InputBase<string> = new Dropdown({
+		key: 'city',
+		label: 'agency.city',
+		config: {
+			hideTopLabel: false,
+			isSearchable: true,
+		},
+		options: [],
+		validation: { required: true },
+	});
+	action = 'create';
+	selectedCountryId = '';
+
+	constructor(
+		private countriesAndCitiesService: CountriesAndCitiesService,
+		private inputsGenerator: InputsGeneratorService,
+		public activeModal: NgbActiveModal,
+		private agencyService: AgencyService,
+	) {}
+
+	ngOnInit(): void {
+		this.getCountriesList();
+		if (this.agency) {
+			this.action = 'update';
+			this.fillFormValues();
+			if (this.email.config) {
+				this.email.config.isReadOnly = true;
+			}
+		} else {
+			this.initializeForm();
+		}
+	}
+
+	initializeForm(): void {
+		this.formGroup = this.inputsGenerator.generateFormGroup([
+			this.firstName,
+			this.lastName,
+			this.email,
+			this.phoneNumber,
+			this.name,
+			this.city,
+			this.country,
+		]);
+	}
+
+	fillFormValues(): void {
+		this.name.value = this.agency.name;
+		this.firstName.value = this.agency.first_name;
+		this.lastName.value = this.agency.last_name;
+		this.email.value = this.agency.email;
+		this.phoneNumber.value = this.agency.phone_number;
+		this.country.value = this.agency.country._id;
+		this.city.value = this.agency.city._id;
+
+		// to populate country if selected not in countries page
+		if (this.country.config) {
+			this.country.config.currentOption = {
+				id: this.agency ? 0 : -1,
+				key: this.agency?.country._id,
+				value: this.agency?.country.job_post,
+			};
+		}
+		// to populate city if selected not in cities page
+		if (this.city.config) {
+			this.city.config.currentOption = {
+				id: this.agency ? 0 : -1,
+				key: this.agency?.city._id,
+				value: this.agency?.city.job_post,
+			};
+		}
+
+		this.initializeForm();
+		// TODO: no need for this after fixing phone issue
+		setTimeout(() => {
+			this.formGroup.patchValue({ phone_number: this.agency.phone_number });
+		});
+	}
+
+	getCountriesList(searchQuery: any = ''): void {
+		this.countriesAndCitiesService
+			.getCountriesList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+			.subscribe((data: any) => {
+				this.country.options = this.agencyService.fillDropDownOption(data.docs);
+			});
+	}
+
+	// update city list on countries change
+	countryChanged($event: any): void {
+		if ($event.id) {
+			this.selectedCountryId = $event.id;
+			// reset city
+			this.formGroup.controls.city.patchValue([]);
+			this.getCitiesList();
+		}
+	}
+
+	countryCleared(): void {
+		this.formGroup.controls.city.patchValue([]);
+		this.city.options = [];
+		this.getCountriesList();
+	}
+
+	getCitiesList(searchQuery: any = ''): void {
+		if (this.selectedCountryId) {
+			this.countriesAndCitiesService
+				.getCitiesList(
+					this.selectedCountryId,
+					{ name: searchQuery?.data?.term },
+					DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+				)
+				.subscribe((data: any) => {
+					this.fillDropDownOptions(data.docs, 'city');
+				});
+		}
+	}
+
+	fillDropDownOptions(list: any, dropDown: string): void {
+		this[dropDown].options = this.agencyService.fillDropDownOption(list);
+	}
+}

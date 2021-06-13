@@ -1,0 +1,9 @@
+<div *ngIf="profileFields">
+	<hyr-application-rating-header [profileFields]="profileFields"></hyr-application-rating-header>
+	<div class="mt-3">
+		<hyr-application-rating-reviews
+			[profileFields]="profileFields"
+			(ratingSubmitted)="ratingUpdated($event)"
+		></hyr-application-rating-reviews>
+	</div>
+</div>

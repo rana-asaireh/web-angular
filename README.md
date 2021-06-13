@@ -1,13 +1,11 @@
-# hyrdd-web
+# Master-web
 
-## Git and 
-
-ing
+## Git and Branching
 
 1. each branch should have author name and ticket number with ticket title, for example **ahmad/HYR-37-setup-the-environment-and-the-main-layout **
 2. each commit should contain **ticket number **, notice that we should always use **main ticket ** number not sub ticket.
 3. notice that we have a pre-commit hook that will do prettier format and tslint, and pre-push hook that will do ng build, so you will notice some delay when pushing.
-4. when you create a branch, make sure you take it from staging, and when you create a pull request to add all front-end devs as a reviewers and the pr should be to staging.
+4. when you create a branch, make sure you take it from master, and when you create a pull request to add all front-end devs as a reviewers and the pr should be to staging.
 
 ## File Structure
 
@@ -17,8 +15,7 @@ ing
 4. anything can be shared should be in shared folder, components, pips, constants and services.
 5. no template in the same component.ts file, we should use separate html file for ts
 6. we will use angular-cli as much as we can, this will provide consistency.
-   
-📦src
+   📦src
 
 ┣ 📂app
 
@@ -92,10 +89,6 @@ ing
 
 ┃ ┃ ┃ ┃ ┗ 📜current-user.service.ts
 
-┃ ┃ ┣ 📂utilities
-
-┃ ┃ ┃ ┃ string-case.ts
-
 ┃ ┃ ┣ 📜api-paths.ts
 
 ┃ ┃ ┗ 📜constants.ts
@@ -153,19 +146,23 @@ and should be accessed like this
 
 1. try use vs code and code spell check extension to avoid spelling issues.
 
-## Reusable Components 
+## Reusable Components
 
 ### Core Input Components
 
-We have list of form input components that can be generated dynamically by schema, here the main core inputs:
+We have list of form input components that can be generated dynamically by schema,
+with the following main props **label, classes, disabled, loading, size, type, config: {optional props}**, here the main core inputs:
 
-1. TextBox, default type is **text** and can accept any input type.
+1. TextBox, default type is **text** and can accept any input type, its expose (textBoxUpdated) event.
 2. Textarea.
 3. Radio.
-4. Checkbox.
+4. Checkbox, its expose (checkboxUpdated) event.
 5. Dropdown, by default is single select, using **multiple** prop can be multi select.
 6. Datepicker.
 7. Button, with the following **props label, classes, disabled, loading, size, type**.
+8. FileUpload, its expose (fileUpdated) event.
+9. PhoneInput, its expose (checkboxUpdated) event.
+10. Counter, its exposes (increment) and (decrement) events.
 
 Schema example
 
@@ -233,12 +230,75 @@ In the template, we can pass the generated form groups using the passed schema
     </form>
 ```
 
+### Shared app Components
+
+List of main shared components:
+
+1. arrow-stepper.
+2. list-card.
+3. spinner.
+4. alert.
+5. box-card.
+6. letters-selector.
+7. modal.
+8. pagination.
+9. left-nav.
+10. search-bar.
+11. toast.
+12. user-card
+13. header.
+14. footer.
+15. logo.
+16. rating
+17. slider-range
+
+### Slider range
+
+you can use it to get range value
+
+#### use
+
+```
+<hyr-slider-range></hyr-slider-range>
+```
+
+#### inputs
+
+1. **min** default = 0
+2. **max** default = 10000
+3. **step** default = 1
+
+#### Output event
+
+    changed{from, to}
+
+### Rating
+
+rating stars could be used as the following example to show 2 of 5 stars rating:
+
+```
+<hyr-rating [rate]="2"></hyr-rating>
+```
+
+the component has the following inputs:
+
+-   rate(number): number of selected stars
+-   readonly(boolean): default true, for not selectable stars
+-   max(number): default 5, to specify number of stars
+
+as the component has the following output:
+
+-   rateChanged: emits the number of selected stars
+
 ### Spinner
+
 ### Paginator
+
 ### Button Spinner
+
 ### User Card
-  used in header, display user, user role and user avatar
-  
+
+used in header, display user, user role and user avatar
 
 ## Development server
 

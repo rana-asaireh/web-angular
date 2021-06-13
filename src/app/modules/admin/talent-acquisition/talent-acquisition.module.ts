@@ -1,0 +1,145 @@
+import { CandidateProfileComponent } from './candidate-search/candidate-profile/candidate-profile.component';
+import { CandidatesListComponent } from './candidate-search/candidates-list/candidates-list.component';
+import { JobSeekerModule } from '../../job-seeker/job-seeker.module';
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ReactiveFormsModule } from '@angular/forms';
+import { TalentAcquisitionRoutingModule } from './talent-acquisition-routing.module';
+import { StagesComponent } from './stages/stages.component';
+import { StagesListComponent } from './stages/stages-list/stages-list.component';
+import { SharedModule } from '@shared/shared.module';
+import { NgbButtonsModule, NgbDatepickerModule, NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { ApplicationPageComponent } from './application-page/application-page.component';
+import { ApplicationStagesComponent } from './application-page/application-stages/application-stages.component';
+import { ApplicationSubStagesComponent } from './application-page/application-sub-stages/application-sub-stages.component';
+import { ApplicationGeneralInformationComponent } from './application-page/application-general-information/application-general-information.component';
+import { ApplicationProfileComponent } from './application-page/application-sub-stages/application-profile/application-profile.component';
+import { ApplicationHiringProcessComponent } from './application-page/application-sub-stages/application-hiring-process/application-hiring-process.component';
+import { ApplicationProcessLogsComponent } from './application-page/application-sub-stages/application-process-logs/application-process-logs.component';
+import { ApplicationTeamFeedsComponent } from './application-page/application-sub-stages/application-team-feeds/application-team-feeds.component';
+import { ApplicationRatingComponent } from './application-page/application-sub-stages/application-rating/application-rating.component';
+import { ApplicantCardComponent } from './stages/applicant-card/applicant-card.component';
+import { ApplicantActionsListComponent } from './stages/applicant-card/applicant-actions-list/applicant-actions-list.component';
+import { RatingModalComponent } from './stages/action-modals/rating-modal/rating-modal.component';
+import { ProfileVideoModalComponent } from './stages/action-modals/profile-video-modal/profile-video-modal.component';
+import { TagsModalComponent } from './stages/action-modals/tags-modal/tags-modal.component';
+import { AddToFolderModalComponent } from './stages/action-modals/add-to-folder-modal/add-to-folder-modal.component';
+import { ShortToJobModalComponent } from './stages/action-modals/short-to-job-modal/short-to-job-modal.component';
+import { NgbCollapseModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
+import { TalentAcquisitionFiltersComponent } from './talent-acquisition-filters/talent-acquisition-filters.component';
+import { FoldersComponent } from './folders/folders.component';
+import { SuggestedCandidatesComponent } from './suggested-candidates/suggested-candidates.component';
+import { CandidateCardComponent } from './suggested-candidates/candidate-card/candidate-card.component';
+import { JobApplicantLookingStatusComponent } from './suggested-candidates/job-applicant-looking-status/job-applicant-looking-status.component';
+import { ApplicantMainInfoComponent } from './components/applicant-main-info/applicant-main-info.component';
+import { CandidateHistoryModalComponent } from './stages/action-modals/candidate-history-modal/candidate-history-modal.component';
+import { CandidateHistoryItemComponent } from './stages/action-modals/candidate-history-modal/candidate-history-item/candidate-history-item.component';
+import { InterviewActionComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/interview-action-form.component';
+import { ApplicationRatingHeaderComponent } from './application-page/application-sub-stages/application-rating/application-rating-header/application-rating-header.component';
+import { ApplicationRatingReviewsComponent } from './application-page/application-sub-stages/application-rating/application-rating-reviews/application-rating-reviews.component';
+import { RatingReviewComponent } from './application-page/application-sub-stages/application-rating/application-rating-reviews/rating-review/rating-review.component';
+import { RatingReviewFormComponent } from './application-page/application-sub-stages/application-rating/application-rating-reviews/rating-review-form/rating-review-form.component';
+import { ApplicantsTopBarComponent } from './components/applicants-top-bar/applicants-top-bar.component';
+import { BulkFeedbackModalComponent } from './components/bulk-feedback-modal/bulk-feedback-modal.component';
+import { SharedActionComponent } from './application-page/application-sub-stages/application-hiring-process/shared-action/shared-action.component';
+import { ReviewsBarComponent } from './application-page/application-sub-stages/application-rating/application-rating-header/reviews-bar/reviews-bar.component';
+import { UploadCandidateCvModalComponent } from './components/upload-candidate-cv-modal/upload-candidate-cv-modal.component';
+import { ApplicantAnalysisComponent } from './applicant-analysis/applicant-analysis.component';
+import { OfferActionFormComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/offer-action-form.component';
+import { OfferDetailsFormComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/offer-details-form/offer-details-form.component';
+import { CandidateOfferLettersListComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/candidate-offer-letters-list/candidate-offer-letters-list.component';
+import { StatusApprovalsListComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/status-approvals-list/status-approvals-list.component';
+import { SubmittedOfferStatusCardComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/submitted-offer-status-card/submitted-offer-status-card.component';
+import { BoardingActionFormComponent } from './application-page/application-sub-stages/application-hiring-process/boarding-action-form/boarding-action-form.component';
+import { ChecklistWithUploadFormComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-with-upload-action-form.component';
+import { ActionsListPipe } from './application-page/application-sub-stages/application-hiring-process/actions-list.pipe';
+import { ApplyToJobModalComponent } from './stages/action-modals/apply-to-job-modal/apply-to-job-modal.component';
+import { FoldersDetailsComponent } from './folders/folders-details/folders-details.component';
+import { SharedOfferActionsListComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/shared-offer-actions-list/shared-offer-actions-list.component';
+import { RejectOfferModalComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/shared-offer-actions-list/reject-offer-modal/reject-offer-modal.component';
+import { OffersListHistoryComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/candidate-offer-letters-list/offers-list-history/offers-list-history.component';
+import { EvaluationResultsComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/evaluation-results/evaluation-results.component';
+import { CandidateSearchComponent } from './candidate-search/candidate-search.component';
+import { ChecklistItemComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-item.component';
+import { ChecklistCategoryComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-category/checklist-category.component';
+import { ChecklistModalComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-modal/checklist-modal.component';
+import { AgencyModule } from 'src/app/modules/agency/agency.module';
+
+const declarations = [
+	StagesComponent,
+	StagesListComponent,
+	ApplicationPageComponent,
+	ApplicationStagesComponent,
+	ApplicationSubStagesComponent,
+	ApplicationGeneralInformationComponent,
+	ApplicationProfileComponent,
+	ApplicationHiringProcessComponent,
+	ApplicationProcessLogsComponent,
+	ApplicationTeamFeedsComponent,
+	ApplicationRatingComponent,
+	ApplicantCardComponent,
+	ApplicantActionsListComponent,
+	RatingModalComponent,
+	ProfileVideoModalComponent,
+	TagsModalComponent,
+	AddToFolderModalComponent,
+	ShortToJobModalComponent,
+	TalentAcquisitionFiltersComponent,
+	SuggestedCandidatesComponent,
+	CandidateCardComponent,
+	JobApplicantLookingStatusComponent,
+	FoldersComponent,
+	ApplicantMainInfoComponent,
+	CandidateHistoryModalComponent,
+	CandidateHistoryItemComponent,
+	InterviewActionComponent,
+	ApplicationRatingHeaderComponent,
+	ReviewsBarComponent,
+	ApplicationRatingReviewsComponent,
+	RatingReviewComponent,
+	RatingReviewFormComponent,
+	ApplicantsTopBarComponent,
+	UploadCandidateCvModalComponent,
+	ApplicantAnalysisComponent,
+	BulkFeedbackModalComponent,
+	ChecklistWithUploadFormComponent,
+	OfferActionFormComponent,
+	OfferDetailsFormComponent,
+	CandidateOfferLettersListComponent,
+	StatusApprovalsListComponent,
+	SubmittedOfferStatusCardComponent,
+	BoardingActionFormComponent,
+	ActionsListPipe,
+	SharedActionComponent,
+	CandidateCardComponent,
+	ApplyToJobModalComponent,
+	FoldersDetailsComponent,
+	SharedOfferActionsListComponent,
+	RejectOfferModalComponent,
+	OffersListHistoryComponent,
+	EvaluationResultsComponent,
+	CandidatesListComponent,
+	CandidateProfileComponent,
+	CandidateSearchComponent,
+	ChecklistItemComponent,
+	ChecklistCategoryComponent,
+	ChecklistModalComponent,
+];
+@NgModule({
+	declarations,
+	imports: [
+		CommonModule,
+		TalentAcquisitionRoutingModule,
+		SharedModule,
+		JobSeekerModule,
+		NgbModule,
+		NgbTooltipModule,
+		ReactiveFormsModule,
+		NgbCollapseModule,
+		NgbButtonsModule,
+		NgbDatepickerModule,
+		AgencyModule,
+	],
+	exports: [declarations],
+})
+export class TalentAcquisitionModule {}

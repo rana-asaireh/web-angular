@@ -1,0 +1,7 @@
+<hyr-arrow-stepper
+	[steps]="stages"
+	size="sm"
+	[activatePrevious]="true"
+	[activeStepIndex]="getActiveStageIndex()"
+	(stepSelected)="stepSelected($event)"
+></hyr-arrow-stepper>

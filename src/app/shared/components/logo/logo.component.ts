@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { ThemeService } from 'src/app/modules/admin/settings/theme/theme.service';
+import { apiPaths } from '../../api-paths';
 
 @Component({
 	selector: 'hyr-logo',
@@ -6,7 +8,16 @@ import { Component, OnInit } from '@angular/core';
 	styleUrls: ['./logo.component.scss'],
 })
 export class LogoComponent implements OnInit {
-	constructor() {}
+	logoName = '';
+	logoFullPath: any;
+	constructor(private themeService: ThemeService) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		// get logo on app load or update theme
+		this.themeService.themeObservable$.subscribe(theme => {
+			if (theme && theme.logo) {
+				this.logoFullPath = apiPaths.files.getFile.replace('{file_key}', theme.logo);
+			}
+		});
+	}
 }

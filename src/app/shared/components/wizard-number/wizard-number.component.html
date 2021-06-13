@@ -1,0 +1,12 @@
+<div class="d-flex flex-wrap flex-row">
+	<div *ngFor="let step of steps; index as i">
+		<button
+			(click)="stepActivated(i, step)"
+			[disabled]="step.isDisabled"
+			class="btn px-3 mx-1 font-weight-bold"
+			[ngClass]="[step.isDisabled ? 'disabled' : '', step.isActive ? 'btn-primary text-white' : 'bg-light']"
+		>
+			{{ i + 1 }}
+		</button>
+	</div>
+</div>

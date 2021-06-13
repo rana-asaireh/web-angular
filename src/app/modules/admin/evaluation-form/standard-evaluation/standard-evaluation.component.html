@@ -1,0 +1,22 @@
+<div class="w-100 bg-body d-flex flex-column primary-border">
+	<header class="page-head">
+		{{ 'settings.evaluation_form.standard_evaluation_form_preview' | translate }}
+
+		<button
+			(click)="goBack()"
+			type="button"
+			class="btn fs-14 ml-0 p-1 font-weight-bold text-decoration-none d-flex align-items-center"
+		>
+			<span class="material-icons align-items-center justify-content-center cursor-pointer"> arrow_back </span>
+			{{ 'settings.evaluation_form.back' | translate }}
+		</button>
+	</header>
+
+	<hyr-standard-evaluation-form [categories]="categories"></hyr-standard-evaluation-form>
+
+	<div class="align-self-start">
+		<button (click)="goBack()" class="btn btn-primary m-4 pl-4 pr-4">
+			{{ 'settings.evaluation_form.exit_preview' | translate }}
+		</button>
+	</div>
+</div>

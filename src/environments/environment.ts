@@ -4,7 +4,7 @@
 
 export const environment = {
 	production: false,
-	apiPath: 'http://localhost:8001',
+	apiPath: 'http://localhost:8001/api',
 };
 
 /*

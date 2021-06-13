@@ -1,0 +1,19 @@
+<div class="bg-white p-3 text-capitalize">
+	<div class="d-flex flex-column col-3">
+		<hyr-rating [rate]="total" class="fs-20"></hyr-rating>
+		<span class="font-weight-bold">{{ 'talent_acquisition.grade_ratio' | translate: { total: total } }}</span>
+		<span class="text-body-color">{{
+			'talent_acquisition.hiring_team_reviews' | translate: { reviews: profileFields.ratings.length }
+		}}</span>
+	</div>
+	<div class="col-9">
+		<div class="row">
+			<hyr-reviews-bar
+				*ngFor="let item of ratio; let index = index"
+				[stars]="5 - index"
+				[rate]="ratio[4 - index]"
+				class="col-4 mb-4"
+			></hyr-reviews-bar>
+		</div>
+	</div>
+</div>

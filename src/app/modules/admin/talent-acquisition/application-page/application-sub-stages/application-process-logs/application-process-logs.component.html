@@ -1,0 +1,40 @@
+<div class="text-headings bg-white fs-14">
+	<div class="page-head fs-14 p-3">
+		{{ 'talent_acquisition.logs' | translate }}
+	</div>
+
+	<div *ngIf="logs" class="p-3 scroll custom-scroll-bar">
+		<div
+			class="pb-3 border-bottom d-flex flex-column"
+			[ngClass]="isLast ? 'mb-1' : 'mb-3'"
+			*ngFor="let log of logs.stages; last as isLast"
+		>
+			<span class="fs-13 opacity-2">{{ log.at | date: 'd MMM, y - h:mm a' }}</span>
+			<div *ngIf="log.by; else elseBlock" class="font-weight-bold">
+				<span class="font-weight-bold mr-1">{{ 'talent_acquisition.moved_to' | translate }}</span>
+				<span class="font-weight-bold text-primary mr-1">{{ log.stage.name }}</span>
+				<span class="font-weight-bold mr-1">{{ 'talent_acquisition.by' | translate }}</span>
+				<span class="font-weight-bold text-capitalize mr-1">{{
+					log.by.first_name + ' ' + log.by.last_name
+				}}</span>
+			</div>
+			<ng-template #elseBlock>
+				<div>
+					<span class="font-weight-bold mr-1 text-capitalize">
+						{{ application.jobseeker.first_name + ' ' + application.jobseeker.last_name }}
+					</span>
+					<span class="font-weight-bold text-primary mr-1">{{ log.stage.name }}</span>
+				</div>
+			</ng-template>
+			<div *ngFor="let comment of log.comments">
+				<div class="d-flex flex-column mt-2 ml-3">
+					<span class="text-capitalize font-weight-bold">
+						{{ comment.by && comment.by.first_name + ' ' + comment.by.last_name }}</span
+					>
+					<span class="fs-13 opacity-2">{{ comment.at | date: 'd MMM, y h:mm a' }}</span>
+					<span class="font-italic opacity-4">"{{ comment.comment }}"</span>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

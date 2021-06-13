@@ -1,0 +1,87 @@
+<div class="bg-white light-shadow primary-radius m-2 text-headings fs-14">
+	<div class="page-head border-bottom p-2 justify-content-end">
+		<div class="d-flex">
+			<hyr-button
+				*ngFor="let action of actions"
+				[label]="(action.icon ? '' : action.label) | translate"
+				classes="p-1 m-1 text-body border-body"
+				[ngbTooltip]="action.label | translate"
+				placement="bottom"
+				[icon]="action.icon"
+				(clicked)="performAction(action)"
+			></hyr-button>
+		</div>
+	</div>
+	<div class="d-flex justify-content-between mb-3 p-3">
+		<div class="w-50 fs-14">
+			<div class="text-headings opacity-4">{{ '#' + jobPost.job_post_number }}</div>
+			<div class="text-headings font-weight-bold fs-15">{{ jobPost.basic_details.title }}</div>
+			<div *ngIf="jobPost.extra_details" class="text-headings opacity-4">
+				{{ jobPost.extra_details.sector.job_post }}
+			</div>
+			<div *ngIf="jobPost.extra_details" class="text-headings opacity-4">
+				{{ jobPost.extra_details.job_city.job_post + ', ' + jobPost.extra_details.job_country.job_post }}
+			</div>
+			<div class="d-flex">
+				<span class="text-headings opacity-4 mr-1">{{ 'man_power_plan.job_posted_by' | translate }}:</span>
+				<span class="text-headings opacity-4">{{ jobPost.created_by | fullName }}</span>
+			</div>
+		</div>
+		<div>
+			<hyr-job-post-pretty-status [status]="status"></hyr-job-post-pretty-status>
+		</div>
+	</div>
+	<div class="d-flex mt-4 p-3">
+		<div class="primary-border flex-grow-1 mr-2 d-flex flex-column justify-content-center align-items-center p-4">
+			<div class="text-headings font-weight-bold">{{ jobPost.views }}</div>
+			<div class="text-headings opacity-4">{{ 'man_power_plan.no_of_views' | translate }}</div>
+		</div>
+		<div
+			class="border border-primary flex-grow-1 mr-2 d-flex flex-column justify-content-center align-items-center p-4 cursor-pointer"
+			[routerLink]="'/admin/talent-acquisition/application/' + jobPost._id"
+		>
+			<div class="text-primary font-weight-bold">{{ jobPost.applicants_count }}</div>
+			<div class="text-primary opacity-4">{{ 'man_power_plan.no_of_applications' | translate }}</div>
+		</div>
+		<div class="primary-border flex-grow-1 mr-2 d-flex flex-column justify-content-center align-items-center p-4">
+			<div class="text-headings font-weight-bold">{{ jobPost.basic_details.number_of_vacancies }}</div>
+			<div class="text-headings opacity-4">{{ 'man_power_plan.no_of_vacancies' | translate }}</div>
+		</div>
+		<div
+			class="text-heading primary-border flex-grow-1 mr-2 d-flex flex-column justify-content-center align-items-center p-4"
+		>
+			<div class="font-weight-bold"></div>
+			<div class="opacity-4">{{ 'man_power_plan.closed_vacancies' | translate }}</div>
+		</div>
+		<div class="primary-border flex-grow-1 mr-2 d-flex flex-column justify-content-center align-items-center p-4">
+			<div class="text-headings font-weight-bold"></div>
+			<div class="text-headings opacity-4">{{ 'man_power_plan.no_of_days_open' | translate }}</div>
+		</div>
+	</div>
+</div>
+
+<ng-template #expiryDateModal let-modal>
+	<div>
+		<div class="modal-header">
+			<h4 class="modal-title" id="modal-basic-title">
+				{{ 'man_power_plan.select_expiry_date' | translate }}
+			</h4>
+			<button type="button" class="close btn btn-outline-primary" aria-label="Close" (click)="modal.dismiss()">
+				<span class="material-icons" aria-hidden="true"> close </span>
+			</button>
+		</div>
+		<form [formGroup]="expiryDateForm">
+			<div class="modal-body">
+				<hyr-form-input [input]="expiryDate" [form]="expiryDateForm"></hyr-form-input>
+			</div>
+			<div class="modal-footer">
+				<hyr-button
+					label="man_power_plan.save"
+					classes="btn-outline-primary"
+					[disabled]="expiryDateForm.invalid"
+					(clicked)="modal.close()"
+				></hyr-button>
+			</div>
+		</form>
+	</div>
+</ng-template>

@@ -1,4 +1,4 @@
 export const environment = {
 	production: true,
-	apiPath: 'http://hyrrd.io',
+	apiPath: (window as any)?.env?.apiUrl || 'https://XXXX.hyrdd.io/api/',
 };

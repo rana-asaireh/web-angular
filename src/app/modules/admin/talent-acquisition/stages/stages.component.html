@@ -1,0 +1,47 @@
+<div class="row">
+	<div class="col-12 mb-4">
+		<hyr-stages-list
+			[activeStage]="activeStage"
+			[stagesList]="stagesList"
+			(stageSelected)="stageSelected($event)"
+		></hyr-stages-list>
+	</div>
+	<div class="col-md-3">
+		<hyr-talent-acquisition-filters (filter)="filterApplicationList($event)"></hyr-talent-acquisition-filters>
+	</div>
+	<div class="col-md-9" *ngIf="applicantsList">
+		<div class="mb-3">
+			<hyr-applicants-top-bar
+				[jobId]="jobId"
+				[activeStage]="activeStage"
+				(cvUploaded)="cvUploaded($event)"
+				(bulkFeedbackSubmitted)="bulkFeedbackSubmitted($event)"
+				[stagesList]="stagesList"
+			></hyr-applicants-top-bar>
+		</div>
+		<hyr-applicant-card
+			[actions]="actions"
+			(applicantToggled)="applicantToggled($event)"
+			[applicantData]="applicantData"
+			[jobDetails]="jobDetails"
+			[defaultCurrency]="defaultCurrency"
+			(reloadApplication)="getApplicantsList(jobId, activeStage._id, pagination.page)"
+			*ngFor="let applicantData of applicantsList.docs"
+		></hyr-applicant-card>
+
+		<div class="no-results-msg text-capitalize" *ngIf="!applicantsList?.totalDocs">
+			<span class="material-icons fs-60"> plagiarism </span>
+			{{ 'talent_acquisition.no_applicants_in_this_stage' | translate }}
+		</div>
+
+		<hyr-pagination
+			*ngIf="applicantsList && applicantsList.totalPages > 1"
+			class="d-flex align-items-end justify-content-end flex-fill"
+			(valueChange)="changePage($event)"
+			[page]="pagination.page"
+			[collectionSize]="pagination.collectionSize"
+			[pageSize]="pagination.pageSize"
+			[maxSize]="5"
+		></hyr-pagination>
+	</div>
+</div>

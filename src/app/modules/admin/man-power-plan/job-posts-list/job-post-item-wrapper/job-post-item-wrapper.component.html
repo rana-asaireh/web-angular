@@ -1,0 +1,71 @@
+<div class="row">
+	<div class="col-3">
+		<hyr-left-side-filter
+			[showSubmitButton]="false"
+			[sections]="filterSections"
+			(formSubmitted)="filterFormSubmitted($event)"
+			(filterChanged)="filterFormSubmitted($event)"
+			(queryChanged)="filterFormSubmitted($event)"
+		>
+		</hyr-left-side-filter>
+	</div>
+	<div class="col-9">
+		<div class="w-100 pb-4 border-bottom d-flex justify-content-between align-items-center">
+			<div class="d-flex align-items-center">
+				<div class="d-flex justify-content-center align-items-center mx-2">
+					<hyr-form-input
+						[input]="orgStructDropdown"
+						[form]="form"
+						(dropdownChanged)="orgStructureChange($event)"
+					>
+					</hyr-form-input>
+				</div>
+				<hyr-form-input
+					*ngIf="type === 'job_requisitions'"
+					[input]="jobRequisitionType"
+					[form]="form"
+					(dropdownChanged)="jobRequisitionTypeChange($event)"
+				></hyr-form-input>
+			</div>
+			<hyr-button
+				*ngIf="type === 'budgeted_vacancies' && canCreate"
+				classes="btn btn-primary mt-4"
+				label="man_power_plan.add_vacancy"
+				(clicked)="addBudgetedVacancies()"
+			></hyr-button>
+		</div>
+		<div class="w-100">
+			<div
+				*ngIf="jobPostList.docs && jobPostList.docs.length === 0"
+				class="text-headings d-flex justify-content-center opacity-2 m-5"
+			>
+				{{ 'man_power_plan.no_results_found' | translate }}
+			</div>
+			<div *ngFor="let jobPost of jobPostList.docs">
+				<hyr-job-post-item
+					[jobPost]="jobPost"
+					[form]="postsFormGroup"
+					[type]="type"
+					[received]="received"
+					(editJobPostItem)="editJobPostItem.emit($event)"
+					(deleteJobPostItem)="deleteJobPostItem.emit($event)"
+					(jobPostUpdated)="jobPostUpdated()"
+					[userOrgStructures]="userOrgStructures"
+					[websiteSettings]="websiteSettings"
+					[canUpdate]="canUpdate"
+					[canDelete]="canDelete"
+				></hyr-job-post-item>
+			</div>
+			<hyr-pagination
+				*ngIf="jobPostList && jobPostList.totalPages > 1"
+				(valueChange)="changePage($event)"
+				[page]="pagination.page"
+				[collectionSize]="pagination.collectionSize"
+				[pageSize]="pagination.pageSize"
+				class="d-flex align-items-end justify-content-end flex-fill text-capitalize m-1"
+				[maxSize]="5"
+			>
+			</hyr-pagination>
+		</div>
+	</div>
+</div>

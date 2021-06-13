@@ -1,23 +1,29 @@
 // Color system
 $white: #ffffff;
-$black: #000;
+$headings-color: #333333;
+$black: $headings-color;
 $primary: #3177f6;
 $secondary: #594bcd;
 $success: #1dd1a1;
 $info: #1dd1a1;
 $warning: #f7b44a;
 $danger: #ef5d5d;
-$border-color: #e1e1e1;
-$headings-color: #333333;
-$text-color: #808d93;
-$input-color: #818e94;
+$light-danger: #f3babd;
+$border-color: #f1f1f1;
+$text-color: $headings-color;
+$input-color: $headings-color;
 $body-bg: #f4f7fc;
+$light-blue: #d7e0f1;
+$light-blue-200: #e2e9f2;
+$light-blue-300: #d2dde8;
 $body-color: #808d93;
 $blue: #3177f6;
 $light: #f1f2f4;
 $gray-800: #343a40;
 $dark: $gray-800;
-
+$readonly-bg: #ededed61;
+$link-hover-color: $headings-color;
+$gold: #edb249;
 $theme-colors: () !default;
 
 $theme-colors: map-merge(
@@ -32,6 +38,9 @@ $theme-colors: map-merge(
 		'dark': $dark,
 		'body': $body-bg,
 		'headings': $headings-color,
+		'black': $black,
+		'body-color': $body-color,
+		'gold': $gold,
 	),
 	$theme-colors
 );
@@ -52,10 +61,64 @@ $box-shadow: 0.0625rem 0.0625rem 0.125rem $black;
 $box-shadow-sm: $box-shadow;
 $box-shadow-lg: $box-shadow;
 $light-shadow: 0px 3px 30px rgba(0, 0, 0, 0.06);
+
 //border
 $border-width: 1px;
 $border: $border-width solid $border-color;
 
-$header-height: 86px;
+//card
+$card-border-color: #e9ecf2;
+$card-box-shadow: 0rem 0.1875rem 1.875rem rgba(0, 0, 0, 0.06);
+$card-border: $border-width solid $card-border-color;
+
+//modal
+$modal-footer-bg: #f4f7fc;
+$header-height: 75px;
 $navbar-padding-y: 18px;
 $navbar-padding-x: 22px;
+
+//nav
+$navbar-light-brand-hover-color: $headings-color;
+$navbar-light-hover-color: $headings-color;
+$navbar-light-active-color: $headings-color;
+$navbar-dark-hover-color: $headings-color;
+$navbar-dark-active-color: $headings-color;
+$page-heading-bg-color: #fbfcfe;
+$action-buttons-color: #333333;
+
+$pagination-bg: transparent;
+$pagination-border-width: 0;
+
+$pagination-color: #818e94;
+
+$pagination-padding-y: 9px;
+$pagination-padding-x: 18px;
+
+$modal-content-border-radius: 10px;
+$modal-content-border-width: none;
+
+$grid-breakpoints: (
+	xs: 0,
+	sm: 480px,
+	md: 768px,
+	lg: 1025px,
+	xl: 1440px,
+);
+
+$input-btn-padding-y: 0.6rem;
+
+// This variable affects the `.h-*` and `.w-*` classes.
+$sizes: ();
+// stylelint-disable-next-line scss/dollar-variable-default
+$sizes: map-merge(
+	(
+		12_5: 12.5%,
+		25: 25%,
+		50: 50%,
+		75: 75%,
+		100: 100%,
+		auto: auto,
+	),
+	$sizes
+);
+$btn-padding-x: 10px;

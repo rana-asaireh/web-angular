@@ -1,0 +1,28 @@
+<ul class="d-flex flex-row stepper flex-wrap mb-0 pt-2">
+	<li
+		class="stepper-item mb-2"
+		*ngFor="let step of steps; index as i"
+		[ngClass]="[
+			size,
+			step.name ? '' : 'd-none',
+			activatePrevious && i <= activeStepIndex ? 'bg-primary text-white' : ''
+		]"
+	>
+		<div class="d-flex flex-column align-items-start justify-content-center h-100 py-2 pl-5">
+			<span [ngClass]="[size === 'lg' ? 'fs-13' : 'fs-12']" *ngIf="subTitle">
+				{{ subTitle | translate }}
+				{{ i + 1 }}
+			</span>
+			<span
+				class="text-capitalize primary-text"
+				[ngClass]="[
+					activatePrevious && i <= activeStepIndex ? 'text-white' : '',
+					size === 'lg' ? 'fs-14 font-weight-bold' : 'fs-13'
+				]"
+				[title]="step.name"
+			>
+				{{ step.name }}
+			</span>
+		</div>
+	</li>
+</ul>

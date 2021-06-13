@@ -1,0 +1,193 @@
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
+import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { Counter } from '@shared/components/form-inputs/components/counter/counter';
+import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { OFFER_REQUISITION_TYPE } from '@shared/constants';
+import { OfferRequisition } from '@shared/models/offer-requisition.model';
+import { User } from '@shared/models/user.model';
+import { FullNamePipe } from '@shared/pipes/full-name.pipe';
+import { UsersService } from 'src/app/modules/admin/users/services/users.service';
+
+@Component({
+	selector: 'hyr-offer-requisition-submit-form',
+	templateUrl: './offer-requisition-submit-form.component.html',
+	styleUrls: ['./offer-requisition-submit-form.component.scss'],
+})
+export class OfferRequisitionSubmitFormComponent implements OnChanges {
+	formGroup: FormGroup = new FormGroup({});
+	@Output() formSubmitted = new EventEmitter<any>();
+	@Output() usersSearched = new EventEmitter<any>();
+	@Input() type: string | null = '';
+	@Input() users = [];
+	@Input() loading = false;
+	@Input() currentOfferRequisition: OfferRequisition | undefined;
+	selectedUsers: any[] = [];
+	approversLevelsCounter = new Counter({
+		key: 'approversLevelsCounter',
+		value: 1,
+		label: 'settings.offer_settings.number_of_approvers',
+		validation: {
+			required: true,
+		},
+		config: {
+			isReadOnly: true,
+		},
+	});
+
+	approvers: InputBase<string> = new Dropdown({
+		key: 'approvers',
+		label: '',
+		value: '',
+		placeholder: '',
+		validation: {
+			required: true,
+		},
+		config: {
+			hideTopLabel: true,
+			multiple: true,
+			isSearchable: true,
+		},
+	});
+
+	constructor(
+		private inputsGenerator: InputsGeneratorService,
+		private fb: FormBuilder,
+		private ref: ChangeDetectorRef,
+		private fullName: FullNamePipe,
+		private usersService: UsersService,
+	) {}
+
+	ngOnChanges(): void {
+		this.formGroup.addControl(
+			'approversLevelsCounter',
+			this.inputsGenerator.generateFormControl(this.approversLevelsCounter),
+		);
+		this.setApprvoers();
+
+		this.formGroup.addControl(
+			'levels',
+			new FormArray([
+				new FormGroup({
+					approvers: this.inputsGenerator.generateFormControl(this.approvers),
+				}),
+			]),
+		);
+
+		this.formGroup.addControl('org_structure', new FormControl(true));
+		if (this.currentOfferRequisition) {
+			this.populateOfferRequisitionData();
+		}
+		this.updateSelectedUsers();
+	}
+
+	updateSelectedUsers(): void {
+		this.selectedUsers = [];
+		this.formGroup.value.levels?.forEach((level: { approvers: User[] }) => {
+			if (level.approvers) {
+				level.approvers?.forEach(approver => {
+					if (approver) {
+						this.selectedUsers.push(approver);
+					}
+				});
+			}
+		});
+		this.setApprvoers();
+		this.approvers.options = this.approvers.options?.filter((option: { key: string }) => {
+			return this.selectedUsers.indexOf(option.key) === -1;
+		});
+	}
+	get levels(): FormArray {
+		return this.formGroup.get('levels') as FormArray;
+	}
+
+	levelGroup(index: number): FormGroup {
+		return this.levels.controls[index] as FormGroup;
+	}
+
+	// build and populate update form with data
+	populateOfferRequisitionData(): void {
+		if (!this.currentOfferRequisition) {
+			return;
+		}
+		const req = {
+			approvers: this.currentOfferRequisition.final_approvers,
+		};
+
+		if (req && req.approvers) {
+			this.formGroup.controls.approversLevelsCounter.patchValue(req.approvers.length);
+			this.formGroup = this.fb.group({
+				approversLevelsCounter: this.inputsGenerator.generateFormControl(this.approversLevelsCounter),
+				org_structure: this.fb.control(new FormControl(false)),
+				levels: this.fb.array(
+					req.approvers.map(() => {
+						return new FormGroup({
+							approvers: this.inputsGenerator.generateFormControl(this.approvers),
+						});
+					}),
+				),
+			});
+			this.ref.detectChanges();
+			req.approvers.forEach((res, index) => {
+				this.levelGroup(index).patchValue(res);
+			});
+			this.levels.patchValue(req.approvers);
+			this.formGroup.controls.approversLevelsCounter.patchValue(this.levels.length);
+			this.formGroup.get('org_structure')?.patchValue(this.type === OFFER_REQUISITION_TYPE.ORGANIZATION);
+		}
+	}
+
+	addLevel(): void {
+		this.levels.push(
+			new FormGroup({
+				approvers: this.inputsGenerator.generateFormControl(this.approvers),
+			}),
+		);
+
+		this.formGroup.controls.approversLevelsCounter.patchValue(this.levels.length);
+	}
+
+	removeLastLevel(): void {
+		this.levels.controls[this.levels.length - 1].reset();
+		this.updateSelectedUsers();
+		this.levels.removeAt(this.levels.length - 1);
+	}
+
+	onSubmit(): void {
+		this.formGroup.value.levels.forEach((level: any, index: number) => {
+			level.order = index + 1;
+		});
+		this.formSubmitted.emit(this.formGroup.value);
+	}
+
+	dropdownChanged = (): void => {
+		this.updateSelectedUsers();
+	};
+
+	dropdownRemoved = (): void => {
+		this.updateSelectedUsers();
+	};
+
+	setApprvoers(): void {
+		this.approvers.options = this.users.map((user: User, index: number) => {
+			return {
+				id: index,
+				key: user._id,
+				value: this.fullName.transform(user),
+			};
+		});
+	}
+
+	loadUsers(searchQuery: any = ''): void {
+		this.usersService.getUsersList({ name: searchQuery?.data?.term }).subscribe((users: any) => {
+			this.users = users.docs;
+			this.setApprvoers();
+			this.updateSelectedUsers();
+		});
+	}
+
+	dropdownSearched(event: any): void {
+		this.loadUsers(event);
+	}
+}

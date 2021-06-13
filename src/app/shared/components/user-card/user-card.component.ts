@@ -1,6 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { CurrentUserService } from 'src/app/shared/services/current-user/current-user.service';
-import { User } from '../../models/User';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { DEFAULT_USER_LOGO_CLASS, USER_TYPES } from '@shared/constants';
+import { User } from '../../models/user.model';
+import { properCase, removeNonWord } from '../../utilities/string';
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'hyr-user-card',
@@ -11,23 +14,37 @@ export class UserCardComponent implements OnInit {
 	user: User | null = null;
 	userRole = '';
 	userLogo = '';
-	constructor(private currentUserService: CurrentUserService) {}
+	isMenuActive = false;
+	DEFAULT_USER_LOGO_CLASS = DEFAULT_USER_LOGO_CLASS;
+	userLogoLoadingError = false;
+	userTypes = USER_TYPES;
+	constructor(public currentUserService: CurrentUserService, private router: Router) {}
 
 	ngOnInit(): void {
 		// Todo:: example to be removed
 
 		const userData = this.currentUserService.getUserData();
 		if (userData) {
-			this.user = userData;
-			this.userRole = (userData.roles && userData.roles.length && userData.roles[0]) || '';
-			this.userLogo = userData.userLogo;
+			this.user = userData.user;
+			this.userRole = (this.user.roles && this.user.roles.length && this.user.roles[0].name) || '';
 		}
-		this.currentUserService.userData$.subscribe(({ user }) => {
-			if (user) {
-				this.user = user;
-				this.userRole = (user.roles && user.roles.length && user.roles[0]) || '';
-				this.userLogo = user.userLogo;
+		this.currentUserService.userData$.subscribe(data => {
+			if (data && data.user) {
+				const currentUser = data.user;
+				this.user = currentUser;
+				this.userRole =
+					(currentUser.roles &&
+						currentUser.roles.length &&
+						currentUser.roles.map((role: any) => removeNonWord(properCase(role.name), ' ')).join(', ')) ||
+					'';
+				this.userLogo = currentUser.userLogo;
 			}
 		});
+	}
+
+	logout(): void {
+		this.currentUserService.removeUserData();
+		this.router.navigateByUrl('/auth');
+		window.location.reload();
 	}
 }

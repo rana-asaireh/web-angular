@@ -1,0 +1,60 @@
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+import { ManPowerPlanRoutingModule } from './man-power-plan-routing.module';
+import { JobPostsListComponent } from './job-posts-list/job-posts-list.component';
+import { SharedModule } from '@shared/shared.module';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { JobPostSubmitFormComponent } from './job-posts-list/job-post-submit-form/job-post-submit-form.component';
+import { JobPostSubmitComponent } from './job-posts-list/job-post-submit/job-post-submit.component';
+import { ReactiveFormsModule } from '@angular/forms';
+import { JobPostFieldComponent } from './job-posts-list/job-post-submit-form/job-post-field/job-post-field.component';
+import { JobPostItemComponent } from './job-posts-list/job-post-item/job-post-item.component';
+import { InfoSectionComponent } from './job-posts-list/job-post-item/info-section/info-section.component';
+import { JobPostDetailsComponent } from './job-posts-list/job-post-item/job-post-details/job-post-details.component';
+import { JobPostApproversComponent } from './job-posts-list/job-post-item/job-post-approvers/job-post-approvers.component';
+import { JobPostStatusComponent } from './job-posts-list/job-post-item/job-post-status/job-post-status.component';
+import { JobPostItemWrapperComponent } from './job-posts-list/job-post-item-wrapper/job-post-item-wrapper.component';
+import { PublishedPostWrapperComponent } from './job-posts-list/published-post-wrapper/published-post-wrapper.component';
+import { PublishedPostItemComponent } from './job-posts-list/published-post-wrapper/published-post-item/published-post-item.component';
+import { JobPostPrettyStatusComponent } from './job-posts-list/job-post-pretty-status/job-post-pretty-status.component';
+import { JobPostDetailsPageComponent } from './job-posts-list/job-post-details-page/job-post-details-page.component';
+import { ReasonForRejectionComponent } from './job-posts-list/reason-for-rejection/reason-for-rejection.component';
+import { ScheduledInterviewsComponent } from './job-posts-list/scheduled-interviews/scheduled-interviews.component';
+import { ScheduledInterviewItemComponent } from './job-posts-list/scheduled-interviews/scheduled-interview-item/scheduled-interview-item.component';
+import { SharedApplicationsListComponent } from './job-posts-list/shared-applications-list/shared-applications-list.component';
+import { SharedApplicationItemComponent } from './job-posts-list/shared-applications-list/shared-application-item/shared-application-item.component';
+import { TalentAcquisitionModule } from '../talent-acquisition/talent-acquisition.module';
+
+@NgModule({
+	declarations: [
+		JobPostsListComponent,
+		JobPostSubmitFormComponent,
+		JobPostSubmitComponent,
+		JobPostFieldComponent,
+		JobPostItemComponent,
+		InfoSectionComponent,
+		JobPostDetailsComponent,
+		JobPostApproversComponent,
+		JobPostStatusComponent,
+		JobPostItemWrapperComponent,
+		PublishedPostWrapperComponent,
+		PublishedPostItemComponent,
+		JobPostPrettyStatusComponent,
+		JobPostDetailsPageComponent,
+		ReasonForRejectionComponent,
+		ScheduledInterviewsComponent,
+		ScheduledInterviewItemComponent,
+		SharedApplicationsListComponent,
+		SharedApplicationItemComponent,
+	],
+	imports: [
+		CommonModule,
+		ManPowerPlanRoutingModule,
+		SharedModule,
+		NgbModule,
+		ReactiveFormsModule,
+		TalentAcquisitionModule,
+	],
+})
+export class ManPowerPlanModule {}

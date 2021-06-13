@@ -1,0 +1,88 @@
+import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { apiPaths } from '@shared/api-paths';
+import { map } from 'rxjs/operators';
+import { HttpClient } from '@angular/common/http';
+
+@Injectable({
+	providedIn: 'root',
+})
+export class OfferLetterService {
+	constructor(private http: HttpClient) {}
+
+	/**
+	 * get offer letters list
+	 * @return Observable
+	 */
+	getAll(filter: {} = {}): Observable<any> {
+		return this.http.get(apiPaths.admin.offerSettings.getAll, { params: filter }).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	/**
+	 * get variables list
+	 * @return Observable
+	 */
+	getVariables(): Observable<any> {
+		return this.http.get(apiPaths.admin.offerSettings.getVariables).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	/**
+	 * get offer letter item
+	 * @return Observable
+	 */
+	getItem(id: string | null): Observable<any> {
+		return this.http.get(apiPaths.admin.offerSettings.getItem.replace('{id}', id as string)).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	/**
+	 * create new offer letter
+	 * @return Observable
+	 */
+	create(orgStructureFormData: any): Observable<any> {
+		return this.http.post(apiPaths.admin.offerSettings.create, orgStructureFormData).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	/**
+	 * update offer letter
+	 * @return Observable
+	 */
+	update(evaluationFormData: any, id: string | null): Observable<any> {
+		return this.http
+			.put(apiPaths.admin.offerSettings.update.replace('{id}', id as string), evaluationFormData)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+
+	/**
+	 * delete offer letter
+	 * @return Observable
+	 */
+	delete(id: string, restored: boolean = false): Observable<any> {
+		return this.http
+			.delete(`${apiPaths.admin.offerSettings.delete.replace('{id}', id as string)}?_restore=${restored}`)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
+	}
+}

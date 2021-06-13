@@ -1,0 +1,10 @@
+<hyr-left-side-filter
+	class="pr-3"
+	[searchTerm]="searchTerm"
+	[formGroup]="formGroup"
+	[sections]="filterSections"
+	[hideSearchBar]="hideSearchBar"
+	(formSubmitted)="filterFormSubmitted($event)"
+	(filterChanged)="filterChanged($event)"
+	(subSectionSearchChanged)="subSectionSearchChanged($event)"
+></hyr-left-side-filter>

@@ -1,0 +1,11 @@
+<div class="d-flex flex-wrap">
+	<div class="mr-2" *ngFor="let tag of tags; index as i">
+		<hyr-tags-item
+			*ngIf="tag?.created_by_employer === !isJobseeker"
+			[tag]="tag"
+			[index]="i"
+			[enableRemove]="enableRemove"
+			(tagRemoved)="confirmRemoveTag($event)"
+		></hyr-tags-item>
+	</div>
+</div>

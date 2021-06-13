@@ -1,0 +1,135 @@
+import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { apiPaths } from '@shared/api-paths';
+import { map } from 'rxjs/operators';
+import { HttpClient } from '@angular/common/http';
+
+@Injectable({
+	providedIn: 'root',
+})
+export class JobSeekerJobsService {
+	constructor(private http: HttpClient) {}
+
+	mainInfoList: any[] = [];
+	optionsList: any[] = [];
+
+	/**
+	 * get all jobs items
+	 * @return Observable
+	 */
+	getJobsList(page: number): Observable<any> {
+		return this.http.get(`${apiPaths.jobSeeker.jobPost}?page=${page}`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	/**
+	 * filter jobs list
+	 * @return Observable
+	 */
+	filterJobsList(query: any): Observable<any> {
+		return this.http.get(`${apiPaths.jobSeeker.filterJobs}${query}`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	/**
+	 * get job details
+	 * @return Observable
+	 */
+	getJobDetails(id: string | null): Observable<any> {
+		return this.http.get(`${apiPaths.jobSeeker.jobDetails.replace('{id}', id as string)}`).pipe(
+			map((details: any) => {
+				return details;
+			}),
+		);
+	}
+
+	/**
+	 * apply for job
+	 * @return Observable
+	 */
+	applyForJob(id: string | null): Observable<any> {
+		return this.http.post(apiPaths.jobSeeker.applyForJob, { job_post: id }).pipe(
+			map((details: any) => {
+				return details;
+			}),
+		);
+	}
+
+	resetMainInfoArray(): void {
+		this.mainInfoList = [];
+	}
+
+	// generate main info formatted array
+	generateMainInfoData(name: string, extraDetails: any, preferable: any): any {
+		if (name === 'years_of_experience') {
+			this.mainInfoList.push({
+				label: name,
+				value: `${extraDetails?.years_of_experience_from} - ${extraDetails?.years_of_experience_to} Years`,
+			});
+		} else if (name === 'monthly_salary_range') {
+			this.mainInfoList.push({
+				label: name,
+				value: `${extraDetails?.expected_monthly_salary_from} - ${extraDetails?.expected_monthly_salary_to}`,
+			});
+		} else if (name === 'languages') {
+			this.mainInfoList.push({
+				label: name,
+				value: preferable.languages.map((language: any) => {
+					return ` ${language.job_post}`;
+				}),
+			});
+		} else if (name === 'gender' || name === 'marital_status') {
+			this.mainInfoList.push({
+				label: name,
+				value: preferable[name].job_post,
+			});
+		} else if (name === 'driving_license') {
+			this.mainInfoList.push({
+				label: name,
+				value: preferable[name],
+			});
+		} else if (name === 'joining_date') {
+			this.mainInfoList.push({
+				label: name,
+				value: extraDetails?.immediately ? 'Immediately' : extraDetails?.joining_date,
+			});
+		} else {
+			this.mainInfoList.push({
+				label: name,
+				value: extraDetails[name]?.job_post,
+			});
+		}
+
+		return this.mainInfoList;
+	}
+
+	/**
+	 * get list of main job info cards
+	 * @return Observable
+	 */
+	getMainInfoList(): Promise<any> {
+		return new Promise(resolve => {
+			resolve(this.mainInfoList);
+		});
+	}
+
+	// fill options list of drop down
+	fillDropDownOption(listArray: any): Promise<any> {
+		this.optionsList = [];
+		return new Promise(resolve => {
+			listArray.map((item: any) => {
+				this.optionsList.push({
+					id: item._id,
+					name: item.job_seeker,
+				});
+				resolve(this.optionsList);
+			});
+		});
+	}
+}

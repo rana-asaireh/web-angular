@@ -1,0 +1,181 @@
+@import 'src/app/styles/variables';
+
+/* The container */
+.container-checkbox {
+	display: flex;
+	position: relative;
+	cursor: pointer;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+
+	/* Hide the browser's default checkbox */
+	input {
+		position: absolute;
+		opacity: 0;
+		cursor: pointer;
+	}
+
+	.label {
+		margin-left: 20px;
+	}
+
+	&.is-card {
+		display: flex;
+		align-items: center;
+		min-height: 40px;
+		.checkmark {
+			top: 15px;
+			left: 12px;
+		}
+
+		&.checked {
+			border: 1px solid var(--primary);
+		}
+	}
+	&.is-icon {
+		.label {
+			margin-left: 0;
+		}
+		justify-content: center;
+		min-height: 100px;
+		&.checked {
+			color: var(--primary);
+		}
+	}
+
+	.image-container {
+		height: 45px;
+		img {
+			height: 100%;
+		}
+	}
+	/* Create a custom checkbox */
+	.checkmark {
+		position: absolute;
+		top: 50%;
+		transform: translateY(-8px);
+		left: 2px;
+		height: 17px;
+		width: 17px;
+		background-color: #f1f1f1;
+		border-radius: 2px;
+
+		/* Style the checkmark/indicator */
+		&:after {
+			right: 6px;
+			top: 3px;
+			width: 5px;
+			height: 10px;
+			content: '';
+			position: absolute;
+			display: none;
+			border: solid white;
+			border-width: 0 3px 3px 0;
+			-webkit-transform: rotate(45deg);
+			-ms-transform: rotate(45deg);
+			transform: rotate(45deg);
+		}
+	}
+
+	&.lg {
+		.checkmark {
+			height: 22px;
+			width: 22px;
+			border-radius: 4px;
+
+			&:after {
+				right: 8px;
+				top: 6px;
+				width: 5px;
+				height: 10px;
+			}
+		}
+	}
+
+	/* On mouse-over, add a grey background color */
+	&:hover input ~ .checkmark {
+		background-color: #ccc;
+	}
+
+	/* When the checkbox is checked, add a blue background */
+	input:checked ~ .checkmark {
+		background-color: var(--primary);
+	}
+
+	/* Show the checkmark when checked */
+	input:checked ~ .checkmark:after {
+		display: block;
+	}
+}
+
+.form-check {
+	padding-left: 0;
+}
+
+.switch-checkbox {
+	display: flex;
+	justify-content: center;
+
+	/* Hide default HTML checkbox */
+	input {
+		opacity: 0;
+		width: 0;
+		height: 0;
+	}
+
+	/* The slider */
+	.slider {
+		position: relative;
+		cursor: pointer;
+		height: 24px;
+		min-width: 50px;
+		top: 0;
+		right: 0;
+		bottom: 0;
+		background-color: #ccc;
+		-webkit-transition: 0.4s;
+		transition: 0.4s;
+	}
+
+	.slider:before {
+		position: absolute;
+		content: '';
+		height: 18px;
+		width: 18px;
+		left: 4px;
+		bottom: 3px;
+		background-color: white;
+		-webkit-transition: 0.4s;
+		transition: 0.4s;
+	}
+
+	input:checked + .slider {
+		background-color: var(--primary);
+	}
+
+	input:focus + .slider {
+		box-shadow: 0 0 1px var(--primary);
+	}
+
+	input:checked + .slider:before {
+		-webkit-transform: translateX(4px);
+		-ms-transform: translateX(24px);
+		transform: translateX(24px);
+	}
+
+	/* Rounded sliders */
+	.slider {
+		border-radius: 34px;
+	}
+
+	.slider:before {
+		border-radius: 50%;
+	}
+}
+
+.btn:focus,
+.btn.focus {
+	box-shadow: none;
+}

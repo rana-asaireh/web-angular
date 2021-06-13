@@ -1,0 +1,255 @@
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { Counter } from '@shared/components/form-inputs/components/counter/counter';
+
+@Component({
+	selector: 'hyr-criteria-form',
+	templateUrl: './criteria-form.component.html',
+	styleUrls: ['./criteria-form.component.scss'],
+})
+export class CriteriaFormComponent implements OnInit, OnChanges {
+	@Output() formSubmitted = new EventEmitter<any>();
+	form: FormGroup = new FormGroup({});
+	@Input() criteriaFormItem = { _id: '', name: '' };
+	@Input() formGroup: FormGroup = new FormGroup({});
+	@Input() evaluationFormDetails: any;
+	@Input() action = 'create';
+	innerCriteriasWeights = 0;
+	showInnerCriteriasWeightWarningMessage = false;
+	totalCriteriaWeight: InputBase<string> = new TextBox({
+		key: 'totalCriteriaWeight',
+		label: 'settings.evaluation_form.weight',
+		placeholder: 'settings.evaluation_form.weight',
+		type: 'number',
+		validation: {
+			required: true,
+			min: 0,
+			max: 100,
+		},
+		config: {
+			hideTopLabel: true,
+		},
+	});
+	criteriaCount = new Counter({
+		key: 'criteriaCount',
+		value: 1,
+		label: '',
+		validation: {
+			required: true,
+		},
+		config: {
+			isReadOnly: true,
+			hideTopLabel: true,
+			min: 1,
+		},
+	});
+	criteriaWeight: InputBase<string> = new TextBox({
+		key: 'weight',
+		label: 'settings.evaluation_form.weight',
+		placeholder: 'settings.evaluation_form.weight',
+		type: 'number',
+		validation: {
+			required: true,
+			min: 0,
+			max: 100,
+		},
+		config: {
+			hideTopLabel: true,
+		},
+	});
+	criteriaName: InputBase<string> = new TextBox({
+		key: 'name',
+		label: '',
+		placeholder: 'settings.evaluation_form.criteria_name',
+		validation: {
+			required: true,
+		},
+		config: {
+			hideTopLabel: true,
+		},
+	});
+
+	constructor(
+		private inputsGenerator: InputsGeneratorService,
+		private fb: FormBuilder,
+		private changeDetectRef: ChangeDetectorRef,
+	) {}
+
+	ngOnInit(): void {}
+
+	ngOnChanges(): void {
+		this.formGroup.addControl('criteriaForms', new FormGroup({}));
+
+		// generate and populate update form when evaluationFormDetails available
+		if (this.action === 'update') {
+			this.generateUpdateCriteriaForm();
+		} else {
+			this.initializeCriteriaForm();
+		}
+	}
+
+	getInnerWeightTotal(): void {
+		this.innerCriteriasWeights = 0;
+
+		// get inner inputs total weight
+		this.criterias.controls.forEach((weight: FormGroup) => {
+			if (weight?.controls?.weight?.value) {
+				this.innerCriteriasWeights += Number(weight?.controls?.weight?.value);
+			}
+		});
+	}
+
+	validateInnerWeights(event: any): void {
+		// show warning message if total not equal 100
+		this.showInnerCriteriasWeightWarningMessage = this.innerCriteriasWeights !== 100;
+
+		// validate and correct the input
+		if (this.innerCriteriasWeights > 100) {
+			event.control.patchValue(100 - (this.innerCriteriasWeights - Number(event.control.value)));
+		}
+	}
+
+	// on criteria input updated check if the total max equals 100 if not validate the input
+	criteriaWeightUpdated(event: any): void {
+		this.getInnerWeightTotal();
+		this.validateInnerWeights(event);
+	}
+
+	// max total should be 100 and min = 0
+	totalCriteriaWeightUpdated(): void {
+		if (this.totalCriteriaWeightControl.value < 0 || this.totalCriteriaWeightControl.value > 100) {
+			this.totalCriteriaWeightControl.patchValue(0);
+		}
+	}
+
+	removeSpaces(name: string): string {
+		if (name) {
+			return name.replace(/ /g, '');
+		}
+		return '';
+	}
+
+	// get totalCriteriaWeight control for apply update
+	get totalCriteriaWeightControl(): FormControl {
+		return this.criteriaForms.controls[this.removeSpaces(this.criteriaFormItem.name)].get(
+			'totalCriteriaWeight',
+		) as FormControl;
+	}
+
+	// get criteriaForms control
+	get criteriaForms(): any {
+		return this.formGroup.get('criteriaForms') as FormGroup;
+	}
+
+	// get criterias control
+	get criterias(): any {
+		return this.criteriaForms.controls[this.removeSpaces(this.criteriaFormItem.name)]?.get(
+			'criterias',
+		) as FormArray;
+	}
+
+	get criteriaListCount(): any {
+		return this.criteriaForms.controls[this.removeSpaces(this.criteriaFormItem.name)].controls
+			.criteriaCount as FormControl;
+	}
+
+	// initialize empty criteria form
+	initializeCriteriaForm(): void {
+		this.criteriaForms.addControl(
+			this.removeSpaces(this.criteriaFormItem.name),
+			this.fb.group({
+				name: new FormControl(this.criteriaFormItem.name),
+				totalCriteriaWeight: this.inputsGenerator.generateFormControl(this.totalCriteriaWeight),
+				criteriaCount: this.inputsGenerator.generateFormControl(this.criteriaCount),
+				criterias: this.fb.array([
+					new FormGroup({
+						name: this.inputsGenerator.generateFormControl(this.criteriaName),
+						weight: this.inputsGenerator.generateFormControl(this.criteriaWeight),
+					}),
+				]),
+			}),
+		);
+	}
+
+	// to get item index when select category from the side panel for update case
+	getItemIndex(): number {
+		return this.evaluationFormDetails.categories.findIndex((element: any) => {
+			return this.removeSpaces(element?.name) === this.removeSpaces(this.criteriaFormItem.name);
+		});
+	}
+
+	// build and populate update form with data
+	generateUpdateCriteriaForm(): void {
+		// if selected category not already preselected then
+		// initialize empty criteria form with empty category schema [in update case]
+		if (this.getItemIndex() < 0) {
+			this.initializeCriteriaForm();
+			this.evaluationFormDetails.categories.push({
+				criteria: [
+					{
+						display_name: '',
+						weight: null,
+					},
+				],
+				name: this.criteriaFormItem.name,
+				weight: null,
+				_id: this.removeSpaces(this.criteriaFormItem.name),
+			});
+		}
+
+		this.criteriaForms.addControl(
+			this.removeSpaces(this.criteriaFormItem.name),
+			this.fb.group({
+				name: new FormControl(this.criteriaFormItem.name),
+				totalCriteriaWeight: this.inputsGenerator.generateFormControl(this.totalCriteriaWeight),
+				criteriaCount: this.inputsGenerator.generateFormControl(this.criteriaCount),
+				criterias: this.fb.array(
+					this.evaluationFormDetails.categories[this.getItemIndex()].criteria.map(() => {
+						return new FormGroup({
+							name: this.inputsGenerator.generateFormControl(this.criteriaName),
+							weight: this.inputsGenerator.generateFormControl(this.criteriaWeight),
+						});
+					}),
+				),
+			}),
+		);
+
+		this.totalCriteriaWeightControl.patchValue(this.evaluationFormDetails.categories[this.getItemIndex()].weight);
+		this.criterias.patchValue(
+			this.evaluationFormDetails.categories[this.getItemIndex()].criteria.map((item: any) => {
+				return {
+					name: item.display_name,
+					weight: item.weight,
+				};
+			}),
+		);
+
+		this.changeDetectRef.detectChanges();
+		this.criteriaListCount.patchValue(this.criterias.length);
+	}
+
+	addCriteria(): void {
+		this.criterias.push(
+			new FormGroup({
+				name: this.inputsGenerator.generateFormControl(this.criteriaName),
+				weight: this.inputsGenerator.generateFormControl(this.criteriaWeight),
+			}),
+		);
+	}
+
+	removeLatestCriteria(): void {
+		if (this.criterias.length - 1) {
+			this.criterias.removeAt(this.criterias.length - 1);
+		}
+	}
+
+	removeCriteria(index: number): void {
+		if (this.criterias.length > 1) {
+			this.criterias.removeAt(index);
+			this.criteriaListCount?.setValue(this.criterias.length);
+		}
+	}
+}

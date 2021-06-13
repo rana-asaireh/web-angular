@@ -5,6 +5,7 @@
 /* Importing Font files. */
 @import 'assets/fonts/ubuntu/ubuntu-font-faces.css';
 @import 'assets/fonts/material-icons/material-icons-font-face.css';
+@import 'assets/fonts/icomoon-fonts/style.css';
 
 /* Apply variables. */
 @import 'app/styles/variables.scss';
@@ -12,7 +13,15 @@
 /* Importing Bootstrap SCSS file. */
 @import '~bootstrap/scss/bootstrap';
 
+@import 'app/styles/customization.scss';
+
 @import '~@ng-select/ng-select/themes/default.theme.css';
+
+@import '~intl-tel-input/build/css/intlTelInput.css';
 
 /*Helpers classes to be used directly in dom elements */
 @import 'app/styles/helpers';
+@import 'app/styles/modal.scss';
+@import 'app/styles/toast.scss';
+@import 'app/styles/ng-select.scss';
+@import 'app/styles/ngb-date.scss';

@@ -1,0 +1,88 @@
+import { Component, Input, OnInit } from '@angular/core';
+import { ApplicationDetailService } from '../../../application-detail.service';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TranslateService } from '@ngx-translate/core';
+import { HiringOfferModel } from '@shared/models/hiring-offer.model';
+import { JobPostGETModel } from '@shared/models/job-post.model';
+import { Applicant } from '@shared/models/applicant';
+
+@Component({
+	selector: 'hyr-offer-action-form',
+	templateUrl: './offer-action-form.component.html',
+	styleUrls: ['./offer-action-form.component.scss'],
+})
+export class OfferActionFormComponent implements OnInit {
+	constructor(
+		private applicationDetailService: ApplicationDetailService,
+		private toastService: ToastService,
+		private translationService: TranslateService,
+	) {}
+
+	@Input() applicationId = '';
+	@Input() application!: Applicant;
+	@Input() jobPost!: JobPostGETModel;
+	activeOffer: HiringOfferModel | undefined;
+	isGenerateNewOfferShown = false;
+	isOffersListShown = false;
+
+	ngOnInit(): void {
+		this.getApplicationOffers();
+	}
+
+	offerSubmitted($event: any): void {
+		if (this.applicationId) {
+			this.applicationDetailService.generateOfferLetter(this.applicationId, $event).subscribe(() => {
+				this.isGenerateNewOfferShown = false;
+				this.getApplicationOffers();
+
+				this.toastService.show(
+					this.translationService.instant('talent_acquisition.offer_letter_generated_successfully'),
+					{
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
+			});
+		}
+	}
+
+	// 0 rejected 1 accepted 2 pending 3 waiting
+	getApplicationOffers(active: boolean = true): void {
+		if (this.applicationId) {
+			this.applicationDetailService
+				.getApplicationOffersHistory(this.applicationId, active)
+				.subscribe((data: HiringOfferModel[]) => {
+					// if the request to get active then fill active offer
+					if (active) {
+						this.activeOffer = data.find((offer: HiringOfferModel) => {
+							return offer.active_offer;
+						});
+
+						// if no active offer then show offer form
+						if (!this.activeOffer) {
+							this.isGenerateNewOfferShown = true;
+							this.isOffersListShown = false;
+						} else {
+							this.isOffersListShown = true;
+						}
+					}
+				});
+		}
+	}
+
+	offerShared($event: any): void {
+		this.applicationDetailService.shareOfferLetter($event).subscribe(() => {
+			this.getApplicationOffers();
+			this.toastService.show(this.translationService.instant('talent_acquisition.offer_shared_with_approver'), {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+		});
+	}
+
+	regenerateNewOfferClicked(): void {
+		this.isGenerateNewOfferShown = true;
+		this.isOffersListShown = false;
+	}
+}

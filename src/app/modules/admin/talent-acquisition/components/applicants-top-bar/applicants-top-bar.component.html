@@ -1,0 +1,61 @@
+<div class="d-flex flex-wrap justify-content-between">
+	<div class="d-flex">
+		<hyr-button
+			icon="perm_identity"
+			classes="btn-sm fs-12"
+			label="talent_acquisition.suggested_Candidates"
+		></hyr-button>
+		<!--TODO:: this should be refactored to depend on actions-->
+		<hyr-button
+			icon="app_registration"
+			classes="btn-sm fs-12 border-left"
+			label="talent_acquisition.bulk_feedback"
+			(clicked)="showModal(bulkFeedbackModal, 'md')"
+			*ngIf="
+				activeStage.name !== applicationStages.APPLICATION &&
+				activeStage.name !== applicationStages.REVIEWED &&
+				activeStage.name !== applicationStages.UNSUCCESSFUL &&
+				activeStage.name !== applicationStages.JUNK
+			"
+		></hyr-button>
+		<hyr-button
+			fontIcon="icomoon-export-to-excel"
+			classes="btn-sm fs-12 border-left"
+			label="talent_acquisition.export_to_excel"
+		></hyr-button>
+		<hyr-button
+			icon="upload_file"
+			classes="btn-sm fs-12 border-left"
+			label="talent_acquisition.upload_cv"
+			(clicked)="showModal(uploadCvModal, 'xl')"
+		></hyr-button>
+	</div>
+	<div class="d-flex justify-content-between">
+		<div class="mr-2">
+			<hyr-button
+				classes="btn-sm btn-outline-primary fs-12"
+				label="talent_acquisition.offer_letter_issued"
+			></hyr-button>
+		</div>
+		<hyr-button
+			classes="btn-sm btn-primary fs-12"
+			label="talent_acquisition.applicant_analysis"
+			routerLink="/admin/talent-acquisition/applicant-analysis/{{ jobId }}"
+		></hyr-button>
+	</div>
+</div>
+
+<!--Upload candidate cv-->
+<ng-template #uploadCvModal>
+	<hyr-upload-cv-submit (formSubmitted)="cvUploaded.emit($event)" (closeModal)="closeModal()"></hyr-upload-cv-submit>
+</ng-template>
+
+<!--Bulk Feed back modal-->
+<ng-template #bulkFeedbackModal>
+	<hyr-bulk-feedback-modal
+		[stagesList]="stagesList"
+		[activeStage]="activeStage"
+		(formSubmitted)="bulkFeedbackSubmitted.emit($event)"
+		(closeModal)="closeModal()"
+	></hyr-bulk-feedback-modal>
+</ng-template>

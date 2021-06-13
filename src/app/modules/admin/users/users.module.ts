@@ -2,12 +2,13 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { UserDetailComponent } from './user-detail/user-detail.component';
 import { UsersListComponent } from './users-list/users-list.component';
-import { RouterModule } from '@angular/router';
 import { UsersComponent } from './users.component';
-import { SharedModule } from 'src/app/shared/shared.module';
+import { SharedModule } from '@shared/shared.module';
+import { ReactiveFormsModule } from '@angular/forms';
+import { UsersRoutingModule } from './users-routing.module';
 
 @NgModule({
 	declarations: [UsersComponent, UsersListComponent, UserDetailComponent],
-	imports: [CommonModule, RouterModule, SharedModule],
+	imports: [CommonModule, SharedModule, ReactiveFormsModule, UsersRoutingModule],
 })
 export class UsersModule {}

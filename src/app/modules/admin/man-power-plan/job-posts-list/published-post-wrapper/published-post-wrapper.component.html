@@ -1,0 +1,47 @@
+<div class="row">
+	<div class="col-3">
+		<hyr-left-side-filter
+			[showSubmitButton]="false"
+			[searchTerm]="searchTerm"
+			[sections]="filterSections"
+			(formSubmitted)="filterFormSubmitted($event)"
+			(searchUpdated)="searchUpdated($event)"
+			(filterChanged)="filterChanged($event)"
+			(queryChanged)="filterFormSubmitted($event)"
+		>
+		</hyr-left-side-filter>
+	</div>
+	<div class="col-9">
+		<div class="w-100 pb-4">
+			<div class="d-flex">
+				<span class="text-headings mr-1">{{ postCount }}</span>
+				<span class="text-headings opacity-3">{{ 'man_power_plan.vacancies' | translate }}</span>
+			</div>
+			<hr />
+		</div>
+		<div class="w-100">
+			<div
+				*ngIf="jobPostsList.docs && jobPostsList.docs.length === 0"
+				class="text-headings d-flex justify-content-center opacity-2 m-5"
+			>
+				{{ 'man_power_plan.no_results_found' | translate }}
+			</div>
+			<div *ngFor="let jobPost of jobPostsList.docs">
+				<hyr-published-post-item
+					[jobPost]="jobPost"
+					(deleteJobPostItem)="deleteJobPostItem($event._id)"
+				></hyr-published-post-item>
+			</div>
+			<hyr-pagination
+				*ngIf="jobPostsList && jobPostsList.totalPages > 1"
+				(valueChange)="changePage($event)"
+				[page]="pagination.page"
+				[collectionSize]="pagination.collectionSize"
+				[pageSize]="pagination.pageSize"
+				class="d-flex align-items-end justify-content-end flex-fill text-capitalize m-1"
+				[maxSize]="5"
+			>
+			</hyr-pagination>
+		</div>
+	</div>
+</div>

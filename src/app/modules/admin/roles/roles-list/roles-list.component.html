@@ -1,0 +1,73 @@
+<div
+	*ngIf="loaded && !roles.docs.length && !searchQuery.name && !searchQuery.status"
+	class="user-list-container h-100 d-flex flex-column bg-white"
+>
+	<div class="d-flex align-items-center justify-content-center h-100">
+		<div class="create-user align-middle text-center">
+			<div class="create-user-section">
+				<div class="material-icons fs-65 text-primary">people</div>
+				<div class="create-user-label text-capitalize fs-20 mb-3 text-headings">
+					{{ 'settings.admin.roles.create_label' | translate }}
+				</div>
+			</div>
+			<div class="create-user-action">
+				<hyr-button
+					classes="btn-primary text-capitalize px-4 py-2 fs-16"
+					label="settings.admin.users.create_button"
+					routerLink="./create"
+					*ngIf="canCreate"
+				>
+				</hyr-button>
+			</div>
+		</div>
+	</div>
+</div>
+<div
+	*ngIf="(loaded && roles.docs.length) || searchQuery.name || searchQuery.status"
+	class="bg-white h-100 d-flex flex-column"
+>
+	<div class="page-head">
+		<h2 class="fs-20 m-0">{{ 'settings.roles.list.header_text' | translate }}</h2>
+		<div class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center">
+			<hyr-search-bar
+				class="mr-1"
+				[isLoading]="false"
+				[hideFilter]="false"
+				(formSubmitted)="submitSearch($event)"
+				[filter]="'active'"
+			></hyr-search-bar>
+			<hyr-button
+				classes="btn-primary text-capitalize rounded px-4 my-1"
+				label="settings.admin.users.create_new"
+				routerLink="./create"
+				*ngIf="canCreate"
+			>
+			</hyr-button>
+		</div>
+	</div>
+	<hyr-alert *ngIf="alertMessage" [alertType]="alertType" [message]="alertMessage"></hyr-alert>
+
+	<div class="row p-4">
+		<hyr-list-card
+			class="col-12 col-md-4 text-capitalize"
+			*ngFor="let role of roles.docs; index as i"
+			[label]="role.name"
+			[id]="role._id"
+			(delete)="onDelete(role)"
+			(edit)="onEdit(role._id)"
+			[canEdit]="canEdit && !role.deleted"
+			[canDelete]="canDelete && !role.fixed"
+			[deleted]="role.deleted"
+		></hyr-list-card>
+	</div>
+	<hyr-no-results-found [noResultsFound]="noResultsFound"></hyr-no-results-found>
+	<hyr-pagination
+		*ngIf="roles.docs"
+		class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
+		(valueChange)="changePage($event)"
+		[page]="pagination.page"
+		[collectionSize]="pagination.collectionSize"
+		[pageSize]="pagination.pageSize"
+		[maxSize]="5"
+	></hyr-pagination>
+</div>

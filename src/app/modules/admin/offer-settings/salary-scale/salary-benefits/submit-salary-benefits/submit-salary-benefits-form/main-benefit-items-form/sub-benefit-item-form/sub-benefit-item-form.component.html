@@ -1,0 +1,35 @@
+<div class="d-flex flex-column">
+	<h5 class="text-warning fs-16 my-3" *ngIf="showSubPercentageTotalWarningMessage">
+		{{ 'settings.offer_settings.total_sub_percentage_should_be_less_than_100' | translate }}
+	</h5>
+	<div class="d-flex mb-2 bg-body py-3 col-md-5" *ngFor="let subBenefit of subBenefits.controls; let index = index">
+		<div class="col-md-6 col-lg-4">
+			<hyr-form-input [controlName]="'name'" [input]="name" [form]="subBenefitFormGroup(index)"></hyr-form-input>
+		</div>
+		<div class="col-md-4">
+			<hyr-form-input
+				[controlName]="'percentage'"
+				[input]="percentage"
+				[form]="subBenefitFormGroup(index)"
+				(textBoxUpdated)="percentageUpdated()"
+			></hyr-form-input>
+		</div>
+		<div class="mt-4 pt-2">
+			<hyr-button
+				icon="delete_outline"
+				classes="btn-outline-danger btn-sm p-1 fs-33"
+				type="button"
+				(clicked)="removeSubBenefit(index)"
+			>
+			</hyr-button>
+		</div>
+	</div>
+
+	<hyr-button
+		label="settings.offer_settings.add_sub_benefit"
+		classes="btn-outline-primary btn-sm px-1 fs-12"
+		type="button"
+		(clicked)="addNewSubBenefitForm()"
+	>
+	</hyr-button>
+</div>

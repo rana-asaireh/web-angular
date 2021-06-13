@@ -1,0 +1,77 @@
+<div
+	class="position-relative"
+	[ngClass]="[input.config?.multiple ? 'multi' : 'single', input.config?.classes || '']"
+	(mouseenter)="showDeleteIcon = true"
+	(mouseleave)="showDeleteIcon = false"
+>
+	<div class="row flex-row mx-0">
+		<ngx-awesome-uploader
+			#uploader
+			[adapter]="adapter"
+			[uploadType]="input.config?.multiple ? 'multi' : 'single'"
+			(fileAdded)="fileAdded()"
+			[fileMaxSize]="input.config?.fileMaxSize ? input.config?.fileMaxSize : maxFileSize"
+			[accept]="input.config?.accept ? input.config?.accept : ''"
+			(uploadSuccess)="fileUploaded($event)"
+			class="uploader-wrapper d-flex"
+			[showPreviewContainer]="input.config?.showPreviewContainer ? true : false"
+			[ngClass]="input.config?.bottomPreview ? '' : 'flex-column-reverse'"
+		>
+			<!--Custom template -->
+			<div class="dropzoneTemplate" id="dropzoneTemplate">
+				<!--Single file uploader container-->
+				<div
+					class="d-flex flex-column justify-content-center align-items-center file-placeholder primary-radius primary-border w-100"
+					*ngIf="!uploader!.files.length && !input.config?.multiple && !input.config?.asButton"
+					[ngStyle]="{ background: input.config?.bg }"
+				>
+					{{ input['label'] | translate }}
+					<span class="material-icons" *ngIf="input.config?.icon">
+						{{ input.config?.icon }}
+					</span>
+				</div>
+				<hyr-button *ngIf="input.config?.asButton" [label]="input.label" classes="btn-primary"></hyr-button>
+			</div>
+		</ngx-awesome-uploader>
+
+		<div class="mx-4 align-self-center">
+			<h5 class="d-flex fs-20">{{ input.config?.mainHint | translate }}</h5>
+			<span class="d-flex fs-14 gray-text">{{ input.config?.subHint | translate }}</span>
+		</div>
+	</div>
+
+	<!--uploader button -->
+	<hyr-button
+		[label]="input['label']"
+		type="button"
+		class="my-2"
+		id="submit-btn"
+		size="sm"
+		(clicked)="showUploadFileDialog()"
+		*ngIf="input.config?.multiple"
+		[classes]="'btn-outline-primary w-100'"
+	>
+	</hyr-button>
+
+	<!--progress for single file uploader-->
+	<ngb-progressbar
+		*ngIf="
+			!input.config?.multiple &&
+			adapter.uploadProgress !== 0 &&
+			adapter.uploadProgress !== 100 &&
+			uploader.files.length
+		"
+		type="success"
+		[value]="adapter.uploadProgress"
+	>
+	</ngb-progressbar>
+
+	<!--Remove file icon-->
+	<span
+		class="material-icons text-danger remove-btn"
+		(click)="removeFiles()"
+		*ngIf="uploader!.files.length && showDeleteIcon && !input.config?.multiple"
+	>
+		cancel
+	</span>
+</div>

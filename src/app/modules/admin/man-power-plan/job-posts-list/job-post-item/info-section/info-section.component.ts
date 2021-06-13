@@ -1,0 +1,225 @@
+import { Component, Input, OnInit, OnChanges, SimpleChanges, Output, EventEmitter, ViewChild } from '@angular/core';
+import { FullNamePipe } from '@shared/pipes/full-name.pipe';
+import { JobPostListService } from '../../job-post-list.service';
+import { JOB_POST_ITEM_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { EditJobPostEvent, JobPost } from '@shared/models/job-post-item.model';
+import { Router } from '@angular/router';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { ReasonForRejectionComponent } from '../../reason-for-rejection/reason-for-rejection.component';
+import { FormGroup } from '@angular/forms';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { TranslateService } from '@ngx-translate/core';
+import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { formatDate } from '@angular/common';
+
+@Component({
+	selector: 'hyr-info-section',
+	templateUrl: './info-section.component.html',
+	styleUrls: ['./info-section.component.scss'],
+})
+export class InfoSectionComponent implements OnInit, OnChanges {
+	@Input() type = '';
+	@Input() received = false;
+	@Input() showActions = true;
+	@Input() jobPost!: JobPost;
+	@Input() websiteSettings: any = null;
+	@Output() jobPostUpdated = new EventEmitter<any>();
+	@Output() editJobPostItem = new EventEmitter<EditJobPostEvent>();
+	@ViewChild('expiryDateModal') expiryDateModal: any;
+	recruiterStr = '';
+	hiringMgrStr = '';
+	status = '';
+	actions: any[] = [];
+	currency = '';
+	expiryDateForm: FormGroup = new FormGroup({});
+	expiryDate!: Datepicker;
+
+	constructor(
+		private jobPostListService: JobPostListService,
+		private toastService: ToastService,
+		private router: Router,
+		private modalService: NgbModal,
+		private translate: TranslateService,
+		private inputsGenerator: InputsGeneratorService,
+	) {}
+
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.jobPost) {
+			this.formatRecruiterStr();
+			this.formatHiringMgrStr();
+		}
+	}
+
+	ngOnInit(): void {
+		this.init();
+	}
+
+	init(): void {
+		this.getStatus();
+		if (this.type === 'job_requisitions' && this.received) {
+			this.actions = this.jobPostListService.getReceivedJobActions(this.jobPost as any);
+		} else {
+			this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(this.status);
+		}
+	}
+
+	formatRecruiterStr(): void {
+		const arr = [];
+		const fullNamePipe = new FullNamePipe();
+		for (const rec of this.jobPost.basic_details.recruiters) {
+			const recSt = fullNamePipe.transform(rec as any);
+			arr.push(recSt);
+		}
+		this.recruiterStr = arr.join(', ');
+	}
+
+	formatHiringMgrStr(): void {
+		const arr = [];
+		const fullNamePipe = new FullNamePipe();
+		for (const mgr of this.jobPost.basic_details.hiring_managers) {
+			for (const admin of mgr.admins) {
+				const adminSt = fullNamePipe.transform(admin as any);
+				if (arr.indexOf(adminSt) === -1) {
+					arr.push(adminSt);
+				}
+			}
+		}
+		this.hiringMgrStr = arr.join(', ');
+	}
+
+	// preform an action on job post like: approve, publish or cancel
+	actOnJob(action: string, data?: string): void {
+		let body = {};
+		if (action === JOB_POST_ITEM_ACTIONS.REJECT_JOB) {
+			body = { reason: data };
+		} else if (action === JOB_POST_ITEM_ACTIONS.RE_OPEN_JOB) {
+			body = { expiry_date: data };
+		}
+		this.jobPostListService.performAction(this.jobPost._id, action, body).subscribe(res => {
+			this.jobPost = res;
+			if (
+				action === JOB_POST_ITEM_ACTIONS.PUBLISH_JOB ||
+				action === JOB_POST_ITEM_ACTIONS.APPROVE_JOB ||
+				action === JOB_POST_ITEM_ACTIONS.REJECT_JOB
+			) {
+				this.jobPostUpdated.emit();
+			} else {
+				this.jobPostUpdated.emit(res._id);
+			}
+			this.init();
+			this.toastService.show(this.translate.instant('man_power_plan.success'), {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+		});
+	}
+
+	showDetails(): void {
+		this.router.navigate(['admin/man-power-plan/details', { jobPostId: this.jobPost._id }]);
+	}
+
+	performAction(action: { key: string }): void {
+		if (action.key === JOB_POST_ITEM_ACTIONS.DETAILS) {
+			this.showDetails();
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.REQUEST_JOB) {
+			this.editJobPostItem.emit({
+				jobPost: this.jobPost,
+				requestJob: true,
+			});
+		} else if (action.key === 'reject_job') {
+			this.openReasonForRejectionModal();
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.RE_OPEN_JOB) {
+			this.openExpiryDateModal(action);
+		} else {
+			this.openConfirmation(action);
+		}
+	}
+
+	openExpiryDateModal(action: any): void {
+		const today = new Date();
+		const expiryDate = new Date(this.jobPost.extra_details?.expiry_date || '');
+		if (today < expiryDate) {
+			// if the job is not expired yet open it, else open expiry date modal
+			this.openConfirmation(action);
+			return;
+		}
+		this.initExpiryDateForm();
+		this.modalService.open(this.expiryDateModal, { ariaLabelledBy: 'modal-basic-title' }).result.then(
+			() => {
+				const value = this.expiryDateForm.value.expiryDate;
+				const date = new Date(value.year, value.month - 1, value.day);
+				const formattedDate = formatDate(date, 'yyyy-MM-dd', 'en-US');
+				this.actOnJob('re_open_job', formattedDate);
+			},
+			() => {},
+		);
+	}
+
+	initExpiryDateForm(): void {
+		const oldExpiryDate = new Date(this.jobPost.extra_details?.expiry_date || '');
+		const today = new Date();
+		let maxDate: any;
+		const minValue: any = {};
+		if (oldExpiryDate > today) {
+			maxDate = oldExpiryDate;
+		} else {
+			maxDate = today;
+		}
+		maxDate.setDate(maxDate.getDate() + 1);
+		minValue.day = maxDate.getDate();
+		minValue.month = maxDate.getMonth() + 1;
+		minValue.year = maxDate.getFullYear();
+		this.expiryDate = new Datepicker({
+			key: 'expiryDate',
+			label: '',
+			value: minValue,
+			placeholder: '',
+			validation: { required: true, min: minValue },
+			config: {
+				hideTopLabel: true,
+			},
+		});
+		this.expiryDateForm = new FormGroup({});
+		this.expiryDateForm.addControl('expiryDate', this.inputsGenerator.generateFormControl(this.expiryDate));
+	}
+
+	getStatus(): void {
+		const status_history = this.jobPost.status_history;
+		if (status_history.length === 0) {
+			this.status = '';
+			return;
+		}
+		this.status = status_history[status_history.length - 1].status.name;
+
+		// check for expiry date
+		const expiryDate = new Date(this.jobPost.extra_details?.expiry_date || '');
+		if (this.jobPost.extra_details?.expiry_date && expiryDate < new Date()) {
+			this.status = this.status.split(' - ')[0] + ' - Expired';
+		}
+	}
+
+	openReasonForRejectionModal(): void {
+		const form = new FormGroup({});
+		const modal = this.modalService.open(ReasonForRejectionComponent, { centered: true });
+		modal.componentInstance.form = form;
+		modal.result
+			.then(() => {
+				// save button clicked
+				this.actOnJob(JOB_POST_ITEM_ACTIONS.REJECT_JOB, form.value.reason);
+			})
+			.catch(() => {});
+	}
+
+	openConfirmation(action: any): void {
+		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
+		modalReference.componentInstance.body = this.translate.instant(action.confirmationLabel);
+		modalReference.result
+			.then(() => {
+				// perform action on job
+				this.actOnJob(action.key);
+			})
+			.catch(() => {});
+	}
+}

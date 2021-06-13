@@ -1,1 +1,47 @@
-<p>user-detail works!</p>
+<div class="user-create-container h-100 d-flex flex-column mt-2 bg-white">
+	<hyr-alert [alertType]="alertType" [message]="alertMessage"></hyr-alert>
+	<div
+		class="user-create-container-header rounded-bottom p-4 d-flex flex-column flex-md-row justify-content-between align-items-center border-bottom"
+	>
+		<h2 class="fs-20 text-capitalize mb-2 mb-md-0">
+			{{ 'settings.admin.users.user_details.' + action | translate }}
+		</h2>
+	</div>
+
+	<div class="p-2 mt-sm-4">
+		<form
+			*ngIf="roles?.options?.length"
+			(ngSubmit)="onSubmit()"
+			class="d-flex flex-column flex-md-row align-content-center text-capitalize text-headings"
+			[formGroup]="form"
+		>
+			<div class="d-flex flex-column justify-content-between px-3 w-100">
+				<div class="row my-1">
+					<hyr-form-input class="col-12 col-md-4" [input]="firstName" [form]="form"></hyr-form-input>
+					<hyr-form-input class="col-12 col-md-4" [input]="lastName" [form]="form"></hyr-form-input>
+					<hyr-form-input class="col-12 col-md-4" [input]="email" [form]="form"></hyr-form-input>
+				</div>
+
+				<div class="row my-1">
+					<hyr-form-input class="col-12 col-md-4" [input]="mobileNumber" [form]="form"></hyr-form-input>
+					<hyr-form-input
+						class="col-12 col-md-4 text-capitalize w-100"
+						[class]="'w-100'"
+						[input]="roles"
+						[form]="form"
+						(dropDownSearch)="dropDownSearch($event)"
+					></hyr-form-input>
+				</div>
+				<div class="row my-3 mt-2">
+					<hyr-button
+						type="submit"
+						class="w-100 col-12 col-md-2"
+						[classes]="'btn btn-primary text-capitalize w-100'"
+						label="{{ 'settings.admin.forms.' + action | translate }}"
+					>
+					</hyr-button>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

@@ -1,0 +1,64 @@
+@import 'src/app/styles/variables';
+
+.stepper {
+	overflow-x: hidden;
+	padding: 0;
+	list-style: none;
+	position: relative;
+
+	&::before {
+		position: absolute;
+		top: 0;
+		left: 0;
+		height: 100%;
+		content: '';
+		width: calc(100% - 20px);
+		background: #fff;
+	}
+}
+
+.stepper-item {
+	flex: 100%;
+	background: $body-bg;
+	margin-bottom: 15px;
+	margin-left: -10px;
+	clip-path: polygon(20px 50%, 0% 0%, calc(100% - 20px) 0%, 100% 50%, calc(100% - 20px) 100%, 0% 100%);
+
+	&.lg {
+		max-height: 60px;
+		min-height: 50px;
+		max-width: 200px;
+	}
+	&.sm {
+		max-height: 50px;
+		min-height: 40px;
+		max-width: 150px;
+	}
+
+	&.current {
+		background: #fff;
+		font-weight: bold;
+	}
+
+	&.complete {
+	}
+
+	&:first-child {
+		margin-left: -18px;
+		&.lg {
+			max-width: 215px;
+		}
+		&.sm {
+			max-width: 160px;
+		}
+		background: $body-bg;
+	}
+
+	span {
+		display: inline-block;
+		max-width: 82%;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+}

@@ -1,0 +1,199 @@
+import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
+import { apiPaths } from '@shared/api-paths';
+import { BenefitsList } from '@shared/models/benefits.model';
+import { Pagination } from '@shared/models/pagination.model';
+import { ToastService } from '@shared/services/toast/toast.service';
+import {
+	DROPDOWN_VALUES_SECTIONS_ROUTES,
+	DROPDOWN_VALUES_SECTION_TYPES,
+	getPaginationInitials,
+	TOAST_DEFAULT_DELAY,
+	ADMIN_ROLES,
+} from '@shared/constants';
+import { DropdownValuesPopupService } from '../popups/popup.service';
+import { BenefitsService } from './benefits.service';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+
+@Component({
+	selector: 'hyr-benefits',
+	templateUrl: './benefits.component.html',
+	styleUrls: ['./benefits.component.scss'],
+})
+export class BenefitsComponent implements OnInit {
+	pagination: Pagination = getPaginationInitials();
+	benefitsList: BenefitsList | null = null;
+	searchQuery: any = {
+		name: '',
+		status: '',
+	};
+	canCreate = false;
+	canUpdate = false;
+	canDelete = false;
+	type = '';
+	iconUrl = '';
+	apiPaths = apiPaths;
+	constructor(
+		private benefitsService: BenefitsService,
+		private route: Router,
+		private translate: TranslateService,
+		private toastService: ToastService,
+		private dropdownValuesPopupService: DropdownValuesPopupService,
+		private currentUserService: CurrentUserService,
+	) {}
+
+	ngOnInit(): void {
+		this.type = this.route.url.includes(DROPDOWN_VALUES_SECTIONS_ROUTES.JOB_SEEKER)
+			? DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER
+			: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST;
+		this.loadBenefits();
+		this.initRoles();
+	}
+
+	initRoles(): void {
+		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.BENEFITS_CREATE);
+		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.BENEFITS_UPDATE);
+		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.BENEFITS_DELETE);
+	}
+
+	loadBenefits(): void {
+		this.benefitsService
+			.getBenefitsList(
+				{
+					page: this.pagination.page,
+					name: this.searchQuery.name,
+					status: this.searchQuery.status,
+				},
+				this.type,
+			)
+			.subscribe(
+				(res: BenefitsList) => {
+					this.benefitsList = res;
+					this.setPagination(res.page, res.totalDocs, res.limit);
+				},
+				() => {},
+				() => {},
+			);
+	}
+
+	setPagination(page: number, collectionSize: number, pageSize: number): void {
+		if (this.pagination) {
+			this.pagination.page = page;
+			this.pagination.collectionSize = collectionSize;
+			this.pagination.pageSize = pageSize;
+		}
+	}
+
+	onDelete(item: any): void {
+		this.dropdownValuesPopupService
+			.openDeleteConfirmation(
+				item[this.type + '_enabled'] ? this.translate.instant('Delete') : this.translate.instant('Restore'),
+				item[this.type + '_enabled']
+					? this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_delete')
+					: this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_restore'),
+			)
+			.result.then(
+				() => {
+					this.benefitsService.deleteBenefit(item._id, this.type, !item[this.type + '_enabled']).subscribe(
+						() => {
+							this.toastService.show(
+								item[this.type + '_enabled']
+									? this.translate.instant('settings.dropdown_values.deleted_successfully')
+									: this.translate.instant('settings.dropdown_values.restored_successfully'),
+								{
+									classname: 'bg-success text-light',
+									delay: TOAST_DEFAULT_DELAY,
+								},
+							);
+							this.loadBenefits();
+						},
+						_ => {},
+						() => {},
+					);
+				},
+				() => {},
+			);
+	}
+
+	createNew(): void {
+		this.dropdownValuesPopupService
+			.openCreatePopup(this.translate.instant('settings.dropdown_values.add'), [
+				{
+					inputName: 'name',
+					inputValue: '',
+				},
+				{
+					inputName: 'icon',
+					inputValue: '',
+				},
+			])
+			.result.then(
+				(result: any) => {
+					this.benefitsService.createBenefit(result.name, result.icon, this.type, 0).subscribe(
+						() => {
+							this.toastService.show(
+								this.translate.instant('settings.dropdown_values.created_successfully'),
+								{
+									classname: 'bg-success text-light',
+									delay: TOAST_DEFAULT_DELAY,
+								},
+							);
+
+							this.loadBenefits();
+						},
+						_ => {},
+						() => {},
+					);
+				},
+				() => {},
+			);
+	}
+	onEdit(item: any): void {
+		this.dropdownValuesPopupService
+			.openCreatePopup(this.translate.instant('settings.dropdown_values.update'), [
+				{
+					inputName: 'name',
+					inputValue: item[this.type],
+				},
+				{
+					inputName: 'icon',
+					inputValue: item.icon,
+				},
+			])
+			.result.then(
+				(result: any) => {
+					this.benefitsService
+						.updateBenefit(item._id, result.name, result.icon, this.type, item.order)
+						.subscribe(
+							() => {
+								this.toastService.show(
+									this.translate.instant('settings.dropdown_values.updated_successfully'),
+									{
+										classname: 'bg-success text-light',
+										delay: TOAST_DEFAULT_DELAY,
+									},
+								);
+
+								this.loadBenefits();
+							},
+							_ => {},
+							() => {},
+						);
+				},
+				() => {},
+			);
+	}
+
+	submitSearch({ query, filter }: any): void {
+		this.searchQuery.name = query;
+		this.searchQuery.status = filter;
+		this.pagination.page = 1;
+		this.loadBenefits();
+	}
+
+	changePage(event: any): void {
+		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+		this.loadBenefits();
+	}
+}

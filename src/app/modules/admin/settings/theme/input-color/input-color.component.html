@@ -1,0 +1,9 @@
+<label>{{ colorInput!.label | translate }}</label>
+<div class="row flex-row no-gutters">
+	<div class="color-input-container">
+		<hyr-form-input [input]="colorInput" [form]="form" id="primary-color"></hyr-form-input>
+	</div>
+	<div class="d-flex align-self-baseline col-7 primary-radius mt-1 mx-2 p-1 primary-border color-value">
+		{{ form.controls[colorInput!.key].value }}
+	</div>
+</div>

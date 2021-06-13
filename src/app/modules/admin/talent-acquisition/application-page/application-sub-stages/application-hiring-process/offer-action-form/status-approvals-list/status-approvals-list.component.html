@@ -1,0 +1,46 @@
+<div class="d-flex flex-wrap">
+	<div class="w-100 p-4 border-bottom" *ngIf="activeOffer">
+		<div class="d-flex justify-content-between w-100 mb-4" *ngFor="let approver of activeOffer?.Approvers">
+			<div>
+				<h6 class="mb-0">{{ approver | fullName }}</h6>
+				<span class="fs-13">
+					{{ approver.shared_at | date: 'd MMM, y h:mm a' }}
+				</span>
+			</div>
+			<div class="d-flex flex-wrap">
+				<label
+					class="mx-1 d-flex flex-column align-items-end justify-content-end"
+					*ngIf="approver.approved === 0"
+				>
+					<span class="d-flex align-items-center">
+						<span class="material-icons text-danger fs-18"> cancel </span>
+						<span class="font-weight-bold text-danger">
+							{{ 'talent_acquisition.rejected' | translate }}
+						</span>
+					</span>
+					<span class="cursor-pointer fs-13 text-primary" placement="left" [ngbTooltip]="approver.reason">{{
+						'talent_acquisition.reason' | translate
+					}}</span>
+				</label>
+				<label class="d-flex align-items-center mx-1 text-success" *ngIf="approver.approved === 1">
+					<span class="material-icons fs-18"> check_circle </span>
+					<span class="font-weight-bold">
+						{{ 'talent_acquisition.approved' | translate }}
+					</span>
+				</label>
+				<label class="d-flex align-items-center mx-1 text-warning" *ngIf="approver.approved === 2">
+					<span class="material-icons fs-18"> pending_actions </span>
+					<span class="font-weight-bold fs-16">
+						{{ 'talent_acquisition.waiting_approver_action' | translate }}
+					</span>
+				</label>
+				<label class="d-flex align-items-center mx-1 text-black" *ngIf="approver.approved === 3">
+					<span class="material-icons fs-18"> hourglass_top </span>
+					<span class="font-weight-bold">
+						{{ 'talent_acquisition.waiting_to_offer_to_be_shared' | translate }}
+					</span>
+				</label>
+			</div>
+		</div>
+	</div>
+</div>

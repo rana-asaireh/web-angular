@@ -9,7 +9,7 @@
 		<hyr-form-input [input]="rememberMe" [form]="form" id="remember-me"></hyr-form-input>
 		<a routerLink="/auth/forget-password" id="forget-password">{{ 'login.forget_password' | translate }}</a>
 	</div>
-	<h5 class="text-danger fs-12" *ngIf="errorMsg">{{ 'validation.' + errorMsg | translate }}</h5>
+	<span class="text-danger fs-12" *ngIf="errorMsg">{{ 'validation.' + errorMsg | translate }}</span>
 	<hyr-button
 		label="login.sign_in"
 		type="submit"
@@ -21,6 +21,6 @@
 	></hyr-button>
 	<div class="text-center mb-4 font-weight-bold mt-4">
 		<span>{{ 'login.dont_have_account' | translate }}</span>
-		<a routerLink="/" id="signup"> {{ 'login.sign_up' | translate }}</a>
+		<a routerLink="/auth/jobseeker/signup" id="signup"> {{ 'login.sign_up' | translate }}</a>
 	</div>
 </form>

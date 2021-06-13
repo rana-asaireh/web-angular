@@ -1,0 +1,77 @@
+<div class="h-100" *ngIf="agency">
+	<div class="light-shadow">
+		<div class="page-head fs-16 p-3">
+			<div class="d-flex justify-content-center align-items-center font-weight-bold">
+				{{ agency.name }}
+				<span class="material-icons text-success mx-1"> verified </span>
+			</div>
+			<div>
+				<hyr-button
+					[icon]="agency.deleted ? 'restore' : 'delete'"
+					type="button"
+					*ngIf="canDelete"
+					classes="primary-border px-1 fs-16 btn-sm mx-2"
+					(clicked)="deleteAgency()"
+				></hyr-button>
+				<hyr-button
+					icon="edit"
+					type="button"
+					*ngIf="canUpdate"
+					classes="primary-border px-1 fs-16 btn-sm"
+					(clicked)="showEditAgencyModal()"
+				></hyr-button>
+			</div>
+		</div>
+		<div class="bg-white d-flex justify-content-between align-items-center p-3 fs-16">
+			<div class="d-flex justify-content-center align-items-center">
+				<div class="bg-body fixed-square mr-3 d-flex justify-content-center align-items-center">
+					<span class="material-icons opacity-3"> view_module </span>
+				</div>
+				<div>
+					<div>{{ agency.city.job_post }}, {{ agency.country.job_post }}</div>
+					<div>
+						{{ agency.email }}
+					</div>
+					<div>
+						{{ agency.phone_number }}
+					</div>
+				</div>
+			</div>
+
+			<div class="d-flex">
+				<div class="fixed-rectangle bg-body mr-2 d-flex flex-column justify-content-center align-items-center">
+					<div class="font-weight-bold fs-17" *ngIf="agencyStatistics">
+						{{ agencyStatistics.jobs_assigned }}
+					</div>
+					<div class="opacity-4 fs-16">{{ 'agency.no_of_jobs_assigned' | translate }}</div>
+				</div>
+				<div class="fixed-rectangle bg-body mr-2 d-flex flex-column justify-content-center align-items-center">
+					<div class="font-weight-bold fs-17" *ngIf="agencyStatistics">
+						{{ agencyStatistics.profiles_uploaded }}
+					</div>
+					<div class="opacity-4 fs-16">{{ 'agency.no_of_profiles_uploaded' | translate }}</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<ul ngbNav #nav="ngbNav" class="border-bottom fs-15 py-2 mt-3" [(activeId)]="activeTab">
+		<li ngbNavItem="shared_jobs" (click)="changeTab('shared_jobs')">
+			<a ngbNavLink class="text-body pl-0">
+				{{ 'agency.shared_jobs' | translate }}
+			</a>
+			<span class="separator font-weight-normal">|</span>
+			<ng-template ngbNavContent>
+				<hyr-shared-jobs-list></hyr-shared-jobs-list>
+			</ng-template>
+		</li>
+		<li ngbNavItem="shared_applications" (click)="changeTab('shared_applications')">
+			<a ngbNavLink class="text-body">
+				{{ 'agency.shared_applications' | translate }}
+			</a>
+			<ng-template ngbNavContent>
+				<hyr-agency-applications-list></hyr-agency-applications-list>
+			</ng-template>
+		</li>
+	</ul>
+	<div [ngbNavOutlet]="nav"></div>
+</div>

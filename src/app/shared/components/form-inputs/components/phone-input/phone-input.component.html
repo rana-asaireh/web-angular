@@ -1,0 +1,14 @@
+<form #ngF="ngForm">
+	<div class="input-group">
+		<intl-tel-input
+			[name]="input.key"
+			[required]="input.validation?.required"
+			[options]="{
+				preferredCountries: preferredCountries,
+				utilsScript: 'node_modules/intl-tel-input/build/js/utils.js'
+			}"
+			cssClass="form-control w-100"
+			class="w-100"
+		></intl-tel-input>
+	</div>
+</form>
