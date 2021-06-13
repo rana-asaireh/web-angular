@@ -49,4 +49,3 @@ Thumbs.db
 .prettierignore
 .gitignore
 .editorconfig
-Dockerfile
