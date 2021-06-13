@@ -6,6 +6,8 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { Applicant } from '@shared/models/applicant';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { Stage } from '@shared/models/stages.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { USER_TYPES } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-application-page',
@@ -20,14 +22,23 @@ export class ApplicationPageComponent implements OnInit {
 	stages: Stage[] = [];
 	hiringMgrsStr = '';
 	recruitersStr = '';
-	constructor(private route: ActivatedRoute, private talentAcquisitionService: TalentAcquisitionService) {}
+	isAdmin = false;
+	constructor(
+		private route: ActivatedRoute,
+		private talentAcquisitionService: TalentAcquisitionService,
+		private currentUserService: CurrentUserService,
+	) {}
 
 	ngOnInit(): void {
+		// this page is accessible from agency and admin, we need to make sure agency do not see unauthorized info
+		this.isAdmin = this.currentUserService.getUserType() === USER_TYPES.ADMIN;
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			this.applicationId = params.get('applicationId') || '';
 			if (this.applicationId) {
 				this.loadApplication();
-				this.getStages(this.applicationId);
+				if (this.isAdmin) {
+					this.getStages(this.applicationId);
+				}
 			}
 		});
 	}

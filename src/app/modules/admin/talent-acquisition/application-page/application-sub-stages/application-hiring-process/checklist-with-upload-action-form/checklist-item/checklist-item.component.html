@@ -1,5 +1,5 @@
 <div class="d-flex align-items-center fs-14">
-	<label class="mr-4 min-width-100" *ngIf="item.document">
+	<label class="mr-4 min-width-100 mb-0" *ngIf="item.document">
 		{{ item.name }}
 	</label>
 	<form [formGroup]="formGroup" class="d-flex align-items-center">
@@ -41,7 +41,7 @@
 				| translate: { userType: item.two_way_upload ? item.incharge[0] : item.incharge.join(', ') }
 		}})
 	</div>
-	<label class="font-weight-bold text-warning px-2" *ngIf="!isFileUploaded() && !canViewField()"
+	<label class="font-weight-bold text-warning mb-0 px-2" *ngIf="!isFileUploaded() && !canViewField()"
 		>{{ 'talent_acquisition.pending' | translate }}
 		<span class="fs-12 font-italic">
 			({{

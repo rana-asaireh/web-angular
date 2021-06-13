@@ -359,6 +359,12 @@ export const CHECKLIST_STATUS = {
 	REJECTED: 'rejected',
 };
 
+export const CHECKLIST_STATUS_CODE = {
+	PENDING: 2,
+	ACCEPTED: 1,
+	REJECTED: 0,
+};
+
 export const SALARY_BENEFITS_TYPES = {
 	FREE_TEXT: 'free_text',
 	PERCENTAGE: 'percentage',

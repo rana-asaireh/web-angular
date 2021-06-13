@@ -1,10 +1,10 @@
-import { USER_TYPES, CHECKLIST_STATUS } from '@shared/constants';
+import { USER_TYPES, CHECKLIST_STATUS, CHECKLIST_STATUS_CODE } from '@shared/constants';
 import { ChecklistResponse } from '@shared/models/checklist.mode';
 import { ChecklistActionService } from '../checklist-action.service';
 import { ActionCategory } from '@shared/models/stages.model';
 import { ChecklistItemService } from './checklist-item.service';
 import { InputBase } from '@shared/components/form-inputs/input-base';
-import { Component, Input, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnChanges, SimpleChanges, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { CheckListItem, Stage } from '@shared/models/stages.model';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -22,7 +22,7 @@ import { ChecklistModalComponent } from './checklist-modal/checklist-modal.compo
 	templateUrl: './checklist-item.component.html',
 	styleUrls: ['./checklist-item.component.scss'],
 })
-export class ChecklistItemComponent implements OnChanges {
+export class ChecklistItemComponent implements OnInit, OnChanges {
 	@Input() item!: CheckListItem;
 	@Input() currentStage!: Stage;
 	@Input() currentCategory!: ActionCategory;
@@ -45,14 +45,18 @@ export class ChecklistItemComponent implements OnChanges {
 		private modalService: NgbModal,
 	) {}
 
-	ngOnChanges(simpleChanges: SimpleChanges): void {
-		this.itemValue = simpleChanges?.itemValue?.currentValue;
-		this.inputField = this.checklistItemService.getItemInput(this.item);
-		this.formGroup = this.inputsGeneratorService.generateFormGroup([this.inputField]);
+	ngOnInit(): void {
 		this.currentUserType = this.getCurrentUserType();
-		this.readonly = this.readonlyChecklistItem();
-		if (this.readonly) {
-			this.formGroup.get(this.inputField.key)?.disable();
+	}
+
+	ngOnChanges(simpleChanges: SimpleChanges): void {
+		if (simpleChanges.item.currentValue) {
+			this.inputField = this.checklistItemService.getItemInput(this.item);
+			this.readonly = this.readonlyChecklistItem();
+			this.formGroup = this.inputsGeneratorService.generateFormGroup([this.inputField]);
+			if (this.readonly) {
+				this.formGroup.get(this.inputField.key)?.disable();
+			}
 		}
 	}
 
@@ -94,7 +98,7 @@ export class ChecklistItemComponent implements OnChanges {
 			stage_id: this.currentStage._id,
 			category_id: this.currentCategory._id,
 			checklist_id: this.item._id,
-			accepted,
+			status: accepted ? CHECKLIST_STATUS_CODE.ACCEPTED : CHECKLIST_STATUS_CODE.REJECTED,
 			reason,
 		};
 
@@ -148,13 +152,14 @@ export class ChecklistItemComponent implements OnChanges {
 
 	canViewField(): boolean {
 		/* if there is no document, then he can upload, notice we sure that he can upload because he can see this item */
-		if (!this.item.document) {
+		if (!this.item.document && this.getFieldStatus() === CHECKLIST_STATUS.REJECTED) {
 			return true;
 		}
 		/* if accepted, then he can not upload it again */
 		if (this.getFieldStatus() === CHECKLIST_STATUS.ACCEPTED) {
 			return false;
 		}
+
 		/* if not accepted, then if he uploaded it before, he can upload a new one again */
 		if (this.item.document && this.item.incharge.find((userType: string) => userType === this.currentUserType)) {
 			return true;
@@ -208,7 +213,7 @@ export class ChecklistItemComponent implements OnChanges {
 			this.itemValue?.actions[0]?.response &&
 			CHECKLIST_STATUS.ACCEPTED in this.itemValue?.actions[0]?.response
 		) {
-			if (this.itemValue.actions[0]?.response.accepted) {
+			if (this.itemValue.actions[0]?.response.status === CHECKLIST_STATUS_CODE.ACCEPTED) {
 				return CHECKLIST_STATUS.ACCEPTED;
 			} else {
 				return CHECKLIST_STATUS.REJECTED;
