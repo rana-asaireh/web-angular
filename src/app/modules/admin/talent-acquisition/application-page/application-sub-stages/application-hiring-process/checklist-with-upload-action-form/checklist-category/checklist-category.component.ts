@@ -1,5 +1,4 @@
-import { USER_TYPES } from '@shared/constants';
-import { CheckListItem } from '@shared/models/stages.model';
+import { IN_CHARGE, USER_TYPES } from '@shared/constants';
 import { ChecklistResponse } from '@shared/models/checklist.mode';
 import { ActionCategory, Stage } from '@shared/models/stages.model';
 import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
@@ -21,12 +20,9 @@ export class ChecklistCategoryComponent implements OnChanges {
 	constructor(private currentUserService: CurrentUserService) {}
 
 	ngOnChanges(): void {
-		this.category.check_list = this.category?.check_list?.reduce((arr: CheckListItem[], currentItem) => {
-			if (this.showChecklistItem(currentItem)) {
-				arr.push(currentItem);
-			}
-			return arr;
-		}, []);
+		this.category.check_list = this.category?.check_list?.filter(item => {
+			return this.showChecklistItem(item);
+		});
 	}
 
 	getChecklistItemValueById(checklistItemId: string): ChecklistResponse | undefined {
@@ -42,7 +38,7 @@ export class ChecklistCategoryComponent implements OnChanges {
 		// check if candidate
 		if (
 			this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER &&
-			item.incharge.includes(USER_TYPES.CANDIDATE)
+			item.incharge.includes(IN_CHARGE.CANDIDATE)
 		) {
 			// country restrictions for candidates
 			const userNationality = this.currentUserService.getUserData()?.user?.nationality;
@@ -60,7 +56,7 @@ export class ChecklistCategoryComponent implements OnChanges {
 		}
 		// check for agency
 		if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
-			return item.incharge.includes(USER_TYPES.AGENCY) || item.incharge.includes(USER_TYPES.CANDIDATE);
+			return item.incharge.includes(USER_TYPES.AGENCY);
 		}
 		return false;
 	}

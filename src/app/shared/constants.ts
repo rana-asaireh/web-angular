@@ -175,7 +175,6 @@ export const DROPDOWN_VALUES_SECTION_TYPES = {
 export const USER_TYPES = {
 	ADMIN: 'Admin',
 	JOB_SEEKER: 'Jobseeker',
-	CANDIDATE: 'Candidate',
 	AGENCY: 'Agency',
 };
 export const GRADES = [4, 5, 7, 100];
@@ -375,4 +374,10 @@ export const SALARY_BENEFITS_VALUES = {
 	PERCENTAGE: 1,
 	AMOUNT: 2,
 	FREE_TEXT: 3,
+};
+
+export const IN_CHARGE = {
+	RECRUITER: 'Recruiter',
+	AGENCY: 'Agency',
+	CANDIDATE: 'Candidate',
 };

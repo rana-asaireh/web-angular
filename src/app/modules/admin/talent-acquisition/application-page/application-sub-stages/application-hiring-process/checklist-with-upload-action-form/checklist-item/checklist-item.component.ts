@@ -1,4 +1,4 @@
-import { USER_TYPES, CHECKLIST_STATUS, CHECKLIST_STATUS_CODE } from '@shared/constants';
+import { USER_TYPES, CHECKLIST_STATUS, CHECKLIST_STATUS_CODE, IN_CHARGE } from '@shared/constants';
 import { ChecklistResponse } from '@shared/models/checklist.mode';
 import { ChecklistActionService } from '../checklist-action.service';
 import { ActionCategory } from '@shared/models/stages.model';
@@ -26,13 +26,13 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	@Input() item!: CheckListItem;
 	@Input() currentStage!: Stage;
 	@Input() currentCategory!: ActionCategory;
-	@Input() itemValue!: ChecklistResponse | undefined;
+	@Input() itemValue: ChecklistResponse | undefined;
 	@Input() applicationId = '';
 	CHECKLIST_STATUS = CHECKLIST_STATUS;
 	@Output() checklistItemUpdated = new EventEmitter();
 	formGroup: FormGroup = new FormGroup({});
 	inputField!: InputBase;
-	currentUserType = '';
+	incharge = '';
 	readonly = false;
 	constructor(
 		private checklistItemService: ChecklistItemService,
@@ -46,11 +46,12 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnInit(): void {
-		this.currentUserType = this.getCurrentUserType();
+		this.incharge = this.getIncharge();
 	}
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
-		if (simpleChanges.item.currentValue) {
+		console.log(this.item.name, 'itemValue', this.itemValue);
+		if (simpleChanges.item?.currentValue) {
 			this.inputField = this.checklistItemService.getItemInput(this.item);
 			this.readonly = this.readonlyChecklistItem();
 			this.formGroup = this.inputsGeneratorService.generateFormGroup([this.inputField]);
@@ -133,7 +134,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		}
 		// check if candidate
 		if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER) {
-			return !this.item.incharge.includes(USER_TYPES.CANDIDATE);
+			return !this.item.incharge.includes(IN_CHARGE.CANDIDATE);
 		}
 		// check if agency
 		if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
@@ -159,12 +160,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		if (this.getFieldStatus() === CHECKLIST_STATUS.ACCEPTED) {
 			return false;
 		}
-
 		/* if not accepted, then if he uploaded it before, he can upload a new one again */
-		if (this.item.document && this.item.incharge.find((userType: string) => userType === this.currentUserType)) {
+		if (this.item.document && this.item.incharge.find((incharge: string) => incharge === this.incharge)) {
 			return true;
 		}
-
 		/* 		if (this.item.two_way_upload) {
 			if (this.currentUserType === 'Recruiter') {
 				if (
@@ -183,38 +182,39 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 	canApproveReject(): boolean {
 		if (
+			this.currentUserService.isSuperAdmin() &&
 			this.item.document &&
-			this.itemValue?.actions?.length &&
-			this.itemValue?.actions[0]?.created_by?.type !== USER_TYPES.ADMIN
+			this.getLastItem(this.itemValue?.actions || [])?.created_by?.type !== USER_TYPES.ADMIN
 		) {
-			return this.currentUserType === 'Recruiter';
+			return this.incharge === USER_TYPES.ADMIN;
 		}
 		return false;
 	}
-	getCurrentUserType(): string {
+	getIncharge(): string {
 		// check if recruiter
 		if (this.currentUserService.isSuperAdmin() || this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key)) {
-			return 'Recruiter';
+			return IN_CHARGE.RECRUITER;
 		}
 		// check if candidate
 		if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER) {
-			return USER_TYPES.CANDIDATE;
+			return IN_CHARGE.CANDIDATE;
 		}
 		// check for agency
 		if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
-			return USER_TYPES.AGENCY;
+			return IN_CHARGE.AGENCY;
 		}
 		return '';
 	}
 
 	getFieldStatus(): string {
-		if (
-			this.itemValue?.actions?.length &&
-			this.itemValue?.actions[0]?.response &&
-			CHECKLIST_STATUS.ACCEPTED in this.itemValue?.actions[0]?.response
-		) {
-			if (this.itemValue.actions[0]?.response.status === CHECKLIST_STATUS_CODE.ACCEPTED) {
+		const lastActionResponse = this.getLastItem(this.itemValue?.actions || [])?.response;
+		console.log('this.itemValue?.actions', this.itemValue?.actions);
+		console.log('lastActionResponse', lastActionResponse);
+		if (lastActionResponse) {
+			if (CHECKLIST_STATUS_CODE.ACCEPTED === lastActionResponse?.status) {
 				return CHECKLIST_STATUS.ACCEPTED;
+			} else if (CHECKLIST_STATUS_CODE.PENDING === lastActionResponse?.status) {
+				return CHECKLIST_STATUS.PENDING;
 			} else {
 				return CHECKLIST_STATUS.REJECTED;
 			}
@@ -231,5 +231,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			return this.itemValue?.actions[0]?.response?.reason;
 		}
 		return '';
+	}
+
+	getLastItem(array: any[]): any {
+		return array[array?.length - 1];
 	}
 }
