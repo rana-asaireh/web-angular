@@ -25,7 +25,7 @@ export class FillFieldsService {
 			inputField?.options?.unshift({
 				id: inputField?.options.length,
 				key: item._id,
-				value: item.job_seeker,
+				value: item.job_seeker || item.job_post || '',
 			});
 		}
 	}

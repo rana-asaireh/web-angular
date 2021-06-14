@@ -102,9 +102,8 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 	drivingLicense: InputBase<string | boolean> = new Radio({
 		key: 'driving_license',
 		value: false,
-		label: 'job_seeker.',
+		label: 'job_seeker.driving_license',
 		config: {
-			hideTopLabel: true,
 			values: [
 				{ value: true, label: 'yes' },
 				{ value: false, label: 'no' },

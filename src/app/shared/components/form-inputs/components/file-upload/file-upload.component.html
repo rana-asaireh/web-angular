@@ -15,7 +15,8 @@
 			(uploadSuccess)="fileUploaded($event)"
 			class="uploader-wrapper d-flex"
 			[showPreviewContainer]="input.config?.showPreviewContainer ? true : false"
-			[ngClass]="input.config?.bottomPreview ? '' : 'flex-column-reverse'"
+			[ngClass]="(input.config?.bottomPreview ? '' : 'flex-column-reverse') + ' ' + input.config?.classes"
+			[customValidator]="input.config?.customValidator ? input.config?.customValidator : defaultValidator"
 		>
 			<!--Custom template -->
 			<div class="dropzoneTemplate" id="dropzoneTemplate">
@@ -30,11 +31,15 @@
 						{{ input.config?.icon }}
 					</span>
 				</div>
-				<hyr-button *ngIf="input.config?.asButton" [label]="input.label" classes="btn-primary"></hyr-button>
+				<hyr-button
+					*ngIf="input.config?.asButton"
+					[label]="input.label"
+					[classes]="input.config?.buttonClasses || 'btn-primary'"
+				></hyr-button>
 			</div>
 		</ngx-awesome-uploader>
 
-		<div class="mx-4 align-self-center">
+		<div class="mx-4 align-self-center" *ngIf="input.config?.mainHint || input.config?.subHint">
 			<h5 class="d-flex fs-20">{{ input.config?.mainHint | translate }}</h5>
 			<span class="d-flex fs-14 gray-text">{{ input.config?.subHint | translate }}</span>
 		</div>
@@ -70,7 +75,9 @@
 	<span
 		class="material-icons text-danger remove-btn"
 		(click)="removeFiles()"
-		*ngIf="uploader!.files.length && showDeleteIcon && !input.config?.multiple"
+		*ngIf="
+			uploader!.files.length && showDeleteIcon && !input.config?.multiple && !input.config?.disableDeleteButton
+		"
 	>
 		cancel
 	</span>

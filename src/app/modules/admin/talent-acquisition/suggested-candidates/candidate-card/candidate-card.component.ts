@@ -48,7 +48,7 @@ export class CandidateCardComponent implements OnInit {
 			this.profile?.work_experiences.find((item: any) => item.currently_working);
 		this.getProfileImage();
 		this.applicantObject = this.generateApplicantObject(this.profile);
-		if (this.profile.current_folder) {
+		if (this.profile.folder) {
 			this.actions.push('remove_from_folder');
 		}
 	}
