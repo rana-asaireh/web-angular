@@ -26,7 +26,7 @@
 			</ng-container>
 		</div>
 		<hyr-form-input
-			*ngIf="canViewField()"
+			*ngIf="!item.document || !readonly"
 			[form]="formGroup"
 			[input]="inputField"
 			class="d-flex pt-2"
@@ -35,18 +35,15 @@
 		></hyr-form-input>
 	</form>
 	<!-- STATUS -->
-	<div class="font-italic fs-12" *ngIf="!item.document && !item.incharge.includes(incharge)">
-		({{
-			'talent_acquisition.waiting_to_submit'
-				| translate: { userType: item.two_way_upload ? item.incharge[0] : item.incharge.join(', ') }
-		}})
-	</div>
-	<label class="font-weight-bold text-warning mb-0 px-2" *ngIf="!isFileUploaded() && !canViewField()">
+	<label
+		class="font-weight-bold text-warning mb-0 px-2"
+		*ngIf="(item.document && !isFileUploaded()) || !lastAction || (!item.document && !lastAction.checked)"
+	>
 		{{ 'talent_acquisition.pending' | translate }}
 		<span class="fs-12 font-italic">
 			{{
-				'talent_acquisition.waiting_to_upload'
-					| translate: { userType: item.two_way_upload ? item.incharge[0] : item.incharge.join(', ') }
+				'talent_acquisition.waiting_to_be_handled'
+					| translate: { incharge: item.two_way_upload ? item.incharge[0] : item.incharge.join(', ') }
 			}}
 		</span>
 	</label>

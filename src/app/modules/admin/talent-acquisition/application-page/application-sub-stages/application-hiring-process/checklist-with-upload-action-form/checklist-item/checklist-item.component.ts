@@ -1,10 +1,10 @@
 import { USER_TYPES, CHECKLIST_STATUS, CHECKLIST_STATUS_CODE, IN_CHARGE } from '@shared/constants';
-import { ChecklistResponse } from '@shared/models/checklist.mode';
+import { ChecklistAction, ChecklistResponse } from '@shared/models/checklist.mode';
 import { ChecklistActionService } from '../checklist-action.service';
 import { ActionCategory } from '@shared/models/stages.model';
 import { ChecklistItemService } from './checklist-item.service';
 import { InputBase } from '@shared/components/form-inputs/input-base';
-import { Component, Input, Output, EventEmitter, OnChanges, SimpleChanges, OnInit } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnChanges, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { CheckListItem, Stage } from '@shared/models/stages.model';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -16,6 +16,7 @@ import { FilesService } from '@shared/services/files.service';
 import { downloadFile } from '@shared/utilities/download-file';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ChecklistModalComponent } from './checklist-modal/checklist-modal.component';
+import { User } from '@shared/models/user.model';
 
 @Component({
 	selector: 'hyr-checklist-item',
@@ -34,6 +35,13 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	inputField!: InputBase;
 	incharge = '';
 	readonly = false;
+	currentUserObject: User | undefined;
+	lastAction: ChecklistAction | undefined;
+	inChargePriorityRankMatrix = {
+		[IN_CHARGE.RECRUITER]: 3,
+		[IN_CHARGE.AGENCY]: 2,
+		[IN_CHARGE.CANDIDATE]: 1,
+	};
 	constructor(
 		private checklistItemService: ChecklistItemService,
 		private inputsGeneratorService: InputsGeneratorService,
@@ -47,16 +55,31 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		this.incharge = this.getIncharge();
+		this.currentUserObject = this.currentUserService.getUserData().user;
+		this.initializeForm();
 	}
 
-	ngOnChanges(simpleChanges: SimpleChanges): void {
-		console.log(this.item.name, 'itemValue', this.itemValue);
-		if (simpleChanges.item?.currentValue) {
+	ngOnChanges(): void {
+		this.initializeForm();
+	}
+
+	initializeForm(): void {
+		this.lastAction = this.getLastItem(this.itemValue?.actions || []) as ChecklistAction;
+		this.readonly = this.readonlyChecklistItem();
+		if (this.item) {
 			this.inputField = this.checklistItemService.getItemInput(this.item);
-			this.readonly = this.readonlyChecklistItem();
 			this.formGroup = this.inputsGeneratorService.generateFormGroup([this.inputField]);
 			if (this.readonly) {
 				this.formGroup.get(this.inputField.key)?.disable();
+			}
+		}
+		if (this.itemValue) {
+			if (this.formGroup && !this.item?.document) {
+				Promise.resolve().then(() => {
+					this.formGroup.patchValue({
+						[this.inputField.key]: this.lastAction?.checked,
+					});
+				});
 			}
 		}
 	}
@@ -79,7 +102,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				classname: 'bg-success text-light',
 				delay: TOAST_DEFAULT_DELAY,
 			});
-			this.formGroup.get(this.inputField.key)?.disable();
 			this.checklistItemUpdated.emit();
 		});
 	}
@@ -119,18 +141,29 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	isFileUploaded(): boolean {
 		return !!(this.item.document && this.itemValue?.actions?.length);
 	}
+
 	readonlyChecklistItem(): boolean {
-		// if there is an action, that mean one of the incharge uploaded or checked the item, so we allow for other interaction only if it two way upload or or if the admin rejected the uploaded file
-		if (this.itemValue?.actions?.length) {
-			if (!this.item.document) {
-				this.formGroup.get(this.inputField.key)?.patchValue(this.itemValue.actions[0].checked);
+		if (this.item.two_way_upload) {
+			const firstUploader = this.getInchargeSortedByPriority(this.item.incharge)[0];
+			const secondUploader = this.getInchargeSortedByPriority(this.item.incharge)[1];
+			if (this.lastAction) {
+				return this.incharge === secondUploader;
+			} else {
+				return this.incharge === firstUploader;
 			}
-			return !this.item.two_way_upload;
+		}
+		// if there is an action, that mean one of the incharge uploaded or checked the item, so we allow for other interaction only if it two way upload or or if the admin rejected the uploaded file or if the same user want to uncheck what he checked
+		if (this.lastAction) {
+			return !(
+				this.item.two_way_upload ||
+				this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED ||
+				this.lastAction.created_by._id === this.currentUserObject?._id
+			);
 		}
 		// return true if the current user role is listed in the "incharge" roles
 		// check if recruiter
 		if (this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key)) {
-			return !this.item.incharge.includes(FIXED_ROLES.recruiter.name);
+			return !this.item.incharge.includes(IN_CHARGE.RECRUITER);
 		}
 		// check if candidate
 		if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER) {
@@ -138,48 +171,22 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		}
 		// check if agency
 		if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
-			return !this.item.incharge.includes(USER_TYPES.AGENCY);
+			return !this.item.incharge.includes(IN_CHARGE.AGENCY);
 		}
 		return false;
 	}
-	viewFile(): void {
-		if (this.itemValue?.actions?.length) {
-			const fileName = this.itemValue.actions[this.itemValue.actions.length - 1].file || '';
-			this.filesService.getFile(fileName).subscribe(res => {
-				downloadFile(fileName, res);
-			});
+	/* 	canViewField(): boolean {
+		// if item is a document, then if not uploaded or if rejected he can see it, else no one can reupload
+		if (this.item.document) {
+			const lastAction = this.getLastItem(this.itemValue?.actions || []) as ChecklistAction;
+			return !lastAction || lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED;
 		}
-	}
-
-	canViewField(): boolean {
-		/* if there is no document, then he can upload, notice we sure that he can upload because he can see this item */
-		if (!this.item.document && this.getFieldStatus() === CHECKLIST_STATUS.REJECTED) {
-			return true;
-		}
-		/* if accepted, then he can not upload it again */
+		// if accepted, then he can not upload it again 
 		if (this.getFieldStatus() === CHECKLIST_STATUS.ACCEPTED) {
 			return false;
 		}
-		/* if not accepted, then if he uploaded it before, he can upload a new one again */
-		if (this.item.document && this.item.incharge.find((incharge: string) => incharge === this.incharge)) {
-			return true;
-		}
-		/* 		if (this.item.two_way_upload) {
-			if (this.currentUserType === 'Recruiter') {
-				if (
-					!this.itemValue?.actions?.length ||
-					this.itemValue?.actions[0]?.created_by.type === USER_TYPES.ADMIN
-				) {
-					return true;
-				}
-			}
-			if (this.itemValue?.actions && this.itemValue?.actions?.length) {
-				return this.currentUserType === USER_TYPES.CANDIDATE;
-			}
-		} */
-
-		return false;
-	}
+		return true;
+	} */
 	canApproveReject(): boolean {
 		if (
 			this.currentUserService.isSuperAdmin() &&
@@ -189,6 +196,14 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			return this.incharge === USER_TYPES.ADMIN;
 		}
 		return false;
+	}
+	viewFile(): void {
+		if (this.itemValue?.actions?.length) {
+			const fileName = this.getLastItem(this.itemValue.actions)?.file || '';
+			this.filesService.getFile(fileName).subscribe(res => {
+				downloadFile(fileName, res);
+			});
+		}
 	}
 	getIncharge(): string {
 		// check if recruiter
@@ -208,8 +223,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	getFieldStatus(): string {
 		const lastActionResponse = this.getLastItem(this.itemValue?.actions || [])?.response;
-		console.log('this.itemValue?.actions', this.itemValue?.actions);
-		console.log('lastActionResponse', lastActionResponse);
 		if (lastActionResponse) {
 			if (CHECKLIST_STATUS_CODE.ACCEPTED === lastActionResponse?.status) {
 				return CHECKLIST_STATUS.ACCEPTED;
@@ -234,6 +247,13 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	getLastItem(array: any[]): any {
-		return array[array?.length - 1];
+		// backend always put the latest action as the first one
+		return array[0];
+	}
+
+	getInchargeSortedByPriority(inchargeArray: string[]): string[] {
+		return inchargeArray.sort((inchargeA, inchargeB) => {
+			return this.inChargePriorityRankMatrix[inchargeA] - this.inChargePriorityRankMatrix[inchargeB];
+		});
 	}
 }

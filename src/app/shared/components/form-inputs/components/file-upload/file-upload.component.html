@@ -30,7 +30,12 @@
 						{{ input.config?.icon }}
 					</span>
 				</div>
-				<hyr-button *ngIf="input.config?.asButton" [label]="input.label" classes="btn-primary"></hyr-button>
+				<hyr-button
+					*ngIf="input.config?.asButton"
+					[label]="input.label"
+					classes="btn-primary"
+					[disabled]="isButtonDisabled"
+				></hyr-button>
 			</div>
 		</ngx-awesome-uploader>
 

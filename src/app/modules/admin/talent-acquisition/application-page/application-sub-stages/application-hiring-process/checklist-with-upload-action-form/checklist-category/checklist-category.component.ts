@@ -31,16 +31,19 @@ export class ChecklistCategoryComponent implements OnChanges {
 
 	showChecklistItem(item: any): boolean {
 		// return true if the current user role is listed in the "incharge" roles
-		// if super admin, can do anything
+		// if super admin, can do anything, if recruiter, need to see it to approve/reject
 		if (this.currentUserService.isSuperAdmin() || this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key)) {
 			return true;
 		}
-		// check if candidate
+		// check for agency
+		if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
+			return item.incharge.includes(USER_TYPES.AGENCY);
+		}
+		// check if candidate and do country restrictions
 		if (
 			this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER &&
 			item.incharge.includes(IN_CHARGE.CANDIDATE)
 		) {
-			// country restrictions for candidates
 			const userNationality = this.currentUserService.getUserData()?.user?.nationality;
 			if (
 				this.category.candidate_nationalities &&
@@ -54,10 +57,7 @@ export class ChecklistCategoryComponent implements OnChanges {
 			}
 			return true;
 		}
-		// check for agency
-		if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
-			return item.incharge.includes(USER_TYPES.AGENCY);
-		}
+
 		return false;
 	}
 }
