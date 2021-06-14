@@ -259,6 +259,7 @@ export const apiPaths = {
 			getItem: `${environment.apiPath}/job-post/{job_post_id}/details`,
 			action: `${environment.apiPath}/job-post/{id}/action/{action}`,
 			getAdminById: `${environment.apiPath}/admins/{id}`,
+			inviteNominatedCandidate: `${environment.apiPath}/job-post/{id}/invite-nominated-candidate`,
 		},
 		stagesBuilder: {
 			// TODO: update to the right paths
