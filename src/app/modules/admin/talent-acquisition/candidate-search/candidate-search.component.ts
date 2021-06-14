@@ -1,6 +1,5 @@
 import { ElasticResponse, Hit, Aggregations, AggregationBucket } from '@shared/models/elastic.model';
 import { Component, OnInit } from '@angular/core';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { getPaginationInitials } from '@shared/constants';
 import { JobSeekers } from '@shared/models/applicant';
 import { Filters } from '@shared/models/filterAccordionSection.model';
@@ -23,17 +22,17 @@ export class CandidateSearchComponent implements OnInit {
 	loadCandidateSubject = new Subject<any>();
 	term = '';
 	filterFormGroupValue = {};
+	customParams = {};
 
 	constructor(
-		private candidateSearchService: CandidateSearchService,
-		public modalService: NgbModal,
+		protected candidateSearchService: CandidateSearchService,
 		public talentAcquisitionService: TalentAcquisitionService,
 	) {}
 
 	ngOnInit(): void {
 		this.loadCandidateSubject
 			.pipe(
-				debounceTime(200),
+				debounceTime(1000),
 				switchMap(() => this.loadCandidates()),
 			)
 			.subscribe(() => {});
@@ -48,6 +47,7 @@ export class CandidateSearchComponent implements OnInit {
 					return {
 						...item._source,
 						_id: item._id,
+						...this.customParams,
 					};
 				});
 				this.candidates = {
@@ -77,7 +77,7 @@ export class CandidateSearchComponent implements OnInit {
 				}
 
 				this.filters = filters;
-				this.setPagination(this.pagination?.page, result?.hits?.total?.value, 10);
+				this.setPagination(this.pagination?.page, result?.hits?.total?.value, result?.hits?.hits?.length);
 			}),
 		);
 	}
@@ -102,6 +102,7 @@ export class CandidateSearchComponent implements OnInit {
 		this.searchQuery = {
 			page: this.pagination.page,
 			term: this.term,
+			...this.customParams,
 		};
 		if (this.filterFormGroupValue) {
 			this.searchQuery = {
@@ -119,7 +120,7 @@ export class CandidateSearchComponent implements OnInit {
 	reset(): void {
 		this.filters = null;
 		this.candidates = undefined;
-		this.searchQuery = { page: 1, term: '' };
+		this.searchQuery = { page: 1, term: '', ...this.customParams };
 		this.term = '';
 		this.filterFormGroupValue = '';
 	}

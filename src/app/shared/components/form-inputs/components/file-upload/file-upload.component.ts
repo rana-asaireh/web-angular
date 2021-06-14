@@ -7,6 +7,7 @@ import { FileUploadAdapter } from './file-upload.adapter';
 import { FilePreviewModel } from '@shared/models/FilePreview.model';
 import { UploadService } from './file-upload.service';
 import { FILE_MAX_SIZE } from '@shared/constants';
+import { Observable, of } from 'rxjs';
 @Component({
 	selector: 'hyr-file-upload',
 	templateUrl: './file-upload.component.html',
@@ -15,7 +16,7 @@ import { FILE_MAX_SIZE } from '@shared/constants';
 export class FileUploadComponent implements OnInit, OnChanges {
 	showDeleteIcon = false;
 	adapter = new FileUploadAdapter(this.httpClient);
-	@Input() input: InputBase<string>;
+	@Input() input: InputBase<any>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() inputUpdated = new EventEmitter<any>();
 	@Output() fileRemoved = new EventEmitter<any>();
@@ -79,5 +80,9 @@ export class FileUploadComponent implements OnInit, OnChanges {
 	}
 	showUploadFileDialog(): void {
 		document.getElementById('dropzoneTemplate')?.click();
+	}
+
+	defaultValidator(): Observable<boolean> {
+		return of(true);
 	}
 }

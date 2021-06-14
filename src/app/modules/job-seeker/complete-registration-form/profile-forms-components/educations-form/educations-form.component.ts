@@ -178,7 +178,7 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 			.getEducationLevelsList(
 				{
 					name: searchQuery?.data?.term,
-					max_order: this.selectedHighestEducation?.id || this.selectedHighestEducation?.order,
+					max_order: 'highest_education.order',
 				},
 				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 			)

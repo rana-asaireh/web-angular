@@ -381,3 +381,4 @@ export const IN_CHARGE = {
 	AGENCY: 'Agency',
 	CANDIDATE: 'Candidate',
 };
+export const SUPPRESS_ERRORS_FLAG = 'suppressErrors';

@@ -337,5 +337,12 @@
 				<div class="mt-3"></div>
 			</div>
 		</div>
+		<div *ngIf="isFullDetails">
+			<hyr-job-post-nomination-form
+				[form]="form"
+				[formInitialValue]="formInitialValue"
+				[cvsUploaded]="nominatedCandidatesCVsUploaded"
+			></hyr-job-post-nomination-form>
+		</div>
 	</div>
 </form>
