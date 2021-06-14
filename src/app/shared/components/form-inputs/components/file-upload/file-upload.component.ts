@@ -22,6 +22,7 @@ export class FileUploadComponent implements OnInit, OnChanges {
 	@Output() fileRemoved = new EventEmitter<any>();
 	@ViewChild('uploader', { static: true }) uploader: FilePickerComponent | undefined;
 	maxFileSize = FILE_MAX_SIZE;
+	isButtonDisabled = false;
 
 	constructor(public httpClient: HttpClient, private uploadService: UploadService) {
 		this.input = {
@@ -39,6 +40,7 @@ export class FileUploadComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {}
 	ngOnChanges(changes: SimpleChanges): void {
+		this.isButtonDisabled = this.form?.controls[this.input?.key].disabled;
 		if (changes.input && changes.input.currentValue && changes.input.currentValue.value) {
 			this.uploadService.loadFile(this.input.value || '').subscribe(file => {
 				if (this.uploader) {

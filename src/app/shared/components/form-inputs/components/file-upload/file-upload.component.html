@@ -34,6 +34,8 @@
 				<hyr-button
 					*ngIf="input.config?.asButton"
 					[label]="input.label"
+					classes="btn-primary"
+					[disabled]="isButtonDisabled"
 					[classes]="input.config?.buttonClasses || 'btn-primary'"
 				></hyr-button>
 			</div>
@@ -68,6 +70,7 @@
 		"
 		type="success"
 		[value]="adapter.uploadProgress"
+		class="mb-2"
 	>
 	</ngb-progressbar>
 

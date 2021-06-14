@@ -5,6 +5,7 @@ import { Checkbox } from '@shared/components/form-inputs/components/checkbox/che
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { IN_CHARGE } from '@shared/constants';
 import { CheckListItem } from '@shared/models/stages.model';
 
 @Component({
@@ -128,6 +129,9 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 
 	inChargeCheckBoxUpdated(): void {
 		const formValue = this.form?.value;
+		this.form?.get(this.uploadFromCandidate.key)?.enable();
+		this.form?.get(this.uploadFromAgency.key)?.enable();
+		this.form?.get(this.uploadFromRecruiter.key)?.enable();
 		if (formValue[this.twoWayUpload.key]) {
 			if (formValue[this.uploadFromRecruiter.key] && formValue[this.uploadFromAgency.key]) {
 				this.form?.get(this.uploadFromCandidate.key)?.disable();
@@ -136,10 +140,6 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			} else if (formValue[this.uploadFromAgency.key] && formValue[this.uploadFromCandidate.key]) {
 				this.form?.get(this.uploadFromRecruiter.key)?.disable();
 			}
-		} else {
-			this.form?.get(this.uploadFromCandidate.key)?.enable();
-			this.form?.get(this.uploadFromAgency.key)?.enable();
-			this.form?.get(this.uploadFromRecruiter.key)?.enable();
 		}
 	}
 
@@ -170,13 +170,13 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 	getInCharge(checkListItem: any): string[] {
 		const inCharge = [];
 		if (checkListItem.uploadFromRecruiter) {
-			inCharge.push('Recruiter');
+			inCharge.push(IN_CHARGE.RECRUITER);
 		}
 		if (checkListItem.uploadFromAgency) {
-			inCharge.push('Agency');
+			inCharge.push(IN_CHARGE.AGENCY);
 		}
 		if (checkListItem.uploadFromCandidate) {
-			inCharge.push('Candidate');
+			inCharge.push(IN_CHARGE.CANDIDATE);
 		}
 		return inCharge;
 	}
