@@ -35,11 +35,6 @@ export interface Percentage {
 	values: Value[];
 }
 
-export interface GeoLocation {
-	name: string;
-	values: number;
-}
-
 export interface DashboardDataModel {
 	total_number_of_views: number;
 	total_number_of_requisitions: number;

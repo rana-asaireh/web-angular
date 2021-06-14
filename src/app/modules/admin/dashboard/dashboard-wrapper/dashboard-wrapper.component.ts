@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { DashboardService } from '../service/dashboard.service';
-import { DashboardDataModel, GeoLocation } from '@shared/models/dashboard-data.model';
+import { DashboardDataModel } from '@shared/models/dashboard-data.model';
 
 @Component({
 	selector: 'hyr-dashboard-wrapper',
@@ -9,7 +9,7 @@ import { DashboardDataModel, GeoLocation } from '@shared/models/dashboard-data.m
 })
 export class DashboardWrapperComponent implements OnInit {
 	analytics!: DashboardDataModel;
-	countriesData: GeoLocation[] = [];
+	countriesData: any[] = [];
 
 	// TODO:: move them into service
 	requisitionStatistics = {
