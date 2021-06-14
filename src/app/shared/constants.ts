@@ -370,3 +370,5 @@ export const SALARY_BENEFITS_VALUES = {
 	AMOUNT: 2,
 	FREE_TEXT: 3,
 };
+
+export const SUPPRESS_ERRORS_FLAG = 'suppressErrors';

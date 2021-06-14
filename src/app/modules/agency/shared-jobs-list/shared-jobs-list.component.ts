@@ -12,6 +12,7 @@ import {
 import { FunctionalAreasList } from '@shared/models/functional-areas.model';
 import { Pagination } from '@shared/models/pagination.model';
 import { SectorsList } from '@shared/models/sectors.model';
+import { downloadFile } from '@shared/utilities/download-file';
 import { combineLatest, Observable } from 'rxjs';
 import { FunctionalAreasService } from '../../admin/dropdown-values/functional-area/functional-areas.service';
 import { JobTypesService } from '../../admin/dropdown-values/job-types/job-types.service';
@@ -41,6 +42,15 @@ export class SharedJobsListComponent implements OnInit {
 	ngOnInit(): void {
 		this.fillFilterSections();
 		this.loadSharedJobs(1, []);
+	}
+
+	downloadBulkCvTemplate(): void {
+		this.agencyService.getBulkCvTemplate().subscribe(fileData => {
+			const blob = new Blob([fileData], {
+				type: 'application/octet-stream',
+			});
+			downloadFile('template.xls', blob);
+		});
 	}
 
 	fillFilterSections(): void {

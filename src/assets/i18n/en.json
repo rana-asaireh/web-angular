@@ -768,6 +768,8 @@
 		"month": "Month",
 		"reset": "Reset",
 		"deleted": "deleted",
+		"validation_errors": "Validation Errors",
+		"candidate_search": "Candidate search",
 		"share_on_social_media": "Share on social media",
 		"more_than_max": "More than {{max}}",
 		"search_bar_hint": "use * for autocomplete, ~ for fuzzy search, \"text here\" for exact match, AND for intersection and OR for union"
@@ -817,6 +819,7 @@
 		"body": "الصفحة التي تبحث عنها غير موجودة"
 	},
 	"man_power_plan": {
+		"man_power_plan": "Man power plan",
 		"budgeted_vacancies": "Budgeted Vacancies",
 		"published_jobs": "Published Jobs",
 		"job_requisitions": "Job Requisitions",
@@ -1022,7 +1025,7 @@
 		"folder_updated_successfully": "Folder updated successfully",
 		"add": "Add",
 		"folder": "Folder",
-		"folders": "Folder",
+		"folders": "Folders",
 		"create_new": "Create New",
 		"country": "Country",
 		"city": "City",
@@ -1374,6 +1377,8 @@
 		"agency_added_successfully": "Agency added successfully",
 		"agency_removed_successfully": "Agency removed successfully",
 		"agency_updated_successfully": "Agency Updated Successfully",
+		"bulk_upload_completed_successfully_check_your_email_for_detailed_report": "Bulk upload completed successfully check your email for detailed report",
+		"agency": "Agency",
 		"back": "Back",
 		"view_job_details": "View Job Details",
 		"agencies": "Agencies",
