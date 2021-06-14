@@ -1,3 +1,19 @@
+<div class="home-header light-shadow d-sm-flex align-items-center">
+	<div class="home-logo d-flex align-items-center justify-content-center justify-content-md-start">
+		<img src="assets/images/home-page/samsung-logo.png" alt="" />
+	</div>
+	<div class="home-menu">
+		<ul class="d-flex justify-content-center justify-content-md-end align-items-center">
+			<li>
+				<a [routerLink]="['/auth']" class="text-capitalize">{{ 'login.login' | translate }}</a>
+				<span class="text-white opacity-2">|</span>
+			</li>
+			<li>
+				<a [routerLink]="['/auth/jobseeker/signup']">{{ 'login.sign_up' | translate }}</a>
+			</li>
+		</ul>
+	</div>
+</div>
 <div class="home-banner">
 	<div class="container">
 		<div class="row sm-reverse">
@@ -15,7 +31,7 @@
 				></hyr-button>
 			</div>
 			<div class="col-md-6 text-center text-md-left">
-				<img src="assets/home-page/img/banner-img.png" class="img-fluid" alt="" />
+				<img src="assets/images/home-page/banner-img.png" class="img-fluid" alt="" />
 			</div>
 		</div>
 	</div>

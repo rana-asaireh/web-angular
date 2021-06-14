@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { JobPosts } from '@shared/models/job-post.model';
 import { JobSeekerJobsService } from '../../job-seeker/jobs/job-seeker-jobs.service';
+
 @Component({
 	selector: 'hyr-landing-page-wrapper',
 	templateUrl: './landing-page-wrapper.component.html',

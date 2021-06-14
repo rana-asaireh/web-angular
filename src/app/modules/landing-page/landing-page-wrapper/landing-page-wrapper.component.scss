@@ -30,6 +30,61 @@ a {
 	}
 }
 
+.home-header {
+	background-color: $white;
+
+	.home-logo {
+		background-color: $white;
+		height: 90px;
+		width: 100%;
+		padding-left: 100px;
+
+		@media (max-width: 767px) {
+			padding-left: 40px;
+		}
+
+		img {
+			height: 60px;
+		}
+	}
+
+	.home-menu {
+		background-color: var(--primary);
+		width: 100%;
+		padding-right: 100px;
+
+		@media (max-width: 767px) {
+			padding-right: 0px;
+		}
+
+		@media (max-width: 575px) {
+			height: 50px;
+		}
+
+		ul {
+			height: 90px;
+
+			@media (max-width: 575px) {
+				height: 50px;
+			}
+
+			li {
+				a {
+					color: $white;
+					padding: 0px 20px;
+				}
+
+				&:last-child {
+					a {
+						padding-right: 0px;
+						border-right: none;
+					}
+				}
+			}
+		}
+	}
+}
+
 .home-banner {
 	padding: 100px 0px;
 	background-image: url(../../../../assets/images/home-page/bg-banner.png);

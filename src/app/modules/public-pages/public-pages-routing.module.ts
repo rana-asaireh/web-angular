@@ -1,12 +1,8 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-import { LandingPageWrapperComponent } from './landing-page-wrapper/landing-page-wrapper.component';
 import { PublicJobsListComponent } from './public-jobs-list/public-jobs-list.component';
 
-const routes: Routes = [
-	{ path: 'home', component: LandingPageWrapperComponent },
-	{ path: '', component: PublicJobsListComponent },
-];
+const routes: Routes = [{ path: '', component: PublicJobsListComponent }];
 
 @NgModule({
 	imports: [RouterModule.forChild(routes)],
