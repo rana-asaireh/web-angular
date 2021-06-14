@@ -163,14 +163,14 @@ export class AllJobsComponent implements OnInit {
 		this.jobSeekerJobsService.getPublicJobsList(this.params).subscribe((data: any) => {
 			this.jobPosts = data;
 			this.setPagination(page, data.totalDocs, data.limit);
-			const jobSeekers = data?.hits?.hits?.map((item: Hit) => {
+			const jobPosts = data?.hits?.hits?.map((item: Hit) => {
 				return {
 					...item._source,
 					_id: item._id,
 				};
 			});
 			this.jobPosts = {
-				docs: jobSeekers?.length ? jobSeekers : [],
+				docs: jobPosts?.length ? jobPosts : [],
 				page: page || 1,
 				limit: 10,
 				// TODO: convert limit to dynamic
@@ -189,7 +189,7 @@ export class AllJobsComponent implements OnInit {
 								job_post: bucket.value?.buckets[0]?.key,
 								value: {
 									_id: bucket.key,
-									job_seeker: bucket.value?.buckets[0]?.key,
+									job_post: bucket.value?.buckets[0]?.key,
 								},
 							};
 						});

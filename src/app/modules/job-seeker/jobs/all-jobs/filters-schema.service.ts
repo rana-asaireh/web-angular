@@ -160,8 +160,14 @@ export class FiltersSchemaService {
 					type: 'input-range',
 					key: item.key,
 					title: item.title,
-					min: filters[item.key + '_from'] && filters[item.key + '_from'].value ? filters[item.key + '_from'].value : 0,
-					max: filters[item.key + '_to'] && filters[item.key + '_to'].value ? filters[item.key + '_to'].value : 50,
+					min:
+						filters[item.key + '_from'] && filters[item.key + '_from'].value
+							? filters[item.key + '_from'].value
+							: 0,
+					max:
+						filters[item.key + '_to'] && filters[item.key + '_to'].value
+							? filters[item.key + '_to'].value
+							: 50,
 					step: 1,
 					children: [],
 				};
@@ -180,6 +186,7 @@ export class FiltersSchemaService {
 						id: item._id,
 						name:
 							(item.value?.job_seeker ||
+								item.value?.job_post ||
 								item[fieldKey]?.job_seeker ||
 								item[fieldKey]?.job_post ||
 								item._id) + ` (${item.count})`,
