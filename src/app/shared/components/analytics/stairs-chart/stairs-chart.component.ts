@@ -1,5 +1,4 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { AnalysisItem } from '@shared/models/dashboard-data.model';
 
 @Component({
 	selector: 'hyr-stairs-chart',
@@ -9,7 +8,7 @@ import { AnalysisItem } from '@shared/models/dashboard-data.model';
 export class StairsChartComponent implements OnInit {
 	constructor() {}
 
-	@Input() analysisItem: AnalysisItem = { name: '', percentage: undefined, values: [] };
+	@Input() analysisItem: any;
 
 	ngOnInit(): void {}
 }

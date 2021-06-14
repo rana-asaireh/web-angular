@@ -1,5 +1,4 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { AnalysisItem } from '@shared/models/dashboard-data.model';
 
 @Component({
 	selector: 'hyr-vertical-bars',
@@ -7,7 +6,7 @@ import { AnalysisItem } from '@shared/models/dashboard-data.model';
 	styleUrls: ['./vertical-bars.component.scss'],
 })
 export class VerticalBarsComponent implements OnInit {
-	@Input() analysisItem: AnalysisItem = { name: '', percentage: undefined, values: [] };
+	@Input() analysisItem: any;
 	@Input() showTopActions = true;
 	@Input() title = '';
 

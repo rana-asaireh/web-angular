@@ -56,7 +56,6 @@ export interface Value {
 
 export interface AnalysisItem {
 	name: string;
-	percentage?: any;
 	values: Value[];
 }
 
