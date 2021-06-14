@@ -16,9 +16,8 @@ export class FunnelAnalyticsComponent implements OnInit {
 	}
 
 	orderBarsAscending(): void {
-		this.analysisItem.sort((a: any, b: any) => {
-			return b.value - a.value;
+		this.analysisItem.values.sort((a: any, b: any) => {
+			return b.count ? b.count : b.total_applications - a.count ? a.count : a.total_applications;
 		});
-		console.log(this.analysisItem);
 	}
 }

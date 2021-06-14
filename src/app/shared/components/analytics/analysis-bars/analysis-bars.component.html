@@ -8,5 +8,11 @@
 			</div>
 			<ngb-progressbar height="6px" [value]="value?.percentage"></ngb-progressbar>
 		</div>
+		<hyr-no-results-found
+			label="dashboard.no_statistics_available"
+			labelClasses="fs-18"
+			[icon]="{ size: 'fs-35', name: 'show_chart' }"
+			[noResultsFound]="!analysisItem?.values.length"
+		></hyr-no-results-found>
 	</div>
 </div>

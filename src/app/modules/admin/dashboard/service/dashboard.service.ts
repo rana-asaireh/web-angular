@@ -1,8 +1,15 @@
 import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { apiPaths } from '@shared/api-paths';
+import { HttpClient } from '@angular/common/http';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class DashboardService {
-	constructor() {}
+	constructor(private http: HttpClient) {}
+
+	getAdvancedFiltersData(query: any): Observable<any> {
+		return this.http.get(`${apiPaths.dashboard.advancedFilters}?${query}`);
+	}
 }

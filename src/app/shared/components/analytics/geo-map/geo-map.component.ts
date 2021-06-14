@@ -1,5 +1,4 @@
-import { Component, OnInit } from '@angular/core';
-import { GeoMapDataService } from '@shared/components/analytics/geo-map/geo-map-data.service';
+import { Component, Input, OnInit } from '@angular/core';
 
 @Component({
 	selector: 'hyr-geo-map',
@@ -7,16 +6,15 @@ import { GeoMapDataService } from '@shared/components/analytics/geo-map/geo-map-
 	styleUrls: ['./geo-map.component.scss'],
 })
 export class GeoMapComponent implements OnInit {
-	countriesData = [];
+	@Input() countriesData = [];
 
-	constructor(private geoMapDataService: GeoMapDataService) {}
+	constructor() {}
 
 	ngOnInit(): void {
 		// load himaps inside component just when needed to enhance the performance
 		const highmaps = document.createElement('script');
 		highmaps.setAttribute('src', 'assets/geo-map/highmaps.src.js');
 		document.body.appendChild(highmaps);
-		this.countriesData = this.geoMapDataService.loadMapCountries();
 
 		highmaps.addEventListener('load', () => {
 			const world = document.createElement('script');
@@ -26,7 +24,6 @@ export class GeoMapComponent implements OnInit {
 
 			world.addEventListener('load', () => {
 				// The script is loaded completely
-				// Do something
 				(window as any).Highcharts.mapChart('geo-map-container', {
 					chart: {
 						map: 'custom/world-palestine',
@@ -43,10 +40,9 @@ export class GeoMapComponent implements OnInit {
 					colorAxis: {
 						min: 0,
 					},
-
 					series: [
 						{
-							data: this.countriesData,
+							data: [...this.countriesData],
 							name: 'Num. of Applicants',
 						},
 					],

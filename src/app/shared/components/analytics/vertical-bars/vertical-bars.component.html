@@ -8,9 +8,15 @@
 		<div class="d-flex mx-1 flex-column h-100" *ngFor="let item of analysisItem">
 			<div
 				[ngbTooltip]="item.value"
-				class="bg-body primary-radius position-relative bar-container overflow-x-hidden overflow-y-hidden"
+				class="d-flex align-items-end justify-content-center bg-body primary-radius position-relative bar-container overflow-x-hidden overflow-y-hidden"
 			>
-				<div class="position-absolute bg-primary progress-value" [ngStyle]="{ height: item.value + '%' }"></div>
+				<div
+					class="position-absolute bg-primary progress-value"
+					[ngStyle]="{ height: item.percentage + '%' }"
+				></div>
+				<label class="z-index-10 text-white font-weight-bold value-label" *ngIf="item.value > 0">{{
+					item.value
+				}}</label>
 			</div>
 			<label class="font-weight-bold fs-14 mt-1 mb-0">
 				{{ item?.label }}

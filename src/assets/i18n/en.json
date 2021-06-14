@@ -53,7 +53,8 @@
         "on_boarding": "On Boarding",
         "country": "Country",
         "position": "Position",
-        "project": "Project"
+        "project": "Project",
+        "no_statistics_available": "No Statistics Available"
 	},
 	"signup": {
 		"first_name": "First Name",

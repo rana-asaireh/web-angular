@@ -11,6 +11,7 @@ import { NgbModule, NgbNavModule } from '@ng-bootstrap/ng-bootstrap';
 import { BoxesInfoComponent } from '@shared/components/analytics/boxes-info/boxes-info.component';
 import { VerticalBarsComponent } from '@shared/components/analytics/vertical-bars/vertical-bars.component';
 import { FunnelAnalyticsComponent } from './funnel-analytics/funnel-analytics.component';
+import { SharedModule } from '@shared/shared.module';
 
 const components = [
 	SimpleInfoCardComponent,
@@ -24,7 +25,7 @@ const components = [
 
 @NgModule({
 	declarations: [components, VerticalBarsComponent, FunnelAnalyticsComponent],
-	imports: [CommonModule, TranslateModule, NgbModule, NgbNavModule],
+	imports: [CommonModule, TranslateModule, NgbModule, NgbNavModule, SharedModule],
 	providers: [],
 	exports: [components, VerticalBarsComponent, FunnelAnalyticsComponent],
 })

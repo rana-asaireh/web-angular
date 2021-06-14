@@ -343,4 +343,7 @@ export const apiPaths = {
 		shareJobToAgency: `${environment.apiPath}/agencies/share-job/{job_id}`,
 		shareApplicationToAgency: `${environment.apiPath}/agencies/share-job-application/{application_id}`,
 	},
+	dashboard: {
+		advancedFilters: `${environment.apiPath}/dashboard/advanced-filter`,
+	},
 };

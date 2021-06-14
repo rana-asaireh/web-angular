@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { DashboardService } from '../service/dashboard.service';
 
 @Component({
 	selector: 'hyr-dashboard-wrapper',
@@ -6,6 +7,9 @@ import { Component, OnInit } from '@angular/core';
 	styleUrls: ['./dashboard-wrapper.component.scss'],
 })
 export class DashboardWrapperComponent implements OnInit {
+	analytics: any;
+	countriesData: any[] = [];
+
 	// TODO:: move them into service
 	requisitionStatistics = {
 		main: {
@@ -91,56 +95,76 @@ export class DashboardWrapperComponent implements OnInit {
 			},
 		],
 	};
-	delayedVacancies = [
-		{ label: 'dashboard.less_than_20_days', value: '912' },
-		{ label: 'dashboard.more_than_20_days_and_less_than_40', value: '22' },
-		{ label: 'dashboard.more_than_20_days', value: '34' },
-	];
+
 	jobPosting = [
-		{ label: 'Jan', value: 98 },
-		{ label: 'Feb', value: 44 },
-		{ label: 'Mar', value: 13 },
-		{ label: 'Apr', value: 2 },
-		{ label: 'May', value: 1 },
-		{ label: 'Jun', value: 90 },
-		{ label: 'Jul', value: 12 },
-		{ label: 'Aug', value: 13 },
-		{ label: 'Sep', value: 12 },
-		{ label: 'Oct', value: 33 },
-		{ label: 'Nov', value: 12 },
-		{ label: 'Dec', value: 85 },
+		{ id: 1, label: 'Jan', value: 0 },
+		{ id: 2, label: 'Feb', value: 0 },
+		{ id: 3, label: 'Mar', value: 0 },
+		{ id: 4, label: 'Apr', value: 0 },
+		{ id: 5, label: 'May', value: 0 },
+		{ id: 6, label: 'Jun', value: 0 },
+		{ id: 7, label: 'Jul', value: 0 },
+		{ id: 8, label: 'Aug', value: 0 },
+		{ id: 9, label: 'Sep', value: 0 },
+		{ id: 10, label: 'Oct', value: 0 },
+		{ id: 11, label: 'Nov', value: 0 },
+		{ id: 12, label: 'Dec', value: 0 },
 	];
 	jobApplications = [
-		{ label: 'Jan', value: 33 },
-		{ label: 'Feb', value: 22 },
-		{ label: 'Mar', value: 80 },
-		{ label: 'Apr', value: 12 },
-		{ label: 'May', value: 15 },
-		{ label: 'Jun', value: 65 },
-		{ label: 'Jul', value: 44 },
-		{ label: 'Aug', value: 20 },
-		{ label: 'Sep', value: 22 },
-		{ label: 'Oct', value: 95 },
-		{ label: 'Nov', value: 12 },
-		{ label: 'Dec', value: 6 },
+		{ id: 1, label: 'Jan', value: 0 },
+		{ id: 2, label: 'Feb', value: 0 },
+		{ id: 3, label: 'Mar', value: 0 },
+		{ id: 4, label: 'Apr', value: 0 },
+		{ id: 5, label: 'May', value: 0 },
+		{ id: 6, label: 'Jun', value: 0 },
+		{ id: 7, label: 'Jul', value: 0 },
+		{ id: 8, label: 'Aug', value: 0 },
+		{ id: 9, label: 'Sep', value: 0 },
+		{ id: 10, label: 'Oct', value: 0 },
+		{ id: 11, label: 'Nov', value: 0 },
+		{ id: 12, label: 'Dec', value: 0 },
 	];
 
-	horizBar = {
-		values: [
-			{ name: 'Palestine', percentage: '89' },
-			{ name: 'Jordan', percentage: '30' },
-		],
-		name: 'dashboard.application_received_by_country',
-	};
+	constructor(private dashboardService: DashboardService) {}
 
-	funnelAnalytics = [
-		{ value: 1200, label: 'Number Of Applications', percentage: '90' },
-		{ value: 500, label: 'Reviewed', percentage: '65' },
-		{ value: 200, label: 'Shortlisted', percentage: '40' },
-		{ value: 300, label: 'Shared', percentage: '50' },
-		{ value: 700, label: 'Interview', percentage: '75' },
-		{ value: 1000, label: 'Selected', percentage: '85' },
-	];
-	constructor() {}
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.getAdvancedFiltersData();
+	}
+
+	getAdvancedFiltersData($event: any = ''): void {
+		this.dashboardService.getAdvancedFiltersData($event).subscribe((data: any) => {
+			this.analytics = data;
+
+			// process data
+			this.processJobPostingData(this.analytics.job_posting_stats);
+			this.processJobApplicationsData(this.analytics.job_applications_stats);
+			this.countriesData = this.analytics.applicants_by_locations.map((country: any) => {
+				return [country.country.toLowerCase(), country.count];
+			});
+		});
+	}
+
+	processJobPostingData(data: any): void {
+		this.jobPosting.map((item: any) => {
+			item.value =
+				data.find((value: any) => {
+					return item.id === value._id.month;
+				})?.count || 0;
+
+			// convert the value to percentage
+			item.percentage = (Number(item.value) / Number(this.analytics.total_published_jobs)) * 100;
+		});
+	}
+
+	processJobApplicationsData(data: any): void {
+		this.jobApplications.map((item: any) => {
+			item.value =
+				data.find((value: any) => {
+					return item.id === value._id.month;
+				})?.count || 0;
+
+			// convert the value to percentage
+			item.percentage = (Number(item.value) / Number(this.analytics.total_job_applications)) * 100;
+		});
+	}
 }
