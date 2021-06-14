@@ -1,5 +1,4 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 
 @Component({
@@ -10,15 +9,7 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 export class JobPostSmallCardComponent implements OnInit {
 	@Input() jobPost!: JobPostGETModel;
 
-	constructor(private router: Router) {}
+	constructor() {}
 
 	ngOnInit(): void {}
-
-	redirectToSignUp(): void {
-		this.router.navigate(['/auth/jobseeker/signup']);
-	}
-
-	redirectToJobDetails(): void {
-		this.router.navigate(['/jobs/details', this.jobPost._id]);
-	}
 }

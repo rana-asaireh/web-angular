@@ -16,7 +16,7 @@
 					type="button"
 					classes="btn-link p-0"
 					label="login.sign_up"
-					(clicked)="redirectToSignUp()"
+					[routerLink]="['/auth/jobseeker/signup']"
 				></hyr-button>
 				{{ 'home_page.to_know_your_matching_percentage' | translate }}
 			</div>
@@ -27,7 +27,7 @@
 			type="button"
 			classes="btn btn-primary"
 			label="job_seeker.view_and_apply"
-			(clicked)="redirectToJobDetails()"
+			[routerLink]="['/jobs/details', jobPost._id]"
 		></hyr-button>
 	</div>
 </div>
