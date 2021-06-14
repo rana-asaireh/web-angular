@@ -62,6 +62,8 @@ import { AnalysisBarsComponent } from './components/analysis-bars/analysis-bars.
 import { StairsChartComponent } from './components/stairs-chart/stairs-chart.component';
 import { ReverseArrayPipe } from './pipes/reverse-array.pipe';
 import { NoResultsFoundComponent } from './components/no-results-found/no-results-found.component';
+import { SocialButtonsComponent } from './components/social-buttons/social-buttons.component';
+import { TrailingZerosPipe } from './pipes/trailing-zeros.pipe';
 
 const components = [
 	TextBoxComponent,
@@ -112,6 +114,8 @@ const components = [
 	StairsChartComponent,
 	ReverseArrayPipe,
 	NoResultsFoundComponent,
+	SocialButtonsComponent,
+	TrailingZerosPipe,
 ];
 
 @NgModule({

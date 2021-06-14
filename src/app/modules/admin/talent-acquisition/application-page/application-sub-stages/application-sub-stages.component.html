@@ -1,6 +1,6 @@
 <div class="mb-3 p-2">
 	<ul ngbNav #nav="ngbNav" class="mb-2 fs-16" [(activeId)]="activeTab">
-		<li ngbNavItem="hiring_process" (click)="changeTab('hiring_process')">
+		<li [ngbNavItem]="HIRING_PROCESS" (click)="changeTab(HIRING_PROCESS)" *ngIf="isHiringProcessTabVisible">
 			<a ngbNavLink>
 				{{ 'talent_acquisition.hiring_process' | translate }}
 			</a>
@@ -15,7 +15,7 @@
 				></hyr-application-hiring-process>
 			</ng-template>
 		</li>
-		<li ngbNavItem="profile" (click)="changeTab('profile')">
+		<li [ngbNavItem]="PROFILE" (click)="changeTab(PROFILE)" *ngIf="isProfileTabVisible">
 			<a ngbNavLink>
 				{{ 'talent_acquisition.profile' | translate }}
 			</a>
@@ -24,7 +24,7 @@
 				<hyr-application-profile [fields]="profileFields"></hyr-application-profile>
 			</ng-template>
 		</li>
-		<li ngbNavItem="process_logs" (click)="changeTab('process_logs')">
+		<li [ngbNavItem]="PROCESS_LOGS" (click)="changeTab(PROCESS_LOGS)" *ngIf="isProcessLogsTabVisible">
 			<a ngbNavLink>
 				{{ 'talent_acquisition.process_logs' | translate }}
 			</a>
@@ -33,7 +33,7 @@
 				<hyr-application-process-logs [application]="application"></hyr-application-process-logs>
 			</ng-template>
 		</li>
-		<li ngbNavItem="team_feeds" (click)="changeTab('team_feeds')">
+		<li [ngbNavItem]="TEAM_FEEDS" (click)="changeTab(TEAM_FEEDS)" *ngIf="isTeamFeedsTabVisible">
 			<a ngbNavLink>
 				{{ 'talent_acquisition.team_feeds' | translate }}
 			</a>
@@ -42,7 +42,7 @@
 				<hyr-application-team-feeds [applicationId]="application._id"></hyr-application-team-feeds>
 			</ng-template>
 		</li>
-		<li ngbNavItem="rating" (click)="changeTab('rating')">
+		<li [ngbNavItem]="RATING" (click)="changeTab(RATING)" *ngIf="isRatingTabVisible">
 			<a ngbNavLink>
 				{{ 'talent_acquisition.rating' | translate }}
 			</a>

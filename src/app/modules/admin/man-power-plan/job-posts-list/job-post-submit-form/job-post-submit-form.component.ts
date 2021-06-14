@@ -51,7 +51,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 	@Input() adminList: AdminsList | null = null;
 	@Input() recruitersList: AdminsList | null = null;
 	@Input() salaryScaleLevels: ScaleLevel[] = [];
-
+	@Input() nominatedCandidatesCVsUploaded!: boolean[];
 	@Input() form: FormGroup = new FormGroup({});
 	title: InputBase<string> = new TextBox({
 		key: 'title',
@@ -520,7 +520,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		{
 			classes: 'col-3 mt-3',
 			key: 'martialStatus',
-			label: 'martial_status',
+			label: 'marital_status',
 			// its important to define options here so the field take it when you edit on it
 			options: [],
 			dropDownSearch: (event: any, field: JobPostField) => {
@@ -562,6 +562,23 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			],
 		},
 	];
+	// visibleToJobseeker radio button
+	visibleToJobseekerField: JobPostField = {
+		classes: 'col-12 mt-3',
+		key: 'visibleToJobseeker',
+		label: '',
+		values: [
+			{
+				value: true,
+				label: 'yes',
+			},
+			{
+				value: false,
+				label: 'no',
+			},
+		],
+		validation: { required: true },
+	};
 	selectedCountry = '';
 	benefitsCheckBoxes: Checkbox[] = [];
 	selectionCriteria: JobPostField[] = [

@@ -76,7 +76,7 @@ export interface JobSeeker {
 	reset_password_token: string;
 	job_seeker_sequential_id: number;
 	ratings: any[];
-	current_folder?: string;
+	folder?: string;
 }
 
 export interface DocumentDetailRequested {

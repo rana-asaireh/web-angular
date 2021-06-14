@@ -8,6 +8,7 @@ import { SharedModule } from '@shared/shared.module';
 import { JobSeekerLayoutComponent } from './job-seeker-layout/job-seeker-layout.component';
 import { AgencyLayoutComponent } from './agency-layout/agency-layout.component';
 import { PublicPagesLayoutComponent } from './public-pages-layout/public-pages-layout.component';
+import { LandingPageLayoutComponent } from './landing-page-layout/landing-page-layout.component';
 @NgModule({
 	declarations: [
 		AdminLayoutComponent,
@@ -16,6 +17,7 @@ import { PublicPagesLayoutComponent } from './public-pages-layout/public-pages-l
 		JobSeekerLayoutComponent,
 		AgencyLayoutComponent,
 		PublicPagesLayoutComponent,
+		LandingPageLayoutComponent,
 	],
 	imports: [CommonModule, RouterModule, SharedModule],
 })

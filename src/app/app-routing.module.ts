@@ -12,6 +12,7 @@ import { AgencyLayoutComponent } from './layout/agency-layout/agency-layout.comp
 import { IsAgencyGuard } from './modules/agency/guards/isAgency.guard';
 import { DefaultPathGuard } from './guards/default-path.guard';
 import { PublicPagesLayoutComponent } from './layout/public-pages-layout/public-pages-layout.component';
+import { LandingPageLayoutComponent } from './layout/landing-page-layout/landing-page-layout.component';
 
 const routes: Routes = [
 	{
@@ -118,7 +119,18 @@ const routes: Routes = [
 			},
 		],
 	},
-	{ path: '', canActivate: [DefaultPathGuard], children: [], pathMatch: 'full' },
+	{
+		path: '',
+		canActivate: [DefaultPathGuard],
+		component: LandingPageLayoutComponent,
+		children: [
+			{
+				path: '',
+				loadChildren: () => import('./modules/landing-page/landing-page.module').then(m => m.LandingPageModule),
+			},
+		],
+		pathMatch: 'full',
+	},
 	{ path: '**', component: PageNotFoundLayoutComponent },
 ];
 

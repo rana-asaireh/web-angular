@@ -26,6 +26,9 @@
 					<span
 						class="material-icons d-flex align-items-center justify-content-center w-100 cursor-pointer"
 						[innerHTML]="section.icon"
+						[ngbTooltip]="section.title || '' | translate"
+						placement="right"
+						tooltipClass="text-nowrap"
 					></span>
 				</a>
 				<ng-template ngbNavContent>

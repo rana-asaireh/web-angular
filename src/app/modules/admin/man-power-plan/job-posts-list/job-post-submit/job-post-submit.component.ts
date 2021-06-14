@@ -34,6 +34,7 @@ export class JobPostSubmitComponent implements OnInit {
 	recruitersList: AdminsList | null = null;
 	salaryScaleLevels: ScaleLevel[] = [];
 	salaryScaleLevelsCopy: ScaleLevel[] = [];
+	nominatedCandidatesCVsUploaded: boolean[] = [];
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -78,6 +79,13 @@ export class JobPostSubmitComponent implements OnInit {
 		if (this.form.valid) {
 			if (!this.startAndExpiryDatesValid()) {
 				this.toastService.show(this.translateService.instant('man_power_plan.start_expiry_dates_validation'), {
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+				return;
+			}
+			if (!this.allNominatedCandidatesCVsUploaded()) {
+				this.toastService.show(this.translateService.instant('settings.upload_not_done'), {
 					classname: 'bg-danger text-light',
 					delay: TOAST_DEFAULT_DELAY,
 				});
@@ -144,6 +152,10 @@ export class JobPostSubmitComponent implements OnInit {
 				}
 			}
 		}
+	}
+
+	allNominatedCandidatesCVsUploaded(): boolean {
+		return this.nominatedCandidatesCVsUploaded.every(cvUploaded => cvUploaded);
 	}
 
 	startAndExpiryDatesValid(): boolean {

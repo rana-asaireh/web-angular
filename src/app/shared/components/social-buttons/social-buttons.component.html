@@ -1,0 +1,16 @@
+<div class="modal-header border-0">
+	<h5 class="modal-title m-auto text-nowrap" id="modal-title">{{ 'others.share_on_social_media' | translate }}</h5>
+</div>
+<div class="modal-body text-center px-3 py-5">
+	<a class="btn-link icomoon-facebook fs-40" [href]="getFacebookUrl()" target="_blank"></a>
+	<a class="btn-link icomoon-twitter fs-40 mx-3" [href]="getTwitterUrl()" target="_blank"></a>
+	<a class="btn-link icomoon-linkedin fs-40" [href]="getLinkedinUrl()" target="_blank"></a>
+</div>
+<div class="modal-footer justify-content-center border-0 py-3">
+	<hyr-button
+		type="button"
+		classes="btn-outline-primary px-2"
+		(clicked)="modal.dismiss(false)"
+		label="others.cancel"
+	></hyr-button>
+</div>

@@ -1,10 +1,10 @@
-import { USER_TYPES, CHECKLIST_STATUS } from '@shared/constants';
-import { ChecklistResponse } from '@shared/models/checklist.mode';
+import { USER_TYPES, CHECKLIST_STATUS, CHECKLIST_STATUS_CODE, IN_CHARGE } from '@shared/constants';
+import { ChecklistAction, ChecklistResponse } from '@shared/models/checklist.mode';
 import { ChecklistActionService } from '../checklist-action.service';
 import { ActionCategory } from '@shared/models/stages.model';
 import { ChecklistItemService } from './checklist-item.service';
 import { InputBase } from '@shared/components/form-inputs/input-base';
-import { Component, Input, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnChanges, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { CheckListItem, Stage } from '@shared/models/stages.model';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -16,24 +16,31 @@ import { FilesService } from '@shared/services/files.service';
 import { downloadFile } from '@shared/utilities/download-file';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ChecklistModalComponent } from './checklist-modal/checklist-modal.component';
+import { User } from '@shared/models/user.model';
 
 @Component({
 	selector: 'hyr-checklist-item',
 	templateUrl: './checklist-item.component.html',
 	styleUrls: ['./checklist-item.component.scss'],
 })
-export class ChecklistItemComponent implements OnChanges {
+export class ChecklistItemComponent implements OnInit, OnChanges {
 	@Input() item!: CheckListItem;
 	@Input() currentStage!: Stage;
 	@Input() currentCategory!: ActionCategory;
-	@Input() itemValue!: ChecklistResponse | undefined;
+	@Input() itemValue: ChecklistResponse | undefined;
 	@Input() applicationId = '';
-	CHECKLSIT_STATUS = CHECKLIST_STATUS;
 	@Output() checklistItemUpdated = new EventEmitter();
-	formGroup: FormGroup = new FormGroup({});
+	CHECKLIST_STATUS = CHECKLIST_STATUS;
+	formGroup: FormGroup | undefined;
 	inputField!: InputBase;
-	currentUserType = '';
-	readonly = false;
+	enabledChecklistItem = false;
+	currentUserObject: User | undefined;
+	lastAction: ChecklistAction | undefined;
+	inChargePriorityRankMatrix = {
+		[IN_CHARGE.RECRUITER]: 3,
+		[IN_CHARGE.AGENCY]: 2,
+		[IN_CHARGE.CANDIDATE]: 1,
+	};
 	constructor(
 		private checklistItemService: ChecklistItemService,
 		private inputsGeneratorService: InputsGeneratorService,
@@ -45,14 +52,35 @@ export class ChecklistItemComponent implements OnChanges {
 		private modalService: NgbModal,
 	) {}
 
-	ngOnChanges(simpleChanges: SimpleChanges): void {
-		this.itemValue = simpleChanges?.itemValue?.currentValue;
-		this.inputField = this.checklistItemService.getItemInput(this.item);
-		this.formGroup = this.inputsGeneratorService.generateFormGroup([this.inputField]);
-		this.currentUserType = this.getCurrentUserType();
-		this.readonly = this.readonlyChecklistItem();
-		if (this.readonly) {
-			this.formGroup.get(this.inputField.key)?.disable();
+	ngOnInit(): void {
+		this.currentUserObject = this.currentUserService.getUserData().user;
+		this.prepareForm();
+	}
+
+	ngOnChanges(): void {
+		this.prepareForm();
+	}
+
+	prepareForm(): void {
+		this.lastAction = this.getLastItem(this.itemValue?.actions || []) as ChecklistAction;
+		this.enabledChecklistItem = this.isEnabledChecklistItem();
+		if (this.item) {
+			if (!this.formGroup) {
+				this.inputField = this.checklistItemService.getItemInput(this.item);
+				this.formGroup = this.inputsGeneratorService.generateFormGroup([this.inputField]);
+			}
+			if (this.enabledChecklistItem) {
+				this.formGroup.get(this.inputField.key)?.enable();
+			} else {
+				this.formGroup.get(this.inputField.key)?.disable();
+			}
+		}
+		if (this.itemValue && this.formGroup && !this.item?.document) {
+			Promise.resolve().then(() => {
+				this.formGroup?.patchValue({
+					[this.inputField.key]: this.lastAction?.checked,
+				});
+			});
 		}
 	}
 
@@ -74,7 +102,6 @@ export class ChecklistItemComponent implements OnChanges {
 				classname: 'bg-success text-light',
 				delay: TOAST_DEFAULT_DELAY,
 			});
-			this.formGroup.get(this.inputField.key)?.disable();
 			this.checklistItemUpdated.emit();
 		});
 	}
@@ -94,7 +121,7 @@ export class ChecklistItemComponent implements OnChanges {
 			stage_id: this.currentStage._id,
 			category_id: this.currentCategory._id,
 			checklist_id: this.item._id,
-			accepted,
+			status: accepted ? CHECKLIST_STATUS_CODE.ACCEPTED : CHECKLIST_STATUS_CODE.REJECTED,
 			reason,
 		};
 
@@ -112,104 +139,73 @@ export class ChecklistItemComponent implements OnChanges {
 		});
 	}
 	isFileUploaded(): boolean {
-		if (this.item.document && this.itemValue?.actions?.length) {
-			return true;
-		}
-		return false;
+		return !!(this.item.document && this.itemValue?.actions?.length);
 	}
-	readonlyChecklistItem(): boolean {
-		if (this.itemValue?.actions?.length) {
-			if (!this.item.document) {
-				this.formGroup.get(this.inputField.key)?.patchValue(this.itemValue.actions[0].checked);
+
+	isEnabledChecklistItem(): boolean {
+		if (this.item.two_way_upload) {
+			const firstUploader = this.getInchargeSortedByPriority(this.item.incharge)[0];
+			const secondUploader = this.getInchargeSortedByPriority(this.item.incharge)[1];
+			if (this.lastAction) {
+				return (
+					this.mapUserTypeToIncharge() === secondUploader &&
+					this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED
+				);
+			} else {
+				return this.mapUserTypeToIncharge() === firstUploader;
 			}
-			return !this.item.two_way_upload;
+		}
+		// if there is an action, that mean one of the incharge uploaded or checked the item, so we allow for other interaction only if it two way upload or or if the admin rejected the uploaded file or if the same user want to uncheck what he checked
+		if (this.lastAction) {
+			return (
+				this.item.two_way_upload ||
+				this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED ||
+				(this.lastAction.created_by._id === this.currentUserObject?._id && !this.item.document)
+			);
 		}
 		// return true if the current user role is listed in the "incharge" roles
 		// check if recruiter
 		if (this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key)) {
-			return !this.item.incharge.includes(FIXED_ROLES.recruiter.name);
+			return this.item.incharge.includes(IN_CHARGE.RECRUITER);
 		}
 		// check if candidate
 		if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER) {
-			return !this.item.incharge.includes(USER_TYPES.CANDIDATE);
+			return this.item.incharge.includes(IN_CHARGE.CANDIDATE);
 		}
-		// TODO: check if agency
+		// check if agency
+		if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
+			return this.item.incharge.includes(IN_CHARGE.AGENCY);
+		}
+		return false;
+	}
+	canApproveReject(): boolean {
+		// recruiter can always reject/approve if one way upload or if two ways upload but the first has uploaded
+		if (
+			this.item.document &&
+			(this.currentUserService.isSuperAdmin() ||
+				this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key)) &&
+			this.getLastItem(this.itemValue?.actions || [])?.created_by?.type !== USER_TYPES.ADMIN &&
+			(!this.item.two_way_upload || this.getLastItem(this.itemValue?.actions || [])?.file)
+		) {
+			return true;
+		}
 		return false;
 	}
 	viewFile(): void {
 		if (this.itemValue?.actions?.length) {
-			const fileName = this.itemValue.actions[this.itemValue.actions.length - 1].file || '';
+			const fileName = this.getLastItem(this.itemValue.actions)?.file || '';
 			this.filesService.getFile(fileName).subscribe(res => {
 				downloadFile(fileName, res);
 			});
 		}
 	}
-
-	canViewField(): boolean {
-		if (!this.item.document) {
-			return true;
-		}
-
-		if (this.getFieldStatus() === CHECKLIST_STATUS.ACCEPTED) {
-			return false;
-		}
-
-		if (this.item.document && !this.item.two_way_upload) {
-			if (this.item.incharge.find((userType: string) => userType === this.currentUserType)) {
-				return true;
-			}
-		}
-
-		if (this.item.document && this.item.two_way_upload) {
-			if (this.currentUserType === 'Recruiter') {
-				if (
-					!this.itemValue?.actions?.length ||
-					this.itemValue?.actions[0]?.created_by.type === USER_TYPES.ADMIN
-				) {
-					return true;
-				}
-			}
-			if (this.itemValue?.actions && this.itemValue?.actions?.length) {
-				return this.currentUserType === USER_TYPES.CANDIDATE;
-			}
-		}
-
-		return false;
-	}
-	canApproveReject(): boolean {
-		if (
-			this.item.document &&
-			this.itemValue?.actions?.length &&
-			this.itemValue?.actions[0]?.created_by?.type !== USER_TYPES.ADMIN
-		) {
-			return this.currentUserType === 'Recruiter';
-		}
-		return false;
-	}
-	getCurrentUserType(): string {
-		// check if recruiter
-		if (this.currentUserService.isSuperAdmin() || this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key)) {
-			return 'Recruiter';
-		}
-		// check if candidate
-		if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER) {
-			return USER_TYPES.CANDIDATE;
-		}
-		// check for agency
-		if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
-			return USER_TYPES.AGENCY;
-		}
-		return '';
-	}
-
 	getFieldStatus(): string {
-		if (
-			this.itemValue?.actions?.length &&
-			this.itemValue?.actions[0]?.response &&
-			CHECKLIST_STATUS.ACCEPTED in this.itemValue?.actions[0]?.response
-		) {
-			if (this.itemValue.actions[0]?.response.accepted) {
+		const lastActionResponse = this.getLastItem(this.itemValue?.actions || [])?.response;
+		if (lastActionResponse) {
+			if (CHECKLIST_STATUS_CODE.ACCEPTED === lastActionResponse?.status) {
 				return CHECKLIST_STATUS.ACCEPTED;
+			} else if (CHECKLIST_STATUS_CODE.PENDING === lastActionResponse?.status) {
+				return CHECKLIST_STATUS.PENDING;
 			} else {
 				return CHECKLIST_STATUS.REJECTED;
 			}
@@ -224,6 +220,28 @@ export class ChecklistItemComponent implements OnChanges {
 	getReason(): any {
 		if (this.hasReason()) {
 			return this.itemValue?.actions[0]?.response?.reason;
+		}
+		return '';
+	}
+
+	getLastItem(array: any[]): any {
+		// backend always put the latest action as the first one
+		return array[0];
+	}
+
+	getInchargeSortedByPriority(inchargeArray: string[]): string[] {
+		return inchargeArray.sort((inchargeA, inchargeB) => {
+			return this.inChargePriorityRankMatrix[inchargeB] - this.inChargePriorityRankMatrix[inchargeA];
+		});
+	}
+
+	mapUserTypeToIncharge(): string {
+		if (this.currentUserService.getUserType() === USER_TYPES.ADMIN) {
+			return IN_CHARGE.RECRUITER;
+		} else if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
+			return IN_CHARGE.AGENCY;
+		} else if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER) {
+			return IN_CHARGE.CANDIDATE;
 		}
 		return '';
 	}

@@ -8,8 +8,10 @@ export interface ChecklistAction {
 }
 
 export interface StatusResponse {
-	accepted?: boolean;
-	reason?: boolean;
+	status: number;
+	at: Date;
+	by: User;
+	reason: string;
 }
 export interface ChecklistResponse {
 	category: ActionCategory;
