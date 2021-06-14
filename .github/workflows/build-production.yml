@@ -1,10 +1,10 @@
 name: master-production-ci
 
 on:
-  push:
-    branches:
-      - master
-      
+    push:
+        branches:
+            - master
+
 jobs:
     master-production-ci:
         name: master production ci
