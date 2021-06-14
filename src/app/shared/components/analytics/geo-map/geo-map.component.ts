@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { GeoLocation } from '@shared/models/dashboard-data.model';
 
 @Component({
 	selector: 'hyr-geo-map',
@@ -6,7 +7,7 @@ import { Component, Input, OnInit } from '@angular/core';
 	styleUrls: ['./geo-map.component.scss'],
 })
 export class GeoMapComponent implements OnInit {
-	@Input() countriesData = [];
+	@Input() countriesData: GeoLocation[] = [];
 
 	constructor() {}
 
