@@ -9,6 +9,7 @@ import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { CountriesAndCitiesService } from '../../../../../../dropdown-values/countries-and-cities/countries-and-cities.service';
 import { OrgStructureService } from '../../../../../../org-structure/service/org-structure.service';
 import { BenefitItem, CandidateNationality } from '@shared/models/job-benefit.model';
+import { Nationality } from '@shared/models/profile.model';
 
 @Component({
 	selector: 'hyr-benefits-main-inputs',
@@ -211,6 +212,16 @@ export class BenefitsMainInputsComponent implements OnInit {
 			.getCountriesList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {
 				if (this.nationality.config) {
+					// if nationality not in the list
+					this.benefitDetails?.candidate_nationalities.map((item: any) => {
+						const candidateNationalityIndex = data.docs.findIndex((nationality: Nationality) => {
+							return nationality._id === item._id;
+						});
+						if (candidateNationalityIndex < 0) {
+							data.docs.push(item);
+						}
+					});
+
 					this.nationality = {
 						...this.nationality,
 						options: this.salaryBenefitsService.fillDropDownOptions(data.docs),
