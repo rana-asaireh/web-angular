@@ -23,6 +23,30 @@ export interface DelayedVacancy {
 	count: number;
 }
 
+export interface Total {
+	active_count: number;
+	expired_count: number;
+	on_hold_count: number;
+}
+
+export interface Hired {
+	active_count: number;
+	expired_count: number;
+	on_hold_count: number;
+}
+
+export interface NonHired {
+	active_count: number;
+	expired_count: number;
+	on_hold_count: number;
+}
+
+export interface JobAnalysis {
+	total: Total;
+	hired: Hired;
+	non_hired: NonHired;
+}
+
 export interface Value {
 	percentage: number;
 	name: string;
@@ -48,5 +72,7 @@ export interface DashboardDataModel {
 	days_to_hire: string;
 	avg_views_per_job_post: number;
 	delayed_vacancies: DelayedVacancy[];
+	job_analysis: JobAnalysis;
+	avg_cost_per_hire: number;
 	percentages: Percentage[];
 }

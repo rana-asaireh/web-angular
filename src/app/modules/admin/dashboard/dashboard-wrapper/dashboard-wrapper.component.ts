@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { DashboardService } from '../service/dashboard.service';
 import { DashboardDataModel } from '@shared/models/dashboard-data.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-dashboard-wrapper',
@@ -12,90 +13,8 @@ export class DashboardWrapperComponent implements OnInit {
 	countriesData: any[] = [];
 
 	// TODO:: move them into service
-	requisitionStatistics = {
-		main: {
-			value: 24,
-			label: 'dashboard.total_number_of_requisition',
-		},
-		sub: [
-			{
-				title: '',
-				statistics: [
-					{
-						value: 344,
-						label: 'dashboard.active_jobs',
-					},
-					{
-						value: 56,
-						label: 'dashboard.expired_jobs',
-					},
-					{
-						value: 24,
-						label: 'dashboard.jobs_on_hold',
-					},
-				],
-			},
-			{
-				title: 'dashboard.job_analysis',
-				statistics: [
-					{
-						value: 21,
-						label: 'dashboard.active_jobs',
-					},
-					{
-						value: 24,
-						label: 'dashboard.expired_jobs',
-					},
-					{
-						value: 0,
-						label: 'dashboard.jobs_on_hold',
-					},
-				],
-			},
-		],
-	};
-	publishJobsStatistics = {
-		main: {
-			value: 1345,
-			label: 'dashboard.publish_jobs',
-		},
-		sub: [
-			{
-				title: 'dashboard.hired',
-				statistics: [
-					{
-						value: 344,
-						label: 'dashboard.active_jobs',
-					},
-					{
-						value: 156,
-						label: 'dashboard.expired_jobs',
-					},
-					{
-						value: 24,
-						label: 'dashboard.jobs_on_hold',
-					},
-				],
-			},
-			{
-				title: 'dashboard.non_hired',
-				statistics: [
-					{
-						value: 21,
-						label: 'dashboard.active_jobs',
-					},
-					{
-						value: 24,
-						label: 'dashboard.expired_jobs',
-					},
-					{
-						value: 0,
-						label: 'dashboard.jobs_on_hold',
-					},
-				],
-			},
-		],
-	};
+	requisitionStatistics = {};
+	publishJobsStatistics = {};
 	jobPosting = [
 		{ id: 1, label: 'Jan', value: 0 },
 		{ id: 2, label: 'Feb', value: 0 },
@@ -111,12 +30,20 @@ export class DashboardWrapperComponent implements OnInit {
 		{ id: 12, label: 'Dec', value: 0 },
 	];
 	jobApplications: any;
+	defaultCurrency = '';
 
-	constructor(private dashboardService: DashboardService) {}
+	constructor(private dashboardService: DashboardService, private websiteSettingsService: WebsiteSettingsService) {}
 
 	ngOnInit(): void {
 		this.getAdvancedFiltersData();
-		this.jobApplications = [...this.jobPosting];
+		this.getWebsiteSettings();
+		this.jobApplications = JSON.parse(JSON.stringify(this.jobPosting));
+	}
+
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.getWebsiteSettings().subscribe((settings: any) => {
+			this.defaultCurrency = settings.default_currency;
+		});
 	}
 
 	getAdvancedFiltersData($event: any = ''): void {
@@ -129,6 +56,8 @@ export class DashboardWrapperComponent implements OnInit {
 			this.countriesData = this.analytics.applicants_by_locations.map((country: any) => {
 				return [country.country.toLowerCase(), country.count];
 			});
+			this.processRequisitionStatistics(this.analytics.job_analysis.total);
+			this.processPublishedJobsStatistics(this.analytics.job_analysis);
 		});
 	}
 
@@ -154,5 +83,78 @@ export class DashboardWrapperComponent implements OnInit {
 			// convert the value to percentage
 			item.percentage = (Number(item.value) / Number(this.analytics.total_job_applications)) * 100;
 		});
+	}
+
+	processRequisitionStatistics(data: any): void {
+		this.requisitionStatistics = {
+			main: {
+				value: this.analytics.total_number_of_requisitions,
+				label: 'dashboard.total_number_of_requisition',
+			},
+			sub: [
+				{
+					title: '',
+					statistics: [
+						{
+							value: data.active_count,
+							label: 'dashboard.active_jobs',
+						},
+						{
+							value: data.expired_count,
+							label: 'dashboard.expired_jobs',
+						},
+						{
+							value: data.on_hold_count,
+							label: 'dashboard.jobs_on_hold',
+						},
+					],
+				},
+			],
+		};
+	}
+
+	processPublishedJobsStatistics(data: any): void {
+		this.publishJobsStatistics = {
+			main: {
+				value: this.analytics.total_published_jobs,
+				label: 'dashboard.publish_jobs',
+			},
+			sub: [
+				{
+					title: 'dashboard.hired',
+					statistics: [
+						{
+							value: data.hired.active_count,
+							label: 'dashboard.active_jobs',
+						},
+						{
+							value: data.hired.expired_count,
+							label: 'dashboard.expired_jobs',
+						},
+						{
+							value: data.hired.on_hold_count,
+							label: 'dashboard.jobs_on_hold',
+						},
+					],
+				},
+				{
+					title: 'dashboard.non_hired',
+					statistics: [
+						{
+							value: data.non_hired.active_count,
+							label: 'dashboard.active_jobs',
+						},
+						{
+							value: data.non_hired.expired_count,
+							label: 'dashboard.expired_jobs',
+						},
+						{
+							value: data.non_hired.on_hold_count,
+							label: 'dashboard.jobs_on_hold',
+						},
+					],
+				},
+			],
+		};
 	}
 }
