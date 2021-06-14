@@ -11,14 +11,8 @@ describe('ModalComponent', () => {
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
 			declarations: [ModalComponent],
-			imports: [
-				TranslateTestingModule.withTranslations('ar', require('src/assets/i18n/ar.json')),
-
-			],
-			providers: [
-				NgbActiveModal,
-
-			],
+			imports: [TranslateTestingModule.withTranslations('ar', require('src/assets/i18n/ar.json'))],
+			providers: [NgbActiveModal],
 		}).compileComponents();
 	});
 
@@ -31,5 +25,4 @@ describe('ModalComponent', () => {
 	it('should create', () => {
 		expect(component).toBeTruthy();
 	});
-
 });

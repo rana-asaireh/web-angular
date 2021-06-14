@@ -23,6 +23,7 @@
 		<hyr-applicant-actions-list
 			[applicantData]="application"
 			(applicationRated)="loadApplication()"
+			*ngIf="isAdmin"
 		></hyr-applicant-actions-list>
 	</div>
 	<div class="row">
@@ -34,7 +35,7 @@
 		</div>
 		<div class="col-9 px-1" *ngIf="application">
 			<hyr-application-stages
-				*ngIf="application"
+				*ngIf="isAdmin"
 				[application]="application"
 				[stages]="stages"
 			></hyr-application-stages>

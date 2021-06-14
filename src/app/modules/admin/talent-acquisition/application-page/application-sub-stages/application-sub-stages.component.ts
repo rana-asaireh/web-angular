@@ -1,7 +1,9 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { USER_TYPES } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
 import { Profile } from '@shared/models/profile.model';
 import { Stage } from '@shared/models/stages.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-application-sub-stages',
@@ -13,13 +15,28 @@ export class ApplicationSubStagesComponent implements OnInit {
 	@Input() application!: Applicant;
 	@Input() stages: Stage[] = [];
 	@Input() jobPost!: any;
-
 	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
-	activeTab = 'hiring_process';
+	HIRING_PROCESS = 'hiring_process';
+	PROFILE = 'profile';
+	PROCESS_LOGS = 'process_logs';
+	TEAM_FEEDS = 'team_feeds';
+	RATING = 'rating';
+	activeTab = this.HIRING_PROCESS;
+	isHiringProcessTabVisible = false;
+	isProfileTabVisible = false;
+	isProcessLogsTabVisible = false;
+	isTeamFeedsTabVisible = false;
+	isRatingTabVisible = false;
 
-	constructor() {}
+	constructor(private currentUserService: CurrentUserService) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.isHiringProcessTabVisible = this.canAccessTab(this.HIRING_PROCESS);
+		this.isProfileTabVisible = this.canAccessTab(this.PROFILE);
+		this.isProcessLogsTabVisible = this.canAccessTab(this.PROCESS_LOGS);
+		this.isTeamFeedsTabVisible = this.canAccessTab(this.TEAM_FEEDS);
+		this.isRatingTabVisible = this.canAccessTab(this.RATING);
+	}
 
 	changeTab(tabId: string): void {
 		this.activeTab = tabId;
@@ -27,5 +44,12 @@ export class ApplicationSubStagesComponent implements OnInit {
 
 	emitRefreshApplicant(): void {
 		this.refreshApplicant.emit({});
+	}
+
+	canAccessTab(tab: string): boolean {
+		return (
+			this.currentUserService.getUserType() === USER_TYPES.ADMIN ||
+			(this.currentUserService.getUserType() === USER_TYPES.AGENCY && tab === this.HIRING_PROCESS)
+		);
 	}
 }
