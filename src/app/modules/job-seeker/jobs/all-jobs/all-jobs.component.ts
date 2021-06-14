@@ -40,12 +40,11 @@ export class AllJobsComponent implements OnInit {
 	filterSections: FilterAccordionSection[] = [];
 	filters = {};
 	formGroup: FormGroup = new FormGroup({});
-	// TODO: change variable name to aggregation filters
 	params = {};
 	defaultFiltersData: FilterAccordionSection[] = [];
 	webSiteSettings: WebsiteSettings | null = null;
+
 	ngOnInit(): void {
-		// this.getJobsList(1);
 		this.websiteSettingsService.getWebsiteSettings().subscribe((webSiteSettings: WebsiteSettings) => {
 			this.webSiteSettings = webSiteSettings;
 			this.loadFiltersData();
@@ -84,7 +83,6 @@ export class AllJobsComponent implements OnInit {
 				children: [],
 			},
 			{
-				// TODO: change to minimum education
 				type: 'accordion',
 				key: 'highest_education',
 				title: this.translate.instant('job_seeker.highest_education'),
@@ -158,6 +156,10 @@ export class AllJobsComponent implements OnInit {
 	}
 
 	getJobsList(page: number): any {
+		this.params = {
+			...this.params,
+			page,
+		};
 		this.jobSeekerJobsService.getPublicJobsList(this.params).subscribe((data: any) => {
 			this.jobPosts = data;
 			this.setPagination(page, data.totalDocs, data.limit);
@@ -169,7 +171,7 @@ export class AllJobsComponent implements OnInit {
 			});
 			this.jobPosts = {
 				docs: jobSeekers?.length ? jobSeekers : [],
-				page: this.pagination?.page || 1,
+				page: page || 1,
 				limit: 10,
 				// TODO: convert limit to dynamic
 				totalPages: (data?.hits?.total?.value || 10) / 10,
@@ -283,9 +285,9 @@ export class AllJobsComponent implements OnInit {
 			...this.params,
 			activity_status: 'published',
 		};
-		// TODO: pagination
 		this.getJobsList(1);
 	}
+
 	reset(): void {
 		this.params = {};
 		this.jobPosts = {
