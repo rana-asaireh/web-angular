@@ -14,6 +14,7 @@ export class LeftNavComponent implements OnInit {
 	activeSection: LeftNavItem | null = null;
 	isMenuCollapsed = false;
 	userType = '';
+	showLeftSideBar = false;
 	@ViewChild('nav') ngbNav: any;
 
 	constructor(
@@ -53,6 +54,9 @@ export class LeftNavComponent implements OnInit {
 
 		// get user type
 		this.userType = this.currentUserService.getUserType();
+		this.leftNavService.displayLeftNav$.subscribe((showLeftSideBar: boolean) => {
+			this.showLeftSideBar = showLeftSideBar;
+		});
 	}
 
 	getLeftNavSections(dictionaryCategories: string[]): void {
