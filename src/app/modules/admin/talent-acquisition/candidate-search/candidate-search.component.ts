@@ -1,3 +1,4 @@
+import { ElasticResponse, Hit, Aggregations, AggregationBucket } from '@shared/models/elastic.model';
 import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { getPaginationInitials } from '@shared/constants';
@@ -41,10 +42,42 @@ export class CandidateSearchComponent implements OnInit {
 	loadCandidates(): Observable<any> {
 		this.searchQuery.page = this.pagination?.page;
 		return this.candidateSearchService.get(this.searchQuery).pipe(
-			map((result: any) => {
-				this.candidates = result.data;
-				this.filters = result.filter;
-				this.setPagination(result.data.page, result.data.totalDocs, result.data.limit);
+			map((result: ElasticResponse) => {
+				// TODO: extract parsing elasticsearch responses to a separate service
+				const jobSeekers = result?.hits?.hits?.map((item: Hit) => {
+					return {
+						...item._source,
+						_id: item._id,
+					};
+				});
+				this.candidates = {
+					docs: jobSeekers?.length ? jobSeekers : [],
+					page: this.pagination?.page || 1,
+					limit: 10,
+					// TODO: convert limit to dynamic
+					totalPages: (result?.hits?.total?.value || 10) / 10,
+					totalDocs: result?.hits?.total?.value,
+				};
+				const filters: Filters = {};
+				if (result?.aggregations) {
+					Object.keys(result?.aggregations).forEach(key => {
+						const item: Aggregations = result.aggregations[key];
+
+						filters[key] = item.buckets.map((bucket: AggregationBucket) => {
+							return {
+								_id: bucket.key,
+								count: bucket.doc_count,
+								value: {
+									_id: bucket.key,
+									job_seeker: bucket.value?.buckets[0]?.key,
+								},
+							};
+						});
+					});
+				}
+
+				this.filters = filters;
+				this.setPagination(this.pagination?.page, result?.hits?.total?.value, 10);
 			}),
 		);
 	}
@@ -61,11 +94,14 @@ export class CandidateSearchComponent implements OnInit {
 		}
 	}
 
-	search($event?: any): void {
+	searchForCandidate($event?: any): void {
+		if ($event) {
+			this.term = $event?.query || '';
+		}
 		this.pagination.page = 1;
 		this.searchQuery = {
 			page: this.pagination.page,
-			term: $event?.query || '',
+			term: this.term,
 		};
 		if (this.filterFormGroupValue) {
 			this.searchQuery = {
@@ -78,7 +114,7 @@ export class CandidateSearchComponent implements OnInit {
 
 	filter($event: any): void {
 		this.filterFormGroupValue = $event;
-		this.search();
+		this.searchForCandidate();
 	}
 	reset(): void {
 		this.filters = null;

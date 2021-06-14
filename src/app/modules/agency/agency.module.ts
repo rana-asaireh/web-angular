@@ -9,25 +9,29 @@ import { AgenciesListComponent } from './agencies-list/agencies-list.component';
 import { AgencyItemComponent } from './agencies-list/agency-item/agency-item.component';
 import { SubmitAgencyModalComponent } from './submit-agency-modal/submit-agency-modal.component';
 import { SharedJobsListComponent } from './shared-jobs-list/shared-jobs-list.component';
-import { SharedApplicationsListComponent } from './shared-applications-list/shared-applications-list.component';
 import { SharedJobItemComponent } from './shared-jobs-list/shared-job-item/shared-job-item.component';
+import { AgencyApplicationsListComponent } from './agency-applications-list/agency-applications-list.component';
+import { AgencyApplicationsListItemComponent } from './agency-applications-list/agency-applications-list-item/agency-applications-list-item.component';
+import { SharedJobUploadedCvsListComponent } from './shared-jobs-list/shared-job-uploaded-cvs-list/shared-job-uploaded-cvs-list.component';
 import { ShareToAgencyModalComponent } from './share-to-agency-modal/share-to-agency-modal.component';
 import { UploadCvSubmitComponent } from './shared-jobs-list/shared-job-item/upload-cv-submit/upload-cv-submit.component';
 import { UploadCvSubmitFormComponent } from './shared-jobs-list/shared-job-item/upload-cv-submit/upload-cv-submit-form/upload-cv-submit-form.component';
+import { AgencyApplicantInfoComponent } from './agency-applications-list/agency-applications-list-item/agency-applicant-info/agency-applicant-info.component';
 
 @NgModule({
 	declarations: [
 		AgencyComponent,
 		SharedJobsListComponent,
-		SharedApplicationsListComponent,
 		SharedJobItemComponent,
 		UploadCvSubmitComponent,
 		UploadCvSubmitFormComponent,
 		AgenciesListComponent,
 		AgencyItemComponent,
-		SharedApplicationsListComponent,
+		AgencyApplicationsListComponent,
+		AgencyApplicationsListItemComponent,
+		SharedJobUploadedCvsListComponent,
+		AgencyApplicantInfoComponent,
 		SubmitAgencyModalComponent,
-		SharedJobItemComponent,
 		ShareToAgencyModalComponent,
 	],
 	imports: [CommonModule, AgencyRoutingModule, NgbModule, SharedModule, ReactiveFormsModule],

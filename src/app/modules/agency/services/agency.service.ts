@@ -1,9 +1,12 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
-import { Agency, AgencyStatistics } from '@shared/models/agency.model';
+import { Agency, AgencyStatistics, CandidateData } from '@shared/models/agency.model';
+import { AgencySharedJobsGetModel } from '@shared/models/agency-shared-jobs.model';
+import { Applicants } from '@shared/models/applicant';
+import { SUPPRESS_ERRORS_FLAG } from '@shared/constants';
 
 @Injectable({
 	providedIn: 'root',
@@ -104,5 +107,70 @@ export class AgencyService {
 				return data;
 			}),
 		);
+	}
+
+	getSharedJobs(options: {
+		page: number;
+		params: { name: string; value: string }[];
+	}): Observable<AgencySharedJobsGetModel> {
+		let params = new HttpParams();
+		params = params.append('page', options.page + '');
+		options.params.forEach(param => {
+			params = params.append(param.name, param.value);
+		});
+		return this.http.get(apiPaths.agency.sharedJobs, { params }).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	applyToJob(candidateData: CandidateData): Observable<any> {
+		return this.http.post(apiPaths.agency.applyToJob, candidateData).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	getUploadedApplicationsToJobPost(
+		jobPostId: string,
+		options: { page: number; params: { name: string; value: string }[] },
+	): Observable<Applicants> {
+		let params = new HttpParams();
+		params = params.append('job_post', jobPostId);
+		params = params.append('page', options.page + '');
+		params = params.append('sort', 'createdAt:-1');
+		options.params.forEach(param => {
+			params = params.append(param.name, param.value);
+		});
+		return this.http.get(apiPaths.agency.uploadedApplications, { params }).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	getSharedApplicationsWithAgency(page: number): Observable<Applicants> {
+		return this.http.get(`${apiPaths.agency.sharedApplications}?page=${page}&sort=createdAt:-1`).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	getBulkCvTemplate(): Observable<any> {
+		const headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded; charset=UTF-8');
+		return this.http.get(apiPaths.agency.bulkCvsTemplate, { headers, responseType: 'blob' }).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	validateBulkCvs(cvs: any): Observable<any> {
+		return this.http.patch(apiPaths.agency.validateBulkCvs, cvs, {
+			params: new HttpParams().append(SUPPRESS_ERRORS_FLAG, 'true'),
+		});
 	}
 }

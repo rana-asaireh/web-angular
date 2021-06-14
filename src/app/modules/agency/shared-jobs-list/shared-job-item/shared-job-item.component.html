@@ -1,5 +1,11 @@
 <div class="bg-white d-flex justify-content-between align-items-center p-3 mb-2 fs-15">
-	<div class="d-flex justify-content-between align-items-center">
+	<div
+		class="d-flex justify-content-between align-items-center cursor-pointer"
+		[routerLink]="[
+			'/agency/uploaded-job-applications/' + sharedJob.job_post._id,
+			{ jobTitle: sharedJob.job_post.basic_details.title }
+		]"
+	>
 		<div class="bg-body fixed-square mr-2 d-flex justify-content-center align-items-center">
 			<span class="material-icons opacity-3"> work_outline </span>
 		</div>
@@ -28,7 +34,7 @@
 			></hyr-button>
 			<hyr-form-input
 				[form]="formGroup"
-				[input]="bulCvs"
+				[input]="bulkCvs"
 				class="d-flex pt-2"
 				(fileUpdated)="validateCvsFile($event)"
 			></hyr-form-input>

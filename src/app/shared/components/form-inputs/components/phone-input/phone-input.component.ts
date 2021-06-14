@@ -63,7 +63,9 @@ export class PhoneInputComponent implements OnInit, AfterViewInit, OnDestroy {
 				if (this.ngF?.form?.controls[this.input.key]?.value !== value) {
 					this.ngF?.form?.controls[this.input.key]?.setValue(value);
 					Promise.resolve().then(() => {
-						this.tellInputInstance.setNumber(value);
+						if (value) {
+							this.tellInputInstance.setNumber(value);
+						}
 					});
 				}
 			});

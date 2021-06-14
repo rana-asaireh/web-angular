@@ -157,6 +157,13 @@ export interface Applicant {
 	job_offers?: JobOffer[];
 	__v: number;
 	by?: any[];
+	uploaded_by?: UploadedBy;
+}
+
+export interface UploadedBy {
+	user: string;
+	at: Date;
+	name: string;
 }
 
 export interface Applicants {
@@ -177,9 +184,9 @@ export interface JobSeekers {
 	limit: number;
 	totalPages: number;
 	page: number;
-	pagingCounter: number;
-	hasPrevPage: boolean;
-	hasNextPage: boolean;
+	pagingCounter?: number;
+	hasPrevPage?: boolean;
+	hasNextPage?: boolean;
 	prevPage?: any;
 	nextPage?: any;
 }

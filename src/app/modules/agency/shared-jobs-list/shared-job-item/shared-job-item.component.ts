@@ -14,7 +14,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import * as Excel from 'exceljs';
 import { Observable, Subject } from 'rxjs';
-import { AgencyService } from '../../agency.service';
+import { AgencyService } from '../../services/agency.service';
 
 @Component({
 	selector: 'hyr-shared-job-item',
@@ -23,7 +23,7 @@ import { AgencyService } from '../../agency.service';
 })
 export class SharedJobItemComponent implements OnInit {
 	@Input() sharedJob!: AgencySharedJob;
-	bulCvs!: FileUpload;
+	bulkCvs!: FileUpload;
 	formGroup: FormGroup = new FormGroup({});
 
 	constructor(
@@ -36,7 +36,7 @@ export class SharedJobItemComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.bulCvs = new FileUpload({
+		this.bulkCvs = new FileUpload({
 			key: 'bulCvs',
 			label: 'agency.import_bulk_cv',
 			validation: { required: false },
@@ -52,7 +52,7 @@ export class SharedJobItemComponent implements OnInit {
 				classes: 'w-100',
 			},
 		});
-		this.formGroup = this.inputsGeneratorService.generateFormGroup([this.bulCvs]);
+		this.formGroup = this.inputsGeneratorService.generateFormGroup([this.bulkCvs]);
 	}
 
 	validateCvsFile(file: File): Observable<boolean> {
@@ -121,7 +121,7 @@ export class SharedJobItemComponent implements OnInit {
 	}
 
 	redirectToUploadCV(): void {
-		this.router.navigate(['agency/upload_cv', { jobPost: this.sharedJob.job_post._id }]);
+		this.router.navigate(['agency/upload-cv', { jobPost: this.sharedJob.job_post._id }]);
 	}
 
 	showErrorsListPopup(errorResponse: ErrorResponse): void {

@@ -342,6 +342,8 @@ export const apiPaths = {
 		delete: `${environment.apiPath}/agencies/{id}`,
 		bulkCvsTemplate: `${environment.apiPath}/agencies/bulk-cvs-template`,
 		validateBulkCvs: `${environment.apiPath}/agencies/bulk-cvs-upload`,
+		uploadedApplications: `${environment.apiPath}/agencies/uploaded-job-applications`,
+		sharedApplications: `${environment.apiPath}/agencies/shared-applications`,
 		shareJobToAgency: `${environment.apiPath}/agencies/share-job/{job_id}`,
 		shareApplicationToAgency: `${environment.apiPath}/agencies/share-job-application/{application_id}`,
 	},
