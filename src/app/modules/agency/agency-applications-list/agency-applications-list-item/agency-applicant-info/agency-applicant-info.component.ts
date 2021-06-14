@@ -1,6 +1,8 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { apiPaths } from '@shared/api-paths';
 import { Applicant } from '@shared/models/applicant';
+import { DomSanitizer } from '@angular/platform-browser';
+import { FilesService } from '@shared/services/files.service';
+import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-agency-applicant-info',
@@ -9,11 +11,21 @@ import { Applicant } from '@shared/models/applicant';
 })
 export class AgencyApplicantInfoComponent implements OnInit {
 	@Input() applicant!: Applicant;
-	applicantAvatar = '';
+	profileImage: any;
+	DEFAULT_USER_LOGO_CLASS = DEFAULT_USER_LOGO_CLASS;
 
-	constructor() {}
+	constructor(private sanitizer: DomSanitizer, private filesService: FilesService) {}
 
 	ngOnInit(): void {
-		this.applicantAvatar = apiPaths.files.getFile.replace('{file_key}', this.applicant.jobseeker.profile_picture);
+		this.getProfileImage();
+	}
+
+	getProfileImage(): void {
+		if (this.applicant.jobseeker.profile_picture) {
+			this.filesService.getFile(this.applicant.jobseeker.profile_picture).subscribe(res => {
+				const objectURL = URL.createObjectURL(res);
+				this.profileImage = this.sanitizer.bypassSecurityTrustUrl(objectURL);
+			});
+		}
 	}
 }

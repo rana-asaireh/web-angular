@@ -32,7 +32,12 @@
 				label="agency.upload_a_cv"
 				(clicked)="redirectToUploadCV()"
 			></hyr-button>
-			<hyr-button type="button" classes="btn-primary w-100" label="agency.import_bulk_cv"></hyr-button>
+			<hyr-form-input
+				[form]="formGroup"
+				[input]="bulkCvs"
+				class="d-flex pt-2"
+				(fileUpdated)="validateCvsFile($event)"
+			></hyr-form-input>
 		</div>
 	</div>
 </div>
