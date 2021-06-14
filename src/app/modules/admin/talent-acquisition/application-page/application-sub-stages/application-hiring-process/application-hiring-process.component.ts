@@ -22,6 +22,7 @@ import { SelectedDates } from './interview-action-form/interview-action-form.com
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
 import { Stage, StageAction } from '@shared/models/stages.model';
+import { PermissionsService } from '../../../services/permissions.service';
 
 @Component({
 	selector: 'hyr-application-hiring-process',
@@ -49,6 +50,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		private translateService: TranslateService,
 		private modalService: NgbModal,
 		private currentUserService: CurrentUserService,
+		private permissionsService: PermissionsService,
 	) {}
 	ngOnInit(): void {
 		if (this.application) {
@@ -161,6 +163,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		) {
 			return (
 				this.isCurrentUseAJobPostRecruiter() ||
+				this.isCurrentUserAnAgencyWithInchargeChecklistItem() ||
 				(action === STAGE_ACTIONS.PROFILE_APPROVAL &&
 					this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key))
 			);
@@ -320,5 +323,12 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			return this.application.shared[1] && this.application.shared[1].accepted;
 		}
 		return true;
+	}
+
+	isCurrentUserAnAgencyWithInchargeChecklistItem(): boolean {
+		return this.permissionsService.isAllowedAction('share_to_agency', {
+			applicationData: this.application,
+			jobDetails: this.jobPost,
+		});
 	}
 }

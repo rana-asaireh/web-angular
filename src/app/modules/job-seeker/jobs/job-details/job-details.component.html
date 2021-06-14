@@ -21,7 +21,7 @@
 				>{{ 'job_seeker.closes_on' | translate }}
 				{{ jobDetails?.extra_details?.expiry_date | date: 'd MMM, y' }}</span
 			>
-			<div class="d-flex align-items-start mt-3 flex-column">
+			<div class="d-flex align-items-center mt-3">
 				<hyr-button
 					label="job_seeker.apply_now"
 					[loading]="isLoading"
@@ -30,10 +30,10 @@
 					(clicked)="applyJob()"
 					*ngIf="!jobDetails.applied"
 				></hyr-button>
-				<label class="badge-success px-3 py-1 primary-radius" *ngIf="jobDetails.applied">{{
+				<label class="badge-success px-3 py-1 primary-radius mb-0" *ngIf="jobDetails.applied">{{
 					'job_seeker.applied' | translate
 				}}</label>
-				<hyr-button classes="btn-primary mt-1" icon="share" (clicked)="openSocialSharePopup()"></hyr-button>
+				<hyr-button classes="btn-primary ml-2" icon="share" (clicked)="openSocialSharePopup()"></hyr-button>
 			</div>
 		</div>
 	</div>

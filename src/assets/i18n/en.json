@@ -499,7 +499,8 @@
 			"category_deleted_successfully": "Category deleted successfully",
 			"category_item_deleted_successfully": "Category item deleted successfully",
 			"in_charge_required": "In charge required",
-			"update": "Update"
+			"update": "Update",
+			"is_two_way_upload": "Is two way upload"
 		},
 		"dictionary": {
 			"create_new": "Create New",
@@ -1320,8 +1321,8 @@
 		"remove_from_folder": "Remove from folder",
 		"confirm_remove_from_folder": "Are you sure you want to remove this candidate from the current folder ?",
 		"job_seeker_removed_from_folder": "job seeker has been removed from folder successfully",
-		"waiting_to_submit": "this field should be submitted by {{userType}} first",
-		"waiting_to_upload": "this file should be uploaded by {{userType}} first",
+		"waiting_to_be_handled": "this file should be handled by {{incharge}}",
+		"waiting_to_submit": "this field should be submitted by {{incharge}}",
 		"upload_date": "Upload Date"
 	},
 	"candidate_search": {

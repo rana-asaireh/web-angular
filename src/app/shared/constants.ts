@@ -175,7 +175,6 @@ export const DROPDOWN_VALUES_SECTION_TYPES = {
 export const USER_TYPES = {
 	ADMIN: 'Admin',
 	JOB_SEEKER: 'Jobseeker',
-	CANDIDATE: 'Candidate',
 	AGENCY: 'Agency',
 };
 export const GRADES = [4, 5, 7, 100];
@@ -359,6 +358,12 @@ export const CHECKLIST_STATUS = {
 	REJECTED: 'rejected',
 };
 
+export const CHECKLIST_STATUS_CODE = {
+	PENDING: 2,
+	ACCEPTED: 1,
+	REJECTED: 0,
+};
+
 export const SALARY_BENEFITS_TYPES = {
 	FREE_TEXT: 'free_text',
 	PERCENTAGE: 'percentage',
@@ -371,4 +376,9 @@ export const SALARY_BENEFITS_VALUES = {
 	FREE_TEXT: 3,
 };
 
+export const IN_CHARGE = {
+	RECRUITER: 'Recruiter',
+	AGENCY: 'Agency',
+	CANDIDATE: 'Candidate',
+};
 export const SUPPRESS_ERRORS_FLAG = 'suppressErrors';

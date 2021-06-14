@@ -1,11 +1,9 @@
-@import "src/app/styles/variables";
+@import 'src/app/styles/variables';
 
 header {
-    background-color: $body-bg;
+	background-color: $body-bg;
 }
 
 .criteria-form-body {
-    min-height: 150px;
+	min-height: 150px;
 }
-
-
