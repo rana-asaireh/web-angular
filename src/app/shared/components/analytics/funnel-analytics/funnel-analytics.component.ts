@@ -9,11 +9,16 @@ import { AnalysisItem } from '@shared/models/dashboard-data.model';
 export class FunnelAnalyticsComponent implements OnInit {
 	@Input() analysisItem!: AnalysisItem;
 	@Input() title = '';
+	noResultsFound = false;
 
 	constructor() {}
 
 	ngOnInit(): void {
 		this.orderBarsAscending();
+
+		if (this.analysisItem && this.analysisItem.values && !this.analysisItem.values.length) {
+			this.noResultsFound = true;
+		}
 	}
 
 	orderBarsAscending(): void {

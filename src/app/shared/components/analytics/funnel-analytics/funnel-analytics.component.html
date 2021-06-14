@@ -21,12 +21,10 @@
 				</div>
 			</ng-container>
 		</div>
-		<div *ngIf="analysisItem && analysisItem?.values && analysisItem?.values[0]">
-			<hyr-no-results-found
-				label="dashboard.no_statistics_available"
-				[icon]="{ size: 'fs-50', name: 'show_chart' }"
-				[noResultsFound]="!analysisItem?.values[0]?.total_applications"
-			></hyr-no-results-found>
-		</div>
+		<hyr-no-results-found
+			label="dashboard.no_statistics_available"
+			[icon]="{ size: 'fs-50', name: 'show_chart' }"
+			[noResultsFound]="noResultsFound"
+		></hyr-no-results-found>
 	</div>
 </div>
