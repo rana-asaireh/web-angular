@@ -211,7 +211,7 @@ export class ProfessionalInformationFormComponent implements OnInit {
 			.getList(
 				apiPaths.admin.dropdownValues.jobTypes,
 				{ name: searchQuery?.data?.term },
-				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 			)
 			.subscribe((data: any) => {
 				this.fillFieldsService.fillDropDownValues(this.jobType, this.sectionFormData, data.docs);
