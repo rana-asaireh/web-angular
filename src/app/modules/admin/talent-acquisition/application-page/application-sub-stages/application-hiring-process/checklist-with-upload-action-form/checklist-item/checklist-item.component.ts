@@ -157,7 +157,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			return !(
 				this.item.two_way_upload ||
 				this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED ||
-				this.lastAction.created_by._id === this.currentUserObject?._id
+				(this.lastAction.created_by._id === this.currentUserObject?._id && !this.item.document)
 			);
 		}
 		// return true if the current user role is listed in the "incharge" roles
@@ -188,12 +188,15 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		return true;
 	} */
 	canApproveReject(): boolean {
+		// recruiter can always reject/approve if one way upload or if two ways upload but the first has uploaded
 		if (
-			this.currentUserService.isSuperAdmin() &&
 			this.item.document &&
-			this.getLastItem(this.itemValue?.actions || [])?.created_by?.type !== USER_TYPES.ADMIN
+			(this.currentUserService.isSuperAdmin() ||
+				this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key)) &&
+			this.getLastItem(this.itemValue?.actions || [])?.created_by?.type !== USER_TYPES.ADMIN &&
+			(!this.item.two_way_upload || this.getLastItem(this.itemValue?.actions || [])?.file)
 		) {
-			return this.incharge === USER_TYPES.ADMIN;
+			return true;
 		}
 		return false;
 	}
@@ -253,7 +256,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	getInchargeSortedByPriority(inchargeArray: string[]): string[] {
 		return inchargeArray.sort((inchargeA, inchargeB) => {
-			return this.inChargePriorityRankMatrix[inchargeA] - this.inChargePriorityRankMatrix[inchargeB];
+			return this.inChargePriorityRankMatrix[inchargeB] - this.inChargePriorityRankMatrix[inchargeA];
 		});
 	}
 }

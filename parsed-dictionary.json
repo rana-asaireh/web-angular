@@ -478,6 +478,7 @@
 			"stages_builder.category_item_deleted_successfully": "Category item deleted successfully",
 			"stages_builder.in_charge_required": "In charge required",
 			"stages_builder.update": "Update",
+			"stages_builder.is_two_way_upload": "Is two way upload",
 			"dictionary.create_new": "Create New",
 			"dictionary.export_excel_file": "Export Excel File",
 			"dictionary.key": "Key",
@@ -744,8 +745,9 @@
 			"month": "Month",
 			"reset": "Reset",
 			"deleted": "deleted",
+			"share_on_social_media": "Share on social media",
 			"more_than_max": "More than {{max}}",
-			"share_on_social_media": "Share on social media"
+			"search_bar_hint": "use * for autocomplete, ~ for fuzzy search, \"text here\" for exact match, AND for intersection and OR for union"
 		},
 		"forget_password": {
 			"forget_password": "Forget Password",
@@ -936,7 +938,8 @@
 			"save_and_request_job": "Save and request job",
 			"request_successfully": "Request successfully",
 			"salary_scale_structure": "Salary scale structure",
-			"back": "Back"
+			"back": "Back",
+			"visible_to_jobseeker": "Visible To Jobseeker"
 		},
 		"talent_acquisition": {
 			"location": "Location",
@@ -1269,8 +1272,8 @@
 			"remove_from_folder": "Remove from folder",
 			"confirm_remove_from_folder": "Are you sure you want to remove this candidate from the current folder ?",
 			"job_seeker_removed_from_folder": "job seeker has been removed from folder successfully",
-			"waiting_to_submit": "this field should be submitted by {{userType}} first",
-			"waiting_to_upload": "this file should be uploaded by {{userType}} first",
+			"waiting_to_be_handled": "this file should be handled by {{incharge}}",
+			"waiting_to_submit": "this field should be submitted by {{incharge}}",
 			"upload_date": "Upload Date"
 		},
 		"candidate_search": {
