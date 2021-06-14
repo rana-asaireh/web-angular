@@ -47,9 +47,9 @@ export class ApplicationSubStagesComponent implements OnInit {
 	}
 
 	canAccessTab(tab: string): boolean {
-		const visibleTab =
+		return (
 			this.currentUserService.getUserType() === USER_TYPES.ADMIN ||
-			(this.currentUserService.getUserType() === USER_TYPES.AGENCY && tab === this.HIRING_PROCESS);
-		return visibleTab;
+			(this.currentUserService.getUserType() === USER_TYPES.AGENCY && tab === this.HIRING_PROCESS)
+		);
 	}
 }

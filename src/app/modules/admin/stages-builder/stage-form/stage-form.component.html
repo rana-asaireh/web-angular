@@ -91,13 +91,13 @@
 							{{ item | translate }} <span *ngIf="!last">,</span>
 						</span>
 					</div>
-					<div class="d-flix fs-12">
+					<div class="d-flex fs-12">
 						<span class="mr-2">
 							{{ 'settings.stages_builder.document_upload' | translate }}:
 							{{ (checkListItem.document ? 'others.yes' : 'others.no') | translate }}
 						</span>
 					</div>
-					<div class="d-flix fs-12" *ngIf="checkListItem.document">
+					<div class="d-flex fs-12" *ngIf="checkListItem.document">
 						<span class="mr-2">
 							{{ 'settings.stages_builder.is_two_way_upload' | translate }}:
 							{{ (checkListItem.two_way_upload ? 'others.yes' : 'others.no') | translate }}

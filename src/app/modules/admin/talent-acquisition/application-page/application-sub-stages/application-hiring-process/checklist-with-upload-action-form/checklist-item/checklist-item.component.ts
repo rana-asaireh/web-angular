@@ -29,9 +29,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	@Input() currentCategory!: ActionCategory;
 	@Input() itemValue: ChecklistResponse | undefined;
 	@Input() applicationId = '';
-	CHECKLIST_STATUS = CHECKLIST_STATUS;
 	@Output() checklistItemUpdated = new EventEmitter();
-	formGroup: FormGroup = new FormGroup({});
+	CHECKLIST_STATUS = CHECKLIST_STATUS;
+	formGroup: FormGroup | undefined;
 	inputField!: InputBase;
 	enabledChecklistItem = false;
 	currentUserObject: User | undefined;
@@ -54,33 +54,33 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		this.currentUserObject = this.currentUserService.getUserData().user;
-		this.initializeForm();
+		this.prepareForm();
 	}
 
 	ngOnChanges(): void {
-		this.initializeForm();
+		this.prepareForm();
 	}
 
-	initializeForm(): void {
+	prepareForm(): void {
 		this.lastAction = this.getLastItem(this.itemValue?.actions || []) as ChecklistAction;
 		this.enabledChecklistItem = this.isEnabledChecklistItem();
 		if (this.item) {
-			this.inputField = this.checklistItemService.getItemInput(this.item);
-			this.formGroup = this.inputsGeneratorService.generateFormGroup([this.inputField]);
+			if (!this.formGroup) {
+				this.inputField = this.checklistItemService.getItemInput(this.item);
+				this.formGroup = this.inputsGeneratorService.generateFormGroup([this.inputField]);
+			}
 			if (this.enabledChecklistItem) {
 				this.formGroup.get(this.inputField.key)?.enable();
 			} else {
 				this.formGroup.get(this.inputField.key)?.disable();
 			}
 		}
-		if (this.itemValue) {
-			if (this.formGroup && !this.item?.document) {
-				Promise.resolve().then(() => {
-					this.formGroup.patchValue({
-						[this.inputField.key]: this.lastAction?.checked,
-					});
+		if (this.itemValue && this.formGroup && !this.item?.document) {
+			Promise.resolve().then(() => {
+				this.formGroup?.patchValue({
+					[this.inputField.key]: this.lastAction?.checked,
 				});
-			}
+			});
 		}
 	}
 

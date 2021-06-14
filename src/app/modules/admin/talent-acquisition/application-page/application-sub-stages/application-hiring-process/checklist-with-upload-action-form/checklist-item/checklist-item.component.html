@@ -2,7 +2,7 @@
 	<label class="mr-4 min-width-100 mb-0" *ngIf="item.document">
 		{{ item.name }}
 	</label>
-	<form [formGroup]="formGroup" class="d-flex align-items-center">
+	<form *ngIf="formGroup" [formGroup]="formGroup" class="d-flex align-items-center">
 		<div *ngIf="item.document" class="d-flex align-items-center">
 			<ng-container *ngIf="isFileUploaded()">
 				<hyr-button
