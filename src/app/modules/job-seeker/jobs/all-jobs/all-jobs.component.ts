@@ -10,6 +10,8 @@ import { Observable } from 'rxjs';
 import { ProccessFiltersService } from 'src/app/modules/admin/talent-acquisition/candidate-search/candidates-list/proccess-filters.service';
 import { Hit, Aggregations, AggregationBucket } from '@shared/models/elastic.model';
 import { FormGroup } from '@angular/forms';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-all-jobs',
@@ -23,6 +25,7 @@ export class AllJobsComponent implements OnInit {
 		private changeRef: ChangeDetectorRef,
 		private filterService: FiltersSchemaService,
 		private proccessFilterService: ProccessFiltersService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	selectedCountryId = '';
@@ -39,11 +42,14 @@ export class AllJobsComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	// TODO: change variable name to aggregation filters
 	params = {};
-    defaultFiltersData: FilterAccordionSection[] = [];
-
+	defaultFiltersData: FilterAccordionSection[] = [];
+	webSiteSettings: WebsiteSettings | null = null;
 	ngOnInit(): void {
 		// this.getJobsList(1);
-		this.loadFiltersData();
+		this.websiteSettingsService.getWebsiteSettings().subscribe((webSiteSettings: WebsiteSettings) => {
+			this.webSiteSettings = webSiteSettings;
+			this.loadFiltersData();
+		});
 	}
 
 	loadFiltersData(): void {
@@ -97,7 +103,9 @@ export class AllJobsComponent implements OnInit {
 			{
 				type: 'input-range',
 				key: 'expected_monthly_salary',
-				title: this.translate.instant('job_seeker.expected_monthly_salary'),
+				title: `${this.translate.instant('job_seeker.expected_monthly_salary')} (${
+					this.webSiteSettings?.default_currency
+				})`,
 				min: 0,
 				max: 50000,
 				step: 1,
@@ -113,7 +121,7 @@ export class AllJobsComponent implements OnInit {
 				}
 			});
 			this.filterSections = filterSections;
-            this.defaultFiltersData = filterSections;
+			this.defaultFiltersData = filterSections;
 		});
 	}
 	searchUpdated(event: any): void {
@@ -281,12 +289,12 @@ export class AllJobsComponent implements OnInit {
 	reset(): void {
 		this.params = {};
 		this.jobPosts = {
-            docs: [],
-            totalDocs: 0,
-            totalPages: 0,
-            limit: 0,
-        };
-        this.formGroup.reset();
-        this.filterSections = this.defaultFiltersData;
-    }
+			docs: [],
+			totalDocs: 0,
+			totalPages: 0,
+			limit: 0,
+		};
+		this.formGroup.reset();
+		this.filterSections = this.defaultFiltersData;
+	}
 }
