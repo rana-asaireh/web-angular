@@ -77,7 +77,7 @@ export class CandidateSearchComponent implements OnInit {
 				}
 
 				this.filters = filters;
-				this.setPagination(this.pagination?.page, result?.hits?.total?.value, 10);
+				this.setPagination(this.pagination?.page, result?.hits?.total?.value, result?.hits?.hits?.length);
 			}),
 		);
 	}
