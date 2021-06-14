@@ -145,12 +145,6 @@ export class AllJobsComponent implements OnInit {
 			});
 		}
 	}
-	// filterChanged(event: any) {
-	//     console.log(event)
-	// }
-	filterFormSubmitted(filtersData: any): void {
-		console.log(filtersData);
-	}
 
 	getJobsList(page: number): any {
 		this.jobSeekerJobsService.getPublicJobsList(this.params).subscribe((data: any) => {
@@ -174,18 +168,21 @@ export class AllJobsComponent implements OnInit {
 			if (data?.aggregations) {
 				Object.keys(data?.aggregations).forEach(key => {
 					const item: Aggregations = data.aggregations[key];
-
-					filters[key] = item.buckets.map((bucket: AggregationBucket) => {
-						return {
-							_id: bucket.key,
-							count: bucket.doc_count,
-							job_post: bucket.value?.buckets[0]?.key,
-							value: {
+					if (item.buckets?.length) {
+						filters[key] = item.buckets?.map((bucket: AggregationBucket) => {
+							return {
 								_id: bucket.key,
-								job_seeker: bucket.value?.buckets[0]?.key,
-							},
-						};
-					});
+								count: bucket.doc_count,
+								job_post: bucket.value?.buckets[0]?.key,
+								value: {
+									_id: bucket.key,
+									job_seeker: bucket.value?.buckets[0]?.key,
+								},
+							};
+						});
+					} else {
+						filters[key] = item;
+					}
 				});
 			}
 
@@ -270,15 +267,13 @@ export class AllJobsComponent implements OnInit {
 				limit: formGroupValue.expected_monthly_salary?.toEqualsMax,
 			},
 		];
-		// TODO: connect
 		this.params = this.proccessFilterService.proccess(filterSchema);
 		this.params = {
 			...this.params,
 			activity_status: 'published',
 		};
+		// TODO: pagination
 		this.getJobsList(1);
-
-		console.log('event', event);
-		// console.log('event', filterParams)
 	}
+	reset(): void {}
 }

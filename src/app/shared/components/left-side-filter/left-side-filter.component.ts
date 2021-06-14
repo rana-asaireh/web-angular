@@ -53,7 +53,6 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 		this.formGroup.addControl('searchInput', this.inputsGenerator.generateFormControl(this.searchInput));
 		// debounce for accordion text input
 		this.searchDebounce.pipe(debounceTime(1000), distinctUntilChanged()).subscribe(event => {
-			console.log(event);
 			this.searchUpdated.emit(event);
 		});
 	}
@@ -108,7 +107,6 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 			} else if (section.type === 'input-range') {
 				this.inputRanges[section.key] = [];
 				this.formGroup.addControl(section.key, this.inputsGenerator.generateFormControl(section));
-				console.log({ section, formgroou: this.formGroup });
 			}
 		});
 	}

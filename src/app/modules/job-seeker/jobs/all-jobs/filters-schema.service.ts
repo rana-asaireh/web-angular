@@ -1,5 +1,5 @@
 import { FilterAccordionSection } from '@shared/models/filterAccordionSection.model';
-import { forkJoin, Observable, of, Subject } from 'rxjs';
+import { forkJoin, Observable, Subject } from 'rxjs';
 import { Injectable } from '@angular/core';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { CountriesAndCitiesService } from 'src/app/modules/admin/dropdown-values/countries-and-cities/countries-and-cities.service';
@@ -66,20 +66,8 @@ export class FiltersSchemaService {
 				event: this.getEducationQualificationsList(),
 			},
 		];
-		return [];
 	}
 
-	mapItem(filter: FilterAccordionSection): Observable<any> {
-		let observable: Observable<any> = of({});
-		switch (filter.key) {
-			case 'country':
-				observable = this.getCountriesList();
-				break;
-			default:
-				break;
-		}
-		return observable;
-	}
 	getCountriesList(query: string = ''): any {
 		return this.countriesAndCitiesService.getCountriesList(
 			{ name: query },
@@ -154,11 +142,11 @@ export class FiltersSchemaService {
 		}
 	}
 
+	// attach count, min/max to filters by mapping with their aggregations
 	getFilterFacets(filters: any, schema: any[]): any {
-		console.log(schema);
 		let newFilters: any[] = [];
 		newFilters = schema.map((item: any) => {
-			if (filters[item.key]) {
+			if (item.type === 'accordion' && filters[item.key]) {
 				return {
 					type: 'accordion',
 					key: item.key,
@@ -166,6 +154,16 @@ export class FiltersSchemaService {
 					dropDownChildren: true,
 					hideSearchBar: true,
 					children: this.getSectionCheckboxesList(filters[item.key], item.key),
+				};
+			} else if (item.type === 'input-range') {
+				return {
+					type: 'input-range',
+					key: item.key,
+					title: item.title,
+					min: filters[item.key + '_from'] ? filters[item.key + '_from'].value : 0,
+					max: filters[item.key + '_to'] ? filters[item.key + '_to'].value : 50,
+					step: 1,
+					children: [],
 				};
 			} else {
 				return item;
@@ -175,7 +173,6 @@ export class FiltersSchemaService {
 		return newFilters;
 	}
 	getSectionCheckboxesList(list: any, fieldKey: string): any {
-		console.log(list);
 		return (
 			(list &&
 				list.map((item: any) => {
