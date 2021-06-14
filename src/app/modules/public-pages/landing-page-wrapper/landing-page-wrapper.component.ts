@@ -27,7 +27,7 @@ export class LandingPageWrapperComponent implements OnInit {
 
 	getJobsList(limit: number): any {
 		const params = [
-			{ name: 'sort', value: 'createdAt:-1' },
+			{ name: 'sort', value: 'publishing_date:-1' },
 			{ name: 'limit', value: limit + '' },
 		];
 		this.jobSeekerJobsService.getJobsList(1, params).subscribe((data: any) => {

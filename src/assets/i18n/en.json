@@ -1380,5 +1380,30 @@
 		"agencies": "Agencies",
 		"share_to_agency": "Share To Agency",
 		"job_shared_successfully": "Job Shared Successfully"
+	},
+	"home_page": {
+		"explore_jobs": "Explore Jobs",
+		"view_all": "View All",
+		"quick_links": "Quick Links",
+		"about_us": "About Us",
+		"business": "Business",
+		"investors": "Investors",
+		"sustainability": "Sustainability",
+		"careers": "Careers",
+		"media_center": "Media Center",
+		"global_offices": "Global Offices",
+		"key_numbers": "Key Numbers",
+		"founded": "Founded",
+		"workforce": "Workforce",
+		"countries": "Countries",
+		"revenues": "Revenues",
+		"order_backlog": "Order Backlog",
+		"job_openings": "Job Openings",
+		"overview": "Overview",
+		"billion": "Billion",
+		"usd": "USD",
+		"create_the_future_you_want": "Create the future you want",
+		"do_what_you_love": "Do what you love",
+		"to_know_your_matching_percentage": "to know your matching percentage"
 	}
 }

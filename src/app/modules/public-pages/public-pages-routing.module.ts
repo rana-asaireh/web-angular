@@ -4,7 +4,7 @@ import { LandingPageWrapperComponent } from './landing-page-wrapper/landing-page
 import { PublicJobsListComponent } from './public-jobs-list/public-jobs-list.component';
 
 const routes: Routes = [
-	{ path: 'landing-page', component: LandingPageWrapperComponent },
+	{ path: 'home', component: LandingPageWrapperComponent },
 	{ path: '', component: PublicJobsListComponent },
 ];
 

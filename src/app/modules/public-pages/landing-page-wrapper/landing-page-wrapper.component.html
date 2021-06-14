@@ -2,8 +2,8 @@
 	<div class="container">
 		<div class="row sm-reverse">
 			<div class="col-md-6 flex-column text-center text-md-left">
-				<h3 class="fs-24">Create the future you want</h3>
-				<h1 class="font-weight-bold fs-65">Do what you love</h1>
+				<h3 class="fs-24">{{ 'home_page.create_the_future_you_want' | translate }}</h3>
+				<h1 class="font-weight-bold fs-65">{{ 'home_page.do_what_you_love' | translate }}</h1>
 				<p>
 					A place where everyone belongs, thrives, and grows. A place where you’re trusted to make anything
 					possible.
@@ -11,12 +11,12 @@
 				<hyr-button
 					type="button"
 					classes="btn btn-primary px-3"
-					label="Explore Jobs"
+					label="home_page.explore_jobs"
 					(clicked)="redirectToAllJobs()"
 				></hyr-button>
 			</div>
 			<div class="col-md-6 text-center text-md-left">
-				<img src="./img/banner-img.png" class="img-fluid" alt="" />
+				<img src="../../../../assets/home-page/img/banner-img.png" class="img-fluid" alt="" />
 			</div>
 		</div>
 	</div>
@@ -26,7 +26,7 @@
 		<div class="row">
 			<div class="col-md-12">
 				<div class="home-overview-box">
-					<h2 class="text-white">Overview</h2>
+					<h2 class="text-white">{{ 'home_page.overview' | translate }}</h2>
 					<h3 class="text-white">
 						Founded in 1970, Samsung Engineering has grown from a modest domestic engineering firm to a
 						globally recognized name in the EPC market.
@@ -46,7 +46,7 @@
 	<div class="container">
 		<div class="row">
 			<div class="col-md-12 text-center">
-				<h2 class="fs-42 mb-4 font-weight-bold">Job openings</h2>
+				<h2 class="fs-42 mb-4 font-weight-bold">{{ 'home_page.job_openings' | translate }}</h2>
 			</div>
 			<div class="col-md-12 col-lg-6 mb-3" *ngFor="let jobPost of jobPosts.docs">
 				<hyr-job-post-small-card [jobPost]="jobPost"></hyr-job-post-small-card>
@@ -55,7 +55,7 @@
 				<hyr-button
 					type="button"
 					classes="btn-link"
-					label="View all"
+					label="home_page.view_all"
 					(clicked)="redirectToAllJobs()"
 				></hyr-button>
 			</div>
@@ -65,67 +65,81 @@
 <section class="home-key-numbers section-padding-top section-padding-bottom">
 	<div class="container">
 		<div class="col-md-12 text-center">
-			<h2 class="fs-42 mb-4 font-weight-bold">Key Numbers</h2>
+			<h2 class="fs-42 mb-4 font-weight-bold">{{ 'home_page.key_numbers' | translate }}</h2>
 		</div>
 		<div class="col-md-12 d-md-flex">
 			<div class="box-key-number d-flex mr-4 flex-column justify-content-center align-items-center">
 				<h2>1,970</h2>
-				<span>Founded</span>
+				<span>{{ 'home_page.founded' | translate }}</span>
 			</div>
 			<div class="box-key-number d-flex mr-4 flex-column justify-content-center align-items-center">
 				<h2>5,602</h2>
-				<span>Workforce</span>
+				<span>{{ 'home_page.workforce' | translate }}</span>
 			</div>
 			<div class="box-key-number d-flex mr-4 flex-column justify-content-center align-items-center">
 				<h2>40</h2>
-				<span>Countries</span>
+				<span>{{ 'home_page.countries' | translate }}</span>
 			</div>
 			<div class="box-key-number d-flex mr-4 flex-column justify-content-center align-items-center">
 				<div class="d-flex align-items-center">
 					<h2>6.2</h2>
 					<div class="text-primary">
-						<div class="line-h-8 font-weight-bold">Billion</div>
-						<div class="line-h-8 font-weight-bold">USD</div>
+						<div class="line-h-8 font-weight-bold">{{ 'home_page.billion' | translate }}</div>
+						<div class="line-h-8 font-weight-bold">{{ 'home_page.usd' | translate }}</div>
 					</div>
 				</div>
-				<span>Revenues</span>
+				<span>{{ 'home_page.revenues' | translate }}</span>
 			</div>
 			<div class="box-key-number d-flex flex-column justify-content-center align-items-center">
 				<div class="d-flex align-items-center">
 					<h2>15.1</h2>
 					<div class="text-primary">
-						<div class="line-h-8 font-weight-bold">Billion</div>
-						<div class="line-h-8 font-weight-bold">USD</div>
+						<div class="line-h-8 font-weight-bold">{{ 'home_page.billion' | translate }}</div>
+						<div class="line-h-8 font-weight-bold">{{ 'home_page.usd' | translate }}</div>
 					</div>
 				</div>
-				<span>Order Backlog</span>
+				<span>{{ 'home_page.order_backlog' | translate }}</span>
 			</div>
 		</div>
 	</div>
 </section>
 <footer class="home-footer d-md-flex">
 	<div class="footer-quick-links">
-		<div class="footer-logo mb-5">
-			<img src="./img/samsung-logo.png" alt="" />
+		<div class="mb-5">
+			<img src="../../../../assets/images/home-page/samsung-logo.png" alt="" />
 		</div>
 		<div class="mb-5">
-			<h3>Quick Links</h3>
+			<h3 class="font-weight-bold">{{ 'home_page.quick_links' | translate }}</h3>
 			<ul>
 				<li>
-					<a href="#">About Us</a>
-					<a href="#">Business</a>
-					<a href="#">Investors</a>
-					<a href="#">Sustainability</a>
-					<a href="#">Careers</a>
-					<a href="#">Media Center</a>
+					<a target="_blank" href="https://www.samsungengineering.com/aboutUs/company/overview/view">{{
+						'home_page.about_us' | translate
+					}}</a>
+					<a target="_blank" href="https://www.samsungengineering.com/business/services/common/svView">{{
+						'home_page.business' | translate
+					}}</a>
+					<a target="_blank" href="https://www.samsungengineering.com/ir/corporate/common/cpView">{{
+						'home_page.investors' | translate
+					}}</a>
+					<a
+						target="_blank"
+						href="https://www.samsungengineering.com/sustainability/overview/common/suView"
+						>{{ 'home_page.sustainability' | translate }}</a
+					>
+					<a target="_blank" href="https://www.samsungengineering.com/careers/professions/common/view">{{
+						'home_page.careers' | translate
+					}}</a>
+					<a target="_blank" href="https://www.samsungengineering.com/mediaCenter/news/common/list">{{
+						'home_page.media_center' | translate
+					}}</a>
 				</li>
 			</ul>
 		</div>
-		<div class="fs-12">2013 Copyright(c) 2013 Samsung Engineering Tel +82-2-2053-3000</div>
+		<div class="fs-16">2013 Copyright(c) 2013 Samsung Engineering Tel +82-2-2053-3000</div>
 	</div>
 	<div class="footer-global-office">
-		<h2 class="text-white">Global Offices</h2>
-		<img src="./img/globel-offices.png" class="img-fluid" alt="" />
+		<h2 class="text-white">{{ 'home_page.global_offices' | translate }}</h2>
+		<img src="../../../../assets/images/home-page/globel-offices.png" class="img-fluid" alt="" />
 		<div class="d-flex align-items-center">
 			<div class="bounding-box font-weight-bold mr-2">KOREAHE</div>
 			<div>Adquarters</div>
@@ -138,7 +152,11 @@
 		<div>
 			<ul class="d-flex mt-4">
 				<li>
-					<a href="#" class="text-white icomoon-facebook fs-40 mr-2"></a>
+					<a
+						target="_blank"
+						href="https://www.facebook.com/samsungengineering"
+						class="text-white icomoon-facebook fs-40 mr-2"
+					></a>
 				</li>
 				<li>
 					<a href="#" class="text-white icomoon-instagram fs-40 mr-2"></a>
