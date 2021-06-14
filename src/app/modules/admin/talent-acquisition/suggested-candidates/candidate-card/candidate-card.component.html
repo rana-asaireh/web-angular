@@ -42,7 +42,7 @@
 				>
 				<span class="fs-13 text-primary"
 					>{{ 'talent_acquisition.reference_id' | translate }}:
-					<span class="text-primary">{{ profile.job_seeker_sequential_id | number: '9.0' }}</span>
+					<span class="text-primary">{{ profile.job_seeker_sequential_id | trailingZeros: '9.0' }}</span>
 				</span>
 			</div>
 		</div>

@@ -34,7 +34,7 @@
 					>
 					<span class="text-body-color"
 						>{{ 'job_seeker.reference' | translate }}
-						{{ fields.job_seeker_sequential_id | number: '9.0' }}</span
+						{{ fields?.job_seeker_sequential_id | trailingZeros: 9 }}</span
 					>
 					<hyr-button
 						type="button"
