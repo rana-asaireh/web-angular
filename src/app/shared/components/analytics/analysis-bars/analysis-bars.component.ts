@@ -7,7 +7,7 @@ import { AnalysisItem } from '@shared/models/dashboard-data.model';
 	styleUrls: ['./analysis-bars.component.scss'],
 })
 export class AnalysisBarsComponent implements OnInit {
-	@Input() analysisItem!: AnalysisItem;
+	@Input() analysisItem: AnalysisItem = { name: '', percentage: undefined, values: [] };
 	@Input() title = '';
 
 	constructor() {}

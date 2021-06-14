@@ -7,7 +7,7 @@ import { AnalysisItem } from '@shared/models/dashboard-data.model';
 	styleUrls: ['./vertical-bars.component.scss'],
 })
 export class VerticalBarsComponent implements OnInit {
-	@Input() analysisItem!: AnalysisItem;
+	@Input() analysisItem: AnalysisItem = { name: '', percentage: undefined, values: [] };
 	@Input() showTopActions = true;
 	@Input() title = '';
 

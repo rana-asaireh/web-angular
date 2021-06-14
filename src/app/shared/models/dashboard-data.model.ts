@@ -54,14 +54,9 @@ export interface Value {
 	count?: number;
 }
 
-export interface Percentage {
-	name: string;
-	values: Value[];
-}
-
 export interface AnalysisItem {
 	name: string;
-	percentage: string | number;
+	percentage?: any;
 	values: Value[];
 }
 
@@ -80,5 +75,5 @@ export interface DashboardDataModel {
 	delayed_vacancies: DelayedVacancy[];
 	job_analysis: JobAnalysis;
 	avg_cost_per_hire: number;
-	percentages: Percentage[];
+	percentages: AnalysisItem[];
 }

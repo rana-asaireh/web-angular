@@ -7,7 +7,7 @@ import { AnalysisItem } from '@shared/models/dashboard-data.model';
 	styleUrls: ['./funnel-analytics.component.scss'],
 })
 export class FunnelAnalyticsComponent implements OnInit {
-	@Input() analysisItem!: AnalysisItem;
+	@Input() analysisItem: AnalysisItem = { name: '', percentage: undefined, values: [] };
 	@Input() title = '';
 
 	constructor() {}
