@@ -10,7 +10,7 @@ export class DefaultPathGuard implements CanActivate {
 	constructor(private currentUserService: CurrentUserService, private router: Router) {}
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
 		if (!this.currentUserService.isCurrentUserLoggedIn()) {
-			return this.router.parseUrl('/auth');
+			return true;
 		} else {
 			return this.router.parseUrl(this.currentUserService.getUserDefaultPage());
 		}
