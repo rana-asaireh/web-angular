@@ -1,6 +1,15 @@
 <nav class="navbar navbar-expand-lg navbar-light bg-white w-100 light-shadow">
 	<div class="justify-content-between d-flex w-100 mx-2 align-items-center">
-		<hyr-logo></hyr-logo>
+		<div class="d-flex align-items-center">
+			<hyr-button
+				*ngIf="showBurgerMenu"
+				classes="btn-edit p-1 mt-1 mr-1 primary-border d-md-none"
+				icon="menu"
+				(clicked)="triggerLeftNavDisplay()"
+			></hyr-button>
+			<hyr-logo></hyr-logo>
+		</div>
+
 		<hyr-user-card *ngIf="isAuthenticated"></hyr-user-card>
 	</div>
 	<div
