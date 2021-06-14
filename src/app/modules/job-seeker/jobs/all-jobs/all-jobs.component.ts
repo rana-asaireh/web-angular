@@ -39,6 +39,8 @@ export class AllJobsComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	// TODO: change variable name to aggregation filters
 	params = {};
+    defaultFiltersData: FilterAccordionSection[] = [];
+
 	ngOnInit(): void {
 		// this.getJobsList(1);
 		this.loadFiltersData();
@@ -111,6 +113,7 @@ export class AllJobsComponent implements OnInit {
 				}
 			});
 			this.filterSections = filterSections;
+            this.defaultFiltersData = filterSections;
 		});
 	}
 	searchUpdated(event: any): void {
@@ -275,5 +278,15 @@ export class AllJobsComponent implements OnInit {
 		// TODO: pagination
 		this.getJobsList(1);
 	}
-	reset(): void {}
+	reset(): void {
+		this.params = {};
+		this.jobPosts = {
+            docs: [],
+            totalDocs: 0,
+            totalPages: 0,
+            limit: 0,
+        };
+        this.formGroup.reset();
+        this.filterSections = this.defaultFiltersData;
+    }
 }

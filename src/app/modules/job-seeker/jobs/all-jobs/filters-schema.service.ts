@@ -160,8 +160,8 @@ export class FiltersSchemaService {
 					type: 'input-range',
 					key: item.key,
 					title: item.title,
-					min: filters[item.key + '_from'] ? filters[item.key + '_from'].value : 0,
-					max: filters[item.key + '_to'] ? filters[item.key + '_to'].value : 50,
+					min: filters[item.key + '_from'] && filters[item.key + '_from'].value ? filters[item.key + '_from'].value : 0,
+					max: filters[item.key + '_to'] && filters[item.key + '_to'].value ? filters[item.key + '_to'].value : 50,
 					step: 1,
 					children: [],
 				};
@@ -174,8 +174,8 @@ export class FiltersSchemaService {
 	}
 	getSectionCheckboxesList(list: any, fieldKey: string): any {
 		return (
-			(list &&
-				list.map((item: any) => {
+			(list?.length &&
+				list?.map((item: any) => {
 					return {
 						id: item._id,
 						name:

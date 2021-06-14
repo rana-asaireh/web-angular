@@ -146,16 +146,19 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 
 	generateCheckboxes(section: FilterAccordionSection, formGroup: FormGroup): Checkbox[] {
 		const checkboxes = [];
-		const selectAllCheckbox = new Checkbox({
-			key: 'selectAll' + section.key,
-			label: '',
-			value: false,
-			config: {
-				hideTopLabel: true,
-			},
-		});
-		checkboxes.push(selectAllCheckbox);
-		formGroup.addControl('selectAll' + section.key, this.inputsGenerator.generateFormControl(selectAllCheckbox));
+        if (section.children?.length) {
+            const selectAllCheckbox = new Checkbox({
+                key: 'selectAll' + section.key,
+                label: '',
+                value: false,
+                config: {
+                    hideTopLabel: true,
+                },
+            });
+            checkboxes.push(selectAllCheckbox);
+            formGroup.addControl('selectAll' + section.key, this.inputsGenerator.generateFormControl(selectAllCheckbox));
+
+        }
 		section.children.forEach(item => {
 			const checkbox = new Checkbox({
 				key: (item as FilterAccordionSectionBasicChild).id || '',
