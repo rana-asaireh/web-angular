@@ -14,6 +14,8 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
+import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
+import { Subject } from 'rxjs';
 @Component({
 	selector: 'hyr-left-side-filter',
 	templateUrl: './left-side-filter.component.html',
@@ -33,6 +35,7 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 	@Output() searchUpdated = new EventEmitter<any>();
 	@Output() filterChanged = new EventEmitter<any>();
 	@Output() queryChanged = new EventEmitter<any>();
+	@Output() searchReset = new EventEmitter<any>();
 	dropdowns: any = {};
 	inputRanges: any = [];
 	searchInput: InputBase<string> = new TextBox({
@@ -42,10 +45,17 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 			hideTopLabel: true,
 		},
 	});
+	searchDebounce: Subject<string> = new Subject<string>();
+
 	expandedSections: string[] = [];
 	constructor(private inputsGenerator: InputsGeneratorService, private ref: ChangeDetectorRef) {}
 	ngOnInit(): void {
 		this.formGroup.addControl('searchInput', this.inputsGenerator.generateFormControl(this.searchInput));
+		// debounce for accordion text input
+		this.searchDebounce.pipe(debounceTime(1000), distinctUntilChanged()).subscribe(event => {
+			console.log(event);
+			this.searchUpdated.emit(event);
+		});
 	}
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.sections) {
@@ -97,26 +107,8 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 				this.formGroup.addControl(section.key, this.inputsGenerator.generateFormControl(inputSchema));
 			} else if (section.type === 'input-range') {
 				this.inputRanges[section.key] = [];
-				for (const child of section.children) {
-					this.inputRanges[section.key].push(
-						new TextBox({
-							key: child.key,
-							label: child.title,
-							config: {
-								hideTopLabel: true,
-							},
-						}),
-					);
-					this.formGroup.addControl(
-						child.key,
-						this.inputsGenerator.generateFormControl(
-							new TextBox({
-								key: child.key,
-								label: child.title,
-							}),
-						),
-					);
-				}
+				this.formGroup.addControl(section.key, this.inputsGenerator.generateFormControl(section));
+				console.log({ section, formgroou: this.formGroup });
 			}
 		});
 	}
@@ -159,11 +151,16 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 		if (event.control) {
 			this.queryChanged.emit(this.formGroup.value);
 		} else {
-			this.searchUpdated.emit(event);
+			this.searchDebounce.next(event);
 		}
 	}
 
 	emitFilterChanged(section: any, formGroupValue: any): void {
 		this.filterChanged.emit({ section, formGroupValue });
+	}
+
+	rangeChanged(section: any, $event: any): void {
+		this.formGroup.get(section?.key)?.setValue($event);
+		this.filterChanged.emit({ section, formGroupValue: this.formGroup.value });
 	}
 }

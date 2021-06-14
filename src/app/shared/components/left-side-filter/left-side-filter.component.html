@@ -1,7 +1,13 @@
 <div class="bg-white border-top border-left border-right border-bottom left-side-filter">
 	<form (ngSubmit)="emitFormData()" [formGroup]="formGroup" (reset)="emitFormData()">
 		<div *ngIf="!hideSearchBar" class="d-flex justify-content-center align-items-center p-3">
-			<hyr-search-bar [hideFilter]="true" [form]="formGroup" (formSubmitted)="emitFormData()"></hyr-search-bar>
+			<hyr-search-bar
+				[hideFilter]="true"
+				[form]="formGroup"
+				(formSubmitted)="emitFormData()"
+				[hasReset]="true"
+				(searchReset)="searchReset.emit()"
+			></hyr-search-bar>
 		</div>
 
 		<ngb-accordion #a="ngbAccordion" [activeIds]="expandedSections" [destroyOnHide]="false">
@@ -18,15 +24,6 @@
 				</ng-template>
 				<ng-template ngbPanelContent>
 					<div *ngSwitchCase="'accordion'">
-						<div class="mb-2" *ngIf="!section.isDateRange">
-							<hyr-form-input
-								*ngIf="!section.hideSearchBar"
-								[input]="searchInput"
-								[form]="formGroup"
-								(textBoxUpdated)="searchChanged({ event: $event, key: section.key })"
-							>
-							</hyr-form-input>
-						</div>
 						<!-- TODO: change dropDownSearch to dropDownSearched  -->
 						<hyr-job-post-accordion-content
 							[section]="section"
@@ -36,6 +33,7 @@
 							(filterChanged)="emitFilterChanged(section, formGroup.value)"
 							(dropDownSearch)="emitDropDownSearch({ event: $event, key: section.key })"
 							(subSectionSearchChanged)="emitSubSectionSearchChanged({ event: $event, key: section.key })"
+							(searchTermUpdated)="searchChanged($event)"
 						>
 						</hyr-job-post-accordion-content>
 					</div>
@@ -50,20 +48,15 @@
 					</div>
 					<div *ngSwitchCase="'input-range'">
 						<div *ngIf="inputRanges[section.key]" class="d-flex flex-row">
-							<div class="mr-2">
-								<hyr-form-input
-									[input]="inputRanges[section.key][0]"
-									[form]="formGroup"
-									(dropdownChanged)="emitFormData()"
-								>
-								</hyr-form-input>
-							</div>
-							<hyr-form-input
-								[input]="inputRanges[section.key][1]"
-								[form]="formGroup"
-								(dropdownChanged)="emitFormData()"
+							<hyr-slider-range
+								[step]="section.step"
+								[min]="section.min"
+								[max]="section.max"
+								[showPlusOnMax]="true"
+								class="w-100"
+								(changed)="rangeChanged(section, $event)"
 							>
-							</hyr-form-input>
+							</hyr-slider-range>
 						</div>
 					</div>
 					<div *ngSwitchCase="'custom'">

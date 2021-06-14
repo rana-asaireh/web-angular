@@ -23,6 +23,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 	@Output() filterChanged = new EventEmitter<any>();
 	@Output() dropDownSearch = new EventEmitter<any>();
 	@Output() subSectionSearchChanged = new EventEmitter<any>();
+	@Output() searchTermUpdated = new EventEmitter<any>();
 
 	formGroup: FormGroup = new FormGroup({});
 	sendDateTo = true;
@@ -50,6 +51,13 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 		},
 	});
 
+	sectionSearch = new TextBox({
+		key: 'searchInput',
+		label: '',
+		config: {
+			hideTopLabel: true,
+		},
+	});
 	constructor(private inputsGenerator: InputsGeneratorService) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -58,7 +66,11 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 		}
 	}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		if (this.section.type === 'accordion') {
+			this.formGroup.addControl('searchInput', this.inputsGenerator.generateFormControl(this.sectionSearch));
+		}
+	}
 
 	init(): void {
 		this.sendDateTo = true;
@@ -96,6 +108,9 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 					this.isCheckbox(child) ||
 					child.isRange
 				) {
+					if (child.isRange) {
+						console.log(child);
+					}
 					sectionFormGroup.addControl(child.key, this.inputsGenerator.generateFormControl(child));
 				} else if (child.type === 'subSection') {
 					const childFromGroup = new FormGroup({});
@@ -263,6 +278,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 	}
 
 	rangeChanged(child: FilterAccordionSectionBasicChild, $event: any): void {
+		console.log($event);
 		this.form
 			.get(this.section.key)
 			?.get(child.key || '')

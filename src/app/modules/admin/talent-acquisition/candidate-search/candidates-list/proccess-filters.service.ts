@@ -23,11 +23,13 @@ export class ProccessFiltersService {
 				this.params[controlKey] = control;
 			}
 		} else {
-			const controlValues = Object.keys(control).filter(
-				(key: string) => control[key] && !key.includes('selectAll') && !key.includes('searchInput'),
-			);
-			if (controlValues?.length) {
-				this.params[controlKey] = controlValues;
+			if (control) {
+				const controlValues = Object.keys(control).filter(
+					(key: string) => control[key] && !key.includes('selectAll') && !key.includes('searchInput'),
+				);
+				if (controlValues?.length) {
+					this.params[controlKey] = controlValues;
+				}
 			}
 		}
 	}
