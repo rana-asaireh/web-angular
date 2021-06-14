@@ -27,6 +27,6 @@ export interface EducationLevelsList {
 export interface FilterOptions {
 	page?: number;
 	name?: string;
-	max_order?: number;
+	max_order?: string;
 	status?: FilterStatusOptions;
 }
