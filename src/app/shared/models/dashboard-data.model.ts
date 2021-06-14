@@ -59,6 +59,12 @@ export interface Percentage {
 	values: Value[];
 }
 
+export interface AnalysisItem {
+	name: string;
+	percentage: string | number;
+	values: Value[];
+}
+
 export interface DashboardDataModel {
 	total_number_of_views: number;
 	total_number_of_requisitions: number;

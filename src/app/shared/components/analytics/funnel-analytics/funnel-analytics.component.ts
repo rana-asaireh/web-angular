@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { AnalysisItem } from '@shared/models/dashboard-data.model';
 
 @Component({
 	selector: 'hyr-funnel-analytics',
@@ -6,7 +7,7 @@ import { Component, Input, OnInit } from '@angular/core';
 	styleUrls: ['./funnel-analytics.component.scss'],
 })
 export class FunnelAnalyticsComponent implements OnInit {
-	@Input() analysisItem: any;
+	@Input() analysisItem!: AnalysisItem;
 	@Input() title = '';
 
 	constructor() {}
