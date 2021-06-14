@@ -1,6 +1,14 @@
 <div class="d-flex">
 	<div class="d-flex flex-column justify-content-center align-items-center">
-		<img class="primary-radius" [src]="applicantAvatar" alt="applicant-photo" />
+		<div>
+			<img *ngIf="profileImage" [src]="profileImage" class="profile-image rounded" alt="profile image" />
+			<div
+				*ngIf="!profileImage"
+				class="d-flex justify-content-center align-items-center primary-border primary-radius default-avatar py-3"
+			>
+				<span class="rounded-circle gray-text fs-55" [ngClass]="DEFAULT_USER_LOGO_CLASS"></span>
+			</div>
+		</div>
 		<hyr-rating class="w-100" [rate]="applicant.jobseeker.total_rating"></hyr-rating>
 	</div>
 	<div class="d-flex flex-column mx-2 text-capitalize">

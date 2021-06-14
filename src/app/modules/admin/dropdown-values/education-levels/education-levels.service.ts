@@ -12,7 +12,7 @@ export class EducationLevelsService {
 	constructor(private http: HttpClient) {}
 
 	getEducationLevelsList(
-		options: FilterOptions = { page: 1, name: '', status: FilterStatusOptions.ACTIVE, max_order: 6 },
+		options: FilterOptions = { page: 1, name: '', status: FilterStatusOptions.ACTIVE, max_order: '' },
 		type: string = '',
 	): Observable<EducationLevelsList> {
 		return this.http.get<EducationLevelsList>(

@@ -17,4 +17,5 @@ export interface LeftNavItem {
 	active?: boolean;
 	userType?: string;
 	hasPermission?: boolean;
+	title?: string;
 }

@@ -16,6 +16,7 @@ export class LeftNavService {
 		return [
 			{
 				section: 'settings',
+				title: 'others.settings',
 				id: '1',
 				icon: '<span class="material-icons">settings</span>',
 				link: '/admin/users',
@@ -293,7 +294,8 @@ export class LeftNavService {
 				],
 			},
 			{
-				section: 'man_power_plane',
+				section: 'man_power_plan',
+				title: 'man_power_plan.man_power_plan',
 				id: '2',
 				icon: '<span class="material-icons">work_outline</span>',
 				children: [],
@@ -306,7 +308,8 @@ export class LeftNavService {
 					this.currentUserService.isSuperAdmin(),
 			},
 			{
-				section: 'man_power_plane',
+				section: 'man_power_plan',
+				title: 'job_seeker.all_jobs',
 				id: '3',
 				icon: '<span class="material-icons">work_outline</span>',
 				children: [],
@@ -316,6 +319,7 @@ export class LeftNavService {
 			},
 			{
 				section: 'settings',
+				title: 'others.settings',
 				id: '4',
 				icon: '<span class="material-icons">settings</span>',
 				children: [],
@@ -325,6 +329,7 @@ export class LeftNavService {
 			},
 			{
 				section: 'folders',
+				title: 'talent_acquisition.folders',
 				id: '5',
 				icon: '<span class="material-icons">folder</span>',
 				children: [],
@@ -334,6 +339,7 @@ export class LeftNavService {
 			},
 			{
 				section: 'agency',
+				title: 'agency.agency',
 				id: '6',
 				icon: '<span class="material-icons">apps</span>',
 				children: [],
@@ -343,7 +349,8 @@ export class LeftNavService {
 				hasPermission: true,
 			},
 			{
-				section: 'candidate-saerch',
+				section: 'candidate_search',
+				title: 'others.candidate_search',
 				id: '7',
 				icon: '<span class="icomoon-candidates"></span>',
 				children: [],

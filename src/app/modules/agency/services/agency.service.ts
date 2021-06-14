@@ -1,11 +1,12 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { Agency, AgencyStatistics, CandidateData } from '@shared/models/agency.model';
 import { AgencySharedJobsGetModel } from '@shared/models/agency-shared-jobs.model';
 import { Applicants } from '@shared/models/applicant';
+import { SUPPRESS_ERRORS_FLAG } from '@shared/constants';
 
 @Injectable({
 	providedIn: 'root',
@@ -156,5 +157,20 @@ export class AgencyService {
 				return data;
 			}),
 		);
+	}
+
+	getBulkCvTemplate(): Observable<any> {
+		const headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded; charset=UTF-8');
+		return this.http.get(apiPaths.agency.bulkCvsTemplate, { headers, responseType: 'blob' }).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	validateBulkCvs(cvs: any): Observable<any> {
+		return this.http.patch(apiPaths.agency.validateBulkCvs, cvs, {
+			params: new HttpParams().append(SUPPRESS_ERRORS_FLAG, 'true'),
+		});
 	}
 }

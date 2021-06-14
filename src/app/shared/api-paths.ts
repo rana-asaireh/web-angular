@@ -259,6 +259,7 @@ export const apiPaths = {
 			getItem: `${environment.apiPath}/job-post/{job_post_id}/details`,
 			action: `${environment.apiPath}/job-post/{id}/action/{action}`,
 			getAdminById: `${environment.apiPath}/admins/{id}`,
+			inviteNominatedCandidate: `${environment.apiPath}/job-post/{id}/invite-nominated-candidate`,
 		},
 		stagesBuilder: {
 			// TODO: update to the right paths
@@ -341,6 +342,8 @@ export const apiPaths = {
 		add: `${environment.apiPath}/agencies`,
 		update: `${environment.apiPath}/agencies/{id}`,
 		delete: `${environment.apiPath}/agencies/{id}`,
+		bulkCvsTemplate: `${environment.apiPath}/agencies/bulk-cvs-template`,
+		validateBulkCvs: `${environment.apiPath}/agencies/bulk-cvs-upload`,
 		uploadedApplications: `${environment.apiPath}/agencies/uploaded-job-applications`,
 		sharedApplications: `${environment.apiPath}/agencies/shared-applications`,
 		shareJobToAgency: `${environment.apiPath}/agencies/share-job/{job_id}`,

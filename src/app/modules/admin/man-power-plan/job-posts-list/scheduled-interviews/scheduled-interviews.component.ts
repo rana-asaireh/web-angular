@@ -1,11 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { TalentAcquisitionService } from '../../../talent-acquisition/services/talent-acquisition.service';
-import { InterviewGETModel } from '@shared/models/interview.model';
+import { InterviewGETModelPaginated } from '@shared/models/interview.model';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { FormGroup, Validators } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { yearMonthDay } from '@shared/utilities/dates';
+import { Pagination } from '@shared/models/pagination.model';
+import { getPaginationInitials } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-scheduled-interviews',
@@ -13,12 +15,7 @@ import { yearMonthDay } from '@shared/utilities/dates';
 	styleUrls: ['./scheduled-interviews.component.scss'],
 })
 export class ScheduledInterviewsComponent implements OnInit {
-	constructor(
-		private talentAcquisitionService: TalentAcquisitionService,
-		private inputsGeneratorService: InputsGeneratorService,
-	) {}
-
-	interviewList: InterviewGETModel[] = [];
+	interviewList!: InterviewGETModelPaginated;
 	noResultsFound = false;
 	statusFilters: { key: string; label: string; value: string }[] = [
 		{ key: 'scheduled', label: 'talent_acquisition.scheduled', value: 'scheduled' },
@@ -46,19 +43,31 @@ export class ScheduledInterviewsComponent implements OnInit {
 			defaultEmpty: true,
 		},
 	});
+	pagination: Pagination = getPaginationInitials();
+
+	constructor(
+		private talentAcquisitionService: TalentAcquisitionService,
+		private inputsGeneratorService: InputsGeneratorService,
+	) {}
 
 	ngOnInit(): void {
-		this.loadInterviews([]);
+		this.loadInterviews(1, []);
 		this.initializeFilters();
 	}
 
-	loadInterviews(filters: { key: string; value: string }[]): void {
-		this.talentAcquisitionService.getInterviews(filters).subscribe((data: any) => {
-			this.interviewList = data.docs.filter((interview: any) => {
-				return interview.details.response && interview.details.response.accepted;
+	loadInterviews(page: number, filters: { key: string; value: string }[]): void {
+		this.talentAcquisitionService
+			.getInterviews([
+				{ key: 'page', value: page + '' },
+				{ key: 'approved', value: 'true' },
+				{ key: 'active_interview', value: 'active' },
+				...filters,
+			])
+			.subscribe((data: any) => {
+				this.interviewList = data;
+				this.noResultsFound = !data.docs.length;
+				this.setPagination(data.page, data.totalDocs, data.limit);
 			});
-			this.noResultsFound = !this.interviewList.length;
-		});
 	}
 
 	initializeFilters(): void {
@@ -94,7 +103,7 @@ export class ScheduledInterviewsComponent implements OnInit {
 				return filter.key !== 'date_from';
 			});
 			this.filterParams.push({ key: 'date_from', value: yearMonthDay(this.form.value.dateFrom) });
-			this.loadInterviews(this.filterParams);
+			this.loadInterviews(1, this.filterParams);
 		}
 	}
 
@@ -103,7 +112,7 @@ export class ScheduledInterviewsComponent implements OnInit {
 			return filter.key !== 'date_to';
 		});
 		this.filterParams.push({ key: 'date_to', value: yearMonthDay(this.form.value.dateTo) });
-		this.loadInterviews(this.filterParams);
+		this.loadInterviews(1, this.filterParams);
 	}
 
 	dateToIsLessThanFrom(dateFrom: any, dateTo: any): boolean {
@@ -114,7 +123,7 @@ export class ScheduledInterviewsComponent implements OnInit {
 
 	statusFilterUpdated(event: any, index: number): void {
 		this.addOrRemoveFilters(event, index, this.statusCheckBoxes, this.statusFilters, 'status');
-		this.loadInterviews(this.filterParams);
+		this.loadInterviews(1, this.filterParams);
 	}
 
 	addOrRemoveFilters(
@@ -143,10 +152,21 @@ export class ScheduledInterviewsComponent implements OnInit {
 
 	resetFilters(): void {
 		this.filterParams = [];
-		this.loadInterviews(this.filterParams);
+		this.loadInterviews(1, this.filterParams);
 	}
 
 	evaluationFormSubmitted(): void {
-		this.loadInterviews(this.filterParams);
+		this.loadInterviews(this.pagination.page, this.filterParams);
+	}
+
+	setPagination(page: number, collectionSize: number, pageSize: number): void {
+		this.pagination.page = page;
+		this.pagination.collectionSize = collectionSize;
+		this.pagination.pageSize = pageSize;
+	}
+
+	changePage(event: any): void {
+		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+		this.loadInterviews(this.pagination.page, this.filterParams);
 	}
 }
