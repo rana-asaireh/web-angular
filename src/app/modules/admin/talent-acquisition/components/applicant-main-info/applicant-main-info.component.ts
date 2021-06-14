@@ -1,5 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
+import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants';
 import { JobSeeker } from '@shared/models/applicant';
 import { WorkExperience } from '@shared/models/work-experience.model';
 
@@ -15,6 +16,7 @@ export class ApplicantMainInfoComponent implements OnInit {
 	@Input() applicationDate = new Date();
 	applicantAvatar = '';
 	currentCompany!: WorkExperience;
+	DEFAULT_USER_LOGO_CLASS = DEFAULT_USER_LOGO_CLASS;
 
 	ngOnInit(): void {
 		this.applicantAvatar = apiPaths.files.getFile.replace('{file_key}', this.jobSeekerData.profile_picture);
