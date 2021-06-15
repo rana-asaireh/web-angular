@@ -66,12 +66,10 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	}
 
 	formatRecruiterStr(): void {
-		const arr = [];
 		const fullNamePipe = new FullNamePipe();
-		for (const rec of this.jobPost.basic_details.recruiters) {
-			const recSt = fullNamePipe.transform(rec as any);
-			arr.push(recSt);
-		}
+        const arr = this?.jobPost?.basic_details?.recruiters?.map((rec: any) => {
+			return fullNamePipe.transform(rec as any);
+        }) || [];
 		this.recruiterStr = arr.join(', ');
 	}
 
