@@ -1,3 +1,5 @@
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { JobSeekerJobsService } from '../job-seeker-jobs.service';
@@ -17,6 +19,7 @@ export class JobDetailsComponent implements OnInit {
 		private route: ActivatedRoute,
 		public router: Router,
 		private modalService: NgbModal,
+		private websiteSettings: WebsiteSettingsService,
 	) {}
 	mainInfoList: any[] = [];
 	jobId: string | null = '';
@@ -26,12 +29,16 @@ export class JobDetailsComponent implements OnInit {
 	apiPaths = apiPaths;
 	type = '';
 	iconUrl = '';
+    currency = '';
 
 	ngOnInit(): void {
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			this.jobId = params.get('id') as string;
 			this.getJobDetails(this.jobId);
 		});
+		this.websiteSettings.getWebsiteSettings().subscribe((result: WebsiteSettings) => {
+            this.currency = result.default_currency;
+        });
 	}
 
 	getJobDetails(id: null | string): any {
