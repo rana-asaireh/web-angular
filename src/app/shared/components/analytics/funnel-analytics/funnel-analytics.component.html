@@ -6,20 +6,23 @@
 	</div>
 	<div class="d-flex flex-column justify-content-between p-4">
 		<div class="d-flex align-items-center my-1 h-100" *ngFor="let item of analysisItem.values">
-			<ng-container *ngIf="item?.count || item.total_applications">
-				<label
-					class="bg-body text-center primary-radius primary-border font-weight-bold fs-14 text-primary mb-0 value-label"
-				>
-					{{ item?.count ? item.count : item.total_applications }}
-				</label>
-				<div
-					[ngbTooltip]="item.percentage && item.percentage < 20 ? item.name : ''"
-					class="bg-primary d-flex align-items-center position-relative mx-2 py-1 bar-container primary-radius overflow-y-hidden overflow-x-hidden"
-					[ngStyle]="{ width: (item.percentage ? item.percentage : 100) + '%' }"
-				>
-					<span class="px-2 text-white fs-12">{{ item.name }}</span>
+			<div class="row w-100" *ngIf="item?.count || item.total_applications">
+				<div class="d-flex col-9">
+					<label
+						class="bg-body text-center primary-radius primary-border font-weight-bold fs-14 text-primary mb-0 value-label"
+					>
+						{{ item?.count ? item.count : item.total_applications }}
+					</label>
+					<div
+						[ngbTooltip]="item.percentage && item.percentage < 20 ? item.name : ''"
+						class="bg-primary d-flex align-items-center position-relative mx-2 py-1 bar-container primary-radius overflow-y-hidden overflow-x-hidden"
+						[ngStyle]="{ width: (item.percentage ? item.percentage : 100) + '%' }"
+					></div>
 				</div>
-			</ng-container>
+				<div class="col-3">
+					<span class="text-center font-weight-bold fs-12 text-primary mb-0">{{ item.name }}</span>
+				</div>
+			</div>
 		</div>
 		<hyr-no-results-found
 			label="dashboard.no_statistics_available"
