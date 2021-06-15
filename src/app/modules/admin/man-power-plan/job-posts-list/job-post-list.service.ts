@@ -257,12 +257,14 @@ export class JobPostListService {
 	}
 
 	getReceivedJobActions(jobPost: JobPostGETModel): any[] {
+		const jobPostApproved = this.isJobPostApproved(jobPost);
 		// here we need to check if the current user is approver on job post else we should not show him approve/reject actions
 		if (
-			this.currentUserService.isSuperAdmin() ||
-			jobPost.basic_details.approvers.some(approver => {
-				return approver.admins.some(admin => admin._id === this.currentUserService.getUserData().user._id);
-			})
+			!jobPostApproved &&
+			(this.currentUserService.isSuperAdmin() ||
+				jobPost.basic_details.approvers.some(approver => {
+					return approver.admins.some(admin => admin._id === this.currentUserService.getUserData().user._id);
+				}))
 		) {
 			return this.receivedJobActionsArr.filter(action => {
 				return (
@@ -273,16 +275,15 @@ export class JobPostListService {
 		}
 		// here we need to check if the current user is recruiter so we show him publish action if job post was approved
 		else if (
-			jobPost.basic_details.recruiters.some(recruiter => {
-				return recruiter._id === this.currentUserService.getUserData().user._id;
-			}) &&
-			this.isJobPostApproved(jobPost)
+			(this.currentUserService.isSuperAdmin() ||
+				jobPost.basic_details.recruiters.some(recruiter => {
+					return recruiter._id === this.currentUserService.getUserData().user._id;
+				})) &&
+			jobPostApproved
 		) {
 			return this.receivedJobActionsArr.filter(action => {
 				return action.key.includes(JOB_POST_ITEM_ACTIONS.PUBLISH_JOB);
 			});
-		} else if (this.currentUserService.isSuperAdmin()) {
-			return this.receivedJobActionsArr;
 		}
 		return [];
 	}
@@ -290,5 +291,15 @@ export class JobPostListService {
 	isJobPostApproved(jobPost: JobPostGETModel): boolean {
 		const latestStatus = jobPost.status_history[jobPost.status_history.length - 1];
 		return latestStatus.status.name === 'Requested - Approved';
+	}
+
+	inviteNominatedCandidate(jobPostId: string, email: string): Observable<any> {
+		return this.http
+			.put(apiPaths.admin.jobPosting.inviteNominatedCandidate.replace('{id}', jobPostId), { email })
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
 	}
 }
