@@ -55,7 +55,7 @@ export class DashboardWrapperComponent implements OnInit {
 				if (country.country) {
 					return [country?.country.toLowerCase(), country.count];
 				}
-				return;
+				return [];
 			});
 			this.processRequisitionStatistics(this.analytics.job_analysis.total);
 			this.processPublishedJobsStatistics(this.analytics.job_analysis);
