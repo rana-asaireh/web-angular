@@ -44,7 +44,7 @@ export class ApplicationPageComponent implements OnInit {
 	}
 
 	getStages(jobId: string): void {
-		this.talentAcquisitionService.getStagesList(jobId).subscribe((data: Stage[]) => {
+		this.talentAcquisitionService.getStagesList(jobId, false).subscribe((data: Stage[]) => {
 			this.stages = data;
 		});
 	}

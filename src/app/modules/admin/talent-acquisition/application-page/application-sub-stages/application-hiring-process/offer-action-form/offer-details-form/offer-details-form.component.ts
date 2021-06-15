@@ -124,6 +124,9 @@ export class OfferDetailsFormComponent implements OnInit {
 		if (this.salaryChanged.observers.length === 0) {
 			this.salaryChanged.pipe(debounceTime(1000), distinctUntilChanged()).subscribe(filterQuery => {
 				this.calculateBenefits(filterQuery);
+				this.editorContent = this.editorContent
+					.split('${Salary}')
+					.join(this.formGroup.controls.salaryToBeOffer.value);
 			});
 		}
 		this.salaryChanged.next(filterText);
