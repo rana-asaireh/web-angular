@@ -51,7 +51,7 @@ export class FiltersSchemaService {
 			},
 			{
 				key: 'functional_area',
-				event: this.getSectorsList(),
+				event: this.getFunctionalAreasList(),
 			},
 			{
 				key: 'sector',
@@ -71,31 +71,31 @@ export class FiltersSchemaService {
 	getCountriesList(query: string = ''): any {
 		return this.countriesAndCitiesService.getCountriesList(
 			{ name: query },
-			DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 		);
 	}
 	getSectorsList(query: string = ''): any {
-		return this.sectorsService.getSectorsList({ name: query }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER);
+		return this.sectorsService.getSectorsList({ name: query }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST);
 	}
 
 	getExperienceLevelsList(query: string = ''): any {
 		return this.experienceLevelsService.getExperienceLevelsList(
 			{ name: query },
-			DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 		);
 	}
 
 	getFunctionalAreasList(query: string = ''): any {
 		return this.functionalAreasService.getFunctionalAreasList(
 			{ name: query },
-			DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 		);
 	}
 
 	getEducationQualificationsList(query: string = ''): any {
 		return this.educationLevelsService.getEducationLevelsList(
 			{ name: query },
-			DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 		);
 	}
 	getSectionChildren(list: any): any {
