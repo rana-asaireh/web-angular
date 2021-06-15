@@ -112,7 +112,7 @@ export class JobSeekerJobsService {
 		} else if (name === 'joining_date') {
 			this.mainInfoList.push({
 				label: name,
-				value: extraDetails?.immediately ? 'Immediately' : extraDetails?.joining_date,
+				value: extraDetails?.joining_date || null,
 			});
 		} else {
 			this.mainInfoList.push({

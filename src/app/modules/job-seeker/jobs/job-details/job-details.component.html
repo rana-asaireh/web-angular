@@ -41,9 +41,14 @@
 	<div class="row no-gutters" *ngIf="jobDetails?.extra_details">
 		<div class="col-md-3" *ngFor="let item of mainInfoList">
 			<div class="my-1 mx-1 p-3 bg-white light-shadow primary-border primary-radius main-info-card">
-				<h6 class="text-capitalize">{{ 'job_seeker.' + item.label | translate }}</h6>
+				<h6 class="text-capitalize">
+					{{ 'job_seeker.' + item.label | translate }}
+					{{ item.label === 'monthly_salary_range' ? '(' + currency + ')' : '' }}
+				</h6>
 				<span class="fs-14" *ngIf="item.label !== 'joining_date'">{{ item.value }}</span>
-				<span class="fs-14" *ngIf="item.label === 'joining_date'">{{ item.value | date: 'd MMM, y' }}</span>
+				<span class="fs-14" *ngIf="item.label === 'joining_date'">{{
+					item.value ? (item.value | date: 'd MMM, y') : ('man_power_plan.immediately' | translate)
+				}}</span>
 			</div>
 		</div>
 	</div>
