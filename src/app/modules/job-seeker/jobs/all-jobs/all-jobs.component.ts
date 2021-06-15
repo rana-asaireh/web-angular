@@ -47,11 +47,12 @@ export class AllJobsComponent implements OnInit {
 	ngOnInit(): void {
 		this.websiteSettingsService.getWebsiteSettings().subscribe((webSiteSettings: WebsiteSettings) => {
 			this.webSiteSettings = webSiteSettings;
-			this.loadFiltersData();
+			this.filterSections = this.loadFiltersSchema();
+			this.filterChanged(null);
 		});
 	}
 
-	loadFiltersData(): void {
+	loadFiltersSchema(): FilterAccordionSection[] {
 		this.changeRef.detectChanges();
 		const filterSections: FilterAccordionSection[] = [
 			{
@@ -110,7 +111,12 @@ export class AllJobsComponent implements OnInit {
 				children: [],
 			},
 		];
-		this.filterService.getSchema(filterSections).subscribe(result => {
+		return filterSections;
+	}
+
+	loadFiltersData(): void {
+		const filterSections = this.loadFiltersSchema();
+		this.filterService.getSchema(filterSections).subscribe((result: any) => {
 			Object.keys(filterSections).forEach((index: any) => {
 				if (filterSections[index]?.dropDownChildren) {
 					filterSections[index].children = this.filterService.getSectionChildren(
@@ -119,7 +125,6 @@ export class AllJobsComponent implements OnInit {
 				}
 			});
 			this.filterSections = filterSections;
-			this.defaultFiltersData = filterSections;
 		});
 	}
 	searchUpdated(event: any): void {
@@ -230,7 +235,7 @@ export class AllJobsComponent implements OnInit {
 	}
 
 	filterChanged(event: any): void {
-		const formGroupValue = event.formGroupValue || event;
+		const formGroupValue = event?.formGroupValue || event;
 		const filterSchema = [
 			{
 				name: 'country',
@@ -259,25 +264,25 @@ export class AllJobsComponent implements OnInit {
 			},
 			{
 				name: 'years_of_experience_from',
-				control: formGroupValue.years_of_experience?.from,
+				control: formGroupValue?.years_of_experience?.from,
 				single: true,
 			},
 			{
 				name: 'years_of_experience_to',
-				control: formGroupValue.years_of_experience?.to,
+				control: formGroupValue?.years_of_experience?.to,
 				single: true,
-				limit: formGroupValue.years_of_experience?.toEqualsMax,
+				limit: formGroupValue?.years_of_experience?.toEqualsMax,
 			},
 			{
 				name: 'expected_monthly_salary_from',
-				control: formGroupValue.expected_monthly_salary?.from,
+				control: formGroupValue?.expected_monthly_salary?.from,
 				single: true,
 			},
 			{
 				name: 'expected_monthly_salary_to',
-				control: formGroupValue.expected_monthly_salary?.to,
+				control: formGroupValue?.expected_monthly_salary?.to,
 				single: true,
-				limit: formGroupValue.expected_monthly_salary?.toEqualsMax,
+				limit: formGroupValue?.expected_monthly_salary?.toEqualsMax,
 			},
 		];
 		this.params = this.proccessFilterService.proccess(filterSchema);
@@ -297,6 +302,6 @@ export class AllJobsComponent implements OnInit {
 			limit: 0,
 		};
 		this.formGroup.reset();
-		this.filterSections = this.defaultFiltersData;
+		this.loadFiltersData();
 	}
 }
