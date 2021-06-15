@@ -11,8 +11,6 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 export class DashboardWrapperComponent implements OnInit {
 	analytics!: DashboardDataModel;
 	countriesData: any[] = [];
-
-	// TODO:: move them into service
 	requisitionStatistics = {};
 	publishJobsStatistics = {};
 	jobPosting = [
@@ -54,7 +52,10 @@ export class DashboardWrapperComponent implements OnInit {
 			this.processJobPostingData(this.analytics.job_posting_stats);
 			this.processJobApplicationsData(this.analytics.job_applications_stats);
 			this.countriesData = this.analytics.applicants_by_locations.map((country: any) => {
-				return [country.country.toLowerCase(), country.count];
+				if (country.country) {
+					return [country?.country.toLowerCase(), country.count];
+				}
+				return [];
 			});
 			this.processRequisitionStatistics(this.analytics.job_analysis.total);
 			this.processPublishedJobsStatistics(this.analytics.job_analysis);
