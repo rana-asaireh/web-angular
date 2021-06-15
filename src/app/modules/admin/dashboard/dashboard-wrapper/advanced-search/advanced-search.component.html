@@ -1,0 +1,46 @@
+<div class="bg-white primary-radius light-shadows">
+	<div class="page-head py-2">
+		<label>{{ 'dashboard.advanced_filter' | translate }}</label>
+		<!--TODO:: we be implemented later-->
+		<!--		<hyr-button label="dashboard.export_as_excel" classes="btn-primary"></hyr-button>-->
+	</div>
+	<div class="p-4">
+		<form class="row" [formGroup]="formGroup">
+			<div class="col-md-3">
+				<hyr-form-input [form]="formGroup" [input]="jobType"></hyr-form-input>
+			</div>
+			<div class="col-md-3">
+				<hyr-form-input [form]="formGroup" [input]="jobStatus"></hyr-form-input>
+			</div>
+			<div class="d-flex justify-content-between col-md-3">
+				<div class="col-md-6">
+					{{ postedTo.value }}
+					<hyr-form-input
+						[form]="formGroup"
+						[input]="postedFrom"
+						(dateUpdated)="dateUpdated($event)"
+					></hyr-form-input>
+				</div>
+				<div class="col-md-6 mt-2">
+					<hyr-form-input [form]="formGroup" [input]="postedTo"></hyr-form-input>
+				</div>
+			</div>
+			<div class="col-md-3">
+				<hyr-form-input
+					[form]="formGroup"
+					[input]="byUser"
+					(dropdownCleared)="loadAdmins()"
+					(dropDownSearch)="loadAdmins($event)"
+				></hyr-form-input>
+			</div>
+		</form>
+		<div class="d-flex justify-content-start mt-3">
+			<hyr-button label="others.search" classes="btn-primary px-3" (clicked)="onSubmit()"></hyr-button>
+			<hyr-button
+				label="others.reset"
+				classes="btn-outline-primary px-3 mx-3"
+				(clicked)="formGroup.reset(); onSubmit()"
+			></hyr-button>
+		</div>
+	</div>
+</div>

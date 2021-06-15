@@ -1,0 +1,17 @@
+.bars-container {
+	min-height: 400px;
+	max-width: 1200px;
+	> div {
+		min-height: inherit;
+	}
+}
+.bar-container {
+	width: 30px;
+	min-height: inherit;
+	> div {
+		width: inherit;
+	}
+}
+.progress-value {
+	bottom: 0;
+}

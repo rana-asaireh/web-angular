@@ -99,7 +99,6 @@ export class ApplicationDetailService {
 								approverToFormat.shared_at = matchedApprover.shared_at;
 							}
 						});
-						offer.Approvers = offer.Approvers.reverse();
 					});
 
 					return data as HiringOfferModel[];
