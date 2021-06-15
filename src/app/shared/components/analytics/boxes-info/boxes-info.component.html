@@ -1,0 +1,23 @@
+<div class="d-flex flex-column bg-white">
+	<div class="page-head py-2 fs-16">
+		{{ 'dashboard.delayed_vacancies' | translate }}
+	</div>
+	<div class="p-3">
+		<div class="d-flex align-items-center" *ngFor="let item of list">
+			<label
+				class="d-flex align-items-center justify-content-center fs-24 primary-radius primary-border text-primary font-weight-bold bg-body value-label"
+			>
+				{{ item.count }}
+			</label>
+			<label class="font-weight-bold mx-4 fs-14">
+				{{ (item.label | translate) || item._id }}
+			</label>
+		</div>
+		<hyr-no-results-found
+			label="dashboard.no_statistics_available"
+			labelClasses="fs-18"
+			[icon]="{ size: 'fs-35', name: 'show_chart' }"
+			[noResultsFound]="!list.length"
+		></hyr-no-results-found>
+	</div>
+</div>

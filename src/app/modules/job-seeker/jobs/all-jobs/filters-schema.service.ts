@@ -69,10 +69,7 @@ export class FiltersSchemaService {
 	}
 
 	getCountriesList(query: string = ''): any {
-		return this.countriesAndCitiesService.getCountriesList(
-			{ name: query },
-			DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
-		);
+		return this.countriesAndCitiesService.getCountriesList({ name: query }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST);
 	}
 	getSectorsList(query: string = ''): any {
 		return this.sectorsService.getSectorsList({ name: query }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST);

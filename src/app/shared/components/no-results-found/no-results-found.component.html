@@ -6,6 +6,8 @@
 		{{ icon.name }}
 	</span>
 	<label class="mt-4 fs-22">
-		{{ label | translate }}
+		<span [ngClass]="labelClasses">
+			{{ label | translate }}
+		</span>
 	</label>
 </div>

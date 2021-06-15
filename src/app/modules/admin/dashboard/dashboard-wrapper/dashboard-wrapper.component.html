@@ -1,0 +1,172 @@
+<div class="row" *ngIf="analytics">
+	<div class="col-12">
+		<hyr-advanced-search (searchSubmitted)="getAdvancedFiltersData($event)"></hyr-advanced-search>
+	</div>
+	<div class="d-flex flex-wrap w-100 mt-3">
+		<div class="col-md-3 mb-2 mb-md-0">
+			<div class="p-4 bg-white primary-radius light-shadow h-100">
+				<hyr-simple-info-card
+					label="dashboard.total_to_of_job_views"
+					[value]="analytics.total_number_of_views"
+				></hyr-simple-info-card>
+			</div>
+		</div>
+		<div class="col-md-3 mb-2 mb-md-0">
+			<div class="p-4 bg-white primary-radius light-shadow h-100">
+				<hyr-simple-info-card
+					label="dashboard.total_to_of_job_applications"
+					[value]="analytics.total_job_applications"
+				></hyr-simple-info-card>
+			</div>
+		</div>
+		<div class="col-md-3 mb-2 mb-md-0">
+			<div class="p-4 bg-white primary-radius light-shadow h-100">
+				<hyr-simple-info-card
+					label="dashboard.average_application_ratio"
+					[value]="(analytics.average_application_ratio * 100 | number: '1.2-2') + '%'"
+				></hyr-simple-info-card>
+			</div>
+		</div>
+		<div class="col-md-3">
+			<div class="bg-white primary-radius light-shadow overflow-x-hidden overflow-y-hidden">
+				<hyr-geo-map [countriesData]="countriesData"></hyr-geo-map>
+			</div>
+		</div>
+	</div>
+	<div class="d-flex flex-wrap w-100 mt-3">
+		<div class="col-md-6 mb-2 mb-md-0">
+			<div class="p-4 bg-white primary-radius light-shadow h-100">
+				<hyr-info-card-list [info]="requisitionStatistics"></hyr-info-card-list>
+			</div>
+		</div>
+		<div class="col-md-6">
+			<div class="p-4 bg-white primary-radius light-shadow h-100">
+				<hyr-info-card-list [info]="publishJobsStatistics"></hyr-info-card-list>
+			</div>
+		</div>
+	</div>
+	<div class="d-flex flex-wrap w-100 mt-3">
+		<div class="col-md-3 mb-2 mb-md-0">
+			<div class="p-4 bg-white primary-radius light-shadow h-100">
+				<hyr-simple-info-card
+					label="dashboard.candidate_searches_run"
+					[value]="analytics.search.total_searches"
+				></hyr-simple-info-card>
+			</div>
+		</div>
+		<div class="col-md-3 mb-2 mb-md-0">
+			<div class="bg-white primary-radius light-shadow h-100">
+				<hyr-box-info [list]="analytics.delayed_vacancies"></hyr-box-info>
+			</div>
+		</div>
+		<div class="col-md-3 mb-2 mb-md-0">
+			<div class="p-4 bg-white primary-radius light-shadow h-100">
+				<hyr-simple-info-card
+					label="dashboard.average_applicants_job_post"
+					[value]="analytics.average_applicants_per_job_post | number: '1.2-2'"
+				></hyr-simple-info-card>
+			</div>
+		</div>
+		<div class="col-md-3 mb-2 mb-md-0">
+			<div class="p-4 bg-white primary-radius light-shadow h-100">
+				<hyr-simple-info-card
+					label="dashboard.average_views_job_post"
+					[value]="analytics.avg_views_per_job_post | number: '1.2-2'"
+				></hyr-simple-info-card>
+			</div>
+		</div>
+	</div>
+	<div class="d-flex flex-wrap w-100 mt-3">
+		<div class="col-md-6 mb-2 mb-md-0">
+			<div class="bg-white primary-border light-shadow">
+				<hyr-vertical-bars [analysisItem]="jobPosting" title="dashboard.job_postings"></hyr-vertical-bars>
+			</div>
+		</div>
+		<div class="col-md-6">
+			<div class="bg-white primary-border light-shadow">
+				<hyr-vertical-bars
+					[analysisItem]="jobApplications"
+					title="dashboard.jobs_applications"
+				></hyr-vertical-bars>
+			</div>
+		</div>
+	</div>
+	<div class="d-flex flex-wrap w-100 mt-3">
+		<div class="d-flex flex-column justify-content-between col-md-3 mb-2">
+			<div class="bg-white primary-radius light-shadow h-100">
+				<hyr-analysis-bars
+					[analysisItem]="analytics.percentages[0]"
+					title="dashboard.application_received_by_country"
+				></hyr-analysis-bars>
+			</div>
+		</div>
+		<div class="d-flex flex-column justify-content-between col-md-3 mb-2">
+			<div class="bg-white primary-radius light-shadow h-100">
+				<hyr-analysis-bars
+					[analysisItem]="analytics.percentages[1]"
+					title="dashboard.application_received_by_sector"
+				></hyr-analysis-bars>
+			</div>
+		</div>
+		<div class="d-flex flex-column justify-content-between col-md-3 mb-2">
+			<div class="bg-white primary-radius light-shadow h-100">
+				<hyr-analysis-bars
+					[analysisItem]="analytics.percentages[2]"
+					title="dashboard.application_received_by_nationality"
+				></hyr-analysis-bars>
+			</div>
+		</div>
+		<div class="d-flex flex-column justify-content-between col-md-3 mb-2">
+			<div class="bg-white primary-radius light-shadow h-100">
+				<hyr-analysis-bars
+					[analysisItem]="analytics.percentages[3]"
+					title="dashboard.application_received_by_age_group"
+				></hyr-analysis-bars>
+			</div>
+		</div>
+		<div class="d-flex flex-column justify-content-between col-md-3 mb-2">
+			<div class="bg-white primary-radius light-shadow h-100">
+				<hyr-analysis-bars
+					[analysisItem]="analytics.percentages[4]"
+					title="dashboard.application_received_by_education"
+				></hyr-analysis-bars>
+			</div>
+		</div>
+		<div class="d-flex flex-column justify-content-between col-md-3 mb-2">
+			<div class="bg-white primary-radius light-shadow h-100">
+				<hyr-analysis-bars
+					[analysisItem]="analytics.percentages[5]"
+					title="dashboard.application_received_by_gender"
+				></hyr-analysis-bars>
+			</div>
+		</div>
+	</div>
+	<div class="d-flex flex-wrap w-100 mt-3">
+		<div class="d-flex flex-column justify-content-between col-md-8 mb-2 mb-md-0">
+			<div class="bg-white primary-radius light-shadow h-100">
+				<hyr-funnel-analytics
+					[analysisItem]="analytics.percentages[6]"
+					title="dashboard.funnel_analytics"
+				></hyr-funnel-analytics>
+			</div>
+		</div>
+		<div class="d-flex flex-column justify-content-between col-md-4">
+			<div class="p-4 bg-white primary-radius light-shadow h-100">
+				<hyr-simple-info-card
+					label="dashboard.average_cost_hire"
+					[value]="(analytics.avg_cost_per_hire | number: '1.2-2') + ' ' + defaultCurrency"
+				></hyr-simple-info-card>
+			</div>
+			<div class="d-flex flex-column justify-content-between p-4 bg-white primary-radius light-shadow h-100 mt-2">
+				<hyr-simple-info-card
+					label="dashboard.days_to_hire"
+					[value]="analytics.days_to_hire"
+				></hyr-simple-info-card>
+			</div>
+		</div>
+	</div>
+	<!--TODO:: to be implemented Later-->
+	<!--	<div class="d-flex flex-wrap w-100 mt-3">-->
+	<!--		<hyr-acquisition-statistics class="col-12"></hyr-acquisition-statistics>-->
+	<!--	</div>-->
+</div>
