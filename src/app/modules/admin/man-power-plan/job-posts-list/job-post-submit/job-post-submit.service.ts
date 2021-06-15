@@ -40,7 +40,7 @@ export class JobPostSubmitService {
 					org_structure_units: Object.values(formData.orgStructureLevels).filter(value => value) as string[],
 					title: formData.title,
 					org_structure: formData.orgStructure,
-					recruiters: formData.recruiters,
+					recruiters: formData.recruiters || [],
 					approvers: levelsApprovers,
 					budgeted: !!formData.budgeted,
 					number_of_vacancies: formData.numberOfVacancies,
@@ -53,7 +53,7 @@ export class JobPostSubmitService {
 				org_structure_units: Object.values(formData.orgStructureLevels).filter(value => value) as string[],
 				title: formData.title,
 				org_structure: formData.orgStructure,
-				recruiters: formData.recruiters,
+				recruiters: formData.recruiters || [],
 				approvers: levelsApprovers,
 				budgeted: !!formData.budgeted,
 				number_of_vacancies: formData.numberOfVacancies,
@@ -103,6 +103,8 @@ export class JobPostSubmitService {
 				gender: !!formData.criteriaGender,
 				language: !!formData.criteriaLanguage,
 			},
+			nominated_candidates: formData.nominated_candidates,
+			visible_to_jobseeker: formData.visibleToJobseeker,
 		} as JobPost;
 	}
 
@@ -242,6 +244,18 @@ export class JobPostSubmitService {
 			...preferable,
 			// selection_criteria
 			...selectionCriteria,
+			// nominated candidates
+			nominated_candidates: jobPost.nominated_candidates.map(nominatedCandidate => {
+				return {
+					first_name: nominatedCandidate.first_name,
+					last_name: nominatedCandidate.last_name,
+					email: nominatedCandidate.email,
+					phone_number: nominatedCandidate.phone_number,
+					cv: nominatedCandidate.cv,
+				};
+			}),
+			// visible_to_jobseeker
+			visibleToJobseeker: jobPost.visible_to_jobseeker,
 		};
 
 		return jobPostFormModel;

@@ -133,13 +133,18 @@ export class OfferDetailsFormComponent implements OnInit {
 		this.applicationDetailService.calculateBenefits(event.control.value, this.applicationId).subscribe(data => {
 			let benefitsList = '';
 			data.forEach((benefit: any) => {
-				benefitsList += `<br/><strong>${benefit?.name}  ${
-					benefit.value ? parseFloat(benefit?.value).toFixed(2) : ''
-				} </strong><br/>`;
+				benefitsList += `<br/><div><span class="salary-benefit">${
+					benefit?.name
+				}</span> <span class="salary-benefit"> ${benefit.value ? parseFloat(benefit?.value).toFixed(2) : ''}  ${
+					benefit.sub_benefits && benefit.sub_benefits ? '%' : ''
+				} ${benefit.value && !benefit.sub_benefits ? this.defaultCurrency : ''}</span></div>`;
 
 				if (benefit.sub_benefits && benefit.sub_benefits.length) {
 					benefit.sub_benefits.forEach((info: any) => {
-						benefitsList += `<p>&nbsp;&nbsp; ${info.name}  ${parseFloat(info?.value).toFixed(2)}</p>`;
+						benefitsList += `<div>
+                        <span class="salary-benefit">${info.name}</span>  <span class="salary-benefit">${parseFloat(
+							info?.value,
+						).toFixed(2)}%</span></div>`;
 					});
 				}
 			});
@@ -222,14 +227,16 @@ export class OfferDetailsFormComponent implements OnInit {
 
 		if (offer) {
 			this.editorContent = offer.content
-				.replace('${Job_Title}', this.jobPost.basic_details.title)
-				.replace(
-					'${Company_Name}',
+				.split('${Job_Title}')
+				.join(this.jobPost.basic_details.title)
+				.split('${Company_Name}')
+				.join(
 					this.jobPost.basic_details.org_structure?.name
 						? this.jobPost.basic_details.org_structure?.name
 						: '${Company_Name}',
 				)
-				.replace('${Applicant_Name}', this.application.jobseeker.full_name);
+				.split('${Applicant_Name}')
+				.join(this.application.jobseeker.full_name);
 		}
 	}
 
@@ -246,7 +253,11 @@ export class OfferDetailsFormComponent implements OnInit {
 
 		this.applicationDetailService.generateSalaryScale(this.scaleRangeParam).subscribe(
 			(data: any) => {
-				this.salaryScale = `${data.range_from} - ${data.range_to}`;
+				if (data.range_from && data.range_to) {
+					this.salaryScale = `${data.range_from} - ${data.range_to}`;
+				} else {
+					this.salaryScale = '-';
+				}
 			},
 			() => {
 				this.salaryScale = '-';
@@ -258,13 +269,24 @@ export class OfferDetailsFormComponent implements OnInit {
 		this.editorContent = editorContent;
 	}
 
+	generateBenefitsStyles(data: any): void {
+		data.forEach((item: any) => {
+			item.style.minWidth = '230px';
+			item.style.display = 'inline-block';
+			item.style.fontWeight = 'bold';
+		});
+	}
+
 	onSubmit(): void {
+		// generate pdf style
+		this.generateBenefitsStyles(document.querySelectorAll<HTMLElement>('.salary-benefit'));
+
 		this.formSubmitted.emit({
 			offer_letter: this.formGroup.value.offerLetters,
 			salary_scale_units: this.formGroup.value.salaryScaleLevels.map((item: any) => {
 				return item.name;
 			}),
-			offer_letter_content: this.editorContent + this.benefitsEditor.nativeElement.innerText,
+			offer_letter_content: this.editorContent + this.benefitsEditor.nativeElement.innerHTML,
 			salary_to_be_offered: this.formGroup.controls.salaryToBeOffer.value,
 		});
 	}

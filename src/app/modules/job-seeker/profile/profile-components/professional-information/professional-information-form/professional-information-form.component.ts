@@ -1,3 +1,5 @@
+import { TranslateService } from '@ngx-translate/core';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { FillFieldsService } from './../../services/fill-fields.service';
 import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
@@ -12,6 +14,7 @@ import { FunctionalAreasService } from 'src/app/modules/admin/dropdown-values/fu
 import { SectorsService } from 'src/app/modules/admin/dropdown-values/sectors/sectors.service';
 import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-professional-information-form',
@@ -130,6 +133,7 @@ export class ProfessionalInformationFormComponent implements OnInit {
 		},
 	});
 	professionalExperiencesValue: any;
+
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
@@ -140,6 +144,8 @@ export class ProfessionalInformationFormComponent implements OnInit {
 		private dropDownListService: ListService,
 		private ref: ChangeDetectorRef,
 		private fillFieldsService: FillFieldsService,
+		private websiteSettings: WebsiteSettingsService,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -150,6 +156,7 @@ export class ProfessionalInformationFormComponent implements OnInit {
 		this.getFunctionalAreasList();
 		this.getExperienceLevelsList();
 		this.getHighestEducationList();
+		this.loadCurrency();
 		this.getJobTypes();
 		this.formGroup.addControl(
 			'professional_experience',
@@ -190,6 +197,17 @@ export class ProfessionalInformationFormComponent implements OnInit {
 		}
 	}
 
+	loadCurrency(): void {
+		this.websiteSettings.getWebsiteSettings().subscribe((result: WebsiteSettings) => {
+			const currency = result.default_currency;
+			this.expectedMonthlySalary.label = `${this.translateService.instant(
+				'job_seeker.expected_monthly_salary',
+			)} (${currency})`;
+			this.lastMonthSalary.label = `${this.translateService.instant(
+				'job_seeker.last_month_salary',
+			)} (${currency})`;
+		});
+	}
 	getSectorsList(searchQuery: any = ''): void {
 		this.sectorsService
 			.getSectorsList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
@@ -211,7 +229,7 @@ export class ProfessionalInformationFormComponent implements OnInit {
 			.getList(
 				apiPaths.admin.dropdownValues.jobTypes,
 				{ name: searchQuery?.data?.term },
-				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 			)
 			.subscribe((data: any) => {
 				this.fillFieldsService.fillDropDownValues(this.jobType, this.sectionFormData, data.docs);

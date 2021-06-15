@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 
 @Injectable({
 	providedIn: 'root',
@@ -17,8 +17,23 @@ export class JobSeekerJobsService {
 	 * get all jobs items
 	 * @return Observable
 	 */
-	getJobsList(page: number): Observable<any> {
-		return this.http.get(`${apiPaths.jobSeeker.jobPost}?page=${page}`).pipe(
+	getJobsList(page: number, params: { name: string; value: string }[] = []): Observable<any> {
+		let httpParams = new HttpParams();
+		params.forEach(param => {
+			httpParams = httpParams.append(param.name, param.value);
+		});
+		return this.http.get(`${apiPaths.jobSeeker.jobPost}?page=${page}`, { params: httpParams }).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+	/**
+	 * get all jobs items
+	 * @return Observable
+	 */
+	getPublicJobsList(params: {}): Observable<any> {
+		return this.http.get(`${apiPaths.jobSeeker.publicJobPost}`, { params }).pipe(
 			map((data: any) => {
 				return data;
 			}),

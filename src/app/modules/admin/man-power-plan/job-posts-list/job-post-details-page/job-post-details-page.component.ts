@@ -8,6 +8,8 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { Location } from '@angular/common';
 
 @Component({
 	selector: 'hyr-job-post-details-page',
@@ -20,6 +22,7 @@ export class JobPostDetailsPageComponent implements OnInit {
 	units: { unitName: string; levelName: string }[] = [];
 	jobPostModalReference: NgbModalRef | null = null;
 	showDeleteButton = true;
+	isAdmin = false;
 
 	constructor(
 		private route: ActivatedRoute,
@@ -28,6 +31,8 @@ export class JobPostDetailsPageComponent implements OnInit {
 		private modalService: NgbModal,
 		private translateService: TranslateService,
 		private toastService: ToastService,
+		private currentUserService: CurrentUserService,
+		private location: Location,
 	) {}
 
 	ngOnInit(): void {
@@ -35,6 +40,7 @@ export class JobPostDetailsPageComponent implements OnInit {
 			this.id = params.get('jobPostId') as string;
 			this.loadJobPost();
 		});
+		this.isAdmin = this.currentUserService.getUserType() === 'Admin';
 	}
 
 	loadJobPost(): void {
@@ -120,5 +126,9 @@ export class JobPostDetailsPageComponent implements OnInit {
 			},
 			() => {},
 		);
+	}
+
+	goBack(): void {
+		this.location.back();
 	}
 }

@@ -2,11 +2,16 @@ import { EventEmitter, Injectable, Output } from '@angular/core';
 import { LeftNavItem } from '../../models/left-nav.model';
 import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS, USER_TYPES } from '@shared/constants';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { Observable, Subject } from 'rxjs';
+import { distinctUntilChanged } from 'rxjs/operators';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class LeftNavService {
+	showLeftNav = false;
+	private triggerShowLeftNavSubject: Subject<boolean> = new Subject();
+
 	constructor(private currentUserService: CurrentUserService) {}
 
 	@Output() reloadDictionaryCategoriesEvent: EventEmitter<any> = new EventEmitter<any>();
@@ -38,6 +43,7 @@ export class LeftNavService {
 			},
 			{
 				section: 'man_power_plane',
+				title: 'man_power_plan.man_power_plan',
 				id: '3',
 				icon: '<span class="material-icons">work_outline</span>',
 				children: [],
@@ -47,6 +53,7 @@ export class LeftNavService {
 			},
 			{
 				section: 'settings',
+				title: 'others.settings',
 				id: '4',
 				icon: '<span class="material-icons">settings</span>',
 				children: [],
@@ -367,5 +374,13 @@ export class LeftNavService {
 
 	reloadDictionaryCategories(): void {
 		this.reloadDictionaryCategoriesEvent.emit();
+	}
+
+	triggerLeftNavDisplay(): void {
+		this.showLeftNav = !this.showLeftNav;
+		this.triggerShowLeftNavSubject.next(this.showLeftNav);
+	}
+	get displayLeftNav$(): Observable<boolean> {
+		return this.triggerShowLeftNavSubject.asObservable().pipe(distinctUntilChanged());
 	}
 }

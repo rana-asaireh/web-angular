@@ -30,6 +30,10 @@ export interface FilterAccordionSection {
 	itemLimit?: number;
 	isDateRange?: boolean;
 	showSearchBar?: boolean;
+	dropDownChildren?: boolean;
+	min?: number;
+	max?: number;
+	step?: number;
 }
 
 export interface Country {
@@ -118,22 +122,22 @@ export interface TypeOfUser {
 }
 
 export interface Filters {
-	countries: Country[];
-	cities: City[];
-	universities: University[];
-	sectors: Sector[];
-	functional_areas: FunctionalArea[];
-	experience_levels: ExperienceLevel[];
-	education: Education[];
-	fields_of_study: FieldsOfStudy[];
-	languages: Language[];
-	nationalities: Nationality[];
-	visa_statuses: VisaStatus[];
-	gender: Gender[];
-	marital_statuses: MaritalStatus[];
-	type_of_user: TypeOfUser[];
-	current_job_type: CurrentJobType[];
-	notice_period: any[];
+	countries?: Country[];
+	cities?: City[];
+	universities?: University[];
+	sectors?: Sector[];
+	functional_areas?: FunctionalArea[];
+	experience_levels?: ExperienceLevel[];
+	education?: Education[];
+	fields_of_study?: FieldsOfStudy[];
+	languages?: Language[];
+	nationalities?: Nationality[];
+	visa_statuses?: VisaStatus[];
+	gender?: Gender[];
+	marital_statuses?: MaritalStatus[];
+	type_of_user?: TypeOfUser[];
+	current_job_type?: CurrentJobType[];
+	notice_period?: any[];
 }
 
 export interface FilterValueSchema {

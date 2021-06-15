@@ -59,6 +59,16 @@ export interface AnalysisItem {
 	values: Value[];
 }
 
+export interface CommonKeyword {
+	_id: string;
+	count: number;
+}
+
+export interface Search {
+	total_searches: number;
+	common_keywords: CommonKeyword[];
+}
+
 export interface DashboardDataModel {
 	total_number_of_views: number;
 	total_number_of_requisitions: number;
@@ -75,4 +85,5 @@ export interface DashboardDataModel {
 	job_analysis: JobAnalysis;
 	avg_cost_per_hire: number;
 	percentages: AnalysisItem[];
+	search: Search;
 }

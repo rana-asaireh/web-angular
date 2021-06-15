@@ -59,6 +59,8 @@ import { RatingComponent } from './components/rating/rating.component';
 import { SliderRangeComponent } from './components/slider-range/slider-range.component';
 import { ReverseArrayPipe } from './pipes/reverse-array.pipe';
 import { NoResultsFoundComponent } from './components/no-results-found/no-results-found.component';
+import { SocialButtonsComponent } from './components/social-buttons/social-buttons.component';
+import { TrailingZerosPipe } from './pipes/trailing-zeros.pipe';
 
 const components = [
 	TextBoxComponent,
@@ -105,6 +107,8 @@ const components = [
 	SliderRangeComponent,
 	ReverseArrayPipe,
 	NoResultsFoundComponent,
+	SocialButtonsComponent,
+	TrailingZerosPipe,
 ];
 
 @NgModule({

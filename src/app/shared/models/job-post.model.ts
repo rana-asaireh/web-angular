@@ -11,6 +11,7 @@ import { Sector } from './sectors.model';
 import { Skill } from './skills.model';
 import { VisaStatus } from './visa-status.model';
 import { Approver } from '@shared/models/approver.model';
+import { NominatedCandidate } from './nominated-candidate.model';
 
 export interface UnitApprover {
 	unit_id: string;
@@ -251,6 +252,8 @@ export interface JobPostGETModel {
 	applied?: boolean;
 	publishing_date?: Date;
 	job_post_number: number;
+	nominated_candidates: NominatedCandidate[];
+	visible_to_jobseeker: boolean;
 }
 
 export interface JobPosts {

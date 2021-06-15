@@ -22,6 +22,7 @@ import { SelectedDates } from './interview-action-form/interview-action-form.com
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
 import { Stage, StageAction } from '@shared/models/stages.model';
+import { PermissionsService } from '../../../services/permissions.service';
 
 @Component({
 	selector: 'hyr-application-hiring-process',
@@ -49,6 +50,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		private translateService: TranslateService,
 		private modalService: NgbModal,
 		private currentUserService: CurrentUserService,
+		private permissionsService: PermissionsService,
 	) {}
 	ngOnInit(): void {
 		if (this.application) {
@@ -161,6 +163,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		) {
 			return (
 				this.isCurrentUseAJobPostRecruiter() ||
+				this.isCurrentUserAnAgencyWithInchargeChecklistItem() ||
 				(action === STAGE_ACTIONS.PROFILE_APPROVAL &&
 					this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key))
 			);
@@ -206,6 +209,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 	enableInterviewEditMode(): void {
 		this.interviewActionFromEditMode = true;
+		this.interviewForm.markAsUntouched();
 	}
 
 	inviteToInterview(): void {
@@ -249,6 +253,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 	getInterviewPayloadSlots(formValue: any, selectedDates: SelectedDates): any {
 		if (formValue.interviewTimeType === INTERVIEW_TIME_TYPE.FIXED) {
+			formValue.time.second = 0;
 			return [
 				{
 					type: formValue.interviewChannel,
@@ -281,7 +286,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 								selectedDates[selectedDateString]?.day || 0,
 								slotTime.time.hour,
 								slotTime.time.minute,
-								slotTime.time.second,
+								0,
 							),
 
 							timezone: formValue.timeZone,
@@ -318,5 +323,12 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			return this.application.shared[1] && this.application.shared[1].accepted;
 		}
 		return true;
+	}
+
+	isCurrentUserAnAgencyWithInchargeChecklistItem(): boolean {
+		return this.permissionsService.isAllowedAction('share_to_agency', {
+			applicationData: this.application,
+			jobDetails: this.jobPost,
+		});
 	}
 }

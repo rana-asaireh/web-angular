@@ -259,6 +259,7 @@ export const apiPaths = {
 			getItem: `${environment.apiPath}/job-post/{job_post_id}/details`,
 			action: `${environment.apiPath}/job-post/{id}/action/{action}`,
 			getAdminById: `${environment.apiPath}/admins/{id}`,
+			inviteNominatedCandidate: `${environment.apiPath}/job-post/{id}/invite-nominated-candidate`,
 		},
 		stagesBuilder: {
 			// TODO: update to the right paths
@@ -304,6 +305,7 @@ export const apiPaths = {
 		personalInformation: `${environment.apiPath}/job-seeker/personal-information/`,
 		generalInformation: `${environment.apiPath}/job-seeker/general-information/`,
 		jobPost: environment.apiPath + '/job-post/published',
+		publicJobPost: environment.apiPath + '/job-post/search',
 		jobDetails: environment.apiPath + '/job-post/{id}/details',
 		applyForJob: environment.apiPath + '/job-applications',
 		changePassword: environment.apiPath + '/job-seeker/change-password',
@@ -340,6 +342,10 @@ export const apiPaths = {
 		add: `${environment.apiPath}/agencies`,
 		update: `${environment.apiPath}/agencies/{id}`,
 		delete: `${environment.apiPath}/agencies/{id}`,
+		bulkCvsTemplate: `${environment.apiPath}/agencies/bulk-cvs-template`,
+		validateBulkCvs: `${environment.apiPath}/agencies/bulk-cvs-upload`,
+		uploadedApplications: `${environment.apiPath}/agencies/uploaded-job-applications`,
+		sharedApplications: `${environment.apiPath}/agencies/shared-applications`,
 		shareJobToAgency: `${environment.apiPath}/agencies/share-job/{job_id}`,
 		shareApplicationToAgency: `${environment.apiPath}/agencies/share-job-application/{application_id}`,
 	},

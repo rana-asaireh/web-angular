@@ -27,6 +27,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() filesUploaded!: { profilePictureUploaded: boolean; cvUploaded: boolean };
 	@Input() isAgency = true;
+	@Input() formValue: any;
 	schemas: InputBase<string>[] = [
 		new TextBox({
 			key: 'first_name',
@@ -183,8 +184,8 @@ export class UploadCvSubmitFormComponent implements OnInit {
 				mainHint: 'agency.profile_picture',
 				subHint: 'job_seeker.maximum_upload_3_mb',
 				fileMaxSize: 3,
+				showPreviewContainer: true,
 			},
-			validation: { required: true },
 		}),
 		new FileUpload({
 			key: 'cv',
@@ -198,6 +199,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 				mainHint: 'agency.upload_cv',
 				subHint: 'job_seeker.maximum_upload_3_mb',
 				fileMaxSize: 3,
+				showPreviewContainer: true,
 			},
 			validation: { required: true },
 		}),
@@ -230,8 +232,18 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			this.form.addControl(schema.key, this.inputGeneratorService.generateFormControl(schema));
 		});
 		this.fileUploadInputs.forEach(fileUploadInput => {
+			if (fileUploadInput.key === 'cv' && this.formValue) {
+				fileUploadInput.value = this.formValue.cv;
+			}
 			this.form.addControl(fileUploadInput.key, this.inputGeneratorService.generateFormControl(fileUploadInput));
 		});
+		this.form.get('profile_picture')?.valueChanges.subscribe(() => {
+			// profile_picture is not required, if uploaded make sure the upload is completed before submission
+			this.filesUploaded.profilePictureUploaded = !this.filesUploaded.profilePictureUploaded;
+		});
+		if (this.formValue) {
+			this.form.patchValue(this.formValue);
+		}
 	}
 
 	loadCountries(page: number, fieldName: string, term?: string): void {
@@ -351,16 +363,15 @@ export class UploadCvSubmitFormComponent implements OnInit {
 	}
 
 	fileUploaded(fileUploadInput: FileUpload): void {
-		if (fileUploadInput.key === 'profile_picture') {
-			this.filesUploaded.profilePictureUploaded = true;
-		} else if (fileUploadInput.key === 'cv') {
+		if (fileUploadInput.key === 'cv') {
 			this.filesUploaded.cvUploaded = true;
 		}
 	}
 
 	fileRemoved(fileUploadInput: FileUpload): void {
 		if (fileUploadInput.key === 'profile_picture') {
-			this.filesUploaded.profilePictureUploaded = false;
+			// profile_picture is not required
+			this.filesUploaded.profilePictureUploaded = true;
 		} else if (fileUploadInput.key === 'cv') {
 			this.filesUploaded.cvUploaded = false;
 		}

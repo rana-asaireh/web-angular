@@ -1,4 +1,4 @@
-<div class="d-flex left-nav bg-white h-100">
+<div class="left-nav bg-white h-100" [ngClass]="{ 'd-none d-md-block': !showLeftSideBar, 'd-flex': showLeftSideBar }">
 	<ul
 		ngbNav
 		#nav="ngbNav"
@@ -26,6 +26,9 @@
 					<span
 						class="material-icons d-flex align-items-center justify-content-center w-100 cursor-pointer"
 						[innerHTML]="section.icon"
+						[ngbTooltip]="section.title || '' | translate"
+						placement="right"
+						tooltipClass="text-nowrap"
 					></span>
 				</a>
 				<ng-template ngbNavContent>
