@@ -48,13 +48,15 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 	fillFilterSections(): void {
 		if (this.filters) {
 			// make a copy of teh previous selected filters
+			const preFilters = { ...this.formGroup.value };
+
 			this.filterSections = this.talentAcquisitionFilterService.getFilterFacets(
 				this.filters,
 				this.webSiteSettings || undefined,
 			);
 			// give some time for left-side-filter to re-render
 			Promise.resolve().then(() => {
-				this.formGroup.patchValue(this.formGroup.value);
+				this.formGroup.patchValue(preFilters);
 			});
 		}
 	}

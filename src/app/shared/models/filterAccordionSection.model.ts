@@ -30,6 +30,10 @@ export interface FilterAccordionSection {
 	itemLimit?: number;
 	isDateRange?: boolean;
 	showSearchBar?: boolean;
+	dropDownChildren?: boolean;
+	min?: number;
+	max?: number;
+	step?: number;
 }
 
 export interface Country {

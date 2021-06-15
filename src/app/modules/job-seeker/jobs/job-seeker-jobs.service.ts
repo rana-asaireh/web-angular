@@ -28,6 +28,17 @@ export class JobSeekerJobsService {
 			}),
 		);
 	}
+	/**
+	 * get all jobs items
+	 * @return Observable
+	 */
+	getPublicJobsList(params: {}): Observable<any> {
+		return this.http.get(`${apiPaths.jobSeeker.publicJobPost}`, { params }).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
 
 	/**
 	 * filter jobs list

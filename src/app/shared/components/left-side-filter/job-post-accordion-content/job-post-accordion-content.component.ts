@@ -23,6 +23,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 	@Output() filterChanged = new EventEmitter<any>();
 	@Output() dropDownSearch = new EventEmitter<any>();
 	@Output() subSectionSearchChanged = new EventEmitter<any>();
+	@Output() searchTermUpdated = new EventEmitter<any>();
 
 	formGroup: FormGroup = new FormGroup({});
 	sendDateTo = true;
@@ -50,6 +51,13 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 		},
 	});
 
+	sectionSearch = new TextBox({
+		key: 'searchInput',
+		label: '',
+		config: {
+			hideTopLabel: true,
+		},
+	});
 	constructor(private inputsGenerator: InputsGeneratorService) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -58,7 +66,11 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 		}
 	}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		if (this.section.type === 'accordion') {
+			this.formGroup.addControl('searchInput', this.inputsGenerator.generateFormControl(this.sectionSearch));
+		}
+	}
 
 	init(): void {
 		this.sendDateTo = true;
@@ -134,16 +146,19 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 
 	generateCheckboxes(section: FilterAccordionSection, formGroup: FormGroup): Checkbox[] {
 		const checkboxes = [];
-		const selectAllCheckbox = new Checkbox({
-			key: 'selectAll' + section.key,
-			label: '',
-			value: false,
-			config: {
-				hideTopLabel: true,
-			},
-		});
-		checkboxes.push(selectAllCheckbox);
-		formGroup.addControl('selectAll' + section.key, this.inputsGenerator.generateFormControl(selectAllCheckbox));
+        if (section.children?.length) {
+            const selectAllCheckbox = new Checkbox({
+                key: 'selectAll' + section.key,
+                label: '',
+                value: false,
+                config: {
+                    hideTopLabel: true,
+                },
+            });
+            checkboxes.push(selectAllCheckbox);
+            formGroup.addControl('selectAll' + section.key, this.inputsGenerator.generateFormControl(selectAllCheckbox));
+
+        }
 		section.children.forEach(item => {
 			const checkbox = new Checkbox({
 				key: (item as FilterAccordionSectionBasicChild).id || '',
