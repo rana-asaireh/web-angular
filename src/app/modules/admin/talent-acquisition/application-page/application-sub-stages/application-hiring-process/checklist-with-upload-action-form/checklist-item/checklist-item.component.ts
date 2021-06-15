@@ -148,8 +148,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			const secondUploader = this.getInchargeSortedByPriority(this.item.incharge)[1];
 			if (this.lastAction) {
 				return (
-					this.mapUserTypeToIncharge() === secondUploader &&
-					this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED
+					(this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED &&
+						this.currentUserObject?._id === this.lastAction.created_by._id) ||
+					(this.lastAction.response?.status === CHECKLIST_STATUS_CODE.ACCEPTED &&
+						this.mapUserTypeToIncharge() === secondUploader)
 				);
 			} else {
 				return this.mapUserTypeToIncharge() === firstUploader;
