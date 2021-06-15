@@ -6,9 +6,10 @@ import { Component, Input, OnInit } from '@angular/core';
 	styleUrls: ['./analysis-bars.component.scss'],
 })
 export class AnalysisBarsComponent implements OnInit {
-	constructor() {}
-
 	@Input() analysisItem: any;
+	@Input() title = '';
+
+	constructor() {}
 
 	ngOnInit(): void {}
 }

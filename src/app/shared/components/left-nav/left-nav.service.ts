@@ -20,9 +20,80 @@ export class LeftNavService {
 	getLeftNavSections(dictionaryCategories: string[]): LeftNavItem[] {
 		return [
 			{
+				section: 'dashboard',
+				id: '1',
+				icon: '<span class="material-icons">insert_chart_outlined</span>',
+				children: [],
+				link: '/admin/dashboard',
+				userType: USER_TYPES.ADMIN,
+				hasPermission: this.currentUserService.isSuperAdmin(),
+			},
+			{
+				section: 'man_power_plane',
+				id: '2',
+				icon: '<span class="material-icons">work_outline</span>',
+				children: [],
+				link: '/admin/man-power-plan',
+				userType: USER_TYPES.ADMIN,
+				hasPermission:
+					this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+					this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+					this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
+					this.currentUserService.isSuperAdmin(),
+			},
+			{
+				section: 'man_power_plane',
+				title: 'man_power_plan.man_power_plan',
+				id: '3',
+				icon: '<span class="material-icons">work_outline</span>',
+				children: [],
+				link: '/job-seeker/jobs',
+				userType: USER_TYPES.JOB_SEEKER,
+				hasPermission: true,
+			},
+			{
 				section: 'settings',
 				title: 'others.settings',
-				id: '1',
+				id: '4',
+				icon: '<span class="material-icons">settings</span>',
+				children: [],
+				link: '/job-seeker/settings/change-password',
+				userType: USER_TYPES.JOB_SEEKER,
+				hasPermission: true,
+			},
+			{
+				section: 'folders',
+				id: '5',
+				icon: '<span class="material-icons">folder_open</span>',
+				children: [],
+				link: '/admin/talent-acquisition/folders',
+				userType: USER_TYPES.ADMIN,
+				hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.FOLDERS_LIST),
+			},
+			{
+				section: 'agency',
+				id: '6',
+				icon: '<span class="material-icons">apps</span>',
+				children: [],
+				link: '/admin/agency/list',
+				userType: USER_TYPES.ADMIN,
+				// TODO: :: give it agency show permession
+				hasPermission: true,
+			},
+			{
+				section: 'candidate-saerch',
+				id: '7',
+				icon: '<span class="icomoon-candidates"></span>',
+				children: [],
+				link: '/admin/talent-acquisition/candidate-search',
+				userType: USER_TYPES.ADMIN,
+				hasPermission:
+					this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_LIST) ||
+					this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER),
+			},
+			{
+				section: 'settings',
+				id: '8',
 				icon: '<span class="material-icons">settings</span>',
 				link: '/admin/users',
 				userType: USER_TYPES.ADMIN,
@@ -148,14 +219,14 @@ export class LeftNavService {
 										hasPermission: true,
 									},
 									/* 									{
-										title: 'Universities ',
-										link: '/admin/dropdown-values/job-post/universities',
-									},
-									{
-										title: 'Study Majors',
-										link: '/admin/dropdown-values/job-post/study-majors',
-									},
-									*/
+                                        title: 'Universities ',
+                                        link: '/admin/dropdown-values/job-post/universities',
+                                    },
+                                    {
+                                        title: 'Study Majors',
+                                        link: '/admin/dropdown-values/job-post/study-majors',
+                                    },
+                                    */
 									{
 										title: 'Experience Level',
 										link: '/admin/dropdown-values/job-post/experience-level',
@@ -297,73 +368,6 @@ export class LeftNavService {
 						}),
 					},
 				],
-			},
-			{
-				section: 'man_power_plan',
-				title: 'man_power_plan.man_power_plan',
-				id: '2',
-				icon: '<span class="material-icons">work_outline</span>',
-				children: [],
-				link: '/admin/man-power-plan',
-				userType: USER_TYPES.ADMIN,
-				hasPermission:
-					this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
-					this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-					this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
-					this.currentUserService.isSuperAdmin(),
-			},
-			{
-				section: 'man_power_plan',
-				title: 'job_seeker.all_jobs',
-				id: '3',
-				icon: '<span class="material-icons">work_outline</span>',
-				children: [],
-				link: '/job-seeker/jobs',
-				userType: USER_TYPES.JOB_SEEKER,
-				hasPermission: true,
-			},
-			{
-				section: 'settings',
-				title: 'others.settings',
-				id: '4',
-				icon: '<span class="material-icons">settings</span>',
-				children: [],
-				link: '/job-seeker/settings/change-password',
-				userType: USER_TYPES.JOB_SEEKER,
-				hasPermission: true,
-			},
-			{
-				section: 'folders',
-				title: 'talent_acquisition.folders',
-				id: '5',
-				icon: '<span class="material-icons">folder</span>',
-				children: [],
-				link: '/admin/talent-acquisition/folders',
-				userType: USER_TYPES.ADMIN,
-				hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.FOLDERS_LIST),
-			},
-			{
-				section: 'agency',
-				title: 'agency.agency',
-				id: '6',
-				icon: '<span class="material-icons">apps</span>',
-				children: [],
-				link: '/admin/agency/list',
-				userType: USER_TYPES.ADMIN,
-				// TODO: :: give it agency show permession
-				hasPermission: true,
-			},
-			{
-				section: 'candidate_search',
-				title: 'others.candidate_search',
-				id: '7',
-				icon: '<span class="icomoon-candidates"></span>',
-				children: [],
-				link: '/admin/talent-acquisition/candidate-search',
-				userType: USER_TYPES.ADMIN,
-				hasPermission:
-					this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_LIST) ||
-					this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER),
 			},
 		];
 	}

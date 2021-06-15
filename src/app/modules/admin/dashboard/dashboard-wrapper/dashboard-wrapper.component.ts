@@ -1,0 +1,160 @@
+import { Component, OnInit } from '@angular/core';
+import { DashboardService } from '../service/dashboard.service';
+import { DashboardDataModel } from '@shared/models/dashboard-data.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+
+@Component({
+	selector: 'hyr-dashboard-wrapper',
+	templateUrl: './dashboard-wrapper.component.html',
+	styleUrls: ['./dashboard-wrapper.component.scss'],
+})
+export class DashboardWrapperComponent implements OnInit {
+	analytics!: DashboardDataModel;
+	countriesData: any[] = [];
+
+	// TODO:: move them into service
+	requisitionStatistics = {};
+	publishJobsStatistics = {};
+	jobPosting = [
+		{ id: 1, label: 'Jan', value: 0 },
+		{ id: 2, label: 'Feb', value: 0 },
+		{ id: 3, label: 'Mar', value: 0 },
+		{ id: 4, label: 'Apr', value: 0 },
+		{ id: 5, label: 'May', value: 0 },
+		{ id: 6, label: 'Jun', value: 0 },
+		{ id: 7, label: 'Jul', value: 0 },
+		{ id: 8, label: 'Aug', value: 0 },
+		{ id: 9, label: 'Sep', value: 0 },
+		{ id: 10, label: 'Oct', value: 0 },
+		{ id: 11, label: 'Nov', value: 0 },
+		{ id: 12, label: 'Dec', value: 0 },
+	];
+	jobApplications: any;
+	defaultCurrency = '';
+
+	constructor(private dashboardService: DashboardService, private websiteSettingsService: WebsiteSettingsService) {}
+
+	ngOnInit(): void {
+		this.getAdvancedFiltersData();
+		this.getWebsiteSettings();
+		this.jobApplications = JSON.parse(JSON.stringify(this.jobPosting));
+	}
+
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.getWebsiteSettings().subscribe((settings: any) => {
+			this.defaultCurrency = settings.default_currency;
+		});
+	}
+
+	getAdvancedFiltersData($event: any = ''): void {
+		this.dashboardService.getAdvancedFiltersData($event).subscribe((data: any) => {
+			this.analytics = data;
+
+			// process data
+			this.processJobPostingData(this.analytics.job_posting_stats);
+			this.processJobApplicationsData(this.analytics.job_applications_stats);
+			this.countriesData = this.analytics.applicants_by_locations.map((country: any) => {
+				return [country.country.toLowerCase(), country.count];
+			});
+			this.processRequisitionStatistics(this.analytics.job_analysis.total);
+			this.processPublishedJobsStatistics(this.analytics.job_analysis);
+		});
+	}
+
+	processJobPostingData(data: any): void {
+		this.jobPosting.map((item: any) => {
+			item.value =
+				data.find((value: any) => {
+					return item.id === value._id.month;
+				})?.count || 0;
+
+			// convert the value to percentage
+			item.percentage = (Number(item.value) / Number(this.analytics.total_published_jobs)) * 100;
+		});
+	}
+
+	processJobApplicationsData(data: any): void {
+		this.jobApplications.map((item: any) => {
+			item.value =
+				data.find((value: any) => {
+					return item.id === value._id.month;
+				})?.count || 0;
+
+			// convert the value to percentage
+			item.percentage = (Number(item.value) / Number(this.analytics.total_job_applications)) * 100;
+		});
+	}
+
+	processRequisitionStatistics(data: any): void {
+		this.requisitionStatistics = {
+			main: {
+				value: this.analytics.total_number_of_requisitions,
+				label: 'dashboard.total_number_of_requisition',
+			},
+			sub: [
+				{
+					title: '',
+					statistics: [
+						{
+							value: data.active_count,
+							label: 'dashboard.active_jobs',
+						},
+						{
+							value: data.expired_count,
+							label: 'dashboard.expired_jobs',
+						},
+						{
+							value: data.on_hold_count,
+							label: 'dashboard.jobs_on_hold',
+						},
+					],
+				},
+			],
+		};
+	}
+
+	processPublishedJobsStatistics(data: any): void {
+		this.publishJobsStatistics = {
+			main: {
+				value: this.analytics.total_published_jobs,
+				label: 'dashboard.publish_jobs',
+			},
+			sub: [
+				{
+					title: 'dashboard.hired',
+					statistics: [
+						{
+							value: data.hired.active_count,
+							label: 'dashboard.active_jobs',
+						},
+						{
+							value: data.hired.expired_count,
+							label: 'dashboard.expired_jobs',
+						},
+						{
+							value: data.hired.on_hold_count,
+							label: 'dashboard.jobs_on_hold',
+						},
+					],
+				},
+				{
+					title: 'dashboard.non_hired',
+					statistics: [
+						{
+							value: data.non_hired.active_count,
+							label: 'dashboard.active_jobs',
+						},
+						{
+							value: data.non_hired.expired_count,
+							label: 'dashboard.expired_jobs',
+						},
+						{
+							value: data.non_hired.on_hold_count,
+							label: 'dashboard.jobs_on_hold',
+						},
+					],
+				},
+			],
+		};
+	}
+}

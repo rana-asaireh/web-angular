@@ -8,7 +8,7 @@ import { CurrentUserService } from '../../services/current-user/current-user.ser
 	styleUrls: ['./header.component.scss'],
 })
 export class HeaderComponent implements OnInit {
-    @Input() showBurgerMenu = false;
+	@Input() showBurgerMenu = false;
 	isNavbarCollapsed = true;
 	isAuthenticated = false;
 
