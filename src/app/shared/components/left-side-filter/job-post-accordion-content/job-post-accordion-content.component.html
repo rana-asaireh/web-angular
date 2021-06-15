@@ -53,7 +53,7 @@
 					[form]="getSubSectionFormGroup(child)"
 				>
 				</hyr-form-input>
-				<div class="d-flex justify-content-between align-items-baseline">
+				<div class="d-flex justify-content-between align-items-baseline" *ngIf="child?.checkboxes?.length">
 					<label [for]="child.checkboxes[0].key" class="text-headings text-capitalize opacity-3">{{
 						'all' | translate
 					}}</label>
@@ -94,7 +94,16 @@
 	</div>
 </div>
 <div *ngIf="!section.isDateRange && section.type !== 'custom'">
-	<div class="d-flex justify-content-between align-items-baseline">
+	<div class="mb-2">
+		<hyr-form-input
+			*ngIf="!section.hideSearchBar"
+			[input]="sectionSearch"
+			[form]="formGroup"
+			(textBoxUpdated)="searchTermUpdated.emit({ event: $event, key: section.key })"
+		></hyr-form-input>
+	</div>
+
+	<div class="d-flex justify-content-between align-items-baseline" *ngIf="checkboxes?.length">
 		<label [for]="checkboxes[0].key" class="text-headings text-capitalize opacity-3 text-wrap">
 			{{ 'man_power_plan.all' | translate }}
 		</label>

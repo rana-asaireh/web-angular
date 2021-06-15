@@ -12,7 +12,7 @@
 	</div>
 	<div class="card-body d-flex flex-column pt-2">
 		<div class="row border-bottom pb-3 px-2">
-			<div class="col-12 col-md-6 col-lg-4 d-flex align-items-center p-0">
+			<div class="col-12 col-md-6 col-lg-4 d-flex align-items-center justify-content-center justify-content-md-start p-0">
 				<img *ngIf="profileImage" [src]="profileImage" class="profile-image rounded" alt="profile image" />
 				<div
 					*ngIf="!profileImage"
@@ -22,7 +22,7 @@
 				</div>
 			</div>
 			<div class="col-12 col-md-6 col-lg-8">
-				<div class="d-flex flex-column fs-14">
+				<div class="d-flex flex-column fs-14 align-items-center align-items-md-start">
 					<span class="font-weight-bold fs-16">{{ fields?.first_name }} {{ fields?.last_name }}</span>
 					<span class="text-body-color" *ngIf="currentWorkExperience">{{ currentWorkExperience?.job }}</span>
 					<span class="text-body-color" *ngIf="currentWorkExperience">{{
@@ -48,8 +48,8 @@
 			</div>
 		</div>
 		<div class="row pt-2 pb-3 px-2 px-lg-0">
-			<div class="col-8">
-				<div class="d-flex flex-column fs-14">
+			<div class="col-12">
+				<div class="d-flex flex-column fs-14 align-items-center align-items-md-start">
 					<span class="font-weight-bold fs-16">{{ 'job_seeker.contact_information' | translate }}</span>
 					<span
 						class="text-body-color"

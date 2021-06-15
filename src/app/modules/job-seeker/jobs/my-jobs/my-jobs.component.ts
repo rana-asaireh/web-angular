@@ -33,7 +33,8 @@ export class MyJobsComponent implements OnInit {
 	}
 
 	loadStages(): void {
-		this.talentAcquisitionService.getStagesList('').subscribe(data => {
+		this.talentAcquisitionService.getStagesList('', false).subscribe(data => {
+			data.splice(data.length - 1, 1); // hide junk
 			this.stages = data.filter(stage => {
 				return stage.fixed_name !== STAGE_FIXED_NAMES.JUNK;
 			});
