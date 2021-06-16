@@ -74,7 +74,7 @@ export interface DashboardDataModel {
 	total_number_of_requisitions: number;
 	total_published_jobs: number;
 	total_job_applications: number;
-	average_application_ratio: number | string;
+	average_application_ratio: number | string | null;
 	average_applicants_per_job_post: number;
 	applicants_by_locations: ApplicantsByLocation[];
 	job_posting_stats: JobPostingStat[];

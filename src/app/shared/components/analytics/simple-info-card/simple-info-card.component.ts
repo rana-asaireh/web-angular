@@ -6,7 +6,7 @@ import { Component, Input, OnInit } from '@angular/core';
 	styleUrls: ['./simple-info-card.component.scss'],
 })
 export class SimpleInfoCardComponent implements OnInit {
-	@Input() value: number | string = '';
+	@Input() value: number | string | null = '';
 	@Input() label = '';
 
 	constructor() {}
