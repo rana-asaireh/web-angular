@@ -4,22 +4,24 @@
 	</h6>
 </div>
 <div class="modal-body pt-0 px-4">
-	<div
-		class="py-1 px-2 d-flex justify-content-between align-items-center border-top"
-		[class.bg-body]="selectedFolderId === folder._id"
-		*ngFor="let folder of folderList.docs"
-	>
-		<div class="d-flex align-items-center p-1">
-			<div>
-				<div class="folder-head rounded-top"></div>
-				<div class="folder rounded-right rounded-bottom"></div>
+	<div *ngIf="folderList">
+		<div
+			class="py-1 px-2 d-flex justify-content-between align-items-center border-top"
+			[class.bg-body]="selectedFolderId === folder._id"
+			*ngFor="let folder of folderList.docs"
+		>
+			<div class="d-flex align-items-center p-1">
+				<div>
+					<div class="folder-head rounded-top"></div>
+					<div class="folder rounded-right rounded-bottom"></div>
+				</div>
+				<hyr-button
+					type="button"
+					classes="p-0 btn-sm text-headings ml-3"
+					[label]="folder.name"
+					(clicked)="folderCLicked(folder)"
+				></hyr-button>
 			</div>
-			<hyr-button
-				type="button"
-				classes="p-0 btn-sm text-headings ml-3"
-				[label]="folder.name"
-				(clicked)="folderCLicked(folder)"
-			></hyr-button>
 		</div>
 	</div>
 
@@ -28,7 +30,7 @@
 	</div>
 
 	<hyr-pagination
-		*ngIf="folderList && folderList.totalPages > 1"
+		*ngIf="folderList && folderList.totalPages && folderList.totalPages > 1"
 		(valueChange)="changePage($event)"
 		[page]="pagination.page"
 		[collectionSize]="pagination.collectionSize"
@@ -53,7 +55,7 @@
 		classes="btn-outline-primary"
 		label="talent_acquisition.cancel"
 	></hyr-button>
-	<hyr-button (clicked)="moveToFolder()" type="button" classes="btn-primary" label="talent_acquisition.move">
+	<hyr-button type="button" classes="btn-primary" label="talent_acquisition.move" (clicked)="moveToFolder()">
 	</hyr-button>
 </div>
 
@@ -63,7 +65,7 @@
 			{{ 'talent_acquisition.folder' | translate }}
 		</h6>
 	</div>
-	<form [formGroup]="form" (ngSubmit)="onSubmitNewFolder()">
+	<form [formGroup]="form">
 		<div class="modal-body pt-0 px-4">
 			<hyr-form-input [input]="folderName" [form]="form"></hyr-form-input>
 		</div>
@@ -74,7 +76,11 @@
 				(clicked)="closeCreateNewFolderPopup()"
 			>
 			</hyr-button>
-			<hyr-button label="talent_acquisition.save" classes="btn-primary btn-sm mx-1" [disabled]="!form.valid">
+			<hyr-button
+				label="talent_acquisition.save"
+				classes="btn-primary btn-sm mx-1"
+				(clicked)="onSubmitNewFolder()"
+			>
 			</hyr-button>
 		</div>
 	</form>
