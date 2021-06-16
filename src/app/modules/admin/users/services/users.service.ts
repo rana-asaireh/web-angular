@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
@@ -40,7 +40,11 @@ export class UsersService {
 		return this.http.get(url);
 	}
 
-	getAdminWithRole(role: string): Observable<any> {
-		return this.http.get(`${apiPaths.admin.users.find}?role_key=${role}`);
+	getAdminWithRole(role: string, params: { name: string; value: string }[] = []): Observable<any> {
+		let httpParams = new HttpParams();
+		params.forEach(param => {
+			httpParams = httpParams.append(param.name, param.value);
+		});
+		return this.http.get(`${apiPaths.admin.users.find}?role_key=${role}`, { params: httpParams });
 	}
 }
