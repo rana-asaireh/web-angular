@@ -33,6 +33,7 @@ export class GeneralInformationFormComponent implements OnInit {
 			mainHint: 'job_seeker.cv',
 			subHint: 'job_seeker.maximum_upload_3_mb',
 			fileMaxSize: 3,
+			showPreviewContainer: true,
 		},
 	});
 	firstName: InputBase<string> = new TextBox({
@@ -129,6 +130,7 @@ export class GeneralInformationFormComponent implements OnInit {
 			mainHint: 'job_seeker.profile_picture',
 			subHint: 'job_seeker.maximum_upload_3_mb',
 			fileMaxSize: 3,
+			showPreviewContainer: true,
 		},
 	});
 	profileVideo: InputBase<string> = new FileUpload({
@@ -144,6 +146,7 @@ export class GeneralInformationFormComponent implements OnInit {
 			mainHint: 'job_seeker.elevator_video',
 			subHint: 'job_seeker.maximum_upload_5_mb',
 			fileMaxSize: 5,
+			showPreviewContainer: true,
 		},
 	});
 	constructor(
