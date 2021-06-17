@@ -6,21 +6,19 @@
 <div class="modal-body pt-0 px-4">
 	<div *ngIf="folderList">
 		<div
-			class="py-1 px-2 d-flex justify-content-between align-items-center border-top"
+			class="py-1 px-2 d-flex justify-content-between align-items-center border-top cursor-pointer"
 			[class.bg-body]="selectedFolderId === folder._id"
 			*ngFor="let folder of folderList.docs"
+			(click)="folderCLicked(folder)"
 		>
 			<div class="d-flex align-items-center p-1">
 				<div>
 					<div class="folder-head rounded-top"></div>
 					<div class="folder rounded-right rounded-bottom"></div>
 				</div>
-				<hyr-button
-					type="button"
-					classes="p-0 btn-sm text-headings ml-3"
-					[label]="folder.name"
-					(clicked)="folderCLicked(folder)"
-				></hyr-button>
+				<div class="text-headings ml-3">
+					{{ folder.name }}
+				</div>
 			</div>
 		</div>
 	</div>
