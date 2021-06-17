@@ -117,6 +117,11 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 						this.formPrepared = true;
 					},
 				);
+			} else if (this.editMode && this.formPrepared) {
+				// if the interview form is visible & the form is already created reload all interviewers
+				this.loadInterviewers().subscribe(data => {
+					this.interviewersDropdown.options = populateDropDownItems(data.docs);
+				});
 			}
 		}
 	}
