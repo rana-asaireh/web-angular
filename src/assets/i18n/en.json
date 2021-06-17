@@ -360,6 +360,7 @@
 			"new_org_structure_form_added_successfully": "New organization form has been added successfully.",
 			"org_structure_form_updated_successfully": "Organization form has been updated successfully.",
 			"unit.create_new": "Add new unit",
+			"unit.edit_unit": "Edit Unit",
 			"unit.name": "Name",
 			"unit.ogr_structure": "Ogr Structure",
 			"unit.levels": "Levels",
