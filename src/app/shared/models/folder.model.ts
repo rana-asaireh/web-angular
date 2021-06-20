@@ -9,6 +9,10 @@ export interface Folder {
 	__v: number;
 }
 
+export interface FoldersList extends PaginatedResponse {
+	docs: Folder[];
+}
+
 export interface FolderJobseeker {
 	job_seeker: JobSeeker;
 	folder: Folder;

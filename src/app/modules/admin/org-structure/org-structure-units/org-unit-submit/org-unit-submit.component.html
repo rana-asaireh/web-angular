@@ -1,6 +1,9 @@
 <div class="modal-header border-0">
-	<h5 class="modal-title m-auto" id="modal-title">
+	<h5 class="modal-title m-auto" id="modal-title" *ngIf="!unitId">
 		{{ 'settings.org_structure.unit.create_new' | translate }}
+	</h5>
+	<h5 class="modal-title m-auto" id="modal-title" *ngIf="unitId">
+		{{ 'settings.org_structure.unit.edit_unit' | translate }}
 	</h5>
 </div>
 <div class="modal-body">

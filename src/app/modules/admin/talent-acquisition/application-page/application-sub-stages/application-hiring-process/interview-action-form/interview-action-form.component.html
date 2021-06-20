@@ -76,6 +76,8 @@
 			[input]="interviewersDropdown"
 			[form]="interviewForm"
 			class="mb-3 w-100 col-md-6"
+			(dropdownCleared)="interviewersDropdownCleared()"
+			(dropDownSearch)="interviewersDropdownSearched($event)"
 		></hyr-form-input>
 		<div class="col-md-6">
 			<label class="mb-1 w-100">{{ 'talent_acquisition.interview_duration' | translate }}</label>

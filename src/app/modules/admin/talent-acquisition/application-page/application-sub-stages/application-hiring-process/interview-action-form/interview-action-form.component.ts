@@ -26,6 +26,7 @@ import { fromNgbDateToDate } from '@shared/utilities/dates';
 import { NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
+import { populateDropDownItems } from '@shared/utilities/drop-down-items';
 
 type SelectedDate = NgbDate & { slots: FormArray; dateString: string };
 export interface SelectedDates {
@@ -116,6 +117,11 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 						this.formPrepared = true;
 					},
 				);
+			} else if (this.editMode && this.formPrepared) {
+				// if the interview form is visible & the form is already created reload all interviewers
+				this.loadInterviewers().subscribe(data => {
+					this.interviewersDropdown.options = populateDropDownItems(data.docs);
+				});
 			}
 		}
 	}
@@ -129,6 +135,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			label: 'talent_acquisition.interviewers',
 			config: {
 				multiple: true,
+				isSearchable: true,
 			},
 			validation: {
 				required: true,
@@ -256,8 +263,12 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		});
 	}
 
-	loadInterviewers(): Observable<any> {
-		return this.usersService.getAdminWithRole(FIXED_ROLES.interviewer.key);
+	loadInterviewers(name = ''): Observable<any> {
+		const params: { name: string; value: string }[] = [];
+		if (name) {
+			params.push({ name: 'name', value: name });
+		}
+		return this.usersService.getAdminWithRole(FIXED_ROLES.interviewer.key, params);
 	}
 
 	getInterviewDescription(interview: InterviewGETModel): string {
@@ -452,5 +463,17 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 
 	closeInterviewDateTimePopup(): void {
 		this.dateTimeDetailsForInterviewModalReference.close();
+	}
+
+	interviewersDropdownCleared(): void {
+		this.loadInterviewers().subscribe(data => {
+			this.interviewersDropdown.options = populateDropDownItems(data.docs);
+		});
+	}
+
+	interviewersDropdownSearched(event: any): void {
+		this.loadInterviewers(event.data.term).subscribe(data => {
+			this.interviewersDropdown.options = populateDropDownItems(data.docs);
+		});
 	}
 }
