@@ -1,0 +1,313 @@
+<div class="d-flex flex-column">
+	<div class="bg-white primary-border primary-radius light-shadow">
+		<div class="page-head py-3">
+			<h2 class="fs-16 text-capitalize m-0">
+				{{ 'man_power_plan.job_information' | translate }}
+			</h2>
+		</div>
+		<div class="d-flex flex-wrap w-100 px-2 pt-4">
+			<div class="col-md-6">
+				<hyr-form-input [input]="title" [form]="form" class="mb-3"></hyr-form-input>
+			</div>
+			<div class="col-md-6">
+				<hyr-form-input
+					[input]="orgStructure"
+					[form]="form"
+					class="mb-3"
+					(dropdownChanged)="onOrgStructureChange($event)"
+				></hyr-form-input>
+			</div>
+
+			<ng-container *ngIf="orgStructureLevelSchemas && orgStructureLevelSchemas.length">
+				<div class="col-md-6" *ngFor="let schema of orgStructureLevelSchemas; index as i">
+					<hyr-form-input
+						[input]="schema"
+						[form]="orgStructureLevelControlLevels"
+						(dropdownChanged)="
+							selectedOrgStructure &&
+								selectedOrgStructure.levels &&
+								onOrgStructureLevelUnitSelected(selectedOrgStructure.levels[i])
+						"
+						(dropdownCleared)="
+							selectedOrgStructure &&
+								selectedOrgStructure.levels &&
+								onOrgStructureLevelUnitRemoved(selectedOrgStructure.levels[i], i)
+						"
+					></hyr-form-input>
+				</div>
+			</ng-container>
+			<div class="d-flex flex-wrap align-items-center w-100" *ngIf="isFullDetails">
+				<div class="my-1 col-md-3">
+					<hyr-form-input [input]="numberOfVacancies" [form]="form"></hyr-form-input>
+				</div>
+				<div class="d-flex my-1 col-md-3">
+					<hyr-form-input [input]="budgeted" [form]="form"> </hyr-form-input>
+				</div>
+			</div>
+			<div class="d-flex flex-wrap flex-column w-100" *ngIf="selectedOrgStructure">
+				<div class="d-flex col-12 flex-column w-100 mt-2 py-2 border-bottom">
+					<div class="bg-body">
+						<label class="text-headings mb-0 px-3 mt-2">
+							{{ 'man_power_plan.hiring_managers' | translate }}
+						</label>
+						<div class="d-flex flex-wrap" *ngIf="!jobPostSubmitService.canEditHiringManagers">
+							<div *ngFor="let level of selectedOrgStructure.levels; index as i" class="d-flex">
+								<label class="mb-0">
+									{{ level.name }}
+								</label>
+								<span class="text-primary">{{ getLevelSelectedUnitHiringManagers(level) }}</span>
+							</div>
+						</div>
+						<div class="row px-3" *ngIf="jobPostSubmitService.canEditHiringManagers">
+							<div class="col-md-3 mb-3" *ngFor="let level of selectedOrgStructure.levels; index as i">
+								<label class="mb-0">
+									{{ level.name }}
+								</label>
+								<div>
+									<hyr-form-input
+										[input]="orgStructureLevelHiringManagersSchemas[i]"
+										[form]="orgStructureLevelHiringManagers"
+									></hyr-form-input>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="d-flex flex-column w-100 mt-2 py-2 border-bottom">
+					<label class="text-headings px-3 mb-0">
+						{{ 'man_power_plan.approvers' | translate }}
+					</label>
+					<div class="d-flex flex-wrap" *ngIf="!jobPostSubmitService.canEditApprovers">
+						<div class="d-flex" *ngFor="let level of selectedOrgStructure.levels; index as i">
+							<label class="mb-0">
+								{{ level.name }}
+							</label>
+							<span class="text-primary">{{ getLevelSelectedUnitHiringManagers(level) }}</span>
+						</div>
+					</div>
+
+					<div class="row px-3" *ngIf="jobPostSubmitService.canEditApprovers">
+						<div class="col-md-3 mb-3" *ngFor="let level of selectedOrgStructure.levels; index as i">
+							<label class="mb-0">
+								{{ level.name }}
+							</label>
+							<div>
+								<hyr-form-input
+									[input]="orgStructureLevelApproverSchemas[i]"
+									[form]="orgStructureLevelControlLevelApprover"
+								></hyr-form-input>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="d-flex flex-column col-12 mt-2 py-2 border-bottom">
+					<div class="bg-body">
+						<label class="text-headings mb-0 px-3 mt-3">
+							{{ 'man_power_plan.recruiters' | translate }}
+						</label>
+						<div class="col-md-3">
+							<hyr-form-input [input]="recruiters" [form]="form"></hyr-form-input>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="d-flex flex-wrap w-100 pb-3 border-bottom" *ngIf="!isFullDetails">
+				<div class="col-md-6 my-1">
+					<hyr-form-input [input]="numberOfVacancies" [form]="form"></hyr-form-input>
+				</div>
+				<div class="col-md-6 mt-4">
+					<hyr-form-input [input]="budgeted" [form]="form"></hyr-form-input>
+				</div>
+			</div>
+			<div class="row w-100 px-3" *ngIf="isFullDetails">
+				<div class="col-12 mt-2" *ngIf="salaryScaleLevels.length">
+					<div [ngClass]="{ 'bg-body': !selectedOrgStructure }" class="py-3">
+						<label class="text-headings mb-0 w-100 px-3">
+							{{ 'man_power_plan.salary_scale_structure' | translate }}
+						</label>
+						<div class="mt-2 d-flex flex-wrap">
+							<div
+								*ngFor="let level of salaryScaleLevels; index as i"
+								class="d-flex flex-wrap col-md-3 flex-column mt-1 mr-2"
+							>
+								<label class="b-0">
+									{{ level.name }}
+								</label>
+								<div>
+									<hyr-form-input
+										[input]="salaryScaleLevelsSchemas[i]"
+										[form]="salaryScaleLevelsFormGroup"
+									></hyr-form-input>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="col-12 px-3 mt-3">
+					<div [ngClass]="{ 'bg-body': selectedOrgStructure }" class="d-flex flex-wrap w-100 pt-3">
+						<hyr-job-post-field
+							*ngFor="let field of extraDetailsFields"
+							[formGroup]="form"
+							[field]="field"
+							[ngClass]="field.classes || field.groupClasses || ''"
+							(dropdownChanged)="dropdownChanged($event, field)"
+							(dropDownSearch)="dropDownSearch($event, field)"
+							(checkboxUpdated)="checkboxUpdated($event, field)"
+							(dropdownScrolledToEnd)="dropdownScrolledToEnd(field)"
+							(dropdownScrolled)="dropdownScrolled($event, field)"
+						>
+						</hyr-job-post-field>
+					</div>
+					<div class="row mt-3 w-100">
+						<!-- <div class="col-6">
+                            <div class="page-head">
+                                <h2 class="fs-16 m-0">
+                                    {{ 'man_power_plan.assessment_test_for_candidates' | translate }}
+                                </h2>
+                            </div>
+                            <div class="row">
+                                <hyr-job-post-field
+                                    *ngFor="let field of assessmentTestForCandidatesFields"
+                                    [formGroup]="form"
+                                    [field]="field"
+                                    [ngClass]="field.classes || field.groupClasses || ''"
+                                    (dropdownChanged)="dropdownChanged($event, field)"
+                                    (dropDownSearch)="dropDownSearch($event, field)"
+                                >
+                                </hyr-job-post-field>
+                            </div>
+                        </div> -->
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="d-flex flex-wrap">
+		<div class="col-md-6 pl-0 pr-md-2 mt-3" *ngIf="isFullDetails">
+			<div class="bg-white primary-border primary-radius light-shadow">
+				<div class="page-head py-3">
+					<h2 class="fs-16 m-0 text-capitalize">
+						{{ 'man_power_plan.visible_to_jobseeker' | translate }}
+					</h2>
+				</div>
+				<div class="row px-3 mt-3">
+					<hyr-job-post-field
+						[formGroup]="form"
+						[field]="visibleToJobseekerField"
+						[ngClass]="visibleToJobseekerField.classes || visibleToJobseekerField.groupClasses || ''"
+						(dropdownChanged)="dropdownChanged($event, visibleToJobseekerField)"
+						(dropDownSearch)="dropDownSearch($event, visibleToJobseekerField)"
+					>
+					</hyr-job-post-field>
+				</div>
+			</div>
+		</div>
+		<div class="col-md-6 pr-0 pl-md-2 mt-3" *ngIf="isFullDetails">
+			<div class="bg-white primary-border primary-radius light-shadow">
+				<div class="page-head py-3">
+					<h2 class="fs-16 m-0">
+						{{ 'man_power_plan.internal_hiring' | translate }}
+					</h2>
+				</div>
+				<div class="d-flex mt-3">
+					<hyr-job-post-field
+						*ngFor="let field of internalHiringFields"
+						[formGroup]="form"
+						[field]="field"
+						[ngClass]="field.classes || field.groupClasses || ''"
+						(dropdownChanged)="dropdownChanged($event, field)"
+						(dropDownSearch)="dropDownSearch($event, field)"
+					>
+					</hyr-job-post-field>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="bg-white primary-border primary-radius light-shadow mt-3" *ngIf="isFullDetails">
+		<div class="page-head py-3">
+			<h2 class="fs-16 m-0">
+				{{ 'man_power_plan.job_description' | translate }}
+			</h2>
+		</div>
+		<div class="mt-3 w-100">
+			<div class="row">
+				<div class="col-12 px-4 py-3">
+					<hyr-editor
+						[editorData]="(jobDescription && jobDescription.value) || ''"
+						(changed)="jobDescriptionChanged($event)"
+					></hyr-editor>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="bg-white primary-border primary-radius light-shadow mt-3" *ngIf="isFullDetails">
+		<div class="page-head py-3">
+			<h2 class="fs-16 text-capitalize">
+				{{ 'man_power_plan.job_requirements' | translate }}
+			</h2>
+		</div>
+		<div class="mt-3 w-100">
+			<div class="row">
+				<div class="col-12 px-4 py-3">
+					<hyr-editor
+						[editorData]="(jobRequirements && jobRequirements.value) || ''"
+						(changed)="jobRequirementsChanged($event)"
+					></hyr-editor>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="bg-white primary-border primary-radius light-shadow mt-3" *ngIf="isFullDetails">
+		<div class="page-head py-3">
+			<h2 class="fs-16 m-0">
+				{{ 'man_power_plan.benefits' | translate }}
+			</h2>
+		</div>
+		<div class="mt-3 w-100">
+			<div class="d-flex flex-wrap px-3 pb-3 mt-2">
+				<div *ngFor="let benefit of benefitsCheckBoxes" class="benefit-box">
+					<hyr-form-input [input]="benefit" [form]="benefitsFormGroup"> </hyr-form-input>
+				</div>
+			</div>
+			<div class="error-messages text-danger fs-11">
+				<div
+					*ngIf="
+						form.controls.benefitsFormGroup?.touched && form.controls.benefitsFormGroup?.errors?.required
+					"
+					class="m-1"
+				>
+					{{ 'man_power_plan.one_benefit_at_least_is_required' | translate }}
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="bg-white primary-border primary-radius light-shadow mt-3" *ngIf="isFullDetails">
+		<div class="page-head py-3">
+			<h2 class="fs-16 text-capitalize m-0">
+				{{ 'man_power_plan.selection_criteria' | translate }}
+				<span class="fs-13 text-body">
+					({{
+						'man_power_plan.restrict_application_from_applying_if_they_do_not_meet_your_selection_from_following_criteria'
+							| translate
+					}})
+				</span>
+			</h2>
+		</div>
+		<div class="d-flex flex-column flex-md-row flex-wrap mt-2">
+			<hyr-job-post-field
+				*ngFor="let field of selectionCriteria"
+				[formGroup]="form"
+				[field]="field"
+				[ngClass]="field.classes || field.groupClasses || ''"
+			>
+			</hyr-job-post-field>
+		</div>
+	</div>
+	<div class="bg-white primary-border primary-radius light-shadow mt-3" *ngIf="isFullDetails">
+		<hyr-job-post-nomination-form
+			[form]="form"
+			[formInitialValue]="formInitialValue"
+			[cvsUploaded]="nominatedCandidatesCVsUploaded"
+		></hyr-job-post-nomination-form>
+	</div>
+</div>

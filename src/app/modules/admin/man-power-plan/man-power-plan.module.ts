@@ -27,6 +27,8 @@ import { SharedApplicationItemComponent } from './job-posts-list/shared-applicat
 import { TalentAcquisitionModule } from '../talent-acquisition/talent-acquisition.module';
 import { JobPostNominationFormComponent } from './job-posts-list/job-post-submit-form/job-post-nomination-form/job-post-nomination-form.component';
 import { NominatedCandidateItemComponent } from './job-posts-list/published-post-wrapper/published-post-item/nominated-candidate-item/nominated-candidate-item.component';
+import { VacancySubmitComponent } from './job-posts-list/vacancy-submit/vacancy-submit/vacancy-submit.component';
+import { VacancySubmitFormComponent } from './job-posts-list/vacancy-submit/vacancy-submit-form/vacancy-submit-form.component';
 
 @NgModule({
 	declarations: [
@@ -51,6 +53,9 @@ import { NominatedCandidateItemComponent } from './job-posts-list/published-post
 		SharedApplicationItemComponent,
 		JobPostNominationFormComponent,
 		NominatedCandidateItemComponent,
+		VacancySubmitFormComponent,
+		VacancySubmitComponent,
+		VacancySubmitFormComponent,
 	],
 	imports: [
 		CommonModule,
