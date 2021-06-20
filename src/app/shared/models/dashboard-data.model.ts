@@ -74,16 +74,16 @@ export interface DashboardDataModel {
 	total_number_of_requisitions: number;
 	total_published_jobs: number;
 	total_job_applications: number;
-	average_application_ratio: number;
-	average_applicants_per_job_post: number;
+	average_application_ratio: number | string;
+	average_applicants_per_job_post: number | string;
 	applicants_by_locations: ApplicantsByLocation[];
 	job_posting_stats: JobPostingStat[];
 	job_applications_stats: JobApplicationsStat[];
 	days_to_hire: string;
-	avg_views_per_job_post: number;
+	avg_views_per_job_post: number | string;
 	delayed_vacancies: DelayedVacancy[];
 	job_analysis: JobAnalysis;
-	avg_cost_per_hire: number;
+	avg_cost_per_hire: number | string;
 	percentages: AnalysisItem[];
 	search: Search;
 }

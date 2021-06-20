@@ -54,7 +54,8 @@
         "country": "Country",
         "position": "Position",
         "project": "Project",
-        "no_statistics_available": "No Statistics Available"
+        "no_statistics_available": "No Statistics Available",
+        "top_keyword_searches_run": "Top Keyword Searches Run"
 	},
 	"signup": {
 		"first_name": "First Name",
