@@ -159,7 +159,9 @@ export class CurrentUserService {
 	getUserDefaultPage(): string {
 		switch (this.getUserType()) {
 			case 'Admin':
-				if (
+				if (this.isSuperAdmin() || this.hasFixedRole(FIXED_ROLES.hiring_manager.key)) {
+					return 'admin/dashboard';
+				} else if (
 					this.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 					this.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 					this.hasFixedRole(FIXED_ROLES.interviewer.key) ||

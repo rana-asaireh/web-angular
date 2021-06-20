@@ -13,6 +13,10 @@ export class DashboardWrapperComponent implements OnInit {
 	countriesData: any[] = [];
 	requisitionStatistics = {};
 	publishJobsStatistics = {};
+	averageApplicationRatio = 'N/A';
+	averageApplicantsPerJobPost = 'N/A';
+	averageViewsPerJobPost = 'N/A';
+	averageCostPerHire = 'N/A';
 	jobPosting = [
 		{ id: 1, label: 'Jan', value: 0 },
 		{ id: 2, label: 'Feb', value: 0 },
@@ -47,19 +51,36 @@ export class DashboardWrapperComponent implements OnInit {
 	getAdvancedFiltersData($event: any = ''): void {
 		this.dashboardService.getAdvancedFiltersData($event).subscribe((data: any) => {
 			this.analytics = data;
-
-			// process data
-			this.processJobPostingData(this.analytics.job_posting_stats);
-			this.processJobApplicationsData(this.analytics.job_applications_stats);
-			this.countriesData = this.analytics.applicants_by_locations.map((country: any) => {
-				if (country.country) {
-					return [country?.country.toLowerCase(), country.count];
-				}
-				return [];
-			});
-			this.processRequisitionStatistics(this.analytics.job_analysis.total);
-			this.processPublishedJobsStatistics(this.analytics.job_analysis);
+			this.processAnalytics();
 		});
+	}
+
+	processAnalytics(): void {
+		// process data
+		this.processJobPostingData(this.analytics.job_posting_stats);
+		this.processJobApplicationsData(this.analytics.job_applications_stats);
+		this.countriesData = this.analytics.applicants_by_locations.map((country: any) => {
+			if (country.country) {
+				return [country?.country.toLowerCase(), country.count];
+			}
+			return [];
+		});
+		this.averageApplicationRatio =
+			this.analytics.average_application_ratio !== 'N/A'
+				? String((parseFloat(String(this.analytics.average_application_ratio)) * 100).toFixed())
+				: 'N/A';
+		this.averageApplicantsPerJobPost =
+			this.analytics.average_application_ratio !== 'N/A'
+				? Number(this.analytics.average_application_ratio).toFixed()
+				: 'N/A';
+		this.averageViewsPerJobPost =
+			this.analytics.avg_views_per_job_post !== 'N/A'
+				? Number(this.analytics.avg_views_per_job_post).toFixed()
+				: 'N/A';
+		this.averageCostPerHire =
+			this.analytics.avg_cost_per_hire !== 'N/A' ? Number(this.analytics.avg_cost_per_hire).toFixed() : 'N/A';
+		this.processRequisitionStatistics(this.analytics.job_analysis.total);
+		this.processPublishedJobsStatistics(this.analytics.job_analysis);
 	}
 
 	processJobPostingData(data: any): void {
