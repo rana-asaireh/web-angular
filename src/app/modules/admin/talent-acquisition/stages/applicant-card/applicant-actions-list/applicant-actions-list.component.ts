@@ -147,7 +147,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				title: `talent_acquisition.remove_from_folder`,
 				message: 'confirm_remove_from_folder',
 				actionName: 'removeFromFolder',
-				isAllowed: this.permissionsService.isAllowedAction(),
+				isAllowed: this.permissionsService.isAllowedAction('remove_from_folder'),
 			},
 			{
 				actionName: 'apply',
@@ -374,11 +374,14 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	addToFolder(event: any): void {
 		const jobseekers = [];
 		jobseekers.push(event.applicantId);
-		this.talentAcquisitionService.addJobseekerToFolder(event.folderId, jobseekers).subscribe(data => {
-			this.toastService.show(data.message, {
-				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
-			});
+		this.talentAcquisitionService.addJobseekerToFolder(event.folderId, jobseekers).subscribe(() => {
+			this.toastService.show(
+				this.translateService.instant('talent_acquisition.candidate_added_to_folder_successfully'),
+				{
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				},
+			);
 		});
 		this.getAllFolders(1).subscribe(() => {}); // go back to page 1
 		this.modalService.dismissAll();

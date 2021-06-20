@@ -107,8 +107,8 @@ export class JobPostsListComponent implements OnInit {
 			this.activeTab = 'published_jobs';
 		} else if (currentRoute.includes('interviews') && this.isInterviewTabVisible) {
 			this.activeTab = 'interviews';
-		} else if (currentRoute.includes('shared') && this.isSharedTabVisible) {
-			this.activeTab = 'shared';
+		} else if (currentRoute.includes('shared_profiles') && this.isSharedTabVisible) {
+			this.activeTab = 'shared_profiles';
 		} else if (currentRoute.includes('shared_offers') && this.isSharedOffersTabVisible) {
 			this.activeTab = 'shared_offers';
 		} else if (this.isBudgetedVacanciesTabVisible) {

@@ -54,7 +54,8 @@
         "country": "Country",
         "position": "Position",
         "project": "Project",
-        "no_statistics_available": "No Statistics Available"
+        "no_statistics_available": "No Statistics Available",
+        "top_keyword_searches_run": "Top Keyword Searches Run"
 	},
 	"signup": {
 		"first_name": "First Name",
@@ -360,6 +361,7 @@
 			"new_org_structure_form_added_successfully": "New organization form has been added successfully.",
 			"org_structure_form_updated_successfully": "Organization form has been updated successfully.",
 			"unit.create_new": "Add new unit",
+			"unit.edit_unit": "Edit Unit",
 			"unit.name": "Name",
 			"unit.ogr_structure": "Ogr Structure",
 			"unit.levels": "Levels",
@@ -1377,7 +1379,8 @@
 		"job_seeker_removed_from_folder": "job seeker has been removed from folder successfully",
 		"waiting_to_be_handled": "this file should be handled by {{incharge}}",
 		"waiting_to_submit": "this field should be submitted by {{incharge}}",
-		"upload_date": "Upload Date"
+		"upload_date": "Upload Date",
+		"candidate_added_to_folder_successfully": "Candidate added to folder successfully"
 	},
 	"candidate_search": {
 		"all_candidates": "All candidates",
