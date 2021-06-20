@@ -2,8 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { JobPostListService } from '../job-post-list.service';
-import { JobPostSubmitComponent } from '../job-post-submit/job-post-submit.component';
-import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -20,7 +19,6 @@ export class JobPostDetailsPageComponent implements OnInit {
 	jobPost!: JobPost;
 	id = '';
 	units: { unitName: string; levelName: string }[] = [];
-	jobPostModalReference: NgbModalRef | null = null;
 	showDeleteButton = true;
 	isAdmin = false;
 
@@ -56,40 +54,7 @@ export class JobPostDetailsPageComponent implements OnInit {
 	}
 
 	openJobPostSubmit(): void {
-		this.jobPostModalReference = this.modalService.open(JobPostSubmitComponent, {
-			size: 'xl',
-			windowClass: 'jop-post-modal',
-		});
-		this.router.navigate([], {
-			relativeTo: this.route,
-			queryParams: { 'jop-post-popup': true, 'jop-post-id': this.id },
-			queryParamsHandling: 'merge',
-		});
-		// here we need to listen when full details clicked
-		this.jobPostModalReference.componentInstance.fullDetailsOpened.subscribe(() => {
-			this.makeModalFullWidth();
-		});
-
-		this.jobPostModalReference.componentInstance.id = this.id;
-		this.jobPostModalReference.componentInstance.isEdit = !!this.id;
-
-		if (this.id) {
-			this.jobPostModalReference.shown.subscribe(() => {
-				this.makeModalFullWidth();
-			});
-		}
-
-		this.jobPostModalReference.result.then(
-			() => {
-				this.loadJobPost();
-				// clear rout parmas, as the popup is no longer open
-				this.clearRouteParameters('jop-post-popup');
-			},
-			() => {
-				// clear rout parmas, as the popup is no longer open
-				this.clearRouteParameters('jop-post-popup');
-			},
-		);
+		this.router.navigate(['/admin/man-power-plan/edit-vacancy/', this.id]);
 	}
 
 	makeModalFullWidth(): void {

@@ -6,7 +6,6 @@ import { ScaleLevel } from '@shared/models/salary-scale';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { JobPostListService } from '../../job-post-list.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { JobPostSubmitService } from '../../job-post-submit/job-post-submit.service';
 import { OrgStructureService } from '../../../../org-structure/service/org-structure.service';
 import { OrgStructureUnitsService } from '../../../../org-structure/org-structure-units/services/org-structure-units.service';
 import { SalaryScaleService } from '../../../../offer-settings/salary-scale/service/salary-scale.service';
@@ -17,6 +16,7 @@ import { JobPost, UnitApprover } from '@shared/models/job-post.model';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { Location } from '@angular/common';
+import { JobPostSubmitService } from '../job-post-submit.service';
 
 @Component({
 	selector: 'hyr-vacancy-submit',
@@ -237,7 +237,7 @@ export class VacancySubmitComponent implements OnInit {
 			)
 			.subscribe(
 				() => {
-					this.toastService.show(this.translateService.instant('man_power_plan.update_successful'), {
+					this.toastService.show(this.translateService.instant('man_power_plan.updated_successfully'), {
 						classname: 'bg-success text-light',
 						delay: TOAST_DEFAULT_DELAY,
 					});

@@ -1,14 +1,10 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-
 import { ManPowerPlanRoutingModule } from './man-power-plan-routing.module';
 import { JobPostsListComponent } from './job-posts-list/job-posts-list.component';
 import { SharedModule } from '@shared/shared.module';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { JobPostSubmitFormComponent } from './job-posts-list/job-post-submit-form/job-post-submit-form.component';
-import { JobPostSubmitComponent } from './job-posts-list/job-post-submit/job-post-submit.component';
 import { ReactiveFormsModule } from '@angular/forms';
-import { JobPostFieldComponent } from './job-posts-list/job-post-submit-form/job-post-field/job-post-field.component';
 import { JobPostItemComponent } from './job-posts-list/job-post-item/job-post-item.component';
 import { InfoSectionComponent } from './job-posts-list/job-post-item/info-section/info-section.component';
 import { JobPostDetailsComponent } from './job-posts-list/job-post-item/job-post-details/job-post-details.component';
@@ -25,16 +21,15 @@ import { ScheduledInterviewItemComponent } from './job-posts-list/scheduled-inte
 import { SharedApplicationsListComponent } from './job-posts-list/shared-applications-list/shared-applications-list.component';
 import { SharedApplicationItemComponent } from './job-posts-list/shared-applications-list/shared-application-item/shared-application-item.component';
 import { TalentAcquisitionModule } from '../talent-acquisition/talent-acquisition.module';
-import { JobPostNominationFormComponent } from './job-posts-list/job-post-submit-form/job-post-nomination-form/job-post-nomination-form.component';
 import { NominatedCandidateItemComponent } from './job-posts-list/published-post-wrapper/published-post-item/nominated-candidate-item/nominated-candidate-item.component';
 import { VacancySubmitComponent } from './job-posts-list/vacancy-submit/vacancy-submit/vacancy-submit.component';
 import { VacancySubmitFormComponent } from './job-posts-list/vacancy-submit/vacancy-submit-form/vacancy-submit-form.component';
+import { JobPostNominationFormComponent } from './job-posts-list/vacancy-submit/job-post-nomination-form/job-post-nomination-form.component';
+import { JobPostFieldComponent } from './job-posts-list/vacancy-submit/job-post-field/job-post-field.component';
 
 @NgModule({
 	declarations: [
 		JobPostsListComponent,
-		JobPostSubmitFormComponent,
-		JobPostSubmitComponent,
 		JobPostFieldComponent,
 		JobPostItemComponent,
 		InfoSectionComponent,
@@ -53,7 +48,6 @@ import { VacancySubmitFormComponent } from './job-posts-list/vacancy-submit/vaca
 		SharedApplicationItemComponent,
 		JobPostNominationFormComponent,
 		NominatedCandidateItemComponent,
-		VacancySubmitFormComponent,
 		VacancySubmitComponent,
 		VacancySubmitFormComponent,
 	],

@@ -4,7 +4,7 @@
 	</h2>
 	<hyr-button
 		type="button"
-		classes="btn-primary btn-sm py-2 px-3"
+		classes="btn-primary btn-sm py-2 px-3 mt-3 mt-md-0"
 		label="talent_acquisition.back"
 		(clicked)="goBack()"
 	>
@@ -25,14 +25,14 @@
 >
 	<hyr-button
 		*ngIf="!isFullDetails"
-		classes="fs-17 light-shadow primary-radius primary-border primary-text font-weight-bold mx-3 mb-3 mb-md-0"
+		classes="fs-17 light-shadow primary-radius primary-border primary-text font-weight-bold mw-sm-100 mx-0 mx-md-3 mb-3 mb-md-0"
 		label="man_power_plan.show_full_form_details"
 		icon="add"
 		(clicked)="seeFullDetails()"
 	></hyr-button>
 	<hyr-button
 		type="button"
-		classes="btn btn-primary font-weight-bold fs-17 px-5"
+		classes="btn btn-primary mw-sm-100 font-weight-bold fs-17 px-5"
 		(clicked)="closeModal()"
 		[label]="requestJob ? 'man_power_plan.save_and_request_job' : 'man_power_plan.save_job'"
 		[loading]="loading"

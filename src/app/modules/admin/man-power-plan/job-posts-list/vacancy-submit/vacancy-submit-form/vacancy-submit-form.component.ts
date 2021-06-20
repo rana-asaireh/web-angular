@@ -21,7 +21,6 @@ import { MaritalStatusesList } from '@shared/models/marital.model';
 import { CitiesList, CountriesList } from '@shared/models/countries-and-cities.model';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
-import { JobPostSubmitService } from '../../job-post-submit/job-post-submit.service';
 import { CountriesAndCitiesService } from '../../../../dropdown-values/countries-and-cities/countries-and-cities.service';
 import { SectorsService } from '../../../../dropdown-values/sectors/sectors.service';
 import { FunctionalAreasService } from '../../../../dropdown-values/functional-area/functional-areas.service';
@@ -33,12 +32,13 @@ import { GendersService } from '../../../../dropdown-values/genders/genders.serv
 import { MaritalStatusesService } from '../../../../dropdown-values/marital-status/marital-statuses.service';
 import { BenefitsService } from '../../../../dropdown-values/benifts/benefits.service';
 import { ListService } from '../../../../dropdown-values/list/list.service';
-import { JobPostFieldService } from '../../job-post-submit-form/job-post-field/job-post-field.service';
 import { Role, User } from '@shared/models/user.model';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { apiPaths } from '@shared/api-paths';
 import { isScrolledNearEndBy } from '@shared/utilities/dropdown-scroll';
+import { JobPostSubmitService } from '../job-post-submit.service';
+import { JobPostFieldService } from '../job-post-field/job-post-field.service';
 
 @Component({
 	selector: 'hyr-vacancy-submit-form',
@@ -60,7 +60,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		validation: { required: true },
 		config: {
 			inputClasses: 'mb-3',
-			labelSize: 'fs-14',
+			labelSize: 'fs-15',
 		},
 	});
 	orgStructure: InputBase<string> = new Dropdown({
@@ -69,7 +69,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		validation: { required: true },
 		config: {
 			inputClasses: 'mb-3',
-			labelSize: 'fs-14',
+			labelSize: 'fs-15',
 		},
 	});
 	approvers: InputBase<string> = new Dropdown({
@@ -77,7 +77,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		label: '',
 		config: {
 			inputClasses: 'mb-3',
-			labelSize: 'fs-14',
+			labelSize: 'fs-15',
 		},
 	});
 	recruiters: InputBase<string> = new Dropdown({
@@ -87,7 +87,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			hideTopLabel: true,
 			multiple: true,
 			inputClasses: 'mb-3',
-			labelSize: 'fs-14',
+			labelSize: 'fs-15',
 		},
 	});
 	numberOfVacancies: InputBase<number> = new TextBox({
@@ -97,7 +97,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		validation: { required: true },
 		config: {
 			inputClasses: 'mb-3',
-			labelSize: 'fs-14',
+			labelSize: 'fs-15',
 		},
 	});
 	budgeted: InputBase<string | boolean> = new Radio({
@@ -307,13 +307,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			groupClasses: 'col-md-3 mb-3',
 			children: [
 				{
-					classes: 'col-6',
+					classes: 'col-md-6',
 					key: 'yearsOfExperienceFrom',
 					placeHolder: 'years_of_experience_from',
 					validation: { required: true, min: 1 },
 				},
 				{
-					classes: 'col-6',
+					classes: 'col-md-6 mt-2 mt-md-0',
 					key: 'yearsOfExperienceTo',
 					placeHolder: 'years_of_experience_to',
 					validation: { required: true, min: 1 },
@@ -352,13 +352,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			groupClasses: 'col-md-3 mb-3',
 			children: [
 				{
-					classes: 'col-6',
+					classes: 'col-md-6',
 					key: 'expectedMonthlySalaryFrom',
 					placeHolder: 'expected_monthly_salary_from',
 					validation: { required: true, min: 1 },
 				},
 				{
-					classes: 'col-6',
+					classes: 'col-md-6 mt-2 mt-md-0',
 					key: 'expectedMonthlySalaryTo',
 					placeHolder: 'expected_monthly_salary_to',
 					validation: { required: true, min: 1 },
@@ -367,10 +367,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			groupLabel: 'joining_date',
-			groupClasses: 'col-3 mb-3',
+			groupClasses: 'col-md-3 mb-3',
 			children: [
-				{ classes: 'col-6', key: 'joiningDate', placeHolder: 'joining_date' },
-				{ classes: 'col-6 d-flex align-items-center', key: 'immediately' },
+				{ classes: 'col-md-6', key: 'joiningDate', placeHolder: 'joining_date' },
+				{ classes: 'col-md-6 d-flex align-items-center', key: 'immediately' },
 			],
 			disabled: false,
 		},
@@ -602,49 +602,49 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	benefitsCheckBoxes: Checkbox[] = [];
 	selectionCriteria: JobPostField[] = [
 		{
-			classes: 'col-3 mb-3',
+			classes: 'col-md-3 mb-3',
 			key: 'criteriaApplicantLocation',
 			configs: {
 				hideTopLabel: true,
 			},
 		},
 		{
-			classes: 'col-3 mb-3',
+			classes: 'col-md-3 mb-3',
 			key: 'criteriaApplicantCity',
 			configs: {
 				hideTopLabel: true,
 			},
 		},
 		{
-			classes: 'col-3 mb-3',
+			classes: 'col-md-3 mb-3',
 			key: 'criteriaYearOfExperience',
 			configs: {
 				hideTopLabel: true,
 			},
 		},
 		{
-			classes: 'col-3 mb-3',
+			classes: 'col-md-3 mb-3',
 			key: 'criteriaApplicantNationality',
 			configs: {
 				hideTopLabel: true,
 			},
 		},
 		{
-			classes: 'col-3 mb-3',
+			classes: 'col-md-3 mb-3',
 			key: 'criteriaExperienceLevel',
 			configs: {
 				hideTopLabel: true,
 			},
 		},
 		{
-			classes: 'col-3 mb-3',
+			classes: 'col-md-3 mb-3',
 			key: 'criteriaGender',
 			configs: {
 				hideTopLabel: true,
 			},
 		},
 		{
-			classes: 'col-3 mb-3',
+			classes: 'col-md-3 mb-3',
 			key: 'criteriaLanguage',
 			configs: {
 				hideTopLabel: true,

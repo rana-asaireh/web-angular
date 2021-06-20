@@ -4,7 +4,6 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { JobPost } from '@shared/models/job-post-item.model';
 import { JobPostListService } from '../../job-post-list.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { JobPostSubmitComponent } from '../../job-post-submit/job-post-submit.component';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { formatDate } from '@angular/common';
@@ -76,35 +75,7 @@ export class PublishedPostItemComponent implements OnInit {
 	}
 
 	openJobPostSubmit(): void {
-		this.jobPostModalReference = this.modalService.open(JobPostSubmitComponent, {
-			size: 'xl',
-			windowClass: 'jop-post-modal',
-		});
-		// here we need to listen when full details clicked
-		this.jobPostModalReference.componentInstance.fullDetailsOpened.subscribe(() => {
-			this.makeModalFullWidth();
-		});
-
-		this.jobPostModalReference.componentInstance.id = this.id;
-		this.jobPostModalReference.componentInstance.isEdit = true;
-
-		if (this.id) {
-			this.jobPostModalReference.shown.subscribe(() => {
-				this.makeModalFullWidth();
-			});
-		}
-
-		this.jobPostModalReference.result.then(
-			() => {
-				this.loadJobPost();
-				// clear rout parmas, as the popup is no longer open
-				this.clearRouteParameters('jop-post-popup');
-			},
-			() => {
-				// clear rout parmas, as the popup is no longer open
-				this.clearRouteParameters('jop-post-popup');
-			},
-		);
+		this.router.navigate(['/admin/man-power-plan/edit-vacancy/', this.id]);
 	}
 
 	shareToAgency(): void {

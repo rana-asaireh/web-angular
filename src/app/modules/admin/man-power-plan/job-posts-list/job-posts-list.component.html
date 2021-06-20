@@ -12,9 +12,8 @@
 				<hyr-job-post-item-wrapper
 					*ngIf="statusList && userOrgStructures"
 					[type]="'budgeted_vacancies'"
-					(addBudgetedVacanciesClicked)="openJobPostSubmit()"
 					[events]="reloadBudgetedVacanciesPostsSubject.asObservable()"
-					(editJobPostItem)="openJobPostSubmit($event.jobPost._id, true, $event.requestJob)"
+					(editJobPostItem)="openJobPostSubmit($event.jobPost._id, $event.requestJob)"
 					(deleteJobPostItem)="deleteJobPostItem($event._id)"
 					[statusList]="statusList"
 					[userOrgStructures]="userOrgStructures"
