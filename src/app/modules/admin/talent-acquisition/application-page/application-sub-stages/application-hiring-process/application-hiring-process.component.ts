@@ -297,7 +297,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					});
 				}
 			});
-			debugger
 			return slotsArray;
 		}
 	}
