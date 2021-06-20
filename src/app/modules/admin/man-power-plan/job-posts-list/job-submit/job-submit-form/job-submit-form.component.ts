@@ -41,9 +41,9 @@ import { JobPostSubmitService } from '../job-post-submit.service';
 import { JobPostFieldService } from '../job-post-field/job-post-field.service';
 
 @Component({
-	selector: 'hyr-vacancy-submit-form',
-	templateUrl: './vacancy-submit-form.component.html',
-	styleUrls: ['./vacancy-submit-form.component.scss'],
+	selector: 'hyr-job-submit-form',
+	templateUrl: './job-submit-form.component.html',
+	styleUrls: ['./job-submit-form.component.scss'],
 })
 export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() isFullDetails = false;

@@ -118,51 +118,9 @@ export class JobPostsListComponent implements OnInit {
 	}
 
 	openJobPostSubmit(id: string, requestJob?: boolean): void {
-		console.log(requestJob);
 		this.router.navigate(['/admin/man-power-plan/edit-vacancy/', id], {
 			queryParams: { requestJob: String(!!requestJob) },
 		});
-
-		// TODO:: implement and test is request
-		// this.jobPostModalReference = this.modalService.open(JobPostSubmitComponent, {
-		// 	size: 'xl',
-		// 	windowClass: 'jop-post-modal',
-		// });
-		// this.router.navigate([], {
-		// 	relativeTo: this.activatedRoute,
-		// 	queryParams: { 'jop-post-popup': true, 'jop-post-id': id },
-		// 	queryParamsHandling: 'merge',
-		// });
-		// // here we need to listen when full details clicked
-		// this.jobPostModalReference.componentInstance.fullDetailsOpened.subscribe(() => {
-		// 	this.makeModalFullWidth();
-		// });
-		//
-		// this.jobPostModalReference.componentInstance.id = id;
-		// if (isEdit) {
-		// 	this.jobPostModalReference.componentInstance.isEdit = true;
-		// 	this.jobPostModalReference.componentInstance.requestJob = requestJob;
-		// }
-		//
-		// if (id) {
-		// 	this.jobPostModalReference.shown.subscribe(() => {
-		// 		this.makeModalFullWidth();
-		// 	});
-		// }
-		//
-		// this.jobPostModalReference.result.then(
-		// 	() => {
-		// 		this.reloadAllTabsPosts();
-		// 		// clear rout parmas, as the popup is no longer open
-		// 		this.clearRouteParameters('jop-post-popup');
-		// 		this.clearRouteParameters('jop-post-id');
-		// 	},
-		// 	() => {
-		// 		// clear rout parmas, as the popup is no longer open
-		// 		this.clearRouteParameters('jop-post-id');
-		// 		this.clearRouteParameters('jop-post-popup');
-		// 	},
-		// );
 	}
 
 	deleteJobPostItem(jobPostId: string): void {

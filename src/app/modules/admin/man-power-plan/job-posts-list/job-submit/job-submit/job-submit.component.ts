@@ -19,16 +19,16 @@ import { Location } from '@angular/common';
 import { JobPostSubmitService } from '../job-post-submit.service';
 
 @Component({
-	selector: 'hyr-vacancy-submit',
-	templateUrl: './vacancy-submit.component.html',
-	styleUrls: ['./vacancy-submit.component.scss'],
+	selector: 'hyr-job-submit',
+	templateUrl: './job-submit.component.html',
+	styleUrls: ['./job-submit.component.scss'],
 })
-export class VacancySubmitComponent implements OnInit {
+export class JobSubmitComponent implements OnInit {
 	@Input() id = '';
 	@Input() formInitialValue: any = null;
 	@Input() isEdit = false;
-	@Input() requestJob = false;
 	@Output() fullDetailsOpened: EventEmitter<any> = new EventEmitter();
+	requestJob = false;
 	isFullDetails = false;
 	form: FormGroup = new FormGroup({});
 	orgStructureList: OrgStructure[] = [];
@@ -48,14 +48,16 @@ export class VacancySubmitComponent implements OnInit {
 		private orgStructureUnitsService: OrgStructureUnitsService,
 		private salaryScaleService: SalaryScaleService,
 		private translateService: TranslateService,
-		private router: ActivatedRoute,
+		private activatedRoute: ActivatedRoute,
 		private location: Location,
 	) {}
 
 	ngOnInit(): void {
-		this.router.paramMap.subscribe((params: ParamMap) => {
+		this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
 			this.id = params.get('id') as string;
-			console.log(this.id);
+			this.activatedRoute.queryParams.subscribe(queryStrings => {
+				this.requestJob = queryStrings.requestJob;
+			});
 		});
 		this.loadData();
 	}

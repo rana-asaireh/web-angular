@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { VacancySubmitComponent } from './vacancy-submit.component';
+import { JobSubmitComponent } from './job-submit.component';
 
-describe('VacancySubmitComponent', () => {
-	let component: VacancySubmitComponent;
-	let fixture: ComponentFixture<VacancySubmitComponent>;
+describe('JobSubmitComponent', () => {
+	let component: JobSubmitComponent;
+	let fixture: ComponentFixture<JobSubmitComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [VacancySubmitComponent],
+			declarations: [JobSubmitComponent],
 		}).compileComponents();
 	});
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(VacancySubmitComponent);
+		fixture = TestBed.createComponent(JobSubmitComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});

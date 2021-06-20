@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { VacancySubmitFormComponent } from './vacancy-submit-form.component';
+import { VacancySubmitFormComponent } from './job-submit-form.component';
 
 describe('VacancySubmitFormComponent', () => {
 	let component: VacancySubmitFormComponent;

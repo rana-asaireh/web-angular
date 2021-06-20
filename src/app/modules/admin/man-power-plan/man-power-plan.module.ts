@@ -22,10 +22,10 @@ import { SharedApplicationsListComponent } from './job-posts-list/shared-applica
 import { SharedApplicationItemComponent } from './job-posts-list/shared-applications-list/shared-application-item/shared-application-item.component';
 import { TalentAcquisitionModule } from '../talent-acquisition/talent-acquisition.module';
 import { NominatedCandidateItemComponent } from './job-posts-list/published-post-wrapper/published-post-item/nominated-candidate-item/nominated-candidate-item.component';
-import { VacancySubmitComponent } from './job-posts-list/vacancy-submit/vacancy-submit/vacancy-submit.component';
-import { VacancySubmitFormComponent } from './job-posts-list/vacancy-submit/vacancy-submit-form/vacancy-submit-form.component';
-import { JobPostNominationFormComponent } from './job-posts-list/vacancy-submit/job-post-nomination-form/job-post-nomination-form.component';
-import { JobPostFieldComponent } from './job-posts-list/vacancy-submit/job-post-field/job-post-field.component';
+import { JobSubmitComponent } from './job-posts-list/job-submit/job-submit/job-submit.component';
+import { VacancySubmitFormComponent } from './job-posts-list/job-submit/job-submit-form/job-submit-form.component';
+import { JobPostNominationFormComponent } from './job-posts-list/job-submit/job-post-nomination-form/job-post-nomination-form.component';
+import { JobPostFieldComponent } from './job-posts-list/job-submit/job-post-field/job-post-field.component';
 
 @NgModule({
 	declarations: [
@@ -48,7 +48,7 @@ import { JobPostFieldComponent } from './job-posts-list/vacancy-submit/job-post-
 		SharedApplicationItemComponent,
 		JobPostNominationFormComponent,
 		NominatedCandidateItemComponent,
-		VacancySubmitComponent,
+		JobSubmitComponent,
 		VacancySubmitFormComponent,
 	],
 	imports: [
