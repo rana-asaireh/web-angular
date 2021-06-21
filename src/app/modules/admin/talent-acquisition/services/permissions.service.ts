@@ -3,12 +3,17 @@ import { ADMIN_ROLES, FIXED_ROLES_KEYS, STAGE_ACTIONS, USER_TYPES } from '@share
 import { Admin } from '@shared/models/admin.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ActionCategory, CheckListItem, Stage } from '@shared/models/stages.model';
+import { Router } from '@angular/router';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class PermissionsService {
-	constructor(private userService: CurrentUserService, private currentUserService: CurrentUserService) {}
+	constructor(
+		private userService: CurrentUserService,
+		private currentUserService: CurrentUserService,
+		private router: Router,
+	) {}
 
 	isAllowedAction(action: string = '', additionalData: any = {}): boolean {
 		if (action === 'share_to_agency') {
@@ -34,6 +39,9 @@ export class PermissionsService {
 			});
 			// show share to agency in case the object has action checlist with upload and categories - inCharge array has agency type
 			return !!(checklistWithUploadAction && inChargeAgency);
+		} else if (action === 'remove_from_folder') {
+			// show this action only if in folders page
+			return this.router.url.includes('folders');
 		}
 		return true;
 	}

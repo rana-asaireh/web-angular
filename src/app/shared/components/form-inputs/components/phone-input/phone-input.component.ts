@@ -8,6 +8,13 @@ import { InputBase } from '../../input-base';
 	styleUrls: ['./phone-input.component.scss'],
 })
 export class PhoneInputComponent implements OnInit, AfterViewInit, OnDestroy {
+	@Input() input: InputBase<string>;
+	@Input() form: FormGroup = new FormGroup({});
+	@Output() inputUpdated = new EventEmitter<any>();
+
+	@ViewChild('phoneDiv') phoneDiv: any;
+	@ViewChild('ngF') ngF: NgForm | null = null;
+
 	separateDialCode = PHONE_INPUT_INITIALS.separateDialCode;
 	preferredCountries: any[] = PHONE_INPUT_INITIALS.preferredCountries;
 	selectFirstCountry = PHONE_INPUT_INITIALS.selectFirstCountry;
@@ -15,11 +22,6 @@ export class PhoneInputComponent implements OnInit, AfterViewInit, OnDestroy {
 	enableAutoCountrySelect = PHONE_INPUT_INITIALS.enableAutoCountrySelect;
 	enablePlaceholder = PHONE_INPUT_INITIALS.enablePlaceholder;
 	searchCountryFlag = PHONE_INPUT_INITIALS.searchCountryFlag;
-	@Input() input: InputBase<string>;
-	@Input() form: FormGroup = new FormGroup({});
-	@Output() inputUpdated = new EventEmitter<any>();
-
-	@ViewChild('ngF') ngF: NgForm | null = null;
 
 	constructor() {
 		this.input = {
@@ -70,19 +72,14 @@ export class PhoneInputComponent implements OnInit, AfterViewInit, OnDestroy {
 				}
 			});
 		}
-
-		const input = document.querySelector(`#${this.input.key}`);
+		const input = this.phoneDiv.nativeElement.querySelector(`#${this.input.key}`);
 		input?.addEventListener('countrychange', () => {
 			this.form.controls[this.input.key].setValue('');
 		});
 	}
 	get tellInputInstance(): any {
-		const tellInputInstances = (window as any).intlTelInputGlobals?.instances;
-		if (tellInputInstances) {
-			return Object.values(tellInputInstances).find(
-				(tellInput: any) => tellInput.telInput.name === this.input.key,
-			);
-		}
+		const input = this.phoneDiv.nativeElement.querySelector(`#${this.input.key}`);
+		return (window as any).intlTelInputGlobals.getInstance(input);
 	}
 
 	ngOnDestroy(): void {
