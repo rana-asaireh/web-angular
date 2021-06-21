@@ -122,6 +122,8 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				this.loadInterviewers().subscribe(data => {
 					this.interviewersDropdown.options = populateDropDownItems(data.docs);
 				});
+				this.interviewForm.get('interviewTimeType')?.setValue(INTERVIEW_TIME_TYPE.FIXED);
+				this.interviewForm.get('interviewChannel')?.setValue(INTERVIEW_CHANNEL.ONLINE);
 			}
 		}
 	}
