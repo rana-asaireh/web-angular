@@ -1371,6 +1371,7 @@
 		"accepted_profile": "accepted",
 		"rejected_profile": "rejected",
 		"interview_link": "Interview link",
+		"interview_passcode": "Interview Passcode",
 		"interview_venue": "Interview Venue",
 		"grade_ratio": "Grade Ratio",
 		"share_to_agency": "Share to Agency",
