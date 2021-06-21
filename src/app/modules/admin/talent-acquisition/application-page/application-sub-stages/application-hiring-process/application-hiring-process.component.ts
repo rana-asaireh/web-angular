@@ -231,7 +231,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					job_application: this.application._id,
 					type: formValue.interviewTimeType,
 					interviewers: formValue.interviewers,
-					passCode: formValue.interviewPassCode,
 					link: formValue.interviewIdk,
 					slots: this.getInterviewPayloadSlots(formValue, this.selectedDates),
 				})
@@ -264,7 +263,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					time: new Date(yearMonthDay(formValue.date) + ' ' + hoursMinutesSeconds(formValue.time)),
 					timezone: formValue.timeZone,
 					// TODO: change this to what backend built
-					online_meetings: [{ link: formValue.interviewId || '' }],
+					online_meetings: [{ link: formValue.interviewId || '', passcode: formValue.interviewPassCode || '' }],
 					evaluation_form: formValue.evaluationForms,
 					address: formValue.addressDetails,
 				},
@@ -291,7 +290,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 							timezone: formValue.timeZone,
 							// TODO: change this to what backend built
-							online_meetings: [{ link: formValue.interviewId }],
+							online_meetings: [{ link: formValue.interviewId, passcode: formValue.interviewPassCode }],
 							evaluation_form: formValue.evaluationForms,
 							address: formValue.addressDetails,
 						});
