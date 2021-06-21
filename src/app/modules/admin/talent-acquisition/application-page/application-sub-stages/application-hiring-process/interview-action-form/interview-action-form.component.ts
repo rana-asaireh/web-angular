@@ -122,6 +122,24 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				this.loadInterviewers().subscribe(data => {
 					this.interviewersDropdown.options = populateDropDownItems(data.docs);
 				});
+				// add the controls that are not in the form
+				if (!this.interviewForm.get('date') && !this.interviewForm.get('time')) {
+					this.interviewTimeTypeClicked({
+						srcElement: {
+							value: INTERVIEW_TIME_TYPE.FIXED,
+						},
+					});
+				}
+				if (!this.interviewForm.get('interviewId') && !this.interviewForm.get('interviewPassCode')) {
+					this.interviewForm.addControl(
+						this.interviewId.key,
+						this.inputsGeneratorService.generateFormControl(this.interviewId),
+					);
+					this.interviewForm.addControl(
+						this.interviewPassCode.key,
+						this.inputsGeneratorService.generateFormControl(this.interviewPassCode),
+					);
+				}
 				this.interviewForm.get('interviewTimeType')?.setValue(INTERVIEW_TIME_TYPE.FIXED);
 				this.interviewForm.get('interviewChannel')?.setValue(INTERVIEW_CHANNEL.ONLINE);
 			}
