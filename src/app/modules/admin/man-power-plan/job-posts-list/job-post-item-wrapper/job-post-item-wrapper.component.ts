@@ -13,6 +13,7 @@ import { EditJobPostEvent } from '@shared/models/job-post-item.model';
 import { JobPost, Status } from '@shared/models/job-post-item.model';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'hyr-job-post-item-wrapper',
@@ -87,6 +88,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		private translate: TranslateService,
 		private ref: ChangeDetectorRef,
 		private currentUserService: CurrentUserService,
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {
@@ -354,7 +356,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	}
 
 	addBudgetedVacancies(): void {
-		this.addBudgetedVacanciesClicked.emit();
+		this.router.navigate(['admin/man-power-plan/add-vacancy']);
 	}
 
 	jobPostUpdated(): void {
