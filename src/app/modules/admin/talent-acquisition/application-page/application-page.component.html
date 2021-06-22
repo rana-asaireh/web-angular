@@ -22,8 +22,9 @@
 		</div>
 		<hyr-applicant-actions-list
 			[applicantData]="application"
+			[jobDetails]="jobPost"
 			(applicationRated)="loadApplication()"
-			*ngIf="isAdmin"
+			*ngIf="isAdmin && jobPost"
 		></hyr-applicant-actions-list>
 	</div>
 	<div class="row">

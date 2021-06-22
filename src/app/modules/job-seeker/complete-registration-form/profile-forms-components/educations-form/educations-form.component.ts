@@ -83,6 +83,8 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 			this.educationForms.controls.forEach((_, index: number) => {
 				setTimeout(() => {
 					this.educationFormGroup(index).controls.educational_qualification.patchValue([]);
+					// this.educationalQualification.options =
+					this.getEducationQualificationsList('', changes.selectedHighestEducation?.currentValue.id);
 				});
 			});
 		}
@@ -173,7 +175,7 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 			});
 	}
 
-	getEducationQualificationsList(searchQuery: any = ''): void {
+	getEducationQualificationsList(searchQuery: any = '', order: number = -1): void {
 		this.educationLevelsService
 			.getEducationLevelsList(
 				{
@@ -183,7 +185,14 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 			)
 			.subscribe((data: any) => {
-				this.fillDropDownOptions(data.docs, 'educationalQualification');
+				let educationsLessThanHighestEducation = data.docs;
+				if (order !== -1) {
+					educationsLessThanHighestEducation = data.docs.filter((education: any) => {
+						return (education && education.order) <= order;
+					});
+				}
+
+				this.fillDropDownOptions(educationsLessThanHighestEducation, 'educationalQualification');
 			});
 	}
 

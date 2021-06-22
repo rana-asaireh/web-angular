@@ -54,7 +54,6 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		shortlist: () => this.moveToShortList(),
 		reject: () => this.rejectCandidate(),
 		shareToHiringManager: () => this.shareToHiringManager(),
-		removeFromFolder: () => this.removeFromFolder(),
 	};
 	folderList: any = {};
 	candidateRating!: Rating[];
