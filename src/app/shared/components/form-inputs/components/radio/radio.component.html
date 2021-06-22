@@ -1,4 +1,4 @@
-<div [formGroup]="form" class="d-flex" [ngClass]="input?.config?.vertical ? 'flex-column' : 'flex-row'">
+<div [formGroup]="form" class="d-flex" [ngClass]="input.config?.classes">
 	<div *ngFor="let radio of input?.config?.values; index as i">
 		<input
 			type="radio"

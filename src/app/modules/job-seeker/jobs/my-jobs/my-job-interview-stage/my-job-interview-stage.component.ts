@@ -67,13 +67,13 @@ export class MyJobInterviewStageComponent implements OnInit {
 						value: false,
 						label: '',
 						config: {
+							classes: 'flex-column',
 							values: this.slots.map((slot: Slot) => {
 								return {
 									value: slot._id,
 									label: this.formatSlotTime(slot.time, slot.duration, slot.timezone),
 								};
 							}),
-							vertical: true,
 						},
 						validation: { required: true },
 					});
