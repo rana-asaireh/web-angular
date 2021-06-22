@@ -1,31 +1,34 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
+import { OrgStructure } from '@shared/models/org-structure';
+import { Admin, AdminsList } from '@shared/models/admin.model';
+import { ScaleLevel } from '@shared/models/salary-scale';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { JobPostListService } from '../../job-post-list.service';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { OrgStructureService } from '../../../../org-structure/service/org-structure.service';
+import { OrgStructureUnitsService } from '../../../../org-structure/org-structure-units/services/org-structure-units.service';
+import { SalaryScaleService } from '../../../../offer-settings/salary-scale/service/salary-scale.service';
+import { TranslateService } from '@ngx-translate/core';
+import { combineLatest } from 'rxjs';
 import { JOB_POST_ITEM_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { JobPost, UnitApprover } from '@shared/models/job-post.model';
-import { Admin, AdminsList } from '@shared/models/admin.model';
-import { OrgStructure } from '@shared/models/org-structure';
-import { ToastService } from '@shared/services/toast/toast.service';
-import { OrgStructureService } from '../../../org-structure/service/org-structure.service';
-import { JobPostListService } from '../job-post-list.service';
-import { JobPostSubmitService } from './job-post-submit.service';
-import { combineLatest } from 'rxjs';
-import { OrgStructureUnitsService } from '../../../org-structure/org-structure-units/services/org-structure-units.service';
-import { TranslateService } from '@ngx-translate/core';
-import { SalaryScaleService } from '../../../offer-settings/salary-scale/service/salary-scale.service';
-import { ScaleLevel } from '@shared/models/salary-scale';
+import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
+import { ActivatedRoute, ParamMap } from '@angular/router';
+import { Location } from '@angular/common';
+import { JobPostSubmitService } from '../job-post-submit.service';
 
 @Component({
-	selector: 'hyr-job-post-submit',
-	templateUrl: './job-post-submit.component.html',
-	styleUrls: ['./job-post-submit.component.scss'],
+	selector: 'hyr-job-submit',
+	templateUrl: './job-submit.component.html',
+	styleUrls: ['./job-submit.component.scss'],
 })
-export class JobPostSubmitComponent implements OnInit {
+export class JobSubmitComponent implements OnInit {
 	@Input() id = '';
 	@Input() formInitialValue: any = null;
 	@Input() isEdit = false;
-	@Input() requestJob = false;
 	@Output() fullDetailsOpened: EventEmitter<any> = new EventEmitter();
+	requestJob = false;
 	isFullDetails = false;
 	form: FormGroup = new FormGroup({});
 	orgStructureList: OrgStructure[] = [];
@@ -45,9 +48,17 @@ export class JobPostSubmitComponent implements OnInit {
 		private orgStructureUnitsService: OrgStructureUnitsService,
 		private salaryScaleService: SalaryScaleService,
 		private translateService: TranslateService,
+		private activatedRoute: ActivatedRoute,
+		private location: Location,
 	) {}
 
 	ngOnInit(): void {
+		this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
+			this.id = params.get('id') as string;
+			this.activatedRoute.queryParams.subscribe(queryStrings => {
+				this.requestJob = queryStrings.requestJob;
+			});
+		});
 		this.loadData();
 	}
 
@@ -76,6 +87,7 @@ export class JobPostSubmitComponent implements OnInit {
 
 	closeModal(): void {
 		this.form.markAllAsTouched();
+		scrollToFirstInvalidControl();
 		if (this.form.valid) {
 			if (!this.startAndExpiryDatesValid()) {
 				this.toastService.show(this.translateService.instant('man_power_plan.start_expiry_dates_validation'), {
@@ -227,7 +239,7 @@ export class JobPostSubmitComponent implements OnInit {
 			)
 			.subscribe(
 				() => {
-					this.toastService.show(this.translateService.instant('man_power_plan.update_successful'), {
+					this.toastService.show(this.translateService.instant('man_power_plan.updated_successfully'), {
 						classname: 'bg-success text-light',
 						delay: TOAST_DEFAULT_DELAY,
 					});
@@ -246,9 +258,9 @@ export class JobPostSubmitComponent implements OnInit {
 	}
 
 	seeFullDetails(): void {
+		this.isFullDetails = true;
 		this.salaryScaleLevels = this.salaryScaleLevelsCopy;
 		// here we need to save the data already entered and bring it up on the full form\
-		this.isFullDetails = true;
 		this.fullDetailsOpened.emit(true);
 	}
 
@@ -268,5 +280,9 @@ export class JobPostSubmitComponent implements OnInit {
 				resolve({});
 			}
 		});
+	}
+
+	goBack(): void {
+		this.location.back();
 	}
 }

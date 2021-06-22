@@ -1,5 +1,5 @@
 <div class="fs-16">
-	<div class="page-head fs-16">
+	<div class="page-head py-3 fs-16">
 		{{ 'man_power_plan.add_nominee_optional' | translate }}
 	</div>
 	<div class="p-3">
@@ -44,7 +44,7 @@
 			<hyr-button
 				type="button"
 				classes="btn-primary my-2"
-				label="man_power_plan.add_more"
+				[label]="nominatedCandidatesFormArray.length ? 'man_power_plan.add_more' : 'man_power_plan.add'"
 				(clicked)="addNewNominateCandidateForm()"
 			>
 			</hyr-button>
