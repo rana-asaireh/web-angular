@@ -83,7 +83,6 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 			this.educationForms.controls.forEach((_, index: number) => {
 				setTimeout(() => {
 					this.educationFormGroup(index).controls.educational_qualification.patchValue([]);
-					// this.educationalQualification.options =
 					this.getEducationQualificationsList('', changes.selectedHighestEducation?.currentValue.id);
 				});
 			});
