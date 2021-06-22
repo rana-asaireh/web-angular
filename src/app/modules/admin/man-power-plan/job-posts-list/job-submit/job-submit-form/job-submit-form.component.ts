@@ -310,7 +310,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					classes: 'col-md-6',
 					key: 'yearsOfExperienceFrom',
 					placeHolder: 'years_of_experience_from',
-					validation: { required: true, min: 1 },
+					validation: { required: true },
 				},
 				{
 					classes: 'col-md-6 mt-2 mt-md-0',
