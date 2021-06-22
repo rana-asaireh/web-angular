@@ -61,17 +61,19 @@
 						{{ interview.details.address }}
 					</span>
 				</div>
-				<div class="d-flex" *ngIf="interview.details.type === interviewChannel.ONLINE">
-					<div class="col-lg-4">{{ 'talent_acquisition.interview_link' | translate }}:</div>
-					<a [href]="interview.details.online_meetings[0].link" target="_blank">
-						{{ interview.details.online_meetings[0].link }}
-					</a>
-				</div>
-				<div class="d-flex" *ngIf="interview.details.type === interviewChannel.ONLINE">
-					<div class="col-lg-4">{{ 'talent_acquisition.interview_passcode' | translate }}:</div>
-					<span>
-						{{ interview.details.online_meetings[0].passcode }}
-					</span>
+				<div *ngIf="interview.details.type === interviewChannel.ONLINE">
+					<div class="d-flex">
+						<div class="col-lg-4">{{ 'talent_acquisition.interview_link' | translate }}:</div>
+						<a [href]="interview.details.online_meetings[0].link" target="_blank">
+							{{ interview.details.online_meetings[0].link }}
+						</a>
+					</div>
+					<div class="d-flex">
+						<div class="col-lg-4">{{ 'talent_acquisition.interview_passcode' | translate }}:</div>
+						<span>
+							{{ interview.details.online_meetings[0].passcode }}
+						</span>
+					</div>
 				</div>
 			</div>
 		</div>

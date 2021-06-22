@@ -300,12 +300,11 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	}
 
 	getInterviewTimeString(interview?: InterviewGETModel): string {
-		const sortedSlots = interview?.slots.sort(
-			(slot1, slot2) => new Date(slot1.time).getTime() - new Date(slot2.time).getTime(),
-		);
 		return (
-			(sortedSlots &&
-				sortedSlots
+			(interview &&
+				interview.slots &&
+				interview?.slots
+					.sort((slot1, slot2) => new Date(slot1.time).getTime() - new Date(slot2.time).getTime())
 					.map(slot => {
 						return formatDate(
 							slot.time,
