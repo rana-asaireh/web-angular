@@ -1,3 +1,4 @@
+import { ElasticResponse } from '@shared/models/elastic.model';
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -56,30 +57,12 @@ export class TalentAcquisitionService {
 	 * get applicants list
 	 * @return Observable
 	 */
-	getApplicantsList(
-		jobId: string,
-		stage: string = '',
-		page: number = 1,
-		otherParam?: string,
-	): Observable<Applicants> {
-		let stageQuery = '';
-		let otherQuery = '';
-		if (stage) {
-			stageQuery = `&stage=${stage}`;
-		}
-		if (otherParam) {
-			otherQuery = `&${otherParam}`;
-		}
-
-		return this.http
-			.get(
-				`${apiPaths.admin.talentAcquisition.applicantsList}?job_post=${jobId}&page=${page}${stageQuery}${otherQuery}`,
-			)
-			.pipe(
-				map((data: any) => {
-					return data as Applicants;
-				}),
-			);
+	getApplicantsList(params = {}): Observable<ElasticResponse> {
+		return this.http.get(apiPaths.admin.talentAcquisition.applicantsList, { params }).pipe(
+			map((data: any) => {
+				return data as ElasticResponse;
+			}),
+		);
 	}
 
 	/**

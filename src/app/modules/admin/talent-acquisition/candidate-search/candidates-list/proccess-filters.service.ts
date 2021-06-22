@@ -1,5 +1,7 @@
+import { scrollTo } from '@shared/utilities/scroll-to';
 import { Injectable } from '@angular/core';
-import { FilterValueSchema } from '@shared/models/filterAccordionSection.model';
+import { AggregationBucket, Aggregations, Hit } from '@shared/models/elastic.model';
+import { Filters, FilterValueSchema } from '@shared/models/filterAccordionSection.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -34,5 +36,45 @@ export class ProccessFiltersService {
 			}
 		}
 		return null;
+	}
+
+	parseResponse(params: { data: any; page: number }): any {
+		const { data, page } = params;
+		const applicantsList = data?.hits?.hits?.map((item: Hit) => {
+			return {
+				...item._source,
+				_id: item._id,
+			};
+		});
+		const responseData = {
+			docs: applicantsList?.length ? applicantsList : [],
+			page: page || 1,
+			limit: 10,
+			// TODO: convert limit to dynamic
+			totalPages: (data?.hits?.total?.value || 10) / 10,
+			totalDocs: data?.hits?.total?.value,
+		};
+		const filters: Filters = {};
+		if (data?.aggregations) {
+			Object.keys(data?.aggregations).forEach(key => {
+				const item: Aggregations = data.aggregations[key];
+
+				filters[key] = item.buckets.map((bucket: AggregationBucket) => {
+					return {
+						_id: bucket.key,
+						count: bucket.doc_count,
+						value: {
+							_id: bucket.key,
+							job_seeker: bucket.value?.buckets[0]?.key,
+						},
+					};
+				});
+			});
+		}
+		scrollTo();
+		return {
+			responseData,
+			filters,
+		};
 	}
 }

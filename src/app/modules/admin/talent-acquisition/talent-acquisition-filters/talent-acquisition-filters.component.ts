@@ -15,6 +15,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 	@Input() hideSearchBar = false;
 	@Output() filter: EventEmitter<any> = new EventEmitter();
+	@Output() searchReset: EventEmitter<any> = new EventEmitter();
 	@Input() filters: Filters | null = null;
 	formGroup: FormGroup = new FormGroup({});
 	filterSections: FilterAccordionSection[] = [];
@@ -29,11 +30,6 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 	ngOnInit(): void {
 		this.websiteSettingsService.getWebsiteSettings().subscribe(webSiteSettings => {
 			this.webSiteSettings = webSiteSettings;
-			if (this.filters) {
-				this.fillFilterSections();
-			} else {
-				this.setupDefaultFiltersData();
-			}
 		});
 	}
 
