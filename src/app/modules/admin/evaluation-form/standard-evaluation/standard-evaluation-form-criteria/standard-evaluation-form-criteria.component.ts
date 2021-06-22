@@ -36,11 +36,11 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 			config: {
 				classes: 'container-radio xlg mx-0',
 				values: [
-					{ value: EVALUATION_FORM_VALUES.EXCELLENT, label: '' },
-					{ value: EVALUATION_FORM_VALUES.VERY_GOOD, label: '' },
-					{ value: EVALUATION_FORM_VALUES.GOOD, label: '' },
-					{ value: EVALUATION_FORM_VALUES.FAIR, label: '' },
-					{ value: EVALUATION_FORM_VALUES.POOR, label: '' },
+					{ value: EVALUATION_FORM_VALUES.EXCELLENT, label: '', classes: 'container-radio xlg' },
+					{ value: EVALUATION_FORM_VALUES.VERY_GOOD, label: '', classes: 'container-radio xlg' },
+					{ value: EVALUATION_FORM_VALUES.GOOD, label: '', classes: 'container-radio xlg' },
+					{ value: EVALUATION_FORM_VALUES.FAIR, label: '', classes: 'container-radio xlg' },
+					{ value: EVALUATION_FORM_VALUES.POOR, label: '', classes: 'container-radio xlg' },
 				],
 			},
 			validation: { required: true },
