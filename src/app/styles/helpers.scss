@@ -149,6 +149,12 @@ ngb-pagination {
 	}
 }
 
+@media (max-width: 768px) {
+	.mw-sm-100 {
+		min-width: 100%;
+	}
+}
+
 .folder {
 	height: 40px;
 	width: 65px;
