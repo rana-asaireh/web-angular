@@ -173,7 +173,6 @@ export class StagesComponent implements OnInit {
 		this.talentAcquisitionService.getApplicantsList({ ...this.searchQuery }).subscribe((data: any) => {
 			const response = this.proccessFilterService.parseResponse({ data, page });
 			this.filters = response.filters;
-
 			this.applicantsList = response.responseData;
 			this.setPagination(this.pagination?.page, data?.hits?.total?.value, data?.hits?.hits?.length);
 		});

@@ -38,12 +38,13 @@ export class ProccessFiltersService {
 		return null;
 	}
 
-	parseResponse(params: { data: any; page: number }): any {
-		const { data, page } = params;
+	parseResponse(params: { data: any; page: number; customFields?: {} }): any {
+		const { data, page, customFields } = params;
 		const applicantsList = data?.hits?.hits?.map((item: Hit) => {
 			return {
 				...item._source,
 				_id: item._id,
+				...customFields,
 			};
 		});
 		const responseData = {
@@ -59,7 +60,7 @@ export class ProccessFiltersService {
 			Object.keys(data?.aggregations).forEach(key => {
 				const item: Aggregations = data.aggregations[key];
 
-				filters[key] = item.buckets.map((bucket: AggregationBucket) => {
+				filters[key] = item.buckets?.map((bucket: AggregationBucket) => {
 					return {
 						_id: bucket.key,
 						count: bucket.doc_count,
