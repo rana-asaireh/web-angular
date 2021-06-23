@@ -190,6 +190,7 @@ export class StagesComponent implements OnInit {
 				);
 
 				this.closeModal();
+				this.getApplicantsList(this.jobId, this.activeStage._id);
 			});
 		}
 	}

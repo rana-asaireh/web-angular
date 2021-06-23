@@ -28,6 +28,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 	@Input() filesUploaded!: { profilePictureUploaded: boolean; cvUploaded: boolean };
 	@Input() isAgency = true;
 	@Input() formValue: any;
+	@Input() certificates: Certificate[] = [];
 	schemas: InputBase<string>[] = [
 		new TextBox({
 			key: 'first_name',
@@ -205,7 +206,6 @@ export class UploadCvSubmitFormComponent implements OnInit {
 		}),
 	];
 	selectedCountry = '';
-	certificates: Certificate[] = [];
 
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
@@ -390,8 +390,10 @@ export class UploadCvSubmitFormComponent implements OnInit {
 		modal.componentInstance.sectionData = { value: this.certificates };
 		modal.result.then(
 			certificates => {
-				this.certificates = certificates;
-				this.form.value.certificates = this.certificates;
+				this.certificates.splice(0, this.certificates.length);
+				(certificates as Array<any>).forEach(certificate => {
+					this.certificates.push(certificate);
+				});
 			},
 			() => {},
 		);
