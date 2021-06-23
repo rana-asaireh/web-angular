@@ -6,10 +6,10 @@ import { Filters, FilterValueSchema } from '@shared/models/filterAccordionSectio
 @Injectable({
 	providedIn: 'root',
 })
-export class ProccessFiltersService {
+export class ProcessFiltersService {
 	constructor() {}
 
-	proccess(schema: FilterValueSchema[]): any {
+	process(schema: FilterValueSchema[]): any {
 		const params = {};
 		schema.forEach((item: FilterValueSchema) => {
 			const value = this.setupFilterValue(item.control, item.single, item.limit);
@@ -40,13 +40,16 @@ export class ProccessFiltersService {
 
 	parseResponse(params: { data: any; page: number; customFields?: {} }): any {
 		const { data, page, customFields } = params;
+		// flatten elastic response
 		const applicantsList = data?.hits?.hits?.map((item: Hit) => {
 			return {
 				...item._source,
 				_id: item._id,
+				// append custom fields to response
 				...customFields,
 			};
 		});
+		// mimic paginated response from elastic response
 		const responseData = {
 			docs: applicantsList?.length ? applicantsList : [],
 			page: page || 1,
@@ -57,9 +60,9 @@ export class ProccessFiltersService {
 		};
 		const filters: Filters = {};
 		if (data?.aggregations) {
+			// prepare filters aggregations
 			Object.keys(data?.aggregations).forEach(key => {
 				const item: Aggregations = data.aggregations[key];
-
 				filters[key] = item.buckets?.map((bucket: AggregationBucket) => {
 					return {
 						_id: bucket.key,
@@ -72,9 +75,12 @@ export class ProccessFiltersService {
 				});
 			});
 		}
+		// scroll to top on filters response
 		scrollTo();
 		return {
+			// paginated response
 			responseData,
+			// aggregation filters data
 			filters,
 		};
 	}

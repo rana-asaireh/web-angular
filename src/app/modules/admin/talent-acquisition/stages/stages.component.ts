@@ -15,7 +15,7 @@ import { APPLICATION_STAGES } from '@shared/constants';
 import { Stage } from '@shared/models/stages.model';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { Filters } from '@shared/models/filterAccordionSection.model';
-import { ProccessFiltersService } from '../candidate-search/candidates-list/proccess-filters.service';
+import { ProcessFiltersService } from '../candidate-search/candidates-list/process-filters.service';
 @Component({
 	selector: 'hyr-stages',
 	templateUrl: './stages.component.html',
@@ -29,7 +29,7 @@ export class StagesComponent implements OnInit {
 		private toastService: ToastService,
 		private translateService: TranslateService,
 		public modalService: NgbModal,
-		private proccessFilterService: ProccessFiltersService,
+		private processFilterService: ProcessFiltersService,
 		private permissionsService: PermissionsService,
 	) {}
 
@@ -171,7 +171,7 @@ export class StagesComponent implements OnInit {
 		}
 
 		this.talentAcquisitionService.getApplicantsList({ ...this.searchQuery }).subscribe((data: any) => {
-			const response = this.proccessFilterService.parseResponse({ data, page });
+			const response = this.processFilterService.parseResponse({ data, page });
 			this.filters = response.filters;
 			this.applicantsList = response.responseData;
 			this.setPagination(this.pagination?.page, data?.hits?.total?.value, data?.hits?.hits?.length);
@@ -413,7 +413,7 @@ export class StagesComponent implements OnInit {
 				single: true,
 			},
 		];
-		const params = this.proccessFilterService.proccess(filterSchema);
+		const params = this.processFilterService.process(filterSchema);
 		this.getApplicantsList(this.jobId, this.activeStage._id, 1, params);
 	}
 

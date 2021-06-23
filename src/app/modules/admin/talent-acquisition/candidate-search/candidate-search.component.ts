@@ -8,7 +8,7 @@ import { Observable, Subject } from 'rxjs';
 import { debounceTime, map, switchMap } from 'rxjs/operators';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { CandidateSearchService } from './services/candidate-search.service';
-import { ProccessFiltersService } from './candidates-list/proccess-filters.service';
+import { ProcessFiltersService } from './candidates-list/process-filters.service';
 
 @Component({
 	selector: 'hyr-candidate-search',
@@ -28,7 +28,7 @@ export class CandidateSearchComponent implements OnInit {
 	constructor(
 		protected candidateSearchService: CandidateSearchService,
 		public talentAcquisitionService: TalentAcquisitionService,
-		private proccessFilterService: ProccessFiltersService,
+		private processFilterService: ProcessFiltersService,
 	) {}
 
 	ngOnInit(): void {
@@ -44,7 +44,7 @@ export class CandidateSearchComponent implements OnInit {
 		this.searchQuery.page = this.pagination?.page;
 		return this.candidateSearchService.get(this.searchQuery).pipe(
 			map((data: ElasticResponse) => {
-				const response = this.proccessFilterService.parseResponse({
+				const response = this.processFilterService.parseResponse({
 					data,
 					page: this.pagination.page,
 					customFields: this.customParams,

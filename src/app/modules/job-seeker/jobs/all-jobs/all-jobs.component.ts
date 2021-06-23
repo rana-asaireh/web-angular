@@ -7,7 +7,7 @@ import { Pagination } from '@shared/models/pagination.model';
 import { JobPosts } from '@shared/models/job-post.model';
 import { FilterAccordionSection } from '@shared/models/filterAccordionSection.model';
 import { Observable } from 'rxjs';
-import { ProccessFiltersService } from 'src/app/modules/admin/talent-acquisition/candidate-search/candidates-list/proccess-filters.service';
+import { ProcessFiltersService } from 'src/app/modules/admin/talent-acquisition/candidate-search/candidates-list/process-filters.service';
 import { FormGroup } from '@angular/forms';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -23,7 +23,7 @@ export class AllJobsComponent implements OnInit {
 		private translate: TranslateService,
 		private changeRef: ChangeDetectorRef,
 		private filterService: FiltersSchemaService,
-		private proccessFilterService: ProccessFiltersService,
+		private processFilterService: ProcessFiltersService,
 		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
@@ -165,7 +165,7 @@ export class AllJobsComponent implements OnInit {
 			page,
 		};
 		this.jobSeekerJobsService.getPublicJobsList(this.params).subscribe((data: any) => {
-			const response = this.proccessFilterService.parseResponse({ data, page });
+			const response = this.processFilterService.parseResponse({ data, page });
 			this.filters = response.filters;
 			this.jobPosts = response.responseData;
 			this.setPagination(this.pagination?.page, data?.hits?.total?.value, data?.hits?.hits?.length);
@@ -249,7 +249,7 @@ export class AllJobsComponent implements OnInit {
 				limit: formGroupValue?.expected_monthly_salary?.toEqualsMax,
 			},
 		];
-		this.params = this.proccessFilterService.proccess(filterSchema);
+		this.params = this.processFilterService.process(filterSchema);
 		this.params = {
 			...this.params,
 			activity_status: 'published',
