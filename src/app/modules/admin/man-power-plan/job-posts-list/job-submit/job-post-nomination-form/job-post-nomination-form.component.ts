@@ -75,7 +75,7 @@ export class JobPostNominationFormComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnInit(): void {
-		this.initNominatedCandidatesFormArray();
+		this.form.addControl('nominated_candidates', this.nominatedCandidatesFormArray);
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -84,10 +84,6 @@ export class JobPostNominationFormComponent implements OnInit, OnChanges {
 				this.addNewNominateCandidateForm(nominatedCandidateFormValue);
 			});
 		}
-	}
-
-	initNominatedCandidatesFormArray(): void {
-		this.form.addControl('nominated_candidates', this.nominatedCandidatesFormArray);
 	}
 
 	addNewNominateCandidateForm(formValue?: any): void {
@@ -120,14 +116,5 @@ export class JobPostNominationFormComponent implements OnInit, OnChanges {
 
 	fileRemoved(formIndex: number): void {
 		this.cvsUploaded[formIndex] = false;
-	}
-
-	getCandidateInformation(nominatedCandidateFormGroup: FormGroup): any {
-		if (!this.formInitialValue || !nominatedCandidateFormGroup.value.email) {
-			return null;
-		}
-		return (this.formInitialValue.nominated_candidates as any[]).find(
-			nominatedCandidate => nominatedCandidate.email === nominatedCandidateFormGroup.value.email,
-		);
 	}
 }

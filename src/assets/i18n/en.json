@@ -864,7 +864,8 @@
 		"email_already_exists": "email already exists",
 		"characters_count": "Number of characters should be less than 256",
 		"no_spaces_only": "Spaces only not allowed",
-		"please_confirm_your_account": "Please confirm your account from email already sent"
+		"please_confirm_your_account": "Please confirm your account from email already sent",
+		"email_unique_validation": "Email should be unique"
 	},
 	"jobs": {},
 	"candidates": {},
