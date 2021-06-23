@@ -4,6 +4,7 @@
 	[formGroup]="formGroup"
 	[sections]="filterSections"
 	[hideSearchBar]="hideSearchBar"
+	(searchReset)="searchReset.emit()"
 	(formSubmitted)="filterFormSubmitted($event)"
 	(filterChanged)="filterChanged($event)"
 	(subSectionSearchChanged)="subSectionSearchChanged($event)"

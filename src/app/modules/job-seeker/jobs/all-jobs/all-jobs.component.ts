@@ -5,10 +5,9 @@ import { TranslateService } from '@ngx-translate/core';
 import { getPaginationInitials } from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
 import { JobPosts } from '@shared/models/job-post.model';
-import { FilterAccordionSection, Filters } from '@shared/models/filterAccordionSection.model';
+import { FilterAccordionSection } from '@shared/models/filterAccordionSection.model';
 import { Observable } from 'rxjs';
-import { ProccessFiltersService } from 'src/app/modules/admin/talent-acquisition/candidate-search/candidates-list/proccess-filters.service';
-import { Hit, Aggregations, AggregationBucket } from '@shared/models/elastic.model';
+import { ProcessFiltersService } from 'src/app/modules/admin/talent-acquisition/candidate-search/candidates-list/process-filters.service';
 import { FormGroup } from '@angular/forms';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -24,7 +23,7 @@ export class AllJobsComponent implements OnInit {
 		private translate: TranslateService,
 		private changeRef: ChangeDetectorRef,
 		private filterService: FiltersSchemaService,
-		private proccessFilterService: ProccessFiltersService,
+		private processFilterService: ProcessFiltersService,
 		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
@@ -166,49 +165,14 @@ export class AllJobsComponent implements OnInit {
 			page,
 		};
 		this.jobSeekerJobsService.getPublicJobsList(this.params).subscribe((data: any) => {
-			this.jobPosts = data;
-			this.setPagination(page, data.totalDocs, data.limit);
-			const jobPosts = data?.hits?.hits?.map((item: Hit) => {
-				return {
-					...item._source,
-					_id: item._id,
-				};
-			});
-			this.jobPosts = {
-				docs: jobPosts?.length ? jobPosts : [],
-				page: page || 1,
-				limit: 10,
-				// TODO: convert limit to dynamic
-				totalPages: (data?.hits?.total?.value || 10) / 10,
-				totalDocs: data?.hits?.total?.value,
-			};
-			const filters: Filters = {};
-			if (data?.aggregations) {
-				Object.keys(data?.aggregations).forEach(key => {
-					const item: Aggregations = data.aggregations[key];
-					if (item.buckets?.length) {
-						filters[key] = item.buckets?.map((bucket: AggregationBucket) => {
-							return {
-								_id: bucket.key,
-								count: bucket.doc_count,
-								job_post: bucket.value?.buckets[0]?.key,
-								value: {
-									_id: bucket.key,
-									job_post: bucket.value?.buckets[0]?.key,
-								},
-							};
-						});
-					} else {
-						filters[key] = item;
-					}
-				});
-			}
-
-			this.filters = filters;
+			const response = this.processFilterService.parseResponse({ data, page });
+			this.filters = response.filters;
+			this.jobPosts = response.responseData;
+			this.setPagination(this.pagination?.page, data?.hits?.total?.value, data?.hits?.hits?.length);
 			this.fillFilterSections();
-			this.setPagination(this.pagination?.page, data?.hits?.total?.value, 10);
 		});
 	}
+
 	fillFilterSections(): void {
 		if (this.filters) {
 			// make a copy of teh previous selected filters
@@ -285,7 +249,7 @@ export class AllJobsComponent implements OnInit {
 				limit: formGroupValue?.expected_monthly_salary?.toEqualsMax,
 			},
 		];
-		this.params = this.proccessFilterService.proccess(filterSchema);
+		this.params = this.processFilterService.process(filterSchema);
 		this.params = {
 			...this.params,
 			activity_status: 'published',
