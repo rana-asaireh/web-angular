@@ -155,7 +155,8 @@
 			"departments": "Departments",
 			"job_types": "Job Types",
 			"add": "Add",
-			"universities_cities_linked_with_country_deleted": "Universities and cities linked with this country will be deleted automatically"
+			"universities_cities_linked_with_country_deleted": "Universities and cities linked with this country will be deleted automatically",
+			"cities_linked_with_country_deleted": "Cities linked with this country will be deleted automatically"
 		},
 		"upload_not_done": "File upload is not done yet",
 		"roles.list.header_text": "Roles list",
