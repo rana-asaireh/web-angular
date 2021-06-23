@@ -14,6 +14,7 @@ import { TextArea } from '@shared/components/form-inputs/components/textarea/tex
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { Applicant } from '@shared/models/applicant';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-offer-details-form',
@@ -27,6 +28,7 @@ export class OfferDetailsFormComponent implements OnInit {
 		private talentAcquisitionService: TalentAcquisitionService,
 		private fb: FormBuilder,
 		private websiteSettingsService: WebsiteSettingsService,
+		private translateService: TranslateService,
 	) {}
 	@Output() offerShared = new EventEmitter<any>();
 	@Output() formSubmitted = new EventEmitter<any>();
@@ -70,6 +72,7 @@ export class OfferDetailsFormComponent implements OnInit {
 	offerLettersList!: OfferLetter[];
 	salaryChanged: Subject<string> = new Subject<string>();
 	defaultCurrency = '';
+	noBenefits = false;
 
 	ngOnInit(): void {
 		this.initializeForm();
@@ -135,22 +138,48 @@ export class OfferDetailsFormComponent implements OnInit {
 	calculateBenefits(event: any): void {
 		this.applicationDetailService.calculateBenefits(event.control.value, this.applicationId).subscribe(data => {
 			let benefitsList = '';
+			let totalBenefitsValue = 0;
+
+			if (!data.length) {
+				this.noBenefits = true;
+			}
+
 			data.forEach((benefit: any) => {
+				if (benefit.value) {
+					totalBenefitsValue += benefit.value;
+				}
+
 				benefitsList += `<br/><div><span class="salary-benefit">${
 					benefit?.name
-				}</span> <span class="salary-benefit"> ${benefit.value ? parseFloat(benefit?.value).toFixed(2) : ''}  ${
-					benefit.sub_benefits && benefit.sub_benefits ? '%' : ''
-				} ${benefit.value && !benefit.sub_benefits ? this.defaultCurrency : ''}</span></div>`;
+				}</span> <span class="salary-benefit"> ${
+					benefit.value
+						? parseFloat(benefit?.value).toFixed(2) +
+						  ' ' +
+						  this.defaultCurrency +
+						  '<span class="benefit-percentage">  (' +
+						  benefit.percentage +
+						  ')  </span>'
+						: ''
+				}
+                    ${benefit.value && !benefit.sub_benefits ? this.defaultCurrency : ''}</span></div>`;
 
 				if (benefit.sub_benefits && benefit.sub_benefits.length) {
 					benefit.sub_benefits.forEach((info: any) => {
 						benefitsList += `<div>
-                        <span class="salary-benefit">${info.name}</span>  <span class="salary-benefit">${parseFloat(
-							info?.value,
-						).toFixed(2)}%</span></div>`;
+                        <span class="sub-salary-benefit">${
+							info.name
+						}</span>  <span class="sub-salary-benefit">${parseFloat(info?.value).toFixed(2)} ${
+							this.defaultCurrency
+						} <span class="benefit-percentage">(${info?.percentage})<span></span></div>`;
 					});
 				}
 			});
+
+			if (totalBenefitsValue) {
+				benefitsList += `<hr/><div><span class="salary-benefit"> ${this.translateService.instant(
+					'settings.offer_settings.total_benefits_value',
+				)}: ${parseFloat(String(totalBenefitsValue)).toFixed(2)}</span></div>`;
+			}
 
 			this.formGroup.controls.benefitsInput.patchValue(benefitsList);
 		});
@@ -274,22 +303,43 @@ export class OfferDetailsFormComponent implements OnInit {
 
 	generateBenefitsStyles(data: any): void {
 		data.forEach((item: any) => {
-			item.style.minWidth = '230px';
+			item.style.minWidth = '250px';
 			item.style.display = 'inline-block';
 			item.style.fontWeight = 'bold';
+		});
+	}
+
+	generateSubBenefitsStyles(data: any): void {
+		data.forEach((item: any) => {
+			item.style.fontSize = '14px';
+			item.style.fontWeight = 'normal';
+			item.style.minWidth = '250px';
+			item.style.display = 'inline-block';
+			item.style.marginLeft = '6px';
+		});
+	}
+
+	generateBenefitsPercentageStyles(data: any): void {
+		data.forEach((item: any) => {
+			item.style.fontSize = '13px';
+			item.style.fontWeight = 'normal';
 		});
 	}
 
 	onSubmit(): void {
 		// generate pdf style
 		this.generateBenefitsStyles(document.querySelectorAll<HTMLElement>('.salary-benefit'));
+		this.generateSubBenefitsStyles(document.querySelectorAll<HTMLElement>('.sub-salary-benefit'));
+		this.generateBenefitsPercentageStyles(document.querySelectorAll<HTMLElement>('.benefit-percentage'));
 
 		this.formSubmitted.emit({
 			offer_letter: this.formGroup.value.offerLetters,
 			salary_scale_units: this.formGroup.value.salaryScaleLevels.map((item: any) => {
 				return item.name;
 			}),
-			offer_letter_content: this.editorContent + this.benefitsEditor.nativeElement.innerHTML,
+			offer_letter_content:
+				`<div style="margin-top: 60px;"> ${this.editorContent} </div>` +
+				this.benefitsEditor.nativeElement.innerHTML,
 			salary_to_be_offered: this.formGroup.controls.salaryToBeOffer.value,
 		});
 	}
