@@ -54,7 +54,6 @@ export class UserDetailComponent implements OnInit {
 		type: 'phone-input',
 		label: 'others.input.label.mobile',
 		value: '',
-		validation: { required: true },
 	});
 
 	roles: InputBase<string> = new Dropdown({

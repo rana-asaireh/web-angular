@@ -37,12 +37,22 @@ export class FormTopSectionComponent implements OnInit, OnChanges {
 			},
 		}),
 		new TextBox({
+			key: 'very_good',
+			label: '',
+			placeholder: 'settings.evaluation_form.very_good',
+			config: {
+				isReadOnly: true,
+				addonLabel: '80%',
+				hideTopLabel: true,
+			},
+		}),
+		new TextBox({
 			key: 'good',
 			label: ' ',
 			placeholder: 'settings.evaluation_form.good',
 			config: {
 				isReadOnly: true,
-				addonLabel: '75%',
+				addonLabel: '60%',
 				hideTopLabel: true,
 			},
 		}),
@@ -52,7 +62,7 @@ export class FormTopSectionComponent implements OnInit, OnChanges {
 			placeholder: 'settings.evaluation_form.fair',
 			config: {
 				isReadOnly: true,
-				addonLabel: '50%',
+				addonLabel: '40%',
 				hideTopLabel: true,
 			},
 		}),
@@ -62,7 +72,7 @@ export class FormTopSectionComponent implements OnInit, OnChanges {
 			placeholder: 'settings.evaluation_form.poor',
 			config: {
 				isReadOnly: true,
-				addonLabel: '25%',
+				addonLabel: '20%',
 				hideTopLabel: true,
 			},
 		}),

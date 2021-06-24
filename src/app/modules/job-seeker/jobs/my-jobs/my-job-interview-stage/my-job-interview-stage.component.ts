@@ -60,20 +60,22 @@ export class MyJobInterviewStageComponent implements OnInit {
 			if (this.interview) {
 				this.interviewEndTime = new Date(this.interview.details.time);
 				this.interviewEndTime.setMinutes(this.interviewEndTime.getMinutes() + this.interview.details.duration);
-				this.slots = this.interview.slots;
+				this.slots = this.interview.slots.sort(
+					(slot1, slot2) => new Date(slot1.time).getTime() - new Date(slot2.time).getTime(),
+				);
 				if (this.interview.type === INTERVIEW_TIME_TYPE.CALENDER) {
 					this.slotsRadio = new Radio({
 						key: 'slotsRadio',
 						value: false,
 						label: '',
 						config: {
+							classes: 'flex-column',
 							values: this.slots.map((slot: Slot) => {
 								return {
 									value: slot._id,
 									label: this.formatSlotTime(slot.time, slot.duration, slot.timezone),
 								};
 							}),
-							vertical: true,
 						},
 						validation: { required: true },
 					});
