@@ -67,6 +67,7 @@ export class CompleteRegistrationFormComponent implements OnInit {
 			}
 		}
 
+		this.formGroup.markAsUntouched();
 		this.getFormValues();
 	}
 
@@ -89,7 +90,11 @@ export class CompleteRegistrationFormComponent implements OnInit {
 			)
 			.subscribe(() => {
 				const userData = this.currentUserService.getUserData();
-				userData.user.complete_step = userData.user.complete_step + 1;
+
+				// increase the current complete step if its not activated already
+				if (this.activeStep >= userData.user.complete_step) {
+					userData.user.complete_step = userData.user.complete_step + 1;
+				}
 
 				if (this.activeStep + 1 !== this.numberOfSteps) {
 					this.activateStep({ index: ++this.activeStep });

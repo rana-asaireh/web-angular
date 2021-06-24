@@ -39,7 +39,7 @@ export interface CandidateData {
 	date_of_birth: string;
 	nationality: string;
 	highest_education: string;
-	certificates: Certificate[];
+	certificates?: Certificate[];
 	current_country_of_residence: string;
 	current_city_of_residence: string;
 	years_of_experience: number;

@@ -310,7 +310,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					classes: 'col-md-6',
 					key: 'yearsOfExperienceFrom',
 					placeHolder: 'years_of_experience_from',
-					validation: { required: true, min: 1 },
+					validation: { required: true },
 				},
 				{
 					classes: 'col-md-6 mt-2 mt-md-0',
@@ -369,8 +369,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			groupLabel: 'joining_date',
 			groupClasses: 'col-md-3 mb-3',
 			children: [
-				{ classes: 'col-md-6', key: 'joiningDate', placeHolder: 'joining_date' },
-				{ classes: 'col-md-6 d-flex align-items-center', key: 'immediately' },
+				{ classes: 'col-md-7', key: 'joiningDate', placeHolder: 'joining_date' },
+				{ classes: 'col-md-5 p-0', key: 'immediately' },
 			],
 			disabled: false,
 		},
@@ -868,6 +868,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				] = this.inputsGenerator.generateFormControl(schema);
 			});
 			const levelsFormControlsGroup = this.fb.group(formGroup);
+			levelsFormControlsGroup.disable();
 			this.form.addControl('orgStructureLevelApprovers', levelsFormControlsGroup);
 		}
 	}
@@ -901,6 +902,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				] = this.inputsGenerator.generateFormControl(schema);
 			});
 			const levelsFormControlsGroup = this.fb.group(formGroup);
+			levelsFormControlsGroup.disable();
 			this.form.addControl('orgStructureLevelHiringManagers', levelsFormControlsGroup);
 		}
 	}
@@ -934,6 +936,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				?.get(this.jobPostSubmitService.getLevelControlName('orgStructureLevelHiringManagers', level))
 				?.setValue((selectedUnit?.hiring_managers as Array<User>)?.map((approver: any) => approver._id));
 			// this.filterHiringMgrOptions(selectedUnit, level);
+
+			this.orgStructureLevelControlLevelApprover
+				?.get(this.jobPostSubmitService.getLevelControlName('orgStructureLevelApprovers', level))
+				?.enable();
+
+			this.orgStructureLevelHiringManagers
+				?.get(this.jobPostSubmitService.getLevelControlName('orgStructureLevelHiringManagers', level))
+				?.enable();
 
 			if (this.selectedOrgStructure) {
 				// for the next level, only show units that selectedUnit is its parent
@@ -982,47 +992,23 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					),
 				);
 				control?.reset();
+				this.resetAndDisableLevelApproversAndHiringManagers(this.selectedOrgStructure.levels[i]);
 			}
 		});
+		this.resetAndDisableLevelApproversAndHiringManagers(level);
+	}
 
-		const approverSchema = this.orgStructureLevelApproverSchemas.find(approverSchemaItem => {
-			return (
-				approverSchemaItem.key ===
-				this.jobPostSubmitService.getLevelControlName('orgStructureLevelApprovers', level)
-			);
-		});
-		if (approverSchema) {
-			approverSchema.options?.splice(
-				0,
-				approverSchema.options.length,
-				...(this.adminList?.docs.map((admin, adminIndex) => {
-					return {
-						id: adminIndex,
-						key: admin._id,
-						value: this.fullNamePipe.transform(admin as any),
-					};
-				}) || []),
-			);
-		}
-		const hiringMgrSchema = this.orgStructureLevelHiringManagersSchemas.find(hiringMgrSchemaItem => {
-			return (
-				hiringMgrSchemaItem.key ===
-				this.jobPostSubmitService.getLevelControlName('orgStructureLevelHiringManagers', level)
-			);
-		});
-		if (hiringMgrSchema) {
-			hiringMgrSchema.options.splice(
-				0,
-				hiringMgrSchema.options.length,
-				...(this.adminList?.docs.map((admin, adminIndex) => {
-					return {
-						id: adminIndex,
-						key: admin._id,
-						value: this.fullNamePipe.transform(admin as any),
-					};
-				}) || []),
-			);
-		}
+	resetAndDisableLevelApproversAndHiringManagers(level: Level): void {
+		const levelApprovers = this.orgStructureLevelControlLevelApprover?.get(
+			this.jobPostSubmitService.getLevelControlName('orgStructureLevelApprovers', level),
+		);
+		const levelHiringManagers = this.orgStructureLevelHiringManagers?.get(
+			this.jobPostSubmitService.getLevelControlName('orgStructureLevelHiringManagers', level),
+		);
+		levelApprovers?.reset();
+		levelApprovers?.disable();
+		levelHiringManagers?.reset();
+		levelHiringManagers?.disable();
 	}
 
 	filterApproverOptions(unit: Unit, level: Level): void {
