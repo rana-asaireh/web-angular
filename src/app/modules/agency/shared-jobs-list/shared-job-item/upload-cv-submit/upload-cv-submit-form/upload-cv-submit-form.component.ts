@@ -390,10 +390,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 		modal.componentInstance.sectionData = { value: this.certificates };
 		modal.result.then(
 			certificates => {
-				this.certificates.splice(0, this.certificates.length);
-				(certificates as Array<any>).forEach(certificate => {
-					this.certificates.push(certificate);
-				});
+				this.certificates.splice(0, this.certificates.length, ...certificates);
 			},
 			() => {},
 		);
