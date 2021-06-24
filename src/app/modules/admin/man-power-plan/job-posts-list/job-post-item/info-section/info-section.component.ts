@@ -5,7 +5,7 @@ import { JOB_POST_ITEM_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { EditJobPostEvent, JobPost } from '@shared/models/job-post-item.model';
 import { Router } from '@angular/router';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ReasonForRejectionComponent } from '../../reason-for-rejection/reason-for-rejection.component';
 import { FormGroup } from '@angular/forms';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -13,6 +13,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { formatDate } from '@angular/common';
+import { ShareToAgencyModalComponent } from '../../../../../agency/share-to-agency-modal/share-to-agency-modal.component';
+import { AgencyService } from '../../../../../agency/services/agency.service';
 
 @Component({
 	selector: 'hyr-info-section',
@@ -35,6 +37,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	currency = '';
 	expiryDateForm: FormGroup = new FormGroup({});
 	expiryDate!: Datepicker;
+	shareToAgencyModalReference: NgbModalRef | null = null;
 
 	constructor(
 		private jobPostListService: JobPostListService,
@@ -43,6 +46,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		private modalService: NgbModal,
 		private translate: TranslateService,
 		private inputsGenerator: InputsGeneratorService,
+		private agencyService: AgencyService,
 	) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -67,9 +71,10 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 
 	formatRecruiterStr(): void {
 		const fullNamePipe = new FullNamePipe();
-        const arr = this?.jobPost?.basic_details?.recruiters?.map((rec: any) => {
-			return fullNamePipe.transform(rec as any);
-        }) || [];
+		const arr =
+			this?.jobPost?.basic_details?.recruiters?.map((rec: any) => {
+				return fullNamePipe.transform(rec as any);
+			}) || [];
 		this.recruiterStr = arr.join(', ');
 	}
 
@@ -121,6 +126,8 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	performAction(action: { key: string }): void {
 		if (action.key === JOB_POST_ITEM_ACTIONS.DETAILS) {
 			this.showDetails();
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.SHARE_TO_AGENCY) {
+			this.shareToAgency();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.REQUEST_JOB) {
 			this.editJobPostItem.emit({
 				jobPost: this.jobPost,
@@ -133,6 +140,21 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		} else {
 			this.openConfirmation(action);
 		}
+	}
+
+	shareToAgency(): void {
+		this.shareToAgencyModalReference = this.modalService.open(ShareToAgencyModalComponent, { centered: true });
+
+		this.shareToAgencyModalReference.result
+			.then((data: any) => {
+				this.agencyService.shareJobToAgency(this.jobPost._id, data.agencies).subscribe(() => {
+					this.toastService.show(this.translate.instant('agency.job_shared_successfully'), {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+				});
+			})
+			.catch(() => {});
 	}
 
 	openExpiryDateModal(action: any): void {
