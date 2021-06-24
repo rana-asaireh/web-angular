@@ -1,4 +1,4 @@
-import { ElasticResponse, Hit, Aggregations, AggregationBucket } from '@shared/models/elastic.model';
+import { ElasticResponse } from '@shared/models/elastic.model';
 import { Component, OnInit } from '@angular/core';
 import { getPaginationInitials } from '@shared/constants';
 import { JobSeekers } from '@shared/models/applicant';
@@ -8,6 +8,7 @@ import { Observable, Subject } from 'rxjs';
 import { debounceTime, map, switchMap } from 'rxjs/operators';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { CandidateSearchService } from './services/candidate-search.service';
+import { ProcessFiltersService } from './candidates-list/process-filters.service';
 
 @Component({
 	selector: 'hyr-candidate-search',
@@ -27,6 +28,7 @@ export class CandidateSearchComponent implements OnInit {
 	constructor(
 		protected candidateSearchService: CandidateSearchService,
 		public talentAcquisitionService: TalentAcquisitionService,
+		private processFilterService: ProcessFiltersService,
 	) {}
 
 	ngOnInit(): void {
@@ -41,43 +43,15 @@ export class CandidateSearchComponent implements OnInit {
 	loadCandidates(): Observable<any> {
 		this.searchQuery.page = this.pagination?.page;
 		return this.candidateSearchService.get(this.searchQuery).pipe(
-			map((result: ElasticResponse) => {
-				// TODO: extract parsing elasticsearch responses to a separate service
-				const jobSeekers = result?.hits?.hits?.map((item: Hit) => {
-					return {
-						...item._source,
-						_id: item._id,
-						...this.customParams,
-					};
+			map((data: ElasticResponse) => {
+				const response = this.processFilterService.parseResponse({
+					data,
+					page: this.pagination.page,
+					customFields: this.customParams,
 				});
-				this.candidates = {
-					docs: jobSeekers?.length ? jobSeekers : [],
-					page: this.pagination?.page || 1,
-					limit: 10,
-					// TODO: convert limit to dynamic
-					totalPages: (result?.hits?.total?.value || 10) / 10,
-					totalDocs: result?.hits?.total?.value,
-				};
-				const filters: Filters = {};
-				if (result?.aggregations) {
-					Object.keys(result?.aggregations).forEach(key => {
-						const item: Aggregations = result.aggregations[key];
-
-						filters[key] = item.buckets.map((bucket: AggregationBucket) => {
-							return {
-								_id: bucket.key,
-								count: bucket.doc_count,
-								value: {
-									_id: bucket.key,
-									job_seeker: bucket.value?.buckets[0]?.key,
-								},
-							};
-						});
-					});
-				}
-
-				this.filters = filters;
-				this.setPagination(this.pagination?.page, result?.hits?.total?.value, result?.hits?.hits?.length);
+				this.candidates = response.responseData;
+				this.filters = response.filters;
+				this.setPagination(this.pagination?.page, data?.hits?.total?.value, data?.hits?.hits?.length);
 			}),
 		);
 	}

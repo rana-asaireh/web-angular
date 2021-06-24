@@ -2,28 +2,36 @@
 	<div class="col-md-5">
 		<h6>{{ 'job_seeker.interview_call' | translate }}</h6>
 		<ul class="list-unstyled fs-14">
-			<li class="my-1" *ngIf="interview.type === interviewTimeType.FIXED">
+			<li class="mb-1" *ngIf="interview.type === interviewTimeType.FIXED">
 				{{ 'job_seeker.interview_date' | translate }}: {{ interview.details.time | date: 'd MMM, y' }}
 			</li>
-			<li class="my-1" *ngIf="interview.type === interviewTimeType.FIXED">
+			<li class="mb-1" *ngIf="interview.type === interviewTimeType.FIXED">
 				{{ 'job_seeker.interview_time' | translate }}: {{ interview.details.time | date: 'h:mm a' }} -
 				{{ interviewEndTime | date: 'h:mm a' }} ({{ interview.details.timezone }})
 			</li>
-			<li class="my-1">
-				{{ 'talent_acquisition.type' | translate }}:
-				<span *ngIf="interview.details.type === interviewChannel.ONLINE">
-					{{ 'job_seeker.online_video_interview' | translate }}
-				</span>
-				<span *ngIf="interview.details.type === interviewChannel.FACE_TO_FACE">
-					{{ 'talent_acquisition.interview_channel.face_to_face_interview' | translate }}
-				</span>
-				<div class="mb-2" *ngIf="interview.details.type === interviewChannel.ONLINE">
-					{{ 'talent_acquisition.interview_link' | translate }}:
-					<a [href]="interview.details.online_meetings[0].link" target="_blank">
-						{{ interview.details.online_meetings[0].link }}
-					</a>
+			<li class="mb-1">
+				<div class="mb-1">
+					{{ 'talent_acquisition.type' | translate }}:
+					<span *ngIf="interview.details.type === interviewChannel.ONLINE">
+						{{ 'job_seeker.online_video_interview' | translate }}
+					</span>
+					<span *ngIf="interview.details.type === interviewChannel.FACE_TO_FACE">
+						{{ 'talent_acquisition.interview_channel.face_to_face_interview' | translate }}
+					</span>
 				</div>
-				<div class="mb-2" *ngIf="interview.details.type === interviewChannel.FACE_TO_FACE">
+				<div *ngIf="interview.details.type === interviewChannel.ONLINE">
+					<div class="mb-1">
+						{{ 'talent_acquisition.interview_link' | translate }}:
+						<a [href]="interview.details.online_meetings[0].link" target="_blank">
+							{{ interview.details.online_meetings[0].link }}
+						</a>
+					</div>
+					<div class="mb-1">
+						{{ 'talent_acquisition.interview_passcode' | translate }}:
+						{{ interview.details.online_meetings[0].passcode }}
+					</div>
+				</div>
+				<div class="mb-1" *ngIf="interview.details.type === interviewChannel.FACE_TO_FACE">
 					{{ 'talent_acquisition.interview_venue' | translate }}: {{ interview.details.address }}
 				</div>
 			</li>

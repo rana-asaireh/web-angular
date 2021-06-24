@@ -1,34 +1,14 @@
 import { ChangeDetectorRef, Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
-import { AbstractControl, FormBuilder, FormControl, FormGroup, ValidationErrors } from '@angular/forms';
-import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
-import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
-import { InputBase } from '@shared/components/form-inputs/input-base';
-import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Level, OrgStructure, Unit } from '@shared/models/org-structure';
-import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { AdminsList } from '@shared/models/admin.model';
-import { Radio } from '@shared/components/form-inputs/components/radio/radio';
-import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
-import { JobPostField } from '@shared/models/job-post.model';
-import { BenefitsService } from 'src/app/modules/admin/dropdown-values/benifts/benefits.service';
-import { CountriesAndCitiesService } from 'src/app/modules/admin/dropdown-values/countries-and-cities/countries-and-cities.service';
-import { ExperienceLevelsService } from 'src/app/modules/admin/dropdown-values/experience-levels/experience-levels.service';
-import { FunctionalAreasService } from 'src/app/modules/admin/dropdown-values/functional-area/functional-areas.service';
-import { GendersService } from 'src/app/modules/admin/dropdown-values/genders/genders.service';
-import { LanguagesService } from 'src/app/modules/admin/dropdown-values/languages/languages.service';
-import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.service';
-import { MaritalStatusesService } from 'src/app/modules/admin/dropdown-values/marital-status/marital-statuses.service';
-import { SectorsService } from 'src/app/modules/admin/dropdown-values/sectors/sectors.service';
-import { SkillsService } from 'src/app/modules/admin/dropdown-values/skills/skills.service';
-import { VisaStatusesService } from 'src/app/modules/admin/dropdown-values/visa-status/visa-statuses.service';
-import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
-import { apiPaths } from '@shared/api-paths';
-import { JobPostSubmitService } from '../job-post-submit/job-post-submit.service';
-import { Role, User } from '@shared/models/user.model';
-import { JobPostFieldService } from './job-post-field/job-post-field.service';
-import { CitiesList, CountriesList } from '@shared/models/countries-and-cities.model';
 import { ScaleLevel } from '@shared/models/salary-scale';
-import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { AbstractControl, FormBuilder, FormControl, FormGroup, ValidationErrors } from '@angular/forms';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
+import { Radio } from '@shared/components/form-inputs/components/radio/radio';
+import { JobPostField } from '@shared/models/job-post.model';
+import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { SectorsList } from '@shared/models/sectors.model';
 import { FunctionalAreasList } from '@shared/models/functional-areas.model';
 import { List } from '@shared/models/dropdown-values.model';
@@ -38,13 +18,34 @@ import { LanguagesList } from '@shared/models/languages.model';
 import { VisaStatusesList } from '@shared/models/visa-status.model';
 import { GendersList } from '@shared/models/genders.model';
 import { MaritalStatusesList } from '@shared/models/marital.model';
+import { CitiesList, CountriesList } from '@shared/models/countries-and-cities.model';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { FullNamePipe } from '@shared/pipes/full-name.pipe';
+import { CountriesAndCitiesService } from '../../../../dropdown-values/countries-and-cities/countries-and-cities.service';
+import { SectorsService } from '../../../../dropdown-values/sectors/sectors.service';
+import { FunctionalAreasService } from '../../../../dropdown-values/functional-area/functional-areas.service';
+import { ExperienceLevelsService } from '../../../../dropdown-values/experience-levels/experience-levels.service';
+import { SkillsService } from '../../../../dropdown-values/skills/skills.service';
+import { LanguagesService } from '../../../../dropdown-values/languages/languages.service';
+import { VisaStatusesService } from '../../../../dropdown-values/visa-status/visa-statuses.service';
+import { GendersService } from '../../../../dropdown-values/genders/genders.service';
+import { MaritalStatusesService } from '../../../../dropdown-values/marital-status/marital-statuses.service';
+import { BenefitsService } from '../../../../dropdown-values/benifts/benefits.service';
+import { ListService } from '../../../../dropdown-values/list/list.service';
+import { Role, User } from '@shared/models/user.model';
+import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
+import { apiPaths } from '@shared/api-paths';
 import { isScrolledNearEndBy } from '@shared/utilities/dropdown-scroll';
+import { JobPostSubmitService } from '../job-post-submit.service';
+import { JobPostFieldService } from '../job-post-field/job-post-field.service';
+
 @Component({
-	selector: 'hyr-job-post-submit-form',
-	templateUrl: './job-post-submit-form.component.html',
-	styleUrls: ['./job-post-submit-form.component.scss'],
+	selector: 'hyr-job-submit-form',
+	templateUrl: './job-submit-form.component.html',
+	styleUrls: ['./job-submit-form.component.scss'],
 })
-export class JobPostSubmitFormComponent implements OnInit, OnChanges {
+export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() isFullDetails = false;
 	@Input() formInitialValue: any = null;
 	@Input() orgStructureList: OrgStructure[] = [];
@@ -57,15 +58,27 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		key: 'title',
 		label: 'man_power_plan.job_title',
 		validation: { required: true },
+		config: {
+			inputClasses: 'mb-3',
+			labelSize: 'fs-15',
+		},
 	});
 	orgStructure: InputBase<string> = new Dropdown({
 		key: 'orgStructure',
 		label: 'man_power_plan.org_structure',
 		validation: { required: true },
+		config: {
+			inputClasses: 'mb-3',
+			labelSize: 'fs-15',
+		},
 	});
 	approvers: InputBase<string> = new Dropdown({
 		key: 'approvers',
 		label: '',
+		config: {
+			inputClasses: 'mb-3',
+			labelSize: 'fs-15',
+		},
 	});
 	recruiters: InputBase<string> = new Dropdown({
 		key: 'recruiters',
@@ -73,6 +86,8 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		config: {
 			hideTopLabel: true,
 			multiple: true,
+			inputClasses: 'mb-3',
+			labelSize: 'fs-15',
 		},
 	});
 	numberOfVacancies: InputBase<number> = new TextBox({
@@ -80,16 +95,19 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		type: 'number',
 		label: 'man_power_plan.number_of_vacancies',
 		validation: { required: true },
-		config: {},
+		config: {
+			inputClasses: 'mb-3',
+			labelSize: 'fs-15',
+		},
 	});
 	budgeted: InputBase<string | boolean> = new Radio({
 		key: 'budgeted',
 		value: false,
-		label: 'man_power_plan.budgeted.',
+		label: '',
 		config: {
 			values: [
-				{ value: true, label: 'yes' },
-				{ value: false, label: 'no' },
+				{ value: true, label: 'man_power_plan.budgeted' },
+				{ value: false, label: 'man_power_plan.not_budgeted' },
 			],
 		},
 		validation: { required: true },
@@ -103,7 +121,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		{
 			key: 'jobType',
 			label: 'job_type',
-			classes: 'col-3 mt-3',
+			classes: 'col-md-3 mb-3',
 			options: [],
 			dropDownSearch: (event: any, field: JobPostField) => {
 				field.lastRequestedPage = 0;
@@ -128,7 +146,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		{
 			key: 'jobStartDate',
 			label: 'job_start_date',
-			classes: 'col-3 mt-3',
+			classes: 'col-md-3 mb-3',
 			validation: {
 				required: true,
 				custom: {
@@ -146,7 +164,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		{
 			key: 'jobExpiryDate',
 			label: 'job_expiry_date',
-			classes: 'col-3 mt-3',
+			classes: 'col-md-3 mb-3',
 			validation: {
 				required: true,
 			},
@@ -154,7 +172,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		{
 			key: 'countryOfTheJob',
 			label: 'country_of_the_job',
-			classes: 'col-3 mt-3',
+			classes: 'col-md-3 mb-3',
 			options: [],
 			dropDownSearch: (event: any, field: JobPostField) => {
 				field.lastRequestedPage = 0;
@@ -186,7 +204,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		{
 			key: 'cityOfTheJob',
 			label: 'city_of_the_job',
-			classes: 'col-3 mt-3',
+			classes: 'col-md-3 mb-3',
 			dropDownSearch: (event: any, field: JobPostField) => {
 				field.lastRequestedPage = 0;
 				this.loadCountryCities(1, false, event.data.term);
@@ -213,7 +231,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		{
 			key: 'sector',
 			label: 'sector',
-			classes: 'col-3 mt-3',
+			classes: 'col-md-3 mb-3',
 			options: [],
 			dropDownSearch: (event: any, field: JobPostField) => {
 				field.lastRequestedPage = 0;
@@ -235,7 +253,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		{
 			key: 'functionalArea',
 			label: 'functional_area',
-			classes: 'col-3 mt-3',
+			classes: 'col-md-3 mb-3',
 			dropDownSearch: (event: any, field: JobPostField) => {
 				field.lastRequestedPage = 0;
 				this.loadFunctionalArea(1, false, event.data.term);
@@ -261,7 +279,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		{
 			key: 'minimumEducation',
 			label: 'minimum_education',
-			classes: 'col-3 mt-3',
+			classes: 'col-md-3 mb-3',
 			options: [],
 			dropDownSearch: (event: any, field: JobPostField) => {
 				field.lastRequestedPage = 0;
@@ -286,16 +304,16 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			groupLabel: 'years_of_experience',
-			groupClasses: 'col-3 mt-3',
+			groupClasses: 'col-md-3 mb-3',
 			children: [
 				{
-					classes: 'col-6',
+					classes: 'col-md-6',
 					key: 'yearsOfExperienceFrom',
 					placeHolder: 'years_of_experience_from',
 					validation: { required: true, min: 1 },
 				},
 				{
-					classes: 'col-6',
+					classes: 'col-md-6 mt-2 mt-md-0',
 					key: 'yearsOfExperienceTo',
 					placeHolder: 'years_of_experience_to',
 					validation: { required: true, min: 1 },
@@ -304,7 +322,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			validation: { required: true },
 		},
 		{
-			classes: 'col-3 mt-3',
+			classes: 'col-md-3 mb-3',
 			key: 'experienceLevel',
 			label: 'experience_level',
 			options: [],
@@ -331,16 +349,16 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			groupLabel: 'expected_monthly_salary',
-			groupClasses: 'col-3 mt-3',
+			groupClasses: 'col-md-3 mb-3',
 			children: [
 				{
-					classes: 'col-6',
+					classes: 'col-md-6',
 					key: 'expectedMonthlySalaryFrom',
 					placeHolder: 'expected_monthly_salary_from',
 					validation: { required: true, min: 1 },
 				},
 				{
-					classes: 'col-6',
+					classes: 'col-md-6 mt-2 mt-md-0',
 					key: 'expectedMonthlySalaryTo',
 					placeHolder: 'expected_monthly_salary_to',
 					validation: { required: true, min: 1 },
@@ -349,15 +367,15 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		},
 		{
 			groupLabel: 'joining_date',
-			groupClasses: 'col-3 mt-3',
+			groupClasses: 'col-md-3 mb-3',
 			children: [
-				{ classes: 'col-6', key: 'joiningDate', placeHolder: 'joining_date' },
-				{ classes: 'col-6 d-flex align-items-center', key: 'immediately' },
+				{ classes: 'col-md-6', key: 'joiningDate', placeHolder: 'joining_date' },
+				{ classes: 'col-md-6 d-flex align-items-center', key: 'immediately' },
 			],
 			disabled: false,
 		},
 		{
-			classes: 'col-12 mt-3',
+			classes: 'col-md-6 mb-3',
 			key: 'skills',
 			label: 'skills',
 			// its important to define options here so the field take it when you edit on it
@@ -384,7 +402,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 		},
 
 		{
-			classes: 'col-6 mt-3',
+			classes: 'col-md-6 mb-3',
 			key: 'languagesKnown',
 			label: 'languages_known',
 			// its important to define options here so the field take it when you edit on it
@@ -410,7 +428,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			lastScroll: 0,
 		},
 		{
-			classes: 'col-3 mt-3',
+			classes: 'col-md-3 mb-3',
 			key: 'visaStatus',
 			label: 'visa_status',
 			// its important to define options here so the field take it when you edit on it
@@ -433,7 +451,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			lastScroll: 0,
 		},
 		{
-			classes: 'col-3 mt-3',
+			classes: 'col-md-3 mb-3',
 			key: 'nationalities',
 			label: 'nationalities',
 			// its important to define options here so the field take it when you edit on it
@@ -464,15 +482,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			lastScroll: 0,
 		},
 		{
-			classes: 'col-3 mt-3',
-			key: 'drivingLicense',
-			label: 'driving_license',
-			configs: {
-				hideTopLabel: true,
-			},
-		},
-		{
-			classes: 'col-3 mt-3',
+			classes: 'col-md-3 mb-3',
 			key: 'country',
 			label: 'country',
 			// its important to define options here so the field take it when you edit on it
@@ -495,7 +505,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			lastScroll: 0,
 		},
 		{
-			classes: 'col-3 mt-3',
+			classes: 'col-md-3 mb-3',
 			key: 'gender',
 			label: 'gender',
 			// its important to define options here so the field take it when you edit on it
@@ -518,7 +528,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			lastScroll: 0,
 		},
 		{
-			classes: 'col-3 mt-3',
+			classes: 'col-md-3 mb-3',
 			key: 'martialStatus',
 			label: 'marital_status',
 			// its important to define options here so the field take it when you edit on it
@@ -544,10 +554,19 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 			lastRequestedPage: 0,
 			lastScroll: 0,
 		},
+		{
+			classes: 'col-md-3',
+			key: 'drivingLicense',
+			label: 'driving_license',
+			configs: {
+				placeHolder: 'man_power_plan.i_have_driving_license',
+				classes: 'd-flex align-content-center mt-4',
+			},
+		},
 	];
 	internalHiringFields: JobPostField[] = [
 		{
-			classes: 'col-12 mt-3',
+			classes: 'col-12 mb-3',
 			key: 'internalHiring',
 			label: '',
 			values: [
@@ -564,7 +583,7 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 	];
 	// visibleToJobseeker radio button
 	visibleToJobseekerField: JobPostField = {
-		classes: 'col-12 mt-3',
+		classes: 'col-12 mb-3',
 		key: 'visibleToJobseeker',
 		label: '',
 		values: [
@@ -583,49 +602,49 @@ export class JobPostSubmitFormComponent implements OnInit, OnChanges {
 	benefitsCheckBoxes: Checkbox[] = [];
 	selectionCriteria: JobPostField[] = [
 		{
-			classes: 'col-3 mt-3',
+			classes: 'col-md-3 mb-3',
 			key: 'criteriaApplicantLocation',
 			configs: {
 				hideTopLabel: true,
 			},
 		},
 		{
-			classes: 'col-3 mt-3',
+			classes: 'col-md-3 mb-3',
 			key: 'criteriaApplicantCity',
 			configs: {
 				hideTopLabel: true,
 			},
 		},
 		{
-			classes: 'col-3 mt-3',
+			classes: 'col-md-3 mb-3',
 			key: 'criteriaYearOfExperience',
 			configs: {
 				hideTopLabel: true,
 			},
 		},
 		{
-			classes: 'col-3 mt-3',
+			classes: 'col-md-3 mb-3',
 			key: 'criteriaApplicantNationality',
 			configs: {
 				hideTopLabel: true,
 			},
 		},
 		{
-			classes: 'col-3 mt-3',
+			classes: 'col-md-3 mb-3',
 			key: 'criteriaExperienceLevel',
 			configs: {
 				hideTopLabel: true,
 			},
 		},
 		{
-			classes: 'col-3 mt-3',
+			classes: 'col-md-3 mb-3',
 			key: 'criteriaGender',
 			configs: {
 				hideTopLabel: true,
 			},
 		},
 		{
-			classes: 'col-3 mt-3',
+			classes: 'col-md-3 mb-3',
 			key: 'criteriaLanguage',
 			configs: {
 				hideTopLabel: true,
