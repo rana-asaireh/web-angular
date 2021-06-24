@@ -1015,6 +1015,8 @@
 		"interviews": "Interviews",
 		"create_successful": "Job created successfully",
 		"start_expiry_dates_validation": "Job start date must be less then job expiry date",
+		"years_of_experience_validation": "Years Of Experience from must be less than Years Of Experience to",
+		"expected_monthly_salary_validation": "Expected Monthly Salary from must be less than Expected Monthly Salary to",
 		"edit_budgeted_vacancy": "Edit Vacancy",
 		"approve_job_post_confirmation": "Are you sure you want to approve this job post?",
 		"publish_job_post_confirmation": "Are you sure you want to publish this job post?",
