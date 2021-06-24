@@ -16,7 +16,7 @@ export class NominatedCandidateItemWrapperComponent implements OnInit {
 	@Output() fileRemoved = new EventEmitter<any>();
 	@Output() emailUpdated = new EventEmitter<any>();
 	showCandidateCard = true;
-	emailUnique = true;
+	isEmailUnique = true;
 
 	constructor() {}
 
@@ -35,11 +35,11 @@ export class NominatedCandidateItemWrapperComponent implements OnInit {
 
 	textBoxUpdated(event: any, schemaKey: string): void {
 		if (schemaKey === 'email') {
-			this.emailUnique =
+			this.isEmailUnique =
 				(this.form.value.nominated_candidates as any[]).filter(
 					candidateValue => candidateValue.email === event.control.value,
 				).length === 1;
-			this.emailUpdated.emit(this.emailUnique);
+			this.emailUpdated.emit(this.isEmailUnique);
 		}
 	}
 }

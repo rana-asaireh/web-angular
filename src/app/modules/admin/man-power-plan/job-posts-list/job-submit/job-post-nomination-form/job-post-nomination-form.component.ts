@@ -15,7 +15,7 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 	styleUrls: ['./job-post-nomination-form.component.scss'],
 })
 export class JobPostNominationFormComponent implements OnInit, OnChanges {
-	@Input() form: FormGroup = new FormGroup({});
+	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() formInitialValue: any;
 	@Input() cvsUploaded!: boolean[];
 	@Input() emailsUnique!: boolean[];
@@ -76,7 +76,7 @@ export class JobPostNominationFormComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnInit(): void {
-		this.form.addControl('nominated_candidates', this.nominatedCandidatesFormArray);
+		this.formGroup.addControl('nominated_candidates', this.nominatedCandidatesFormArray);
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -93,6 +93,7 @@ export class JobPostNominationFormComponent implements OnInit, OnChanges {
 			formGroup.patchValue(formValue);
 		}
 		this.cvsUploaded.push(!!formValue);
+		// no duplicate emails at the beginning, push true
 		this.emailsUnique.push(true);
 		this.nominatedCandidatesFormArray.push(formGroup);
 	}
@@ -122,6 +123,7 @@ export class JobPostNominationFormComponent implements OnInit, OnChanges {
 	}
 
 	emailUpdated(event: boolean, index: number): void {
+		// event indicates whether the value of the email input at this index in the nominatedCandidatesFormArray is duplicate or not
 		this.emailsUnique[index] = event;
 	}
 }

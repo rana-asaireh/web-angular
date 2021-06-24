@@ -15,7 +15,7 @@
 				(fileRemoved)="fileRemoved.emit($event)"
 				(textBoxUpdated)="textBoxUpdated($event, schema.key)"
 			></hyr-form-input>
-			<div *ngIf="schema.key === 'email' && !emailUnique" class="my-1 fs-11 text-danger">
+			<div *ngIf="schema.key === 'email' && !isEmailUnique" class="my-1 fs-11 text-danger">
 				{{ 'validation.email_unique_validation' | translate }}
 			</div>
 		</div>
