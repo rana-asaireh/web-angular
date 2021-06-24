@@ -297,13 +297,17 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		);
 	}
 
-	canShowMoveToNextStageButtons(currentStage: CurrentStage): boolean {
+	canShowMoveToNextStageButton(currentStage: CurrentStage): boolean {
 		if (this.currentUserService.isSuperAdmin()) {
 			return true;
 		}
 		if (currentStage.actions.find(action => action.name === STAGE_ACTIONS.PROFILE_APPROVAL)) {
 			// if in shared stage, show move to next stage button only if the profile is accepted
 			return this.application.shared[1] && this.application.shared[1].accepted;
+		}
+		if (currentStage.actions.find(action => action.name === STAGE_ACTIONS.INTERVIEW)) {
+			const activeInterview = this.interviewsList.find(interview => interview.active);
+			return !!(activeInterview && activeInterview.evaluation.length);
 		}
 		return true;
 	}

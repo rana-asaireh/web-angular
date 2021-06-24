@@ -40,9 +40,14 @@
 
 			<div class="p-4">
 				<div class="d-flex justify-content-end">
-					<div class="d-flex" *ngIf="canShowMoveToNextStageButtons(application.current_stage)">
+					<div class="d-flex">
 						<hyr-button
-							*ngIf="isCurrentUseAJobPostRecruiter() && nextStage && !nextStage.fixed"
+							*ngIf="
+								isCurrentUseAJobPostRecruiter() &&
+								nextStage &&
+								!nextStage.fixed &&
+								canShowMoveToNextStageButton(application.current_stage)
+							"
 							type="button"
 							classes="btn-primary mr-3"
 							[label]="'talent_acquisition.move_to_stage' | translate: { stage: nextStage.name }"

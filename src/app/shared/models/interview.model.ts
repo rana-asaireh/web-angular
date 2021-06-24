@@ -93,6 +93,7 @@ export interface InterviewGETModel {
 	};
 	evaluation: Evaluation[];
 	evaluators: Evaluator[];
+	active: boolean;
 }
 
 export interface InterviewGETModelPaginated extends PaginatedResponse {
