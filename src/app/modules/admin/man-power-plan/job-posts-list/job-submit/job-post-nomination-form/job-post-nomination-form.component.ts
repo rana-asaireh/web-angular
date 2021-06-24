@@ -18,6 +18,7 @@ export class JobPostNominationFormComponent implements OnInit, OnChanges {
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() formInitialValue: any;
 	@Input() cvsUploaded!: boolean[];
+	@Input() emailsUnique!: boolean[];
 	nominatedCandidatesFormArray: FormArray = new FormArray([]);
 	schemas: InputBase<string>[] = [
 		new TextBox({
@@ -92,6 +93,7 @@ export class JobPostNominationFormComponent implements OnInit, OnChanges {
 			formGroup.patchValue(formValue);
 		}
 		this.cvsUploaded.push(!!formValue);
+		this.emailsUnique.push(true);
 		this.nominatedCandidatesFormArray.push(formGroup);
 	}
 
@@ -103,6 +105,7 @@ export class JobPostNominationFormComponent implements OnInit, OnChanges {
 				() => {
 					this.nominatedCandidatesFormArray.removeAt(index);
 					this.cvsUploaded.splice(index, 1);
+					this.emailsUnique.splice(index, 1);
 				},
 				() => {},
 			)
@@ -116,5 +119,9 @@ export class JobPostNominationFormComponent implements OnInit, OnChanges {
 
 	fileRemoved(formIndex: number): void {
 		this.cvsUploaded[formIndex] = false;
+	}
+
+	emailUpdated(event: boolean, index: number): void {
+		this.emailsUnique[index] = event;
 	}
 }

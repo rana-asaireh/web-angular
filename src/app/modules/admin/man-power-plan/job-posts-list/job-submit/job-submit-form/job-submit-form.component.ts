@@ -53,6 +53,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() recruitersList: AdminsList | null = null;
 	@Input() salaryScaleLevels: ScaleLevel[] = [];
 	@Input() nominatedCandidatesCVsUploaded!: boolean[];
+	@Input() nominatedCandidatesEmailsUnique!: boolean[];
 	@Input() form: FormGroup = new FormGroup({});
 	title: InputBase<string> = new TextBox({
 		key: 'title',

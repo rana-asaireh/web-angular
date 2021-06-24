@@ -14,6 +14,7 @@ export class NominatedCandidateItemWrapperComponent implements OnInit {
 	@Input() schemas: InputBase<string>[] = [];
 	@Output() fileUploaded = new EventEmitter<any>();
 	@Output() fileRemoved = new EventEmitter<any>();
+	@Output() emailUpdated = new EventEmitter<any>();
 	showCandidateCard = true;
 	emailUnique = true;
 
@@ -38,6 +39,7 @@ export class NominatedCandidateItemWrapperComponent implements OnInit {
 				(this.form.value.nominated_candidates as any[]).filter(
 					candidateValue => candidateValue.email === event.control.value,
 				).length === 1;
+			this.emailUpdated.emit(this.emailUnique);
 		}
 	}
 }
