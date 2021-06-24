@@ -1,27 +1,20 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { JobPostListService } from '../job-post-list.service';
 import { Pagination } from 'src/app/shared/models/pagination.model';
-import { DROPDOWN_VALUES_SECTION_TYPES, getPaginationInitials } from 'src/app/shared/constants';
+import { getPaginationInitials } from 'src/app/shared/constants';
 import { ToastService } from 'src/app/shared/services/toast/toast.service';
 import { TOAST_DEFAULT_DELAY } from 'src/app/shared/constants';
-import { SectorsService } from '../../../dropdown-values/sectors/sectors.service';
-import { FunctionalAreasService } from '../../../dropdown-values/functional-area/functional-areas.service';
-import { DepartmentsService } from '../../../dropdown-values/departments/departments.service';
-import { combineLatest, Observable, of } from 'rxjs';
-import { SectorsList } from '@shared/models/sectors.model';
-import { FunctionalAreasList } from '@shared/models/functional-areas.model';
-import { JobTypesService } from '../../../dropdown-values/job-types/job-types.service';
-import { UsersService } from '../../../users/services/users.service';
+import { Observable } from 'rxjs';
 import { TranslateService } from '@ngx-translate/core';
-import { List } from '@shared/models/dropdown-values.model';
 import { OrgStructure } from '@shared/models/org-structure';
-import { FullNamePipe } from '@shared/pipes/full-name.pipe';
-import { catchError } from 'rxjs/operators';
 import { FormGroup } from '@angular/forms';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { yearMonthDay } from '@shared/utilities/dates';
-import { Status } from '@shared/models/job-post-item.model';
+import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
+import { ProcessFiltersService } from '../../../talent-acquisition/candidate-search/candidates-list/process-filters.service';
+import { FiltersSchemaService } from 'src/app/modules/job-seeker/jobs/all-jobs/filters-schema.service';
+import { FilterAccordionSection } from '@shared/models/filterAccordionSection.model';
 
 @Component({
 	selector: 'hyr-published-post-wrapper',
@@ -30,46 +23,59 @@ import { Status } from '@shared/models/job-post-item.model';
 })
 export class PublishedPostWrapperComponent implements OnInit {
 	@Input() events: Observable<void> | undefined;
-	@Input() statusList!: Status[];
 	@Input() userOrgStructures: OrgStructure[] = [];
 	jobPostsList: any = {};
 	filterSections: any[] = [];
 	pagination: Pagination = getPaginationInitials();
 	postCount = 0;
 	statuses: any[] = [];
-	form: FormGroup = new FormGroup({});
 	reloadSubscription: any;
-	searchTerm = '';
+	filters = {};
+	formGroup: FormGroup = new FormGroup({});
+	params = [];
 
 	constructor(
 		private jobPostListService: JobPostListService,
 		private toastService: ToastService,
-		private sectorsService: SectorsService,
-		private functionalAreasService: FunctionalAreasService,
-		private departmentsService: DepartmentsService,
-		private jobTypesService: JobTypesService,
-		private usersService: UsersService,
 		private translate: TranslateService,
-		private fullNamePipe: FullNamePipe,
 		private modalService: NgbModal,
+		private jobSeekerJobsService: JobSeekerJobsService,
+		private filterService: FiltersSchemaService,
+		private changeRef: ChangeDetectorRef,
+		private processFilterService: ProcessFiltersService,
 	) {}
 
 	ngOnInit(): void {
 		this.loadPublishedPosts();
-		this.loadFiltersData();
 		if (this.events) {
+			this.filterSections = this.loadFiltersSchema();
 			this.reloadSubscription = this.events?.subscribe(() => this.loadPublishedPosts());
 		}
 	}
 
 	loadPublishedPosts(params = []): void {
-		this.jobPostListService
-			.getJobPosts({ page: this.pagination.page, params: [...params, { name: 'published', value: true }] })
+		this.jobSeekerJobsService
+			.getPublicJobsList({ page: this.pagination.page, ...params, activity_status: 'published' })
 			.subscribe((data: any) => {
-				this.jobPostsList = data;
-				this.postCount = data.totalDocs;
-				this.setPagination(data.page, data.totalDocs, data.limit);
+				const response = this.processFilterService.parseResponse({ data, page: this.pagination.page });
+				this.jobPostsList = response.responseData;
+				this.filters = response.filters;
+				this.postCount = data?.hits?.total?.value;
+				this.fillFilterSections();
+				this.setPagination(this.pagination?.page, data?.hits?.total?.value, data?.hits?.hits?.length);
 			});
+	}
+
+	fillFilterSections(): void {
+		if (this.filters) {
+			// make a copy of teh previous selected filters
+			const preFilters = { ...this.formGroup.value };
+			this.filterSections = this.filterService.getFilterFacets(this.filters, this.filterSections);
+			// give some time for left-side-filter to re-render
+			setTimeout(() => {
+				this.formGroup.patchValue(preFilters);
+			}, 0);
+		}
 	}
 
 	changePage(event: any): void {
@@ -86,281 +92,108 @@ export class PublishedPostWrapperComponent implements OnInit {
 	}
 
 	filterFormSubmitted(event: any): void {
-		const filterFormValue = event.formGroupValue ? event.formGroupValue : event;
-		let filterArray = [] as any;
-		// add name filter
-		filterArray.push({ name: 'title', value: filterFormValue.query ? filterFormValue.query : '' });
-		// add date filter
-		if (filterFormValue.datePublished) {
-			if (filterFormValue.datePublished.dateFrom) {
-				filterArray.push({
-					name: 'published_from',
-					value: filterFormValue.datePublished.dateFrom
-						? yearMonthDay(filterFormValue.datePublished.dateFrom)
-						: undefined,
-				});
-			}
-			if (filterFormValue.datePublished.dateTo) {
-				filterArray.push({
-					name: 'published_to',
-					value: filterFormValue.datePublished.dateTo
-						? yearMonthDay(filterFormValue.datePublished.dateTo)
-						: undefined,
-				});
-			}
-		}
-		if (filterFormValue) {
-			// add selected sections
-			this.addSelectedSection(filterFormValue, filterArray, 'status', 'statuses');
-			this.addSelectedSection(filterFormValue, filterArray, 'sectors', 'sectors');
-			this.addSelectedSection(filterFormValue, filterArray, 'functionalAreas', 'functional_areas');
-			this.addSelectedSection(filterFormValue, filterArray, 'byUsers', 'by_users');
-			this.addSelectedSection(filterFormValue, filterArray, 'jobTypes', 'job_types');
-			this.addSelectedSection(filterFormValue, filterArray, 'orgStructures', 'org_structures');
-			// add selected units
-			const orgStructures = Object.keys(filterFormValue.orgStructures);
-			// now, loop through selected org and add there levels
-			for (const key of orgStructures) {
-				const selectedOrgStructure = this.userOrgStructures.find(orgStructure => {
-					return orgStructure._id === key && filterFormValue.orgStructures[key];
-				});
-				// now we need to loop through the levels
-				if (selectedOrgStructure) {
-					selectedOrgStructure.levels.forEach(level => {
-						this.addSelectedSection(filterFormValue, filterArray, level._id, 'units');
-					});
-				}
-			}
-		}
-		filterArray = filterArray.filter((filter: any) => !filter.value.includes('selectAll'));
-		this.loadPublishedPosts(filterArray);
+		const formGroupValue = event?.formGroupValue || event;
+		const filterSchema = [
+			{
+				name: 'org_structure',
+				control: formGroupValue?.org_structure,
+			},
+			{
+				name: 'availability_status',
+				control: formGroupValue?.status,
+			},
+			{
+				name: 'job_type',
+				control: formGroupValue?.job_type,
+			},
+			{
+				name: 'sector',
+				control: formGroupValue?.sector,
+			},
+			{
+				name: 'functional_area',
+				control: formGroupValue?.functional_area,
+			},
+			{
+				name: 'by_user',
+				control: formGroupValue?.by_user,
+			},
+			{
+				name: 'term',
+				control: formGroupValue?.query,
+				single: true,
+			},
+			{
+				name: 'date_published_from',
+				control: yearMonthDay(formGroupValue?.date_published?.dateFrom),
+				single: true,
+			},
+			{
+				name: 'date_published_to',
+				control: yearMonthDay(formGroupValue?.date_published?.dateTo),
+				single: true,
+			},
+		];
+		this.params = this.processFilterService.process(filterSchema);
+		this.loadPublishedPosts(this.params);
 	}
 
-	addSelectedSection(
-		filterFormValue: any,
-		filtersArray: any[],
-		sectionName: string,
-		backEndFilterName: string,
-	): void {
-		const selectAll = filterFormValue['selectAll' + sectionName];
-		if (!selectAll && filterFormValue[sectionName]) {
-			Object.keys(filterFormValue[sectionName]).forEach(key => {
-				if (filterFormValue[sectionName][key]) {
-					filtersArray.push({ name: backEndFilterName, value: key.replace('published_wrapper_', '') });
-				}
-			});
-		}
-	}
-
-	searchUpdated(event: any): void {
-		if (event.key === 'sectors') {
-			this.loadSectors(event?.event?.control?.value).subscribe((data: any) => {
-				const section = this.getFilterSectionByKey(event.key);
-				section.children = this.getSectionChildren(data);
-				this.searchTerm = event?.event?.control?.value;
-			});
-		} else if (event.key === 'functionalAreas') {
-			this.loadFunctionalArea(event?.event?.control?.value).subscribe((data: any) => {
-				const section = this.getFilterSectionByKey(event.key);
-				section.children = this.getSectionChildren(data);
-				this.searchTerm = event?.event?.control?.value;
-			});
-		} else if (event.key === 'byUsers') {
-			this.loadAdmins(event?.event?.control?.value).subscribe((data: any) => {
-				const section = this.getFilterSectionByKey(event.key);
-				section.children = data.docs.map((item: any) => {
-					return { name: this.fullNamePipe.transform(item), id: item._id };
-				});
-				this.searchTerm = event?.event?.control?.value;
-			});
-		} else if (event.key === 'jobTypes') {
-			this.loadJobTypes(event?.event?.control?.value).subscribe((data: any) => {
-				const section = this.getFilterSectionByKey(event.key);
-				section.children = this.getSectionChildren(data);
-				this.searchTerm = event?.event?.control?.value;
-			});
-		}
-	}
-
-	getFilterSectionByKey(key: string): any {
-		return this.filterSections.find(section => section.key === key);
-	}
-
-	filterChanged({ section, formGroupValue }: any): void {
-		const organizationStructureSectionPosition = this.filterSections.findIndex(
-			sectionObj => sectionObj.key === 'orgStructures',
-		);
-		if (section.key === 'orgStructures') {
-			if (formGroupValue.orgStructures) {
-				const keys = Object.keys(formGroupValue.orgStructures);
-
-				// here we need to loop through levels and if level org structure is not selected, we need to remove that level section
-				this.filterSections = this.filterSections.filter(sectionObject => {
-					// return it if it not a level or if it a level and its ogr is selected
-					return !sectionObject.orgStructureId;
-				});
-
-				// now, loop through selected org and add there levels if they are not added
-				for (const key of keys) {
-					const selectedOrgStructure = this.userOrgStructures.find(orgStructure => {
-						return orgStructure._id === key && formGroupValue.orgStructures[key];
-					});
-					// now we need to loop through the levels and make sure they are exist
-					if (selectedOrgStructure) {
-						selectedOrgStructure.levels.forEach((level, index) => {
-							const existingLevel = this.filterSections.find(sectionObj => sectionObj.key === level._id);
-							if (!existingLevel) {
-								this.filterSections.splice(organizationStructureSectionPosition + 1 + index, 0, {
-									// this causes a bug
-									type: 'accordion',
-									key: level._id,
-									orgStructureId: level.org_structure,
-									title: level.name,
-									hideSearchBar: true,
-									children: level.units.map(unit => {
-										return { name: unit.name, id: 'published_wrapper_' + unit._id };
-									}),
-								});
-							}
-						});
-					}
-				}
-			} else {
-				// remove all levels
-				this.filterSections = this.filterSections.filter(sectionObject => {
-					// return it if it not a level
-					return !sectionObject.orgStructureId;
-				});
-			}
-		}
-
-		this.filterFormSubmitted(formGroupValue);
-	}
-
-	orgStructureSelectionChange(event: any): void {
-		if (!event.id) {
-			return;
-		}
-		const orgStructure = this.getSelectedOrgStructure(event.id);
-		if (orgStructure) {
-			for (const level of orgStructure.levels) {
-				const section = {
-					type: 'accordion',
-					key: level._id,
-					title: level.name,
-					children: [],
-				};
-				for (const unit of level.units) {
-					(section.children as Array<any>).push({ name: unit.name, id: unit._id });
-				}
-				this.filterSections.push(section);
-			}
-		}
-	}
-
-	loadFiltersData(): void {
-		combineLatest([
-			this.loadSectors().pipe(catchError(error => of(error))),
-			this.loadFunctionalArea().pipe(catchError(error => of(error))),
-			this.loadAdmins().pipe(catchError(error => of(error))),
-			this.loadJobTypes().pipe(catchError(error => of(error))),
-		]).subscribe(([sectorsList, functionalAreaList, adminsList, jobTypesList]) => {
-			this.statuses = this.statusList.filter((status: any) => status.name.includes('Published'));
-			this.filterSections = [
-				{
-					type: 'accordion',
-					key: 'sectors',
-					title: this.translate.instant('man_power_plan.sectors'),
-					children: this.getSectionChildren(sectorsList),
-				},
-				{
-					type: 'accordion',
-					key: 'functionalAreas',
-					title: this.translate.instant('man_power_plan.functional_areas'),
-					children: this.getSectionChildren(functionalAreaList),
-				},
-				{
-					type: 'accordion',
-					key: 'byUsers',
-					title: this.translate.instant('man_power_plan.by_users'),
-					children: adminsList?.docs?.map((item: any) => {
-						return { name: this.fullNamePipe.transform(item), id: item._id };
-					}),
-				},
-				{
-					type: 'accordion',
-					key: 'jobTypes',
-					title: this.translate.instant('man_power_plan.job_types'),
-					children: this.getSectionChildren(jobTypesList),
-				},
-				{
-					type: 'accordion',
-					key: 'orgStructures',
-					hideSearchBar: true,
-					title: this.translate.instant('man_power_plan.orgStructures'),
-					children: this.userOrgStructures?.map((item: any) => {
-						return { name: item.name, id: item._id };
-					}),
-				},
-				{
-					type: 'accordion',
-					key: 'datePublished',
-					hideSearchBar: true,
-					title: this.translate.instant('man_power_plan.date_published'),
-					isDateRange: true,
-				},
-				{
-					type: 'accordion',
-					key: 'status',
-					hideSearchBar: true,
-					title: this.translate.instant('man_power_plan.status'),
-					isStatus: true,
-					children: this.statuses.map((item: any) => {
-						return { name: item.name, id: item._id };
-					}),
-				},
-			];
-		});
-	}
-
-	loadSectors(term?: string): Observable<SectorsList> {
-		return this.sectorsService.getSectorsList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST);
-	}
-
-	loadFunctionalArea(term?: string): Observable<FunctionalAreasList> {
-		return this.functionalAreasService.getFunctionalAreasList(
-			{ name: term },
-			DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
-		);
-	}
-
-	loadDepartments(term?: string): Observable<List> {
-		return this.departmentsService.getDepartmentsList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST);
-	}
-
-	loadJobTypes(term?: string): Observable<List> {
-		return this.jobTypesService.getJobTypesList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST);
-	}
-
-	loadAdmins(term?: string): Observable<List> {
-		return this.usersService.getUsersList({ name: term });
-	}
-
-	getSectionChildren(
-		list: any,
-	): {
-		name: string;
-		id: string;
-	}[] {
-		return list.docs.map((item: any) => {
-			return { name: item.job_post || item.name, id: item._id };
-		});
-	}
-
-	getSelectedOrgStructure(id: string): OrgStructure | undefined {
-		return this.userOrgStructures.find(orgStructure => {
-			return orgStructure._id === id;
-		});
+	loadFiltersSchema(): FilterAccordionSection[] {
+		this.changeRef.detectChanges();
+		const filterSections: FilterAccordionSection[] = [
+			{
+				type: 'accordion',
+				key: 'sector',
+				title: this.translate.instant('man_power_plan.sectors'),
+				dropDownChildren: true,
+				children: [],
+			},
+			{
+				type: 'accordion',
+				key: 'functional_area',
+				title: this.translate.instant('man_power_plan.functional_areas'),
+				children: [],
+				dropDownChildren: true,
+			},
+			{
+				type: 'accordion',
+				key: 'job_type',
+				title: this.translate.instant('man_power_plan.job_types'),
+				children: [],
+				dropDownChildren: true,
+			},
+			{
+				type: 'accordion',
+				key: 'by_user',
+				title: this.translate.instant('man_power_plan.by_users'),
+				children: [],
+				dropDownChildren: true,
+			},
+			{
+				type: 'accordion',
+				key: 'org_structure',
+				title: this.translate.instant('man_power_plan.orgStructures'),
+				children: [],
+				scope: this.userOrgStructures,
+				dropDownChildren: true,
+			},
+			{
+				type: 'accordion',
+				key: 'date_published',
+				showSearchBar: false,
+				children: [],
+				title: this.translate.instant('man_power_plan.date_published'),
+				isDateRange: true,
+			},
+			{
+				type: 'accordion',
+				key: 'status',
+				title: this.translate.instant('man_power_plan.status'),
+				children: [],
+				dropDownChildren: true,
+			},
+		];
+		return filterSections;
 	}
 
 	deleteJobPostItem(jobPostId: string): void {

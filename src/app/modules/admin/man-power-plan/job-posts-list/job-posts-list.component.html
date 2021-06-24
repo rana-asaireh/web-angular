@@ -43,7 +43,6 @@
 			<ng-template ngbNavContent>
 				<hyr-published-post-wrapper
 					*ngIf="statusList && userOrgStructures"
-					[statusList]="statusList"
 					[userOrgStructures]="userOrgStructures"
 					[events]="reloadPublishedPostsSubject.asObservable()"
 				></hyr-published-post-wrapper>
