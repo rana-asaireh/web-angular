@@ -193,6 +193,7 @@
 			"role_delete": "role delete",
 			"super_admin": "super admin",
 			"add_role": "Add new role",
+			"edit_role": "Update User Role",
 			"tabs": "Available Tabs",
 			"tabs_content": "Access Privileges",
 			"roles_list": "Roles - List",
