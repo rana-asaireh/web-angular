@@ -4,7 +4,7 @@
 	(mouseenter)="showDeleteIcon = true"
 	(mouseleave)="showDeleteIcon = false"
 >
-	<div class="row flex-row mx-0">
+	<div class="row flex-row mx-0" [ngClass]="{ 'as-button': input.config?.asButton }">
 		<ngx-awesome-uploader
 			#uploader
 			[adapter]="adapter"
