@@ -48,7 +48,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 	ngOnInit(): void {
 		this.loadPublishedPosts();
 		if (this.events) {
-			this.filterSections = this.loadFiltersSchema();
+			this.filterSections = this.getFiltersSchema();
 			this.reloadSubscription = this.events?.subscribe(() => this.loadPublishedPosts());
 		}
 	}
@@ -138,7 +138,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 		this.loadPublishedPosts(this.params);
 	}
 
-	loadFiltersSchema(): FilterAccordionSection[] {
+	getFiltersSchema(): FilterAccordionSection[] {
 		this.changeRef.detectChanges();
 		const filterSections: FilterAccordionSection[] = [
 			{

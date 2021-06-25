@@ -48,7 +48,7 @@ export class AgenciesListComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.filterSections = this.loadFiltersSchema();
+		this.filterSections = this.getFiltersSchema();
 		this.getAgenciesList();
 		this.initRoles();
 	}
@@ -59,7 +59,7 @@ export class AgenciesListComponent implements OnInit {
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.AGENCY_DELETE);
 	}
 
-	loadFiltersSchema(): FilterAccordionSection[] {
+	getFiltersSchema(): FilterAccordionSection[] {
 		this.changeRef.detectChanges();
 		const filterSections: FilterAccordionSection[] = [
 			{
