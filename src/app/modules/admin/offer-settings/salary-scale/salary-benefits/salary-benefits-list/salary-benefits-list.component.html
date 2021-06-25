@@ -42,14 +42,16 @@
 									'settings.offer_settings.project_location' | translate
 								}}</label>
 								<span class="text-black px-3"
-									>: {{ benefit.cities[0].job_post }}, {{ benefit.countries[0].job_post }}</span
+									>: {{ benefit.cities[0]?.job_post
+									}}<span *ngIf="benefit.cities[0] && benefit.countries[0]">,</span>
+									{{ benefit.countries[0]?.job_post }}</span
 								>
 							</div>
 							<div class="border-bottom py-2 mb-2">
 								<label class="font-weight-bold">{{
 									'settings.offer_settings.candidate_nationality' | translate
 								}}</label>
-								<span class="text-black px-3"> {{ benefit.candidate_nationalities[0].job_post }}</span>
+								<span class="text-black px-3"> {{ benefit.candidate_nationalities[0]?.job_post }}</span>
 							</div>
 						</div>
 					</div>

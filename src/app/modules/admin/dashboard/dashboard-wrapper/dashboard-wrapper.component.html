@@ -157,7 +157,10 @@
 		</div>
 		<div class="d-flex flex-column justify-content-between col-md-4">
 			<div class="p-4 bg-white primary-radius light-shadow h-100">
-				<hyr-simple-info-card label="dashboard.average_cost_hire" [value]="averageCostPerHire">
+				<hyr-simple-info-card
+					label="dashboard.average_cost_hire"
+					[value]="averageCostPerHire + ' ' + defaultCurrency"
+				>
 					></hyr-simple-info-card
 				>
 			</div>
