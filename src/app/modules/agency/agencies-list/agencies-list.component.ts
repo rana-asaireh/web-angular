@@ -1,15 +1,7 @@
-import { Component, OnInit } from '@angular/core';
-import { FilterAccordionSection } from '@shared/models/filterAccordionSection.model';
-import { combineLatest, of } from 'rxjs';
-import { catchError } from 'rxjs/operators';
-import {
-	ADMIN_ROLES,
-	DROPDOWN_VALUES_SECTION_TYPES,
-	getPaginationInitials,
-	TOAST_DEFAULT_DELAY,
-} from '@shared/constants';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { FilterAccordionSection, Filters } from '@shared/models/filterAccordionSection.model';
+import { ADMIN_ROLES, getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { TranslateService } from '@ngx-translate/core';
-import { CountriesAndCitiesService } from '../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
@@ -22,6 +14,8 @@ import { Pagination } from '@shared/models/pagination.model';
 import { FormGroup } from '@angular/forms';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ProcessFiltersService } from '../../admin/talent-acquisition/candidate-search/candidates-list/process-filters.service';
+import { FiltersSchemaService } from '../../job-seeker/jobs/all-jobs/filters-schema.service';
 
 @Component({
 	selector: 'hyr-agencies-list',
@@ -34,22 +28,27 @@ export class AgenciesListComponent implements OnInit {
 	addAgencyModalReference: NgbModalRef | null = null;
 	pagination: Pagination = getPaginationInitials();
 	formGroup: FormGroup = new FormGroup({});
+	filtersFormGroup: FormGroup = new FormGroup({});
 	searchLoading = false;
 	canCreate = false;
 	canUpdate = false;
 	canDelete = false;
-
+	filters: Filters | null = null;
+	params = {};
 	constructor(
 		private translateService: TranslateService,
-		private countriesAndCitiesService: CountriesAndCitiesService,
 		public modalService: NgbModal,
 		private agencyService: AgencyService,
 		private toastService: ToastService,
 		private currentUserService: CurrentUserService,
+		private processFilterService: ProcessFiltersService,
+		private translate: TranslateService,
+		private filterService: FiltersSchemaService,
+		private changeRef: ChangeDetectorRef,
 	) {}
 
 	ngOnInit(): void {
-		this.loadFiltersData();
+		this.filterSections = this.getFiltersSchema();
 		this.getAgenciesList();
 		this.initRoles();
 	}
@@ -60,86 +59,71 @@ export class AgenciesListComponent implements OnInit {
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.AGENCY_DELETE);
 	}
 
-	loadFiltersData(): void {
-		combineLatest([this.getCountriesList().pipe(catchError(error => of(error)))]).subscribe(([countriesList]) => {
-			this.filterSections = [
-				{
-					type: 'accordion',
-					key: 'country',
-					title: this.translateService.instant('agency.country'),
-					children: this.getSectionChildren(countriesList),
-				},
-				{
-					type: 'custom',
-					key: 'generalInformation',
-					title: this.translateService.instant('agency.general_information'),
-					children: [
-						new TextBox({
-							key: 'agencyName',
-							label: 'agency.agency_name',
-							value: '',
-							config: {
-								classes: 'w-100',
-							},
-							placeholder: 'agency.enter_agency_name',
-						}),
-						new TextBox({
-							key: 'firstName',
-							label: 'agency.first_name',
-							value: '',
-							config: {
-								classes: 'w-100',
-							},
-							placeholder: 'agency.enter_first_name',
-						}),
-						new TextBox({
-							key: 'lastName',
-							label: 'agency.last_name',
-							value: '',
-							config: {
-								classes: 'w-100',
-							},
-							placeholder: 'agency.enter_last_name',
-						}),
-						new PhoneInput({
-							key: 'mobileNumber',
-							label: 'agency.mobile_number',
-							value: '',
-							config: {
-								classes: 'w-100',
-							},
-							placeholder: 'agency.enter_mobile_number',
-						}),
-						new TextBox({
-							key: 'email',
-							label: 'agency.email',
-							value: '',
-							type: 'email',
-							config: {
-								classes: 'w-100',
-							},
-							placeholder: 'agency.enter_email',
-						}),
-					],
-				},
-			];
-		});
-	}
-
-	getSectionChildren(list: any): any {
-		return list.docs.map((item: any) => {
-			return {
-				id: item._id,
-				name: item.job_post,
-			};
-		});
-	}
-
-	getCountriesList(query: string = ''): any {
-		return this.countriesAndCitiesService.getCountriesList(
-			{ name: query },
-			DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
-		);
+	getFiltersSchema(): FilterAccordionSection[] {
+		this.changeRef.detectChanges();
+		const filterSections: FilterAccordionSection[] = [
+			{
+				type: 'accordion',
+				key: 'country',
+				title: this.translate.instant('agency.country'),
+				dropDownChildren: true,
+				children: [],
+			},
+			{
+				type: 'custom',
+				key: 'generalInformation',
+				title: this.translateService.instant('agency.general_information'),
+				children: [
+					new TextBox({
+						key: 'agencyName',
+						label: 'agency.agency_name',
+						value: '',
+						config: {
+							classes: 'w-100',
+						},
+						placeholder: 'agency.enter_agency_name',
+					}),
+					new TextBox({
+						key: 'firstName',
+						label: 'agency.first_name',
+						value: '',
+						config: {
+							classes: 'w-100',
+						},
+						placeholder: 'agency.enter_first_name',
+					}),
+					new TextBox({
+						key: 'lastName',
+						label: 'agency.last_name',
+						value: '',
+						config: {
+							classes: 'w-100',
+						},
+						placeholder: 'agency.enter_last_name',
+					}),
+					new PhoneInput({
+						key: 'mobileNumber',
+						label: 'agency.mobile_number',
+						value: '',
+						config: {
+							classes: 'w-100',
+						},
+						placeholder: 'agency.enter_mobile_number',
+					}),
+					new TextBox({
+						key: 'email',
+						label: 'agency.email',
+						value: '',
+						type: 'email',
+						config: {
+							classes: 'w-100',
+						},
+						placeholder: 'agency.enter_email',
+					}),
+				],
+			},
+		];
+		return filterSections;
 	}
 
 	getAgenciesList(
@@ -147,11 +131,30 @@ export class AgenciesListComponent implements OnInit {
 		filters: any = '',
 		status: FilterStatusOptions = FilterStatusOptions.ACTIVE,
 	): void {
-		this.agencyService.getAgenciesList(page, filters, status).subscribe((data: any) => {
+		this.agencyService.searchAgencies({ page, ...filters, status }).subscribe((data: any) => {
+			const response = this.processFilterService.parseResponse({
+				data,
+				page: this.pagination.page,
+			});
 			this.searchLoading = false;
-			this.agenciesList = data;
-			this.setPagination(page, data.totalDocs, data.limit);
+			this.agenciesList = response.responseData;
+			this.filters = response.filters;
+			this.fillFilterSections();
+
+			this.setPagination(page, data?.hits?.total?.value, data?.hits?.hits?.length);
 		});
+	}
+
+	fillFilterSections(): void {
+		if (this.filters) {
+			// make a copy of teh previous selected filters
+			const preFilters = { ...this.filtersFormGroup.value };
+			this.filterSections = this.filterService.getFilterFacets(this.filters, this.filterSections);
+			// give some time for left-side-filter to re-render
+			setTimeout(() => {
+				this.filtersFormGroup.patchValue(preFilters);
+			}, 0);
+		}
 	}
 
 	showAddNewAgencyModal($event: Agency | null = null): void {
@@ -218,64 +221,50 @@ export class AgenciesListComponent implements OnInit {
 	}
 
 	filterChanged(event: any): void {
-		const country = Object.keys(event.formGroupValue.country).filter(
-			(key: string) => event.formGroupValue.country[key] && !key.includes('selectAll'),
-		);
-		let countryParam = '';
-		if (country?.length) {
-			countryParam = country.join('&country=');
-			countryParam = 'country=' + countryParam;
-		}
-		const mobileNumberFrom = event.formGroupValue.generalInformation.mobileNumber;
-		let mobileNumberFromParam = '';
-		if (mobileNumberFrom) {
-			mobileNumberFromParam = 'phone_number=' + mobileNumberFrom;
-		}
-		const agencyNameFrom = event.formGroupValue.generalInformation.agencyName;
-		let agencyNameFromParam = '';
-		if (agencyNameFrom) {
-			agencyNameFromParam = 'term=' + agencyNameFrom;
-		}
-		const firstNameFrom = event.formGroupValue.generalInformation.firstName;
-		let firstNameFromParam = '';
-		if (firstNameFrom) {
-			firstNameFromParam = 'first_name=' + firstNameFrom;
-		}
-		const lastNameFrom = event.formGroupValue.generalInformation.lastName;
-		let lastNameFromParam = '';
-		if (lastNameFrom) {
-			lastNameFromParam = 'last_name=' + lastNameFrom;
-		}
-		const emailFrom = event.formGroupValue.generalInformation.email;
-		let emailFromParam = '';
-		if (emailFrom) {
-			emailFromParam = 'email=' + emailFrom;
-		}
-
-		const term = event.query;
-		let termParam = '';
-		if (term) {
-			termParam = 'const=' + term;
-		}
-
-		const paramArray = [
-			countryParam,
-			mobileNumberFromParam,
-			agencyNameFromParam,
-			firstNameFromParam,
-			lastNameFromParam,
-			emailFromParam,
-			termParam,
-		]
-			.filter((param: string) => param)
-			.join('&');
-
-		this.getAgenciesList(1, paramArray);
+		const formGroupValue = event?.formGroupValue || event;
+		const filterSchema = [
+			{
+				name: 'country',
+				control: formGroupValue?.country,
+			},
+			{
+				name: 'phone_number',
+				control: formGroupValue?.generalInformation?.mobileNumber,
+				single: true,
+			},
+			{
+				name: 'name',
+				control: formGroupValue.generalInformation.agencyName,
+				single: true,
+			},
+			{
+				name: 'first_name',
+				control: formGroupValue?.generalInformation.firstName,
+				single: true,
+			},
+			{
+				name: 'last_name',
+				control: formGroupValue?.generalInformation.lastName,
+				single: true,
+			},
+			{
+				name: 'term',
+				control: formGroupValue?.query,
+				single: true,
+			},
+			{
+				name: 'email',
+				control: formGroupValue.generalInformation.email,
+				single: true,
+			},
+		];
+		this.params = this.processFilterService.process(filterSchema);
+		this.getAgenciesList(1, this.params);
 	}
 
 	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
 		this.searchLoading = true;
-		this.getAgenciesList(1, {}, $event.filter);
+		this.getAgenciesList(1, this.params, $event.filter);
 	}
 
 	setPagination(page: number = 1, collectionSize: number, pageSize: number): void {
@@ -289,5 +278,12 @@ export class AgenciesListComponent implements OnInit {
 	changePage(page: any): void {
 		this.setPagination(page, this.pagination.collectionSize, this.pagination.pageSize);
 		this.getAgenciesList(page);
+	}
+	reset(): void {
+		this.params = {};
+		this.formGroup.patchValue({
+			filter: 'active',
+		});
+		this.filtersFormGroup.reset();
 	}
 }

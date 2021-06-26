@@ -24,6 +24,14 @@ export class AgencyService {
 		);
 	}
 
+	searchAgencies(params = {}): Observable<any> {
+		return this.http.get(apiPaths.agency.search, { params }).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
 	addNewAgency(body: any): Observable<any> {
 		return this.http.post(`${apiPaths.agency.add}`, body).pipe(
 			map((data: any) => {
