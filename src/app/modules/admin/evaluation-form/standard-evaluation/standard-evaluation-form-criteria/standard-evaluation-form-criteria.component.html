@@ -1,21 +1,7 @@
-<div class="w-100 mb-2">
+<div class="w-100 mb-3">
 	<div class="d-flex align-items-center mt-2">
 		<h5>{{ criteria.display_name }}</h5>
 		<h6 class="opacity-3 mx-2">({{ criteria.weight }}%)</h6>
 	</div>
-	<div [formGroup]="form">
-		<div class="btn-group btn-group-toggle w-100" ngbRadioGroup [formControlName]="inputKey">
-			<label
-				ngbButtonLabel
-				class="btn-outline-primary d-flex align-items-center justify-content-center"
-				*ngFor="let evaluationLevel of evaluationLevels; index as i"
-			>
-				<input ngbButton type="radio" [value]="evaluationLevel.value" />
-				{{ evaluationLevels.length - i }} = {{ evaluationLevel.label | translate }}
-			</label>
-		</div>
-		<div *ngIf="field?.touched && form!.controls[inputKey]?.errors?.required" class="my-1 text-danger fs-11">
-			{{ 'validation.is_required' | translate }}
-		</div>
-	</div>
+	<hyr-form-input [input]="criteriaValue" [form]="form"> </hyr-form-input>
 </div>

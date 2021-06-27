@@ -61,6 +61,7 @@ import { ReverseArrayPipe } from './pipes/reverse-array.pipe';
 import { NoResultsFoundComponent } from './components/no-results-found/no-results-found.component';
 import { SocialButtonsComponent } from './components/social-buttons/social-buttons.component';
 import { TrailingZerosPipe } from './pipes/trailing-zeros.pipe';
+import { NgbRadioComponent } from './components/form-inputs/components/ngb-radio/ngb-radio.component';
 
 const components = [
 	TextBoxComponent,
@@ -112,7 +113,7 @@ const components = [
 ];
 
 @NgModule({
-	declarations: [components],
+	declarations: [components, NgbRadioComponent],
 	imports: [
 		CommonModule,
 		FormsModule,

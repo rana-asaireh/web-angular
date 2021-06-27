@@ -14,6 +14,7 @@ export class FormInputComponent implements OnInit, OnChanges {
 	@Output() textBoxUpdated = new EventEmitter<any>();
 	@Output() checkboxUpdated = new EventEmitter<any>();
 	@Output() radioUpdated = new EventEmitter<any>();
+	@Output() ngbRadioUpdated = new EventEmitter<any>();
 	@Output() dateUpdated = new EventEmitter<any>();
 	@Output() dropdownChanged = new EventEmitter<any>();
 	@Output() dropdownOpened = new EventEmitter<any>();
@@ -70,6 +71,10 @@ export class FormInputComponent implements OnInit, OnChanges {
 
 	radioInputUpdated(event: any): void {
 		this.radioUpdated.emit(event);
+	}
+
+	ngbRadioInputUpdated(event: any): void {
+		this.ngbRadioUpdated.emit(event);
 	}
 
 	dateInputUpdated(event: any): void {

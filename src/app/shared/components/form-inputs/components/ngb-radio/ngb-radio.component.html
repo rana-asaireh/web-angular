@@ -1,0 +1,20 @@
+<div [formGroup]="form">
+	<div
+		class="btn-group btn-group-toggle"
+		ngbRadioGroup
+		[formControlName]="input.key"
+		[ngClass]="input.config?.classes"
+	>
+		<label ngbButtonLabel class="btn-outline-primary" *ngFor="let radio of input?.config?.values; index as i">
+			<input
+				ngbButton
+				type="radio"
+				[value]="radio.value"
+				[id]="input.key + i"
+				[ngClass]="radio.classes"
+				(change)="inputChanged(radio.value)"
+			/>
+			{{ radio.label | translate }}
+		</label>
+	</div>
+</div>

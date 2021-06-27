@@ -66,6 +66,15 @@
 		>
 		</hyr-radio>
 
+		<hyr-ngb-radio
+			*ngSwitchCase="'ngb-radio'"
+			[controlName]="controlName"
+			[input]="input"
+			[form]="form"
+			(inputUpdated)="ngbRadioInputUpdated($event)"
+		>
+		</hyr-ngb-radio>
+
 		<hyr-datepicker
 			*ngSwitchCase="'datepicker'"
 			[input]="input"
