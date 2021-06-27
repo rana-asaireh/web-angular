@@ -39,7 +39,12 @@ export class EvaluationResultsComponent implements OnInit {
 				formValue[category._id][criterion._id] = criterion.value;
 			});
 		});
-		const modal = this.modalService.open(StandardEvaluationFormComponent, { size: 'xl' });
+		const modal = this.modalService.open(StandardEvaluationFormComponent, {
+			centered: true,
+			scrollable: true,
+			size: 'xl',
+			windowClass: 'modal-dialog-scrollable',
+		});
 		modal.componentInstance.categories = evaluationResult.evaluation_form.categories;
 		modal.componentInstance.isPreview = false;
 		modal.componentInstance.formValue = formValue;
