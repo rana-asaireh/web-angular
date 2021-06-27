@@ -2,11 +2,11 @@
 	<div class="col-3">
 		<hyr-left-side-filter
 			[showSubmitButton]="false"
-			[searchTerm]="searchTerm"
 			[sections]="filterSections"
 			(formSubmitted)="filterFormSubmitted($event)"
-			(searchUpdated)="searchUpdated($event)"
-			(filterChanged)="filterChanged($event)"
+			(filterChanged)="filterFormSubmitted($event)"
+			[formGroup]="formGroup"
+			(searchReset)="loadPublishedPosts()"
 			(queryChanged)="filterFormSubmitted($event)"
 		>
 		</hyr-left-side-filter>

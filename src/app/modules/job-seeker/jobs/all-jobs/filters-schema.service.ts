@@ -144,6 +144,13 @@ export class FiltersSchemaService {
 		let newFilters: any[] = [];
 		newFilters = schema.map((item: any) => {
 			if (item.type === 'accordion' && filters[item.key]) {
+				// if had scope for item, then keep only values within this scope
+				if (item?.scope?.length && filters[item.key]?.length) {
+					filters[item.key] = filters[item.key].filter(
+						(filterValue: any) =>
+							item.scope.findIndex((scopeItem: any) => scopeItem._id === filterValue._id) > -1,
+					);
+				}
 				return {
 					type: 'accordion',
 					key: item.key,

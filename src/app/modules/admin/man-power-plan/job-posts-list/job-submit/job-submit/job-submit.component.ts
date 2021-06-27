@@ -273,6 +273,9 @@ export class JobSubmitComponent implements OnInit {
 						classname: 'bg-success text-light',
 						delay: TOAST_DEFAULT_DELAY,
 					});
+					this.jobPostSubmitService.getJobPost(this.id).subscribe(response => {
+						this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(response);
+					});
 					this.doExtraActions().then(() => {
 						this.activeModal.close();
 						this.loading = false;

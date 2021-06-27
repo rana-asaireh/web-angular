@@ -338,6 +338,7 @@ export const apiPaths = {
 		statistics: `${environment.apiPath}/agencies/statistics`,
 		applyToJob: `${environment.apiPath}/agencies/apply-to-job`,
 		getAll: `${environment.apiPath}/agencies`,
+		search: `${environment.apiPath}/agencies/search`,
 		details: `${environment.apiPath}/agencies/{id}`,
 		add: `${environment.apiPath}/agencies`,
 		update: `${environment.apiPath}/agencies/{id}`,

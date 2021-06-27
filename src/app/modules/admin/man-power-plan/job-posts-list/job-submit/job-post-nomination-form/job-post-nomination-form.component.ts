@@ -81,6 +81,7 @@ export class JobPostNominationFormComponent implements OnInit, OnChanges {
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.formInitialValue && this.formInitialValue && this.formInitialValue.nominated_candidates.length) {
+			this.nominatedCandidatesFormArray.clear();
 			this.formInitialValue.nominated_candidates.forEach((nominatedCandidateFormValue: any) => {
 				this.addNewNominateCandidateForm(nominatedCandidateFormValue);
 			});

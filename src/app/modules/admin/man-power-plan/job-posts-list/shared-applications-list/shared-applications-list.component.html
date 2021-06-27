@@ -16,6 +16,9 @@
 		[maxSize]="2"
 	></hyr-pagination>
 </div>
-<div class="no-results-msg" *ngIf="!sharedApplicationsList || !sharedApplicationsList.docs.length">
-	{{ 'talent_acquisition.no_shared_profiles' | translate }}
-</div>
+<hyr-no-results-found
+	class="no-results-msg"
+	label="talent_acquisition.no_shared_profiles"
+	[noResultsFound]="!sharedApplicationsList || !sharedApplicationsList.docs.length"
+>
+</hyr-no-results-found>
