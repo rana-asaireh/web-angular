@@ -10,7 +10,7 @@
 			</div>
 		</div>
 		<div *ngIf="approver.status" class="d-flex flex-wrap justify-content-end">
-			<span class="text-capitalize fs-12" [class]="getStatusColor(approver.status.status.name)">{{
+			<span class="text-capitalize" [class]="getStatusColor(approver.status.status.name)">{{
 				displayApproverStatus(approver.status.status.name)
 			}}</span>
 			<small

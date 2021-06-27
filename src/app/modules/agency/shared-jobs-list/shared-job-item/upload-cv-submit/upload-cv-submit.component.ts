@@ -11,6 +11,7 @@ import { CandidateData } from '@shared/models/agency.model';
 import { AgencyService } from '../../../services/agency.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { Certificate } from '@shared/models/certificate.model';
 
 @Component({
 	selector: 'hyr-upload-cv-submit',
@@ -25,6 +26,7 @@ export class UploadCvSubmitComponent implements OnInit {
 	jobPostId = '';
 	filesUploaded = { profilePictureUploaded: true, cvUploaded: false };
 	isAgency = true;
+	certificates: Certificate[] = [];
 
 	constructor(
 		private location: Location,
@@ -65,7 +67,7 @@ export class UploadCvSubmitComponent implements OnInit {
 				date_of_birth: yearMonthDay(this.form.value.date_of_birth),
 				nationality: this.form.value.nationality,
 				highest_education: this.form.value.highest_education,
-				certificates: this.form.value.certificates,
+				...(this.certificates.length && { certificates: this.certificates }),
 				current_country_of_residence: this.form.value.current_country_of_residence,
 				current_city_of_residence: this.form.value.current_city_of_residence,
 				years_of_experience: this.form.value.years_of_experience,
