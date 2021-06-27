@@ -43,6 +43,8 @@
 			<span
 				class="material-icons d-flex align-items-center justify-content-center w-100 cursor-pointer"
 				(click)="logout()"
+				[ngbTooltip]="'others.sign_out' | translate"
+				placement="right"
 			>
 				power_settings_new
 			</span>

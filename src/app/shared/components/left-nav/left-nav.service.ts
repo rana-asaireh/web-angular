@@ -21,6 +21,7 @@ export class LeftNavService {
 		return [
 			{
 				section: 'dashboard',
+				title: 'dashboard.dashboard',
 				id: '1',
 				icon: '<span class="material-icons">insert_chart_outlined</span>',
 				children: [],
@@ -30,6 +31,7 @@ export class LeftNavService {
 			},
 			{
 				section: 'man_power_plane',
+				title: 'man_power_plan.man_power_plan',
 				id: '2',
 				icon: '<span class="material-icons">work_outline</span>',
 				children: [],
@@ -63,6 +65,7 @@ export class LeftNavService {
 			},
 			{
 				section: 'folders',
+				title: 'talent_acquisition.folders',
 				id: '5',
 				icon: '<span class="material-icons">folder_open</span>',
 				children: [],
@@ -72,6 +75,7 @@ export class LeftNavService {
 			},
 			{
 				section: 'agency',
+				title: 'agency.agencies',
 				id: '6',
 				icon: '<span class="material-icons">apps</span>',
 				children: [],
@@ -82,6 +86,7 @@ export class LeftNavService {
 			},
 			{
 				section: 'candidate-saerch',
+				title: 'candidate_search.candidate_search',
 				id: '7',
 				icon: '<span class="icomoon-candidates"></span>',
 				children: [],
@@ -93,6 +98,7 @@ export class LeftNavService {
 			},
 			{
 				section: 'settings',
+				title: 'others.settings',
 				id: '8',
 				icon: '<span class="material-icons">settings</span>',
 				link: '/admin/users',

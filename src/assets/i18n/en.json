@@ -55,7 +55,8 @@
         "position": "Position",
         "project": "Project",
         "no_statistics_available": "No Statistics Available",
-        "top_keyword_searches_run": "Top Keyword Searches Run"
+        "top_keyword_searches_run": "Top Keyword Searches Run",
+		"dashboard": "Dashboard"
 	},
 	"signup": {
 		"first_name": "First Name",
@@ -879,7 +880,7 @@
 		"body": "الصفحة التي تبحث عنها غير موجودة"
 	},
 	"man_power_plan": {
-		"man_power_plan": "Man power plan",
+		"man_power_plan": "Man Power Plan",
 		"budgeted_vacancies": "Budgeted Vacancies",
 		"published_jobs": "Published Jobs",
 		"job_requisitions": "Job Requisitions",
@@ -1398,7 +1399,8 @@
 		"apply": "Apply candidate",
 		"select_job": "Select job",
 		"no_video_found": "no video was uploaded for this profile",
-		"candidate_added_to_job_successfully": "Candidate added to job successfully"
+		"candidate_added_to_job_successfully": "Candidate added to job successfully",
+		"candidate_search": "Candidate Search"
 	},
 	"agency": {
 		"no_of_jobs_assigned": "No. Of Jobs Assigned",
