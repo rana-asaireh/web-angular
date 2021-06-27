@@ -139,10 +139,7 @@ export class OfferDetailsFormComponent implements OnInit {
 		this.applicationDetailService.calculateBenefits(event.control.value, this.applicationId).subscribe(data => {
 			let benefitsList = '';
 			let totalBenefitsValue = 0;
-
-			if (!data.length) {
-				this.noBenefits = true;
-			}
+			this.noBenefits = !data.length;
 
 			data.forEach((benefit: any) => {
 				if (benefit.value) {
