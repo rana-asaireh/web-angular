@@ -1230,7 +1230,7 @@
 		"time_zone": "Time zone",
 		"date": "Date",
 		"time": "Time",
-		"custom_duration": "Custom duration",
+		"custom_duration": "Custom duration (Min)",
 		"invite_to_interview": "Invite to interview",
 		"invitation_to_interview_sent": "Invitation to interview sent",
 		"candidate_moved_to_next_stage_successfully": "Candidate moved to {next_stage} stage successfully",
