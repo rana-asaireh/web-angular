@@ -5,6 +5,7 @@ import { PaginatedResponse } from '@shared/models/paginated.model';
 export interface OnlineMeeting {
 	_id: string;
 	link: string;
+	passcode: string;
 	created_at: Date;
 	updated_at: Date;
 }
@@ -92,6 +93,7 @@ export interface InterviewGETModel {
 	};
 	evaluation: Evaluation[];
 	evaluators: Evaluator[];
+	active: boolean;
 }
 
 export interface InterviewGETModelPaginated extends PaginatedResponse {

@@ -60,7 +60,10 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				this.currentStage = currentStage;
 			}
 
-			if (this.isInterviewActionVisible() && !this.interviewsList.length) {
+			if (
+				this.isActionVisible(STAGE_ACTIONS.INTERVIEW, this.application.current_stage) &&
+				!this.interviewsList.length
+			) {
 				// here we need to load interviews list
 				this.loadInterviews(this.application).subscribe((interviews: any) => {
 					this.interviewsList = interviews.docs;
@@ -78,10 +81,14 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				if (currentStage) {
 					this.currentStage = currentStage;
 				}
-				if (this.isInterviewActionVisible() && !this.interviewsList.length) {
+				if (
+					this.isActionVisible(STAGE_ACTIONS.INTERVIEW, this.application.current_stage) &&
+					!this.interviewsList.length
+				) {
 					// here we need to load interviews list
 					this.loadInterviews(this.application).subscribe((interviews: any) => {
 						this.interviewsList = interviews.docs;
+						this.interviewActionFromEditMode = !this.interviewsList.length;
 						if (this.interviewsList.length) {
 							this.loadEvaluationResults(this.interviewsList[this.interviewsList.length - 1]._id);
 						}
@@ -171,33 +178,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		return false;
 	}
 
-	isMoveToInterviewVisible(nextStageActions?: StageAction[]): boolean {
-		// this should check for interview action in the next stage, if so show it here
-		return (
-			this.isCurrentUseAJobPostRecruiter() &&
-			!!(nextStageActions || []).find((action: StageAction) => action.name === STAGE_ACTIONS.INTERVIEW)
-		);
-	}
-
-	moveToInterview(): void {
-		const newCurrentStage = this.stages.find(stage => stage._id === this.nextStage?._id);
-		if (newCurrentStage) {
-			this.application.current_stage.stage = newCurrentStage;
-			this.currentStage = newCurrentStage;
-		}
-		this.nextStage = this.getNextStage(this.application, this.stages);
-		this.interviewActionFromEditMode = true;
-	}
-
-	isInterviewActionVisible(): boolean {
-		const currentStage = this.stages.find(stage => stage._id === this.application.current_stage.stage?._id);
-		return (
-			!!currentStage?.actions?.find(action => {
-				return action.name === STAGE_ACTIONS.INTERVIEW;
-			}) && this.isCurrentUseAJobPostRecruiter()
-		);
-	}
-
 	getCurrentStage(application: Applicant, stages: Stage[]): Stage | undefined {
 		return {
 			...stages.find(stage => {
@@ -209,7 +189,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 	enableInterviewEditMode(): void {
 		this.interviewActionFromEditMode = true;
-		this.interviewForm.markAsUntouched();
+		this.interviewFormSubmitted = false;
+		this.interviewForm.reset();
+		this.selectedDates = {};
 	}
 
 	inviteToInterview(): void {
@@ -231,7 +213,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					job_application: this.application._id,
 					type: formValue.interviewTimeType,
 					interviewers: formValue.interviewers,
-					passCode: formValue.interviewPassCode,
 					link: formValue.interviewIdk,
 					slots: this.getInterviewPayloadSlots(formValue, this.selectedDates),
 				})
@@ -264,7 +245,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					time: new Date(yearMonthDay(formValue.date) + ' ' + hoursMinutesSeconds(formValue.time)),
 					timezone: formValue.timeZone,
 					// TODO: change this to what backend built
-					online_meetings: [{ link: formValue.interviewId || '' }],
+					online_meetings: [
+						{ link: formValue.interviewId || '', passcode: formValue.interviewPassCode || '' },
+					],
 					evaluation_form: formValue.evaluationForms,
 					address: formValue.addressDetails,
 				},
@@ -291,7 +274,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 							timezone: formValue.timeZone,
 							// TODO: change this to what backend built
-							online_meetings: [{ link: formValue.interviewId }],
+							online_meetings: [{ link: formValue.interviewId, passcode: formValue.interviewPassCode }],
 							evaluation_form: formValue.evaluationForms,
 							address: formValue.addressDetails,
 						});
@@ -314,13 +297,17 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		);
 	}
 
-	canShowMoveToNextStageButtons(currentStage: CurrentStage): boolean {
+	canShowMoveToNextStageButton(currentStage: CurrentStage): boolean {
 		if (this.currentUserService.isSuperAdmin()) {
 			return true;
 		}
 		if (currentStage.actions.find(action => action.name === STAGE_ACTIONS.PROFILE_APPROVAL)) {
 			// if in shared stage, show move to next stage button only if the profile is accepted
 			return this.application.shared[1] && this.application.shared[1].accepted;
+		}
+		if (currentStage.actions.find(action => action.name === STAGE_ACTIONS.INTERVIEW)) {
+			const activeInterview = this.interviewsList.find(interview => interview.active);
+			return !!(activeInterview && activeInterview.evaluation.length);
 		}
 		return true;
 	}

@@ -1,3 +1,4 @@
+import { scrollTo } from '@shared/utilities/scroll-to';
 import { Component, Input, OnChanges, Output } from '@angular/core';
 import { EventEmitter } from '@angular/core';
 import { getPaginationInitials } from '@shared/constants';
@@ -19,6 +20,7 @@ export class PaginationComponent implements OnChanges {
 	ngOnChanges(): void {}
 
 	pageChange(event: any): void {
+		scrollTo();
 		if (this.page !== event) {
 			this.page = event;
 			this.valueChange.emit(this.page);

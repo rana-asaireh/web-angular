@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { ThemeService } from 'src/app/modules/admin/settings/theme/theme.service';
 import { apiPaths } from '../../api-paths';
 
@@ -8,6 +8,7 @@ import { apiPaths } from '../../api-paths';
 	styleUrls: ['./logo.component.scss'],
 })
 export class LogoComponent implements OnInit {
+	@Input() clickable = true;
 	logoName = '';
 	logoFullPath: any;
 	constructor(private themeService: ThemeService) {}

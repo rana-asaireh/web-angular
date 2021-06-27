@@ -14,7 +14,8 @@ import { Admin } from '@shared/models/admin.model';
 import { APPLICATION_STAGES } from '@shared/constants';
 import { Stage } from '@shared/models/stages.model';
 import { JobPost } from '@shared/models/job-post-item.model';
-
+import { Filters } from '@shared/models/filterAccordionSection.model';
+import { ProcessFiltersService } from '../candidate-search/candidates-list/process-filters.service';
 @Component({
 	selector: 'hyr-stages',
 	templateUrl: './stages.component.html',
@@ -28,6 +29,7 @@ export class StagesComponent implements OnInit {
 		private toastService: ToastService,
 		private translateService: TranslateService,
 		public modalService: NgbModal,
+		private processFilterService: ProcessFiltersService,
 		private permissionsService: PermissionsService,
 	) {}
 
@@ -56,6 +58,8 @@ export class StagesComponent implements OnInit {
 	};
 	defaultCurrency = '';
 	selectedApplicantsIds: string[] = [];
+	filters: Filters | null = null;
+	searchQuery: { page?: number; job_post?: string; stage?: string } = {};
 
 	ngOnInit(): void {
 		this.route.paramMap.subscribe((params: ParamMap) => {
@@ -153,10 +157,24 @@ export class StagesComponent implements OnInit {
 		this.getApplicantsList(this.jobId, this.activeStage._id);
 	}
 
-	getApplicantsList(jobId: string, stageId: string = '', page: number = 1): void {
-		this.talentAcquisitionService.getApplicantsList(jobId, stageId, page).subscribe((data: any) => {
-			this.applicantsList = data as Applicants;
-			this.setPagination(1, data.totalDocs, data.limit);
+	getApplicantsList(jobId: string, stageId: string = '', page: number = 1, params = {}): void {
+		this.searchQuery = {
+			page: page || 1,
+			job_post: jobId || '',
+			...params,
+		};
+		if (stageId) {
+			this.searchQuery = {
+				...this.searchQuery,
+				stage: stageId,
+			};
+		}
+
+		this.talentAcquisitionService.getApplicantsList({ ...this.searchQuery }).subscribe((data: any) => {
+			const response = this.processFilterService.parseResponse({ data, page });
+			this.filters = response.filters;
+			this.applicantsList = response.responseData;
+			this.setPagination(this.pagination?.page, data?.hits?.total?.value, data?.hits?.hits?.length);
 		});
 	}
 
@@ -190,6 +208,7 @@ export class StagesComponent implements OnInit {
 				);
 
 				this.closeModal();
+				this.getApplicantsList(this.jobId, this.activeStage._id);
 			});
 		}
 	}
@@ -232,216 +251,174 @@ export class StagesComponent implements OnInit {
 		});
 	}
 
-	filterApplicationList(formGroupValue: any): void {
-		const country = Object.keys(formGroupValue.location.country).filter(
-			(key: string) => formGroupValue.location.country[key] && !key.includes('selectAll'),
-		);
-		let countryParam = '';
-		if (country?.length) {
-			countryParam = country.join('&country=');
-			countryParam = 'country=' + countryParam;
-		}
-		const yearsOfExperienceFrom = formGroupValue.professionalInformation.yearsOfExperience?.from;
-		let yearsOfExperienceFromParam = '';
-		if (yearsOfExperienceFrom) {
-			yearsOfExperienceFromParam = 'years_of_experience_from=' + yearsOfExperienceFrom;
-		}
-		const yearsOfExperienceTo = formGroupValue.professionalInformation.yearsOfExperience?.to;
-		let yearsOfExperienceToParam = '';
-		if (yearsOfExperienceTo && !formGroupValue.professionalInformation.yearsOfExperience?.toEqualsMax) {
-			yearsOfExperienceToParam = 'years_of_experience_to=' + yearsOfExperienceTo;
-		}
+	filter(formGroupValue: any): void {
+		const filterSchema = [
+			{
+				name: 'country',
+				control: formGroupValue.location?.country,
+			},
+			{
+				name: 'city',
+				control: formGroupValue.location?.city,
+			},
+			{
+				name: 'functional_area',
+				control: formGroupValue.professionalInformation?.functionalAreas,
+			},
+			{
+				name: 'sector',
+				control: formGroupValue.professionalInformation?.sectors,
+			},
+			{
+				name: 'highest_education',
+				control: formGroupValue.educationalInformation?.highestEducation,
+			},
+			{
+				name: 'current_job_type',
+				control: formGroupValue.professionalInformation?.jobTypes,
+			},
+			{
+				name: 'experience_level',
+				control: formGroupValue.professionalInformation?.experienceLevels,
+			},
+			{
+				name: 'notice_period',
+				control: formGroupValue.professionalInformation?.notice_period,
+			},
+			{
+				name: 'study_field',
+				control: formGroupValue.educationalInformation?.studyMajorsList,
+			},
+			{
+				name: 'languages',
+				control: formGroupValue.educationalInformation?.languages,
+			},
+			{
+				name: 'nationality',
+				control: formGroupValue.demographicallyInformation?.nationalities,
+			},
+			{
+				name: 'visa_status',
+				control: formGroupValue.demographicallyInformation?.visaStatuses,
+			},
+			{
+				name: 'gender',
+				control: formGroupValue.demographicallyInformation?.gender,
+			},
+			{
+				name: 'marital_status',
+				control: formGroupValue.demographicallyInformation?.maritalStatuses,
+			},
+			{
+				name: 'years_of_experience_from',
+				control: formGroupValue.professionalInformation?.yearsOfExperience?.from,
+				single: true,
+			},
+			{
+				name: 'years_of_experience_to',
+				control: formGroupValue.professionalInformation?.yearsOfExperience?.to,
+				single: true,
+				limit: formGroupValue.professionalInformation.yearsOfExperience?.toEqualsMax,
+			},
+			{
+				name: 'salary_from',
+				control: formGroupValue.professionalInformation?.currentlyMonthlySalary?.from,
+				single: true,
+			},
+			{
+				name: 'salary_to',
+				control: formGroupValue.professionalInformation?.currentlyMonthlySalary?.to,
+				single: true,
+				limit: formGroupValue.professionalInformation.currentlyMonthlySalary?.toEqualsMax,
+			},
+			{
+				name: 'expected_salary_from',
+				control: formGroupValue.professionalInformation?.expectedMonthlySalary?.from,
+				single: true,
+			},
+			{
+				name: 'expected_salary_to',
+				control: formGroupValue.professionalInformation?.expectedMonthlySalary?.to,
+				single: true,
+				limit: formGroupValue.professionalInformation.expectedMonthlySalary?.toEqualsMax,
+			},
+			{
+				name: 'company_name',
+				control: formGroupValue.professionalInformation?.companyName,
+				single: true,
+			},
+			{
+				name: 'university',
+				control: formGroupValue.educationalInformation?.university,
+				single: true,
+			},
+			{
+				name: 'age_from',
+				control: formGroupValue.demographicallyInformation?.ageRange?.from,
+				single: true,
+			},
+			{
+				name: 'age_to',
+				control: formGroupValue.demographicallyInformation?.ageRange?.to,
+				single: true,
+				limit: formGroupValue.demographicallyInformation?.ageRange?.toEqualsMax,
+			},
+			{
+				name: 'name',
+				control: formGroupValue.personalInformation?.name,
+				single: true,
+			},
+			{
+				name: 'mobile',
+				control: formGroupValue.personalInformation?.mobileNumber,
+				single: true,
+			},
+			{
+				name: 'email',
+				control: formGroupValue.personalInformation?.email,
+				single: true,
+			},
+			{
+				name: 'national_id',
+				control: formGroupValue.personalInformation?.nationalNumber,
+				single: true,
+			},
+			{
+				name: 'reference_id',
+				control: formGroupValue.personalInformation?.referenceIdNumber,
+				single: true,
+			},
+			{
+				name: 'driving_license',
+				control: formGroupValue.otherInformation?.drivingLicense,
+				single: true,
+			},
+			{
+				name: 'elevator_pitch',
+				control: formGroupValue.otherInformation?.elevatorPitch,
+				single: true,
+			},
+			{
+				name: 'profile_pic',
+				control: formGroupValue.otherInformation?.profilePicture,
+				single: true,
+			},
+			{
+				name: 'last_active_in_days',
+				control: formGroupValue.otherInformation?.lastActive,
+				single: true,
+			},
+			{
+				name: 'term',
+				control: formGroupValue?.query,
+				single: true,
+			},
+		];
+		const params = this.processFilterService.process(filterSchema);
+		this.getApplicantsList(this.jobId, this.activeStage._id, 1, params);
+	}
 
-		const functionalArea = formGroupValue.professionalInformation.functionalAreas;
-		let functionalAreaParam = '';
-		if (functionalArea) {
-			functionalAreaParam = 'functional_area=' + functionalArea;
-		}
-
-		const sectors = formGroupValue.professionalInformation.sectors;
-		let sectorsParam = '';
-		if (sectors) {
-			sectorsParam = 'sectors=' + sectors;
-		}
-		const highestEducation = formGroupValue.professionalInformation.highest_education;
-		let highestEducationParam = '';
-		if (highestEducation) {
-			highestEducationParam = 'highest_education=' + highestEducation;
-		}
-		const experienceLevel = formGroupValue.professionalInformation.experience_level;
-		let experienceLevelParam = '';
-		if (experienceLevel) {
-			experienceLevelParam = 'experience_level=' + experienceLevel;
-		}
-
-		const salaryFrom = formGroupValue.professionalInformation.currentlyMonthlySalary?.from;
-		let salaryFromParam = '';
-		if (salaryFrom) {
-			salaryFromParam = 'salary_from=' + salaryFrom;
-		}
-		const salaryTo = formGroupValue.professionalInformation.currentlyMonthlySalary?.to;
-		let salaryToParam = '';
-		if (salaryTo && !formGroupValue.professionalInformation.currentlyMonthlySalary?.toEqualsMax) {
-			salaryToParam = 'salary_to=' + salaryTo;
-		}
-
-		const expectedSalaryFrom = formGroupValue.professionalInformation.expectedMonthlySalary?.from;
-		let expectedSalaryFromParam = '';
-		if (expectedSalaryFrom) {
-			expectedSalaryFromParam = 'expected_salary_from=' + expectedSalaryFrom;
-		}
-		const expectedSalaryTo = formGroupValue.professionalInformation.expectedMonthlySalary?.to;
-		let expectedSalaryToParam = '';
-		if (expectedSalaryTo && !formGroupValue.professionalInformation.expectedMonthlySalary?.toEqualsMax) {
-			expectedSalaryToParam = 'expected_salary_to=' + expectedSalaryTo;
-		}
-
-		const companyName = formGroupValue.professionalInformation.companyName;
-		let companyNameParam = '';
-		if (companyName) {
-			companyNameParam = 'company_name=' + companyName;
-		}
-
-		const university = formGroupValue.educationalInformation.university;
-		let universityParam = '';
-		if (university) {
-			universityParam = 'university=' + university;
-		}
-
-		const studyField = formGroupValue.educationalInformation.studyMajorsList;
-		let studyFieldParam = '';
-		if (studyField) {
-			studyFieldParam = 'study_field=' + studyField;
-		}
-
-		const languages = formGroupValue.educationalInformation.languages;
-		let languagesParam = '';
-		if (languages) {
-			languagesParam = 'languages=' + languages;
-		}
-
-		const nationality = formGroupValue.demographicallyInformation.nationality;
-		let nationalityParam = '';
-		if (nationality) {
-			nationalityParam = 'nationality=' + nationality;
-		}
-
-		const visaStatus = formGroupValue.demographicallyInformation.visaStatuses;
-		let visaStatusParam = '';
-		if (visaStatus) {
-			visaStatusParam = 'visa_status=' + visaStatus;
-		}
-
-		const gender = formGroupValue.demographicallyInformation.gender;
-		let genderParam = '';
-		if (gender) {
-			genderParam = 'gender=' + gender;
-		}
-
-		const ageFrom = formGroupValue.demographicallyInformation.ageRange.from;
-		let ageFromParam = '';
-		if (ageFrom) {
-			ageFromParam = 'age_from=' + ageFrom;
-		}
-
-		const ageTo = formGroupValue.demographicallyInformation.ageRange.to;
-		let ageToParam = '';
-		if (ageTo && !formGroupValue.demographicallyInformation.ageRange.toEqualsMax) {
-			ageToParam = 'age_to=' + ageTo;
-		}
-
-		const maritalStatus = formGroupValue.demographicallyInformation.maritalStatuses;
-		let maritalStatusParam = '';
-		if (maritalStatus) {
-			maritalStatusParam = 'marital_status=' + maritalStatus;
-		}
-
-		const name = formGroupValue.personalInformation.name;
-		let nameParam = '';
-		if (name) {
-			nameParam = 'const=' + name;
-		}
-
-		const mobile = formGroupValue.personalInformation.mobileNumber;
-		let mobileParam = '';
-		if (mobile) {
-			mobileParam = 'mobile=' + mobile;
-		}
-
-		const email = formGroupValue.personalInformation.email;
-		let emailParam = '';
-		if (email) {
-			emailParam = 'const=' + email;
-		}
-
-		const drivingLicense = formGroupValue.otherInformation.drivingLicense;
-		let drivingLicenseParam = '';
-		if (drivingLicense) {
-			drivingLicenseParam = 'driving_license=' + drivingLicense;
-		}
-
-		const profilePic = formGroupValue.otherInformation.profilePic;
-		let profilePicParam = '';
-		if (profilePic) {
-			profilePicParam = 'profile_pic=' + profilePic;
-		}
-
-		const elevatorPitch = formGroupValue.otherInformation.elevatorPitch;
-		let elevatorPitchParam = '';
-		if (elevatorPitch) {
-			elevatorPitchParam = 'elevator_pitch=' + elevatorPitch;
-		}
-
-		const lastActiveInDays = formGroupValue.otherInformation.lastActive;
-		let lastActiveInDaysParam = '';
-		if (lastActiveInDays) {
-			lastActiveInDaysParam = 'last_active_in_days=' + lastActiveInDays;
-		}
-		const term = formGroupValue.query;
-		let termParam = '';
-		if (term) {
-			termParam = 'const=' + term;
-		}
-
-		const paramArray = [
-			countryParam,
-			yearsOfExperienceFromParam,
-			yearsOfExperienceToParam,
-			functionalAreaParam,
-			sectorsParam,
-			highestEducationParam,
-			experienceLevelParam,
-			salaryFromParam,
-			salaryToParam,
-			expectedSalaryFromParam,
-			expectedSalaryToParam,
-			companyNameParam,
-			universityParam,
-			studyFieldParam,
-			languagesParam,
-			nationalityParam,
-			visaStatusParam,
-			genderParam,
-			ageFromParam,
-			ageToParam,
-			maritalStatusParam,
-			nameParam,
-			mobileParam,
-			emailParam,
-			drivingLicenseParam,
-			profilePicParam,
-			elevatorPitchParam,
-			lastActiveInDaysParam,
-			termParam,
-		]
-			.filter((param: string) => param)
-			.join('&');
-
-		this.talentAcquisitionService
-			.getApplicantsList(this.jobId, this.activeStage._id, 1, paramArray)
-			.subscribe((data: any) => {
-				this.applicantsList = data as Applicants;
-				this.setPagination(1, data.totalDocs, data.limit);
-			});
+	reset(): void {
+		this.getApplicantsList(this.jobId, this.activeStage._id);
 	}
 }
