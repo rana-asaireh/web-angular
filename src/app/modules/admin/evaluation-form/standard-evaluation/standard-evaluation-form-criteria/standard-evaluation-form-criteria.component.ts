@@ -32,7 +32,6 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 		}
 		this.criteriaValue = new NgbRadio({
 			key: inputKey,
-			value: false,
 			label: '',
 			config: {
 				classes: 'w-100',
