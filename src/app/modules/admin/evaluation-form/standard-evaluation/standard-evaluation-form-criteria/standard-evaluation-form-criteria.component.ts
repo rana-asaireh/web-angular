@@ -1,8 +1,5 @@
 import { Component, OnInit, Input } from '@angular/core';
-import { InputBase } from '@shared/components/form-inputs/input-base';
-import { Radio } from '@shared/components/form-inputs/components/radio/radio';
-import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { FormGroup } from '@angular/forms';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { EVALUATION_FORM_VALUES } from '@shared/constants';
 
 @Component({
@@ -14,37 +11,31 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 	@Input() criteria: any;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isPreview = true;
-	criteriaValue!: InputBase<string | boolean>;
+	inputKey = '';
+	evaluationLevels = [
+		{ value: EVALUATION_FORM_VALUES.EXCELLENT, label: 'settings.evaluation_form.excellent' },
+		{ value: EVALUATION_FORM_VALUES.GOOD, label: 'settings.evaluation_form.good' },
+		{ value: EVALUATION_FORM_VALUES.MODERATE, label: 'settings.evaluation_form.moderate' },
+		{ value: EVALUATION_FORM_VALUES.MARGINAL, label: 'settings.evaluation_form.marginal' },
+		{ value: EVALUATION_FORM_VALUES.POOR, label: 'settings.evaluation_form.poor' },
+	];
 
-	constructor(private inputsGeneratorService: InputsGeneratorService) {}
+	constructor() {}
 
 	ngOnInit(): void {
 		this.addCriteriaValueToForm();
 	}
 
 	addCriteriaValueToForm(): void {
-		let inputKey = '';
 		if (this.isPreview) {
-			inputKey = this.criteria.display_name;
+			this.inputKey = this.criteria.display_name;
 		} else {
-			inputKey = this.criteria._id;
+			this.inputKey = this.criteria._id;
 		}
-		this.criteriaValue = new Radio({
-			key: inputKey,
-			value: false,
-			label: '',
-			config: {
-				classes: 'justify-content-around',
-				values: [
-					{ value: EVALUATION_FORM_VALUES.EXCELLENT, label: '', classes: 'container-radio xlg' },
-					{ value: EVALUATION_FORM_VALUES.VERY_GOOD, label: '', classes: 'container-radio xlg' },
-					{ value: EVALUATION_FORM_VALUES.GOOD, label: '', classes: 'container-radio xlg' },
-					{ value: EVALUATION_FORM_VALUES.FAIR, label: '', classes: 'container-radio xlg' },
-					{ value: EVALUATION_FORM_VALUES.POOR, label: '', classes: 'container-radio xlg' },
-				],
-			},
-			validation: { required: true },
-		});
-		this.form.addControl(inputKey, this.inputsGeneratorService.generateFormControl(this.criteriaValue));
+		this.form.addControl(this.inputKey, new FormControl('', [Validators.required]));
+	}
+
+	get field(): any {
+		return this.form.get(this.inputKey);
 	}
 }
