@@ -36,22 +36,22 @@ jobs:
         docker push $REG/$REPOSITORY:latest
         echo "::set-output name=image::$REG/$REPOSITORY:$IMAGE_TAG"
         
-      - name: Notify slack success
-        if: success()
-        env:
-            SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
-        uses: voxmedia/github-action-slack-notify-build@v1
-        with:
-            channel: eventafier
-            status: SUCCESS
-            color: good
+    - name: Notify slack success
+      if: success()
+      env:
+        SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+      uses: voxmedia/github-action-slack-notify-build@v1
+      with:
+        channel: eventafier
+        status: SUCCESS
+        color: good
 
-      - name: Notify slack fail
-        if: failure()
-        env:
-            SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
-        uses: voxmedia/github-action-slack-notify-build@v1
-        with:
-            channel: eventafier
-            status: FAILED
-            color: danger
+    - name: Notify slack fail
+      if: failure()
+      env:
+        SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+      uses: voxmedia/github-action-slack-notify-build@v1
+      with:
+        channel: eventafier
+        status: FAILED
+        color: danger 
