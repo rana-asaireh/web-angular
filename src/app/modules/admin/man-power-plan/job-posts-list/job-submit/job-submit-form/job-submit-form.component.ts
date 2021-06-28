@@ -523,7 +523,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					this.loadGender(this.genderInfo.genderList.nextPage, true, this.genderInfo.term);
 				}
 			},
-			validation: { required: true },
 			lastRequestedPage: 0,
 			lastScroll: 0,
 		},
@@ -550,7 +549,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					);
 				}
 			},
-			validation: { required: true },
 			lastRequestedPage: 0,
 			lastScroll: 0,
 		},
