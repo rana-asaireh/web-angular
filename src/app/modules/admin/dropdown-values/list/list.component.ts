@@ -157,11 +157,11 @@ export class ListComponent implements OnInit {
 				? [
 						{
 							inputName: 'experienceTo',
-							inputValue: (item as any).experience_to + '',
+							inputValue: (item as any).experience_to.toString(),
 						},
 						{
 							inputName: 'experienceFrom',
-							inputValue: (item as any).experience_from + '',
+							inputValue: (item as any).experience_from.toString(),
 						},
 				  ]
 				: [];
