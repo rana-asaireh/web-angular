@@ -1,45 +1,47 @@
-<div class="w-100 h-100 bg-white d-flex flex-column justify-content-center align-items-center p-5">
-	<div class="w-100 d-flex justify-content-between align-items-center">
-		<hyr-logo [clickable]="false"></hyr-logo>
-		<hyr-button type="button" classes="fs-18" icon="close" (clicked)="modal.dismiss()"></hyr-button>
-	</div>
-
-	<div class="w-100 d-flex flex-column justify-content-center align-items-center px-5 pb-2">
-		<div class="w-100 mb-2">
-			<hyr-standard-evaluation-form-head></hyr-standard-evaluation-form-head>
+<div class="overflow-auto">
+	<div class="w-100 bg-white d-flex flex-column justify-content-center align-items-center p-5">
+		<div class="w-100 d-flex justify-content-between align-items-center">
+			<hyr-logo [clickable]="false"></hyr-logo>
+			<hyr-button type="button" classes="fs-18" icon="close" (clicked)="modal.dismiss()"></hyr-button>
 		</div>
-		<div class="w-100 mt-1">
-			<form [formGroup]="form">
-				<div *ngFor="let category of categories; index as i">
-					<hyr-standard-evaluation-form-category
-						[category]="category"
-						[form]="categoryFormGroups[i]"
-						[isPreview]="isPreview"
-					>
-					</hyr-standard-evaluation-form-category>
-				</div>
-			</form>
-		</div>
-	</div>
 
-	<div class="w-100 px-5">
-		<h5>{{ 'settings.evaluation_form.general_comments' | translate }}</h5>
-		<hyr-form-input [input]="generalComments" [form]="form"></hyr-form-input>
-	</div>
-	<div class="d-flex justify-content-center align-items-center my-3" *ngIf="!isPreview && !disableForm">
-		<hyr-button
-			type="button"
-			classes="btn-outline-primary mx-1"
-			label="settings.evaluation_form.cancel"
-			(clicked)="modal.dismiss()"
-		>
-		</hyr-button>
-		<hyr-button
-			type="button"
-			classes="btn-primary mx-1"
-			label="settings.evaluation_form.submit"
-			(clicked)="submitEvaluationForm()"
-		>
-		</hyr-button>
+		<div class="w-100 d-flex flex-column justify-content-center align-items-center px-5 pb-2">
+			<div class="w-100 mb-2">
+				<hyr-standard-evaluation-form-head></hyr-standard-evaluation-form-head>
+			</div>
+			<div class="w-100 mt-1">
+				<form [formGroup]="form">
+					<div *ngFor="let category of categories; index as i">
+						<hyr-standard-evaluation-form-category
+							[category]="category"
+							[form]="categoryFormGroups[i]"
+							[isPreview]="isPreview"
+						>
+						</hyr-standard-evaluation-form-category>
+					</div>
+				</form>
+			</div>
+		</div>
+
+		<div class="w-100 px-5">
+			<h5>{{ 'settings.evaluation_form.general_comments' | translate }}</h5>
+			<hyr-form-input [input]="generalComments" [form]="form"></hyr-form-input>
+		</div>
+		<div class="d-flex justify-content-center align-items-center my-3" *ngIf="!isPreview && !disableForm">
+			<hyr-button
+				type="button"
+				classes="btn-outline-primary mx-1"
+				label="settings.evaluation_form.cancel"
+				(clicked)="modal.dismiss()"
+			>
+			</hyr-button>
+			<hyr-button
+				type="button"
+				classes="btn-primary mx-1"
+				label="settings.evaluation_form.submit"
+				(clicked)="submitEvaluationForm()"
+			>
+			</hyr-button>
+		</div>
 	</div>
 </div>

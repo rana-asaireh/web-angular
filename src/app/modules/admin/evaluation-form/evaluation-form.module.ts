@@ -16,6 +16,7 @@ import { AddCategoryFormComponent } from './submit-evaluation/select-category/ad
 import { StandardEvaluationFormHeadComponent } from './standard-evaluation/standard-evaluation-form-head/standard-evaluation-form-head.component';
 import { StandardEvaluationFormCategoryComponent } from './standard-evaluation/standard-evaluation-form-category/standard-evaluation-form-category.component';
 import { StandardEvaluationFormCriteriaComponent } from './standard-evaluation/standard-evaluation-form-criteria/standard-evaluation-form-criteria.component';
+import { NgbButtonsModule } from '@ng-bootstrap/ng-bootstrap';
 
 @NgModule({
 	declarations: [
@@ -32,7 +33,7 @@ import { StandardEvaluationFormCriteriaComponent } from './standard-evaluation/s
 		StandardEvaluationFormCategoryComponent,
 		StandardEvaluationFormCriteriaComponent,
 	],
-	imports: [CommonModule, EvaluationFormRoutingModule, SharedModule, ReactiveFormsModule],
+	imports: [CommonModule, EvaluationFormRoutingModule, SharedModule, ReactiveFormsModule, NgbButtonsModule],
 	exports: [],
 })
 export class EvaluationFormModule {}
