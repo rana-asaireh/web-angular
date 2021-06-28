@@ -4,6 +4,7 @@ import { FilterAccordionSection } from '@shared/models/filterAccordionSection.mo
 import { Pagination } from '@shared/models/pagination.model';
 import { SharedApplicationsList } from '@shared/models/shared-application.model';
 import { TalentAcquisitionService } from '../../../talent-acquisition/services/talent-acquisition.service';
+import { scrollTo } from '@shared/utilities/scroll-to';
 
 @Component({
 	selector: 'hyr-shared-applications-list',
@@ -33,11 +34,13 @@ export class SharedApplicationsListComponent implements OnInit {
 			})
 			.subscribe(response => {
 				this.sharedApplicationsList = response;
+				this.setPagination(response.page, response.totalDocs, response.limit);
 			});
 	}
 
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+		scrollTo();
 		this.loadSharedApplications();
 	}
 
