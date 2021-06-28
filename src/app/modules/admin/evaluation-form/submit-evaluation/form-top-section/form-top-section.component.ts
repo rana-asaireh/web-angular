@@ -39,7 +39,7 @@ export class FormTopSectionComponent implements OnInit, OnChanges {
 		new TextBox({
 			key: 'very_good',
 			label: '',
-			placeholder: 'settings.evaluation_form.very_good',
+			placeholder: 'settings.evaluation_form.good',
 			config: {
 				isReadOnly: true,
 				addonLabel: '80%',
@@ -49,7 +49,7 @@ export class FormTopSectionComponent implements OnInit, OnChanges {
 		new TextBox({
 			key: 'good',
 			label: ' ',
-			placeholder: 'settings.evaluation_form.good',
+			placeholder: 'settings.evaluation_form.moderate',
 			config: {
 				isReadOnly: true,
 				addonLabel: '60%',
@@ -59,7 +59,7 @@ export class FormTopSectionComponent implements OnInit, OnChanges {
 		new TextBox({
 			key: 'fair',
 			label: '',
-			placeholder: 'settings.evaluation_form.fair',
+			placeholder: 'settings.evaluation_form.marginal',
 			config: {
 				isReadOnly: true,
 				addonLabel: '40%',
