@@ -22,11 +22,18 @@
 			<a ngbNavLink>{{ 'settings.offer_settings.' + SALARY_BENEFITS_TYPES[benefitTypeTab] | translate }}</a>
 
 			<ng-template ngbNavContent>
+				<div *ngIf="activeTab === benefitTypeTab.toLowerCase()">
+					<hyr-no-results-found
+						labelClasses="fs-18"
+						label="settings.offer_settings.no_benefits_found"
+						[icon]="noBenefitsIcon"
+						[noResultsFound]="!benefitsToShow[SALARY_BENEFITS_TYPES[benefitTypeTab]].length"
+					></hyr-no-results-found>
+				</div>
 				<div *ngFor="let benefit of benefitsToShow[SALARY_BENEFITS_TYPES[benefitTypeTab]]; let index = index">
 					<h5 class="text-warning fs-16 my-3" *ngIf="showPercentageTotalWarningMessage && index === 0">
 						{{ 'settings.offer_settings.total_main_percentage_should_equal_100' | translate }}
 					</h5>
-
 					<hyr-main-benefit-item-form
 						[mainBenefits]="mainBenefits"
 						[mainBenefitFormGroup]="benefitsToShowFormGroup(index, SALARY_BENEFITS_TYPES[benefitTypeTab])"

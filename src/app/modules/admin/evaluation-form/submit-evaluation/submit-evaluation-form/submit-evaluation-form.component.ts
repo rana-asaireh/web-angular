@@ -209,7 +209,12 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 			return;
 		}
 		const categories = this.generateEvaluationFormPayload().categories;
-		const modal = this.modalService.open(StandardEvaluationFormComponent, { size: 'xl' });
+		const modal = this.modalService.open(StandardEvaluationFormComponent, {
+			centered: true,
+			scrollable: true,
+			size: 'xl',
+			windowClass: 'modal-dialog-scrollable',
+		});
 
 		modal.componentInstance.categories = categories;
 	}
