@@ -93,20 +93,21 @@ export class DropdownComponent implements OnInit, OnChanges {
 	ngOnChanges(changes: SimpleChanges): void {
 		// if currentOption property available in config and the current value not available in options list , then will push it
 		if (changes.input && changes.input.currentValue.config && changes.input.currentValue.config.currentOption) {
-			const selectedOptionIndex = changes.input.currentValue.options.findIndex((option: any) => {
-				return option.key === changes.input.currentValue.config.currentOption.key;
-			});
-
-			if (
-				selectedOptionIndex === -1 &&
-				this.input.options &&
-				changes.input.currentValue.config.currentOption._id !== -1 &&
-				Object.keys(changes.input.currentValue.config.currentOption).length
-			) {
-				if (changes.input.currentValue.config.currentOption.value) {
-					this.input.options.push(changes.input.currentValue.config.currentOption);
-				}
+			let currentOptions: any = [];
+			if (!changes.input.currentValue.config.currentOption?.length) {
+				currentOptions.push(changes.input.currentValue.config.currentOption);
+			} else {
+				currentOptions = changes.input.currentValue.config.currentOption;
 			}
+			currentOptions?.forEach((currentOption: any) => {
+				if (!this.input.options?.find((option: any) => option.key === currentOption.key)) {
+					this.input.options?.splice(
+						0,
+						this.input.options.length,
+						...this.input.options.concat(currentOptions),
+					);
+				}
+			});
 		}
 	}
 }

@@ -47,6 +47,7 @@ export class OfferRequisitionSubmitFormComponent implements OnInit {
 			hideTopLabel: true,
 			multiple: true,
 			isSearchable: true,
+            currentOption: [],
 		},
 	});
 
@@ -57,6 +58,7 @@ export class OfferRequisitionSubmitFormComponent implements OnInit {
 		private fullName: FullNamePipe,
 		private usersService: UsersService,
 	) {}
+
 	ngOnInit(): void {
 		this.loadUsers();
         this.formGroup.addControl(
@@ -175,18 +177,19 @@ export class OfferRequisitionSubmitFormComponent implements OnInit {
 				value: this.fullName.transform(user),
 			};
 		});
-        // attach distinct pre selected options
-		this.currentOfferRequisition?.final_approvers?.forEach((finalApprover: FinalApprovers) => {
+        const currentOptions: any[] = [];
+        this.currentOfferRequisition?.final_approvers?.forEach((finalApprover: FinalApprovers) => {
 			finalApprover.approvers.forEach((approver: User, index: number) => {
-				if (!this.approvers.options?.find((option: any) => option.key === approver._id)) {
-					this.approvers.options?.unshift({
-						id: this.approvers.options.length + index,
+                currentOptions?.unshift({
+						id: (this.approvers?.options?.length || -1) + index,
 						key: approver._id,
 						value: approver.full_name || '',
 					});
-				}
 			});
 		});
+        if (this.approvers?.config?.currentOption) {
+            this.approvers.config.currentOption = currentOptions;
+        }
 	}
 
 	loadUsers(searchQuery: any = ''): void {

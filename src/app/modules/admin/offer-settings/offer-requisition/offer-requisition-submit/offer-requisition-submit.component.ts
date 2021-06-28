@@ -16,7 +16,7 @@ export class OfferRequisitionSubmitComponent implements OnInit {
 	loading = false;
 	currentOfferRequisition: OfferRequisition | undefined;
 	isApproverFirst = true;
-    loaded = false;
+	loaded = false;
 
 	constructor(
 		private activatedRoute: ActivatedRoute,
@@ -28,14 +28,22 @@ export class OfferRequisitionSubmitComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.type = this.activatedRoute.snapshot.paramMap.get('type');
-		this.offerRequisitionService.get().subscribe((result: OfferRequisition) => {
-			this.currentOfferRequisition = result;
-            this.loaded = true;
-		}, () => { this.loaded = true });
-
 		this.activatedRoute.queryParams.subscribe(params => {
 			this.isApproverFirst = params.approvers_first;
 		});
+		this.loadOfferRequisition();
+	}
+
+	loadOfferRequisition(): void {
+		this.offerRequisitionService.get().subscribe(
+			(result: OfferRequisition) => {
+				this.currentOfferRequisition = result;
+				this.loaded = true;
+			},
+			() => {
+				this.loaded = true;
+			},
+		);
 	}
 
 	submitOfferRequisition(data: any): void {
