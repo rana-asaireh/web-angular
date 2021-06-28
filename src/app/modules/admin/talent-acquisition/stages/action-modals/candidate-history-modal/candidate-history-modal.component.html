@@ -10,6 +10,10 @@
 	>
 		<hyr-candidate-history-item class="w-100" [historyItem]="historyItem"></hyr-candidate-history-item>
 	</div>
+	<hyr-no-results-found
+		[noResultsFound]="!this.candidateHistoryList?.length"
+		label="talent_acquisition.no_history_found"
+	></hyr-no-results-found>
 </div>
 <div class="modal-footer d-flex">
 	<hyr-button

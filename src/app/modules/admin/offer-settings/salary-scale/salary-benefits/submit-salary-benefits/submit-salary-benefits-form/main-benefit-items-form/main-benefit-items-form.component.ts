@@ -37,6 +37,10 @@ export class MainBenefitItemsFormComponent implements OnInit {
 		amount: [],
 		percentage: [],
 	};
+	noBenefitsIcon = {
+		size: 'fs-40',
+		name: 'request_quote',
+	};
 
 	ngOnInit(): void {
 		this.activeTab = SALARY_BENEFITS_TYPES.FREE_TEXT;

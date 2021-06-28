@@ -6,7 +6,6 @@ import { getPaginationInitials } from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
 import { JobPosts } from '@shared/models/job-post.model';
 import { FilterAccordionSection } from '@shared/models/filterAccordionSection.model';
-import { Observable } from 'rxjs';
 import { ProcessFiltersService } from 'src/app/modules/admin/talent-acquisition/candidate-search/candidates-list/process-filters.service';
 import { FormGroup } from '@angular/forms';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -113,52 +112,6 @@ export class AllJobsComponent implements OnInit {
 		return filterSections;
 	}
 
-	loadFiltersData(): void {
-		const filterSections = this.loadFiltersSchema();
-		this.filterService.getSchema(filterSections).subscribe((result: any) => {
-			Object.keys(filterSections).forEach((index: any) => {
-				if (filterSections[index]?.dropDownChildren) {
-					filterSections[index].children = this.filterService.getSectionChildren(
-						result[filterSections[index].key],
-					);
-				}
-			});
-			this.filterSections = filterSections;
-		});
-	}
-	searchUpdated(event: any): void {
-		let loadData: Observable<any> = new Observable();
-		switch (event.key) {
-			case 'country':
-				loadData = this.filterService.getCountriesList(event?.event.control?.value);
-				break;
-			case 'sector':
-				loadData = this.filterService.getSectorsList(event?.event.control?.value);
-				break;
-			case 'functional_area':
-				loadData = this.filterService.getFunctionalAreasList(event?.event.control?.value);
-				break;
-			case 'experience_level':
-				loadData = this.filterService.getExperienceLevelsList(event?.event.control?.value);
-				break;
-			case 'highest_education':
-				loadData = this.filterService.getEducationQualificationsList(event?.event.control?.value);
-				break;
-			default:
-				break;
-		}
-		if (loadData) {
-			loadData?.subscribe((data: any) => {
-				const filterIndex = this.filterService.getFilterItemIndex(event.key, this.filterSections);
-				this.jobSeekerJobsService.fillDropDownOption(data.docs).then((list: any) => {
-					this.filterSections[filterIndex].children = list;
-				});
-				this.searchTerm = event.event.control?.value;
-				this.filterSections = [...this.filterSections];
-			});
-		}
-	}
-
 	getJobsList(page: number): any {
 		this.params = {
 			...this.params,
@@ -175,7 +128,7 @@ export class AllJobsComponent implements OnInit {
 
 	fillFilterSections(): void {
 		if (this.filters) {
-			// make a copy of teh previous selected filters
+			// make a copy of the previous selected filters
 			const preFilters = { ...this.formGroup.value };
 			this.filterSections = this.filterService.getFilterFacets(this.filters, this.filterSections);
 			// give some time for left-side-filter to re-render
@@ -259,13 +212,7 @@ export class AllJobsComponent implements OnInit {
 
 	reset(): void {
 		this.params = {};
-		this.jobPosts = {
-			docs: [],
-			totalDocs: 0,
-			totalPages: 0,
-			limit: 0,
-		};
 		this.formGroup.reset();
-		this.loadFiltersData();
+        this.getJobsList(1);
 	}
 }

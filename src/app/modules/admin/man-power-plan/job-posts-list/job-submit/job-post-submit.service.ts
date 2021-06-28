@@ -90,8 +90,8 @@ export class JobPostSubmitService {
 				visa_status: formData.visaStatus,
 				driving_license: !!formData.drivingLicense,
 				country: formData.country,
-				gender: formData.gender,
-				marital_status: formData.martialStatus,
+				...(formData.gender && { gender: formData.gender }),
+				...(formData.martialStatus && { marital_status: formData.martialStatus }),
 			},
 			selection_criteria: {
 				applicant_location: !!formData.criteriaApplicantLocation,
