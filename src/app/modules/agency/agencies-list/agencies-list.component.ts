@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FilterAccordionSection, Filters } from '@shared/models/filterAccordionSection.model';
 import { ADMIN_ROLES, getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { TranslateService } from '@ngx-translate/core';
@@ -34,7 +34,7 @@ export class AgenciesListComponent implements OnInit {
 	canUpdate = false;
 	canDelete = false;
 	filters: Filters | null = null;
-	params = {};
+	params = {}; // search api query params
 	constructor(
 		private translateService: TranslateService,
 		public modalService: NgbModal,
@@ -44,7 +44,6 @@ export class AgenciesListComponent implements OnInit {
 		private processFilterService: ProcessFiltersService,
 		private translate: TranslateService,
 		private filterService: FiltersSchemaService,
-		private changeRef: ChangeDetectorRef,
 	) {}
 
 	ngOnInit(): void {
@@ -60,7 +59,6 @@ export class AgenciesListComponent implements OnInit {
 	}
 
 	getFiltersSchema(): FilterAccordionSection[] {
-		this.changeRef.detectChanges();
 		const filterSections: FilterAccordionSection[] = [
 			{
 				type: 'accordion',
@@ -147,7 +145,7 @@ export class AgenciesListComponent implements OnInit {
 
 	fillFilterSections(): void {
 		if (this.filters) {
-			// make a copy of teh previous selected filters
+			// make a copy of the previous selected filters
 			const preFilters = { ...this.filtersFormGroup.value };
 			this.filterSections = this.filterService.getFilterFacets(this.filters, this.filterSections);
 			// give some time for left-side-filter to re-render
