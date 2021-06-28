@@ -1,4 +1,4 @@
-<div [formGroup]="form" class="d-flex" [ngClass]="input.config?.classes">
+<div [formGroup]="form" class="d-flex" [ngClass]="input.config?.classes" *ngIf="!input.config?.isNgbRadio">
 	<div *ngFor="let radio of input?.config?.values; index as i">
 		<input
 			type="radio"
@@ -15,21 +15,24 @@
 		<span class="checkmark"></span>
 	</div>
 </div>
-
-<!--Will be deleted soon after migrate to new implemntation-->
-<div *ngIf="fGroupName">
-	<div class="d-flex flex-row align-items-center form-check container-radio" [formGroup]="form">
-		<input
-			[id]="fGroupName"
-			type="radio"
-			[value]="controlName"
-			[formControlName]="input['key']"
-			aria-label="radio"
-			(change)="inputChanged($event)"
-		/>
-		<label class="form-check-label px-2" [for]="fGroupName">
-			{{ input['label'] + controlName | translate }}
+<!-- ngb radio -->
+<div [formGroup]="form" *ngIf="input.config?.isNgbRadio">
+	<div
+		class="btn-group btn-group-toggle"
+		ngbRadioGroup
+		[formControlName]="input.key"
+		[ngClass]="input.config?.classes"
+	>
+		<label ngbButtonLabel class="btn-outline-primary" *ngFor="let radio of input?.config?.values; index as i">
+			<input
+				ngbButton
+				type="radio"
+				[value]="radio.value"
+				[id]="input.key + i"
+				[ngClass]="radio.classes"
+				(change)="inputChanged(radio.value)"
+			/>
+			{{ radio.label | translate }}
 		</label>
-		<span class="checkmark"></span>
 	</div>
 </div>

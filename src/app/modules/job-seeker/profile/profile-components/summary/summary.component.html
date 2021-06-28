@@ -6,6 +6,7 @@
 		<div class="pb-3 px-1">
 			<span class="text-body-color fs-13">
 				{{ fields?.summary }}
+                <hyr-empty-profile-section *ngIf="!fields?.summary"></hyr-empty-profile-section>
 			</span>
 		</div>
 	</div>

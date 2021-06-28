@@ -124,7 +124,12 @@ export class ScheduledInterviewItemComponent implements OnInit {
 
 	openEvaluationFormModal(formValue?: any): void {
 		const form: FormGroup = new FormGroup({});
-		const modal = this.modalService.open(StandardEvaluationFormComponent, { size: 'xl' });
+		const modal = this.modalService.open(StandardEvaluationFormComponent, {
+			centered: true,
+			scrollable: true,
+			size: 'xl',
+			windowClass: 'modal-dialog-scrollable',
+		});
 		modal.componentInstance.categories = this.evaluationForm?.categories;
 		modal.componentInstance.form = form;
 		modal.componentInstance.isPreview = false;
