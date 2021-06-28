@@ -1385,7 +1385,8 @@
 		"waiting_to_be_handled": "this file should be handled by {{incharge}}",
 		"waiting_to_submit": "this field should be submitted by {{incharge}}",
 		"upload_date": "Upload Date",
-		"candidate_added_to_folder_successfully": "Candidate added to folder successfully"
+		"candidate_added_to_folder_successfully": "Candidate added to folder successfully",
+        "no_history_found":"No history found for this candidate"
 	},
 	"candidate_search": {
 		"all_candidates": "All candidates",
