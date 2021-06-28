@@ -15,9 +15,6 @@ export class RadioComponent implements OnInit {
 	// unique value for each radio button in group
 	@Input() controlName: any;
 
-	// each element should has unique group value name
-	@Input() fGroupName = '';
-
 	constructor() {
 		this.input = {
 			value: '',

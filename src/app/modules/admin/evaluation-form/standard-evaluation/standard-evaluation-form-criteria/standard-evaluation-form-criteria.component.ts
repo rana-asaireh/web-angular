@@ -1,7 +1,7 @@
 import { Component, OnInit, Input } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
-import { NgbRadio } from '@shared/components/form-inputs/components/ngb-radio/ngb-radio';
+import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { EVALUATION_FORM_VALUES } from '@shared/constants';
@@ -30,12 +30,13 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 		} else {
 			inputKey = this.criteria._id;
 		}
-		this.criteriaValue = new NgbRadio({
+		this.criteriaValue = new Radio({
 			key: inputKey,
 			label: '',
 			config: {
 				classes: 'w-100',
 				hideTopLabel: true,
+				isNgbRadio: true,
 				values: [
 					{
 						value: EVALUATION_FORM_VALUES.EXCELLENT,
