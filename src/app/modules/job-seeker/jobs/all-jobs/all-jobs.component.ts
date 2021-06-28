@@ -128,7 +128,7 @@ export class AllJobsComponent implements OnInit {
 
 	fillFilterSections(): void {
 		if (this.filters) {
-			// make a copy of teh previous selected filters
+			// make a copy of the previous selected filters
 			const preFilters = { ...this.formGroup.value };
 			this.filterSections = this.filterService.getFilterFacets(this.filters, this.filterSections);
 			// give some time for left-side-filter to re-render

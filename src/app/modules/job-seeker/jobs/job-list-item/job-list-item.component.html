@@ -1,7 +1,10 @@
 <div class="row no-gutters justify-content-between bg-white w-100 primary-radius light-shadow mb-2 p-4">
 	<div class="d-flex col-9 flex-row h-100">
-		<div class="d-flex align-items-center justify-content-center primary-radius primary-border p-2">
-			<hyr-logo></hyr-logo>
+		<div
+			[routerLink]="['details', jobPost._id]"
+			class="d-flex align-items-center justify-content-center primary-radius primary-border p-2 cursor-pointer"
+		>
+			<hyr-logo [clickable]="false"></hyr-logo>
 		</div>
 		<div class="d-flex flex-column mx-3">
 			<h6 class="font-weight-bold fs-15">{{ jobPost?.basic_details?.title }}</h6>

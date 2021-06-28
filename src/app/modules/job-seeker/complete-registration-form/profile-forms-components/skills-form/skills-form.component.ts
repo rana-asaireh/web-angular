@@ -8,7 +8,7 @@ import {
 	Output,
 	SimpleChanges,
 } from '@angular/core';
-import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
+import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -77,6 +77,7 @@ export class SkillsFormComponent implements OnInit, OnChanges {
 							skill: this.inputsGenerator.generateFormControl(this.skill),
 						});
 					}),
+					[Validators.minLength(3), Validators.maxLength(5)],
 				),
 			);
 		} else {
@@ -95,6 +96,7 @@ export class SkillsFormComponent implements OnInit, OnChanges {
 							skill: this.inputsGenerator.generateFormControl(this.skill),
 						});
 					}),
+					[Validators.minLength(3), Validators.maxLength(5)],
 				),
 			);
 

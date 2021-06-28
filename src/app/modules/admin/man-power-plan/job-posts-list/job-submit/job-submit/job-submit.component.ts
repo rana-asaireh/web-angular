@@ -11,10 +11,10 @@ import { OrgStructureUnitsService } from '../../../../org-structure/org-structur
 import { SalaryScaleService } from '../../../../offer-settings/salary-scale/service/salary-scale.service';
 import { TranslateService } from '@ngx-translate/core';
 import { combineLatest } from 'rxjs';
-import { JOB_POST_ITEM_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { JOB_POST_ITEM_ACTIONS, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { JobPost, UnitApprover } from '@shared/models/job-post.model';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
-import { ActivatedRoute, ParamMap } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { JobPostSubmitService } from '../job-post-submit.service';
 
@@ -38,6 +38,7 @@ export class JobSubmitComponent implements OnInit {
 	salaryScaleLevels: ScaleLevel[] = [];
 	salaryScaleLevelsCopy: ScaleLevel[] = [];
 	nominatedCandidatesCVsUploaded: boolean[] = [];
+	nominatedCandidatesEmailsUnique: boolean[] = [];
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -50,14 +51,17 @@ export class JobSubmitComponent implements OnInit {
 		private translateService: TranslateService,
 		private activatedRoute: ActivatedRoute,
 		private location: Location,
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {
 		this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
 			this.id = params.get('id') as string;
-			this.activatedRoute.queryParams.subscribe(queryStrings => {
-				this.requestJob = queryStrings.requestJob;
-			});
+			if (this.id) {
+				this.activatedRoute.queryParams.subscribe(queryStrings => {
+					this.requestJob = queryStrings.requestJob !== 'false';
+				});
+			}
 		});
 		this.loadData();
 	}
@@ -88,7 +92,7 @@ export class JobSubmitComponent implements OnInit {
 	closeModal(): void {
 		this.form.markAllAsTouched();
 		scrollToFirstInvalidControl();
-		if (this.form.valid) {
+		if (this.form.valid && this.allNominatedCandidatesEmailsUnique()) {
 			if (!this.startAndExpiryDatesValid()) {
 				this.toastService.show(this.translateService.instant('man_power_plan.start_expiry_dates_validation'), {
 					classname: 'bg-danger text-light',
@@ -193,6 +197,10 @@ export class JobSubmitComponent implements OnInit {
 
 	allNominatedCandidatesCVsUploaded(): boolean {
 		return this.nominatedCandidatesCVsUploaded.every(cvUploaded => cvUploaded);
+	}
+
+	allNominatedCandidatesEmailsUnique(): boolean {
+		return this.nominatedCandidatesEmailsUnique.every(emailUnique => emailUnique);
 	}
 
 	startAndExpiryDatesValid(): boolean {
@@ -303,9 +311,16 @@ export class JobSubmitComponent implements OnInit {
 						classname: 'bg-success text-light',
 						delay: TOAST_DEFAULT_DELAY,
 					});
+
+					setTimeout(() => {
+						this.router.navigate(['/admin/man-power-plan']);
+					}, REDIRECT_AFTER_TIME);
 				});
 			} else {
 				resolve({});
+				setTimeout(() => {
+					this.router.navigate(['/admin/man-power-plan']);
+				}, REDIRECT_AFTER_TIME);
 			}
 		});
 	}

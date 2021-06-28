@@ -278,13 +278,17 @@ export class CountriesAndCitiesComponent implements OnInit {
 	}
 
 	onDeleteCountry(item: any): void {
+		const deleteMsg =
+			this.type === DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER
+				? 'settings.dropdown_values.universities_cities_linked_with_country_deleted'
+				: 'settings.dropdown_values.cities_linked_with_country_deleted';
 		this.dropdownValuesPopupService
 			.openDeleteConfirmation(
 				item[this.type + '_enabled']
 					? this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_delete')
 					: this.translate.instant('Restore'),
 				item[this.type + '_enabled']
-					? this.translate.instant('settings.dropdown_values.universities_cities_linked_with_country_deleted')
+					? this.translate.instant(deleteMsg)
 					: this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_restore'),
 			)
 			.result.then(

@@ -15,5 +15,6 @@
 			<span class="text-body-color">{{ 'job_seeker.' + (field.value.label || field.key) | translate }}</span>
 			<span class="font-weight-bold">{{ fields[field.key] | fieldParser: field.value.type }}</span>
 		</div>
+        <hyr-empty-profile-section *ngIf="!(schema | fieldsFilter)?.length"></hyr-empty-profile-section>
 	</div>
 </div>
