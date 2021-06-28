@@ -484,7 +484,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		{
 			classes: 'col-md-3 mb-3',
 			key: 'country',
-			label: 'country',
+			label: 'country_of_residence',
 			// its important to define options here so the field take it when you edit on it
 			options: [],
 			dropDownSearch: (event: any, field: JobPostField) => {
