@@ -1,14 +1,14 @@
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { ApplicationDetailService } from '../../../../admin/talent-acquisition/application-page/application-detail.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { downloadFile } from '@shared/utilities/download-file';
 import { FilesService } from '@shared/services/files.service';
 import { Applicant, JobOffer } from '@shared/models/applicant';
 import { SharedOffersModel } from '@shared/models/shared-offers.model';
+import { ApproveOfferModalComponent } from '../../../../admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/offer-action-form/shared-offer-actions-list/approve-offer-modal/approve-offer-modal.component';
 
 @Component({
 	selector: 'hyr-my-job-offer-stage',
@@ -29,6 +29,7 @@ export class MyJobOfferStageComponent implements OnInit {
 	sharedOffersList!: SharedOffersModel[];
 	isOfferActionButtonShown = true;
 	activeOffer: JobOffer | undefined;
+	acceptOfferModalReference: NgbModalRef | null = null;
 
 	ngOnInit(): void {
 		if (this.jobItem.job_offers) {
@@ -49,29 +50,24 @@ export class MyJobOfferStageComponent implements OnInit {
 	}
 
 	acceptOffer(): void {
-		const modal = this.modalService.open(ModalComponent, { centered: true });
-		modal.componentInstance.body = this.translateService.instant(
-			`talent_acquisition.are_you_sure_you_want_to_accept_this_offer`,
-		);
-		modal.result
-			.then(result => {
-				if (result) {
-					this.applicationDetailService
-						.offerActionForSeeker({ status: 1, offerId: this.activeOffer?._id })
-						.subscribe(() => {
-							this.isOfferActionButtonShown = false;
-							this.toastService.show(
-								this.translateService.instant('talent_acquisition.offer_approved_successfully'),
-								{
-									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
-								},
-							);
-						});
-				}
+		this.acceptOfferModalReference = this.modalService.open(ApproveOfferModalComponent, { centered: true });
+
+		this.acceptOfferModalReference.result
+			.then((data: any) => {
+				this.applicationDetailService
+					.offerActionForSeeker({ status: 1, offerId: this.activeOffer?._id, reason: data })
+					.subscribe(() => {
+						this.isOfferActionButtonShown = false;
+						this.toastService.show(
+							this.translateService.instant('talent_acquisition.offer_approved_successfully'),
+							{
+								classname: 'bg-success text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							},
+						);
+					});
 			})
-			.catch(() => {})
-			.finally();
+			.catch(() => {});
 	}
 
 	showRejectOfferModal(): void {
