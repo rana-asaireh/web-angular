@@ -58,6 +58,7 @@ export class CertificatesFormComponent implements OnInit {
 		value: '',
 		config: {
 			hideTopLabel: true,
+			showPreviewContainer: true,
 			accept: 'pdf/*',
 			icon: 'upload_file',
 			classes: 'text-primary fs-40',

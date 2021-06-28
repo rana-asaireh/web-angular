@@ -57,6 +57,7 @@ import { PreviewLinkComponent } from './profile/profile-components/certificates/
 import { SocialMediaFormComponent } from './profile/profile-components/general-information/social-media-form/social-media-form.component';
 import { TagsContentComponent } from './profile/profile-components/tags/tags-content/tags-content.component';
 import { WorkExperienceDateFormComponent } from './complete-registration-form/profile-forms-components/work-experiences-form/work-experience-date-form/work-experience-date-form.component';
+import { EmptyProfileSectionComponent } from './profile/profile-components/empty-profile-section/empty-profile-section.component';
 
 const components = [
 	CompleteRegistrationFormComponent,
@@ -108,9 +109,11 @@ const components = [
 	PreviewLinkComponent,
 	SocialMediaFormComponent,
 	TagsContentComponent,
+	WorkExperienceDateFormComponent,
+	EmptyProfileSectionComponent,
 ];
 @NgModule({
-	declarations: [components, WorkExperienceDateFormComponent],
+	declarations: [components],
 	imports: [CommonModule, JobSeekerRoutingModule, SharedModule, ReactiveFormsModule, NgbNavModule, NgbModule],
 	providers: [AgePipe],
 	exports: [components],

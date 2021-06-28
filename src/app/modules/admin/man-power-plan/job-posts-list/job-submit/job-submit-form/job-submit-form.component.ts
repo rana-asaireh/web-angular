@@ -53,6 +53,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() recruitersList: AdminsList | null = null;
 	@Input() salaryScaleLevels: ScaleLevel[] = [];
 	@Input() nominatedCandidatesCVsUploaded!: boolean[];
+	@Input() nominatedCandidatesEmailsUnique!: boolean[];
 	@Input() form: FormGroup = new FormGroup({});
 	title: InputBase<string> = new TextBox({
 		key: 'title',
@@ -310,7 +311,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					classes: 'col-md-6',
 					key: 'yearsOfExperienceFrom',
 					placeHolder: 'years_of_experience_from',
-					validation: { required: true },
+					validation: { required: true, min: 0 },
 				},
 				{
 					classes: 'col-md-6 mt-2 mt-md-0',
@@ -484,7 +485,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		{
 			classes: 'col-md-3 mb-3',
 			key: 'country',
-			label: 'country',
+			label: 'country_of_residence',
 			// its important to define options here so the field take it when you edit on it
 			options: [],
 			dropDownSearch: (event: any, field: JobPostField) => {
@@ -523,7 +524,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					this.loadGender(this.genderInfo.genderList.nextPage, true, this.genderInfo.term);
 				}
 			},
-			validation: { required: true },
 			lastRequestedPage: 0,
 			lastScroll: 0,
 		},
@@ -550,7 +550,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					);
 				}
 			},
-			validation: { required: true },
 			lastRequestedPage: 0,
 			lastScroll: 0,
 		},
