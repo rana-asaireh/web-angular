@@ -778,7 +778,8 @@
 		"shared_at": "Shared at",
 		"no_shared_offers": "No Shared Offers with you yet",
 		"history": "History",
-		"you_have_no_scheduled_interviews_yet": "You have no scheduled interviews yet"
+		"you_have_no_scheduled_interviews_yet": "You have no scheduled interviews yet",
+        "empty_section": "N/A"
 	},
 	"others": {
 		"submit": "Submit",
