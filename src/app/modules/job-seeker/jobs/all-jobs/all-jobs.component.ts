@@ -259,13 +259,7 @@ export class AllJobsComponent implements OnInit {
 
 	reset(): void {
 		this.params = {};
-		this.jobPosts = {
-			docs: [],
-			totalDocs: 0,
-			totalPages: 0,
-			limit: 0,
-		};
 		this.formGroup.reset();
-		this.loadFiltersData();
+        this.getJobsList(1);
 	}
 }
