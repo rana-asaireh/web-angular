@@ -324,9 +324,10 @@
 	</div>
 	<div class="bg-white primary-border primary-radius light-shadow mt-3" *ngIf="isFullDetails">
 		<hyr-job-post-nomination-form
-			[form]="form"
+			[formGroup]="form"
 			[formInitialValue]="formInitialValue"
 			[cvsUploaded]="nominatedCandidatesCVsUploaded"
+			[emailsUnique]="nominatedCandidatesEmailsUnique"
 		></hyr-job-post-nomination-form>
 	</div>
 </div>
