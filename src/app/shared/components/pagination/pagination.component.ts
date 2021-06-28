@@ -21,10 +21,9 @@ export class PaginationComponent implements OnChanges {
 
 	pageChange(event: any): void {
 		scrollTo();
-        if (this.page !== event) {
+		if (this.page !== event) {
 			this.page = event;
 			this.valueChange.emit(this.page);
 		}
 	}
-
 }
