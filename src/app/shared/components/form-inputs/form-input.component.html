@@ -52,14 +52,9 @@
 		>
 		</hyr-checkbox>
 
-		<!-- radio button
-		     for group of radios should accept unique fGroupName and controlName represent the current radio value and
-		     and group of radio buttons should receive same input
-		     -->
 		<hyr-radio
 			*ngSwitchCase="'radio'"
 			[controlName]="controlName"
-			[fGroupName]="fGroupName"
 			[input]="input"
 			[form]="form"
 			(inputUpdated)="radioInputUpdated($event)"
