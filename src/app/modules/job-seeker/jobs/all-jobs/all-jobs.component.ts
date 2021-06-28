@@ -113,52 +113,6 @@ export class AllJobsComponent implements OnInit {
 		return filterSections;
 	}
 
-	loadFiltersData(): void {
-		const filterSections = this.loadFiltersSchema();
-		this.filterService.getSchema(filterSections).subscribe((result: any) => {
-			Object.keys(filterSections).forEach((index: any) => {
-				if (filterSections[index]?.dropDownChildren) {
-					filterSections[index].children = this.filterService.getSectionChildren(
-						result[filterSections[index].key],
-					);
-				}
-			});
-			this.filterSections = filterSections;
-		});
-	}
-	searchUpdated(event: any): void {
-		let loadData: Observable<any> = new Observable();
-		switch (event.key) {
-			case 'country':
-				loadData = this.filterService.getCountriesList(event?.event.control?.value);
-				break;
-			case 'sector':
-				loadData = this.filterService.getSectorsList(event?.event.control?.value);
-				break;
-			case 'functional_area':
-				loadData = this.filterService.getFunctionalAreasList(event?.event.control?.value);
-				break;
-			case 'experience_level':
-				loadData = this.filterService.getExperienceLevelsList(event?.event.control?.value);
-				break;
-			case 'highest_education':
-				loadData = this.filterService.getEducationQualificationsList(event?.event.control?.value);
-				break;
-			default:
-				break;
-		}
-		if (loadData) {
-			loadData?.subscribe((data: any) => {
-				const filterIndex = this.filterService.getFilterItemIndex(event.key, this.filterSections);
-				this.jobSeekerJobsService.fillDropDownOption(data.docs).then((list: any) => {
-					this.filterSections[filterIndex].children = list;
-				});
-				this.searchTerm = event.event.control?.value;
-				this.filterSections = [...this.filterSections];
-			});
-		}
-	}
-
 	getJobsList(page: number): any {
 		this.params = {
 			...this.params,
