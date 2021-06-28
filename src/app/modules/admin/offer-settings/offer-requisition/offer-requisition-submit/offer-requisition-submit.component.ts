@@ -4,7 +4,6 @@ import { TranslateService } from '@ngx-translate/core';
 import { OFFER_REQUISITION_TYPE, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { OfferRequisition } from '@shared/models/offer-requisition.model';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { UsersService } from '../../../users/services/users.service';
 import { OfferRequisitionService } from '../services/offer-requisition.service';
 
 @Component({
@@ -14,15 +13,14 @@ import { OfferRequisitionService } from '../services/offer-requisition.service';
 })
 export class OfferRequisitionSubmitComponent implements OnInit {
 	type: string | null = '';
-	users = [];
 	loading = false;
 	currentOfferRequisition: OfferRequisition | undefined;
 	isApproverFirst = true;
+    loaded = false;
 
 	constructor(
 		private activatedRoute: ActivatedRoute,
 		private router: Router,
-		private usersService: UsersService,
 		private offerRequisitionService: OfferRequisitionService,
 		private toast: ToastService,
 		private translate: TranslateService,
@@ -30,19 +28,13 @@ export class OfferRequisitionSubmitComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.type = this.activatedRoute.snapshot.paramMap.get('type');
-		this.loadUsers();
 		this.offerRequisitionService.get().subscribe((result: OfferRequisition) => {
 			this.currentOfferRequisition = result;
-		});
+            this.loaded = true;
+		}, () => { this.loaded = true });
 
 		this.activatedRoute.queryParams.subscribe(params => {
 			this.isApproverFirst = params.approvers_first;
-		});
-	}
-
-	loadUsers(searchQuery: any = ''): void {
-		this.usersService.getUsersList({ name: searchQuery?.data?.term }).subscribe((users: any) => {
-			this.users = users.docs;
 		});
 	}
 

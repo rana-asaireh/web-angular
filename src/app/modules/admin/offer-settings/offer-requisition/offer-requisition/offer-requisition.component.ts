@@ -67,9 +67,9 @@ export class OfferRequisitionComponent implements OnInit {
 	loadData(): void {
 		this.offerService.get().subscribe((result: OfferRequisition) => {
 			this.currentRequisition = result;
-			this.formGroup.get('org-check')?.patchValue(this.currentRequisition.org_structure);
-			this.formGroup.get('fixed-check')?.patchValue(!this.currentRequisition.org_structure);
-			this.formGroup.get('approvers_first')?.patchValue(this.currentRequisition.approvers_first);
+			this.formGroup.get('org-check')?.patchValue(this.currentRequisition?.org_structure);
+			this.formGroup.get('fixed-check')?.patchValue(!this.currentRequisition?.org_structure);
+			this.formGroup.get('approvers_first')?.patchValue(this.currentRequisition?.approvers_first);
 		});
 	}
 	orgStructureModal(): void {
