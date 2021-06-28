@@ -155,7 +155,8 @@
 			"departments": "Departments",
 			"job_types": "Job Types",
 			"add": "Add",
-			"universities_cities_linked_with_country_deleted": "Universities and cities linked with this country will be deleted automatically"
+			"universities_cities_linked_with_country_deleted": "Universities and cities linked with this country will be deleted automatically",
+			"cities_linked_with_country_deleted": "Cities linked with this country will be deleted automatically"
 		},
 		"upload_not_done": "File upload is not done yet",
 		"roles.list.header_text": "Roles list",
@@ -452,6 +453,8 @@
 			"percentage_100": "Percentage (%)",
 			"percentage": "Percentage",
 			"amount": "Amount",
+            "no_benefits_found": "No Benefits Found",
+            "total_benefits_value":"Total Benefits Value",
 			"add_sub_benefit": "Add Sub Benefit",
 			"sub_benefits": "Sub Benefits",
 			"name_of_sub_benefit": "Name Of Sub Benefit",
@@ -469,7 +472,8 @@
 			"new_benefit_created_successfully": "New benefit created successfully",
 			"benefit_updated_successfully": "Benefit updated successfully",
 			"at_least_one_unit_should_be_selected": "At least one unit should be selected",
-			"deleted": "Deleted"
+			"deleted": "Deleted",
+            "no_matched_benefits_found": "No Matched Benefits Found"
 		},
 		"email_templates": {
 			"email_templates": "Email Templates",
@@ -858,7 +862,8 @@
 		"email_already_exists": "email already exists",
 		"characters_count": "Number of characters should be less than 256",
 		"no_spaces_only": "Spaces only not allowed",
-		"please_confirm_your_account": "Please confirm your account from email already sent"
+		"please_confirm_your_account": "Please confirm your account from email already sent",
+		"email_unique_validation": "Email should be unique"
 	},
 	"jobs": {},
 	"candidates": {},
@@ -1280,6 +1285,7 @@
 		"internal_benchmark": "Internal Benchmark",
 		"salary_structure": "Salary Structure",
 		"generate": "Generate",
+        "generating": "Generating...",
 		"submit_for_approvers": "Submit for Approvers",
 		"generate_new_offer_letter": "Generate New Offer",
 		"reason": "Reason",
