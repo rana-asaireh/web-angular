@@ -10,6 +10,9 @@
 	>
 		<hyr-candidate-history-item class="w-100" [historyItem]="historyItem"></hyr-candidate-history-item>
 	</div>
+    <div *ngIf="!this.candidateHistoryList?.length" class="text-body text-center">
+		{{ 'talent_acquisition.no_history_found' | translate }}
+    </div>
 </div>
 <div class="modal-footer d-flex">
 	<hyr-button
