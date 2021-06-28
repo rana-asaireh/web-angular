@@ -249,7 +249,7 @@
 			</h2>
 		</div>
 		<div class="mt-3 w-100">
-			<div class="row">
+			<div class="d-flex">
 				<div class="col-12 px-4 py-3">
 					<hyr-editor
 						[editorData]="(jobDescription && jobDescription.value) || ''"
@@ -266,7 +266,7 @@
 			</h2>
 		</div>
 		<div class="mt-3 w-100">
-			<div class="row">
+			<div class="d-flex">
 				<div class="col-12 px-4 py-3">
 					<hyr-editor
 						[editorData]="(jobRequirements && jobRequirements.value) || ''"
@@ -324,9 +324,10 @@
 	</div>
 	<div class="bg-white primary-border primary-radius light-shadow mt-3" *ngIf="isFullDetails">
 		<hyr-job-post-nomination-form
-			[form]="form"
+			[formGroup]="form"
 			[formInitialValue]="formInitialValue"
 			[cvsUploaded]="nominatedCandidatesCVsUploaded"
+			[emailsUnique]="nominatedCandidatesEmailsUnique"
 		></hyr-job-post-nomination-form>
 	</div>
 </div>
