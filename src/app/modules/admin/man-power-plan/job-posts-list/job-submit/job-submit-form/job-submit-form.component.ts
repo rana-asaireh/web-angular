@@ -485,7 +485,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		{
 			classes: 'col-md-3 mb-3',
 			key: 'country',
-			label: 'country',
+			label: 'country_of_residence',
 			// its important to define options here so the field take it when you edit on it
 			options: [],
 			dropDownSearch: (event: any, field: JobPostField) => {
@@ -524,7 +524,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					this.loadGender(this.genderInfo.genderList.nextPage, true, this.genderInfo.term);
 				}
 			},
-			validation: { required: true },
 			lastRequestedPage: 0,
 			lastScroll: 0,
 		},
@@ -551,7 +550,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					);
 				}
 			},
-			validation: { required: true },
 			lastRequestedPage: 0,
 			lastScroll: 0,
 		},

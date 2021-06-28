@@ -1052,6 +1052,7 @@
         "i_have_driving_license": "I have driving license",
         "add_new_job": "Add New Job",
         "edit_job": "Edit Job",
+		"country_of_residence": "Country Of Residence",
 		"jobs": "Jobs"
     },
 	"talent_acquisition": {
