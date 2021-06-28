@@ -11,9 +11,10 @@
 		></hyr-button>
 	</div>
 	<div class="card-body" *ngIf="schema.education_information">
-		<div *ngFor="let field of fields.education_information; let index = index">
+		<div *ngFor="let field of fields?.education_information; let index = index">
 			<hr *ngIf="index > 0" />
 			<hyr-education-item [field]="field"></hyr-education-item>
 		</div>
+		<hyr-empty-profile-section *ngIf="!fields?.education_information?.length"></hyr-empty-profile-section>
 	</div>
 </div>
