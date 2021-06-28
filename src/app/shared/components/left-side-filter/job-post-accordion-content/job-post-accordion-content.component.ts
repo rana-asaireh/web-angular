@@ -145,22 +145,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 	}
 
 	generateCheckboxes(section: FilterAccordionSection, formGroup: FormGroup): Checkbox[] {
-		const checkboxes = [];
-		if (section.children?.length) {
-			const selectAllCheckbox = new Checkbox({
-				key: 'selectAll' + section.key,
-				label: '',
-				value: false,
-				config: {
-					hideTopLabel: true,
-				},
-			});
-			checkboxes.push(selectAllCheckbox);
-			formGroup.addControl(
-				'selectAll' + section.key,
-				this.inputsGenerator.generateFormControl(selectAllCheckbox),
-			);
-		}
+		const checkboxes: Checkbox[] = [];
 		section.children.forEach(item => {
 			const checkbox = new Checkbox({
 				key: (item as FilterAccordionSectionBasicChild).id || '',
@@ -204,25 +189,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 	}
 
 	checkboxInputUpdated($event: any): void {
-		if ($event?.input?.key?.includes('selectAll')) {
-			this.checkIfWeNeedToSelectAllCheckboxes(this.checkboxes, this.formGroup);
-		} else if ($event?.data?.input?.key?.includes('selectAll')) {
-			const child = this.section.children.find((c: any) => {
-				return c.key === $event.childKey;
-			});
-			this.checkIfWeNeedToSelectAllCheckboxes(child.checkboxes, this.getSubSectionFormGroup(child));
-		}
 		this.filterChanged.emit($event);
-	}
-
-	checkIfWeNeedToSelectAllCheckboxes(checkboxes: Checkbox[], formGroup: FormGroup): void {
-		const formGroupControls = formGroup.controls;
-		const selectAllValue = formGroupControls[checkboxes[0].key].value;
-		const keys = Object.keys(formGroupControls);
-		for (const key of keys) {
-			// if selectAllValue = true, select, else, unselect all
-			formGroupControls[key].setValue(selectAllValue);
-		}
 	}
 
 	dateFromUpdated(event: any): void {
