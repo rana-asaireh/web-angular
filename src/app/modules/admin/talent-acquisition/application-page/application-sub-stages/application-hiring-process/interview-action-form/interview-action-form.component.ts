@@ -239,6 +239,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		});
 		this.date = new Datepicker({
 			key: 'date',
+			value: this.minDate as any,
 			label: 'talent_acquisition.date',
 			placeholder: '',
 			validation: { required: true, min: this.minDate },
