@@ -73,9 +73,13 @@
 					<hyr-button
 						type="button"
 						classes="btn-outline-primary"
-						label="talent_acquisition.move_to_unsuccessful"
+						[label]="'talent_acquisition.move_to_stage' | translate: { stage: unsuccessfulStage.name }"
 						(clicked)="moveToUnsuccessful()"
-						*ngIf="isCurrentUseAJobPostRecruiter() && !application.current_stage.stage.final_stage"
+						*ngIf="
+							unsuccessfulStage &&
+							isCurrentUseAJobPostRecruiter() &&
+							!application.current_stage.stage.final_stage
+						"
 					>
 					</hyr-button>
 				</div>

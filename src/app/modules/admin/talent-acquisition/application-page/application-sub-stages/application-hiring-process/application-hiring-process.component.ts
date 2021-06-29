@@ -9,6 +9,7 @@ import {
 	INTERVIEW_TIME_TYPE,
 	TOAST_DEFAULT_DELAY,
 	INTERVIEW_DURATIONS_CUSTOM,
+	STAGE_ORDER,
 } from '@shared/constants';
 import { Applicant, CurrentStage } from '@shared/models/applicant';
 import { InterviewGETModel } from '@shared/models/interview.model';
@@ -43,6 +44,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	interviewForm: FormGroup = new FormGroup({});
 	selectedDates: SelectedDates = {};
 	evaluationResults: EvaluationResult[] = [];
+	unsuccessfulStage: Stage | undefined;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -76,6 +78,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	ngOnChanges(simpleChanges: SimpleChanges): void {
 		if (simpleChanges.application?.currentValue) {
 			if (this.application) {
+				this.unsuccessfulStage = this.stages.find(stage => stage.order === STAGE_ORDER.UNSUCCESSFUL);
 				this.nextStage = this.getNextStage(this.application, this.stages);
 				const currentStage = this.getCurrentStage(this.application, this.stages);
 				if (currentStage) {
@@ -109,16 +112,32 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	moveToUnsuccessful(): void {
-		this.talentAcquisitionService.rejectCandidate(this.application._id).subscribe(_ => {
-			this.toastService.show(
-				this.translateService.instant('talent_acquisition.candidate_moved_to_unsuccessful'),
-				{
-					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				},
-			);
-			this.refreshApplicant.emit({});
+		const modalReference = this.modalService.open(ModalComponent, {
+			size: 'lg',
 		});
+		modalReference.componentInstance.header = this.translateService
+			.instant('talent_acquisition.move_to_stage_confirmation_popup_header')
+			.replace('{next_stage}', this.unsuccessfulStage?.name);
+		modalReference.componentInstance.body = this.translateService
+			.instant('talent_acquisition.move_to_stage_confirmation_popup_body')
+			.replace('{next_stage}', this.unsuccessfulStage?.name);
+		modalReference.result.then(
+			() => {
+				this.talentAcquisitionService.rejectCandidate(this.application._id).subscribe(_ => {
+					this.toastService.show(
+						this.translateService
+							.instant('talent_acquisition.candidate_moved_to_next_stage_successfully')
+							.replace('{next_stage}', this.unsuccessfulStage?.name),
+						{
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						},
+					);
+					this.refreshApplicant.emit({});
+				});
+			},
+			() => {},
+		);
 	}
 
 	moveToTheNextStage(): void {
