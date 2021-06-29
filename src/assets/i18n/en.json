@@ -779,6 +779,7 @@
 		"no_shared_offers": "No Shared Offers with you yet",
 		"history": "History",
 		"you_have_no_scheduled_interviews_yet": "You have no scheduled interviews yet",
+        "skills_length_invalid": "you must select 3 to 5 skills",
         "empty_section": "N/A"
 	},
 	"others": {
@@ -1051,6 +1052,7 @@
         "i_have_driving_license": "I have driving license",
         "add_new_job": "Add New Job",
         "edit_job": "Edit Job",
+		"country_of_residence": "Country Of Residence",
 		"jobs": "Jobs"
     },
 	"talent_acquisition": {
@@ -1391,7 +1393,8 @@
 		"waiting_to_be_handled": "this file should be handled by {{incharge}}",
 		"waiting_to_submit": "this field should be submitted by {{incharge}}",
 		"upload_date": "Upload Date",
-		"candidate_added_to_folder_successfully": "Candidate added to folder successfully"
+		"candidate_added_to_folder_successfully": "Candidate added to folder successfully",
+        "no_history_found":"No history found for this candidate"
 	},
 	"candidate_search": {
 		"all_candidates": "All candidates",
