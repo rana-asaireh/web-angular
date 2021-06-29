@@ -1012,7 +1012,7 @@
 		"add_vacancy": "Add Vacancy",
 		"publish_job_post_confirmation_title": "Publish Job Post",
 		"publish_job_post_confirmation_body": "Are you sure you want to publish this job post?",
-		"share_to_agency": "Share to Agency",
+		"share_with_agency": "Share with Agency",
 		"interviews": "Interviews",
 		"create_successful": "Job created successfully",
 		"start_expiry_dates_validation": "Job start date must be less then job expiry date",
@@ -1384,7 +1384,7 @@
 		"interview_passcode": "Interview Passcode",
 		"interview_venue": "Interview Venue",
 		"grade_ratio": "Grade Ratio",
-		"share_to_agency": "Share to Agency",
+		"share_with_agency": "Share with Agency",
 		"remove_from_folder": "Remove from folder",
 		"confirm_remove_from_folder": "Are you sure you want to remove this candidate from the current folder ?",
 		"job_seeker_removed_from_folder": "job seeker has been removed from folder successfully",
@@ -1471,7 +1471,7 @@
 		"back": "Back",
 		"view_job_details": "View Job Details",
 		"agencies": "Agencies",
-		"share_to_agency": "Share To Agency",
+		"share_with_agency": "Share with Agency",
 		"job_shared_successfully": "Job Shared Successfully"
 	},
 	"home_page": {
