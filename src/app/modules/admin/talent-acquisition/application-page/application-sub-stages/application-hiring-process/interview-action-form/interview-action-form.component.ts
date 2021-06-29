@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -7,7 +7,13 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { TimePicker } from '@shared/components/form-inputs/components/time-picker/time-picker';
 import { InputBase } from '@shared/components/form-inputs/input-base';
-import { FIXED_ROLES, INTERVIEW_CHANNEL, INTERVIEW_DURATIONS_CUSTOM, INTERVIEW_TIME_TYPE } from '@shared/constants';
+import {
+	FIXED_ROLES,
+	getPaginationInitials,
+	INTERVIEW_CHANNEL,
+	INTERVIEW_DURATIONS_CUSTOM,
+	INTERVIEW_TIME_TYPE,
+} from '@shared/constants';
 import { AdminsList } from '@shared/models/admin.model';
 import { EvaluationForms } from '@shared/models/evaluation-forms.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
@@ -18,7 +24,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { Applicant } from '@shared/models/applicant';
 import { TimezonesService } from '@shared/services/timezones/timezones.service';
 import { Timezone } from '@shared/models/timezones.model';
-import { InterviewGETModel } from '@shared/models/interview.model';
+import { InterviewGETModel, InterviewGETModelPaginated } from '@shared/models/interview.model';
 import { User } from '@shared/models/user.model';
 import { formatDate } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
@@ -27,6 +33,7 @@ import { NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { populateDropDownItems } from '@shared/utilities/drop-down-items';
+import { Pagination } from '@shared/models/pagination.model';
 
 type SelectedDate = NgbDate & { slots: FormArray; dateString: string };
 export interface SelectedDates {
@@ -39,14 +46,16 @@ export interface SelectedDates {
 })
 export class InterviewActionComponent implements OnInit, OnChanges {
 	@Input() application!: Applicant;
-	@Input() interviewsList: InterviewGETModel[] = [];
+	@Input() interviewsList!: InterviewGETModelPaginated;
 	@Input() interviewForm: FormGroup = new FormGroup({});
 	@Input() editMode = false;
 	@Input() interviewFormSubmitted = false;
 	@Input() selectedDates: SelectedDates = {};
 	@Input() evaluationResults: EvaluationResult[] = [];
 	@Input() jobPost!: JobPostGETModel;
+	@Output() pageChanged = new EventEmitter<any>();
 
+	pagination: Pagination = getPaginationInitials();
 	INTERVIEW_DURATIONS_CUSTOM = INTERVIEW_DURATIONS_CUSTOM;
 	interviewDurations: any = [15, 30, 45, 60, INTERVIEW_DURATIONS_CUSTOM];
 	adminsList!: AdminsList;
@@ -143,6 +152,13 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				this.interviewForm.get('interviewTimeType')?.setValue(INTERVIEW_TIME_TYPE.FIXED);
 				this.interviewForm.get('interviewChannel')?.setValue(INTERVIEW_CHANNEL.ONLINE);
 			}
+		}
+		if (simpleChanges.interviewsList?.currentValue) {
+			this.setPagination(
+				this.interviewsList.page || 0,
+				this.interviewsList.totalDocs || 0,
+				this.interviewsList.limit || 0,
+			);
 		}
 	}
 
@@ -497,5 +513,16 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		this.loadInterviewers(event.data.term).subscribe(data => {
 			this.interviewersDropdown.options = populateDropDownItems(data.docs);
 		});
+	}
+
+	setPagination(page: number, collectionSize: number, pageSize: number): void {
+		this.pagination.page = page;
+		this.pagination.collectionSize = collectionSize;
+		this.pagination.pageSize = pageSize;
+	}
+
+	changePage(event: any): void {
+		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+		this.pageChanged.emit(this.pagination.page);
 	}
 }

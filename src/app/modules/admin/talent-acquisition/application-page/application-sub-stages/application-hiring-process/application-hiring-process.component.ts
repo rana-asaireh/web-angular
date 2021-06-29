@@ -12,7 +12,7 @@ import {
 	STAGE_ORDER,
 } from '@shared/constants';
 import { Applicant, CurrentStage } from '@shared/models/applicant';
-import { InterviewGETModel } from '@shared/models/interview.model';
+import { InterviewGETModel, InterviewGETModelPaginated } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -38,13 +38,14 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	nextStage: Stage | null = null;
 	ACTIONS = STAGE_ACTIONS;
 	currentStage!: Stage;
-	interviewsList: InterviewGETModel[] = [];
+	interviewsList!: InterviewGETModelPaginated;
 	interviewActionFromEditMode = false;
 	interviewFormSubmitted = false;
 	interviewForm: FormGroup = new FormGroup({});
 	selectedDates: SelectedDates = {};
 	evaluationResults: EvaluationResult[] = [];
 	unsuccessfulStage: Stage | undefined;
+	activeInterview!: InterviewGETModel;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -62,14 +63,11 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				this.currentStage = currentStage;
 			}
 
-			if (
-				this.isActionVisible(STAGE_ACTIONS.INTERVIEW, this.application.current_stage) &&
-				!this.interviewsList.length
-			) {
+			if (this.isActionVisible(STAGE_ACTIONS.INTERVIEW, this.application.current_stage) && !this.interviewsList) {
 				// here we need to load interviews list
 				this.loadInterviews(this.application).subscribe((interviews: any) => {
-					this.interviewsList = interviews.docs;
-					this.interviewActionFromEditMode = !this.interviewsList.length;
+					this.interviewsList = interviews;
+					this.interviewActionFromEditMode = this.interviewsList && !this.interviewsList.docs.length;
 				});
 			}
 		}
@@ -86,14 +84,14 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				}
 				if (
 					this.isActionVisible(STAGE_ACTIONS.INTERVIEW, this.application.current_stage) &&
-					!this.interviewsList.length
+					!this.interviewsList
 				) {
 					// here we need to load interviews list
 					this.loadInterviews(this.application).subscribe((interviews: any) => {
-						this.interviewsList = interviews.docs;
-						this.interviewActionFromEditMode = !this.interviewsList.length;
-						if (this.interviewsList.length) {
-							this.loadEvaluationResults(this.interviewsList[this.interviewsList.length - 1]._id);
+						this.interviewsList = interviews;
+						this.interviewActionFromEditMode = this.interviewsList && !this.interviewsList.docs.length;
+						if (this.interviewsList.docs.length) {
+							this.loadEvaluationResults(this.application._id);
 						}
 					});
 				}
@@ -101,14 +99,23 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		}
 	}
 
-	loadInterviews(application: Applicant): Observable<InterviewGETModel> {
-		return this.talentAcquisitionService.getInterviews([], application._id);
+	loadInterviews(application: Applicant, page = 1): Observable<InterviewGETModelPaginated> {
+		return this.talentAcquisitionService.getInterviews([{ key: 'page', value: page.toString() }], application._id);
 	}
 
-	loadEvaluationResults(interviewId: string): void {
-		this.talentAcquisitionService.getEvaluationResults(interviewId).subscribe(data => {
-			this.evaluationResults = data;
-		});
+	loadEvaluationResults(applicationId: string): void {
+		this.talentAcquisitionService
+			.getInterviews([{ key: 'active_interview', value: 'active' }], applicationId)
+			.subscribe(activeInterview => {
+				if (activeInterview.docs.length) {
+					this.activeInterview = activeInterview.docs[0];
+					this.talentAcquisitionService.getEvaluationResults(activeInterview.docs[0]._id).subscribe(data => {
+						this.evaluationResults = data;
+					});
+				} else {
+					this.evaluationResults = [];
+				}
+			});
 	}
 
 	moveToUnsuccessful(): void {
@@ -246,7 +253,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					this.refreshApplicant.emit();
 					this.interviewActionFromEditMode = false;
 					this.loadInterviews(this.application).subscribe((interviews: any) => {
-						this.interviewsList = interviews.docs;
+						this.interviewsList = interviews;
 					});
 				});
 		}
@@ -325,8 +332,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			return this.application.shared[1] && this.application.shared[1].accepted;
 		}
 		if (currentStage.actions.find(action => action.name === STAGE_ACTIONS.INTERVIEW)) {
-			const activeInterview = this.interviewsList.find(interview => interview.active);
-			return !!(activeInterview && activeInterview.evaluation.length);
+			return !!(this.activeInterview && this.activeInterview.evaluation.length);
 		}
 		return true;
 	}
@@ -335,6 +341,12 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		return this.permissionsService.isAllowedAction('share_to_agency', {
 			applicationData: this.application,
 			jobDetails: this.jobPost,
+		});
+	}
+
+	interviewListPageChanged(page: number): void {
+		this.loadInterviews(this.application, page).subscribe((interviews: any) => {
+			this.interviewsList = interviews;
 		});
 	}
 }
