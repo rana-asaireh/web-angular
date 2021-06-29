@@ -131,26 +131,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				this.loadInterviewers().subscribe(data => {
 					this.interviewersDropdown.options = populateDropDownItems(data.docs);
 				});
-				// add the controls that are not in the form
-				if (!this.interviewForm.get('date') && !this.interviewForm.get('time')) {
-					this.interviewTimeTypeClicked({
-						srcElement: {
-							value: INTERVIEW_TIME_TYPE.FIXED,
-						},
-					});
-				}
-				if (!this.interviewForm.get('interviewId') && !this.interviewForm.get('interviewPassCode')) {
-					this.interviewForm.addControl(
-						this.interviewId.key,
-						this.inputsGeneratorService.generateFormControl(this.interviewId),
-					);
-					this.interviewForm.addControl(
-						this.interviewPassCode.key,
-						this.inputsGeneratorService.generateFormControl(this.interviewPassCode),
-					);
-				}
-				this.interviewForm.get('interviewTimeType')?.setValue(INTERVIEW_TIME_TYPE.FIXED);
-				this.interviewForm.get('interviewChannel')?.setValue(INTERVIEW_CHANNEL.ONLINE);
+				this.setInterviewFormDefaultValues();
 			}
 		}
 		if (simpleChanges.interviewsList?.currentValue) {
@@ -160,6 +141,33 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				this.interviewsList.limit || 0,
 			);
 		}
+	}
+
+	setInterviewFormDefaultValues(): void {
+		// since the initial value for interview channel is online, remove the address input if it exists
+		if (this.interviewForm.get('addressDetails')) {
+			this.interviewForm.removeControl('addressDetails');
+		}
+		// add the controls that are not in the form
+		if (!this.interviewForm.get('date') && !this.interviewForm.get('time')) {
+			this.interviewTimeTypeClicked({
+				srcElement: {
+					value: INTERVIEW_TIME_TYPE.FIXED,
+				},
+			});
+		}
+		if (!this.interviewForm.get('interviewId') && !this.interviewForm.get('interviewPassCode')) {
+			this.interviewForm.addControl(
+				this.interviewId.key,
+				this.inputsGeneratorService.generateFormControl(this.interviewId),
+			);
+			this.interviewForm.addControl(
+				this.interviewPassCode.key,
+				this.inputsGeneratorService.generateFormControl(this.interviewPassCode),
+			);
+		}
+		this.interviewForm.get('interviewTimeType')?.setValue(INTERVIEW_TIME_TYPE.FIXED);
+		this.interviewForm.get('interviewChannel')?.setValue(INTERVIEW_CHANNEL.ONLINE);
 	}
 
 	prepareInterViewForm(): void {
