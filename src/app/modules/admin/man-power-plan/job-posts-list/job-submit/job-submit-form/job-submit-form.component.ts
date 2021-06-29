@@ -926,15 +926,17 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			return unit._id === selectedUnitId;
 		});
 		if (selectedUnit) {
-			this.orgStructureLevelControlLevelApprover
-				?.get(this.jobPostSubmitService.getLevelControlName('orgStructureLevelApprovers', level))
-				?.setValue((selectedUnit?.approvers as Array<User>)?.map((approver: any) => approver._id));
-			// this.filterApproverOptions(selectedUnit, level);
+			if (!firstCall) {
+				this.orgStructureLevelControlLevelApprover
+					?.get(this.jobPostSubmitService.getLevelControlName('orgStructureLevelApprovers', level))
+					?.setValue((selectedUnit?.approvers as Array<User>)?.map((approver: any) => approver._id));
+				// this.filterApproverOptions(selectedUnit, level);
 
-			this.orgStructureLevelHiringManagers
-				?.get(this.jobPostSubmitService.getLevelControlName('orgStructureLevelHiringManagers', level))
-				?.setValue((selectedUnit?.hiring_managers as Array<User>)?.map((approver: any) => approver._id));
-			// this.filterHiringMgrOptions(selectedUnit, level);
+				this.orgStructureLevelHiringManagers
+					?.get(this.jobPostSubmitService.getLevelControlName('orgStructureLevelHiringManagers', level))
+					?.setValue((selectedUnit?.hiring_managers as Array<User>)?.map((approver: any) => approver._id));
+				// this.filterHiringMgrOptions(selectedUnit, level);
+			}
 
 			this.orgStructureLevelControlLevelApprover
 				?.get(this.jobPostSubmitService.getLevelControlName('orgStructureLevelApprovers', level))
