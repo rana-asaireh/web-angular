@@ -1472,7 +1472,8 @@
 		"view_job_details": "View Job Details",
 		"agencies": "Agencies",
 		"share_with_agency": "Share with Agency",
-		"job_shared_successfully": "Job Shared Successfully"
+		"job_shared_successfully": "Job Shared Successfully",
+		"application_shared_successfully": "Application Shared Successfully"
 	},
 	"home_page": {
 		"explore_jobs": "Explore Jobs",
