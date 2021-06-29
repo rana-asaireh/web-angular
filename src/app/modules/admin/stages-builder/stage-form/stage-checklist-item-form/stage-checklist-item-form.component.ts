@@ -127,11 +127,34 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 		this.inChargeCheckBoxUpdated();
 	}
 
+	twoWayUploadChanged(): void {
+		const formValue = this.form?.value;
+		if (formValue[this.twoWayUpload.key]) {
+			// we need to check recruiter by default, and uncheck others, and disable recruiter
+			this.form?.patchValue({
+				[this.uploadFromRecruiter.key]: true,
+			});
+			this.form?.get(this.uploadFromRecruiter.key)?.disable();
+			// uncheck candidate if all checked
+			if (formValue[this.uploadFromAgency.key] && formValue[this.uploadFromCandidate.key]) {
+				this.form?.patchValue({
+					[this.uploadFromCandidate.key]: false,
+				});
+			}
+		}
+		Promise.resolve().then(() => {
+			this.inChargeCheckBoxUpdated();
+		});
+	}
+
 	inChargeCheckBoxUpdated(): void {
 		const formValue = this.form?.value;
-		this.form?.get(this.uploadFromCandidate.key)?.enable();
+		// enable if not two way uploads
+		if (!formValue[this.twoWayUpload.key]) {
+			this.form?.get(this.uploadFromRecruiter.key)?.enable();
+		}
 		this.form?.get(this.uploadFromAgency.key)?.enable();
-		this.form?.get(this.uploadFromRecruiter.key)?.enable();
+		this.form?.get(this.uploadFromCandidate.key)?.enable();
 		if (formValue[this.twoWayUpload.key]) {
 			if (formValue[this.uploadFromRecruiter.key] && formValue[this.uploadFromAgency.key]) {
 				this.form?.get(this.uploadFromCandidate.key)?.disable();

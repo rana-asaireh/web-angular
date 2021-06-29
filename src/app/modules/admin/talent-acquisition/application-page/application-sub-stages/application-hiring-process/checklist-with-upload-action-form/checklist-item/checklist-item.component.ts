@@ -158,17 +158,17 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				return this.mapUserTypeToIncharge() === firstUploader;
 			}
 		}
-
+		if (this.currentUserService.isSuperAdmin()) {
+			return true;
+		}
 		// if there is an action, that mean one of the incharge uploaded or checked the item
 		if (this.lastAction) {
 			return (
-				// so we allow for other interaction only if it two way upload
-				this.item.two_way_upload ||
 				// or if the admin rejected the uploaded file
 				this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED ||
 				// or if the same user want to uncheck what he checked
 				(this.lastAction.created_by._id === this.currentUserObject?._id && !this.item.document) ||
-				// or if the uploader of the file wan to upload another one before it get approved
+				// or if the uploader of the file want to upload another one before it get approved
 				(this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED &&
 					this.lastAction.created_by._id === this.currentUserObject?._id &&
 					this.item.document)
@@ -268,5 +268,20 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			return IN_CHARGE.CANDIDATE;
 		}
 		return '';
+	}
+
+	canCurrentUserSeeFieldStatus(): boolean {
+		// the current user can see the status if he did the last action or if he is greater in priority than who did the last action
+		const whoDidTheLastAction = this.lastAction?.created_by;
+		return (
+			this.currentUserObject?._id === whoDidTheLastAction?._id ||
+			// if job seeker did the last action, agency and admin can see its status
+			((this.currentUserService.getUserType() === USER_TYPES.ADMIN ||
+				this.currentUserService.getUserType() === USER_TYPES.AGENCY) &&
+				whoDidTheLastAction?.type === 'Jobseeker') ||
+			// if agency did the last action, admin can see it
+			(this.currentUserService.getUserType() === USER_TYPES.ADMIN && whoDidTheLastAction?.type === 'Agency') ||
+			this.currentUserService.isSuperAdmin()
+		);
 	}
 }

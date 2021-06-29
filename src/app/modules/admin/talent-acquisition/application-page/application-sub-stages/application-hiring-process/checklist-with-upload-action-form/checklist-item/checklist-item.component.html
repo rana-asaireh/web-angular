@@ -55,12 +55,13 @@
 			{{ 'talent_acquisition.first' | translate }}
 		</span>
 	</label>
-
-	<label class="font-weight-bold text-danger px-2" *ngIf="getFieldStatus() === CHECKLIST_STATUS.REJECTED"
-		>{{ 'talent_acquisition.rejected' | translate }}
-		<span class="font-italic" *ngIf="hasReason()"> ({{ getReason() }}) </span></label
-	>
-	<label class="font-weight-bold text-success px-2" *ngIf="getFieldStatus() === CHECKLIST_STATUS.ACCEPTED">{{
-		'talent_acquisition.approved' | translate
-	}}</label>
+	<div *ngIf="canCurrentUserSeeFieldStatus()">
+		<label class="font-weight-bold text-danger px-2 mb-0" *ngIf="getFieldStatus() === CHECKLIST_STATUS.REJECTED"
+			>{{ 'talent_acquisition.rejected' | translate }}
+			<span class="font-italic" *ngIf="hasReason()"> ({{ getReason() }}) </span></label
+		>
+		<label class="font-weight-bold text-success px-2 mb-0" *ngIf="getFieldStatus() === CHECKLIST_STATUS.ACCEPTED">{{
+			'talent_acquisition.approved' | translate
+		}}</label>
+	</div>
 </div>
