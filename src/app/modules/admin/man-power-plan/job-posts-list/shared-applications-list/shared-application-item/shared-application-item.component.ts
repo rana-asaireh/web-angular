@@ -2,11 +2,12 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { STAGE_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
+import { StageAction } from '@shared/models/stages.model';
 
 @Component({
 	selector: 'hyr-shared-application-item',
@@ -16,6 +17,8 @@ import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisiti
 export class SharedApplicationItemComponent implements OnInit {
 	@Input() application: Applicant | null = null;
 	@Output() applicationUpdated = new EventEmitter<any>();
+	isActionButtonsShown: boolean | undefined;
+
 	constructor(
 		private modalService: NgbModal,
 		private translateService: TranslateService,
@@ -23,7 +26,12 @@ export class SharedApplicationItemComponent implements OnInit {
 		private toastService: ToastService,
 	) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		// check if current stage contain profile approval action to show action buttons
+		this.isActionButtonsShown = this.application?.current_stage?.actions?.some((currentStage: StageAction) => {
+			return currentStage.name === STAGE_ACTIONS.PROFILE_APPROVAL;
+		});
+	}
 
 	acceptProfile(): void {
 		const modalReference = this.modalService.open(ModalComponent, {

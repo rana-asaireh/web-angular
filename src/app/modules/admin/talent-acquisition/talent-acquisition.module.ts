@@ -65,6 +65,7 @@ import { ChecklistCategoryComponent } from './application-page/application-sub-s
 import { ChecklistModalComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-modal/checklist-modal.component';
 import { AgencyModule } from 'src/app/modules/agency/agency.module';
 import { AnalyticsModule } from '@shared/components/analytics/analytics.module';
+import { ApproveOfferModalComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/shared-offer-actions-list/approve-offer-modal/approve-offer-modal.component';
 
 const declarations = [
 	StagesComponent,
@@ -125,6 +126,7 @@ const declarations = [
 	ChecklistItemComponent,
 	ChecklistCategoryComponent,
 	ChecklistModalComponent,
+	ApproveOfferModalComponent,
 ];
 @NgModule({
 	declarations,
