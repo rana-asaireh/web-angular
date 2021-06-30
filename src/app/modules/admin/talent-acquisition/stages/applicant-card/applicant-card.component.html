@@ -68,8 +68,10 @@
 				<div
 					class="primary-radius primary-border d-flex flex-column align-items-center justify-content-center bg-white p-3 mx-md-1"
 				>
-					<h6 class="fs-14 text-black">{{ applicantData.jobseeker?.years_of_experience }}</h6>
-					<span *ngIf="!applicantData.jobseeker?.years_of_experience">-</span>
+					<h6 class="fs-14 text-black" *ngIf="applicantData.jobseeker?.years_of_experience">
+						{{ applicantData.jobseeker?.years_of_experience }}
+					</h6>
+					<h6 *ngIf="!applicantData.jobseeker?.years_of_experience">-</h6>
 					<span class="fs-13">{{ 'talent_acquisition.years_of_experience' | translate }}</span>
 				</div>
 			</div>
@@ -77,11 +79,11 @@
 				<div
 					class="primary-radius primary-border d-flex flex-column align-items-center justify-content-center bg-white p-3 mx-md-1"
 				>
-					<h6 class="fs-14 text-black">
+					<h6 class="fs-14 text-black" *ngIf="applicantData.jobseeker?.expected_monthly_salary">
 						<span *ngIf="applicantData.jobseeker?.expected_monthly_salary"> {{ defaultCurrency }} </span>
 						{{ applicantData.jobseeker?.expected_monthly_salary }}
 					</h6>
-					<span *ngIf="!applicantData.jobseeker?.expected_monthly_salary">-</span>
+					<h6 *ngIf="!applicantData.jobseeker?.expected_monthly_salary">-</h6>
 					<span class="fs-13">{{ 'talent_acquisition.salary_expectations' | translate }}</span>
 				</div>
 			</div>
@@ -89,8 +91,10 @@
 				<div
 					class="primary-radius primary-border d-flex flex-column align-items-center justify-content-center bg-white p-3 mx-md-1"
 				>
-					<h6 class="fs-14 text-black">{{ applicantData.jobseeker?.nationality?.job_post }}</h6>
-					<span *ngIf="!applicantData.jobseeker?.nationality?.job_post">-</span>
+					<h6 class="fs-14 text-black" *ngIf="applicantData.jobseeker?.nationality?.job_post">
+						{{ applicantData.jobseeker?.nationality?.job_post }}
+					</h6>
+					<h6 *ngIf="!applicantData.jobseeker?.nationality?.job_post">-</h6>
 					<span class="fs-13">{{ 'talent_acquisition.nationality' | translate }}</span>
 				</div>
 			</div>

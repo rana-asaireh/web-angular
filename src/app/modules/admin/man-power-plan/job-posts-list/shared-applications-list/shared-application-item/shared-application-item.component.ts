@@ -28,9 +28,11 @@ export class SharedApplicationItemComponent implements OnInit {
 
 	ngOnInit(): void {
 		// check if current stage contain profile approval action to show action buttons
-		this.isActionButtonsShown = this.application?.current_stage?.actions?.some((currentStage: StageAction) => {
-			return currentStage.name === STAGE_ACTIONS.PROFILE_APPROVAL;
-		});
+		this.isActionButtonsShown = this.application?.current_stage?.actions?.some(
+			(currentStageAction: StageAction) => {
+				return currentStageAction.name === STAGE_ACTIONS.PROFILE_APPROVAL;
+			},
+		);
 	}
 
 	acceptProfile(): void {
