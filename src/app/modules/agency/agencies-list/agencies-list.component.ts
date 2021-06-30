@@ -277,6 +277,7 @@ export class AgenciesListComponent implements OnInit {
 		this.setPagination(page, this.pagination.collectionSize, this.pagination.pageSize);
 		this.getAgenciesList(page);
 	}
+
 	reset(): void {
 		this.params = {};
 		this.formGroup.patchValue({

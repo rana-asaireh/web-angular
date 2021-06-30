@@ -83,24 +83,28 @@
 </div>
 
 <ng-template #reasonForRejection let-modal>
-	<div class="modal-header">
-		<h4 class="modal-title" id="modal-basic-title">
+	<div class="modal-header p-4">
+		<h6 class="modal-title w-100 fs-15 font-weight-bold gray-text-600 mb-3 text-center">
 			{{ 'job_seeker.reason_for_rejection_title' | translate }}
-		</h4>
-		<button type="button" class="close btn btn-outline-primary" aria-label="Close" (click)="modal.dismiss()">
-			<span class="material-icons" aria-hidden="true"> close </span>
-		</button>
+		</h6>
 	</div>
-	<form [formGroup]="reasonForm">
-		<div class="modal-body">
+	<div class="modal-body pt-0 px-4">
+		<div class="form-group">
 			<hyr-form-input [input]="reason" [form]="reasonForm"></hyr-form-input>
 		</div>
-		<div class="modal-footer">
-			<hyr-button
-				label="job_seeker.save"
-				classes="btn-outline-primary"
-				(clicked)="reasonFormSubmitted(modal)"
-			></hyr-button>
-		</div>
-	</form>
+	</div>
+	<div class="modal-footer d-flex justify-content-center">
+		<hyr-button
+			(clicked)="modal.dismiss()"
+			type="button"
+			classes="btn-outline-primary"
+			label="talent_acquisition.cancel"
+		></hyr-button>
+		<hyr-button
+			type="button"
+			label="job_seeker.save"
+			classes="btn-primary"
+			(clicked)="reasonFormSubmitted(modal)"
+		></hyr-button>
+	</div>
 </ng-template>

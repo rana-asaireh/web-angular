@@ -18,7 +18,7 @@
 							{{ 'talent_acquisition.rejected' | translate }}
 						</span>
 					</span>
-					<span class="cursor-pointer fs-13 text-primary" placement="left" [ngbTooltip]="approver.reason">{{
+					<span class="fs-12 text-primary px-3" placement="left" [ngbTooltip]="approver.reason">{{
 						'talent_acquisition.reason' | translate
 					}}</span>
 				</label>
@@ -27,6 +27,9 @@
 					<span class="font-weight-bold">
 						{{ 'talent_acquisition.approved' | translate }}
 					</span>
+					<span class="fs-12 text-primary px-3" placement="left" [ngbTooltip]="approver.reason">{{
+						'talent_acquisition.reason' | translate
+					}}</span>
 				</label>
 				<label class="d-flex align-items-center mx-1 text-warning" *ngIf="approver.approved === 2">
 					<span class="material-icons fs-18"> pending_actions </span>
