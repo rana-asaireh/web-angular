@@ -28,10 +28,10 @@ export class MyJobInterviewStageComponent implements OnInit {
 	slotForm: FormGroup = new FormGroup({});
 	reason = new TextArea({
 		key: 'reason',
-		label: '',
+		label: 'job_seeker.reason_for_rejection_title',
 		validation: { required: true },
 		config: {
-			rows: 7,
+			rows: 5,
 		},
 	});
 	slots: Slot[] = [];
