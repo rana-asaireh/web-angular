@@ -169,20 +169,21 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 		this.form?.markAllAsTouched();
 		this.inChargeRequiredError = !this.isInChargeValid();
 		if (this.form?.valid && !this.inChargeRequiredError) {
+			const formValue = this.form.getRawValue();
 			this.modal.close({
 				_id: this.itemObject?._id,
-				name: this.form.value.name,
-				document: !!this.form.value.document,
-				two_way_upload: !!this.form.value.two_way_upload,
-				incharge: this.getInCharge(this.form.value),
+				name: formValue.name,
+				document: !!formValue.document,
+				two_way_upload: !!formValue.two_way_upload,
+				incharge: this.getInCharge(formValue),
 			});
 		}
 	}
 
 	isInChargeValid(): boolean {
-		const incharge = this.getInCharge(this.form?.value);
-		// if we have two way upload checked, then we need it ti be exactly two incharge
-		if (incharge && this.form?.value[this.twoWayUpload.key]) {
+		const incharge = this.getInCharge(this.form?.getRawValue());
+		// if we have two way upload checked, then we need it to be exactly two incharge
+		if (incharge && this.form?.getRawValue()[this.twoWayUpload.key]) {
 			return incharge.length === 2;
 		}
 		// else one incharge at least required
