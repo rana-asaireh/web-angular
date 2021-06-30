@@ -261,6 +261,9 @@ export class JobSubmitComponent implements OnInit {
 						delay: TOAST_DEFAULT_DELAY,
 					});
 					this.activeModal.close();
+					setTimeout(() => {
+						this.router.navigate(['/admin/man-power-plan']);
+					}, REDIRECT_AFTER_TIME);
 				},
 				_ => {
 					this.loading = false;
