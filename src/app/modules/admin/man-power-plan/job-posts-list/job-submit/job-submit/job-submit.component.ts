@@ -191,14 +191,19 @@ export class JobSubmitComponent implements OnInit {
 		if (!this.form.controls.yearsOfExperienceFrom || !this.form.controls.yearsOfExperienceTo) {
 			return true;
 		}
-		return this.form.get('yearsOfExperienceFrom')?.value < this.form.get('yearsOfExperienceTo')?.value;
+		return (
+			Number(this.form.get('yearsOfExperienceFrom')?.value) < Number(this.form.get('yearsOfExperienceTo')?.value)
+		);
 	}
 
 	expectedMonthlySalaryValid(): boolean {
 		if (!this.form.controls.expectedMonthlySalaryFrom || !this.form.controls.expectedMonthlySalaryTo) {
 			return true;
 		}
-		return this.form.get('expectedMonthlySalaryFrom')?.value < this.form.get('expectedMonthlySalaryTo')?.value;
+		return (
+			Number(this.form.get('expectedMonthlySalaryFrom')?.value) <
+			Number(this.form.get('expectedMonthlySalaryTo')?.value)
+		);
 	}
 
 	allNominatedCandidatesCVsUploaded(): boolean {
