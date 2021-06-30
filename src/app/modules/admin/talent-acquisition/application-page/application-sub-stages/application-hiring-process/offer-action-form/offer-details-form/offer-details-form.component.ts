@@ -15,6 +15,9 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { Applicant } from '@shared/models/applicant';
 import { TranslateService } from '@ngx-translate/core';
+import { apiPaths } from '@shared/api-paths';
+import { ThemeService } from '../../../../../../settings/theme/theme.service';
+import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-offer-details-form',
@@ -29,6 +32,7 @@ export class OfferDetailsFormComponent implements OnInit {
 		private fb: FormBuilder,
 		private websiteSettingsService: WebsiteSettingsService,
 		private translateService: TranslateService,
+		private themeService: ThemeService,
 	) {}
 	@Output() offerShared = new EventEmitter<any>();
 	@Output() formSubmitted = new EventEmitter<any>();
@@ -73,6 +77,7 @@ export class OfferDetailsFormComponent implements OnInit {
 	salaryChanged: Subject<string> = new Subject<string>();
 	defaultCurrency = '';
 	noBenefits = false;
+	logoFullPath: any;
 
 	ngOnInit(): void {
 		this.initializeForm();
@@ -80,6 +85,7 @@ export class OfferDetailsFormComponent implements OnInit {
 		this.getSalaryScaleUnits();
 		this.getOfferInformation();
 		this.getWebsiteSettings();
+		this.getCurrentUserData();
 	}
 
 	get offerLetters(): FormArray {
@@ -88,6 +94,14 @@ export class OfferDetailsFormComponent implements OnInit {
 
 	get salaryScaleLevels(): FormArray {
 		return this.formGroup.get('salaryScaleLevels') as FormArray;
+	}
+
+	getCurrentUserData(): void {
+		this.themeService.themeObservable$.subscribe(theme => {
+			if (theme && theme.logo) {
+				this.logoFullPath = apiPaths.files.getFile.replace('{file_key}', theme.logo);
+			}
+		});
 	}
 
 	levelGroup(index: number): FormGroup {
@@ -153,12 +167,14 @@ export class OfferDetailsFormComponent implements OnInit {
 						? parseFloat(benefit?.value).toFixed(2) +
 						  ' ' +
 						  this.defaultCurrency +
-						  '<span class="benefit-percentage">  (' +
-						  benefit.percentage +
-						  ')  </span>'
+						  (benefit.percentage
+								? '<span class="benefit-percentage">  (' + benefit.percentage + ')  </span>'
+								: '')
 						: ''
 				}
-                    ${benefit.value && !benefit.sub_benefits ? this.defaultCurrency : ''}</span></div>`;
+                    ${
+						benefit.value && !benefit.sub_benefits && benefit.percentage ? this.defaultCurrency : ''
+					}</span></div>`;
 
 				if (benefit.sub_benefits && benefit.sub_benefits.length) {
 					benefit.sub_benefits.forEach((info: any) => {
@@ -265,7 +281,15 @@ export class OfferDetailsFormComponent implements OnInit {
 						: '${Company_Name}',
 				)
 				.split('${Applicant_Name}')
-				.join(this.application.jobseeker.full_name);
+				.join(this.application.jobseeker.full_name)
+				.split('${Project}')
+				.join(
+					`${this.jobPost.extra_details?.job_city?.job_post} - ${this.jobPost.extra_details?.job_country?.job_post}`,
+				)
+				.split('${Date}')
+				.join(yearMonthDay(generateDateObject(this.jobPost.extra_details.joining_date)))
+				.split('${Logo}')
+				.join(`<img src="${this.logoFullPath}" alt="company logo"/>`);
 		}
 	}
 
