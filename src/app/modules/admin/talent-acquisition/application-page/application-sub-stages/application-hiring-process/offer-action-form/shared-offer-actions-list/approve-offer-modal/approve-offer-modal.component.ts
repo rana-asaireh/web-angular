@@ -11,8 +11,6 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 	styleUrls: ['./approve-offer-modal.component.scss'],
 })
 export class ApproveOfferModalComponent implements OnInit {
-	constructor(private inputsGenerator: InputsGeneratorService, public activeModal: NgbActiveModal) {}
-
 	formGroup = new FormGroup({});
 	approveReason: InputBase<string> = new TextArea({
 		key: 'approveReason',
@@ -25,6 +23,8 @@ export class ApproveOfferModalComponent implements OnInit {
 			required: true,
 		},
 	});
+
+	constructor(private inputsGenerator: InputsGeneratorService, public activeModal: NgbActiveModal) {}
 
 	ngOnInit(): void {
 		this.formGroup.addControl('approveReason', this.inputsGenerator.generateFormControl(this.approveReason));
