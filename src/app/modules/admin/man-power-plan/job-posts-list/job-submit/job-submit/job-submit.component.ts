@@ -188,11 +188,11 @@ export class JobSubmitComponent implements OnInit {
 	}
 
 	yearsOfExperienceValid(): boolean {
-		return this.form.get('yearsOfExperienceFrom')?.value < this.form.get('yearsOfExperienceTo')?.value;
+		return +this.form.get('yearsOfExperienceFrom')?.value < +this.form.get('yearsOfExperienceTo')?.value;
 	}
 
 	expectedMonthlySalaryValid(): boolean {
-		return this.form.get('expectedMonthlySalaryFrom')?.value < this.form.get('expectedMonthlySalaryTo')?.value;
+		return +this.form.get('expectedMonthlySalaryFrom')?.value < +this.form.get('expectedMonthlySalaryTo')?.value;
 	}
 
 	allNominatedCandidatesCVsUploaded(): boolean {
