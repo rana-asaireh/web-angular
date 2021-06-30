@@ -93,12 +93,12 @@ export class BenefitsMainInputsComponent implements OnInit {
 	generateMainInfoControls(): void {
 		// init data in update case
 		if (this.benefitDetails && this.action === 'update') {
-			this.country.value = this.benefitDetails.countries[0]._id;
-			this.city.value = this.benefitDetails.cities[0]._id;
-			this.nationality.value = this.benefitDetails.candidate_nationalities.map((item: CandidateNationality) => {
+			this.country.value = this.benefitDetails.countries[0]?._id;
+			this.city.value = this.benefitDetails.cities[0]?._id;
+			this.nationality.value = this.benefitDetails.candidate_nationalities?.map((item: CandidateNationality) => {
 				return item._id;
 			});
-			this.orgStructure.value = this.benefitDetails.organization_structure._id;
+			this.orgStructure.value = this.benefitDetails.organization_structure?._id;
 		}
 
 		this.formGroup.addControl(
@@ -193,14 +193,14 @@ export class BenefitsMainInputsComponent implements OnInit {
 							isSearchable: true,
 							currentOption: {
 								id: this.benefitDetails ? 0 : -1,
-								key: this.benefitDetails?.countries[0]._id,
-								value: this.benefitDetails?.countries[0].job_post,
+								key: this.benefitDetails?.countries[0]?._id,
+								value: this.benefitDetails?.countries[0]?.job_post,
 							},
 						},
 					};
 
-					if (this.benefitDetails?.countries[0]._id) {
-						this.selectedCountryId = this.benefitDetails?.countries[0]._id;
+					if (this.benefitDetails?.countries[0]?._id) {
+						this.selectedCountryId = this.benefitDetails?.countries[0]?._id;
 						this.getCitiesList();
 					}
 				}

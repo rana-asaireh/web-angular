@@ -64,7 +64,6 @@ export class StagesComponent implements OnInit {
 	ngOnInit(): void {
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			this.jobId = params.get('jobId') as string;
-			this.getStagesList(this.jobId);
 			this.getJobDetails(this.jobId);
 		});
 		this.getWebsiteSettings();
@@ -73,6 +72,7 @@ export class StagesComponent implements OnInit {
 	getJobDetails(jobId: string): void {
 		this.talentAcquisitionService.getJobPostById(jobId).subscribe(data => {
 			this.jobDetails = data;
+			this.setupStagesList(data.stages_clone);
 			this.loadJobRecruiters(data.basic_details.recruiters);
 		});
 	}
@@ -97,16 +97,27 @@ export class StagesComponent implements OnInit {
 		});
 	}
 
-	getStagesList(jobId: string): void {
-		this.talentAcquisitionService.getStagesList(jobId).subscribe((data: Stage[]) => {
-			this.stagesList = data;
-			if (!this.permissionsService.hasAccessToAllStages(this.jobRecruiters)) {
-				// this means this is the hiring manager of the job so show only the shared stage
-				this.goToSharedStage();
-			} else {
-				this.getApplicantsList(this.jobId);
-			}
+	setupStagesList(stages: any): void {
+		let totalCount = 0;
+		// always add new static stage at the beginning applications
+		stages?.forEach((stage: any) => {
+			totalCount += stage.applications_count;
 		});
+
+		stages?.unshift({
+			name: 'Applications',
+			applications_count: totalCount,
+			fixed_name: APPLICATION_STAGES.APPLICATION,
+		});
+
+		this.stagesList = stages;
+
+		if (!this.permissionsService.hasAccessToAllStages(this.jobRecruiters)) {
+			// this means this is the hiring manager of the job so show only the shared stage
+			this.goToSharedStage();
+		} else {
+			this.getApplicantsList(this.jobId);
+		}
 	}
 
 	goToSharedStage(): void {
@@ -208,6 +219,7 @@ export class StagesComponent implements OnInit {
 				);
 
 				this.closeModal();
+				this.getApplicantsList(this.jobId, this.activeStage._id);
 			});
 		}
 	}
@@ -245,7 +257,7 @@ export class StagesComponent implements OnInit {
 			});
 
 			// refresh the stages
-			this.getStagesList(this.jobId);
+			this.getJobDetails(this.jobId);
 			this.getApplicantsList(this.jobId, this.activeStage._id);
 		});
 	}

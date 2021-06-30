@@ -21,20 +21,20 @@ export class ShareToAgencyModalComponent implements OnInit {
 
 	@Input() isMultiple = true;
 	formGroup!: FormGroup;
-	agencies: InputBase<string> = new Dropdown({
-		key: 'agencies',
-		label: 'agency.agencies',
-		config: {
-			hideTopLabel: false,
-			isSearchable: true,
-			multiple: this.isMultiple,
-		},
-		validation: { required: true },
-	});
+	agencies: InputBase<string> | null = null;
 
 	ngOnInit(): void {
+		this.agencies = new Dropdown({
+			key: 'agencies',
+			label: 'agency.agencies',
+			config: {
+				hideTopLabel: false,
+				isSearchable: true,
+				multiple: this.isMultiple,
+			},
+			validation: { required: true },
+		});
 		this.formGroup = this.inputsGenerator.generateFormGroup([this.agencies]);
-
 		this.getAgenciesList();
 	}
 
@@ -44,13 +44,15 @@ export class ShareToAgencyModalComponent implements OnInit {
 			searchKey = `term=${$event?.data?.term}`;
 		}
 		this.agencyService.getAgenciesList(1, searchKey).subscribe((data: any) => {
-			this.agencies.options = data.docs.map((agency: Agency, index: number) => {
-				return {
-					id: index,
-					key: agency._id,
-					value: agency.name,
-				};
-			});
+			if (this.agencies) {
+				this.agencies.options = data.docs.map((agency: Agency, index: number) => {
+					return {
+						id: index,
+						key: agency._id,
+						value: agency.name,
+					};
+				});
+			}
 		});
 	}
 }

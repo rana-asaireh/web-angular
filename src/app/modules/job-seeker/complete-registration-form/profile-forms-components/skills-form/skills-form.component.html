@@ -41,4 +41,7 @@
 		>
 		</hyr-button>
 	</div>
+	<div *ngIf="skills.errors?.minlength || skills.errors?.maxlength" class="mt-2 error-messages text-danger fs-11">
+		{{ 'job_seeker.skills_length_invalid' | translate }}
+	</div>
 </div>

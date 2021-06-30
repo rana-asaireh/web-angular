@@ -1,5 +1,6 @@
 export interface User {
 	roles: Role[];
+	full_name?: string;
 	deleted: boolean;
 	type: string;
 	_id: string;

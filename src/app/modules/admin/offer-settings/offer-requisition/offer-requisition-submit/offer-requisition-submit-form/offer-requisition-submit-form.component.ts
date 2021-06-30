@@ -1,11 +1,11 @@
-import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, Output, OnInit } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { OFFER_REQUISITION_TYPE } from '@shared/constants';
-import { OfferRequisition } from '@shared/models/offer-requisition.model';
+import { FinalApprovers, OfferRequisition } from '@shared/models/offer-requisition.model';
 import { User } from '@shared/models/user.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
@@ -15,14 +15,13 @@ import { UsersService } from 'src/app/modules/admin/users/services/users.service
 	templateUrl: './offer-requisition-submit-form.component.html',
 	styleUrls: ['./offer-requisition-submit-form.component.scss'],
 })
-export class OfferRequisitionSubmitFormComponent implements OnChanges {
+export class OfferRequisitionSubmitFormComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	@Output() formSubmitted = new EventEmitter<any>();
-	@Output() usersSearched = new EventEmitter<any>();
 	@Input() type: string | null = '';
-	@Input() users = [];
 	@Input() loading = false;
 	@Input() currentOfferRequisition: OfferRequisition | undefined;
+	users = [];
 	selectedUsers: any[] = [];
 	approversLevelsCounter = new Counter({
 		key: 'approversLevelsCounter',
@@ -48,6 +47,7 @@ export class OfferRequisitionSubmitFormComponent implements OnChanges {
 			hideTopLabel: true,
 			multiple: true,
 			isSearchable: true,
+			currentOption: [],
 		},
 	});
 
@@ -59,7 +59,8 @@ export class OfferRequisitionSubmitFormComponent implements OnChanges {
 		private usersService: UsersService,
 	) {}
 
-	ngOnChanges(): void {
+	ngOnInit(): void {
+		this.loadUsers();
 		this.formGroup.addControl(
 			'approversLevelsCounter',
 			this.inputsGenerator.generateFormControl(this.approversLevelsCounter),
@@ -129,10 +130,16 @@ export class OfferRequisitionSubmitFormComponent implements OnChanges {
 				),
 			});
 			this.ref.detectChanges();
-			req.approvers.forEach((res, index) => {
-				this.levelGroup(index).patchValue(res);
+			req.approvers.forEach((res: FinalApprovers, index) => {
+				this.levelGroup(index).patchValue({
+					approvers: res.approvers
+						.map(approver => {
+							return approver._id;
+						})
+						.filter(approver => approver),
+				});
 			});
-			this.levels.patchValue(req.approvers);
+
 			this.formGroup.controls.approversLevelsCounter.patchValue(this.levels.length);
 			this.formGroup.get('org_structure')?.patchValue(this.type === OFFER_REQUISITION_TYPE.ORGANIZATION);
 		}
@@ -161,14 +168,6 @@ export class OfferRequisitionSubmitFormComponent implements OnChanges {
 		this.formSubmitted.emit(this.formGroup.value);
 	}
 
-	dropdownChanged = (): void => {
-		this.updateSelectedUsers();
-	};
-
-	dropdownRemoved = (): void => {
-		this.updateSelectedUsers();
-	};
-
 	setApprvoers(): void {
 		this.approvers.options = this.users.map((user: User, index: number) => {
 			return {
@@ -177,6 +176,19 @@ export class OfferRequisitionSubmitFormComponent implements OnChanges {
 				value: this.fullName.transform(user),
 			};
 		});
+		const currentOptions: any[] = [];
+		this.currentOfferRequisition?.final_approvers?.forEach((finalApprover: FinalApprovers) => {
+			finalApprover.approvers.forEach((approver: User, index: number) => {
+				currentOptions?.unshift({
+					id: (this.approvers?.options?.length || -1) + index,
+					key: approver._id,
+					value: approver.full_name || '',
+				});
+			});
+		});
+		if (this.approvers?.config?.currentOption) {
+			this.approvers.config.currentOption = currentOptions;
+		}
 	}
 
 	loadUsers(searchQuery: any = ''): void {
@@ -185,9 +197,5 @@ export class OfferRequisitionSubmitFormComponent implements OnChanges {
 			this.setApprvoers();
 			this.updateSelectedUsers();
 		});
-	}
-
-	dropdownSearched(event: any): void {
-		this.loadUsers(event);
 	}
 }

@@ -3,11 +3,10 @@
 		<span class="text-capitalize">{{ 'settings.offer_settings.offer_requisition' | translate }}</span>
 	</header>
 	<hyr-offer-requisition-submit-form
+		*ngIf="loaded"
 		(formSubmitted)="submitOfferRequisition($event)"
 		[currentOfferRequisition]="currentOfferRequisition"
-		[users]="users"
 		[type]="type"
-		(usersSearched)="loadUsers($event)"
 		[loading]="loading"
 	></hyr-offer-requisition-submit-form>
 </div>

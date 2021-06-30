@@ -62,3 +62,9 @@
 		cursor: pointer;
 	}
 }
+
+.btn.active {
+	color: var(--white) !important;
+	background-color: var(--primary) !important;
+	border-color: var(--primary) !important;
+}

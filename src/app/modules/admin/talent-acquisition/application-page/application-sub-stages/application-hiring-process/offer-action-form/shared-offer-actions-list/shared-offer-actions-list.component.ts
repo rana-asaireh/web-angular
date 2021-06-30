@@ -3,12 +3,12 @@ import { ApplicationDetailService } from '../../../../application-detail.service
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { ModalComponent } from '@shared/components/modal/modal.component';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { downloadFile } from '@shared/utilities/download-file';
 import { FilesService } from '@shared/services/files.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { SharedOffersModel } from '@shared/models/shared-offers.model';
+import { ApproveOfferModalComponent } from './approve-offer-modal/approve-offer-modal.component';
 
 @Component({
 	selector: 'hyr-shared-offer-actions-list',
@@ -29,6 +29,7 @@ export class SharedOfferActionsListComponent implements OnInit {
 	sharedOffersList!: SharedOffersModel[];
 	offerToBeRejected = '';
 	currentUserId = '';
+	acceptOfferModalReference: NgbModalRef | null = null;
 
 	ngOnInit(): void {
 		this.getSharedOffersList();
@@ -48,14 +49,13 @@ export class SharedOfferActionsListComponent implements OnInit {
 	}
 
 	acceptOffer(offerId: string): void {
-		const modal = this.modalService.open(ModalComponent, { centered: true });
-		modal.componentInstance.body = this.translateService.instant(
-			`talent_acquisition.are_you_sure_you_want_to_accept_this_offer`,
-		);
-		modal.result
-			.then(result => {
-				if (result) {
-					this.applicationDetailService.offerActionForApprovers({ status: 1, offerId }).subscribe(() => {
+		this.acceptOfferModalReference = this.modalService.open(ApproveOfferModalComponent, { centered: true });
+
+		this.acceptOfferModalReference.result
+			.then((data: any) => {
+				this.applicationDetailService
+					.offerActionForApprovers({ status: 1, offerId, reason: data })
+					.subscribe(() => {
 						this.getSharedOffersList();
 						this.toastService.show(
 							this.translateService.instant('talent_acquisition.offer_approved_successfully'),
@@ -65,10 +65,8 @@ export class SharedOfferActionsListComponent implements OnInit {
 							},
 						);
 					});
-				}
 			})
-			.catch(() => {})
-			.finally();
+			.catch(() => {});
 	}
 
 	showRejectOfferModal(offerId: string): void {

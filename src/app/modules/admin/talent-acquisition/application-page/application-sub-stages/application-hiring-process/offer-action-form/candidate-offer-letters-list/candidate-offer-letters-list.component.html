@@ -1,7 +1,7 @@
 <div class="d-flex flex-wrap" *ngIf="activeOffer">
 	<div class="w-100 p-4 border-bottom">
 		<div class="d-flex flex-column flex-lg-row justify-content-between w-100 mb-4">
-			<div class="d-flex col-lg-5 justify-content-between px-0">
+			<div class="d-flex col-lg-4 justify-content-between px-0">
 				<div class="d-flex flex-column flex-wrap px-0">
 					<h6 class="mb-1">{{ activeOffer.offer_letter?.name }}</h6>
 					<span class="fs-12">
@@ -16,10 +16,10 @@
 					>
 				</div>
 			</div>
-			<div class="d-flex justify-content-end col-lg-7 mt-3 mt-lg-0">
+			<div class="d-flex flex-wrap justify-content-end col-lg-8 mt-3 mt-lg-0">
 				<hyr-button
 					type="button"
-					classes="btn-primary btn-sm"
+					classes="btn-primary mt-2 mt-lg-0 btn-sm"
 					label="job_seeker.preview"
 					(clicked)="previewOffer()"
 				></hyr-button>
@@ -27,26 +27,26 @@
 					<hyr-button
 						*ngIf="canShareOfferToApprovers()"
 						label="talent_acquisition.share_with_approvers"
-						classes=" btn-sm btn-primary"
+						classes=" btn-sm mt-2 mt-lg-0 btn-primary"
 						(clicked)="showShareOfferModal(activeOffer._id, true)"
 					></hyr-button>
 					<hyr-button
 						*ngIf="canShareOfferToCandidate()"
 						label="talent_acquisition.share_with_candidate"
-						classes=" btn-sm btn-primary"
+						classes=" btn-sm mt-2 mt-lg-0 btn-primary"
 						(clicked)="showShareOfferModal(activeOffer._id, false)"
 					></hyr-button>
 				</div>
 				<hyr-button
 					label="talent_acquisition.re_generate_new_offer"
-					classes="btn-sm btn-primary mx-2"
+					classes="btn-sm btn-primary mt-2 mt-lg-0 mx-2"
 					*ngIf="canGenerateNewOffer()"
 					(clicked)="regenerateNewOffer()"
 				></hyr-button>
 				<hyr-button
 					label="talent_acquisition.offers_history"
 					(clicked)="showOffersHistoryModal()"
-					classes="btn-sm primary-border mx-2"
+					classes="btn-sm primary-border mt-2 mt-lg-0 mx-2"
 				></hyr-button>
 			</div>
 		</div>
