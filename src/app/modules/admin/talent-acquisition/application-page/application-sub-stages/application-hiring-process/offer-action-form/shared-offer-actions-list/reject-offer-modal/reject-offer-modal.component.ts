@@ -22,6 +22,7 @@ export class RejectOfferModalComponent implements OnInit {
 			rows: 5,
 		},
 		validation: {
+			min: 10,
 			required: true,
 		},
 	});

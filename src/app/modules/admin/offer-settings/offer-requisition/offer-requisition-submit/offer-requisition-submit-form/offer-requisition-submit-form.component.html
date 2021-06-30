@@ -17,11 +17,11 @@
 							{{ 'settings.offer_settings.approver' | translate }} {{ index + 1 }}
 						</label>
 						<hyr-form-input
-							(dropdownChanged)="dropdownChanged()"
-							(dropdownRemove)="dropdownRemoved()"
+							(dropdownChanged)="updateSelectedUsers()"
+							(dropdownRemove)="updateSelectedUsers()"
 							[controlName]="'approvers'"
 							[input]="approvers"
-							(dropDownSearch)="dropdownSearched($event)"
+							(dropDownSearch)="loadUsers($event)"
 							[form]="levelGroup(index)"
 						></hyr-form-input>
 					</div>

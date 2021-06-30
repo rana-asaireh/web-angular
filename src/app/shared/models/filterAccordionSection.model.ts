@@ -33,6 +33,8 @@ export interface FilterAccordionSection {
 	dropDownChildren?: boolean;
 	min?: number;
 	max?: number;
+	isStatus?: boolean;
+	scope?: any[];
 	step?: number;
 }
 

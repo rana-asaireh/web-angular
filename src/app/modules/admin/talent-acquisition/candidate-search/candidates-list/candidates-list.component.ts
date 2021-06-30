@@ -1,4 +1,4 @@
-import { ProccessFiltersService } from './proccess-filters.service';
+import { ProcessFiltersService } from './process-filters.service';
 import { JobSeeker } from '@shared/models/applicant';
 import { TalentAcquisitionService } from '../../services/talent-acquisition.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -35,7 +35,7 @@ export class CandidatesListComponent implements OnInit, OnChanges {
 		public modalService: NgbModal,
 		public talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
-		private proccessFilterService: ProccessFiltersService,
+		private processFilterService: ProcessFiltersService,
 	) {}
 	ngOnChanges(): void {}
 
@@ -239,6 +239,6 @@ export class CandidatesListComponent implements OnInit, OnChanges {
 			},
 		];
 
-		this.filterSubmitted.emit(this.proccessFilterService.proccess(filterSchema));
+		this.filterSubmitted.emit(this.processFilterService.process(filterSchema));
 	}
 }

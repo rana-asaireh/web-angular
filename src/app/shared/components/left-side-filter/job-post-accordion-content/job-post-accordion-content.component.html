@@ -53,28 +53,16 @@
 					[form]="getSubSectionFormGroup(child)"
 				>
 				</hyr-form-input>
-				<div class="d-flex justify-content-between align-items-baseline" *ngIf="child?.checkboxes?.length">
-					<label [for]="child.checkboxes[0].key" class="text-headings text-capitalize opacity-3">{{
-						'all' | translate
-					}}</label>
-					<hyr-form-input
-						[input]="child.checkboxes[0]"
-						[form]="getSubSectionFormGroup(child)"
-						(checkboxUpdated)="
-							checkboxInputUpdated({ data: $event, key: section?.key, childKey: child.key })
-						"
-					></hyr-form-input>
-				</div>
 				<div *ngFor="let item of child.children; index as i">
 					<div
 						*ngIf="i < (child.itemLimit || itemLimit) || child.showMore"
 						class="d-flex justify-content-between align-items-baseline"
 					>
-						<label [for]="child.checkboxes[i + 1].key" class="text-headings text-capitalize opacity-3">{{
+						<label [for]="child.checkboxes[i].key" class="text-headings text-capitalize opacity-3">{{
 							item.name
 						}}</label>
 						<hyr-form-input
-							[input]="child.checkboxes[i + 1]"
+							[input]="child.checkboxes[i]"
 							[form]="getSubSectionFormGroup(child)"
 							(checkboxUpdated)="
 								checkboxInputUpdated({ data: $event, key: section?.key, childKey: child.key })
@@ -94,38 +82,26 @@
 	</div>
 </div>
 <div *ngIf="!section.isDateRange && section.type !== 'custom'">
-	<div class="mb-2">
+	<div class="mb-2" *ngIf="!section.hideSearchBar">
 		<hyr-form-input
-			*ngIf="!section.hideSearchBar"
 			[input]="sectionSearch"
 			[form]="formGroup"
 			(textBoxUpdated)="searchTermUpdated.emit({ event: $event, key: section.key })"
 		></hyr-form-input>
 	</div>
-
-	<div class="d-flex justify-content-between align-items-baseline" *ngIf="checkboxes?.length">
-		<label [for]="checkboxes[0].key" class="text-headings text-capitalize opacity-3 text-wrap">
-			{{ 'man_power_plan.all' | translate }}
-		</label>
-		<div>
-			<hyr-form-input [input]="checkboxes[0]" [form]="formGroup" (checkboxUpdated)="checkboxInputUpdated($event)">
-			</hyr-form-input>
-		</div>
-	</div>
-
 	<div *ngFor="let item of section.children; index as i">
 		<div *ngIf="i < itemLimit || showMore" class="d-flex justify-content-between align-items-baseline">
 			<div>
 				<label
-					[for]="checkboxes[i + 1].key"
-					*ngIf="!isStatus && checkboxes[i + 1]"
+					[for]="checkboxes[i].key"
+					*ngIf="!isStatus && checkboxes[i]"
 					class="text-headings text-capitalize opacity-3"
 				>
 					{{ item.name }}
 				</label>
 				<label
-					[for]="checkboxes[i + 1].key"
-					*ngIf="isStatus && checkboxes[i + 1]"
+					[for]="checkboxes[i].key"
+					*ngIf="isStatus && checkboxes[i]"
 					class="text-headings text-capitalize opacity-3"
 				>
 					{{ statusInfo[i].name }}
@@ -134,7 +110,7 @@
 			</div>
 			<div>
 				<hyr-form-input
-					[input]="checkboxes[i + 1]"
+					[input]="checkboxes[i]"
 					[form]="formGroup"
 					(checkboxUpdated)="checkboxInputUpdated({ data: $event, key: section?.key })"
 				></hyr-form-input>

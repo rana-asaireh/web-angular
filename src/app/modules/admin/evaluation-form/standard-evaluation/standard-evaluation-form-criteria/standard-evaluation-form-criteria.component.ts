@@ -1,8 +1,9 @@
 import { Component, OnInit, Input } from '@angular/core';
-import { InputBase } from '@shared/components/form-inputs/input-base';
-import { Radio } from '@shared/components/form-inputs/components/radio/radio';
-import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { FormGroup } from '@angular/forms';
+import { TranslateService } from '@ngx-translate/core';
+import { Radio } from '@shared/components/form-inputs/components/radio/radio';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { EVALUATION_FORM_VALUES } from '@shared/constants';
 
 @Component({
@@ -16,7 +17,7 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 	@Input() isPreview = true;
 	criteriaValue!: InputBase<string | boolean>;
 
-	constructor(private inputsGeneratorService: InputsGeneratorService) {}
+	constructor(private inputsGeneratorService: InputsGeneratorService, private translateService: TranslateService) {}
 
 	ngOnInit(): void {
 		this.addCriteriaValueToForm();
@@ -31,16 +32,32 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 		}
 		this.criteriaValue = new Radio({
 			key: inputKey,
-			value: false,
 			label: '',
 			config: {
-				classes: 'container-radio xlg mx-0',
+				classes: 'w-100',
+				hideTopLabel: true,
+				isNgbRadio: true,
 				values: [
-					{ value: EVALUATION_FORM_VALUES.EXCELLENT, label: '' },
-					{ value: EVALUATION_FORM_VALUES.VERY_GOOD, label: '' },
-					{ value: EVALUATION_FORM_VALUES.GOOD, label: '' },
-					{ value: EVALUATION_FORM_VALUES.FAIR, label: '' },
-					{ value: EVALUATION_FORM_VALUES.POOR, label: '' },
+					{
+						value: EVALUATION_FORM_VALUES.EXCELLENT,
+						label: '5 = ' + this.translateService.instant('settings.evaluation_form.excellent'),
+					},
+					{
+						value: EVALUATION_FORM_VALUES.GOOD,
+						label: '4 = ' + this.translateService.instant('settings.evaluation_form.good'),
+					},
+					{
+						value: EVALUATION_FORM_VALUES.MODERATE,
+						label: '3 = ' + this.translateService.instant('settings.evaluation_form.moderate'),
+					},
+					{
+						value: EVALUATION_FORM_VALUES.MARGINAL,
+						label: '2 = ' + this.translateService.instant('settings.evaluation_form.marginal'),
+					},
+					{
+						value: EVALUATION_FORM_VALUES.POOR,
+						label: '1 = ' + this.translateService.instant('settings.evaluation_form.poor'),
+					},
 				],
 			},
 			validation: { required: true },

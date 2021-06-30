@@ -1,5 +1,5 @@
-<div class="form-inputs-container" *ngIf="input">
-	<label [attr.for]="input.key" *ngIf="!input?.config?.hideTopLabel"
+<div class="form-inputs-container" [ngClass]="input?.config?.inputClasses" *ngIf="input">
+	<label [attr.for]="input.key" [ngClass]="input?.config?.labelSize" *ngIf="!input?.config?.hideTopLabel"
 		>{{ input['label'] | translate }}
 		<span *ngIf="input['subLabel']" class="text-body">({{ input['subLabel'] | translate }})</span>
 		<span
@@ -52,14 +52,9 @@
 		>
 		</hyr-checkbox>
 
-		<!-- radio button
-		     for group of radios should accept unique fGroupName and controlName represent the current radio value and
-		     and group of radio buttons should receive same input
-		     -->
 		<hyr-radio
 			*ngSwitchCase="'radio'"
 			[controlName]="controlName"
-			[fGroupName]="fGroupName"
 			[input]="input"
 			[form]="form"
 			(inputUpdated)="radioInputUpdated($event)"

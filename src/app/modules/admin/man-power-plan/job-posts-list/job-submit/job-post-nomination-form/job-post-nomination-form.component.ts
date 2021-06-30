@@ -15,9 +15,10 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 	styleUrls: ['./job-post-nomination-form.component.scss'],
 })
 export class JobPostNominationFormComponent implements OnInit, OnChanges {
-	@Input() form: FormGroup = new FormGroup({});
+	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() formInitialValue: any;
 	@Input() cvsUploaded!: boolean[];
+	@Input() emailsUnique!: boolean[];
 	nominatedCandidatesFormArray: FormArray = new FormArray([]);
 	schemas: InputBase<string>[] = [
 		new TextBox({
@@ -75,19 +76,16 @@ export class JobPostNominationFormComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnInit(): void {
-		this.initNominatedCandidatesFormArray();
+		this.formGroup.addControl('nominated_candidates', this.nominatedCandidatesFormArray);
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.formInitialValue && this.formInitialValue && this.formInitialValue.nominated_candidates.length) {
+			this.nominatedCandidatesFormArray.clear();
 			this.formInitialValue.nominated_candidates.forEach((nominatedCandidateFormValue: any) => {
 				this.addNewNominateCandidateForm(nominatedCandidateFormValue);
 			});
 		}
-	}
-
-	initNominatedCandidatesFormArray(): void {
-		this.form.addControl('nominated_candidates', this.nominatedCandidatesFormArray);
 	}
 
 	addNewNominateCandidateForm(formValue?: any): void {
@@ -96,6 +94,8 @@ export class JobPostNominationFormComponent implements OnInit, OnChanges {
 			formGroup.patchValue(formValue);
 		}
 		this.cvsUploaded.push(!!formValue);
+		// no duplicate emails at the beginning, push true
+		this.emailsUnique.push(true);
 		this.nominatedCandidatesFormArray.push(formGroup);
 	}
 
@@ -107,6 +107,7 @@ export class JobPostNominationFormComponent implements OnInit, OnChanges {
 				() => {
 					this.nominatedCandidatesFormArray.removeAt(index);
 					this.cvsUploaded.splice(index, 1);
+					this.emailsUnique.splice(index, 1);
 				},
 				() => {},
 			)
@@ -122,12 +123,8 @@ export class JobPostNominationFormComponent implements OnInit, OnChanges {
 		this.cvsUploaded[formIndex] = false;
 	}
 
-	getCandidateInformation(nominatedCandidateFormGroup: FormGroup): any {
-		if (!this.formInitialValue || !nominatedCandidateFormGroup.value.email) {
-			return null;
-		}
-		return (this.formInitialValue.nominated_candidates as any[]).find(
-			nominatedCandidate => nominatedCandidate.email === nominatedCandidateFormGroup.value.email,
-		);
+	emailUpdated(event: boolean, index: number): void {
+		// event indicates whether the value of the email input at this index in the nominatedCandidatesFormArray is duplicate or not
+		this.emailsUnique[index] = event;
 	}
 }

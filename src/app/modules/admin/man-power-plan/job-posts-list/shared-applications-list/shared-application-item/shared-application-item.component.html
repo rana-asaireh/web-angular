@@ -1,6 +1,6 @@
 <div class="mb-3" *ngIf="application">
-	<div class="p-4 bg-white">
-		<div class="d-flex align-items-center flex-wrap mb-3" *ngIf="application.shared.length === 1">
+	<div class="d-flex justify-content-between primary-radius p-4 bg-white">
+		<div class="d-flex align-items-center flex-wrap" *ngIf="application.shared.length === 1">
 			<span class="mr-1">{{ 'talent_acquisition.recruiter' | translate }}</span>
 			<span class="font-weight-bold mr-1" *ngIf="application.by"> ({{ application.by[0] | fullName }}) </span>
 			<span class="mr-1">{{ 'talent_acquisition.has_shared_with_you' | translate }}</span>
@@ -17,7 +17,7 @@
 			<span class="mr-1">{{ 'talent_acquisition.for_approval' | translate }}</span
 			>.
 		</div>
-		<div class="d-flex align-items-center flex-wrap mb-3" *ngIf="application.shared.length > 1">
+		<div class="d-flex align-items-center flex-wrap" *ngIf="application.shared.length > 1">
 			<span class="mr-1">{{ 'talent_acquisition.hiring_manager' | translate }}</span>
 			<span class="font-weight-bold mr-1" *ngIf="application.by"> ({{ getHiringManagerName() }}) </span>
 			<span class="mr-1" *ngIf="application.shared[1].accepted">{{
@@ -40,7 +40,7 @@
 			<!-- TODO: user language instead of hard coded  -->
 			{{ application.shared[1].at | date: 'long':undefined:'en' }}.
 		</div>
-		<div class="d-flex justify-content-end">
+		<div class="d-flex justify-content-end" *ngIf="isActionButtonsShown">
 			<hyr-button
 				*ngIf="application.shared.length <= 1"
 				type="button"

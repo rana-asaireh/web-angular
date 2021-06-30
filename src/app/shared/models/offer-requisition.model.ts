@@ -1,3 +1,4 @@
+import { User } from './user.model';
 export interface OfferRequisition {
 	org_structure: boolean;
 	final_approvers: FinalApprovers[];
@@ -6,5 +7,5 @@ export interface OfferRequisition {
 }
 
 export interface FinalApprovers {
-	approvers: string[];
+	approvers: User[];
 }

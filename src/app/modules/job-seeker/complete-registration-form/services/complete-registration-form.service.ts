@@ -32,6 +32,14 @@ export class CompleteRegistrationFormService {
 
 	// generate complete registration payload dynamically
 	generatePayload(sections: any, formGroup: FormGroup, activeStep: number): any {
+		if (formGroup.value.personal_information && !formGroup.value.personal_information.ex_employee) {
+			delete formGroup.value.personal_information.employee_id;
+		}
+
+		if (formGroup.value.professional_experience && !formGroup.value.professional_experience.prior_work_experience) {
+			delete formGroup.value.work_experiences;
+		}
+
 		return {
 			order: activeStep + 1,
 			sections: sections.map((section: any): any => {

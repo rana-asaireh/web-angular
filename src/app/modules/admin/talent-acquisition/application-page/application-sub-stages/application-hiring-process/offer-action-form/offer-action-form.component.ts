@@ -25,6 +25,7 @@ export class OfferActionFormComponent implements OnInit {
 	activeOffer: HiringOfferModel | undefined;
 	isGenerateNewOfferShown = false;
 	isOffersListShown = false;
+	isGenerateNewOfferDisabled = false;
 
 	ngOnInit(): void {
 		this.getApplicationOffers();
@@ -32,7 +33,9 @@ export class OfferActionFormComponent implements OnInit {
 
 	offerSubmitted($event: any): void {
 		if (this.applicationId) {
+			this.isGenerateNewOfferDisabled = true;
 			this.applicationDetailService.generateOfferLetter(this.applicationId, $event).subscribe(() => {
+				this.isGenerateNewOfferDisabled = false;
 				this.isGenerateNewOfferShown = false;
 				this.getApplicationOffers();
 

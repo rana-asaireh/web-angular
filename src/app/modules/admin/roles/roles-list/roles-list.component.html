@@ -34,7 +34,7 @@
 				[isLoading]="false"
 				[hideFilter]="false"
 				(formSubmitted)="submitSearch($event)"
-				[filter]="'active'"
+				filter="active"
 			></hyr-search-bar>
 			<hyr-button
 				classes="btn-primary text-capitalize rounded px-4 my-1"
@@ -55,7 +55,7 @@
 			[id]="role._id"
 			(delete)="onDelete(role)"
 			(edit)="onEdit(role._id)"
-			[canEdit]="canEdit && !role.deleted"
+			[canEdit]="canEdit && !role.deleted && !role.fixed"
 			[canDelete]="canDelete && !role.fixed"
 			[deleted]="role.deleted"
 		></hyr-list-card>

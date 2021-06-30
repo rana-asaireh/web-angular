@@ -1,7 +1,11 @@
 import { Observable } from 'rxjs';
 import { TalentAcquisitionFiltersServiceService } from './talent-acquisition-filters-service.service';
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
-import { FilterAccordionSection, Filters } from '@shared/models/filterAccordionSection.model';
+import {
+	FilterAccordionSection,
+	FilterAccordionSectionBasicChild,
+	Filters,
+} from '@shared/models/filterAccordionSection.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { AbstractControl, FormGroup } from '@angular/forms';
@@ -15,6 +19,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 	@Input() hideSearchBar = false;
 	@Output() filter: EventEmitter<any> = new EventEmitter();
+	@Output() searchReset: EventEmitter<any> = new EventEmitter();
 	@Input() filters: Filters | null = null;
 	formGroup: FormGroup = new FormGroup({});
 	filterSections: FilterAccordionSection[] = [];
@@ -29,11 +34,6 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 	ngOnInit(): void {
 		this.websiteSettingsService.getWebsiteSettings().subscribe(webSiteSettings => {
 			this.webSiteSettings = webSiteSettings;
-			if (this.filters) {
-				this.fillFilterSections();
-			} else {
-				this.setupDefaultFiltersData();
-			}
 		});
 	}
 
@@ -47,7 +47,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 
 	fillFilterSections(): void {
 		if (this.filters) {
-			// make a copy of teh previous selected filters
+			// make a copy of the previous selected filters
 			const preFilters = { ...this.formGroup.value };
 
 			this.filterSections = this.talentAcquisitionFilterService.getFilterFacets(
@@ -112,12 +112,16 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 			default:
 				break;
 		}
-		if (loadData) {
-			loadData?.subscribe(() => {
-				this.searchTerm = $event.event.control?.value;
-				this.filterSections = [...this.filterSections];
+		loadData?.subscribe(data => {
+			const filterIndex = this.getFilterItemIndex($event.key);
+			const subSection = this.filterSections[filterIndex].children.find(subSec => {
+				return (subSec as FilterAccordionSectionBasicChild).key === $event.subSectionKey;
 			});
-		}
+			if (subSection) {
+				(subSection as FilterAccordionSection).children = this.getSectionChildren(data);
+			}
+			this.searchTerm = $event.event.control?.value;
+		});
 	}
 
 	getSectionChildren(list: any): any {

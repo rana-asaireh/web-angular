@@ -1,6 +1,6 @@
 <div class="bg-white">
 	<hyr-interview-action-form
-		*ngIf="isInterviewActionVisible()"
+		*ngIf="isActionVisible(ACTIONS.INTERVIEW, application.current_stage)"
 		[application]="application"
 		[interviewForm]="interviewForm"
 		[interviewsList]="interviewsList"
@@ -40,27 +40,18 @@
 
 			<div class="p-4">
 				<div class="d-flex justify-content-end">
-					<div class="d-flex" *ngIf="canShowMoveToNextStageButtons(application.current_stage)">
+					<div class="d-flex">
 						<hyr-button
 							*ngIf="
 								isCurrentUseAJobPostRecruiter() &&
 								nextStage &&
 								!nextStage.fixed &&
-								!isMoveToInterviewVisible(nextStage?.actions)
+								canShowMoveToNextStageButton(application.current_stage)
 							"
 							type="button"
 							classes="btn-primary mr-3"
 							[label]="'talent_acquisition.move_to_stage' | translate: { stage: nextStage.name }"
 							(clicked)="moveToTheNextStage()"
-						>
-						</hyr-button>
-						<!-- this button needed to show interview form if the next stage contains interview action, we need to show the form without moving to interview stage, if the user save the form (created an interview) we need to hid this button and show the reschedule one -->
-						<hyr-button
-							type="button"
-							classes="btn-primary mr-3"
-							[label]="'talent_acquisition.move_to_stage' | translate: { stage: nextStage.name }"
-							(clicked)="moveToInterview()"
-							*ngIf="isMoveToInterviewVisible(nextStage?.actions) && nextStage"
 						>
 						</hyr-button>
 						<hyr-button

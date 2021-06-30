@@ -4,6 +4,7 @@ import { ActivatedRoute } from '@angular/router';
 import { TalentAcquisitionService } from '../../services/talent-acquisition.service';
 import { Component, OnInit } from '@angular/core';
 import { CandidateSearchService } from '../../candidate-search/services/candidate-search.service';
+import { ProcessFiltersService } from '../../candidate-search/candidates-list/process-filters.service';
 
 @Component({
 	selector: 'hyr-folders-details',
@@ -18,9 +19,10 @@ export class FoldersDetailsComponent extends CandidateSearchComponent implements
 	constructor(
 		protected candidateSearchService: CandidateSearchService,
 		public talentAcquisitionService: TalentAcquisitionService,
+		processFilterService: ProcessFiltersService,
 		private route: ActivatedRoute,
 	) {
-		super(candidateSearchService, talentAcquisitionService);
+		super(candidateSearchService, talentAcquisitionService, processFilterService);
 	}
 
 	ngOnInit(): void {

@@ -13,7 +13,6 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { Subject } from 'rxjs';
 import { OrgStructureService } from '../../org-structure/service/org-structure.service';
 import { JobPostListService } from './job-post-list.service';
-import { JobPostSubmitComponent } from './job-post-submit/job-post-submit.component';
 
 @Component({
 	selector: 'hyr-job-posts-list',
@@ -118,46 +117,10 @@ export class JobPostsListComponent implements OnInit {
 		}
 	}
 
-	openJobPostSubmit(id?: string, isEdit?: boolean, requestJob?: boolean): void {
-		this.jobPostModalReference = this.modalService.open(JobPostSubmitComponent, {
-			size: 'xl',
-			windowClass: 'jop-post-modal',
+	openJobPostSubmit(id: string, requestJob?: boolean): void {
+		this.router.navigate(['/admin/man-power-plan/edit-vacancy/', id], {
+			queryParams: { requestJob: String(!!requestJob) },
 		});
-		this.router.navigate([], {
-			relativeTo: this.activatedRoute,
-			queryParams: { 'jop-post-popup': true, 'jop-post-id': id },
-			queryParamsHandling: 'merge',
-		});
-		// here we need to listen when full details clicked
-		this.jobPostModalReference.componentInstance.fullDetailsOpened.subscribe(() => {
-			this.makeModalFullWidth();
-		});
-
-		this.jobPostModalReference.componentInstance.id = id;
-		if (isEdit) {
-			this.jobPostModalReference.componentInstance.isEdit = true;
-			this.jobPostModalReference.componentInstance.requestJob = requestJob;
-		}
-
-		if (id) {
-			this.jobPostModalReference.shown.subscribe(() => {
-				this.makeModalFullWidth();
-			});
-		}
-
-		this.jobPostModalReference.result.then(
-			() => {
-				this.reloadAllTabsPosts();
-				// clear rout parmas, as the popup is no longer open
-				this.clearRouteParameters('jop-post-popup');
-				this.clearRouteParameters('jop-post-id');
-			},
-			() => {
-				// clear rout parmas, as the popup is no longer open
-				this.clearRouteParameters('jop-post-id');
-				this.clearRouteParameters('jop-post-popup');
-			},
-		);
 	}
 
 	deleteJobPostItem(jobPostId: string): void {

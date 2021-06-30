@@ -12,7 +12,7 @@
 					class="text-danger"
 					*ngIf="interview.details.response && !interview.details.response.accepted"
 					[ngbTooltip]="interview.details.response.reason"
-					placement="bottom"
+					placement="left"
 				>
 					{{ 'talent_acquisition.rejected' | translate }}
 				</h6>
