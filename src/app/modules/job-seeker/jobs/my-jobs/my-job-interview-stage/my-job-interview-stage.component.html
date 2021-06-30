@@ -23,10 +23,10 @@
 					<div class="mb-1">
 						{{ 'talent_acquisition.interview_link' | translate }}:
 						<a [href]="interview.details.online_meetings[0].link" target="_blank">
-							{{ interview.details.online_meetings[0].link }}
+							{{ 'talent_acquisition.click_here' | translate }}
 						</a>
 					</div>
-					<div class="mb-1">
+					<div class="mb-1" *ngIf="interview.details.online_meetings[0].passcode">
 						{{ 'talent_acquisition.interview_passcode' | translate }}:
 						{{ interview.details.online_meetings[0].passcode }}
 					</div>

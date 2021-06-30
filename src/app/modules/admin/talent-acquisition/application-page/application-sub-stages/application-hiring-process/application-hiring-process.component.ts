@@ -213,7 +213,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					job_application: this.application._id,
 					type: formValue.interviewTimeType,
 					interviewers: formValue.interviewers,
-					link: formValue.interviewIdk,
 					slots: this.getInterviewPayloadSlots(formValue, this.selectedDates),
 				})
 				.subscribe(() => {
