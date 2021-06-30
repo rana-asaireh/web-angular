@@ -7,7 +7,7 @@ import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { downloadFile } from '@shared/utilities/download-file';
 import { FilesService } from '@shared/services/files.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { SharedOffersModel } from '@shared/models/shared-offers.model';
+import { SharedOffersModels } from '@shared/models/shared-offers.model';
 import { ApproveOfferModalComponent } from './approve-offer-modal/approve-offer-modal.component';
 
 @Component({
@@ -26,7 +26,7 @@ export class SharedOfferActionsListComponent implements OnInit {
 	) {}
 
 	@ViewChild('rejectOfferModal') rejectOfferModal: any;
-	sharedOffersList!: SharedOffersModel[];
+	sharedOffersList!: SharedOffersModels;
 	offerToBeRejected = '';
 	currentUserId = '';
 	acceptOfferModalReference: NgbModalRef | null = null;
@@ -37,7 +37,7 @@ export class SharedOfferActionsListComponent implements OnInit {
 	}
 
 	getSharedOffersList(): void {
-		this.applicationDetailService.sharedOffersList().subscribe((data: SharedOffersModel[]) => {
+		this.applicationDetailService.sharedOffersList().subscribe((data: SharedOffersModels) => {
 			this.sharedOffersList = data;
 		});
 	}
