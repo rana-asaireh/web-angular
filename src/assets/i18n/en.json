@@ -1394,7 +1394,11 @@
 		"waiting_to_submit": "this field should be submitted by {{incharge}}",
 		"upload_date": "Upload Date",
 		"candidate_added_to_folder_successfully": "Candidate added to folder successfully",
-        "no_history_found":"No history found for this candidate"
+        "no_history_found":"No history found for this candidate",
+		"accept_profile": "Accept Profile",
+		"reject_profile": "Reject Profile",
+		"comment": "Comment",
+		"reason_for_rejection":"Reason for Rejection"
 	},
 	"candidate_search": {
 		"all_candidates": "All candidates",

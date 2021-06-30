@@ -8,6 +8,7 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { StageAction } from '@shared/models/stages.model';
+import { AcceptRejectProfileModalComponent } from './accept-reject-profile-modal/accept-reject-profile-modal.component';
 
 @Component({
 	selector: 'hyr-shared-application-item',
@@ -47,15 +48,7 @@ export class SharedApplicationItemComponent implements OnInit {
 
 		modalReference.result.then(
 			() => {
-				if (this.application) {
-					this.talentAcquisitionService.acceptApplicant(this.application._id).subscribe(() => {
-						this.toastService.show('talent_acquisition.profile_accepted_successfully', {
-							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						});
-						this.applicationUpdated.emit();
-					});
-				}
+				this.openAcceptRejectModal('accept', 'talent_acquisition.accept_profile', 'talent_acquisition.comment');
 			},
 			() => {},
 		);
@@ -75,8 +68,32 @@ export class SharedApplicationItemComponent implements OnInit {
 
 		modalReference.result.then(
 			() => {
-				if (this.application) {
-					this.talentAcquisitionService.rejectApplicant(this.application._id).subscribe(() => {
+				this.openAcceptRejectModal(
+					'reject',
+					'talent_acquisition.reject_profile',
+					'talent_acquisition.reason_for_rejection',
+				);
+			},
+			() => {},
+		);
+	}
+
+	openAcceptRejectModal(action: string, title: string, textAreaLabel: string): void {
+		const modalReference = this.modalService.open(AcceptRejectProfileModalComponent);
+		modalReference.componentInstance.title = title;
+		modalReference.componentInstance.textAreaLabel = textAreaLabel;
+		modalReference.result.then(
+			comment => {
+				if (action === 'accept' && this.application) {
+					this.talentAcquisitionService.acceptApplicant(this.application._id, comment).subscribe(() => {
+						this.toastService.show('talent_acquisition.profile_accepted_successfully', {
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						});
+						this.applicationUpdated.emit();
+					});
+				} else if (this.application) {
+					this.talentAcquisitionService.rejectApplicant(this.application._id, comment).subscribe(() => {
 						this.toastService.show('talent_acquisition.profile_rejected_successfully', {
 							classname: 'bg-success text-light',
 							delay: TOAST_DEFAULT_DELAY,

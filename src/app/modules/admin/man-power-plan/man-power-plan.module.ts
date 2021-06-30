@@ -27,6 +27,7 @@ import { VacancySubmitFormComponent } from './job-posts-list/job-submit/job-subm
 import { JobPostNominationFormComponent } from './job-posts-list/job-submit/job-post-nomination-form/job-post-nomination-form.component';
 import { JobPostFieldComponent } from './job-posts-list/job-submit/job-post-field/job-post-field.component';
 import { NominatedCandidateItemWrapperComponent } from './job-posts-list/job-submit/job-post-nomination-form/nominated-candidate-item-wrapper/nominated-candidate-item-wrapper.component';
+import { AcceptRejectProfileModalComponent } from './job-posts-list/shared-applications-list/shared-application-item/accept-reject-profile-modal/accept-reject-profile-modal.component';
 
 @NgModule({
 	declarations: [
@@ -52,6 +53,7 @@ import { NominatedCandidateItemWrapperComponent } from './job-posts-list/job-sub
 		JobSubmitComponent,
 		VacancySubmitFormComponent,
 		NominatedCandidateItemWrapperComponent,
+		AcceptRejectProfileModalComponent,
 	],
 	imports: [
 		CommonModule,

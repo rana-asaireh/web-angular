@@ -439,19 +439,23 @@ export class TalentAcquisitionService {
 	 * accept profile by hiring manager
 	 * @return Observable
 	 */
-	acceptApplicant(applicant: string): Observable<any> {
-		return this.http.put(apiPaths.admin.talentAcquisition.acceptApplicant.replace('{id}', applicant), {}).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
+	acceptApplicant(applicant: string, reason: string): Observable<any> {
+		return this.http
+			.put(apiPaths.admin.talentAcquisition.acceptApplicant.replace('{id}', applicant), { reason })
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
 	}
-	rejectApplicant(applicant: string): Observable<any> {
-		return this.http.put(apiPaths.admin.talentAcquisition.rejectApplicant.replace('{id}', applicant), {}).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
+	rejectApplicant(applicant: string, reason: string): Observable<any> {
+		return this.http
+			.put(apiPaths.admin.talentAcquisition.rejectApplicant.replace('{id}', applicant), { reason })
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
 	}
 
 	getSharedApplications(options: any): Observable<SharedApplicationsList> {
