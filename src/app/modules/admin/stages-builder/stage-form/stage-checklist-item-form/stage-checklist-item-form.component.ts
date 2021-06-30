@@ -92,6 +92,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			uploadFromAgency: !!itemObject.incharge.find(inCharge => inCharge.includes('Agency')),
 			uploadFromCandidate: !!itemObject.incharge.find(inCharge => inCharge.includes('Candidate')),
 		});
+		this.twoWayUploadChanged();
 	}
 
 	buildForm(): void {
@@ -128,13 +129,13 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 	}
 
 	twoWayUploadChanged(): void {
-		const formValue = this.form?.value;
+		const formValue = this.form?.getRawValue();
 		if (formValue[this.twoWayUpload.key]) {
 			// we need to check recruiter by default, and uncheck others, and disable recruiter
+			this.form?.get(this.uploadFromRecruiter.key)?.disable();
 			this.form?.patchValue({
 				[this.uploadFromRecruiter.key]: true,
 			});
-			this.form?.get(this.uploadFromRecruiter.key)?.disable();
 			// uncheck candidate if all checked
 			if (formValue[this.uploadFromAgency.key] && formValue[this.uploadFromCandidate.key]) {
 				this.form?.patchValue({
@@ -142,13 +143,11 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 				});
 			}
 		}
-		Promise.resolve().then(() => {
-			this.inChargeCheckBoxUpdated();
-		});
+		this.inChargeCheckBoxUpdated();
 	}
 
 	inChargeCheckBoxUpdated(): void {
-		const formValue = this.form?.value;
+		const formValue = this.form?.getRawValue();
 		// enable if not two way uploads
 		if (!formValue[this.twoWayUpload.key]) {
 			this.form?.get(this.uploadFromRecruiter.key)?.enable();
