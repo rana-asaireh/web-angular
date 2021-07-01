@@ -56,7 +56,8 @@
 			"position": "Position",
 			"project": "Project",
 			"no_statistics_available": "No Statistics Available",
-			"top_keyword_searches_run": "Top Keyword Searches Run"
+			"top_keyword_searches_run": "Top Keyword Searches Run",
+			"dashboard": "Dashboard"
 		},
 		"signup": {
 			"first_name": "First Name",
@@ -154,6 +155,7 @@
 			"dropdown_values.job_types": "Job Types",
 			"dropdown_values.add": "Add",
 			"dropdown_values.universities_cities_linked_with_country_deleted": "Universities and cities linked with this country will be deleted automatically",
+			"dropdown_values.cities_linked_with_country_deleted": "Cities linked with this country will be deleted automatically",
 			"upload_not_done": "File upload is not done yet",
 			"roles.list.header_text": "Roles List",
 			"theme.logo_theme": "Logo & theme",
@@ -295,9 +297,9 @@
 			"evaluation_form.select_category": "Select Category",
 			"evaluation_form.add_new": "Add New",
 			"evaluation_form.excellent": "Excellent",
-			"evaluation_form.very_good": "Very Good",
 			"evaluation_form.good": "Good",
-			"evaluation_form.fair": "Fair",
+			"evaluation_form.moderate": "Moderate",
+			"evaluation_form.marginal": "Marginal",
 			"evaluation_form.poor": "Poor",
 			"evaluation_form.cancel": "Cancel",
 			"evaluation_form.name_interview_evaluation_form": "Name of Interview Evaluation Form",
@@ -323,11 +325,6 @@
 			"evaluation_form.loading_failed_message": "failed to load content",
 			"evaluation_form.interview_form": "Interview Form",
 			"evaluation_form.rating_scale": "Rating Scale",
-			"evaluation_form.abbr_excellent": "(E)",
-			"evaluation_form.abbr_very_good": "(VG)",
-			"evaluation_form.abbr_good": "(G)",
-			"evaluation_form.abbr_fair": "(F)",
-			"evaluation_form.abbr_poor": "(P)",
 			"evaluation_form.standard_evaluation_form_preview": "Standard Evaluation Form Preview",
 			"evaluation_form.exit_preview": "Exit Preview",
 			"evaluation_form.back": "Back",
@@ -444,6 +441,8 @@
 			"offer_settings.percentage_100": "Percentage (%)",
 			"offer_settings.percentage": "Percentage",
 			"offer_settings.amount": "Amount",
+			"offer_settings.no_benefits_found": "No Benefits Found",
+			"offer_settings.total_benefits_value": "Total Benefits Value",
 			"offer_settings.add_sub_benefit": "Add Sub Benefit",
 			"offer_settings.sub_benefits": "Sub Benefits",
 			"offer_settings.name_of_sub_benefit": "Name Of Sub Benefit",
@@ -462,6 +461,7 @@
 			"offer_settings.benefit_updated_successfully": "Benefit updated successfully",
 			"offer_settings.at_least_one_unit_should_be_selected": "At least one unit should be selected",
 			"offer_settings.deleted": "Deleted",
+			"offer_settings.no_matched_benefits_found": "No Matched Benefits Found",
 			"email_templates.email_templates": "Email Templates",
 			"email_templates.template_editor": "Template Editor",
 			"email_templates.template_editor_hint": "Template Variables that can be used in the Email: Example: ${variable}",
@@ -756,7 +756,9 @@
 			"shared_at": "Shared at",
 			"no_shared_offers": "No Shared Offers with you yet",
 			"history": "History",
-			"you_have_no_scheduled_interviews_yet": "You have no scheduled interviews yet"
+			"you_have_no_scheduled_interviews_yet": "You have no scheduled interviews yet",
+			"skills_length_invalid": "you must select 3 to 5 skills",
+			"empty_section": "N/A"
 		},
 		"others": {
 			"submit": "Submit",
@@ -841,7 +843,8 @@
 			"email_already_exists": "email already exists",
 			"characters_count": "Number of characters should be less than 256",
 			"no_spaces_only": "Spaces only not allowed",
-			"please_confirm_your_account": "Please confirm your account from email already sent"
+			"please_confirm_your_account": "Please confirm your account from email already sent",
+			"email_unique_validation": "Email should be unique"
 		},
 		"jobs": {},
 		"candidates": {},
@@ -852,9 +855,12 @@
 		"registration": {},
 		"landing": {},
 		"page": {},
-		"page_not_found": { "head": "عفوا هذه الصفحة غير موجودة", "body": "الصفحة التي تبحث عنها غير موجودة" },
+		"page_not_found": {
+			"head": "عفوا هذه الصفحة غير موجودة",
+			"body": "الصفحة التي تبحث عنها غير موجودة"
+		},
 		"man_power_plan": {
-			"man_power_plan": "Man power plan",
+			"man_power_plan": "Man Power Plan",
 			"budgeted_vacancies": "Budgeted Vacancies",
 			"published_jobs": "Published Jobs",
 			"job_requisitions": "Job Requisitions",
@@ -988,6 +994,8 @@
 			"interviews": "Interviews",
 			"create_successful": "Job created successfully",
 			"start_expiry_dates_validation": "Job start date must be less then job expiry date",
+			"years_of_experience_validation": "Years Of Experience from must be less than Years Of Experience to",
+			"expected_monthly_salary_validation": "Expected Monthly Salary from must be less than Expected Monthly Salary to",
 			"edit_budgeted_vacancy": "Edit Vacancy",
 			"approve_job_post_confirmation": "Are you sure you want to approve this job post?",
 			"publish_job_post_confirmation": "Are you sure you want to publish this job post?",
@@ -1021,7 +1029,9 @@
 			"visible_to_jobseeker": "Visible To Jobseeker",
 			"i_have_driving_license": "I have driving license",
 			"add_new_job": "Add New Job",
-			"edit_job": "Edit Job"
+			"edit_job": "Edit Job",
+			"country_of_residence": "Country Of Residence",
+			"jobs": "Jobs"
 		},
 		"talent_acquisition": {
 			"location": "Location",
@@ -1203,7 +1213,7 @@
 			"time_zone": "Time zone",
 			"date": "Date",
 			"time": "Time",
-			"custom_duration": "Custom duration",
+			"custom_duration": "Custom duration (Min)",
 			"invite_to_interview": "Invite to interview",
 			"invitation_to_interview_sent": "Invitation to interview sent",
 			"candidate_moved_to_next_stage_successfully": "Candidate moved to {next_stage} stage successfully",
@@ -1258,6 +1268,7 @@
 			"internal_benchmark": "Internal Benchmark",
 			"salary_structure": "Salary Structure",
 			"generate": "Generate",
+			"generating": "Generating...",
 			"submit_for_approvers": "Submit for Approvers",
 			"generate_new_offer_letter": "Generate New Offer",
 			"reason": "Reason",
@@ -1290,6 +1301,8 @@
 			"has_shared": "has shared",
 			"with_you": "with you",
 			"reject_reason": "Reject Reason",
+			"approve_reason": "Approve Reason",
+			"approve_offer": "Approve Offer",
 			"offer_shared_with_approver": "Offer Shared with approver",
 			"at_stage": "At stage",
 			"funnel_analytics": "Funnel Analytics",
@@ -1359,7 +1372,8 @@
 			"first": "first",
 			"waiting_to_submit": "this field should be submitted by {{incharge}}",
 			"upload_date": "Upload Date",
-			"candidate_added_to_folder_successfully": "Candidate added to folder successfully"
+			"candidate_added_to_folder_successfully": "Candidate added to folder successfully",
+			"no_history_found": "No history found for this candidate"
 		},
 		"candidate_search": {
 			"all_candidates": "All candidates",
@@ -1371,7 +1385,8 @@
 			"apply": "Apply candidate",
 			"select_job": "Select job",
 			"no_video_found": "no video was uploaded for this profile",
-			"candidate_added_to_job_successfully": "Candidate added to job successfully"
+			"candidate_added_to_job_successfully": "Candidate added to job successfully",
+			"candidate_search": "Candidate Search"
 		},
 		"agency": {
 			"no_of_jobs_assigned": "No. Of Jobs Assigned",
@@ -1476,7 +1491,9 @@
 		}
 	},
 	"ar": {
-		"dashboard": { "add_new_role": "اضف دور جديد" },
+		"dashboard": {
+			"add_new_role": "اضف دور جديد"
+		},
 		"jobs": {},
 		"candidates": {},
 		"call": {},
