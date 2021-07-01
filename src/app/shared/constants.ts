@@ -382,3 +382,10 @@ export const IN_CHARGE = {
 	CANDIDATE: 'Candidate',
 };
 export const SUPPRESS_ERRORS_FLAG = 'suppressErrors';
+
+export const MEETING_LINK_TYPES = {
+	ZOOM: 'Zoom',
+	MICROSOFT_TEAMS: 'Microsoft Teams',
+	GOOGLE_MEET: 'Google Meet',
+	OTHER: 'Other',
+};

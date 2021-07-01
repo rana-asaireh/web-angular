@@ -7,7 +7,13 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { TimePicker } from '@shared/components/form-inputs/components/time-picker/time-picker';
 import { InputBase } from '@shared/components/form-inputs/input-base';
-import { FIXED_ROLES, INTERVIEW_CHANNEL, INTERVIEW_DURATIONS_CUSTOM, INTERVIEW_TIME_TYPE } from '@shared/constants';
+import {
+	FIXED_ROLES,
+	INTERVIEW_CHANNEL,
+	INTERVIEW_DURATIONS_CUSTOM,
+	INTERVIEW_TIME_TYPE,
+	MEETING_LINK_TYPES,
+} from '@shared/constants';
 import { AdminsList } from '@shared/models/admin.model';
 import { EvaluationForms } from '@shared/models/evaluation-forms.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
@@ -268,19 +274,19 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				hideTopLabel: true,
 				values: [
 					{
-						value: 'zoom',
+						value: MEETING_LINK_TYPES.ZOOM,
 						label: 'Zoom',
 					},
 					{
-						value: 'microsoft_teams',
+						value: MEETING_LINK_TYPES.MICROSOFT_TEAMS,
 						label: 'Microsoft Teams',
 					},
 					{
-						value: 'google_meet',
+						value: MEETING_LINK_TYPES.GOOGLE_MEET,
 						label: 'Google Meet',
 					},
 					{
-						value: 'other',
+						value: MEETING_LINK_TYPES.OTHER,
 						label: 'talent_acquisition.other',
 					},
 				],
