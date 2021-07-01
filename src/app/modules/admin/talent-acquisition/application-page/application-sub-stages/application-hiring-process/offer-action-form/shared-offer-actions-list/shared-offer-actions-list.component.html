@@ -69,7 +69,7 @@
 			</div>
 		</div>
 		<hyr-pagination
-			*ngIf="sharedOffersList && sharedOffersList.totalPages > 1"
+			*ngIf="sharedOffersList && sharedOffersList?.totalPages > 1"
 			(valueChange)="changePage($event)"
 			[page]="pagination.page"
 			[collectionSize]="pagination.collectionSize"
