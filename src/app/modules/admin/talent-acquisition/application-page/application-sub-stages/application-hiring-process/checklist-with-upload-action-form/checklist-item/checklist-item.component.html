@@ -55,7 +55,7 @@
 			{{ 'talent_acquisition.first' | translate }}
 		</span>
 	</label>
-	<div *ngIf="canCurrentUserSeeFieldStatus()">
+	<div *ngIf="isFieldStatusVisible()">
 		<label class="font-weight-bold text-danger px-2 mb-0" *ngIf="getFieldStatus() === CHECKLIST_STATUS.REJECTED"
 			>{{ 'talent_acquisition.rejected' | translate }}
 			<span class="font-italic" *ngIf="hasReason()"> ({{ getReason() }}) </span></label

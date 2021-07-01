@@ -148,7 +148,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			const secondUploader = this.getInchargeSortedByPriority(this.item.incharge)[1];
 			if (this.lastAction) {
 				return (
-					(this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED &&
+					((this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED ||
+						this.lastAction.created_by.type === USER_TYPES.ADMIN) &&
 						this.currentUserObject?._id === this.lastAction.created_by._id) ||
 					(this.lastAction.response?.status === CHECKLIST_STATUS_CODE.ACCEPTED &&
 						this.currentUserObject?._id !== this.lastAction.created_by._id &&
@@ -270,18 +271,21 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		return '';
 	}
 
-	canCurrentUserSeeFieldStatus(): boolean {
+	isFieldStatusVisible(): boolean {
 		// the current user can see the status if he did the last action or if he is greater in priority than who did the last action
+		// notice also, if the super admin or the recruiter did the action, we will not show approved status, it will be approved automatically and there is no need to show approved for something the admin did
 		const whoDidTheLastAction = this.lastAction?.created_by;
 		return (
-			this.currentUserObject?._id === whoDidTheLastAction?._id ||
-			// if job seeker did the last action, agency and admin can see its status
-			((this.currentUserService.getUserType() === USER_TYPES.ADMIN ||
-				this.currentUserService.getUserType() === USER_TYPES.AGENCY) &&
-				whoDidTheLastAction?.type === 'Jobseeker') ||
-			// if agency did the last action, admin can see it
-			(this.currentUserService.getUserType() === USER_TYPES.ADMIN && whoDidTheLastAction?.type === 'Agency') ||
-			this.currentUserService.isSuperAdmin()
+			whoDidTheLastAction?.type !== USER_TYPES.ADMIN &&
+			(this.currentUserObject?._id === whoDidTheLastAction?._id ||
+				// if job seeker did the last action, agency and admin can see its status
+				((this.currentUserService.getUserType() === USER_TYPES.ADMIN ||
+					this.currentUserService.getUserType() === USER_TYPES.AGENCY) &&
+					whoDidTheLastAction?.type === 'Jobseeker') ||
+				// if agency did the last action, admin can see it
+				(this.currentUserService.getUserType() === USER_TYPES.ADMIN &&
+					whoDidTheLastAction?.type === 'Agency') ||
+				this.currentUserService.isSuperAdmin())
 		);
 	}
 }
