@@ -65,10 +65,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 			if (this.isActionVisible(STAGE_ACTIONS.INTERVIEW, this.application.current_stage) && !this.interviewsList) {
 				// here we need to load interviews list
-				this.loadInterviews(this.application).subscribe((interviews: any) => {
-					this.interviewsList = interviews;
-					this.interviewActionFromEditMode = this.interviewsList && !this.interviewsList.docs.length;
-				});
+				this.getInterviewsListAndEvaluationResults(this.application);
 			}
 		}
 	}
@@ -87,16 +84,20 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					!this.interviewsList
 				) {
 					// here we need to load interviews list
-					this.loadInterviews(this.application).subscribe((interviews: any) => {
-						this.interviewsList = interviews;
-						this.interviewActionFromEditMode = this.interviewsList && !this.interviewsList.docs.length;
-						if (this.interviewsList.docs.length) {
-							this.loadEvaluationResults(this.application._id);
-						}
-					});
+					this.getInterviewsListAndEvaluationResults(this.application);
 				}
 			}
 		}
+	}
+
+	getInterviewsListAndEvaluationResults(application: Applicant): void {
+		this.loadInterviews(application).subscribe((interviews: any) => {
+			this.interviewsList = interviews;
+			this.interviewActionFromEditMode = this.interviewsList && !this.interviewsList.docs.length;
+			if (this.interviewsList.docs.length) {
+				this.loadEvaluationResults(application._id);
+			}
+		});
 	}
 
 	loadInterviews(application: Applicant, page = 1): Observable<InterviewGETModelPaginated> {
