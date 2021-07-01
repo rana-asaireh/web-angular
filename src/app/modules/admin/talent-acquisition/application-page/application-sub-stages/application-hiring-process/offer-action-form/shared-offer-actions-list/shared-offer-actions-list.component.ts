@@ -27,18 +27,7 @@ export class SharedOfferActionsListComponent implements OnInit {
 	) {}
 
 	@ViewChild('rejectOfferModal') rejectOfferModal: any;
-	sharedOffersList: SharedOffersModels = {
-		docs: [],
-		hasNextPage: false,
-		hasPrevPage: false,
-		limit: 0,
-		nextPage: undefined,
-		page: 0,
-		pagingCounter: 0,
-		prevPage: undefined,
-		totalDocs: 0,
-		totalPages: 0,
-	};
+	sharedOffersList!: SharedOffersModels;
 	offerToBeRejected = '';
 	currentUserId = '';
 	acceptOfferModalReference: NgbModalRef | null = null;
