@@ -68,6 +68,14 @@
 				</hyr-button>
 			</div>
 		</div>
+		<hyr-pagination
+			*ngIf="sharedOffersList && sharedOffersList.totalPages > 1"
+			(valueChange)="changePage($event)"
+			[page]="pagination.page"
+			[collectionSize]="pagination.collectionSize"
+			[pageSize]="pagination.pageSize"
+			class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
+		></hyr-pagination>
 	</div>
 	<!--Reject offer modal-->
 	<ng-template #rejectOfferModal>

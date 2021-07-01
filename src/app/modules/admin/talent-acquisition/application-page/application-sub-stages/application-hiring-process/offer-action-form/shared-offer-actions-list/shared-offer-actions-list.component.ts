@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { ApplicationDetailService } from '../../../../application-detail.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
@@ -9,6 +9,7 @@ import { FilesService } from '@shared/services/files.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { SharedOffersModels } from '@shared/models/shared-offers.model';
 import { ApproveOfferModalComponent } from './approve-offer-modal/approve-offer-modal.component';
+import { Pagination } from '@shared/models/pagination.model';
 
 @Component({
 	selector: 'hyr-shared-offer-actions-list',
@@ -30,14 +31,16 @@ export class SharedOfferActionsListComponent implements OnInit {
 	offerToBeRejected = '';
 	currentUserId = '';
 	acceptOfferModalReference: NgbModalRef | null = null;
+	pagination: Pagination = getPaginationInitials();
 
 	ngOnInit(): void {
 		this.getSharedOffersList();
 		this.currentUserId = this.userService.getUserData().user._id;
 	}
 
-	getSharedOffersList(): void {
-		this.applicationDetailService.sharedOffersList().subscribe((data: SharedOffersModels) => {
+	getSharedOffersList(page: number = 1): void {
+		this.applicationDetailService.sharedOffersList({ page }).subscribe((data: SharedOffersModels) => {
+			this.setPagination(data.page, data.totalDocs, data.limit);
 			this.sharedOffersList = data;
 		});
 	}
@@ -102,5 +105,18 @@ export class SharedOfferActionsListComponent implements OnInit {
 
 	closeModal(): void {
 		this.modalService.dismissAll();
+	}
+
+	setPagination(page: number = 1, collectionSize: number = 0, pageSize: number = 0): void {
+		if (this.pagination) {
+			this.pagination.page = page;
+			this.pagination.collectionSize = collectionSize;
+			this.pagination.pageSize = pageSize;
+		}
+	}
+
+	changePage(event: any): void {
+		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+		this.getSharedOffersList(this.pagination.page);
 	}
 }
