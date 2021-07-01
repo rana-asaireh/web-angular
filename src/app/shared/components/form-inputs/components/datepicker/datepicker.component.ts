@@ -36,6 +36,9 @@ export class DatepickerComponent implements OnInit {
 		if (this.input.config && this.input.config.defaultEmpty) {
 			this.dateModel = null;
 		}
+		if (this.input.value) {
+			this.dateModel = this.input.value as any;
+		}
 	}
 
 	onDateSelected(date: any): void {

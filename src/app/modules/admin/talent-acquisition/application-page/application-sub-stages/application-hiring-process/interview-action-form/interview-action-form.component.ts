@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -13,6 +13,7 @@ import {
 	INTERVIEW_DURATIONS_CUSTOM,
 	INTERVIEW_TIME_TYPE,
 	MEETING_LINK_TYPES,
+	getPaginationInitials,
 } from '@shared/constants';
 import { AdminsList } from '@shared/models/admin.model';
 import { EvaluationForms } from '@shared/models/evaluation-forms.model';
@@ -24,7 +25,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { Applicant } from '@shared/models/applicant';
 import { TimezonesService } from '@shared/services/timezones/timezones.service';
 import { Timezone } from '@shared/models/timezones.model';
-import { InterviewGETModel } from '@shared/models/interview.model';
+import { InterviewGETModel, InterviewGETModelPaginated } from '@shared/models/interview.model';
 import { User } from '@shared/models/user.model';
 import { formatDate } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
@@ -33,6 +34,7 @@ import { NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { populateDropDownItems } from '@shared/utilities/drop-down-items';
+import { Pagination } from '@shared/models/pagination.model';
 
 type SelectedDate = NgbDate & { slots: FormArray; dateString: string };
 export interface SelectedDates {
@@ -45,7 +47,7 @@ export interface SelectedDates {
 })
 export class InterviewActionComponent implements OnInit, OnChanges {
 	@Input() application!: Applicant;
-	@Input() interviewsList: InterviewGETModel[] = [];
+	@Input() interviewsList!: InterviewGETModelPaginated;
 	@Input() interviewForm: FormGroup = new FormGroup({});
 	@Input() editMode = false;
 	@Input() interviewFormSubmitted = false;
@@ -53,7 +55,9 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	@Input() evaluationResults: EvaluationResult[] = [];
 	@Input() jobPost!: JobPostGETModel;
 	@ViewChild('interviewDateTimePopup') interviewDateTimePopup: any;
+	@Output() pageChanged = new EventEmitter<any>();
 
+	pagination: Pagination = getPaginationInitials();
 	INTERVIEW_DURATIONS_CUSTOM = INTERVIEW_DURATIONS_CUSTOM;
 	interviewDurations: any = [15, 30, 45, 60, INTERVIEW_DURATIONS_CUSTOM];
 	adminsList!: AdminsList;
@@ -129,36 +133,51 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				this.loadInterviewers().subscribe(data => {
 					this.interviewersDropdown.options = populateDropDownItems(data.docs);
 				});
-				// add the controls that are not in the form
-				if (!this.interviewForm.get('date') && !this.interviewForm.get('time')) {
-					this.interviewTimeTypeClicked({
-						srcElement: {
-							value: INTERVIEW_TIME_TYPE.FIXED,
-						},
-					});
-				}
-				if (
-					!this.interviewForm.get('interviewId') &&
-					!this.interviewForm.get('meetingLinkType') &&
-					!this.interviewForm.get('interviewPassCode')
-				) {
-					this.interviewForm.addControl(
-						this.interviewId.key,
-						this.inputsGeneratorService.generateFormControl(this.interviewId),
-					);
-					this.interviewForm.addControl(
-						this.interviewPassCode.key,
-						this.inputsGeneratorService.generateFormControl(this.interviewPassCode),
-					);
-					this.interviewForm.addControl(
-						this.meetingLinkType.key,
-						this.inputsGeneratorService.generateFormControl(this.meetingLinkType),
-					);
-				}
-				this.interviewForm.get('interviewTimeType')?.setValue(INTERVIEW_TIME_TYPE.FIXED);
-				this.interviewForm.get('interviewChannel')?.setValue(INTERVIEW_CHANNEL.ONLINE);
+				this.setInterviewFormDefaultValues();
 			}
 		}
+		if (simpleChanges.interviewsList?.currentValue) {
+			this.setPagination(
+				this.interviewsList.page || 0,
+				this.interviewsList.totalDocs || 0,
+				this.interviewsList.limit || 0,
+			);
+		}
+	}
+
+	setInterviewFormDefaultValues(): void {
+		// since the initial value for interview channel is online, remove the address input if it exists
+		if (this.interviewForm.get('addressDetails')) {
+			this.interviewForm.removeControl('addressDetails');
+		}
+		// add the controls that are not in the form
+		if (!this.interviewForm.get('date') && !this.interviewForm.get('time')) {
+			this.interviewTimeTypeClicked({
+				srcElement: {
+					value: INTERVIEW_TIME_TYPE.FIXED,
+				},
+			});
+		}
+		if (
+			!this.interviewForm.get('interviewId') &&
+			!this.interviewForm.get('meetingLinkType') &&
+			!this.interviewForm.get('interviewPassCode')
+		) {
+			this.interviewForm.addControl(
+				this.interviewId.key,
+				this.inputsGeneratorService.generateFormControl(this.interviewId),
+			);
+			this.interviewForm.addControl(
+				this.interviewPassCode.key,
+				this.inputsGeneratorService.generateFormControl(this.interviewPassCode),
+			);
+			this.interviewForm.addControl(
+				this.meetingLinkType.key,
+				this.inputsGeneratorService.generateFormControl(this.meetingLinkType),
+			);
+		}
+		this.interviewForm.get('interviewTimeType')?.setValue(INTERVIEW_TIME_TYPE.FIXED);
+		this.interviewForm.get('interviewChannel')?.setValue(INTERVIEW_CHANNEL.ONLINE);
 	}
 
 	prepareInterViewForm(): void {
@@ -229,6 +248,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		});
 		this.date = new Datepicker({
 			key: 'date',
+			value: this.minDate as any,
 			label: 'talent_acquisition.date',
 			placeholder: '',
 			validation: { required: true, min: this.minDate },
@@ -546,5 +566,16 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		this.loadInterviewers(event.data.term).subscribe(data => {
 			this.interviewersDropdown.options = populateDropDownItems(data.docs);
 		});
+	}
+
+	setPagination(page: number, collectionSize: number, pageSize: number): void {
+		this.pagination.page = page;
+		this.pagination.collectionSize = collectionSize;
+		this.pagination.pageSize = pageSize;
+	}
+
+	changePage(event: any): void {
+		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+		this.pageChanged.emit(this.pagination.page);
 	}
 }

@@ -102,7 +102,7 @@ export class JobSeekerJobsService {
 		} else if (name === 'gender' || name === 'marital_status') {
 			this.mainInfoList.push({
 				label: name,
-				value: preferable[name].job_post,
+				value: preferable[name]?.job_post,
 			});
 		} else if (name === 'driving_license') {
 			this.mainInfoList.push({

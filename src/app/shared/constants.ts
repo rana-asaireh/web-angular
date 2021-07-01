@@ -383,6 +383,11 @@ export const IN_CHARGE = {
 };
 export const SUPPRESS_ERRORS_FLAG = 'suppressErrors';
 
+export const STAGE_ORDER = {
+	UNSUCCESSFUL: 1000,
+	JUNK: 2000,
+};
+
 export const MEETING_LINK_TYPES = {
 	ZOOM: 'Zoom',
 	MICROSOFT_TEAMS: 'Microsoft Teams',

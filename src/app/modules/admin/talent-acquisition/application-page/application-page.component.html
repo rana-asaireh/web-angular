@@ -26,6 +26,10 @@
 			(applicationRated)="loadApplication()"
 			*ngIf="isAdmin && jobPost"
 		></hyr-applicant-actions-list>
+		<div class="align-self-start" *ngIf="isAgency">
+			<hyr-button type="button" classes="btn-primary btn-sm" label="talent_acquisition.back" (clicked)="goBack()">
+			</hyr-button>
+		</div>
 	</div>
 	<div class="row">
 		<div class="col-3" *ngIf="profile">
