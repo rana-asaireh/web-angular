@@ -8,7 +8,7 @@ import { downloadFile } from '@shared/utilities/download-file';
 import { FilesService } from '@shared/services/files.service';
 import { Applicant, JobOffer } from '@shared/models/applicant';
 import { SharedOffersModel } from '@shared/models/shared-offers.model';
-import { ApproveOfferModalComponent } from '../../../../admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/offer-action-form/shared-offer-actions-list/approve-offer-modal/approve-offer-modal.component';
+// import { ApproveOfferModalComponent } from '../../../../admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/offer-action-form/shared-offer-actions-list/approve-offer-modal/approve-offer-modal.component';
 
 @Component({
 	selector: 'hyr-my-job-offer-stage',
@@ -25,11 +25,24 @@ export class MyJobOfferStageComponent implements OnInit {
 	) {}
 
 	@Input() jobItem!: Applicant;
-	@ViewChild('rejectOfferModal') rejectOfferModal: any;
+	@ViewChild('reasonModal') reasonModal: any;
 	sharedOffersList!: SharedOffersModel[];
 	isOfferActionButtonShown = true;
 	activeOffer: JobOffer | undefined;
 	acceptOfferModalReference: NgbModalRef | null = null;
+	modalConfigInput = {
+		labels: {
+			modalTitle: 'talent_acquisition.reject_offer',
+			textAreaLabel: 'talent_acquisition.reject_reason',
+			confirmButtonLabel: 'talent_acquisition.reject',
+			cancelButtonLabel: 'talent_acquisition.cancel',
+		},
+		validation: {
+			required: true,
+			min: 10,
+			max: 255,
+		},
+	};
 
 	ngOnInit(): void {
 		if (this.jobItem.job_offers) {
@@ -49,41 +62,33 @@ export class MyJobOfferStageComponent implements OnInit {
 		}
 	}
 
-	acceptOffer(): void {
-		this.acceptOfferModalReference = this.modalService.open(ApproveOfferModalComponent, { centered: true });
-
-		this.acceptOfferModalReference.result
-			.then((data: any) => {
-				this.applicationDetailService
-					.offerActionForSeeker({ status: 1, offerId: this.activeOffer?._id, reason: data })
-					.subscribe(() => {
-						this.isOfferActionButtonShown = false;
-						this.toastService.show(
-							this.translateService.instant('talent_acquisition.offer_approved_successfully'),
-							{
-								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
-							},
-						);
-					});
-			})
-			.catch(() => {});
+	acceptOffer(reason: string): void {
+		this.applicationDetailService
+			.offerActionForSeeker({ status: 1, offerId: this.activeOffer?._id, reason })
+			.subscribe(() => {
+				this.isOfferActionButtonShown = false;
+				this.toastService.show(
+					this.translateService.instant('talent_acquisition.offer_approved_successfully'),
+					{
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
+			});
 	}
 
-	showRejectOfferModal(): void {
-		this.modalService.open(this.rejectOfferModal, { centered: true }).result.then(
-			() => {},
-			() => {},
-		);
-	}
+	// showRejectOfferModal(): void {
+	// 	this.modalService.open(this.rejectOfferModal, { centered: true }).result.then(
+	// 		() => {},
+	// 		() => {},
+	// 	);
+	// }
 
-	confirmReject($event: any): void {
-		this.closeModal();
-
+	rejectOffer(reason: any): void {
 		this.applicationDetailService
 			.offerActionForSeeker({
 				status: 0,
-				reason: $event,
+				reason,
 				offerId: this.activeOffer?._id,
 			})
 			.subscribe(() => {
@@ -100,5 +105,33 @@ export class MyJobOfferStageComponent implements OnInit {
 
 	closeModal(): void {
 		this.modalService.dismissAll();
+	}
+
+	openAcceptRejectModal(accept: boolean): void {
+		if (accept) {
+			this.modalConfigInput.labels.modalTitle = 'talent_acquisition.approve_offer';
+			this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.approve_reason';
+			this.modalConfigInput.labels.confirmButtonLabel = 'talent_acquisition.approve';
+		} else {
+			this.modalConfigInput.labels.modalTitle = 'talent_acquisition.reject_offer';
+			this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.reject_reason';
+			this.modalConfigInput.labels.confirmButtonLabel = 'talent_acquisition.reject';
+		}
+		const modalReference = this.modalService.open(this.reasonModal);
+		modalReference.result.then(
+			() => {},
+			() => {},
+		);
+	}
+
+	modalConfirmed(event: any): void {
+		this.closeModal();
+		if (this.modalConfigInput.labels.modalTitle === 'talent_acquisition.approve_offer') {
+			// accept
+			this.acceptOffer(event);
+		} else {
+			// reject
+			this.rejectOffer(event);
+		}
 	}
 }
