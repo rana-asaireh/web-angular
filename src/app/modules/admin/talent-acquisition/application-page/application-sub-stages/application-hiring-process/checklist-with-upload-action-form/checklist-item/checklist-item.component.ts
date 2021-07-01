@@ -167,8 +167,9 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			return (
 				// or if the admin rejected the uploaded file
 				this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED ||
-				// or if the same user want to uncheck what he checked
-				(this.lastAction.created_by._id === this.currentUserObject?._id && !this.item.document) ||
+				// or if the same user want to uncheck what he checked or is admin, he can upload whenever and what ever
+				(this.lastAction.created_by._id === this.currentUserObject?._id &&
+					(!this.item.document || this.lastAction.created_by.type === USER_TYPES.ADMIN)) ||
 				// or if the uploader of the file want to upload another one before it get approved
 				(this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED &&
 					this.lastAction.created_by._id === this.currentUserObject?._id &&

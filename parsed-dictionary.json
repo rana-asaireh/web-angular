@@ -56,8 +56,7 @@
 			"position": "Position",
 			"project": "Project",
 			"no_statistics_available": "No Statistics Available",
-			"top_keyword_searches_run": "Top Keyword Searches Run",
-			"dashboard": "Dashboard"
+			"top_keyword_searches_run": "Top Keyword Searches Run"
 		},
 		"signup": {
 			"first_name": "First Name",
@@ -855,10 +854,7 @@
 		"registration": {},
 		"landing": {},
 		"page": {},
-		"page_not_found": {
-			"head": "عفوا هذه الصفحة غير موجودة",
-			"body": "الصفحة التي تبحث عنها غير موجودة"
-		},
+		"page_not_found": { "head": "عفوا هذه الصفحة غير موجودة", "body": "الصفحة التي تبحث عنها غير موجودة" },
 		"man_power_plan": {
 			"man_power_plan": "Man Power Plan",
 			"budgeted_vacancies": "Budgeted Vacancies",
@@ -1491,9 +1487,7 @@
 		}
 	},
 	"ar": {
-		"dashboard": {
-			"add_new_role": "اضف دور جديد"
-		},
+		"dashboard": { "add_new_role": "اضف دور جديد" },
 		"jobs": {},
 		"candidates": {},
 		"call": {},
