@@ -17,6 +17,13 @@ import { Pagination } from '@shared/models/pagination.model';
 	styleUrls: ['./shared-offer-actions-list.component.scss'],
 })
 export class SharedOfferActionsListComponent implements OnInit {
+	@ViewChild('rejectOfferModal') rejectOfferModal: any;
+	sharedOffersList: SharedOffersModels = { docs: [], totalPages: 0 };
+	offerToBeRejected = '';
+	currentUserId = '';
+	acceptOfferModalReference: NgbModalRef | null = null;
+	pagination: Pagination = getPaginationInitials();
+
 	constructor(
 		private applicationDetailService: ApplicationDetailService,
 		private toastService: ToastService,
@@ -25,13 +32,6 @@ export class SharedOfferActionsListComponent implements OnInit {
 		private filesService: FilesService,
 		private userService: CurrentUserService,
 	) {}
-
-	@ViewChild('rejectOfferModal') rejectOfferModal: any;
-	sharedOffersList: SharedOffersModels = { docs: [], totalPages: 0 };
-	offerToBeRejected = '';
-	currentUserId = '';
-	acceptOfferModalReference: NgbModalRef | null = null;
-	pagination: Pagination = getPaginationInitials();
 
 	ngOnInit(): void {
 		this.getSharedOffersList();
