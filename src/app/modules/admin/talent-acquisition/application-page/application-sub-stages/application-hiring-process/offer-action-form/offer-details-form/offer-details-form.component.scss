@@ -4,17 +4,24 @@
 
 ::ng-deep .salary-benefit {
 	min-width: 250px;
+	min-height: 50px;
 	font-weight: bold;
+	padding-top: 10px;
 	display: inline-block;
 }
 ::ng-deep .sub-salary-benefit {
 	font-size: 14px;
 	font-weight: normal;
-	margin-left: 6px;
+	padding-top: 10px;
 	min-width: 250px;
+	min-height: 50px;
 	display: inline-block;
+	background-color: #f4f7fc;
 }
 ::ng-deep .benefit-percentage {
 	font-size: 13px;
 	font-weight: normal;
+}
+::ng-deep .table-container {
+	width: 100%;
 }

@@ -137,47 +137,47 @@ export class OfferDetailsFormComponent implements OnInit {
 
 	calculateBenefits(event: any): void {
 		this.applicationDetailService.calculateBenefits(event.control.value, this.applicationId).subscribe(data => {
-			let benefitsList = '';
+			let benefitsList = '<table class="table-container" style="display:block;width: 100%;" border="1">';
 			let totalBenefitsValue = 0;
 			this.noBenefits = !data.length;
 
 			data.forEach((benefit: any) => {
 				if (benefit.value) {
-					totalBenefitsValue += benefit.value;
+					totalBenefitsValue += +benefit.value;
 				}
 
-				benefitsList += `<br/><div><span class="salary-benefit">${
-					benefit?.name
-				}</span> <span class="salary-benefit"> ${
+				benefitsList += `<tr><td class="salary-benefit">${benefit?.name}</td> <td class="salary-benefit"> ${
 					benefit.value
 						? parseFloat(benefit?.value).toFixed(2) +
 						  ' ' +
 						  this.defaultCurrency +
-						  '<span class="benefit-percentage">  (' +
-						  benefit.percentage +
-						  ')  </span>'
+						  '<span class="benefit-percentage">' +
+						  (benefit?.percentage ? '(' + benefit?.percentage + ')' : '') +
+						  '</span>'
 						: ''
 				}
-                    ${benefit.value && !benefit.sub_benefits ? this.defaultCurrency : ''}</span></div>`;
+                    </td></tr>`;
 
 				if (benefit.sub_benefits && benefit.sub_benefits.length) {
 					benefit.sub_benefits.forEach((info: any) => {
-						benefitsList += `<div>
-                        <span class="sub-salary-benefit">${
-							info.name
-						}</span>  <span class="sub-salary-benefit">${parseFloat(info?.value).toFixed(2)} ${
-							this.defaultCurrency
-						} <span class="benefit-percentage">(${info?.percentage})<span></span></div>`;
+						benefitsList += `<tr>
+                        <td class="sub-salary-benefit">${info.name}</td>  <td class="sub-salary-benefit">${parseFloat(
+							info?.value,
+						).toFixed(2)} ${this.defaultCurrency} <span class="benefit-percentage">(${
+							info?.percentage
+						})<span></span></tr>`;
 					});
 				}
 			});
 
-			if (totalBenefitsValue) {
-				benefitsList += `<hr/><div><span class="salary-benefit"> ${this.translateService.instant(
-					'settings.offer_settings.total_benefits_value',
-				)}: ${parseFloat(String(totalBenefitsValue)).toFixed(2)}</span></div>`;
-			}
+			benefitsList += `</tbody>
+                </table>`;
 
+			if (totalBenefitsValue) {
+				benefitsList += `<div><span class="salary-benefit"> ${this.translateService.instant(
+					'settings.offer_settings.total_benefits_value',
+				)}: ${parseFloat(String(totalBenefitsValue)).toFixed(2) + ' ' + this.defaultCurrency}</span></div>`;
+			}
 			this.formGroup.controls.benefitsInput.patchValue(benefitsList);
 		});
 	}
@@ -301,6 +301,7 @@ export class OfferDetailsFormComponent implements OnInit {
 	generateBenefitsStyles(data: any): void {
 		data.forEach((item: any) => {
 			item.style.minWidth = '250px';
+			item.style.paddingTop = '10px';
 			item.style.display = 'inline-block';
 			item.style.fontWeight = 'bold';
 		});
@@ -309,10 +310,12 @@ export class OfferDetailsFormComponent implements OnInit {
 	generateSubBenefitsStyles(data: any): void {
 		data.forEach((item: any) => {
 			item.style.fontSize = '14px';
+			item.style.paddingTop = '10px';
 			item.style.fontWeight = 'normal';
 			item.style.minWidth = '250px';
+			item.style.minHeight = '50px';
 			item.style.display = 'inline-block';
-			item.style.marginLeft = '6px';
+			item.style.backgroundColor = '#f4f7fc';
 		});
 	}
 
@@ -323,11 +326,18 @@ export class OfferDetailsFormComponent implements OnInit {
 		});
 	}
 
+	generateTableContainerStyles(data: any): void {
+		data.forEach((item: any) => {
+			item.style.width = '100%';
+		});
+	}
+
 	onSubmit(): void {
 		// generate pdf style
 		this.generateBenefitsStyles(document.querySelectorAll<HTMLElement>('.salary-benefit'));
 		this.generateSubBenefitsStyles(document.querySelectorAll<HTMLElement>('.sub-salary-benefit'));
 		this.generateBenefitsPercentageStyles(document.querySelectorAll<HTMLElement>('.benefit-percentage'));
+		this.generateTableContainerStyles(document.querySelectorAll<HTMLElement>('.table-container'));
 
 		this.formSubmitted.emit({
 			offer_letter: this.formGroup.value.offerLetters,
