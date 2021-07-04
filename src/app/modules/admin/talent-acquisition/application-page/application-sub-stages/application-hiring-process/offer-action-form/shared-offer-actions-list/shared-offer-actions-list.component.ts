@@ -8,7 +8,6 @@ import { downloadFile } from '@shared/utilities/download-file';
 import { FilesService } from '@shared/services/files.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { SharedOffersModel } from '@shared/models/shared-offers.model';
-import { ApproveOfferModalComponent } from './approve-offer-modal/approve-offer-modal.component';
 
 @Component({
 	selector: 'hyr-shared-offer-actions-list',
@@ -25,11 +24,25 @@ export class SharedOfferActionsListComponent implements OnInit {
 		private userService: CurrentUserService,
 	) {}
 
-	@ViewChild('rejectOfferModal') rejectOfferModal: any;
+	@ViewChild('reasonModal') reasonModal: any;
 	sharedOffersList!: SharedOffersModel[];
 	offerToBeRejected = '';
 	currentUserId = '';
 	acceptOfferModalReference: NgbModalRef | null = null;
+	modalConfigInput = {
+		labels: {
+			modalTitle: '',
+			textAreaLabel: '',
+			confirmButtonLabel: '',
+			cancelButtonLabel: 'talent_acquisition.cancel',
+		},
+		validation: {
+			required: true,
+			min: 10,
+			max: 255,
+		},
+	};
+	offerIdToBeAcceptedOrRejected = '';
 
 	ngOnInit(): void {
 		this.getSharedOffersList();
@@ -48,43 +61,51 @@ export class SharedOfferActionsListComponent implements OnInit {
 		});
 	}
 
-	acceptOffer(offerId: string): void {
-		this.acceptOfferModalReference = this.modalService.open(ApproveOfferModalComponent, { centered: true });
-
-		this.acceptOfferModalReference.result
-			.then((data: any) => {
-				this.applicationDetailService
-					.offerActionForApprovers({ status: 1, offerId, reason: data })
-					.subscribe(() => {
-						this.getSharedOffersList();
-						this.toastService.show(
-							this.translateService.instant('talent_acquisition.offer_approved_successfully'),
-							{
-								classname: 'bg-success text-light',
-								delay: TOAST_DEFAULT_DELAY,
-							},
-						);
-					});
-			})
-			.catch(() => {});
+	acceptOffer(offerId: string, reason: string): void {
+		this.applicationDetailService.offerActionForApprovers({ status: 1, offerId, reason }).subscribe(() => {
+			this.getSharedOffersList();
+			this.toastService.show(this.translateService.instant('talent_acquisition.offer_approved_successfully'), {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+		});
 	}
 
-	showRejectOfferModal(offerId: string): void {
-		this.offerToBeRejected = offerId;
-		this.modalService.open(this.rejectOfferModal, { centered: true }).result.then(
+	openAcceptRejectModal(accept: boolean, offerId: string): void {
+		if (accept) {
+			this.modalConfigInput.labels.modalTitle = 'talent_acquisition.approve_offer';
+			this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.approve_reason';
+			this.modalConfigInput.labels.confirmButtonLabel = 'talent_acquisition.approve';
+		} else {
+			this.modalConfigInput.labels.modalTitle = 'talent_acquisition.reject_offer';
+			this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.reject_reason';
+			this.modalConfigInput.labels.confirmButtonLabel = 'talent_acquisition.reject';
+		}
+		this.offerIdToBeAcceptedOrRejected = offerId;
+		const modalReference = this.modalService.open(this.reasonModal);
+		modalReference.result.then(
 			() => {},
 			() => {},
 		);
 	}
 
-	confirmReject($event: any): void {
+	modalConfirmed(event: any): void {
 		this.closeModal();
+		if (this.modalConfigInput.labels.modalTitle === 'talent_acquisition.approve_offer') {
+			// accept
+			this.acceptOffer(this.offerIdToBeAcceptedOrRejected, event);
+		} else {
+			// reject
+			this.rejectOffer(this.offerIdToBeAcceptedOrRejected, event);
+		}
+	}
 
+	rejectOffer(offerId: string, reason: string): void {
 		this.applicationDetailService
 			.offerActionForApprovers({
 				status: 0,
-				reason: $event,
-				offerId: this.offerToBeRejected,
+				reason,
+				offerId,
 			})
 			.subscribe(() => {
 				this.getSharedOffersList();
