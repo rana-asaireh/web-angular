@@ -93,44 +93,19 @@ export class JobSubmitComponent implements OnInit {
 		this.form.markAllAsTouched();
 		scrollToFirstInvalidControl();
 		if (this.form.valid && this.allNominatedCandidatesEmailsUnique()) {
-			if (this.isFullDetails) {
-				if (!this.startAndExpiryDatesValid()) {
-					this.toastService.show(
-						this.translateService.instant('man_power_plan.start_expiry_dates_validation'),
-						{
-							classname: 'bg-danger text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						},
-					);
-					return;
-				}
-				if (!this.allNominatedCandidatesCVsUploaded()) {
-					this.toastService.show(this.translateService.instant('settings.upload_not_done'), {
-						classname: 'bg-danger text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					});
-					return;
-				}
-				if (!this.yearsOfExperienceValid()) {
-					this.toastService.show(
-						this.translateService.instant('man_power_plan.years_of_experience_validation'),
-						{
-							classname: 'bg-danger text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						},
-					);
-					return;
-				}
-				if (!this.expectedMonthlySalaryValid()) {
-					this.toastService.show(
-						this.translateService.instant('man_power_plan.expected_monthly_salary_validation'),
-						{
-							classname: 'bg-danger text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						},
-					);
-					return;
-				}
+			if (!this.startAndExpiryDatesValid()) {
+				this.toastService.show(this.translateService.instant('man_power_plan.start_expiry_dates_validation'), {
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+				return;
+			}
+			if (!this.allNominatedCandidatesCVsUploaded()) {
+				this.toastService.show(this.translateService.instant('settings.upload_not_done'), {
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+				return;
 			}
 			const formData = this.form.value;
 			const orgStructure = this.orgStructureList?.find(org => {
@@ -193,14 +168,6 @@ export class JobSubmitComponent implements OnInit {
 				}
 			}
 		}
-	}
-
-	yearsOfExperienceValid(): boolean {
-		return +this.form.get('yearsOfExperienceFrom')?.value < +this.form.get('yearsOfExperienceTo')?.value;
-	}
-
-	expectedMonthlySalaryValid(): boolean {
-		return +this.form.get('expectedMonthlySalaryFrom')?.value < +this.form.get('expectedMonthlySalaryTo')?.value;
 	}
 
 	allNominatedCandidatesCVsUploaded(): boolean {

@@ -10,6 +10,7 @@ export class TextBoxComponent implements OnInit {
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() inputUpdated = new EventEmitter<any>();
+	@Output() inputChange = new EventEmitter<any>();
 	@Input() controlName: any;
 	@Input() fGroupName = '';
 
@@ -46,6 +47,10 @@ export class TextBoxComponent implements OnInit {
 		}
 		this.inputUpdated.emit({ input: this.input, control: this.form.controls[this.input.key] });
 	};
+
+	onChange(): void {
+		this.inputChange.emit({ input: this.input, control: this.form.controls[this.input.key] });
+	}
 
 	ngOnInit(): void {}
 }
