@@ -8,7 +8,6 @@ import { downloadFile } from '@shared/utilities/download-file';
 import { FilesService } from '@shared/services/files.service';
 import { Applicant, JobOffer } from '@shared/models/applicant';
 import { SharedOffersModel } from '@shared/models/shared-offers.model';
-// import { ApproveOfferModalComponent } from '../../../../admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/offer-action-form/shared-offer-actions-list/approve-offer-modal/approve-offer-modal.component';
 
 @Component({
 	selector: 'hyr-my-job-offer-stage',
@@ -76,13 +75,6 @@ export class MyJobOfferStageComponent implements OnInit {
 				);
 			});
 	}
-
-	// showRejectOfferModal(): void {
-	// 	this.modalService.open(this.rejectOfferModal, { centered: true }).result.then(
-	// 		() => {},
-	// 		() => {},
-	// 	);
-	// }
 
 	rejectOffer(reason: any): void {
 		this.applicationDetailService
