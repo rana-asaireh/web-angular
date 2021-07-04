@@ -59,4 +59,8 @@ export class JobPostFieldComponent implements OnInit, OnChanges {
 			}
 		}
 	}
+
+	textBoxChanged(event: any, schema: any): void {
+		this.textBoxUpdated.emit({ event, schema });
+	}
 }
