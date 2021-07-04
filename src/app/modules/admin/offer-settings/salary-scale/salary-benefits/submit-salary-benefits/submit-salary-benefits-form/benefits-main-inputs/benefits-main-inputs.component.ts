@@ -143,6 +143,7 @@ export class BenefitsMainInputsComponent implements OnInit {
 					config: {
 						readonly: true,
 					},
+					validation: { required: index === 0 },
 				}),
 			);
 
