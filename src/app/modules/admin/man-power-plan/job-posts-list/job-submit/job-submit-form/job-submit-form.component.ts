@@ -926,15 +926,15 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			return unit._id === selectedUnitId;
 		});
 		if (selectedUnit) {
-			this.orgStructureLevelControlLevelApprover
-				?.get(this.jobPostSubmitService.getLevelControlName('orgStructureLevelApprovers', level))
-				?.setValue((selectedUnit?.approvers as Array<User>)?.map((approver: any) => approver._id));
-			// this.filterApproverOptions(selectedUnit, level);
+			if (!firstCall) {
+				this.orgStructureLevelControlLevelApprover
+					?.get(this.jobPostSubmitService.getLevelControlName('orgStructureLevelApprovers', level))
+					?.setValue((selectedUnit?.approvers as Array<User>)?.map((approver: any) => approver._id));
 
-			this.orgStructureLevelHiringManagers
-				?.get(this.jobPostSubmitService.getLevelControlName('orgStructureLevelHiringManagers', level))
-				?.setValue((selectedUnit?.hiring_managers as Array<User>)?.map((approver: any) => approver._id));
-			// this.filterHiringMgrOptions(selectedUnit, level);
+				this.orgStructureLevelHiringManagers
+					?.get(this.jobPostSubmitService.getLevelControlName('orgStructureLevelHiringManagers', level))
+					?.setValue((selectedUnit?.hiring_managers as Array<User>)?.map((approver: any) => approver._id));
+			}
 
 			this.orgStructureLevelControlLevelApprover
 				?.get(this.jobPostSubmitService.getLevelControlName('orgStructureLevelApprovers', level))
@@ -1421,6 +1421,36 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	dropdownScrolled({ scrollContainer }: any, field: JobPostField): void {
 		if (isScrolledNearEndBy(scrollContainer, field.lastScroll || 0)) {
 			this.dropdownScrolledToEnd(field);
+		}
+	}
+
+	textBoxUpdated(event: any): void {
+		const inputObj = event.input || event.event.input;
+		const value = event.control ? event.control.value : event.event.control.value;
+		if (inputObj.key === 'yearsOfExperienceFrom') {
+			this.validateFromToFields(
+				'yearsOfExperienceFrom',
+				'yearsOfExperienceTo',
+				Number(value) + 1,
+				event.schema as InputBase[],
+			);
+		} else if (inputObj.key === 'expectedMonthlySalaryFrom') {
+			this.validateFromToFields(
+				'expectedMonthlySalaryFrom',
+				'expectedMonthlySalaryTo',
+				Number(value) + 1,
+				event.schema as InputBase[],
+			);
+		}
+	}
+
+	validateFromToFields(fromKey: string, toKey: string, toMinValue: number, schemas: InputBase[]): void {
+		const toField = schemas.find(schema => schema.key === toKey);
+		if (toField && toField.validation) {
+			toField.validation.min = toMinValue;
+		}
+		if (Number(this.form.get(toKey)?.value) <= Number(this.form.get(fromKey)?.value)) {
+			this.form.get(toKey)?.setValue(toMinValue);
 		}
 	}
 
