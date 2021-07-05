@@ -7,6 +7,9 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { StageAction } from '@shared/models/stages.model';
 import { HiringManagerEvaluationResultsComponent } from './hiring-manager-evaluation-results/hiring-manager-evaluation-results.component';
+import { Observable } from 'rxjs';
+import { InterviewGETModel, InterviewGETModelPaginated } from '@shared/models/interview.model';
+import { EvaluationResult } from '@shared/models/evaluation-results.model';
 
 @Component({
 	selector: 'hyr-shared-application-item',
@@ -31,6 +34,8 @@ export class SharedApplicationItemComponent implements OnInit {
 			max: 255,
 		},
 	};
+	activeInterview: InterviewGETModel | undefined;
+	evaluationResults: EvaluationResult[] = [];
 
 	constructor(
 		private modalService: NgbModal,
@@ -42,6 +47,12 @@ export class SharedApplicationItemComponent implements OnInit {
 		// check if current stage contain profile approval action to show action buttons
 		this.isActionButtonsShown = this.application?.current_stage?.actions?.some((currentStage: StageAction) => {
 			return currentStage.name === STAGE_ACTIONS.PROFILE_APPROVAL;
+		});
+		this.getActiveInterview(this.application?._id).subscribe(data => {
+			if (data.docs.length) {
+				this.activeInterview = data.docs[0];
+				this.loadEvaluationResults(this.activeInterview._id);
+			}
 		});
 	}
 
@@ -101,7 +112,22 @@ export class SharedApplicationItemComponent implements OnInit {
 		return '';
 	}
 
+	getActiveInterview(applicationId = ''): Observable<InterviewGETModelPaginated> {
+		return this.talentAcquisitionService.getInterviews(
+			[{ key: 'active_interview', value: 'active' }],
+			applicationId,
+		);
+	}
+
+	loadEvaluationResults(interviewId: string): void {
+		this.talentAcquisitionService.getEvaluationResults(interviewId).subscribe(data => {
+			this.evaluationResults = data;
+		});
+	}
+
 	viewEvaluationResults(): void {
-		this.modalService.open(HiringManagerEvaluationResultsComponent, { centered: true });
+		const modalReference = this.modalService.open(HiringManagerEvaluationResultsComponent, { centered: true });
+		modalReference.componentInstance.activeInterview = this.activeInterview;
+		modalReference.componentInstance.evaluationResults = this.evaluationResults;
 	}
 }

@@ -14,8 +14,10 @@
 					{{ 'talent_acquisition.profile' | translate }}
 				</span>
 			</a>
-			<span class="mr-1">{{ 'talent_acquisition.for_approval' | translate }}</span
-			>.
+			<span class="mr-1">{{ 'talent_acquisition.for_approval' | translate }}</span>
+			{{ 'talent_acquisition.on' | translate }}
+			<!-- TODO: user language instead of hard coded  -->
+			{{ application.shared[0].at | date: 'long':undefined:'en' }}.
 		</div>
 		<div class="d-flex align-items-center flex-wrap" *ngIf="application.shared.length > 1">
 			<span class="mr-1">{{ 'talent_acquisition.hiring_manager' | translate }}</span>
@@ -40,31 +42,27 @@
 			<!-- TODO: user language instead of hard coded  -->
 			{{ application.shared[1].at | date: 'long':undefined:'en' }}.
 		</div>
-		<div class="d-flex flex-column justify-content-end" *ngIf="isActionButtonsShown">
-			<div class="d-flex mb-2">
-				<div class="flex-fill border">
-					<hyr-button
-						*ngIf="application.shared.length <= 1"
-						type="button"
-						classes="btn-sm btn-outline-danger w-100"
-						label="talent_acquisition.reject"
-						(clicked)="openAcceptRejectModal(false)"
-					></hyr-button>
-				</div>
-				<div class="flex-fill">
-					<hyr-button
-						*ngIf="application.shared.length <= 1"
-						type="button"
-						classes="btn-sm btn-outline-success w-100"
-						label="talent_acquisition.accept"
-						(clicked)="openAcceptRejectModal(true)"
-					>
-					</hyr-button>
-				</div>
+		<div *ngIf="isActionButtonsShown">
+			<div class="d-flex">
+				<hyr-button
+					*ngIf="application.shared.length <= 1"
+					type="button"
+					classes="btn-outline-danger btn-sm mr-2"
+					label="talent_acquisition.reject"
+					(clicked)="openAcceptRejectModal(false)"
+				></hyr-button>
+				<hyr-button
+					*ngIf="application.shared.length <= 1"
+					type="button"
+					classes="btn-outline-success btn-sm"
+					label="talent_acquisition.accept"
+					(clicked)="openAcceptRejectModal(true)"
+				></hyr-button>
 			</div>
 			<hyr-button
+				*ngIf="activeInterview && activeInterview.evaluation.length"
 				label="talent_acquisition.view_evaluation_results"
-				classes="btn-sm btn-outline-primary"
+				classes="btn-outline-primary btn-sm mt-2"
 				(clicked)="viewEvaluationResults()"
 			></hyr-button>
 		</div>

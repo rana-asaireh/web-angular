@@ -1,1 +1,50 @@
-<p>hiring-manager-evaluation-results works!</p>
+<div class="p-3">
+	<div class="d-flex justify-content-end">
+		<hyr-button type="button" classes="fs-18" icon="close" (clicked)="modal.dismiss()"></hyr-button>
+	</div>
+	<div class="modal-header p-2">
+		<h6 class="modal-title w-100 fs-16 font-weight-bold gray-text-600 mb-3 text-center">
+			{{ 'talent_acquisition.interview_results' | translate }}
+		</h6>
+	</div>
+	<div class="modal-body pt-0 px-4 fs-15">
+		<div class="d-flex mb-2">
+			<div class="col-5">{{ 'talent_acquisition.applicant' | translate }}:</div>
+			<span>{{ activeInterview.job_application.jobseeker | fullName }}</span>
+		</div>
+		<div class="scroll custom-scroll-bar">
+			<div class="bg-body p-2 mb-2" *ngFor="let evaluationResult of allEvaluationResults">
+				<div class="d-flex">
+					<div class="col-5">{{ 'talent_acquisition.evaluator' | translate }}:</div>
+					<span>{{ evaluationResult.by | fullName }}</span>
+				</div>
+				<div class="d-flex">
+					<div class="col-5">{{ 'talent_acquisition.score' | translate }}:</div>
+					<span *ngIf="evaluationResult.score">{{ evaluationResult.score | number: '1.2-2' }}</span>
+					<span *ngIf="!evaluationResult.score">-</span>
+				</div>
+				<div class="d-flex">
+					<div class="col-5">{{ 'talent_acquisition.date_submitted' | translate }}:</div>
+					<span *ngIf="evaluationResult.created_at">{{
+						evaluationResult.created_at | date: 'd MMMM, y'
+					}}</span>
+					<span *ngIf="!evaluationResult.created_at">-</span>
+				</div>
+				<div class="d-flex">
+					<div class="col-5">{{ 'talent_acquisition.status' | translate }}:</div>
+					<span class="text-success" *ngIf="evaluationResult.score">{{
+						'talent_acquisition.completed' | translate
+					}}</span>
+					<span class="text-warning" *ngIf="!evaluationResult.score">{{
+						'talent_acquisition.pending' | translate
+					}}</span>
+				</div>
+			</div>
+		</div>
+		<div class="d-flex mt-3">
+			<div class="col-5">{{ 'talent_acquisition.average_score' | translate }}:</div>
+			<span *ngIf="true" class="font-weight-bold">{{ 99 | number: '1.2-2' }}</span>
+			<span *ngIf="false">-</span>
+		</div>
+	</div>
+</div>
