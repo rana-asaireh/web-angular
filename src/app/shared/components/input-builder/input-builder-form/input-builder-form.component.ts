@@ -103,9 +103,10 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 			switchSize: 'sm',
 		},
 	});
-	withBar = new Checkbox({
+	withBar: DynamicInput ={
 		key: 'withBar',
 		label: 'settings.form_builder.with_bar',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		value: false,
 		config: {
 			labelClasses: 'font-weight-bold mx-1',
@@ -113,7 +114,31 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 			isSwitch: true,
 			switchSize: 'sm',
 		},
-	});
+	};
+	vertical: DynamicInput ={
+		key: 'vertical',
+		label: 'settings.form_builder.vertical',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	multiple: DynamicInput = {
+		key: 'multiple',
+		label: 'settings.form_builder.multiple',		
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: true,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 	inputPlaceHolder: InputBase<string> = new TextBox({
 		key: 'inputPlaceHolder',
 		label: 'settings.form_builder.placeholder',
@@ -180,7 +205,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 		private fb: FormBuilder,
 	) {}
 
-	ngOnInit(): void {
+	ngOnInit(): void {	
 		this.initializeForm();
 	}
 
@@ -217,6 +242,8 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 			this.inputLabel.value = this.inputData.label;
 			this.acceptedUploadTypes.value = this.inputData.validations?.isIn;
 			this.withBar.value = this.inputData.config?.with_bar;
+			this.vertical.value = this.inputData.config?.vertical;
+			this.multiple.value = this.inputData.multiple;
 			this.dropdownValues.value = this.inputData.dropdown_values_key;
 			this.selectedDropDownValue = this.inputData.dropdown_values_key;
 		} else {
@@ -233,8 +260,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 		this.formGroup.addControl('inputLength', this.inputsGenerator.generateFormControl(this.inputLength));
 		this.formGroup.addControl('min', this.inputsGenerator.generateFormControl(this.min));
 		this.formGroup.addControl('max', this.inputsGenerator.generateFormControl(this.max));
-		this.formGroup.addControl('withComment', this.inputsGenerator.generateFormControl(this.withComment));
-		this.formGroup.addControl('withBar', this.inputsGenerator.generateFormControl(this.withBar));
+		this.formGroup.addControl('withComment', this.inputsGenerator.generateFormControl(this.withComment));	
 		this.formGroup.addControl('inputValues', this.fb.array([]));
 		this.formGroup.addControl(
 			'accepted_upload_types',
@@ -272,6 +298,15 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 
 	inputValuesGroup(index: number): FormGroup {
 		return this.inputValues.controls[index] as FormGroup;
+	}
+
+	multipleToggleUpdated(): void {		
+		// reset Dependencies
+		if (this.formGroup.value.multiple) {	
+			let dependencyArray: FormArray = this.formGroup.get('dependency') as FormArray;
+			dependencyArray.clear();
+			dependencyArray = new FormArray([]);
+		}		
 	}
 
 	insertAnswer(): void {

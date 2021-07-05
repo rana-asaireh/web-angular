@@ -96,8 +96,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 			case this.inputBuilderTypes.FREE_TEXT:
 				const inputObject = {
 					key: this.inputData.key || this.inputData.label,
-					label: this.inputData.label,
-					// TODO:: handle email get first char
+					label: this.inputData.label,				
 					value: this.inputData.answer ? this.inputData.answer[0] : '',
 					placeholder: this.inputData.placeholder ? this.inputData.placeholder : this.inputData.label,
 					config: {
@@ -137,7 +136,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 						isReadOnly: this.disabled,
 						mainRadioLabel: this.inputData.label,
 						hideTopLabel: true,
-						radioListClasses: this.inputData?.config?.with_bar ? 'flex-row' : 'flex-column',
+						radioListClasses: this.inputData?.config?.with_bar || this.inputData?.config?.vertical? 'flex-row' : 'flex-column',
 						values: this.inputData.options?.map((inputOption: Option) => {
 							return { value: inputOption.option, label: inputOption?.label || inputOption.option };
 						}),
@@ -155,6 +154,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 					label: this.inputData.label,
 					value: this.inputData.value ? this.inputData.value : false,
 					config: {
+						checkboxListClasses: this.inputData?.config?.vertical? 'flex-row' : 'flex-column',
 						isReadOnly: this.disabled,
 						checkedValues: this.inputData?.answer,
 						values: this.inputData?.options?.map((option: any) => {
@@ -234,24 +234,26 @@ export class DynamicInputPainterComponent implements OnChanges {
 				});
 				// no need here to add the dropdown to from as the dropdown-values-renderer will add it
 				break;
-			case this.inputBuilderTypes.DROPDOWN_LIST:
+			case this.inputBuilderTypes.DROPDOWN_LIST:                
 				this.inputSchema = new Dropdown({
 					key: this.inputData.key || this.inputData.label,
 					label: this.inputData.label,
 					value:
 						this.inputData.answer &&
 						Array.isArray(this.inputData.answer) &&
-						!this.inputData?.config?.multiple
+						!this.inputData?.config?.multiple && !this.inputData.multiple
 							? this.inputData.answer[0]
 							: this.inputData.answer,
-					config: {
-						isReadOnly: this.disabled,
+					config: {                        
+						multiple: this.inputData.multiple,
 						isSearchable: true,
+						addTag: this.inputData.multiple,
+						canClearAll: this.inputData.multiple ? false : true,
 						...this.inputData?.config,
 					},
 					validation: {
 						required: this.inputData?.validations?.exists,
-					},
+					},				
 					options: this.inputData?.options?.map((option1: { _id: string; option: string }, index) => {
 						return {
 							id: index,

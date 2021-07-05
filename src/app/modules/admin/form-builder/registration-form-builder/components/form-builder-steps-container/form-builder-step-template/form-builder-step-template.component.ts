@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { Dependency, DynamicInput } from '@shared/models/dynamic-input.model';
-import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants';
+import { COMPOSITE, DROPDOWN_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { RegistrationFormSection } from '@shared/models/registration-form.model';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { InputBuilderModalComponent } from '@shared/components/input-builder/input-builder-modal/input-builder-modal.component';
@@ -29,6 +29,7 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 	@Output() moveDownSectionClicked = new EventEmitter<any>();
 	@Output() sectionUpdated = new EventEmitter<any>();
 	@Output() dragStarted = new EventEmitter<any>();
+    inputBuilderTypes = INPUT_BUILDER_TYPES;
 	sectionTitle: DynamicInput = {
 		key: 'sectionTitle',
 		label: '',
@@ -134,6 +135,7 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 		const fieldsList: any = [];
 		this.formStepSections.forEach((sections: RegistrationFormSection) => {
 			sections.fields.forEach((formField: DynamicInput) => {
+			
 				// get form fields expect the selected one
 				if (field._id !== formField._id) {
 					fieldsList.push({
@@ -149,22 +151,25 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 						dropdown_values_key: formField.dropdown_values_key,
 						validations: formField.validations,
 					});
-					formField.children?.forEach((compositeField: DynamicInput) => {
-						fieldsList.push({
-							_id: compositeField._id,
-							label: compositeField.label,
-							option: compositeField.label,
-							options: compositeField.options,
-							type: compositeField.validations?.isFloat
-								? 'number'
-								: compositeField.validations?.isEmail
-								? 'email'
-								: compositeField.type,
-							dropdown_values_key: compositeField.dropdown_values_key,
-							validations: compositeField.validations,
+						
+					if (formField.type === COMPOSITE) {
+						formField.children?.forEach((compositeField: DynamicInput) => {
+							fieldsList.push({
+								_id: compositeField._id,
+								label: compositeField.label,
+								option: compositeField.label,
+								options: compositeField.options,
+								type: compositeField.validations?.isFloat
+									? 'number'
+									: compositeField.validations?.isEmail
+									? 'email'
+									: compositeField.type,
+								dropdown_values_key: compositeField.dropdown_values_key,
+								validations: compositeField.validations,
+							});
 						});
-					});
-				}
+					}				
+				}			
 			});
 		});
 
@@ -181,7 +186,7 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 		inputConfigModalReference.componentInstance.inputData = field;
 		inputConfigModalReference.componentInstance.showValidations = true;
 		inputConfigModalReference.result.then(
-			(data: DynamicInput) => {
+			(data: DynamicInput) => {		
 				// format dependency dates
 				data.value?.dependency?.forEach((dependency: Dependency) => {
 					if (dependency.affecting_field_value) {
@@ -191,9 +196,10 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 						dependency.affected_field_value = yearMonthDay(dependency.affected_field_value);
 					}
 				});
+				
 				const updatedField = {
-					_id: this.formStepSections[sectionIndex].fields[fieldIndex]._id,
-					pre_defined: this.formStepSections[sectionIndex].fields[fieldIndex].pre_defined,
+					_id: subFieldIndex === -1 ? this.formStepSections[sectionIndex].fields[fieldIndex]._id : this.formStepSections[sectionIndex].fields[fieldIndex].children?.[subFieldIndex]._id,
+					pre_defined: subFieldIndex === -1 ? this.formStepSections[sectionIndex].fields[fieldIndex].pre_defined : this.formStepSections[sectionIndex].fields[fieldIndex].children?.[subFieldIndex].pre_defined,
 					...data.value,
 				};
 				// update field in composite
@@ -266,5 +272,6 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 		// update multiple value and reflect it to main steps data
 		this.formStepSections[sectionIndex].fields[fieldIndex].multiple = $event.event.control.value;
 		this.sectionUpdated.emit({ section: this.formStepSections[sectionIndex], sectionIndex });
+
 	}
 }

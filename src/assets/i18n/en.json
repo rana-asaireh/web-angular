@@ -1063,6 +1063,7 @@
             "icon": "Icon",
             "accepted_types": "Accepted Types",
             "with_bar": "With Bar",
+            "vertical": "Vertical",
             "is_unique": "Is Unique",
             "set_as_background": "Set As Background",
             "same_field_already_added": "Same Field Already Added"

@@ -8,7 +8,7 @@
 			>*</span
 		>
 	</label>
-	<div class="d-flex" [ngClass]="input.config?.radioListClasses">
+	<div class="d-flex flex-wrap" [ngClass]="input.config?.checkboxListClasses">
 		<div
 			*ngFor="let radio of input?.config?.values; index as i"
 			[ngClass]="radio.classes"

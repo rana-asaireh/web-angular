@@ -11,14 +11,15 @@ export class InputBuilderService {
 	constructor() {}
 
 	formatPayLoad(formGroup: FormGroup): DynamicInput {
-		const formValues = formGroup.value;
+		const formValues = formGroup.value;		
 		return {
 			placeholder: formValues.inputPlaceHolder ? formValues.inputPlaceHolder.trim() : '',
 			key: formValues.inputLabel
 				? snakeCase(formValues.inputLabel)?.trim()?.replace(/\./g, '')
 				: snakeCase(formValues.inputKey)?.replace(/\./g, ''),
 			label: formValues.inputLabel,
-			type: formValues.inputTypes || INPUT_BUILDER_TYPES.FREE_TEXT,
+			type: formValues.inputTypes || INPUT_BUILDER_TYPES.FREE_TEXT,		
+			...(!!formValues.multiple && { multiple: formValues.multiple }),
 			validations: {
 				exists: !!formValues.isRequired,
 				isFloat: !!formValues.isFloat,
@@ -30,6 +31,7 @@ export class InputBuilderService {
 			},
 			config: {
 				...(!!formValues.withBar && { with_bar: formValues.withBar }),
+				...(!!formValues.vertical && { vertical: formValues.vertical }),
 			},
 			options: formValues.inputValues?.map((option: any) => {
 				return {

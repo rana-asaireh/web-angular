@@ -306,10 +306,10 @@ export class RegistrationFormBuilderSubmitFormComponent implements OnInit {
 				is_background: this.advancedSettings?.is_background || false,
 				translations: {
 					AR: {
-						job_post: this.advancedSettings?.arabic_name || '',
+						name: this.advancedSettings?.arabic_name || '',
 					},
 					EN: {
-						job_post: this.mainRegistrationFormGroup.value.formName,
+						name: this.mainRegistrationFormGroup.value.formName,
 					},
 				},
 				steps: this.formSteps.map((step: RegistrationFormStep, stepIndex: number) => {

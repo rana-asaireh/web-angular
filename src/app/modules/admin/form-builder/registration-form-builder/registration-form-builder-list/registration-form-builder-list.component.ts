@@ -50,8 +50,8 @@ export class RegistrationFormBuilderListComponent implements OnInit {
 			.getRegistrationFormsList($event)
 			.subscribe((registrationFormsList: RegistrationForm[]) => {
 				registrationFormsList.forEach((form: RegistrationForm) => {
-					form.name = form.translations[upperCase(this.currentUserService.getCurrentLanguage())].job_post
-						? form.translations[upperCase(this.currentUserService.getCurrentLanguage())].job_post
+					form.name = form.translations?.[upperCase(this.currentUserService.getCurrentLanguage())]?.name
+						? form.translations?.[upperCase(this.currentUserService.getCurrentLanguage())]?.name
 						: form.name;
 				});
 

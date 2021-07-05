@@ -42,6 +42,7 @@ export interface DynamicInputConfigs {
 	defaultEmpty?: boolean;
 	accepted_upload_types?: any;
 	with_bar?: boolean;
+	vertical?: boolean;
 }
 
 export interface Validations {

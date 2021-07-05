@@ -31,8 +31,8 @@ export class RegistrationFormsListComponent implements OnInit {
 	getRegistrationFormsList(): void {
 		this.registrationFormService.getRegistrationFormList().subscribe((registrationForms: RegistrationForm[]) => {
 			registrationForms.forEach((form: RegistrationForm) => {
-				form.name = form.translations[upperCase(this.currentUserService.getCurrentLanguage())].job_post
-					? form.translations[upperCase(this.currentUserService.getCurrentLanguage())].job_post
+				form.name = form.translations?.[upperCase(this.currentUserService.getCurrentLanguage())]?.name
+					? form.translations?.[upperCase(this.currentUserService.getCurrentLanguage())]?.name
 					: form.name;
 			});
 			this.registrationFormList = registrationForms;
