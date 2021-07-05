@@ -116,15 +116,7 @@ export class AgencyService {
 		);
 	}
 
-	getSharedJobs(options: {
-		page: number;
-		params: { name: string; value: string }[];
-	}): Observable<AgencySharedJobsGetModel> {
-		let params = new HttpParams();
-		params = params.append('page', options.page + '');
-		options.params.forEach(param => {
-			params = params.append(param.name, param.value);
-		});
+	getSharedJobs(params = {}): Observable<AgencySharedJobsGetModel> {
 		return this.http.get(apiPaths.agency.sharedJobs, { params }).pipe(
 			map((data: any) => {
 				return data;
