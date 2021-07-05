@@ -208,7 +208,7 @@ export class OfferDetailsFormComponent implements OnInit {
 								  ' ' +
 								  this.defaultCurrency +
 								  '<span class="benefit-percentage">' +
-								  (benefit?.percentage ? '(' + benefit?.percentage + ')' : '') +
+								  (benefit?.percentage ? ' (' + benefit?.percentage + ')' : '') +
 								  '</span>'
 								: ''
 						}
@@ -219,7 +219,7 @@ export class OfferDetailsFormComponent implements OnInit {
 							  ' ' +
 							  this.defaultCurrency +
 							  '<span class="benefit-percentage">' +
-							  (benefit?.percentage ? '(' + benefit?.percentage + ')' : '') +
+							  (benefit?.percentage ? ' (' + benefit?.percentage + ')' : '') +
 							  '</span>'
 							: ''
 					}
@@ -263,6 +263,9 @@ export class OfferDetailsFormComponent implements OnInit {
                 </table>`;
 
 			this.formGroup.controls.benefitsInput.patchValue(this.benefitsList);
+			setTimeout(() => {
+				this.toggleYearlyBenefits();
+			});
 		});
 	}
 

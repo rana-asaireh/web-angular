@@ -132,6 +132,6 @@ const components = [
 		IntlTelInputNgModule.forRoot(),
 	],
 	providers: [NgbActiveModal, NgbAlert, FullNamePipe, ReverseArrayPipe],
-	exports: [...components, TranslateModule],
+	exports: [...components, TranslateModule, SafeHtmlPipe],
 })
 export class SharedModule {}
