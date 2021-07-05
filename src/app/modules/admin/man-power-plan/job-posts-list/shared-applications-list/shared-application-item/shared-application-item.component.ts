@@ -6,6 +6,7 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { StageAction } from '@shared/models/stages.model';
+import { HiringManagerEvaluationResultsComponent } from './hiring-manager-evaluation-results/hiring-manager-evaluation-results.component';
 
 @Component({
 	selector: 'hyr-shared-application-item',
@@ -98,5 +99,9 @@ export class SharedApplicationItemComponent implements OnInit {
 			}
 		}
 		return '';
+	}
+
+	viewEvaluationResults(): void {
+		this.modalService.open(HiringManagerEvaluationResultsComponent, { centered: true });
 	}
 }

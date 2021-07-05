@@ -1390,7 +1390,8 @@
 		"accept_profile": "Accept Profile",
 		"reject_profile": "Reject Profile",
 		"comment": "Comment",
-		"reason_for_rejection":"Reason for Rejection"
+		"reason_for_rejection":"Reason for Rejection",
+		"view_evaluation_results": "View Evaluation Results"
 	},
 	"candidate_search": {
 		"all_candidates": "All candidates",
