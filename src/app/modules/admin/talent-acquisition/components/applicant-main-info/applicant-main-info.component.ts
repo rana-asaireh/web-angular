@@ -19,7 +19,9 @@ export class ApplicantMainInfoComponent implements OnInit {
 	DEFAULT_USER_LOGO_CLASS = DEFAULT_USER_LOGO_CLASS;
 
 	ngOnInit(): void {
-		this.applicantAvatar = apiPaths.files.getFile.replace('{file_key}', this.jobSeekerData.profile_picture);
+		if (this.jobSeekerData.profile_picture) {
+			this.applicantAvatar = apiPaths.files.getFile.replace('{file_key}', this.jobSeekerData.profile_picture);
+		}
 		this.currentCompany = this.getCurrentCompany();
 	}
 

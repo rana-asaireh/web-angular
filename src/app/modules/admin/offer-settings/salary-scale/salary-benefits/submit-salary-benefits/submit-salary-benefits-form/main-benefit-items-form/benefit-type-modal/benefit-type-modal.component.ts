@@ -11,8 +11,6 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 	styleUrls: ['./benefit-type-modal.component.scss'],
 })
 export class BenefitTypeModalComponent implements OnInit {
-	constructor(private inputsGenerator: InputsGeneratorService, public activeModal: NgbActiveModal) {}
-
 	@Input() formGroup = new FormGroup({});
 	benefitTypes: InputBase<string> = new Dropdown({
 		key: 'benefitTypes',
@@ -42,6 +40,8 @@ export class BenefitTypeModalComponent implements OnInit {
 			isSearchable: true,
 		},
 	});
+
+	constructor(private inputsGenerator: InputsGeneratorService, public activeModal: NgbActiveModal) {}
 
 	ngOnInit(): void {
 		this.formGroup.addControl('benefitTypes', this.inputsGenerator.generateFormControl(this.benefitTypes));
