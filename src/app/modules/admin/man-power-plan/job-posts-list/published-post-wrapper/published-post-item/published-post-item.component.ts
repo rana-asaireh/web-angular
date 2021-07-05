@@ -13,6 +13,7 @@ import { JOB_POST_ITEM_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ShareToAgencyModalComponent } from '../../../../../agency/share-to-agency-modal/share-to-agency-modal.component';
 import { AgencyService } from '../../../../../agency/services/agency.service';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { getDifferenceInDays } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-published-post-item',
@@ -32,6 +33,7 @@ export class PublishedPostItemComponent implements OnInit {
 	expiryDateForm: FormGroup = new FormGroup({});
 	expiryDate!: Datepicker;
 	public nominationSectionCollapsed = true;
+	numberOfDaysOpen = 0;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -46,6 +48,12 @@ export class PublishedPostItemComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.id = this.jobPost._id;
+		if (this.jobPost.extra_details) {
+			this.numberOfDaysOpen = getDifferenceInDays(
+				new Date(this.jobPost.extra_details.expiry_date),
+				new Date(this.jobPost.extra_details.start_date),
+			);
+		}
 		this.init();
 	}
 
@@ -62,7 +70,7 @@ export class PublishedPostItemComponent implements OnInit {
 		// check for expiry date
 		const expiryDate = new Date(this.jobPost.extra_details?.expiry_date || '');
 		if (this.jobPost.extra_details?.expiry_date && expiryDate < new Date()) {
-			this.status = this.status.split(' - ')[0] + ' - Expired';
+			this.status = this.status?.split(' - ')[0] + ' - Expired';
 		}
 	}
 

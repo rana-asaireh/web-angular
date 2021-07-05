@@ -56,14 +56,14 @@
 					type="button"
 					classes="btn-outline-danger mr-3"
 					label="talent_acquisition.reject"
-					(clicked)="showRejectOfferModal(sharedOffer._id)"
+					(clicked)="openAcceptRejectModal(false, sharedOffer._id)"
 				>
 				</hyr-button>
 				<hyr-button
 					type="button"
 					classes="btn-outline-success mr-3"
 					label="talent_acquisition.approve"
-					(clicked)="acceptOffer(sharedOffer._id)"
+					(clicked)="openAcceptRejectModal(true, sharedOffer._id)"
 				>
 				</hyr-button>
 			</div>
@@ -77,12 +77,13 @@
 			class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
 		></hyr-pagination>
 	</div>
-	<!--Reject offer modal-->
-	<ng-template #rejectOfferModal>
-		<hyr-reject-offer-modal
+
+	<ng-template #reasonModal>
+		<hyr-reason-input-modal
+			[config]="modalConfigInput"
 			(closeModal)="closeModal()"
-			(confirmReject)="confirmReject($event)"
-		></hyr-reject-offer-modal>
+			(confirm)="modalConfirmed($event)"
+		></hyr-reason-input-modal>
 	</ng-template>
 </div>
 

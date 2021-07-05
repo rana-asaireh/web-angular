@@ -28,10 +28,10 @@ export class MyJobInterviewStageComponent implements OnInit {
 	slotForm: FormGroup = new FormGroup({});
 	reason = new TextArea({
 		key: 'reason',
-		label: '',
+		label: 'job_seeker.reason_for_rejection_title',
 		validation: { required: true },
 		config: {
-			rows: 7,
+			rows: 5,
 		},
 	});
 	slots: Slot[] = [];
@@ -55,8 +55,8 @@ export class MyJobInterviewStageComponent implements OnInit {
 	}
 
 	loadInterview(jobPostId: string, jobApplicationId: string): void {
-		this.jobsService.getInterview(jobPostId, jobApplicationId).subscribe(data => {
-			this.interview = data.docs[data.docs.length - 1];
+		this.jobsService.getActiveInterview(jobPostId, jobApplicationId).subscribe(data => {
+			this.interview = data.docs[0];
 			if (this.interview) {
 				this.interviewEndTime = new Date(this.interview.details.time);
 				this.interviewEndTime.setMinutes(this.interviewEndTime.getMinutes() + this.interview.details.duration);

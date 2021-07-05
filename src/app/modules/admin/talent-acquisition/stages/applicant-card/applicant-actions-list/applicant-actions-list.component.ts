@@ -160,13 +160,13 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			},
 			{
 				actionName: 'shareToAgency',
-				key: 'share_to_agency',
+				key: 'share_with_agency',
 				icon: 'ios_share',
 				action: () => {
 					this.shareToAgency();
 				},
-				title: `talent_acquisition.share_to_agency`,
-				message: 'share_to_agency',
+				title: `talent_acquisition.share_with_agency`,
+				message: 'share_with_agency',
 				type: 'custom',
 				isAllowed: this.permissionsService.isAllowedAction('share_to_agency', {
 					applicationData: this.applicantData,
@@ -226,7 +226,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			.then((data: any) => {
 				console.log(data);
 				this.agencyService.shareApplicationToAgency(this.applicantData._id, data.agencies).subscribe(() => {
-					this.toastService.show(this.translateService.instant('agency.job_shared_successfully'), {
+					this.toastService.show(this.translateService.instant('agency.application_shared_successfully'), {
 						classname: 'bg-success text-light',
 						delay: TOAST_DEFAULT_DELAY,
 					});

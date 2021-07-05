@@ -11,6 +11,7 @@
 			aria-label="text-box"
 			[ngClass]="input.config?.classes"
 			(keyup)="keyup()"
+			(change)="onChange()"
 			[min]="input?.validation?.min"
 			[max]="input?.validation?.max"
 			aria-describedby="ats-text-input"

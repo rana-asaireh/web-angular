@@ -12,6 +12,7 @@ export class FormInputComponent implements OnInit, OnChanges {
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() datepickerDisabled = false;
 	@Output() textBoxUpdated = new EventEmitter<any>();
+	@Output() textBoxChange = new EventEmitter<any>();
 	@Output() checkboxUpdated = new EventEmitter<any>();
 	@Output() radioUpdated = new EventEmitter<any>();
 	@Output() dateUpdated = new EventEmitter<any>();
@@ -58,6 +59,10 @@ export class FormInputComponent implements OnInit, OnChanges {
 
 	textBoxInputUpdated(event: any): void {
 		this.textBoxUpdated.emit(event);
+	}
+
+	textBoxInputChange(event: any): void {
+		this.textBoxChange.emit(event);
 	}
 
 	// dropdownOpened(event: any): void {

@@ -3,6 +3,8 @@
 		<hyr-left-side-filter
 			[showSubmitButton]="false"
 			[sections]="filterSections"
+			[formGroup]="filtersForm"
+			(searchReset)="resetFormData()"
 			(formSubmitted)="filterFormSubmitted($event)"
 			(filterChanged)="filterFormSubmitted($event)"
 			(queryChanged)="filterFormSubmitted($event)"
