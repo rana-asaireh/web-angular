@@ -4,6 +4,7 @@ import { ActionCategory, Stage } from '@shared/models/stages.model';
 import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { FIXED_ROLES } from '@shared/constants';
+import { ChecklistActionService } from '../checklist-action.service';
 
 @Component({
 	selector: 'hyr-checklist-category',
@@ -17,7 +18,10 @@ export class ChecklistCategoryComponent implements OnChanges {
 	@Input() checklistValues!: ChecklistResponse[];
 	@Output() checklistItemUpdated = new EventEmitter();
 
-	constructor(private currentUserService: CurrentUserService) {}
+	constructor(
+		private currentUserService: CurrentUserService,
+		private checklistActionService: ChecklistActionService,
+	) {}
 
 	ngOnChanges(): void {
 		this.category.check_list = this.category?.check_list?.filter(item => {
@@ -44,18 +48,10 @@ export class ChecklistCategoryComponent implements OnChanges {
 			this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER &&
 			item.incharge.includes(IN_CHARGE.CANDIDATE)
 		) {
-			const userNationality = this.currentUserService.getUserData()?.user?.nationality;
-			if (
-				this.category.candidate_nationalities &&
-				this.category.candidate_nationalities.length &&
-				userNationality
-			) {
-				const matchedNationality = this.category.candidate_nationalities?.find(
-					(nationality: any) => nationality._id === userNationality,
-				);
-				return !!matchedNationality;
-			}
-			return true;
+			return this.checklistActionService.isCheckListItemVisibleForUser(
+				item,
+				this.currentUserService.getUserData()?.user,
+			);
 		}
 
 		return false;

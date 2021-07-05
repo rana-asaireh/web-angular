@@ -146,18 +146,18 @@ export class StageFormComponent implements OnInit {
 				return {
 					_id: category._id,
 					name: category.name,
-					selectedProjectLocations: category.project_locations?.map((projectLocation: any) => {
-						return { key: projectLocation._id, value: projectLocation.job_seeker };
-					}),
-					selectedCandidateNationalities: category.candidate_nationalities?.map(
-						(candidateNationality: any) => {
-							return { key: candidateNationality._id, value: candidateNationality.job_seeker };
-						},
-					),
 					check_list: category.check_list?.map(item => {
 						return {
 							_id: item._id,
 							name: item.name,
+							selectedProjectLocations: item.project_locations?.map((projectLocation: any) => {
+								return { key: projectLocation._id, value: projectLocation.job_seeker };
+							}),
+							selectedCandidateNationalities: item.candidate_nationalities?.map(
+								(candidateNationality: any) => {
+									return { key: candidateNationality._id, value: candidateNationality.job_seeker };
+								},
+							),
 							document: item.document,
 							two_way_upload: item.two_way_upload,
 							incharge: item.incharge,
@@ -185,19 +185,24 @@ export class StageFormComponent implements OnInit {
 				},
 				categories: this.categories?.length
 					? this.categories.map(category => {
-							const projectLocations = category.selectedProjectLocations?.map(
-								(projectLocation: any) => projectLocation.key,
-							);
-							const candidateNationalities = category.selectedCandidateNationalities?.map(
-								(nationality: any) => nationality.key,
-							);
 							return {
 								name: category.name,
-								project_locations: projectLocations?.length ? projectLocations : undefined,
-								candidate_nationalities: candidateNationalities?.length
-									? candidateNationalities
-									: undefined,
-								check_list: category.check_list,
+
+								check_list: category.check_list?.map((checkListItem: any) => {
+									const projectLocations = category.selectedProjectLocations?.map(
+										(projectLocation: any) => projectLocation.key,
+									);
+									const candidateNationalities = category.selectedCandidateNationalities?.map(
+										(nationality: any) => nationality.key,
+									);
+									return {
+										...checkListItem,
+										project_locations: projectLocations?.length ? projectLocations : undefined,
+										candidate_nationalities: candidateNationalities?.length
+											? candidateNationalities
+											: undefined,
+									};
+								}),
 							};
 					  })
 					: undefined,
@@ -344,13 +349,24 @@ export class StageFormComponent implements OnInit {
 	getCategoryPayload(category: any): any {
 		return {
 			name: category.name,
-			project_locations: category.selectedProjectLocations?.length
-				? category.selectedProjectLocations?.map((projectLocation: any) => projectLocation.key)
-				: undefined,
-			candidate_nationalities: category.selectedCandidateNationalities?.length
-				? category.selectedCandidateNationalities?.map((nationality: any) => nationality.key)
-				: undefined,
-			check_list: category.check_list && category.check_list.length ? category.check_list : undefined,
+			check_list:
+				category.check_list && category.check_list.length
+					? category.check_list.map((checkListItem: any) => {
+							return {
+								...checkListItem,
+								project_locations: category.selectedProjectLocations?.length
+									? category.selectedProjectLocations?.map(
+											(projectLocation: any) => projectLocation.key,
+									  )
+									: undefined,
+								candidate_nationalities: category.selectedCandidateNationalities?.length
+									? category.selectedCandidateNationalities?.map(
+											(nationality: any) => nationality.key,
+									  )
+									: undefined,
+							};
+					  })
+					: undefined,
 		};
 	}
 

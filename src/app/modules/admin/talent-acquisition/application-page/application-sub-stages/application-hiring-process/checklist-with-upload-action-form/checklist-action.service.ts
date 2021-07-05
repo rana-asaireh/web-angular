@@ -2,6 +2,8 @@ import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { CheckListItem } from '@shared/models/stages.model';
+import { User } from '@shared/models/user.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -47,5 +49,20 @@ export class ChecklistActionService {
 			apiPaths.admin.talentAcquisition.checklistItemApproval.replace('{id}', applicationId),
 			params,
 		);
+	}
+
+	isCheckListItemVisibleForUser(checkListItem: CheckListItem, user: User): boolean {
+		const userNationality = user?.nationality;
+		if (userNationality) {
+			const matchedNationality = checkListItem?.candidate_nationalities?.find(
+				(nationality: any) => nationality._id === userNationality,
+			);
+			const matchedCountryOfResidence = checkListItem?.country_of_residence?.find(
+				(countryOfResidence: any) => countryOfResidence._id === userNationality,
+			);
+			return !!matchedNationality && !!matchedCountryOfResidence;
+		}
+		// if no nationality, then show him all items 🤔
+		return true;
 	}
 }
