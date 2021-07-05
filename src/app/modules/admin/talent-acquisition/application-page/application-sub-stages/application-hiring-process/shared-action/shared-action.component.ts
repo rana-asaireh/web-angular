@@ -1,11 +1,16 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
 import { FIXED_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
+import { EvaluationResult } from '@shared/models/evaluation-results.model';
+import { InterviewGETModel, InterviewGETModelPaginated } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { Observable } from 'rxjs';
+import { HiringManagerEvaluationResultsComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/shared-applications-list/shared-application-item/hiring-manager-evaluation-results/hiring-manager-evaluation-results.component';
 import { TalentAcquisitionService } from '../../../../services/talent-acquisition.service';
 
 @Component({
@@ -31,6 +36,10 @@ export class SharedActionComponent implements OnInit {
 			max: 255,
 		},
 	};
+	activeInterview: InterviewGETModel | undefined;
+	evaluationResults: EvaluationResult[] = [];
+	shared: any[] = [];
+	currentLang = '';
 
 	constructor(
 		private fullNamePipe: FullNamePipe,
@@ -38,9 +47,23 @@ export class SharedActionComponent implements OnInit {
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
 		private modalService: NgbModal,
+		private translateService: TranslateService,
 	) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		if (this.application) {
+			this.getActiveInterview(this.application?._id).subscribe(data => {
+				if (data.docs.length) {
+					this.activeInterview = data.docs[0];
+					this.loadEvaluationResults(this.activeInterview._id);
+				}
+			});
+			this.shared = this.application.shared.filter(
+				sharedItem => sharedItem.stage === this.application?.current_stage.stage._id,
+			);
+		}
+		this.currentLang = this.translateService.currentLang || this.translateService.defaultLang;
+	}
 
 	getHiringManagerString(jobPost: JobPostGETModel): string {
 		const arr: string[] = [];
@@ -100,5 +123,24 @@ export class SharedActionComponent implements OnInit {
 				});
 			});
 		}
+	}
+
+	getActiveInterview(applicationId = ''): Observable<InterviewGETModelPaginated> {
+		return this.talentAcquisitionService.getInterviews(
+			[{ key: 'active_interview', value: 'active' }],
+			applicationId,
+		);
+	}
+
+	loadEvaluationResults(interviewId: string): void {
+		this.talentAcquisitionService.getEvaluationResults(interviewId).subscribe(data => {
+			this.evaluationResults = data;
+		});
+	}
+
+	viewEvaluationResults(): void {
+		const modalReference = this.modalService.open(HiringManagerEvaluationResultsComponent, { centered: true });
+		modalReference.componentInstance.activeInterview = this.activeInterview;
+		modalReference.componentInstance.evaluationResults = this.evaluationResults;
 	}
 }

@@ -10,6 +10,7 @@ import { HiringManagerEvaluationResultsComponent } from './hiring-manager-evalua
 import { Observable } from 'rxjs';
 import { InterviewGETModel, InterviewGETModelPaginated } from '@shared/models/interview.model';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-shared-application-item',
@@ -36,11 +37,14 @@ export class SharedApplicationItemComponent implements OnInit {
 	};
 	activeInterview: InterviewGETModel | undefined;
 	evaluationResults: EvaluationResult[] = [];
+	shared: any[] = [];
+	currentLang = '';
 
 	constructor(
 		private modalService: NgbModal,
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -54,6 +58,12 @@ export class SharedApplicationItemComponent implements OnInit {
 				this.loadEvaluationResults(this.activeInterview._id);
 			}
 		});
+		if (this.application) {
+			this.shared = this.application.shared.filter(sharedItem => {
+				return sharedItem.stage === this.application?.current_stage.stage;
+			});
+		}
+		this.currentLang = this.translateService.currentLang || this.translateService.defaultLang;
 	}
 
 	openAcceptRejectModal(accept: boolean): void {
