@@ -15,7 +15,12 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { Applicant } from '@shared/models/applicant';
 import { TranslateService } from '@ngx-translate/core';
+import { apiPaths } from '@shared/api-paths';
+import { ThemeService } from '../../../../../../settings/theme/theme.service';
+import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
 	selector: 'hyr-offer-details-form',
@@ -30,6 +35,8 @@ export class OfferDetailsFormComponent implements OnInit {
 		private fb: FormBuilder,
 		private websiteSettingsService: WebsiteSettingsService,
 		private translateService: TranslateService,
+		private themeService: ThemeService,
+		public modalService: NgbModal,
 	) {}
 	@Output() offerShared = new EventEmitter<any>();
 	@Output() formSubmitted = new EventEmitter<any>();
@@ -41,6 +48,7 @@ export class OfferDetailsFormComponent implements OnInit {
 	@ViewChild('benefitsEditor') benefitsEditor: any;
 	editorContent = '';
 	selectedOfferId = '';
+	benefitsList = '';
 	offerLettersInput = new Dropdown({
 		key: 'offerLetters',
 		label: 'talent_acquisition.select_offer_letter',
@@ -84,6 +92,7 @@ export class OfferDetailsFormComponent implements OnInit {
 	salaryChanged: Subject<string> = new Subject<string>();
 	defaultCurrency = '';
 	noBenefits = false;
+	logoFullPath: any;
 
 	ngOnInit(): void {
 		this.initializeForm();
@@ -91,6 +100,7 @@ export class OfferDetailsFormComponent implements OnInit {
 		this.getSalaryScaleUnits();
 		this.getOfferInformation();
 		this.getWebsiteSettings();
+		this.getCurrentUserData();
 	}
 
 	get offerLetters(): FormArray {
@@ -99,6 +109,14 @@ export class OfferDetailsFormComponent implements OnInit {
 
 	get salaryScaleLevels(): FormArray {
 		return this.formGroup.get('salaryScaleLevels') as FormArray;
+	}
+
+	getCurrentUserData(): void {
+		this.themeService.themeObservable$.subscribe(theme => {
+			if (theme && theme.logo) {
+				this.logoFullPath = apiPaths.files.getFile.replace('{file_key}', theme.logo);
+			}
+		});
 	}
 
 	levelGroup(index: number): FormGroup {
@@ -139,25 +157,39 @@ export class OfferDetailsFormComponent implements OnInit {
 		if (this.salaryChanged.observers.length === 0) {
 			this.salaryChanged.pipe(debounceTime(1000), distinctUntilChanged()).subscribe(filterQuery => {
 				this.calculateBenefits(filterQuery);
-				this.editorContent = this.editorContent
-					.split('${Salary}')
-					.join(this.formGroup.controls.salaryToBeOffer.value);
 			});
 		}
 		this.salaryChanged.next(filterText);
 	}
 
+	toggleYearlyBenefits(): void {
+		const yearlyBenefit = (document.querySelectorAll('.yearly-benefit') as unknown) as HTMLElement;
+		const updateYearlyDisplayStyles = (style: string) => {
+			for (const yearlyBenefitKey in yearlyBenefit) {
+				if (yearlyBenefit.hasOwnProperty(yearlyBenefitKey)) {
+					yearlyBenefit[yearlyBenefitKey].style.display = style;
+				}
+			}
+		};
+
+		if (yearlyBenefit && this.formGroup.value.showYearlyBenefits) {
+			updateYearlyDisplayStyles('inline-block');
+		} else {
+			updateYearlyDisplayStyles('none');
+		}
+	}
+
 	calculateBenefits(event: any): void {
 		this.applicationDetailService.calculateBenefits(event.control.value, this.applicationId).subscribe(data => {
-			let benefitsList = `<table class="benefits-container" style="display:block;width: 100%;" cellpadding="0" cellspacing="0">
+			this.benefitsList = `<table class="benefits-container" cellpadding="0" cellspacing="0">
                                 <tr>
-                                <th class="salary-benefit item">${this.translateService.instant(
+                                <th class="salary-benefit">${this.translateService.instant(
 									'settings.offer_settings.salary_benefits',
 								)}</th>
-                                <th class="salary-benefit item">${this.translateService.instant(
+                                <th class="salary-benefit">${this.translateService.instant(
 									'settings.offer_settings.monthly',
 								)}</th>
-                                <th class="salary-benefit item">${this.translateService.instant(
+                                <th class="salary-benefit yearly-benefit">${this.translateService.instant(
 									'settings.offer_settings.yearly',
 								)}</th>
                                 </tr>`;
@@ -169,19 +201,19 @@ export class OfferDetailsFormComponent implements OnInit {
 					totalBenefitsValue += +benefit.value;
 				}
 
-				benefitsList += `<tr><td class="item salary-benefit">${benefit?.name}</td>
-                        <td class="item salary-benefit"> ${
+				this.benefitsList += `<tr><td class="item salary-benefit">${benefit?.name}</td>
+                        <td class="salary-benefit"> ${
 							benefit.value
 								? parseFloat(benefit?.value).toFixed(2) +
 								  ' ' +
 								  this.defaultCurrency +
-								  '<span class="item benefit-percentage">' +
+								  '<span class="benefit-percentage">' +
 								  (benefit?.percentage ? '(' + benefit?.percentage + ')' : '') +
 								  '</span>'
 								: ''
 						}
                     </td>
-                    <td class="item salary-benefit"> ${
+                    <td class="salary-benefit yearly-benefit"> ${
 						benefit.value
 							? parseFloat(String(benefit?.value * 12)).toFixed(2) +
 							  ' ' +
@@ -196,15 +228,17 @@ export class OfferDetailsFormComponent implements OnInit {
 
 				if (benefit.sub_benefits && benefit.sub_benefits.length) {
 					benefit.sub_benefits.forEach((info: any) => {
-						benefitsList += `<tr>
-                        <td class="item sub-salary-benefit">${
-							info.name
-						}</td>  <td class="item sub-salary-benefit">${parseFloat(info?.value).toFixed(2)} ${
-							this.defaultCurrency
-						} <span class="item benefit-percentage">(${info?.percentage})</span></td>
-                            <td class="item sub-salary-benefit">${parseFloat(String(info?.value * 12)).toFixed(2)} ${
-							this.defaultCurrency
-						} <span class="item benefit-percentage">(${info?.percentage})</span></td>
+						this.benefitsList += `<tr>
+                        <td class="sub-salary-benefit">${info.name}</td>  <td class="sub-salary-benefit">${parseFloat(
+							info?.value,
+						).toFixed(2)} ${this.defaultCurrency} <span class="benefit-percentage">(${
+							info?.percentage
+						})</span></td>
+                            <td class="sub-salary-benefit yearly-benefit">${parseFloat(
+								String(info?.value * 12),
+							).toFixed(2)} ${this.defaultCurrency} <span class="benefit-percentage">(${
+							info?.percentage
+						})</span></td>
                         </tr>
                         `;
 					});
@@ -212,19 +246,23 @@ export class OfferDetailsFormComponent implements OnInit {
 			});
 
 			if (totalBenefitsValue) {
-				benefitsList += `<tr>
+				this.benefitsList += `<tr>
                 <td class="salary-benefit"> ${this.translateService.instant(
 					'settings.offer_settings.total_benefits_value',
 				)}</td>
-                <td>${parseFloat(String(totalBenefitsValue)).toFixed(2) + ' ' + this.defaultCurrency}</td>
-                <td>${parseFloat(String(totalBenefitsValue * 12)).toFixed(2) + ' ' + this.defaultCurrency}</td>
+                <td class="salary-benefit">${
+					parseFloat(String(totalBenefitsValue)).toFixed(2) + ' ' + this.defaultCurrency
+				}</td>
+                <td class="salary-benefit yearly-benefit">${
+					parseFloat(String(totalBenefitsValue * 12)).toFixed(2) + ' ' + this.defaultCurrency
+				}</td>
                 </tr>`;
 			}
 
-			benefitsList += `</tbody>
+			this.benefitsList += `</tbody>
                 </table>`;
 
-			this.formGroup.controls.benefitsInput.patchValue(benefitsList);
+			this.formGroup.controls.benefitsInput.patchValue(this.benefitsList);
 		});
 	}
 
@@ -302,16 +340,8 @@ export class OfferDetailsFormComponent implements OnInit {
 
 		if (offer) {
 			this.editorContent = offer.content
-				.split('${Job_Title}')
-				.join(this.jobPost.basic_details.title)
-				.split('${Company_Name}')
-				.join(
-					this.jobPost.basic_details.org_structure?.name
-						? this.jobPost.basic_details.org_structure?.name
-						: '${Company_Name}',
-				)
-				.split('${Applicant_Name}')
-				.join(this.application.jobseeker.full_name);
+				.split('${Logo}')
+				.join(`<img src="${this.logoFullPath}" alt="company logo"/>`);
 		}
 	}
 
@@ -344,7 +374,20 @@ export class OfferDetailsFormComponent implements OnInit {
 		this.editorContent = editorContent;
 	}
 
+	previewOffer(): void {
+		const modal = this.modalService.open(ModalComponent, { size: 'lg' });
+		modal.componentInstance.body = this.replaceOfferVariables(this.generateTemplate());
+		modal.result
+			.then(
+				() => {},
+				() => {},
+			)
+			.catch(() => {})
+			.finally();
+	}
+
 	onSubmit(): void {
+		this.editorContent = this.replaceOfferVariables(this.editorContent);
 		this.formSubmitted.emit({
 			offer_letter: this.formGroup.value.offerLetters,
 			salary_scale_units: this.formGroup.value.salaryScaleLevels.map((item: any) => {
@@ -355,46 +398,80 @@ export class OfferDetailsFormComponent implements OnInit {
 		});
 	}
 
-	replaceVariables(): void {}
+	replaceOfferVariables(offer: string): string {
+		if (offer) {
+			return offer
+				.split('${Job_Title}')
+				.join(this.jobPost.basic_details.title)
+				.split('${Company_Name}')
+				.join(
+					this.jobPost.basic_details.org_structure?.name
+						? this.jobPost.basic_details.org_structure?.name
+						: '${Company_Name}',
+				)
+				.split('${Applicant_Name}')
+				.join(this.application.jobseeker.full_name)
+				.split('${Project_Location}')
+				.join(
+					`${this.jobPost.extra_details?.job_city?.job_post} - ${this.jobPost.extra_details?.job_country?.job_post}`,
+				)
+				.split('${Date}')
+				.join(yearMonthDay(generateDateObject(this.jobPost.extra_details.joining_date)))
+				.split('${Logo}')
+				.join(`<img src="${this.logoFullPath}" alt="company logo"/>`)
+				.split('${Monthly_Salary}')
+				.join(this.formGroup.controls.salaryToBeOffer.value + ' ' + this.defaultCurrency)
+				.split('${Yearly_Salary}')
+				.join(String(this.formGroup.controls.salaryToBeOffer.value * 12) + ' ' + this.defaultCurrency);
+		}
+
+		return '';
+	}
 
 	generateTemplate(): any {
 		return `
                     <!doctype html>
                     <html lang="en">
                     <head>
-                        <meta charset="utf-8">
+                        <meta  http-equiv="Content-Type" content="text/html;charset=UTF-8">
                         <title>Offer</title>
                         <style>
                         body {
                             font-family: 'Helvetica Neue', 'Helvetica', Helvetica, Arial, sans-serif;
                             margin: 10px;
                         }
-
+                        p {
+                        text-align: left;
+                        }
                         .benefits-container {
                           outline: none;
                         }
+                        tbody {
+                            display: block;
+                        }
                         th {
                             text-align: left;
+                            font-size: 14px;
                         }
                         th, td {
-                            min-height: 50px;
-                            border-bottom: 1px solid #f4f7fc;
-                            padding: 8px 0;
+                            border: 1px solid #f4f7fc;
+                            padding: 12px 5px 4px;
+                            display: inline-block;
+                            font-weight: normal;
+                            text-align: left;
+                            height: 43px;
                         }
                         .salary-benefit {
                             min-width: 250px;
-                            min-height: 50px;
-                            padding-top: 10px;
                             padding-left: 5px;
-                            font-weight: bold;
+                             font-size: 14px;
+                             box-sizing: border-box;
                         }
                         .sub-salary-benefit {
-                            font-size: 14px;
-                            padding-top: 10px;
+                            font-size: 13px;
+                            padding: 12px 15px 4px;
                             font-weight: normal;
                             min-width: 250px;
-                            min-height: 50px;
-                            padding-left: 14px;
                             box-sizing: border-box;
                         }
                         .benefit-percentage {
@@ -404,11 +481,25 @@ export class OfferDetailsFormComponent implements OnInit {
                         .benefits-container {
                             width: 100%;
                         }
+                        img {
+                            max-width: 100%;
+                        }
+                        .yearly-benefit {
+                            display: none;
+                        }
+                         .image-style-align-right{
+                         float: right;
+                         }
+                          .image-style-align-left {
+
+                            float: left;
+                          }
                         </style>
                     </head>
                     <body>
-                    <div style="margin-top: 60px;"> ${this.editorContent} </div>
-                        ${this.benefitsEditor.nativeElement.innerHTML}
+                        <div class="offer-container">
+                            ${this.editorContent.replace('${Benefits}', this.benefitsEditor.nativeElement.innerHTML)}
+                        </div>
                     </body>
                     </html>`;
 	}

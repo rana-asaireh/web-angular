@@ -178,11 +178,13 @@ export class ApplicationDetailService {
 	 * get list of shared offers
 	 * @return Observable
 	 */
-	sharedOffersList(): Observable<any> {
-		return this.http.get(apiPaths.admin.talentAcquisition.sharedOffersList).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
+	sharedOffersList(options: any = {}): Observable<any> {
+		return this.http
+			.get(`${apiPaths.admin.talentAcquisition.sharedOffersList}?sort=createdAt:-1&page=${options.page || ''}`)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
 	}
 }

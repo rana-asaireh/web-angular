@@ -1,30 +1,56 @@
 ::ng-deep {
-	.benefits-container {
+	.offer-container {
+		margin-top: 20px;
+		figure {
+			margin: auto;
+		}
+	}
+	.benefits-container,
+	.benefits-area {
 		outline: none;
+		table {
+			display: block;
+			width: 100%;
+		}
+		img {
+			max-width: 100%;
+		}
+		tbody {
+			display: block;
+		}
 	}
 	th {
 		text-align: left;
+		font-size: 14px;
 	}
+
+	.benefits-area {
+		.yearly-benefit {
+			display: none;
+		}
+	}
+
 	th,
 	td {
-		min-height: 50px;
-		border-bottom: 1px solid #f4f7fc;
-		padding: 8px 0;
+		border: 1px solid #f4f7fc;
+		padding: 12px 5px 4px;
+		display: inline-block;
+		font-weight: normal;
+		text-align: left;
+		height: 43px;
 	}
 	.salary-benefit {
 		min-width: 250px;
-		min-height: 50px;
-		padding-top: 10px;
 		padding-left: 5px;
-		font-weight: bold;
+		font-size: 14px;
+		font-weight: normal;
+		box-sizing: border-box;
 	}
 	.sub-salary-benefit {
 		font-size: 14px;
-		padding-top: 10px;
 		font-weight: normal;
 		min-width: 250px;
-		min-height: 50px;
-		padding-left: 14px;
+		padding: 12px 15px 4px;
 		box-sizing: border-box;
 	}
 	.benefit-percentage {

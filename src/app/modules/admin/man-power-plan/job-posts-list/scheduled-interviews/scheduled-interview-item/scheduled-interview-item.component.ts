@@ -9,6 +9,7 @@ import { Evaluation, InterviewGETModel } from '@shared/models/interview.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { getDifferenceInDays } from '@shared/utilities/dates';
 import { EvaluationFormService } from 'src/app/modules/admin/evaluation-form/service/evaluation-form.service';
 import { StandardEvaluationFormComponent } from 'src/app/modules/admin/evaluation-form/standard-evaluation/standard-evaluation-form/standard-evaluation-form.component';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
@@ -51,14 +52,6 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		this.getInterviewTime();
 	}
 
-	getDifferenceInDays(date1: Date, date2: Date): number {
-		const _MS_PER_DAY = 1000 * 60 * 60 * 24;
-		// discard the time and time-zone information.
-		const utc1 = Date.UTC(date1.getFullYear(), date1.getMonth(), date1.getDate());
-		const utc2 = Date.UTC(date2.getFullYear(), date2.getMonth(), date2.getDate());
-		return Math.floor(Math.abs(utc2 - utc1) / _MS_PER_DAY);
-	}
-
 	formatInterviewerStr(): void {
 		const arr: string[] = [];
 		this.interview.interviewers.forEach(interviewer => {
@@ -97,7 +90,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 			this.loadEvaluationForm(this.interview.details.evaluation_form);
 		} else if (this.interviewDate >= now) {
 			// if interview time hasn't passed yet set number of days until interview
-			this.daysUntilInterview = this.getDifferenceInDays(this.interviewDate, now);
+			this.daysUntilInterview = getDifferenceInDays(this.interviewDate, now);
 		}
 	}
 
