@@ -27,6 +27,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
 			rows: 7,
 		},
 	});
+	totalScore = 0;
 
 	constructor(
 		public modal: NgbActiveModal,
