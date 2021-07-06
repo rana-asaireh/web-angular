@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { FIXED_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
@@ -18,7 +18,7 @@ import { TalentAcquisitionService } from '../../../../services/talent-acquisitio
 	templateUrl: './shared-action.component.html',
 	styleUrls: ['./shared-action.component.scss'],
 })
-export class SharedActionComponent implements OnInit {
+export class SharedActionComponent implements OnInit, OnChanges {
 	@Input() application!: Applicant;
 	@Input() jobPost!: JobPostGETModel;
 	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
@@ -58,11 +58,16 @@ export class SharedActionComponent implements OnInit {
 					this.loadEvaluationResults(this.activeInterview._id);
 				}
 			});
+		}
+		this.currentLang = this.translateService.currentLang || this.translateService.defaultLang;
+	}
+
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.application.currentValue) {
 			this.shared = this.application.shared.filter(
 				sharedItem => sharedItem.stage === this.application?.current_stage.stage._id,
 			);
 		}
-		this.currentLang = this.translateService.currentLang || this.translateService.defaultLang;
 	}
 
 	getHiringManagerString(jobPost: JobPostGETModel): string {
@@ -108,7 +113,7 @@ export class SharedActionComponent implements OnInit {
 			// accept
 			this.talentAcquisitionService.acceptApplicant(this.application._id, event).subscribe(() => {
 				this.refreshApplicant.emit({});
-				this.toastService.show('talent_acquisition.candidate_moved_to_shortlist_successfully', {
+				this.toastService.show('talent_acquisition.profile_accepted_successfully', {
 					classname: 'bg-success text-light',
 					delay: TOAST_DEFAULT_DELAY,
 				});
@@ -117,7 +122,7 @@ export class SharedActionComponent implements OnInit {
 			// reject
 			this.talentAcquisitionService.rejectApplicant(this.application._id, event).subscribe(() => {
 				this.refreshApplicant.emit({});
-				this.toastService.show('talent_acquisition.candidate_moved_to_shortlist_successfully', {
+				this.toastService.show('talent_acquisition.profile_rejected_successfully', {
 					classname: 'bg-success text-light',
 					delay: TOAST_DEFAULT_DELAY,
 				});
