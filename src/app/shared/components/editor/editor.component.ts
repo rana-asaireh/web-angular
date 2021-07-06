@@ -23,6 +23,39 @@ export class EditorComponent implements OnInit, OnChanges {
 		alignment: {
 			options: ['left', 'right', 'center', 'justify'],
 		},
+		image: {
+			resizeUnit: 'px',
+			// Configure the available styles.
+			styles: ['alignLeft', 'alignCenter', 'alignRight'],
+			// Configure the available image resize options.
+			resizeOptions: [
+				{
+					name: 'resizeImage:original',
+					label: 'Original',
+					value: null,
+				},
+				{
+					name: 'resizeImage:50',
+					label: '100px',
+					value: '100',
+				},
+				{
+					name: 'resizeImage:75',
+					label: '200px',
+					value: '200',
+				},
+			],
+			// buttons as well as the resize buttons.
+			toolbar: [
+				'imageStyle:alignLeft',
+				'imageStyle:alignCenter',
+				'imageStyle:alignRight',
+				'|',
+				'resizeImage',
+				'|',
+				'imageTextAlternative',
+			],
+		},
 	};
 
 	constructor() {}

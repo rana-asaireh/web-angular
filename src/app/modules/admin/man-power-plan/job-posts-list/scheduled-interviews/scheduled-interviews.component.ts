@@ -26,20 +26,18 @@ export class ScheduledInterviewsComponent implements OnInit {
 	filterParams: { key: string; value: string }[] = [];
 	dateFrom = new Datepicker({
 		key: 'dateFrom',
-		label: 'talent_acquisition.from',
+		label: 'talent_acquisition.date',
 		placeholder: 'talent_acquisition.from',
 		config: {
-			hideTopLabel: true,
 			defaultEmpty: true,
 		},
 	});
 	dateTo = new Datepicker({
 		key: 'dateTo',
-		label: 'talent_acquisition.to',
+		label: '',
 		placeholder: 'talent_acquisition.to',
 		validation: {},
 		config: {
-			hideTopLabel: true,
 			defaultEmpty: true,
 		},
 	});
