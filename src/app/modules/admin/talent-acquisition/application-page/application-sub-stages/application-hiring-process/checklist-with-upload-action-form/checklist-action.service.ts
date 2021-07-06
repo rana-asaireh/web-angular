@@ -57,7 +57,7 @@ export class ChecklistActionService {
 			const matchedNationality = checkListItem?.candidate_nationalities?.find(
 				(nationality: any) => nationality._id === userNationality,
 			);
-			const matchedCountryOfResidence = checkListItem?.country_of_residence?.find(
+			const matchedCountryOfResidence = checkListItem?.countries_of_residence?.find(
 				(countryOfResidence: any) => countryOfResidence._id === userNationality,
 			);
 			return !!matchedNationality && !!matchedCountryOfResidence;

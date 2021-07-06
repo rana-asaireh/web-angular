@@ -158,6 +158,9 @@ export class StageFormComponent implements OnInit {
 									return { key: candidateNationality._id, value: candidateNationality.job_seeker };
 								},
 							),
+							selectedCountryOfResidence: item.countries_of_residence?.map((countryOfResidence: any) => {
+								return { key: countryOfResidence._id, value: countryOfResidence.job_seeker };
+							}),
 							document: item.document,
 							two_way_upload: item.two_way_upload,
 							incharge: item.incharge,
@@ -349,37 +352,24 @@ export class StageFormComponent implements OnInit {
 	getCategoryPayload(category: any): any {
 		return {
 			name: category.name,
-			check_list:
-				category.check_list && category.check_list.length
-					? category.check_list.map((checkListItem: any) => {
-							return {
-								...checkListItem,
-								project_locations: category.selectedProjectLocations?.length
-									? category.selectedProjectLocations?.map(
-											(projectLocation: any) => projectLocation.key,
-									  )
-									: undefined,
-								candidate_nationalities: category.selectedCandidateNationalities?.length
-									? category.selectedCandidateNationalities?.map(
-											(nationality: any) => nationality.key,
-									  )
-									: undefined,
-							};
-					  })
-					: undefined,
+			check_list: category.check_list && category.check_list.length ? category.check_list : undefined,
 		};
 	}
 
 	openAddNewCheckListItem(category: any, categoryIndex: number): void {
 		const modalReference = this.modalService.open(StageChecklistItemFormComponent, {
-			size: 'lg',
+			size: 'xl',
 		});
 		modalReference.componentInstance.category = category;
 		modalReference.result.then(
 			cheListItem => {
 				if (this.stageDetails?._id) {
 					this.stagesBuilderService
-						.createStageCategoryItem(this.stageDetails._id, category._id, cheListItem)
+						.createStageCategoryItem(
+							this.stageDetails._id,
+							category._id,
+							this.getCheckListItemPayload(cheListItem),
+						)
 						.subscribe(response => {
 							this.stageDetails?.categories?.splice(categoryIndex, 1, response);
 							if (this.stageDetails) {
@@ -401,9 +391,24 @@ export class StageFormComponent implements OnInit {
 		);
 	}
 
+	getCheckListItemPayload(checkListItem: any): any {
+		return {
+			...checkListItem,
+			project_locations: checkListItem.selectedProjectLocations?.length
+				? checkListItem.selectedProjectLocations?.map((projectLocation: any) => projectLocation.key)
+				: undefined,
+			candidate_nationalities: checkListItem.selectedCandidateNationalities?.length
+				? checkListItem.selectedCandidateNationalities?.map((nationality: any) => nationality.key)
+				: undefined,
+			countries_of_residence: checkListItem.selectedCountryOfResidence?.length
+				? checkListItem.selectedCountryOfResidence?.map((nationality: any) => nationality.key)
+				: undefined,
+		};
+	}
+
 	editCheckListItem(category: ActionCategory, checkListToEdit: any, index: number): void {
 		const modalReference = this.modalService.open(StageChecklistItemFormComponent, {
-			size: 'lg',
+			size: 'xl',
 		});
 		modalReference.componentInstance.itemObject = checkListToEdit;
 		modalReference.componentInstance.editMode = true;
@@ -411,7 +416,12 @@ export class StageFormComponent implements OnInit {
 			item => {
 				if (this.stageDetails?._id) {
 					this.stagesBuilderService
-						.updateStageCategoryItem(this.stageDetails._id, category._id, item._id, item)
+						.updateStageCategoryItem(
+							this.stageDetails._id,
+							category._id,
+							item._id,
+							this.getCheckListItemPayload(item),
+						)
 						.subscribe(() => {
 							category.check_list?.splice(index, 1, item);
 							this.toastService.show(

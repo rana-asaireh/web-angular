@@ -5,31 +5,40 @@
 </div>
 <div class="p-4">
 	<div class="row" *ngIf="form">
-		<div class="col-12 col-md-4">
+		<div class="col-12 mb-3">
 			<hyr-form-input [input]="name" [form]="form"></hyr-form-input>
 		</div>
-
-		<div class="col-12 col-md-4">
+		<div class="col-12 col-md-4 d-flex flex-column">
 			<hyr-form-input
 				[input]="projectLocations"
 				[form]="form"
-				class="col-12 col-md-4"
 				(dropDownSearch)="loadCountries({ term: $event.data.term, field: 'projectLocations' }).subscribe()"
-				(dropdownChanged)="projectLocationsChanged($event)"
-				(dropdownCleared)="projectLocationsCleared()"
+				(dropdownChanged)="countriesChanged($event, 'projectLocations', 'selectedProjectLocations')"
+				(dropdownCleared)="selectedCountryCleared('selectedProjectLocations')"
 			></hyr-form-input>
+			<hyr-form-input [input]="excludeProjectLocations" [form]="form"></hyr-form-input>
 		</div>
-		<div class="col-12 col-md-4">
+		<div class="col-12 col-md-4 d-flex flex-column">
 			<hyr-form-input
 				[input]="candidateNationalities"
 				[form]="form"
-				class="col-12 col-md-4"
 				(dropDownSearch)="
 					loadCountries({ term: $event.data.term, field: 'candidateNationalities' }).subscribe()
 				"
-				(dropdownChanged)="candidateNationalitiesChanged($event)"
-				(dropdownCleared)="candidateNationalitiesCleared()"
+				(dropdownChanged)="countriesChanged($event, 'candidateNationalities', 'selectedCandidateNationalities')"
+				(dropdownCleared)="selectedCountryCleared('selectedCandidateNationalities')"
 			></hyr-form-input>
+			<hyr-form-input [input]="excludeCandidateNationalities" [form]="form"></hyr-form-input>
+		</div>
+		<div class="col-12 col-md-4 d-flex flex-column">
+			<hyr-form-input
+				[input]="candidateNationalities"
+				[form]="form"
+				(dropDownSearch)="loadCountries({ term: $event.data.term, field: 'countryOfResidence' }).subscribe()"
+				(dropdownChanged)="countriesChanged($event, 'countryOfResidence', 'selectedCountryOfResidence')"
+				(dropdownCleared)="selectedCountryCleared('selectedCountryOfResidence')"
+			></hyr-form-input>
+			<hyr-form-input [input]="excludeCountriesOfResidence" [form]="form"></hyr-form-input>
 		</div>
 		<div class="col-12">
 			<div class="d-flex flex-column">
