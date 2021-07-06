@@ -292,18 +292,28 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			label: '',
 			config: {
 				hideTopLabel: true,
+				classes: 'align-items-baseline',
 				values: [
 					{
 						value: MEETING_LINK_TYPES.ZOOM,
-						label: 'Zoom',
+						label: '',
+						classes: 'mr-2',
+						imageClasses: 'img-sm',
+						imageSrc: 'assets/images/icons/zoom-meet.svg',
 					},
 					{
 						value: MEETING_LINK_TYPES.MICROSOFT_TEAMS,
-						label: 'Microsoft Teams',
+						label: '',
+						classes: 'mr-2',
+						imageClasses: 'img-sm',
+						imageSrc: 'assets/images/icons/microsoft-teams.svg',
 					},
 					{
 						value: MEETING_LINK_TYPES.GOOGLE_MEET,
-						label: 'Google Meet',
+						label: '',
+						classes: 'mr-2',
+						imageClasses: 'img-sm',
+						imageSrc: 'assets/images/icons/google-meet.svg',
 					},
 					{
 						value: MEETING_LINK_TYPES.OTHER,
