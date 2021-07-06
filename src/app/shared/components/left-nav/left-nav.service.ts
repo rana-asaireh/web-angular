@@ -31,7 +31,7 @@ export class LeftNavService {
 			},
 			{
 				section: 'man_power_plane',
-				title: 'man_power_plan.man_power_plan',
+				title: 'man_power_plan.jobs',
 				id: '2',
 				icon: '<span class="material-icons">work_outline</span>',
 				children: [],

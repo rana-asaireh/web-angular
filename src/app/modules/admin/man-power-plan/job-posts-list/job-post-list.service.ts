@@ -29,9 +29,9 @@ export class JobPostListService {
 		{ key: JOB_POST_ITEM_ACTIONS.MODIFY_JOB, roles: [FIXED_ROLES.hiring_manager.key] },
 		{
 			key: JOB_POST_ITEM_ACTIONS.SHARE_TO_AGENCY,
-			label: 'man_power_plan.share_to_agency',
+			label: 'man_power_plan.share_with_agency',
 			roles: [FIXED_ROLES.recruiter.key],
-			confirmationLabel: 'man_power_plan.share_to_agency',
+			confirmationLabel: 'man_power_plan.share_with_agency',
 			icon: 'ios_share',
 		},
 		{

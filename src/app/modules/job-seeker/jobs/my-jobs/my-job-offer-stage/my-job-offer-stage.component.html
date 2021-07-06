@@ -62,24 +62,24 @@
 				type="button"
 				classes="btn-outline-primary"
 				label="job_seeker.reject_offer"
-				(clicked)="showRejectOfferModal()"
+				(clicked)="openAcceptRejectModal(false)"
 				*ngIf="isOfferActionButtonShown"
 			></hyr-button>
 			<hyr-button
 				type="button"
 				classes="mx-3 btn-primary"
 				label="job_seeker.accept_offer"
-				(clicked)="acceptOffer()"
+				(clicked)="openAcceptRejectModal(true)"
 				*ngIf="isOfferActionButtonShown"
 			></hyr-button>
 		</div>
 	</div>
 
-	<!--Reject offer modal-->
-	<ng-template #rejectOfferModal>
-		<hyr-reject-offer-modal
+	<ng-template #reasonModal>
+		<hyr-reason-input-modal
+			[config]="modalConfigInput"
 			(closeModal)="closeModal()"
-			(confirmReject)="confirmReject($event)"
-		></hyr-reject-offer-modal>
+			(confirm)="modalConfirmed($event)"
+		></hyr-reason-input-modal>
 	</ng-template>
 </div>
