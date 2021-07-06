@@ -2,7 +2,6 @@ import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angu
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { STAGE_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
-import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { StageAction } from '@shared/models/stages.model';
@@ -11,6 +10,7 @@ import { Observable } from 'rxjs';
 import { InterviewGETModel, InterviewGETModelPaginated } from '@shared/models/interview.model';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
 import { TranslateService } from '@ngx-translate/core';
+import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 
 @Component({
 	selector: 'hyr-shared-application-item',
@@ -39,6 +39,7 @@ export class SharedApplicationItemComponent implements OnInit {
 	evaluationResults: EvaluationResult[] = [];
 	shared: any[] = [];
 	currentLang = '';
+	adminWhoShared = '';
 
 	constructor(
 		private modalService: NgbModal,
@@ -59,11 +60,23 @@ export class SharedApplicationItemComponent implements OnInit {
 			}
 		});
 		if (this.application) {
+			// get the items that are in the current stage
 			this.shared = this.application.shared.filter(sharedItem => {
 				return sharedItem.stage === this.application?.current_stage.stage;
 			});
+			if (this.shared.length) {
+				this.adminWhoShared = this.getHiringManagerName(this.shared[0].by);
+			} else {
+				// if no items found, get them all and show only the items at odd indices
+				this.shared = this.application.shared;
+			}
 		}
 		this.currentLang = this.translateService.currentLang || this.translateService.defaultLang;
+	}
+
+	getHiringManagerName(hiringMgrId: string): string {
+		const fullNamePipe = new FullNamePipe();
+		return fullNamePipe.transform(this.application?.by?.find(admin => admin._id === hiringMgrId));
 	}
 
 	openAcceptRejectModal(accept: boolean): void {
@@ -106,20 +119,6 @@ export class SharedApplicationItemComponent implements OnInit {
 				this.applicationUpdated.emit();
 			});
 		}
-	}
-
-	getHiringManagerName(): string {
-		const fullNamePipe = new FullNamePipe();
-		if (this.application && this.application.by) {
-			if (this.application.by[1]) {
-				// if this exists then it's the hiring manager who performed the action on the profile, use it directly
-				return fullNamePipe.transform(this.application.by[1]);
-			} else if (this.application.by.length !== this.application.shared.length) {
-				// in this case, this.application.by[0] is the hiring manager who performed the action on the profile
-				return fullNamePipe.transform(this.application.by[0]);
-			}
-		}
-		return '';
 	}
 
 	getActiveInterview(applicationId = ''): Observable<InterviewGETModelPaginated> {
