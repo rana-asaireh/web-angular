@@ -32,7 +32,7 @@
 		</div>
 		<div class="col-12 col-md-4 d-flex flex-column">
 			<hyr-form-input
-				[input]="candidateNationalities"
+				[input]="countryOfResidence"
 				[form]="form"
 				(dropDownSearch)="loadCountries({ term: $event.data.term, field: 'countryOfResidence' }).subscribe()"
 				(dropdownChanged)="countriesChanged($event, 'countryOfResidence', 'selectedCountryOfResidence')"

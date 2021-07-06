@@ -560,7 +560,8 @@
 			"is_two_way_upload": "Is two way upload",
 			"exclude_project_locations": "Exclude project locations",
 			"exclude_candidate_nationalities": "Exclude candidate nationalities",
-			"exclude_countries_of_residence": "Exclude countries of residence"
+			"exclude_countries_of_residence": "Exclude countries of residence",
+			"country_of_residence": "Country Of Residence"
 		},
 		"dictionary": {
 			"create_new": "Create New",

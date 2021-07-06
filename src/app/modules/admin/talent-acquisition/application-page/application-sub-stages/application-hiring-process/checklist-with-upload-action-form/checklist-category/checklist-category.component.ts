@@ -1,27 +1,37 @@
 import { IN_CHARGE, USER_TYPES } from '@shared/constants';
 import { ChecklistResponse } from '@shared/models/checklist.mode';
-import { ActionCategory, Stage } from '@shared/models/stages.model';
-import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
+import { ActionCategory, CheckListItem, Stage } from '@shared/models/stages.model';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { FIXED_ROLES } from '@shared/constants';
 import { ChecklistActionService } from '../checklist-action.service';
+import { JobPostGETModel } from '@shared/models/job-post.model';
 
 @Component({
 	selector: 'hyr-checklist-category',
 	templateUrl: './checklist-category.component.html',
 	styleUrls: ['./checklist-category.component.scss'],
 })
-export class ChecklistCategoryComponent implements OnChanges {
+export class ChecklistCategoryComponent implements OnChanges, OnInit {
 	@Input() category!: ActionCategory;
 	@Input() currentStage!: Stage;
 	@Input() applicationId = '';
 	@Input() checklistValues!: ChecklistResponse[];
+	@Input() jobPost: JobPostGETModel | null = null;
 	@Output() checklistItemUpdated = new EventEmitter();
 
 	constructor(
 		private currentUserService: CurrentUserService,
 		private checklistActionService: ChecklistActionService,
 	) {}
+
+	ngOnInit(): void {
+		if (this.category) {
+			this.category.check_list = this.category?.check_list?.filter(item => {
+				return this.showChecklistItem(item);
+			});
+		}
+	}
 
 	ngOnChanges(): void {
 		this.category.check_list = this.category?.check_list?.filter(item => {
@@ -33,27 +43,39 @@ export class ChecklistCategoryComponent implements OnChanges {
 		return this.checklistValues?.find((item: ChecklistResponse) => item.checklist._id === checklistItemId);
 	}
 
-	showChecklistItem(item: any): boolean {
-		// return true if the current user role is listed in the "incharge" roles
-		// if super admin, can do anything, if recruiter, need to see it to approve/reject
-		if (this.currentUserService.isSuperAdmin() || this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key)) {
-			return true;
-		}
-		// check for agency
-		if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
-			return item.incharge.includes(USER_TYPES.AGENCY);
-		}
-		// check if candidate and do country restrictions
+	showChecklistItem(item: CheckListItem): boolean {
+		// check if job post location match
+		const matchedProjectLocation = item?.project_locations?.find(
+			(nationality: any) => nationality._id === this.jobPost?.extra_details?.job_country?._id,
+		);
+		// if exclude and not matched or not exclude and matched then go a head
 		if (
-			this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER &&
-			item.incharge.includes(IN_CHARGE.CANDIDATE)
+			(item.exclude_project_locations && !matchedProjectLocation) ||
+			(!item.exclude_project_locations && !!matchedProjectLocation)
 		) {
-			return this.checklistActionService.isCheckListItemVisibleForUser(
-				item,
-				this.currentUserService.getUserData()?.user,
-			);
+			// return true if the current user role is listed in the "incharge" roles
+			// if super admin, can do anything, if recruiter, need to see it to approve/reject
+			if (
+				this.currentUserService.isSuperAdmin() ||
+				this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key)
+			) {
+				return true;
+			}
+			// check for agency
+			if (this.currentUserService.getUserType() === USER_TYPES.AGENCY) {
+				return item.incharge.includes(USER_TYPES.AGENCY);
+			}
+			// check if candidate and do country restrictions
+			if (
+				this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER &&
+				item.incharge.includes(IN_CHARGE.CANDIDATE)
+			) {
+				return this.checklistActionService.isCheckListItemVisibleForUser(
+					item,
+					this.currentUserService.getUserData()?.user,
+				);
+			}
 		}
-
 		return false;
 	}
 }
