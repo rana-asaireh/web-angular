@@ -83,9 +83,9 @@ export class TalentAcquisitionService {
 	 * reject candidate
 	 * @return Observable
 	 */
-	rejectCandidate(applicationId: string): Observable<Applicants> {
+	rejectCandidate(applicationId: string, reason: string): Observable<Applicants> {
 		return this.http
-			.put(`${apiPaths.admin.talentAcquisition.rejectCandidate.replace('{id}', applicationId)}`, {})
+			.put(`${apiPaths.admin.talentAcquisition.rejectCandidate.replace('{id}', applicationId)}`, { reason })
 			.pipe(
 				map((data: any) => {
 					return data;

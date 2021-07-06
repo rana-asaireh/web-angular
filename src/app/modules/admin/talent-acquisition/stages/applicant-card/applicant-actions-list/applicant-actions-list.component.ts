@@ -34,6 +34,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		private candidateSearchService: CandidateSearchService,
 		private agencyService: AgencyService,
 	) {}
+	@Input() actions: any[] = [];
 	@Output() tagsAdded = new EventEmitter<any>();
 	@Output() applicationRated = new EventEmitter<any>();
 	@Output() removedFromFolder = new EventEmitter<any>();
@@ -43,8 +44,8 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	@ViewChild('shortToJobModal') shortToJobModal: any;
 	@ViewChild('addToFolderModal') addToFolderModal: any;
 	@ViewChild('applyToJobModal') applyToJobModal: any;
-	@Input() actions: any[] = [];
 	@ViewChild('candidateHistoryModal') candidateHistoryModal: any;
+	@ViewChild('rejectCandidateModal') rejectCandidateModal: any;
 	@Input() applicantData!: Applicant;
 	@Input() jobDetails!: JobPost;
 	shareToAgencyModalReference: NgbModalRef | null = null;
@@ -52,12 +53,23 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 	activeModalAction = '';
 	actionsMethods = {
 		shortlist: () => this.moveToShortList(),
-		reject: () => this.rejectCandidate(),
 		shareToHiringManager: () => this.shareToHiringManager(),
 		removeFromFolder: () => this.removeFromFolder(),
 	};
 	folderList: any = {};
 	candidateRating!: Rating[];
+	rejectModalConfigInput = {
+		labels: {
+			modalTitle: 'talent_acquisition.reject_candidate',
+			textAreaLabel: 'talent_acquisition.reason',
+			confirmButtonLabel: 'talent_acquisition.reject',
+			cancelButtonLabel: 'talent_acquisition.cancel',
+		},
+		validation: {
+			required: true,
+			max: 255,
+		},
+	};
 
 	ngOnInit(): void {}
 
@@ -82,22 +94,10 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				title: 'talent_acquisition.profile_video',
 				isAllowed: this.permissionsService.isAllowedAction(),
 			},
-			// {
-			// 	key: 'shortlist_applicant',
-			// 	icon: 'filter_alt',
-			// 	type: 'confirmation',
-			// 	title: `talent_acquisition.shortlist`,
-			// 	message: 'sure_to_move_this_candidate_into_shortlist',
-			// 	actionName: 'shortlist',
-			// 	isAllowed: this.permissionsService.isAllowedAction(),
-			// },
 			{
 				key: 'reject_applicant',
 				icon: 'highlight_off',
-				type: 'confirmation',
-				title: `talent_acquisition.reject_candidate`,
-				message: 'sure_to_reject_this_candidate',
-				actionName: 'reject',
+				modal: this.rejectCandidateModal,
 				isAllowed: this.permissionsService.isAllowedAction(),
 			},
 			{
@@ -306,12 +306,13 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 		});
 	}
 
-	rejectCandidate(): void {
-		this.talentAcquisitionService.rejectCandidate(this.applicantData._id).subscribe(() => {
+	rejectCandidate(reason: string): void {
+		this.talentAcquisitionService.rejectCandidate(this.applicantData._id, reason).subscribe(() => {
 			this.toastService.show('talent_acquisition.candidate_rejected_successfully', {
 				classname: 'bg-success text-light',
 				delay: TOAST_DEFAULT_DELAY,
 			});
+			this.closeModal();
 		});
 	}
 

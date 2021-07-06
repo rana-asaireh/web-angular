@@ -75,7 +75,7 @@
 						type="button"
 						classes="btn-outline-primary"
 						[label]="'talent_acquisition.move_to_stage' | translate: { stage: unsuccessfulStage.name }"
-						(clicked)="moveToUnsuccessful()"
+						(clicked)="openMoveTOUnsuccessfulModal()"
 						*ngIf="
 							unsuccessfulStage &&
 							isCurrentUseAJobPostRecruiter() &&
@@ -88,3 +88,11 @@
 		</div>
 	</div>
 </div>
+
+<ng-template #unsuccessfulModal>
+	<hyr-reason-input-modal
+		[config]="unsuccessfulModalConfigInput"
+		(confirm)="moveToUnsuccessful($event)"
+		(closeModal)="closeModal()"
+	></hyr-reason-input-modal>
+</ng-template>
