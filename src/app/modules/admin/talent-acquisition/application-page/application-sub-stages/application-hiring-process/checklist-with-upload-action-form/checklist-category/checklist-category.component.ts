@@ -48,10 +48,11 @@ export class ChecklistCategoryComponent implements OnChanges, OnInit {
 		const matchedProjectLocation = item?.project_locations?.find(
 			(nationality: any) => nationality._id === this.jobPost?.extra_details?.job_country?._id,
 		);
-		// if exclude and not matched or not exclude and matched then go a head
+		// if exclude and not matched or not exclude and matched then go a head or no locations selected at all
 		if (
 			(item.exclude_project_locations && !matchedProjectLocation) ||
-			(!item.exclude_project_locations && !!matchedProjectLocation)
+			(!item.exclude_project_locations && !!matchedProjectLocation) ||
+			!item?.project_locations?.length
 		) {
 			// return true if the current user role is listed in the "incharge" roles
 			// if super admin, can do anything, if recruiter, need to see it to approve/reject

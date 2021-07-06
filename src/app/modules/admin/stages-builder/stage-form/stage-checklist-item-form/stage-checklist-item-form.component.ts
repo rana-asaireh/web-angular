@@ -368,7 +368,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 		return inCharge;
 	}
 
-	countriesChanged($event: any, inputKey: string, selectedArrayField: string): void {
+	countriesChanged($event: any, inputKey: string, selectedArrayField: string, excludeCheckbox: string): void {
 		$event.id.forEach((id: string) => {
 			const addedProjectLocation = this[inputKey].options?.find((option: any) => {
 				return option.key === id;
@@ -378,10 +378,22 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			}
 		});
 		this.syncSelectedCountries($event.id, selectedArrayField);
+		console.log(excludeCheckbox);
+		/* if (!$event.id?.length && this.form) {
+			this.form.controls[this[excludeCheckbox].key]?.setValue(false);
+			this.form.controls[this[excludeCheckbox].key]?.disable();
+		} else if (this.form) {
+			this.form.controls[this[excludeCheckbox].key]?.enable();
+		} */
 	}
 
-	selectedCountryCleared(field: string): void {
+	selectedCountryCleared(field: string, excludeCheckbox: string): void {
 		this[field] = [];
+		console.log(excludeCheckbox);
+		/* if (this.form) {
+			this.form.controls[this[excludeCheckbox].key]?.setValue(false);
+			this.form.controls[this[excludeCheckbox].key]?.disable();
+		} */
 	}
 
 	syncSelectedCountries(countriesIds: string[], field: string): void {

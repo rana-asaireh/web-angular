@@ -58,13 +58,15 @@ export class ChecklistActionService {
 				(nationality: any) => nationality._id === userNationality,
 			);
 			const matchedCountryOfResidence = checkListItem?.countries_of_residence?.find(
-				(countryOfResidence: any) => countryOfResidence._id === userNationality,
+				(countryOfResidence: any) => countryOfResidence._id === (user as any)?.current_country_of_residence,
 			);
 			return (
 				((checkListItem.exclude_candidate_nationalities && !matchedNationality) ||
-					(!checkListItem.exclude_candidate_nationalities && !!matchedNationality)) &&
+					(!checkListItem.exclude_candidate_nationalities && !!matchedNationality) ||
+					!checkListItem?.candidate_nationalities?.length) &&
 				((checkListItem.exclude_countries_of_residence && !matchedCountryOfResidence) ||
-					(!checkListItem.exclude_countries_of_residence && !!matchedCountryOfResidence))
+					(!checkListItem.exclude_countries_of_residence && !!matchedCountryOfResidence) ||
+					!checkListItem?.countries_of_residence?.length)
 			);
 		}
 		// if no nationality, then show him all items 🤔

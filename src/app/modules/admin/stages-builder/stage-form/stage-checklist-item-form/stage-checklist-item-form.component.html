@@ -13,8 +13,10 @@
 				[input]="projectLocations"
 				[form]="form"
 				(dropDownSearch)="loadCountries({ term: $event.data.term, field: 'projectLocations' }).subscribe()"
-				(dropdownChanged)="countriesChanged($event, 'projectLocations', 'selectedProjectLocations')"
-				(dropdownCleared)="selectedCountryCleared('selectedProjectLocations')"
+				(dropdownChanged)="
+					countriesChanged($event, 'projectLocations', 'selectedProjectLocations', 'excludeProjectLocations')
+				"
+				(dropdownCleared)="selectedCountryCleared('selectedProjectLocations', 'excludeProjectLocations')"
 			></hyr-form-input>
 			<hyr-form-input [input]="excludeProjectLocations" [form]="form"></hyr-form-input>
 		</div>
@@ -25,8 +27,17 @@
 				(dropDownSearch)="
 					loadCountries({ term: $event.data.term, field: 'candidateNationalities' }).subscribe()
 				"
-				(dropdownChanged)="countriesChanged($event, 'candidateNationalities', 'selectedCandidateNationalities')"
-				(dropdownCleared)="selectedCountryCleared('selectedCandidateNationalities')"
+				(dropdownChanged)="
+					countriesChanged(
+						$event,
+						'candidateNationalities',
+						'selectedCandidateNationalities',
+						'excludeCandidateNationalities'
+					)
+				"
+				(dropdownCleared)="
+					selectedCountryCleared('selectedCandidateNationalities', 'excludeCandidateNationalities')
+				"
 			></hyr-form-input>
 			<hyr-form-input [input]="excludeCandidateNationalities" [form]="form"></hyr-form-input>
 		</div>
@@ -35,8 +46,15 @@
 				[input]="countryOfResidence"
 				[form]="form"
 				(dropDownSearch)="loadCountries({ term: $event.data.term, field: 'countryOfResidence' }).subscribe()"
-				(dropdownChanged)="countriesChanged($event, 'countryOfResidence', 'selectedCountryOfResidence')"
-				(dropdownCleared)="selectedCountryCleared('selectedCountryOfResidence')"
+				(dropdownChanged)="
+					countriesChanged(
+						$event,
+						'countryOfResidence',
+						'selectedCountryOfResidence',
+						'excludeCountriesOfResidence'
+					)
+				"
+				(dropdownCleared)="selectedCountryCleared('selectedCountryOfResidence', 'excludeCountriesOfResidence')"
 			></hyr-form-input>
 			<hyr-form-input [input]="excludeCountriesOfResidence" [form]="form"></hyr-form-input>
 		</div>
