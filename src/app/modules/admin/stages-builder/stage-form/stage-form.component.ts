@@ -162,6 +162,9 @@ export class StageFormComponent implements OnInit {
 								return { key: countryOfResidence._id, value: countryOfResidence.job_seeker };
 							}),
 							document: item.document,
+							exclude_project_locations: item.exclude_project_locations,
+							exclude_candidate_nationalities: item.exclude_candidate_nationalities,
+							exclude_countries_of_residence: item.exclude_countries_of_residence,
 							two_way_upload: item.two_way_upload,
 							incharge: item.incharge,
 						};
@@ -187,27 +190,7 @@ export class StageFormComponent implements OnInit {
 					order: 3,
 				},
 				categories: this.categories?.length
-					? this.categories.map(category => {
-							return {
-								name: category.name,
-
-								check_list: category.check_list?.map((checkListItem: any) => {
-									const projectLocations = category.selectedProjectLocations?.map(
-										(projectLocation: any) => projectLocation.key,
-									);
-									const candidateNationalities = category.selectedCandidateNationalities?.map(
-										(nationality: any) => nationality.key,
-									);
-									return {
-										...checkListItem,
-										project_locations: projectLocations?.length ? projectLocations : undefined,
-										candidate_nationalities: candidateNationalities?.length
-											? candidateNationalities
-											: undefined,
-									};
-								}),
-							};
-					  })
+					? this.categories.map((category: any) => this.getCategoryPayload(category))
 					: undefined,
 			};
 			this.creatingNewStage = true;
@@ -352,7 +335,10 @@ export class StageFormComponent implements OnInit {
 	getCategoryPayload(category: any): any {
 		return {
 			name: category.name,
-			check_list: category.check_list && category.check_list.length ? category.check_list : undefined,
+			check_list:
+				category.check_list && category.check_list.length
+					? category.check_list.map((checkList: any) => this.getCheckListItemPayload(checkList))
+					: undefined,
 		};
 	}
 
