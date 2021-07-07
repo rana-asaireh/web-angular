@@ -1,6 +1,6 @@
 <div class="d-flex align-items-center flex-wrap mb-2" *ngIf="application && sharedItem">
 	<span class="mr-1">{{ 'talent_acquisition.hiring_manager' | translate }}</span>
-	<span class="font-weight-bold mr-1"> ({{ hiringMgrName }}) </span>
+	<span class="font-weight-bold mr-1"> ({{ hiringManagerName }}) </span>
 	<span class="mr-1" *ngIf="sharedItem.accepted">{{ 'talent_acquisition.accepted_profile' | translate }}</span>
 	<span class="mr-1" *ngIf="!sharedItem.accepted">{{ 'talent_acquisition.rejected_profile' | translate }}</span>
 	<a [routerLink]="['/admin/talent-acquisition/application-details/' + application._id]" class="text-primary mr-1">

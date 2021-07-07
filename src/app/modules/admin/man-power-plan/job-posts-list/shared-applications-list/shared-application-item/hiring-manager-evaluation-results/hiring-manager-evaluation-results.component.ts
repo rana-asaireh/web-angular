@@ -11,7 +11,7 @@ import { InterviewGETModel } from '@shared/models/interview.model';
 export class HiringManagerEvaluationResultsComponent implements OnInit {
 	@Input() activeInterview!: InterviewGETModel;
 	@Input() evaluationResults: EvaluationResult[] = [];
-	allEvaluationResults: any[] = [];
+	allEvaluationResults: EvaluationResult[] = [];
 	averageScore = 0;
 
 	constructor(public modal: NgbActiveModal) {}
@@ -21,7 +21,9 @@ export class HiringManagerEvaluationResultsComponent implements OnInit {
 			this.allEvaluationResults.push(evaluationResult);
 			this.averageScore += evaluationResult.score;
 		});
-		this.averageScore = this.averageScore / this.evaluationResults.length;
+		if (this.evaluationResults.length) {
+			this.averageScore = this.averageScore / this.evaluationResults.length;
+		}
 		this.activeInterview.interviewers.forEach(interviewer => {
 			if (!this.evaluationResults.find(evaluationResult => evaluationResult.by._id === interviewer._id)) {
 				// add the interviewers that didn't submit any evaluation yet
@@ -31,7 +33,7 @@ export class HiringManagerEvaluationResultsComponent implements OnInit {
 						middle_name: interviewer.middle_name,
 						last_name: interviewer.last_name,
 					},
-				});
+				} as any);
 			}
 		});
 	}

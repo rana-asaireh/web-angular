@@ -11,12 +11,12 @@ export class SharedApplicationItemStatusComponent implements OnInit {
 	@Input() application!: Applicant;
 	@Input() sharedItem: any;
 	@Input() currentLang = '';
-	hiringMgrName = '';
+	hiringManagerName = '';
 
 	constructor() {}
 
 	ngOnInit(): void {
-		this.hiringMgrName = this.getHiringManagerName(this.sharedItem.by);
+		this.hiringManagerName = this.getHiringManagerName(this.sharedItem.by);
 	}
 
 	getHiringManagerName(hiringMgrId: string): string {

@@ -38,7 +38,7 @@ export class SharedActionComponent implements OnInit, OnChanges {
 	};
 	activeInterview: InterviewGETModel | undefined;
 	evaluationResults: EvaluationResult[] = [];
-	shared: any[] = [];
+	sharedWithHiringManager: any[] = [];
 	currentLang = '';
 
 	constructor(
@@ -64,7 +64,7 @@ export class SharedActionComponent implements OnInit, OnChanges {
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.application.currentValue) {
-			this.shared = this.application.shared.filter(
+			this.sharedWithHiringManager = this.application.shared.filter(
 				sharedItem => sharedItem.stage === this.application?.current_stage.stage._id,
 			);
 		}
