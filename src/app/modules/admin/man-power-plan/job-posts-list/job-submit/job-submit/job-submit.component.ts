@@ -115,6 +115,10 @@ export class JobSubmitComponent implements OnInit {
 				const levelsApprovers: UnitApprover[] = [];
 				const hiringManagers: any[] = [];
 				orgStructure.levels.forEach(level => {
+					const levelHiringManagersControlName = this.jobPostSubmitService.getLevelControlName(
+						'orgStructureLevelHiringManagers',
+						level,
+					);
 					const levelApproversControlName = this.jobPostSubmitService.getLevelControlName(
 						'orgStructureLevelApprovers',
 						level,
@@ -140,11 +144,11 @@ export class JobSubmitComponent implements OnInit {
 						}
 						if (
 							formData.orgStructureLevelHiringManagers &&
-							formData.orgStructureLevelHiringManagers[levelApproversControlName] &&
+							formData.orgStructureLevelHiringManagers[levelHiringManagersControlName] &&
 							this.jobPostSubmitService.canEditHiringManagers
 						) {
 							hiringManagers.push({
-								admins: formData.orgStructureLevelHiringManagers[levelApproversControlName],
+								admins: formData.orgStructureLevelHiringManagers[levelHiringManagersControlName],
 								unit_id: levelSelectedUnitId,
 							});
 						} else {
