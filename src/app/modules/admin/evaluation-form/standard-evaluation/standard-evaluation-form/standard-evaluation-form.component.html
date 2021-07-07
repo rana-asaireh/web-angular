@@ -15,6 +15,7 @@
 							[category]="category"
 							[form]="categoryFormGroups[i]"
 							[isPreview]="isPreview"
+							(categoryScoreChanged)="categoryScoreChanged($event)"
 						>
 						</hyr-standard-evaluation-form-category>
 					</div>
