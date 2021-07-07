@@ -55,7 +55,8 @@
 		"position": "Position",
 		"project": "Project",
 		"no_statistics_available": "No Statistics Available",
-		"top_keyword_searches_run": "Top Keyword Searches Run"
+		"top_keyword_searches_run": "Top Keyword Searches Run",
+		"dashboard": "Dashboard"
 	},
 	"signup": {
 		"first_name": "First Name",
@@ -557,7 +558,11 @@
 			"category_item_deleted_successfully": "Category item deleted successfully",
 			"in_charge_required": "In charge required",
 			"update": "Update",
-			"is_two_way_upload": "Is two way upload"
+			"is_two_way_upload": "Is two way upload",
+			"exclude_project_locations": "Exclude project locations",
+			"exclude_candidate_nationalities": "Exclude candidate nationalities",
+			"exclude_countries_of_residence": "Exclude countries of residence",
+			"country_of_residence": "Country Of Residence"
 		},
 		"dictionary": {
 			"create_new": "Create New",
@@ -893,7 +898,7 @@
 		"hiring_managers": "Hiring Managers",
 		"approvers": "Approvers",
 		"recruiters": "Recruiters",
-        "no_budgeted_vacancies_found": "No Budgeted Vacancies Found",
+		"no_budgeted_vacancies_found": "No Budgeted Vacancies Found",
 		"salary_scale_levels": "Salary Scale Levels",
 		"created_successfully": "Created Successfully",
 		"number_of_vacancies": "Number Of Vacancies",
