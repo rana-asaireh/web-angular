@@ -136,7 +136,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		if (formValue && score) {
 			modal.componentInstance.formValue = formValue;
 			modal.componentInstance.disableForm = true;
-			modal.componentInstance.totalScore = score;
+			modal.componentInstance.totalScore = score / 20.0; // convert the score to out of 5
 		}
 		modal.result
 			.then(

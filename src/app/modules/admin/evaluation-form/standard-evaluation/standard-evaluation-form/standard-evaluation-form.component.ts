@@ -108,5 +108,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
 		this.evaluationInformation.forEach(evaluationInformationItem => {
 			this.totalScore += evaluationInformationItem.score;
 		});
+		// the calculated score is out of 100, convert it to out of 5
+		this.totalScore = this.totalScore / 20.0;
 	}
 }

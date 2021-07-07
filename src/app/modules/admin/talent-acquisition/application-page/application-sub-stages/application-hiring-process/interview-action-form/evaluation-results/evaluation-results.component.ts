@@ -49,6 +49,6 @@ export class EvaluationResultsComponent implements OnInit {
 		modal.componentInstance.isPreview = false;
 		modal.componentInstance.formValue = formValue;
 		modal.componentInstance.disableForm = true;
-		modal.componentInstance.totalScore = evaluationResult.score;
+		modal.componentInstance.totalScore = evaluationResult.score / 20.0; // convert the score to out of 5
 	}
 }

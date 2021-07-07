@@ -88,7 +88,7 @@
 				</div>
 				<div class="d-flex">
 					<div class="col-lg-4">{{ 'talent_acquisition.score' | translate }}:</div>
-					<span>{{ currentEvaluation.score }}</span>
+					<span> {{ currentEvaluation.score / 20 | number: '1.2-2' }}/5 </span>
 				</div>
 				<div class="d-flex">
 					<div class="col-lg-4">{{ 'talent_acquisition.date_shared' | translate }}:</div>
