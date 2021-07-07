@@ -12,3 +12,9 @@
 		<span class="fs-14 opacity-4">{{ 'agency.years_of_experience' | translate }}</span>
 	</div>
 </div>
+<hyr-arrow-stepper
+	[steps]="stages"
+	size="sm"
+	[activatePrevious]="true"
+	[activeStepIndex]="getActiveStageIndex()"
+></hyr-arrow-stepper>

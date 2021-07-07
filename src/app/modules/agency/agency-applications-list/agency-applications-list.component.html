@@ -47,6 +47,7 @@
 				<hyr-agency-applications-list-item
 					[applicant]="applicant"
 					[isSharedApplication]="!jobInfo"
+					[stages]="stages"
 					*ngFor="let applicant of applicationList.docs"
 				></hyr-agency-applications-list-item>
 			</div>
