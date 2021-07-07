@@ -382,3 +382,8 @@ export const IN_CHARGE = {
 	CANDIDATE: 'Candidate',
 };
 export const SUPPRESS_ERRORS_FLAG = 'suppressErrors';
+
+export const STAGE_ORDER = {
+	UNSUCCESSFUL: 1000,
+	JUNK: 2000,
+};
