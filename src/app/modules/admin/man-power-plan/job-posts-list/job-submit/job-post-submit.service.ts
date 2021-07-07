@@ -41,10 +41,10 @@ export class JobPostSubmitService {
 					title: formData.title,
 					org_structure: formData.orgStructure,
 					recruiters: formData.recruiters || [],
-					approvers: levelsApprovers,
+					approvers: levelsApprovers?.length ? levelsApprovers : undefined,
 					budgeted: !!formData.budgeted,
 					number_of_vacancies: formData.numberOfVacancies,
-					hiring_managers: hiringManagers,
+					hiring_managers: hiringManagers?.length ? hiringManagers : undefined,
 				},
 			};
 		}
@@ -54,10 +54,10 @@ export class JobPostSubmitService {
 				title: formData.title,
 				org_structure: formData.orgStructure,
 				recruiters: formData.recruiters || [],
-				approvers: levelsApprovers,
+				approvers: levelsApprovers?.length ? levelsApprovers : undefined,
 				budgeted: !!formData.budgeted,
 				number_of_vacancies: formData.numberOfVacancies,
-				hiring_managers: hiringManagers,
+				hiring_managers: hiringManagers?.length ? hiringManagers : undefined,
 			},
 			extra_details: {
 				job_type: formData.jobType,
