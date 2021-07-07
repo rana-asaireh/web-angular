@@ -313,10 +313,10 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	}
 
 	resetFormData(): void {
-        this.params = []
-        this.filtersForm.reset();
-        this.pagination.page = 1;
-        this.loadPosts();
+		this.params = [];
+		this.filtersForm.reset();
+		this.pagination.page = 1;
+		this.loadPosts();
 	}
 
 	jobRequisitionTypeChange(event: any): void {
