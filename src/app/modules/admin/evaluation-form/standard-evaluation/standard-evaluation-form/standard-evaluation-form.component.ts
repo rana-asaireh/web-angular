@@ -19,6 +19,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
 	@Input() isPreview = true;
 	@Input() formValue: any;
 	@Input() disableForm = false;
+	@Input() totalScore = 0;
 	categoryFormGroups: FormGroup[] = [];
 	generalComments: InputBase<string> = new TextArea({
 		key: 'general_comments',
@@ -27,7 +28,6 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
 			rows: 7,
 		},
 	});
-	totalScore = 0;
 	evaluationInformation: { categoryId: string; score: number }[] = [];
 
 	constructor(
