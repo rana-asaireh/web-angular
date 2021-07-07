@@ -98,6 +98,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				key: 'reject_applicant',
 				icon: 'highlight_off',
 				modal: this.rejectCandidateModal,
+				title: 'talent_acquisition.reject_candidate',
 				isAllowed: this.permissionsService.isAllowedAction(),
 			},
 			{
