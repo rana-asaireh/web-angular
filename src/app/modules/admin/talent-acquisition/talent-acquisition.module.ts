@@ -56,7 +56,6 @@ import { ActionsListPipe } from './application-page/application-sub-stages/appli
 import { ApplyToJobModalComponent } from './stages/action-modals/apply-to-job-modal/apply-to-job-modal.component';
 import { FoldersDetailsComponent } from './folders/folders-details/folders-details.component';
 import { SharedOfferActionsListComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/shared-offer-actions-list/shared-offer-actions-list.component';
-import { RejectOfferModalComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/shared-offer-actions-list/reject-offer-modal/reject-offer-modal.component';
 import { OffersListHistoryComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/candidate-offer-letters-list/offers-list-history/offers-list-history.component';
 import { EvaluationResultsComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/evaluation-results/evaluation-results.component';
 import { CandidateSearchComponent } from './candidate-search/candidate-search.component';
@@ -65,7 +64,6 @@ import { ChecklistCategoryComponent } from './application-page/application-sub-s
 import { ChecklistModalComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-modal/checklist-modal.component';
 import { AgencyModule } from 'src/app/modules/agency/agency.module';
 import { AnalyticsModule } from '@shared/components/analytics/analytics.module';
-import { ApproveOfferModalComponent } from './application-page/application-sub-stages/application-hiring-process/offer-action-form/shared-offer-actions-list/approve-offer-modal/approve-offer-modal.component';
 
 const declarations = [
 	StagesComponent,
@@ -117,7 +115,6 @@ const declarations = [
 	ApplyToJobModalComponent,
 	FoldersDetailsComponent,
 	SharedOfferActionsListComponent,
-	RejectOfferModalComponent,
 	OffersListHistoryComponent,
 	EvaluationResultsComponent,
 	CandidatesListComponent,
@@ -126,7 +123,6 @@ const declarations = [
 	ChecklistItemComponent,
 	ChecklistCategoryComponent,
 	ChecklistModalComponent,
-	ApproveOfferModalComponent,
 ];
 @NgModule({
 	declarations,

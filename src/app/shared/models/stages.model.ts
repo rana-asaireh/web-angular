@@ -64,17 +64,25 @@ export interface CheckListItem {
 	incharge: string[];
 	_id: string;
 	name: string;
+	project_locations: string[];
+	exclude_project_locations: boolean;
+	candidate_nationalities: string[];
+	exclude_candidate_nationalities: boolean;
+	countries_of_residence: string[];
+	exclude_countries_of_residence: boolean;
 	document: boolean;
 	two_way_upload: boolean;
 	details: any[];
 	deleted?: boolean;
+	// this need for frontend processing
+	selectedProjectLocations?: any;
+	selectedCandidateNationalities?: any;
+	selectedCountryOfResidence?: any;
 }
 
 export interface ActionCategory {
 	_id: string;
 	name: string;
-	project_locations: string[];
-	candidate_nationalities: string[];
 	check_list?: CheckListItem[];
 	stage: string;
 	__v: number;

@@ -3,6 +3,8 @@
 		<hyr-left-side-filter
 			[showSubmitButton]="false"
 			[sections]="filterSections"
+			[formGroup]="filtersForm"
+			(searchReset)="resetFormData()"
 			(formSubmitted)="filterFormSubmitted($event)"
 			(filterChanged)="filterFormSubmitted($event)"
 			(queryChanged)="filterFormSubmitted($event)"
@@ -35,12 +37,12 @@
 			></hyr-button>
 		</div>
 		<div class="w-100">
-			<div
-				*ngIf="jobPostList.docs && jobPostList.docs.length === 0"
-				class="text-headings d-flex justify-content-center opacity-2 m-5"
+			<hyr-no-results-found
+				[noResultsFound]="jobPostList.docs && jobPostList.docs.length === 0"
+				[icon]="{ name: 'work_outline', size: 'fs-40' }"
+				label="man_power_plan.no_budgeted_vacancies_found"
 			>
-				{{ 'man_power_plan.no_results_found' | translate }}
-			</div>
+			</hyr-no-results-found>
 			<div *ngFor="let jobPost of jobPostList.docs">
 				<hyr-job-post-item
 					[jobPost]="jobPost"
