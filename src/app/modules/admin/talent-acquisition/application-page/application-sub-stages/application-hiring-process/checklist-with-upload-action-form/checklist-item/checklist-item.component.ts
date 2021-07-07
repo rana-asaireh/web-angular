@@ -282,10 +282,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				// if job seeker did the last action, agency and admin can see its status
 				((this.currentUserService.getUserType() === USER_TYPES.ADMIN ||
 					this.currentUserService.getUserType() === USER_TYPES.AGENCY) &&
-					whoDidTheLastAction?.type === 'Jobseeker') ||
+					whoDidTheLastAction?.type === USER_TYPES.JOB_SEEKER) ||
 				// if agency did the last action, admin can see it
 				(this.currentUserService.getUserType() === USER_TYPES.ADMIN &&
-					whoDidTheLastAction?.type === 'Agency') ||
+					whoDidTheLastAction?.type === USER_TYPES.AGENCY) ||
 				this.currentUserService.isSuperAdmin())
 		);
 	}

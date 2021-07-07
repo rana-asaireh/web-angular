@@ -2,8 +2,8 @@
 	<label class="mr-4 min-width-100 mb-0" *ngIf="item.document">
 		{{ item.name }}
 	</label>
-	<form *ngIf="formGroup" [formGroup]="formGroup" class="d-flex">
-		<div *ngIf="item.document" class="d-flex">
+	<form *ngIf="formGroup && item.document" [formGroup]="formGroup" class="d-flex">
+		<div class="d-flex">
 			<ng-container *ngIf="isFileUploaded()">
 				<hyr-button
 					label="talent_acquisition.view"
