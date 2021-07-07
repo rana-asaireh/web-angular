@@ -5,8 +5,9 @@
 			<span class="font-weight-bold mr-1" *ngIf="application.by"> ({{ application.by[0] | fullName }}) </span>
 			<span class="mr-1">{{ 'talent_acquisition.has_shared_with_you' | translate }}</span>
 			<a
-				[routerLink]="['/admin/talent-acquisition/application-details/' + application._id]"
+				[routerLink]="['/admin/talent-acquisition/candidate-search/profile/' + application.jobseeker._id]"
 				class="text-primary mr-1"
+				target="blank"
 			>
 				{{ application.jobseeker | fullName }}
 				{{ "'s" | translate }}
@@ -46,7 +47,7 @@
 				type="button"
 				classes="btn-outline-danger mr-3"
 				label="talent_acquisition.reject"
-				(clicked)="rejectProfile()"
+				(clicked)="openAcceptRejectModal(false)"
 			>
 			</hyr-button>
 			<hyr-button
@@ -54,9 +55,17 @@
 				type="button"
 				classes="btn-outline-success mr-3"
 				label="talent_acquisition.accept"
-				(clicked)="acceptProfile()"
+				(clicked)="openAcceptRejectModal(true)"
 			>
 			</hyr-button>
 		</div>
 	</div>
 </div>
+
+<ng-template #reasonModal>
+	<hyr-reason-input-modal
+		[config]="modalConfigInput"
+		(confirm)="modalConfirmed($event)"
+		(closeModal)="closeModal()"
+	></hyr-reason-input-modal>
+</ng-template>

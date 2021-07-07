@@ -41,23 +41,23 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 				values: [
 					{
 						value: EVALUATION_FORM_VALUES.EXCELLENT,
-						label: '5 = ' + this.translateService.instant('settings.evaluation_form.excellent'),
+						label: '100% ' + this.translateService.instant('settings.evaluation_form.excellent'),
 					},
 					{
 						value: EVALUATION_FORM_VALUES.GOOD,
-						label: '4 = ' + this.translateService.instant('settings.evaluation_form.good'),
+						label: '80% ' + this.translateService.instant('settings.evaluation_form.good'),
 					},
 					{
 						value: EVALUATION_FORM_VALUES.MODERATE,
-						label: '3 = ' + this.translateService.instant('settings.evaluation_form.moderate'),
+						label: '60% ' + this.translateService.instant('settings.evaluation_form.moderate'),
 					},
 					{
 						value: EVALUATION_FORM_VALUES.MARGINAL,
-						label: '2 = ' + this.translateService.instant('settings.evaluation_form.marginal'),
+						label: '40% ' + this.translateService.instant('settings.evaluation_form.marginal'),
 					},
 					{
 						value: EVALUATION_FORM_VALUES.POOR,
-						label: '1 = ' + this.translateService.instant('settings.evaluation_form.poor'),
+						label: '20% ' + this.translateService.instant('settings.evaluation_form.poor'),
 					},
 				],
 			},

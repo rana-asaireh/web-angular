@@ -1,7 +1,5 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateService } from '@ngx-translate/core';
-import { ModalComponent } from '@shared/components/modal/modal.component';
 import { FIXED_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Applicant } from '@shared/models/applicant';
 import { JobPostGETModel } from '@shared/models/job-post.model';
@@ -19,6 +17,20 @@ export class SharedActionComponent implements OnInit {
 	@Input() application!: Applicant;
 	@Input() jobPost!: JobPostGETModel;
 	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
+	@ViewChild('reasonModal') reasonModal: any;
+	modalConfigInput = {
+		labels: {
+			modalTitle: '',
+			textAreaLabel: '',
+			confirmButtonLabel: 'talent_acquisition.save',
+			cancelButtonLabel: 'talent_acquisition.cancel',
+		},
+		validation: {
+			required: true,
+			min: 10,
+			max: 255,
+		},
+	};
 
 	constructor(
 		private fullNamePipe: FullNamePipe,
@@ -26,10 +38,10 @@ export class SharedActionComponent implements OnInit {
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
 		private modalService: NgbModal,
-		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {}
+
 	getHiringManagerString(jobPost: JobPostGETModel): string {
 		const arr: string[] = [];
 		jobPost.basic_details.hiring_managers.forEach(hiringManager =>
@@ -48,54 +60,45 @@ export class SharedActionComponent implements OnInit {
 		);
 	}
 
-	acceptProfile(): void {
-		const modalReference = this.modalService.open(ModalComponent, {
-			size: 'lg',
-		});
-		modalReference.componentInstance.header = this.translateService.instant(
-			'talent_acquisition.accept_application_confirmation_popup_header',
-		);
-
-		modalReference.componentInstance.body = this.translateService.instant(
-			'talent_acquisition.accept_application_confirmation_popup_body',
-		);
-
+	openAcceptRejectModal(accept: boolean): void {
+		if (accept) {
+			this.modalConfigInput.labels.modalTitle = 'talent_acquisition.accept_profile';
+			this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.comment';
+		} else {
+			this.modalConfigInput.labels.modalTitle = 'talent_acquisition.reject_profile';
+			this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.reason_for_rejection';
+		}
+		const modalReference = this.modalService.open(this.reasonModal);
 		modalReference.result.then(
-			() => {
-				this.talentAcquisitionService.acceptApplicant(this.application._id).subscribe(() => {
-					this.refreshApplicant.emit({});
-					this.toastService.show('talent_acquisition.candidate_moved_to_shortlist_successfully', {
-						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					});
-				});
-			},
+			() => {},
 			() => {},
 		);
 	}
-	rejectProfile(): void {
-		const modalReference = this.modalService.open(ModalComponent, {
-			size: 'lg',
-		});
-		modalReference.componentInstance.header = this.translateService.instant(
-			'talent_acquisition.reject_application_confirmation_popup_header',
-		);
 
-		modalReference.componentInstance.body = this.translateService.instant(
-			'talent_acquisition.reject_application_confirmation_popup_body',
-		);
+	closeModal(): void {
+		this.modalService.dismissAll();
+	}
 
-		modalReference.result.then(
-			() => {
-				this.talentAcquisitionService.rejectApplicant(this.application._id).subscribe(() => {
-					this.refreshApplicant.emit({});
-					this.toastService.show('talent_acquisition.candidate_moved_to_shortlist_successfully', {
-						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					});
+	modalConfirmed(event: any): void {
+		this.closeModal();
+		if (this.modalConfigInput.labels.modalTitle === 'talent_acquisition.accept_profile' && this.application) {
+			// accept
+			this.talentAcquisitionService.acceptApplicant(this.application._id, event).subscribe(() => {
+				this.refreshApplicant.emit({});
+				this.toastService.show('talent_acquisition.candidate_moved_to_shortlist_successfully', {
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
 				});
-			},
-			() => {},
-		);
+			});
+		} else if (this.application) {
+			// reject
+			this.talentAcquisitionService.rejectApplicant(this.application._id, event).subscribe(() => {
+				this.refreshApplicant.emit({});
+				this.toastService.show('talent_acquisition.candidate_moved_to_shortlist_successfully', {
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+			});
+		}
 	}
 }

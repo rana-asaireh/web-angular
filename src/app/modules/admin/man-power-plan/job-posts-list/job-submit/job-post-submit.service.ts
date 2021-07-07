@@ -122,9 +122,9 @@ export class JobPostSubmitService {
 				approversFormGroup[
 					this.getLevelControlName('orgStructureLevelApprovers', approverUnit?.level as Level)
 				] || [];
-			if (approver.admins[0]?._id) {
-				unitApprovers.push(approver.admins[0]._id);
-			}
+			approver.admins.forEach(admin => {
+				unitApprovers.push(admin._id);
+			});
 			approversFormGroup[
 				this.getLevelControlName('orgStructureLevelApprovers', approverUnit?.level as Level)
 			] = unitApprovers;
