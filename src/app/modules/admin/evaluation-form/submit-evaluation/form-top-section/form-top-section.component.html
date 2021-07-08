@@ -9,8 +9,12 @@
 		<label class="gray-text-600 font-weight-bold mt-3 mb-3 mt-md-0 mb-md-1">{{
 			'settings.evaluation_form.marking_criteria' | translate
 		}}</label>
-		<div class="row gray-text-600 font-weight-bold">
-			<div class="col-md-6 col-lg-5 col-xl-3 fs-14 mb-2 mb-xl-0" *ngFor="let weight of weights">
+		<div class="d-flex flex-sm-wrap flex-md-wrap flex-lg-nowrap flex-xl-nowrap gray-text-600 font-weight-bold">
+			<div
+				class="flex-grow-1 fs-14 mb-2 mb-xl-0"
+				[ngClass]="{ 'mr-1': !last }"
+				*ngFor="let weight of weights; let last = last"
+			>
 				<hyr-form-input [input]="weight" [form]="weightsGroup"></hyr-form-input>
 			</div>
 		</div>
