@@ -1397,7 +1397,13 @@
 		"accept_profile": "Accept Profile",
 		"reject_profile": "Reject Profile",
 		"comment": "Comment",
-		"reason_for_rejection": "Reason for Rejection"
+		"reason_for_rejection":"Reason for Rejection",
+		"view_evaluation_results": "View Evaluation Results",
+		"interview_results": "Interview Results",
+		"applicant": "Applicant",
+		"evaluator": "Evaluator",
+		"average_score": "Average Score",
+		"reason_with_question_mark": "Reason?"
 	},
 	"candidate_search": {
 		"all_candidates": "All candidates",

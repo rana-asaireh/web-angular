@@ -1,0 +1,40 @@
+import { Component, Input, OnInit } from '@angular/core';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { EvaluationResult } from '@shared/models/evaluation-results.model';
+import { InterviewGETModel } from '@shared/models/interview.model';
+
+@Component({
+	selector: 'hyr-hiring-manager-evaluation-results',
+	templateUrl: './hiring-manager-evaluation-results.component.html',
+	styleUrls: ['./hiring-manager-evaluation-results.component.scss'],
+})
+export class HiringManagerEvaluationResultsComponent implements OnInit {
+	@Input() activeInterview!: InterviewGETModel;
+	@Input() evaluationResults: EvaluationResult[] = [];
+	allEvaluationResults: EvaluationResult[] = [];
+	averageScore = 0;
+
+	constructor(public modal: NgbActiveModal) {}
+
+	ngOnInit(): void {
+		this.evaluationResults.forEach(evaluationResult => {
+			this.allEvaluationResults.push(evaluationResult);
+			this.averageScore += evaluationResult.score;
+		});
+		if (this.evaluationResults.length) {
+			this.averageScore = this.averageScore / this.evaluationResults.length;
+		}
+		this.activeInterview.interviewers.forEach(interviewer => {
+			if (!this.evaluationResults.find(evaluationResult => evaluationResult.by._id === interviewer._id)) {
+				// add the interviewers that didn't submit any evaluation yet
+				this.allEvaluationResults.push({
+					by: {
+						first_name: interviewer.first_name,
+						middle_name: interviewer.middle_name,
+						last_name: interviewer.last_name,
+					},
+				} as any);
+			}
+		});
+	}
+}

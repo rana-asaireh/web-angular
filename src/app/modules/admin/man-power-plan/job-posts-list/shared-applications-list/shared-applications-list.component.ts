@@ -20,28 +20,24 @@ export class SharedApplicationsListComponent implements OnInit {
 	constructor(private talentAcquisitionService: TalentAcquisitionService) {}
 
 	ngOnInit(): void {
-		this.loadSharedApplications();
+		this.loadSharedApplications(1);
 	}
 
 	filterFormSubmitted(formGroupValue: any): void {
 		this.filterChanged.emit(formGroupValue);
 	}
 
-	loadSharedApplications(): void {
-		this.talentAcquisitionService
-			.getSharedApplications({
-				page: this.pagination.page,
-			})
-			.subscribe(response => {
-				this.sharedApplicationsList = response;
-				this.setPagination(response.page, response.totalDocs, response.limit);
-			});
+	loadSharedApplications(page: number): void {
+		this.talentAcquisitionService.getSharedApplications({ page }).subscribe(response => {
+			this.sharedApplicationsList = response;
+			this.setPagination(response.page, response.totalDocs, response.limit);
+		});
 	}
 
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
 		scrollTo();
-		this.loadSharedApplications();
+		this.loadSharedApplications(this.pagination.page);
 	}
 
 	setPagination(page: number, collectionSize: number, pageSize: number): void {
