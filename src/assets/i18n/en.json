@@ -479,7 +479,8 @@
             "monthly": "Monthly",
             "yearly": "Yearly",
             "salary_benefits": "Salary Benefits",
-            "show_yearly_benefits": "Show Yearly Benefits"
+            "show_yearly_benefits": "Show Yearly Benefits",
+            "no_units_found": "No Units Found"
 		},
 		"email_templates": {
 			"email_templates": "Email Templates",

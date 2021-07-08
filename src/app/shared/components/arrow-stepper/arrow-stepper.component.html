@@ -5,8 +5,11 @@
 		[ngClass]="[
 			size,
 			step.name ? '' : 'd-none',
-			activatePrevious && i <= activeStepIndex ? 'bg-primary text-white' : ''
+			activatePrevious && i <= activeStepIndex ? 'bg-primary text-white' : '',
+			clickable ? 'cursor-pointer' : '',
+			clickable && highlightedStep === i ? 'bg-primary text-white' : ''
 		]"
+		(click)="clickable ? setActiveStep(step, i) : ''"
 	>
 		<div class="d-flex flex-column align-items-start justify-content-center h-100 py-2 pl-5">
 			<span [ngClass]="[size === 'lg' ? 'fs-13' : 'fs-12']" *ngIf="subTitle">

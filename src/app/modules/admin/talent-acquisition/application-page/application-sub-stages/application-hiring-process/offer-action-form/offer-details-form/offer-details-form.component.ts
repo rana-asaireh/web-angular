@@ -426,7 +426,7 @@ export class OfferDetailsFormComponent implements OnInit {
 				.split('${Date}')
 				.join(yearMonthDay(generateDateObject(this.jobPost.extra_details.joining_date)))
 				.split('${Logo}')
-				.join(`<img src="${this.logoFullPath}" alt="company logo"/>`)
+				.join(`<img src="${this.logoFullPath}"/>`)
 				.split('${Monthly_Salary}')
 				.join(this.formGroup.controls.salaryToBeOffer.value + ' ' + this.defaultCurrency)
 				.split('${Yearly_Salary}')
