@@ -102,7 +102,7 @@ export class MyJobOfferStageComponent implements OnInit {
 	openAcceptRejectModal(accept: boolean): void {
 		if (accept) {
 			this.modalConfigInput.labels.modalTitle = 'talent_acquisition.approve_offer';
-			this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.approve_reason';
+			this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.approve_comment';
 			this.modalConfigInput.labels.confirmButtonLabel = 'talent_acquisition.approve';
 		} else {
 			this.modalConfigInput.labels.modalTitle = 'talent_acquisition.reject_offer';

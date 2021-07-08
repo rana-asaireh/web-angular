@@ -1329,7 +1329,7 @@
 		"has_shared": "has shared",
 		"with_you": "with you",
 		"reject_reason": "Reject Reason",
-		"approve_reason": "Approve Reason",
+		"approve_comment": "Approve Comment",
 		"approve_offer": "Approve Offer",
 		"offer_shared_with_approver": "Offer Shared with approver",
 		"at_stage": "At stage",
