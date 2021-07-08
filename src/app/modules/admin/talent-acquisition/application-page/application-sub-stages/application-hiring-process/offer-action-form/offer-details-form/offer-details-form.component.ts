@@ -439,7 +439,6 @@ export class OfferDetailsFormComponent implements OnInit {
 	}
 
 	generateTemplate(): any {
-		console.log(this.benefitsEditor.nativeElement.innerHTML);
 		return `
                     <!doctype html>
                     <html lang="en">
@@ -518,7 +517,7 @@ export class OfferDetailsFormComponent implements OnInit {
                         <div class="offer-container">
                             ${this.editorContent.replace(
 								'${Benefits}',
-								this.noBenefits ? this.benefitsEditor.nativeElement.innerHTML : '',
+								!this.noBenefits ? this.benefitsEditor.nativeElement.innerHTML : '',
 							)}
                         </div>
                     </body>
