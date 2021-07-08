@@ -31,6 +31,7 @@ export class ThemeFormComponent implements OnInit, OnChanges {
 		config: {
 			hideTopLabel: true,
 			accept: 'image/*',
+			showPreviewContainer: true,
 		},
 		validation: { required: true },
 	});

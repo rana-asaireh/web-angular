@@ -3,7 +3,7 @@
 		<hyr-shared-application-item
 			[application]="sharedApplication"
 			*ngFor="let sharedApplication of sharedApplicationsList.docs"
-			(applicationUpdated)="loadSharedApplications()"
+			(applicationUpdated)="loadSharedApplications(1)"
 		></hyr-shared-application-item>
 	</div>
 	<hyr-pagination

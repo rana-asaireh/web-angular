@@ -1,7 +1,7 @@
 <div *ngIf="header" class="modal-header border-0">
 	<h5 class="modal-title m-auto text-nowrap" id="modal-title">{{ header }}</h5>
 </div>
-<div class="modal-body text-center px-3 py-5 font-weight-bold" [innerHTML]="body"></div>
+<div class="modal-body text-center px-3 py-5 font-weight-bold" [innerHTML]="body | safeHtml"></div>
 
 <div class="modal-footer justify-content-center border-0 py-3">
 	<button type="button" class="btn btn-outline-primary px-2" (click)="modal.dismiss(false)">

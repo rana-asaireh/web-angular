@@ -62,6 +62,7 @@ import { NoResultsFoundComponent } from './components/no-results-found/no-result
 import { SocialButtonsComponent } from './components/social-buttons/social-buttons.component';
 import { TrailingZerosPipe } from './pipes/trailing-zeros.pipe';
 import { ReasonInputModalComponent } from './components/reason-input-modal/reason-input-modal.component';
+import { SafeHtmlPipe } from './pipes/safe-html.pipe';
 
 const components = [
 	TextBoxComponent,
@@ -114,7 +115,7 @@ const components = [
 ];
 
 @NgModule({
-	declarations: [components],
+	declarations: [components, SafeHtmlPipe],
 	imports: [
 		CommonModule,
 		FormsModule,
@@ -131,6 +132,6 @@ const components = [
 		IntlTelInputNgModule.forRoot(),
 	],
 	providers: [NgbActiveModal, NgbAlert, FullNamePipe, ReverseArrayPipe],
-	exports: [...components, TranslateModule],
+	exports: [...components, TranslateModule, SafeHtmlPipe],
 })
 export class SharedModule {}
