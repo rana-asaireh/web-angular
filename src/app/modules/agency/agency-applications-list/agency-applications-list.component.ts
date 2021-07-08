@@ -5,7 +5,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
-import { DROPDOWN_VALUES_SECTION_TYPES, getPaginationInitials, STAGE_FIXED_NAMES } from '@shared/constants';
+import { DROPDOWN_VALUES_SECTION_TYPES, getPaginationInitials } from '@shared/constants';
 import { Applicants } from '@shared/models/applicant';
 import { List } from '@shared/models/dropdown-values.model';
 import {
@@ -14,13 +14,11 @@ import {
 	FilterAccordionSectionChild,
 } from '@shared/models/filterAccordionSection.model';
 import { Pagination } from '@shared/models/pagination.model';
-import { Stage } from '@shared/models/stages.model';
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { combineLatest, Observable } from 'rxjs';
 import { CountriesAndCitiesService } from '../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { ExperienceLevelsService } from '../../admin/dropdown-values/experience-levels/experience-levels.service';
 import { GendersService } from '../../admin/dropdown-values/genders/genders.service';
-import { TalentAcquisitionService } from '../../admin/talent-acquisition/services/talent-acquisition.service';
 import { AgencyService } from '../services/agency.service';
 
 @Component({
@@ -34,7 +32,6 @@ export class AgencyApplicationsListComponent implements OnInit {
 	filterSections: FilterAccordionSection[] = [];
 	pagination: Pagination = getPaginationInitials();
 	filterParams: { name: string; value: string }[] = [];
-	stages: Stage[] = [];
 
 	constructor(
 		private location: Location,
@@ -44,13 +41,11 @@ export class AgencyApplicationsListComponent implements OnInit {
 		private gendersService: GendersService,
 		private agencyService: AgencyService,
 		private router: Router,
-		private talentAcquisitionService: TalentAcquisitionService,
 	) {}
 
 	ngOnInit(): void {
 		this.fillFilterSections();
 		this.loadApplicationList(1, []);
-		this.loadStages();
 	}
 
 	loadApplicationList(page: number, params: { name: string; value: string }[]): void {
@@ -285,14 +280,5 @@ export class AgencyApplicationsListComponent implements OnInit {
 
 	redirectToJobDetails(): void {
 		this.router.navigate(['agency/job-details/' + this.jobInfo?.jobId]);
-	}
-
-	loadStages(): void {
-		this.talentAcquisitionService.getStagesList('', false).subscribe(data => {
-			data.splice(data.length - 1, 1); // hide junk
-			this.stages = data.filter(stage => {
-				return stage.fixed_name !== STAGE_FIXED_NAMES.JUNK;
-			});
-		});
 	}
 }

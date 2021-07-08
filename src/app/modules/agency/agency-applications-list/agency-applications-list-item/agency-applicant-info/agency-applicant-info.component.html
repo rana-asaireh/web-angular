@@ -33,5 +33,9 @@
 		<span class="fs-13 primary-radius text-primary text-capitalize">
 			{{ 'talent_acquisition.reference_id' | translate }}: {{ applicant.jobseeker?.job_seeker_sequential_id }}
 		</span>
+		<span class="fs-13">
+			{{ 'talent_acquisition.current_stage' | translate }}:
+			<span class="text-primary font-weight-bold">{{ currentStageName }}</span>
+		</span>
 	</div>
 </div>

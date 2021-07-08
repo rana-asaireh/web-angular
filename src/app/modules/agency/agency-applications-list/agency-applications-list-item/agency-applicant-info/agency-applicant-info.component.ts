@@ -11,6 +11,7 @@ import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants';
 })
 export class AgencyApplicantInfoComponent implements OnInit {
 	@Input() applicant!: Applicant;
+	@Input() currentStageName = '';
 	profileImage: any;
 	DEFAULT_USER_LOGO_CLASS = DEFAULT_USER_LOGO_CLASS;
 
