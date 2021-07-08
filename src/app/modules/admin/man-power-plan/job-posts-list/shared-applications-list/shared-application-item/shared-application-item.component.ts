@@ -61,19 +61,22 @@ export class SharedApplicationItemComponent implements OnInit {
 				this.loadEvaluationResults(this.activeInterview._id);
 			}
 		});
+		this.getSharedWithHiringManagerArray();
+		this.currentLang = this.translateService.currentLang || this.translateService.defaultLang;
+	}
+
+	getSharedWithHiringManagerArray(): void {
 		if (this.application) {
 			// get the items that are in the current stage
 			this.shared = this.application.shared.filter(sharedItem => {
 				return sharedItem.stage === this.application?.current_stage.stage;
 			});
-			if (this.shared.length) {
-				this.adminWhoShared = this.getHiringManagerName(this.shared[0].by);
-			} else {
+			if (!this.shared.length) {
 				// if no items found, get them all and show only the items at odd indices
 				this.shared = this.application.shared;
 			}
+			this.adminWhoShared = this.getHiringManagerName(this.shared[0].by);
 		}
-		this.currentLang = this.translateService.currentLang || this.translateService.defaultLang;
 	}
 
 	getHiringManagerName(hiringMgrId: string): string {
