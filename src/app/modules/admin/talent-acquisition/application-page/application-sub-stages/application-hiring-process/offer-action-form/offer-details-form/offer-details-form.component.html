@@ -70,12 +70,28 @@
 						></hyr-form-input>
 					</div>
 				</div>
+				<div class="d-flex mt-3 ml-n2">
+					<hyr-form-input
+						[input]="showYearlyBenefits"
+						[form]="formGroup"
+						(checkboxUpdated)="toggleYearlyBenefits()"
+					></hyr-form-input>
+				</div>
+				<hyr-button
+					label="talent_acquisition.preview"
+					class="w-100"
+					classes="btn-outline-primary mt-3 px-3 w-100"
+					type="button"
+					[disabled]="isGenerateNewOfferDisabled"
+					(clicked)="previewOffer()"
+				>
+				</hyr-button>
 				<hyr-button
 					[label]="
 						isGenerateNewOfferDisabled ? 'talent_acquisition.generating' : 'talent_acquisition.generate'
 					"
 					classes="btn-primary mt-3 px-3 w-100"
-					[disabled]="!editorContent || formGroup.invalid || isGenerateNewOfferDisabled"
+					[disabled]="isGenerateNewOfferDisabled"
 				>
 				</hyr-button>
 			</div>
@@ -87,7 +103,9 @@
 			<h4 class="text-center my-5 mx-2 fs-20">{{ 'talent_acquisition.offer_letter' | translate }}</h4>
 			<div class="mb-3 mx-4 height-md d-flex flex-column h-100">
 				<hyr-editor (changed)="editorInputChanged($event)" [editorData]="editorContent"></hyr-editor>
-
+				<label class="text-danger fs-13 my-2" *ngIf="!editorContent && submitted">
+					{{ 'validation.is_required' | translate }}
+				</label>
 				<h6 class="my-3">
 					{{ 'settings.offer_settings.benefits_list' | translate }}
 				</h6>

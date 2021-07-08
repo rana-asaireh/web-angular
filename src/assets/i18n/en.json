@@ -475,7 +475,11 @@
 			"benefit_updated_successfully": "Benefit updated successfully",
 			"at_least_one_unit_should_be_selected": "At least one unit should be selected",
 			"deleted": "Deleted",
-			"no_matched_benefits_found": "No Matched Benefits Found"
+            "no_matched_benefits_found": "No Matched Benefits Found",
+            "monthly": "Monthly",
+            "yearly": "Yearly",
+            "salary_benefits": "Salary Benefits",
+            "show_yearly_benefits": "Show Yearly Benefits"
 		},
 		"email_templates": {
 			"email_templates": "Email Templates",
@@ -1291,7 +1295,8 @@
 		"internal_benchmark": "Internal Benchmark",
 		"salary_structure": "Salary Structure",
 		"generate": "Generate",
-		"generating": "Generating...",
+        "generating": "Generating...",
+        "preview": "Preview",
 		"submit_for_approvers": "Submit for Approvers",
 		"generate_new_offer_letter": "Generate New Offer",
 		"reason": "Reason",
