@@ -9,12 +9,15 @@ import { Applicant } from '@shared/models/applicant';
 })
 export class AgencyApplicationsListItemComponent implements OnInit {
 	@Input() applicant!: Applicant;
+	@Input() isSharedApplication = false;
 
 	constructor(private router: Router) {}
 
 	ngOnInit(): void {}
 
 	moveToApplication(): void {
-		this.router.navigateByUrl('/agency/application-details/' + this.applicant._id);
+		if (this.isSharedApplication) {
+			this.router.navigateByUrl('/agency/application-details/' + this.applicant._id);
+		}
 	}
 }

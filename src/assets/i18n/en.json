@@ -1387,7 +1387,8 @@
 		"remove_from_folder": "Remove from folder",
 		"confirm_remove_from_folder": "Are you sure you want to remove this candidate from the current folder ?",
 		"job_seeker_removed_from_folder": "job seeker has been removed from folder successfully",
-		"waiting_to_be_handled": "this file should be handled by {{incharge}}",
+		"waiting_to_be_handled": "this item should be handled by {{incharge}}",
+		"first": "first",
 		"waiting_to_submit": "this field should be submitted by {{incharge}}",
 		"upload_date": "Upload Date",
 		"candidate_added_to_folder_successfully": "Candidate added to folder successfully",
@@ -1397,7 +1398,13 @@
 		"accept_profile": "Accept Profile",
 		"reject_profile": "Reject Profile",
 		"comment": "Comment",
-		"reason_for_rejection": "Reason for Rejection"
+		"reason_for_rejection":"Reason for Rejection",
+		"view_evaluation_results": "View Evaluation Results",
+		"interview_results": "Interview Results",
+		"applicant": "Applicant",
+		"evaluator": "Evaluator",
+		"average_score": "Average Score",
+		"reason_with_question_mark": "Reason?"
 	},
 	"candidate_search": {
 		"all_candidates": "All candidates",
