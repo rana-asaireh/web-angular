@@ -15,6 +15,7 @@
 	<hyr-checklist-with-upload-action-form
 		[currentStage]="application.current_stage"
 		[applicationId]="application._id"
+		[jobPost]="jobPost"
 		*ngIf="isActionVisible(ACTIONS.CHECKLIST_WITH_UPLOAD, application.current_stage)"
 	>
 	</hyr-checklist-with-upload-action-form>
@@ -46,7 +47,6 @@
 							*ngIf="
 								isCurrentUseAJobPostRecruiter() &&
 								nextStage &&
-								!nextStage.fixed &&
 								canShowMoveToNextStageButton(application.current_stage)
 							"
 							type="button"

@@ -26,6 +26,20 @@
 	font-size: inherit !important;
 }
 
+.as-button {
+	::ng-deep {
+		.file-drop-wrapper {
+			padding-top: 0 !important;
+		}
+		#dropZone {
+			padding: 0 !important;
+		}
+		file-drop {
+			margin-bottom: 0 !important;
+		}
+	}
+}
+
 ::ng-deep {
 	.other-preview-thumbnail {
 		width: 126px !important;

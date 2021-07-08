@@ -213,6 +213,6 @@ export class AllJobsComponent implements OnInit {
 	reset(): void {
 		this.params = {};
 		this.formGroup.reset();
-        this.getJobsList(1);
+		this.getJobsList(1);
 	}
 }

@@ -1,10 +1,10 @@
 <div class="d-flex align-items-center fs-14">
-	<label class="mr-4 min-width-100 mb-0" *ngIf="item.document">
+	<label class="mr-4 mb-0 min-width-100" *ngIf="item.document">
 		{{ item.name }}
 	</label>
-	<form *ngIf="formGroup" [formGroup]="formGroup" class="d-flex align-items-center">
-		<div *ngIf="item.document" class="d-flex align-items-center">
-			<ng-container *ngIf="isFileUploaded()">
+	<form *ngIf="formGroup && item.document" [formGroup]="formGroup" class="d-flex">
+		<div class="d-flex" *ngIf="isFileUploaded()">
+			<ng-container>
 				<hyr-button
 					label="talent_acquisition.view"
 					classes="mx-1 btn-outline-primary"
@@ -29,7 +29,7 @@
 			*ngIf="!item.document || enabledChecklistItem"
 			[form]="formGroup"
 			[input]="inputField"
-			class="d-flex pt-2"
+			class="d-flex"
 			(checkboxUpdated)="checkboxUpdated($event)"
 			(fileUpdated)="checkboxUpdated($event)"
 		></hyr-form-input>
@@ -43,16 +43,25 @@
 		<span class="fs-12 font-italic">
 			{{
 				'talent_acquisition.waiting_to_be_handled'
-					| translate: { incharge: item.two_way_upload ? item.incharge[0] : item.incharge.join(', ') }
+					| translate
+						: {
+								incharge: item.two_way_upload
+									? getTwoWayUploadCurrentIncharge()
+									: item.incharge.join(' or ')
+						  }
 			}}
 		</span>
+		<span class="fs-12 font-italic" *ngIf="item.two_way_upload && isCurrentUserTheFirstUploader()">
+			{{ 'talent_acquisition.first' | translate }}
+		</span>
 	</label>
-
-	<label class="font-weight-bold text-danger px-2" *ngIf="getFieldStatus() === CHECKLIST_STATUS.REJECTED"
-		>{{ 'talent_acquisition.rejected' | translate }}
-		<span class="font-italic" *ngIf="hasReason()"> ({{ getReason() }}) </span></label
-	>
-	<label class="font-weight-bold text-success px-2" *ngIf="getFieldStatus() === CHECKLIST_STATUS.ACCEPTED">{{
-		'talent_acquisition.approved' | translate
-	}}</label>
+	<div *ngIf="isFieldStatusVisible()">
+		<label class="font-weight-bold text-danger px-2 mb-0" *ngIf="getFieldStatus() === CHECKLIST_STATUS.REJECTED"
+			>{{ 'talent_acquisition.rejected' | translate }}
+			<span class="font-italic" *ngIf="hasReason()"> ({{ getReason() }}) </span></label
+		>
+		<label class="font-weight-bold text-success px-2 mb-0" *ngIf="getFieldStatus() === CHECKLIST_STATUS.ACCEPTED">{{
+			'talent_acquisition.approved' | translate
+		}}</label>
+	</div>
 </div>
