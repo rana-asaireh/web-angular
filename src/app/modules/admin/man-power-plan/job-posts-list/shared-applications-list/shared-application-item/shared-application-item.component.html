@@ -5,8 +5,9 @@
 			<span class="font-weight-bold mr-1"> ({{ adminWhoShared }}) </span>
 			<span class="mr-1">{{ 'talent_acquisition.has_shared_with_you' | translate }}</span>
 			<a
-				[routerLink]="['/admin/talent-acquisition/application-details/' + application._id]"
+				[routerLink]="['/admin/talent-acquisition/candidate-search/profile/' + application.jobseeker._id]"
 				class="text-primary mr-1"
+				target="blank"
 			>
 				{{ application.jobseeker | fullName }}
 				{{ "'s" | translate }}

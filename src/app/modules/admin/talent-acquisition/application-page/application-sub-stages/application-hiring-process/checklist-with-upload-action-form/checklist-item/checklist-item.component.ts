@@ -148,7 +148,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			const secondUploader = this.getInchargeSortedByPriority(this.item.incharge)[1];
 			if (this.lastAction) {
 				return (
-					(this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED &&
+					((this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED ||
+						this.lastAction.created_by.type === USER_TYPES.ADMIN) &&
 						this.currentUserObject?._id === this.lastAction.created_by._id) ||
 					(this.lastAction.response?.status === CHECKLIST_STATUS_CODE.ACCEPTED &&
 						this.currentUserObject?._id !== this.lastAction.created_by._id &&
@@ -158,12 +159,21 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				return this.mapUserTypeToIncharge() === firstUploader;
 			}
 		}
-		// if there is an action, that mean one of the incharge uploaded or checked the item, so we allow for other interaction only if it two way upload or or if the admin rejected the uploaded file or if the same user want to uncheck what he checked
+		if (this.currentUserService.isSuperAdmin()) {
+			return true;
+		}
+		// if there is an action, that mean one of the incharge uploaded or checked the item
 		if (this.lastAction) {
 			return (
-				this.item.two_way_upload ||
+				// or if the admin rejected the uploaded file
 				this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED ||
-				(this.lastAction.created_by._id === this.currentUserObject?._id && !this.item.document)
+				// or if the same user want to uncheck what he checked or is admin, he can upload whenever and what ever
+				(this.lastAction.created_by._id === this.currentUserObject?._id &&
+					(!this.item.document || this.lastAction.created_by.type === USER_TYPES.ADMIN)) ||
+				// or if the uploader of the file want to upload another one before it get approved
+				(this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED &&
+					this.lastAction.created_by._id === this.currentUserObject?._id &&
+					this.item.document)
 			);
 		}
 		// return true if the current user role is listed in the "incharge" roles
@@ -181,6 +191,19 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		}
 		return false;
 	}
+
+	isCurrentUserTheFirstUploader(): boolean {
+		return this.item.two_way_upload && !this.lastAction;
+	}
+
+	getTwoWayUploadCurrentIncharge(): string {
+		const inchargeSortedByPriority = this.getInchargeSortedByPriority(this.item.incharge);
+		if (this.lastAction) {
+			return inchargeSortedByPriority[1];
+		}
+		return inchargeSortedByPriority[0];
+	}
+
 	canApproveReject(): boolean {
 		// recruiter can always reject/approve if one way upload or if two ways upload but the first has uploaded
 		if (
@@ -247,5 +270,23 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			return IN_CHARGE.CANDIDATE;
 		}
 		return '';
+	}
+
+	isFieldStatusVisible(): boolean {
+		// the current user can see the status if he did the last action or if he is greater in priority than who did the last action
+		// notice also, if the super admin or the recruiter did the action, we will not show approved status, it will be approved automatically and there is no need to show approved for something the admin did
+		const whoDidTheLastAction = this.lastAction?.created_by;
+		return (
+			whoDidTheLastAction?.type !== USER_TYPES.ADMIN &&
+			(this.currentUserObject?._id === whoDidTheLastAction?._id ||
+				// if job seeker did the last action, agency and admin can see its status
+				((this.currentUserService.getUserType() === USER_TYPES.ADMIN ||
+					this.currentUserService.getUserType() === USER_TYPES.AGENCY) &&
+					whoDidTheLastAction?.type === USER_TYPES.JOB_SEEKER) ||
+				// if agency did the last action, admin can see it
+				(this.currentUserService.getUserType() === USER_TYPES.ADMIN &&
+					whoDidTheLastAction?.type === USER_TYPES.AGENCY) ||
+				this.currentUserService.isSuperAdmin())
+		);
 	}
 }

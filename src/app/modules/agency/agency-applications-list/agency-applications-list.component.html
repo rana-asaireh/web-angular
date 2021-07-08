@@ -46,6 +46,7 @@
 			<div *ngIf="applicationList">
 				<hyr-agency-applications-list-item
 					[applicant]="applicant"
+					[isSharedApplication]="!jobInfo"
 					*ngFor="let applicant of applicationList.docs"
 				></hyr-agency-applications-list-item>
 			</div>
