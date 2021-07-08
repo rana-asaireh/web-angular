@@ -93,6 +93,7 @@ export class OfferDetailsFormComponent implements OnInit {
 	defaultCurrency = '';
 	noBenefits = false;
 	logoFullPath: any;
+	submitted = false;
 
 	ngOnInit(): void {
 		this.initializeForm();
@@ -390,15 +391,19 @@ export class OfferDetailsFormComponent implements OnInit {
 	}
 
 	onSubmit(): void {
-		this.editorContent = this.replaceOfferVariables(this.editorContent);
-		this.formSubmitted.emit({
-			offer_letter: this.formGroup.value.offerLetters,
-			salary_scale_units: this.formGroup.value.salaryScaleLevels.map((item: any) => {
-				return item.name;
-			}),
-			offer_letter_content: this.generateTemplate(),
-			salary_to_be_offered: this.formGroup.controls.salaryToBeOffer.value,
-		});
+		this.submitted = true;
+		this.formGroup.markAllAsTouched();
+		if (this.editorContent && this.formGroup.controls.salaryToBeOffer.value) {
+			this.editorContent = this.replaceOfferVariables(this.editorContent);
+			this.formSubmitted.emit({
+				offer_letter: this.formGroup.value.offerLetters,
+				salary_scale_units: this.formGroup.value.salaryScaleLevels.map((item: any) => {
+					return item.name;
+				}),
+				offer_letter_content: this.generateTemplate(),
+				salary_to_be_offered: this.formGroup.controls.salaryToBeOffer.value,
+			});
+		}
 	}
 
 	replaceOfferVariables(offer: string): string {
