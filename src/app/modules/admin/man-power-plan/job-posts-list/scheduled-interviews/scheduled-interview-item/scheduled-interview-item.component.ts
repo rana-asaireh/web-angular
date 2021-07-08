@@ -115,7 +115,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		});
 	}
 
-	openEvaluationFormModal(formValue?: any): void {
+	openEvaluationFormModal(formValue?: any, score?: number): void {
 		const form: FormGroup = new FormGroup({});
 		const modal = this.modalService.open(StandardEvaluationFormComponent, {
 			centered: true,
@@ -126,9 +126,10 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		modal.componentInstance.categories = this.evaluationForm?.categories;
 		modal.componentInstance.form = form;
 		modal.componentInstance.isPreview = false;
-		if (formValue) {
+		if (formValue && score) {
 			modal.componentInstance.formValue = formValue;
 			modal.componentInstance.disableForm = true;
+			modal.componentInstance.totalScore = score;
 		}
 		modal.result
 			.then(
@@ -191,7 +192,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 					formValue[category._id][criterion._id] = criterion.value;
 				});
 			});
-			this.openEvaluationFormModal(formValue);
+			this.openEvaluationFormModal(formValue, this.currentEvaluation?.score);
 		}
 	}
 
