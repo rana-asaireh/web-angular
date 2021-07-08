@@ -40,9 +40,7 @@ export class ApplicationPageComponent implements OnInit {
 			this.applicationId = params.get('applicationId') || '';
 			if (this.applicationId) {
 				this.loadApplication();
-				if (this.isAdmin) {
-					this.getStages(this.applicationId);
-				}
+				this.getStages(this.applicationId);
 			}
 		});
 	}

@@ -39,11 +39,7 @@
 			</div>
 		</div>
 		<div class="col-9 px-1" *ngIf="application">
-			<hyr-application-stages
-				*ngIf="isAdmin"
-				[application]="application"
-				[stages]="stages"
-			></hyr-application-stages>
+			<hyr-application-stages [application]="application" [stages]="stages"></hyr-application-stages>
 			<hyr-application-sub-stages
 				[stages]="stages"
 				[profileFields]="profile"
