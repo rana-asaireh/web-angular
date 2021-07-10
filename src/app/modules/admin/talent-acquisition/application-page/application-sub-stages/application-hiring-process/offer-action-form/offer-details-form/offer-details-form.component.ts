@@ -353,6 +353,17 @@ export class OfferDetailsFormComponent implements OnInit {
 		}
 	}
 
+	salaryScaleLevelChanged(): void {
+		if (+this.formGroup.value.salaryToBeOffer) {
+			this.calculateBenefits({
+				control: {
+					value: this.formGroup.value.salaryToBeOffer,
+				},
+			});
+		}
+		this.generateSalaryScale();
+	}
+
 	generateSalaryScale(): void {
 		this.formGroup.value.salaryScaleLevels.forEach((selectedUnit: any, index: number) => {
 			if (selectedUnit.name) {
