@@ -467,6 +467,7 @@
 			"offer_settings.yearly": "Yearly",
 			"offer_settings.salary_benefits": "Salary Benefits",
 			"offer_settings.show_yearly_benefits": "Show Yearly Benefits",
+			"offer_settings.no_units_found": "No Units Found",
 			"email_templates.email_templates": "Email Templates",
 			"email_templates.template_editor": "Template Editor",
 			"email_templates.template_editor_hint": "Template Variables that can be used in the Email: Example: ${variable}",
