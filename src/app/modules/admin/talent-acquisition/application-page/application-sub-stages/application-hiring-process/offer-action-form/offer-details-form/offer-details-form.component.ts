@@ -180,7 +180,9 @@ export class OfferDetailsFormComponent implements OnInit {
 	}
 
 	calculateBenefits(event: any): void {
-		const selectedUnits = this.salaryScaleLevels.value.map((selectedUnit: any) => selectedUnit.name);
+		const selectedUnits = this.salaryScaleLevels.value
+			.map((selectedUnit: any) => selectedUnit.name)
+			.filter((unitId: string) => unitId);
 		this.applicationDetailService
 			.calculateBenefits(event.control.value, this.applicationId, selectedUnits)
 			.subscribe(data => {
