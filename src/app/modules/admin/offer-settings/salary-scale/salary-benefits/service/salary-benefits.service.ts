@@ -19,9 +19,9 @@ export class SalaryBenefitsService {
 	 * get salary benefits
 	 * @return Observable
 	 */
-	getSalaryBenefits(status: string = FilterStatusOptions.ACTIVE): Observable<JobBenefit> {
+	getSalaryBenefits(status: string = FilterStatusOptions.ACTIVE, page?: number): Observable<JobBenefit> {
 		return this.http
-			.get(`${apiPaths.admin.offerSettings.salaryBenefitsList}?status=${status}&sort=createdAt:-1`)
+			.get(`${apiPaths.admin.offerSettings.salaryBenefitsList}?status=${status}&page=${page}&sort=createdAt:-1`)
 			.pipe(
 				map((data: any) => {
 					return data as JobBenefit;

@@ -1,4 +1,4 @@
-<div class="row" *ngIf="sharedOffersList">
+<div class="d-flex flex-column" *ngIf="sharedOffersList">
 	<div class="col-md-8 col-lg-9 mb-3" *ngFor="let sharedOffer of sharedOffersList.docs">
 		<div class="d-flex flex-row justify-content-between primary-radius p-4 bg-white">
 			<div class="d-flex flex-column align-items-start flex-wrap mb-3">
@@ -68,6 +68,15 @@
 				</hyr-button>
 			</div>
 		</div>
+	</div>
+	<ng-template #reasonModal>
+		<hyr-reason-input-modal
+			[config]="modalConfigInput"
+			(closeModal)="closeModal()"
+			(confirm)="modalConfirmed($event)"
+		></hyr-reason-input-modal>
+	</ng-template>
+	<div class="col-md-8 col-lg-9 mb-3">
 		<hyr-pagination
 			*ngIf="sharedOffersList && sharedOffersList.totalPages > 1"
 			(valueChange)="changePage($event)"
@@ -77,14 +86,6 @@
 			class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
 		></hyr-pagination>
 	</div>
-
-	<ng-template #reasonModal>
-		<hyr-reason-input-modal
-			[config]="modalConfigInput"
-			(closeModal)="closeModal()"
-			(confirm)="modalConfirmed($event)"
-		></hyr-reason-input-modal>
-	</ng-template>
 </div>
 
 <hyr-no-results-found
