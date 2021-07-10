@@ -84,6 +84,7 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 					label: level.name,
 					config: {
 						classes: 'w-100',
+						isReadOnly: !!index,
 					},
 					options: level.units.map((unit, unitIndex) => {
 						return {
@@ -129,5 +130,18 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 	}
 	onSubmit(): void {
 		this.formSubmitted.emit(this.form);
+	}
+
+	onLevelChanged(index: number): void {
+		if (this.levels[index + 1]) {
+			if (
+				this.form.controls[this.getLevelControlName(this.levels[index])]?.value &&
+				this.levelSchemas[index + 1].config
+			) {
+				(this.levelSchemas[index + 1].config || {}).isReadOnly = false;
+			} else if (this.levelSchemas[index + 1].config) {
+				(this.levelSchemas[index + 1].config || {}).isReadOnly = true;
+			}
+		}
 	}
 }
