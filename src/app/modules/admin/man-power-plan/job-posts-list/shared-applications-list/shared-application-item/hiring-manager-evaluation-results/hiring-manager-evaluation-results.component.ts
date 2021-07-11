@@ -13,6 +13,7 @@ export class HiringManagerEvaluationResultsComponent implements OnInit {
 	@Input() evaluationResults: EvaluationResult[] = [];
 	allEvaluationResults: EvaluationResult[] = [];
 	averageScore = 0;
+	scoreFullMark = 5;
 
 	constructor(public modal: NgbActiveModal) {}
 
@@ -23,6 +24,8 @@ export class HiringManagerEvaluationResultsComponent implements OnInit {
 		});
 		if (this.evaluationResults.length) {
 			this.averageScore = this.averageScore / this.evaluationResults.length;
+			// convert averageScore to out of 5
+			this.averageScore = this.averageScore / 20.0;
 		}
 		this.activeInterview.interviewers.forEach(interviewer => {
 			if (!this.evaluationResults.find(evaluationResult => evaluationResult.by._id === interviewer._id)) {

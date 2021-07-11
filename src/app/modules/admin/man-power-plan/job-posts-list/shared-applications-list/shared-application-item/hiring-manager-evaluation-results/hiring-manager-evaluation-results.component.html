@@ -20,7 +20,7 @@
 				</div>
 				<div class="d-flex">
 					<div class="col-md-5">{{ 'talent_acquisition.score' | translate }}:</div>
-					<span *ngIf="evaluationResult.score">{{ evaluationResult.score | number: '1.2-2' }}</span>
+					<span *ngIf="evaluationResult.score">{{ evaluationResult.score / 20 | number: '1.2-2' }}</span>
 					<span *ngIf="!evaluationResult.score">-</span>
 				</div>
 				<div class="d-flex">
@@ -43,7 +43,7 @@
 		</div>
 		<div class="d-flex mt-3">
 			<div class="col-md-5">{{ 'talent_acquisition.average_score' | translate }}:</div>
-			<span *ngIf="true" class="font-weight-bold">{{ averageScore | number: '1.2-2' }}</span>
+			<span *ngIf="true" class="font-weight-bold">{{ averageScore | number: '1.2-2' }}/{{ scoreFullMark }}</span>
 			<span *ngIf="false">-</span>
 		</div>
 	</div>
