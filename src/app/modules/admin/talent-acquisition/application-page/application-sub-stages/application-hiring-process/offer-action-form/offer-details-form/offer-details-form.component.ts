@@ -21,6 +21,7 @@ import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { SubBenefit } from '@shared/models/job-benefit.model';
 
 @Component({
 	selector: 'hyr-offer-details-form',
@@ -191,13 +192,13 @@ export class OfferDetailsFormComponent implements OnInit {
 				if (data.length) {
 					this.benefitsList = `<table class="benefits-container" cellpadding="0" cellspacing="0">
                                 <tr>
-                                <th class="salary-benefit">${this.translateService.instant(
+                                <th class="salary-benefit table-header">${this.translateService.instant(
 									'settings.offer_settings.salary_benefits',
 								)}</th>
-                                <th class="salary-benefit">${this.translateService.instant(
+                                <th class="salary-benefit table-header">${this.translateService.instant(
 									'settings.offer_settings.monthly',
 								)}</th>
-                                <th class="salary-benefit yearly-benefit">${this.translateService.instant(
+                                <th class="salary-benefit yearly-benefit table-header">${this.translateService.instant(
 									'settings.offer_settings.yearly',
 								)}</th>
                                 </tr>`;
@@ -205,6 +206,10 @@ export class OfferDetailsFormComponent implements OnInit {
 
 					data.forEach((benefit: any) => {
 						if (benefit.value) {
+							console.log(benefit);
+							benefit.sub_benefits?.forEach((subBenefit: SubBenefit) => {
+								totalBenefitsValue += subBenefit.value;
+							});
 							totalBenefitsValue += +benefit.value;
 						}
 
@@ -254,13 +259,13 @@ export class OfferDetailsFormComponent implements OnInit {
 
 					if (totalBenefitsValue) {
 						this.benefitsList += `<tr>
-                <td class="salary-benefit"> ${this.translateService.instant(
+                <td class="salary-benefit total-benefit"> ${this.translateService.instant(
 					'settings.offer_settings.total_benefits_value',
 				)}</td>
-                <td class="salary-benefit">${
+                <td class="salary-benefit total-benefit">${
 					parseFloat(String(totalBenefitsValue)).toFixed(2) + ' ' + this.defaultCurrency
 				}</td>
-                <td class="salary-benefit yearly-benefit">${
+                <td class="salary-benefit yearly-benefit total-benefit">${
 					parseFloat(String(totalBenefitsValue * 12)).toFixed(2) + ' ' + this.defaultCurrency
 				}</td>
                 </tr>`;
@@ -526,6 +531,10 @@ export class OfferDetailsFormComponent implements OnInit {
                               figure {
                                 margin: auto;
                               }
+                          }
+                          .total-benefit,
+                          .table-header {
+                                font-weight: bold;
                           }
                         </style>
                     </head>
