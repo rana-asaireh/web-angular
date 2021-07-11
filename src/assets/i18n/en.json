@@ -475,11 +475,12 @@
 			"benefit_updated_successfully": "Benefit updated successfully",
 			"at_least_one_unit_should_be_selected": "At least one unit should be selected",
 			"deleted": "Deleted",
-            "no_matched_benefits_found": "No Matched Benefits Found",
-            "monthly": "Monthly",
-            "yearly": "Yearly",
-            "salary_benefits": "Salary Benefits",
-            "show_yearly_benefits": "Show Yearly Benefits"
+			"no_matched_benefits_found": "No Matched Benefits Found",
+			"monthly": "Monthly",
+			"yearly": "Yearly",
+			"salary_benefits": "Salary Benefits",
+			"show_yearly_benefits": "Show Yearly Benefits",
+			"no_units_found": "No Units Found"
 		},
 		"email_templates": {
 			"email_templates": "Email Templates",

@@ -14,8 +14,11 @@ export class EditorComponent implements OnInit, OnChanges {
 	@Input() editorData = '';
 	data = '';
 	@Input() editorConfig = {
+		fontSize: {
+			options: [9, 11, 13, 'default', 17, 19, 21],
+		},
 		toolbar: {
-			items: ['bold', 'italic', 'underline', 'bulletedList', 'insertTable', 'alignment'],
+			items: ['fontSize', 'bold', 'italic', 'underline', 'bulletedList', 'insertTable', 'alignment'],
 		},
 		table: {
 			contentToolbar: ['tableColumn', 'tableRow', 'mergeTableCells'],
