@@ -73,8 +73,12 @@
 			[maxSize]="2"
 		></hyr-pagination>
 	</div>
-	<div *ngIf="evaluationResults.length" class="bg-body">
-		<hyr-evaluation-results [evaluationResults]="evaluationResults" [jobPost]="jobPost"></hyr-evaluation-results>
+	<div *ngIf="evaluationResults.length && interviewersForActiveInterview.length" class="bg-body">
+		<hyr-evaluation-results
+			[evaluationResults]="evaluationResults"
+			[jobPost]="jobPost"
+			[interviewers]="interviewersForActiveInterview"
+		></hyr-evaluation-results>
 	</div>
 	<div
 		[formGroup]="interviewForm"

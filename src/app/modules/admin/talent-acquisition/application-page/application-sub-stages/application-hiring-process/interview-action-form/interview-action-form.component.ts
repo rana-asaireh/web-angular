@@ -25,7 +25,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { Applicant } from '@shared/models/applicant';
 import { TimezonesService } from '@shared/services/timezones/timezones.service';
 import { Timezone } from '@shared/models/timezones.model';
-import { InterviewGETModel, InterviewGETModelPaginated } from '@shared/models/interview.model';
+import { Interviewer, InterviewGETModel, InterviewGETModelPaginated } from '@shared/models/interview.model';
 import { User } from '@shared/models/user.model';
 import { formatDate } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
@@ -53,6 +53,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	@Input() interviewFormSubmitted = false;
 	@Input() selectedDates: SelectedDates = {};
 	@Input() evaluationResults: EvaluationResult[] = [];
+	@Input() interviewersForActiveInterview: Interviewer[] = [];
 	@Input() jobPost!: JobPostGETModel;
 	@ViewChild('interviewDateTimePopup') interviewDateTimePopup: any;
 	@Output() pageChanged = new EventEmitter<any>();
