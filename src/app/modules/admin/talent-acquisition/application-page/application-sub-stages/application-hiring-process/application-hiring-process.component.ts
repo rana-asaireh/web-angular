@@ -24,6 +24,7 @@ import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
 import { Stage, StageAction } from '@shared/models/stages.model';
 import { PermissionsService } from '../../../services/permissions.service';
+import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
 
 @Component({
 	selector: 'hyr-application-hiring-process',
@@ -355,10 +356,13 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		});
 	}
 
-	openMoveTOUnsuccessfulModal(): void {
-		const modalReference = this.modalService.open(this.unsuccessfulModal);
+	openMoveToUnsuccessfulModal(): void {
+		const modalReference = this.modalService.open(ReasonInputModalComponent);
+		modalReference.componentInstance.config = this.unsuccessfulModalConfigInput;
 		modalReference.result.then(
-			() => {},
+			reason => {
+				this.moveToUnsuccessful(reason);
+			},
 			() => {},
 		);
 	}
