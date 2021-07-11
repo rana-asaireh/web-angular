@@ -515,10 +515,9 @@ export class OfferDetailsFormComponent implements OnInit {
                     </head>
                     <body>
                         <div class="offer-container">
-                            ${this.editorContent.replace(
-								'${Benefits}',
-								!this.noBenefits ? this.benefitsEditor.nativeElement.innerHTML : '',
-							)}
+                            ${this.editorContent
+								.split('${Benefits}')
+								.join(!this.noBenefits ? this.benefitsEditor.nativeElement.innerHTML : '')}
                         </div>
                     </body>
                     </html>`;
