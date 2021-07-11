@@ -15,6 +15,7 @@ export class EvaluationResultsComponent implements OnInit {
 	@Input() evaluationResults: EvaluationResult[] = [];
 	@Input() jobPost!: JobPostGETModel;
 	canViewEvaluation = false;
+	scoreFullMark = 5;
 
 	constructor(private currentUserService: CurrentUserService, public modalService: NgbModal) {}
 

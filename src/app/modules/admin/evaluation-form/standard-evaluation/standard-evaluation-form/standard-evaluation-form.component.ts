@@ -29,6 +29,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
 		},
 	});
 	evaluationInformation: { categoryId: string; score: number }[] = [];
+	scoreFullMark = 5;
 
 	constructor(
 		public modal: NgbActiveModal,

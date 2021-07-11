@@ -35,6 +35,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	currentEvaluation: Evaluation | undefined;
 	fullNamePipe = new FullNamePipe();
 	interviewChannel = INTERVIEW_CHANNEL;
+	scoreFullMark = 5;
 
 	constructor(
 		private datePipe: DatePipe,
