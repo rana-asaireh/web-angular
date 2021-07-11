@@ -4,7 +4,7 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { SalaryRange, SalaryRangeUnit, SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { SalaryRange, SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { removeSpaces } from '@shared/utilities/string';
 
 @Component({
@@ -78,12 +78,13 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 			this.levels.forEach(level => {
 				this.form.addControl(this.getLevelControlName(level), this.getLevelFormInput(level));
 			});
-			this.levelSchemas = this.levels.map(level => {
+			this.levelSchemas = this.levels.map((level, index) => {
 				return new Dropdown({
 					key: this.getLevelControlName(level),
 					label: level.name,
 					config: {
 						classes: 'w-100',
+						isReadOnly: !!index,
 					},
 					options: level.units.map((unit, unitIndex) => {
 						return {
@@ -92,17 +93,11 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 							value: unit.name,
 						};
 					}),
+					validation: {
+						required: !index,
+					},
 				});
 			});
-
-			// TODO:: check for better solution to prevent validation issue appear for numbers
-			setTimeout(() => {
-				this.levels.forEach(level => {
-					this.form.get(this.getLevelControlName(level))?.setValidators(() => {
-						return this.oneUnitRequired();
-					});
-				});
-			}, 1000);
 		}
 	}
 
@@ -117,7 +112,6 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 		});
 
 		this.form.patchValue(formData);
-		this.filterUnitsBasedOnParents(1);
 	}
 	getLevelFormInput(level: SalaryScaleLevel): FormControl {
 		const schema = new Dropdown({
@@ -134,47 +128,20 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 	getLevelControlName(level: SalaryScaleLevel): string {
 		return removeSpaces(level.name) + level.order;
 	}
-
-	onLevelChanged(index: number): void {
-		for (let i = index + 1; i < this.levels.length; i++) {
-			const level = this.levels[i];
-			// clear all child units
-			this.form.get(this.getLevelControlName(level))?.setValue(null);
-		}
-		this.filterUnitsBasedOnParents(index);
-	}
-
-	filterUnitsBasedOnParents(startingLevel: number): void {
-		for (let i = startingLevel || 1; i < this.levels.length; i++) {
-			// filter nex level units to be the child of the change one
-			this.levelSchemas[i].options = this.levels[i].units
-				.filter((unit: SalaryRangeUnit) => {
-					return unit.parent === this.form.get(this.getLevelControlName(this.levels[i - 1]))?.value;
-				})
-				.map((unit, unitIndex) => {
-					return {
-						id: unitIndex,
-						key: unit._id,
-						value: unit.name,
-					};
-				});
-		}
-	}
 	onSubmit(): void {
 		this.formSubmitted.emit(this.form);
 	}
 
-	oneUnitRequired(): { [key: string]: any } | null {
-		if (this.levels?.length) {
-			const someHaveValue = this.levels.some(level => {
-				return !!this.form.get(this.getLevelControlName(level))?.value;
-			});
-			if (!someHaveValue) {
-				return {
-					required: true,
-				};
+	onLevelChanged(index: number): void {
+		if (this.levels[index + 1]) {
+			if (
+				this.form.controls[this.getLevelControlName(this.levels[index])]?.value &&
+				this.levelSchemas[index + 1].config
+			) {
+				(this.levelSchemas[index + 1].config || {}).isReadOnly = false;
+			} else if (this.levelSchemas[index + 1].config) {
+				(this.levelSchemas[index + 1].config || {}).isReadOnly = true;
 			}
 		}
-		return null;
 	}
 }
