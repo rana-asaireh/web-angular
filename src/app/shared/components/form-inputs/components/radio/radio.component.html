@@ -1,5 +1,5 @@
 <div [formGroup]="form" class="d-flex" [ngClass]="input.config?.classes" *ngIf="!input.config?.isNgbRadio">
-	<div *ngFor="let radio of input?.config?.values; index as i">
+	<div *ngFor="let radio of input?.config?.values; index as i" [ngClass]="radio.classes">
 		<input
 			type="radio"
 			[id]="input.key + i"
@@ -7,10 +7,10 @@
 			[value]="radio.value"
 			aria-label="radio"
 			(change)="inputChanged(radio.value)"
-			[ngClass]="radio.classes"
 		/>
 		<label class="form-check-label px-2" [for]="input.key + i">
-			{{ input.label + radio.label | translate }}
+			<span>{{ input.label + radio.label | translate }}</span>
+			<img *ngIf="radio.imageSrc" [src]="radio.imageSrc" [ngClass]="radio.imageClasses" />
 		</label>
 		<span class="checkmark"></span>
 	</div>
