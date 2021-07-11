@@ -194,14 +194,10 @@ export class OfferDetailsFormComponent implements OnInit {
 									'settings.offer_settings.yearly',
 								)}</th>
                                 </tr>`;
-			let totalBenefitsValue = 0;
+			const totalBenefitsValue = data.sum;
 			this.noBenefits = !benefits.length;
 
 			benefits.forEach((benefit: any) => {
-				if (benefit.value) {
-					totalBenefitsValue += +benefit.value;
-				}
-
 				this.benefitsList += `<tr><td class="item salary-benefit">${benefit?.name}</td>
                         <td class="salary-benefit"> ${
 							benefit.value
