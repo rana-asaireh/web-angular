@@ -1,10 +1,8 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { SalaryBenefitsService } from '../../../service/salary-benefits.service';
 import { FormArray, FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { SalaryScaleService } from '../../../../service/salary-scale.service';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { CountriesAndCitiesService } from '../../../../../../dropdown-values/countries-and-cities/countries-and-cities.service';
 import { OrgStructureService } from '../../../../../../org-structure/service/org-structure.service';
@@ -20,7 +18,6 @@ export class BenefitsMainInputsComponent implements OnInit {
 	constructor(
 		private salaryBenefitsService: SalaryBenefitsService,
 		private inputsGenerator: InputsGeneratorService,
-		private salaryScaleService: SalaryScaleService,
 		private countriesAndCitiesService: CountriesAndCitiesService,
 		private orgStructureService: OrgStructureService,
 	) {}
@@ -29,7 +26,6 @@ export class BenefitsMainInputsComponent implements OnInit {
 	@Input() action = 'create';
 	@Input() atLeastOneUnitRequired = false;
 	@Input() benefitDetails!: BenefitItem;
-	salaryScaleLevelInputs: any = [];
 	selectedCountryId = '';
 	offerLettersInput = new Dropdown({
 		key: 'offerLetters',
@@ -46,9 +42,6 @@ export class BenefitsMainInputsComponent implements OnInit {
 		key: 'org_structure',
 		label: 'settings.offer_settings.organization_structure',
 		options: [],
-		validation: {
-			required: true,
-		},
 		config: {
 			isSearchable: true,
 		},
@@ -83,7 +76,6 @@ export class BenefitsMainInputsComponent implements OnInit {
 	levelSchemas: any = [];
 
 	ngOnInit(): void {
-		this.getSalaryScaleLevels();
 		this.getOrgStructuresList();
 		this.getCountriesList();
 		this.getNationalitiesList();
@@ -117,47 +109,6 @@ export class BenefitsMainInputsComponent implements OnInit {
 
 	get mainInfo(): FormGroup {
 		return this.formGroup.get('mainInfo') as FormGroup;
-	}
-
-	getSalaryScaleLevels(): void {
-		this.salaryScaleService.getSalaryScaleLevels().subscribe((scalesLevelsList: SalaryScaleLevel[]) => {
-			this.generateSalaryScaleLevelsDropDowns(scalesLevelsList);
-		});
-	}
-
-	generateSalaryScaleLevelsDropDowns(scalesLevelsList: SalaryScaleLevel[]): void {
-		scalesLevelsList.forEach((scaleLevel: SalaryScaleLevel, index: number) => {
-			this.salaryScaleLevels.push(
-				new FormGroup({
-					name: this.inputsGenerator.generateFormControl(this.salaryScaleLevelInputs),
-				}),
-			);
-
-			this.levelSchemas.push(
-				new Dropdown({
-					key: 'salaryScaleLevel',
-					label: scaleLevel.name,
-					value: this.benefitDetails?.salary_scale_units[index],
-					placeholder: '',
-					options: this.salaryBenefitsService.fillDropDownOptions(scaleLevel.units),
-					config: {
-						readonly: true,
-					},
-				}),
-			);
-
-			this.salaryScaleLevelInputs.push(this.levelSchemas[index]);
-
-			setTimeout(() => {
-				this.validateSalaryScalesLevels();
-			});
-		});
-
-		this.salaryScaleLevels.controls.forEach(level => {
-			level.setValidators(() => {
-				return this.oneUnitRequired();
-			});
-		});
 	}
 
 	getOrgStructuresList(searchQuery: any = ''): any {
