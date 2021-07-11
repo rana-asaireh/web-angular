@@ -2,6 +2,7 @@ import { Stage } from '@shared/models/stages.model';
 import { ChecklistActionService } from './checklist-action.service';
 import { Component, Input, OnInit } from '@angular/core';
 import { ChecklistResponse } from '@shared/models/checklist.mode';
+import { JobPostGETModel } from '@shared/models/job-post.model';
 
 @Component({
 	selector: 'hyr-checklist-with-upload-action-form',
@@ -11,6 +12,7 @@ import { ChecklistResponse } from '@shared/models/checklist.mode';
 export class ChecklistWithUploadFormComponent implements OnInit {
 	@Input() applicationId = '';
 	@Input() currentStage!: any;
+	@Input() jobPost!: JobPostGETModel;
 	checklistValues!: ChecklistResponse[];
 	loaded = false;
 	stage!: Stage;

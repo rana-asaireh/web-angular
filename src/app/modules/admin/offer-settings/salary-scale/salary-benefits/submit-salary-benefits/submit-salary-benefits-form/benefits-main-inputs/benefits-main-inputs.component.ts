@@ -143,6 +143,7 @@ export class BenefitsMainInputsComponent implements OnInit {
 					config: {
 						readonly: true,
 					},
+					validation: { required: index === 0 },
 				}),
 			);
 
@@ -253,7 +254,7 @@ export class BenefitsMainInputsComponent implements OnInit {
 						options: this.salaryBenefitsService.fillDropDownOptions(data.docs),
 						config: {
 							isSearchable: true,
-							currentOption: {
+							currentOption: this.benefitDetails?.cities[0] && {
 								id: this.benefitDetails ? 0 : -1,
 								key: this.benefitDetails?.cities[0]._id,
 								value: this.benefitDetails?.cities[0].job_post,

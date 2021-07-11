@@ -1,5 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+
 export enum MODAL_TYPES {
 	CONFIRMATION,
 	SUCCESS,
@@ -13,7 +14,6 @@ export enum MODAL_TYPES {
 export class ModalComponent implements OnInit {
 	@Input() header = '';
 	@Input() body = '';
-
 	@Input() type: MODAL_TYPES = MODAL_TYPES.CONFIRMATION;
 	modalTypes = MODAL_TYPES;
 

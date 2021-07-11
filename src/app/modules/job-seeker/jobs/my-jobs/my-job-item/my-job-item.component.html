@@ -47,6 +47,7 @@
 				*ngIf="stages[getActiveStageIndex()]"
 				[currentStage]="stages[getActiveStageIndex()]"
 				[applicationId]="jobItem._id"
+				[jobPost]="jobItem.job_post"
 			></hyr-checklist-with-upload-action-form>
 		</div>
 		<div #collapse="ngbCollapse" [(ngbCollapse)]="isCollapsed" class="px-4 w-100">

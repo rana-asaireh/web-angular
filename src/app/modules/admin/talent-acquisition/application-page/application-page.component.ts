@@ -59,6 +59,7 @@ export class ApplicationPageComponent implements OnInit {
 	}
 
 	loadApplication(): void {
+		console.log('here');
 		this.talentAcquisitionService.getApplicationById(this.applicationId).subscribe(data => {
 			this.application = data;
 			this.loadProfile(data.jobseeker._id);

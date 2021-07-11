@@ -2,11 +2,17 @@ import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/cor
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
+import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { IN_CHARGE } from '@shared/constants';
 import { CheckListItem } from '@shared/models/stages.model';
+import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
+import { CountriesList } from '@shared/models/countries-and-cities.model';
+import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
+import { CountriesAndCitiesService } from '../../../dropdown-values/countries-and-cities/countries-and-cities.service';
 
 @Component({
 	selector: 'hyr-stage-checklist-item-form',
@@ -23,6 +29,57 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 		placeholder: 'settings.stages_builder.enter_item_name',
 		validation: {
 			required: true,
+		},
+	});
+	projectLocations: InputBase<string> = new Dropdown({
+		key: 'projectLocations',
+		label: 'settings.stages_builder.project_locations',
+		options: [],
+		config: {
+			isSearchable: true,
+			multiple: true,
+		},
+	});
+	excludeProjectLocations: InputBase<boolean> = new Checkbox({
+		key: 'exclude_project_locations',
+		label: 'settings.stages_builder.exclude_project_locations',
+		placeholder: '',
+		config: {
+			hideTopLabel: true,
+		},
+	});
+	candidateNationalities: InputBase<string> = new Dropdown({
+		key: 'candidateNationalities',
+		label: 'settings.stages_builder.candidate_nationalities',
+		options: [],
+		config: {
+			isSearchable: true,
+			multiple: true,
+		},
+	});
+	excludeCandidateNationalities: InputBase<boolean> = new Checkbox({
+		key: 'exclude_candidate_nationalities',
+		label: 'settings.stages_builder.exclude_candidate_nationalities',
+		placeholder: '',
+		config: {
+			hideTopLabel: true,
+		},
+	});
+	countryOfResidence: InputBase<string> = new Dropdown({
+		key: 'countryOfResidence',
+		label: 'settings.stages_builder.country_of_residence',
+		options: [],
+		config: {
+			isSearchable: true,
+			multiple: true,
+		},
+	});
+	excludeCountriesOfResidence: InputBase<boolean> = new Checkbox({
+		key: 'exclude_countries_of_residence',
+		label: 'settings.stages_builder.exclude_countries_of_residence',
+		placeholder: '',
+		config: {
+			hideTopLabel: true,
 		},
 	});
 	documentUpload: InputBase<boolean> = new Checkbox({
@@ -66,9 +123,56 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 		},
 	});
 	inChargeRequiredError = false;
-	constructor(public modal: NgbActiveModal, private inputsGeneratorService: InputsGeneratorService) {}
+	selectedProjectLocations: any[] = [];
+	selectedCandidateNationalities: any[] = [];
+	selectedCountryOfResidence: any[] = [];
+
+	constructor(
+		public modal: NgbActiveModal,
+		private inputsGeneratorService: InputsGeneratorService,
+		private countriesAndCitiesService: CountriesAndCitiesService,
+	) {}
 
 	ngOnInit(): void {
+		// here we need to load countries for all dropdowns: nationality and project location and countryOfResidence and we need to make sure that the selected values are in the dropdown first 10 items, else we need to add them
+		this.loadCountries({ term: '', field: 'all' }).subscribe(() => {
+			this.itemObject?.selectedProjectLocations?.forEach((projectLocation: any) => {
+				const projectLocationExist = this.projectLocations.options?.find(country => {
+					return country.key === projectLocation.key;
+				});
+				if (!projectLocationExist) {
+					this.projectLocations.options?.push({
+						id: this.projectLocations.options.length,
+						key: projectLocation.key,
+						value: projectLocation.value,
+					});
+				}
+			});
+			this.itemObject?.selectedCandidateNationalities?.forEach((nationality: any) => {
+				const nationalityExist = this.candidateNationalities.options?.find(country => {
+					return country.key === nationality.key;
+				});
+				if (!nationalityExist) {
+					this.candidateNationalities.options?.push({
+						id: this.candidateNationalities.options.length,
+						key: nationality.key,
+						value: nationality.value,
+					});
+				}
+			});
+			this.itemObject?.selectedCountryOfResidence?.forEach((countryOfResidence: any) => {
+				const countryOfResidenceExist = this.countryOfResidence.options?.find(country => {
+					return country.key === countryOfResidence.key;
+				});
+				if (!countryOfResidenceExist) {
+					this.countryOfResidence.options?.push({
+						id: this.countryOfResidence.options.length,
+						key: countryOfResidence.key,
+						value: countryOfResidence.value,
+					});
+				}
+			});
+		});
 		this.buildForm();
 		Promise.resolve().then(() => {
 			if (this.itemObject) {
@@ -86,12 +190,29 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 	fillFormWithCheckListItem(itemObject: CheckListItem): void {
 		this.form?.patchValue({
 			name: itemObject.name,
+			projectLocations: this.itemObject?.selectedProjectLocations?.map(
+				(projectLocation: any) => projectLocation?.key,
+			),
+			exclude_project_locations: this.itemObject?.exclude_project_locations,
+			candidateNationalities: this.itemObject?.selectedCandidateNationalities?.map(
+				(nationality: any) => nationality?.key,
+			),
+			exclude_candidate_nationalities: this.itemObject?.exclude_candidate_nationalities,
+			countryOfResidence: this.itemObject?.selectedCountryOfResidence?.map(
+				(countryOfResidence: any) => countryOfResidence?.key,
+			),
+			exclude_countries_of_residence: this.itemObject?.exclude_countries_of_residence,
 			document: itemObject.document,
 			two_way_upload: itemObject.two_way_upload,
 			uploadFromRecruiter: !!itemObject.incharge.find(inCharge => inCharge.includes('Recruiter')),
 			uploadFromAgency: !!itemObject.incharge.find(inCharge => inCharge.includes('Agency')),
 			uploadFromCandidate: !!itemObject.incharge.find(inCharge => inCharge.includes('Candidate')),
 		});
+		this.twoWayUploadChanged();
+		// set initial value for this.selectedProjectLocations, this.selectedCandidateNationalities and for this.selectedCountryOfResidence
+		this.selectedProjectLocations = this.itemObject?.selectedProjectLocations?.slice() || [];
+		this.selectedCandidateNationalities = this.itemObject?.selectedCandidateNationalities?.slice() || [];
+		this.selectedCountryOfResidence = this.itemObject?.selectedCountryOfResidence?.slice() || [];
 	}
 
 	buildForm(): void {
@@ -103,6 +224,12 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 				this.uploadFromRecruiter,
 				this.uploadFromAgency,
 				this.uploadFromCandidate,
+				this.projectLocations,
+				this.excludeProjectLocations,
+				this.candidateNationalities,
+				this.excludeCandidateNationalities,
+				this.countryOfResidence,
+				this.excludeCountriesOfResidence,
 			]);
 		} else {
 			this.form = this.inputsGeneratorService.generateFormGroup([
@@ -111,8 +238,63 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 				this.uploadFromRecruiter,
 				this.uploadFromAgency,
 				this.uploadFromCandidate,
+				this.projectLocations,
+				this.excludeProjectLocations,
+				this.candidateNationalities,
+				this.excludeCandidateNationalities,
+				this.countryOfResidence,
+				this.excludeCountriesOfResidence,
 			]);
 		}
+	}
+
+	loadCountries(option: { term: string; field: string }): Observable<CountriesList> {
+		return this.countriesAndCitiesService
+			.getCountriesList({ name: option.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+			.pipe(
+				map(response => {
+					if (option.field === 'projectLocations' || option.field === 'all') {
+						this.projectLocations.options?.splice(
+							0,
+							this.projectLocations.options?.length || 0,
+							...response.docs.map((fieldObject: any, index: number) => {
+								return {
+									id: index,
+									key: fieldObject._id,
+									value: fieldObject.job_post,
+								};
+							}),
+						);
+					}
+					if (option.field === 'candidateNationalities' || option.field === 'all') {
+						this.candidateNationalities.options?.splice(
+							0,
+							this.candidateNationalities.options?.length || 0,
+							...response.docs.map((fieldObject: any, index: number) => {
+								return {
+									id: index,
+									key: fieldObject._id,
+									value: fieldObject.job_post,
+								};
+							}),
+						);
+					}
+					if (option.field === 'countryOfResidence' || option.field === 'all') {
+						this.countryOfResidence.options?.splice(
+							0,
+							this.countryOfResidence.options?.length || 0,
+							...response.docs.map((fieldObject: any, index: number) => {
+								return {
+									id: index,
+									key: fieldObject._id,
+									value: fieldObject.job_post,
+								};
+							}),
+						);
+					}
+					return response;
+				}),
+			);
 	}
 
 	documentUploadUpdated($event: any): void {
@@ -127,11 +309,32 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 		this.inChargeCheckBoxUpdated();
 	}
 
+	twoWayUploadChanged(): void {
+		const formValue = this.form?.getRawValue();
+		if (formValue[this.twoWayUpload.key]) {
+			// we need to check recruiter by default, and uncheck others, and disable recruiter
+			this.form?.get(this.uploadFromRecruiter.key)?.disable();
+			this.form?.patchValue({
+				[this.uploadFromRecruiter.key]: true,
+			});
+			// uncheck candidate if all checked
+			if (formValue[this.uploadFromAgency.key] && formValue[this.uploadFromCandidate.key]) {
+				this.form?.patchValue({
+					[this.uploadFromCandidate.key]: false,
+				});
+			}
+		}
+		this.inChargeCheckBoxUpdated();
+	}
+
 	inChargeCheckBoxUpdated(): void {
-		const formValue = this.form?.value;
-		this.form?.get(this.uploadFromCandidate.key)?.enable();
+		const formValue = this.form?.getRawValue();
+		// enable if not two way uploads
+		if (!formValue[this.twoWayUpload.key]) {
+			this.form?.get(this.uploadFromRecruiter.key)?.enable();
+		}
 		this.form?.get(this.uploadFromAgency.key)?.enable();
-		this.form?.get(this.uploadFromRecruiter.key)?.enable();
+		this.form?.get(this.uploadFromCandidate.key)?.enable();
 		if (formValue[this.twoWayUpload.key]) {
 			if (formValue[this.uploadFromRecruiter.key] && formValue[this.uploadFromAgency.key]) {
 				this.form?.get(this.uploadFromCandidate.key)?.disable();
@@ -147,20 +350,27 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 		this.form?.markAllAsTouched();
 		this.inChargeRequiredError = !this.isInChargeValid();
 		if (this.form?.valid && !this.inChargeRequiredError) {
+			const formValue = this.form.getRawValue();
 			this.modal.close({
 				_id: this.itemObject?._id,
-				name: this.form.value.name,
-				document: !!this.form.value.document,
-				two_way_upload: !!this.form.value.two_way_upload,
-				incharge: this.getInCharge(this.form.value),
+				name: formValue.name,
+				document: !!formValue.document,
+				two_way_upload: !!formValue.two_way_upload,
+				incharge: this.getInCharge(formValue),
+				selectedProjectLocations: this.selectedProjectLocations,
+				exclude_project_locations: !!formValue.exclude_project_locations,
+				exclude_candidate_nationalities: !!formValue.exclude_candidate_nationalities,
+				exclude_countries_of_residence: !!formValue.exclude_countries_of_residence,
+				selectedCandidateNationalities: this.selectedCandidateNationalities,
+				selectedCountryOfResidence: this.selectedCountryOfResidence,
 			});
 		}
 	}
 
 	isInChargeValid(): boolean {
-		const incharge = this.getInCharge(this.form?.value);
-		// if we have two way upload checked, then we need it ti be exactly two incharge
-		if (incharge && this.form?.value[this.twoWayUpload.key]) {
+		const incharge = this.getInCharge(this.form?.getRawValue());
+		// if we have two way upload checked, then we need it to be exactly two incharge
+		if (incharge && this.form?.getRawValue()[this.twoWayUpload.key]) {
 			return incharge.length === 2;
 		}
 		// else one incharge at least required
@@ -179,5 +389,49 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			inCharge.push(IN_CHARGE.CANDIDATE);
 		}
 		return inCharge;
+	}
+
+	countriesChanged($event: any, inputKey: string, selectedArrayField: string, excludeCheckbox: string): void {
+		$event.id.forEach((id: string) => {
+			const addedProjectLocation = this[inputKey].options?.find((option: any) => {
+				return option.key === id;
+			});
+			if (addedProjectLocation) {
+				this[selectedArrayField].push(addedProjectLocation);
+			}
+		});
+		this.syncSelectedCountries($event.id, selectedArrayField);
+		console.log(excludeCheckbox);
+		/* if (!$event.id?.length && this.form) {
+			this.form.controls[this[excludeCheckbox].key]?.setValue(false);
+			this.form.controls[this[excludeCheckbox].key]?.disable();
+		} else if (this.form) {
+			this.form.controls[this[excludeCheckbox].key]?.enable();
+		} */
+	}
+
+	selectedCountryCleared(field: string, excludeCheckbox: string): void {
+		this[field] = [];
+		console.log(excludeCheckbox);
+		/* if (this.form) {
+			this.form.controls[this[excludeCheckbox].key]?.setValue(false);
+			this.form.controls[this[excludeCheckbox].key]?.disable();
+		} */
+	}
+
+	syncSelectedCountries(countriesIds: string[], field: string): void {
+		this[field].forEach((nationality: any, index: number) => {
+			if (countriesIds.indexOf(nationality.key) < 0) {
+				this[field].splice(index, 1);
+			}
+		});
+		this[field] = this.uniqueDropdownResult(this[field]);
+	}
+
+	uniqueDropdownResult(selectObjects: any[]): any[] {
+		return selectObjects.filter(
+			(obj: { key: string; value: string }, index: number, arrayItSelf: any[]) =>
+				arrayItSelf.findIndex((item: { key: string; value: string }) => item.key === obj.key) === index,
+		);
 	}
 }
