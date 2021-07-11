@@ -19,6 +19,7 @@ export class EvaluationResultsComponent implements OnInit {
 	canViewEvaluation = false;
 	allEvaluationResults: EvaluationResult[] = [];
 	averageScore = 0;
+	scoreFullMark = 5;
 
 	constructor(private currentUserService: CurrentUserService, public modalService: NgbModal) {}
 
@@ -54,7 +55,7 @@ export class EvaluationResultsComponent implements OnInit {
 		modal.componentInstance.isPreview = false;
 		modal.componentInstance.formValue = formValue;
 		modal.componentInstance.disableForm = true;
-		modal.componentInstance.totalScore = evaluationResult.score;
+		modal.componentInstance.totalScore = evaluationResult.score / 20.0; // convert the score to out of 5
 	}
 
 	prepareAllEvaluationResultsArray(): void {
@@ -64,6 +65,8 @@ export class EvaluationResultsComponent implements OnInit {
 		});
 		if (this.evaluationResults.length) {
 			this.averageScore = this.averageScore / this.evaluationResults.length;
+			// convert averageScore to out of 5
+			this.averageScore = this.averageScore / 20.0;
 		}
 		this.interviewers.forEach(interviewer => {
 			if (!this.evaluationResults.find(evaluationResult => evaluationResult.by._id === interviewer._id)) {
