@@ -461,6 +461,11 @@
 			"offer_settings.at_least_one_unit_should_be_selected": "At least one unit should be selected",
 			"offer_settings.deleted": "Deleted",
 			"offer_settings.no_matched_benefits_found": "No Matched Benefits Found",
+			"offer_settings.monthly": "Monthly",
+			"offer_settings.yearly": "Yearly",
+			"offer_settings.salary_benefits": "Salary Benefits",
+			"offer_settings.show_yearly_benefits": "Show Yearly Benefits",
+			"offer_settings.no_units_found": "No Units Found",
 			"email_templates.email_templates": "Email Templates",
 			"email_templates.template_editor": "Template Editor",
 			"email_templates.template_editor_hint": "Template Variables that can be used in the Email: Example: ${variable}",
@@ -854,7 +859,10 @@
 		"registration": {},
 		"landing": {},
 		"page": {},
-		"page_not_found": { "head": "عفوا هذه الصفحة غير موجودة", "body": "الصفحة التي تبحث عنها غير موجودة" },
+		"page_not_found": {
+			"head": "عفوا هذه الصفحة غير موجودة",
+			"body": "الصفحة التي تبحث عنها غير موجودة"
+		},
 		"man_power_plan": {
 			"man_power_plan": "Man Power Plan",
 			"budgeted_vacancies": "Budgeted Vacancies",
@@ -1490,7 +1498,9 @@
 		}
 	},
 	"ar": {
-		"dashboard": { "add_new_role": "اضف دور جديد" },
+		"dashboard": {
+			"add_new_role": "اضف دور جديد"
+		},
 		"jobs": {},
 		"candidates": {},
 		"call": {},
