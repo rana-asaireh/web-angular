@@ -54,7 +54,7 @@
 					</div>
 					<div class="mb-2" *ngIf="interview.details.type === INTERVIEW_CHANNEL.ONLINE">
 						<a [href]="interview.details.online_meetings[0].link" target="_blank">
-							{{ interview.details.online_meetings[0].link }}
+							{{ 'talent_acquisition.click_here' | translate }}
 						</a>
 					</div>
 					<div class="mb-2" *ngIf="interview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE">
@@ -73,8 +73,12 @@
 			[maxSize]="2"
 		></hyr-pagination>
 	</div>
-	<div *ngIf="evaluationResults.length" class="bg-body">
-		<hyr-evaluation-results [evaluationResults]="evaluationResults" [jobPost]="jobPost"></hyr-evaluation-results>
+	<div *ngIf="evaluationResults.length && interviewersForActiveInterview.length" class="bg-body">
+		<hyr-evaluation-results
+			[evaluationResults]="evaluationResults"
+			[jobPost]="jobPost"
+			[interviewers]="interviewersForActiveInterview"
+		></hyr-evaluation-results>
 	</div>
 	<div
 		[formGroup]="interviewForm"
@@ -246,9 +250,12 @@
 			*ngIf="interviewForm.value.interviewChannel === INTERVIEW_CHANNEL.FACE_TO_FACE"
 		></hyr-form-input>
 
-		<div class="d-flex mt-3" *ngIf="interviewForm.value.interviewChannel === INTERVIEW_CHANNEL.ONLINE">
-			<hyr-form-input [input]="interviewId" [form]="interviewForm" class="col-md-6"></hyr-form-input>
-			<hyr-form-input [input]="interviewPassCode" [form]="interviewForm" class="col-md-6"></hyr-form-input>
+		<div class="col-md-6 mt-3" *ngIf="interviewForm.value.interviewChannel === INTERVIEW_CHANNEL.ONLINE">
+			<hyr-form-input [input]="meetingLinkType" [form]="interviewForm"></hyr-form-input>
+			<div class="d-flex mt-3">
+				<hyr-form-input [input]="interviewId" [form]="interviewForm" class="mr-2"></hyr-form-input>
+				<hyr-form-input [input]="interviewPassCode" [form]="interviewForm"></hyr-form-input>
+			</div>
 		</div>
 
 		<hyr-form-input [input]="evaluationFormsDropdown" [form]="interviewForm" class="mt-3 col-md-6"></hyr-form-input>

@@ -9,10 +9,11 @@ import {
 	INTERVIEW_TIME_TYPE,
 	TOAST_DEFAULT_DELAY,
 	INTERVIEW_DURATIONS_CUSTOM,
+	INTERVIEW_CHANNEL,
 	STAGE_ORDER,
 } from '@shared/constants';
 import { Applicant, CurrentStage } from '@shared/models/applicant';
-import { InterviewGETModel, InterviewGETModelPaginated } from '@shared/models/interview.model';
+import { Interviewer, InterviewGETModel, InterviewGETModelPaginated } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -46,6 +47,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	evaluationResults: EvaluationResult[] = [];
 	unsuccessfulStage: Stage | undefined;
 	activeInterview!: InterviewGETModel;
+	interviewersForActiveInterview: Interviewer[] = [];
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -110,6 +112,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			.subscribe(activeInterview => {
 				if (activeInterview.docs.length) {
 					this.activeInterview = activeInterview.docs[0];
+					this.interviewersForActiveInterview = this.activeInterview.interviewers;
 					this.talentAcquisitionService.getEvaluationResults(activeInterview.docs[0]._id).subscribe(data => {
 						this.evaluationResults = data;
 					});
@@ -240,7 +243,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					job_application: this.application._id,
 					type: formValue.interviewTimeType,
 					interviewers: formValue.interviewers,
-					link: formValue.interviewIdk,
 					slots: this.getInterviewPayloadSlots(formValue, this.selectedDates),
 				})
 				.subscribe(() => {
@@ -271,10 +273,16 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 							: formValue.interviewDuration,
 					time: new Date(yearMonthDay(formValue.date) + ' ' + hoursMinutesSeconds(formValue.time)),
 					timezone: formValue.timeZone,
-					// TODO: change this to what backend built
-					online_meetings: [
-						{ link: formValue.interviewId || '', passcode: formValue.interviewPassCode || '' },
-					],
+					online_meetings:
+						formValue.interviewChannel === INTERVIEW_CHANNEL.ONLINE
+							? [
+									{
+										link: formValue.interviewId,
+										passcode: formValue.interviewPassCode || '',
+										type: formValue.meetingLinkType,
+									},
+							  ]
+							: [],
 					evaluation_form: formValue.evaluationForms,
 					address: formValue.addressDetails,
 				},
@@ -300,8 +308,16 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 							),
 
 							timezone: formValue.timeZone,
-							// TODO: change this to what backend built
-							online_meetings: [{ link: formValue.interviewId, passcode: formValue.interviewPassCode }],
+							online_meetings:
+								formValue.interviewChannel === INTERVIEW_CHANNEL.ONLINE
+									? [
+											{
+												link: formValue.interviewId,
+												passcode: formValue.interviewPassCode || '',
+												type: formValue.meetingLinkType,
+											},
+									  ]
+									: [],
 							evaluation_form: formValue.evaluationForms,
 							address: formValue.addressDetails,
 						});

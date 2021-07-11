@@ -1,43 +1,57 @@
-<div class="pb-4">
-	<div
-		class="bg-white p-4 primary-border primary-radius mb-3 w-100"
-		*ngFor="let evaluationResult of evaluationResults"
-	>
-		<div class="d-flex justify-content-between">
-			<div class="row w-75">
-				<h6 class="fs-16 mx-2">{{ 'talent_acquisition.evaluation_details' | translate }}</h6>
-				<div class="col-12 d-flex flex-column fs-13">
-					<div class="d-flex">
-						<div class="col-3">{{ 'talent_acquisition.name_of_evaluator' | translate }}:</div>
-						<span>{{ evaluationResult.by | fullName }}</span>
-					</div>
-					<div class="d-flex">
-						<div class="col-3">{{ 'talent_acquisition.score' | translate }}:</div>
-						<span>{{ evaluationResult.score | number: '1.2-2' }}</span>
-					</div>
-					<div class="d-flex">
-						<div class="col-3">{{ 'talent_acquisition.date_submitted' | translate }}:</div>
-						<span>{{ evaluationResult.created_at | date: 'd MMMM, y' }}</span>
-					</div>
+<div
+	class="bg-white p-4 primary-border primary-radius mb-3 w-100"
+	*ngFor="let evaluationResult of allEvaluationResults"
+>
+	<div class="d-flex justify-content-between">
+		<div class="row w-75">
+			<h6 class="fs-16 mx-2">{{ 'talent_acquisition.evaluation_details' | translate }}</h6>
+			<div class="col-12 d-flex flex-column fs-13">
+				<div class="d-flex">
+					<div class="col-3">{{ 'talent_acquisition.name_of_evaluator' | translate }}:</div>
+					<span>{{ evaluationResult.by | fullName }}</span>
+				</div>
+				<div class="d-flex">
+					<div class="col-3">{{ 'talent_acquisition.score' | translate }}:</div>
+					<span *ngIf="evaluationResult.score">
+						{{ evaluationResult.score / 20 | number: '1.2-2' }}/{{ scoreFullMark }}
+					</span>
+					<span *ngIf="!evaluationResult.score">-</span>
+				</div>
+				<div class="d-flex">
+					<div class="col-3">{{ 'talent_acquisition.date_submitted' | translate }}:</div>
+					<span *ngIf="evaluationResult.created_at">{{
+						evaluationResult.created_at | date: 'd MMMM, y'
+					}}</span>
+					<span *ngIf="!evaluationResult.created_at">-</span>
 				</div>
 			</div>
-			<div class="d-flex flex-column align-items-md-end">
-				<label class="fs-14 font-weight-bold text-success">{{
-					'talent_acquisition.completed' | translate
-				}}</label>
-				<hyr-button
-					*ngIf="canViewEvaluation"
-					label="talent_acquisition.view_evaluation_form"
-					classes="btn-sm btn-outline-primary fs-13"
-					(clicked)="viewEvaluationForm(evaluationResult)"
-				></hyr-button>
-			</div>
 		</div>
-		<div class="d-flex flex-column fs-13">
-			<div class="mx-md-3 mt-3 bg-body px-2 pt-2" *ngIf="evaluationResult.evaluation_form.comment">
-				<h6>{{ 'talent_acquisition.comments' | translate }}</h6>
-				<p>{{ evaluationResult.evaluation_form.comment }}</p>
-			</div>
+		<div class="d-flex flex-column align-items-md-end">
+			<label *ngIf="evaluationResult.score" class="fs-14 font-weight-bold text-success">
+				{{ 'talent_acquisition.completed' | translate }}
+			</label>
+			<label *ngIf="!evaluationResult.score" class="fs-14 font-weight-bold text-warning">
+				{{ 'talent_acquisition.pending' | translate }}
+			</label>
+			<hyr-button
+				*ngIf="canViewEvaluation && evaluationResult.score"
+				label="talent_acquisition.view_evaluation_form"
+				classes="btn-sm btn-outline-primary fs-13"
+				(clicked)="viewEvaluationForm(evaluationResult)"
+			></hyr-button>
 		</div>
 	</div>
+	<div class="d-flex flex-column fs-13">
+		<div
+			class="mx-md-3 mt-3 bg-body px-2 pt-2"
+			*ngIf="evaluationResult.evaluation_form && evaluationResult.evaluation_form.comment"
+		>
+			<h6>{{ 'talent_acquisition.comments' | translate }}</h6>
+			<p>{{ evaluationResult.evaluation_form.comment }}</p>
+		</div>
+	</div>
+</div>
+<div class="bg-white d-flex align-items-baseline mt-3 p-3">
+	<h6 class="mr-2">{{ 'talent_acquisition.average_score' | translate }}:</h6>
+	{{ averageScore | number: '1.2-2' }}/{{ scoreFullMark }}
 </div>

@@ -865,7 +865,10 @@
 		"registration": {},
 		"landing": {},
 		"page": {},
-		"page_not_found": { "head": "عفوا هذه الصفحة غير موجودة", "body": "الصفحة التي تبحث عنها غير موجودة" },
+		"page_not_found": {
+			"head": "عفوا هذه الصفحة غير موجودة",
+			"body": "الصفحة التي تبحث عنها غير موجودة"
+		},
 		"man_power_plan": {
 			"man_power_plan": "Man Power Plan",
 			"budgeted_vacancies": "Budgeted Vacancies",
@@ -1503,7 +1506,9 @@
 		}
 	},
 	"ar": {
-		"dashboard": { "add_new_role": "اضف دور جديد" },
+		"dashboard": {
+			"add_new_role": "اضف دور جديد"
+		},
 		"jobs": {},
 		"candidates": {},
 		"call": {},
