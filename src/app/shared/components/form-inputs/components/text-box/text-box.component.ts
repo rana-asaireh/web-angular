@@ -41,7 +41,7 @@ export class TextBoxComponent implements OnInit {
 	}
 
 	keyup = () => {
-		if (this.input?.type === 'number') {
+		if (this.input?.type === 'number' && !this.input.config?.validateNumberOnBlur) {
 			this.validateMin();
 			this.validateMax();
 		}
@@ -50,6 +50,13 @@ export class TextBoxComponent implements OnInit {
 
 	onChange(): void {
 		this.inputChange.emit({ input: this.input, control: this.form.controls[this.input.key] });
+	}
+
+	onBlur(): void {
+		if (this.input?.type === 'number' && this.input.config?.validateNumberOnBlur) {
+			this.validateMin();
+			this.validateMax();
+		}
 	}
 
 	ngOnInit(): void {}
