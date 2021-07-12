@@ -125,6 +125,10 @@ export class JobSubmitComponent implements OnInit {
 						'orgStructureLevelApprovers',
 						level,
 					);
+					const levelHiringManagersControlName = this.jobPostSubmitService.getLevelControlName(
+						'orgStructureLevelHiringManagers',
+						level,
+					);
 					const levelControlName = this.jobPostSubmitService.getLevelControlName('orgStructureLevels', level);
 					const levelSelectedUnitId = formData.orgStructureLevels[levelControlName];
 					if (levelSelectedUnitId) {
@@ -146,11 +150,11 @@ export class JobSubmitComponent implements OnInit {
 						}
 						if (
 							formData.orgStructureLevelHiringManagers &&
-							formData.orgStructureLevelHiringManagers[levelApproversControlName] &&
+							formData.orgStructureLevelHiringManagers[levelHiringManagersControlName] &&
 							this.jobPostSubmitService.canEditHiringManagers
 						) {
 							hiringManagers.push({
-								admins: formData.orgStructureLevelHiringManagers[levelApproversControlName],
+								admins: formData.orgStructureLevelHiringManagers[levelHiringManagersControlName],
 								unit_id: levelSelectedUnitId,
 							});
 						} else {
@@ -259,9 +263,6 @@ export class JobSubmitComponent implements OnInit {
 					this.toastService.show(this.translateService.instant('man_power_plan.updated_successfully'), {
 						classname: 'bg-success text-light',
 						delay: TOAST_DEFAULT_DELAY,
-					});
-					this.jobPostSubmitService.getJobPost(this.id).subscribe(response => {
-						this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(response);
 					});
 					this.doExtraActions().then(() => {
 						this.activeModal.close();
