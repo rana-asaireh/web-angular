@@ -37,6 +37,7 @@ export class JobPostSubmitService {
 		if (basicDetailsOnly) {
 			return {
 				job_code: formData.job_code,
+				job_template: formData.job_template,
 				basic_details: {
 					org_structure_units: Object.values(formData.orgStructureLevels).filter(value => value) as string[],
 					title: formData.title,
@@ -51,6 +52,7 @@ export class JobPostSubmitService {
 		}
 		return {
 			job_code: formData.job_code,
+			job_template: formData.job_template,
 			basic_details: {
 				org_structure_units: Object.values(formData.orgStructureLevels).filter(value => value) as string[],
 				title: formData.title,
@@ -226,6 +228,7 @@ export class JobPostSubmitService {
 
 		const jobPostFormModel = {
 			job_code: jobPost.job_code,
+			job_template: jobPost.job_template,
 			// basic_details
 			orgStructureLevels,
 			orgStructureLevelsItem: jobPost.basic_details.org_structure_units,

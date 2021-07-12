@@ -75,7 +75,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		},
 	});
 	jobTemplates: InputBase<string> = new Dropdown({
-		key: 'job_templates',
+		key: 'job_template',
 		label: 'man_power_plan.job_templates',
 		config: {
 			inputClasses: 'mb-3',
@@ -714,7 +714,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		this.form.addControl('job_code', new FormControl(''));
-		this.form.addControl('job_templates', new FormControl(''));
+		this.form.addControl('job_template', new FormControl(''));
 		this.form.addControl('orgStructure', this.inputsGenerator.generateFormControl(this.orgStructure));
 		this.form.addControl('title', this.inputsGenerator.generateFormControl(this.title));
 		this.form.addControl('recruiters', this.inputsGenerator.generateFormControl(this.recruiters));
@@ -799,11 +799,17 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.onOrgStructureChange({ id: this.formInitialValue.orgStructure });
 				this.ref.detectChanges();
 			}
-			this.form.patchValue(this.formInitialValue);
+			if (this.formInitialValue) {
+				this.jobTemplates.options?.unshift({
+					id: -1,
+					key: this.formInitialValue.job_template._id,
+					value: this.formInitialValue.job_template.title,
+				});
+			}
+			this.form.patchValue({ ...this.formInitialValue, job_template: this.formInitialValue.job_template._id });
 			this.selectedOrgStructure?.levels.forEach(level => {
 				this.onOrgStructureLevelUnitSelected(level, true);
 			});
-
 			[...this.jobPostFieldService.dropdownFields, ...this.jobPostFieldService.tagsFields].forEach(fieldName => {
 				const fieldObject = this.extraDetailsFields.find(field => field.key === fieldName);
 				if (fieldObject) {
