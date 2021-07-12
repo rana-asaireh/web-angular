@@ -13,7 +13,7 @@ import {
 	STAGE_ORDER,
 } from '@shared/constants';
 import { Applicant, CurrentStage } from '@shared/models/applicant';
-import { InterviewGETModel, InterviewGETModelPaginated } from '@shared/models/interview.model';
+import { Interviewer, InterviewGETModel, InterviewGETModelPaginated } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -61,6 +61,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			max: 255,
 		},
 	};
+	interviewersForActiveInterview: Interviewer[] = [];
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -129,6 +130,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			.subscribe(activeInterview => {
 				if (activeInterview.docs.length) {
 					this.activeInterview = activeInterview.docs[0];
+					this.interviewersForActiveInterview = this.activeInterview.interviewers;
 					this.talentAcquisitionService.getEvaluationResults(activeInterview.docs[0]._id).subscribe(data => {
 						this.evaluationResults = data;
 					});

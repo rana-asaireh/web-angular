@@ -63,6 +63,7 @@ export interface Details {
 export interface SubBenefit {
 	_id: string;
 	name: string;
+	value: number;
 	percentage: number;
 }
 
@@ -85,8 +86,8 @@ export interface BenefitItem {
 	_id: string;
 	deleted: boolean;
 	salary_scale_units: SalaryScaleUnit[];
-	countries: Country[];
-	cities: City[];
+	country: Country;
+	city: City;
 	organization_structure: OrganizationStructure;
 	candidate_nationalities: CandidateNationality[];
 	benefits: Benefit[];

@@ -19,7 +19,7 @@
 								[controlName]="'name'"
 								[input]="salaryScaleLevelInputs[index]"
 								[form]="levelGroup(index)"
-								(dropdownChanged)="generateSalaryScale()"
+								(dropdownChanged)="salaryScaleLevelChanged()"
 							></hyr-form-input>
 						</div>
 					</div>
@@ -60,7 +60,7 @@
 					</div>
 					<div class="mt-3 mb-2">
 						<h6>
-							{{ 'talent_acquisition.salary_to_be_offer' | translate }} ({{ defaultCurrency }})
+							{{ 'talent_acquisition.base_salary' | translate }} ({{ defaultCurrency }})
 							<span class="fs-13 text-black">({{ 'talent_acquisition.monthly' | translate }})</span>
 						</h6>
 						<hyr-form-input
