@@ -184,8 +184,8 @@ export class BenefitsMainInputsComponent implements OnInit {
 							multiple: true,
 							currentOption: {
 								id: this.benefitDetails ? 0 : -1,
-								key: this.benefitDetails?.candidate_nationalities[0]._id,
-								value: this.benefitDetails?.candidate_nationalities[0].job_post,
+								key: this.benefitDetails?.candidate_nationalities[0]?._id,
+								value: this.benefitDetails?.candidate_nationalities[0]?.job_post,
 							},
 						},
 					};
