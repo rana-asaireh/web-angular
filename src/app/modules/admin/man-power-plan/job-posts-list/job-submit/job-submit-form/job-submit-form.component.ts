@@ -754,10 +754,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	selectJobTemplate(event?: any): void {
 		if (event?.id) {
-			// TODO: refactor job post component
-			const fullDetailsButton = document?.querySelector('#full-details button') as HTMLElement;
-			fullDetailsButton?.click();
-
+			this.isFullDetails = true;
+			this.loadFullDetailsDropdownValues();
 			this.jobTemplatesService.getTemplate(event?.id).subscribe((template: any) => {
 				const [, , , , , sector, functionalArea] = this.extraDetailsFields;
 				sector?.options?.unshift({

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { OrgStructure } from '@shared/models/org-structure';
 import { Admin, AdminsList } from '@shared/models/admin.model';
@@ -27,7 +27,6 @@ export class JobSubmitComponent implements OnInit {
 	@Input() id = '';
 	@Input() formInitialValue: any = null;
 	@Input() isEdit = false;
-	@Output() fullDetailsOpened: EventEmitter<any> = new EventEmitter();
 	requestJob = false;
 	isFullDetails = false;
 	form: FormGroup = new FormGroup({});
@@ -36,7 +35,6 @@ export class JobSubmitComponent implements OnInit {
 	admins: AdminsList | null = null;
 	recruitersList: AdminsList | null = null;
 	salaryScaleLevels: ScaleLevel[] = [];
-	salaryScaleLevelsCopy: ScaleLevel[] = [];
 	nominatedCandidatesCVsUploaded: boolean[] = [];
 	nominatedCandidatesEmailsUnique: boolean[] = [];
 
@@ -76,7 +74,6 @@ export class JobSubmitComponent implements OnInit {
 			this.orgStructureList = currentUserOrgStructures;
 			this.admins = admins;
 			this.recruitersList = { ...admins };
-			this.salaryScaleLevelsCopy = salaryScaleStructure;
 			// if id passed, then we are editing job post
 			if (this.id) {
 				this.salaryScaleLevels = salaryScaleStructure;
@@ -306,9 +303,6 @@ export class JobSubmitComponent implements OnInit {
 
 	seeFullDetails(): void {
 		this.isFullDetails = true;
-		this.salaryScaleLevels = this.salaryScaleLevelsCopy;
-		// here we need to save the data already entered and bring it up on the full form\
-		this.fullDetailsOpened.emit(true);
 	}
 
 	doExtraActions(): Promise<any> {
