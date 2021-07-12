@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { OrgStructure } from '@shared/models/org-structure';
-import { Admin, AdminsList } from '@shared/models/admin.model';
+import { AdminsList } from '@shared/models/admin.model';
 import { ScaleLevel } from '@shared/models/salary-scale';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { JobPostListService } from '../../job-post-list.service';
@@ -115,6 +115,10 @@ export class JobSubmitComponent implements OnInit {
 				const levelsApprovers: UnitApprover[] = [];
 				const hiringManagers: any[] = [];
 				orgStructure.levels.forEach(level => {
+					const levelHiringManagersControlName = this.jobPostSubmitService.getLevelControlName(
+						'orgStructureLevelHiringManagers',
+						level,
+					);
 					const levelApproversControlName = this.jobPostSubmitService.getLevelControlName(
 						'orgStructureLevelApprovers',
 						level,
@@ -124,33 +128,21 @@ export class JobSubmitComponent implements OnInit {
 					if (levelSelectedUnitId) {
 						if (
 							formData.orgStructureLevelApprovers &&
-							formData.orgStructureLevelApprovers[levelApproversControlName] &&
+							formData.orgStructureLevelApprovers[levelApproversControlName]?.length &&
 							this.jobPostSubmitService.canEditApprovers
 						) {
 							levelsApprovers.push({
 								unit_id: levelSelectedUnitId,
 								admins: formData.orgStructureLevelApprovers[levelApproversControlName],
 							});
-						} else {
-							const un = level.units.find(unitObject => unitObject._id === levelSelectedUnitId);
-							levelsApprovers.push({
-								admins: un.approvers.map((hiringManager: Admin) => hiringManager._id),
-								unit_id: levelSelectedUnitId,
-							});
 						}
 						if (
 							formData.orgStructureLevelHiringManagers &&
-							formData.orgStructureLevelHiringManagers[levelApproversControlName] &&
+							formData.orgStructureLevelHiringManagers[levelHiringManagersControlName]?.length &&
 							this.jobPostSubmitService.canEditHiringManagers
 						) {
 							hiringManagers.push({
-								admins: formData.orgStructureLevelHiringManagers[levelApproversControlName],
-								unit_id: levelSelectedUnitId,
-							});
-						} else {
-							const un = level.units.find(unitObject => unitObject._id === levelSelectedUnitId);
-							hiringManagers.push({
-								admins: un.hiring_managers.map((hiringManager: Admin) => hiringManager._id),
+								admins: formData.orgStructureLevelHiringManagers[levelHiringManagersControlName],
 								unit_id: levelSelectedUnitId,
 							});
 						}
