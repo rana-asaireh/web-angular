@@ -264,7 +264,6 @@
 			<div class="d-flex">
 				<div class="col-12 px-4 py-3">
 					<hyr-editor
-						[disabled]="jobDescription.disabled"
 						[editorData]="(jobDescription && jobDescription.value) || ''"
 						(changed)="jobDescriptionChanged($event)"
 					></hyr-editor>
@@ -282,7 +281,6 @@
 			<div class="d-flex">
 				<div class="col-12 px-4 py-3">
 					<hyr-editor
-						[disabled]="jobRequirements.disabled"
 						[editorData]="(jobRequirements && jobRequirements.value) || ''"
 						(changed)="jobRequirementsChanged($event)"
 					></hyr-editor>
