@@ -19,9 +19,9 @@ export class SalaryBenefitsService {
 	 * get salary benefits
 	 * @return Observable
 	 */
-	getSalaryBenefits(status: string = FilterStatusOptions.ACTIVE): Observable<JobBenefit> {
+	getSalaryBenefits(status: string = FilterStatusOptions.ACTIVE, page?: number): Observable<JobBenefit> {
 		return this.http
-			.get(`${apiPaths.admin.offerSettings.salaryBenefitsList}?status=${status}&sort=createdAt:-1`)
+			.get(`${apiPaths.admin.offerSettings.salaryBenefitsList}?status=${status}&page=${page}&sort=createdAt:-1`)
 			.pipe(
 				map((data: any) => {
 					return data as JobBenefit;
@@ -49,14 +49,14 @@ export class SalaryBenefitsService {
 				})
 				.filter((level: string) => level),
 			organization_structure: salaryBenefitsData.mainInfo.org_structure,
-			countries:
+			country:
 				salaryBenefitsData.mainInfo.country && salaryBenefitsData.mainInfo.country.length
-					? [salaryBenefitsData.mainInfo.country]
-					: [],
-			cities:
+					? salaryBenefitsData.mainInfo.country
+					: undefined,
+			city:
 				salaryBenefitsData.mainInfo.city && salaryBenefitsData.mainInfo.city.length
-					? [salaryBenefitsData.mainInfo.city]
-					: [],
+					? salaryBenefitsData.mainInfo.city
+					: undefined,
 			candidate_nationalities: salaryBenefitsData.mainInfo.nationality,
 			benefits: salaryBenefitsData.mainBenefits.map((benefit: any) => {
 				return {

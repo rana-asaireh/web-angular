@@ -17,12 +17,12 @@
 		[class.bg-body]="selectedFolderId === folder._id"
 		*ngFor="let folder of folderList.docs"
 	>
-		<div class="d-flex align-items-center p-1">
+		<div class="d-flex align-items-center p-1 mt-3">
 			<div>
 				<div class="folder-head rounded-top"></div>
 				<div class="folder rounded-right rounded-bottom"></div>
 			</div>
-			<a class="mb-0 mx-2" [routerLink]="'./' + folder._id">
+			<a class="mb-0 mt-2 mx-2 font-weight-bold" [routerLink]="'./' + folder._id">
 				{{ folder.name }}
 			</a>
 		</div>
