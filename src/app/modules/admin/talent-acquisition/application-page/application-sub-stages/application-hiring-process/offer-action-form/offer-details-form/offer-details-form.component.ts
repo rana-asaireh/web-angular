@@ -517,7 +517,7 @@ export class OfferDetailsFormComponent implements OnInit {
                     </html>`;
 	}
 
-	OfferLettersSearched(event: any): void {
+	offerLettersSearched(event: any): void {
 		this.getOfferLetters(event.data.term);
 	}
 }

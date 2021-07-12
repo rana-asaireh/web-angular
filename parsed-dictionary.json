@@ -56,7 +56,8 @@
 			"position": "Position",
 			"project": "Project",
 			"no_statistics_available": "No Statistics Available",
-			"top_keyword_searches_run": "Top Keyword Searches Run"
+			"top_keyword_searches_run": "Top Keyword Searches Run",
+			"dashboard": "Dashboard"
 		},
 		"signup": {
 			"first_name": "First Name",
@@ -372,6 +373,7 @@
 			"offer_settings.update_offer_letter": "Update Offer Letter",
 			"offer_settings.name_offer_letter": "Name of Offer Letter",
 			"offer_settings.offer_letter": "Offer Letter",
+			"offer_settings.offer_letters": "Offer Letters",
 			"offer_settings.save": "Save",
 			"offer_settings.update": "Update",
 			"offer_settings.list_of_variables": "List of Variables",
@@ -543,6 +545,10 @@
 			"stages_builder.in_charge_required": "In charge required",
 			"stages_builder.update": "Update",
 			"stages_builder.is_two_way_upload": "Is two way upload",
+			"stages_builder.exclude_project_locations": "Exclude project locations",
+			"stages_builder.exclude_candidate_nationalities": "Exclude candidate nationalities",
+			"stages_builder.exclude_countries_of_residence": "Exclude countries of residence",
+			"stages_builder.country_of_residence": "Country Of Residence",
 			"dictionary.create_new": "Create New",
 			"dictionary.export_excel_file": "Export Excel File",
 			"dictionary.key": "Key",
@@ -859,10 +865,7 @@
 		"registration": {},
 		"landing": {},
 		"page": {},
-		"page_not_found": {
-			"head": "عفوا هذه الصفحة غير موجودة",
-			"body": "الصفحة التي تبحث عنها غير موجودة"
-		},
+		"page_not_found": { "head": "عفوا هذه الصفحة غير موجودة", "body": "الصفحة التي تبحث عنها غير موجودة" },
 		"man_power_plan": {
 			"man_power_plan": "Man Power Plan",
 			"budgeted_vacancies": "Budgeted Vacancies",
@@ -1242,7 +1245,6 @@
 			"fields_rating": "{{rating}} rating",
 			"candidate_s_moved_successfully": "Candidate(s) moved successfully",
 			"moved_interview_successfully": "Moved interview successfully",
-			"interview_id": "Interview Id",
 			"interview_pass_code": "Interview Pass Code",
 			"no_cv_found_for_this_candidate": "No CV found for this candidate",
 			"hiring_managers": "Hiring Managers",
@@ -1270,6 +1272,7 @@
 			"salary_structure": "Salary Structure",
 			"generate": "Generate",
 			"generating": "Generating...",
+			"preview": "Preview",
 			"submit_for_approvers": "Submit for Approvers",
 			"generate_new_offer_letter": "Generate New Offer",
 			"reason": "Reason",
@@ -1371,6 +1374,8 @@
 			"upload_date": "Upload Date",
 			"candidate_added_to_folder_successfully": "Candidate added to folder successfully",
 			"no_history_found": "No history found for this candidate",
+			"other": "other",
+			"click_here": "Click Here",
 			"accept_profile": "Accept Profile",
 			"reject_profile": "Reject Profile",
 			"comment": "Comment",
@@ -1379,7 +1384,8 @@
 			"interview_results": "Interview Results",
 			"applicant": "Applicant",
 			"evaluator": "Evaluator",
-			"average_score": "Average Score"
+			"average_score": "Average Score",
+			"reason_with_question_mark": "Reason?"
 		},
 		"candidate_search": {
 			"all_candidates": "All candidates",
@@ -1498,9 +1504,7 @@
 		}
 	},
 	"ar": {
-		"dashboard": {
-			"add_new_role": "اضف دور جديد"
-		},
+		"dashboard": { "add_new_role": "اضف دور جديد" },
 		"jobs": {},
 		"candidates": {},
 		"call": {},
