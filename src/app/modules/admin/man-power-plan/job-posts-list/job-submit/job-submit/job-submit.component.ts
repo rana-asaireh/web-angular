@@ -11,12 +11,13 @@ import { OrgStructureUnitsService } from '../../../../org-structure/org-structur
 import { SalaryScaleService } from '../../../../offer-settings/salary-scale/service/salary-scale.service';
 import { TranslateService } from '@ngx-translate/core';
 import { combineLatest } from 'rxjs';
-import { JOB_POST_ITEM_ACTIONS, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { FIXED_ROLES_KEYS, JOB_POST_ITEM_ACTIONS, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { JobPost, UnitApprover } from '@shared/models/job-post.model';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { JobPostSubmitService } from '../job-post-submit.service';
+import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 
 @Component({
 	selector: 'hyr-job-submit',
@@ -35,6 +36,7 @@ export class JobSubmitComponent implements OnInit {
 	loading = false;
 	admins: AdminsList | null = null;
 	recruitersList: AdminsList | null = null;
+	hiringManagersList: AdminsList | null = null;
 	salaryScaleLevels: ScaleLevel[] = [];
 	salaryScaleLevelsCopy: ScaleLevel[] = [];
 	nominatedCandidatesCVsUploaded: boolean[] = [];
@@ -52,6 +54,7 @@ export class JobSubmitComponent implements OnInit {
 		private activatedRoute: ActivatedRoute,
 		private location: Location,
 		private router: Router,
+		private usersService: UsersService,
 	) {}
 
 	ngOnInit(): void {
@@ -72,11 +75,14 @@ export class JobSubmitComponent implements OnInit {
 			this.orgStructureUnitsService.getAdmins('active', 1000),
 			// here we need to load salary scale levels
 			this.salaryScaleService.getSalaryScaleLevels(),
-		]).subscribe(([currentUserOrgStructures, admins, salaryScaleStructure]) => {
+			this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.HIRING_MANAGER),
+			this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER),
+		]).subscribe(([currentUserOrgStructures, admins, salaryScaleStructure, hiringManagers, recruiters]) => {
 			this.orgStructureList = currentUserOrgStructures;
 			this.admins = admins;
-			this.recruitersList = { ...admins };
+			this.recruitersList = recruiters;
 			this.salaryScaleLevelsCopy = salaryScaleStructure;
+			this.hiringManagersList = hiringManagers;
 			// if id passed, then we are editing job post
 			if (this.id) {
 				this.salaryScaleLevels = salaryScaleStructure;

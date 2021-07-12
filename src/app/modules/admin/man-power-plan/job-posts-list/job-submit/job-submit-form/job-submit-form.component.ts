@@ -32,7 +32,7 @@ import { GendersService } from '../../../../dropdown-values/genders/genders.serv
 import { MaritalStatusesService } from '../../../../dropdown-values/marital-status/marital-statuses.service';
 import { BenefitsService } from '../../../../dropdown-values/benifts/benefits.service';
 import { ListService } from '../../../../dropdown-values/list/list.service';
-import { Role, User } from '@shared/models/user.model';
+import { User } from '@shared/models/user.model';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { apiPaths } from '@shared/api-paths';
@@ -51,6 +51,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() orgStructureList: OrgStructure[] = [];
 	@Input() adminList: AdminsList | null = null;
 	@Input() recruitersList: AdminsList | null = null;
+	@Input() hiringManagersList: AdminsList | null = null;
 	@Input() salaryScaleLevels: ScaleLevel[] = [];
 	@Input() nominatedCandidatesCVsUploaded!: boolean[];
 	@Input() nominatedCandidatesEmailsUnique!: boolean[];
@@ -887,7 +888,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						hideTopLabel: true,
 					},
 					// here we need to filter approvers dropdown to show the selected
-					options: this.adminList?.docs.map((admin, adminIndex) => {
+					options: this.hiringManagersList?.docs.map((admin, adminIndex) => {
 						return {
 							id: adminIndex,
 							key: admin._id,
@@ -1124,17 +1125,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	onSubmit(): void {}
 
 	setRecruitersInDropdown(): void {
-		this.recruiters.options = this.recruitersList?.docs
-			.filter(recruiter => {
-				return (recruiter.roles as Role[]).some((role: Role) => role.name === 'Recruiter');
-			})
-			.map((recruiter, index) => {
-				return {
-					key: recruiter._id,
-					id: index,
-					value: this.fullNamePipe.transform(recruiter as any),
-				};
-			});
+		this.recruiters.options = this.recruitersList?.docs.map((recruiter, index) => {
+			return {
+				key: recruiter._id,
+				id: index,
+				value: this.fullNamePipe.transform(recruiter as any),
+			};
+		});
 	}
 
 	loadCountries(page: number, keepOldValues: boolean, fieldName: string, term?: string): void {
