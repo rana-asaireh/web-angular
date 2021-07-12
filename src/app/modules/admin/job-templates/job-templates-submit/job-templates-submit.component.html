@@ -1,0 +1,6 @@
+<div class="page-head py-2 mb-2">
+	<h2 class="fs-18 mb-0">
+		{{ 'settings.job_templates.' + (id ? 'edit' : 'add_new') | translate }}
+	</h2>
+</div>
+<hyr-job-templates-form (formSubmitted)="formSubmitted($event)" [formValue]="data"></hyr-job-templates-form>

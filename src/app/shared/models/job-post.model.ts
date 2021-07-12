@@ -77,6 +77,7 @@ export interface SelectionCriteria {
 export interface JobPost {
 	basic_details: BasicDetails;
 	extra_details?: ExtraDetails;
+	job_code: string;
 	preferable?: Preferable;
 	selection_criteria?: SelectionCriteria;
 }
@@ -249,6 +250,7 @@ export interface JobPostGETModel {
 	status_history: any[];
 	created_at: string;
 	updated_at: string;
+	job_code: string;
 	applied?: boolean;
 	publishing_date?: Date;
 	job_post_number: number;

@@ -1,0 +1,67 @@
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit()" class="text-capitalize">
+	<div class="d-flex flex-column justify-content-between p-3 w-100 bg-white">
+		<div class="row my-1">
+			<hyr-form-input class="col-12 col-md-4" [input]="title" [form]="formGroup"></hyr-form-input>
+		</div>
+		<hr />
+		<div class="row my-1">
+			<hyr-form-input class="col-12 col-md-4" [input]="code" [form]="formGroup"></hyr-form-input>
+			<hyr-form-input class="col-12 col-md-4" [input]="jobTitle" [form]="formGroup"></hyr-form-input>
+		</div>
+
+		<div class="row my-1">
+			<hyr-form-input
+				class="col-12 col-md-4 text-capitalize w-100"
+				[class]="'w-100'"
+				[input]="sector"
+				[form]="formGroup"
+				(dropDownSearch)="getSectorsList($event)"
+			></hyr-form-input>
+			<hyr-form-input
+				class="col-12 col-md-4 text-capitalize w-100"
+				[class]="'w-100'"
+				[input]="functionalArea"
+				[form]="formGroup"
+				(dropDownSearch)="getFunctionalAreasList($event)"
+			></hyr-form-input>
+		</div>
+		<div class="row my-1">
+			<div class="col-12 py-3">
+				<div class="card">
+					<div class="card-header">
+						{{ jobDescription.label | translate }}
+					</div>
+					<div class="card-body">
+						<hyr-editor
+							[editorData]="(jobDescriptionField && jobDescriptionField.value) || ''"
+							(changed)="valueChanged($event, jobDescriptionField)"
+						></hyr-editor>
+					</div>
+				</div>
+			</div>
+			<div class="col-12 py-3">
+				<div class="card">
+					<div class="card-header">
+						{{ jobRequirements.label | translate }}
+					</div>
+					<div class="card-body">
+						<hyr-editor
+							[editorData]="(jobRequirementsField && jobRequirementsField.value) || ''"
+							(changed)="valueChanged($event, jobRequirementsField)"
+						></hyr-editor>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="row my-3 mt-2">
+			<hyr-button
+				type="submit"
+				class="w-100 col-12 col-md-2"
+				[classes]="'btn btn-primary text-capitalize w-100'"
+				[label]="label | translate"
+				[disabled]="formGroup.invalid"
+			>
+			</hyr-button>
+		</div>
+	</div>
+</form>

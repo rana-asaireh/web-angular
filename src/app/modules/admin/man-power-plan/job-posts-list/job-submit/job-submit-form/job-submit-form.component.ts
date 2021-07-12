@@ -1,3 +1,4 @@
+import { JobTemplateService } from './../../../../job-templates/services/job-template.service';
 import { ChangeDetectorRef, Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { Level, OrgStructure, Unit } from '@shared/models/org-structure';
 import { AdminsList } from '@shared/models/admin.model';
@@ -62,6 +63,24 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		config: {
 			inputClasses: 'mb-3',
 			labelSize: 'fs-15',
+		},
+	});
+	jobCode: InputBase<string> = new TextBox({
+		key: 'job_code',
+		label: 'man_power_plan.job_code',
+		validation: { required: true },
+		config: {
+			inputClasses: 'mb-3',
+			labelSize: 'fs-15',
+		},
+	});
+	jobTemplates: InputBase<string> = new Dropdown({
+		key: 'job_templates',
+		label: 'man_power_plan.job_templates',
+		config: {
+			inputClasses: 'mb-3',
+			labelSize: 'fs-15',
+			isSearchable: true,
 		},
 	});
 	orgStructure: InputBase<string> = new Dropdown({
@@ -250,6 +269,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			validation: { required: true },
 			lastRequestedPage: 0,
 			lastScroll: 0,
+			configs: {
+				isReadOnly: false,
+			},
 		},
 		{
 			key: 'functionalArea',
@@ -666,7 +688,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	cityOfTheJobInfo!: { cityOfTheJobList: CitiesList; term: string };
 	nationalitiesInfo!: { nationalitiesList: CountriesList; term: string };
 	countryInfo!: { countryList: CountriesList; term: string };
-
+	jobTemplatesList: any;
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
@@ -681,6 +703,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		private languagesService: LanguagesService,
 		private visaStatusesService: VisaStatusesService,
 		private gendersService: GendersService,
+		private jobTemplatesService: JobTemplateService,
 		private martialStatusService: MaritalStatusesService,
 		private benefitsService: BenefitsService,
 		private inputsGeneratorService: InputsGeneratorService,
@@ -690,6 +713,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnInit(): void {
+		this.form.addControl('job_code', new FormControl(''));
+		this.form.addControl('job_templates', new FormControl(''));
 		this.form.addControl('orgStructure', this.inputsGenerator.generateFormControl(this.orgStructure));
 		this.form.addControl('title', this.inputsGenerator.generateFormControl(this.title));
 		this.form.addControl('recruiters', this.inputsGenerator.generateFormControl(this.recruiters));
@@ -711,8 +736,52 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (this.isFullDetails) {
 			this.loadFullDetailsDropdownValues();
 		}
+		this.loadJobTemplates();
 	}
 
+	loadJobTemplates(event?: any): void {
+		this.jobTemplatesService.get({ name: event?.data?.term || '' }).subscribe((templates: any) => {
+			this.jobTemplatesList = templates.docs;
+			this.jobTemplates.options = templates?.docs?.map((template: any, index: number) => {
+				return {
+					id: index,
+					key: template._id,
+					value: template.title,
+				};
+			});
+		});
+	}
+
+	selectJobTemplate(event?: any): void {
+		if (event?.id) {
+			// TODO: refactor job post component
+			const fullDetailsButton = document?.querySelector('#full-details button') as HTMLElement;
+			fullDetailsButton?.click();
+
+			this.jobTemplatesService.getTemplate(event?.id).subscribe((template: any) => {
+				const [, , , , , sector, functionalArea] = this.extraDetailsFields;
+				sector?.options?.unshift({
+					id: -1,
+					key: template.sector._id,
+					value: template.sector.job_post || template.sector.job_seeker,
+				});
+				functionalArea?.options?.unshift({
+					id: -1,
+					key: template.functional_area._id,
+					value: template.functional_area.job_post || template.functional_area.job_seeker,
+				});
+				this.ref.detectChanges();
+				this.form.patchValue({
+					title: template.job_title,
+					jobDescription: template.job_description,
+					jobRequirements: template.job_requirements,
+					sector: template.sector._id,
+					job_code: template.job_code,
+					functionalArea: template.functional_area._id,
+				});
+			});
+		}
+	}
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.orgStructureList?.currentValue && this.orgStructureList) {
 			this.orgStructure.options = this.orgStructureList.map((orgStructure, index) => {
@@ -755,6 +824,17 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (changes.recruitersList?.currentValue) {
 			this.setRecruitersInDropdown();
 		}
+		if (changes.jobTemplatesList?.currentValue) {
+			this.jobTemplates.options = changes.jobTemplatesList?.currentValue?.docs?.map(
+				(template: any, index: number) => {
+					return {
+						id: index,
+						key: template._id,
+						value: template.title,
+					};
+				},
+			);
+		}
 		if (changes.isFullDetails?.currentValue) {
 			this.loadFullDetailsDropdownValues();
 		}
@@ -771,7 +851,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.loadCountries(1, false, 'countryOfTheJob');
 			this.loadCountries(1, false, 'country');
 			this.loadCountries(1, false, 'nationalities');
-			this.loadSectors(1, false);
+			this.loadSectors(1, true);
 			this.loadFunctionalArea(1, false);
 			this.loadExperienceLevels(1, false);
 			this.loadSkills(1, false);
