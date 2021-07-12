@@ -245,7 +245,7 @@ export class OfferDetailsFormComponent implements OnInit {
 			if (totalBenefitsValue) {
 				this.benefitsList += `<tr>
                 <td class="salary-benefit"> ${this.translateService.instant(
-					'settings.offer_settings.total_benefits_value',
+					'settings.offer_settings.salary_to_be_offered',
 				)}</td>
                 <td class="salary-benefit">${
 					parseFloat(String(totalBenefitsValue)).toFixed(2) + ' ' + this.defaultCurrency
