@@ -57,7 +57,10 @@ export class SalaryBenefitsService {
 				salaryBenefitsData.mainInfo.city && salaryBenefitsData.mainInfo.city.length
 					? [salaryBenefitsData.mainInfo.city]
 					: [],
-			candidate_nationalities: salaryBenefitsData.mainInfo.nationality,
+			candidate_nationalities:
+				salaryBenefitsData.mainInfo.nationality && salaryBenefitsData.mainInfo.nationality.length
+					? salaryBenefitsData.mainInfo.nationality
+					: [],
 			benefits: salaryBenefitsData.mainBenefits.map((benefit: any) => {
 				return {
 					name: benefit.name,
