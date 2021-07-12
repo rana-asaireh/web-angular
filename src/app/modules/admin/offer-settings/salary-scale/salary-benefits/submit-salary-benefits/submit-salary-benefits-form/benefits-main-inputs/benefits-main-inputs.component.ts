@@ -5,7 +5,7 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { CountriesAndCitiesService } from '../../../../../../dropdown-values/countries-and-cities/countries-and-cities.service';
-import { OrgStructureService } from '../../../../../../org-structure/service/org-structure.service';
+// import { OrgStructureService } from '../../../../../../org-structure/service/org-structure.service';
 import { BenefitItem, CandidateNationality } from '@shared/models/job-benefit.model';
 import { Nationality } from '@shared/models/profile.model';
 
@@ -18,8 +18,7 @@ export class BenefitsMainInputsComponent implements OnInit {
 	constructor(
 		private salaryBenefitsService: SalaryBenefitsService,
 		private inputsGenerator: InputsGeneratorService,
-		private countriesAndCitiesService: CountriesAndCitiesService,
-		private orgStructureService: OrgStructureService,
+		private countriesAndCitiesService: CountriesAndCitiesService, // private orgStructureService: OrgStructureService,
 	) {}
 
 	@Input() formGroup: FormGroup = new FormGroup({});
@@ -38,14 +37,14 @@ export class BenefitsMainInputsComponent implements OnInit {
 			isSearchable: true,
 		},
 	});
-	orgStructure = new Dropdown({
+	/* orgStructure = new Dropdown({
 		key: 'org_structure',
 		label: 'settings.offer_settings.organization_structure',
 		options: [],
 		config: {
 			isSearchable: true,
 		},
-	});
+	}); */
 	country = new Dropdown({
 		key: 'country',
 		label: 'settings.offer_settings.country',
@@ -76,7 +75,7 @@ export class BenefitsMainInputsComponent implements OnInit {
 	levelSchemas: any = [];
 
 	ngOnInit(): void {
-		this.getOrgStructuresList();
+		// this.getOrgStructuresList();
 		this.getCountriesList();
 		this.getNationalitiesList();
 		this.generateMainInfoControls();
@@ -85,17 +84,21 @@ export class BenefitsMainInputsComponent implements OnInit {
 	generateMainInfoControls(): void {
 		// init data in update case
 		if (this.benefitDetails && this.action === 'update') {
-			this.country.value = this.benefitDetails.countries[0]?._id;
-			this.city.value = this.benefitDetails.cities[0]?._id;
+			this.country.value = this.benefitDetails.country?._id;
+			this.city.value = this.benefitDetails.city?._id;
 			this.nationality.value = this.benefitDetails.candidate_nationalities?.map((item: CandidateNationality) => {
 				return item._id;
 			});
-			this.orgStructure.value = this.benefitDetails.organization_structure?._id;
+			// this.orgStructure.value = this.benefitDetails.organization_structure?._id;
 		}
 
 		this.formGroup.addControl(
 			'mainInfo',
-			this.inputsGenerator.generateFormGroup([this.orgStructure, this.country, this.city, this.nationality]),
+			this.inputsGenerator.generateFormGroup([
+				/* this.orgStructure, */ this.country,
+				this.city,
+				this.nationality,
+			]),
 		);
 	}
 
@@ -111,7 +114,7 @@ export class BenefitsMainInputsComponent implements OnInit {
 		return this.formGroup.get('mainInfo') as FormGroup;
 	}
 
-	getOrgStructuresList(searchQuery: any = ''): any {
+	/* 	getOrgStructuresList(searchQuery: any = ''): any {
 		this.orgStructureService
 			.getAll({ name: searchQuery?.data?.term ? searchQuery?.data?.term : '' })
 			.subscribe((data: any) => {
@@ -123,14 +126,14 @@ export class BenefitsMainInputsComponent implements OnInit {
 							isSearchable: true,
 							currentOption: {
 								id: this.benefitDetails ? 0 : -1,
-								key: this.benefitDetails?.organization_structure._id,
-								value: this.benefitDetails?.organization_structure.name,
+								key: this.benefitDetails?.organization_structure?._id,
+								value: this.benefitDetails?.organization_structure?.name,
 							},
 						},
 					};
 				}
 			});
-	}
+	} */
 
 	getCountriesList(searchQuery: any = ''): void {
 		this.countriesAndCitiesService
@@ -144,14 +147,14 @@ export class BenefitsMainInputsComponent implements OnInit {
 							isSearchable: true,
 							currentOption: {
 								id: this.benefitDetails ? 0 : -1,
-								key: this.benefitDetails?.countries[0]?._id,
-								value: this.benefitDetails?.countries[0]?.job_post,
+								key: this.benefitDetails?.country?._id,
+								value: this.benefitDetails?.country?.job_post,
 							},
 						},
 					};
 
-					if (this.benefitDetails?.countries[0]?._id) {
-						this.selectedCountryId = this.benefitDetails?.countries[0]?._id;
+					if (this.benefitDetails?.country?._id) {
+						this.selectedCountryId = this.benefitDetails?.country?._id;
 						this.getCitiesList();
 					}
 				}
@@ -204,10 +207,10 @@ export class BenefitsMainInputsComponent implements OnInit {
 						options: this.salaryBenefitsService.fillDropDownOptions(data.docs),
 						config: {
 							isSearchable: true,
-							currentOption: this.benefitDetails?.cities[0] && {
+							currentOption: this.benefitDetails?.city && {
 								id: this.benefitDetails ? 0 : -1,
-								key: this.benefitDetails?.cities[0]._id,
-								value: this.benefitDetails?.cities[0].job_post,
+								key: this.benefitDetails?.city._id,
+								value: this.benefitDetails?.city.job_post,
 							},
 						},
 					};

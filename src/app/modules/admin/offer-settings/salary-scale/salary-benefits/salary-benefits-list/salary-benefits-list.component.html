@@ -29,16 +29,18 @@
 								<label class="font-weight-bold">{{
 									'settings.offer_settings.project_name' | translate
 								}}</label>
-								<span class="text-black px-3">: {{ benefit.organization_structure.name }}</span>
+								<span class="text-black px-3" *ngIf="benefit.organization_structure"
+									>: {{ benefit.organization_structure.name }}</span
+								>
 							</div>
 							<div class="border-bottom py-2 mb-2">
 								<label class="font-weight-bold">{{
 									'settings.offer_settings.project_location' | translate
 								}}</label>
 								<span class="text-black px-3"
-									>: {{ benefit.cities[0]?.job_post
-									}}<span *ngIf="benefit.cities[0] && benefit.countries[0]">,</span>
-									{{ benefit.countries[0]?.job_post }}</span
+									>: {{ benefit.city?.job_post
+									}}<span *ngIf="benefit.city && benefit.country">,</span>
+									{{ benefit.country?.job_post }}</span
 								>
 							</div>
 							<div class="border-bottom py-2 mb-2">
