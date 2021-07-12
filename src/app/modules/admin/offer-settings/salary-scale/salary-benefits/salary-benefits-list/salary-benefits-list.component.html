@@ -24,34 +24,30 @@
 			<div class="d-flex justify-content-between text-capitalize">
 				<div class="col-md-8">
 					<div class="d-flex w-100">
-						<div class="d-flex flex-column col-md-6 px-md-0">
-							<div class="border-bottom py-2 mb-2" *ngFor="let unit of benefit.salary_scale_units">
-								<label class="font-weight-bold">{{ unit.level.name }}</label>
-								<span class="text-black px-3">: {{ unit.name }}</span>
-							</div>
-						</div>
 						<div class="d-flex flex-column col-md-6">
-							<div class="border-bottom py-2 mb-2">
+							<!-- <div class="border-bottom py-2 mb-2">
 								<label class="font-weight-bold">{{
 									'settings.offer_settings.project_name' | translate
 								}}</label>
-								<span class="text-black px-3">: {{ benefit.organization_structure.name }}</span>
-							</div>
+								<span class="text-black px-3" *ngIf="benefit.organization_structure"
+									>: {{ benefit.organization_structure.name }}</span
+								>
+							</div> -->
 							<div class="border-bottom py-2 mb-2">
 								<label class="font-weight-bold">{{
 									'settings.offer_settings.project_location' | translate
 								}}</label>
 								<span class="text-black px-3"
-									>: {{ benefit.cities[0]?.job_post
-									}}<span *ngIf="benefit.cities[0] && benefit.countries[0]">,</span>
-									{{ benefit.countries[0]?.job_post }}</span
+									>: {{ benefit.city?.job_post
+									}}<span *ngIf="benefit.city && benefit.country">,</span>
+									{{ benefit.country?.job_post }}</span
 								>
 							</div>
 							<div class="border-bottom py-2 mb-2">
 								<label class="font-weight-bold">{{
 									'settings.offer_settings.candidate_nationality' | translate
 								}}</label>
-								<span class="text-black px-3"> {{ benefit.candidate_nationalities[0]?.job_post }}</span>
+								<span class="text-black px-3"> {{ getBenefitNationalities(benefit) }}</span>
 							</div>
 						</div>
 					</div>
