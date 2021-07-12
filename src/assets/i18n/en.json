@@ -791,7 +791,8 @@
 		"history": "History",
 		"you_have_no_scheduled_interviews_yet": "You have no scheduled interviews yet",
 		"skills_length_invalid": "you must select 3 to 5 skills",
-		"empty_section": "N/A"
+		"empty_section": "N/A",
+		"suggested_jobs": "Suggested Jobs"
 	},
 	"others": {
 		"submit": "Submit",

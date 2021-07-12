@@ -1,0 +1,15 @@
+<div class="d-flex flex-column flex-md-row">
+	<div class="col-md-4 col-lg-3">
+		<hyr-left-side-filter class="pr-3"></hyr-left-side-filter>
+	</div>
+	<div class="col-md-8 col-lg-9">
+		<h6 class="border-bottom py-2 mb-3">{{ 'job_seeker.suggested_jobs' | translate }}</h6>
+		<div class="row no-gutters flex-column w-100">
+			<hyr-suggested-job-item class="d-flex w-100" *ngFor="let item of [1, 2, 3, 4, 5]"> </hyr-suggested-job-item>
+		</div>
+		<div class="no-results-msg" *ngIf="false">
+			<span class="material-icons fs-40"> plagiarism </span>
+			{{ 'others.no_results' | translate }}
+		</div>
+	</div>
+</div>
