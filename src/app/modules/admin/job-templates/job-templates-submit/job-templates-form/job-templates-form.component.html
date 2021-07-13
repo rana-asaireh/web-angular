@@ -27,6 +27,43 @@
 			<div class="col-12 py-3">
 				<div class="card">
 					<div class="card-header">
+						{{ 'Org Structure' | translate }}
+					</div>
+					<div class="card-body">
+						<div class="row">
+							<hyr-form-input
+								[input]="orgStructure"
+								[form]="formGroup"
+								class="mb-3 col-12 col-md-4"
+								(dropdownChanged)="onOrgStructureChange($event)"
+							></hyr-form-input>
+						</div>
+						<hr *ngIf="orgStructureLevelSchemas?.length" />
+
+						<div class="row" *ngIf="orgStructureLevelSchemas && orgStructureLevelSchemas.length">
+							<div class="col-md-4 mb-3" *ngFor="let schema of orgStructureLevelSchemas; index as i">
+								<hyr-form-input
+									[input]="schema"
+									[form]="orgStructureLevelControlLevels"
+									(dropdownChanged)="
+										selectedOrgStructure &&
+											selectedOrgStructure.levels &&
+											onOrgStructureLevelUnitSelected(selectedOrgStructure.levels[i])
+									"
+									(dropdownCleared)="
+										selectedOrgStructure &&
+											selectedOrgStructure.levels &&
+											onOrgStructureLevelUnitRemoved(i)
+									"
+								></hyr-form-input>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="col-12 py-3">
+				<div class="card">
+					<div class="card-header">
 						{{ jobDescription.label | translate }}
 					</div>
 					<div class="card-body">
