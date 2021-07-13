@@ -75,8 +75,8 @@ export class JobSubmitComponent implements OnInit {
 			this.admins = admins;
 			this.recruitersList = { ...admins };
 			// if id passed, then we are editing job post
+			this.salaryScaleLevels = salaryScaleStructure;
 			if (this.id) {
-				this.salaryScaleLevels = salaryScaleStructure;
 				this.isFullDetails = true;
 				// here we need to load job post data
 				this.jobPostSubmitService.getJobPost(this.id).subscribe(response => {
