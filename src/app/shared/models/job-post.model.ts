@@ -1,3 +1,4 @@
+import { JobTemplate } from './job-template.model';
 import { Benefit } from './benefits.model';
 import { Country } from './countries-and-cities.model';
 import { EducationLevel } from './education-levels.model';
@@ -77,6 +78,8 @@ export interface SelectionCriteria {
 export interface JobPost {
 	basic_details: BasicDetails;
 	extra_details?: ExtraDetails;
+	job_code: string;
+	job_template: JobTemplate;
 	preferable?: Preferable;
 	selection_criteria?: SelectionCriteria;
 }
@@ -249,6 +252,8 @@ export interface JobPostGETModel {
 	status_history: any[];
 	created_at: string;
 	updated_at: string;
+	job_code: string;
+	job_template: JobTemplate;
 	applied?: boolean;
 	publishing_date?: Date;
 	job_post_number: number;
