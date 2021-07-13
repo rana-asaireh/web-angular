@@ -41,7 +41,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		label: 'settings.job_templates.job_code',
 		validation: { required: true },
 	});
-	functionalArea: InputBase<string> = new Dropdown({
+	functionalArea: InputBase<any> = new Dropdown({
 		key: 'functional_area',
 		value: '',
 		label: 'job_seeker.functional_area',
@@ -49,12 +49,13 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		options: [],
 		config: {
 			isSearchable: true,
+			currentOption: {},
 		},
 		validation: {
 			required: true,
 		},
 	});
-	sector: InputBase<string> = new Dropdown({
+	sector: InputBase<any> = new Dropdown({
 		key: 'sector',
 		value: '',
 		label: 'job_seeker.sector',
@@ -62,6 +63,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		options: [],
 		config: {
 			isSearchable: true,
+			currentOption: {},
 		},
 		validation: {
 			required: true,
@@ -93,17 +95,24 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		private ref: ChangeDetectorRef,
 	) {}
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.formValue.currentValue) {
-			this.sector.options?.unshift({
-				id: -1,
-				key: changes.formValue.currentValue.sector._id,
-				value: changes.formValue.currentValue.sector.job_post,
-			});
-			this.functionalArea.options?.unshift({
-				id: -1,
-				key: changes.formValue.currentValue.functional_area._id,
-				value: changes.formValue.currentValue.functional_area.job_post,
-			});
+		if (changes.formValue.currentValue && this.sector.config && this.functionalArea.config) {
+			this.sector = this.setupCurrentOption(
+				{
+					id: -1,
+					key: changes.formValue.currentValue.sector._id,
+					value: changes.formValue.currentValue.sector.job_post,
+				},
+				this.sector,
+			);
+			this.functionalArea = this.setupCurrentOption(
+				{
+					id: -1,
+					key: changes.formValue.currentValue.functional_area._id,
+					value: changes.formValue.currentValue.functional_area.job_post,
+				},
+				this.functionalArea,
+			);
+
 			this.ref.detectChanges();
 			this.formGroup.patchValue({
 				...changes.formValue.currentValue,
@@ -133,19 +142,36 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			this.formSubmitted.emit(this.formGroup.value);
 		}
 	}
+
 	getFunctionalAreasList(searchQuery: any = ''): void {
 		this.functionalAreasService
 			.getFunctionalAreasList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
 			.subscribe((data: any) => {
-				const functionalAreas = data.docs.map((option: any, index: number) => {
-					return {
-						id: index,
-						key: option._id,
-						value: option.job_post || option.job_seeker,
-					};
-				});
-				this.functionalArea.options?.splice(0, this.functionalArea.options.length, ...functionalAreas);
+				this.setupDropDownOptions(data.docs, this.functionalArea);
 			});
+	}
+	setupCurrentOption(currentOption: { id: number; key: string; value: string }, input: InputBase): InputBase<{}> {
+		return {
+			...input,
+			config: {
+				...input.config,
+				currentOption,
+			},
+		};
+	}
+
+	setupDropDownOptions(responseData: any[], input: InputBase): void {
+		input.options?.splice(
+			0,
+			input.options.length,
+			...responseData?.map((option: any, index: number) => {
+				return {
+					id: index,
+					key: option._id,
+					value: option.job_post || option.job_seeker,
+				};
+			}),
+		);
 	}
 	get jobDescriptionField(): AbstractControl {
 		return this.formGroup.controls.job_description;
@@ -161,14 +187,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		this.sectorsService
 			.getSectorsList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
 			.subscribe((data: any) => {
-				const sectors = data.docs.map((option: any, index: number) => {
-					return {
-						id: index,
-						key: option._id,
-						value: option.job_post || option.job_seeker,
-					};
-				});
-				this.sector.options?.splice(0, this.sector.options.length, ...sectors);
+				this.setupDropDownOptions(data.docs, this.sector);
 			});
 	}
 }
