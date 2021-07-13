@@ -1,6 +1,13 @@
-<div class="page-head py-2 mb-2">
+<div class="page-head py-2 mb-2 d-flex justify-content-between">
 	<h2 class="fs-18 mb-0">
 		{{ 'settings.job_templates.' + (id ? 'edit' : 'add_new') | translate }}
 	</h2>
+	<hyr-button
+		type="button"
+		classes="btn-primary btn-sm py-2 px-3 mt-3 mt-md-0"
+		label="talent_acquisition.back"
+		(clicked)="goBack()"
+	>
+	</hyr-button>
 </div>
 <hyr-job-templates-form (formSubmitted)="formSubmitted($event)" [formValue]="data"></hyr-job-templates-form>
