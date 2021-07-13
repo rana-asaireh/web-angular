@@ -768,6 +768,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					key: template.functional_area._id,
 					value: template.functional_area.job_post || template.functional_area.job_seeker,
 				});
+				this.onOrgStructureChange({ id: template.org_structure });
+
+				const orgStructureLevels = this.selectedOrgStructure?.levels.reduce((acc: any, current, index) => {
+					const key = this.jobPostSubmitService.getLevelControlName('orgStructureLevels', current);
+					acc[key] = template.org_structure_units[index];
+					return acc;
+				}, {});
+
 				this.ref.detectChanges();
 				this.form.patchValue({
 					title: template.job_title,
@@ -776,6 +784,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					sector: template.sector._id,
 					job_code: template.job_code,
 					functionalArea: template.functional_area._id,
+					orgStructure: template.org_structure,
+					orgStructureLevels,
+				});
+				this.selectedOrgStructure?.levels.forEach(level => {
+					this.onOrgStructureLevelUnitSelected(level, true);
 				});
 			});
 		}

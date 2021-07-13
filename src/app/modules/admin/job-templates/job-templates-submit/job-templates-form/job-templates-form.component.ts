@@ -18,7 +18,6 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { FunctionalAreasService } from '../../../dropdown-values/functional-area/functional-areas.service';
 import { SectorsService } from '../../../dropdown-values/sectors/sectors.service';
-import { SalaryScaleService } from '../../../offer-settings/salary-scale/service/salary-scale.service';
 import { OrgStructureService } from '../../../org-structure/service/org-structure.service';
 import { JobPostSubmitService } from '../../../man-power-plan/job-posts-list/job-submit/job-post-submit.service';
 
@@ -110,7 +109,6 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		private sectorsService: SectorsService,
 		private functionalAreasService: FunctionalAreasService,
 		private orgStructureService: OrgStructureService,
-		private salaryScaleService: SalaryScaleService,
 		public jobPostSubmitService: JobPostSubmitService,
 		private fb: FormBuilder,
 		private ref: ChangeDetectorRef,
