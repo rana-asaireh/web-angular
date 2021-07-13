@@ -1,4 +1,4 @@
-import { OrgStructure, Unit, Level } from './../../../../../shared/models/org-structure';
+import { OrgStructure, Unit, Level } from '@shared/models/org-structure';
 import {
 	Component,
 	OnInit,

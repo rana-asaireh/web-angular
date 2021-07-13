@@ -4,6 +4,7 @@ import { Component, OnInit, AfterViewInit } from '@angular/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Router, ActivatedRoute } from '@angular/router';
+import { Location } from '@angular/common';
 
 @Component({
 	selector: 'hyr-job-templates-submit',
@@ -20,6 +21,7 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 		private translateService: TranslateService,
 		private router: Router,
 		private route: ActivatedRoute,
+		private location: Location,
 	) {}
 	ngAfterViewInit(): void {
 		this.loadTemplateData();
@@ -60,5 +62,8 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 				}, REDIRECT_AFTER_TIME);
 			});
 		}
+	}
+	goBack(): void {
+		this.location.back();
 	}
 }
