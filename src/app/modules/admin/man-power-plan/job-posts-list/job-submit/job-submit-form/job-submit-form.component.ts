@@ -811,13 +811,19 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.ref.detectChanges();
 			}
 			if (this.formInitialValue?.job_template) {
-				this.jobTemplates.options?.unshift({
-					id: -1,
-					key: this.formInitialValue.job_template?._id,
-					value: this.formInitialValue.job_template?.title,
-				});
+				this.jobTemplates = {
+					...this.jobTemplates,
+					config: {
+						...this.jobTemplates.config,
+						currentOption: {
+							id: -1,
+							key: this.formInitialValue.job_template?._id,
+							value: this.formInitialValue.job_template?.title,
+						},
+					},
+				};
 			}
-			this.form.patchValue({ ...this.formInitialValue, job_template: this.formInitialValue.job_template?._id });
+			this.form.patchValue({ ...this.formInitialValue, job_template: this.formInitialValue.job_template._id });
 			this.selectedOrgStructure?.levels.forEach(level => {
 				this.onOrgStructureLevelUnitSelected(level, true);
 			});
