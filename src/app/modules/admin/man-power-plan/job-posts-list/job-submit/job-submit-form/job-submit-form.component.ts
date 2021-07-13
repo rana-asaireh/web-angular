@@ -823,7 +823,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					},
 				};
 			}
-			this.form.patchValue({ ...this.formInitialValue, job_template: this.formInitialValue.job_template._id });
+			this.form.patchValue({ ...this.formInitialValue, job_template: this.formInitialValue?.job_template?._id });
 			this.selectedOrgStructure?.levels.forEach(level => {
 				this.onOrgStructureLevelUnitSelected(level, true);
 			});
