@@ -9,6 +9,7 @@
 				classes="btn-primary text-capitalize rounded px-4 my-1"
 				label="settings.admin.users.create_new"
 				routerLink="./create"
+				*ngIf="canUpsert"
 			>
 			</hyr-button>
 		</div>
@@ -16,17 +17,19 @@
 	<div class="row p-4">
 		<hyr-list-card
 			class="col-12 col-md-6 col-lg-4"
-			*ngFor="let template of templates.docs"
+			*ngFor="let template of templates?.docs"
 			[label]="template.title"
 			[id]="template._id"
 			[deleted]="template.deleted || false"
 			(delete)="deleteModal(template)"
 			(edit)="onEdit(template._id)"
+			[canDelete]="canUpsert"
+			[canEdit]="!template.deleted && canUpsert"
 		></hyr-list-card>
 	</div>
 	<hyr-no-results-found [noResultsFound]="noResultsFound"></hyr-no-results-found>
 	<hyr-pagination
-		*ngIf="templates.docs && templates.totalDocs"
+		*ngIf="templates?.docs && templates?.totalDocs"
 		class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
 		(valueChange)="changePage($event)"
 		[page]="pagination.page"

@@ -348,8 +348,7 @@ export class LeftNavService {
 					{
 						title: 'Job Templates',
 						link: '/admin/job-templates',
-						// TODO: add job templates permission
-						hasPermission: true,
+						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.JOB_TEMPLATES_LIST),
 					},
 					{
 						title: 'Stages Builder',

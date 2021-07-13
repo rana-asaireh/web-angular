@@ -1,3 +1,5 @@
+import { ADMIN_ROLES } from './../../../../shared/constants';
+import { JobTemplateResponse } from '@shared/models/job-template.model';
 import { Router } from '@angular/router';
 import { JobTemplateService } from './../services/job-template.service';
 import { Component, OnInit } from '@angular/core';
@@ -8,6 +10,7 @@ import { Pagination } from '@shared/models/pagination.model';
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-job-templates-list',
@@ -16,12 +19,13 @@ import { ToastService } from '@shared/services/toast/toast.service';
 })
 export class JobTemplatesListComponent implements OnInit {
 	pagination: Pagination = getPaginationInitials();
-	templates: any = [];
+	templates!: JobTemplateResponse;
 	noResultsFound = false;
 	searchQuery = {
 		name: '',
 		status: FilterStatusOptions.ACTIVE,
 	};
+	canUpsert = false;
 
 	constructor(
 		public modalService: NgbModal,
@@ -29,6 +33,7 @@ export class JobTemplatesListComponent implements OnInit {
 		private jobTemplateService: JobTemplateService,
 		private toastService: ToastService,
 		private router: Router,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -37,13 +42,13 @@ export class JobTemplatesListComponent implements OnInit {
 	}
 
 	initRoles(): void {
-		// TODO  setup permissions
+		this.canUpsert = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_TEMPLATES_CREATE_UPDATE_DELETE);
 	}
 
-	getJobTemplates(params = {}): void {
-		this.jobTemplateService.get({ ...params, ...this.searchQuery }).subscribe(
+	getJobTemplates(page = 1, params = {}): void {
+		this.jobTemplateService.get({ ...params, page, ...this.searchQuery }).subscribe(
 			(templates: any) => {
-				this.setPagination({ page: 1, collectionSize: templates.totalDocs, pageSize: templates.limit });
+				this.setPagination({ page, collectionSize: templates.totalDocs, pageSize: templates.limit });
 				this.templates = templates;
 				this.noResultsFound = !templates.docs.length;
 			},
@@ -56,12 +61,7 @@ export class JobTemplatesListComponent implements OnInit {
 	}
 
 	changePage(page: any): void {
-		this.setPagination({
-			page,
-			collectionSize: this.pagination.collectionSize,
-			pageSize: this.pagination.pageSize,
-		});
-		this.getJobTemplates({ page });
+		this.getJobTemplates(page);
 	}
 
 	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
@@ -89,10 +89,6 @@ export class JobTemplatesListComponent implements OnInit {
 				if (result) {
 					this.jobTemplateService.delete(template._id, template.deleted || false).subscribe(() => {
 						this.getJobTemplates();
-						this.setPagination({
-							...this.pagination,
-							page: 1,
-						});
 						this.toastService.show(
 							this.translateService.instant(
 								template.deleted

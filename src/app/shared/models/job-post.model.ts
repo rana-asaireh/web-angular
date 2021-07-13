@@ -1,4 +1,4 @@
-import { JobTemplate } from './job-template.mode';
+import { JobTemplate } from './job-template.model';
 import { Benefit } from './benefits.model';
 import { Country } from './countries-and-cities.model';
 import { EducationLevel } from './education-levels.model';
