@@ -333,4 +333,8 @@ export class JobSubmitComponent implements OnInit {
 	goBack(): void {
 		this.location.back();
 	}
+
+	isFullDetailsChanged(isFullDetails: boolean): void {
+		this.isFullDetails = isFullDetails;
+	}
 }

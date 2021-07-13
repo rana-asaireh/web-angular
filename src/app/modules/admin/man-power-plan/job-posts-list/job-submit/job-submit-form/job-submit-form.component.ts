@@ -1,5 +1,14 @@
 import { JobTemplateService } from './../../../../job-templates/services/job-template.service';
-import { ChangeDetectorRef, Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import {
+	ChangeDetectorRef,
+	Component,
+	EventEmitter,
+	Input,
+	OnChanges,
+	OnInit,
+	Output,
+	SimpleChanges,
+} from '@angular/core';
 import { Level, OrgStructure, Unit } from '@shared/models/org-structure';
 import { AdminsList } from '@shared/models/admin.model';
 import { ScaleLevel } from '@shared/models/salary-scale';
@@ -56,6 +65,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() nominatedCandidatesCVsUploaded!: boolean[];
 	@Input() nominatedCandidatesEmailsUnique!: boolean[];
 	@Input() form: FormGroup = new FormGroup({});
+	@Output() isFullDetailsChanged: EventEmitter<boolean> = new EventEmitter();
 	title: InputBase<string> = new TextBox({
 		key: 'title',
 		label: 'man_power_plan.job_title',
@@ -755,6 +765,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	selectJobTemplate(event?: any): void {
 		if (event?.id) {
 			this.isFullDetails = true;
+			this.isFullDetailsChanged.emit(this.isFullDetails);
 			this.loadFullDetailsDropdownValues();
 			this.jobTemplatesService.getTemplate(event?.id).subscribe((template: any) => {
 				const [, , , , , sector, functionalArea] = this.extraDetailsFields;
