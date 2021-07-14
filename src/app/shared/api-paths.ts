@@ -140,6 +140,12 @@ export const apiPaths = {
 				delete: environment.apiPath + '/departments/{id}?type={type}',
 			},
 		},
+		jobTemplates: {
+			get: `${environment.apiPath}/job-templates/`,
+			create: `${environment.apiPath}/job-templates/`,
+			update: `${environment.apiPath}/job-templates/{id}`,
+			delete: `${environment.apiPath}/job-templates/{id}`,
+		},
 		evaluationForm: {
 			getAll: `${environment.apiPath}/evaluation-forms/`,
 			create: `${environment.apiPath}/evaluation-forms/`,

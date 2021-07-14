@@ -39,6 +39,8 @@ export const ADMIN_ROLES = {
 	// ORG_STRUCTURES_UNIT_DELETE: 'orgStructureUnits_delete',
 	SALARY_SCALE_LEVEL_LIST: 'salaryScaleLevels_list',
 	SALARY_SCALE_LEVEL_UPDATE: 'salaryScaleLevel_upsert',
+	JOB_TEMPLATES_LIST: 'jobTemplates_list',
+	JOB_TEMPLATES_CREATE_UPDATE_DELETE: 'jobTemplates_create_update_delete',
 	EMAIL_TEMPLATES_LIST: 'emailTemplates_list',
 	EMAIL_TEMPLATES_UPDATE: 'emailTemplates_update',
 	JOB_APPLICATION_LIST: 'jobApplication_list',

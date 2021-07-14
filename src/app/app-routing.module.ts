@@ -67,6 +67,11 @@ const routes: Routes = [
 					import('./modules/admin/email-templates/email-templates.module').then(m => m.EmailTemplatesModule),
 			},
 			{
+				path: 'job-templates',
+				loadChildren: () =>
+					import('./modules/admin/job-templates/job-templates.module').then(m => m.JobTemplatesModule),
+			},
+			{
 				path: 'stages-builder',
 				loadChildren: () =>
 					import('./modules/admin/stages-builder/stages-builder.module').then(m => m.StagesBuilderModule),
