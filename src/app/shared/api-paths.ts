@@ -140,6 +140,12 @@ export const apiPaths = {
 				delete: environment.apiPath + '/departments/{id}?type={type}',
 			},
 		},
+		jobTemplates: {
+			get: `${environment.apiPath}/job-templates/`,
+			create: `${environment.apiPath}/job-templates/`,
+			update: `${environment.apiPath}/job-templates/{id}`,
+			delete: `${environment.apiPath}/job-templates/{id}`,
+		},
 		evaluationForm: {
 			getAll: `${environment.apiPath}/evaluation-forms/`,
 			create: `${environment.apiPath}/evaluation-forms/`,
@@ -173,6 +179,7 @@ export const apiPaths = {
 			offerRequisition: `${environment.apiPath}/offer-requisitions/`,
 			salaryScaleLevels: `${environment.apiPath}/salary-scale-levels/`,
 			updateScaleLevels: `${environment.apiPath}/salary-scale-levels/`,
+			salaryScaleUnitsByLevel: `${environment.apiPath}/salary-scale-levels/{id}/units`,
 			createSalaryRange: `${environment.apiPath}/salary-ranges/`,
 			updateSalaryRange: `${environment.apiPath}/salary-ranges/{salary_range_id}`,
 			getSalaryRange: `${environment.apiPath}/salary-ranges/`,

@@ -13,6 +13,8 @@ export class TextBoxComponent implements OnInit {
 	@Output() inputChange = new EventEmitter<any>();
 	@Input() controlName: any;
 	@Input() fGroupName = '';
+	minErrorMsg = false;
+	maxErrorMsg = false;
 
 	constructor() {
 		this.input = {
@@ -29,19 +31,29 @@ export class TextBoxComponent implements OnInit {
 	}
 
 	validateMin(): void {
-		if (this.form.controls[this.input.key]?.value < Number(this.input?.validation?.min)) {
+		if (
+			this.form.controls[this.input.key]?.value &&
+			this.form.controls[this.input.key]?.value < Number(this.input?.validation?.min)
+		) {
 			this.form.controls[this.input.key].patchValue(this.input?.validation?.min);
+			this.minErrorMsg = true;
 		}
 	}
 
 	validateMax(): void {
-		if (this.form.controls[this.input.key]?.value > Number(this.input?.validation?.max)) {
+		if (
+			this.form.controls[this.input.key]?.value &&
+			this.form.controls[this.input.key]?.value > Number(this.input?.validation?.max)
+		) {
 			this.form.controls[this.input.key].patchValue(this.input?.validation?.max);
+			this.maxErrorMsg = true;
 		}
 	}
 
 	keyup = () => {
 		if (this.input?.type === 'number') {
+			this.minErrorMsg = false;
+			this.maxErrorMsg = false;
 			this.validateMin();
 			this.validateMax();
 		}
