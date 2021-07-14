@@ -880,10 +880,7 @@
 		"registration": {},
 		"landing": {},
 		"page": {},
-		"page_not_found": {
-			"head": "عفوا هذه الصفحة غير موجودة",
-			"body": "الصفحة التي تبحث عنها غير موجودة"
-		},
+		"page_not_found": { "head": "عفوا هذه الصفحة غير موجودة", "body": "الصفحة التي تبحث عنها غير موجودة" },
 		"man_power_plan": {
 			"job_code": "Job code",
 			"job_templates": "Job Templates",
@@ -1265,7 +1262,6 @@
 			"fields_rating": "{{rating}} rating",
 			"candidate_s_moved_successfully": "Candidate(s) moved successfully",
 			"moved_interview_successfully": "Moved interview successfully",
-			"interview_id": "Interview Id",
 			"interview_pass_code": "Interview Pass Code",
 			"no_cv_found_for_this_candidate": "No CV found for this candidate",
 			"hiring_managers": "Hiring Managers",
@@ -1396,6 +1392,8 @@
 			"upload_date": "Upload Date",
 			"candidate_added_to_folder_successfully": "Candidate added to folder successfully",
 			"no_history_found": "No history found for this candidate",
+			"other": "other",
+			"click_here": "Click Here",
 			"accept_profile": "Accept Profile",
 			"reject_profile": "Reject Profile",
 			"comment": "Comment",
@@ -1524,9 +1522,7 @@
 		}
 	},
 	"ar": {
-		"dashboard": {
-			"add_new_role": "اضف دور جديد"
-		},
+		"dashboard": { "add_new_role": "اضف دور جديد" },
 		"jobs": {},
 		"candidates": {},
 		"call": {},

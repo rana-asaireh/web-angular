@@ -134,8 +134,8 @@ export class OfferDetailsFormComponent implements OnInit {
 		});
 	}
 
-	getOfferLetters(): void {
-		this.applicationDetailService.getOfferLetters().subscribe((data: any) => {
+	getOfferLetters(name = ''): void {
+		this.applicationDetailService.getOfferLetters({ name }).subscribe((data: any) => {
 			this.talentAcquisitionService.fillDropDownOption(data.docs).then((list: any) => {
 				this.offerLettersList = data.docs;
 				this.offerLettersInput.options = list;
@@ -524,5 +524,9 @@ export class OfferDetailsFormComponent implements OnInit {
                         </div>
                     </body>
                     </html>`;
+	}
+
+	offerLettersSearched(event: any): void {
+		this.getOfferLetters(event.data.term);
 	}
 }
