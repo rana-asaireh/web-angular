@@ -171,7 +171,7 @@ export class JobPostSubmitService {
 					sector: jobPost.extra_details.sector?._id,
 					sectorItem: jobPost.extra_details.sector,
 					functionalArea: jobPost.extra_details.functional_area?._id,
-					functionalAreaItem: jobPost.extra_details.functional_area?._id,
+					functionalAreaItem: jobPost.extra_details.functional_area,
 					minimumEducation: jobPost.extra_details.minimum_education?._id,
 					minimumEducationItem: jobPost.extra_details.minimum_education,
 					experienceLevel: jobPost.extra_details.experience_level?._id,
