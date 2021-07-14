@@ -12,22 +12,10 @@
 				{{ 'job_seeker.closes_on' | translate }}
 				8 Jul, 2021
 			</span>
-			<div class="d-flex align-items-center my-1">
-				<hyr-button label="job_seeker.view_and_apply" classes="btn-primary btn-sm"></hyr-button>
-				<hyr-button classes="btn-primary btn-sm ml-2 fs-18" icon="share"></hyr-button>
-			</div>
 		</div>
 	</div>
-	<div class="primary-radius d-flex flex-row fs-12 text-center">
-		<div class="d-flex flex-column justify-content-center px-md-3">
-			<hyr-circle-progress-bar [value]="40" color="#816fd5"></hyr-circle-progress-bar>
-			<span class="text-black font-weight-bold">{{ 'talent_acquisition.test_score' | translate }}</span>
-			<span class="text-primary">{{ 'talent_acquisition.pass' | translate }}</span>
-		</div>
-		<div class="d-flex flex-column justify-content-center border-left px-md-3 ml-md-3">
-			<hyr-circle-progress-bar [value]="90"></hyr-circle-progress-bar>
-			<span class="text-black font-weight-bold">{{ 'talent_acquisition.matching_percentage' | translate }}</span>
-			<span class="text-primary">{{ 'talent_acquisition.may_be_relevant' | translate }}</span>
-		</div>
+	<div class="col-3 d-flex align-items-center justify-content-center">
+		<hyr-button label="job_seeker.view_and_apply" classes="btn-primary"></hyr-button>
+		<hyr-button classes="btn-primary ml-2" icon="share"></hyr-button>
 	</div>
 </div>
