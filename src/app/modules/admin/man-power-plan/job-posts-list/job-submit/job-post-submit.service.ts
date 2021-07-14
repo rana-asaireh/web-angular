@@ -36,28 +36,32 @@ export class JobPostSubmitService {
 	): JobPost {
 		if (basicDetailsOnly) {
 			return {
+				job_code: formData.job_code,
+				job_template: formData.job_template,
 				basic_details: {
 					org_structure_units: Object.values(formData.orgStructureLevels).filter(value => value) as string[],
 					title: formData.title,
 					org_structure: formData.orgStructure,
 					recruiters: formData.recruiters || [],
-					approvers: levelsApprovers,
+					approvers: levelsApprovers?.length ? levelsApprovers : undefined,
 					budgeted: !!formData.budgeted,
 					number_of_vacancies: formData.numberOfVacancies,
-					hiring_managers: hiringManagers,
+					hiring_managers: hiringManagers?.length ? hiringManagers : undefined,
 				},
 			};
 		}
 		return {
+			job_code: formData.job_code,
+			job_template: formData.job_template,
 			basic_details: {
 				org_structure_units: Object.values(formData.orgStructureLevels).filter(value => value) as string[],
 				title: formData.title,
 				org_structure: formData.orgStructure,
 				recruiters: formData.recruiters || [],
-				approvers: levelsApprovers,
+				approvers: levelsApprovers?.length ? levelsApprovers : undefined,
 				budgeted: !!formData.budgeted,
 				number_of_vacancies: formData.numberOfVacancies,
-				hiring_managers: hiringManagers,
+				hiring_managers: hiringManagers?.length ? hiringManagers : undefined,
 			},
 			extra_details: {
 				job_type: formData.jobType,
@@ -167,7 +171,7 @@ export class JobPostSubmitService {
 					sector: jobPost.extra_details.sector?._id,
 					sectorItem: jobPost.extra_details.sector,
 					functionalArea: jobPost.extra_details.functional_area?._id,
-					functionalAreaItem: jobPost.extra_details.functional_area?._id,
+					functionalAreaItem: jobPost.extra_details.functional_area,
 					minimumEducation: jobPost.extra_details.minimum_education?._id,
 					minimumEducationItem: jobPost.extra_details.minimum_education,
 					experienceLevel: jobPost.extra_details.experience_level?._id,
@@ -223,6 +227,8 @@ export class JobPostSubmitService {
 			: null;
 
 		const jobPostFormModel = {
+			job_code: jobPost.job_code,
+			job_template: jobPost.job_template,
 			// basic_details
 			orgStructureLevels,
 			orgStructureLevelsItem: jobPost.basic_details.org_structure_units,

@@ -444,6 +444,7 @@
 			"offer_settings.amount": "Amount",
 			"offer_settings.no_benefits_found": "No Benefits Found",
 			"offer_settings.total_benefits_value": "Total Benefits Value",
+			"offer_settings.salary_to_be_offered": "Salary to be offered",
 			"offer_settings.add_sub_benefit": "Add Sub Benefit",
 			"offer_settings.sub_benefits": "Sub Benefits",
 			"offer_settings.name_of_sub_benefit": "Name Of Sub Benefit",
@@ -564,7 +565,21 @@
 			"dictionary.dictionary_entry_deleted_successfully": "Dictionary entry deleted successfully",
 			"dictionary.delete_dictionary_confirmation_body": "Are you sure you want to delete this dictionary entry?",
 			"dictionary.sync_translations": "Sync Translations",
-			"dictionary.dictionary_synced_successfully": "Dictionary synced successfully"
+			"dictionary.dictionary_synced_successfully": "Dictionary synced successfully",
+			"job_templates.job_templates": "Job Templates",
+			"job_templates.job_code": "Job code",
+			"job_templates.job_title": "Job Title",
+			"job_templates.title": "Template title",
+			"job_templates.job_description": "Job Description",
+			"job_templates.job_requirements": "Job Requirements",
+			"job_templates.add_new": "Add New Template",
+			"job_templates.edit": "Edit Template",
+			"job_templates.created_successfully": "Job Template has been created successfully",
+			"job_templates.updated_successfully": "Job Template has been updated successfully",
+			"job_templates.deleted_successfully": "Job Template has been deleted successfully",
+			"job_templates.restored_successfully": "Job Template has been restored successfully",
+			"job_templates.delete_form_modal_text": "Are you sure you want to delete {{template}}?",
+			"job_templates.restore_form_modal_text": "Are you sure you want to restore {{template}}?"
 		},
 		"job_seeker": {
 			"work_experiences": "Work Experience",
@@ -870,6 +885,8 @@
 			"body": "الصفحة التي تبحث عنها غير موجودة"
 		},
 		"man_power_plan": {
+			"job_code": "Job code",
+			"job_templates": "Job Templates",
 			"man_power_plan": "Man Power Plan",
 			"budgeted_vacancies": "Budgeted Vacancies",
 			"published_jobs": "Published Jobs",

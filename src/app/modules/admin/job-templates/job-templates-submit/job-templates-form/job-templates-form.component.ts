@@ -1,0 +1,326 @@
+import { OrgStructure, Unit, Level } from '@shared/models/org-structure';
+import {
+	Component,
+	OnInit,
+	Output,
+	EventEmitter,
+	Input,
+	OnChanges,
+	SimpleChanges,
+	ChangeDetectorRef,
+} from '@angular/core';
+import { AbstractControl, FormBuilder, FormGroup } from '@angular/forms';
+import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
+import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
+import { FunctionalAreasService } from '../../../dropdown-values/functional-area/functional-areas.service';
+import { SectorsService } from '../../../dropdown-values/sectors/sectors.service';
+import { OrgStructureService } from '../../../org-structure/service/org-structure.service';
+import { JobPostSubmitService } from '../../../man-power-plan/job-posts-list/job-submit/job-post-submit.service';
+
+@Component({
+	selector: 'hyr-job-templates-form',
+	templateUrl: './job-templates-form.component.html',
+	styleUrls: ['./job-templates-form.component.scss'],
+})
+export class JobTemplatesFormComponent implements OnInit, OnChanges {
+	@Output() formSubmitted = new EventEmitter();
+	@Input() formGroup: FormGroup = new FormGroup({});
+	@Input() formValue: any;
+	label = 'settings.admin.forms.create';
+	orgStructureList: any[] = [];
+	selectedOrgStructure: OrgStructure | null = null;
+
+	title: InputBase<string> = new TextBox({
+		key: 'title',
+		type: 'text',
+		label: 'settings.job_templates.title',
+		validation: { required: true },
+	});
+	code: InputBase<string> = new TextBox({
+		key: 'job_code',
+		type: 'text',
+		label: 'settings.job_templates.job_code',
+		validation: { required: true },
+	});
+	functionalArea: InputBase<any> = new Dropdown({
+		key: 'functional_area',
+		value: '',
+		label: 'job_seeker.functional_area',
+		placeholder: 'job_seeker.select',
+		options: [],
+		config: {
+			isSearchable: true,
+			currentOption: {},
+		},
+		validation: {
+			required: true,
+		},
+	});
+	sector: InputBase<any> = new Dropdown({
+		key: 'sector',
+		value: '',
+		label: 'job_seeker.sector',
+		placeholder: 'job_seeker.select',
+		options: [],
+		config: {
+			isSearchable: true,
+			currentOption: {},
+		},
+		validation: {
+			required: true,
+		},
+	});
+	jobRequirements: InputBase<string> = new TextArea({
+		key: 'job_requirements',
+		type: 'text',
+		label: 'settings.job_templates.job_requirements',
+		validation: { required: true },
+	});
+	jobDescription: InputBase<string> = new TextArea({
+		key: 'job_description',
+		type: 'text',
+		label: 'settings.job_templates.job_description',
+		validation: { required: true },
+	});
+	jobTitle: InputBase<string> = new TextBox({
+		key: 'job_title',
+		type: 'text',
+		label: 'settings.job_templates.job_title',
+		validation: { required: true },
+	});
+	orgStructure: InputBase<string> = new Dropdown({
+		key: 'org_structure',
+		label: 'man_power_plan.org_structure',
+		config: {
+			inputClasses: 'mb-3',
+			labelSize: 'fs-15',
+		},
+	});
+
+	orgStructureLevelSchemas: Dropdown<{}>[] = [];
+
+	constructor(
+		private inputsService: InputsGeneratorService,
+		private sectorsService: SectorsService,
+		private functionalAreasService: FunctionalAreasService,
+		private orgStructureService: OrgStructureService,
+		public jobPostSubmitService: JobPostSubmitService,
+		private fb: FormBuilder,
+		private ref: ChangeDetectorRef,
+	) {}
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.formValue.currentValue && this.sector.config && this.functionalArea.config) {
+			this.sector = this.setupCurrentOption(
+				{
+					id: -1,
+					key: changes.formValue.currentValue.sector._id,
+					value: changes.formValue.currentValue.sector.job_post,
+				},
+				this.sector,
+			);
+			this.functionalArea = this.setupCurrentOption(
+				{
+					id: -1,
+					key: changes.formValue.currentValue.functional_area._id,
+					value: changes.formValue.currentValue.functional_area.job_post,
+				},
+				this.functionalArea,
+			);
+			this.onOrgStructureChange({ id: changes.formValue.currentValue.org_structure });
+			const orgStructureLevels = {};
+			changes.formValue.currentValue.org_structure_units?.forEach((unit: Unit, index: number) => {
+				if (this.selectedOrgStructure) {
+					orgStructureLevels[this.selectedOrgStructure.levels[index]._id] = unit;
+				}
+			});
+
+			this.ref.detectChanges();
+
+			this.formGroup.patchValue({
+				...changes.formValue.currentValue,
+				sector: changes.formValue.currentValue.sector._id,
+				functional_area: changes.formValue.currentValue.functional_area._id,
+				org_structure_levels: orgStructureLevels,
+			});
+			this.selectedOrgStructure?.levels.forEach(level => {
+				this.onOrgStructureLevelUnitSelected(level, true);
+			});
+			this.label = 'settings.admin.forms.edit';
+		}
+	}
+
+	ngOnInit(): void {
+		this.formGroup = this.inputsService.generateFormGroup([
+			this.code,
+			this.sector,
+			this.functionalArea,
+			this.jobRequirements,
+			this.jobDescription,
+			this.jobTitle,
+			this.title,
+			this.orgStructure,
+		]);
+		this.getFunctionalAreasList();
+		this.getSectorsList();
+		this.getOrgStructuresList();
+	}
+
+	onSubmit(): void {
+		if (this.formGroup.valid) {
+			this.formSubmitted.emit(this.formGroup.value);
+		}
+	}
+
+	getFunctionalAreasList(searchQuery: any = ''): void {
+		this.functionalAreasService
+			.getFunctionalAreasList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+			.subscribe((data: any) => {
+				this.setupDropDownOptions(data.docs, this.functionalArea);
+			});
+	}
+	getOrgStructuresList(): void {
+		this.orgStructureService.getCurrentUserOrgStructures().subscribe((currentUserOrgStructures: any) => {
+			this.setupDropDownOptions(currentUserOrgStructures, this.orgStructure);
+			this.orgStructureList = currentUserOrgStructures;
+		});
+	}
+	setupCurrentOption(currentOption: { id: number; key: string; value: string }, input: InputBase): InputBase<{}> {
+		return {
+			...input,
+			config: {
+				...input.config,
+				currentOption,
+			},
+		};
+	}
+
+	setupDropDownOptions(responseData: any[], input: InputBase): void {
+		input.options?.splice(
+			0,
+			input.options.length,
+			...responseData?.map((option: any, index: number) => {
+				return {
+					id: index,
+					key: option._id,
+					value: option.job_post || option.job_seeker || option.name,
+				};
+			}),
+		);
+	}
+	get jobDescriptionField(): AbstractControl {
+		return this.formGroup.controls.job_description;
+	}
+
+	get jobRequirementsField(): AbstractControl {
+		return this.formGroup.controls.job_requirements;
+	}
+	valueChanged(value: string, field: AbstractControl): void {
+		field.setValue(value);
+	}
+	getSectorsList(searchQuery: any = ''): void {
+		this.sectorsService
+			.getSectorsList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+			.subscribe((data: any) => {
+				this.setupDropDownOptions(data.docs, this.sector);
+			});
+	}
+	get orgStructureLevelControlLevels(): FormGroup {
+		return this.formGroup.get('org_structure_levels') as FormGroup;
+	}
+
+	onOrgStructureChange(event: { id: string; input?: Input }): void {
+		this.selectedOrgStructure = this.orgStructureList.find(
+			(orgStructure: OrgStructure) => orgStructure._id === event.id,
+		) as OrgStructure;
+		if (this.selectedOrgStructure) {
+			// drop previous levels
+			this.formGroup.removeControl('org_structure_levels');
+			this.orgStructureLevelSchemas = [];
+			const formGroup = {};
+
+			this.selectedOrgStructure.levels?.forEach((level, index) => {
+				const schema = new Dropdown({
+					key: level._id,
+					label: level.name,
+					// only the first level is required
+					validation: {
+						required: index === 0,
+					},
+					// show units for the first level only, other levels' units will be shown based on the parent level selection
+					options:
+						index === 0
+							? (level.units as Array<Unit>).map((unit, unitIndex) => {
+									return {
+										id: unitIndex,
+										key: unit._id || '',
+										value: unit.name || '',
+									};
+							  })
+							: [],
+				});
+				this.orgStructureLevelSchemas.push(schema);
+				formGroup[level._id] = this.inputsService.generateFormControl(schema);
+			});
+			const levelsFormControlsGroup = this.fb.group(formGroup);
+			this.formGroup.addControl('org_structure_levels', levelsFormControlsGroup);
+		}
+		// we need to remove levels
+		else {
+			this.formGroup.removeControl('org_structure_levels');
+			this.orgStructureLevelSchemas = [];
+		}
+	}
+	onOrgStructureLevelUnitRemoved(index: number): void {
+		// remove the options for the lower levels
+		this.orgStructureLevelSchemas.forEach((levelSchema, i) => {
+			if (i >= index + 1 && this.selectedOrgStructure) {
+				levelSchema.options = [];
+				const control = this.orgStructureLevelControlLevels.get(this.selectedOrgStructure.levels[i]._id);
+				control?.reset();
+			}
+		});
+	}
+
+	onOrgStructureLevelUnitSelected(level: Level, firstCall?: boolean): void {
+		// here we need to set the selected approver in the approvers list in the corresponding level
+
+		const selectedUnitId = this.orgStructureLevelControlLevels.get(level._id)?.value;
+		const selectedUnit = (level.units as Array<Unit>).find(unit => {
+			return unit._id === selectedUnitId;
+		});
+		if (selectedUnit) {
+			if (this.selectedOrgStructure) {
+				// for the next level, only show units that selectedUnit is its parent
+				const nextLevelIndex = this.selectedOrgStructure.levels.indexOf(level) + 1;
+				const nextLevel = this.selectedOrgStructure.levels[nextLevelIndex];
+				if (nextLevel) {
+					// get next level schema
+					const schema = this.orgStructureLevelSchemas.find(item => {
+						return item.key === nextLevel._id;
+					});
+					if (!firstCall) {
+						const control = this.orgStructureLevelControlLevels.get(nextLevel._id);
+						control?.reset();
+						this.onOrgStructureLevelUnitRemoved(nextLevelIndex);
+					}
+					if (schema) {
+						schema.options?.splice(0, schema.options?.length);
+						nextLevel.units.forEach((unit, index) => {
+							if (unit.parent === selectedUnitId) {
+								schema.options?.push({
+									id: index,
+									key: unit._id || '',
+									value: unit.name || '',
+								});
+							}
+						});
+					}
+				}
+			}
+		}
+	}
+}
