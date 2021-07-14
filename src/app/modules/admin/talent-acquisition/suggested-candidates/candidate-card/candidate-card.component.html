@@ -1,5 +1,5 @@
-<div class="row no-gutters mb-2 bg-white primary-radius light-shadow">
-	<div class="justify-content-end page-head px-3 py-2">
+<div class="row no-gutters mb-2 bg-white primary-radius light-shadow" *ngIf="profile">
+	<div class="justify-content-end page-head px-2 py-2">
 		<div class="d-flex flex-row align-items-center">
 			<hyr-applicant-actions-list
 				*ngIf="applicantObject"
@@ -48,14 +48,27 @@
 			</div>
 		</div>
 		<div class="col-md-7 d-flex justify-content-md-end p-3">
-			<div class="d-flex flex-column col-md-5">
+			<div class="d-flex flex-column col-md-5" *ngIf="profile.skills.length">
 				<span class="fs-14">{{ 'talent_acquisition.skills' | translate }}</span>
-				<!-- this will be updated when data from BE is ready -->
 				<div *ngFor="let field of profile.skills" class="mb-1 fs-12">
 					<hyr-skill-item height="5px" [field]="field"></hyr-skill-item>
 				</div>
 			</div>
-			<div class="py-4 pl-4" *ngIf="!hideStatus">
+			<div class="primary-radius d-flex flex-row fs-12 text-center" *ngIf="isSuggestedCandidate">
+				<div class="d-flex flex-column justify-content-center px-md-3">
+					<hyr-circle-progress-bar [value]="40" color="#816fd5"></hyr-circle-progress-bar>
+					<span class="text-black font-weight-bold">{{ 'talent_acquisition.test_score' | translate }}</span>
+					<span class="text-primary">{{ 'talent_acquisition.pass' | translate }}</span>
+				</div>
+				<div class="d-flex flex-column justify-content-center border-left px-md-3 ml-md-3">
+					<hyr-circle-progress-bar [value]="90"></hyr-circle-progress-bar>
+					<span class="text-black font-weight-bold">{{
+						'talent_acquisition.matching_percentage' | translate
+					}}</span>
+					<span class="text-primary">{{ 'talent_acquisition.may_be_relevant' | translate }}</span>
+				</div>
+			</div>
+			<div class="py-4 pl-4" *ngIf="!hideStatus && profile.last_login_date">
 				<hyr-job-applicant-looking-status
 					[loginDate]="profile.last_login_date"
 				></hyr-job-applicant-looking-status>
@@ -66,7 +79,10 @@
 				<div
 					class="primary-radius primary-border d-flex flex-column align-items-center justify-content-center bg-white p-3 mx-md-1"
 				>
-					<h6 class="fs-14">{{ profile.highest_education?.job_seeker }}</h6>
+					<h6 class="fs-14" *ngIf="profile.highest_education?.job_seeker">
+						{{ profile.highest_education?.job_seeker }}
+					</h6>
+					<h6 class="fs-14" *ngIf="!profile.highest_education?.job_seeker">-</h6>
 					<span class="fs-13 opacity-3">{{ 'talent_acquisition.highest_education' | translate }}</span>
 				</div>
 			</div>
@@ -74,7 +90,8 @@
 				<div
 					class="primary-radius primary-border d-flex flex-column align-items-center justify-content-center bg-white p-3 mx-md-1"
 				>
-					<h6 class="fs-14">{{ profile.years_of_experience }}</h6>
+					<h6 class="fs-14" *ngIf="profile.years_of_experience">{{ profile.years_of_experience }}</h6>
+					<h6 class="fs-14" *ngIf="!profile.years_of_experience">-</h6>
 					<span class="fs-13 opacity-3">{{ 'talent_acquisition.years_of_experience' | translate }}</span>
 				</div>
 			</div>
@@ -82,9 +99,10 @@
 				<div
 					class="primary-radius primary-border d-flex flex-column align-items-center justify-content-center bg-white p-3 mx-md-1"
 				>
-					<h6 class="fs-14">
-						{{ currency }} {{ profile?.expected_monthly_salary }} / {{ 'others.month' | translate }}
+					<h6 class="fs-14" *ngIf="profile?.expected_monthly_salary">
+						{{ profile?.expected_monthly_salary }} {{ currency }} / {{ 'others.month' | translate }}
 					</h6>
+					<h6 class="fs-14" *ngIf="!profile?.expected_monthly_salary">-</h6>
 					<span class="fs-13 opacity-3">{{ 'talent_acquisition.salary_expectations' | translate }}</span>
 				</div>
 			</div>
@@ -92,7 +110,10 @@
 				<div
 					class="primary-radius primary-border d-flex flex-column align-items-center justify-content-center bg-white p-3 mx-md-1"
 				>
-					<h6 class="fs-14">{{ profile?.nationality?.job_seeker }}</h6>
+					<h6 class="fs-14" *ngIf="profile?.nationality?.job_seeker">
+						{{ profile?.nationality?.job_seeker }}
+					</h6>
+					<h6 class="fs-14" *ngIf="!profile?.nationality?.job_seeker">-</h6>
 					<span class="fs-13 opacity-3">{{ 'talent_acquisition.nationality' | translate }}</span>
 				</div>
 			</div>

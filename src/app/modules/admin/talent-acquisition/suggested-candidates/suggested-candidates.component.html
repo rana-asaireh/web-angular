@@ -2,8 +2,8 @@
 	<div class="col-12 mb-4">
 		<div class="d-flex justify-content-between align-items-center pb-2 border-bottom">
 			<div class="fs-14 d-flex justify-content-center align-items-center">
-				<span class="opacity-3 mr-1"> Quality Engineer / Applicants / Applicant / Analysis / </span>
-				<span class="font-weight-bold"> Suggested Candidates </span>
+				<span class="opacity-3 mr-1"> {{ jobTitle }} / </span>
+				<span class="font-weight-bold">{{ 'talent_acquisition.suggested_candidates' | translate }}</span>
 			</div>
 			<hyr-button
 				type="button"
@@ -39,8 +39,9 @@
 				<div class="fs-13 text-headings ml-1">{{ 'talent_acquisition.save_search' | translate }}</div>
 			</div>
 		</div>
-		<div *ngFor="let candidate of [1, 2, 3, 4, 5]">
-			<hyr-candidate-card></hyr-candidate-card>
+		<hyr-no-results-found [noResultsFound]="!candidates.length"></hyr-no-results-found>
+		<div *ngFor="let candidate of candidates">
+			<hyr-candidate-card [isSuggestedCandidate]="true" [currency]="currency"></hyr-candidate-card>
 		</div>
 	</div>
 </div>
