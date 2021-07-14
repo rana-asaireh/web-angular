@@ -1,28 +1,8 @@
 <div class="mb-3" *ngIf="application">
 	<div class="d-flex justify-content-between primary-radius p-4 bg-white">
-		<div class="d-flex align-items-center flex-wrap" *ngIf="shared.length === 1">
-			<span class="mr-1">{{ 'talent_acquisition.recruiter' | translate }}</span>
-			<span class="font-weight-bold mr-1"> ({{ adminWhoShared }}) </span>
-			<span class="mr-1">{{ 'talent_acquisition.has_shared_with_you' | translate }}</span>
-			<a
-				[routerLink]="['/admin/talent-acquisition/candidate-search/profile/' + application.jobseeker._id]"
-				class="text-primary mr-1"
-				target="blank"
-			>
-				{{ application.jobseeker | fullName }}
-				{{ "'s" | translate }}
-				<span class="ml-1">
-					{{ 'talent_acquisition.profile' | translate }}
-				</span>
-			</a>
-			<span class="mr-1">{{ 'talent_acquisition.for_approval' | translate }}</span>
-			{{ 'talent_acquisition.on' | translate }}
-			{{ shared[0].at | date: 'long':undefined:currentLang }}.
-		</div>
-		<div *ngIf="shared.length > 1">
-			<div *ngFor="let sharedItem of shared; let odd = odd">
+		<div>
+			<div *ngFor="let sharedItem of shared">
 				<hyr-shared-application-item-status
-					*ngIf="odd"
 					[application]="application"
 					[sharedItem]="sharedItem"
 					[currentLang]="currentLang"
@@ -33,7 +13,7 @@
 			class="d-flex flex-column align-items-end"
 			[ngClass]="{ 'w-25': activeInterview && activeInterview.evaluation.length }"
 		>
-			<div class="d-flex" *ngIf="shared.length <= 1 && isActionButtonsShown">
+			<div class="d-flex" *ngIf="shared.length <= 1 && isActionButtonsShown && !actionSubmitted">
 				<hyr-button
 					type="button"
 					classes="btn-outline-danger btn-sm px-3 mr-2"

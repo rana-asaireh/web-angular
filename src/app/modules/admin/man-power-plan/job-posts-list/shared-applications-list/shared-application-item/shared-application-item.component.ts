@@ -40,6 +40,7 @@ export class SharedApplicationItemComponent implements OnInit {
 	shared: any[] = [];
 	currentLang = '';
 	adminWhoShared = '';
+	actionSubmitted = false;
 
 	constructor(
 		private modalService: NgbModal,
@@ -61,19 +62,50 @@ export class SharedApplicationItemComponent implements OnInit {
 				this.loadEvaluationResults(this.activeInterview._id);
 			}
 		});
+		this.getSharedWithHiringManagerArray();
+		this.currentLang = this.translateService.currentLang || this.translateService.defaultLang;
+	}
+
+	getSharedWithHiringManagerArray(): void {
 		if (this.application) {
 			// get the items that are in the current stage
 			this.shared = this.application.shared.filter(sharedItem => {
 				return sharedItem.stage === this.application?.current_stage.stage;
 			});
-			if (this.shared.length) {
-				this.adminWhoShared = this.getHiringManagerName(this.shared[0].by);
-			} else {
-				// if no items found, get them all and show only the items at odd indices
-				this.shared = this.application.shared;
+			if (this.shared.length && this.shared.length === 2) {
+				// if shared has 2 items show the second one => the second one has the hiring manager's action
+				this.shared.shift();
+			} else if (!this.shared.length) {
+				this.shared = [];
+				const firstSharedStageArray: any[] = [];
+				const secondSharedStageArray: any[] = [];
+				const firstSharedStageId = this.application.shared[0].stage;
+				this.application.shared.forEach(sharedItem => {
+					if (sharedItem.stage === firstSharedStageId) {
+						firstSharedStageArray.push(sharedItem);
+					} else {
+						secondSharedStageArray.push(sharedItem);
+					}
+				});
+				if (firstSharedStageArray.length) {
+					if (firstSharedStageArray.some(sharedItem => sharedItem.hasOwnProperty('accepted'))) {
+						// if we have an action from the hiring manager show the action
+						this.shared.push(firstSharedStageArray[1]);
+					} else {
+						this.shared.push(firstSharedStageArray[0]);
+					}
+				}
+				if (secondSharedStageArray.length) {
+					if (secondSharedStageArray.some(sharedItem => sharedItem.hasOwnProperty('accepted'))) {
+						// if we have an action from the hiring manager show the action
+						this.shared.push(secondSharedStageArray[1]);
+					} else {
+						this.shared.push(secondSharedStageArray[0]);
+					}
+				}
 			}
+			this.actionSubmitted = this.shared.some(sharedItem => sharedItem.hasOwnProperty('accepted'));
 		}
-		this.currentLang = this.translateService.currentLang || this.translateService.defaultLang;
 	}
 
 	getHiringManagerName(hiringMgrId: string): string {
