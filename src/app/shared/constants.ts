@@ -389,3 +389,10 @@ export const STAGE_ORDER = {
 	UNSUCCESSFUL: 1000,
 	JUNK: 2000,
 };
+
+export const MEETING_LINK_TYPES = {
+	ZOOM: 'Zoom',
+	MICROSOFT_TEAMS: 'Microsoft Teams',
+	GOOGLE_MEET: 'Google Meet',
+	OTHER: 'Other',
+};

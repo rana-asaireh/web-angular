@@ -63,6 +63,7 @@ export interface Details {
 export interface SubBenefit {
 	_id: string;
 	name: string;
+	value: number;
 	percentage: number;
 }
 

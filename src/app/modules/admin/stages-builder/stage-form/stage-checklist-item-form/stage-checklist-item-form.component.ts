@@ -208,6 +208,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			uploadFromAgency: !!itemObject.incharge.find(inCharge => inCharge.includes('Agency')),
 			uploadFromCandidate: !!itemObject.incharge.find(inCharge => inCharge.includes('Candidate')),
 		});
+		this.twoWayUploadChanged();
 		// set initial value for this.selectedProjectLocations, this.selectedCandidateNationalities and for this.selectedCountryOfResidence
 		this.selectedProjectLocations = this.itemObject?.selectedProjectLocations?.slice() || [];
 		this.selectedCandidateNationalities = this.itemObject?.selectedCandidateNationalities?.slice() || [];
@@ -308,11 +309,32 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 		this.inChargeCheckBoxUpdated();
 	}
 
+	twoWayUploadChanged(): void {
+		const formValue = this.form?.getRawValue();
+		if (formValue[this.twoWayUpload.key]) {
+			// we need to check recruiter by default, and uncheck others, and disable recruiter
+			this.form?.get(this.uploadFromRecruiter.key)?.disable();
+			this.form?.patchValue({
+				[this.uploadFromRecruiter.key]: true,
+			});
+			// uncheck candidate if all checked
+			if (formValue[this.uploadFromAgency.key] && formValue[this.uploadFromCandidate.key]) {
+				this.form?.patchValue({
+					[this.uploadFromCandidate.key]: false,
+				});
+			}
+		}
+		this.inChargeCheckBoxUpdated();
+	}
+
 	inChargeCheckBoxUpdated(): void {
-		const formValue = this.form?.value;
-		this.form?.get(this.uploadFromCandidate.key)?.enable();
+		const formValue = this.form?.getRawValue();
+		// enable if not two way uploads
+		if (!formValue[this.twoWayUpload.key]) {
+			this.form?.get(this.uploadFromRecruiter.key)?.enable();
+		}
 		this.form?.get(this.uploadFromAgency.key)?.enable();
-		this.form?.get(this.uploadFromRecruiter.key)?.enable();
+		this.form?.get(this.uploadFromCandidate.key)?.enable();
 		if (formValue[this.twoWayUpload.key]) {
 			if (formValue[this.uploadFromRecruiter.key] && formValue[this.uploadFromAgency.key]) {
 				this.form?.get(this.uploadFromCandidate.key)?.disable();
@@ -328,16 +350,17 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 		this.form?.markAllAsTouched();
 		this.inChargeRequiredError = !this.isInChargeValid();
 		if (this.form?.valid && !this.inChargeRequiredError) {
+			const formValue = this.form.getRawValue();
 			this.modal.close({
 				_id: this.itemObject?._id,
-				name: this.form.value.name,
-				document: !!this.form.value.document,
-				two_way_upload: !!this.form.value.two_way_upload,
-				incharge: this.getInCharge(this.form.value),
+				name: formValue.name,
+				document: !!formValue.document,
+				two_way_upload: !!formValue.two_way_upload,
+				incharge: this.getInCharge(formValue),
 				selectedProjectLocations: this.selectedProjectLocations,
-				exclude_project_locations: !!this.form.value.exclude_project_locations,
-				exclude_candidate_nationalities: !!this.form.value.exclude_candidate_nationalities,
-				exclude_countries_of_residence: !!this.form.value.exclude_countries_of_residence,
+				exclude_project_locations: !!formValue.exclude_project_locations,
+				exclude_candidate_nationalities: !!formValue.exclude_candidate_nationalities,
+				exclude_countries_of_residence: !!formValue.exclude_countries_of_residence,
 				selectedCandidateNationalities: this.selectedCandidateNationalities,
 				selectedCountryOfResidence: this.selectedCountryOfResidence,
 			});
@@ -345,9 +368,9 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 	}
 
 	isInChargeValid(): boolean {
-		const incharge = this.getInCharge(this.form?.value);
-		// if we have two way upload checked, then we need it ti be exactly two incharge
-		if (incharge && this.form?.value[this.twoWayUpload.key]) {
+		const incharge = this.getInCharge(this.form?.getRawValue());
+		// if we have two way upload checked, then we need it to be exactly two incharge
+		if (incharge && this.form?.getRawValue()[this.twoWayUpload.key]) {
 			return incharge.length === 2;
 		}
 		// else one incharge at least required
