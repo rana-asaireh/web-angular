@@ -76,4 +76,13 @@
 			(appliedToJob)="applyToJob($event)"
 		></hyr-apply-to-job-modal>
 	</ng-template>
+
+	<!--reject candidate modal-->
+	<ng-template #rejectCandidateModal>
+		<hyr-reason-input-modal
+			[config]="rejectModalConfigInput"
+			(confirm)="rejectCandidate($event)"
+			(closeModal)="closeModal()"
+		></hyr-reason-input-modal>
+	</ng-template>
 </div>

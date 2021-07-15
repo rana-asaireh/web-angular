@@ -95,7 +95,6 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	orgStructure: InputBase<string> = new Dropdown({
 		key: 'org_structure',
 		label: 'man_power_plan.org_structure',
-		validation: { required: true },
 		config: {
 			inputClasses: 'mb-3',
 			labelSize: 'fs-15',
@@ -268,6 +267,11 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			});
 			const levelsFormControlsGroup = this.fb.group(formGroup);
 			this.formGroup.addControl('org_structure_levels', levelsFormControlsGroup);
+		}
+		// we need to remove levels
+		else {
+			this.formGroup.removeControl('org_structure_levels');
+			this.orgStructureLevelSchemas = [];
 		}
 	}
 	onOrgStructureLevelUnitRemoved(index: number): void {

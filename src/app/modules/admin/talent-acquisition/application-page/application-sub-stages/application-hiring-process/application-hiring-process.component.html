@@ -76,7 +76,7 @@
 						type="button"
 						classes="btn-outline-primary"
 						[label]="'talent_acquisition.move_to_stage' | translate: { stage: unsuccessfulStage.name }"
-						(clicked)="moveToUnsuccessful()"
+						(clicked)="openMoveToUnsuccessfulModal()"
 						*ngIf="
 							unsuccessfulStage &&
 							isCurrentUseAJobPostRecruiter() &&
