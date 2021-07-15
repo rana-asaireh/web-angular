@@ -27,6 +27,7 @@
 				[currency]="currency"
 				[score]="suggestedCandidate.score"
 				[profile]="suggestedCandidate.jobseekers"
+				[showScore]="true"
 				(tagsAdded)="addTags($event, suggestedCandidate.jobseekers)"
 				*ngFor="let suggestedCandidate of suggestedCandidates.docs"
 			></hyr-candidate-card>
