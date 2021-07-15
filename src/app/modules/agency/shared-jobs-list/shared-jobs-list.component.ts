@@ -1,6 +1,5 @@
 import { ProcessFiltersService } from 'src/app/modules/admin/talent-acquisition/candidate-search/candidates-list/process-filters.service';
 import { Component, OnInit } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
 import { getPaginationInitials } from '@shared/constants';
 import { AgencySharedJobsGetModel } from '@shared/models/agency-shared-jobs.model';
 import { FilterAccordionSection } from '@shared/models/filterAccordionSection.model';
@@ -24,14 +23,13 @@ export class SharedJobsListComponent implements OnInit {
 	filters: any;
 	formGroup: FormGroup = new FormGroup({});
 	constructor(
-		private translateService: TranslateService,
 		private agencyService: AgencyService,
 		private filterService: FiltersSchemaService,
 		private processFilterService: ProcessFiltersService,
 	) {}
 
 	ngOnInit(): void {
-		this.loadSharedJobs(1);
+		this.loadSharedJobs();
 	}
 
 	downloadBulkCvTemplate(): void {
@@ -44,36 +42,6 @@ export class SharedJobsListComponent implements OnInit {
 	}
 
 	fillFilterSections(filters: any): void {
-		this.filterSections = [
-			{
-				type: 'custom',
-				key: 'professionalInformation',
-				title: this.translateService.instant('agency.professional_information'),
-				children: [
-					{
-						type: 'subSection',
-						key: 'sector',
-						title: this.translateService.instant('talent_acquisition.sector'),
-						children: this.filterService.getSectionCheckboxesList(filters.sector, 'sector'),
-					},
-					{
-						type: 'subSection',
-						key: 'functional_area',
-						title: this.translateService.instant('agency.functional_area'),
-						children: this.filterService.getSectionCheckboxesList(
-							filters.functional_area,
-							'functional_area',
-						),
-					},
-					{
-						type: 'subSection',
-						key: 'job_type',
-						title: this.translateService.instant('agency.job_type'),
-						children: this.filterService.getSectionCheckboxesList(filters.job_type, 'job_type'),
-					},
-				],
-			},
-		];
 		if (filters) {
 			// make a copy of the previous selected filters
 			const preFilters = { ...this.formGroup.value };
@@ -81,12 +49,11 @@ export class SharedJobsListComponent implements OnInit {
 			// give some time for left-side-filter to re-render
 			setTimeout(() => {
 				this.formGroup.patchValue(preFilters);
-			}, 100);
+			}, 0);
 		}
 	}
 
 	filterChanged(data: { section: FilterAccordionSection; formGroupValue: any }): void {
-		console.log(data);
 		const formGroupValue = data.formGroupValue || data;
 
 		const filterSchema = [
@@ -109,10 +76,10 @@ export class SharedJobsListComponent implements OnInit {
 			},
 		];
 		this.params = this.processFilterService.process(filterSchema);
-		this.loadSharedJobs(1);
+		this.loadSharedJobs();
 	}
 
-	loadSharedJobs(page: number, reset = false): void {
+	loadSharedJobs(page: number = 1, reset = false): void {
 		if (reset) {
 			this.params = [];
 		}
