@@ -335,8 +335,6 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	}
 
 	onOrgStructureLevelUnitSelected(level: Level, firstCall?: boolean): void {
-		// here we need to set the selected approver in the approvers list in the corresponding level
-
 		const selectedUnitId = this.orgStructureLevelControlLevels.get(level._id)?.value;
 		const selectedUnit = (level.units as Array<Unit>).find(unit => {
 			return unit._id === selectedUnitId;
