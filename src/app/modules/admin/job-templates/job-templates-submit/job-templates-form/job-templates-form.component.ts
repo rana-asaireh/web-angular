@@ -231,7 +231,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 				validation: {
 					required: !index,
 				},
-				// here we need to filter approvers dropdown to show the selected
+				// here we need to filter salary scale unit dropdown to show the selected
 				options: level.units?.map((unit, unitIndex) => {
 					return {
 						id: unitIndex,
