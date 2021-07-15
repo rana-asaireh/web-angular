@@ -1437,7 +1437,9 @@
 		"applicant": "Applicant",
 		"evaluator": "Evaluator",
 		"average_score": "Average Score",
-		"reason_with_question_mark": "Reason?"
+		"reason_with_question_mark": "Reason?",
+		"matching_score": "Matching Score",
+		"applied": "Applied"
 	},
 	"candidate_search": {
 		"all_candidates": "All candidates",
