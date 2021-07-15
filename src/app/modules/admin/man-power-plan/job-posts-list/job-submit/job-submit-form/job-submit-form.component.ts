@@ -745,6 +745,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 		if (this.isFullDetails) {
 			this.loadFullDetailsDropdownValues();
+			this.addSalaryScaleLevels(this.salaryScaleLevels);
 		}
 		this.loadJobTemplates();
 	}
@@ -766,6 +767,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (event?.id) {
 			this.isFullDetails = true;
 			this.isFullDetailsChanged.emit(this.isFullDetails);
+			this.addSalaryScaleLevels(this.salaryScaleLevels);
 			this.loadFullDetailsDropdownValues();
 			this.jobTemplatesService.getTemplate(event?.id).subscribe((template: any) => {
 				const [, , , , , sector, functionalArea] = this.extraDetailsFields;
@@ -785,7 +787,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					acc[key] = template.org_structure_units[index];
 					return acc;
 				}, {});
-				this.addSalaryScaleLevels(this.salaryScaleLevels);
 				this.ref.detectChanges();
 				this.form.patchValue({
 					title: template.job_title,
@@ -870,6 +871,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 		if (changes.isFullDetails?.currentValue) {
 			this.loadFullDetailsDropdownValues();
+			if (this.salaryScaleLevels.length) {
+				this.addSalaryScaleLevels(this.salaryScaleLevels);
+			}
 		}
 		if (changes.salaryScaleLevels?.currentValue?.length && this.isFullDetails) {
 			// add salaryScaleLevels
