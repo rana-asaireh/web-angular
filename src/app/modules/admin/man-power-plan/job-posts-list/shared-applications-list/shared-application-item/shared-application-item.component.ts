@@ -90,7 +90,6 @@ export class SharedApplicationItemComponent implements OnInit {
 						sharedStageArrays[index].push(sharedItem);
 					}
 				});
-				console.log(sharedStageArrays);
 				sharedStageArrays.forEach((sharedStageArray: any[]) => {
 					if (sharedStageArray.length) {
 						if (sharedStageArray.some(sharedItem => sharedItem.hasOwnProperty('accepted'))) {
