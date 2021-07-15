@@ -1,5 +1,6 @@
 <div
 	class="bg-white light-shadow p-3 mb-2 d-flex justify-content-between align-items-center"
+	[ngClass]="{ 'cursor-pointer': isSharedApplication }"
 	(click)="moveToApplication()"
 >
 	<hyr-agency-applicant-info *ngIf="applicant" [applicant]="applicant"></hyr-agency-applicant-info>
