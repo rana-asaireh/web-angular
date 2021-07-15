@@ -73,7 +73,7 @@ export class AgencyService {
 	shareApplicationToAgency(applicationId: string, body: any): Observable<any> {
 		return this.http
 			.put(`${apiPaths.agency.shareApplicationToAgency.replace('{application_id}', applicationId)}`, {
-				agency: body[0],
+				agency: body,
 			})
 			.pipe(
 				map((data: any) => {

@@ -31,7 +31,7 @@ export class LeftNavService {
 			},
 			{
 				section: 'man_power_plane',
-				title: 'man_power_plan.man_power_plan',
+				title: 'man_power_plan.jobs',
 				id: '2',
 				icon: '<span class="material-icons">work_outline</span>',
 				children: [],
@@ -344,6 +344,11 @@ export class LeftNavService {
 						title: 'Email Templates',
 						link: '/admin/email-templates',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.EMAIL_TEMPLATES_LIST),
+					},
+					{
+						title: 'Job Templates',
+						link: '/admin/job-templates',
+						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.JOB_TEMPLATES_LIST),
 					},
 					{
 						title: 'Stages Builder',

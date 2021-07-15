@@ -11,6 +11,7 @@ export class ArrowStepperComponent implements OnInit {
 	@Input() activatePrevious = false;
 	@Input() activeStepIndex = -1;
 	@Input() steps: any;
+	@Input() highlightedStep = -1;
 	@Input() clickable = false;
 	@Output() stepSelected = new EventEmitter();
 
@@ -18,8 +19,9 @@ export class ArrowStepperComponent implements OnInit {
 
 	ngOnInit(): void {}
 
-	setActiveStep(step: number): void {
-		this.activeStepIndex = step;
+	setActiveStep(step: any, index: number): void {
+		this.highlightedStep = index;
+		step.index = index;
 		this.stepSelected.emit(step);
 	}
 }
