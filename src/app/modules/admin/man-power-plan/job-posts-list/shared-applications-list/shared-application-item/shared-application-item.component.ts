@@ -72,37 +72,35 @@ export class SharedApplicationItemComponent implements OnInit {
 			this.shared = this.application.shared.filter(sharedItem => {
 				return sharedItem.stage === this.application?.current_stage.stage;
 			});
-			if (this.shared.length && this.shared.length === 2) {
+			if (this.shared.length === 2) {
 				// if shared has 2 items show the second one => the second one has the hiring manager's action
 				this.shared.shift();
 			} else if (!this.shared.length) {
 				this.shared = [];
-				const firstSharedStageArray: any[] = [];
-				const secondSharedStageArray: any[] = [];
-				const firstSharedStageId = this.application.shared[0].stage;
+				const sharedStageArrays: any[] = [[]];
+				let index = 0;
+				let currSharedStageId = this.application.shared[0].stage;
 				this.application.shared.forEach(sharedItem => {
-					if (sharedItem.stage === firstSharedStageId) {
-						firstSharedStageArray.push(sharedItem);
+					if (sharedItem.stage === currSharedStageId) {
+						sharedStageArrays[index].push(sharedItem);
 					} else {
-						secondSharedStageArray.push(sharedItem);
+						currSharedStageId = sharedItem.stage;
+						sharedStageArrays.push([]);
+						index++;
+						sharedStageArrays[index].push(sharedItem);
 					}
 				});
-				if (firstSharedStageArray.length) {
-					if (firstSharedStageArray.some(sharedItem => sharedItem.hasOwnProperty('accepted'))) {
-						// if we have an action from the hiring manager show the action
-						this.shared.push(firstSharedStageArray[1]);
-					} else {
-						this.shared.push(firstSharedStageArray[0]);
+				console.log(sharedStageArrays);
+				sharedStageArrays.forEach((sharedStageArray: any[]) => {
+					if (sharedStageArray.length) {
+						if (sharedStageArray.some(sharedItem => sharedItem.hasOwnProperty('accepted'))) {
+							// if we have an action from the hiring manager show the action
+							this.shared.push(sharedStageArray[1]);
+						} else {
+							this.shared.push(sharedStageArray[0]);
+						}
 					}
-				}
-				if (secondSharedStageArray.length) {
-					if (secondSharedStageArray.some(sharedItem => sharedItem.hasOwnProperty('accepted'))) {
-						// if we have an action from the hiring manager show the action
-						this.shared.push(secondSharedStageArray[1]);
-					} else {
-						this.shared.push(secondSharedStageArray[0]);
-					}
-				}
+				});
 			}
 			this.actionSubmitted = this.shared.some(sharedItem => sharedItem.hasOwnProperty('accepted'));
 		}
