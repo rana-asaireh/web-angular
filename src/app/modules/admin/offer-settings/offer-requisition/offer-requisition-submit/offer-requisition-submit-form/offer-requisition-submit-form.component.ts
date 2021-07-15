@@ -21,7 +21,7 @@ export class OfferRequisitionSubmitFormComponent implements OnInit {
 	@Input() type: string | null = '';
 	@Input() loading = false;
 	@Input() currentOfferRequisition: OfferRequisition | undefined;
-    users = [];
+	users = [];
 	selectedUsers: any[] = [];
 	approversLevelsCounter = new Counter({
 		key: 'approversLevelsCounter',
@@ -47,7 +47,7 @@ export class OfferRequisitionSubmitFormComponent implements OnInit {
 			hideTopLabel: true,
 			multiple: true,
 			isSearchable: true,
-            currentOption: [],
+			currentOption: [],
 		},
 	});
 
@@ -61,7 +61,7 @@ export class OfferRequisitionSubmitFormComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.loadUsers();
-        this.formGroup.addControl(
+		this.formGroup.addControl(
 			'approversLevelsCounter',
 			this.inputsGenerator.generateFormControl(this.approversLevelsCounter),
 		);
@@ -77,14 +77,13 @@ export class OfferRequisitionSubmitFormComponent implements OnInit {
 		);
 
 		this.formGroup.addControl('org_structure', new FormControl(true));
-        if (this.currentOfferRequisition) {
+		if (this.currentOfferRequisition) {
 			this.populateOfferRequisitionData();
 		}
 		this.updateSelectedUsers();
-
 	}
 
-    updateSelectedUsers(): void {
+	updateSelectedUsers(): void {
 		this.selectedUsers = [];
 		this.formGroup.value.levels?.forEach((level: { approvers: User[] }) => {
 			if (level.approvers) {
@@ -177,19 +176,19 @@ export class OfferRequisitionSubmitFormComponent implements OnInit {
 				value: this.fullName.transform(user),
 			};
 		});
-        const currentOptions: any[] = [];
-        this.currentOfferRequisition?.final_approvers?.forEach((finalApprover: FinalApprovers) => {
+		const currentOptions: any[] = [];
+		this.currentOfferRequisition?.final_approvers?.forEach((finalApprover: FinalApprovers) => {
 			finalApprover.approvers.forEach((approver: User, index: number) => {
-                currentOptions?.unshift({
-						id: (this.approvers?.options?.length || -1) + index,
-						key: approver._id,
-						value: approver.full_name || '',
-					});
+				currentOptions?.unshift({
+					id: (this.approvers?.options?.length || -1) + index,
+					key: approver._id,
+					value: approver.full_name || '',
+				});
 			});
 		});
-        if (this.approvers?.config?.currentOption) {
-            this.approvers.config.currentOption = currentOptions;
-        }
+		if (this.approvers?.config?.currentOption) {
+			this.approvers.config.currentOption = currentOptions;
+		}
 	}
 
 	loadUsers(searchQuery: any = ''): void {
@@ -199,5 +198,4 @@ export class OfferRequisitionSubmitFormComponent implements OnInit {
 			this.updateSelectedUsers();
 		});
 	}
-
 }

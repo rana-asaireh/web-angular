@@ -114,7 +114,7 @@ export class StagesBuilderListComponent implements OnInit {
 				index = list.length;
 			}
 			// prevent dropping on fixed or after fixed stage
-			if ((list[index] && list[index].fixed) || !list[index]) {
+			if (!list[index - 1] || (list[index] && list[index].fixed && list[index - 1].fixed) || !list[index]) {
 				list.splice(this.currentlyDraggedIndex, 0, event.data);
 				return;
 			}

@@ -23,9 +23,9 @@ export interface BasicDetails {
 	title: string;
 	org_structure: string;
 	org_structure_units: string[];
-	recruiters: string[];
-	approvers: UnitApprover[];
-	hiring_managers: string[];
+	recruiters?: string[];
+	approvers?: UnitApprover[];
+	hiring_managers?: string[];
 	budgeted: boolean;
 	number_of_vacancies: number;
 }

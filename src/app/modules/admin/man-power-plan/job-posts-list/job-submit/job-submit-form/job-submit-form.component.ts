@@ -1431,9 +1431,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			});
 	}
 
-	benefitsValidator(group: FormGroup): ValidationErrors | null {
-		const anySelected = Object.keys(group.controls).some(controlKey => {
-			return group.controls[controlKey].value;
+	benefitsValidator(group: AbstractControl): ValidationErrors | null {
+		const anySelected = Object.keys((group as FormGroup).controls).some(controlKey => {
+			return (group as FormGroup).controls[controlKey].value;
 		});
 		if (!anySelected) {
 			return {
