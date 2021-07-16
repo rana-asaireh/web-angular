@@ -22,7 +22,7 @@ export class SuggestedJobsComponent implements OnInit {
 	getSuggestedJobs(page = 1): void {
 		this.jobsService.getSuggestedJobs(page).subscribe(response => {
 			this.suggestedJobs = response;
-			this.setPagination(response.page || 1, response.totalDocs, response.limit);
+			this.setPagination(response.page || 1, response.totalDocs || 0, response.limit || 10);
 		});
 	}
 
