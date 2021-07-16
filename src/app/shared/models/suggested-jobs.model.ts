@@ -7,6 +7,8 @@ export interface SuggestedJobItem {
 	jobseeker_id: string;
 	score: number;
 	suggested_candidate_order: number;
+	job_applications: any[];
+	job_post: JobPostGETModel;
 }
 
 export interface SuggestedJobs extends PaginatedResponse {

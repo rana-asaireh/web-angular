@@ -1,11 +1,11 @@
 <div class="d-flex flex-column">
 	<!-- TODO: add filters when ready from BE -->
-	<div class="col-md-8 col-lg-9">
+	<div class="col-12">
 		<div class="row no-gutters flex-column w-100" *ngIf="suggestedJobs">
-			<hyr-job-list-item
-				[jobPost]="suggestedJob.job_id"
+			<hyr-suggested-job-item
+				[suggestedJobItem]="suggestedJob"
 				*ngFor="let suggestedJob of suggestedJobs.docs"
-			></hyr-job-list-item>
+			></hyr-suggested-job-item>
 		</div>
 	</div>
 	<hyr-no-results-found [noResultsFound]="!suggestedJobs || !suggestedJobs.docs.length"></hyr-no-results-found>
