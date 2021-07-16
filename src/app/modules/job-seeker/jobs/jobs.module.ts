@@ -41,6 +41,7 @@ import { SuggestedJobItemComponent } from './suggested-jobs/suggested-job-item/s
 		EmployerCommentsComponent,
 		DocumentDetailsComponent,
 		SuggestedJobsComponent,
+		SuggestedJobItemComponent,
 	],
 	imports: [
 		CommonModule,
