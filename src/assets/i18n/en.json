@@ -588,23 +588,22 @@
 			"sync_translations": "Sync Translations",
 			"dictionary_synced_successfully": "Dictionary synced successfully"
 		},
-        "job_templates": {
-            "job_templates": "Job Templates",
-            "job_code": "Job code",
-            "job_title": "Job Title",
-            "title": "Template title",
-            "job_description":"Job Description",
-            "job_requirements":"Job Requirements",
-            "add_new":"Add New Template",
-            "edit":"Edit Template",
-            "created_successfully":"Job Template has been created successfully",
-            "updated_successfully":"Job Template has been updated successfully",
-            "deleted_successfully": "Job Template has been deleted successfully",
-            "restored_successfully": "Job Template has been restored successfully",
-            "delete_form_modal_text": "Are you sure you want to delete {{template}}?",
-            "restore_form_modal_text": "Are you sure you want to restore {{template}}?"
-
-        }
+		"job_templates": {
+			"job_templates": "Job Templates",
+			"job_code": "Job code",
+			"job_title": "Job Title",
+			"title": "Template title",
+			"job_description": "Job Description",
+			"job_requirements": "Job Requirements",
+			"add_new": "Add New Template",
+			"edit": "Edit Template",
+			"created_successfully": "Job Template has been created successfully",
+			"updated_successfully": "Job Template has been updated successfully",
+			"deleted_successfully": "Job Template has been deleted successfully",
+			"restored_successfully": "Job Template has been restored successfully",
+			"delete_form_modal_text": "Are you sure you want to delete {{template}}?",
+			"restore_form_modal_text": "Are you sure you want to restore {{template}}?"
+		}
 	},
 	"job_seeker": {
 		"work_experiences": "Work Experience",
@@ -910,8 +909,8 @@
 		"body": "الصفحة التي تبحث عنها غير موجودة"
 	},
 	"man_power_plan": {
-        "job_code":"Job code",
-        "job_templates":"Job Templates",
+		"job_code": "Job code",
+		"job_templates": "Job Templates",
 		"man_power_plan": "Man Power Plan",
 		"budgeted_vacancies": "Budgeted Vacancies",
 		"published_jobs": "Published Jobs",
@@ -1423,7 +1422,15 @@
 		"accept_profile": "Accept Profile",
 		"reject_profile": "Reject Profile",
 		"comment": "Comment",
-		"reason_for_rejection": "Reason for Rejection"
+		"reason_for_rejection": "Reason for Rejection",
+		"suggested_candidates": "Suggested Candidates",
+		"view_evaluation_results": "View Evaluation Results",
+		"interview_results": "Interview Results",
+		"applicant": "Applicant",
+		"evaluator": "Evaluator",
+		"average_score": "Average Score",
+		"reason_with_question_mark": "Reason?",
+		"matching_score": "Matching Score"
 	},
 	"candidate_search": {
 		"all_candidates": "All candidates",
