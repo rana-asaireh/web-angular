@@ -77,6 +77,7 @@ export interface JobSeeker {
 	job_seeker_sequential_id: number;
 	ratings: any[];
 	folder?: string;
+	score?: number;
 }
 
 export interface DocumentDetailRequested {

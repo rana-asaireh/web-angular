@@ -12,6 +12,7 @@ import { SharedApplicationsList } from '@shared/models/shared-application.model'
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
 import { Stage } from '@shared/models/stages.model';
 import { Folder, FolderJobseekers } from '@shared/models/folder.model';
+import { SuggestedCandidates } from '@shared/models/suggested-candidates.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -499,5 +500,15 @@ export class TalentAcquisitionService {
 				return data;
 			}),
 		);
+	}
+
+	getSuggestedCandidates(jobPostId: string, page: number): Observable<SuggestedCandidates> {
+		return this.http
+			.get(`${apiPaths.admin.talentAcquisition.suggestedCandidates.replace('{id}', jobPostId)}?page=${page}`)
+			.pipe(
+				map((data: any) => {
+					return data as SuggestedCandidates;
+				}),
+			);
 	}
 }
