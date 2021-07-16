@@ -21,6 +21,7 @@ import { EmployerCommentsComponent } from './my-jobs/employer-comments/employer-
 import { DocumentDetailsComponent } from './my-jobs/my-job-selected-stage/document-details/document-details.component';
 import { TalentAcquisitionModule } from '../../admin/talent-acquisition/talent-acquisition.module';
 import { SuggestedJobsComponent } from './suggested-jobs/suggested-jobs.component';
+import { AnalyticsModule } from '@shared/components/analytics/analytics.module';
 
 @NgModule({
 	declarations: [
