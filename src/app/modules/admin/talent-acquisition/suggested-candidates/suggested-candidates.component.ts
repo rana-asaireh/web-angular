@@ -57,7 +57,7 @@ export class SuggestedCandidatesComponent implements OnInit {
 	getSuggestedCandidates(jobId: string, page = 1): void {
 		this.talentAcquisitionService.getSuggestedCandidates(jobId, page).subscribe(response => {
 			this.suggestedCandidates = response;
-			this.setPagination(response.page || 1, response.totalDocs, response.limit);
+			this.setPagination(response.page || 1, response.totalDocs || 0, response.limit || 10);
 		});
 	}
 
