@@ -4,8 +4,13 @@
 		<h5 class="my-2 mx-2 opacity-3">({{ category.weight }}%)</h5>
 	</div>
 
-	<div *ngFor="let criObj of category.criteria">
-		<hyr-standard-evaluation-form-criteria [criteria]="criObj" [form]="form" [isPreview]="isPreview">
+	<div *ngFor="let criterion of category.criteria">
+		<hyr-standard-evaluation-form-criteria
+			[criteria]="criterion"
+			[form]="form"
+			[isPreview]="isPreview"
+			(criterionValueChanged)="criterionValueChanged($event)"
+		>
 		</hyr-standard-evaluation-form-criteria>
 	</div>
 

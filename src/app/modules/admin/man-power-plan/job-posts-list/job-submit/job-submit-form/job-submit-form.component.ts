@@ -745,6 +745,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 		if (this.isFullDetails) {
 			this.loadFullDetailsDropdownValues();
+			this.addSalaryScaleLevels(this.salaryScaleLevels);
 		}
 		this.loadJobTemplates();
 	}
@@ -766,6 +767,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (event?.id) {
 			this.isFullDetails = true;
 			this.isFullDetailsChanged.emit(this.isFullDetails);
+			this.addSalaryScaleLevels(this.salaryScaleLevels);
 			this.loadFullDetailsDropdownValues();
 			this.jobTemplatesService.getTemplate(event?.id).subscribe((template: any) => {
 				const [, , , , , sector, functionalArea] = this.extraDetailsFields;
@@ -785,6 +787,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					acc[key] = template.org_structure_units[index];
 					return acc;
 				}, {});
+				const salaryScaleLevels = (this.salaryScaleLevels as SalaryScaleLevel[])?.reduce(
+					(acc: any, current, index) => {
+						const key = this.jobPostSubmitService.getLevelControlName('salaryScaleLevels', current);
+						acc[key] = template.salary_scale_units[index];
+						return acc;
+					},
+					{},
+				);
 				this.addSalaryScaleLevels(this.salaryScaleLevels);
 				this.ref.detectChanges();
 				this.form.patchValue({
@@ -796,6 +806,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					functionalArea: template.functional_area._id,
 					orgStructure: template.org_structure,
 					orgStructureLevels,
+					salaryScaleLevels,
 				});
 				this.selectedOrgStructure?.levels.forEach(level => {
 					this.onOrgStructureLevelUnitSelected(level, true);
@@ -870,6 +881,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 		if (changes.isFullDetails?.currentValue) {
 			this.loadFullDetailsDropdownValues();
+			if (this.salaryScaleLevels.length) {
+				this.addSalaryScaleLevels(this.salaryScaleLevels);
+			}
 		}
 		if (changes.salaryScaleLevels?.currentValue?.length && this.isFullDetails) {
 			// add salaryScaleLevels
@@ -1431,9 +1445,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			});
 	}
 
-	benefitsValidator(group: FormGroup): ValidationErrors | null {
-		const anySelected = Object.keys(group.controls).some(controlKey => {
-			return group.controls[controlKey].value;
+	benefitsValidator(group: AbstractControl): ValidationErrors | null {
+		const anySelected = Object.keys((group as FormGroup).controls).some(controlKey => {
+			return (group as FormGroup).controls[controlKey].value;
 		});
 		if (!anySelected) {
 			return {

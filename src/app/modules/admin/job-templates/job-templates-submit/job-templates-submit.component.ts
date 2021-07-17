@@ -41,6 +41,12 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 	}
 
 	formSubmitted(event: any): void {
+		event = {
+			...event,
+			salary_scale_units: Object.values(event.salary_scale_units || {}).filter(Boolean),
+			org_structure_units: Object.values(event.org_structure_units || {}).filter(Boolean),
+		};
+
 		if (this.id) {
 			this.templateService.update(this.id, event).subscribe(() => {
 				this.toastService.show(this.translateService.instant('settings.job_templates.updated_successfully'), {

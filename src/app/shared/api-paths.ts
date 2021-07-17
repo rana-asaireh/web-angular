@@ -179,6 +179,7 @@ export const apiPaths = {
 			offerRequisition: `${environment.apiPath}/offer-requisitions/`,
 			salaryScaleLevels: `${environment.apiPath}/salary-scale-levels/`,
 			updateScaleLevels: `${environment.apiPath}/salary-scale-levels/`,
+			salaryScaleUnitsByLevel: `${environment.apiPath}/salary-scale-levels/{id}/units`,
 			createSalaryRange: `${environment.apiPath}/salary-ranges/`,
 			updateSalaryRange: `${environment.apiPath}/salary-ranges/{salary_range_id}`,
 			getSalaryRange: `${environment.apiPath}/salary-ranges/`,

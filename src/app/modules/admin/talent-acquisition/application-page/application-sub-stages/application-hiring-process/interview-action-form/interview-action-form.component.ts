@@ -9,10 +9,11 @@ import { TimePicker } from '@shared/components/form-inputs/components/time-picke
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import {
 	FIXED_ROLES,
-	getPaginationInitials,
 	INTERVIEW_CHANNEL,
 	INTERVIEW_DURATIONS_CUSTOM,
 	INTERVIEW_TIME_TYPE,
+	MEETING_LINK_TYPES,
+	getPaginationInitials,
 } from '@shared/constants';
 import { AdminsList } from '@shared/models/admin.model';
 import { EvaluationForms } from '@shared/models/evaluation-forms.model';
@@ -24,7 +25,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { Applicant } from '@shared/models/applicant';
 import { TimezonesService } from '@shared/services/timezones/timezones.service';
 import { Timezone } from '@shared/models/timezones.model';
-import { InterviewGETModel, InterviewGETModelPaginated } from '@shared/models/interview.model';
+import { Interviewer, InterviewGETModel, InterviewGETModelPaginated } from '@shared/models/interview.model';
 import { User } from '@shared/models/user.model';
 import { formatDate } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
@@ -52,7 +53,9 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	@Input() interviewFormSubmitted = false;
 	@Input() selectedDates: SelectedDates = {};
 	@Input() evaluationResults: EvaluationResult[] = [];
+	@Input() interviewersForActiveInterview: Interviewer[] = [];
 	@Input() jobPost!: JobPostGETModel;
+	@ViewChild('interviewDateTimePopup') interviewDateTimePopup: any;
 	@Output() pageChanged = new EventEmitter<any>();
 
 	pagination: Pagination = getPaginationInitials();
@@ -91,10 +94,10 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	fromNgbDateToDate = fromNgbDateToDate;
 	expandedDates: string[] = [];
 	selectedInterview: InterviewGETModel | null = null;
-	@ViewChild('interviewDateTimePopup') interviewDateTimePopup: any;
 	dateTimeDetailsForInterviewModalReference: any;
 	minDate!: { year: number; month: number; day: number };
 	formPrepared = false;
+	meetingLinkType!: Radio;
 
 	constructor(
 		private usersService: UsersService,
@@ -156,7 +159,11 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				},
 			});
 		}
-		if (!this.interviewForm.get('interviewId') && !this.interviewForm.get('interviewPassCode')) {
+		if (
+			!this.interviewForm.get('interviewId') &&
+			!this.interviewForm.get('meetingLinkType') &&
+			!this.interviewForm.get('interviewPassCode')
+		) {
 			this.interviewForm.addControl(
 				this.interviewId.key,
 				this.inputsGeneratorService.generateFormControl(this.interviewId),
@@ -164,6 +171,10 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			this.interviewForm.addControl(
 				this.interviewPassCode.key,
 				this.inputsGeneratorService.generateFormControl(this.interviewPassCode),
+			);
+			this.interviewForm.addControl(
+				this.meetingLinkType.key,
+				this.inputsGeneratorService.generateFormControl(this.meetingLinkType),
 			);
 		}
 		this.interviewForm.get('interviewTimeType')?.setValue(INTERVIEW_TIME_TYPE.FIXED);
@@ -215,13 +226,12 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		});
 		this.interviewId = new TextBox({
 			key: 'interviewId',
-			label: 'talent_acquisition.interview_id',
+			label: 'talent_acquisition.interview_link',
 			validation: { required: true },
 		});
 		this.interviewPassCode = new TextBox({
 			key: 'interviewPassCode',
 			label: 'talent_acquisition.interview_pass_code',
-			validation: { required: true },
 		});
 		this.evaluationFormsDropdown = new Dropdown({
 			key: 'evaluationForms',
@@ -278,6 +288,42 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				min: 1,
 			},
 		});
+		this.meetingLinkType = new Radio({
+			key: 'meetingLinkType',
+			label: '',
+			config: {
+				hideTopLabel: true,
+				classes: 'align-items-baseline',
+				values: [
+					{
+						value: MEETING_LINK_TYPES.ZOOM,
+						label: '',
+						classes: 'mr-2',
+						imageClasses: 'img-sm',
+						imageSrc: 'assets/svg/zoom-meet.svg',
+					},
+					{
+						value: MEETING_LINK_TYPES.MICROSOFT_TEAMS,
+						label: '',
+						classes: 'mr-2',
+						imageClasses: 'img-sm',
+						imageSrc: 'assets/svg/microsoft-teams.svg',
+					},
+					{
+						value: MEETING_LINK_TYPES.GOOGLE_MEET,
+						label: '',
+						classes: 'mr-2',
+						imageClasses: 'img-sm',
+						imageSrc: 'assets/svg/google-meet.svg',
+					},
+					{
+						value: MEETING_LINK_TYPES.OTHER,
+						label: 'talent_acquisition.other',
+					},
+				],
+			},
+			validation: { required: true },
+		});
 		this.interviewForm.addControl(
 			this.interviewersDropdown.key,
 			this.inputsGeneratorService.generateFormControl(this.interviewersDropdown),
@@ -299,6 +345,10 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			this.inputsGeneratorService.generateFormControl(this.evaluationFormsDropdown),
 		);
 		this.interviewForm.addControl('interviewDuration', new FormControl(''));
+		this.interviewForm.addControl(
+			this.meetingLinkType.key,
+			this.inputsGeneratorService.generateFormControl(this.meetingLinkType),
+		);
 		// simulate selecting fixed time interview
 		this.interviewForm.addControl('interviewTimeType', new FormControl(INTERVIEW_TIME_TYPE.FIXED));
 		this.interviewTimeTypeClicked({
@@ -370,6 +420,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			// here we need to addressDetails input
 			this.interviewForm.removeControl(this.interviewId.key);
 			this.interviewForm.removeControl(this.interviewPassCode.key);
+			this.interviewForm.removeControl(this.meetingLinkType.key);
 			this.interviewForm.addControl(
 				this.addressDetails.key,
 				this.inputsGeneratorService.generateFormControl(this.addressDetails),
@@ -384,6 +435,10 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			this.interviewForm.addControl(
 				this.interviewPassCode.key,
 				this.inputsGeneratorService.generateFormControl(this.interviewPassCode),
+			);
+			this.interviewForm.addControl(
+				this.meetingLinkType.key,
+				this.inputsGeneratorService.generateFormControl(this.meetingLinkType),
 			);
 		}
 	}

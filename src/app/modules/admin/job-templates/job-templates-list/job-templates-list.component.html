@@ -4,7 +4,7 @@
 			{{ 'settings.job_templates.job_templates' | translate }}
 		</h2>
 		<div class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center">
-			<hyr-search-bar class="mr-1" (formSubmitted)="submitSearch($event)"></hyr-search-bar>
+			<hyr-search-bar class="mr-1" (formSubmitted)="submitSearch($event)" filter="active"></hyr-search-bar>
 			<hyr-button
 				classes="btn-primary text-capitalize rounded px-4 my-1"
 				label="settings.admin.users.create_new"

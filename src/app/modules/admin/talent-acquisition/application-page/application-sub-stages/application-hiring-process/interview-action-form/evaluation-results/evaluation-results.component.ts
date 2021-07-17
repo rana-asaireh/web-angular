@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
+import { Interviewer } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { StandardEvaluationFormComponent } from 'src/app/modules/admin/evaluation-form/standard-evaluation/standard-evaluation-form/standard-evaluation-form.component';
@@ -14,7 +15,11 @@ import { StandardEvaluationFormComponent } from 'src/app/modules/admin/evaluatio
 export class EvaluationResultsComponent implements OnInit {
 	@Input() evaluationResults: EvaluationResult[] = [];
 	@Input() jobPost!: JobPostGETModel;
+	@Input() interviewers: Interviewer[] = [];
 	canViewEvaluation = false;
+	allEvaluationResults: EvaluationResult[] = [];
+	averageScore = 0;
+	scoreFullMark = 5;
 
 	constructor(private currentUserService: CurrentUserService, public modalService: NgbModal) {}
 
@@ -26,6 +31,7 @@ export class EvaluationResultsComponent implements OnInit {
 				!!this.jobPost.basic_details.recruiters.find(
 					recruiter => recruiter._id === this.currentUserService.getUserData().user._id,
 				));
+		this.prepareAllEvaluationResultsArray();
 	}
 
 	viewEvaluationForm(evaluationResult: EvaluationResult): void {
@@ -49,5 +55,30 @@ export class EvaluationResultsComponent implements OnInit {
 		modal.componentInstance.isPreview = false;
 		modal.componentInstance.formValue = formValue;
 		modal.componentInstance.disableForm = true;
+		modal.componentInstance.totalScore = evaluationResult.score / 20.0; // convert the score to out of 5
+	}
+
+	prepareAllEvaluationResultsArray(): void {
+		this.evaluationResults.forEach(evaluationResult => {
+			this.allEvaluationResults.push(evaluationResult);
+			this.averageScore += evaluationResult.score;
+		});
+		if (this.evaluationResults.length) {
+			this.averageScore = this.averageScore / this.evaluationResults.length;
+			// convert averageScore to out of 5
+			this.averageScore = this.averageScore / 20.0;
+		}
+		this.interviewers.forEach(interviewer => {
+			if (!this.evaluationResults.find(evaluationResult => evaluationResult.by._id === interviewer._id)) {
+				// add the interviewers that didn't submit any evaluation yet
+				this.allEvaluationResults.push({
+					by: {
+						first_name: interviewer.first_name,
+						middle_name: interviewer.middle_name,
+						last_name: interviewer.last_name,
+					},
+				} as any);
+			}
+		});
 	}
 }

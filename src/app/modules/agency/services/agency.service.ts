@@ -70,10 +70,10 @@ export class AgencyService {
 			);
 	}
 
-	shareApplicationToAgency(applicationId: string, body: any): Observable<any> {
+	shareApplicationToAgency(applicationId: string, agency: any): Observable<any> {
 		return this.http
 			.put(`${apiPaths.agency.shareApplicationToAgency.replace('{application_id}', applicationId)}`, {
-				agency: body,
+				agency,
 			})
 			.pipe(
 				map((data: any) => {
@@ -116,15 +116,7 @@ export class AgencyService {
 		);
 	}
 
-	getSharedJobs(options: {
-		page: number;
-		params: { name: string; value: string }[];
-	}): Observable<AgencySharedJobsGetModel> {
-		let params = new HttpParams();
-		params = params.append('page', options.page + '');
-		options.params.forEach(param => {
-			params = params.append(param.name, param.value);
-		});
+	getSharedJobs(params = {}): Observable<AgencySharedJobsGetModel> {
 		return this.http.get(apiPaths.agency.sharedJobs, { params }).pipe(
 			map((data: any) => {
 				return data;
@@ -158,8 +150,8 @@ export class AgencyService {
 		);
 	}
 
-	getSharedApplicationsWithAgency(page: number): Observable<Applicants> {
-		return this.http.get(`${apiPaths.agency.sharedApplications}?page=${page}&sort=createdAt:-1`).pipe(
+	getSharedApplicationsWithAgency(params = {}): Observable<any> {
+		return this.http.get(`${apiPaths.agency.sharedApplications}`, { params }).pipe(
 			map((data: any) => {
 				return data;
 			}),

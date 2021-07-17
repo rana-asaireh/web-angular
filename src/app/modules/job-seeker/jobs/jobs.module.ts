@@ -21,6 +21,8 @@ import { EmployerCommentsComponent } from './my-jobs/employer-comments/employer-
 import { DocumentDetailsComponent } from './my-jobs/my-job-selected-stage/document-details/document-details.component';
 import { TalentAcquisitionModule } from '../../admin/talent-acquisition/talent-acquisition.module';
 import { SuggestedJobsComponent } from './suggested-jobs/suggested-jobs.component';
+import { AnalyticsModule } from '@shared/components/analytics/analytics.module';
+import { SuggestedJobItemComponent } from './suggested-jobs/suggested-job-item/suggested-job-item.component';
 
 @NgModule({
 	declarations: [
@@ -39,6 +41,7 @@ import { SuggestedJobsComponent } from './suggested-jobs/suggested-jobs.componen
 		EmployerCommentsComponent,
 		DocumentDetailsComponent,
 		SuggestedJobsComponent,
+		SuggestedJobItemComponent,
 	],
 	imports: [
 		CommonModule,
@@ -49,6 +52,7 @@ import { SuggestedJobsComponent } from './suggested-jobs/suggested-jobs.componen
 		ReactiveFormsModule,
 		NgbModule,
 		TalentAcquisitionModule,
+		AnalyticsModule,
 	],
 	exports: [JobListItemComponent, AllJobsComponent],
 })
