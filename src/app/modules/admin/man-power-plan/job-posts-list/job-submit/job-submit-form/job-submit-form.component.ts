@@ -787,6 +787,15 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					acc[key] = template.org_structure_units[index];
 					return acc;
 				}, {});
+				const salaryScaleLevels = (this.salaryScaleLevels as SalaryScaleLevel[])?.reduce(
+					(acc: any, current, index) => {
+						const key = this.jobPostSubmitService.getLevelControlName('salaryScaleLevels', current);
+						acc[key] = template.salary_scale_units[index];
+						return acc;
+					},
+					{},
+				);
+				this.addSalaryScaleLevels(this.salaryScaleLevels);
 				this.ref.detectChanges();
 				this.form.patchValue({
 					title: template.job_title,
@@ -797,6 +806,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					functionalArea: template.functional_area._id,
 					orgStructure: template.org_structure,
 					orgStructureLevels,
+					salaryScaleLevels,
 				});
 				this.selectedOrgStructure?.levels.forEach(level => {
 					this.onOrgStructureLevelUnitSelected(level, true);

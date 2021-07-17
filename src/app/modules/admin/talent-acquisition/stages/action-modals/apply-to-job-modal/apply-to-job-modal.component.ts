@@ -43,7 +43,7 @@ export class ApplyToJobModalComponent implements OnInit {
 					return {
 						id: index,
 						key: job._id,
-						value: job.basic_details.title,
+						value: job.basic_details.title + (job.job_code ? ` (${job.job_code})` : ''),
 					};
 				});
 			});

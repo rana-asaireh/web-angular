@@ -20,6 +20,8 @@ import { FunctionalAreasService } from '../../../dropdown-values/functional-area
 import { SectorsService } from '../../../dropdown-values/sectors/sectors.service';
 import { OrgStructureService } from '../../../org-structure/service/org-structure.service';
 import { JobPostSubmitService } from '../../../man-power-plan/job-posts-list/job-submit/job-post-submit.service';
+import { ScaleLevel } from '@shared/models/salary-scale';
+import { SalaryScaleService } from '../../../offer-settings/salary-scale/service/salary-scale.service';
 
 @Component({
 	selector: 'hyr-job-templates-form',
@@ -33,6 +35,8 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	label = 'settings.admin.forms.create';
 	orgStructureList: any[] = [];
 	selectedOrgStructure: OrgStructure | null = null;
+	salaryScaleLevels: ScaleLevel[] = [];
+	salaryScaleLevelsSchemas: any[] = [];
 
 	title: InputBase<string> = new TextBox({
 		key: 'title',
@@ -110,6 +114,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		private orgStructureService: OrgStructureService,
 		public jobPostSubmitService: JobPostSubmitService,
 		private fb: FormBuilder,
+		private salaryScaleService: SalaryScaleService,
 		private ref: ChangeDetectorRef,
 	) {}
 	ngOnChanges(changes: SimpleChanges): void {
@@ -137,6 +142,12 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 					orgStructureLevels[this.selectedOrgStructure.levels[index]._id] = unit;
 				}
 			});
+			const salaryScaleUnits = {};
+			changes.formValue.currentValue.salary_scale_units?.forEach((unit: Unit, index: number) => {
+				if (this.salaryScaleLevels) {
+					salaryScaleUnits[this.salaryScaleLevels[index]._id] = unit;
+				}
+			});
 
 			this.ref.detectChanges();
 
@@ -144,7 +155,8 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 				...changes.formValue.currentValue,
 				sector: changes.formValue.currentValue.sector._id,
 				functional_area: changes.formValue.currentValue.functional_area._id,
-				org_structure_levels: orgStructureLevels,
+				org_structure_units: orgStructureLevels,
+				salary_scale_units: salaryScaleUnits,
 			});
 			this.selectedOrgStructure?.levels.forEach(level => {
 				this.onOrgStructureLevelUnitSelected(level, true);
@@ -167,8 +179,14 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		this.getFunctionalAreasList();
 		this.getSectorsList();
 		this.getOrgStructuresList();
+		this.salaryScaleService.getSalaryScaleLevels().subscribe(data => {
+			this.salaryScaleLevels = data;
+			this.addSalaryScaleLevels(data);
+		});
 	}
-
+	get salaryScaleLevelsFormGroup(): FormGroup {
+		return this.formGroup.get('salary_scale_units') as FormGroup;
+	}
 	onSubmit(): void {
 		if (this.formGroup.valid) {
 			this.formSubmitted.emit(this.formGroup.value);
@@ -196,6 +214,37 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 				currentOption,
 			},
 		};
+	}
+	addSalaryScaleLevels(salaryScaleLevels: ScaleLevel[]): void {
+		// delete all salaryScaleLevel controls
+		this.formGroup.removeControl('salary_scale_units');
+		this.salaryScaleLevelsSchemas = [];
+		const formGroup = {};
+
+		salaryScaleLevels.forEach((level, index) => {
+			const schema = new Dropdown({
+				key: level._id,
+				label: '',
+				config: {
+					hideTopLabel: true,
+				},
+				validation: {
+					required: !index,
+				},
+				// here we need to filter salary scale unit dropdown to show the selected
+				options: level.units?.map((unit, unitIndex) => {
+					return {
+						id: unitIndex,
+						key: unit._id,
+						value: unit.name,
+					};
+				}),
+			});
+			this.salaryScaleLevelsSchemas.push(schema);
+			formGroup[level._id] = this.inputsService.generateFormControl(schema);
+		});
+		const levelsFormControlsGroup = this.fb.group(formGroup);
+		this.formGroup.addControl('salary_scale_units', levelsFormControlsGroup);
 	}
 
 	setupDropDownOptions(responseData: any[], input: InputBase): void {
@@ -229,7 +278,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			});
 	}
 	get orgStructureLevelControlLevels(): FormGroup {
-		return this.formGroup.get('org_structure_levels') as FormGroup;
+		return this.formGroup.get('org_structure_units') as FormGroup;
 	}
 
 	onOrgStructureChange(event: { id: string; input?: Input }): void {
@@ -238,7 +287,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		) as OrgStructure;
 		if (this.selectedOrgStructure) {
 			// drop previous levels
-			this.formGroup.removeControl('org_structure_levels');
+			this.formGroup.removeControl('org_structure_units');
 			this.orgStructureLevelSchemas = [];
 			const formGroup = {};
 
@@ -266,7 +315,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 				formGroup[level._id] = this.inputsService.generateFormControl(schema);
 			});
 			const levelsFormControlsGroup = this.fb.group(formGroup);
-			this.formGroup.addControl('org_structure_levels', levelsFormControlsGroup);
+			this.formGroup.addControl('org_structure_units', levelsFormControlsGroup);
 		}
 		// we need to remove levels
 		else {
@@ -286,8 +335,6 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	}
 
 	onOrgStructureLevelUnitSelected(level: Level, firstCall?: boolean): void {
-		// here we need to set the selected approver in the approvers list in the corresponding level
-
 		const selectedUnitId = this.orgStructureLevelControlLevels.get(level._id)?.value;
 		const selectedUnit = (level.units as Array<Unit>).find(unit => {
 			return unit._id === selectedUnitId;
