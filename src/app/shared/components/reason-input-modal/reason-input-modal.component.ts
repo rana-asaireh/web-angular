@@ -42,7 +42,13 @@ export class ReasonInputModalComponent implements OnInit {
 	confirmClicked(): void {
 		this.formGroup.markAllAsTouched();
 		if (this.formGroup.valid) {
+			this.modal.close(this.formGroup.value.comment);
 			this.confirm.emit(this.formGroup.value.comment);
 		}
+	}
+
+	closeClicked(): void {
+		this.modal.dismiss();
+		this.closeModal.emit();
 	}
 }

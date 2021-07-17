@@ -11,6 +11,7 @@ export interface Comment {
 	by: By;
 	comment: string;
 	at: Date;
+	reason?: string;
 }
 
 export interface TeamFeed {

@@ -2,9 +2,10 @@
 	<div class="col-md-3">
 		<hyr-left-side-filter
 			[sections]="filterSections"
-			(formSubmitted)="filterFormSubmitted($event)"
+			(formSubmitted)="filterChanged($event)"
 			(filterChanged)="filterChanged($event)"
-			(dropDownSearch)="dropDownSearch($event)"
+            (searchReset)="loadSharedJobs(1, true)"
+            [formGroup]="formGroup"
 		>
 		</hyr-left-side-filter>
 	</div>

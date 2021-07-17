@@ -3,5 +3,6 @@
 		<h5>{{ criteria.display_name }}</h5>
 		<h6 class="opacity-3 mx-2">({{ criteria.weight }}%)</h6>
 	</div>
-	<hyr-form-input [input]="criteriaValue" [form]="form"> </hyr-form-input>
+	<hyr-form-input [input]="criteriaValue" [form]="form" (radioUpdated)="criteriaValueUpdated($event)">
+	</hyr-form-input>
 </div>
