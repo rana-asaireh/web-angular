@@ -9,11 +9,13 @@
 		[editMode]="interviewActionFromEditMode"
 		[selectedDates]="selectedDates"
 		[jobPost]="jobPost"
+		(pageChanged)="interviewListPageChanged($event)"
 	></hyr-interview-action-form>
 
 	<hyr-checklist-with-upload-action-form
 		[currentStage]="application.current_stage"
 		[applicationId]="application._id"
+		[jobPost]="jobPost"
 		*ngIf="isActionVisible(ACTIONS.CHECKLIST_WITH_UPLOAD, application.current_stage)"
 	>
 	</hyr-checklist-with-upload-action-form>
@@ -58,12 +60,12 @@
 							classes="btn-primary mr-3 inviteToInterview"
 							*ngIf="isActionVisible(ACTIONS.INTERVIEW, application.current_stage)"
 							(clicked)="
-								interviewsList.length && !interviewActionFromEditMode
+								interviewsList && interviewsList.docs.length && !interviewActionFromEditMode
 									? enableInterviewEditMode()
 									: inviteToInterview()
 							"
 							[label]="
-								interviewsList.length && !interviewActionFromEditMode
+								interviewsList && interviewsList.docs.length && !interviewActionFromEditMode
 									? 'talent_acquisition.reschedule_interview'
 									: 'talent_acquisition.invite_candidate'
 							"
@@ -73,9 +75,13 @@
 					<hyr-button
 						type="button"
 						classes="btn-outline-primary"
-						label="talent_acquisition.move_to_unsuccessful"
+						[label]="'talent_acquisition.move_to_stage' | translate: { stage: unsuccessfulStage.name }"
 						(clicked)="moveToUnsuccessful()"
-						*ngIf="isCurrentUseAJobPostRecruiter() && !application.current_stage.stage.final_stage"
+						*ngIf="
+							unsuccessfulStage &&
+							isCurrentUseAJobPostRecruiter() &&
+							!application.current_stage.stage.final_stage
+						"
 					>
 					</hyr-button>
 				</div>

@@ -46,7 +46,7 @@
 				type="button"
 				classes="btn-outline-danger mr-3"
 				label="talent_acquisition.reject"
-				(clicked)="rejectProfile()"
+				(clicked)="openAcceptRejectModal(false)"
 			>
 			</hyr-button>
 			<hyr-button
@@ -54,9 +54,17 @@
 				type="button"
 				classes="btn-outline-success mr-3"
 				label="talent_acquisition.accept"
-				(clicked)="acceptProfile()"
+				(clicked)="openAcceptRejectModal(true)"
 			>
 			</hyr-button>
 		</div>
 	</div>
 </div>
+
+<ng-template #reasonModal>
+	<hyr-reason-input-modal
+		[config]="modalConfigInput"
+		(confirm)="modalConfirmed($event)"
+		(closeModal)="closeModal()"
+	></hyr-reason-input-modal>
+</ng-template>

@@ -1,4 +1,5 @@
 export interface ScaleLevel {
+	index?: number;
 	units?: Unit[];
 	deleted?: boolean;
 	_id: string;

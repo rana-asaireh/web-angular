@@ -4,7 +4,6 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { FormGroup } from '@angular/forms';
-import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { EmailTemplate } from '@shared/models/email-templates';
 import { ADMIN_ROLES } from '@shared/constants';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -33,16 +32,6 @@ export class EditorFormComponent implements OnInit, OnChanges {
 	};
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() previewEmailClicked = new EventEmitter<any>();
-	notifyCandidates = new Checkbox({
-		key: 'notifyCandidates',
-		label: 'settings.email_templates.notify_candidates',
-		value: true,
-		config: {
-			hideTopLabel: true,
-			isSwitch: true,
-		},
-	});
-
 	subject: InputBase<string> = new TextBox({
 		key: 'subject',
 		label: 'settings.email_templates.subject',
@@ -64,7 +53,6 @@ export class EditorFormComponent implements OnInit, OnChanges {
 
 	ngOnChanges(): void {
 		this.formGroup.addControl('subject', this.inputsGenerator.generateFormControl(this.subject));
-		this.formGroup.addControl('notifyCandidates', this.inputsGenerator.generateFormControl(this.notifyCandidates));
 
 		// filling the form data
 		this.formGroup.controls.subject.patchValue(this.emailData.subject);

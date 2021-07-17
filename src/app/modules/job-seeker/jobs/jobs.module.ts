@@ -20,6 +20,7 @@ import { EmployerFeedbackComponent } from './my-jobs/employer-feedback/employer-
 import { EmployerCommentsComponent } from './my-jobs/employer-comments/employer-comments.component';
 import { DocumentDetailsComponent } from './my-jobs/my-job-selected-stage/document-details/document-details.component';
 import { TalentAcquisitionModule } from '../../admin/talent-acquisition/talent-acquisition.module';
+import { SuggestedJobsComponent } from './suggested-jobs/suggested-jobs.component';
 
 @NgModule({
 	declarations: [
@@ -37,6 +38,7 @@ import { TalentAcquisitionModule } from '../../admin/talent-acquisition/talent-a
 		EmployerFeedbackComponent,
 		EmployerCommentsComponent,
 		DocumentDetailsComponent,
+		SuggestedJobsComponent,
 	],
 	imports: [
 		CommonModule,

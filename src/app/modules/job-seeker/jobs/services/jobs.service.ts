@@ -4,6 +4,7 @@ import { apiPaths } from '@shared/api-paths';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { StatisticsItem } from '@shared/models/my-jobs-statistics.model';
+import { SuggestedJobs } from '@shared/models/suggested-jobs.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -29,9 +30,11 @@ export class JobsService {
 			);
 	}
 
-	getInterview(jobPostId: string, jobApplicationId: string): Observable<any> {
+	getActiveInterview(jobPostId: string, jobApplicationId: string): Observable<any> {
 		return this.http
-			.get(`${apiPaths.jobSeeker.interview}?job_post=${jobPostId}&job_application=${jobApplicationId}&limit=1000`)
+			.get(
+				`${apiPaths.jobSeeker.interview}?job_post=${jobPostId}&job_application=${jobApplicationId}&active_interview=active`,
+			)
 			.pipe(
 				map((data: any) => {
 					return data;
@@ -61,6 +64,14 @@ export class JobsService {
 		return this.http.get(apiPaths.jobSeeker.myJobsStatistics).pipe(
 			map((data: any) => {
 				return data as StatisticsItem[];
+			}),
+		);
+	}
+
+	getSuggestedJobs(page: number): Observable<SuggestedJobs> {
+		return this.http.get(`${apiPaths.jobSeeker.suggestedJobs}?page=${page}`).pipe(
+			map((data: any) => {
+				return data as SuggestedJobs;
 			}),
 		);
 	}

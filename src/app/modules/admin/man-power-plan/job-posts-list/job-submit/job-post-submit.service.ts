@@ -36,6 +36,8 @@ export class JobPostSubmitService {
 	): JobPost {
 		if (basicDetailsOnly) {
 			return {
+				job_code: formData.job_code,
+				job_template: formData.job_template,
 				basic_details: {
 					org_structure_units: Object.values(formData.orgStructureLevels).filter(value => value) as string[],
 					title: formData.title,
@@ -49,6 +51,8 @@ export class JobPostSubmitService {
 			};
 		}
 		return {
+			job_code: formData.job_code,
+			job_template: formData.job_template,
 			basic_details: {
 				org_structure_units: Object.values(formData.orgStructureLevels).filter(value => value) as string[],
 				title: formData.title,
@@ -122,9 +126,9 @@ export class JobPostSubmitService {
 				approversFormGroup[
 					this.getLevelControlName('orgStructureLevelApprovers', approverUnit?.level as Level)
 				] || [];
-			if (approver.admins[0]?._id) {
-				unitApprovers.push(approver.admins[0]._id);
-			}
+			approver.admins.forEach(admin => {
+				unitApprovers.push(admin._id);
+			});
 			approversFormGroup[
 				this.getLevelControlName('orgStructureLevelApprovers', approverUnit?.level as Level)
 			] = unitApprovers;
@@ -167,7 +171,7 @@ export class JobPostSubmitService {
 					sector: jobPost.extra_details.sector?._id,
 					sectorItem: jobPost.extra_details.sector,
 					functionalArea: jobPost.extra_details.functional_area?._id,
-					functionalAreaItem: jobPost.extra_details.functional_area?._id,
+					functionalAreaItem: jobPost.extra_details.functional_area,
 					minimumEducation: jobPost.extra_details.minimum_education?._id,
 					minimumEducationItem: jobPost.extra_details.minimum_education,
 					experienceLevel: jobPost.extra_details.experience_level?._id,
@@ -223,6 +227,8 @@ export class JobPostSubmitService {
 			: null;
 
 		const jobPostFormModel = {
+			job_code: jobPost.job_code,
+			job_template: jobPost.job_template,
 			// basic_details
 			orgStructureLevels,
 			orgStructureLevelsItem: jobPost.basic_details.org_structure_units,

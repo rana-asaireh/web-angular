@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { OrgStructure } from '@shared/models/org-structure';
 import { Admin, AdminsList } from '@shared/models/admin.model';
@@ -27,7 +27,6 @@ export class JobSubmitComponent implements OnInit {
 	@Input() id = '';
 	@Input() formInitialValue: any = null;
 	@Input() isEdit = false;
-	@Output() fullDetailsOpened: EventEmitter<any> = new EventEmitter();
 	requestJob = false;
 	isFullDetails = false;
 	form: FormGroup = new FormGroup({});
@@ -36,7 +35,6 @@ export class JobSubmitComponent implements OnInit {
 	admins: AdminsList | null = null;
 	recruitersList: AdminsList | null = null;
 	salaryScaleLevels: ScaleLevel[] = [];
-	salaryScaleLevelsCopy: ScaleLevel[] = [];
 	nominatedCandidatesCVsUploaded: boolean[] = [];
 	nominatedCandidatesEmailsUnique: boolean[] = [];
 
@@ -59,7 +57,7 @@ export class JobSubmitComponent implements OnInit {
 			this.id = params.get('id') as string;
 			if (this.id) {
 				this.activatedRoute.queryParams.subscribe(queryStrings => {
-					this.requestJob = queryStrings.requestJob !== 'false';
+					this.requestJob = queryStrings.requestJob !== 'false' && queryStrings.requestJob !== undefined;
 				});
 			}
 		});
@@ -76,10 +74,9 @@ export class JobSubmitComponent implements OnInit {
 			this.orgStructureList = currentUserOrgStructures;
 			this.admins = admins;
 			this.recruitersList = { ...admins };
-			this.salaryScaleLevelsCopy = salaryScaleStructure;
 			// if id passed, then we are editing job post
+			this.salaryScaleLevels = salaryScaleStructure;
 			if (this.id) {
-				this.salaryScaleLevels = salaryScaleStructure;
 				this.isFullDetails = true;
 				// here we need to load job post data
 				this.jobPostSubmitService.getJobPost(this.id).subscribe(response => {
@@ -93,44 +90,19 @@ export class JobSubmitComponent implements OnInit {
 		this.form.markAllAsTouched();
 		scrollToFirstInvalidControl();
 		if (this.form.valid && this.allNominatedCandidatesEmailsUnique()) {
-			if (this.isFullDetails) {
-				if (!this.startAndExpiryDatesValid()) {
-					this.toastService.show(
-						this.translateService.instant('man_power_plan.start_expiry_dates_validation'),
-						{
-							classname: 'bg-danger text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						},
-					);
-					return;
-				}
-				if (!this.allNominatedCandidatesCVsUploaded()) {
-					this.toastService.show(this.translateService.instant('settings.upload_not_done'), {
-						classname: 'bg-danger text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					});
-					return;
-				}
-				if (!this.yearsOfExperienceValid()) {
-					this.toastService.show(
-						this.translateService.instant('man_power_plan.years_of_experience_validation'),
-						{
-							classname: 'bg-danger text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						},
-					);
-					return;
-				}
-				if (!this.expectedMonthlySalaryValid()) {
-					this.toastService.show(
-						this.translateService.instant('man_power_plan.expected_monthly_salary_validation'),
-						{
-							classname: 'bg-danger text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						},
-					);
-					return;
-				}
+			if (!this.startAndExpiryDatesValid()) {
+				this.toastService.show(this.translateService.instant('man_power_plan.start_expiry_dates_validation'), {
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+				return;
+			}
+			if (!this.allNominatedCandidatesCVsUploaded()) {
+				this.toastService.show(this.translateService.instant('settings.upload_not_done'), {
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+				return;
 			}
 			const formData = this.form.value;
 			const orgStructure = this.orgStructureList?.find(org => {
@@ -193,14 +165,6 @@ export class JobSubmitComponent implements OnInit {
 				}
 			}
 		}
-	}
-
-	yearsOfExperienceValid(): boolean {
-		return +this.form.get('yearsOfExperienceFrom')?.value < +this.form.get('yearsOfExperienceTo')?.value;
-	}
-
-	expectedMonthlySalaryValid(): boolean {
-		return +this.form.get('expectedMonthlySalaryFrom')?.value < +this.form.get('expectedMonthlySalaryTo')?.value;
 	}
 
 	allNominatedCandidatesCVsUploaded(): boolean {
@@ -306,9 +270,6 @@ export class JobSubmitComponent implements OnInit {
 
 	seeFullDetails(): void {
 		this.isFullDetails = true;
-		this.salaryScaleLevels = this.salaryScaleLevelsCopy;
-		// here we need to save the data already entered and bring it up on the full form\
-		this.fullDetailsOpened.emit(true);
 	}
 
 	doExtraActions(): Promise<any> {
@@ -338,5 +299,9 @@ export class JobSubmitComponent implements OnInit {
 
 	goBack(): void {
 		this.location.back();
+	}
+
+	isFullDetailsChanged(isFullDetails: boolean): void {
+		this.isFullDetails = isFullDetails;
 	}
 }
