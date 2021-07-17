@@ -14,7 +14,7 @@ export class SideMenuComponent implements OnInit, OnChanges {
 		content: '',
 		name: '',
 		subject: '',
-		variables: [],
+		email_variables: [],
 	};
 	constructor() {}
 
