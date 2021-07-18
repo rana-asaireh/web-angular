@@ -17,6 +17,7 @@
 		class="mx-2 cursor-pointer fs-13 text-primary font-weight-bold"
 		placement="right"
 		[ngbTooltip]="sharedItem.reason"
+		*ngIf="sharedItem.reason"
 	>
 		{{ 'talent_acquisition.reason_with_question_mark' | translate }}
 	</span>

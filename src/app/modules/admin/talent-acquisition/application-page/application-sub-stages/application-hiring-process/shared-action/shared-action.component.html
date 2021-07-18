@@ -73,7 +73,10 @@
 			{{ 'talent_acquisition.on' | translate }}
 			{{ sharedWithHiringManager[1].at | date: 'long':undefined:currentLang }}
 		</div>
-		<div *ngIf="sharedWithHiringManager[1]" class="fs-13 text-primary font-weight-bold">
+		<div
+			*ngIf="sharedWithHiringManager[1] && sharedWithHiringManager[1].reason"
+			class="fs-13 text-primary font-weight-bold"
+		>
 			<span class="cursor-pointer" placement="left" [ngbTooltip]="sharedWithHiringManager[1].reason">{{
 				'talent_acquisition.reason' | translate
 			}}</span>
