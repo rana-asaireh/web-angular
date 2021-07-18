@@ -16,6 +16,8 @@ export class CandidateCardComponent implements OnInit {
 	applicantObject!: any;
 	@Input() currency!: string;
 	@Input() hideStatus = false;
+	@Input() score: number | undefined;
+	@Input() showScore = false;
 	@Output() tagsAdded = new EventEmitter<any>();
 	@Output() removedFromFolder = new EventEmitter<any>();
 	currentExperience: WorkExperience | undefined;

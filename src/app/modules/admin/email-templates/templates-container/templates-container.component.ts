@@ -17,7 +17,7 @@ export class TemplatesContainerComponent implements OnInit {
 	successMsg = '';
 	isLoading = false;
 	alertType = ALERT_TYPES.ERROR;
-	selectedEmailData: EmailTemplate = { _id: '', content: '', name: '', subject: '', variables: [] };
+	selectedEmailData: EmailTemplate = { _id: '', content: '', name: '', subject: '', email_variables: [] };
 	constructor(private emailTemplatesService: EmailTemplatesService) {}
 
 	ngOnInit(): void {

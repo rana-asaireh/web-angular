@@ -134,8 +134,8 @@ export class OfferDetailsFormComponent implements OnInit {
 		});
 	}
 
-	getOfferLetters(): void {
-		this.applicationDetailService.getOfferLetters().subscribe((data: any) => {
+	getOfferLetters(name = ''): void {
+		this.applicationDetailService.getOfferLetters({ name }).subscribe((data: any) => {
 			this.talentAcquisitionService.fillDropDownOption(data.docs).then((list: any) => {
 				this.offerLettersList = data.docs;
 				this.offerLettersInput.options = list;
@@ -245,8 +245,8 @@ export class OfferDetailsFormComponent implements OnInit {
 
 			if (totalBenefitsValue) {
 				this.benefitsList += `<tr>
-                <td class="salary-benefit total-benefit"> ${this.translateService.instant(
-					'settings.offer_settings.total_benefits_value',
+                <td class="salary-benefit"> ${this.translateService.instant(
+					'settings.offer_settings.salary_to_be_offered',
 				)}</td>
                 <td class="salary-benefit total-benefit">${
 					parseFloat(String(totalBenefitsValue)).toFixed(2) + ' ' + this.defaultCurrency
@@ -524,5 +524,9 @@ export class OfferDetailsFormComponent implements OnInit {
                         </div>
                     </body>
                     </html>`;
+	}
+
+	offerLettersSearched(event: any): void {
+		this.getOfferLetters(event.data.term);
 	}
 }

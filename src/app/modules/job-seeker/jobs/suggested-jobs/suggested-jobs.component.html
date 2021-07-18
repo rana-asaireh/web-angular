@@ -1,0 +1,21 @@
+<div class="d-flex flex-column">
+	<!-- TODO: add filters when ready from BE -->
+	<div class="col-12">
+		<div class="row no-gutters flex-column w-100" *ngIf="suggestedJobs">
+			<hyr-suggested-job-item
+				[suggestedJobItem]="suggestedJob"
+				*ngFor="let suggestedJob of suggestedJobs.docs"
+			></hyr-suggested-job-item>
+		</div>
+	</div>
+	<hyr-no-results-found [noResultsFound]="!suggestedJobs || !suggestedJobs.docs.length"></hyr-no-results-found>
+	<hyr-pagination
+		*ngIf="suggestedJobs && suggestedJobs.totalPages > 1"
+		(valueChange)="changePage($event)"
+		[page]="pagination.page"
+		[collectionSize]="pagination.collectionSize"
+		[pageSize]="pagination.pageSize"
+		class="d-flex align-items-end justify-content-end flex-fill text-capitalize my-2"
+		[maxSize]="2"
+	></hyr-pagination>
+</div>

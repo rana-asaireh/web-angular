@@ -1,4 +1,14 @@
-import { ChangeDetectorRef, Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { JobTemplateService } from './../../../../job-templates/services/job-template.service';
+import {
+	ChangeDetectorRef,
+	Component,
+	EventEmitter,
+	Input,
+	OnChanges,
+	OnInit,
+	Output,
+	SimpleChanges,
+} from '@angular/core';
 import { Level, OrgStructure, Unit } from '@shared/models/org-structure';
 import { AdminsList } from '@shared/models/admin.model';
 import { ScaleLevel } from '@shared/models/salary-scale';
@@ -55,6 +65,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() nominatedCandidatesCVsUploaded!: boolean[];
 	@Input() nominatedCandidatesEmailsUnique!: boolean[];
 	@Input() form: FormGroup = new FormGroup({});
+	@Output() isFullDetailsChanged: EventEmitter<boolean> = new EventEmitter();
 	title: InputBase<string> = new TextBox({
 		key: 'title',
 		label: 'man_power_plan.job_title',
@@ -62,6 +73,24 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		config: {
 			inputClasses: 'mb-3',
 			labelSize: 'fs-15',
+		},
+	});
+	jobCode: InputBase<string> = new TextBox({
+		key: 'job_code',
+		label: 'man_power_plan.job_code',
+		validation: { required: true },
+		config: {
+			inputClasses: 'mb-3',
+			labelSize: 'fs-15',
+		},
+	});
+	jobTemplates: InputBase<string> = new Dropdown({
+		key: 'job_template',
+		label: 'man_power_plan.job_templates',
+		config: {
+			inputClasses: 'mb-3',
+			labelSize: 'fs-15',
+			isSearchable: true,
 		},
 	});
 	orgStructure: InputBase<string> = new Dropdown({
@@ -250,6 +279,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			validation: { required: true },
 			lastRequestedPage: 0,
 			lastScroll: 0,
+			configs: {
+				isReadOnly: false,
+			},
 		},
 		{
 			key: 'functionalArea',
@@ -666,7 +698,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	cityOfTheJobInfo!: { cityOfTheJobList: CitiesList; term: string };
 	nationalitiesInfo!: { nationalitiesList: CountriesList; term: string };
 	countryInfo!: { countryList: CountriesList; term: string };
-
+	jobTemplatesList: any;
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
@@ -681,6 +713,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		private languagesService: LanguagesService,
 		private visaStatusesService: VisaStatusesService,
 		private gendersService: GendersService,
+		private jobTemplatesService: JobTemplateService,
 		private martialStatusService: MaritalStatusesService,
 		private benefitsService: BenefitsService,
 		private inputsGeneratorService: InputsGeneratorService,
@@ -690,6 +723,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnInit(): void {
+		this.form.addControl('job_code', new FormControl(''));
+		this.form.addControl('job_template', new FormControl(''));
 		this.form.addControl('orgStructure', this.inputsGenerator.generateFormControl(this.orgStructure));
 		this.form.addControl('title', this.inputsGenerator.generateFormControl(this.title));
 		this.form.addControl('recruiters', this.inputsGenerator.generateFormControl(this.recruiters));
@@ -710,9 +745,75 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 		if (this.isFullDetails) {
 			this.loadFullDetailsDropdownValues();
+			this.addSalaryScaleLevels(this.salaryScaleLevels);
 		}
+		this.loadJobTemplates();
 	}
 
+	loadJobTemplates(event?: any): void {
+		this.jobTemplatesService.get({ name: event?.data?.term || '' }).subscribe((templates: any) => {
+			this.jobTemplatesList = templates.docs;
+			this.jobTemplates.options = templates?.docs?.map((template: any, index: number) => {
+				return {
+					id: index,
+					key: template._id,
+					value: template.title,
+				};
+			});
+		});
+	}
+
+	selectJobTemplate(event?: any): void {
+		if (event?.id) {
+			this.isFullDetails = true;
+			this.isFullDetailsChanged.emit(this.isFullDetails);
+			this.addSalaryScaleLevels(this.salaryScaleLevels);
+			this.loadFullDetailsDropdownValues();
+			this.jobTemplatesService.getTemplate(event?.id).subscribe((template: any) => {
+				const [, , , , , sector, functionalArea] = this.extraDetailsFields;
+				sector?.options?.unshift({
+					id: -1,
+					key: template.sector._id,
+					value: template.sector.job_post || template.sector.job_seeker,
+				});
+				functionalArea?.options?.unshift({
+					id: -1,
+					key: template.functional_area._id,
+					value: template.functional_area.job_post || template.functional_area.job_seeker,
+				});
+				this.onOrgStructureChange({ id: template.org_structure });
+				const orgStructureLevels = this.selectedOrgStructure?.levels.reduce((acc: any, current, index) => {
+					const key = this.jobPostSubmitService.getLevelControlName('orgStructureLevels', current);
+					acc[key] = template.org_structure_units[index];
+					return acc;
+				}, {});
+				const salaryScaleLevels = (this.salaryScaleLevels as SalaryScaleLevel[])?.reduce(
+					(acc: any, current, index) => {
+						const key = this.jobPostSubmitService.getLevelControlName('salaryScaleLevels', current);
+						acc[key] = template.salary_scale_units[index];
+						return acc;
+					},
+					{},
+				);
+				this.addSalaryScaleLevels(this.salaryScaleLevels);
+				this.ref.detectChanges();
+				this.form.patchValue({
+					title: template.job_title,
+					jobDescription: template.job_description,
+					jobRequirements: template.job_requirements,
+					sector: template.sector._id,
+					job_code: template.job_code,
+					functionalArea: template.functional_area._id,
+					orgStructure: template.org_structure,
+					orgStructureLevels,
+					salaryScaleLevels,
+				});
+				this.selectedOrgStructure?.levels.forEach(level => {
+					this.onOrgStructureLevelUnitSelected(level, true);
+				});
+			});
+		}
+	}
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.orgStructureList?.currentValue && this.orgStructureList) {
 			this.orgStructure.options = this.orgStructureList.map((orgStructure, index) => {
@@ -730,11 +831,23 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.onOrgStructureChange({ id: this.formInitialValue.orgStructure });
 				this.ref.detectChanges();
 			}
-			this.form.patchValue(this.formInitialValue);
+			if (this.formInitialValue?.job_template) {
+				this.jobTemplates = {
+					...this.jobTemplates,
+					config: {
+						...this.jobTemplates.config,
+						currentOption: {
+							id: -1,
+							key: this.formInitialValue.job_template?._id,
+							value: this.formInitialValue.job_template?.title,
+						},
+					},
+				};
+			}
+			this.form.patchValue({ ...this.formInitialValue, job_template: this.formInitialValue?.job_template?._id });
 			this.selectedOrgStructure?.levels.forEach(level => {
 				this.onOrgStructureLevelUnitSelected(level, true);
 			});
-
 			[...this.jobPostFieldService.dropdownFields, ...this.jobPostFieldService.tagsFields].forEach(fieldName => {
 				const fieldObject = this.extraDetailsFields.find(field => field.key === fieldName);
 				if (fieldObject) {
@@ -755,10 +868,24 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (changes.recruitersList?.currentValue) {
 			this.setRecruitersInDropdown();
 		}
+		if (changes.jobTemplatesList?.currentValue) {
+			this.jobTemplates.options = changes.jobTemplatesList?.currentValue?.docs?.map(
+				(template: any, index: number) => {
+					return {
+						id: index,
+						key: template._id,
+						value: template.title,
+					};
+				},
+			);
+		}
 		if (changes.isFullDetails?.currentValue) {
 			this.loadFullDetailsDropdownValues();
+			if (this.salaryScaleLevels.length) {
+				this.addSalaryScaleLevels(this.salaryScaleLevels);
+			}
 		}
-		if (changes.salaryScaleLevels?.currentValue?.length) {
+		if (changes.salaryScaleLevels?.currentValue?.length && this.isFullDetails) {
 			// add salaryScaleLevels
 			this.addSalaryScaleLevels(changes.salaryScaleLevels.currentValue);
 		}
@@ -771,7 +898,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.loadCountries(1, false, 'countryOfTheJob');
 			this.loadCountries(1, false, 'country');
 			this.loadCountries(1, false, 'nationalities');
-			this.loadSectors(1, false);
+			this.loadSectors(1, true);
 			this.loadFunctionalArea(1, false);
 			this.loadExperienceLevels(1, false);
 			this.loadSkills(1, false);
@@ -1072,6 +1199,21 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				return u._id === selectedUnitId;
 			});
 			return ((unit?.hiring_managers as Array<User>) || [])
+				.map(approver => {
+					return this.fullNamePipe.transform(approver);
+				})
+				.join(',');
+		}
+		return '';
+	}
+
+	getLevelSelectedUnitApproves(level: Level): string {
+		const selectedUnitId = this.getLevelSelectedUint(level);
+		if (selectedUnitId) {
+			const unit = (level.units as Array<Unit>).find(u => {
+				return u._id === selectedUnitId;
+			});
+			return ((unit?.approvers as Array<User>) || [])
 				.map(approver => {
 					return this.fullNamePipe.transform(approver);
 				})
