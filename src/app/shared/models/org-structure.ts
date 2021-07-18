@@ -1,3 +1,5 @@
+import { PaginatedResponse } from '@shared/models/paginated.model';
+
 export interface Level {
 	units: any[];
 	_id: string;
@@ -67,4 +69,9 @@ export interface Unit {
 	createdAt?: Date;
 	updatedAt?: Date;
 	__v?: number;
+	number_of_children?: number;
+}
+
+export interface OrgStructureUnitModel extends PaginatedResponse {
+	docs: Unit[];
 }

@@ -63,6 +63,8 @@ import { SocialButtonsComponent } from './components/social-buttons/social-butto
 import { TrailingZerosPipe } from './pipes/trailing-zeros.pipe';
 import { ReasonInputModalComponent } from './components/reason-input-modal/reason-input-modal.component';
 import { SafeHtmlPipe } from './pipes/safe-html.pipe';
+import { TreeViewComponent } from './components/tree-view/tree-view.component';
+import { TreeViewChildComponent } from './components/tree-view/tree-view-child/tree-view-child.component';
 
 const components = [
 	TextBoxComponent,
@@ -112,6 +114,8 @@ const components = [
 	SocialButtonsComponent,
 	TrailingZerosPipe,
 	ReasonInputModalComponent,
+	TreeViewComponent,
+	TreeViewChildComponent,
 ];
 
 @NgModule({

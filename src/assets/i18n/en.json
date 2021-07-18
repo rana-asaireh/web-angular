@@ -378,7 +378,10 @@
 			"delete_unit_confirmation_header": "Delete unit",
 			"unit.deleted_successfully": "Unit Deleted Successfully",
 			"unit.updated_successfully": "Unit Updated Successfully",
-			"at_least_one_level_required": "At least one level is required"
+			"at_least_one_level_required": "At least one level is required",
+            "no_units_found": "No Units Found",
+            "no_approvers": "No Approvers",
+            "no_hiring_managers": "No Hiring Managers"
 		},
 		"offer_settings": {
 			"salary_range": "Salary Range",

@@ -159,6 +159,8 @@ export const apiPaths = {
 			deleteUnit: `${environment.apiPath}/org-structure-units/{unit_id}`,
 			updateUnit: `${environment.apiPath}/org-structure-units/{unit_id}`,
 			levelUnits: `${environment.apiPath}/org-structure-level/units`,
+			directLevelUnits: `${environment.apiPath}/org-structure-units/level/{id}`,
+			directUnitChildren: `${environment.apiPath}/org-structure-units/{id}/children`,
 			admins: `${environment.apiPath}/admins`,
 			parentLevelUnits: `${environment.apiPath}/org-structure-units/unit-parents/{level_id}`,
 			currentUser: `${environment.apiPath}/org-structures/current-user`,
