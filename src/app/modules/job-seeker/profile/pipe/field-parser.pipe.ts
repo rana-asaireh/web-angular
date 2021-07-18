@@ -24,7 +24,7 @@ export class FieldParserPipe implements PipeTransform {
 	parseLanguages(langs: []): string {
 		let text = '';
 		langs.forEach((lang: any, index: number) => {
-			text += (index ? ', ' : '') + lang?.language?.job_seeker;
+			text += (index ? ', ' : '') + lang?.language?.job_seeker + ' (' + lang.level + ')';
 		});
 		return text;
 	}
