@@ -49,14 +49,14 @@ export class SalaryBenefitsService {
 				})
 				.filter((level: string) => level),
 			organization_structure: salaryBenefitsData.mainInfo.org_structure,
-			countries:
+			country:
 				salaryBenefitsData.mainInfo.country && salaryBenefitsData.mainInfo.country.length
-					? [salaryBenefitsData.mainInfo.country]
-					: [],
-			cities:
+					? salaryBenefitsData.mainInfo.country
+					: undefined,
+			city:
 				salaryBenefitsData.mainInfo.city && salaryBenefitsData.mainInfo.city.length
-					? [salaryBenefitsData.mainInfo.city]
-					: [],
+					? salaryBenefitsData.mainInfo.city
+					: undefined,
 			candidate_nationalities: salaryBenefitsData.mainInfo.nationality,
 			benefits: salaryBenefitsData.mainBenefits.map((benefit: any) => {
 				return {

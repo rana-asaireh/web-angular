@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbModal, NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
@@ -13,7 +13,7 @@ import {
 	STAGE_ORDER,
 } from '@shared/constants';
 import { Applicant, CurrentStage } from '@shared/models/applicant';
-import { InterviewGETModel, InterviewGETModelPaginated } from '@shared/models/interview.model';
+import { Interviewer, InterviewGETModel, InterviewGETModelPaginated } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -25,6 +25,7 @@ import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
 import { Stage, StageAction } from '@shared/models/stages.model';
 import { PermissionsService } from '../../../services/permissions.service';
+import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
 
 @Component({
 	selector: 'hyr-application-hiring-process',
@@ -36,6 +37,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	@Input() jobPost!: JobPostGETModel;
 	@Input() stages: Stage[] = [];
 	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
+	@ViewChild('unsuccessfulModal') unsuccessfulModal: any;
 	nextStage: Stage | null = null;
 	ACTIONS = STAGE_ACTIONS;
 	currentStage!: Stage;
@@ -47,6 +49,19 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	evaluationResults: EvaluationResult[] = [];
 	unsuccessfulStage: Stage | undefined;
 	activeInterview!: InterviewGETModel;
+	unsuccessfulModalConfigInput = {
+		labels: {
+			modalTitle: '',
+			textAreaLabel: 'talent_acquisition.reason',
+			confirmButtonLabel: 'talent_acquisition.move',
+			cancelButtonLabel: 'talent_acquisition.cancel',
+		},
+		validation: {
+			required: true,
+			max: 255,
+		},
+	};
+	interviewersForActiveInterview: Interviewer[] = [];
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -76,6 +91,10 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			if (this.application) {
 				this.unsuccessfulStage = this.stages.find(stage => stage.order === STAGE_ORDER.UNSUCCESSFUL);
 				this.nextStage = this.getNextStage(this.application, this.stages);
+				this.unsuccessfulModalConfigInput.labels.modalTitle = this.translateService.instant(
+					'talent_acquisition.move_to_stage',
+					{ stage: this.unsuccessfulStage?.name },
+				);
 				const currentStage = this.getCurrentStage(this.application, this.stages);
 				if (currentStage) {
 					this.currentStage = currentStage;
@@ -111,6 +130,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			.subscribe(activeInterview => {
 				if (activeInterview.docs.length) {
 					this.activeInterview = activeInterview.docs[0];
+					this.interviewersForActiveInterview = this.activeInterview.interviewers;
 					this.talentAcquisitionService.getEvaluationResults(activeInterview.docs[0]._id).subscribe(data => {
 						this.evaluationResults = data;
 					});
@@ -120,33 +140,20 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			});
 	}
 
-	moveToUnsuccessful(): void {
-		const modalReference = this.modalService.open(ModalComponent, {
-			size: 'lg',
+	moveToUnsuccessful(reason: string): void {
+		this.talentAcquisitionService.rejectCandidate(this.application._id, reason).subscribe(_ => {
+			this.toastService.show(
+				this.translateService
+					.instant('talent_acquisition.candidate_moved_to_next_stage_successfully')
+					.replace('{next_stage}', this.unsuccessfulStage?.name),
+				{
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				},
+			);
+			this.closeModal();
+			this.refreshApplicant.emit({});
 		});
-		modalReference.componentInstance.header = this.translateService
-			.instant('talent_acquisition.move_to_stage_confirmation_popup_header')
-			.replace('{next_stage}', this.unsuccessfulStage?.name);
-		modalReference.componentInstance.body = this.translateService
-			.instant('talent_acquisition.move_to_stage_confirmation_popup_body')
-			.replace('{next_stage}', this.unsuccessfulStage?.name);
-		modalReference.result.then(
-			() => {
-				this.talentAcquisitionService.rejectCandidate(this.application._id).subscribe(_ => {
-					this.toastService.show(
-						this.translateService
-							.instant('talent_acquisition.candidate_moved_to_next_stage_successfully')
-							.replace('{next_stage}', this.unsuccessfulStage?.name),
-						{
-							classname: 'bg-success text-light',
-							delay: TOAST_DEFAULT_DELAY,
-						},
-					);
-					this.refreshApplicant.emit({});
-				});
-			},
-			() => {},
-		);
 	}
 
 	moveToTheNextStage(): void {
@@ -363,5 +370,20 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		this.loadInterviews(this.application, page).subscribe((interviews: any) => {
 			this.interviewsList = interviews;
 		});
+	}
+
+	openMoveToUnsuccessfulModal(): void {
+		const modalReference = this.modalService.open(ReasonInputModalComponent);
+		modalReference.componentInstance.config = this.unsuccessfulModalConfigInput;
+		modalReference.result.then(
+			reason => {
+				this.moveToUnsuccessful(reason);
+			},
+			() => {},
+		);
+	}
+
+	closeModal(): void {
+		this.modalService.dismissAll();
 	}
 }

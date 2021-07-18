@@ -1,5 +1,5 @@
 export interface EmailTemplate {
-	variables: string[];
+	email_variables: string[];
 	_id: string;
 	name: string;
 	lang?: string;

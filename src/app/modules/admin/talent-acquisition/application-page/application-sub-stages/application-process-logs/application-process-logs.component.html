@@ -33,6 +33,9 @@
 					>
 					<span class="fs-13 opacity-2">{{ comment.at | date: 'd MMM, y h:mm a' }}</span>
 					<span class="font-italic opacity-4">"{{ comment.comment }}"</span>
+					<span class="font-italic opacity-4" *ngIf="comment.reason">
+						{{ 'talent_acquisition.reason' | translate }}: "{{ comment.reason }}"
+					</span>
 				</div>
 			</div>
 		</div>

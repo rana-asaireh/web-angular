@@ -39,7 +39,7 @@ export class SharedApplicationItemComponent implements OnInit {
 	evaluationResults: EvaluationResult[] = [];
 	shared: any[] = [];
 	currentLang = '';
-	adminWhoShared = '';
+	actionSubmitted = false;
 
 	constructor(
 		private modalService: NgbModal,
@@ -71,11 +71,36 @@ export class SharedApplicationItemComponent implements OnInit {
 			this.shared = this.application.shared.filter(sharedItem => {
 				return sharedItem.stage === this.application?.current_stage.stage;
 			});
-			if (!this.shared.length) {
-				// if no items found, get them all and show only the items at odd indices
-				this.shared = this.application.shared;
+			if (this.shared.length === 2) {
+				// if shared has 2 items show the second one => the second one has the hiring manager's action
+				this.shared.shift();
+			} else if (!this.shared.length) {
+				this.shared = [];
+				const sharedStageArrays: any[] = [[]];
+				let index = 0;
+				let currSharedStageId = this.application.shared[0].stage;
+				this.application.shared.forEach(sharedItem => {
+					if (sharedItem.stage === currSharedStageId) {
+						sharedStageArrays[index].push(sharedItem);
+					} else {
+						currSharedStageId = sharedItem.stage;
+						sharedStageArrays.push([]);
+						index++;
+						sharedStageArrays[index].push(sharedItem);
+					}
+				});
+				sharedStageArrays.forEach((sharedStageArray: any[]) => {
+					if (sharedStageArray.length) {
+						if (sharedStageArray.some(sharedItem => sharedItem.hasOwnProperty('accepted'))) {
+							// if we have an action from the hiring manager show the action
+							this.shared.push(sharedStageArray[1]);
+						} else {
+							this.shared.push(sharedStageArray[0]);
+						}
+					}
+				});
 			}
-			this.adminWhoShared = this.getHiringManagerName(this.shared[0].by);
+			this.actionSubmitted = this.shared.some(sharedItem => sharedItem.hasOwnProperty('accepted'));
 		}
 	}
 

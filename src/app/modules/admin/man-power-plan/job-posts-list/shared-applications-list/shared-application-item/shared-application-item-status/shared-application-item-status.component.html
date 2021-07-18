@@ -1,4 +1,7 @@
-<div class="d-flex align-items-center flex-wrap mb-2" *ngIf="application && sharedItem">
+<div
+	class="d-flex align-items-center flex-wrap mb-2"
+	*ngIf="application && sharedItem && sharedItem.hasOwnProperty('accepted')"
+>
 	<span class="mr-1">{{ 'talent_acquisition.hiring_manager' | translate }}</span>
 	<span class="font-weight-bold mr-1"> ({{ hiringManagerName }}) </span>
 	<span class="mr-1" *ngIf="sharedItem.accepted">{{ 'talent_acquisition.accepted_profile' | translate }}</span>
@@ -21,4 +24,26 @@
 	>
 		{{ 'talent_acquisition.reason_with_question_mark' | translate }}
 	</span>
+</div>
+<div
+	class="d-flex align-items-center flex-wrap"
+	*ngIf="application && sharedItem && !sharedItem.hasOwnProperty('accepted')"
+>
+	<span class="mr-1">{{ 'talent_acquisition.recruiter' | translate }}</span>
+	<span class="font-weight-bold mr-1"> ({{ hiringManagerName }}) </span>
+	<span class="mr-1">{{ 'talent_acquisition.has_shared_with_you' | translate }}</span>
+	<a
+		[routerLink]="['/admin/talent-acquisition/candidate-search/profile/' + application.jobseeker._id]"
+		class="text-primary mr-1"
+		target="blank"
+	>
+		{{ application.jobseeker | fullName }}
+		{{ "'s" | translate }}
+		<span class="ml-1">
+			{{ 'talent_acquisition.profile' | translate }}
+		</span>
+	</a>
+	<span class="mr-1">{{ 'talent_acquisition.for_approval' | translate }}</span>
+	{{ 'talent_acquisition.on' | translate }}
+	{{ sharedItem.at | date: 'long':undefined:currentLang }}.
 </div>

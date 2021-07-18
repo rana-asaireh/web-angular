@@ -63,7 +63,7 @@ export class SharedActionComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.application.currentValue) {
+		if (changes.application && changes.application.currentValue) {
 			this.sharedWithHiringManager = this.application.shared.filter(
 				sharedItem => sharedItem.stage === this.application?.current_stage.stage._id,
 			);

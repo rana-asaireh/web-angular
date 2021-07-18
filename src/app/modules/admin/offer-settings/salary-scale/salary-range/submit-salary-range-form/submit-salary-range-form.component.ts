@@ -109,6 +109,13 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 		this.levels.forEach((level, index) => {
 			const levelUnitId = this.salaryRange?.units[index]?._id;
 			formData[this.getLevelControlName(level)] = levelUnitId;
+			if (
+				formData[this.getLevelControlName(level)] &&
+				this.levels[index + 1] &&
+				this.form.controls[this.getLevelControlName(this.levels[index + 1])]
+			) {
+				(this.levelSchemas[index + 1].config || {}).isReadOnly = false;
+			}
 		});
 
 		this.form.patchValue(formData);

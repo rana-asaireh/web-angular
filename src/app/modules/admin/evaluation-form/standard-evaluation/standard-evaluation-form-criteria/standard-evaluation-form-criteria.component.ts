@@ -66,7 +66,7 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 		this.form.addControl(inputKey, this.inputsGeneratorService.generateFormControl(this.criteriaValue));
 	}
 
-	radioUpdated(event: any): void {
+	criteriaValueUpdated(event: any): void {
 		this.criterionValueChanged.emit({ id: this.criteria._id, value: event.value });
 	}
 }

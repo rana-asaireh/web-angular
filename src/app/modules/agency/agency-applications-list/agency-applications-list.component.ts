@@ -1,24 +1,17 @@
 import { Location } from '@angular/common';
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectorRef } from '@angular/core';
+import { FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
-import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
-import { DROPDOWN_VALUES_SECTION_TYPES, getPaginationInitials } from '@shared/constants';
+import { getPaginationInitials } from '@shared/constants';
 import { Applicants } from '@shared/models/applicant';
-import { List } from '@shared/models/dropdown-values.model';
-import {
-	FilterAccordionSection,
-	FilterAccordionSectionBasicChild,
-	FilterAccordionSectionChild,
-} from '@shared/models/filterAccordionSection.model';
+import { FilterAccordionSection } from '@shared/models/filterAccordionSection.model';
 import { Pagination } from '@shared/models/pagination.model';
 import { scrollTo } from '@shared/utilities/scroll-to';
-import { combineLatest, Observable } from 'rxjs';
-import { CountriesAndCitiesService } from '../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
-import { ExperienceLevelsService } from '../../admin/dropdown-values/experience-levels/experience-levels.service';
-import { GendersService } from '../../admin/dropdown-values/genders/genders.service';
+import { ProcessFiltersService } from '../../admin/talent-acquisition/candidate-search/candidates-list/process-filters.service';
+import { FiltersSchemaService } from '../../job-seeker/jobs/all-jobs/filters-schema.service';
 import { AgencyService } from '../services/agency.service';
 
 @Component({
@@ -32,23 +25,24 @@ export class AgencyApplicationsListComponent implements OnInit {
 	filterSections: FilterAccordionSection[] = [];
 	pagination: Pagination = getPaginationInitials();
 	filterParams: { name: string; value: string }[] = [];
+	params = {};
+	formGroup: FormGroup = new FormGroup({});
 
 	constructor(
 		private location: Location,
 		private translateService: TranslateService,
-		private countriesAndCitiesService: CountriesAndCitiesService,
-		private experienceLevelsService: ExperienceLevelsService,
-		private gendersService: GendersService,
 		private agencyService: AgencyService,
 		private router: Router,
+		private filterService: FiltersSchemaService,
+		private ref: ChangeDetectorRef,
+		private processFilterService: ProcessFiltersService,
 	) {}
 
 	ngOnInit(): void {
-		this.fillFilterSections();
-		this.loadApplicationList(1, []);
+		this.loadApplicationList();
 	}
 
-	loadApplicationList(page: number, params: { name: string; value: string }[]): void {
+	loadApplicationList(page = 1, params: { name: string; value: string }[] = []): void {
 		if (this.jobInfo) {
 			// if jobInfo exists then load uploaded cvs for this job
 			this.loadUploadedCVsList(this.jobInfo?.jobId || '', page, params);
@@ -59,16 +53,25 @@ export class AgencyApplicationsListComponent implements OnInit {
 	}
 
 	loadSharedApplicationsList(page: number): void {
-		this.agencyService.getSharedApplicationsWithAgency(page).subscribe(data => {
-			this.applicationList = data;
-			this.setPagination(data.page, data.totalDocs, data.limit);
-		});
+		this.agencyService
+			.getSharedApplicationsWithAgency({ page, sort: 'createdAt:-1', ...this.params })
+			.subscribe(data => {
+				const response = this.processFilterService.parseResponse({ data, page });
+				const filters = response.filters;
+				this.fillFilterSections(filters);
+				this.applicationList = response.responseData;
+				this.setPagination({
+					page,
+					collectionSize: data?.hits?.total?.value,
+					pageSize: data?.hits?.hits?.length,
+				});
+			});
 	}
 
 	loadUploadedCVsList(jobPostId: string, page: number, params: { name: string; value: string }[]): void {
 		this.agencyService.getUploadedApplicationsToJobPost(jobPostId, { page, params }).subscribe(data => {
 			this.applicationList = data;
-			this.setPagination(data.page, data.totalDocs, data.limit);
+			this.setPagination({ page: data.page, collectionSize: data.totalDocs, pageSize: data.limit });
 		});
 	}
 
@@ -76,202 +79,143 @@ export class AgencyApplicationsListComponent implements OnInit {
 		this.location.back();
 	}
 
-	fillFilterSections(): void {
-		combineLatest([this.getCountriesList(), this.loadExperienceLevels(), this.loadGendersList()]).subscribe(
-			([countriesList, experienceLevelsList, gendersList]) => {
-				this.filterSections = [
+	fillFilterSections(filters: any): void {
+		const filterSections = [
+			{
+				type: 'custom',
+				key: 'location',
+				title: this.translateService.instant('talent_acquisition.location'),
+				children: [
 					{
-						type: 'custom',
-						key: 'location',
-						title: this.translateService.instant('talent_acquisition.location'),
-						itemLimit: 1000,
-						children: [
-							{
-								type: 'subSection',
-								key: 'country',
-								title: this.translateService.instant('talent_acquisition.country'),
-								children: this.getSectionChildren(countriesList),
-								showSearchBar: true,
-							},
-							{
-								type: 'subSection',
-								key: 'city',
-								title: this.translateService.instant('talent_acquisition.city'),
-								children: [],
-							},
-						],
+						type: 'subSection',
+						key: 'country',
+						title: this.translateService.instant('talent_acquisition.country'),
+						children: this.filterService.getSectionCheckboxesList(filters.country, 'country'),
 					},
 					{
-						type: 'custom',
-						key: 'personalInformation',
-						title: this.translateService.instant('talent_acquisition.personal_information'),
-						children: [
-							new TextBox({
-								key: 'name',
-								label: 'talent_acquisition.name',
-								value: '',
-								config: {
-									classes: 'w-100',
-								},
-								placeholder: 'talent_acquisition.enter_name',
-							}),
-							new PhoneInput({
-								key: 'mobile_number',
-								label: 'talent_acquisition.mobile_number',
-								value: '',
-								config: {
-									classes: 'w-100',
-								},
-								placeholder: 'talent_acquisition.enter_mobile_number',
-							}),
-							new TextBox({
-								key: 'email',
-								label: 'talent_acquisition.email',
-								value: '',
-								type: 'email',
-								config: {
-									classes: 'w-100',
-								},
-								placeholder: 'talent_acquisition.enter_email',
-							}),
-							new TextBox({
-								key: 'reference_id',
-								label: 'talent_acquisition.reference_id_number',
-								value: '',
-								config: {
-									classes: 'w-100',
-								},
-								placeholder: 'talent_acquisition.enter_reference_id_number',
-							}),
-						],
+						type: 'subSection',
+						key: 'city',
+						title: this.translateService.instant('talent_acquisition.city'),
+						children: this.filterService.getSectionCheckboxesList(filters.city, 'city'),
 					},
-					{
-						type: 'custom',
-						key: 'experience_level',
-						title: this.translateService.instant('job_seeker.experience_level'),
-						children: [
-							new Dropdown({
-								key: 'experience_level',
-								label: 'job_seeker.experience_level',
-								value: '',
-								config: {
-									isSearchable: true,
-									classes: 'w-100',
-								},
-								options: this.getDropdownOptions(experienceLevelsList),
-							}),
-						],
-					},
-					{
-						type: 'custom',
-						key: 'gender',
-						title: this.translateService.instant('job_seeker.gender'),
-						children: [
-							new Dropdown({
-								key: 'gender',
-								label: 'job_seeker.gender',
-								value: '',
-								config: {
-									isSearchable: true,
-									classes: 'w-100',
-								},
-								options: this.getDropdownOptions(gendersList),
-							}),
-						],
-					},
-				];
+				],
 			},
-		);
-	}
+			{
+				type: 'custom',
+				key: 'personalInformation',
+				title: this.translateService.instant('talent_acquisition.personal_information'),
+				children: [
+					new TextBox({
+						key: 'name',
+						label: 'talent_acquisition.name',
+						value: '',
+						config: {
+							classes: 'w-100',
+						},
+						placeholder: 'talent_acquisition.enter_name',
+					}),
+					new PhoneInput({
+						key: 'mobile_number',
+						label: 'talent_acquisition.mobile_number',
+						value: '',
+						config: {
+							classes: 'w-100',
+						},
+						placeholder: 'talent_acquisition.enter_mobile_number',
+					}),
+					new TextBox({
+						key: 'email',
+						label: 'talent_acquisition.email',
+						value: '',
+						type: 'email',
+						config: {
+							classes: 'w-100',
+						},
+						placeholder: 'talent_acquisition.enter_email',
+					}),
+					new TextBox({
+						key: 'reference_id',
+						label: 'talent_acquisition.reference_id_number',
+						value: '',
+						config: {
+							classes: 'w-100',
+						},
+						placeholder: 'talent_acquisition.enter_reference_id_number',
+					}),
+				],
+			},
+			{
+				type: 'accordion',
+				key: 'experience_level',
+				title: this.translateService.instant('job_seeker.experience_level'),
+				dropDownChildren: true,
+				children: this.filterService.getSectionCheckboxesList(filters.experience_level, 'experience_level'),
+			},
+			{
+				type: 'accordion',
+				key: 'gender',
+				title: this.translateService.instant('job_seeker.gender'),
+				dropDownChildren: true,
+				children: this.filterService.getSectionCheckboxesList(filters.gender, 'gender'),
+			},
+		];
 
-	getSectionChildren(list: any): any {
-		return list.docs.map((item: any) => {
-			return {
-				id: item._id,
-				name: item.job_seeker,
-			};
-		});
-	}
+		// make a copy of the previous selected filters
+		const preFilters = { ...this.formGroup.value };
 
-	getCountriesList(query: string = ''): any {
-		return this.countriesAndCitiesService.getCountriesList(
-			{ name: query },
-			DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
-		);
-	}
+		this.filterSections = this.filterService.getFilterFacets(filters, filterSections);
 
-	loadExperienceLevels(term?: string): Observable<List> {
-		return this.experienceLevelsService.getExperienceLevelsList(
-			{ name: term },
-			DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
-		) as Observable<List>;
-	}
-
-	loadGendersList(term: string = ''): Observable<List> {
-		return this.gendersService.getGendersList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER);
-	}
-
-	dropDownSearch(event: any): void {
-		let loadOptionsCall: any = null;
-		if (event.event.input.key === 'experience_level') {
-			loadOptionsCall = this.loadExperienceLevels(event.event.data.term);
-		} else if (event.event.input.key === 'gender') {
-			loadOptionsCall = this.loadGendersList(event.event.data.term);
-		}
-		if (loadOptionsCall) {
-			loadOptionsCall.subscribe((options: any) => {
-				const dropdown = this.getAccordionSectionChildObject(event.key, event.event.input.key) as Dropdown;
-				dropdown.options?.splice(0, dropdown.options.length, ...this.getDropdownOptions(options));
-			});
-		}
-	}
-
-	getAccordionSectionChildObject(sectionKey: string, inputKey: string): FilterAccordionSectionChild | null {
-		const section = this.filterSections.find(sectionObj => {
-			return sectionObj.key === sectionKey;
-		});
-		if (section) {
-			return (
-				section.children.find(child => {
-					return (child as FilterAccordionSectionBasicChild).key === inputKey;
-				}) || null
-			);
-		}
-		return null;
-	}
-
-	getDropdownOptions(list: any): any {
-		if (list.docs) {
-			list = list.docs;
-		}
-		return list.map((item: any, index: number) => {
-			return {
-				id: index.toString(),
-				key: item._id,
-				value: item.job_seeker,
-			};
-		});
+		this.ref.detectChanges();
+		this.formGroup.patchValue(preFilters);
 	}
 
 	filterChanged(data: { section: FilterAccordionSection; formGroupValue: any }): void {
-		this.filterFormSubmitted(data.formGroupValue);
+		const formGroupValue = data.formGroupValue || data;
+		const filterSchema = [
+			{
+				name: 'country',
+				control: formGroupValue?.location?.country,
+			},
+			{
+				name: 'city',
+				control: formGroupValue?.location?.city,
+			},
+			{
+				name: 'experience_level',
+				control: formGroupValue?.experience_level,
+			},
+			{
+				name: 'gender',
+				control: formGroupValue?.gender,
+			},
+			{
+				name: 'term',
+				control: formGroupValue?.query,
+				single: true,
+			},
+		];
+		this.params = this.processFilterService.process(filterSchema);
+		this.loadApplicationList();
 	}
 
-	filterFormSubmitted(formGroupValue: any): void {
-		// TODO: will call filter api
-		console.log(formGroupValue);
+	setPagination(pagination: { page: number; collectionSize: number; pageSize: number }): void {
+		this.pagination = pagination;
 	}
 
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		this.pagination.page = page;
-		this.pagination.collectionSize = collectionSize;
-		this.pagination.pageSize = pageSize;
+	reset(): void {
+		this.params = {};
+		this.formGroup.reset();
+		this.loadApplicationList();
 	}
 
 	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+		this.setPagination({
+			page: event,
+			collectionSize: this.pagination.collectionSize,
+			pageSize: this.pagination.pageSize,
+		});
 		scrollTo();
-		this.loadApplicationList(this.pagination.page, this.filterParams);
+		this.loadApplicationList(this.pagination.page);
 	}
 
 	redirectToUploadCV(): void {
