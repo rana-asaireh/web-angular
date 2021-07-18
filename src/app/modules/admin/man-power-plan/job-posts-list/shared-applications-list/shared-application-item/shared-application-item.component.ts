@@ -39,7 +39,6 @@ export class SharedApplicationItemComponent implements OnInit {
 	evaluationResults: EvaluationResult[] = [];
 	shared: any[] = [];
 	currentLang = '';
-	adminWhoShared = '';
 	actionSubmitted = false;
 
 	constructor(
