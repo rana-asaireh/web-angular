@@ -7,6 +7,7 @@ export interface Level {
 	order: number;
 	createdAt?: string;
 	org_structure: string;
+	index?: number;
 }
 
 export interface OrgStructure {
