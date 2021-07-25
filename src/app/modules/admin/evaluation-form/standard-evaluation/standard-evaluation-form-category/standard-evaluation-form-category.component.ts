@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputBase } from '@shared/components/form-inputs/input-base';
@@ -13,12 +13,24 @@ export class StandardEvaluationFormCategoryComponent implements OnInit {
 	@Input() public category: any;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isPreview = true;
+	@Output() categoryScoreChanged = new EventEmitter<any>();
 	comments!: InputBase<string>;
+	categoryInformation: {
+		categoryId: string;
+		categoryWeight: number;
+		criteria: { id: string; weight: number; value: number }[];
+	} = {
+		categoryId: '',
+		categoryWeight: 0,
+		criteria: [],
+	};
+	categoryScore = 0;
 
 	constructor(private inputsGeneratorService: InputsGeneratorService) {}
 
 	ngOnInit(): void {
 		this.addCommentsToCategoryForm();
+		this.prepareCategoryInformation();
 	}
 
 	addCommentsToCategoryForm(): void {
@@ -36,5 +48,30 @@ export class StandardEvaluationFormCategoryComponent implements OnInit {
 			},
 		});
 		this.form.addControl(inputKey, this.inputsGeneratorService.generateFormControl(this.comments));
+	}
+
+	prepareCategoryInformation(): void {
+		this.categoryInformation.categoryId = this.category._id;
+		this.categoryInformation.categoryWeight = this.category.weight;
+		this.categoryInformation.criteria = (this.category.criteria as any[]).map(criterion => {
+			return { id: criterion._id, weight: criterion.weight, value: 0 };
+		});
+	}
+
+	criterionValueChanged(event: { id: string; value: number }): void {
+		const criterionToUpdate = this.categoryInformation.criteria.find(criterion => criterion.id === event.id);
+		if (criterionToUpdate) {
+			criterionToUpdate.value = event.value;
+			this.calculateCategoryScore();
+		}
+	}
+
+	calculateCategoryScore(): void {
+		this.categoryScore = 0;
+		this.categoryInformation.criteria.forEach(criterion => {
+			this.categoryScore += (criterion.value * criterion.weight) / 100.0;
+		});
+		this.categoryScore = (this.categoryScore * this.categoryInformation.categoryWeight) / 100.0;
+		this.categoryScoreChanged.emit({ id: this.categoryInformation.categoryId, score: this.categoryScore });
 	}
 }

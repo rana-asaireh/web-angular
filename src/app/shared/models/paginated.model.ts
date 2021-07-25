@@ -1,6 +1,6 @@
 export interface PaginatedResponse {
-	totalDocs?: number;
-	limit?: number;
+	totalDocs: number;
+	limit: number;
 	totalPages: number;
 	page?: number;
 	pagingCounter?: number;

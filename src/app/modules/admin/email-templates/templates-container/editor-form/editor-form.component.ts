@@ -20,18 +20,18 @@ export class EditorFormComponent implements OnInit, OnChanges {
 	@Input() isDisabled = false;
 	@Input() alertMessage = '';
 	@Input() successMsg = '';
-	editorContent = '';
-	canUpdate = false;
-	emailTemplateVariables: string[] = [];
 	@Input() emailData: EmailTemplate = {
 		_id: '',
 		content: '',
 		name: '',
 		subject: '',
-		variables: [],
+		email_variables: [],
 	};
 	@Output() formSubmitted = new EventEmitter<any>();
-	@Output() previewEmailClicked = new EventEmitter<any>();
+	@Output() previewEmailClicked = new EventEmitter<EmailTemplate>();
+	editorContent = '';
+	canUpdate = false;
+	emailTemplateVariables: string[] = [];
 	subject: InputBase<string> = new TextBox({
 		key: 'subject',
 		label: 'settings.email_templates.subject',
@@ -45,27 +45,38 @@ export class EditorFormComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		this.initRoles();
+		if (this.formGroup && !this.formGroup.controls.subject) {
+			this.formGroup.addControl('subject', this.inputsGenerator.generateFormControl(this.subject));
+			if (this.emailData) {
+				this.fillFormData();
+			}
+		}
 	}
 
 	initRoles(): void {
+		if (this.formGroup && !this.formGroup.controls.subject) {
+			this.formGroup.addControl('subject', this.inputsGenerator.generateFormControl(this.subject));
+		}
 		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.EMAIL_TEMPLATES_UPDATE);
 	}
 
 	ngOnChanges(): void {
-		this.formGroup.addControl('subject', this.inputsGenerator.generateFormControl(this.subject));
+		this.fillFormData();
+	}
 
-		// filling the form data
-		this.formGroup.controls.subject.patchValue(this.emailData.subject);
+	fillFormData(): void {
+		this.formGroup.controls.subject?.patchValue(this.emailData.subject);
 		this.editorContent = this.emailData.content;
-		this.emailTemplateVariables = this.emailData.variables.map((variable: string) => {
+		this.emailTemplateVariables = this.emailData.email_variables.map((variable: string) => {
 			return '${' + variable + '}';
 		});
 	}
 
 	preview(): void {
 		this.previewEmailClicked.emit({
+			_id: this.emailData._id,
 			name: this.emailData.name,
-			variables: [...this.emailData.variables],
+			email_variables: [...this.emailData.email_variables],
 			lang: this.emailData.lang,
 			subject: this.formGroup.value.subject,
 			content: this.editorContent,
@@ -80,7 +91,7 @@ export class EditorFormComponent implements OnInit, OnChanges {
 		this.formSubmitted.emit({
 			_id: this.emailData._id,
 			name: this.emailData.name,
-			variables: [...this.emailData.variables],
+			variables: [...this.emailData.email_variables],
 			lang: this.emailData.lang,
 			subject: this.formGroup.value.subject,
 			content: this.editorContent,

@@ -68,6 +68,7 @@ export interface Interviewer {
 	first_name: string;
 	middle_name: string;
 	last_name: string;
+	_id: string;
 }
 
 export interface Evaluator {

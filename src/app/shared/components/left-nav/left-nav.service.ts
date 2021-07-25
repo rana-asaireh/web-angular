@@ -45,8 +45,18 @@ export class LeftNavService {
 			},
 			{
 				section: 'man_power_plane',
-				title: 'man_power_plan.jobs',
+				title: 'others.profile',
 				id: '3',
+				icon: '<span class="material-icons">person_outline</span>',
+				children: [],
+				link: '/job-seeker/profile',
+				userType: USER_TYPES.JOB_SEEKER,
+				hasPermission: true,
+			},
+			{
+				section: 'man_power_plane',
+				title: 'man_power_plan.jobs',
+				id: '4',
 				icon: '<span class="material-icons">work_outline</span>',
 				children: [],
 				link: '/job-seeker/jobs',
@@ -56,7 +66,7 @@ export class LeftNavService {
 			{
 				section: 'settings',
 				title: 'others.settings',
-				id: '4',
+				id: '5',
 				icon: '<span class="material-icons">settings</span>',
 				children: [],
 				link: '/job-seeker/settings/change-password',
@@ -66,7 +76,7 @@ export class LeftNavService {
 			{
 				section: 'folders',
 				title: 'talent_acquisition.folders',
-				id: '5',
+				id: '6',
 				icon: '<span class="material-icons">folder_open</span>',
 				children: [],
 				link: '/admin/talent-acquisition/folders',
@@ -76,7 +86,7 @@ export class LeftNavService {
 			{
 				section: 'agency',
 				title: 'agency.agencies',
-				id: '6',
+				id: '7',
 				icon: '<span class="material-icons">apps</span>',
 				children: [],
 				link: '/admin/agency/list',
@@ -87,7 +97,7 @@ export class LeftNavService {
 			{
 				section: 'candidate-saerch',
 				title: 'candidate_search.candidate_search',
-				id: '7',
+				id: '8',
 				icon: '<span class="icomoon-candidates"></span>',
 				children: [],
 				link: '/admin/talent-acquisition/candidate-search',
@@ -99,7 +109,7 @@ export class LeftNavService {
 			{
 				section: 'settings',
 				title: 'others.settings',
-				id: '8',
+				id: '9',
 				icon: '<span class="material-icons">settings</span>',
 				link: '/admin/users',
 				userType: USER_TYPES.ADMIN,

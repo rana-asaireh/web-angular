@@ -93,6 +93,7 @@ export class OfferDetailsFormComponent implements OnInit {
 	defaultCurrency = '';
 	noBenefits = false;
 	logoFullPath: any;
+	submitted = false;
 
 	ngOnInit(): void {
 		this.initializeForm();
@@ -133,8 +134,8 @@ export class OfferDetailsFormComponent implements OnInit {
 		});
 	}
 
-	getOfferLetters(): void {
-		this.applicationDetailService.getOfferLetters().subscribe((data: any) => {
+	getOfferLetters(name = ''): void {
+		this.applicationDetailService.getOfferLetters({ name }).subscribe((data: any) => {
 			this.talentAcquisitionService.fillDropDownOption(data.docs).then((list: any) => {
 				this.offerLettersList = data.docs;
 				this.offerLettersInput.options = list;
@@ -184,13 +185,13 @@ export class OfferDetailsFormComponent implements OnInit {
 			const benefits = data.benefits;
 			this.benefitsList = `<table class="benefits-container" cellpadding="0" cellspacing="0">
                                 <tr>
-                                <th class="salary-benefit">${this.translateService.instant(
+                                <th class="salary-benefit table-header">${this.translateService.instant(
 									'settings.offer_settings.salary_benefits',
 								)}</th>
-                                <th class="salary-benefit">${this.translateService.instant(
+                                <th class="salary-benefit table-header">${this.translateService.instant(
 									'settings.offer_settings.monthly',
 								)}</th>
-                                <th class="salary-benefit yearly-benefit">${this.translateService.instant(
+                                <th class="salary-benefit yearly-benefit table-header">${this.translateService.instant(
 									'settings.offer_settings.yearly',
 								)}</th>
                                 </tr>`;
@@ -247,10 +248,10 @@ export class OfferDetailsFormComponent implements OnInit {
                 <td class="salary-benefit"> ${this.translateService.instant(
 					'settings.offer_settings.salary_to_be_offered',
 				)}</td>
-                <td class="salary-benefit">${
+                <td class="salary-benefit total-benefit">${
 					parseFloat(String(totalBenefitsValue)).toFixed(2) + ' ' + this.defaultCurrency
 				}</td>
-                <td class="salary-benefit yearly-benefit">${
+                <td class="salary-benefit yearly-benefit total-benefit">${
 					parseFloat(String(totalBenefitsValue * 12)).toFixed(2) + ' ' + this.defaultCurrency
 				}</td>
                 </tr>`;
@@ -391,15 +392,19 @@ export class OfferDetailsFormComponent implements OnInit {
 	}
 
 	onSubmit(): void {
-		this.editorContent = this.replaceOfferVariables(this.editorContent);
-		this.formSubmitted.emit({
-			offer_letter: this.formGroup.value.offerLetters,
-			salary_scale_units: this.formGroup.value.salaryScaleLevels.map((item: any) => {
-				return item.name;
-			}),
-			offer_letter_content: this.generateTemplate(),
-			salary_to_be_offered: this.formGroup.controls.salaryToBeOffer.value,
-		});
+		this.submitted = true;
+		this.formGroup.markAllAsTouched();
+		if (this.editorContent && this.formGroup.controls.salaryToBeOffer.value) {
+			this.editorContent = this.replaceOfferVariables(this.editorContent);
+			this.formSubmitted.emit({
+				offer_letter: this.formGroup.value.offerLetters,
+				salary_scale_units: this.formGroup.value.salaryScaleLevels.map((item: any) => {
+					return item.name;
+				}),
+				offer_letter_content: this.generateTemplate(),
+				salary_to_be_offered: this.formGroup.controls.salaryToBeOffer.value,
+			});
+		}
 	}
 
 	replaceOfferVariables(offer: string): string {
@@ -466,7 +471,7 @@ export class OfferDetailsFormComponent implements OnInit {
                             height: 43px;
                         }
                         .salary-benefit {
-                            min-width: 250px;
+                            min-width: 210px;
                             padding-left: 5px;
                              font-size: 14px;
                              box-sizing: border-box;
@@ -475,7 +480,7 @@ export class OfferDetailsFormComponent implements OnInit {
                             font-size: 13px;
                             padding: 12px 15px 4px;
                             font-weight: normal;
-                            min-width: 250px;
+                            min-width: 210px;
                             box-sizing: border-box;
                         }
                         .benefit-percentage {
@@ -498,13 +503,30 @@ export class OfferDetailsFormComponent implements OnInit {
 
                             float: left;
                           }
+                          .offer-container {
+                              margin-top: 20px;
+                              padding:40px;
+                              figure {
+                                margin: auto;
+                              }
+                          }
+                          .total-benefit,
+                          .table-header {
+                                font-weight: bold;
+                          }
                         </style>
                     </head>
                     <body>
                         <div class="offer-container">
-                            ${this.editorContent.replace('${Benefits}', this.benefitsEditor.nativeElement.innerHTML)}
+                            ${this.editorContent
+								.split('${Benefits}')
+								.join(!this.noBenefits ? this.benefitsEditor.nativeElement.innerHTML : '')}
                         </div>
                     </body>
                     </html>`;
+	}
+
+	offerLettersSearched(event: any): void {
+		this.getOfferLetters(event.data.term);
 	}
 }

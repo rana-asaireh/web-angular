@@ -4,5 +4,6 @@
 	[(ngModel)]="editorData"
 	(change)="inputChanged($event)"
 	[data]="editorData"
+	(ready)="onReady($event)"
 >
 </ckeditor>

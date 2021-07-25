@@ -12,6 +12,7 @@ import { SharedApplicationsList } from '@shared/models/shared-application.model'
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
 import { Stage } from '@shared/models/stages.model';
 import { Folder, FolderJobseekers } from '@shared/models/folder.model';
+import { SuggestedCandidates } from '@shared/models/suggested-candidates.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -83,9 +84,9 @@ export class TalentAcquisitionService {
 	 * reject candidate
 	 * @return Observable
 	 */
-	rejectCandidate(applicationId: string): Observable<Applicants> {
+	rejectCandidate(applicationId: string, reason: string): Observable<Applicants> {
 		return this.http
-			.put(`${apiPaths.admin.talentAcquisition.rejectCandidate.replace('{id}', applicationId)}`, {})
+			.put(`${apiPaths.admin.talentAcquisition.rejectCandidate.replace('{id}', applicationId)}`, { reason })
 			.pipe(
 				map((data: any) => {
 					return data;
@@ -499,5 +500,15 @@ export class TalentAcquisitionService {
 				return data;
 			}),
 		);
+	}
+
+	getSuggestedCandidates(jobPostId: string, page: number): Observable<SuggestedCandidates> {
+		return this.http
+			.get(`${apiPaths.admin.talentAcquisition.suggestedCandidates.replace('{id}', jobPostId)}?page=${page}`)
+			.pipe(
+				map((data: any) => {
+					return data as SuggestedCandidates;
+				}),
+			);
 	}
 }

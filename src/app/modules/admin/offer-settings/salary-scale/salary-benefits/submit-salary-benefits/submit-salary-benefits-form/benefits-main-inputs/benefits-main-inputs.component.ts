@@ -30,9 +30,6 @@ export class BenefitsMainInputsComponent implements OnInit {
 		key: 'offerLetters',
 		label: 'settings.offer_settings.organization_structure',
 		options: [],
-		validation: {
-			required: true,
-		},
 		config: {
 			isSearchable: true,
 		},

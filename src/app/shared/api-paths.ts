@@ -179,6 +179,7 @@ export const apiPaths = {
 			offerRequisition: `${environment.apiPath}/offer-requisitions/`,
 			salaryScaleLevels: `${environment.apiPath}/salary-scale-levels/`,
 			updateScaleLevels: `${environment.apiPath}/salary-scale-levels/`,
+			salaryScaleUnitsByLevel: `${environment.apiPath}/salary-scale-levels/{id}/units`,
 			createSalaryRange: `${environment.apiPath}/salary-ranges/`,
 			updateSalaryRange: `${environment.apiPath}/salary-ranges/{salary_range_id}`,
 			getSalaryRange: `${environment.apiPath}/salary-ranges/`,
@@ -254,6 +255,7 @@ export const apiPaths = {
 			updateChecklistItem: `${environment.apiPath}/job-applications/{id}/checklist`,
 			getChecklistItems: `${environment.apiPath}/job-applications/{application_id}/checklist/{stage_id}`,
 			checklistItemApproval: `${environment.apiPath}/job-applications/{id}/accept-reject`,
+			suggestedCandidates: `${environment.apiPath}/job-post/{id}/suggested-candidates`,
 		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,
@@ -321,6 +323,7 @@ export const apiPaths = {
 		interviewAction: `${environment.apiPath}/interviews/{id}`,
 		uploadDocument: `${environment.apiPath}/job-applications/{applicationId}/document`,
 		myJobsStatistics: `${environment.apiPath}/application-stages/jobseeker`,
+		suggestedJobs: `${environment.apiPath}/job-post/suggested`,
 	},
 	files: {
 		upload: environment.apiPath + '/files/',

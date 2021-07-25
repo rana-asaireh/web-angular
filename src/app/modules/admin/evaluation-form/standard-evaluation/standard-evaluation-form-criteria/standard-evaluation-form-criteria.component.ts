@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
@@ -15,6 +15,7 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 	@Input() criteria: any;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isPreview = true;
+	@Output() criterionValueChanged = new EventEmitter<any>();
 	criteriaValue!: InputBase<string | boolean>;
 
 	constructor(private inputsGeneratorService: InputsGeneratorService, private translateService: TranslateService) {}
@@ -40,28 +41,32 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 				values: [
 					{
 						value: EVALUATION_FORM_VALUES.EXCELLENT,
-						label: '5 = ' + this.translateService.instant('settings.evaluation_form.excellent'),
+						label: '100% ' + this.translateService.instant('settings.evaluation_form.excellent'),
 					},
 					{
 						value: EVALUATION_FORM_VALUES.GOOD,
-						label: '4 = ' + this.translateService.instant('settings.evaluation_form.good'),
+						label: '80% ' + this.translateService.instant('settings.evaluation_form.good'),
 					},
 					{
 						value: EVALUATION_FORM_VALUES.MODERATE,
-						label: '3 = ' + this.translateService.instant('settings.evaluation_form.moderate'),
+						label: '60% ' + this.translateService.instant('settings.evaluation_form.moderate'),
 					},
 					{
 						value: EVALUATION_FORM_VALUES.MARGINAL,
-						label: '2 = ' + this.translateService.instant('settings.evaluation_form.marginal'),
+						label: '40% ' + this.translateService.instant('settings.evaluation_form.marginal'),
 					},
 					{
 						value: EVALUATION_FORM_VALUES.POOR,
-						label: '1 = ' + this.translateService.instant('settings.evaluation_form.poor'),
+						label: '20% ' + this.translateService.instant('settings.evaluation_form.poor'),
 					},
 				],
 			},
 			validation: { required: true },
 		});
 		this.form.addControl(inputKey, this.inputsGeneratorService.generateFormControl(this.criteriaValue));
+	}
+
+	criteriaValueUpdated(event: any): void {
+		this.criterionValueChanged.emit({ id: this.criteria._id, value: event.value });
 	}
 }
