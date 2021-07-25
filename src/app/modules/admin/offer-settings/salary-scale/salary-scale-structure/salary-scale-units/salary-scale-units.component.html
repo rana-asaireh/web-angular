@@ -46,7 +46,7 @@
 				[id]="unit._id"
 				(delete)="onDelete(unit)"
 				(edit)="openUpdateModal(unit)"
-				[canEdit]="canEdit"
+				[canEdit]="canEdit && !unit.deleted"
 				[canDelete]="canDelete"
 				[deleted]="unit.deleted"
 			></hyr-list-card>
