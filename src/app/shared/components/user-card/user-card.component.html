@@ -9,11 +9,11 @@
 			<li class="w-100">
 				<a class="menu">
 					<div
-						class="d-flex justify-content-end menu-title pt-0 pt-md-2 align-items-center"
+						class="d-flex justify-content-end menu-title pt-0 pt-md-2 align-items-center px-2"
 						[ngClass]="isMenuActive ? 'light-shadow' : ''"
 					>
 						<div class="mr-2 mt-2 font-weight-bold d-none d-md-block">
-							<div class="gray-text fs-12">{{ user | fullName }}</div>
+							<div class="font-weight-bold gray-text fs-12">{{ user | fullName }}</div>
 							<div class="user-role fs-10 text-black">{{ userRole }}</div>
 						</div>
 						<div
@@ -32,6 +32,7 @@
 								[ngClass]="DEFAULT_USER_LOGO_CLASS"
 							></span>
 						</div>
+						<span class="material-icons fs-22 mx-2"> arrow_drop_down </span>
 					</div>
 					<ul [ngClass]="isMenuActive ? 'menu-dropdown light-shadow bg-white pt-2 pb-1 px-4' : 'd-none'">
 						<li
