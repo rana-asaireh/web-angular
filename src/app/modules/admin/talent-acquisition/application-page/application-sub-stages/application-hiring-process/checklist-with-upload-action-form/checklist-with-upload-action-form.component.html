@@ -1,6 +1,6 @@
-<div class="d-flex flex-wrap w-100 p-4" *ngIf="loaded">
+<div class="d-flex flex-wrap" *ngIf="loaded">
 	<div
-		class="{{ categoriesIndex ? 'mt-2' : '' }}"
+		class=" w-100 p-4 {{ categoriesIndex ? 'mt-2' : '' }}"
 		*ngFor="let category of stage.categories; let categoriesIndex = index"
 	>
 		<hyr-checklist-category

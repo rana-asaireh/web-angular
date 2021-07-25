@@ -82,6 +82,7 @@ export interface JobPost {
 	latest_status: StatusHistory;
 	nominated_candidates: NominatedCandidate[];
 	visible_to_jobseeker: boolean;
+	stages_clone: Stage[];
 }
 
 export interface EditJobPostEvent {
