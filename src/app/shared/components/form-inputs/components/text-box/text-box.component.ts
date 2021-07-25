@@ -1,4 +1,13 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import {
+	Component,
+	EventEmitter,
+	Input,
+	OnInit,
+	Output,
+	KeyValueDiffer,
+	KeyValueDiffers,
+	DoCheck,
+} from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '../../input-base';
 @Component({
@@ -6,7 +15,7 @@ import { InputBase } from '../../input-base';
 	templateUrl: './text-box.component.html',
 	styleUrls: ['./text-box.component.scss'],
 })
-export class TextBoxComponent implements OnInit {
+export class TextBoxComponent implements OnInit, DoCheck {
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() inputUpdated = new EventEmitter<any>();
@@ -15,8 +24,10 @@ export class TextBoxComponent implements OnInit {
 	@Input() fGroupName = '';
 	minErrorMsg = false;
 	maxErrorMsg = false;
+	// to detect changes in min and max properties inside this.input.validation
+	private validationDiffer: KeyValueDiffer<string, number> | undefined;
 
-	constructor() {
+	constructor(private differs: KeyValueDiffers) {
 		this.input = {
 			value: '',
 			controlType: '',
@@ -35,7 +46,7 @@ export class TextBoxComponent implements OnInit {
 			this.form.controls[this.input.key]?.value &&
 			this.form.controls[this.input.key]?.value < Number(this.input?.validation?.min)
 		) {
-			this.form.controls[this.input.key].patchValue(this.input?.validation?.min);
+			this.form.controls[this.input.key].setErrors({ minError: true });
 			this.minErrorMsg = true;
 		}
 	}
@@ -45,13 +56,13 @@ export class TextBoxComponent implements OnInit {
 			this.form.controls[this.input.key]?.value &&
 			this.form.controls[this.input.key]?.value > Number(this.input?.validation?.max)
 		) {
-			this.form.controls[this.input.key].patchValue(this.input?.validation?.max);
+			this.form.controls[this.input.key].setErrors({ maxError: true });
 			this.maxErrorMsg = true;
 		}
 	}
 
 	keyup = () => {
-		if (this.input?.type === 'number' && !this.input.config?.validateNumberOnBlur) {
+		if (this.input?.type === 'number') {
 			this.minErrorMsg = false;
 			this.maxErrorMsg = false;
 			this.validateMin();
@@ -64,14 +75,35 @@ export class TextBoxComponent implements OnInit {
 		this.inputChange.emit({ input: this.input, control: this.form.controls[this.input.key] });
 	}
 
-	onBlur(): void {
-		if (this.input?.type === 'number' && this.input.config?.validateNumberOnBlur) {
-			this.minErrorMsg = false;
-			this.maxErrorMsg = false;
-			this.validateMin();
-			this.validateMax();
+	ngOnInit(): void {
+		if (this.input.validation) {
+			// to detect changes in min and max properties inside this.input.validation
+			this.validationDiffer = this.differs.find(this.input.validation).create();
 		}
 	}
 
-	ngOnInit(): void {}
+	validationChanged(changes: any): void {
+		if (this.input?.type === 'number') {
+			if ((changes._records as Map<any, any>).get('min')) {
+				// validate min if min changed
+				this.minErrorMsg = false;
+				this.validateMin();
+			}
+			if ((changes._records as Map<any, any>).get('max')) {
+				// validate max if max changed
+				this.maxErrorMsg = false;
+				this.validateMax();
+			}
+		}
+	}
+
+	ngDoCheck(): void {
+		if (this.input.validation && this.validationDiffer) {
+			// detect changes in this.input.validation
+			const changes = this.validationDiffer.diff(this.input.validation);
+			if (changes) {
+				this.validationChanged(changes);
+			}
+		}
+	}
 }

@@ -351,7 +351,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					key: 'yearsOfExperienceTo',
 					placeHolder: 'years_of_experience_to',
 					validation: { required: true, min: 0 },
-					configs: { validateNumberOnBlur: true },
 				},
 			],
 			validation: { required: true },
@@ -397,7 +396,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					key: 'expectedMonthlySalaryTo',
 					placeHolder: 'expected_monthly_salary_to',
 					validation: { required: true, min: 0 },
-					configs: { validateNumberOnBlur: true },
 				},
 			],
 		},
@@ -1555,51 +1553,28 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		const inputObj = event.input || event.event.input;
 		const value = event.control ? event.control.value : event.event.control.value;
 		if (inputObj.key === 'yearsOfExperienceFrom') {
-			this.validateFromToFields(
-				'yearsOfExperienceFrom',
-				'yearsOfExperienceTo',
-				Number(value) + 1,
-				event.schema as InputBase[],
-			);
+			this.validateFromToFields('yearsOfExperienceTo', Number(value) + 1, event.schema as InputBase[]);
 		} else if (inputObj.key === 'expectedMonthlySalaryFrom') {
-			this.validateFromToFields(
-				'expectedMonthlySalaryFrom',
-				'expectedMonthlySalaryTo',
-				Number(value) + 1,
-				event.schema as InputBase[],
-			);
+			this.validateFromToFields('expectedMonthlySalaryTo', Number(value) + 1, event.schema as InputBase[]);
 		} else if (inputObj.key === 'yearsOfExperienceTo') {
 			this.validateFromToFields(
-				'yearsOfExperienceFrom',
 				'yearsOfExperienceTo',
 				Number(this.form.value.yearsOfExperienceFrom) + 1,
 				event.schema as InputBase[],
-				false,
 			);
 		} else if (inputObj.key === 'expectedMonthlySalaryTo') {
 			this.validateFromToFields(
-				'expectedMonthlySalaryFrom',
 				'expectedMonthlySalaryTo',
 				Number(this.form.value.expectedMonthlySalaryFrom) + 1,
 				event.schema as InputBase[],
-				false,
 			);
 		}
 	}
 
-	validateFromToFields(
-		fromKey: string,
-		toKey: string,
-		toMinValue: number,
-		schemas: InputBase[],
-		setValue = true,
-	): void {
+	validateFromToFields(toKey: string, toMinValue: number, schemas: InputBase[]): void {
 		const toField = schemas.find(schema => schema.key === toKey);
 		if (toField && toField.validation) {
 			toField.validation.min = toMinValue;
-		}
-		if (Number(this.form.get(toKey)?.value) <= Number(this.form.get(fromKey)?.value) && setValue) {
-			this.form.get(toKey)?.setValue(toMinValue);
 		}
 	}
 
