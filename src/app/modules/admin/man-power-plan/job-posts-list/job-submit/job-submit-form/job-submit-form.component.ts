@@ -49,6 +49,7 @@ import { apiPaths } from '@shared/api-paths';
 import { isScrolledNearEndBy } from '@shared/utilities/dropdown-scroll';
 import { JobPostSubmitService } from '../job-post-submit.service';
 import { JobPostFieldService } from '../job-post-field/job-post-field.service';
+import { fromNgbDateToDate, generateDateObject } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -67,6 +68,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() nominatedCandidatesEmailsUnique!: boolean[];
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() isFullDetailsChanged: EventEmitter<boolean> = new EventEmitter();
+	today = new Date();
 	title: InputBase<string> = new TextBox({
 		key: 'title',
 		label: 'man_power_plan.job_title',
@@ -196,6 +198,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			key: 'jobExpiryDate',
 			label: 'job_expiry_date',
 			classes: 'col-md-3 mb-3',
+			value: generateDateObject(new Date().setDate(this.today.getDate() + 1)),
 			validation: {
 				required: true,
 			},
@@ -700,6 +703,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	nationalitiesInfo!: { nationalitiesList: CountriesList; term: string };
 	countryInfo!: { countryList: CountriesList; term: string };
 	jobTemplatesList: any;
+	jobExpiryDateSchema: InputBase | undefined;
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
@@ -1576,6 +1580,39 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (toField && toField.validation) {
 			toField.validation.min = toMinValue;
 		}
+	}
+
+	dateUpdated(event: any, field: JobPostField): void {
+		if (field.key === 'jobStartDate') {
+			const minDate = fromNgbDateToDate(event.date);
+			minDate.setDate(minDate.getDate() + 1);
+			if (this.jobExpiryDateSchema && this.jobExpiryDateSchema.validation) {
+				this.jobExpiryDateSchema.validation.min = {
+					day: minDate.getDate(),
+					month: minDate.getMonth() + 1,
+					year: minDate.getFullYear(),
+				};
+			}
+		} else if (field.key === 'jobExpiryDate') {
+			const expiryDateValue = fromNgbDateToDate(event.date);
+			if (
+				expiryDateValue <= fromNgbDateToDate(this.form.get('jobStartDate')?.value) &&
+				this.jobExpiryDateSchema &&
+				this.jobExpiryDateSchema.validation
+			) {
+				const minDate = fromNgbDateToDate(this.form.get('jobStartDate')?.value);
+				minDate.setDate(minDate.getDate() + 1);
+				this.jobExpiryDateSchema.validation.min = {
+					day: minDate.getDate(),
+					month: minDate.getMonth() + 1,
+					year: minDate.getFullYear(),
+				};
+			}
+		}
+	}
+
+	jobExpiryDateSchemaCreated(event: any): void {
+		this.jobExpiryDateSchema = event;
 	}
 
 	get jobDescription(): AbstractControl {

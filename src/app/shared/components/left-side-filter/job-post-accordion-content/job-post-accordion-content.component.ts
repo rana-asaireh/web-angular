@@ -1,6 +1,6 @@
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { Component, OnInit, Input, OnChanges, SimpleChanges, Output, EventEmitter, OnDestroy } from '@angular/core';
-import { AbstractControl, FormGroup, Validators } from '@angular/forms';
+import { AbstractControl, FormGroup } from '@angular/forms';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -192,18 +192,8 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 		this.filterChanged.emit($event);
 	}
 
-	dateFromUpdated(event: any): void {
-		this.dateTo.validation = { min: event.date };
-		this.formGroup.controls.dateTo.setValidators(Validators.min(event.date));
-		if (this.dateToIsLessThanFrom(event.date, this.formGroup.controls.dateTo.value)) {
-			this.sendDateTo = false;
-			this.formGroup.controls.dateTo.setValue(event.date);
-			this.sendDateTo = true;
-		}
-		const dateFrom = 'dateFrom';
-		if (this.formGroup.controls[dateFrom].dirty) {
-			this.filterChanged.emit();
-		}
+	dateFromUpdated(): void {
+		this.filterChanged.emit();
 	}
 
 	dateToIsLessThanFrom(dateFrom: any, dateTo: any): boolean {

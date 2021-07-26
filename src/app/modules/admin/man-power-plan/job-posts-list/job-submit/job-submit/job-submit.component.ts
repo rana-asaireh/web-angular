@@ -96,13 +96,6 @@ export class JobSubmitComponent implements OnInit {
 		this.form.markAllAsTouched();
 		scrollToFirstInvalidControl();
 		if (this.form.valid && this.allNominatedCandidatesEmailsUnique()) {
-			if (!this.startAndExpiryDatesValid()) {
-				this.toastService.show(this.translateService.instant('man_power_plan.start_expiry_dates_validation'), {
-					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
-				return;
-			}
 			if (!this.allNominatedCandidatesCVsUploaded()) {
 				this.toastService.show(this.translateService.instant('settings.upload_not_done'), {
 					classname: 'bg-danger text-light',
@@ -171,18 +164,6 @@ export class JobSubmitComponent implements OnInit {
 
 	allNominatedCandidatesEmailsUnique(): boolean {
 		return this.nominatedCandidatesEmailsUnique.every(emailUnique => emailUnique);
-	}
-
-	startAndExpiryDatesValid(): boolean {
-		if (!this.form.controls.jobStartDate || !this.form.controls.jobExpiryDate) {
-			return true;
-		}
-		const startDateValue = this.form.controls.jobStartDate.value;
-		const expiryDateValue = this.form.controls.jobExpiryDate.value;
-		return (
-			new Date(startDateValue.year, startDateValue.month, startDateValue.day) <
-			new Date(expiryDateValue.year, expiryDateValue.month, expiryDateValue.day)
-		);
 	}
 
 	createWithFullDetails(formData: any, levelsApprovers: UnitApprover[], hiringManagers: any[]): void {

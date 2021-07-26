@@ -82,6 +82,16 @@ export class TextBoxComponent implements OnInit, DoCheck {
 		}
 	}
 
+	ngDoCheck(): void {
+		if (this.input.validation && this.validationDiffer) {
+			// detect changes in this.input.validation
+			const changes = this.validationDiffer.diff(this.input.validation);
+			if (changes) {
+				this.validationChanged(changes);
+			}
+		}
+	}
+
 	validationChanged(changes: any): void {
 		if (this.input?.type === 'number') {
 			if ((changes._records as Map<any, any>).get('min')) {
@@ -93,16 +103,6 @@ export class TextBoxComponent implements OnInit, DoCheck {
 				// validate max if max changed
 				this.maxErrorMsg = false;
 				this.validateMax();
-			}
-		}
-	}
-
-	ngDoCheck(): void {
-		if (this.input.validation && this.validationDiffer) {
-			// detect changes in this.input.validation
-			const changes = this.validationDiffer.diff(this.input.validation);
-			if (changes) {
-				this.validationChanged(changes);
 			}
 		}
 	}
