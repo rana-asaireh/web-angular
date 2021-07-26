@@ -33,6 +33,7 @@
 								</span>
 							</span>
 							<span
+								*ngIf="activeOffer.approved_by_jobseeker.reason"
 								class="cursor-pointer fs-13 text-primary"
 								placement="left"
 								[ngbTooltip]="activeOffer.approved_by_jobseeker.reason"
@@ -48,6 +49,7 @@
 								{{ 'talent_acquisition.approved' | translate }}
 							</span>
 							<span
+								*ngIf="activeOffer.approved_by_jobseeker.reason"
 								class="fs-12 text-primary px-3"
 								placement="left"
 								[ngbTooltip]="activeOffer.approved_by_jobseeker.reason"
