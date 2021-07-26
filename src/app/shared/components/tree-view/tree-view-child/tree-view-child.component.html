@@ -42,7 +42,7 @@
 					<ng-container *ngIf="listItem.hiring_managers.length">
 						<span
 							class="d-inline-block fs-12 badge-pill bg-white py-1 ml-1 mb-2 primary-border text-black-50"
-							*ngFor="let employee of listItem.hiring_managers; let last = last"
+							*ngFor="let employee of listItem.hiring_managers"
 						>
 							{{ employee.full_name }}
 						</span>
@@ -58,7 +58,7 @@
 					<ng-container *ngIf="listItem.approvers.length">
 						<span
 							class="d-inline-block fs-12 badge-pill bg-white py-1 ml-1 mb-2 primary-border text-black-50"
-							*ngFor="let employee of listItem.approvers; let last = last"
+							*ngFor="let employee of listItem.approvers"
 						>
 							{{ employee.full_name }}
 						</span>
