@@ -94,7 +94,7 @@ export class OfferDetailsFormComponent implements OnInit {
 	noBenefits = false;
 	logoFullPath: any;
 	submitted = false;
-
+	totalBenefitsValue = 0;
 	ngOnInit(): void {
 		this.initializeForm();
 		this.getOfferLetters();
@@ -195,7 +195,7 @@ export class OfferDetailsFormComponent implements OnInit {
 									'settings.offer_settings.yearly',
 								)}</th>
                                 </tr>`;
-			const totalBenefitsValue = data.sum;
+			this.totalBenefitsValue = data.sum;
 			this.noBenefits = !benefits.length;
 
 			benefits.forEach((benefit: any) => {
@@ -243,16 +243,16 @@ export class OfferDetailsFormComponent implements OnInit {
 				}
 			});
 
-			if (totalBenefitsValue) {
+			if (this.totalBenefitsValue) {
 				this.benefitsList += `<tr>
                 <td class="salary-benefit"> ${this.translateService.instant(
 					'settings.offer_settings.salary_to_be_offered',
 				)}</td>
                 <td class="salary-benefit total-benefit">${
-					parseFloat(String(totalBenefitsValue)).toFixed(2) + ' ' + this.defaultCurrency
+					parseFloat(String(this.totalBenefitsValue)).toFixed(2) + ' ' + this.defaultCurrency
 				}</td>
                 <td class="salary-benefit yearly-benefit total-benefit">${
-					parseFloat(String(totalBenefitsValue * 12)).toFixed(2) + ' ' + this.defaultCurrency
+					parseFloat(String(this.totalBenefitsValue * 12)).toFixed(2) + ' ' + this.defaultCurrency
 				}</td>
                 </tr>`;
 			}
@@ -429,9 +429,9 @@ export class OfferDetailsFormComponent implements OnInit {
 				.split('${Logo}')
 				.join(`<img src="${this.logoFullPath}"/>`)
 				.split('${Monthly_Salary}')
-				.join(this.formGroup.controls.salaryToBeOffer.value + ' ' + this.defaultCurrency)
+				.join(this.totalBenefitsValue + ' ' + this.defaultCurrency)
 				.split('${Yearly_Salary}')
-				.join(String(this.formGroup.controls.salaryToBeOffer.value * 12) + ' ' + this.defaultCurrency);
+				.join(String(this.totalBenefitsValue * 12) + ' ' + this.defaultCurrency);
 		}
 
 		return '';
@@ -471,7 +471,7 @@ export class OfferDetailsFormComponent implements OnInit {
                             height: 43px;
                         }
                         .salary-benefit {
-                            min-width: 210px;
+                            min-width: 200px;
                             padding-left: 5px;
                              font-size: 14px;
                              box-sizing: border-box;
@@ -480,7 +480,7 @@ export class OfferDetailsFormComponent implements OnInit {
                             font-size: 13px;
                             padding: 12px 15px 4px;
                             font-weight: normal;
-                            min-width: 210px;
+                            min-width: 200px;
                             box-sizing: border-box;
                         }
                         .benefit-percentage {
