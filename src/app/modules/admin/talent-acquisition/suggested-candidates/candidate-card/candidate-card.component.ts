@@ -42,6 +42,8 @@ export class CandidateCardComponent implements OnInit {
 		'apply_applicant',
 	];
 	profileImage!: any;
+	jobseekerSkills: any[] = [];
+
 	constructor(private filesService: FilesService, private sanitizer: DomSanitizer) {}
 
 	ngOnInit(): void {
@@ -53,6 +55,7 @@ export class CandidateCardComponent implements OnInit {
 		if (this.profile.folder) {
 			this.actions.push('remove_from_folder');
 		}
+		this.getJobseekerSkills(this.profile);
 	}
 
 	generateApplicantObject(profile: JobSeeker): any {
@@ -61,11 +64,29 @@ export class CandidateCardComponent implements OnInit {
 			jobseeker: profile,
 		};
 	}
+
 	getProfileImage(): void {
 		if (this.profile?.profile_picture) {
 			this.filesService.getFile(this.profile?.profile_picture).subscribe(res => {
 				const objectURL = URL.createObjectURL(res);
 				this.profileImage = this.sanitizer.bypassSecurityTrustUrl(objectURL);
+			});
+		}
+	}
+
+	getJobseekerSkills(profile: JobSeeker): void {
+		if (profile.jobseekers_skills) {
+			profile.skills.forEach(skill => {
+				const skillObj = profile.jobseekers_skills?.find(
+					jobseekerSkill => jobseekerSkill._id === (skill.skill as any),
+				);
+				if (skillObj) {
+					this.jobseekerSkills.push({
+						_id: skill._id,
+						skill: skillObj,
+						level: skill.level,
+					});
+				}
 			});
 		}
 	}
