@@ -150,7 +150,7 @@ export class ApplicationDetailService {
 	 * do action on offer from recruiter side
 	 * @return Observable
 	 */
-	offerActionForApprovers(body: any): Observable<any> {
+	offerActionForApprovers(body?: any): Observable<any> {
 		return this.http
 			.put(apiPaths.admin.talentAcquisition.offerActionForApprovers.replace('{id}', body.offerId), body)
 			.pipe(
@@ -164,7 +164,7 @@ export class ApplicationDetailService {
 	 * do action on offer from jobseeker side
 	 * @return Observable
 	 */
-	offerActionForSeeker(body: any): Observable<any> {
+	offerActionForSeeker(body?: any): Observable<any> {
 		return this.http
 			.put(apiPaths.admin.talentAcquisition.offerActionForSeeker.replace('{id}', body.offerId), body)
 			.pipe(
