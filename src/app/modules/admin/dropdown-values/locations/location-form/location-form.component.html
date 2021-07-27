@@ -4,15 +4,17 @@
 	</div>
 	<div class="modal-header p-2">
 		<h6 class="modal-title w-100 fs-16 font-weight-bold gray-text-600 mb-3 text-center">
-			{{ 'talent_acquisition.interview_results' | translate }}
+			{{ 'settings.dropdown_values.locations.add_new_location' | translate }}
 		</h6>
 	</div>
-	<div class="modal-body pt-0 px-4 fs-15">form here</div>
-	<div class="modal-footer justify-content-center border-0 py-3">
-		<button type="button" class="btn btn-outline-primary" (click)="modal.dismiss()">
+	<form class="modal-body pt-0 px-4 fs-15" [formGroup]="formGroup">
+		<hyr-form-input [input]="locationName" [form]="formGroup"></hyr-form-input>
+	</form>
+	<div class="modal-footer bg-white justify-content-center py-3">
+		<button type="button" class="btn btn-outline-primary fs-15" (click)="modal.dismiss()">
 			{{ 'others.cancel' | translate }}
 		</button>
-		<button type="button" ngbAutofocus class="btn btn-primary" (click)="modal.close()">
+		<button type="button" ngbAutofocus class="btn btn-primary fs-15" (click)="onSubmit()">
 			{{ 'others.ok' | translate }}
 		</button>
 	</div>
