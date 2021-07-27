@@ -40,18 +40,10 @@ export class ApplicationPageComponent implements OnInit {
 			this.applicationId = params.get('applicationId') || '';
 			if (this.applicationId) {
 				this.loadApplication();
-				if (this.isAdmin) {
-					this.getStages(this.applicationId);
-				}
 			}
 		});
 	}
 
-	getStages(jobId: string): void {
-		this.talentAcquisitionService.getStagesList(jobId, false).subscribe((data: Stage[]) => {
-			this.stages = data;
-		});
-	}
 	loadProfile(id: string): void {
 		this.talentAcquisitionService.getApplicantProfile(id).subscribe(data => {
 			this.profile = data as Profile;
@@ -67,8 +59,11 @@ export class ApplicationPageComponent implements OnInit {
 	}
 
 	loadJobPost(id: string): void {
-		this.talentAcquisitionService.getJobPostById(id).subscribe(data => {
+		this.talentAcquisitionService.getJobPostById(id).subscribe((data: JobPost) => {
 			this.jobPost = data;
+			if (this.isAdmin) {
+				this.stages = data.stages_clone;
+			}
 			this.getHiringMgrString();
 			this.getRecruiterString();
 		});
