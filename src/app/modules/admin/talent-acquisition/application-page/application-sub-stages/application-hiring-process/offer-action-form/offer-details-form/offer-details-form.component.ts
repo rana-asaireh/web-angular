@@ -183,7 +183,11 @@ export class OfferDetailsFormComponent implements OnInit {
 	calculateBenefits(event: any): void {
 		this.applicationDetailService.calculateBenefits(event.control.value, this.applicationId).subscribe(data => {
 			const benefits = data.benefits;
-			this.benefitsList = `<table class="benefits-container" cellpadding="0" cellspacing="0">
+			const totalBenefitsValue = data.sum;
+			this.noBenefits = !benefits.length;
+
+			if (!this.noBenefits) {
+				this.benefitsList = `<table class="benefits-container" cellpadding="0" cellspacing="0">
                                 <tr>
                                 <th class="salary-benefit table-header">${this.translateService.instant(
 									'settings.offer_settings.salary_benefits',
@@ -195,11 +199,9 @@ export class OfferDetailsFormComponent implements OnInit {
 									'settings.offer_settings.yearly',
 								)}</th>
                                 </tr>`;
-			const totalBenefitsValue = data.sum;
-			this.noBenefits = !!benefits.length;
 
-			benefits.forEach((benefit: any) => {
-				this.benefitsList += `<tr><td class="item salary-benefit">${benefit?.name}</td>
+				benefits.forEach((benefit: any) => {
+					this.benefitsList += `<tr><td class="item salary-benefit">${benefit?.name}</td>
                         <td class="salary-benefit"> ${
 							benefit.value
 								? parseFloat(benefit?.value).toFixed(2) +
@@ -224,28 +226,28 @@ export class OfferDetailsFormComponent implements OnInit {
                     </td>
                     </tr>`;
 
-				if (benefit.sub_benefits && benefit.sub_benefits.length) {
-					benefit.sub_benefits.forEach((info: any) => {
-						this.benefitsList += `<tr>
+					if (benefit.sub_benefits && benefit.sub_benefits.length) {
+						benefit.sub_benefits.forEach((info: any) => {
+							this.benefitsList += `<tr>
                         <td class="sub-salary-benefit">${info.name}</td>  <td class="sub-salary-benefit">${parseFloat(
-							info?.value,
-						).toFixed(2)} ${this.defaultCurrency} <span class="benefit-percentage">(${
-							info?.percentage
-						})</span></td>
+								info?.value,
+							).toFixed(2)} ${this.defaultCurrency} <span class="benefit-percentage">(${
+								info?.percentage
+							})</span></td>
                             <td class="sub-salary-benefit yearly-benefit">${parseFloat(
 								String(info?.value * 12),
 							).toFixed(2)} ${this.defaultCurrency} <span class="benefit-percentage">(${
-							info?.percentage
-						})</span></td>
+								info?.percentage
+							})</span></td>
                         </tr>
                         `;
-					});
-				}
-			});
+						});
+					}
+				});
 
-			if (totalBenefitsValue) {
-				this.benefitsList += `<tr>
-                <td class="salary-benefit"> ${this.translateService.instant(
+				if (totalBenefitsValue) {
+					this.benefitsList += `<tr>
+                <td class="salary-benefit total-benefit"> ${this.translateService.instant(
 					'settings.offer_settings.salary_to_be_offered',
 				)}</td>
                 <td class="salary-benefit total-benefit">${
@@ -255,10 +257,11 @@ export class OfferDetailsFormComponent implements OnInit {
 					parseFloat(String(totalBenefitsValue * 12)).toFixed(2) + ' ' + this.defaultCurrency
 				}</td>
                 </tr>`;
-			}
+				}
 
-			this.benefitsList += `</tbody>
+				this.benefitsList += `</tbody>
                 </table>`;
+			}
 
 			this.formGroup.controls.benefitsInput.patchValue(this.benefitsList);
 			setTimeout(() => {
