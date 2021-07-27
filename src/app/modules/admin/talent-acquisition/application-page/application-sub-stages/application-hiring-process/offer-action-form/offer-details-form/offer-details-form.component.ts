@@ -447,7 +447,7 @@ export class OfferDetailsFormComponent implements OnInit {
                         <style>
                         body {
                             font-family: 'Helvetica Neue', 'Helvetica', Helvetica, Arial, sans-serif;
-                            margin: 10px;
+                            margin: 5px;
                         }
                         p {
                         text-align: left;
@@ -504,8 +504,7 @@ export class OfferDetailsFormComponent implements OnInit {
                             float: left;
                           }
                           .offer-container {
-                              margin-top: 20px;
-                              padding:40px;
+                              padding:5px;
                               figure {
                                 margin: auto;
                               }
