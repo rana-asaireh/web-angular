@@ -10,6 +10,13 @@
 			<hyr-logo></hyr-logo>
 		</div>
 
+		<div>
+			<ul>
+				<li (click)="switchLanguage('en')">en</li>
+				<li (click)="switchLanguage('ar')">ar</li>
+			</ul>
+		</div>
+
 		<hyr-user-card *ngIf="isAuthenticated"></hyr-user-card>
 	</div>
 	<div

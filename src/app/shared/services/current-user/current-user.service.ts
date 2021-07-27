@@ -12,13 +12,10 @@ export class CurrentUserService {
 	private userData = new BehaviorSubject<any>({});
 	userData$ = this.userData.asObservable();
 	permissions = [];
-	private currentLanguage = new BehaviorSubject<any>('en');
+	private currentLanguage = new BehaviorSubject<any>('ar');
 	currentLanguage$ = this.currentLanguage.asObservable();
 
-	constructor(private localStorageService: LocalStorageService, private router: Router) {
-		// set styles link tag id
-		document.querySelector('[href="styles.css"]')?.setAttribute('id', 'global-styles');
-	}
+	constructor(private localStorageService: LocalStorageService, private router: Router) {}
 
 	isCurrentUserLoggedIn(): boolean {
 		return !!this.getUserData();
@@ -27,10 +24,43 @@ export class CurrentUserService {
 	switchLanguage(lang: string): void {
 		this.currentLanguage.next(lang);
 		this.localStorageService.setLocalStorageItem('language', lang);
-		if (lang === 'ar') {
-			document.getElementById('global-styles')?.setAttribute('href', 'styles.rtl.css');
+
+		if (this.getCurrentLanguage() === 'ar') {
+			document.querySelector('html')?.setAttribute('dir', 'rtl');
+			// add rtl
+			document.querySelectorAll("link[rel='stylesheet']").forEach(link => {
+				const styleHref = link.getAttribute('href');
+				const styleHrefWithoutExtension = styleHref?.substring(0, styleHref?.indexOf('.css'));
+				const element = document.createElement('link');
+				element.setAttribute('rel', 'stylesheet');
+				element.setAttribute('href', styleHrefWithoutExtension + '-rtl.css');
+				element.classList.add('rtl');
+				document.head.appendChild(element);
+			});
+			/* const observer = new MutationObserver((mutations, observer) => {
+				mutations.forEach(mutation => {
+					for (var i = 0; i < mutation.addedNodes.length; i++) {
+						if (mutation.addedNodes[i].nodeName === 'style') {
+							observer.disconnect();
+							this.convertStylesToRTL(mutation.addedNodes[i]);
+							observer.observe(document.head, {
+								childList: true,
+							});
+						}
+					}
+				});
+			});
+			observer.observe(document.head, {
+				childList: true,
+			}); */
 		} else {
-			document.getElementById('global-styles')?.setAttribute('href', 'styles.css');
+			document.querySelector('html')?.setAttribute('dir', 'ltr');
+			document.querySelectorAll("link[rel='stylesheet']").forEach(link => {
+				const styleHref = link.getAttribute('href');
+				if (styleHref?.includes('rtl')) {
+					document.removeChild(link);
+				}
+			});
 		}
 	}
 	getCurrentLanguage(): string | null {
@@ -181,5 +211,21 @@ export class CurrentUserService {
 				return 'agency';
 		}
 		return '';
+	}
+
+	convertStylesToRTL(node: Node): void {
+		const processedCSS = (window as any).rtlcss.process((node as any).innerHTML);
+		const element = document.createElement('style');
+		element.classList.add('rtl');
+		element.innerHTML = processedCSS;
+		document.getElementsByTagName('head')[0].appendChild(element);
+	}
+	addRTLStyleFile(): void {
+		const element = document.createElement('link');
+		element.setAttribute('rel', 'stylesheet');
+		element.setAttribute('type', 'text/css');
+		// here we need to search for the current style
+		element.setAttribute('href', '');
+		document.getElementsByTagName('head')[0].appendChild(element);
 	}
 }

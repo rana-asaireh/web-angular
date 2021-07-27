@@ -32,7 +32,7 @@
 							"node_modules/intl-tel-input/build/css/intlTelInput.css",
 							"src/styles-rtl.scss"
 						],
-						"scripts": ["node_modules/intl-tel-input/build/js/utils.js"]
+						"scripts": ["node_modules/intl-tel-input/build/js/utils.js", "rtlcss-bundle.js"]
 					},
 					"configurations": {
 						"production": {
