@@ -1,0 +1,39 @@
+<div class="bg-white h-100 d-flex flex-column">
+	<div class="page-head">
+		<h2 class="fs-20 text-capitalize mb-2 mb-md-0">
+			{{ 'settings.dropdown_values.locations' | translate }}
+		</h2>
+		<div class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center">
+			<hyr-search-bar class="mr-1" (formSubmitted)="submitSearch($event)" filter="active"></hyr-search-bar>
+			<hyr-button
+				classes="btn-primary text-capitalize rounded px-4 my-1"
+				label="settings.admin.users.create_new"
+				routerLink="./create"
+			>
+			</hyr-button>
+		</div>
+	</div>
+	<div class="row p-4">
+		<hyr-list-card
+			class="col-12 col-md-6 col-lg-4"
+			*ngFor="let location of locationsList"
+			[label]="location.title"
+			[id]="location._id"
+			[deleted]="false"
+			(delete)="deleteLocation()"
+			(edit)="onEdit()"
+			[canDelete]="true"
+			[canEdit]="true"
+		></hyr-list-card>
+	</div>
+	<hyr-no-results-found [noResultsFound]="!locationsList.length"></hyr-no-results-found>
+	<!-- <hyr-pagination
+		*ngIf="templates?.docs && templates?.totalDocs"
+		class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
+		(valueChange)="changePage($event)"
+		[page]="pagination.page"
+		[collectionSize]="pagination.collectionSize"
+		[pageSize]="pagination.pageSize"
+		[maxSize]="5"
+	></hyr-pagination> -->
+</div>

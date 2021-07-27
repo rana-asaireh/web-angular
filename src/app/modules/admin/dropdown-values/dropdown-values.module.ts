@@ -25,6 +25,8 @@ import { ListComponent } from './list/list.component';
 import { DepartmentsComponent } from './departments/departments.component';
 import { JobTypesComponent } from './job-types/job-types.component';
 import { DropdownValuesRoutingModule } from './dropdown-values-routing.module';
+import { LocationsComponent } from './locations/locations.component';
+import { LocationFormComponent } from './locations/location-form/location-form.component';
 
 @NgModule({
 	declarations: [
@@ -48,6 +50,8 @@ import { DropdownValuesRoutingModule } from './dropdown-values-routing.module';
 		ListComponent,
 		DepartmentsComponent,
 		JobTypesComponent,
+		LocationsComponent,
+		LocationFormComponent,
 	],
 	imports: [CommonModule, RouterModule, SharedModule, DndModule, ReactiveFormsModule, DropdownValuesRoutingModule],
 })

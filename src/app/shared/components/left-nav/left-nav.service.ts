@@ -202,6 +202,11 @@ export class LeftNavService {
 										link: '/admin/dropdown-values/job-seeker/languages',
 										hasPermission: true,
 									},
+									{
+										title: 'Locations',
+										link: '/admin/dropdown-values/job-seeker/locations',
+										hasPermission: true, // may need to change this
+									},
 								],
 							},
 							{
