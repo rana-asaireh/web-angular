@@ -1,6 +1,5 @@
 <div *ngIf="apiLoaded | async">
-	<hyr-form-input [input]="locationName" [form]="formGroup"></hyr-form-input>
-	<input #searchField type="text" />
+	<hyr-form-input [input]="mapSearchFieldInput" [form]="formGroup"></hyr-form-input>
 	<google-map [width]="width" [height]="height" [options]="options" (mapClick)="addMarker($event)">
 		<map-marker
 			*ngFor="let markerPosition of markerPositions"
