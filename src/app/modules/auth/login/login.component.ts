@@ -5,6 +5,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ReCaptchaService } from 'angular-recaptcha3';
 
 @Component({
 	selector: 'hyr-login',
@@ -23,6 +24,7 @@ export class LoginComponent implements OnInit {
 		private toastService: ToastService,
 		private translateService: TranslateService,
 		private currentUserService: CurrentUserService,
+		private recaptchaService: ReCaptchaService,
 	) {}
 
 	ngOnInit(): void {
@@ -48,7 +50,10 @@ export class LoginComponent implements OnInit {
 	submitLogin = (loginData: any) => {
 		this.isLoading = true;
 		this.errorMsg = '';
-
+		this.recaptchaService.execute({ action: 'login' }).then(token => {
+			// Backend verification method
+			console.log(token);
+		});
 		this.authService.login(loginData).subscribe(
 			() => {
 				this.isLoading = false;

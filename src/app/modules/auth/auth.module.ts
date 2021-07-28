@@ -13,6 +13,8 @@ import { ResetPasswordFormComponent } from './reset-password/reset-password-form
 import { JobseekerSignupComponent } from './jobseeker-signup/jobseeker-signup.component';
 import { SignupFormComponent } from './jobseeker-signup/signup-form/signup-form.component';
 import { JobsModule } from '../job-seeker/jobs/jobs.module';
+import { ReCaptchaModule } from 'angular-recaptcha3';
+import { environment } from 'src/environments/environment';
 
 @NgModule({
 	declarations: [
@@ -25,7 +27,18 @@ import { JobsModule } from '../job-seeker/jobs/jobs.module';
 		JobseekerSignupComponent,
 		SignupFormComponent,
 	],
-	imports: [CommonModule, AuthRoutingModule, SharedModule, ReactiveFormsModule, JobsModule],
+	imports: [
+		CommonModule,
+		AuthRoutingModule,
+		SharedModule,
+		ReactiveFormsModule,
+		JobsModule,
+		ReCaptchaModule.forRoot({
+			invisible: {
+				sitekey: environment.siteKey,
+			},
+		}),
+	],
 	providers: [AuthService],
 })
 export class AuthModule {}
