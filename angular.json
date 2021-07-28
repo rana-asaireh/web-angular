@@ -27,11 +27,7 @@
 						"tsConfig": "tsconfig.app.json",
 						"aot": true,
 						"assets": ["src/favicon.ico", "src/assets"],
-						"styles": [
-							"src/styles.scss",
-							"node_modules/intl-tel-input/build/css/intlTelInput.css",
-							"src/styles-rtl.scss"
-						],
+						"styles": ["src/styles.scss", "node_modules/intl-tel-input/build/css/intlTelInput.css"],
 						"scripts": ["node_modules/intl-tel-input/build/js/utils.js", "rtlcss-bundle.js"]
 					},
 					"configurations": {

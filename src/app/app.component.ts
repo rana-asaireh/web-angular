@@ -6,13 +6,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 	styleUrls: ['./app.component.scss'],
 })
 export class AppComponent implements OnInit {
-	constructor(public currentUserService: CurrentUserService) {
-		if (location.hostname.includes('localhost')) {
-			(window as any).environment = {
-				apiPath: 'http://localhost:8001/api',
-			};
-		}
-	}
+	constructor(public currentUserService: CurrentUserService) {}
 	ngOnInit(): void {
 		this.currentUserService.switchLanguage(this.currentUserService.getCurrentLanguage() || '');
 	}
