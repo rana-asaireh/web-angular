@@ -1,30 +1,35 @@
-import { Injectable } from '@angular/core';
+import { Injectable, Injector } from '@angular/core';
 import { Router } from '@angular/router';
 import { BehaviorSubject } from 'rxjs';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants';
 import { UserData } from '../../models/user.model';
 import { LocalStorageService } from '../local-storage/local-storage.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class CurrentUserService {
+	translationService: TranslateService | null = null;
 	private userData = new BehaviorSubject<any>({});
 	userData$ = this.userData.asObservable();
 	permissions = [];
+	// TODO: unify default language between here and translation service app module
 	private currentLanguage = new BehaviorSubject<any>('ar');
 	currentLanguage$ = this.currentLanguage.asObservable();
 
-	constructor(private localStorageService: LocalStorageService, private router: Router) {}
+	constructor(private localStorageService: LocalStorageService, private router: Router, private injector: Injector) {}
 
 	isCurrentUserLoggedIn(): boolean {
 		return !!this.getUserData();
 	}
-
+	// TODO: we should receive language object not just string
 	switchLanguage(lang: string): void {
 		this.currentLanguage.next(lang);
 		this.localStorageService.setLocalStorageItem('language', lang);
-
+		this.translationService = this.injector.get(TranslateService);
+		this.translationService?.use(lang);
+		// TODO: we need check direction property in language object not the language itself
 		if (this.getCurrentLanguage() === 'ar') {
 			document.querySelector('html')?.setAttribute('dir', 'rtl');
 			// add rtl
@@ -33,37 +38,40 @@ export class CurrentUserService {
 				const styleHrefWithoutExtension = styleHref?.substring(0, styleHref?.indexOf('.css'));
 				const element = document.createElement('link');
 				element.setAttribute('rel', 'stylesheet');
-				element.setAttribute('href', styleHrefWithoutExtension + '-rtl.css');
+				element.setAttribute('href', styleHrefWithoutExtension + '.rtl.css');
 				element.classList.add('rtl');
 				document.head.appendChild(element);
 			});
-			/* const observer = new MutationObserver((mutations, observer) => {
+
+			const observer = new MutationObserver(mutations => {
 				mutations.forEach(mutation => {
-					for (var i = 0; i < mutation.addedNodes.length; i++) {
-						if (mutation.addedNodes[i].nodeName === 'style') {
+					mutation.addedNodes.forEach(node => {
+						if (node.nodeName.toLowerCase() === 'style') {
 							observer.disconnect();
-							this.convertStylesToRTL(mutation.addedNodes[i]);
+							this.convertStylesToRTL(node);
 							observer.observe(document.head, {
 								childList: true,
 							});
 						}
-					}
+					});
 				});
 			});
 			observer.observe(document.head, {
 				childList: true,
-			}); */
+			});
 		} else {
+			// remove rtl
 			document.querySelector('html')?.setAttribute('dir', 'ltr');
-			document.querySelectorAll("link[rel='stylesheet']").forEach(link => {
-				const styleHref = link.getAttribute('href');
-				if (styleHref?.includes('rtl')) {
-					document.removeChild(link);
+			document.querySelectorAll("link[rel='stylesheet'], style.rtl").forEach(node => {
+				const styleHref = node.getAttribute('href');
+				if ((styleHref && styleHref?.includes('rtl')) || node.classList.contains('rtl')) {
+					node.parentNode?.removeChild(node);
 				}
 			});
 		}
 	}
 	getCurrentLanguage(): string | null {
+		// TODO: read from user data then from local storage
 		return this.localStorageService.getLocalStorageItem('language');
 	}
 	getUserPermissions(): string[] {
