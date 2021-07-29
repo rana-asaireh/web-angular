@@ -69,9 +69,10 @@
 								>
 									{{ level.name }}
 									<span
-										class="mx-1"
 										*ngIf="jobPostSubmitService.getLevelSelectedUnitHiringManagers(form, level)"
-										><span class="mx-1">:</span>
+										class="text-black"
+									>
+										<span class="mx-1">:</span>
 										{{ jobPostSubmitService.getLevelSelectedUnitHiringManagers(form, level) }}
 									</span>
 								</label>
@@ -103,7 +104,10 @@
 							>
 								{{ level.name }}
 
-								<span *ngIf="jobPostSubmitService.getLevelSelectedUnitApproves(form, level)">
+								<span
+									*ngIf="jobPostSubmitService.getLevelSelectedUnitApproves(form, level)"
+									class="text-black"
+								>
 									<span class="mx-1">:</span>
 									{{ jobPostSubmitService.getLevelSelectedUnitApproves(form, level) }}
 								</span>
