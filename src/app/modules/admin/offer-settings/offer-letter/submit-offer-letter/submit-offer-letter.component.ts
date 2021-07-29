@@ -71,9 +71,7 @@ export class SubmitOfferLetterComponent implements OnInit {
 							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
-
 					this.isLoading = false;
-
 					// redirect to list after success
 					setTimeout(() => {
 						this.router.navigate(['/admin/offer-settings/offer-letter']);
@@ -94,7 +92,6 @@ export class SubmitOfferLetterComponent implements OnInit {
 						},
 					);
 					this.isLoading = false;
-
 					// redirect to list after success
 					setTimeout(() => {
 						this.router.navigate(['/admin/offer-settings/offer-letter']);
