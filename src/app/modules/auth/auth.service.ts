@@ -18,13 +18,14 @@ export class AuthService {
 	 * Submit login request to get user data
 	 * @return Observable
 	 */
-	login(loginData: any): Observable<any> {
+	login(loginData: any, token: string): Observable<any> {
 		return this.http
 			.post(
 				apiPaths.auth.login,
 				{
 					email: loginData.email,
 					password: loginData.password,
+					token,
 				},
 				this.httpOptions,
 			)

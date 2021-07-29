@@ -28,6 +28,6 @@ import { environment } from 'src/environments/environment';
 		SignupFormComponent,
 	],
 	imports: [CommonModule, AuthRoutingModule, SharedModule, ReactiveFormsModule, JobsModule, RecaptchaV3Module],
-	providers: [AuthService, { provide: RECAPTCHA_V3_SITE_KEY, useValue: environment.siteKey }],
+	providers: [AuthService, { provide: RECAPTCHA_V3_SITE_KEY, useValue: environment.recaptchaSiteKey }],
 })
 export class AuthModule {}
