@@ -17,6 +17,7 @@ export class CurrentUserService {
 	// TODO: unify default language between here and translation service app module
 	private currentLanguage = new BehaviorSubject<any>('ar');
 	currentLanguage$ = this.currentLanguage.asObservable();
+	headObserver: MutationObserver | null = null;
 
 	constructor(private localStorageService: LocalStorageService, private router: Router, private injector: Injector) {}
 
@@ -31,9 +32,17 @@ export class CurrentUserService {
 		this.translationService?.use(lang);
 		// TODO: we need check direction property in language object not the language itself
 		if (this.getCurrentLanguage() === 'ar') {
-			document.querySelector('html')?.setAttribute('dir', 'rtl');
+			this.addRTL();
+		} else {
+			this.removeRTL();
+		}
+	}
+
+	addRTL(): void {
+		document.querySelector('html')?.setAttribute('dir', 'rtl');
+		if (!document.querySelectorAll("link[rel='stylesheet'].rtl, style.rtl").length) {
 			// add rtl
-			document.querySelectorAll("link[rel='stylesheet']").forEach(link => {
+			document.querySelectorAll("link[rel='stylesheet']:not(.rtl)").forEach(link => {
 				const styleHref = link.getAttribute('href');
 				const styleHrefWithoutExtension = styleHref?.substring(0, styleHref?.indexOf('.css'));
 				const element = document.createElement('link');
@@ -43,33 +52,42 @@ export class CurrentUserService {
 				document.head.appendChild(element);
 			});
 
-			const observer = new MutationObserver(mutations => {
+			document.querySelectorAll('style:not(.rtl)').forEach(node => {
+				this.convertStylesToRTL(node);
+			});
+
+			this.headObserver?.disconnect();
+			this.headObserver = new MutationObserver(mutations => {
 				mutations.forEach(mutation => {
 					mutation.addedNodes.forEach(node => {
-						if (node.nodeName.toLowerCase() === 'style') {
-							observer.disconnect();
+						if (node.nodeName.toLowerCase() === 'style' && !(node as any).classList?.contains('rtl')) {
+							this.headObserver?.disconnect();
 							this.convertStylesToRTL(node);
-							observer.observe(document.head, {
+							this.headObserver?.observe(document.head, {
 								childList: true,
 							});
 						}
 					});
 				});
 			});
-			observer.observe(document.head, {
+			this.headObserver.observe(document.head, {
 				childList: true,
-			});
-		} else {
-			// remove rtl
-			document.querySelector('html')?.setAttribute('dir', 'ltr');
-			document.querySelectorAll("link[rel='stylesheet'], style.rtl").forEach(node => {
-				const styleHref = node.getAttribute('href');
-				if ((styleHref && styleHref?.includes('rtl')) || node.classList.contains('rtl')) {
-					node.parentNode?.removeChild(node);
-				}
 			});
 		}
 	}
+
+	removeRTL(): void {
+		// remove rtl
+		this.headObserver?.disconnect();
+		document.querySelector('html')?.setAttribute('dir', 'ltr');
+		document.querySelectorAll("link[rel='stylesheet'].rtl, style.rtl").forEach(node => {
+			const styleHref = node.getAttribute('href');
+			if ((styleHref && styleHref?.includes('rtl')) || node.classList.contains('rtl')) {
+				node.parentNode?.removeChild(node);
+			}
+		});
+	}
+
 	getCurrentLanguage(): string | null {
 		// TODO: read from user data then from local storage
 		return this.localStorageService.getLocalStorageItem('language');

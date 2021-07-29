@@ -1,7 +1,7 @@
 <div class="d-flex align-items-center">
-	<div class="d-flex flex-column mr-2 relative">
+	<div class="d-flex flex-column mr-2 position-relative">
 		<ul
-			class="list-container position-fixed list-unstyled"
+			class="list-container list-unstyled"
 			*ngIf="user"
 			(mouseleave)="isMenuActive = false"
 			(mouseenter)="isMenuActive = true"
@@ -9,7 +9,7 @@
 			<li class="w-100">
 				<a class="menu">
 					<div
-						class="d-flex justify-content-end menu-title pt-0 pt-md-2 align-items-center"
+						class="d-flex justify-content-end menu-title pt-0 pt-md-2 align-items-center mt-2 p-2"
 						[ngClass]="isMenuActive ? 'light-shadow' : ''"
 					>
 						<div class="mr-2 mt-2 font-weight-bold d-none d-md-block">
@@ -33,7 +33,10 @@
 							></span>
 						</div>
 					</div>
-					<ul [ngClass]="isMenuActive ? 'menu-dropdown light-shadow bg-white pt-2 pb-1 px-4' : 'd-none'">
+					<ul
+						class="position-absolute w-100"
+						[ngClass]="isMenuActive ? 'menu-dropdown light-shadow bg-white pt-2 pb-1 px-4' : 'd-none'"
+					>
 						<li
 							class="my-2 border-bottom font-weight-bold d-flex flex-row align-items-center"
 							*ngIf="
