@@ -21,7 +21,7 @@
 					(decrement)="removeLastApplicant()"
 				></hyr-form-input>
 				<div formArrayName="applicants_names">
-					<div *ngFor="let input of applicantsNamesInputs; let i = index" class="mt-2">
+					<div *ngFor="let input of applicantsNamesInputs" class="mt-2">
 						<hyr-form-input
 							[input]="input"
 							[form]="applicantNamesFormGroup"
