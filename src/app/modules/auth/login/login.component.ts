@@ -82,8 +82,6 @@ export class LoginComponent implements OnInit, OnDestroy {
 			this.recaptchaTokenSubscription.unsubscribe();
 		}
 		this.recaptchaTokenSubscription = this.recaptchaV3Service.execute('login').subscribe(token => {
-			// TODO: send token to BE for verification
-			console.log(token);
 			this.submitLogin(loginData, token);
 		});
 	};
