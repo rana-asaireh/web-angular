@@ -51,31 +51,31 @@ export class LoginComponent implements OnInit {
 		this.isLoading = true;
 		this.errorMsg = '';
 		this.recaptchaService.execute({ action: 'login' }).then(token => {
-			// Backend verification method
+			// TODO: send token to BE for verification
 			console.log(token);
-		});
-		this.authService.login(loginData).subscribe(
-			() => {
-				this.isLoading = false;
-				if (this.returnUrl) {
-					this.router.navigate([this.returnUrl]).then(
-						success => {
-							if (!success) {
+			this.authService.login(loginData).subscribe(
+				() => {
+					this.isLoading = false;
+					if (this.returnUrl) {
+						this.router.navigate([this.returnUrl]).then(
+							success => {
+								if (!success) {
+									this.router.navigate([this.currentUserService.getUserDefaultPage()]);
+								}
+							},
+							() => {
 								this.router.navigate([this.currentUserService.getUserDefaultPage()]);
-							}
-						},
-						() => {
-							this.router.navigate([this.currentUserService.getUserDefaultPage()]);
-						},
-					);
-				} else {
-					this.router.navigate([this.currentUserService.getUserDefaultPage()]);
-				}
-			},
-			error => {
-				this.isLoading = false;
-				this.errorMsg = error?.error?.message;
-			},
-		);
+							},
+						);
+					} else {
+						this.router.navigate([this.currentUserService.getUserDefaultPage()]);
+					}
+				},
+				error => {
+					this.isLoading = false;
+					this.errorMsg = error?.error?.message;
+				},
+			);
+		});
 	};
 }
