@@ -721,7 +721,7 @@
 		"facebook_url_placeholder": "https://facebook.com/",
 		"twitter_url_placeholder": "https://twitter.com/",
 		"skype_placeholder": "skype id",
-		"default": "set default",
+		"default": "Show as Current Company in My Profile",
 		"certificates": "Certificates",
 		"education": "Education",
 		"profile_grade": "Grade: {{grade}} out of {{grading_system}}",
