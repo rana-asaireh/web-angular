@@ -42,7 +42,6 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 	ngOnChanges(): void {
 		this.getVariables();
 		this.formGroup.addControl('name', this.inputsGenerator.generateFormControl(this.name));
-
 		// fill data in update case
 		if (this.offerLetterItemDetails.name) {
 			this.formGroup.controls.name.patchValue(this.offerLetterItemDetails.name);
