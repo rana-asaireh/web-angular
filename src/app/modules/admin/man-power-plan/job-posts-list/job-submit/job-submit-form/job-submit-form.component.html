@@ -71,8 +71,8 @@
 								</label>
 								<label
 									class="badge-pill badge-primary text-primary fs-13 mr-2 primary-border text-capitalize bg-body"
-									*ngIf="getLevelSelectedUnitHiringManagers(level)"
-									>{{ getLevelSelectedUnitHiringManagers(level) }}</label
+									*ngIf="jobPostSubmitService.getLevelSelectedUnitHiringManagers(form, level)"
+									>{{ jobPostSubmitService.getLevelSelectedUnitHiringManagers(form, level) }}</label
 								>
 							</div>
 						</div>
@@ -104,8 +104,8 @@
 							</label>
 							<label
 								class="badge-pill badge-primary text-primary fs-13 mr-2 primary-border text-capitalize bg-body"
-								*ngIf="getLevelSelectedUnitApproves(level)"
-								>{{ getLevelSelectedUnitApproves(level) }}</label
+								*ngIf="jobPostSubmitService.getLevelSelectedUnitApproves(form, level)"
+								>{{ jobPostSubmitService.getLevelSelectedUnitApproves(form, level) }}</label
 							>
 						</div>
 					</div>

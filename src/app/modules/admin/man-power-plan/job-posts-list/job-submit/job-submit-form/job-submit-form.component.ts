@@ -1186,42 +1186,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 	}
 
-	getLevelSelectedUint(level: Level): any {
-		return this.form
-			.get('orgStructureLevels')
-			?.get(this.jobPostSubmitService.getLevelControlName('orgStructureLevels', level))?.value;
-	}
-
-	getLevelSelectedUnitHiringManagers(level: Level): string {
-		const selectedUnitId = this.getLevelSelectedUint(level);
-		if (selectedUnitId) {
-			const unit = (level.units as Array<Unit>).find(u => {
-				return u._id === selectedUnitId;
-			});
-			return ((unit?.hiring_managers as Array<User>) || [])
-				.map(approver => {
-					return this.fullNamePipe.transform(approver);
-				})
-				.join(',');
-		}
-		return '';
-	}
-
-	getLevelSelectedUnitApproves(level: Level): string {
-		const selectedUnitId = this.getLevelSelectedUint(level);
-		if (selectedUnitId) {
-			const unit = (level.units as Array<Unit>).find(u => {
-				return u._id === selectedUnitId;
-			});
-			return ((unit?.approvers as Array<User>) || [])
-				.map(approver => {
-					return this.fullNamePipe.transform(approver);
-				})
-				.join(',');
-		}
-		return '';
-	}
-
 	get salaryScaleLevelsFormGroup(): FormGroup {
 		return this.form.get('salaryScaleLevels') as FormGroup;
 	}
