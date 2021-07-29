@@ -1,21 +1,23 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { AuthService } from '../auth.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { ReCaptchaService } from 'angular-recaptcha3';
+import { ReCaptchaV3Service } from 'ng-recaptcha';
+import { Subscription } from 'rxjs';
 
 @Component({
 	selector: 'hyr-login',
 	templateUrl: './login.component.html',
 	styleUrls: ['./login.component.scss'],
 })
-export class LoginComponent implements OnInit {
+export class LoginComponent implements OnInit, OnDestroy {
 	isLoading = false;
 	errorMsg = '';
 	returnUrl = '';
+	recaptchaTokenSubscription!: Subscription;
 
 	constructor(
 		private authService: AuthService,
@@ -24,7 +26,7 @@ export class LoginComponent implements OnInit {
 		private toastService: ToastService,
 		private translateService: TranslateService,
 		private currentUserService: CurrentUserService,
-		private recaptchaService: ReCaptchaService,
+		private recaptchaV3Service: ReCaptchaV3Service,
 	) {}
 
 	ngOnInit(): void {
@@ -50,32 +52,45 @@ export class LoginComponent implements OnInit {
 	submitLogin = (loginData: any) => {
 		this.isLoading = true;
 		this.errorMsg = '';
-		this.recaptchaService.execute({ action: 'login' }).then(token => {
+		this.authService.login(loginData).subscribe(
+			() => {
+				this.isLoading = false;
+				if (this.returnUrl) {
+					this.router.navigate([this.returnUrl]).then(
+						success => {
+							if (!success) {
+								this.router.navigate([this.currentUserService.getUserDefaultPage()]);
+							}
+						},
+						() => {
+							this.router.navigate([this.currentUserService.getUserDefaultPage()]);
+						},
+					);
+				} else {
+					this.router.navigate([this.currentUserService.getUserDefaultPage()]);
+				}
+			},
+			error => {
+				this.isLoading = false;
+				this.errorMsg = error?.error?.message;
+			},
+		);
+	};
+
+	loginFormSubmitted = (loginData: any) => {
+		if (this.recaptchaTokenSubscription) {
+			this.recaptchaTokenSubscription.unsubscribe();
+		}
+		this.recaptchaTokenSubscription = this.recaptchaV3Service.execute('login').subscribe(token => {
 			// TODO: send token to BE for verification
 			console.log(token);
-			this.authService.login(loginData).subscribe(
-				() => {
-					this.isLoading = false;
-					if (this.returnUrl) {
-						this.router.navigate([this.returnUrl]).then(
-							success => {
-								if (!success) {
-									this.router.navigate([this.currentUserService.getUserDefaultPage()]);
-								}
-							},
-							() => {
-								this.router.navigate([this.currentUserService.getUserDefaultPage()]);
-							},
-						);
-					} else {
-						this.router.navigate([this.currentUserService.getUserDefaultPage()]);
-					}
-				},
-				error => {
-					this.isLoading = false;
-					this.errorMsg = error?.error?.message;
-				},
-			);
+			this.submitLogin(loginData);
 		});
 	};
+
+	ngOnDestroy(): void {
+		if (this.recaptchaTokenSubscription) {
+			this.recaptchaTokenSubscription.unsubscribe();
+		}
+	}
 }
