@@ -15,6 +15,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { formatDate } from '@angular/common';
 import { ShareToAgencyModalComponent } from '../../../../../agency/share-to-agency-modal/share-to-agency-modal.component';
 import { AgencyService } from '../../../../../agency/services/agency.service';
+import { CopyJobPostService } from '../../job-actions/copy-job-post-modal/copy-job-post.service';
 
 @Component({
 	selector: 'hyr-info-section',
@@ -47,6 +48,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		private translate: TranslateService,
 		private inputsGenerator: InputsGeneratorService,
 		private agencyService: AgencyService,
+		private copyJobPostService: CopyJobPostService,
 	) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -137,6 +139,8 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 			this.openReasonForRejectionModal();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.RE_OPEN_JOB) {
 			this.openExpiryDateModal(action);
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST) {
+			this.copyJobPostService.copyJobPostAction(this.jobPost._id);
 		} else {
 			this.openConfirmation(action);
 		}

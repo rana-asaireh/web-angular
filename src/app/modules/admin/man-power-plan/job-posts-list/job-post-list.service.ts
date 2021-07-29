@@ -73,6 +73,13 @@ export class JobPostListService {
 			roles: [FIXED_ROLES.recruiter.key],
 			confirmationLabel: 'man_power_plan.publish_job_post_confirmation',
 		},
+		{
+			key: JOB_POST_ITEM_ACTIONS.COPY_JOB_POST,
+			label: 'man_power_plan.copy_job',
+			roles: [FIXED_ROLES.recruiter.key],
+			confirmationLabel: 'man_power_plan.copy_job',
+			icon: 'content_copy',
+		},
 	];
 
 	receivedJobActionsArr = [
@@ -230,7 +237,8 @@ export class JobPostListService {
 					action.key === 'cancel_job' ||
 					action.key === 'put_on_hold' ||
 					action.key === 'details' ||
-					action.key === 'share_to_agency'
+					action.key === 'share_to_agency' ||
+					action.key === 'copy_job_post'
 				);
 			});
 		} else if (status === 'Published - Expired') {

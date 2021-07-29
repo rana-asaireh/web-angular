@@ -1087,7 +1087,12 @@
 		"add_new_job": "Add New Job",
 		"edit_job": "Edit Job",
 		"country_of_residence": "Country Of Residence",
-		"jobs": "Jobs"
+		"jobs": "Jobs",
+        "copy_job": "Copy job post",
+        "new_vacancy": "New vacancy",
+        "replacement": "Replacement",
+        "applicants_names": "Applicants names",
+        "copy_job_success": "job post copied successfully"
 	},
 	"talent_acquisition": {
 		"location": "Location",
