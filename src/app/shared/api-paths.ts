@@ -139,6 +139,12 @@ export const apiPaths = {
 				update: environment.apiPath + '/departments/{id}?type={type}',
 				delete: environment.apiPath + '/departments/{id}?type={type}',
 			},
+			locations: {
+				list: environment.apiPath + '/locations',
+				create: environment.apiPath + '/locations',
+				update: environment.apiPath + '/locations/{id}',
+				delete: environment.apiPath + '/locations/{id}',
+			},
 		},
 		jobTemplates: {
 			get: `${environment.apiPath}/job-templates/`,

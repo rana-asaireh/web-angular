@@ -205,7 +205,7 @@ export class LeftNavService {
 									{
 										title: 'Locations',
 										link: '/admin/dropdown-values/job-seeker/locations',
-										hasPermission: true, // may need to change this
+										hasPermission: true,
 									},
 								],
 							},
