@@ -28,7 +28,7 @@ export class CopyJobPostService {
 					delay: TOAST_DEFAULT_DELAY,
 				});
 			});
-		});
+		}, () => {});
 	}
 
 	copyJobPost(id = '', params = {}): Observable<any> {

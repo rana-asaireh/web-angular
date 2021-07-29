@@ -21,9 +21,9 @@
 					(decrement)="removeLastApplicant()"
 				></hyr-form-input>
 				<div formArrayName="applicants_names">
-					<div *ngFor="let alias of applicantNamesField.controls; let i = index" class="mt-2">
+					<div *ngFor="let input of applicantsNamesInputs; let i = index" class="mt-2">
 						<hyr-form-input
-							[input]="applicantsNamesInputs[i]"
+							[input]="input"
 							[form]="applicantNamesFormGroup"
 						></hyr-form-input>
 					</div>
@@ -43,7 +43,6 @@
 		type="button"
 		classes="btn-primary"
 		label="others.ok"
-		[disabled]="formGroup.invalid"
-		(clicked)="activeModal.close(formGroup.value)"
+		(clicked)="submitModal()"
 	></hyr-button>
 </div>

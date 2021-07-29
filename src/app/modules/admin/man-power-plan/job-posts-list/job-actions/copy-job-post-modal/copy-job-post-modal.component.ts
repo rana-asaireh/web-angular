@@ -58,7 +58,7 @@ export class CopyJobPostModalComponent implements OnInit {
 		},
 	});
 
-	applicantsNamesInputs: any[] = [];
+	applicantsNamesInputs: InputBase[] = [];
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -106,5 +106,12 @@ export class CopyJobPostModalComponent implements OnInit {
 		this.applicantNamesField.removeAt(this.applicantNamesField.length - 1);
 		this.formGroup.get('number_of_vacancies')?.patchValue(this.applicantNamesField.length);
 		this.applicantsNamesInputs.pop();
+	}
+
+	submitModal(): void {
+		this.formGroup.markAllAsTouched();
+        if (this.formGroup.valid) {
+			this.activeModal.close(this.formGroup.value);
+		}
 	}
 }
