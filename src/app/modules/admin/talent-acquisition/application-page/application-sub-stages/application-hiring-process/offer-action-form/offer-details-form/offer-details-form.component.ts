@@ -183,6 +183,7 @@ export class OfferDetailsFormComponent implements OnInit {
 	calculateBenefits(event: any): void {
 		this.applicationDetailService.calculateBenefits(event.control.value, this.applicationId).subscribe(data => {
 			const benefits = data.benefits;
+			this.totalBenefitsValue = data.sum;
 			this.noBenefits = !benefits.length;
 			this.totalBenefitsValue = data.sum;
 			if (!this.noBenefits) {
@@ -246,7 +247,7 @@ export class OfferDetailsFormComponent implements OnInit {
 
 				if (this.totalBenefitsValue) {
 					this.benefitsList += `<tr>
-                <td class="salary-benefit"> ${this.translateService.instant(
+                <td class="salary-benefit total-benefit"> ${this.translateService.instant(
 					'settings.offer_settings.salary_to_be_offered',
 				)}</td>
                 <td class="salary-benefit total-benefit">${
