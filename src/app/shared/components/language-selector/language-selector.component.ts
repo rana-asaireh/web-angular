@@ -18,6 +18,6 @@ export class LanguageSelectorComponent implements OnInit {
 		if (this.currentUserService.getCurrentLanguage() === 'ar') {
 			return 'en';
 		}
-		return 'ar';
+		return 'ع';
 	}
 }
