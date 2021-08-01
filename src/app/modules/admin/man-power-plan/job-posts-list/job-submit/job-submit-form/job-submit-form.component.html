@@ -68,12 +68,14 @@
 									class="badge-pill badge-primary text-primary fs-13 mr-2 primary-border text-capitalize bg-body"
 								>
 									{{ level.name }}
+									<span
+										*ngIf="jobPostSubmitService.getLevelSelectedUnitHiringManagers(form, level)"
+										class="text-black"
+									>
+										<span class="mx-1">:</span>
+										{{ jobPostSubmitService.getLevelSelectedUnitHiringManagers(form, level) }}
+									</span>
 								</label>
-								<label
-									class="badge-pill badge-primary text-primary fs-13 mr-2 primary-border text-capitalize bg-body"
-									*ngIf="getLevelSelectedUnitHiringManagers(level)"
-									>{{ getLevelSelectedUnitHiringManagers(level) }}</label
-								>
 							</div>
 						</div>
 						<div class="row px-3" *ngIf="jobPostSubmitService.canEditHiringManagers">
@@ -101,12 +103,15 @@
 								class="badge-pill badge-primary text-primary fs-13 mr-2 primary-border text-capitalize bg-body"
 							>
 								{{ level.name }}
+
+								<span
+									*ngIf="jobPostSubmitService.getLevelSelectedUnitApproves(form, level)"
+									class="text-black"
+								>
+									<span class="mx-1">:</span>
+									{{ jobPostSubmitService.getLevelSelectedUnitApproves(form, level) }}
+								</span>
 							</label>
-							<label
-								class="badge-pill badge-primary text-primary fs-13 mr-2 primary-border text-capitalize bg-body"
-								*ngIf="getLevelSelectedUnitApproves(level)"
-								>{{ getLevelSelectedUnitApproves(level) }}</label
-							>
 						</div>
 					</div>
 
