@@ -65,7 +65,7 @@ export class SharedOfferActionsListComponent implements OnInit {
 
 	acceptOffer(offerId: string, reason: string): void {
 		this.applicationDetailService
-			.offerActionForApprovers({ status: 1, offerId, ...(reason && { reason }) })
+			.offerActionForApprovers({ status: 1, offerId, ...(reason && { reason }) }) // send the reason if it exists
 			.subscribe(() => {
 				this.getSharedOffersList();
 				this.toastService.show(

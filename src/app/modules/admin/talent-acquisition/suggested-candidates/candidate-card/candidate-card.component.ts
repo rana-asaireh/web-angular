@@ -5,6 +5,7 @@ import { JobSeeker } from '@shared/models/applicant';
 import { FilesService } from '@shared/services/files.service';
 import { DomSanitizer } from '@angular/platform-browser';
 import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants';
+import { ProfileSkill } from '@shared/models/profile.model';
 
 @Component({
 	selector: 'hyr-candidate-card',
@@ -42,7 +43,7 @@ export class CandidateCardComponent implements OnInit {
 		'apply_applicant',
 	];
 	profileImage!: any;
-	jobseekerSkills: any[] = [];
+	jobseekerSkills: ProfileSkill[] = [];
 
 	constructor(private filesService: FilesService, private sanitizer: DomSanitizer) {}
 
@@ -55,7 +56,9 @@ export class CandidateCardComponent implements OnInit {
 		if (this.profile.folder) {
 			this.actions.push('remove_from_folder');
 		}
-		this.getJobseekerSkills(this.profile);
+		if (this.profile.jobseekers_skills) {
+			this.getJobseekerSkills(this.profile);
+		}
 	}
 
 	generateApplicantObject(profile: JobSeeker): any {
@@ -75,19 +78,17 @@ export class CandidateCardComponent implements OnInit {
 	}
 
 	getJobseekerSkills(profile: JobSeeker): void {
-		if (profile.jobseekers_skills) {
-			profile.skills.forEach(skill => {
-				const skillObj = profile.jobseekers_skills?.find(
-					jobseekerSkill => jobseekerSkill._id === (skill.skill as any),
-				);
-				if (skillObj) {
-					this.jobseekerSkills.push({
-						_id: skill._id,
-						skill: skillObj,
-						level: skill.level,
-					});
-				}
-			});
-		}
+		profile.skills.forEach(skill => {
+			const skillObj = profile.jobseekers_skills?.find(
+				jobseekerSkill => jobseekerSkill._id === (skill.skill as any),
+			);
+			if (skillObj) {
+				this.jobseekerSkills.push({
+					_id: skill._id,
+					skill: skillObj,
+					level: skill.level,
+				} as any);
+			}
+		});
 	}
 }

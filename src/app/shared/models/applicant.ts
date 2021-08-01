@@ -7,6 +7,7 @@ import { ProfileSkill } from '@shared/models/profile.model';
 import { Tag } from '@shared/models/tag.model';
 import { JobPostGETModel } from './job-post.model';
 import { Stage, StageAction } from './stages.model';
+import { JobseekerSkillGetModel } from './skills.model';
 
 export interface JobSeeker {
 	updatedAt: Date;
@@ -78,7 +79,7 @@ export interface JobSeeker {
 	ratings: any[];
 	folder?: string;
 	score?: number;
-	jobseekers_skills?: JobseekersSkill[];
+	jobseekers_skills?: JobseekerSkillGetModel[];
 }
 
 export interface DocumentDetailRequested {
@@ -191,15 +192,4 @@ export interface JobSeekers {
 	hasNextPage?: boolean;
 	prevPage?: any;
 	nextPage?: any;
-}
-
-export interface JobseekersSkill {
-	_id: string;
-	job_post_enabled: boolean;
-	job_seeker_enabled: boolean;
-	job_seeker: string;
-	job_post: string;
-	__v: number;
-	createdAt: Date;
-	updatedAt: Date;
 }
