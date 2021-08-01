@@ -97,6 +97,7 @@ export class ApplicationDetailService {
 								approverToFormat.approved = matchedApprover.approved;
 								approverToFormat.reason = matchedApprover.reason;
 								approverToFormat.shared_at = matchedApprover.shared_at;
+								approverToFormat.order = matchedApprover.order;
 							}
 						});
 					});
