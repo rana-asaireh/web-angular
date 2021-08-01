@@ -21,14 +21,13 @@
 			[label]="location.name"
 			[id]="location._id"
 			[deleted]="location.deleted"
-			(delete)="deleteLocation()"
-			(edit)="onEdit()"
-			[canDelete]="canDelete && !location.deleted"
+			(delete)="deleteLocation(location)"
+			(edit)="openAddNewLocationModal(location)"
+			[canDelete]="canDelete"
 			[canEdit]="canEdit && !location.deleted"
 		></hyr-list-card>
 	</div>
 	<hyr-no-results-found [noResultsFound]="!locationList || !locationList.docs.length"></hyr-no-results-found>
-	<!-- <hyr-maps></hyr-maps> -->
 	<hyr-pagination
 		*ngIf="locationList && locationList.totalPages > 1"
 		(valueChange)="changePage($event)"

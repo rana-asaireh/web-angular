@@ -1,6 +1,13 @@
 import { PaginatedResponse } from './paginated.model';
 
-export interface Location {
+export interface LocationModel {
+	name: string;
+	address: string;
+	longitude: number;
+	latitude: number;
+}
+
+export interface LocationGetModel {
 	deleted: boolean;
 	_id: string;
 	name: string;
@@ -13,5 +20,5 @@ export interface Location {
 }
 
 export interface LocationList extends PaginatedResponse {
-	docs: Location[];
+	docs: LocationGetModel[];
 }

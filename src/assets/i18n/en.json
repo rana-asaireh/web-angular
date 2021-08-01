@@ -161,7 +161,14 @@
 			"locations": "Locations",
 			"locations.add_new_location": "Add New Location",
 			"locations.edit_location": "Edit Location",
-			"locations.location_name": "Location Name"
+			"locations.name": "Name",
+			"locations.address": "Address",
+			"locations.created_successfully": "Location created successfully",
+			"locations.updated_successfully": "Location updated successfully",
+			"locations.deleted_successfully": "Location deleted successfully",
+			"locations.restored_successfully": "Location restored successfully",
+			"locations.delete_confirmation": "Are you sure you want to delete this location?",
+			"locations.restore_confirmation": "Are you sure you want to restore this location?"
 		},
 		"upload_not_done": "File upload is not done yet",
 		"roles.list.header_text": "Roles list",
