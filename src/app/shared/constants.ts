@@ -396,3 +396,9 @@ export const MEETING_LINK_TYPES = {
 	GOOGLE_MEET: 'Google Meet',
 	OTHER: 'Other',
 };
+
+export const INPUT_BUILDER_TYPES = {
+	FREE_TEXT: { key: 'free_text', value: 'Free Text' },
+	MULTIPLE_CHOICES: { key: 'multiple_choices', value: 'Multiple Choices' },
+	SINGLE_CHOICES: { key: 'single_choices', value: 'Single Choices' },
+};

@@ -146,6 +146,13 @@ export const apiPaths = {
 			update: `${environment.apiPath}/job-templates/{id}`,
 			delete: `${environment.apiPath}/job-templates/{id}`,
 		},
+		jobQuestions: {
+			getAll: `${environment.apiPath}/questionnaires/`,
+			getItem: `${environment.apiPath}/questionnaires/{id}`,
+			create: `${environment.apiPath}/questionnaires/`,
+			update: `${environment.apiPath}/questionnaires/{id}`,
+			delete: `${environment.apiPath}/questionnaires/{id}`,
+		},
 		evaluationForm: {
 			getAll: `${environment.apiPath}/evaluation-forms/`,
 			create: `${environment.apiPath}/evaluation-forms/`,

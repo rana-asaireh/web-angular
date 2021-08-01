@@ -63,6 +63,9 @@ import { SocialButtonsComponent } from './components/social-buttons/social-butto
 import { TrailingZerosPipe } from './pipes/trailing-zeros.pipe';
 import { ReasonInputModalComponent } from './components/reason-input-modal/reason-input-modal.component';
 import { SafeHtmlPipe } from './pipes/safe-html.pipe';
+import { InputBuilderFormComponent } from './components/input-builder/input-builder-form/input-builder-form.component';
+import { InputBuilderModalComponent } from './components/input-builder/input-builder-modal/input-builder-modal.component';
+import { DynamicInputPainterComponent } from './components/input-builder/dynamic-input-painter/dynamic-input-painter.component';
 
 const components = [
 	TextBoxComponent,
@@ -112,6 +115,9 @@ const components = [
 	SocialButtonsComponent,
 	TrailingZerosPipe,
 	ReasonInputModalComponent,
+	InputBuilderModalComponent,
+	InputBuilderFormComponent,
+	DynamicInputPainterComponent,
 ];
 
 @NgModule({

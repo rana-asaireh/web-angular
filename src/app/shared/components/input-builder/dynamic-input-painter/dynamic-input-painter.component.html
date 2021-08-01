@@ -1,0 +1,16 @@
+<ng-container
+	*ngIf="
+		inputData.type === inputBuilderTypes.FREE_TEXT.key || inputData.type === inputBuilderTypes.SINGLE_CHOICES.key
+	"
+>
+	<hyr-form-input [input]="inputSchema" [form]="formGroup"></hyr-form-input>
+</ng-container>
+
+<ng-container *ngIf="inputData.type === inputBuilderTypes.MULTIPLE_CHOICES.key">
+	<label class="mb-0">{{ inputData.label }}</label>
+	<hyr-form-input
+		[input]="schemaOption"
+		[form]="formGroup"
+		*ngFor="let schemaOption of inputSchemas"
+	></hyr-form-input>
+</ng-container>

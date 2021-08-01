@@ -1,0 +1,57 @@
+<div class="light-shadow bg-white">
+	<header class="page-head">
+		<span *ngIf="action === 'create'">{{
+			'settings.job_questions.create_new_job_questions_group' | translate
+		}}</span>
+		<span *ngIf="action === 'update'">{{ 'settings.job_questions.update_job_questions_group' | translate }}</span>
+		<hyr-button type="button" classes="btn-primary btn-sm" label="others.back" (clicked)="goBack()"> </hyr-button>
+	</header>
+	<section class="p-4 border-top h-100">
+		<form (ngSubmit)="submitQuestionsGroup()" [formGroup]="formGroup" class="h-100">
+			<div class="col-md-7 col-lg-4">
+				<hyr-form-input [input]="questionGroupName" [form]="formGroup"></hyr-form-input>
+				<div class="bg-body p-3 mt-4" *ngIf="questionsList.length">
+					<h6>{{ 'settings.job_questions.questions_form' | translate }}</h6>
+					<div class="d-flex justify-content-between mt-3" *ngFor="let input of questionsList; index as i">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="input"
+						></hyr-dynamic-input-painter>
+						<div class="d-flex">
+							<hyr-button
+								(clicked)="showQuestionBuilderModal(input, i)"
+								classes="p-1 mr-1 bg-white primary-radius primary-border"
+								type="button"
+								icon="create"
+							>
+							</hyr-button>
+							<hyr-button
+								(clicked)="deleteQuestion(i)"
+								classes="p-1 bg-white primary-radius primary-border"
+								type="button"
+								icon="delete"
+							>
+							</hyr-button>
+						</div>
+					</div>
+				</div>
+				<hyr-button
+					type="button"
+					classes="btn-outline-primary btn-sm mt-4"
+					label="settings.job_questions.insert_new_question"
+					(clicked)="showQuestionBuilderModal()"
+				></hyr-button>
+			</div>
+			<div class="col-12 d-flex justify-content-end mt-4">
+				<hyr-button
+					classes="btn-primary"
+					[label]="
+						action === 'create'
+							? 'settings.job_questions.add_new_job_question_group'
+							: 'settings.job_questions.update_job_questions_group'
+					"
+				></hyr-button>
+			</div>
+		</form>
+	</section>
+</div>
