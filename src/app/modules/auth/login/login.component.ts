@@ -49,10 +49,10 @@ export class LoginComponent implements OnInit, OnDestroy {
 		}
 	}
 
-	submitLogin = (loginData: any, token: string) => {
+	submitLogin = (loginData: any) => {
 		this.isLoading = true;
 		this.errorMsg = '';
-		this.authService.login(loginData, token).subscribe(
+		this.authService.login(loginData).subscribe(
 			() => {
 				this.isLoading = false;
 				if (this.returnUrl) {
@@ -82,7 +82,8 @@ export class LoginComponent implements OnInit, OnDestroy {
 			this.recaptchaTokenSubscription.unsubscribe();
 		}
 		this.recaptchaTokenSubscription = this.recaptchaV3Service.execute('login').subscribe(token => {
-			this.submitLogin(loginData, token);
+			loginData.token = token;
+			this.submitLogin(loginData);
 		});
 	};
 
