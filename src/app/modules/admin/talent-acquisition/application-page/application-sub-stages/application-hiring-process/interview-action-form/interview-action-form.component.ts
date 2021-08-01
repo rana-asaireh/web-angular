@@ -4,7 +4,6 @@ import { Datepicker } from '@shared/components/form-inputs/components/datepicker
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
-import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { TimePicker } from '@shared/components/form-inputs/components/time-picker/time-picker';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import {
@@ -35,6 +34,8 @@ import { EvaluationResult } from '@shared/models/evaluation-results.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { populateDropDownItems } from '@shared/utilities/drop-down-items';
 import { Pagination } from '@shared/models/pagination.model';
+import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
+import { LocationList } from '@shared/models/locations.model';
 
 type SelectedDate = NgbDate & { slots: FormArray; dateString: string };
 export interface SelectedDates {
@@ -65,7 +66,6 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	evaluationFormsList!: EvaluationForms;
 	interviewersDropdown!: Dropdown;
 	interviewChannel!: InputBase<string | boolean>;
-	addressDetails!: InputBase<string>;
 	evaluationFormsDropdown!: Dropdown<{}>;
 	interviewId!: InputBase<string>;
 	interviewPassCode!: InputBase<string>;
@@ -98,6 +98,8 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	minDate!: { year: number; month: number; day: number };
 	formPrepared = false;
 	meetingLinkType!: Radio;
+	locationDropdown!: Dropdown;
+	locationList!: LocationList;
 
 	constructor(
 		private usersService: UsersService,
@@ -107,6 +109,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		private translateService: TranslateService,
 		private fb: FormBuilder,
 		private modalService: NgbModal,
+		private locationsService: LocationsService,
 	) {
 		this.fullNamePipe = new FullNamePipe();
 	}
@@ -120,15 +123,19 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		if (simpleChanges.editMode?.currentValue) {
 			if (this.editMode && !this.formPrepared) {
 				// if we do not have any interview, then show setup interview form
-				combineLatest([this.loadInterviewers(), this.loadEvaluationForms(), this.loadTimeZones()]).subscribe(
-					([adminsList, evaluationFormsList, timezones]) => {
-						this.adminsList = adminsList;
-						this.evaluationFormsList = evaluationFormsList;
-						this.timezones = timezones;
-						this.prepareInterViewForm();
-						this.formPrepared = true;
-					},
-				);
+				combineLatest([
+					this.loadInterviewers(),
+					this.loadEvaluationForms(),
+					this.loadTimeZones(),
+					this.loadLocations(),
+				]).subscribe(([adminsList, evaluationFormsList, timezones, locationList]) => {
+					this.adminsList = adminsList;
+					this.evaluationFormsList = evaluationFormsList;
+					this.timezones = timezones;
+					this.locationList = locationList;
+					this.prepareInterViewForm();
+					this.formPrepared = true;
+				});
 			} else if (this.editMode && this.formPrepared) {
 				// if the interview form is visible & the form is already created reload all interviewers
 				this.loadInterviewers().subscribe(data => {
@@ -148,8 +155,8 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 
 	setInterviewFormDefaultValues(): void {
 		// since the initial value for interview channel is online, remove the address input if it exists
-		if (this.interviewForm.get('addressDetails')) {
-			this.interviewForm.removeControl('addressDetails');
+		if (this.interviewForm.get('locationDropdown')) {
+			this.interviewForm.removeControl('locationDropdown');
 		}
 		// add the controls that are not in the form
 		if (!this.interviewForm.get('date') && !this.interviewForm.get('time')) {
@@ -213,14 +220,6 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 					{ value: INTERVIEW_CHANNEL.ONLINE, label: 'online_interview' },
 					{ value: INTERVIEW_CHANNEL.FACE_TO_FACE, label: 'face_to_face_interview' },
 				],
-			},
-			validation: { required: true },
-		});
-		this.addressDetails = new TextArea({
-			key: 'addressDetails',
-			label: 'talent_acquisition.address_details',
-			config: {
-				rows: 2,
 			},
 			validation: { required: true },
 		});
@@ -324,6 +323,17 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			},
 			validation: { required: true },
 		});
+		this.locationDropdown = new Dropdown({
+			key: 'locationDropdown',
+			label: 'talent_acquisition.location',
+			validation: {
+				required: true,
+			},
+			config: {
+				isSearchable: true,
+			},
+			options: populateDropDownItems(this.locationList.docs),
+		});
 		this.interviewForm.addControl(
 			this.interviewersDropdown.key,
 			this.inputsGeneratorService.generateFormControl(this.interviewersDropdown),
@@ -417,17 +427,17 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 
 	interviewChannelUpdated($event: any): void {
 		if ($event.value === INTERVIEW_CHANNEL.FACE_TO_FACE) {
-			// here we need to addressDetails input
+			// here we need to locationDropdown input
 			this.interviewForm.removeControl(this.interviewId.key);
 			this.interviewForm.removeControl(this.interviewPassCode.key);
 			this.interviewForm.removeControl(this.meetingLinkType.key);
 			this.interviewForm.addControl(
-				this.addressDetails.key,
-				this.inputsGeneratorService.generateFormControl(this.addressDetails),
+				this.locationDropdown.key,
+				this.inputsGeneratorService.generateFormControl(this.locationDropdown),
 			);
 		} else {
-			// here we need to remove addressDetails input if it exist
-			this.interviewForm.removeControl(this.addressDetails.key);
+			// here we need to remove locationDropdown input if it exist
+			this.interviewForm.removeControl(this.locationDropdown.key);
 			this.interviewForm.addControl(
 				this.interviewId.key,
 				this.inputsGeneratorService.generateFormControl(this.interviewId),
@@ -588,5 +598,15 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
 		this.pageChanged.emit(this.pagination.page);
+	}
+
+	loadLocations(name = ''): Observable<LocationList> {
+		return this.locationsService.getLocationsList({ name });
+	}
+
+	locationsDropdownSearched(event: any): void {
+		this.loadLocations(event.data.term).subscribe(data => {
+			this.locationDropdown.options = populateDropDownItems(data.docs);
+		});
 	}
 }

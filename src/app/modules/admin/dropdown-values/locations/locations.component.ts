@@ -103,7 +103,7 @@ export class LocationsComponent implements OnInit {
 				this.translateService.instant('settings.dropdown_values.locations.created_successfully'),
 				{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
 			);
-			this.loadLocationList();
+			this.loadLocationList(this.pagination.page);
 		});
 	}
 
@@ -113,7 +113,7 @@ export class LocationsComponent implements OnInit {
 				this.translateService.instant('settings.dropdown_values.locations.updated_successfully'),
 				{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
 			);
-			this.loadLocationList();
+			this.loadLocationList(this.pagination.page);
 		});
 	}
 

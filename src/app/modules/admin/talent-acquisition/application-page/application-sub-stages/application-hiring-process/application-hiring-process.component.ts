@@ -289,7 +289,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 							  ]
 							: [],
 					evaluation_form: formValue.evaluationForms,
-					address: formValue.addressDetails,
+					address: formValue.locationDropdown,
 				},
 			];
 		} else {
@@ -324,7 +324,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 									  ]
 									: [],
 							evaluation_form: formValue.evaluationForms,
-							address: formValue.addressDetails,
+							address: formValue.locationDropdown,
 						});
 					});
 				}
