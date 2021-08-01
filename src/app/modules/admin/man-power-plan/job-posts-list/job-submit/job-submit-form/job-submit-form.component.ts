@@ -1261,7 +1261,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			return {
 				key: recruiter._id,
 				id: index,
-				value: this.fullNamePipe.transform(recruiter as any),
+				value: this.fullNamePipe.transform(recruiter),
 			};
 		});
 	}
@@ -1557,28 +1557,29 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		const inputObj = event.input || event.event.input;
 		const value = event.control ? event.control.value : event.event.control.value;
 		if (inputObj.key === 'yearsOfExperienceFrom') {
-			this.validateFromToFields('yearsOfExperienceTo', Number(value) + 1, event.schema as InputBase[]);
+			this.jobPostSubmitService.validateFromToFields(
+				'yearsOfExperienceTo',
+				Number(value) + 1,
+				event.schema as InputBase[],
+			);
 		} else if (inputObj.key === 'expectedMonthlySalaryFrom') {
-			this.validateFromToFields('expectedMonthlySalaryTo', Number(value) + 1, event.schema as InputBase[]);
+			this.jobPostSubmitService.validateFromToFields(
+				'expectedMonthlySalaryTo',
+				Number(value) + 1,
+				event.schema as InputBase[],
+			);
 		} else if (inputObj.key === 'yearsOfExperienceTo') {
-			this.validateFromToFields(
+			this.jobPostSubmitService.validateFromToFields(
 				'yearsOfExperienceTo',
 				Number(this.form.value.yearsOfExperienceFrom) + 1,
 				event.schema as InputBase[],
 			);
 		} else if (inputObj.key === 'expectedMonthlySalaryTo') {
-			this.validateFromToFields(
+			this.jobPostSubmitService.validateFromToFields(
 				'expectedMonthlySalaryTo',
 				Number(this.form.value.expectedMonthlySalaryFrom) + 1,
 				event.schema as InputBase[],
 			);
-		}
-	}
-
-	validateFromToFields(toKey: string, toMinValue: number, schemas: InputBase[]): void {
-		const toField = schemas.find(schema => schema.key === toKey);
-		if (toField && toField.validation) {
-			toField.validation.min = toMinValue;
 		}
 	}
 
