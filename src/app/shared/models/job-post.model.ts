@@ -259,6 +259,7 @@ export interface JobPostGETModel {
 	job_post_number: number;
 	nominated_candidates: NominatedCandidate[];
 	visible_to_jobseeker: boolean;
+	questionnaire: any;
 }
 
 export interface JobPosts {

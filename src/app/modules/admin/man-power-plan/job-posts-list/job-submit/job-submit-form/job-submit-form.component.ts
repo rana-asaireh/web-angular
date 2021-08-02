@@ -1,4 +1,4 @@
-import { JobTemplateService } from './../../../../job-templates/services/job-template.service';
+import { JobTemplateService } from '../../../../job-templates/services/job-template.service';
 import {
 	ChangeDetectorRef,
 	Component,
@@ -49,6 +49,8 @@ import { apiPaths } from '@shared/api-paths';
 import { isScrolledNearEndBy } from '@shared/utilities/dropdown-scroll';
 import { JobPostSubmitService } from '../job-post-submit.service';
 import { JobPostFieldService } from '../job-post-field/job-post-field.service';
+import { JobQuestionsService } from '../../../../job-questions-builder/service/job-questions.service';
+import { JobQuestions } from '@shared/models/job-questions.model';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -255,6 +257,17 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			// its important to define options here so the field take it when you edit on it
 			options: [],
 			validation: { required: true },
+			lastRequestedPage: 0,
+			lastScroll: 0,
+		},
+		{
+			key: 'jobQuestionsGroups',
+			label: 'job_question_groups',
+			classes: 'col-md-3 mb-3',
+			options: [],
+			dropDownSearch: ($event: any) => {
+				this.loadJobQuestionGroups($event.data.term);
+			},
 			lastRequestedPage: 0,
 			lastScroll: 0,
 		},
@@ -699,6 +712,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	nationalitiesInfo!: { nationalitiesList: CountriesList; term: string };
 	countryInfo!: { countryList: CountriesList; term: string };
 	jobTemplatesList: any;
+	jobQuestionsInfo!: { jobQuestionsList: JobQuestions; term: string };
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
@@ -714,6 +728,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		private visaStatusesService: VisaStatusesService,
 		private gendersService: GendersService,
 		private jobTemplatesService: JobTemplateService,
+		private jobQuestionsService: JobQuestionsService,
 		private martialStatusService: MaritalStatusesService,
 		private benefitsService: BenefitsService,
 		private inputsGeneratorService: InputsGeneratorService,
@@ -725,6 +740,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	ngOnInit(): void {
 		this.form.addControl('job_code', new FormControl(''));
 		this.form.addControl('job_template', new FormControl(''));
+		this.form.addControl('job_questions_groups', new FormControl(''));
 		this.form.addControl('orgStructure', this.inputsGenerator.generateFormControl(this.orgStructure));
 		this.form.addControl('title', this.inputsGenerator.generateFormControl(this.title));
 		this.form.addControl('recruiters', this.inputsGenerator.generateFormControl(this.recruiters));
@@ -760,6 +776,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					value: template.title,
 				};
 			});
+		});
+	}
+
+	loadJobQuestionGroups(term?: any): void {
+		this.jobQuestionsService.getAll(1, { query: term || '' }).subscribe((questionsList: JobQuestions) => {
+			this.jobQuestionsInfo = { jobQuestionsList: questionsList, term: term || '' };
+			this.populateDropdownValues(questionsList, 'jobQuestionsGroups', false);
 		});
 	}
 
@@ -910,6 +933,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.loadBenefits();
 			this.loadJobTypes(1, false);
 			this.loadMinimumEducation(1, false);
+			this.loadJobQuestionGroups();
 		}
 	}
 
@@ -1465,13 +1489,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		const fieldIndex = this.extraDetailsFields.findIndex(field => {
 			return field.key === fieldName;
 		});
+
 		if (fieldIndex >= 0 && this.extraDetailsFields[fieldIndex].options) {
 			if (keepOldValues) {
 				response.docs.forEach((fieldObject: any, index: number) => {
 					this.extraDetailsFields[fieldIndex].options?.push({
 						id: index,
 						key: fieldObject._id,
-						value: fieldObject.job_post,
+						value: fieldObject.job_post || fieldObject.name,
 					});
 				});
 			} else {
@@ -1483,7 +1508,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						return {
 							id: index,
 							key: fieldObject._id,
-							value: fieldObject.job_post,
+							value: fieldObject.job_post || fieldObject.name,
 						};
 					}),
 				);

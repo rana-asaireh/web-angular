@@ -590,7 +590,9 @@
             "delete_questions_group_modal_text": "Are you sure you want to delete {{group_name}}?",
             "question_deleted_successfully": "Question Deleted Successfully",
             "are_you_sure_want_to_remove_question": "Are you sure you want to remove this question?",
-            "no_questions_groups_found": "No Questions Groups Found"
+            "no_questions_groups_found": "No Questions Groups Found",
+            "questionnaire_form": "Questionnaire Form",
+            "please_answer_following_questions_before_apply_job": "Please answer the following questions before apply job"
         },
         "form_builder": {
             "label": "Label",
@@ -959,6 +961,7 @@
 	"man_power_plan": {
 		"job_code": "Job code",
 		"job_templates": "Job Templates",
+        "job_question_groups": "Job Questions Groups",
 		"man_power_plan": "Man Power Plan",
 		"budgeted_vacancies": "Budgeted Vacancies",
 		"published_jobs": "Published Jobs",

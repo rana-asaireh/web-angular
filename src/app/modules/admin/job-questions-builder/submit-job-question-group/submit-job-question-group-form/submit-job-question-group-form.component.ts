@@ -80,6 +80,7 @@ export class SubmitJobQuestionGroupFormComponent implements OnInit {
 		this.inputBuilderModalReference = this.modalService.open(InputBuilderModalComponent, {
 			size: 'lg',
 			centered: true,
+			backdrop: 'static',
 		});
 
 		this.inputBuilderModalReference.componentInstance.inputData = input;

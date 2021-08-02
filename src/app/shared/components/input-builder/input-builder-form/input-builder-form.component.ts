@@ -77,7 +77,6 @@ export class InputBuilderFormComponent implements OnInit {
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
-		// TODO :: should remove this
 		public activeModal: NgbActiveModal,
 		private fb: FormBuilder,
 	) {}
@@ -107,9 +106,7 @@ export class InputBuilderFormComponent implements OnInit {
 		this.formGroup.addControl('inputValues', this.fb.array([]));
 		// in update case init choices list values
 		this.inputData?.options.forEach((option: any) => {
-			console.log(option);
 			this.choice.value = option.option;
-			console.log(this.choice);
 			this.inputValues.push(
 				new FormGroup({
 					choice: this.inputsGenerator.generateFormControl(this.choice),

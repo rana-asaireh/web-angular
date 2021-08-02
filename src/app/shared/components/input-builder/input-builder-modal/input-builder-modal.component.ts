@@ -9,6 +9,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 })
 export class InputBuilderModalComponent implements OnInit {
 	@Input() inputData: DynamicInput | undefined;
+
 	constructor(public activeModal: NgbActiveModal) {}
 
 	ngOnInit(): void {}

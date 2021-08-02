@@ -14,9 +14,9 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 	styleUrls: ['./dynamic-input-painter.component.scss'],
 })
 export class DynamicInputPainterComponent implements OnInit {
-	formGroup: FormGroup = new FormGroup({});
-
+	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() inputData: DynamicInput | undefined;
+	@Input() index = 0;
 	inputSchema: InputBase<any> = {
 		config: undefined,
 		controlType: undefined,
@@ -38,16 +38,11 @@ export class DynamicInputPainterComponent implements OnInit {
 		this.generateInputSchema();
 	}
 
-	generateRandomNumber(max: number): number {
-		return Math.floor(Math.random() * max);
-	}
-
 	generateInputSchema(): void {
-		const randomKey = this.generateRandomNumber(1000);
 		switch (this.inputData?.type) {
 			case this.inputBuilderTypes.FREE_TEXT.key:
 				this.inputSchema = new TextBox({
-					key: this.inputData.label + randomKey,
+					key: this.inputData.label,
 					label: this.inputData.label,
 					placeholder: this.inputData.placeholder ? this.inputData.placeholder : this.inputData.label,
 					validation: {
@@ -59,9 +54,10 @@ export class DynamicInputPainterComponent implements OnInit {
 					this.inputsGenerator.generateFormControl(this.inputSchema),
 				);
 				break;
+
 			case this.inputBuilderTypes.SINGLE_CHOICES.key:
 				this.inputSchema = new Radio({
-					key: this.inputData.label + randomKey,
+					key: this.inputData.label,
 					label: '',
 					config: {
 						mainRadioLabel: this.inputData.label,
@@ -81,26 +77,30 @@ export class DynamicInputPainterComponent implements OnInit {
 					this.inputsGenerator.generateFormControl(this.inputSchema),
 				);
 				break;
+
 			case this.inputBuilderTypes.MULTIPLE_CHOICES.key:
-				this.inputData?.options.forEach((inputOption: any) => {
-					const singleChoicesSchema = new Checkbox({
-						key: inputOption.option + randomKey,
-						label: inputOption.option,
-						value: inputOption.option,
-						config: {
-							hideTopLabel: true,
-						},
-						// validation: {
-						//     required: this.inputData?.validations?.exists,
-						//     hideTopLabel: true
-						// },
-					});
-					this.inputSchemas.push(singleChoicesSchema);
-					this.formGroup.addControl(
-						inputOption.option + randomKey,
-						this.inputsGenerator.generateFormControl(singleChoicesSchema),
-					);
+				this.inputSchema = new Checkbox({
+					key: this.inputData.label,
+					label: this.inputData.label,
+					value: true,
+					config: {
+						values: this.inputData?.options.map((option: any) => {
+							return {
+								key: option._id,
+								value: option.option,
+							};
+						}),
+					},
+					// validation: {
+					//     required: this.inputData?.validations?.exists,
+					//     hideTopLabel: true
+					// },
 				});
+
+				this.formGroup.addControl(
+					this.inputSchema.key,
+					this.inputsGenerator.generateFormArray(this.inputSchema),
+				);
 				break;
 		}
 	}

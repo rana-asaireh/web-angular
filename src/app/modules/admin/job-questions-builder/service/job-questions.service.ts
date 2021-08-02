@@ -68,8 +68,6 @@ export class JobQuestionsService {
 	 * @return Observable
 	 */
 	delete(id: string, restored: boolean = false): Observable<any> {
-		console.log(id);
-		console.log(restored);
 		return this.http
 			.delete(`${apiPaths.admin.jobQuestions.delete.replace('{id}', id as string)}?_restore=${restored}`)
 			.pipe(

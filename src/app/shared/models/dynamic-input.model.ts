@@ -5,6 +5,7 @@ export interface DynamicInput {
 	type: string;
 	validations: Validations;
 	options: Option[];
+	answer: string[];
 }
 
 export interface Validations {

@@ -35,9 +35,8 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 		public modalService: NgbModal,
 		public translateService: TranslateService,
 		private router: Router,
-		private jobQuestionsService: JobQuestionsService,
-	) // private currentUserService: CurrentUserService,
-	{}
+		private jobQuestionsService: JobQuestionsService, // private currentUserService: CurrentUserService,
+	) {}
 
 	ngOnInit(): void {
 		this.loading = true;
@@ -102,7 +101,6 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 	}
 
 	deleteModal(form: JobQuestionsGroup): void {
-		console.log(form);
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 		modal.componentInstance.body = this.translateService.instant(
 			'settings.job_questions.delete_questions_group_modal_text',
