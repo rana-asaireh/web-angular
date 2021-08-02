@@ -46,7 +46,7 @@
 					{{ item.label === 'monthly_salary_range' ? '(' + currency + ')' : '' }}
 				</h6>
 				<span
-					class="fs-14"
+					class="fs-14 text-capitalize"
 					*ngIf="item.label !== 'joining_date' && (item.label !== 'driving_license' || item.value)"
 					>{{ item.value }}</span
 				>
