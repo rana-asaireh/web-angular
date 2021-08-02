@@ -3,7 +3,7 @@ import { ApplicationDetailService } from '../../../application-detail.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { HiringOfferModel } from '@shared/models/hiring-offer.model';
+import { ApproversData, HiringOfferModel } from '@shared/models/hiring-offer.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { Applicant } from '@shared/models/applicant';
 
@@ -68,6 +68,11 @@ export class OfferActionFormComponent implements OnInit {
 							this.isOffersListShown = false;
 						} else {
 							this.isOffersListShown = true;
+							this.activeOffer?.Approvers.sort(
+								(firstApprover: ApproversData, secondApprover: ApproversData) => {
+									return firstApprover.order - secondApprover.order;
+								},
+							);
 						}
 					}
 				});
