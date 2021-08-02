@@ -31,8 +31,26 @@
 						{{ interview.details.online_meetings[0].passcode }}
 					</div>
 				</div>
-				<div class="mb-1" *ngIf="interview.details.type === interviewChannel.FACE_TO_FACE">
-					{{ 'talent_acquisition.interview_venue' | translate }}: {{ interview.details.address }}
+				<div
+					class="mb-1"
+					*ngIf="
+						interview.details.type === interviewChannel.FACE_TO_FACE &&
+						interview.location &&
+						interview.location.directions_link
+					"
+				>
+					{{ 'talent_acquisition.interview_venue' | translate }}:
+					<a
+						target="_blank"
+						[href]="
+							interview.location.directions_link +
+							interview.location.longitude +
+							',' +
+							interview.location.latitude
+						"
+					>
+						{{ interview.location.address }}
+					</a>
 				</div>
 			</li>
 		</ul>

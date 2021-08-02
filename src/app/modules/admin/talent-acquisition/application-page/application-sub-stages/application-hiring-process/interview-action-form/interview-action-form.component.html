@@ -29,7 +29,13 @@
 					<label *ngIf="interview.details.type === INTERVIEW_CHANNEL.ONLINE">
 						{{ 'talent_acquisition.interview_link' | translate }}:
 					</label>
-					<label *ngIf="interview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE">
+					<label
+						*ngIf="
+							interview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE &&
+							interview.location &&
+							interview.location.directions_link
+						"
+					>
 						{{ 'talent_acquisition.interview_venue' | translate }}:
 					</label>
 				</div>
@@ -57,8 +63,25 @@
 							{{ 'talent_acquisition.click_here' | translate }}
 						</a>
 					</div>
-					<div class="mb-2" *ngIf="interview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE">
-						{{ interview.details.address }}
+					<div
+						class="mb-2"
+						*ngIf="
+							interview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE &&
+							interview.location &&
+							interview.location.directions_link
+						"
+					>
+						<a
+							target="_blank"
+							[href]="
+								interview.location.directions_link +
+								interview.location.longitude +
+								',' +
+								interview.location.latitude
+							"
+						>
+							{{ interview.location.address }}
+						</a>
 					</div>
 				</div>
 			</div>

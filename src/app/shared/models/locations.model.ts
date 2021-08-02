@@ -14,9 +14,10 @@ export interface LocationGetModel {
 	address: string;
 	longitude: number;
 	latitude: number;
-	createdAt: Date;
-	updatedAt: Date;
-	__v: number;
+	createdAt?: Date;
+	updatedAt?: Date;
+	__v?: number;
+	directions_link?: string;
 }
 
 export interface LocationList extends PaginatedResponse {
