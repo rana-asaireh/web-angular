@@ -47,15 +47,6 @@ export class CopyJobPostModalComponent implements OnInit {
 		},
 	});
 
-	applicantNameSchema: InputBase<string> = new TextBox({
-		key: '',
-		label: 'man_power_plan.applicants_names',
-		validation: { required: true },
-		config: {
-			classes: 'w-100',
-			hideTopLabel: true,
-		},
-	});
 	applicantsNamesInputs: InputBase[] = [];
 
 	constructor(
@@ -97,10 +88,16 @@ export class CopyJobPostModalComponent implements OnInit {
 	}
 
 	addApplicant(): void {
-		const input = {
-			...this.applicantNameSchema,
-			key: this.applicantsNamesInputs.length + '',
-		};
+        const input: InputBase<string> = new TextBox({
+            key: this.applicantsNamesInputs.length + '',
+            label: 'man_power_plan.applicants_names',
+            validation: { required: true },
+            config: {
+                classes: 'w-100',
+                hideTopLabel: true,
+            },
+        });
+
 		this.applicantNamesField.push(this.inputsGenerator.generateFormControl(input));
 		this.applicantsNamesInputs.push(input);
 	}
