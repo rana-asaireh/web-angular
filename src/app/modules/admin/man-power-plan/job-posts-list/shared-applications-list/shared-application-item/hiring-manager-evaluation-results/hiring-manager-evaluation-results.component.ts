@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
 import { InterviewGETModel } from '@shared/models/interview.model';
+import { EvaluationResultsService } from 'src/app/modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/interview-action-form/evaluation-results/evaluation-results.service';
 
 @Component({
 	selector: 'hyr-hiring-manager-evaluation-results',
@@ -15,7 +16,7 @@ export class HiringManagerEvaluationResultsComponent implements OnInit {
 	averageScore = 0;
 	scoreFullMark = 5;
 
-	constructor(public modal: NgbActiveModal) {}
+	constructor(public modal: NgbActiveModal, public evaluationResultsService: EvaluationResultsService) {}
 
 	ngOnInit(): void {
 		this.evaluationResults.forEach(evaluationResult => {
