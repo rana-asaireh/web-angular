@@ -1,4 +1,3 @@
-import { CopyJobPostService } from './../../job-actions/copy-job-post-modal/copy-job-post.service';
 import { Component, Input, OnInit, Output, EventEmitter, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -45,7 +44,6 @@ export class PublishedPostItemComponent implements OnInit {
 		private translate: TranslateService,
 		private agencyService: AgencyService,
 		private toastService: ToastService,
-		private copyJobPostService: CopyJobPostService,
 	) {}
 
 	ngOnInit(): void {
@@ -135,7 +133,7 @@ export class PublishedPostItemComponent implements OnInit {
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.SHARE_TO_AGENCY) {
 			this.shareToAgency();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST) {
-			this.copyJobPostService.copyJobPostAction(this.id);
+			this.jobPostListService.copyJobPostAction(this.id);
 		} else {
 			this.openConfirmation(action);
 		}

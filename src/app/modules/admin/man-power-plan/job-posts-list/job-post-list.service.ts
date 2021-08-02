@@ -1,11 +1,15 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
-import { FIXED_ROLES, JOB_POST_ITEM_ACTIONS } from '@shared/constants';
+import { FIXED_ROLES, JOB_POST_ITEM_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { JobPost, JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ToastService } from '@shared/services/toast/toast.service';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
+import { CopyJobPostModalComponent } from './job-actions/copy-job-post-modal/copy-job-post-modal.component';
 
 @Injectable({
 	providedIn: 'root',
@@ -102,7 +106,13 @@ export class JobPostListService {
 		},
 	];
 
-	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {}
+	constructor(
+		private http: HttpClient,
+		private currentUserService: CurrentUserService,
+		private modalService: NgbModal,
+		private translate: TranslateService,
+		private toastService: ToastService,
+	) {}
 
 	createWithBasicDetails(data: JobPost): Observable<any> {
 		return this.http.post(`${apiPaths.admin.jobPosting.createWithBasicDetails}`, data);
@@ -244,7 +254,12 @@ export class JobPostListService {
 		} else if (status === 'Published - Expired') {
 			// close, cancel, open, details
 			return actionsBasedOnRole.filter(action => {
-				return action.key === 'cancel_job' || action.key === 're_open_job' || action.key === 'details';
+				return (
+					action.key === 'cancel_job' ||
+					action.key === 're_open_job' ||
+					action.key === 'details' ||
+					action.key === 'copy_job_post'
+				);
 			});
 		} else if (status === 'Published - On Hold') {
 			// cancel, open, details
@@ -309,5 +324,24 @@ export class JobPostListService {
 					return data;
 				}),
 			);
+	}
+
+	copyJobPostAction(id = ''): void {
+		const copyJobPost = this.modalService.open(CopyJobPostModalComponent, { centered: true });
+		copyJobPost.result.then(
+			(data: any) => {
+				this.copyJobPost(id, data).subscribe(() => {
+					this.toastService.show(this.translate.instant('man_power_plan.copy_job_success'), {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+				});
+			},
+			() => {},
+		);
+	}
+
+	copyJobPost(id = '', params = {}): Observable<any> {
+		return this.http.post(apiPaths.admin.jobPosting.copy.replace('{id}', id), params);
 	}
 }

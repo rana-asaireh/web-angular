@@ -17,18 +17,18 @@ export class CopyJobPostModalComponent implements OnInit {
 	formGroup!: FormGroup;
 	copyType = new Radio({
 		key: 'copy_type',
-		label: '',
+		label: 'man_power_plan.',
 		config: {
 			hideTopLabel: true,
 			classes: 'align-items-baseline',
 			values: [
 				{
 					value: COPY_JOB_POST_TYPES.NEW_VACANCY,
-					label: 'man_power_plan.new_vacancy',
+					label: 'new_vacancy',
 				},
 				{
 					value: COPY_JOB_POST_TYPES.REPLACEMENT,
-					label: 'man_power_plan.replacement',
+					label: 'replacement',
 				},
 			],
 		},
@@ -49,7 +49,6 @@ export class CopyJobPostModalComponent implements OnInit {
 
 	applicantNameSchema: InputBase<string> = new TextBox({
 		key: '',
-		type: 'text',
 		label: 'man_power_plan.applicants_names',
 		validation: { required: true },
 		config: {
@@ -57,7 +56,6 @@ export class CopyJobPostModalComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	});
-
 	applicantsNamesInputs: InputBase[] = [];
 
 	constructor(
@@ -70,18 +68,24 @@ export class CopyJobPostModalComponent implements OnInit {
 		this.formGroup = this.inputsGenerator.generateFormGroup([this.copyType]);
 	}
 
-	copyJobTypeChanged(event: any): void {
-		if (event.value === COPY_JOB_POST_TYPES.REPLACEMENT) {
-			this.formGroup.addControl(
-				'number_of_vacancies',
-				this.inputsGenerator.generateFormControl(this.numberOfVacancies),
-			);
-			this.formGroup.addControl('applicants_names', this.fb.array([]));
-			this.addApplicant();
-		} else {
-			this.formGroup.removeControl('number_of_vacancies');
+    setupReplacementCopyForm(isReplacement = false): void {
+        if (isReplacement) {
+            this.formGroup.addControl(
+                'number_of_vacancies',
+                this.inputsGenerator.generateFormControl(this.numberOfVacancies),
+            );
+            this.formGroup.addControl('applicants_names', this.fb.array([]));
+            this.addApplicant();
+        } else {
+            this.formGroup.removeControl('number_of_vacancies');
 			this.formGroup.removeControl('applicants_names');
-		}
+            this.applicantsNamesInputs = [];
+        }
+
+
+    }
+	copyJobTypeChanged(event: any): void {
+		this.setupReplacementCopyForm(event.value === COPY_JOB_POST_TYPES.REPLACEMENT);
 	}
 
 	get applicantNamesField(): FormArray {
@@ -98,7 +102,6 @@ export class CopyJobPostModalComponent implements OnInit {
 			key: this.applicantsNamesInputs.length + '',
 		};
 		this.applicantNamesField.push(this.inputsGenerator.generateFormControl(input));
-
 		this.applicantsNamesInputs.push(input);
 	}
 
