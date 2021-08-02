@@ -1,6 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { LocationGetModel } from '@shared/models/locations.model';
@@ -26,12 +27,24 @@ export class LocationFormComponent implements OnInit {
 		placeholder: '',
 		validation: { required: true },
 	});
+	showOnMap = new Checkbox({
+		key: 'showOnMap',
+		label: 'settings.dropdown_values.locations.show_on_map',
+		value: false,
+		config: {
+			hideTopLabel: true,
+			noSpacing: true,
+		},
+	});
+
+	placeToSearchFor = '';
 
 	constructor(public modal: NgbActiveModal, private inputGeneratorService: InputsGeneratorService) {}
 
 	ngOnInit(): void {
 		this.formGroup.addControl('name', this.inputGeneratorService.generateFormControl(this.name));
 		this.formGroup.addControl('address', this.inputGeneratorService.generateFormControl(this.address));
+		this.formGroup.addControl('showOnMap', this.inputGeneratorService.generateFormControl(this.showOnMap));
 		if (this.locationInformation) {
 			this.formGroup.patchValue({
 				name: this.locationInformation.name,
@@ -44,6 +57,16 @@ export class LocationFormComponent implements OnInit {
 		this.formGroup.markAllAsTouched();
 		if (this.formGroup.valid) {
 			this.modal.close(this.formGroup.value);
+		}
+	}
+
+	searchForAddress(address: string): void {
+		this.placeToSearchFor = address;
+	}
+
+	showOnMapUpdated(event: any): void {
+		if (event.control.value) {
+			this.searchForAddress(this.formGroup.value.address);
 		}
 	}
 }

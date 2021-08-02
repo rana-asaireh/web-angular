@@ -1,10 +1,1 @@
-<div *ngIf="apiLoaded | async">
-	<hyr-form-input [input]="mapSearchFieldInput" [form]="formGroup"></hyr-form-input>
-	<google-map [width]="width" [height]="height" [options]="options" (mapClick)="addMarker($event)">
-		<map-marker
-			*ngFor="let markerPosition of markerPositions"
-			[position]="markerPosition"
-			[options]="markerOptions"
-		></map-marker>
-	</google-map>
-</div>
+<iframe [width]="width" [height]="height" style="border: 0" loading="lazy" allowfullscreen [src]="srcUrl"> </iframe>
