@@ -144,9 +144,9 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 				}
 			});
 			const salaryScaleUnits = {};
-			changes.formValue.currentValue.salary_scale_units?.forEach((unit: Unit, index: number) => {
+			changes.formValue.currentValue.salary_scale_units?.forEach((unit: Unit) => {
 				if (this.salaryScaleLevels) {
-					salaryScaleUnits[this.salaryScaleLevels[index]._id] = unit;
+					salaryScaleUnits[unit.level || ''] = unit._id;
 				}
 			});
 			this.ref.detectChanges();
