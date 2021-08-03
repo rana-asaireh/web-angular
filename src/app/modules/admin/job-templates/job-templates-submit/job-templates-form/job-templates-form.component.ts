@@ -9,7 +9,7 @@ import {
 	SimpleChanges,
 	ChangeDetectorRef,
 } from '@angular/core';
-import { AbstractControl, FormBuilder, FormGroup } from '@angular/forms';
+import { AbstractControl, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
@@ -475,6 +475,13 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	}
 
 	textBoxUpdated(event: any): void {
-		console.log(event);
+		const inputObj = event.input;
+		const value = event.control.value;
+		if (inputObj.key === 'yearsOfExperienceFrom' && this.yearsOfExperienceTo.validation) {
+			this.yearsOfExperienceTo.validation.min = Number(value) + 1;
+			this.formGroup.get('yearsOfExperienceTo')?.setValidators(Validators.required);
+		} else if (inputObj.key === 'yearsOfExperienceTo') {
+			this.formGroup.get('yearsOfExperienceFrom')?.setValidators(Validators.required);
+		}
 	}
 }
