@@ -136,6 +136,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 				this.functionalArea,
 			);
 			this.onOrgStructureChange({ id: changes.formValue.currentValue.org_structure });
+			this.ref.detectChanges();
 			const orgStructureLevels = {};
 			changes.formValue.currentValue.org_structure_units?.forEach((unit: Unit, index: number) => {
 				if (this.selectedOrgStructure) {
@@ -148,9 +149,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 					salaryScaleUnits[this.salaryScaleLevels[index]._id] = unit;
 				}
 			});
-
 			this.ref.detectChanges();
-
 			this.formGroup.patchValue({
 				...changes.formValue.currentValue,
 				sector: changes.formValue.currentValue.sector._id,
