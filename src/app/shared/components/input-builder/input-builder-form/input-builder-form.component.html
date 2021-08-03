@@ -24,11 +24,11 @@
 				<div class="col-12">
 					<hyr-form-input [form]="formGroup" [input]="isRequired"></hyr-form-input>
 				</div>
-				<div class="col-12">
+				<div hidden class="col-12">
 					<hyr-form-input [form]="formGroup" [input]="isNumber"></hyr-form-input>
 				</div>
-				<div class="d-flex col-12">
-					<hyr-form-input [form]="formGroup" [input]="inputLength"></hyr-form-input>
+				<div hidden class="d-flex col-12">
+					<hyr-form-input hidden [form]="formGroup" [input]="inputLength"></hyr-form-input>
 					<hyr-slider-range
 						*ngIf="formGroup.value?.inputLength"
 						[min]="0"
@@ -64,6 +64,9 @@
 							(clicked)="removeInputValue(index)"
 						></hyr-button>
 					</div>
+				</div>
+				<div class="d-flex my-3 ml-n2">
+					<hyr-form-input [input]="withComment" [form]="formGroup"></hyr-form-input>
 				</div>
 			</div>
 			<hyr-button

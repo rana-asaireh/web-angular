@@ -16,6 +16,7 @@ export class CheckboxComponent implements OnInit, OnChanges {
 	@Input() fGroupName = '';
 	imageLoadError = false;
 	apiPaths = apiPaths;
+	selectedCheckboxes: string[] = [];
 
 	constructor() {
 		this.input = {
@@ -31,7 +32,12 @@ export class CheckboxComponent implements OnInit, OnChanges {
 		};
 	}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		// preselect checkboxes for related checkboxes
+		if (this.input.config?.checkedValues) {
+			this.selectedCheckboxes = [...this.input.config?.checkedValues];
+		}
+	}
 
 	ngOnChanges(): void {}
 

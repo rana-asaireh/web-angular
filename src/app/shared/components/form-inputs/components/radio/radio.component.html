@@ -1,5 +1,13 @@
 <div [formGroup]="form" class="d-flex flex-column" [ngClass]="input.config?.classes" *ngIf="!input.config?.isNgbRadio">
-	<label class="mb-1">{{ input?.config?.mainRadioLabel }}</label>
+	<label class="mb-1" *ngIf="input?.config?.mainRadioLabel">
+		{{ input?.config?.mainRadioLabel }}
+		<span
+			*ngIf="input?.validation?.required"
+			[ngbTooltip]="'validation.is_required' | translate"
+			class="text-danger fs-13"
+			>*</span
+		>
+	</label>
 	<div class="d-flex" [ngClass]="input.config?.radioListClasses">
 		<div *ngFor="let radio of input?.config?.values; index as i" [ngClass]="radio.classes">
 			<input

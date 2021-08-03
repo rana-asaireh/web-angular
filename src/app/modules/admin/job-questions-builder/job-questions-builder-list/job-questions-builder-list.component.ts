@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Pagination } from '@shared/models/pagination.model';
-import { getPaginationInitials } from '@shared/constants';
+import { ADMIN_ROLES, getPaginationInitials } from '@shared/constants';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { Router } from '@angular/router';
@@ -9,6 +9,7 @@ import { FilterStatusOptions } from '@shared/models/user.model';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { JobQuestionsService } from '../service/job-questions.service';
 import { JobQuestions, JobQuestionsGroup } from '@shared/models/job-questions.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-job-questions-builder-list',
@@ -22,19 +23,18 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 	searchQuery: any = {
 		name: '',
 	};
-
 	loaded = false;
 	noResultsFound = false;
-	/// TODO:: Make them false
-	canCreate = true;
-	canUpdate = true;
-	canDelete = true;
+	canCreate = false;
+	canUpdate = false;
+	canDelete = false;
 	selectedFilter = FilterStatusOptions.ACTIVE;
 
 	constructor(
 		public modalService: NgbModal,
 		public translateService: TranslateService,
 		private router: Router,
+		private currentUserService: CurrentUserService,
 		private jobQuestionsService: JobQuestionsService, // private currentUserService: CurrentUserService,
 	) {}
 
@@ -45,22 +45,18 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 	}
 
 	initRoles(): void {
-		// TODO :: implement permessions
-		// this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_CREATE);
-		// this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_UPDATE);
-		// this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_DELETE);
+		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.QUESTIONNAIRE_CREATE);
+		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.QUESTIONNAIRE_UPDATE);
+		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.QUESTIONNAIRE_DELETE);
 	}
 
 	getJobQuestionGroupsList(
 		page: number = 1,
 		searchQuery: any = { query: '', filter: FilterStatusOptions.ACTIVE },
 	): void {
-		console.log(this.selectedFilter);
-		console.log(searchQuery);
 		// TODO:: check pagaination
 		this.jobQuestionsService.getAll(page, searchQuery).subscribe(
 			(data: JobQuestions) => {
-				console.log(data);
 				// this.setPagination(1, forms.totalDocs, forms.limit);
 				this.loading = false;
 				this.loaded = true;
@@ -89,8 +85,6 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 		this.loading = true;
 		this.searchQuery.query = $event.query;
 		this.searchQuery.filter = $event.filter;
-
-		console.log(this.searchQuery);
 		this.getJobQuestionGroupsList(1, this.searchQuery);
 	}
 

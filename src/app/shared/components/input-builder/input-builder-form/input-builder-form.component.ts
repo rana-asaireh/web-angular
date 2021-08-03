@@ -31,6 +31,9 @@ export class InputBuilderFormComponent implements OnInit {
 			{ id: 2, key: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES.key, value: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES.value },
 			{ id: 3, key: INPUT_BUILDER_TYPES.SINGLE_CHOICES.key, value: INPUT_BUILDER_TYPES.SINGLE_CHOICES.value },
 		],
+		validation: {
+			required: true,
+		},
 	});
 	inputLabel: InputBase<string> = new TextArea({
 		key: 'inputLabel',
@@ -41,6 +44,16 @@ export class InputBuilderFormComponent implements OnInit {
 		},
 		config: {
 			rows: 2,
+		},
+	});
+	withComment = new Checkbox({
+		key: 'withComment',
+		label: 'settings.form_builder.with_comment',
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-0',
+			hideTopLabel: true,
+			isSwitch: true,
 		},
 	});
 	inputPlaceHolder: InputBase<string> = new TextBox({
@@ -56,7 +69,7 @@ export class InputBuilderFormComponent implements OnInit {
 	});
 	isNumber: InputBase<boolean> = new Checkbox({
 		value: false,
-		key: 'isRequired',
+		key: 'isNumber',
 		label: 'settings.form_builder.number',
 		config: { hideTopLabel: true },
 	});
@@ -91,6 +104,8 @@ export class InputBuilderFormComponent implements OnInit {
 	initializeForm(): void {
 		// in update case init the values
 		if (this.inputData) {
+			this.withComment.value = this.inputData?.with_comment;
+			this.isRequired.value = this.inputData?.validations?.exists;
 			this.inputTypes.value = this.inputData.type;
 			this.inputPlaceHolder.value = this.inputData.placeholder;
 			this.inputLabel.value = this.inputData.label;
@@ -100,7 +115,9 @@ export class InputBuilderFormComponent implements OnInit {
 			this.inputLabel,
 			this.inputPlaceHolder,
 			this.isRequired,
+			this.isNumber,
 			this.inputLength,
+			this.withComment,
 		]);
 
 		this.formGroup.addControl('inputValues', this.fb.array([]));
@@ -147,6 +164,7 @@ export class InputBuilderFormComponent implements OnInit {
 			placeholder: formValues.inputPlaceHolder ? formValues.inputPlaceHolder : '',
 			label: formValues.inputLabel,
 			type: formValues.inputTypes,
+			with_comment: formValues.withComment,
 			validations: {
 				exists: !!formValues.isRequired,
 			},

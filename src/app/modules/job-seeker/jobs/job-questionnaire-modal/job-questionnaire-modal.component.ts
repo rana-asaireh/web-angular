@@ -40,9 +40,13 @@ export class JobQuestionnaireModalComponent implements OnInit {
 			for (const [key, value] of Object.entries(this.formGroup.value as any)) {
 				if (question.label === key) {
 					question.answer = typeof value === 'string' ? ([value] as string[]) : (value as string[]);
-					questions.push(question);
+					if (this.formGroup.value[key + '_comment']) {
+						question.comment = this.formGroup.value[key + '_comment'];
+					}
 				}
 			}
+
+			questions.push(question);
 		});
 
 		if (this.formGroup.valid && this.questionnaireData) {

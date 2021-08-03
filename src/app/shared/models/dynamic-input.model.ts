@@ -6,6 +6,8 @@ export interface DynamicInput {
 	validations: Validations;
 	options: Option[];
 	answer: string[];
+	with_comment: boolean;
+	comment: string;
 }
 
 export interface Validations {

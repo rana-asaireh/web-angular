@@ -613,7 +613,9 @@
             "choices_list": "Choices List",
             "insert_answer": "Insert Answer",
             "insert_choice": "Insert Choice",
-            "answer_choice": "Answer Choice"
+            "answer_choice": "Answer Choice",
+            "with_comment": "With Comment",
+            "please_clarify_your_answer": "Please clarify your Answer"
 
         },
 		"dictionary": {
@@ -1484,7 +1486,8 @@
 		"average_score": "Average Score",
 		"reason_with_question_mark": "Reason?",
 		"matching_score": "Matching Score",
-		"applied": "Applied"
+		"applied": "Applied",
+        "questionnaire": "Questionnaire"
 	},
 	"candidate_search": {
 		"all_candidates": "All candidates",

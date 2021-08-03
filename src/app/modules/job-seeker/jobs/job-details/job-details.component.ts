@@ -126,6 +126,7 @@ export class JobDetailsComponent implements OnInit {
 	}
 
 	sendApplyRequest(questionnaireAnswers: DynamicInput | null = null): void {
+		console.log(questionnaireAnswers);
 		this.jobSeekerJobsService.applyForJob(this.jobId, questionnaireAnswers).subscribe(
 			() => {
 				this.jobDetails.applied = true;

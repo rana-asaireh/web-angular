@@ -89,11 +89,13 @@
 	<div class="btn-group form-check form-switch d-flex flex-column" [formGroup]="form">
 		<label *ngFor="let checkBox of input.config?.values" class="mb-0">
 			<input
+				[disabled]="input.config?.isReadOnly"
 				(change)="onCheckboxChange($event)"
 				type="checkbox"
 				[name]="checkBox['key']"
 				[id]="checkBox['key']"
 				[value]="checkBox['value']"
+				[checked]="selectedCheckboxes.includes(checkBox.value)"
 				[ngClass]="input.config?.classes"
 			/>
 			<span class="fs-14 label mt-1 mx-1" [ngClass]="'px-2' + ' ' + input.config?.labelClasses">

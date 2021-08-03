@@ -129,6 +129,9 @@ export const ADMIN_ROLES = {
 	AGENCY_UPDATE: 'agency_update',
 	AGENCY_DELETE: 'agency_delete',
 	AGENCY_LIST: 'agency_list',
+	QUESTIONNAIRE_CREATE: 'questionnaire_create',
+	QUESTIONNAIRE_DELETE: 'questionnaire_update',
+	QUESTIONNAIRE_UPDATE: 'questionnaire_delete',
 };
 
 export function getPaginationInitials(): Pagination {

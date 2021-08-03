@@ -1,12 +1,12 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { INPUT_BUILDER_TYPES } from '@shared/constants';
-import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 
 @Component({
 	selector: 'hyr-dynamic-input-painter',
@@ -17,6 +17,7 @@ export class DynamicInputPainterComponent implements OnInit {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() inputData: DynamicInput | undefined;
 	@Input() index = 0;
+	@Input() disabled = false;
 	inputSchema: InputBase<any> = {
 		config: undefined,
 		controlType: undefined,
@@ -29,22 +30,41 @@ export class DynamicInputPainterComponent implements OnInit {
 		validation: undefined,
 		value: undefined,
 	};
-	inputSchemas: any = [];
 	inputBuilderTypes = INPUT_BUILDER_TYPES;
+	comment!: InputBase<string>;
 
 	constructor(private inputsGenerator: InputsGeneratorService) {}
 
 	ngOnInit(): void {
-		this.generateInputSchema();
+		if (this.inputData) {
+			this.comment = new TextArea({
+				key: this.inputData.label + '_comment',
+				label: '',
+				value: '',
+				placeholder: 'settings.form_builder.please_clarify_your_answer',
+				validation: {
+					required: true,
+				},
+				config: {
+					hideTopLabel: true,
+					classes: 'mt-2',
+				},
+			});
+			this.generateInputSchema();
+		}
 	}
 
 	generateInputSchema(): void {
 		switch (this.inputData?.type) {
 			case this.inputBuilderTypes.FREE_TEXT.key:
-				this.inputSchema = new TextBox({
+				this.inputSchema = new TextArea({
 					key: this.inputData.label,
 					label: this.inputData.label,
+					value: this.inputData.answer ? this.inputData.answer[0] : '',
 					placeholder: this.inputData.placeholder ? this.inputData.placeholder : this.inputData.label,
+					config: {
+						isReadOnly: this.disabled,
+					},
 					validation: {
 						required: this.inputData?.validations?.exists,
 					},
@@ -59,7 +79,9 @@ export class DynamicInputPainterComponent implements OnInit {
 				this.inputSchema = new Radio({
 					key: this.inputData.label,
 					label: '',
+					value: this.inputData.answer ? this.inputData.answer[0] : '',
 					config: {
+						isReadOnly: this.disabled,
 						mainRadioLabel: this.inputData.label,
 						hideTopLabel: true,
 						radioListClasses: 'flex-column',
@@ -67,10 +89,9 @@ export class DynamicInputPainterComponent implements OnInit {
 							return { value: inputOption.option, label: inputOption.option };
 						}),
 					},
-					// validation: {
-					//     required: this.inputData?.validation?.exists,
-					//     hideTopLabel: true
-					// },
+					validation: {
+						required: this.inputData?.validations?.exists,
+					},
 				});
 				this.formGroup.addControl(
 					this.inputSchema.key,
@@ -82,8 +103,10 @@ export class DynamicInputPainterComponent implements OnInit {
 				this.inputSchema = new Checkbox({
 					key: this.inputData.label,
 					label: this.inputData.label,
-					value: true,
+					value: false,
 					config: {
+						isReadOnly: this.disabled,
+						checkedValues: this.inputData?.answer,
 						values: this.inputData?.options.map((option: any) => {
 							return {
 								key: option._id,
@@ -91,10 +114,9 @@ export class DynamicInputPainterComponent implements OnInit {
 							};
 						}),
 					},
-					// validation: {
-					//     required: this.inputData?.validations?.exists,
-					//     hideTopLabel: true
-					// },
+					validation: {
+						required: this.inputData?.validations?.exists,
+					},
 				});
 
 				this.formGroup.addControl(
@@ -102,6 +124,16 @@ export class DynamicInputPainterComponent implements OnInit {
 					this.inputsGenerator.generateFormArray(this.inputSchema),
 				);
 				break;
+		}
+		if (this.inputData?.with_comment) {
+			if (this.comment.config && this.disabled) {
+				this.comment.config.isReadOnly = true;
+			}
+			this.comment.value = this.inputData.comment;
+			this.formGroup.addControl(
+				this.inputData.label + '_comment',
+				this.inputsGenerator.generateFormControl(this.comment),
+			);
 		}
 	}
 }
