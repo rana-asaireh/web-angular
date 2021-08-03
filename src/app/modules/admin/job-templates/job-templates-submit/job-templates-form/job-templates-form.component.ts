@@ -22,6 +22,10 @@ import { OrgStructureService } from '../../../org-structure/service/org-structur
 import { JobPostSubmitService } from '../../../man-power-plan/job-posts-list/job-submit/job-post-submit.service';
 import { ScaleLevel } from '@shared/models/salary-scale';
 import { SalaryScaleService } from '../../../offer-settings/salary-scale/service/salary-scale.service';
+import { ListService } from '../../../dropdown-values/list/list.service';
+import { apiPaths } from '@shared/api-paths';
+import { LanguagesService } from '../../../dropdown-values/languages/languages.service';
+import { SkillsService } from '../../../dropdown-values/skills/skills.service';
 
 @Component({
 	selector: 'hyr-job-templates-form',
@@ -104,8 +108,62 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			labelSize: 'fs-15',
 		},
 	});
-
 	orgStructureLevelSchemas: Dropdown<{}>[] = [];
+	education = new Dropdown({
+		key: 'education',
+		value: '',
+		label: 'man_power_plan.minimum_education',
+		placeholder: 'job_seeker.select',
+		options: [],
+		config: {
+			isSearchable: true,
+			currentOption: {},
+		},
+	});
+	languages = new Dropdown({
+		key: 'languages',
+		value: '',
+		label: 'man_power_plan.languages_known',
+		placeholder: 'job_seeker.select',
+		options: [],
+		config: {
+			isSearchable: true,
+			multiple: true,
+			currentOption: {},
+		},
+	});
+	skills = new Dropdown({
+		key: 'skills',
+		value: '',
+		label: 'man_power_plan.skills',
+		placeholder: 'job_seeker.select',
+		options: [],
+		config: {
+			isSearchable: true,
+			multiple: true,
+			currentOption: {},
+		},
+	});
+	yearsOfExperienceFrom = new TextBox({
+		key: 'yearsOfExperienceFrom',
+		value: '',
+		label: 'man_power_plan.years_of_experience_from',
+		placeholder: 'man_power_plan.from',
+		type: 'number',
+		validation: {
+			min: 0,
+		},
+	});
+	yearsOfExperienceTo = new TextBox({
+		key: 'yearsOfExperienceTo',
+		value: '',
+		label: 'man_power_plan.years_of_experience_to',
+		placeholder: 'man_power_plan.to',
+		type: 'number',
+		validation: {
+			min: 0,
+		},
+	});
 
 	constructor(
 		private inputsService: InputsGeneratorService,
@@ -116,7 +174,11 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		private fb: FormBuilder,
 		private salaryScaleService: SalaryScaleService,
 		private ref: ChangeDetectorRef,
+		private listService: ListService,
+		private languagesService: LanguagesService,
+		private skillsService: SkillsService,
 	) {}
+
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.formValue.currentValue && this.sector.config && this.functionalArea.config) {
 			this.sector = this.setupCurrentOption(
@@ -175,6 +237,11 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			this.jobTitle,
 			this.title,
 			this.orgStructure,
+			this.education,
+			this.languages,
+			this.skills,
+			this.yearsOfExperienceFrom,
+			this.yearsOfExperienceTo,
 		]);
 		this.getFunctionalAreasList();
 		this.getSectorsList();
@@ -183,10 +250,15 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			this.salaryScaleLevels = data;
 			this.addSalaryScaleLevels(data);
 		});
+		this.getEducationList();
+		this.getLanguageList();
+		this.getSkillList();
 	}
+
 	get salaryScaleLevelsFormGroup(): FormGroup {
 		return this.formGroup.get('salary_scale_units') as FormGroup;
 	}
+
 	onSubmit(): void {
 		if (this.formGroup.valid) {
 			this.formSubmitted.emit(this.formGroup.value);
@@ -200,12 +272,14 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 				this.setupDropDownOptions(data.docs, this.functionalArea);
 			});
 	}
+
 	getOrgStructuresList(): void {
 		this.orgStructureService.getCurrentUserOrgStructures().subscribe((currentUserOrgStructures: any) => {
 			this.setupDropDownOptions(currentUserOrgStructures, this.orgStructure);
 			this.orgStructureList = currentUserOrgStructures;
 		});
 	}
+
 	setupCurrentOption(currentOption: { id: number; key: string; value: string }, input: InputBase): InputBase<{}> {
 		return {
 			...input,
@@ -215,6 +289,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			},
 		};
 	}
+
 	addSalaryScaleLevels(salaryScaleLevels: ScaleLevel[]): void {
 		// delete all salaryScaleLevel controls
 		this.formGroup.removeControl('salary_scale_units');
@@ -257,6 +332,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			}),
 		);
 	}
+
 	get jobDescriptionField(): AbstractControl {
 		return this.formGroup.controls.job_description;
 	}
@@ -264,9 +340,11 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	get jobRequirementsField(): AbstractControl {
 		return this.formGroup.controls.job_requirements;
 	}
+
 	valueChanged(value: string, field: AbstractControl): void {
 		field.setValue(value);
 	}
+
 	getSectorsList(searchQuery: any = ''): void {
 		this.sectorsService
 			.getSectorsList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
@@ -274,6 +352,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 				this.setupDropDownOptions(data.docs, this.sector);
 			});
 	}
+
 	get orgStructureLevelControlLevels(): FormGroup {
 		return this.formGroup.get('org_structure_units') as FormGroup;
 	}
@@ -320,6 +399,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			this.orgStructureLevelSchemas = [];
 		}
 	}
+
 	onOrgStructureLevelUnitRemoved(index: number): void {
 		// remove the options for the lower levels
 		this.orgStructureLevelSchemas.forEach((levelSchema, i) => {
@@ -366,5 +446,35 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 				}
 			}
 		}
+	}
+
+	getEducationList(term = ''): void {
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.educationLevels,
+				{ name: term },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+			)
+			.subscribe(data => {
+				this.setupDropDownOptions(data.docs, this.education);
+			});
+	}
+
+	getLanguageList(term = ''): void {
+		this.languagesService
+			.getLanguagesList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+			.subscribe(data => {
+				this.setupDropDownOptions(data.docs, this.languages);
+			});
+	}
+
+	getSkillList(term = ''): void {
+		this.skillsService.getSkillsList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST).subscribe(data => {
+			this.setupDropDownOptions(data.docs || [], this.skills);
+		});
+	}
+
+	textBoxUpdated(event: any): void {
+		console.log(event);
 	}
 }

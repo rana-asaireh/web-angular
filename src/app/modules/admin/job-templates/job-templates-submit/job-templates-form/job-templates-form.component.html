@@ -8,7 +8,6 @@
 			<hyr-form-input class="col-12 col-md-4" [input]="code" [form]="formGroup"></hyr-form-input>
 			<hyr-form-input class="col-12 col-md-4" [input]="jobTitle" [form]="formGroup"></hyr-form-input>
 		</div>
-
 		<div class="row my-1">
 			<hyr-form-input
 				class="col-12 col-md-4"
@@ -22,6 +21,42 @@
 				[form]="formGroup"
 				(dropDownSearch)="getFunctionalAreasList($event)"
 			></hyr-form-input>
+		</div>
+		<div class="row my-1">
+			<hyr-form-input
+				class="col-12 col-md-4"
+				[input]="education"
+				[form]="formGroup"
+				(dropDownSearch)="getEducationList($event.data.term)"
+			></hyr-form-input>
+			<hyr-form-input
+				class="col-12 col-md-4"
+				[input]="languages"
+				[form]="formGroup"
+				(dropDownSearch)="getLanguageList($event.data.term)"
+			></hyr-form-input>
+		</div>
+		<div class="row my-1">
+			<hyr-form-input
+				class="col-12 col-md-4"
+				[input]="skills"
+				[form]="formGroup"
+				(dropDownSearch)="getSkillList($event.data.term)"
+			></hyr-form-input>
+			<div class="col-12 col-md-4 row">
+				<hyr-form-input
+					class="col-sm-12 col-md-4"
+					[input]="yearsOfExperienceFrom"
+					[form]="formGroup"
+					(textBoxUpdated)="textBoxUpdated($event)"
+				></hyr-form-input>
+				<hyr-form-input
+					class="col-sm-12 col-md-4"
+					[input]="yearsOfExperienceTo"
+					[form]="formGroup"
+					(textBoxUpdated)="textBoxUpdated($event)"
+				></hyr-form-input>
+			</div>
 		</div>
 		<div class="row my-1">
 			<div class="col-12 py-3">
