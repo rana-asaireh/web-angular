@@ -39,6 +39,16 @@
 						'talent_acquisition.pending' | translate
 					}}</span>
 				</div>
+				<div class="w-100 my-2">
+					<hyr-button
+						type="button"
+						class="w-100"
+						classes="btn-primary w-100"
+						label="talent_acquisition.view_evaluation_form"
+						(clicked)="evaluationResultsService.viewEvaluationForm(evaluationResult, false, true)"
+					>
+					</hyr-button>
+				</div>
 			</div>
 		</div>
 		<div class="d-flex mt-3">

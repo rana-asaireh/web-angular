@@ -37,7 +37,7 @@
 				*ngIf="canViewEvaluation && evaluationResult.score"
 				label="talent_acquisition.view_evaluation_form"
 				classes="btn-sm btn-outline-primary fs-13"
-				(clicked)="viewEvaluationForm(evaluationResult)"
+				(clicked)="evaluationResultsService.viewEvaluationForm(evaluationResult, false, true)"
 			></hyr-button>
 		</div>
 	</div>
