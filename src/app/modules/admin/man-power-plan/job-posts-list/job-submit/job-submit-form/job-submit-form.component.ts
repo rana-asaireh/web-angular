@@ -788,9 +788,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					return acc;
 				}, {});
 				const salaryScaleLevels = (this.salaryScaleLevels as SalaryScaleLevel[])?.reduce(
-					(acc: any, current, index) => {
+					(acc: any, current) => {
 						const key = this.jobPostSubmitService.getLevelControlName('salaryScaleLevels', current);
-						acc[key] = template.salary_scale_units[index];
+						const salaryScaleUnit = template.salary_scale_units.find((unit: Unit) => {
+							return unit.level === current._id;
+						});
+						if (salaryScaleUnit) {
+							acc[key] = salaryScaleUnit._id;
+						}
 						return acc;
 					},
 					{},
