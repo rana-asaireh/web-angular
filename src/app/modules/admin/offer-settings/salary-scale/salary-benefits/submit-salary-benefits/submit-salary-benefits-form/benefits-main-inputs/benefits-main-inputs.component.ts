@@ -6,8 +6,8 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { CountriesAndCitiesService } from '../../../../../../dropdown-values/countries-and-cities/countries-and-cities.service';
 // import { OrgStructureService } from '../../../../../../org-structure/service/org-structure.service';
-import { BenefitItem, CandidateNationality } from '@shared/models/job-benefit.model';
-import { Nationality } from '@shared/models/profile.model';
+import { BenefitItem } from '@shared/models/job-benefit.model';
+import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 
 @Component({
 	selector: 'hyr-benefits-main-inputs',
@@ -83,7 +83,7 @@ export class BenefitsMainInputsComponent implements OnInit {
 		if (this.benefitDetails && this.action === 'update') {
 			this.country.value = this.benefitDetails.country?._id;
 			this.city.value = this.benefitDetails.city?._id;
-			this.nationality.value = this.benefitDetails.candidate_nationalities?.map((item: CandidateNationality) => {
+			this.nationality.value = this.benefitDetails.candidate_nationalities?.map((item: DropdownListItem) => {
 				return item._id;
 			});
 			// this.orgStructure.value = this.benefitDetails.organization_structure?._id;
@@ -165,7 +165,7 @@ export class BenefitsMainInputsComponent implements OnInit {
 				if (this.nationality.config) {
 					// if nationality not in the list
 					this.benefitDetails?.candidate_nationalities.map((item: any) => {
-						const candidateNationalityIndex = data.docs.findIndex((nationality: Nationality) => {
+						const candidateNationalityIndex = data.docs.findIndex((nationality: DropdownListItem) => {
 							return nationality._id === item._id;
 						});
 						if (candidateNationalityIndex < 0) {
