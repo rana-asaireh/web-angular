@@ -110,6 +110,7 @@ export interface JobPostField {
 	disabled?: boolean;
 	lastRequestedPage?: number;
 	lastScroll?: number;
+	value?: any;
 }
 
 export interface OrgStructureUnit {

@@ -42,13 +42,14 @@ import { GendersService } from '../../../../dropdown-values/genders/genders.serv
 import { MaritalStatusesService } from '../../../../dropdown-values/marital-status/marital-statuses.service';
 import { BenefitsService } from '../../../../dropdown-values/benifts/benefits.service';
 import { ListService } from '../../../../dropdown-values/list/list.service';
-import { Role, User } from '@shared/models/user.model';
+import { User } from '@shared/models/user.model';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { apiPaths } from '@shared/api-paths';
 import { isScrolledNearEndBy } from '@shared/utilities/dropdown-scroll';
 import { JobPostSubmitService } from '../job-post-submit.service';
 import { JobPostFieldService } from '../job-post-field/job-post-field.service';
+import { fromNgbDateToDate, generateDateObject } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -61,11 +62,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() orgStructureList: OrgStructure[] = [];
 	@Input() adminList: AdminsList | null = null;
 	@Input() recruitersList: AdminsList | null = null;
+	@Input() hiringManagersList: AdminsList | null = null;
 	@Input() salaryScaleLevels: ScaleLevel[] = [];
 	@Input() nominatedCandidatesCVsUploaded!: boolean[];
 	@Input() nominatedCandidatesEmailsUnique!: boolean[];
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() isFullDetailsChanged: EventEmitter<boolean> = new EventEmitter();
+	today = new Date();
 	title: InputBase<string> = new TextBox({
 		key: 'title',
 		label: 'man_power_plan.job_title',
@@ -195,6 +198,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			key: 'jobExpiryDate',
 			label: 'job_expiry_date',
 			classes: 'col-md-3 mb-3',
+			value: generateDateObject(new Date().setDate(this.today.getDate() + 1)),
 			validation: {
 				required: true,
 			},
@@ -388,7 +392,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					classes: 'col-md-6',
 					key: 'expectedMonthlySalaryFrom',
 					placeHolder: 'expected_monthly_salary_from',
-					validation: { required: true, min: 0 },
+					validation: { required: true, min: 1 },
 				},
 				{
 					classes: 'col-md-6 mt-2 mt-md-0',
@@ -699,6 +703,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	nationalitiesInfo!: { nationalitiesList: CountriesList; term: string };
 	countryInfo!: { countryList: CountriesList; term: string };
 	jobTemplatesList: any;
+	jobExpiryDateSchema: InputBase | undefined;
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
@@ -1014,7 +1019,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						hideTopLabel: true,
 					},
 					// here we need to filter approvers dropdown to show the selected
-					options: this.adminList?.docs.map((admin, adminIndex) => {
+					options: this.hiringManagersList?.docs.map((admin, adminIndex) => {
 						return {
 							id: adminIndex,
 							key: admin._id,
@@ -1230,17 +1235,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	onSubmit(): void {}
 
 	setRecruitersInDropdown(): void {
-		this.recruiters.options = this.recruitersList?.docs
-			.filter(recruiter => {
-				return (recruiter.roles as Role[]).some((role: Role) => role.name === 'Recruiter');
-			})
-			.map((recruiter, index) => {
-				return {
-					key: recruiter._id,
-					id: index,
-					value: this.fullNamePipe.transform(recruiter as any),
-				};
-			});
+		this.recruiters.options = this.recruitersList?.docs.map((recruiter, index) => {
+			return {
+				key: recruiter._id,
+				id: index,
+				value: this.fullNamePipe.transform(recruiter),
+			};
+		});
 	}
 
 	loadCountries(page: number, keepOldValues: boolean, fieldName: string, term?: string): void {
@@ -1534,30 +1535,63 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		const inputObj = event.input || event.event.input;
 		const value = event.control ? event.control.value : event.event.control.value;
 		if (inputObj.key === 'yearsOfExperienceFrom') {
-			this.validateFromToFields(
-				'yearsOfExperienceFrom',
+			this.jobPostSubmitService.validateFromToFields(
 				'yearsOfExperienceTo',
 				Number(value) + 1,
 				event.schema as InputBase[],
 			);
 		} else if (inputObj.key === 'expectedMonthlySalaryFrom') {
-			this.validateFromToFields(
-				'expectedMonthlySalaryFrom',
+			this.jobPostSubmitService.validateFromToFields(
 				'expectedMonthlySalaryTo',
 				Number(value) + 1,
+				event.schema as InputBase[],
+			);
+		} else if (inputObj.key === 'yearsOfExperienceTo') {
+			this.jobPostSubmitService.validateFromToFields(
+				'yearsOfExperienceTo',
+				Number(this.form.value.yearsOfExperienceFrom) + 1,
+				event.schema as InputBase[],
+			);
+		} else if (inputObj.key === 'expectedMonthlySalaryTo') {
+			this.jobPostSubmitService.validateFromToFields(
+				'expectedMonthlySalaryTo',
+				Number(this.form.value.expectedMonthlySalaryFrom) + 1,
 				event.schema as InputBase[],
 			);
 		}
 	}
 
-	validateFromToFields(fromKey: string, toKey: string, toMinValue: number, schemas: InputBase[]): void {
-		const toField = schemas.find(schema => schema.key === toKey);
-		if (toField && toField.validation) {
-			toField.validation.min = toMinValue;
+	dateUpdated(event: any, field: JobPostField): void {
+		if (field.key === 'jobStartDate') {
+			const minDate = fromNgbDateToDate(event.date);
+			minDate.setDate(minDate.getDate() + 1);
+			if (this.jobExpiryDateSchema && this.jobExpiryDateSchema.validation) {
+				this.jobExpiryDateSchema.validation.min = {
+					day: minDate.getDate(),
+					month: minDate.getMonth() + 1,
+					year: minDate.getFullYear(),
+				};
+			}
+		} else if (field.key === 'jobExpiryDate') {
+			const expiryDateValue = fromNgbDateToDate(event.date);
+			if (
+				expiryDateValue <= fromNgbDateToDate(this.form.get('jobStartDate')?.value) &&
+				this.jobExpiryDateSchema &&
+				this.jobExpiryDateSchema.validation
+			) {
+				const minDate = fromNgbDateToDate(this.form.get('jobStartDate')?.value);
+				minDate.setDate(minDate.getDate() + 1);
+				this.jobExpiryDateSchema.validation.min = {
+					day: minDate.getDate(),
+					month: minDate.getMonth() + 1,
+					year: minDate.getFullYear(),
+				};
+			}
 		}
-		if (Number(this.form.get(toKey)?.value) <= Number(this.form.get(fromKey)?.value)) {
-			this.form.get(toKey)?.setValue(toMinValue);
-		}
+	}
+
+	jobExpiryDateSchemaCreated(event: any): void {
+		this.jobExpiryDateSchema = event;
 	}
 
 	get jobDescription(): AbstractControl {
