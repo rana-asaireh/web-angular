@@ -8,25 +8,31 @@ import { environment } from 'src/environments/environment';
 	styleUrls: ['./maps.component.scss'],
 })
 export class MapsComponent implements OnInit, OnChanges {
-	@Input() placeToSearchFor = '';
+	@Input() placeToSearchFor = '/';
 	@Input() width = '';
 	@Input() height = '';
 	apiKey = environment.googleMapsApiKey;
 	srcUrl: any;
+	loading = false;
 
 	constructor(private sanitizer: DomSanitizer) {}
 
 	ngOnInit(): void {
 		this.srcUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
-			`https://www.google.com/maps/embed/v1/place?key=${this.apiKey}&q=${this.placeToSearchFor}`,
+			`${environment.googleMapsApiPath}?key=${this.apiKey}&q=${this.placeToSearchFor}`,
 		);
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.placeToSearchFor) {
 			this.srcUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
-				`https://www.google.com/maps/embed/v1/place?key=${this.apiKey}&q=${this.placeToSearchFor}`,
+				`${environment.googleMapsApiPath}?key=${this.apiKey}&q=${this.placeToSearchFor}`,
 			);
+			this.loading = true;
 		}
+	}
+
+	onLoad(): void {
+		this.loading = !this.loading;
 	}
 }

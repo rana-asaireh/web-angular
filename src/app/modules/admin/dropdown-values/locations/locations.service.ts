@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
-import { LocationModel, LocationList } from '@shared/models/locations.model';
+import { LocationModel, LocationList, LocationGetModel } from '@shared/models/locations.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -21,15 +21,16 @@ export class LocationsService {
 	}
 
 	updateLocation(id: string, locationInformation: LocationModel): Observable<any> {
-		return this.http.put(
-			`${apiPaths.admin.dropdownValues.locations.update.replace('{id}', id)}`,
-			locationInformation,
-		);
+		return this.http.put(apiPaths.admin.dropdownValues.locations.update.replace('{id}', id), locationInformation);
 	}
 
 	deleteLocation(id: string, restore?: boolean): Observable<any> {
 		return this.http.delete(
 			`${apiPaths.admin.dropdownValues.locations.delete.replace('{id}', id)}?_restore=${restore}`,
 		);
+	}
+
+	getLocationById(id: string): Observable<LocationGetModel> {
+		return this.http.get<LocationGetModel>(apiPaths.admin.dropdownValues.locations.getItem.replace('{id}', id));
 	}
 }

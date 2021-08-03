@@ -1,17 +1,20 @@
 <div>
-	<div *ngIf="!editMode && interviewsList && !evaluationResults.length" class="bg-body pb-4">
-		<div *ngFor="let interview of interviewsList.docs" class="card w-100 mb-4 p-4">
+	<div *ngIf="!editMode && activeInterview && !evaluationResults.length" class="bg-body pb-4">
+		<div class="card w-100 mb-4 p-4">
 			<div class="d-flex justify-content-between align-items-center">
 				<h6>
 					{{ 'talent_acquisition.interview_details' | translate }}
 				</h6>
-				<h6 class="text-success" *ngIf="interview.details.response && interview.details.response.accepted">
+				<h6
+					class="text-success"
+					*ngIf="activeInterview.details.response && activeInterview.details.response.accepted"
+				>
 					{{ 'talent_acquisition.approved' | translate }}
 				</h6>
 				<h6
 					class="text-danger"
-					*ngIf="interview.details.response && !interview.details.response.accepted"
-					[ngbTooltip]="interview.details.response.reason"
+					*ngIf="activeInterview.details.response && !activeInterview.details.response.accepted"
+					[ngbTooltip]="activeInterview.details.response.reason"
 					placement="left"
 				>
 					{{ 'talent_acquisition.rejected' | translate }}
@@ -21,80 +24,58 @@
 			<div class="d-flex">
 				<div class="d-flex flex-column mr-2">
 					<label> {{ 'talent_acquisition.interview_date_and_time' | translate }}: </label>
-					<label *ngIf="getInterviewersList(interview)">
+					<label *ngIf="getInterviewersList(activeInterview)">
 						{{ 'talent_acquisition.interviewers' | translate }}:
 					</label>
 					<label> {{ 'talent_acquisition.duration' | translate }}: </label>
 					<label> {{ 'talent_acquisition.type' | translate }}: </label>
-					<label *ngIf="interview.details.type === INTERVIEW_CHANNEL.ONLINE">
+					<label *ngIf="activeInterview.details.type === INTERVIEW_CHANNEL.ONLINE">
 						{{ 'talent_acquisition.interview_link' | translate }}:
 					</label>
-					<label
-						*ngIf="
-							interview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE &&
-							interview.location &&
-							interview.location.directions_link
-						"
-					>
+					<label *ngIf="activeInterview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE">
 						{{ 'talent_acquisition.interview_venue' | translate }}:
 					</label>
 				</div>
 				<div class="d-flex flex-column">
-					<div class="mb-2" *ngIf="interview.slots.length > 1">
-						<a role="button" class="text-primary" (click)="openTimeDetailsForInterview(interview)">
+					<div class="mb-2" *ngIf="activeInterview.slots.length > 1">
+						<a role="button" class="text-primary" (click)="openTimeDetailsForInterview(activeInterview)">
 							{{ 'talent_acquisition.open_interview_date_time' | translate }}
 						</a>
 					</div>
-					<div class="mb-2" *ngIf="interview.slots.length === 1">
-						{{ interview.slots[0].time | date: 'd MMM, y  h:mm a' }}
+					<div class="mb-2" *ngIf="activeInterview.slots.length === 1">
+						{{ activeInterview.slots[0].time | date: 'd MMM, y  h:mm a' }}
 					</div>
-					<div class="mb-2" *ngIf="getInterviewersList(interview)">
-						{{ getInterviewersList(interview) }}
+					<div class="mb-2" *ngIf="getInterviewersList(activeInterview)">
+						{{ getInterviewersList(activeInterview) }}
 					</div>
 					<div class="mb-2">
-						{{ interview.details.duration }}
+						{{ activeInterview.details.duration }}
 						{{ 'talent_acquisition.min' | translate }}
 					</div>
 					<div class="mb-2">
-						{{ interview.details.type }}
+						{{ activeInterview.details.type }}
 					</div>
-					<div class="mb-2" *ngIf="interview.details.type === INTERVIEW_CHANNEL.ONLINE">
-						<a [href]="interview.details.online_meetings[0].link" target="_blank">
+					<div class="mb-2" *ngIf="activeInterview.details.type === INTERVIEW_CHANNEL.ONLINE">
+						<a [href]="activeInterview.details.online_meetings[0].link" target="_blank">
 							{{ 'talent_acquisition.click_here' | translate }}
 						</a>
 					</div>
 					<div
 						class="mb-2"
-						*ngIf="
-							interview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE &&
-							interview.location &&
-							interview.location.directions_link
-						"
+						*ngIf="interviewLocation && activeInterview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE"
 					>
-						<a
-							target="_blank"
-							[href]="
-								interview.location.directions_link +
-								interview.location.longitude +
-								',' +
-								interview.location.latitude
-							"
+						<span *ngIf="!interviewLocation.show_on_map">{{ interviewLocation.address }}</span>
+						<span
+							*ngIf="interviewLocation.show_on_map"
+							class="text-primary text-decoration-underline cursor-pointer"
+							(click)="openLocationOnMap(interviewLocation)"
 						>
-							{{ interview.location.address }}
-						</a>
+							{{ interviewLocation.address }}
+						</span>
 					</div>
 				</div>
 			</div>
 		</div>
-		<hyr-pagination
-			*ngIf="interviewsList.totalPages && interviewsList.totalPages > 1"
-			(valueChange)="changePage($event)"
-			[page]="pagination.page"
-			[collectionSize]="pagination.collectionSize"
-			[pageSize]="pagination.pageSize"
-			class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
-			[maxSize]="2"
-		></hyr-pagination>
 	</div>
 	<div *ngIf="evaluationResults.length && interviewersForActiveInterview.length" class="bg-body">
 		<hyr-evaluation-results

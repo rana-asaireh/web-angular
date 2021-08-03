@@ -64,7 +64,6 @@ import { TrailingZerosPipe } from './pipes/trailing-zeros.pipe';
 import { ReasonInputModalComponent } from './components/reason-input-modal/reason-input-modal.component';
 import { SafeHtmlPipe } from './pipes/safe-html.pipe';
 import { MapsComponent } from './components/maps/maps.component';
-import { GoogleMapsModule } from '@angular/google-maps';
 import { HttpClientModule, HttpClientJsonpModule } from '@angular/common/http';
 
 const components = [
@@ -134,7 +133,6 @@ const components = [
 		DndModule,
 		CKEditorModule,
 		IntlTelInputNgModule.forRoot(),
-		GoogleMapsModule,
 		HttpClientModule,
 		HttpClientJsonpModule,
 	],

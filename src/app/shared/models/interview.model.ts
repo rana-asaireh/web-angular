@@ -1,7 +1,6 @@
 import { Applicant } from './applicant';
 import { EvaluationFormGetModel } from './evaluation-forms.model';
 import { PaginatedResponse } from '@shared/models/paginated.model';
-import { LocationGetModel } from './locations.model';
 
 export interface OnlineMeeting {
 	_id: string;
@@ -96,7 +95,6 @@ export interface InterviewGETModel {
 	evaluation: Evaluation[];
 	evaluators: Evaluator[];
 	active: boolean;
-	location: LocationGetModel;
 }
 
 export interface InterviewGETModelPaginated extends PaginatedResponse {

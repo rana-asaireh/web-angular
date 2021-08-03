@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges, ViewChild } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -12,7 +12,6 @@ import {
 	INTERVIEW_DURATIONS_CUSTOM,
 	INTERVIEW_TIME_TYPE,
 	MEETING_LINK_TYPES,
-	getPaginationInitials,
 } from '@shared/constants';
 import { AdminsList } from '@shared/models/admin.model';
 import { EvaluationForms } from '@shared/models/evaluation-forms.model';
@@ -24,7 +23,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { Applicant } from '@shared/models/applicant';
 import { TimezonesService } from '@shared/services/timezones/timezones.service';
 import { Timezone } from '@shared/models/timezones.model';
-import { Interviewer, InterviewGETModel, InterviewGETModelPaginated } from '@shared/models/interview.model';
+import { Interviewer, InterviewGETModel } from '@shared/models/interview.model';
 import { User } from '@shared/models/user.model';
 import { formatDate } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
@@ -33,9 +32,9 @@ import { NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { populateDropDownItems } from '@shared/utilities/drop-down-items';
-import { Pagination } from '@shared/models/pagination.model';
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
-import { LocationList } from '@shared/models/locations.model';
+import { LocationGetModel, LocationList } from '@shared/models/locations.model';
+import { MapsComponent } from '@shared/components/maps/maps.component';
 
 type SelectedDate = NgbDate & { slots: FormArray; dateString: string };
 export interface SelectedDates {
@@ -48,18 +47,16 @@ export interface SelectedDates {
 })
 export class InterviewActionComponent implements OnInit, OnChanges {
 	@Input() application!: Applicant;
-	@Input() interviewsList!: InterviewGETModelPaginated;
+	@Input() activeInterview: InterviewGETModel | undefined;
 	@Input() interviewForm: FormGroup = new FormGroup({});
 	@Input() editMode = false;
 	@Input() interviewFormSubmitted = false;
 	@Input() selectedDates: SelectedDates = {};
 	@Input() evaluationResults: EvaluationResult[] = [];
-	@Input() interviewersForActiveInterview: Interviewer[] = [];
+	interviewersForActiveInterview: Interviewer[] = [];
 	@Input() jobPost!: JobPostGETModel;
 	@ViewChild('interviewDateTimePopup') interviewDateTimePopup: any;
-	@Output() pageChanged = new EventEmitter<any>();
 
-	pagination: Pagination = getPaginationInitials();
 	INTERVIEW_DURATIONS_CUSTOM = INTERVIEW_DURATIONS_CUSTOM;
 	interviewDurations: any = [15, 30, 45, 60, INTERVIEW_DURATIONS_CUSTOM];
 	adminsList!: AdminsList;
@@ -100,6 +97,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	meetingLinkType!: Radio;
 	locationDropdown!: Dropdown;
 	locationList!: LocationList;
+	interviewLocation: LocationGetModel | undefined;
 
 	constructor(
 		private usersService: UsersService,
@@ -144,12 +142,14 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				this.setInterviewFormDefaultValues();
 			}
 		}
-		if (simpleChanges.interviewsList?.currentValue) {
-			this.setPagination(
-				this.interviewsList.page || 0,
-				this.interviewsList.totalDocs || 0,
-				this.interviewsList.limit || 0,
-			);
+		if (simpleChanges.activeInterview && this.activeInterview) {
+			this.interviewersForActiveInterview = this.activeInterview?.interviewers || [];
+			if (
+				this.activeInterview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE &&
+				this.activeInterview.details.address
+			) {
+				this.loadLocation(this.activeInterview.details.address);
+			}
 		}
 	}
 
@@ -589,17 +589,6 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		});
 	}
 
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		this.pagination.page = page;
-		this.pagination.collectionSize = collectionSize;
-		this.pagination.pageSize = pageSize;
-	}
-
-	changePage(event: any): void {
-		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.pageChanged.emit(this.pagination.page);
-	}
-
 	loadLocations(name = ''): Observable<LocationList> {
 		return this.locationsService.getLocationsList({ name });
 	}
@@ -608,5 +597,22 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		this.loadLocations(event.data.term).subscribe(data => {
 			this.locationDropdown.options = populateDropDownItems(data.docs);
 		});
+	}
+
+	loadLocation(id: string): void {
+		this.locationsService.getLocationById(id).subscribe(data => {
+			this.interviewLocation = data;
+		});
+	}
+
+	openLocationOnMap(location: LocationGetModel): void {
+		const modalReference = this.modalService.open(MapsComponent, { size: 'lg' });
+		modalReference.componentInstance.placeToSearchFor = location.address;
+		modalReference.componentInstance.width = '100%';
+		modalReference.componentInstance.height = '500';
+		modalReference.result.then(
+			() => {},
+			() => {},
+		);
 	}
 }

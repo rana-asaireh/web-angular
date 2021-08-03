@@ -3,13 +3,16 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
+import { MapsComponent } from '@shared/components/maps/maps.component';
 import { DAYS_OF_WEEK, FIXED_ROLES, INTERVIEW_CHANNEL, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { EvaluationFormGetModel, EvaluationSubmitModel } from '@shared/models/evaluation-forms.model';
 import { Evaluation, InterviewGETModel } from '@shared/models/interview.model';
+import { LocationGetModel } from '@shared/models/locations.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { getDifferenceInDays } from '@shared/utilities/dates';
+import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 import { EvaluationFormService } from 'src/app/modules/admin/evaluation-form/service/evaluation-form.service';
 import { StandardEvaluationFormComponent } from 'src/app/modules/admin/evaluation-form/standard-evaluation/standard-evaluation-form/standard-evaluation-form.component';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
@@ -36,6 +39,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	fullNamePipe = new FullNamePipe();
 	interviewChannel = INTERVIEW_CHANNEL;
 	scoreFullMark = 5;
+	interviewLocation: LocationGetModel | undefined;
 
 	constructor(
 		private datePipe: DatePipe,
@@ -45,12 +49,16 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
 		private currentUserService: CurrentUserService,
+		private locationsService: LocationsService,
 	) {}
 
 	ngOnInit(): void {
 		this.checkPermissions();
 		this.formatInterviewerStr();
 		this.getInterviewTime();
+		if (this.interview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE && this.interview.details.address) {
+			this.loadLocation(this.interview.details.address);
+		}
 	}
 
 	formatInterviewerStr(): void {
@@ -200,5 +208,22 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	checkPermissions(): void {
 		this.hasPermission =
 			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) || this.currentUserService.isSuperAdmin();
+	}
+
+	loadLocation(id: string): void {
+		this.locationsService.getLocationById(id).subscribe(data => {
+			this.interviewLocation = data;
+		});
+	}
+
+	openLocationOnMap(location: LocationGetModel): void {
+		const modalReference = this.modalService.open(MapsComponent, { size: 'lg' });
+		modalReference.componentInstance.placeToSearchFor = location.address;
+		modalReference.componentInstance.width = '100%';
+		modalReference.componentInstance.height = '500';
+		modalReference.result.then(
+			() => {},
+			() => {},
+		);
 	}
 }

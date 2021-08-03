@@ -80,16 +80,14 @@ export class LocationsComponent implements OnInit {
 					this.updateLocation(location._id, {
 						name: result.name,
 						address: result.address,
-						longitude: 10.5,
-						latitude: 10.5,
+						show_on_map: result.showOnMap,
 					});
 				} else {
 					// create
 					this.createLocation({
 						name: result.name,
 						address: result.address,
-						longitude: 10.5,
-						latitude: 10.5,
+						show_on_map: result.showOnMap,
 					});
 				}
 			},

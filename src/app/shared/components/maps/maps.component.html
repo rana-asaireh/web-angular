@@ -1,1 +1,15 @@
-<iframe [width]="width" [height]="height" style="border: 0" loading="lazy" allowfullscreen [src]="srcUrl"> </iframe>
+<div class="d-flex justify-content-center text-primary p-5" *ngIf="loading">
+	<hyr-btn-spinner></hyr-btn-spinner>
+</div>
+<div [ngClass]="{ 'd-none': loading }">
+	<iframe
+		[width]="width"
+		[height]="height"
+		style="border: 0"
+		loading="lazy"
+		allowfullscreen
+		[src]="srcUrl"
+		(load)="onLoad()"
+	>
+	</iframe>
+</div>

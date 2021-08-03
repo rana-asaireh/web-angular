@@ -54,24 +54,17 @@
 				</div>
 				<div
 					class="d-flex"
-					*ngIf="
-						interview.details.type === interviewChannel.FACE_TO_FACE &&
-						interview.location &&
-						interview.location.directions_link
-					"
+					*ngIf="interviewLocation && interview.details.type === interviewChannel.FACE_TO_FACE"
 				>
 					<div class="col-lg-4">{{ 'job_seeker.interview_venue' | translate }}:</div>
-					<a
-						target="_blank"
-						[href]="
-							interview.location.directions_link +
-							interview.location.longitude +
-							',' +
-							interview.location.latitude
-						"
+					<span *ngIf="!interviewLocation.show_on_map">{{ interviewLocation.address }}</span>
+					<span
+						*ngIf="interviewLocation.show_on_map"
+						class="text-primary text-decoration-underline cursor-pointer"
+						(click)="openLocationOnMap(interviewLocation)"
 					>
-						{{ interview.location.address }}
-					</a>
+						{{ interviewLocation.address }}
+					</span>
 				</div>
 				<div *ngIf="interview.details.type === interviewChannel.ONLINE">
 					<div class="d-flex">

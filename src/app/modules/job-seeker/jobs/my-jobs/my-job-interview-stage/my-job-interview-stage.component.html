@@ -32,25 +32,17 @@
 					</div>
 				</div>
 				<div
-					class="mb-1"
-					*ngIf="
-						interview.details.type === interviewChannel.FACE_TO_FACE &&
-						interview.location &&
-						interview.location.directions_link
-					"
+					class="mb-1 d-flex"
+					*ngIf="interviewLocation && interview.details.type === interviewChannel.FACE_TO_FACE"
 				>
 					{{ 'talent_acquisition.interview_venue' | translate }}:
-					<a
-						target="_blank"
-						[href]="
-							interview.location.directions_link +
-							interview.location.longitude +
-							',' +
-							interview.location.latitude
-						"
-					>
-						{{ interview.location.address }}
-					</a>
+					<span *ngIf="!interviewLocation.show_on_map" class="ml-1">{{ interviewLocation.address }}</span>
+					<hyr-button
+						*ngIf="interviewLocation.show_on_map"
+						[label]="interviewLocation.address"
+						classes="btn-link p-0"
+						(clicked)="openLocationOnMap(interviewLocation)"
+					></hyr-button>
 				</div>
 			</li>
 		</ul>

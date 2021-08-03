@@ -36,8 +36,8 @@ export class LocationFormComponent implements OnInit {
 			noSpacing: true,
 		},
 	});
-
-	placeToSearchFor = '';
+	placeToSearchFor = '/';
+	editMode = false;
 
 	constructor(public modal: NgbActiveModal, private inputGeneratorService: InputsGeneratorService) {}
 
@@ -49,7 +49,10 @@ export class LocationFormComponent implements OnInit {
 			this.formGroup.patchValue({
 				name: this.locationInformation.name,
 				address: this.locationInformation.address,
+				showOnMap: this.locationInformation.show_on_map,
 			});
+			this.placeToSearchFor = this.locationInformation.address;
+			this.editMode = true;
 		}
 	}
 
@@ -61,7 +64,9 @@ export class LocationFormComponent implements OnInit {
 	}
 
 	searchForAddress(address: string): void {
-		this.placeToSearchFor = address;
+		if (address) {
+			this.placeToSearchFor = address;
+		}
 	}
 
 	showOnMapUpdated(event: any): void {
