@@ -221,15 +221,12 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		this.salaryScaleLevelsSchemas = [];
 		const formGroup = {};
 
-		salaryScaleLevels.forEach((level, index) => {
+		salaryScaleLevels.forEach(level => {
 			const schema = new Dropdown({
 				key: level._id,
 				label: '',
 				config: {
 					hideTopLabel: true,
-				},
-				validation: {
-					required: !index,
 				},
 				// here we need to filter salary scale unit dropdown to show the selected
 				options: level.units?.map((unit, unitIndex) => {
