@@ -771,6 +771,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.form.addControl('recruiters', this.inputsGenerator.generateFormControl(this.recruiters));
 		this.form.addControl('numberOfVacancies', this.inputsGenerator.generateFormControl(this.numberOfVacancies));
 		this.form.addControl('budgeted', this.inputsGenerator.generateFormControl(this.budgeted));
+
 		this.form.addControl(
 			'isGenderVisible',
 			this.inputsGenerator.generateFormControl(this.visibilityOnJobSeekersFields.isGenderVisible),
@@ -878,6 +879,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			});
 		}
 		if (changes.formInitialValue?.currentValue) {
+			this.form.patchValue({
+				isGenderVisible: this.formInitialValue.hiddenFields.gender,
+				isMaritalStatusVisible: this.formInitialValue.hiddenFields.marital_status,
+				isMonthlySalaryVisible: this.formInitialValue.hiddenFields.monthly_salary_range,
+			});
 			if (this.formInitialValue.orgStructure && this.adminList?.docs?.length) {
 				this.form.get('orgStructure')?.setValue(this.formInitialValue.orgStructure);
 				this.ref.detectChanges();

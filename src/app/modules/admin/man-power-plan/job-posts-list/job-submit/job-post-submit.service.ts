@@ -311,6 +311,7 @@ export class JobPostSubmitService {
 			}),
 			// visible_to_jobseeker
 			visibleToJobseeker: jobPost.visible_to_jobseeker,
+			hiddenFields: jobPost.hidden_fields,
 		};
 
 		return jobPostFormModel;
