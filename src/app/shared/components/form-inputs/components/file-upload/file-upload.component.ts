@@ -87,9 +87,13 @@ export class FileUploadComponent implements OnInit, OnChanges {
 		return of(true);
 	}
 
-    downloadFile(): void {
-        this.uploadService.loadFile(this.form.get(this.input.key)?.value).subscribe((data: any) => {
-            downloadFile(this.form.get(this.input.key)?.value, data);
-        })
-    }
+	downloadFile(): void {
+		this.uploadService.loadFile(this.fileName).subscribe((data: any) => {
+			downloadFile(this.fileName, data);
+		});
+	}
+
+	get fileName(): string {
+		return this.form.get(this.input.key)?.value;
+	}
 }

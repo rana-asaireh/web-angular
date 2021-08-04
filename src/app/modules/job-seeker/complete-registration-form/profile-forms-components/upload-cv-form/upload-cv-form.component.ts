@@ -14,7 +14,7 @@ export class UploadCvFormComponent implements OnInit {
 	@Input() sectionFormData: any;
 	@Input() formGroup: FormGroup = new FormGroup({});
 
-    cv: InputBase<string> = new FileUpload({
+	cv: InputBase<string> = new FileUpload({
 		key: 'file',
 		label: '',
 		value: '',
@@ -28,27 +28,28 @@ export class UploadCvFormComponent implements OnInit {
 			subHint: 'job_seeker.maximum_upload_3_mb',
 			fileMaxSize: 3,
 			showPreviewContainer: true,
-            showPreviewFile: true
+			showPreviewFile: true,
 		},
 	});
 
 	constructor(private inputsGenerator: InputsGeneratorService, private fb: FormBuilder) {}
 
 	ngOnInit(): void {
-        this.formGroup.addControl('cvs', new FormGroup({
-            file: this.inputsGenerator.generateFormControl(this.cv),
-            default: this.fb.control(true)
+		this.formGroup.addControl(
+			'cvs',
+			new FormGroup({
+				file: this.inputsGenerator.generateFormControl(this.cv),
+				default: this.fb.control(true),
+			}),
+		);
+		this.formGroup.get('cvs')?.patchValue(this.sectionFormData.value[0]);
+	}
 
-        }))
-        this.formGroup.get('cvs')?.patchValue(this.sectionFormData.value[0])
-        console.log(this)
-    }
+	get cvForm(): FormGroup {
+		return this.formGroup.get('cvs') as FormGroup;
+	}
 
-    get cvForm(): FormGroup {
-        return this.formGroup.get('cvs') as FormGroup;
-    }
-
-    checkFieldAvailable(fieldName: string): boolean {
+	checkFieldAvailable(fieldName: string): boolean {
 		return this.fields.filter((field: any) => field.name === fieldName);
 	}
 }
