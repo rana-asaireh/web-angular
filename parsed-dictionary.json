@@ -888,7 +888,10 @@
 		"registration": {},
 		"landing": {},
 		"page": {},
-		"page_not_found": { "head": "عفوا هذه الصفحة غير موجودة", "body": "الصفحة التي تبحث عنها غير موجودة" },
+		"page_not_found": {
+			"head": "عفوا هذه الصفحة غير موجودة",
+			"body": "الصفحة التي تبحث عنها غير موجودة"
+		},
 		"man_power_plan": {
 			"job_code": "Job code",
 			"job_templates": "Job Templates",
@@ -1656,7 +1659,7 @@
 			"dont_have_account": "ليس لديك حساب؟",
 			"sign_up": "اشتراك",
 			"confirmation_success": "تم تأكيد حسابك بنجاح",
-			"login": "تسجيل الدخولn"
+			"login": "تسجيل الدخول"
 		},
 		"settings": {
 			"admin.users.create_label": "أنشئ مستخدمين",
@@ -2454,7 +2457,10 @@
 		"registration": {},
 		"landing": {},
 		"page": {},
-		"page_not_found": { "head": "عفوا هذه الصفحة غير موجودة", "body": "الصفحة التي تبحث عنها غير موجودةة" },
+		"page_not_found": {
+			"head": "عفوا هذه الصفحة غير موجودة",
+			"body": "الصفحة التي تبحث عنها غير موجودةة"
+		},
 		"man_power_plan": {
 			"job_code": "كود الوظيفة",
 			"job_templates": "قوالب الوظائف",

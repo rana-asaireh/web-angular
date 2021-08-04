@@ -8,6 +8,6 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 export class AppComponent implements OnInit {
 	constructor(public currentUserService: CurrentUserService) {}
 	ngOnInit(): void {
-		this.currentUserService.switchLanguage(this.currentUserService.getCurrentLanguage() || '');
+		this.currentUserService.switchLanguage(this.currentUserService.getCurrentLanguage());
 	}
 }
