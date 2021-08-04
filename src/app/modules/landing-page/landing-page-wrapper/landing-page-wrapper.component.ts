@@ -6,7 +6,11 @@ import { JobSeekerJobsService } from '../../job-seeker/jobs/job-seeker-jobs.serv
 @Component({
 	selector: 'hyr-landing-page-wrapper',
 	templateUrl: './landing-page-wrapper.component.html',
-	styleUrls: ['./landing-page-wrapper.component.scss'],
+	styleUrls: [
+		'./landing-page-wrapper.component.scss',
+		'./samsung-landing-page-styles.scss',
+		'./coolinc-landing-page-styles.scss',
+	],
 })
 export class LandingPageWrapperComponent implements OnInit {
 	jobPosts: JobPosts = {
