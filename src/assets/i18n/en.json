@@ -1111,7 +1111,9 @@
 		"edit_job": "Edit Job",
 		"country_of_residence": "Country Of Residence",
 		"jobs": "Jobs",
-		"is_visible_on_job_seeker_side": "Is visible on job seeker side"
+		"is_visible_on_job_seeker_side": "Is visible on job seeker side",
+        "import_jobs": "Import Excel file",
+        "download_template": "Download Template"
 	},
 	"talent_acquisition": {
 		"location": "Location",
