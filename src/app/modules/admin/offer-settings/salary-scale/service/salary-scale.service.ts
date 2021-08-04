@@ -4,6 +4,8 @@ import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { SalaryScaleUnit, SalaryScaleUnitsModel } from '@shared/models/salary-scale-units.model';
+import { FilterStatusOptions } from '@shared/models/user.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -21,6 +23,28 @@ export class SalaryScaleService {
 				return data;
 			}),
 		);
+	}
+
+	/**
+	 * get salary scale units
+	 * @return Observable
+	 */
+	getSalaryScaleUnitsByLevel(
+		levelId: string,
+		page: number,
+		filter: string = FilterStatusOptions.ACTIVE,
+	): Observable<SalaryScaleUnitsModel> {
+		return this.http
+			.get(
+				`${apiPaths.admin.offerSettings.salaryScaleUnitsByLevel.replace('{id}', levelId)}?page=${
+					page || 1
+				}&status=${filter}`,
+			)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
 	}
 
 	/**
@@ -51,12 +75,14 @@ export class SalaryScaleService {
 	 * delete salary scale units
 	 * @return Observable
 	 */
-	deleteSalaryScaleUnits(id: string): Observable<any> {
-		return this.http.delete(`${apiPaths.admin.offerSettings.deleteScaleUnits}/${id}`).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
+	deleteSalaryScaleUnits(unit: SalaryScaleUnit): Observable<any> {
+		return this.http
+			.delete(`${apiPaths.admin.offerSettings.deleteScaleUnits}/${unit._id}?_restore=${unit.deleted}`)
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
 	}
 
 	/**

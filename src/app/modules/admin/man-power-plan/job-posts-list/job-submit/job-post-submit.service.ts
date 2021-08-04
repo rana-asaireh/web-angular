@@ -1,9 +1,13 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { FormGroup } from '@angular/forms';
 import { apiPaths } from '@shared/api-paths';
 import { JobPost, JobPostGETModel } from '@shared/models/job-post.model';
 import { Level } from '@shared/models/org-structure';
+import { Unit } from '@shared/models/org-structure';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { User } from '@shared/models/user.model';
+import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { removeSpaces } from '@shared/utilities/string';
@@ -15,7 +19,11 @@ import { Observable } from 'rxjs';
 export class JobPostSubmitService {
 	canEditHiringManagers = false;
 	canEditApprovers = false;
-	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {
+	constructor(
+		private http: HttpClient,
+		private currentUserService: CurrentUserService,
+		private fullNamePipe: FullNamePipe,
+	) {
 		this.canEditHiringManagers = this.currentUserService.isSuperAdmin();
 		this.canEditApprovers = this.currentUserService.isSuperAdmin();
 	}
@@ -28,6 +36,40 @@ export class JobPostSubmitService {
 		return prefix + removeSpaces(level?.name) + level?.order;
 	}
 
+	getLevelSelectedUint(form: FormGroup, level: Level): any {
+		return form.get('orgStructureLevels')?.get(this.getLevelControlName('orgStructureLevels', level))?.value;
+	}
+
+	getLevelSelectedUnitHiringManagers(form: FormGroup, level: Level): string {
+		const selectedUnitId = this.getLevelSelectedUint(form, level);
+		if (selectedUnitId) {
+			const unit = (level.units as Array<Unit>).find(u => {
+				return u._id === selectedUnitId;
+			});
+			return ((unit?.hiring_managers as Array<User>) || [])
+				.map(approver => {
+					return this.fullNamePipe.transform(approver);
+				})
+				.join(',');
+		}
+		return '';
+	}
+
+	getLevelSelectedUnitApproves(form: FormGroup, level: Level): string {
+		const selectedUnitId = this.getLevelSelectedUint(form, level);
+		if (selectedUnitId) {
+			const unit = (level.units as Array<Unit>).find(u => {
+				return u._id === selectedUnitId;
+			});
+			return ((unit?.approvers as Array<User>) || [])
+				.map(approver => {
+					return this.fullNamePipe.transform(approver);
+				})
+				.join(',');
+		}
+		return '';
+	}
+
 	fromFormModelToAPIModel(
 		formData: any,
 		levelsApprovers: any[],
@@ -36,28 +78,32 @@ export class JobPostSubmitService {
 	): JobPost {
 		if (basicDetailsOnly) {
 			return {
+				job_code: formData.job_code,
+				job_template: formData.job_template,
 				basic_details: {
 					org_structure_units: Object.values(formData.orgStructureLevels).filter(value => value) as string[],
 					title: formData.title,
 					org_structure: formData.orgStructure,
 					recruiters: formData.recruiters || [],
-					approvers: levelsApprovers,
 					budgeted: !!formData.budgeted,
 					number_of_vacancies: formData.numberOfVacancies,
-					hiring_managers: hiringManagers,
+					approvers: levelsApprovers?.length ? levelsApprovers : undefined,
+					hiring_managers: hiringManagers?.length ? hiringManagers : undefined,
 				},
 			};
 		}
 		return {
+			job_code: formData.job_code,
+			job_template: formData.job_template,
 			basic_details: {
 				org_structure_units: Object.values(formData.orgStructureLevels).filter(value => value) as string[],
 				title: formData.title,
 				org_structure: formData.orgStructure,
 				recruiters: formData.recruiters || [],
-				approvers: levelsApprovers,
+				approvers: levelsApprovers?.length ? levelsApprovers : undefined,
 				budgeted: !!formData.budgeted,
 				number_of_vacancies: formData.numberOfVacancies,
-				hiring_managers: hiringManagers,
+				hiring_managers: hiringManagers?.length ? hiringManagers : undefined,
 			},
 			extra_details: {
 				job_type: formData.jobType,
@@ -167,7 +213,7 @@ export class JobPostSubmitService {
 					sector: jobPost.extra_details.sector?._id,
 					sectorItem: jobPost.extra_details.sector,
 					functionalArea: jobPost.extra_details.functional_area?._id,
-					functionalAreaItem: jobPost.extra_details.functional_area?._id,
+					functionalAreaItem: jobPost.extra_details.functional_area,
 					minimumEducation: jobPost.extra_details.minimum_education?._id,
 					minimumEducationItem: jobPost.extra_details.minimum_education,
 					experienceLevel: jobPost.extra_details.experience_level?._id,
@@ -223,6 +269,8 @@ export class JobPostSubmitService {
 			: null;
 
 		const jobPostFormModel = {
+			job_code: jobPost.job_code,
+			job_template: jobPost.job_template,
 			// basic_details
 			orgStructureLevels,
 			orgStructureLevelsItem: jobPost.basic_details.org_structure_units,

@@ -13,7 +13,7 @@ export class EmailTemplatePreviewComponent implements OnInit {
 		content: '',
 		name: '',
 		subject: '',
-		variables: [],
+		email_variables: [],
 	};
 
 	constructor() {}

@@ -1,0 +1,75 @@
+import { TranslateService } from '@ngx-translate/core';
+import { JobTemplateService } from './../services/job-template.service';
+import { Component, OnInit, AfterViewInit } from '@angular/core';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { Router, ActivatedRoute } from '@angular/router';
+import { Location } from '@angular/common';
+
+@Component({
+	selector: 'hyr-job-templates-submit',
+	templateUrl: './job-templates-submit.component.html',
+	styleUrls: ['./job-templates-submit.component.scss'],
+})
+export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
+	id = '';
+	loaded = false;
+	data: any;
+	constructor(
+		private templateService: JobTemplateService,
+		private toastService: ToastService,
+		private translateService: TranslateService,
+		private router: Router,
+		private route: ActivatedRoute,
+		private location: Location,
+	) {}
+	ngAfterViewInit(): void {
+		this.loadTemplateData();
+	}
+
+	ngOnInit(): void {
+		this.id = this.route.snapshot.params.id;
+	}
+
+	loadTemplateData(): void {
+		if (this.id) {
+			this.templateService.getTemplate(this.id).subscribe((data: any) => {
+				this.loaded = true;
+				this.data = data;
+			});
+		}
+	}
+
+	formSubmitted(event: any): void {
+		event = {
+			...event,
+			salary_scale_units: Object.values(event.salary_scale_units || {}).filter(Boolean),
+			org_structure_units: Object.values(event.org_structure_units || {}).filter(Boolean),
+		};
+
+		if (this.id) {
+			this.templateService.update(this.id, event).subscribe(() => {
+				this.toastService.show(this.translateService.instant('settings.job_templates.updated_successfully'), {
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+				setTimeout(() => {
+					this.router.navigate(['/admin/job-templates']);
+				}, REDIRECT_AFTER_TIME);
+			});
+		} else {
+			this.templateService.create(event).subscribe(() => {
+				this.toastService.show(this.translateService.instant('settings.job_templates.created_successfully'), {
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+				setTimeout(() => {
+					this.router.navigate(['/admin/job-templates']);
+				}, REDIRECT_AFTER_TIME);
+			});
+		}
+	}
+	goBack(): void {
+		this.location.back();
+	}
+}

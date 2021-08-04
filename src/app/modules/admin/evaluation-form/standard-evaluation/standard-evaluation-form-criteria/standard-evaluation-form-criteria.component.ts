@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
@@ -15,6 +15,7 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 	@Input() criteria: any;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isPreview = true;
+	@Output() criterionValueChanged = new EventEmitter<any>();
 	criteriaValue!: InputBase<string | boolean>;
 
 	constructor(private inputsGeneratorService: InputsGeneratorService, private translateService: TranslateService) {}
@@ -63,5 +64,9 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 			validation: { required: true },
 		});
 		this.form.addControl(inputKey, this.inputsGeneratorService.generateFormControl(this.criteriaValue));
+	}
+
+	criteriaValueUpdated(event: any): void {
+		this.criterionValueChanged.emit({ id: this.criteria._id, value: event.value });
 	}
 }

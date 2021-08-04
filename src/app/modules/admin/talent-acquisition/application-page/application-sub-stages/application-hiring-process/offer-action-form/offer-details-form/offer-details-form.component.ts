@@ -94,7 +94,7 @@ export class OfferDetailsFormComponent implements OnInit {
 	noBenefits = false;
 	logoFullPath: any;
 	submitted = false;
-
+	totalBenefitsValue = 0;
 	ngOnInit(): void {
 		this.initializeForm();
 		this.getOfferLetters();
@@ -134,8 +134,8 @@ export class OfferDetailsFormComponent implements OnInit {
 		});
 	}
 
-	getOfferLetters(): void {
-		this.applicationDetailService.getOfferLetters().subscribe((data: any) => {
+	getOfferLetters(name = ''): void {
+		this.applicationDetailService.getOfferLetters({ name }).subscribe((data: any) => {
 			this.talentAcquisitionService.fillDropDownOption(data.docs).then((list: any) => {
 				this.offerLettersList = data.docs;
 				this.offerLettersInput.options = list;
@@ -182,27 +182,26 @@ export class OfferDetailsFormComponent implements OnInit {
 
 	calculateBenefits(event: any): void {
 		this.applicationDetailService.calculateBenefits(event.control.value, this.applicationId).subscribe(data => {
-			this.benefitsList = `<table class="benefits-container" cellpadding="0" cellspacing="0">
+			const benefits = data.benefits;
+			this.totalBenefitsValue = data.sum;
+			this.noBenefits = !benefits.length;
+
+			if (!this.noBenefits) {
+				this.benefitsList = `<table class="benefits-container" cellpadding="0" cellspacing="0">
                                 <tr>
-                                <th class="salary-benefit">${this.translateService.instant(
+                                <th class="salary-benefit table-header">${this.translateService.instant(
 									'settings.offer_settings.salary_benefits',
 								)}</th>
-                                <th class="salary-benefit">${this.translateService.instant(
+                                <th class="salary-benefit table-header">${this.translateService.instant(
 									'settings.offer_settings.monthly',
 								)}</th>
-                                <th class="salary-benefit yearly-benefit">${this.translateService.instant(
+                                <th class="salary-benefit yearly-benefit table-header">${this.translateService.instant(
 									'settings.offer_settings.yearly',
 								)}</th>
                                 </tr>`;
-			let totalBenefitsValue = 0;
-			this.noBenefits = !data.length;
 
-			data.forEach((benefit: any) => {
-				if (benefit.value) {
-					totalBenefitsValue += +benefit.value;
-				}
-
-				this.benefitsList += `<tr><td class="item salary-benefit">${benefit?.name}</td>
+				benefits.forEach((benefit: any) => {
+					this.benefitsList += `<tr><td class="item salary-benefit">${benefit?.name}</td>
                         <td class="salary-benefit"> ${
 							benefit.value
 								? parseFloat(benefit?.value).toFixed(2) +
@@ -227,41 +226,42 @@ export class OfferDetailsFormComponent implements OnInit {
                     </td>
                     </tr>`;
 
-				if (benefit.sub_benefits && benefit.sub_benefits.length) {
-					benefit.sub_benefits.forEach((info: any) => {
-						this.benefitsList += `<tr>
+					if (benefit.sub_benefits && benefit.sub_benefits.length) {
+						benefit.sub_benefits.forEach((info: any) => {
+							this.benefitsList += `<tr>
                         <td class="sub-salary-benefit">${info.name}</td>  <td class="sub-salary-benefit">${parseFloat(
-							info?.value,
-						).toFixed(2)} ${this.defaultCurrency} <span class="benefit-percentage">(${
-							info?.percentage
-						})</span></td>
+								info?.value,
+							).toFixed(2)} ${this.defaultCurrency} <span class="benefit-percentage">(${
+								info?.percentage
+							})</span></td>
                             <td class="sub-salary-benefit yearly-benefit">${parseFloat(
 								String(info?.value * 12),
 							).toFixed(2)} ${this.defaultCurrency} <span class="benefit-percentage">(${
-							info?.percentage
-						})</span></td>
+								info?.percentage
+							})</span></td>
                         </tr>
                         `;
-					});
-				}
-			});
+						});
+					}
+				});
 
-			if (totalBenefitsValue) {
-				this.benefitsList += `<tr>
-                <td class="salary-benefit"> ${this.translateService.instant(
-					'settings.offer_settings.total_benefits_value',
+				if (this.totalBenefitsValue) {
+					this.benefitsList += `<tr>
+                <td class="salary-benefit total-benefit"> ${this.translateService.instant(
+					'settings.offer_settings.salary_to_be_offered',
 				)}</td>
-                <td class="salary-benefit">${
-					parseFloat(String(totalBenefitsValue)).toFixed(2) + ' ' + this.defaultCurrency
+                <td class="salary-benefit total-benefit">${
+					parseFloat(String(this.totalBenefitsValue)).toFixed(2) + ' ' + this.defaultCurrency
 				}</td>
-                <td class="salary-benefit yearly-benefit">${
-					parseFloat(String(totalBenefitsValue * 12)).toFixed(2) + ' ' + this.defaultCurrency
+                <td class="salary-benefit yearly-benefit total-benefit">${
+					parseFloat(String(this.totalBenefitsValue * 12)).toFixed(2) + ' ' + this.defaultCurrency
 				}</td>
                 </tr>`;
-			}
+				}
 
-			this.benefitsList += `</tbody>
+				this.benefitsList += `</tbody>
                 </table>`;
+			}
 
 			this.formGroup.controls.benefitsInput.patchValue(this.benefitsList);
 			setTimeout(() => {
@@ -349,6 +349,10 @@ export class OfferDetailsFormComponent implements OnInit {
 		}
 	}
 
+	salaryScaleLevelChanged(): void {
+		this.generateSalaryScale();
+	}
+
 	generateSalaryScale(): void {
 		this.formGroup.value.salaryScaleLevels.forEach((selectedUnit: any, index: number) => {
 			if (selectedUnit.name) {
@@ -426,11 +430,11 @@ export class OfferDetailsFormComponent implements OnInit {
 				.split('${Date}')
 				.join(yearMonthDay(generateDateObject(this.jobPost.extra_details.joining_date)))
 				.split('${Logo}')
-				.join(`<img src="${this.logoFullPath}" alt="company logo"/>`)
+				.join(`<img src="${this.logoFullPath}"/>`)
 				.split('${Monthly_Salary}')
-				.join(this.formGroup.controls.salaryToBeOffer.value + ' ' + this.defaultCurrency)
+				.join(this.totalBenefitsValue + ' ' + this.defaultCurrency)
 				.split('${Yearly_Salary}')
-				.join(String(this.formGroup.controls.salaryToBeOffer.value * 12) + ' ' + this.defaultCurrency);
+				.join(String(this.totalBenefitsValue * 12) + ' ' + this.defaultCurrency);
 		}
 
 		return '';
@@ -446,7 +450,7 @@ export class OfferDetailsFormComponent implements OnInit {
                         <style>
                         body {
                             font-family: 'Helvetica Neue', 'Helvetica', Helvetica, Arial, sans-serif;
-                            margin: 10px;
+                            margin: 5px;
                         }
                         p {
                         text-align: left;
@@ -470,7 +474,7 @@ export class OfferDetailsFormComponent implements OnInit {
                             height: 43px;
                         }
                         .salary-benefit {
-                            min-width: 250px;
+                            min-width: 200px;
                             padding-left: 5px;
                              font-size: 14px;
                              box-sizing: border-box;
@@ -479,7 +483,7 @@ export class OfferDetailsFormComponent implements OnInit {
                             font-size: 13px;
                             padding: 12px 15px 4px;
                             font-weight: normal;
-                            min-width: 250px;
+                            min-width: 200px;
                             box-sizing: border-box;
                         }
                         .benefit-percentage {
@@ -502,13 +506,29 @@ export class OfferDetailsFormComponent implements OnInit {
 
                             float: left;
                           }
+                          .offer-container {
+                              padding:5px;
+                              figure {
+                                margin: auto;
+                              }
+                          }
+                          .total-benefit,
+                          .table-header {
+                                font-weight: bold;
+                          }
                         </style>
                     </head>
                     <body>
                         <div class="offer-container">
-                            ${this.editorContent.replace('${Benefits}', this.benefitsEditor.nativeElement.innerHTML)}
+                            ${this.editorContent
+								.split('${Benefits}')
+								.join(!this.noBenefits ? this.benefitsEditor.nativeElement.innerHTML : '')}
                         </div>
                     </body>
                     </html>`;
+	}
+
+	offerLettersSearched(event: any): void {
+		this.getOfferLetters(event.data.term);
 	}
 }

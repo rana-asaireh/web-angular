@@ -54,8 +54,8 @@ export class SalaryBenefitsListComponent implements OnInit {
 	}
 
 	getSalaryBenefits(status: string = FilterStatusOptions.ACTIVE): void {
-		this.salaryBenefitsService.getSalaryBenefits(status).subscribe((data: any) => {
-			this.setPagination(1, data.totalDocs, data.limit);
+		this.salaryBenefitsService.getSalaryBenefits(status, this.pagination.page).subscribe((data: any) => {
+			this.setPagination(data.page, data.totalDocs, data.limit);
 			this.benefitsList = data;
 			this.searchLoading = false;
 		});
@@ -100,5 +100,12 @@ export class SalaryBenefitsListComponent implements OnInit {
 			})
 			.catch(() => {})
 			.finally();
+	}
+	getBenefitNationalities(benefit: any): string {
+		return benefit?.candidate_nationalities
+			?.map((nationality: any) => {
+				return nationality.job_post;
+			})
+			.join(', ');
 	}
 }

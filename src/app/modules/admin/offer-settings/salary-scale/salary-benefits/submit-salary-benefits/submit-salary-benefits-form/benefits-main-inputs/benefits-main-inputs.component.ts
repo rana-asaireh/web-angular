@@ -1,15 +1,13 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { SalaryBenefitsService } from '../../../service/salary-benefits.service';
 import { FormArray, FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { SalaryScaleService } from '../../../../service/salary-scale.service';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { CountriesAndCitiesService } from '../../../../../../dropdown-values/countries-and-cities/countries-and-cities.service';
-import { OrgStructureService } from '../../../../../../org-structure/service/org-structure.service';
-import { BenefitItem, CandidateNationality } from '@shared/models/job-benefit.model';
-import { Nationality } from '@shared/models/profile.model';
+// import { OrgStructureService } from '../../../../../../org-structure/service/org-structure.service';
+import { BenefitItem } from '@shared/models/job-benefit.model';
+import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 
 @Component({
 	selector: 'hyr-benefits-main-inputs',
@@ -20,39 +18,30 @@ export class BenefitsMainInputsComponent implements OnInit {
 	constructor(
 		private salaryBenefitsService: SalaryBenefitsService,
 		private inputsGenerator: InputsGeneratorService,
-		private salaryScaleService: SalaryScaleService,
-		private countriesAndCitiesService: CountriesAndCitiesService,
-		private orgStructureService: OrgStructureService,
+		private countriesAndCitiesService: CountriesAndCitiesService, // private orgStructureService: OrgStructureService,
 	) {}
 
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() action = 'create';
 	@Input() atLeastOneUnitRequired = false;
 	@Input() benefitDetails!: BenefitItem;
-	salaryScaleLevelInputs: any = [];
 	selectedCountryId = '';
 	offerLettersInput = new Dropdown({
 		key: 'offerLetters',
 		label: 'settings.offer_settings.organization_structure',
 		options: [],
-		validation: {
-			required: true,
-		},
 		config: {
 			isSearchable: true,
 		},
 	});
-	orgStructure = new Dropdown({
+	/* orgStructure = new Dropdown({
 		key: 'org_structure',
 		label: 'settings.offer_settings.organization_structure',
 		options: [],
-		validation: {
-			required: true,
-		},
 		config: {
 			isSearchable: true,
 		},
-	});
+	}); */
 	country = new Dropdown({
 		key: 'country',
 		label: 'settings.offer_settings.country',
@@ -83,8 +72,7 @@ export class BenefitsMainInputsComponent implements OnInit {
 	levelSchemas: any = [];
 
 	ngOnInit(): void {
-		this.getSalaryScaleLevels();
-		this.getOrgStructuresList();
+		// this.getOrgStructuresList();
 		this.getCountriesList();
 		this.getNationalitiesList();
 		this.generateMainInfoControls();
@@ -93,17 +81,21 @@ export class BenefitsMainInputsComponent implements OnInit {
 	generateMainInfoControls(): void {
 		// init data in update case
 		if (this.benefitDetails && this.action === 'update') {
-			this.country.value = this.benefitDetails.countries[0]?._id;
-			this.city.value = this.benefitDetails.cities[0]?._id;
-			this.nationality.value = this.benefitDetails.candidate_nationalities?.map((item: CandidateNationality) => {
+			this.country.value = this.benefitDetails.country?._id;
+			this.city.value = this.benefitDetails.city?._id;
+			this.nationality.value = this.benefitDetails.candidate_nationalities?.map((item: DropdownListItem) => {
 				return item._id;
 			});
-			this.orgStructure.value = this.benefitDetails.organization_structure?._id;
+			// this.orgStructure.value = this.benefitDetails.organization_structure?._id;
 		}
 
 		this.formGroup.addControl(
 			'mainInfo',
-			this.inputsGenerator.generateFormGroup([this.orgStructure, this.country, this.city, this.nationality]),
+			this.inputsGenerator.generateFormGroup([
+				/* this.orgStructure, */ this.country,
+				this.city,
+				this.nationality,
+			]),
 		);
 	}
 
@@ -119,49 +111,7 @@ export class BenefitsMainInputsComponent implements OnInit {
 		return this.formGroup.get('mainInfo') as FormGroup;
 	}
 
-	getSalaryScaleLevels(): void {
-		this.salaryScaleService.getSalaryScaleLevels().subscribe((scalesLevelsList: SalaryScaleLevel[]) => {
-			this.generateSalaryScaleLevelsDropDowns(scalesLevelsList);
-		});
-	}
-
-	generateSalaryScaleLevelsDropDowns(scalesLevelsList: SalaryScaleLevel[]): void {
-		scalesLevelsList.forEach((scaleLevel: SalaryScaleLevel, index: number) => {
-			this.salaryScaleLevels.push(
-				new FormGroup({
-					name: this.inputsGenerator.generateFormControl(this.salaryScaleLevelInputs),
-				}),
-			);
-
-			this.levelSchemas.push(
-				new Dropdown({
-					key: 'salaryScaleLevel',
-					label: scaleLevel.name,
-					value: this.benefitDetails?.salary_scale_units[index],
-					placeholder: '',
-					options: this.salaryBenefitsService.fillDropDownOptions(scaleLevel.units),
-					config: {
-						readonly: true,
-					},
-					validation: { required: index === 0 },
-				}),
-			);
-
-			this.salaryScaleLevelInputs.push(this.levelSchemas[index]);
-
-			setTimeout(() => {
-				this.validateSalaryScalesLevels();
-			});
-		});
-
-		this.salaryScaleLevels.controls.forEach(level => {
-			level.setValidators(() => {
-				return this.oneUnitRequired();
-			});
-		});
-	}
-
-	getOrgStructuresList(searchQuery: any = ''): any {
+	/* 	getOrgStructuresList(searchQuery: any = ''): any {
 		this.orgStructureService
 			.getAll({ name: searchQuery?.data?.term ? searchQuery?.data?.term : '' })
 			.subscribe((data: any) => {
@@ -173,14 +123,14 @@ export class BenefitsMainInputsComponent implements OnInit {
 							isSearchable: true,
 							currentOption: {
 								id: this.benefitDetails ? 0 : -1,
-								key: this.benefitDetails?.organization_structure._id,
-								value: this.benefitDetails?.organization_structure.name,
+								key: this.benefitDetails?.organization_structure?._id,
+								value: this.benefitDetails?.organization_structure?.name,
 							},
 						},
 					};
 				}
 			});
-	}
+	} */
 
 	getCountriesList(searchQuery: any = ''): void {
 		this.countriesAndCitiesService
@@ -194,14 +144,14 @@ export class BenefitsMainInputsComponent implements OnInit {
 							isSearchable: true,
 							currentOption: {
 								id: this.benefitDetails ? 0 : -1,
-								key: this.benefitDetails?.countries[0]?._id,
-								value: this.benefitDetails?.countries[0]?.job_post,
+								key: this.benefitDetails?.country?._id,
+								value: this.benefitDetails?.country?.job_post,
 							},
 						},
 					};
 
-					if (this.benefitDetails?.countries[0]?._id) {
-						this.selectedCountryId = this.benefitDetails?.countries[0]?._id;
+					if (this.benefitDetails?.country?._id) {
+						this.selectedCountryId = this.benefitDetails?.country?._id;
 						this.getCitiesList();
 					}
 				}
@@ -215,7 +165,7 @@ export class BenefitsMainInputsComponent implements OnInit {
 				if (this.nationality.config) {
 					// if nationality not in the list
 					this.benefitDetails?.candidate_nationalities.map((item: any) => {
-						const candidateNationalityIndex = data.docs.findIndex((nationality: Nationality) => {
+						const candidateNationalityIndex = data.docs.findIndex((nationality: DropdownListItem) => {
 							return nationality._id === item._id;
 						});
 						if (candidateNationalityIndex < 0) {
@@ -231,8 +181,8 @@ export class BenefitsMainInputsComponent implements OnInit {
 							multiple: true,
 							currentOption: {
 								id: this.benefitDetails ? 0 : -1,
-								key: this.benefitDetails?.candidate_nationalities[0]._id,
-								value: this.benefitDetails?.candidate_nationalities[0].job_post,
+								key: this.benefitDetails?.candidate_nationalities[0]?._id,
+								value: this.benefitDetails?.candidate_nationalities[0]?.job_post,
 							},
 						},
 					};
@@ -254,10 +204,10 @@ export class BenefitsMainInputsComponent implements OnInit {
 						options: this.salaryBenefitsService.fillDropDownOptions(data.docs),
 						config: {
 							isSearchable: true,
-							currentOption: {
+							currentOption: this.benefitDetails?.city && {
 								id: this.benefitDetails ? 0 : -1,
-								key: this.benefitDetails?.cities[0]._id,
-								value: this.benefitDetails?.cities[0].job_post,
+								key: this.benefitDetails?.city._id,
+								value: this.benefitDetails?.city.job_post,
 							},
 						},
 					};

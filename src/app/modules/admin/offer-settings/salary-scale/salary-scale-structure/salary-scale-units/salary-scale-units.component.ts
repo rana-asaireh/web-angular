@@ -1,14 +1,17 @@
 import { Component, OnInit } from '@angular/core';
 import { SalaryScaleService } from '../../service/salary-scale.service';
-import { treeParser } from '@shared/utilities/tree-parser';
-import { ScaleLevel, ScaleUnit } from '@shared/models/salary-scale';
+import { ScaleLevel } from '@shared/models/salary-scale';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
-import { combineLatest } from 'rxjs';
+import { ADMIN_ROLES, getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { SalaryScaleUnitsSubmitComponent } from './salary-scale-units-submit/salary-scale-units-submit.component';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { SalaryScaleUnit, SalaryScaleUnitsModel } from '@shared/models/salary-scale-units.model';
+import { Pagination } from '@shared/models/pagination.model';
+import { FormGroup } from '@angular/forms';
+import { FilterStatusOptions } from '@shared/models/user.model';
 
 @Component({
 	selector: 'hyr-salary-scale-units',
@@ -17,46 +20,90 @@ import { SalaryScaleUnitsSubmitComponent } from './salary-scale-units-submit/sal
 })
 export class SalaryScaleUnitsComponent implements OnInit {
 	levels: ScaleLevel[] | undefined;
-	units: ScaleUnit[] | undefined;
+	units: SalaryScaleUnitsModel = { limit: 0, docs: [], totalPages: 0, totalDocs: 0 };
+	selectedLevelId = '';
+	selectedLevelIndex = 0;
+	selectedFilter = FilterStatusOptions.ACTIVE;
+	canCreate = false;
+	canEdit = false;
+	canDelete = false;
+	pagination: Pagination = getPaginationInitials();
+	form: FormGroup = new FormGroup({});
+
 	constructor(
-		private salaryService: SalaryScaleService,
+		private salaryScaleService: SalaryScaleService,
 		private toastService: ToastService,
 		private modalService: NgbModal,
 		private translate: TranslateService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
-		this.loadUnits();
+		this.loadScaleLevels();
+		this.initRoles();
 	}
 
-	loadUnits(): void {
-		combineLatest([this.salaryService.getSalaryScaleLevels(), this.salaryService.getSalaryScaleUnits()]).subscribe(
-			([levels, units]) => {
-				this.levels = levels;
-				this.units = treeParser(units);
-			},
-		);
+	initRoles(): void {
+		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_SCALE_UNITS_CREATE);
+		this.canEdit = this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_SCALE_UNITS_UPDATE);
+		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_SCALE_UNITS_DELETE);
 	}
 
-	onDelete(unit: ScaleUnit): void {
+	loadScaleLevels(): void {
+		this.salaryScaleService.getSalaryScaleLevels().subscribe((levels: ScaleLevel[]) => {
+			this.levels = levels;
+			if (levels.length) {
+				this.selectedLevelId = levels[0]._id;
+				this.getSalaryScaleUnitsByLevel();
+			}
+		});
+	}
+
+	searchSubmitted($event: any): void {
+		this.selectedFilter = $event.filter;
+		this.getSalaryScaleUnitsByLevel();
+	}
+
+	getSalaryScaleUnitsByLevel(params: any = {}): void {
+		this.salaryScaleService
+			.getSalaryScaleUnitsByLevel(this.selectedLevelId, params.page, this.selectedFilter)
+			.subscribe(
+				(data: SalaryScaleUnitsModel) => {
+					this.setPagination(params.page || 1, data.totalDocs, data.limit);
+					this.units = data;
+				},
+				() => {},
+			);
+	}
+
+	onDelete(unit: SalaryScaleUnit): void {
 		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
 		modalReference.componentInstance.header = this.translate.instant(
-			'settings.offer_settings.delete_unit_confirmation_header',
+			unit.deleted
+				? 'settings.offer_settings.restore_unit'
+				: 'settings.offer_settings.delete_unit_confirmation_header',
 		);
 		modalReference.componentInstance.body = this.translate.instant(
-			'settings.offer_settings.delete_unit_confirmation_body',
+			unit.deleted
+				? 'settings.offer_settings.are_you_sure_want_to_restore_this_unit'
+				: 'settings.offer_settings.delete_unit_confirmation_body',
 		);
 		modalReference.result.then(
 			() => {
-				this.salaryService.deleteSalaryScaleUnits(unit._id).subscribe(() => {
+				this.salaryScaleService.deleteSalaryScaleUnits(unit).subscribe(() => {
+					console.log(unit);
 					this.toastService.show(
-						this.translate.instant('settings.offer_settings.unit.deleted_successfully'),
+						this.translate.instant(
+							unit.deleted
+								? 'settings.offer_settings.unit_restored_successfully'
+								: 'settings.offer_settings.deleted_successfully',
+						),
 						{
 							classname: 'bg-success text-light',
 							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
-					this.loadUnits();
+					this.getSalaryScaleUnitsByLevel();
 				});
 			},
 			() => {},
@@ -72,12 +119,12 @@ export class SalaryScaleUnitsComponent implements OnInit {
 		createModal.result.then(
 			(result: any) => {
 				if (result) {
-					this.salaryService.createSalaryScaleUnits(result).subscribe(() => {
+					this.salaryScaleService.createSalaryScaleUnits(result).subscribe(() => {
 						this.toastService.show(this.translate.instant('settings.offer_settings.unit.created'), {
 							classname: 'bg-success text-light',
 							delay: TOAST_DEFAULT_DELAY,
 						});
-						this.loadUnits();
+						this.getSalaryScaleUnitsByLevel();
 					});
 				}
 			},
@@ -96,16 +143,39 @@ export class SalaryScaleUnitsComponent implements OnInit {
 		createModal.result.then(
 			(result: any) => {
 				if (result) {
-					this.salaryService.updateSalaryScaleUnits(unit._id, result).subscribe(() => {
+					this.salaryScaleService.updateSalaryScaleUnits(unit._id, result).subscribe(() => {
 						this.toastService.show(this.translate.instant('settings.offer_settings.unit.updated'), {
 							classname: 'bg-success text-light',
 							delay: TOAST_DEFAULT_DELAY,
 						});
-						this.loadUnits();
+						this.getSalaryScaleUnitsByLevel();
 					});
 				}
 			},
 			() => {},
 		);
+	}
+
+	salaryLevelSelected(level: ScaleLevel): void {
+		if (level.index) {
+			this.selectedLevelIndex = level.index;
+		}
+		this.selectedLevelId = level._id;
+		this.getSalaryScaleUnitsByLevel();
+	}
+
+	setPagination(page: number, collectionSize: number, pageSize: number): void {
+		if (this.pagination) {
+			this.pagination.page = page;
+			this.pagination.collectionSize = collectionSize;
+			this.pagination.pageSize = pageSize;
+		}
+	}
+
+	changePage(event: any): void {
+		if (event > 0) {
+			this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+			this.getSalaryScaleUnitsByLevel({ page: event });
+		}
 	}
 }

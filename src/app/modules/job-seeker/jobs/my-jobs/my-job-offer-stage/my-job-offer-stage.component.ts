@@ -63,7 +63,7 @@ export class MyJobOfferStageComponent implements OnInit {
 
 	acceptOffer(reason: string): void {
 		this.applicationDetailService
-			.offerActionForSeeker({ status: 1, offerId: this.activeOffer?._id, reason })
+			.offerActionForSeeker({ status: 1, offerId: this.activeOffer?._id, ...(reason && { reason }) })
 			.subscribe(() => {
 				this.isOfferActionButtonShown = false;
 				this.toastService.show(
@@ -104,10 +104,12 @@ export class MyJobOfferStageComponent implements OnInit {
 			this.modalConfigInput.labels.modalTitle = 'talent_acquisition.approve_offer';
 			this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.approve_reason';
 			this.modalConfigInput.labels.confirmButtonLabel = 'talent_acquisition.approve';
+			this.modalConfigInput.validation.required = false;
 		} else {
 			this.modalConfigInput.labels.modalTitle = 'talent_acquisition.reject_offer';
 			this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.reject_reason';
 			this.modalConfigInput.labels.confirmButtonLabel = 'talent_acquisition.reject';
+			this.modalConfigInput.validation.required = true;
 		}
 		const modalReference = this.modalService.open(this.reasonModal);
 		modalReference.result.then(

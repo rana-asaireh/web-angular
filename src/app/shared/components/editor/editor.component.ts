@@ -12,10 +12,12 @@ export class EditorComponent implements OnInit, OnChanges {
 	public Editor = ClassicEditor;
 	@Output() changed = new EventEmitter<any>();
 	@Input() editorData = '';
-	data = '';
 	@Input() editorConfig = {
+		fontSize: {
+			options: [9, 11, 13, 'default', 17, 19, 21],
+		},
 		toolbar: {
-			items: ['bold', 'italic', 'underline', 'bulletedList', 'insertTable', 'alignment'],
+			items: ['fontSize', 'bold', 'italic', 'underline', 'bulletedList', 'insertTable', 'alignment'],
 		},
 		table: {
 			contentToolbar: ['tableColumn', 'tableRow', 'mergeTableCells'],
@@ -57,11 +59,17 @@ export class EditorComponent implements OnInit, OnChanges {
 			],
 		},
 	};
+	data = '';
+	editor: ClassicEditor;
 
 	constructor() {}
 
 	ngOnInit(): void {}
 	ngOnChanges(): void {}
+
+	onReady(editor: ClassicEditor): void {
+		this.editor = editor;
+	}
 
 	// emit change input event with the new content
 	inputChanged({ editor }: ChangeEvent): void {

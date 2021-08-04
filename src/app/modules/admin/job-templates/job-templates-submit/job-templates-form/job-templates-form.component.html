@@ -1,0 +1,138 @@
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit()">
+	<div class="d-flex flex-column justify-content-between p-3 w-100 bg-white">
+		<div class="row my-1">
+			<hyr-form-input class="col-12 col-md-4" [input]="title" [form]="formGroup"></hyr-form-input>
+		</div>
+		<hr />
+		<div class="row my-1">
+			<hyr-form-input class="col-12 col-md-4" [input]="code" [form]="formGroup"></hyr-form-input>
+			<hyr-form-input class="col-12 col-md-4" [input]="jobTitle" [form]="formGroup"></hyr-form-input>
+		</div>
+
+		<div class="row my-1">
+			<hyr-form-input
+				class="col-12 col-md-4"
+				[input]="sector"
+				[form]="formGroup"
+				(dropDownSearch)="getSectorsList($event)"
+			></hyr-form-input>
+			<hyr-form-input
+				class="col-12 col-md-4"
+				[input]="functionalArea"
+				[form]="formGroup"
+				(dropDownSearch)="getFunctionalAreasList($event)"
+			></hyr-form-input>
+		</div>
+		<div class="row my-1">
+			<div class="col-12 py-3">
+				<div class="card">
+					<div class="card-header">
+						{{ 'man_power_plan.org_structure' | translate }}
+					</div>
+					<div class="card-body bg-body">
+						<div class="row">
+							<hyr-form-input
+								[input]="orgStructure"
+								[form]="formGroup"
+								class="mb-3 col-12 col-md-4"
+								(dropdownChanged)="onOrgStructureChange($event)"
+							></hyr-form-input>
+						</div>
+						<hr *ngIf="orgStructureLevelSchemas?.length" />
+
+						<div class="row" *ngIf="orgStructureLevelSchemas && orgStructureLevelSchemas.length">
+							<div class="col-md-4 mb-3" *ngFor="let schema of orgStructureLevelSchemas; index as i">
+								<hyr-form-input
+									[input]="schema"
+									[form]="orgStructureLevelControlLevels"
+									(dropdownChanged)="
+										selectedOrgStructure &&
+											selectedOrgStructure.levels &&
+											onOrgStructureLevelUnitSelected(selectedOrgStructure.levels[i])
+									"
+									(dropdownCleared)="
+										selectedOrgStructure &&
+											selectedOrgStructure.levels &&
+											onOrgStructureLevelUnitRemoved(i)
+									"
+								></hyr-form-input>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="col-12 py-3">
+				<div class="card">
+					<div class="card-header">
+						{{ 'man_power_plan.salary_scale_structure' | translate }}
+					</div>
+					<div class="card-body bg-body">
+						<div class="row mt-2" *ngIf="salaryScaleLevels.length">
+							<div class="col-12">
+								<div class="mt-2 d-flex flex-wrap">
+									<div
+										[ngClass]="{ 'pl-md-0': i === 0 }"
+										*ngFor="let level of salaryScaleLevels; index as i"
+										class="d-flex flex-wrap col-md-3 flex-column mt-1 px-0 pr-md-3"
+									>
+										<label class="b-0">
+											{{ level.name }}
+										</label>
+										<div>
+											<hyr-form-input
+												[input]="salaryScaleLevelsSchemas[i]"
+												[form]="salaryScaleLevelsFormGroup"
+											></hyr-form-input>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="col-12 py-3">
+				<div class="card">
+					<div class="card-header">
+						{{ jobDescription.label | translate }}
+					</div>
+					<div class="card-body">
+						<hyr-editor
+							[editorData]="(jobDescriptionField && jobDescriptionField.value) || ''"
+							(changed)="valueChanged($event, jobDescriptionField)"
+						></hyr-editor>
+						<span *ngIf="jobDescriptionField?.errors?.required" class="text-danger fs-13"
+							>*{{ 'validation.is_required' | translate }}</span
+						>
+					</div>
+				</div>
+			</div>
+			<div class="col-12 py-3">
+				<div class="card">
+					<div class="card-header">
+						{{ jobRequirements.label | translate }}
+					</div>
+					<div class="card-body">
+						<hyr-editor
+							[editorData]="(jobRequirementsField && jobRequirementsField.value) || ''"
+							(changed)="valueChanged($event, jobRequirementsField)"
+						></hyr-editor>
+						<span *ngIf="jobRequirementsField?.errors?.required" class="text-danger fs-13"
+							>*{{ 'validation.is_required' | translate }}</span
+						>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="row my-3 mt-2">
+			<hyr-button
+				type="submit"
+				class="w-100 col-12 col-md-2"
+				[classes]="'btn btn-primary text-capitalize w-100'"
+				[label]="label | translate"
+				[disabled]="formGroup.invalid"
+			>
+			</hyr-button>
+		</div>
+	</div>
+</form>

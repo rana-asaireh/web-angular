@@ -1,7 +1,7 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { OrgStructure } from '@shared/models/org-structure';
-import { Admin, AdminsList } from '@shared/models/admin.model';
+import { OrgStructure, Unit } from '@shared/models/org-structure';
+import { AdminsList } from '@shared/models/admin.model';
 import { ScaleLevel } from '@shared/models/salary-scale';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { JobPostListService } from '../../job-post-list.service';
@@ -27,7 +27,6 @@ export class JobSubmitComponent implements OnInit {
 	@Input() id = '';
 	@Input() formInitialValue: any = null;
 	@Input() isEdit = false;
-	@Output() fullDetailsOpened: EventEmitter<any> = new EventEmitter();
 	requestJob = false;
 	isFullDetails = false;
 	form: FormGroup = new FormGroup({});
@@ -36,7 +35,6 @@ export class JobSubmitComponent implements OnInit {
 	admins: AdminsList | null = null;
 	recruitersList: AdminsList | null = null;
 	salaryScaleLevels: ScaleLevel[] = [];
-	salaryScaleLevelsCopy: ScaleLevel[] = [];
 	nominatedCandidatesCVsUploaded: boolean[] = [];
 	nominatedCandidatesEmailsUnique: boolean[] = [];
 
@@ -76,10 +74,9 @@ export class JobSubmitComponent implements OnInit {
 			this.orgStructureList = currentUserOrgStructures;
 			this.admins = admins;
 			this.recruitersList = { ...admins };
-			this.salaryScaleLevelsCopy = salaryScaleStructure;
 			// if id passed, then we are editing job post
+			this.salaryScaleLevels = salaryScaleStructure;
 			if (this.id) {
-				this.salaryScaleLevels = salaryScaleStructure;
 				this.isFullDetails = true;
 				// here we need to load job post data
 				this.jobPostSubmitService.getJobPost(this.id).subscribe(response => {
@@ -115,6 +112,10 @@ export class JobSubmitComponent implements OnInit {
 				const levelsApprovers: UnitApprover[] = [];
 				const hiringManagers: any[] = [];
 				orgStructure.levels.forEach(level => {
+					const levelHiringManagersControlName = this.jobPostSubmitService.getLevelControlName(
+						'orgStructureLevelHiringManagers',
+						level,
+					);
 					const levelApproversControlName = this.jobPostSubmitService.getLevelControlName(
 						'orgStructureLevelApprovers',
 						level,
@@ -122,37 +123,51 @@ export class JobSubmitComponent implements OnInit {
 					const levelControlName = this.jobPostSubmitService.getLevelControlName('orgStructureLevels', level);
 					const levelSelectedUnitId = formData.orgStructureLevels[levelControlName];
 					if (levelSelectedUnitId) {
-						if (
-							formData.orgStructureLevelApprovers &&
-							formData.orgStructureLevelApprovers[levelApproversControlName] &&
-							this.jobPostSubmitService.canEditApprovers
-						) {
-							levelsApprovers.push({
-								unit_id: levelSelectedUnitId,
-								admins: formData.orgStructureLevelApprovers[levelApproversControlName],
-							});
+						if (this.jobPostSubmitService.canEditApprovers) {
+							if (
+								formData.orgStructureLevelApprovers &&
+								formData.orgStructureLevelApprovers[levelApproversControlName]?.length &&
+								this.jobPostSubmitService.canEditApprovers
+							) {
+								levelsApprovers.push({
+									unit_id: levelSelectedUnitId,
+									admins: formData.orgStructureLevelApprovers[levelApproversControlName],
+								});
+							}
+							if (
+								formData.orgStructureLevelHiringManagers &&
+								formData.orgStructureLevelHiringManagers[levelHiringManagersControlName]?.length &&
+								this.jobPostSubmitService.canEditHiringManagers
+							) {
+								hiringManagers.push({
+									admins: formData.orgStructureLevelHiringManagers[levelHiringManagersControlName],
+									unit_id: levelSelectedUnitId,
+								});
+							}
 						} else {
-							const un = level.units.find(unitObject => unitObject._id === levelSelectedUnitId);
-							levelsApprovers.push({
-								admins: un.approvers.map((hiringManager: Admin) => hiringManager._id),
-								unit_id: levelSelectedUnitId,
-							});
-						}
-						if (
-							formData.orgStructureLevelHiringManagers &&
-							formData.orgStructureLevelHiringManagers[levelApproversControlName] &&
-							this.jobPostSubmitService.canEditHiringManagers
-						) {
-							hiringManagers.push({
-								admins: formData.orgStructureLevelHiringManagers[levelApproversControlName],
-								unit_id: levelSelectedUnitId,
-							});
-						} else {
-							const un = level.units.find(unitObject => unitObject._id === levelSelectedUnitId);
-							hiringManagers.push({
-								admins: un.hiring_managers.map((hiringManager: Admin) => hiringManager._id),
-								unit_id: levelSelectedUnitId,
-							});
+							// if he can not edit hiring managers or approvers, we need to set the default ones or keep the old ones if already saved
+							if (this.id) {
+								levelsApprovers.push({
+									admins: [...this.formInitialValue.levelsApprovers],
+									unit_id: levelSelectedUnitId,
+								});
+								hiringManagers.push({
+									unit_id: levelSelectedUnitId,
+									admins: [...this.formInitialValue.hiringManagers],
+								});
+							} else {
+								const unit = (level.units as Array<Unit>).find(u => {
+									return u._id === levelSelectedUnitId;
+								});
+								levelsApprovers.push({
+									unit_id: levelSelectedUnitId,
+									admins: [...(unit?.approvers?.map(approver => approver._id) || [])],
+								});
+								hiringManagers.push({
+									unit_id: levelSelectedUnitId,
+									admins: [...(unit?.hiring_managers?.map(hiringManager => hiringManager._id) || [])],
+								});
+							}
 						}
 					}
 				});
@@ -273,9 +288,6 @@ export class JobSubmitComponent implements OnInit {
 
 	seeFullDetails(): void {
 		this.isFullDetails = true;
-		this.salaryScaleLevels = this.salaryScaleLevelsCopy;
-		// here we need to save the data already entered and bring it up on the full form\
-		this.fullDetailsOpened.emit(true);
 	}
 
 	doExtraActions(): Promise<any> {
@@ -305,5 +317,9 @@ export class JobSubmitComponent implements OnInit {
 
 	goBack(): void {
 		this.location.back();
+	}
+
+	isFullDetailsChanged(isFullDetails: boolean): void {
+		this.isFullDetails = isFullDetails;
 	}
 }

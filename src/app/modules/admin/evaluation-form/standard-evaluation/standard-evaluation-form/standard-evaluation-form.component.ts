@@ -19,6 +19,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
 	@Input() isPreview = true;
 	@Input() formValue: any;
 	@Input() disableForm = false;
+	@Input() totalScore = 0;
 	categoryFormGroups: FormGroup[] = [];
 	generalComments: InputBase<string> = new TextArea({
 		key: 'general_comments',
@@ -27,6 +28,8 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
 			rows: 7,
 		},
 	});
+	evaluationInformation: { categoryId: string; score: number }[] = [];
+	scoreFullMark = 5;
 
 	constructor(
 		public modal: NgbActiveModal,
@@ -38,6 +41,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
 
 	ngOnInit(): void {
 		this.initializeFormGroup();
+		this.prepareEvaluationInformation();
 	}
 
 	ngAfterViewInit(): void {
@@ -84,5 +88,28 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
 				() => {},
 			);
 		}
+	}
+
+	prepareEvaluationInformation(): void {
+		this.evaluationInformation = (this.categories as any[]).map(category => {
+			return { categoryId: category._id, score: 0 };
+		});
+	}
+
+	categoryScoreChanged(event: { id: string; score: number }): void {
+		const categoryToUpdate = this.evaluationInformation.find(category => category.categoryId === event.id);
+		if (categoryToUpdate) {
+			categoryToUpdate.score = event.score;
+			this.calculateTotalScore();
+		}
+	}
+
+	calculateTotalScore(): void {
+		this.totalScore = 0;
+		this.evaluationInformation.forEach(evaluationInformationItem => {
+			this.totalScore += evaluationInformationItem.score;
+		});
+		// the calculated score is out of 100, convert it to out of 5
+		this.totalScore = this.totalScore / 20.0;
 	}
 }

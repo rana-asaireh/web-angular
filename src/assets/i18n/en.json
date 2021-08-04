@@ -419,7 +419,10 @@
 			"update_unit": "update unit",
 			"delete_unit_confirmation_header": "Delete unit",
 			"delete_unit_confirmation_body": "Are you sure you want to delete this unit?",
-			"unit.deleted_successfully": "Unit Deleted Successfully",
+			"deleted_successfully": "Unit Deleted Successfully",
+			"are_you_sure_want_to_restore_this_unit": "Are you sure you want to restore this unit?",
+			"restore_unit": "Restore Unit",
+			"unit_restored_successfully": "Unit Restored Successfully",
 			"unit.created": "Unit created Successfully",
 			"unit.created_fail": "failed to create a new unit",
 			"unit.updated": "Unit updated Successfully",
@@ -457,6 +460,7 @@
 			"amount": "Amount",
 			"no_benefits_found": "No Benefits Found",
 			"total_benefits_value": "Total Benefits Value",
+			"salary_to_be_offered": "Salary to be offered",
 			"add_sub_benefit": "Add Sub Benefit",
 			"sub_benefits": "Sub Benefits",
 			"name_of_sub_benefit": "Name Of Sub Benefit",
@@ -475,11 +479,12 @@
 			"benefit_updated_successfully": "Benefit updated successfully",
 			"at_least_one_unit_should_be_selected": "At least one unit should be selected",
 			"deleted": "Deleted",
-            "no_matched_benefits_found": "No Matched Benefits Found",
-            "monthly": "Monthly",
-            "yearly": "Yearly",
-            "salary_benefits": "Salary Benefits",
-            "show_yearly_benefits": "Show Yearly Benefits"
+			"no_matched_benefits_found": "No Matched Benefits Found",
+			"monthly": "Monthly",
+			"yearly": "Yearly",
+			"salary_benefits": "Salary Benefits",
+			"show_yearly_benefits": "Show Yearly Benefits",
+			"no_units_found": "No Units Found"
 		},
 		"email_templates": {
 			"email_templates": "Email Templates",
@@ -585,6 +590,22 @@
 			"delete_dictionary_confirmation_body": "Are you sure you want to delete this dictionary entry?",
 			"sync_translations": "Sync Translations",
 			"dictionary_synced_successfully": "Dictionary synced successfully"
+		},
+		"job_templates": {
+			"job_templates": "Job Templates",
+			"job_code": "Job code",
+			"job_title": "Job Title",
+			"title": "Template title",
+			"job_description": "Job Description",
+			"job_requirements": "Job Requirements",
+			"add_new": "Add New Template",
+			"edit": "Edit Template",
+			"created_successfully": "Job Template has been created successfully",
+			"updated_successfully": "Job Template has been updated successfully",
+			"deleted_successfully": "Job Template has been deleted successfully",
+			"restored_successfully": "Job Template has been restored successfully",
+			"delete_form_modal_text": "Are you sure you want to delete {{template}}?",
+			"restore_form_modal_text": "Are you sure you want to restore {{template}}?"
 		}
 	},
 	"job_seeker": {
@@ -789,7 +810,8 @@
 		"history": "History",
 		"you_have_no_scheduled_interviews_yet": "You have no scheduled interviews yet",
 		"skills_length_invalid": "you must select 3 to 5 skills",
-		"empty_section": "N/A"
+		"empty_section": "N/A",
+		"suggested_jobs": "Suggested Jobs"
 	},
 	"others": {
 		"submit": "Submit",
@@ -875,7 +897,9 @@
 		"characters_count": "Number of characters should be less than 256",
 		"no_spaces_only": "Spaces only not allowed",
 		"please_confirm_your_account": "Please confirm your account from email already sent",
-		"email_unique_validation": "Email should be unique"
+		"email_unique_validation": "Email should be unique",
+		"minimum_value_should_be": "Minimum value should be ",
+		"maximum_value_should_be": "Maximum value should be "
 	},
 	"jobs": {},
 	"candidates": {},
@@ -891,6 +915,8 @@
 		"body": "الصفحة التي تبحث عنها غير موجودة"
 	},
 	"man_power_plan": {
+		"job_code": "Job code",
+		"job_templates": "Job Templates",
 		"man_power_plan": "Man Power Plan",
 		"budgeted_vacancies": "Budgeted Vacancies",
 		"published_jobs": "Published Jobs",
@@ -1295,8 +1321,8 @@
 		"internal_benchmark": "Internal Benchmark",
 		"salary_structure": "Salary Structure",
 		"generate": "Generate",
-        "generating": "Generating...",
-        "preview": "Preview",
+		"generating": "Generating...",
+		"preview": "Preview",
 		"submit_for_approvers": "Submit for Approvers",
 		"generate_new_offer_letter": "Generate New Offer",
 		"reason": "Reason",
@@ -1362,6 +1388,7 @@
 		"current_salary": "Current Salary",
 		"expected_salary": "Expected Salary",
 		"salary_to_be_offer": "Salary To Be Offer",
+		"base_salary": "Base Salary",
 		"monthly": "Monthly",
 		"add_extra_benefits": "Add Extra Benefits",
 		"monthly_salary": "Monthly Salary",
@@ -1397,7 +1424,7 @@
 		"waiting_to_submit": "this field should be submitted by {{incharge}}",
 		"upload_date": "Upload Date",
 		"candidate_added_to_folder_successfully": "Candidate added to folder successfully",
-        "no_history_found":"No history found for this candidate",
+		"no_history_found": "No history found for this candidate",
 		"other": "other",
 		"click_here": "Click Here",
 		"accept_profile": "Accept Profile",
@@ -1405,12 +1432,15 @@
 		"comment": "Comment",
 		"reason_for_rejection": "Reason for Rejection",
 		"current_stage": "Current Stage",
+		"suggested_candidates": "Suggested Candidates",
 		"view_evaluation_results": "View Evaluation Results",
 		"interview_results": "Interview Results",
 		"applicant": "Applicant",
 		"evaluator": "Evaluator",
 		"average_score": "Average Score",
-		"reason_with_question_mark": "Reason?"
+		"reason?": "Reason?",
+		"matching_score": "Matching Score",
+		"applied": "Applied"
 	},
 	"candidate_search": {
 		"all_candidates": "All candidates",

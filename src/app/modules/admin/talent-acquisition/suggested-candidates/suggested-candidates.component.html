@@ -2,45 +2,39 @@
 	<div class="col-12 mb-4">
 		<div class="d-flex justify-content-between align-items-center pb-2 border-bottom">
 			<div class="fs-14 d-flex justify-content-center align-items-center">
-				<span class="opacity-3 mr-1"> Quality Engineer / Applicants / Applicant / Analysis / </span>
-				<span class="font-weight-bold"> Suggested Candidates </span>
+				<span class="opacity-3 mr-1"> {{ jobTitle }} / </span>
+				<span class="font-weight-bold">{{ 'talent_acquisition.suggested_candidates' | translate }}</span>
 			</div>
-			<hyr-button
-				type="button"
-				classes="btn-primary btn-sm py-2 px-3"
-				label="talent_acquisition.back"
-				(clicked)="goBack()"
-			>
+			<hyr-button type="button" classes="btn-primary btn-sm" label="talent_acquisition.back" (clicked)="goBack()">
 			</hyr-button>
 		</div>
 	</div>
-	<div class="col-md-3">
+	<!-- TODO: add filter when ready from BE side -->
+	<!-- <div class="col-md-3">
 		<hyr-talent-acquisition-filters></hyr-talent-acquisition-filters>
-	</div>
-	<div class="col-md-9">
-		<div class="d-flex border-bottom pb-2">
-			<div class="d-flex justify-content-center align-items-center mr-3">
-				<hyr-form-input [input]="selectFirstPage" [form]="form"></hyr-form-input>
-				<div class="fs-13 text-headings">{{ 'talent_acquisition.select_first_page' | translate }}</div>
-			</div>
-			<div class="d-flex justify-content-center align-items-center">
-				<hyr-form-input [input]="selectAllPages" [form]="form"></hyr-form-input>
-				<div class="fs-13 text-headings">{{ 'talent_acquisition.select_all_pages' | translate }}</div>
-			</div>
+	</div> -->
+	<div class="col-12">
+		<hyr-no-results-found
+			[noResultsFound]="!suggestedCandidates || !suggestedCandidates.docs.length"
+		></hyr-no-results-found>
+		<div *ngIf="suggestedCandidates">
+			<hyr-candidate-card
+				[currency]="currency"
+				[score]="suggestedCandidate.score"
+				[profile]="suggestedCandidate.jobseekers"
+				[showScore]="true"
+				(tagsAdded)="addTags($event, suggestedCandidate.jobseekers)"
+				*ngFor="let suggestedCandidate of suggestedCandidates.docs"
+			></hyr-candidate-card>
 		</div>
-		<div class="d-flex mt-3 mb-4">
-			<div class="d-flex justify-content-center align-items-center mr-2 pr-2 border-right">
-				<hyr-button type="button" classes="btn-link btn-sm p-0" fontIcon="icomoon-export-to-excel fs-20">
-				</hyr-button>
-				<div class="fs-13 text-headings ml-1">{{ 'talent_acquisition.export_to_excel' | translate }}</div>
-			</div>
-			<div class="d-flex justify-content-center align-items-center">
-				<hyr-button type="button" classes="btn-link btn-sm p-0" icon="save"> </hyr-button>
-				<div class="fs-13 text-headings ml-1">{{ 'talent_acquisition.save_search' | translate }}</div>
-			</div>
-		</div>
-		<div *ngFor="let candidate of [1, 2, 3, 4, 5]">
-			<hyr-candidate-card></hyr-candidate-card>
-		</div>
+		<hyr-pagination
+			*ngIf="suggestedCandidates && suggestedCandidates.totalPages > 1"
+			(valueChange)="changePage($event)"
+			[page]="pagination.page"
+			[collectionSize]="pagination.collectionSize"
+			[pageSize]="pagination.pageSize"
+			class="d-flex align-items-end justify-content-end flex-fill text-capitalize my-3"
+			[maxSize]="2"
+		></hyr-pagination>
 	</div>
 </div>

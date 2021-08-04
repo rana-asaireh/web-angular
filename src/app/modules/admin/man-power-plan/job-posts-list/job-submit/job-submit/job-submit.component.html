@@ -4,7 +4,7 @@
 	</h2>
 	<hyr-button
 		type="button"
-		classes="btn-primary btn-sm py-2 px-3 mt-3 mt-md-0"
+		classes="btn-primary btn-sm mt-3 mt-md-0"
 		label="talent_acquisition.back"
 		(clicked)="goBack()"
 	>
@@ -20,6 +20,7 @@
 	[salaryScaleLevels]="salaryScaleLevels"
 	[nominatedCandidatesCVsUploaded]="nominatedCandidatesCVsUploaded"
 	[nominatedCandidatesEmailsUnique]="nominatedCandidatesEmailsUnique"
+	(isFullDetailsChanged)="isFullDetailsChanged($event)"
 ></hyr-job-submit-form>
 <div
 	class="d-flex flex-column flex-md-row justify-content-md-end bg-white primary-border primary-radius light-shadow mt-3 p-4"
@@ -29,6 +30,7 @@
 		classes="fs-17 light-shadow primary-radius primary-border primary-text font-weight-bold mw-sm-100 mx-0 mx-md-3 mb-3 mb-md-0"
 		label="man_power_plan.show_full_form_details"
 		icon="add"
+		id="full-details"
 		(clicked)="seeFullDetails()"
 	></hyr-button>
 	<hyr-button
