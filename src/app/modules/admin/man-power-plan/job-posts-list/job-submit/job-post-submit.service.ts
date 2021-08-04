@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { apiPaths } from '@shared/api-paths';
+import { InputBase } from '@shared/components/form-inputs/input-base';
 import { JobPost, JobPostGETModel } from '@shared/models/job-post.model';
 import { Level } from '@shared/models/org-structure';
 import { Unit } from '@shared/models/org-structure';
@@ -307,5 +308,12 @@ export class JobPostSubmitService {
 		};
 
 		return jobPostFormModel;
+	}
+
+	validateFromToFields(toKey: string, toMinValue: number, schemas: InputBase[]): void {
+		const toField = schemas.find(schema => schema.key === toKey);
+		if (toField && toField.validation) {
+			toField.validation.min = toMinValue;
+		}
 	}
 }
