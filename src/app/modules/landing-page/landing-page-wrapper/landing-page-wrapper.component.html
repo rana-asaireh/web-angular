@@ -235,9 +235,13 @@
 				</div>
 				<div class="col-md-6">
 					<div class="d-flex justify-content-center justify-content-md-end align-items-center">
-						<a href="#" class="mr-2 text-dark bt-language">العربية</a>
-						<a href="#" class="btn btn-primary-outline bt-login mr-2">Login</a>
-						<a href="#" class="btn btn-primary bt-register">Register</a>
+						<a href="#" class="mr-2 text-dark bt-language">{{ 'home_page.arabic' | translate }}</a>
+						<a [routerLink]="['/auth']" class="btn btn-primary-outline bt-login mr-2">
+							{{ 'home_page.login' | translate }}
+						</a>
+						<a [routerLink]="['/auth/jobseeker/signup']" class="btn btn-primary bt-register">{{
+							'home_page.register' | translate
+						}}</a>
 					</div>
 				</div>
 			</div>
@@ -251,8 +255,16 @@
 			<div class="row align-items-center">
 				<div class="col-md-6">
 					<div class="banner-content text-center text-md-left">
-						<h1 class="font-weight-bold d-flex">We are looking for talent like you!</h1>
-						<button class="btn btn-primary d-flex">Find Jobs</button>
+						<h1 class="font-weight-bold d-flex">
+							{{ 'home_page.we_are_looking_for_talent_like_you' | translate }}
+						</h1>
+						<div>
+							<hyr-button
+								classes="btn-primary"
+								(clicked)="redirectToAllJobs()"
+								label="home_page.find_jobs"
+							></hyr-button>
+						</div>
 					</div>
 				</div>
 				<div class="col-md-6 banner-img d-none d-md-block"></div>
@@ -271,15 +283,18 @@
 					</div>
 				</div>
 				<div class="col-md-8">
-					<h2 class="text-uppercase font-weight-bold d-flex">About Us</h2>
+					<h2 class="text-uppercase font-weight-bold d-flex">{{ 'home_page.about_us' | translate }}</h2>
 					<p class="d-flex">
-						cool inc searches the world to bring the very best in luxury lifestyle experiences direct to the
-						kingdom of saudi arabia.
+						{{
+							'home_page.cool_inc_searches_the_world_to_bring_the_very_best_in_luxury_lifestyle_experiences_direct_to_the_kingdom_of_saudi_arabia'
+								| translate
+						}}
 					</p>
 					<p class="d-flex">
-						every cool inc experience will be a first in and for saudi arabia - creating a more vibrant
-						lifestyle for residents and visitors, building exciting careers for those with ambition, and
-						sparking investment opportunities for individuals, businesses and brands.
+						{{
+							'every cool inc experience will be a first in and for saudi arabia - creating a more vibrant lifestyle for residents and visitors, building exciting careers for those with ambition, and sparking investment opportunities for individuals, businesses and brands.'
+								| translate
+						}}
 					</p>
 				</div>
 			</div>
@@ -290,75 +305,20 @@
 	<!--================ JOBS =================-->
 	<section class="home-jobs">
 		<div class="container">
-			<h2 class="text-center text-white text-uppercase font-weight-bold mb-4">Job Openings</h2>
-			<div class="row">
-				<div class="col-md-6 mb-3 mb-md-0">
-					<div class="job-card">
-						<div class="job-header d-flex align-items-center justify-content-center flex-column">
-							<i><img src="assets/images/home-page/cool-inc/icons/operate-jobs.svg" /></i>
-							<h4>Corporate Jobs</h4>
-						</div>
-						<div class="job-details mb-3 d-flex flex-column">
-							<div>
-								<h5 class="d-flex">Business Development Manger</h5>
-								<span class="d-flex">Business and Management Department</span>
-								<span class="d-flex">Riyadh, Saudi Arabia</span>
-								<span class="d-flex">Job Posted on 27 Jun, 2020</span>
-							</div>
-							<div class="d-flex mt-3">
-								<a href="#" class="btn btn-primary-outline mr-2">Details</a>
-								<a href="#" class="btn btn-primary">Applay Now</a>
-							</div>
-						</div>
-						<div class="job-details mb-3 d-flex flex-column">
-							<div>
-								<h5 class="d-flex">Finance Manager</h5>
-								<span class="d-flex">Business and Management Department</span>
-								<span class="d-flex">Riyadh, Saudi Arabia</span>
-								<span class="d-flex">Job Posted on 27 Jun, 2020</span>
-							</div>
-							<div class="d-flex mt-3">
-								<a href="#" class="btn btn-primary-outline mr-2">Details</a>
-								<a href="#" class="btn btn-primary">Applay Now</a>
-							</div>
+			<h2 class="text-center text-white text-uppercase font-weight-bold mb-4">
+				{{ 'home_page.job_openings' | translate }}
+			</h2>
+			<div class="job-card">
+				<div class="row">
+					<div class="col-md-6 mb-3 mb-md-0" *ngFor="let jobPost of jobPosts.docs">
+						<div class="mb-3">
+							<hyr-job-post-small-card [jobPost]="jobPost"></hyr-job-post-small-card>
 						</div>
 					</div>
 				</div>
-				<div class="col-md-6">
-					<div class="job-card">
-						<div class="job-header d-flex align-items-center justify-content-center flex-column">
-							<i><img src="assets/images/home-page/cool-inc/icons/restaurent-jobs.svg" /></i>
-							<h4>Restaurant Jobs</h4>
-						</div>
-						<div class="job-details mb-3">
-							<div>
-								<h5 class="d-flex">Restaurant Manager</h5>
-								<span class="d-flex">Hotel & Restaurant Department</span>
-								<span class="d-flex">Riyadh, Saudi Arabia</span>
-								<span class="d-flex">Job Posted on 27 Jun, 2020</span>
-							</div>
-							<div class="d-flex mt-3">
-								<a href="#" class="btn btn-primary-outline mr-2">Details</a>
-								<a href="#" class="btn btn-primary">Applay Now</a>
-							</div>
-						</div>
-						<div class="job-details mb-3">
-							<div>
-								<h5 class="d-flex">Restaurant Supervisor</h5>
-								<span class="d-flex">Hotel & Restaurant Department</span>
-								<span class="d-flex">Riyadh, Saudi Arabia</span>
-								<span class="d-flex">Job Posted on 27 Jun, 2020</span>
-							</div>
-							<div class="d-flex mt-3">
-								<a href="#" class="btn btn-primary-outline mr-2">Details</a>
-								<a href="#" class="btn btn-primary">Applay Now</a>
-							</div>
-						</div>
-					</div>
-				</div>
-				<div class="col-md-12 text-center mt-5">
-					<a href="#" class="text-white">View All Jobs</a>
-				</div>
+			</div>
+			<div class="col-md-12 text-center mt-5">
+				<a class="text-white" routerLink="jobs">{{ 'home_page.view_all_jobs' | translate }}</a>
 			</div>
 		</div>
 	</section>
@@ -368,28 +328,28 @@
 	<section class="section-padding-top">
 		<div class="container">
 			<div class="text-center mb-4">
-				<h2 class="text-uppercase font-weight-bold">How Do We Hire?</h2>
+				<h2 class="text-uppercase font-weight-bold">{{ 'home_page.how_do_we_hire' | translate }}</h2>
 			</div>
 			<div class="d-md-flex">
 				<div class="icon-box d-flex align-items-center flex-column justify-content-center mr-md-4 mb-3 mb-md-0">
 					<i><img src="assets/images/home-page/cool-inc/icons/applications.svg" alt="" /></i>
-					<b class="mt-1">Application</b>
+					<b class="mt-1">{{ 'home_page.application' | translate }}</b>
 				</div>
 				<div class="icon-box d-flex align-items-center flex-column justify-content-center mr-md-4 mb-3 mb-md-0">
 					<i><img src="assets/images/home-page/cool-inc/icons/interviews.svg" alt="" /></i>
-					<b class="mt-1">Initial Interview</b>
+					<b class="mt-1">{{ 'home_page.initial_interview' | translate }}</b>
 				</div>
 				<div class="icon-box d-flex align-items-center flex-column justify-content-center mr-md-4 mb-3 mb-md-0">
 					<i><img src="assets/images/home-page/cool-inc/icons/assessment.svg" alt="" /></i>
-					<b class="mt-1">Assesment</b>
+					<b class="mt-1">{{ 'home_page.assesment' | translate }}</b>
 				</div>
 				<div class="icon-box d-flex align-items-center flex-column justify-content-center mr-md-4 mb-3 mb-md-0">
 					<i><img src="assets/images/home-page/cool-inc/icons/final-interview.svg" alt="" /></i>
-					<b class="mt-1">Final Interview</b>
+					<b class="mt-1">{{ 'home_page.final_interview' | translate }}</b>
 				</div>
 				<div class="icon-box d-flex align-items-center flex-column justify-content-center">
 					<i><img src="assets/images/home-page/cool-inc/icons/offer.svg" alt="" /></i>
-					<b class="mt-1">Offer</b>
+					<b class="mt-1">{{ 'home_page.offer' | translate }}</b>
 				</div>
 			</div>
 		</div>
@@ -400,7 +360,7 @@
 		<section class="section-padding-top">
 			<div class="container">
 				<div class="text-center mb-4">
-					<h2 class="text-uppercase font-weight-bold">Why Join Us</h2>
+					<h2 class="text-uppercase font-weight-bold">{{ 'home_page.why_join_us' | translate }}</h2>
 				</div>
 
 				<div class="box-why-join w-100 mb-3 d-md-flex">
@@ -408,18 +368,24 @@
 						<img src="assets/images/home-page/cool-inc/icons/bright-future.svg" alt="" />
 					</div>
 					<div class="join-details">
-						<h5 class="font-weight-bold d-flex">A Bright Future</h5>
+						<h5 class="font-weight-bold d-flex">{{ 'home_page.a_bright_future' | translate }}</h5>
 						<p>
-							With us, you’ll work with some of the world’s leading brands and gain insight into what it
-							takes to create and deliver exceptional experiences in hospitality, dining, wellness and
-							recreation.
+							{{
+								'home_page.with_us_you_ll_work_with_some_of_the_world_s_leading_brands_and_gain_insight_into_what_it_takes_to_create_and_deliver_exceptional_experiences_in_hospitality_dining_wellness_and_recreation'
+									| translate
+							}}
 						</p>
 						<ul>
-							<li>Globally acclaimed partners and brands</li>
-							<li>High exposure to best-in-industry standards</li>
-							<li>Culture led by high-performing individuals</li>
-							<li>Global leadership team with international expertise</li>
-							<li>Cross functional projects and chance to experience new disciplines</li>
+							<li>{{ 'home_page.globally_acclaimed_partners_and_brands' | translate }}</li>
+							<li>{{ 'home_page.high_exposure_to_best_in_industry_standards' | translate }}</li>
+							<li>{{ 'home_page.culture_led_by_high_performing_individuals' | translate }}</li>
+							<li>{{ 'home_page.global_leadership_team_with_international_expertise' | translate }}</li>
+							<li>
+								{{
+									'home_page.cross_functional_projects_and_chance_to_experience_new_disciplines'
+										| translate
+								}}
+							</li>
 						</ul>
 					</div>
 				</div>
@@ -428,17 +394,28 @@
 						<img src="assets/images/home-page/cool-inc/icons/unleashing-potential.svg" alt="" />
 					</div>
 					<div class="join-details">
-						<h5 class="font-weight-bold d-flex">Unleashing Potential</h5>
+						<h5 class="font-weight-bold d-flex">{{ 'home_page.unleashing_potential' | translate }}</h5>
 						<p>
-							We build our high-performance teams on aptitude and attitude. We invest in training and
-							development to nurture and upskill, and fast-track exceptional talent.
+							{{
+								'home_page.we_build_our_high_performance_teams_on_aptitude_and_attitude_we_invest_in_training_and_development_to_nurture_and_upskill_and_fast_track_exceptional_talent'
+									| translate
+							}}
 						</p>
 						<ul>
-							<li>Mentoring, assessments and guidance</li>
-							<li>Potential valued over experience</li>
-							<li>Hospitality training for Saudi Nationals</li>
-							<li>Equality of opportunity – regardless of nationality or gender</li>
-							<li>Individual training and development programs for every employee</li>
+							<li>{{ 'home_page.mentoring_assessments_and_guidance' | translate }}</li>
+							<li>{{ 'home_page.potential_valued_over_experience' | translate }}</li>
+							<li>{{ 'home_page.hospitality_training_for_saudi_nationals' | translate }}</li>
+							<li>
+								{{
+									'home_page.equality_of_opportunity_regardless_of_nationality_or_gender' | translate
+								}}
+							</li>
+							<li>
+								{{
+									'home_page.individual_training_and_development_programs_for_every_employee'
+										| translate
+								}}
+							</li>
 						</ul>
 					</div>
 				</div>
@@ -450,7 +427,7 @@
 		<section class="section-padding-top section-padding-bottom bg-benefit">
 			<div class="container">
 				<div class="text-center mb-4">
-					<h2 class="text-uppercase font-weight-bold">EMPLOYEE BENEFITS</h2>
+					<h2 class="text-uppercase font-weight-bold">{{ 'home_page.employee_benefits' | translate }}</h2>
 				</div>
 
 				<div class="box-benefits">
@@ -460,7 +437,7 @@
 								<i>
 									<img src="assets/images/home-page/cool-inc/icons/health-insurance.svg" alt="" />
 								</i>
-								<b class="mt-3">Health Insurance</b>
+								<b class="mt-3">{{ 'home_page.health_insurance' | translate }}</b>
 							</div>
 						</div>
 						<div class="col-md-4">
@@ -471,7 +448,7 @@
 										alt=""
 									/>
 								</i>
-								<b class="mt-3">Performance Incentive & Bonus</b>
+								<b class="mt-3">{{ 'home_page.performance_incentive_bonus' | translate }}</b>
 							</div>
 						</div>
 						<div class="col-md-4">
@@ -479,7 +456,7 @@
 								<i>
 									<img src="assets/images/home-page/cool-inc/icons/reward.svg" alt="" />
 								</i>
-								<b class="mt-3">Reward and Recognition Programs</b>
+								<b class="mt-3">{{ 'home_page.reward_and_recognition_programs' | translate }}</b>
 							</div>
 						</div>
 					</div>
@@ -496,11 +473,11 @@
 				<div
 					class="col-md-4 text-white opacity-1 text-center text-md-left d-flex justify-content-center justify-content-md-start mb-2 mb-md-0"
 				>
-					© 2021 COOL INC. All rights reserved.
+					{{ 'home_page.2021_cool_inc_all_rights_reserved' }}
 				</div>
 				<div class="col-md-4 text-center">
 					<div class="d-flex justify-content-center mb-3">
-						<span class="mr-2 text-white opacity-1">Follow Us</span>
+						<span class="mr-2 text-white opacity-1">{{ 'home_page.follow_us' | translate }}</span>
 						<a href="#" class="mb-3 mb-md-0"
 							><img src="assets/images/home-page/cool-inc/icons/linkedin.svg" alt=""
 						/></a>
