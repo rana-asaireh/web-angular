@@ -50,6 +50,7 @@ import { isScrolledNearEndBy } from '@shared/utilities/dropdown-scroll';
 import { JobPostSubmitService } from '../job-post-submit.service';
 import { JobPostFieldService } from '../job-post-field/job-post-field.service';
 import { fromNgbDateToDate, generateDateObject } from '@shared/utilities/dates';
+import { JobTemplate } from '@shared/models/job-template.model';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -774,17 +775,52 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.isFullDetailsChanged.emit(this.isFullDetails);
 			this.addSalaryScaleLevels(this.salaryScaleLevels);
 			this.loadFullDetailsDropdownValues();
-			this.jobTemplatesService.getTemplate(event?.id).subscribe((template: any) => {
+			this.jobTemplatesService.getTemplate(event?.id).subscribe((template: JobTemplate) => {
 				const [, , , , , sector, functionalArea] = this.extraDetailsFields;
-				sector?.options?.unshift({
-					id: -1,
-					key: template.sector._id,
-					value: template.sector.job_post || template.sector.job_seeker,
+				if (!sector?.options?.some(option => option.key === template.sector._id)) {
+					sector?.options?.unshift({
+						id: -1,
+						key: template.sector._id || '',
+						value: template.sector.job_post || template.sector.job_seeker || '',
+					});
+				}
+				if (!functionalArea?.options?.some(option => option.key === template.functional_area._id)) {
+					functionalArea?.options?.unshift({
+						id: -1,
+						key: template.functional_area._id || '',
+						value: template.functional_area.job_post || template.functional_area.job_seeker,
+					});
+				}
+				const minimumEducation = this.extraDetailsFields.find(field => field.key === 'minimumEducation');
+				const languagesKnown = this.extraDetailsFields.find(field => field.key === 'languagesKnown');
+				const skills = this.extraDetailsFields.find(field => field.key === 'skills');
+				if (
+					template.minimum_education &&
+					!minimumEducation?.options?.some(option => option.key === template.minimum_education?._id)
+				) {
+					minimumEducation?.options?.unshift({
+						id: -1,
+						key: template.minimum_education?._id || '',
+						value: template.minimum_education?.job_post || template.minimum_education?.job_seeker || '',
+					});
+				}
+				template.languages?.forEach((language, index) => {
+					if (!languagesKnown?.options?.some(option => option.key === language._id)) {
+						languagesKnown?.options?.unshift({
+							id: -1 - index,
+							key: language._id,
+							value: language.job_post || language.job_seeker,
+						});
+					}
 				});
-				functionalArea?.options?.unshift({
-					id: -1,
-					key: template.functional_area._id,
-					value: template.functional_area.job_post || template.functional_area.job_seeker,
+				template.skills?.forEach((skill, index) => {
+					if (!skills?.options?.some(option => option.key === skill._id)) {
+						skills?.options?.unshift({
+							id: -1 - index,
+							key: skill._id,
+							value: skill.job_post || skill.job_seeker,
+						});
+					}
 				});
 				this.onOrgStructureChange({ id: template.org_structure });
 				const orgStructureLevels = this.selectedOrgStructure?.levels.reduce((acc: any, current, index) => {
@@ -805,6 +841,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					},
 					{},
 				);
+				if (!orgStructureLevels) {
+					this.form.get('orgStructureLevels')?.reset();
+					this.form.get('orgStructureLevels')?.enable();
+				}
 				this.addSalaryScaleLevels(this.salaryScaleLevels);
 				this.ref.detectChanges();
 				this.form.patchValue({
@@ -815,13 +855,54 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					job_code: template.job_code,
 					functionalArea: template.functional_area._id,
 					orgStructure: template.org_structure,
-					orgStructureLevels,
+					...(orgStructureLevels && { orgStructureLevels }),
 					salaryScaleLevels,
+					minimumEducation: template.minimum_education ? template.minimum_education?._id : null,
+					languagesKnown: template.languages ? template.languages?.map(language => language._id) : null,
+					skills: template.skills ? template.skills?.map(skill => skill._id) : null,
+					yearsOfExperienceFrom: template.years_of_experience_from,
+					yearsOfExperienceTo: template.years_of_experience_to,
 				});
 				this.selectedOrgStructure?.levels.forEach(level => {
 					this.onOrgStructureLevelUnitSelected(level, true);
 				});
+				this.disableFieldsPopulatedByJobTemplate(template);
 			});
+		}
+	}
+
+	disableFieldsPopulatedByJobTemplate(template: JobTemplate): void {
+		this.form.enable();
+		this.form.get('title')?.disable();
+		this.form.get('jobDescription')?.disable();
+		this.form.get('jobRequirements')?.disable();
+		this.form.get('sector')?.disable();
+		this.form.get('job_code')?.disable();
+		this.form.get('functionalArea')?.disable();
+
+		if (template.org_structure) {
+			this.form.get('orgStructure')?.disable();
+		}
+		if (template.org_structure_units && template.org_structure_units.length) {
+			this.form.get('orgStructureLevels')?.disable();
+		}
+		if (template.salary_scale_units && template.salary_scale_units.length) {
+			this.form.get('salaryScaleLevels')?.disable();
+		}
+		if (template.minimum_education) {
+			this.form.get('minimumEducation')?.disable();
+		}
+		if (template.languages && template.languages.length) {
+			this.form.get('languagesKnown')?.disable();
+		}
+		if (template.skills && template.skills.length) {
+			this.form.get('skills')?.disable();
+		}
+		if (template.years_of_experience_from) {
+			this.form.get('yearsOfExperienceFrom')?.disable();
+		}
+		if (template.years_of_experience_to) {
+			this.form.get('yearsOfExperienceTo')?.disable();
 		}
 	}
 	ngOnChanges(changes: SimpleChanges): void {
@@ -873,6 +954,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					joiningDate.disabled = true;
 					this.form.controls.joiningDate.disable();
 				}
+			}
+			if (this.formInitialValue.job_template) {
+				this.disableFieldsPopulatedByJobTemplate(this.formInitialValue.job_template);
 			}
 		}
 		if (changes.recruitersList?.currentValue) {

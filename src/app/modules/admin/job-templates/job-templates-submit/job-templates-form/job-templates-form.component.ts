@@ -9,7 +9,7 @@ import {
 	SimpleChanges,
 	ChangeDetectorRef,
 } from '@angular/core';
-import { AbstractControl, FormBuilder, FormGroup } from '@angular/forms';
+import { AbstractControl, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
@@ -22,6 +22,11 @@ import { OrgStructureService } from '../../../org-structure/service/org-structur
 import { JobPostSubmitService } from '../../../man-power-plan/job-posts-list/job-submit/job-post-submit.service';
 import { ScaleLevel } from '@shared/models/salary-scale';
 import { SalaryScaleService } from '../../../offer-settings/salary-scale/service/salary-scale.service';
+import { ListService } from '../../../dropdown-values/list/list.service';
+import { apiPaths } from '@shared/api-paths';
+import { LanguagesService } from '../../../dropdown-values/languages/languages.service';
+import { SkillsService } from '../../../dropdown-values/skills/skills.service';
+import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 
 @Component({
 	selector: 'hyr-job-templates-form',
@@ -104,8 +109,64 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			labelSize: 'fs-15',
 		},
 	});
-
 	orgStructureLevelSchemas: Dropdown<{}>[] = [];
+	education: InputBase<any> = new Dropdown({
+		key: 'minimum_education',
+		value: '',
+		label: 'man_power_plan.minimum_education',
+		placeholder: 'job_seeker.select',
+		options: [],
+		config: {
+			isSearchable: true,
+			currentOption: {},
+		},
+	});
+	languages: InputBase<any> = new Dropdown({
+		key: 'languages',
+		value: '',
+		label: 'man_power_plan.languages_known',
+		placeholder: 'job_seeker.select',
+		options: [],
+		config: {
+			isSearchable: true,
+			multiple: true,
+			currentOption: [],
+		},
+	});
+	skills: InputBase<any> = new Dropdown({
+		key: 'skills',
+		value: '',
+		label: 'man_power_plan.skills',
+		placeholder: 'job_seeker.select',
+		options: [],
+		config: {
+			isSearchable: true,
+			multiple: true,
+			currentOption: [],
+		},
+	});
+	yearsOfExperienceFrom = new TextBox({
+		key: 'years_of_experience_from',
+		value: '',
+		label: 'man_power_plan.years_of_experience_from',
+		placeholder: 'man_power_plan.from',
+		type: 'number',
+		validation: {
+			min: 0,
+			required: false,
+		},
+	});
+	yearsOfExperienceTo = new TextBox({
+		key: 'years_of_experience_to',
+		value: '',
+		label: 'man_power_plan.years_of_experience_to',
+		placeholder: 'man_power_plan.to',
+		type: 'number',
+		validation: {
+			min: 0,
+			required: false,
+		},
+	});
 
 	constructor(
 		private inputsService: InputsGeneratorService,
@@ -116,9 +177,18 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		private fb: FormBuilder,
 		private salaryScaleService: SalaryScaleService,
 		private ref: ChangeDetectorRef,
+		private listService: ListService,
+		private languagesService: LanguagesService,
+		private skillsService: SkillsService,
 	) {}
+
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.formValue.currentValue && this.sector.config && this.functionalArea.config) {
+		if (
+			changes.formValue.currentValue &&
+			this.sector.config &&
+			this.functionalArea.config &&
+			this.education.config
+		) {
 			this.sector = this.setupCurrentOption(
 				{
 					id: -1,
@@ -135,6 +205,40 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 				},
 				this.functionalArea,
 			);
+			if (changes.formValue.currentValue.minimum_education) {
+				this.education = this.setupCurrentOption(
+					{
+						id: -1,
+						key: changes.formValue.currentValue.minimum_education._id,
+						value: changes.formValue.currentValue.minimum_education.job_post,
+					},
+					this.education,
+				);
+			}
+			if (changes.formValue.currentValue.skills) {
+				this.skills = this.setupCurrentOption(
+					changes.formValue.currentValue.skills.map((skill: any, index: number) => {
+						return {
+							id: -1 - index,
+							key: skill._id,
+							value: skill.job_post,
+						};
+					}),
+					this.skills,
+				);
+			}
+			if (changes.formValue.currentValue.languages) {
+				this.languages = this.setupCurrentOption(
+					changes.formValue.currentValue.languages.map((language: any, index: number) => {
+						return {
+							id: -1 - index,
+							key: language._id,
+							value: language.job_post,
+						};
+					}),
+					this.languages,
+				);
+			}
 			this.onOrgStructureChange({ id: changes.formValue.currentValue.org_structure });
 			this.ref.detectChanges();
 			const orgStructureLevels = {};
@@ -156,6 +260,15 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 				functional_area: changes.formValue.currentValue.functional_area._id,
 				org_structure_units: orgStructureLevels,
 				salary_scale_units: salaryScaleUnits,
+				...(changes.formValue.currentValue.minimum_education && {
+					minimum_education: changes.formValue.currentValue.minimum_education._id,
+				}),
+				...(changes.formValue.currentValue.languages && {
+					languages: changes.formValue.currentValue.languages.map((language: any) => language._id),
+				}),
+				...(changes.formValue.currentValue.skills && {
+					skills: changes.formValue.currentValue.skills.map((skill: any) => skill._id),
+				}),
 			});
 			this.selectedOrgStructure?.levels.forEach(level => {
 				this.onOrgStructureLevelUnitSelected(level, true);
@@ -174,6 +287,11 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			this.jobTitle,
 			this.title,
 			this.orgStructure,
+			this.education,
+			this.languages,
+			this.skills,
+			this.yearsOfExperienceFrom,
+			this.yearsOfExperienceTo,
 		]);
 		this.getFunctionalAreasList();
 		this.getSectorsList();
@@ -182,11 +300,18 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			this.salaryScaleLevels = data;
 			this.addSalaryScaleLevels(data);
 		});
+		this.getEducationList();
+		this.getLanguageList();
+		this.getSkillList();
 	}
+
 	get salaryScaleLevelsFormGroup(): FormGroup {
 		return this.formGroup.get('salary_scale_units') as FormGroup;
 	}
+
 	onSubmit(): void {
+		this.formGroup.markAllAsTouched();
+		scrollToFirstInvalidControl();
 		if (this.formGroup.valid) {
 			this.formSubmitted.emit(this.formGroup.value);
 		}
@@ -199,12 +324,14 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 				this.setupDropDownOptions(data.docs, this.functionalArea);
 			});
 	}
+
 	getOrgStructuresList(): void {
 		this.orgStructureService.getCurrentUserOrgStructures().subscribe((currentUserOrgStructures: any) => {
 			this.setupDropDownOptions(currentUserOrgStructures, this.orgStructure);
 			this.orgStructureList = currentUserOrgStructures;
 		});
 	}
+
 	setupCurrentOption(currentOption: { id: number; key: string; value: string }, input: InputBase): InputBase<{}> {
 		return {
 			...input,
@@ -214,6 +341,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			},
 		};
 	}
+
 	addSalaryScaleLevels(salaryScaleLevels: ScaleLevel[]): void {
 		// delete all salaryScaleLevel controls
 		this.formGroup.removeControl('salary_scale_units');
@@ -256,6 +384,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			}),
 		);
 	}
+
 	get jobDescriptionField(): AbstractControl {
 		return this.formGroup.controls.job_description;
 	}
@@ -263,9 +392,11 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	get jobRequirementsField(): AbstractControl {
 		return this.formGroup.controls.job_requirements;
 	}
+
 	valueChanged(value: string, field: AbstractControl): void {
 		field.setValue(value);
 	}
+
 	getSectorsList(searchQuery: any = ''): void {
 		this.sectorsService
 			.getSectorsList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
@@ -273,6 +404,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 				this.setupDropDownOptions(data.docs, this.sector);
 			});
 	}
+
 	get orgStructureLevelControlLevels(): FormGroup {
 		return this.formGroup.get('org_structure_units') as FormGroup;
 	}
@@ -319,6 +451,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			this.orgStructureLevelSchemas = [];
 		}
 	}
+
 	onOrgStructureLevelUnitRemoved(index: number): void {
 		// remove the options for the lower levels
 		this.orgStructureLevelSchemas.forEach((levelSchema, i) => {
@@ -364,6 +497,54 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 					}
 				}
 			}
+		}
+	}
+
+	getEducationList(term = ''): void {
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.educationLevels,
+				{ name: term },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+			)
+			.subscribe(data => {
+				this.setupDropDownOptions(data.docs, this.education);
+			});
+	}
+
+	getLanguageList(term = ''): void {
+		this.languagesService
+			.getLanguagesList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+			.subscribe(data => {
+				this.setupDropDownOptions(data.docs, this.languages);
+			});
+	}
+
+	getSkillList(term = ''): void {
+		this.skillsService.getSkillsList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST).subscribe(data => {
+			this.setupDropDownOptions(data.docs || [], this.skills);
+		});
+	}
+
+	textBoxUpdated(event: any): void {
+		const inputObj = event.input || event.event.input;
+		const value = event.control ? event.control.value : event.event.control.value;
+		if (!this.formGroup.value.years_of_experience_from && !this.formGroup.value.years_of_experience_to) {
+			this.formGroup.get('years_of_experience_from')?.clearValidators();
+			this.formGroup.get('years_of_experience_from')?.updateValueAndValidity();
+			this.formGroup.get('years_of_experience_to')?.clearValidators();
+			this.formGroup.get('years_of_experience_to')?.updateValueAndValidity();
+			(this.yearsOfExperienceFrom.validation || {}).required = false;
+			(this.yearsOfExperienceTo.validation || {}).required = false;
+		} else if (inputObj.key === 'years_of_experience_from' && this.yearsOfExperienceTo.validation) {
+			this.formGroup.get('years_of_experience_to')?.setValidators(Validators.required);
+			this.formGroup.get('years_of_experience_to')?.updateValueAndValidity();
+			this.yearsOfExperienceTo.validation.required = true;
+			this.yearsOfExperienceTo.validation.min = Number(value) + 1;
+		} else if (inputObj.key === 'years_of_experience_to') {
+			this.formGroup.get('years_of_experience_from')?.setValidators(Validators.required);
+			this.formGroup.get('years_of_experience_from')?.updateValueAndValidity();
+			(this.yearsOfExperienceFrom.validation || {}).required = true;
 		}
 	}
 }
