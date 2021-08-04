@@ -15,11 +15,15 @@ export class LandingPageWrapperComponent implements OnInit {
 		totalPages: 0,
 		limit: 0,
 	};
+	samsung = false;
+	coolinc = false;
 
 	constructor(private router: Router, private jobSeekerJobsService: JobSeekerJobsService) {}
 
 	ngOnInit(): void {
 		this.getJobsList(4);
+		this.samsung = location.hostname.includes('samsung');
+		this.coolinc = location.hostname.includes('coolinc') || true;
 	}
 
 	redirectToAllJobs(): void {
