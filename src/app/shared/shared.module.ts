@@ -63,6 +63,7 @@ import { SocialButtonsComponent } from './components/social-buttons/social-butto
 import { TrailingZerosPipe } from './pipes/trailing-zeros.pipe';
 import { ReasonInputModalComponent } from './components/reason-input-modal/reason-input-modal.component';
 import { SafeHtmlPipe } from './pipes/safe-html.pipe';
+import { LanguageSelectorComponent } from './components/language-selector/language-selector.component';
 
 const components = [
 	TextBoxComponent,
@@ -115,7 +116,7 @@ const components = [
 ];
 
 @NgModule({
-	declarations: [components, SafeHtmlPipe],
+	declarations: [components, SafeHtmlPipe, LanguageSelectorComponent],
 	imports: [
 		CommonModule,
 		FormsModule,

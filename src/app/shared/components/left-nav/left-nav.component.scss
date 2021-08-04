@@ -114,3 +114,12 @@
 		-webkit-transform: translateX(-100%);
 	}
 }
+
+:host-context([dir='rtl']) {
+	.left-nav {
+		.sub-nav {
+			left: 0;
+			right: 96px;
+		}
+	}
+}

@@ -1,39 +1,91 @@
-import { Injectable } from '@angular/core';
+import { Injectable, Injector } from '@angular/core';
 import { Router } from '@angular/router';
 import { BehaviorSubject } from 'rxjs';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants';
 import { UserData } from '../../models/user.model';
 import { LocalStorageService } from '../local-storage/local-storage.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class CurrentUserService {
+	translationService: TranslateService | null = null;
 	private userData = new BehaviorSubject<any>({});
 	userData$ = this.userData.asObservable();
 	permissions = [];
-	private currentLanguage = new BehaviorSubject<any>('en');
+	// TODO: unify default language between here and translation service app module
+	private currentLanguage = new BehaviorSubject<any>('ar');
 	currentLanguage$ = this.currentLanguage.asObservable();
+	headObserver: MutationObserver | null = null;
 
-	constructor(private localStorageService: LocalStorageService, private router: Router) {
-		// set styles link tag id
-		document.querySelector('[href="styles.css"]')?.setAttribute('id', 'global-styles');
-	}
+	constructor(private localStorageService: LocalStorageService, private router: Router, private injector: Injector) {}
 
 	isCurrentUserLoggedIn(): boolean {
 		return !!this.getUserData();
 	}
-
+	// TODO: we should receive language object not just string
 	switchLanguage(lang: string): void {
 		this.currentLanguage.next(lang);
 		this.localStorageService.setLocalStorageItem('language', lang);
-		if (lang === 'ar') {
-			document.getElementById('global-styles')?.setAttribute('href', 'styles.rtl.css');
+		this.translationService = this.injector.get(TranslateService);
+		this.translationService?.use(lang);
+		// TODO: we need check direction property in language object not the language itself
+		if (this.getCurrentLanguage() === 'ar') {
+			this.addRTL();
 		} else {
-			document.getElementById('global-styles')?.setAttribute('href', 'styles.css');
+			this.removeRTL();
 		}
 	}
+
+	addRTL(): void {
+		document.querySelector('html')?.setAttribute('dir', 'rtl');
+		if (!document.querySelectorAll("link[rel='stylesheet'].rtl, style.rtl").length) {
+			// add rtl
+			// document.querySelectorAll("link[rel='stylesheet']:not(.rtl)").forEach(link => {
+			const styleHref = 'styles.rtl.css';
+			const element = document.createElement('link');
+			element.setAttribute('rel', 'stylesheet');
+			element.setAttribute('href', styleHref);
+			element.classList.add('rtl');
+			document.head.appendChild(element);
+			// });
+			/* document.querySelectorAll('style:not(.rtl)').forEach(node => {
+				this.convertStylesToRTL(node);
+			});
+			this.headObserver?.disconnect();
+			this.headObserver = new MutationObserver(mutations => {
+				mutations.forEach(mutation => {
+					mutation.addedNodes.forEach(node => {
+						if (node.nodeName.toLowerCase() === 'style' && !(node as any).classList?.contains('rtl')) {
+							this.headObserver?.disconnect();
+							this.convertStylesToRTL(node);
+							this.headObserver?.observe(document.head, {
+								childList: true,
+							});
+						}
+					});
+				});
+			});
+			this.headObserver.observe(document.head, {
+				childList: true,
+			}); */
+		}
+	}
+
+	removeRTL(): void {
+		// remove rtl
+		// this.headObserver?.disconnect();
+		document.querySelector('html')?.setAttribute('dir', 'ltr');
+		const element = document.querySelector("link[rel='stylesheet'].rtl");
+		const styleHref = element?.getAttribute('href');
+		if ((styleHref && styleHref?.includes('rtl')) || element?.classList.contains('rtl')) {
+			element?.parentNode?.removeChild(element);
+		}
+	}
+
 	getCurrentLanguage(): string | null {
+		// TODO: read from user data then from local storage
 		return this.localStorageService.getLocalStorageItem('language');
 	}
 	getUserPermissions(): string[] {
@@ -181,5 +233,21 @@ export class CurrentUserService {
 				return 'agency';
 		}
 		return '';
+	}
+
+	convertStylesToRTL(node: Node): void {
+		const processedCSS = (window as any).rtlcss.process((node as any).innerHTML);
+		const element = document.createElement('style');
+		element.classList.add('rtl');
+		element.innerHTML = processedCSS;
+		document.getElementsByTagName('head')[0].appendChild(element);
+	}
+	addRTLStyleFile(): void {
+		const element = document.createElement('link');
+		element.setAttribute('rel', 'stylesheet');
+		element.setAttribute('type', 'text/css');
+		// here we need to search for the current style
+		element.setAttribute('href', '');
+		document.getElementsByTagName('head')[0].appendChild(element);
 	}
 }
