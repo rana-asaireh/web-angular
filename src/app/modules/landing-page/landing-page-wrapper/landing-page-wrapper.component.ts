@@ -23,7 +23,7 @@ export class LandingPageWrapperComponent implements OnInit {
 	ngOnInit(): void {
 		this.getJobsList(4);
 		this.samsung = location.hostname.includes('samsung');
-		this.coolinc = location.hostname.includes('coolinc') || true;
+		this.coolinc = location.hostname.includes('coolinc');
 	}
 
 	redirectToAllJobs(): void {
