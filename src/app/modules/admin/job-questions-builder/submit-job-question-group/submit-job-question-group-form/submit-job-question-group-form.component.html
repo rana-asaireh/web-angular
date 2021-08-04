@@ -1,9 +1,7 @@
 <div class="light-shadow bg-white">
 	<header class="page-head">
-		<span *ngIf="action === 'create'">{{
-			'settings.job_questions.create_new_job_questions_group' | translate
-		}}</span>
-		<span *ngIf="action === 'update'">{{ 'settings.job_questions.update_job_questions_group' | translate }}</span>
+		<span *ngIf="action === 'create'">{{ 'settings.job_questions.create_new_job_questionnaire' | translate }}</span>
+		<span *ngIf="action === 'update'">{{ 'settings.job_questions.update_job_questionnaire' | translate }}</span>
 		<hyr-button type="button" classes="btn-primary btn-sm" label="others.back" (clicked)="goBack()"> </hyr-button>
 	</header>
 	<section class="p-4 border-top h-100">
@@ -48,8 +46,8 @@
 					classes="btn-primary"
 					[label]="
 						action === 'create'
-							? 'settings.job_questions.add_new_job_question_group'
-							: 'settings.job_questions.update_job_questions_group'
+							? 'settings.job_questions.add_new_job_questionnaire'
+							: 'settings.job_questions.update_job_questionnaire'
 					"
 				></hyr-button>
 			</div>

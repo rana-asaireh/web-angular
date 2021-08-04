@@ -164,7 +164,7 @@ export class InputBuilderFormComponent implements OnInit {
 			placeholder: formValues.inputPlaceHolder ? formValues.inputPlaceHolder : '',
 			label: formValues.inputLabel,
 			type: formValues.inputTypes,
-			with_comment: formValues.withComment,
+			with_comment: formValues.withComment ? formValues.withComment : false,
 			validations: {
 				exists: !!formValues.isRequired,
 			},

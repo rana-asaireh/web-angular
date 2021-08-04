@@ -4,7 +4,6 @@ import { ADMIN_ROLES, getPaginationInitials } from '@shared/constants';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { Router } from '@angular/router';
-// import {CurrentUserService} from "@shared/services/current-user/current-user.service";
 import { FilterStatusOptions } from '@shared/models/user.model';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { JobQuestionsService } from '../service/job-questions.service';
@@ -21,7 +20,7 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 	loading = false;
 	pagination: Pagination = getPaginationInitials();
 	searchQuery: any = {
-		name: '',
+		query: '',
 	};
 	loaded = false;
 	noResultsFound = false;
@@ -35,7 +34,7 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 		public translateService: TranslateService,
 		private router: Router,
 		private currentUserService: CurrentUserService,
-		private jobQuestionsService: JobQuestionsService, // private currentUserService: CurrentUserService,
+		private jobQuestionsService: JobQuestionsService,
 	) {}
 
 	ngOnInit(): void {
@@ -54,10 +53,9 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 		page: number = 1,
 		searchQuery: any = { query: '', filter: FilterStatusOptions.ACTIVE },
 	): void {
-		// TODO:: check pagaination
 		this.jobQuestionsService.getAll(page, searchQuery).subscribe(
 			(data: JobQuestions) => {
-				// this.setPagination(1, forms.totalDocs, forms.limit);
+				this.setPagination(page, data.totalDocs, data.limit);
 				this.loading = false;
 				this.loaded = true;
 				this.jobQuestionGroupsList = data;
@@ -91,7 +89,7 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
 		this.loading = true;
-		this.getJobQuestionGroupsList(event.page, this.searchQuery);
+		this.getJobQuestionGroupsList(event, this.searchQuery);
 	}
 
 	deleteModal(form: JobQuestionsGroup): void {

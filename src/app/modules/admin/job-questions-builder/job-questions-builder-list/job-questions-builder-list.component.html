@@ -1,7 +1,7 @@
 <div class="bg-white h-100 d-flex flex-column">
 	<div class="page-head">
 		<h2 class="fs-20 text-capitalize mb-2 mb-md-0">
-			{{ 'settings.job_questions.job_question_groups' | translate }}
+			{{ 'settings.job_questions.questionnaires' | translate }}
 		</h2>
 		<div class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center">
 			<hyr-search-bar class="mr-1" [isLoading]="false" (formSubmitted)="submitSearch($event)"></hyr-search-bar>
@@ -20,7 +20,7 @@
 			<hyr-no-results-found
 				[noResultsFound]="jobQuestionGroupsList.docs && jobQuestionGroupsList.docs.length === 0"
 				[icon]="{ name: 'quiz', size: 'fs-40' }"
-				label="settings.job_questions.no_questions_groups_found"
+				label="settings.job_questions.no_questionnaires_found"
 			>
 			</hyr-no-results-found>
 		</div>

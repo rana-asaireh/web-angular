@@ -8,9 +8,9 @@ import { InputBuilderModalComponent } from '@shared/components/input-builder/inp
 import { JobQuestionsService } from '../../service/job-questions.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Location } from '@angular/common';
-import { ActivatedRoute, ParamMap } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
@@ -27,8 +27,8 @@ export class SubmitJobQuestionGroupFormComponent implements OnInit {
 	inputBuilderModalReference: NgbModalRef | null = null;
 	questionGroupName: InputBase<string> = new TextBox({
 		key: 'questionGroupName',
-		label: 'settings.job_questions.job_group_name',
-		placeholder: 'settings.job_questions.job_group_name',
+		label: 'settings.job_questions.job_questionnaire_name',
+		placeholder: 'settings.job_questions.job_questionnaire_name',
 		validation: {
 			required: true,
 		},
@@ -45,6 +45,7 @@ export class SubmitJobQuestionGroupFormComponent implements OnInit {
 		private translateService: TranslateService,
 		private location: Location,
 		private route: ActivatedRoute,
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {
@@ -119,6 +120,7 @@ export class SubmitJobQuestionGroupFormComponent implements OnInit {
 			.catch(() => {})
 			.finally();
 	}
+
 	submitQuestionsGroup(): void {
 		this.formGroup.markAsTouched();
 		scrollToFirstInvalidControl();
@@ -127,12 +129,15 @@ export class SubmitJobQuestionGroupFormComponent implements OnInit {
 				.create({ name: this.formGroup.value.questionGroupName, questions: this.questionsList })
 				.subscribe(() => {
 					this.toastService.show(
-						this.translateService.instant('settings.job_questions.questions_group_added_successfully'),
+						this.translateService.instant('settings.job_questions.questionnaire_added_successfully'),
 						{
 							classname: 'bg-success text-light',
 							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
+					setTimeout(() => {
+						this.router.navigate(['/admin/job-question-builder']);
+					}, REDIRECT_AFTER_TIME);
 				});
 		} else {
 			this.jobQuestionsService
@@ -142,12 +147,15 @@ export class SubmitJobQuestionGroupFormComponent implements OnInit {
 				)
 				.subscribe(() => {
 					this.toastService.show(
-						this.translateService.instant('settings.job_questions.questions_group_updated_successfully'),
+						this.translateService.instant('settings.job_questions.questionnaire_updated_successfully'),
 						{
 							classname: 'bg-success text-light',
 							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
+					setTimeout(() => {
+						this.router.navigate(['/admin/job-question-builder']);
+					}, REDIRECT_AFTER_TIME);
 				});
 		}
 	}
