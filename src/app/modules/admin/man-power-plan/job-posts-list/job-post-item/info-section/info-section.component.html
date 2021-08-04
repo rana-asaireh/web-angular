@@ -2,12 +2,24 @@
 	<div class="w-35 mr-3">
 		<h6 class="text-headings opacity-4 font-weight-normal">{{ '#' + jobPost.job_post_number }}</h6>
 		<h6 class="text-headings">{{ jobPost.basic_details.title }}</h6>
+		<div class="text-headings opacity-4">
+			{{ 'man_power_plan.org_structure' | translate }}: {{ jobPost?.basic_details?.org_structure?.name }}
+		</div>
+		<div *ngIf="jobPost?.basic_details?.org_structure_units?.length">
+			<span class="text-headings opacity-4">{{ 'man_power_plan.units' | translate }}:</span>
+			<span
+				class="mr-2 text-headings opacity-4"
+				*ngFor="let unit of jobPost?.basic_details?.org_structure_units; let last"
+			>
+				{{ unit.name }} <span *ngIf="!last">,</span>
+			</span>
+		</div>
 		<div *ngIf="recruiterStr">
-			<span class="mr-1 text-headings">{{ 'man_power_plan.recruiters' | translate }}:</span>
+			<span class="mr-1 text-headings opacity-4">{{ 'man_power_plan.recruiters' | translate }}:</span>
 			<span class="text-headings opacity-4">{{ recruiterStr }}</span>
 		</div>
 		<div *ngIf="hiringMgrStr">
-			<span class="mr-1 text-headings">{{ 'man_power_plan.hiring_managers' | translate }}:</span>
+			<span class="mr-1 text-headings opacity-4">{{ 'man_power_plan.hiring_managers' | translate }}:</span>
 			<span class="text-headings opacity-4">{{ hiringMgrStr }}</span>
 		</div>
 	</div>

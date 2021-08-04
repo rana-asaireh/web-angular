@@ -122,6 +122,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			multiple: true,
 			inputClasses: 'mb-3',
 			labelSize: 'fs-15',
+			isSearchable: true,
 		},
 	});
 	numberOfVacancies: InputBase<number> = new TextBox({
@@ -150,7 +151,42 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	selectedOrgStructure: OrgStructure | null = null;
 	orgStructureLevelApproverSchemas: Dropdown<{}>[] = [];
 	orgStructureLevelHiringManagersSchemas: any[] = [];
-
+	// fields that will have visibility option on job seeker side
+	visibilityOnJobSeekersFields = {
+		isGenderVisible: new Checkbox({
+			key: 'isGenderVisible',
+			label: 'man_power_plan.is_visible_on_job_seeker_side',
+			value: false,
+			config: {
+				labelClasses: 'mx-0 ',
+				hideTopLabel: true,
+				isSwitch: true,
+				switchSize: 'sm',
+			},
+		}),
+		isMonthlySalaryVisible: new Checkbox({
+			key: 'isMonthlySalaryVisible',
+			label: 'man_power_plan.is_visible_on_job_seeker_side',
+			value: false,
+			config: {
+				labelClasses: 'mx-0 ',
+				hideTopLabel: true,
+				isSwitch: true,
+				switchSize: 'sm',
+			},
+		}),
+		isMaritalStatusVisible: new Checkbox({
+			key: 'isMaritalStatusVisible',
+			label: 'man_power_plan.is_visible_on_job_seeker_side',
+			value: false,
+			config: {
+				labelClasses: 'mx-0 ',
+				hideTopLabel: true,
+				isSwitch: true,
+				switchSize: 'sm',
+			},
+		}),
+	};
 	extraDetailsFields: JobPostField[] = [
 		{
 			key: 'jobType',
@@ -388,18 +424,19 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		{
 			groupLabel: 'expected_monthly_salary',
 			groupClasses: 'col-md-3 mb-3',
+			visibilityField: 'isMonthlySalaryVisible',
 			children: [
 				{
 					classes: 'col-md-6',
 					key: 'expectedMonthlySalaryFrom',
 					placeHolder: 'expected_monthly_salary_from',
-					validation: { required: true, min: 1 },
+					validation: { min: 0 },
 				},
 				{
 					classes: 'col-md-6 mt-2 mt-md-0',
 					key: 'expectedMonthlySalaryTo',
 					placeHolder: 'expected_monthly_salary_to',
-					validation: { required: true, min: 0 },
+					validation: { min: 0 },
 				},
 			],
 		},
@@ -460,6 +497,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			},
 			configs: {
 				multiple: true,
+				isSearchable: true,
 			},
 			validation: { required: true },
 			lastRequestedPage: 0,
@@ -514,6 +552,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			},
 			configs: {
 				multiple: true,
+				isSearchable: true,
 			},
 			validation: { required: true },
 			lastRequestedPage: 0,
@@ -548,6 +587,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			label: 'gender',
 			// its important to define options here so the field take it when you edit on it
 			options: [],
+			visibilityField: 'isGenderVisible',
 			dropDownSearch: (event: any, field: JobPostField) => {
 				field.lastRequestedPage = 0;
 				this.loadGender(1, false, event.data.term);
@@ -570,6 +610,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			label: 'marital_status',
 			// its important to define options here so the field take it when you edit on it
 			options: [],
+			visibilityField: 'isMaritalStatusVisible',
 			dropDownSearch: (event: any, field: JobPostField) => {
 				field.lastRequestedPage = 0;
 				this.loadMartialStatuses(1, false, event.data.term);
@@ -736,6 +777,19 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.form.addControl('recruiters', this.inputsGenerator.generateFormControl(this.recruiters));
 		this.form.addControl('numberOfVacancies', this.inputsGenerator.generateFormControl(this.numberOfVacancies));
 		this.form.addControl('budgeted', this.inputsGenerator.generateFormControl(this.budgeted));
+
+		this.form.addControl(
+			'isGenderVisible',
+			this.inputsGenerator.generateFormControl(this.visibilityOnJobSeekersFields.isGenderVisible),
+		);
+		this.form.addControl(
+			'isMonthlySalaryVisible',
+			this.inputsGenerator.generateFormControl(this.visibilityOnJobSeekersFields.isMonthlySalaryVisible),
+		);
+		this.form.addControl(
+			'isMaritalStatusVisible',
+			this.inputsGenerator.generateFormControl(this.visibilityOnJobSeekersFields.isMaritalStatusVisible),
+		);
 		// in full details mode
 		this.form.addControl('jobDescription', new FormControl(''));
 		this.form.addControl('jobRequirements', new FormControl(''));
@@ -916,6 +970,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			});
 		}
 		if (changes.formInitialValue?.currentValue) {
+			this.form.patchValue({
+				isGenderVisible: this.formInitialValue.hiddenFields.gender,
+				isMaritalStatusVisible: this.formInitialValue.hiddenFields.marital_status,
+				isMonthlySalaryVisible: this.formInitialValue.hiddenFields.monthly_salary_range,
+			});
 			if (this.formInitialValue.orgStructure && this.adminList?.docs?.length) {
 				this.form.get('orgStructure')?.setValue(this.formInitialValue.orgStructure);
 				this.ref.detectChanges();
@@ -1071,6 +1130,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					label: '',
 					config: {
 						multiple: true,
+						isSearchable: true,
 						hideTopLabel: true,
 					},
 					// here we need to filter approvers dropdown to show the selected
@@ -1106,6 +1166,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					config: {
 						multiple: true,
 						hideTopLabel: true,
+						isSearchable: true,
 					},
 					// here we need to filter approvers dropdown to show the selected
 					options: this.hiringManagersList?.docs.map((admin, adminIndex) => {

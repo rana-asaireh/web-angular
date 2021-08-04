@@ -1,22 +1,30 @@
 <div class="d-flex flex-column">
 	<div class="d-flex justify-content-between align-items-center border-bottom pb-2 text-capitalize">
 		<div class="d-flex flex-column fs-14" *ngIf="jobPost">
-			<span class="text-body-color">{{ 'talent_acquisition.applicants_for_the_job' | translate }}</span>
 			<span class="text-headings">
 				{{ jobPost.basic_details.title }} ({{ 'talent_acquisition.job_id' | translate }}
 				{{ jobPost.job_post_number }})</span
 			>
+			<div class="text-body-color">
+				{{ 'man_power_plan.org_structure' | translate }}: {{ jobPost?.basic_details?.org_structure?.name }}
+			</div>
+			<div *ngIf="jobPost?.basic_details?.org_structure_units?.length">
+				<span class="text-body-color">{{ 'man_power_plan.units' | translate }}:</span>
+				<span class="mr-2 text-body-color" *ngFor="let unit of jobPost?.basic_details?.org_structure_units">
+					{{ unit.name }}
+				</span>
+			</div>
 			<div *ngIf="hiringMgrsStr !== ''">
 				<span class="text-body-color">
 					{{ 'talent_acquisition.hiring_manager' | translate }}:
-					<span class="text-primary">{{ hiringMgrsStr }}</span></span
+					<span class="text-body-color">{{ hiringMgrsStr }}</span></span
 				>
 			</div>
 
 			<div *ngIf="recruitersStr !== ''">
 				<span class="text-body-color">
 					{{ 'talent_acquisition.recruiter' | translate }}:
-					<span class="text-primary">{{ recruitersStr }}</span></span
+					<span class="text-body-color">{{ recruitersStr }}</span></span
 				>
 			</div>
 		</div>
