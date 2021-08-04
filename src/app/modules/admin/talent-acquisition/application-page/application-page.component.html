@@ -10,8 +10,12 @@
 			</div>
 			<div *ngIf="jobPost?.basic_details?.org_structure_units?.length">
 				<span class="text-body-color">{{ 'man_power_plan.units' | translate }}:</span>
-				<span class="mr-2 text-body-color" *ngFor="let unit of jobPost?.basic_details?.org_structure_units">
+				<span
+					class="mr-2 text-body-color"
+					*ngFor="let unit of jobPost?.basic_details?.org_structure_units; let last"
+				>
 					{{ unit.name }}
+					<span *ngIf="!last">,</span>
 				</span>
 			</div>
 			<div *ngIf="hiringMgrsStr !== ''">
