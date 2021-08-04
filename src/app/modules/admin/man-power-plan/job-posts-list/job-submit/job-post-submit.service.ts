@@ -120,8 +120,10 @@ export class JobPostSubmitService {
 				years_of_experience_to: formData.yearsOfExperienceTo,
 				expected_monthly_salary_from: formData.expectedMonthlySalaryFrom
 					? formData.expectedMonthlySalaryFrom
-					: null,
-				expected_monthly_salary_to: formData.expectedMonthlySalaryTo ? formData.expectedMonthlySalaryTo : null,
+					: undefined,
+				expected_monthly_salary_to: formData.expectedMonthlySalaryTo
+					? formData.expectedMonthlySalaryTo
+					: undefined,
 				internal_hiring: !!formData.internalHiring,
 				job_description: formData.jobDescription,
 				job_requirements: formData.jobRequirements,

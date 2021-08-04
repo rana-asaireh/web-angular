@@ -880,9 +880,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 		if (changes.formInitialValue?.currentValue) {
 			this.form.patchValue({
-				isGenderVisible: this.formInitialValue.hiddenFields.gender,
-				isMaritalStatusVisible: this.formInitialValue.hiddenFields.marital_status,
-				isMonthlySalaryVisible: this.formInitialValue.hiddenFields.monthly_salary_range,
+				isGenderVisible: this.formInitialValue.hiddenFields?.gender,
+				isMaritalStatusVisible: this.formInitialValue.hiddenFields?.marital_status,
+				isMonthlySalaryVisible: this.formInitialValue.hiddenFields?.monthly_salary_range,
 			});
 			if (this.formInitialValue.orgStructure && this.adminList?.docs?.length) {
 				this.form.get('orgStructure')?.setValue(this.formInitialValue.orgStructure);
