@@ -41,41 +41,17 @@ export class CurrentUserService {
 	addRTL(): void {
 		document.querySelector('html')?.setAttribute('dir', 'rtl');
 		if (!document.querySelectorAll("link[rel='stylesheet'].rtl, style.rtl").length) {
-			// add rtl
-			// document.querySelectorAll("link[rel='stylesheet']:not(.rtl)").forEach(link => {
 			const styleHref = 'styles.rtl.css';
 			const element = document.createElement('link');
 			element.setAttribute('rel', 'stylesheet');
 			element.setAttribute('href', styleHref);
 			element.classList.add('rtl');
 			document.head.appendChild(element);
-			// });
-			/* document.querySelectorAll('style:not(.rtl)').forEach(node => {
-				this.convertStylesToRTL(node);
-			});
-			this.headObserver?.disconnect();
-			this.headObserver = new MutationObserver(mutations => {
-				mutations.forEach(mutation => {
-					mutation.addedNodes.forEach(node => {
-						if (node.nodeName.toLowerCase() === 'style' && !(node as any).classList?.contains('rtl')) {
-							this.headObserver?.disconnect();
-							this.convertStylesToRTL(node);
-							this.headObserver?.observe(document.head, {
-								childList: true,
-							});
-						}
-					});
-				});
-			});
-			this.headObserver.observe(document.head, {
-				childList: true,
-			}); */
 		}
 	}
 
 	removeRTL(): void {
 		// remove rtl
-		// this.headObserver?.disconnect();
 		document.querySelector('html')?.setAttribute('dir', 'ltr');
 		const element = document.querySelector("link[rel='stylesheet'].rtl");
 		const styleHref = element?.getAttribute('href');
@@ -84,9 +60,9 @@ export class CurrentUserService {
 		}
 	}
 
-	getCurrentLanguage(): string | null {
+	getCurrentLanguage(): string {
 		// TODO: read from user data then from local storage
-		return this.localStorageService.getLocalStorageItem('language');
+		return this.localStorageService.getLocalStorageItem('language') || 'en';
 	}
 	getUserPermissions(): string[] {
 		const userData = this.getUserData();
@@ -233,21 +209,5 @@ export class CurrentUserService {
 				return 'agency';
 		}
 		return '';
-	}
-
-	convertStylesToRTL(node: Node): void {
-		const processedCSS = (window as any).rtlcss.process((node as any).innerHTML);
-		const element = document.createElement('style');
-		element.classList.add('rtl');
-		element.innerHTML = processedCSS;
-		document.getElementsByTagName('head')[0].appendChild(element);
-	}
-	addRTLStyleFile(): void {
-		const element = document.createElement('link');
-		element.setAttribute('rel', 'stylesheet');
-		element.setAttribute('type', 'text/css');
-		// here we need to search for the current style
-		element.setAttribute('href', '');
-		document.getElementsByTagName('head')[0].appendChild(element);
 	}
 }
