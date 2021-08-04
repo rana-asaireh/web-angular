@@ -19,7 +19,7 @@
 			<div class="text-headings opacity-4">
 				{{ 'man_power_plan.org_structure' | translate }}: {{ jobPost?.basic_details?.org_structure?.name }}
 			</div>
-			<div *ngIf="jobPost?.basic_details?.org_structure_units.length">
+			<div *ngIf="jobPost?.basic_details?.org_structure_units?.length">
 				<span class="text-headings opacity-4">{{ 'man_power_plan.units' | translate }}:</span>
 				<span
 					class="mr-2 text-headings opacity-4"
