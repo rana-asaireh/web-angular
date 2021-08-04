@@ -8,6 +8,7 @@ import { FilePreviewModel } from '@shared/models/FilePreview.model';
 import { UploadService } from './file-upload.service';
 import { FILE_MAX_SIZE } from '@shared/constants';
 import { Observable, of } from 'rxjs';
+import { downloadFile } from '@shared/utilities/download-file';
 @Component({
 	selector: 'hyr-file-upload',
 	templateUrl: './file-upload.component.html',
@@ -85,4 +86,10 @@ export class FileUploadComponent implements OnInit, OnChanges {
 	defaultValidator(): Observable<boolean> {
 		return of(true);
 	}
+
+    downloadFile(): void {
+        this.uploadService.loadFile(this.form.get(this.input.key)?.value).subscribe((data: any) => {
+            downloadFile(this.form.get(this.input.key)?.value, data);
+        })
+    }
 }

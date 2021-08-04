@@ -609,6 +609,7 @@
 		}
 	},
 	"job_seeker": {
+        "cvs": "Upload CV",
 		"work_experiences": "Work Experience",
 		"company": "Company",
 		"first_name": "First Name",
