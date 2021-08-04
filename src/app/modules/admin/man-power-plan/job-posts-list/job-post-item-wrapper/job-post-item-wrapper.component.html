@@ -29,12 +29,34 @@
 					(dropdownChanged)="jobRequisitionTypeChange($event)"
 				></hyr-form-input>
 			</div>
-			<hyr-button
-				*ngIf="type === 'budgeted_vacancies' && canCreate"
-				classes="btn btn-primary mt-4"
-				label="man_power_plan.add_new_job"
-				(clicked)="addBudgetedVacancies()"
-			></hyr-button>
+			<div class="d-flex align-items-center mr-2 mt-4">
+				<hyr-button
+					type="button"
+					classes="btn-outline-primary mr-1"
+					label="man_power_plan.download_template"
+					icon="file_download"
+                    (clicked)="downloadBulkJobPostTemplate()"
+				></hyr-button>
+				<hyr-form-input
+					[form]="uploadFormGroup"
+					[input]="bulkCvs"
+					class="d-flex pt-2"
+					(fileUpdated)="validateCvsFile($event)"
+				></hyr-form-input>
+
+				<!-- <hyr-button
+					type="button"
+					classes="btn-outline-primary mr-1"
+					label="man_power_plan.import_jobs"
+					fontIcon="icomoon-export-to-excel fs-20"
+				></hyr-button> -->
+				<hyr-button
+					*ngIf="type === 'budgeted_vacancies' && canCreate"
+					classes="btn btn-primary"
+					label="man_power_plan.add_new_job"
+					(clicked)="addBudgetedVacancies()"
+				></hyr-button>
+			</div>
 		</div>
 		<div class="w-100">
 			<hyr-no-results-found

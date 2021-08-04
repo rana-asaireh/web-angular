@@ -1087,7 +1087,9 @@
 		"add_new_job": "Add New Job",
 		"edit_job": "Edit Job",
 		"country_of_residence": "Country Of Residence",
-		"jobs": "Jobs"
+		"jobs": "Jobs",
+        "import_jobs": "Import Excel file",
+        "download_template": "Download Template"
 	},
 	"talent_acquisition": {
 		"location": "Location",
