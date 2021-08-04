@@ -24,7 +24,7 @@
 							class="m-0 p-0 font-weight-bold d-flex justify-content-center align-items-center"
 							(click)="currentUserService.switchLanguage(getNotSelectedLanguage())"
 						>
-							<span class="p-3">{{ getNotSelectedLanguage() }}</span>
+							<span class="p-3">{{ getNotSelectedLanguage() | translate }}</span>
 						</li>
 					</ul>
 				</a>

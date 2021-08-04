@@ -42,20 +42,17 @@ export class CurrentUserService {
 		document.querySelector('html')?.setAttribute('dir', 'rtl');
 		if (!document.querySelectorAll("link[rel='stylesheet'].rtl, style.rtl").length) {
 			// add rtl
-			document.querySelectorAll("link[rel='stylesheet']:not(.rtl)").forEach(link => {
-				const styleHref = link.getAttribute('href');
-				const styleHrefWithoutExtension = styleHref?.substring(0, styleHref?.indexOf('.css'));
-				const element = document.createElement('link');
-				element.setAttribute('rel', 'stylesheet');
-				element.setAttribute('href', styleHrefWithoutExtension + '.rtl.css');
-				element.classList.add('rtl');
-				document.head.appendChild(element);
-			});
-
-			document.querySelectorAll('style:not(.rtl)').forEach(node => {
+			// document.querySelectorAll("link[rel='stylesheet']:not(.rtl)").forEach(link => {
+			const styleHref = 'styles.rtl.css';
+			const element = document.createElement('link');
+			element.setAttribute('rel', 'stylesheet');
+			element.setAttribute('href', styleHref);
+			element.classList.add('rtl');
+			document.head.appendChild(element);
+			// });
+			/* document.querySelectorAll('style:not(.rtl)').forEach(node => {
 				this.convertStylesToRTL(node);
 			});
-
 			this.headObserver?.disconnect();
 			this.headObserver = new MutationObserver(mutations => {
 				mutations.forEach(mutation => {
@@ -72,20 +69,19 @@ export class CurrentUserService {
 			});
 			this.headObserver.observe(document.head, {
 				childList: true,
-			});
+			}); */
 		}
 	}
 
 	removeRTL(): void {
 		// remove rtl
-		this.headObserver?.disconnect();
+		// this.headObserver?.disconnect();
 		document.querySelector('html')?.setAttribute('dir', 'ltr');
-		document.querySelectorAll("link[rel='stylesheet'].rtl, style.rtl").forEach(node => {
-			const styleHref = node.getAttribute('href');
-			if ((styleHref && styleHref?.includes('rtl')) || node.classList.contains('rtl')) {
-				node.parentNode?.removeChild(node);
-			}
-		});
+		const element = document.querySelector("link[rel='stylesheet'].rtl");
+		const styleHref = element?.getAttribute('href');
+		if ((styleHref && styleHref?.includes('rtl')) || element?.classList.contains('rtl')) {
+			element?.parentNode?.removeChild(element);
+		}
 	}
 
 	getCurrentLanguage(): string | null {

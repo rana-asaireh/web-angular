@@ -15,9 +15,9 @@ export class LanguageSelectorComponent implements OnInit {
 
 	getNotSelectedLanguage(): string {
 		// TODO: change this to support more than 2 languages
-		if (this.currentUserService.getCurrentLanguage() === 'ع') {
+		if (this.currentUserService.getCurrentLanguage() === 'ar') {
 			return 'en';
 		}
-		return 'ع';
+		return 'ar';
 	}
 }

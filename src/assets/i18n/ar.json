@@ -340,7 +340,8 @@
 			"comments": "تعليقات",
 			"general_comments": "التعليقات العامة",
 			"evaluation_form_preview": "معاينة نموذج التقييم",
-			"submit": "يقدمt"
+			"submit": "يقدم",
+			"ar": "ع"
 		},
 		"org_structure": {
 			"select_type_of_org": "حدد نوع المنظمة",
