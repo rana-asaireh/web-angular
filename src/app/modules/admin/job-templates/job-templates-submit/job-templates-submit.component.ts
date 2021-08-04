@@ -47,9 +47,11 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 			org_structure_units: Object.values(event.org_structure_units || {}).filter(Boolean),
 		};
 		if (!event.years_of_experience_from) {
+			// if event.years_of_experience_from is empty set it to null so that BE can detect it as null
 			event.years_of_experience_from = null;
 		}
 		if (!event.years_of_experience_to) {
+			// if event.years_of_experience_to is empty set it to null so that BE can detect it as null
 			event.years_of_experience_to = null;
 		}
 		if (this.id) {
