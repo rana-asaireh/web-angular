@@ -200,6 +200,7 @@
 							</hyr-job-post-field>
 							<div class="d-flex mt-1 visibility-input-container">
 								<hyr-form-input
+									*ngIf="field.visibilityField"
 									[input]="visibilityOnJobSeekersFields[field.visibilityField]"
 									[form]="form"
 								></hyr-form-input>
