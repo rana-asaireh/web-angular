@@ -39,6 +39,10 @@
 				<span class="text-headings opacity-4 mr-1">{{ 'man_power_plan.job_posted_by' | translate }}:</span>
 				<span class="text-headings opacity-4">{{ jobPost.created_by | fullName }}</span>
 			</div>
+			<div class="d-flex" *ngIf="jobPost.shared_with && jobPost.shared_with.length">
+				<span class="text-headings opacity-4 mr-1">{{ 'agency.agencies' | translate }}:</span>
+				<span class="text-headings opacity-4">{{ agenciesString }}</span>
+			</div>
 		</div>
 		<div>
 			<hyr-job-post-pretty-status [status]="status"></hyr-job-post-pretty-status>
