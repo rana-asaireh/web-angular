@@ -113,10 +113,11 @@ const components = [
 	SocialButtonsComponent,
 	TrailingZerosPipe,
 	ReasonInputModalComponent,
+	LanguageSelectorComponent,
 ];
 
 @NgModule({
-	declarations: [components, SafeHtmlPipe, LanguageSelectorComponent],
+	declarations: [components, SafeHtmlPipe],
 	imports: [
 		CommonModule,
 		FormsModule,

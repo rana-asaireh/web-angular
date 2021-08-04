@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { JobPosts } from '@shared/models/job-post.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobSeekerJobsService } from '../../job-seeker/jobs/job-seeker-jobs.service';
 
 @Component({
@@ -18,7 +19,11 @@ export class LandingPageWrapperComponent implements OnInit {
 	samsung = false;
 	coolinc = false;
 
-	constructor(private router: Router, private jobSeekerJobsService: JobSeekerJobsService) {}
+	constructor(
+		private router: Router,
+		private jobSeekerJobsService: JobSeekerJobsService,
+		public currentUserService: CurrentUserService,
+	) {}
 
 	ngOnInit(): void {
 		this.getJobsList(4);

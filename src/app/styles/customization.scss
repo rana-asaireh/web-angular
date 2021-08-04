@@ -78,6 +78,6 @@ div {
 	background-color: var(--primary) !important;
 }
 
-a {
+a:not(.btn-primary) {
 	color: var(--primary) !important;
 }
