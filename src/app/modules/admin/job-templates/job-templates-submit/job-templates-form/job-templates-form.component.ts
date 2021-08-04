@@ -526,7 +526,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		});
 	}
 
-	textBoxUpdated(event: any): void {
+	yearsOfExperienceUpdated(event: any): void {
 		const inputObj = event.input || event.event.input;
 		const value = event.control ? event.control.value : event.event.control.value;
 		if (!this.formGroup.value.years_of_experience_from && !this.formGroup.value.years_of_experience_to) {

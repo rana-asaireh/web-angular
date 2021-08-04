@@ -846,8 +846,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					});
 				}
 				const minimumEducation = this.extraDetailsFields.find(field => field.key === 'minimumEducation');
-				const languagesKnown = this.extraDetailsFields.find(field => field.key === 'languagesKnown');
-				const skills = this.extraDetailsFields.find(field => field.key === 'skills');
 				if (
 					template.minimum_education &&
 					!minimumEducation?.options?.some(option => option.key === template.minimum_education?._id)
@@ -858,6 +856,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						value: template.minimum_education?.job_post || template.minimum_education?.job_seeker || '',
 					});
 				}
+				const languagesKnown = this.extraDetailsFields.find(field => field.key === 'languagesKnown');
 				template.languages?.forEach((language, index) => {
 					if (!languagesKnown?.options?.some(option => option.key === language._id)) {
 						languagesKnown?.options?.unshift({
@@ -867,6 +866,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						});
 					}
 				});
+				const skills = this.extraDetailsFields.find(field => field.key === 'skills');
 				template.skills?.forEach((skill, index) => {
 					if (!skills?.options?.some(option => option.key === skill._id)) {
 						skills?.options?.unshift({
