@@ -1,9 +1,19 @@
 <div class="row">
 	<div class="col-12 mb-3">
 		<div class="d-flex justify-content-between border-bottom py-2">
-			<h2 class="fs-18 mb-0">
-				{{ jobDetails?.basic_details?.title }}
-			</h2>
+			<div class="d-flex flex-column">
+				<h2 class="fs-18 mb-0">{{ jobDetails?.basic_details?.title }}</h2>
+				<span class="fs-14 mt-3 text-headings"
+					>{{ 'man_power_plan.org_structure' | translate }}:
+					{{ jobDetails?.basic_details?.org_structure?.name }}</span
+				>
+				<div class="fs-14" *ngIf="jobDetails?.basic_details?.org_structure_units.length">
+					<span>{{ 'man_power_plan.units' | translate }}:</span>
+					<span class="mr-2" *ngFor="let unit of jobDetails?.basic_details?.org_structure_units">
+						{{ unit.name }}
+					</span>
+				</div>
+			</div>
 			<hyr-button
 				type="button"
 				classes="btn-primary btn-sm mt-3 mt-md-0"

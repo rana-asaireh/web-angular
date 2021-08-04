@@ -181,19 +181,30 @@
 						[ngClass]="{ 'bg-body': selectedOrgStructure, 'px-0': !selectedOrgStructure }"
 						class="d-flex flex-wrap w-100 pt-3"
 					>
-						<hyr-job-post-field
-							*ngFor="let field of extraDetailsFields"
-							[formGroup]="form"
-							[field]="field"
+						<div
+							class="d-flex flex-column align-items-start"
 							[ngClass]="field.classes || field.groupClasses || ''"
-							(dropdownChanged)="dropdownChanged($event, field)"
-							(dropDownSearch)="dropDownSearch($event, field)"
-							(checkboxUpdated)="checkboxUpdated($event, field)"
-							(dropdownScrolledToEnd)="dropdownScrolledToEnd(field)"
-							(dropdownScrolled)="dropdownScrolled($event, field)"
-							(textBoxUpdated)="textBoxUpdated($event)"
+							*ngFor="let field of extraDetailsFields"
 						>
-						</hyr-job-post-field>
+							<hyr-job-post-field
+								[formGroup]="form"
+								[field]="field"
+								class="w-100"
+								(dropdownChanged)="dropdownChanged($event, field)"
+								(dropDownSearch)="dropDownSearch($event, field)"
+								(checkboxUpdated)="checkboxUpdated($event, field)"
+								(dropdownScrolledToEnd)="dropdownScrolledToEnd(field)"
+								(dropdownScrolled)="dropdownScrolled($event, field)"
+								(textBoxUpdated)="textBoxUpdated($event)"
+							>
+							</hyr-job-post-field>
+							<div class="d-flex mt-1 visibility-input-container">
+								<hyr-form-input
+									[input]="visibilityOnJobSeekersFields[field.visibilityField]"
+									[form]="form"
+								></hyr-form-input>
+							</div>
+						</div>
 					</div>
 					<div class="row mt-3 w-100">
 						<!-- <div class="col-6">

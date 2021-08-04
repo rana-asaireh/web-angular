@@ -86,7 +86,7 @@ export class JobSubmitComponent implements OnInit {
 		});
 	}
 
-	closeModal(): void {
+	submitJobForm(): void {
 		this.form.markAllAsTouched();
 		scrollToFirstInvalidControl();
 		if (this.form.valid && this.allNominatedCandidatesEmailsUnique()) {
