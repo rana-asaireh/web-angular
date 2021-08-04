@@ -841,7 +841,8 @@
 			"candidate_search": "Candidate search",
 			"share_on_social_media": "Share on social media",
 			"more_than_max": "More than {{max}}",
-			"search_bar_hint": "use * for autocomplete, ~ for fuzzy search, \"text here\" for exact match, AND for intersection and OR for union"
+			"search_bar_hint": "use * for autocomplete, ~ for fuzzy search, \"text here\" for exact match, AND for intersection and OR for union",
+			"ar": "ع"
 		},
 		"forget_password": {
 			"forget_password": "Forget Password",
@@ -1410,7 +1411,7 @@
 			"applicant": "Applicant",
 			"evaluator": "Evaluator",
 			"average_score": "Average Score",
-			"reason_with_question_mark": "Reason?",
+			"reason?": "Reason?",
 			"matching_score": "Matching Score",
 			"applied": "Applied"
 		},
@@ -1619,7 +1620,7 @@
 			"dont_have_account": "ليس لديك حساب؟",
 			"sign_up": "اشتراك",
 			"confirmation_success": "تم تأكيد حسابك بنجاح",
-			"login": "تسجيل الدخولn"
+			"login": "تسجيل الدخول"
 		},
 		"settings": {
 			"admin.users.create_label": "أنشئ مستخدمين",
@@ -1862,7 +1863,8 @@
 			"evaluation_form.comments": "تعليقات",
 			"evaluation_form.general_comments": "التعليقات العامة",
 			"evaluation_form.evaluation_form_preview": "معاينة نموذج التقييم",
-			"evaluation_form.submit": "يقدمt",
+			"evaluation_form.submit": "يقدم",
+			"evaluation_form.ar": "ع",
 			"org_structure.select_type_of_org": "حدد نوع المنظمة",
 			"org_structure.project_based_structure": "قائمة الهيكل التنظيمي",
 			"org_structure.create_new_org_structure": "إنشاء هيكل تنظيمي جديد",
