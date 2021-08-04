@@ -65,6 +65,7 @@ import { ReasonInputModalComponent } from './components/reason-input-modal/reaso
 import { SafeHtmlPipe } from './pipes/safe-html.pipe';
 import { TreeViewComponent } from './components/tree-view/tree-view.component';
 import { TreeViewChildComponent } from './components/tree-view/tree-view-child/tree-view-child.component';
+import { LanguageSelectorComponent } from './components/language-selector/language-selector.component';
 
 const components = [
 	TextBoxComponent,
@@ -116,6 +117,7 @@ const components = [
 	ReasonInputModalComponent,
 	TreeViewComponent,
 	TreeViewChildComponent,
+	LanguageSelectorComponent,
 ];
 
 @NgModule({

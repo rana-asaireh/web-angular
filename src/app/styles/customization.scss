@@ -77,3 +77,7 @@ div {
 .progress-bar {
 	background-color: var(--primary) !important;
 }
+
+a:not(.btn-primary) {
+	color: var(--primary) !important;
+}
