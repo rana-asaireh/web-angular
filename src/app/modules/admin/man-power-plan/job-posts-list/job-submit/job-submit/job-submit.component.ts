@@ -11,12 +11,13 @@ import { OrgStructureUnitsService } from '../../../../org-structure/org-structur
 import { SalaryScaleService } from '../../../../offer-settings/salary-scale/service/salary-scale.service';
 import { TranslateService } from '@ngx-translate/core';
 import { combineLatest } from 'rxjs';
-import { JOB_POST_ITEM_ACTIONS, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { FIXED_ROLES_KEYS, JOB_POST_ITEM_ACTIONS, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { JobPost, UnitApprover } from '@shared/models/job-post.model';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { JobPostSubmitService } from '../job-post-submit.service';
+import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 
 @Component({
 	selector: 'hyr-job-submit',
@@ -34,6 +35,7 @@ export class JobSubmitComponent implements OnInit {
 	loading = false;
 	admins: AdminsList | null = null;
 	recruitersList: AdminsList | null = null;
+	hiringManagersList: AdminsList | null = null;
 	salaryScaleLevels: ScaleLevel[] = [];
 	nominatedCandidatesCVsUploaded: boolean[] = [];
 	nominatedCandidatesEmailsUnique: boolean[] = [];
@@ -50,6 +52,7 @@ export class JobSubmitComponent implements OnInit {
 		private activatedRoute: ActivatedRoute,
 		private location: Location,
 		private router: Router,
+		private usersService: UsersService,
 	) {}
 
 	ngOnInit(): void {
@@ -70,10 +73,13 @@ export class JobSubmitComponent implements OnInit {
 			this.orgStructureUnitsService.getAdmins('active', 1000),
 			// here we need to load salary scale levels
 			this.salaryScaleService.getSalaryScaleLevels(),
-		]).subscribe(([currentUserOrgStructures, admins, salaryScaleStructure]) => {
+			this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.HIRING_MANAGER),
+			this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER),
+		]).subscribe(([currentUserOrgStructures, admins, salaryScaleStructure, hiringManagers, recruiters]) => {
 			this.orgStructureList = currentUserOrgStructures;
 			this.admins = admins;
-			this.recruitersList = { ...admins };
+			this.recruitersList = recruiters;
+			this.hiringManagersList = hiringManagers;
 			// if id passed, then we are editing job post
 			this.salaryScaleLevels = salaryScaleStructure;
 			if (this.id) {
@@ -86,17 +92,10 @@ export class JobSubmitComponent implements OnInit {
 		});
 	}
 
-	closeModal(): void {
+	submitJobForm(): void {
 		this.form.markAllAsTouched();
 		scrollToFirstInvalidControl();
 		if (this.form.valid && this.allNominatedCandidatesEmailsUnique()) {
-			if (!this.startAndExpiryDatesValid()) {
-				this.toastService.show(this.translateService.instant('man_power_plan.start_expiry_dates_validation'), {
-					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
-				return;
-			}
 			if (!this.allNominatedCandidatesCVsUploaded()) {
 				this.toastService.show(this.translateService.instant('settings.upload_not_done'), {
 					classname: 'bg-danger text-light',
@@ -104,7 +103,7 @@ export class JobSubmitComponent implements OnInit {
 				});
 				return;
 			}
-			const formData = this.form.value;
+			const formData = this.form.getRawValue();
 			const orgStructure = this.orgStructureList?.find(org => {
 				return formData.orgStructure === org._id;
 			});
@@ -193,18 +192,6 @@ export class JobSubmitComponent implements OnInit {
 		return this.nominatedCandidatesEmailsUnique.every(emailUnique => emailUnique);
 	}
 
-	startAndExpiryDatesValid(): boolean {
-		if (!this.form.controls.jobStartDate || !this.form.controls.jobExpiryDate) {
-			return true;
-		}
-		const startDateValue = this.form.controls.jobStartDate.value;
-		const expiryDateValue = this.form.controls.jobExpiryDate.value;
-		return (
-			new Date(startDateValue.year, startDateValue.month, startDateValue.day) <
-			new Date(expiryDateValue.year, expiryDateValue.month, expiryDateValue.day)
-		);
-	}
-
 	createWithFullDetails(formData: any, levelsApprovers: UnitApprover[], hiringManagers: any[]): void {
 		this.jobPostListService
 			.createWithFullDetails(
@@ -268,9 +255,6 @@ export class JobSubmitComponent implements OnInit {
 					this.toastService.show(this.translateService.instant('man_power_plan.updated_successfully'), {
 						classname: 'bg-success text-light',
 						delay: TOAST_DEFAULT_DELAY,
-					});
-					this.jobPostSubmitService.getJobPost(this.id).subscribe(response => {
-						this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(response);
 					});
 					this.doExtraActions().then(() => {
 						this.activeModal.close();

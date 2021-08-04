@@ -10,12 +10,13 @@ import { LeftNavService } from './left-nav.service';
 	styleUrls: ['./left-nav.component.scss'],
 })
 export class LeftNavComponent implements OnInit {
+	@ViewChild('nav') ngbNav: any;
 	leftNavSections: LeftNavItem[] = [];
 	activeSection: LeftNavItem | null = null;
 	isMenuCollapsed = false;
 	userType = '';
 	showLeftSideBar = false;
-	@ViewChild('nav') ngbNav: any;
+	subNavMouseleaveTimer!: NodeJS.Timeout;
 
 	constructor(
 		private leftNavService: LeftNavService,
@@ -93,6 +94,9 @@ export class LeftNavComponent implements OnInit {
 	activateSection(section: any): void {
 		if (section.children.length) {
 			this.isMenuCollapsed = !this.isMenuCollapsed;
+			if (!this.isMenuCollapsed) {
+				clearTimeout(this.subNavMouseleaveTimer);
+			}
 		} else {
 			this.isMenuCollapsed = false;
 		}
@@ -102,5 +106,11 @@ export class LeftNavComponent implements OnInit {
 
 	logout(): void {
 		this.currentUserService.logoutAndRedirect();
+	}
+
+	subNavMouseleave(): void {
+		this.subNavMouseleaveTimer = setTimeout(() => {
+			this.isMenuCollapsed = true;
+		}, 1000);
 	}
 }

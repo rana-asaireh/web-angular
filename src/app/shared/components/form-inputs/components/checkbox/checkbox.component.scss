@@ -117,6 +117,7 @@
 .switch-checkbox {
 	display: flex;
 	justify-content: center;
+	flex-direction: row-reverse;
 
 	/* Hide default HTML checkbox */
 	input {
@@ -137,18 +138,30 @@
 		background-color: #ccc;
 		-webkit-transition: 0.4s;
 		transition: 0.4s;
-	}
 
-	.slider:before {
-		position: absolute;
-		content: '';
-		height: 18px;
-		width: 18px;
-		left: 4px;
-		bottom: 3px;
-		background-color: white;
-		-webkit-transition: 0.4s;
-		transition: 0.4s;
+		&::before {
+			position: absolute;
+			content: '';
+			height: 18px;
+			width: 18px;
+			left: 4px;
+			bottom: 3px;
+			background-color: white;
+			-webkit-transition: 0.4s;
+			transition: 0.4s;
+		}
+
+		&.sm {
+			height: 18px;
+			min-width: 40px;
+			margin-top: 4px;
+
+			&:before {
+				height: 12px;
+				width: 12px;
+				left: 2px;
+			}
+		}
 	}
 
 	input:checked + .slider {

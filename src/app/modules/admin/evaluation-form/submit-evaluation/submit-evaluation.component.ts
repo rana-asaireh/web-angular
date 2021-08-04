@@ -85,9 +85,6 @@ export class SubmitEvaluationComponent implements OnInit {
 								delay: TOAST_DEFAULT_DELAY,
 							},
 						);
-						setTimeout(() => {
-							this.router.navigate(['/admin/evaluation-form']);
-						}, REDIRECT_AFTER_TIME);
 						this.getEvaluationFormDetails();
 					},
 					_ => {

@@ -185,7 +185,7 @@ export class OfferDetailsFormComponent implements OnInit {
 			const benefits = data.benefits;
 			this.totalBenefitsValue = data.sum;
 			this.noBenefits = !benefits.length;
-
+			this.totalBenefitsValue = data.sum;
 			if (!this.noBenefits) {
 				this.benefitsList = `<table class="benefits-container" cellpadding="0" cellspacing="0">
                                 <tr>

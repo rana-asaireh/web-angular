@@ -1,0 +1,77 @@
+<ul class="list-unstyled">
+	<ng-container *ngTemplateOutlet="recursiveListTmpl; context: { list: itemsList }"></ng-container>
+</ul>
+
+<ng-template #recursiveListTmpl let-list="list">
+	<li
+		*ngFor="let listItem of list"
+		class="d-flex flex-column my-3"
+		[ngClass]="'_' + listItem._id"
+		(mouseover)="activateItemsRoute('._' + listItem._id)"
+		(mouseout)="unActivateItemsRoute('._' + listItem._id)"
+	>
+		<div class="d-flex">
+			<hyr-button
+				[icon]="listItem.children?.length ? 'remove' : 'add'"
+				classes="btn-sm btn-light"
+				(click)="toggleItem($event, listItem)"
+				[ngClass]="listItem.number_of_children ? 'visible' : 'invisible'"
+			></hyr-button>
+			<div class="d-flex flex-column item-container light-shadow p-3 primary-radius primary-border mx-4">
+				<div class="d-flex justify-content-between w-100 mb-3">
+					<label class="fs-14 font-weight-bold text-primary">
+						{{ listItem.name }}
+					</label>
+					<div class="d-flex">
+						<hyr-button
+							icon="delete"
+							classes="btn-sm bg-white text-black-50 primary-border mx-2"
+							(click)="deleteBtnClicked.emit(listItem)"
+						></hyr-button>
+						<hyr-button
+							icon="edit"
+							classes="btn-sm bg-white text-black-50 primary-border"
+							(click)="editBtnClicked.emit(listItem)"
+						></hyr-button>
+					</div>
+				</div>
+				<label class="fs-14">
+					<span class="text-capitalize font-weight-bold">{{
+						'settings.org_structure.hiring_managers' | translate
+					}}</span>
+					<ng-container *ngIf="listItem.hiring_managers.length">
+						<span
+							class="d-inline-block fs-12 badge-pill bg-white py-1 ml-1 mb-2 primary-border text-black-50"
+							*ngFor="let employee of listItem.hiring_managers"
+						>
+							{{ employee.full_name }}
+						</span>
+					</ng-container>
+					<span class="fs-12" *ngIf="!listItem.hiring_managers.length">
+						{{ 'settings.org_structure.no_hiring_managers' | translate }}
+					</span>
+				</label>
+				<label class="fs-14 mt-2">
+					<span class="text-capitalize font-weight-bold">
+						{{ 'settings.org_structure.approvers' | translate }}
+					</span>
+					<ng-container *ngIf="listItem.approvers.length">
+						<span
+							class="d-inline-block fs-12 badge-pill bg-white py-1 ml-1 mb-2 primary-border text-black-50"
+							*ngFor="let employee of listItem.approvers"
+						>
+							{{ employee.full_name }}
+						</span>
+					</ng-container>
+					<span class="fs-12" *ngIf="!listItem.approvers.length">
+						{{ 'settings.org_structure.no_approvers' | translate }}
+					</span>
+				</label>
+			</div>
+		</div>
+
+		<ul class="mx-5 px-2" *ngIf="listItem.children?.length > 0">
+			<ng-container *ngTemplateOutlet="recursiveListTmpl; context: { list: listItem.children }"></ng-container>
+		</ul>
+	</li>
+</ng-template>

@@ -47,7 +47,12 @@
 				[ngClass]="input.config?.classes"
 				(change)="inputChanged()"
 			/>
-			<span [ngClass]="input.config?.isSwitch ? 'slider' : 'checkmark'"></span>
+			<span
+				[ngClass]="[
+					input.config?.isSwitch ? 'slider' : 'checkmark',
+					input.config?.switchSize ? input.config?.switchSize : ''
+				]"
+			></span>
 		</label>
 	</div>
 </div>
