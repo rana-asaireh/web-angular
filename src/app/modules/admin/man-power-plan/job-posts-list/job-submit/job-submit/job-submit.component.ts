@@ -103,7 +103,7 @@ export class JobSubmitComponent implements OnInit {
 				});
 				return;
 			}
-			const formData = this.form.value;
+			const formData = this.form.getRawValue();
 			const orgStructure = this.orgStructureList?.find(org => {
 				return formData.orgStructure === org._id;
 			});

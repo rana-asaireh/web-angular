@@ -46,7 +46,12 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 			salary_scale_units: Object.values(event.salary_scale_units || {}).filter(Boolean),
 			org_structure_units: Object.values(event.org_structure_units || {}).filter(Boolean),
 		};
-
+		if (!event.years_of_experience_from) {
+			event.years_of_experience_from = null;
+		}
+		if (!event.years_of_experience_to) {
+			event.years_of_experience_to = null;
+		}
 		if (this.id) {
 			this.templateService.update(this.id, event).subscribe(() => {
 				this.toastService.show(this.translateService.instant('settings.job_templates.updated_successfully'), {

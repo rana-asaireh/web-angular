@@ -45,16 +45,18 @@
 			></hyr-form-input>
 			<div class="col-12 col-md-4 row">
 				<hyr-form-input
-					class="col-sm-12 col-md-4"
+					class="col-sm-12 col-md-5"
 					[input]="yearsOfExperienceFrom"
 					[form]="formGroup"
 					(textBoxUpdated)="textBoxUpdated($event)"
+					(textBoxChange)="textBoxUpdated($event)"
 				></hyr-form-input>
 				<hyr-form-input
-					class="col-sm-12 col-md-4"
+					class="col-sm-12 col-md-5"
 					[input]="yearsOfExperienceTo"
 					[form]="formGroup"
 					(textBoxUpdated)="textBoxUpdated($event)"
+					(textBoxChange)="textBoxUpdated($event)"
 				></hyr-form-input>
 			</div>
 		</div>
@@ -130,13 +132,16 @@
 				<div class="card">
 					<div class="card-header">
 						{{ jobDescription.label | translate }}
+						<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger fs-13">*</span>
 					</div>
 					<div class="card-body">
 						<hyr-editor
 							[editorData]="(jobDescriptionField && jobDescriptionField.value) || ''"
 							(changed)="valueChanged($event, jobDescriptionField)"
 						></hyr-editor>
-						<span *ngIf="jobDescriptionField?.errors?.required" class="text-danger fs-13"
+						<span
+							*ngIf="jobDescriptionField?.touched && jobDescriptionField?.errors?.required"
+							class="text-danger fs-13"
 							>*{{ 'validation.is_required' | translate }}</span
 						>
 					</div>
@@ -146,13 +151,16 @@
 				<div class="card">
 					<div class="card-header">
 						{{ jobRequirements.label | translate }}
+						<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger fs-13">*</span>
 					</div>
 					<div class="card-body">
 						<hyr-editor
 							[editorData]="(jobRequirementsField && jobRequirementsField.value) || ''"
 							(changed)="valueChanged($event, jobRequirementsField)"
 						></hyr-editor>
-						<span *ngIf="jobRequirementsField?.errors?.required" class="text-danger fs-13"
+						<span
+							*ngIf="jobRequirementsField?.touched && jobRequirementsField?.errors?.required"
+							class="text-danger fs-13"
 							>*{{ 'validation.is_required' | translate }}</span
 						>
 					</div>
@@ -165,7 +173,6 @@
 				class="w-100 col-12 col-md-2"
 				[classes]="'btn btn-primary text-capitalize w-100'"
 				[label]="label | translate"
-				[disabled]="formGroup.invalid"
 			>
 			</hyr-button>
 		</div>

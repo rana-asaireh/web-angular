@@ -72,6 +72,12 @@ export class TextBoxComponent implements OnInit, DoCheck {
 	};
 
 	onChange(): void {
+		if (this.input?.type === 'number') {
+			this.minErrorMsg = false;
+			this.maxErrorMsg = false;
+			this.validateMin();
+			this.validateMax();
+		}
 		this.inputChange.emit({ input: this.input, control: this.form.controls[this.input.key] });
 	}
 
