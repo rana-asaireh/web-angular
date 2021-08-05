@@ -118,15 +118,18 @@
 			"forms.create": "Create",
 			"forms.edit": "Update",
 			"users.create.user_created_success": "User created successfully",
-			"users.create.user_updated_success": "User updated successfully"
+			"users.create.user_updated_success": "User updated successfully",
+			"users": "Users"
 		},
 		"dropdown_values": {
-			"sector": "Sector",
+			"sectors": "Sectors",
 			"functional_area": "Functional Area",
 			"country_and_city": "Country and City",
+			"countries_cities": "Countries & Cities",
 			"city": "City",
 			"education_level": "Education Levels",
 			"university": "University",
+			"universities": "Universities",
 			"country": "Country",
 			"study_major": "Study Majors",
 			"experience_level": "Experience Level",
@@ -135,9 +138,9 @@
 			"gender": "Gender",
 			"visa_status": "Visa Status",
 			"marital_status": "Marital Status",
-			"skill": "Skill",
-			"language": "Language",
-			"benefit": "Benefit",
+			"skills": "Skills",
+			"languages": "Languages",
+			"benefits": "Benefits",
 			"create_new": "Create New",
 			"icon": "Icon",
 			"name": "Name",
@@ -157,7 +160,10 @@
 			"job_types": "Job Types",
 			"add": "Add",
 			"universities_cities_linked_with_country_deleted": "Universities and cities linked with this country will be deleted automatically",
-			"cities_linked_with_country_deleted": "Cities linked with this country will be deleted automatically"
+			"cities_linked_with_country_deleted": "Cities linked with this country will be deleted automatically",
+			"dropdown_values": "Dropdown Values",
+			"job_seeker": "Job Seeker",
+			"job_post": "Job Post"
 		},
 		"upload_not_done": "File upload is not done yet",
 		"roles.list.header_text": "Roles list",
@@ -340,7 +346,8 @@
 			"comments": "Comments",
 			"general_comments": "General Comments",
 			"evaluation_form_preview": "Evaluation Form Preview",
-			"submit": "Submit"
+			"submit": "Submit",
+			"evaluation_forms": "Evaluation Forms"
 		},
 		"org_structure": {
 			"select_type_of_org": "Select Type Of Organization",
@@ -378,7 +385,8 @@
 			"delete_unit_confirmation_header": "Delete unit",
 			"unit.deleted_successfully": "Unit Deleted Successfully",
 			"unit.updated_successfully": "Unit Updated Successfully",
-			"at_least_one_level_required": "At least one level is required"
+			"at_least_one_level_required": "At least one level is required",
+			"organization_settings": "Organization Settings"
 		},
 		"offer_settings": {
 			"salary_range": "Salary Range",
@@ -484,7 +492,12 @@
 			"yearly": "Yearly",
 			"salary_benefits": "Salary Benefits",
 			"show_yearly_benefits": "Show Yearly Benefits",
-			"no_units_found": "No Units Found"
+			"no_units_found": "No Units Found",
+			"offer_settings": "Offer Settings",
+			"salary_scale": "Salary Scale",
+			"salary_scale_structure": "Salary Scale Structure",
+			"internal_benchmarking":"Internal Benchmarking",
+			"salary_Range": "Salary Range"
 		},
 		"email_templates": {
 			"email_templates": "Email Templates",
@@ -589,7 +602,8 @@
 			"dictionary_entry_deleted_successfully": "Dictionary entry deleted successfully",
 			"delete_dictionary_confirmation_body": "Are you sure you want to delete this dictionary entry?",
 			"sync_translations": "Sync Translations",
-			"dictionary_synced_successfully": "Dictionary synced successfully"
+			"dictionary_synced_successfully": "Dictionary synced successfully",
+			"dictionary": "Dictionary"
 		},
 		"job_templates": {
 			"job_templates": "Job Templates",
