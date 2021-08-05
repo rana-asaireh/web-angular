@@ -113,7 +113,7 @@ export class JobDetailsComponent implements OnInit {
 
     checkFieldIfExists(item: any): boolean {
         // check for null, empty and undefined
-        if (typeof item.value === 'undefined' ||  item.value === null || item.value == '') {
+        if (typeof item.value === 'undefined' ||  item.value === null || item.value === '') {
             return false;
         }
 
