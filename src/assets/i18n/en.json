@@ -609,6 +609,7 @@
 		}
 	},
 	"job_seeker": {
+        "cvs": "Upload CV",
 		"work_experiences": "Work Experience",
 		"company": "Company",
 		"first_name": "First Name",
@@ -865,6 +866,7 @@
 		"candidate_search": "Candidate search",
 		"share_on_social_media": "Share on social media",
 		"more_than_max": "More than {{max}}",
+        "preivew_file": "Preview file",
 		"search_bar_hint": "use * for autocomplete, ~ for fuzzy search, \"text here\" for exact match, AND for intersection and OR for union"
 	},
 	"forget_password": {
