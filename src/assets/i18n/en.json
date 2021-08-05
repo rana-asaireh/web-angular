@@ -870,6 +870,7 @@
 		"ok": "ok",
 		"cancel": "cancel",
 		"add": "add",
+        "create": "Create",
 		"close": "Close",
 		"shared.pagination.first": "first",
 		"shared.pagination.last": "last",

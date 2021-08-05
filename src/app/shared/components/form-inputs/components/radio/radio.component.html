@@ -17,9 +17,11 @@
 				[value]="radio.value"
 				aria-label="radio"
 				(change)="inputChanged(radio.value)"
+				[attr.disabled]="input?.config?.isReadOnly ? false : null"
 			/>
 			<label
-				class="form-check-label px-2 mb-2 clickable"
+				class="form-check-label px-2 mb-2"
+				[ngClass]="input?.config?.isReadOnly ? '' : 'clickable'"
 				[for]="input.key + i"
 				*ngIf="radio.label || radio.imageSrc"
 			>

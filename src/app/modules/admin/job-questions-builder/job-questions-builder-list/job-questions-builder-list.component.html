@@ -7,7 +7,7 @@
 			<hyr-search-bar class="mr-1" [isLoading]="false" (formSubmitted)="submitSearch($event)"></hyr-search-bar>
 			<hyr-button
 				classes="btn-primary text-capitalize rounded px-4 my-1"
-				label="settings.admin.users.create_new"
+				label="others.create"
 				routerLink="./create"
 				*ngIf="canCreate"
 			>
@@ -36,7 +36,6 @@
 			[canDelete]="canDelete"
 		></hyr-list-card>
 	</div>
-	<hyr-no-results-found [noResultsFound]="noResultsFound"></hyr-no-results-found>
 	<hyr-pagination
 		*ngIf="jobQuestionGroupsList.docs && jobQuestionGroupsList.totalDocs"
 		class="d-flex align-items-end justify-content-end text-capitalize flex-fill"

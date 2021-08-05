@@ -23,7 +23,6 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 		query: '',
 	};
 	loaded = false;
-	noResultsFound = false;
 	canCreate = false;
 	canUpdate = false;
 	canDelete = false;
@@ -95,7 +94,7 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 	deleteModal(form: JobQuestionsGroup): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 		modal.componentInstance.body = this.translateService.instant(
-			'settings.job_questions.delete_questions_group_modal_text',
+			'settings.job_questions.delete_questionnaire_modal_text',
 			{
 				group_name: form.name,
 			},

@@ -22,8 +22,8 @@ import { JobQuestionsGroup } from '@shared/models/job-questions.model';
 	styleUrls: ['./submit-job-question-group-form.component.scss'],
 })
 export class SubmitJobQuestionGroupFormComponent implements OnInit {
-	formGroup: FormGroup = new FormGroup({});
 	@Output() formSubmitted = new EventEmitter<any>();
+	formGroup: FormGroup = new FormGroup({});
 	inputBuilderModalReference: NgbModalRef | null = null;
 	questionGroupName: InputBase<string> = new TextBox({
 		key: 'questionGroupName',

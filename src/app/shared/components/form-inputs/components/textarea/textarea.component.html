@@ -4,7 +4,7 @@
 		[rows]="input?.config?.rows || 3"
 		[id]="input['key']"
 		[formControlName]="input['key']"
-		[placeholder]="input['label'] | translate"
+		[placeholder]="input['placeholder'] ? (input['placeholder'] | translate) : (input['label'] | translate)"
 		[ngClass]="input.config?.classes"
 		aria-label="textarea"
 		[readOnly]="input.config?.isReadOnly"

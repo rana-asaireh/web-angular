@@ -245,7 +245,7 @@ export class JobPostSubmitService {
 			numberOfVacancies: jobPost.basic_details.number_of_vacancies,
 			hiringManagers: jobPost.basic_details.hiring_managers?.map((unit: any) => unit._id),
 			hiringManagersItem: jobPost.basic_details.hiring_managers,
-			jobQuestionsGroups: jobPost.questionnaire,
+			jobQuestionsGroups: jobPost.questionnaire._id,
 			// extra_details
 			...extraDetails,
 			// preferable
