@@ -3,7 +3,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { MapsComponent } from '@shared/components/maps/maps.component';
+import { MapComponent } from '@shared/components/map/map.component';
 import { DAYS_OF_WEEK, FIXED_ROLES, INTERVIEW_CHANNEL, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { EvaluationFormGetModel, EvaluationSubmitModel } from '@shared/models/evaluation-forms.model';
 import { Evaluation, InterviewGETModel } from '@shared/models/interview.model';
@@ -217,7 +217,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	}
 
 	openLocationOnMap(location: LocationGetModel): void {
-		const modalReference = this.modalService.open(MapsComponent, { size: 'lg' });
+		const modalReference = this.modalService.open(MapComponent, { size: 'lg' });
 		modalReference.componentInstance.placeToSearchFor = location.address;
 		modalReference.componentInstance.width = '100%';
 		modalReference.componentInstance.height = '500';

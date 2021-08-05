@@ -14,7 +14,7 @@ import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { DatePipe } from '@angular/common';
 import { LocationGetModel } from '@shared/models/locations.model';
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
-import { MapsComponent } from '@shared/components/maps/maps.component';
+import { MapComponent } from '@shared/components/map/map.component';
 
 @Component({
 	selector: 'hyr-my-job-interview-stage',
@@ -191,7 +191,7 @@ export class MyJobInterviewStageComponent implements OnInit {
 	}
 
 	openLocationOnMap(location: LocationGetModel): void {
-		const modalReference = this.modalService.open(MapsComponent, { size: 'lg' });
+		const modalReference = this.modalService.open(MapComponent, { size: 'lg' });
 		modalReference.componentInstance.placeToSearchFor = location.address;
 		modalReference.componentInstance.width = '100%';
 		modalReference.componentInstance.height = '500';

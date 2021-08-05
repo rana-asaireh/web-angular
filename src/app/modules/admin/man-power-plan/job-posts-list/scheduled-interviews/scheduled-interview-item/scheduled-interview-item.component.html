@@ -58,13 +58,13 @@
 				>
 					<div class="col-lg-4">{{ 'job_seeker.interview_venue' | translate }}:</div>
 					<span *ngIf="!interviewLocation.show_on_map">{{ interviewLocation.address }}</span>
-					<span
+					<a
 						*ngIf="interviewLocation.show_on_map"
-						class="text-primary text-decoration-underline cursor-pointer"
+						class="text-primary text-decoration-underline-hover cursor-pointer"
 						(click)="openLocationOnMap(interviewLocation)"
 					>
 						{{ interviewLocation.address }}
-					</span>
+					</a>
 				</div>
 				<div *ngIf="interview.details.type === interviewChannel.ONLINE">
 					<div class="d-flex">

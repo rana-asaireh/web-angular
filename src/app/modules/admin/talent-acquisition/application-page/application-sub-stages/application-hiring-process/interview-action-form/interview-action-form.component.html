@@ -65,13 +65,13 @@
 						*ngIf="interviewLocation && activeInterview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE"
 					>
 						<span *ngIf="!interviewLocation.show_on_map">{{ interviewLocation.address }}</span>
-						<span
+						<a
 							*ngIf="interviewLocation.show_on_map"
-							class="text-primary text-decoration-underline cursor-pointer"
+							class="text-primary text-decoration-underline-hover cursor-pointer"
 							(click)="openLocationOnMap(interviewLocation)"
 						>
 							{{ interviewLocation.address }}
-						</span>
+						</a>
 					</div>
 				</div>
 			</div>

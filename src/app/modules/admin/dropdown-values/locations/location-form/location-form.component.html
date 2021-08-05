@@ -24,21 +24,20 @@
 			<hyr-button
 				*ngIf="formGroup.value.showOnMap"
 				label="others.search"
+				type="button"
 				classes="btn-primary btn-sm"
 				(clicked)="searchForAddress(formGroup.value.address)"
 			></hyr-button>
 		</div>
 	</form>
 	<div *ngIf="formGroup.value.showOnMap" class="px-2">
-		<hyr-maps width="100%" height="500" [placeToSearchFor]="placeToSearchFor"></hyr-maps>
+		<hyr-map width="100%" height="500" [placeToSearchFor]="placeToSearchFor"></hyr-map>
 	</div>
 
 	<div class="modal-footer bg-white justify-content-center py-3">
-		<button type="button" class="btn btn-outline-primary fs-15" (click)="modal.dismiss()">
-			{{ 'others.cancel' | translate }}
-		</button>
-		<button type="button" ngbAutofocus class="btn btn-primary fs-15" (click)="onSubmit()">
-			{{ 'others.save' | translate }}
-		</button>
+		<hyr-button type="button" label="others.cancel" classes="btn-outline-primary fs-15" (clicked)="modal.dismiss()">
+		</hyr-button>
+		<hyr-button ngbAutofocus type="button" label="others.save" classes="btn-primary fs-15" (clicked)="onSubmit()">
+		</hyr-button>
 	</div>
 </div>

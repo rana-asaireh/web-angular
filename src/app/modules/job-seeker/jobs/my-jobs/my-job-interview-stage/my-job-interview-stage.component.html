@@ -37,12 +37,13 @@
 				>
 					{{ 'talent_acquisition.interview_venue' | translate }}:
 					<span *ngIf="!interviewLocation.show_on_map" class="ml-1">{{ interviewLocation.address }}</span>
-					<hyr-button
+					<a
 						*ngIf="interviewLocation.show_on_map"
-						[label]="interviewLocation.address"
-						classes="btn-link p-0"
-						(clicked)="openLocationOnMap(interviewLocation)"
-					></hyr-button>
+						class="text-primary text-decoration-underline-hover cursor-pointer mx-1"
+						(click)="openLocationOnMap(interviewLocation)"
+					>
+						{{ interviewLocation.address }}
+					</a>
 				</div>
 			</li>
 		</ul>

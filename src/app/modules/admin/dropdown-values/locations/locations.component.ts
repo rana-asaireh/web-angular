@@ -96,6 +96,7 @@ export class LocationsComponent implements OnInit {
 	}
 
 	createLocation(locationInformation: LocationModel): void {
+		locationInformation.show_on_map = locationInformation.show_on_map || false;
 		this.locationsService.createLocation(locationInformation).subscribe(() => {
 			this.toastService.show(
 				this.translateService.instant('settings.dropdown_values.locations.created_successfully'),
@@ -106,6 +107,7 @@ export class LocationsComponent implements OnInit {
 	}
 
 	updateLocation(locationId: string, locationInformation: LocationModel): void {
+		locationInformation.show_on_map = locationInformation.show_on_map || false;
 		this.locationsService.updateLocation(locationId, locationInformation).subscribe(() => {
 			this.toastService.show(
 				this.translateService.instant('settings.dropdown_values.locations.updated_successfully'),

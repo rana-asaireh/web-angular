@@ -34,7 +34,7 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 import { populateDropDownItems } from '@shared/utilities/drop-down-items';
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 import { LocationGetModel, LocationList } from '@shared/models/locations.model';
-import { MapsComponent } from '@shared/components/maps/maps.component';
+import { MapComponent } from '@shared/components/map/map.component';
 
 type SelectedDate = NgbDate & { slots: FormArray; dateString: string };
 export interface SelectedDates {
@@ -606,7 +606,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	}
 
 	openLocationOnMap(location: LocationGetModel): void {
-		const modalReference = this.modalService.open(MapsComponent, { size: 'lg' });
+		const modalReference = this.modalService.open(MapComponent, { size: 'lg' });
 		modalReference.componentInstance.placeToSearchFor = location.address;
 		modalReference.componentInstance.width = '100%';
 		modalReference.componentInstance.height = '500';

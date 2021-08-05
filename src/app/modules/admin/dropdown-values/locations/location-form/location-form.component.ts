@@ -3,6 +3,7 @@ import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { LocationGetModel } from '@shared/models/locations.model';
 
@@ -27,7 +28,7 @@ export class LocationFormComponent implements OnInit {
 		placeholder: '',
 		validation: { required: true },
 	});
-	showOnMap = new Checkbox({
+	showOnMap: InputBase<boolean> = new Checkbox({
 		key: 'showOnMap',
 		label: 'settings.dropdown_values.locations.show_on_map',
 		value: false,
@@ -42,18 +43,20 @@ export class LocationFormComponent implements OnInit {
 	constructor(public modal: NgbActiveModal, private inputGeneratorService: InputsGeneratorService) {}
 
 	ngOnInit(): void {
-		this.formGroup.addControl('name', this.inputGeneratorService.generateFormControl(this.name));
-		this.formGroup.addControl('address', this.inputGeneratorService.generateFormControl(this.address));
-		this.formGroup.addControl('showOnMap', this.inputGeneratorService.generateFormControl(this.showOnMap));
+		this.initForm();
+	}
+
+	initForm(): void {
 		if (this.locationInformation) {
-			this.formGroup.patchValue({
-				name: this.locationInformation.name,
-				address: this.locationInformation.address,
-				showOnMap: this.locationInformation.show_on_map,
-			});
+			this.name.value = this.locationInformation.name;
+			this.address.value = this.locationInformation.address;
+			this.showOnMap.value = this.locationInformation.show_on_map;
 			this.placeToSearchFor = this.locationInformation.address;
 			this.editMode = true;
 		}
+		this.formGroup.addControl('name', this.inputGeneratorService.generateFormControl(this.name));
+		this.formGroup.addControl('address', this.inputGeneratorService.generateFormControl(this.address));
+		this.formGroup.addControl('showOnMap', this.inputGeneratorService.generateFormControl(this.showOnMap));
 	}
 
 	onSubmit(): void {

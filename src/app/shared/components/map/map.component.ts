@@ -3,11 +3,11 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { environment } from 'src/environments/environment';
 
 @Component({
-	selector: 'hyr-maps',
-	templateUrl: './maps.component.html',
-	styleUrls: ['./maps.component.scss'],
+	selector: 'hyr-map',
+	templateUrl: './map.component.html',
+	styleUrls: ['./map.component.scss'],
 })
-export class MapsComponent implements OnInit, OnChanges {
+export class MapComponent implements OnInit, OnChanges {
 	@Input() placeToSearchFor = '/';
 	@Input() width = '';
 	@Input() height = '';
