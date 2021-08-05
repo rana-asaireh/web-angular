@@ -1,6 +1,6 @@
 import { ChangeDetectorRef, Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { FormArray, FormBuilder, FormGroup, AbstractControl } from '@angular/forms';
+import { FormArray, FormBuilder, FormGroup, AbstractControl, Validators } from '@angular/forms';
 import { ExperienceLevel } from '@shared/models/experience-levels.model';
 import { CountriesAndCitiesService } from '../../../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { SectorsService } from '../../../../admin/dropdown-values/sectors/sectors.service';
@@ -36,6 +36,7 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	endDate = this.schemaGeneratorService.generateSchema('end_date');
 	currentlyWorking = this.schemaGeneratorService.generateSchema('currently_working');
 	default = this.schemaGeneratorService.generateSchema('default');
+	rolesInputFormGroup = new FormGroup({});
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -50,6 +51,11 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnInit(): void {
+		this.rolesInputFormGroup.addControl(
+			'roles_and_responsibilities',
+			this.inputsGenerator.generateFormControl(this.roles),
+		);
+
 		this.getCountriesList();
 		this.getSectorsList();
 	}
@@ -113,6 +119,20 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 			});
 	}
 
+	getRolesAndResponsibilitiesForm(index: number): FormArray {
+		return this.workExperiencesFormGroup(index).get('roles_and_responsibilities') as FormArray;
+	}
+
+	rolesChanged(event: any, index: any): void {
+		// get only the first tag in tag menu
+		this.getRolesAndResponsibilitiesForm(index).push(this.fb.control(event[0]));
+		this.rolesInputFormGroup.reset();
+	}
+
+	removeRole(index: number, roleIndex: number): void {
+		this.getRolesAndResponsibilitiesForm(index).removeAt(roleIndex);
+	}
+
 	getCitiesList(searchQuery: any = ''): void {
 		if (this.selectedCountryId) {
 			this.countriesAndCitiesService
@@ -167,7 +187,7 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 			start_date: this.inputsGenerator.generateFormControl(this.startDate),
 			end_date: this.inputsGenerator.generateFormControl(this.endDate),
 			currently_working: this.inputsGenerator.generateFormControl(this.currentlyWorking),
-			roles_and_responsibilities: this.inputsGenerator.generateFormControl(this.roles),
+			roles_and_responsibilities: this.fb.array([], [Validators.minLength(1), Validators.required]),
 			default: this.inputsGenerator.generateFormControl(this.default),
 		});
 	}
