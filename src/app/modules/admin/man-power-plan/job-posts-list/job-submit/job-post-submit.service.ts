@@ -90,6 +90,11 @@ export class JobPostSubmitService {
 					approvers: levelsApprovers?.length ? levelsApprovers : undefined,
 					hiring_managers: hiringManagers?.length ? hiringManagers : undefined,
 				},
+				hidden_fields: {
+					gender: formData.isGenderVisible ? formData.isGenderVisible : false,
+					monthly_salary_range: formData.isMonthlySalaryVisible ? formData.isMonthlySalaryVisible : false,
+					marital_status: formData.isMaritalStatusVisible ? formData.isMaritalStatusVisible : false,
+				},
 			};
 		}
 		return {
