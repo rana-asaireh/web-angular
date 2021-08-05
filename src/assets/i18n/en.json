@@ -924,6 +924,7 @@
 		"add_budgeted_vacancies": "Add Budgeted Vacancies",
 		"job_title": "Job Title",
 		"org_structure": "Organization Structure",
+        "units": "Units",
 		"add_budgeted_vacancy": "Add Budgeted Vacancy",
 		"hiring_managers": "Hiring Managers",
 		"approvers": "Approvers",
@@ -1087,7 +1088,8 @@
 		"add_new_job": "Add New Job",
 		"edit_job": "Edit Job",
 		"country_of_residence": "Country Of Residence",
-		"jobs": "Jobs"
+		"jobs": "Jobs",
+        "is_visible_on_job_seeker_side": "Is visible on job seeker side"
 	},
 	"talent_acquisition": {
 		"location": "Location",

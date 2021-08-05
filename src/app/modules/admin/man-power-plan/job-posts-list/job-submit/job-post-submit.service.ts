@@ -118,8 +118,12 @@ export class JobPostSubmitService {
 				expiry_date: yearMonthDay(formData.jobExpiryDate),
 				years_of_experience_from: formData.yearsOfExperienceFrom,
 				years_of_experience_to: formData.yearsOfExperienceTo,
-				expected_monthly_salary_from: formData.expectedMonthlySalaryFrom,
-				expected_monthly_salary_to: formData.expectedMonthlySalaryTo,
+				expected_monthly_salary_from: formData.expectedMonthlySalaryFrom
+					? formData.expectedMonthlySalaryFrom
+					: undefined,
+				expected_monthly_salary_to: formData.expectedMonthlySalaryTo
+					? formData.expectedMonthlySalaryTo
+					: undefined,
 				internal_hiring: !!formData.internalHiring,
 				job_description: formData.jobDescription,
 				job_requirements: formData.jobRequirements,
@@ -128,6 +132,11 @@ export class JobPostSubmitService {
 				salary_scale_units: formData.salaryScaleLevels
 					? Object.values(formData.salaryScaleLevels).filter(levelUnit => levelUnit)
 					: [],
+			},
+			hidden_fields: {
+				gender: formData.isGenderVisible ? formData.isGenderVisible : false,
+				monthly_salary_range: formData.isMonthlySalaryVisible ? formData.isMonthlySalaryVisible : false,
+				marital_status: formData.isMaritalStatusVisible ? formData.isMaritalStatusVisible : false,
 			},
 			preferable: {
 				skills: formData.skills,
@@ -304,6 +313,7 @@ export class JobPostSubmitService {
 			}),
 			// visible_to_jobseeker
 			visibleToJobseeker: jobPost.visible_to_jobseeker,
+			hiddenFields: jobPost.hidden_fields,
 		};
 
 		return jobPostFormModel;

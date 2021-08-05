@@ -110,6 +110,7 @@ export interface JobPostField {
 	disabled?: boolean;
 	lastRequestedPage?: number;
 	lastScroll?: number;
+	visibilityField?: string;
 }
 
 export interface OrgStructureUnit {
@@ -241,6 +242,12 @@ export interface SelectionCriteriaPopulated {
 	_id: string;
 }
 
+export interface HiddenFields {
+	gender: boolean;
+	monthly_salary_range: boolean;
+	marital_status: boolean;
+}
+
 export interface JobPostGETModel {
 	deleted: boolean;
 	_id: string;
@@ -259,6 +266,7 @@ export interface JobPostGETModel {
 	job_post_number: number;
 	nominated_candidates: NominatedCandidate[];
 	visible_to_jobseeker: boolean;
+	hidden_fields?: HiddenFields;
 }
 
 export interface JobPosts {
