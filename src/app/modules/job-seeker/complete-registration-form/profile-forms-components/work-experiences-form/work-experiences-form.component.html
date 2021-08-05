@@ -78,24 +78,10 @@
 		<div class="col-12 h-auto my-2" *ngIf="checkFieldAvailable('roles_and_responsibilities')">
 			<hyr-form-input
 				[input]="roles"
-				[form]="rolesInputFormGroup"
-				(dropdownChanged)="rolesChanged($event, index)"
-				*ngIf="rolesInputFormGroup.get('roles_and_responsibilities')"
+				[controlName]="'roles_and_responsibilities'"
+				[form]="workExperiencesFormGroup(index)"
 			>
 			</hyr-form-input>
-			<div [formGroup]="workExperiencesFormGroup(index)">
-				<div formArrayName="roles_and_responsibilities">
-					<div
-						*ngFor="let roles of getRolesAndResponsibilitiesForm(index)?.controls; let roleIndex = index;"
-						class="d-inline-flex align-items-center border pl-3 mr-2 mt-2"
-					>
-						<span>
-							{{ roles.value }}
-						</span>
-						<hyr-button [icon]="'delete'" (clicked)="removeRole(index, roleIndex)"></hyr-button>
-					</div>
-				</div>
-			</div>
 		</div>
 	</div>
 
