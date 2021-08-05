@@ -148,23 +148,29 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	yearsOfExperienceFrom = new TextBox({
 		key: 'years_of_experience_from',
 		value: '',
-		label: 'man_power_plan.years_of_experience_from',
+		label: '',
 		placeholder: 'man_power_plan.from',
 		type: 'number',
 		validation: {
 			min: 0,
 			required: false,
 		},
+		config: {
+			hideTopLabel: true,
+		},
 	});
 	yearsOfExperienceTo = new TextBox({
 		key: 'years_of_experience_to',
 		value: '',
-		label: 'man_power_plan.years_of_experience_to',
+		label: '',
 		placeholder: 'man_power_plan.to',
 		type: 'number',
 		validation: {
 			min: 0,
 			required: false,
+		},
+		config: {
+			hideTopLabel: true,
 		},
 	});
 

@@ -43,23 +43,29 @@
 				[form]="formGroup"
 				(dropDownSearch)="getSkillList($event.data.term)"
 			></hyr-form-input>
-			<div class="col-12 col-md-4 row">
-				<hyr-form-input
-					class="col-sm-12 col-md-5"
-					[input]="yearsOfExperienceFrom"
-					[form]="formGroup"
-					(textBoxUpdated)="yearsOfExperienceUpdated($event)"
-					(textBoxChange)="yearsOfExperienceUpdated($event)"
-				></hyr-form-input>
-				<hyr-form-input
-					class="col-sm-12 col-md-5"
-					[input]="yearsOfExperienceTo"
-					[form]="formGroup"
-					(textBoxUpdated)="yearsOfExperienceUpdated($event)"
-					(textBoxChange)="yearsOfExperienceUpdated($event)"
-				></hyr-form-input>
+			<div class="col-12 col-md-4">
+				<div class="row">
+					<div class="col-12">
+						<label>{{ 'man_power_plan.years_of_experience' | translate }}</label>
+					</div>
+					<hyr-form-input
+						class="col-sm-12 col-md-4"
+						[input]="yearsOfExperienceFrom"
+						[form]="formGroup"
+						(textBoxUpdated)="yearsOfExperienceUpdated($event)"
+						(textBoxChange)="yearsOfExperienceUpdated($event)"
+					></hyr-form-input>
+					<hyr-form-input
+						class="col-sm-12 col-md-4"
+						[input]="yearsOfExperienceTo"
+						[form]="formGroup"
+						(textBoxUpdated)="yearsOfExperienceUpdated($event)"
+						(textBoxChange)="yearsOfExperienceUpdated($event)"
+					></hyr-form-input>
+				</div>
 			</div>
 		</div>
+
 		<div class="row my-1">
 			<div class="col-12 py-3">
 				<div class="card">
