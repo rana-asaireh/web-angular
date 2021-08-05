@@ -34,7 +34,7 @@ export class AgencyApplicationsListComponent implements OnInit {
 		private agencyService: AgencyService,
 		private router: Router,
 		private filterService: FiltersSchemaService,
-        private ref: ChangeDetectorRef,
+		private ref: ChangeDetectorRef,
 		private processFilterService: ProcessFiltersService,
 	) {}
 
@@ -165,8 +165,8 @@ export class AgencyApplicationsListComponent implements OnInit {
 
 		this.filterSections = this.filterService.getFilterFacets(filters, filterSections);
 
-        this.ref.detectChanges();
-        this.formGroup.patchValue(preFilters);
+		this.ref.detectChanges();
+		this.formGroup.patchValue(preFilters);
 	}
 
 	filterChanged(data: { section: FilterAccordionSection; formGroupValue: any }): void {
@@ -202,11 +202,11 @@ export class AgencyApplicationsListComponent implements OnInit {
 		this.pagination = pagination;
 	}
 
-    reset(): void {
+	reset(): void {
 		this.params = {};
 		this.formGroup.reset();
 		this.loadApplicationList();
-    }
+	}
 
 	changePage(event: any): void {
 		this.setPagination({

@@ -82,6 +82,7 @@ export interface JobPost {
 	job_template: JobTemplate;
 	preferable?: Preferable;
 	selection_criteria?: SelectionCriteria;
+	hidden_fields?: HiddenFields;
 }
 
 export interface JobPostField {
@@ -110,6 +111,7 @@ export interface JobPostField {
 	disabled?: boolean;
 	lastRequestedPage?: number;
 	lastScroll?: number;
+	value?: any;
 	visibilityField?: string;
 }
 

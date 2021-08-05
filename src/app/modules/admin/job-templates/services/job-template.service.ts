@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
+import { JobTemplate } from '@shared/models/job-template.model';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -15,8 +16,8 @@ export class JobTemplateService {
 	}
 
 	// get template
-	getTemplate(id = ''): Observable<any> {
-		return this.http.get(`${apiPaths.admin.jobTemplates.get}/${id}`);
+	getTemplate(id = ''): Observable<JobTemplate> {
+		return this.http.get(`${apiPaths.admin.jobTemplates.get}/${id}`) as Observable<JobTemplate>;
 	}
 
 	// submit template

@@ -39,7 +39,7 @@
 						'talent_acquisition.pending' | translate
 					}}</span>
 				</div>
-				<div class="w-100 my-2">
+				<div class="w-100 my-2" *ngIf="evaluationResult.score">
 					<hyr-button
 						type="button"
 						class="w-100"

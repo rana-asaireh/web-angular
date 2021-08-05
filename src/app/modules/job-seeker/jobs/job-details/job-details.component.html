@@ -48,14 +48,14 @@
 					</h6>
 					<span
 						class="fs-14 text-capitalize"
-						*ngIf="item.label !== 'joining_date' && (item.label !== 'driving_license' || item.value)"
+						*ngIf="item.label !== 'joining_date' && item.label !== 'driving_license'"
 						>{{ item.value }}</span
 					>
 					<span class="fs-14" *ngIf="item.label === 'joining_date'">{{
 						item.value ? (item.value | date: 'd MMM, y') : ('man_power_plan.immediately' | translate)
 					}}</span>
-					<span class="fs-14" *ngIf="item.label === 'driving_license' && !item.value">
-						{{ 'others.not_found' | translate }}
+					<span class="fs-14" *ngIf="item.label === 'driving_license'">
+						{{ (item.value ? 'man_power_plan.yes' : 'man_power_plan.no') | translate }}
 					</span>
 				</div>
 			</div>

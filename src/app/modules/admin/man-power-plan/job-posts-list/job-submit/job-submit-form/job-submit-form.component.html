@@ -13,6 +13,7 @@
 					class="mb-3"
 					(dropdownChanged)="selectJobTemplate($event)"
 					(dropDownSearch)="loadJobTemplates($event)"
+					(dropdownCleared)="form.enable()"
 				></hyr-form-input>
 			</div>
 			<div class="col-md-6">
@@ -184,6 +185,14 @@
 						<div
 							class="d-flex flex-column align-items-start"
 							[ngClass]="field.classes || field.groupClasses || ''"
+							(dropdownChanged)="dropdownChanged($event, field)"
+							(dropDownSearch)="dropDownSearch($event, field)"
+							(checkboxUpdated)="checkboxUpdated($event, field)"
+							(dropdownScrolledToEnd)="dropdownScrolledToEnd(field)"
+							(dropdownScrolled)="dropdownScrolled($event, field)"
+							(textBoxUpdated)="textBoxUpdated($event)"
+							(dateUpdated)="dateUpdated($event, field)"
+							(jobExpiryDateSchemaCreated)="jobExpiryDateSchemaCreated($event)"
 							*ngFor="let field of extraDetailsFields"
 						>
 							<hyr-job-post-field

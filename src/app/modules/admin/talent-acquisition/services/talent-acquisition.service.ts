@@ -444,7 +444,7 @@ export class TalentAcquisitionService {
 	 */
 	acceptApplicant(applicant: string, reason: string): Observable<any> {
 		return this.http
-			.put(apiPaths.admin.talentAcquisition.acceptApplicant.replace('{id}', applicant), { reason })
+			.put(apiPaths.admin.talentAcquisition.acceptApplicant.replace('{id}', applicant), reason && { reason })
 			.pipe(
 				map((data: any) => {
 					return data;
