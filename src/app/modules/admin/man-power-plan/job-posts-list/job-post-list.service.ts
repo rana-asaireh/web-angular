@@ -275,11 +275,13 @@ export class JobPostListService {
 		}
 		// here we need to check if the current user is recruiter so we show him publish action if job post was approved
 		else if (
+			jobPostApproved &&
 			(this.currentUserService.isSuperAdmin() ||
 				jobPost.basic_details.recruiters.some(recruiter => {
 					return recruiter._id === this.currentUserService.getUserData().user._id;
-				})) &&
-			jobPostApproved
+				}) ||
+				(this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) &&
+					!jobPost.basic_details.recruiters.length))
 		) {
 			return this.receivedJobActionsArr.filter(action => {
 				return action.key.includes(JOB_POST_ITEM_ACTIONS.PUBLISH_JOB);
