@@ -32,12 +32,12 @@ export class LandingPageWrapperComponent implements OnInit {
 	ngOnInit(): void {
 		this.getJobsList(4);
 		// TODO: until we implement home page in db
-		this.samsung = location.hostname.includes('samsung');
-		// for testing, cool inc is the default
-		this.coolinc =
-			location.hostname.includes('coolinc') ||
+		this.samsung =
+			location.hostname.includes('samsung') ||
 			location.hostname.includes('staging') ||
 			location.hostname.includes('localhost');
+		// for testing, cool inc is the default
+		this.coolinc = location.hostname.includes('coolinc');
 	}
 
 	redirectToAllJobs(): void {

@@ -746,6 +746,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	countryInfo!: { countryList: CountriesList; term: string };
 	jobTemplatesList: any;
 	jobExpiryDateSchema: InputBase | undefined;
+
+	hiringManagersOptions: any[] = [];
+
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
@@ -1159,6 +1162,15 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			// add HiringManagers controls from the new selected ogr structure
 			this.orgStructureLevelHiringManagersSchemas = [];
 			const formGroup = {};
+			this.formInitialValue?.hiringManagersItem?.forEach((hiringManagerItem: any) => {
+				hiringManagerItem?.admins?.forEach((admin: any, index: number) => {
+					this.hiringManagersOptions.push({
+						id: 100 + index,
+						key: admin._id,
+						value: admin.full_name,
+					});
+				});
+			});
 			this.selectedOrgStructure.levels.forEach(level => {
 				const schema = new Dropdown({
 					key: this.jobPostSubmitService.getLevelControlName('orgStructureLevelHiringManagers', level),
@@ -1167,6 +1179,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						multiple: true,
 						hideTopLabel: true,
 						isSearchable: true,
+						currentOption: this.hiringManagersOptions,
 					},
 					// here we need to filter approvers dropdown to show the selected
 					options: this.hiringManagersList?.docs.map((admin, adminIndex) => {
