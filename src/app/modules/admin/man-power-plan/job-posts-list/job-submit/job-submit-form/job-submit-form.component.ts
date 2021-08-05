@@ -941,10 +941,28 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.form.get('orgStructure')?.disable();
 		}
 		if (template.org_structure_units && template.org_structure_units.length) {
-			this.form.get('orgStructureLevels')?.disable();
+			const orgStructureLevelsControl = this.form.get('orgStructureLevels');
+			template.org_structure_units.map(unit => {
+				const controlKey = Object.keys(orgStructureLevelsControl?.value).find(
+					key => orgStructureLevelsControl?.value[key] === unit,
+				);
+				if (controlKey) {
+					// disable only the unit that has a value
+					orgStructureLevelsControl?.get(controlKey)?.disable();
+				}
+			});
 		}
 		if (template.salary_scale_units && template.salary_scale_units.length) {
-			this.form.get('salaryScaleLevels')?.disable();
+			const salaryScaleLevelsControl = this.form.get('salaryScaleLevels');
+			template.salary_scale_units.map(unit => {
+				const controlKey = Object.keys(salaryScaleLevelsControl?.value).find(
+					key => salaryScaleLevelsControl?.value[key] === (unit._id || unit),
+				);
+				if (controlKey) {
+					// disable only the unit that has a value
+					salaryScaleLevelsControl?.get(controlKey)?.disable();
+				}
+			});
 		}
 		if (template.minimum_education) {
 			this.form.get('minimumEducation')?.disable();
