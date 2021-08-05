@@ -40,7 +40,7 @@
 
 	<div class="row no-gutters" *ngIf="jobDetails?.extra_details">
 		<ng-container *ngFor="let item of mainInfoList">
-			<div class="col-md-3" *ngIf="!jobDetails.hidden_fields || !jobDetails.hidden_fields[item.label]">
+			<div class="col-md-3" *ngIf="checkFieldIfExists(item)">
 				<div class="my-1 mx-1 p-3 bg-white light-shadow primary-border primary-radius main-info-card">
 					<h6 class="text-capitalize">
 						{{ 'job_seeker.' + item.label | translate }}
