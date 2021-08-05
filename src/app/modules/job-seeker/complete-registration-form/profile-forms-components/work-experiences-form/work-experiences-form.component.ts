@@ -35,7 +35,7 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	startDate = this.schemaGeneratorService.generateSchema('start_date');
 	endDate = this.schemaGeneratorService.generateSchema('end_date');
 	currentlyWorking = this.schemaGeneratorService.generateSchema('currently_working');
-	default = this.schemaGeneratorService.generateSchema('default');
+	default = this.schemaGeneratorService.generateSchema('default', false, null, 'default_experience');
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
