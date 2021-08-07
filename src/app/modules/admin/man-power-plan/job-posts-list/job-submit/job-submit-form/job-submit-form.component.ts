@@ -942,8 +942,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 		if (template.org_structure_units && template.org_structure_units.length) {
 			const orgStructureLevelsControl = this.form.get('orgStructureLevels');
+			const orgStructureLevelsControlKeys = Object.keys(orgStructureLevelsControl?.value);
 			template.org_structure_units.map(unit => {
-				const controlKey = Object.keys(orgStructureLevelsControl?.value).find(
+				const controlKey = orgStructureLevelsControlKeys.find(
 					key => orgStructureLevelsControl?.value[key] === unit,
 				);
 				if (controlKey) {
@@ -954,8 +955,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 		if (template.salary_scale_units && template.salary_scale_units.length) {
 			const salaryScaleLevelsControl = this.form.get('salaryScaleLevels');
+			const salaryScaleLevelsControlKeys = Object.keys(salaryScaleLevelsControl?.value);
 			template.salary_scale_units.map(unit => {
-				const controlKey = Object.keys(salaryScaleLevelsControl?.value).find(
+				const controlKey = salaryScaleLevelsControlKeys.find(
 					key => salaryScaleLevelsControl?.value[key] === (unit._id || unit),
 				);
 				if (controlKey) {
