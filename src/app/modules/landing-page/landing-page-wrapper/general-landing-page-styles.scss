@@ -1,0 +1,134 @@
+@import 'src/app/styles/variables';
+
+.general {
+	ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.line-h-8 {
+		line-height: 18px;
+	}
+
+	.section-padding-top {
+		padding-top: 100px;
+
+		@media (max-width: 767px) {
+			padding-top: 50px;
+		}
+	}
+
+	.section-padding-bottom {
+		padding-bottom: 100px;
+
+		@media (max-width: 767px) {
+			padding-bottom: 50px;
+		}
+	}
+
+	.top-bar {
+		height: 5px;
+		background-color: var(--primary);
+	}
+
+	.home-header {
+		background-color: $white;
+		border-bottom: 1px solid #f1f1f1;
+		@media (max-width: 767px) {
+			padding-bottom: 20px;
+		}
+		.w-h-action {
+			min-width: 100px;
+		}
+		.home-logo {
+			background-color: $white;
+			height: 90px;
+			width: 100%;
+			padding-left: 100px;
+
+			@media (max-width: 767px) {
+				padding-left: 40px;
+			}
+
+			img {
+				height: 60px;
+			}
+		}
+
+		.home-menu {
+			width: 100%;
+			padding-right: 100px;
+
+			@media (max-width: 767px) {
+				padding-right: 0px;
+			}
+
+			@media (max-width: 575px) {
+				height: 50px;
+			}
+
+			ul {
+				height: 90px;
+
+				@media (max-width: 575px) {
+					height: 50px;
+				}
+			}
+		}
+	}
+
+	.home-banner {
+		padding: 200px 0px;
+		background: var(--primary);
+		background: -moz-linear-gradient(0deg, var(--primary) 0%, rgba(255, 255, 255, 1) 100%);
+		background: -webkit-linear-gradient(0deg, var(--primary) 0%, rgba(255, 255, 255, 1) 100%);
+		background: linear-gradient(0deg, var(--primary) 0%, rgba(255, 255, 255, 1) 100%);
+		filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#3177f6", endColorstr="#ffffff", GradientType=1);
+		background-position: left;
+		background-repeat: no-repeat;
+		overflow: hidden;
+
+		@media (max-width: 767px) {
+			padding: 50px 0px;
+		}
+
+		h1 {
+			color: var(--black);
+
+			@media (max-width: 767px) {
+				font-size: 35px !important;
+			}
+		}
+
+		p {
+			color: var(--white);
+			font-size: 18px;
+		}
+	}
+
+	.home-footer {
+		padding: 50px 0px;
+		background-color: var(--primary);
+	}
+}
+
+.arabic {
+	direction: rtl;
+	.home-header {
+		.home-logo {
+			padding-left: inherit;
+			padding-right: 100px;
+			@media (max-width: 767px) {
+				padding-right: 0px;
+			}
+		}
+		.home-menu {
+			padding-right: inherit;
+			padding-left: 100px;
+			@media (max-width: 767px) {
+				padding-left: 0px;
+			}
+		}
+	}
+}
