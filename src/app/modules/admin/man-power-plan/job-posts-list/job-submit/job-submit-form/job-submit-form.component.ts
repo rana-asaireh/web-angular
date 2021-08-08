@@ -746,7 +746,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	countryInfo!: { countryList: CountriesList; term: string };
 	jobTemplatesList: any;
 	jobExpiryDateSchema: InputBase | undefined;
-
 	hiringManagersOptions: any[] = [];
 
 	constructor(
@@ -1162,10 +1161,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			// add HiringManagers controls from the new selected ogr structure
 			this.orgStructureLevelHiringManagersSchemas = [];
 			const formGroup = {};
+			// prepare selected hiring managers
 			this.formInitialValue?.hiringManagersItem?.forEach((hiringManagerItem: any) => {
 				hiringManagerItem?.admins?.forEach((admin: any, index: number) => {
 					this.hiringManagersOptions.push({
-						id: 100 + index,
+						id: this.hiringManagersList?.docs.length || 0 + index,
 						key: admin._id,
 						value: admin.full_name,
 					});
@@ -1303,30 +1303,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		levelApprovers?.disable();
 		levelHiringManagers?.reset();
 		levelHiringManagers?.disable();
-	}
-
-	filterApproverOptions(unit: Unit, level: Level): void {
-		const approverSchema = this.orgStructureLevelApproverSchemas.find(approverSchemaItem => {
-			return (
-				approverSchemaItem.key ===
-				this.jobPostSubmitService.getLevelControlName('orgStructureLevelApprovers', level)
-			);
-		});
-		if (approverSchema && this.adminList?.docs) {
-			approverSchema.options?.splice(0, approverSchema.options.length);
-			this.adminList?.docs.forEach((admin, index) => {
-				const approver = unit.approvers?.find(approv => {
-					return approv._id === admin._id;
-				});
-				if (approver) {
-					approverSchema.options?.push({
-						id: index,
-						key: admin._id,
-						value: this.fullNamePipe.transform(admin as any),
-					});
-				}
-			});
-		}
 	}
 
 	filterHiringMgrOptions(unit: Unit, level: Level): void {

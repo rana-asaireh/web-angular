@@ -45,6 +45,6 @@ export class UsersService {
 		params.forEach(param => {
 			httpParams = httpParams.append(param.name, param.value);
 		});
-		return this.http.get(`${apiPaths.admin.users.find}?role_key=${role}`, { params: httpParams });
+		return this.http.get(`${apiPaths.admin.users.find}?&role_key=${role}`, { params: httpParams });
 	}
 }
