@@ -507,3 +507,79 @@
 		<!--================ FOOTER =================-->
 	</div>
 </div>
+<div class="general" *ngIf="general">
+	<div class="top-bar w-100"></div>
+	<div class="home-header light-shadow d-sm-flex align-items-center">
+		<div class="home-logo d-flex align-items-center justify-content-center justify-content-md-start">
+			<hyr-logo></hyr-logo>
+		</div>
+		<div class="home-menu">
+			<ul class="d-flex justify-content-center justify-content-md-end align-items-center">
+				<li>
+					<a [routerLink]="['/auth']" class="btn btn-outline-primary fs-14 w-h-action">{{
+						'login.login' | translate
+					}}</a>
+					<span class="text-white opacity-2">|</span>
+				</li>
+				<li>
+					<a
+						[routerLink]="['/auth/jobseeker/signup']"
+						class="fs-14 btn text-capitalize btn-primary px-3 w-h-action"
+						>{{ 'login.sign_up' | translate }}</a
+					>
+				</li>
+			</ul>
+		</div>
+	</div>
+
+	<div class="home-banner">
+		<div class="container">
+			<div class="row">
+				<div class="col-md-12 flex-column text-center text-center">
+					<h3 class="fs-24 text-dark">{{ 'home_page.create_the_future_you_want' | translate }}</h3>
+					<h1 class="font-weight-bold fs-65 text-dark">{{ 'home_page.do_what_you_love' | translate }}</h1>
+					<p class="text-dark">
+						{{ 'home_page.home_page_message_1' | translate }}
+					</p>
+					<hyr-button
+						type="button"
+						classes="btn-primary px-3"
+						label="home_page.explore_jobs"
+						(clicked)="redirectToAllJobs()"
+					></hyr-button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="section-padding-bottom section-padding-top">
+		<div class="container">
+			<div class="row">
+				<div class="col-md-12 text-center">
+					<h2 class="fs-32 mb-4 font-weight-bold">{{ 'home_page.job_openings' | translate }}</h2>
+				</div>
+				<div class="col-md-12 col-lg-6 mb-3" *ngFor="let jobPost of jobPosts.docs">
+					<hyr-job-post-small-card [jobPost]="jobPost"></hyr-job-post-small-card>
+				</div>
+				<div class="col-md-12 text-center mt-5">
+					<hyr-button
+						type="button"
+						classes="btn-link"
+						label="home_page.view_all"
+						(clicked)="redirectToAllJobs()"
+					></hyr-button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="home-footer">
+		<div class="container">
+			<div class="row">
+				<div class="col-md-12 text-center">
+					<div class="fs-16 text-white">{{ 'home_page.copyright' | translate }}</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
