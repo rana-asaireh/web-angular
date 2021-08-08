@@ -1,12 +1,17 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { JobPosts } from '@shared/models/job-post.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobSeekerJobsService } from '../../job-seeker/jobs/job-seeker-jobs.service';
 
 @Component({
 	selector: 'hyr-landing-page-wrapper',
 	templateUrl: './landing-page-wrapper.component.html',
-	styleUrls: ['./landing-page-wrapper.component.scss'],
+	styleUrls: [
+		'./landing-page-wrapper.component.scss',
+		'./samsung-landing-page-styles.scss',
+		'./coolinc-landing-page-styles.scss',
+	],
 })
 export class LandingPageWrapperComponent implements OnInit {
 	jobPosts: JobPosts = {
@@ -15,11 +20,24 @@ export class LandingPageWrapperComponent implements OnInit {
 		totalPages: 0,
 		limit: 0,
 	};
+	samsung = false;
+	coolinc = false;
 
-	constructor(private router: Router, private jobSeekerJobsService: JobSeekerJobsService) {}
+	constructor(
+		private router: Router,
+		private jobSeekerJobsService: JobSeekerJobsService,
+		public currentUserService: CurrentUserService,
+	) {}
 
 	ngOnInit(): void {
 		this.getJobsList(4);
+		// TODO: until we implement home page in db
+		this.samsung =
+			location.hostname.includes('samsung') ||
+			location.hostname.includes('staging') ||
+			location.hostname.includes('localhost');
+		// for testing, cool inc is the default
+		this.coolinc = location.hostname.includes('coolinc');
 	}
 
 	redirectToAllJobs(): void {

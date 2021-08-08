@@ -9,8 +9,10 @@
 			></hyr-button>
 			<hyr-logo></hyr-logo>
 		</div>
-
-		<hyr-user-card *ngIf="isAuthenticated"></hyr-user-card>
+		<div class="d-flex">
+			<hyr-language-selector class="mx-2 d-flex align-items-center"></hyr-language-selector>
+			<hyr-user-card *ngIf="isAuthenticated"></hyr-user-card>
+		</div>
 	</div>
 	<div
 		[ngbCollapse]="isNavbarCollapsed"

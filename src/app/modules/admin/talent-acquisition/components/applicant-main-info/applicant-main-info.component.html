@@ -19,7 +19,7 @@
 		<span class="fs-13">{{ currentCompany.job }}</span>
 		<span class="fs-13">{{ currentCompany.company }}</span>
 		<span class="fs-13">
-			{{ jobSeekerData.current_city_of_residence?.job_post }}
+			<span>{{ jobSeekerData.current_city_of_residence?.job_post }}</span>
 			<span *ngIf="jobSeekerData.current_country_of_residence?.job_post">,</span>
 			{{ jobSeekerData.current_country_of_residence?.job_post }}
 		</span>

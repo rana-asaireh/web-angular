@@ -1,3 +1,5 @@
+import { DropdownListItem } from './dropdown-list-item.model';
+
 export interface Level {
 	_id: string;
 	units: string[];
@@ -16,43 +18,13 @@ export interface SalaryScaleUnit {
 	__v: number;
 }
 
-export interface Country {
-	_id: string;
-	job_post_enabled: boolean;
-	job_seeker_enabled: boolean;
-	job_seeker: string;
-	job_post: string;
-	__v: number;
-	createdAt: Date;
-	updatedAt: Date;
-}
-
-export interface City {
-	_id: string;
-	job_post_enabled: boolean;
-	job_seeker_enabled: boolean;
-	job_seeker: string;
-	job_post: string;
+export interface City extends DropdownListItem {
 	country: string;
-	__v: number;
-	createdAt: Date;
-	updatedAt: Date;
 }
 
 export interface OrganizationStructure {
 	_id: string;
 	name: string;
-}
-
-export interface CandidateNationality {
-	_id: string;
-	job_post_enabled: boolean;
-	job_seeker_enabled: boolean;
-	job_seeker: string;
-	job_post: string;
-	__v: number;
-	createdAt: Date;
-	updatedAt: Date;
 }
 
 export interface Details {
@@ -86,10 +58,10 @@ export interface BenefitItem {
 	_id: string;
 	deleted: boolean;
 	salary_scale_units: SalaryScaleUnit[];
-	country: Country;
+	country: DropdownListItem;
 	city: City;
 	organization_structure: OrganizationStructure;
-	candidate_nationalities: CandidateNationality[];
+	candidate_nationalities: DropdownListItem[];
 	benefits: Benefit[];
 	created_by: CreatedBy;
 }

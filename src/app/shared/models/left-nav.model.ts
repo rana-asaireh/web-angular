@@ -5,6 +5,7 @@ export interface LeftNavChild {
 	expanded?: boolean;
 	active?: boolean;
 	hasPermission?: boolean;
+	isDictionaryCategory?: boolean;
 }
 
 export interface LeftNavItem {

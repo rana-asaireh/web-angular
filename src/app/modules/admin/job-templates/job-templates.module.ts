@@ -7,9 +7,10 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { SharedModule } from '@shared/shared.module';
 import { JobTemplatesSubmitComponent } from './job-templates-submit/job-templates-submit.component';
 import { JobTemplatesFormComponent } from './job-templates-submit/job-templates-form/job-templates-form.component';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
 @NgModule({
 	declarations: [JobTemplatesListComponent, JobTemplatesSubmitComponent, JobTemplatesFormComponent],
-	imports: [CommonModule, JobTemplatesRoutingModule, SharedModule, CommonModule, ReactiveFormsModule],
+	imports: [CommonModule, JobTemplatesRoutingModule, SharedModule, CommonModule, ReactiveFormsModule, NgbModule],
 })
 export class JobTemplatesModule {}

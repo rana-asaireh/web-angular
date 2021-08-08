@@ -154,19 +154,17 @@ export class TalentAcquisitionService {
 	}
 
 	// fill options list of drop down
-	// we need to return it as promise to wait the the drop schema before init values
-	fillDropDownOption(listArray: any): Promise<any> {
+	fillDropDownOption(listArray: any): any {
 		this.optionsList = [];
-		return new Promise(resolve => {
-			listArray.map((item: any, index: number) => {
-				this.optionsList.push({
-					id: index,
-					key: item._id,
-					value: item.job_seeker || item.name,
-				});
-				resolve(this.optionsList);
+		listArray.map((item: any, index: number) => {
+			this.optionsList.push({
+				id: index,
+				key: item._id,
+				value: item.job_seeker || item.name,
 			});
 		});
+
+		return this.optionsList;
 	}
 
 	getJobseekersInFolder(id: string = '', options: any = {}): Observable<FolderJobseekers> {
@@ -444,7 +442,7 @@ export class TalentAcquisitionService {
 	 */
 	acceptApplicant(applicant: string, reason: string): Observable<any> {
 		return this.http
-			.put(apiPaths.admin.talentAcquisition.acceptApplicant.replace('{id}', applicant), { reason })
+			.put(apiPaths.admin.talentAcquisition.acceptApplicant.replace('{id}', applicant), reason && { reason })
 			.pipe(
 				map((data: any) => {
 					return data;

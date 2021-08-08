@@ -34,6 +34,7 @@ export class PublishedPostItemComponent implements OnInit {
 	expiryDate!: Datepicker;
 	public nominationSectionCollapsed = true;
 	numberOfDaysOpen = 0;
+	agenciesString = '';
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -60,6 +61,7 @@ export class PublishedPostItemComponent implements OnInit {
 	init(): void {
 		this.getStatus();
 		this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(this.status);
+		this.agenciesString = this.getAgenciesString(this.jobPost);
 	}
 
 	getStatus(): void {
@@ -88,14 +90,18 @@ export class PublishedPostItemComponent implements OnInit {
 	shareToAgency(): void {
 		this.shareToAgencyModalReference = this.modalService.open(ShareToAgencyModalComponent, { centered: true });
 
-		this.shareToAgencyModalReference.result.then((data: any) => {
-			this.agencyService.shareJobToAgency(this.id, data.agencies).subscribe(() => {
-				this.toastService.show(this.translate.instant('agency.job_shared_successfully'), {
-					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
+		this.shareToAgencyModalReference.result.then(
+			(data: any) => {
+				this.agencyService.shareJobToAgency(this.id, data.agencies).subscribe(() => {
+					this.toastService.show(this.translate.instant('agency.job_shared_successfully'), {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+					this.reloadJobPost.emit();
 				});
-			});
-		});
+			},
+			() => {},
+		);
 	}
 
 	makeModalFullWidth(): void {
@@ -196,5 +202,13 @@ export class PublishedPostItemComponent implements OnInit {
 		});
 		this.expiryDateForm = new FormGroup({});
 		this.expiryDateForm.addControl('expiryDate', this.inputsGenerator.generateFormControl(this.expiryDate));
+	}
+
+	getAgenciesString(jobPost: JobPost): string {
+		const arr: string[] = [];
+		jobPost.shared_with?.forEach(agency => {
+			arr.push(agency.agency.name);
+		});
+		return arr.join(', ');
 	}
 }

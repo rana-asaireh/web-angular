@@ -6,6 +6,10 @@
 		width: 96px;
 	}
 
+	li {
+		margin-bottom: 15px;
+	}
+
 	.nav-link {
 		&.active {
 			.material-icons {
@@ -108,5 +112,14 @@
 	}
 	100% {
 		-webkit-transform: translateX(-100%);
+	}
+}
+
+:host-context([dir='rtl']) {
+	.left-nav {
+		.sub-nav {
+			left: 0;
+			right: 96px;
+		}
 	}
 }

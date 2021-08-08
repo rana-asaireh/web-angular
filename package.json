@@ -4,8 +4,8 @@
 	"scripts": {
 		"ng": "ng",
 		"start": "ng serve",
-		"build": "ng build --prod && node src/prepare-sync-dictionary.script.js",
-		"buildProd": "ng build --configuration=production --prod --aot=true --output-path=dist && node src/prepare-sync-dictionary.script.js",
+		"build": "ng build --prod && node src/prepare-sync-dictionary.script.js && rtlcss -d dist/hyrdd",
+		"buildProd": "ng build --configuration=production --prod --aot=true --output-path=dist && node src/prepare-sync-dictionary.script.js && rtlcss -d dist/hyrdd",
 		"test": "ng test",
 		"lint": "ng lint",
 		"lint:files": "ng lint --files",

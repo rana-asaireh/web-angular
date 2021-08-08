@@ -39,7 +39,6 @@ export class SharedApplicationItemComponent implements OnInit {
 	evaluationResults: EvaluationResult[] = [];
 	shared: any[] = [];
 	currentLang = '';
-	adminWhoShared = '';
 	actionSubmitted = false;
 
 	constructor(
@@ -114,9 +113,11 @@ export class SharedApplicationItemComponent implements OnInit {
 		if (accept) {
 			this.modalConfigInput.labels.modalTitle = 'talent_acquisition.accept_profile';
 			this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.comment';
+			this.modalConfigInput.validation.required = false;
 		} else {
 			this.modalConfigInput.labels.modalTitle = 'talent_acquisition.reject_profile';
 			this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.reason_for_rejection';
+			this.modalConfigInput.validation.required = true;
 		}
 		const modalReference = this.modalService.open(this.reasonModal);
 		modalReference.result.then(

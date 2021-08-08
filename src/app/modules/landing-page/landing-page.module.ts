@@ -7,6 +7,6 @@ import { JobPostSmallCardComponent } from './landing-page-wrapper/job-post-small
 
 @NgModule({
 	declarations: [LandingPageWrapperComponent, JobPostSmallCardComponent],
-	imports: [CommonModule, LandingPageRoutingModule, SharedModule],
+	imports: [CommonModule, LandingPageRoutingModule, SharedModule, SharedModule],
 })
 export class LandingPageModule {}
