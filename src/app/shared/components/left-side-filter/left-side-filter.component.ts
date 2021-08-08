@@ -29,7 +29,6 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() dropdownUpdated = new EventEmitter<any>();
 	@Output() dropDownSearch = new EventEmitter<any>();
-	@Output() subSectionSearchChanged = new EventEmitter<any>();
 	@Output() checkBoxUpdated = new EventEmitter<any>();
 	@Output() searchUpdated = new EventEmitter<any>();
 	@Output() filterChanged = new EventEmitter<any>();
@@ -133,11 +132,6 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 
 	emitDropDownSearch(event: any): void {
 		this.dropDownSearch.emit(event);
-	}
-
-	emitSubSectionSearchChanged(event: any): void {
-		event.event.key = event.key;
-		this.subSectionSearchChanged.emit(event.event);
 	}
 
 	checkBoxChanged(event: any): void {
