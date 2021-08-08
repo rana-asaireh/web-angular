@@ -396,3 +396,8 @@ export const MEETING_LINK_TYPES = {
 	GOOGLE_MEET: 'Google Meet',
 	OTHER: 'Other',
 };
+
+export const WEBSITE_TITLES = {
+	SAMSUNG: 'Samsung Engineering',
+	COOLINC: 'COOL INC',
+};
