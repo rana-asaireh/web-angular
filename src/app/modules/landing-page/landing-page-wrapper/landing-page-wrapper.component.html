@@ -1,7 +1,7 @@
 <div class="home samsung" *ngIf="samsung">
 	<div class="home-header light-shadow d-sm-flex align-items-center">
 		<div class="home-logo d-flex align-items-center justify-content-center justify-content-md-start">
-			<img src="assets/images/home-page/samsung/samsung/samsung-logo.png" alt="" />
+			<img src="assets/images/home-page/samsung/samsung-logo.png" alt="" />
 		</div>
 		<div class="home-menu">
 			<ul class="d-flex justify-content-center justify-content-md-end align-items-center">
@@ -223,7 +223,7 @@
 		</div>
 	</div>
 </div>
-<div class="cool-inc" *ngIf="coolinc">
+<div class="cool-inc" *ngIf="!samsung">
 	<div [ngClass]="{ arabic: currentUserService.getCurrentLanguage() === 'ar' }">
 		<!--================ HEADER =================-->
 		<header class="home-header d-flex align-items-center align-items-center">
