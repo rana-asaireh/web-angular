@@ -104,6 +104,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		config: {
 			inputClasses: 'mb-3',
 			labelSize: 'fs-15',
+			isSearchable: true,
 		},
 	});
 	approvers: InputBase<string> = new Dropdown({
@@ -1073,7 +1074,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.orgStructureList.find(orgStructure => {
 				return orgStructure._id === event.id;
 			}) || null;
-		this.addLevelsFormGroup();
+		if (this.selectedOrgStructure) {
+			this.addLevelsFormGroup();
+		} else {
+			this.form.removeControl('orgStructureLevels');
+			this.orgStructureLevelSchemas = [];
+		}
+
 		if (this.jobPostSubmitService.canEditApprovers) {
 			this.addLevelApproversFormGroup();
 		}
