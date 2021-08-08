@@ -1,10 +1,11 @@
 import { Injectable, Injector } from '@angular/core';
 import { Router } from '@angular/router';
 import { BehaviorSubject } from 'rxjs';
-import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants';
+import { ADMIN_ROLES, FIXED_ROLES, WEBSITE_FAV_ICONS, WEBSITE_TITLES } from '@shared/constants';
 import { UserData } from '../../models/user.model';
 import { LocalStorageService } from '../local-storage/local-storage.service';
 import { TranslateService } from '@ngx-translate/core';
+import { Title } from '@angular/platform-browser';
 
 @Injectable({
 	providedIn: 'root',
@@ -19,7 +20,12 @@ export class CurrentUserService {
 	currentLanguage$ = this.currentLanguage.asObservable();
 	headObserver: MutationObserver | null = null;
 
-	constructor(private localStorageService: LocalStorageService, private router: Router, private injector: Injector) {}
+	constructor(
+		private localStorageService: LocalStorageService,
+		private router: Router,
+		private injector: Injector,
+		private titleService: Title,
+	) {}
 
 	isCurrentUserLoggedIn(): boolean {
 		return !!this.getUserData();
@@ -35,6 +41,17 @@ export class CurrentUserService {
 			this.addRTL();
 		} else {
 			this.removeRTL();
+		}
+	}
+
+	setTitleAndIcon(): void {
+		// TODO: load titles and fav icons from BE
+		if (location.hostname.includes('samsung') || true) {
+			this.titleService.setTitle(WEBSITE_TITLES.SAMSUNG);
+			(document.querySelector('#appIcon') as HTMLLinkElement).href = WEBSITE_FAV_ICONS.SAMSUNG;
+		} else if (location.hostname.includes('coolinc')) {
+			this.titleService.setTitle(WEBSITE_TITLES.COOLINC);
+			(document.querySelector('#appIcon') as HTMLLinkElement).href = WEBSITE_FAV_ICONS.SAMSUNG;
 		}
 	}
 
