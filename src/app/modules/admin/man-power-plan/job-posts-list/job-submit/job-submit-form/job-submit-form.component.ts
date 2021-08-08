@@ -882,13 +882,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.onOrgStructureChange({ id: template.org_structure });
 				const orgStructureLevels = this.selectedOrgStructure?.levels.reduce((acc: any, current, index) => {
 					const key = this.jobPostSubmitService.getLevelControlName('orgStructureLevels', current);
-					acc[key] = template.org_structure_units[index];
+					acc[key] = template.org_structure_units ? template.org_structure_units[index] : undefined;
 					return acc;
 				}, {});
 				const salaryScaleLevels = (this.salaryScaleLevels as SalaryScaleLevel[])?.reduce(
 					(acc: any, current) => {
 						const key = this.jobPostSubmitService.getLevelControlName('salaryScaleLevels', current);
-						const salaryScaleUnit = template.salary_scale_units.find((unit: Unit) => {
+						const salaryScaleUnit = template.salary_scale_units?.find((unit: Unit) => {
 							return unit.level === current._id;
 						});
 						if (salaryScaleUnit) {
