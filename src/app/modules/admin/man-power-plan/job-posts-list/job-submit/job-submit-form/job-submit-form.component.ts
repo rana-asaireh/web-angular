@@ -1171,11 +1171,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			// prepare selected hiring managers
 			this.formInitialValue?.hiringManagersItem?.forEach((hiringManagerItem: any) => {
 				hiringManagerItem?.admins?.forEach((admin: any, index: number) => {
-					this.hiringManagersOptions.push({
-						id: this.hiringManagersList?.docs.length || 0 + index,
-						key: admin._id,
-						value: admin.full_name,
-					});
+					const exist = this.hiringManagersList?.docs.find(hiringManager => hiringManager._id === admin._id);
+					if (!exist) {
+						this.hiringManagersOptions.push({
+							id: this.hiringManagersList?.docs.length || 0 + index,
+							key: admin._id,
+							value: admin.full_name,
+						});
+					}
 				});
 			});
 			this.selectedOrgStructure.levels.forEach(level => {
