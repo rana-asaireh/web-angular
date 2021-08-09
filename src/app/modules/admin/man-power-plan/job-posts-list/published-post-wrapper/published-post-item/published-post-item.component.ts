@@ -89,6 +89,7 @@ export class PublishedPostItemComponent implements OnInit {
 
 	shareToAgency(): void {
 		this.shareToAgencyModalReference = this.modalService.open(ShareToAgencyModalComponent, { centered: true });
+		this.shareToAgencyModalReference.componentInstance.jobPostId = this.jobPost._id;
 
 		this.shareToAgencyModalReference.result.then(
 			(data: any) => {

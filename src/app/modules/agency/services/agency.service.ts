@@ -16,8 +16,8 @@ export class AgencyService {
 
 	constructor(private http: HttpClient) {}
 
-	getAgenciesList(page: number = 1, filters: string = '', status: string = ''): Observable<any> {
-		return this.http.get(`${apiPaths.agency.getAll}?page=${page}&${filters}&status=${status}&sort=_id:-1`).pipe(
+	getAgenciesList(page: number = 1, filters: string = '', job_post: string = '', status: string = ''): Observable<any> {
+		return this.http.get(`${apiPaths.agency.getAll}?page=${page}&${filters}&status=${status}&sort=_id:-1&job_post=${job_post}`).pipe(
 			map((data: any) => {
 				return data;
 			}),
