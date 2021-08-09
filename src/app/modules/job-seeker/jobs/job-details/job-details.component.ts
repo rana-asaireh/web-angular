@@ -29,7 +29,7 @@ export class JobDetailsComponent implements OnInit {
 	apiPaths = apiPaths;
 	type = '';
 	iconUrl = '';
-    currency = '';
+	currency = '';
 
 	ngOnInit(): void {
 		this.route.paramMap.subscribe((params: ParamMap) => {
@@ -37,8 +37,8 @@ export class JobDetailsComponent implements OnInit {
 			this.getJobDetails(this.jobId);
 		});
 		this.websiteSettings.getWebsiteSettings().subscribe((result: WebsiteSettings) => {
-            this.currency = result.default_currency;
-        });
+			this.currency = result.default_currency;
+		});
 	}
 
 	getJobDetails(id: null | string): any {
@@ -109,5 +109,19 @@ export class JobDetailsComponent implements OnInit {
 		const modal = this.modalService.open(SocialButtonsComponent);
 		modal.componentInstance.url = window.location.href;
 		modal.result.then(() => {}).catch(() => {});
+	}
+
+	checkFieldIfExists(item: any): boolean {
+		// check for null, empty and undefined
+		if (typeof item.value === 'undefined' || item.value === null || item.value === '') {
+			return false;
+		}
+
+		// check for hidden field
+		if (this.jobDetails?.hidden_fields && this.jobDetails.hidden_fields[item.label]) {
+			return false;
+		}
+
+		return true;
 	}
 }

@@ -17,6 +17,7 @@ export interface Approver {
 	approver: string;
 	reason?: string;
 	shared_at: Date;
+	order: number;
 }
 
 export interface ApproversData extends WithFullName {
@@ -27,6 +28,7 @@ export interface ApproversData extends WithFullName {
 	approved?: number;
 	reason?: string;
 	shared_at: Date;
+	order: number;
 }
 export interface OfferLetter {
 	_id: string;

@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { apiPaths } from '@shared/api-paths';
+import { InputBase } from '@shared/components/form-inputs/input-base';
 import { JobPost, JobPostGETModel } from '@shared/models/job-post.model';
 import { Level } from '@shared/models/org-structure';
 import { Unit } from '@shared/models/org-structure';
@@ -90,6 +91,11 @@ export class JobPostSubmitService {
 					approvers: levelsApprovers?.length ? levelsApprovers : undefined,
 					hiring_managers: hiringManagers?.length ? hiringManagers : undefined,
 				},
+				hidden_fields: {
+					gender: formData.isGenderVisible ? formData.isGenderVisible : false,
+					monthly_salary_range: formData.isMonthlySalaryVisible ? formData.isMonthlySalaryVisible : false,
+					marital_status: formData.isMaritalStatusVisible ? formData.isMaritalStatusVisible : false,
+				},
 			};
 		}
 		return {
@@ -118,8 +124,12 @@ export class JobPostSubmitService {
 				expiry_date: yearMonthDay(formData.jobExpiryDate),
 				years_of_experience_from: formData.yearsOfExperienceFrom,
 				years_of_experience_to: formData.yearsOfExperienceTo,
-				expected_monthly_salary_from: formData.expectedMonthlySalaryFrom,
-				expected_monthly_salary_to: formData.expectedMonthlySalaryTo,
+				expected_monthly_salary_from: formData.expectedMonthlySalaryFrom
+					? formData.expectedMonthlySalaryFrom
+					: undefined,
+				expected_monthly_salary_to: formData.expectedMonthlySalaryTo
+					? formData.expectedMonthlySalaryTo
+					: undefined,
 				internal_hiring: !!formData.internalHiring,
 				job_description: formData.jobDescription,
 				job_requirements: formData.jobRequirements,
@@ -128,6 +138,11 @@ export class JobPostSubmitService {
 				salary_scale_units: formData.salaryScaleLevels
 					? Object.values(formData.salaryScaleLevels).filter(levelUnit => levelUnit)
 					: [],
+			},
+			hidden_fields: {
+				gender: formData.isGenderVisible ? formData.isGenderVisible : false,
+				monthly_salary_range: formData.isMonthlySalaryVisible ? formData.isMonthlySalaryVisible : false,
+				marital_status: formData.isMaritalStatusVisible ? formData.isMaritalStatusVisible : false,
 			},
 			preferable: {
 				skills: formData.skills,
@@ -304,8 +319,16 @@ export class JobPostSubmitService {
 			}),
 			// visible_to_jobseeker
 			visibleToJobseeker: jobPost.visible_to_jobseeker,
+			hiddenFields: jobPost.hidden_fields,
 		};
 
 		return jobPostFormModel;
+	}
+
+	validateFromToFields(toKey: string, toMinValue: number, schemas: InputBase[]): void {
+		const toField = schemas.find(schema => schema.key === toKey);
+		if (toField && toField.validation) {
+			toField.validation.min = toMinValue;
+		}
 	}
 }

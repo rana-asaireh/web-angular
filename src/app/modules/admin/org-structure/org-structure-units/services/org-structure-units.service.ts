@@ -22,6 +22,26 @@ export class OrgStructureUnitsService {
 		);
 	}
 
+	getDirectLevelUnits(id: string, filter: {}): Observable<any> {
+		return this.http
+			.get(`${apiPaths.admin.orgStructure.directLevelUnits.replace('{id}', id)}`, { params: filter })
+			.pipe(
+				map((response: any) => {
+					return response;
+				}),
+			);
+	}
+
+	getDirectUnitChildren(id: string, filter: {}): Observable<any> {
+		return this.http
+			.get(`${apiPaths.admin.orgStructure.directUnitChildren.replace('{id}', id)}`, { params: filter })
+			.pipe(
+				map((response: any) => {
+					return response;
+				}),
+			);
+	}
+
 	getParentLevelUnits(levelId: string | null): Observable<any> {
 		return this.http
 			.get(`${apiPaths.admin.orgStructure.parentLevelUnits.replace('{level_id}', levelId || '')}`)

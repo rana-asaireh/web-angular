@@ -32,6 +32,8 @@ export class FoldersDetailsComponent extends CandidateSearchComponent implements
 			this.folderName = data.name || '';
 		});
 		this.customParams.folder = this.folderId;
+		// send the request with empty filters initially
+		this.searchForCandidate();
 	}
 
 	reset(): void {

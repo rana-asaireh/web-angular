@@ -48,6 +48,17 @@ export class CompleteRegistrationFormService {
 						name: section.label,
 						fields: { [section.label]: formGroup.value[section.label] },
 					};
+				} else if (section.label === 'cvs') {
+					return {
+						name: section.label,
+						fields: {
+							cvs: [
+								{
+									...formGroup.value.cvs,
+								},
+							],
+						},
+					};
 				} else if (section.label === 'education_information' || section.label === 'work_experiences') {
 					if (section.label === 'education_information') {
 						return {

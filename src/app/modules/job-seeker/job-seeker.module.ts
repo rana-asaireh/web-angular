@@ -58,6 +58,7 @@ import { SocialMediaFormComponent } from './profile/profile-components/general-i
 import { TagsContentComponent } from './profile/profile-components/tags/tags-content/tags-content.component';
 import { WorkExperienceDateFormComponent } from './complete-registration-form/profile-forms-components/work-experiences-form/work-experience-date-form/work-experience-date-form.component';
 import { EmptyProfileSectionComponent } from './profile/profile-components/empty-profile-section/empty-profile-section.component';
+import { UploadCvFormComponent } from './complete-registration-form/profile-forms-components/upload-cv-form/upload-cv-form.component';
 
 const components = [
 	CompleteRegistrationFormComponent,
@@ -111,6 +112,7 @@ const components = [
 	TagsContentComponent,
 	WorkExperienceDateFormComponent,
 	EmptyProfileSectionComponent,
+	UploadCvFormComponent,
 ];
 @NgModule({
 	declarations: [components],

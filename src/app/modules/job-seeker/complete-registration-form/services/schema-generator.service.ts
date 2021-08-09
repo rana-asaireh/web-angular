@@ -29,10 +29,11 @@ export class SchemaGeneratorService {
 	sliderCheckbox = ['default'];
 	phoneFields = ['mobile_number'];
 
-	generateSchema(fieldLabel: string, required: boolean = true, moreInfo: any = ''): InputBase {
-		if (this.datePickerFields.includes(fieldLabel)) {
+	generateSchema(key: string, required: boolean = true, moreInfo: any = '', fieldLabel = ''): InputBase {
+		fieldLabel = fieldLabel ? fieldLabel : key;
+		if (this.datePickerFields.includes(key)) {
 			return new Datepicker({
-				key: fieldLabel,
+				key,
 				label: 'job_seeker.' + fieldLabel,
 				value: moreInfo ? moreInfo : '',
 				type: 'date',
@@ -41,9 +42,9 @@ export class SchemaGeneratorService {
 					max: moreInfo ? moreInfo : generateDateObject(new Date()),
 				},
 			});
-		} else if (this.dropdownFields.includes(fieldLabel)) {
+		} else if (this.dropdownFields.includes(key)) {
 			return new Dropdown({
-				key: fieldLabel,
+				key,
 				label: 'job_seeker.' + fieldLabel,
 				value: '',
 				type: 'dropdown',
@@ -54,18 +55,18 @@ export class SchemaGeneratorService {
 					isSearchable: true,
 				},
 			});
-		} else if (this.dropdownFields.includes(fieldLabel)) {
+		} else if (this.dropdownFields.includes(key)) {
 			return new Radio({
-				key: fieldLabel,
+				key,
 				label: 'job_seeker.' + fieldLabel,
 				value: '',
 				validation: {
 					required,
 				},
 			});
-		} else if (this.phoneFields.includes(fieldLabel)) {
+		} else if (this.phoneFields.includes(key)) {
 			return new PhoneInput({
-				key: fieldLabel,
+				key,
 				type: 'phone-input',
 				label: 'job_seeker.' + fieldLabel,
 				value: '',
@@ -73,18 +74,18 @@ export class SchemaGeneratorService {
 					required,
 				},
 			});
-		} else if (this.checkboxFields.includes(fieldLabel)) {
+		} else if (this.checkboxFields.includes(key)) {
 			return new Checkbox({
-				key: fieldLabel,
+				key,
 				value: false,
 				label: 'job_seeker.' + fieldLabel,
 				config: {
 					hideTopLabel: true,
 				},
 			});
-		} else if (this.sliderCheckbox.includes(fieldLabel)) {
+		} else if (this.sliderCheckbox.includes(key)) {
 			return new Checkbox({
-				key: fieldLabel,
+				key,
 				value: false,
 				label: 'job_seeker.' + fieldLabel,
 				config: {
@@ -94,9 +95,9 @@ export class SchemaGeneratorService {
 					classes: 'text-capitalize',
 				},
 			});
-		} else if (this.tagMenuFields.includes(fieldLabel)) {
+		} else if (this.tagMenuFields.includes(key)) {
 			return new Dropdown({
-				key: fieldLabel,
+				key,
 				label: 'job_seeker.' + fieldLabel,
 				value: '',
 				type: 'dropdown',
@@ -106,11 +107,12 @@ export class SchemaGeneratorService {
 				config: {
 					isTagMenu: true,
 					canClearAll: false,
+					customTagHint: 'others.press_enter_to_add',
 				},
 			});
 		} else {
 			return new TextBox({
-				key: fieldLabel,
+				key,
 				label: 'job_seeker.' + fieldLabel,
 				value: '',
 				type: fieldLabel === 'grade' ? 'number' : 'text',

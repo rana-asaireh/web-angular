@@ -23,6 +23,15 @@
 				<div [ngSwitch]="section.label">
 					<h6>{{ 'job_seeker.' + section.label | translate }}</h6>
 
+					<div *ngSwitchCase="'cvs'">
+						<hyr-upload-cv-form
+							[fields]="section.fields"
+							[formGroup]="formGroup"
+							[sectionFormData]="sectionFormData && sectionFormData[section.label]"
+						>
+						</hyr-upload-cv-form>
+					</div>
+
 					<div *ngSwitchCase="'personal_information'">
 						<hyr-personal-information-form
 							[fields]="section.fields"
