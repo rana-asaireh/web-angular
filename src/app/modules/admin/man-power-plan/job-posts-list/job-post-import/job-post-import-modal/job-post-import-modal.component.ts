@@ -104,7 +104,7 @@ export class JobPostImportModalComponent implements OnInit {
 									title: rowItem.job_title,
 									org_structure: rowItem.org_structure,
 									org_structure_units: rowItem.org_structure_units,
-									recruiters: rowItem.recruiters.split(','),
+									recruiters: rowItem.recruiters.split(',').map((recruiter: string) => recruiter.trim()),
 									approvers: rowItem.approvers
 										?.split(',')
 										?.reduce((arr: any[], approverObject: string) => {
@@ -173,6 +173,7 @@ export class JobPostImportModalComponent implements OnInit {
 										.split(',')
 										?.map((language: string) => language.trim()),
 									visa_status: rowItem.preferable_visa_status,
+									gender: rowItem.preferable_gender.trim(),
 									nationalities: rowItem.preferable_nationalities
 										.split(',')
 										?.map((country: string) => country.trim()),
