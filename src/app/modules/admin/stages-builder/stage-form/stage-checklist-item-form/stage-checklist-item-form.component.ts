@@ -13,6 +13,7 @@ import { CountriesList } from '@shared/models/countries-and-cities.model';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { CountriesAndCitiesService } from '../../../dropdown-values/countries-and-cities/countries-and-cities.service';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-stage-checklist-item-form',
@@ -357,6 +358,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 				document: !!formValue.document,
 				two_way_upload: !!formValue.two_way_upload,
 				incharge: this.getInCharge(formValue),
+				input_definition: this.itemObject?.input_definition,
 				selectedProjectLocations: this.selectedProjectLocations,
 				exclude_project_locations: !!formValue.exclude_project_locations,
 				exclude_candidate_nationalities: !!formValue.exclude_candidate_nationalities,
@@ -433,5 +435,11 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			(obj: { key: string; value: string }, index: number, arrayItSelf: any[]) =>
 				arrayItSelf.findIndex((item: { key: string; value: string }) => item.key === obj.key) === index,
 		);
+	}
+
+	setInputSchema(event: { action: string; value: DynamicInput }): void {
+		if (this.itemObject) {
+			this.itemObject.input_definition = event.value;
+		}
 	}
 }

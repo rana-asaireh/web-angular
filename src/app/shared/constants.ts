@@ -405,4 +405,16 @@ export const INPUT_BUILDER_TYPES = {
 	FREE_TEXT: { key: 'free_text', value: 'Free Text' },
 	MULTIPLE_CHOICES: { key: 'multiple_choices', value: 'Multiple Choices' },
 	SINGLE_CHOICES: { key: 'single_choices', value: 'Single Choices' },
+	DROPDOWN_VALUES: {
+		key: 'dropdown_values',
+		value: 'Dropdown Values',
+	},
+	DROPDOWN_LIST: {
+		key: 'dropdown_list',
+		value: 'Dropdown List',
+	},
+	UPLOAD: {
+		key: 'upload',
+		value: 'Upload',
+	},
 };

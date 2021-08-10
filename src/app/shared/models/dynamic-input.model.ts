@@ -8,6 +8,8 @@ export interface DynamicInput {
 	answer: string[];
 	with_comment: boolean;
 	comment: string;
+	multi_select?: boolean;
+	dropdown_values_key?: string;
 }
 
 export interface Validations {

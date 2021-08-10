@@ -20,8 +20,8 @@ export class InputBuilderFormComponent implements OnInit {
 	@Input() action = 'create';
 	@Input() showValidations = true;
 	@Input() inputData: DynamicInput | undefined;
-	formGroup: FormGroup = new FormGroup({});
 	@Output() formSubmitted = new EventEmitter<any>();
+	formGroup: FormGroup = new FormGroup({});
 	inputTypes: InputBase<string> = new Dropdown({
 		key: 'inputTypes',
 		label: 'settings.form_builder.input_type',
@@ -30,6 +30,9 @@ export class InputBuilderFormComponent implements OnInit {
 			{ id: 1, key: INPUT_BUILDER_TYPES.FREE_TEXT.key, value: INPUT_BUILDER_TYPES.FREE_TEXT.value },
 			{ id: 2, key: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES.key, value: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES.value },
 			{ id: 3, key: INPUT_BUILDER_TYPES.SINGLE_CHOICES.key, value: INPUT_BUILDER_TYPES.SINGLE_CHOICES.value },
+			{ id: 4, key: INPUT_BUILDER_TYPES.DROPDOWN_VALUES.key, value: INPUT_BUILDER_TYPES.DROPDOWN_VALUES.value },
+			{ id: 3, key: INPUT_BUILDER_TYPES.DROPDOWN_LIST.key, value: INPUT_BUILDER_TYPES.DROPDOWN_LIST.value },
+			{ id: 3, key: INPUT_BUILDER_TYPES.UPLOAD.key, value: INPUT_BUILDER_TYPES.UPLOAD.value },
 		],
 		validation: {
 			required: true,
