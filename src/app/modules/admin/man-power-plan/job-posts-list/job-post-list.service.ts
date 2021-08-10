@@ -302,12 +302,19 @@ export class JobPostListService {
 				}),
 			);
 	}
-    getBulkJobPostTemplate(): Observable<any> {
+
+	getBulkJobPostTemplate(): Observable<any> {
 		const headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded; charset=UTF-8');
 		return this.http.get(apiPaths.admin.jobPosting.getBulkJobPostsTemplate, { headers, responseType: 'blob' }).pipe(
 			map((data: any) => {
 				return data;
 			}),
 		);
+	}
+
+	uploadBulkJobPosts(cvs: any, statusOnImport = ''): Observable<any> {
+		return this.http.patch(apiPaths.admin.jobPosting.uploadBulkJobPosts, cvs, {
+			params: new HttpParams().append('status_on_import', statusOnImport),
+		});
 	}
 }
