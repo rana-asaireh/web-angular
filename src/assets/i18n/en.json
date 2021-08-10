@@ -1463,7 +1463,11 @@
 		"average_score": "Average Score",
 		"reason?": "Reason?",
 		"matching_score": "Matching Score",
-		"applied": "Applied"
+		"rank_application": "Rank Application",
+		"rank": "Rank",
+		"the_following_jobseekers_have_the_same_rank": "The following jobseekers have the same rank",
+		"are_you_sure_you_want_to_rank_application_with_same_value": "Are you sure you want to rank this application with the same value?",
+		"application_ranked_successfully": "Application ranked successfully"
 	},
 	"candidate_search": {
 		"all_candidates": "All candidates",

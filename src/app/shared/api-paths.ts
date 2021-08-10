@@ -258,6 +258,8 @@ export const apiPaths = {
 			getChecklistItems: `${environment.apiPath}/job-applications/{application_id}/checklist/{stage_id}`,
 			checklistItemApproval: `${environment.apiPath}/job-applications/{id}/accept-reject`,
 			suggestedCandidates: `${environment.apiPath}/job-post/{id}/suggested-candidates`,
+			rankUsed: `${environment.apiPath}/job-applications/{id}/rank/{rank}`,
+			rankApplication: `${environment.apiPath}/job-applications/{id}/rank/{rank}`,
 		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,

@@ -13,6 +13,7 @@ import { EvaluationResult } from '@shared/models/evaluation-results.model';
 import { Stage } from '@shared/models/stages.model';
 import { Folder, FolderJobseekers } from '@shared/models/folder.model';
 import { SuggestedCandidates } from '@shared/models/suggested-candidates.model';
+import { UsedRanks } from '@shared/models/used-rank.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -508,6 +509,35 @@ export class TalentAcquisitionService {
 			.pipe(
 				map((data: any) => {
 					return data as SuggestedCandidates;
+				}),
+			);
+	}
+
+	getJobseekersWithSameRank(applicationId: string, rank: number, page: number): Observable<UsedRanks> {
+		return this.http
+			.get(
+				`${apiPaths.admin.talentAcquisition.rankUsed
+					.replace('{id}', applicationId)
+					.replace('{rank}', rank.toString())}?page=${page}`,
+			)
+			.pipe(
+				map((data: any) => {
+					return data as UsedRanks;
+				}),
+			);
+	}
+
+	rankApplication(applicationId: string, rank: number): Observable<any> {
+		return this.http
+			.put(
+				apiPaths.admin.talentAcquisition.rankApplication
+					.replace('{id}', applicationId)
+					.replace('{rank}', rank.toString()),
+				{},
+			)
+			.pipe(
+				map((data: any) => {
+					return data;
 				}),
 			);
 	}
