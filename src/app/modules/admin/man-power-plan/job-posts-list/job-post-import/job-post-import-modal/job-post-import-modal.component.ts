@@ -66,7 +66,7 @@ export class JobPostImportModalComponent implements OnInit {
 				classes: 'text-primary fs-40',
 
 				customValidator: (file: File): Observable<boolean> => {
-					return this.validateCvsFile(file);
+					return this.validateJobPostsFile(file);
 				},
 			},
 		});
@@ -85,7 +85,7 @@ export class JobPostImportModalComponent implements OnInit {
 			});
 	}
 
-	validateCvsFile(file: File): Observable<boolean> {
+	validateJobPostsFile(file: File): Observable<boolean> {
 		const wb = new Excel.Workbook();
 		const reader = new FileReader();
 		const subject = new Subject<boolean>();
