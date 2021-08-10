@@ -40,11 +40,14 @@ export class ShareToAgencyModalComponent implements OnInit {
 	}
 
 	getAgenciesList($event: any = ''): void {
-		let searchKey = '';
+		const params: any = { page: 1 };
 		if ($event) {
-			searchKey = `term=${$event?.data?.term}`;
+			params.term = $event?.data?.term;
 		}
-		this.agencyService.getAgenciesList(1, searchKey, this.jobPostId).subscribe((data: any) => {
+		if (this.jobPostId) {
+			params.jobPost = this.jobPostId;
+		}
+		this.agencyService.getAgenciesList(params).subscribe((data: any) => {
 			if (this.agencies) {
 				this.agencies.options = data.docs.map((agency: Agency, index: number) => {
 					return {
