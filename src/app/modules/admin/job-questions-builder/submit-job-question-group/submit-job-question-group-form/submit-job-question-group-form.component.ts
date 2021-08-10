@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
@@ -22,7 +22,6 @@ import { JobQuestionsGroup } from '@shared/models/job-questions.model';
 	styleUrls: ['./submit-job-question-group-form.component.scss'],
 })
 export class SubmitJobQuestionGroupFormComponent implements OnInit {
-	@Output() formSubmitted = new EventEmitter<any>();
 	formGroup: FormGroup = new FormGroup({});
 	inputBuilderModalReference: NgbModalRef | null = null;
 	questionGroupName: InputBase<string> = new TextBox({
@@ -85,6 +84,8 @@ export class SubmitJobQuestionGroupFormComponent implements OnInit {
 		});
 
 		this.inputBuilderModalReference.componentInstance.inputData = input;
+		this.inputBuilderModalReference.componentInstance.showValidations = true;
+
 		this.inputBuilderModalReference.result.then(
 			(question: any) => {
 				// update question

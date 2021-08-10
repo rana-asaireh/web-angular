@@ -4,6 +4,7 @@ import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
 import { FilterStatusOptions } from '@shared/models/user.model';
+import { JobQuestions, JobQuestionsGroup } from '@shared/models/job-questions.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -15,7 +16,10 @@ export class JobQuestionsService {
 	 * get questions group list
 	 * @return Observable
 	 */
-	getAll(page: number = 1, searchQuery: any = { query: '', filter: FilterStatusOptions.ACTIVE }): Observable<any> {
+	getAll(
+		page: number = 1,
+		searchQuery: any = { query: '', filter: FilterStatusOptions.ACTIVE },
+	): Observable<JobQuestions> {
 		return this.http
 			.get(
 				`${apiPaths.admin.jobQuestions.getAll}?status=${searchQuery.filter}&name=${searchQuery.query}&page=${page}`,
@@ -31,7 +35,7 @@ export class JobQuestionsService {
 	 * get question group item
 	 * @return Observable
 	 */
-	getItem(id: string | null): Observable<any> {
+	getItem(id: string | null): Observable<JobQuestionsGroup> {
 		return this.http.get(apiPaths.admin.jobQuestions.getItem.replace('{id}', id as string)).pipe(
 			map((data: any) => {
 				return data;

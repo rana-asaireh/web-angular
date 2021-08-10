@@ -4,9 +4,9 @@
 			{{ 'settings.job_questions.questionnaires' | translate }}
 		</h2>
 		<div class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center">
-			<hyr-search-bar class="mr-1" [isLoading]="false" (formSubmitted)="submitSearch($event)"></hyr-search-bar>
+			<hyr-search-bar class="mr-1" (formSubmitted)="submitSearch($event)"></hyr-search-bar>
 			<hyr-button
-				classes="btn-primary text-capitalize rounded px-4 my-1"
+				classes="btn-primary rounded px-4 my-1"
 				label="others.create"
 				routerLink="./create"
 				*ngIf="canCreate"
@@ -16,9 +16,9 @@
 	</div>
 
 	<div class="row p-4 w-100">
-		<div *ngIf="loaded && !jobQuestionGroupsList.docs.length && !searchQuery.query" class="w-100 h-100 bg-white">
+		<div *ngIf="loaded && !jobQuestionGroupsList.docs.length && !searchQuery.query" class="col-12 h-100 bg-white">
 			<hyr-no-results-found
-				[noResultsFound]="jobQuestionGroupsList.docs && jobQuestionGroupsList.docs.length === 0"
+				[noResultsFound]="jobQuestionGroupsList.docs.length === 0"
 				[icon]="{ name: 'quiz', size: 'fs-40' }"
 				label="settings.job_questions.no_questionnaires_found"
 			>
@@ -37,7 +37,7 @@
 		></hyr-list-card>
 	</div>
 	<hyr-pagination
-		*ngIf="jobQuestionGroupsList.docs && jobQuestionGroupsList.totalDocs"
+		*ngIf="jobQuestionGroupsList.totalPages > 1"
 		class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
 		(valueChange)="changePage($event)"
 		[page]="pagination.page"
