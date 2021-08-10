@@ -129,6 +129,7 @@ export const ADMIN_ROLES = {
 	AGENCY_UPDATE: 'agency_update',
 	AGENCY_DELETE: 'agency_delete',
 	AGENCY_LIST: 'agency_list',
+	JOP_POSTS_BULK_IMPORT: 'import_job_posts',
 };
 
 export function getPaginationInitials(): Pagination {
@@ -395,4 +396,9 @@ export const MEETING_LINK_TYPES = {
 	MICROSOFT_TEAMS: 'Microsoft Teams',
 	GOOGLE_MEET: 'Google Meet',
 	OTHER: 'Other',
+};
+
+export const BULK_JOB_POST_IMPORT_TYPE = {
+	REQUESTED: 'requested',
+	APPROVED: 'approved',
 };

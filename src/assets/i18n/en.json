@@ -832,6 +832,7 @@
 		"suggested_jobs": "Suggested Jobs"
 	},
 	"others": {
+        "import": "Import",
 		"submit": "Submit",
 		"shared.modals.ok": "ok",
 		"shared.modals.cancel": "cancel",
@@ -1112,8 +1113,13 @@
 		"country_of_residence": "Country Of Residence",
 		"jobs": "Jobs",
         "import_jobs": "Import Excel file",
+        "import_jobs_modal_title": "Import Job Posts",
         "download_template": "Download Template",
-		"is_visible_on_job_seeker_side": "Is visible on job seeker side"
+		"is_visible_on_job_seeker_side": "Is visible on job seeker side",
+        "requested_on_import": "Requested on import",
+        "approved_on_import": "Approved on import",
+        "none_on_import": "None",
+        "bulk_import_success": "Job Posts has been imported successfully"
 	},
 	"talent_acquisition": {
 		"location": "Location",

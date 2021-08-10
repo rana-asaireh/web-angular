@@ -1,4 +1,3 @@
-import { JobPostListService } from './../job-post-list.service';
 import { Component, Input, OnInit, Output, EventEmitter, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { OrgStructure } from '@shared/models/org-structure';
 import { Pagination } from 'src/app/shared/models/pagination.model';
@@ -8,7 +7,7 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { TranslateService } from '@ngx-translate/core';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
-import { Observable, Subject, Subscription } from 'rxjs';
+import { Observable, Subscription } from 'rxjs';
 import { EditJobPostEvent } from '@shared/models/job-post-item.model';
 import { JobPost, Status } from '@shared/models/job-post-item.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -16,10 +15,6 @@ import { Router } from '@angular/router';
 import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
 import { ProcessFiltersService } from '../../../talent-acquisition/candidate-search/candidates-list/process-filters.service';
 import { FiltersSchemaService } from 'src/app/modules/job-seeker/jobs/all-jobs/filters-schema.service';
-import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
-import * as Excel from 'exceljs';
-import { BulkCVObject } from '@shared/models/agency.model';
-import { downloadFile } from '@shared/utilities/download-file';
 
 @Component({
 	selector: 'hyr-job-post-item-wrapper',
@@ -42,7 +37,6 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	form: FormGroup = new FormGroup({});
 	filtersForm: FormGroup = new FormGroup({});
 	postsFormGroup: FormGroup = new FormGroup({});
-	uploadFormGroup: FormGroup = new FormGroup({});
 	orgStructDropdown: any;
 	selectedOrgStructId = '';
 	filterSections: any[] = [];
@@ -83,15 +77,12 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 	canUpdate = false;
 	canDelete = false;
 
-    bulkCvs!: FileUpload;
-
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private translate: TranslateService,
 		private ref: ChangeDetectorRef,
 		private currentUserService: CurrentUserService,
 		private router: Router,
-        private jobPostListService: JobPostListService,
 		private jobSeekerJobsService: JobSeekerJobsService,
 		private processFilterService: ProcessFiltersService,
 		private filterService: FiltersSchemaService,
@@ -112,26 +103,6 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		}
 
 		this.initRoles();
-
-        this.bulkCvs = new FileUpload({
-			key: 'bulCvs',
-			label: 'man_power_plan.import_jobs',
-			validation: { required: false },
-			config: {
-				accept: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel',
-				hideTopLabel: true,
-				asButton: true,
-				buttonClasses: 'btn-primary w-100',
-				showPreviewContainer: false,
-				customValidator: (file: File): Observable<boolean> => {
-					return this.validateCvsFile(file);
-				},
-				classes: 'w-100',
-			},
-		});
-		this.uploadFormGroup = this.inputsGenerator.generateFormGroup([this.bulkCvs]);
-
-
 	}
 
 	checkPermissions(): void {
@@ -373,86 +344,5 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		if (this.events !== undefined && this.reloadSubscription !== undefined) {
 			this.reloadSubscription.unsubscribe();
 		}
-	}
-    validateCvsFile(file: File): Observable<boolean> {
-		const wb = new Excel.Workbook();
-		const reader = new FileReader();
-		const subject = new Subject<boolean>();
-		reader.readAsArrayBuffer(file);
-		reader.onload = () => {
-			const buffer = reader.result;
-			if (buffer) {
-				const rows: BulkCVObject[] = [];
-				wb.xlsx.load(buffer as any).then(workbook => {
-					const sheet = workbook.getWorksheet(1);
-					sheet?.eachRow((row, index) => {
-						if (index > 1) {
-							rows.push(this.parseRow(row));
-						}
-					});
-					if (rows.length) {
-                        console.log(rows)
-                    }
-				});
-			}
-		};
-		return subject.asObservable();
-	}
-    parseRow(row: Excel.Row): any {
-		return {
-            job_title: row.getCell(1).text,
-            visible_to_job_seeker: row.getCell(2).text,
-            org_structure: row.getCell(3).text,
-            org_structure_units: row.getCell(4).text,
-            recruiters: row.getCell(5).text,
-            approvers: row.getCell(6).text,
-            hiring_managers: row.getCell(7).text,
-            budgeted: row.getCell(8).text,
-            number_of_vacancies: row.getCell(9).text,
-            job_type: row.getCell(10).text,
-            job_country: row.getCell(11).text,
-            job_city: row.getCell(12).text,
-            sector: row.getCell(13).text,
-            functional_area: row.getCell(14).text,
-            minimum_education: row.getCell(15).text,
-            applicant_experience_level: row.getCell(16).text,
-            benefits: row.getCell(17).text,
-            salary_scale_units: row.getCell(18).text,
-            start_date: row.getCell(19).text,
-            expiry_date: row.getCell(20).text,
-            joining_date: row.getCell(21).text,
-            immediately: row.getCell(22).text,
-            years_of_experience_from: row.getCell(23).text,
-            years_of_experience_to: row.getCell(24).text,
-            expected_salary_from: row.getCell(25).text,
-            expected_salary_to: row.getCell(26).text,
-            internal_hiring: row.getCell(27).text,
-            job_description: row.getCell(28).text,
-            job_requirements: row.getCell(29).text,
-            preferable_applicant_country: row.getCell(30).text,
-            preferable_driving_license: row.getCell(31).text,
-            preferable_martial_status: row.getCell(32).text,
-            preferable_skills: row.getCell(33).text,
-            preferable_languages: row.getCell(34).text,
-            preferable_nationalities: row.getCell(35).text,
-            preferable_visa_status: row.getCell(36).text,
-            selection_criteria_applicant_country: row.getCell(37).text,
-            selection_criteria_applicant_age: row.getCell(38).text,
-            selection_criteria_applicant_city: row.getCell(39).text,
-            selection_criteria_applicant_years_of_experience: row.getCell(40).text,
-            selection_criteria_applicant_nationality: row.getCell(41).text,
-            selection_criteria_applicant_experience_level: row.getCell(42).text,
-            selection_criteria_applicant_gender: row.getCell(43).text,
-            selection_criteria_applicant_language: row.getCell(44).text,
-		};
-	}
-
-    downloadBulkJobPostTemplate(): void {
-		this.jobPostListService.getBulkJobPostTemplate().subscribe(fileData => {
-			const blob = new Blob([fileData], {
-				type: 'application/octet-stream',
-			});
-			downloadFile('template.xls', blob);
-		});
 	}
 }
