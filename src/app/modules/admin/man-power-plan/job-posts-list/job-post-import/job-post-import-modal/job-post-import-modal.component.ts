@@ -45,6 +45,7 @@ export class JobPostImportModalComponent implements OnInit {
 	bulkJobPosts!: FileUpload;
 
 	jobsList: any[] = [];
+    errorsList: any[] = [];
 
 	constructor(
 		private inputsService: InputsGeneratorService,
@@ -76,12 +77,16 @@ export class JobPostImportModalComponent implements OnInit {
 	uploadJobPostsAction(): void {
 		this.jobPostListService
 			.uploadBulkJobPosts(this.jobsList, this.formGroup.get('import_type')?.value)
-			.subscribe(() => {
-				this.toastService.show(this.translateService.instant('man_power_plan.bulk_import_success'), {
-					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
-				this.modalService.close();
+			.subscribe((response) => {
+                if (response.errors?.length) {
+                    this.errorsList = response.errors;
+                } else {
+                    this.toastService.show(this.translateService.instant('man_power_plan.bulk_import_success'), {
+                        classname: 'bg-success text-light',
+                        delay: TOAST_DEFAULT_DELAY,
+                    });
+                    this.modalService.close();
+                }
 			});
 	}
 
