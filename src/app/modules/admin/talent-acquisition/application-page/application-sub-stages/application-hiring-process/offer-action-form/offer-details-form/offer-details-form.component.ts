@@ -434,7 +434,21 @@ export class OfferDetailsFormComponent implements OnInit {
 				.split('${Monthly_Salary}')
 				.join(this.totalBenefitsValue + ' ' + this.defaultCurrency)
 				.split('${Yearly_Salary}')
-				.join(String(this.totalBenefitsValue * 12) + ' ' + this.defaultCurrency);
+				.join(String(this.totalBenefitsValue * 12) + ' ' + this.defaultCurrency)
+				.split('${Candidate_Nationality}')
+				.join(this.application.jobseeker?.nationality?.job_seeker)
+				.split('${Candidate_ID_Number}')
+				.join(this.application.jobseeker.residency_id)
+				.split('${Candidate_Address}')
+				.join(
+					`${this.application.jobseeker?.current_city_of_residence?.job_seeker}, ${this.application.jobseeker?.current_country_of_residence?.job_seeker}`,
+				)
+				.split('${Candidate_Phone_Number}')
+				.join(this.application.jobseeker.mobile_number)
+				.split('${Joining_Date}')
+				.join(yearMonthDay(generateDateObject(this.application.job_post?.extra_details?.joining_date)))
+				.split('${The_City_Of_Work}')
+				.join(this.application.job_post?.extra_details?.job_city?.job_post);
 		}
 
 		return '';
