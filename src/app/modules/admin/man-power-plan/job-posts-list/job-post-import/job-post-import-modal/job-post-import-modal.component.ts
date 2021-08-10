@@ -42,7 +42,7 @@ export class JobPostImportModalComponent implements OnInit {
 		},
 		validation: { required: false },
 	});
-	bulkCvs!: FileUpload;
+	bulkJobPosts!: FileUpload;
 
 	jobsList: any[] = [];
 
@@ -56,8 +56,8 @@ export class JobPostImportModalComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.bulkCvs = new FileUpload({
-			key: 'bulCvs',
+		this.bulkJobPosts = new FileUpload({
+			key: 'bulkJobPosts',
 			label: '',
 			config: {
 				accept: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel',
@@ -70,7 +70,7 @@ export class JobPostImportModalComponent implements OnInit {
 				},
 			},
 		});
-		this.formGroup = this.inputsService.generateFormGroup([this.importType, this.bulkCvs]);
+		this.formGroup = this.inputsService.generateFormGroup([this.importType, this.bulkJobPosts]);
 	}
 
 	uploadJobPostsAction(): void {
