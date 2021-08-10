@@ -1439,7 +1439,8 @@
 		"average_score": "متوسط ​​درجة",
 		"reason_with_question_mark": "سبب؟",
 		"matching_score": "نتيجة المطابقة",
-		"applied": "مطبقd"
+		"applied": "مطبق",
+		"save_item": "Saveitem"
 	},
 	"candidate_search": {
 		"all_candidates": "كل المرشحين",
