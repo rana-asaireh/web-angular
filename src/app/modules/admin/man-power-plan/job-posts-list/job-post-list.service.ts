@@ -312,8 +312,8 @@ export class JobPostListService {
 		);
 	}
 
-	uploadBulkJobPosts(cvs: any, statusOnImport = ''): Observable<any> {
-		return this.http.patch(apiPaths.admin.jobPosting.uploadBulkJobPosts, cvs, {
+	uploadBulkJobPosts(posts: any, statusOnImport = ''): Observable<any> {
+		return this.http.patch(apiPaths.admin.jobPosting.uploadBulkJobPosts, posts, {
 			params: new HttpParams().append('status_on_import', statusOnImport),
 		});
 	}
