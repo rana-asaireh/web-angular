@@ -94,10 +94,10 @@ export class DropdownComponent implements OnInit, OnChanges {
 		// if currentOption property available in config and the current value not available in options list , then will push it
 		if (changes.input && changes.input.currentValue.config && changes.input.currentValue.config.currentOption) {
 			let currentOptions: any = [];
-			if (!changes.input.currentValue.config.currentOption?.length) {
-				currentOptions.push(changes.input.currentValue.config.currentOption);
-			} else {
+			if (Array.isArray(changes.input.currentValue.config.currentOption)) {
 				currentOptions = changes.input.currentValue.config.currentOption;
+			} else {
+				currentOptions.push(changes.input.currentValue.config.currentOption);
 			}
 			currentOptions?.forEach((currentOption: any) => {
 				if (!this.input.options?.find((option: any) => option.key === currentOption.key)) {
