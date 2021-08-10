@@ -149,7 +149,7 @@ export class JobPostImportModalComponent implements OnInit {
 									sector: rowItem.sector,
 									functional_area: rowItem.functional_area,
 									minimum_education: rowItem.minimum_education,
-									experience_level: rowItem.experience_level,
+									experience_level: rowItem.applicant_experience_level,
 									benefits: rowItem.benefits?.split(','),
 									salary_scale_units: rowItem.salary_scale_units?.split(','),
 									start_date: rowItem.start_date,
@@ -157,7 +157,7 @@ export class JobPostImportModalComponent implements OnInit {
 									years_of_experience_from: rowItem.years_of_experience_from,
 									years_of_experience_to: rowItem.years_of_experience_to,
 									expected_monthly_salary_from: rowItem.expected_monthly_salary_from,
-									expected_monthly_salary_to: rowItem.expected_monthly_salary_from,
+									expected_monthly_salary_to: rowItem.expected_monthly_salary_to,
 									internal_hiring: rowItem.internal_hiring,
 									job_description: rowItem.job_description,
 									job_requirements: rowItem.job_requirements,
@@ -167,12 +167,15 @@ export class JobPostImportModalComponent implements OnInit {
 								preferable: {
 									driving_license: rowItem.preferable_driving_license,
 									country: rowItem.preferable_applicant_country,
-									martial_status: rowItem.preferable_marital_status,
+									marital_status: rowItem.preferable_marital_status,
 									skills: rowItem.preferable_skills.split(',')?.map((skill: string) => skill.trim()),
 									languages: rowItem.preferable_languages
 										.split(',')
-										?.map((skill: string) => skill.trim()),
+										?.map((language: string) => language.trim()),
 									visa_status: rowItem.preferable_visa_status,
+									nationalities: rowItem.preferable_nationalities
+										.split(',')
+										?.map((country: string) => country.trim()),
 								},
 								selection_criteria: {
 									applicant_location: rowItem.selection_criteria_applicant_country,
