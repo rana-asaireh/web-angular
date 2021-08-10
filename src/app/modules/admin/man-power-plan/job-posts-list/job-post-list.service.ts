@@ -80,7 +80,7 @@ export class JobPostListService {
 		{
 			key: JOB_POST_ITEM_ACTIONS.COPY_JOB_POST,
 			label: 'man_power_plan.copy_job',
-			roles: [FIXED_ROLES.recruiter.key],
+			roles: [FIXED_ROLES.hiring_manager.key],
 			confirmationLabel: 'man_power_plan.copy_job',
 			icon: 'content_copy',
 		},
