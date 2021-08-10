@@ -66,6 +66,9 @@ import { SafeHtmlPipe } from './pipes/safe-html.pipe';
 import { InputBuilderFormComponent } from './components/input-builder/input-builder-form/input-builder-form.component';
 import { InputBuilderModalComponent } from './components/input-builder/input-builder-modal/input-builder-modal.component';
 import { DynamicInputPainterComponent } from './components/input-builder/dynamic-input-painter/dynamic-input-painter.component';
+import { TreeViewComponent } from './components/tree-view/tree-view.component';
+import { TreeViewChildComponent } from './components/tree-view/tree-view-child/tree-view-child.component';
+import { LanguageSelectorComponent } from './components/language-selector/language-selector.component';
 
 const components = [
 	TextBoxComponent,
@@ -118,6 +121,9 @@ const components = [
 	InputBuilderModalComponent,
 	InputBuilderFormComponent,
 	DynamicInputPainterComponent,
+	TreeViewComponent,
+	TreeViewChildComponent,
+	LanguageSelectorComponent,
 ];
 
 @NgModule({

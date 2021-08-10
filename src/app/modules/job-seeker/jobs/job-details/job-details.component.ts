@@ -142,4 +142,18 @@ export class JobDetailsComponent implements OnInit {
 		modal.componentInstance.url = window.location.href;
 		modal.result.then(() => {}).catch(() => {});
 	}
+
+	checkFieldIfExists(item: any): boolean {
+		// check for null, empty and undefined
+		if (typeof item.value === 'undefined' || item.value === null || item.value === '') {
+			return false;
+		}
+
+		// check for hidden field
+		if (this.jobDetails?.hidden_fields && this.jobDetails.hidden_fields[item.label]) {
+			return false;
+		}
+
+		return true;
+	}
 }

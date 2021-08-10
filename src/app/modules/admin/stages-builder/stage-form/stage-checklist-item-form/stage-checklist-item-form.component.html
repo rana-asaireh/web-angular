@@ -1,6 +1,9 @@
 <div class="modal-header border-0">
-	<h5 class="modal-title m-auto text-nowrap" id="modal-title">
+	<h5 *ngIf="!editMode" class="modal-title m-auto text-nowrap" id="modal-title">
 		{{ 'settings.stages_builder.add_new_check_list_item' | translate }}
+	</h5>
+	<h5 *ngIf="editMode" class="modal-title m-auto text-nowrap" id="modal-title">
+		{{ 'settings.stages_builder.edit_check_list_item' | translate }}
 	</h5>
 </div>
 <div class="p-4">

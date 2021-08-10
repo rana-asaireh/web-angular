@@ -1,40 +1,68 @@
-import { Injectable } from '@angular/core';
+import { Injectable, Injector } from '@angular/core';
 import { Router } from '@angular/router';
 import { BehaviorSubject } from 'rxjs';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants';
 import { UserData } from '../../models/user.model';
 import { LocalStorageService } from '../local-storage/local-storage.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class CurrentUserService {
+	translationService: TranslateService | null = null;
 	private userData = new BehaviorSubject<any>({});
 	userData$ = this.userData.asObservable();
 	permissions = [];
-	private currentLanguage = new BehaviorSubject<any>('en');
+	// TODO: unify default language between here and translation service app module
+	private currentLanguage = new BehaviorSubject<any>('ar');
 	currentLanguage$ = this.currentLanguage.asObservable();
+	headObserver: MutationObserver | null = null;
 
-	constructor(private localStorageService: LocalStorageService, private router: Router) {
-		// set styles link tag id
-		document.querySelector('[href="styles.css"]')?.setAttribute('id', 'global-styles');
-	}
+	constructor(private localStorageService: LocalStorageService, private router: Router, private injector: Injector) {}
 
 	isCurrentUserLoggedIn(): boolean {
 		return !!this.getUserData();
 	}
-
+	// TODO: we should receive language object not just string
 	switchLanguage(lang: string): void {
 		this.currentLanguage.next(lang);
 		this.localStorageService.setLocalStorageItem('language', lang);
-		if (lang === 'ar') {
-			document.getElementById('global-styles')?.setAttribute('href', 'styles.rtl.css');
+		this.translationService = this.injector.get(TranslateService);
+		this.translationService?.use(lang);
+		// TODO: we need check direction property in language object not the language itself
+		if (this.getCurrentLanguage() === 'ar') {
+			this.addRTL();
 		} else {
-			document.getElementById('global-styles')?.setAttribute('href', 'styles.css');
+			this.removeRTL();
 		}
 	}
-	getCurrentLanguage(): string | null {
-		return this.localStorageService.getLocalStorageItem('language');
+
+	addRTL(): void {
+		document.querySelector('html')?.setAttribute('dir', 'rtl');
+		if (!document.querySelectorAll("link[rel='stylesheet'].rtl, style.rtl").length) {
+			const styleHref = 'styles.rtl.css';
+			const element = document.createElement('link');
+			element.setAttribute('rel', 'stylesheet');
+			element.setAttribute('href', styleHref);
+			element.classList.add('rtl');
+			document.head.appendChild(element);
+		}
+	}
+
+	removeRTL(): void {
+		// remove rtl
+		document.querySelector('html')?.setAttribute('dir', 'ltr');
+		const element = document.querySelector("link[rel='stylesheet'].rtl");
+		const styleHref = element?.getAttribute('href');
+		if ((styleHref && styleHref?.includes('rtl')) || element?.classList.contains('rtl')) {
+			element?.parentNode?.removeChild(element);
+		}
+	}
+
+	getCurrentLanguage(): string {
+		// TODO: read from user data then from local storage
+		return this.localStorageService.getLocalStorageItem('language') || 'en';
 	}
 	getUserPermissions(): string[] {
 		const userData = this.getUserData();

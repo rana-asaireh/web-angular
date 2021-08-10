@@ -11,6 +11,7 @@
 		<hyr-candidate-history-item class="w-100" [historyItem]="historyItem"></hyr-candidate-history-item>
 	</div>
 	<hyr-no-results-found
+		[icon]="{ name: 'history', size: 'fs-40' }"
 		[noResultsFound]="!this.candidateHistoryList?.length"
 		label="talent_acquisition.no_history_found"
 	></hyr-no-results-found>

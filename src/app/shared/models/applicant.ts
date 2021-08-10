@@ -8,6 +8,7 @@ import { Tag } from '@shared/models/tag.model';
 import { JobPostGETModel } from './job-post.model';
 import { Stage, StageAction } from './stages.model';
 import { JobQuestionsGroup } from '@shared/models/job-questions.model';
+import { DropdownListItem } from './dropdown-list-item.model';
 
 export interface JobSeeker {
 	updatedAt: Date;
@@ -79,6 +80,7 @@ export interface JobSeeker {
 	ratings: any[];
 	folder?: string;
 	score?: number;
+	jobseekers_skills?: DropdownListItem[];
 }
 
 export interface DocumentDetailRequested {

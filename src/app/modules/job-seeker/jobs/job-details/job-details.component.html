@@ -39,25 +39,27 @@
 	</div>
 
 	<div class="row no-gutters" *ngIf="jobDetails?.extra_details">
-		<div class="col-md-3" *ngFor="let item of mainInfoList">
-			<div class="my-1 mx-1 p-3 bg-white light-shadow primary-border primary-radius main-info-card">
-				<h6 class="text-capitalize">
-					{{ 'job_seeker.' + item.label | translate }}
-					{{ item.label === 'monthly_salary_range' ? '(' + currency + ')' : '' }}
-				</h6>
-				<span
-					class="fs-14"
-					*ngIf="item.label !== 'joining_date' && (item.label !== 'driving_license' || item.value)"
-					>{{ item.value }}</span
-				>
-				<span class="fs-14" *ngIf="item.label === 'joining_date'">{{
-					item.value ? (item.value | date: 'd MMM, y') : ('man_power_plan.immediately' | translate)
-				}}</span>
-				<span class="fs-14" *ngIf="item.label === 'driving_license' && !item.value">
-					{{ 'others.not_found' | translate }}
-				</span>
+		<ng-container *ngFor="let item of mainInfoList">
+			<div class="col-md-3" *ngIf="checkFieldIfExists(item)">
+				<div class="my-1 mx-1 p-3 bg-white light-shadow primary-border primary-radius main-info-card">
+					<h6 class="text-capitalize">
+						{{ 'job_seeker.' + item.label | translate }}
+						{{ item.label === 'monthly_salary_range' ? '(' + currency + ')' : '' }}
+					</h6>
+					<span
+						class="fs-14 text-capitalize"
+						*ngIf="item.label !== 'joining_date' && item.label !== 'driving_license'"
+						>{{ item.value }}</span
+					>
+					<span class="fs-14" *ngIf="item.label === 'joining_date'">{{
+						item.value ? (item.value | date: 'd MMM, y') : ('man_power_plan.immediately' | translate)
+					}}</span>
+					<span class="fs-14" *ngIf="item.label === 'driving_license'">
+						{{ (item.value ? 'man_power_plan.yes' : 'man_power_plan.no') | translate }}
+					</span>
+				</div>
 			</div>
-		</div>
+		</ng-container>
 	</div>
 
 	<div class="bg-white mt-4 primary-radius" *ngIf="jobDetails?.extra_details?.job_description">

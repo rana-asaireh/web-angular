@@ -4,6 +4,7 @@ import { ExtraDetails } from './job-post.model';
 import { Approver } from '@shared/models/approver.model';
 import { Stage } from '@shared/models/stages.model';
 import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
+import { Agency } from './agency.model';
 
 export interface Recruiter {
 	roles: string[];
@@ -82,9 +83,17 @@ export interface JobPost {
 	latest_status: StatusHistory;
 	nominated_candidates: NominatedCandidate[];
 	visible_to_jobseeker: boolean;
+	stages_clone: Stage[];
+	shared_with: SharedWith[];
 }
 
 export interface EditJobPostEvent {
 	jobPost: JobPost;
 	requestJob?: boolean;
+}
+
+export interface SharedWith {
+	agency: Agency;
+	at: Date;
+	_id: string;
 }

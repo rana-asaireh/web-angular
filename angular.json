@@ -27,8 +27,15 @@
 						"tsConfig": "tsconfig.app.json",
 						"aot": true,
 						"assets": ["src/favicon.ico", "src/assets"],
-						"styles": ["src/styles.scss", "node_modules/intl-tel-input/build/css/intlTelInput.css"],
-						"scripts": ["node_modules/intl-tel-input/build/js/utils.js"]
+						"styles": [
+							"src/styles.scss",
+							{
+								"input": "src/assets/styles.rtl.css",
+								"inject": false
+							},
+							"node_modules/intl-tel-input/build/css/intlTelInput.css"
+						],
+						"scripts": ["node_modules/intl-tel-input/build/js/utils.js", "rtlcss-bundle.js"]
 					},
 					"configurations": {
 						"production": {
@@ -58,7 +65,7 @@
 								{
 									"type": "anyComponentStyle",
 									"maximumWarning": "2kb",
-									"maximumError": "4kb"
+									"maximumError": "8kb"
 								}
 							]
 						}

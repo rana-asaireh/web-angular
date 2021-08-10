@@ -31,11 +31,11 @@
 				<h6 class="fs-14 mb-0">{{ profile | fullName }}</h6>
 				<span class="fs-13">{{ currentExperience?.job }}</span>
 				<span class="fs-13">{{ currentExperience?.company }}</span>
-				<span class="fs-13"
-					>{{ profile.current_city_of_residence?.job_seeker }}
-					{{ profile?.current_country_of_residence?.job_seeker ? ',' : '' }}
-					{{ profile?.current_country_of_residence?.job_seeker }}</span
-				>
+				<span class="fs-13">
+					{{ profile.current_city_of_residence?.job_seeker
+					}}{{ profile?.current_country_of_residence?.job_seeker ? ',' : '' }}
+					{{ profile?.current_country_of_residence?.job_seeker }}
+				</span>
 
 				<span class="fs-13"
 					>{{ 'talent_acquisition.last_seen' | translate }}:
@@ -48,10 +48,16 @@
 			</div>
 		</div>
 		<div class="col-md-7 d-flex justify-content-md-end align-items-center p-3">
-			<div class="d-flex flex-column col-md-5" *ngIf="profile.skills.length">
+			<div class="d-flex flex-column col-md-5" *ngIf="profile.skills.length && !jobseekerSkills.length">
 				<span class="fs-14">{{ 'talent_acquisition.skills' | translate }}</span>
 				<div *ngFor="let field of profile.skills" class="mb-1 fs-12">
 					<hyr-skill-item height="5px" [field]="field"></hyr-skill-item>
+				</div>
+			</div>
+			<div class="d-flex flex-column col-md-5" *ngIf="jobseekerSkills.length">
+				<span class="fs-14">{{ 'talent_acquisition.skills' | translate }}</span>
+				<div *ngFor="let skill of jobseekerSkills" class="mb-1 fs-12">
+					<hyr-skill-item height="5px" [field]="skill"></hyr-skill-item>
 				</div>
 			</div>
 			<div class="px-md-3 fs-12 text-center" *ngIf="showScore">

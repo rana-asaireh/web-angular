@@ -64,7 +64,7 @@ export class JobPostFieldService {
 						hideTopLabel: !field.label,
 						...field.configs,
 					},
-					value: '',
+					value: field.value || '',
 					placeholder: field.placeHolder ? 'man_power_plan.' + field.placeHolder : '',
 				});
 			} else if (this.dropdownFields.includes(field.key)) {
@@ -72,7 +72,7 @@ export class JobPostFieldService {
 					key: field.key,
 					validation: field.validation,
 					label: 'man_power_plan.' + (field.label || field.key),
-					value: '',
+					value: field.value || '',
 					config: {
 						hideTopLabel: !field.label,
 						...field.configs,
@@ -86,7 +86,7 @@ export class JobPostFieldService {
 					key: field.key,
 					validation: field.validation,
 					label: 'man_power_plan.' + (field.label || field.key),
-					value: '',
+					value: field.value || '',
 					config: {
 						hideTopLabel: !field.label,
 						...field.configs,
@@ -100,7 +100,7 @@ export class JobPostFieldService {
 					key: field.key,
 					validation: field.validation,
 					label: 'man_power_plan.' + (field.label || field.key),
-					value: false,
+					value: field.value || false,
 					placeholder: field.placeHolder ? 'man_power_plan.' + field.placeHolder : '',
 					config: {
 						hideTopLabel: !field.label,
@@ -112,7 +112,7 @@ export class JobPostFieldService {
 					key: field.key,
 					validation: field.validation,
 					label: 'man_power_plan.',
-					value: false,
+					value: field.value || false,
 					config: {
 						hideTopLabel: true,
 						values: field.values,
@@ -123,7 +123,7 @@ export class JobPostFieldService {
 					key: field.key,
 					validation: field.validation,
 					label: 'man_power_plan.' + (field.label || field.key),
-					value: '',
+					value: field.value || '',
 					type: 'number',
 					config: {
 						hideTopLabel: !field.label,
@@ -136,7 +136,7 @@ export class JobPostFieldService {
 					key: field.key,
 					validation: field.validation,
 					label: 'man_power_plan.' + (field.label || field.key),
-					value: '',
+					value: field.value || '',
 					config: {
 						hideTopLabel: !field.label,
 						...field.configs,

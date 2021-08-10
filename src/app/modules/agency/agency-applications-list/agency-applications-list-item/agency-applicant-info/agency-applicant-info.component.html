@@ -14,8 +14,8 @@
 	<div class="d-flex flex-column mx-2 text-capitalize">
 		<h6 class="fs-14 mb-0">{{ applicant.jobseeker | fullName }}</h6>
 		<span class="fs-13">
-			{{ applicant.jobseeker.current_city_of_residence?.job_post }}
-			<span *ngIf="applicant.jobseeker.current_country_of_residence?.job_post">,</span>
+			{{ applicant.jobseeker.current_city_of_residence?.job_post
+			}}<span *ngIf="applicant.jobseeker.current_country_of_residence?.job_post">,</span>
 			{{ applicant.jobseeker.current_country_of_residence?.job_post }}
 		</span>
 		<span class="fs-13" *ngIf="applicant.uploaded_by">
@@ -26,7 +26,7 @@
 				{{ 'talent_acquisition.uploaded_by' | translate }}:
 				<span class="text-primary">{{ applicant.uploaded_by.name }}</span>
 			</span>
-			<span class="text-danger px-2" *ngIf="!applicant.jobseeker?.completed">
+			<span class="text-danger" *ngIf="!applicant.jobseeker?.completed">
 				- {{ 'talent_acquisition.incomplete_profile' | translate }}
 			</span>
 		</span>

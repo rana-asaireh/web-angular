@@ -7,8 +7,9 @@
 	(dropdownScrolledToEnd)="dropdownScrolledToEnd.emit()"
 	(dropdownScrolled)="dropdownScrolled.emit($event)"
 	(radioUpdated)="radioUpdated.emit($event)"
-	(textBoxUpdated)="textBoxChanged($event, inputSchemas)"
+	(textBoxUpdated)="textBoxChanged($event, inputSchema)"
 	(textBoxChange)="textBoxChanged($event, inputSchema)"
+	(dateUpdated)="dateUpdated.emit($event)"
 >
 </hyr-form-input>
 
@@ -31,6 +32,7 @@
 			(checkboxUpdated)="checkboxUpdated.emit($event)"
 			[ngClass]="(field && field.children && field.children[index].classes) || ''"
 			[datepickerDisabled]="(field && field.disabled) || false"
+			(dateUpdated)="dateUpdated.emit($event)"
 		>
 		</hyr-form-input>
 	</div>
