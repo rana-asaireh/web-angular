@@ -12,12 +12,13 @@ import { SalaryScaleService } from '../../../../offer-settings/salary-scale/serv
 import { TranslateService } from '@ngx-translate/core';
 import { combineLatest } from 'rxjs';
 import { FIXED_ROLES_KEYS, JOB_POST_ITEM_ACTIONS, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
-import { JobPost, UnitApprover } from '@shared/models/job-post.model';
+import { HiringManager, JobPost, UnitApprover } from '@shared/models/job-post.model';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { JobPostSubmitService } from '../job-post-submit.service';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
+import { Approver } from '@shared/models/approver.model';
 
 @Component({
 	selector: 'hyr-job-submit',
@@ -39,6 +40,8 @@ export class JobSubmitComponent implements OnInit {
 	salaryScaleLevels: ScaleLevel[] = [];
 	nominatedCandidatesCVsUploaded: boolean[] = [];
 	nominatedCandidatesEmailsUnique: boolean[] = [];
+	jobHiringManagers: HiringManager[] | undefined;
+	jobApprovers: Approver[] | undefined;
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -87,6 +90,8 @@ export class JobSubmitComponent implements OnInit {
 				// here we need to load job post data
 				this.jobPostSubmitService.getJobPost(this.id).subscribe(response => {
 					this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(response);
+					this.jobHiringManagers = response.basic_details.hiring_managers;
+					this.jobApprovers = response.basic_details.approvers;
 				});
 			}
 		});

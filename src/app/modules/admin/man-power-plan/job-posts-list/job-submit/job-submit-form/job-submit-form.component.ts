@@ -17,7 +17,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
-import { JobPostField } from '@shared/models/job-post.model';
+import { HiringManager, JobPostField } from '@shared/models/job-post.model';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { SectorsList } from '@shared/models/sectors.model';
 import { FunctionalAreasList } from '@shared/models/functional-areas.model';
@@ -51,6 +51,7 @@ import { JobPostSubmitService } from '../job-post-submit.service';
 import { JobPostFieldService } from '../job-post-field/job-post-field.service';
 import { fromNgbDateToDate, generateDateObject } from '@shared/utilities/dates';
 import { JobTemplate } from '@shared/models/job-template.model';
+import { Approver } from '@shared/models/approver.model';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -68,6 +69,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() nominatedCandidatesCVsUploaded!: boolean[];
 	@Input() nominatedCandidatesEmailsUnique!: boolean[];
 	@Input() form: FormGroup = new FormGroup({});
+	@Input() jobHiringManagers: HiringManager[] | undefined;
+	@Input() jobApprovers: Approver[] | undefined;
 	@Output() isFullDetailsChanged: EventEmitter<boolean> = new EventEmitter();
 	today = new Date();
 	title: InputBase<string> = new TextBox({
@@ -748,6 +751,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	jobTemplatesList: any;
 	jobExpiryDateSchema: InputBase | undefined;
 	hiringManagersOptions: any[] = [];
+	orgStructureLevelsObj: any = {};
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -992,7 +996,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				};
 			});
 		}
-		if (changes.formInitialValue?.currentValue) {
+		if (changes.formInitialValue?.currentValue && changes.jobHiringManagers?.currentValue) {
 			this.form.patchValue({
 				isGenderVisible: this.formInitialValue.hiddenFields?.gender,
 				isMaritalStatusVisible: this.formInitialValue.hiddenFields?.marital_status,
@@ -1101,12 +1105,18 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.orgStructureLevelSchemas = [];
 		}
 
-		if (this.jobPostSubmitService.canEditApprovers) {
-			this.addLevelApproversFormGroup();
-		}
-		if (this.jobPostSubmitService.canEditHiringManagers) {
-			this.addLevelHiringManagersFormGroup();
-		}
+		// if (this.jobPostSubmitService.canEditApprovers) {
+		this.addLevelApproversFormGroup();
+		// }
+		// if (this.jobPostSubmitService.canEditHiringManagers) {
+		this.addLevelHiringManagersFormGroup();
+		// }
+		this.orgStructureLevelsObj = {};
+		this.selectedOrgStructure?.levels.forEach(level => {
+			this.orgStructureLevelsObj[level._id] = {};
+			this.orgStructureLevelsObj[level._id].hiringManager = '';
+			this.orgStructureLevelsObj[level._id].approver = '';
+		});
 	}
 
 	addLevelsFormGroup(): void {
@@ -1148,7 +1158,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	addLevelApproversFormGroup(): void {
 		if (this.selectedOrgStructure) {
-			// delete all orgStructureLevelApprovers controls
+			// delete all orgStructureLevelApprovers control
 			this.form.removeControl('orgStructureLevelApprovers');
 			// add Approvers controls from the new selected ogr structure
 			this.orgStructureLevelApproverSchemas = [];
@@ -1259,6 +1269,18 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.orgStructureLevelHiringManagers
 					?.get(this.jobPostSubmitService.getLevelControlName('orgStructureLevelHiringManagers', level))
 					?.setValue((selectedUnit?.hiring_managers as Array<User>)?.map((approver: any) => approver._id));
+
+				console.log(
+					this.orgStructureLevelControlLevelApprover?.get(
+						this.jobPostSubmitService.getLevelControlName('orgStructureLevelApprovers', level),
+					)?.value,
+				);
+
+				console.log(
+					this.orgStructureLevelHiringManagers?.get(
+						this.jobPostSubmitService.getLevelControlName('orgStructureLevelHiringManagers', level),
+					)?.value,
+				);
 			}
 
 			this.orgStructureLevelControlLevelApprover
@@ -1301,10 +1323,28 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					}
 				}
 			}
+			if (!this.jobPostSubmitService.canEditHiringManagers) {
+				this.orgStructureLevelsObj[
+					level._id
+				].hiringManager = this.jobPostSubmitService.getLevelSelectedUnitHiringManagers(
+					selectedUnitId,
+					level,
+					firstCall ? this.jobHiringManagers : undefined,
+				);
+			}
+			if (!this.jobPostSubmitService.canEditApprovers) {
+				this.orgStructureLevelsObj[level._id].approver = this.jobPostSubmitService.getLevelSelectedUnitApproves(
+					selectedUnitId,
+					level,
+					firstCall ? this.jobApprovers : undefined,
+				);
+			}
 		}
 	}
 
 	onOrgStructureLevelUnitRemoved(level: Level, index: number): void {
+		this.orgStructureLevelsObj[level._id].hiringManager = '';
+		this.orgStructureLevelsObj[level._id].approver = '';
 		// remove the options for the lower levels
 		this.orgStructureLevelSchemas.forEach((levelSchema, i) => {
 			if (i >= index + 1 && this.selectedOrgStructure) {
@@ -1317,6 +1357,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				);
 				control?.reset();
 				this.resetAndDisableLevelApproversAndHiringManagers(this.selectedOrgStructure.levels[i]);
+				this.orgStructureLevelsObj[this.selectedOrgStructure.levels[i]._id].hiringManager = '';
+				this.orgStructureLevelsObj[this.selectedOrgStructure.levels[i]._id].approver = '';
 			}
 		});
 		this.resetAndDisableLevelApproversAndHiringManagers(level);
