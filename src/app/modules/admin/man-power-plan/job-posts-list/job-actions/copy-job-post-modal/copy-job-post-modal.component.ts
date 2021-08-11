@@ -32,6 +32,7 @@ export class CopyJobPostModalComponent implements OnInit {
 				},
 			],
 		},
+        value: COPY_JOB_POST_TYPES.NEW_VACANCY,
 		validation: { required: true },
 	});
 
