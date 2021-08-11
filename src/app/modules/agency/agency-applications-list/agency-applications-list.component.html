@@ -34,14 +34,19 @@
 					label="agency.download_cv_template"
 					fontIcon="icomoon-export-to-excel fs-20"
 				></hyr-button>
-				<div class="d-flex">
+				<div class="d-flex align-items-baseline">
 					<hyr-button
 						type="button"
 						classes="btn-primary mr-2"
 						label="agency.upload_a_cv"
 						(clicked)="redirectToUploadCV()"
 					></hyr-button>
-					<hyr-button type="button" classes="btn-primary" label="agency.import_bulk_cv"></hyr-button>
+					<hyr-form-input
+						[form]="bulkCVFormGroup"
+						[input]="bulkCvs"
+						class="d-flex pt-2"
+						(fileUpdated)="validateCvsFile($event)"
+					></hyr-form-input>
 				</div>
 			</div>
 			<div *ngIf="applicationList">
