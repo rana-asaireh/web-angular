@@ -166,10 +166,10 @@
 	/************ BANNER ***************/
 	.home-banner {
 		background-color: var(--secondary);
-		height: 700px;
+		height: 600px;
 		background-image: url(../../../../assets/images/home-page/cool-inc/banner.jpg);
 		background-size: cover;
-		background-position: center;
+		background-position: top center;
 
 		@media (max-width: 767px) {
 			height: 300px;
@@ -183,7 +183,7 @@
 
 		.banner-img {
 			width: 100%;
-			height: 700px;
+			height: 600px;
 			object-fit: cover;
 			overflow: hidden;
 		}

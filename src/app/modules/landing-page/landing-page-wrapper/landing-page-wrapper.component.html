@@ -223,6 +223,7 @@
 		</div>
 	</div>
 </div>
+
 <div class="cool-inc" *ngIf="!samsung">
 	<div [ngClass]="{ arabic: currentUserService.getCurrentLanguage() === 'ar' }">
 		<!--================ HEADER =================-->
@@ -256,7 +257,7 @@
 				<div class="row align-items-center">
 					<div class="col-md-6">
 						<div class="banner-content text-center text-md-left">
-							<h1 class="font-weight-bold d-flex">
+							<h1 class="font-weight-bold d-flex mb-5">
 								{{ 'home_page.we_are_looking_for_talent_like_you' | translate }}
 							</h1>
 							<div>
@@ -490,7 +491,7 @@
 					<div class="col-md-4 text-center">
 						<div class="d-flex justify-content-center mb-3">
 							<span class="mr-2 text-white opacity-1">{{ 'home_page.follow_us' | translate }}</span>
-							<a href="#" class="mb-3 mb-md-0"
+							<a href="https://www.linkedin.com/company/coolincsa/" target="_blank" class="mb-3 mb-md-0"
 								><img src="assets/images/home-page/cool-inc/icons/linkedin.svg" alt=""
 							/></a>
 						</div>
@@ -499,7 +500,9 @@
 						</div>
 					</div>
 					<div class="col-md-4 text-center text-md-right powerd-by">
-						<a href="#"><img src="assets/images/home-page/cool-inc/powered-by-logo.svg" alt="" /></a>
+						<a href="https://bloovo.com/" target="_blank">
+							<img src="assets/images/home-page/cool-inc/powered-by-logo.svg" alt=""
+						/></a>
 					</div>
 				</div>
 			</div>
