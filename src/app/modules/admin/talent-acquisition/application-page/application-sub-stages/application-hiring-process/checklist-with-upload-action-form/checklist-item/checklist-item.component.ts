@@ -316,7 +316,11 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			checklist_id: this.item._id,
 			checked: false,
 			file: '',
-			...this.formGroup?.value,
+
+			input_definition: {
+				...this.item.input_definition,
+				answer: this.getInputDefinitionAnswers(),
+			},
 		};
 		this.checklistAction.updateChecklistItemValue(this.applicationId, updateChecklistItemPayload).subscribe(() => {
 			this.toastService.show(this.translateService.instant('talent_acquisition.action_done_successfully'), {
@@ -325,5 +329,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			});
 			this.checklistItemUpdated.emit();
 		});
+	}
+
+	getInputDefinitionAnswers(): any {
+		const formValues = this.formGroup?.value;
+		return formValues[this.item.input_definition.label];
 	}
 }
