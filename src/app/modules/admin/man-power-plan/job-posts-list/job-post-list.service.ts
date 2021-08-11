@@ -330,13 +330,13 @@ export class JobPostListService {
 		const copyJobPost = this.modalService.open(CopyJobPostModalComponent, { centered: true });
 		copyJobPost.result.then(
 			(data: any) => {
-                this.copyJobPost(id, data);
+                this.navigateToCopyJobPost(id, data);
 			},
 			() => {},
 		);
 	}
 
-	copyJobPost(id = '', params = {}): void {
+	navigateToCopyJobPost(id = '', params = {}): void {
         this.router.navigate([`/admin/man-power-plan/edit-vacancy/${id}`], {
             queryParams: params
         })

@@ -243,13 +243,15 @@ export class JobSubmitComponent implements OnInit {
 		};
 		this.jobPostListService.createWithFullDetails(data).subscribe(
 			() => {
-				const successMessage = this.isCopy
-					? 'man_power_plan.copy_job_success'
-					: 'man_power_plan.create_successful';
-				this.toastService.show(this.translateService.instant(successMessage), {
-					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
+				this.toastService.show(
+					this.translateService.instant(
+						this.isCopy ? 'man_power_plan.copy_job_success' : 'man_power_plan.create_successful',
+					),
+					{
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
 				this.doExtraActions().then(() => {
 					this.activeModal.close();
 					this.loading = false;
@@ -257,10 +259,7 @@ export class JobSubmitComponent implements OnInit {
 			},
 			_ => {
 				this.loading = false;
-			},
-			() => {
-				this.loading = false;
-			},
+			}
 		);
 	}
 
