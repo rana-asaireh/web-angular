@@ -124,8 +124,11 @@
 		"dropdown_values": {
 			"sectors": "Sectors",
 			"functional_area": "Functional Area",
+			"functional_areas": "Functional Areas",
 			"country_and_city": "Country and City",
 			"countries_cities": "Countries & Cities",
+			"countries": "Countries",
+			"cities": "Cities",
 			"city": "City",
 			"education_level": "Education Levels",
 			"university": "University",
@@ -632,7 +635,8 @@
 			"insert_choice": "Insert Choice",
 			"answer_choice": "Answer Choice",
 			"with_comment": "With Comment",
-			"please_clarify_your_answer": "Please clarify your Answer"
+			"please_clarify_your_answer": "Please clarify your Answer",
+			"dropdown_values": "Dropdown Values"
 		},
 		"dictionary": {
 			"create_new": "Create New",

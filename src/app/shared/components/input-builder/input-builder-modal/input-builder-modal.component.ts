@@ -3,6 +3,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FormGroup } from '@angular/forms';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
+import { InputBuilderService } from '../input-builder.service';
 
 @Component({
 	selector: 'hyr-input-builder-modal',
@@ -17,33 +18,18 @@ export class InputBuilderModalComponent implements OnInit {
 	@Output() formSubmitted = new EventEmitter<any>();
 	formGroup: FormGroup = new FormGroup({});
 
-	constructor(public activeModal: NgbActiveModal) {}
+	constructor(public activeModal: NgbActiveModal, private inputBuilderService: InputBuilderService) {}
 
 	ngOnInit(): void {}
-
-	formatPayLoad(): any {
-		const formValues = this.formGroup.value;
-		return {
-			placeholder: formValues.inputPlaceHolder ? formValues.inputPlaceHolder : '',
-			label: formValues.inputLabel,
-			type: formValues.inputTypes,
-			with_comment: formValues.withComment || false,
-			validations: {
-				exists: !!formValues.isRequired,
-			},
-			options: formValues.inputValues.map((option: any) => {
-				return {
-					option: option.choice,
-				};
-			}),
-		};
-	}
 
 	submitInput(): void {
 		this.formGroup.markAllAsTouched();
 		scrollToFirstInvalidControl();
 		if (this.formGroup.valid) {
-			this.activeModal.close({ value: this.formatPayLoad(), action: this.action });
+			this.activeModal.close({
+				value: this.inputBuilderService.formatPayLoad(this.formGroup),
+				action: this.action,
+			});
 		}
 	}
 }

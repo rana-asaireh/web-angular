@@ -5,9 +5,9 @@ export interface DynamicInput {
 	type: string;
 	validations: Validations;
 	options: Option[];
-	answer: string[];
+	answer?: string[];
 	with_comment: boolean;
-	comment: string;
+	comment?: string;
 	multi_select?: boolean;
 	dropdown_values_key?: string;
 }

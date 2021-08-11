@@ -418,3 +418,22 @@ export const INPUT_BUILDER_TYPES = {
 		value: 'Upload',
 	},
 };
+
+export const DROPDOWN_VALUES = {
+	SECTORS: 'sectors',
+	FUNCTIONAL_AREAS: 'functionalAreas',
+	COUNTRIES: 'countries',
+	CITIES: 'cities',
+	UNIVERSITIES: 'universities',
+	EDUCATION_LEVELS: 'educationLevels',
+	STUDY_MAJORS: 'studyMajors',
+	EXPERIENCE_LEVELS: 'experienceLevels',
+	GENDERS: 'genders',
+	MARITAL_STATUSES: 'maritalStatuses',
+	VISA_STATUSES: 'visaStatuses',
+	SKILLS: 'skills',
+	LANGUAGES: 'languages',
+	BENEFITS: 'benefits',
+	JOB_TYPES: 'jobTypes',
+	DEPARTMENTS: 'departments',
+};

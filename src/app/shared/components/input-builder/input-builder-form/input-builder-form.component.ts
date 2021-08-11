@@ -5,10 +5,11 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { INPUT_BUILDER_TYPES } from '@shared/constants';
+import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-input-builder-form',
@@ -32,6 +33,95 @@ export class InputBuilderFormComponent implements OnInit {
 			{ id: 4, key: INPUT_BUILDER_TYPES.DROPDOWN_VALUES.key, value: INPUT_BUILDER_TYPES.DROPDOWN_VALUES.value },
 			{ id: 3, key: INPUT_BUILDER_TYPES.DROPDOWN_LIST.key, value: INPUT_BUILDER_TYPES.DROPDOWN_LIST.value },
 			{ id: 3, key: INPUT_BUILDER_TYPES.UPLOAD.key, value: INPUT_BUILDER_TYPES.UPLOAD.value },
+		],
+		validation: {
+			required: true,
+		},
+	});
+	dropdownValues: InputBase<string> = new Dropdown({
+		key: 'dropdownValues',
+		label: 'settings.form_builder.dropdown_values',
+		options: [
+			{
+				id: 1,
+				key: DROPDOWN_VALUES.SECTORS,
+				value: this.translateService.instant('settings.dropdown_values.sectors'),
+			},
+			{
+				id: 1,
+				key: DROPDOWN_VALUES.FUNCTIONAL_AREAS,
+				value: this.translateService.instant('settings.dropdown_values.functional_areas'),
+			},
+			{
+				id: 1,
+				key: DROPDOWN_VALUES.COUNTRIES,
+				value: this.translateService.instant('settings.dropdown_values.countries'),
+			},
+			{
+				id: 1,
+				key: DROPDOWN_VALUES.CITIES,
+				value: this.translateService.instant('settings.dropdown_values.cities'),
+			},
+			{
+				id: 1,
+				key: DROPDOWN_VALUES.UNIVERSITIES,
+				value: this.translateService.instant('settings.dropdown_values.universities'),
+			},
+			{
+				id: 1,
+				key: DROPDOWN_VALUES.EDUCATION_LEVELS,
+				value: this.translateService.instant('settings.dropdown_values.educationLevels'),
+			},
+			{
+				id: 1,
+				key: DROPDOWN_VALUES.STUDY_MAJORS,
+				value: this.translateService.instant('settings.dropdown_values.studyMajors'),
+			},
+			{
+				id: 1,
+				key: DROPDOWN_VALUES.EXPERIENCE_LEVELS,
+				value: this.translateService.instant('settings.dropdown_values.experienceLevels'),
+			},
+			{
+				id: 1,
+				key: DROPDOWN_VALUES.GENDERS,
+				value: this.translateService.instant('settings.dropdown_values.genders'),
+			},
+			{
+				id: 1,
+				key: DROPDOWN_VALUES.MARITAL_STATUSES,
+				value: this.translateService.instant('settings.dropdown_values.maritalStatuses'),
+			},
+			{
+				id: 1,
+				key: DROPDOWN_VALUES.VISA_STATUSES,
+				value: this.translateService.instant('settings.dropdown_values.visaStatuses'),
+			},
+			{
+				id: 1,
+				key: DROPDOWN_VALUES.SKILLS,
+				value: this.translateService.instant('settings.dropdown_values.skills'),
+			},
+			{
+				id: 1,
+				key: DROPDOWN_VALUES.LANGUAGES,
+				value: this.translateService.instant('settings.dropdown_values.languages'),
+			},
+			{
+				id: 1,
+				key: DROPDOWN_VALUES.BENEFITS,
+				value: this.translateService.instant('settings.dropdown_values.benefits'),
+			},
+			{
+				id: 1,
+				key: DROPDOWN_VALUES.JOB_TYPES,
+				value: this.translateService.instant('settings.dropdown_values.jobTypes'),
+			},
+			{
+				id: 1,
+				key: DROPDOWN_VALUES.DEPARTMENTS,
+				value: this.translateService.instant('settings.dropdown_values.departments'),
+			},
 		],
 		validation: {
 			required: true,
@@ -92,6 +182,7 @@ export class InputBuilderFormComponent implements OnInit {
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
+		private translateService: TranslateService,
 		public activeModal: NgbActiveModal,
 		private fb: FormBuilder,
 	) {}
@@ -108,6 +199,7 @@ export class InputBuilderFormComponent implements OnInit {
 			this.inputTypes.value = this.inputData.type;
 			this.inputPlaceHolder.value = this.inputData.placeholder;
 			this.inputLabel.value = this.inputData.label;
+			this.dropdownValues.value = this.inputData.dropdown_values_key;
 		} else {
 			this.isRequired.value = this.isInputRequired;
 		}
@@ -115,6 +207,7 @@ export class InputBuilderFormComponent implements OnInit {
 		this.formGroup.addControl('inputTypes', this.inputsGenerator.generateFormControl(this.inputTypes));
 		this.formGroup.addControl('inputLabel', this.inputsGenerator.generateFormControl(this.inputLabel));
 		this.formGroup.addControl('inputPlaceHolder', this.inputsGenerator.generateFormControl(this.inputPlaceHolder));
+		this.formGroup.addControl('dropdownValues', this.inputsGenerator.generateFormControl(this.dropdownValues));
 		this.formGroup.addControl('isRequired', this.inputsGenerator.generateFormControl(this.isRequired));
 		this.formGroup.addControl('isNumber', this.inputsGenerator.generateFormControl(this.isNumber));
 		this.formGroup.addControl('inputLength', this.inputsGenerator.generateFormControl(this.inputLength));

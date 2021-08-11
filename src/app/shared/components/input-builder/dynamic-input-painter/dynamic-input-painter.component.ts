@@ -7,6 +7,7 @@ import { FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
+import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 
 @Component({
 	selector: 'hyr-dynamic-input-painter',
@@ -115,6 +116,46 @@ export class DynamicInputPainterComponent implements OnInit {
 				});
 
 				this.addSchemaControl('array');
+				break;
+			case this.inputBuilderTypes.DROPDOWN_VALUES.key:
+				this.inputSchema = new Dropdown({
+					key: this.inputData.label,
+					label: this.inputData.label,
+					config: {
+						isReadOnly: this.disabled,
+					},
+					validation: {
+						required: this.inputData?.validations?.exists,
+					},
+					options: this.inputData?.options.map((option1: { _id: string; option: string }, index) => {
+						return {
+							id: index,
+							key: option1._id,
+							value: option1.option,
+						};
+					}),
+				});
+				this.addSchemaControl();
+				break;
+			case this.inputBuilderTypes.DROPDOWN_LIST.key:
+				this.inputSchema = new Dropdown({
+					key: this.inputData.label,
+					label: this.inputData.label,
+					config: {
+						isReadOnly: this.disabled,
+					},
+					validation: {
+						required: this.inputData?.validations?.exists,
+					},
+					options: this.inputData?.options.map((option1: { _id: string; option: string }, index) => {
+						return {
+							id: index,
+							key: option1._id,
+							value: option1.option,
+						};
+					}),
+				});
+				this.addSchemaControl();
 				break;
 		}
 		if (this.inputData?.with_comment) {
