@@ -1,4 +1,4 @@
-<div class="w-100 h-100 bg-white">
+<div class="w-100 h-100 bg-white dictionary-list">
 	<div class="page-head">
 		<span class="font-weight-bold text-capitalize">{{ category }}</span>
 		<div class="d-flex align-items-center">
@@ -42,7 +42,7 @@
 			</tr>
 			<tbody>
 				<tr class="border-bottom" *ngFor="let dictionaryItem of dictionaryItemsList.docs; index as i">
-					<td class="text-headings">{{ dictionaryItem.key }}</td>
+					<td class="text-headings break-word-all">{{ dictionaryItem.key }}</td>
 					<td class="text-headings" *ngFor="let lang of languages; index as i">
 						{{ getLanguageValue(lang, dictionaryItem) }}
 					</td>
