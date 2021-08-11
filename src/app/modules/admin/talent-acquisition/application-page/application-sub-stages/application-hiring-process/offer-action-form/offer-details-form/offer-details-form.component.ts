@@ -448,7 +448,9 @@ export class OfferDetailsFormComponent implements OnInit {
 				.split('${Joining_Date}')
 				.join(yearMonthDay(generateDateObject(this.application.job_post?.extra_details?.joining_date)))
 				.split('${The_City_Of_Work}')
-				.join(this.application.job_post?.extra_details?.job_city?.job_post);
+				.join(this.application.job_post?.extra_details?.job_city?.job_post)
+				.split('${Candidate_Email}')
+				.join(this.application.jobseeker?.email);
 		}
 
 		return '';
