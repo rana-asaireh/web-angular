@@ -374,8 +374,7 @@ export class LeftNavService {
 					{
 						title: 'Questions Builder',
 						link: '/admin/job-question-builder',
-						// TODO :: add permessions
-						hasPermission: true,
+						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.QUESTIONNAIRE_LIST),
 					},
 					{
 						title: 'settings.evaluation_form.evaluation_forms',

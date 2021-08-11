@@ -69,10 +69,8 @@ export class DynamicInputPainterComponent implements OnInit {
 						required: this.inputData?.validations?.exists,
 					},
 				});
-				this.formGroup.addControl(
-					this.inputSchema.key,
-					this.inputsGenerator.generateFormControl(this.inputSchema),
-				);
+
+				this.addSchemaControl();
 				break;
 
 			case this.inputBuilderTypes.SINGLE_CHOICES.key:
@@ -93,10 +91,7 @@ export class DynamicInputPainterComponent implements OnInit {
 						required: this.inputData?.validations?.exists,
 					},
 				});
-				this.formGroup.addControl(
-					this.inputSchema.key,
-					this.inputsGenerator.generateFormControl(this.inputSchema),
-				);
+				this.addSchemaControl();
 				break;
 
 			case this.inputBuilderTypes.MULTIPLE_CHOICES.key:
@@ -119,10 +114,7 @@ export class DynamicInputPainterComponent implements OnInit {
 					},
 				});
 
-				this.formGroup.addControl(
-					this.inputSchema.key,
-					this.inputsGenerator.generateFormArray(this.inputSchema),
-				);
+				this.addSchemaControl('array');
 				break;
 		}
 		if (this.inputData?.with_comment) {
@@ -134,6 +126,22 @@ export class DynamicInputPainterComponent implements OnInit {
 				this.inputData.label + '_comment',
 				this.inputsGenerator.generateFormControl(this.comment),
 			);
+		}
+	}
+
+	addSchemaControl(type: string = 'control'): void {
+		switch (type) {
+			case 'control':
+				this.formGroup.addControl(
+					this.inputSchema.key,
+					this.inputsGenerator.generateFormControl(this.inputSchema),
+				);
+				break;
+			case 'array':
+				this.formGroup.addControl(
+					this.inputSchema.key,
+					this.inputsGenerator.generateFormArray(this.inputSchema),
+				);
 		}
 	}
 }

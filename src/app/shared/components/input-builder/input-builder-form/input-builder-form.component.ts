@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
@@ -8,7 +8,6 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { INPUT_BUILDER_TYPES } from '@shared/constants';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
-import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
@@ -17,11 +16,11 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 	styleUrls: ['./input-builder-form.component.scss'],
 })
 export class InputBuilderFormComponent implements OnInit {
-	@Input() action = 'create';
-	@Input() showValidations = true;
+	@Input() showValidations = false;
+	@Input() isInputRequired = true;
 	@Input() inputData: DynamicInput | undefined;
-	@Output() formSubmitted = new EventEmitter<any>();
-	formGroup: FormGroup = new FormGroup({});
+	@Input() formGroup: FormGroup = new FormGroup({});
+
 	inputTypes: InputBase<string> = new Dropdown({
 		key: 'inputTypes',
 		label: 'settings.form_builder.input_type',
@@ -85,7 +84,7 @@ export class InputBuilderFormComponent implements OnInit {
 	choice: InputBase<string> = new TextArea({
 		key: 'choice',
 		label: 'settings.form_builder.answer_choice',
-		config: { hideTopLabel: true, row: 1 },
+		config: { hideTopLabel: true, rows: 1 },
 	});
 	selectedCountryId = '';
 	sliderRange = null;
@@ -99,9 +98,6 @@ export class InputBuilderFormComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.initializeForm();
-		if (this.inputData) {
-			this.action = 'update';
-		}
 	}
 
 	initializeForm(): void {
@@ -112,17 +108,17 @@ export class InputBuilderFormComponent implements OnInit {
 			this.inputTypes.value = this.inputData.type;
 			this.inputPlaceHolder.value = this.inputData.placeholder;
 			this.inputLabel.value = this.inputData.label;
+		} else {
+			this.isRequired.value = this.isInputRequired;
 		}
-		this.formGroup = this.inputsGenerator.generateFormGroup([
-			this.inputTypes,
-			this.inputLabel,
-			this.inputPlaceHolder,
-			this.isRequired,
-			this.isNumber,
-			this.inputLength,
-			this.withComment,
-		]);
 
+		this.formGroup.addControl('inputTypes', this.inputsGenerator.generateFormControl(this.inputTypes));
+		this.formGroup.addControl('inputLabel', this.inputsGenerator.generateFormControl(this.inputLabel));
+		this.formGroup.addControl('inputPlaceHolder', this.inputsGenerator.generateFormControl(this.inputPlaceHolder));
+		this.formGroup.addControl('isRequired', this.inputsGenerator.generateFormControl(this.isRequired));
+		this.formGroup.addControl('isNumber', this.inputsGenerator.generateFormControl(this.isNumber));
+		this.formGroup.addControl('inputLength', this.inputsGenerator.generateFormControl(this.inputLength));
+		this.formGroup.addControl('withComment', this.inputsGenerator.generateFormControl(this.withComment));
 		this.formGroup.addControl('inputValues', this.fb.array([]));
 		// in update case init choices list values
 		this.inputData?.options.forEach((option: any) => {
@@ -159,31 +155,5 @@ export class InputBuilderFormComponent implements OnInit {
 
 	lengthSliderRangeChanged($event: any): void {
 		this.sliderRange = $event;
-	}
-
-	formatPayLoad(): any {
-		const formValues = this.formGroup.value;
-		return {
-			placeholder: formValues.inputPlaceHolder ? formValues.inputPlaceHolder : '',
-			label: formValues.inputLabel,
-			type: formValues.inputTypes,
-			with_comment: formValues.withComment ? formValues.withComment : false,
-			validations: {
-				exists: !!formValues.isRequired,
-			},
-			options: formValues.inputValues.map((option: any) => {
-				return {
-					option: option.choice,
-				};
-			}),
-		};
-	}
-
-	submitInput(): void {
-		this.formGroup.markAllAsTouched();
-		scrollToFirstInvalidControl();
-		if (this.formGroup.valid) {
-			this.formSubmitted.emit({ value: this.formatPayLoad(), action: this.action });
-		}
 	}
 }
