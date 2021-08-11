@@ -9,10 +9,14 @@ import { Observable } from 'rxjs';
 export class DefaultPathGuard implements CanActivate {
 	constructor(private currentUserService: CurrentUserService, private router: Router) {}
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
-		if (!this.currentUserService.isCurrentUserLoggedIn()) {
-			return true;
-		} else {
-			return this.router.parseUrl(this.currentUserService.getUserDefaultPage());
-		}
+		console.log(this.currentUserService);
+		console.log(this.router);
+		return true;
+		// if (!this.currentUserService.isCurrentUserLoggedIn()) {
+		// 	return true;
+		// }
+		// else {
+		// 	return this.router.parseUrl(this.currentUserService.getUserDefaultPage());
+		// }
 	}
 }
