@@ -1,3 +1,4 @@
+import { Approver } from '@shared/models/approver.model';
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { OrgStructure, Unit } from '@shared/models/org-structure';
@@ -12,7 +13,7 @@ import { SalaryScaleService } from '../../../../offer-settings/salary-scale/serv
 import { TranslateService } from '@ngx-translate/core';
 import { combineLatest } from 'rxjs';
 import { FIXED_ROLES_KEYS, JOB_POST_ITEM_ACTIONS, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
-import { JobPost, UnitApprover } from '@shared/models/job-post.model';
+import { JobPost, JobPostGETModel, UnitApprover } from '@shared/models/job-post.model';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { Location } from '@angular/common';
@@ -57,7 +58,7 @@ export class JobSubmitComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-        this.isCopy = this.activatedRoute?.snapshot?.queryParams?.copy_type;
+		this.isCopy = this.activatedRoute?.snapshot?.queryParams?.copy_type;
 		this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
 			this.id = params.get('id') as string;
 			if (this.id) {
@@ -88,10 +89,45 @@ export class JobSubmitComponent implements OnInit {
 				this.isFullDetails = true;
 				// here we need to load job post data
 				this.jobPostSubmitService.getJobPost(this.id).subscribe(response => {
+					if (this.isCopy) {
+						response = this.setupUnitsApproversAndHiringManagers(response);
+					}
 					this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(response);
 				});
 			}
 		});
+	}
+
+	// setup default unit approvers and hiring managers in case of copying a job post by manipulating job post details response
+	setupUnitsApproversAndHiringManagers(response: JobPostGETModel): JobPostGETModel {
+		return {
+			...response,
+			basic_details: {
+				...response.basic_details,
+				approvers: response.basic_details?.approvers?.map((approver, index) => {
+					return {
+						...approver,
+						admins: response.basic_details?.org_structure_units[index]?.approvers?.map(unitApprover => {
+							return {
+								_id: unitApprover,
+							};
+						}),
+					};
+				}) as Approver[],
+				hiring_managers: response.basic_details?.hiring_managers?.map((hiringManager, index) => {
+					return {
+						...hiringManager,
+						admins: response.basic_details?.org_structure_units[index]?.hiring_managers?.map(
+							unitHiringManager => {
+								return {
+									_id: unitHiringManager,
+								};
+							},
+						),
+					};
+				}),
+			},
+		};
 	}
 
 	submitJobForm(): void {
@@ -200,14 +236,16 @@ export class JobSubmitComponent implements OnInit {
 			levelsApprovers,
 			hiringManagers,
 		) as JobPost;
-        const copyJobObject = this.activatedRoute?.snapshot?.queryParams || {};
+		const copyJobObject = this.activatedRoute?.snapshot?.queryParams || {};
 		data = {
 			...data,
-            ...copyJobObject
+			...copyJobObject,
 		};
 		this.jobPostListService.createWithFullDetails(data).subscribe(
 			() => {
-                const successMessage = this.isCopy ? 'man_power_plan.copy_job_success' : 'man_power_plan.create_successful'
+				const successMessage = this.isCopy
+					? 'man_power_plan.copy_job_success'
+					: 'man_power_plan.create_successful';
 				this.toastService.show(this.translateService.instant(successMessage), {
 					classname: 'bg-success text-light',
 					delay: TOAST_DEFAULT_DELAY,
