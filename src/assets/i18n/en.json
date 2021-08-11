@@ -1111,11 +1111,12 @@
 		"edit_job": "Edit Job",
 		"country_of_residence": "Country Of Residence",
 		"jobs": "Jobs",
-    "copy_job": "Copy job post",
-    "new_vacancy": "New vacancy",
-    "replacement": "Replacement",
-    "applicants_names": "Applicants names",
-    "copy_job_success": "job post copied successfully",
+        "copy_job": "Copy Job Post",
+        "copy_job_button": "Copy and Request Job Post",
+        "new_vacancy": "New vacancy",
+        "replacement": "Replacement",
+        "applicants_names": "Applicants names",
+        "copy_job_success": "job post copied and requested successfully",
 		"is_visible_on_job_seeker_side": "Is visible on job seeker side"
 	},
 	"talent_acquisition": {
