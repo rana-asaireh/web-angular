@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { DictionaryLanguage } from '@shared/models/dictionary.model';
 
@@ -35,7 +36,7 @@ export class CreateDictionaryComponent implements OnInit {
 
 	generateForm(): void {
 		this.languages.forEach(language => {
-			const textBox = new TextBox({
+			const textBox = new TextArea({
 				key: language._id,
 				label: language.name,
 				placeholder: '',
