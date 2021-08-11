@@ -61,11 +61,11 @@ export class JobPostImportService {
 			basic_details: {
 				title,
 				org_structure,
-				org_structure_units: org_structure_units.split(',').map((unit: string) => unit.trim()),
-				recruiters: recruiters.split(',').map((recruiter: string) => recruiter.trim()),
+				org_structure_units: org_structure_units?.split(',')?.map((unit: string) => unit?.trim()),
+				recruiters: recruiters?.split(',')?.map((recruiter: string) => recruiter?.trim()),
 				approvers: approvers?.split(',')?.reduce((arr: any[], approverObject: string) => {
-					const approverItems = approverObject.split(':');
-					const object = arr.find((item: any) => item.unit_id === approverItems[0].trim());
+					const approverItems = approverObject?.split(':');
+					const object = arr.find((item: any) => item.unit_id === approverItems[0]?.trim());
 					if (object) {
 						object.admins.push(approverItems[1].trim());
 					} else {
@@ -77,7 +77,7 @@ export class JobPostImportService {
 					return arr;
 				}, []),
 				hiring_managers: hiring_managers?.split(',')?.reduce((arr: any[], approverObject: string) => {
-					const approverItems = approverObject.split(':');
+					const approverItems = approverObject?.split(':');
 					const object = arr.find((item: any) => item.unit_id === approverItems[0].trim());
 					if (object) {
 						object.admins.push(approverItems[1].trim());
@@ -118,11 +118,11 @@ export class JobPostImportService {
 				driving_license: preferable_driving_license,
 				country: preferable_applicant_country,
 				marital_status: preferable_marital_status,
-				skills: preferable_skills.split(',')?.map((skill: string) => skill.trim()),
-				languages: preferable_languages.split(',')?.map((language: string) => language.trim()),
+				skills: preferable_skills?.split(',')?.map((skill: string) => skill.trim()),
+				languages: preferable_languages?.split(',')?.map((language: string) => language.trim()),
 				visa_status: preferable_visa_status,
-				gender: preferable_gender.trim(),
-				nationalities: preferable_nationalities.split(',')?.map((country: string) => country.trim()),
+				gender: preferable_gender?.trim(),
+				nationalities: preferable_nationalities?.split(',')?.map((country: string) => country?.trim()),
 			},
 			selection_criteria: {
 				applicant_location: selection_criteria_applicant_country,

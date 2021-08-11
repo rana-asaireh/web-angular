@@ -1,8 +1,8 @@
 import { TranslateService } from '@ngx-translate/core';
-import { ToastService } from './../../../../../../shared/services/toast/toast.service';
-import { JobPostImportService } from './../job-post-import.service';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { JobPostImportService } from '../job-post-import.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { InputsGeneratorService } from './../../../../../../shared/components/form-inputs/services/inputs-generator.service';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { FormGroup } from '@angular/forms';
 import { Component, OnInit } from '@angular/core';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
@@ -18,7 +18,7 @@ import * as Excel from 'exceljs';
 	styleUrls: ['./job-post-import-modal.component.scss'],
 })
 export class JobPostImportModalComponent implements OnInit {
-	formGroup = new FormGroup({});
+	formGroup: FormGroup = new FormGroup({});
 	importType = new Radio({
 		key: 'import_type',
 		label: 'man_power_plan.',
@@ -40,10 +40,8 @@ export class JobPostImportModalComponent implements OnInit {
 				},
 			],
 		},
-		validation: { required: false },
 	});
 	bulkJobPosts!: FileUpload;
-
 	jobsList: any[] = [];
     errorsList: any[] = [];
 
@@ -57,7 +55,12 @@ export class JobPostImportModalComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.bulkJobPosts = new FileUpload({
+        this.setBulkJobPostsInput();
+		this.formGroup = this.inputsService.generateFormGroup([this.importType, this.bulkJobPosts]);
+	}
+
+    setBulkJobPostsInput(): void {
+        this.bulkJobPosts = new FileUpload({
 			key: 'bulkJobPosts',
 			label: '',
 			config: {
@@ -65,14 +68,12 @@ export class JobPostImportModalComponent implements OnInit {
 				hideTopLabel: true,
 				icon: 'upload_file',
 				classes: 'text-primary fs-40',
-
 				customValidator: (file: File): Observable<boolean> => {
 					return this.validateJobPostsFile(file);
 				},
 			},
 		});
-		this.formGroup = this.inputsService.generateFormGroup([this.importType, this.bulkJobPosts]);
-	}
+    }
 
 	uploadJobPostsAction(): void {
 		this.jobPostListService
