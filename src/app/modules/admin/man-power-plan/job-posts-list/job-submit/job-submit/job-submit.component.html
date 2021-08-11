@@ -35,6 +35,7 @@
 		(clicked)="seeFullDetails()"
 	></hyr-button>
 	<hyr-button
+		*ngIf="!isCopy"
 		type="button"
 		classes="btn-primary mw-sm-100 font-weight-bold fs-17 px-5"
 		(clicked)="submitJobForm()"
@@ -42,4 +43,11 @@
 		[loading]="loading"
 	>
 	</hyr-button>
+	<hyr-button
+		*ngIf="isCopy"
+		classes="btn-primary fs-17 light-shadow primary-radius primary-border primary-text font-weight-bold mw-sm-100 mx-0 mx-md-3 mb-3 mb-md-0"
+		label="man_power_plan.copy_job_button"
+		icon="content_copy"
+		(clicked)="submitJobForm()"
+	></hyr-button>
 </div>

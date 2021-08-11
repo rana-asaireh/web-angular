@@ -39,6 +39,7 @@ export class JobSubmitComponent implements OnInit {
 	salaryScaleLevels: ScaleLevel[] = [];
 	nominatedCandidatesCVsUploaded: boolean[] = [];
 	nominatedCandidatesEmailsUnique: boolean[] = [];
+	isCopy = false;
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -56,6 +57,7 @@ export class JobSubmitComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+        this.isCopy = this.activatedRoute?.snapshot?.queryParams?.copy_type;
 		this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
 			this.id = params.get('id') as string;
 			if (this.id) {
@@ -172,7 +174,7 @@ export class JobSubmitComponent implements OnInit {
 				});
 
 				if (this.isFullDetails) {
-					if (this.id) {
+					if (this.id && !this.isCopy) {
 						this.updateJobPost(formData, levelsApprovers, hiringManagers);
 					} else {
 						this.createWithFullDetails(formData, levelsApprovers, hiringManagers);
@@ -193,28 +195,35 @@ export class JobSubmitComponent implements OnInit {
 	}
 
 	createWithFullDetails(formData: any, levelsApprovers: UnitApprover[], hiringManagers: any[]): void {
-		this.jobPostListService
-			.createWithFullDetails(
-				this.jobPostSubmitService.fromFormModelToAPIModel(formData, levelsApprovers, hiringManagers) as JobPost,
-			)
-			.subscribe(
-				() => {
-					this.toastService.show(this.translateService.instant('man_power_plan.create_successful'), {
-						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					});
-					this.doExtraActions().then(() => {
-						this.activeModal.close();
-						this.loading = false;
-					});
-				},
-				_ => {
+		let data = this.jobPostSubmitService.fromFormModelToAPIModel(
+			formData,
+			levelsApprovers,
+			hiringManagers,
+		) as JobPost;
+        const copyJobObject = this.activatedRoute?.snapshot?.queryParams || {};
+		data = {
+			...data,
+            ...copyJobObject
+		};
+		this.jobPostListService.createWithFullDetails(data).subscribe(
+			() => {
+                const successMessage = this.isCopy ? 'man_power_plan.copy_job_success' : 'man_power_plan.create_successful'
+				this.toastService.show(this.translateService.instant(successMessage), {
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+				this.doExtraActions().then(() => {
+					this.activeModal.close();
 					this.loading = false;
-				},
-				() => {
-					this.loading = false;
-				},
-			);
+				});
+			},
+			_ => {
+				this.loading = false;
+			},
+			() => {
+				this.loading = false;
+			},
+		);
 	}
 
 	createWithBasicDetails(formData: any, levelsApprovers: UnitApprover[], hiringManagers: any[]): void {
