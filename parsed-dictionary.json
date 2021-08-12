@@ -122,8 +122,11 @@
 			"admin.users": "Users",
 			"dropdown_values.sectors": "Sectors",
 			"dropdown_values.functional_area": "Functional Area",
+			"dropdown_values.functional_areas": "Functional Areas",
 			"dropdown_values.country_and_city": "Country and City",
 			"dropdown_values.countries_cities": "Countries & Cities",
+			"dropdown_values.countries": "Countries",
+			"dropdown_values.cities": "Cities",
 			"dropdown_values.city": "City",
 			"dropdown_values.education_level": "Education Levels",
 			"dropdown_values.university": "University",
@@ -610,6 +613,7 @@
 			"form_builder.answer_choice": "Answer Choice",
 			"form_builder.with_comment": "With Comment",
 			"form_builder.please_clarify_your_answer": "Please clarify your Answer",
+			"form_builder.dropdown_values": "Dropdown Values",
 			"dictionary.create_new": "Create New",
 			"dictionary.export_excel_file": "Export Excel File",
 			"dictionary.key": "Key",
@@ -951,10 +955,7 @@
 		"registration": {},
 		"landing": {},
 		"page": {},
-		"page_not_found": {
-			"head": "عفوا هذه الصفحة غير موجودة",
-			"body": "الصفحة التي تبحث عنها غير موجودة"
-		},
+		"page_not_found": { "head": "عفوا هذه الصفحة غير موجودة", "body": "الصفحة التي تبحث عنها غير موجودة" },
 		"man_power_plan": {
 			"job_code": "Job code",
 			"job_templates": "Job Templates",
@@ -1484,7 +1485,8 @@
 			"reason?": "Reason?",
 			"matching_score": "Matching Score",
 			"applied": "Applied",
-			"questionnaire": "Questionnaire"
+			"questionnaire": "Questionnaire",
+			"save_item": "Save Item"
 		},
 		"candidate_search": {
 			"all_candidates": "All candidates",
@@ -1608,12 +1610,12 @@
 			"how_do_we_hire": "How Do We Hire?",
 			"application": "Application",
 			"initial_interview": "Initial Interview",
-			"assesment": "Assesment",
+			"assesment": "Assessment",
 			"final_interview": "Final Interview",
 			"offer": "Offer",
-			"we_are_looking_for_talent_like_you": "We are looking for talent like you!",
-			"cool_inc_searches_the_world_to_bring_the_very_best_in_luxury_lifestyle_experiences_direct_to_the_kingdom_of_saudi_arabia": "cool inc searches the world to bring the very best in luxury lifestyle experiences direct to the kingdom of saudi arabia.",
-			"every_cool_inc_experience_will_be_a_first_in_and_for_saudi_arabia_creating_a_more_vibrant_lifestyle_for_residents_and_visitors_building_exciting_careers_for_those_with_ambition_and_sparking_investment_opportunities_for_individuals_businesses_and_brands": "every cool inc experience will be a first in and for saudi arabia - creating a more vibrant lifestyle for residents and visitors, building exciting careers for those with ambition, and sparking investment opportunities for individuals, businesses and brands.",
+			"we_are_looking_for_talent_like_you": "We are looking for talent like you.",
+			"cool_inc_searches_the_world_to_bring_the_very_best_in_luxury_lifestyle_experiences_direct_to_the_kingdom_of_saudi_arabia": "cool Inc searches the world to bring the very best in luxury lifestyle experiences direct to the Kingdom of Saudi Arabia.",
+			"every_cool_inc_experience_will_be_a_first_in_and_for_saudi_arabia": "every cool inc experience will be a first in and for saudi arabia - creating a more vibrant lifestyle for residents and visitors, building exciting careers for those with ambition, and sparking investment opportunities for individuals, businesses and brands.",
 			"why_join_us": "Why join us",
 			"a_bright_future": "A bright future",
 			"with_us_you_ll_work_with_some_of_the_world_s_leading_brands_and_gain_insight_into_what_it_takes_to_create_and_deliver_exceptional_experiences_in_hospitality_dining_wellness_and_recreation": "With us, you’ll work with some of the world’s leading brands and gain insight into what it takes to create and deliver exceptional experiences in hospitality, dining, wellness and recreation.",
@@ -1626,7 +1628,7 @@
 			"we_build_our_high_performance_teams_on_aptitude_and_attitude_we_invest_in_training_and_development_to_nurture_and_upskill_and_fast_track_exceptional_talent": "We build our high-performance teams on aptitude and attitude. We invest in training and development to nurture and upskill, and fast-track exceptional talent.",
 			"mentoring_assessments_and_guidance": "Mentoring assessments and guidance",
 			"potential_valued_over_experience": "Potential valued over experience",
-			"hospitality_training_for_saudi_nationals": "Hospitality training for saudi nationals",
+			"hospitality_training_for_saudi_nationals": "Hospitality training for Saudi nationals",
 			"equality_of_opportunity_regardless_of_nationality_or_gender": "Equality of opportunity regardless of nationality or gender",
 			"individual_training_and_development_programs_for_every_employee": "Individual training and development programs for every employee",
 			"employee_benefits": "Employee benefits",
@@ -1634,7 +1636,7 @@
 			"performance_incentive_bonus": "Performance Incentive & Bonus",
 			"2021_cool_inc_all_rights_reserved": "© 2021 COOL INC. All rights reserved.",
 			"follow_us": "Follow us",
-			"reward_and_recognition_programs": "Reward and recognition programs"
+			"reward_and_recognition_programs": "Reward and Recognition Programs"
 		}
 	},
 	"ar": {
@@ -2524,10 +2526,7 @@
 		"registration": {},
 		"landing": {},
 		"page": {},
-		"page_not_found": {
-			"head": "عفوا هذه الصفحة غير موجودة",
-			"body": "الصفحة التي تبحث عنها غير موجودةة"
-		},
+		"page_not_found": { "head": "عفوا هذه الصفحة غير موجودة", "body": "الصفحة التي تبحث عنها غير موجودةة" },
 		"man_power_plan": {
 			"job_code": "كود الوظيفة",
 			"job_templates": "قوالب الوظائف",
@@ -3053,7 +3052,8 @@
 			"average_score": "متوسط ​​درجة",
 			"reason_with_question_mark": "سبب؟",
 			"matching_score": "نتيجة المطابقة",
-			"applied": "مطبقd"
+			"applied": "مطبق",
+			"save_item": "Saveitem"
 		},
 		"candidate_search": {
 			"all_candidates": "كل المرشحين",

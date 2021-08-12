@@ -69,6 +69,7 @@ import { DynamicInputPainterComponent } from './components/input-builder/dynamic
 import { TreeViewComponent } from './components/tree-view/tree-view.component';
 import { TreeViewChildComponent } from './components/tree-view/tree-view-child/tree-view-child.component';
 import { LanguageSelectorComponent } from './components/language-selector/language-selector.component';
+import { DropdownValuesRendererComponent } from './components/dropdown-values-renderer/dropdown-values-renderer.component';
 
 const components = [
 	TextBoxComponent,
@@ -124,6 +125,7 @@ const components = [
 	TreeViewComponent,
 	TreeViewChildComponent,
 	LanguageSelectorComponent,
+	DropdownValuesRendererComponent,
 ];
 
 @NgModule({

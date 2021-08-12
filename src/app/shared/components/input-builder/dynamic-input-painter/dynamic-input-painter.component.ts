@@ -1,6 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { InputBase } from '@shared/components/form-inputs/input-base';
-import { INPUT_BUILDER_TYPES } from '@shared/constants';
+import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { FormGroup } from '@angular/forms';
@@ -33,6 +33,7 @@ export class DynamicInputPainterComponent implements OnInit {
 	};
 	inputBuilderTypes = INPUT_BUILDER_TYPES;
 	comment!: InputBase<string>;
+	DROPDOWN_VALUES_SECTION_TYPES = DROPDOWN_VALUES_SECTION_TYPES;
 
 	constructor(private inputsGenerator: InputsGeneratorService) {}
 
@@ -123,17 +124,11 @@ export class DynamicInputPainterComponent implements OnInit {
 					label: this.inputData.label,
 					config: {
 						isReadOnly: this.disabled,
+						isSearchable: true,
 					},
 					validation: {
 						required: this.inputData?.validations?.exists,
 					},
-					options: this.inputData?.options.map((option1: { _id: string; option: string }, index) => {
-						return {
-							id: index,
-							key: option1._id,
-							value: option1.option,
-						};
-					}),
 				});
 				this.addSchemaControl();
 				break;
@@ -143,6 +138,7 @@ export class DynamicInputPainterComponent implements OnInit {
 					label: this.inputData.label,
 					config: {
 						isReadOnly: this.disabled,
+						isSearchable: true,
 					},
 					validation: {
 						required: this.inputData?.validations?.exists,
