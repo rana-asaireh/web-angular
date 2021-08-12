@@ -430,6 +430,7 @@
 	"man_power_plan": {
 		"budgeted_vacancies": "Budgeted Vacancies",
 		"published_jobs": "Published Jobs",
+        "job_questionnaires": "قائمة الاستبيانات",
 		"job_requisitions": "Job Requisitions",
 		"budget": "الميزانية",
 		"request_job": "اطلب الوظيفة",
@@ -476,7 +477,8 @@
 		"select_expiry_date": "حدد تاريخ الانتهاء",
 		"success": "تمت العملية بنجاح",
 		"publish_job_post_confirmation_title":  "نشر الوظيفة",
-		"publish_job_post_confirmation_body": "هل أنت متأكد أنك تريد نشر هذا المنصب الوظيفي؟"
+		"publish_job_post_confirmation_body": "هل أنت متأكد أنك تريد نشر هذا المنصب الوظيفي؟",
+        "is_visible_on_job_seeker_side":"ظاهر للباحث عن عمل"
 	},
 	"talent_acquisition": {
         "create_new_folder": "إنشاء مجلد جديد",

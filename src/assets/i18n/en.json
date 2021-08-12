@@ -965,7 +965,7 @@
 	"man_power_plan": {
 		"job_code": "Job code",
 		"job_templates": "Job Templates",
-        "job_question_groups": "Job Questions Groups",
+        "job_questionnaires": "Job Questionnaires",
 		"man_power_plan": "Man Power Plan",
 		"budgeted_vacancies": "Budgeted Vacancies",
 		"published_jobs": "Published Jobs",
