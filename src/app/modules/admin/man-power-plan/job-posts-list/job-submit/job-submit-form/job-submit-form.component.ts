@@ -50,7 +50,7 @@ import { isScrolledNearEndBy } from '@shared/utilities/dropdown-scroll';
 import { JobPostSubmitService } from '../job-post-submit.service';
 import { JobPostFieldService } from '../job-post-field/job-post-field.service';
 import { JobQuestionsService } from '../../../../job-questions-builder/service/job-questions.service';
-import { JobQuestions } from '@shared/models/job-questions.model';
+import { JobQuestions, JobQuestionsGroup } from '@shared/models/job-questions.model';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -782,6 +782,22 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	loadJobQuestionGroups(term?: any): void {
 		this.jobQuestionsService.getAll(1, { query: term || '' }).subscribe((questionsList: JobQuestions) => {
 			this.jobQuestionsInfo = { jobQuestionsList: questionsList, term: term || '' };
+
+			let questionIndex = 0;
+			if (
+				this.formInitialValue &&
+				this.formInitialValue.selectedQuestionnaire &&
+				this.formInitialValue.selectedQuestionnaire._id
+			) {
+				questionIndex = questionsList.docs.findIndex((question: JobQuestionsGroup) => {
+					return question._id === this.formInitialValue.selectedQuestionnaire?._id;
+				});
+
+				if (questionIndex < 0) {
+					questionsList.docs.push(this.formInitialValue.selectedQuestionnaire);
+				}
+			}
+
 			this.populateDropdownValues(questionsList, 'jobQuestionsGroups', false);
 		});
 	}

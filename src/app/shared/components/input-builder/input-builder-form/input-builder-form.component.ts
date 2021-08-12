@@ -81,6 +81,9 @@ export class InputBuilderFormComponent implements OnInit {
 	choice: InputBase<string> = new TextArea({
 		key: 'choice',
 		label: 'settings.form_builder.answer_choice',
+		validation: {
+			required: true,
+		},
 		config: { hideTopLabel: true, rows: 1 },
 	});
 	selectedCountryId = '';

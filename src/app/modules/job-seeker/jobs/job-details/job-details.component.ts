@@ -91,7 +91,7 @@ export class JobDetailsComponent implements OnInit {
 			if (
 				this.jobDetails.questionnaire &&
 				this.jobDetails.questionnaire._id &&
-				!this.jobDetails.questionnaire._deleted
+				!this.jobDetails.questionnaire.deleted
 			) {
 				this.openQuestionModal();
 			} else {
