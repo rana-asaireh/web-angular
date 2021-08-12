@@ -131,8 +131,8 @@ export const ADMIN_ROLES = {
 	AGENCY_LIST: 'agency_list',
 	QUESTIONNAIRE_LIST: 'questionnaire_list',
 	QUESTIONNAIRE_CREATE: 'questionnaire_create',
-	QUESTIONNAIRE_DELETE: 'questionnaire_update',
-	QUESTIONNAIRE_UPDATE: 'questionnaire_delete',
+	QUESTIONNAIRE_DELETE: 'questionnaire_delete',
+	QUESTIONNAIRE_UPDATE: 'questionnaire_update',
 };
 
 export function getPaginationInitials(): Pagination {

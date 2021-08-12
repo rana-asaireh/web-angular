@@ -34,14 +34,17 @@ export class JobQuestionnaireModalComponent implements OnInit {
 
 	submitQuestionnaire(): void {
 		const questions: DynamicInput[] = [];
+		this.formGroup.markAllAsTouched();
 
 		// add answers to questions schema
 		this.questionsList.forEach((question: DynamicInput) => {
 			for (const [key, value] of Object.entries(this.formGroup.value as any)) {
 				if (question.label === key) {
-					question.answer = typeof value === 'string' ? ([value] as string[]) : (value as string[]);
-					if (this.formGroup.value[key + '_comment']) {
-						question.comment = this.formGroup.value[key + '_comment'];
+					if (value) {
+						question.answer = typeof value === 'string' ? ([value] as string[]) : (value as string[]);
+						if (this.formGroup.value[key + '_comment']) {
+							question.comment = this.formGroup.value[key + '_comment'];
+						}
 					}
 				}
 			}

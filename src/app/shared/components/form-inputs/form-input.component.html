@@ -111,7 +111,7 @@
 	</div>
 
 	<!--Validation messages-->
-	<div class="error-messages text-danger fs-11">
+	<div class="error-messages text-danger fs-11" *ngIf="!input.config?.isReadOnly">
 		<!--<div *ngIf="!isFormValid && (form.dirty || form.touched)">Form Invalid</div>-->
 		<div
 			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.email"
