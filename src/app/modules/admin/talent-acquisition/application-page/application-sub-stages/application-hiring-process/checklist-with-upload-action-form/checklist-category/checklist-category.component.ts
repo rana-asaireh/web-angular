@@ -15,7 +15,7 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 })
 export class ChecklistCategoryComponent implements OnChanges, OnInit {
 	@Input() category!: ActionCategory;
-	@Input() currentStage!: Stage;
+	@Input() currentStage: Stage | null = null;
 	@Input() applicationId = '';
 	@Input() checklistValues!: ChecklistResponse[];
 	@Input() jobPost: JobPostGETModel | null = null;

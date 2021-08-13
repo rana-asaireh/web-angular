@@ -9,21 +9,27 @@ import { Stage } from '@shared/models/stages.model';
 	styleUrls: ['./my-job-item.component.scss'],
 })
 export class MyJobItemComponent implements OnInit {
-	constructor() {}
-
 	@Input() jobItem!: Applicant;
-	@Input() stages: Stage[] = [];
 	public isCollapsed = true;
 	stageActions = STAGE_ACTIONS;
+	currentStage: Stage | null = null;
+
+	constructor() {}
 
 	ngOnInit(): void {
 		this.jobItem.stages = (this.jobItem.stages as Array<Stage2>).reverse();
+		this.currentStage =
+			this.jobItem.job_post.stages_clone.find((stage: Stage) => {
+				return stage._id === this.jobItem.current_stage.stage._id;
+			}) || null;
 	}
 
 	getActiveStageIndex(): number {
-		return this.stages.findIndex((stage: Stage) => {
-			return (this.jobItem.current_stage.stage.name as string) === stage.name;
-		});
+		return (
+			this.jobItem.stages?.findIndex((stage: Stage2) => {
+				return (this.jobItem.current_stage.stage.name as string) === stage.stage;
+			}) || -1
+		);
 	}
 
 	isStage(actionName: string): boolean {

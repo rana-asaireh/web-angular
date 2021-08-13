@@ -13,6 +13,7 @@ import { Skill } from './skills.model';
 import { VisaStatus } from './visa-status.model';
 import { Approver } from '@shared/models/approver.model';
 import { NominatedCandidate } from './nominated-candidate.model';
+import { Stage } from './stages.model';
 
 export interface UnitApprover {
 	unit_id: string;
@@ -270,6 +271,7 @@ export interface JobPostGETModel {
 	visible_to_jobseeker: boolean;
 	questionnaire: any;
 	hidden_fields?: HiddenFields;
+	stages_clone: Stage[];
 }
 
 export interface JobPosts {

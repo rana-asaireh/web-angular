@@ -17,7 +17,6 @@ import { downloadFile } from '@shared/utilities/download-file';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ChecklistModalComponent } from './checklist-modal/checklist-modal.component';
 import { User } from '@shared/models/user.model';
-import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 
 @Component({
 	selector: 'hyr-checklist-item',
@@ -43,7 +42,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		[IN_CHARGE.AGENCY]: 2,
 		[IN_CHARGE.CANDIDATE]: 1,
 	};
-	inputSchema: any;
 	inchargeSortedByPriority: string[] = [];
 	constructor(
 		private checklistItemService: ChecklistItemService,
@@ -54,7 +52,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		private checklistAction: ChecklistActionService,
 		private filesService: FilesService,
 		private modalService: NgbModal,
-		private inputsGenerator: InputsGeneratorService,
 	) {}
 
 	ngOnInit(): void {
@@ -88,20 +85,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				});
 			});
 		}
-
-		this.inputSchema = new TextArea({
-			key: this.item.input_definition.label,
-			label: this.item.input_definition.label,
-			value: this.item.input_definition.answer ? this.item.input_definition.answer[0] : '',
-			placeholder: this.item.input_definition.placeholder
-				? this.item.input_definition.placeholder
-				: this.item.input_definition.label,
-			validation: {
-				required: this.item.input_definition?.validations?.exists,
-			},
-		});
-
-		this.formGroup?.addControl(this.inputSchema.key, this.inputsGenerator.generateFormControl(this.inputSchema));
 	}
 
 	checkboxUpdated(event: any): void {
