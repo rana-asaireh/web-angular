@@ -122,6 +122,7 @@ export class DynamicInputPainterComponent implements OnInit {
 				this.inputSchema = new Dropdown({
 					key: this.inputData.label,
 					label: this.inputData.label,
+					value: this.inputData.answer ? this.inputData.answer[0] : '',
 					config: {
 						isReadOnly: this.disabled,
 						isSearchable: true,
@@ -136,6 +137,7 @@ export class DynamicInputPainterComponent implements OnInit {
 				this.inputSchema = new Dropdown({
 					key: this.inputData.label,
 					label: this.inputData.label,
+					value: this.inputData.answer ? this.inputData.answer[0] : '',
 					config: {
 						isReadOnly: this.disabled,
 						isSearchable: true,

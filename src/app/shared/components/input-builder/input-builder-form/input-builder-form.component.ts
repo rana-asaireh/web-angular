@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
@@ -16,7 +16,7 @@ import { TranslateService } from '@ngx-translate/core';
 	templateUrl: './input-builder-form.component.html',
 	styleUrls: ['./input-builder-form.component.scss'],
 })
-export class InputBuilderFormComponent implements OnInit {
+export class InputBuilderFormComponent implements OnInit, OnDestroy {
 	@Input() showValidations = false;
 	@Input() isInputRequired = true;
 	@Input() inputData: DynamicInput | undefined;
@@ -194,6 +194,11 @@ export class InputBuilderFormComponent implements OnInit {
 		this.initializeForm();
 	}
 
+	ngOnDestroy(): void {
+		// on destroy remove controls
+		this.removeAllControls();
+	}
+
 	initializeForm(): void {
 		// in update case init the values
 		if (this.inputData) {
@@ -210,7 +215,6 @@ export class InputBuilderFormComponent implements OnInit {
 		this.formGroup.addControl('inputTypes', this.inputsGenerator.generateFormControl(this.inputTypes));
 		this.formGroup.addControl('inputLabel', this.inputsGenerator.generateFormControl(this.inputLabel));
 		this.formGroup.addControl('inputPlaceHolder', this.inputsGenerator.generateFormControl(this.inputPlaceHolder));
-		this.formGroup.addControl('dropdownValues', this.inputsGenerator.generateFormControl(this.dropdownValues));
 		this.formGroup.addControl('isRequired', this.inputsGenerator.generateFormControl(this.isRequired));
 		this.formGroup.addControl('isNumber', this.inputsGenerator.generateFormControl(this.isNumber));
 		this.formGroup.addControl('inputLength', this.inputsGenerator.generateFormControl(this.inputLength));
@@ -225,6 +229,18 @@ export class InputBuilderFormComponent implements OnInit {
 				}),
 			);
 		});
+	}
+
+	removeAllControls(): void {
+		this.formGroup.removeControl('inputTypes');
+		this.formGroup.removeControl('inputLabel');
+		this.formGroup.removeControl('inputPlaceHolder');
+		this.formGroup.removeControl('dropdownValues');
+		this.formGroup.removeControl('isRequired');
+		this.formGroup.removeControl('isNumber');
+		this.formGroup.removeControl('inputLength');
+		this.formGroup.removeControl('withComment');
+		this.formGroup.removeControl('inputValues');
 	}
 
 	// list of answer options
@@ -251,5 +267,13 @@ export class InputBuilderFormComponent implements OnInit {
 
 	lengthSliderRangeChanged($event: any): void {
 		this.sliderRange = $event;
+	}
+
+	inputTypesChanged($event: any): void {
+		if ($event.id === INPUT_BUILDER_TYPES.DROPDOWN_VALUES.key) {
+			this.formGroup.addControl('dropdownValues', this.inputsGenerator.generateFormControl(this.dropdownValues));
+		} else {
+			this.formGroup.removeControl('dropdownValues');
+		}
 	}
 }

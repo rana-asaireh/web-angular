@@ -1,4 +1,4 @@
-import { USER_TYPES, CHECKLIST_STATUS, CHECKLIST_STATUS_CODE, IN_CHARGE } from '@shared/constants';
+import { USER_TYPES, CHECKLIST_STATUS, CHECKLIST_STATUS_CODE, IN_CHARGE, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { ChecklistAction, ChecklistResponse } from '@shared/models/checklist.mode';
 import { ChecklistActionService } from '../checklist-action.service';
 import { ActionCategory } from '@shared/models/stages.model';
@@ -67,18 +67,26 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		this.lastAction = this.getLastItem(this.itemValue?.actions || []) as ChecklistAction;
 		this.enabledChecklistItem = this.isEnabledChecklistItem();
 		this.inchargeSortedByPriority = this.getInchargeSortedByPriority(this.item.incharge);
+		const inputsArray: InputBase[] = [];
 		if (this.item) {
 			if (!this.formGroup) {
-				this.inputField = this.checklistItemService.getItemInput(this.item);
-				this.formGroup = this.inputsGeneratorService.generateFormGroup([this.inputField]);
+				if (!this.item.input_definition?.type) {
+					this.inputField = this.checklistItemService.getItemInput(this.item);
+					inputsArray.push(this.inputField);
+				}
+				this.formGroup = this.inputsGeneratorService.generateFormGroup(inputsArray);
 			}
-			if (this.enabledChecklistItem) {
-				this.formGroup.get(this.inputField.key)?.enable();
+			if (!this.item.input_definition?.type) {
+				if (this.enabledChecklistItem) {
+					this.formGroup.get(this.inputField.key)?.enable();
+				} else {
+					this.formGroup.get(this.inputField.key)?.disable();
+				}
 			} else {
-				this.formGroup.get(this.inputField.key)?.disable();
+				this.item.input_definition.answer = this.lastAction?.input_definition.answer;
 			}
 		}
-		if (this.itemValue && this.formGroup && !this.item?.document) {
+		if (this.itemValue && this.formGroup && !this.item?.document && !this.item.input_definition?.type) {
 			Promise.resolve().then(() => {
 				this.formGroup?.patchValue({
 					[this.inputField.key]: this.lastAction?.checked,
@@ -314,8 +322,11 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		});
 	}
 
-	getInputDefinitionAnswers(): any {
+	getInputDefinitionAnswers(): any[] {
 		const formValues = this.formGroup?.value;
-		return formValues[this.item.input_definition.label];
+		if (this.item.input_definition.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES.key) {
+			return formValues[this.item.input_definition.label];
+		}
+		return [formValues[this.item.input_definition.label]];
 	}
 }
