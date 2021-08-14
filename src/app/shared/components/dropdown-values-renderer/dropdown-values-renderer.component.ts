@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { apiPaths } from '@shared/api-paths';
 import { DROPDOWN_VALUES } from '@shared/constants';
@@ -33,7 +33,11 @@ export class DropdownValuesRendererComponent implements OnInit {
 	@Output() dropDownChanged: EventEmitter<any> = new EventEmitter();
 	fieldSchema!: Dropdown<{}>;
 
-	constructor(private listService: ListService, private inputsGenerator: InputsGeneratorService) {}
+	constructor(
+		private listService: ListService,
+		private inputsGenerator: InputsGeneratorService,
+		private ref: ChangeDetectorRef,
+	) {}
 
 	ngOnInit(): void {
 		this.initControl();
@@ -79,6 +83,7 @@ export class DropdownValuesRendererComponent implements OnInit {
 				};
 			}),
 		);
+		this.ref.detectChanges();
 	}
 
 	// on list cleared  reset the search items list

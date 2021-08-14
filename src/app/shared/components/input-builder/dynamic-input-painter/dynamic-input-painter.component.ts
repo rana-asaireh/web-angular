@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
@@ -35,7 +35,7 @@ export class DynamicInputPainterComponent implements OnInit {
 	comment!: InputBase<string>;
 	DROPDOWN_VALUES_SECTION_TYPES = DROPDOWN_VALUES_SECTION_TYPES;
 
-	constructor(private inputsGenerator: InputsGeneratorService) {}
+	constructor(private inputsGenerator: InputsGeneratorService, private ref: ChangeDetectorRef) {}
 
 	ngOnInit(): void {
 		if (this.inputData) {
@@ -131,7 +131,7 @@ export class DynamicInputPainterComponent implements OnInit {
 						required: this.inputData?.validations?.exists,
 					},
 				});
-				this.addSchemaControl();
+				// no need here to add the dropdown to from as the dropdown-values-renderer will add it
 				break;
 			case this.inputBuilderTypes.DROPDOWN_LIST.key:
 				this.inputSchema = new Dropdown({
@@ -166,6 +166,7 @@ export class DynamicInputPainterComponent implements OnInit {
 				this.inputsGenerator.generateFormControl(this.comment),
 			);
 		}
+		this.ref.detectChanges();
 	}
 
 	addSchemaControl(type: string = 'control'): void {
