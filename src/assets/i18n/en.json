@@ -1614,5 +1614,12 @@
 		"2021_cool_inc_all_rights_reserved": "© 2021 COOL INC. All rights reserved.",
 		"follow_us": "Follow us",
 		"reward_and_recognition_programs": "Reward and Recognition Programs"
+	},
+	"technical_settings": {
+		"add_national_id": "Add National ID",
+		"default_values": "Default Values",
+		"job_seeker": "Job Seeker",
+		"job_post": "Job Post",
+		"sign_up": "Sign up"
 	}
 }

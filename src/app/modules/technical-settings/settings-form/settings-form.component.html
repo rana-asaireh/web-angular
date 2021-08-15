@@ -1,0 +1,65 @@
+<div class="h-100 d-flex flex-column bg-white">
+	<div class="page-head">
+		<h2 class="fs-20 text-capitalize">{{ 'others.settings' | translate }}</h2>
+	</div>
+	<form [formGroup]="formGroup" class="p-4">
+		<h6 class="my-2 fs-16">{{ 'technical_settings.default_values' | translate }}:</h6>
+		<div class="row p-2">
+			<div class="col-md-6 bg-body p-2">
+				<span class="font-weight-bold fs-15">{{ 'technical_settings.job_seeker' | translate }}</span>
+				<div class="my-3">
+					<hyr-form-input
+						[input]="jobSeekerCountryOfResidence"
+						[form]="formGroup"
+						(dropDownSearch)="dropdownSearched($event, jobSeekerCountryOfResidence)"
+					></hyr-form-input>
+				</div>
+				<div class="my-3">
+					<hyr-form-input
+						[input]="jobSeekerNationality"
+						[form]="formGroup"
+						(dropDownSearch)="dropdownSearched($event, jobSeekerNationality)"
+					></hyr-form-input>
+				</div>
+				<div class="my-3">
+					<hyr-form-input
+						[input]="jobSeekerSector"
+						[form]="formGroup"
+						(dropDownSearch)="dropdownSearched($event, jobSeekerSector)"
+					></hyr-form-input>
+				</div>
+			</div>
+			<div class="col-md-6 bg-body p-2">
+				<span class="font-weight-bold fs-15">{{ 'technical_settings.job_post' | translate }}</span>
+				<div class="my-3">
+					<hyr-form-input
+						[input]="jobPostCountryOfResidence"
+						[form]="formGroup"
+						(dropDownSearch)="dropdownSearched($event, jobPostCountryOfResidence)"
+					></hyr-form-input>
+				</div>
+				<div class="my-3">
+					<hyr-form-input
+						[input]="jobPostNationality"
+						[form]="formGroup"
+						(dropDownSearch)="dropdownSearched($event, jobPostNationality)"
+					></hyr-form-input>
+				</div>
+				<div class="my-3">
+					<hyr-form-input
+						[input]="jobPostSector"
+						[form]="formGroup"
+						(dropDownSearch)="dropdownSearched($event, jobPostSector)"
+					></hyr-form-input>
+				</div>
+			</div>
+		</div>
+		<div class="my-3">
+			<h6 class="fs-16">{{ 'technical_settings.sign_up' | translate }}:</h6>
+			<div>
+				<hyr-form-input [input]="addNationalId" [form]="formGroup"></hyr-form-input>
+			</div>
+		</div>
+		<hyr-button label="others.submit" classes="btn-primary"></hyr-button>
+	</form>
+</div>
