@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { apiPaths } from '@shared/api-paths';
 import { DROPDOWN_VALUES } from '@shared/constants';
@@ -11,7 +11,7 @@ import { InputsGeneratorService } from '../form-inputs/services/inputs-generator
 	templateUrl: './dropdown-values-renderer.component.html',
 	styleUrls: ['./dropdown-values-renderer.component.scss'],
 })
-export class DropdownValuesRendererComponent implements OnInit {
+export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 	@Input() form: FormGroup | null = null;
 	@Input() dropdownKey: DROPDOWN_VALUES | null = null;
 	// DROPDOWN_VALUES_SECTION_TYPES
@@ -43,7 +43,12 @@ export class DropdownValuesRendererComponent implements OnInit {
 		this.initControl();
 	}
 
+	ngOnChanges(): void {
+		this.initControl();
+	}
+
 	initControl(): void {
+		// define once
 		if (this.form && this.dropdownKey && this.dropdownType && !this.fieldSchema) {
 			this.fieldSchema = new Dropdown({
 				...this.inputSchema,
@@ -83,9 +88,34 @@ export class DropdownValuesRendererComponent implements OnInit {
 				};
 			}),
 		);
+		// check for the option if it in the first 10 items, else load its details from backend and add it to the list
+		this.checkIfCurrentValueExist();
 		this.ref.detectChanges();
 	}
 
+	checkIfCurrentValueExist(): void {
+		const currentOption = this.fieldSchema.options?.find(option => {
+			if (this.form) {
+				return option.key === this.form.value[this.fieldSchema.key];
+			}
+			return false;
+		});
+		if (!currentOption && this.form && this.dropdownKey) {
+			this.listService
+				.getItem(
+					apiPaths.admin.dropdownValues[this.dropdownKey],
+					this.form.value[this.fieldSchema.key],
+					this.dropdownType,
+				)
+				.subscribe(data => {
+					this.fieldSchema.options?.unshift({
+						id: this.fieldSchema.options.length,
+						key: data._id,
+						value: data[this.dropdownType],
+					});
+				});
+		}
+	}
 	// on list cleared  reset the search items list
 	dropDownCleared(): void {}
 }
