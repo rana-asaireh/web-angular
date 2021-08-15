@@ -8,6 +8,7 @@ import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { CountriesList } from '@shared/models/countries-and-cities.model';
 import { SectorsList } from '@shared/models/sectors.model';
 import { populateDropDownItems } from '@shared/utilities/drop-down-items';
+import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { combineLatest, Observable } from 'rxjs';
 import { CountriesAndCitiesService } from '../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { SectorsService } from '../../admin/dropdown-values/sectors/sectors.service';
@@ -165,5 +166,13 @@ export class SettingsFormComponent implements OnInit {
 		loadData.subscribe(data => {
 			input.options = populateDropDownItems(data.docs);
 		});
+	}
+
+	formSubmitted(): void {
+		this.formGroup.markAllAsTouched();
+		scrollToFirstInvalidControl();
+		if (this.formGroup.valid) {
+			// TODO: send the data
+		}
 	}
 }
