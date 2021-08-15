@@ -13,7 +13,9 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { downloadFile } from '@shared/utilities/download-file';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
+import { FormGroup } from '@angular/forms';
 import { Observable } from 'rxjs';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 
 @Component({
 	selector: 'hyr-job-templates-list',
@@ -29,14 +31,17 @@ export class JobTemplatesListComponent implements OnInit {
 		status: FilterStatusOptions.ACTIVE,
 	};
 	canUpsert = false;
+	bulkCvs!: FileUpload;
+	formGroup: FormGroup = new FormGroup({});
 
 	constructor(
 		public modalService: NgbModal,
 		public translateService: TranslateService,
-		private jobTemplateService: JobTemplateService,
+		public jobTemplateService: JobTemplateService,
 		private toastService: ToastService,
 		private router: Router,
 		private currentUserService: CurrentUserService,
+		private inputsGeneratorService: InputsGeneratorService,
 	) {}
 
 	ngOnInit(): void {
@@ -53,9 +58,9 @@ export class JobTemplatesListComponent implements OnInit {
 		});
 	}
 
-	importBulkJobTemplate(): FileUpload {
-		return new FileUpload({
-			key: 'bulJobTemplates',
+	importBulkJobTemplate(): void {
+		this.bulkCvs = new FileUpload({
+			key: 'bulCvs',
 			label: 'agency.import_bulk_cv',
 			validation: { required: false },
 			config: {
@@ -65,10 +70,16 @@ export class JobTemplatesListComponent implements OnInit {
 				buttonClasses: 'btn-primary w-100',
 				showPreviewContainer: false,
 				customValidator: (file: File): Observable<boolean> => {
-					return this.jobTemplateService.validateJobTemplateFile(file);
+					const validateJobTemplateFileObservable = this.jobTemplateService.validateJobTemplateFile(file);
+					validateJobTemplateFileObservable.subscribe(() => {
+						this.getJobTemplates();
+					});
+					return validateJobTemplateFileObservable;
 				},
+				classes: 'w-100',
 			},
 		});
+		this.formGroup = this.inputsGeneratorService.generateFormGroup([this.bulkCvs]);
 	}
 
 	initRoles(): void {
@@ -135,5 +146,11 @@ export class JobTemplatesListComponent implements OnInit {
 
 	onEdit(templateId: string): void {
 		this.router.navigate([`/admin/job-templates/${templateId}`]);
+	}
+
+	validateJobTemplateFile($event: any): void {
+		this.jobTemplateService.validateJobTemplateFile($event).subscribe(() => {
+			this.getJobTemplates();
+		});
 	}
 }

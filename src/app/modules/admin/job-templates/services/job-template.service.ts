@@ -123,12 +123,6 @@ export class JobTemplateService {
 		};
 	}
 
-	validateBulkCvs(cvs: any): Observable<any> {
-		return this.http.patch(apiPaths.agency.validateBulkCvs, cvs, {
-			params: new HttpParams().append(SUPPRESS_ERRORS_FLAG, 'true'),
-		});
-	}
-
 	showErrorsListPopup(errorResponse: ErrorResponse): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 		const errorsMap = {};
@@ -158,5 +152,11 @@ export class JobTemplateService {
 
 		modal.componentInstance.header = this.translateService.instant('others.validation_errors');
 		modal.componentInstance.type = MODAL_TYPES.ERROR;
+	}
+
+	validateBulkCvs(cvs: any): Observable<any> {
+		return this.http.post(apiPaths.admin.jobTemplates.bulkUploadJobTemplate, cvs, {
+			params: new HttpParams().append(SUPPRESS_ERRORS_FLAG, 'true'),
+		});
 	}
 }
