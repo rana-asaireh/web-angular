@@ -27,9 +27,7 @@
 	a {
 		text-decoration: none !important;
 	}
-	.line-h-8 {
-		line-height: 18px;
-	}
+
 	.section-padding-top {
 		padding-top: 100px;
 
@@ -43,20 +41,6 @@
 		@media (max-width: 767px) {
 			padding-bottom: 50px;
 		}
-	}
-	.section-title {
-		font-size: 42px;
-		font-weight: bold;
-		margin-bottom: 50px;
-	}
-	.max-w-90 {
-		width: 95%;
-	}
-	.text-underline {
-		text-decoration: underline !important;
-	}
-	.text-primary {
-		color: var(--primary) !important;
 	}
 	.btn-primary {
 		background-color: var(--primary);
