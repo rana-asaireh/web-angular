@@ -103,7 +103,7 @@ export class JobTemplateService {
 		return subject.asObservable();
 	}
 
-	parseRow(row: Excel.Row): any {
+	parseRow(row: Excel.Row): BulkJobTemplateObject {
 		return {
 			title: row.getCell(1).text || undefined,
 			functional_area: row.getCell(2).text || undefined,

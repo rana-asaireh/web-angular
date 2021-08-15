@@ -28,18 +28,19 @@ export interface JobTemplateResponse extends PaginatedResponse {
 }
 
 export interface BulkJobTemplateObject {
-	title: string;
-	functional_area: string;
-	sector: string;
-	minimum_education: string;
-	language: string;
-	skill: string;
-	years_of_experience_from: number;
-	years_of_experience_to: number;
-	org_structure: string;
-	org_structure_units: string[];
-	job_requirements: string;
-	job_description: string;
-	job_code: string;
-	job_title: string;
+	title?: string;
+	functional_area?: string;
+	sector?: string;
+	minimum_education?: string;
+	language?: string[];
+	skill?: string[];
+	years_of_experience_from?: string;
+	years_of_experience_to?: string;
+	org_structure?: string;
+	salary_scale_units?: string[];
+	org_structure_units?: string[];
+	job_requirements?: string;
+	job_description?: string;
+	job_code?: string;
+	job_title?: string;
 }
