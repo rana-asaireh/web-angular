@@ -1,7 +1,5 @@
 @import 'src/app/styles/variables';
-
 @import url('https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600&display=swap');
-
 .home.samsung {
 	.bg-samsung {
 		background-image: url(../../../../assets/images/home-page/samsung/banner-sms.jpg) !important;
@@ -9,7 +7,6 @@
 		background-size: cover;
 		background-repeat: no-repeat;
 	}
-
 	h1,
 	h2,
 	h3,
@@ -22,21 +19,17 @@
 	p {
 		font-family: 'Raleway', sans-serif !important;
 	}
-
 	ul {
 		list-style: none;
 		margin: 0;
 		padding: 0;
 	}
-
 	a {
 		text-decoration: none !important;
 	}
-
 	.line-h-8 {
 		line-height: 18px;
 	}
-
 	.section-padding-top {
 		padding-top: 100px;
 
@@ -44,7 +37,6 @@
 			padding-top: 50px;
 		}
 	}
-
 	.section-padding-bottom {
 		padding-bottom: 100px;
 
@@ -52,50 +44,40 @@
 			padding-bottom: 50px;
 		}
 	}
-
 	.section-title {
 		font-size: 42px;
 		font-weight: bold;
 		margin-bottom: 50px;
 	}
-
 	.max-w-90 {
 		width: 95%;
 	}
-
 	.text-underline {
 		text-decoration: underline !important;
 	}
-
 	.text-primary {
 		color: var(--primary) !important;
 	}
-
 	.btn-primary {
 		background-color: var(--primary);
 		border-color: var(--primary);
-
 		&:hover {
 			background-color: var(--hover);
 			border-color: var(--hover);
 		}
 	}
-
 	.btn-primary-outline {
 		border: 1px solid var(--primary);
 		color: var(--primary);
 	}
-
 	.btn-lg {
 		font-size: 18px;
 	}
-
 	.btn-dark {
 		background-color: var(--black);
 		border-color: var(--black);
 		color: var(--white) !important;
 	}
-
 	.btn-white {
 		background-color: var(--white);
 		border-color: var(--white);
@@ -108,7 +90,6 @@
 			opacity: 0.8;
 		}
 	}
-
 	.carousel-indicators li {
 		background-color: var(--black);
 	}
@@ -146,7 +127,6 @@
 				}
 			}
 		}
-
 		.register-login {
 			ul {
 				li {
@@ -162,23 +142,19 @@
 				}
 			}
 		}
-
 		@media (max-width: 767px) {
 			height: auto;
 			padding-bottom: 10px;
 		}
-
 		.toggle,
 		[id^='drop'] {
 			display: none;
 		}
-
 		nav {
 			margin: 0;
 			padding: 0;
 			background-color: var(--white);
 		}
-
 		#logo {
 			display: block;
 			padding: 0 30px;
@@ -188,20 +164,17 @@
 			@media (max-width: 767px) {
 				width: 140px;
 			}
-
 			img {
 				height: 40px;
 				object-fit: contain;
 				width: 100%;
 			}
 		}
-
 		nav:after {
 			content: '';
 			display: table;
 			clear: both;
 		}
-
 		nav ul {
 			float: right;
 			padding: 0;
@@ -209,13 +182,11 @@
 			list-style: none;
 			position: relative;
 		}
-
 		nav ul li {
 			margin: 0px;
 			display: inline-block;
 			background-color: var(--white);
 		}
-
 		nav a {
 			display: block;
 			padding: 14px 10px;
@@ -223,11 +194,9 @@
 			font-size: 16px;
 			text-decoration: none;
 		}
-
 		nav a:hover {
 			color: #000000;
 		}
-
 		nav ul ul {
 			display: none;
 			position: absolute;
@@ -235,34 +204,28 @@
 			border-radius: 4px;
 			z-index: 9;
 		}
-
 		nav ul li:hover > ul {
 			display: inherit;
 		}
-
 		nav ul ul li {
 			width: 170px;
 			float: none;
 			display: list-item;
 			position: relative;
 		}
-
 		nav ul ul ul li {
 			position: relative;
 			top: -60px;
 			left: 170px;
 		}
-
 		li > a:after {
 			content: '\f2f9';
 			font-family: 'Material-Design-Iconic-Font';
 			margin-left: 5px;
 		}
-
 		li > a:only-child:after {
 			content: '';
 		}
-
 		@media all and (max-width: 991px) {
 			#logo {
 				display: block;
@@ -271,16 +234,13 @@
 				text-align: center;
 				float: none;
 			}
-
 			nav {
 				margin: 0;
 			}
-
 			.toggle + a,
 			.menu {
 				display: none;
 			}
-
 			.toggle {
 				display: block;
 				background-color: var(--primary);
@@ -291,69 +251,56 @@
 				border: none;
 				border-radius: 4px;
 			}
-
 			.toggle:hover {
 				background-color: var(--primary);
 			}
-
 			[id^='drop']:checked + ul {
 				display: block;
 				width: 100%;
 			}
-
 			nav ul li {
 				display: block;
 				width: 100%;
 			}
-
 			nav ul ul .toggle,
 			nav ul ul a {
 				padding: 0 40px;
 			}
-
 			nav ul ul ul a {
 				padding: 0 80px;
 			}
-
 			nav a:hover,
 			nav ul ul ul a {
 				background-color: var(--primary);
 			}
-
 			nav ul li ul li .toggle,
 			nav ul ul a,
 			nav ul ul ul a {
 				color: #fff;
 				font-size: 14px;
 			}
-
 			nav ul li ul li .toggle,
 			nav ul ul a {
 				background-color: #e1e1e1;
 				color: var(--black);
 				border-radius: 4px;
 			}
-
 			nav ul ul {
 				float: none;
 				position: static;
 				color: #ffffff;
 			}
-
 			nav ul ul li:hover > ul,
 			nav ul li:hover > ul {
 				display: none;
 			}
-
 			nav ul ul li {
 				display: block;
 				width: 100%;
 			}
-
 			nav ul ul ul li {
 				position: static;
 			}
-
 			.main-menu {
 				position: relative;
 
@@ -364,13 +311,11 @@
 					right: 20px;
 				}
 			}
-
 			label {
 				margin-bottom: 0px;
 				margin-top: 5px;
 			}
 		}
-
 		@media all and (max-width: 330px) {
 			nav ul li {
 				display: block;
@@ -378,21 +323,17 @@
 			}
 		}
 	}
-
 	.logo-menu-action {
 		@media (min-width: 1200px) {
 			display: flex;
 		}
 	}
-
 	.home-banner-sams {
 		padding: 100px 0px;
 		height: 100vh;
-
 		@media (max-width: 767px) {
 			padding: 50px 0px;
 		}
-
 		h1 {
 			font-size: 95px;
 			margin-top: 220px;
@@ -403,19 +344,16 @@
 				font-size: 35px;
 			}
 		}
-
 		.social-media-stick {
 			right: 30px;
 			top: 40%;
 			z-index: 9;
-
 			@media (max-width: 767px) {
 				bottom: 20px;
 				top: inherit;
 				left: 47%;
 				transform: translate(-50%, -50%);
 			}
-
 			a {
 				display: flex;
 				align-items: center;
@@ -429,57 +367,47 @@
 				margin-bottom: 10px;
 				font-size: 24px;
 				flex: 0 0 auto;
-
 				i {
 					font-family: 'Material-Design-Iconic-Font';
 				}
-
 				@media (max-width: 767px) {
 					margin: 0px 3px;
 				}
 			}
 		}
 	}
-
 	.video-bio {
 		@media (max-width: 767px) {
 			padding-bottom: 50px;
 		}
-
 		.video-header {
 			text-align: center;
 			width: 100vw;
 			height: 100vh;
 		}
-
 		.video-header,
 		.video-header video,
 		.video-header .viewport-header {
 			width: 100vw;
 			height: 100vh;
 		}
-
 		.video-header video {
 			background: brown;
 			object-fit: cover;
 		}
-
 		.video-header .viewport-header {
 			display: flex;
 			align-items: center;
 			justify-content: center;
 		}
-
 		.bio-conent {
 			width: 100%;
 			position: absolute;
 			top: 0px;
 			left: 0px;
-
 			.dark-box {
 				background-color: var(--black);
 				padding: 40px;
-
 				h2 {
 					color: var(--white);
 					font-weight: 400;
@@ -487,35 +415,29 @@
 					border-left: 4px solid var(--white);
 					padding-left: 20px;
 					font-size: 42px;
-
 					@media (max-width: 767px) {
 						font-size: 22px;
 					}
 				}
-
 				p {
 					font-size: 18px;
 				}
 			}
 		}
 	}
-
 	.testimonial-content {
 		h2 {
 			font-size: 34px;
 		}
-
 		span {
 			font-size: 24px;
 			margin-bottom: 40px;
 			display: block;
 		}
-
 		p {
 			font-size: 18px;
 		}
 	}
-
 	.img-testimonial {
 		img {
 			width: 100%;
@@ -523,7 +445,6 @@
 			object-fit: cover;
 		}
 	}
-
 	.carousel-item {
 		img {
 			width: 100%;
@@ -531,41 +452,34 @@
 			object-fit: cover;
 		}
 	}
-
 	.why-sec-box {
 		width: 100%;
 		height: 600px;
 		overflow: hidden;
-
 		img {
 			width: 100%;
 			height: 600px;
 			object-fit: cover;
 		}
-
 		.content-section {
 			position: absolute;
 			width: 100%;
 			height: 100%;
 			text-align: center;
 			color: var(--white);
-
 			h2 {
 				margin-top: 180px;
 				margin-bottom: 120px;
 			}
 		}
 	}
-
 	.box-black {
 		background-color: var(--black);
 		padding: 30px;
-
 		.icon-leadership {
 			height: 90px;
 			margin: 40px 0px;
 		}
-
 		h2 {
 			color: var(--white);
 			display: block;
@@ -573,19 +487,16 @@
 			font-size: 20px;
 		}
 	}
-
 	.talent-community {
 		.talent-img {
 			width: 100%;
 			height: 700px;
-
 			img {
 				width: 100%;
 				height: 700px;
 				object-fit: cover;
 			}
 		}
-
 		.talent-box {
 			background-color: var(--black);
 			padding: 50px;
@@ -593,30 +504,24 @@
 			color: var(--white);
 		}
 	}
-
 	.footer {
 		background-color: var(--black);
 		padding: 30px 0px;
-
 		@media (max-width: 767px) {
 			padding-bottom: 140px;
 		}
-
 		.btn-orange {
 			background-color: #c45308;
 			color: var(--white) !important;
 		}
 	}
 }
-
 .arabic {
 	direction: rtl;
-
 	.social-media-stick {
 		left: 30px;
 		right: inherit !important;
 	}
-
 	@media (min-width: 768px) {
 		.text-md-left {
 			text-align: right !important;
