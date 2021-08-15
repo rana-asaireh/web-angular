@@ -73,7 +73,9 @@
 		"signup": "Sign Up",
 		"already_have_account": "already have account?",
 		"cancel": "cancel",
-		"created_successfully": "your account has been created successfully, please check your email for the confirmation link"
+		"created_successfully": "your account has been created successfully, please check your email for the confirmation link",
+		"national_id": "National ID",
+		"national_id_placeholder": "Enter National ID"
 	},
 	"login": {
 		"email": "Email",
