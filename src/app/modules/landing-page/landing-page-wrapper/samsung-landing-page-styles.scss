@@ -66,7 +66,6 @@
 		background-color: var(--white);
 		border-color: var(--white);
 		color: var(--black);
-
 		&:hover {
 			background-color: var(--white);
 			border-color: var(--white);
@@ -77,15 +76,12 @@
 	.carousel-indicators li {
 		background-color: var(--black);
 	}
-
 	.carousel-control-prev-icon {
 		background-image: url(../../../../assets/images/home-page/samsung/testimonails/prev.svg);
 	}
-
 	.carousel-control-next-icon {
 		background-image: url(../../../../assets/images/home-page/samsung/testimonails/next.svg);
 	}
-
 	.home-header {
 		background-color: var(--white);
 		box-shadow: 0px 3px 30px #00000012;
@@ -497,21 +493,6 @@
 		.btn-orange {
 			background-color: #c45308;
 			color: var(--white) !important;
-		}
-	}
-}
-.arabic {
-	direction: rtl;
-	.social-media-stick {
-		left: 30px;
-		right: inherit !important;
-	}
-	@media (min-width: 768px) {
-		.text-md-left {
-			text-align: right !important;
-		}
-		.text-md-right {
-			text-align: left !important;
 		}
 	}
 }
