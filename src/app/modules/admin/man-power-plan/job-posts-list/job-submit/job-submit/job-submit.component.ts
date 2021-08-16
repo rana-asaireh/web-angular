@@ -18,6 +18,8 @@ import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { JobPostSubmitService } from '../job-post-submit.service';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-job-submit',
@@ -39,6 +41,7 @@ export class JobSubmitComponent implements OnInit {
 	salaryScaleLevels: ScaleLevel[] = [];
 	nominatedCandidatesCVsUploaded: boolean[] = [];
 	nominatedCandidatesEmailsUnique: boolean[] = [];
+	websiteSettings!: WebsiteSettings;
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -53,6 +56,7 @@ export class JobSubmitComponent implements OnInit {
 		private location: Location,
 		private router: Router,
 		private usersService: UsersService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
@@ -272,6 +276,8 @@ export class JobSubmitComponent implements OnInit {
 
 	seeFullDetails(): void {
 		this.isFullDetails = true;
+		// when full details button is clicked => new job post => load website settings
+		this.getWebsiteSettings();
 	}
 
 	doExtraActions(): Promise<any> {
@@ -305,5 +311,11 @@ export class JobSubmitComponent implements OnInit {
 
 	isFullDetailsChanged(isFullDetails: boolean): void {
 		this.isFullDetails = isFullDetails;
+	}
+
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.getWebsiteSettings().subscribe(data => {
+			this.websiteSettings = data;
+		});
 	}
 }

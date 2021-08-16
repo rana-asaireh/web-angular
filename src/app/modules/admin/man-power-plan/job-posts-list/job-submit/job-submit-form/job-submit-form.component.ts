@@ -51,6 +51,7 @@ import { JobPostSubmitService } from '../job-post-submit.service';
 import { JobPostFieldService } from '../job-post-field/job-post-field.service';
 import { fromNgbDateToDate, generateDateObject } from '@shared/utilities/dates';
 import { JobTemplate } from '@shared/models/job-template.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -68,6 +69,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() nominatedCandidatesCVsUploaded!: boolean[];
 	@Input() nominatedCandidatesEmailsUnique!: boolean[];
 	@Input() form: FormGroup = new FormGroup({});
+	@Input() websiteSettings!: WebsiteSettings;
 	@Output() isFullDetailsChanged: EventEmitter<boolean> = new EventEmitter();
 	today = new Date();
 	title: InputBase<string> = new TextBox({
@@ -1064,6 +1066,21 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (changes.salaryScaleLevels?.currentValue?.length && this.isFullDetails) {
 			// add salaryScaleLevels
 			this.addSalaryScaleLevels(changes.salaryScaleLevels.currentValue);
+		}
+		if (changes.websiteSettings?.currentValue) {
+			// this means this is a new job, set the default values according to website settings
+			this.setDefaultValues(this.websiteSettings);
+		}
+	}
+
+	setDefaultValues(websiteSettings: WebsiteSettings): void {
+		if (websiteSettings.default_values) {
+			this.form.patchValue({
+				sector: websiteSettings.default_values.job_post_sector,
+				nationalities: [websiteSettings.default_values.job_post_nationality],
+				country: websiteSettings.default_values.job_post_country_of_residence,
+			});
+			// TODO: add current option
 		}
 	}
 

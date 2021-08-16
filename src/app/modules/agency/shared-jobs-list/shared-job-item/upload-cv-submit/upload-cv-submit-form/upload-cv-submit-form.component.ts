@@ -11,6 +11,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { Certificate } from '@shared/models/certificate.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CountriesAndCitiesService } from 'src/app/modules/admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { GendersService } from 'src/app/modules/admin/dropdown-values/genders/genders.service';
 import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.service';
@@ -29,6 +30,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 	@Input() isAgency = true;
 	@Input() formValue: any;
 	@Input() certificates: Certificate[] = [];
+	@Input() websiteSettings!: WebsiteSettings;
 	schemas: InputBase<string>[] = [
 		new TextBox({
 			key: 'first_name',
@@ -227,6 +229,20 @@ export class UploadCvSubmitFormComponent implements OnInit {
 		this.loadGenders(1);
 	}
 
+	setDefaultValues(websiteSettings: WebsiteSettings): void {
+		if (websiteSettings.default_values) {
+			Promise.resolve().then(() => {
+				this.form.patchValue({
+					nationality: websiteSettings.default_values.jobseeker_nationality,
+					current_country_of_residence: websiteSettings.default_values.jobseeker_country_of_residence,
+				});
+			});
+			this.selectedCountry = websiteSettings.default_values.jobseeker_country_of_residence || '';
+			this.loadCountryCities(1);
+			// TODO: add current option
+		}
+	}
+
 	initializeForm(): void {
 		this.schemas.forEach(schema => {
 			this.form.addControl(schema.key, this.inputGeneratorService.generateFormControl(schema));
@@ -243,6 +259,9 @@ export class UploadCvSubmitFormComponent implements OnInit {
 		});
 		if (this.formValue) {
 			this.form.patchValue(this.formValue);
+		}
+		if (this.websiteSettings) {
+			this.setDefaultValues(this.websiteSettings);
 		}
 	}
 

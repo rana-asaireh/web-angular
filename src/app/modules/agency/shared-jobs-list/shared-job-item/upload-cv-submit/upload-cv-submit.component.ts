@@ -12,6 +12,7 @@ import { AgencyService } from '../../../services/agency.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Certificate } from '@shared/models/certificate.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-upload-cv-submit',
@@ -20,6 +21,7 @@ import { Certificate } from '@shared/models/certificate.model';
 })
 export class UploadCvSubmitComponent implements OnInit {
 	@Input() formValue: any;
+	@Input() websiteSettings!: WebsiteSettings;
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
 	form: FormGroup = new FormGroup({});
