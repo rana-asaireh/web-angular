@@ -18,8 +18,8 @@ export interface JobTemplate {
 	years_of_experience_to?: number;
 	languages?: Language[];
 	skills?: DropdownListItem[];
-	org_structure_units: any[];
-	salary_scale_units: any[];
+	org_structure_units?: any[];
+	salary_scale_units?: any[];
 	org_structure?: any;
 }
 

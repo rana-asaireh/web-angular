@@ -289,7 +289,7 @@ export class OfferDetailsFormComponent implements OnInit {
 			const dropDownList = this.talentAcquisitionService.fillDropDownOption(scaleLevel.units);
 
 			// to preselect value
-			const item = dropDownList.filter((unit1: any) => {
+			const item = dropDownList.find((unit1: any) => {
 				return unitsList.some((unit2: any) => {
 					return unit2._id === unit1.key;
 				});
@@ -299,7 +299,7 @@ export class OfferDetailsFormComponent implements OnInit {
 				new Dropdown({
 					key: 'salaryScaleLevel',
 					label: scaleLevel.name,
-					value: item[0] ? item[0].key : '',
+					value: item ? item.key : '',
 					placeholder: '',
 					validation: {
 						required: true,
