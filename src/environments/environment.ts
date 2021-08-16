@@ -5,6 +5,7 @@
 export const environment = {
 	production: false,
 	apiPath: 'http://localhost:8001/api',
+	ipInfoKey: 'f4c2cd75d1c547',
 };
 
 /*
