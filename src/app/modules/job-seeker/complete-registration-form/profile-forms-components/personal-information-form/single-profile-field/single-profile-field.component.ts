@@ -79,7 +79,6 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 
 			// if country = nationality then this is citizen
 			if (this.fieldName === 'visa_status' && this.selectedCountryId !== this.otherId) {
-				console.log(this.selectedNationalityId);
 				if (
 					this.selectedCountryId &&
 					this.selectedNationalityId &&

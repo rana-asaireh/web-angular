@@ -181,52 +181,42 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 
 	initializeValidations(): void {
 		if (this.priorExperience.validation) {
-			this.priorExperience.validation.required = this.completeRegistrationFormService.getFieldValidation(
-				'prior_work_experience',
-				this.fields,
-			).exists;
+			this.priorExperience.validation.required =
+				this.completeRegistrationFormService.getFieldValidation('prior_work_experience', this.fields).exists ||
+				false;
 		}
 		if (this.sector.validation) {
-			this.sector.validation.required = this.completeRegistrationFormService.getFieldValidation(
-				'sector_experience',
-				this.fields,
-			).exists;
+			this.sector.validation.required =
+				this.completeRegistrationFormService.getFieldValidation('sector_experience', this.fields).exists ||
+				false;
 		}
 		if (this.jobByTitle.validation) {
-			this.jobByTitle.validation.required = this.completeRegistrationFormService.getFieldValidation(
-				'job_by_title',
-				this.fields,
-			).exists;
+			this.jobByTitle.validation.required =
+				this.completeRegistrationFormService.getFieldValidation('job_by_title', this.fields).exists || false;
 		}
 		if (this.functionalArea.validation) {
-			this.functionalArea.validation.required = this.completeRegistrationFormService.getFieldValidation(
-				'functional_area',
-				this.fields,
-			).exists;
+			this.functionalArea.validation.required =
+				this.completeRegistrationFormService.getFieldValidation('functional_area', this.fields).exists || false;
 		}
 		if (this.experienceLevel.validation) {
-			this.experienceLevel.validation.required = this.completeRegistrationFormService.getFieldValidation(
-				'experience_level',
-				this.fields,
-			).exists;
+			this.experienceLevel.validation.required =
+				this.completeRegistrationFormService.getFieldValidation('experience_level', this.fields).exists ||
+				false;
 		}
 		if (this.yearOfExperience.validation) {
-			this.yearOfExperience.validation.required = this.completeRegistrationFormService.getFieldValidation(
-				'years_of_experience',
-				this.fields,
-			).exists;
+			this.yearOfExperience.validation.required =
+				this.completeRegistrationFormService.getFieldValidation('years_of_experience', this.fields).exists ||
+				false;
 		}
 		if (this.lastMonthSalary.validation) {
-			this.lastMonthSalary.validation.required = this.completeRegistrationFormService.getFieldValidation(
-				'last_month_salary',
-				this.fields,
-			).exists;
+			this.lastMonthSalary.validation.required =
+				this.completeRegistrationFormService.getFieldValidation('last_month_salary', this.fields).exists ||
+				false;
 		}
 		if (this.expectedMonthlySalary.validation) {
-			this.expectedMonthlySalary.validation.required = this.completeRegistrationFormService.getFieldValidation(
-				'expected_monthly_salary',
-				this.fields,
-			).exists;
+			this.expectedMonthlySalary.validation.required =
+				this.completeRegistrationFormService.getFieldValidation('expected_monthly_salary', this.fields)
+					.exists || false;
 		}
 	}
 
