@@ -33,19 +33,9 @@
 							[isStatus]="!!section.isStatus"
 							(filterChanged)="emitFilterChanged(section, formGroup.value)"
 							(dropDownSearch)="emitDropDownSearch({ event: $event, key: section.key })"
-							(subSectionSearchChanged)="emitSubSectionSearchChanged({ event: $event, key: section.key })"
 							(searchTermUpdated)="searchChanged($event)"
 						>
 						</hyr-job-post-accordion-content>
-					</div>
-					<div *ngSwitchCase="'dropdown'">
-						<hyr-form-input
-							[input]="dropdowns[section.key]"
-							[form]="formGroup"
-							(dropdownChanged)="dropdownChanged($event)"
-							(dropDownSearch)="emitDropDownSearch({ event: $event, key: section.key })"
-						>
-						</hyr-form-input>
 					</div>
 					<div *ngSwitchCase="'input-range'">
 						<div *ngIf="inputRanges[section.key]" class="d-flex flex-row">
@@ -67,7 +57,6 @@
 							[searchTerm]="searchTerm"
 							(filterChanged)="emitFilterChanged(section, formGroup.value)"
 							(dropDownSearch)="emitDropDownSearch({ event: $event, key: section.key })"
-							(subSectionSearchChanged)="emitSubSectionSearchChanged({ event: $event, key: section.key })"
 						>
 						</hyr-job-post-accordion-content>
 					</div>
