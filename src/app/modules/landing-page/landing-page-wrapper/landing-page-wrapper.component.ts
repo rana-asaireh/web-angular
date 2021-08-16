@@ -37,7 +37,10 @@ export class LandingPageWrapperComponent implements OnInit {
 		// TODO: until we implement home page in db
 		this.samsung = location.hostname.includes('samsung');
 		this.coolinc = location.hostname.includes('coolinc');
-		this.general = location.hostname.includes('staging') || location.hostname.includes('localhost');
+		this.general =
+			location.hostname.includes('staging') ||
+			location.hostname.includes('localhost') ||
+			(!this.samsung && !this.coolinc);
 	}
 
 	redirectToAllJobs(): void {
