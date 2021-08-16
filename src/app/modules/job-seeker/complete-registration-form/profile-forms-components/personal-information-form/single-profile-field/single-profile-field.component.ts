@@ -37,6 +37,7 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 	@Input() selectedNationalityId = '';
 	fieldName = '';
 	citizenId = '60d880f837aa3501cc7e6e04';
+	otherId = '60d87a642f27e40188bb7925';
 	inputSchema: InputBase = {
 		value: '',
 		controlType: '',
@@ -77,7 +78,8 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 			}
 
 			// if country = nationality then this is citizen
-			if (this.fieldName === 'visa_status') {
+			if (this.fieldName === 'visa_status' && this.selectedCountryId !== this.otherId) {
+				console.log(this.selectedNationalityId);
 				if (
 					this.selectedCountryId &&
 					this.selectedNationalityId &&

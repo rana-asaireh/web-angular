@@ -130,6 +130,35 @@ export class CompleteRegistrationFormService {
 	 * @return Observable
 	 */
 	update(stepData: any): Observable<any> {
+		console.log(stepData);
+
+		// remove falsy values from payload
+		stepData.sections?.forEach((section: any) => {
+			if (Array.isArray(section?.fields)) {
+				const tempFields: any = [];
+				section?.fields?.forEach((field: any) => {
+					// console.log(field)
+					for (const [key, value] of Object.entries(field)) {
+						// console.log(key)
+						if (value !== undefined && value !== null && value !== '') {
+							tempFields.push({ [key]: value });
+						}
+					}
+
+					section.fields = tempFields;
+				});
+			} else {
+				// for cases like languages and skills
+				for (const [key, value] of Object.entries(section.fields)) {
+					if ((Array.isArray(value) && !value.length) || value === undefined) {
+						section.fields = [];
+					}
+				}
+			}
+		});
+
+		console.log(stepData.sections);
+
 		return this.http.put(apiPaths.jobSeeker.submitProfileStepData, stepData).pipe(
 			map((data: any) => {
 				return data;
