@@ -3,6 +3,8 @@ import { SchemaGeneratorService } from '../../../services/schema-generator.servi
 import { fromNgbDateToDate, generateDateObject } from '@shared/utilities/dates';
 import { AbstractControl, FormArray, FormGroup } from '@angular/forms';
 import { NgbDate } from '@ng-bootstrap/ng-bootstrap';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { CompleteRegistrationFormService } from '../../../services/complete-registration-form.service';
 
 @Component({
 	selector: 'hyr-work-experience-date-form',
@@ -10,7 +12,10 @@ import { NgbDate } from '@ng-bootstrap/ng-bootstrap';
 	styleUrls: ['./work-experience-date-form.component.scss'],
 })
 export class WorkExperienceDateFormComponent implements OnInit, AfterViewInit, OnChanges {
-	constructor(private schemaGeneratorService: SchemaGeneratorService) {}
+	constructor(
+		private schemaGeneratorService: SchemaGeneratorService,
+		private completeRegistrationFormService: CompleteRegistrationFormService,
+	) {}
 
 	@Input() form!: FormGroup;
 	@Input() workExperiencesForms!: FormArray;
@@ -19,14 +24,33 @@ export class WorkExperienceDateFormComponent implements OnInit, AfterViewInit, O
 	@Input() fieldsList: any;
 	@Input() currentlyWorking = this.schemaGeneratorService.generateSchema('currently_working');
 	@Input() index = 0;
-	startDateInputSchema = this.schemaGeneratorService.generateSchema('start_date', true, {
-		year: new Date().getFullYear(),
-		month: new Date().getMonth() + 1,
-		day: new Date().getDate() - 2,
-	});
-	endDateInputSchema = this.schemaGeneratorService.generateSchema('end_date');
+	startDateInputSchema = new InputBase();
+	endDateInputSchema = new InputBase();
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.initDatesSchema();
+	}
+
+	initDatesSchema(): void {
+		let startDate = {};
+		if (this.completeRegistrationFormService.getFieldValidation('start_date', this.fieldsList).exists) {
+			startDate = {
+				year: new Date().getFullYear(),
+				month: new Date().getMonth() + 1,
+				day: new Date().getDate() - 2,
+			};
+		}
+
+		this.startDateInputSchema = this.schemaGeneratorService.generateSchema(
+			'start_date',
+			this.completeRegistrationFormService.getFieldValidation('start_date', this.fieldsList).exists,
+			startDate,
+		);
+		this.endDateInputSchema = this.schemaGeneratorService.generateSchema(
+			'end_date',
+			this.completeRegistrationFormService.getFieldValidation('end_date', this.fieldsList).exists,
+		);
+	}
 
 	ngOnChanges(): void {
 		this.validateDates();

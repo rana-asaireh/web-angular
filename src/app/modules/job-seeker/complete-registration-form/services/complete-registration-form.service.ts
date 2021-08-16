@@ -151,4 +151,16 @@ export class CompleteRegistrationFormService {
 			});
 		});
 	}
+
+	// get validation from backend fields
+	getFieldValidation(fieldName: string, fields: any): any {
+		const fieldData = fields.filter((field: any) => field.name === fieldName);
+		if (fieldData) {
+			if (fieldData[0] && fieldData[0].validations) {
+				return fieldData[0].validations;
+			}
+			return { exists: false };
+		}
+		return { exists: false };
+	}
 }

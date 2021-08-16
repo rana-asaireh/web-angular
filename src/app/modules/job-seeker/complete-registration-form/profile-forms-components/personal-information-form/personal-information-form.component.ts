@@ -11,6 +11,7 @@ export class PersonalInformationFormComponent implements OnInit, OnChanges {
 	@Input() sectionFormData: any;
 	@Input() formGroup: FormGroup = new FormGroup({});
 	selectedCountryId = '';
+	selectedNationalityId = '';
 
 	constructor() {}
 
@@ -26,6 +27,10 @@ export class PersonalInformationFormComponent implements OnInit, OnChanges {
 
 	countryChanged(id: string): void {
 		this.selectedCountryId = id;
+	}
+
+	nationalityChanged(id: string): void {
+		this.selectedNationalityId = id;
 	}
 
 	checkFieldAvailable(fieldName: string): boolean {
