@@ -908,7 +908,10 @@
 		"registration": {},
 		"landing": {},
 		"page": {},
-		"page_not_found": { "head": "عفوا هذه الصفحة غير موجودة", "body": "الصفحة التي تبحث عنها غير موجودة" },
+		"page_not_found": {
+			"head": "عفوا هذه الصفحة غير موجودة",
+			"body": "الصفحة التي تبحث عنها غير موجودة"
+		},
 		"man_power_plan": {
 			"job_code": "Job code",
 			"job_templates": "Job Templates",
@@ -1434,7 +1437,7 @@
 			"applicant": "Applicant",
 			"evaluator": "Evaluator",
 			"average_score": "Average Score",
-			"reason?": "Reason?",
+			"reason_with_question_mark": "Reason?",
 			"matching_score": "Matching Score",
 			"applied": "Applied"
 		},
@@ -2476,7 +2479,10 @@
 		"registration": {},
 		"landing": {},
 		"page": {},
-		"page_not_found": { "head": "عفوا هذه الصفحة غير موجودة", "body": "الصفحة التي تبحث عنها غير موجودةة" },
+		"page_not_found": {
+			"head": "عفوا هذه الصفحة غير موجودة",
+			"body": "الصفحة التي تبحث عنها غير موجودةة"
+		},
 		"man_power_plan": {
 			"job_code": "كود الوظيفة",
 			"job_templates": "قوالب الوظائف",
