@@ -13,8 +13,6 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
-import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
-import { Subject } from 'rxjs';
 @Component({
 	selector: 'hyr-left-side-filter',
 	templateUrl: './left-side-filter.component.html',
@@ -29,7 +27,6 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() dropdownUpdated = new EventEmitter<any>();
 	@Output() dropDownSearch = new EventEmitter<any>();
-	@Output() subSectionSearchChanged = new EventEmitter<any>();
 	@Output() checkBoxUpdated = new EventEmitter<any>();
 	@Output() searchUpdated = new EventEmitter<any>();
 	@Output() filterChanged = new EventEmitter<any>();
@@ -44,27 +41,16 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 			hideTopLabel: true,
 		},
 	});
-	searchDebounce: Subject<string> = new Subject<string>();
+    expandedSections: string[] = [];
 
-	expandedSections: string[] = [];
-	constructor(private inputsGenerator: InputsGeneratorService, private ref: ChangeDetectorRef) {}
-	ngOnInit(): void {
+    constructor(private inputsGenerator: InputsGeneratorService, private ref: ChangeDetectorRef) {}
+
+    ngOnInit(): void {
 		this.formGroup.addControl('searchInput', this.inputsGenerator.generateFormControl(this.searchInput));
-		// debounce for accordion text input
-		this.searchDebounce.pipe(debounceTime(1000), distinctUntilChanged()).subscribe(event => {
-			this.searchUpdated.emit(event);
-		});
 	}
+
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.sections) {
-			if (changes?.searchTerm?.currentValue) {
-				const sections = [...this.sections];
-				this.sections = [];
-				setTimeout(() => {
-					this.sections = sections;
-				}, 0);
-			}
-
 			if (changes.sections.previousValue) {
 				this.removeOldControls(changes.sections.previousValue);
 			}
@@ -135,11 +121,6 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 		this.dropDownSearch.emit(event);
 	}
 
-	emitSubSectionSearchChanged(event: any): void {
-		event.event.key = event.key;
-		this.subSectionSearchChanged.emit(event.event);
-	}
-
 	checkBoxChanged(event: any): void {
 		this.checkBoxUpdated.emit(event);
 	}
@@ -148,7 +129,7 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 		if (event.control) {
 			this.queryChanged.emit(this.formGroup.value);
 		} else {
-			this.searchDebounce.next(event);
+			this.searchUpdated.emit(event);
 		}
 	}
 
