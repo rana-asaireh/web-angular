@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { apiPaths } from '@shared/api-paths';
 import { JobPosts } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobSeekerJobsService } from '../../job-seeker/jobs/job-seeker-jobs.service';
@@ -22,7 +21,7 @@ export class LandingPageWrapperComponent implements OnInit {
 		limit: 0,
 	};
 	samsung = false;
-	videoURL = apiPaths.files.getFile.replace('{file_key}', '580751_file.mp4');
+	videoURL = 'https://careers.samsungengineering-mena.com/api/files?fileKey=407414_file.mp4';
 
 	constructor(
 		private router: Router,

@@ -65,7 +65,7 @@
 						<li><a href="https://samsung.prod.hyrdd.io/jobs" target="_blank">Careers</a></li>
 					</ul>
 				</nav>
-				<div class="register-login d-flex align-items-center justify-content-md-end">
+				<div class="register-login d-flex align-items-center justify-content-md-end flex-wrap flex-md-nowrap">
 					<ul class="d-flex justify-content-center justify-content-md-end align-items-center">
 						<li>
 							<a [routerLink]="['/auth']" class="btn btn-primary">{{ 'login.login' | translate }}</a>
@@ -156,221 +156,189 @@
 					</div>
 				</div>
 				<div class="row">
-					<div id="carouselExampleCaptions" class="carousel slide w-100" data-ride="carousel">
-						<ol class="carousel-indicators">
-							<li data-target="#carouselExampleCaptions" data-slide-to="0" class="active"></li>
-							<li data-target="#carouselExampleCaptions" data-slide-to="1"></li>
-							<li data-target="#carouselExampleCaptions" data-slide-to="2"></li>
-							<li data-target="#carouselExampleCaptions" data-slide-to="3"></li>
-							<li data-target="#carouselExampleCaptions" data-slide-to="4"></li>
-							<li data-target="#carouselExampleCaptions" data-slide-to="5"></li>
-							<li data-target="#carouselExampleCaptions" data-slide-to="6"></li>
-						</ol>
-						<div class="carousel-inner">
-							<div class="carousel-item active">
-								<div class="row">
-									<div class="col-md-6 p-0">
-										<img
-											src="../../../../assets/images/home-page/samsung/testimonails/mazin.jpg"
-											class="img-fluid"
-											alt=""
-										/>
-									</div>
-									<div class="col-md-6 bg-white p-0 text-center d-flex align-items-center">
-										<div class="p-5 testimonial-content">
-											<h2>MAZIN ALTAYEB</h2>
-											<span>Sr. Project Engineer</span>
-											<p class="font-italic fs-16">
-												''Engineering, Innovation, Agility, Diversity, Accountability,
-												Inquisitiveness, Passion, Team Work, Prosperity and Impossible is
-												nothing, this is my world in Samsung Engineering.'' asset to achieve
-												success.’’
-											</p>
-										</div>
+					<ngb-carousel activeId="active-slide">
+						<ng-template ngbSlide>
+							<div class="row" id="active-slide">
+								<div class="col-md-6 p-0">
+									<img
+										src="../../../../assets/images/home-page/samsung/testimonails/mazin.jpg"
+										class="w-100 h-100"
+										alt=""
+									/>
+								</div>
+								<div class="col-md-6 bg-white p-0 text-center d-flex align-items-center">
+									<div class="p-5 testimonial-content">
+										<h2>MAZIN ALTAYEB</h2>
+										<span>Sr. Project Engineer</span>
+										<p class="font-italic fs-16">
+											''Engineering, Innovation, Agility, Diversity, Accountability,
+											Inquisitiveness, Passion, Team Work, Prosperity and Impossible is nothing,
+											this is my world in Samsung Engineering.'' asset to achieve success.’’
+										</p>
 									</div>
 								</div>
 							</div>
-							<div class="carousel-item">
-								<div class="row">
-									<div class="col-md-6 p-0">
-										<img
-											src="../../../../assets/images/home-page/samsung/testimonails/neeraj.png"
-											class="img-fluid"
-											alt=""
-										/>
-									</div>
-									<div class="col-md-6 bg-white p-0 text-center d-flex align-items-center">
-										<div class="p-5 testimonial-content">
-											<h2>NEERAJ KUMAR</h2>
-											<span>Sr. Contract Engineer</span>
-											<p class="font-italic fs-16">
-												''As Contract/Subcontract engineer have been given all liberty to take
-												right path and decide what the best in the interest of Company is all
-												the times. It has been 14 years in continuity with this organization and
-												it proves what an Employee expects from any organization to whom one
-												works for. I have been given all opportunities to sharpen my skill with
-												in house learning module and workshops time to time. Though past year
-												was tough due to outbreak of COVID-19 and still continue but Company has
-												always facilitates its employees to be stress free to deliver one best
-												by all means feasible and always stand by with employee in difficult
-												time.”
-											</p>
-										</div>
+						</ng-template>
+						<ng-template ngbSlide>
+							<div class="row">
+								<div class="col-md-6 p-0">
+									<img
+										src="../../../../assets/images/home-page/samsung/testimonails/neeraj.png"
+										class="w-100 h-100"
+										alt=""
+									/>
+								</div>
+								<div class="col-md-6 bg-white p-0 text-center d-flex align-items-center">
+									<div class="p-5 testimonial-content">
+										<h2>NEERAJ KUMAR</h2>
+										<span>Sr. Contract Engineer</span>
+										<p class="font-italic fs-16">
+											''As Contract/Subcontract engineer have been given all liberty to take right
+											path and decide what the best in the interest of Company is all the times.
+											It has been 14 years in continuity with this organization and it proves what
+											an Employee expects from any organization to whom one works for. I have been
+											given all opportunities to sharpen my skill with in house learning module
+											and workshops time to time. Though past year was tough due to outbreak of
+											COVID-19 and still continue but Company has always facilitates its employees
+											to be stress free to deliver one best by all means feasible and always stand
+											by with employee in difficult time.”
+										</p>
 									</div>
 								</div>
 							</div>
-							<div class="carousel-item">
-								<div class="row">
-									<div class="col-md-6 p-0">
-										<img
-											src="../../../../assets/images/home-page/samsung/testimonails/duane.png"
-											class="img-fluid"
-											alt=""
-										/>
-									</div>
-									<div class="col-md-6 bg-white p-0 text-center d-flex align-items-center">
-										<div class="p-5 testimonial-content">
-											<h2>DUANE ALT M. ESTOPIN</h2>
-											<span>Instrument Supervisor</span>
-											<p class="font-italic fs-16">
-												The Vision and Mission of Samsung Engineering upholds us to overcome any
-												professional challenge and with the support from Management. Even
-												Covid-19 scare did not hinder us in completing our project, making our
-												job less of a workplace but more of a home.
-											</p>
-										</div>
+						</ng-template>
+						<ng-template ngbSlide class="slider">
+							<div class="row">
+								<div class="col-md-6 p-0">
+									<img
+										src="../../../../assets/images/home-page/samsung/testimonails/duane.png"
+										class="w-100 h-100"
+										alt=""
+									/>
+								</div>
+								<div class="col-md-6 bg-white p-0 text-center d-flex align-items-center">
+									<div class="p-5 testimonial-content">
+										<h2>DUANE ALT M. ESTOPIN</h2>
+										<span>Instrument Supervisor</span>
+										<p class="font-italic fs-16">
+											The Vision and Mission of Samsung Engineering upholds us to overcome any
+											professional challenge and with the support from Management. Even Covid-19
+											scare did not hinder us in completing our project, making our job less of a
+											workplace but more of a home.
+										</p>
 									</div>
 								</div>
 							</div>
-							<div class="carousel-item">
-								<div class="row">
-									<div class="col-md-6 p-0">
-										<img
-											src="../../../../assets/images/home-page/samsung/testimonails/arun.png"
-											class="img-fluid"
-											alt=""
-										/>
-									</div>
-									<div class="col-md-6 bg-white p-0 text-center d-flex align-items-center">
-										<div class="p-5 testimonial-content">
-											<h2>ARUN RAJ KUMAR</h2>
-											<span>QA ENGINEER</span>
-											<p class="font-italic fs-16">
-												"Its all about starting your journey, once you buckle up with Samsung
-												the prospective awaits you will be amelioration of individual and
-												professional growth. I started of in Quality Inspection group and two
-												Mega projects down the line, I am assigned as Quality Assurance
-												Engineer. Being one among the top EPC company, career in Samsung will
-												prep you to face multitude of industry challenges that will fuel your
-												innovations and expand your professional portfolio to be up to date with
-												the industry developments. Presently I am pursuing my aim to get
-												accredited by International Welding institute as Welding Engineer, the
-												experience which I continue to gain from Samsung is key to successfully
-												achieving my future goals"
-											</p>
-										</div>
+						</ng-template>
+						<ng-template ngbSlide>
+							<div class="row">
+								<div class="col-md-6 p-0">
+									<img
+										src="../../../../assets/images/home-page/samsung/testimonails/arun.png"
+										class="w-100 h-100"
+										alt=""
+									/>
+								</div>
+								<div class="col-md-6 bg-white p-0 text-center d-flex align-items-center">
+									<div class="p-5 testimonial-content">
+										<h2>ARUN RAJ KUMAR</h2>
+										<span>QA ENGINEER</span>
+										<p class="font-italic fs-16">
+											"Its all about starting your journey, once you buckle up with Samsung the
+											prospective awaits you will be amelioration of individual and professional
+											growth. I started of in Quality Inspection group and two Mega projects down
+											the line, I am assigned as Quality Assurance Engineer. Being one among the
+											top EPC company, career in Samsung will prep you to face multitude of
+											industry challenges that will fuel your innovations and expand your
+											professional portfolio to be up to date with the industry developments.
+											Presently I am pursuing my aim to get accredited by International Welding
+											institute as Welding Engineer, the experience which I continue to gain from
+											Samsung is key to successfully achieving my future goals"
+										</p>
 									</div>
 								</div>
 							</div>
-							<div class="carousel-item">
-								<div class="row">
-									<div class="col-md-6 p-0">
-										<img
-											src="../../../../assets/images/home-page/samsung/testimonails/shoaib.png"
-											class="img-fluid"
-											alt=""
-										/>
-									</div>
-									<div class="col-md-6 bg-white p-0 text-center d-flex align-items-center">
-										<div class="p-5 testimonial-content">
-											<h2>SHOAIB ANWAR</h2>
-											<span>Senior Scheduler</span>
-											<p class="font-italic fs-16">
-												"I started my journey with Samsung Engineering back in 2014. Behind my
-												successful journey is the work environment, the professionalism, and the
-												teamwork that exists at Samsung Engineering. Samsung Engineering has
-												supported me along my journey, giving me the support, encouragement, and
-												camaraderie I needed to pursue my goals. The opportunity to get involved
-												with complex projects and work with the support of team and manager
-												makes Samsung Engineering an organization where you can really build a
-												long-term career."
-											</p>
-										</div>
+						</ng-template>
+						<ng-template ngbSlide>
+							<div class="row">
+								<div class="col-md-6 p-0">
+									<img
+										src="../../../../assets/images/home-page/samsung/testimonails/shoaib.png"
+										class="w-100 h-100"
+										alt=""
+									/>
+								</div>
+								<div class="col-md-6 bg-white p-0 text-center d-flex align-items-center">
+									<div class="p-5 testimonial-content">
+										<h2>SHOAIB ANWAR</h2>
+										<span>Senior Scheduler</span>
+										<p class="font-italic fs-16">
+											"I started my journey with Samsung Engineering back in 2014. Behind my
+											successful journey is the work environment, the professionalism, and the
+											teamwork that exists at Samsung Engineering. Samsung Engineering has
+											supported me along my journey, giving me the support, encouragement, and
+											camaraderie I needed to pursue my goals. The opportunity to get involved
+											with complex projects and work with the support of team and manager makes
+											Samsung Engineering an organization where you can really build a long-term
+											career."
+										</p>
 									</div>
 								</div>
 							</div>
-							<div class="carousel-item">
-								<div class="row">
-									<div class="col-md-6 p-0">
-										<img
-											src="../../../../assets/images/home-page/samsung/testimonails/jerome.png"
-											class="img-fluid"
-											alt=""
-										/>
-									</div>
-									<div class="col-md-6 bg-white p-0 text-center d-flex align-items-center">
-										<div class="p-5 testimonial-content">
-											<h2>JEROME J. CRESINI</h2>
-											<span>HSE Manager</span>
-											<p class="font-italic fs-16">
-												''I am proud to work and be a part of Samsung Engineering because of the
-												diverse culture and opportunity to become part of a professional and
-												dynamic team composed of competent and project goal -oriented colleagues
-												willing to extend a helping hand for you to grow both personally and
-												professionally. Various challenges offers opportunities to learn new
-												things and motivates me. It is a place that empowers employees and
-												values employee’s development.''
-											</p>
-										</div>
+						</ng-template>
+						<ng-template ngbSlide>
+							<div class="row">
+								<div class="col-md-6 p-0">
+									<img
+										src="../../../../assets/images/home-page/samsung/testimonails/jerome.png"
+										class="w-100 h-100"
+										alt=""
+									/>
+								</div>
+								<div class="col-md-6 bg-white p-0 text-center d-flex align-items-center">
+									<div class="p-5 testimonial-content">
+										<h2>JEROME J. CRESINI</h2>
+										<span>HSE Manager</span>
+										<p class="font-italic fs-16">
+											''I am proud to work and be a part of Samsung Engineering because of the
+											diverse culture and opportunity to become part of a professional and dynamic
+											team composed of competent and project goal -oriented colleagues willing to
+											extend a helping hand for you to grow both personally and professionally.
+											Various challenges offers opportunities to learn new things and motivates
+											me. It is a place that empowers employees and values employee’s
+											development.''
+										</p>
 									</div>
 								</div>
 							</div>
-							<div class="carousel-item">
-								<div class="row">
-									<div class="col-md-6 p-0">
-										<img
-											src="../../../../assets/images/home-page/samsung/testimonails/venkata.png"
-											class="img-fluid"
-											alt=""
-										/>
-									</div>
-									<div class="col-md-6 bg-white p-0 text-center d-flex align-items-center">
-										<div class="p-5 testimonial-content">
-											<h2>M. VENKATA RAMANAN</h2>
-											<span>Instrumentation Superintendent</span>
-											<p class="font-italic fs-16">
-												''Samsung Engineering gave me an opportunity to work as a Lead Engineer
-												for one of Instrumentation Design project which was the pilot project
-												for the Client. Due to the nature of the project, engineering and
-												Construction team was duly followed till the commissioning stage to
-												achieve the progress. As a result, we achieved Client satisfaction
-												reorganizing our performance. With the same courage I continue to work
-												for the ongoing and forthcoming projects.''
-											</p>
-										</div>
+						</ng-template>
+						<ng-template ngbSlide>
+							<div class="row">
+								<div class="col-md-6 p-0">
+									<img
+										src="../../../../assets/images/home-page/samsung/testimonails/venkata.png"
+										class="w-100 h-100"
+										alt=""
+									/>
+								</div>
+								<div class="col-md-6 bg-white p-0 text-center d-flex align-items-center">
+									<div class="p-5 testimonial-content">
+										<h2>M. VENKATA RAMANAN</h2>
+										<span>Instrumentation Superintendent</span>
+										<p class="font-italic fs-16">
+											''Samsung Engineering gave me an opportunity to work as a Lead Engineer for
+											one of Instrumentation Design project which was the pilot project for the
+											Client. Due to the nature of the project, engineering and Construction team
+											was duly followed till the commissioning stage to achieve the progress. As a
+											result, we achieved Client satisfaction reorganizing our performance. With
+											the same courage I continue to work for the ongoing and forthcoming
+											projects.''
+										</p>
 									</div>
 								</div>
 							</div>
-						</div>
-						<a
-							class="carousel-control-prev"
-							href="#carouselExampleCaptions"
-							role="button"
-							data-slide="prev"
-						>
-							<span class="carousel-control-prev-icon" aria-hidden="true"></span>
-							<span class="sr-only">Previous</span>
-						</a>
-						<a
-							class="carousel-control-next"
-							href="#carouselExampleCaptions"
-							role="button"
-							data-slide="next"
-						>
-							<span class="carousel-control-next-icon" aria-hidden="true"></span>
-							<span class="sr-only">Next</span>
-						</a>
-					</div>
+						</ng-template>
+					</ngb-carousel>
 				</div>
 			</div>
 		</section>
