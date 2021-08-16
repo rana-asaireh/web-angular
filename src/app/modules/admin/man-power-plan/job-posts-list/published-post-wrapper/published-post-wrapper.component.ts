@@ -15,6 +15,7 @@ import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker
 import { ProcessFiltersService } from '../../../talent-acquisition/candidate-search/candidates-list/process-filters.service';
 import { FiltersSchemaService } from 'src/app/modules/job-seeker/jobs/all-jobs/filters-schema.service';
 import { FilterAccordionSection } from '@shared/models/filterAccordionSection.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-published-post-wrapper',
@@ -24,6 +25,7 @@ import { FilterAccordionSection } from '@shared/models/filterAccordionSection.mo
 export class PublishedPostWrapperComponent implements OnInit {
 	@Input() events: Observable<void> | undefined;
 	@Input() userOrgStructures: OrgStructure[] = [];
+	@Input() websiteSettings!: WebsiteSettings;
 	jobPostsList: any = {};
 	filterSections: any[] = [];
 	pagination: Pagination = getPaginationInitials();

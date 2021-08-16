@@ -16,6 +16,8 @@ import { FilterStatusOptions } from '@shared/models/user.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ProcessFiltersService } from '../../admin/talent-acquisition/candidate-search/candidates-list/process-filters.service';
 import { FiltersSchemaService } from '../../job-seeker/jobs/all-jobs/filters-schema.service';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-agencies-list',
@@ -35,6 +37,8 @@ export class AgenciesListComponent implements OnInit {
 	canDelete = false;
 	filters: Filters | null = null;
 	params = {}; // search api query params
+	websiteSettings!: WebsiteSettings;
+
 	constructor(
 		private translateService: TranslateService,
 		public modalService: NgbModal,
@@ -44,12 +48,14 @@ export class AgenciesListComponent implements OnInit {
 		private processFilterService: ProcessFiltersService,
 		private translate: TranslateService,
 		private filterService: FiltersSchemaService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
 		this.filterSections = this.getFiltersSchema();
 		this.getAgenciesList();
 		this.initRoles();
+		this.getWebsiteSettings();
 	}
 
 	initRoles(): void {
@@ -162,6 +168,7 @@ export class AgenciesListComponent implements OnInit {
 		});
 
 		this.addAgencyModalReference.componentInstance.agency = $event;
+		this.addAgencyModalReference.componentInstance.websiteSettings = this.websiteSettings;
 
 		this.addAgencyModalReference.result.then(
 			(value: any) => {
@@ -284,5 +291,11 @@ export class AgenciesListComponent implements OnInit {
 			filter: 'active',
 		});
 		this.filtersFormGroup.reset();
+	}
+
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.getWebsiteSettings().subscribe(data => {
+			this.websiteSettings = data;
+		});
 	}
 }

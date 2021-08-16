@@ -232,13 +232,14 @@ export class SettingsFormComponent implements OnInit {
 	}
 
 	setupFormInputsOptions(websiteSettings: WebsiteSettings): void {
-		this.jobSeekerCountryOfResidence = this.setupCurrentOption(
-			{
-				id: -1,
-				key: websiteSettings.default_values.jobseeker_country_of_residence,
-				value: websiteSettings.default_values.jobseeker_country_of_residence,
-			},
-			this.jobSeekerCountryOfResidence,
-		);
+		console.log(websiteSettings);
+		// this.jobSeekerCountryOfResidence = this.setupCurrentOption(
+		// 	{
+		// 		id: -1,
+		// 		key: websiteSettings.default_values.jobseeker_country_of_residence,
+		// 		value: websiteSettings.default_values.jobseeker_country_of_residence,
+		// 	},
+		// 	this.jobSeekerCountryOfResidence,
+		// );
 	}
 }

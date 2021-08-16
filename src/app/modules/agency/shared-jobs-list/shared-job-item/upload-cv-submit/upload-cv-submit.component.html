@@ -7,6 +7,7 @@
 	</div>
 	<div class="bg-white" [ngClass]="{ 'p-3': isAgency, 'p-4': !isAgency }">
 		<hyr-upload-cv-submit-form
+			*ngIf="websiteSettings"
 			[form]="form"
 			[filesUploaded]="filesUploaded"
 			[isAgency]="isAgency"

@@ -52,6 +52,7 @@ import { JobPostFieldService } from '../job-post-field/job-post-field.service';
 import { fromNgbDateToDate, generateDateObject } from '@shared/utilities/dates';
 import { JobTemplate } from '@shared/models/job-template.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -1076,11 +1077,52 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	setDefaultValues(websiteSettings: WebsiteSettings): void {
 		if (websiteSettings.default_values) {
 			this.form.patchValue({
-				sector: websiteSettings.default_values.job_post_sector,
-				nationalities: [websiteSettings.default_values.job_post_nationality],
-				country: websiteSettings.default_values.job_post_country_of_residence,
+				sector: websiteSettings.default_values.job_post_sector?._id,
+				nationalities: [websiteSettings.default_values.job_post_nationality?._id],
+				country: websiteSettings.default_values.job_post_country_of_residence?._id,
+				countryOfTheJob: websiteSettings.default_values.job_post_country_of_residence?._id,
 			});
-			// TODO: add current option
+			if (websiteSettings.default_values.job_post_country_of_residence) {
+				this.selectedCountry = websiteSettings.default_values.job_post_country_of_residence._id;
+				this.loadCountryCities(1, false);
+			}
+			this.setupDefaultFieldsCurrentOptions(websiteSettings);
+		}
+	}
+
+	setupDefaultFieldsCurrentOptions(websiteSettings: WebsiteSettings): void {
+		// sector
+		const sectorField = this.extraDetailsFields.find(field => field.key === 'sector');
+		if (websiteSettings.default_values?.job_post_sector && sectorField) {
+			this.setupFieldCurrentOption(sectorField, websiteSettings.default_values.job_post_sector);
+		}
+		// nationality
+		const nationalitiesField = this.extraDetailsFields.find(field => field.key === 'nationalities');
+		if (websiteSettings.default_values?.job_post_nationality && nationalitiesField) {
+			this.setupFieldCurrentOption(nationalitiesField, websiteSettings.default_values.job_post_nationality);
+		}
+		// country of residence
+		const countryField = this.extraDetailsFields.find(field => field.key === 'country');
+		if (websiteSettings.default_values?.job_post_country_of_residence && countryField) {
+			this.setupFieldCurrentOption(countryField, websiteSettings.default_values.job_post_country_of_residence);
+		}
+		// country of the job
+		const countryOfTheJobField = this.extraDetailsFields.find(field => field.key === 'countryOfTheJob');
+		if (websiteSettings.default_values?.job_post_country_of_residence && countryOfTheJobField) {
+			this.setupFieldCurrentOption(
+				countryOfTheJobField,
+				websiteSettings.default_values.job_post_country_of_residence,
+			);
+		}
+	}
+
+	setupFieldCurrentOption(field: JobPostField, valueFromSettings: DropdownListItem): void {
+		if (!field.options?.some(option => option.key === valueFromSettings._id)) {
+			field.options?.push({
+				id: -1,
+				key: valueFromSettings._id,
+				value: valueFromSettings.job_post,
+			});
 		}
 	}
 

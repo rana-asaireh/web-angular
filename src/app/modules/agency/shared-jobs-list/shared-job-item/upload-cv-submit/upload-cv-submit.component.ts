@@ -13,6 +13,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Certificate } from '@shared/models/certificate.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-upload-cv-submit',
@@ -38,6 +39,7 @@ export class UploadCvSubmitComponent implements OnInit {
 		private agencyService: AgencyService,
 		private currentUserService: CurrentUserService,
 		public modal: NgbActiveModal,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
@@ -49,6 +51,9 @@ export class UploadCvSubmitComponent implements OnInit {
 		}
 		if (this.formValue && this.formValue.cv) {
 			this.filesUploaded.cvUploaded = true;
+		}
+		if (this.isAgency) {
+			this.getWebsiteSettings();
 		}
 	}
 
@@ -120,6 +125,12 @@ export class UploadCvSubmitComponent implements OnInit {
 				delay: TOAST_DEFAULT_DELAY,
 			});
 			this.location.back();
+		});
+	}
+
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.getWebsiteSettings().subscribe(data => {
+			this.websiteSettings = data;
 		});
 	}
 }
