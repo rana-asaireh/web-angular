@@ -1,5 +1,6 @@
 <div class="p-4 min-vh-100">
-	<div class="d-flex justify-content-end">
+	<div class="d-flex justify-content-between align-items-center">
+		<a (click)="redirectToAllJobsPage()">{{ 'job_seeker.view_all_jobs' | translate }}</a>
 		<hyr-wizard-number
 			[formValidity]="formGroup.valid"
 			[activeStep]="activeStep"

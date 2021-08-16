@@ -1,3 +1,4 @@
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { Component, OnInit } from '@angular/core';
@@ -20,6 +21,7 @@ export class JobDetailsComponent implements OnInit {
 		public router: Router,
 		private modalService: NgbModal,
 		private websiteSettings: WebsiteSettingsService,
+		private currentUserService: CurrentUserService,
 	) {}
 	mainInfoList: any[] = [];
 	jobId: string | null = '';
@@ -29,7 +31,7 @@ export class JobDetailsComponent implements OnInit {
 	apiPaths = apiPaths;
 	type = '';
 	iconUrl = '';
-    currency = '';
+	currency = '';
 
 	ngOnInit(): void {
 		this.route.paramMap.subscribe((params: ParamMap) => {
@@ -37,8 +39,8 @@ export class JobDetailsComponent implements OnInit {
 			this.getJobDetails(this.jobId);
 		});
 		this.websiteSettings.getWebsiteSettings().subscribe((result: WebsiteSettings) => {
-            this.currency = result.default_currency;
-        });
+			this.currency = result.default_currency;
+		});
 	}
 
 	getJobDetails(id: null | string): any {
@@ -84,6 +86,10 @@ export class JobDetailsComponent implements OnInit {
 	applyJob(): void {
 		// if it contains job-seeker, then we are authenticated and we are on job seeker account
 		if (this.router.url.includes('job-seeker')) {
+			if (!this.currentUserService.isProfileCompleted()) {
+				this.router.navigate(['/job-seeker']);
+				return;
+			}
 			this.isLoading = true;
 			this.jobSeekerJobsService.applyForJob(this.jobId).subscribe(
 				() => {
@@ -111,17 +117,17 @@ export class JobDetailsComponent implements OnInit {
 		modal.result.then(() => {}).catch(() => {});
 	}
 
-    checkFieldIfExists(item: any): boolean {
-        // check for null, empty and undefined
-        if (typeof item.value === 'undefined' ||  item.value === null || item.value === '') {
-            return false;
-        }
+	checkFieldIfExists(item: any): boolean {
+		// check for null, empty and undefined
+		if (typeof item.value === 'undefined' || item.value === null || item.value === '') {
+			return false;
+		}
 
-        // check for hidden field
-        if (this.jobDetails?.hidden_fields && this.jobDetails.hidden_fields[item.label]) {
-            return false;
-        }
+		// check for hidden field
+		if (this.jobDetails?.hidden_fields && this.jobDetails.hidden_fields[item.label]) {
+			return false;
+		}
 
-        return true;
-    }
+		return true;
+	}
 }
