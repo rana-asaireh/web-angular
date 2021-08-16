@@ -121,14 +121,22 @@ export class CompleteRegistrationFormComponent implements OnInit {
 		this.selectedHighestEducation = selectedHighestEducation;
 	}
 
+    onViewAllJobsClick(): void {
+        if (this.formGroup?.touched) {
+            const modal = this.modalService.open(ModalComponent);
+            modal.componentInstance.body = this.translateService.instant('job_seeker.redirect_to_all_jobs_message');
+            modal.result.then(
+                () => {
+                    this.redirectToAllJobsPage();
+                },
+                () => {},
+            );
+        } else {
+            this.redirectToAllJobsPage();
+        }
+    }
+
 	redirectToAllJobsPage(): void {
-		const modal = this.modalService.open(ModalComponent);
-		modal.componentInstance.body = this.translateService.instant('job_seeker.redirect_to_all_jobs_message');
-		modal.result.then(
-			() => {
-				this.router.navigate(['/jobs']);
-			},
-			() => {},
-		);
+        this.router.navigate(['/jobs']);
 	}
 }
