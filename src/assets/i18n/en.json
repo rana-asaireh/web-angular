@@ -1620,6 +1620,7 @@
 		"default_values": "Default Values",
 		"job_seeker": "Job Seeker",
 		"job_post": "Job Post",
-		"sign_up": "Sign up"
+		"sign_up": "Sign up",
+		"submitted_successfully": "Submitted successfully"
 	}
 }

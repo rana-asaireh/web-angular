@@ -1,17 +1,22 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
+import { TranslateService } from '@ngx-translate/core';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
+import { DROPDOWN_VALUES_SECTION_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { CountriesList } from '@shared/models/countries-and-cities.model';
 import { SectorsList } from '@shared/models/sectors.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { populateDropDownItems } from '@shared/utilities/drop-down-items';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { combineLatest, Observable } from 'rxjs';
 import { CountriesAndCitiesService } from '../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { SectorsService } from '../../admin/dropdown-values/sectors/sectors.service';
+import { TechnicalSettingsService } from '../services/technical-settings.service';
 
 @Component({
 	selector: 'hyr-settings-form',
@@ -20,7 +25,7 @@ import { SectorsService } from '../../admin/dropdown-values/sectors/sectors.serv
 })
 export class SettingsFormComponent implements OnInit {
 	formGroup!: FormGroup;
-	jobSeekerCountryOfResidence = new Dropdown({
+	jobSeekerCountryOfResidence: InputBase<{}> = new Dropdown({
 		key: 'jobseeker_country_of_residence',
 		value: '',
 		label: 'man_power_plan.country_of_residence',
@@ -76,7 +81,7 @@ export class SettingsFormComponent implements OnInit {
 		},
 	});
 	jobPostSector = new Dropdown({
-		key: 'job+post_sector',
+		key: 'job_post_sector',
 		value: '',
 		label: 'job_seeker.sector',
 		placeholder: 'job_seeker.select',
@@ -87,7 +92,7 @@ export class SettingsFormComponent implements OnInit {
 		},
 	});
 	addNationalId = new Checkbox({
-		key: 'nationality_id',
+		key: 'show_national_id',
 		label: 'technical_settings.add_national_id',
 		value: false,
 		config: {
@@ -99,10 +104,15 @@ export class SettingsFormComponent implements OnInit {
 		private inputGeneratorService: InputsGeneratorService,
 		private sectorsService: SectorsService,
 		private countriesAndCitiesService: CountriesAndCitiesService,
+		private technicalSettingsService: TechnicalSettingsService,
+		private toastService: ToastService,
+		private translateService: TranslateService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
 		this.initializeForm();
+		this.getWebsiteSettings();
 	}
 
 	initializeForm(): void {
@@ -128,6 +138,25 @@ export class SettingsFormComponent implements OnInit {
 			this.jobSeekerCountryOfResidence.options = populateDropDownItems(countriesJobSeeker.docs);
 			this.jobPostNationality.options = populateDropDownItems(countriesJobPost.docs);
 			this.jobPostCountryOfResidence.options = populateDropDownItems(countriesJobPost.docs);
+		});
+	}
+
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.getWebsiteSettings().subscribe(websiteSettings => {
+			let formValue: any = {};
+			if (websiteSettings.default_values) {
+				formValue = {
+					job_post_country_of_residence: websiteSettings.default_values.job_post_country_of_residence,
+					job_post_nationality: websiteSettings.default_values.job_post_nationality,
+					job_post_sector: websiteSettings.default_values.job_post_sector,
+					jobseeker_country_of_residence: websiteSettings.default_values.jobseeker_country_of_residence,
+					jobseeker_nationality: websiteSettings.default_values.jobseeker_nationality,
+					jobseeker_sector: websiteSettings.default_values.jobseeker_sector,
+				};
+			}
+			formValue.show_national_id = websiteSettings.show_national_id;
+			this.formGroup.patchValue(formValue);
+			// this.setupFormInputsOptions(websiteSettings);
 		});
 	}
 
@@ -172,7 +201,44 @@ export class SettingsFormComponent implements OnInit {
 		this.formGroup.markAllAsTouched();
 		scrollToFirstInvalidControl();
 		if (this.formGroup.valid) {
-			// TODO: send the data
+			const body = {
+				default_values: {
+					job_post_country_of_residence: this.formGroup.value.job_post_country_of_residence,
+					job_post_nationality: this.formGroup.value.job_post_nationality,
+					job_post_sector: this.formGroup.value.job_post_sector,
+					jobseeker_country_of_residence: this.formGroup.value.jobseeker_country_of_residence,
+					jobseeker_nationality: this.formGroup.value.jobseeker_nationality,
+					jobseeker_sector: this.formGroup.value.jobseeker_sector,
+				},
+				show_national_id: this.formGroup.value.show_national_id || false,
+			};
+			this.technicalSettingsService.setDefaultValues(body).subscribe(() => {
+				this.toastService.show(this.translateService.instant('technical_settings.submitted_successfully'), {
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+			});
 		}
+	}
+
+	setupCurrentOption(currentOption: { id: number; key: string; value: string }, input: InputBase): InputBase<{}> {
+		return {
+			...input,
+			config: {
+				...input.config,
+				currentOption,
+			},
+		};
+	}
+
+	setupFormInputsOptions(websiteSettings: WebsiteSettings): void {
+		this.jobSeekerCountryOfResidence = this.setupCurrentOption(
+			{
+				id: -1,
+				key: websiteSettings.default_values.jobseeker_country_of_residence,
+				value: websiteSettings.default_values.jobseeker_country_of_residence,
+			},
+			this.jobSeekerCountryOfResidence,
+		);
 	}
 }
