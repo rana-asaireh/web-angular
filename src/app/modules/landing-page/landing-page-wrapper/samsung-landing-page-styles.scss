@@ -121,7 +121,7 @@
 			ul {
 				li {
 					.btn {
-						width: 80px;
+						width: 84px;
 						margin-left: 6px;
 
 						@media (max-width: 767px) {
@@ -220,9 +220,10 @@
 		}
 
 		li > a:after {
-			content: '\f2f9';
-			font-family: 'Material-Design-Iconic-Font';
+			content: '>';
+			transform: rotate(90deg);
 			margin-left: 5px;
+			display: inline-block;
 		}
 
 		li > a:only-child:after {
@@ -233,7 +234,6 @@
 			#logo {
 				display: block;
 				padding: 0;
-				width: 100%;
 				text-align: center;
 				float: none;
 			}
