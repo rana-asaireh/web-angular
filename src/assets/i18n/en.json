@@ -1540,7 +1540,7 @@
 		"matching_score": "Matching Score",
 		"applied": "Applied",
 		"questionnaire": "Questionnaire",
-		"save_item": "Save Item"
+		"handled_by": "Handled by {{handledBy}}"
 	},
 	"candidate_search": {
 		"all_candidates": "All candidates",

@@ -33,22 +33,22 @@
 			(checkboxUpdated)="checkboxUpdated($event)"
 			(fileUpdated)="checkboxUpdated($event)"
 		></hyr-form-input>
-		<div *ngIf="item.input_definition?.type" class="flex-column">
+		<div *ngIf="item.input_definition?.type" class="d-flex align-items-end">
 			<hyr-dynamic-input-painter
 				[formGroup]="formGroup"
 				[inputData]="item.input_definition"
 			></hyr-dynamic-input-painter>
 			<hyr-button
-				classes="my-1 btn-outline-primary"
+				classes="mx-1 btn-outline-primary"
 				(clicked)="saveItem()"
-				label="talent_acquisition.save_item"
+				label="talent_acquisition.save"
 			></hyr-button>
 		</div>
 	</form>
 	<!-- STATUS -->
 	<label
-		class="font-weight-bold text-warning mb-0 px-2"
-		*ngIf="(item.document && !isFileUploaded()) || !lastAction || (!item.document && !lastAction.checked)"
+		class="font-weight-bold text-warning mb-0 px-2 align-self-end"
+		*ngIf="(item.document && !isFileUploaded()) || !lastAction"
 	>
 		{{ 'talent_acquisition.pending' | translate }}
 		<span class="fs-12 font-italic">
@@ -65,6 +65,19 @@
 		<span class="fs-12 font-italic" *ngIf="item.two_way_upload && isCurrentUserTheFirstUploader()">
 			{{ 'talent_acquisition.first' | translate }}
 		</span>
+	</label>
+	<label
+		class="mb-0 fs-12 font-italic text-success align-self-end px-2"
+		[ngClass]="{ 'align-self-center': item.document }"
+		*ngIf="lastAction && lastAction.created_by.name"
+	>
+		{{
+			'talent_acquisition.handled_by'
+				| translate
+					: {
+							handledBy: lastAction.created_by.name
+					  }
+		}}
 	</label>
 	<div *ngIf="isFieldStatusVisible()">
 		<label class="font-weight-bold text-danger px-2 mb-0" *ngIf="getFieldStatus() === CHECKLIST_STATUS.REJECTED"

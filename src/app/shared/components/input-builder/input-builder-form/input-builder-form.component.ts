@@ -21,7 +21,6 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 	@Input() isInputRequired = true;
 	@Input() inputData: DynamicInput | undefined;
 	@Input() formGroup: FormGroup = new FormGroup({});
-
 	inputTypes: InputBase<string> = new Dropdown({
 		key: 'inputTypes',
 		label: 'settings.form_builder.input_type',
@@ -32,7 +31,6 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 			{ id: 3, key: INPUT_BUILDER_TYPES.SINGLE_CHOICES.key, value: INPUT_BUILDER_TYPES.SINGLE_CHOICES.value },
 			{ id: 4, key: INPUT_BUILDER_TYPES.DROPDOWN_VALUES.key, value: INPUT_BUILDER_TYPES.DROPDOWN_VALUES.value },
 			{ id: 3, key: INPUT_BUILDER_TYPES.DROPDOWN_LIST.key, value: INPUT_BUILDER_TYPES.DROPDOWN_LIST.value },
-			{ id: 3, key: INPUT_BUILDER_TYPES.UPLOAD.key, value: INPUT_BUILDER_TYPES.UPLOAD.value },
 		],
 		validation: {
 			required: true,
@@ -221,7 +219,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 		this.formGroup.addControl('withComment', this.inputsGenerator.generateFormControl(this.withComment));
 		this.formGroup.addControl('inputValues', this.fb.array([]));
 		// in update case init choices list values
-		this.inputData?.options.forEach((option: any) => {
+		this.inputData?.options?.forEach((option: any) => {
 			this.choice.value = option.option;
 			this.inputValues.push(
 				new FormGroup({
@@ -229,6 +227,10 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 				}),
 			);
 		});
+
+		if (this.inputTypes.value === INPUT_BUILDER_TYPES.DROPDOWN_VALUES.key) {
+			this.formGroup.addControl('dropdownValues', this.inputsGenerator.generateFormControl(this.dropdownValues));
+		}
 	}
 
 	removeAllControls(): void {
