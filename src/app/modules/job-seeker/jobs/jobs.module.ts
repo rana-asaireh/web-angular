@@ -23,6 +23,7 @@ import { TalentAcquisitionModule } from '../../admin/talent-acquisition/talent-a
 import { SuggestedJobsComponent } from './suggested-jobs/suggested-jobs.component';
 import { AnalyticsModule } from '@shared/components/analytics/analytics.module';
 import { SuggestedJobItemComponent } from './suggested-jobs/suggested-job-item/suggested-job-item.component';
+import { JobQuestionnaireModalComponent } from './job-questionnaire-modal/job-questionnaire-modal.component';
 
 @NgModule({
 	declarations: [
@@ -42,6 +43,7 @@ import { SuggestedJobItemComponent } from './suggested-jobs/suggested-job-item/s
 		DocumentDetailsComponent,
 		SuggestedJobsComponent,
 		SuggestedJobItemComponent,
+		JobQuestionnaireModalComponent,
 	],
 	imports: [
 		CommonModule,

@@ -129,6 +129,10 @@ export const ADMIN_ROLES = {
 	AGENCY_UPDATE: 'agency_update',
 	AGENCY_DELETE: 'agency_delete',
 	AGENCY_LIST: 'agency_list',
+	QUESTIONNAIRE_LIST: 'questionnaire_list',
+	QUESTIONNAIRE_CREATE: 'questionnaire_create',
+	QUESTIONNAIRE_DELETE: 'questionnaire_delete',
+	QUESTIONNAIRE_UPDATE: 'questionnaire_update',
 };
 
 export function getPaginationInitials(): Pagination {
@@ -397,3 +401,40 @@ export const MEETING_LINK_TYPES = {
 	GOOGLE_MEET: 'Google Meet',
 	OTHER: 'Other',
 };
+
+export const INPUT_BUILDER_TYPES = {
+	FREE_TEXT: { key: 'free_text', value: 'Free Text' },
+	MULTIPLE_CHOICES: { key: 'multiple_choices', value: 'Multiple Choices' },
+	SINGLE_CHOICES: { key: 'single_choices', value: 'Single Choices' },
+	DROPDOWN_VALUES: {
+		key: 'dropdown_values',
+		value: 'Dropdown Values',
+	},
+	DROPDOWN_LIST: {
+		key: 'dropdown_list',
+		value: 'Dropdown List',
+	},
+	UPLOAD: {
+		key: 'upload',
+		value: 'Upload',
+	},
+};
+
+export enum DROPDOWN_VALUES {
+	SECTORS = 'sectors',
+	FUNCTIONAL_AREAS = 'functionalAreas',
+	COUNTRIES = 'countries',
+	CITIES = 'cities',
+	UNIVERSITIES = 'universities',
+	EDUCATION_LEVELS = 'educationLevels',
+	STUDY_MAJORS = 'studyMajors',
+	EXPERIENCE_LEVELS = 'experienceLevels',
+	GENDERS = 'genders',
+	MARITAL_STATUSES = 'maritalStatuses',
+	VISA_STATUSES = 'visaStatuses',
+	SKILLS = 'skills',
+	LANGUAGES = 'languages',
+	BENEFITS = 'benefits',
+	JOB_TYPES = 'jobTypes',
+	DEPARTMENTS = 'departments',
+}

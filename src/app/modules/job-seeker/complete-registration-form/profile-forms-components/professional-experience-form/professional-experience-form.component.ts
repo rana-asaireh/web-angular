@@ -179,13 +179,66 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 			});
 	}
 
+	initializeValidations(): void {
+		if (this.priorExperience.validation) {
+			this.priorExperience.validation.required = this.completeRegistrationFormService.getFieldValidation(
+				'prior_work_experience',
+				this.fields,
+			).exists;
+		}
+		if (this.sector.validation) {
+			this.sector.validation.required = this.completeRegistrationFormService.getFieldValidation(
+				'sector_experience',
+				this.fields,
+			).exists;
+		}
+		if (this.jobByTitle.validation) {
+			this.jobByTitle.validation.required = this.completeRegistrationFormService.getFieldValidation(
+				'job_by_title',
+				this.fields,
+			).exists;
+		}
+		if (this.functionalArea.validation) {
+			this.functionalArea.validation.required = this.completeRegistrationFormService.getFieldValidation(
+				'functional_area',
+				this.fields,
+			).exists;
+		}
+		if (this.experienceLevel.validation) {
+			this.experienceLevel.validation.required = this.completeRegistrationFormService.getFieldValidation(
+				'experience_level',
+				this.fields,
+			).exists;
+		}
+		if (this.yearOfExperience.validation) {
+			this.yearOfExperience.validation.required = this.completeRegistrationFormService.getFieldValidation(
+				'years_of_experience',
+				this.fields,
+			).exists;
+		}
+		if (this.lastMonthSalary.validation) {
+			this.lastMonthSalary.validation.required = this.completeRegistrationFormService.getFieldValidation(
+				'last_month_salary',
+				this.fields,
+			).exists;
+		}
+		if (this.expectedMonthlySalary.validation) {
+			this.expectedMonthlySalary.validation.required = this.completeRegistrationFormService.getFieldValidation(
+				'expected_monthly_salary',
+				this.fields,
+			).exists;
+		}
+	}
+
 	initializeForm(): void {
+		this.initializeValidations();
+
 		this.formGroup.addControl(
 			'professional_experience',
 			this.fb.group({
 				prior_work_experience: this.inputsGenerator.generateFormControl(this.priorExperience),
-				job_by_title: this.inputsGenerator.generateFormControl(this.sector),
-				sector_experience: this.inputsGenerator.generateFormControl(this.jobByTitle),
+				sector_experience: this.inputsGenerator.generateFormControl(this.sector),
+				job_by_title: this.inputsGenerator.generateFormControl(this.jobByTitle),
 				functional_area: this.inputsGenerator.generateFormControl(this.functionalArea),
 				experience_level: this.inputsGenerator.generateFormControl(this.experienceLevel),
 				years_of_experience: this.inputsGenerator.generateFormControl(this.yearOfExperience),

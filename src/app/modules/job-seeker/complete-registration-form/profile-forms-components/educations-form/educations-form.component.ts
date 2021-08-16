@@ -15,6 +15,7 @@ import { SchemaGeneratorService } from '../../services/schema-generator.service'
 import { CompleteRegistrationFormService } from '../../services/complete-registration-form.service';
 import { camelCase } from '@shared/utilities/string';
 import { HighestEducation } from '@shared/models/profile.model';
+import { InputBase } from '@shared/components/form-inputs/input-base';
 
 @Component({
 	selector: 'hyr-education-form',
@@ -42,16 +43,16 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 	selectedCountryId = '';
 
 	// generate inputs schemas
-	country = this.schemaGeneratorService.generateSchema('country');
-	city = this.schemaGeneratorService.generateSchema('city');
-	universityOrSchool = this.schemaGeneratorService.generateSchema('university_or_school');
-	fieldOfStudy = this.schemaGeneratorService.generateSchema('field_of_study');
-	educationalQualification = this.schemaGeneratorService.generateSchema('educational_qualification');
-	gradingSystem = this.schemaGeneratorService.generateSchema('grading_system');
-	grade = this.schemaGeneratorService.generateSchema('grade');
-	startDate = this.schemaGeneratorService.generateSchema('start_date');
-	endDate = this.schemaGeneratorService.generateSchema('end_date');
-	currentlyStudying = this.schemaGeneratorService.generateSchema('currently_studying', false);
+	country = new InputBase();
+	city = new InputBase();
+	universityOrSchool = new InputBase();
+	fieldOfStudy = new InputBase();
+	educationalQualification = new InputBase();
+	gradingSystem = new InputBase();
+	grade = new InputBase();
+	startDate = new InputBase();
+	endDate = new InputBase();
+	currentlyStudying = new InputBase();
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -68,10 +69,54 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnInit(): void {
+		this.initializeSchema();
 		this.getCountriesList();
 		this.getEducationQualificationsList();
 		this.fillGradingSystemList();
 		this.getStudyMajorsList();
+	}
+
+	initializeSchema(): void {
+		this.country = this.schemaGeneratorService.generateSchema(
+			'country',
+			this.completeRegistrationFormService.getFieldValidation('country', this.fields).exists,
+		);
+		this.city = this.schemaGeneratorService.generateSchema(
+			'city',
+			this.completeRegistrationFormService.getFieldValidation('city', this.fields).exists,
+		);
+		this.universityOrSchool = this.schemaGeneratorService.generateSchema(
+			'university_or_school',
+			this.completeRegistrationFormService.getFieldValidation('university_or_school', this.fields).exists,
+		);
+		this.fieldOfStudy = this.schemaGeneratorService.generateSchema(
+			'field_of_study',
+			this.completeRegistrationFormService.getFieldValidation('field_of_study', this.fields).exists,
+		);
+		this.educationalQualification = this.schemaGeneratorService.generateSchema(
+			'educational_qualification',
+			this.completeRegistrationFormService.getFieldValidation('educational_qualification', this.fields).exists,
+		);
+		this.gradingSystem = this.schemaGeneratorService.generateSchema(
+			'grading_system',
+			this.completeRegistrationFormService.getFieldValidation('grading_system', this.fields).exists,
+		);
+		this.grade = this.schemaGeneratorService.generateSchema(
+			'grade',
+			this.completeRegistrationFormService.getFieldValidation('grade', this.fields).exists,
+		);
+		this.startDate = this.schemaGeneratorService.generateSchema(
+			'start_date',
+			this.completeRegistrationFormService.getFieldValidation('start_date', this.fields).exists,
+		);
+		this.endDate = this.schemaGeneratorService.generateSchema(
+			'end_date',
+			this.completeRegistrationFormService.getFieldValidation('end_date', this.fields).exists,
+		);
+		this.currentlyStudying = this.schemaGeneratorService.generateSchema(
+			'currently_studying',
+			this.completeRegistrationFormService.getFieldValidation('currently_studying', this.fields).exists,
+		);
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {

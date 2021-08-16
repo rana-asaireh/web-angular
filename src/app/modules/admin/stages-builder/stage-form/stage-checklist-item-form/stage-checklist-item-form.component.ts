@@ -13,6 +13,8 @@ import { CountriesList } from '@shared/models/countries-and-cities.model';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { CountriesAndCitiesService } from '../../../dropdown-values/countries-and-cities/countries-and-cities.service';
+import { InputBuilderService } from '@shared/components/input-builder/input-builder.service';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-stage-checklist-item-form',
@@ -131,6 +133,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 		public modal: NgbActiveModal,
 		private inputsGeneratorService: InputsGeneratorService,
 		private countriesAndCitiesService: CountriesAndCitiesService,
+		private inputBuilderService: InputBuilderService,
 	) {}
 
 	ngOnInit(): void {
@@ -357,6 +360,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 				document: !!formValue.document,
 				two_way_upload: !!formValue.two_way_upload,
 				incharge: this.getInCharge(formValue),
+				input_definition: this.getInputDefinition(),
 				selectedProjectLocations: this.selectedProjectLocations,
 				exclude_project_locations: !!formValue.exclude_project_locations,
 				exclude_candidate_nationalities: !!formValue.exclude_candidate_nationalities,
@@ -433,5 +437,8 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			(obj: { key: string; value: string }, index: number, arrayItSelf: any[]) =>
 				arrayItSelf.findIndex((item: { key: string; value: string }) => item.key === obj.key) === index,
 		);
+	}
+	getInputDefinition(): DynamicInput {
+		return this.inputBuilderService.formatPayLoad(this.form as FormGroup);
 	}
 }

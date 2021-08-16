@@ -49,17 +49,17 @@ export class CompleteRegistrationFormService {
 						fields: { [section.label]: formGroup.value[section.label] },
 					};
 				} else if (section.label === 'cvs') {
-                    return {
-                        name: section.label,
-                        fields: {
-                            cvs: [
-                                {
-                                    ...formGroup.value.cvs
-                                }
-                            ]
-                        }
-                    }
-                } else if (section.label === 'education_information' || section.label === 'work_experiences') {
+					return {
+						name: section.label,
+						fields: {
+							cvs: [
+								{
+									...formGroup.value.cvs,
+								},
+							],
+						},
+					};
+				} else if (section.label === 'education_information' || section.label === 'work_experiences') {
 					if (section.label === 'education_information') {
 						return {
 							name: section.label,
@@ -130,6 +130,35 @@ export class CompleteRegistrationFormService {
 	 * @return Observable
 	 */
 	update(stepData: any): Observable<any> {
+		console.log(stepData);
+
+		// remove falsy values from payload
+		stepData.sections?.forEach((section: any) => {
+			if (Array.isArray(section?.fields)) {
+				const tempFields: any = [];
+				section?.fields?.forEach((field: any) => {
+					// console.log(field)
+					for (const [key, value] of Object.entries(field)) {
+						// console.log(key)
+						if (value !== undefined && value !== null && value !== '') {
+							tempFields.push({ [key]: value });
+						}
+					}
+
+					section.fields = tempFields;
+				});
+			} else {
+				// for cases like languages and skills
+				for (const [key, value] of Object.entries(section.fields)) {
+					if ((Array.isArray(value) && !value.length) || (value === undefined && key)) {
+						section.fields = [];
+					}
+				}
+			}
+		});
+
+		console.log(stepData.sections);
+
 		return this.http.put(apiPaths.jobSeeker.submitProfileStepData, stepData).pipe(
 			map((data: any) => {
 				return data;
@@ -150,5 +179,17 @@ export class CompleteRegistrationFormService {
 				resolve(this.optionsList);
 			});
 		});
+	}
+
+	// get validation from backend fields
+	getFieldValidation(fieldName: string, fields: any): any {
+		const fieldData = fields.filter((field: any) => field.name === fieldName);
+		if (fieldData) {
+			if (fieldData[0] && fieldData[0].validations) {
+				return fieldData[0].validations;
+			}
+			return { exists: false };
+		}
+		return { exists: false };
 	}
 }

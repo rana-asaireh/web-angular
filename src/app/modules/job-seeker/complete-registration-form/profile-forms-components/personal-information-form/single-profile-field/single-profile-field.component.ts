@@ -32,8 +32,12 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 	@Input() sectionFormData: any;
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Output() countryChanged = new EventEmitter<any>();
+	@Output() nationalityChanged = new EventEmitter<any>();
 	@Input() selectedCountryId = '';
+	@Input() selectedNationalityId = '';
 	fieldName = '';
+	citizenId = '60d880f837aa3501cc7e6e04';
+	otherId = '60d87a642f27e40188bb7925';
 	inputSchema: InputBase = {
 		value: '',
 		controlType: '',
@@ -73,9 +77,32 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 				}
 			}
 
+			// if country = nationality then this is citizen
+			if (this.fieldName === 'visa_status' && this.selectedCountryId !== this.otherId) {
+				console.log(this.selectedNationalityId);
+				if (
+					this.selectedCountryId &&
+					this.selectedNationalityId &&
+					this.selectedCountryId === this.selectedNationalityId
+				) {
+					this.formGroup.controls[this.fieldName].patchValue(this.citizenId);
+					this.formGroup.controls[this.fieldName].disable();
+				} else if (
+					!this.selectedCountryId ||
+					!this.selectedNationalityId ||
+					this.selectedCountryId !== this.selectedNationalityId
+				) {
+					this.formGroup.controls[this.fieldName].patchValue(null);
+					this.formGroup.controls[this.fieldName].enable();
+				}
+			}
+
 			if (changes?.field?.currentValue.name) {
 				this.fieldName = changes.field.currentValue.name;
-				this.inputSchema = this.singleRegistrationFieldService.generateInputFieldSchema(this.fieldName);
+				this.inputSchema = this.singleRegistrationFieldService.generateInputFieldSchema(
+					this.fieldName,
+					this.field.validations,
+				);
 				this.formGroup.addControl(this.fieldName, this.inputsGenerator.generateFormControl(this.inputSchema));
 
 				// filling dropdowns dynamically
@@ -190,6 +217,8 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 	dropDownChanged(event: any): void {
 		if (event.input.key === 'current_country_of_residence') {
 			this.countryChanged.emit(event.id);
+		} else if (event.input.key === 'nationality') {
+			this.nationalityChanged.emit(event.id);
 		}
 	}
 

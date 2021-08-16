@@ -25,7 +25,7 @@ export class SingleProfileFieldService {
 	];
 	phoneFields = ['mobile_number'];
 
-	generateInputFieldSchema(fieldLabel: string): InputBase {
+	generateInputFieldSchema(fieldLabel: string, validations: any): InputBase {
 		if (this.datePickerFields.includes(fieldLabel)) {
 			return new Datepicker({
 				key: fieldLabel,
@@ -33,7 +33,7 @@ export class SingleProfileFieldService {
 				value: '',
 				type: 'date',
 				validation: {
-					required: true,
+					required: validations.exists,
 					max: generateDateObject(new Date()),
 				},
 			});
@@ -44,7 +44,7 @@ export class SingleProfileFieldService {
 				value: '',
 				type: 'dropdown',
 				validation: {
-					required: true,
+					required: validations.exists,
 				},
 				config: {
 					isSearchable: true,
@@ -56,7 +56,7 @@ export class SingleProfileFieldService {
 				label: 'job_seeker.' + fieldLabel,
 				value: '',
 				validation: {
-					required: true,
+					required: validations.exists,
 				},
 			});
 		} else if (this.phoneFields.includes(fieldLabel)) {
@@ -66,7 +66,7 @@ export class SingleProfileFieldService {
 				label: 'job_seeker.' + fieldLabel,
 				value: '',
 				validation: {
-					required: true,
+					required: validations.exists,
 				},
 			});
 		} else {
@@ -75,7 +75,7 @@ export class SingleProfileFieldService {
 				label: 'job_seeker.' + fieldLabel,
 				value: '',
 				validation: {
-					required: true,
+					required: validations.exists,
 				},
 				config: {
 					isReadOnly: false,

@@ -1,3 +1,5 @@
+import { DynamicInput } from './dynamic-input.model';
+
 export interface Stage {
 	total_job_applications?: number;
 	actions?: StageAction[];
@@ -74,6 +76,7 @@ export interface CheckListItem {
 	two_way_upload: boolean;
 	details: any[];
 	deleted?: boolean;
+	input_definition: DynamicInput;
 	// this need for frontend processing
 	selectedProjectLocations?: any;
 	selectedCandidateNationalities?: any;

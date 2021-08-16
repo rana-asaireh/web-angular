@@ -33,6 +33,7 @@ export class JobPostFieldService {
 		'martialStatus',
 		'nationalities',
 		'assessmentTestForCandidates',
+		'jobQuestionsGroups',
 	];
 	public tagsFields = ['skills', 'languagesKnown', 'visaStatus'];
 	public checkboxFields: string[] = [

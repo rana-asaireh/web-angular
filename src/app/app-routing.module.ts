@@ -91,6 +91,13 @@ const routes: Routes = [
 					),
 			},
 			{
+				path: 'job-question-builder',
+				loadChildren: () =>
+					import('./modules/admin/job-questions-builder/job-questions-builder.module').then(
+						m => m.JobQuestionsBuilderModule,
+					),
+			},
+			{
 				path: 'dictionary',
 				loadChildren: () =>
 					import('./modules/admin/dictionary/dictionary.module').then(m => m.DictionaryModule),

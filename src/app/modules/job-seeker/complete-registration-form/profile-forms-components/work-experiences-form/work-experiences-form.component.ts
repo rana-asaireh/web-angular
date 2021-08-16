@@ -12,6 +12,7 @@ import { SchemaGeneratorService } from '../../services/schema-generator.service'
 import { CompleteRegistrationFormService } from '../../services/complete-registration-form.service';
 import { camelCase } from '@shared/utilities/string';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
+import { InputBase } from '@shared/components/form-inputs/input-base';
 
 @Component({
 	selector: 'hyr-work-experiences-form',
@@ -26,16 +27,16 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	fieldsList = [];
 	workExperiencesList: any = [];
 	selectedCountryId = '';
-	companyName = this.schemaGeneratorService.generateSchema('company');
-	title = this.schemaGeneratorService.generateSchema('title');
-	sector = this.schemaGeneratorService.generateSchema('sector');
-	country = this.schemaGeneratorService.generateSchema('country');
-	city = this.schemaGeneratorService.generateSchema('city');
-	roles = this.schemaGeneratorService.generateSchema('roles_and_responsibilities');
-	startDate = this.schemaGeneratorService.generateSchema('start_date');
-	endDate = this.schemaGeneratorService.generateSchema('end_date');
-	currentlyWorking = this.schemaGeneratorService.generateSchema('currently_working');
-	default = this.schemaGeneratorService.generateSchema('default', false, null, 'default_experience');
+	companyName = new InputBase();
+	title = new InputBase();
+	sector = new InputBase();
+	country = new InputBase();
+	city = new InputBase();
+	roles = new InputBase();
+	startDate = new InputBase();
+	endDate = new InputBase();
+	currentlyWorking = new InputBase();
+	default = new InputBase();
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -50,8 +51,52 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnInit(): void {
+		this.initializeSchema();
 		this.getCountriesList();
 		this.getSectorsList();
+	}
+
+	initializeSchema(): void {
+		this.companyName = this.schemaGeneratorService.generateSchema(
+			'company',
+			this.completeRegistrationFormService.getFieldValidation('company', this.fields).exists,
+		);
+		this.title = this.schemaGeneratorService.generateSchema(
+			'title',
+			this.completeRegistrationFormService.getFieldValidation('title', this.fields).exists,
+		);
+		this.sector = this.schemaGeneratorService.generateSchema(
+			'sector',
+			this.completeRegistrationFormService.getFieldValidation('sector', this.fields).exists,
+		);
+		this.country = this.schemaGeneratorService.generateSchema(
+			'country',
+			this.completeRegistrationFormService.getFieldValidation('country', this.fields).exists,
+		);
+		this.city = this.schemaGeneratorService.generateSchema(
+			'city',
+			this.completeRegistrationFormService.getFieldValidation('city', this.fields).exists,
+		);
+		this.roles = this.schemaGeneratorService.generateSchema(
+			'roles_and_responsibilities',
+			this.completeRegistrationFormService.getFieldValidation('roles_and_responsibilities', this.fields).exists,
+		);
+		this.startDate = this.schemaGeneratorService.generateSchema(
+			'start_date',
+			this.completeRegistrationFormService.getFieldValidation('start_date', this.fields).exists,
+		);
+		this.endDate = this.schemaGeneratorService.generateSchema(
+			'end_date',
+			this.completeRegistrationFormService.getFieldValidation('end_date', this.fields).exists,
+		);
+		this.currentlyWorking = this.schemaGeneratorService.generateSchema(
+			'currently_working',
+			this.completeRegistrationFormService.getFieldValidation('currently_working', this.fields).exists,
+		);
+		this.default = this.schemaGeneratorService.generateSchema(
+			'default',
+			this.completeRegistrationFormService.getFieldValidation('default', this.fields).exists,
+		);
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {

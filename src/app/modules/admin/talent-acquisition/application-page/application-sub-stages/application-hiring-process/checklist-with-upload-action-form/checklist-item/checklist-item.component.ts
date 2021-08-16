@@ -1,10 +1,10 @@
-import { USER_TYPES, CHECKLIST_STATUS, CHECKLIST_STATUS_CODE, IN_CHARGE } from '@shared/constants';
+import { USER_TYPES, CHECKLIST_STATUS, CHECKLIST_STATUS_CODE, IN_CHARGE, INPUT_BUILDER_TYPES } from '@shared/constants';
 import { ChecklistAction, ChecklistResponse } from '@shared/models/checklist.mode';
 import { ChecklistActionService } from '../checklist-action.service';
 import { ActionCategory } from '@shared/models/stages.model';
 import { ChecklistItemService } from './checklist-item.service';
 import { InputBase } from '@shared/components/form-inputs/input-base';
-import { Component, Input, Output, EventEmitter, OnChanges, OnInit } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnChanges, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { CheckListItem, Stage } from '@shared/models/stages.model';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -22,6 +22,7 @@ import { User } from '@shared/models/user.model';
 	selector: 'hyr-checklist-item',
 	templateUrl: './checklist-item.component.html',
 	styleUrls: ['./checklist-item.component.scss'],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ChecklistItemComponent implements OnInit, OnChanges {
 	@Input() item!: CheckListItem;
@@ -41,6 +42,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		[IN_CHARGE.AGENCY]: 2,
 		[IN_CHARGE.CANDIDATE]: 1,
 	};
+	inchargeSortedByPriority: string[] = [];
 	constructor(
 		private checklistItemService: ChecklistItemService,
 		private inputsGeneratorService: InputsGeneratorService,
@@ -64,18 +66,27 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	prepareForm(): void {
 		this.lastAction = this.getLastItem(this.itemValue?.actions || []) as ChecklistAction;
 		this.enabledChecklistItem = this.isEnabledChecklistItem();
+		this.inchargeSortedByPriority = this.getInchargeSortedByPriority(this.item.incharge);
+		const inputsArray: InputBase[] = [];
 		if (this.item) {
 			if (!this.formGroup) {
-				this.inputField = this.checklistItemService.getItemInput(this.item);
-				this.formGroup = this.inputsGeneratorService.generateFormGroup([this.inputField]);
+				if (!this.item.input_definition?.type) {
+					this.inputField = this.checklistItemService.getItemInput(this.item);
+					inputsArray.push(this.inputField);
+				}
+				this.formGroup = this.inputsGeneratorService.generateFormGroup(inputsArray);
 			}
-			if (this.enabledChecklistItem) {
-				this.formGroup.get(this.inputField.key)?.enable();
+			if (!this.item.input_definition?.type) {
+				if (this.enabledChecklistItem) {
+					this.formGroup.get(this.inputField.key)?.enable();
+				} else {
+					this.formGroup.get(this.inputField.key)?.disable();
+				}
 			} else {
-				this.formGroup.get(this.inputField.key)?.disable();
+				this.item.input_definition.answer = this.lastAction?.input_definition.answer;
 			}
 		}
-		if (this.itemValue && this.formGroup && !this.item?.document) {
+		if (this.itemValue && this.formGroup && !this.item?.document && !this.item.input_definition?.type) {
 			Promise.resolve().then(() => {
 				this.formGroup?.patchValue({
 					[this.inputField.key]: this.lastAction?.checked,
@@ -144,8 +155,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	isEnabledChecklistItem(): boolean {
 		if (this.item.two_way_upload) {
-			const firstUploader = this.getInchargeSortedByPriority(this.item.incharge)[0];
-			const secondUploader = this.getInchargeSortedByPriority(this.item.incharge)[1];
+			const firstUploader = this.inchargeSortedByPriority[0];
+			const secondUploader = this.inchargeSortedByPriority[1];
 			if (this.lastAction) {
 				return (
 					((this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED ||
@@ -197,11 +208,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	}
 
 	getTwoWayUploadCurrentIncharge(): string {
-		const inchargeSortedByPriority = this.getInchargeSortedByPriority(this.item.incharge);
 		if (this.lastAction) {
-			return inchargeSortedByPriority[1];
+			return this.inchargeSortedByPriority[1];
 		}
-		return inchargeSortedByPriority[0];
+		return this.inchargeSortedByPriority[0];
 	}
 
 	canApproveReject(): boolean {
@@ -288,5 +298,35 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 					whoDidTheLastAction?.type === USER_TYPES.AGENCY) ||
 				this.currentUserService.isSuperAdmin())
 		);
+	}
+
+	saveItem(): void {
+		const updateChecklistItemPayload = {
+			stage_id: this.currentStage._id,
+			category_id: this.currentCategory._id,
+			checklist_id: this.item._id,
+			checked: false,
+			file: '',
+
+			input_definition: {
+				...this.item.input_definition,
+				answer: this.getInputDefinitionAnswers(),
+			},
+		};
+		this.checklistAction.updateChecklistItemValue(this.applicationId, updateChecklistItemPayload).subscribe(() => {
+			this.toastService.show(this.translateService.instant('talent_acquisition.action_done_successfully'), {
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+			this.checklistItemUpdated.emit();
+		});
+	}
+
+	getInputDefinitionAnswers(): any[] {
+		const formValues = this.formGroup?.value;
+		if (this.item.input_definition.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES.key) {
+			return formValues[this.item.input_definition.label];
+		}
+		return [formValues[this.item.input_definition.label]];
 	}
 }
