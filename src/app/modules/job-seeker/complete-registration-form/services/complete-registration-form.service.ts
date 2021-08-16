@@ -150,7 +150,7 @@ export class CompleteRegistrationFormService {
 			} else {
 				// for cases like languages and skills
 				for (const [key, value] of Object.entries(section.fields)) {
-					if ((Array.isArray(value) && !value.length) || value === undefined) {
+					if ((Array.isArray(value) && !value.length) || (value === undefined && key)) {
 						section.fields = [];
 					}
 				}
