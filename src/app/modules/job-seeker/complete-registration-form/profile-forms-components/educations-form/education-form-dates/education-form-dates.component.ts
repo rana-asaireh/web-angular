@@ -3,7 +3,6 @@ import { fromNgbDateToDate, generateDateObject } from '@shared/utilities/dates';
 import { FormArray, FormGroup } from '@angular/forms';
 import { SchemaGeneratorService } from '../../../services/schema-generator.service';
 import { NgbDate } from '@ng-bootstrap/ng-bootstrap';
-import { InputBase } from '@shared/components/form-inputs/input-base';
 import { CompleteRegistrationFormService } from '../../../services/complete-registration-form.service';
 
 @Component({
@@ -24,8 +23,8 @@ export class EducationFormDatesComponent implements OnInit, AfterViewInit, OnCha
 	@Input() fieldsList: any;
 	@Input() index = 0;
 	@Input() currentlyStudying = this.schemaGeneratorService.generateSchema('currently_studying', false);
-	startDateInputSchema = new InputBase();
-	endDateInputSchema = new InputBase();
+	startDateInputSchema = this.schemaGeneratorService.generateSchema('start_date');
+	endDateInputSchema = this.schemaGeneratorService.generateSchema('end_date');
 
 	ngOnInit(): void {
 		this.initDatesSchema();
@@ -43,12 +42,12 @@ export class EducationFormDatesComponent implements OnInit, AfterViewInit, OnCha
 
 		this.startDateInputSchema = this.schemaGeneratorService.generateSchema(
 			'start_date',
-			this.completeRegistrationFormService.getFieldValidation('start_date', this.fieldsList).exists,
+			this.completeRegistrationFormService.getFieldValidation('start_date', this.fieldsList).exists || false,
 			startDate,
 		);
 		this.endDateInputSchema = this.schemaGeneratorService.generateSchema(
 			'end_date',
-			this.completeRegistrationFormService.getFieldValidation('end_date', this.fieldsList).exists,
+			this.completeRegistrationFormService.getFieldValidation('end_date', this.fieldsList).exists || false,
 		);
 	}
 

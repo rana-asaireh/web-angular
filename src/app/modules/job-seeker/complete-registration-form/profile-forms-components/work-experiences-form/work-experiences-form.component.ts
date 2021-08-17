@@ -12,7 +12,6 @@ import { SchemaGeneratorService } from '../../services/schema-generator.service'
 import { CompleteRegistrationFormService } from '../../services/complete-registration-form.service';
 import { camelCase } from '@shared/utilities/string';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
-import { InputBase } from '@shared/components/form-inputs/input-base';
 
 @Component({
 	selector: 'hyr-work-experiences-form',
@@ -27,16 +26,16 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	fieldsList = [];
 	workExperiencesList: any = [];
 	selectedCountryId = '';
-	companyName = new InputBase();
-	title = new InputBase();
-	sector = new InputBase();
-	country = new InputBase();
-	city = new InputBase();
-	roles = new InputBase();
-	startDate = new InputBase();
-	endDate = new InputBase();
-	currentlyWorking = new InputBase();
-	default = new InputBase();
+	companyName = this.schemaGeneratorService.generateSchema('company');
+	title = this.schemaGeneratorService.generateSchema('title');
+	sector = this.schemaGeneratorService.generateSchema('sector');
+	country = this.schemaGeneratorService.generateSchema('country');
+	city = this.schemaGeneratorService.generateSchema('city');
+	roles = this.schemaGeneratorService.generateSchema('roles_and_responsibilities');
+	startDate = this.schemaGeneratorService.generateSchema('start_date');
+	endDate = this.schemaGeneratorService.generateSchema('end_date');
+	currentlyWorking = this.schemaGeneratorService.generateSchema('currently_working');
+	default = this.schemaGeneratorService.generateSchema('default');
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -59,43 +58,44 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	initializeSchema(): void {
 		this.companyName = this.schemaGeneratorService.generateSchema(
 			'company',
-			this.completeRegistrationFormService.getFieldValidation('company', this.fields).exists,
+			this.completeRegistrationFormService.getFieldValidation('company', this.fields).exists || false,
 		);
 		this.title = this.schemaGeneratorService.generateSchema(
 			'title',
-			this.completeRegistrationFormService.getFieldValidation('title', this.fields).exists,
+			this.completeRegistrationFormService.getFieldValidation('title', this.fields).exists || false,
 		);
 		this.sector = this.schemaGeneratorService.generateSchema(
 			'sector',
-			this.completeRegistrationFormService.getFieldValidation('sector', this.fields).exists,
+			this.completeRegistrationFormService.getFieldValidation('sector', this.fields).exists || false,
 		);
 		this.country = this.schemaGeneratorService.generateSchema(
 			'country',
-			this.completeRegistrationFormService.getFieldValidation('country', this.fields).exists,
+			this.completeRegistrationFormService.getFieldValidation('country', this.fields).exists || false,
 		);
 		this.city = this.schemaGeneratorService.generateSchema(
 			'city',
-			this.completeRegistrationFormService.getFieldValidation('city', this.fields).exists,
+			this.completeRegistrationFormService.getFieldValidation('city', this.fields).exists || false,
 		);
 		this.roles = this.schemaGeneratorService.generateSchema(
 			'roles_and_responsibilities',
-			this.completeRegistrationFormService.getFieldValidation('roles_and_responsibilities', this.fields).exists,
+			this.completeRegistrationFormService.getFieldValidation('roles_and_responsibilities', this.fields).exists ||
+				false,
 		);
 		this.startDate = this.schemaGeneratorService.generateSchema(
 			'start_date',
-			this.completeRegistrationFormService.getFieldValidation('start_date', this.fields).exists,
+			this.completeRegistrationFormService.getFieldValidation('start_date', this.fields).exists || false,
 		);
 		this.endDate = this.schemaGeneratorService.generateSchema(
 			'end_date',
-			this.completeRegistrationFormService.getFieldValidation('end_date', this.fields).exists,
+			this.completeRegistrationFormService.getFieldValidation('end_date', this.fields).exists || false,
 		);
 		this.currentlyWorking = this.schemaGeneratorService.generateSchema(
 			'currently_working',
-			this.completeRegistrationFormService.getFieldValidation('currently_working', this.fields).exists,
+			this.completeRegistrationFormService.getFieldValidation('currently_working', this.fields).exists || false,
 		);
 		this.default = this.schemaGeneratorService.generateSchema(
 			'default',
-			this.completeRegistrationFormService.getFieldValidation('default', this.fields).exists,
+			this.completeRegistrationFormService.getFieldValidation('default', this.fields).exists || false,
 		);
 	}
 

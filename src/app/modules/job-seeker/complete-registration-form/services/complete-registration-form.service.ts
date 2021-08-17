@@ -4,7 +4,6 @@ import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
 import { yearMonthDay } from '@shared/utilities/dates';
-import { FormGroup } from '@angular/forms';
 
 @Injectable({
 	providedIn: 'root',
@@ -31,13 +30,13 @@ export class CompleteRegistrationFormService {
 	}
 
 	// generate complete registration payload dynamically
-	generatePayload(sections: any, formGroup: FormGroup, activeStep: number): any {
-		if (formGroup.value.personal_information && !formGroup.value.personal_information.ex_employee) {
-			delete formGroup.value.personal_information.employee_id;
+	generatePayload(sections: any, formGroup: any, activeStep: number): any {
+		if (formGroup?.personal_information && !formGroup.personal_information.ex_employee) {
+			delete formGroup.personal_information.employee_id;
 		}
 
-		if (formGroup.value.professional_experience && !formGroup.value.professional_experience.prior_work_experience) {
-			delete formGroup.value.work_experiences;
+		if (formGroup.professional_experience && !formGroup.professional_experience.prior_work_experience) {
+			delete formGroup.work_experiences;
 		}
 
 		return {
@@ -46,7 +45,7 @@ export class CompleteRegistrationFormService {
 				if (section.label === 'languages' || section.label === 'skills') {
 					return {
 						name: section.label,
-						fields: { [section.label]: formGroup.value[section.label] },
+						fields: { [section.label]: formGroup[section.label] },
 					};
 				} else if (section.label === 'cvs') {
 					return {
@@ -54,7 +53,7 @@ export class CompleteRegistrationFormService {
 						fields: {
 							cvs: [
 								{
-									...formGroup.value.cvs,
+									...formGroup.cvs,
 								},
 							],
 						},
@@ -64,7 +63,7 @@ export class CompleteRegistrationFormService {
 						return {
 							name: section.label,
 							fields: {
-								education_information: formGroup?.value[section.label]?.map((education: any) => {
+								education_information: formGroup[section.label]?.map((education: any) => {
 									if (!education.currently_studying) {
 										education.currently_studying = false;
 									}
@@ -82,7 +81,7 @@ export class CompleteRegistrationFormService {
 						return {
 							name: section.label,
 							fields: {
-								work_experiences: formGroup?.value[section.label]?.map((experience: any) => {
+								work_experiences: formGroup[section.label]?.map((experience: any) => {
 									if (!experience.currently_working) {
 										experience.currently_working = false;
 									}
@@ -105,18 +104,17 @@ export class CompleteRegistrationFormService {
 						name: section.label,
 						fields: section?.fields?.map((field: any) => {
 							if (section.label === 'highest_education' || section.label === 'driving_license') {
-								return { [section.label]: formGroup.value[section.label] };
+								return { [section.label]: formGroup[section.label] };
 							} else {
 								if (field.name === 'date_of_birth') {
-									formGroup.value[section.label][field.name] = yearMonthDay(
-										formGroup.value[section.label][field.name],
+									formGroup[section.label][field.name] = yearMonthDay(
+										formGroup[section.label][field.name],
 									);
 								} else if (field.name === 'mobile_number') {
-									formGroup.value[section.label][field.name] =
-										formGroup.value[section.label][field.name];
+									formGroup[section.label][field.name] = formGroup[section.label][field.name];
 								}
 
-								return { [field.name]: formGroup.value[section.label][field.name] };
+								return { [field.name]: formGroup[section.label][field.name] };
 							}
 						}),
 					};
@@ -130,34 +128,40 @@ export class CompleteRegistrationFormService {
 	 * @return Observable
 	 */
 	update(stepData: any): Observable<any> {
-		console.log(stepData);
-
-		// remove falsy values from payload
+		// make falsy values equals null
 		stepData.sections?.forEach((section: any) => {
 			if (Array.isArray(section?.fields)) {
-				const tempFields: any = [];
 				section?.fields?.forEach((field: any) => {
-					// console.log(field)
 					for (const [key, value] of Object.entries(field)) {
-						// console.log(key)
-						if (value !== undefined && value !== null && value !== '') {
-							tempFields.push({ [key]: value });
+						if (value === undefined || value === null || value === '') {
+							field[key] = null;
 						}
 					}
-
-					section.fields = tempFields;
 				});
 			} else {
 				// for cases like languages and skills
 				for (const [key, value] of Object.entries(section.fields)) {
 					if ((Array.isArray(value) && !value.length) || (value === undefined && key)) {
 						section.fields = [];
+					} else if (Array.isArray(value) && value.length) {
+						value.forEach((itemValue: any) => {
+							for (const [arrayKey, arrayValue] of Object.entries(itemValue)) {
+								if (
+									arrayValue === '' ||
+									arrayValue === undefined ||
+									(Array.isArray(arrayValue) && !arrayValue.length) ||
+									(!Array.isArray(arrayValue) &&
+										typeof arrayValue === 'object' &&
+										!Object.entries([]).length)
+								) {
+									itemValue[arrayKey] = null;
+								}
+							}
+						});
 					}
 				}
 			}
 		});
-
-		console.log(stepData.sections);
 
 		return this.http.put(apiPaths.jobSeeker.submitProfileStepData, stepData).pipe(
 			map((data: any) => {

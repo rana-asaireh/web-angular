@@ -84,7 +84,7 @@ export class CompleteRegistrationFormComponent implements OnInit {
 			.update(
 				this.completeRegistrationFormService.generatePayload(
 					this.stepSections,
-					this.formGroup,
+					this.formGroup.getRawValue(),
 					this.activeStep,
 				),
 			)
