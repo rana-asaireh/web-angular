@@ -50,7 +50,6 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnInit(): void {
-		this.initializeSchema();
 		this.getCountriesList();
 		this.getSectorsList();
 	}
@@ -105,6 +104,7 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 			this.fieldsList = changes.fields.currentValue;
 		}
 
+		this.initializeSchema();
 		this.initializeForm();
 
 		// for new user registration

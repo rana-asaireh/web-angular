@@ -65,7 +65,7 @@ export class SkillsFormComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		if (this.skill.validation && this.fields.length) {
-			this.skill.validation.isRequired = this.fields[0].validations.exists;
+			this.skill.validation.isRequired = this.fields[0].validations?.exists;
 		}
 		this.getSkillsList();
 	}
