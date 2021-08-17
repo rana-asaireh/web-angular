@@ -64,7 +64,6 @@ import { TrailingZerosPipe } from './pipes/trailing-zeros.pipe';
 import { ReasonInputModalComponent } from './components/reason-input-modal/reason-input-modal.component';
 import { SafeHtmlPipe } from './pipes/safe-html.pipe';
 import { MapComponent } from './components/map/map.component';
-import { HttpClientModule, HttpClientJsonpModule } from '@angular/common/http';
 
 const components = [
 	TextBoxComponent,
@@ -133,8 +132,6 @@ const components = [
 		DndModule,
 		CKEditorModule,
 		IntlTelInputNgModule.forRoot(),
-		HttpClientModule,
-		HttpClientJsonpModule,
 	],
 	providers: [NgbActiveModal, NgbAlert, FullNamePipe, ReverseArrayPipe],
 	exports: [...components, TranslateModule, SafeHtmlPipe],
