@@ -92,7 +92,6 @@ export class LeftNavComponent implements OnInit {
 	}
 
 	activateSection(section: any): void {
-		console.log('activateSection');
 		if (section.children.length) {
 			this.isMenuCollapsed = !this.isMenuCollapsed;
 			if (!this.isMenuCollapsed) {
@@ -110,7 +109,6 @@ export class LeftNavComponent implements OnInit {
 	}
 
 	subNavMouseleave(): void {
-		console.log('subNavMouseleave');
 		this.subNavMouseleaveTimer = setTimeout(() => {
 			this.isMenuCollapsed = true;
 		}, 1000);
