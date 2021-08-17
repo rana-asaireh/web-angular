@@ -68,6 +68,7 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnInit(): void {
+		this.initializeSchema();
 		this.getCountriesList();
 		this.getEducationQualificationsList();
 		this.fillGradingSystemList();
@@ -306,7 +307,6 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 	}
 
 	generateNewGroup(): FormGroup {
-		console.log(this.gradingSystem);
 		return new FormGroup({
 			country: this.inputsGenerator.generateFormControl(this.country),
 			city: this.inputsGenerator.generateFormControl(this.city),
