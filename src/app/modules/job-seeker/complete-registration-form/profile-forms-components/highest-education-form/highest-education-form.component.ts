@@ -40,7 +40,7 @@ export class HighestEducationFormComponent implements OnInit, OnChanges {
 
 	ngOnChanges(): void {
 		if (this.highestEducation.validation && this.fields[0]) {
-			this.highestEducation.validation.required = this.fields[0].validations.exists;
+			this.highestEducation.validation.required = this.fields[0].validations?.exists;
 		}
 
 		this.formGroup.addControl('highest_education', this.inputsGenerator.generateFormControl(this.highestEducation));

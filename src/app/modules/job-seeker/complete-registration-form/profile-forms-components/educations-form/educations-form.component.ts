@@ -75,7 +75,6 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 		this.getEducationQualificationsList();
 		this.fillGradingSystemList();
 		this.getStudyMajorsList();
-		this.initializeSchema();
 	}
 
 	initializeSchema(): void {
@@ -139,6 +138,7 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 				});
 			});
 		}
+		this.initializeSchema();
 		this.initializeForm();
 
 		// for new user registration
