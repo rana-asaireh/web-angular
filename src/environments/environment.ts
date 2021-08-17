@@ -5,6 +5,7 @@
 export const environment = {
 	production: false,
 	apiPath: 'http://localhost:8001/api',
+	recaptchaSiteKey: '6LfGzsYbAAAAAHTrI0La5OJAG8FwR9pzLqzvgZWG',
 };
 
 /*
