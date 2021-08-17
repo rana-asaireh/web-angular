@@ -1,7 +1,83 @@
 <div class="home samsung" *ngIf="samsung">
 	<section class="bg-samsung">
-		<header class="home-header align-items-center d-md-flex">
-			<div class="container-fluid align-items-center logo-menu-action">
+		<div class="sm-menu">
+			<nav class="main-nav" id="main-nav">
+				<div class="header-side-menu d-flex justify-content-between align-items-center">
+					<div class="font-weight-bold text-dark fs-20 pl-3">Menus</div>
+					<a href="#" class="close-menu">
+						<img src="../../../../assets/images/home-page/samsung/close.svg" alt="" />
+					</a>
+				</div>
+				<div class="p-3">
+					<a href="https://samsungengineering.com/index" class="text-secondary" target="_blank"
+						>Headquarters</a
+					>
+					<hr />
+					<div class="font-weight-bold text-primary f-20">Projects</div>
+					<a
+						href="https://www.samsungengineering.com/business/majorProject/common/mpList"
+						target="_blank"
+						class="text-secondary"
+						>Completed</a
+					>
+					<a
+						href="https://christineabunda15.wixsite.com/website-27/copy-of-on-going"
+						class="text-secondary"
+						target="_blank"
+						>On - Going</a
+					>
+					<hr />
+					<div class="font-weight-bold text-primary f-20">Business</div>
+					<a
+						href="https://samsungengineering.com/business/services/common/svView"
+						class="text-secondary"
+						target="_blank"
+						>Services</a
+					>
+					<a
+						href="https://www.samsungengineering.com/business/unit/common/buView"
+						class="text-secondary"
+						target="_blank"
+						>Portfolio</a
+					>
+					<hr />
+					<a
+						href="https://samsungengineering.com/mediaCenter/news/common/list"
+						class="text-secondary"
+						target="_blank"
+						>Media Center</a
+					>
+					<a href="https://samsung.prod.hyrdd.io/jobs" class="text-secondary" target="_blank">Careers</a>
+					<hr />
+					<div class="d-flex">
+						<a [routerLink]="['/auth']" class="btn btn-primary w-50 mb-2 font-weight-bold mr-1 text-white">
+							{{ 'login.login' | translate }}
+						</a>
+						<a
+							[routerLink]="['/auth/jobseeker/signup']"
+							class="btn btn-primary-outline w-50 font-weight-bold mb-2"
+						>
+							{{ 'login.sign_up' | translate }}
+						</a>
+					</div>
+					<div class="text-center d-flex justify-content-center btn-language">
+						<hyr-language-selector></hyr-language-selector>
+					</div>
+				</div>
+			</nav>
+
+			<div class="page-wrap">
+				<header class="main-header">
+					<a href="index.html" class="sm-logo"
+						><img src="../../../../assets/images/home-page/samsung/logo.png"
+					/></a>
+					<a href="#main-nav" class="open-menu">☰</a>
+				</header>
+			</div>
+		</div>
+
+		<header class="d-none d-md-block">
+			<div class="container-fluid align-items-center logo-menu-action d-md-flex align-items-center home-header">
 				<div id="logo">
 					<img src="../../../../assets/images/home-page/samsung/logo.png" alt="" />
 				</div>
@@ -9,7 +85,6 @@
 					<label for="drop" class="toggle main-menu">Menu</label>
 					<input type="checkbox" id="drop" />
 					<ul class="menu">
-						<li><a href="#">Home</a></li>
 						<li><a href="https://samsungengineering.com/index" target="_blank">Headquarters</a></li>
 						<li>
 							<label for="drop-1" class="toggle"
@@ -101,7 +176,13 @@
 
 		<section class="video-bio position-relative">
 			<header class="video-header">
-				<video autoplay muted loop playsinline>
+				<video
+					autoplay
+					muted
+					loop
+					playsinline
+					poster="../../../../assets/images/home-page/samsung/video-cover.png"
+				>
 					<source
 						src="https://careers.samsungengineering-mena.com/api/files?fileKey=407414_file.mp4"
 						type="video/mp4"
@@ -130,6 +211,7 @@
 									services, thereby contributing to a better global society.
 								</p>
 							</div>
+							<div class="clearfix"></div>
 						</div>
 					</div>
 				</div>
@@ -138,7 +220,10 @@
 
 		<section class="testimonial section-padding-top section-padding-bottom">
 			<div class="container">
-				<div class="row">
+				<div class="row flex-lg-row-reverse">
+					<div class="col-md-6 p-0 img-testimonial">
+						<img src="../../../../assets/images/home-page/samsung/testimonails/kevin-lee.jpg" alt="" />
+					</div>
 					<div class="col-md-6 bg-white p-0 text-center d-flex align-items-center">
 						<div class="p-5 testimonial-content">
 							<h2>KEVIN LEE</h2>
@@ -155,9 +240,6 @@
 								be a strong asset to achieve success.’’
 							</p>
 						</div>
-					</div>
-					<div class="col-md-6 p-0 img-testimonial">
-						<img src="../../../../assets/images/home-page/samsung/testimonails/kevin-lee.jpg" alt="" />
 					</div>
 				</div>
 				<div class="row">
