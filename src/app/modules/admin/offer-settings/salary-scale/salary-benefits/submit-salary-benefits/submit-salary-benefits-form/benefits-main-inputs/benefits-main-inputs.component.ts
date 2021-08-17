@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { SalaryBenefitsService } from '../../../service/salary-benefits.service';
 import { FormArray, FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -8,13 +8,14 @@ import { CountriesAndCitiesService } from '../../../../../../dropdown-values/cou
 // import { OrgStructureService } from '../../../../../../org-structure/service/org-structure.service';
 import { BenefitItem } from '@shared/models/job-benefit.model';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-benefits-main-inputs',
 	templateUrl: './benefits-main-inputs.component.html',
 	styleUrls: ['./benefits-main-inputs.component.scss'],
 })
-export class BenefitsMainInputsComponent implements OnInit {
+export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 	constructor(
 		private salaryBenefitsService: SalaryBenefitsService,
 		private inputsGenerator: InputsGeneratorService,
@@ -25,6 +26,7 @@ export class BenefitsMainInputsComponent implements OnInit {
 	@Input() action = 'create';
 	@Input() atLeastOneUnitRequired = false;
 	@Input() benefitDetails!: BenefitItem;
+	@Input() websiteSettings: WebsiteSettings | undefined;
 	selectedCountryId = '';
 	offerLettersInput = new Dropdown({
 		key: 'offerLetters',
@@ -76,6 +78,53 @@ export class BenefitsMainInputsComponent implements OnInit {
 		this.getCountriesList();
 		this.getNationalitiesList();
 		this.generateMainInfoControls();
+	}
+
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.websiteSettings?.currentValue) {
+			this.setDefaultValues(changes.websiteSettings?.currentValue);
+		}
+	}
+
+	setDefaultValues(websiteSettings: WebsiteSettings): void {
+		if (websiteSettings.default_values) {
+			this.formGroup.get('mainInfo')?.patchValue({
+				country: websiteSettings.default_values.jobseeker_country_of_residence?._id,
+				nationality: [websiteSettings.default_values.jobseeker_nationality?._id],
+			});
+			if (websiteSettings.default_values.jobseeker_country_of_residence) {
+				this.selectedCountryId = websiteSettings.default_values.jobseeker_country_of_residence._id;
+				this.getCitiesList();
+				this.country = this.setupCurrentOption(
+					{
+						id: -1,
+						key: websiteSettings.default_values.jobseeker_country_of_residence._id,
+						value: websiteSettings.default_values.jobseeker_country_of_residence.job_seeker,
+					},
+					this.country,
+				);
+			}
+			if (websiteSettings.default_values.jobseeker_nationality) {
+				this.nationality = this.setupCurrentOption(
+					{
+						id: -1,
+						key: websiteSettings.default_values.jobseeker_nationality._id,
+						value: websiteSettings.default_values.jobseeker_nationality.job_seeker,
+					},
+					this.nationality,
+				);
+			}
+		}
+	}
+
+	setupCurrentOption(currentOption: { id: number; key: string; value: string }, input: Dropdown): Dropdown {
+		return {
+			...input,
+			config: {
+				...input.config,
+				currentOption,
+			},
+		};
 	}
 
 	generateMainInfoControls(): void {
