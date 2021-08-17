@@ -42,6 +42,7 @@
 		"express": "^4.15.2",
 		"intl-tel-input": "^17.0.8",
 		"intl-tel-input-ng": "^0.3.0",
+		"ng-recaptcha": "^8.0.1",
 		"ngx-awesome-uploader": "~10.0.3",
 		"ngx-drag-drop": "2.0.0",
 		"ngx-translate-testing": "~5.0.0",

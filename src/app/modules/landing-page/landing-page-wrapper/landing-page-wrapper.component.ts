@@ -11,6 +11,7 @@ import { JobSeekerJobsService } from '../../job-seeker/jobs/job-seeker-jobs.serv
 		'./landing-page-wrapper.component.scss',
 		'./samsung-landing-page-styles.scss',
 		'./coolinc-landing-page-styles.scss',
+		'./general-landing-page-styles.scss',
 	],
 })
 export class LandingPageWrapperComponent implements OnInit {
@@ -21,6 +22,8 @@ export class LandingPageWrapperComponent implements OnInit {
 		limit: 0,
 	};
 	samsung = false;
+	coolinc = false;
+	general = false;
 
 	constructor(
 		private router: Router,
@@ -32,6 +35,11 @@ export class LandingPageWrapperComponent implements OnInit {
 		this.getJobsList(4);
 		// TODO: until we implement home page in db
 		this.samsung = location.hostname.includes('samsung');
+		this.coolinc = location.hostname.includes('coolinc');
+		this.general =
+			location.hostname.includes('staging') ||
+			location.hostname.includes('localhost') ||
+			(!this.samsung && !this.coolinc);
 	}
 
 	redirectToAllJobs(): void {
