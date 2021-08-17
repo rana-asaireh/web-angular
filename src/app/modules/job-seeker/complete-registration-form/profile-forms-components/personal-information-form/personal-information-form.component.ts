@@ -1,5 +1,6 @@
 import { Component, Input, OnChanges, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-personal-information-form',
@@ -10,6 +11,7 @@ export class PersonalInformationFormComponent implements OnInit, OnChanges {
 	@Input() fields: any;
 	@Input() sectionFormData: any;
 	@Input() formGroup: FormGroup = new FormGroup({});
+	@Input() websiteSettings!: WebsiteSettings;
 	selectedCountryId = '';
 	selectedNationalityId = '';
 

@@ -12,6 +12,8 @@ import { SchemaGeneratorService } from '../../services/schema-generator.service'
 import { CompleteRegistrationFormService } from '../../services/complete-registration-form.service';
 import { camelCase } from '@shared/utilities/string';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { InputBase } from '@shared/components/form-inputs/input-base';
 
 @Component({
 	selector: 'hyr-work-experiences-form',
@@ -23,6 +25,7 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	@Input() experiencesLevels: ExperienceLevel[] = [];
 	@Input() fields: any;
 	@Input() sectionFormData: any;
+	@Input() websiteSettings!: WebsiteSettings;
 	fieldsList = [];
 	workExperiencesList: any = [];
 	selectedCountryId = '';
@@ -97,6 +100,9 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 			'default',
 			this.completeRegistrationFormService.getFieldValidation('default', this.fields).exists || false,
 		);
+		if (this.websiteSettings) {
+			this.setDefaultValues(this.websiteSettings);
+		}
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -223,6 +229,13 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 
 	addNewForm(): void {
 		this.workExperiencesForms.push(this.generateNewGroup());
+		// if default country exists load cities for the default country
+		if (this.websiteSettings?.default_values?.jobseeker_country_of_residence) {
+			this.countryChanged(
+				{ id: this.websiteSettings?.default_values?.jobseeker_country_of_residence._id },
+				this.workExperiencesForms.length - 1,
+			);
+		}
 	}
 
 	removeWorkExperience(index: number): void {
@@ -266,5 +279,40 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 				item.get('default')?.patchValue(false);
 			}
 		});
+	}
+
+	setDefaultValues(websiteSettings: WebsiteSettings): void {
+		if (websiteSettings.default_values?.jobseeker_sector) {
+			this.sector.value = websiteSettings.default_values.jobseeker_sector._id;
+			this.sector = this.setupCurrentOption(
+				{
+					id: -1,
+					key: websiteSettings.default_values.jobseeker_sector._id,
+					value: websiteSettings.default_values.jobseeker_sector.job_seeker,
+				},
+				this.sector,
+			);
+		}
+		if (websiteSettings.default_values?.jobseeker_country_of_residence) {
+			this.country.value = websiteSettings.default_values.jobseeker_country_of_residence._id;
+			this.country = this.setupCurrentOption(
+				{
+					id: -1,
+					key: websiteSettings.default_values.jobseeker_country_of_residence._id,
+					value: websiteSettings.default_values.jobseeker_country_of_residence.job_seeker,
+				},
+				this.country,
+			);
+		}
+	}
+
+	setupCurrentOption(currentOption: { id: number; key: string; value: string }, input: InputBase): InputBase<{}> {
+		return {
+			...input,
+			config: {
+				...input.config,
+				currentOption,
+			},
+		};
 	}
 }

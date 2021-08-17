@@ -20,6 +20,7 @@ import { VisaStatusesService } from '../../../../../admin/dropdown-values/visa-s
 import { generateDateObject } from '@shared/utilities/dates';
 import { CompleteRegistrationFormService } from '../../../services/complete-registration-form.service';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-single-profile-field',
@@ -35,6 +36,7 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 	@Output() nationalityChanged = new EventEmitter<any>();
 	@Input() selectedCountryId = '';
 	@Input() selectedNationalityId = '';
+	@Input() websiteSettings!: WebsiteSettings;
 	fieldName = '';
 	citizenId = '60d880f837aa3501cc7e6e04';
 	otherId = '60d87a642f27e40188bb7925';
@@ -98,9 +100,11 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 
 			if (changes?.field?.currentValue.name) {
 				this.fieldName = changes.field.currentValue.name;
+				// TODO: make sure website settings is defined
 				this.inputSchema = this.singleRegistrationFieldService.generateInputFieldSchema(
 					this.fieldName,
 					this.field.validations,
+					this.websiteSettings,
 				);
 				this.formGroup.addControl(this.fieldName, this.inputsGenerator.generateFormControl(this.inputSchema));
 
@@ -117,6 +121,11 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 					this.getVisaStatusesList();
 				} else if (changes.field.currentValue.name === 'email') {
 					this.inputSchema.config = { isReadOnly: true };
+				} else if (
+					changes.field.currentValue.name === 'current_city_of_residence' &&
+					this.websiteSettings?.default_values?.jobseeker_country_of_residence
+				) {
+					this.countryChanged.emit(this.websiteSettings.default_values.jobseeker_country_of_residence._id);
 				}
 			}
 

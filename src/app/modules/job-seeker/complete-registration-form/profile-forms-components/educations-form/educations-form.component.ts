@@ -15,6 +15,8 @@ import { SchemaGeneratorService } from '../../services/schema-generator.service'
 import { CompleteRegistrationFormService } from '../../services/complete-registration-form.service';
 import { camelCase } from '@shared/utilities/string';
 import { HighestEducation } from '@shared/models/profile.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { InputBase } from '@shared/components/form-inputs/input-base';
 
 @Component({
 	selector: 'hyr-education-form',
@@ -37,6 +39,7 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 		id: 1,
 		key: '',
 	};
+	@Input() websiteSettings!: WebsiteSettings;
 	educationsList: any = [];
 	fieldsList = [];
 	selectedCountryId = '';
@@ -118,6 +121,9 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 			'currently_studying',
 			this.completeRegistrationFormService.getFieldValidation('currently_studying', this.fields).exists || false,
 		);
+		// if (this.websiteSettings) {
+		// 	this.setDefaultValues(this.websiteSettings);
+		// }
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -306,6 +312,7 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 	}
 
 	generateNewGroup(): FormGroup {
+		this.setDefaultValues(this.websiteSettings);
 		return new FormGroup({
 			country: this.inputsGenerator.generateFormControl(this.country),
 			city: this.inputsGenerator.generateFormControl(this.city),
@@ -326,6 +333,14 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 
 	addNewForm(): void {
 		this.educationForms.push(this.generateNewGroup());
+		// if default country exists load cities and universities for the default country
+		if (this.websiteSettings?.default_values?.jobseeker_country_of_residence) {
+			console.log(this.websiteSettings?.default_values?.jobseeker_country_of_residence);
+			this.countryChanged(
+				{ id: this.websiteSettings?.default_values?.jobseeker_country_of_residence._id },
+				this.educationForms.length - 1,
+			);
+		}
 	}
 
 	removeEducationFrom(index: number): void {
@@ -346,5 +361,32 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 	// check if should show the field based on the backend
 	checkFieldAvailable(fieldName: string): number {
 		return this.fieldsList.filter((field: any) => field.name === fieldName).length;
+	}
+
+	setDefaultValues(websiteSettings: WebsiteSettings): void {
+		if (websiteSettings.default_values?.jobseeker_country_of_residence) {
+			this.country.value = websiteSettings.default_values.jobseeker_country_of_residence._id;
+			this.country = this.setupCurrentOption(
+				{
+					id: -1,
+					key: websiteSettings.default_values.jobseeker_country_of_residence._id,
+					value: websiteSettings.default_values.jobseeker_country_of_residence.job_seeker,
+				},
+				this.country,
+			);
+			this.selectedCountryId = websiteSettings.default_values.jobseeker_country_of_residence._id;
+			this.getCitiesList();
+			this.getUniversitiesList();
+		}
+	}
+
+	setupCurrentOption(currentOption: { id: number; key: string; value: string }, input: InputBase): InputBase<{}> {
+		return {
+			...input,
+			config: {
+				...input.config,
+				currentOption,
+			},
+		};
 	}
 }

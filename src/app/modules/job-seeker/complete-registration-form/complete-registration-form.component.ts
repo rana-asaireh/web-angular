@@ -7,6 +7,8 @@ import { Router } from '@angular/router';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 import { HighestEducation } from '@shared/models/profile.model';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-complete-registration-form',
@@ -22,17 +24,21 @@ export class CompleteRegistrationFormComponent implements OnInit {
 	sectionFormData: any;
 	selectedHighestEducation!: HighestEducation;
 	fields = [{ first_name: '' }, { last_name: '' }, { birth_date: '' }];
+	websiteSettings!: WebsiteSettings;
+
 	constructor(
 		private completeRegistrationFormService: CompleteRegistrationFormService,
 		private localStorageService: LocalStorageService,
 		private currentUserService: CurrentUserService,
 		private router: Router,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
 		this.activeStep = this.currentUserService.getCompleteRegistrationStep();
 		// activate next step to already completed one
 		this.getFormValues();
+		this.getWebsiteSettings();
 	}
 
 	getFormValues(): any {
@@ -114,5 +120,11 @@ export class CompleteRegistrationFormComponent implements OnInit {
 
 	updateSelectedHighestEducation(selectedHighestEducation: any): void {
 		this.selectedHighestEducation = selectedHighestEducation;
+	}
+
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.getWebsiteSettings().subscribe(data => {
+			this.websiteSettings = data;
+		});
 	}
 }

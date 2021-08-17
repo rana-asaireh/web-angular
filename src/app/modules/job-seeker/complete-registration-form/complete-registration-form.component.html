@@ -9,7 +9,7 @@
 		</hyr-wizard-number>
 	</div>
 
-	<form (ngSubmit)="onSubmit()" [formGroup]="formGroup">
+	<form (ngSubmit)="onSubmit()" [formGroup]="formGroup" *ngIf="websiteSettings">
 		<ng-container *ngFor="let section of stepSections; index as i">
 			<div
 				class="my-4 p-4 bg-white light-shadow primary-radius"
@@ -37,6 +37,7 @@
 							[fields]="section.fields"
 							[formGroup]="formGroup"
 							[sectionFormData]="sectionFormData && sectionFormData[section.label]"
+							[websiteSettings]="websiteSettings"
 						>
 						</hyr-personal-information-form>
 					</div>
@@ -47,6 +48,7 @@
 							[formGroup]="formGroup"
 							[fields]="section.fields"
 							[sectionFormData]="sectionFormData && sectionFormData[section.label]"
+							[websiteSettings]="websiteSettings"
 						></hyr-work-experiences-form>
 					</div>
 
@@ -54,6 +56,7 @@
 						[formGroup]="formGroup"
 						[fields]="section.fields"
 						[sectionFormData]="sectionFormData && sectionFormData[section.label]"
+						[websiteSettings]="websiteSettings"
 						*ngSwitchCase="'professional_experience'"
 					></hyr-professional-experience-form>
 
@@ -77,6 +80,7 @@
 						[fields]="section.fields"
 						[selectedHighestEducation]="selectedHighestEducation"
 						[sectionFormData]="sectionFormData && sectionFormData[section.label]"
+						[websiteSettings]="websiteSettings"
 						*ngSwitchCase="'education_information'"
 					></hyr-education-form>
 
