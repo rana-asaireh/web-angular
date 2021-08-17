@@ -24,7 +24,6 @@ export class LandingPageWrapperComponent implements OnInit {
 	samsung = false;
 	coolinc = false;
 	general = false;
-	videoURL = 'https://careers.samsungengineering-mena.com/api/files?fileKey=407414_file.mp4';
 
 	constructor(
 		private router: Router,
