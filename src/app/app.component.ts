@@ -9,5 +9,6 @@ export class AppComponent implements OnInit {
 	constructor(public currentUserService: CurrentUserService) {}
 	ngOnInit(): void {
 		this.currentUserService.switchLanguage(this.currentUserService.getCurrentLanguage());
+		this.currentUserService.setTitleAndIcon();
 	}
 }

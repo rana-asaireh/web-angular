@@ -396,3 +396,12 @@ export const MEETING_LINK_TYPES = {
 	GOOGLE_MEET: 'Google Meet',
 	OTHER: 'Other',
 };
+
+export const WEBSITE_TITLES = {
+	SAMSUNG: 'Samsung Engineering',
+	COOLINC: 'COOL INC',
+};
+export const WEBSITE_FAV_ICONS = {
+	SAMSUNG: 'assets/images/home-page/samsung/samsung-logo.ico',
+	COOLINC: 'assets/images/home-page/cool-inc/cool-inc-logo.ico',
+};
