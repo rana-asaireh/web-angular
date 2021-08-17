@@ -202,6 +202,16 @@ export class LeftNavService {
 										link: '/admin/dropdown-values/job-seeker/languages',
 										hasPermission: true,
 									},
+									{
+										title: 'settings.dropdown_values.hiring_sources',
+										link: '/admin/dropdown-values/job-seeker/hiring-sources',
+										hasPermission: true,
+									},
+									{
+										title: 'settings.dropdown_values.types-of-hiring',
+										link: '/admin/dropdown-values/job-seeker/types-of-hiring',
+										hasPermission: true,
+									},
 								],
 							},
 							{

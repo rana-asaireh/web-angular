@@ -157,7 +157,9 @@
 			"job_types": "أنواع الوظائف",
 			"add": "يضيف",
 			"universities_cities_linked_with_country_deleted": "سيتم حذف الجامعات والمدن المرتبطة بهذا البلد تلقائيًا",
-			"cities_linked_with_country_deleted": "سيتم حذف المدن المرتبطة بهذا البلد تلقائيًاy"
+			"cities_linked_with_country_deleted": "سيتم حذف المدن المرتبطة بهذا البلد تلقائيًاy",
+			"hiring_sources": "مصادر التوظيف",
+			"types_of_hiring": "انواع التوظيف"
 		},
 		"upload_not_done": "تحميل الملف لم ينته بعد",
 		"roles.list.header_text": "قائمة الأدوار",
