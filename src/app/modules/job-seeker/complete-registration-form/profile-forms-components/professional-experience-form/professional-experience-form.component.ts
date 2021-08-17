@@ -242,8 +242,7 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 
 		this.ref.detectChanges();
 		this.fillFormValues();
-
-		if (this.websiteSettings?.default_values?.jobseeker_sector) {
+		if (this.websiteSettings?.default_values?.jobseeker_sector && !this.getFieldValue('sector_experience')) {
 			this.setSectorDefaultValue(this.websiteSettings.default_values.jobseeker_sector);
 		}
 	}

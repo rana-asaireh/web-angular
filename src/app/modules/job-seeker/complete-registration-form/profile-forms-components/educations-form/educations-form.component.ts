@@ -120,9 +120,9 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 			'currently_studying',
 			this.completeRegistrationFormService.getFieldValidation('currently_studying', this.fields).exists || false,
 		);
-		// if (this.websiteSettings) {
-		// 	this.setDefaultValues(this.websiteSettings);
-		// }
+		if (this.websiteSettings) {
+			this.setDefaultValues(this.websiteSettings);
+		}
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -312,7 +312,6 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 	}
 
 	generateNewGroup(): FormGroup {
-		this.setDefaultValues(this.websiteSettings);
 		return new FormGroup({
 			country: this.inputsGenerator.generateFormControl(this.country),
 			city: this.inputsGenerator.generateFormControl(this.city),
@@ -335,7 +334,6 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 		this.educationForms.push(this.generateNewGroup());
 		// if default country exists load cities and universities for the default country
 		if (this.websiteSettings?.default_values?.jobseeker_country_of_residence) {
-			console.log(this.websiteSettings?.default_values?.jobseeker_country_of_residence);
 			this.countryChanged(
 				{ id: this.websiteSettings?.default_values?.jobseeker_country_of_residence._id },
 				this.educationForms.length - 1,
