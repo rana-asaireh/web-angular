@@ -90,7 +90,9 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 		if (websiteSettings.default_values) {
 			this.formGroup.get('mainInfo')?.patchValue({
 				country: websiteSettings.default_values.jobseeker_country_of_residence?._id,
-				nationality: [websiteSettings.default_values.jobseeker_nationality?._id],
+				...(websiteSettings.default_values.jobseeker_nationality?._id && {
+					nationality: [websiteSettings.default_values.jobseeker_nationality?._id],
+				}),
 			});
 			if (websiteSettings.default_values.jobseeker_country_of_residence) {
 				this.selectedCountryId = websiteSettings.default_values.jobseeker_country_of_residence._id;

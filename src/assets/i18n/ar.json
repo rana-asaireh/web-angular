@@ -1606,5 +1606,13 @@
 		"address_2": "Samsung GEC ، 26 ، Sangil-ro 6-gil ، Gangdong-gu ، سيول ، كوريا",
 		"headquarters_text_1": "كوريا",
 		"headquarters_text_2": "مقرs"
+	},
+	"technical_settings": {
+		"add_national_id": "أضف الرقم الوطني",
+		"default_values": "القيم الافتراضية",
+		"job_seeker": "الباحث عن عمل",
+		"job_post": "الوظيفة",
+		"sign_up": "الاشتراك",
+		"submitted_successfully": "تم الإرسال بنجاح"
 	}
 }

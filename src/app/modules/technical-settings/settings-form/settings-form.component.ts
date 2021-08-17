@@ -25,7 +25,7 @@ import { TechnicalSettingsService } from '../services/technical-settings.service
 })
 export class SettingsFormComponent implements OnInit {
 	formGroup!: FormGroup;
-	jobSeekerCountryOfResidence: InputBase<{}> = new Dropdown({
+	jobSeekerCountryOfResidence = new Dropdown({
 		key: 'jobseeker_country_of_residence',
 		value: '',
 		label: 'man_power_plan.country_of_residence',
@@ -146,17 +146,17 @@ export class SettingsFormComponent implements OnInit {
 			let formValue: any = {};
 			if (websiteSettings.default_values) {
 				formValue = {
-					job_post_country_of_residence: websiteSettings.default_values.job_post_country_of_residence,
-					job_post_nationality: websiteSettings.default_values.job_post_nationality,
-					job_post_sector: websiteSettings.default_values.job_post_sector,
-					jobseeker_country_of_residence: websiteSettings.default_values.jobseeker_country_of_residence,
-					jobseeker_nationality: websiteSettings.default_values.jobseeker_nationality,
-					jobseeker_sector: websiteSettings.default_values.jobseeker_sector,
+					job_post_country_of_residence: websiteSettings.default_values.job_post_country_of_residence?._id,
+					job_post_nationality: websiteSettings.default_values.job_post_nationality?._id,
+					job_post_sector: websiteSettings.default_values.job_post_sector?._id,
+					jobseeker_country_of_residence: websiteSettings.default_values.jobseeker_country_of_residence?._id,
+					jobseeker_nationality: websiteSettings.default_values.jobseeker_nationality?._id,
+					jobseeker_sector: websiteSettings.default_values.jobseeker_sector?._id,
 				};
 			}
 			formValue.show_national_id = websiteSettings.show_national_id;
 			this.formGroup.patchValue(formValue);
-			// this.setupFormInputsOptions(websiteSettings);
+			this.setupFormInputsOptions(websiteSettings);
 		});
 	}
 
@@ -203,12 +203,24 @@ export class SettingsFormComponent implements OnInit {
 		if (this.formGroup.valid) {
 			const body = {
 				default_values: {
-					job_post_country_of_residence: this.formGroup.value.job_post_country_of_residence,
-					job_post_nationality: this.formGroup.value.job_post_nationality,
-					job_post_sector: this.formGroup.value.job_post_sector,
-					jobseeker_country_of_residence: this.formGroup.value.jobseeker_country_of_residence,
-					jobseeker_nationality: this.formGroup.value.jobseeker_nationality,
-					jobseeker_sector: this.formGroup.value.jobseeker_sector,
+					...(this.formGroup.value.job_post_country_of_residence && {
+						job_post_country_of_residence: this.formGroup.value.job_post_country_of_residence,
+					}),
+					...(this.formGroup.value.job_post_nationality && {
+						job_post_nationality: this.formGroup.value.job_post_nationality,
+					}),
+					...(this.formGroup.value.job_post_sector && {
+						job_post_sector: this.formGroup.value.job_post_sector,
+					}),
+					...(this.formGroup.value.jobseeker_country_of_residence && {
+						jobseeker_country_of_residence: this.formGroup.value.jobseeker_country_of_residence,
+					}),
+					...(this.formGroup.value.jobseeker_nationality && {
+						jobseeker_nationality: this.formGroup.value.jobseeker_nationality,
+					}),
+					...(this.formGroup.value.jobseeker_sector && {
+						jobseeker_sector: this.formGroup.value.jobseeker_sector,
+					}),
 				},
 				show_national_id: this.formGroup.value.show_national_id || false,
 			};
@@ -221,7 +233,7 @@ export class SettingsFormComponent implements OnInit {
 		}
 	}
 
-	setupCurrentOption(currentOption: { id: number; key: string; value: string }, input: InputBase): InputBase<{}> {
+	setupCurrentOption(currentOption: { id: number; key: string; value: string }, input: InputBase<{}>): InputBase<{}> {
 		return {
 			...input,
 			config: {
@@ -232,14 +244,65 @@ export class SettingsFormComponent implements OnInit {
 	}
 
 	setupFormInputsOptions(websiteSettings: WebsiteSettings): void {
-		console.log(websiteSettings);
-		// this.jobSeekerCountryOfResidence = this.setupCurrentOption(
-		// 	{
-		// 		id: -1,
-		// 		key: websiteSettings.default_values.jobseeker_country_of_residence,
-		// 		value: websiteSettings.default_values.jobseeker_country_of_residence,
-		// 	},
-		// 	this.jobSeekerCountryOfResidence,
-		// );
+		if (websiteSettings.default_values?.jobseeker_country_of_residence) {
+			this.jobSeekerCountryOfResidence = this.setupCurrentOption(
+				{
+					id: -1,
+					key: websiteSettings.default_values.jobseeker_country_of_residence._id,
+					value: websiteSettings.default_values.jobseeker_country_of_residence.job_seeker,
+				},
+				this.jobSeekerCountryOfResidence,
+			) as any;
+		}
+		if (websiteSettings.default_values?.job_post_country_of_residence) {
+			this.jobPostCountryOfResidence = this.setupCurrentOption(
+				{
+					id: -1,
+					key: websiteSettings.default_values.job_post_country_of_residence._id,
+					value: websiteSettings.default_values.job_post_country_of_residence.job_post,
+				},
+				this.jobPostCountryOfResidence,
+			) as any;
+		}
+		if (websiteSettings.default_values?.jobseeker_nationality) {
+			this.jobSeekerNationality = this.setupCurrentOption(
+				{
+					id: -1,
+					key: websiteSettings.default_values.jobseeker_nationality._id,
+					value: websiteSettings.default_values.jobseeker_nationality.job_seeker,
+				},
+				this.jobSeekerNationality,
+			) as any;
+		}
+		if (websiteSettings.default_values?.job_post_nationality) {
+			this.jobPostNationality = this.setupCurrentOption(
+				{
+					id: -1,
+					key: websiteSettings.default_values.job_post_nationality._id,
+					value: websiteSettings.default_values.job_post_nationality.job_post,
+				},
+				this.jobPostNationality,
+			) as any;
+		}
+		if (websiteSettings.default_values?.jobseeker_sector) {
+			this.jobSeekerSector = this.setupCurrentOption(
+				{
+					id: -1,
+					key: websiteSettings.default_values.jobseeker_sector._id,
+					value: websiteSettings.default_values.jobseeker_sector.job_seeker,
+				},
+				this.jobSeekerSector,
+			) as any;
+		}
+		if (websiteSettings.default_values?.job_post_sector) {
+			this.jobPostSector = this.setupCurrentOption(
+				{
+					id: -1,
+					key: websiteSettings.default_values.job_post_sector._id,
+					value: websiteSettings.default_values.job_post_sector.job_post,
+				},
+				this.jobPostSector,
+			) as any;
+		}
 	}
 }

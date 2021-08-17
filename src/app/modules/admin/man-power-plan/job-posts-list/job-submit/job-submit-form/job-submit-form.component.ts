@@ -1117,7 +1117,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (websiteSettings.default_values) {
 			this.form.patchValue({
 				sector: websiteSettings.default_values.job_post_sector?._id,
-				nationalities: [websiteSettings.default_values.job_post_nationality?._id],
+				...(websiteSettings.default_values.job_post_nationality?._id && {
+					nationalities: [websiteSettings.default_values.job_post_nationality?._id],
+				}),
 				country: websiteSettings.default_values.job_post_country_of_residence?._id,
 				countryOfTheJob: websiteSettings.default_values.job_post_country_of_residence?._id,
 			});
