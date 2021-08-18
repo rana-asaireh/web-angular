@@ -1,5 +1,5 @@
 import { Component, Input, OnDestroy, OnInit } from '@angular/core';
-import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
+import { AbstractControl, FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -143,9 +143,10 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 		label: 'settings.form_builder.with_comment',
 		value: false,
 		config: {
-			labelClasses: 'font-weight-bold mx-0',
+			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
+			switchSize: 'sm',
 		},
 	});
 	inputPlaceHolder: InputBase<string> = new TextBox({
@@ -223,9 +224,11 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 		// in update case init choices list values
 		this.inputData?.options.forEach((option: any) => {
 			this.choice.value = option.option;
+			this.withComment.value = option.with_comment;
 			this.inputValues.push(
 				new FormGroup({
 					choice: this.inputsGenerator.generateFormControl(this.choice),
+					withComment: this.inputsGenerator.generateFormControl(this.withComment),
 				}),
 			);
 		});

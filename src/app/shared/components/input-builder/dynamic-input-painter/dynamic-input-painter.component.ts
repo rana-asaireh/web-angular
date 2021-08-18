@@ -5,7 +5,7 @@ import { Checkbox } from '@shared/components/form-inputs/components/checkbox/che
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 
@@ -34,10 +34,13 @@ export class DynamicInputPainterComponent implements OnInit {
 	inputBuilderTypes = INPUT_BUILDER_TYPES;
 	comment!: InputBase<string>;
 	DROPDOWN_VALUES_SECTION_TYPES = DROPDOWN_VALUES_SECTION_TYPES;
+	isCommentBoxShown = false;
+	selectedWithCommentOptions = [];
 
 	constructor(private inputsGenerator: InputsGeneratorService, private ref: ChangeDetectorRef) {}
 
 	ngOnInit(): void {
+		console.log(this.inputData);
 		if (this.inputData) {
 			this.comment = new TextArea({
 				key: this.inputData.label + '_comment',
@@ -52,6 +55,18 @@ export class DynamicInputPainterComponent implements OnInit {
 					classes: 'mt-2',
 				},
 			});
+
+			console.log(this.inputData);
+			// this.inputData.options.find((option: Option) =>console.log(option.with_comment))
+			// console.log(this.inputData.options.find((option: Option) =>option.with_comment))
+			if (
+				this.inputData.comment &&
+				this.inputData.options.find((option: Option) => option.with_comment).with_comment
+			) {
+				this.addCommentControl();
+				this.isCommentBoxShown = true;
+			}
+
 			this.generateInputSchema();
 		}
 	}
@@ -156,16 +171,6 @@ export class DynamicInputPainterComponent implements OnInit {
 				this.addSchemaControl();
 				break;
 		}
-		if (this.inputData?.with_comment) {
-			if (this.comment.config && this.disabled) {
-				this.comment.config.isReadOnly = true;
-			}
-			this.comment.value = this.inputData.comment;
-			this.formGroup.addControl(
-				this.inputData.label + '_comment',
-				this.inputsGenerator.generateFormControl(this.comment),
-			);
-		}
 		this.ref.detectChanges();
 	}
 
@@ -183,5 +188,40 @@ export class DynamicInputPainterComponent implements OnInit {
 					this.inputsGenerator.generateFormArray(this.inputSchema),
 				);
 		}
+	}
+
+	// when answer option selected we need to check if at least one option has with comment to show comment box
+	optionSelected($event: any, inputData: DynamicInput): void {
+		// get selected item data to get with comment value
+		const item = inputData.options.find((option: Option) => {
+			return option.option === $event.targetValue || $event.value;
+		});
+
+		// check if already selected option
+		const itemIndex = this.selectedWithCommentOptions.findIndex((option: Option) => {
+			return option === $event.targetValue || $event.value;
+		});
+
+		if (itemIndex < 0 && item.with_comment) {
+			this.selectedWithCommentOptions.push(item.option);
+		} else if (item.with_comment) {
+			this.selectedWithCommentOptions.splice(itemIndex, 1);
+		}
+
+		if (this.selectedWithCommentOptions.length) {
+			this.addCommentControl();
+			this.isCommentBoxShown = true;
+		} else {
+			this.isCommentBoxShown = false;
+		}
+	}
+
+	addCommentControl(): void {
+		this.comment.value = this.inputData.comment;
+		this.comment.config.isReadOnly = this.disabled;
+		this.formGroup.addControl(
+			this.inputData.label + '_comment',
+			this.inputsGenerator.generateFormControl(this.comment),
+		);
 	}
 }

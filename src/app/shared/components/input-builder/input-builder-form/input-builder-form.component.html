@@ -63,9 +63,14 @@
 						(clicked)="removeInputValue(index)"
 					></hyr-button>
 				</div>
-			</div>
-			<div class="d-flex my-3 ml-n2">
-				<hyr-form-input [input]="withComment" [form]="formGroup"></hyr-form-input>
+				<div class="d-flex mb-3">
+					<hyr-form-input
+						controlName="withComment"
+						[input]="withComment"
+						[form]="inputValuesGroup(index)"
+						(checkboxUpdated)="withCommentUpdated(inputControl)"
+					></hyr-form-input>
+				</div>
 			</div>
 		</div>
 		<hyr-button
