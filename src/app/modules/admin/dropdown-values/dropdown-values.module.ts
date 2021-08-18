@@ -26,8 +26,8 @@ import { DepartmentsComponent } from './departments/departments.component';
 import { JobTypesComponent } from './job-types/job-types.component';
 import { DropdownValuesRoutingModule } from './dropdown-values-routing.module';
 import { HiringSourcesComponent } from './hiring-sources/hiring-sources.component';
-import { TypesOfHiringComponent } from './types-of-hiring/types-of-hiring.component';
 import { VisaManagementComponent } from './visa-management/visa-management.component';
+import { HiringTypesComponent } from './hiring-types/hiring-types.component';
 
 @NgModule({
 	declarations: [
@@ -52,7 +52,7 @@ import { VisaManagementComponent } from './visa-management/visa-management.compo
 		DepartmentsComponent,
 		JobTypesComponent,
 		HiringSourcesComponent,
-		TypesOfHiringComponent,
+		HiringTypesComponent,
 		VisaManagementComponent,
 	],
 	imports: [CommonModule, RouterModule, SharedModule, DndModule, ReactiveFormsModule, DropdownValuesRoutingModule],

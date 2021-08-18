@@ -10,7 +10,7 @@ import { MaritalStatusesComponent } from '../marital-status/marital-statuses.com
 import { SectorsComponent } from '../sectors/sectors.component';
 import { SkillsComponent } from '../skills/skills.component';
 import { StudyMajorsComponent } from '../study-majors/study-majors.component';
-import { TypesOfHiringComponent } from '../types-of-hiring/types-of-hiring.component';
+import { HiringTypesComponent } from '../hiring-types/hiring-types.component';
 import { UniversitiesComponent } from '../universities/universities.component';
 import { VisaManagementComponent } from '../visa-management/visa-management.component';
 import { VisaStatusesComponent } from '../visa-status/visa-statuses.component';
@@ -29,7 +29,7 @@ const routes: Routes = [
 	{ path: 'skills', component: SkillsComponent },
 	{ path: 'languages', component: LanguagesComponent },
 	{ path: 'hiring-sources', component: HiringSourcesComponent },
-	{ path: 'types-of-hiring', component: TypesOfHiringComponent },
+	{ path: 'hiring-types', component: HiringTypesComponent },
 	{ path: 'visa-management', component: VisaManagementComponent },
 ];
 

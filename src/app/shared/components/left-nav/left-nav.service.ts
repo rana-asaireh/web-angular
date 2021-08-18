@@ -208,8 +208,8 @@ export class LeftNavService {
 										hasPermission: true,
 									},
 									{
-										title: 'settings.dropdown_values.types-of-hiring',
-										link: '/admin/dropdown-values/job-seeker/types-of-hiring',
+										title: 'settings.dropdown_values.hiring-types',
+										link: '/admin/dropdown-values/job-seeker/hiring-types',
 										hasPermission: true,
 									},
 								],

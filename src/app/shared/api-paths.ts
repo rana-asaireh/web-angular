@@ -160,12 +160,12 @@ export const apiPaths = {
 				delete: environment.apiPath + '/hiring-sources/{id}?type={type}',
 			},
 			typesOfHiring: {
-				get: environment.apiPath + '/types-of-hiring/{id}?type={type}',
-				list: environment.apiPath + '/types-of-hiring?type={type}',
-				find: environment.apiPath + '/types-of-hiring?type={type}',
-				create: environment.apiPath + '/types-of-hiring?type={type}',
-				update: environment.apiPath + '/types-of-hiring/{id}?type={type}',
-				delete: environment.apiPath + '/types-of-hiring/{id}?type={type}',
+				get: environment.apiPath + '/hiring-types/{id}?type={type}',
+				list: environment.apiPath + '/hiring-types?type={type}',
+				find: environment.apiPath + '/hiring-types?type={type}',
+				create: environment.apiPath + '/hiring-types?type={type}',
+				update: environment.apiPath + '/hiring-types/{id}?type={type}',
+				delete: environment.apiPath + '/hiring-types/{id}?type={type}',
 			},
 			visaManagement: {
 				get: environment.apiPath + '/visa-management/{id}?type={type}',
