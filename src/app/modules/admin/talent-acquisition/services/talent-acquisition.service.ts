@@ -527,6 +527,7 @@ export class TalentAcquisitionService {
 			);
 	}
 
+	// add a rank to the application
 	rankApplication(applicationId: string, rank: number): Observable<any> {
 		return this.http
 			.put(
