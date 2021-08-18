@@ -196,8 +196,8 @@ export class DynamicInputPainterComponent implements OnInit {
 
 		if (item) {
 			// check if already selected option
-			const itemIndex = this.selectedWithCommentOptions.findIndex((option: Option) => {
-				return option.option === $event.targetValue || $event.value;
+			const itemIndex = this.selectedWithCommentOptions.findIndex((option: string) => {
+				return option === $event.targetValue || $event.value;
 			});
 
 			if (itemIndex < 0 && item.with_comment) {
