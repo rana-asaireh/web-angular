@@ -173,7 +173,8 @@
 			"job_seeker": "Job Seeker",
 			"job_post": "Job Post",
 			"hiring_sources": "Hiring Sources",
-			"types_of_hiring": "Types Of Hiring"
+			"hiring_types": " Hiring Types",
+			"visa_management": "Visa Management"
 		},
 		"upload_not_done": "File upload is not done yet",
 		"roles.list.header_text": "Roles list",

@@ -7,8 +7,7 @@ import { apiPaths } from '@shared/api-paths';
 	styleUrls: ['./visa-management.component.scss'],
 })
 export class VisaManagementComponent implements OnInit {
-	apiPathsObject = apiPaths.admin.dropdownValues.typesOfHiring;
-
+	apiPathsObject = apiPaths.admin.dropdownValues.visaManagement;
 	constructor() {}
 
 	ngOnInit(): void {}

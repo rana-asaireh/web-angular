@@ -133,6 +133,18 @@ export const ADMIN_ROLES = {
 	QUESTIONNAIRE_CREATE: 'questionnaire_create',
 	QUESTIONNAIRE_DELETE: 'questionnaire_delete',
 	QUESTIONNAIRE_UPDATE: 'questionnaire_update',
+	HIRING_TYPES_LIST: 'hiringTypes_list',
+	HIRING_TYPES_CREATE: 'hiringTypes_create',
+	HIRING_TYPES_DELETE: 'hiringTypes_delete',
+	HIRING_TYPES_UPDATE: 'hiringTypes_update',
+	HIRING_SOURCES_LIST: 'hiringSources_list',
+	HIRING_SOURCES_CREATE: 'hiringSources_create',
+	HIRING_SOURCES_DELETE: 'hiringSources_delete',
+	HIRING_SOURCES_UPDATE: 'hiringSources_update',
+	VISA_MANAGEMENT_LIST: 'management_list',
+	VISA_MANAGEMENT_CREATE: 'management_create',
+	VISA_MANAGEMENT_DELETE: 'management_delete',
+	VISA_MANAGEMENT_UPDATE: 'management_update',
 };
 
 export function getPaginationInitials(): Pagination {

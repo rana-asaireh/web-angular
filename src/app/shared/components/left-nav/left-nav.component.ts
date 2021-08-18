@@ -110,7 +110,6 @@ export class LeftNavComponent implements OnInit {
 	}
 
 	subNavMouseleave(): void {
-		console.log('subNavMouseleave');
 		this.subNavMouseleaveTimer = setTimeout(() => {
 			this.isMenuCollapsed = true;
 		}, 1000);
