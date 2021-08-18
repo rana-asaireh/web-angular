@@ -1,3 +1,4 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { JobPostImportService } from '../job-post-import.service';
@@ -76,9 +77,8 @@ export class JobPostImportModalComponent implements OnInit {
 	}
 
 	uploadJobPostsAction(): void {
-		this.jobPostListService
-			.uploadBulkJobPosts(this.jobsList, this.formGroup.get('import_type')?.value)
-			.subscribe(response => {
+		this.jobPostListService.uploadBulkJobPosts(this.jobsList, this.formGroup.get('import_type')?.value).subscribe(
+			response => {
 				if (response.errors?.length) {
 					this.errorsList = response.errors;
 				} else {
@@ -88,7 +88,11 @@ export class JobPostImportModalComponent implements OnInit {
 					});
 					this.modalService.close();
 				}
-			});
+			},
+			(response: HttpErrorResponse) => {
+				this.errorsList = response?.error?.errors;
+			},
+		);
 	}
 
 	validateJobPostsFile(file: File): Observable<boolean> {

@@ -17,7 +17,9 @@
 		</div>
 	</form>
 	<div class="bg-danger rounded text-white p-2 overflow-auto error-log" *ngIf="errorsList?.length">
-		<div *ngFor="let error of errorsList">#{{ error.line + 1 }}: {{ error.message }}</div>
+		<div *ngFor="let error of errorsList">
+			{{ error.line ? '#' + (error.line + 1) + ':' : '' }} {{ error.message || error.msg }}
+		</div>
 	</div>
 </div>
 <div class="modal-footer justify-content-center">
