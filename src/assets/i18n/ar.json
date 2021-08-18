@@ -1452,7 +1452,9 @@
 		"select_job": "اختر الوظيفة",
 		"no_video_found": "لم يتم تحميل أي فيديو لهذا الملف الشخصي",
 		"candidate_added_to_job_successfully": "تمت إضافة المرشح إلى الوظيفة بنجاح",
-		"candidate_search": "بحث المرشحh"
+		"candidate_search": "بحث المرشحh",
+		"job_id": "معرّف الوظيفة",
+		"org_name": "اسم الهيكل التنظيمي"
 	},
 	"agency": {
 		"no_of_jobs_assigned": "عدد الوظائف المعينة",
