@@ -116,7 +116,10 @@ export class SharedJobItemComponent implements OnInit {
 			expected_monthly_salary: row.getCell(18).text || undefined,
 			availability: row.getCell(19).value ? yearMonthDay(generateDateObject(row.getCell(19).value)) : undefined,
 			visa_status: row.getCell(20).text || undefined,
-			job_post: row.getCell(21).text || undefined,
+			visa_expiry_date: row.getCell(21).value
+				? yearMonthDay(generateDateObject(row.getCell(21).value))
+				: undefined,
+			job_post: row.getCell(22).text || undefined,
 		};
 	}
 
