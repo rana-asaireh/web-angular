@@ -35,7 +35,7 @@ export class DynamicInputPainterComponent implements OnInit {
 	comment!: InputBase<string>;
 	DROPDOWN_VALUES_SECTION_TYPES = DROPDOWN_VALUES_SECTION_TYPES;
 	isCommentBoxShown = false;
-	selectedWithCommentOptions = [];
+	selectedWithCommentOptions: string[] = [];
 
 	constructor(private inputsGenerator: InputsGeneratorService, private ref: ChangeDetectorRef) {}
 
@@ -218,7 +218,9 @@ export class DynamicInputPainterComponent implements OnInit {
 	addCommentControl(): void {
 		if (this.inputData) {
 			this.comment.value = this.inputData.comment;
-			this.comment.config?.isReadOnly = this.disabled;
+			if (this.comment.config) {
+				this.comment.config.isReadOnly = this.disabled;
+			}
 			this.formGroup.addControl(
 				this.inputData.label + '_comment',
 				this.inputsGenerator.generateFormControl(this.comment),
