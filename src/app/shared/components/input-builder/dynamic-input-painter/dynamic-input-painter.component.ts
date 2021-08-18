@@ -201,12 +201,12 @@ export class DynamicInputPainterComponent implements OnInit {
 			});
 
 			if (itemIndex < 0 && item.with_comment) {
-				this.selectedWithCommentOptions.push(item.option);
+				this.selectedWithCommentOptions?.push(item.option);
 			} else if (item.with_comment) {
-				this.selectedWithCommentOptions.splice(itemIndex, 1);
+				this.selectedWithCommentOptions?.splice(itemIndex, 1);
 			}
 
-			if (this.selectedWithCommentOptions.length) {
+			if (this.selectedWithCommentOptions?.length) {
 				this.addCommentControl();
 				this.isCommentBoxShown = true;
 			} else {
@@ -218,7 +218,7 @@ export class DynamicInputPainterComponent implements OnInit {
 	addCommentControl(): void {
 		if (this.inputData) {
 			this.comment.value = this.inputData.comment;
-			this.comment.config.isReadOnly = this.disabled;
+			this.comment.config?.isReadOnly = this.disabled;
 			this.formGroup.addControl(
 				this.inputData.label + '_comment',
 				this.inputsGenerator.generateFormControl(this.comment),
