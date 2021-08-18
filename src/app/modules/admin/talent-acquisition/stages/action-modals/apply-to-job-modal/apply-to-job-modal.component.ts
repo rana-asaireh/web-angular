@@ -47,6 +47,7 @@ export class ApplyToJobModalComponent implements OnInit {
 						id: index,
 						key: job._id,
 						value: this.formatDropdownItemLabel(job),
+						html: true,
 					};
 				});
 			});
@@ -60,8 +61,12 @@ export class ApplyToJobModalComponent implements OnInit {
 	formatDropdownItemLabel(job: JobPostGETModel): string {
 		return (
 			job.basic_details.title +
-			` (${this.translateService.instant('candidate_search.job_id')}: ${job.job_post_number})` +
-			` ${this.translateService.instant('candidate_search.org_name')}: ${job.basic_details.org_structure.name}`
+			`<div class='font-italic fs-13'> ${this.translateService.instant('candidate_search.job_id')}: ${
+				job.job_post_number
+			},` +
+			` ${this.translateService.instant('candidate_search.org_name')}: ${
+				job.basic_details.org_structure.name
+			}</div>`
 		);
 	}
 }

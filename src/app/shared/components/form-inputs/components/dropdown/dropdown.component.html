@@ -24,7 +24,8 @@
 		>
 			<ng-option [value]="''" [disabled]="true">{{ 'others.shared.select.placeholder' | translate }}</ng-option>
 			<ng-option *ngFor="let input of input.options" [value]="input.key">
-				<span class="text-wrap">{{ input.value | translate }}</span>
+				<span class="text-wrap" *ngIf="!input.html">{{ input.value | translate }}</span>
+				<div *ngIf="input.html" [innerHtml]="input.value"></div>
 			</ng-option>
 		</ng-select>
 	</div>
