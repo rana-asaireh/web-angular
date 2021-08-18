@@ -1,4 +1,5 @@
 export const environment = {
 	production: true,
 	apiPath: (window as any)?.env?.apiUrl || 'https://XXXX.hyrdd.io/api/',
+	recaptchaSiteKey: '6LeohQscAAAAAFtUJoQULM3SsN8UXK8J_0uKh9ew',
 };

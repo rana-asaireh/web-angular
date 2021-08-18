@@ -1,15 +1,9 @@
-import { Observable } from 'rxjs';
 import { TalentAcquisitionFiltersServiceService } from './talent-acquisition-filters-service.service';
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
-import {
-	FilterAccordionSection,
-	FilterAccordionSectionBasicChild,
-	Filters,
-} from '@shared/models/filterAccordionSection.model';
+import { FilterAccordionSection, Filters } from '@shared/models/filterAccordionSection.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { AbstractControl, FormGroup } from '@angular/forms';
-import { InputBase } from '@shared/components/form-inputs/input-base';
+import { FormGroup } from '@angular/forms';
 
 @Component({
 	selector: 'hyr-talent-acquisition-filters',
@@ -78,49 +72,6 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 	getFilterItemIndex(key: string): number {
 		return this.filterSections.findIndex((filter: FilterAccordionSection) => {
 			return filter?.key === key;
-		});
-	}
-
-	subSectionSearchChanged($event: {
-		key: string;
-		subSectionKey?: string;
-		event: {
-			control?: AbstractControl;
-			input?: InputBase<any>;
-		};
-	}): void {
-		let loadData: Observable<any> = new Observable();
-		switch ($event.subSectionKey) {
-			case 'country':
-				loadData = this.talentAcquisitionFilterService.getCountriesList($event?.event.control?.value);
-				break;
-			case 'sectors':
-				loadData = this.talentAcquisitionFilterService.loadSectors($event?.event.control?.value);
-				break;
-			case 'functionalAreas':
-				loadData = this.talentAcquisitionFilterService.loadFunctionalArea($event?.event.control?.value);
-				break;
-			case 'studyMajorsList':
-				loadData = this.talentAcquisitionFilterService.loadStudyMajorsList($event?.event.control?.value);
-				break;
-			case 'languages':
-				loadData = this.talentAcquisitionFilterService.loadLanguagesList($event?.event.control?.value);
-				break;
-			case 'nationalities':
-				loadData = this.talentAcquisitionFilterService.getCountriesList($event?.event.control?.value);
-				break;
-			default:
-				break;
-		}
-		loadData?.subscribe(data => {
-			const filterIndex = this.getFilterItemIndex($event.key);
-			const subSection = this.filterSections[filterIndex].children.find(subSec => {
-				return (subSec as FilterAccordionSectionBasicChild).key === $event.subSectionKey;
-			});
-			if (subSection) {
-				(subSection as FilterAccordionSection).children = this.getSectionChildren(data);
-			}
-			this.searchTerm = $event.event.control?.value;
 		});
 	}
 
