@@ -56,12 +56,9 @@ export class DynamicInputPainterComponent implements OnInit {
 				},
 			});
 
-			console.log(this.inputData);
-			// this.inputData.options.find((option: Option) =>console.log(option.with_comment))
-			// console.log(this.inputData.options.find((option: Option) =>option.with_comment))
 			if (
 				this.inputData.comment &&
-				this.inputData.options.find((option: Option) => option.with_comment).with_comment
+				this.inputData.options.find((option: Option) => option.with_comment)?.with_comment
 			) {
 				this.addCommentControl();
 				this.isCommentBoxShown = true;
@@ -197,31 +194,35 @@ export class DynamicInputPainterComponent implements OnInit {
 			return option.option === $event.targetValue || $event.value;
 		});
 
-		// check if already selected option
-		const itemIndex = this.selectedWithCommentOptions.findIndex((option: Option) => {
-			return option === $event.targetValue || $event.value;
-		});
+		if (item) {
+			// check if already selected option
+			const itemIndex = this.selectedWithCommentOptions.findIndex((option: Option) => {
+				return option === $event.targetValue || $event.value;
+			});
 
-		if (itemIndex < 0 && item.with_comment) {
-			this.selectedWithCommentOptions.push(item.option);
-		} else if (item.with_comment) {
-			this.selectedWithCommentOptions.splice(itemIndex, 1);
-		}
+			if (itemIndex < 0 && item.with_comment) {
+				this.selectedWithCommentOptions.push(item.option);
+			} else if (item.with_comment) {
+				this.selectedWithCommentOptions.splice(itemIndex, 1);
+			}
 
-		if (this.selectedWithCommentOptions.length) {
-			this.addCommentControl();
-			this.isCommentBoxShown = true;
-		} else {
-			this.isCommentBoxShown = false;
+			if (this.selectedWithCommentOptions.length) {
+				this.addCommentControl();
+				this.isCommentBoxShown = true;
+			} else {
+				this.isCommentBoxShown = false;
+			}
 		}
 	}
 
 	addCommentControl(): void {
-		this.comment.value = this.inputData.comment;
-		this.comment.config.isReadOnly = this.disabled;
-		this.formGroup.addControl(
-			this.inputData.label + '_comment',
-			this.inputsGenerator.generateFormControl(this.comment),
-		);
+		if (this.inputData) {
+			this.comment.value = this.inputData.comment;
+			this.comment.config.isReadOnly = this.disabled;
+			this.formGroup.addControl(
+				this.inputData.label + '_comment',
+				this.inputsGenerator.generateFormControl(this.comment),
+			);
+		}
 	}
 }

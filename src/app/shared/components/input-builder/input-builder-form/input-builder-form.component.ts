@@ -1,5 +1,5 @@
 import { Component, Input, OnDestroy, OnInit } from '@angular/core';
-import { AbstractControl, FormArray, FormBuilder, FormGroup } from '@angular/forms';
+import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -203,7 +203,6 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 	initializeForm(): void {
 		// in update case init the values
 		if (this.inputData) {
-			this.withComment.value = this.inputData?.with_comment;
 			this.isRequired.value = this.inputData?.validations?.exists;
 			this.inputTypes.value = this.inputData.type;
 			this.inputPlaceHolder.value = this.inputData.placeholder;
