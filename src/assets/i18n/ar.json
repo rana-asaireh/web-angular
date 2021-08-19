@@ -862,6 +862,7 @@
 		"suggested_jobs": "الوظائف المقترحةs"
 	},
 	"others": {
+        "import": "استيراد",
 		"submit": "يقدم",
 		"shared.modals.ok": "حسنا",
 		"shared.modals.cancel": "إلغاء",
@@ -1109,6 +1110,13 @@
 		"request_successfully": "طلب بنجاح",
 		"salary_scale_structure": "هيكل سلم الرواتب",
 		"back": "عودة",
+        "download_template":"تحميل نموذج الوظائف",
+        "import_jobs_modal_title": "استيراد الوظائف",
+        "import_jobs":"استيراد الوظائف",
+        "bulk_import_success": "تم رفع الملف بنجاح",
+        "requested_on_import": "الطلب بعد الاستيراد",
+        "approved_on_import": "الموافقة بعد الاستيراد",
+        "none_on_import": "استيراد عادي",
 		"add_nominee_optional": "إضافة مرشح (اختياري)",
 		"first_name": "الاسم الاول",
 		"last_name": "الكنية",
