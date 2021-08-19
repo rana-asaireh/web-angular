@@ -12,4 +12,6 @@ export interface WebsiteSettings {
 	employer_registration: boolean;
 	job_approval: boolean;
 	default_currency: string;
+	default_values?: any;
+	show_national_id?: boolean;
 }
