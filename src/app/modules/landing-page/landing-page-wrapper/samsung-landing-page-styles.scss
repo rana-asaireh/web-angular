@@ -235,6 +235,12 @@
 		border: 1px solid var(--primary);
 		color: var(--primary);
 	}
+	.btn {
+		transition: 0.1s;
+		&:hover {
+			opacity: 0.5;
+		}
+	}
 
 	.btn-lg {
 		font-size: 18px;
@@ -252,7 +258,7 @@
 		color: #000;
 
 		&:hover {
-			background-color: var(--white);
+			background-color: var(--white) !important;
 			border-color: var(--white);
 			color: #000;
 			opacity: 0.8;
@@ -401,7 +407,7 @@
 
 		h1 {
 			font-size: 95px;
-			margin-top: 220px;
+			margin-top: 120px;
 			font-weight: 400;
 			margin-bottom: 30px;
 			color: #000;
