@@ -40,7 +40,11 @@
 
 <!--Upload candidate cv-->
 <ng-template #uploadCvModal>
-	<hyr-upload-cv-submit (formSubmitted)="cvUploaded.emit($event)" (closeModal)="closeModal()"></hyr-upload-cv-submit>
+	<hyr-upload-cv-submit
+		[websiteSettings]="websiteSettings"
+		(formSubmitted)="cvUploaded.emit($event)"
+		(closeModal)="closeModal()"
+	></hyr-upload-cv-submit>
 </ng-template>
 
 <!--Bulk Feed back modal-->

@@ -13,7 +13,7 @@ export class LeftNavComponent implements OnInit {
 	@ViewChild('nav') ngbNav: any;
 	leftNavSections: LeftNavItem[] = [];
 	activeSection: LeftNavItem | null = null;
-	isMenuCollapsed = false;
+	isMenuCollapsed = true;
 	userType = '';
 	showLeftSideBar = false;
 	subNavMouseleaveTimer!: NodeJS.Timeout;
@@ -43,7 +43,7 @@ export class LeftNavComponent implements OnInit {
 				}
 				setTimeout(() => {
 					// collapse after navigation
-					this.isMenuCollapsed = false;
+					this.isMenuCollapsed = true;
 				});
 			}
 		});
@@ -98,7 +98,7 @@ export class LeftNavComponent implements OnInit {
 				clearTimeout(this.subNavMouseleaveTimer);
 			}
 		} else {
-			this.isMenuCollapsed = false;
+			this.isMenuCollapsed = true;
 		}
 
 		this.activeSection = section;
@@ -112,5 +112,9 @@ export class LeftNavComponent implements OnInit {
 		this.subNavMouseleaveTimer = setTimeout(() => {
 			this.isMenuCollapsed = true;
 		}, 1000);
+	}
+
+	subNavMouseEnter(): void {
+		clearTimeout(this.subNavMouseleaveTimer);
 	}
 }

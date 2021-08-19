@@ -1,0 +1,281 @@
+import { Component, Input, OnDestroy, OnInit } from '@angular/core';
+import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants';
+import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
+import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { TranslateService } from '@ngx-translate/core';
+
+@Component({
+	selector: 'hyr-input-builder-form',
+	templateUrl: './input-builder-form.component.html',
+	styleUrls: ['./input-builder-form.component.scss'],
+})
+export class InputBuilderFormComponent implements OnInit, OnDestroy {
+	@Input() showValidations = false;
+	@Input() isInputRequired = true;
+	@Input() inputData: DynamicInput | undefined;
+	@Input() formGroup: FormGroup = new FormGroup({});
+
+	inputTypes: InputBase<string> = new Dropdown({
+		key: 'inputTypes',
+		label: 'settings.form_builder.input_type',
+		value: 'free_text',
+		options: [
+			{ id: 1, key: INPUT_BUILDER_TYPES.FREE_TEXT.key, value: INPUT_BUILDER_TYPES.FREE_TEXT.value },
+			{ id: 2, key: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES.key, value: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES.value },
+			{ id: 3, key: INPUT_BUILDER_TYPES.SINGLE_CHOICES.key, value: INPUT_BUILDER_TYPES.SINGLE_CHOICES.value },
+			{ id: 4, key: INPUT_BUILDER_TYPES.DROPDOWN_VALUES.key, value: INPUT_BUILDER_TYPES.DROPDOWN_VALUES.value },
+			{ id: 3, key: INPUT_BUILDER_TYPES.DROPDOWN_LIST.key, value: INPUT_BUILDER_TYPES.DROPDOWN_LIST.value },
+			{ id: 3, key: INPUT_BUILDER_TYPES.UPLOAD.key, value: INPUT_BUILDER_TYPES.UPLOAD.value },
+		],
+		validation: {
+			required: true,
+		},
+	});
+	dropdownValues: InputBase<string> = new Dropdown({
+		key: 'dropdownValues',
+		label: 'settings.form_builder.dropdown_values',
+		options: [
+			{
+				id: 1,
+				key: DROPDOWN_VALUES.SECTORS,
+				value: this.translateService.instant('settings.dropdown_values.sectors'),
+			},
+			{
+				id: 1,
+				key: DROPDOWN_VALUES.FUNCTIONAL_AREAS,
+				value: this.translateService.instant('settings.dropdown_values.functional_areas'),
+			},
+			{
+				id: 1,
+				key: DROPDOWN_VALUES.COUNTRIES,
+				value: this.translateService.instant('settings.dropdown_values.countries'),
+			},
+			{
+				id: 1,
+				key: DROPDOWN_VALUES.CITIES,
+				value: this.translateService.instant('settings.dropdown_values.cities'),
+			},
+			{
+				id: 1,
+				key: DROPDOWN_VALUES.UNIVERSITIES,
+				value: this.translateService.instant('settings.dropdown_values.universities'),
+			},
+			{
+				id: 1,
+				key: DROPDOWN_VALUES.EDUCATION_LEVELS,
+				value: this.translateService.instant('settings.dropdown_values.educationLevels'),
+			},
+			{
+				id: 1,
+				key: DROPDOWN_VALUES.STUDY_MAJORS,
+				value: this.translateService.instant('settings.dropdown_values.studyMajors'),
+			},
+			{
+				id: 1,
+				key: DROPDOWN_VALUES.EXPERIENCE_LEVELS,
+				value: this.translateService.instant('settings.dropdown_values.experienceLevels'),
+			},
+			{
+				id: 1,
+				key: DROPDOWN_VALUES.GENDERS,
+				value: this.translateService.instant('settings.dropdown_values.genders'),
+			},
+			{
+				id: 1,
+				key: DROPDOWN_VALUES.MARITAL_STATUSES,
+				value: this.translateService.instant('settings.dropdown_values.maritalStatuses'),
+			},
+			{
+				id: 1,
+				key: DROPDOWN_VALUES.VISA_STATUSES,
+				value: this.translateService.instant('settings.dropdown_values.visaStatuses'),
+			},
+			{
+				id: 1,
+				key: DROPDOWN_VALUES.SKILLS,
+				value: this.translateService.instant('settings.dropdown_values.skills'),
+			},
+			{
+				id: 1,
+				key: DROPDOWN_VALUES.LANGUAGES,
+				value: this.translateService.instant('settings.dropdown_values.languages'),
+			},
+			{
+				id: 1,
+				key: DROPDOWN_VALUES.BENEFITS,
+				value: this.translateService.instant('settings.dropdown_values.benefits'),
+			},
+			{
+				id: 1,
+				key: DROPDOWN_VALUES.JOB_TYPES,
+				value: this.translateService.instant('settings.dropdown_values.jobTypes'),
+			},
+			{
+				id: 1,
+				key: DROPDOWN_VALUES.DEPARTMENTS,
+				value: this.translateService.instant('settings.dropdown_values.departments'),
+			},
+		],
+		validation: {
+			required: true,
+		},
+	});
+	inputLabel: InputBase<string> = new TextArea({
+		key: 'inputLabel',
+		label: 'settings.form_builder.label',
+		placeholder: 'settings.form_builder.label',
+		validation: {
+			required: true,
+		},
+		config: {
+			rows: 2,
+		},
+	});
+	withComment = new Checkbox({
+		key: 'withComment',
+		label: 'settings.form_builder.with_comment',
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	});
+	inputPlaceHolder: InputBase<string> = new TextBox({
+		key: 'inputPlaceHolder',
+		label: 'settings.form_builder.placeholder',
+		placeholder: 'settings.form_builder.placeholder',
+	});
+	isRequired: InputBase<boolean> = new Checkbox({
+		value: false,
+		key: 'isRequired',
+		label: 'settings.form_builder.is_required',
+		config: { hideTopLabel: true },
+	});
+	isNumber: InputBase<boolean> = new Checkbox({
+		value: false,
+		key: 'isNumber',
+		label: 'settings.form_builder.number',
+		config: { hideTopLabel: true },
+	});
+	inputLength: InputBase<boolean> = new Checkbox({
+		value: false,
+		key: 'inputLength',
+		label: 'settings.form_builder.length',
+		config: { hideTopLabel: true },
+	});
+	choice: InputBase<string> = new TextArea({
+		key: 'choice',
+		label: 'settings.form_builder.answer_choice',
+		validation: {
+			required: true,
+		},
+		config: { hideTopLabel: true, rows: 1 },
+	});
+	selectedCountryId = '';
+	sliderRange = null;
+	inputBuilderInputs = INPUT_BUILDER_TYPES;
+
+	constructor(
+		private inputsGenerator: InputsGeneratorService,
+		private translateService: TranslateService,
+		public activeModal: NgbActiveModal,
+		private fb: FormBuilder,
+	) {}
+
+	ngOnInit(): void {
+		this.initializeForm();
+	}
+
+	ngOnDestroy(): void {
+		// on destroy remove controls
+		this.removeAllControls();
+	}
+
+	initializeForm(): void {
+		// in update case init the values
+		if (this.inputData) {
+			this.isRequired.value = this.inputData?.validations?.exists;
+			this.inputTypes.value = this.inputData.type;
+			this.inputPlaceHolder.value = this.inputData.placeholder;
+			this.inputLabel.value = this.inputData.label;
+			this.dropdownValues.value = this.inputData.dropdown_values_key;
+		} else {
+			this.isRequired.value = this.isInputRequired;
+		}
+
+		this.formGroup.addControl('inputTypes', this.inputsGenerator.generateFormControl(this.inputTypes));
+		this.formGroup.addControl('inputLabel', this.inputsGenerator.generateFormControl(this.inputLabel));
+		this.formGroup.addControl('inputPlaceHolder', this.inputsGenerator.generateFormControl(this.inputPlaceHolder));
+		this.formGroup.addControl('isRequired', this.inputsGenerator.generateFormControl(this.isRequired));
+		this.formGroup.addControl('isNumber', this.inputsGenerator.generateFormControl(this.isNumber));
+		this.formGroup.addControl('inputLength', this.inputsGenerator.generateFormControl(this.inputLength));
+		this.formGroup.addControl('withComment', this.inputsGenerator.generateFormControl(this.withComment));
+		this.formGroup.addControl('inputValues', this.fb.array([]));
+		// in update case init choices list values
+		this.inputData?.options.forEach((option: any) => {
+			this.choice.value = option.option;
+			this.withComment.value = option.with_comment;
+			this.inputValues.push(
+				new FormGroup({
+					choice: this.inputsGenerator.generateFormControl(this.choice),
+					withComment: this.inputsGenerator.generateFormControl(this.withComment),
+				}),
+			);
+		});
+	}
+
+	removeAllControls(): void {
+		this.formGroup.removeControl('inputTypes');
+		this.formGroup.removeControl('inputLabel');
+		this.formGroup.removeControl('inputPlaceHolder');
+		this.formGroup.removeControl('dropdownValues');
+		this.formGroup.removeControl('isRequired');
+		this.formGroup.removeControl('isNumber');
+		this.formGroup.removeControl('inputLength');
+		this.formGroup.removeControl('withComment');
+		this.formGroup.removeControl('inputValues');
+	}
+
+	// list of answer options
+	get inputValues(): FormArray {
+		return this.formGroup.get('inputValues') as FormArray;
+	}
+
+	inputValuesGroup(index: number): FormGroup {
+		return this.inputValues.controls[index] as FormGroup;
+	}
+
+	insertAnswer(): void {
+		this.choice.value = '';
+		this.inputValues.push(
+			new FormGroup({
+				choice: this.inputsGenerator.generateFormControl(this.choice),
+			}),
+		);
+	}
+
+	removeInputValue(index: number): void {
+		this.inputValues.removeAt(index);
+	}
+
+	lengthSliderRangeChanged($event: any): void {
+		this.sliderRange = $event;
+	}
+
+	inputTypesChanged($event: any): void {
+		if ($event.id === INPUT_BUILDER_TYPES.DROPDOWN_VALUES.key) {
+			this.formGroup.addControl('dropdownValues', this.inputsGenerator.generateFormControl(this.dropdownValues));
+		} else {
+			this.formGroup.removeControl('dropdownValues');
+		}
+	}
+}

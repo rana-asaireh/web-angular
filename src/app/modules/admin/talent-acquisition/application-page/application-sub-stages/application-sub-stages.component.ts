@@ -4,6 +4,8 @@ import { Applicant } from '@shared/models/applicant';
 import { Profile } from '@shared/models/profile.model';
 import { Stage } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { FormGroup } from '@angular/forms';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-application-sub-stages',
@@ -21,12 +23,16 @@ export class ApplicationSubStagesComponent implements OnInit {
 	PROCESS_LOGS = 'process_logs';
 	TEAM_FEEDS = 'team_feeds';
 	RATING = 'rating';
+	QUESTIONNAIRE = 'questionnaire';
 	activeTab = this.HIRING_PROCESS;
 	isHiringProcessTabVisible = false;
 	isProfileTabVisible = false;
 	isProcessLogsTabVisible = false;
 	isTeamFeedsTabVisible = false;
 	isRatingTabVisible = false;
+	isQuestionnaireTabVisible = false;
+	formGroup: FormGroup = new FormGroup({});
+	questionsList: DynamicInput[] = [];
 
 	constructor(private currentUserService: CurrentUserService) {}
 
@@ -36,6 +42,12 @@ export class ApplicationSubStagesComponent implements OnInit {
 		this.isProcessLogsTabVisible = this.canAccessTab(this.PROCESS_LOGS);
 		this.isTeamFeedsTabVisible = this.canAccessTab(this.TEAM_FEEDS);
 		this.isRatingTabVisible = this.canAccessTab(this.RATING);
+		this.isQuestionnaireTabVisible = this.canAccessTab(this.QUESTIONNAIRE);
+
+		// generate questions list
+		this.application.questionnaire?.questions?.forEach((question: DynamicInput) => {
+			this.questionsList.push(question);
+		});
 	}
 
 	changeTab(tabId: string): void {

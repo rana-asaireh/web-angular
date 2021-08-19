@@ -129,6 +129,11 @@ export const ADMIN_ROLES = {
 	AGENCY_UPDATE: 'agency_update',
 	AGENCY_DELETE: 'agency_delete',
 	AGENCY_LIST: 'agency_list',
+	QUESTIONNAIRE_LIST: 'questionnaire_list',
+	QUESTIONNAIRE_CREATE: 'questionnaire_create',
+	QUESTIONNAIRE_DELETE: 'questionnaire_delete',
+	QUESTIONNAIRE_UPDATE: 'questionnaire_update',
+	JOP_POSTS_BULK_IMPORT: 'import_job_posts',
 };
 
 export function getPaginationInitials(): Pagination {
@@ -178,6 +183,7 @@ export const USER_TYPES = {
 	ADMIN: 'Admin',
 	JOB_SEEKER: 'Jobseeker',
 	AGENCY: 'Agency',
+	SYSTEM: 'SystemUser',
 };
 export const GRADES = [4, 5, 7, 100];
 export const TOAST_DEFAULT_DELAY = 5000;
@@ -336,6 +342,7 @@ export const JOB_POST_ITEM_ACTIONS = {
 	APPROVE_JOB: 'approve_job',
 	REJECT_JOB: 'reject_job',
 	SHARE_TO_AGENCY: 'share_to_agency',
+	COPY_JOB_POST: 'copy_job_post',
 };
 
 export const SEARCH_BAR_FILTER_OPTIONS = [
@@ -395,4 +402,57 @@ export const MEETING_LINK_TYPES = {
 	MICROSOFT_TEAMS: 'Microsoft Teams',
 	GOOGLE_MEET: 'Google Meet',
 	OTHER: 'Other',
+};
+
+export const WEBSITE_TITLES = {
+	SAMSUNG: 'Samsung Engineering',
+	COOLINC: 'COOL INC',
+};
+export const WEBSITE_FAV_ICONS = {
+	SAMSUNG: 'assets/images/home-page/samsung/samsung-logo.ico',
+	COOLINC: 'assets/images/home-page/cool-inc/cool-inc-logo.ico',
+};
+export const INPUT_BUILDER_TYPES = {
+	FREE_TEXT: { key: 'free_text', value: 'Free Text' },
+	MULTIPLE_CHOICES: { key: 'multiple_choices', value: 'Multiple Choices' },
+	SINGLE_CHOICES: { key: 'single_choices', value: 'Single Choices' },
+	DROPDOWN_VALUES: {
+		key: 'dropdown_values',
+		value: 'Dropdown Values',
+	},
+	DROPDOWN_LIST: {
+		key: 'dropdown_list',
+		value: 'Dropdown List',
+	},
+	UPLOAD: {
+		key: 'upload',
+		value: 'Upload',
+	},
+};
+
+export enum DROPDOWN_VALUES {
+	SECTORS = 'sectors',
+	FUNCTIONAL_AREAS = 'functionalAreas',
+	COUNTRIES = 'countries',
+	CITIES = 'cities',
+	UNIVERSITIES = 'universities',
+	EDUCATION_LEVELS = 'educationLevels',
+	STUDY_MAJORS = 'studyMajors',
+	EXPERIENCE_LEVELS = 'experienceLevels',
+	GENDERS = 'genders',
+	MARITAL_STATUSES = 'maritalStatuses',
+	VISA_STATUSES = 'visaStatuses',
+	SKILLS = 'skills',
+	LANGUAGES = 'languages',
+	BENEFITS = 'benefits',
+	JOB_TYPES = 'jobTypes',
+	DEPARTMENTS = 'departments',
+}
+export const COPY_JOB_POST_TYPES = {
+	NEW_VACANCY: 'new_vacancy',
+	REPLACEMENT: 'replacement',
+};
+export const BULK_JOB_POST_IMPORT_TYPE = {
+	REQUESTED: 'requested',
+	APPROVED: 'approved',
 };

@@ -15,16 +15,14 @@ import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 export class HighestEducationFormComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() sectionFormData: any;
+	@Input() fields: any;
 	@Output() selectedEducationChanged = new EventEmitter<any>();
 	highestEducation: InputBase<string> = new Dropdown({
 		key: 'highest_education',
 		value: '',
-		label: 'job_seeker.highest_education',
+		label: 'job_seeker.education_levels',
 		placeholder: 'job_seeker.select',
 		options: [],
-		config: {
-			hideTopLabel: true,
-		},
 		validation: {
 			required: true,
 		},
@@ -41,6 +39,10 @@ export class HighestEducationFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(): void {
+		if (this.highestEducation.validation && this.fields[0]) {
+			this.highestEducation.validation.required = this.fields[0].validations?.exists;
+		}
+
 		this.formGroup.addControl('highest_education', this.inputsGenerator.generateFormControl(this.highestEducation));
 
 		if (this.getFieldValue('highest_education')?._id) {

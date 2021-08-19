@@ -1,189 +1,628 @@
 @import 'src/app/styles/variables';
+@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600&display=swap');
 
 .home.samsung {
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6,
+	span,
+	i,
+	div,
+	p {
+		font-family: 'Raleway', sans-serif !important;
+	}
+
 	ul {
 		list-style: none;
 		margin: 0;
 		padding: 0;
 	}
-	.line-h-8 {
-		line-height: 18px;
+
+	a {
+		text-decoration: none !important;
 	}
+
+	.close-menu {
+		display: none;
+		padding-right: 20px !important;
+		img {
+			width: 40px !important;
+		}
+	}
+
+	.close-menu i {
+		font-size: 32px;
+	}
+
+	.page-wrap {
+		float: right;
+		width: 100%;
+		transition: width 0.1s ease;
+	}
+
+	.header-side-menu {
+		width: 100%;
+		height: 69px;
+		background: #f2f4fd;
+	}
+
+	.header-side-menu img {
+		width: 150px;
+		margin-left: 20px;
+	}
+
+	#main-nav:target {
+		width: 80vw;
+		@media all and (max-width: 1199px) {
+			width: 30vw;
+		}
+		@media all and (max-width: 991px) {
+			width: 50vw;
+		}
+		@media all and (max-width: 767px) {
+			width: 80vw;
+		}
+	}
+
+	#main-nav:target + .page-wrap {
+		width: 100%;
+	}
+
+	#main-nav:target + .page-wrap .open-menu {
+		display: none;
+	}
+
+	#main-nav:target + .page-wrap .close-menu {
+		display: block;
+		left: 0px !important;
+		width: 55vw !important;
+		top: 30px !important;
+	}
+
+	#main-nav:target + .page-wrap .main-header {
+		width: 100%;
+		left: 0px;
+	}
+
+	.sm-menu {
+		display: none;
+		background: var(--white);
+		height: 70px;
+		position: -webkit-sticky;
+		position: sticky;
+		z-index: 999;
+		top: 0;
+		box-shadow: 0px 3px 90px #d1d1d1;
+	}
+
+	.main-nav {
+		position: fixed;
+		top: 0;
+		width: 0;
+		right: 0px;
+		height: 100%;
+		background: var(--white);
+		overflow-y: auto;
+		transition: width 0.1s ease;
+		box-shadow: 0px 3px 90px #d1d1d1;
+		z-index: 9;
+	}
+
+	.main-nav a {
+		display: block;
+		padding: 10px 0px;
+	}
+
+	.main-nav:after {
+		content: '';
+		position: absolute;
+		top: 0;
+		right: 0;
+		height: 100%;
+		width: 34px;
+	}
+
+	.main-header {
+		position: relative;
+
+		.sm-logo {
+			position: absolute;
+			top: 20px;
+			text-align: left;
+			left: 20px;
+		}
+
+		.open-menu {
+			position: absolute;
+			right: 20px;
+			top: 10px;
+			color: var(--primary);
+			font-size: 32px;
+		}
+	}
+	.text-secondary {
+		color: #666 !important;
+	}
+
+	@media all and (max-width: 1199px) {
+		.sm-menu {
+			display: block;
+		}
+
+		.main-menu-hyrdd {
+			display: none;
+		}
+
+		.sm-logo {
+			text-align: left;
+			left: 20px;
+		}
+
+		.sm-logo img {
+			max-width: 270px;
+		}
+
+		.main-header {
+			height: 80px;
+		}
+
+		.main-menu-hyrdd {
+			display: none;
+		}
+	}
+	.btn-language {
+		border: 1px solid #e1e1e1;
+	}
+
+	.bg-samsung {
+		background-image: url(../../../../assets/images/home-page/samsung/banner-sms.jpg) !important;
+		background-attachment: fixed;
+		background-size: cover;
+		background-repeat: no-repeat;
+	}
+
 	.section-padding-top {
 		padding-top: 100px;
+
 		@media (max-width: 767px) {
 			padding-top: 50px;
 		}
 	}
+
 	.section-padding-bottom {
 		padding-bottom: 100px;
+
 		@media (max-width: 767px) {
 			padding-bottom: 50px;
 		}
 	}
+
+	.btn-primary {
+		background-color: var(--primary);
+		border-color: var(--primary);
+
+		&:hover {
+			background-color: var(--hover);
+			border-color: var(--hover);
+		}
+	}
+
+	.btn-primary-outline {
+		border: 1px solid var(--primary);
+		color: var(--primary);
+	}
+
+	.btn-lg {
+		font-size: 18px;
+	}
+
+	.btn-dark {
+		background-color: var(--black);
+		border-color: var(--black);
+		color: var(--white) !important;
+	}
+
+	.btn-white {
+		background-color: var(--white);
+		border-color: var(--white);
+		color: var(--black);
+
+		&:hover {
+			background-color: var(--white);
+			border-color: var(--white);
+			color: var(--black);
+			opacity: 0.8;
+		}
+	}
+
 	.home-header {
-		background-color: $white;
-		.home-logo {
-			background-color: $white;
-			height: 90px;
-			width: 100%;
-			padding-left: 100px;
-			@media (max-width: 767px) {
-				padding-left: 40px;
-			}
-			img {
-				height: 60px;
-			}
+		background-color: var(--white);
+		box-shadow: 0 3px 30px #00000012;
+		height: 100px;
+		@media (max-width: 1199px) {
+			display: none !important;
 		}
 		.home-menu {
-			background-color: var(--primary);
-			width: 100%;
-			padding-right: 100px;
-			@media (max-width: 767px) {
-				padding-right: 0px;
-			}
-			@media (max-width: 575px) {
-				height: 50px;
-			}
+			width: 450px;
 			ul {
-				height: 90px;
-				@media (max-width: 575px) {
-					height: 50px;
-				}
 				li {
-					a {
-						padding: 0px 20px;
+					padding-left: 20px;
+				}
+			}
+		}
+
+		.register-login {
+			ul {
+				li {
+					.btn {
+						width: 110px;
+						margin-left: 6px;
 					}
-					&:last-child {
-						a {
-							padding-right: 0px;
-							border-right: none;
-						}
-					}
+				}
+			}
+		}
+
+		.toggle,
+		[id^='drop'] {
+			display: none;
+		}
+
+		#logo {
+			display: block;
+			padding: 0 30px;
+			float: left;
+			font-size: 20px;
+			line-height: 60px;
+			img {
+				width: 235px;
+				object-fit: contain;
+			}
+		}
+
+		nav:after {
+			content: '';
+			display: table;
+			clear: both;
+		}
+
+		nav ul {
+			float: right;
+			padding: 0;
+			margin: 0;
+			list-style: none;
+			position: relative;
+		}
+
+		nav ul li {
+			margin: 0;
+			display: inline-block;
+			background-color: var(--white);
+		}
+
+		nav a {
+			display: block;
+			padding: 14px 10px;
+			color: var(--text) !important;
+			font-size: 16px;
+			text-decoration: none;
+		}
+
+		nav a:hover {
+			color: #000;
+		}
+
+		nav ul ul {
+			display: none;
+			position: absolute;
+			box-shadow: 0 3px 20px rgba(0, 0, 0, 0.09);
+			border-radius: 4px;
+			z-index: 9;
+		}
+
+		nav ul li:hover > ul {
+			display: inherit;
+		}
+
+		nav ul ul li {
+			width: 170px;
+			float: none;
+			display: list-item;
+			position: relative;
+		}
+
+		nav ul ul ul li {
+			position: relative;
+			top: -60px;
+			left: 170px;
+		}
+
+		li > a:after {
+			content: '>';
+			transform: rotate(90deg);
+			margin-left: 5px;
+			display: inline-block;
+		}
+
+		li > a:only-child:after {
+			content: '';
+		}
+	}
+
+	.logo-menu-action {
+		@media (min-width: 1200px) {
+			display: flex;
+		}
+	}
+
+	.home-banner-sams {
+		padding: 100px 0;
+		height: 100vh;
+
+		@media (max-width: 1199px) {
+			padding: 200px 0;
+			height: auto;
+		}
+		@media (max-width: 991px) {
+			padding: 200px 0;
+			height: auto;
+		}
+		@media (max-width: 767px) {
+			padding: 100px 0;
+			height: auto;
+		}
+
+		h1 {
+			font-size: 95px;
+			margin-top: 220px;
+			font-weight: 400;
+			margin-bottom: 30px;
+
+			@media (max-width: 1199px) {
+				font-size: 55px;
+				margin-top: 0;
+			}
+			@media (max-width: 991px) {
+				font-size: 45px;
+				margin-top: 0;
+			}
+			@media (max-width: 767px) {
+				font-size: 35px;
+				margin-top: 0;
+			}
+		}
+
+		.social-media-stick {
+			right: 30px;
+			top: 40%;
+			z-index: 9;
+
+			@media (max-width: 767px) {
+				bottom: 0px;
+				top: inherit;
+				background-color: #000;
+				padding: 10px 0px;
+				left: 0px;
+				width: 100%;
+				display: flex !important;
+				justify-content: center;
+			}
+
+			a {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				width: 50px;
+				height: 50px;
+				border-radius: 160px;
+				color: var(--white) !important;
+				text-align: center;
+				background-color: var(--black);
+				margin-bottom: 10px;
+				font-size: 24px;
+				flex: 0 0 auto;
+
+				i {
+					font-family: 'Material-Design-Iconic-Font';
+				}
+
+				@media (max-width: 767px) {
+					margin: 0 3px;
 				}
 			}
 		}
 	}
-	.home-banner {
-		padding: 100px 0px;
-		background-image: url(../../../../assets/images/home-page/samsung/bg-banner.png);
-		background-position: left;
-		background-repeat: no-repeat;
+
+	.video-bio {
 		@media (max-width: 767px) {
-			padding: 50px 0px;
+			padding-bottom: 50px;
 		}
-		img {
-			height: 500px;
+
+		.video-header {
+			text-align: center;
+			width: 100%;
+			height: 100%;
+		}
+
+		.video-header,
+		.video-header video,
+		.video-header .viewport-header {
+			width: 100%;
+			height: 100%;
+			@media (max-width: 1199px) {
+				height: 80vw;
+			}
+			@media (max-width: 991px) {
+				height: 100vh;
+			}
 			@media (max-width: 767px) {
-				height: 300px;
+				height: 100vh;
 			}
 		}
-		h3 {
-			margin-top: 140px;
-			@media (max-width: 767px) {
-				margin-top: 0px;
+
+		.video-header video {
+			background: brown;
+			object-fit: cover;
+		}
+
+		.video-header .viewport-header {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+
+		.bio-conent {
+			width: 100%;
+			position: absolute;
+			top: 0;
+			left: 0;
+
+			.dark-box {
+				background-color: var(--black);
+				padding: 40px;
+
+				h2 {
+					color: var(--white);
+					font-weight: 400;
+					display: block;
+					border-left: 4px solid var(--white);
+					padding-left: 20px;
+					font-size: 42px;
+
+					@media (max-width: 991px) {
+						font-size: 22px;
+					}
+					@media (max-width: 767px) {
+						font-size: 22px;
+					}
+				}
+
+				p {
+					font-size: 18px;
+				}
 			}
 		}
-		h1 {
-			color: var(--black);
-			@media (max-width: 767px) {
-				font-size: 35px;
-			}
+	}
+
+	.testimonial-content {
+		h2 {
+			font-size: 34px;
 		}
+
+		span {
+			font-size: 24px;
+			margin-bottom: 40px;
+			display: block;
+		}
+
 		p {
-			color: $text-color;
 			font-size: 18px;
 		}
 	}
-	@media (max-width: 767px) {
-		.sm-reverse {
-			flex-direction: column-reverse;
-		}
-	}
-	.home-overview-box {
-		background-color: var(--primary);
-		padding: 40px;
-		background-image: url(../../../../assets/images/home-page/samsung/overview-bg.png);
-		background-position: top right;
-		background-size: auto 100%;
-		background-repeat: no-repeat;
-		h2 {
-			font-size: 32px;
-			margin-bottom: 20px;
-		}
-		h3 {
-			font-size: 20px;
-			margin-bottom: 30px;
-		}
-	}
-	.home-key-numbers {
-		background-image: url(../../../../assets/images/home-page/samsung/key-number-bg.png);
-		background-position: center center;
-		background-blend-mode: lighten;
-		.box-key-number {
+
+	.img-testimonial {
+		img {
 			width: 100%;
-			height: 260px;
-			background-color: $white;
+			height: 590px;
+			object-fit: cover;
+			@media (max-width: 991px) {
+				height: 690px;
+			}
 			@media (max-width: 767px) {
-				margin-bottom: 20px;
-				height: auto;
-				padding: 20px;
-			}
-			h2 {
-				font-weight: bold;
-				color: var(--primary);
-				font-size: 38px;
-				margin: 0px;
-			}
-			span {
-				color: $text-color;
-			}
-			&:hover {
-				background-color: var(--primary);
-				h2,
-				span,
-				div {
-					color: $white;
-				}
+				height: 490px;
 			}
 		}
 	}
-	.home-footer {
-		.footer-quick-links {
+
+	.carousel-item {
+		img {
 			width: 100%;
-			padding: 100px 100px;
-			img {
-				width: 180px;
-			}
-			h3 {
-				font-size: 18px;
-				color: var(--primary);
-				font-weight: bold;
-				margin-bottom: 20px;
-			}
-			ul {
-				li {
-					a {
-						color: $text-color;
-						display: block;
-						padding: 16px 0px;
-					}
-				}
+			height: 570px;
+			object-fit: cover;
+		}
+	}
+
+	.why-sec-box {
+		width: 100%;
+		height: 600px;
+		overflow: hidden;
+
+		img {
+			width: 100%;
+			height: 600px;
+			object-fit: cover;
+		}
+
+		.content-section {
+			position: absolute;
+			width: 100%;
+			height: 100%;
+			text-align: center;
+			color: var(--white);
+
+			h2 {
+				margin-top: 180px;
+				margin-bottom: 120px;
 			}
 		}
-		.footer-global-office {
+	}
+
+	.box-black {
+		background-color: var(--black);
+		padding: 30px;
+
+		.icon-leadership {
+			height: 90px;
+			margin: 40px 0;
+		}
+
+		h2 {
+			color: var(--white);
+			display: block;
+			margin-bottom: 30px;
+			font-size: 20px;
+		}
+	}
+
+	.talent-community {
+		.talent-img {
 			width: 100%;
-			background-color: var(--primary);
-			padding: 100px 100px;
-			color: $white;
-			h2 {
-				margin-bottom: 30px;
+			height: 700px;
+
+			img {
+				width: 100%;
+				height: 700px;
+				object-fit: cover;
 			}
-			.bounding-box {
-				background-color: $white;
-				color: var(--primary);
-				padding: 8px 15px;
-			}
+		}
+
+		.talent-box {
+			background-color: var(--black);
+			padding: 50px;
+			height: 700px;
+			color: var(--white);
+		}
+	}
+
+	.footer {
+		background-color: var(--black);
+		padding: 30px 0;
+
+		@media (max-width: 767px) {
+			padding-bottom: 140px;
+		}
+
+		.btn-orange {
+			background-color: #c45308;
+			color: var(--white) !important;
+		}
+	}
+
+	.carousel {
+		img {
+			object-fit: cover;
 		}
 	}
 }

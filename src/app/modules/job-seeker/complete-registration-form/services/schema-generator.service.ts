@@ -6,7 +6,6 @@ import { PhoneInput } from '@shared/components/form-inputs/components/phone-inpu
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
-import { generateDateObject } from '@shared/utilities/dates';
 
 @Injectable({
 	providedIn: 'root',
@@ -30,7 +29,7 @@ export class SchemaGeneratorService {
 	phoneFields = ['mobile_number'];
 
 	generateSchema(key: string, required: boolean = true, moreInfo: any = '', fieldLabel = ''): InputBase {
-        fieldLabel = fieldLabel ? fieldLabel : key;
+		fieldLabel = fieldLabel ? fieldLabel : key;
 		if (this.datePickerFields.includes(key)) {
 			return new Datepicker({
 				key,
@@ -39,7 +38,7 @@ export class SchemaGeneratorService {
 				type: 'date',
 				validation: {
 					required,
-					max: moreInfo ? moreInfo : generateDateObject(new Date()),
+					max: moreInfo,
 				},
 			});
 		} else if (this.dropdownFields.includes(key)) {
@@ -101,13 +100,13 @@ export class SchemaGeneratorService {
 				label: 'job_seeker.' + fieldLabel,
 				value: '',
 				type: 'dropdown',
-                validation: {
+				validation: {
 					required,
 				},
 				config: {
 					isTagMenu: true,
 					canClearAll: false,
-                    customTagHint: 'others.press_enter_to_add'
+					customTagHint: 'others.press_enter_to_add',
 				},
 			});
 		} else {

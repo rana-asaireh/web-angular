@@ -25,6 +25,7 @@ import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 export class SkillsFormComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() sectionFormData: any;
+	@Input() fields: any;
 	skillsList: any = [];
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Input() JobSeekerSkills: JobSeekerSkill[] = [
@@ -63,6 +64,9 @@ export class SkillsFormComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnInit(): void {
+		if (this.skill.validation && this.fields.length) {
+			this.skill.validation.isRequired = this.fields[0].validations?.exists;
+		}
 		this.getSkillsList();
 	}
 

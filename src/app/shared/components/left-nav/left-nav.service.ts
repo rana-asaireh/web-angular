@@ -372,6 +372,11 @@ export class LeftNavService {
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.THEME_SETTINGS_LIST),
 					},
 					{
+						title: 'Questions Builder',
+						link: '/admin/job-question-builder',
+						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.QUESTIONNAIRE_LIST),
+					},
+					{
 						title: 'settings.evaluation_form.evaluation_forms',
 						link: '/admin/evaluation-form',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LIST),

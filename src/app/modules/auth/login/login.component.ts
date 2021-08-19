@@ -1,20 +1,23 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { AuthService } from '../auth.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ReCaptchaV3Service } from 'ng-recaptcha';
+import { Subscription } from 'rxjs';
 
 @Component({
 	selector: 'hyr-login',
 	templateUrl: './login.component.html',
 	styleUrls: ['./login.component.scss'],
 })
-export class LoginComponent implements OnInit {
+export class LoginComponent implements OnInit, OnDestroy {
 	isLoading = false;
 	errorMsg = '';
 	returnUrl = '';
+	recaptchaTokenSubscription!: Subscription;
 
 	constructor(
 		private authService: AuthService,
@@ -23,6 +26,7 @@ export class LoginComponent implements OnInit {
 		private toastService: ToastService,
 		private translateService: TranslateService,
 		private currentUserService: CurrentUserService,
+		private recaptchaV3Service: ReCaptchaV3Service,
 	) {}
 
 	ngOnInit(): void {
@@ -48,7 +52,6 @@ export class LoginComponent implements OnInit {
 	submitLogin = (loginData: any) => {
 		this.isLoading = true;
 		this.errorMsg = '';
-
 		this.authService.login(loginData).subscribe(
 			() => {
 				this.isLoading = false;
@@ -73,4 +76,20 @@ export class LoginComponent implements OnInit {
 			},
 		);
 	};
+
+	loginFormSubmitted = (loginData: any) => {
+		if (this.recaptchaTokenSubscription) {
+			this.recaptchaTokenSubscription.unsubscribe();
+		}
+		this.recaptchaTokenSubscription = this.recaptchaV3Service.execute('login').subscribe(token => {
+			loginData.token = token;
+			this.submitLogin(loginData);
+		});
+	};
+
+	ngOnDestroy(): void {
+		if (this.recaptchaTokenSubscription) {
+			this.recaptchaTokenSubscription.unsubscribe();
+		}
+	}
 }

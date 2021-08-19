@@ -25,6 +25,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 export class ListComponent implements OnInit {
 	@Input() apiPathsObject: ApiPaths = {
 		create: '',
+		get: '',
 		delete: '',
 		list: '',
 		update: '',

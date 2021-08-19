@@ -1,229 +1,584 @@
 <div class="home samsung" *ngIf="samsung">
-	<div class="home-header light-shadow d-sm-flex align-items-center">
-		<div class="home-logo d-flex align-items-center justify-content-center justify-content-md-start">
-			<img src="assets/images/home-page/samsung/samsung-logo.png" alt="" />
-		</div>
-		<div class="home-menu">
-			<ul class="d-flex justify-content-center justify-content-md-end align-items-center">
-				<li>
-					<a [routerLink]="['/auth']" class="text-capitalize text-decoration-none text-white">{{
-						'login.login' | translate
-					}}</a>
-					<span class="text-white opacity-2">|</span>
-				</li>
-				<li>
-					<a [routerLink]="['/auth/jobseeker/signup']" class="text-decoration-none text-white">{{
-						'login.sign_up' | translate
-					}}</a>
-				</li>
-			</ul>
-		</div>
-	</div>
-	<div class="home-banner">
-		<div class="container">
-			<div class="row sm-reverse">
-				<div class="col-md-6 flex-column text-center text-md-left">
-					<h3 class="fs-24">{{ 'home_page.create_the_future_you_want' | translate }}</h3>
-					<h1 class="font-weight-bold fs-65">{{ 'home_page.do_what_you_love' | translate }}</h1>
-					<p>
-						{{ 'home_page.home_page_message_1' | translate }}
-					</p>
-					<hyr-button
-						type="button"
-						classes="btn-primary px-3"
-						label="home_page.explore_jobs"
-						(clicked)="redirectToAllJobs()"
-					></hyr-button>
+	<section class="bg-samsung">
+		<div class="sm-menu">
+			<nav class="main-nav" id="main-nav">
+				<div class="header-side-menu d-flex justify-content-between align-items-center">
+					<div class="font-weight-bold text-dark fs-20 pl-3">Menus</div>
+					<a href="#" class="close-menu">
+						<img src="../../../../assets/images/home-page/samsung/close.svg" alt="" />
+					</a>
 				</div>
-				<div class="col-md-6 text-center text-md-left">
-					<img src="assets/images/home-page/samsung/banner-img.png" class="img-fluid" alt="" />
+				<div class="p-3">
+					<a href="https://samsungengineering.com/index" class="text-secondary" target="_blank"
+						>Headquarters</a
+					>
+					<hr />
+					<div class="font-weight-bold text-primary f-20">Projects</div>
+					<a
+						href="https://www.samsungengineering.com/business/majorProject/common/mpList"
+						target="_blank"
+						class="text-secondary"
+						>Completed</a
+					>
+					<a
+						href="https://christineabunda15.wixsite.com/website-27/copy-of-on-going"
+						class="text-secondary"
+						target="_blank"
+						>On - Going</a
+					>
+					<hr />
+					<div class="font-weight-bold text-primary f-20">Business</div>
+					<a
+						href="https://samsungengineering.com/business/services/common/svView"
+						class="text-secondary"
+						target="_blank"
+						>Services</a
+					>
+					<a
+						href="https://www.samsungengineering.com/business/unit/common/buView"
+						class="text-secondary"
+						target="_blank"
+						>Portfolio</a
+					>
+					<hr />
+					<a
+						href="https://samsungengineering.com/mediaCenter/news/common/list"
+						class="text-secondary"
+						target="_blank"
+						>Media Center</a
+					>
+					<a href="https://samsung.prod.hyrdd.io/jobs" class="text-secondary" target="_blank">Careers</a>
+					<hr />
+					<div class="d-flex">
+						<a [routerLink]="['/auth']" class="btn btn-primary w-50 mb-2 font-weight-bold mr-1 text-white">
+							{{ 'login.login' | translate }}
+						</a>
+						<a
+							[routerLink]="['/auth/jobseeker/signup']"
+							class="btn btn-primary-outline w-50 font-weight-bold mb-2"
+						>
+							{{ 'login.sign_up' | translate }}
+						</a>
+					</div>
+					<div class="text-center d-flex justify-content-center btn-language">
+						<hyr-language-selector></hyr-language-selector>
+					</div>
 				</div>
+			</nav>
+
+			<div class="page-wrap">
+				<header class="main-header">
+					<a href="index.html" class="sm-logo"
+						><img src="../../../../assets/images/home-page/samsung/logo.png"
+					/></a>
+					<a href="#main-nav" class="open-menu">☰</a>
+				</header>
 			</div>
 		</div>
-	</div>
-	<div class="home-overview section-padding-top section-padding-bottom">
-		<div class="container">
-			<div class="row">
-				<div class="col-md-12">
-					<div class="home-overview-box">
-						<h2 class="text-white">{{ 'home_page.overview' | translate }}</h2>
-						<h3 class="text-white">
-							{{ 'home_page.overview_message_1' | translate }}
-						</h3>
-						<p class="text-white fs-18">
-							{{ 'home_page.overview_message_2' | translate }}
-						</p>
+
+		<header class="d-none d-md-block">
+			<div class="container-fluid align-items-center logo-menu-action d-md-flex align-items-center home-header">
+				<div id="logo">
+					<img src="../../../../assets/images/home-page/samsung/logo.png" alt="" />
+				</div>
+				<nav class="w-100 mb-2 mb-lg-0">
+					<label for="drop" class="toggle main-menu">Menu</label>
+					<input type="checkbox" id="drop" />
+					<ul class="menu">
+						<li><a href="https://samsungengineering.com/index" target="_blank">Headquarters</a></li>
+						<li>
+							<label for="drop-1" class="toggle"
+								>Projects&nbsp;<i class="zmdi zmdi-chevron-down"></i
+							></label>
+							<a href="#">Projects</a>
+							<input type="checkbox" id="drop-1" />
+							<ul>
+								<li>
+									<a
+										href="https://www.samsungengineering.com/business/majorProject/common/mpList"
+										target="_blank"
+										>Completed</a
+									>
+								</li>
+								<li>
+									<a
+										href="https://christineabunda15.wixsite.com/website-27/copy-of-on-going"
+										target="_blank"
+										>On - Going</a
+									>
+								</li>
+							</ul>
+						</li>
+						<li>
+							<label for="drop-2" class="toggle"
+								>Business&nbsp;<i class="zmdi zmdi-chevron-down"></i
+							></label>
+							<a href="#">Business</a>
+							<input type="checkbox" id="drop-2" />
+							<ul>
+								<li>
+									<a
+										href="https://samsungengineering.com/business/services/common/svView"
+										target="_blank"
+										>Services</a
+									>
+								</li>
+								<li>
+									<a
+										href="https://www.samsungengineering.com/business/unit/common/buView"
+										target="_blank"
+										>Portfolio</a
+									>
+								</li>
+							</ul>
+						</li>
+						<li>
+							<a href="https://samsungengineering.com/mediaCenter/news/common/list" target="_blank"
+								>Media Center</a
+							>
+						</li>
+						<li><a href="https://samsung.prod.hyrdd.io/jobs" target="_blank">Careers</a></li>
+					</ul>
+				</nav>
+				<div class="register-login d-flex align-items-center justify-content-md-end flex-wrap flex-md-nowrap">
+					<ul class="d-flex justify-content-center justify-content-md-end align-items-center">
+						<li>
+							<a [routerLink]="['/auth']" class="btn btn-primary">{{ 'login.login' | translate }}</a>
+						</li>
+						<li>
+							<a [routerLink]="['/auth/jobseeker/signup']" class="btn btn-primary-outline">{{
+								'login.sign_up' | translate
+							}}</a>
+						</li>
+					</ul>
+					<hyr-language-selector></hyr-language-selector>
+				</div>
+			</div>
+		</header>
+
+		<section class="home-banner-sams position-relative">
+			<div class="container">
+				<div class="row sm-reverse">
+					<div class="col-md-12 flex-column text-center text-md-left">
+						<h1>UNLEASH YOUR <br />REAL POTENTIAL.</h1>
+						<a href="https://samsung.prod.hyrdd.io/jobs" class="btn btn-dark btn-lg"> Explore Jobs </a>
 					</div>
 				</div>
 			</div>
-		</div>
-	</div>
-	<div class="section-padding-bottom">
-		<div class="container">
-			<div class="row">
-				<div class="col-md-12 text-center">
-					<h2 class="fs-42 mb-4 font-weight-bold">{{ 'home_page.job_openings' | translate }}</h2>
-				</div>
-				<div class="col-md-12 col-lg-6 mb-3" *ngFor="let jobPost of jobPosts.docs">
-					<hyr-job-post-small-card [jobPost]="jobPost"></hyr-job-post-small-card>
-				</div>
-				<div class="col-md-12 text-center mt-5">
-					<hyr-button
-						type="button"
-						classes="btn-link"
-						label="home_page.view_all"
-						(clicked)="redirectToAllJobs()"
-					></hyr-button>
-				</div>
+			<div class="social-media-stick d-flex flex-md-column position-fixed">
+				<a href="https://www.facebook.com/samsungengineering" target="_blank"
+					><img src="../../../../assets/images/home-page/samsung/facebook.svg" alt=""
+				/></a>
+				<a href="#"><img src="../../../../assets/images/home-page/samsung/twitter.svg" alt="" /></a>
+				<a href="#"><img src="../../../../assets/images/home-page/samsung/instagram.svg" alt="" /></a>
 			</div>
-		</div>
-	</div>
-	<div class="home-key-numbers section-padding-top section-padding-bottom">
-		<div class="container">
-			<div class="col-md-12 text-center">
-				<h2 class="fs-42 mb-4 font-weight-bold">{{ 'home_page.key_numbers' | translate }}</h2>
-			</div>
-			<div class="col-md-12 d-md-flex">
-				<div
-					class="box-key-number d-flex mr-4 flex-column justify-content-center align-items-center cursor-pointer"
-					[routerLink]="['/jobs']"
+		</section>
+
+		<section class="video-bio position-relative">
+			<header class="video-header">
+				<video
+					autoplay
+					muted
+					loop
+					playsinline
+					poster="../../../../assets/images/home-page/samsung/video-cover.png"
 				>
-					<h2>1970</h2>
-					<span>{{ 'home_page.founded' | translate }}</span>
-				</div>
-				<div
-					class="box-key-number d-flex mr-4 flex-column justify-content-center align-items-center cursor-pointer"
-					[routerLink]="['/jobs']"
-				>
-					<h2>5,602</h2>
-					<span>{{ 'home_page.workforce' | translate }}</span>
-				</div>
-				<div
-					class="box-key-number d-flex mr-4 flex-column justify-content-center align-items-center cursor-pointer"
-					[routerLink]="['/jobs']"
-				>
-					<h2>40</h2>
-					<span>{{ 'home_page.countries' | translate }}</span>
-				</div>
-				<div
-					class="box-key-number d-flex mr-4 flex-column justify-content-center align-items-center cursor-pointer"
-					[routerLink]="['/jobs']"
-				>
-					<div class="d-flex align-items-center">
-						<h2>6.2</h2>
-						<div class="text-primary">
-							<div class="line-h-8 font-weight-bold">{{ 'home_page.billion' | translate }}</div>
-							<div class="line-h-8 font-weight-bold">{{ 'home_page.usd' | translate }}</div>
+					<source
+						src="https://careers.samsungengineering-mena.com/api/files?fileKey=407414_file.mp4"
+						type="video/mp4"
+					/>
+				</video>
+			</header>
+			<div class="bio-conent section-padding-top section-padding-bottom">
+				<div class="container">
+					<div class="row">
+						<div class="col-md-7">
+							<div class="dark-box">
+								<h2 class="mb-5">
+									WE’RE ON A MISSION TO BE THE GLOBAL TOP ENGINEERING BASED PROJECT MANAGEMENT COMPANY
+								</h2>
+								<p class="text-white">
+									we’re on a mission to be the global top engineering based project management company
+									by pairing with disruptive innovation, digital transformation, excellent engineering
+									and proven extensive project management, samsung engineering is able to delivery
+									superior values to clients.
+								</p>
+								<p class="text-white">
+									We sincerely believe that Great People make Great Organizations.
+								</p>
+								<p class="text-white">
+									We will devote our human capital and technology to create superior products and
+									services, thereby contributing to a better global society.
+								</p>
+							</div>
+							<div class="clearfix"></div>
 						</div>
 					</div>
-					<span>{{ 'home_page.revenues' | translate }}</span>
 				</div>
-				<div
-					class="box-key-number d-flex flex-column justify-content-center align-items-center cursor-pointer"
-					[routerLink]="['/jobs']"
-				>
-					<div class="d-flex align-items-center">
-						<h2>15.1</h2>
-						<div class="text-primary">
-							<div class="line-h-8 font-weight-bold">{{ 'home_page.billion' | translate }}</div>
-							<div class="line-h-8 font-weight-bold">{{ 'home_page.usd' | translate }}</div>
+			</div>
+		</section>
+
+		<section class="testimonial section-padding-top section-padding-bottom">
+			<div class="container">
+				<div class="row flex-lg-row-reverse">
+					<div class="col-md-6 p-0 img-testimonial">
+						<img src="../../../../assets/images/home-page/samsung/testimonails/kevin-lee.jpg" alt="" />
+					</div>
+					<div class="col-md-6 bg-white p-0 text-center d-flex align-items-center">
+						<div class="p-5 testimonial-content">
+							<h2>KEVIN LEE</h2>
+							<span>Vice - President/ Managing Director <br />UAE Office</span>
+							<p class="font-italic fs-16">
+								‘’I have joined Samsung Engineering in 1995 as a Project Engineer. In 26 years with
+								Samsung Engineering, I was involved in many overseas project management activities and
+								also had a chance to work for overseas marketing and risk management strategies for
+								several years.
+							</p>
+							<p class="font-italic fs-16">
+								Let’s further deep dive into projects execution to enable us to lead projects for
+								success. With my team and 20+ years of extensive project experience, we will certainly
+								be a strong asset to achieve success.’’
+							</p>
 						</div>
 					</div>
-					<span>{{ 'home_page.order_backlog' | translate }}</span>
+				</div>
+				<div class="row">
+					<ngb-carousel activeId="active-slide">
+						<ng-template ngbSlide>
+							<div class="row" id="active-slide">
+								<div class="col-md-6 p-0">
+									<img
+										src="../../../../assets/images/home-page/samsung/testimonails/mazin.jpg"
+										class="w-100 h-100"
+										alt=""
+									/>
+								</div>
+								<div class="col-md-6 bg-white p-0 text-center d-flex align-items-center">
+									<div class="p-5 testimonial-content">
+										<h2>MAZIN ALTAYEB</h2>
+										<span>Sr. Project Engineer</span>
+										<p class="font-italic fs-16">
+											''Engineering, Innovation, Agility, Diversity, Accountability,
+											Inquisitiveness, Passion, Team Work, Prosperity and Impossible is nothing,
+											this is my world in Samsung Engineering.'' asset to achieve success.’’
+										</p>
+									</div>
+								</div>
+							</div>
+						</ng-template>
+						<ng-template ngbSlide>
+							<div class="row">
+								<div class="col-md-6 p-0">
+									<img
+										src="../../../../assets/images/home-page/samsung/testimonails/neeraj.png"
+										class="w-100 h-100"
+										alt=""
+									/>
+								</div>
+								<div class="col-md-6 bg-white p-0 text-center d-flex align-items-center">
+									<div class="p-5 testimonial-content">
+										<h2>NEERAJ KUMAR</h2>
+										<span>Sr. Contract Engineer</span>
+										<p class="font-italic fs-16">
+											''As Contract/Subcontract engineer have been given all liberty to take right
+											path and decide what the best in the interest of Company is all the times.
+											It has been 14 years in continuity with this organization and it proves what
+											an Employee expects from any organization to whom one works for. I have been
+											given all opportunities to sharpen my skill with in house learning module
+											and workshops time to time. Though past year was tough due to outbreak of
+											COVID-19 and still continue but Company has always facilitates its employees
+											to be stress free to deliver one best by all means feasible and always stand
+											by with employee in difficult time.”
+										</p>
+									</div>
+								</div>
+							</div>
+						</ng-template>
+						<ng-template ngbSlide class="slider">
+							<div class="row">
+								<div class="col-md-6 p-0">
+									<img
+										src="../../../../assets/images/home-page/samsung/testimonails/duane.png"
+										class="w-100 h-100"
+										alt=""
+									/>
+								</div>
+								<div class="col-md-6 bg-white p-0 text-center d-flex align-items-center">
+									<div class="p-5 testimonial-content">
+										<h2>DUANE ALT M. ESTOPIN</h2>
+										<span>Instrument Supervisor</span>
+										<p class="font-italic fs-16">
+											The Vision and Mission of Samsung Engineering upholds us to overcome any
+											professional challenge and with the support from Management. Even Covid-19
+											scare did not hinder us in completing our project, making our job less of a
+											workplace but more of a home.
+										</p>
+									</div>
+								</div>
+							</div>
+						</ng-template>
+						<ng-template ngbSlide>
+							<div class="row">
+								<div class="col-md-6 p-0">
+									<img
+										src="../../../../assets/images/home-page/samsung/testimonails/arun.png"
+										class="w-100 h-100"
+										alt=""
+									/>
+								</div>
+								<div class="col-md-6 bg-white p-0 text-center d-flex align-items-center">
+									<div class="p-5 testimonial-content">
+										<h2>ARUN RAJ KUMAR</h2>
+										<span>QA ENGINEER</span>
+										<p class="font-italic fs-16">
+											"Its all about starting your journey, once you buckle up with Samsung the
+											prospective awaits you will be amelioration of individual and professional
+											growth. I started of in Quality Inspection group and two Mega projects down
+											the line, I am assigned as Quality Assurance Engineer. Being one among the
+											top EPC company, career in Samsung will prep you to face multitude of
+											industry challenges that will fuel your innovations and expand your
+											professional portfolio to be up to date with the industry developments.
+											Presently I am pursuing my aim to get accredited by International Welding
+											institute as Welding Engineer, the experience which I continue to gain from
+											Samsung is key to successfully achieving my future goals"
+										</p>
+									</div>
+								</div>
+							</div>
+						</ng-template>
+						<ng-template ngbSlide>
+							<div class="row">
+								<div class="col-md-6 p-0">
+									<img
+										src="../../../../assets/images/home-page/samsung/testimonails/shoaib.png"
+										class="w-100 h-100"
+										alt=""
+									/>
+								</div>
+								<div class="col-md-6 bg-white p-0 text-center d-flex align-items-center">
+									<div class="p-5 testimonial-content">
+										<h2>SHOAIB ANWAR</h2>
+										<span>Senior Scheduler</span>
+										<p class="font-italic fs-16">
+											"I started my journey with Samsung Engineering back in 2014. Behind my
+											successful journey is the work environment, the professionalism, and the
+											teamwork that exists at Samsung Engineering. Samsung Engineering has
+											supported me along my journey, giving me the support, encouragement, and
+											camaraderie I needed to pursue my goals. The opportunity to get involved
+											with complex projects and work with the support of team and manager makes
+											Samsung Engineering an organization where you can really build a long-term
+											career."
+										</p>
+									</div>
+								</div>
+							</div>
+						</ng-template>
+						<ng-template ngbSlide>
+							<div class="row">
+								<div class="col-md-6 p-0">
+									<img
+										src="../../../../assets/images/home-page/samsung/testimonails/jerome.png"
+										class="w-100 h-100"
+										alt=""
+									/>
+								</div>
+								<div class="col-md-6 bg-white p-0 text-center d-flex align-items-center">
+									<div class="p-5 testimonial-content">
+										<h2>JEROME J. CRESINI</h2>
+										<span>HSE Manager</span>
+										<p class="font-italic fs-16">
+											''I am proud to work and be a part of Samsung Engineering because of the
+											diverse culture and opportunity to become part of a professional and dynamic
+											team composed of competent and project goal -oriented colleagues willing to
+											extend a helping hand for you to grow both personally and professionally.
+											Various challenges offers opportunities to learn new things and motivates
+											me. It is a place that empowers employees and values employee’s
+											development.''
+										</p>
+									</div>
+								</div>
+							</div>
+						</ng-template>
+						<ng-template ngbSlide>
+							<div class="row">
+								<div class="col-md-6 p-0">
+									<img
+										src="../../../../assets/images/home-page/samsung/testimonails/venkata.png"
+										class="w-100 h-100"
+										alt=""
+									/>
+								</div>
+								<div class="col-md-6 bg-white p-0 text-center d-flex align-items-center">
+									<div class="p-5 testimonial-content">
+										<h2>M. VENKATA RAMANAN</h2>
+										<span>Instrumentation Superintendent</span>
+										<p class="font-italic fs-16">
+											''Samsung Engineering gave me an opportunity to work as a Lead Engineer for
+											one of Instrumentation Design project which was the pilot project for the
+											Client. Due to the nature of the project, engineering and Construction team
+											was duly followed till the commissioning stage to achieve the progress. As a
+											result, we achieved Client satisfaction reorganizing our performance. With
+											the same courage I continue to work for the ongoing and forthcoming
+											projects.''
+										</p>
+									</div>
+								</div>
+							</div>
+						</ng-template>
+					</ngb-carousel>
 				</div>
 			</div>
-		</div>
-	</div>
-	<div class="home-footer d-md-flex">
-		<div class="footer-quick-links">
-			<div class="mb-5">
-				<img src="assets/images/home-page/samsung/samsung-logo.png" alt="" />
+		</section>
+
+		<section class="section-padding-bottom">
+			<div class="container">
+				<div class="row">
+					<div class="col-md-4 p-0">
+						<div class="why-sec-box position-relative">
+							<div class="content-section d-flex align-items-center flex-column">
+								<h2 class="text-white">WHY SAMSUNG ENGINEERING?</h2>
+								<a
+									href="http://www.samsungengineering.com/careers/professions/common/view"
+									target="_blank"
+									class="btn btn-dark btn-lg"
+									>Learn More</a
+								>
+							</div>
+							<img src="../../../../assets/images/home-page/samsung/why-engineer.jpg" alt="" />
+						</div>
+					</div>
+					<div class="col-md-4 p-0">
+						<div class="why-sec-box position-relative">
+							<div class="content-section d-flex align-items-center flex-column">
+								<h2 class="text-white">LIFE AT SAMSUNG ENGINEERING</h2>
+								<a
+									href="https://christineabunda15.wixsite.com/website-27/blog"
+									target="_blank"
+									class="btn btn-dark btn-lg"
+									>Learn More</a
+								>
+							</div>
+							<img src="../../../../assets/images/home-page/samsung/life-at-smasung.jpg" alt="" />
+						</div>
+					</div>
+					<div class="col-md-4 p-0">
+						<div class="why-sec-box position-relative">
+							<div class="content-section d-flex align-items-center flex-column">
+								<h2 class="text-white">PERKS AT SAMSUNG ENGINEERING</h2>
+								<a
+									href="https://christineabunda15.wixsite.com/website-27/perks"
+									target="_blank"
+									class="btn btn-dark btn-lg"
+									>Learn More</a
+								>
+							</div>
+							<img src="../../../../assets/images/home-page/samsung/perks-at-samsung.jpg" alt="" />
+						</div>
+					</div>
+				</div>
 			</div>
-			<div class="mb-5">
-				<h3 class="font-weight-bold">{{ 'home_page.quick_links' | translate }}</h3>
-				<ul>
-					<li>
-						<a
-							class="text-decoration-none"
-							target="_blank"
-							href="https://www.samsungengineering.com/aboutUs/company/overview/view"
-							>{{ 'home_page.about_us' | translate }}</a
-						>
-						<a
-							class="text-decoration-none"
-							target="_blank"
-							href="https://www.samsungengineering.com/business/services/common/svView"
-							>{{ 'home_page.business' | translate }}</a
-						>
-						<a
-							class="text-decoration-none"
-							target="_blank"
-							href="https://www.samsungengineering.com/ir/corporate/common/cpView"
-							>{{ 'home_page.investors' | translate }}</a
-						>
-						<a
-							class="text-decoration-none"
-							target="_blank"
-							href="https://www.samsungengineering.com/sustainability/overview/common/suView"
-							>{{ 'home_page.sustainability' | translate }}</a
-						>
-						<a
-							class="text-decoration-none"
-							target="_blank"
-							href="https://www.samsungengineering.com/careers/professions/common/view"
-							>{{ 'home_page.careers' | translate }}</a
-						>
-						<a
-							class="text-decoration-none"
-							target="_blank"
-							href="https://www.samsungengineering.com/mediaCenter/news/common/list"
-							>{{ 'home_page.media_center' | translate }}</a
-						>
-					</li>
-				</ul>
+		</section>
+
+		<section class="leadership section-padding-bottom">
+			<div class="container">
+				<div class="row">
+					<div class="box-black col-md-3 text-center mb-2 mb-md-0">
+						<img
+							src="../../../../assets/images/home-page/samsung/leadership.svg"
+							class="icon-leadership"
+							alt=""
+						/>
+						<h2>LEADERSHIP</h2>
+						<a href="#" class="btn btn-primary btn-white btn-lg mb-5">Discover</a>
+					</div>
+					<div class="box-black col-md-3 text-center mb-2 mb-md-0">
+						<img
+							src="../../../../assets/images/home-page/samsung/awards.svg"
+							class="icon-leadership"
+							alt=""
+						/>
+						<h2>AWARDS</h2>
+						<a href="#" class="btn btn-primary btn-white btn-lg mb-5">Discover</a>
+					</div>
+					<div class="box-black col-md-3 text-center mb-2 mb-md-0">
+						<img
+							src="../../../../assets/images/home-page/samsung/going-projects.svg"
+							class="icon-leadership"
+							alt=""
+						/>
+						<h2>ON - GOING PROJECTS</h2>
+						<a href="#" class="btn btn-primary btn-white btn-lg mb-5">Discover</a>
+					</div>
+					<div class="box-black col-md-3 text-center mb-2 mb-md-0">
+						<img
+							src="../../../../assets/images/home-page/samsung/global-office.svg"
+							class="icon-leadership"
+							alt=""
+						/>
+						<h2>GLOBAL OFFICES</h2>
+						<a href="#" class="btn btn-primary btn-white btn-lg mb-5">Discover</a>
+					</div>
+				</div>
 			</div>
-			<div class="fs-16">{{ 'home_page.copyright' | translate }}</div>
-		</div>
-		<div class="footer-global-office">
-			<h2 class="text-white">{{ 'home_page.global_offices' | translate }}</h2>
-			<img src="assets/images/home-page/samsung/globel-offices.png" class="img-fluid" alt="" />
-			<div class="d-flex align-items-center">
-				<div class="bounding-box font-weight-bold mr-2">{{ 'home_page.headquarters_text_1' | translate }}</div>
-				<div>{{ 'home_page.headquarters_text_2' | translate }}</div>
+		</section>
+
+		<section class="talent-community section-padding-bottom">
+			<div class="container">
+				<div class="row">
+					<div class="col-md-6 p-0">
+						<div class="talent-img">
+							<img src="../../../../assets/images/home-page/samsung/talent.jpg" alt="" />
+						</div>
+					</div>
+					<div class="col-md-6 p-0">
+						<div
+							class="talent-box text-center d-flex flex-column align-items-center justify-content-around"
+						>
+							<h2 class="text-white">TALENT COMMUNITY</h2>
+							<i>Register your profile and get noticed by our Recruitment Experts!</i>
+							<i
+								>By joining our talent community, though you have not officially applied for any
+								particular position, our state-of-the-art AI matching technology will let our
+								Recruitment Experts know that</i
+							>
+							<i
+								>you are interested in joining our team and will suggest your profile to the best
+								suitable available vacancies, increasing your possibilities to get hired.</i
+							>
+							<i
+								>Join our growing Talent Community to keep up to date with our company vacancies and be
+								the first to know about new opportunities.
+							</i>
+							<i>Join our Talent Community!</i>
+							<a href="https://samsung.prod.hyrdd.io/jobs" class="btn btn-primary btn-white btn-lg"
+								>Join us</a
+							>
+						</div>
+					</div>
+				</div>
 			</div>
-			<div class="mt-3 mb-1">{{ 'home_page.address_1' | translate }}</div>
-			<div class="mb-1">{{ 'home_page.address_2' | translate }}</div>
-			<div class="mb-1">
-				<a href="tel:+82-2-2053-3000" class="text-white text-decoration-none">+82-2-2053-3000</a>
-			</div>
-			<div>
-				<ul class="d-flex mt-4">
-					<li>
+		</section>
+
+		<footer class="footer">
+			<div class="container">
+				<div class="row d-flex align-items-center">
+					<div class="col-md-6 text-center text-md-left mb-2 mb-md-0">
 						<a
-							class="text-decoration-none"
+							href="https://christineabunda15.wixsite.com/website-27/report-a-fraud"
+							class="btn btn-orange btn-lg"
 							target="_blank"
-							href="https://www.facebook.com/samsungengineering"
-							class="text-white icomoon-facebook fs-40 mr-2"
-						></a>
-					</li>
-					<li>
-						<a class="text-decoration-none" href="#" class="text-white icomoon-instagram fs-40 mr-2"></a>
-					</li>
-					<li>
-						<a class="text-decoration-none" href="#" class="text-white icomoon-twitter fs-40 mr-2"></a>
-					</li>
-					<li>
-						<a class="text-decoration-none" href="#" class="text-white icomoon-linkedin fs-40 mr-2"></a>
-					</li>
-					<li>
-						<a class="text-decoration-none" href="#" class="text-white icomoon-youtube fs-40"></a>
-					</li>
-				</ul>
+							>Report a fraud</a
+						>
+					</div>
+					<div class="col-md-6 text-center text-md-right">
+						<p class="text-white m-0">Global HR Center Samsung Engineering United Arab Emirates</p>
+					</div>
+				</div>
 			</div>
-		</div>
-	</div>
+		</footer>
+	</section>
 </div>
-<div class="cool-inc" *ngIf="!samsung">
+<div class="cool-inc" *ngIf="coolinc">
 	<div [ngClass]="{ arabic: currentUserService.getCurrentLanguage() === 'ar' }">
 		<!--================ HEADER =================-->
 		<header class="home-header d-flex align-items-center align-items-center">
@@ -256,7 +611,7 @@
 				<div class="row align-items-center">
 					<div class="col-md-6">
 						<div class="banner-content text-center text-md-left">
-							<h1 class="font-weight-bold d-flex">
+							<h1 class="font-weight-bold d-flex mb-5">
 								{{ 'home_page.we_are_looking_for_talent_like_you' | translate }}
 							</h1>
 							<div>
@@ -293,7 +648,7 @@
 						</p>
 						<p class="d-flex">
 							{{
-								'every cool inc experience will be a first in and for saudi arabia - creating a more vibrant lifestyle for residents and visitors, building exciting careers for those with ambition, and sparking investment opportunities for individuals, businesses and brands.'
+								'home_page.every_cool_inc_experience_will_be_a_first_in_and_for_saudi_arabia'
 									| translate
 							}}
 						</p>
@@ -490,7 +845,7 @@
 					<div class="col-md-4 text-center">
 						<div class="d-flex justify-content-center mb-3">
 							<span class="mr-2 text-white opacity-1">{{ 'home_page.follow_us' | translate }}</span>
-							<a href="#" class="mb-3 mb-md-0"
+							<a href="https://www.linkedin.com/company/coolincsa/" target="_blank" class="mb-3 mb-md-0"
 								><img src="assets/images/home-page/cool-inc/icons/linkedin.svg" alt=""
 							/></a>
 						</div>
@@ -499,11 +854,123 @@
 						</div>
 					</div>
 					<div class="col-md-4 text-center text-md-right powerd-by">
-						<a href="#"><img src="assets/images/home-page/cool-inc/powered-by-logo.svg" alt="" /></a>
+						<a href="https://bloovo.com/" target="_blank">
+							<img src="assets/images/home-page/cool-inc/powered-by-logo.svg" alt=""
+						/></a>
 					</div>
 				</div>
 			</div>
 		</footer>
 		<!--================ FOOTER =================-->
+	</div>
+</div>
+<div class="general" *ngIf="general">
+	<div class="top-bar w-100"></div>
+	<div class="home-header light-shadow d-sm-flex align-items-center">
+		<div class="home-logo d-flex align-items-center justify-content-center justify-content-md-start">
+			<hyr-logo></hyr-logo>
+		</div>
+		<div class="home-menu">
+			<ul class="d-flex justify-content-center justify-content-md-end align-items-center">
+				<li>
+					<a [routerLink]="['/auth']" class="btn btn-outline-primary fs-14 w-h-action">{{
+						'login.login' | translate
+					}}</a>
+					<span class="text-white opacity-2">|</span>
+				</li>
+				<li>
+					<a
+						[routerLink]="['/auth/jobseeker/signup']"
+						class="fs-14 btn text-capitalize btn-primary px-3 w-h-action"
+						>{{ 'login.sign_up' | translate }}</a
+					>
+				</li>
+			</ul>
+		</div>
+	</div>
+
+	<section class="master-banner">
+		<div class="container">
+			<div class="row flex-md-row-reverse d-flex">
+				<div class="col-md-6 text-center text-md-right position-relative">
+					<div class="position-absolute hearo-head">
+						<img src="../../../../assets/images/home-page/general/head.png" alt="" />
+					</div>
+					<svg xmlns="http://www.w3.org/2000/svg" width="540" height="465" viewBox="0 0 540 465">
+						<g transform="translate(-1142 -264)">
+							<path
+								class="a"
+								d="M216,0h0A216,216,0,0,1,432,216V465a0,0,0,0,1,0,0H0a0,0,0,0,1,0,0V216A216,216,0,0,1,216,0Z"
+								transform="translate(1182 264)"
+							/>
+							<g transform="translate(-61 157)">
+								<rect class="b" width="12" height="12" rx="6" transform="translate(1652 455)" />
+								<rect class="b" width="12" height="12" rx="6" transform="translate(1652 481)" />
+								<rect class="b" width="12" height="12" rx="6" transform="translate(1652 508)" />
+								<rect class="b" width="12" height="12" rx="6" transform="translate(1652 534)" />
+								<rect class="b" width="12" height="12" rx="6" transform="translate(1678 455)" />
+								<rect class="b" width="12" height="12" rx="6" transform="translate(1678 481)" />
+								<rect class="b" width="12" height="12" rx="6" transform="translate(1678 508)" />
+								<rect class="b" width="12" height="12" rx="6" transform="translate(1678 534)" />
+								<rect class="b" width="12" height="12" rx="6" transform="translate(1705 455)" />
+								<rect class="b" width="12" height="12" rx="6" transform="translate(1705 481)" />
+								<rect class="b" width="12" height="12" rx="6" transform="translate(1705 508)" />
+								<rect class="b" width="12" height="12" rx="6" transform="translate(1705 534)" />
+								<rect class="b" width="12" height="12" rx="6" transform="translate(1731 455)" />
+								<rect class="b" width="12" height="12" rx="6" transform="translate(1731 481)" />
+								<rect class="b" width="12" height="12" rx="6" transform="translate(1731 508)" />
+								<rect class="b" width="12" height="12" rx="6" transform="translate(1731 534)" />
+							</g>
+							<rect class="c" width="40" height="40" rx="20" transform="translate(1182 264)" />
+							<rect class="b" width="80" height="80" rx="40" transform="translate(1142 612)" />
+						</g>
+					</svg>
+				</div>
+				<div class="col-md-6 d-flex align-items-center">
+					<div class="text-center text-md-left">
+						<h3>{{ 'home_page.create_the_future_you_want' | translate }}</h3>
+						<h1 class="font-weight-bold">{{ 'home_page.do_what_you_love' | translate }}</h1>
+						<p>{{ 'home_page.home_page_message_1' | translate }}</p>
+						<hyr-button
+							type="button"
+							classes="btn-primary px-3"
+							label="home_page.explore_jobs"
+							(clicked)="redirectToAllJobs()"
+						></hyr-button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<div class="section-padding-bottom section-padding-top">
+		<div class="container">
+			<div class="row">
+				<div class="col-md-12 text-center">
+					<h2 class="fs-32 mb-4 font-weight-bold">{{ 'home_page.job_openings' | translate }}</h2>
+				</div>
+				<div class="col-md-12 col-lg-6 mb-3" *ngFor="let jobPost of jobPosts.docs">
+					<hyr-job-post-small-card [jobPost]="jobPost"></hyr-job-post-small-card>
+				</div>
+				<div class="col-md-12 text-center mt-5">
+					<hyr-button
+						type="button"
+						classes="btn-link"
+						label="home_page.view_all"
+						(clicked)="redirectToAllJobs()"
+					></hyr-button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="home-footer">
+		<div class="container">
+			<div class="row">
+				<div class="col-md-12 text-center">
+					<div class="fs-16 text-white">{{ 'home_page.copyright' | translate }}</div>
+				</div>
+			</div>
+		</div>
 	</div>
 </div>
