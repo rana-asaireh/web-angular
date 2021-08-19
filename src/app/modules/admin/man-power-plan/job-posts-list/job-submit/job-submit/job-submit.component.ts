@@ -1,7 +1,7 @@
 import { Approver } from '@shared/models/approver.model';
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { OrgStructure, Unit } from '@shared/models/org-structure';
+import { OrgStructure } from '@shared/models/org-structure';
 import { AdminsList } from '@shared/models/admin.model';
 import { ScaleLevel } from '@shared/models/salary-scale';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
@@ -168,59 +168,23 @@ export class JobSubmitComponent implements OnInit {
 					const levelControlName = this.jobPostSubmitService.getLevelControlName('orgStructureLevels', level);
 					const levelSelectedUnitId = formData.orgStructureLevels[levelControlName];
 					if (levelSelectedUnitId) {
-						if (this.jobPostSubmitService.canEditApprovers) {
-							if (
-								formData.orgStructureLevelApprovers &&
-								formData.orgStructureLevelApprovers[levelApproversControlName]?.length &&
-								this.jobPostSubmitService.canEditApprovers
-							) {
-								levelsApprovers.push({
-									unit_id: levelSelectedUnitId,
-									admins: formData.orgStructureLevelApprovers[levelApproversControlName],
-								});
-							}
-							if (
-								formData.orgStructureLevelHiringManagers &&
-								formData.orgStructureLevelHiringManagers[levelHiringManagersControlName]?.length &&
-								this.jobPostSubmitService.canEditHiringManagers
-							) {
-								hiringManagers.push({
-									admins: formData.orgStructureLevelHiringManagers[levelHiringManagersControlName],
-									unit_id: levelSelectedUnitId,
-								});
-							}
-						} else {
-							// if he can not edit hiring managers or approvers, we need to set the default ones or keep the old ones if already saved
-							if (this.id) {
-								levelsApprovers.push({
-									admins: [
-										...(this.formInitialValue?.levelsApproversItem
-											?.find((unit: any) => unit?.unit_id === levelSelectedUnitId)
-											?.admins?.map((admin: any) => admin?._id) || []),
-									],
-									unit_id: levelSelectedUnitId,
-								});
-								hiringManagers.push({
-									unit_id: levelSelectedUnitId,
-									admins: [
-										...(this.formInitialValue?.hiringManagersItem
-											?.find((unit: any) => unit?.unit_id === levelSelectedUnitId)
-											?.admins?.map((admin: any) => admin?._id) || []),
-									],
-								});
-							} else {
-								const unit = (level.units as Array<Unit>).find(u => {
-									return u._id === levelSelectedUnitId;
-								});
-								levelsApprovers.push({
-									unit_id: levelSelectedUnitId,
-									admins: [...(unit?.approvers?.map(approver => approver._id) || [])],
-								});
-								hiringManagers.push({
-									unit_id: levelSelectedUnitId,
-									admins: [...(unit?.hiring_managers?.map(hiringManager => hiringManager._id) || [])],
-								});
-							}
+						if (
+							formData.orgStructureLevelApprovers &&
+							formData.orgStructureLevelApprovers[levelApproversControlName]?.length
+						) {
+							levelsApprovers.push({
+								unit_id: levelSelectedUnitId,
+								admins: formData.orgStructureLevelApprovers[levelApproversControlName],
+							});
+						}
+						if (
+							formData.orgStructureLevelHiringManagers &&
+							formData.orgStructureLevelHiringManagers[levelHiringManagersControlName]?.length
+						) {
+							hiringManagers.push({
+								admins: formData.orgStructureLevelHiringManagers[levelHiringManagersControlName],
+								unit_id: levelSelectedUnitId,
+							});
 						}
 					}
 				});

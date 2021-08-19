@@ -1206,12 +1206,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.orgStructureLevelSchemas = [];
 		}
 
-		// if (this.jobPostSubmitService.canEditApprovers) {
 		this.addLevelApproversFormGroup();
-		// }
-		// if (this.jobPostSubmitService.canEditHiringManagers) {
+
 		this.addLevelHiringManagersFormGroup();
-		// }
+
 		this.orgStructureLevelsObj = {};
 		this.selectedOrgStructure?.levels.forEach(level => {
 			this.orgStructureLevelsObj[level._id] = {};
