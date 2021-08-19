@@ -39,7 +39,7 @@ export class SchemaGeneratorService {
 				type: 'date',
 				validation: {
 					required,
-					max: moreInfo ? moreInfo : generateDateObject(new Date()),
+					max: moreInfo,
 				},
 			});
 		} else if (this.dropdownFields.includes(key)) {
