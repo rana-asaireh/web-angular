@@ -71,6 +71,7 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnInit(): void {
+		this.initializeSchema();
 		this.getCountriesList();
 		this.getEducationQualificationsList();
 		this.fillGradingSystemList();

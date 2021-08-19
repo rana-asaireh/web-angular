@@ -48,6 +48,9 @@ export class WorkExperienceDateFormComponent implements OnInit, AfterViewInit, O
 		this.endDateInputSchema = this.schemaGeneratorService.generateSchema(
 			'end_date',
 			this.completeRegistrationFormService.getFieldValidation('end_date', this.fieldsList).exists || false,
+			this.completeRegistrationFormService.getFieldValidation('start_date', this.fieldsList).exists
+				? generateDateObject(new Date())
+				: {},
 		);
 	}
 

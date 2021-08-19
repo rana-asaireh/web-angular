@@ -21,6 +21,7 @@ import { generateDateObject } from '@shared/utilities/dates';
 import { CompleteRegistrationFormService } from '../../../services/complete-registration-form.service';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { VisaStatus } from '@shared/models/visa-status.model';
 
 @Component({
 	selector: 'hyr-single-profile-field',
@@ -38,8 +39,7 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 	@Input() selectedNationalityId = '';
 	@Input() websiteSettings!: WebsiteSettings;
 	fieldName = '';
-	citizenId = '60d880f837aa3501cc7e6e04';
-	otherId = '60d87a642f27e40188bb7925';
+	visaStatuses: VisaStatus[] = [];
 	inputSchema: InputBase = {
 		value: '',
 		controlType: '',
@@ -80,22 +80,29 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 			}
 
 			// if country = nationality then this is citizen
-			if (this.fieldName === 'visa_status' && this.selectedCountryId !== this.otherId) {
-				if (
-					this.selectedCountryId &&
-					this.selectedNationalityId &&
-					this.selectedCountryId === this.selectedNationalityId
-				) {
-					this.formGroup.controls[this.fieldName].patchValue(this.citizenId);
-					this.formGroup.controls[this.fieldName].disable();
-				} else if (
-					!this.selectedCountryId ||
-					!this.selectedNationalityId ||
-					this.selectedCountryId !== this.selectedNationalityId
-				) {
-					this.formGroup.controls[this.fieldName].patchValue(null);
-					this.formGroup.controls[this.fieldName].enable();
-				}
+			if (this.fieldName === 'visa_status') {
+				this.getVisaStatusesList().then((data: VisaStatus[]) => {
+					const visaStatusId = data.find((visaStatus: VisaStatus) => {
+						return visaStatus.job_seeker === 'Citizen';
+					})?._id;
+
+					if (
+						this.selectedCountryId &&
+						this.selectedNationalityId &&
+						this.selectedCountryId === this.selectedNationalityId &&
+						visaStatusId
+					) {
+						this.formGroup.controls[this.fieldName].patchValue(visaStatusId);
+						this.formGroup.controls[this.fieldName].disable();
+					} else if (
+						!this.selectedCountryId ||
+						!this.selectedNationalityId ||
+						this.selectedCountryId !== this.selectedNationalityId
+					) {
+						this.formGroup.controls[this.fieldName].patchValue(null);
+						this.formGroup.controls[this.fieldName].enable();
+					}
+				});
 			}
 
 			if (changes?.field?.currentValue.name) {
@@ -197,12 +204,15 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 		});
 	}
 
-	getVisaStatusesList(): void {
-		this.visaStatusesService
-			.getVisaStatusesList({}, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
-			.subscribe((data: any) => {
-				this.fillDropDownOptions(data.docs);
-			});
+	getVisaStatusesList(): Promise<any> {
+		return new Promise(resolve => {
+			this.visaStatusesService
+				.getVisaStatusesList({}, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+				.subscribe((data: any) => {
+					this.fillDropDownOptions(data.docs);
+					resolve(data.docs);
+				});
+		});
 	}
 
 	getMaritalStatuses(): void {

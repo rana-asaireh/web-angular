@@ -11,17 +11,16 @@ export class InputBuilderService {
 	formatPayLoad(formGroup: FormGroup): DynamicInput {
 		const formValues = formGroup.value;
 		return {
-			_id: '',
 			placeholder: formValues.inputPlaceHolder ? formValues.inputPlaceHolder : '',
 			label: formValues.inputLabel,
 			type: formValues.inputTypes,
-			with_comment: formValues.withComment || false,
 			validations: {
 				exists: !!formValues.isRequired,
 			},
 			options: formValues.inputValues.map((option: any) => {
 				return {
 					option: option.choice,
+					with_comment: option.withComment || false,
 				};
 			}),
 			dropdown_values_key: formValues.dropdownValues,

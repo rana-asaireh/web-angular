@@ -682,6 +682,7 @@
 		}
 	},
 	"job_seeker": {
+        "insert_languages": "Insert Languages",
 		"cvs": "Upload CV",
 		"education_levels": "Education Levels",
 		"work_experiences": "Work Experience",

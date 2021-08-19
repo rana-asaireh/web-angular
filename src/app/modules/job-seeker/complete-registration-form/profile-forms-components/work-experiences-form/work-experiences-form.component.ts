@@ -53,6 +53,7 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnInit(): void {
+		this.initializeSchema();
 		this.getCountriesList();
 		this.getSectorsList();
 	}

@@ -195,7 +195,7 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 		}
 		if (this.jobByTitle.validation) {
 			this.jobByTitle.validation.required =
-				this.completeRegistrationFormService.getFieldValidation('job_by_title', this.fields).exists || false;
+				this.completeRegistrationFormService.getFieldValidation('job_by_title', this.fields).exists || true;
 		}
 		if (this.functionalArea.validation) {
 			this.functionalArea.validation.required =
