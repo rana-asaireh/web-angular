@@ -24,6 +24,7 @@ export class LandingPageWrapperComponent implements OnInit {
 	samsung = false;
 	coolinc = false;
 	general = false;
+	lastScrollTop = 0;
 
 	constructor(
 		private router: Router,
@@ -40,6 +41,15 @@ export class LandingPageWrapperComponent implements OnInit {
 			location.hostname.includes('staging') ||
 			location.hostname.includes('localhost') ||
 			(!this.samsung && !this.coolinc);
+
+		document.addEventListener('scroll', () => {
+			const st = window.pageYOffset || document.documentElement.scrollTop;
+			if (st > this.lastScrollTop) {
+				document.querySelector('#header')?.classList.add('header-fixed');
+			} else {
+				document.querySelector('#header')?.classList.remove('header-fixed');
+			}
+		});
 	}
 
 	redirectToAllJobs(): void {

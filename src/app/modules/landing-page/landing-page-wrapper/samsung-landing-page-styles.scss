@@ -28,6 +28,7 @@
 	.close-menu {
 		display: none;
 		padding-right: 20px !important;
+
 		img {
 			width: 40px !important;
 		}
@@ -54,14 +55,25 @@
 		margin-left: 20px;
 	}
 
+	.header-fixed {
+		position: fixed;
+		background-color: #fff;
+		z-index: 9;
+		top: 0;
+		box-shadow: 0 3px 30px #00000012;
+	}
+
 	#main-nav:target {
 		width: 80vw;
+
 		@media all and (max-width: 1199px) {
 			width: 30vw;
 		}
+
 		@media all and (max-width: 991px) {
 			width: 50vw;
 		}
+
 		@media all and (max-width: 767px) {
 			width: 80vw;
 		}
@@ -85,6 +97,13 @@
 	#main-nav:target + .page-wrap .main-header {
 		width: 100%;
 		left: 0px;
+	}
+
+	.header-fixed {
+		position: fixed;
+		top: 0px;
+		z-index: 999;
+		background: #ffff;
 	}
 
 	.sm-menu {
@@ -143,6 +162,7 @@
 			font-size: 32px;
 		}
 	}
+
 	.text-secondary {
 		color: #666 !important;
 	}
@@ -173,6 +193,7 @@
 			display: none;
 		}
 	}
+
 	.btn-language {
 		border: 1px solid #e1e1e1;
 	}
@@ -185,7 +206,7 @@
 	}
 
 	.section-padding-top {
-		padding-top: 100px;
+		padding-top: 80px;
 
 		@media (max-width: 767px) {
 			padding-top: 50px;
@@ -193,7 +214,7 @@
 	}
 
 	.section-padding-bottom {
-		padding-bottom: 100px;
+		padding-bottom: 80px;
 
 		@media (max-width: 767px) {
 			padding-bottom: 50px;
@@ -220,33 +241,34 @@
 	}
 
 	.btn-dark {
-		background-color: var(--black);
-		border-color: var(--black);
+		background-color: #000;
+		border-color: #000;
 		color: var(--white) !important;
 	}
 
 	.btn-white {
 		background-color: var(--white);
 		border-color: var(--white);
-		color: var(--black);
+		color: #000;
 
 		&:hover {
 			background-color: var(--white);
 			border-color: var(--white);
-			color: var(--black);
+			color: #000;
 			opacity: 0.8;
 		}
 	}
 
 	.home-header {
-		background-color: var(--white);
-		box-shadow: 0 3px 30px #00000012;
 		height: 100px;
+
 		@media (max-width: 1199px) {
 			display: none !important;
 		}
+
 		.home-menu {
 			width: 450px;
+
 			ul {
 				li {
 					padding-left: 20px;
@@ -276,6 +298,7 @@
 			float: left;
 			font-size: 20px;
 			line-height: 60px;
+
 			img {
 				width: 235px;
 				object-fit: contain;
@@ -299,13 +322,12 @@
 		nav ul li {
 			margin: 0;
 			display: inline-block;
-			background-color: var(--white);
 		}
 
 		nav a {
 			display: block;
 			padding: 14px 10px;
-			color: var(--text) !important;
+			color: #000 !important;
 			font-size: 16px;
 			text-decoration: none;
 		}
@@ -320,6 +342,7 @@
 			box-shadow: 0 3px 20px rgba(0, 0, 0, 0.09);
 			border-radius: 4px;
 			z-index: 9;
+			background-color: #fff;
 		}
 
 		nav ul li:hover > ul {
@@ -365,10 +388,12 @@
 			padding: 200px 0;
 			height: auto;
 		}
+
 		@media (max-width: 991px) {
 			padding: 200px 0;
 			height: auto;
 		}
+
 		@media (max-width: 767px) {
 			padding: 100px 0;
 			height: auto;
@@ -379,15 +404,18 @@
 			margin-top: 220px;
 			font-weight: 400;
 			margin-bottom: 30px;
+			color: #000;
 
 			@media (max-width: 1199px) {
 				font-size: 55px;
 				margin-top: 0;
 			}
+
 			@media (max-width: 991px) {
 				font-size: 45px;
 				margin-top: 0;
 			}
+
 			@media (max-width: 767px) {
 				font-size: 35px;
 				margin-top: 0;
@@ -419,7 +447,7 @@
 				border-radius: 160px;
 				color: var(--white) !important;
 				text-align: center;
-				background-color: var(--black);
+				background-color: #000;
 				margin-bottom: 10px;
 				font-size: 24px;
 				flex: 0 0 auto;
@@ -451,12 +479,15 @@
 		.video-header .viewport-header {
 			width: 100%;
 			height: 100%;
+
 			@media (max-width: 1199px) {
 				height: 80vw;
 			}
+
 			@media (max-width: 991px) {
 				height: 100vh;
 			}
+
 			@media (max-width: 767px) {
 				height: 100vh;
 			}
@@ -480,7 +511,7 @@
 			left: 0;
 
 			.dark-box {
-				background-color: var(--black);
+				background-color: #000;
 				padding: 40px;
 
 				h2 {
@@ -494,6 +525,7 @@
 					@media (max-width: 991px) {
 						font-size: 22px;
 					}
+
 					@media (max-width: 767px) {
 						font-size: 22px;
 					}
@@ -527,9 +559,11 @@
 			width: 100%;
 			height: 590px;
 			object-fit: cover;
+
 			@media (max-width: 991px) {
 				height: 690px;
 			}
+
 			@media (max-width: 767px) {
 				height: 490px;
 			}
@@ -570,7 +604,7 @@
 	}
 
 	.box-black {
-		background-color: var(--black);
+		background-color: #000;
 		padding: 30px;
 
 		.icon-leadership {
@@ -599,7 +633,7 @@
 		}
 
 		.talent-box {
-			background-color: var(--black);
+			background-color: #000;
 			padding: 50px;
 			height: 700px;
 			color: var(--white);
@@ -607,7 +641,7 @@
 	}
 
 	.footer {
-		background-color: var(--black);
+		background-color: #000;
 		padding: 30px 0;
 
 		@media (max-width: 767px) {
@@ -623,6 +657,12 @@
 	.carousel {
 		img {
 			object-fit: cover;
+		}
+	}
+
+	::ng-deep {
+		.carousel-inner {
+			background-color: #fff;
 		}
 	}
 }
