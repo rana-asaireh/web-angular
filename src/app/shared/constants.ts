@@ -341,6 +341,7 @@ export const JOB_POST_ITEM_ACTIONS = {
 	APPROVE_JOB: 'approve_job',
 	REJECT_JOB: 'reject_job',
 	SHARE_TO_AGENCY: 'share_to_agency',
+	COPY_JOB_POST: 'copy_job_post',
 };
 
 export const SEARCH_BAR_FILTER_OPTIONS = [
@@ -446,3 +447,7 @@ export enum DROPDOWN_VALUES {
 	JOB_TYPES = 'jobTypes',
 	DEPARTMENTS = 'departments',
 }
+export const COPY_JOB_POST_TYPES = {
+	NEW_VACANCY: 'new_vacancy',
+	REPLACEMENT: 'replacement',
+};

@@ -140,6 +140,8 @@ export class PublishedPostItemComponent implements OnInit {
 			this.openJobPostSubmit();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.SHARE_TO_AGENCY) {
 			this.shareToAgency();
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST) {
+			this.jobPostListService.copyJobPostAction(this.id);
 		} else {
 			this.openConfirmation(action);
 		}

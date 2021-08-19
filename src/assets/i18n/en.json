@@ -1174,6 +1174,11 @@
 		"edit_job": "Edit Job",
 		"country_of_residence": "Country Of Residence",
 		"jobs": "Jobs",
+    "copy_job": "Copy job post",
+    "new_vacancy": "New vacancy",
+    "replacement": "Replacement",
+    "applicants_names": "Applicants names",
+    "copy_job_success": "job post copied successfully",
 		"is_visible_on_job_seeker_side": "Is visible on job seeker side"
 	},
 	"talent_acquisition": {
