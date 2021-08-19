@@ -20,6 +20,8 @@ import { VisaStatusesService } from '../../../../../admin/dropdown-values/visa-s
 import { generateDateObject } from '@shared/utilities/dates';
 import { CompleteRegistrationFormService } from '../../../services/complete-registration-form.service';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { VisaStatus } from '@shared/models/visa-status.model';
 
 @Component({
 	selector: 'hyr-single-profile-field',
@@ -32,8 +34,12 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 	@Input() sectionFormData: any;
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Output() countryChanged = new EventEmitter<any>();
+	@Output() nationalityChanged = new EventEmitter<any>();
 	@Input() selectedCountryId = '';
+	@Input() selectedNationalityId = '';
+	@Input() websiteSettings!: WebsiteSettings;
 	fieldName = '';
+	visaStatuses: VisaStatus[] = [];
 	inputSchema: InputBase = {
 		value: '',
 		controlType: '',
@@ -73,9 +79,40 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 				}
 			}
 
+			// if country = nationality then this is citizen
+			if (this.fieldName === 'visa_status') {
+				this.getVisaStatusesList().then((data: VisaStatus[]) => {
+					const visaStatusId = data.find((visaStatus: VisaStatus) => {
+						return visaStatus.job_seeker === 'Citizen';
+					})?._id;
+
+					if (
+						this.selectedCountryId &&
+						this.selectedNationalityId &&
+						this.selectedCountryId === this.selectedNationalityId &&
+						visaStatusId
+					) {
+						this.formGroup.controls[this.fieldName].patchValue(visaStatusId);
+						this.formGroup.controls[this.fieldName].disable();
+					} else if (
+						!this.selectedCountryId ||
+						!this.selectedNationalityId ||
+						this.selectedCountryId !== this.selectedNationalityId
+					) {
+						this.formGroup.controls[this.fieldName].patchValue(null);
+						this.formGroup.controls[this.fieldName].enable();
+					}
+				});
+			}
+
 			if (changes?.field?.currentValue.name) {
 				this.fieldName = changes.field.currentValue.name;
-				this.inputSchema = this.singleRegistrationFieldService.generateInputFieldSchema(this.fieldName);
+				// TODO: make sure website settings is defined
+				this.inputSchema = this.singleRegistrationFieldService.generateInputFieldSchema(
+					this.fieldName,
+					this.field.validations,
+					this.websiteSettings,
+				);
 				this.formGroup.addControl(this.fieldName, this.inputsGenerator.generateFormControl(this.inputSchema));
 
 				// filling dropdowns dynamically
@@ -91,6 +128,11 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 					this.getVisaStatusesList();
 				} else if (changes.field.currentValue.name === 'email') {
 					this.inputSchema.config = { isReadOnly: true };
+				} else if (
+					changes.field.currentValue.name === 'current_city_of_residence' &&
+					this.websiteSettings?.default_values?.jobseeker_country_of_residence
+				) {
+					this.countryChanged.emit(this.websiteSettings.default_values.jobseeker_country_of_residence._id);
 				}
 			}
 
@@ -162,12 +204,15 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 		});
 	}
 
-	getVisaStatusesList(): void {
-		this.visaStatusesService
-			.getVisaStatusesList({}, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
-			.subscribe((data: any) => {
-				this.fillDropDownOptions(data.docs);
-			});
+	getVisaStatusesList(): Promise<any> {
+		return new Promise(resolve => {
+			this.visaStatusesService
+				.getVisaStatusesList({}, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+				.subscribe((data: any) => {
+					this.fillDropDownOptions(data.docs);
+					resolve(data.docs);
+				});
+		});
 	}
 
 	getMaritalStatuses(): void {
@@ -190,6 +235,8 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 	dropDownChanged(event: any): void {
 		if (event.input.key === 'current_country_of_residence') {
 			this.countryChanged.emit(event.id);
+		} else if (event.input.key === 'nationality') {
+			this.nationalityChanged.emit(event.id);
 		}
 	}
 

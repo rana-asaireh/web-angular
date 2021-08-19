@@ -11,6 +11,8 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { Certificate } from '@shared/models/certificate.model';
+import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CountriesAndCitiesService } from 'src/app/modules/admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { GendersService } from 'src/app/modules/admin/dropdown-values/genders/genders.service';
 import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.service';
@@ -29,6 +31,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 	@Input() isAgency = true;
 	@Input() formValue: any;
 	@Input() certificates: Certificate[] = [];
+	@Input() websiteSettings!: WebsiteSettings;
 	schemas: InputBase<string>[] = [
 		new TextBox({
 			key: 'first_name',
@@ -227,6 +230,48 @@ export class UploadCvSubmitFormComponent implements OnInit {
 		this.loadGenders(1);
 	}
 
+	setDefaultValues(websiteSettings: WebsiteSettings): void {
+		if (websiteSettings.default_values) {
+			Promise.resolve().then(() => {
+				this.form.patchValue({
+					nationality: websiteSettings.default_values?.jobseeker_nationality?._id,
+					current_country_of_residence: websiteSettings.default_values?.jobseeker_country_of_residence?._id,
+				});
+			});
+			if (websiteSettings.default_values.jobseeker_country_of_residence) {
+				this.selectedCountry = websiteSettings.default_values.jobseeker_country_of_residence._id;
+				this.loadCountryCities(1);
+			}
+			this.setupDefaultFieldsCurrentOptions(websiteSettings);
+		}
+	}
+
+	setupDefaultFieldsCurrentOptions(websiteSettings: WebsiteSettings): void {
+		// nationality
+		const nationalityInput = this.schemas.find(schema => schema.key === 'nationality');
+		if (websiteSettings.default_values?.jobseeker_nationality && nationalityInput) {
+			this.setupFieldCurrentOption(nationalityInput, websiteSettings.default_values.jobseeker_nationality);
+		}
+		// country of residence
+		const countryOfResidenceInput = this.schemas.find(schema => schema.key === 'current_country_of_residence');
+		if (websiteSettings.default_values?.jobseeker_country_of_residence && countryOfResidenceInput) {
+			this.setupFieldCurrentOption(
+				countryOfResidenceInput,
+				websiteSettings.default_values.jobseeker_country_of_residence,
+			);
+		}
+	}
+
+	setupFieldCurrentOption(input: InputBase<string>, valueFromSettings: DropdownListItem): void {
+		if (!input.options?.some(option => option.key === valueFromSettings._id)) {
+			input.options?.push({
+				id: -1,
+				key: valueFromSettings._id,
+				value: valueFromSettings.job_seeker,
+			});
+		}
+	}
+
 	initializeForm(): void {
 		this.schemas.forEach(schema => {
 			this.form.addControl(schema.key, this.inputGeneratorService.generateFormControl(schema));
@@ -243,6 +288,9 @@ export class UploadCvSubmitFormComponent implements OnInit {
 		});
 		if (this.formValue) {
 			this.form.patchValue(this.formValue);
+		}
+		if (this.websiteSettings) {
+			this.setDefaultValues(this.websiteSettings);
 		}
 	}
 

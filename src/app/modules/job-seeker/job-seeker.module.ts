@@ -112,7 +112,7 @@ const components = [
 	TagsContentComponent,
 	WorkExperienceDateFormComponent,
 	EmptyProfileSectionComponent,
-    UploadCvFormComponent
+	UploadCvFormComponent,
 ];
 @NgModule({
 	declarations: [components],

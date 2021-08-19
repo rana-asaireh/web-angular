@@ -10,7 +10,7 @@
 		</hyr-wizard-number>
 	</div>
 
-	<form (ngSubmit)="onSubmit()" [formGroup]="formGroup">
+	<form (ngSubmit)="onSubmit()" [formGroup]="formGroup" *ngIf="websiteSettings">
 		<ng-container *ngFor="let section of stepSections; index as i">
 			<div
 				class="my-4 p-4 bg-white light-shadow primary-radius"
@@ -38,6 +38,7 @@
 							[fields]="section.fields"
 							[formGroup]="formGroup"
 							[sectionFormData]="sectionFormData && sectionFormData[section.label]"
+							[websiteSettings]="websiteSettings"
 						>
 						</hyr-personal-information-form>
 					</div>
@@ -48,6 +49,7 @@
 							[formGroup]="formGroup"
 							[fields]="section.fields"
 							[sectionFormData]="sectionFormData && sectionFormData[section.label]"
+							[websiteSettings]="websiteSettings"
 						></hyr-work-experiences-form>
 					</div>
 
@@ -55,6 +57,7 @@
 						[formGroup]="formGroup"
 						[fields]="section.fields"
 						[sectionFormData]="sectionFormData && sectionFormData[section.label]"
+						[websiteSettings]="websiteSettings"
 						*ngSwitchCase="'professional_experience'"
 					></hyr-professional-experience-form>
 
@@ -67,6 +70,7 @@
 
 					<hyr-skills-form
 						[formGroup]="formGroup"
+						[fields]="section.fields"
 						[sectionFormData]="sectionFormData && sectionFormData[section.label]"
 						*ngSwitchCase="'skills'"
 					>
@@ -77,11 +81,13 @@
 						[fields]="section.fields"
 						[selectedHighestEducation]="selectedHighestEducation"
 						[sectionFormData]="sectionFormData && sectionFormData[section.label]"
+						[websiteSettings]="websiteSettings"
 						*ngSwitchCase="'education_information'"
 					></hyr-education-form>
 
 					<hyr-highest-education-form
 						[formGroup]="formGroup"
+						[fields]="section.fields"
 						[sectionFormData]="sectionFormData && sectionFormData[section.label]"
 						(selectedEducationChanged)="updateSelectedHighestEducation($event)"
 						*ngSwitchCase="'highest_education'"
@@ -108,13 +114,13 @@
 		<div class="d-flex flex-row mt-5" *ngIf="numberOfSteps">
 			<hyr-button
 				type="button"
-				classes="btn-sm btn-outline-primary"
+				classes="btn-outline-primary"
 				label="job_seeker.back"
 				(clicked)="back()"
 				*ngIf="activeStep !== 0"
 			></hyr-button>
 			<hyr-button
-				classes="btn btn-primary mx-2"
+				classes="btn-primary mx-2"
 				[label]="activeStep + 1 === numberOfSteps ? 'job_seeker.complete_registration' : 'job_seeker.next'"
 			>
 			</hyr-button>

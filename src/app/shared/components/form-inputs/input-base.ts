@@ -1,4 +1,4 @@
-interface FormInputConfig<T> {
+export interface FormInputConfig<T> {
 	value?: T;
 	key: string;
 	label: string;

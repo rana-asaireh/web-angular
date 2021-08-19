@@ -1,0 +1,308 @@
+import { Component, OnInit } from '@angular/core';
+import { FormGroup } from '@angular/forms';
+import { TranslateService } from '@ngx-translate/core';
+import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
+import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { DROPDOWN_VALUES_SECTION_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { CountriesList } from '@shared/models/countries-and-cities.model';
+import { SectorsList } from '@shared/models/sectors.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { populateDropDownItems } from '@shared/utilities/drop-down-items';
+import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
+import { combineLatest, Observable } from 'rxjs';
+import { CountriesAndCitiesService } from '../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
+import { SectorsService } from '../../admin/dropdown-values/sectors/sectors.service';
+import { TechnicalSettingsService } from '../services/technical-settings.service';
+
+@Component({
+	selector: 'hyr-settings-form',
+	templateUrl: './settings-form.component.html',
+	styleUrls: ['./settings-form.component.scss'],
+})
+export class SettingsFormComponent implements OnInit {
+	formGroup!: FormGroup;
+	jobSeekerCountryOfResidence = new Dropdown({
+		key: 'jobseeker_country_of_residence',
+		value: '',
+		label: 'man_power_plan.country_of_residence',
+		placeholder: 'job_seeker.select',
+		options: [],
+		config: {
+			isSearchable: true,
+			currentOption: {},
+		},
+	});
+	jobSeekerNationality = new Dropdown({
+		key: 'jobseeker_nationality',
+		value: '',
+		label: 'job_seeker.nationality',
+		placeholder: 'job_seeker.select',
+		options: [],
+		config: {
+			isSearchable: true,
+			currentOption: {},
+		},
+	});
+	jobSeekerSector = new Dropdown({
+		key: 'jobseeker_sector',
+		value: '',
+		label: 'job_seeker.sector',
+		placeholder: 'job_seeker.select',
+		options: [],
+		config: {
+			isSearchable: true,
+			currentOption: {},
+		},
+	});
+	jobPostCountryOfResidence = new Dropdown({
+		key: 'job_post_country_of_residence',
+		value: '',
+		label: 'man_power_plan.country_of_residence',
+		placeholder: 'job_seeker.select',
+		options: [],
+		config: {
+			isSearchable: true,
+			currentOption: {},
+		},
+	});
+	jobPostNationality = new Dropdown({
+		key: 'job_post_nationality',
+		value: '',
+		label: 'job_seeker.nationality',
+		placeholder: 'job_seeker.select',
+		options: [],
+		config: {
+			isSearchable: true,
+			currentOption: {},
+		},
+	});
+	jobPostSector = new Dropdown({
+		key: 'job_post_sector',
+		value: '',
+		label: 'job_seeker.sector',
+		placeholder: 'job_seeker.select',
+		options: [],
+		config: {
+			isSearchable: true,
+			currentOption: {},
+		},
+	});
+	addNationalId = new Checkbox({
+		key: 'show_national_id',
+		label: 'technical_settings.add_national_id',
+		value: false,
+		config: {
+			hideTopLabel: true,
+		},
+	});
+
+	constructor(
+		private inputGeneratorService: InputsGeneratorService,
+		private sectorsService: SectorsService,
+		private countriesAndCitiesService: CountriesAndCitiesService,
+		private technicalSettingsService: TechnicalSettingsService,
+		private toastService: ToastService,
+		private translateService: TranslateService,
+		private websiteSettingsService: WebsiteSettingsService,
+	) {}
+
+	ngOnInit(): void {
+		this.initializeForm();
+		this.getWebsiteSettings();
+	}
+
+	initializeForm(): void {
+		this.formGroup = this.inputGeneratorService.generateFormGroup([
+			this.jobSeekerCountryOfResidence,
+			this.jobSeekerNationality,
+			this.jobSeekerSector,
+			this.jobPostCountryOfResidence,
+			this.jobPostNationality,
+			this.jobPostSector,
+			this.addNationalId,
+		]);
+
+		combineLatest([
+			this.loadSectors(DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER),
+			this.loadSectors(DROPDOWN_VALUES_SECTION_TYPES.JOB_POST),
+			this.loadCountries(DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER),
+			this.loadCountries(DROPDOWN_VALUES_SECTION_TYPES.JOB_POST),
+		]).subscribe(([sectorsJobSeeker, sectorsJobPost, countriesJobSeeker, countriesJobPost]) => {
+			this.jobSeekerSector.options = populateDropDownItems(sectorsJobSeeker.docs);
+			this.jobPostSector.options = populateDropDownItems(sectorsJobPost.docs);
+			this.jobSeekerNationality.options = populateDropDownItems(countriesJobSeeker.docs);
+			this.jobSeekerCountryOfResidence.options = populateDropDownItems(countriesJobSeeker.docs);
+			this.jobPostNationality.options = populateDropDownItems(countriesJobPost.docs);
+			this.jobPostCountryOfResidence.options = populateDropDownItems(countriesJobPost.docs);
+		});
+	}
+
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.getWebsiteSettings().subscribe(websiteSettings => {
+			let formValue: any = {};
+			if (websiteSettings.default_values) {
+				formValue = {
+					job_post_country_of_residence: websiteSettings.default_values.job_post_country_of_residence?._id,
+					job_post_nationality: websiteSettings.default_values.job_post_nationality?._id,
+					job_post_sector: websiteSettings.default_values.job_post_sector?._id,
+					jobseeker_country_of_residence: websiteSettings.default_values.jobseeker_country_of_residence?._id,
+					jobseeker_nationality: websiteSettings.default_values.jobseeker_nationality?._id,
+					jobseeker_sector: websiteSettings.default_values.jobseeker_sector?._id,
+				};
+			}
+			formValue.show_national_id = websiteSettings.show_national_id;
+			this.formGroup.patchValue(formValue);
+			this.setupFormInputsOptions(websiteSettings);
+		});
+	}
+
+	loadSectors(type: string, term?: string): Observable<SectorsList> {
+		return this.sectorsService.getSectorsList({ name: term }, type);
+	}
+
+	loadCountries(type: string, term?: string): Observable<CountriesList> {
+		return this.countriesAndCitiesService.getCountriesList({ name: term }, type);
+	}
+
+	dropdownSearched(event: any, input: InputBase): void {
+		let loadData: Observable<any> = new Observable();
+		switch (input.key) {
+			case this.jobSeekerCountryOfResidence.key:
+				loadData = this.loadCountries(DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER, event.data.term);
+				break;
+			case this.jobSeekerNationality.key:
+				loadData = this.loadCountries(DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER, event.data.term);
+				break;
+			case this.jobSeekerSector.key:
+				loadData = this.loadSectors(DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER, event.data.term);
+				break;
+			case this.jobPostCountryOfResidence.key:
+				loadData = this.loadCountries(DROPDOWN_VALUES_SECTION_TYPES.JOB_POST, event.data.term);
+				break;
+			case this.jobPostNationality.key:
+				loadData = this.loadCountries(DROPDOWN_VALUES_SECTION_TYPES.JOB_POST, event.data.term);
+				break;
+			case this.jobPostSector.key:
+				loadData = this.loadSectors(DROPDOWN_VALUES_SECTION_TYPES.JOB_POST, event.data.term);
+				break;
+			default:
+				break;
+		}
+		loadData.subscribe(data => {
+			input.options = populateDropDownItems(data.docs);
+		});
+	}
+
+	formSubmitted(): void {
+		this.formGroup.markAllAsTouched();
+		scrollToFirstInvalidControl();
+		if (this.formGroup.valid) {
+			const body = {
+				default_values: {
+					...(this.formGroup.value.job_post_country_of_residence && {
+						job_post_country_of_residence: this.formGroup.value.job_post_country_of_residence,
+					}),
+					...(this.formGroup.value.job_post_nationality && {
+						job_post_nationality: this.formGroup.value.job_post_nationality,
+					}),
+					...(this.formGroup.value.job_post_sector && {
+						job_post_sector: this.formGroup.value.job_post_sector,
+					}),
+					...(this.formGroup.value.jobseeker_country_of_residence && {
+						jobseeker_country_of_residence: this.formGroup.value.jobseeker_country_of_residence,
+					}),
+					...(this.formGroup.value.jobseeker_nationality && {
+						jobseeker_nationality: this.formGroup.value.jobseeker_nationality,
+					}),
+					...(this.formGroup.value.jobseeker_sector && {
+						jobseeker_sector: this.formGroup.value.jobseeker_sector,
+					}),
+				},
+				show_national_id: this.formGroup.value.show_national_id || false,
+			};
+			this.technicalSettingsService.setDefaultValues(body).subscribe(() => {
+				this.toastService.show(this.translateService.instant('technical_settings.submitted_successfully'), {
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+			});
+		}
+	}
+
+	setupCurrentOption(currentOption: { id: number; key: string; value: string }, input: InputBase<{}>): InputBase<{}> {
+		return {
+			...input,
+			config: {
+				...input.config,
+				currentOption,
+			},
+		};
+	}
+
+	setupFormInputsOptions(websiteSettings: WebsiteSettings): void {
+		if (websiteSettings.default_values?.jobseeker_country_of_residence) {
+			this.jobSeekerCountryOfResidence = this.setupCurrentOption(
+				{
+					id: -1,
+					key: websiteSettings.default_values.jobseeker_country_of_residence._id,
+					value: websiteSettings.default_values.jobseeker_country_of_residence.job_seeker,
+				},
+				this.jobSeekerCountryOfResidence,
+			) as any;
+		}
+		if (websiteSettings.default_values?.job_post_country_of_residence) {
+			this.jobPostCountryOfResidence = this.setupCurrentOption(
+				{
+					id: -1,
+					key: websiteSettings.default_values.job_post_country_of_residence._id,
+					value: websiteSettings.default_values.job_post_country_of_residence.job_post,
+				},
+				this.jobPostCountryOfResidence,
+			) as any;
+		}
+		if (websiteSettings.default_values?.jobseeker_nationality) {
+			this.jobSeekerNationality = this.setupCurrentOption(
+				{
+					id: -1,
+					key: websiteSettings.default_values.jobseeker_nationality._id,
+					value: websiteSettings.default_values.jobseeker_nationality.job_seeker,
+				},
+				this.jobSeekerNationality,
+			) as any;
+		}
+		if (websiteSettings.default_values?.job_post_nationality) {
+			this.jobPostNationality = this.setupCurrentOption(
+				{
+					id: -1,
+					key: websiteSettings.default_values.job_post_nationality._id,
+					value: websiteSettings.default_values.job_post_nationality.job_post,
+				},
+				this.jobPostNationality,
+			) as any;
+		}
+		if (websiteSettings.default_values?.jobseeker_sector) {
+			this.jobSeekerSector = this.setupCurrentOption(
+				{
+					id: -1,
+					key: websiteSettings.default_values.jobseeker_sector._id,
+					value: websiteSettings.default_values.jobseeker_sector.job_seeker,
+				},
+				this.jobSeekerSector,
+			) as any;
+		}
+		if (websiteSettings.default_values?.job_post_sector) {
+			this.jobPostSector = this.setupCurrentOption(
+				{
+					id: -1,
+					key: websiteSettings.default_values.job_post_sector._id,
+					value: websiteSettings.default_values.job_post_sector.job_post,
+				},
+				this.jobPostSector,
+			) as any;
+		}
+	}
+}
