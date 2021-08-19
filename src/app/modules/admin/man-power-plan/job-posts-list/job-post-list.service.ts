@@ -337,12 +337,6 @@ export class JobPostListService {
 		);
 	}
 
-	uploadBulkJobPosts(cvs: any, statusOnImport = ''): Observable<any> {
-		return this.http.patch(apiPaths.admin.jobPosting.uploadBulkJobPosts, cvs, {
-			params: new HttpParams().append('status_on_import', statusOnImport),
-		});
-	}
-
 	copyJobPostAction(id = ''): void {
 		const copyJobPost = this.modalService.open(CopyJobPostModalComponent, { centered: true });
 		copyJobPost.result.then(
@@ -360,5 +354,10 @@ export class JobPostListService {
 
 	copyJobPost(id = '', params = {}): Observable<any> {
 		return this.http.post(apiPaths.admin.jobPosting.copy.replace('{id}', id), params);
+	}
+	uploadBulkJobPosts(posts: any, statusOnImport = ''): Observable<any> {
+		return this.http.patch(apiPaths.admin.jobPosting.uploadBulkJobPosts, posts, {
+			params: new HttpParams().append('status_on_import', statusOnImport),
+		});
 	}
 }
