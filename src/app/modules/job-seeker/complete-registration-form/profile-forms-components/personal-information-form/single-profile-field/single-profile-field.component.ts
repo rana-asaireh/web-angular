@@ -77,35 +77,30 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 				}
 			}
 
-			const othersId = this.visaStatuses.find((visaStatus: VisaStatus) => {
-				return visaStatus.job_seeker === 'Any';
-			})?._id;
-
 			// if country = nationality then this is citizen
-			if (this.fieldName === 'visa_status' && this.selectedCountryId !== othersId) {
-				if (
-					this.selectedCountryId &&
-					this.selectedNationalityId &&
-					this.selectedCountryId === this.selectedNationalityId
-				) {
-					this.getVisaStatusesList();
-
-					const visaStatusId = this.visaStatuses.find((visaStatus: VisaStatus) => {
+			if (this.fieldName === 'visa_status') {
+				this.getVisaStatusesList().then((data: VisaStatus[]) => {
+					const visaStatusId = data.find((visaStatus: VisaStatus) => {
 						return visaStatus.job_seeker === 'Citizen';
 					})?._id;
 
-					if (visaStatusId) {
+					if (
+						this.selectedCountryId &&
+						this.selectedNationalityId &&
+						this.selectedCountryId === this.selectedNationalityId &&
+						visaStatusId
+					) {
 						this.formGroup.controls[this.fieldName].patchValue(visaStatusId);
 						this.formGroup.controls[this.fieldName].disable();
+					} else if (
+						!this.selectedCountryId ||
+						!this.selectedNationalityId ||
+						this.selectedCountryId !== this.selectedNationalityId
+					) {
+						this.formGroup.controls[this.fieldName].patchValue(null);
+						this.formGroup.controls[this.fieldName].enable();
 					}
-				} else if (
-					!this.selectedCountryId ||
-					!this.selectedNationalityId ||
-					this.selectedCountryId !== this.selectedNationalityId
-				) {
-					this.formGroup.controls[this.fieldName].patchValue(null);
-					this.formGroup.controls[this.fieldName].enable();
-				}
+				});
 			}
 
 			if (changes?.field?.currentValue.name) {
@@ -200,13 +195,15 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 		});
 	}
 
-	getVisaStatusesList(): void {
-		this.visaStatusesService
-			.getVisaStatusesList({}, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
-			.subscribe((data: any) => {
-				this.visaStatuses = data.docs;
-				this.fillDropDownOptions(data.docs);
-			});
+	getVisaStatusesList(): Promise<any> {
+		return new Promise(resolve => {
+			this.visaStatusesService
+				.getVisaStatusesList({}, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+				.subscribe((data: any) => {
+					this.fillDropDownOptions(data.docs);
+					resolve(data.docs);
+				});
+		});
 	}
 
 	getMaritalStatuses(): void {
