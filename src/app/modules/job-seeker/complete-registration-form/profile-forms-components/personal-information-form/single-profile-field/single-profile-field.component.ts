@@ -87,9 +87,10 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 					})?._id;
 
 					if (
-						this.selectedCountryId &&
-						this.selectedNationalityId &&
-						this.selectedCountryId === this.selectedNationalityId &&
+						(this.selectedCountryId || this.formGroup.value.current_country_of_residence) &&
+						(this.selectedNationalityId || this.formGroup.value.nationality) &&
+						(this.selectedCountryId === this.selectedNationalityId ||
+							this.formGroup.value.nationality === this.formGroup.value.current_country_of_residence) &&
 						visaStatusId
 					) {
 						this.formGroup.controls[this.fieldName].patchValue(visaStatusId);
