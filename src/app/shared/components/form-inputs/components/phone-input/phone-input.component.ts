@@ -1,3 +1,4 @@
+import { PhoneInputService } from './phone-input.service';
 import { AfterViewInit, Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import { FormGroup, NgForm } from '@angular/forms';
 import { PHONE_INPUT_INITIALS } from '@shared/constants';
@@ -23,7 +24,7 @@ export class PhoneInputComponent implements OnInit, AfterViewInit, OnDestroy {
 	enablePlaceholder = PHONE_INPUT_INITIALS.enablePlaceholder;
 	searchCountryFlag = PHONE_INPUT_INITIALS.searchCountryFlag;
 
-	constructor() {
+	constructor(private phoneInputService: PhoneInputService) {
 		this.input = {
 			value: '',
 			controlType: '',
@@ -38,6 +39,7 @@ export class PhoneInputComponent implements OnInit, AfterViewInit, OnDestroy {
 	}
 	ngOnInit(): void {}
 	ngAfterViewInit(): void {
+		this.lookupCountry();
 		if (this.ngF?.form) {
 			this.ngF.form.valueChanges.subscribe(newValue => {
 				if (
@@ -84,5 +86,11 @@ export class PhoneInputComponent implements OnInit, AfterViewInit, OnDestroy {
 
 	ngOnDestroy(): void {
 		this.tellInputInstance.destroy();
+	}
+
+	lookupCountry(): void {
+		this.phoneInputService.lookupCurrentCountry().subscribe((result: { country: string }) => {
+			this.tellInputInstance.setCountry(result.country);
+		});
 	}
 }
