@@ -29,12 +29,16 @@
 					(dropdownChanged)="jobRequisitionTypeChange($event)"
 				></hyr-form-input>
 			</div>
-			<hyr-button
-				*ngIf="type === 'budgeted_vacancies' && canCreate"
-				classes="btn btn-primary mt-4"
-				label="man_power_plan.add_new_job"
-				(clicked)="addBudgetedVacancies()"
-			></hyr-button>
+			<div class="d-flex align-items-center mr-2 mt-4">
+				<hyr-job-post-import (importedJobs)="loadPosts()"></hyr-job-post-import>
+
+				<hyr-button
+					*ngIf="type === 'budgeted_vacancies' && canCreate"
+					classes="btn btn-primary"
+					label="man_power_plan.add_new_job"
+					(clicked)="addBudgetedVacancies()"
+				></hyr-button>
+			</div>
 		</div>
 		<div class="w-100">
 			<hyr-no-results-found

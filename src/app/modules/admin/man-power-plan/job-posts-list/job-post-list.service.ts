@@ -1,4 +1,4 @@
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
@@ -326,6 +326,21 @@ export class JobPostListService {
 					return data;
 				}),
 			);
+	}
+
+	getBulkJobPostTemplate(): Observable<any> {
+		const headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded; charset=UTF-8');
+		return this.http.get(apiPaths.admin.jobPosting.getBulkJobPostsTemplate, { headers, responseType: 'blob' }).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	uploadBulkJobPosts(cvs: any, statusOnImport = ''): Observable<any> {
+		return this.http.patch(apiPaths.admin.jobPosting.uploadBulkJobPosts, cvs, {
+			params: new HttpParams().append('status_on_import', statusOnImport),
+		});
 	}
 
 	copyJobPostAction(id = ''): void {

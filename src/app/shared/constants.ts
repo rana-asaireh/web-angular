@@ -133,6 +133,7 @@ export const ADMIN_ROLES = {
 	QUESTIONNAIRE_CREATE: 'questionnaire_create',
 	QUESTIONNAIRE_DELETE: 'questionnaire_delete',
 	QUESTIONNAIRE_UPDATE: 'questionnaire_update',
+	JOP_POSTS_BULK_IMPORT: 'import_job_posts',
 };
 
 export function getPaginationInitials(): Pagination {
@@ -450,4 +451,8 @@ export enum DROPDOWN_VALUES {
 export const COPY_JOB_POST_TYPES = {
 	NEW_VACANCY: 'new_vacancy',
 	REPLACEMENT: 'replacement',
+};
+export const BULK_JOB_POST_IMPORT_TYPE = {
+	REQUESTED: 'requested',
+	APPROVED: 'approved',
 };

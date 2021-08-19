@@ -683,7 +683,7 @@
 	},
 	"job_seeker": {
 		"cvs": "Upload CV",
-        "education_levels": "Education Levels",
+		"education_levels": "Education Levels",
 		"work_experiences": "Work Experience",
 		"company": "Company",
 		"first_name": "First Name",
@@ -887,10 +887,11 @@
 		"skills_length_invalid": "you must select 3 to 5 skills",
 		"empty_section": "N/A",
 		"suggested_jobs": "Suggested Jobs",
-        "view_all_jobs":"View All Jobs",
-        "redirect_to_all_jobs_message": "You'll be redirected to the all jobs page, if you leave before saving, your changes will be lost."
+		"view_all_jobs": "View All Jobs",
+		"redirect_to_all_jobs_message": "You'll be redirected to the all jobs page, if you leave before saving, your changes will be lost."
 	},
 	"others": {
+		"import": "Import",
 		"submit": "Submit",
 		"back": "Back",
 		"shared.modals.ok": "ok",
@@ -1174,12 +1175,19 @@
 		"edit_job": "Edit Job",
 		"country_of_residence": "Country Of Residence",
 		"jobs": "Jobs",
-    "copy_job": "Copy job post",
-    "new_vacancy": "New vacancy",
-    "replacement": "Replacement",
-    "applicants_names": "Applicants names",
-    "copy_job_success": "job post copied successfully",
-		"is_visible_on_job_seeker_side": "Is visible on job seeker side"
+		"copy_job": "Copy job post",
+		"new_vacancy": "New vacancy",
+		"replacement": "Replacement",
+		"applicants_names": "Applicants names",
+		"copy_job_success": "job post copied successfully",
+		"import_jobs": "Import Excel file",
+		"import_jobs_modal_title": "Import Job Posts",
+		"download_template": "Download Template",
+		"is_visible_on_job_seeker_side": "Is visible on job seeker side",
+		"requested_on_import": "Requested on import",
+		"approved_on_import": "Approved on import",
+		"none_on_import": "None",
+		"bulk_import_success": "Job Posts has been imported successfully"
 	},
 	"talent_acquisition": {
 		"location": "Location",

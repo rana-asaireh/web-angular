@@ -30,6 +30,8 @@ import { NominatedCandidateItemWrapperComponent } from './job-posts-list/job-sub
 import { HiringManagerEvaluationResultsComponent } from './job-posts-list/shared-applications-list/shared-application-item/hiring-manager-evaluation-results/hiring-manager-evaluation-results.component';
 import { SharedApplicationItemStatusComponent } from './job-posts-list/shared-applications-list/shared-application-item/shared-application-item-status/shared-application-item-status.component';
 import { CopyJobPostModalComponent } from './job-posts-list/job-actions/copy-job-post-modal/copy-job-post-modal.component';
+import { JobPostImportComponent } from './job-posts-list/job-post-import/job-post-import.component';
+import { JobPostImportModalComponent } from './job-posts-list/job-post-import/job-post-import-modal/job-post-import-modal.component';
 
 @NgModule({
 	declarations: [
@@ -58,6 +60,8 @@ import { CopyJobPostModalComponent } from './job-posts-list/job-actions/copy-job
 		HiringManagerEvaluationResultsComponent,
 		SharedApplicationItemStatusComponent,
 		CopyJobPostModalComponent,
+		JobPostImportComponent,
+		JobPostImportModalComponent,
 	],
 	imports: [
 		CommonModule,
