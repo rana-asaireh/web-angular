@@ -682,7 +682,7 @@
 		}
 	},
 	"job_seeker": {
-        "insert_languages": "Insert Languages",
+		"insert_languages": "Insert Languages",
 		"cvs": "Upload CV",
 		"education_levels": "Education Levels",
 		"work_experiences": "Work Experience",
@@ -1176,19 +1176,21 @@
 		"edit_job": "Edit Job",
 		"country_of_residence": "Country Of Residence",
 		"jobs": "Jobs",
-		"copy_job": "Copy job post",
-		"new_vacancy": "New vacancy",
-		"replacement": "Replacement",
-		"applicants_names": "Applicants names",
-		"copy_job_success": "job post copied successfully",
-		"is_visible_on_job_seeker_side": "Is visible on job seeker side",
 		"import_jobs": "Import Bulk Jobs",
 		"import_jobs_modal_title": "Import Job Posts",
 		"download_template": "Download Bulk Jobs Template",
 		"requested_on_import": "Requested on import",
 		"approved_on_import": "Approved on import",
 		"none_on_import": "None",
-		"bulk_import_success": "Job Posts has been imported successfully"
+		"bulk_import_success": "Job Posts has been imported successfully",
+		"copy_job": "Copy Job Post",
+		"copy_job_button": "Copy and Request Job Post",
+		"new_vacancy": "New vacancy",
+		"replacement": "Replacement",
+		"replacements": "Replacements",
+		"applicants_names": "Applicants names",
+		"copy_job_success": "job post copied and requested successfully",
+		"is_visible_on_job_seeker_side": "Is visible on job seeker side"
 	},
 	"talent_acquisition": {
 		"location": "Location",

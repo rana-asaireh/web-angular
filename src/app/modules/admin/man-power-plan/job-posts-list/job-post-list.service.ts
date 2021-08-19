@@ -1,12 +1,11 @@
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
+import { Router } from '@angular/router';
 import { Injectable } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
-import { FIXED_ROLES, JOB_POST_ITEM_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { FIXED_ROLES, JOB_POST_ITEM_ACTIONS } from '@shared/constants';
 import { JobPost, JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { ToastService } from '@shared/services/toast/toast.service';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { CopyJobPostModalComponent } from './job-actions/copy-job-post-modal/copy-job-post-modal.component';
@@ -110,8 +109,7 @@ export class JobPostListService {
 		private http: HttpClient,
 		private currentUserService: CurrentUserService,
 		private modalService: NgbModal,
-		private translate: TranslateService,
-		private toastService: ToastService,
+		private router: Router,
 	) {}
 
 	createWithBasicDetails(data: JobPost): Observable<any> {
@@ -341,19 +339,16 @@ export class JobPostListService {
 		const copyJobPost = this.modalService.open(CopyJobPostModalComponent, { centered: true });
 		copyJobPost.result.then(
 			(data: any) => {
-				this.copyJobPost(id, data).subscribe(() => {
-					this.toastService.show(this.translate.instant('man_power_plan.copy_job_success'), {
-						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					});
-				});
+				this.navigateToCopyJobPost(id, data);
 			},
 			() => {},
 		);
 	}
 
-	copyJobPost(id = '', params = {}): Observable<any> {
-		return this.http.post(apiPaths.admin.jobPosting.copy.replace('{id}', id), params);
+	navigateToCopyJobPost(id = '', params = {}): void {
+		this.router.navigate([`/admin/man-power-plan/edit-vacancy/${id}`], {
+			queryParams: params,
+		});
 	}
 	uploadBulkJobPosts(posts: any, statusOnImport = ''): Observable<any> {
 		return this.http.patch(apiPaths.admin.jobPosting.uploadBulkJobPosts, posts, {
