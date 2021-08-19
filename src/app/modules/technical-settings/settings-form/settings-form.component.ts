@@ -132,12 +132,12 @@ export class SettingsFormComponent implements OnInit {
 			this.loadCountries(DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER),
 			this.loadCountries(DROPDOWN_VALUES_SECTION_TYPES.JOB_POST),
 		]).subscribe(([sectorsJobSeeker, sectorsJobPost, countriesJobSeeker, countriesJobPost]) => {
-			this.jobSeekerSector.options = populateDropDownItems(sectorsJobSeeker.docs);
-			this.jobPostSector.options = populateDropDownItems(sectorsJobPost.docs);
-			this.jobSeekerNationality.options = populateDropDownItems(countriesJobSeeker.docs);
-			this.jobSeekerCountryOfResidence.options = populateDropDownItems(countriesJobSeeker.docs);
-			this.jobPostNationality.options = populateDropDownItems(countriesJobPost.docs);
-			this.jobPostCountryOfResidence.options = populateDropDownItems(countriesJobPost.docs);
+			this.jobSeekerSector.options = populateDropDownItems(sectorsJobSeeker.docs, 'job_seeker');
+			this.jobPostSector.options = populateDropDownItems(sectorsJobPost.docs, 'job_post');
+			this.jobSeekerNationality.options = populateDropDownItems(countriesJobSeeker.docs, 'job_seeker');
+			this.jobSeekerCountryOfResidence.options = populateDropDownItems(countriesJobSeeker.docs, 'job_seeker');
+			this.jobPostNationality.options = populateDropDownItems(countriesJobPost.docs, 'job_post');
+			this.jobPostCountryOfResidence.options = populateDropDownItems(countriesJobPost.docs, 'job_post');
 		});
 	}
 
