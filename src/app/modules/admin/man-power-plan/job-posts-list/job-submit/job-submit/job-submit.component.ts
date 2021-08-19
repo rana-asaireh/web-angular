@@ -76,12 +76,12 @@ export class JobSubmitComponent implements OnInit {
 
 	loadData(): void {
 		combineLatest([
-			this.orgStructureService.getCurrentUserOrgStructures(1000),
+			this.orgStructureService.getCurrentUserOrgStructures(),
 			this.orgStructureUnitsService.getAdmins('active', 1000),
 			// here we need to load salary scale levels
 			this.salaryScaleService.getSalaryScaleLevels(),
-			this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.HIRING_MANAGER, [{ name: 'limit', value: '1000' }]),
-			this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, [{ name: 'limit', value: '1000' }]),
+			this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.HIRING_MANAGER),
+			this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER),
 		]).subscribe(([currentUserOrgStructures, admins, salaryScaleStructure, hiringManagers, recruiters]) => {
 			this.orgStructureList = currentUserOrgStructures;
 			this.admins = admins;
@@ -189,12 +189,20 @@ export class JobSubmitComponent implements OnInit {
 							// if he can not edit hiring managers or approvers, we need to set the default ones or keep the old ones if already saved
 							if (this.id) {
 								levelsApprovers.push({
-									admins: [...this.formInitialValue.levelsApprovers],
+									admins: [
+										...(this.formInitialValue?.levelsApproversItem
+											?.find((unit: any) => unit?.unit_id === levelSelectedUnitId)
+											?.admins?.map((admin: any) => admin?._id) || []),
+									],
 									unit_id: levelSelectedUnitId,
 								});
 								hiringManagers.push({
 									unit_id: levelSelectedUnitId,
-									admins: [...this.formInitialValue.hiringManagers],
+									admins: [
+										...(this.formInitialValue?.hiringManagersItem
+											?.find((unit: any) => unit?.unit_id === levelSelectedUnitId)
+											?.admins?.map((admin: any) => admin?._id) || []),
+									],
 								});
 							} else {
 								const unit = (level.units as Array<Unit>).find(u => {
