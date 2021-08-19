@@ -30,7 +30,7 @@ export class SchemaGeneratorService {
 	phoneFields = ['mobile_number'];
 
 	generateSchema(key: string, required: boolean = true, moreInfo: any = '', fieldLabel = ''): InputBase {
-        fieldLabel = fieldLabel ? fieldLabel : key;
+		fieldLabel = fieldLabel ? fieldLabel : key;
 		if (this.datePickerFields.includes(key)) {
 			return new Datepicker({
 				key,
@@ -101,13 +101,13 @@ export class SchemaGeneratorService {
 				label: 'job_seeker.' + fieldLabel,
 				value: '',
 				type: 'dropdown',
-                validation: {
+				validation: {
 					required,
 				},
 				config: {
 					isTagMenu: true,
 					canClearAll: false,
-                    customTagHint: 'others.press_enter_to_add'
+					customTagHint: 'others.press_enter_to_add',
 				},
 			});
 		} else {

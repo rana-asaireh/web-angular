@@ -1,0 +1,13 @@
+<hyr-form-input
+	*ngIf="inputData && inputData.type != inputBuilderTypes.DROPDOWN_VALUES.key"
+	[input]="inputSchema"
+	[form]="formGroup"
+></hyr-form-input>
+<hyr-dropdown-values-renderer
+	*ngIf="inputData && inputData.type === inputBuilderTypes.DROPDOWN_VALUES.key"
+	[inputSchema]="inputSchema"
+	[form]="formGroup"
+	[dropdownKey]="inputData.dropdown_values_key || null"
+	[dropdownType]="DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER"
+></hyr-dropdown-values-renderer>
+<hyr-form-input [input]="comment" [form]="formGroup" *ngIf="inputData?.with_comment"></hyr-form-input>

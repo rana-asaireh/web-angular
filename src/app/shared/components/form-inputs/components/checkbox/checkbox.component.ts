@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { InputBase } from '../../input-base';
-import { FormGroup } from '@angular/forms';
+import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { apiPaths } from '@shared/api-paths';
 
 @Component({
@@ -14,9 +14,9 @@ export class CheckboxComponent implements OnInit, OnChanges {
 	@Output() inputUpdated = new EventEmitter<any>();
 	@Input() controlName: any;
 	@Input() fGroupName = '';
-
 	imageLoadError = false;
 	apiPaths = apiPaths;
+	selectedCheckboxes: string[] = [];
 
 	constructor() {
 		this.input = {
@@ -32,7 +32,12 @@ export class CheckboxComponent implements OnInit, OnChanges {
 		};
 	}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		// preselect checkboxes for related checkboxes
+		if (this.input.config?.checkedValues) {
+			this.selectedCheckboxes = [...this.input.config?.checkedValues];
+		}
+	}
 
 	ngOnChanges(): void {}
 
@@ -42,5 +47,23 @@ export class CheckboxComponent implements OnInit, OnChanges {
 			input: this.input,
 			control: this.form.controls[this.input.key] ? this.form.controls[this.input.key] : this.form.controls.name,
 		});
+	}
+
+	// in case set of related checkboxes , we need to handle Form Array
+	onCheckboxChange(e: any): void {
+		const checkBoxesArray: FormArray = this.form.get(this.input.key) as FormArray;
+
+		if (e.target.checked) {
+			checkBoxesArray.push(new FormControl(e.target.value));
+		} else {
+			let i = 0;
+			checkBoxesArray.controls.forEach((item: any) => {
+				if (item.value === e.target.value) {
+					checkBoxesArray.removeAt(i);
+					return;
+				}
+				i++;
+			});
+		}
 	}
 }

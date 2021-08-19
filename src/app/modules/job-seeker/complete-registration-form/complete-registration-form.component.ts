@@ -10,6 +10,8 @@ import { LocalStorageService } from '@shared/services/local-storage/local-storag
 import { HighestEducation } from '@shared/models/profile.model';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-complete-registration-form',
@@ -25,6 +27,8 @@ export class CompleteRegistrationFormComponent implements OnInit {
 	sectionFormData: any;
 	selectedHighestEducation!: HighestEducation;
 	fields = [{ first_name: '' }, { last_name: '' }, { birth_date: '' }];
+	websiteSettings!: WebsiteSettings;
+
 	constructor(
 		private completeRegistrationFormService: CompleteRegistrationFormService,
 		private localStorageService: LocalStorageService,
@@ -32,12 +36,14 @@ export class CompleteRegistrationFormComponent implements OnInit {
 		private router: Router,
 		private modalService: NgbModal,
 		private translateService: TranslateService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
 		this.activeStep = this.currentUserService.getCompleteRegistrationStep();
 		// activate next step to already completed one
 		this.getFormValues();
+		this.getWebsiteSettings();
 	}
 
 	getFormValues(): any {
@@ -89,7 +95,7 @@ export class CompleteRegistrationFormComponent implements OnInit {
 			.update(
 				this.completeRegistrationFormService.generatePayload(
 					this.stepSections,
-					this.formGroup,
+					this.formGroup.getRawValue(),
 					this.activeStep,
 				),
 			)
@@ -121,22 +127,27 @@ export class CompleteRegistrationFormComponent implements OnInit {
 		this.selectedHighestEducation = selectedHighestEducation;
 	}
 
-    onViewAllJobsClick(): void {
-        if (this.formGroup?.dirty) {
-            const modal = this.modalService.open(ModalComponent);
-            modal.componentInstance.body = this.translateService.instant('job_seeker.redirect_to_all_jobs_message');
-            modal.result.then(
-                () => {
-                    this.redirectToAllJobsPage();
-                },
-                () => {},
-            );
-        } else {
-            this.redirectToAllJobsPage();
-        }
-    }
+	onViewAllJobsClick(): void {
+		if (this.formGroup?.dirty) {
+			const modal = this.modalService.open(ModalComponent);
+			modal.componentInstance.body = this.translateService.instant('job_seeker.redirect_to_all_jobs_message');
+			modal.result.then(
+				() => {
+					this.redirectToAllJobsPage();
+				},
+				() => {},
+			);
+		} else {
+			this.redirectToAllJobsPage();
+		}
+	}
 
 	redirectToAllJobsPage(): void {
-        this.router.navigate(['/jobs']);
+		this.router.navigate(['/jobs']);
+	}
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.getWebsiteSettings().subscribe(data => {
+			this.websiteSettings = data;
+		});
 	}
 }

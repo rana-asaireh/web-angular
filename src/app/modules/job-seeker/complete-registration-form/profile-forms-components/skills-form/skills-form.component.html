@@ -1,7 +1,12 @@
 <div class="mt-3">
 	<label class="w-100">
 		<span class="text-headings">{{ 'job_seeker.add_3_5_skills' | translate }} </span>
-		<span class="text-danger">*</span>
+		<span
+			class="text-danger fs-13"
+			*ngIf="skill?.validation?.isRequired"
+			[ngbTooltip]="'validation.is_required' | translate"
+			>*</span
+		>
 	</label>
 	<div class="row mx-0">
 		<div

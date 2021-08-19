@@ -6,8 +6,10 @@ import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { JobSeekerJobsService } from '../job-seeker-jobs.service';
 import { apiPaths } from '@shared/api-paths';
 import { JobPostGETModel } from '@shared/models/job-post.model';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { SocialButtonsComponent } from '@shared/components/social-buttons/social-buttons.component';
+import { JobQuestionnaireModalComponent } from '../job-questionnaire-modal/job-questionnaire-modal.component';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-job-details',
@@ -32,6 +34,7 @@ export class JobDetailsComponent implements OnInit {
 	type = '';
 	iconUrl = '';
 	currency = '';
+	inputBuilderModalReference: NgbModalRef | null = null;
 
 	ngOnInit(): void {
 		this.route.paramMap.subscribe((params: ParamMap) => {
@@ -90,16 +93,17 @@ export class JobDetailsComponent implements OnInit {
 				this.router.navigate(['/job-seeker']);
 				return;
 			}
-			this.isLoading = true;
-			this.jobSeekerJobsService.applyForJob(this.jobId).subscribe(
-				() => {
-					this.jobDetails.applied = true;
-					this.isLoading = false;
-				},
-				() => {
-					this.isLoading = false;
-				},
-			);
+			// if questionnaire answer required
+			if (
+				this.jobDetails.questionnaire &&
+				this.jobDetails.questionnaire._id &&
+				!this.jobDetails.questionnaire.deleted
+			) {
+				this.openQuestionModal();
+			} else {
+				this.isLoading = true;
+				this.sendApplyRequest();
+			}
 		} else {
 			const urlTree = this.router.createUrlTree(['/auth'], {
 				queryParams: {
@@ -109,6 +113,34 @@ export class JobDetailsComponent implements OnInit {
 			});
 			this.router.navigateByUrl(urlTree.toString());
 		}
+	}
+
+	openQuestionModal(): void {
+		this.inputBuilderModalReference = this.modalService.open(JobQuestionnaireModalComponent, {
+			size: 'lg',
+			centered: true,
+			backdrop: 'static',
+		});
+
+		this.inputBuilderModalReference.componentInstance.questionnaireId = this.jobDetails.questionnaire._id;
+		this.inputBuilderModalReference.result.then(
+			(questionnaireAnswers: DynamicInput) => {
+				this.sendApplyRequest(questionnaireAnswers);
+			},
+			() => {},
+		);
+	}
+
+	sendApplyRequest(questionnaireAnswers: DynamicInput | null = null): void {
+		this.jobSeekerJobsService.applyForJob(this.jobId, questionnaireAnswers).subscribe(
+			() => {
+				this.jobDetails.applied = true;
+				this.isLoading = false;
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
 	}
 
 	openSocialSharePopup(): void {

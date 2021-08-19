@@ -129,6 +129,10 @@ export const ADMIN_ROLES = {
 	AGENCY_UPDATE: 'agency_update',
 	AGENCY_DELETE: 'agency_delete',
 	AGENCY_LIST: 'agency_list',
+	QUESTIONNAIRE_LIST: 'questionnaire_list',
+	QUESTIONNAIRE_CREATE: 'questionnaire_create',
+	QUESTIONNAIRE_DELETE: 'questionnaire_delete',
+	QUESTIONNAIRE_UPDATE: 'questionnaire_update',
 };
 
 export function getPaginationInitials(): Pagination {
@@ -178,6 +182,7 @@ export const USER_TYPES = {
 	ADMIN: 'Admin',
 	JOB_SEEKER: 'Jobseeker',
 	AGENCY: 'Agency',
+	SYSTEM: 'SystemUser',
 };
 export const GRADES = [4, 5, 7, 100];
 export const TOAST_DEFAULT_DELAY = 5000;
@@ -405,3 +410,39 @@ export const WEBSITE_FAV_ICONS = {
 	SAMSUNG: 'assets/images/home-page/samsung/samsung-logo.ico',
 	COOLINC: 'assets/images/home-page/cool-inc/cool-inc-logo.ico',
 };
+export const INPUT_BUILDER_TYPES = {
+	FREE_TEXT: { key: 'free_text', value: 'Free Text' },
+	MULTIPLE_CHOICES: { key: 'multiple_choices', value: 'Multiple Choices' },
+	SINGLE_CHOICES: { key: 'single_choices', value: 'Single Choices' },
+	DROPDOWN_VALUES: {
+		key: 'dropdown_values',
+		value: 'Dropdown Values',
+	},
+	DROPDOWN_LIST: {
+		key: 'dropdown_list',
+		value: 'Dropdown List',
+	},
+	UPLOAD: {
+		key: 'upload',
+		value: 'Upload',
+	},
+};
+
+export enum DROPDOWN_VALUES {
+	SECTORS = 'sectors',
+	FUNCTIONAL_AREAS = 'functionalAreas',
+	COUNTRIES = 'countries',
+	CITIES = 'cities',
+	UNIVERSITIES = 'universities',
+	EDUCATION_LEVELS = 'educationLevels',
+	STUDY_MAJORS = 'studyMajors',
+	EXPERIENCE_LEVELS = 'experienceLevels',
+	GENDERS = 'genders',
+	MARITAL_STATUSES = 'maritalStatuses',
+	VISA_STATUSES = 'visaStatuses',
+	SKILLS = 'skills',
+	LANGUAGES = 'languages',
+	BENEFITS = 'benefits',
+	JOB_TYPES = 'jobTypes',
+	DEPARTMENTS = 'departments',
+}

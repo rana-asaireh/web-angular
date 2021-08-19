@@ -1,7 +1,7 @@
 import { IN_CHARGE, USER_TYPES } from '@shared/constants';
 import { ChecklistResponse } from '@shared/models/checklist.mode';
 import { ActionCategory, CheckListItem, Stage } from '@shared/models/stages.model';
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { FIXED_ROLES } from '@shared/constants';
 import { ChecklistActionService } from '../checklist-action.service';
@@ -11,10 +11,11 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 	selector: 'hyr-checklist-category',
 	templateUrl: './checklist-category.component.html',
 	styleUrls: ['./checklist-category.component.scss'],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ChecklistCategoryComponent implements OnChanges, OnInit {
 	@Input() category!: ActionCategory;
-	@Input() currentStage!: Stage;
+	@Input() currentStage: Stage | null = null;
 	@Input() applicationId = '';
 	@Input() checklistValues!: ChecklistResponse[];
 	@Input() jobPost: JobPostGETModel | null = null;
@@ -78,5 +79,9 @@ export class ChecklistCategoryComponent implements OnChanges, OnInit {
 			}
 		}
 		return false;
+	}
+
+	trackById(_: number, item: CheckListItem): string {
+		return item._id;
 	}
 }

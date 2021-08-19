@@ -37,6 +37,7 @@ export interface List {
 
 export interface ApiPaths {
 	create: string;
+	get: string;
 	list: string;
 	delete: string;
 	update: string;
