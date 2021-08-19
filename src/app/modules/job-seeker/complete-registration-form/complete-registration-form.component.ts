@@ -1,3 +1,5 @@
+import { TranslateService } from '@ngx-translate/core';
+import { ModalComponent } from '@shared/components/modal/modal.component';
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { CompleteRegistrationFormService } from './services/complete-registration-form.service';
@@ -7,6 +9,7 @@ import { Router } from '@angular/router';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 import { HighestEducation } from '@shared/models/profile.model';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
 	selector: 'hyr-complete-registration-form',
@@ -27,6 +30,8 @@ export class CompleteRegistrationFormComponent implements OnInit {
 		private localStorageService: LocalStorageService,
 		private currentUserService: CurrentUserService,
 		private router: Router,
+		private modalService: NgbModal,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -114,5 +119,24 @@ export class CompleteRegistrationFormComponent implements OnInit {
 
 	updateSelectedHighestEducation(selectedHighestEducation: any): void {
 		this.selectedHighestEducation = selectedHighestEducation;
+	}
+
+    onViewAllJobsClick(): void {
+        if (this.formGroup?.dirty) {
+            const modal = this.modalService.open(ModalComponent);
+            modal.componentInstance.body = this.translateService.instant('job_seeker.redirect_to_all_jobs_message');
+            modal.result.then(
+                () => {
+                    this.redirectToAllJobsPage();
+                },
+                () => {},
+            );
+        } else {
+            this.redirectToAllJobsPage();
+        }
+    }
+
+	redirectToAllJobsPage(): void {
+        this.router.navigate(['/jobs']);
 	}
 }
