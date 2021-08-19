@@ -37,7 +37,7 @@ export class JobTemplatesListComponent implements OnInit {
 	constructor(
 		public modalService: NgbModal,
 		public translateService: TranslateService,
-		public jobTemplateService: JobTemplateService,
+		private jobTemplateService: JobTemplateService,
 		private toastService: ToastService,
 		private router: Router,
 		private currentUserService: CurrentUserService,
@@ -47,22 +47,13 @@ export class JobTemplatesListComponent implements OnInit {
 	ngOnInit(): void {
 		this.initRoles();
 		this.getJobTemplates();
+		this.initForm();
 	}
 
-	downloadBulkJobTemplate(): void {
-		this.jobTemplateService.getBulkJobTemplate().subscribe(fileData => {
-			const blob = new Blob([fileData], {
-				type: 'application/octet-stream',
-			});
-			downloadFile('template.xls', blob);
-		});
-	}
-
-	importBulkJobTemplate(): void {
+	initForm(): void {
 		this.bulkCvs = new FileUpload({
 			key: 'bulCvs',
 			label: 'agency.import_bulk_cv',
-			validation: { required: false },
 			config: {
 				accept: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel',
 				hideTopLabel: true,
@@ -80,6 +71,15 @@ export class JobTemplatesListComponent implements OnInit {
 			},
 		});
 		this.formGroup = this.inputsGeneratorService.generateFormGroup([this.bulkCvs]);
+	}
+
+	downloadBulkJobTemplate(): void {
+		this.jobTemplateService.getBulkJobTemplate().subscribe(fileData => {
+			const blob = new Blob([fileData], {
+				type: 'application/octet-stream',
+			});
+			downloadFile('template.xls', blob);
+		});
 	}
 
 	initRoles(): void {
