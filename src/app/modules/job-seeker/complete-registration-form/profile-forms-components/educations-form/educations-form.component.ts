@@ -60,7 +60,7 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnInit(): void {
-		this.initializeSchema();
+		// this.initializeSchema();
 	}
 
 	initializeSchema(): void {
@@ -106,6 +106,9 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 			'currently_studying',
 			this.completeRegistrationFormService.getFieldValidation('currently_studying', this.fields).exists || false,
 		);
+
+		this.addNewForm();
+
 		// if (this.websiteSettings) {
 		// 	this.setDefaultValues(this.websiteSettings);
 		// }
@@ -121,12 +124,13 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 
 		// for new user registration
 		if (changes?.sectionFormData?.currentValue?.value?.length === 0 && this.educationForms.length < 1) {
-			this.addNewForm();
+			// this.addNewForm();
+			this.initializeSchema();
 		} else {
 			changes?.sectionFormData?.currentValue?.value.map((item: any) => {
 				// in update case dont init more forms than number of already saved
 				if (this.educationForms.length < changes?.sectionFormData?.currentValue?.value?.length) {
-					this.addNewForm();
+					this.initializeSchema();
 				}
 
 				// if selected option not available in response page then push it
@@ -177,18 +181,14 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 	}
 
 	generateNewGroup(): FormGroup {
-		return new FormGroup({
-			country: this.inputsGenerator.generateFormControl(this.country),
-			city: this.inputsGenerator.generateFormControl(this.city),
-			university_or_school: this.inputsGenerator.generateFormControl(this.universityOrSchool),
-			field_of_study: this.inputsGenerator.generateFormControl(this.fieldOfStudy),
-			educational_qualification: this.inputsGenerator.generateFormControl(this.educationalQualification),
-			grading_system: this.inputsGenerator.generateFormControl(this.gradingSystem),
-			grade: this.inputsGenerator.generateFormControl(this.grade),
-			start_date: this.inputsGenerator.generateFormControl(this.startDate),
-			end_date: this.inputsGenerator.generateFormControl(this.endDate),
-			currently_studying: this.inputsGenerator.generateFormControl(this.currentlyStudying),
+		const formGroups = {};
+		this.fieldsList.forEach((field: any) => {
+			if (field.name) {
+				formGroups[field.name] = this.inputsGenerator.generateFormControl(this[camelCase(field.name)]);
+			}
 		});
+
+		return new FormGroup(formGroups);
 	}
 
 	initializeForm(): void {

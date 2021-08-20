@@ -180,25 +180,24 @@ export class EducationFormComponent implements OnInit, OnChanges {
 		this.selectedCountryId = event.id;
 		if (this.selectedCountryId) {
 			// reset cities and universities
-			this.educationFormGroup(educationIndex).controls.city.patchValue([]);
-			this.educationFormGroup(educationIndex).controls.university_or_school.patchValue([]);
+			this.educationFormGroup(educationIndex).controls.city?.patchValue([]);
+			this.educationFormGroup(educationIndex).controls.university_or_school?.patchValue([]);
 			this.getCitiesList();
 			this.getUniversitiesList('', this.selectedCountryId);
 		}
 	}
 
 	countryCleared(educationIndex: number = 0): void {
-		this.educationFormGroup(educationIndex).controls.city.patchValue([]);
-		this.educationFormGroup(educationIndex).controls.university_or_school.patchValue([]);
+		this.educationFormGroup(educationIndex).controls.city?.patchValue([]);
+		this.educationFormGroup(educationIndex).controls.university_or_school?.patchValue([]);
 		this.getCountriesList();
 	}
 
 	// match grade value when grading changed
 	gradingChanged(): void {
-		console.log(this.educationForm);
 		this.educationForms.controls.forEach((_, index: number) => {
 			if (this.grade.validation) {
-				this.grade.validation.max = this.educationFormGroup(index).controls.grading_system.value;
+				this.grade.validation.max = this.educationFormGroup(index).controls.grading_system?.value;
 			}
 			this.educationFormGroup(index).controls.grade.patchValue(
 				this.educationFormGroup(index).controls.grading_system.value,
