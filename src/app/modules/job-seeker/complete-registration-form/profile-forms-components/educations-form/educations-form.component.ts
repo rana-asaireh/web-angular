@@ -2,24 +2,17 @@ import { ChangeDetectorRef, Component, Input, OnChanges, OnInit, SimpleChanges }
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { ExperienceLevel } from '@shared/models/experience-levels.model';
-import { CountriesAndCitiesService } from '../../../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
-import { EducationLevelsService } from '../../../../admin/dropdown-values/education-levels/education-levels.service';
-import { UniversitiesService } from '../../../../admin/dropdown-values/universities/universities.service';
-import { DROPDOWN_VALUES_SECTION_TYPES, GRADES } from '@shared/constants';
-import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { StudyMajorsService } from '../../../../admin/dropdown-values/study-majors/study-majors.service';
 import { generateDateObject } from '@shared/utilities/dates';
 import { SchemaGeneratorService } from '../../services/schema-generator.service';
 import { CompleteRegistrationFormService } from '../../services/complete-registration-form.service';
 import { camelCase } from '@shared/utilities/string';
 import { HighestEducation } from '@shared/models/profile.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { InputBase } from '@shared/components/form-inputs/input-base';
 
 @Component({
-	selector: 'hyr-education-form',
+	selector: 'hyr-educations-form',
 	templateUrl: './educations-form.component.html',
 	styleUrls: ['./educations-form.component.scss'],
 })
@@ -59,12 +52,8 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
-		private countriesAndCitiesService: CountriesAndCitiesService,
-		private educationLevelsService: EducationLevelsService,
-		private universitiesService: UniversitiesService,
 		public modalService: NgbModal,
 		public translateService: TranslateService,
-		private studyMajorsService: StudyMajorsService,
 		private ref: ChangeDetectorRef,
 		private schemaGeneratorService: SchemaGeneratorService,
 		private completeRegistrationFormService: CompleteRegistrationFormService,
@@ -72,10 +61,6 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		this.initializeSchema();
-		this.getCountriesList();
-		this.getEducationQualificationsList();
-		this.fillGradingSystemList();
-		this.getStudyMajorsList();
 	}
 
 	initializeSchema(): void {
@@ -121,25 +106,17 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 			'currently_studying',
 			this.completeRegistrationFormService.getFieldValidation('currently_studying', this.fields).exists || false,
 		);
-		if (this.websiteSettings) {
-			this.setDefaultValues(this.websiteSettings);
-		}
+		// if (this.websiteSettings) {
+		// 	this.setDefaultValues(this.websiteSettings);
+		// }
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
 		// fill fields from the api
 		if (changes.fields?.currentValue) {
 			this.fieldsList = changes.fields.currentValue;
-		} else if (changes.selectedHighestEducation?.currentValue) {
-			this.getEducationQualificationsList();
-			this.educationForms.controls.forEach((_, index: number) => {
-				setTimeout(() => {
-					this.educationFormGroup(index).controls.educational_qualification.patchValue([]);
-					this.getEducationQualificationsList('', changes.selectedHighestEducation?.currentValue.id);
-				});
-			});
 		}
-		this.initializeSchema();
+
 		this.initializeForm();
 
 		// for new user registration
@@ -189,7 +166,7 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 	pushAlreadySelectedItemToOptions(key: string, item: any): void {
 		try {
 			if (item[key] === 'country') {
-				this.countryChanged({ id: item.country?._id });
+				// this.countryChanged({ id: item.country?._id });
 			}
 			this[camelCase(key)]?.options.push({
 				id: this[camelCase(key)]?.options?.length,
@@ -197,119 +174,6 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 				value: item[key]?.job_seeker,
 			});
 		} catch (e) {}
-	}
-
-	educationFormGroup(index: number): FormGroup {
-		return this.educationForms.controls[index] as FormGroup;
-	}
-
-	fillDropDownOptions(list: any, dropDown: string): void {
-		this.completeRegistrationFormService.fillDropDownOption(list).then((arrayList: any) => {
-			this[dropDown].options = arrayList;
-		});
-	}
-
-	fillGradingSystemList(): void {
-		this.gradingSystem.options = GRADES.map((grade: number, index: number) => {
-			return {
-				id: index,
-				key: grade.toString(),
-				value: grade.toString(),
-			};
-		});
-	}
-
-	getCountriesList(searchQuery: any = ''): void {
-		this.countriesAndCitiesService
-			.getCountriesList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
-			.subscribe((data: any) => {
-				this.fillDropDownOptions(data.docs, 'country');
-			});
-	}
-
-	getEducationQualificationsList(searchQuery: any = '', order: number = -1): void {
-		this.educationLevelsService
-			.getEducationLevelsList(
-				{
-					name: searchQuery?.data?.term,
-					max_order: 'highest_education.order',
-				},
-				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
-			)
-			.subscribe((data: any) => {
-				let educationsLessThanHighestEducation = data.docs;
-				if (order !== -1) {
-					educationsLessThanHighestEducation = data.docs.filter((education: any) => {
-						return (education && education.order) <= order;
-					});
-				}
-
-				this.fillDropDownOptions(educationsLessThanHighestEducation, 'educationalQualification');
-			});
-	}
-
-	getCitiesList(searchQuery: any = ''): void {
-		this.countriesAndCitiesService
-			.getCitiesList(
-				this.selectedCountryId,
-				{ name: searchQuery?.data?.term },
-				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
-			)
-			.subscribe((data: any) => {
-				this.fillDropDownOptions(data.docs, 'city');
-			});
-	}
-
-	getStudyMajorsList(searchQuery: any = ''): void {
-		this.studyMajorsService
-			.getStudyMajorsList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
-			.subscribe((data: any) => {
-				this.fillDropDownOptions(data.docs, 'fieldOfStudy');
-			});
-	}
-
-	getUniversitiesList(searchQuery: any = ''): void {
-		if (this.selectedCountryId) {
-			this.universitiesService
-				.geUniversitiesList(
-					{ name: searchQuery?.data?.term },
-					this.selectedCountryId,
-					DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
-				)
-				.subscribe((data: any) => {
-					this.fillDropDownOptions(data.docs, 'universityOrSchool');
-				});
-		}
-	}
-
-	// update cities list on country change
-	countryChanged(event: any, educationIndex: number = 0): void {
-		this.selectedCountryId = event.id;
-		if (this.selectedCountryId) {
-			// reset cities and universities
-			this.educationFormGroup(educationIndex).controls.city.patchValue([]);
-			this.educationFormGroup(educationIndex).controls.university_or_school.patchValue([]);
-			this.getCitiesList();
-			this.getUniversitiesList();
-		}
-	}
-
-	countryCleared(educationIndex: number = 0): void {
-		this.educationFormGroup(educationIndex).controls.city.patchValue([]);
-		this.educationFormGroup(educationIndex).controls.university_or_school.patchValue([]);
-		this.getCountriesList();
-	}
-
-	// match grade value when grading changed
-	gradingChanged(): void {
-		this.educationForms.controls.forEach((_, index: number) => {
-			if (this.grade.validation) {
-				this.grade.validation.max = this.educationFormGroup(index).controls.grading_system.value;
-			}
-			this.educationFormGroup(index).controls.grade.patchValue(
-				this.educationFormGroup(index).controls.grading_system.value,
-			);
-		});
 	}
 
 	generateNewGroup(): FormGroup {
@@ -334,58 +198,21 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 	addNewForm(): void {
 		this.educationForms.push(this.generateNewGroup());
 		// if default country exists load cities and universities for the default country
-		if (this.websiteSettings?.default_values?.jobseeker_country_of_residence) {
-			this.countryChanged(
-				{ id: this.websiteSettings?.default_values?.jobseeker_country_of_residence._id },
-				this.educationForms.length - 1,
-			);
-		}
+		// if (this.websiteSettings?.default_values?.jobseeker_country_of_residence) {
+		// 	this.countryChanged(
+		// 		{ id: this.websiteSettings?.default_values?.jobseeker_country_of_residence._id },
+		// 		this.educationForms.length - 1,
+		// 	);
+		// }
 	}
 
-	removeEducationFrom(index: number): void {
-		const modal = this.modalService.open(ModalComponent, { centered: true });
-
-		modal.componentInstance.body = this.translateService.instant(
-			'job_seeker.are_you_sure_want_to_remove_education',
-		);
-
-		modal.result
-			.then(() => {
-				this.educationForms.removeAt(index);
-			})
-			.catch(() => {})
-			.finally();
-	}
-
-	// check if should show the field based on the backend
-	checkFieldAvailable(fieldName: string): number {
-		return this.fieldsList.filter((field: any) => field.name === fieldName).length;
-	}
-
-	setDefaultValues(websiteSettings: WebsiteSettings): void {
-		if (websiteSettings.default_values?.jobseeker_country_of_residence) {
-			this.country.value = websiteSettings.default_values.jobseeker_country_of_residence._id;
-			this.country = this.setupCurrentOption(
-				{
-					id: -1,
-					key: websiteSettings.default_values.jobseeker_country_of_residence._id,
-					value: websiteSettings.default_values.jobseeker_country_of_residence.job_seeker,
-				},
-				this.country,
-			);
-			this.selectedCountryId = websiteSettings.default_values.jobseeker_country_of_residence._id;
-			this.getCitiesList();
-			this.getUniversitiesList();
-		}
-	}
-
-	setupCurrentOption(currentOption: { id: number; key: string; value: string }, input: InputBase): InputBase<{}> {
-		return {
-			...input,
-			config: {
-				...input.config,
-				currentOption,
-			},
-		};
-	}
+	// setupCurrentOption(currentOption: { id: number; key: string; value: string }, input: InputBase): InputBase<{}> {
+	// 	return {
+	// 		...input,
+	// 		config: {
+	// 			...input.config,
+	// 			currentOption,
+	// 		},
+	// 	};
+	// }
 }
