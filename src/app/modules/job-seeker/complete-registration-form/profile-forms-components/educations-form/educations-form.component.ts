@@ -141,7 +141,8 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 		}
 		this.initializeSchema();
 		this.initializeForm();
-
+		this.getStudyMajorsList();
+		this.fillGradingSystemList();
 		// for new user registration
 		if (changes?.sectionFormData?.currentValue?.value?.length === 0 && this.educationForms.length < 1) {
 			this.addNewForm();
@@ -151,12 +152,10 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 				if (this.educationForms.length < changes?.sectionFormData?.currentValue?.value?.length) {
 					this.addNewForm();
 				}
-
 				// if selected option not available in response page then push it
 				for (const [key] of Object?.entries(item)) {
 					this.pushAlreadySelectedItemToOptions(key, item);
 				}
-
 				this.educationsList.push({
 					city: item.city?._id,
 					country: item.country?._id,
@@ -169,12 +168,10 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 					start_date: generateDateObject(item.start_date),
 					university_or_school: item.university_or_school?._id,
 				});
-
 				if (this.grade.validation) {
 					this.grade.validation.max = item.grading_system;
 				}
 			});
-
 			this.ref.detectChanges();
 			this.educationForms.patchValue(this.educationsList);
 		}
@@ -204,9 +201,17 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 	}
 
 	fillDropDownOptions(list: any, dropDown: string): void {
-		this.completeRegistrationFormService.fillDropDownOption(list).then((arrayList: any) => {
-			this[dropDown].options = arrayList;
-		});
+		this[dropDown].options.splice(
+			0,
+			this[dropDown]?.options?.length,
+			...list.map((item: any, index: number) => {
+				return {
+					id: index,
+					key: item._id,
+					value: item.job_seeker,
+				};
+			}),
+		);
 	}
 
 	fillGradingSystemList(): void {
