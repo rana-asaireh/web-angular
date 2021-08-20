@@ -88,7 +88,6 @@ export class EducationFormDatesComponent implements OnInit, AfterViewInit, OnCha
 			date.setDate(date.getDate() + 2);
 			if (this.endDateInputSchema.validation) {
 				this.endDateInputSchema.validation.min = generateDateObject(date);
-				this.endDateInputSchema.validation.max = generateDateObject(new Date());
 			}
 		} else if (event.input.key === 'end_date') {
 			date.setDate(date.getDate());
