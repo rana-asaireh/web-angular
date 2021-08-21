@@ -52,6 +52,7 @@ export class SchemaGeneratorService {
 				},
 				config: {
 					isSearchable: true,
+					translationsPrefix: this.mapTranslationsPrefix(key),
 				},
 			});
 		} else if (this.dropdownFields.includes(key)) {
@@ -123,5 +124,22 @@ export class SchemaGeneratorService {
 				},
 			});
 		}
+	}
+
+	mapTranslationsPrefix(key: string): string {
+		if (key === 'country') {
+			return 'countries';
+		} else if (key === 'city') {
+			return 'cities';
+		} else if (key === 'university_or_school') {
+			return 'universities';
+		} else if (key === 'field_of_study') {
+			return 'studyMajors';
+		} else if (key === 'educational_qualification') {
+			return 'educationalLevels';
+		} else if (key === 'sector') {
+			return 'sectors';
+		}
+		return '';
 	}
 }

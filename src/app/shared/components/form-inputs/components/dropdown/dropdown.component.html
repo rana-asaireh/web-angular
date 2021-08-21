@@ -24,8 +24,9 @@
 			(scrollToEnd)="scrolledToEnd()"
 		>
 			<ng-option [value]="''" [disabled]="true">{{ 'others.shared.select.placeholder' | translate }}</ng-option>
-			<ng-option *ngFor="let input of input.options" [value]="input.key">
-				{{ 'data.' + input.value | translate: { Default: input.value } }}
+			<ng-option *ngFor="let option of input.options" [value]="option.key">
+				{{ input.config?.translationsPrefix + '.' + option.value | translate: { Default: option.value } }}
+				<div [title]="input.config?.translationsPrefix + '.' + option.value"></div>
 			</ng-option>
 		</ng-select>
 	</div>
