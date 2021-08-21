@@ -26,7 +26,14 @@
 	>
 	</hyr-form-input>
 </div>
-<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('university_or_school')">
+<div
+	class="col-md-4 col-lg-3 my-2"
+	*ngIf="
+		checkFieldAvailable('university_or_school') &&
+		currentSelectedHighEducation !== 'High School' &&
+		selectedHighestEducation.job_seeker !== 'High School'
+	"
+>
 	<hyr-form-input
 		controlName="university_or_school"
 		[form]="educationFormGroup(index)"
@@ -35,7 +42,14 @@
 		(dropdownCleared)="getUniversitiesList()"
 	></hyr-form-input>
 </div>
-<div class="col-md-4 col-lg-3 my-2" *ngIf="checkFieldAvailable('field_of_study')">
+<div
+	class="col-md-4 col-lg-3 my-2"
+	*ngIf="
+		checkFieldAvailable('field_of_study') &&
+		currentSelectedHighEducation !== 'High School' &&
+		selectedHighestEducation.job_seeker !== 'High School'
+	"
+>
 	<hyr-form-input
 		controlName="field_of_study"
 		[form]="educationFormGroup(index)"

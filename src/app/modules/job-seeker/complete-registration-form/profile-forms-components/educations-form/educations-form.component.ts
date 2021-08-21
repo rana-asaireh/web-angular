@@ -40,8 +40,8 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 	// generate inputs schemas
 	country = this.schemaGeneratorService.generateSchema('country');
 	city = this.schemaGeneratorService.generateSchema('city');
-	universityOrSchool = this.schemaGeneratorService.generateSchema('university_or_school');
-	fieldOfStudy = this.schemaGeneratorService.generateSchema('field_of_study');
+	universityOrSchool = this.schemaGeneratorService.generateSchema('university_or_school', true);
+	fieldOfStudy = this.schemaGeneratorService.generateSchema('field_of_study', true);
 	educationalQualification = this.schemaGeneratorService.generateSchema('educational_qualification');
 	gradingSystem = this.schemaGeneratorService.generateSchema('grading_system');
 	grade = this.schemaGeneratorService.generateSchema('grade');
@@ -74,12 +74,11 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 		);
 		this.universityOrSchool = this.schemaGeneratorService.generateSchema(
 			'university_or_school',
-			this.completeRegistrationFormService.getFieldValidation('university_or_school', this.fields).exists ||
-				false,
+			this.completeRegistrationFormService.getFieldValidation('university_or_school', this.fields).exists || true,
 		);
 		this.fieldOfStudy = this.schemaGeneratorService.generateSchema(
 			'field_of_study',
-			this.completeRegistrationFormService.getFieldValidation('field_of_study', this.fields).exists || false,
+			this.completeRegistrationFormService.getFieldValidation('field_of_study', this.fields).exists || true,
 		);
 		this.educationalQualification = this.schemaGeneratorService.generateSchema(
 			'educational_qualification',
@@ -124,7 +123,6 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 
 		// for new user registration
 		if (changes?.sectionFormData?.currentValue?.value?.length === 0 && this.educationForms.length < 1) {
-			// this.addNewForm();
 			this.initializeSchema();
 		} else {
 			changes?.sectionFormData?.currentValue?.value.map((item: any) => {
@@ -141,13 +139,13 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 				this.educationsList.push({
 					city: item.city?._id,
 					country: item.country?._id,
-					currently_studying: item.currently_studying,
 					educational_qualification: item.educational_qualification?._id,
-					end_date: generateDateObject(item.end_date),
 					field_of_study: item.field_of_study?._id,
 					grade: item.grade,
 					grading_system: item.grading_system,
 					start_date: generateDateObject(item.start_date),
+					end_date: generateDateObject(item.end_date),
+					currently_studying: item.currently_studying,
 					university_or_school: item.university_or_school?._id,
 				});
 
@@ -197,22 +195,5 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 
 	addNewForm(): void {
 		this.educationForms.push(this.generateNewGroup());
-		// if default country exists load cities and universities for the default country
-		// if (this.websiteSettings?.default_values?.jobseeker_country_of_residence) {
-		// 	this.countryChanged(
-		// 		{ id: this.websiteSettings?.default_values?.jobseeker_country_of_residence._id },
-		// 		this.educationForms.length - 1,
-		// 	);
-		// }
 	}
-
-	// setupCurrentOption(currentOption: { id: number; key: string; value: string }, input: InputBase): InputBase<{}> {
-	// 	return {
-	// 		...input,
-	// 		config: {
-	// 			...input.config,
-	// 			currentOption,
-	// 		},
-	// 	};
-	// }
 }

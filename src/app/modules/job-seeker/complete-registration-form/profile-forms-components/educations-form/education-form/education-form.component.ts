@@ -44,15 +44,15 @@ export class EducationFormComponent implements OnInit, OnChanges {
 	// form inputs
 	@Input() country = this.schemaGeneratorService.generateSchema('country');
 	@Input() city = this.schemaGeneratorService.generateSchema('city');
-	@Input() universityOrSchool = this.schemaGeneratorService.generateSchema('university_or_school');
-	@Input() fieldOfStudy = this.schemaGeneratorService.generateSchema('field_of_study');
+	@Input() universityOrSchool = this.schemaGeneratorService.generateSchema('university_or_school', true);
+	@Input() fieldOfStudy = this.schemaGeneratorService.generateSchema('field_of_study', true);
 	@Input() educationalQualification = this.schemaGeneratorService.generateSchema('educational_qualification');
 	@Input() gradingSystem = this.schemaGeneratorService.generateSchema('grading_system');
 	@Input() grade = this.schemaGeneratorService.generateSchema('grade');
 	@Input() startDate = this.schemaGeneratorService.generateSchema('start_date');
 	@Input() endDate = this.schemaGeneratorService.generateSchema('end_date');
 	@Input() currentlyStudying = this.schemaGeneratorService.generateSchema('currently_studying', false);
-
+	currentSelectedHighEducation = '';
 	selectedCountryId = '';
 
 	constructor(
@@ -71,6 +71,14 @@ export class EducationFormComponent implements OnInit, OnChanges {
 		this.getEducationQualificationsList();
 		this.getStudyMajorsList();
 		this.fillGradingSystemList();
+
+		// if default country exists load cities and universities for the default country
+		if (this.websiteSettings?.default_values?.jobseeker_country_of_residence) {
+			this.countryChanged(
+				{ id: this.websiteSettings?.default_values?.jobseeker_country_of_residence._id },
+				this.educationForms.length - 1,
+			);
+		}
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -80,6 +88,8 @@ export class EducationFormComponent implements OnInit, OnChanges {
 		} else if (changes.selectedHighestEducation?.currentValue) {
 			// update education qualifications based on highest education
 			this.getEducationQualificationsList();
+			// TODO:: get highest education value on change to hide university_or_school and field_of_study and later this should be dynamic from backend
+			this.currentSelectedHighEducation = changes.selectedHighestEducation?.currentValue?.value;
 			this.educationForms.controls.forEach((_, index: number) => {
 				setTimeout(() => {
 					this.educationFormGroup(index).controls.educational_qualification.patchValue([]);

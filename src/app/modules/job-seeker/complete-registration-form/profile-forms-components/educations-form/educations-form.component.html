@@ -36,9 +36,9 @@
 			{{ 'job_seeker.fill_previous_form_to_add_more' | translate }}
 		</div>
 		<hyr-button
-			[disabled]="!educationForms.valid"
 			classes="btn btn-outline-primary p-2"
 			(clicked)="addNewForm()"
+			type="button"
 			label="job_seeker.add_new_education"
 		></hyr-button>
 	</div>

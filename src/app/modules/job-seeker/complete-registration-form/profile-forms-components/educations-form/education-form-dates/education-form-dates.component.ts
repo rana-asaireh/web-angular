@@ -47,7 +47,7 @@ export class EducationFormDatesComponent implements OnInit, AfterViewInit, OnCha
 		);
 		this.endDateInputSchema = this.schemaGeneratorService.generateSchema(
 			'end_date',
-			this.completeRegistrationFormService.getFieldValidation('end_date', this.fieldsList).exists || false,
+			this.completeRegistrationFormService.getFieldValidation('end_date', this.fieldsList).exists || true,
 			this.completeRegistrationFormService.getFieldValidation('start_date', this.fieldsList).exists
 				? generateDateObject(new Date())
 				: {},
@@ -63,13 +63,13 @@ export class EducationFormDatesComponent implements OnInit, AfterViewInit, OnCha
 	}
 
 	validateDates(): void {
-		if (this.startDateInputSchema.validation && !isNaN(this.endDateValue.day)) {
+		if (this.startDateInputSchema.validation && !isNaN(this.endDateValue.day) && this.endDateValue) {
 			const endDate = new Date(fromNgbDateToDate(this.endDateValue));
 			endDate.setDate(endDate.getDate());
 			this.startDateInputSchema.validation.max = generateDateObject(endDate);
 		}
 
-		if (this.endDateInputSchema.validation && !isNaN(this.endDateValue.day)) {
+		if (this.endDateInputSchema.validation && !isNaN(this.endDateValue.day) && this.startDateValue) {
 			const startDate = new Date(fromNgbDateToDate(this.startDateValue));
 			startDate.setDate(startDate.getDate() + 2);
 			this.endDateInputSchema.validation.min = generateDateObject(startDate);
