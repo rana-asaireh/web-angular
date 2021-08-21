@@ -47,7 +47,7 @@ export class EducationFormDatesComponent implements OnInit, AfterViewInit, OnCha
 		);
 		this.endDateInputSchema = this.schemaGeneratorService.generateSchema(
 			'end_date',
-			this.completeRegistrationFormService.getFieldValidation('end_date', this.fieldsList).exists || false,
+			this.completeRegistrationFormService.getFieldValidation('end_date', this.fieldsList).exists || true,
 			this.completeRegistrationFormService.getFieldValidation('start_date', this.fieldsList).exists
 				? generateDateObject(new Date())
 				: {},
@@ -88,7 +88,6 @@ export class EducationFormDatesComponent implements OnInit, AfterViewInit, OnCha
 			date.setDate(date.getDate() + 2);
 			if (this.endDateInputSchema.validation) {
 				this.endDateInputSchema.validation.min = generateDateObject(date);
-				this.endDateInputSchema.validation.max = generateDateObject(new Date());
 			}
 		} else if (event.input.key === 'end_date') {
 			date.setDate(date.getDate());
