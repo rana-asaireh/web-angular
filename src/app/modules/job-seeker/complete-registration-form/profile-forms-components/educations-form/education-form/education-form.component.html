@@ -31,7 +31,7 @@
 		controlName="university_or_school"
 		[form]="educationFormGroup(index)"
 		[input]="universityOrSchool"
-		(dropDownSearch)="getUniversitiesList($event)"
+		(dropDownSearch)="getUniversitiesList($event, educationFormGroup(index).value.country)"
 		(dropdownCleared)="getUniversitiesList()"
 	></hyr-form-input>
 </div>

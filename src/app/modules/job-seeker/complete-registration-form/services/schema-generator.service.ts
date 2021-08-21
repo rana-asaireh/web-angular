@@ -135,11 +135,11 @@ export class SchemaGeneratorService {
 			return 'universities';
 		} else if (key === 'field_of_study') {
 			return 'studyMajors';
-		} else if (key === 'educational_qualification') {
+		} else if (key === 'educational_qualification' || key === 'highest_education') {
 			return 'educationalLevels';
 		} else if (key === 'sector') {
 			return 'sectors';
-		} else if (key === 'functionalAreas') {
+		} else if (key === 'functionalAreas' || key === 'functional_area') {
 			return 'functionalAreas';
 		} else if (key === 'gender') {
 			return 'genders';
@@ -147,6 +147,10 @@ export class SchemaGeneratorService {
 			return 'maritalStatuses';
 		} else if (key === 'visa_status') {
 			return 'visaStatuses';
+		} else if (key === 'experience_level') {
+			return 'experienceLevels';
+		} else if (key === 'current_job_type') {
+			return 'jobTypes';
 		}
 		return '';
 	}
