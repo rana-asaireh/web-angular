@@ -179,8 +179,8 @@ export class CompleteRegistrationFormService {
 			listArray.map((item: any, index: number) => {
 				this.optionsList.push({
 					id: index,
-					key: item._id,
-					value: item.job_seeker,
+					key: item._id || item.toString(),
+					value: item.job_seeker || item.toString(),
 				});
 				resolve(this.optionsList);
 			});
