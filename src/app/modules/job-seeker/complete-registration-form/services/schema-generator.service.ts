@@ -127,9 +127,9 @@ export class SchemaGeneratorService {
 	}
 
 	mapTranslationsPrefix(key: string): string {
-		if (key === 'country') {
+		if (key === 'country' || key === 'current_country_of_residence' || key === 'nationality') {
 			return 'countries';
-		} else if (key === 'city') {
+		} else if (key === 'city' || key === 'current_city_of_residence') {
 			return 'cities';
 		} else if (key === 'university_or_school') {
 			return 'universities';
@@ -139,6 +139,14 @@ export class SchemaGeneratorService {
 			return 'educationalLevels';
 		} else if (key === 'sector') {
 			return 'sectors';
+		} else if (key === 'functionalAreas') {
+			return 'functionalAreas';
+		} else if (key === 'gender') {
+			return 'genders';
+		} else if (key === 'marital_status') {
+			return 'maritalStatuses';
+		} else if (key === 'visa_status') {
+			return 'visaStatuses';
 		}
 		return '';
 	}

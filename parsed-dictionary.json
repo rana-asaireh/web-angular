@@ -493,7 +493,6 @@
 			"offer_settings.salary_benefits": "Salary Benefits",
 			"offer_settings.show_yearly_benefits": "Show Yearly Benefits",
 			"offer_settings.no_units_found": "No Units Found",
-			"offer_settings.offer_settings": "Offer Settings",
 			"offer_settings.salary_scale": "Salary Scale",
 			"offer_settings.salary_scale_structure": "Salary Scale Structure",
 			"offer_settings.internal_benchmarking": "Internal Benchmarking",
@@ -1673,7 +1672,8 @@
 			"job_post": "Job Post",
 			"sign_up": "Sign up",
 			"submitted_successfully": "Submitted successfully"
-		}
+		},
+		"data_translations": {}
 	},
 	"ar": {
 		"dashboard": {
@@ -1798,6 +1798,7 @@
 			"admin.users.create.user_created_success": "تم إنشاء المستخدم بنجاح",
 			"admin.users.create.user_updated_success": "تم تحديث المستخدم بنجاحy",
 			"dropdown_values.sector": "قطاع",
+			"dropdown_values.sectors": "قطاعات",
 			"dropdown_values.functional_area": "المجال الوظيفي",
 			"dropdown_values.country_and_city": "الدولة والمدينة",
 			"dropdown_values.city": "مدينة",
@@ -2150,7 +2151,7 @@
 			"offer_settings.yearly": "سنوي",
 			"offer_settings.salary_benefits": "مزايا الراتب",
 			"offer_settings.show_yearly_benefits": "عرض الفوائد السنوية",
-			"offer_settings.no_units_found": "لا توجد وحداتd",
+			"offer_settings.no_units_found": "لا توجد وحدات",
 			"email_templates.email_templates": "قوالب البريد الإلكتروني",
 			"email_templates.template_editor": "محرر القوالب",
 			"email_templates.template_editor_hint": "متغيرات النموذج التي يمكن استخدامها في البريد الإلكتروني: مثال: $ {متغير}",
@@ -2288,7 +2289,8 @@
 			"dictionary.dictionary_entry_deleted_successfully": "تم حذف إدخال القاموس بنجاح",
 			"dictionary.delete_dictionary_confirmation_body": "هل أنت متأكد أنك تريد حذف إدخال القاموس هذا؟",
 			"dictionary.sync_translations": "تزامن الترجمات",
-			"dictionary.dictionary_synced_successfully": "تمت مزامنة القاموس بنجاحy",
+			"dictionary.dictionary_synced_successfully": "تمت مزامنة القاموس بنجاح",
+			"dictionary.Agency": "الوكالة",
 			"job_templates.job_templates": "قوالب الوظائف",
 			"job_templates.job_code": "كود الوظيفة",
 			"job_templates.job_title": "مسمى وظيفي",
@@ -2527,6 +2529,7 @@
 			"shared.pagination.previous": "السابق",
 			"shared.search_bar.label": "بحث",
 			"shared.select.placeholder": "تحديد",
+			"shared.select.no_items_found": "لا يوجد نتائج",
 			"input.label.first_name": "الاسم الاول",
 			"input.label.last_name": "الكنية",
 			"input.label.mobile": "رقم التليفون",
@@ -3269,6 +3272,7 @@
 			"job_post": "الوظيفة",
 			"sign_up": "الاشتراك",
 			"submitted_successfully": "تم الإرسال بنجاح"
-		}
+		},
+		"data_translations": { "Engineering & Construction": "الهندسة و البناء", "Afghanistan": "افغانستان" }
 	}
 }
