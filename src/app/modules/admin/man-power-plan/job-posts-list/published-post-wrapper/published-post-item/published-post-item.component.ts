@@ -14,6 +14,7 @@ import { ShareToAgencyModalComponent } from '../../../../../agency/share-to-agen
 import { AgencyService } from '../../../../../agency/services/agency.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { getDifferenceInDays } from '@shared/utilities/dates';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-published-post-item',
@@ -23,6 +24,7 @@ import { getDifferenceInDays } from '@shared/utilities/dates';
 export class PublishedPostItemComponent implements OnInit {
 	@Input() jobPost!: JobPost;
 	@Input() form: FormGroup = new FormGroup({});
+	@Input() websiteSettings!: WebsiteSettings;
 	@Output() deleteJobPostItem: EventEmitter<JobPost> = new EventEmitter();
 	@Output() reloadJobPost: EventEmitter<JobPost> = new EventEmitter();
 	@ViewChild('expiryDateModal') expiryDateModal: any;
@@ -138,6 +140,8 @@ export class PublishedPostItemComponent implements OnInit {
 			this.openJobPostSubmit();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.SHARE_TO_AGENCY) {
 			this.shareToAgency();
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST) {
+			this.jobPostListService.copyJobPostAction(this.id);
 		} else {
 			this.openConfirmation(action);
 		}

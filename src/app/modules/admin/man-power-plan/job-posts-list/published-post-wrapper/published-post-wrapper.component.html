@@ -26,6 +26,7 @@
 			<div *ngFor="let jobPost of jobPostsList.docs">
 				<hyr-published-post-item
 					[jobPost]="jobPost"
+					[websiteSettings]="websiteSettings"
 					(deleteJobPostItem)="deleteJobPostItem($event._id)"
 					(reloadJobPost)="loadPublishedPosts()"
 				></hyr-published-post-item>

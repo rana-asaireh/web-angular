@@ -1,0 +1,81 @@
+<form class="row" [formGroup]="formGroup">
+	<div class="col-md-7">
+		<div class="mb-2" *ngIf="inputTypes.options?.length">
+			<hyr-form-input
+				[form]="formGroup"
+				[input]="inputTypes"
+				(dropdownChanged)="inputTypesChanged($event)"
+			></hyr-form-input>
+		</div>
+		<div class="mb-2" *ngIf="formGroup.value.inputTypes === inputBuilderInputs.DROPDOWN_VALUES.key">
+			<hyr-form-input [form]="formGroup" [input]="dropdownValues"></hyr-form-input>
+		</div>
+		<div class="mb-2">
+			<hyr-form-input [form]="formGroup" [input]="inputLabel"></hyr-form-input>
+		</div>
+		<div
+			*ngIf="
+				formGroup.value.inputTypes === inputBuilderInputs.FREE_TEXT.key ||
+				formGroup.value.inputTypes === inputBuilderInputs.DROPDOWN_LIST.key
+			"
+		>
+			<hyr-form-input [form]="formGroup" [input]="inputPlaceHolder"></hyr-form-input>
+		</div>
+	</div>
+
+	<div class="d-flex flex-wrap col-md-5 mt-3" *ngIf="showValidations">
+		<div class="border-left w-100">
+			<h4 class="fs-14 px-3 font-weight-bold">{{ 'settings.form_builder.input_validation' | translate }}</h4>
+			<div class="col-12">
+				<hyr-form-input [form]="formGroup" [input]="isRequired"></hyr-form-input>
+			</div>
+			<div hidden class="col-12">
+				<hyr-form-input [form]="formGroup" [input]="isNumber"></hyr-form-input>
+			</div>
+			<div hidden class="d-flex col-12">
+				<hyr-form-input hidden [form]="formGroup" [input]="inputLength"></hyr-form-input>
+				<hyr-slider-range
+					*ngIf="formGroup.value?.inputLength"
+					[min]="0"
+					[max]="10000"
+					class="w-100"
+					(changed)="lengthSliderRangeChanged($event)"
+				></hyr-slider-range>
+			</div>
+		</div>
+	</div>
+	<div
+		class="col-12 d-flex flex-column mt-3"
+		*ngIf="
+			formGroup.value.inputTypes === inputBuilderInputs.MULTIPLE_CHOICES.key ||
+			formGroup.value.inputTypes === inputBuilderInputs.SINGLE_CHOICES.key ||
+			formGroup.value.inputTypes === inputBuilderInputs.DROPDOWN_LIST.key
+		"
+	>
+		<div class="col-md-7 pt-3 pl-0">
+			<h4 class="fs-16 font-weight-bold">{{ 'settings.form_builder.choices_list' | translate }}</h4>
+			<div class="col-11 px-0 form-group" *ngFor="let inputControl of inputValues.controls; let index = index">
+				<hyr-form-input controlName="choice" [input]="choice" [form]="inputValuesGroup(index)"></hyr-form-input>
+				<div class="position-absolute remove-btn z-index-1" *ngIf="this.inputValues.length > 1">
+					<hyr-button
+						icon="delete"
+						classes="p-1 primary-border primary-radius"
+						(clicked)="removeInputValue(index)"
+					></hyr-button>
+				</div>
+				<div class="d-flex mb-3">
+					<hyr-form-input
+						controlName="withComment"
+						[input]="withComment"
+						[form]="inputValuesGroup(index)"
+					></hyr-form-input>
+				</div>
+			</div>
+		</div>
+		<hyr-button
+			classes="btn-light btn-sm mt-2"
+			label="settings.form_builder.insert_choice"
+			(clicked)="insertAnswer()"
+		></hyr-button>
+	</div>
+</form>

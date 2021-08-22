@@ -20,6 +20,10 @@ export class ListService {
 		);
 	}
 
+	getItem(apiPathsObject: ApiPaths, id: string, type: string): Observable<any> {
+		return this.http.get(`${apiPathsObject.get.replace('{id}', id).replace('{type}', type)}`);
+	}
+
 	createItem(apiPathsObject: ApiPaths, body: any, type: string, order: number): Observable<any> {
 		return this.http.post(`${apiPathsObject.create.replace('{type}', type)}`, {
 			...body,

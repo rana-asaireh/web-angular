@@ -1,6 +1,13 @@
 @import 'src/app/styles/variables';
 @import url('https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600&display=swap');
-
+@keyframes header-animation {
+	from {
+		background-color: transparent;
+	}
+	to {
+		background-color: white;
+	}
+}
 .home.samsung {
 	h1,
 	h2,
@@ -14,79 +21,66 @@
 	p {
 		font-family: 'Raleway', sans-serif !important;
 	}
-
 	ul {
 		list-style: none;
 		margin: 0;
 		padding: 0;
 	}
-
 	a {
 		text-decoration: none !important;
 	}
-
 	.close-menu {
 		display: none;
 		padding-right: 20px !important;
 		img {
 			width: 40px !important;
 		}
+		i {
+			font-size: 32px;
+		}
 	}
-
-	.close-menu i {
-		font-size: 32px;
-	}
-
 	.page-wrap {
 		float: right;
 		width: 100%;
 		transition: width 0.1s ease;
 	}
-
 	.header-side-menu {
 		width: 100%;
 		height: 69px;
 		background: #f2f4fd;
-	}
-
-	.header-side-menu img {
-		width: 150px;
-		margin-left: 20px;
-	}
-
-	#main-nav:target {
-		width: 80vw;
-		@media all and (max-width: 1199px) {
-			width: 30vw;
+		img {
+			width: 150px;
+			margin-left: 20px;
 		}
-		@media all and (max-width: 991px) {
-			width: 50vw;
-		}
-		@media all and (max-width: 767px) {
+	}
+	.header-fixed {
+		background-color: #fff;
+		box-shadow: 0 3px 30px #000 12;
+		position: fixed;
+	}
+	#main-nav {
+		&:target {
 			width: 80vw;
+			+ {
+				.page-wrap {
+					width: 100%;
+					.open-menu {
+						display: none;
+					}
+					.close-menu {
+						display: block;
+						left: 0px !important;
+						width: 55vw !important;
+						top: 30px !important;
+					}
+					.main-header {
+						width: 100%;
+						left: 0px;
+					}
+				}
+			}
 		}
 	}
-
-	#main-nav:target + .page-wrap {
-		width: 100%;
-	}
-
-	#main-nav:target + .page-wrap .open-menu {
-		display: none;
-	}
-
-	#main-nav:target + .page-wrap .close-menu {
-		display: block;
-		left: 0px !important;
-		width: 55vw !important;
-		top: 30px !important;
-	}
-
-	#main-nav:target + .page-wrap .main-header {
-		width: 100%;
-		left: 0px;
-	}
-
 	.sm-menu {
 		display: none;
 		background: var(--white);
@@ -97,7 +91,6 @@
 		top: 0;
 		box-shadow: 0px 3px 90px #d1d1d1;
 	}
-
 	.main-nav {
 		position: fixed;
 		top: 0;
@@ -109,32 +102,27 @@
 		transition: width 0.1s ease;
 		box-shadow: 0px 3px 90px #d1d1d1;
 		z-index: 9;
+		a {
+			display: block;
+			padding: 10px 0px;
+		}
+		&:after {
+			content: '';
+			position: absolute;
+			top: 0;
+			right: 0;
+			height: 100%;
+			width: 34px;
+		}
 	}
-
-	.main-nav a {
-		display: block;
-		padding: 10px 0px;
-	}
-
-	.main-nav:after {
-		content: '';
-		position: absolute;
-		top: 0;
-		right: 0;
-		height: 100%;
-		width: 34px;
-	}
-
 	.main-header {
 		position: relative;
-
 		.sm-logo {
 			position: absolute;
 			top: 20px;
 			text-align: left;
 			left: 20px;
 		}
-
 		.open-menu {
 			position: absolute;
 			right: 20px;
@@ -146,105 +134,64 @@
 	.text-secondary {
 		color: #666 !important;
 	}
-
-	@media all and (max-width: 1199px) {
-		.sm-menu {
-			display: block;
-		}
-
-		.main-menu-hyrdd {
-			display: none;
-		}
-
-		.sm-logo {
-			text-align: left;
-			left: 20px;
-		}
-
-		.sm-logo img {
-			max-width: 270px;
-		}
-
-		.main-header {
-			height: 80px;
-		}
-
-		.main-menu-hyrdd {
-			display: none;
-		}
-	}
 	.btn-language {
 		border: 1px solid #e1e1e1;
 	}
-
 	.bg-samsung {
 		background-image: url(../../../../assets/images/home-page/samsung/banner-sms.jpg) !important;
 		background-attachment: fixed;
 		background-size: cover;
 		background-repeat: no-repeat;
 	}
-
 	.section-padding-top {
-		padding-top: 100px;
-
-		@media (max-width: 767px) {
-			padding-top: 50px;
-		}
+		padding-top: 80px;
 	}
-
 	.section-padding-bottom {
-		padding-bottom: 100px;
-
-		@media (max-width: 767px) {
-			padding-bottom: 50px;
-		}
+		padding-bottom: 80px;
 	}
-
 	.btn-primary {
 		background-color: var(--primary);
 		border-color: var(--primary);
-
 		&:hover {
 			background-color: var(--hover);
 			border-color: var(--hover);
 		}
 	}
-
 	.btn-primary-outline {
 		border: 1px solid var(--primary);
 		color: var(--primary);
 	}
-
+	.btn {
+		transition: 0.1s;
+		&:hover {
+			opacity: 0.5;
+		}
+	}
 	.btn-lg {
 		font-size: 18px;
 	}
-
 	.btn-dark {
-		background-color: var(--black);
-		border-color: var(--black);
+		background-color: #000;
+		border-color: #000;
 		color: var(--white) !important;
 	}
-
 	.btn-white {
 		background-color: var(--white);
 		border-color: var(--white);
-		color: var(--black);
-
+		color: #000;
 		&:hover {
-			background-color: var(--white);
+			background-color: var(--white) !important;
 			border-color: var(--white);
-			color: var(--black);
+			color: #000;
 			opacity: 0.8;
 		}
 	}
-
 	.home-header {
-		background-color: var(--white);
-		box-shadow: 0 3px 30px #00000012;
 		height: 100px;
-		@media (max-width: 1199px) {
-			display: none !important;
-		}
+		animation-name: header-animation;
+		animation-duration: 1s;
+		z-index: 9;
+		top: 0;
 		.home-menu {
 			width: 450px;
 			ul {
@@ -253,7 +200,6 @@
 				}
 			}
 		}
-
 		.register-login {
 			ul {
 				li {
@@ -264,12 +210,12 @@
 				}
 			}
 		}
-
-		.toggle,
+		.toggle {
+			display: none;
+		}
 		[id^='drop'] {
 			display: none;
 		}
-
 		#logo {
 			display: block;
 			padding: 0 30px;
@@ -281,135 +227,90 @@
 				object-fit: contain;
 			}
 		}
-
-		nav:after {
-			content: '';
-			display: table;
-			clear: both;
+		nav {
+			&:after {
+				content: '';
+				display: table;
+				clear: both;
+			}
+			ul {
+				float: right;
+				padding: 0;
+				margin: 0;
+				list-style: none;
+				position: relative;
+				li {
+					margin: 0;
+					display: inline-block;
+					&:hover {
+						> ul {
+							display: inherit;
+						}
+					}
+				}
+				ul {
+					display: none;
+					position: absolute;
+					box-shadow: 0 3px 20px rgba(0, 0, 0, 0.09);
+					border-radius: 4px;
+					z-index: 9;
+					background-color: #fff;
+					li {
+						width: 170px;
+						float: none;
+						display: list-item;
+						position: relative;
+					}
+					ul {
+						li {
+							position: relative;
+							top: -60px;
+							left: 170px;
+						}
+					}
+				}
+			}
+			a {
+				display: block;
+				padding: 14px 10px;
+				color: #000 !important;
+				font-size: 16px;
+				text-decoration: none;
+				&:hover {
+					color: #000;
+				}
+			}
 		}
-
-		nav ul {
-			float: right;
-			padding: 0;
-			margin: 0;
-			list-style: none;
-			position: relative;
-		}
-
-		nav ul li {
-			margin: 0;
-			display: inline-block;
-			background-color: var(--white);
-		}
-
-		nav a {
-			display: block;
-			padding: 14px 10px;
-			color: var(--text) !important;
-			font-size: 16px;
-			text-decoration: none;
-		}
-
-		nav a:hover {
-			color: #000;
-		}
-
-		nav ul ul {
-			display: none;
-			position: absolute;
-			box-shadow: 0 3px 20px rgba(0, 0, 0, 0.09);
-			border-radius: 4px;
-			z-index: 9;
-		}
-
-		nav ul li:hover > ul {
-			display: inherit;
-		}
-
-		nav ul ul li {
-			width: 170px;
-			float: none;
-			display: list-item;
-			position: relative;
-		}
-
-		nav ul ul ul li {
-			position: relative;
-			top: -60px;
-			left: 170px;
-		}
-
-		li > a:after {
-			content: '>';
-			transform: rotate(90deg);
-			margin-left: 5px;
-			display: inline-block;
-		}
-
-		li > a:only-child:after {
-			content: '';
-		}
-	}
-
-	.logo-menu-action {
-		@media (min-width: 1200px) {
-			display: flex;
+		li {
+			> a {
+				&:after {
+					content: '>';
+					transform: rotate(90deg);
+					margin-left: 5px;
+					display: inline-block;
+				}
+				&:only-child {
+					&:after {
+						content: '';
+					}
+				}
+			}
 		}
 	}
-
 	.home-banner-sams {
 		padding: 100px 0;
 		height: 100vh;
-
-		@media (max-width: 1199px) {
-			padding: 200px 0;
-			height: auto;
-		}
-		@media (max-width: 991px) {
-			padding: 200px 0;
-			height: auto;
-		}
-		@media (max-width: 767px) {
-			padding: 100px 0;
-			height: auto;
-		}
-
 		h1 {
 			font-size: 95px;
-			margin-top: 220px;
+			margin-top: 120px;
 			font-weight: 400;
 			margin-bottom: 30px;
-
-			@media (max-width: 1199px) {
-				font-size: 55px;
-				margin-top: 0;
-			}
-			@media (max-width: 991px) {
-				font-size: 45px;
-				margin-top: 0;
-			}
-			@media (max-width: 767px) {
-				font-size: 35px;
-				margin-top: 0;
-			}
+			color: #000;
 		}
-
 		.social-media-stick {
 			right: 30px;
 			top: 40%;
 			z-index: 9;
-
-			@media (max-width: 767px) {
-				bottom: 0px;
-				top: inherit;
-				background-color: #000;
-				padding: 10px 0px;
-				left: 0px;
-				width: 100%;
-				display: flex !important;
-				justify-content: center;
-			}
-
 			a {
 				display: flex;
 				align-items: center;
@@ -419,70 +320,45 @@
 				border-radius: 160px;
 				color: var(--white) !important;
 				text-align: center;
-				background-color: var(--black);
+				background-color: #000;
 				margin-bottom: 10px;
 				font-size: 24px;
 				flex: 0 0 auto;
-
 				i {
 					font-family: 'Material-Design-Iconic-Font';
-				}
-
-				@media (max-width: 767px) {
-					margin: 0 3px;
 				}
 			}
 		}
 	}
-
 	.video-bio {
-		@media (max-width: 767px) {
-			padding-bottom: 50px;
-		}
-
 		.video-header {
 			text-align: center;
 			width: 100%;
 			height: 100%;
-		}
-
-		.video-header,
-		.video-header video,
-		.video-header .viewport-header {
 			width: 100%;
 			height: 100%;
-			@media (max-width: 1199px) {
-				height: 80vw;
+			video {
+				width: 100%;
+				height: 100%;
+				background: brown;
+				object-fit: cover;
 			}
-			@media (max-width: 991px) {
-				height: 100vh;
-			}
-			@media (max-width: 767px) {
-				height: 100vh;
+			.viewport-header {
+				width: 100%;
+				height: 100%;
+				display: flex;
+				align-items: center;
+				justify-content: center;
 			}
 		}
-
-		.video-header video {
-			background: brown;
-			object-fit: cover;
-		}
-
-		.video-header .viewport-header {
-			display: flex;
-			align-items: center;
-			justify-content: center;
-		}
-
 		.bio-conent {
 			width: 100%;
 			position: absolute;
 			top: 0;
 			left: 0;
-
 			.dark-box {
-				background-color: var(--black);
+				background-color: #000;
 				padding: 40px;
-
 				h2 {
 					color: var(--white);
 					font-weight: 400;
@@ -490,52 +366,33 @@
 					border-left: 4px solid var(--white);
 					padding-left: 20px;
 					font-size: 42px;
-
-					@media (max-width: 991px) {
-						font-size: 22px;
-					}
-					@media (max-width: 767px) {
-						font-size: 22px;
-					}
 				}
-
 				p {
 					font-size: 18px;
 				}
 			}
 		}
 	}
-
 	.testimonial-content {
 		h2 {
 			font-size: 34px;
 		}
-
 		span {
 			font-size: 24px;
 			margin-bottom: 40px;
 			display: block;
 		}
-
 		p {
 			font-size: 18px;
 		}
 	}
-
 	.img-testimonial {
 		img {
 			width: 100%;
 			height: 590px;
 			object-fit: cover;
-			@media (max-width: 991px) {
-				height: 690px;
-			}
-			@media (max-width: 767px) {
-				height: 490px;
-			}
 		}
 	}
-
 	.carousel-item {
 		img {
 			width: 100%;
@@ -543,41 +400,34 @@
 			object-fit: cover;
 		}
 	}
-
 	.why-sec-box {
 		width: 100%;
 		height: 600px;
 		overflow: hidden;
-
 		img {
 			width: 100%;
 			height: 600px;
 			object-fit: cover;
 		}
-
 		.content-section {
 			position: absolute;
 			width: 100%;
 			height: 100%;
 			text-align: center;
 			color: var(--white);
-
 			h2 {
 				margin-top: 180px;
 				margin-bottom: 120px;
 			}
 		}
 	}
-
 	.box-black {
-		background-color: var(--black);
+		background-color: #000;
 		padding: 30px;
-
 		.icon-leadership {
 			height: 90px;
 			margin: 40px 0;
 		}
-
 		h2 {
 			color: var(--white);
 			display: block;
@@ -585,44 +435,209 @@
 			font-size: 20px;
 		}
 	}
-
 	.talent-community {
 		.talent-img {
 			width: 100%;
 			height: 700px;
-
 			img {
 				width: 100%;
 				height: 700px;
 				object-fit: cover;
 			}
 		}
-
 		.talent-box {
-			background-color: var(--black);
+			background-color: #000;
 			padding: 50px;
 			height: 700px;
 			color: var(--white);
 		}
 	}
-
 	.footer {
-		background-color: var(--black);
+		background-color: #000;
 		padding: 30px 0;
-
-		@media (max-width: 767px) {
-			padding-bottom: 140px;
-		}
-
 		.btn-orange {
 			background-color: #c45308;
 			color: var(--white) !important;
 		}
 	}
-
 	.carousel {
 		img {
 			object-fit: cover;
+		}
+	}
+	&::ng-deep {
+		.carousel-inner {
+			background-color: #fff;
+		}
+	}
+}
+@media all and (max-width: 1199px) {
+	.home.samsung {
+		#main-nav {
+			&:target {
+				width: 30vw;
+			}
+		}
+		.sm-menu {
+			display: block;
+		}
+		.main-menu-hyrdd {
+			display: none;
+			display: none;
+		}
+		.sm-logo {
+			text-align: left;
+			left: 20px;
+			img {
+				max-width: 270px;
+			}
+		}
+		.main-header {
+			height: 80px;
+		}
+	}
+}
+@media all and (max-width: 991px) {
+	.home.samsung {
+		#main-nav {
+			&:target {
+				width: 50vw;
+			}
+		}
+	}
+}
+@media all and (max-width: 767px) {
+	.home.samsung {
+		#main-nav {
+			&:target {
+				width: 80vw;
+			}
+		}
+	}
+}
+@media (max-width: 767px) {
+	.home.samsung {
+		.section-padding-top {
+			padding-top: 50px;
+		}
+		.section-padding-bottom {
+			padding-bottom: 50px;
+		}
+		.home-banner-sams {
+			padding: 100px 0;
+			height: auto;
+			h1 {
+				font-size: 35px;
+				margin-top: 0;
+			}
+			.social-media-stick {
+				bottom: 0px;
+				top: inherit;
+				background-color: #000;
+				padding: 10px 0px;
+				left: 0px;
+				width: 100%;
+				display: flex !important;
+				justify-content: center;
+				a {
+					margin: 0 3px;
+				}
+			}
+		}
+		.video-bio {
+			padding-bottom: 50px;
+			.video-header {
+				height: 100vh;
+				video {
+					height: 100vh;
+				}
+				.viewport-header {
+					height: 100vh;
+				}
+			}
+			.bio-conent {
+				.dark-box {
+					h2 {
+						font-size: 22px;
+					}
+				}
+			}
+		}
+		.img-testimonial {
+			img {
+				height: 490px;
+			}
+		}
+		.footer {
+			padding-bottom: 140px;
+		}
+	}
+}
+@media (max-width: 1199px) {
+	.home.samsung {
+		.home-header {
+			display: none !important;
+		}
+		.home-banner-sams {
+			padding: 200px 0;
+			height: auto;
+			h1 {
+				font-size: 55px;
+				margin-top: 0;
+			}
+		}
+		.video-bio {
+			.video-header {
+				height: 80vw;
+				video {
+					height: 80vw;
+				}
+				.viewport-header {
+					height: 80vw;
+				}
+			}
+		}
+	}
+}
+@media (min-width: 1200px) {
+	.home.samsung {
+		.logo-menu-action {
+			display: flex;
+		}
+	}
+}
+@media (max-width: 991px) {
+	.home.samsung {
+		.home-banner-sams {
+			padding: 200px 0;
+			height: auto;
+			h1 {
+				font-size: 45px;
+				margin-top: 0;
+			}
+		}
+		.video-bio {
+			.video-header {
+				height: 100vh;
+				video {
+					height: 100vh;
+				}
+				.viewport-header {
+					height: 100vh;
+				}
+			}
+			.bio-conent {
+				.dark-box {
+					h2 {
+						font-size: 22px;
+					}
+				}
+			}
+		}
+		.img-testimonial {
+			img {
+				height: 690px;
+			}
 		}
 	}
 }

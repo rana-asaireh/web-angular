@@ -27,6 +27,7 @@ import { apiPaths } from '@shared/api-paths';
 import { LanguagesService } from '../../../dropdown-values/languages/languages.service';
 import { SkillsService } from '../../../dropdown-values/skills/skills.service';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-job-templates-form',
@@ -37,6 +38,8 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	@Output() formSubmitted = new EventEmitter();
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() formValue: any;
+	@Input() websiteSettings: WebsiteSettings | undefined;
+
 	label = 'settings.admin.forms.create';
 	orgStructureList: any[] = [];
 	selectedOrgStructure: OrgStructure | null = null;
@@ -190,7 +193,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (
-			changes.formValue.currentValue &&
+			changes.formValue?.currentValue &&
 			this.sector.config &&
 			this.functionalArea.config &&
 			this.education.config
@@ -280,6 +283,9 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 				this.onOrgStructureLevelUnitSelected(level, true);
 			});
 			this.label = 'settings.admin.forms.edit';
+		}
+		if (changes.websiteSettings?.currentValue && this.websiteSettings) {
+			this.setDefaultValues(this.websiteSettings);
 		}
 	}
 
@@ -551,6 +557,20 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			this.formGroup.get('years_of_experience_from')?.setValidators(Validators.required);
 			this.formGroup.get('years_of_experience_from')?.updateValueAndValidity();
 			(this.yearsOfExperienceFrom.validation || {}).required = true;
+		}
+	}
+
+	setDefaultValues(websiteSettings: WebsiteSettings): void {
+		if (websiteSettings.default_values && websiteSettings.default_values.job_post_sector) {
+			this.formGroup.controls.sector.patchValue(websiteSettings.default_values.job_post_sector._id);
+			this.sector = this.setupCurrentOption(
+				{
+					id: -1,
+					key: websiteSettings.default_values.job_post_sector._id,
+					value: websiteSettings.default_values.job_post_sector.job_post,
+				},
+				this.sector,
+			);
 		}
 	}
 }

@@ -1,0 +1,6 @@
+@import 'src/app/styles/variables';
+
+.form-control[readonly],
+.input-group-text {
+	background-color: $readonly-bg;
+}

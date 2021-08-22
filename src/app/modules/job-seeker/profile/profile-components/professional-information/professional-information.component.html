@@ -16,7 +16,14 @@
 				>{{ 'job_seeker.' + field.key | translate }}
 				{{ field.value.type === 'money' ? '(' + currency + ')' : '' }}</span
 			>
-			<span class="font-weight-bold">{{ fields[field.key] | fieldParser: field.value.type }}</span>
+			<span class="font-weight-bold">
+				{{
+					(schemaGeneratorService.mapTranslationsPrefix(field.key)
+						? schemaGeneratorService.mapTranslationsPrefix(field.key) + '.'
+						: '') + (fields[field.key] | fieldParser: field.value.type)
+						| translate: { Default: (fields[field.key] | fieldParser: field.value.type) }
+				}}
+			</span>
 		</div>
 	</div>
 </div>

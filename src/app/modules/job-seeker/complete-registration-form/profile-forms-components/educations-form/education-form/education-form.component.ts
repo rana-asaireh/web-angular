@@ -1,0 +1,264 @@
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { FormArray, FormGroup } from '@angular/forms';
+import { CountriesAndCitiesService } from '../../../../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
+import { EducationLevelsService } from '../../../../../admin/dropdown-values/education-levels/education-levels.service';
+import { UniversitiesService } from '../../../../../admin/dropdown-values/universities/universities.service';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
+import { StudyMajorsService } from '../../../../../admin/dropdown-values/study-majors/study-majors.service';
+import { SchemaGeneratorService } from '../../../services/schema-generator.service';
+import { CompleteRegistrationFormService } from '../../../services/complete-registration-form.service';
+import { DROPDOWN_VALUES_SECTION_TYPES, GRADES } from '@shared/constants';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { ExperienceLevel } from '@shared/models/experience-levels.model';
+import { HighestEducation } from '@shared/models/profile.model';
+
+@Component({
+	selector: 'hyr-education-form',
+	templateUrl: './education-form.component.html',
+	styleUrls: ['./education-form.component.scss'],
+})
+export class EducationFormComponent implements OnInit, OnChanges {
+	@Input() formGroup: FormGroup = new FormGroup({});
+	@Input() experiencesLevels: ExperienceLevel[] = [];
+	@Input() educationForm: any;
+	@Input() fields: any;
+	@Input() index!: number;
+	@Input() selectedCountry = '';
+	@Input() selectedHighestEducation: HighestEducation = {
+		__v: 0,
+		_id: '',
+		job_post: '',
+		job_post_enabled: false,
+		job_seeker: '',
+		job_seeker_enabled: false,
+		order: 1,
+		id: 1,
+		key: '',
+	};
+	@Input() websiteSettings!: WebsiteSettings;
+	@Input() fieldsList = [];
+
+	// form inputs
+	@Input() country = this.schemaGeneratorService.generateSchema('country');
+	@Input() city = this.schemaGeneratorService.generateSchema('city');
+	@Input() universityOrSchool = this.schemaGeneratorService.generateSchema('university_or_school', true);
+	@Input() fieldOfStudy = this.schemaGeneratorService.generateSchema('field_of_study', true);
+	@Input() educationalQualification = this.schemaGeneratorService.generateSchema('educational_qualification');
+	@Input() gradingSystem = this.schemaGeneratorService.generateSchema('grading_system');
+	@Input() grade = this.schemaGeneratorService.generateSchema('grade');
+	@Input() startDate = this.schemaGeneratorService.generateSchema('start_date');
+	@Input() endDate = this.schemaGeneratorService.generateSchema('end_date');
+	@Input() currentlyStudying = this.schemaGeneratorService.generateSchema('currently_studying', false);
+	currentSelectedHighEducation = '';
+	selectedCountryId = '';
+
+	constructor(
+		private countriesAndCitiesService: CountriesAndCitiesService,
+		private educationLevelsService: EducationLevelsService,
+		private universitiesService: UniversitiesService,
+		public modalService: NgbModal,
+		public translateService: TranslateService,
+		private studyMajorsService: StudyMajorsService,
+		private schemaGeneratorService: SchemaGeneratorService,
+		private completeRegistrationFormService: CompleteRegistrationFormService,
+	) {}
+
+	ngOnInit(): void {
+		this.getCountriesList();
+		this.getEducationQualificationsList();
+		this.getStudyMajorsList();
+		this.fillGradingSystemList();
+
+		// if default country exists load cities and universities for the default country
+		if (this.websiteSettings?.default_values?.jobseeker_country_of_residence) {
+			this.countryChanged(
+				{ id: this.websiteSettings?.default_values?.jobseeker_country_of_residence._id },
+				this.educationForms.length - 1,
+			);
+		}
+	}
+
+	ngOnChanges(changes: SimpleChanges): void {
+		// fill fields from the api
+		if (changes.fields?.currentValue) {
+			this.fieldsList = changes.fields.currentValue;
+		} else if (changes.selectedHighestEducation?.currentValue) {
+			// update education qualifications based on highest education
+			this.getEducationQualificationsList();
+			// TODO:: get highest education value on change to hide university_or_school and field_of_study and later this should be dynamic from backend
+			this.currentSelectedHighEducation = changes.selectedHighestEducation?.currentValue?.value;
+			this.educationForms.controls.forEach((_, index: number) => {
+				setTimeout(() => {
+					this.educationFormGroup(index).controls.educational_qualification.patchValue([]);
+					this.getEducationQualificationsList('', changes.selectedHighestEducation?.currentValue.id);
+				});
+			});
+		}
+
+		// get universities for selected country
+		if (this.selectedCountry) {
+			this.getUniversitiesList('', this.selectedCountry);
+		}
+	}
+
+	fillDropDownOptions(list: any, dropDown: string): void {
+		this.completeRegistrationFormService.fillDropDownOption(list).then((arrayList: any) => {
+			this[dropDown].options = arrayList;
+		});
+	}
+
+	educationFormGroup(index: number): FormGroup {
+		return this.educationForms.controls[index] as FormGroup;
+	}
+
+	get educationForms(): FormArray {
+		return this.formGroup.get('education_information') as FormArray;
+	}
+
+	fillGradingSystemList(): void {
+		this.fillDropDownOptions(GRADES, 'gradingSystem');
+	}
+
+	getCountriesList(searchQuery: any = ''): void {
+		this.countriesAndCitiesService
+			.getCountriesList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+			.subscribe((data: any) => {
+				this.fillDropDownOptions(data.docs, 'country');
+			});
+	}
+
+	getEducationQualificationsList(searchQuery: any = '', order: number = -1): void {
+		this.educationLevelsService
+			.getEducationLevelsList(
+				{
+					name: searchQuery?.data?.term,
+					max_order: 'highest_education.order',
+				},
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
+			.subscribe((data: any) => {
+				let educationsLessThanHighestEducation = data.docs;
+				if (order !== -1) {
+					educationsLessThanHighestEducation = data.docs.filter((education: any) => {
+						return (education && education.order) <= order;
+					});
+				}
+
+				this.fillDropDownOptions(educationsLessThanHighestEducation, 'educationalQualification');
+			});
+	}
+
+	getCitiesList(searchQuery: any = ''): void {
+		this.countriesAndCitiesService
+			.getCitiesList(
+				this.selectedCountryId,
+				{ name: searchQuery?.data?.term },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
+			.subscribe((data: any) => {
+				this.fillDropDownOptions(data.docs, 'city');
+			});
+	}
+
+	getStudyMajorsList(searchQuery: any = ''): void {
+		this.studyMajorsService
+			.getStudyMajorsList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+			.subscribe((data: any) => {
+				this.fillDropDownOptions(data.docs, 'fieldOfStudy');
+			});
+	}
+
+	getUniversitiesList(searchQuery: any = '', country = ''): void {
+		if (country) {
+			this.universitiesService
+				.geUniversitiesList(
+					{ name: searchQuery?.data?.term },
+					country,
+					DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+				)
+				.subscribe((data: any) => {
+					this.fillDropDownOptions(data.docs, 'universityOrSchool');
+				});
+		}
+	}
+
+	// update cities list on country change
+	countryChanged(event: any, educationIndex: number = 0): void {
+		this.selectedCountryId = event.id;
+		if (this.selectedCountryId) {
+			// reset cities and universities
+			this.educationFormGroup(educationIndex).controls.city?.patchValue([]);
+			this.educationFormGroup(educationIndex).controls.university_or_school?.patchValue([]);
+			this.getCitiesList();
+			this.getUniversitiesList('', this.selectedCountryId);
+		}
+	}
+
+	countryCleared(educationIndex: number = 0): void {
+		this.educationFormGroup(educationIndex).controls.city?.patchValue([]);
+		this.educationFormGroup(educationIndex).controls.university_or_school?.patchValue([]);
+		this.getCountriesList();
+	}
+
+	// match grade value when grading changed
+	gradingChanged(): void {
+		this.educationForms.controls.forEach((_, index: number) => {
+			if (this.grade.validation) {
+				this.grade.validation.max = this.educationFormGroup(index).controls.grading_system?.value;
+			}
+			this.educationFormGroup(index).controls.grade.patchValue(
+				this.educationFormGroup(index).controls.grading_system.value,
+			);
+		});
+	}
+
+	removeEducationFrom(index: number): void {
+		const modal = this.modalService.open(ModalComponent, { centered: true });
+
+		modal.componentInstance.body = this.translateService.instant(
+			'job_seeker.are_you_sure_want_to_remove_education',
+		);
+
+		modal.result
+			.then(() => {
+				this.educationForms.removeAt(index);
+			})
+			.catch(() => {})
+			.finally();
+	}
+
+	// check if should show the field based on the backend
+	checkFieldAvailable(fieldName: string): number {
+		return this.fieldsList.filter((field: any) => field.name === fieldName).length;
+	}
+
+	setDefaultValues(websiteSettings: WebsiteSettings): void {
+		if (websiteSettings.default_values?.jobseeker_country_of_residence) {
+			this.country.value = websiteSettings.default_values.jobseeker_country_of_residence._id;
+			this.country = this.setupCurrentOption(
+				{
+					id: -1,
+					key: websiteSettings.default_values.jobseeker_country_of_residence._id,
+					value: websiteSettings.default_values.jobseeker_country_of_residence.job_seeker,
+				},
+				this.country,
+			);
+			this.selectedCountryId = websiteSettings.default_values.jobseeker_country_of_residence._id;
+			this.getCitiesList();
+			this.getUniversitiesList('', this.selectedCountryId);
+		}
+	}
+
+	setupCurrentOption(currentOption: { id: number; key: string; value: string }, input: InputBase): InputBase<{}> {
+		return {
+			...input,
+			config: {
+				...input.config,
+				currentOption,
+			},
+		};
+	}
+}
