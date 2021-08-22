@@ -16,7 +16,8 @@
 			{{
 				(schemaGeneratorService.mapTranslationsPrefix(field.key)
 					? schemaGeneratorService.mapTranslationsPrefix(field.key) + '.'
-					: '') + (fields[field.key] | fieldParser: field.value.type) | translate
+					: '') + (fields[field.key] | fieldParser: field.value.type)
+					| translate: { Default: (fields[field.key] | fieldParser: field.value.type) }
 			}}
 		</div>
 		<hyr-empty-profile-section *ngIf="!(schema | fieldsFilter)?.length"></hyr-empty-profile-section>

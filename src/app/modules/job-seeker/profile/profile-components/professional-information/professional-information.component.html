@@ -20,7 +20,8 @@
 				{{
 					(schemaGeneratorService.mapTranslationsPrefix(field.key)
 						? schemaGeneratorService.mapTranslationsPrefix(field.key) + '.'
-						: '') + (fields[field.key] | fieldParser: field.value.type) | translate
+						: '') + (fields[field.key] | fieldParser: field.value.type)
+						| translate: { Default: (fields[field.key] | fieldParser: field.value.type) }
 				}}
 			</span>
 		</div>

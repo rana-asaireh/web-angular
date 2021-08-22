@@ -137,7 +137,7 @@ export class SchemaGeneratorService {
 			return 'studyMajors';
 		} else if (key === 'educational_qualification' || key === 'highest_education') {
 			return 'educationalLevels';
-		} else if (key === 'sector') {
+		} else if (key === 'sector' || key === 'sector_experience') {
 			return 'sectors';
 		} else if (key === 'functionalAreas' || key === 'functional_area') {
 			return 'functionalAreas';
