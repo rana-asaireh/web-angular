@@ -85,6 +85,7 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 					config: {
 						classes: 'w-100',
 						isReadOnly: !!index,
+						isSearchable: true,
 					},
 					options: level.units.map((unit, unitIndex) => {
 						return {
