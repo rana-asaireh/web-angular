@@ -71,7 +71,9 @@ export class CompleteRegistrationFormService {
 										education.start_date = yearMonthDay(education.start_date);
 									}
 									if (education.end_date) {
-										education.end_date = yearMonthDay(education.end_date);
+										education.end_date = education.currently_studying
+											? null
+											: yearMonthDay(education.end_date);
 									}
 									return education;
 								}),
@@ -177,8 +179,8 @@ export class CompleteRegistrationFormService {
 			listArray.map((item: any, index: number) => {
 				this.optionsList.push({
 					id: index,
-					key: item._id,
-					value: item.job_seeker,
+					key: item._id || item.toString(),
+					value: item.job_seeker || item.toString(),
 				});
 				resolve(this.optionsList);
 			});

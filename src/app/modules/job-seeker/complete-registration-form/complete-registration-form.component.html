@@ -76,14 +76,14 @@
 					>
 					</hyr-skills-form>
 
-					<hyr-education-form
+					<hyr-educations-form
 						[formGroup]="formGroup"
 						[fields]="section.fields"
 						[selectedHighestEducation]="selectedHighestEducation"
 						[sectionFormData]="sectionFormData && sectionFormData[section.label]"
 						[websiteSettings]="websiteSettings"
 						*ngSwitchCase="'education_information'"
-					></hyr-education-form>
+					></hyr-educations-form>
 
 					<hyr-highest-education-form
 						[formGroup]="formGroup"

@@ -506,7 +506,6 @@
 			"salary_benefits": "Salary Benefits",
 			"show_yearly_benefits": "Show Yearly Benefits",
 			"no_units_found": "No Units Found",
-			"offer_settings": "Offer Settings",
 			"salary_scale": "Salary Scale",
 			"salary_scale_structure": "Salary Scale Structure",
 			"internal_benchmarking": "Internal Benchmarking",
@@ -889,7 +888,8 @@
 		"empty_section": "N/A",
 		"suggested_jobs": "Suggested Jobs",
 		"view_all_jobs": "View All Jobs",
-		"redirect_to_all_jobs_message": "You'll be redirected to the all jobs page, if you leave before saving, your changes will be lost."
+		"redirect_to_all_jobs_message": "You'll be redirected to the all jobs page, if you leave before saving, your changes will be lost.",
+		"cv_is_required": "CV is required"
 	},
 	"others": {
 		"import": "Import",
@@ -1703,5 +1703,6 @@
 		"job_post": "Job Post",
 		"sign_up": "Sign up",
 		"submitted_successfully": "Submitted successfully"
-	}
+	},
+	"data_translations": {}
 }

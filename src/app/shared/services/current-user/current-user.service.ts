@@ -50,7 +50,11 @@ export class CurrentUserService {
 		if (location.hostname.includes('samsung')) {
 			this.titleService.setTitle(WEBSITE_TITLES.SAMSUNG);
 			(document.querySelector('#appIcon') as HTMLLinkElement).href = WEBSITE_FAV_ICONS.SAMSUNG;
-		} else if (location.hostname.includes('coolinc')) {
+		} else if (
+			location.hostname.includes('coolinc') ||
+			location.hostname.includes('localhost') ||
+			location.hostname.includes('staging')
+		) {
 			this.titleService.setTitle(WEBSITE_TITLES.COOLINC);
 			(document.querySelector('#appIcon') as HTMLLinkElement).href = WEBSITE_FAV_ICONS.COOLINC;
 		}

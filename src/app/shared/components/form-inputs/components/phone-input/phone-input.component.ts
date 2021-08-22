@@ -90,7 +90,7 @@ export class PhoneInputComponent implements OnInit, AfterViewInit, OnDestroy {
 
 	lookupCountry(): void {
 		this.phoneInputService.lookupCurrentCountry().subscribe((result: { country: string }) => {
-			this.tellInputInstance.setCountry(result.country);
+			this.tellInputInstance?.setCountry(result.country);
 		});
 	}
 }

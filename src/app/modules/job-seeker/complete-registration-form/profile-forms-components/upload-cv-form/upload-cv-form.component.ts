@@ -42,7 +42,7 @@ export class UploadCvFormComponent implements OnInit {
 				default: this.fb.control(true),
 			}),
 		);
-		if (this?.sectionFormData?.length) {
+		if (this?.sectionFormData?.length && this.sectionFormData.value && this.sectionFormData.value[0]) {
 			this.formGroup.get('cvs')?.patchValue(this.sectionFormData.value[0]);
 		}
 	}
