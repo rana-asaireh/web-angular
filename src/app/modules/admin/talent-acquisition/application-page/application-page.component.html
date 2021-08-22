@@ -8,7 +8,7 @@
 			<div class="text-body-color">
 				{{ 'man_power_plan.org_structure' | translate }}: {{ jobPost?.basic_details?.org_structure?.name }}
 			</div>
-			<div *ngIf="jobPost?.basic_details?.org_structure_units?.length">
+			<div *ngIf="jobPost?.basic_details?.org_structure_units?.length" class="d-flex">
 				<span class="text-body-color">{{ 'man_power_plan.units' | translate }}:</span>
 				<span
 					class="mr-2 text-body-color"
