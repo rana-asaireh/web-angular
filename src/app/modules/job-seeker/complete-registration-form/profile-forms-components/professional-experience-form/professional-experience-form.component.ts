@@ -48,6 +48,7 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 		options: [],
 		config: {
 			isSearchable: true,
+			translationsPrefix: 'sectors',
 		},
 		validation: {
 			required: true,
@@ -61,6 +62,7 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 		options: [],
 		config: {
 			isSearchable: true,
+			translationsPrefix: 'functionalAreas',
 		},
 		validation: {
 			required: true,
@@ -74,6 +76,7 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 		options: [],
 		config: {
 			isSearchable: true,
+			translationsPrefix: 'experienceLevels',
 		},
 		validation: {
 			required: true,

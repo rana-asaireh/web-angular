@@ -31,6 +31,7 @@
 	*ngIf="
 		checkFieldAvailable('university_or_school') &&
 		currentSelectedHighEducation !== 'High School' &&
+		selectedHighestEducation &&
 		selectedHighestEducation.job_seeker !== 'High School'
 	"
 >
@@ -38,7 +39,7 @@
 		controlName="university_or_school"
 		[form]="educationFormGroup(index)"
 		[input]="universityOrSchool"
-		(dropDownSearch)="getUniversitiesList($event)"
+		(dropDownSearch)="getUniversitiesList($event, educationFormGroup(index).value.country)"
 		(dropdownCleared)="getUniversitiesList()"
 	></hyr-form-input>
 </div>
@@ -47,6 +48,7 @@
 	*ngIf="
 		checkFieldAvailable('field_of_study') &&
 		currentSelectedHighEducation !== 'High School' &&
+		selectedHighestEducation &&
 		selectedHighestEducation.job_seeker !== 'High School'
 	"
 >
