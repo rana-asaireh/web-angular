@@ -26,6 +26,10 @@ export class HighestEducationFormComponent implements OnInit, OnChanges {
 		validation: {
 			required: true,
 		},
+		config: {
+			isSearchable: true,
+			translationsPrefix: 'educationalLevels',
+		},
 	});
 
 	constructor(

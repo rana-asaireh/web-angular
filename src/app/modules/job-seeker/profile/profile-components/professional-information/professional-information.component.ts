@@ -4,6 +4,7 @@ import { ProfileBaseComponent } from '../profile-base/profile-base.component';
 import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { SchemaGeneratorService } from '../../../complete-registration-form/services/schema-generator.service';
 
 @Component({
 	selector: 'hyr-professional-information',
@@ -25,8 +26,12 @@ export class ProfessionalInformationComponent extends ProfileBaseComponent imple
 
 	currency = '';
 
-	constructor(modalService: NgbModal, private websiteSettings: WebsiteSettingsService) {
-		super(modalService);
+	constructor(
+		modalService: NgbModal,
+		private websiteSettings: WebsiteSettingsService,
+		public schemaGeneratorService: SchemaGeneratorService,
+	) {
+		super(modalService, schemaGeneratorService);
 	}
 
 	ngOnInit(): void {
