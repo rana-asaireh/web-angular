@@ -119,7 +119,7 @@ export class SharedJobItemComponent implements OnInit {
 			visa_expiry_date: row.getCell(21).value
 				? yearMonthDay(generateDateObject(row.getCell(21).value))
 				: undefined,
-			job_post: row.getCell(22).text || undefined,
+			job_post: this.sharedJob.job_post._id,
 		};
 	}
 
