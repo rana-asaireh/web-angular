@@ -19,7 +19,7 @@ export class MyJobItemComponent implements OnInit {
 	ngOnInit(): void {
 		this.jobItem.stages = (this.jobItem.stages as Array<Stage2>).reverse();
 		this.currentStage =
-			this.jobItem.job_post.stages_clone.find((stage: Stage) => {
+			this.jobItem.job_post.stages_clone?.find((stage: Stage) => {
 				return stage._id === this.jobItem.current_stage.stage._id;
 			}) || null;
 	}
