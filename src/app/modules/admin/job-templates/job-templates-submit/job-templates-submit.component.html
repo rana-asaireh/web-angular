@@ -10,4 +10,8 @@
 	>
 	</hyr-button>
 </div>
-<hyr-job-templates-form (formSubmitted)="formSubmitted($event)" [formValue]="data"></hyr-job-templates-form>
+<hyr-job-templates-form
+	(formSubmitted)="formSubmitted($event)"
+	[formValue]="data"
+	[websiteSettings]="websiteSettings"
+></hyr-job-templates-form>

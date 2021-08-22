@@ -7,6 +7,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { downloadFile } from '@shared/utilities/download-file';
 import { FilesService } from '@shared/services/files.service';
 import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants';
+import { SchemaGeneratorService } from '../../../complete-registration-form/services/schema-generator.service';
 
 @Component({
 	selector: 'hyr-general-information',
@@ -14,8 +15,13 @@ import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants';
 	styleUrls: ['./general-information.component.scss'],
 })
 export class GeneralInformationComponent extends ProfileBaseComponent implements OnInit, OnChanges {
-	constructor(private sanitizer: DomSanitizer, modalService: NgbModal, private filesService: FilesService) {
-		super(modalService);
+	constructor(
+		private sanitizer: DomSanitizer,
+		modalService: NgbModal,
+		private filesService: FilesService,
+		public schemaGeneratorService: SchemaGeneratorService,
+	) {
+		super(modalService, schemaGeneratorService);
 	}
 
 	@Input() fullHeight = true;

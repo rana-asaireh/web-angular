@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { JobPosts } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -14,7 +14,7 @@ import { JobSeekerJobsService } from '../../job-seeker/jobs/job-seeker-jobs.serv
 		'./general-landing-page-styles.scss',
 	],
 })
-export class LandingPageWrapperComponent implements OnInit {
+export class LandingPageWrapperComponent implements OnInit, OnDestroy {
 	jobPosts: JobPosts = {
 		docs: [],
 		totalDocs: 0,
@@ -24,7 +24,7 @@ export class LandingPageWrapperComponent implements OnInit {
 	samsung = false;
 	coolinc = false;
 	general = false;
-
+	lastScrollTop = window.pageYOffset || document.documentElement.scrollTop;
 	constructor(
 		private router: Router,
 		private jobSeekerJobsService: JobSeekerJobsService,
@@ -40,6 +40,22 @@ export class LandingPageWrapperComponent implements OnInit {
 			location.hostname.includes('staging') ||
 			location.hostname.includes('localhost') ||
 			(!this.samsung && !this.coolinc);
+
+		document.addEventListener('scroll', this.scrollEventListener);
+	}
+
+	scrollEventListener(): void {
+		const st = window.pageYOffset || document.documentElement.scrollTop;
+		if (st > this.lastScrollTop) {
+			document.querySelector('#header')?.classList.add('header-fixed');
+		} else {
+			document.querySelector('#header')?.classList.remove('header-fixed');
+		}
+		this.lastScrollTop = st <= 0 ? 0 : st;
+	}
+
+	ngOnDestroy(): void {
+		document.removeEventListener('scroll', this.scrollEventListener);
 	}
 
 	redirectToAllJobs(): void {

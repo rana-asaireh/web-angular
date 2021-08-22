@@ -10,6 +10,8 @@ import { ExperienceLevelsService } from '../../../../admin/dropdown-values/exper
 import { FunctionalAreasService } from '../../../../admin/dropdown-values/functional-area/functional-areas.service';
 import { CompleteRegistrationFormService } from '../../services/complete-registration-form.service';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 
 @Component({
 	selector: 'hyr-professional-experience-form',
@@ -20,6 +22,7 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() fields: any;
 	@Input() sectionFormData: any;
+	@Input() websiteSettings!: WebsiteSettings;
 	fieldsList = [];
 	professionalExperiencesValue: any;
 	priorExperience: InputBase<string | boolean> = new Radio({
@@ -45,6 +48,7 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 		options: [],
 		config: {
 			isSearchable: true,
+			translationsPrefix: 'sectors',
 		},
 		validation: {
 			required: true,
@@ -58,6 +62,7 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 		options: [],
 		config: {
 			isSearchable: true,
+			translationsPrefix: 'functionalAreas',
 		},
 		validation: {
 			required: true,
@@ -71,6 +76,7 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 		options: [],
 		config: {
 			isSearchable: true,
+			translationsPrefix: 'experienceLevels',
 		},
 		validation: {
 			required: true,
@@ -179,13 +185,56 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 			});
 	}
 
+	initializeValidations(): void {
+		if (this.priorExperience.validation) {
+			this.priorExperience.validation.required =
+				this.completeRegistrationFormService.getFieldValidation('prior_work_experience', this.fields).exists ||
+				false;
+		}
+		if (this.sector.validation) {
+			this.sector.validation.required =
+				this.completeRegistrationFormService.getFieldValidation('sector_experience', this.fields).exists ||
+				false;
+		}
+		if (this.jobByTitle.validation) {
+			this.jobByTitle.validation.required =
+				this.completeRegistrationFormService.getFieldValidation('job_by_title', this.fields).exists || true;
+		}
+		if (this.functionalArea.validation) {
+			this.functionalArea.validation.required =
+				this.completeRegistrationFormService.getFieldValidation('functional_area', this.fields).exists || false;
+		}
+		if (this.experienceLevel.validation) {
+			this.experienceLevel.validation.required =
+				this.completeRegistrationFormService.getFieldValidation('experience_level', this.fields).exists ||
+				false;
+		}
+		if (this.yearOfExperience.validation) {
+			this.yearOfExperience.validation.required =
+				this.completeRegistrationFormService.getFieldValidation('years_of_experience', this.fields).exists ||
+				false;
+		}
+		if (this.lastMonthSalary.validation) {
+			this.lastMonthSalary.validation.required =
+				this.completeRegistrationFormService.getFieldValidation('last_month_salary', this.fields).exists ||
+				false;
+		}
+		if (this.expectedMonthlySalary.validation) {
+			this.expectedMonthlySalary.validation.required =
+				this.completeRegistrationFormService.getFieldValidation('expected_monthly_salary', this.fields)
+					.exists || false;
+		}
+	}
+
 	initializeForm(): void {
+		this.initializeValidations();
+
 		this.formGroup.addControl(
 			'professional_experience',
 			this.fb.group({
 				prior_work_experience: this.inputsGenerator.generateFormControl(this.priorExperience),
-				job_by_title: this.inputsGenerator.generateFormControl(this.sector),
-				sector_experience: this.inputsGenerator.generateFormControl(this.jobByTitle),
+				sector_experience: this.inputsGenerator.generateFormControl(this.sector),
+				job_by_title: this.inputsGenerator.generateFormControl(this.jobByTitle),
 				functional_area: this.inputsGenerator.generateFormControl(this.functionalArea),
 				experience_level: this.inputsGenerator.generateFormControl(this.experienceLevel),
 				years_of_experience: this.inputsGenerator.generateFormControl(this.yearOfExperience),
@@ -196,6 +245,24 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 
 		this.ref.detectChanges();
 		this.fillFormValues();
+		if (this.websiteSettings?.default_values?.jobseeker_sector && !this.getFieldValue('sector_experience')) {
+			this.setSectorDefaultValue(this.websiteSettings.default_values.jobseeker_sector);
+		}
+	}
+
+	setSectorDefaultValue(sectorValue: DropdownListItem): void {
+		this.formGroup.get('professional_experience')?.get('sector_experience')?.setValue(sectorValue._id);
+		this.sector = {
+			...this.sector,
+			config: {
+				...this.sector.config,
+				currentOption: {
+					id: -1,
+					key: sectorValue._id,
+					value: sectorValue.job_seeker,
+				},
+			},
+		};
 	}
 
 	fillFormValues(): void {
