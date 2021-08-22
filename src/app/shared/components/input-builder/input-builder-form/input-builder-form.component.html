@@ -54,7 +54,7 @@
 	>
 		<div class="col-md-7 pt-3 pl-0">
 			<h4 class="fs-16 font-weight-bold">{{ 'settings.form_builder.choices_list' | translate }}</h4>
-			<div class="col-11 px-0 form-group" *ngFor="let languageControl of inputValues.controls; let index = index">
+			<div class="col-11 px-0 form-group" *ngFor="let inputControl of inputValues.controls; let index = index">
 				<hyr-form-input controlName="choice" [input]="choice" [form]="inputValuesGroup(index)"></hyr-form-input>
 				<div class="position-absolute remove-btn z-index-1" *ngIf="this.inputValues.length > 1">
 					<hyr-button
@@ -63,9 +63,13 @@
 						(clicked)="removeInputValue(index)"
 					></hyr-button>
 				</div>
-			</div>
-			<div class="d-flex my-3 ml-n2">
-				<hyr-form-input [input]="withComment" [form]="formGroup"></hyr-form-input>
+				<div class="d-flex mb-3">
+					<hyr-form-input
+						controlName="withComment"
+						[input]="withComment"
+						[form]="inputValuesGroup(index)"
+					></hyr-form-input>
+				</div>
 			</div>
 		</div>
 		<hyr-button

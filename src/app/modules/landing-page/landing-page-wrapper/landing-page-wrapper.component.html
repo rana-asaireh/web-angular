@@ -20,12 +20,6 @@
 						class="text-secondary"
 						>Completed</a
 					>
-					<a
-						href="https://christineabunda15.wixsite.com/website-27/copy-of-on-going"
-						class="text-secondary"
-						target="_blank"
-						>On - Going</a
-					>
 					<hr />
 					<div class="font-weight-bold text-primary f-20">Business</div>
 					<a
@@ -47,7 +41,7 @@
 						target="_blank"
 						>Media Center</a
 					>
-					<a href="https://samsung.prod.hyrdd.io/jobs" class="text-secondary" target="_blank">Careers</a>
+					<a href="/jobs" class="text-secondary" target="_blank">Careers</a>
 					<hr />
 					<div class="d-flex">
 						<a [routerLink]="['/auth']" class="btn btn-primary w-50 mb-2 font-weight-bold mr-1 text-white">
@@ -77,7 +71,10 @@
 		</div>
 
 		<header class="d-none d-md-block">
-			<div class="container-fluid align-items-center logo-menu-action d-md-flex align-items-center home-header">
+			<div
+				class="container-fluid align-items-center logo-menu-action d-md-flex align-items-center home-header stick"
+				id="header"
+			>
 				<div id="logo">
 					<img src="../../../../assets/images/home-page/samsung/logo.png" alt="" />
 				</div>
@@ -98,13 +95,6 @@
 										href="https://www.samsungengineering.com/business/majorProject/common/mpList"
 										target="_blank"
 										>Completed</a
-									>
-								</li>
-								<li>
-									<a
-										href="https://christineabunda15.wixsite.com/website-27/copy-of-on-going"
-										target="_blank"
-										>On - Going</a
 									>
 								</li>
 							</ul>
@@ -137,7 +127,7 @@
 								>Media Center</a
 							>
 						</li>
-						<li><a href="https://samsung.prod.hyrdd.io/jobs" target="_blank">Careers</a></li>
+						<li><a href="/jobs" target="_blank">Careers</a></li>
 					</ul>
 				</nav>
 				<div class="register-login d-flex align-items-center justify-content-md-end flex-wrap flex-md-nowrap">
@@ -161,16 +151,18 @@
 				<div class="row sm-reverse">
 					<div class="col-md-12 flex-column text-center text-md-left">
 						<h1>UNLEASH YOUR <br />REAL POTENTIAL.</h1>
-						<a href="https://samsung.prod.hyrdd.io/jobs" class="btn btn-dark btn-lg"> Explore Jobs </a>
+						<a href="/jobs" class="btn btn-dark btn-lg"> Explore Jobs </a>
 					</div>
 				</div>
 			</div>
 			<div class="social-media-stick d-flex flex-md-column position-fixed">
-				<a href="https://www.facebook.com/samsungengineering" target="_blank"
+				<a href="http://facebook.com/samsungengineeringmena" target="_blank"
 					><img src="../../../../assets/images/home-page/samsung/facebook.svg" alt=""
 				/></a>
 				<a href="#"><img src="../../../../assets/images/home-page/samsung/twitter.svg" alt="" /></a>
-				<a href="#"><img src="../../../../assets/images/home-page/samsung/instagram.svg" alt="" /></a>
+				<a href="http://www.linkedin.com/in/samsungengineering-mena" target="_blank"
+					><img src="../../../../assets/images/home-page/samsung/linkedin-in.svg" alt=""
+				/></a>
 			</div>
 		</section>
 
@@ -198,7 +190,6 @@
 									WE’RE ON A MISSION TO BE THE GLOBAL TOP ENGINEERING BASED PROJECT MANAGEMENT COMPANY
 								</h2>
 								<p class="text-white">
-									we’re on a mission to be the global top engineering based project management company
 									by pairing with disruptive innovation, digital transformation, excellent engineering
 									and proven extensive project management, samsung engineering is able to delivery
 									superior values to clients.
@@ -451,12 +442,7 @@
 						<div class="why-sec-box position-relative">
 							<div class="content-section d-flex align-items-center flex-column">
 								<h2 class="text-white">LIFE AT SAMSUNG ENGINEERING</h2>
-								<a
-									href="https://christineabunda15.wixsite.com/website-27/blog"
-									target="_blank"
-									class="btn btn-dark btn-lg"
-									>Learn More</a
-								>
+								<a href="#" target="_blank" class="btn btn-dark btn-lg">Learn More</a>
 							</div>
 							<img src="../../../../assets/images/home-page/samsung/life-at-smasung.jpg" alt="" />
 						</div>
@@ -465,12 +451,7 @@
 						<div class="why-sec-box position-relative">
 							<div class="content-section d-flex align-items-center flex-column">
 								<h2 class="text-white">PERKS AT SAMSUNG ENGINEERING</h2>
-								<a
-									href="https://christineabunda15.wixsite.com/website-27/perks"
-									target="_blank"
-									class="btn btn-dark btn-lg"
-									>Learn More</a
-								>
+								<a href="#" target="_blank" class="btn btn-dark btn-lg">Learn More</a>
 							</div>
 							<img src="../../../../assets/images/home-page/samsung/perks-at-samsung.jpg" alt="" />
 						</div>
@@ -489,7 +470,12 @@
 							alt=""
 						/>
 						<h2>LEADERSHIP</h2>
-						<a href="#" class="btn btn-primary btn-white btn-lg mb-5">Discover</a>
+						<a
+							href="https://www.samsungengineering.com/aboutUs/leadership/common/view#vice"
+							target="_blank"
+							class="btn btn-primary btn-white btn-lg mb-5"
+							>Discover</a
+						>
 					</div>
 					<div class="box-black col-md-3 text-center mb-2 mb-md-0">
 						<img
@@ -498,7 +484,12 @@
 							alt=""
 						/>
 						<h2>AWARDS</h2>
-						<a href="#" class="btn btn-primary btn-white btn-lg mb-5">Discover</a>
+						<a
+							href="https://www.samsungengineering.com/aboutUs/awards/common/view"
+							target="_blank"
+							class="btn btn-primary btn-white btn-lg mb-5"
+							>Discover</a
+						>
 					</div>
 					<div class="box-black col-md-3 text-center mb-2 mb-md-0">
 						<img
@@ -516,7 +507,12 @@
 							alt=""
 						/>
 						<h2>GLOBAL OFFICES</h2>
-						<a href="#" class="btn btn-primary btn-white btn-lg mb-5">Discover</a>
+						<a
+							href="https://www.samsungengineering.com/aboutUs/globalOffice/common/goView"
+							target="_blank"
+							class="btn btn-primary btn-white btn-lg mb-5"
+							>Discover</a
+						>
 					</div>
 				</div>
 			</div>
@@ -532,27 +528,23 @@
 					</div>
 					<div class="col-md-6 p-0">
 						<div
-							class="talent-box text-center d-flex flex-column align-items-center justify-content-around"
+							class="talent-box text-center d-flex flex-column align-items-center justify-content-center"
 						>
 							<h2 class="text-white">TALENT COMMUNITY</h2>
-							<i>Register your profile and get noticed by our Recruitment Experts!</i>
-							<i
-								>By joining our talent community, though you have not officially applied for any
+							<p class="mb-3">Register your profile and get noticed by our Recruitment Experts!</p>
+							<p>
+								By joining our talent community, though you have not officially applied for any
 								particular position, our state-of-the-art AI matching technology will let our
-								Recruitment Experts know that</i
-							>
-							<i
-								>you are interested in joining our team and will suggest your profile to the best
-								suitable available vacancies, increasing your possibilities to get hired.</i
-							>
-							<i
-								>Join our growing Talent Community to keep up to date with our company vacancies and be
+								Recruitment Experts know that<br />
+								you are interested in joining our team and will suggest your profile to the best
+								suitable available vacancies, increasing your possibilities to get hired.
+							</p>
+							<p class="mb-3">
+								Join our growing Talent Community to keep up to date with our company vacancies and be
 								the first to know about new opportunities.
-							</i>
-							<i>Join our Talent Community!</i>
-							<a href="https://samsung.prod.hyrdd.io/jobs" class="btn btn-primary btn-white btn-lg"
-								>Join us</a
-							>
+							</p>
+							<p>Join our Talent Community!</p>
+							<a href="/jobs" class="btn btn-primary btn-white btn-lg">Join us</a>
 						</div>
 					</div>
 				</div>
@@ -563,12 +555,7 @@
 			<div class="container">
 				<div class="row d-flex align-items-center">
 					<div class="col-md-6 text-center text-md-left mb-2 mb-md-0">
-						<a
-							href="https://christineabunda15.wixsite.com/website-27/report-a-fraud"
-							class="btn btn-orange btn-lg"
-							target="_blank"
-							>Report a fraud</a
-						>
+						<a href="#" class="btn btn-orange btn-lg" target="_blank">Report a fraud</a>
 					</div>
 					<div class="col-md-6 text-center text-md-right">
 						<p class="text-white m-0">Global HR Center Samsung Engineering United Arab Emirates</p>

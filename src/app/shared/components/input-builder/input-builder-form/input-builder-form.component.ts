@@ -141,9 +141,10 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 		label: 'settings.form_builder.with_comment',
 		value: false,
 		config: {
-			labelClasses: 'font-weight-bold mx-0',
+			labelClasses: 'font-weight-bold mx-1',
 			hideTopLabel: true,
 			isSwitch: true,
+			switchSize: 'sm',
 		},
 	});
 	inputPlaceHolder: InputBase<string> = new TextBox({
@@ -200,7 +201,6 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 	initializeForm(): void {
 		// in update case init the values
 		if (this.inputData) {
-			this.withComment.value = this.inputData?.with_comment;
 			this.isRequired.value = this.inputData?.validations?.exists;
 			this.inputTypes.value = this.inputData.type;
 			this.inputPlaceHolder.value = this.inputData.placeholder;
@@ -221,9 +221,11 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 		// in update case init choices list values
 		this.inputData?.options?.forEach((option: any) => {
 			this.choice.value = option.option;
+			this.withComment.value = option.with_comment;
 			this.inputValues.push(
 				new FormGroup({
 					choice: this.inputsGenerator.generateFormControl(this.choice),
+					withComment: this.inputsGenerator.generateFormControl(this.withComment),
 				}),
 			);
 		});

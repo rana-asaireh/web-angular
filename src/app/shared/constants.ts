@@ -145,6 +145,7 @@ export const ADMIN_ROLES = {
 	VISA_MANAGEMENT_CREATE: 'management_create',
 	VISA_MANAGEMENT_DELETE: 'management_delete',
 	VISA_MANAGEMENT_UPDATE: 'management_update',
+	JOP_POSTS_BULK_IMPORT: 'import_job_posts',
 };
 
 export function getPaginationInitials(): Pagination {
@@ -194,6 +195,7 @@ export const USER_TYPES = {
 	ADMIN: 'Admin',
 	JOB_SEEKER: 'Jobseeker',
 	AGENCY: 'Agency',
+	SYSTEM: 'SystemUser',
 };
 export const GRADES = [4, 5, 7, 100];
 export const TOAST_DEFAULT_DELAY = 5000;
@@ -352,6 +354,7 @@ export const JOB_POST_ITEM_ACTIONS = {
 	APPROVE_JOB: 'approve_job',
 	REJECT_JOB: 'reject_job',
 	SHARE_TO_AGENCY: 'share_to_agency',
+	COPY_JOB_POST: 'copy_job_post',
 };
 
 export const SEARCH_BAR_FILTER_OPTIONS = [
@@ -413,6 +416,10 @@ export const MEETING_LINK_TYPES = {
 	OTHER: 'Other',
 };
 
+export const WEBSITE_FAV_ICONS = {
+	SAMSUNG: 'assets/images/home-page/samsung/samsung-logo.ico',
+	COOLINC: 'assets/images/home-page/cool-inc/cool-inc-logo.ico',
+};
 export const INPUT_BUILDER_TYPES = {
 	FREE_TEXT: { key: 'free_text', value: 'Free Text' },
 	MULTIPLE_CHOICES: { key: 'multiple_choices', value: 'Multiple Choices' },
@@ -453,7 +460,11 @@ export const WEBSITE_TITLES = {
 	SAMSUNG: 'Samsung Engineering',
 	COOLINC: 'COOL INC',
 };
-export const WEBSITE_FAV_ICONS = {
-	SAMSUNG: 'assets/images/home-page/samsung/samsung-logo.ico',
-	COOLINC: 'assets/images/home-page/cool-inc/cool-inc-logo.ico',
+export const COPY_JOB_POST_TYPES = {
+	NEW_VACANCY: 'new_vacancy',
+	REPLACEMENT: 'replacement',
+};
+export const BULK_JOB_POST_IMPORT_TYPE = {
+	REQUESTED: 'requested',
+	APPROVED: 'approved',
 };

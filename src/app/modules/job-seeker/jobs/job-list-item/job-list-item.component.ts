@@ -10,6 +10,7 @@ import { SocialButtonsComponent } from '@shared/components/social-buttons/social
 })
 export class JobListItemComponent {
 	@Input() jobPost: any;
+	@Input() isPublic = false;
 
 	constructor(private router: Router, private activatedRoute: ActivatedRoute, private modalService: NgbModal) {}
 

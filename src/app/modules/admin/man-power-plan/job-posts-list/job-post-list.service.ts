@@ -1,11 +1,14 @@
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
+import { Router } from '@angular/router';
 import { Injectable } from '@angular/core';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
 import { FIXED_ROLES, JOB_POST_ITEM_ACTIONS } from '@shared/constants';
 import { JobPost, JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
+import { CopyJobPostModalComponent } from './job-actions/copy-job-post-modal/copy-job-post-modal.component';
 
 @Injectable({
 	providedIn: 'root',
@@ -73,6 +76,13 @@ export class JobPostListService {
 			roles: [FIXED_ROLES.recruiter.key],
 			confirmationLabel: 'man_power_plan.publish_job_post_confirmation',
 		},
+		{
+			key: JOB_POST_ITEM_ACTIONS.COPY_JOB_POST,
+			label: 'man_power_plan.copy_job',
+			roles: [FIXED_ROLES.hiring_manager.key],
+			confirmationLabel: 'man_power_plan.copy_job',
+			icon: 'content_copy',
+		},
 	];
 
 	receivedJobActionsArr = [
@@ -95,7 +105,12 @@ export class JobPostListService {
 		},
 	];
 
-	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {}
+	constructor(
+		private http: HttpClient,
+		private currentUserService: CurrentUserService,
+		private modalService: NgbModal,
+		private router: Router,
+	) {}
 
 	createWithBasicDetails(data: JobPost): Observable<any> {
 		return this.http.post(`${apiPaths.admin.jobPosting.createWithBasicDetails}`, data);
@@ -230,13 +245,19 @@ export class JobPostListService {
 					action.key === 'cancel_job' ||
 					action.key === 'put_on_hold' ||
 					action.key === 'details' ||
-					action.key === 'share_to_agency'
+					action.key === 'share_to_agency' ||
+					action.key === 'copy_job_post'
 				);
 			});
 		} else if (status === 'Published - Expired') {
 			// close, cancel, open, details
 			return actionsBasedOnRole.filter(action => {
-				return action.key === 'cancel_job' || action.key === 're_open_job' || action.key === 'details';
+				return (
+					action.key === 'cancel_job' ||
+					action.key === 're_open_job' ||
+					action.key === 'details' ||
+					action.key === 'copy_job_post'
+				);
 			});
 		} else if (status === 'Published - On Hold') {
 			// cancel, open, details
@@ -275,11 +296,13 @@ export class JobPostListService {
 		}
 		// here we need to check if the current user is recruiter so we show him publish action if job post was approved
 		else if (
+			jobPostApproved &&
 			(this.currentUserService.isSuperAdmin() ||
 				jobPost.basic_details.recruiters.some(recruiter => {
 					return recruiter._id === this.currentUserService.getUserData().user._id;
-				})) &&
-			jobPostApproved
+				}) ||
+				(this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) &&
+					!jobPost.basic_details.recruiters.length))
 		) {
 			return this.receivedJobActionsArr.filter(action => {
 				return action.key.includes(JOB_POST_ITEM_ACTIONS.PUBLISH_JOB);
@@ -301,5 +324,35 @@ export class JobPostListService {
 					return data;
 				}),
 			);
+	}
+
+	getBulkJobPostTemplate(): Observable<any> {
+		const headers = new HttpHeaders().set('Content-Type', 'application/x-www-form-urlencoded; charset=UTF-8');
+		return this.http.get(apiPaths.admin.jobPosting.getBulkJobPostsTemplate, { headers, responseType: 'blob' }).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	copyJobPostAction(id = ''): void {
+		const copyJobPost = this.modalService.open(CopyJobPostModalComponent, { centered: true });
+		copyJobPost.result.then(
+			(data: any) => {
+				this.navigateToCopyJobPost(id, data);
+			},
+			() => {},
+		);
+	}
+
+	navigateToCopyJobPost(id = '', params = {}): void {
+		this.router.navigate([`/admin/man-power-plan/edit-vacancy/${id}`], {
+			queryParams: params,
+		});
+	}
+	uploadBulkJobPosts(posts: any, statusOnImport = ''): Observable<any> {
+		return this.http.patch(apiPaths.admin.jobPosting.uploadBulkJobPosts, posts, {
+			params: new HttpParams().append('status_on_import', statusOnImport),
+		});
 	}
 }

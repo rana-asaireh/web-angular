@@ -17,7 +17,6 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 })
 export class JobQuestionsBuilderListComponent implements OnInit {
 	jobQuestionGroupsList: JobQuestions = { docs: [], limit: 0, totalDocs: 0, totalPages: 0 };
-	loading = false;
 	pagination: Pagination = getPaginationInitials();
 	searchQuery: any = {
 		query: '',
@@ -37,7 +36,6 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.loading = true;
 		this.initRoles();
 		this.getJobQuestionGroupsList();
 	}
@@ -55,13 +53,11 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 		this.jobQuestionsService.getAll(page, searchQuery).subscribe(
 			(data: JobQuestions) => {
 				this.setPagination(page, data.totalDocs, data.limit);
-				this.loading = false;
 				this.loaded = true;
 				this.jobQuestionGroupsList = data;
 			},
 			() => {
 				this.loaded = true;
-				this.loading = false;
 			},
 		);
 	}
@@ -79,7 +75,6 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 	}
 
 	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
-		this.loading = true;
 		this.searchQuery.query = $event.query;
 		this.searchQuery.filter = $event.filter;
 		this.getJobQuestionGroupsList(1, this.searchQuery);
@@ -87,7 +82,6 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
-		this.loading = true;
 		this.getJobQuestionGroupsList(event, this.searchQuery);
 	}
 
@@ -103,12 +97,9 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 		modal.result
 			.then(result => {
 				if (result) {
-					this.loading = true;
 					this.jobQuestionsService.delete(form._id, form.deleted).subscribe(
 						() => {},
-						() => {
-							this.loading = false;
-						},
+						() => {},
 						() => {
 							this.getJobQuestionGroupsList();
 						},

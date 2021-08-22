@@ -321,6 +321,9 @@ export const apiPaths = {
 			action: `${environment.apiPath}/job-post/{id}/action/{action}`,
 			getAdminById: `${environment.apiPath}/admins/{id}`,
 			inviteNominatedCandidate: `${environment.apiPath}/job-post/{id}/invite-nominated-candidate`,
+			copy: `${environment.apiPath}/job-post/{id}/copy`,
+			getBulkJobPostsTemplate: `${environment.apiPath}/job-post/bulk-job-posts-template`,
+			uploadBulkJobPosts: `${environment.apiPath}/job-post/bulk-job-posts-import`,
 		},
 		stagesBuilder: {
 			// TODO: update to the right paths
@@ -389,6 +392,7 @@ export const apiPaths = {
 		updateTheme: environment.apiPath + '/theme-settings/',
 		getTheme: environment.apiPath + '/theme-settings/',
 		getWebsiteSettings: environment.apiPath + '/website-settings',
+		currentCountryLookup: `https://ipinfo.io`,
 	},
 	candidate_search: {
 		get: `${environment.apiPath}/candidate-search`,
@@ -414,5 +418,8 @@ export const apiPaths = {
 	},
 	dashboard: {
 		advancedFilters: `${environment.apiPath}/dashboard/advanced-filter`,
+	},
+	technical_settings: {
+		defaultValues: `${environment.apiPath}/default-values`,
 	},
 };

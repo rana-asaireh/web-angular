@@ -73,7 +73,9 @@
 		"signup": "Sign Up",
 		"already_have_account": "already have account?",
 		"cancel": "cancel",
-		"created_successfully": "your account has been created successfully, please check your email for the confirmation link"
+		"created_successfully": "your account has been created successfully, please check your email for the confirmation link",
+		"national_id": "National ID",
+		"national_id_placeholder": "Enter National ID"
 	},
 	"login": {
 		"email": "Email",
@@ -507,7 +509,6 @@
 			"salary_benefits": "Salary Benefits",
 			"show_yearly_benefits": "Show Yearly Benefits",
 			"no_units_found": "No Units Found",
-			"offer_settings": "Offer Settings",
 			"salary_scale": "Salary Scale",
 			"salary_scale_structure": "Salary Scale Structure",
 			"internal_benchmarking": "Internal Benchmarking",
@@ -572,11 +573,11 @@
 			"enter_category_name": "Enter category name",
 			"create": "Create",
 			"created_successfully": "Created successfully",
-			"edit_category": "Edit Category",
-			"delete_category": "Delete Category",
-			"edit_check_list_item": "Edit Checklist Item",
-			"delete_check_list_item": "Delete Checklist Item",
-			"add_new_check_list_item": "Add Checklist Item",
+			"edit_category": "Edit category",
+			"delete_category": "Delete category",
+			"edit_check_list_item": "Edit check list item",
+			"delete_check_list_item": "Delete check list item",
+			"add_new_check_list_item": "Add check list item",
 			"document_upload": "Document upload",
 			"two_way_upload": "Two way upload",
 			"recruiter": "Recruiter",
@@ -599,28 +600,6 @@
 			"exclude_candidate_nationalities": "Exclude candidate nationalities",
 			"exclude_countries_of_residence": "Exclude countries of residence",
 			"country_of_residence": "Country Of Residence"
-		},
-		"job_questions": {
-			"questionnaire": "Questionnaire",
-			"questionnaires": "Questionnaires",
-			"no_job_questions": "No Job Questions",
-			"add_new_job_question": "Add New Job Question",
-			"add_new_job_questionnaire": "Add New Job Questionnaire",
-			"create_new_job_questionnaire": "Create New Job Questionnaire",
-			"update_job_questionnaire": "Update Job Questionnaire",
-			"job_questionnaire_name": "Job Questionnaire Name",
-			"insert_new_question": "Insert New Question",
-			"add_new_question": "Add New Question",
-			"update_question": "Update Question",
-			"questionnaire_added_successfully": "New Questionnaire Added Successfully",
-			"questionnaire_updated_successfully": "Questionnaire Updated Successfully",
-			"questions_form": "Questions Form",
-			"delete_questionnaire_modal_text": "Are you sure you want to delete {{group_name}}?",
-			"question_deleted_successfully": "Question Deleted Successfully",
-			"are_you_sure_want_to_remove_question": "Are you sure you want to remove this question?",
-			"no_questions_groups_found": "No Questions Groups Found",
-			"questionnaire_form": "Questionnaire Form",
-			"please_answer_following_questions_before_apply_job": "Please answer the following questions before apply job"
 		},
 		"job_questions": {
 			"questionnaire": "Questionnaire",
@@ -705,7 +684,9 @@
 		}
 	},
 	"job_seeker": {
+		"insert_languages": "Insert Languages",
 		"cvs": "Upload CV",
+		"education_levels": "Education Levels",
 		"work_experiences": "Work Experience",
 		"company": "Company",
 		"first_name": "First Name",
@@ -908,9 +889,13 @@
 		"you_have_no_scheduled_interviews_yet": "You have no scheduled interviews yet",
 		"skills_length_invalid": "you must select 3 to 5 skills",
 		"empty_section": "N/A",
-		"suggested_jobs": "Suggested Jobs"
+		"suggested_jobs": "Suggested Jobs",
+		"view_all_jobs": "View All Jobs",
+		"redirect_to_all_jobs_message": "You'll be redirected to the all jobs page, if you leave before saving, your changes will be lost.",
+		"cv_is_required": "CV is required"
 	},
 	"others": {
+		"import": "Import",
 		"submit": "Submit",
 		"back": "Back",
 		"shared.modals.ok": "ok",
@@ -1194,6 +1179,20 @@
 		"edit_job": "Edit Job",
 		"country_of_residence": "Country Of Residence",
 		"jobs": "Jobs",
+		"import_jobs": "Import Bulk Jobs",
+		"import_jobs_modal_title": "Import Job Posts",
+		"download_template": "Download Bulk Jobs Template",
+		"requested_on_import": "Requested on import",
+		"approved_on_import": "Approved on import",
+		"none_on_import": "None",
+		"bulk_import_success": "Job Posts has been imported successfully",
+		"copy_job": "Copy Job Post",
+		"copy_job_button": "Copy and Request Job Post",
+		"new_vacancy": "New vacancy",
+		"replacement": "Replacement",
+		"replacements": "Replacements",
+		"applicants_names": "Applicants names",
+		"copy_job_success": "job post copied and requested successfully",
 		"is_visible_on_job_seeker_side": "Is visible on job seeker side"
 	},
 	"talent_acquisition": {
@@ -1699,5 +1698,14 @@
 		"2021_cool_inc_all_rights_reserved": "© 2021 COOL INC. All rights reserved.",
 		"follow_us": "Follow us",
 		"reward_and_recognition_programs": "Reward and Recognition Programs"
-	}
+	},
+	"technical_settings": {
+		"add_national_id": "Add National ID",
+		"default_values": "Default Values",
+		"job_seeker": "Job Seeker",
+		"job_post": "Job Post",
+		"sign_up": "Sign up",
+		"submitted_successfully": "Submitted successfully"
+	},
+	"data_translations": {}
 }

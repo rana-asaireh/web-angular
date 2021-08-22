@@ -74,7 +74,9 @@
 			"signup": "Sign Up",
 			"already_have_account": "already have account?",
 			"cancel": "cancel",
-			"created_successfully": "your account has been created successfully, please check your email for the confirmation link"
+			"created_successfully": "your account has been created successfully, please check your email for the confirmation link",
+			"national_id": "National ID",
+			"national_id_placeholder": "Enter National ID"
 		},
 		"login": {
 			"email": "Email",
@@ -491,7 +493,6 @@
 			"offer_settings.salary_benefits": "Salary Benefits",
 			"offer_settings.show_yearly_benefits": "Show Yearly Benefits",
 			"offer_settings.no_units_found": "No Units Found",
-			"offer_settings.offer_settings": "Offer Settings",
 			"offer_settings.salary_scale": "Salary Scale",
 			"offer_settings.salary_scale_structure": "Salary Scale Structure",
 			"offer_settings.internal_benchmarking": "Internal Benchmarking",
@@ -550,11 +551,11 @@
 			"stages_builder.enter_category_name": "Enter category name",
 			"stages_builder.create": "Create",
 			"stages_builder.created_successfully": "Created successfully",
-			"stages_builder.edit_category": "Edit Category",
-			"stages_builder.delete_category": "Delete Category",
-			"stages_builder.edit_check_list_item": "Edit Checklist Item",
-			"stages_builder.delete_check_list_item": "Delete Checklist Item",
-			"stages_builder.add_new_check_list_item": "Add Checklist Item",
+			"stages_builder.edit_category": "Edit category",
+			"stages_builder.delete_category": "Delete category",
+			"stages_builder.edit_check_list_item": "Edit check list item",
+			"stages_builder.delete_check_list_item": "Delete check list item",
+			"stages_builder.add_new_check_list_item": "Add check list item",
 			"stages_builder.document_upload": "Document upload",
 			"stages_builder.two_way_upload": "Two way upload",
 			"stages_builder.recruiter": "Recruiter",
@@ -652,7 +653,9 @@
 			"job_templates.restore_form_modal_text": "Are you sure you want to restore {{template}}?"
 		},
 		"job_seeker": {
+			"insert_languages": "Insert Languages",
 			"cvs": "Upload CV",
+			"education_levels": "Education Levels",
 			"work_experiences": "Work Experience",
 			"company": "Company",
 			"first_name": "First Name",
@@ -855,9 +858,13 @@
 			"you_have_no_scheduled_interviews_yet": "You have no scheduled interviews yet",
 			"skills_length_invalid": "you must select 3 to 5 skills",
 			"empty_section": "N/A",
-			"suggested_jobs": "Suggested Jobs"
+			"suggested_jobs": "Suggested Jobs",
+			"view_all_jobs": "View All Jobs",
+			"redirect_to_all_jobs_message": "You'll be redirected to the all jobs page, if you leave before saving, your changes will be lost.",
+			"cv_is_required": "CV is required"
 		},
 		"others": {
+			"import": "Import",
 			"submit": "Submit",
 			"back": "Back",
 			"shared.modals.ok": "ok",
@@ -1141,6 +1148,20 @@
 			"edit_job": "Edit Job",
 			"country_of_residence": "Country Of Residence",
 			"jobs": "Jobs",
+			"import_jobs": "Import Bulk Jobs",
+			"import_jobs_modal_title": "Import Job Posts",
+			"download_template": "Download Bulk Jobs Template",
+			"requested_on_import": "Requested on import",
+			"approved_on_import": "Approved on import",
+			"none_on_import": "None",
+			"bulk_import_success": "Job Posts has been imported successfully",
+			"copy_job": "Copy Job Post",
+			"copy_job_button": "Copy and Request Job Post",
+			"new_vacancy": "New vacancy",
+			"replacement": "Replacement",
+			"replacements": "Replacements",
+			"applicants_names": "Applicants names",
+			"copy_job_success": "job post copied and requested successfully",
 			"is_visible_on_job_seeker_side": "Is visible on job seeker side"
 		},
 		"talent_acquisition": {
@@ -1624,7 +1645,7 @@
 			"offer": "Offer",
 			"we_are_looking_for_talent_like_you": "We are looking for talent like you.",
 			"cool_inc_searches_the_world_to_bring_the_very_best_in_luxury_lifestyle_experiences_direct_to_the_kingdom_of_saudi_arabia": "cool Inc searches the world to bring the very best in luxury lifestyle experiences direct to the Kingdom of Saudi Arabia.",
-			"every_cool_inc_experience_will_be_a_first_in_and_for_saudi_arabia": "Every Cool Inc experience will be a first in and for Saudi Arabia - creating a more vibrant lifestyle for residents and visitors, building exciting careers for those with ambition, and sparking investment opportunities for individuals, businesses and brands.",
+			"every_cool_inc_experience_will_be_a_first_in_and_for_saudi_arabia": "every cool inc experience will be a first in and for saudi arabia - creating a more vibrant lifestyle for residents and visitors, building exciting careers for those with ambition, and sparking investment opportunities for individuals, businesses and brands.",
 			"why_join_us": "Why join us",
 			"a_bright_future": "A bright future",
 			"with_us_you_ll_work_with_some_of_the_world_s_leading_brands_and_gain_insight_into_what_it_takes_to_create_and_deliver_exceptional_experiences_in_hospitality_dining_wellness_and_recreation": "With us, you’ll work with some of the world’s leading brands and gain insight into what it takes to create and deliver exceptional experiences in hospitality, dining, wellness and recreation.",
@@ -1646,7 +1667,16 @@
 			"2021_cool_inc_all_rights_reserved": "© 2021 COOL INC. All rights reserved.",
 			"follow_us": "Follow us",
 			"reward_and_recognition_programs": "Reward and Recognition Programs"
-		}
+		},
+		"technical_settings": {
+			"add_national_id": "Add National ID",
+			"default_values": "Default Values",
+			"job_seeker": "Job Seeker",
+			"job_post": "Job Post",
+			"sign_up": "Sign up",
+			"submitted_successfully": "Submitted successfully"
+		},
+		"data_translations": {}
 	},
 	"ar": {
 		"dashboard": {
@@ -1723,7 +1753,9 @@
 			"signup": "اشتراك",
 			"already_have_account": "لديك حساب بالفعل؟",
 			"cancel": "إلغاء",
-			"created_successfully": "تم إنشاء حسابك بنجاح ، يرجى التحقق من بريدك الإلكتروني للحصول على رابط التأكيدk"
+			"created_successfully": "تم إنشاء حسابك بنجاح ، يرجى التحقق من بريدك الإلكتروني للحصول على رابط التأكيد",
+			"national_id": "الرقم الوطني",
+			"national_id_placeholder": "أدخل الرقم الوطني"
 		},
 		"login": {
 			"email": "بريد إلكتروني",
@@ -1769,6 +1801,7 @@
 			"admin.users.create.user_created_success": "تم إنشاء المستخدم بنجاح",
 			"admin.users.create.user_updated_success": "تم تحديث المستخدم بنجاحy",
 			"dropdown_values.sector": "قطاع",
+			"dropdown_values.sectors": "قطاعات",
 			"dropdown_values.functional_area": "المجال الوظيفي",
 			"dropdown_values.country_and_city": "الدولة والمدينة",
 			"dropdown_values.city": "مدينة",
@@ -2121,7 +2154,7 @@
 			"offer_settings.yearly": "سنوي",
 			"offer_settings.salary_benefits": "مزايا الراتب",
 			"offer_settings.show_yearly_benefits": "عرض الفوائد السنوية",
-			"offer_settings.no_units_found": "لا توجد وحداتd",
+			"offer_settings.no_units_found": "لا توجد وحدات",
 			"email_templates.email_templates": "قوالب البريد الإلكتروني",
 			"email_templates.template_editor": "محرر القوالب",
 			"email_templates.template_editor_hint": "متغيرات النموذج التي يمكن استخدامها في البريد الإلكتروني: مثال: $ {متغير}",
@@ -2259,7 +2292,8 @@
 			"dictionary.dictionary_entry_deleted_successfully": "تم حذف إدخال القاموس بنجاح",
 			"dictionary.delete_dictionary_confirmation_body": "هل أنت متأكد أنك تريد حذف إدخال القاموس هذا؟",
 			"dictionary.sync_translations": "تزامن الترجمات",
-			"dictionary.dictionary_synced_successfully": "تمت مزامنة القاموس بنجاحy",
+			"dictionary.dictionary_synced_successfully": "تمت مزامنة القاموس بنجاح",
+			"dictionary.Agency": "الوكالة",
 			"job_templates.job_templates": "قوالب الوظائف",
 			"job_templates.job_code": "كود الوظيفة",
 			"job_templates.job_title": "مسمى وظيفي",
@@ -2481,6 +2515,7 @@
 			"suggested_jobs": "الوظائف المقترحةs"
 		},
 		"others": {
+			"import": "استيراد",
 			"submit": "يقدم",
 			"shared.modals.ok": "حسنا",
 			"shared.modals.cancel": "إلغاء",
@@ -2497,6 +2532,7 @@
 			"shared.pagination.previous": "السابق",
 			"shared.search_bar.label": "بحث",
 			"shared.select.placeholder": "تحديد",
+			"shared.select.no_items_found": "لا يوجد نتائج",
 			"input.label.first_name": "الاسم الاول",
 			"input.label.last_name": "الكنية",
 			"input.label.mobile": "رقم التليفون",
@@ -2728,6 +2764,13 @@
 			"request_successfully": "طلب بنجاح",
 			"salary_scale_structure": "هيكل سلم الرواتب",
 			"back": "عودة",
+			"download_template": "تحميل نموذج الوظائف",
+			"import_jobs_modal_title": "استيراد الوظائف",
+			"import_jobs": "استيراد الوظائف",
+			"bulk_import_success": "تم رفع الملف بنجاح",
+			"requested_on_import": "الطلب بعد الاستيراد",
+			"approved_on_import": "الموافقة بعد الاستيراد",
+			"none_on_import": "استيراد عادي",
 			"add_nominee_optional": "إضافة مرشح (اختياري)",
 			"first_name": "الاسم الاول",
 			"last_name": "الكنية",
@@ -3227,6 +3270,18 @@
 			"address_2": "Samsung GEC ، 26 ، Sangil-ro 6-gil ، Gangdong-gu ، سيول ، كوريا",
 			"headquarters_text_1": "كوريا",
 			"headquarters_text_2": "مقرs"
+		},
+		"technical_settings": {
+			"add_national_id": "أضف الرقم الوطني",
+			"default_values": "القيم الافتراضية",
+			"job_seeker": "الباحث عن عمل",
+			"job_post": "الوظيفة",
+			"sign_up": "الاشتراك",
+			"submitted_successfully": "تم الإرسال بنجاح"
+		},
+		"data_translations": {
+			"Engineering & Construction": "الهندسة و البناء",
+			"Afghanistan": "افغانستان"
 		}
 	}
 }

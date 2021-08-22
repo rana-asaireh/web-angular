@@ -139,6 +139,8 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 			this.openReasonForRejectionModal();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.RE_OPEN_JOB) {
 			this.openExpiryDateModal(action);
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST) {
+			this.jobPostListService.copyJobPostAction(this.jobPost._id);
 		} else {
 			this.openConfirmation(action);
 		}

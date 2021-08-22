@@ -17,6 +17,7 @@ import { JobPost } from '@shared/models/job-post-item.model';
 import { Filters } from '@shared/models/filterAccordionSection.model';
 import { ProcessFiltersService } from '../candidate-search/candidates-list/process-filters.service';
 import { Location } from '@angular/common';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 @Component({
 	selector: 'hyr-stages',
 	templateUrl: './stages.component.html',
@@ -62,6 +63,7 @@ export class StagesComponent implements OnInit {
 	selectedApplicantsIds: string[] = [];
 	filters: Filters | null = null;
 	searchQuery: { page?: number; job_post?: string; stage?: string } = {};
+	websiteSettings!: WebsiteSettings;
 
 	ngOnInit(): void {
 		this.route.paramMap.subscribe((params: ParamMap) => {
@@ -96,6 +98,7 @@ export class StagesComponent implements OnInit {
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.getWebsiteSettings().subscribe((settings: any) => {
 			this.defaultCurrency = settings.default_currency;
+			this.websiteSettings = settings;
 		});
 	}
 

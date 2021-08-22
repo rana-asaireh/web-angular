@@ -1,3 +1,4 @@
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { Component, OnInit } from '@angular/core';
@@ -22,6 +23,7 @@ export class JobDetailsComponent implements OnInit {
 		public router: Router,
 		private modalService: NgbModal,
 		private websiteSettings: WebsiteSettingsService,
+		private currentUserService: CurrentUserService,
 	) {}
 	mainInfoList: any[] = [];
 	jobId: string | null = '';
@@ -87,6 +89,10 @@ export class JobDetailsComponent implements OnInit {
 	applyJob(): void {
 		// if it contains job-seeker, then we are authenticated and we are on job seeker account
 		if (this.router.url.includes('job-seeker')) {
+			if (!this.currentUserService.isProfileCompleted()) {
+				this.router.navigate(['/job-seeker']);
+				return;
+			}
 			// if questionnaire answer required
 			if (
 				this.jobDetails.questionnaire &&
