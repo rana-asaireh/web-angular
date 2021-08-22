@@ -567,7 +567,6 @@
 			"salary_benefits": "Salary Benefits",
 			"show_yearly_benefits": "Show Yearly Benefits",
 			"no_units_found": "No Units Found",
-			"offer_settings": "Offer Settings",
 			"salary_scale": "Salary Scale",
 			"salary_scale_structure": "Salary Scale Structure",
 			"internal_benchmarking": "Internal Benchmarking",
@@ -1765,5 +1764,6 @@
 		"job_post": "Job Post",
 		"sign_up": "Sign up",
 		"submitted_successfully": "Submitted successfully"
-	}
+	},
+	"data_translations": {}
 }

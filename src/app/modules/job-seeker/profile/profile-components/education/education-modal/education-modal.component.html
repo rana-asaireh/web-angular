@@ -6,13 +6,13 @@
 			<hyr-button type="button" icon="close" classes="modal-close" (clicked)="modal.dismiss(false)"></hyr-button>
 		</div>
 		<hr />
-		<hyr-education-form
+		<hyr-educations-form
 			[formGroup]="formGroup"
 			[sectionFormData]="sectionData"
 			[fields]="fields"
 			[websiteSettings]="websiteSettings"
 			*ngIf="websiteSettings"
-		></hyr-education-form>
+		></hyr-educations-form>
 		<div class="mt-4">
 			<div class="row">
 				<hyr-button
