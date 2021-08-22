@@ -3,8 +3,11 @@
 		<div class="col-12 col-lg-6 d-flex flex-column">
 			<span class="font-weight-bold">{{ field.job }}</span>
 			<span class="text-body-color">{{ field.company }}</span>
-			<span class="text-body-color">{{ field.sector?.job_seeker }}</span>
-			<span class="text-body-color">{{ field.city?.job_seeker }}, {{ field.country?.job_seeker }}</span>
+			<span class="text-body-color">{{ 'sectors.' + field.sector?.job_seeker | translate }}</span>
+			<span class="text-body-color"
+				>{{ 'cities.' + field.city?.job_seeker | translate }},
+				{{ 'countries.' + field.country?.job_seeker | translate }}</span
+			>
 		</div>
 		<div class="col-12 col-lg-6 d-flex flex-column">
 			<span class="text-body-color"
