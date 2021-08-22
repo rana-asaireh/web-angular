@@ -31,6 +31,7 @@
 	*ngIf="
 		checkFieldAvailable('university_or_school') &&
 		currentSelectedHighEducation !== 'High School' &&
+		selectedHighestEducation &&
 		selectedHighestEducation.job_seeker !== 'High School'
 	"
 >
@@ -47,6 +48,7 @@
 	*ngIf="
 		checkFieldAvailable('field_of_study') &&
 		currentSelectedHighEducation !== 'High School' &&
+		selectedHighestEducation &&
 		selectedHighestEducation.job_seeker !== 'High School'
 	"
 >
