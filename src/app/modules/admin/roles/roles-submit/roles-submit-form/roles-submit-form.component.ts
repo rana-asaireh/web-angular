@@ -27,7 +27,7 @@ export class RolesSubmitFormComponent implements OnInit {
 
 	name: InputBase<string> = new TextBox({
 		key: 'name',
-		label: 'Role name',
+		label: 'settings.admin.roles.role_name',
 		validation: { required: true },
 		config: {
 			isReadOnly: false,
