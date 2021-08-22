@@ -52,6 +52,7 @@ export class SchemaGeneratorService {
 				},
 				config: {
 					isSearchable: true,
+					translationsPrefix: this.mapTranslationsPrefix(key),
 				},
 			});
 		} else if (this.dropdownFields.includes(key)) {
@@ -123,5 +124,34 @@ export class SchemaGeneratorService {
 				},
 			});
 		}
+	}
+
+	mapTranslationsPrefix(key: string): string {
+		if (key === 'country' || key === 'current_country_of_residence' || key === 'nationality') {
+			return 'countries';
+		} else if (key === 'city' || key === 'current_city_of_residence') {
+			return 'cities';
+		} else if (key === 'university_or_school') {
+			return 'universities';
+		} else if (key === 'field_of_study') {
+			return 'studyMajors';
+		} else if (key === 'educational_qualification' || key === 'highest_education') {
+			return 'educationalLevels';
+		} else if (key === 'sector') {
+			return 'sectors';
+		} else if (key === 'functionalAreas' || key === 'functional_area') {
+			return 'functionalAreas';
+		} else if (key === 'gender') {
+			return 'genders';
+		} else if (key === 'marital_status') {
+			return 'maritalStatuses';
+		} else if (key === 'visa_status') {
+			return 'visaStatuses';
+		} else if (key === 'experience_level') {
+			return 'experienceLevels';
+		} else if (key === 'current_job_type') {
+			return 'jobTypes';
+		}
+		return '';
 	}
 }

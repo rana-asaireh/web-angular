@@ -7,12 +7,13 @@ import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
 import { generateDateObject } from '@shared/utilities/dates';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { SchemaGeneratorService } from '../../../services/schema-generator.service';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class SingleProfileFieldService {
-	constructor() {}
+	constructor(private schemaGeneratorService: SchemaGeneratorService) {}
 
 	textFields = ['first_name', 'last_name', 'email'];
 	datePickerFields = ['date_of_birth'];
@@ -70,6 +71,7 @@ export class SingleProfileFieldService {
 				config: {
 					isSearchable: true,
 					...{ currentOption },
+					translationsPrefix: this.schemaGeneratorService.mapTranslationsPrefix(fieldLabel),
 				},
 			});
 		} else if (this.dropdownFields.includes(fieldLabel)) {

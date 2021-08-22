@@ -31,8 +31,8 @@
 						currentWorkExperience?.company
 					}}</span>
 					<span class="text-body-color" *ngIf="currentWorkExperience"
-						>{{ currentWorkExperience?.city?.job_seeker }},
-						{{ currentWorkExperience?.country?.job_seeker }}</span
+						>{{ 'cities.' + currentWorkExperience?.city?.job_seeker | translate }},
+						{{ 'countries.' + currentWorkExperience?.country?.job_seeker | translate }}</span
 					>
 					<span class="text-body-color"
 						>{{ 'job_seeker.reference' | translate }}
@@ -56,8 +56,8 @@
 					<span
 						class="text-body-color"
 						*ngIf="schema?.current_city_of_residence && schema?.current_country_of_residence"
-						>{{ fields?.current_city_of_residence?.job_seeker }},
-						{{ fields?.current_country_of_residence?.job_seeker }}</span
+						>{{ 'cities.' + fields?.current_city_of_residence?.job_seeker | translate }},
+						{{ 'countries.' + fields?.current_country_of_residence?.job_seeker | translate }}</span
 					>
 					<span class="text-body-color" *ngIf="schema.email">{{ fields.email }}</span>
 					<span class="text-body-color" *ngIf="schema.mobile_number">{{ fields?.mobile_number }}</span>
