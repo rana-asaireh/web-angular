@@ -18,9 +18,9 @@
 			>
 			<span class="font-weight-bold">
 				{{
-					schemaGeneratorService.mapTranslationsPrefix(field.key) +
-						'.' +
-						(fields[field.key] | fieldParser: field.value.type) | translate
+					(schemaGeneratorService.mapTranslationsPrefix(field.key)
+						? schemaGeneratorService.mapTranslationsPrefix(field.key) + '.'
+						: '') + (fields[field.key] | fieldParser: field.value.type) | translate
 				}}
 			</span>
 		</div>
