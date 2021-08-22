@@ -37,10 +37,12 @@
 			<hyr-dynamic-input-painter
 				[formGroup]="formGroup"
 				[inputData]="item.input_definition"
+				[disabled]="!enabledChecklistItem"
 			></hyr-dynamic-input-painter>
 			<hyr-button
 				classes="mx-1 btn-outline-primary"
 				(clicked)="saveItem()"
+				*ngIf="enabledChecklistItem"
 				label="talent_acquisition.save"
 			></hyr-button>
 		</div>
