@@ -28,7 +28,7 @@
 				<span class="text-wrap" *ngIf="!option.html">{{
 					input.config?.translationsPrefix + '.' + option.value | translate: { Default: option.value }
 				}}</span>
-				<div *ngIf="option.html" [innerHtml]="input.value"></div>
+				<div *ngIf="option.html" [innerHTML]="option.value"></div>
 			</ng-option>
 		</ng-select>
 	</div>

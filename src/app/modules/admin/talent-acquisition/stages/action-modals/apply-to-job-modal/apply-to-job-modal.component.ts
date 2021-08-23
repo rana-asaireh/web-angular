@@ -43,6 +43,7 @@ export class ApplyToJobModalComponent implements OnInit {
 			.getJobsList(this.currentJobPost || '', event?.data?.term)
 			.subscribe((jobsList: any) => {
 				this.jobsList.options = jobsList.docs.map((job: any, index: any) => {
+					console.log(this.formatDropdownItemLabel(job));
 					return {
 						id: index,
 						key: job._id,
@@ -61,12 +62,16 @@ export class ApplyToJobModalComponent implements OnInit {
 	formatDropdownItemLabel(job: JobPostGETModel): string {
 		return (
 			job.basic_details.title +
-			`<div class='font-italic fs-13'> ${this.translateService.instant('candidate_search.job_id')}: ${
-				job.job_post_number || ''
-			},` +
-			` ${this.translateService.instant('candidate_search.org_name')}: ${
-				job.basic_details.org_structure?.name || ''
-			}</div>`
+			"<div class='font-italic fs-13'>" +
+			(job.job_post_number
+				? `${this.translateService.instant('candidate_search.job_id')}: ${job.job_post_number || ''},`
+				: '') +
+			(job.basic_details.org_structure?.name
+				? `${this.translateService.instant('candidate_search.org_name')}: ${
+						job.basic_details.org_structure?.name || ''
+				  }`
+				: '') +
+			'</div>'
 		);
 	}
 }
