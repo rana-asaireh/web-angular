@@ -60,7 +60,7 @@ export class SignupFormComponent implements OnInit {
 	});
 	formData = {};
 	showNationalIdInput = false;
-	passwordStrengthRegex = /(?=.*\d)(?=.*[A-Z])(?=.*[a-z])(?=.*[ `!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~])/;
+	passwordStrengthRegex = /(?=.*\d)(?=.*[A-Z])(?=.*[a-z])(?=.*[^A-Za-z0-9])/;
 	weakPassword = true;
 
 	constructor(
