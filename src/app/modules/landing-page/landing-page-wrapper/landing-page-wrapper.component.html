@@ -651,15 +651,38 @@
 				<h2 class="text-center text-white text-uppercase font-weight-bold mb-4">
 					{{ 'home_page.job_openings' | translate }}
 				</h2>
-				<div class="job-card">
-					<div class="row">
-						<div class="col-md-6 mb-3 mb-md-0" *ngFor="let jobPost of jobPosts.docs">
-							<div class="mb-3">
-								<hyr-job-post-small-card [jobPost]="jobPost"></hyr-job-post-small-card>
-							</div>
-						</div>
-					</div>
-				</div>
+                <div class="row justify-content-center">
+                    <div class="job-card col-5 ml-3">
+                        <div class="d-flex flex-column justify-content-center mb-3 align-items-center">
+                            <i><img src="assets/images/home-page/cool-inc/icons/operate-jobs.svg" alt="" /></i>
+                            <span class="text-center font-weight-bold text-headings fs-25">
+                                {{ 'home_page.head_office_jobs' | translate }}
+                            </span>
+                        </div>
+                        <div class="row boder rounded">
+                            <div class="col-md-12 mb-3 mb-md-0" *ngFor="let jobPost of (headOfficeJobsList$ | async)?.docs">
+                                <div class="mb-3">
+                                    <hyr-job-post-small-card [jobPost]="jobPost"></hyr-job-post-small-card>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="job-card col-5 ml-3">
+                        <div class="d-flex flex-column justify-content-center mb-3 align-items-center">
+                            <i><img src="assets/images/home-page/cool-inc/icons/restaurent-jobs.svg" alt="" /></i>
+                            <span class="text-center font-weight-bold text-headings fs-25">
+                                {{ 'home_page.resturant_jobs' | translate }}
+                            </span>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 mb-3 mb-md-0" *ngFor="let jobPost of (restaurantsJobsList$ | async)?.docs">
+                                <div class="mb-3">
+                                    <hyr-job-post-small-card [jobPost]="jobPost"></hyr-job-post-small-card>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 				<div class="col-md-12 text-center mt-5">
 					<a class="text-white" routerLink="jobs">{{ 'home_page.view_all_jobs' | translate }}</a>
 				</div>
