@@ -37,9 +37,11 @@ export class PhoneInputComponent implements OnInit, AfterViewInit, OnDestroy {
 			placeholder: '',
 		};
 	}
+
 	ngOnInit(): void {}
+
 	ngAfterViewInit(): void {
-		this.lookupCountry();
+		// this.lookupCountry();
 		if (this.ngF?.form) {
 			this.ngF.form.valueChanges.subscribe(newValue => {
 				if (
@@ -76,11 +78,21 @@ export class PhoneInputComponent implements OnInit, AfterViewInit, OnDestroy {
 		}
 		const input = this.phoneDiv.nativeElement.querySelector(`#${this.input.key}`);
 		input?.addEventListener('countrychange', () => {
-			this.form.controls[this.input.key].setValue('');
+			// console.log('here');
+			// this.form.controls[this.input.key].setValue('');
 		});
+
+		setTimeout(() => {
+			// this.tellInputInstance.setNumber("+970597171539");
+			// this.form.controls[this.input.key].setValue(this.tellInputInstance.getNumber());
+			// console.log(this.tellInputInstance.getNumber());
+			// console.log(this.tellInputInstance);
+		}, 0);
 	}
+
 	get tellInputInstance(): any {
 		const input = this.phoneDiv.nativeElement.querySelector(`#${this.input.key}`);
+		// console.log((window as any).intlTelInputGlobals.getInstance(input))
 		return (window as any).intlTelInputGlobals.getInstance(input);
 	}
 
