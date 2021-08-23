@@ -41,6 +41,7 @@ export class PhoneInputComponent implements OnInit, AfterViewInit, OnDestroy {
 	ngOnInit(): void {}
 
 	ngAfterViewInit(): void {
+		// TODO: find the right place to call this function
 		// this.lookupCountry();
 		if (this.ngF?.form) {
 			this.ngF.form.valueChanges.subscribe(newValue => {
@@ -76,23 +77,17 @@ export class PhoneInputComponent implements OnInit, AfterViewInit, OnDestroy {
 				}
 			});
 		}
-		const input = this.phoneDiv.nativeElement.querySelector(`#${this.input.key}`);
-		input?.addEventListener('countrychange', () => {
-			// console.log('here');
-			// this.form.controls[this.input.key].setValue('');
-		});
 
-		setTimeout(() => {
-			// this.tellInputInstance.setNumber("+970597171539");
-			// this.form.controls[this.input.key].setValue(this.tellInputInstance.getNumber());
-			// console.log(this.tellInputInstance.getNumber());
-			// console.log(this.tellInputInstance);
-		}, 0);
+		this.phoneDiv.nativeElement.querySelectorAll('.iti__country')?.forEach((element: any) => {
+			element.addEventListener('click', () => {
+				// reset the input on country change
+				this.form.controls[this.input.key].setValue('');
+			});
+		});
 	}
 
 	get tellInputInstance(): any {
 		const input = this.phoneDiv.nativeElement.querySelector(`#${this.input.key}`);
-		// console.log((window as any).intlTelInputGlobals.getInstance(input))
 		return (window as any).intlTelInputGlobals.getInstance(input);
 	}
 
