@@ -40,7 +40,15 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 	// generate inputs schemas
 	country = this.schemaGeneratorService.generateSchema('country');
 	city = this.schemaGeneratorService.generateSchema('city');
-	universityOrSchool = this.schemaGeneratorService.generateSchema('university_or_school', true);
+	universityOrSchool = this.schemaGeneratorService.generateSchema(
+		'university_or_school',
+		true,
+		undefined,
+		undefined,
+		{
+			maxSelectedItems: 1,
+		},
+	);
 	fieldOfStudy = this.schemaGeneratorService.generateSchema('field_of_study', true);
 	educationalQualification = this.schemaGeneratorService.generateSchema('educational_qualification');
 	gradingSystem = this.schemaGeneratorService.generateSchema('grading_system', false);
@@ -73,6 +81,11 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 		this.universityOrSchool = this.schemaGeneratorService.generateSchema(
 			'university_or_school',
 			this.completeRegistrationFormService.getFieldValidation('university_or_school', this.fields).exists || true,
+			undefined,
+			undefined,
+			{
+				maxSelectedItems: 1,
+			},
 		);
 		this.fieldOfStudy = this.schemaGeneratorService.generateSchema(
 			'field_of_study',
@@ -145,7 +158,12 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 				start_date: generateDateObject(item.start_date),
 				end_date: generateDateObject(item.end_date),
 				currently_studying: item.currently_studying,
-				university_or_school: item.university_or_school?._id,
+				university_or_school: [
+					{
+						name: item.university_or_school?.job_seeker,
+						id: item.university_or_school?._id,
+					},
+				],
 			});
 
 			if (this.grade.validation) {

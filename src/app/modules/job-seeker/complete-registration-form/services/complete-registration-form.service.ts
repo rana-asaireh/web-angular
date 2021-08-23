@@ -66,6 +66,12 @@ export class CompleteRegistrationFormService {
 							name: section.label,
 							fields: {
 								education_information: formGroup[section.label]?.map((education: any) => {
+									if (education?.university_or_school?.length) {
+										education.university_or_school =
+											education.university_or_school[0]?.id ||
+											education.university_or_school[0]?.name ||
+											education.university_or_school[0];
+									}
 									if (!education.currently_studying) {
 										education.currently_studying = false;
 									}

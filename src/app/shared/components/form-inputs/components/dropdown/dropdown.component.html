@@ -33,7 +33,7 @@
 	<div class="input-group" *ngIf="input?.config?.isTagMenu">
 		<ng-select
 			class="select-menu w-100"
-			[items]="tagsList"
+			[items]="input.options || tagsList"
 			[formControlName]="input.key"
 			(change)="dropdownChanged.emit($event)"
 			[addTag]="addNewTag"
@@ -43,6 +43,7 @@
 			bindLabel="name"
 			[placeholder]="input['placeholder'] || '' | translate"
 			(scrollToEnd)="scrolledToEnd()"
+			[maxSelectedItems]="input.config?.maxSelectedItems"
 		>
 			<ng-template ng-tag-tmp let-search="searchTerm">
 				<b class="text-danger">{{ input.config?.customTagHint | translate }}</b>
