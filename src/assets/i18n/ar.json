@@ -1147,7 +1147,8 @@
 		"success": "تمت العملية بنجاح",
 		"publish_job_post_confirmation_title": "نشر الوظيفة",
 		"publish_job_post_confirmation_body": "هل أنت متأكد أنك تريد نشر هذا المنصب الوظيفي؟",
-		"is_visible_on_job_seeker_side": "ظاهر للباحث عن عمل"
+		"is_visible_on_job_seeker_side": "ظاهر للباحث عن عمل",
+        "units": "الوحدات"
 	},
 	"talent_acquisition": {
 		"location": "موقع",
@@ -1500,7 +1501,8 @@
 		"reason_with_question_mark": "سبب؟",
 		"matching_score": "نتيجة المطابقة",
 		"applied": "مطبق",
-		"save_item": "Saveitem"
+		"save_item": "Saveitem",
+        "questionnaire": "استبيان"
 	},
 	"candidate_search": {
 		"all_candidates": "كل المرشحين",
