@@ -1368,18 +1368,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.orgStructureLevelHiringManagers
 					?.get(this.jobPostSubmitService.getLevelControlName('orgStructureLevelHiringManagers', level))
 					?.setValue((selectedUnit?.hiring_managers as Array<User>)?.map((approver: any) => approver._id));
-
-				console.log(
-					this.orgStructureLevelControlLevelApprover?.get(
-						this.jobPostSubmitService.getLevelControlName('orgStructureLevelApprovers', level),
-					)?.value,
-				);
-
-				console.log(
-					this.orgStructureLevelHiringManagers?.get(
-						this.jobPostSubmitService.getLevelControlName('orgStructureLevelHiringManagers', level),
-					)?.value,
-				);
 			}
 
 			this.orgStructureLevelControlLevelApprover
