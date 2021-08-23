@@ -62,10 +62,10 @@ export class ApplyToJobModalComponent implements OnInit {
 		return (
 			job.basic_details.title +
 			`<div class='font-italic fs-13'> ${this.translateService.instant('candidate_search.job_id')}: ${
-				job.job_post_number
+				job.job_post_number || ''
 			},` +
 			` ${this.translateService.instant('candidate_search.org_name')}: ${
-				job.basic_details.org_structure.name
+				job.basic_details.org_structure?.name || ''
 			}</div>`
 		);
 	}

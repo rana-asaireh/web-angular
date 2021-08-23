@@ -1526,7 +1526,9 @@
 			"select_job": "Select job",
 			"no_video_found": "no video was uploaded for this profile",
 			"candidate_added_to_job_successfully": "Candidate added to job successfully",
-			"candidate_search": "Candidate Search"
+			"candidate_search": "Candidate Search",
+			"job_id": "Job ID",
+			"org_name": "Org. Name"
 		},
 		"agency": {
 			"no_of_jobs_assigned": "No. Of Jobs Assigned",
@@ -3161,7 +3163,9 @@
 			"candidate_search": "بحث المرشح",
 			"last_seen": "آخر ظهور",
 			"reference_id": "Reference ID",
-			"questionnaire": "استبيان"
+			"questionnaire": "استبيان",
+			"job_id": "معرّف الوظيفة",
+			"org_name": "اسم الهيكل التنظيمي"
 		},
 		"agency": {
 			"no_of_jobs_assigned": "عدد الوظائف المعينة",
