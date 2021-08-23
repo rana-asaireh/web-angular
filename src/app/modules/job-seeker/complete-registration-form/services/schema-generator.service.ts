@@ -88,7 +88,6 @@ export class SchemaGeneratorService {
 				},
 			});
 		} else if (this.tagMenuFields.includes(key)) {
-			console.log(config);
 			return new Dropdown({
 				key,
 				label: 'job_seeker.' + fieldLabel,
