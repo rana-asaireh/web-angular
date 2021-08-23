@@ -153,10 +153,7 @@ export class SubmitAgencyModalComponent implements OnInit {
 
 		this.initializeForm();
 		this.ref.detectChanges();
-		// TODO: no need for this after fixing phone issue
-		// setTimeout(() => {
 		this.formGroup.patchValue({ phone_number: this.agency.phone_number });
-		// });
 	}
 
 	getCountriesList(searchQuery: any = ''): void {
