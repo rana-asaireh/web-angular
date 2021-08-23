@@ -984,7 +984,8 @@
 		"please_confirm_your_account": "Please confirm your account from email already sent",
 		"email_unique_validation": "Email should be unique",
 		"minimum_value_should_be": "Minimum value should be ",
-		"maximum_value_should_be": "Maximum value should be "
+		"maximum_value_should_be": "Maximum value should be ",
+		"password_strength_validation": "Your password must at least have one lowercase letter, one uppercase letter, one digit and one special character"
 	},
 	"jobs": {},
 	"candidates": {},
