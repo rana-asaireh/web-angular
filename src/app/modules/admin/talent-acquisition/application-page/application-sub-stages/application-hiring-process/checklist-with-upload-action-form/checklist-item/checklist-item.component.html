@@ -71,13 +71,13 @@
 	<label
 		class="mb-0 fs-12 font-italic text-success align-self-end px-2"
 		[ngClass]="{ 'align-self-center': item.document }"
-		*ngIf="lastAction && lastAction.created_by.name"
+		*ngIf="lastAction?.created_by?.name"
 	>
 		{{
 			'talent_acquisition.handled_by'
 				| translate
 					: {
-							handledBy: lastAction.created_by.name
+							handledBy: lastAction?.created_by?.name
 					  }
 		}}
 	</label>
