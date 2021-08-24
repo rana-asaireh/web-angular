@@ -1,6 +1,8 @@
 import { JobSeekerJobsService } from '../../job-seeker/jobs/job-seeker-jobs.service';
 import { JobPosts } from '@shared/models/job-post.model';
+import { Injectable } from '@angular/core';
 
+@Injectable()
 export class JobsList {
 	jobPosts: JobPosts = {
 		docs: [],
@@ -9,18 +11,17 @@ export class JobsList {
 		limit: 0,
 	};
 
-	constructor() {}
+	constructor(private jobSeekerJobsService: JobSeekerJobsService) {}
 
-	generateJobsCardComponent(options: any): Promise<any> {
+	generateTemplate(options: any): Promise<any> {
 		console.log(options.componentsInputs.limit);
 		const params = [
 			{ name: 'sort', value: 'publishing_date:-1' },
 			{ name: 'limit', value: options.componentsInputs.limit + '' },
 		];
 		let jobListTemplate = '';
-
 		return new Promise(resolve => {
-			JobSeekerJobsService.JobSeekerJobsServiceInstance.getJobsList(1, params).subscribe((data: any) => {
+			this.jobSeekerJobsService.getJobsList(1, params).subscribe((data: any) => {
 				this.jobPosts = data;
 				data.docs.forEach((jobPost: any) => {
 					jobListTemplate += `

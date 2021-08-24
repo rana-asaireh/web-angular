@@ -8,13 +8,10 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 	providedIn: 'root',
 })
 export class JobSeekerJobsService {
-	static JobSeekerJobsServiceInstance: JobSeekerJobsService;
 	mainInfoList: any[] = [];
 	optionsList: any[] = [];
 
-	constructor(private http: HttpClient) {
-		JobSeekerJobsService.JobSeekerJobsServiceInstance = this;
-	}
+	constructor(private http: HttpClient) {}
 
 	/**
 	 * get all jobs items
