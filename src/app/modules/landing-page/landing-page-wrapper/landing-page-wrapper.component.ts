@@ -42,7 +42,7 @@ export class LandingPageWrapperComponent implements OnInit, OnDestroy {
 		this.getJobsList(4);
 		// TODO: until we implement home page in db
 		this.samsung = location.hostname.includes('samsung');
-		this.coolinc = location.hostname.includes('coolinc');
+		this.coolinc = true; // location.hostname.includes('coolinc');
 		this.general =
 			location.hostname.includes('staging') ||
 			location.hostname.includes('localhost') ||
@@ -52,14 +52,8 @@ export class LandingPageWrapperComponent implements OnInit, OnDestroy {
 
 		if (this.coolinc) {
 			combineLatest([
-				this.sectorService.getSectorsList(
-					{ name: 'Hospitality-Corporation' },
-					DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
-				),
-				this.sectorService.getSectorsList(
-					{ name: 'Hospitality-Restaurants' },
-					DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
-				),
+				this.sectorService.getSectorsList({ name: '' }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST),
+				this.sectorService.getSectorsList({ name: '' }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST),
 			]).subscribe(([headOffice, resturantSector]) => {
 				if (headOffice?.docs?.length) {
 					this.headOfficeJobsList$ = this.getJobsList(2, headOffice?.docs[0]?._id || '');
