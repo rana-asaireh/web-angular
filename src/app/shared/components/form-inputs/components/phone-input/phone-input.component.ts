@@ -1,28 +1,24 @@
 import { PhoneInputService } from './phone-input.service';
-import { AfterViewInit, Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
-import { FormGroup, NgForm } from '@angular/forms';
-import { PHONE_INPUT_INITIALS } from '@shared/constants';
+import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { FormGroup } from '@angular/forms';
 import { InputBase } from '../../input-base';
+import * as intlTelInput from 'intl-tel-input';
+
 @Component({
 	selector: 'hyr-phone-input',
 	templateUrl: './phone-input.component.html',
 	styleUrls: ['./phone-input.component.scss'],
 })
-export class PhoneInputComponent implements OnInit, AfterViewInit, OnDestroy {
+export class PhoneInputComponent implements OnInit, AfterViewInit /* OnDestroy */ {
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() inputUpdated = new EventEmitter<any>();
-
-	@ViewChild('phoneDiv') phoneDiv: any;
-	@ViewChild('ngF') ngF: NgForm | null = null;
-
-	separateDialCode = PHONE_INPUT_INITIALS.separateDialCode;
-	preferredCountries: any[] = PHONE_INPUT_INITIALS.preferredCountries;
-	selectFirstCountry = PHONE_INPUT_INITIALS.selectFirstCountry;
-	phoneValidation = PHONE_INPUT_INITIALS.phoneValidation;
-	enableAutoCountrySelect = PHONE_INPUT_INITIALS.enableAutoCountrySelect;
-	enablePlaceholder = PHONE_INPUT_INITIALS.enablePlaceholder;
-	searchCountryFlag = PHONE_INPUT_INITIALS.searchCountryFlag;
+	@Input() public options: intlTelInput.Options = {};
+	@Input() public E164PhoneNumber!: string | null;
+	@Output() private E164PhoneNumberChange = new EventEmitter<string | null>();
+	@ViewChild('intlTelInput') private inputElement!: ElementRef;
+	private privatePhoneNumber!: string;
+	private privateIntlTelInput!: intlTelInput.Plugin;
 
 	constructor(private phoneInputService: PhoneInputService) {
 		this.input = {
@@ -41,9 +37,8 @@ export class PhoneInputComponent implements OnInit, AfterViewInit, OnDestroy {
 	ngOnInit(): void {}
 
 	ngAfterViewInit(): void {
-		// TODO: find the right place to call this function
-		// this.lookupCountry();
-		if (this.ngF?.form) {
+		this.privateIntlTelInput = intlTelInput(this.inputElement.nativeElement, this.options);
+		/* if (this.ngF?.form) {
 			this.ngF.form.valueChanges.subscribe(newValue => {
 				if (
 					this.ngF?.form?.controls[this.input.key]?.dirty &&
@@ -63,7 +58,7 @@ export class PhoneInputComponent implements OnInit, AfterViewInit, OnDestroy {
 					}
 				}
 			});
-		}
+		} 
 
 		if (this.form.controls) {
 			this.form.controls[this.input.key].valueChanges.subscribe(value => {
@@ -84,20 +79,46 @@ export class PhoneInputComponent implements OnInit, AfterViewInit, OnDestroy {
 				this.form.controls[this.input.key].setValue('');
 			});
 		});
+
+		*/
 	}
 
-	get tellInputInstance(): any {
+	get intlTelInput(): intlTelInput.Plugin {
+		return this.privateIntlTelInput;
+	}
+
+	get phoneNumber(): string {
+		return this.privatePhoneNumber;
+	}
+
+	set phoneNumber(value: string) {
+		if (!!value) {
+			this.privateIntlTelInput.setNumber(value);
+		}
+		this.privatePhoneNumber = value;
+		this.i18nizePhoneNumber();
+	}
+
+	public i18nizePhoneNumber(): void {
+		this.E164PhoneNumber = null;
+		if (this.privateIntlTelInput.isValidNumber()) {
+			this.E164PhoneNumber = this.privateIntlTelInput.getNumber();
+		}
+		this.E164PhoneNumberChange.emit(this.E164PhoneNumber);
+	}
+
+	/* 	get tellInputInstance(): any {
 		const input = this.phoneDiv.nativeElement.querySelector(`#${this.input.key}`);
 		return (window as any).intlTelInputGlobals.getInstance(input);
-	}
+	} */
 
-	ngOnDestroy(): void {
+	/* 	ngOnDestroy(): void {
 		this.tellInputInstance.destroy();
-	}
+	} */
 
 	lookupCountry(): void {
 		this.phoneInputService.lookupCurrentCountry().subscribe((result: { country: string }) => {
-			this.tellInputInstance?.setCountry(result.country);
+			this.intlTelInput.setCountry(result.country);
 		});
 	}
 }
