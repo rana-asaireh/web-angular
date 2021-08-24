@@ -52,14 +52,20 @@ export class LandingPageWrapperComponent implements OnInit, OnDestroy {
 
 		if (this.coolinc) {
 			combineLatest([
-				this.sectorService.getSectorsList({ name: '' }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST),
-				this.sectorService.getSectorsList({ name: '' }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST),
-			]).subscribe(([headOffice, resturantSector]) => {
+				this.sectorService.getSectorsList(
+					{ name: 'Hospitality-Corporation' },
+					DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+				),
+				this.sectorService.getSectorsList(
+					{ name: 'Hospitality-Restaurants' },
+					DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+				),
+			]).subscribe(([headOffice, restaurantSector]) => {
 				if (headOffice?.docs?.length) {
 					this.headOfficeJobsList$ = this.getJobsList(2, headOffice?.docs[0]?._id || '');
 				}
-				if (resturantSector?.docs?.length) {
-					this.restaurantsJobsList$ = this.getJobsList(2, resturantSector?.docs[0]?._id || '');
+				if (restaurantSector?.docs?.length) {
+					this.restaurantsJobsList$ = this.getJobsList(2, restaurantSector?.docs[0]?._id || '');
 				}
 			});
 		}
