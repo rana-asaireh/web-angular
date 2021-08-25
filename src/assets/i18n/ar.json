@@ -1517,7 +1517,9 @@
 		"candidate_search": "بحث المرشح",
 		"last_seen": "آخر ظهور",
 		"reference_id": "Reference ID",
-		"questionnaire": "استبيان"
+		"questionnaire": "استبيان",
+		"job_id": "معرّف الوظيفة",
+		"org_name": "اسم الهيكل التنظيمي"
 	},
 	"agency": {
 		"no_of_jobs_assigned": "عدد الوظائف المعينة",
