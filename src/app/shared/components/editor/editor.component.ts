@@ -19,11 +19,11 @@ export class EditorComponent implements OnInit, OnChanges {
 		language: {
 			textPartLanguage: [
 				{
-					title: this.getTranslation('others.editor_rtl'),
+					title: this.translateService.instant('others.editor_rtl'),
 					languageCode: 'ar',
 				},
 				{
-					title: this.getTranslation('others.editor_ltr'),
+					title: this.translateService.instant('others.editor_ltr'),
 					languageCode: 'en',
 				},
 			],
@@ -93,8 +93,8 @@ export class EditorComponent implements OnInit, OnChanges {
 		if (context?.CKEDITOR_TRANSLATIONS?.en?.dictionary) {
 			context.CKEDITOR_TRANSLATIONS.en.dictionary = {
 				...context.CKEDITOR_TRANSLATIONS.en.dictionary,
-				'Remove language': this.getTranslation('others.editor_reset_direction'),
-				'Choose language': this.getTranslation('others.editor_direction'),
+				'Remove language': this.translateService.instant('others.editor_reset_direction'),
+				'Choose language': this.translateService.instant('others.editor_direction'),
 			};
 		}
 	}
@@ -108,9 +108,5 @@ export class EditorComponent implements OnInit, OnChanges {
 	// emit change input event with the new content
 	inputChanged({ editor }: ChangeEvent): void {
 		this.changed.emit(editor.getData());
-	}
-
-	getTranslation(key = ''): string {
-		return this.translateService.instant(key);
 	}
 }
