@@ -42,7 +42,7 @@ export class LandingPageWrapperComponent implements OnInit, OnDestroy {
 		this.getJobsList(4);
 		// TODO: until we implement home page in db
 		this.samsung = location.hostname.includes('samsung');
-		this.coolinc = location.hostname.includes('coolinc');
+		this.coolinc = true; // location.hostname.includes('coolinc');
 		this.general =
 			location.hostname.includes('staging') ||
 			location.hostname.includes('localhost') ||
