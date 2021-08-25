@@ -3,7 +3,9 @@ import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angu
 // @ts-ignore
 import * as ClassicEditor from '../../scripts/ckeditor.js';
 import { ChangeEvent } from '@ckeditor/ckeditor5-angular';
-
+interface Window {
+	CKEDITOR_TRANSLATIONS?: any;
+}
 @Component({
 	selector: 'hyr-editor',
 	templateUrl: './editor.component.html',
@@ -87,13 +89,13 @@ export class EditorComponent implements OnInit, OnChanges {
 	constructor(private translateService: TranslateService) {}
 
 	ngOnInit(): void {
-		if (window['CKEDITOR_TRANSLATIONS']?.en?.dictionary) {
-			window['CKEDITOR_TRANSLATIONS'].en.dictionary['Remove language'] = this.getTranslation(
-				'others.editor_reset_direction',
-			);
-			window['CKEDITOR_TRANSLATIONS'].en.dictionary['Choose language'] = this.getTranslation(
-				'others.editor_direction',
-			);
+		const context = window as Window;
+		if (context?.CKEDITOR_TRANSLATIONS?.en?.dictionary) {
+			context.CKEDITOR_TRANSLATIONS.en.dictionary = {
+				...context.CKEDITOR_TRANSLATIONS.en.dictionary,
+				'Remove language': this.getTranslation('others.editor_reset_direction'),
+				'Choose language': this.getTranslation('others.editor_direction'),
+			};
 		}
 	}
 
