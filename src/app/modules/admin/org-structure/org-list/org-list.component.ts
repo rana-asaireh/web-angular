@@ -28,7 +28,6 @@ export class OrgListComponent implements OnInit {
 	loading = false;
 	canCreate = false;
 	canUpdateUnit = false;
-	canPreview = false;
 	canDelete = false;
 	noResultsFound = false;
 
@@ -50,7 +49,6 @@ export class OrgListComponent implements OnInit {
 		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.ORG_STRUCTURE_CREATE);
 		this.canUpdateUnit = this.currentUserService.hasPermission(ADMIN_ROLES.ORG_STRUCTURE_UPDATE);
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.ORG_STRUCTURE_DELETE);
-		this.canPreview = this.currentUserService.hasPermission(ADMIN_ROLES.ORG_STRUCTURE_LIST);
 	}
 
 	getAllList(): any {
@@ -98,10 +96,6 @@ export class OrgListComponent implements OnInit {
 	changePage(event: any): void {
 		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
 		this.getAllList();
-	}
-
-	onPreview(id: string): void {
-		this.router.navigate([`admin/org-structure/preview/${id}`]);
 	}
 
 	deleteModal(orgItem: OrgStructure): void {

@@ -6,12 +6,14 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
 import { generateDateObject } from '@shared/utilities/dates';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { SchemaGeneratorService } from '../../../services/schema-generator.service';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class SingleProfileFieldService {
-	constructor() {}
+	constructor(private schemaGeneratorService: SchemaGeneratorService) {}
 
 	textFields = ['first_name', 'last_name', 'email'];
 	datePickerFields = ['date_of_birth'];
@@ -25,7 +27,7 @@ export class SingleProfileFieldService {
 	];
 	phoneFields = ['mobile_number'];
 
-	generateInputFieldSchema(fieldLabel: string): InputBase {
+	generateInputFieldSchema(fieldLabel: string, validations: any, websiteSettings: WebsiteSettings): InputBase {
 		if (this.datePickerFields.includes(fieldLabel)) {
 			return new Datepicker({
 				key: fieldLabel,
@@ -33,21 +35,43 @@ export class SingleProfileFieldService {
 				value: '',
 				type: 'date',
 				validation: {
-					required: true,
+					required: validations?.exists,
 					max: generateDateObject(new Date()),
 				},
 			});
 		} else if (this.dropdownFields.includes(fieldLabel)) {
+			let value = '';
+			let currentOption = null;
+			if (
+				fieldLabel === 'current_country_of_residence' &&
+				websiteSettings?.default_values?.jobseeker_country_of_residence
+			) {
+				value = websiteSettings.default_values.jobseeker_country_of_residence._id;
+				currentOption = {
+					id: -1,
+					key: websiteSettings.default_values.jobseeker_country_of_residence._id,
+					value: websiteSettings.default_values.jobseeker_country_of_residence.job_seeker,
+				};
+			} else if (fieldLabel === 'nationality' && websiteSettings?.default_values?.jobseeker_nationality) {
+				value = websiteSettings.default_values?.jobseeker_nationality._id;
+				currentOption = {
+					id: -1,
+					key: websiteSettings.default_values.jobseeker_nationality._id,
+					value: websiteSettings.default_values.jobseeker_nationality.job_seeker,
+				};
+			}
 			return new Dropdown({
 				key: fieldLabel,
 				label: 'job_seeker.' + fieldLabel,
-				value: '',
+				value,
 				type: 'dropdown',
 				validation: {
-					required: true,
+					required: validations?.exists,
 				},
 				config: {
 					isSearchable: true,
+					...{ currentOption },
+					translationsPrefix: this.schemaGeneratorService.mapTranslationsPrefix(fieldLabel),
 				},
 			});
 		} else if (this.dropdownFields.includes(fieldLabel)) {
@@ -56,7 +80,7 @@ export class SingleProfileFieldService {
 				label: 'job_seeker.' + fieldLabel,
 				value: '',
 				validation: {
-					required: true,
+					required: validations?.exists,
 				},
 			});
 		} else if (this.phoneFields.includes(fieldLabel)) {
@@ -66,7 +90,7 @@ export class SingleProfileFieldService {
 				label: 'job_seeker.' + fieldLabel,
 				value: '',
 				validation: {
-					required: true,
+					required: validations?.exists,
 				},
 			});
 		} else {
@@ -75,7 +99,7 @@ export class SingleProfileFieldService {
 				label: 'job_seeker.' + fieldLabel,
 				value: '',
 				validation: {
-					required: true,
+					required: validations?.exists,
 				},
 				config: {
 					isReadOnly: false,

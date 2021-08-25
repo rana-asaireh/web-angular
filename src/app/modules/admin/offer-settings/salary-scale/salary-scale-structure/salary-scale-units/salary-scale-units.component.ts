@@ -91,7 +91,6 @@ export class SalaryScaleUnitsComponent implements OnInit {
 		modalReference.result.then(
 			() => {
 				this.salaryScaleService.deleteSalaryScaleUnits(unit).subscribe(() => {
-					console.log(unit);
 					this.toastService.show(
 						this.translate.instant(
 							unit.deleted

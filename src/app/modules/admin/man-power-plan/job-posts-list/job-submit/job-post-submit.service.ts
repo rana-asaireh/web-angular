@@ -101,6 +101,7 @@ export class JobPostSubmitService {
 		return {
 			job_code: formData.job_code,
 			job_template: formData.job_template,
+			questionnaire: formData.jobQuestionsGroups ? formData.jobQuestionsGroups : undefined,
 			basic_details: {
 				org_structure_units: Object.values(formData.orgStructureLevels).filter(value => value) as string[],
 				title: formData.title,
@@ -301,6 +302,8 @@ export class JobPostSubmitService {
 			numberOfVacancies: jobPost.basic_details.number_of_vacancies,
 			hiringManagers: jobPost.basic_details.hiring_managers?.map((unit: any) => unit._id),
 			hiringManagersItem: jobPost.basic_details.hiring_managers,
+			jobQuestionsGroups: jobPost.questionnaire?._id,
+			selectedQuestionnaire: jobPost.questionnaire,
 			// extra_details
 			...extraDetails,
 			// preferable

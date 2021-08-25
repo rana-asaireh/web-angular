@@ -10,6 +10,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { AgencyService } from '../services/agency.service';
 import { Agency } from '@shared/models/agency.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-submit-agency-modal',
@@ -18,6 +19,7 @@ import { Agency } from '@shared/models/agency.model';
 })
 export class SubmitAgencyModalComponent implements OnInit {
 	@Input() agency!: Agency;
+	@Input() websiteSettings!: WebsiteSettings;
 	formGroup!: FormGroup;
 	name: InputBase<string> = new TextBox({
 		key: 'name',
@@ -104,6 +106,9 @@ export class SubmitAgencyModalComponent implements OnInit {
 			}
 		} else {
 			this.initializeForm();
+			if (this.websiteSettings) {
+				this.setDefaultValues(this.websiteSettings);
+			}
 		}
 	}
 
@@ -192,5 +197,23 @@ export class SubmitAgencyModalComponent implements OnInit {
 
 	fillDropDownOptions(list: any, dropDown: string): void {
 		this[dropDown].options = this.agencyService.fillDropDownOption(list);
+	}
+
+	setDefaultValues(websiteSettings: WebsiteSettings): void {
+		if (websiteSettings.default_values && websiteSettings.default_values.job_post_country_of_residence) {
+			this.country.value = websiteSettings.default_values.job_post_country_of_residence._id;
+			this.selectedCountryId = websiteSettings.default_values.job_post_country_of_residence._id;
+			this.getCitiesList();
+			// to populate country if selected not in countries page
+			if (this.country.config) {
+				this.country.config.currentOption = {
+					id: -1,
+					key: websiteSettings.default_values.job_post_country_of_residence._id,
+					value: websiteSettings.default_values.job_post_country_of_residence.job_post,
+				};
+				// to detect currentOption change
+				this.country = { ...this.country };
+			}
+		}
 	}
 }

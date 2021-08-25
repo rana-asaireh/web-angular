@@ -73,7 +73,9 @@
 		"signup": "اشتراك",
 		"already_have_account": "لديك حساب بالفعل؟",
 		"cancel": "إلغاء",
-		"created_successfully": "تم إنشاء حسابك بنجاح ، يرجى التحقق من بريدك الإلكتروني للحصول على رابط التأكيدk"
+		"created_successfully": "تم إنشاء حسابك بنجاح ، يرجى التحقق من بريدك الإلكتروني للحصول على رابط التأكيد",
+		"national_id": "الرقم الوطني",
+		"national_id_placeholder": "أدخل الرقم الوطني"
 	},
 	"login": {
 		"email": "بريد إلكتروني",
@@ -122,6 +124,7 @@
 		},
 		"dropdown_values": {
 			"sector": "قطاع",
+			"sectors": "قطاعات",
 			"functional_area": "المجال الوظيفي",
 			"country_and_city": "الدولة والمدينة",
 			"city": "مدينة",
@@ -485,7 +488,7 @@
 			"yearly": "سنوي",
 			"salary_benefits": "مزايا الراتب",
 			"show_yearly_benefits": "عرض الفوائد السنوية",
-			"no_units_found": "لا توجد وحداتd"
+			"no_units_found": "لا توجد وحدات"
 		},
 		"email_templates": {
 			"email_templates": "قوالب البريد الإلكتروني",
@@ -574,6 +577,51 @@
 			"exclude_countries_of_residence": "استبعاد دول الإقامة",
 			"country_of_residence": "بلد الإقامةe"
 		},
+		"job_questions": {
+			"questionnaire": "إستبيان",
+			"questionnaires": "إستبيانات",
+			"no_job_questions": "لا يوجد اسئلة",
+			"add_new_job_question": "أضف سؤال جديد",
+			"add_new_job_questionnaire": "أضف استبيان جديد",
+			"create_new_job_questionnaire": "إنشاء استبيان جديد",
+			"update_job_questionnaire": "تحديث الاستبيان",
+			"job_questionnaire_name": "إسم الاستبيان",
+			"insert_new_question": "ادرج سؤال جديد",
+			"add_new_question": "اضف سؤال جديد",
+			"update_question": "تحديث السؤال",
+			"questionnaire_added_successfully": "تمت اضافة استبيان جديد بنجاح",
+			"questionnaire_updated_successfully": "تم تحديث الاستبيان بنجاح",
+			"questions_form": "نموذج الاسئلة",
+			"delete_questionnaire_modal_text": "هل انت متأكد من حدذ هذا الاستبيان؟?",
+			"question_deleted_successfully": "تم حذف السؤال بنجاح",
+			"are_you_sure_want_to_remove_question": "هل انت متأكد من حذف هذا السؤال؟",
+			"no_questionnaires_found": "لا يوجد استبيانات",
+			"questionnaire_form": "نموذج استبيان",
+			"please_answer_following_questions_before_apply_job": "الرجاء اجابة الاسئلة قبل التقدم للوظيفة"
+		},
+		"form_builder": {
+			"label": "ملصق",
+			"placeholder": "ملصق المدخل",
+			"input_validation": "التحقق من صحة المدخلات",
+			"number": "رقم",
+			"letter": "حرف",
+			"length": "الطول",
+			"is_required": "مطلوب",
+			"min_length": "اقل قيمة",
+			"max_length": "اكبر قيمة",
+			"validation_message": "رسالة التحقق",
+			"add": "اضف",
+			"add_new_input": "اضف مدخل جديد",
+			"update_input": "تحديث المدخل",
+			"input_type": "نوع المدخل",
+			"answers_list": "قائمة الاجابات",
+			"choices_list": "قائمة الخيارات",
+			"insert_answer": "ادرج اجابة",
+			"insert_choice": "ادرج خيار",
+			"answer_choice": "خيار الاجابة",
+			"with_comment": "مع تعليق",
+			"please_clarify_your_answer": "الرجاء توضيح اجابتك"
+		},
 		"dictionary": {
 			"create_new": "خلق جديد إبداع جديد",
 			"export_excel_file": "تصدير ملف Excel",
@@ -590,7 +638,8 @@
 			"dictionary_entry_deleted_successfully": "تم حذف إدخال القاموس بنجاح",
 			"delete_dictionary_confirmation_body": "هل أنت متأكد أنك تريد حذف إدخال القاموس هذا؟",
 			"sync_translations": "تزامن الترجمات",
-			"dictionary_synced_successfully": "تمت مزامنة القاموس بنجاحy"
+			"dictionary_synced_successfully": "تمت مزامنة القاموس بنجاح",
+			"Agency": "الوكالة"
 		},
 		"job_templates": {
 			"job_templates": "قوالب الوظائف",
@@ -815,6 +864,7 @@
 		"suggested_jobs": "الوظائف المقترحةs"
 	},
 	"others": {
+		"import": "استيراد",
 		"submit": "يقدم",
 		"shared.modals.ok": "حسنا",
 		"shared.modals.cancel": "إلغاء",
@@ -831,6 +881,7 @@
 		"shared.pagination.previous": "السابق",
 		"shared.search_bar.label": "بحث",
 		"shared.select.placeholder": "تحديد",
+		"shared.select.no_items_found": "لا يوجد نتائج",
 		"input.label.first_name": "الاسم الاول",
 		"input.label.last_name": "الكنية",
 		"input.label.mobile": "رقم التليفون",
@@ -908,7 +959,10 @@
 	"employees": {},
 	"interview": {},
 	"registration": {},
-	"landing": {},
+	"landing": {
+        "landing_template": "قالب الصفحة الرئيسية",
+        "update_landing_page_theme": "تحديث قالب الصفحة الرئيسية"
+    },
 	"page": {},
 	"page_not_found": {
 		"head": "عفوا هذه الصفحة غير موجودة",
@@ -982,9 +1036,10 @@
 		"save_job": "حفظ العمل",
 		"drivingLicense": "رخصة قيادة",
 		"martialStatus": "الحالة الإجتماعية",
-		"budget": "الدخل",
-		"request_job": "طلب وظيفة",
-		"details": "تفاصيل",
+		"job_questionnaires": "قائمة الاستبيانات",
+		"budget": "الميزانية",
+		"request_job": "اطلب الوظيفة",
+		"details": "التفاصيل",
 		"date_created": "تاريخ الإنشاء",
 		"date_requested": "تاريخ طلب",
 		"date_published": "تاريخ نشر",
@@ -1043,11 +1098,7 @@
 		"delete_job_post_confirmation_body": "هل أنت متأكد أنك تريد حذف هذا المنشور الوظيفي؟",
 		"deleted_successfully": "حذف بنجاح",
 		"no_results_found": "لم يتم العثور على نتائج",
-		"select_expiry_date": "حدد تاريخ انتهاء الصلاحية",
-		"success": "النجاح",
 		"add_vacancy": "أضف وظيفة شاغرة",
-		"publish_job_post_confirmation_title": "نشر وظيفة",
-		"publish_job_post_confirmation_body": "هل أنت متأكد أنك تريد نشر هذا المنصب الوظيفي؟",
 		"share_with_agency": "شارك مع الوكالة",
 		"interviews": "المقابلات",
 		"create_successful": "تم إنشاء الوظيفة بنجاح",
@@ -1065,6 +1116,13 @@
 		"request_successfully": "طلب بنجاح",
 		"salary_scale_structure": "هيكل سلم الرواتب",
 		"back": "عودة",
+		"download_template": "تحميل نموذج الوظائف",
+		"import_jobs_modal_title": "استيراد الوظائف",
+		"import_jobs": "استيراد الوظائف",
+		"bulk_import_success": "تم رفع الملف بنجاح",
+		"requested_on_import": "الطلب بعد الاستيراد",
+		"approved_on_import": "الموافقة بعد الاستيراد",
+		"none_on_import": "استيراد عادي",
 		"add_nominee_optional": "إضافة مرشح (اختياري)",
 		"first_name": "الاسم الاول",
 		"last_name": "الكنية",
@@ -1087,7 +1145,12 @@
 		"add_new_job": "أضف وظيفة جديدة",
 		"edit_job": "تحرير الوظيفة",
 		"country_of_residence": "بلد الإقامة",
-		"jobs": "وظائفs"
+		"jobs": "وظائفs",
+		"select_expiry_date": "حدد تاريخ الانتهاء",
+		"success": "تمت العملية بنجاح",
+		"publish_job_post_confirmation_title": "نشر الوظيفة",
+		"publish_job_post_confirmation_body": "هل أنت متأكد أنك تريد نشر هذا المنصب الوظيفي؟",
+		"is_visible_on_job_seeker_side": "ظاهر للباحث عن عمل"
 	},
 	"talent_acquisition": {
 		"location": "موقع",
@@ -1439,7 +1502,8 @@
 		"average_score": "متوسط ​​درجة",
 		"reason_with_question_mark": "سبب؟",
 		"matching_score": "نتيجة المطابقة",
-		"applied": "مطبقd"
+		"applied": "مطبق",
+		"save_item": "Saveitem"
 	},
 	"candidate_search": {
 		"all_candidates": "كل المرشحين",
@@ -1452,7 +1516,12 @@
 		"select_job": "اختر الوظيفة",
 		"no_video_found": "لم يتم تحميل أي فيديو لهذا الملف الشخصي",
 		"candidate_added_to_job_successfully": "تمت إضافة المرشح إلى الوظيفة بنجاح",
-		"candidate_search": "بحث المرشحh"
+		"candidate_search": "بحث المرشح",
+		"last_seen": "آخر ظهور",
+		"reference_id": "Reference ID",
+		"questionnaire": "استبيان",
+		"job_id": "معرّف الوظيفة",
+		"org_name": "اسم الهيكل التنظيمي"
 	},
 	"agency": {
 		"no_of_jobs_assigned": "عدد الوظائف المعينة",
@@ -1524,10 +1593,12 @@
 		"application_shared_successfully": "تمت مشاركة التطبيق بنجاحy"
 	},
 	"home_page": {
+        "register": "تسجيل",
 		"explore_jobs": "اكتشف الوظائف",
 		"view_all": "مشاهدة الكل",
 		"quick_links": "روابط سريعة",
 		"about_us": "معلومات عنا",
+        "login": "تسجيل الدخول",
 		"business": "عمل",
 		"investors": "المستثمرون",
 		"sustainability": "الاستدامة",
@@ -1555,5 +1626,17 @@
 		"address_2": "Samsung GEC ، 26 ، Sangil-ro 6-gil ، Gangdong-gu ، سيول ، كوريا",
 		"headquarters_text_1": "كوريا",
 		"headquarters_text_2": "مقرs"
+	},
+	"technical_settings": {
+		"add_national_id": "أضف الرقم الوطني",
+		"default_values": "القيم الافتراضية",
+		"job_seeker": "الباحث عن عمل",
+		"job_post": "الوظيفة",
+		"sign_up": "الاشتراك",
+		"submitted_successfully": "تم الإرسال بنجاح"
+	},
+	"data_translations": {
+		"Engineering & Construction": "الهندسة و البناء",
+		"Afghanistan": "افغانستان"
 	}
 }

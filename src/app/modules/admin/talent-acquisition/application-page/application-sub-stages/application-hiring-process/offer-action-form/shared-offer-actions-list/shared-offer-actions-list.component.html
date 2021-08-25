@@ -40,7 +40,12 @@
 				class="d-flex align-items-center mx-1 text-warning"
 				*ngIf="
 					(sharedOffer.approved_by_jobseeker.approved === 2 || sharedOffer.approved_by_approvers === 2) &&
-					sharedOffer.current_approver !== currentUserId
+					!(
+						(sharedOffer.current_approver && sharedOffer.current_approver === currentUserId) ||
+						(isSuperAdmin &&
+							sharedOffer.approved_by_approvers !== 1 &&
+							sharedOffer.approved_by_approvers !== 0)
+					)
 				"
 			>
 				<span class="material-icons fs-18"> hourglass_top </span>
@@ -50,7 +55,10 @@
 			</div>
 			<div
 				class="d-flex justify-content-end"
-				*ngIf="sharedOffer.current_approver && sharedOffer.current_approver === currentUserId"
+				*ngIf="
+					(sharedOffer.current_approver && sharedOffer.current_approver === currentUserId) ||
+					(isSuperAdmin && sharedOffer.approved_by_approvers !== 1 && sharedOffer.approved_by_approvers !== 0)
+				"
 			>
 				<hyr-button
 					type="button"

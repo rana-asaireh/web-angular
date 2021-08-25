@@ -1,0 +1,48 @@
+<div class="bg-white h-100 d-flex flex-column">
+	<div class="page-head">
+		<h2 class="fs-20 text-capitalize mb-2 mb-md-0">
+			{{ 'settings.job_questions.questionnaires' | translate }}
+		</h2>
+		<div class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center">
+			<hyr-search-bar class="mr-1" (formSubmitted)="submitSearch($event)" filter="active"></hyr-search-bar>
+			<hyr-button
+				classes="btn-primary rounded px-4 my-1"
+				label="others.create"
+				routerLink="./create"
+				*ngIf="canCreate"
+			>
+			</hyr-button>
+		</div>
+	</div>
+
+	<div class="row p-4 w-100">
+		<div *ngIf="loaded && !jobQuestionGroupsList.docs.length && !searchQuery.query" class="col-12 h-100 bg-white">
+			<hyr-no-results-found
+				[noResultsFound]="jobQuestionGroupsList.docs.length === 0"
+				[icon]="{ name: 'quiz', size: 'fs-40' }"
+				label="settings.job_questions.no_questionnaires_found"
+			>
+			</hyr-no-results-found>
+		</div>
+		<hyr-list-card
+			class="col-12 col-md-6 col-lg-4"
+			*ngFor="let form of jobQuestionGroupsList.docs; index as i"
+			[label]="form.name"
+			[id]="form._id"
+			(delete)="deleteModal(form)"
+			(edit)="onEdit(form._id)"
+			[deleted]="form.deleted || false"
+			[canEdit]="canUpdate && !form.deleted"
+			[canDelete]="canDelete"
+		></hyr-list-card>
+	</div>
+	<hyr-pagination
+		*ngIf="jobQuestionGroupsList.totalPages > 1"
+		class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
+		(valueChange)="changePage($event)"
+		[page]="pagination.page"
+		[collectionSize]="pagination.collectionSize"
+		[pageSize]="pagination.pageSize"
+		[maxSize]="5"
+	></hyr-pagination>
+</div>

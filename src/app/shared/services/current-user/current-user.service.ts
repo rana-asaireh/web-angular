@@ -1,10 +1,12 @@
 import { Injectable, Injector } from '@angular/core';
 import { Router } from '@angular/router';
 import { BehaviorSubject } from 'rxjs';
-import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants';
+import { WEBSITE_FAV_ICONS, WEBSITE_TITLES } from '@shared/constants';
+import { ADMIN_ROLES, FIXED_ROLES, USER_TYPES } from '@shared/constants';
 import { UserData } from '../../models/user.model';
 import { LocalStorageService } from '../local-storage/local-storage.service';
 import { TranslateService } from '@ngx-translate/core';
+import { Title } from '@angular/platform-browser';
 
 @Injectable({
 	providedIn: 'root',
@@ -19,7 +21,12 @@ export class CurrentUserService {
 	currentLanguage$ = this.currentLanguage.asObservable();
 	headObserver: MutationObserver | null = null;
 
-	constructor(private localStorageService: LocalStorageService, private router: Router, private injector: Injector) {}
+	constructor(
+		private localStorageService: LocalStorageService,
+		private router: Router,
+		private injector: Injector,
+		private titleService: Title,
+	) {}
 
 	isCurrentUserLoggedIn(): boolean {
 		return !!this.getUserData();
@@ -35,6 +42,21 @@ export class CurrentUserService {
 			this.addRTL();
 		} else {
 			this.removeRTL();
+		}
+	}
+
+	setTitleAndIcon(): void {
+		// TODO: load titles and fav icons from BE
+		if (location.hostname.includes('samsung')) {
+			this.titleService.setTitle(WEBSITE_TITLES.SAMSUNG);
+			(document.querySelector('#appIcon') as HTMLLinkElement).href = WEBSITE_FAV_ICONS.SAMSUNG;
+		} else if (
+			location.hostname.includes('coolinc') ||
+			location.hostname.includes('localhost') ||
+			location.hostname.includes('staging')
+		) {
+			this.titleService.setTitle(WEBSITE_TITLES.COOLINC);
+			(document.querySelector('#appIcon') as HTMLLinkElement).href = WEBSITE_FAV_ICONS.COOLINC;
 		}
 	}
 
@@ -186,7 +208,7 @@ export class CurrentUserService {
 	// this should load from backend = user profile, to be implemented later, for now direct admins to users list
 	getUserDefaultPage(): string {
 		switch (this.getUserType()) {
-			case 'Admin':
+			case USER_TYPES.ADMIN:
 				if (this.isSuperAdmin() || this.hasFixedRole(FIXED_ROLES.hiring_manager.key)) {
 					return 'admin/dashboard';
 				} else if (
@@ -199,14 +221,16 @@ export class CurrentUserService {
 				} else {
 					return 'admin/dropdown-values/job-seeker/sectors';
 				}
-			case 'Jobseeker':
+			case USER_TYPES.JOB_SEEKER:
 				if (this.isProfileCompleted()) {
 					return 'job-seeker/profile';
 				} else {
 					return 'job-seeker';
 				}
-			case 'Agency':
+			case USER_TYPES.AGENCY:
 				return 'agency';
+			case USER_TYPES.SYSTEM:
+				return 'settings';
 		}
 		return '';
 	}

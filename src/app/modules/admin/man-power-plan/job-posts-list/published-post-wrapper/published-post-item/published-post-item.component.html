@@ -66,6 +66,7 @@
 			*ngFor="let nominatedCandidate of jobPost.nominated_candidates"
 			[nominatedCandidate]="nominatedCandidate"
 			[jobPostId]="jobPost._id"
+			[websiteSettings]="websiteSettings"
 			(nominatedCandidateUpdate)="reloadJobPost.emit()"
 		></hyr-nominated-candidate-item>
 	</div>

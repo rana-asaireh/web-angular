@@ -1,0 +1,112 @@
+import { Component, OnInit } from '@angular/core';
+import { Pagination } from '@shared/models/pagination.model';
+import { ADMIN_ROLES, getPaginationInitials } from '@shared/constants';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
+import { Router } from '@angular/router';
+import { FilterStatusOptions } from '@shared/models/user.model';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { JobQuestionsService } from '../service/job-questions.service';
+import { JobQuestions, JobQuestionsGroup } from '@shared/models/job-questions.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+
+@Component({
+	selector: 'hyr-job-questions-builder-list',
+	templateUrl: './job-questions-builder-list.component.html',
+	styleUrls: ['./job-questions-builder-list.component.scss'],
+})
+export class JobQuestionsBuilderListComponent implements OnInit {
+	jobQuestionGroupsList: JobQuestions = { docs: [], limit: 0, totalDocs: 0, totalPages: 0 };
+	pagination: Pagination = getPaginationInitials();
+	searchQuery: any = {
+		query: '',
+	};
+	loaded = false;
+	canCreate = false;
+	canUpdate = false;
+	canDelete = false;
+	selectedFilter = FilterStatusOptions.ACTIVE;
+
+	constructor(
+		public modalService: NgbModal,
+		public translateService: TranslateService,
+		private router: Router,
+		private currentUserService: CurrentUserService,
+		private jobQuestionsService: JobQuestionsService,
+	) {}
+
+	ngOnInit(): void {
+		this.initRoles();
+		this.getJobQuestionGroupsList();
+	}
+
+	initRoles(): void {
+		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.QUESTIONNAIRE_CREATE);
+		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.QUESTIONNAIRE_UPDATE);
+		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.QUESTIONNAIRE_DELETE);
+	}
+
+	getJobQuestionGroupsList(
+		page: number = 1,
+		searchQuery: any = { query: '', filter: FilterStatusOptions.ACTIVE },
+	): void {
+		this.jobQuestionsService.getAll(page, searchQuery).subscribe(
+			(data: JobQuestions) => {
+				this.setPagination(page, data.totalDocs, data.limit);
+				this.loaded = true;
+				this.jobQuestionGroupsList = data;
+			},
+			() => {
+				this.loaded = true;
+			},
+		);
+	}
+
+	setPagination(page: number, collectionSize: number, pageSize: number): void {
+		if (this.pagination) {
+			this.pagination.page = page;
+			this.pagination.collectionSize = collectionSize;
+			this.pagination.pageSize = pageSize;
+		}
+	}
+
+	onEdit(id: string): void {
+		this.router.navigate([`admin/job-question-builder/update/${id}`]);
+	}
+
+	submitSearch($event: { query: any; filter: FilterStatusOptions }): void {
+		this.searchQuery.query = $event.query;
+		this.searchQuery.filter = $event.filter;
+		this.getJobQuestionGroupsList(1, this.searchQuery);
+	}
+
+	changePage(event: any): void {
+		this.setPagination(event, this.pagination.collectionSize, this.pagination.pageSize);
+		this.getJobQuestionGroupsList(event, this.searchQuery);
+	}
+
+	deleteModal(form: JobQuestionsGroup): void {
+		const modal = this.modalService.open(ModalComponent, { centered: true });
+		modal.componentInstance.body = this.translateService.instant(
+			'settings.job_questions.delete_questionnaire_modal_text',
+			{
+				group_name: form.name,
+			},
+		);
+
+		modal.result
+			.then(result => {
+				if (result) {
+					this.jobQuestionsService.delete(form._id, form.deleted).subscribe(
+						() => {},
+						() => {},
+						() => {
+							this.getJobQuestionGroupsList();
+						},
+					);
+				}
+			})
+			.catch(() => {})
+			.finally();
+	}
+}

@@ -45,6 +45,7 @@
 					*ngIf="statusList && userOrgStructures"
 					[userOrgStructures]="userOrgStructures"
 					[events]="reloadPublishedPostsSubject.asObservable()"
+					[websiteSettings]="websiteSettings"
 				></hyr-published-post-wrapper>
 			</ng-template>
 		</li>
@@ -64,7 +65,7 @@
 				<hyr-shared-applications-list></hyr-shared-applications-list>
 			</ng-template>
 		</li>
-		<li ngbNavItem="shared_offers" (click)="changeTab('shared_offers')" *ngIf="isSharedOffersTabVisible">
+		<li ngbNavItem="shared_offers" (click)="changeTab('shared_offers')">
 			<a ngbNavLink class="text-body">
 				{{ 'talent_acquisition.shared_offers' | translate }}
 			</a>

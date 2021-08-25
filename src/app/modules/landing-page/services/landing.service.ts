@@ -1,61 +1,33 @@
 import { Injectable } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
+import { Observable } from 'rxjs';
+import { apiPaths } from '@shared/api-paths';
+import { map } from 'rxjs/operators';
+import { HttpClient } from '@angular/common/http';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class LandingService {
-	constructor(public translate: TranslateService) {}
+	constructor(public translate: TranslateService, private http: HttpClient) {}
 
-	getActiveLanding(): string {
-		const activeTemplate = `
-                 <div class="cool-inc">
-         <div class="arabic" [ngClass]="{ arabic: currentUserService.getCurrentLanguage() === 'ar' }">
-          <!--================ HEADER =================-->
-          <header class="home-header d-flex align-items-center align-items-center">
-           <div class="container">
-            <div class="row align-items-center text-center text-md-left">
-             <div class="col-md-6 d-flex">
-              <a href="#" class="logo">
-               <img src="assets/images/home-page/cool-inc/logo.svg" />
-              </a>
-             </div>
-             <div class="col-md-6">
-              <div class="d-flex justify-content-center justify-content-md-end align-items-center">
-               <a data-link="/auth" class="btn btn-primary-outline bt-login mr-2">
+	getActiveLanding(): Observable<any> {
+		// return this.http.put(apiPaths.landing.update, {
+		// 	template:
+		// 		'' +
+		// 		'<div class="cool-inc">\n        ' +
+		// 		' <div class="arabic" [ngClass]="{ arabic: currentUserService.getCurrentLanguage() === \'ar\' }">\n          <!--================ HEADER =================-->\n          <header class="home-header d-flex align-items-center align-items-center">\n           <div class="container">\n            <div class="row align-items-center text-center text-md-left">\n             <div class="col-md-6 d-flex">\n              <a href="#" class="logo">\n               <img src="assets/images/home-page/cool-inc/logo.svg" />\n              </a>\n             </div>\n             <div class="col-md-6">\n              <div class="d-flex justify-content-center justify-content-md-end align-items-center">\n               <a href="/auth" class="btn btn-primary-outline bt-login mr-2">\n\n                <span class="translate">home_page.login</span>        </a>\n               <a href="/auth/jobseeker/signup" class="btn btn-primary bt-register"><span class="translate">home_page.register</span> </a>\n               <hyr-language-selector class="mx-2"></hyr-language-selector>\n              </div>\n             </div>\n            </div>\n           </div>\n          </header>\n          <!--================ END HEADER =================-->\n\n          <!--================ JOBS =================-->\n         <section class="home-jobs">\n           <div class="container">\n           <user-card-menu></user-card-menu>\n            <h2 class="text-center font-weight-bold mb-4">\n        <span class="translate">home_page.job_openings</span>              </h2>\n            <div class="row flex-wrap w-100">\n                <jobs-list limit="1" type="list" class="col-6 bg-white primary-border primary-radius mx-2 p-4"/></jobs-list>\n                <hr>\n                <jobs-list limit="3" type="list" class="col-4 bg-white primary-border primary-radius mx-2 p-4"/></jobs-list>\n\n           </div>\n            </div>\n          </section>',
+		// });
+		return this.http.get(`${apiPaths.landing.getActiveLanding}`).pipe(
+			map((result: any) => {
+				return result.template;
+			}),
+		);
+	}
 
-                ${this.translate.instant('home_page.login')}
-               </a>
-               <a data-link="/auth/jobseeker/signup" class="btn btn-primary bt-register">
-
-                ${this.translate.instant('home_page.register')}
-               </a>
-               <hyr-language-selector class="mx-2"></hyr-language-selector>
-              </div>
-             </div>
-            </div>
-           </div>
-          </header>
-          <!--================ END HEADER =================-->
-
-          <!--================ JOBS =================-->
-         <section class="home-jobs">
-           <div class="container">
-           <user-card></user-card>
-            <h2 class="text-center text-uppercase font-weight-bold mb-4">
-             ${this.translate.instant('home_page.job_openings')}
-            </h2>
-            <div class="row flex-wrap w-100">
-                <job-card limit="1" type="list" class="col-6 bg-white primary-border primary-radius mx-2 p-4"/></job-card>
-                <hr>
-                <job-card limit="3" type="list" class="col-4 bg-white primary-border primary-radius mx-2 p-4"/></job-card>
-
-           </div>
-            </div>
-          </section>
-          <!--================ JOBS =================-->
-
-                `;
-		return activeTemplate as any;
+	updateLandingPage(template: string): Observable<any> {
+		return this.http.put(apiPaths.landing.update, {
+			template,
+		});
 	}
 }

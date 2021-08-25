@@ -5,6 +5,8 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Location } from '@angular/common';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-job-templates-submit',
@@ -15,6 +17,8 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 	id = '';
 	loaded = false;
 	data: any;
+	websiteSettings: WebsiteSettings | undefined;
+
 	constructor(
 		private templateService: JobTemplateService,
 		private toastService: ToastService,
@@ -22,13 +26,18 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 		private router: Router,
 		private route: ActivatedRoute,
 		private location: Location,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
+
 	ngAfterViewInit(): void {
 		this.loadTemplateData();
 	}
 
 	ngOnInit(): void {
 		this.id = this.route.snapshot.params.id;
+		if (!this.id) {
+			this.getWebsiteSettings();
+		}
 	}
 
 	loadTemplateData(): void {
@@ -76,7 +85,14 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 			});
 		}
 	}
+
 	goBack(): void {
 		this.location.back();
+	}
+
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.getWebsiteSettings().subscribe(data => {
+			this.websiteSettings = data;
+		});
 	}
 }
