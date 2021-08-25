@@ -1,3 +1,4 @@
+import { TranslateService } from '@ngx-translate/core';
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 // @ts-ignore
 import * as ClassicEditor from '../../scripts/ckeditor.js';
@@ -13,11 +14,32 @@ export class EditorComponent implements OnInit, OnChanges {
 	@Output() changed = new EventEmitter<any>();
 	@Input() editorData = '';
 	@Input() editorConfig = {
+		language: {
+			textPartLanguage: [
+				{
+					title: this.getTranslation('others.editor_rtl'),
+					languageCode: 'ar',
+				},
+				{
+					title: this.getTranslation('others.editor_ltr'),
+					languageCode: 'en',
+				},
+			],
+		},
 		fontSize: {
 			options: [9, 11, 13, 'default', 17, 19, 21],
 		},
 		toolbar: {
-			items: ['fontSize', 'bold', 'italic', 'underline', 'bulletedList', 'insertTable', 'alignment'],
+			items: [
+				'textPartLanguage',
+				'fontSize',
+				'bold',
+				'italic',
+				'underline',
+				'bulletedList',
+				'insertTable',
+				'alignment',
+			],
 		},
 		table: {
 			contentToolbar: ['tableColumn', 'tableRow', 'mergeTableCells'],
@@ -62,9 +84,19 @@ export class EditorComponent implements OnInit, OnChanges {
 	data = '';
 	editor: ClassicEditor;
 
-	constructor() {}
+	constructor(private translateService: TranslateService) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		if (window['CKEDITOR_TRANSLATIONS']?.en?.dictionary) {
+			window['CKEDITOR_TRANSLATIONS'].en.dictionary['Remove language'] = this.getTranslation(
+				'others.editor_reset_direction',
+			);
+			window['CKEDITOR_TRANSLATIONS'].en.dictionary['Choose language'] = this.getTranslation(
+				'others.editor_direction',
+			);
+		}
+	}
+
 	ngOnChanges(): void {}
 
 	onReady(editor: ClassicEditor): void {
@@ -74,5 +106,9 @@ export class EditorComponent implements OnInit, OnChanges {
 	// emit change input event with the new content
 	inputChanged({ editor }: ChangeEvent): void {
 		this.changed.emit(editor.getData());
+	}
+
+	getTranslation(key = ''): string {
+		return this.translateService.instant(key);
 	}
 }

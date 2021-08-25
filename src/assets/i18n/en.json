@@ -950,7 +950,11 @@
 		"preivew_file": "Preview file",
 		"search_bar_hint": "use * for autocomplete, ~ for fuzzy search, \"text here\" for exact match, AND for intersection and OR for union",
 		"ar": "العربية",
-		"en": "English"
+		"en": "English",
+        "editor_reset_direction": "Reset Direction",
+        "editor_direction": "Direction",
+        "editor_rtl": "RTL",
+        "editor_ltr": "LTR"
 	},
 	"forget_password": {
 		"forget_password": "Forget Password",
