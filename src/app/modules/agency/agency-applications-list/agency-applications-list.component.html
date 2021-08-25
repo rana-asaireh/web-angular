@@ -46,7 +46,7 @@
 						[form]="bulkCVFormGroup"
 						[input]="bulkCvs"
 						class="d-flex pt-2"
-						(fileUpdated)="agencyService.validateCvsFile($event)"
+						(fileUpdated)="agencyService.validateCvsFile($event, jobInfo?.jobId || '')"
 					></hyr-form-input>
 				</div>
 			</div>

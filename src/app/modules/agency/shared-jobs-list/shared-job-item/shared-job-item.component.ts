@@ -35,7 +35,7 @@ export class SharedJobItemComponent implements OnInit {
 				buttonClasses: 'btn-primary w-100',
 				showPreviewContainer: false,
 				customValidator: (file: File): Observable<boolean> => {
-					return this.agenciesService.validateCvsFile(file);
+					return this.agenciesService.validateCvsFile(file, this.sharedJob.job_post._id);
 				},
 				classes: 'w-100',
 			},
