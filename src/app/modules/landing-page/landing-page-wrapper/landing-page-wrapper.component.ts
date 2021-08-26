@@ -1,8 +1,12 @@
+import { Observable, combineLatest } from 'rxjs';
+import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { JobPosts } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobSeekerJobsService } from '../../job-seeker/jobs/job-seeker-jobs.service';
+import { apiPaths } from '@shared/api-paths';
+import { ListService } from '../../admin/dropdown-values/list/list.service';
 
 @Component({
 	selector: 'hyr-landing-page-wrapper',
@@ -25,10 +29,14 @@ export class LandingPageWrapperComponent implements OnInit, OnDestroy {
 	coolinc = false;
 	general = false;
 	lastScrollTop = window.pageYOffset || document.documentElement.scrollTop;
+	headOfficeJobsList$: Observable<any> = new Observable();
+	restaurantsJobsList$: Observable<any> = new Observable();
+
 	constructor(
 		private router: Router,
 		private jobSeekerJobsService: JobSeekerJobsService,
 		public currentUserService: CurrentUserService,
+		private listService: ListService,
 	) {}
 
 	ngOnInit(): void {
@@ -42,6 +50,28 @@ export class LandingPageWrapperComponent implements OnInit, OnDestroy {
 			(!this.samsung && !this.coolinc);
 
 		document.addEventListener('scroll', this.scrollEventListener);
+
+		if (this.coolinc) {
+			combineLatest([
+				this.listService.getList(
+					apiPaths.admin.dropdownValues.sectors,
+					{ name: 'Hospitality-Corporation' },
+					DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+				),
+				this.listService.getList(
+					apiPaths.admin.dropdownValues.sectors,
+					{ name: 'Hospitality-Restaurants' },
+					DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+				),
+			]).subscribe(([headOffice, restaurantSector]) => {
+				if (headOffice?.docs?.length) {
+					this.headOfficeJobsList$ = this.getJobsList(2, headOffice?.docs[0]?._id || '');
+				}
+				if (restaurantSector?.docs?.length) {
+					this.restaurantsJobsList$ = this.getJobsList(2, restaurantSector?.docs[0]?._id || '');
+				}
+			});
+		}
 	}
 
 	scrollEventListener(): void {
@@ -62,11 +92,18 @@ export class LandingPageWrapperComponent implements OnInit, OnDestroy {
 		this.router.navigate(['/jobs']);
 	}
 
-	getJobsList(limit: number): any {
+	getJobsList(limit: number, sector?: string): any {
 		const params = [
 			{ name: 'sort', value: 'publishing_date:-1' },
 			{ name: 'limit', value: limit + '' },
 		];
+		if (sector) {
+			params.push({
+				name: 'sector',
+				value: sector,
+			});
+			return this.jobSeekerJobsService.getJobsList(1, params);
+		}
 		this.jobSeekerJobsService.getJobsList(1, params).subscribe((data: any) => {
 			this.jobPosts = data;
 		});
