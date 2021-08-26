@@ -56,7 +56,7 @@ export class AgencyApplicationsListComponent implements OnInit {
 				buttonClasses: 'btn-primary w-100',
 				showPreviewContainer: false,
 				customValidator: (file: File): Observable<boolean> => {
-					return this.agencyService.validateCvsFile(file);
+					return this.agencyService.validateCvsFile(file, this.jobInfo?.jobId || '');
 				},
 				classes: 'w-100',
 			},
