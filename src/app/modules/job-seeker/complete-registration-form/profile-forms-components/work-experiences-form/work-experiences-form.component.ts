@@ -3,7 +3,6 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { FormArray, FormBuilder, FormGroup, AbstractControl } from '@angular/forms';
 import { ExperienceLevel } from '@shared/models/experience-levels.model';
 import { CountriesAndCitiesService } from '../../../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
-import { SectorsService } from '../../../../admin/dropdown-values/sectors/sectors.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
@@ -14,6 +13,8 @@ import { camelCase } from '@shared/utilities/string';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { InputBase } from '@shared/components/form-inputs/input-base';
+import { ListService } from '../../../../admin/dropdown-values/list/list.service';
+import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-work-experiences-form',
@@ -43,8 +44,8 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
+		private listService: ListService,
 		private countriesAndCitiesService: CountriesAndCitiesService,
-		private sectorsService: SectorsService,
 		public modalService: NgbModal,
 		public translateService: TranslateService,
 		private ref: ChangeDetectorRef,
@@ -158,8 +159,12 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	}
 
 	getCountriesList(searchQuery: any = ''): void {
-		this.countriesAndCitiesService
-			.getCountriesList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.countries,
+				{ name: searchQuery?.data?.term },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
 			.subscribe((data: any) => {
 				this.fillDropDownOptions(data.docs, 'country');
 			});
@@ -180,8 +185,12 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	}
 
 	getSectorsList(searchQuery: any = ''): void {
-		this.sectorsService
-			.getSectorsList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.sectors,
+				{ name: searchQuery?.data?.term },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
 			.subscribe((data: any) => {
 				this.fillDropDownOptions(data.docs, 'sector');
 			});

@@ -33,20 +33,8 @@ export class JobSeekerJobsService {
 	 * get all jobs items
 	 * @return Observable
 	 */
-	getPublicJobsList(params: {}): Observable<any> {
+	getPublicJobsList(params = {}): Observable<any> {
 		return this.http.get(`${apiPaths.jobSeeker.publicJobPost}`, { params }).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
-	}
-
-	/**
-	 * filter jobs list
-	 * @return Observable
-	 */
-	filterJobsList(query: any): Observable<any> {
-		return this.http.get(`${apiPaths.jobSeeker.filterJobs}${query}`).pipe(
 			map((data: any) => {
 				return data;
 			}),
@@ -131,7 +119,6 @@ export class JobSeekerJobsService {
 				value: extraDetails[name]?.job_post,
 			});
 		}
-
 		return this.mainInfoList;
 	}
 

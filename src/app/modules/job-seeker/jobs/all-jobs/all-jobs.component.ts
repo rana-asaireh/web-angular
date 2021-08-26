@@ -2,7 +2,7 @@ import { FiltersSchemaService } from './filters-schema.service';
 import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { JobSeekerJobsService } from '../job-seeker-jobs.service';
 import { TranslateService } from '@ngx-translate/core';
-import { getPaginationInitials } from '@shared/constants';
+import { getPaginationInitials, LANGUAGE } from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
 import { JobPosts } from '@shared/models/job-post.model';
 import { FilterAccordionSection } from '@shared/models/filterAccordionSection.model';
@@ -10,6 +10,8 @@ import { ProcessFiltersService } from 'src/app/modules/admin/talent-acquisition/
 import { FormGroup } from '@angular/forms';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { translateField } from '@shared/utilities/translate-fields';
 
 @Component({
 	selector: 'hyr-all-jobs',
@@ -41,6 +43,7 @@ export class AllJobsComponent implements OnInit {
 		private filterService: FiltersSchemaService,
 		private processFilterService: ProcessFiltersService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -117,10 +120,20 @@ export class AllJobsComponent implements OnInit {
 		this.params = {
 			...this.params,
 			page,
+			lang: this.currentUserService.getCurrentLanguage(),
 		};
 		this.jobSeekerJobsService.getPublicJobsList(this.params).subscribe((data: any) => {
 			const response = this.processFilterService.parseResponse({ data, page });
 			this.filters = response.filters;
+
+			// if arabic then translate data values
+			if (this.currentUserService.getCurrentLanguage() === LANGUAGE.AR) {
+				response.responseData.docs.map((item: any) => {
+					translateField(item.extra_details.job_city);
+					translateField(item.extra_details.job_country);
+				});
+			}
+
 			this.jobPosts = response.responseData;
 			this.setPagination(this.pagination?.page, data?.hits?.total?.value, data?.hits?.hits?.length);
 			this.fillFilterSections();

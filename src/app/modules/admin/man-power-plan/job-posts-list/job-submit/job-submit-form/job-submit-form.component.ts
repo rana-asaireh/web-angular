@@ -19,28 +19,12 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { JobPostField } from '@shared/models/job-post.model';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
-import { SectorsList } from '@shared/models/sectors.model';
-import { FunctionalAreasList } from '@shared/models/functional-areas.model';
 import { List } from '@shared/models/dropdown-values.model';
-import { ExperienceLevelsList } from '@shared/models/experience-levels.model';
-import { SkillsList } from '@shared/models/skills.model';
 import { LanguagesList } from '@shared/models/languages.model';
-import { VisaStatusesList } from '@shared/models/visa-status.model';
-import { GendersList } from '@shared/models/genders.model';
-import { MaritalStatusesList } from '@shared/models/marital.model';
-import { CitiesList, CountriesList } from '@shared/models/countries-and-cities.model';
+import { CitiesList } from '@shared/models/countries-and-cities.model';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { CountriesAndCitiesService } from '../../../../dropdown-values/countries-and-cities/countries-and-cities.service';
-import { SectorsService } from '../../../../dropdown-values/sectors/sectors.service';
-import { FunctionalAreasService } from '../../../../dropdown-values/functional-area/functional-areas.service';
-import { ExperienceLevelsService } from '../../../../dropdown-values/experience-levels/experience-levels.service';
-import { SkillsService } from '../../../../dropdown-values/skills/skills.service';
-import { LanguagesService } from '../../../../dropdown-values/languages/languages.service';
-import { VisaStatusesService } from '../../../../dropdown-values/visa-status/visa-statuses.service';
-import { GendersService } from '../../../../dropdown-values/genders/genders.service';
-import { MaritalStatusesService } from '../../../../dropdown-values/marital-status/marital-statuses.service';
-import { BenefitsService } from '../../../../dropdown-values/benifts/benefits.service';
 import { ListService } from '../../../../dropdown-values/list/list.service';
 import { User } from '@shared/models/user.model';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
@@ -55,6 +39,8 @@ import { JobTemplate } from '@shared/models/job-template.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { JobQuestions, JobQuestionsGroup } from '@shared/models/job-questions.model';
+import { SkillsService } from '../../../../dropdown-values/skills/skills.service';
+import { SkillsList } from '@shared/models/skills.model';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -747,20 +733,20 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	];
 	dropdownValuesLoaded = false;
 	salaryScaleLevelsSchemas: any[] = [];
-	sectorsInfo!: { sectorList: SectorsList; term: string };
-	functionalAreaInfo!: { functionalAreaList: FunctionalAreasList; term: string };
+	sectorsInfo!: { sectorList: List; term: string };
+	functionalAreaInfo!: { functionalAreaList: List; term: string };
 	minEducationInfo!: { minEducationList: List; term: string };
-	experienceLevelInfo!: { experienceLevelList: ExperienceLevelsList; term: string };
+	experienceLevelInfo!: { experienceLevelList: List; term: string };
 	skillsInfo!: { skillsList: SkillsList; term: string };
 	languagesInfo!: { languageList: LanguagesList; term: string };
-	visaInfo!: { visaList: VisaStatusesList; term: string };
-	genderInfo!: { genderList: GendersList; term: string };
-	maritalStatusInfo!: { maritalStatusList: MaritalStatusesList; term: string };
+	visaInfo!: { visaList: List; term: string };
+	genderInfo!: { genderList: List; term: string };
+	maritalStatusInfo!: { maritalStatusList: List; term: string };
 	jobTypeInfo!: { jobTypeList: List; term: string };
-	countryOfTheJobJInfo!: { countryOfTheJobList: CountriesList; term: string };
+	countryOfTheJobJInfo!: { countryOfTheJobList: List; term: string };
 	cityOfTheJobInfo!: { cityOfTheJobList: CitiesList; term: string };
-	nationalitiesInfo!: { nationalitiesList: CountriesList; term: string };
-	countryInfo!: { countryList: CountriesList; term: string };
+	nationalitiesInfo!: { nationalitiesList: List; term: string };
+	countryInfo!: { countryList: List; term: string };
 	jobTemplatesList: any;
 	jobQuestionsInfo!: { jobQuestionsList: JobQuestions; term: string };
 	jobExpiryDateSchema: InputBase | undefined;
@@ -773,21 +759,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		public jobPostSubmitService: JobPostSubmitService,
 		private ref: ChangeDetectorRef,
 		private countriesAndCitiesService: CountriesAndCitiesService,
-		private sectorsService: SectorsService,
-		private functionalAreasService: FunctionalAreasService,
-		private experienceLevelsService: ExperienceLevelsService,
-		private skillsService: SkillsService,
-		private languagesService: LanguagesService,
-		private visaStatusesService: VisaStatusesService,
-		private gendersService: GendersService,
 		private jobTemplatesService: JobTemplateService,
 		private jobQuestionsService: JobQuestionsService,
-		private martialStatusService: MaritalStatusesService,
-		private benefitsService: BenefitsService,
 		private inputsGeneratorService: InputsGeneratorService,
 		private listService: ListService,
 		private formBuilder: FormBuilder,
 		private jobPostFieldService: JobPostFieldService,
+		private skillsService: SkillsService,
 	) {}
 
 	ngOnInit(): void {
@@ -1515,8 +1493,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	loadCountries(page: number, keepOldValues: boolean, fieldName: string, term?: string): void {
-		this.countriesAndCitiesService
-			.getCountriesList({ name: term, page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.countries,
+				{ name: term, page },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+			)
 			.subscribe(response => {
 				if (fieldName === 'countryOfTheJob') {
 					this.countryOfTheJobJInfo = { countryOfTheJobList: response, term: term || '' };
@@ -1543,24 +1525,36 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 	}
 	loadSectors(page: number, keepOldValues: boolean, term?: string): void {
-		this.sectorsService
-			.getSectorsList({ name: term, page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.sectors,
+				{ name: term, page },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+			)
 			.subscribe(response => {
 				this.sectorsInfo = { sectorList: response, term: term || '' };
 				this.populateDropdownValues(response, 'sector', keepOldValues);
 			});
 	}
 	loadFunctionalArea(page: number, keepOldValues: boolean, term?: string): void {
-		this.functionalAreasService
-			.getFunctionalAreasList({ name: term, page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.functionalAreas,
+				{ name: term, page },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+			)
 			.subscribe(response => {
 				this.functionalAreaInfo = { functionalAreaList: response, term: term || '' };
 				this.populateDropdownValues(response, 'functionalArea', keepOldValues);
 			});
 	}
 	loadExperienceLevels(page: number, keepOldValues: boolean, term?: string): void {
-		this.experienceLevelsService
-			.getExperienceLevelsList({ name: term, page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.experienceLevels,
+				{ name: term, page },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+			)
 			.subscribe(response => {
 				this.experienceLevelInfo = { experienceLevelList: response, term: term || '' };
 				this.populateDropdownValues(response, 'experienceLevel', keepOldValues);
@@ -1575,32 +1569,48 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			});
 	}
 	loadGender(page: number, keepOldValues: boolean, term?: string): void {
-		this.gendersService
-			.getGendersList({ name: term, page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.genders,
+				{ name: term, page },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+			)
 			.subscribe(response => {
 				this.genderInfo = { genderList: response, term: term || '' };
 				this.populateDropdownValues(response, 'gender', keepOldValues);
 			});
 	}
 	loadLanguages(page: number, keepOldValues: boolean, term?: string): void {
-		this.languagesService
-			.getLanguagesList({ name: term, page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.languages,
+				{ name: term, page },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+			)
 			.subscribe(response => {
 				this.languagesInfo = { languageList: response, term: term || '' };
 				this.populateDropdownValues(response, 'languagesKnown', keepOldValues);
 			});
 	}
 	loadVisaStatus(page: number, keepOldValues: boolean, term?: string): void {
-		this.visaStatusesService
-			.getVisaStatusesList({ name: term, page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.visaStatuses,
+				{ name: term, page },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+			)
 			.subscribe(response => {
 				this.visaInfo = { visaList: response, term: term || '' };
 				this.populateDropdownValues(response, 'visaStatus', keepOldValues);
 			});
 	}
 	loadMartialStatuses(page: number, keepOldValues: boolean, term?: string): void {
-		this.martialStatusService
-			.getMaritalStatusesList({ name: term, page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.maritalStatuses,
+				{ name: term, page },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+			)
 			.subscribe(response => {
 				this.maritalStatusInfo = { maritalStatusList: response, term: term || '' };
 				this.populateDropdownValues(response, 'martialStatus', keepOldValues);
@@ -1635,8 +1645,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	loadBenefits(term?: string): void {
-		this.benefitsService
-			.getBenefitsList(
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.benefits,
 				{
 					name: term,
 				},

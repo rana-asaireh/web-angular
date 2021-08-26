@@ -3,14 +3,19 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { LANGUAGE } from '@shared/constants';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class CandidateSearchService {
-	constructor(private http: HttpClient) {}
+	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {}
 
-	get(params = {}): Observable<any> {
+	get(params: { lang: string } = { lang: 'en' }): Observable<any> {
+		if (this.currentUserService.getCurrentLanguage() === LANGUAGE.AR) {
+			params.lang = LANGUAGE.AR;
+		}
 		return this.http.get(apiPaths.candidate_search.get, { params });
 	}
 

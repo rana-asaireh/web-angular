@@ -1,7 +1,10 @@
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { Profile } from '@shared/models/profile.model';
+import { EducationInformation, Language, Profile, WorkExperience } from '@shared/models/profile.model';
 import { SchemaGeneratorService } from '../../../complete-registration-form/services/schema-generator.service';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { translateField } from '@shared/utilities/translate-fields';
+import { LANGUAGE } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-profile-base',
@@ -25,10 +28,62 @@ export class ProfileBaseComponent implements OnInit {
 	};
 	sectionData = {};
 	modalContent: any;
-	constructor(public modalService: NgbModal, public schemaGeneratorService: SchemaGeneratorService) {}
+	constructor(
+		public modalService: NgbModal,
+		public schemaGeneratorService: SchemaGeneratorService,
+		public currentUserService: CurrentUserService,
+	) {}
 
 	ngOnInit(): void {
+		this.translateFieldsValues();
 		[this.sectionExisted, this.schema] = this.checkSectionIfExisted(this.schema, this.fields);
+	}
+
+	translateFieldsValues(): void {
+		if (this.currentUserService.getCurrentLanguage() === LANGUAGE.AR) {
+			[
+				'education_information',
+				'work_experiences',
+				'languages',
+				'gender',
+				'visa_status',
+				'nationality',
+				'current_country_of_residence',
+				'current_city_of_residence',
+				'experience_level',
+				'functional_area',
+				'highest_education',
+				'sector_experience',
+				'country',
+				'sector',
+				'city',
+				'marital_status',
+			].map((value: string) => {
+				if (this.fields && this.fields[value]) {
+					if (value === 'languages') {
+						this.fields.languages.map((language: Language) => {
+							translateField(language.language);
+						});
+					} else if (value === 'work_experiences') {
+						this.fields.work_experiences.map((workExperience: WorkExperience) => {
+							translateField(workExperience.country);
+							translateField(workExperience.city);
+							translateField(workExperience.sector);
+						});
+					} else if (value === 'education_information') {
+						this.fields.education_information.map((education: EducationInformation) => {
+							translateField(education.country);
+							translateField(education.city);
+							translateField(education.university_or_school);
+							translateField(education.field_of_study);
+							translateField(education.educational_qualification);
+						});
+					} else {
+						translateField(this.fields[value]);
+					}
+				}
+			});
+		}
 	}
 
 	checkSectionIfExisted(schema: any, fields: any): any[] {

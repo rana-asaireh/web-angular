@@ -159,6 +159,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 					hideTopLabel: true,
 				},
 			});
+
 			checkboxes.push(checkbox);
 
 			if (formGroup instanceof FormGroup) {

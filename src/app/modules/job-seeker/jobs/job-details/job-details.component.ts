@@ -10,6 +10,10 @@ import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { SocialButtonsComponent } from '@shared/components/social-buttons/social-buttons.component';
 import { JobQuestionnaireModalComponent } from '../job-questionnaire-modal/job-questionnaire-modal.component';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { Benefit } from '@shared/models/benefits.model';
+import { translateField } from '@shared/utilities/translate-fields';
+import { Language } from '@shared/models/languages.model';
+import { LANGUAGE } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-job-details',
@@ -35,7 +39,6 @@ export class JobDetailsComponent implements OnInit {
 	iconUrl = '';
 	currency = '';
 	inputBuilderModalReference: NgbModalRef | null = null;
-
 	ngOnInit(): void {
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			this.jobId = params.get('id') as string;
@@ -50,6 +53,35 @@ export class JobDetailsComponent implements OnInit {
 		this.jobSeekerJobsService.getJobDetails(id).subscribe(
 			(data: any) => {
 				this.jobDetails = data as JobPostGETModel;
+
+				// translate main sections
+				if (this.currentUserService.getCurrentLanguage() === LANGUAGE.AR) {
+					[
+						'languages',
+						'job_city',
+						'job_country',
+						'experience_level',
+						'functional_area',
+						'sector',
+						'minimum_education',
+						'job_type',
+						'gender',
+						'marital_status',
+					].map((value: string) => {
+						if (value === 'languages') {
+							this.jobDetails.preferable.languages.map((language: Language) => {
+								translateField(language);
+							});
+						} else if (this.jobDetails.extra_details[value]) {
+							translateField(this.jobDetails.extra_details[value]);
+						}
+					});
+
+					// translate benefits
+					this.jobDetails?.extra_details?.benefits.map((benefit: Benefit) => {
+						translateField(benefit);
+					});
+				}
 
 				this.jobSeekerJobsService.resetMainInfoArray();
 
