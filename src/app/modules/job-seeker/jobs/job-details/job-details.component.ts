@@ -69,7 +69,7 @@ export class JobDetailsComponent implements OnInit {
 						'marital_status',
 					].map((value: string) => {
 						if (value === 'languages') {
-							this.jobDetails.preferable.languages.map((language: Language) => {
+							this.jobDetails.preferable.languages.forEach((language: Language) => {
 								translateDropDownField(language);
 							});
 						} else if (this.jobDetails.extra_details[value]) {
@@ -78,7 +78,7 @@ export class JobDetailsComponent implements OnInit {
 					});
 
 					// translate benefits
-					this.jobDetails?.extra_details?.benefits.map((benefit: Benefit) => {
+					this.jobDetails?.extra_details?.benefits.forEach((benefit: Benefit) => {
 						translateDropDownField(benefit);
 					});
 				}
