@@ -3,8 +3,8 @@
 		<div class="d-flex flex-column mx-3">
 			<h6 class="font-weight-bold fs-15 text-capitalize">{{ jobItem.job_post.basic_details.title }}</h6>
 			<span class="fs-14">
-				{{ jobItem.job_post.extra_details.job_city.job_post }}
-				,
+				{{ jobItem.job_post.extra_details.job_city.job_post
+				}}<span *ngIf="jobItem.job_post.extra_details.job_country.job_post">,</span>
 				{{ jobItem.job_post.extra_details.job_country.job_post }}
 			</span>
 			<span class="fs-14"
@@ -18,7 +18,7 @@
 		</div>
 		<div class="d-flex flex-column align-items-end">
 			<label class="text-primary text-capitalize fs-14 font-weight-bold">{{
-				jobItem.current_stage.stage.name
+				currentStage && currentStage.name
 			}}</label>
 			<hyr-button
 				*ngIf="
@@ -37,15 +37,15 @@
 	</div>
 	<div class="px-4 py-3 w-100 border-bottom">
 		<hyr-arrow-stepper
-			[steps]="stages"
+			[steps]="jobItem.job_post.stages_clone"
 			size="sm"
 			[activatePrevious]="true"
 			[activeStepIndex]="getActiveStageIndex()"
 		></hyr-arrow-stepper>
 		<div *ngIf="isStage(stageActions.CHECKLIST_WITH_UPLOAD)">
 			<hyr-checklist-with-upload-action-form
-				*ngIf="stages[getActiveStageIndex()]"
-				[currentStage]="stages[getActiveStageIndex()]"
+				*ngIf="jobItem.job_post.stages_clone"
+				[currentStage]="currentStage"
 				[applicationId]="jobItem._id"
 				[jobPost]="jobItem.job_post"
 			></hyr-checklist-with-upload-action-form>

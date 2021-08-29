@@ -35,6 +35,7 @@ export class SharedOfferActionsListComponent implements OnInit {
 	};
 	offerIdToBeAcceptedOrRejected = '';
 	pagination: Pagination = getPaginationInitials();
+	isSuperAdmin = false;
 
 	constructor(
 		private applicationDetailService: ApplicationDetailService,
@@ -48,6 +49,7 @@ export class SharedOfferActionsListComponent implements OnInit {
 	ngOnInit(): void {
 		this.getSharedOffersList();
 		this.currentUserId = this.userService.getUserData().user._id;
+		this.isSuperAdmin = this.userService.isSuperAdmin();
 	}
 
 	getSharedOffersList(page: number = 1): void {
@@ -64,24 +66,31 @@ export class SharedOfferActionsListComponent implements OnInit {
 	}
 
 	acceptOffer(offerId: string, reason: string): void {
-		this.applicationDetailService.offerActionForApprovers({ status: 1, offerId, reason }).subscribe(() => {
-			this.getSharedOffersList();
-			this.toastService.show(this.translateService.instant('talent_acquisition.offer_approved_successfully'), {
-				classname: 'bg-success text-light',
-				delay: TOAST_DEFAULT_DELAY,
+		this.applicationDetailService
+			.offerActionForApprovers({ status: 1, offerId, ...(reason && { reason }) }) // send the reason if it exists
+			.subscribe(() => {
+				this.getSharedOffersList();
+				this.toastService.show(
+					this.translateService.instant('talent_acquisition.offer_approved_successfully'),
+					{
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
 			});
-		});
 	}
 
 	openAcceptRejectModal(accept: boolean, offerId: string): void {
 		if (accept) {
 			this.modalConfigInput.labels.modalTitle = 'talent_acquisition.approve_offer';
-			this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.approve_reason';
+			this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.approve_comment';
 			this.modalConfigInput.labels.confirmButtonLabel = 'talent_acquisition.approve';
+			this.modalConfigInput.validation.required = false;
 		} else {
 			this.modalConfigInput.labels.modalTitle = 'talent_acquisition.reject_offer';
 			this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.reject_reason';
 			this.modalConfigInput.labels.confirmButtonLabel = 'talent_acquisition.reject';
+			this.modalConfigInput.validation.required = true;
 		}
 		this.offerIdToBeAcceptedOrRejected = offerId;
 		const modalReference = this.modalService.open(this.reasonModal);

@@ -1,6 +1,5 @@
 ::ng-deep {
 	.offer-container {
-		margin-top: 20px;
 		figure {
 			margin: auto;
 		}
@@ -34,13 +33,12 @@
 	td {
 		border: 1px solid #f4f7fc;
 		padding: 12px 5px 4px;
-		display: inline-block;
 		font-weight: normal;
 		text-align: left;
 		height: 43px;
 	}
 	.salary-benefit {
-		min-width: 210px;
+		min-width: 200px;
 		padding-left: 5px;
 		font-size: 14px;
 		font-weight: normal;
@@ -49,7 +47,7 @@
 	.sub-salary-benefit {
 		font-size: 14px;
 		font-weight: normal;
-		min-width: 210px;
+		min-width: 200px;
 		padding: 12px 15px 4px;
 		box-sizing: border-box;
 	}

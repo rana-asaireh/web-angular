@@ -25,6 +25,7 @@ export class AuthService {
 				{
 					email: loginData.email,
 					password: loginData.password,
+					token: loginData.token,
 				},
 				this.httpOptions,
 			)

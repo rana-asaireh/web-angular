@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { SalaryBenefitsService } from '../../../service/salary-benefits.service';
 import { FormArray, FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -6,15 +6,16 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { CountriesAndCitiesService } from '../../../../../../dropdown-values/countries-and-cities/countries-and-cities.service';
 // import { OrgStructureService } from '../../../../../../org-structure/service/org-structure.service';
-import { BenefitItem, CandidateNationality } from '@shared/models/job-benefit.model';
-import { Nationality } from '@shared/models/profile.model';
+import { BenefitItem } from '@shared/models/job-benefit.model';
+import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-benefits-main-inputs',
 	templateUrl: './benefits-main-inputs.component.html',
 	styleUrls: ['./benefits-main-inputs.component.scss'],
 })
-export class BenefitsMainInputsComponent implements OnInit {
+export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 	constructor(
 		private salaryBenefitsService: SalaryBenefitsService,
 		private inputsGenerator: InputsGeneratorService,
@@ -25,6 +26,7 @@ export class BenefitsMainInputsComponent implements OnInit {
 	@Input() action = 'create';
 	@Input() atLeastOneUnitRequired = false;
 	@Input() benefitDetails!: BenefitItem;
+	@Input() websiteSettings: WebsiteSettings | undefined;
 	selectedCountryId = '';
 	offerLettersInput = new Dropdown({
 		key: 'offerLetters',
@@ -78,12 +80,61 @@ export class BenefitsMainInputsComponent implements OnInit {
 		this.generateMainInfoControls();
 	}
 
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.websiteSettings?.currentValue) {
+			this.setDefaultValues(changes.websiteSettings?.currentValue);
+		}
+	}
+
+	setDefaultValues(websiteSettings: WebsiteSettings): void {
+		if (websiteSettings.default_values) {
+			this.formGroup.get('mainInfo')?.patchValue({
+				country: websiteSettings.default_values.jobseeker_country_of_residence?._id,
+				...(websiteSettings.default_values.jobseeker_nationality?._id && {
+					nationality: [websiteSettings.default_values.jobseeker_nationality?._id],
+				}),
+			});
+			if (websiteSettings.default_values.jobseeker_country_of_residence) {
+				this.selectedCountryId = websiteSettings.default_values.jobseeker_country_of_residence._id;
+				this.getCitiesList();
+				this.country = this.setupCurrentOption(
+					{
+						id: -1,
+						key: websiteSettings.default_values.jobseeker_country_of_residence._id,
+						value: websiteSettings.default_values.jobseeker_country_of_residence.job_seeker,
+					},
+					this.country,
+				);
+			}
+			if (websiteSettings.default_values.jobseeker_nationality) {
+				this.nationality = this.setupCurrentOption(
+					{
+						id: -1,
+						key: websiteSettings.default_values.jobseeker_nationality._id,
+						value: websiteSettings.default_values.jobseeker_nationality.job_seeker,
+					},
+					this.nationality,
+				);
+			}
+		}
+	}
+
+	setupCurrentOption(currentOption: { id: number; key: string; value: string }, input: Dropdown): Dropdown {
+		return {
+			...input,
+			config: {
+				...input.config,
+				currentOption,
+			},
+		};
+	}
+
 	generateMainInfoControls(): void {
 		// init data in update case
 		if (this.benefitDetails && this.action === 'update') {
 			this.country.value = this.benefitDetails.country?._id;
 			this.city.value = this.benefitDetails.city?._id;
-			this.nationality.value = this.benefitDetails.candidate_nationalities?.map((item: CandidateNationality) => {
+			this.nationality.value = this.benefitDetails.candidate_nationalities?.map((item: DropdownListItem) => {
 				return item._id;
 			});
 			// this.orgStructure.value = this.benefitDetails.organization_structure?._id;
@@ -165,7 +216,7 @@ export class BenefitsMainInputsComponent implements OnInit {
 				if (this.nationality.config) {
 					// if nationality not in the list
 					this.benefitDetails?.candidate_nationalities.map((item: any) => {
-						const candidateNationalityIndex = data.docs.findIndex((nationality: Nationality) => {
+						const candidateNationalityIndex = data.docs.findIndex((nationality: DropdownListItem) => {
 							return nationality._id === item._id;
 						});
 						if (candidateNationalityIndex < 0) {

@@ -3,7 +3,7 @@
 		{{ 'settings.stages_builder.stages_builder' | translate }}
 	</h2>
 	<div class="d-flex flex-column flex-md-row form-control-md">
-		<hyr-button type="button" classes="btn-primary" label="settings.stages_builder.back" (clicked)="back()">
+		<hyr-button type="button" classes="btn-sm btn-primary" label="settings.stages_builder.back" (clicked)="back()">
 		</hyr-button>
 	</div>
 </div>
@@ -78,8 +78,9 @@
 				</div>
 			</div>
 			<div
-				class="d-flex justify-content-between pl-3 align-items-center mb-2"
-				*ngFor="let checkListItem of category.check_list; let itemIndex = index"
+				class="d-flex justify-content-between px-4 align-items-center mb-2"
+				*ngFor="let checkListItem of category.check_list; let itemIndex = index; let outerLast = last"
+				[ngClass]="!outerLast ? 'border-bottom pb-1' : ''"
 			>
 				<div class="d-flex flex-column">
 					<h6 class="d-flex align-items-center mb-0">
@@ -87,8 +88,8 @@
 					</h6>
 					<div class="d-flex fs-12" *ngIf="checkListItem.incharge">
 						<span class="mr-2">{{ 'settings.stages_builder.in_charge' | translate }}:</span>
-						<span *ngFor="let item of checkListItem.incharge; let last = last">
-							{{ item | translate }} <span *ngIf="!last">,</span>
+						<span *ngFor="let item of checkListItem.incharge; let innerLast = last">
+							{{ item | translate }}<span class="mr-1" *ngIf="!innerLast">,</span>
 						</span>
 					</div>
 					<div class="d-flex fs-12">

@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
-import { ThemeService } from '../../modules/admin/settings/theme/theme.service';
+import { ThemeService } from 'src/app/modules/admin/settings/theme/theme.service';
+
 import { Theme } from '../models/theme.model';
 
 @Injectable({

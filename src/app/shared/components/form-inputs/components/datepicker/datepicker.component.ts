@@ -1,24 +1,39 @@
-import { Component, Input, OnInit, EventEmitter, Output } from '@angular/core';
+import {
+	Component,
+	Input,
+	OnInit,
+	EventEmitter,
+	Output,
+	KeyValueDiffer,
+	KeyValueDiffers,
+	DoCheck,
+} from '@angular/core';
 import { NgbDateStruct } from '@ng-bootstrap/ng-bootstrap';
 import { InputBase } from '../../input-base';
 import { FormGroup } from '@angular/forms';
 
-import { generateDateObject } from '@shared/utilities/dates';
+import { fromNgbDateToDate, generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-datepicker',
 	templateUrl: './datepicker.component.html',
 	styleUrls: ['./datepicker.component.scss'],
 })
-export class DatepickerComponent implements OnInit {
+export class DatepickerComponent implements OnInit, DoCheck {
 	dateModel: NgbDateStruct | null;
 	@Input() input: InputBase<string>;
 	@Input() disabled = false;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() dateSelected = new EventEmitter<any>();
 	@Output() inputUpdated = new EventEmitter<any>();
+	minErrorMsg = false;
+	maxErrorMsg = false;
+	minDateFormatted = '';
+	maxDateFormatted = '';
+	// to detect changes in min and max properties inside this.input.validation
+	private validationDiffer: KeyValueDiffer<string, number> | undefined;
 
-	constructor() {
+	constructor(private differs: KeyValueDiffers) {
 		this.dateModel = generateDateObject(new Date());
 		this.input = {
 			value: generateDateObject(new Date()),
@@ -39,9 +54,72 @@ export class DatepickerComponent implements OnInit {
 		if (this.input.value) {
 			this.dateModel = this.input.value as any;
 		}
+		if (this.input.validation) {
+			// to detect changes in min and max properties inside this.input.validation
+			this.validationDiffer = this.differs.find(this.input.validation).create();
+			if (this.input.validation.min) {
+				this.minDateFormatted = yearMonthDay(this.input.validation.min);
+			}
+			if (this.input.validation.max) {
+				this.maxDateFormatted = yearMonthDay(this.input.validation.max);
+			}
+		}
+	}
+
+	ngDoCheck(): void {
+		if (this.input.validation && this.validationDiffer) {
+			// detect changes in this.input.validation
+			const changes = this.validationDiffer.diff(this.input.validation);
+			if (changes) {
+				this.validationChanged(changes);
+			}
+		}
 	}
 
 	onDateSelected(date: any): void {
+		this.minErrorMsg = false;
+		this.maxErrorMsg = false;
+		this.validateMin();
+		this.validateMax();
 		this.dateSelected.emit({ date, input: this.input });
+	}
+
+	validateMin(): void {
+		if (
+			this.input.validation?.min &&
+			this.form.controls[this.input.key]?.value &&
+			fromNgbDateToDate(this.form.controls[this.input.key]?.value) <
+				fromNgbDateToDate(this.input?.validation?.min)
+		) {
+			this.form.controls[this.input.key].setErrors({ minError: true });
+			this.minErrorMsg = true;
+		}
+	}
+
+	validateMax(): void {
+		if (
+			this.input.validation?.max &&
+			this.form.controls[this.input.key]?.value &&
+			fromNgbDateToDate(this.form.controls[this.input.key]?.value) >
+				fromNgbDateToDate(this.input?.validation?.max)
+		) {
+			this.form.controls[this.input.key].setErrors({ maxError: true });
+			this.maxErrorMsg = true;
+		}
+	}
+
+	validationChanged(changes: any): void {
+		if ((changes._records as Map<any, any>).get('min')) {
+			this.minDateFormatted = yearMonthDay(this.input.validation?.min);
+			// validate min if min changed
+			this.minErrorMsg = false;
+			this.validateMin();
+		}
+		if ((changes._records as Map<any, any>).get('max')) {
+			this.maxDateFormatted = yearMonthDay(this.input.validation?.max);
+			// validate max if max changed
+			this.maxErrorMsg = false;
+			this.validateMax();
+		}
 	}
 }

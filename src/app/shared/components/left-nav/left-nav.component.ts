@@ -1,5 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { Router, Event, NavigationEnd } from '@angular/router';
+import { removeNonWord, sentenceCase } from '@shared/utilities/string';
 import { DictionaryService } from 'src/app/modules/admin/dictionary/services/dictionary.service';
 import { LeftNavItem } from '../../models/left-nav.model';
 import { CurrentUserService } from '../../services/current-user/current-user.service';
@@ -10,12 +11,13 @@ import { LeftNavService } from './left-nav.service';
 	styleUrls: ['./left-nav.component.scss'],
 })
 export class LeftNavComponent implements OnInit {
+	@ViewChild('nav') ngbNav: any;
 	leftNavSections: LeftNavItem[] = [];
 	activeSection: LeftNavItem | null = null;
-	isMenuCollapsed = false;
+	isMenuCollapsed = true;
 	userType = '';
 	showLeftSideBar = false;
-	@ViewChild('nav') ngbNav: any;
+	subNavMouseleaveTimer!: NodeJS.Timeout;
 
 	constructor(
 		private leftNavService: LeftNavService,
@@ -30,7 +32,10 @@ export class LeftNavComponent implements OnInit {
 		// check if loading dictionary categories is needed
 		if (this.currentUserService.getUserType() === 'Admin') {
 			this.dictionaryService.getCategories().subscribe(categories => {
-				this.getLeftNavSections(categories);
+				const parsedCategories = categories.map(category => {
+					return { title: sentenceCase(removeNonWord(category, ' ')), link: category };
+				});
+				this.getLeftNavSections(parsedCategories);
 			});
 		}
 		this.router.events.subscribe((event: Event) => {
@@ -42,13 +47,16 @@ export class LeftNavComponent implements OnInit {
 				}
 				setTimeout(() => {
 					// collapse after navigation
-					this.isMenuCollapsed = false;
+					this.isMenuCollapsed = true;
 				});
 			}
 		});
 		this.leftNavService.reloadDictionaryCategoriesEvent.subscribe(() => {
 			this.dictionaryService.getCategories().subscribe(categories => {
-				this.getLeftNavSections(categories);
+				const parsedCategories = categories.map(category => {
+					return { title: sentenceCase(removeNonWord(category, ' ')), link: category };
+				});
+				this.getLeftNavSections(parsedCategories);
 			});
 		});
 
@@ -59,7 +67,12 @@ export class LeftNavComponent implements OnInit {
 		});
 	}
 
-	getLeftNavSections(dictionaryCategories: string[]): void {
+	getLeftNavSections(
+		dictionaryCategories: {
+			link: string;
+			title: string;
+		}[],
+	): void {
 		this.leftNavSections = this.leftNavService.getLeftNavSections(dictionaryCategories);
 		const activeSection = this.getSelectedSection(this.leftNavSections, location.pathname);
 		if (activeSection) {
@@ -93,8 +106,11 @@ export class LeftNavComponent implements OnInit {
 	activateSection(section: any): void {
 		if (section.children.length) {
 			this.isMenuCollapsed = !this.isMenuCollapsed;
+			if (!this.isMenuCollapsed) {
+				clearTimeout(this.subNavMouseleaveTimer);
+			}
 		} else {
-			this.isMenuCollapsed = false;
+			this.isMenuCollapsed = true;
 		}
 
 		this.activeSection = section;
@@ -102,5 +118,15 @@ export class LeftNavComponent implements OnInit {
 
 	logout(): void {
 		this.currentUserService.logoutAndRedirect();
+	}
+
+	subNavMouseleave(): void {
+		this.subNavMouseleaveTimer = setTimeout(() => {
+			this.isMenuCollapsed = true;
+		}, 1000);
+	}
+
+	subNavMouseEnter(): void {
+		clearTimeout(this.subNavMouseleaveTimer);
 	}
 }

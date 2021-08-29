@@ -1,12 +1,19 @@
-<div class="login-container d-flex flex-row justify-content-center align-items-center">
-	<div class="col-md-4 col-lg-3 col-xl-3 py-3 px-3 px-md-3 bg-white primary-radius light-shadow">
+<div class="login-container d-flex justify-content-center align-items-md-center">
+	<div class="col-md-5 col-xl-4 p-4 mt-2 mt-md-0 bg-white primary-radius light-shadow">
 		<h3 class="text-center mb-4 mt-2">{{ 'login.sign_in' | translate }}</h3>
 		<hyr-login-form
-			(formSubmitted)="submitLogin($event)"
+			(formSubmitted)="loginFormSubmitted($event)"
 			[isLoading]="isLoading"
 			[errorMsg]="errorMsg"
 			id="login-form"
 		>
 		</hyr-login-form>
+		<div class="fs-12 text-center">
+			{{ 'login.recaptcha_branding' | translate }}
+			<a target="blank" href="https://policies.google.com/privacy">{{ 'login.privacy_policy' | translate }}</a>
+			{{ 'login.and' | translate }}
+			<a target="blank" href="https://policies.google.com/terms">{{ 'login.terms_of_service' | translate }}</a>
+			{{ 'login.apply' | translate }}.
+		</div>
 	</div>
 </div>

@@ -2,8 +2,8 @@
 	<label class="mr-4 mb-0 min-width-100" *ngIf="item.document">
 		{{ item.name }}
 	</label>
-	<form *ngIf="formGroup && item.document" [formGroup]="formGroup" class="d-flex">
-		<div class="d-flex" *ngIf="isFileUploaded()">
+	<form *ngIf="formGroup" [formGroup]="formGroup" class="d-flex">
+		<div class="d-flex" *ngIf="isFileUploaded() && !item.input_definition?.type">
 			<ng-container>
 				<hyr-button
 					label="talent_acquisition.view"
@@ -26,13 +26,24 @@
 			</ng-container>
 		</div>
 		<hyr-form-input
-			*ngIf="!item.document || enabledChecklistItem"
+			*ngIf="(!item.document || enabledChecklistItem) && !item.input_definition?.type"
 			[form]="formGroup"
 			[input]="inputField"
 			class="d-flex"
 			(checkboxUpdated)="checkboxUpdated($event)"
 			(fileUpdated)="checkboxUpdated($event)"
 		></hyr-form-input>
+		<div *ngIf="item.input_definition?.type" class="flex-column">
+			<hyr-dynamic-input-painter
+				[formGroup]="formGroup"
+				[inputData]="item.input_definition"
+			></hyr-dynamic-input-painter>
+			<hyr-button
+				classes="my-1 btn-outline-primary"
+				(clicked)="saveItem()"
+				label="talent_acquisition.save_item"
+			></hyr-button>
+		</div>
 	</form>
 	<!-- STATUS -->
 	<label

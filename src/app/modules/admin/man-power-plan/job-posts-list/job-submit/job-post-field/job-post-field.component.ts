@@ -20,6 +20,8 @@ export class JobPostFieldComponent implements OnInit, OnChanges {
 	@Output() radioUpdated = new EventEmitter();
 	@Output() textBoxUpdated = new EventEmitter();
 	@Output() checkboxUpdated = new EventEmitter();
+	@Output() dateUpdated = new EventEmitter();
+	@Output() jobExpiryDateSchemaCreated = new EventEmitter();
 	inputSchema: InputBase = {
 		value: '',
 		controlType: '',
@@ -56,6 +58,9 @@ export class JobPostFieldComponent implements OnInit, OnChanges {
 					this.field?.key || '',
 					this.inputsGeneratorService.generateFormControl(this.inputSchema),
 				);
+				if (this.field.key === 'jobExpiryDate') {
+					this.jobExpiryDateSchemaCreated.emit(this.inputSchema);
+				}
 			}
 		}
 	}

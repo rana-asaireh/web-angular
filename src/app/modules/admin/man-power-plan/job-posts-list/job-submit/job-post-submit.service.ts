@@ -1,9 +1,14 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { FormGroup } from '@angular/forms';
 import { apiPaths } from '@shared/api-paths';
+import { InputBase } from '@shared/components/form-inputs/input-base';
 import { JobPost, JobPostGETModel } from '@shared/models/job-post.model';
 import { Level } from '@shared/models/org-structure';
+import { Unit } from '@shared/models/org-structure';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { User } from '@shared/models/user.model';
+import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { removeSpaces } from '@shared/utilities/string';
@@ -15,7 +20,11 @@ import { Observable } from 'rxjs';
 export class JobPostSubmitService {
 	canEditHiringManagers = false;
 	canEditApprovers = false;
-	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {
+	constructor(
+		private http: HttpClient,
+		private currentUserService: CurrentUserService,
+		private fullNamePipe: FullNamePipe,
+	) {
 		this.canEditHiringManagers = this.currentUserService.isSuperAdmin();
 		this.canEditApprovers = this.currentUserService.isSuperAdmin();
 	}
@@ -26,6 +35,40 @@ export class JobPostSubmitService {
 
 	getLevelControlName(prefix: string, level: SalaryScaleLevel | Level): string {
 		return prefix + removeSpaces(level?.name) + level?.order;
+	}
+
+	getLevelSelectedUint(form: FormGroup, level: Level): any {
+		return form.get('orgStructureLevels')?.get(this.getLevelControlName('orgStructureLevels', level))?.value;
+	}
+
+	getLevelSelectedUnitHiringManagers(form: FormGroup, level: Level): string {
+		const selectedUnitId = this.getLevelSelectedUint(form, level);
+		if (selectedUnitId) {
+			const unit = (level.units as Array<Unit>).find(u => {
+				return u._id === selectedUnitId;
+			});
+			return ((unit?.hiring_managers as Array<User>) || [])
+				.map(approver => {
+					return this.fullNamePipe.transform(approver);
+				})
+				.join(',');
+		}
+		return '';
+	}
+
+	getLevelSelectedUnitApproves(form: FormGroup, level: Level): string {
+		const selectedUnitId = this.getLevelSelectedUint(form, level);
+		if (selectedUnitId) {
+			const unit = (level.units as Array<Unit>).find(u => {
+				return u._id === selectedUnitId;
+			});
+			return ((unit?.approvers as Array<User>) || [])
+				.map(approver => {
+					return this.fullNamePipe.transform(approver);
+				})
+				.join(',');
+		}
+		return '';
 	}
 
 	fromFormModelToAPIModel(
@@ -43,16 +86,22 @@ export class JobPostSubmitService {
 					title: formData.title,
 					org_structure: formData.orgStructure,
 					recruiters: formData.recruiters || [],
-					approvers: levelsApprovers?.length ? levelsApprovers : undefined,
 					budgeted: !!formData.budgeted,
 					number_of_vacancies: formData.numberOfVacancies,
+					approvers: levelsApprovers?.length ? levelsApprovers : undefined,
 					hiring_managers: hiringManagers?.length ? hiringManagers : undefined,
+				},
+				hidden_fields: {
+					gender: formData.isGenderVisible ? formData.isGenderVisible : false,
+					monthly_salary_range: formData.isMonthlySalaryVisible ? formData.isMonthlySalaryVisible : false,
+					marital_status: formData.isMaritalStatusVisible ? formData.isMaritalStatusVisible : false,
 				},
 			};
 		}
 		return {
 			job_code: formData.job_code,
 			job_template: formData.job_template,
+			questionnaire: formData.jobQuestionsGroups ? formData.jobQuestionsGroups : undefined,
 			basic_details: {
 				org_structure_units: Object.values(formData.orgStructureLevels).filter(value => value) as string[],
 				title: formData.title,
@@ -76,8 +125,12 @@ export class JobPostSubmitService {
 				expiry_date: yearMonthDay(formData.jobExpiryDate),
 				years_of_experience_from: formData.yearsOfExperienceFrom,
 				years_of_experience_to: formData.yearsOfExperienceTo,
-				expected_monthly_salary_from: formData.expectedMonthlySalaryFrom,
-				expected_monthly_salary_to: formData.expectedMonthlySalaryTo,
+				expected_monthly_salary_from: formData.expectedMonthlySalaryFrom
+					? formData.expectedMonthlySalaryFrom
+					: undefined,
+				expected_monthly_salary_to: formData.expectedMonthlySalaryTo
+					? formData.expectedMonthlySalaryTo
+					: undefined,
 				internal_hiring: !!formData.internalHiring,
 				job_description: formData.jobDescription,
 				job_requirements: formData.jobRequirements,
@@ -86,6 +139,11 @@ export class JobPostSubmitService {
 				salary_scale_units: formData.salaryScaleLevels
 					? Object.values(formData.salaryScaleLevels).filter(levelUnit => levelUnit)
 					: [],
+			},
+			hidden_fields: {
+				gender: formData.isGenderVisible ? formData.isGenderVisible : false,
+				monthly_salary_range: formData.isMonthlySalaryVisible ? formData.isMonthlySalaryVisible : false,
+				marital_status: formData.isMaritalStatusVisible ? formData.isMaritalStatusVisible : false,
 			},
 			preferable: {
 				skills: formData.skills,
@@ -244,6 +302,8 @@ export class JobPostSubmitService {
 			numberOfVacancies: jobPost.basic_details.number_of_vacancies,
 			hiringManagers: jobPost.basic_details.hiring_managers?.map((unit: any) => unit._id),
 			hiringManagersItem: jobPost.basic_details.hiring_managers,
+			jobQuestionsGroups: jobPost.questionnaire?._id,
+			selectedQuestionnaire: jobPost.questionnaire,
 			// extra_details
 			...extraDetails,
 			// preferable
@@ -262,8 +322,16 @@ export class JobPostSubmitService {
 			}),
 			// visible_to_jobseeker
 			visibleToJobseeker: jobPost.visible_to_jobseeker,
+			hiddenFields: jobPost.hidden_fields,
 		};
 
 		return jobPostFormModel;
+	}
+
+	validateFromToFields(toKey: string, toMinValue: number, schemas: InputBase[]): void {
+		const toField = schemas.find(schema => schema.key === toKey);
+		if (toField && toField.validation) {
+			toField.validation.min = toMinValue;
+		}
 	}
 }

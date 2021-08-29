@@ -38,6 +38,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	expiryDateForm: FormGroup = new FormGroup({});
 	expiryDate!: Datepicker;
 	shareToAgencyModalReference: NgbModalRef | null = null;
+	agenciesString = '';
 
 	constructor(
 		private jobPostListService: JobPostListService,
@@ -53,6 +54,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		if (changes.jobPost) {
 			this.formatRecruiterStr();
 			this.formatHiringMgrStr();
+			this.agenciesString = this.getAgenciesString(this.jobPost);
 		}
 	}
 
@@ -137,6 +139,8 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 			this.openReasonForRejectionModal();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.RE_OPEN_JOB) {
 			this.openExpiryDateModal(action);
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST) {
+			this.jobPostListService.copyJobPostAction(this.jobPost._id);
 		} else {
 			this.openConfirmation(action);
 		}
@@ -241,5 +245,13 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 				this.actOnJob(action.key);
 			})
 			.catch(() => {});
+	}
+
+	getAgenciesString(jobPost: JobPost): string {
+		const arr: string[] = [];
+		jobPost.shared_with?.forEach(agency => {
+			arr.push(agency.agency.name);
+		});
+		return arr.join(', ');
 	}
 }

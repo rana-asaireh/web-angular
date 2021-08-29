@@ -1,6 +1,7 @@
 import { Rating } from './ratings.model';
 import { Skill } from '@shared/models/skills.model';
 import { Tag } from '@shared/models/tag.model';
+import { DropdownListItem } from './dropdown-list-item.model';
 
 export interface ProfileSkill {
 	_id: string;
@@ -8,56 +9,18 @@ export interface ProfileSkill {
 	level: string;
 }
 
-export interface Language2 {
-	job_post_enabled: boolean;
-	job_seeker_enabled: boolean;
-	_id: string;
-	job_post: string;
-	job_seeker: string;
-	__v?: number;
-	createdAt?: Date;
-	updatedAt?: Date;
-}
-
 export interface Language {
 	_id: string;
-	language: Language2;
+	language: DropdownListItem;
 	level: string;
 }
 
-export interface Sector {
+export interface Sector extends DropdownListItem {
 	order: number;
-	job_post_enabled: boolean;
-	job_seeker_enabled: boolean;
-	_id: string;
-	job_post: string;
-	job_seeker: string;
-	__v: number;
-	createdAt: Date;
-	updatedAt: Date;
 }
 
-export interface Country {
-	job_post_enabled: boolean;
-	job_seeker_enabled: boolean;
-	_id: string;
-	job_seeker: string;
-	job_post: string;
-	__v: number;
-	createdAt: Date;
-	updatedAt: Date;
-}
-
-export interface City {
-	job_post_enabled: boolean;
-	job_seeker_enabled: boolean;
-	_id: string;
-	job_seeker: string;
-	job_post: string;
+export interface City extends DropdownListItem {
 	country: string;
-	__v: number;
-	createdAt: Date;
-	updatedAt: Date;
 }
 
 export interface WorkExperience {
@@ -66,76 +29,28 @@ export interface WorkExperience {
 	company: string;
 	job: string;
 	sector: Sector;
-	country: Country;
+	country: DropdownListItem;
 	city: City;
 	start_date: Date;
 	end_date: Date;
 	roles_and_responsibilities: string;
 }
 
-export interface Country2 {
-	job_post_enabled: boolean;
-	job_seeker_enabled: boolean;
-	_id: string;
-	job_seeker: string;
-	job_post: string;
-	__v: number;
-	createdAt: Date;
-	updatedAt: Date;
-}
-
-export interface City2 {
-	job_post_enabled: boolean;
-	job_seeker_enabled: boolean;
-	_id: string;
-	job_seeker: string;
-	job_post: string;
+export interface UniversityOrSchool extends DropdownListItem {
 	country: string;
-	__v: number;
-	createdAt: Date;
-	updatedAt: Date;
 }
 
-export interface UniversityOrSchool {
-	job_post_enabled: boolean;
-	job_seeker_enabled: boolean;
-	_id: string;
-	job_seeker: string;
-	job_post: string;
-	country: string;
-	__v: number;
-	createdAt: Date;
-	updatedAt: Date;
-}
-
-export interface FieldOfStudy {
-	job_seeker_enabled: boolean;
-	_id: string;
-	job_seeker: string;
-	__v: number;
-	createdAt: Date;
-	updatedAt: Date;
-}
-
-export interface EducationalQualification {
+export interface EducationalQualification extends DropdownListItem {
 	order: number;
-	job_post_enabled: boolean;
-	job_seeker_enabled: boolean;
-	_id: string;
-	job_post: string;
-	job_seeker: string;
-	__v: number;
-	createdAt: Date;
-	updatedAt: Date;
 }
 
 export interface EducationInformation {
 	currently_studying: boolean;
 	_id: string;
-	country: Country2;
-	city: City2;
+	country: DropdownListItem;
+	city: City;
 	university_or_school: UniversityOrSchool;
-	field_of_study: FieldOfStudy;
+	field_of_study: DropdownListItem;
 	educational_qualification: EducationalQualification;
 	grading_system: number;
 	grade: number;
@@ -143,108 +58,18 @@ export interface EducationInformation {
 	end_date: Date;
 }
 
-export interface CurrentCityOfResidence {
-	job_post_enabled: boolean;
-	job_seeker_enabled: boolean;
-	_id: string;
-	job_seeker: string;
-	job_post: string;
+export interface CurrentCityOfResidence extends DropdownListItem {
 	country: string;
-	__v: number;
-	createdAt: Date;
-	updatedAt: Date;
 }
 
-export interface CurrentCountryOfResidence {
-	job_post_enabled: boolean;
-	job_seeker_enabled: boolean;
-	_id: string;
-	job_seeker: string;
-	job_post: string;
-	__v: number;
-	createdAt: Date;
-	updatedAt: Date;
-}
-
-export interface Gender {
-	job_post_enabled: boolean;
-	job_seeker_enabled: boolean;
-	_id: string;
-	job_post: string;
-	job_seeker: string;
-	__v: number;
-	createdAt: Date;
-	updatedAt: Date;
-}
-
-export interface MaritalStatus {
-	job_post_enabled: boolean;
-	job_seeker_enabled: boolean;
-	_id: string;
-	job_post: string;
-	job_seeker: string;
-	__v: number;
-	createdAt: Date;
-	updatedAt: Date;
-}
-
-export interface Nationality {
-	job_post_enabled: boolean;
-	job_seeker_enabled: boolean;
-	_id: string;
-	job_seeker: string;
-	job_post: string;
-	__v: number;
-	createdAt: Date;
-	updatedAt: Date;
-}
-
-export interface VisaStatus {
-	job_post_enabled: boolean;
-	job_seeker_enabled: boolean;
-	_id: string;
-	job_post: string;
-	job_seeker: string;
-	__v: number;
-	createdAt: Date;
-	updatedAt: Date;
-}
-
-export interface ExperienceLevel {
+export interface ExperienceLevel extends DropdownListItem {
 	order: number;
-	job_post_enabled: boolean;
-	job_seeker_enabled: boolean;
-	_id: string;
-	job_post: string;
-	job_seeker: string;
 	experience_from: number;
 	experience_to: number;
-	__v: number;
-	createdAt: Date;
-	updatedAt: Date;
 }
 
-export interface FunctionalArea {
-	job_post_enabled: boolean;
-	job_seeker_enabled: boolean;
-	_id: string;
-	job_post: string;
-	job_seeker: string;
-	__v: number;
-	createdAt: Date;
-	updatedAt: Date;
-}
-
-export interface SectorExperience {
+export interface SectorExperience extends DropdownListItem {
 	order: number;
-	job_post_enabled: boolean;
-	job_seeker_enabled: boolean;
-	_id: string;
-	job_post: string;
-	job_seeker: string;
-	__v: number;
-	createdAt: Date;
-	updatedAt: Date;
 }
 
 export interface HighestEducation {
@@ -260,16 +85,8 @@ export interface HighestEducation {
 	createdAt?: Date;
 	updatedAt?: Date;
 }
-export interface JobType {
+export interface JobType extends DropdownListItem {
 	order: number;
-	job_post_enabled: boolean;
-	job_seeker_enabled: boolean;
-	_id: string;
-	job_post: string;
-	job_seeker: string;
-	__v: number;
-	createdAt: Date;
-	updatedAt: Date;
 }
 export interface ProfileCertificate {
 	start_date: string;
@@ -300,19 +117,19 @@ export interface Profile {
 	confirmation_token?: any;
 	confirmed: boolean;
 	current_city_of_residence: CurrentCityOfResidence;
-	current_country_of_residence: CurrentCountryOfResidence;
+	current_country_of_residence: DropdownListItem;
 	date_of_birth: Date;
 	driving_license: boolean;
 	employee_id: string;
 	ex_employee: boolean;
-	gender: Gender;
-	marital_status: MaritalStatus;
+	gender: DropdownListItem;
+	marital_status: DropdownListItem;
 	mobile_number: string;
-	nationality: Nationality;
-	visa_status: VisaStatus;
+	nationality: DropdownListItem;
+	visa_status: DropdownListItem;
 	expected_monthly_salary: string;
 	experience_level: ExperienceLevel;
-	functional_area: FunctionalArea;
+	functional_area: DropdownListItem;
 	job_by_title: string;
 	last_month_salary: number;
 	prior_work_experience: boolean;

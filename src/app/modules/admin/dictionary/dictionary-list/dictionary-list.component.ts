@@ -209,6 +209,7 @@ export class DictionaryListComponent implements OnInit {
 			this.refreshTranslations();
 			// let left-nav component reload dictionary categories after sync
 			this.leftNavService.reloadDictionaryCategories();
+			this.loadDictionaryItems();
 		});
 	}
 

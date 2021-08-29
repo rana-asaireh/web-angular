@@ -2,7 +2,9 @@ import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ProfileService } from '../../../services/profile.service';
 
 @Component({
@@ -14,13 +16,19 @@ export class EducationModalComponent implements OnInit {
 	formGroup = new FormGroup({});
 	@Input() sectionData = [];
 	@Input() fields = [];
+	websiteSettings!: WebsiteSettings;
+
 	constructor(
 		public modal: NgbActiveModal,
 		private profileService: ProfileService,
 		private toastService: ToastService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.getWebsiteSettings();
+	}
+
 	submit(): void {
 		if (this.formGroup) {
 			this.formGroup.markAllAsTouched();
@@ -37,5 +45,11 @@ export class EducationModalComponent implements OnInit {
 				});
 			}
 		}
+	}
+
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.getWebsiteSettings().subscribe(data => {
+			this.websiteSettings = data;
+		});
 	}
 }

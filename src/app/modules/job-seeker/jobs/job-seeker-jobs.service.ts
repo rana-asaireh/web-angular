@@ -3,6 +3,7 @@ import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient, HttpParams } from '@angular/common/http';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -68,12 +69,14 @@ export class JobSeekerJobsService {
 	 * apply for job
 	 * @return Observable
 	 */
-	applyForJob(id: string | null): Observable<any> {
-		return this.http.post(apiPaths.jobSeeker.applyForJob, { job_post: id }).pipe(
-			map((details: any) => {
-				return details;
-			}),
-		);
+	applyForJob(id: string | null, questionnaireAnswers: DynamicInput | null): Observable<any> {
+		return this.http
+			.post(apiPaths.jobSeeker.applyForJob, { job_post: id, questionnaire: questionnaireAnswers })
+			.pipe(
+				map((details: any) => {
+					return details;
+				}),
+			);
 	}
 
 	resetMainInfoArray(): void {
@@ -82,12 +85,20 @@ export class JobSeekerJobsService {
 
 	// generate main info formatted array
 	generateMainInfoData(name: string, extraDetails: any, preferable: any): any {
-		if (name === 'years_of_experience') {
+		if (
+			name === 'years_of_experience' &&
+			extraDetails?.years_of_experience_from &&
+			extraDetails?.years_of_experience_to
+		) {
 			this.mainInfoList.push({
 				label: name,
 				value: `${extraDetails?.years_of_experience_from} - ${extraDetails?.years_of_experience_to} Years`,
 			});
-		} else if (name === 'monthly_salary_range') {
+		} else if (
+			name === 'monthly_salary_range' &&
+			extraDetails?.expected_monthly_salary_from &&
+			extraDetails?.expected_monthly_salary_to
+		) {
 			this.mainInfoList.push({
 				label: name,
 				value: `${extraDetails?.expected_monthly_salary_from} - ${extraDetails?.expected_monthly_salary_to}`,
@@ -99,7 +110,7 @@ export class JobSeekerJobsService {
 					return ` ${language.job_post}`;
 				}),
 			});
-		} else if (name === 'gender' || name === 'marital_status') {
+		} else if (name === 'gender' || (name === 'marital_status' && preferable[name]?.job_post)) {
 			this.mainInfoList.push({
 				label: name,
 				value: preferable[name]?.job_post,
