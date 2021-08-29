@@ -934,7 +934,8 @@
 			"preivew_file": "Preview file",
 			"search_bar_hint": "use * for autocomplete, ~ for fuzzy search, \"text here\" for exact match, AND for intersection and OR for union",
 			"ar": "العربية",
-			"en": "English"
+			"en": "English",
+			"maps.error_msg": "Failed to load the map. Try to disable some plugins."
 		},
 		"forget_password": {
 			"forget_password": "Forget Password",
@@ -1521,7 +1522,6 @@
 			"applicant": "Applicant",
 			"evaluator": "Evaluator",
 			"average_score": "Average Score",
-			"reason_with_question_mark": "Reason?",
 			"reason?": "Reason?",
 			"matching_score": "Matching Score",
 			"applied": "Applied",
@@ -1679,7 +1679,7 @@
 			"2021_cool_inc_all_rights_reserved": "© 2021 COOL INC. All rights reserved.",
 			"follow_us": "Follow us",
 			"reward_and_recognition_programs": "Reward and Recognition Programs",
-			"resturant_jobs": "Resturant Jobs",
+			"restaurant_jobs": "Restaurant Jobs",
 			"head_office_jobs": "Head Office jobs"
 		},
 		"technical_settings": {
@@ -2581,7 +2581,8 @@
 			"validation_errors": "أخطاء التحقق من الصحة",
 			"candidate_search": "بحث المرشح",
 			"share_on_social_media": "شارك على وسائل التواصل الاجتماعي",
-			"more_than_max": "أكثر من {{max}}"
+			"more_than_max": "أكثر من {{max}}",
+			"maps.error_msg": "فشل تحميل الخريطة. حاول تعطيل بعض الملحقات."
 		},
 		"forget_password": {
 			"forget_password": "نسيت كلمة المرور",

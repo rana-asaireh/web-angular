@@ -23,7 +23,6 @@ export class MapComponent implements OnInit, OnChanges {
 		this.srcUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
 			`${environment.googleMapsApiPath}?key=${this.apiKey}&q=${this.placeToSearchFor}`,
 		);
-		this.onError({});
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -39,8 +38,7 @@ export class MapComponent implements OnInit, OnChanges {
 		this.loading = false;
 	}
 
-	onError(event: any): void {
-		console.log(event);
+	onError(): void {
 		this.loading = false;
 		this.errorOcurred = true;
 	}
