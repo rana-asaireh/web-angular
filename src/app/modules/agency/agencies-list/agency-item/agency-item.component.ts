@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Agency } from '@shared/models/agency.model';
-import { translateField } from '@shared/utilities/translate-fields';
+import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 
 @Component({
 	selector: 'hyr-agency-item',
@@ -21,7 +21,7 @@ export class AgencyItemComponent implements OnInit {
 	}
 
 	translateCardFields(): void {
-		translateField(this.agency.country);
-		translateField(this.agency.city);
+		translateDropDownField(this.agency.country);
+		translateDropDownField(this.agency.city);
 	}
 }

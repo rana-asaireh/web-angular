@@ -15,7 +15,7 @@ import { AgencyService } from '../../../../../agency/services/agency.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { getDifferenceInDays } from '@shared/utilities/dates';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { translateField } from '@shared/utilities/translate-fields';
+import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 
 @Component({
 	selector: 'hyr-published-post-item',
@@ -69,10 +69,10 @@ export class PublishedPostItemComponent implements OnInit {
 	}
 
 	translateCardFields(): void {
-		translateField(this.jobPost.extra_details?.experience_level);
-		translateField(this.jobPost.extra_details?.job_country);
-		translateField(this.jobPost.extra_details?.job_city);
-		translateField(this.jobPost.extra_details?.sector);
+		translateDropDownField(this.jobPost.extra_details?.experience_level);
+		translateDropDownField(this.jobPost.extra_details?.job_country);
+		translateDropDownField(this.jobPost.extra_details?.job_city);
+		translateDropDownField(this.jobPost.extra_details?.sector);
 	}
 
 	getStatus(): void {

@@ -11,7 +11,7 @@ import { SocialButtonsComponent } from '@shared/components/social-buttons/social
 import { JobQuestionnaireModalComponent } from '../job-questionnaire-modal/job-questionnaire-modal.component';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Benefit } from '@shared/models/benefits.model';
-import { translateField } from '@shared/utilities/translate-fields';
+import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 import { Language } from '@shared/models/languages.model';
 import { LANGUAGE } from '@shared/constants';
 
@@ -70,16 +70,16 @@ export class JobDetailsComponent implements OnInit {
 					].map((value: string) => {
 						if (value === 'languages') {
 							this.jobDetails.preferable.languages.map((language: Language) => {
-								translateField(language);
+								translateDropDownField(language);
 							});
 						} else if (this.jobDetails.extra_details[value]) {
-							translateField(this.jobDetails.extra_details[value]);
+							translateDropDownField(this.jobDetails.extra_details[value]);
 						}
 					});
 
 					// translate benefits
 					this.jobDetails?.extra_details?.benefits.map((benefit: Benefit) => {
-						translateField(benefit);
+						translateDropDownField(benefit);
 					});
 				}
 

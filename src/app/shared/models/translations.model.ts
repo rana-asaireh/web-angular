@@ -1,8 +1,8 @@
 export interface Translation {
-	AR: TranslationValue;
-	EN: TranslationValue;
+	AR: TranslationDropdownValue;
+	EN: TranslationDropdownValue;
 }
-export interface TranslationValue {
+export interface TranslationDropdownValue {
 	job_post: string;
 	job_seeker: string;
 }

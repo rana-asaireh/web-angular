@@ -11,7 +11,7 @@ import { FormGroup } from '@angular/forms';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { translateField } from '@shared/utilities/translate-fields';
+import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 
 @Component({
 	selector: 'hyr-all-jobs',
@@ -129,8 +129,8 @@ export class AllJobsComponent implements OnInit {
 			// if arabic then translate data values
 			if (this.currentUserService.getCurrentLanguage() === LANGUAGE.AR) {
 				response.responseData.docs.map((item: any) => {
-					translateField(item.extra_details.job_city);
-					translateField(item.extra_details.job_country);
+					translateDropDownField(item.extra_details.job_city);
+					translateDropDownField(item.extra_details.job_country);
 				});
 			}
 

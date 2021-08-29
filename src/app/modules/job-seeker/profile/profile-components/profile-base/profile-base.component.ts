@@ -3,7 +3,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { EducationInformation, Language, Profile, WorkExperience } from '@shared/models/profile.model';
 import { SchemaGeneratorService } from '../../../complete-registration-form/services/schema-generator.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { translateField } from '@shared/utilities/translate-fields';
+import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 import { LANGUAGE } from '@shared/constants';
 
 @Component({
@@ -62,24 +62,24 @@ export class ProfileBaseComponent implements OnInit {
 				if (this.fields && this.fields[value]) {
 					if (value === 'languages') {
 						this.fields.languages.map((language: Language) => {
-							translateField(language.language);
+							translateDropDownField(language.language);
 						});
 					} else if (value === 'work_experiences') {
 						this.fields.work_experiences.map((workExperience: WorkExperience) => {
-							translateField(workExperience.country);
-							translateField(workExperience.city);
-							translateField(workExperience.sector);
+							translateDropDownField(workExperience.country);
+							translateDropDownField(workExperience.city);
+							translateDropDownField(workExperience.sector);
 						});
 					} else if (value === 'education_information') {
 						this.fields.education_information.map((education: EducationInformation) => {
-							translateField(education.country);
-							translateField(education.city);
-							translateField(education.university_or_school);
-							translateField(education.field_of_study);
-							translateField(education.educational_qualification);
+							translateDropDownField(education.country);
+							translateDropDownField(education.city);
+							translateDropDownField(education.university_or_school);
+							translateDropDownField(education.field_of_study);
+							translateDropDownField(education.educational_qualification);
 						});
 					} else {
-						translateField(this.fields[value]);
+						translateDropDownField(this.fields[value]);
 					}
 				}
 			});
