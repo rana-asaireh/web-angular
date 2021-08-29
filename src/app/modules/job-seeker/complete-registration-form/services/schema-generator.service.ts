@@ -12,7 +12,7 @@ import { Checkbox } from '@shared/components/form-inputs/components/checkbox/che
 })
 export class SchemaGeneratorService {
 	constructor() {}
-	textFields = ['grade', 'company', 'title'];
+	textFields = ['grade', 'company', 'job'];
 	datePickerFields = ['start_date', 'end_date'];
 	checkboxFields = ['currently_studying', 'currently_working'];
 	dropdownFields = [

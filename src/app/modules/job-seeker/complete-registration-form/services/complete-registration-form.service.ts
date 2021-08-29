@@ -20,7 +20,9 @@ export class CompleteRegistrationFormService {
 		return this.http.get(`${apiPaths.jobSeeker.getCompleteSignupValues}/${order + 1 > 4 ? 4 : order + 1}`).pipe(
 			map((data: any) => {
 				data.sections.map((section: any) => {
-					section.fields.value = section.value;
+					if (section.value) {
+						section.fields.value = section.value;
+					}
 					this.stepSectionsValues[section.label] = section.fields;
 				});
 
@@ -197,5 +199,14 @@ export class CompleteRegistrationFormService {
 			return { exists: false };
 		}
 		return { exists: false };
+	}
+
+	getFieldValue(fieldName: string, formData: any): any {
+		const fieldData = formData.filter((field: any) => field.name === fieldName);
+
+		if (fieldData) {
+			return fieldData[0]?.value;
+		}
+		return '';
 	}
 }
