@@ -709,7 +709,7 @@
 		"professional_experience": "الخبرة العملية",
 		"personal_experience": "خبرة شخصية",
 		"yes": "نعم",
-		"no": "رقم",
+		"no": "لا",
 		"personal_information": "معلومات شخصية",
 		"sector_experience": "خبرة في القطاع",
 		"functional_area": "المجال الوظيفي",
@@ -869,7 +869,7 @@
 		"shared.modals.ok": "حسنا",
 		"shared.modals.cancel": "إلغاء",
 		"save": "يحفظ",
-		"no": "رقم",
+		"no": "لا",
 		"yes": "نعم",
 		"ok": "حسنا",
 		"cancel": "إلغاء",
@@ -1091,7 +1091,7 @@
 		"save": "يحفظ",
 		"immediately": "فورا",
 		"yes": "نعم",
-		"no": "رقم",
+		"no": "لا",
 		"delete_job_post_confirmation_title": "حذف إعلان الوظيفة",
 		"delete_job_post_confirmation_body": "هل أنت متأكد أنك تريد حذف هذا المنشور الوظيفي؟",
 		"deleted_successfully": "حذف بنجاح",
@@ -1517,7 +1517,9 @@
 		"candidate_search": "بحث المرشح",
 		"last_seen": "آخر ظهور",
 		"reference_id": "Reference ID",
-		"questionnaire": "استبيان"
+		"questionnaire": "استبيان",
+		"job_id": "معرّف الوظيفة",
+		"org_name": "اسم الهيكل التنظيمي"
 	},
 	"agency": {
 		"no_of_jobs_assigned": "عدد الوظائف المعينة",

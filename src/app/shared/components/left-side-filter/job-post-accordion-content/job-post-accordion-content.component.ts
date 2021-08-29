@@ -157,6 +157,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 				value: false,
 				config: {
 					hideTopLabel: true,
+					aditionalClassess: 'p-0',
 				},
 			});
 			checkboxes.push(checkbox);

@@ -8,6 +8,6 @@ import { NgbCarouselModule } from '@ng-bootstrap/ng-bootstrap';
 
 @NgModule({
 	declarations: [LandingPageWrapperComponent, JobPostSmallCardComponent],
-	imports: [CommonModule, LandingPageRoutingModule, SharedModule, SharedModule, NgbCarouselModule],
+	imports: [CommonModule, LandingPageRoutingModule, SharedModule, NgbCarouselModule],
 })
 export class LandingPageModule {}

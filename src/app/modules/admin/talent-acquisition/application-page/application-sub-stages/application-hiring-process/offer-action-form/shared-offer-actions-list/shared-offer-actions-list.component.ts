@@ -35,6 +35,7 @@ export class SharedOfferActionsListComponent implements OnInit {
 	};
 	offerIdToBeAcceptedOrRejected = '';
 	pagination: Pagination = getPaginationInitials();
+	isSuperAdmin = false;
 
 	constructor(
 		private applicationDetailService: ApplicationDetailService,
@@ -48,6 +49,7 @@ export class SharedOfferActionsListComponent implements OnInit {
 	ngOnInit(): void {
 		this.getSharedOffersList();
 		this.currentUserId = this.userService.getUserData().user._id;
+		this.isSuperAdmin = this.userService.isSuperAdmin();
 	}
 
 	getSharedOffersList(page: number = 1): void {
