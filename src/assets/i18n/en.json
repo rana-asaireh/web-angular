@@ -962,7 +962,8 @@
 		"preivew_file": "Preview file",
 		"search_bar_hint": "use * for autocomplete, ~ for fuzzy search, \"text here\" for exact match, AND for intersection and OR for union",
 		"ar": "العربية",
-		"en": "English"
+		"en": "English",
+		"maps.error_msg": "Failed to load the map. Try to disable some plugins."
 	},
 	"forget_password": {
 		"forget_password": "Forget Password",

@@ -13,14 +13,17 @@ export class MapComponent implements OnInit, OnChanges {
 	@Input() height = '';
 	apiKey = environment.googleMapsApiKey;
 	srcUrl: any;
-	loading = false;
+	loading = true;
+	errorOcurred = false;
 
 	constructor(private sanitizer: DomSanitizer) {}
 
 	ngOnInit(): void {
+		this.loading = true;
 		this.srcUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
 			`${environment.googleMapsApiPath}?key=${this.apiKey}&q=${this.placeToSearchFor}`,
 		);
+		this.onError({});
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -33,6 +36,12 @@ export class MapComponent implements OnInit, OnChanges {
 	}
 
 	onLoad(): void {
-		this.loading = !this.loading;
+		this.loading = false;
+	}
+
+	onError(event: any): void {
+		console.log(event);
+		this.loading = false;
+		this.errorOcurred = true;
 	}
 }
