@@ -40,7 +40,7 @@ export class ProfileBaseComponent implements OnInit {
 	}
 
 	translateFieldsValues(): void {
-		if (this.currentUserService.getCurrentLanguage() === LANGUAGE.AR) {
+		if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
 			[
 				'education_information',
 				'work_experiences',

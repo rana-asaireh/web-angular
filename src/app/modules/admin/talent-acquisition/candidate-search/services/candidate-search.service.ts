@@ -13,8 +13,8 @@ export class CandidateSearchService {
 	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {}
 
 	get(params: { lang: string } = { lang: 'en' }): Observable<any> {
-		if (this.currentUserService.getCurrentLanguage() === LANGUAGE.AR) {
-			params.lang = LANGUAGE.AR;
+		if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
+			params.lang = this.currentUserService.getCurrentLanguage();
 		}
 		return this.http.get(apiPaths.candidate_search.get, { params });
 	}

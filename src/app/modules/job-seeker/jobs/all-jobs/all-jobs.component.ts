@@ -127,7 +127,7 @@ export class AllJobsComponent implements OnInit {
 			this.filters = response.filters;
 
 			// if arabic then translate data values
-			if (this.currentUserService.getCurrentLanguage() === LANGUAGE.AR) {
+			if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
 				response.responseData.docs.map((item: any) => {
 					translateDropDownField(item.extra_details.job_city);
 					translateDropDownField(item.extra_details.job_country);

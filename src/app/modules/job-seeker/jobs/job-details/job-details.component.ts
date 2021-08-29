@@ -55,7 +55,7 @@ export class JobDetailsComponent implements OnInit {
 				this.jobDetails = data as JobPostGETModel;
 
 				// translate main sections
-				if (this.currentUserService.getCurrentLanguage() === LANGUAGE.AR) {
+				if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
 					[
 						'languages',
 						'job_city',
