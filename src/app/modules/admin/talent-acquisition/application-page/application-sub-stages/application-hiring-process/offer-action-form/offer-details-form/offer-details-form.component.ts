@@ -469,7 +469,6 @@ export class OfferDetailsFormComponent implements OnInit {
                         th, td {
                             border: 1px solid #f4f7fc;
                             padding: 12px 5px 4px;
-                            display: inline-block;
                             font-weight: normal;
                             text-align: left;
                             height: 43px;
