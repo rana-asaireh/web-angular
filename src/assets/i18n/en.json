@@ -995,7 +995,10 @@
 	"registration": {},
 	"landing": {
         "landing_template": "Landing Template",
-        "update_landing_page_theme": "Update Landing page theme"
+        "update_landing_page_theme": "Update Landing page theme",
+        "html_editor": "HTML Editor",
+        "style_editor": "Style Editor",
+        "javascript_editor": "Javascript Editor"
     },
 	"page": {},
 	"page_not_found": {

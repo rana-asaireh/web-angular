@@ -1,11 +1,12 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { Component, OnInit } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { LandingService } from '../services/landing.service';
 import { TranslateService } from '@ngx-translate/core';
 import { JobsList } from '../components/jobs-list';
+import { Logo } from '../components/logo';
 import { UserCardMenu } from '../components/user-card-menu';
 import { camelCase } from '@shared/utilities/string';
+import { LandingComponents } from '@shared/models/landing-components';
 
 @Component({
 	selector: 'hyr-landing-page-wrapper',
@@ -13,72 +14,65 @@ import { camelCase } from '@shared/utilities/string';
 	styleUrls: [
 		'./landing-page-wrapper.component.scss',
 		'./samsung-landing-page-styles.scss',
-		'./coolinc-landing-page-styles.scss',
 		'./general-landing-page-styles.scss',
 	],
 })
-export class LandingPageWrapperComponent implements OnInit, OnDestroy {
+export class LandingPageWrapperComponent implements OnInit {
 	samsung = false;
 	coolinc = false;
-	activeLanding = '';
 	xmlDoc: Document | null = null;
-
-	general = false;
-	lastScrollTop = window.pageYOffset || document.documentElement.scrollTop;
 	constructor(
-		private router: Router,
 		public currentUserService: CurrentUserService,
 		private landingService: LandingService,
 		public translate: TranslateService,
 		public jobsList: JobsList,
 		public userCardMenu: UserCardMenu,
+		public logo: Logo,
 	) {}
+
+	componentsList: LandingComponents[] = [
+		{ name: 'logo', ref: Logo },
+		{ name: 'user-card-menu', ref: UserCardMenu },
+		{ name: 'jobs-list', ref: JobsList },
+	];
+
 	ngOnInit(): void {
-		document.addEventListener('scroll', this.scrollEventListener);
 		setTimeout(() => {
 			this.getActiveLanding();
 		}, 500);
 	}
 
-	scrollEventListener(): void {
-		const st = window.pageYOffset || document.documentElement.scrollTop;
-		if (st > this.lastScrollTop) {
-			document.querySelector('#header')?.classList.add('header-fixed');
-		} else {
-			document.querySelector('#header')?.classList.remove('header-fixed');
-		}
-		this.lastScrollTop = st <= 0 ? 0 : st;
-	}
-
-	ngOnDestroy(): void {
-		document.removeEventListener('scroll', this.scrollEventListener);
-	}
-
-	// redirectToAllJobs(): void {
-	// 	this.router.navigate(['/jobs']);
-	// }
-
 	getActiveLanding(): void {
 		this.landingService.getActiveLanding().subscribe((data: string) => {
-			this.activeLanding = data;
+			this.compileComponents(data);
+		});
+	}
 
-			const parser = new DOMParser();
-			this.xmlDoc = parser.parseFromString(this.activeLanding, 'text/html');
-			const jobsList = this.xmlDoc.getElementsByTagName('jobs-list');
-			const userCardMenu = this.xmlDoc.getElementsByTagName('user-card-menu');
+	compileComponents(activeLanding = ''): void {
+		let containsComponents = false;
+		const parser = new DOMParser();
+		this.xmlDoc = parser.parseFromString(activeLanding, 'text/html');
 
-			// check job card availability
-			if (jobsList.length) {
-				this.getComponentInputs({ componentName: 'jobs-list', componentRef: jobsList });
-			}
-			// check user card availability
-			if (userCardMenu.length) {
-				// console.log(userCardMenu);
-				this.getComponentInputs({ componentName: 'user-card-menu', componentRef: userCardMenu });
+		// compile javascript
+		const newScript = document.createElement('script');
+		const scriptContents = document.createTextNode(this.xmlDoc?.getElementsByTagName('script')[0].innerHTML);
+		if (scriptContents) {
+			newScript.appendChild(scriptContents);
+			document.body.appendChild(newScript);
+		}
+
+		this.componentsList.forEach((component: LandingComponents) => {
+			const componentTag = this.xmlDoc?.getElementsByTagName(component.name);
+			if (componentTag?.length) {
+				containsComponents = true;
+				this.getComponentInputs({ componentName: component.name, componentRef: componentTag });
 			}
 		});
 
-		// this.generateLinks();
+		// if no components in template then render template directly
+		if (!containsComponents) {
+			this.renderTemplate();
+		}
 	}
 
 	// fetch component params
@@ -93,7 +87,6 @@ export class LandingPageWrapperComponent implements OnInit, OnDestroy {
 				});
 			}
 
-			// console.log(inputs)
 			this.generateComponent({
 				componentName: options.componentName,
 				componentsInputs: inputs,
@@ -120,38 +113,27 @@ export class LandingPageWrapperComponent implements OnInit, OnDestroy {
 
 		// console.log(document.querySelectorAll('.translate'))
 
-		document.getElementById('list-container')?.addEventListener('mouseover', () => {
-			this.isMenuActive = true;
-			document.getElementById('test').classList.remove('d-none');
-			document.getElementById('test').classList.add('d-flex');
-			// console.log(document.getElementById('test')?.style.display);
-		});
-		document.getElementById('list-container')?.addEventListener('mouseout', () => {
-			document.getElementById('test').classList.remove('d-flex');
-			document.getElementById('test').classList.add('d-none');
-			// console.log(document.getElementById('test'));
-		});
+		// document.getElementById('list-container')?.addEventListener('mouseover', () => {
+		// 	this.isMenuActive = true;
+		// 	document.getElementById('test').classList.remove('d-none');
+		// 	document.getElementById('test').classList.add('d-flex');
+		// 	// console.log(document.getElementById('test')?.style.display);
+		// });
+		// document.getElementById('list-container')?.addEventListener('mouseout', () => {
+		// 	document.getElementById('test').classList.remove('d-flex');
+		// 	document.getElementById('test').classList.add('d-none');
+		// 	// console.log(document.getElementById('test'));
+		// });
 
-		document.querySelectorAll('.translate').forEach((item: HTMLElement) => {
-			const text = item.innerText.trim();
-			// console.log(item.innerText)
+		this.translatePage();
+	}
+
+	translatePage(): void {
+		document.querySelectorAll('.translate').forEach((item: any) => {
 			item.classList.remove('translate');
-			// console.log(this.translate.instant('home_page.job_openings'));
-			if (text) {
-				console.log(text);
-				// console.log(item)
-				item.innerHTML = this.translate.instant(text.toLowerCase());
+			if (item.innerText.trim()) {
+				item.innerHTML = this.translate.instant(item.innerText.trim().toLowerCase());
 			}
 		});
 	}
-
-	//
-	// generateLinks(): void {
-	//     const deleteLinks = document.querySelectorAll('[data-link]');
-	//
-	//     Array.from(deleteLinks).forEach(link => {
-	//
-	//         link.addEventListener('click',  () => this.router.navigate([link?.dataset.link]));
-	//     });
-	// }
 }
