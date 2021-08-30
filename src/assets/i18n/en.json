@@ -1724,7 +1724,8 @@
 		"job_seeker": "Job Seeker",
 		"job_post": "Job Post",
 		"sign_up": "Sign up",
-		"submitted_successfully": "Submitted successfully"
+		"submitted_successfully": "Submitted successfully",
+		"scripts": "Scripts"
 	},
 	"data_translations": {}
 }
