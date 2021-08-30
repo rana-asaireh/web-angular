@@ -16,6 +16,7 @@ import { ConfirmRankModalComponent } from './confirm-rank-modal/confirm-rank-mod
 })
 export class AddRankModalComponent implements OnInit {
 	@Input() applicationId = '';
+	@Input() applicationRank: number | undefined = undefined;
 	@Output() rankSubmitted = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
 	formGroup: FormGroup = new FormGroup({});
@@ -36,6 +37,9 @@ export class AddRankModalComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		if (this.applicationRank) {
+			this.rank.value = this.applicationRank.toString();
+		}
 		this.formGroup.addControl(this.rank.key, this.inputGeneratorService.generateFormControl(this.rank));
 	}
 

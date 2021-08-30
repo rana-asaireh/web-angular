@@ -90,6 +90,7 @@
 	<ng-template #rankApplicationModal>
 		<hyr-add-rank-modal
 			[applicationId]="applicantData._id"
+			[applicationRank]="applicantData.rank"
 			(rankSubmitted)="rankApplication($event)"
 			(closeModal)="closeModal()"
 		></hyr-add-rank-modal>
