@@ -65,7 +65,7 @@ export class ListService {
 		const lang = this.currentUserService.getCurrentLanguage();
 		let formattedData = [];
 
-		if (lang === LANGUAGE.AR) {
+		if (lang !== LANGUAGE.EN) {
 			formattedData = list.map((item: DropdownListItem) => {
 				return {
 					...item,

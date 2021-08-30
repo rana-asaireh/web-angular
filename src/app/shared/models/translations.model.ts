@@ -5,4 +5,5 @@ export interface Translation {
 export interface TranslationDropdownValue {
 	job_post: string;
 	job_seeker: string;
+	name: string;
 }

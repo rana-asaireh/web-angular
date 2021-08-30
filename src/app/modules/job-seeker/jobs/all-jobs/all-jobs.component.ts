@@ -220,6 +220,7 @@ export class AllJobsComponent implements OnInit {
 		this.params = {
 			...this.params,
 			activity_status: 'published',
+			lang: this.currentUserService.getCurrentLanguage(),
 		};
 		this.getJobsList(1);
 	}

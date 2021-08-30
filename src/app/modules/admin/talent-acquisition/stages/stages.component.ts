@@ -19,6 +19,8 @@ import { ProcessFiltersService } from '../candidate-search/candidates-list/proce
 import { Location } from '@angular/common';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { upperCase } from '@shared/utilities/string';
+
 @Component({
 	selector: 'hyr-stages',
 	templateUrl: './stages.component.html',
@@ -78,6 +80,17 @@ export class StagesComponent implements OnInit {
 	getJobDetails(jobId: string): void {
 		this.talentAcquisitionService.getJobPostById(jobId).subscribe(data => {
 			this.jobDetails = data;
+
+			if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
+				data.stages_clone.forEach((stage: Stage) => {
+					if (
+						stage.translations &&
+						stage.translations[upperCase(this.currentUserService.getCurrentLanguage())].name
+					) {
+						stage.name = stage.translations[upperCase(this.currentUserService.getCurrentLanguage())].name;
+					}
+				});
+			}
 			this.setupStagesList(data.stages_clone);
 			this.loadJobRecruiters(data.basic_details.recruiters);
 		});

@@ -9,5 +9,6 @@ export interface DropdownListItem {
 	__v: number;
 	createdAt: Date;
 	updatedAt: Date;
+	name?: string;
 	translations?: Translation;
 }
