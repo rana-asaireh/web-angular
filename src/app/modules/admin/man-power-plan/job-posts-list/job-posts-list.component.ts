@@ -161,10 +161,16 @@ export class JobPostsListComponent implements OnInit {
 
 	changeTab(tabId: string): void {
 		this.activeTab = tabId;
+        const params = {};
+        Object.keys(this.activatedRoute.snapshot.queryParams).forEach((key: string) => {
+                params[key] = null;
+        })
 		this.router.navigate([], {
 			relativeTo: this.activatedRoute,
-			queryParams: { 'selected-tab': tabId },
+			queryParams: { ...params, 'selected-tab': tabId },
 			queryParamsHandling: 'merge',
+            skipLocationChange: false,
+            replaceUrl: true,
 		});
 	}
 }
