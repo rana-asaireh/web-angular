@@ -60,6 +60,12 @@
 				<hyr-form-input [input]="addNationalId" [form]="formGroup"></hyr-form-input>
 			</div>
 		</div>
+		<div class="my-3">
+			<h6 class="fs-16">{{ 'technical_settings.scripts' | translate }}:</h6>
+			<div>
+				<hyr-form-input [input]="scriptsTextArea" [form]="formGroup"></hyr-form-input>
+			</div>
+		</div>
 		<hyr-button label="others.submit" classes="btn-primary" (clicked)="formSubmitted()"></hyr-button>
 	</form>
 </div>

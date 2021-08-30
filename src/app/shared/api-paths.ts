@@ -397,6 +397,6 @@ export const apiPaths = {
 		advancedFilters: `${environment.apiPath}/dashboard/advanced-filter`,
 	},
 	technical_settings: {
-		defaultValues: `${environment.apiPath}/default-values`,
+		technicalSettings: `${environment.apiPath}/technical-settings`,
 	},
 };

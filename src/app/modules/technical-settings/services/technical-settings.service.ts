@@ -10,8 +10,8 @@ import { map } from 'rxjs/operators';
 export class TechnicalSettingsService {
 	constructor(private http: HttpClient) {}
 
-	setDefaultValues(data: any): Observable<any> {
-		return this.http.patch(apiPaths.technical_settings.defaultValues, data).pipe(
+	setTechnicalSettings(data: any): Observable<any> {
+		return this.http.patch(apiPaths.technical_settings.technicalSettings, data).pipe(
 			map((response: any) => {
 				return response;
 			}),
