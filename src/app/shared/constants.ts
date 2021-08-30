@@ -129,14 +129,14 @@ export const ADMIN_ROLES = {
 	AGENCY_UPDATE: 'agency_update',
 	AGENCY_DELETE: 'agency_delete',
 	AGENCY_LIST: 'agency_list',
+	LOCATIONS_UPDATE: 'locations_update',
+	LOCATIONS_DELETE: 'locations_delete',
+	LOCATIONS_CREATE: 'locations_create',
 	QUESTIONNAIRE_LIST: 'questionnaire_list',
 	QUESTIONNAIRE_CREATE: 'questionnaire_create',
 	QUESTIONNAIRE_DELETE: 'questionnaire_delete',
 	QUESTIONNAIRE_UPDATE: 'questionnaire_update',
 	JOP_POSTS_BULK_IMPORT: 'import_job_posts',
-	LOCATIONS_UPDATE: 'locations_update',
-	LOCATIONS_DELETE: 'locations_delete',
-	LOCATIONS_CREATE: 'locations_create',
 };
 
 export function getPaginationInitials(): Pagination {

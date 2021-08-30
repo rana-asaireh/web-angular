@@ -120,6 +120,7 @@ const components = [
 	SocialButtonsComponent,
 	TrailingZerosPipe,
 	ReasonInputModalComponent,
+	MapComponent,
 	InputBuilderModalComponent,
 	InputBuilderFormComponent,
 	DynamicInputPainterComponent,

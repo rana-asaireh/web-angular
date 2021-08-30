@@ -1,7 +1,10 @@
 <div class="d-flex justify-content-center text-primary p-5" *ngIf="loading">
 	<hyr-btn-spinner></hyr-btn-spinner>
 </div>
-<div [ngClass]="{ 'd-none': loading }">
+<div class="text-danger p-5 d-flex justify-content-center" *ngIf="errorOcurred">
+	{{ 'others.maps.error_msg' | translate }}
+</div>
+<div [ngClass]="{ 'd-none': loading && !errorOcurred }">
 	<iframe
 		[width]="width"
 		[height]="height"
@@ -10,6 +13,7 @@
 		allowfullscreen
 		[src]="srcUrl"
 		(load)="onLoad()"
+		(error)="onError()"
 	>
 	</iframe>
 </div>
