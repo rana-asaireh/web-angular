@@ -36,7 +36,7 @@ export class ProcessFiltersService {
 		const params = {};
 		// detect url query parameter that not still existed in filter
 		Object.keys(this.route.snapshot.queryParams).forEach((key: string) => {
-			if (schema.find((schemaItem: FilterValueSchema) => schemaItem?.name === key) && !queryParams[key]) {
+			if (schema?.find((schemaItem: FilterValueSchema) => schemaItem?.name === key) && !queryParams[key]) {
 				params[key] = null;
 			}
 		});
@@ -47,7 +47,7 @@ export class ProcessFiltersService {
 			...queryParams,
 		};
 
-		// manipulate url query paramters
+        // manipulate url query paramters
 		this.router.navigate([], {
 			relativeTo: this.route,
 			queryParams,
@@ -133,17 +133,19 @@ export class ProcessFiltersService {
 			if (!isOnLoad) {
 				return;
 			}
+			// filter initial url paramters in case of all jobs
 			Object.entries(this.route.snapshot.queryParams).forEach(([key, value]) => {
 				if (
-					filterSections.find(section => {
-						return section.type === 'accordion' && key === section.key;
+					filterSections?.find(section => {
+						return (section.type === 'accordion' || section.type === 'subSection') && key === section.key;
 					})
 				) {
+                    console.log(formGroup.get(key)?.get(value))
 					formGroup.get(key)?.get(value)?.patchValue(true);
 				} else if (key === 'term') {
 					formGroup.get('query')?.patchValue(value);
 				} else if (
-					filterSections.find(section => {
+					filterSections?.find(section => {
 						return section.type === 'input-range' && key.includes(section.key);
 					})
 				) {
@@ -166,4 +168,8 @@ export class ProcessFiltersService {
 			});
 		}, 0);
 	}
+
+    resetUrlFilters(schema: FilterValueSchema[]): void {
+        this.setupURLFilters({}, schema);
+    }
 }

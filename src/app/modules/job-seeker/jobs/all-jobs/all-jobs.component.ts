@@ -5,7 +5,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { getPaginationInitials } from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
 import { JobPosts } from '@shared/models/job-post.model';
-import { FilterAccordionSection } from '@shared/models/filterAccordionSection.model';
+import { FilterAccordionSection, FilterValueSchema } from '@shared/models/filterAccordionSection.model';
 import { ProcessFiltersService } from 'src/app/modules/admin/talent-acquisition/candidate-search/candidates-list/process-filters.service';
 import { FormGroup } from '@angular/forms';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -33,7 +33,7 @@ export class AllJobsComponent implements OnInit {
 	params = {};
 	defaultFiltersData: FilterAccordionSection[] = [];
 	webSiteSettings: WebsiteSettings | null = null;
-
+    filterSchema!: FilterValueSchema[];
 	constructor(
 		private jobSeekerJobsService: JobSeekerJobsService,
 		private translate: TranslateService,
@@ -152,7 +152,7 @@ export class AllJobsComponent implements OnInit {
 
 	filterChanged(event: any, isOnLoad = false): void {
 		const formGroupValue = event?.formGroupValue || event;
-		const filterSchema = [
+		this.filterSchema = [
 			{
 				name: 'country',
 				control: formGroupValue?.country,
@@ -206,7 +206,7 @@ export class AllJobsComponent implements OnInit {
 				limit: formGroupValue?.expected_monthly_salary?.toEqualsMax,
 			},
 		];
-		this.params = this.processFilterService.process(filterSchema, isOnLoad);
+		this.params = this.processFilterService.process(this.filterSchema, isOnLoad);
 		this.params = {
 			...this.params,
 			activity_status: 'published',
@@ -215,6 +215,7 @@ export class AllJobsComponent implements OnInit {
 	}
 
 	reset(): void {
+        this.processFilterService.resetUrlFilters(this.filterSchema);
 		this.params = {};
 		this.formGroup.reset();
 		this.getJobsList(1);

@@ -23,7 +23,7 @@ export type FilterAccordionSectionChild =
 	| Dropdown
 	| RangSlider;
 export interface FilterAccordionSection {
-	type: 'accordion' | 'dropdown' | 'custom' | 'input-range' | 'date-range';
+	type: 'accordion' | 'dropdown' | 'custom' | 'input-range' | 'date-range' | 'subSection';
 	key: string;
 	title: string;
 	children: FilterAccordionSectionChild[];
@@ -147,4 +147,5 @@ export interface FilterValueSchema {
 	control: any;
 	single?: boolean;
 	limit?: boolean;
+    type?: string;
 }
