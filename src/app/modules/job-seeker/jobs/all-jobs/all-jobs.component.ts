@@ -47,7 +47,7 @@ export class AllJobsComponent implements OnInit {
 		this.websiteSettingsService.getWebsiteSettings().subscribe((webSiteSettings: WebsiteSettings) => {
 			this.webSiteSettings = webSiteSettings;
 			this.filterSections = this.loadFiltersSchema();
-			this.filterChanged(null);
+			this.filterChanged(null, true);
 		});
 	}
 
@@ -113,7 +113,7 @@ export class AllJobsComponent implements OnInit {
 		return filterSections;
 	}
 
-	getJobsList(page: number): any {
+	getJobsList(page: number, isOnLoad = false): any {
 		this.params = {
 			...this.params,
 			page,
@@ -123,19 +123,17 @@ export class AllJobsComponent implements OnInit {
 			this.filters = response.filters;
 			this.jobPosts = response.responseData;
 			this.setPagination(this.pagination?.page, data?.hits?.total?.value, data?.hits?.hits?.length);
-			this.fillFilterSections();
+			this.fillFilterSections(isOnLoad);
 		});
 	}
 
-	fillFilterSections(): void {
+	fillFilterSections(isOnLoad = false): void {
 		if (this.filters) {
 			// make a copy of the previous selected filters
 			const preFilters = { ...this.formGroup.value };
 			this.filterSections = this.filterService.getFilterFacets(this.filters, this.filterSections);
 			// give some time for left-side-filter to re-render
-			setTimeout(() => {
-				this.formGroup.patchValue(preFilters);
-			}, 100);
+            this.processFilterService.patchPreviousFilters(this.formGroup, preFilters, this.filterSections, isOnLoad)
 		}
 	}
 
@@ -152,28 +150,33 @@ export class AllJobsComponent implements OnInit {
 		this.getJobsList(page);
 	}
 
-	filterChanged(event: any): void {
+	filterChanged(event: any, isOnLoad = false): void {
 		const formGroupValue = event?.formGroupValue || event;
 		const filterSchema = [
 			{
 				name: 'country',
 				control: formGroupValue?.country,
+                type: 'dropdown',
 			},
 			{
 				name: 'functional_area',
 				control: formGroupValue?.functional_area,
+                type: 'dropdown',
 			},
 			{
 				name: 'sector',
 				control: formGroupValue?.sector,
+                type: 'dropdown',
 			},
 			{
 				name: 'highest_education',
 				control: formGroupValue?.highest_education,
+                type: 'dropdown',
 			},
 			{
 				name: 'experience_level',
 				control: formGroupValue?.experience_level,
+                type: 'dropdown',
 			},
 			{
 				name: 'term',
@@ -203,12 +206,12 @@ export class AllJobsComponent implements OnInit {
 				limit: formGroupValue?.expected_monthly_salary?.toEqualsMax,
 			},
 		];
-		this.params = this.processFilterService.process(filterSchema);
+		this.params = this.processFilterService.process(filterSchema, isOnLoad);
 		this.params = {
 			...this.params,
 			activity_status: 'published',
 		};
-		this.getJobsList(1);
+		this.getJobsList(1, isOnLoad);
 	}
 
 	reset(): void {
