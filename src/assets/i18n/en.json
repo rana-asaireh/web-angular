@@ -173,7 +173,19 @@
 			"cities_linked_with_country_deleted": "Cities linked with this country will be deleted automatically",
 			"dropdown_values": "Dropdown Values",
 			"job_seeker": "Job Seeker",
-			"job_post": "Job Post"
+			"job_post": "Job Post",
+			"locations": "Locations",
+			"locations.add_new_location": "Add New Location",
+			"locations.edit_location": "Edit Location",
+			"locations.name": "Name",
+			"locations.address": "Address",
+			"locations.created_successfully": "Location created successfully",
+			"locations.updated_successfully": "Location updated successfully",
+			"locations.deleted_successfully": "Location deleted successfully",
+			"locations.restored_successfully": "Location restored successfully",
+			"locations.delete_confirmation": "Are you sure you want to delete this location?",
+			"locations.restore_confirmation": "Are you sure you want to restore this location?",
+			"locations.show_on_map": "Show On Map"
 		},
 		"upload_not_done": "File upload is not done yet",
 		"roles.list.header_text": "Roles list",
@@ -950,7 +962,8 @@
 		"preivew_file": "Preview file",
 		"search_bar_hint": "use * for autocomplete, ~ for fuzzy search, \"text here\" for exact match, AND for intersection and OR for union",
 		"ar": "العربية",
-		"en": "English"
+		"en": "English",
+		"maps.error_msg": "Failed to load the map. Try to disable some plugins."
 	},
 	"forget_password": {
 		"forget_password": "Forget Password",
@@ -1542,6 +1555,11 @@
 		"average_score": "Average Score",
 		"reason?": "Reason?",
 		"matching_score": "Matching Score",
+		"rank_application": "Rank Application",
+		"rank": "Rank",
+		"the_following_jobseekers_have_the_same_rank": "The following jobseekers have the same rank",
+		"are_you_sure_you_want_to_rank_application_with_same_value": "Are you sure you want to rank this application with the same value?",
+		"application_ranked_successfully": "Application ranked successfully",
 		"applied": "Applied",
 		"questionnaire": "Questionnaire",
 		"save_item": "Save Item"

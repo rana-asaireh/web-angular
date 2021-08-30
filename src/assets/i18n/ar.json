@@ -709,7 +709,7 @@
 		"professional_experience": "الخبرة العملية",
 		"personal_experience": "خبرة شخصية",
 		"yes": "نعم",
-		"no": "رقم",
+		"no": "لا",
 		"personal_information": "معلومات شخصية",
 		"sector_experience": "خبرة في القطاع",
 		"functional_area": "المجال الوظيفي",
@@ -869,7 +869,7 @@
 		"shared.modals.ok": "حسنا",
 		"shared.modals.cancel": "إلغاء",
 		"save": "يحفظ",
-		"no": "رقم",
+		"no": "لا",
 		"yes": "نعم",
 		"ok": "حسنا",
 		"cancel": "إلغاء",
@@ -916,7 +916,8 @@
 		"validation_errors": "أخطاء التحقق من الصحة",
 		"candidate_search": "بحث المرشح",
 		"share_on_social_media": "شارك على وسائل التواصل الاجتماعي",
-		"more_than_max": "أكثر من {{max}}"
+		"more_than_max": "أكثر من {{max}}",
+		"maps.error_msg": "فشل تحميل الخريطة. حاول تعطيل بعض الملحقات."
 	},
 	"forget_password": {
 		"forget_password": "نسيت كلمة المرور",
@@ -1090,7 +1091,7 @@
 		"save": "يحفظ",
 		"immediately": "فورا",
 		"yes": "نعم",
-		"no": "رقم",
+		"no": "لا",
 		"delete_job_post_confirmation_title": "حذف إعلان الوظيفة",
 		"delete_job_post_confirmation_body": "هل أنت متأكد أنك تريد حذف هذا المنشور الوظيفي؟",
 		"deleted_successfully": "حذف بنجاح",

@@ -70,6 +70,7 @@ import { TreeViewComponent } from './components/tree-view/tree-view.component';
 import { TreeViewChildComponent } from './components/tree-view/tree-view-child/tree-view-child.component';
 import { LanguageSelectorComponent } from './components/language-selector/language-selector.component';
 import { DropdownValuesRendererComponent } from './components/dropdown-values-renderer/dropdown-values-renderer.component';
+import { MapComponent } from './components/map/map.component';
 
 const components = [
 	TextBoxComponent,
@@ -119,6 +120,7 @@ const components = [
 	SocialButtonsComponent,
 	TrailingZerosPipe,
 	ReasonInputModalComponent,
+	MapComponent,
 	InputBuilderModalComponent,
 	InputBuilderFormComponent,
 	DynamicInputPainterComponent,
@@ -126,6 +128,7 @@ const components = [
 	TreeViewChildComponent,
 	LanguageSelectorComponent,
 	DropdownValuesRendererComponent,
+	MapComponent,
 ];
 
 @NgModule({

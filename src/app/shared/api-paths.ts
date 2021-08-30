@@ -151,6 +151,13 @@ export const apiPaths = {
 				update: environment.apiPath + '/departments/{id}?type={type}',
 				delete: environment.apiPath + '/departments/{id}?type={type}',
 			},
+			locations: {
+				list: environment.apiPath + '/locations',
+				create: environment.apiPath + '/locations',
+				update: environment.apiPath + '/locations/{id}',
+				delete: environment.apiPath + '/locations/{id}',
+				getItem: environment.apiPath + '/locations/{id}',
+			},
 		},
 		jobTemplates: {
 			get: `${environment.apiPath}/job-templates/`,
@@ -277,6 +284,8 @@ export const apiPaths = {
 			getChecklistItems: `${environment.apiPath}/job-applications/{application_id}/checklist/{stage_id}`,
 			checklistItemApproval: `${environment.apiPath}/job-applications/{id}/accept-reject`,
 			suggestedCandidates: `${environment.apiPath}/job-post/{id}/suggested-candidates`,
+			rankUsed: `${environment.apiPath}/job-applications/{id}/rank/{rank}`,
+			rankApplication: `${environment.apiPath}/job-applications/{id}/rank/{rank}`,
 		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,

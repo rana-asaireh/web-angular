@@ -1,7 +1,7 @@
 <div class="mt-3">
 	<div
 		class="row position-relative"
-		*ngFor="let educationForm of educationForms.controls; let index = index"
+		*ngFor="let educationForm of educationForms?.controls; let index = index"
 		[ngClass]="
 			educationForms.controls.length === index + 1 || educationForms.controls.length === 1
 				? ''
