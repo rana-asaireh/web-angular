@@ -162,6 +162,7 @@ export interface Applicant {
 	__v: number;
 	by?: any[];
 	uploaded_by?: UploadedBy;
+	rank?: number;
 	questionnaire: JobQuestionsGroup;
 }
 

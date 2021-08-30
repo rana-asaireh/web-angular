@@ -6,6 +6,7 @@ import { FunctionalAreasComponent } from '../functional-area/functional-areas.co
 import { GendersComponent } from '../genders/genders.component';
 import { HiringSourcesComponent } from '../hiring-sources/hiring-sources.component';
 import { LanguagesComponent } from '../languages/languages.component';
+import { LocationsComponent } from '../locations/locations.component';
 import { MaritalStatusesComponent } from '../marital-status/marital-statuses.component';
 import { SectorsComponent } from '../sectors/sectors.component';
 import { SkillsComponent } from '../skills/skills.component';
@@ -31,6 +32,7 @@ const routes: Routes = [
 	{ path: 'hiring-sources', component: HiringSourcesComponent },
 	{ path: 'hiring-types', component: HiringTypesComponent },
 	{ path: 'visa-management', component: VisaManagementComponent },
+	{ path: 'locations', component: LocationsComponent },
 ];
 
 export default routes;

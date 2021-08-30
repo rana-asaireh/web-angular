@@ -29,12 +29,12 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	fieldsList = [];
 	workExperiencesList: any = [];
 	selectedCountryId = '';
-	companyName = this.schemaGeneratorService.generateSchema('company');
-	title = this.schemaGeneratorService.generateSchema('title');
+	company = this.schemaGeneratorService.generateSchema('company');
+	job = this.schemaGeneratorService.generateSchema('job');
 	sector = this.schemaGeneratorService.generateSchema('sector');
 	country = this.schemaGeneratorService.generateSchema('country');
 	city = this.schemaGeneratorService.generateSchema('city');
-	roles = this.schemaGeneratorService.generateSchema('roles_and_responsibilities');
+	rolesAndResponsibilities = this.schemaGeneratorService.generateSchema('roles_and_responsibilities');
 	startDate = this.schemaGeneratorService.generateSchema('start_date');
 	endDate = this.schemaGeneratorService.generateSchema('end_date');
 	currentlyWorking = this.schemaGeneratorService.generateSchema('currently_working');
@@ -59,12 +59,12 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	}
 
 	initializeSchema(): void {
-		this.companyName = this.schemaGeneratorService.generateSchema(
+		this.company = this.schemaGeneratorService.generateSchema(
 			'company',
 			this.completeRegistrationFormService.getFieldValidation('company', this.fields).exists || false,
 		);
-		this.title = this.schemaGeneratorService.generateSchema(
-			'title',
+		this.job = this.schemaGeneratorService.generateSchema(
+			'job',
 			this.completeRegistrationFormService.getFieldValidation('job', this.fields).exists || false,
 		);
 		this.sector = this.schemaGeneratorService.generateSchema(
@@ -79,7 +79,7 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 			'city',
 			this.completeRegistrationFormService.getFieldValidation('city', this.fields).exists || false,
 		);
-		this.roles = this.schemaGeneratorService.generateSchema(
+		this.rolesAndResponsibilities = this.schemaGeneratorService.generateSchema(
 			'roles_and_responsibilities',
 			this.completeRegistrationFormService.getFieldValidation('roles_and_responsibilities', this.fields).exists ||
 				false,
@@ -210,18 +210,13 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	}
 
 	generateNewGroup(): FormGroup {
-		return new FormGroup({
-			company: this.inputsGenerator.generateFormControl(this.companyName),
-			job: this.inputsGenerator.generateFormControl(this.title),
-			sector: this.inputsGenerator.generateFormControl(this.sector),
-			country: this.inputsGenerator.generateFormControl(this.country),
-			city: this.inputsGenerator.generateFormControl(this.city),
-			start_date: this.inputsGenerator.generateFormControl(this.startDate),
-			end_date: this.inputsGenerator.generateFormControl(this.endDate),
-			currently_working: this.inputsGenerator.generateFormControl(this.currentlyWorking),
-			roles_and_responsibilities: this.inputsGenerator.generateFormControl(this.roles),
-			default: this.inputsGenerator.generateFormControl(this.default),
+		const formGroups = {};
+		this.fieldsList.forEach((field: any) => {
+			if (field.name && this[camelCase(field.name)]) {
+				formGroups[field.name] = this.inputsGenerator.generateFormControl(this[camelCase(field.name)]);
+			}
 		});
+		return new FormGroup(formGroups);
 	}
 
 	initializeForm(): void {

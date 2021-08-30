@@ -220,6 +220,10 @@ export class LeftNavService {
 									{
 										title: 'settings.dropdown_values.visa_management',
 										link: '/admin/dropdown-values/job-seeker/visa-management',
+									},
+									{
+										title: 'Locations',
+										link: '/admin/dropdown-values/job-seeker/locations',
 										hasPermission: true,
 									},
 								],
