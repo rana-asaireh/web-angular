@@ -48,14 +48,14 @@ export class PublishedPostWrapperComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.loadPublishedPosts();
+		this.filterFormSubmitted({}, true);
 		if (this.events) {
 			this.filterSections = this.getFiltersSchema();
-			this.reloadSubscription = this.events?.subscribe(() => this.loadPublishedPosts());
+			this.reloadSubscription = this.events?.subscribe(() => this.filterFormSubmitted({}));
 		}
 	}
 
-	loadPublishedPosts(params = []): void {
+	loadPublishedPosts(params = [], isOnLoad = false): void {
 		this.jobSeekerJobsService
 			.getPublicJobsList({ page: this.pagination.page, ...params, activity_status: 'published' })
 			.subscribe((data: any) => {
@@ -63,20 +63,18 @@ export class PublishedPostWrapperComponent implements OnInit {
 				this.jobPostsList = response.responseData;
 				this.filters = response.filters;
 				this.postCount = data?.hits?.total?.value;
-				this.fillFilterSections();
+				this.fillFilterSections(isOnLoad);
 				this.setPagination(this.pagination?.page, data?.hits?.total?.value, data?.hits?.hits?.length);
 			});
 	}
 
-	fillFilterSections(): void {
+	fillFilterSections(isOnLoad = false): void {
 		if (this.filters) {
 			// make a copy of teh previous selected filters
 			const preFilters = { ...this.formGroup.value };
 			this.filterSections = this.filterService.getFilterFacets(this.filters, this.filterSections);
-			// give some time for left-side-filter to re-render
-			setTimeout(() => {
-				this.formGroup.patchValue(preFilters);
-			}, 0);
+			// patch pre selected values
+            this.processFilterService.patchPreviousFilters(this.formGroup, preFilters, this.filterSections, isOnLoad)
 		}
 	}
 
@@ -93,7 +91,7 @@ export class PublishedPostWrapperComponent implements OnInit {
 		}
 	}
 
-	filterFormSubmitted(event: any): void {
+	filterFormSubmitted(event: any, isOnLoad = false, reset = false): void {
 		const formGroupValue = event?.formGroupValue || event;
 		const filterSchema = [
 			{
@@ -136,8 +134,11 @@ export class PublishedPostWrapperComponent implements OnInit {
 				single: true,
 			},
 		];
-		this.params = this.processFilterService.process(filterSchema);
-		this.loadPublishedPosts(this.params);
+        if (reset) {
+            this.processFilterService.resetUrlFilters(filterSchema)
+        }
+		this.params = this.processFilterService.process(filterSchema, isOnLoad);
+		this.loadPublishedPosts(this.params, isOnLoad);
 	}
 
 	getFiltersSchema(): FilterAccordionSection[] {
