@@ -140,7 +140,6 @@ export class ProcessFiltersService {
 						return (section.type === 'accordion' || section.type === 'subSection') && key === section.key;
 					})
 				) {
-                    console.log(formGroup.get(key)?.get(value))
 					formGroup.get(key)?.get(value)?.patchValue(true);
 				} else if (key === 'term') {
 					formGroup.get('query')?.patchValue(value);
