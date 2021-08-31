@@ -364,19 +364,22 @@ export class OfferDetailsFormComponent implements OnInit {
 				}
 			}
 		});
-
-		this.applicationDetailService.generateSalaryScale(this.scaleRangeParam).subscribe(
-			(data: any) => {
-				if (data.range_from && data.range_to) {
-					this.salaryScale = `${data.range_from} - ${data.range_to}`;
-				} else {
+		if (this.scaleRangeParam) {
+			this.applicationDetailService.generateSalaryScale(this.scaleRangeParam).subscribe(
+				(data: any) => {
+					if (data.range_from && data.range_to) {
+						this.salaryScale = `${data.range_from} - ${data.range_to}`;
+					} else {
+						this.salaryScale = '-';
+					}
+				},
+				() => {
 					this.salaryScale = '-';
-				}
-			},
-			() => {
-				this.salaryScale = '-';
-			},
-		);
+				},
+			);
+		} else {
+			this.salaryScale = ' -';
+		}
 	}
 
 	editorInputChanged(editorContent: string): void {
