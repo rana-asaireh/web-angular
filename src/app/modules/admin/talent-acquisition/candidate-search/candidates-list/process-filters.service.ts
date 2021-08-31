@@ -48,7 +48,6 @@ export class ProcessFiltersService {
 		};
 
 		// manipulate url query paramters
-		console.log(queryParams);
 		this.router.navigate([], {
 			relativeTo: this.route,
 			queryParams,
