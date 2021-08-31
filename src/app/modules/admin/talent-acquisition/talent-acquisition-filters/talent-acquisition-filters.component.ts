@@ -1,14 +1,5 @@
 import { TalentAcquisitionFiltersServiceService } from './talent-acquisition-filters-service.service';
-import {
-	ChangeDetectorRef,
-	Component,
-	EventEmitter,
-	Input,
-	OnChanges,
-	OnInit,
-	Output,
-	SimpleChanges,
-} from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { FilterAccordionSection, Filters } from '@shared/models/filterAccordionSection.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -27,6 +18,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 	@Output() searchReset: EventEmitter<any> = new EventEmitter();
 	@Input() filters: Filters | null = null;
 	@Input() formGroup: FormGroup = new FormGroup({});
+	@Input() loadDefaultValues = false;
 	filterSections: FilterAccordionSection[] = [];
 	searchTerm = '';
 	webSiteSettings: WebsiteSettings | null = null;
@@ -36,7 +28,6 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 		private websiteSettingsService: WebsiteSettingsService,
 		private talentAcquisitionFilterService: TalentAcquisitionFiltersServiceService,
 		public processFiltersService: ProcessFiltersService,
-		private ref: ChangeDetectorRef,
 		private route: ActivatedRoute,
 	) {}
 
@@ -65,23 +56,38 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 				this.webSiteSettings || undefined,
 			);
 			// give some time for left-side-filter to re-render
-			this.ref.detectChanges();
-            // detect subsections inside the path function
-			Object.keys(this.formGroup.controls).forEach((item: any) => {
-				this.processFiltersService.patchPreviousFilters(
-					this.formGroup.get(item) as FormGroup,
-					preFilters,
-					this.filterSections?.find(section => section.key === item)?.children as FilterAccordionSection[],
-					true,
-				);
-			});
+            this.processFiltersService.patchPreviousFilters(
+                this.formGroup,
+                preFilters,
+                this.filterSections,
+                true,
+            );
+            // setTimeout(() => {
+            //     Object.keys(this.formGroup.controls).forEach((item: any) => {
+            //         if (item !== 'query') {
+            //             this.processFiltersService.patchPreviousFilters(
+            //                 this.formGroup.get(item) as FormGroup,
+            //                 preFilters,
+            //                 this.filterSections?.find(section => section.key === item)
+            //                     ?.children as FilterAccordionSection[],
+            //                 true,
+            //             );
+            //         }
+            //     });
+            // }, 0);
+
 		}
 	}
 
 	setupDefaultFiltersData(): void {
-		this.talentAcquisitionFilterService.getDefaultFilters().subscribe((value: FilterAccordionSection[]) => {
-			this.filterSections = value;
-		});
+        if (this.loadDefaultValues) {
+            this.talentAcquisitionFilterService.getDefaultFilters().subscribe((value: FilterAccordionSection[]) => {
+                this.filterSections = value;
+            });
+        } else {
+            this.filterSections = this.talentAcquisitionFilterService.getFilterFacets({}, undefined);
+        }
+
 	}
 
 	filterChanged(data: { section: FilterAccordionSection; formGroupValue: any }): void {
@@ -196,7 +202,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 				name: 'expected_salary_to',
 				control: formGroupValue?.professionalInformation?.expectedMonthlySalary?.to,
 				single: true,
-				limit: formGroupValue?.professionalInformation.expectedMonthlySalary?.toEqualsMax,
+				limit: formGroupValue?.professionalInformation?.expectedMonthlySalary?.toEqualsMax,
 			},
 			{
 				name: 'company_name',
@@ -217,7 +223,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 				name: 'age_to',
 				control: formGroupValue?.demographicallyInformation?.ageRange?.to,
 				single: true,
-				limit: formGroupValue?.demographicallyInformation.ageRange.toEqualsMax,
+				limit: formGroupValue?.demographicallyInformation?.ageRange?.toEqualsMax,
 			},
 			{
 				name: 'name',
@@ -269,12 +275,14 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 			this.filter.emit({
 				filterSchema: this.filterSchema,
 				isOnLoad,
+                formValue: this.formGroup.value
 			});
 		} else if (!isOnLoad) {
-            this.filter.emit({
+			this.filter.emit({
 				filterSchema: this.filterSchema,
 				isOnLoad,
+                formValue: this.formGroup.value
 			});
-        }
+		}
 	}
 }

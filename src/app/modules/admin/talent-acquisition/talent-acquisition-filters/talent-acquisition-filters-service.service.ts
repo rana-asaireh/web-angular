@@ -159,7 +159,7 @@ export class TalentAcquisitionFiltersServiceService {
 								label:
 									this.translate.instant('talent_acquisition.currently_monthly_salary') +
 									' (' +
-									(websiteSettings as WebsiteSettings).default_currency +
+									(websiteSettings as WebsiteSettings)?.default_currency +
 									')',
 							},
 							{
@@ -171,7 +171,7 @@ export class TalentAcquisitionFiltersServiceService {
 								label:
 									this.translate.instant('talent_acquisition.expected_monthly_salary') +
 									' (' +
-									(websiteSettings as WebsiteSettings).default_currency +
+									(websiteSettings as WebsiteSettings)?.default_currency +
 									')',
 							},
 							{
@@ -438,7 +438,7 @@ export class TalentAcquisitionFiltersServiceService {
 						label:
 							this.translate.instant('talent_acquisition.currently_monthly_salary') +
 							' (' +
-							(webSiteSettings as WebsiteSettings).default_currency +
+							(webSiteSettings as WebsiteSettings)?.default_currency +
 							')',
 					},
 					{
@@ -450,7 +450,7 @@ export class TalentAcquisitionFiltersServiceService {
 						label:
 							this.translate.instant('talent_acquisition.expected_monthly_salary') +
 							' (' +
-							(webSiteSettings as WebsiteSettings).default_currency +
+							(webSiteSettings as WebsiteSettings)?.default_currency +
 							')',
 					},
 					{

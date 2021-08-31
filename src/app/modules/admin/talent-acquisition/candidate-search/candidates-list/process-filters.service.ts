@@ -13,7 +13,7 @@ export class ProcessFiltersService {
 
 	process(schema: FilterValueSchema[], onLoad = false): any {
 		let queryParams = {};
-		schema.forEach((item: FilterValueSchema) => {
+		schema?.forEach((item: FilterValueSchema) => {
 			const value = this.setupFilterValue(item.control, item.single, item.limit);
 			if (value) {
 				queryParams[item.name] = value;
@@ -47,7 +47,8 @@ export class ProcessFiltersService {
 			...queryParams,
 		};
 
-        // manipulate url query paramters
+		// manipulate url query paramters
+		console.log(queryParams);
 		this.router.navigate([], {
 			relativeTo: this.route,
 			queryParams,
@@ -134,41 +135,36 @@ export class ProcessFiltersService {
 				return;
 			}
 			// filter initial url paramters in case of all jobs
-			Object.entries(this.route.snapshot.queryParams).forEach(([key, value]) => {
-				if (
-					filterSections?.find(section => {
-						return (section.type === 'accordion' || section.type === 'subSection') && key === section.key;
-					})
-				) {
-					formGroup.get(key)?.get(value)?.patchValue(true);
-				} else if (key === 'term') {
-					formGroup.get('query')?.patchValue(value);
-				} else if (
-					filterSections?.find(section => {
-						return section.type === 'input-range' && key.includes(section.key);
-					})
-				) {
-					let fieldValue = formGroup.get(key)?.value;
-					if (key.includes('_from')) {
-						fieldValue = {
-							...fieldValue,
-							from: value,
-						};
-					} else if (key.includes('_to')) {
-						fieldValue = {
-							...fieldValue,
-							to: value,
-						};
+			Object.keys(formGroup.controls).forEach((key: string) => {
+				const section = filterSections.find((filterSection: FilterAccordionSection) => filterSection.key === key);
+				if (section) {
+					if (this.route.snapshot.queryParams[section.key]) {
+						if (section.type === 'accordion' || section.type === 'subSection') {
+							formGroup.get(key)?.get(this.route.snapshot.queryParams[section.key])?.patchValue(true);
+						} else {
+							formGroup.get(key)?.patchValue(this.route.snapshot.queryParams[section.key]);
+						}
+					} else {
+						if (section.type === 'accordion' && Object.keys(this.route.snapshot.queryParams).find((param: string) => param.includes(section.key))) {
+
+                        }
 					}
-					formGroup.get(key.substring(0, key.lastIndexOf('_')))?.patchValue(fieldValue);
-				} else {
-					formGroup.get(key)?.patchValue(value);
+					if (section.type === 'custom') {
+						this.patchPreviousFilters(
+							formGroup.get(key) as FormGroup,
+							filters,
+							filterSections?.find((filterSection: FilterAccordionSection) => filterSection.key === key)
+								?.children as FilterAccordionSection[],
+							true,
+						);
+					}
 				}
 			});
+			formGroup.get('query')?.patchValue(this.route.snapshot.queryParams?.term || '');
 		}, 0);
 	}
 
-    resetUrlFilters(schema: FilterValueSchema[]): void {
-        this.setupURLFilters({}, schema);
-    }
+	resetUrlFilters(schema: FilterValueSchema[]): void {
+		this.setupURLFilters({}, schema);
+	}
 }

@@ -68,15 +68,15 @@ export class StagesComponent implements OnInit {
 	ngOnInit(): void {
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			this.jobId = params.get('jobId') as string;
-			this.getJobDetails(this.jobId);
+			this.getJobDetails(this.jobId, true);
 		});
 		this.getWebsiteSettings();
 	}
 
-	getJobDetails(jobId: string): void {
+	getJobDetails(jobId: string, isOnLoad = false): void {
 		this.talentAcquisitionService.getJobPostById(jobId).subscribe(data => {
 			this.jobDetails = data;
-			this.setupStagesList(data.stages_clone);
+			this.setupStagesList(data.stages_clone, isOnLoad);
 			this.loadJobRecruiters(data.basic_details.recruiters);
 		});
 	}
@@ -102,7 +102,7 @@ export class StagesComponent implements OnInit {
 		});
 	}
 
-	setupStagesList(stages: any): void {
+	setupStagesList(stages: any, isOnLoad = false): void {
 		let totalCount = 0;
 		// always add new static stage at the beginning applications
 		stages?.forEach((stage: any) => {
@@ -121,7 +121,8 @@ export class StagesComponent implements OnInit {
 			// this means this is the hiring manager of the job so show only the shared stage
 			this.goToSharedStage();
 		} else {
-			this.getApplicantsList(this.jobId);
+            const urlParams = this.processFilterService.process([], isOnLoad);
+			this.getApplicantsList(this.jobId, undefined, undefined, urlParams);
 		}
 	}
 
@@ -186,7 +187,7 @@ export class StagesComponent implements OnInit {
 			};
 		}
 
-		this.talentAcquisitionService.getApplicantsList({ ...this.searchQuery }).subscribe((data: any) => {
+        this.talentAcquisitionService.getApplicantsList({ ...this.searchQuery }).subscribe((data: any) => {
 			const response = this.processFilterService.parseResponse({ data, page });
 			this.filters = response.filters;
 			this.applicantsList = response.responseData;
@@ -268,6 +269,8 @@ export class StagesComponent implements OnInit {
 	}
 
 	filter(formGroupValue: any): void {
+        if (formGroupValue.isOnLoad) { return;}
+        formGroupValue = formGroupValue.formValue;
 		const filterSchema = [
 			{
 				name: 'country',
@@ -334,7 +337,7 @@ export class StagesComponent implements OnInit {
 				name: 'years_of_experience_to',
 				control: formGroupValue.professionalInformation?.yearsOfExperience?.to,
 				single: true,
-				limit: formGroupValue.professionalInformation.yearsOfExperience?.toEqualsMax,
+				limit: formGroupValue.professionalInformation?.yearsOfExperience?.toEqualsMax,
 			},
 			{
 				name: 'salary_from',
@@ -345,7 +348,7 @@ export class StagesComponent implements OnInit {
 				name: 'salary_to',
 				control: formGroupValue.professionalInformation?.currentlyMonthlySalary?.to,
 				single: true,
-				limit: formGroupValue.professionalInformation.currentlyMonthlySalary?.toEqualsMax,
+				limit: formGroupValue.professionalInformation?.currentlyMonthlySalary?.toEqualsMax,
 			},
 			{
 				name: 'expected_salary_from',
@@ -356,7 +359,7 @@ export class StagesComponent implements OnInit {
 				name: 'expected_salary_to',
 				control: formGroupValue.professionalInformation?.expectedMonthlySalary?.to,
 				single: true,
-				limit: formGroupValue.professionalInformation.expectedMonthlySalary?.toEqualsMax,
+				limit: formGroupValue.professionalInformation?.expectedMonthlySalary?.toEqualsMax,
 			},
 			{
 				name: 'company_name',
