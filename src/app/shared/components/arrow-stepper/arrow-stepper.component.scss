@@ -62,3 +62,19 @@
 		text-overflow: ellipsis;
 	}
 }
+
+:host-context([dir='rtl']) {
+	.stepper {
+		.stepper-item {
+			// rotate the chevron
+			transform: rotateY(180deg);
+			.inner-text {
+				// re-rotate the inner text only
+				transform: rotateY(180deg);
+			}
+			&:first-child {
+				margin-left: -10px;
+			}
+		}
+	}
+}

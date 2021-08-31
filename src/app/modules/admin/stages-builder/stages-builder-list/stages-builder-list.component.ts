@@ -21,10 +21,10 @@ export class StagesBuilderListComponent implements OnInit {
 	canCreate = false;
 	canUpdate = false;
 	canDelete = false;
-	selectedFilter = 'Active';
+	selectedFilter = 'settings.admin.status.active';
 	searchQuery: any = {
 		name: '',
-		status: 'Active',
+		status: 'settings.admin.status.active',
 	};
 
 	pagination: Pagination = getPaginationInitials();
