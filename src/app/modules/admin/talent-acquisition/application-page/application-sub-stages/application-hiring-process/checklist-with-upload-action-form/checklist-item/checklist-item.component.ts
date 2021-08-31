@@ -65,7 +65,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	prepareForm(): void {
 		this.lastAction = this.getLastItem(this.itemValue?.actions || []) as ChecklistAction;
-		this.enabledChecklistItem = this.isEnabledChecklistItem();
 		this.inchargeSortedByPriority = this.getInchargeSortedByPriority(this.item.incharge);
 		const inputsArray: InputBase[] = [];
 		if (this.item) {
@@ -76,6 +75,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				}
 				this.formGroup = this.inputsGeneratorService.generateFormGroup(inputsArray);
 			}
+			this.enabledChecklistItem = this.isEnabledChecklistItem();
 			if (!this.item.input_definition?.type) {
 				if (this.enabledChecklistItem) {
 					this.formGroup.get(this.inputField.key)?.enable();
@@ -85,13 +85,14 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			} else {
 				this.item.input_definition.answer = this.lastAction?.input_definition.answer;
 			}
-		}
-		if (this.itemValue && this.formGroup && !this.item?.document && !this.item.input_definition?.type) {
-			Promise.resolve().then(() => {
-				this.formGroup?.patchValue({
-					[this.inputField.key]: this.lastAction?.checked,
+			// special case for checkboxes that was built in the old way
+			if (this.itemValue && this.formGroup && !this.item?.document && !this.item.input_definition?.type) {
+				Promise.resolve().then(() => {
+					this.formGroup?.patchValue({
+						[this.inputField.key]: this.lastAction?.checked,
+					});
 				});
-			});
+			}
 		}
 	}
 
@@ -175,17 +176,20 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		}
 		// if there is an action, that mean one of the incharge uploaded or checked the item
 		if (this.lastAction) {
-			return (
-				// or if the admin rejected the uploaded file
-				this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED ||
-				// or if the same user want to uncheck what he checked or is admin, he can upload whenever and what ever
-				(this.lastAction.created_by._id === this.currentUserObject?._id &&
-					(!this.item.document || this.lastAction.created_by.type === USER_TYPES.ADMIN)) ||
-				// or if the uploader of the file want to upload another one before it get approved
-				(this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED &&
-					this.lastAction.created_by._id === this.currentUserObject?._id &&
-					this.item.document)
-			);
+			// if document upload, check if it not accepted yet, then the user who uploaded the file, can upload another one, if rejected any user can upload new file
+			if (this.item.document) {
+				return (
+					(this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED &&
+						this.lastAction.created_by._id === this.currentUserObject?._id) ||
+					this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED
+				);
+			} else {
+				// here we need to check if item has value, if yes, then the user who set that value can change it only, if there is no value, then any one can set it
+				return (
+					this.lastAction.created_by._id === this.currentUserObject?._id ||
+					!this.lastAction?.input_definition?.answer?.length
+				);
+			}
 		}
 		// return true if the current user role is listed in the "incharge" roles
 		// check if recruiter

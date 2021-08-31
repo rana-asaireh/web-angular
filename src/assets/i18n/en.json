@@ -174,6 +174,9 @@
 			"dropdown_values": "Dropdown Values",
 			"job_seeker": "Job Seeker",
 			"job_post": "Job Post",
+			"hiring_sources": "Hiring Sources",
+			"hiring_types": " Hiring Types",
+			"visa_management": "Visa Management",
 			"locations": "Locations",
 			"locations.add_new_location": "Add New Location",
 			"locations.edit_location": "Edit Location",
@@ -1562,7 +1565,7 @@
 		"application_ranked_successfully": "Application ranked successfully",
 		"applied": "Applied",
 		"questionnaire": "Questionnaire",
-		"save_item": "Save Item"
+		"handled_by": "Handled by {{handledBy}}"
 	},
 	"candidate_search": {
 		"all_candidates": "All candidates",
@@ -1693,7 +1696,7 @@
 		"offer": "Offer",
 		"we_are_looking_for_talent_like_you": "We are looking for talent like you.",
 		"cool_inc_searches_the_world_to_bring_the_very_best_in_luxury_lifestyle_experiences_direct_to_the_kingdom_of_saudi_arabia": "cool Inc searches the world to bring the very best in luxury lifestyle experiences direct to the Kingdom of Saudi Arabia.",
-		"every_cool_inc_experience_will_be_a_first_in_and_for_saudi_arabia": "every cool inc experience will be a first in and for saudi arabia - creating a more vibrant lifestyle for residents and visitors, building exciting careers for those with ambition, and sparking investment opportunities for individuals, businesses and brands.",
+		"every_cool_inc_experience_will_be_a_first_in_and_for_saudi_arabia": "Every Cool Inc experience will be a first in and for Saudi Arabia - creating a more vibrant lifestyle for residents and visitors, building exciting careers for those with ambition, and sparking investment opportunities for individuals, businesses and brands.",
 		"why_join_us": "Why join us",
 		"a_bright_future": "A bright future",
 		"with_us_you_ll_work_with_some_of_the_world_s_leading_brands_and_gain_insight_into_what_it_takes_to_create_and_deliver_exceptional_experiences_in_hospitality_dining_wellness_and_recreation": "With us, you’ll work with some of the world’s leading brands and gain insight into what it takes to create and deliver exceptional experiences in hospitality, dining, wellness and recreation.",
