@@ -500,7 +500,8 @@
 			"salary_scale": "Salary Scale",
 			"salary_scale_structure": "Salary Scale Structure",
 			"internal_benchmarking": "Internal Benchmarking",
-			"salary_Range": "Salary Range"
+			"salary_Range": "Salary Range",
+            "immediately": "Present"
 		},
 		"email_templates": {
 			"email_templates": "Email Templates",

@@ -446,7 +446,11 @@ export class OfferDetailsFormComponent implements OnInit {
 				.split('${Candidate_Phone_Number}')
 				.join(this.application.jobseeker.mobile_number)
 				.split('${Joining_Date}')
-				.join(yearMonthDay(generateDateObject(this.application.job_post?.extra_details?.joining_date)))
+				.join(
+					this.application.job_post?.extra_details?.immediately
+						? this.translateService.instant('settings.offer_settings.immediately')
+						: yearMonthDay(generateDateObject(this.application.job_post?.extra_details?.joining_date)),
+				)
 				.split('${The_City_Of_Work}')
 				.join(this.application.job_post?.extra_details?.job_city?.job_post)
 				.split('${Candidate_Email}')
