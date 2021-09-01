@@ -389,7 +389,19 @@
 			"locations_update": "Locations - Update",
 			"jobTemplates_download": "Job Templates - Download",
 			"jobTemplates_delete": "Job Templates - Delete",
-			"locations_delete": "Locations - Delete"
+			"locations_delete": "Locations - Delete",
+			"hiringSources_create": "Hiring Sources - Create",
+			"hiringSources_update": "Hiring Sources - Update",
+			"hiringSources_delete": "Hiring Sources - Delete",
+			"hiringTypes_create": "Hiring Types - Create",
+			"hiringTypes_update": "Hiring Types - Update",
+			"hiringTypes_delete": "Hiring Types - Delete",
+			"visaManagement_create": "Visa Management - Create",
+			"visaManagement_update": "Visa Management - Update",
+			"visaManagement_delete": "Visa Management - Delete",
+			"Hiring Manager": "Hiring Manager",
+			"Recruiter": "Recruiter",
+			"Interviewer": "Interviewer"
 		},
 		"evaluation_form": {
 			"select_category": "Select Category",

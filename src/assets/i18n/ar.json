@@ -364,7 +364,19 @@
 			"locations_update": "المواقع - تحديث",
 			"jobTemplates_download": "نماذج الوظائف - تنزيل",
 			"jobTemplates_delete": "نماذج الوظائف - حذف",
-			"locations_delete": "المواقع - حذف"
+			"locations_delete": "المواقع - حذف",
+			"hiringSources_create": "مصادر التوظيف - إنشاء",
+			"hiringSources_update": "مصادر التوظيف - تحديث",
+			"hiringSources_delete": "مصادر التوظيف - حذف",
+			"hiringTypes_create": "أنواع التوظيف - إنشاء",
+			"hiringTypes_update": "أنواع التوظيف - تحديث",
+			"hiringTypes_delete": "أنواع التوظيف - حذف",
+			"visaManagement_create": "إدارة التأشيرات - إنشاء",
+			"visaManagement_update": "إدارة التأشيرات - تحديث",
+			"visaManagement_delete": "إدارة التأشيرات - حذف",
+			"Hiring Manager": "مدير التوظيف",
+			"Recruiter": "الموظِف",
+			"Interviewer": "المقابِل"
 		},
 		"evaluation_form": {
 			"select_category": "اختر الفئة",
