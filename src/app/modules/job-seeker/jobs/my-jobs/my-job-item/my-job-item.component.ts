@@ -25,16 +25,14 @@ export class MyJobItemComponent implements OnInit {
 	}
 
 	getActiveStageIndex(): number {
-		return (
-			this.jobItem.job_post?.stages_clone?.findIndex((stage: Stage) => {
-				return this.currentStage?._id === stage._id;
-			}) || -1
-		);
+		return this.jobItem.job_post?.stages_clone?.findIndex((stage: Stage) => {
+			return this.currentStage?._id === stage._id;
+		});
 	}
 
 	isStage(actionName: string): boolean {
-		if (this.jobItem.current_stage.stage.actions) {
-			return !!this.jobItem.current_stage.stage.actions.find(actionItem => {
+		if (this.currentStage?.actions) {
+			return !!this.currentStage?.actions.find(actionItem => {
 				return actionItem.name === actionName;
 			});
 		}
