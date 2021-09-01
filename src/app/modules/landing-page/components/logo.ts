@@ -6,7 +6,8 @@ import { ThemeService } from '../../admin/settings/theme/theme.service';
 export class Logo {
 	constructor(private themeService: ThemeService) {}
 
-	generateTemplate(): Promise<any> {
+	generateTemplate(options: any): Promise<any> {
+		console.log(options);
 		let logoFullPath = '';
 		this.themeService.themeObservable$.subscribe(theme => {
 			if (theme && theme.logo) {
@@ -23,6 +24,7 @@ export class Logo {
                   min-width: 100px;
                  }
                 </style>
+
                     <img src="${logoFullPath}" alt="logo" class="logo-img"/>
             `);
 		});

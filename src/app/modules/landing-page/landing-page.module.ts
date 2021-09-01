@@ -6,12 +6,13 @@ import { LandingPageWrapperComponent } from './landing-page-wrapper/landing-page
 import { JobPostSmallCardComponent } from './landing-page-wrapper/job-post-small-card/job-post-small-card.component';
 import { JobsList } from './components/jobs-list';
 import { UserCardMenu } from './components/user-card-menu';
-import { NgbCarouselModule } from '@ng-bootstrap/ng-bootstrap';
 import { Logo } from './components/logo';
+import { Carousel } from './components/carousel';
+import { LanguageSelector } from './components/language-selector';
 
 @NgModule({
 	declarations: [LandingPageWrapperComponent, JobPostSmallCardComponent],
-	imports: [CommonModule, LandingPageRoutingModule, SharedModule, SharedModule, NgbCarouselModule],
-	providers: [JobsList, UserCardMenu, Logo],
+	imports: [CommonModule, LandingPageRoutingModule, SharedModule],
+	providers: [JobsList, UserCardMenu, Logo, Carousel, LanguageSelector],
 })
 export class LandingPageModule {}

@@ -7,6 +7,10 @@ import { Logo } from '../components/logo';
 import { UserCardMenu } from '../components/user-card-menu';
 import { camelCase } from '@shared/utilities/string';
 import { LandingComponents } from '@shared/models/landing-components';
+import { Carousel } from '../components/carousel';
+import { Router } from '@angular/router';
+import { LanguageSelector } from '../components/language-selector';
+import { LANGUAGE } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-landing-page-wrapper',
@@ -18,23 +22,38 @@ import { LandingComponents } from '@shared/models/landing-components';
 	],
 })
 export class LandingPageWrapperComponent implements OnInit {
-	samsung = false;
-	coolinc = false;
 	xmlDoc: Document | null = null;
-	constructor(
-		public currentUserService: CurrentUserService,
-		private landingService: LandingService,
-		public translate: TranslateService,
-		public jobsList: JobsList,
-		public userCardMenu: UserCardMenu,
-		public logo: Logo,
-	) {}
-
 	componentsList: LandingComponents[] = [
 		{ name: 'logo', ref: Logo },
 		{ name: 'user-card-menu', ref: UserCardMenu },
 		{ name: 'jobs-list', ref: JobsList },
+		{ name: 'carousel', ref: Carousel },
+		{ name: 'language-selector', ref: LanguageSelector },
 	];
+
+	methodsList = {
+		logout: () => {
+			this.currentUserService.removeUserData();
+			this.router.navigateByUrl('/auth');
+			window.location.reload();
+		},
+		switchLanguage: () => {
+			this.currentUserService.switchLanguage(
+				this.currentUserService.getCurrentLanguage() === LANGUAGE.EN ? LANGUAGE.AR : LANGUAGE.EN,
+			);
+		},
+	};
+	constructor(
+		public currentUserService: CurrentUserService,
+		private landingService: LandingService,
+		private router: Router,
+		public translate: TranslateService,
+		public jobsList: JobsList,
+		public userCardMenu: UserCardMenu,
+		public carousel: Carousel,
+		public logo: Logo,
+		public languageSelector: LanguageSelector,
+	) {}
 
 	ngOnInit(): void {
 		setTimeout(() => {
@@ -62,6 +81,7 @@ export class LandingPageWrapperComponent implements OnInit {
 		}
 
 		this.componentsList.forEach((component: LandingComponents) => {
+			// console.log(component)
 			const componentTag = this.xmlDoc?.getElementsByTagName(component.name);
 			if (componentTag?.length) {
 				containsComponents = true;
@@ -86,7 +106,7 @@ export class LandingPageWrapperComponent implements OnInit {
 					inputs[item[1].name] = item[1].value;
 				});
 			}
-
+			// console.log(options)
 			this.generateComponent({
 				componentName: options.componentName,
 				componentsInputs: inputs,
@@ -109,21 +129,8 @@ export class LandingPageWrapperComponent implements OnInit {
 
 		if (landingWrapper) {
 			landingWrapper.innerHTML = this.xmlDoc?.documentElement.outerHTML as string;
+			this.attachClickEvents();
 		}
-
-		// console.log(document.querySelectorAll('.translate'))
-
-		// document.getElementById('list-container')?.addEventListener('mouseover', () => {
-		// 	this.isMenuActive = true;
-		// 	document.getElementById('test').classList.remove('d-none');
-		// 	document.getElementById('test').classList.add('d-flex');
-		// 	// console.log(document.getElementById('test')?.style.display);
-		// });
-		// document.getElementById('list-container')?.addEventListener('mouseout', () => {
-		// 	document.getElementById('test').classList.remove('d-flex');
-		// 	document.getElementById('test').classList.add('d-none');
-		// 	// console.log(document.getElementById('test'));
-		// });
 
 		this.translatePage();
 	}
@@ -134,6 +141,13 @@ export class LandingPageWrapperComponent implements OnInit {
 			if (item.innerText.trim()) {
 				item.innerHTML = this.translate.instant(item.innerText.trim().toLowerCase());
 			}
+		});
+	}
+
+	attachClickEvents(): void {
+		Array.from(document.querySelectorAll('[data-click]')).forEach((link: any) => {
+			console.log(link?.dataset?.click);
+			link.addEventListener('click', this.methodsList[link?.dataset?.click]);
 		});
 	}
 }
