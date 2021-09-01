@@ -143,7 +143,7 @@ export class FiltersSchemaService {
 	getFilterFacets(filters: any, schema: any[]): any {
 		let newFilters: any[] = [];
 		newFilters = schema.map((item: any) => {
-			if (item.type === 'accordion' && filters[item.key]) {
+			if ((item.type === 'accordion' || item.type === 'subSection') && filters[item.key]) {
 				// if had scope for item, then keep only values within this scope
 				if (item?.scope?.length && filters[item.key]?.length) {
 					filters[item.key] = filters[item.key].filter(
@@ -152,7 +152,7 @@ export class FiltersSchemaService {
 					);
 				}
 				return {
-					type: 'accordion',
+					type: item.type,
 					key: item.key,
 					title: item.title,
 					dropDownChildren: true,
@@ -175,6 +175,17 @@ export class FiltersSchemaService {
 					step: 1,
 					children: [],
 				};
+			} else if (item.type === 'custom') {
+				const children = this.getFilterFacets(
+					filters,
+					schema?.find((filterSection: FilterAccordionSection) => filterSection.key === item.key)
+						?.children as FilterAccordionSection[],
+				);
+				item = {
+					...item,
+					children
+				};
+				return item;
 			} else {
 				return item;
 			}
