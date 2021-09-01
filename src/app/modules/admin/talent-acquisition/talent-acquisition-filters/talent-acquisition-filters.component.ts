@@ -62,20 +62,6 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
                 this.filterSections,
                 true,
             );
-            // setTimeout(() => {
-            //     Object.keys(this.formGroup.controls).forEach((item: any) => {
-            //         if (item !== 'query') {
-            //             this.processFiltersService.patchPreviousFilters(
-            //                 this.formGroup.get(item) as FormGroup,
-            //                 preFilters,
-            //                 this.filterSections?.find(section => section.key === item)
-            //                     ?.children as FilterAccordionSection[],
-            //                 true,
-            //             );
-            //         }
-            //     });
-            // }, 0);
-
 		}
 	}
 
