@@ -16,6 +16,7 @@ export interface WebsiteSettings {
 	default_currency: string;
 	default_values?: WebsiteSettingsDefaultValues;
 	show_national_id?: boolean;
+	script?: string;
 }
 
 export interface WebsiteSettingsDefaultValues {

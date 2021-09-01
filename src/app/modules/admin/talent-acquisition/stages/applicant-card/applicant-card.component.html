@@ -1,13 +1,17 @@
 <div class="row no-gutters mb-2 bg-white primary-radius light-shadow">
 	<div class="page-head px-3 py-2">
 		<!--TODO:: will be shown after demo-->
-		<div></div>
 		<hyr-form-input
 			class="d-none"
 			[input]="selectApplicant"
 			[form]="formGroup"
 			(checkboxUpdated)="applicantToggled.emit(applicantData)"
 		></hyr-form-input>
+		<div class="d-flex fs-14">
+			<span class="mr-1 text-headings">{{ 'talent_acquisition.rank' | translate }}:</span>
+			<span class="text-primary font-weight-bold" *ngIf="applicantData.rank">{{ applicantData.rank }}</span>
+			<span class="text-primary font-weight-bold" *ngIf="!applicantData.rank">-</span>
+		</div>
 		<div class="d-flex flex-row align-items-center">
 			<hyr-applicant-actions-list
 				[actions]="actions"
@@ -15,6 +19,7 @@
 				[jobDetails]="jobDetails"
 				(tagsAdded)="concatenateTags($event)"
 				(applicationRated)="reloadApplication.emit()"
+				(applicationRanked)="reloadApplication.emit()"
 			></hyr-applicant-actions-list>
 			<span class="text-primary fs-13 pl-3">{{ applicantData.current_stage?.stage?.name }}</span>
 		</div>

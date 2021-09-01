@@ -21,8 +21,8 @@
 			>
 			</hyr-job-list-item>
 		</div>
-		<div class="no-results-msg" *ngIf="!jobPosts?.docs?.length">
-			<span class="material-icons fs-40"> plagiarism </span>
+		<div class="no-results-msg bg-white" *ngIf="!jobPosts?.docs?.length">
+			<span class="material-icons fs-40 opacity-1"> plagiarism </span>
 			{{ 'others.no_results' | translate }}
 		</div>
 		<hyr-pagination

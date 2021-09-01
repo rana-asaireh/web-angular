@@ -3,6 +3,7 @@ import { FormGroup } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
+import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { DROPDOWN_VALUES_SECTION_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
@@ -99,6 +100,14 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	});
+	scriptsTextArea = new TextArea({
+		key: 'script',
+		label: '',
+		config: {
+			hideTopLabel: true,
+			rows: 7,
+		},
+	});
 
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
@@ -124,6 +133,7 @@ export class SettingsFormComponent implements OnInit {
 			this.jobPostNationality,
 			this.jobPostSector,
 			this.addNationalId,
+			this.scriptsTextArea,
 		]);
 
 		combineLatest([
@@ -155,6 +165,7 @@ export class SettingsFormComponent implements OnInit {
 				};
 			}
 			formValue.show_national_id = websiteSettings.show_national_id;
+			formValue.script = websiteSettings.script;
 			this.formGroup.patchValue(formValue);
 			this.setupFormInputsOptions(websiteSettings);
 		});
@@ -223,8 +234,11 @@ export class SettingsFormComponent implements OnInit {
 					}),
 				},
 				show_national_id: this.formGroup.value.show_national_id || false,
+				...(this.formGroup.value.script && {
+					script: this.formGroup.value.script,
+				}),
 			};
-			this.technicalSettingsService.setDefaultValues(body).subscribe(() => {
+			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				this.toastService.show(this.translateService.instant('technical_settings.submitted_successfully'), {
 					classname: 'bg-success text-light',
 					delay: TOAST_DEFAULT_DELAY,
