@@ -21,7 +21,7 @@ export class OrgListComponent implements OnInit {
 	pagination: Pagination = getPaginationInitials();
 	searchFilter: any = {
 		query: '',
-		filter: 'settings.admin.status.active',
+		filter: 'active',
 	};
 	alertMessage = '';
 	alertType = ALERT_TYPES.SUCCESS;

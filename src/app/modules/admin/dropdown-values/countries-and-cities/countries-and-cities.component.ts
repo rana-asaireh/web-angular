@@ -39,8 +39,8 @@ export class CountriesAndCitiesComponent implements OnInit {
 		status: 'Active',
 	};
 	type = DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER;
-	countriesSelectedFilter = 'settings.admin.status.active';
-	citiesSelectedFilter = 'settings.admin.status.active';
+	countriesSelectedFilter = 'active';
+	citiesSelectedFilter = 'active';
 	canCreateCountry = false;
 	canUpdateCountry = false;
 	canDeleteCountry = false;

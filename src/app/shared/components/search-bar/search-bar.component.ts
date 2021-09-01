@@ -82,14 +82,11 @@ export class SearchBarComponent implements OnInit {
 		});
 		this.filterInput.options =
 			this.filterOptions && this.filterOptions.length ? this.filterOptions : SEARCH_BAR_FILTER_OPTIONS;
-		setTimeout(() => this.form.controls.filter.setValue(this.translateService.instant(this.filter)));
-		this.translateService.onLangChange.subscribe(() => {
-			this.form.controls.filter.setValue(this.translateService.instant(this.filter));
-		});
+		setTimeout(() => this.form.controls.filter.setValue(this.filter));
 	}
 	ngOnChange(changes: SimpleChanges): void {
 		if (changes.filter?.currentValue) {
-			this.form.controls.filter?.setValue(this.translateService.instant(this.filter));
+			this.form.controls.filter?.setValue(this.filter);
 		}
 	}
 	onSubmit(): void {
