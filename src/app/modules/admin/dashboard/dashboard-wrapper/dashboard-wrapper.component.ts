@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { DashboardService } from '../service/dashboard.service';
 import { DashboardDataModel } from '@shared/models/dashboard-data.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { DecimalPipe } from '@angular/common';
 
 @Component({
 	selector: 'hyr-dashboard-wrapper',
@@ -33,6 +34,8 @@ export class DashboardWrapperComponent implements OnInit {
 	];
 	jobApplications: any;
 	defaultCurrency = '';
+	daysToHire = '';
+	decimalPipe = new DecimalPipe('en-Us');
 
 	constructor(private dashboardService: DashboardService, private websiteSettingsService: WebsiteSettingsService) {}
 
@@ -51,6 +54,9 @@ export class DashboardWrapperComponent implements OnInit {
 	getAdvancedFiltersData($event: any = ''): void {
 		this.dashboardService.getAdvancedFiltersData($event).subscribe((data: any) => {
 			this.analytics = data;
+			this.daysToHire = !isNaN(Number(this.analytics.days_to_hire))
+				? this.decimalPipe.transform(this.analytics.days_to_hire, '1.2-2') || ''
+				: this.analytics.days_to_hire;
 			this.processAnalytics();
 		});
 	}
