@@ -73,7 +73,9 @@
 		"signup": "Sign Up",
 		"already_have_account": "already have account?",
 		"cancel": "cancel",
-		"created_successfully": "your account has been created successfully, please check your email for the confirmation link"
+		"created_successfully": "your account has been created successfully, please check your email for the confirmation link",
+		"national_id": "National ID",
+		"national_id_placeholder": "Enter National ID"
 	},
 	"login": {
 		"email": "Email",
@@ -87,7 +89,12 @@
 		"dont_have_account": "Don't have an account?",
 		"sign_up": "Sign up",
 		"confirmation_success": "your account has been confirmed successfully",
-		"login": "login"
+		"login": "login",
+		"recaptcha_branding": "This site is protected by reCAPTCHA and the Google",
+		"privacy_policy": "Privacy Policy",
+		"and": "and",
+		"terms_of_service": "Terms of Service",
+		"apply": "apply"
 	},
 	"settings": {
 		"admin": {
@@ -118,15 +125,21 @@
 			"forms.create": "Create",
 			"forms.edit": "Update",
 			"users.create.user_created_success": "User created successfully",
-			"users.create.user_updated_success": "User updated successfully"
+			"users.create.user_updated_success": "User updated successfully",
+			"users": "Users"
 		},
 		"dropdown_values": {
-			"sector": "Sector",
+			"sectors": "Sectors",
 			"functional_area": "Functional Area",
+			"functional_areas": "Functional Areas",
 			"country_and_city": "Country and City",
+			"countries_cities": "Countries & Cities",
+			"countries": "Countries",
+			"cities": "Cities",
 			"city": "City",
 			"education_level": "Education Levels",
 			"university": "University",
+			"universities": "Universities",
 			"country": "Country",
 			"study_major": "Study Majors",
 			"experience_level": "Experience Level",
@@ -135,9 +148,9 @@
 			"gender": "Gender",
 			"visa_status": "Visa Status",
 			"marital_status": "Marital Status",
-			"skill": "Skill",
-			"language": "Language",
-			"benefit": "Benefit",
+			"skills": "Skills",
+			"languages": "Languages",
+			"benefits": "Benefits",
 			"create_new": "Create New",
 			"icon": "Icon",
 			"name": "Name",
@@ -157,7 +170,22 @@
 			"job_types": "Job Types",
 			"add": "Add",
 			"universities_cities_linked_with_country_deleted": "Universities and cities linked with this country will be deleted automatically",
-			"cities_linked_with_country_deleted": "Cities linked with this country will be deleted automatically"
+			"cities_linked_with_country_deleted": "Cities linked with this country will be deleted automatically",
+			"dropdown_values": "Dropdown Values",
+			"job_seeker": "Job Seeker",
+			"job_post": "Job Post",
+			"locations": "Locations",
+			"locations.add_new_location": "Add New Location",
+			"locations.edit_location": "Edit Location",
+			"locations.name": "Name",
+			"locations.address": "Address",
+			"locations.created_successfully": "Location created successfully",
+			"locations.updated_successfully": "Location updated successfully",
+			"locations.deleted_successfully": "Location deleted successfully",
+			"locations.restored_successfully": "Location restored successfully",
+			"locations.delete_confirmation": "Are you sure you want to delete this location?",
+			"locations.restore_confirmation": "Are you sure you want to restore this location?",
+			"locations.show_on_map": "Show On Map"
 		},
 		"upload_not_done": "File upload is not done yet",
 		"roles.list.header_text": "Roles list",
@@ -340,7 +368,8 @@
 			"comments": "Comments",
 			"general_comments": "General Comments",
 			"evaluation_form_preview": "Evaluation Form Preview",
-			"submit": "Submit"
+			"submit": "Submit",
+			"evaluation_forms": "Evaluation Forms"
 		},
 		"org_structure": {
 			"select_type_of_org": "Select Type Of Organization",
@@ -378,7 +407,11 @@
 			"delete_unit_confirmation_header": "Delete unit",
 			"unit.deleted_successfully": "Unit Deleted Successfully",
 			"unit.updated_successfully": "Unit Updated Successfully",
-			"at_least_one_level_required": "At least one level is required"
+			"at_least_one_level_required": "At least one level is required",
+			"no_units_found": "No Units Found",
+			"no_approvers": "No Approvers",
+			"no_hiring_managers": "No Hiring Managers",
+			"organization_settings": "Organization Settings"
 		},
 		"offer_settings": {
 			"salary_range": "Salary Range",
@@ -484,7 +517,11 @@
 			"yearly": "Yearly",
 			"salary_benefits": "Salary Benefits",
 			"show_yearly_benefits": "Show Yearly Benefits",
-			"no_units_found": "No Units Found"
+			"no_units_found": "No Units Found",
+			"salary_scale": "Salary Scale",
+			"salary_scale_structure": "Salary Scale Structure",
+			"internal_benchmarking": "Internal Benchmarking",
+			"salary_Range": "Salary Range"
 		},
 		"email_templates": {
 			"email_templates": "Email Templates",
@@ -536,7 +573,7 @@
 			"normal_stage": "Normal stage",
 			"final_stage": "Final stage",
 			"drag_tip": "Make Order Using Click Hold And Move",
-			"add_new_category": "Add new category",
+			"add_new_category": "Add New Category",
 			"Project location": "Project location",
 			"project_locations": "Project location",
 			"candidate_nationalities": "Candidate nationality",
@@ -573,6 +610,52 @@
 			"exclude_countries_of_residence": "Exclude countries of residence",
 			"country_of_residence": "Country Of Residence"
 		},
+		"job_questions": {
+			"questionnaire": "Questionnaire",
+			"questionnaires": "Questionnaires",
+			"no_job_questions": "No Job Questions",
+			"add_new_job_question": "Add New Job Question",
+			"add_new_job_questionnaire": "Add New Job Questionnaire",
+			"create_new_job_questionnaire": "Create New Job Questionnaire",
+			"update_job_questionnaire": "Update Job Questionnaire",
+			"job_questionnaire_name": "Job Questionnaire Name",
+			"insert_new_question": "Insert New Question",
+			"add_new_question": "Add New Question",
+			"update_question": "Update Question",
+			"questionnaire_added_successfully": "New Questionnaire Added Successfully",
+			"questionnaire_updated_successfully": "Questionnaire Updated Successfully",
+			"questions_form": "Questions Form",
+			"delete_questionnaire_modal_text": "Are you sure you want to delete {{group_name}}?",
+			"question_deleted_successfully": "Question Deleted Successfully",
+			"are_you_sure_want_to_remove_question": "Are you sure you want to remove this question?",
+			"no_questionnaires_found": "No Questionnaires Found",
+			"questionnaire_form": "Questionnaire Form",
+			"please_answer_following_questions_before_apply_job": "Please answer the following questions before apply job"
+		},
+		"form_builder": {
+			"label": "Label",
+			"placeholder": "Placeholder",
+			"input_validation": "Input Validation",
+			"number": "Number",
+			"letter": "Letter",
+			"length": "Length",
+			"is_required": "Is Required",
+			"min_length": "Min Length",
+			"max_length": "Max Length",
+			"validation_message": "Validation Message",
+			"add": "Add",
+			"add_new_input": "Add New Input",
+			"update_input": "Update Input",
+			"input_type": "Input Type",
+			"answers_list": "Answers List",
+			"choices_list": "Choices List",
+			"insert_answer": "Insert Answer",
+			"insert_choice": "Insert Choice",
+			"answer_choice": "Answer Choice",
+			"with_comment": "With Comment",
+			"please_clarify_your_answer": "Please clarify your Answer",
+			"dropdown_values": "Dropdown Values"
+		},
 		"dictionary": {
 			"create_new": "Create New",
 			"export_excel_file": "Export Excel File",
@@ -589,7 +672,8 @@
 			"dictionary_entry_deleted_successfully": "Dictionary entry deleted successfully",
 			"delete_dictionary_confirmation_body": "Are you sure you want to delete this dictionary entry?",
 			"sync_translations": "Sync Translations",
-			"dictionary_synced_successfully": "Dictionary synced successfully"
+			"dictionary_synced_successfully": "Dictionary synced successfully",
+			"dictionary": "Dictionary"
 		},
 		"job_templates": {
 			"job_templates": "Job Templates",
@@ -609,6 +693,9 @@
 		}
 	},
 	"job_seeker": {
+		"insert_languages": "Insert Languages",
+		"cvs": "Upload CV",
+		"education_levels": "Education Levels",
 		"work_experiences": "Work Experience",
 		"company": "Company",
 		"first_name": "First Name",
@@ -721,7 +808,7 @@
 		"facebook_url_placeholder": "https://facebook.com/",
 		"twitter_url_placeholder": "https://twitter.com/",
 		"skype_placeholder": "skype id",
-		"default": "set default",
+		"default_experience": "Show as Current Company in My Profile",
 		"certificates": "Certificates",
 		"education": "Education",
 		"profile_grade": "Grade: {{grade}} out of {{grading_system}}",
@@ -811,10 +898,15 @@
 		"you_have_no_scheduled_interviews_yet": "You have no scheduled interviews yet",
 		"skills_length_invalid": "you must select 3 to 5 skills",
 		"empty_section": "N/A",
-		"suggested_jobs": "Suggested Jobs"
+		"suggested_jobs": "Suggested Jobs",
+		"view_all_jobs": "View All Jobs",
+		"redirect_to_all_jobs_message": "You'll be redirected to the all jobs page, if you leave before saving, your changes will be lost.",
+		"cv_is_required": "CV is required"
 	},
 	"others": {
+		"import": "Import",
 		"submit": "Submit",
+		"back": "Back",
 		"shared.modals.ok": "ok",
 		"shared.modals.cancel": "cancel",
 		"save": "Save",
@@ -823,6 +915,7 @@
 		"ok": "ok",
 		"cancel": "cancel",
 		"add": "add",
+		"create": "Create",
 		"close": "Close",
 		"shared.pagination.first": "first",
 		"shared.pagination.last": "last",
@@ -861,11 +954,16 @@
 		"month": "Month",
 		"reset": "Reset",
 		"deleted": "deleted",
+		"press_enter_to_add": "Press Enter To Add Value",
 		"validation_errors": "Validation Errors",
 		"candidate_search": "Candidate search",
 		"share_on_social_media": "Share on social media",
 		"more_than_max": "More than {{max}}",
-		"search_bar_hint": "use * for autocomplete, ~ for fuzzy search, \"text here\" for exact match, AND for intersection and OR for union"
+		"preivew_file": "Preview file",
+		"search_bar_hint": "use * for autocomplete, ~ for fuzzy search, \"text here\" for exact match, AND for intersection and OR for union",
+		"ar": "العربية",
+		"en": "English",
+		"maps.error_msg": "Failed to load the map. Try to disable some plugins."
 	},
 	"forget_password": {
 		"forget_password": "Forget Password",
@@ -917,6 +1015,8 @@
 	"man_power_plan": {
 		"job_code": "Job code",
 		"job_templates": "Job Templates",
+		"job_question_groups": "Job Questions Groups",
+		"job_questionnaires": "Job Questionnaires",
 		"man_power_plan": "Man Power Plan",
 		"budgeted_vacancies": "Budgeted Vacancies",
 		"published_jobs": "Published Jobs",
@@ -924,6 +1024,7 @@
 		"add_budgeted_vacancies": "Add Budgeted Vacancies",
 		"job_title": "Job Title",
 		"org_structure": "Organization Structure",
+		"units": "Units",
 		"add_budgeted_vacancy": "Add Budgeted Vacancy",
 		"hiring_managers": "Hiring Managers",
 		"approvers": "Approvers",
@@ -1087,7 +1188,22 @@
 		"add_new_job": "Add New Job",
 		"edit_job": "Edit Job",
 		"country_of_residence": "Country Of Residence",
-		"jobs": "Jobs"
+		"jobs": "Jobs",
+		"import_jobs": "Import Bulk Jobs",
+		"import_jobs_modal_title": "Import Job Posts",
+		"download_template": "Download Bulk Jobs Template",
+		"requested_on_import": "Requested on import",
+		"approved_on_import": "Approved on import",
+		"none_on_import": "None",
+		"bulk_import_success": "Job Posts has been imported successfully",
+		"copy_job": "Copy Job Post",
+		"copy_job_button": "Copy and Request Job Post",
+		"new_vacancy": "New vacancy",
+		"replacement": "Replacement",
+		"replacements": "Replacements",
+		"applicants_names": "Applicants names",
+		"copy_job_success": "job post copied and requested successfully",
+		"is_visible_on_job_seeker_side": "Is visible on job seeker side"
 	},
 	"talent_acquisition": {
 		"location": "Location",
@@ -1355,7 +1471,7 @@
 		"has_shared": "has shared",
 		"with_you": "with you",
 		"reject_reason": "Reject Reason",
-		"approve_reason": "Approve Reason",
+		"approve_comment": "Approve Comment",
 		"approve_offer": "Approve Offer",
 		"offer_shared_with_approver": "Offer Shared with approver",
 		"at_stage": "At stage",
@@ -1440,7 +1556,14 @@
 		"average_score": "Average Score",
 		"reason?": "Reason?",
 		"matching_score": "Matching Score",
-		"applied": "Applied"
+		"rank_application": "Rank Application",
+		"rank": "Rank",
+		"the_following_jobseekers_have_the_same_rank": "The following jobseekers have the same rank",
+		"are_you_sure_you_want_to_rank_application_with_same_value": "Are you sure you want to rank this application with the same value?",
+		"application_ranked_successfully": "Application ranked successfully",
+		"applied": "Applied",
+		"questionnaire": "Questionnaire",
+		"save_item": "Save Item"
 	},
 	"candidate_search": {
 		"all_candidates": "All candidates",
@@ -1453,7 +1576,9 @@
 		"select_job": "Select job",
 		"no_video_found": "no video was uploaded for this profile",
 		"candidate_added_to_job_successfully": "Candidate added to job successfully",
-		"candidate_search": "Candidate Search"
+		"candidate_search": "Candidate Search",
+		"job_id": "Job ID",
+		"org_name": "Org. Name"
 	},
 	"agency": {
 		"no_of_jobs_assigned": "No. Of Jobs Assigned",
@@ -1555,6 +1680,53 @@
 		"address_1": "Samsung Engineering Co., Ltd.",
 		"address_2": "Samsung GEC, 26, Sangil-ro 6-gil, Gangdong-gu, Seoul, Korea",
 		"headquarters_text_1": "KOREA",
-		"headquarters_text_2": "Headquarters"
-	}
+		"headquarters_text_2": "Headquarters",
+		"find_jobs": "Find jobs",
+		"arabic": "العربية",
+		"login": "Login",
+		"register": "Register",
+		"view_all_jobs": "View All Jobs",
+		"how_do_we_hire": "How Do We Hire?",
+		"application": "Application",
+		"initial_interview": "Initial Interview",
+		"assesment": "Assessment",
+		"final_interview": "Final Interview",
+		"offer": "Offer",
+		"we_are_looking_for_talent_like_you": "We are looking for talent like you.",
+		"cool_inc_searches_the_world_to_bring_the_very_best_in_luxury_lifestyle_experiences_direct_to_the_kingdom_of_saudi_arabia": "cool Inc searches the world to bring the very best in luxury lifestyle experiences direct to the Kingdom of Saudi Arabia.",
+		"every_cool_inc_experience_will_be_a_first_in_and_for_saudi_arabia": "every cool inc experience will be a first in and for saudi arabia - creating a more vibrant lifestyle for residents and visitors, building exciting careers for those with ambition, and sparking investment opportunities for individuals, businesses and brands.",
+		"why_join_us": "Why join us",
+		"a_bright_future": "A bright future",
+		"with_us_you_ll_work_with_some_of_the_world_s_leading_brands_and_gain_insight_into_what_it_takes_to_create_and_deliver_exceptional_experiences_in_hospitality_dining_wellness_and_recreation": "With us, you’ll work with some of the world’s leading brands and gain insight into what it takes to create and deliver exceptional experiences in hospitality, dining, wellness and recreation.",
+		"globally_acclaimed_partners_and_brands": "Globally acclaimed partners and brands",
+		"high_exposure_to_best_in_industry_standards": "High exposure to best-in-industry standards",
+		"culture_led_by_high_performing_individuals": "Culture led by high-performing individuals",
+		"global_leadership_team_with_international_expertise": "Global leadership team with international expertise",
+		"cross_functional_projects_and_chance_to_experience_new_disciplines": "Cross functional projects and chance to experience new disciplines",
+		"unleashing_potential": "Unleashing Potential",
+		"we_build_our_high_performance_teams_on_aptitude_and_attitude_we_invest_in_training_and_development_to_nurture_and_upskill_and_fast_track_exceptional_talent": "We build our high-performance teams on aptitude and attitude. We invest in training and development to nurture and upskill, and fast-track exceptional talent.",
+		"mentoring_assessments_and_guidance": "Mentoring assessments and guidance",
+		"potential_valued_over_experience": "Potential valued over experience",
+		"hospitality_training_for_saudi_nationals": "Hospitality training for Saudi nationals",
+		"equality_of_opportunity_regardless_of_nationality_or_gender": "Equality of opportunity regardless of nationality or gender",
+		"individual_training_and_development_programs_for_every_employee": "Individual training and development programs for every employee",
+		"employee_benefits": "Employee benefits",
+		"health_insurance": "Health Insurance",
+		"performance_incentive_bonus": "Performance Incentive & Bonus",
+		"2021_cool_inc_all_rights_reserved": "© 2021 COOL INC. All rights reserved.",
+		"follow_us": "Follow us",
+		"reward_and_recognition_programs": "Reward and Recognition Programs",
+		"restaurant_jobs": "Restaurant Jobs",
+		"head_office_jobs": "Head Office jobs"
+	},
+	"technical_settings": {
+		"add_national_id": "Add National ID",
+		"default_values": "Default Values",
+		"job_seeker": "Job Seeker",
+		"job_post": "Job Post",
+		"sign_up": "Sign up",
+		"submitted_successfully": "Submitted successfully",
+		"scripts": "Scripts"
+	},
+	"data_translations": {}
 }

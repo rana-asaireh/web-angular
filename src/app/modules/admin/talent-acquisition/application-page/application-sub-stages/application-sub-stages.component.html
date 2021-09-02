@@ -55,6 +55,29 @@
 				></hyr-application-rating>
 			</ng-template>
 		</li>
+		<li
+			[ngbNavItem]="QUESTIONNAIRE"
+			(click)="changeTab(QUESTIONNAIRE)"
+			*ngIf="isQuestionnaireTabVisible && application.questionnaire"
+		>
+			<a ngbNavLink>
+				{{ 'talent_acquisition.questionnaire' | translate }}
+			</a>
+			<span class="separator font-weight-normal">|</span>
+			<ng-template ngbNavContent>
+				<div class="bg-white p-4">
+					<h5 class="border-bottom pb-3">{{ application.questionnaire.name }}</h5>
+					<div class="mb-3" *ngFor="let input of questionsList; index as i">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[disabled]="true"
+							[inputData]="input"
+							[index]="i"
+						></hyr-dynamic-input-painter>
+					</div>
+				</div>
+			</ng-template>
+		</li>
 	</ul>
 	<div [ngbNavOutlet]="nav"></div>
 </div>

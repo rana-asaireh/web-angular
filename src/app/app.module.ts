@@ -7,18 +7,19 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
+import { MissingTranslationHandler, TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { LayoutModule } from './layout/layout.module';
 import { AuthInterceptor } from '@shared/interceptors/auth.interceptor';
 import { AppConfigService } from '@shared/services/app-config.service';
-import { CreateTranslateLoader } from '@shared/services/create-translate-loader.service';
+import { CreateTranslateLoader } from '@shared/services/translations/create-translate-loader.service';
 import { SharedModule } from '@shared/shared.module';
 import { LoadingBarHttpClientModule } from '@ngx-loading-bar/http-client';
 import { LoadingBarRouterModule } from '@ngx-loading-bar/router';
 import { LOADING_BAR_CONFIG } from '@ngx-loading-bar/core';
 import { ErrorsInterceptor } from '@shared/interceptors/errors.interceptor';
+import { CustomMissingTranslationHandler } from '@shared/services/translations/missing-translation-handler.service';
 
 registerLocaleData(ar);
 registerLocaleData(en);
@@ -50,6 +51,10 @@ const interceptors = [
 				provide: TranslateLoader,
 				useFactory: CreateTranslateLoader.createTranslateLoader,
 				deps: [HttpClient],
+			},
+			missingTranslationHandler: {
+				provide: MissingTranslationHandler,
+				useClass: CustomMissingTranslationHandler,
 			},
 			defaultLanguage: 'en',
 		}),

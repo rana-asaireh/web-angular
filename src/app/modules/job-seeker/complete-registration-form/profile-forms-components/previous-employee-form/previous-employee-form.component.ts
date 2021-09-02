@@ -4,6 +4,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { CompleteRegistrationFormService } from '../../services/complete-registration-form.service';
 
 @Component({
 	selector: 'hyr-previous-employee-form',
@@ -35,7 +36,10 @@ export class PreviousEmployeeFormComponent implements OnInit {
 		},
 	});
 
-	constructor(private inputsGenerator: InputsGeneratorService) {}
+	constructor(
+		private inputsGenerator: InputsGeneratorService,
+		private completeRegistrationFormService: CompleteRegistrationFormService,
+	) {}
 
 	ngOnInit(): void {
 		this.initializeForm();
@@ -62,24 +66,26 @@ export class PreviousEmployeeFormComponent implements OnInit {
 			if (this.previousEmployeeControl) {
 				this.formGroup.patchValue({
 					ex_employee:
-						typeof this.getFieldValue('ex_employee') === 'undefined'
+						typeof this.completeRegistrationFormService.getFieldValue(
+							'ex_employee',
+							this.sectionFormData,
+						) === 'undefined'
 							? false
-							: this.getFieldValue('ex_employee'),
+							: this.completeRegistrationFormService.getFieldValue('ex_employee', this.sectionFormData),
 				});
 			}
 
-			if (this.employeeIdControl && this.getFieldValue('ex_employee')) {
-				this.formGroup.patchValue({ employee_id: this.getFieldValue('employee_id') });
+			if (
+				this.employeeIdControl &&
+				this.completeRegistrationFormService.getFieldValue('ex_employee', this.sectionFormData)
+			) {
+				this.formGroup.patchValue({
+					employee_id: this.completeRegistrationFormService.getFieldValue(
+						'ex_employee',
+						this.sectionFormData,
+					),
+				});
 			}
 		});
-	}
-
-	getFieldValue(fieldName: string): any {
-		const fieldData = this.sectionFormData.filter((field: any) => field.name === fieldName);
-
-		if (fieldData) {
-			return fieldData[0]?.value;
-		}
-		return '';
 	}
 }

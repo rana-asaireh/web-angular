@@ -1,3 +1,4 @@
+import { Approver } from '@shared/models/approver.model';
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { OrgStructure, Unit } from '@shared/models/org-structure';
@@ -11,12 +12,15 @@ import { OrgStructureUnitsService } from '../../../../org-structure/org-structur
 import { SalaryScaleService } from '../../../../offer-settings/salary-scale/service/salary-scale.service';
 import { TranslateService } from '@ngx-translate/core';
 import { combineLatest } from 'rxjs';
-import { JOB_POST_ITEM_ACTIONS, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
-import { JobPost, UnitApprover } from '@shared/models/job-post.model';
+import { FIXED_ROLES_KEYS, JOB_POST_ITEM_ACTIONS, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { JobPost, JobPostGETModel, UnitApprover } from '@shared/models/job-post.model';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { JobPostSubmitService } from '../job-post-submit.service';
+import { UsersService } from 'src/app/modules/admin/users/services/users.service';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-job-submit',
@@ -34,9 +38,12 @@ export class JobSubmitComponent implements OnInit {
 	loading = false;
 	admins: AdminsList | null = null;
 	recruitersList: AdminsList | null = null;
+	hiringManagersList: AdminsList | null = null;
 	salaryScaleLevels: ScaleLevel[] = [];
 	nominatedCandidatesCVsUploaded: boolean[] = [];
 	nominatedCandidatesEmailsUnique: boolean[] = [];
+	websiteSettings!: WebsiteSettings;
+	isCopy = false;
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -50,9 +57,12 @@ export class JobSubmitComponent implements OnInit {
 		private activatedRoute: ActivatedRoute,
 		private location: Location,
 		private router: Router,
+		private usersService: UsersService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
+		this.isCopy = this.activatedRoute?.snapshot?.queryParams?.copy_type;
 		this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
 			this.id = params.get('id') as string;
 			if (this.id) {
@@ -70,33 +80,64 @@ export class JobSubmitComponent implements OnInit {
 			this.orgStructureUnitsService.getAdmins('active', 1000),
 			// here we need to load salary scale levels
 			this.salaryScaleService.getSalaryScaleLevels(),
-		]).subscribe(([currentUserOrgStructures, admins, salaryScaleStructure]) => {
+			this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.HIRING_MANAGER),
+			this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER),
+		]).subscribe(([currentUserOrgStructures, admins, salaryScaleStructure, hiringManagers, recruiters]) => {
 			this.orgStructureList = currentUserOrgStructures;
 			this.admins = admins;
-			this.recruitersList = { ...admins };
+			this.recruitersList = recruiters;
+			this.hiringManagersList = hiringManagers;
 			// if id passed, then we are editing job post
 			this.salaryScaleLevels = salaryScaleStructure;
 			if (this.id) {
 				this.isFullDetails = true;
 				// here we need to load job post data
 				this.jobPostSubmitService.getJobPost(this.id).subscribe(response => {
+					if (this.isCopy) {
+						response = this.setupUnitsApproversAndHiringManagers(response);
+					}
 					this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(response);
 				});
 			}
 		});
 	}
 
-	closeModal(): void {
+	// setup default unit approvers and hiring managers in case of copying a job post by manipulating job post details response
+	setupUnitsApproversAndHiringManagers(response: JobPostGETModel): JobPostGETModel {
+		return {
+			...response,
+			basic_details: {
+				...response.basic_details,
+				approvers: response.basic_details?.approvers?.map((approver, index) => {
+					return {
+						...approver,
+						admins: response.basic_details?.org_structure_units[index]?.approvers?.map(unitApprover => {
+							return {
+								_id: unitApprover,
+							};
+						}),
+					};
+				}) as Approver[],
+				hiring_managers: response.basic_details?.hiring_managers?.map((hiringManager, index) => {
+					return {
+						...hiringManager,
+						admins: response.basic_details?.org_structure_units[index]?.hiring_managers?.map(
+							unitHiringManager => {
+								return {
+									_id: unitHiringManager,
+								};
+							},
+						),
+					};
+				}),
+			},
+		};
+	}
+
+	submitJobForm(): void {
 		this.form.markAllAsTouched();
 		scrollToFirstInvalidControl();
 		if (this.form.valid && this.allNominatedCandidatesEmailsUnique()) {
-			if (!this.startAndExpiryDatesValid()) {
-				this.toastService.show(this.translateService.instant('man_power_plan.start_expiry_dates_validation'), {
-					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
-				return;
-			}
 			if (!this.allNominatedCandidatesCVsUploaded()) {
 				this.toastService.show(this.translateService.instant('settings.upload_not_done'), {
 					classname: 'bg-danger text-light',
@@ -104,7 +145,7 @@ export class JobSubmitComponent implements OnInit {
 				});
 				return;
 			}
-			const formData = this.form.value;
+			const formData = this.form.getRawValue();
 			const orgStructure = this.orgStructureList?.find(org => {
 				return formData.orgStructure === org._id;
 			});
@@ -148,12 +189,20 @@ export class JobSubmitComponent implements OnInit {
 							// if he can not edit hiring managers or approvers, we need to set the default ones or keep the old ones if already saved
 							if (this.id) {
 								levelsApprovers.push({
-									admins: [...this.formInitialValue.levelsApprovers],
+									admins: [
+										...(this.formInitialValue?.levelsApproversItem
+											?.find((unit: any) => unit?.unit_id === levelSelectedUnitId)
+											?.admins?.map((admin: any) => admin?._id) || []),
+									],
 									unit_id: levelSelectedUnitId,
 								});
 								hiringManagers.push({
 									unit_id: levelSelectedUnitId,
-									admins: [...this.formInitialValue.hiringManagers],
+									admins: [
+										...(this.formInitialValue?.hiringManagersItem
+											?.find((unit: any) => unit?.unit_id === levelSelectedUnitId)
+											?.admins?.map((admin: any) => admin?._id) || []),
+									],
 								});
 							} else {
 								const unit = (level.units as Array<Unit>).find(u => {
@@ -173,7 +222,7 @@ export class JobSubmitComponent implements OnInit {
 				});
 
 				if (this.isFullDetails) {
-					if (this.id) {
+					if (this.id && !this.isCopy) {
 						this.updateJobPost(formData, levelsApprovers, hiringManagers);
 					} else {
 						this.createWithFullDetails(formData, levelsApprovers, hiringManagers);
@@ -193,41 +242,37 @@ export class JobSubmitComponent implements OnInit {
 		return this.nominatedCandidatesEmailsUnique.every(emailUnique => emailUnique);
 	}
 
-	startAndExpiryDatesValid(): boolean {
-		if (!this.form.controls.jobStartDate || !this.form.controls.jobExpiryDate) {
-			return true;
-		}
-		const startDateValue = this.form.controls.jobStartDate.value;
-		const expiryDateValue = this.form.controls.jobExpiryDate.value;
-		return (
-			new Date(startDateValue.year, startDateValue.month, startDateValue.day) <
-			new Date(expiryDateValue.year, expiryDateValue.month, expiryDateValue.day)
-		);
-	}
-
 	createWithFullDetails(formData: any, levelsApprovers: UnitApprover[], hiringManagers: any[]): void {
-		this.jobPostListService
-			.createWithFullDetails(
-				this.jobPostSubmitService.fromFormModelToAPIModel(formData, levelsApprovers, hiringManagers) as JobPost,
-			)
-			.subscribe(
-				() => {
-					this.toastService.show(this.translateService.instant('man_power_plan.create_successful'), {
+		let data = this.jobPostSubmitService.fromFormModelToAPIModel(
+			formData,
+			levelsApprovers,
+			hiringManagers,
+		) as JobPost;
+		const copyJobObject = this.activatedRoute?.snapshot?.queryParams || {};
+		data = {
+			...data,
+			...copyJobObject,
+		};
+		this.jobPostListService.createWithFullDetails(data).subscribe(
+			() => {
+				this.toastService.show(
+					this.translateService.instant(
+						this.isCopy ? 'man_power_plan.copy_job_success' : 'man_power_plan.create_successful',
+					),
+					{
 						classname: 'bg-success text-light',
 						delay: TOAST_DEFAULT_DELAY,
-					});
-					this.doExtraActions().then(() => {
-						this.activeModal.close();
-						this.loading = false;
-					});
-				},
-				_ => {
+					},
+				);
+				this.doExtraActions().then(() => {
+					this.activeModal.close();
 					this.loading = false;
-				},
-				() => {
-					this.loading = false;
-				},
-			);
+				});
+			},
+			_ => {
+				this.loading = false;
+			},
+		);
 	}
 
 	createWithBasicDetails(formData: any, levelsApprovers: UnitApprover[], hiringManagers: any[]): void {
@@ -269,9 +314,6 @@ export class JobSubmitComponent implements OnInit {
 						classname: 'bg-success text-light',
 						delay: TOAST_DEFAULT_DELAY,
 					});
-					this.jobPostSubmitService.getJobPost(this.id).subscribe(response => {
-						this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(response);
-					});
 					this.doExtraActions().then(() => {
 						this.activeModal.close();
 						this.loading = false;
@@ -288,6 +330,8 @@ export class JobSubmitComponent implements OnInit {
 
 	seeFullDetails(): void {
 		this.isFullDetails = true;
+		// when full details button is clicked => new job post => load website settings
+		this.getWebsiteSettings();
 	}
 
 	doExtraActions(): Promise<any> {
@@ -321,5 +365,11 @@ export class JobSubmitComponent implements OnInit {
 
 	isFullDetailsChanged(isFullDetails: boolean): void {
 		this.isFullDetails = isFullDetails;
+	}
+
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.getWebsiteSettings().subscribe(data => {
+			this.websiteSettings = data;
+		});
 	}
 }

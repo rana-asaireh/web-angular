@@ -1,0 +1,23 @@
+import { Component, OnInit } from '@angular/core';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+
+@Component({
+	selector: 'hyr-language-selector',
+	templateUrl: './language-selector.component.html',
+	styleUrls: ['./language-selector.component.scss'],
+})
+export class LanguageSelectorComponent implements OnInit {
+	isMenuActive = false;
+
+	constructor(public currentUserService: CurrentUserService) {}
+
+	ngOnInit(): void {}
+
+	getNotSelectedLanguage(): string {
+		// TODO: change this to support more than 2 languages
+		if (this.currentUserService.getCurrentLanguage() === 'ar') {
+			return 'en';
+		}
+		return 'ar';
+	}
+}

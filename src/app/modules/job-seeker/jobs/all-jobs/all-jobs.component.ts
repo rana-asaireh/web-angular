@@ -1,5 +1,5 @@
 import { FiltersSchemaService } from './filters-schema.service';
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { JobSeekerJobsService } from '../job-seeker-jobs.service';
 import { TranslateService } from '@ngx-translate/core';
 import { getPaginationInitials } from '@shared/constants';
@@ -17,15 +17,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 	styleUrls: ['./all-jobs.component.scss'],
 })
 export class AllJobsComponent implements OnInit {
-	constructor(
-		private jobSeekerJobsService: JobSeekerJobsService,
-		private translate: TranslateService,
-		private changeRef: ChangeDetectorRef,
-		private filterService: FiltersSchemaService,
-		private processFilterService: ProcessFiltersService,
-		private websiteSettingsService: WebsiteSettingsService,
-	) {}
-
+	@Input() isPublic = false;
 	selectedCountryId = '';
 	jobPosts: JobPosts = {
 		docs: [],
@@ -41,6 +33,15 @@ export class AllJobsComponent implements OnInit {
 	params = {};
 	defaultFiltersData: FilterAccordionSection[] = [];
 	webSiteSettings: WebsiteSettings | null = null;
+
+	constructor(
+		private jobSeekerJobsService: JobSeekerJobsService,
+		private translate: TranslateService,
+		private changeRef: ChangeDetectorRef,
+		private filterService: FiltersSchemaService,
+		private processFilterService: ProcessFiltersService,
+		private websiteSettingsService: WebsiteSettingsService,
+	) {}
 
 	ngOnInit(): void {
 		this.websiteSettingsService.getWebsiteSettings().subscribe((webSiteSettings: WebsiteSettings) => {

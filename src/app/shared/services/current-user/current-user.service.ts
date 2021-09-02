@@ -1,40 +1,90 @@
-import { Injectable } from '@angular/core';
+import { Injectable, Injector } from '@angular/core';
 import { Router } from '@angular/router';
 import { BehaviorSubject } from 'rxjs';
-import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants';
+import { WEBSITE_FAV_ICONS, WEBSITE_TITLES } from '@shared/constants';
+import { ADMIN_ROLES, FIXED_ROLES, USER_TYPES } from '@shared/constants';
 import { UserData } from '../../models/user.model';
 import { LocalStorageService } from '../local-storage/local-storage.service';
+import { TranslateService } from '@ngx-translate/core';
+import { Title } from '@angular/platform-browser';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class CurrentUserService {
+	translationService: TranslateService | null = null;
 	private userData = new BehaviorSubject<any>({});
 	userData$ = this.userData.asObservable();
 	permissions = [];
-	private currentLanguage = new BehaviorSubject<any>('en');
+	// TODO: unify default language between here and translation service app module
+	private currentLanguage = new BehaviorSubject<any>('ar');
 	currentLanguage$ = this.currentLanguage.asObservable();
+	headObserver: MutationObserver | null = null;
 
-	constructor(private localStorageService: LocalStorageService, private router: Router) {
-		// set styles link tag id
-		document.querySelector('[href="styles.css"]')?.setAttribute('id', 'global-styles');
-	}
+	constructor(
+		private localStorageService: LocalStorageService,
+		private router: Router,
+		private injector: Injector,
+		private titleService: Title,
+	) {}
 
 	isCurrentUserLoggedIn(): boolean {
 		return !!this.getUserData();
 	}
-
+	// TODO: we should receive language object not just string
 	switchLanguage(lang: string): void {
 		this.currentLanguage.next(lang);
 		this.localStorageService.setLocalStorageItem('language', lang);
-		if (lang === 'ar') {
-			document.getElementById('global-styles')?.setAttribute('href', 'styles.rtl.css');
+		this.translationService = this.injector.get(TranslateService);
+		this.translationService?.use(lang);
+		// TODO: we need check direction property in language object not the language itself
+		if (this.getCurrentLanguage() === 'ar') {
+			this.addRTL();
 		} else {
-			document.getElementById('global-styles')?.setAttribute('href', 'styles.css');
+			this.removeRTL();
 		}
 	}
-	getCurrentLanguage(): string | null {
-		return this.localStorageService.getLocalStorageItem('language');
+
+	setTitleAndIcon(): void {
+		// TODO: load titles and fav icons from BE
+		if (location.hostname.includes('samsung')) {
+			this.titleService.setTitle(WEBSITE_TITLES.SAMSUNG);
+			(document.querySelector('#appIcon') as HTMLLinkElement).href = WEBSITE_FAV_ICONS.SAMSUNG;
+		} else if (
+			location.hostname.includes('coolinc') ||
+			location.hostname.includes('localhost') ||
+			location.hostname.includes('staging')
+		) {
+			this.titleService.setTitle(WEBSITE_TITLES.COOLINC);
+			(document.querySelector('#appIcon') as HTMLLinkElement).href = WEBSITE_FAV_ICONS.COOLINC;
+		}
+	}
+
+	addRTL(): void {
+		document.querySelector('html')?.setAttribute('dir', 'rtl');
+		if (!document.querySelectorAll("link[rel='stylesheet'].rtl, style.rtl").length) {
+			const styleHref = 'styles.rtl.css';
+			const element = document.createElement('link');
+			element.setAttribute('rel', 'stylesheet');
+			element.setAttribute('href', styleHref);
+			element.classList.add('rtl');
+			document.head.appendChild(element);
+		}
+	}
+
+	removeRTL(): void {
+		// remove rtl
+		document.querySelector('html')?.setAttribute('dir', 'ltr');
+		const element = document.querySelector("link[rel='stylesheet'].rtl");
+		const styleHref = element?.getAttribute('href');
+		if ((styleHref && styleHref?.includes('rtl')) || element?.classList.contains('rtl')) {
+			element?.parentNode?.removeChild(element);
+		}
+	}
+
+	getCurrentLanguage(): string {
+		// TODO: read from user data then from local storage
+		return this.localStorageService.getLocalStorageItem('language') || 'en';
 	}
 	getUserPermissions(): string[] {
 		const userData = this.getUserData();
@@ -158,7 +208,7 @@ export class CurrentUserService {
 	// this should load from backend = user profile, to be implemented later, for now direct admins to users list
 	getUserDefaultPage(): string {
 		switch (this.getUserType()) {
-			case 'Admin':
+			case USER_TYPES.ADMIN:
 				if (this.isSuperAdmin() || this.hasFixedRole(FIXED_ROLES.hiring_manager.key)) {
 					return 'admin/dashboard';
 				} else if (
@@ -171,14 +221,16 @@ export class CurrentUserService {
 				} else {
 					return 'admin/dropdown-values/job-seeker/sectors';
 				}
-			case 'Jobseeker':
+			case USER_TYPES.JOB_SEEKER:
 				if (this.isProfileCompleted()) {
 					return 'job-seeker/profile';
 				} else {
 					return 'job-seeker';
 				}
-			case 'Agency':
+			case USER_TYPES.AGENCY:
 				return 'agency';
+			case USER_TYPES.SYSTEM:
+				return 'settings';
 		}
 		return '';
 	}

@@ -2,6 +2,7 @@ import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angu
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { APPLICATION_STAGES } from '@shared/constants';
 import { Stage } from '@shared/models/stages.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-applicants-top-bar',
@@ -29,6 +30,7 @@ export class ApplicantsTopBarComponent implements OnInit {
 		count: 0,
 	};
 	@Input() selectedApplicantsIdsLength = 0;
+	@Input() websiteSettings!: WebsiteSettings;
 	@Output() bulkFeedbackSubmitted = new EventEmitter<any>();
 	@Output() cvUploaded = new EventEmitter<any>();
 	@ViewChild('uploadCvModal') uploadCvModal: any;

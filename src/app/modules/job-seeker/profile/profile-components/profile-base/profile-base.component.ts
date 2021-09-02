@@ -1,6 +1,7 @@
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Profile } from '@shared/models/profile.model';
+import { SchemaGeneratorService } from '../../../complete-registration-form/services/schema-generator.service';
 
 @Component({
 	selector: 'hyr-profile-base',
@@ -24,7 +25,7 @@ export class ProfileBaseComponent implements OnInit {
 	};
 	sectionData = {};
 	modalContent: any;
-	constructor(public modalService: NgbModal) {}
+	constructor(public modalService: NgbModal, public schemaGeneratorService: SchemaGeneratorService) {}
 
 	ngOnInit(): void {
 		[this.sectionExisted, this.schema] = this.checkSectionIfExisted(this.schema, this.fields);

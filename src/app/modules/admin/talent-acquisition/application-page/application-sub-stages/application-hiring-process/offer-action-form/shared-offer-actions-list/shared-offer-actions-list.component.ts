@@ -35,6 +35,7 @@ export class SharedOfferActionsListComponent implements OnInit {
 	};
 	offerIdToBeAcceptedOrRejected = '';
 	pagination: Pagination = getPaginationInitials();
+	isSuperAdmin = false;
 
 	constructor(
 		private applicationDetailService: ApplicationDetailService,
@@ -48,6 +49,7 @@ export class SharedOfferActionsListComponent implements OnInit {
 	ngOnInit(): void {
 		this.getSharedOffersList();
 		this.currentUserId = this.userService.getUserData().user._id;
+		this.isSuperAdmin = this.userService.isSuperAdmin();
 	}
 
 	getSharedOffersList(page: number = 1): void {
@@ -81,7 +83,7 @@ export class SharedOfferActionsListComponent implements OnInit {
 	openAcceptRejectModal(accept: boolean, offerId: string): void {
 		if (accept) {
 			this.modalConfigInput.labels.modalTitle = 'talent_acquisition.approve_offer';
-			this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.approve_reason';
+			this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.approve_comment';
 			this.modalConfigInput.labels.confirmButtonLabel = 'talent_acquisition.approve';
 			this.modalConfigInput.validation.required = false;
 		} else {

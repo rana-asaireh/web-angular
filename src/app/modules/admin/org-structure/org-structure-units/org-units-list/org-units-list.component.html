@@ -1,6 +1,12 @@
 <div class="h-100 dark-shadow">
 	<div class="p-3 bg-white d-flex flex-column flex-lg-row justify-content-between">
-		<hyr-arrow-stepper class="w-100 text-capitalize fs-21" [steps]="levels"></hyr-arrow-stepper>
+		<hyr-arrow-stepper
+			[highlightedStep]="selectedLevelIndex"
+			[clickable]="true"
+			(stepSelected)="orgLevelSelected($event)"
+			class="w-100 text-capitalize fs-21"
+			[steps]="orgStructure?.levels"
+		></hyr-arrow-stepper>
 		<div class="d-flex align-items-center">
 			<div class="mx-1">
 				<hyr-button
@@ -8,14 +14,6 @@
 					icon="create"
 					classes="w-100 fs-12 px-1 light-shadow text-primary"
 					*ngIf="canUpdate"
-				>
-				</hyr-button>
-			</div>
-			<div class="mx-1">
-				<hyr-button
-					[routerLink]="'/admin/org-structure/preview/' + orgStructureId"
-					font="icomoon-org-view"
-					classes="w-100 fs-14 px-1 light-shadow text-primary"
 				>
 				</hyr-button>
 			</div>
@@ -32,69 +30,18 @@
 		>
 		</hyr-button>
 	</header>
-	<div *ngFor="let unit of units" class="card mb-4 pb-2 pt-1">
-		<div *ngFor="let level of levels; let i = index" class="card-body px-4 py-2">
-			<div class="row" *ngIf="unit">
-				<div class="col-12 col-lg-2 text-capitalize border-right pr-0">
-					{{ level.name }}
-				</div>
-				<div
-					*ngIf="unit && unit.levels && unit.levels[i]"
-					class="d-flex align-items-start col-12 col-lg-10 text-capitalize"
-				>
-					<div class="flex flex-column" *ngIf="unit.levels">
-						<span class="font-weight-bold">{{ unit.levels[i].name }}</span>
-						<div class="d-flex flex-column flex-lg-row" *ngIf="unit.levels">
-							{{ 'settings.org_structure.approvers' | translate }}
-							<div
-								*ngFor="let employee of unit.levels[i].approvers; let empIndex = index"
-								class="text-primary"
-							>
-								<span class="ml-1" *ngIf="empIndex === 0">
-									{{ employee | fullName }}
-								</span>
-								<span *ngIf="empIndex > 0">
-									<span class="d-none d-lg-inline-block">,</span> {{ employee | fullName }}
-								</span>
-							</div>
-						</div>
-						<div class="mb-2 d-flex flex-column flex-lg-row" *ngIf="unit.levels">
-							{{ 'settings.org_structure.hiring_managers' | translate }}
-							<div
-								*ngFor="let employee of unit.levels[i].hiring_managers; let empIndex = index"
-								class="text-primary"
-							>
-								<span class="ml-1" *ngIf="empIndex === 0">
-									{{ employee | fullName }}
-								</span>
-								<span *ngIf="empIndex > 0">
-									<span class="d-none d-lg-inline-block">,</span> {{ employee | fullName }}
-								</span>
-							</div>
-						</div>
-					</div>
-					<!-- edit if its the last unit in the last -->
-					<div
-						*ngIf="unit.levels[i] && !unit.levels[i + 1] && canUpdate"
-						class="ml-auto cursor-pointer"
-						(click)="openEditUnit(unit)"
-					>
-						<span class="p-2 material-icons fs-16">edit</span>
-					</div>
-					<!-- delete if its the last unit in the last -->
-					<div
-						*ngIf="unit.levels[i] && !unit.levels[i + 1] && canDelete"
-						class="ml-2 cursor-pointer"
-						(click)="openDeleteUnit(unit)"
-					>
-						<span class="p-2 material-icons fs-16">delete</span>
-					</div>
-				</div>
-				<div *ngIf="unit.levels && !unit.levels[i]" class="cl-12 col-lg-10 text-capitalize">
-					{{ 'others.not_found' | translate }}
-				</div>
-			</div>
-			<hr class="mb-0" *ngIf="levels.length - 1 > i" />
+	<div class="d-flex flex-wrap flex-column p-4 bg-white">
+		<hyr-tree-view
+			(toggleBtnClicked)="unitItemToggled($event)"
+			(editBtnClicked)="openEditUnit($event)"
+			(deleteBtnClicked)="openDeleteUnit($event)"
+			[itemsList]="units?.docs"
+		></hyr-tree-view>
+		<div class="w-100 p-4" *ngIf="units">
+			<hyr-no-results-found
+				label="settings.org_structure.no_units_found"
+				[noResultsFound]="!units.docs?.length"
+			></hyr-no-results-found>
 		</div>
 	</div>
 </div>

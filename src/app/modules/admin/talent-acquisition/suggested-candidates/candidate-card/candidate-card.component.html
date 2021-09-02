@@ -31,11 +31,11 @@
 				<h6 class="fs-14 mb-0">{{ profile | fullName }}</h6>
 				<span class="fs-13">{{ currentExperience?.job }}</span>
 				<span class="fs-13">{{ currentExperience?.company }}</span>
-				<span class="fs-13"
-					>{{ profile.current_city_of_residence?.job_seeker }}
-					{{ profile?.current_country_of_residence?.job_seeker ? ',' : '' }}
-					{{ profile?.current_country_of_residence?.job_seeker }}</span
-				>
+				<span class="fs-13">
+					{{ profile.current_city_of_residence?.job_seeker
+					}}{{ profile?.current_country_of_residence?.job_seeker ? ',' : '' }}
+					{{ profile?.current_country_of_residence?.job_seeker }}
+				</span>
 
 				<span class="fs-13"
 					>{{ 'talent_acquisition.last_seen' | translate }}:

@@ -2,10 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { combineLatest } from 'rxjs';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ADMIN_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
-import { Level, OrgStructure, Unit } from '@shared/models/org-structure';
+import { Level, OrgStructure, OrgStructureUnitModel, Unit } from '@shared/models/org-structure';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { OrgStructureService } from '../../service/org-structure.service';
 import { OrgUnitSubmitComponent } from '../org-unit-submit/org-unit-submit.component';
@@ -18,10 +17,13 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 	styleUrls: ['./org-units-list.component.scss'],
 })
 export class OrgUnitsListComponent implements OnInit {
-	units: Unit[] = [];
+	units!: OrgStructureUnitModel;
 	levels: Level[] = [];
 	orgStructureId = '';
+	selectedLevelId = '';
+	selectedLevelIndex = 0;
 	orgStructure: OrgStructure | null = null;
+	clickedUnit!: Unit;
 	loading = false;
 	canCreate = false;
 	canUpdate = false;
@@ -39,15 +41,7 @@ export class OrgUnitsListComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.orgStructureId = this.route.snapshot.params.id;
-		const getItem = this.orgStructureService.getItem(this.orgStructureId);
-		const unitsList = this.orgUnitsList.get(this.orgStructureId, { limit: 1000 });
-
-		combineLatest([getItem, unitsList]).subscribe(([orgStructure, units]) => {
-			this.units = units;
-			this.orgStructure = orgStructure;
-			this.levels = orgStructure.levels;
-		});
-
+		this.loadOrgStructureLevels();
 		this.initRoles();
 	}
 
@@ -57,12 +51,22 @@ export class OrgUnitsListComponent implements OnInit {
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.ORG_STRUCTURE_DELETE);
 	}
 
+	loadOrgStructureLevels(): void {
+		this.orgStructureService.getItem(this.orgStructureId).subscribe((data: OrgStructure) => {
+			this.orgStructure = data;
+			if (data.levels.length) {
+				this.selectedLevelId = data.levels[0]._id;
+				this.getDirectLevelUnits();
+			}
+		});
+	}
+
 	openCreateOrgUnitPopup(): void {
 		const modalReference = this.modalService.open(OrgUnitSubmitComponent, { ariaLabelledBy: 'modal-basic-title' });
 		modalReference.componentInstance.organization = this.orgStructure;
 		modalReference.result.then(
 			() => {
-				this.loadUnits();
+				this.getDirectLevelUnits();
 			},
 			() => {},
 		);
@@ -75,7 +79,7 @@ export class OrgUnitsListComponent implements OnInit {
 
 		modalReference.result.then(
 			() => {
-				this.loadUnits();
+				this.getDirectLevelUnits();
 			},
 			() => {},
 		);
@@ -97,14 +101,32 @@ export class OrgUnitsListComponent implements OnInit {
 					classname: 'bg-success text-light',
 					delay: TOAST_DEFAULT_DELAY,
 				});
-				this.loadUnits();
+				this.getDirectLevelUnits();
 			});
 		});
 	}
 
-	loadUnits(): void {
-		this.orgUnitsList.get(this.orgStructureId, { limit: 1000 }).subscribe(results => {
+	getDirectLevelUnits(): void {
+		this.orgUnitsList.getDirectLevelUnits(this.selectedLevelId, { limit: 1000 }).subscribe(results => {
 			this.units = results;
 		});
+	}
+
+	getDirectUnitChildren(unit: any): void {
+		this.orgUnitsList.getDirectUnitChildren(unit._id, { limit: 1000 }).subscribe(results => {
+			unit.children = results.docs;
+		});
+	}
+
+	orgLevelSelected(level: Level): void {
+		if (level.index) {
+			this.selectedLevelIndex = level.index;
+		}
+		this.selectedLevelId = level._id;
+		this.getDirectLevelUnits();
+	}
+
+	unitItemToggled(event: any): void {
+		this.getDirectUnitChildren(event.item);
 	}
 }

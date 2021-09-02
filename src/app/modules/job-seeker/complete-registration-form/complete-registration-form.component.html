@@ -1,5 +1,6 @@
 <div class="p-4 min-vh-100">
-	<div class="d-flex justify-content-end">
+	<div class="d-flex justify-content-between align-items-center">
+		<a (click)="onViewAllJobsClick()" class="cursor-pointer">{{ 'job_seeker.view_all_jobs' | translate }}</a>
 		<hyr-wizard-number
 			[formValidity]="formGroup.valid"
 			[activeStep]="activeStep"
@@ -9,7 +10,7 @@
 		</hyr-wizard-number>
 	</div>
 
-	<form (ngSubmit)="onSubmit()" [formGroup]="formGroup">
+	<form (ngSubmit)="onSubmit()" [formGroup]="formGroup" *ngIf="websiteSettings">
 		<ng-container *ngFor="let section of stepSections; index as i">
 			<div
 				class="my-4 p-4 bg-white light-shadow primary-radius"
@@ -23,11 +24,21 @@
 				<div [ngSwitch]="section.label">
 					<h6>{{ 'job_seeker.' + section.label | translate }}</h6>
 
+					<div *ngSwitchCase="'cvs'">
+						<hyr-upload-cv-form
+							[fields]="section.fields"
+							[formGroup]="formGroup"
+							[sectionFormData]="sectionFormData && sectionFormData[section.label]"
+						>
+						</hyr-upload-cv-form>
+					</div>
+
 					<div *ngSwitchCase="'personal_information'">
 						<hyr-personal-information-form
 							[fields]="section.fields"
 							[formGroup]="formGroup"
 							[sectionFormData]="sectionFormData && sectionFormData[section.label]"
+							[websiteSettings]="websiteSettings"
 						>
 						</hyr-personal-information-form>
 					</div>
@@ -38,6 +49,7 @@
 							[formGroup]="formGroup"
 							[fields]="section.fields"
 							[sectionFormData]="sectionFormData && sectionFormData[section.label]"
+							[websiteSettings]="websiteSettings"
 						></hyr-work-experiences-form>
 					</div>
 
@@ -45,6 +57,7 @@
 						[formGroup]="formGroup"
 						[fields]="section.fields"
 						[sectionFormData]="sectionFormData && sectionFormData[section.label]"
+						[websiteSettings]="websiteSettings"
 						*ngSwitchCase="'professional_experience'"
 					></hyr-professional-experience-form>
 
@@ -57,21 +70,24 @@
 
 					<hyr-skills-form
 						[formGroup]="formGroup"
+						[fields]="section.fields"
 						[sectionFormData]="sectionFormData && sectionFormData[section.label]"
 						*ngSwitchCase="'skills'"
 					>
 					</hyr-skills-form>
 
-					<hyr-education-form
+					<hyr-educations-form
 						[formGroup]="formGroup"
 						[fields]="section.fields"
 						[selectedHighestEducation]="selectedHighestEducation"
 						[sectionFormData]="sectionFormData && sectionFormData[section.label]"
+						[websiteSettings]="websiteSettings"
 						*ngSwitchCase="'education_information'"
-					></hyr-education-form>
+					></hyr-educations-form>
 
 					<hyr-highest-education-form
 						[formGroup]="formGroup"
+						[fields]="section.fields"
 						[sectionFormData]="sectionFormData && sectionFormData[section.label]"
 						(selectedEducationChanged)="updateSelectedHighestEducation($event)"
 						*ngSwitchCase="'highest_education'"
@@ -98,13 +114,13 @@
 		<div class="d-flex flex-row mt-5" *ngIf="numberOfSteps">
 			<hyr-button
 				type="button"
-				classes="btn-sm btn-outline-primary"
+				classes="btn-outline-primary"
 				label="job_seeker.back"
 				(clicked)="back()"
 				*ngIf="activeStep !== 0"
 			></hyr-button>
 			<hyr-button
-				classes="btn btn-primary mx-2"
+				classes="btn-primary mx-2"
 				[label]="activeStep + 1 === numberOfSteps ? 'job_seeker.complete_registration' : 'job_seeker.next'"
 			>
 			</hyr-button>

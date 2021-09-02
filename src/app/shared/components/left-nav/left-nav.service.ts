@@ -17,7 +17,12 @@ export class LeftNavService {
 	@Output() reloadDictionaryCategoriesEvent: EventEmitter<any> = new EventEmitter<any>();
 
 	dictionaryCategories: string[] = [];
-	getLeftNavSections(dictionaryCategories: string[]): LeftNavItem[] {
+	getLeftNavSections(
+		dictionaryCategories: {
+			link: string;
+			title: string;
+		}[],
+	): LeftNavItem[] {
 		return [
 			{
 				section: 'dashboard',
@@ -117,169 +122,174 @@ export class LeftNavService {
 				hasPermission: true,
 				children: [
 					{
-						title: 'User Roles',
+						title: 'settings.admin.users.user_roles_title',
 						link: '/admin/roles',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.ROLES_LIST),
 					},
 					{
-						title: 'Users ',
+						title: 'settings.admin.users',
 						link: '/admin/users',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.ADMINS_LIST),
 					},
 					{
-						title: 'Organization Settings',
+						title: 'settings.org_structure.organization_settings',
 						link: '/admin/org-structure',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.ORG_STRUCTURE_LIST),
 					},
 					{
-						title: 'Dropdown Values ',
+						title: 'settings.dropdown_values.dropdown_values',
 						link: '/admin/dropdown-values',
 						// drop downs always will have list permission
 						hasPermission: true,
 						children: [
 							{
-								title: 'Job Seeker ',
+								title: 'settings.dropdown_values.job_seeker',
 								link: '/admin/dropdown-values/job-seeker',
 								hasPermission: true,
 								children: [
 									{
-										title: 'Sectors ',
+										title: 'settings.dropdown_values.sectors',
 										link: '/admin/dropdown-values/job-seeker/sectors',
 										hasPermission: true,
 									},
 									{
-										title: 'Functional Area',
+										title: 'settings.dropdown_values.functional_area',
 										link: '/admin/dropdown-values/job-seeker/functional-areas',
 										hasPermission: true,
 									},
 									{
-										title: 'Country & City ',
+										title: 'settings.dropdown_values.countries_cities',
 										link: '/admin/dropdown-values/job-seeker/countries-and-cities',
 										hasPermission: true,
 									},
 									{
-										title: 'Education Levels ',
+										title: 'settings.dropdown_values.education_level',
 										link: '/admin/dropdown-values/job-seeker/education-levels',
 										hasPermission: true,
 									},
 									{
-										title: 'Universities ',
+										title: 'settings.dropdown_values.universities',
 										link: '/admin/dropdown-values/job-seeker/universities',
 										hasPermission: true,
 									},
 									{
-										title: 'Study Majors',
+										title: 'settings.dropdown_values.study_major',
 										link: '/admin/dropdown-values/job-seeker/study-majors',
 										hasPermission: true,
 									},
 									{
-										title: 'Experience Level',
+										title: 'settings.dropdown_values.experience_level',
 										link: '/admin/dropdown-values/job-seeker/experience-level',
 										hasPermission: true,
 									},
 									{
-										title: 'Gender',
+										title: 'settings.dropdown_values.gender',
 										link: '/admin/dropdown-values/job-seeker/genders',
 										hasPermission: true,
 									},
 									{
-										title: 'Marital Status',
+										title: 'settings.dropdown_values.marital_status',
 										link: '/admin/dropdown-values/job-seeker/marital-status',
 										hasPermission: true,
 									},
 									{
-										title: 'Visa Status',
+										title: 'settings.dropdown_values.visa_status',
 										link: '/admin/dropdown-values/job-seeker/visa-status',
 										hasPermission: true,
 									},
 									{
-										title: 'Skills',
+										title: 'settings.dropdown_values.skills',
 										link: '/admin/dropdown-values/job-seeker/skills',
 										hasPermission: true,
 									},
 									{
-										title: 'languages',
+										title: 'settings.dropdown_values.languages',
 										link: '/admin/dropdown-values/job-seeker/languages',
+										hasPermission: true,
+									},
+									{
+										title: 'Locations',
+										link: '/admin/dropdown-values/job-seeker/locations',
 										hasPermission: true,
 									},
 								],
 							},
 							{
-								title: 'Job Post ',
+								title: 'settings.dropdown_values.job_post',
 								link: '/admin/dropdown-values/job-post',
 								hasPermission: true,
 								children: [
 									{
-										title: 'Sectors ',
+										title: 'settings.dropdown_values.sectors',
 										link: '/admin/dropdown-values/job-post/sectors',
 										hasPermission: true,
 									},
 									{
-										title: 'Functional Area',
+										title: 'settings.dropdown_values.functional_area',
 										link: '/admin/dropdown-values/job-post/functional-areas',
 										hasPermission: true,
 									},
 									{
-										title: 'Department',
+										title: 'settings.dropdown_values.departments',
 										link: '/admin/dropdown-values/job-post/departments',
 										hasPermission: true,
 									},
 									{
-										title: 'Country & City ',
+										title: 'settings.dropdown_values.countries_cities',
 										link: '/admin/dropdown-values/job-post/countries-and-cities',
 										hasPermission: true,
 									},
 									{
-										title: 'Education Levels ',
+										title: 'settings.dropdown_values.education_level',
 										link: '/admin/dropdown-values/job-post/education-levels',
 										hasPermission: true,
 									},
 									/* 									{
-                                        title: 'Universities ',
+                                        title: 'settings.dropdown_values.universities',
                                         link: '/admin/dropdown-values/job-post/universities',
                                     },
                                     {
-                                        title: 'Study Majors',
+                                        title: 'settings.dropdown_values.study_major',
                                         link: '/admin/dropdown-values/job-post/study-majors',
                                     },
                                     */
 									{
-										title: 'Experience Level',
+										title: 'settings.dropdown_values.experience_level',
 										link: '/admin/dropdown-values/job-post/experience-level',
 										hasPermission: true,
 									},
 									{
-										title: 'Job Types',
+										title: 'settings.dropdown_values.job_types',
 										link: '/admin/dropdown-values/job-post/job-types',
 										hasPermission: true,
 									},
 									{
-										title: 'Gender',
+										title: 'settings.dropdown_values.gender',
 										link: '/admin/dropdown-values/job-post/genders',
 										hasPermission: true,
 									},
 									{
-										title: 'Marital Status',
+										title: 'settings.dropdown_values.marital_status',
 										link: '/admin/dropdown-values/job-post/marital-status',
 										hasPermission: true,
 									},
 									{
-										title: 'Visa Status',
+										title: 'settings.dropdown_values.visa_status',
 										link: '/admin/dropdown-values/job-post/visa-status',
 										hasPermission: true,
 									},
 									{
-										title: 'Skills',
+										title: 'settings.dropdown_values.skills',
 										link: '/admin/dropdown-values/job-post/skills',
 										hasPermission: true,
 									},
 									{
-										title: 'Languages',
+										title: 'settings.dropdown_values.languages',
 										link: '/admin/dropdown-values/job-post/languages',
 										hasPermission: true,
 									},
 									{
-										title: 'Benefits',
+										title: 'settings.dropdown_values.benefits',
 										link: '/admin/dropdown-values/job-post/benefits',
 										hasPermission: true,
 									},
@@ -288,7 +298,7 @@ export class LeftNavService {
 						],
 					},
 					{
-						title: 'Offer Settings',
+						title: 'settings.offer_settings.offer_settings',
 						link: '/admin/offer-settings',
 						hasPermission:
 							this.currentUserService.hasPermission(ADMIN_ROLES.OFFER_LETTER_LIST) ||
@@ -298,19 +308,19 @@ export class LeftNavService {
 							this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_BENCHMARK_LIST),
 						children: [
 							{
-								title: 'Offer Letter',
+								title: 'settings.offer_settings.offer_letter',
 								link: '/admin/offer-settings/offer-letter',
 								hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.OFFER_LETTER_LIST),
 							},
 							{
-								title: 'Offer Requisition',
+								title: 'settings.offer_settings.offer_requisition',
 								link: '/admin/offer-settings/offer-requisition',
 								hasPermission: this.currentUserService.hasPermission(
 									ADMIN_ROLES.OFFER_REQUISITION_CREATE,
 								),
 							},
 							{
-								title: 'Salary Scale',
+								title: 'settings.offer_settings.salary_scale',
 								link: '/admin/offer-settings/salary-scale',
 								hasPermission:
 									this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_SCALE_LEVEL_UPDATE) ||
@@ -318,28 +328,28 @@ export class LeftNavService {
 									this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_BENCHMARK_LIST),
 								children: [
 									{
-										title: 'Salary Scale Structure ',
+										title: 'settings.offer_settings.salary_scale_structure',
 										link: '/admin/offer-settings/salary-scale/structure',
 										hasPermission: this.currentUserService.hasPermission(
 											ADMIN_ROLES.SALARY_SCALE_LEVEL_UPDATE,
 										),
 									},
 									{
-										title: 'Internal Benchmarking',
+										title: 'settings.offer_settings.internal_benchmarking',
 										link: '/admin/offer-settings/salary-scale/internal-benchmarking',
 										hasPermission: this.currentUserService.hasPermission(
 											ADMIN_ROLES.INTERNAL_BENCHMARK_LIST,
 										),
 									},
 									{
-										title: 'Salary Range',
+										title: 'settings.offer_settings.salary_range',
 										link: '/admin/offer-settings/salary-scale/salary-range',
 										hasPermission: this.currentUserService.hasPermission(
 											ADMIN_ROLES.SALARY_RANGE_LIST,
 										),
 									},
 									{
-										title: 'Benefits',
+										title: 'settings.offer_settings.benefits',
 										link: '/admin/offer-settings/salary-scale/benefits',
 										// TODO:: should implement correct permession
 										hasPermission: this.currentUserService.hasPermission(
@@ -351,40 +361,46 @@ export class LeftNavService {
 						],
 					},
 					{
-						title: 'Email Templates',
+						title: 'settings.email_templates.email_templates',
 						link: '/admin/email-templates',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.EMAIL_TEMPLATES_LIST),
 					},
 					{
-						title: 'Job Templates',
+						title: 'settings.job_templates.job_templates',
 						link: '/admin/job-templates',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.JOB_TEMPLATES_LIST),
 					},
 					{
-						title: 'Stages Builder',
+						title: 'settings.stages_builder.stages_builder',
 						link: '/admin/stages-builder',
 						// stages list is public as its used in job seeker area, the delete and update is handled inside the list and the forms
 						hasPermission: true,
 					},
 					{
-						title: 'Logo and Theme',
+						title: 'settings.theme.logo_theme',
 						link: '/admin/settings/theme',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.THEME_SETTINGS_LIST),
 					},
 					{
-						title: 'Evaluation Form',
+						title: 'Questions Builder',
+						link: '/admin/job-question-builder',
+						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.QUESTIONNAIRE_LIST),
+					},
+					{
+						title: 'settings.evaluation_form.evaluation_forms',
 						link: '/admin/evaluation-form',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LIST),
 					},
 					{
-						title: 'Dictionary',
+						title: 'settings.dictionary.dictionary',
 						link: '/admin/dictionary',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_LIST),
 						children: dictionaryCategories.map(category => {
 							return {
-								title: category,
-								link: `/admin/dictionary/${category}`,
+								title: category.title,
+								link: `/admin/dictionary/${category.link}`,
 								hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_LIST),
+								isDictionaryCategory: true,
 							};
 						}),
 					},

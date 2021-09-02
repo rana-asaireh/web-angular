@@ -51,10 +51,11 @@
 		</li>
 	</ul>
 	<div
-		*ngIf="isMenuCollapsed && activeSection && activeSection.children && activeSection.children.length"
+		*ngIf="!isMenuCollapsed && activeSection && activeSection.children && activeSection.children.length"
 		class="bg-body text-body sub-nav overflow-y-auto slider p-4 px-md-3 py-md-5 light-shadow"
-		[ngClass]="isMenuCollapsed ? 'slide-out' : 'slide-in'"
-		(mouseleave)="isMenuCollapsed = false"
+		[ngClass]="isMenuCollapsed ? 'slide-in' : 'slide-out'"
+		(mouseleave)="subNavMouseleave()"
+		(mouseenter)="subNavMouseEnter()"
 	>
 		<div
 			class="mt-3"

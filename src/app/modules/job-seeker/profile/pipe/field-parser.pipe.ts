@@ -7,7 +7,7 @@ import { Pipe, PipeTransform } from '@angular/core';
 export class FieldParserPipe implements PipeTransform {
 	constructor(private agePipe: AgePipe) {}
 	// parse profile object to string value
-	transform(value: any, ...args: any[]): unknown {
+	transform(value: any, ...args: any[]): string {
 		switch (args[0]) {
 			case 'age':
 				return this.agePipe.transform(value);
@@ -24,7 +24,7 @@ export class FieldParserPipe implements PipeTransform {
 	parseLanguages(langs: []): string {
 		let text = '';
 		langs.forEach((lang: any, index: number) => {
-			text += (index ? ', ' : '') + lang?.language?.job_seeker;
+			text += (index ? ', ' : '') + lang?.language?.job_seeker + ' (' + lang.level + ')';
 		});
 		return text;
 	}

@@ -98,7 +98,6 @@ export class OfferDetailsFormComponent implements OnInit {
 	ngOnInit(): void {
 		this.initializeForm();
 		this.getOfferLetters();
-		this.getSalaryScaleUnits();
 		this.getOfferInformation();
 		this.getWebsiteSettings();
 		this.getCurrentUserData();
@@ -136,17 +135,16 @@ export class OfferDetailsFormComponent implements OnInit {
 
 	getOfferLetters(name = ''): void {
 		this.applicationDetailService.getOfferLetters({ name }).subscribe((data: any) => {
-			this.talentAcquisitionService.fillDropDownOption(data.docs).then((list: any) => {
-				this.offerLettersList = data.docs;
-				this.offerLettersInput.options = list;
+			const dropDownList = this.talentAcquisitionService.fillDropDownOption(data.docs);
+			this.offerLettersList = data.docs;
+			this.offerLettersInput.options = dropDownList;
 
-				// preselect first offer
-				if (data.docs && data.docs[0]) {
-					this.selectedOfferId = data.docs[0]._id;
-					this.offerLetters.patchValue(data.docs[0]._id);
-					this.offerLetterChanged({ id: this.selectedOfferId });
-				}
-			});
+			// preselect first offer
+			if (data.docs && data.docs[0]) {
+				this.selectedOfferId = data.docs[0]._id;
+				this.offerLetters.patchValue(data.docs[0]._id);
+				this.offerLetterChanged({ id: this.selectedOfferId });
+			}
 		});
 	}
 
@@ -185,7 +183,7 @@ export class OfferDetailsFormComponent implements OnInit {
 			const benefits = data.benefits;
 			this.totalBenefitsValue = data.sum;
 			this.noBenefits = !benefits.length;
-
+			this.totalBenefitsValue = data.sum;
 			if (!this.noBenefits) {
 				this.benefitsList = `<table class="benefits-container" cellpadding="0" cellspacing="0">
                                 <tr>
@@ -274,13 +272,13 @@ export class OfferDetailsFormComponent implements OnInit {
 		return this.formGroup.controls.benefitsInput as FormControl;
 	}
 
-	getSalaryScaleUnits(): void {
+	getSalaryScaleUnits(unitsList: any): void {
 		this.applicationDetailService.getSalaryScaleUnits().subscribe((scalesLevelsList: SalaryScaleLevel[]) => {
-			this.generateSalaryScaleLevelsDropDowns(scalesLevelsList);
+			this.generateSalaryScaleLevelsDropDowns(scalesLevelsList, unitsList);
 		});
 	}
 
-	generateSalaryScaleLevelsDropDowns(scalesLevelsList: SalaryScaleLevel[]): void {
+	generateSalaryScaleLevelsDropDowns(scalesLevelsList: SalaryScaleLevel[], unitsList: any): void {
 		scalesLevelsList.forEach((scaleLevel: SalaryScaleLevel, index: number) => {
 			this.salaryScaleLevels.push(
 				new FormGroup({
@@ -288,36 +286,47 @@ export class OfferDetailsFormComponent implements OnInit {
 				}),
 			);
 
-			this.talentAcquisitionService.fillDropDownOption(scaleLevel.units).then((list: any) => {
-				this.salaryScaleLevelInputs.push(
-					new Dropdown({
-						key: 'salaryScaleLevel',
-						label: scaleLevel.name,
-						value: '',
-						placeholder: '',
-						validation: {
-							required: true,
-						},
-						options: list.map((unit: any) => {
-							return {
-								id: index,
-								key: unit.key,
-								value: unit.value,
-							};
-						}),
-						config: {
-							hideTopLabel: true,
-						},
-					}),
-				);
+			const dropDownList = this.talentAcquisitionService.fillDropDownOption(scaleLevel.units);
+
+			// to preselect value
+			const item = dropDownList.find((unit1: any) => {
+				return unitsList.some((unit2: any) => {
+					return unit2._id === unit1.key;
+				});
 			});
+
+			this.salaryScaleLevelInputs.push(
+				new Dropdown({
+					key: 'salaryScaleLevel',
+					label: scaleLevel.name,
+					value: item ? item.key : '',
+					placeholder: '',
+					validation: {
+						required: true,
+					},
+					options: dropDownList.map((unit: any) => {
+						return {
+							id: index,
+							key: unit.key,
+							value: unit.value,
+						};
+					}),
+					config: {
+						hideTopLabel: true,
+					},
+				}),
+			);
+		});
+
+		setTimeout(() => {
+			this.generateSalaryScale();
 		});
 	}
 
 	getOfferInformation(): void {
 		this.applicationDetailService.getOfferInformation(this.applicationId).subscribe((data: any) => {
 			this.offerInformation = data;
-			this.fillPreselectedLevelsUnits(data.job_post.extra_details.salary_scale_units);
+			this.getSalaryScaleUnits(data.job_post.extra_details.salary_scale_units);
 		});
 	}
 
@@ -325,16 +334,6 @@ export class OfferDetailsFormComponent implements OnInit {
 		this.websiteSettingsService.getWebsiteSettings().subscribe((settings: any) => {
 			this.defaultCurrency = settings.default_currency;
 		});
-	}
-
-	fillPreselectedLevelsUnits(unitsList: any): void {
-		unitsList.forEach((unit: any, index: number) => {
-			if (this.levelGroup(index)) {
-				this.levelGroup(index).patchValue({ name: unit._id });
-			}
-		});
-
-		this.generateSalaryScale();
 	}
 
 	offerLetterChanged($event: any): void {
@@ -354,10 +353,12 @@ export class OfferDetailsFormComponent implements OnInit {
 	}
 
 	generateSalaryScale(): void {
-		this.formGroup.value.salaryScaleLevels.forEach((selectedUnit: any, index: number) => {
+		let first = true;
+		this.formGroup.value.salaryScaleLevels.forEach((selectedUnit: any) => {
 			if (selectedUnit.name) {
-				if (index === 0) {
+				if (first) {
 					this.scaleRangeParam = `?units=${selectedUnit.name}`;
+					first = false;
 				} else {
 					this.scaleRangeParam += `&units=${selectedUnit.name}`;
 				}
@@ -468,7 +469,6 @@ export class OfferDetailsFormComponent implements OnInit {
                         th, td {
                             border: 1px solid #f4f7fc;
                             padding: 12px 5px 4px;
-                            display: inline-block;
                             font-weight: normal;
                             text-align: left;
                             height: 43px;

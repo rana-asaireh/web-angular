@@ -6,7 +6,11 @@
 	<span class="font-weight-bold mr-1"> ({{ hiringManagerName }}) </span>
 	<span class="mr-1" *ngIf="sharedItem.accepted">{{ 'talent_acquisition.accepted_profile' | translate }}</span>
 	<span class="mr-1" *ngIf="!sharedItem.accepted">{{ 'talent_acquisition.rejected_profile' | translate }}</span>
-	<a [routerLink]="['/admin/talent-acquisition/application-details/' + application._id]" class="text-primary mr-1">
+	<a
+		[routerLink]="['/admin/talent-acquisition/candidate-search/profile/' + application.jobseeker._id]"
+		class="text-primary mr-1"
+		target="blank"
+	>
 		{{ application.jobseeker | fullName }}
 		{{ "'s" | translate }}
 		<span class="ml-1">{{ 'talent_acquisition.profile' | translate }}</span>
@@ -17,6 +21,7 @@
 		class="mx-2 cursor-pointer fs-13 text-primary font-weight-bold"
 		placement="right"
 		[ngbTooltip]="sharedItem.reason"
+		*ngIf="sharedItem.reason"
 	>
 		{{ 'talent_acquisition.reason?' | translate }}
 	</span>

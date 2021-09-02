@@ -14,6 +14,7 @@ import { ShareToAgencyModalComponent } from '../../../../../agency/share-to-agen
 import { AgencyService } from '../../../../../agency/services/agency.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { getDifferenceInDays } from '@shared/utilities/dates';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-published-post-item',
@@ -23,6 +24,7 @@ import { getDifferenceInDays } from '@shared/utilities/dates';
 export class PublishedPostItemComponent implements OnInit {
 	@Input() jobPost!: JobPost;
 	@Input() form: FormGroup = new FormGroup({});
+	@Input() websiteSettings!: WebsiteSettings;
 	@Output() deleteJobPostItem: EventEmitter<JobPost> = new EventEmitter();
 	@Output() reloadJobPost: EventEmitter<JobPost> = new EventEmitter();
 	@ViewChild('expiryDateModal') expiryDateModal: any;
@@ -34,6 +36,7 @@ export class PublishedPostItemComponent implements OnInit {
 	expiryDate!: Datepicker;
 	public nominationSectionCollapsed = true;
 	numberOfDaysOpen = 0;
+	agenciesString = '';
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -60,6 +63,7 @@ export class PublishedPostItemComponent implements OnInit {
 	init(): void {
 		this.getStatus();
 		this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(this.status);
+		this.agenciesString = this.getAgenciesString(this.jobPost);
 	}
 
 	getStatus(): void {
@@ -88,14 +92,18 @@ export class PublishedPostItemComponent implements OnInit {
 	shareToAgency(): void {
 		this.shareToAgencyModalReference = this.modalService.open(ShareToAgencyModalComponent, { centered: true });
 
-		this.shareToAgencyModalReference.result.then((data: any) => {
-			this.agencyService.shareJobToAgency(this.id, data.agencies).subscribe(() => {
-				this.toastService.show(this.translate.instant('agency.job_shared_successfully'), {
-					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
+		this.shareToAgencyModalReference.result.then(
+			(data: any) => {
+				this.agencyService.shareJobToAgency(this.id, data.agencies).subscribe(() => {
+					this.toastService.show(this.translate.instant('agency.job_shared_successfully'), {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+					this.reloadJobPost.emit();
 				});
-			});
-		});
+			},
+			() => {},
+		);
 	}
 
 	makeModalFullWidth(): void {
@@ -132,6 +140,8 @@ export class PublishedPostItemComponent implements OnInit {
 			this.openJobPostSubmit();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.SHARE_TO_AGENCY) {
 			this.shareToAgency();
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST) {
+			this.jobPostListService.copyJobPostAction(this.id);
 		} else {
 			this.openConfirmation(action);
 		}
@@ -194,5 +204,13 @@ export class PublishedPostItemComponent implements OnInit {
 		});
 		this.expiryDateForm = new FormGroup({});
 		this.expiryDateForm.addControl('expiryDate', this.inputsGenerator.generateFormControl(this.expiryDate));
+	}
+
+	getAgenciesString(jobPost: JobPost): string {
+		const arr: string[] = [];
+		jobPost.shared_with?.forEach(agency => {
+			arr.push(agency.agency.name);
+		});
+		return arr.join(', ');
 	}
 }
