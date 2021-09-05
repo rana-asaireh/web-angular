@@ -488,7 +488,9 @@
 			"yearly": "سنوي",
 			"salary_benefits": "مزايا الراتب",
 			"show_yearly_benefits": "عرض الفوائد السنوية",
-			"no_units_found": "لا توجد وحدات"
+			"no_units_found": "لا توجد وحدات",
+			"in_range_offer_requisition": "طلب عرض في النطاق",
+			"above_range_offer_requisition": "طلب العرض فوق النطاق"
 		},
 		"email_templates": {
 			"email_templates": "قوالب البريد الإلكتروني",

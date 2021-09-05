@@ -21,6 +21,7 @@ export class OfferRequisitionSubmitFormComponent implements OnInit {
 	@Input() type: string | null = '';
 	@Input() loading = false;
 	@Input() currentOfferRequisition: OfferRequisition | undefined;
+	@Input() inRange = false;
 	users = [];
 	selectedUsers: any[] = [];
 	approversLevelsCounter = new Counter({
@@ -112,10 +113,10 @@ export class OfferRequisitionSubmitFormComponent implements OnInit {
 		if (!this.currentOfferRequisition) {
 			return;
 		}
-		const req = {
-			approvers: this.currentOfferRequisition.final_approvers,
-		};
-
+		const approvers = this.inRange
+			? this.currentOfferRequisition.in_range_final_approvers
+			: this.currentOfferRequisition.above_range_final_approvers;
+		const req = { approvers };
 		if (req && req.approvers) {
 			this.formGroup.controls.approversLevelsCounter.patchValue(req.approvers.length);
 			this.formGroup = this.fb.group({
@@ -177,7 +178,10 @@ export class OfferRequisitionSubmitFormComponent implements OnInit {
 			};
 		});
 		const currentOptions: any[] = [];
-		this.currentOfferRequisition?.final_approvers?.forEach((finalApprover: FinalApprovers) => {
+		const approvers = this.inRange
+			? this.currentOfferRequisition?.in_range_final_approvers
+			: this.currentOfferRequisition?.above_range_final_approvers;
+		approvers?.forEach((finalApprover: FinalApprovers) => {
 			finalApprover.approvers.forEach((approver: User, index: number) => {
 				currentOptions?.unshift({
 					id: (this.approvers?.options?.length || -1) + index,
