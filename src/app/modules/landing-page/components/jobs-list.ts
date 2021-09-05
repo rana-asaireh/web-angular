@@ -21,12 +21,14 @@ export class JobsList {
 		];
 		let jobListTemplate = '';
 		return new Promise(resolve => {
+			console.log(options.componentsInputs);
 			this.jobSeekerJobsService.getJobsList(1, params).subscribe((data: any) => {
 				this.jobPosts = data;
+				jobListTemplate += `<h4 class="text-center text-primary jobs-list-title">${options.componentsInputs.title}</h4>`;
 				data.docs.forEach((jobPost: any) => {
 					jobListTemplate += `
-                    <div class=" col-md-6 mb-md-0 mb-3">
-                  <div class="light-shadow  mb-3  p-3 d-md-flex bg-white">
+                    <div class=" mb-md-0 mb-4">
+                  <div class="light-shadow  mb-2  p-3 d-md-flex bg-white">
                     <div class="d-flex justify-content-center align-items-center border p-5 mr-2">
                       <span class="material-icons text-primary fs-40">domain</span>
                     </div>
@@ -39,16 +41,15 @@ export class JobsList {
                       </div>
                       <div>${jobPost?.publishing_date}</div>
                       <div class="fs-12">
-                        <hyr-button
-                          type="button"
-                          classes="btn-link p-0"
-                          label="login.sign_up"
-                          data-link="/auth/jobseeker/signup"
-                        ></hyr-button>
-                        Signup
+                        <a
+                         class="text-primary translate"
+                          href="/auth/jobseeker/signup"
+                        >signup.signup</a>
+
                       </div>
                     </div>
                   </div>
+                  <a class="primary-radius text-white bg-primary translate  p-2 mb-4 fs-14 d-inline-block " href="jobs/jobs/details/${jobPost._id}">job_seeker.view_and_apply</a>
                 </div>
             `;
 				});
