@@ -27,7 +27,7 @@ export class JobPostDetailsPageComponent implements OnInit {
 		private router: Router,
 		private jobPostListService: JobPostListService,
 		private modalService: NgbModal,
-		private translateService: TranslateService,
+		public translateService: TranslateService,
 		private toastService: ToastService,
 		private currentUserService: CurrentUserService,
 		private location: Location,

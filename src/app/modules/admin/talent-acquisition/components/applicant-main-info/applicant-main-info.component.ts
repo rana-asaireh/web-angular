@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants';
 import { JobSeeker } from '@shared/models/applicant';
@@ -10,7 +11,7 @@ import { WorkExperience } from '@shared/models/work-experience.model';
 	styleUrls: ['./applicant-main-info.component.scss'],
 })
 export class ApplicantMainInfoComponent implements OnInit {
-	constructor() {}
+	constructor(public translateService: TranslateService) {}
 
 	@Input() jobSeekerData!: JobSeeker;
 	@Input() applicationDate = new Date();

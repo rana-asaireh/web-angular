@@ -23,8 +23,13 @@
 			{{ 'countries.' + field?.country?.job_seeker | translate: { Default: field?.country?.job_seeker } }}
 		</span>
 		<span class="text-body-color"
-			>{{ field?.start_date | date: 'mediumDate' }} {{ field?.currently_studying ? '' : ' - ' }}
-			{{ field?.currently_studying ? '' : (field?.end_date | date: 'mediumDate') }}
+			>{{ field?.start_date | localizedDate: 'mediumDate':undefined:translateService.currentLang }}
+			{{ field?.currently_studying ? '' : ' - ' }}
+			{{
+				field?.currently_studying
+					? ''
+					: (field?.end_date | localizedDate: 'mediumDate':undefined:translateService.currentLang)
+			}}
 			(<span *ngFor="let sec of field | period: (field?.currently_studying ? true : false)">
 				{{ sec | translate }} </span
 			>)

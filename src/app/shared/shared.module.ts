@@ -71,6 +71,7 @@ import { TreeViewChildComponent } from './components/tree-view/tree-view-child/t
 import { LanguageSelectorComponent } from './components/language-selector/language-selector.component';
 import { DropdownValuesRendererComponent } from './components/dropdown-values-renderer/dropdown-values-renderer.component';
 import { MapComponent } from './components/map/map.component';
+import { LocalizedDatePipe } from './pipes/localized-date.pipe';
 
 const components = [
 	TextBoxComponent,
@@ -129,10 +130,12 @@ const components = [
 	LanguageSelectorComponent,
 	DropdownValuesRendererComponent,
 	MapComponent,
+	SafeHtmlPipe,
+	LocalizedDatePipe,
 ];
 
 @NgModule({
-	declarations: [components, SafeHtmlPipe],
+	declarations: [components],
 	imports: [
 		CommonModule,
 		FormsModule,

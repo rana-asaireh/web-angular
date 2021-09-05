@@ -39,7 +39,9 @@
 
 				<span class="fs-13"
 					>{{ 'talent_acquisition.last_seen' | translate }}:
-					{{ profile.last_activity_date | date: 'd MMMM, y' }}</span
+					{{
+						profile.last_activity_date | localizedDate: 'd MMMM, y':undefined:translateService.currentLang
+					}}</span
 				>
 				<span class="fs-13 text-primary"
 					>{{ 'talent_acquisition.reference_id' | translate }}:

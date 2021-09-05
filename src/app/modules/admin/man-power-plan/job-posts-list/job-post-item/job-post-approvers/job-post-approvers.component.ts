@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 
 @Component({
@@ -9,7 +10,7 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 export class JobPostApproversComponent implements OnInit {
 	@Input() approvers: any[] = [];
 
-	constructor() {}
+	constructor(public translateService: TranslateService) {}
 
 	ngOnInit(): void {}
 

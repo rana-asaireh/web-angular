@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 
 @Component({
@@ -9,7 +10,7 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 export class JobPostSmallCardComponent implements OnInit {
 	@Input() jobPost!: JobPostGETModel;
 
-	constructor() {}
+	constructor(public translateService: TranslateService) {}
 
 	ngOnInit(): void {}
 }

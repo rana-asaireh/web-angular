@@ -10,18 +10,26 @@
 
 	<div class="row">
 		<span class="text-headings col-sm-6">{{ 'man_power_plan.date_created' | translate }}</span>
-		<span class="text-headings opacity-4 col-sm-6">:{{ jobPost.created_at | date: 'd MMMM, y' }}</span>
+		<span class="text-headings opacity-4 col-sm-6"
+			>:{{ jobPost.created_at | localizedDate: 'd MMMM, y':undefined:translateService.currentLang }}</span
+		>
 	</div>
 	<div class="row" *ngIf="jobPost.requisition_date">
 		<span class="text-headings col-sm-6">{{ 'man_power_plan.date_requested' | translate }}</span>
-		<span class="text-headings opacity-4 col-sm-6">:{{ jobPost.requisition_date | date: 'd MMMM, y' }}</span>
+		<span class="text-headings opacity-4 col-sm-6"
+			>:{{ jobPost.requisition_date | localizedDate: 'd MMMM, y':undefined:translateService.currentLang }}</span
+		>
 	</div>
 	<div class="row" *ngIf="jobPost.publishing_date">
 		<span class="text-headings col-sm-6">{{ 'man_power_plan.date_published' | translate }}</span>
-		<span class="text-headings opacity-4 col-sm-6">:{{ jobPost.publishing_date | date: 'd MMMM, y' }}</span>
+		<span class="text-headings opacity-4 col-sm-6"
+			>:{{ jobPost.publishing_date | localizedDate: 'd MMMM, y':undefined:translateService.currentLang }}</span
+		>
 	</div>
 	<div class="row" *ngIf="jobPost.closing_date">
 		<span class="text-headings col-sm-6">{{ 'man_power_plan.date_closed' | translate }}</span>
-		<span class="text-headings opacity-4 col-sm-6">:{{ jobPost.closing_date | date: 'd MMMM, y' }}</span>
+		<span class="text-headings opacity-4 col-sm-6"
+			>:{{ jobPost.closing_date | localizedDate: 'd MMMM, y':undefined:translateService.currentLang }}</span
+		>
 	</div>
 </div>

@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-candidate-history-item',
@@ -6,7 +7,7 @@ import { Component, Input, OnInit } from '@angular/core';
 	styleUrls: ['./candidate-history-item.component.scss'],
 })
 export class CandidateHistoryItemComponent implements OnInit {
-	constructor() {}
+	constructor(public translateService: TranslateService) {}
 
 	@Input() historyItem: any;
 	public isCollapsed = true;

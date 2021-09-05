@@ -6,6 +6,7 @@ import { FilesService } from '@shared/services/files.service';
 import { DomSanitizer } from '@angular/platform-browser';
 import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants';
 import { ProfileSkill } from '@shared/models/profile.model';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-candidate-card',
@@ -45,7 +46,11 @@ export class CandidateCardComponent implements OnInit {
 	profileImage!: any;
 	jobseekerSkills: ProfileSkill[] = [];
 
-	constructor(private filesService: FilesService, private sanitizer: DomSanitizer) {}
+	constructor(
+		private filesService: FilesService,
+		private sanitizer: DomSanitizer,
+		public translateService: TranslateService,
+	) {}
 
 	ngOnInit(): void {
 		this.currentExperience =

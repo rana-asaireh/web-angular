@@ -39,7 +39,6 @@ export class SharedActionComponent implements OnInit, OnChanges {
 	activeInterview: InterviewGETModel | undefined;
 	evaluationResults: EvaluationResult[] = [];
 	sharedWithHiringManager: any[] = [];
-	currentLang = '';
 
 	constructor(
 		private fullNamePipe: FullNamePipe,
@@ -47,7 +46,7 @@ export class SharedActionComponent implements OnInit, OnChanges {
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
 		private modalService: NgbModal,
-		private translateService: TranslateService,
+		public translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -59,7 +58,6 @@ export class SharedActionComponent implements OnInit, OnChanges {
 				}
 			});
 		}
-		this.currentLang = this.translateService.currentLang || this.translateService.defaultLang;
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {

@@ -8,7 +8,8 @@
 			</span>
 		</span>
 		<span class="fs-14"
-			>{{ 'talent_acquisition.applied_on' | translate }} {{ historyItem.createdAt | date: 'short' }}</span
+			>{{ 'talent_acquisition.applied_on' | translate }}
+			{{ historyItem.createdAt | localizedDate: 'short':undefined:translateService.currentLang }}</span
 		>
 	</div>
 	<div class="d-flex flex-column align-items-end">
@@ -31,7 +32,9 @@
 		<div>
 			<h6 class="">{{ 'talent_acquisition.communication_logs' | translate }}</h6>
 			<div class="text-capitalize fs-13 mt-3 border-bottom" *ngFor="let stage of historyItem?.stages">
-				<label class="fs-13">{{ stage?.at | date: 'short' }}</label>
+				<label class="fs-13">{{
+					stage?.at | localizedDate: 'short':undefined:translateService.currentLang
+				}}</label>
 				<div [ngSwitch]="stage.stage?.name">
 					<div *ngSwitchCase="'Applied'">
 						{{ 'talent_acquisition.candidate_has_been_applied_for_this_job' | translate }}

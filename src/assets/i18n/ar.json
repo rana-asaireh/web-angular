@@ -1501,7 +1501,8 @@
 		"reason_with_question_mark": "سبب؟",
 		"matching_score": "نتيجة المطابقة",
 		"applied": "مطبق",
-		"save_item": "Saveitem"
+		"save_item": "Saveitem",
+		"current_stage": "المرحلة الحالية"
 	},
 	"candidate_search": {
 		"all_candidates": "كل المرشحين",

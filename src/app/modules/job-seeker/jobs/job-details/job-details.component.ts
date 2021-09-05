@@ -10,6 +10,7 @@ import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { SocialButtonsComponent } from '@shared/components/social-buttons/social-buttons.component';
 import { JobQuestionnaireModalComponent } from '../job-questionnaire-modal/job-questionnaire-modal.component';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-job-details',
@@ -24,6 +25,7 @@ export class JobDetailsComponent implements OnInit {
 		private modalService: NgbModal,
 		private websiteSettings: WebsiteSettingsService,
 		private currentUserService: CurrentUserService,
+		public translateService: TranslateService,
 	) {}
 	mainInfoList: any[] = [];
 	jobId: string | null = '';

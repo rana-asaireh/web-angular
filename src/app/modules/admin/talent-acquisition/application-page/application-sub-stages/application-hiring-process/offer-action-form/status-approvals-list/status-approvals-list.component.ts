@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { HiringOfferModel } from '@shared/models/hiring-offer.model';
 
 @Component({
@@ -7,7 +8,7 @@ import { HiringOfferModel } from '@shared/models/hiring-offer.model';
 	styleUrls: ['./status-approvals-list.component.scss'],
 })
 export class StatusApprovalsListComponent implements OnInit {
-	constructor() {}
+	constructor(public translateService: TranslateService) {}
 
 	@Input() activeOffer!: HiringOfferModel;
 

@@ -1,5 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants';
 import { EvaluationResult } from '@shared/models/evaluation-results.model';
 import { Interviewer } from '@shared/models/interview.model';
@@ -25,6 +26,7 @@ export class EvaluationResultsComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		public modalService: NgbModal,
 		public evaluationResultsService: EvaluationResultsService,
+		public translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {

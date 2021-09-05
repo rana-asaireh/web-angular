@@ -97,11 +97,13 @@
 				</div>
 				<div class="d-flex">
 					<div class="col-lg-4">{{ 'talent_acquisition.date_shared' | translate }}:</div>
-					<span>{{ interview.created_at | date: 'd MMMM, y' }}</span>
+					<span>{{ interview.created_at | localizedDate: 'd MMMM, y':undefined:translate.currentLang }}</span>
 				</div>
 				<div class="d-flex" *ngIf="evaluationForm">
 					<div class="col-lg-4">{{ 'talent_acquisition.date_submitted' | translate }}:</div>
-					<span>{{ evaluationForm.createdAt | date: 'd MMMM, y' }}</span>
+					<span>{{
+						evaluationForm.createdAt | localizedDate: 'd MMMM, y':undefined:translate.currentLang
+					}}</span>
 				</div>
 
 				<div class="mx-md-3 mt-3 bg-body px-2 pt-2" *ngIf="evaluationForm && evaluationForm.comment">

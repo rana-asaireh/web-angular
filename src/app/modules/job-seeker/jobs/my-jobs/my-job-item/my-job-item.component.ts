@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { Applicant, Stage2 } from '@shared/models/applicant';
 import { STAGE_ACTIONS } from '@shared/constants';
 import { Stage } from '@shared/models/stages.model';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-my-job-item',
@@ -14,7 +15,7 @@ export class MyJobItemComponent implements OnInit {
 	stageActions = STAGE_ACTIONS;
 	currentStage: Stage | null = null;
 
-	constructor() {}
+	constructor(public translateService: TranslateService) {}
 
 	ngOnInit(): void {
 		this.jobItem.stages = (this.jobItem.stages as Array<Stage2>).reverse();

@@ -104,7 +104,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		private evaluationFormsService: EvaluationFormService,
 		private inputsGeneratorService: InputsGeneratorService,
 		private timezonesService: TimezonesService,
-		private translateService: TranslateService,
+		public translateService: TranslateService,
 		private fb: FormBuilder,
 		private modalService: NgbModal,
 		private locationsService: LocationsService,

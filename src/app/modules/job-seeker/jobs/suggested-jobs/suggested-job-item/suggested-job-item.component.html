@@ -18,11 +18,17 @@
 				{{ jobPost?.extra_details?.job_country?.job_post }}</span
 			>
 			<span class="fs-14" *ngIf="jobPost?.publishing_date"
-				>{{ 'job_seeker.job_posted_on' | translate }} {{ jobPost?.publishing_date | date: 'mediumDate' }}</span
+				>{{ 'job_seeker.job_posted_on' | translate }}
+				{{
+					jobPost?.publishing_date | localizedDate: 'mediumDate':undefined:translateService.currentLang
+				}}</span
 			>
 			<span class="fs-14" *ngIf="jobPost?.extra_details?.expiry_date"
 				>{{ 'job_seeker.closes_on' | translate }}
-				{{ jobPost?.extra_details?.expiry_date | date: 'd MMM, y' }}</span
+				{{
+					jobPost?.extra_details?.expiry_date
+						| localizedDate: 'd MMM, y':undefined:translateService.currentLang
+				}}</span
 			>
 			<div class="d-flex align-items-center justify-content-center mt-1">
 				<hyr-button

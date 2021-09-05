@@ -19,7 +19,8 @@
 			{{ applicant.jobseeker.current_country_of_residence?.job_post }}
 		</span>
 		<span class="fs-13" *ngIf="applicant.uploaded_by">
-			{{ 'talent_acquisition.upload_date' | translate }}: {{ applicant.uploaded_by.at | date: 'd MMM, y' }}
+			{{ 'talent_acquisition.upload_date' | translate }}:
+			{{ applicant.uploaded_by.at | localizedDate: 'd MMM, y':undefined:translateService.currentLang }}
 		</span>
 		<span class="fs-13">
 			<span *ngIf="applicant.uploaded_by">

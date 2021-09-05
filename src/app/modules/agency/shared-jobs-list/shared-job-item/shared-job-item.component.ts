@@ -1,6 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { AgencySharedJob } from '@shared/models/agency-shared-jobs.model';
@@ -21,6 +22,7 @@ export class SharedJobItemComponent implements OnInit {
 		private router: Router,
 		private inputsGeneratorService: InputsGeneratorService,
 		public agenciesService: AgencyService,
+		public translate: TranslateService,
 	) {}
 
 	ngOnInit(): void {

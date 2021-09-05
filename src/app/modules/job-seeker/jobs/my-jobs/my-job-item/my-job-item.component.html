@@ -9,11 +9,16 @@
 			</span>
 			<span class="fs-14"
 				>{{ 'job_seeker.job_posted_on' | translate }}
-				{{ jobItem.job_post.publishing_date | date: 'd MMM, y' }}</span
+				{{
+					jobItem.job_post.publishing_date | localizedDate: 'd MMM, y':undefined:translateService.currentLang
+				}}</span
 			>
 			<span class="fs-14"
 				>{{ 'job_seeker.closes_on' | translate }}
-				{{ jobItem.job_post.extra_details.expiry_date | date: 'd MMM, y' }}</span
+				{{
+					jobItem.job_post.extra_details.expiry_date
+						| localizedDate: 'd MMM, y':undefined:translateService.currentLang
+				}}</span
 			>
 		</div>
 		<div class="d-flex flex-column align-items-end">

@@ -9,7 +9,9 @@
 			[ngClass]="isLast ? 'mb-1' : 'mb-3'"
 			*ngFor="let log of logs.stages; last as isLast"
 		>
-			<span class="fs-13 opacity-2">{{ log.at | date: 'd MMM, y - h:mm a' }}</span>
+			<span class="fs-13 opacity-2">{{
+				log.at | localizedDate: 'd MMM, y - h:mm a':undefined:translateService.currentLang
+			}}</span>
 			<div *ngIf="log.by; else elseBlock" class="font-weight-bold">
 				<span class="font-weight-bold mr-1">{{ 'talent_acquisition.moved_to' | translate }}</span>
 				<span class="font-weight-bold text-primary mr-1">{{ log.stage.name }}</span>
@@ -31,7 +33,9 @@
 					<span class="text-capitalize font-weight-bold">
 						{{ comment.by && comment.by.first_name + ' ' + comment.by.last_name }}</span
 					>
-					<span class="fs-13 opacity-2">{{ comment.at | date: 'd MMM, y h:mm a' }}</span>
+					<span class="fs-13 opacity-2">{{
+						comment.at | localizedDate: 'd MMM, y h:mm a':undefined:translateService.currentLang
+					}}</span>
 					<span class="font-italic opacity-4">"{{ comment.comment }}"</span>
 					<span class="font-italic opacity-4" *ngIf="comment.reason">
 						{{ 'talent_acquisition.reason' | translate }}: "{{ comment.reason }}"
