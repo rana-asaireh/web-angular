@@ -9,6 +9,7 @@
 			[ngClass]="[
 				form.controls[this.input.key]?.value ? 'checked' : '',
 				input.config?.isCard ? 'is-card lg light-shadow primary-radius' : '',
+				input.config?.aditionalClassess ? input.config?.aditionalClassess : '',
 				input.config?.icon || input.config?.withImage
 					? 'is-icon d-flex flex-column p-4 m-1 font-weight-bold text-capitalize'
 					: '',

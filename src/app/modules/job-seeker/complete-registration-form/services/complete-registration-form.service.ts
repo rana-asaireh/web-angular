@@ -20,7 +20,9 @@ export class CompleteRegistrationFormService {
 		return this.http.get(`${apiPaths.jobSeeker.getCompleteSignupValues}/${order + 1 > 4 ? 4 : order + 1}`).pipe(
 			map((data: any) => {
 				data.sections.map((section: any) => {
-					section.fields.value = section.value;
+					if (section.value) {
+						section.fields.value = section.value;
+					}
 					this.stepSectionsValues[section.label] = section.fields;
 				});
 
@@ -64,6 +66,12 @@ export class CompleteRegistrationFormService {
 							name: section.label,
 							fields: {
 								education_information: formGroup[section.label]?.map((education: any) => {
+									if (education?.university_or_school?.length) {
+										education.university_or_school =
+											education.university_or_school[0]?.id ||
+											education.university_or_school[0]?.name ||
+											education.university_or_school[0];
+									}
 									if (!education.currently_studying) {
 										education.currently_studying = false;
 									}
@@ -197,5 +205,14 @@ export class CompleteRegistrationFormService {
 			return { exists: false };
 		}
 		return { exists: false };
+	}
+
+	getFieldValue(fieldName: string, formData: any): any {
+		const fieldData = formData.filter((field: any) => field.name === fieldName);
+
+		if (fieldData) {
+			return fieldData[0]?.value;
+		}
+		return '';
 	}
 }

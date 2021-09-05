@@ -3,13 +3,18 @@ import { Component, Input, OnInit, ChangeDetectorRef } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
+import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { getPaginationInitials } from '@shared/constants';
 import { Applicants } from '@shared/models/applicant';
 import { FilterAccordionSection } from '@shared/models/filterAccordionSection.model';
 import { Pagination } from '@shared/models/pagination.model';
+import { downloadFile } from '@shared/utilities/download-file';
 import { scrollTo } from '@shared/utilities/scroll-to';
+import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
 import { ProcessFiltersService } from '../../admin/talent-acquisition/candidate-search/candidates-list/process-filters.service';
 import { FiltersSchemaService } from '../../job-seeker/jobs/all-jobs/filters-schema.service';
 import { AgencyService } from '../services/agency.service';
@@ -27,18 +32,44 @@ export class AgencyApplicationsListComponent implements OnInit {
 	filterParams: { name: string; value: string }[] = [];
 	params = {};
 	formGroup: FormGroup = new FormGroup({});
+	bulkCVFormGroup: FormGroup = new FormGroup({});
+	bulkCvs!: FileUpload;
 
 	constructor(
 		private location: Location,
 		private translateService: TranslateService,
-		private agencyService: AgencyService,
+		public agencyService: AgencyService,
 		private router: Router,
 		private filterService: FiltersSchemaService,
 		private ref: ChangeDetectorRef,
 		private processFilterService: ProcessFiltersService,
+		private inputsGeneratorService: InputsGeneratorService,
 	) {}
 
 	ngOnInit(): void {
+		this.bulkCvs = new FileUpload({
+			key: 'bulCvs',
+			label: 'agency.import_bulk_cv',
+			config: {
+				accept: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel',
+				hideTopLabel: true,
+				asButton: true,
+				buttonClasses: 'btn-primary w-100',
+				showPreviewContainer: false,
+				customValidator: (file: File): Observable<boolean> => {
+					return this.agencyService.validateCvsFile(file, this.jobInfo?.jobId || '').pipe(
+						map((result: any) => {
+							if (!result) {
+								this.loadApplicationList();
+							}
+							return result;
+						}),
+					);
+				},
+				classes: 'w-100',
+			},
+		});
+		this.bulkCVFormGroup = this.inputsGeneratorService.generateFormGroup([this.bulkCvs]);
 		this.loadApplicationList();
 	}
 
@@ -224,5 +255,14 @@ export class AgencyApplicationsListComponent implements OnInit {
 
 	redirectToJobDetails(): void {
 		this.router.navigate(['agency/job-details/' + this.jobInfo?.jobId]);
+	}
+
+	downloadBulkCvTemplate(): void {
+		this.agencyService.getBulkCvTemplate().subscribe(fileData => {
+			const blob = new Blob([fileData], {
+				type: 'application/octet-stream',
+			});
+			downloadFile('template.xls', blob);
+		});
 	}
 }

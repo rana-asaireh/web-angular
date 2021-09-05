@@ -40,7 +40,15 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 	// generate inputs schemas
 	country = this.schemaGeneratorService.generateSchema('country');
 	city = this.schemaGeneratorService.generateSchema('city');
-	universityOrSchool = this.schemaGeneratorService.generateSchema('university_or_school', true);
+	universityOrSchool = this.schemaGeneratorService.generateSchema(
+		'university_or_school',
+		true,
+		undefined,
+		undefined,
+		{
+			maxSelectedItems: 1,
+		},
+	);
 	fieldOfStudy = this.schemaGeneratorService.generateSchema('field_of_study', true);
 	educationalQualification = this.schemaGeneratorService.generateSchema('educational_qualification');
 	gradingSystem = this.schemaGeneratorService.generateSchema('grading_system', false);
@@ -59,9 +67,7 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 		private completeRegistrationFormService: CompleteRegistrationFormService,
 	) {}
 
-	ngOnInit(): void {
-		// this.initializeSchema();
-	}
+	ngOnInit(): void {}
 
 	initializeSchema(): void {
 		this.country = this.schemaGeneratorService.generateSchema(
@@ -75,6 +81,11 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 		this.universityOrSchool = this.schemaGeneratorService.generateSchema(
 			'university_or_school',
 			this.completeRegistrationFormService.getFieldValidation('university_or_school', this.fields).exists || true,
+			undefined,
+			undefined,
+			{
+				maxSelectedItems: 1,
+			},
 		);
 		this.fieldOfStudy = this.schemaGeneratorService.generateSchema(
 			'field_of_study',
@@ -107,10 +118,6 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 		);
 
 		this.addNewForm();
-
-		// if (this.websiteSettings) {
-		// 	this.setDefaultValues(this.websiteSettings);
-		// }
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -124,39 +131,48 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 		// for new user registration
 		if (changes?.sectionFormData?.currentValue?.value?.length === 0 && this.educationForms.length < 1) {
 			this.initializeSchema();
-		} else {
-			changes?.sectionFormData?.currentValue?.value.map((item: any) => {
-				// in update case dont init more forms than number of already saved
-				if (this.educationForms.length < changes?.sectionFormData?.currentValue?.value?.length) {
-					this.initializeSchema();
-				}
+		} else if (changes?.sectionFormData?.currentValue?.value || this.sectionFormData.value) {
+			this.fillFormValues(changes?.sectionFormData?.currentValue?.value || this.sectionFormData.value);
+		}
+	}
 
-				// if selected option not available in response page then push it
-				for (const [key] of Object?.entries(item)) {
-					this.pushAlreadySelectedItemToOptions(key, item);
-				}
+	fillFormValues(formValues: any): void {
+		formValues.map((item: any) => {
+			// in update case dont init more forms than number of already saved
+			if (this.educationForms.length < formValues?.length) {
+				this.initializeSchema();
+			}
 
-				this.educationsList.push({
-					city: item.city?._id,
-					country: item.country?._id,
-					educational_qualification: item.educational_qualification?._id,
-					field_of_study: item.field_of_study?._id,
-					grade: item.grade,
-					grading_system: item.grading_system,
-					start_date: generateDateObject(item.start_date),
-					end_date: generateDateObject(item.end_date),
-					currently_studying: item.currently_studying,
-					university_or_school: item.university_or_school?._id,
-				});
+			// if selected option not available in response page then push it
+			for (const [key] of Object?.entries(item)) {
+				this.pushAlreadySelectedItemToOptions(key, item);
+			}
 
-				if (this.grade.validation) {
-					this.grade.validation.max = item.grading_system;
-				}
+			this.educationsList.push({
+				city: item.city?._id,
+				country: item.country?._id,
+				educational_qualification: item.educational_qualification?._id,
+				field_of_study: item.field_of_study?._id,
+				grade: item.grade,
+				grading_system: item.grading_system,
+				start_date: generateDateObject(item.start_date),
+				end_date: generateDateObject(item.end_date),
+				currently_studying: item.currently_studying,
+				university_or_school: [
+					{
+						name: item.university_or_school?.job_seeker,
+						id: item.university_or_school?._id,
+					},
+				],
 			});
 
-			this.ref.detectChanges();
-			this.educationForms.patchValue(this.educationsList);
-		}
+			if (this.grade.validation) {
+				this.grade.validation.max = item.grading_system;
+			}
+		});
+
+		this.ref.detectChanges();
+		this.educationForms.patchValue(this.educationsList);
 	}
 
 	// get educationForms group control
@@ -181,7 +197,7 @@ export class EducationsFormComponent implements OnInit, OnChanges {
 	generateNewGroup(): FormGroup {
 		const formGroups = {};
 		this.fieldsList.forEach((field: any) => {
-			if (field.name) {
+			if (field.name && this[camelCase(field.name)]) {
 				formGroups[field.name] = this.inputsGenerator.generateFormControl(this[camelCase(field.name)]);
 			}
 		});

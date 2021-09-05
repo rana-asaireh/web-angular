@@ -25,7 +25,10 @@
 		>
 			<ng-option [value]="''" [disabled]="true">{{ 'others.shared.select.placeholder' | translate }}</ng-option>
 			<ng-option *ngFor="let option of input.options" [value]="option.key">
-				{{ input.config?.translationsPrefix + '.' + option.value | translate: { Default: option.value } }}
+				<span class="text-wrap" *ngIf="!option.html">{{
+					input.config?.translationsPrefix + '.' + option.value | translate: { Default: option.value }
+				}}</span>
+				<div *ngIf="option.html" [innerHTML]="option.value"></div>
 			</ng-option>
 		</ng-select>
 	</div>
@@ -33,7 +36,7 @@
 	<div class="input-group" *ngIf="input?.config?.isTagMenu">
 		<ng-select
 			class="select-menu w-100"
-			[items]="tagsList"
+			[items]="input.options || tagsList"
 			[formControlName]="input.key"
 			(change)="dropdownChanged.emit($event)"
 			[addTag]="addNewTag"
@@ -43,6 +46,7 @@
 			bindLabel="name"
 			[placeholder]="input['placeholder'] || '' | translate"
 			(scrollToEnd)="scrolledToEnd()"
+			[maxSelectedItems]="input.config?.maxSelectedItems"
 		>
 			<ng-template ng-tag-tmp let-search="searchTerm">
 				<b class="text-danger">{{ input.config?.customTagHint | translate }}</b>

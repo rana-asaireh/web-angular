@@ -5,6 +5,7 @@ import { ExperienceLevelsComponent } from '../experience-levels/experience-level
 import { FunctionalAreasComponent } from '../functional-area/functional-areas.component';
 import { GendersComponent } from '../genders/genders.component';
 import { LanguagesComponent } from '../languages/languages.component';
+import { LocationsComponent } from '../locations/locations.component';
 import { MaritalStatusesComponent } from '../marital-status/marital-statuses.component';
 import { SectorsComponent } from '../sectors/sectors.component';
 import { SkillsComponent } from '../skills/skills.component';
@@ -25,6 +26,7 @@ const routes: Routes = [
 	{ path: 'visa-status', component: VisaStatusesComponent },
 	{ path: 'skills', component: SkillsComponent },
 	{ path: 'languages', component: LanguagesComponent },
+	{ path: 'locations', component: LocationsComponent },
 ];
 
 export default routes;

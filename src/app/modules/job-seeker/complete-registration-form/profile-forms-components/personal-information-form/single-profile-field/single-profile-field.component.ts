@@ -141,28 +141,54 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 			if (changes?.sectionFormData?.currentValue) {
 				if (this.formGroup.controls[this.fieldName]) {
 					this.ref.detectChanges();
-					if (this.getFieldValue(this.fieldName)) {
-						if (this.inputSchema.type === 'dropdown' && this.getFieldValue(this.fieldName)?._id) {
+					if (this.completeRegistrationFormService.getFieldValue(this.fieldName, this.sectionFormData)) {
+						if (
+							this.inputSchema.type === 'dropdown' &&
+							this.completeRegistrationFormService.getFieldValue(this.fieldName, this.sectionFormData)
+								?._id
+						) {
 							this.inputSchema.options?.push({
 								id: this.inputSchema?.options.length,
-								key: this.getFieldValue(this.fieldName)?._id,
-								value: this.getFieldValue(this.fieldName)?.job_seeker,
+								key: this.completeRegistrationFormService.getFieldValue(
+									this.fieldName,
+									this.sectionFormData,
+								)?._id,
+								value: this.completeRegistrationFormService.getFieldValue(
+									this.fieldName,
+									this.sectionFormData,
+								)?.job_seeker,
 							});
 
 							if (changes.field.currentValue.name === 'current_country_of_residence') {
 								this.dropDownChanged({
 									input: { key: 'current_country_of_residence' },
-									id: this.getFieldValue(this.fieldName)?._id,
+									id: this.completeRegistrationFormService.getFieldValue(
+										this.fieldName,
+										this.sectionFormData,
+									)?._id,
 								});
 							}
 
-							this.formGroup.controls[this.fieldName].patchValue(this.getFieldValue(this.fieldName)._id);
+							this.formGroup.controls[this.fieldName].patchValue(
+								this.completeRegistrationFormService.getFieldValue(this.fieldName, this.sectionFormData)
+									._id,
+							);
 						} else if (this.inputSchema.type === 'date') {
 							this.formGroup.controls[this.fieldName].patchValue(
-								generateDateObject(this.getFieldValue(this.fieldName)),
+								generateDateObject(
+									this.completeRegistrationFormService.getFieldValue(
+										this.fieldName,
+										this.sectionFormData,
+									),
+								),
 							);
 						} else {
-							this.formGroup.controls[this.fieldName].patchValue(this.getFieldValue(this.fieldName));
+							this.formGroup.controls[this.fieldName].patchValue(
+								this.completeRegistrationFormService.getFieldValue(
+									this.fieldName,
+									this.sectionFormData,
+								),
+							);
 						}
 					}
 				}
@@ -254,14 +280,5 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 				this.getCountriesList();
 				break;
 		}
-	}
-
-	getFieldValue(fieldName: string): any {
-		const fieldData = this.sectionFormData.filter((field: any) => field.name === fieldName);
-
-		if (fieldData) {
-			return fieldData[0]?.value;
-		}
-		return '';
 	}
 }
