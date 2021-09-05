@@ -1,3 +1,4 @@
+import { JobTemplateService } from '../../services/job-template.service';
 import { OrgStructure, Unit, Level } from '@shared/models/org-structure';
 import {
 	Component,
@@ -189,6 +190,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		private listService: ListService,
 		private languagesService: LanguagesService,
 		private skillsService: SkillsService,
+		private jobTemplteService: JobTemplateService,
 	) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -283,6 +285,8 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 				this.onOrgStructureLevelUnitSelected(level, true);
 			});
 			this.label = 'settings.admin.forms.edit';
+		} else if (!changes?.formValue?.currentValue) {
+			this.getSuggestedJobCode();
 		}
 		if (changes.websiteSettings?.currentValue && this.websiteSettings) {
 			this.setDefaultValues(this.websiteSettings);
@@ -366,6 +370,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 				label: '',
 				config: {
 					hideTopLabel: true,
+                    isSearchable: true,
 				},
 				// here we need to filter salary scale unit dropdown to show the selected
 				options: level.units?.map((unit, unitIndex) => {
@@ -572,5 +577,10 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 				this.sector,
 			);
 		}
+	}
+	getSuggestedJobCode(): void {
+		this.jobTemplteService.getSuggestedJobCode().subscribe((result: { job_code: number }) => {
+			this.formGroup.get('job_code')?.patchValue(result.job_code);
+		});
 	}
 }

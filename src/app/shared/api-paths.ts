@@ -196,6 +196,7 @@ export const apiPaths = {
 			create: `${environment.apiPath}/job-templates/`,
 			update: `${environment.apiPath}/job-templates/{id}`,
 			delete: `${environment.apiPath}/job-templates/{id}`,
+			getSuggested: `${environment.apiPath}/job-templates/job-code-suggestion`,
 		},
 		jobQuestions: {
 			getAll: `${environment.apiPath}/questionnaires/`,
