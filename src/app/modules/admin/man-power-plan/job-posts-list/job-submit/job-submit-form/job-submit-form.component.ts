@@ -1510,6 +1510,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				label: '',
 				config: {
 					hideTopLabel: true,
+                    isSearchable: true,
 				},
 				validation: {
 					required: !index,

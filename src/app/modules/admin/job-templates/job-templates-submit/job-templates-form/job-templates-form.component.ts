@@ -370,6 +370,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 				label: '',
 				config: {
 					hideTopLabel: true,
+                    isSearchable: true,
 				},
 				// here we need to filter salary scale unit dropdown to show the selected
 				options: level.units?.map((unit, unitIndex) => {
