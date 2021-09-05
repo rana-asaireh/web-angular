@@ -49,7 +49,7 @@ export class JobsList {
                       </div>
                     </div>
                   </div>
-                  <a class="primary-radius text-white bg-primary translate  p-2 mb-4 fs-14 d-inline-block " href="jobs/jobs/details/${jobPost._id}">job_seeker.view_and_apply</a>
+                  <a class="primary-radius text-white bg-primary translate  p-2 mb-4 fs-14 d-inline-block " href="/jobs/details/${jobPost._id}">job_seeker.view_and_apply</a>
                 </div>
             `;
 				});

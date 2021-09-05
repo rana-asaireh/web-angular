@@ -146,7 +146,6 @@ export class LandingPageWrapperComponent implements OnInit {
 
 	attachClickEvents(): void {
 		Array.from(document.querySelectorAll('[data-click]')).forEach((link: any) => {
-			console.log(link?.dataset?.click);
 			link.addEventListener('click', this.methodsList[link?.dataset?.click]);
 		});
 	}

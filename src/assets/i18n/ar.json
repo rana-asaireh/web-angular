@@ -1633,7 +1633,8 @@
 		"job_seeker": "الباحث عن عمل",
 		"job_post": "الوظيفة",
 		"sign_up": "الاشتراك",
-		"submitted_successfully": "تم الإرسال بنجاح"
+		"submitted_successfully": "تم الإرسال بنجاح",
+        "landing_page_updated_successfully": "تم تحديث الصفحة الرئيسية بنجاح"
 	},
 	"data_translations": {
 		"Engineering & Construction": "الهندسة و البناء",

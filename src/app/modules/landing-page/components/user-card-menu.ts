@@ -22,7 +22,7 @@ export class UserCardMenu {
                     .dropdown-card-menu-container .drop-btn {
                       background-color: var(--body);
                       border: none;
-                      min-height: 48px;
+                      min-height: 50px;
                     }
 
                     .dropdown-card-menu-container {

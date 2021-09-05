@@ -1710,7 +1710,8 @@
 		"job_seeker": "Job Seeker",
 		"job_post": "Job Post",
 		"sign_up": "Sign up",
-		"submitted_successfully": "Submitted successfully"
+		"submitted_successfully": "Submitted successfully",
+        "landing_page_updated_successfully": "Landing page updated successfully"
 	},
 	"data_translations": {}
 }

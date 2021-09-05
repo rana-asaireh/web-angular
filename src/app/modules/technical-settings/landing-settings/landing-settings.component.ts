@@ -3,6 +3,9 @@ import { FormGroup } from '@angular/forms';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { LandingService } from '../../landing-page/services/landing.service';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-landing-settings',
@@ -41,7 +44,12 @@ export class LandingSettingsComponent implements OnInit {
 			classes: 'bg-black text-white',
 		},
 	});
-	constructor(private inputGeneratorService: InputsGeneratorService, private landingService: LandingService) {}
+	constructor(
+		private inputGeneratorService: InputsGeneratorService,
+		private landingService: LandingService,
+		private translateService: TranslateService,
+		private toastService: ToastService,
+	) {}
 
 	ngOnInit(): void {
 		this.formGroup = this.inputGeneratorService.generateFormGroup([
@@ -60,7 +68,6 @@ export class LandingSettingsComponent implements OnInit {
 	}
 
 	formSubmitted(): void {
-		console.log(this.formGroup);
 		this.landingService
 			.updateLandingPage(
 				`
@@ -69,7 +76,13 @@ export class LandingSettingsComponent implements OnInit {
 		    ${this.formGroup.value.html_editor}`,
 			)
 			.subscribe(() => {
-				console.log('updated successfully');
+				this.toastService.show(
+					this.translateService.instant('technical_settings.landing_page_updated_successfully'),
+					{
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
 			});
 	}
 }
