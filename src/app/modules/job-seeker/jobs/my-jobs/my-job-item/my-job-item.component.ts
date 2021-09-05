@@ -19,22 +19,20 @@ export class MyJobItemComponent implements OnInit {
 	ngOnInit(): void {
 		this.jobItem.stages = (this.jobItem.stages as Array<Stage2>).reverse();
 		this.currentStage =
-			this.jobItem.job_post.stages_clone?.find((stage: Stage) => {
+			this.jobItem.job_post?.stages_clone?.find((stage: Stage) => {
 				return stage._id === this.jobItem.current_stage.stage._id;
 			}) || null;
 	}
 
 	getActiveStageIndex(): number {
-		return (
-			this.jobItem.stages?.findIndex((stage: Stage2) => {
-				return (this.jobItem.current_stage.stage.name as string) === stage.stage;
-			}) || -1
-		);
+		return this.jobItem.job_post?.stages_clone?.findIndex((stage: Stage) => {
+			return this.currentStage?._id === stage._id;
+		});
 	}
 
 	isStage(actionName: string): boolean {
-		if (this.jobItem.current_stage.stage.actions) {
-			return !!this.jobItem.current_stage.stage.actions.find(actionItem => {
+		if (this.currentStage?.actions) {
+			return !!this.currentStage?.actions.find(actionItem => {
 				return actionItem.name === actionName;
 			});
 		}
