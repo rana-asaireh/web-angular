@@ -68,32 +68,32 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 			{
 				id: 6,
 				key: DROPDOWN_VALUES.EDUCATION_LEVELS,
-				value: this.translateService.instant('settings.dropdown_values.educationLevels'),
+				value: this.translateService.instant('settings.dropdown_values.education_levels'),
 			},
 			{
 				id: 7,
 				key: DROPDOWN_VALUES.STUDY_MAJORS,
-				value: this.translateService.instant('settings.dropdown_values.studyMajors'),
+				value: this.translateService.instant('settings.dropdown_values.study_majors'),
 			},
 			{
 				id: 8,
 				key: DROPDOWN_VALUES.EXPERIENCE_LEVELS,
-				value: this.translateService.instant('settings.dropdown_values.experienceLevels'),
+				value: this.translateService.instant('settings.dropdown_values.experience_levels'),
 			},
 			{
 				id: 9,
 				key: DROPDOWN_VALUES.GENDERS,
-				value: this.translateService.instant('settings.dropdown_values.genders'),
+				value: this.translateService.instant('settings.dropdown_values.gender'),
 			},
 			{
 				id: 10,
 				key: DROPDOWN_VALUES.MARITAL_STATUSES,
-				value: this.translateService.instant('settings.dropdown_values.maritalStatuses'),
+				value: this.translateService.instant('settings.dropdown_values.marital_statuses'),
 			},
 			{
 				id: 11,
 				key: DROPDOWN_VALUES.VISA_STATUSES,
-				value: this.translateService.instant('settings.dropdown_values.visaStatuses'),
+				value: this.translateService.instant('settings.dropdown_values.visa_statuses'),
 			},
 			{
 				id: 12,
@@ -113,12 +113,27 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 			{
 				id: 15,
 				key: DROPDOWN_VALUES.JOB_TYPES,
-				value: this.translateService.instant('settings.dropdown_values.jobTypes'),
+				value: this.translateService.instant('settings.dropdown_values.job_types'),
 			},
 			{
 				id: 16,
 				key: DROPDOWN_VALUES.DEPARTMENTS,
 				value: this.translateService.instant('settings.dropdown_values.departments'),
+			},
+			{
+				id: 17,
+				key: DROPDOWN_VALUES.LOCATIONS,
+				value: this.translateService.instant('settings.dropdown_values.locations'),
+			},
+			{
+				id: 18,
+				key: DROPDOWN_VALUES.HIRING_SOURCES,
+				value: this.translateService.instant('settings.dropdown_values.hiring_sources'),
+			},
+			{
+				id: 19,
+				key: DROPDOWN_VALUES.HIRING_TYPES,
+				value: this.translateService.instant('settings.dropdown_values.hiring_types'),
 			},
 		],
 		validation: {
