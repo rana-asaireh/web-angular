@@ -18,12 +18,12 @@
 			<div class="d-flex flex-column justify-content-between px-3 w-100">
 				<div class="row my-1">
 					<hyr-form-input
-						class="col-12 col-md-4 mb-2 mb-md-0"
+						class="col-12 col-md-4 mb-2 mb-md-0 pr-md-0"
 						[input]="firstName"
 						[form]="form"
 					></hyr-form-input>
 					<hyr-form-input
-						class="col-12 col-md-4 mb-2 mb-md-0"
+						class="col-12 col-md-4 mb-2 mb-md-0 pr-md-0"
 						[input]="lastName"
 						[form]="form"
 					></hyr-form-input>
@@ -31,9 +31,13 @@
 				</div>
 
 				<div class="row my-1">
-					<hyr-form-input class="col-12 col-md-4" [input]="mobileNumber" [form]="form"></hyr-form-input>
 					<hyr-form-input
-						class="col-12 col-md-4 text-capitalize w-100"
+						class="col-12 col-md-4 pr-md-0"
+						[input]="mobileNumber"
+						[form]="form"
+					></hyr-form-input>
+					<hyr-form-input
+						class="col-12 col-md-4 pr-md-0 text-capitalize w-100"
 						[class]="'w-100'"
 						[input]="roles"
 						[form]="form"
