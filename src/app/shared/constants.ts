@@ -458,6 +458,9 @@ export enum DROPDOWN_VALUES {
 	BENEFITS = 'benefits',
 	JOB_TYPES = 'jobTypes',
 	DEPARTMENTS = 'departments',
+	LOCATIONS = 'departments',
+	HIRING_TYPES = 'hiringTypes',
+	HIRING_SOURCES = 'hiringSources',
 }
 export const WEBSITE_TITLES = {
 	SAMSUNG: 'Samsung Engineering',

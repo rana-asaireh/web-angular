@@ -189,7 +189,12 @@
 			"locations.restored_successfully": "Location restored successfully",
 			"locations.delete_confirmation": "Are you sure you want to delete this location?",
 			"locations.restore_confirmation": "Are you sure you want to restore this location?",
-			"locations.show_on_map": "Show On Map"
+			"locations.show_on_map": "Show On Map",
+			"education_levels": "Education Levels",
+			"study_majors": "Study Majors",
+			"experience_levels": "Experience Levels",
+			"marital_statuses": "Marital Statuses",
+			"visa_statuses": "Visa Statuses"
 		},
 		"upload_not_done": "File upload is not done yet",
 		"roles.list.header_text": "Roles list",
@@ -365,7 +370,7 @@
 			"jobTemplates_list": "Job Templates - List",
 			"jobTemplates_create_update_delete": "Job Templates - Create - Update - Delete",
 			"folders_update": "Folders - Update",
-			"emailTemplates_update": "Email Templates - Update", 
+			"emailTemplates_update": "Email Templates - Update",
 			"salaryRange_list": "Salary Range - List",
 			"salaryRange_create": "Salary Range - Create",
 			"salaryRange_update": "Salary Range - Update",
