@@ -10,3 +10,9 @@
 	width: 1px;
 	background-color: $border-color;
 }
+
+:host-context([dir='rtl']) {
+	.navbar {
+		padding: 0px;
+	}
+}

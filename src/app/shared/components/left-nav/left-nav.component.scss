@@ -3,11 +3,11 @@
 .left-nav {
 	position: relative;
 	.top-ul {
-		width: 96px;
+		width: 80px;
 	}
 
 	li {
-		margin-bottom: 15px;
+		margin-bottom: 10px;
 	}
 
 	.nav-link {
@@ -26,12 +26,12 @@
 		min-height: 100%;
 		transition: width 0.15s ease-in-out, padding 0.15s ease-in-out;
 		position: absolute;
-		left: 96px;
+		left: 80px;
 		top: 0;
 	}
 
 	@include media-breakpoint-down('md') {
-		width: 96px;
+		width: 80px;
 		.sub-nav {
 			position: absolute;
 			padding: 0;
@@ -118,7 +118,7 @@
 	.left-nav {
 		.sub-nav {
 			left: 0;
-			right: 96px;
+			right: 80px;
 		}
 	}
 }
