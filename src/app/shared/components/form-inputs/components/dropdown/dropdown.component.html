@@ -22,6 +22,7 @@
 			[virtualScroll]="true"
 			(scroll)="scrolled($event)"
 			(scrollToEnd)="scrolledToEnd()"
+			[closeOnSelect]="input.config?.hasOwnProperty('closeOnSelect') ? input.config?.closeOnSelect : true"
 		>
 			<ng-option [value]="''" [disabled]="true">{{ 'others.shared.select.placeholder' | translate }}</ng-option>
 			<ng-option *ngFor="let option of input.options" [value]="option.key">
