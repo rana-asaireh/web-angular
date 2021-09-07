@@ -1,9 +1,8 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Stage } from '@shared/models/stages.model';
-import { JobPostSubmitService } from '../job-post-submit.service';
 
 @Component({
 	selector: 'hyr-job-stage-list',
@@ -11,9 +10,10 @@ import { JobPostSubmitService } from '../job-post-submit.service';
 	styleUrls: ['./job-stage-list.component.scss'],
 })
 export class JobStageListComponent implements OnInit, OnChanges {
-	@Input() form: FormGroup = new FormGroup({});
 	@Input() stageClone!: Stage[];
-	stageList!: Stage[];
+	@Input() stageList!: Stage[];
+	@Output() selectedStagesUpdated = new EventEmitter<any>();
+	form!: FormGroup;
 	stagesDropdown = new Dropdown({
 		key: 'stages',
 		value: '',
@@ -26,29 +26,34 @@ export class JobStageListComponent implements OnInit, OnChanges {
 		},
 	});
 
-	constructor(
-		private jobPostSubmitService: JobPostSubmitService,
-		private inputGeneratorService: InputsGeneratorService,
-	) {}
+	constructor(private inputGeneratorService: InputsGeneratorService) {}
 
-	ngOnInit(): void {
-		this.form.addControl(
-			this.stagesDropdown.key,
-			this.inputGeneratorService.generateFormControl(this.stagesDropdown),
-		);
-		this.getStages();
-	}
+	ngOnInit(): void {}
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.stageClone?.currentValue) {
-			console.log(this.stageClone);
-		}
-	}
-
-	getStages(): void {
-		this.jobPostSubmitService.getStages().subscribe(data => {
-			this.stageList = data;
-			console.log('stages ready');
+			const newStageList: Stage[] = [];
+			// add all the stages in stageClone
+			this.stageClone.forEach(stage => {
+				newStageList.push(stage);
+			});
+			// add the stages that are not already in stageClone
+			this.stageList.forEach(stage => {
+				if (!this.stageClone.find(stageCloneItem => stageCloneItem._id === stage._id)) {
+					newStageList.push(stage);
+				}
+			});
+			// sort newStageList based on stage order
+			newStageList.sort((stage1, stage2) => {
+				if (stage1.order < stage2.order) {
+					return -1;
+				}
+				if (stage1.order > stage2.order) {
+					return 1;
+				}
+				return 0;
+			});
+			this.stageList = newStageList;
 			this.stagesDropdown.options = this.stageList.map((stage, index) => {
 				return {
 					id: index,
@@ -56,21 +61,32 @@ export class JobStageListComponent implements OnInit, OnChanges {
 					value: stage.name,
 				};
 			});
-			const fixedStages = this.stageList
-				.filter(stage => stage.fixed)
-				.map(stage => {
-					return stage._id;
-				});
-			this.form.patchValue({ stages: fixedStages });
-		});
+			let selectedStages: Stage[] = [];
+			let selectedStagesIds: string[] = [];
+			if (this.stageClone.length) {
+				selectedStages = this.stageClone;
+			} else {
+				selectedStages = this.stageList.filter(stage => stage.fixed);
+			}
+			this.selectedStagesUpdated.emit(selectedStages);
+			selectedStagesIds = selectedStages.map(stage => stage._id);
+			this.initializeForm(selectedStagesIds);
+		}
+	}
+
+	initializeForm(stagesValue: any): void {
+		this.stagesDropdown.value = stagesValue;
+		this.form = this.inputGeneratorService.generateFormGroup([this.stagesDropdown]);
 	}
 
 	stagesChanged(event: any): void {
 		const selectedIds = event.id as string[];
 		// keep the stages in the right order and keep the fixed stages
-		const orderedSelectedIds = this.stageList
-			.filter(stage => selectedIds.indexOf(stage._id) > -1 || stage.fixed)
-			.map(stage => stage._id);
+		const orderedSelectedStages = this.stageList.filter(
+			stage => selectedIds.indexOf(stage._id) > -1 || stage.fixed,
+		);
+		const orderedSelectedIds = orderedSelectedStages.map(stage => stage._id);
 		this.form.get(this.stagesDropdown.key)?.patchValue(orderedSelectedIds);
+		this.selectedStagesUpdated.emit(orderedSelectedStages);
 	}
 }

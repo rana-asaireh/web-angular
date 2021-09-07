@@ -56,6 +56,7 @@ import { Approver } from '@shared/models/approver.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { JobQuestions, JobQuestionsGroup } from '@shared/models/job-questions.model';
+import { Stage } from '@shared/models/stages.model';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -77,6 +78,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() jobApprovers: Approver[] | undefined;
 	@Input() websiteSettings!: WebsiteSettings;
 	@Output() isFullDetailsChanged: EventEmitter<boolean> = new EventEmitter();
+	@Output() selectedStagesUpdated = new EventEmitter<any>();
 	today = new Date();
 	title: InputBase<string> = new TextBox({
 		key: 'title',
@@ -769,6 +771,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	jobExpiryDateSchema: InputBase | undefined;
 	hiringManagersOptions: any[] = [];
 	orgStructureLevelsObj: any = {};
+	stageList!: Stage[];
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -1191,6 +1194,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.loadJobTypes(1, false);
 			this.loadMinimumEducation(1, false);
 			this.loadJobQuestionGroups();
+			this.getStages();
 		}
 	}
 
@@ -1510,7 +1514,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				label: '',
 				config: {
 					hideTopLabel: true,
-                    isSearchable: true,
+					isSearchable: true,
 				},
 				validation: {
 					required: !index,
@@ -1907,5 +1911,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	get orgStructureControl(): AbstractControl {
 		return this.form.controls.orgStructure;
+	}
+
+	getStages(): void {
+		this.jobPostSubmitService.getStages().subscribe(data => {
+			this.stageList = data;
+		});
 	}
 }

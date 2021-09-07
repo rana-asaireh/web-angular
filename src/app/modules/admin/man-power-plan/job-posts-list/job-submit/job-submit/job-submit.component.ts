@@ -21,6 +21,7 @@ import { JobPostSubmitService } from '../job-post-submit.service';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { Stage } from '@shared/models/stages.model';
 
 @Component({
 	selector: 'hyr-job-submit',
@@ -46,6 +47,7 @@ export class JobSubmitComponent implements OnInit {
 	jobApprovers: Approver[] | undefined;
 	websiteSettings!: WebsiteSettings;
 	isCopy = false;
+	selectedStages!: Stage[];
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -101,6 +103,7 @@ export class JobSubmitComponent implements OnInit {
 					this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(response);
 					this.jobHiringManagers = response.basic_details.hiring_managers;
 					this.jobApprovers = response.basic_details.approvers;
+					this.selectedStages = response.stages_clone;
 				});
 			}
 		});
@@ -211,6 +214,7 @@ export class JobSubmitComponent implements OnInit {
 	}
 
 	createWithFullDetails(formData: any, levelsApprovers: UnitApprover[], hiringManagers: any[]): void {
+		formData.stage_clone = this.selectedStages;
 		let data = this.jobPostSubmitService.fromFormModelToAPIModel(
 			formData,
 			levelsApprovers,
@@ -270,6 +274,7 @@ export class JobSubmitComponent implements OnInit {
 	}
 
 	updateJobPost(formData: any, levelsApprovers: UnitApprover[], hiringManagers: any[]): void {
+		formData.stage_clone = this.selectedStages;
 		this.loading = true;
 		this.jobPostListService
 			.update(
@@ -339,5 +344,9 @@ export class JobSubmitComponent implements OnInit {
 		this.websiteSettingsService.getWebsiteSettings().subscribe(data => {
 			this.websiteSettings = data;
 		});
+	}
+
+	selectedStagesUpdated(newStages: Stage[]): void {
+		this.selectedStages = newStages;
 	}
 }
