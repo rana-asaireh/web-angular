@@ -87,6 +87,10 @@ ngb-pagination {
 .cursor-select {
 	cursor: auto;
 }
+.row-minus-1 {
+	margin-right: -0.25rem;
+	margin-left: -0.25rem;
+}
 .page-head {
 	display: flex;
 	align-items: center;
@@ -96,7 +100,7 @@ ngb-pagination {
 	font-weight: 500;
 	width: 100%;
 	font-size: 20px;
-	padding: 0.5rem 1.5rem;
+	padding: 1rem 1rem;
 	border-bottom: $border;
 }
 @include media-breakpoint-down('md') {
@@ -126,7 +130,7 @@ ngb-pagination {
 	}
 }
 .navbar {
-	padding: 10px 20px;
+	padding: 0px;
 }
 
 .iti--allow-dropdown {
