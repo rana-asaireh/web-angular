@@ -25,7 +25,7 @@
 			[closeOnSelect]="input.config?.hasOwnProperty('closeOnSelect') ? input.config?.closeOnSelect : true"
 		>
 			<ng-option [value]="''" [disabled]="true">{{ 'others.shared.select.placeholder' | translate }}</ng-option>
-			<ng-option *ngFor="let option of input.options" [value]="option.key">
+			<ng-option *ngFor="let option of input.options" [value]="option.key" [disabled]="option.disabled">
 				<span class="text-wrap" *ngIf="!option.html">{{
 					input.config?.translationsPrefix + '.' + option.value | translate: { Default: option.value }
 				}}</span>

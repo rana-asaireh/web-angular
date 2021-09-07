@@ -48,6 +48,7 @@ export class JobSubmitComponent implements OnInit {
 	websiteSettings!: WebsiteSettings;
 	isCopy = false;
 	selectedStages!: Stage[];
+	numberOfApplications = 0;
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -104,6 +105,7 @@ export class JobSubmitComponent implements OnInit {
 					this.jobHiringManagers = response.basic_details.hiring_managers;
 					this.jobApprovers = response.basic_details.approvers;
 					this.selectedStages = response.stages_clone;
+					this.numberOfApplications = response.applicants_count;
 				});
 			}
 		});

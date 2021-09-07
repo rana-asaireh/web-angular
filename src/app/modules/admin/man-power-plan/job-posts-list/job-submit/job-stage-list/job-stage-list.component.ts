@@ -12,6 +12,7 @@ import { Stage } from '@shared/models/stages.model';
 export class JobStageListComponent implements OnInit, OnChanges {
 	@Input() stageClone!: Stage[];
 	@Input() stageList!: Stage[];
+	@Input() numberOfApplications!: number;
 	@Output() selectedStagesUpdated = new EventEmitter<any>();
 	form!: FormGroup;
 	stagesDropdown = new Dropdown({
@@ -32,51 +33,59 @@ export class JobStageListComponent implements OnInit, OnChanges {
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.stageClone?.currentValue) {
-			const newStageList: Stage[] = [];
-			// add all the stages in stageClone
-			this.stageClone.forEach(stage => {
-				newStageList.push(stage);
-			});
-			// add the stages that are not already in stageClone
-			this.stageList.forEach(stage => {
-				if (!this.stageClone.find(stageCloneItem => stageCloneItem._id === stage._id)) {
-					newStageList.push(stage);
-				}
-			});
-			// sort newStageList based on stage order
-			newStageList.sort((stage1, stage2) => {
-				if (stage1.order < stage2.order) {
-					return -1;
-				}
-				if (stage1.order > stage2.order) {
-					return 1;
-				}
-				return 0;
-			});
-			this.stageList = newStageList;
-			this.stagesDropdown.options = this.stageList.map((stage, index) => {
-				return {
-					id: index,
-					key: stage._id,
-					value: stage.name,
-				};
-			});
-			let selectedStages: Stage[] = [];
-			let selectedStagesIds: string[] = [];
-			if (this.stageClone.length) {
-				selectedStages = this.stageClone;
-			} else {
-				selectedStages = this.stageList.filter(stage => stage.fixed);
-			}
-			this.selectedStagesUpdated.emit(selectedStages);
-			selectedStagesIds = selectedStages.map(stage => stage._id);
-			this.initializeForm(selectedStagesIds);
+			this.initializeStageListAndStagesDropdown();
+		}
+		if (changes.numberOfApplications && this.numberOfApplications) {
+			this.form.get(this.stagesDropdown.key)?.disable();
 		}
 	}
 
 	initializeForm(stagesValue: any): void {
 		this.stagesDropdown.value = stagesValue;
 		this.form = this.inputGeneratorService.generateFormGroup([this.stagesDropdown]);
+	}
+
+	initializeStageListAndStagesDropdown(): void {
+		const newStageList: Stage[] = [];
+		// add all the stages in stageClone
+		this.stageClone.forEach(stage => {
+			newStageList.push(stage);
+		});
+		// add the stages that are not already in stageClone
+		this.stageList.forEach(stage => {
+			if (!this.stageClone.find(stageCloneItem => stageCloneItem._id === stage._id)) {
+				newStageList.push(stage);
+			}
+		});
+		// sort newStageList based on stage order
+		newStageList.sort((stage1, stage2) => {
+			if (stage1.order < stage2.order) {
+				return -1;
+			}
+			if (stage1.order > stage2.order) {
+				return 1;
+			}
+			return 0;
+		});
+		this.stageList = newStageList;
+		this.stagesDropdown.options = this.stageList.map((stage, index) => {
+			return {
+				id: index,
+				key: stage._id,
+				value: stage.name,
+				disabled: stage.fixed,
+			};
+		});
+		let selectedStages: Stage[] = [];
+		let selectedStagesIds: string[] = [];
+		if (this.stageClone.length) {
+			selectedStages = this.stageClone;
+		} else {
+			selectedStages = this.stageList.filter(stage => stage.fixed);
+		}
+		this.selectedStagesUpdated.emit(selectedStages);
+		selectedStagesIds = selectedStages.map(stage => stage._id);
+		this.initializeForm(selectedStagesIds);
 	}
 
 	stagesChanged(event: any): void {
