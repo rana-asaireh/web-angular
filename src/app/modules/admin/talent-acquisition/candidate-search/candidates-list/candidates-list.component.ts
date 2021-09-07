@@ -47,7 +47,7 @@ export class CandidatesListComponent implements OnInit, OnChanges, AfterViewInit
 
     ngAfterViewInit(): void {
 		const term = this.route.snapshot?.queryParams?.term;
-		if (this.route.snapshot?.queryParams?.term) {
+		if (term) {
 			this.searchBarForm.patchValue({
 				query: term,
 			});
@@ -98,7 +98,7 @@ export class CandidatesListComponent implements OnInit, OnChanges, AfterViewInit
 
 	filter($event: { filterSchema: FilterValueSchema[]; isOnLoad: boolean }): void {
 		this.filterSchema = $event.filterSchema;
-		this.filterSubmitted.emit(this.processFilterService.process($event.filterSchema, $event.isOnLoad));
+		this.filterSubmitted.emit(this.processFilterService.processFilters($event.filterSchema, $event.isOnLoad));
 	}
 
 	reset(): void {

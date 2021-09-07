@@ -264,7 +264,7 @@ export class AgenciesListComponent implements OnInit {
 				single: true,
 			},
 		];
-		this.params = this.processFilterService.process(filterSchema, isOnLoad);
+		this.params = this.processFilterService.processFilters(filterSchema, isOnLoad);
 		this.getAgenciesList(1, this.params, undefined, isOnLoad);
 	}
 

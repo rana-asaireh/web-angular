@@ -307,7 +307,7 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 				control: event[level._id + '_units'],
 			}),
 		);
-		this.params = this.processFilterService.process(filterSchema, isOnLoad);
+		this.params = this.processFilterService.processFilters(filterSchema, isOnLoad);
 		this.loadPosts(isOnLoad);
 	}
 

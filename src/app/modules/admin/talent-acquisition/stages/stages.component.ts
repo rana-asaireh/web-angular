@@ -121,7 +121,7 @@ export class StagesComponent implements OnInit {
 			// this means this is the hiring manager of the job so show only the shared stage
 			this.goToSharedStage();
 		} else {
-            const urlParams = this.processFilterService.process([], isOnLoad);
+            const urlParams = this.processFilterService.processFilters([], isOnLoad);
 			this.getApplicantsList(this.jobId, undefined, undefined, urlParams);
 		}
 	}
@@ -433,7 +433,7 @@ export class StagesComponent implements OnInit {
 				single: true,
 			},
 		];
-		const params = this.processFilterService.process(filterSchema);
+		const params = this.processFilterService.processFilters(filterSchema);
 		this.getApplicantsList(this.jobId, this.activeStage._id, 1, params);
 	}
 

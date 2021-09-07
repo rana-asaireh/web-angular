@@ -107,7 +107,7 @@ export class SharedJobsListComponent implements OnInit {
 				single: true,
 			},
 		];
-		this.params = this.processFilterService.process(filterSchema, isOnLoad);
+		this.params = this.processFilterService.processFilters(filterSchema, isOnLoad);
 		this.loadSharedJobs(1, false, isOnLoad);
 	}
 

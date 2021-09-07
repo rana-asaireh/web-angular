@@ -137,7 +137,7 @@ export class PublishedPostWrapperComponent implements OnInit {
         if (reset) {
             this.processFilterService.resetUrlFilters(filterSchema)
         }
-		this.params = this.processFilterService.process(filterSchema, isOnLoad);
+		this.params = this.processFilterService.processFilters(filterSchema, isOnLoad);
 		this.loadPublishedPosts(this.params, isOnLoad);
 	}
 

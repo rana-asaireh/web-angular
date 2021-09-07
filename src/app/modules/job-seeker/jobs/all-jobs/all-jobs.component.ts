@@ -132,7 +132,7 @@ export class AllJobsComponent implements OnInit {
 			// make a copy of the previous selected filters
 			const preFilters = { ...this.formGroup.value };
 			this.filterSections = this.filterService.getFilterFacets(this.filters, this.filterSections);
-			// give some time for left-side-filter to re-render
+			// attach selected values to the form
             this.processFilterService.patchPreviousFilters(this.formGroup, preFilters, this.filterSections, isOnLoad)
 		}
 	}
@@ -206,7 +206,7 @@ export class AllJobsComponent implements OnInit {
 				limit: formGroupValue?.expected_monthly_salary?.toEqualsMax,
 			},
 		];
-		this.params = this.processFilterService.process(this.filterSchema, isOnLoad);
+		this.params = this.processFilterService.processFilters(this.filterSchema, isOnLoad);
 		this.params = {
 			...this.params,
 			activity_status: 'published',

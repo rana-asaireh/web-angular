@@ -55,7 +55,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 				this.filters,
 				this.webSiteSettings || undefined,
 			);
-			// give some time for left-side-filter to re-render
+			// attach selected values to the form
             this.processFiltersService.patchPreviousFilters(
                 this.formGroup,
                 preFilters,
@@ -257,13 +257,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 				single: true,
 			},
 		];
-		if (this.filterSchema.some((item: any) => this.route.snapshot.queryParams[item.name])) {
-			this.filter.emit({
-				filterSchema: this.filterSchema,
-				isOnLoad,
-                formValue: this.formGroup.value
-			});
-		} else if (!isOnLoad) {
+		if (this.filterSchema.some((item: any) => this.route.snapshot.queryParams[item.name]) ||  !isOnLoad) {
 			this.filter.emit({
 				filterSchema: this.filterSchema,
 				isOnLoad,
