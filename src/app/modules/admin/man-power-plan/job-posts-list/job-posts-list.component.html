@@ -33,6 +33,7 @@
 					[statusList]="statusList"
 					[userOrgStructures]="userOrgStructures"
 					[websiteSettings]="websiteSettings"
+					(editJobPostItem)="openJobPostSubmit($event.jobPost._id, $event.requestJob)"
 				></hyr-job-post-item-wrapper>
 			</ng-template>
 		</li>
