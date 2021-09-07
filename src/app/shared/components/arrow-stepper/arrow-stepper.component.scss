@@ -23,15 +23,14 @@
 	margin-bottom: 15px;
 	margin-left: -10px;
 	clip-path: polygon(20px 50%, 0% 0%, calc(100% - 20px) 0%, 100% 50%, calc(100% - 20px) 100%, 0% 100%);
-
 	&.lg {
-		max-height: 60px;
-		min-height: 50px;
+		max-height: 50px;
+		min-height: 40px;
 		max-width: 200px;
 	}
 	&.sm {
-		max-height: 50px;
-		min-height: 40px;
+		max-height: 40px;
+		min-height: 30px;
 		max-width: 150px;
 	}
 
@@ -60,5 +59,18 @@
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
+	}
+}
+
+:host-context([dir='rtl']) {
+	.stepper-item {
+		margin-right: -10px;
+		margin-left: inherit;
+		clip-path: polygon(0px 50%, 20px 0%, calc(100% - 0px) 0%, 90% 50%, calc(100% - 0px) 100%, 20px 100%);
+
+		&:first-child {
+			margin-right: -20px;
+			margin-left: inherit;
+		}
 	}
 }
