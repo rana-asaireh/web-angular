@@ -84,24 +84,21 @@ export class JobStageListComponent implements OnInit, OnChanges {
 				disabled: stage.fixed,
 			};
 		});
-		let selectedStages: Stage[] = [];
 		let selectedStagesIds: string[] = [];
 		if (this.stageClone.length) {
-			selectedStages = this.stageClone;
+			selectedStagesIds = this.stageClone.map(stage => stage._id);
 		} else {
-			selectedStages = this.stageList.filter(stage => stage.fixed);
+			selectedStagesIds = this.stageList.filter(stage => stage.fixed).map(stage => stage._id);
 		}
-		selectedStagesIds = selectedStages.map(stage => stage._id);
 		this.initializeForm(selectedStagesIds);
 	}
 
 	stagesChanged(event: any): void {
 		const selectedStages = event.id as any[];
 		// keep the stages in the right order and keep the fixed stages
-		const orderedSelectedStages = this.stageList.filter(
-			stage => selectedStages.find(selectedStage => selectedStage.key === stage._id) || stage.fixed,
-		);
-		const orderedSelectedIds = orderedSelectedStages.map(stage => stage._id);
+		const orderedSelectedIds = this.stageList
+			.filter(stage => selectedStages.find(selectedStage => selectedStage.key === stage._id) || stage.fixed)
+			.map(stage => stage._id);
 		this.form.get(this.stagesDropdown.key)?.patchValue(orderedSelectedIds);
 	}
 }
