@@ -184,7 +184,7 @@ export class JobPostSubmitService {
 			},
 			nominated_candidates: formData.nominated_candidates,
 			visible_to_jobseeker: formData.visibleToJobseeker,
-			stages_clone: formData.stage_clone,
+			stages_clone: formData.stages,
 		} as JobPost;
 	}
 

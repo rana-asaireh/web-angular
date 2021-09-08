@@ -79,7 +79,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() numberOfApplications!: number;
 	@Output() isFullDetailsChanged: EventEmitter<boolean> = new EventEmitter();
-	@Output() selectedStagesUpdated = new EventEmitter<any>();
 	today = new Date();
 	title: InputBase<string> = new TextBox({
 		key: 'title',

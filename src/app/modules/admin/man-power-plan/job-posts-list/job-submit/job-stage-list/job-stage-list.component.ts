@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -13,8 +13,7 @@ export class JobStageListComponent implements OnInit, OnChanges {
 	@Input() stageClone!: Stage[];
 	@Input() stageList!: Stage[];
 	@Input() numberOfApplications!: number;
-	@Output() selectedStagesUpdated = new EventEmitter<any>();
-	form!: FormGroup;
+	@Input() form: FormGroup = new FormGroup({});
 	stagesDropdown = new Dropdown({
 		key: 'stages',
 		value: '',
@@ -43,7 +42,10 @@ export class JobStageListComponent implements OnInit, OnChanges {
 
 	initializeForm(stagesValue: any): void {
 		this.stagesDropdown.value = stagesValue;
-		this.form = this.inputGeneratorService.generateFormGroup([this.stagesDropdown]);
+		this.form.addControl(
+			this.stagesDropdown.key,
+			this.inputGeneratorService.generateFormControl(this.stagesDropdown),
+		);
 	}
 
 	initializeStageListAndStagesDropdown(): void {
@@ -84,7 +86,6 @@ export class JobStageListComponent implements OnInit, OnChanges {
 		} else {
 			selectedStages = this.stageList.filter(stage => stage.fixed);
 		}
-		this.selectedStagesUpdated.emit(selectedStages);
 		selectedStagesIds = selectedStages.map(stage => stage._id);
 		this.initializeForm(selectedStagesIds);
 	}
@@ -97,6 +98,5 @@ export class JobStageListComponent implements OnInit, OnChanges {
 		);
 		const orderedSelectedIds = orderedSelectedStages.map(stage => stage._id);
 		this.form.get(this.stagesDropdown.key)?.patchValue(orderedSelectedIds);
-		this.selectedStagesUpdated.emit(orderedSelectedStages);
 	}
 }
