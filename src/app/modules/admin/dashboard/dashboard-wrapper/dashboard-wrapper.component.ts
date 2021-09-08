@@ -43,7 +43,7 @@ export class DashboardWrapperComponent implements OnInit {
 	}
 
 	getWebsiteSettings(): void {
-		this.websiteSettingsService.getWebsiteSettings().subscribe((settings: any) => {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
 			this.defaultCurrency = settings.default_currency;
 		});
 	}
@@ -79,7 +79,7 @@ export class DashboardWrapperComponent implements OnInit {
 				: 'N/A';
 		this.averageCostPerHire =
 			this.analytics.avg_cost_per_hire !== 'N/A'
-				? Number(this.analytics.avg_cost_per_hire).toFixed() + ' ' + this.defaultCurrency
+				? this.defaultCurrency + ' ' + Number(this.analytics.avg_cost_per_hire).toFixed()
 				: 'N/A';
 		this.processRequisitionStatistics(this.analytics.job_analysis.total);
 		this.processPublishedJobsStatistics(this.analytics.job_analysis);

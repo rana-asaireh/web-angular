@@ -44,7 +44,7 @@ export class AllJobsComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.websiteSettingsService.getWebsiteSettings().subscribe((webSiteSettings: WebsiteSettings) => {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((webSiteSettings: WebsiteSettings) => {
 			this.webSiteSettings = webSiteSettings;
 			this.filterSections = this.loadFiltersSchema();
 			this.filterChanged(null);

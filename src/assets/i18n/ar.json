@@ -166,7 +166,9 @@
 		"upload_not_done": "تحميل الملف لم ينته بعد",
 		"roles.list.header_text": "قائمة الأدوار",
 		"theme": {
-			"logo_theme": "الشعار والموضوع",
+			"logo_branding": "الشعار و العلامه التجارية",
+			"logo_theme": "الشعار و القالب",
+            "website_social_media": "الموقع و وسائل التواصل الاجتماعي",
 			"primary_color": "لون أصلي",
 			"secondary_color": "اللون الثانوي",
 			"heading_color": "لون العنوان",
@@ -178,9 +180,17 @@
 			"background_and_buttons": "الخلفية والأزرار",
 			"text_heading_color": "لون عنوان النص",
 			"global_text_colors": "ألوان النص العالمية",
-			"active_background_hover_color_buttons_icons_links": "الخلفية النشطة ولون التمرير والأزرار والرموز والروابطs"
+			"active_background_hover_color_buttons_icons_links": "الخلفية النشطة ولون التمرير والأزرار والرموز والروابط",
+            "fav_icon": "الايقونة الرئيسية"
 		},
-		"logo_theme": "الشعار والموضوع",
+        "website_social_media": {
+            "sharing_image": "صورة مشاركة الروابط الافتراضية",
+            "main_site_title": "العنوان الرئيسي للموقع",
+            "site_keywords": "الكلمات المفتاحية للموقع",
+            "site_description": "وصف الموقع",
+            "website_settings_updated_successfully": "تم تحديث اعدادت الموقع بنجاح"
+        },
+		"branding_theme": "الشعار و العلامة التجارية",
 		"primary_color": "لون أصلي",
 		"secondary_color": "اللون الثانوي",
 		"heading_color": "لون العنوان",
@@ -337,7 +347,7 @@
 			"jobTemplates_list": "نماذج الوظائف - قائمة",
 			"jobTemplates_create_update_delete": "نماذج الوظائف - إنشاء - تحديث - حذف",
 			"folders_update": "المجلدات - تحديث",
-			"emailTemplates_update": "قوالب البريد الإلكتروني - تحديث", 
+			"emailTemplates_update": "قوالب البريد الإلكتروني - تحديث",
 			"salaryRange_list": "نطاق المرتبات - قائمة",
 			"salaryRange_create": "نطاق المرتبات - إنشاء",
 			"salaryRange_update": "نطاق المرتبات - تحديث",

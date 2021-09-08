@@ -152,7 +152,7 @@ export class SettingsFormComponent implements OnInit {
 	}
 
 	getWebsiteSettings(): void {
-		this.websiteSettingsService.getWebsiteSettings().subscribe(websiteSettings => {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe(websiteSettings => {
 			let formValue: any = {};
 			if (websiteSettings.default_values) {
 				formValue = {

@@ -40,7 +40,6 @@ export class DynamicInputPainterComponent implements OnInit {
 	constructor(private inputsGenerator: InputsGeneratorService, private ref: ChangeDetectorRef) {}
 
 	ngOnInit(): void {
-		console.log(this.inputData);
 		if (this.inputData) {
 			this.comment = new TextArea({
 				key: this.inputData.label + '_comment',

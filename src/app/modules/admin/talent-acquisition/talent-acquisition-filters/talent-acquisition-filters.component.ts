@@ -26,7 +26,7 @@ export class TalentAcquisitionFiltersComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnInit(): void {
-		this.websiteSettingsService.getWebsiteSettings().subscribe(webSiteSettings => {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe(webSiteSettings => {
 			this.webSiteSettings = webSiteSettings;
 		});
 	}

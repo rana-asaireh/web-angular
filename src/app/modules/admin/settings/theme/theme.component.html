@@ -1,15 +1,29 @@
 <div class="h-100">
 	<header class="page-head">
-		{{ 'settings.theme.logo_theme' | translate }}
+		{{ 'settings.theme.branding_theme' | translate }}
 	</header>
-	<hyr-theme-form
-		(formSubmitted)="onSubmit($event)"
-		[theme]="theme"
-		[formGroup]="formGroup"
-		[isLoading]="isLoading"
-		[successMsg]="successMsg"
-		[canUpdate]="canUpdate"
-		[errorMsg]="errorMsg"
-	>
-	</hyr-theme-form>
+	<ul ngbNav #nav="ngbNav" class="border-bottom py-1 bg-white">
+		<li ngbNavItem>
+			<a ngbNavLink>{{ 'settings.theme.logo_theme' | translate }}</a>
+			<ng-template ngbNavContent>
+				<hyr-theme-form
+					(formSubmitted)="updateTheme($event)"
+					[formGroup]="formGroup"
+					[isDisabled]="isDisabled"
+					[canUpdate]="canUpdate"
+				>
+				</hyr-theme-form
+			></ng-template>
+		</li>
+		<li ngbNavItem>
+			<a ngbNavLink>{{ 'settings.theme.website_social_media' | translate }}</a>
+			<ng-template ngbNavContent>
+				<hyr-website-social-media-form
+					(formSubmitted)="updateWebsiteSettings($event)"
+					[isDisabled]="isDisabled"
+				></hyr-website-social-media-form>
+			</ng-template>
+		</li>
+	</ul>
+	<div [ngbNavOutlet]="nav"></div>
 </div>

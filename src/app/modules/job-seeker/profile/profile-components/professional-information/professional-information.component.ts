@@ -36,7 +36,7 @@ export class ProfessionalInformationComponent extends ProfileBaseComponent imple
 
 	ngOnInit(): void {
 		super.ngOnInit();
-		this.websiteSettings.getWebsiteSettings().subscribe((result: WebsiteSettings) => {
+		this.websiteSettings.websiteSettingsObservable$.subscribe((result: WebsiteSettings) => {
 			this.currency = result.default_currency;
 		});
 	}

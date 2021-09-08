@@ -203,7 +203,7 @@ export class ProfessionalInformationFormComponent implements OnInit {
 	}
 
 	loadCurrency(): void {
-		this.websiteSettings.getWebsiteSettings().subscribe((result: WebsiteSettings) => {
+		this.websiteSettings.websiteSettingsObservable$.subscribe((result: WebsiteSettings) => {
 			const currency = result.default_currency;
 			this.expectedMonthlySalary.label = `${this.translateService.instant(
 				'job_seeker.expected_monthly_salary',

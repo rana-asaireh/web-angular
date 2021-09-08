@@ -1,33 +1,35 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
-import { Theme } from '@shared/models/theme.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-theme-form',
 	templateUrl: './theme-form.component.html',
 	styleUrls: ['./theme-form.component.scss'],
 })
-export class ThemeFormComponent implements OnInit, OnChanges {
+export class ThemeFormComponent implements OnInit {
 	@Output() formSubmitted = new EventEmitter<any>();
-	@Input() theme: Theme = {
-		heading_color: '',
-		logo: '',
-		primary_color: '',
-		secondary_color: '',
-		text_color: '',
-	};
-	@Input() isLoading = false;
-	@Input() successMsg = '';
-	@Input() errorMsg = '';
+	@Input() isDisabled = false;
 	@Input() canUpdate = false;
 	formGroup: FormGroup = new FormGroup({});
 	logo: InputBase<string> = new FileUpload({
 		key: 'logo',
 		label: 'settings.theme.change_logo',
+		config: {
+			hideTopLabel: true,
+			accept: 'image/*',
+			showPreviewContainer: true,
+		},
+		validation: { required: true },
+	});
+	favIcon: InputBase<string> = new FileUpload({
+		key: 'favicon',
+		label: 'settings.theme.fav_icon',
 		config: {
 			hideTopLabel: true,
 			accept: 'image/*',
@@ -76,29 +78,32 @@ export class ThemeFormComponent implements OnInit, OnChanges {
 		},
 	});
 
-	constructor(private inputsGenerator: InputsGeneratorService) {}
+	constructor(
+		private inputsGenerator: InputsGeneratorService,
+		private websiteSettingsService: WebsiteSettingsService,
+	) {}
 
 	ngOnInit(): void {
-		this.formGroup = this.inputsGenerator.generateFormGroup([
-			this.primaryColor,
-			this.secondaryColor,
-			this.headingColor,
-			this.textColor,
-			this.logo,
-		]);
-	}
-
-	ngOnChanges(): void {
-		if (this.theme) {
-			this.formGroup.controls.primaryColor.setValue(this.theme.primary_color);
-			this.formGroup.controls.secondaryColor.setValue(this.theme.secondary_color);
-			this.formGroup.controls.headingColor.setValue(this.theme.heading_color);
-			this.formGroup.controls.textColor.setValue(this.theme.text_color);
-			this.formGroup.controls.logo.setValue(this.theme.logo);
-			this.logo.value = this.theme.logo;
-			// trigger ngOnChange
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
+			this.primaryColor.value = settings.primary_color;
+			this.secondaryColor.value = settings.secondary_color;
+			this.headingColor.value = settings.heading_color;
+			this.textColor.value = settings.text_color;
+			this.logo.value = settings.logo;
+			this.favIcon.value = settings.favicon;
 			this.logo = { ...this.logo };
-		}
+			this.favIcon = { ...this.favIcon };
+			this.formGroup = this.inputsGenerator.generateFormGroup([
+				this.primaryColor,
+				this.secondaryColor,
+				this.headingColor,
+				this.textColor,
+				this.logo,
+				this.favIcon,
+			]);
+			this.formGroup.controls.logo.setValue(settings.logo);
+			this.formGroup.controls.favicon.setValue(settings.favicon);
+		});
 	}
 
 	onSubmit(): void {

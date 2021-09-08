@@ -377,7 +377,7 @@ export class LeftNavService {
 						hasPermission: true,
 					},
 					{
-						title: 'settings.theme.logo_theme',
+						title: 'settings.theme.branding_theme',
 						link: '/admin/settings/theme',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.THEME_SETTINGS_LIST),
 					},
