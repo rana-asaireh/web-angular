@@ -1,6 +1,6 @@
-<div class="bg-white d-flex justify-content-between align-items-center p-3 mb-2 fs-15">
+<div class="bg-white d-md-flex justify-content-md-between align-items-center p-3 mb-2 fs-15">
 	<div
-		class="d-flex justify-content-between align-items-center cursor-pointer"
+		class="d-flex justify-content-between align-items-center cursor-pointer mb-2 mb-md-0"
 		[routerLink]="[
 			'/agency/uploaded-job-applications/' + sharedJob.job_post._id,
 			{ jobTitle: sharedJob.job_post.basic_details.title }
@@ -10,32 +10,36 @@
 			<span class="material-icons opacity-3"> work_outline </span>
 		</div>
 		<div>
-			<div class="font-weight-bold text-capitalize">{{ sharedJob.job_post.basic_details.title }}</div>
-			<div class="text-capitalize">{{ sharedJob.job_post.basic_details.org_structure.name }}</div>
-			<div>
+			<div class="font-weight-bold text-capitalize text-dark">{{ sharedJob.job_post.basic_details.title }}</div>
+			<div class="text-capitalize fs-14">{{ sharedJob.job_post.basic_details.org_structure.name }}</div>
+			<div class="fs-14">
 				{{ sharedJob.job_post.extra_details.job_city.job_post }},
 				{{ sharedJob.job_post.extra_details.job_country.job_post }}
 			</div>
-			<div>{{ 'agency.assigned_on' | translate }} {{ sharedJob.created_at | date: 'd MMMM, y' }}</div>
+			<div class="fs-14">
+				{{ 'agency.assigned_on' | translate }} {{ sharedJob.created_at | date: 'd MMMM, y' }}
+			</div>
 		</div>
 	</div>
-	<div class="d-flex justify-content-between align-items-center">
-		<div class="fixed-rectangle bg-body mr-3 d-flex flex-column justify-content-center align-items-center">
-			<div class="font-weight-bold text-black">{{ sharedJob.cvs_uploaded }}</div>
-			<div class="opacity-4">{{ 'agency.no_of_uploaded_cvs' | translate }}</div>
+	<div class="d-md-flex justify-content-md-between align-items-center">
+		<div
+			class="fixed-rectangle bg-body mr-3 px-3 mb-2 mb-md-0 d-flex flex-column justify-content-center align-items-center w-100 w-sm-auto"
+		>
+			<div class="font-weight-bold text-dark fs-16">{{ sharedJob.cvs_uploaded }}</div>
+			<div class="opacity-4 fs-14">{{ 'agency.no_of_uploaded_cvs' | translate }}</div>
 		</div>
 
 		<div class="d-flex flex-column">
 			<hyr-button
 				type="button"
-				classes="btn-primary w-100 mb-1"
+				classes="btn-primary mb-md-1"
 				label="agency.upload_a_cv"
 				(clicked)="redirectToUploadCV()"
 			></hyr-button>
 			<hyr-form-input
 				[form]="formGroup"
 				[input]="bulkCvs"
-				class="d-flex pt-2"
+				class="d-flex w-100"
 				(fileUpdated)="agenciesService.validateCvsFile($event, sharedJob.job_post._id)"
 			></hyr-form-input>
 		</div>
