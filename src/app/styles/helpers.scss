@@ -212,3 +212,8 @@ ngb-pagination {
 .text-decoration-underline-hover:hover {
 	text-decoration: underline !important;
 }
+
+.scroll-x {
+	overflow: auto;
+	white-space: nowrap;
+}

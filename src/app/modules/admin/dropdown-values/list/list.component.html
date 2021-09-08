@@ -1,5 +1,5 @@
 <div class="w-100 h-100">
-	<div class="page-head mb-1">
+	<div class="page-head mb-2">
 		<h2 class="fs-20 text-capitalize mb-2 mb-md-0">
 			{{ title | translate }}
 		</h2>
@@ -21,7 +21,7 @@
 			</hyr-button>
 		</div>
 	</div>
-	<div class="px-4 py-3 border-bottom border-top" *ngIf="showLettersFilter">
+	<div class="mb-2" *ngIf="showLettersFilter">
 		<hyr-letters-selector (letterSelected)="letterSelected($event)"></hyr-letters-selector>
 	</div>
 	<div *ngIf="list && list.docs && list.docs.length">
@@ -39,9 +39,9 @@
 			</div>
 		</div>
 		<div class="row justify-content-between" *ngIf="isDragAndDrop">
-			<div class="col-6">
+			<div class="col-md-6">
 				<div
-					class="flex-column align-items-start row dnd-list"
+					class="flex-column align-items-start dnd-list"
 					[dndDropzone]
 					[dndHorizontal]="false"
 					dndEffectAllowed="move"
@@ -49,7 +49,7 @@
 				>
 					<div dndPlaceholderRef class="list-dnd-placeholder bg-body w-100"></div>
 					<div
-						class="d-flex align-items-center w-100"
+						class="d-flex align-items-center w-100 bg-white mb-2 pl-3"
 						*ngFor="let item of list.docs; index as i"
 						dndEffectAllowed="move"
 						[dndDraggable]="item"
@@ -71,9 +71,9 @@
 					</div>
 				</div>
 			</div>
-			<div class="col-3 drag-tip d-flex flex-column justify-content-center align-items-center">
+			<div class="col-md-6 drag-tip d-flex flex-column justify-content-center align-items-center h-auto">
 				<div class="w-100 d-flex justify-content-center align-items-center">
-					<span class="material-icons p-2 bg-white cursor-move"> drag_indicator </span>
+					<span class="material-icons p-2 mb-3 bg-white cursor-move">drag_indicator</span>
 				</div>
 				<span class="text-headings">
 					{{ 'settings.dropdown_values.drag_tip' | translate }}
