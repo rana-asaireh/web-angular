@@ -87,10 +87,6 @@ ngb-pagination {
 .cursor-select {
 	cursor: auto;
 }
-.row-minus-1 {
-	margin-right: -0.25rem;
-	margin-left: -0.25rem;
-}
 .page-head {
 	display: flex;
 	align-items: center;
@@ -128,9 +124,6 @@ ngb-pagination {
 			#{$prop}: $length !important;
 		}
 	}
-}
-.navbar {
-	padding: 0px;
 }
 
 .iti--allow-dropdown {
