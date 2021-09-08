@@ -357,6 +357,7 @@ export const apiPaths = {
 		uploadDocument: `${environment.apiPath}/job-applications/{applicationId}/document`,
 		myJobsStatistics: `${environment.apiPath}/application-stages/jobseeker`,
 		suggestedJobs: `${environment.apiPath}/job-post/suggested`,
+        withdrawJobApplication: environment.apiPath + '/job-applications/{id}',
 	},
 	files: {
 		upload: environment.apiPath + '/files/',

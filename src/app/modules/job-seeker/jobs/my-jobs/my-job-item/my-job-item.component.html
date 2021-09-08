@@ -21,6 +21,11 @@
 				currentStage && currentStage.name
 			}}</label>
 			<hyr-button
+				label="job_seeker.view_job_details_button"
+				classes="fs-14 btn-primary"
+                [routerLink]="'/jobs/details/' + jobItem.job_post._id"
+			></hyr-button>
+			<hyr-button
 				*ngIf="
 					isStage(stageActions.TEST) ||
 					isStage(stageActions.INTERVIEW) ||
@@ -31,7 +36,15 @@
 				classes="fs-14 btn-primary"
 				(click)="collapse.toggle()"
 				[attr.aria-expanded]="!isCollapsed"
+				class="col-12"
 				aria-controls="collapseExample"
+			></hyr-button>
+			<hyr-button
+				*ngIf="canWithdrawJobApplication()"
+				label="job_seeker.withdraw_button_title"
+				classes="fs-14 btn-secondary"
+				class="col-12"
+                (clicked)="withdrawJobApplication()"
 			></hyr-button>
 		</div>
 	</div>

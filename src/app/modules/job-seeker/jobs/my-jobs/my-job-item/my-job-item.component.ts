@@ -1,6 +1,11 @@
+import { ToastService } from '@shared/services/toast/toast.service';
+import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
+import { TranslateService } from '@ngx-translate/core';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Component, Input, OnInit } from '@angular/core';
 import { Applicant, Stage2 } from '@shared/models/applicant';
-import { STAGE_ACTIONS } from '@shared/constants';
+import { STAGE_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Stage } from '@shared/models/stages.model';
 
 @Component({
@@ -14,7 +19,12 @@ export class MyJobItemComponent implements OnInit {
 	stageActions = STAGE_ACTIONS;
 	currentStage: Stage | null = null;
 
-	constructor() {}
+	constructor(
+		private modalService: NgbModal,
+		private translateService: TranslateService,
+		private jobSeekerJobService: JobSeekerJobsService,
+		private toastService: ToastService,
+	) {}
 
 	ngOnInit(): void {
 		this.jobItem.stages = (this.jobItem.stages as Array<Stage2>).reverse();
@@ -39,5 +49,24 @@ export class MyJobItemComponent implements OnInit {
 			});
 		}
 		return false;
+	}
+
+	canWithdrawJobApplication(): boolean {
+		return this.jobItem?.current_stage?.stage?.order === 1;
+	}
+
+	async withdrawJobApplication(): Promise<void> {
+		const confirmationModal = this.modalService.open(ModalComponent);
+		confirmationModal.componentInstance.body = this.translateService.instant(
+			'job_seeker.withdraw_confirmation_message',
+		);
+		if (await confirmationModal.result.catch(() => {})) {
+			this.jobSeekerJobService.withdrawJobApplication(this.jobItem._id).subscribe(() => {
+				this.toastService.show(this.translateService.instant('job_seeker.withdraw_success_message'), {
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+			});
+		}
 	}
 }
