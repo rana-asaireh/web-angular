@@ -24,6 +24,7 @@ export class JobStageListComponent implements OnInit, OnChanges {
 			isSearchable: true,
 			multiple: true,
 			closeOnSelect: false,
+			withCheckboxes: true,
 		},
 	});
 
@@ -89,10 +90,10 @@ export class JobStageListComponent implements OnInit, OnChanges {
 	}
 
 	stagesChanged(event: any): void {
-		const selectedIds = event.id as string[];
+		const selectedStages = event.id as any[];
 		// keep the stages in the right order and keep the fixed stages
 		const orderedSelectedStages = this.stageList.filter(
-			stage => selectedIds.indexOf(stage._id) > -1 || stage.fixed,
+			stage => selectedStages.find(selectedStage => selectedStage.key === stage._id) || stage.fixed,
 		);
 		const orderedSelectedIds = orderedSelectedStages.map(stage => stage._id);
 		this.form.get(this.stagesDropdown.key)?.patchValue(orderedSelectedIds);

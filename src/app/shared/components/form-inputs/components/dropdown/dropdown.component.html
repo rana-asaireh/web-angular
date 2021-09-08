@@ -1,5 +1,5 @@
 <div [formGroup]="form">
-	<div class="input-group" *ngIf="!input?.config?.isTagMenu">
+	<div class="input-group" *ngIf="!input?.config?.isTagMenu && !input?.config?.withCheckboxes">
 		<ng-select
 			#select
 			class="select-menu w-100"
@@ -34,7 +34,7 @@
 		</ng-select>
 	</div>
 
-	<div class="input-group" *ngIf="input?.config?.isTagMenu">
+	<div class="input-group" *ngIf="input?.config?.isTagMenu && !input?.config?.withCheckboxes">
 		<ng-select
 			class="select-menu w-100"
 			[items]="input.options || tagsList"
@@ -52,6 +52,44 @@
 			<ng-template ng-tag-tmp let-search="searchTerm">
 				<b class="text-danger">{{ input.config?.customTagHint | translate }}</b>
 				: {{ search }}
+			</ng-template>
+		</ng-select>
+	</div>
+
+	<div class="input-group" *ngIf="input?.config?.withCheckboxes">
+		<ng-select
+			#select
+			class="select-menu w-100"
+			bindLabel="value"
+			bindValue="key"
+			[items]="input.options || []"
+			[formControlName]="controlName || controlName === 0 ? controlName : input['key']"
+			[multiple]="input?.config?.multiple"
+			[clearable]="input?.config?.canClearAll !== false"
+			[placeholder]="input['placeholder'] || '' | translate"
+			[closeOnSelect]="input.config?.hasOwnProperty('closeOnSelect') ? input.config?.closeOnSelect : true"
+			[ngClass]="input.config?.classes"
+			[selectableGroup]="true"
+			[searchable]="input?.config?.isSearchable"
+			[readonly]="input?.config?.isReadOnly"
+			[notFoundText]="input.config?.notFoundText || 'others.shared.select.no_items_found' | translate"
+			[addTag]="input?.config?.addTag"
+			(change)="changed($event)"
+			(search)="search($event)"
+			(remove)="remove($event)"
+			(clear)="cleared($event)"
+			(open)="opened($event)"
+		>
+			<ng-template ng-option-tmp let-item="item" let-item$="item$">
+				<div class="form-check">
+					<input
+						class="form-check-input"
+						type="checkbox"
+						[checked]="item$.selected"
+						[disabled]="item$.disabled"
+					/>
+					<span class="text-wrap fs-14">{{ item.value }}</span>
+				</div>
 			</ng-template>
 		</ng-select>
 	</div>
