@@ -69,7 +69,7 @@
 	</div>
 	<div class="d-flex justify-content-end flex-fill mt-3">
 		<hyr-button
-			*ngIf="canWithdrawJobApplication()"
+			*ngIf="this.jobItem?.current_stage?.stage?.order === 1"
 			label="job_seeker.withdraw_button_title"
 			icon="cancel"
 			classes="btn-outline-danger"

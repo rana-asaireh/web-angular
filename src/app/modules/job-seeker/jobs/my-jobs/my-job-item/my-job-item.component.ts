@@ -51,10 +51,6 @@ export class MyJobItemComponent implements OnInit {
 		return false;
 	}
 
-	canWithdrawJobApplication(): boolean {
-		return this.jobItem?.current_stage?.stage?.order === 1;
-	}
-
 	async withdrawJobApplication(): Promise<void> {
 		const confirmationModal = this.modalService.open(ModalComponent);
 		confirmationModal.componentInstance.body = this.translateService.instant(
