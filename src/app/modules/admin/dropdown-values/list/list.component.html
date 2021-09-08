@@ -3,7 +3,9 @@
 		<h2 class="fs-20 text-capitalize mb-2 mb-md-0">
 			{{ title | translate }}
 		</h2>
-		<div class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center">
+		<div
+			class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center w-100 w-sm-auto"
+		>
 			<hyr-search-bar
 				class="mr-1"
 				(formSubmitted)="submitSearch($event)"
