@@ -47,6 +47,7 @@ export class JobSubmitComponent implements OnInit {
 	websiteSettings!: WebsiteSettings;
 	isCopy = false;
 	numberOfApplications = 0;
+	fixedStages: string[] = [];
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -213,6 +214,7 @@ export class JobSubmitComponent implements OnInit {
 	}
 
 	createWithFullDetails(formData: any, levelsApprovers: UnitApprover[], hiringManagers: any[]): void {
+		formData.stages = formData.stages.filter((stage: string) => this.fixedStages.indexOf(stage) === -1);
 		let data = this.jobPostSubmitService.fromFormModelToAPIModel(
 			formData,
 			levelsApprovers,
@@ -272,6 +274,7 @@ export class JobSubmitComponent implements OnInit {
 	}
 
 	updateJobPost(formData: any, levelsApprovers: UnitApprover[], hiringManagers: any[]): void {
+		formData.stages = formData.stages.filter((stage: string) => this.fixedStages.indexOf(stage) === -1);
 		this.loading = true;
 		this.jobPostListService
 			.update(

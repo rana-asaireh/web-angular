@@ -16,6 +16,7 @@ export interface Stage {
 	final_stage: boolean;
 	order: number;
 	count: number;
+	translations?: any;
 }
 
 export interface StagesList {

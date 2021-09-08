@@ -78,6 +78,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() jobApprovers: Approver[] | undefined;
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() numberOfApplications!: number;
+	@Input() fixedStages!: string[];
 	@Output() isFullDetailsChanged: EventEmitter<boolean> = new EventEmitter();
 	today = new Date();
 	title: InputBase<string> = new TextBox({
@@ -1916,6 +1917,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	getStages(): void {
 		this.jobPostSubmitService.getStages().subscribe(data => {
 			this.stageList = data;
+			data.forEach(stage => {
+				if (stage.fixed) {
+					this.fixedStages.push(stage._id);
+				}
+			});
 		});
 	}
 }
