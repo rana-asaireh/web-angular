@@ -61,9 +61,3 @@ $card-user-role-text: #0844a6;
 	height: 1px;
 	border-bottom: dashed 1px $card-buttons-border-color;
 }
-
-@include media-breakpoint-up('md') {
-	.w-md-50 {
-		width: 50% !important;
-	}
-}
