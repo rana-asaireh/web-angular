@@ -982,7 +982,8 @@
 		"suggested_jobs": "Suggested Jobs",
 		"view_all_jobs": "View All Jobs",
 		"redirect_to_all_jobs_message": "You'll be redirected to the all jobs page, if you leave before saving, your changes will be lost.",
-		"cv_is_required": "CV is required"
+		"cv_is_required": "CV is required",
+		"job": "Job Title"
 	},
 	"others": {
 		"import": "Import",

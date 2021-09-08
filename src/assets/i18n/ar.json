@@ -936,7 +936,8 @@
 		"you_have_no_scheduled_interviews_yet": "ليس لديك مقابلات مجدولة حتى الآن",
 		"skills_length_invalid": "يجب عليك اختيار 3 إلى 5 مهارات",
 		"empty_section": "غير متاح",
-		"suggested_jobs": "الوظائف المقترحةs"
+		"suggested_jobs": "الوظائف المقترحة",
+		"job": "المسمى الوظيفي"
 	},
 	"others": {
 		"import": "استيراد",
