@@ -40,14 +40,14 @@
 						>
 							<hyr-button
 								(click)="onEditCountry(country)"
-								classes="btn-edit p-1 mr-1 primary-border"
+								classes="btn-edit p-1 mr-1 primary-border text-primary"
 								*ngIf="country[type + '_enabled'] && canUpdateCountry && !isUniversity"
 								icon=" create"
 							>
 							</hyr-button>
 							<hyr-button
 								(click)="onDeleteCountry(country)"
-								classes="btn-delete p-1 primary-border"
+								classes="btn-delete p-1 primary-border text-danger"
 								*ngIf="country[type + '_enabled'] && canDeleteCountry && !isUniversity"
 								icon="delete"
 							>
@@ -112,14 +112,14 @@
 						<hyr-button
 							*ngIf="city[type + '_enabled'] && (isUniversity ? canUpdateUniversity : canUpdateCity)"
 							(clicked)="onEditCity(city)"
-							classes="btn-edit p-1 mr-1 primary-border"
+							classes="btn-edit p-1 mr-1 primary-border text-primary"
 							icon="create"
 						>
 						</hyr-button>
 						<hyr-button
 							*ngIf="city[type + '_enabled'] && (isUniversity ? canDeleteUniversity : canDeleteCity)"
 							(clicked)="onDeleteCity(city)"
-							classes="btn-delete p-1 primary-border"
+							classes="btn-delete p-1 primary-border text-danger"
 							icon="delete"
 						>
 						</hyr-button>

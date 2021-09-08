@@ -50,7 +50,7 @@
 						<hyr-button
 							*ngIf="canEdit"
 							type="button"
-							classes="p-1 text-headings border-body"
+							classes="p-1 text-primary border-body"
 							icon="edit"
 							(clicked)="openEditDictionaryModal(dictionaryItem)"
 						>
@@ -58,7 +58,7 @@
 						<hyr-button
 							*ngIf="canDelete"
 							type="button"
-							classes="p-1 mr-1 text-headings border-body"
+							classes="p-1 mr-1 text-danger border-body"
 							icon="delete"
 							(clicked)="deleteDictionaryItem(dictionaryItem)"
 						></hyr-button>
