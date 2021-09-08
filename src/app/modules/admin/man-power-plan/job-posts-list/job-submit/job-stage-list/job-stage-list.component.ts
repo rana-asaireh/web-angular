@@ -26,6 +26,7 @@ export class JobStageListComponent implements OnInit, OnChanges {
 			closeOnSelect: false,
 			withCheckboxes: true,
 		},
+		validation: { required: true },
 	});
 
 	constructor(private inputGeneratorService: InputsGeneratorService, private translateService: TranslateService) {}
