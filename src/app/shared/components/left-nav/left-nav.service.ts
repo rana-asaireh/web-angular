@@ -208,6 +208,20 @@ export class LeftNavService {
 										hasPermission: true,
 									},
 									{
+										title: 'settings.dropdown_values.hiring_sources',
+										link: '/admin/dropdown-values/job-seeker/hiring-sources',
+										hasPermission: true,
+									},
+									{
+										title: 'settings.dropdown_values.hiring_types',
+										link: '/admin/dropdown-values/job-seeker/hiring-types',
+										hasPermission: true,
+									},
+									{
+										title: 'settings.dropdown_values.visa_management',
+										link: '/admin/dropdown-values/job-seeker/visa-management',
+									},
+									{
 										title: 'Locations',
 										link: '/admin/dropdown-values/job-seeker/locations',
 										hasPermission: true,

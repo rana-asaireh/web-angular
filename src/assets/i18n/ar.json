@@ -161,7 +161,9 @@
 			"job_types": "أنواع الوظائف",
 			"add": "يضيف",
 			"universities_cities_linked_with_country_deleted": "سيتم حذف الجامعات والمدن المرتبطة بهذا البلد تلقائيًا",
-			"cities_linked_with_country_deleted": "سيتم حذف المدن المرتبطة بهذا البلد تلقائيًاy"
+			"cities_linked_with_country_deleted": "سيتم حذف المدن المرتبطة بهذا البلد تلقائيًا",
+			"hiring_sources": "مصادر التوظيف",
+			"hiring_types": "انواع التوظيف"
 		},
 		"upload_not_done": "تحميل الملف لم ينته بعد",
 		"roles.list.header_text": "قائمة الأدوار",
@@ -1575,8 +1577,7 @@
 		"average_score": "متوسط ​​درجة",
 		"reason_with_question_mark": "سبب؟",
 		"matching_score": "نتيجة المطابقة",
-		"applied": "مطبق",
-		"save_item": "Saveitem"
+		"applied": "مطبق"
 	},
 	"candidate_search": {
 		"all_candidates": "كل المرشحين",

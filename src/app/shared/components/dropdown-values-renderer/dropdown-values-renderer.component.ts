@@ -94,26 +94,28 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 	}
 
 	checkIfCurrentValueExist(): void {
-		const currentOption = this.fieldSchema.options?.find(option => {
-			if (this.form) {
-				return option.key === this.form.value[this.fieldSchema.key];
-			}
-			return false;
-		});
-		if (!currentOption && this.form && this.dropdownKey) {
-			this.listService
-				.getItem(
-					apiPaths.admin.dropdownValues[this.dropdownKey],
-					this.form.value[this.fieldSchema.key],
-					this.dropdownType,
-				)
-				.subscribe(data => {
-					this.fieldSchema.options?.unshift({
-						id: this.fieldSchema.options.length,
-						key: data._id,
-						value: data[this.dropdownType],
+		if (this.form?.value[this.fieldSchema.key]) {
+			const currentOption = this.fieldSchema.options?.find(option => {
+				if (this.form) {
+					return option.key === this.form.value[this.fieldSchema.key];
+				}
+				return false;
+			});
+			if (!currentOption && this.form && this.dropdownKey) {
+				this.listService
+					.getItem(
+						apiPaths.admin.dropdownValues[this.dropdownKey],
+						this.form.value[this.fieldSchema.key],
+						this.dropdownType,
+					)
+					.subscribe(data => {
+						this.fieldSchema.options?.unshift({
+							id: this.fieldSchema.options.length,
+							key: data._id,
+							value: data[this.dropdownType],
+						});
 					});
-				});
+			}
 		}
 	}
 	// on list cleared  reset the search items list
