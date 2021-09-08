@@ -64,14 +64,14 @@
 								class="btn btn-edit p-0 primary-border"
 								*ngIf="canEdit && !user.deleted"
 							>
-								<span class="p-2 material-icons fs-16"> create </span>
+								<span class="p-2 material-icons fs-16 text-primary"> create </span>
 							</button>
 							<button
 								(click)="deleteModal(user, false)"
 								class="btn btn-delete p-0 primary-border"
 								*ngIf="canDelete && !user.deleted"
 							>
-								<span class="p-2 material-icons fs-16">delete</span>
+								<span class="p-2 material-icons fs-16 text-danger">delete</span>
 							</button>
 							<button
 								(click)="deleteModal(user, true)"
