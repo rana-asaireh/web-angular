@@ -1,5 +1,6 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
+import { TranslateService } from '@ngx-translate/core';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Stage } from '@shared/models/stages.model';
@@ -27,7 +28,7 @@ export class JobStageListComponent implements OnInit, OnChanges {
 		},
 	});
 
-	constructor(private inputGeneratorService: InputsGeneratorService) {}
+	constructor(private inputGeneratorService: InputsGeneratorService, private translateService: TranslateService) {}
 
 	ngOnInit(): void {}
 
@@ -72,10 +73,14 @@ export class JobStageListComponent implements OnInit, OnChanges {
 		});
 		this.stageList = newStageList;
 		this.stagesDropdown.options = this.stageList.map((stage, index) => {
+			let name = stage.name;
+			if (stage.translations && this.translateService.currentLang !== 'en') {
+				name = stage.translations[this.translateService.currentLang.toUpperCase()].name;
+			}
 			return {
 				id: index,
 				key: stage._id,
-				value: stage.name,
+				value: name,
 				disabled: stage.fixed,
 			};
 		});
