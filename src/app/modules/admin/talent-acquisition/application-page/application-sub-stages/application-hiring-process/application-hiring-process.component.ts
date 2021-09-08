@@ -72,7 +72,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	ngOnInit(): void {
 		if (this.application) {
 			this.nextStage = this.getNextStage(this.application, this.stages);
-			const currentStage = this.getCurrentStage(this.application, this.stages);
+			const currentStage = this.getCurrentStage(this.application);
 			if (currentStage) {
 				this.currentStage = currentStage;
 			}
@@ -88,7 +88,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					'talent_acquisition.move_to_stage',
 					{ stage: this.unsuccessfulStage?.name },
 				);
-				const currentStage = this.getCurrentStage(this.application, this.stages);
+				const currentStage = this.getCurrentStage(this.application);
 				if (currentStage) {
 					this.currentStage = currentStage;
 				}
@@ -196,13 +196,10 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		return false;
 	}
 
-	getCurrentStage(application: Applicant, stages: Stage[]): Stage | undefined {
-		return {
-			...stages.find(stage => {
-				return stage._id === application.current_stage.stage._id;
-			}),
-			...application.current_stage,
-		} as any;
+	getCurrentStage(application: Applicant): Stage | undefined {
+		return application?.job_post.stages_clone?.find((stage: Stage) => {
+			return stage._id === application?.current_stage.stage._id;
+		});
 	}
 
 	enableInterviewEditMode(): void {

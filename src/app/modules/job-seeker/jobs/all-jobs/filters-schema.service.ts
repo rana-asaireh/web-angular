@@ -167,11 +167,11 @@ export class FiltersSchemaService {
 					min:
 						filters[item.key + '_from'] && filters[item.key + '_from'].value
 							? filters[item.key + '_from'].value
-							: 0,
+							: item.min || 0,
 					max:
 						filters[item.key + '_to'] && filters[item.key + '_to'].value
 							? filters[item.key + '_to'].value
-							: 50,
+							: item.max || 50,
 					step: 1,
 					children: [],
 				};
