@@ -4,7 +4,7 @@ import { apiPaths } from '@shared/api-paths';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { META_TAGS_NAMES, WEBSITE_FAV_ICONS } from '@shared/constants';
+import { META_TAGS_NAMES } from '@shared/constants';
 import { MetaService } from '@shared/services/meta.service';
 import { Title } from '@angular/platform-browser';
 import { ThemeService } from '../../../modules/admin/settings/theme/theme.service';

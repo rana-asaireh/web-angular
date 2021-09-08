@@ -16,11 +16,9 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 })
 export class WebsiteSocialMediaFormComponent implements OnInit, OnChanges {
 	@Input() isDisabled = false;
+	@Input() canUpdate = false;
 	@Output() formSubmitted = new EventEmitter<any>();
 	formGroup: FormGroup = new FormGroup({});
-
-	// TODO:: make it with permission
-	@Input() canUpdate = true;
 	sharingImage: InputBase<string> = new FileUpload({
 		key: 'default_social_sharing_image',
 		label: 'settings.website_social_media.sharing_image',

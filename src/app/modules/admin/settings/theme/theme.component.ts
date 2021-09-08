@@ -16,7 +16,8 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 export class ThemeComponent implements OnInit {
 	isDisabled = false;
 	formGroup: FormGroup = new FormGroup({});
-	canUpdate = false;
+	canUpdateTheme = false;
+	canUpdateSiteSettings = false;
 
 	constructor(
 		private themeService: ThemeService,
@@ -31,7 +32,8 @@ export class ThemeComponent implements OnInit {
 	}
 
 	initRoles(): void {
-		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.THEME_SETTINGS_UPDATE);
+		this.canUpdateTheme = this.currentUserService.hasPermission(ADMIN_ROLES.THEME_SETTINGS_UPDATE);
+		this.canUpdateSiteSettings = this.currentUserService.hasPermission(ADMIN_ROLES.WEBSITE_SETTINGS_CREATE_UPDATE);
 	}
 
 	updateTheme(themeData: any): void {

@@ -10,7 +10,7 @@
 					(formSubmitted)="updateTheme($event)"
 					[formGroup]="formGroup"
 					[isDisabled]="isDisabled"
-					[canUpdate]="canUpdate"
+					[canUpdate]="canUpdateTheme"
 				>
 				</hyr-theme-form
 			></ng-template>
@@ -21,6 +21,7 @@
 				<hyr-website-social-media-form
 					(formSubmitted)="updateWebsiteSettings($event)"
 					[isDisabled]="isDisabled"
+					[canUpdate]="canUpdateSiteSettings"
 				></hyr-website-social-media-form>
 			</ng-template>
 		</li>

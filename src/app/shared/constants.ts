@@ -137,6 +137,7 @@ export const ADMIN_ROLES = {
 	QUESTIONNAIRE_DELETE: 'questionnaire_delete',
 	QUESTIONNAIRE_UPDATE: 'questionnaire_update',
 	JOP_POSTS_BULK_IMPORT: 'import_job_posts',
+	WEBSITE_SETTINGS_CREATE_UPDATE: 'websiteSettings_create_update',
 };
 
 export function getPaginationInitials(): Pagination {
