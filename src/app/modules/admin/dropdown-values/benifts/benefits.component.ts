@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
-import { BenefitsList } from '@shared/models/benefits.model';
 import { Pagination } from '@shared/models/pagination.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import {
@@ -15,6 +14,8 @@ import {
 import { DropdownValuesPopupService } from '../popups/popup.service';
 import { BenefitsService } from './benefits.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ListService } from '../list/list.service';
+import { List } from '@shared/models/dropdown-values.model';
 
 @Component({
 	selector: 'hyr-benefits',
@@ -23,7 +24,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 })
 export class BenefitsComponent implements OnInit {
 	pagination: Pagination = getPaginationInitials();
-	benefitsList: BenefitsList | null = null;
+	benefitsList: List | null = null;
 	searchQuery: any = {
 		name: '',
 		status: '',
@@ -41,6 +42,7 @@ export class BenefitsComponent implements OnInit {
 		private toastService: ToastService,
 		private dropdownValuesPopupService: DropdownValuesPopupService,
 		private currentUserService: CurrentUserService,
+		private listService: ListService,
 	) {}
 
 	ngOnInit(): void {
@@ -58,8 +60,9 @@ export class BenefitsComponent implements OnInit {
 	}
 
 	loadBenefits(): void {
-		this.benefitsService
-			.getBenefitsList(
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.benefits,
 				{
 					page: this.pagination.page,
 					name: this.searchQuery.name,
@@ -68,7 +71,7 @@ export class BenefitsComponent implements OnInit {
 				this.type,
 			)
 			.subscribe(
-				(res: BenefitsList) => {
+				(res: List) => {
 					this.benefitsList = res;
 					this.setPagination(res.page, res.totalDocs, res.limit);
 				},

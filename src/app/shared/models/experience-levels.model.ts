@@ -1,4 +1,5 @@
 import { FilterStatusOptions } from './dropdown-values.model';
+import { Translation } from '@shared/models/translations.model';
 
 export interface ExperienceLevel {
 	deleted?: boolean;
@@ -13,6 +14,7 @@ export interface ExperienceLevel {
 	updatedAt: string;
 	experience_from?: number;
 	experience_to?: number;
+	translations?: Translation;
 }
 
 export interface ExperienceLevelsList {

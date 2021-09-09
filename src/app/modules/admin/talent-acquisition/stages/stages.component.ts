@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap } from '@angular/router';
-import { getPaginationInitials, STAGE_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { getPaginationInitials, LANGUAGE, STAGE_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { Applicant, Applicants } from '@shared/models/applicant';
@@ -18,24 +18,15 @@ import { Filters } from '@shared/models/filterAccordionSection.model';
 import { ProcessFiltersService } from '../candidate-search/candidates-list/process-filters.service';
 import { Location } from '@angular/common';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { upperCase } from '@shared/utilities/string';
+
 @Component({
 	selector: 'hyr-stages',
 	templateUrl: './stages.component.html',
 	styleUrls: ['./stages.component.scss'],
 })
 export class StagesComponent implements OnInit {
-	constructor(
-		private talentAcquisitionService: TalentAcquisitionService,
-		private route: ActivatedRoute,
-		private websiteSettingsService: WebsiteSettingsService,
-		private toastService: ToastService,
-		private translateService: TranslateService,
-		public modalService: NgbModal,
-		private processFilterService: ProcessFiltersService,
-		private permissionsService: PermissionsService,
-		private location: Location,
-	) {}
-
 	stagesList: Stage[] = [];
 	actions: string[] = [];
 	applicantsList!: Applicants;
@@ -65,6 +56,19 @@ export class StagesComponent implements OnInit {
 	searchQuery: { page?: number; job_post?: string; stage?: string } = {};
 	websiteSettings!: WebsiteSettings;
 
+	constructor(
+		private talentAcquisitionService: TalentAcquisitionService,
+		private route: ActivatedRoute,
+		private websiteSettingsService: WebsiteSettingsService,
+		private toastService: ToastService,
+		private translateService: TranslateService,
+		public modalService: NgbModal,
+		private processFilterService: ProcessFiltersService,
+		private permissionsService: PermissionsService,
+		private location: Location,
+		private currentUserService: CurrentUserService,
+	) {}
+
 	ngOnInit(): void {
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			this.jobId = params.get('jobId') as string;
@@ -76,6 +80,17 @@ export class StagesComponent implements OnInit {
 	getJobDetails(jobId: string): void {
 		this.talentAcquisitionService.getJobPostById(jobId).subscribe(data => {
 			this.jobDetails = data;
+
+			if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
+				data.stages_clone.forEach((stage: Stage) => {
+					if (
+						stage.translations &&
+						stage.translations[upperCase(this.currentUserService.getCurrentLanguage())].name
+					) {
+						stage.name = stage.translations[upperCase(this.currentUserService.getCurrentLanguage())].name;
+					}
+				});
+			}
 			this.setupStagesList(data.stages_clone);
 			this.loadJobRecruiters(data.basic_details.recruiters);
 		});
@@ -173,7 +188,16 @@ export class StagesComponent implements OnInit {
 		this.getApplicantsList(this.jobId, this.activeStage._id);
 	}
 
-	getApplicantsList(jobId: string, stageId: string = '', page: number = 1, params = {}): void {
+	getApplicantsList(
+		jobId: string,
+		stageId: string = '',
+		page: number = 1,
+		params: { lang: string } = { lang: LANGUAGE.EN },
+	): void {
+		if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
+			params.lang = this.currentUserService.getCurrentLanguage();
+		}
+
 		this.searchQuery = {
 			page: page || 1,
 			job_post: jobId || '',

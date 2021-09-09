@@ -3,6 +3,7 @@ import { apiPaths } from '@shared/api-paths';
 import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants';
 import { JobSeeker } from '@shared/models/applicant';
 import { WorkExperience } from '@shared/models/work-experience.model';
+import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 
 @Component({
 	selector: 'hyr-applicant-main-info',
@@ -22,6 +23,8 @@ export class ApplicantMainInfoComponent implements OnInit {
 		if (this.jobSeekerData.profile_picture) {
 			this.applicantAvatar = apiPaths.files.getFile.replace('{file_key}', this.jobSeekerData.profile_picture);
 		}
+		translateDropDownField(this.jobSeekerData.current_city_of_residence);
+		translateDropDownField(this.jobSeekerData.current_country_of_residence);
 		this.currentCompany = this.getCurrentCompany();
 	}
 

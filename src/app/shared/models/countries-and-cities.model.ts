@@ -1,4 +1,5 @@
 import { FilterStatusOptions } from './dropdown-values.model';
+import { Translation } from '@shared/models/translations.model';
 
 export interface FilterOptions {
 	page?: number;
@@ -12,6 +13,7 @@ export interface Country {
 	job_seeker?: string;
 	_id: string;
 	deleted?: boolean;
+	translations?: Translation;
 }
 export interface City {
 	name?: string;
