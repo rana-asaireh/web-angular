@@ -11,6 +11,8 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { AgencyService } from '../services/agency.service';
 import { Agency } from '@shared/models/agency.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { ListService } from '../../admin/dropdown-values/list/list.service';
+import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-submit-agency-modal',
@@ -94,6 +96,7 @@ export class SubmitAgencyModalComponent implements OnInit {
 		private inputsGenerator: InputsGeneratorService,
 		public activeModal: NgbActiveModal,
 		private agencyService: AgencyService,
+		private listService: ListService,
 	) {}
 
 	ngOnInit(): void {
@@ -158,8 +161,12 @@ export class SubmitAgencyModalComponent implements OnInit {
 	}
 
 	getCountriesList(searchQuery: any = ''): void {
-		this.countriesAndCitiesService
-			.getCountriesList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.countries,
+				{ name: searchQuery?.data?.term },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+			)
 			.subscribe((data: any) => {
 				this.country.options = this.agencyService.fillDropDownOption(data.docs);
 			});

@@ -17,15 +17,12 @@ import { TextArea } from '@shared/components/form-inputs/components/textarea/tex
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
-import { FunctionalAreasService } from '../../../dropdown-values/functional-area/functional-areas.service';
-import { SectorsService } from '../../../dropdown-values/sectors/sectors.service';
 import { OrgStructureService } from '../../../org-structure/service/org-structure.service';
 import { JobPostSubmitService } from '../../../man-power-plan/job-posts-list/job-submit/job-post-submit.service';
 import { ScaleLevel } from '@shared/models/salary-scale';
 import { SalaryScaleService } from '../../../offer-settings/salary-scale/service/salary-scale.service';
 import { ListService } from '../../../dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
-import { LanguagesService } from '../../../dropdown-values/languages/languages.service';
 import { SkillsService } from '../../../dropdown-values/skills/skills.service';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -180,15 +177,12 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 
 	constructor(
 		private inputsService: InputsGeneratorService,
-		private sectorsService: SectorsService,
-		private functionalAreasService: FunctionalAreasService,
 		private orgStructureService: OrgStructureService,
 		public jobPostSubmitService: JobPostSubmitService,
 		private fb: FormBuilder,
 		private salaryScaleService: SalaryScaleService,
 		private ref: ChangeDetectorRef,
 		private listService: ListService,
-		private languagesService: LanguagesService,
 		private skillsService: SkillsService,
 		private jobTemplteService: JobTemplateService,
 	) {}
@@ -334,8 +328,12 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	}
 
 	getFunctionalAreasList(searchQuery: any = ''): void {
-		this.functionalAreasService
-			.getFunctionalAreasList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.functionalAreas,
+				{ name: searchQuery?.data?.term },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+			)
 			.subscribe((data: any) => {
 				this.setupDropDownOptions(data.docs, this.functionalArea);
 			});
@@ -370,7 +368,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 				label: '',
 				config: {
 					hideTopLabel: true,
-                    isSearchable: true,
+					isSearchable: true,
 				},
 				// here we need to filter salary scale unit dropdown to show the selected
 				options: level.units?.map((unit, unitIndex) => {
@@ -415,8 +413,12 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	}
 
 	getSectorsList(searchQuery: any = ''): void {
-		this.sectorsService
-			.getSectorsList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.sectors,
+				{ name: searchQuery?.data?.term },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+			)
 			.subscribe((data: any) => {
 				this.setupDropDownOptions(data.docs, this.sector);
 			});
@@ -530,8 +532,8 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	}
 
 	getLanguageList(term = ''): void {
-		this.languagesService
-			.getLanguagesList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+		this.listService
+			.getList(apiPaths.admin.dropdownValues.languages, { name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
 			.subscribe(data => {
 				this.setupDropDownOptions(data.docs, this.languages);
 			});

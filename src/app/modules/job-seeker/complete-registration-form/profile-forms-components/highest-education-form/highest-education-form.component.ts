@@ -2,10 +2,11 @@ import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, OnInit, O
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { FormControl, FormGroup } from '@angular/forms';
-import { EducationLevelsService } from '../../../../admin/dropdown-values/education-levels/education-levels.service';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { EducationLevel } from '@shared/models/education-levels.model';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
+import { ListService } from '../../../../admin/dropdown-values/list/list.service';
+import { apiPaths } from '@shared/api-paths';
 import { CompleteRegistrationFormService } from '../../services/complete-registration-form.service';
 
 @Component({
@@ -34,7 +35,7 @@ export class HighestEducationFormComponent implements OnInit, OnChanges {
 	});
 
 	constructor(
-		private educationLevelsService: EducationLevelsService,
+		private listService: ListService,
 		private inputsGenerator: InputsGeneratorService,
 		private ref: ChangeDetectorRef,
 		private completeRegistrationFormService: CompleteRegistrationFormService,
@@ -67,8 +68,12 @@ export class HighestEducationFormComponent implements OnInit, OnChanges {
 	}
 
 	getEducationQualificationsList(searchQuery: any = ''): void {
-		this.educationLevelsService
-			.getEducationLevelsList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.educationLevels,
+				{ name: searchQuery?.data?.term },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
 			.subscribe((data: any) => {
 				this.fillHighestEducationList(data.docs);
 			});

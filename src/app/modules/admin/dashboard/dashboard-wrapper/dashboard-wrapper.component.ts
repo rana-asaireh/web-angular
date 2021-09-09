@@ -84,9 +84,7 @@ export class DashboardWrapperComponent implements OnInit {
 				? Number(this.analytics.avg_views_per_job_post).toFixed()
 				: 'N/A';
 		this.averageCostPerHire =
-			this.analytics.avg_cost_per_hire !== 'N/A'
-				? Number(this.analytics.avg_cost_per_hire).toFixed() + ' ' + this.defaultCurrency
-				: 'N/A';
+			this.analytics.avg_cost_per_hire !== 'N/A' ? Number(this.analytics.avg_cost_per_hire).toFixed() : 'N/A';
 		this.processRequisitionStatistics(this.analytics.job_analysis.total);
 		this.processPublishedJobsStatistics(this.analytics.job_analysis);
 	}
