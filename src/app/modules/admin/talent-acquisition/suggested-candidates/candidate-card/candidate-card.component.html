@@ -49,7 +49,7 @@
 		</div>
 		<div class="col-md-7 d-md-flex justify-content-md-end align-items-center p-3">
 			<div class="d-flex flex-column col-md-5 px-0" *ngIf="profile.skills.length && !jobseekerSkills.length">
-				<span class="fs-14 text-dark">{{ 'talent_acquisition.skills' | translate }}</span>
+				<span class="fs-14 text-headings">{{ 'talent_acquisition.skills' | translate }}</span>
 				<div *ngFor="let field of profile.skills" class="mb-1 fs-12">
 					<hyr-skill-item height="5px" [field]="field"></hyr-skill-item>
 				</div>
@@ -78,19 +78,19 @@
 					<h6 class="fs-14" *ngIf="profile.highest_education?.job_seeker">
 						{{ profile.highest_education?.job_seeker }}
 					</h6>
-					<h6 class="fs-16 text-dark" *ngIf="!profile.highest_education?.job_seeker">-</h6>
-					<span class="fs-14 text-black-50">{{ 'talent_acquisition.highest_education' | translate }}</span>
+					<h6 class="fs-16 text-headings" *ngIf="!profile.highest_education?.job_seeker">-</h6>
+					<span class="fs-14 text-body">{{ 'talent_acquisition.highest_education' | translate }}</span>
 				</div>
 			</div>
 			<div class="col-md-3">
 				<div
 					class="primary-radius primary-border d-flex flex-column align-items-center justify-content-center bg-white p-3 mx-md-1"
 				>
-					<h6 class="fs-16 text-dark" *ngIf="profile.years_of_experience">
+					<h6 class="fs-16 text-headings" *ngIf="profile.years_of_experience">
 						{{ profile.years_of_experience }}
 					</h6>
-					<h6 class="fs-16 text-dark" *ngIf="!profile.years_of_experience">-</h6>
-					<span class="fs-14 text-black-50">{{ 'talent_acquisition.years_of_experience' | translate }}</span>
+					<h6 class="fs-16 text-headings" *ngIf="!profile.years_of_experience">-</h6>
+					<span class="fs-14 text-body">{{ 'talent_acquisition.years_of_experience' | translate }}</span>
 				</div>
 			</div>
 			<div class="col-md-3">
@@ -100,19 +100,19 @@
 					<h6 class="fs-14" *ngIf="profile?.expected_monthly_salary">
 						{{ profile?.expected_monthly_salary }} {{ currency }} / {{ 'others.month' | translate }}
 					</h6>
-					<h6 class="fs-16 text-dark" *ngIf="!profile?.expected_monthly_salary">-</h6>
-					<span class="fs-14 text-black-50">{{ 'talent_acquisition.salary_expectations' | translate }}</span>
+					<h6 class="fs-16 text-headings" *ngIf="!profile?.expected_monthly_salary">-</h6>
+					<span class="fs-14 text-body">{{ 'talent_acquisition.salary_expectations' | translate }}</span>
 				</div>
 			</div>
 			<div class="col-md-3">
 				<div
 					class="primary-radius primary-border d-flex flex-column align-items-center justify-content-center bg-white p-3 mx-md-1"
 				>
-					<h6 class="fs-16 text-dark" *ngIf="profile?.nationality?.job_seeker">
+					<h6 class="fs-16 text-headings" *ngIf="profile?.nationality?.job_seeker">
 						{{ profile?.nationality?.job_seeker }}
 					</h6>
-					<h6 class="fs-16 text-dark" *ngIf="!profile?.nationality?.job_seeker">-</h6>
-					<span class="fs-13 text-black-50">{{ 'talent_acquisition.nationality' | translate }}</span>
+					<h6 class="fs-16 text-headings" *ngIf="!profile?.nationality?.job_seeker">-</h6>
+					<span class="fs-13 text-body">{{ 'talent_acquisition.nationality' | translate }}</span>
 				</div>
 			</div>
 		</div>

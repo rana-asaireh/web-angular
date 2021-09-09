@@ -11,7 +11,7 @@
 					<div class="d-flex justify-content-end menu-title align-items-center">
 						<div class="px-3 font-weight-bold d-none d-md-block">
 							<div class="font-weight-bold gray-text fs-14">{{ user | fullName }}</div>
-							<div class="user-role fs-12 text-black-50">{{ userRole }}</div>
+							<div class="user-role fs-12 text-body">{{ userRole }}</div>
 						</div>
 						<div
 							class="d-flex user-logo-container align-items-center justify-content-center primary-border rounded-circle"
@@ -55,11 +55,11 @@
 							routerLink="/job-seeker/settings/change-password"
 						>
 							<span class="material-icons fs-19"> settings </span>
-							<span class="fs-14 px-2 text-black-50">{{ 'others.settings' | translate }}</span>
+							<span class="fs-14 px-2 text-body">{{ 'others.settings' | translate }}</span>
 						</li>
 						<li class="my-2 fs-14 font-weight-bold d-flex flex-row align-items-center" (click)="logout()">
 							<span class="material-icons fs-19"> power_settings_new </span>
-							<span class="fs-14 px-2 text-black-50">{{ 'others.sign_out' | translate }}</span>
+							<span class="fs-14 px-2 text-body">{{ 'others.sign_out' | translate }}</span>
 						</li>
 					</ul>
 				</a>
