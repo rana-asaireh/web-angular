@@ -7,17 +7,16 @@ import { TextArea } from '@shared/components/form-inputs/components/textarea/tex
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { DROPDOWN_VALUES_SECTION_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
-import { CountriesList } from '@shared/models/countries-and-cities.model';
-import { SectorsList } from '@shared/models/sectors.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { populateDropDownItems } from '@shared/utilities/drop-down-items';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { combineLatest, Observable } from 'rxjs';
-import { CountriesAndCitiesService } from '../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
-import { SectorsService } from '../../admin/dropdown-values/sectors/sectors.service';
 import { TechnicalSettingsService } from '../services/technical-settings.service';
+import { ListService } from '../../admin/dropdown-values/list/list.service';
+import { apiPaths } from '@shared/api-paths';
+import { List } from '@shared/models/dropdown-values.model';
 
 @Component({
 	selector: 'hyr-settings-form',
@@ -111,12 +110,11 @@ export class SettingsFormComponent implements OnInit {
 
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
-		private sectorsService: SectorsService,
-		private countriesAndCitiesService: CountriesAndCitiesService,
 		private technicalSettingsService: TechnicalSettingsService,
 		private toastService: ToastService,
 		private translateService: TranslateService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private listService: ListService,
 	) {}
 
 	ngOnInit(): void {
@@ -171,12 +169,12 @@ export class SettingsFormComponent implements OnInit {
 		});
 	}
 
-	loadSectors(type: string, term?: string): Observable<SectorsList> {
-		return this.sectorsService.getSectorsList({ name: term }, type);
+	loadSectors(type: string, term?: string): Observable<List> {
+		return this.listService.getList(apiPaths.admin.dropdownValues.sectors, { name: term }, type);
 	}
 
-	loadCountries(type: string, term?: string): Observable<CountriesList> {
-		return this.countriesAndCitiesService.getCountriesList({ name: term }, type);
+	loadCountries(type: string, term?: string): Observable<List> {
+		return this.listService.getList(apiPaths.admin.dropdownValues.countries, { name: term }, type);
 	}
 
 	dropdownSearched(event: any, input: InputBase): void {

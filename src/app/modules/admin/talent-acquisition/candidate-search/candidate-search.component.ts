@@ -1,6 +1,6 @@
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { Component, OnInit } from '@angular/core';
-import { getPaginationInitials } from '@shared/constants';
+import { getPaginationInitials, LANGUAGE } from '@shared/constants';
 import { JobSeekers } from '@shared/models/applicant';
 import { Filters } from '@shared/models/filterAccordionSection.model';
 import { Pagination } from '@shared/models/pagination.model';
@@ -9,6 +9,7 @@ import { debounceTime, map, switchMap } from 'rxjs/operators';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { CandidateSearchService } from './services/candidate-search.service';
 import { ProcessFiltersService } from './candidates-list/process-filters.service';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-candidate-search',
@@ -17,7 +18,7 @@ import { ProcessFiltersService } from './candidates-list/process-filters.service
 })
 export class CandidateSearchComponent implements OnInit {
 	pagination: Pagination = getPaginationInitials();
-	searchQuery = { page: 1, term: '' };
+	searchQuery = { page: 1, term: '', lang: LANGUAGE.EN };
 	candidates!: JobSeekers | undefined;
 	filters: Filters | null = null;
 	loadCandidateSubject = new Subject<any>();
@@ -29,6 +30,7 @@ export class CandidateSearchComponent implements OnInit {
 		protected candidateSearchService: CandidateSearchService,
 		public talentAcquisitionService: TalentAcquisitionService,
 		private processFilterService: ProcessFiltersService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -76,6 +78,7 @@ export class CandidateSearchComponent implements OnInit {
 		this.searchQuery = {
 			page: this.pagination.page,
 			term: this.term,
+			lang: this.currentUserService.getCurrentLanguage(),
 			...this.customParams,
 		};
 		if (this.filterFormGroupValue) {
@@ -94,7 +97,12 @@ export class CandidateSearchComponent implements OnInit {
 	reset(): void {
 		this.filters = null;
 		this.candidates = undefined;
-		this.searchQuery = { page: 1, term: '', ...this.customParams };
+		this.searchQuery = {
+			page: 1,
+			term: '',
+			lang: this.currentUserService.getCurrentLanguage(),
+			...this.customParams,
+		};
 		this.term = '';
 		this.filterFormGroupValue = '';
 	}

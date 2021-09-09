@@ -7,8 +7,9 @@ import { Applicant } from '@shared/models/applicant';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { Stage } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { USER_TYPES } from '@shared/constants';
+import { LANGUAGE, USER_TYPES } from '@shared/constants';
 import { Location } from '@angular/common';
+import { upperCase } from '@shared/utilities/string';
 
 @Component({
 	selector: 'hyr-application-page',
@@ -62,6 +63,17 @@ export class ApplicationPageComponent implements OnInit {
 		this.talentAcquisitionService.getJobPostById(id).subscribe((data: JobPost) => {
 			this.jobPost = data;
 			if (this.isAdmin) {
+				if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
+					data.stages_clone.forEach((stage: Stage) => {
+						if (
+							stage.translations &&
+							stage.translations[upperCase(this.currentUserService.getCurrentLanguage())].name
+						) {
+							stage.name =
+								stage.translations[upperCase(this.currentUserService.getCurrentLanguage())].name;
+						}
+					});
+				}
 				this.stages = data.stages_clone;
 			}
 			this.getHiringMgrString();

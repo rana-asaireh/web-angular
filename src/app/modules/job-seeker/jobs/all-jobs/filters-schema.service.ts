@@ -2,12 +2,9 @@ import { FilterAccordionSection } from '@shared/models/filterAccordionSection.mo
 import { forkJoin, Observable, Subject } from 'rxjs';
 import { Injectable } from '@angular/core';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
-import { CountriesAndCitiesService } from 'src/app/modules/admin/dropdown-values/countries-and-cities/countries-and-cities.service';
-import { EducationLevelsService } from 'src/app/modules/admin/dropdown-values/education-levels/education-levels.service';
-import { ExperienceLevelsService } from 'src/app/modules/admin/dropdown-values/experience-levels/experience-levels.service';
-import { FunctionalAreasService } from 'src/app/modules/admin/dropdown-values/functional-area/functional-areas.service';
-import { SectorsService } from 'src/app/modules/admin/dropdown-values/sectors/sectors.service';
 import { JobSeekerJobsService } from '../job-seeker-jobs.service';
+import { ListService } from '../../../admin/dropdown-values/list/list.service';
+import { apiPaths } from '@shared/api-paths';
 
 @Injectable({
 	providedIn: 'root',
@@ -15,14 +12,7 @@ import { JobSeekerJobsService } from '../job-seeker-jobs.service';
 export class FiltersSchemaService {
 	subject = new Subject<any>();
 
-	constructor(
-		private countriesAndCitiesService: CountriesAndCitiesService,
-		private sectorsService: SectorsService,
-		private experienceLevelsService: ExperienceLevelsService,
-		private functionalAreasService: FunctionalAreasService,
-		private educationLevelsService: EducationLevelsService,
-		private jobSeekerJobsService: JobSeekerJobsService,
-	) {}
+	constructor(private jobSeekerJobsService: JobSeekerJobsService, private listService: ListService) {}
 
 	getSchema(filters: any[]): Observable<any> {
 		const observables: {} = this.buildObservable(filters);
@@ -69,28 +59,40 @@ export class FiltersSchemaService {
 	}
 
 	getCountriesList(query: string = ''): any {
-		return this.countriesAndCitiesService.getCountriesList({ name: query }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST);
+		return this.listService.getList(
+			apiPaths.admin.dropdownValues.countries,
+			{ name: query },
+			DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+		);
 	}
+
 	getSectorsList(query: string = ''): any {
-		return this.sectorsService.getSectorsList({ name: query }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST);
+		return this.listService.getList(
+			apiPaths.admin.dropdownValues.sectors,
+			{ name: query },
+			DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+		);
 	}
 
 	getExperienceLevelsList(query: string = ''): any {
-		return this.experienceLevelsService.getExperienceLevelsList(
+		return this.listService.getList(
+			apiPaths.admin.dropdownValues.experienceLevels,
 			{ name: query },
 			DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 		);
 	}
 
 	getFunctionalAreasList(query: string = ''): any {
-		return this.functionalAreasService.getFunctionalAreasList(
+		return this.listService.getList(
+			apiPaths.admin.dropdownValues.functionalAreas,
 			{ name: query },
 			DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 		);
 	}
 
 	getEducationQualificationsList(query: string = ''): any {
-		return this.educationLevelsService.getEducationLevelsList(
+		return this.listService.getList(
+			apiPaths.admin.dropdownValues.educationLevels,
 			{ name: query },
 			DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 		);
@@ -108,6 +110,8 @@ export class FiltersSchemaService {
 			return filter?.key === key;
 		});
 	}
+
+	// TODO:: this should be investigated to check if should be removed by abumousa
 	searchUpdated(event: any, sections: any[]): void {
 		let loadData: Observable<any> = new Observable();
 		switch (event.key) {
