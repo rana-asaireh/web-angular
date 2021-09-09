@@ -1,11 +1,13 @@
 <div class="d-flex">
 	<div class="d-flex flex-column justify-content-center align-items-center">
-		<img
-			*ngIf="applicantAvatar && !applicantAvatar.includes('undefined')"
-			class="primary-radius"
-			[src]="applicantAvatar"
-			alt="applicant-photo"
-		/>
+		<div class="applicant-profile-container d-flex justify-content-center align-items-center">
+			<img
+				*ngIf="applicantAvatar && !applicantAvatar.includes('undefined')"
+				class="primary-radius"
+				[src]="applicantAvatar"
+				alt="applicant-photo"
+			/>
+		</div>
 		<div
 			*ngIf="!applicantAvatar || applicantAvatar.includes('undefined')"
 			class="d-flex justify-content-center align-items-center primary-border primary-radius default-avatar p-3"

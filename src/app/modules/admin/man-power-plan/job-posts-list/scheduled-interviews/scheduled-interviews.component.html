@@ -2,15 +2,15 @@
 	<form [formGroup]="form" (reset)="resetFilters()">
 		<div class="d-flex justify-content-between align-items-center">
 			<div class="d-flex">
-				<div class="my-1 mr-2 d-flex justify-content-start align-items-center">
-					<div class="mx-2">
+				<div class="d-flex justify-content-start align-items-center">
+					<div>
 						<hyr-form-input
 							[input]="dateFrom"
 							[form]="form"
 							(dateUpdated)="dateFromUpdated($event)"
 						></hyr-form-input>
 					</div>
-					<div class="mx-2 mt-2">
+					<div>
 						<hyr-form-input [input]="dateTo" [form]="form" (dateUpdated)="dateToUpdated()"></hyr-form-input>
 					</div>
 				</div>
