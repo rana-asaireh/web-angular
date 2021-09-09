@@ -1,7 +1,7 @@
 <div class="d-flex flex-column">
 	<!-- Search page header -->
 	<div class="d-flex flex-column">
-		<span class="font-weight-bold text-dark mb-2">
+		<span class="font-weight-bold text-headings mb-2">
 			{{ title | translate }}
 		</span>
 		<hyr-search-bar
@@ -12,7 +12,7 @@
 			(formSubmitted)="searchSubmitted.emit($event)"
 			[ngbTooltip]="'others.search_bar_hint' | translate"
 		></hyr-search-bar>
-		<div *ngIf="candidates" class="text-dark mt-2">
+		<div *ngIf="candidates" class="text-headings mt-2">
 			<span>{{ 'candidate_search.results' | translate }}: </span>
 			<span>{{ candidates?.totalDocs }}</span>
 		</div>

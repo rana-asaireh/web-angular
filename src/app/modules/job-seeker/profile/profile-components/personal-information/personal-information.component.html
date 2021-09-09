@@ -1,6 +1,6 @@
 <div class="card light-shadow mb-2" *ngIf="sectionExisted && fields">
 	<div class="card-header d-flex justify-content-between">
-		<span class="font-weight-bold text-dark fs-16">{{ 'job_seeker.personal_information' | translate }}</span>
+		<span class="font-weight-bold text-headings fs-16">{{ 'job_seeker.personal_information' | translate }}</span>
 		<hyr-button
 			type="button"
 			icon="edit"
@@ -13,7 +13,7 @@
 	<div class="card-body row fs-14 m-n2">
 		<div class="col-12 col-md-6 col-lg-4 p-2" *ngFor="let field of schema | fieldsFilter">
 			<div class="d-flex flex-column px-3 py-2 border">
-				<span class="text-dark">{{ 'job_seeker.' + (field.value.label || field.key) | translate }}</span>
+				<span class="text-headings">{{ 'job_seeker.' + (field.value.label || field.key) | translate }}</span>
 				{{
 					(schemaGeneratorService.mapTranslationsPrefix(field.key)
 						? schemaGeneratorService.mapTranslationsPrefix(field.key) + '.'
