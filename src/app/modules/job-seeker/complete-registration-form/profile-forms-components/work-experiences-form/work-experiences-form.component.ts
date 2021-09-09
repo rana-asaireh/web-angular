@@ -28,17 +28,18 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	@Input() websiteSettings!: WebsiteSettings;
 	fieldsList = [];
 	workExperiencesList: any = [];
-	selectedCountryId = '';
 	company = this.schemaGeneratorService.generateSchema('company');
 	job = this.schemaGeneratorService.generateSchema('job');
 	sector = this.schemaGeneratorService.generateSchema('sector');
 	country = this.schemaGeneratorService.generateSchema('country');
-	city = this.schemaGeneratorService.generateSchema('city');
+	// city = this.schemaGeneratorService.generateSchema('city');
 	rolesAndResponsibilities = this.schemaGeneratorService.generateSchema('roles_and_responsibilities');
 	startDate = this.schemaGeneratorService.generateSchema('start_date');
 	endDate = this.schemaGeneratorService.generateSchema('end_date');
 	currentlyWorking = this.schemaGeneratorService.generateSchema('currently_working');
 	default = this.schemaGeneratorService.generateSchema('default');
+	citiesInputArray: InputBase[] = [];
+	selectedCountries: string[] = [];
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -74,10 +75,6 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 		this.country = this.schemaGeneratorService.generateSchema(
 			'country',
 			this.completeRegistrationFormService.getFieldValidation('country', this.fields).exists || false,
-		);
-		this.city = this.schemaGeneratorService.generateSchema(
-			'city',
-			this.completeRegistrationFormService.getFieldValidation('city', this.fields).exists || false,
 		);
 		this.rolesAndResponsibilities = this.schemaGeneratorService.generateSchema(
 			'roles_and_responsibilities',
@@ -145,6 +142,9 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 
 			this.ref.detectChanges();
 			this.workExperiencesForms.patchValue(this.workExperiencesList);
+			(this.workExperiencesList as any[]).forEach((workExperience, index) => {
+				this.countryChanged({ id: workExperience.country }, index, false);
+			});
 		}
 	}
 
@@ -165,18 +165,24 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 			});
 	}
 
-	getCitiesList(searchQuery: any = ''): void {
-		if (this.selectedCountryId) {
+	getCitiesList(index: number, searchQuery: any = ''): void {
+		if (this.selectedCountries[index]) {
 			this.countriesAndCitiesService
 				.getCitiesList(
-					this.selectedCountryId,
+					this.selectedCountries[index],
 					{ name: searchQuery?.data?.term },
 					DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 				)
 				.subscribe((data: any) => {
-					this.fillDropDownOptions(data.docs, 'city');
+					this.fillCityDropdown(data.docs, index);
 				});
 		}
+	}
+
+	fillCityDropdown(list: any, index: number): void {
+		this.completeRegistrationFormService.fillDropDownOption(list).then((arrayList: any) => {
+			this.citiesInputArray[index].options = arrayList;
+		});
 	}
 
 	getSectorsList(searchQuery: any = ''): void {
@@ -194,18 +200,21 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	}
 
 	// update cities list on country change
-	countryChanged(event: any, workExperienceIndex: number = 0): void {
-		this.selectedCountryId = event.id;
+	countryChanged(event: any, workExperienceIndex: number = 0, resetCity = true): void {
+		this.selectedCountries[workExperienceIndex] = event.id;
 
-		if (this.selectedCountryId) {
-			// reset cities and universities
-			this.workExperiencesFormGroup(workExperienceIndex).controls.city.patchValue([]);
-			this.getCitiesList();
+		if (this.selectedCountries[workExperienceIndex]) {
+			if (resetCity) {
+				// reset cities and universities
+				this.workExperiencesFormGroup(workExperienceIndex).controls.city.patchValue([]);
+			}
+			this.getCitiesList(workExperienceIndex);
 		}
 	}
 
 	countryCleared(workExperienceIndex: number = 0): void {
 		this.workExperiencesFormGroup(workExperienceIndex).controls.city.patchValue([]);
+		this.citiesInputArray[workExperienceIndex].options = [];
 		this.getCountriesList();
 	}
 
@@ -224,12 +233,20 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	}
 
 	addNewForm(): void {
-		this.workExperiencesForms.push(this.generateNewGroup());
+		const cityInput = this.schemaGeneratorService.generateSchema(
+			'city',
+			this.completeRegistrationFormService.getFieldValidation('city', this.fields).exists || false,
+		);
+		const formGroup = this.generateNewGroup();
+		this.citiesInputArray.push(cityInput);
+		this.selectedCountries.push('');
+		formGroup.addControl('city', this.inputsGenerator.generateFormControl(cityInput));
+		this.workExperiencesForms.push(formGroup);
 		// if default country exists load cities for the default country
 		if (this.websiteSettings?.default_values?.jobseeker_country_of_residence) {
 			this.countryChanged(
 				{ id: this.websiteSettings?.default_values?.jobseeker_country_of_residence._id },
-				this.workExperiencesForms.length - 1,
+				this.workExperiencesForms.length ? this.workExperiencesForms.length - 1 : 0,
 			);
 		}
 	}
@@ -243,6 +260,8 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 		modal.result
 			.then(() => {
 				this.workExperiencesForms.removeAt(index);
+				this.citiesInputArray.splice(index, 1);
+				this.selectedCountries.splice(index, 1);
 			})
 			.catch(() => {})
 			.finally();
