@@ -12,7 +12,6 @@
 		<hr class="mt-5" />
 		<hyr-permissions-list
 			[formGroup]="formGroup"
-			[selectedCategory]="selectedCategory"
 			[permissionsList]="permissionsList"
 			*ngIf="(roleId && permissionsList.length) || !roleId"
 		></hyr-permissions-list>
@@ -20,7 +19,6 @@
 		<div class="mt-5" *ngIf="canCreate || canUpdate">
 			<hyr-button
 				type="submit"
-				[disabled]="!formGroup.valid"
 				classes="btn-primary btn-block text-capitalize"
 				label="{{ 'settings.admin.forms.' + (roleId ? 'edit' : 'create') | translate }}"
 			>

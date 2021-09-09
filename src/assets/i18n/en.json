@@ -223,7 +223,7 @@
 			"list.header_text": "Roles List",
 			"create_label": "Roles list",
 			"others": "Others",
-			"roles": "roles",
+			"roles": "Roles",
 			"admin_role": "Admin role",
 			"role_list": "Role list",
 			"admin_list": "admin list",
@@ -409,7 +409,18 @@
 			"visaManagement_delete": "Visa Management - Delete",
 			"Hiring Manager": "Hiring Manager",
 			"Recruiter": "Recruiter",
-			"Interviewer": "Interviewer"
+			"Interviewer": "Interviewer",
+            "jobPost": "Job Post",
+            "jobApplication": "Job Application",
+            "interview": "Interview",
+            "stageBuilder": "Stage Builder",
+            "jobBenefits": "Job Benefits",
+            "import": "Import",
+            "dashboard": "Dashboard",
+            "admins": "Admins",
+            "orgStructures": "Org Structures",
+            "super": "Super",
+            "jobOffer": "Job Offer"
 		},
 		"evaluation_form": {
 			"select_category": "Select Category",

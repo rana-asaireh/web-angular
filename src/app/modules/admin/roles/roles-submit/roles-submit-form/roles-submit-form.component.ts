@@ -33,7 +33,6 @@ export class RolesSubmitFormComponent implements OnInit {
 			isReadOnly: false,
 		},
 	});
-	selectedCategory = 0;
 	canCreate = false;
 	canUpdate = false;
 
@@ -69,48 +68,45 @@ export class RolesSubmitFormComponent implements OnInit {
 	}
 
 	onSubmit(): void {
-		this.alertMessage = '';
-		const perms: { _id: any }[] = [];
+		const permissions: any[] = [];
 		this.formGroup.value.categories.map((category: any) => {
-			category.permissions.map((permission: any) => {
-				if (permission.checked) {
-					perms.push({
-						_id: permission.permission,
-					});
-				}
+			category.groups.map((group: any) => {
+				group.permissions.map((permission: any) => {
+					if (permission.checked) {
+						permissions.push({
+							_id: permission.permission,
+						});
+					}
+				});
 			});
 		});
+		const { name } = this.formGroup.value;
+		const payload = {
+			name,
+			permissions,
+		};
+		this.alertMessage = '';
 		this.loading = true;
 		if (this.roleId) {
-			this.rolesService
-				.update(this.roleId, {
-					permissions: [...perms],
-					name: this.formGroup.value.name,
-				})
-				.subscribe(
-					() => {
-						this.loading = false;
-						this.router.navigate([`/admin/roles`]);
-					},
-					(error: HttpErrorResponse) => {
-						this.setErrors(error);
-					},
-				);
+			this.rolesService.update(this.roleId, payload).subscribe(
+				() => {
+					this.loading = false;
+					this.router.navigate([`/admin/roles`]);
+				},
+				(error: HttpErrorResponse) => {
+					this.setErrors(error);
+				},
+			);
 		} else {
-			this.rolesService
-				.create({
-					permissions: [...perms],
-					name: this.formGroup.value.name,
-				})
-				.subscribe(
-					() => {
-						this.loading = false;
-						this.router.navigate([`/admin/roles`]);
-					},
-					(error: HttpErrorResponse) => {
-						this.setErrors(error);
-					},
-				);
+			this.rolesService.create(payload).subscribe(
+				() => {
+					this.loading = false;
+					this.router.navigate([`/admin/roles`]);
+				},
+				(error: HttpErrorResponse) => {
+					this.setErrors(error);
+				},
+			);
 		}
 	}
 	setErrors(error: HttpErrorResponse): void {
