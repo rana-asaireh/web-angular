@@ -992,7 +992,8 @@
 		"candidate_search": "بحث المرشح",
 		"share_on_social_media": "شارك على وسائل التواصل الاجتماعي",
 		"more_than_max": "أكثر من {{max}}",
-		"maps.error_msg": "فشل تحميل الخريطة. حاول تعطيل بعض الملحقات."
+		"maps.error_msg": "فشل تحميل الخريطة. حاول تعطيل بعض الملحقات.",
+		"press_enter_to_add": "اضغط إدخال لإضافة قيمة"
 	},
 	"forget_password": {
 		"forget_password": "نسيت كلمة المرور",

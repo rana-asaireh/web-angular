@@ -49,7 +49,7 @@
 			[maxSelectedItems]="input.config?.maxSelectedItems"
 		>
 			<ng-template ng-tag-tmp let-search="searchTerm">
-				<b class="text-danger">{{ input.config?.customTagHint | translate }}</b>
+				<b class="text-danger text-wrap fs-13">{{ input.config?.customTagHint | translate }}</b>
 				: {{ search }}
 			</ng-template>
 		</ng-select>
