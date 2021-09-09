@@ -42,7 +42,7 @@
 
 	<div class="d-flex flex-wrap row-cols-md-2 mx-n1">
 		<div *ngFor="let user of usersList.docs" class="w-100 p-1">
-			<div class="card user-card d-flex p-3">
+			<div class="card user-card p-3">
 				<div class="card-body p-0">
 					<div class="d-flex justify-content-between user-info">
 						<div class="d-flex flex-column user-info-content align-items-start">
@@ -82,7 +82,6 @@
 							</button>
 						</div>
 					</div>
-					<hr class="my-2" />
 					<div class="row user-roles">
 						<div class="col-12 user-roles-title">
 							{{ 'settings.admin.users.user_roles_title' | translate }}
