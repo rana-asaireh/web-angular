@@ -4,7 +4,7 @@
 			<hyr-button
 				*ngFor="let action of actions"
 				[label]="(action.icon ? '' : action.label) | translate"
-				classes="mx-1 text-headings bg-white btn btn-outline-primary"
+				classes="mr-1 px-1 text-headings bg-white btn-sm btn-outline-primary"
 				[ngbTooltip]="action.label | translate"
 				placement="bottom"
 				[icon]="action.icon"
