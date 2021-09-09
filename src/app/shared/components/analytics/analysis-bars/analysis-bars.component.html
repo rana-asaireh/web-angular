@@ -1,18 +1,26 @@
 <div>
 	<div class="page-head py-2 fs-16">{{ title || analysisItem?.name | translate }}</div>
-	<div class="py-3 px-4 body-container">
-		<div class="my-2" *ngFor="let value of analysisItem?.values">
-			<div class="d-flex justify-content-between fs-13">
-				<span>{{ value?.name }}</span>
-				<span>{{ value?.percentage | number: '1.2-2' }}%</span>
+	<div class="py-3 px-4 body-container mx-n1">
+		<div class="items-list px-1">
+			<div class="my-2" *ngFor="let value of valuesToPopulate">
+				<div class="d-flex justify-content-between fs-13">
+					<span>{{ value?.name }}</span>
+					<span>{{ value?.percentage | number: '1.2-2' }}%</span>
+				</div>
+				<ngb-progressbar height="6px" [value]="value?.percentage"></ngb-progressbar>
 			</div>
-			<ngb-progressbar height="6px" [value]="value?.percentage"></ngb-progressbar>
 		</div>
+		<hyr-button
+			*ngIf="analysisItem?.values.length > 5"
+			classes="btn-light btn-sm mt-3"
+			(clicked)="limit === 5 ? showMore() : showLess()"
+			[label]="limit === 5 ? 'dashboard.show_more' : 'dashboard.show_less'"
+		></hyr-button>
 		<hyr-no-results-found
 			label="dashboard.no_statistics_available"
 			labelClasses="fs-18"
 			[icon]="{ size: 'fs-35', name: 'show_chart' }"
-			[noResultsFound]="!analysisItem?.values.length"
+			[noResultsFound]="!valuesToPopulate.length"
 		></hyr-no-results-found>
 	</div>
 </div>

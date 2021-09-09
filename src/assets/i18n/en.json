@@ -56,7 +56,9 @@
 		"project": "Project",
 		"no_statistics_available": "No Statistics Available",
 		"top_keyword_searches_run": "Top Keyword Searches Run",
-		"dashboard": "Dashboard"
+		"dashboard": "Dashboard",
+        "show_more": "Show More",
+        "show_less": "Show Less"
 	},
 	"signup": {
 		"first_name": "First Name",

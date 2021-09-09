@@ -8,8 +8,26 @@ import { Component, Input, OnInit } from '@angular/core';
 export class AnalysisBarsComponent implements OnInit {
 	@Input() analysisItem: any;
 	@Input() title = '';
+	valuesToPopulate: any;
+	limit = 5;
 
 	constructor() {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.getLimitedValues();
+	}
+
+	getLimitedValues(): void {
+		this.valuesToPopulate = this.analysisItem.values.filter((_: any, index: number) => index < this.limit);
+	}
+
+	showMore(): void {
+		this.limit = this.analysisItem?.values.length;
+		this.getLimitedValues();
+	}
+
+	showLess(): void {
+		this.limit = 5;
+		this.getLimitedValues();
+	}
 }
