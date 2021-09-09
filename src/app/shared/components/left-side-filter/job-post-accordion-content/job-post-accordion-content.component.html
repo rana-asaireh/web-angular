@@ -58,7 +58,7 @@
 						*ngIf="i < (child.itemLimit || itemLimit) || child.showMore"
 						class="d-flex justify-content-between align-items-baseline"
 					>
-						<label [for]="child.checkboxes[i].key" class="fs-14 text-capitalize text-dark opacity-4">{{
+						<label [for]="child.checkboxes[i].key" class="fs-14 text-capitalize text-dark">{{
 							item.name
 						}}</label>
 						<hyr-form-input
@@ -92,10 +92,18 @@
 	<div *ngFor="let item of section.children; index as i">
 		<div *ngIf="i < itemLimit || showMore" class="d-flex justify-content-between align-items-baseline">
 			<div>
-				<label [for]="checkboxes[i].key" *ngIf="!isStatus && checkboxes[i]" class="text-capitalize opacity-3">
+				<label
+					[for]="checkboxes[i].key"
+					*ngIf="!isStatus && checkboxes[i]"
+					class="text-capitalize fs-14 txt-dark"
+				>
 					{{ item.name }}
 				</label>
-				<label [for]="checkboxes[i].key" *ngIf="isStatus && checkboxes[i]" class="text-capitalize opacity-3">
+				<label
+					[for]="checkboxes[i].key"
+					*ngIf="isStatus && checkboxes[i]"
+					class="text-capitalize fs-14 txt-dark"
+				>
 					{{ statusInfo[i].name }}
 					<span [class]="statusInfo[i].color">{{ statusInfo[i].coloredName }}</span>
 				</label>

@@ -5,3 +5,17 @@
 ::ng-deep .ng-select.ng-select-single .ng-select-container .ng-value-container .ng-input {
 	top: initial !important;
 }
+
+::ng-deep {
+	.ng-select .ng-arrow-wrapper .ng-arrow {
+		display: none !important;
+	}
+
+	.ng-select span.ng-arrow-wrapper:before {
+		content: '\e5cf';
+		display: inline-block;
+		font: normal normal normal 14px/2 Material Icons;
+		font-size: inherit;
+		text-rendering: auto;
+	}
+}
