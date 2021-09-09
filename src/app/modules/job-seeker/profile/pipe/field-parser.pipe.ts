@@ -16,8 +16,10 @@ export class FieldParserPipe implements PipeTransform {
 				return (Number(value) || '') + '';
 			case 'languages':
 				return this.parseLanguages(value);
+			case 'boolean':
+				return Boolean(value) + '';
 			case 'dropdown':
-				return value?.job_seeker || value?.job_post;
+				return value?.job_seeker || value?.job_post || '';
 			default:
 				return value;
 		}
