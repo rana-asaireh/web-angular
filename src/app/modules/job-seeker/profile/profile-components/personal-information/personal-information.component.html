@@ -11,15 +11,22 @@
 		></hyr-button>
 	</div>
 	<div class="card-body row pb-0 fs-14">
-		<div class="col-12 col-md-6 col-lg-4 d-flex flex-column mb-3" *ngFor="let field of schema | fieldsFilter">
-			<span class="text-body-color">{{ 'job_seeker.' + (field.value.label || field.key) | translate }}</span>
-			{{
-				(schemaGeneratorService.mapTranslationsPrefix(field.key)
-					? schemaGeneratorService.mapTranslationsPrefix(field.key) + '.'
-					: '') + (fields[field.key] | fieldParser: field.value.type)
-					| translate: { Default: (fields[field.key] | fieldParser: field.value.type) }
-			}}
-		</div>
+		<ng-template ngFor let-field [ngForOf]="schema | fieldsFilter">
+			<div
+				class="col-12 col-md-6 col-lg-4 d-flex flex-column mb-3"
+				*ngIf="
+					(schemaGeneratorService.mapTranslationsPrefix(field.key)
+						? schemaGeneratorService.mapTranslationsPrefix(field.key) + '.'
+						: '') + (fields[field.key] | fieldParser: field.value.type)
+						| translate: { Default: (fields[field.key] | fieldParser: field.value.type) } as value
+				"
+			>
+				<span class="text-body-color">{{ 'job_seeker.' + (field.value.label || field.key) | translate }}</span>
+				<span class="font-weight-bold">
+					{{ value }}
+				</span>
+			</div>
+		</ng-template>
 		<hyr-empty-profile-section *ngIf="!(schema | fieldsFilter)?.length"></hyr-empty-profile-section>
 	</div>
 </div>

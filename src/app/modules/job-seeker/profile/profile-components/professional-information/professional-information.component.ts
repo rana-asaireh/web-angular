@@ -15,7 +15,7 @@ export class ProfessionalInformationComponent extends ProfileBaseComponent imple
 	schema = {
 		sector_experience: { existed: false, type: 'dropdown' },
 		functional_area: { existed: false, type: 'dropdown' },
-		years_of_experience: { existed: false, type: 'text' },
+		years_of_experience: { existed: false, type: 'number' },
 		experience_level: { existed: false, type: 'dropdown' },
 		highest_education: { existed: false, type: 'dropdown' },
 		current_job_type: { existed: false, type: 'dropdown' },

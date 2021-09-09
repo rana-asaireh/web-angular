@@ -10,7 +10,10 @@ export class FieldParserPipe implements PipeTransform {
 	transform(value: any, ...args: any[]): string {
 		switch (args[0]) {
 			case 'age':
-				return this.agePipe.transform(value);
+				return (Number(this.agePipe.transform(value)) || '') + '';
+			case 'number':
+            case 'money':
+				return (Number(value) || '') + '';
 			case 'languages':
 				return this.parseLanguages(value);
 			case 'dropdown':
