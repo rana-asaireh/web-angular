@@ -1,11 +1,11 @@
 <div
 	*ngIf="noResultsFound"
-	class="text-headings d-flex flex-column align-items-center justify-content-center opacity-2 m-5"
+	class="text-headings d-flex flex-column align-items-center justify-content-center bg-white py-5 h-12_5"
 >
-	<span class="material-icons mt-5" [ngClass]="icon.size">
+	<span class="material-icons opacity-3" [ngClass]="icon.size">
 		{{ icon.name }}
 	</span>
-	<label class="mt-4 fs-22">
+	<label class="mt-2 fs-16 text-black-50">
 		<span [ngClass]="labelClasses">
 			{{ label | translate }}
 		</span>

@@ -1,6 +1,6 @@
-<div class="card light-shadow {{ fullHeight ? 'h-100' : '' }}" *ngIf="sectionExisted && fields">
+<div class="card mb-2 light-shadow {{ fullHeight ? 'h-100' : '' }}" *ngIf="sectionExisted && fields">
 	<div class="card-header d-flex justify-content-between" *ngIf="fullHeight">
-		<span class="font-weight-bold">{{ 'job_seeker.general_information' | translate }}</span>
+		<span class="font-weight-bold text-dark fs-16">{{ 'job_seeker.general_information' | translate }}</span>
 		<hyr-button
 			type="button"
 			icon="edit"
@@ -25,12 +25,14 @@
 			</div>
 			<div class="col-12 col-md-6 col-lg-8">
 				<div class="d-flex flex-column fs-14 align-items-center align-items-md-start">
-					<span class="font-weight-bold fs-16">{{ fields?.first_name }} {{ fields?.last_name }}</span>
-					<span class="text-body-color" *ngIf="currentWorkExperience">{{ currentWorkExperience?.job }}</span>
-					<span class="text-body-color" *ngIf="currentWorkExperience">{{
+					<span class="font-weight-bold fs-16 text-dark"
+						>{{ fields?.first_name }} {{ fields?.last_name }}</span
+					>
+					<span class="text-black-50" *ngIf="currentWorkExperience">{{ currentWorkExperience?.job }}</span>
+					<span class="text-black-50" *ngIf="currentWorkExperience">{{
 						currentWorkExperience?.company
 					}}</span>
-					<span class="text-body-color" *ngIf="currentWorkExperience"
+					<span class="text-black-50" *ngIf="currentWorkExperience"
 						>{{
 							'cities.' + currentWorkExperience?.city?.job_seeker
 								| translate: { Default: currentWorkExperience?.city?.job_seeker }
@@ -40,7 +42,7 @@
 								| translate: { Default: currentWorkExperience?.country?.job_seeker }
 						}}</span
 					>
-					<span class="text-body-color"
+					<span class="text-black-50"
 						>{{ 'job_seeker.reference' | translate }}
 						{{ fields.job_seeker_sequential_id | trailingZeros: 9 }}</span
 					>
@@ -58,7 +60,7 @@
 		<div class="row pt-2 pb-3 px-2 px-lg-0">
 			<div class="col-12">
 				<div class="d-flex flex-column fs-14 align-items-center align-items-md-start">
-					<span class="font-weight-bold fs-16">{{ 'job_seeker.contact_information' | translate }}</span>
+					<span class="fs-16 text-dark">{{ 'job_seeker.contact_information' | translate }}</span>
 					<span
 						class="text-body-color"
 						*ngIf="schema?.current_city_of_residence && schema?.current_country_of_residence"
