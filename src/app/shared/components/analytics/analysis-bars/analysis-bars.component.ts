@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { ANALYTICS_BARS_DEFAULT_LIMIT } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-analysis-bars',
@@ -9,7 +10,8 @@ export class AnalysisBarsComponent implements OnInit {
 	@Input() analysisItem: any;
 	@Input() title = '';
 	valuesToPopulate: any;
-	limit = 5;
+	limit = ANALYTICS_BARS_DEFAULT_LIMIT;
+	defaultListLimit = ANALYTICS_BARS_DEFAULT_LIMIT;
 
 	constructor() {}
 
@@ -18,7 +20,7 @@ export class AnalysisBarsComponent implements OnInit {
 	}
 
 	getLimitedValues(): void {
-		this.valuesToPopulate = this.analysisItem.values.filter((_: any, index: number) => index < this.limit);
+		this.valuesToPopulate = this.analysisItem.values.slice(0, this.limit);
 	}
 
 	showMore(): void {
@@ -27,7 +29,7 @@ export class AnalysisBarsComponent implements OnInit {
 	}
 
 	showLess(): void {
-		this.limit = 5;
+		this.limit = this.defaultListLimit;
 		this.getLimitedValues();
 	}
 }

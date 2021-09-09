@@ -11,10 +11,10 @@
 			</div>
 		</div>
 		<hyr-button
-			*ngIf="analysisItem?.values.length > 5"
+			*ngIf="analysisItem?.values.length > defaultListLimit"
 			classes="btn-light btn-sm mt-3"
-			(clicked)="limit === 5 ? showMore() : showLess()"
-			[label]="limit === 5 ? 'dashboard.show_more' : 'dashboard.show_less'"
+			(clicked)="limit === defaultListLimit ? showMore() : showLess()"
+			[label]="limit === defaultListLimit ? 'dashboard.show_more' : 'dashboard.show_less'"
 		></hyr-button>
 		<hyr-no-results-found
 			label="dashboard.no_statistics_available"
