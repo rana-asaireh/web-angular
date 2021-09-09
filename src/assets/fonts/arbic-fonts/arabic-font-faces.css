@@ -11,3 +11,10 @@
 	font-weight: normal;
 	src: url('FS Albert Arabic Web Light.ttf') format('ttf');
 }
+
+.font-family-noto-kufi-arabic-sans-serif {
+	font-family: 'Noto Kufi Arabic', sans-serif;
+}
+.font-family-noto-kufi-arabic-monospace {
+	font-family: 'Noto Kufi Arabic', monospace;
+}
