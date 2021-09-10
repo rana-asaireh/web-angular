@@ -7,19 +7,19 @@
 		</hyr-button>
 	</div>
 </div>
-<div *ngIf="form" class="bg-white p-4">
+<div *ngIf="form" class="bg-white p-3">
 	<div class="row">
 		<div class="col-12 col-md-6">
-			<div class="row">
+			<div class="row align-items-center">
 				<hyr-form-input [input]="name" [form]="form" class="col-12 col-md-4"></hyr-form-input>
 				<hyr-form-input
 					[input]="canBeSkipped"
 					[form]="form"
-					class="col-auto"
+					class="col-auto mt-4"
 					*ngIf="!stageDetails?.fixed"
 				></hyr-form-input>
 			</div>
-			<div class="row mt-4">
+			<div class="row mt-4 align-items-center">
 				<hyr-form-input
 					[input]="associatedAction"
 					[form]="form"
@@ -30,7 +30,7 @@
 				<hyr-form-input
 					[input]="finalStage"
 					[form]="form"
-					class="col-auto"
+					class="col-auto mt-4"
 					*ngIf="!stageDetails?.fixed"
 				></hyr-form-input>
 				<div class="col-12 col-md-4 d-flex align-items-end">
