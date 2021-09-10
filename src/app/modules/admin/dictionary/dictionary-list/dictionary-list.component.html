@@ -20,10 +20,10 @@
 			</hyr-button>
 		</div>
 	</div>
-	<div class="p-4 col-4">
+	<div class="p-3 col-4">
 		<hyr-search-bar (formSubmitted)="searchSubmitted($event)" [hideFilter]="true" [form]="form"></hyr-search-bar>
 	</div>
-	<div class="p-4">
+	<div class="p-3 border-top">
 		<table class="table" *ngIf="dictionaryItemsList">
 			<tr>
 				<th scope="col" class="text-headings border-bottom border-primary border-top-0">
@@ -42,15 +42,15 @@
 			</tr>
 			<tbody>
 				<tr class="border-bottom" *ngFor="let dictionaryItem of dictionaryItemsList.docs; index as i">
-					<td class="text-headings break-word-all">{{ dictionaryItem.key }}</td>
-					<td class="text-headings" *ngFor="let lang of languages; index as i">
+					<td class="text-headings break-word-all fs-16">{{ dictionaryItem.key }}</td>
+					<td class="text-body fs-16" *ngFor="let lang of languages; index as i">
 						{{ getLanguageValue(lang, dictionaryItem) }}
 					</td>
-					<td>
+					<td class="d-flex">
 						<hyr-button
 							*ngIf="canEdit"
 							type="button"
-							classes="p-1 text-primary border-body"
+							classes="p-1 text-primary border-body mx-1"
 							icon="edit"
 							(clicked)="openEditDictionaryModal(dictionaryItem)"
 						>
