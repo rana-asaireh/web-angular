@@ -9,7 +9,7 @@ import * as intlTelInput from 'intl-tel-input';
 	templateUrl: './phone-input.component.html',
 	styleUrls: ['./phone-input.component.scss'],
 })
-export class PhoneInputComponent implements OnInit, AfterViewInit /* OnDestroy */ {
+export class PhoneInputComponent implements OnInit, AfterViewInit {
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() public options: intlTelInput.Options = {};
