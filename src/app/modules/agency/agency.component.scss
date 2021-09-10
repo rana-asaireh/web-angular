@@ -16,7 +16,7 @@
 		&:focus,
 		&:hover {
 			opacity: 100%;
-			color: $black !important;
+			color: $headings-color !important;
 		}
 		&.active {
 			font-weight: bold;

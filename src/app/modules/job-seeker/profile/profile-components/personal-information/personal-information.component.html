@@ -12,14 +12,18 @@
 	</div>
 	<div class="card-body row fs-14 m-n2">
 		<div class="col-12 col-md-6 col-lg-4 p-2" *ngFor="let field of schema | fieldsFilter">
-			<div class="d-flex flex-column px-3 py-2 border">
-				<span class="text-headings">{{ 'job_seeker.' + (field.value.label || field.key) | translate }}</span>
-				{{
-					(schemaGeneratorService.mapTranslationsPrefix(field.key)
-						? schemaGeneratorService.mapTranslationsPrefix(field.key) + '.'
-						: '') + (fields[field.key] | fieldParser: field.value.type)
-						| translate: { Default: (fields[field.key] | fieldParser: field.value.type) }
-				}}
+			<div class="d-flex flex-column px-3 py-2 border rounded">
+				<span class="text-headings fs-14">{{
+					'job_seeker.' + (field.value.label || field.key) | translate
+				}}</span>
+				<span class="text-body fs-14">
+					{{
+						(schemaGeneratorService.mapTranslationsPrefix(field.key)
+							? schemaGeneratorService.mapTranslationsPrefix(field.key) + '.'
+							: '') + (fields[field.key] | fieldParser: field.value.type)
+							| translate: { Default: (fields[field.key] | fieldParser: field.value.type) }
+					}}
+				</span>
 			</div>
 		</div>
 		<hyr-empty-profile-section *ngIf="!(schema | fieldsFilter)?.length"></hyr-empty-profile-section>
