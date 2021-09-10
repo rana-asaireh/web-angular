@@ -58,6 +58,7 @@ export class ProcessFiltersService {
 			totalPages: (data?.hits?.total?.value || 10) / 10,
 			totalDocs: data?.hits?.total?.value,
 		};
+
 		const filters: Filters = {};
 		if (data?.aggregations) {
 			// prepare filters aggregations

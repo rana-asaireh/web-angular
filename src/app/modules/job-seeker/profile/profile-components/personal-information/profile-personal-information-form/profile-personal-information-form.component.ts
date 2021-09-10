@@ -1,4 +1,3 @@
-import { CountriesAndCitiesService } from '../../../../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
@@ -9,11 +8,10 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { generateDateObject } from '@shared/utilities/dates';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { Language } from '@shared/models/profile.model';
-import { MaritalStatusesService } from 'src/app/modules/admin/dropdown-values/marital-status/marital-statuses.service';
-import { GendersService } from 'src/app/modules/admin/dropdown-values/genders/genders.service';
-import { VisaStatusesService } from 'src/app/modules/admin/dropdown-values/visa-status/visa-statuses.service';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { FillFieldsService } from '../../services/fill-fields.service';
+import { ListService } from '../../../../../admin/dropdown-values/list/list.service';
+import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-profile-personal-information-form',
@@ -120,11 +118,8 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 		private fb: FormBuilder,
 		private inputsGenerator: InputsGeneratorService,
 		private ref: ChangeDetectorRef,
-		private nationalityService: CountriesAndCitiesService,
-		private maritalStatusService: MaritalStatusesService,
-		private visaStatusService: VisaStatusesService,
-		private genderService: GendersService,
 		private fillFieldsService: FillFieldsService,
+		private listService: ListService,
 	) {}
 
 	ngOnInit(): void {
@@ -184,30 +179,48 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 	}
 
 	getNationalitiesList(searchQuery: any = ''): void {
-		this.nationalityService
-			.getCountriesList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.countries,
+				{ name: searchQuery?.data?.term },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
 			.subscribe((data: any) => {
 				this.fillFieldsService.fillDropDownValues(this.nationality, this.sectionFormData, data.docs);
 			});
 	}
 
 	getMaritalStatusList(searchQuery: any = ''): void {
-		this.maritalStatusService
-			.getMaritalStatusesList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.maritalStatuses,
+				{ name: searchQuery?.data?.term },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
 			.subscribe((data: any) => {
 				this.fillFieldsService.fillDropDownValues(this.maritalStatus, this.sectionFormData, data.docs);
 			});
 	}
+
 	getGenderList(searchQuery: any = ''): void {
-		this.genderService
-			.getGendersList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.genders,
+				{ name: searchQuery?.data?.term },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
 			.subscribe((data: any) => {
 				this.fillFieldsService.fillDropDownValues(this.gender, this.sectionFormData, data.docs);
 			});
 	}
+
 	getVisaStatus(searchQuery: any = ''): void {
-		this.visaStatusService
-			.getVisaStatusesList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.visaStatuses,
+				{ name: searchQuery?.data?.term },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
 			.subscribe((data: any) => {
 				this.fillFieldsService.fillDropDownValues(this.visaStatus, this.sectionFormData, data.docs);
 			});

@@ -2,7 +2,6 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
-import { FilterOptions, LanguagesList } from '@shared/models/languages.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -10,14 +9,6 @@ import { FilterOptions, LanguagesList } from '@shared/models/languages.model';
 export class LanguagesService {
 	constructor(private http: HttpClient) {}
 
-	getLanguagesList(options: FilterOptions, type: string): Observable<LanguagesList> {
-		return this.http.get<LanguagesList>(
-			`${apiPaths.admin.dropdownValues.languages.list.replace('{type}', type)}&page=
-			${options?.page || '1'}
-			${options.name ? '&name=' + encodeURIComponent(options.name) : ''}
-			${options.status ? '&status=' + encodeURIComponent(options.status) : ''}`,
-		);
-	}
 	createLanguage(name: string, type: string, order: number): Observable<any> {
 		return this.http.post(`${apiPaths.admin.dropdownValues.languages.create.replace('{type}', type)}`, {
 			name,
