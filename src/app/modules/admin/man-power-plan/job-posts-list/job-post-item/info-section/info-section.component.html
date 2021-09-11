@@ -65,7 +65,7 @@
 			<div class="d-md-flex justify-content-md-end mb-2 mx-n1" *ngIf="showActions">
 				<hyr-button
 					*ngFor="let action of actions"
-					classes="btn-outline-primary btn-sm btn-block mx-1"
+					classes="btn-outline-primary btn-sm mx-1"
 					[label]="action.label"
 					(clicked)="performAction(action)"
 				></hyr-button>

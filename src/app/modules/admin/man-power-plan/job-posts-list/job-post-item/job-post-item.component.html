@@ -3,14 +3,14 @@
 		<div class="d-flex" *ngIf="type === 'budgeted_vacancies'">
 			<hyr-button
 				type="button"
-				classes="btn btn-sm p-1 m-1 border text-danger"
+				classes="btn-sm p-1 m-1 border text-danger"
 				icon="delete"
 				(clicked)="deleteJobPostItem.emit(jobPost)"
 				*ngIf="canDelete"
 			></hyr-button>
 			<hyr-button
 				type="button"
-				classes="btn btn-sm p-1 m-1 border text-primary"
+				classes="btn-sm p-1 m-1 border text-primary"
 				icon="edit"
 				(clicked)="editJobPostItem.emit({ jobPost: jobPost })"
 				*ngIf="canUpdate"
