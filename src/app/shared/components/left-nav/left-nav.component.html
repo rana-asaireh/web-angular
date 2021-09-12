@@ -27,7 +27,7 @@
 						class="material-icons d-flex align-items-center justify-content-center w-100 cursor-pointer"
 						[innerHTML]="section.icon"
 						[ngbTooltip]="section.title || '' | translate"
-						placement="right"
+						[placement]="documentObj.dir === 'rtl' ? 'left' : 'right'"
 						tooltipClass="text-nowrap"
 					></span>
 				</a>
@@ -44,7 +44,7 @@
 				class="material-icons d-flex align-items-center justify-content-center w-100 cursor-pointer"
 				(click)="logout()"
 				[ngbTooltip]="'others.sign_out' | translate"
-				placement="right"
+				[placement]="documentObj.dir === 'rtl' ? 'left' : 'right'"
 			>
 				power_settings_new
 			</span>
