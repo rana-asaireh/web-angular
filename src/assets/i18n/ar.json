@@ -1028,7 +1028,9 @@
 		"email_unique_validation": "يجب أن يكون البريد الإلكتروني فريدًا",
 		"minimum_value_should_be": "يجب أن تكون القيمة الدنيا",
 		"maximum_value_should_be": "يجب أن تكون القيمة القصوى ",
-		"password_strength_validation": "يجب أن تحتوي كلمة مرورك على الأقل على حرف صغير واحد وحرف كبير واحد ورقم واحد وحرف خاص واحد"
+		"password_strength_validation": "يجب أن تحتوي كلمة مرورك على الأقل على حرف صغير واحد وحرف كبير واحد ورقم واحد وحرف خاص واحد",
+		"email already exists": "البريد الالكتروني موجود بالفعل",
+		"User not found": "لم يتم العثور على المستخدم"
 	},
 	"jobs": {},
 	"candidates": {},
