@@ -1,4 +1,4 @@
-import { InputBase } from './../../../../../shared/components/form-inputs/input-base';
+import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Component, Input, OnInit } from '@angular/core';
 import { AbstractControl, FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
@@ -68,23 +68,6 @@ export class PermissionsListComponent implements OnInit {
 							),
 						),
 					);
-					this.addPermission(
-						catIndex,
-						this.newPermission(
-							permission._id,
-							this.inputsGenerator.generateFormControl(
-								new Checkbox({
-									key: permission._id,
-									label: `settings.roles.${permission.name}`,
-									value: false,
-									config: {
-										hideTopLabel: true,
-										isCard: true,
-									},
-								}),
-							),
-						),
-					);
 				});
 			});
 			this.controls = result.map((item: any) => {
@@ -124,11 +107,12 @@ export class PermissionsListComponent implements OnInit {
 			});
 			// TODO: refactor and move to a separate function "patch pre selected"
 			this.categories().controls.forEach((category: any) => {
-				category.controls.groups.controls.forEach((group: any) => {
-					group.controls.permissions.controls.forEach((permission: AbstractControl) => {
+				category?.controls?.groups?.controls?.forEach((group: any) => {
+                    console.log(`"${group.get('key').value}": "${group.get('key').value}"`)
+					group?.controls?.permissions?.controls?.forEach((permission: AbstractControl) => {
 						if (this.permissionsList.indexOf(permission.get('permission')?.value) > -1) {
-							permission.get('checked')?.patchValue(true);
-							category.controls.checked.patchValue(true);
+							permission?.get('checked')?.patchValue(true);
+							category?.controls?.checked?.patchValue(true);
 						}
 					});
 				});
@@ -144,7 +128,6 @@ export class PermissionsListComponent implements OnInit {
 		return this.fb.group({
 			id: `${id}`,
 			checked: false,
-			permissions: this.fb.array([]),
 			groups: this.fb.array([]),
 		});
 	}
@@ -158,9 +141,7 @@ export class PermissionsListComponent implements OnInit {
 			checked,
 		});
 	}
-	addPermission(catIndex: number, permission: FormGroup): void {
-		this.permissions(catIndex).push(permission);
-	}
+
 	addPermissionInGroup(catIndex: number, groupKey: string, permission: FormGroup): void {
 		this.groupPermissions(catIndex, groupKey)?.push(permission);
 	}
@@ -179,10 +160,6 @@ export class PermissionsListComponent implements OnInit {
 		return this.categories().at(catIndex).get('groups') as FormArray;
 	}
 
-	permissions(catIndex: number): FormArray {
-		return this.categories().at(catIndex).get('permissions') as FormArray;
-	}
-
 	groupPermissions(catIndex: number, groupKey: string): FormArray {
 		const group = (this.categories().at(catIndex).get('groups') as FormArray)?.controls?.find(
 			(control: AbstractControl) => control.value?.key === groupKey,
@@ -194,10 +171,6 @@ export class PermissionsListComponent implements OnInit {
 		return this.permissionsControls[id];
 	}
 
-	permission(catIndex: number, perIndex: number): FormGroup {
-		return this.permissions(catIndex).at(perIndex) as FormGroup;
-	}
-
 	getCategory(index: number): FormGroup {
 		return this.categories().controls[index] as FormGroup;
 	}
@@ -206,10 +179,6 @@ export class PermissionsListComponent implements OnInit {
 		return ((this.categories().at(catIndex).get('groups') as FormArray)
 			?.at(groupIndex)
 			.get('permissions') as FormArray).at(perIndex) as FormGroup;
-	}
-
-	getCategoryItem(index: number, perIndex: number): FormGroup {
-		return this.permissions(index).controls[perIndex] as FormGroup;
 	}
 
 	checkboxUpdated(formControl: AbstractControl): void {
