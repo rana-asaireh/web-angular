@@ -341,8 +341,8 @@ export class JobPostSubmitService {
 			// visible_to_jobseeker
 			visibleToJobseeker: jobPost.visible_to_jobseeker,
 			hiddenFields: jobPost.hidden_fields,
-			// stage clone
-			stage_clone: jobPost.stages_clone,
+			// stages clone
+			stages_clone: jobPost.stages_clone,
 		};
 
 		return jobPostFormModel;

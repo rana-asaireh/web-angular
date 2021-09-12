@@ -44,35 +44,31 @@ export class JobStageListComponent implements OnInit, OnChanges {
 
 	initializeForm(stagesValue: any): void {
 		this.stagesDropdown.value = stagesValue;
-		this.form.addControl(
-			this.stagesDropdown.key,
-			this.inputGeneratorService.generateFormControl(this.stagesDropdown),
-		);
+		if (!this.form.get(this.stagesDropdown.key)) {
+			this.form.addControl(
+				this.stagesDropdown.key,
+				this.inputGeneratorService.generateFormControl(this.stagesDropdown),
+			);
+		}
 	}
 
 	initializeStageListAndStagesDropdown(): void {
-		const newStageList: Stage[] = [];
+		const newStagesList: Stage[] = [];
 		// add all the stages in stageClone
 		this.stageClone.forEach(stage => {
-			newStageList.push(stage);
+			newStagesList.push(stage);
 		});
 		// add the stages that are not already in stageClone
 		this.stageList.forEach(stage => {
 			if (!this.stageClone.find(stageCloneItem => stageCloneItem._id === stage._id)) {
-				newStageList.push(stage);
+				newStagesList.push(stage);
 			}
 		});
 		// sort newStageList based on stage order
-		newStageList.sort((stage1, stage2) => {
-			if (stage1.order < stage2.order) {
-				return -1;
-			}
-			if (stage1.order > stage2.order) {
-				return 1;
-			}
-			return 0;
+		newStagesList.sort((stage1, stage2) => {
+			return stage1.order - stage2.order;
 		});
-		this.stageList = newStageList;
+		this.stageList = newStagesList;
 		this.stagesDropdown.options = this.stageList.map((stage, index) => {
 			let name = stage.name;
 			if (stage.translations && this.translateService.currentLang !== 'en') {
