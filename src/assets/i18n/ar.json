@@ -563,7 +563,8 @@
 			"yearly": "سنوي",
 			"salary_benefits": "مزايا الراتب",
 			"show_yearly_benefits": "عرض الفوائد السنوية",
-			"no_units_found": "لا توجد وحدات"
+			"no_units_found": "لا توجد وحدات",
+			"immediately": "فوراً"
 		},
 		"email_templates": {
 			"email_templates": "قوالب البريد الإلكتروني",
