@@ -63,9 +63,14 @@ import { SocialButtonsComponent } from './components/social-buttons/social-butto
 import { TrailingZerosPipe } from './pipes/trailing-zeros.pipe';
 import { ReasonInputModalComponent } from './components/reason-input-modal/reason-input-modal.component';
 import { SafeHtmlPipe } from './pipes/safe-html.pipe';
+import { InputBuilderFormComponent } from './components/input-builder/input-builder-form/input-builder-form.component';
+import { InputBuilderModalComponent } from './components/input-builder/input-builder-modal/input-builder-modal.component';
+import { DynamicInputPainterComponent } from './components/input-builder/dynamic-input-painter/dynamic-input-painter.component';
 import { TreeViewComponent } from './components/tree-view/tree-view.component';
 import { TreeViewChildComponent } from './components/tree-view/tree-view-child/tree-view-child.component';
 import { LanguageSelectorComponent } from './components/language-selector/language-selector.component';
+import { DropdownValuesRendererComponent } from './components/dropdown-values-renderer/dropdown-values-renderer.component';
+import { MapComponent } from './components/map/map.component';
 
 const components = [
 	TextBoxComponent,
@@ -115,9 +120,15 @@ const components = [
 	SocialButtonsComponent,
 	TrailingZerosPipe,
 	ReasonInputModalComponent,
+	MapComponent,
+	InputBuilderModalComponent,
+	InputBuilderFormComponent,
+	DynamicInputPainterComponent,
 	TreeViewComponent,
 	TreeViewChildComponent,
 	LanguageSelectorComponent,
+	DropdownValuesRendererComponent,
+	MapComponent,
 ];
 
 @NgModule({

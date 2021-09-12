@@ -28,6 +28,7 @@
 					[form]="form"
 					class="mb-3"
 					(dropdownChanged)="onOrgStructureChange($event)"
+					(dropdownCleared)="onOrgStructureChange($event)"
 				></hyr-form-input>
 			</div>
 
@@ -69,12 +70,9 @@
 									class="badge-pill badge-primary text-primary fs-13 mr-2 primary-border text-capitalize bg-body"
 								>
 									{{ level.name }}
-									<span
-										*ngIf="jobPostSubmitService.getLevelSelectedUnitHiringManagers(form, level)"
-										class="text-black"
-									>
+									<span *ngIf="orgStructureLevelsObj[level._id].hiringManager" class="text-black">
 										<span class="mx-1">:</span>
-										{{ jobPostSubmitService.getLevelSelectedUnitHiringManagers(form, level) }}
+										{{ orgStructureLevelsObj[level._id].hiringManager }}
 									</span>
 								</label>
 							</div>
@@ -105,12 +103,9 @@
 							>
 								{{ level.name }}
 
-								<span
-									*ngIf="jobPostSubmitService.getLevelSelectedUnitApproves(form, level)"
-									class="text-black"
-								>
+								<span *ngIf="orgStructureLevelsObj[level._id].approver" class="text-black">
 									<span class="mx-1">:</span>
-									{{ jobPostSubmitService.getLevelSelectedUnitApproves(form, level) }}
+									{{ orgStructureLevelsObj[level._id].approver }}
 								</span>
 							</label>
 						</div>

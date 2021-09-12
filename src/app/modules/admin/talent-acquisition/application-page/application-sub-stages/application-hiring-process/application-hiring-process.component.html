@@ -3,18 +3,16 @@
 		*ngIf="isActionVisible(ACTIONS.INTERVIEW, application.current_stage)"
 		[application]="application"
 		[interviewForm]="interviewForm"
-		[interviewsList]="interviewsList"
+		[activeInterview]="activeInterview"
 		[evaluationResults]="evaluationResults"
-		[interviewersForActiveInterview]="interviewersForActiveInterview"
 		[interviewFormSubmitted]="interviewFormSubmitted"
 		[editMode]="interviewActionFromEditMode"
 		[selectedDates]="selectedDates"
 		[jobPost]="jobPost"
-		(pageChanged)="interviewListPageChanged($event)"
 	></hyr-interview-action-form>
 
 	<hyr-checklist-with-upload-action-form
-		[currentStage]="application.current_stage"
+		[currentStage]="currentStage"
 		[applicationId]="application._id"
 		[jobPost]="jobPost"
 		*ngIf="isActionVisible(ACTIONS.CHECKLIST_WITH_UPLOAD, application.current_stage)"
@@ -60,12 +58,12 @@
 							classes="btn-primary mr-3 inviteToInterview"
 							*ngIf="isActionVisible(ACTIONS.INTERVIEW, application.current_stage)"
 							(clicked)="
-								interviewsList && interviewsList.docs.length && !interviewActionFromEditMode
+								activeInterview && !interviewActionFromEditMode
 									? enableInterviewEditMode()
 									: inviteToInterview()
 							"
 							[label]="
-								interviewsList && interviewsList.docs.length && !interviewActionFromEditMode
+								activeInterview && !interviewActionFromEditMode
 									? 'talent_acquisition.reschedule_interview'
 									: 'talent_acquisition.invite_candidate'
 							"

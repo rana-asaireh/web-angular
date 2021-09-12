@@ -1,10 +1,16 @@
 import { User } from '@shared/models/user.model';
 import { ActionCategory, CheckListItem } from '@shared/models/stages.model';
+import { DynamicInput } from './dynamic-input.model';
 export interface ChecklistAction {
 	checked?: boolean;
 	file?: string;
-	created_by: User;
+	created_by: {
+		_id: string;
+		name: string;
+		type: string;
+	};
 	response?: StatusResponse;
+	input_definition: DynamicInput;
 }
 
 export interface StatusResponse {

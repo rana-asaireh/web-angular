@@ -1,13 +1,15 @@
-<div *ngIf="!fGroupName">
+<div *ngIf="!fGroupName && !input.config?.values">
 	<div
 		[ngClass]="input.config?.isCheckboxButton ? 'btn-group btn-group-toggle' : 'form-check form-switch'"
 		[formGroup]="form"
 	>
 		<label
 			ngbButtonLabel
+			class="mb-0"
 			[ngClass]="[
 				form.controls[this.input.key]?.value ? 'checked' : '',
 				input.config?.isCard ? 'is-card lg light-shadow primary-radius' : '',
+				input.config?.aditionalClassess ? input.config?.aditionalClassess : '',
 				input.config?.icon || input.config?.withImage
 					? 'is-icon d-flex flex-column p-4 m-1 font-weight-bold text-capitalize'
 					: '',
@@ -84,6 +86,28 @@
 				[value]="input['value']"
 			/>
 			<span [ngClass]="input.config?.isSwitch ? 'slider' : 'checkmark'"></span>
+		</label>
+	</div>
+</div>
+
+<!--for group pf related set of checkboxes -->
+<div *ngIf="input.config?.values && input.config?.values.length">
+	<div class="btn-group form-check form-switch d-flex flex-column" [formGroup]="form">
+		<label *ngFor="let checkBox of input.config?.values" class="mb-0">
+			<input
+				[disabled]="input.config?.isReadOnly"
+				(change)="onCheckboxChange($event)"
+				type="checkbox"
+				[name]="checkBox['key']"
+				[id]="checkBox['key']"
+				[value]="checkBox['value']"
+				[checked]="selectedCheckboxes.includes(checkBox.value)"
+				[ngClass]="input.config?.classes"
+			/>
+			<span class="fs-14 label mt-1 mx-1" [ngClass]="'px-2' + ' ' + input.config?.labelClasses">
+				{{ checkBox.value | translate }}
+			</span>
+			<span class="checkmark"></span>
 		</label>
 	</div>
 </div>

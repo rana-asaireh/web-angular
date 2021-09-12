@@ -35,7 +35,7 @@
 							},
 							"node_modules/intl-tel-input/build/css/intlTelInput.css"
 						],
-						"scripts": ["node_modules/intl-tel-input/build/js/utils.js", "rtlcss-bundle.js"]
+						"scripts": ["node_modules/intl-tel-input/build/js/utils.js"]
 					},
 					"configurations": {
 						"production": {
@@ -65,7 +65,7 @@
 								{
 									"type": "anyComponentStyle",
 									"maximumWarning": "2kb",
-									"maximumError": "8kb"
+									"maximumError": "12kb"
 								}
 							]
 						}

@@ -13,7 +13,7 @@ import {
 	STAGE_ORDER,
 } from '@shared/constants';
 import { Applicant, CurrentStage } from '@shared/models/applicant';
-import { Interviewer, InterviewGETModel, InterviewGETModelPaginated } from '@shared/models/interview.model';
+import { InterviewGETModel, InterviewGETModelPaginated } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -41,14 +41,13 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	nextStage: Stage | null = null;
 	ACTIONS = STAGE_ACTIONS;
 	currentStage!: Stage;
-	interviewsList!: InterviewGETModelPaginated;
 	interviewActionFromEditMode = false;
 	interviewFormSubmitted = false;
 	interviewForm: FormGroup = new FormGroup({});
 	selectedDates: SelectedDates = {};
 	evaluationResults: EvaluationResult[] = [];
 	unsuccessfulStage: Stage | undefined;
-	activeInterview!: InterviewGETModel;
+	activeInterview: InterviewGETModel | undefined;
 	unsuccessfulModalConfigInput = {
 		labels: {
 			modalTitle: '',
@@ -61,7 +60,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			max: 255,
 		},
 	};
-	interviewersForActiveInterview: Interviewer[] = [];
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -74,14 +72,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	ngOnInit(): void {
 		if (this.application) {
 			this.nextStage = this.getNextStage(this.application, this.stages);
-			const currentStage = this.getCurrentStage(this.application, this.stages);
+			const currentStage = this.getCurrentStage(this.application);
 			if (currentStage) {
 				this.currentStage = currentStage;
-			}
-
-			if (this.isActionVisible(STAGE_ACTIONS.INTERVIEW, this.application.current_stage) && !this.interviewsList) {
-				// here we need to load interviews list
-				this.getInterviewsListAndEvaluationResults(this.application);
 			}
 		}
 	}
@@ -95,48 +88,38 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					'talent_acquisition.move_to_stage',
 					{ stage: this.unsuccessfulStage?.name },
 				);
-				const currentStage = this.getCurrentStage(this.application, this.stages);
+				const currentStage = this.getCurrentStage(this.application);
 				if (currentStage) {
 					this.currentStage = currentStage;
 				}
 				if (
 					this.isActionVisible(STAGE_ACTIONS.INTERVIEW, this.application.current_stage) &&
-					!this.interviewsList
+					!this.activeInterview
 				) {
-					// here we need to load interviews list
-					this.getInterviewsListAndEvaluationResults(this.application);
+					// load the active interview and its evaluation results
+					this.loadActiveInterviewAndEvaluationResults(this.application._id);
 				}
 			}
 		}
-	}
-
-	getInterviewsListAndEvaluationResults(application: Applicant): void {
-		this.loadInterviews(application).subscribe((interviews: any) => {
-			this.interviewsList = interviews;
-			this.interviewActionFromEditMode = this.interviewsList && !this.interviewsList.docs.length;
-			if (this.interviewsList.docs.length) {
-				this.loadEvaluationResults(application._id);
-			}
-		});
 	}
 
 	loadInterviews(application: Applicant, page = 1): Observable<InterviewGETModelPaginated> {
 		return this.talentAcquisitionService.getInterviews([{ key: 'page', value: page.toString() }], application._id);
 	}
 
-	loadEvaluationResults(applicationId: string): void {
+	loadActiveInterviewAndEvaluationResults(applicationId: string): void {
 		this.talentAcquisitionService
 			.getInterviews([{ key: 'active_interview', value: 'active' }], applicationId)
 			.subscribe(activeInterview => {
 				if (activeInterview.docs.length) {
 					this.activeInterview = activeInterview.docs[0];
-					this.interviewersForActiveInterview = this.activeInterview.interviewers;
 					this.talentAcquisitionService.getEvaluationResults(activeInterview.docs[0]._id).subscribe(data => {
 						this.evaluationResults = data;
 					});
 				} else {
 					this.evaluationResults = [];
 				}
+				this.interviewActionFromEditMode = !activeInterview.docs.length;
 			});
 	}
 
@@ -213,13 +196,10 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		return false;
 	}
 
-	getCurrentStage(application: Applicant, stages: Stage[]): Stage | undefined {
-		return {
-			...stages.find(stage => {
-				return stage._id === application.current_stage.stage._id;
-			}),
-			...application.current_stage,
-		} as any;
+	getCurrentStage(application: Applicant): Stage | undefined {
+		return application?.job_post.stages_clone?.find((stage: Stage) => {
+			return stage._id === application?.current_stage.stage._id;
+		});
 	}
 
 	enableInterviewEditMode(): void {
@@ -260,9 +240,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					);
 					this.refreshApplicant.emit();
 					this.interviewActionFromEditMode = false;
-					this.loadInterviews(this.application).subscribe((interviews: any) => {
-						this.interviewsList = interviews;
-					});
+					this.loadActiveInterviewAndEvaluationResults(this.application._id);
 				});
 		}
 	}
@@ -289,7 +267,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 							  ]
 							: [],
 					evaluation_form: formValue.evaluationForms,
-					address: formValue.addressDetails,
+					address: formValue.locationDropdown,
 				},
 			];
 		} else {
@@ -324,7 +302,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 									  ]
 									: [],
 							evaluation_form: formValue.evaluationForms,
-							address: formValue.addressDetails,
+							address: formValue.locationDropdown,
 						});
 					});
 				}
@@ -363,12 +341,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		return this.permissionsService.isAllowedAction('share_to_agency', {
 			applicationData: this.application,
 			jobDetails: this.jobPost,
-		});
-	}
-
-	interviewListPageChanged(page: number): void {
-		this.loadInterviews(this.application, page).subscribe((interviews: any) => {
-			this.interviewsList = interviews;
 		});
 	}
 

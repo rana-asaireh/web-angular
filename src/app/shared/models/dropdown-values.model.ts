@@ -10,6 +10,7 @@ export interface FilterOptions {
 	status?: FilterStatusOptions;
 	startWith?: string;
 	sortBy?: string;
+	max_order?: string;
 }
 
 export interface Item {
@@ -22,6 +23,8 @@ export interface Item {
 	createdAt?: string;
 	updatedAt?: string;
 	order?: number;
+	icon: string;
+	imageLoadError?: boolean;
 }
 
 export interface List {
@@ -32,11 +35,13 @@ export interface List {
 	page: number;
 	pagingCounter: number;
 	prevPage?: any;
+	hasNextPage: boolean;
 	nextPage: number;
 }
 
 export interface ApiPaths {
 	create: string;
+	get: string;
 	list: string;
 	delete: string;
 	update: string;

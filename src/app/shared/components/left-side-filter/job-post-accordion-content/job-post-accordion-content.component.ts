@@ -9,6 +9,8 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { FilterAccordionSection, FilterAccordionSectionBasicChild } from '@shared/models/filterAccordionSection.model';
+import { Observable } from 'rxjs';
+import { TalentAcquisitionFiltersServiceService } from 'src/app/modules/admin/talent-acquisition/talent-acquisition-filters/talent-acquisition-filters-service.service';
 
 @Component({
 	selector: 'hyr-job-post-accordion-content',
@@ -22,7 +24,6 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 	@Input() searchTerm = '';
 	@Output() filterChanged = new EventEmitter<any>();
 	@Output() dropDownSearch = new EventEmitter<any>();
-	@Output() subSectionSearchChanged = new EventEmitter<any>();
 	@Output() searchTermUpdated = new EventEmitter<any>();
 
 	formGroup: FormGroup = new FormGroup({});
@@ -58,7 +59,10 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 			hideTopLabel: true,
 		},
 	});
-	constructor(private inputsGenerator: InputsGeneratorService) {}
+	constructor(
+		private inputsGenerator: InputsGeneratorService,
+		private talentAcquisitionFilterService: TalentAcquisitionFiltersServiceService,
+	) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.inputData || changes.searchTerm) {
@@ -98,7 +102,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 		}
 	}
 
-	addControlsToForm(section: FilterAccordionSection, sectionFormGroup: FormGroup): void {
+	addControlsToForm(section: FilterAccordionSection, sectionFormGroup: FormGroup, withoutSearchInput = false): void {
 		if (sectionFormGroup) {
 			section.children.forEach((child: any) => {
 				if (
@@ -112,7 +116,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 				} else if (child.type === 'subSection') {
 					const childFromGroup = new FormGroup({});
 					sectionFormGroup.addControl(child.key, childFromGroup);
-					if (child.showSearchBar) {
+					if (child.showSearchBar && !withoutSearchInput) {
 						child.searchInputSchema = new TextBox({
 							key: 'searchInput',
 							label: '',
@@ -126,7 +130,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 						);
 						childFromGroup
 							.get(child.searchInputSchema.key)
-							?.valueChanges.pipe(debounceTime(500), distinctUntilChanged())
+							?.valueChanges.pipe(debounceTime(1000), distinctUntilChanged())
 							.subscribe(() => {
 								this.emitSubSectionSearchChanged({
 									event: {
@@ -144,7 +148,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 		}
 	}
 
-	generateCheckboxes(section: FilterAccordionSection, formGroup: FormGroup): Checkbox[] {
+	generateCheckboxes(section: FilterAccordionSection, formGroup: FormGroup | null): Checkbox[] {
 		const checkboxes: Checkbox[] = [];
 		section.children.forEach(item => {
 			const checkbox = new Checkbox({
@@ -153,13 +157,18 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 				value: false,
 				config: {
 					hideTopLabel: true,
+					aditionalClassess: 'p-0',
 				},
 			});
+
 			checkboxes.push(checkbox);
-			formGroup.addControl(
-				(item as FilterAccordionSectionBasicChild).id || '',
-				this.inputsGenerator.generateFormControl(checkbox),
-			);
+
+			if (formGroup instanceof FormGroup) {
+				formGroup.addControl(
+					(item as FilterAccordionSectionBasicChild).id || '',
+					this.inputsGenerator.generateFormControl(checkbox),
+				);
+			}
 		});
 		return checkboxes;
 	}
@@ -261,7 +270,49 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 			input?: InputBase<any>;
 		};
 	}): void {
-		this.subSectionSearchChanged.emit($event);
+		// TODO: expose to external service
+		let loadData: Observable<any> = new Observable();
+		switch ($event.subSectionKey) {
+			case 'country':
+				loadData = this.talentAcquisitionFilterService.getCountriesList($event?.event.control?.value);
+				break;
+			case 'sectors':
+				loadData = this.talentAcquisitionFilterService.loadSectors($event?.event.control?.value);
+				break;
+			case 'functionalAreas':
+				loadData = this.talentAcquisitionFilterService.loadFunctionalArea($event?.event.control?.value);
+				break;
+			case 'studyMajorsList':
+				loadData = this.talentAcquisitionFilterService.loadStudyMajorsList($event?.event.control?.value);
+				break;
+			case 'languages':
+				loadData = this.talentAcquisitionFilterService.loadLanguagesList($event?.event.control?.value);
+				break;
+			case 'nationalities':
+				loadData = this.talentAcquisitionFilterService.getCountriesList($event?.event.control?.value);
+				break;
+			default:
+				break;
+		}
+		loadData?.subscribe(data => {
+			const subSection = this.section.children.find((subSec: any) => {
+				return (subSec as FilterAccordionSectionBasicChild).key === $event.subSectionKey;
+			});
+			subSection.children = this.getSectionChildren(data);
+			subSection.checkboxes = this.generateCheckboxes(
+				subSection,
+				this.formGroup.get($event.subSectionKey || '') as FormGroup,
+			);
+		});
+	}
+
+	getSectionChildren(list: any): any {
+		return list.docs.map((item: any) => {
+			return {
+				id: item._id,
+				name: item.job_seeker || item.job_post || item.value,
+			};
+		});
 	}
 
 	inputFocusOut(input: InputBase<any>): void {

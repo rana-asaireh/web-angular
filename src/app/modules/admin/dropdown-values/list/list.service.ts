@@ -1,23 +1,40 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
+import { DROPDOWN_VALUES_SECTION_TYPES, LANGUAGE } from '@shared/constants';
 import { ApiPaths, FilterOptions, Item, List } from '@shared/models/dropdown-values.model';
 import { Observable } from 'rxjs';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
+import { map } from 'rxjs/operators';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class ListService {
-	constructor(private http: HttpClient) {}
+	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {}
 
 	getList(apiPathsObject: ApiPaths, options: FilterOptions, type: string): Observable<List> {
-		return this.http.get<List>(
-			`${apiPathsObject.list.replace('{type}', type)}&page=${options?.page || '1'}
+		return this.http
+			.get<List>(
+				`${apiPathsObject.list.replace('{type}', type)}&page=${options?.page || '1'}
 			${options.name ? '&name=' + encodeURIComponent(options.name) : ''}
 			${options.status ? '&status=' + encodeURIComponent(options.status) : ''}
 			${options.startWith ? '&start_with=' + encodeURIComponent(options.startWith) : ''}
 			${options.sortBy ? '&sort=' + encodeURIComponent(options.sortBy) : ''}`,
-		);
+			)
+			.pipe(
+				map((data: any) => {
+					if (this.translateDropDown(data.docs).length) {
+						data.docs = this.translateDropDown(data.docs);
+					}
+
+					return data;
+				}),
+			);
+	}
+
+	getItem(apiPathsObject: ApiPaths, id: string, type: string): Observable<any> {
+		return this.http.get(`${apiPathsObject.get.replace('{id}', id).replace('{type}', type)}`);
 	}
 
 	createItem(apiPathsObject: ApiPaths, body: any, type: string, order: number): Observable<any> {
@@ -42,5 +59,22 @@ export class ListService {
 		return this.http.delete(
 			`${apiPathsObject.delete.replace('{id}', id).replace('{type}', type)}&_restore=${restore}`,
 		);
+	}
+
+	translateDropDown(list: any): any {
+		const lang = this.currentUserService.getCurrentLanguage();
+		let formattedData = [];
+
+		if (lang !== LANGUAGE.EN) {
+			formattedData = list.map((item: DropdownListItem) => {
+				return {
+					...item,
+					job_post: item.translations?.AR.job_post,
+					job_seeker: item.translations?.AR.job_seeker,
+				};
+			});
+		}
+
+		return formattedData;
 	}
 }

@@ -9,10 +9,13 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { IN_CHARGE } from '@shared/constants';
 import { CheckListItem } from '@shared/models/stages.model';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
-import { CountriesList } from '@shared/models/countries-and-cities.model';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { CountriesAndCitiesService } from '../../../dropdown-values/countries-and-cities/countries-and-cities.service';
+import { InputBuilderService } from '@shared/components/input-builder/input-builder.service';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { ListService } from '../../../dropdown-values/list/list.service';
+import { apiPaths } from '@shared/api-paths';
+import { List } from '@shared/models/dropdown-values.model';
 
 @Component({
 	selector: 'hyr-stage-checklist-item-form',
@@ -130,7 +133,8 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 	constructor(
 		public modal: NgbActiveModal,
 		private inputsGeneratorService: InputsGeneratorService,
-		private countriesAndCitiesService: CountriesAndCitiesService,
+		private inputBuilderService: InputBuilderService,
+		private listService: ListService,
 	) {}
 
 	ngOnInit(): void {
@@ -248,9 +252,13 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 		}
 	}
 
-	loadCountries(option: { term: string; field: string }): Observable<CountriesList> {
-		return this.countriesAndCitiesService
-			.getCountriesList({ name: option.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+	loadCountries(option: { term: string; field: string }): Observable<List> {
+		return this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.countries,
+				{ name: option.term },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+			)
 			.pipe(
 				map(response => {
 					if (option.field === 'projectLocations' || option.field === 'all') {
@@ -357,6 +365,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 				document: !!formValue.document,
 				two_way_upload: !!formValue.two_way_upload,
 				incharge: this.getInCharge(formValue),
+				input_definition: this.getInputDefinition(),
 				selectedProjectLocations: this.selectedProjectLocations,
 				exclude_project_locations: !!formValue.exclude_project_locations,
 				exclude_candidate_nationalities: !!formValue.exclude_candidate_nationalities,
@@ -433,5 +442,8 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 			(obj: { key: string; value: string }, index: number, arrayItSelf: any[]) =>
 				arrayItSelf.findIndex((item: { key: string; value: string }) => item.key === obj.key) === index,
 		);
+	}
+	getInputDefinition(): DynamicInput {
+		return this.inputBuilderService.formatPayLoad(this.form as FormGroup);
 	}
 }

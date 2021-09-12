@@ -3,6 +3,7 @@ import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient, HttpParams } from '@angular/common/http';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -32,20 +33,8 @@ export class JobSeekerJobsService {
 	 * get all jobs items
 	 * @return Observable
 	 */
-	getPublicJobsList(params: {}): Observable<any> {
+	getPublicJobsList(params = {}): Observable<any> {
 		return this.http.get(`${apiPaths.jobSeeker.publicJobPost}`, { params }).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
-	}
-
-	/**
-	 * filter jobs list
-	 * @return Observable
-	 */
-	filterJobsList(query: any): Observable<any> {
-		return this.http.get(`${apiPaths.jobSeeker.filterJobs}${query}`).pipe(
 			map((data: any) => {
 				return data;
 			}),
@@ -68,12 +57,14 @@ export class JobSeekerJobsService {
 	 * apply for job
 	 * @return Observable
 	 */
-	applyForJob(id: string | null): Observable<any> {
-		return this.http.post(apiPaths.jobSeeker.applyForJob, { job_post: id }).pipe(
-			map((details: any) => {
-				return details;
-			}),
-		);
+	applyForJob(id: string | null, questionnaireAnswers: DynamicInput | null): Observable<any> {
+		return this.http
+			.post(apiPaths.jobSeeker.applyForJob, { job_post: id, questionnaire: questionnaireAnswers })
+			.pipe(
+				map((details: any) => {
+					return details;
+				}),
+			);
 	}
 
 	resetMainInfoArray(): void {
@@ -128,7 +119,6 @@ export class JobSeekerJobsService {
 				value: extraDetails[name]?.job_post,
 			});
 		}
-
 		return this.mainInfoList;
 	}
 

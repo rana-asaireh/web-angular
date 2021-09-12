@@ -3,7 +3,6 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { FormArray, FormBuilder, FormGroup, AbstractControl } from '@angular/forms';
 import { ExperienceLevel } from '@shared/models/experience-levels.model';
 import { CountriesAndCitiesService } from '../../../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
-import { SectorsService } from '../../../../admin/dropdown-values/sectors/sectors.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
@@ -12,6 +11,10 @@ import { SchemaGeneratorService } from '../../services/schema-generator.service'
 import { CompleteRegistrationFormService } from '../../services/complete-registration-form.service';
 import { camelCase } from '@shared/utilities/string';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { ListService } from '../../../../admin/dropdown-values/list/list.service';
+import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-work-experiences-form',
@@ -23,25 +26,26 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	@Input() experiencesLevels: ExperienceLevel[] = [];
 	@Input() fields: any;
 	@Input() sectionFormData: any;
+	@Input() websiteSettings!: WebsiteSettings;
 	fieldsList = [];
 	workExperiencesList: any = [];
 	selectedCountryId = '';
-	companyName = this.schemaGeneratorService.generateSchema('company');
-	title = this.schemaGeneratorService.generateSchema('title');
+	company = this.schemaGeneratorService.generateSchema('company');
+	job = this.schemaGeneratorService.generateSchema('job');
 	sector = this.schemaGeneratorService.generateSchema('sector');
 	country = this.schemaGeneratorService.generateSchema('country');
 	city = this.schemaGeneratorService.generateSchema('city');
-	roles = this.schemaGeneratorService.generateSchema('roles_and_responsibilities');
+	rolesAndResponsibilities = this.schemaGeneratorService.generateSchema('roles_and_responsibilities');
 	startDate = this.schemaGeneratorService.generateSchema('start_date');
 	endDate = this.schemaGeneratorService.generateSchema('end_date');
 	currentlyWorking = this.schemaGeneratorService.generateSchema('currently_working');
-	default = this.schemaGeneratorService.generateSchema('default', false, null, 'default_experience');
+	default = this.schemaGeneratorService.generateSchema('default');
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
+		private listService: ListService,
 		private countriesAndCitiesService: CountriesAndCitiesService,
-		private sectorsService: SectorsService,
 		public modalService: NgbModal,
 		public translateService: TranslateService,
 		private ref: ChangeDetectorRef,
@@ -50,8 +54,56 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnInit(): void {
+		this.initializeSchema();
 		this.getCountriesList();
 		this.getSectorsList();
+	}
+
+	initializeSchema(): void {
+		this.company = this.schemaGeneratorService.generateSchema(
+			'company',
+			this.completeRegistrationFormService.getFieldValidation('company', this.fields).exists || false,
+		);
+		this.job = this.schemaGeneratorService.generateSchema(
+			'job',
+			this.completeRegistrationFormService.getFieldValidation('job', this.fields).exists || false,
+		);
+		this.sector = this.schemaGeneratorService.generateSchema(
+			'sector',
+			this.completeRegistrationFormService.getFieldValidation('sector', this.fields).exists || false,
+		);
+		this.country = this.schemaGeneratorService.generateSchema(
+			'country',
+			this.completeRegistrationFormService.getFieldValidation('country', this.fields).exists || false,
+		);
+		this.city = this.schemaGeneratorService.generateSchema(
+			'city',
+			this.completeRegistrationFormService.getFieldValidation('city', this.fields).exists || false,
+		);
+		this.rolesAndResponsibilities = this.schemaGeneratorService.generateSchema(
+			'roles_and_responsibilities',
+			this.completeRegistrationFormService.getFieldValidation('roles_and_responsibilities', this.fields).exists ||
+				false,
+		);
+		this.startDate = this.schemaGeneratorService.generateSchema(
+			'start_date',
+			this.completeRegistrationFormService.getFieldValidation('start_date', this.fields).exists || false,
+		);
+		this.endDate = this.schemaGeneratorService.generateSchema(
+			'end_date',
+			this.completeRegistrationFormService.getFieldValidation('end_date', this.fields).exists || false,
+		);
+		this.currentlyWorking = this.schemaGeneratorService.generateSchema(
+			'currently_working',
+			this.completeRegistrationFormService.getFieldValidation('currently_working', this.fields).exists || false,
+		);
+		this.default = this.schemaGeneratorService.generateSchema(
+			'default',
+			this.completeRegistrationFormService.getFieldValidation('default', this.fields).exists || false,
+		);
+		if (this.websiteSettings) {
+			this.setDefaultValues(this.websiteSettings);
+		}
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -60,6 +112,7 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 			this.fieldsList = changes.fields.currentValue;
 		}
 
+		this.initializeSchema();
 		this.initializeForm();
 
 		// for new user registration
@@ -106,8 +159,12 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	}
 
 	getCountriesList(searchQuery: any = ''): void {
-		this.countriesAndCitiesService
-			.getCountriesList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.countries,
+				{ name: searchQuery?.data?.term },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
 			.subscribe((data: any) => {
 				this.fillDropDownOptions(data.docs, 'country');
 			});
@@ -128,8 +185,12 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	}
 
 	getSectorsList(searchQuery: any = ''): void {
-		this.sectorsService
-			.getSectorsList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.sectors,
+				{ name: searchQuery?.data?.term },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
 			.subscribe((data: any) => {
 				this.fillDropDownOptions(data.docs, 'sector');
 			});
@@ -158,18 +219,13 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 	}
 
 	generateNewGroup(): FormGroup {
-		return new FormGroup({
-			company: this.inputsGenerator.generateFormControl(this.companyName),
-			job: this.inputsGenerator.generateFormControl(this.title),
-			sector: this.inputsGenerator.generateFormControl(this.sector),
-			country: this.inputsGenerator.generateFormControl(this.country),
-			city: this.inputsGenerator.generateFormControl(this.city),
-			start_date: this.inputsGenerator.generateFormControl(this.startDate),
-			end_date: this.inputsGenerator.generateFormControl(this.endDate),
-			currently_working: this.inputsGenerator.generateFormControl(this.currentlyWorking),
-			roles_and_responsibilities: this.inputsGenerator.generateFormControl(this.roles),
-			default: this.inputsGenerator.generateFormControl(this.default),
+		const formGroups = {};
+		this.fieldsList.forEach((field: any) => {
+			if (field.name && this[camelCase(field.name)]) {
+				formGroups[field.name] = this.inputsGenerator.generateFormControl(this[camelCase(field.name)]);
+			}
 		});
+		return new FormGroup(formGroups);
 	}
 
 	initializeForm(): void {
@@ -178,6 +234,13 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 
 	addNewForm(): void {
 		this.workExperiencesForms.push(this.generateNewGroup());
+		// if default country exists load cities for the default country
+		if (this.websiteSettings?.default_values?.jobseeker_country_of_residence) {
+			this.countryChanged(
+				{ id: this.websiteSettings?.default_values?.jobseeker_country_of_residence._id },
+				this.workExperiencesForms.length - 1,
+			);
+		}
 	}
 
 	removeWorkExperience(index: number): void {
@@ -221,5 +284,40 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 				item.get('default')?.patchValue(false);
 			}
 		});
+	}
+
+	setDefaultValues(websiteSettings: WebsiteSettings): void {
+		if (websiteSettings.default_values?.jobseeker_sector) {
+			this.sector.value = websiteSettings.default_values.jobseeker_sector._id;
+			this.sector = this.setupCurrentOption(
+				{
+					id: -1,
+					key: websiteSettings.default_values.jobseeker_sector._id,
+					value: websiteSettings.default_values.jobseeker_sector.job_seeker,
+				},
+				this.sector,
+			);
+		}
+		if (websiteSettings.default_values?.jobseeker_country_of_residence) {
+			this.country.value = websiteSettings.default_values.jobseeker_country_of_residence._id;
+			this.country = this.setupCurrentOption(
+				{
+					id: -1,
+					key: websiteSettings.default_values.jobseeker_country_of_residence._id,
+					value: websiteSettings.default_values.jobseeker_country_of_residence.job_seeker,
+				},
+				this.country,
+			);
+		}
+	}
+
+	setupCurrentOption(currentOption: { id: number; key: string; value: string }, input: InputBase): InputBase<{}> {
+		return {
+			...input,
+			config: {
+				...input.config,
+				currentOption,
+			},
+		};
 	}
 }

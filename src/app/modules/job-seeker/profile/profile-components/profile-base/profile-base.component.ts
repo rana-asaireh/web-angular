@@ -1,6 +1,10 @@
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { Profile } from '@shared/models/profile.model';
+import { EducationInformation, Language, Profile, WorkExperience } from '@shared/models/profile.model';
+import { SchemaGeneratorService } from '../../../complete-registration-form/services/schema-generator.service';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
+import { LANGUAGE } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-profile-base',
@@ -24,10 +28,63 @@ export class ProfileBaseComponent implements OnInit {
 	};
 	sectionData = {};
 	modalContent: any;
-	constructor(public modalService: NgbModal) {}
+	constructor(
+		public modalService: NgbModal,
+		public schemaGeneratorService: SchemaGeneratorService,
+		public currentUserService: CurrentUserService,
+	) {}
 
 	ngOnInit(): void {
+		this.translateFieldsValues();
 		[this.sectionExisted, this.schema] = this.checkSectionIfExisted(this.schema, this.fields);
+	}
+
+	translateFieldsValues(): void {
+		if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
+			[
+				'education_information',
+				'work_experiences',
+				'languages',
+				'gender',
+				'visa_status',
+				'nationality',
+				'current_country_of_residence',
+				'current_city_of_residence',
+				'experience_level',
+				'functional_area',
+				'highest_education',
+				'sector_experience',
+				'country',
+				'sector',
+				'city',
+				'marital_status',
+				'current_job_type',
+			].map((value: string) => {
+				if (this.fields && this.fields[value]) {
+					if (value === 'languages') {
+						this.fields.languages.map((language: Language) => {
+							translateDropDownField(language.language);
+						});
+					} else if (value === 'work_experiences') {
+						this.fields.work_experiences.map((workExperience: WorkExperience) => {
+							translateDropDownField(workExperience.country);
+							translateDropDownField(workExperience.city);
+							translateDropDownField(workExperience.sector);
+						});
+					} else if (value === 'education_information') {
+						this.fields.education_information.map((education: EducationInformation) => {
+							translateDropDownField(education.country);
+							translateDropDownField(education.city);
+							translateDropDownField(education.university_or_school);
+							translateDropDownField(education.field_of_study);
+							translateDropDownField(education.educational_qualification);
+						});
+					} else {
+						translateDropDownField(this.fields[value]);
+					}
+				}
+			});
+		}
 	}
 
 	checkSectionIfExisted(schema: any, fields: any): any[] {

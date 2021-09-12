@@ -3,7 +3,9 @@ import { Injectable } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { apiPaths } from '@shared/api-paths';
 import { InputBase } from '@shared/components/form-inputs/input-base';
-import { JobPost, JobPostGETModel } from '@shared/models/job-post.model';
+import { Admin } from '@shared/models/admin.model';
+import { Approver } from '@shared/models/approver.model';
+import { HiringManager, JobPost, JobPostGETModel } from '@shared/models/job-post.model';
 import { Level } from '@shared/models/org-structure';
 import { Unit } from '@shared/models/org-structure';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
@@ -41,9 +43,19 @@ export class JobPostSubmitService {
 		return form.get('orgStructureLevels')?.get(this.getLevelControlName('orgStructureLevels', level))?.value;
 	}
 
-	getLevelSelectedUnitHiringManagers(form: FormGroup, level: Level): string {
-		const selectedUnitId = this.getLevelSelectedUint(form, level);
-		if (selectedUnitId) {
+	getLevelSelectedUnitHiringManagers(
+		selectedUnitId: string,
+		level: Level,
+		jobHiringManagers?: HiringManager[],
+	): string {
+		if (jobHiringManagers) {
+			const hiringManager = jobHiringManagers.find(manager => manager.unit_id === selectedUnitId);
+			return ((hiringManager?.admins as Array<User>) || [])
+				.map(manager => {
+					return this.fullNamePipe.transform(manager);
+				})
+				.join(', ');
+		} else {
 			const unit = (level.units as Array<Unit>).find(u => {
 				return u._id === selectedUnitId;
 			});
@@ -51,14 +63,19 @@ export class JobPostSubmitService {
 				.map(approver => {
 					return this.fullNamePipe.transform(approver);
 				})
-				.join(',');
+				.join(', ');
 		}
-		return '';
 	}
 
-	getLevelSelectedUnitApproves(form: FormGroup, level: Level): string {
-		const selectedUnitId = this.getLevelSelectedUint(form, level);
-		if (selectedUnitId) {
+	getLevelSelectedUnitApproves(selectedUnitId: string, level: Level, jobApprovers?: Approver[]): string {
+		if (jobApprovers) {
+			const approver = jobApprovers.find(approverItem => approverItem.unit_id === selectedUnitId);
+			return ((approver?.admins as Array<Admin>) || [])
+				.map(manager => {
+					return this.fullNamePipe.transform(manager);
+				})
+				.join(', ');
+		} else {
 			const unit = (level.units as Array<Unit>).find(u => {
 				return u._id === selectedUnitId;
 			});
@@ -66,9 +83,8 @@ export class JobPostSubmitService {
 				.map(approver => {
 					return this.fullNamePipe.transform(approver);
 				})
-				.join(',');
+				.join(', ');
 		}
-		return '';
 	}
 
 	fromFormModelToAPIModel(
@@ -101,6 +117,7 @@ export class JobPostSubmitService {
 		return {
 			job_code: formData.job_code,
 			job_template: formData.job_template,
+			questionnaire: formData.jobQuestionsGroups ? formData.jobQuestionsGroups : undefined,
 			basic_details: {
 				org_structure_units: Object.values(formData.orgStructureLevels).filter(value => value) as string[],
 				title: formData.title,
@@ -301,6 +318,8 @@ export class JobPostSubmitService {
 			numberOfVacancies: jobPost.basic_details.number_of_vacancies,
 			hiringManagers: jobPost.basic_details.hiring_managers?.map((unit: any) => unit._id),
 			hiringManagersItem: jobPost.basic_details.hiring_managers,
+			jobQuestionsGroups: jobPost.questionnaire?._id,
+			selectedQuestionnaire: jobPost.questionnaire,
 			// extra_details
 			...extraDetails,
 			// preferable

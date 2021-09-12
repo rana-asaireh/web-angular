@@ -1,3 +1,4 @@
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { Component, OnInit } from '@angular/core';
@@ -5,8 +6,14 @@ import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { JobSeekerJobsService } from '../job-seeker-jobs.service';
 import { apiPaths } from '@shared/api-paths';
 import { JobPostGETModel } from '@shared/models/job-post.model';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { SocialButtonsComponent } from '@shared/components/social-buttons/social-buttons.component';
+import { JobQuestionnaireModalComponent } from '../job-questionnaire-modal/job-questionnaire-modal.component';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { Benefit } from '@shared/models/benefits.model';
+import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
+import { Language } from '@shared/models/languages.model';
+import { LANGUAGE } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-job-details',
@@ -20,6 +27,7 @@ export class JobDetailsComponent implements OnInit {
 		public router: Router,
 		private modalService: NgbModal,
 		private websiteSettings: WebsiteSettingsService,
+		private currentUserService: CurrentUserService,
 	) {}
 	mainInfoList: any[] = [];
 	jobId: string | null = '';
@@ -29,22 +37,51 @@ export class JobDetailsComponent implements OnInit {
 	apiPaths = apiPaths;
 	type = '';
 	iconUrl = '';
-    currency = '';
-
+	currency = '';
+	inputBuilderModalReference: NgbModalRef | null = null;
 	ngOnInit(): void {
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			this.jobId = params.get('id') as string;
 			this.getJobDetails(this.jobId);
 		});
 		this.websiteSettings.getWebsiteSettings().subscribe((result: WebsiteSettings) => {
-            this.currency = result.default_currency;
-        });
+			this.currency = result.default_currency;
+		});
 	}
 
 	getJobDetails(id: null | string): any {
 		this.jobSeekerJobsService.getJobDetails(id).subscribe(
 			(data: any) => {
 				this.jobDetails = data as JobPostGETModel;
+
+				// translate main sections
+				if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
+					[
+						'languages',
+						'job_city',
+						'job_country',
+						'experience_level',
+						'functional_area',
+						'sector',
+						'minimum_education',
+						'job_type',
+						'gender',
+						'marital_status',
+					].map((value: string) => {
+						if (value === 'languages') {
+							this.jobDetails.preferable.languages.forEach((language: Language) => {
+								translateDropDownField(language);
+							});
+						} else if (this.jobDetails.extra_details[value]) {
+							translateDropDownField(this.jobDetails.extra_details[value]);
+						}
+					});
+
+					// translate benefits
+					this.jobDetails?.extra_details?.benefits.forEach((benefit: Benefit) => {
+						translateDropDownField(benefit);
+					});
+				}
 
 				this.jobSeekerJobsService.resetMainInfoArray();
 
@@ -84,16 +121,21 @@ export class JobDetailsComponent implements OnInit {
 	applyJob(): void {
 		// if it contains job-seeker, then we are authenticated and we are on job seeker account
 		if (this.router.url.includes('job-seeker')) {
-			this.isLoading = true;
-			this.jobSeekerJobsService.applyForJob(this.jobId).subscribe(
-				() => {
-					this.jobDetails.applied = true;
-					this.isLoading = false;
-				},
-				() => {
-					this.isLoading = false;
-				},
-			);
+			if (!this.currentUserService.isProfileCompleted()) {
+				this.router.navigate(['/job-seeker']);
+				return;
+			}
+			// if questionnaire answer required
+			if (
+				this.jobDetails.questionnaire &&
+				this.jobDetails.questionnaire._id &&
+				!this.jobDetails.questionnaire.deleted
+			) {
+				this.openQuestionModal();
+			} else {
+				this.isLoading = true;
+				this.sendApplyRequest();
+			}
 		} else {
 			const urlTree = this.router.createUrlTree(['/auth'], {
 				queryParams: {
@@ -105,23 +147,51 @@ export class JobDetailsComponent implements OnInit {
 		}
 	}
 
+	openQuestionModal(): void {
+		this.inputBuilderModalReference = this.modalService.open(JobQuestionnaireModalComponent, {
+			size: 'lg',
+			centered: true,
+			backdrop: 'static',
+		});
+
+		this.inputBuilderModalReference.componentInstance.questionnaireId = this.jobDetails.questionnaire._id;
+		this.inputBuilderModalReference.result.then(
+			(questionnaireAnswers: DynamicInput) => {
+				this.sendApplyRequest(questionnaireAnswers);
+			},
+			() => {},
+		);
+	}
+
+	sendApplyRequest(questionnaireAnswers: DynamicInput | null = null): void {
+		this.jobSeekerJobsService.applyForJob(this.jobId, questionnaireAnswers).subscribe(
+			() => {
+				this.jobDetails.applied = true;
+				this.isLoading = false;
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
+	}
+
 	openSocialSharePopup(): void {
 		const modal = this.modalService.open(SocialButtonsComponent);
 		modal.componentInstance.url = window.location.href;
 		modal.result.then(() => {}).catch(() => {});
 	}
 
-    checkFieldIfExists(item: any): boolean {
-        // check for null, empty and undefined
-        if (typeof item.value === 'undefined' ||  item.value === null || item.value === '') {
-            return false;
-        }
+	checkFieldIfExists(item: any): boolean {
+		// check for null, empty and undefined
+		if (typeof item.value === 'undefined' || item.value === null || item.value === '') {
+			return false;
+		}
 
-        // check for hidden field
-        if (this.jobDetails?.hidden_fields && this.jobDetails.hidden_fields[item.label]) {
-            return false;
-        }
+		// check for hidden field
+		if (this.jobDetails?.hidden_fields && this.jobDetails.hidden_fields[item.label]) {
+			return false;
+		}
 
-        return true;
-    }
+		return true;
+	}
 }

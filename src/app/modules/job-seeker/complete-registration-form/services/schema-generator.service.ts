@@ -6,31 +6,22 @@ import { PhoneInput } from '@shared/components/form-inputs/components/phone-inpu
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
-import { generateDateObject } from '@shared/utilities/dates';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class SchemaGeneratorService {
 	constructor() {}
-	textFields = ['grade', 'company', 'title'];
+	textFields = ['grade', 'company', 'job'];
 	datePickerFields = ['start_date', 'end_date'];
 	checkboxFields = ['currently_studying', 'currently_working'];
-	dropdownFields = [
-		'country',
-		'city',
-		'university_or_school',
-		'field_of_study',
-		'educational_qualification',
-		'grading_system',
-		'sector',
-	];
-	tagMenuFields = ['roles_and_responsibilities'];
+	dropdownFields = ['country', 'city', 'field_of_study', 'educational_qualification', 'grading_system', 'sector'];
+	tagMenuFields = ['roles_and_responsibilities', 'university_or_school'];
 	sliderCheckbox = ['default'];
 	phoneFields = ['mobile_number'];
 
-	generateSchema(key: string, required: boolean = true, moreInfo: any = '', fieldLabel = ''): InputBase {
-        fieldLabel = fieldLabel ? fieldLabel : key;
+	generateSchema(key: string, required: boolean = true, moreInfo: any = '', fieldLabel = '', config = {}): InputBase {
+		fieldLabel = fieldLabel ? fieldLabel : key;
 		if (this.datePickerFields.includes(key)) {
 			return new Datepicker({
 				key,
@@ -39,7 +30,7 @@ export class SchemaGeneratorService {
 				type: 'date',
 				validation: {
 					required,
-					max: moreInfo ? moreInfo : generateDateObject(new Date()),
+					max: moreInfo,
 				},
 			});
 		} else if (this.dropdownFields.includes(key)) {
@@ -53,6 +44,7 @@ export class SchemaGeneratorService {
 				},
 				config: {
 					isSearchable: true,
+					translationsPrefix: this.mapTranslationsPrefix(key),
 				},
 			});
 		} else if (this.dropdownFields.includes(key)) {
@@ -101,13 +93,14 @@ export class SchemaGeneratorService {
 				label: 'job_seeker.' + fieldLabel,
 				value: '',
 				type: 'dropdown',
-                validation: {
+				validation: {
 					required,
 				},
 				config: {
 					isTagMenu: true,
 					canClearAll: false,
-                    customTagHint: 'others.press_enter_to_add'
+					customTagHint: 'others.press_enter_to_add',
+					...config,
 				},
 			});
 		} else {
@@ -124,5 +117,34 @@ export class SchemaGeneratorService {
 				},
 			});
 		}
+	}
+
+	mapTranslationsPrefix(key: string): string {
+		if (key === 'country' || key === 'current_country_of_residence' || key === 'nationality') {
+			return 'countries';
+		} else if (key === 'city' || key === 'current_city_of_residence') {
+			return 'cities';
+		} else if (key === 'university_or_school') {
+			return 'universities';
+		} else if (key === 'field_of_study') {
+			return 'studyMajors';
+		} else if (key === 'educational_qualification' || key === 'highest_education') {
+			return 'educationalLevels';
+		} else if (key === 'sector' || key === 'sector_experience') {
+			return 'sectors';
+		} else if (key === 'functionalAreas' || key === 'functional_area') {
+			return 'functionalAreas';
+		} else if (key === 'gender') {
+			return 'genders';
+		} else if (key === 'marital_status') {
+			return 'maritalStatuses';
+		} else if (key === 'visa_status') {
+			return 'visaStatuses';
+		} else if (key === 'experience_level') {
+			return 'experienceLevels';
+		} else if (key === 'current_job_type') {
+			return 'jobTypes';
+		}
+		return '';
 	}
 }

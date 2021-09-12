@@ -1,11 +1,27 @@
 <div class="row fs-14" *ngIf="field">
 	<div class="col-12 col-lg-6 d-flex flex-column">
-		<span class="font-weight-bold">{{ field?.university_or_school?.job_seeker }}</span>
-		<span class="text-body-color">{{ field?.educational_qualification?.job_seeker }}</span>
-		<span class="text-body-color">{{ field?.field_of_study?.job_seeker }}</span>
+		<span class="font-weight-bold">
+			{{
+				'universities.' + field?.university_or_school?.job_seeker
+					| translate: { Default: field?.university_or_school?.job_seeker }
+			}}
+		</span>
+		<span class="text-body-color">
+			{{
+				'educationalLevels.' + field?.educational_qualification?.job_seeker
+					| translate: { Default: field?.educational_qualification?.job_seeker }
+			}}
+		</span>
+		<span class="text-body-color">{{
+			'studyMajors.' + field?.field_of_study?.job_seeker
+				| translate: { Default: field?.field_of_study?.job_seeker }
+		}}</span>
 	</div>
 	<div class="col-12 col-lg-6 d-flex flex-column">
-		<span class="text-body-color">{{ field?.city?.job_seeker }}, {{ field?.country?.job_seeker }}</span>
+		<span class="text-body-color">
+			{{ 'cities.' + field?.city?.job_seeker | translate: { Default: field?.city?.job_seeker } }},
+			{{ 'countries.' + field?.country?.job_seeker | translate: { Default: field?.country?.job_seeker } }}
+		</span>
 		<span class="text-body-color"
 			>{{ field?.start_date | date: 'mediumDate' }} {{ field?.currently_studying ? '' : ' - ' }}
 			{{ field?.currently_studying ? '' : (field?.end_date | date: 'mediumDate') }}

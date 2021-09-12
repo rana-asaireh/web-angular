@@ -2,10 +2,12 @@ import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, OnInit, O
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { FormControl, FormGroup } from '@angular/forms';
-import { EducationLevelsService } from '../../../../admin/dropdown-values/education-levels/education-levels.service';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { EducationLevel } from '@shared/models/education-levels.model';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
+import { ListService } from '../../../../admin/dropdown-values/list/list.service';
+import { apiPaths } from '@shared/api-paths';
+import { CompleteRegistrationFormService } from '../../services/complete-registration-form.service';
 
 @Component({
 	selector: 'hyr-highest-education-form',
@@ -15,25 +17,28 @@ import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 export class HighestEducationFormComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() sectionFormData: any;
+	@Input() fields: any;
 	@Output() selectedEducationChanged = new EventEmitter<any>();
 	highestEducation: InputBase<string> = new Dropdown({
 		key: 'highest_education',
 		value: '',
-		label: 'job_seeker.highest_education',
+		label: 'job_seeker.education_levels',
 		placeholder: 'job_seeker.select',
 		options: [],
-		config: {
-			hideTopLabel: true,
-		},
 		validation: {
 			required: true,
+		},
+		config: {
+			isSearchable: true,
+			translationsPrefix: 'educationalLevels',
 		},
 	});
 
 	constructor(
-		private educationLevelsService: EducationLevelsService,
+		private listService: ListService,
 		private inputsGenerator: InputsGeneratorService,
 		private ref: ChangeDetectorRef,
+		private completeRegistrationFormService: CompleteRegistrationFormService,
 	) {}
 
 	ngOnInit(): void {
@@ -41,12 +46,20 @@ export class HighestEducationFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(): void {
+		if (this.highestEducation.validation && this.fields[0]) {
+			this.highestEducation.validation.required = this.fields[0].validations?.exists;
+		}
+
 		this.formGroup.addControl('highest_education', this.inputsGenerator.generateFormControl(this.highestEducation));
 
-		if (this.getFieldValue('highest_education')?._id) {
+		if (this.completeRegistrationFormService.getFieldValue('highest_education', this.sectionFormData)?._id) {
 			this.ref.detectChanges();
-			this.highestEducationControl.patchValue(this.getFieldValue('highest_education')._id);
-			this.selectedEducationChanged.emit(this.getFieldValue('highest_education'));
+			this.highestEducationControl.patchValue(
+				this.completeRegistrationFormService.getFieldValue('highest_education', this.sectionFormData)._id,
+			);
+			this.selectedEducationChanged.emit(
+				this.completeRegistrationFormService.getFieldValue('highest_education', this.sectionFormData),
+			);
 		}
 	}
 
@@ -55,8 +68,12 @@ export class HighestEducationFormComponent implements OnInit, OnChanges {
 	}
 
 	getEducationQualificationsList(searchQuery: any = ''): void {
-		this.educationLevelsService
-			.getEducationLevelsList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.educationLevels,
+				{ name: searchQuery?.data?.term },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
 			.subscribe((data: any) => {
 				this.fillHighestEducationList(data.docs);
 			});
@@ -70,15 +87,6 @@ export class HighestEducationFormComponent implements OnInit, OnChanges {
 				value: educationalQualification.job_seeker || '',
 			};
 		});
-	}
-
-	getFieldValue(fieldName: string): any {
-		const fieldData = this.sectionFormData.filter((field: any) => field.name === fieldName);
-
-		if (fieldData) {
-			return fieldData[0]?.value;
-		}
-		return '';
 	}
 
 	dropDownChanged($event: any): void {

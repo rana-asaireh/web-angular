@@ -17,7 +17,12 @@ export class LeftNavService {
 	@Output() reloadDictionaryCategoriesEvent: EventEmitter<any> = new EventEmitter<any>();
 
 	dictionaryCategories: string[] = [];
-	getLeftNavSections(dictionaryCategories: string[]): LeftNavItem[] {
+	getLeftNavSections(
+		dictionaryCategories: {
+			link: string;
+			title: string;
+		}[],
+	): LeftNavItem[] {
 		return [
 			{
 				section: 'dashboard',
@@ -202,6 +207,25 @@ export class LeftNavService {
 										link: '/admin/dropdown-values/job-seeker/languages',
 										hasPermission: true,
 									},
+									{
+										title: 'settings.dropdown_values.hiring_sources',
+										link: '/admin/dropdown-values/job-seeker/hiring-sources',
+										hasPermission: true,
+									},
+									{
+										title: 'settings.dropdown_values.hiring_types',
+										link: '/admin/dropdown-values/job-seeker/hiring-types',
+										hasPermission: true,
+									},
+									{
+										title: 'settings.dropdown_values.visa_management',
+										link: '/admin/dropdown-values/job-seeker/visa-management',
+									},
+									{
+										title: 'Locations',
+										link: '/admin/dropdown-values/job-seeker/locations',
+										hasPermission: true,
+									},
 								],
 							},
 							{
@@ -372,6 +396,11 @@ export class LeftNavService {
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.THEME_SETTINGS_LIST),
 					},
 					{
+						title: 'Questions Builder',
+						link: '/admin/job-question-builder',
+						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.QUESTIONNAIRE_LIST),
+					},
+					{
 						title: 'settings.evaluation_form.evaluation_forms',
 						link: '/admin/evaluation-form',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LIST),
@@ -382,8 +411,8 @@ export class LeftNavService {
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_LIST),
 						children: dictionaryCategories.map(category => {
 							return {
-								title: category,
-								link: `/admin/dictionary/${category}`,
+								title: category.title,
+								link: `/admin/dictionary/${category.link}`,
 								hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_LIST),
 								isDictionaryCategory: true,
 							};

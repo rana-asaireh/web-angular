@@ -11,11 +11,10 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { Certificate } from '@shared/models/certificate.model';
+import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CountriesAndCitiesService } from 'src/app/modules/admin/dropdown-values/countries-and-cities/countries-and-cities.service';
-import { GendersService } from 'src/app/modules/admin/dropdown-values/genders/genders.service';
 import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.service';
-import { SectorsService } from 'src/app/modules/admin/dropdown-values/sectors/sectors.service';
-import { VisaStatusesService } from 'src/app/modules/admin/dropdown-values/visa-status/visa-statuses.service';
 import { CertificatesModalComponent } from 'src/app/modules/job-seeker/profile/profile-components/certificates/certificates-modal/certificates-modal.component';
 
 @Component({
@@ -29,6 +28,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 	@Input() isAgency = true;
 	@Input() formValue: any;
 	@Input() certificates: Certificate[] = [];
+	@Input() websiteSettings!: WebsiteSettings;
 	schemas: InputBase<string>[] = [
 		new TextBox({
 			key: 'first_name',
@@ -211,9 +211,6 @@ export class UploadCvSubmitFormComponent implements OnInit {
 		private inputGeneratorService: InputsGeneratorService,
 		private countriesAndCitiesService: CountriesAndCitiesService,
 		private listService: ListService,
-		private visaStatusesService: VisaStatusesService,
-		private sectorService: SectorsService,
-		private genderService: GendersService,
 		public modalService: NgbModal,
 	) {}
 
@@ -225,6 +222,48 @@ export class UploadCvSubmitFormComponent implements OnInit {
 		this.loadVisaStatus(1);
 		this.loadExperienceSector(1);
 		this.loadGenders(1);
+	}
+
+	setDefaultValues(websiteSettings: WebsiteSettings): void {
+		if (websiteSettings.default_values) {
+			Promise.resolve().then(() => {
+				this.form.patchValue({
+					nationality: websiteSettings.default_values?.jobseeker_nationality?._id,
+					current_country_of_residence: websiteSettings.default_values?.jobseeker_country_of_residence?._id,
+				});
+			});
+			if (websiteSettings.default_values.jobseeker_country_of_residence) {
+				this.selectedCountry = websiteSettings.default_values.jobseeker_country_of_residence._id;
+				this.loadCountryCities(1);
+			}
+			this.setupDefaultFieldsCurrentOptions(websiteSettings);
+		}
+	}
+
+	setupDefaultFieldsCurrentOptions(websiteSettings: WebsiteSettings): void {
+		// nationality
+		const nationalityInput = this.schemas.find(schema => schema.key === 'nationality');
+		if (websiteSettings.default_values?.jobseeker_nationality && nationalityInput) {
+			this.setupFieldCurrentOption(nationalityInput, websiteSettings.default_values.jobseeker_nationality);
+		}
+		// country of residence
+		const countryOfResidenceInput = this.schemas.find(schema => schema.key === 'current_country_of_residence');
+		if (websiteSettings.default_values?.jobseeker_country_of_residence && countryOfResidenceInput) {
+			this.setupFieldCurrentOption(
+				countryOfResidenceInput,
+				websiteSettings.default_values.jobseeker_country_of_residence,
+			);
+		}
+	}
+
+	setupFieldCurrentOption(input: InputBase<string>, valueFromSettings: DropdownListItem): void {
+		if (!input.options?.some(option => option.key === valueFromSettings._id)) {
+			input.options?.push({
+				id: -1,
+				key: valueFromSettings._id,
+				value: valueFromSettings.job_seeker,
+			});
+		}
 	}
 
 	initializeForm(): void {
@@ -244,11 +283,18 @@ export class UploadCvSubmitFormComponent implements OnInit {
 		if (this.formValue) {
 			this.form.patchValue(this.formValue);
 		}
+		if (this.websiteSettings) {
+			this.setDefaultValues(this.websiteSettings);
+		}
 	}
 
 	loadCountries(page: number, fieldName: string, term?: string): void {
-		this.countriesAndCitiesService
-			.getCountriesList({ name: term, page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.countries,
+				{ name: term, page },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
 			.subscribe(response => {
 				this.populateDropdownValues(response, fieldName);
 			});
@@ -283,24 +329,36 @@ export class UploadCvSubmitFormComponent implements OnInit {
 	}
 
 	loadVisaStatus(page: number, term?: string): void {
-		this.visaStatusesService
-			.getVisaStatusesList({ name: term, page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.visaStatuses,
+				{ name: term, page },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
 			.subscribe(response => {
 				this.populateDropdownValues(response, 'visa_status');
 			});
 	}
 
 	loadExperienceSector(page: number, term?: string): void {
-		this.sectorService
-			.getSectorsList({ name: term, page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.sectors,
+				{ name: term, page },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
 			.subscribe((response: any) => {
 				this.populateDropdownValues(response, 'sector_experience');
 			});
 	}
 
 	loadGenders(page: number, term?: string): void {
-		this.genderService
-			.getGendersList({ name: term, page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.genders,
+				{ name: term, page },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
 			.subscribe((response: any) => {
 				this.populateDropdownValues(response, 'gender');
 			});

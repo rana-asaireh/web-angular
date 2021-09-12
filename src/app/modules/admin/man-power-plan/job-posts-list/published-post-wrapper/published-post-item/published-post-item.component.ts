@@ -14,6 +14,8 @@ import { ShareToAgencyModalComponent } from '../../../../../agency/share-to-agen
 import { AgencyService } from '../../../../../agency/services/agency.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { getDifferenceInDays } from '@shared/utilities/dates';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 
 @Component({
 	selector: 'hyr-published-post-item',
@@ -23,6 +25,7 @@ import { getDifferenceInDays } from '@shared/utilities/dates';
 export class PublishedPostItemComponent implements OnInit {
 	@Input() jobPost!: JobPost;
 	@Input() form: FormGroup = new FormGroup({});
+	@Input() websiteSettings!: WebsiteSettings;
 	@Output() deleteJobPostItem: EventEmitter<JobPost> = new EventEmitter();
 	@Output() reloadJobPost: EventEmitter<JobPost> = new EventEmitter();
 	@ViewChild('expiryDateModal') expiryDateModal: any;
@@ -55,6 +58,7 @@ export class PublishedPostItemComponent implements OnInit {
 				new Date(this.jobPost.extra_details.start_date),
 			);
 		}
+		this.translateCardFields();
 		this.init();
 	}
 
@@ -62,6 +66,13 @@ export class PublishedPostItemComponent implements OnInit {
 		this.getStatus();
 		this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(this.status);
 		this.agenciesString = this.getAgenciesString(this.jobPost);
+	}
+
+	translateCardFields(): void {
+		translateDropDownField(this.jobPost.extra_details?.experience_level);
+		translateDropDownField(this.jobPost.extra_details?.job_country);
+		translateDropDownField(this.jobPost.extra_details?.job_city);
+		translateDropDownField(this.jobPost.extra_details?.sector);
 	}
 
 	getStatus(): void {
@@ -138,6 +149,8 @@ export class PublishedPostItemComponent implements OnInit {
 			this.openJobPostSubmit();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.SHARE_TO_AGENCY) {
 			this.shareToAgency();
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.COPY_JOB_POST) {
+			this.jobPostListService.copyJobPostAction(this.id);
 		} else {
 			this.openConfirmation(action);
 		}
