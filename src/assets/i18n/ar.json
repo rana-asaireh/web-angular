@@ -378,7 +378,11 @@
 			"visaManagement_delete": "إدارة التأشيرات - حذف",
 			"Hiring Manager": "مدير التوظيف",
 			"Recruiter": "الموظِف",
-			"Interviewer": "المقابِل"
+			"Interviewer": "المقابِل",
+			"agencies_search": "وكالات - بحث",
+			"agencies_bulk_cv_upload": "وكالات - تحميل سير ذاتية مجمعة",
+			"agencies_apply_to_job": "وكالات - تقديم لوظيفة",
+			"agencies_download_cv_template": "وكالات - تنزيل قالب السيرة الذاتية"
 		},
 		"evaluation_form": {
 			"select_category": "اختر الفئة",
