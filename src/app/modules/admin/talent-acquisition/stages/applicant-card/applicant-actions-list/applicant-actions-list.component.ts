@@ -166,7 +166,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				title: `candidate_search.apply`,
 				message: 'supre_to_move_this_candidate_to_applied',
 				modal: this.applyToJobModal,
-				isAllowed: this.permissionsService.isAllowedAction(),
+				isAllowed: this.permissionsService.isAllowedAction('apply_applicant'),
 			},
 			{
 				actionName: 'shareToAgency',
