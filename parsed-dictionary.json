@@ -57,7 +57,9 @@
 			"project": "Project",
 			"no_statistics_available": "No Statistics Available",
 			"top_keyword_searches_run": "Top Keyword Searches Run",
-			"dashboard": "Dashboard"
+			"dashboard": "Dashboard",
+			"show_more": "Show More",
+			"show_less": "Show Less"
 		},
 		"signup": {
 			"first_name": "First Name",
@@ -954,7 +956,9 @@
 			"suggested_jobs": "Suggested Jobs",
 			"view_all_jobs": "View All Jobs",
 			"redirect_to_all_jobs_message": "You'll be redirected to the all jobs page, if you leave before saving, your changes will be lost.",
-			"cv_is_required": "CV is required"
+			"cv_is_required": "CV is required",
+			"driving_license.false": "No",
+			"driving_license.true": "Yes"
 		},
 		"others": {
 			"import": "Import",
@@ -1837,7 +1841,9 @@
 			"project": "مشروع",
 			"no_statistics_available": "لا توجد إحصائيات متاحة",
 			"top_keyword_searches_run": "يتم تشغيل أهم عمليات البحث عن الكلمات الرئيسية",
-			"dashboard": "لوحة القيادة"
+			"dashboard": "لوحة القيادة",
+			"show_more": "عرض المزيد",
+			"show_less": "عرض أقل"
 		},
 		"signup": {
 			"first_name": "الاسم الاول",
@@ -2688,7 +2694,9 @@
 			"you_have_no_scheduled_interviews_yet": "ليس لديك مقابلات مجدولة حتى الآن",
 			"skills_length_invalid": "يجب عليك اختيار 3 إلى 5 مهارات",
 			"empty_section": "غير متاح",
-			"suggested_jobs": "الوظائف المقترحةs"
+			"suggested_jobs": "الوظائف المقترحةs",
+			"driving_license.false": "لا",
+			"driving_license.true": "نعم"
 		},
 		"others": {
 			"import": "استيراد",
@@ -2744,7 +2752,8 @@
 			"candidate_search": "بحث المرشح",
 			"share_on_social_media": "شارك على وسائل التواصل الاجتماعي",
 			"more_than_max": "أكثر من {{max}}",
-			"maps.error_msg": "فشل تحميل الخريطة. حاول تعطيل بعض الملحقات."
+			"maps.error_msg": "فشل تحميل الخريطة. حاول تعطيل بعض الملحقات.",
+			"press_enter_to_add": "اضغط إدخال لإضافة قيمة"
 		},
 		"forget_password": {
 			"forget_password": "نسيت كلمة المرور",
