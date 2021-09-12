@@ -20,11 +20,11 @@ export class FieldParserPipe implements PipeTransform {
 				return this.parseLanguages(value);
 			case 'boolean':
 				if (prefix) {
-                    // translate booleans to Yes/No instead of true/false
-                    const translatedBoolean = this.translateService.instant(`${prefix}.${Boolean(value)}`);
-                    if (this.isTranslated(`${prefix}.${Boolean(value)}`, translatedBoolean)){
-                        return translatedBoolean
-                    }
+					// translate booleans to Yes/No instead of true/false
+					const translatedBoolean = this.translateService.instant(`${prefix}.${Boolean(value)}`);
+					if (this.isTranslated(`${prefix}.${Boolean(value)}`, translatedBoolean)) {
+						return translatedBoolean;
+					}
 				}
 				return Boolean(value) + '';
 			case 'dropdown':
@@ -43,8 +43,8 @@ export class FieldParserPipe implements PipeTransform {
 		return text;
 	}
 
-    // check if text is translated
-    isTranslated(originalText: string, translatedText: string): boolean {
-        return originalText !== translatedText;
-    }
+	// check if text is translated
+	isTranslated(originalText: string, translatedText: string): boolean {
+		return originalText !== translatedText;
+	}
 }

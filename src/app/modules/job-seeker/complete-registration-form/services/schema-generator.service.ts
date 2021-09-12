@@ -145,8 +145,8 @@ export class SchemaGeneratorService {
 		} else if (key === 'current_job_type') {
 			return 'jobTypes';
 		} else if (key === 'driving_license') {
-            return 'job_seeker.driving_license';
-        }
+			return 'job_seeker.driving_license';
+		}
 		return '';
 	}
 }
