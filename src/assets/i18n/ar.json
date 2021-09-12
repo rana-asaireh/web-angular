@@ -89,7 +89,12 @@
 		"dont_have_account": "ليس لديك حساب؟",
 		"sign_up": "اشتراك",
 		"confirmation_success": "تم تأكيد حسابك بنجاح",
-		"login": "تسجيل الدخول"
+		"login": "تسجيل الدخول",
+		"recaptcha_branding": "هذا الموقع محمي بواسطة reCAPTCHA و",
+		"privacy_policy": "سياسة جوجل الخاصة",
+		"and": "و",
+		"terms_of_service": "شروط الخدمة",
+		"apply": "تطبق"
 	},
 	"settings": {
 		"admin": {
