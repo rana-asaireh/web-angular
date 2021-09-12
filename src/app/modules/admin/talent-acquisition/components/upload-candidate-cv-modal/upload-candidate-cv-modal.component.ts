@@ -7,11 +7,11 @@ import { PhoneInput } from '@shared/components/form-inputs/components/phone-inpu
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
-import { SectorsService } from '../../../dropdown-values/sectors/sectors.service';
-import { GendersService } from '../../../dropdown-values/genders/genders.service';
 import { Gender } from '@shared/models/genders.model';
 import { CountriesAndCitiesService } from '../../../dropdown-values/countries-and-cities/countries-and-cities.service';
 import { TalentAcquisitionService } from '../../services/talent-acquisition.service';
+import { ListService } from '../../../dropdown-values/list/list.service';
+import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-upload-candidate-cv-modal',
@@ -22,9 +22,8 @@ export class UploadCandidateCvModalComponent implements OnInit {
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private talentAcquisitionService: TalentAcquisitionService,
-		private sectorsService: SectorsService,
-		private gendersService: GendersService,
 		private countriesAndCitiesService: CountriesAndCitiesService,
+		private listService: ListService,
 	) {}
 
 	@Input() formGroup: FormGroup = new FormGroup({});
@@ -164,23 +163,33 @@ export class UploadCandidateCvModalComponent implements OnInit {
 	}
 
 	getSectorsList(searchQuery: any = ''): void {
-		this.sectorsService
-			.getSectorsList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.sectors,
+				{ name: searchQuery?.data?.term },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
 			.subscribe((data: any) => {
 				this.fillDropDownOptions(data.docs, 'experience');
 			});
 	}
 
 	getGendersList(): void {
-		this.gendersService.getGendersList({}, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER).subscribe((data: any) => {
-			this.gendersList = data.docs;
-			this.fillDropDownOptions(this.gendersList, 'gender');
-		});
+		this.listService
+			.getList(apiPaths.admin.dropdownValues.genders, {}, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+			.subscribe((data: any) => {
+				this.gendersList = data.docs;
+				this.fillDropDownOptions(this.gendersList, 'gender');
+			});
 	}
 
 	getCountriesList(searchQuery: any = ''): void {
-		this.countriesAndCitiesService
-			.getCountriesList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.countries,
+				{ name: searchQuery?.data?.term },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
 			.subscribe((data: any) => {
 				this.fillDropDownOptions(data.docs, 'country');
 			});

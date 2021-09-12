@@ -12,16 +12,15 @@ import { SingleProfileFieldService } from './single-profile-field.service';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { GendersService } from '../../../../../admin/dropdown-values/genders/genders.service';
 import { Gender } from '@shared/models/genders.model';
-import { MaritalStatusesService } from '../../../../../admin/dropdown-values/marital-status/marital-statuses.service';
 import { CountriesAndCitiesService } from '../../../../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
-import { VisaStatusesService } from '../../../../../admin/dropdown-values/visa-status/visa-statuses.service';
 import { generateDateObject } from '@shared/utilities/dates';
 import { CompleteRegistrationFormService } from '../../../services/complete-registration-form.service';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { VisaStatus } from '@shared/models/visa-status.model';
+import { ListService } from '../../../../../admin/dropdown-values/list/list.service';
+import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-single-profile-field',
@@ -57,10 +56,8 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 	constructor(
 		private singleRegistrationFieldService: SingleProfileFieldService,
 		private inputsGenerator: InputsGeneratorService,
-		private gendersService: GendersService,
-		private maritalStatusesService: MaritalStatusesService,
+		private listService: ListService,
 		private countriesAndCitiesService: CountriesAndCitiesService,
-		private visaStatusesService: VisaStatusesService,
 		private ref: ChangeDetectorRef,
 		private completeRegistrationFormService: CompleteRegistrationFormService,
 	) {}
@@ -83,7 +80,7 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 			if (this.fieldName === 'visa_status') {
 				this.getVisaStatusesList().then((data: VisaStatus[]) => {
 					const visaStatusId = data.find((visaStatus: VisaStatus) => {
-						return visaStatus.job_seeker === 'Citizen';
+						return visaStatus.job_seeker === 'Citizen' || visaStatus.job_seeker === 'سائح';
 					})?._id;
 
 					if (
@@ -141,28 +138,54 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 			if (changes?.sectionFormData?.currentValue) {
 				if (this.formGroup.controls[this.fieldName]) {
 					this.ref.detectChanges();
-					if (this.getFieldValue(this.fieldName)) {
-						if (this.inputSchema.type === 'dropdown' && this.getFieldValue(this.fieldName)?._id) {
+					if (this.completeRegistrationFormService.getFieldValue(this.fieldName, this.sectionFormData)) {
+						if (
+							this.inputSchema.type === 'dropdown' &&
+							this.completeRegistrationFormService.getFieldValue(this.fieldName, this.sectionFormData)
+								?._id
+						) {
 							this.inputSchema.options?.push({
 								id: this.inputSchema?.options.length,
-								key: this.getFieldValue(this.fieldName)?._id,
-								value: this.getFieldValue(this.fieldName)?.job_seeker,
+								key: this.completeRegistrationFormService.getFieldValue(
+									this.fieldName,
+									this.sectionFormData,
+								)?._id,
+								value: this.completeRegistrationFormService.getFieldValue(
+									this.fieldName,
+									this.sectionFormData,
+								)?.job_seeker,
 							});
 
 							if (changes.field.currentValue.name === 'current_country_of_residence') {
 								this.dropDownChanged({
 									input: { key: 'current_country_of_residence' },
-									id: this.getFieldValue(this.fieldName)?._id,
+									id: this.completeRegistrationFormService.getFieldValue(
+										this.fieldName,
+										this.sectionFormData,
+									)?._id,
 								});
 							}
 
-							this.formGroup.controls[this.fieldName].patchValue(this.getFieldValue(this.fieldName)._id);
+							this.formGroup.controls[this.fieldName].patchValue(
+								this.completeRegistrationFormService.getFieldValue(this.fieldName, this.sectionFormData)
+									._id,
+							);
 						} else if (this.inputSchema.type === 'date') {
 							this.formGroup.controls[this.fieldName].patchValue(
-								generateDateObject(this.getFieldValue(this.fieldName)),
+								generateDateObject(
+									this.completeRegistrationFormService.getFieldValue(
+										this.fieldName,
+										this.sectionFormData,
+									),
+								),
 							);
 						} else {
-							this.formGroup.controls[this.fieldName].patchValue(this.getFieldValue(this.fieldName));
+							this.formGroup.controls[this.fieldName].patchValue(
+								this.completeRegistrationFormService.getFieldValue(
+									this.fieldName,
+									this.sectionFormData,
+								),
+							);
 						}
 					}
 				}
@@ -171,8 +194,12 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 	}
 
 	getCountriesList(searchQuery: any = ''): void {
-		this.countriesAndCitiesService
-			.getCountriesList({ name: searchQuery.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.countries,
+				{ name: searchQuery.term },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
 			.subscribe((data: any) => {
 				this.fillDropDownOptions(data.docs);
 			});
@@ -199,16 +226,18 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 	}
 
 	getGendersList(): void {
-		this.gendersService.getGendersList({}, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER).subscribe((data: any) => {
-			this.gendersList = data.docs;
-			this.fillDropDownOptions(this.gendersList);
-		});
+		this.listService
+			.getList(apiPaths.admin.dropdownValues.genders, {}, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+			.subscribe((data: any) => {
+				this.gendersList = data.docs;
+				this.fillDropDownOptions(this.gendersList);
+			});
 	}
 
 	getVisaStatusesList(): Promise<any> {
 		return new Promise(resolve => {
-			this.visaStatusesService
-				.getVisaStatusesList({}, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+			this.listService
+				.getList(apiPaths.admin.dropdownValues.visaStatuses, {}, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 				.subscribe((data: any) => {
 					this.fillDropDownOptions(data.docs);
 					resolve(data.docs);
@@ -217,8 +246,8 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 	}
 
 	getMaritalStatuses(): void {
-		this.maritalStatusesService
-			.getMaritalStatusesList({}, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+		this.listService
+			.getList(apiPaths.admin.dropdownValues.maritalStatuses, {}, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
 			.subscribe((data: any) => {
 				this.fillDropDownOptions(data.docs);
 			});
@@ -254,14 +283,5 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 				this.getCountriesList();
 				break;
 		}
-	}
-
-	getFieldValue(fieldName: string): any {
-		const fieldData = this.sectionFormData.filter((field: any) => field.name === fieldName);
-
-		if (fieldData) {
-			return fieldData[0]?.value;
-		}
-		return '';
 	}
 }

@@ -21,7 +21,6 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 	@Input() isInputRequired = true;
 	@Input() inputData: DynamicInput | undefined;
 	@Input() formGroup: FormGroup = new FormGroup({});
-
 	inputTypes: InputBase<string> = new Dropdown({
 		key: 'inputTypes',
 		label: 'settings.form_builder.input_type',
@@ -32,7 +31,6 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 			{ id: 3, key: INPUT_BUILDER_TYPES.SINGLE_CHOICES.key, value: INPUT_BUILDER_TYPES.SINGLE_CHOICES.value },
 			{ id: 4, key: INPUT_BUILDER_TYPES.DROPDOWN_VALUES.key, value: INPUT_BUILDER_TYPES.DROPDOWN_VALUES.value },
 			{ id: 3, key: INPUT_BUILDER_TYPES.DROPDOWN_LIST.key, value: INPUT_BUILDER_TYPES.DROPDOWN_LIST.value },
-			{ id: 3, key: INPUT_BUILDER_TYPES.UPLOAD.key, value: INPUT_BUILDER_TYPES.UPLOAD.value },
 		],
 		validation: {
 			required: true,
@@ -48,79 +46,94 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 				value: this.translateService.instant('settings.dropdown_values.sectors'),
 			},
 			{
-				id: 1,
+				id: 2,
 				key: DROPDOWN_VALUES.FUNCTIONAL_AREAS,
 				value: this.translateService.instant('settings.dropdown_values.functional_areas'),
 			},
 			{
-				id: 1,
+				id: 3,
 				key: DROPDOWN_VALUES.COUNTRIES,
 				value: this.translateService.instant('settings.dropdown_values.countries'),
 			},
 			{
-				id: 1,
+				id: 4,
 				key: DROPDOWN_VALUES.CITIES,
 				value: this.translateService.instant('settings.dropdown_values.cities'),
 			},
 			{
-				id: 1,
+				id: 5,
 				key: DROPDOWN_VALUES.UNIVERSITIES,
 				value: this.translateService.instant('settings.dropdown_values.universities'),
 			},
 			{
-				id: 1,
+				id: 6,
 				key: DROPDOWN_VALUES.EDUCATION_LEVELS,
-				value: this.translateService.instant('settings.dropdown_values.educationLevels'),
+				value: this.translateService.instant('settings.dropdown_values.education_levels'),
 			},
 			{
-				id: 1,
+				id: 7,
 				key: DROPDOWN_VALUES.STUDY_MAJORS,
-				value: this.translateService.instant('settings.dropdown_values.studyMajors'),
+				value: this.translateService.instant('settings.dropdown_values.study_majors'),
 			},
 			{
-				id: 1,
+				id: 8,
 				key: DROPDOWN_VALUES.EXPERIENCE_LEVELS,
-				value: this.translateService.instant('settings.dropdown_values.experienceLevels'),
+				value: this.translateService.instant('settings.dropdown_values.experience_levels'),
 			},
 			{
-				id: 1,
+				id: 9,
 				key: DROPDOWN_VALUES.GENDERS,
-				value: this.translateService.instant('settings.dropdown_values.genders'),
+				value: this.translateService.instant('settings.dropdown_values.gender'),
 			},
 			{
-				id: 1,
+				id: 10,
 				key: DROPDOWN_VALUES.MARITAL_STATUSES,
-				value: this.translateService.instant('settings.dropdown_values.maritalStatuses'),
+				value: this.translateService.instant('settings.dropdown_values.marital_statuses'),
 			},
 			{
-				id: 1,
+				id: 11,
 				key: DROPDOWN_VALUES.VISA_STATUSES,
-				value: this.translateService.instant('settings.dropdown_values.visaStatuses'),
+				value: this.translateService.instant('settings.dropdown_values.visa_statuses'),
 			},
 			{
-				id: 1,
+				id: 12,
 				key: DROPDOWN_VALUES.SKILLS,
 				value: this.translateService.instant('settings.dropdown_values.skills'),
 			},
 			{
-				id: 1,
+				id: 13,
 				key: DROPDOWN_VALUES.LANGUAGES,
 				value: this.translateService.instant('settings.dropdown_values.languages'),
 			},
 			{
-				id: 1,
+				id: 14,
 				key: DROPDOWN_VALUES.BENEFITS,
 				value: this.translateService.instant('settings.dropdown_values.benefits'),
 			},
 			{
-				id: 1,
+				id: 15,
 				key: DROPDOWN_VALUES.JOB_TYPES,
-				value: this.translateService.instant('settings.dropdown_values.jobTypes'),
+				value: this.translateService.instant('settings.dropdown_values.job_types'),
 			},
 			{
-				id: 1,
+				id: 16,
 				key: DROPDOWN_VALUES.DEPARTMENTS,
 				value: this.translateService.instant('settings.dropdown_values.departments'),
+			},
+			{
+				id: 17,
+				key: DROPDOWN_VALUES.LOCATIONS,
+				value: this.translateService.instant('settings.dropdown_values.locations'),
+			},
+			{
+				id: 18,
+				key: DROPDOWN_VALUES.HIRING_SOURCES,
+				value: this.translateService.instant('settings.dropdown_values.hiring_sources'),
+			},
+			{
+				id: 19,
+				key: DROPDOWN_VALUES.HIRING_TYPES,
+				value: this.translateService.instant('settings.dropdown_values.hiring_types'),
 			},
 		],
 		validation: {
@@ -221,7 +234,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 		this.formGroup.addControl('withComment', this.inputsGenerator.generateFormControl(this.withComment));
 		this.formGroup.addControl('inputValues', this.fb.array([]));
 		// in update case init choices list values
-		this.inputData?.options.forEach((option: any) => {
+		this.inputData?.options?.forEach((option: any) => {
 			this.choice.value = option.option;
 			this.withComment.value = option.with_comment;
 			this.inputValues.push(
@@ -231,6 +244,10 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy {
 				}),
 			);
 		});
+
+		if (this.inputTypes.value === INPUT_BUILDER_TYPES.DROPDOWN_VALUES.key) {
+			this.formGroup.addControl('dropdownValues', this.inputsGenerator.generateFormControl(this.dropdownValues));
+		}
 	}
 
 	removeAllControls(): void {

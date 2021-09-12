@@ -1,11 +1,9 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { FormArray, FormGroup } from '@angular/forms';
 import { CountriesAndCitiesService } from '../../../../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
-import { EducationLevelsService } from '../../../../../admin/dropdown-values/education-levels/education-levels.service';
 import { UniversitiesService } from '../../../../../admin/dropdown-values/universities/universities.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { StudyMajorsService } from '../../../../../admin/dropdown-values/study-majors/study-majors.service';
 import { SchemaGeneratorService } from '../../../services/schema-generator.service';
 import { CompleteRegistrationFormService } from '../../../services/complete-registration-form.service';
 import { DROPDOWN_VALUES_SECTION_TYPES, GRADES } from '@shared/constants';
@@ -14,6 +12,8 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { ExperienceLevel } from '@shared/models/experience-levels.model';
 import { HighestEducation } from '@shared/models/profile.model';
+import { ListService } from '../../../../../admin/dropdown-values/list/list.service';
+import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-education-form',
@@ -57,13 +57,12 @@ export class EducationFormComponent implements OnInit, OnChanges {
 
 	constructor(
 		private countriesAndCitiesService: CountriesAndCitiesService,
-		private educationLevelsService: EducationLevelsService,
 		private universitiesService: UniversitiesService,
 		public modalService: NgbModal,
 		public translateService: TranslateService,
-		private studyMajorsService: StudyMajorsService,
 		private schemaGeneratorService: SchemaGeneratorService,
 		private completeRegistrationFormService: CompleteRegistrationFormService,
+		private listService: ListService,
 	) {}
 
 	ngOnInit(): void {
@@ -123,16 +122,21 @@ export class EducationFormComponent implements OnInit, OnChanges {
 	}
 
 	getCountriesList(searchQuery: any = ''): void {
-		this.countriesAndCitiesService
-			.getCountriesList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.countries,
+				{ name: searchQuery?.data?.term },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
 			.subscribe((data: any) => {
 				this.fillDropDownOptions(data.docs, 'country');
 			});
 	}
 
 	getEducationQualificationsList(searchQuery: any = '', order: number = -1): void {
-		this.educationLevelsService
-			.getEducationLevelsList(
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.educationLevels,
 				{
 					name: searchQuery?.data?.term,
 					max_order: 'highest_education.order',
@@ -164,8 +168,12 @@ export class EducationFormComponent implements OnInit, OnChanges {
 	}
 
 	getStudyMajorsList(searchQuery: any = ''): void {
-		this.studyMajorsService
-			.getStudyMajorsList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.studyMajors,
+				{ name: searchQuery?.data?.term },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
 			.subscribe((data: any) => {
 				this.fillDropDownOptions(data.docs, 'fieldOfStudy');
 			});
@@ -180,7 +188,12 @@ export class EducationFormComponent implements OnInit, OnChanges {
 					DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 				)
 				.subscribe((data: any) => {
-					this.fillDropDownOptions(data.docs, 'universityOrSchool');
+					this.universityOrSchool.options = data?.docs?.map((item: any) => {
+						return {
+							id: item._id,
+							name: item.job_seeker,
+						};
+					});
 				});
 		}
 	}

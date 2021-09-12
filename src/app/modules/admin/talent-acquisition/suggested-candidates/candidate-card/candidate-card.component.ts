@@ -6,6 +6,7 @@ import { FilesService } from '@shared/services/files.service';
 import { DomSanitizer } from '@angular/platform-browser';
 import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants';
 import { ProfileSkill } from '@shared/models/profile.model';
+import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 
 @Component({
 	selector: 'hyr-candidate-card',
@@ -59,6 +60,9 @@ export class CandidateCardComponent implements OnInit {
 		if (this.profile.jobseekers_skills) {
 			this.getJobseekerSkills(this.profile);
 		}
+
+		translateDropDownField(this.profile?.current_country_of_residence);
+		translateDropDownField(this.profile?.current_city_of_residence);
 	}
 
 	generateApplicantObject(profile: JobSeeker): any {

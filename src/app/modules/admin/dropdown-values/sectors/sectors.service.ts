@@ -1,9 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { FilterStatusOptions } from '@shared/models/user.model';
 import { apiPaths } from '@shared/api-paths';
-import { FilterOptions, SectorsList } from '@shared/models/sectors.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -11,17 +9,6 @@ import { FilterOptions, SectorsList } from '@shared/models/sectors.model';
 export class SectorsService {
 	constructor(private http: HttpClient) {}
 
-	getSectorsList(
-		options: FilterOptions = { page: 1, name: '', status: FilterStatusOptions.ACTIVE },
-		type: string = '',
-	): Observable<SectorsList> {
-		return this.http.get<SectorsList>(
-			`${apiPaths.admin.dropdownValues.sectors.list.replace('{type}', type)}&page=${options?.page || '1'}
-			${options.name ? '&name=' + encodeURIComponent(options.name) : ''}
-			${options.status ? '&status=' + encodeURIComponent(options.status) : ''} 
-			${options.limit ? '&limit=' + options.limit : ''}`,
-		);
-	}
 	getSectorData(id: string): Observable<any> {
 		return this.http.get(`${apiPaths.admin.dropdownValues.sectors.find}/${id}`);
 	}

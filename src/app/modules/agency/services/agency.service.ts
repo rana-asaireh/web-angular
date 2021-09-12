@@ -214,7 +214,7 @@ export class AgencyService {
 							},
 							(error: any) => {
 								this.showErrorsListPopup(error);
-								subject.next(false);
+								subject.next(true);
 							},
 						);
 					}

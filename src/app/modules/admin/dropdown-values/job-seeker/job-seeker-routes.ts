@@ -4,12 +4,16 @@ import { EducationLevelsComponent } from '../education-levels/education-levels.c
 import { ExperienceLevelsComponent } from '../experience-levels/experience-levels.component';
 import { FunctionalAreasComponent } from '../functional-area/functional-areas.component';
 import { GendersComponent } from '../genders/genders.component';
+import { HiringSourcesComponent } from '../hiring-sources/hiring-sources.component';
 import { LanguagesComponent } from '../languages/languages.component';
+import { LocationsComponent } from '../locations/locations.component';
 import { MaritalStatusesComponent } from '../marital-status/marital-statuses.component';
 import { SectorsComponent } from '../sectors/sectors.component';
 import { SkillsComponent } from '../skills/skills.component';
 import { StudyMajorsComponent } from '../study-majors/study-majors.component';
+import { HiringTypesComponent } from '../hiring-types/hiring-types.component';
 import { UniversitiesComponent } from '../universities/universities.component';
+import { VisaManagementComponent } from '../visa-management/visa-management.component';
 import { VisaStatusesComponent } from '../visa-status/visa-statuses.component';
 
 const routes: Routes = [
@@ -25,6 +29,10 @@ const routes: Routes = [
 	{ path: 'visa-status', component: VisaStatusesComponent },
 	{ path: 'skills', component: SkillsComponent },
 	{ path: 'languages', component: LanguagesComponent },
+	{ path: 'hiring-sources', component: HiringSourcesComponent },
+	{ path: 'hiring-types', component: HiringTypesComponent },
+	{ path: 'visa-management', component: VisaManagementComponent },
+	{ path: 'locations', component: LocationsComponent },
 ];
 
 export default routes;

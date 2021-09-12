@@ -129,10 +129,25 @@ export const ADMIN_ROLES = {
 	AGENCY_UPDATE: 'agency_update',
 	AGENCY_DELETE: 'agency_delete',
 	AGENCY_LIST: 'agency_list',
+	LOCATIONS_UPDATE: 'locations_update',
+	LOCATIONS_DELETE: 'locations_delete',
+	LOCATIONS_CREATE: 'locations_create',
 	QUESTIONNAIRE_LIST: 'questionnaire_list',
 	QUESTIONNAIRE_CREATE: 'questionnaire_create',
 	QUESTIONNAIRE_DELETE: 'questionnaire_delete',
 	QUESTIONNAIRE_UPDATE: 'questionnaire_update',
+	HIRING_TYPES_LIST: 'hiringTypes_list',
+	HIRING_TYPES_CREATE: 'hiringTypes_create',
+	HIRING_TYPES_DELETE: 'hiringTypes_delete',
+	HIRING_TYPES_UPDATE: 'hiringTypes_update',
+	HIRING_SOURCES_LIST: 'hiringSources_list',
+	HIRING_SOURCES_CREATE: 'hiringSources_create',
+	HIRING_SOURCES_DELETE: 'hiringSources_delete',
+	HIRING_SOURCES_UPDATE: 'hiringSources_update',
+	VISA_MANAGEMENT_LIST: 'management_list',
+	VISA_MANAGEMENT_CREATE: 'management_create',
+	VISA_MANAGEMENT_DELETE: 'management_delete',
+	VISA_MANAGEMENT_UPDATE: 'management_update',
 	JOP_POSTS_BULK_IMPORT: 'import_job_posts',
 };
 
@@ -404,10 +419,6 @@ export const MEETING_LINK_TYPES = {
 	OTHER: 'Other',
 };
 
-export const WEBSITE_TITLES = {
-	SAMSUNG: 'Samsung Engineering',
-	COOLINC: 'COOL INC',
-};
 export const WEBSITE_FAV_ICONS = {
 	SAMSUNG: 'assets/images/home-page/samsung/samsung-logo.ico',
 	COOLINC: 'assets/images/home-page/cool-inc/cool-inc-logo.ico',
@@ -447,7 +458,14 @@ export enum DROPDOWN_VALUES {
 	BENEFITS = 'benefits',
 	JOB_TYPES = 'jobTypes',
 	DEPARTMENTS = 'departments',
+	LOCATIONS = 'locations',
+	HIRING_TYPES = 'hiringTypes',
+	HIRING_SOURCES = 'hiringSources',
 }
+export const WEBSITE_TITLES = {
+	SAMSUNG: 'Samsung Engineering',
+	COOLINC: 'COOL INC',
+};
 export const COPY_JOB_POST_TYPES = {
 	NEW_VACANCY: 'new_vacancy',
 	REPLACEMENT: 'replacement',

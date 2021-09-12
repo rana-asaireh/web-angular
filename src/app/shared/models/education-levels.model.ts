@@ -1,4 +1,5 @@
 import { FilterStatusOptions } from './dropdown-values.model';
+import { Translation } from '@shared/models/translations.model';
 
 export interface EducationLevel {
 	deleted?: boolean;
@@ -10,6 +11,7 @@ export interface EducationLevel {
 	type?: string;
 	createdAt?: string;
 	updatedAt?: string;
+	translations?: Translation;
 }
 
 export interface EducationLevelsList {

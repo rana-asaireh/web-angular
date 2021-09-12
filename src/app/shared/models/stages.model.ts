@@ -1,4 +1,5 @@
 import { DynamicInput } from './dynamic-input.model';
+import { Translation } from '@shared/models/translations.model';
 
 export interface Stage {
 	total_job_applications?: number;
@@ -16,6 +17,7 @@ export interface Stage {
 	final_stage: boolean;
 	order: number;
 	count: number;
+	translations?: Translation;
 }
 
 export interface StagesList {

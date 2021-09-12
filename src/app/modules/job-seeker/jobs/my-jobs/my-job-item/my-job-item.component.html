@@ -1,4 +1,7 @@
-<div class="row no-gutters flex-row mb-2 bg-white primary-radius light-shadow py-4 px-3">
+<div
+	class="row no-gutters flex-row mb-2 bg-white primary-radius light-shadow py-4 px-3"
+	*ngIf="jobItem && jobItem.job_post"
+>
 	<div class="d-flex flex-row justify-content-between w-100 pb-4 mx-2">
 		<div class="d-flex flex-column mx-3">
 			<h6 class="font-weight-bold fs-15 text-capitalize">{{ jobItem.job_post.basic_details.title }}</h6>

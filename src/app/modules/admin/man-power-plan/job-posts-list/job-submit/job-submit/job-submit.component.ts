@@ -1,7 +1,7 @@
 import { Approver } from '@shared/models/approver.model';
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { OrgStructure, Unit } from '@shared/models/org-structure';
+import { OrgStructure } from '@shared/models/org-structure';
 import { AdminsList } from '@shared/models/admin.model';
 import { ScaleLevel } from '@shared/models/salary-scale';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
@@ -13,7 +13,7 @@ import { SalaryScaleService } from '../../../../offer-settings/salary-scale/serv
 import { TranslateService } from '@ngx-translate/core';
 import { combineLatest } from 'rxjs';
 import { FIXED_ROLES_KEYS, JOB_POST_ITEM_ACTIONS, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
-import { JobPost, JobPostGETModel, UnitApprover } from '@shared/models/job-post.model';
+import { HiringManager, JobPost, UnitApprover, JobPostGETModel } from '@shared/models/job-post.model';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { Location } from '@angular/common';
@@ -42,6 +42,8 @@ export class JobSubmitComponent implements OnInit {
 	salaryScaleLevels: ScaleLevel[] = [];
 	nominatedCandidatesCVsUploaded: boolean[] = [];
 	nominatedCandidatesEmailsUnique: boolean[] = [];
+	jobHiringManagers: HiringManager[] | undefined;
+	jobApprovers: Approver[] | undefined;
 	websiteSettings!: WebsiteSettings;
 	isCopy = false;
 
@@ -76,12 +78,12 @@ export class JobSubmitComponent implements OnInit {
 
 	loadData(): void {
 		combineLatest([
-			this.orgStructureService.getCurrentUserOrgStructures(),
+			this.orgStructureService.getCurrentUserOrgStructures(1000),
 			this.orgStructureUnitsService.getAdmins('active', 1000),
 			// here we need to load salary scale levels
 			this.salaryScaleService.getSalaryScaleLevels(),
-			this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.HIRING_MANAGER),
-			this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER),
+			this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.HIRING_MANAGER, [{ name: 'limit', value: '1000' }]),
+			this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, [{ name: 'limit', value: '1000' }]),
 		]).subscribe(([currentUserOrgStructures, admins, salaryScaleStructure, hiringManagers, recruiters]) => {
 			this.orgStructureList = currentUserOrgStructures;
 			this.admins = admins;
@@ -97,6 +99,8 @@ export class JobSubmitComponent implements OnInit {
 						response = this.setupUnitsApproversAndHiringManagers(response);
 					}
 					this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(response);
+					this.jobHiringManagers = response.basic_details.hiring_managers;
+					this.jobApprovers = response.basic_details.approvers;
 				});
 			}
 		});
@@ -164,59 +168,23 @@ export class JobSubmitComponent implements OnInit {
 					const levelControlName = this.jobPostSubmitService.getLevelControlName('orgStructureLevels', level);
 					const levelSelectedUnitId = formData.orgStructureLevels[levelControlName];
 					if (levelSelectedUnitId) {
-						if (this.jobPostSubmitService.canEditApprovers) {
-							if (
-								formData.orgStructureLevelApprovers &&
-								formData.orgStructureLevelApprovers[levelApproversControlName]?.length &&
-								this.jobPostSubmitService.canEditApprovers
-							) {
-								levelsApprovers.push({
-									unit_id: levelSelectedUnitId,
-									admins: formData.orgStructureLevelApprovers[levelApproversControlName],
-								});
-							}
-							if (
-								formData.orgStructureLevelHiringManagers &&
-								formData.orgStructureLevelHiringManagers[levelHiringManagersControlName]?.length &&
-								this.jobPostSubmitService.canEditHiringManagers
-							) {
-								hiringManagers.push({
-									admins: formData.orgStructureLevelHiringManagers[levelHiringManagersControlName],
-									unit_id: levelSelectedUnitId,
-								});
-							}
-						} else {
-							// if he can not edit hiring managers or approvers, we need to set the default ones or keep the old ones if already saved
-							if (this.id) {
-								levelsApprovers.push({
-									admins: [
-										...(this.formInitialValue?.levelsApproversItem
-											?.find((unit: any) => unit?.unit_id === levelSelectedUnitId)
-											?.admins?.map((admin: any) => admin?._id) || []),
-									],
-									unit_id: levelSelectedUnitId,
-								});
-								hiringManagers.push({
-									unit_id: levelSelectedUnitId,
-									admins: [
-										...(this.formInitialValue?.hiringManagersItem
-											?.find((unit: any) => unit?.unit_id === levelSelectedUnitId)
-											?.admins?.map((admin: any) => admin?._id) || []),
-									],
-								});
-							} else {
-								const unit = (level.units as Array<Unit>).find(u => {
-									return u._id === levelSelectedUnitId;
-								});
-								levelsApprovers.push({
-									unit_id: levelSelectedUnitId,
-									admins: [...(unit?.approvers?.map(approver => approver._id) || [])],
-								});
-								hiringManagers.push({
-									unit_id: levelSelectedUnitId,
-									admins: [...(unit?.hiring_managers?.map(hiringManager => hiringManager._id) || [])],
-								});
-							}
+						if (
+							formData.orgStructureLevelApprovers &&
+							formData.orgStructureLevelApprovers[levelApproversControlName]?.length
+						) {
+							levelsApprovers.push({
+								unit_id: levelSelectedUnitId,
+								admins: formData.orgStructureLevelApprovers[levelApproversControlName],
+							});
+						}
+						if (
+							formData.orgStructureLevelHiringManagers &&
+							formData.orgStructureLevelHiringManagers[levelHiringManagersControlName]?.length
+						) {
+							hiringManagers.push({
+								admins: formData.orgStructureLevelHiringManagers[levelHiringManagersControlName],
+								unit_id: levelSelectedUnitId,
+							});
 						}
 					}
 				});
