@@ -20,6 +20,7 @@
 			<hyr-button
 				type="submit"
 				classes="btn-primary btn-block text-capitalize"
+                [disabled]="!formGroup.valid"
 				label="{{ 'settings.admin.forms.' + (roleId ? 'edit' : 'create') | translate }}"
 			>
 			</hyr-button>

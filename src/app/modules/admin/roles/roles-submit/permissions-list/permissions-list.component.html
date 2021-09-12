@@ -11,7 +11,7 @@
 			[keyboard]="'changeWithArrows'"
 		>
 			<li *ngFor="let category of categories().controls; let catIndex = index" [ngbNavItem]="catIndex">
-				<a ngbNavLink class="text-capitalize p-0">
+				<a ngbNavLink class="text-capitalize p-0 category">
 					<hyr-form-input
 						[class]="'p-1'"
 						[controlName]="'checked'"
@@ -53,30 +53,10 @@
 											(checkboxUpdated)="checkboxUpdated(categories().controls[catIndex])"
 										>
 										</hyr-form-input>
-										<!-- {{permission.get('permission')?.value}} -->
 									</div>
 								</div>
 							</div>
 						</div>
-						<!-- <div formArrayName="permissions" *ngIf="permissions" class="row mt-3">
-							<div
-								*ngFor="let permission of permissions(catIndex).controls; let perIndex = index"
-								class="col-12 col-md-4 permission"
-							>
-								<div [formGroupName]="perIndex" required="true">
-									<hyr-form-input
-										*ngIf="controls && controls[catIndex] && controls[catIndex][perIndex]"
-										[controlName]="'checked'"
-										class="text-capitalize text-headings font-weight-bold"
-										[input]="controls[catIndex][perIndex]"
-										[fGroupName]="'permission'"
-										[form]="getCategoryItem(catIndex, perIndex)"
-										(checkboxUpdated)="checkboxUpdated(permission, categories().controls[catIndex])"
-									>
-									</hyr-form-input>
-								</div>
-							</div>
-						</div> -->
 					</div>
 				</ng-template>
 			</li>
