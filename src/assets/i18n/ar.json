@@ -56,7 +56,9 @@
 		"project": "مشروع",
 		"no_statistics_available": "لا توجد إحصائيات متاحة",
 		"top_keyword_searches_run": "يتم تشغيل أهم عمليات البحث عن الكلمات الرئيسية",
-		"dashboard": "لوحة القيادة"
+		"dashboard": "لوحة القيادة",
+        "show_more": "عرض المزيد",
+        "show_less": "عرض أقل"
 	},
 	"signup": {
 		"first_name": "الاسم الاول",
