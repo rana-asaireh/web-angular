@@ -1,3 +1,5 @@
+import { Translation } from '@shared/models/translations.model';
+
 export interface User {
 	roles: Role[];
 	full_name?: string;
@@ -44,6 +46,7 @@ export interface Role {
 	deleted: boolean;
 	fixed: boolean;
 	key?: string;
+	translations: Translation;
 }
 
 export interface FilterOptions {

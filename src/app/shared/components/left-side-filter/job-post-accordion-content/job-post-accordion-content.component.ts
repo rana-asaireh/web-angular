@@ -160,6 +160,7 @@ export class JobPostAccordionContentComponent implements OnInit, OnChanges, OnDe
 					aditionalClassess: 'p-0',
 				},
 			});
+
 			checkboxes.push(checkbox);
 
 			if (formGroup instanceof FormGroup) {

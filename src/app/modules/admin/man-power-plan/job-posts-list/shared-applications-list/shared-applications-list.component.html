@@ -1,5 +1,5 @@
-<div class="row">
-	<div class="col-md-8 col-lg-9" *ngIf="sharedApplicationsList">
+<div class="d-flex flex-column">
+	<div class="w-100 p-1" *ngIf="sharedApplicationsList">
 		<hyr-shared-application-item
 			[application]="sharedApplication"
 			*ngFor="let sharedApplication of sharedApplicationsList.docs"
@@ -12,7 +12,7 @@
 		[page]="pagination.page"
 		[collectionSize]="pagination.collectionSize"
 		[pageSize]="pagination.pageSize"
-		class="d-flex align-items-end justify-content-end flex-fill mt-3"
+		class="d-flex align-items-end justify-content-end flex-fill"
 		[maxSize]="2"
 	></hyr-pagination>
 </div>

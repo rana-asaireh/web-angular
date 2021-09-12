@@ -1,3 +1,8 @@
 .body-container {
 	min-height: 200px;
 }
+
+.items-list {
+	max-height: 330px;
+	overflow-y: auto;
+}
