@@ -23,11 +23,6 @@
 						<li
 							class="m-0 p-0 font-weight-bold d-flex justify-content-center align-items-center"
 							(click)="currentUserService.switchLanguage(getNotSelectedLanguage())"
-							[ngClass]="{
-								'font-family-noto-kufi-arabic-monospace':
-									currentUserService.getCurrentLanguage() == 'en',
-								'font-family-ubuntu-monospace': currentUserService.getCurrentLanguage() == 'ar'
-							}"
 						>
 							<span class="px-3 py-2 text-body">{{
 								'others.' + getNotSelectedLanguage() | translate
