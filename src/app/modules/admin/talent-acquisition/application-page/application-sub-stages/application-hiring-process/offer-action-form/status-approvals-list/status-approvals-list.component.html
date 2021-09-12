@@ -1,5 +1,5 @@
 <div class="d-flex flex-wrap">
-	<div class="w-100 p-4 border-bottom" *ngIf="activeOffer">
+	<div class="w-100 p-3 border-bottom" *ngIf="activeOffer">
 		<div class="d-flex justify-content-between w-100 mb-4" *ngFor="let approver of activeOffer?.Approvers">
 			<div>
 				<h6 class="mb-0">{{ approver | fullName }}</h6>

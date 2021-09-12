@@ -31,7 +31,7 @@
 						<div class="d-flex align-items-center" *ngIf="benefit[type + '_enabled']">
 							<hyr-button
 								(clicked)="onEdit(benefit)"
-								classes="btn-edit p-1 mt-1  mr-1 primary-border"
+								classes="btn-edit p-1 mt-1  mr-1 primary-border text-primary"
 								icon="create"
 								*ngIf="canUpdate"
 							>
@@ -39,7 +39,7 @@
 							</hyr-button>
 							<hyr-button
 								(clicked)="onDelete(benefit)"
-								classes="btn-delete p-1 mt-1 mr-1  primary-border"
+								classes="btn-delete p-1 mt-1 mr-1  primary-border text-danger"
 								*ngIf="canDelete"
 								icon="delete"
 							>
