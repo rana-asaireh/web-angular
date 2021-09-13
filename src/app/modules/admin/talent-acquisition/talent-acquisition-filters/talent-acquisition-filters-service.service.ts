@@ -721,7 +721,7 @@ export class TalentAcquisitionFiltersServiceService {
 							(item.value?.job_seeker ||
 								item[fieldKey]?.job_seeker ||
 								item[fieldKey]?.job_post ||
-								item._id) + ` (${item.count})`,
+								item._id) + ` <span class="text-primary">(${item.count})</span>`,
 					};
 				})) ||
 			[]

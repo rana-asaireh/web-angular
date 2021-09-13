@@ -3,3 +3,9 @@
 		border-right: inherit !important;
 	}
 }
+
+@media (max-width: 991px) {
+	.border-right {
+		border-right: none !important;
+	}
+}
