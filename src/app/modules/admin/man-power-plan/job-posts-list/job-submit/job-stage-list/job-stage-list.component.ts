@@ -44,12 +44,13 @@ export class JobStageListComponent implements OnInit, OnChanges {
 
 	initializeForm(stagesValue: any): void {
 		this.stagesDropdown.value = stagesValue;
-		if (!this.form.get(this.stagesDropdown.key)) {
-			this.form.addControl(
-				this.stagesDropdown.key,
-				this.inputGeneratorService.generateFormControl(this.stagesDropdown),
-			);
+		if (this.form.get(this.stagesDropdown.key)) {
+			this.form.removeControl(this.stagesDropdown.key);
 		}
+		this.form.addControl(
+			this.stagesDropdown.key,
+			this.inputGeneratorService.generateFormControl(this.stagesDropdown),
+		);
 	}
 
 	initializeStageListAndStagesDropdown(): void {
