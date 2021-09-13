@@ -3,25 +3,33 @@
 		{{ (title | translate) || analysisItem.name }}
 	</div>
 	<div class="d-flex flex-column justify-content-between p-4">
-		<div class="d-flex align-items-center my-1 h-100" *ngFor="let item of analysisItem.values">
-			<div class="row w-100" *ngIf="item?.count || item.total_applications">
-				<div class="col-12">
-					<span class="text-center fs-12 text-headings mb-0">{{ item.name }}</span>
-				</div>
-				<div class="d-flex col-12">
-					<label
-						class="bg-body text-center primary-radius primary-border font-weight-bold fs-14 text-primary mb-0 value-label"
-					>
-						{{ item?.count ? item.count : item.total_applications }}
-					</label>
-					<div
-						[ngbTooltip]="item.percentage && item.percentage < 20 ? item.name : ''"
-						class="bg-primary d-flex align-items-center position-relative mx-2 py-1 bar-container primary-radius overflow-y-hidden overflow-x-hidden"
-						[ngStyle]="{ width: (item.percentage ? item.percentage : 100) + '%' }"
-					></div>
+		<div class="items-list">
+			<div class="d-flex align-items-center my-1 h-100" *ngFor="let item of valuesToPopulate">
+				<div class="row w-100" *ngIf="item?.count || item.total_applications">
+					<div class="col-12">
+						<span class="text-center fs-12 text-headings mb-0">{{ item.name }}</span>
+					</div>
+					<div class="d-flex col-12">
+						<label
+							class="bg-body text-center primary-radius primary-border font-weight-bold fs-14 text-primary mb-0 value-label"
+						>
+							{{ item?.count ? item.count : item.total_applications }}
+						</label>
+						<div
+							[ngbTooltip]="item.percentage && item.percentage < 20 ? item.name : ''"
+							class="bg-primary d-flex align-items-center position-relative mx-2 py-1 bar-container primary-radius overflow-y-hidden overflow-x-hidden"
+							[ngStyle]="{ width: (item.percentage ? item.percentage : 100) + '%' }"
+						></div>
+					</div>
 				</div>
 			</div>
 		</div>
+		<hyr-button
+			*ngIf="analysisItem?.values.length > defaultListLimit"
+			classes="btn-light btn-sm mt-3"
+			(clicked)="limit === defaultListLimit ? showMore() : showLess()"
+			[label]="limit === defaultListLimit ? 'dashboard.show_more' : 'dashboard.show_less'"
+		></hyr-button>
 		<hyr-no-results-found
 			label="dashboard.no_statistics_available"
 			[icon]="{ size: 'fs-50', name: 'show_chart' }"
