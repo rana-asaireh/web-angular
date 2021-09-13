@@ -14,11 +14,16 @@ export class FunnelAnalyticsComponent implements OnInit {
 	valuesToPopulate: AnalysisItemValue[] = [];
 	limit = ANALYTICS_BARS_DEFAULT_LIMIT;
 	defaultListLimit = ANALYTICS_BARS_DEFAULT_LIMIT;
+	mainItemsLength = 0;
 
 	constructor() {}
 
 	ngOnInit(): void {
 		this.getLimitedValues();
+
+		if (this.analysisItem?.values?.length) {
+			this.mainItemsLength = this.analysisItem?.values?.length;
+		}
 	}
 
 	orderBarsAscending(): void {
