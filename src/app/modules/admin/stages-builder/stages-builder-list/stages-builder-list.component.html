@@ -1,9 +1,9 @@
-<div class="w-100 h-100 bg-white">
+<div class="w-100 h-100">
 	<div class="page-head">
 		<h2 class="fs-20 text-capitalize mb-2 mb-md-0">
 			{{ 'settings.stages_builder.stages_builder' | translate }}
 		</h2>
-		<div class="d-flex flex-column flex-md-row form-control-md">
+		<div class="d-flex flex-column flex-md-row form-control-md w-100 w-sm-auto">
 			<hyr-search-bar
 				class="mr-1"
 				(formSubmitted)="submitSearch($event)"
@@ -20,9 +20,9 @@
 			</hyr-button>
 		</div>
 	</div>
-	<div class="p-4" *ngIf="list && list.docs && list.docs.length">
-		<div class="row justify-content-between">
-			<div class="col-12 col-lg-6">
+	<div *ngIf="list && list.docs && list.docs.length">
+		<div class="row justify-content-between mx-n1">
+			<div class="col-md-6">
 				<div
 					class="flex-column align-items-start row dnd-list"
 					[dndDropzone]
@@ -39,11 +39,11 @@
 						[dndDisableIf]="item.fixed"
 						(dndStart)="onDragStart(item)"
 						(dndMoved)="onDragMoved(item, list.docs)"
-						class="d-flex align-items-center w-100"
+						class="d-flex align-items-center w-100 bg-white m-1"
 					>
 						<span class="mx-2">{{ i + 1 }}</span>
 						<hyr-list-card
-							class="d-flex flex-grow-1"
+							class="d-flex w-100"
 							[label]="item.name"
 							[id]="item._id"
 							[canDelete]="canDelete && !item.fixed"
@@ -55,9 +55,9 @@
 					</div>
 				</div>
 			</div>
-			<div class="col-12 col-lg-3 drag-tip d-flex flex-column justify-content-center align-items-center">
+			<div class="col-md-6 drag-tip d-flex flex-column justify-content-center align-items-center h-auto py-5">
 				<div class="w-100 d-flex justify-content-center align-items-center">
-					<span class="material-icons p-2 bg-white cursor-move"> drag_indicator </span>
+					<span class="material-icons p-2 mb-3 bg-white cursor-move"> drag_indicator </span>
 				</div>
 				<span class="text-headings">
 					{{ 'settings.stages_builder.drag_tip' | translate }}

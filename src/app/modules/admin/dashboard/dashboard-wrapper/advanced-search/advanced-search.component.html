@@ -1,19 +1,19 @@
 <div class="bg-white primary-radius light-shadows">
-	<div class="page-head py-2">
-		<label>{{ 'dashboard.advanced_filter' | translate }}</label>
+	<div class="page-head">
+		<label class="fs-16 m-0">{{ 'dashboard.advanced_filter' | translate }}</label>
 		<!--TODO:: we be implemented later-->
 		<!--		<hyr-button label="dashboard.export_as_excel" classes="btn-primary"></hyr-button>-->
 	</div>
-	<div class="p-4">
-		<form class="row" [formGroup]="formGroup">
-			<div class="col-md-3">
+	<div class="p-3">
+		<form class="d-md-flex row-cols-md-4 mx-n2" [formGroup]="formGroup">
+			<div class="w-100 px-2">
 				<hyr-form-input [form]="formGroup" [input]="jobType"></hyr-form-input>
 			</div>
-			<div class="col-md-3">
+			<div class="w-100 px-2">
 				<hyr-form-input [form]="formGroup" [input]="jobStatus"></hyr-form-input>
 			</div>
-			<div class="d-flex justify-content-between col-md-3">
-				<div class="col-md-6">
+			<div class="d-md-flex justify-content-md-between w-100">
+				<div class="w-100 px-2">
 					{{ postedTo.value }}
 					<hyr-form-input
 						[form]="formGroup"
@@ -21,11 +21,11 @@
 						(dateUpdated)="dateUpdated($event)"
 					></hyr-form-input>
 				</div>
-				<div class="col-md-6 mt-2">
+				<div class="w-100 mt-md-2 px-2">
 					<hyr-form-input [form]="formGroup" [input]="postedTo"></hyr-form-input>
 				</div>
 			</div>
-			<div class="col-md-3">
+			<div class="w-100 px-2">
 				<hyr-form-input
 					[form]="formGroup"
 					[input]="byUser"
@@ -34,11 +34,11 @@
 				></hyr-form-input>
 			</div>
 		</form>
-		<div class="d-flex justify-content-start mt-3">
-			<hyr-button label="others.search" classes="btn-primary px-3" (clicked)="onSubmit()"></hyr-button>
+		<div class="d-md-flex justify-content-md-start mt-3">
+			<hyr-button label="others.search" classes="btn-primary px-2" (clicked)="onSubmit()"></hyr-button>
 			<hyr-button
 				label="others.reset"
-				classes="btn-outline-primary px-3 mx-3"
+				classes="btn-outline-primary mx-md-2"
 				(clicked)="formGroup.reset(); onSubmit()"
 			></hyr-button>
 		</div>

@@ -1,11 +1,11 @@
 <div
-	class="d-flex justify-content-between bg-white w-100 primary-radius light-shadow mb-2 p-4"
+	class="d-flex justify-content-between bg-white w-100 primary-radius light-shadow mb-2 p-3"
 	*ngIf="suggestedJobItem"
 >
 	<div class="d-flex h-100">
 		<div
 			[routerLink]="'/job-seeker/jobs/details/' + jobPost._id"
-			class="d-flex align-items-center justify-content-center primary-radius primary-border p-2 cursor-pointer"
+			class="d-flex align-items-center justify-content-center primary-radius primary-border p-2 cursor-pointer company-avatar"
 		>
 			<hyr-logo [clickable]="false"></hyr-logo>
 		</div>

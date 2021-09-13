@@ -225,7 +225,7 @@ export class AgencyApplicationsListComponent implements OnInit {
 				single: true,
 			},
 		];
-		this.params = this.processFilterService.process(filterSchema);
+		this.params = this.processFilterService.processFilters(filterSchema);
 		this.loadApplicationList();
 	}
 
