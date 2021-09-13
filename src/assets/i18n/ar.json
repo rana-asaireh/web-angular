@@ -949,7 +949,7 @@
 		"skills_length_invalid": "يجب عليك اختيار 3 إلى 5 مهارات",
 		"empty_section": "غير متاح",
 		"suggested_jobs": "الوظائف المقترحة",
-		"job": "المسمى الوظيفي"
+		"job_title": "المسمى الوظيفي"
 	},
 	"others": {
 		"import": "استيراد",

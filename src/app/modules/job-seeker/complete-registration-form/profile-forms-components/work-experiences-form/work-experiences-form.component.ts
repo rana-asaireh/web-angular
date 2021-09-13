@@ -66,6 +66,8 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 		this.job = this.schemaGeneratorService.generateSchema(
 			'job',
 			this.completeRegistrationFormService.getFieldValidation('job', this.fields).exists || false,
+			'',
+			'job_title',
 		);
 		this.sector = this.schemaGeneratorService.generateSchema(
 			'sector',
