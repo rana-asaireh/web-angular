@@ -29,16 +29,16 @@
 		<hr />
 
 		<div class="row mx-n2">
-			<div class="col-md-4 border-right px-2">
+			<div class="col-xl-4 border-right px-2">
 				<hyr-job-post-details
 					[jobPost]="jobPost"
 					[userOrgStructures]="userOrgStructures"
 				></hyr-job-post-details>
 			</div>
-			<div class="col-md-4 border-right px-2" *ngIf="showApproversComponent">
+			<div class="col-xl-4 border-right px-2" *ngIf="showApproversComponent">
 				<hyr-job-post-approvers [approvers]="jobPost.basic_details.approvers"></hyr-job-post-approvers>
 			</div>
-			<div class="col-md-4 px-2">
+			<div class="col-xl-lg px-2">
 				<hyr-job-post-status [jobPost]="jobPost"></hyr-job-post-status>
 			</div>
 		</div>
