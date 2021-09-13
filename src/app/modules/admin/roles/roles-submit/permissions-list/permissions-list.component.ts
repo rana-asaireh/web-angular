@@ -25,7 +25,6 @@ export class PermissionsListComponent implements OnInit {
 		},
 	});
 	active = 0;
-	controls: any;
 	forms: any = {};
 	permissionsControls: any[] = [];
 	constructor(
@@ -38,83 +37,88 @@ export class PermissionsListComponent implements OnInit {
 		this.rolesService.getPermissions().subscribe((result: any) => {
 			result.map((category: any, catIndex: number) => {
 				this.addCategory(this.newCategory(category.key));
-				category.permissions.map((permission: any) => {
-					const groupName = (permission.name as string).substring(
-						0,
-						(permission.name as string).indexOf('_'),
-					);
-					if (
-						!this.groups(catIndex).controls.find((group: any) => {
-							return group?.controls?.key?.value === groupName;
-						})
-					) {
-						this.addGroup(catIndex, this.newGroup(groupName));
-					}
-					this.addPermissionInGroup(
-						catIndex,
-						groupName,
-						this.newPermission(
-							permission._id,
-							this.inputsGenerator.generateFormControl(
-								new Checkbox({
-									key: permission._id,
-									label: `settings.roles.${permission.name}`,
-									value: false,
-									config: {
-										hideTopLabel: true,
-										isCard: true,
-									},
-								}),
-							),
-						),
-					);
-				});
+				this.setupGroups(category, catIndex);
 			});
-			this.controls = result.map((item: any) => {
-				return item?.permissions?.map((perm: any) => {
-					this.permissionsControls[perm._id] = new Checkbox({
-						key: perm._id,
-						label: `settings.roles.${perm.name}`,
-						value: false,
-						config: {
-							hideTopLabel: true,
-							isCard: true,
-						},
-					});
-					return new Checkbox({
-						key: perm._id,
-						label: `settings.roles.${perm.name}`,
-						value: false,
-						config: {
-							hideTopLabel: true,
-							isCard: true,
-						},
-					});
-				});
-			});
+			this.setupPermissionsInputs(result);
+			this.setupCategoriesInputs(result);
+			this.patchPreSelectedPermissions();
+		});
+	}
 
-			this.categoriesList = result.map((item: any) => {
-				return new Checkbox({
-					key: item.key,
-					label: `settings.roles.${item.label}`,
+    // setup permission groups and permissions form controls
+	setupGroups(category: any, catIndex: number): void {
+		category?.permissions.map((permission: any) => {
+			const groupName = (permission.name as string).substring(0, (permission.name as string).indexOf('_'));
+			if (
+				!this.permissionGroups(catIndex).controls.find((group: any) => {
+					return group?.controls?.key?.value === groupName;
+				})
+			) {
+				this.addGroup(catIndex, this.newGroup(groupName));
+			}
+			this.addPermissionInGroup(
+				catIndex,
+				groupName,
+				this.newPermission(
+					permission._id,
+					this.inputsGenerator.generateFormControl(
+						new Checkbox({
+							key: permission._id,
+							label: `settings.roles.${permission.name}`,
+							value: false,
+							config: {
+								hideTopLabel: true,
+								isCard: true,
+							},
+						}),
+					),
+				),
+			);
+		});
+	}
+
+    // setup permissions inputs
+	setupPermissionsInputs(result: any): void {
+		result.forEach((item: any) => {
+			item?.permissions?.forEach((perm: any) => {
+				this.permissionsControls[perm._id] = new Checkbox({
+					key: perm._id,
+					label: `settings.roles.${perm.name}`,
 					value: false,
 					config: {
 						hideTopLabel: true,
 						isCard: true,
-						icon: 'vpn_key',
 					},
 				});
 			});
-			// TODO: refactor and move to a separate function "patch pre selected"
-			this.categories().controls.forEach((category: any) => {
-				category?.controls?.groups?.controls?.forEach((group: any) => {
-                    console.log(`"${group.get('key').value}": "${group.get('key').value}"`)
-					group?.controls?.permissions?.controls?.forEach((permission: AbstractControl) => {
-						if (this.permissionsList.indexOf(permission.get('permission')?.value) > -1) {
-							permission?.get('checked')?.patchValue(true);
-							category?.controls?.checked?.patchValue(true);
-						}
-					});
+		});
+	}
+
+    // setup categories checkboxes
+	setupCategoriesInputs(result: any): void {
+		this.categoriesList = result?.map((item: any) => {
+			return new Checkbox({
+				key: item.key,
+				label: `settings.roles.${item.label}`,
+				value: false,
+				config: {
+					hideTopLabel: true,
+					isCard: true,
+					icon: 'vpn_key',
+				},
+			});
+		});
+	}
+
+    // patch preselected permissions and categories
+	patchPreSelectedPermissions(): void {
+		this.categories().controls.forEach((category: any) => {
+			category?.controls?.groups?.controls?.forEach((group: any) => {
+				group?.controls?.permissions?.controls?.forEach((permission: AbstractControl) => {
+					if (this.permissionsList.indexOf(permission.get('permission')?.value) > -1) {
+						permission?.get('checked')?.patchValue(true);
+						category?.controls?.checked?.patchValue(true);
+					}
 				});
 			});
 		});
@@ -153,15 +157,15 @@ export class PermissionsListComponent implements OnInit {
 		});
 	}
 	addGroup(catIndex: number, group: FormGroup): void {
-		this.groups(catIndex).push(group);
+		this.permissionGroups(catIndex).push(group);
 	}
 
-	groups(catIndex: number): FormArray {
+	permissionGroups(catIndex: number): FormArray {
 		return this.categories().at(catIndex).get('groups') as FormArray;
 	}
 
 	groupPermissions(catIndex: number, groupKey: string): FormArray {
-		const group = (this.categories().at(catIndex).get('groups') as FormArray)?.controls?.find(
+		const group = this.permissionGroups(catIndex)?.controls?.find(
 			(control: AbstractControl) => control.value?.key === groupKey,
 		);
 		return group?.get('permissions') as FormArray;
@@ -176,18 +180,18 @@ export class PermissionsListComponent implements OnInit {
 	}
 
 	getGroupItem(catIndex: number, groupIndex: number, perIndex: number): FormGroup {
-		return ((this.categories().at(catIndex).get('groups') as FormArray)
-			?.at(groupIndex)
-			.get('permissions') as FormArray).at(perIndex) as FormGroup;
+		return (this.permissionGroups(catIndex)?.at(groupIndex).get('permissions') as FormArray).at(
+			perIndex,
+		) as FormGroup;
 	}
 
 	checkboxUpdated(formControl: AbstractControl): void {
-		const targetFC = formControl.get('checked');
+		const targetFormControl = formControl.get('checked');
 		const hasChecked = (formControl.get('groups') as FormArray)?.controls?.some((group: AbstractControl) => {
 			return (group?.get('permissions') as FormArray)?.controls?.some(
 				(permission: AbstractControl) => permission.get('checked')?.value,
 			);
 		});
-		targetFC?.patchValue(hasChecked);
+		targetFormControl?.patchValue(hasChecked);
 	}
 }

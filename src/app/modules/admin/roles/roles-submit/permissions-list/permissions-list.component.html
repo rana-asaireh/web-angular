@@ -27,9 +27,9 @@
 						<span class="fs-16 text-headings font-weight-bold">
 							{{ 'settings.roles.tabs_content' | translate }}
 						</span>
-						<div formArrayName="groups" *ngIf="groups" class="row mt-3">
+						<div formArrayName="groups" *ngIf="permissionGroups" class="row mt-3">
 							<div
-								*ngFor="let group of groups(catIndex).controls; index as groupIndex"
+								*ngFor="let group of permissionGroups(catIndex).controls; index as groupIndex"
 								class="col-12 col-md-4 px-3 pb-3"
 							>
 								<div class="card">
@@ -46,10 +46,10 @@
 											class="permission"
 										>
 											<hyr-form-input
-												[controlName]="'checked'"
+												controlName="checked"
 												class="text-capitalize text-headings font-weight-bold"
 												[input]="getPermissionGroupControl(permission.get('permission')?.value)"
-												[fGroupName]="'permission'"
+												fGroupName="permission"
 												[form]="getGroupItem(catIndex, groupIndex, perIndex)"
 												(checkboxUpdated)="checkboxUpdated(categories().controls[catIndex])"
 											>

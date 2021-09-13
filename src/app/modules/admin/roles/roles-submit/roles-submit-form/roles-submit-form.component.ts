@@ -67,7 +67,7 @@ export class RolesSubmitFormComponent implements OnInit {
 	}
 
 	onSubmit(): void {
-		const permissions: any[] = [];
+		const permissions: { _id: string }[] = [];
 		this.formGroup?.value?.categories?.forEach((category: any) => {
 			category?.groups?.forEach((group: any) => {
 				group?.permissions?.forEach((permission: any) => {
