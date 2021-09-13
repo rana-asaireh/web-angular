@@ -7,7 +7,6 @@
 				(!activeOffer.shared_with_approvers && !activeOffer.shared_with_candidate)) &&
 			isGenerateNewOfferShown
 		"
-		class="mb-3"
 	>
 		<hyr-offer-details-form
 			[applicationId]="applicationId"
@@ -17,7 +16,7 @@
 			(formSubmitted)="offerSubmitted($event)"
 		></hyr-offer-details-form>
 	</div>
-	<div *ngIf="activeOffer && isOffersListShown" class="mb-3">
+	<div *ngIf="activeOffer && isOffersListShown">
 		<hyr-candidate-offer-letters-list
 			(offerShared)="offerShared($event)"
 			(regenerateNewOfferClicked)="regenerateNewOfferClicked()"
@@ -25,7 +24,7 @@
 			[applicationId]="applicationId"
 		></hyr-candidate-offer-letters-list>
 	</div>
-	<div *ngIf="activeOffer && activeOffer.shared_with_approvers" class="mb-3">
+	<div *ngIf="activeOffer && activeOffer.shared_with_approvers">
 		<hyr-status-approvals-list [activeOffer]="activeOffer"></hyr-status-approvals-list>
 	</div>
 	<div *ngIf="activeOffer && activeOffer.shared_with_candidate">

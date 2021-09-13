@@ -56,7 +56,9 @@
 		"project": "Project",
 		"no_statistics_available": "No Statistics Available",
 		"top_keyword_searches_run": "Top Keyword Searches Run",
-		"dashboard": "Dashboard"
+		"dashboard": "Dashboard",
+        "show_more": "Show More",
+        "show_less": "Show Less"
 	},
 	"signup": {
 		"first_name": "First Name",
@@ -983,7 +985,9 @@
 		"view_all_jobs": "View All Jobs",
 		"redirect_to_all_jobs_message": "You'll be redirected to the all jobs page, if you leave before saving, your changes will be lost.",
 		"cv_is_required": "CV is required",
-		"job_title": "Job Title"
+		"job_title": "Job Title",
+        "driving_license.false": "No",
+        "driving_license.true": "Yes"
 	},
 	"others": {
 		"import": "Import",

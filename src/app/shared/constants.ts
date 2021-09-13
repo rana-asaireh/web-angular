@@ -474,3 +474,5 @@ export const BULK_JOB_POST_IMPORT_TYPE = {
 	REQUESTED: 'requested',
 	APPROVED: 'approved',
 };
+
+export const ANALYTICS_BARS_DEFAULT_LIMIT = 5;

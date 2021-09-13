@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap } from '@angular/router';
-import { getPaginationInitials, STAGE_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { getPaginationInitials, LANGUAGE, STAGE_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { Applicant, Applicants } from '@shared/models/applicant';
@@ -18,24 +18,14 @@ import { Filters } from '@shared/models/filterAccordionSection.model';
 import { ProcessFiltersService } from '../candidate-search/candidates-list/process-filters.service';
 import { Location } from '@angular/common';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+
 @Component({
 	selector: 'hyr-stages',
 	templateUrl: './stages.component.html',
 	styleUrls: ['./stages.component.scss'],
 })
 export class StagesComponent implements OnInit {
-	constructor(
-		private talentAcquisitionService: TalentAcquisitionService,
-		private route: ActivatedRoute,
-		private websiteSettingsService: WebsiteSettingsService,
-		private toastService: ToastService,
-		private translateService: TranslateService,
-		public modalService: NgbModal,
-		private processFilterService: ProcessFiltersService,
-		private permissionsService: PermissionsService,
-		private location: Location,
-	) {}
-
 	stagesList: Stage[] = [];
 	actions: string[] = [];
 	applicantsList!: Applicants;
@@ -65,18 +55,31 @@ export class StagesComponent implements OnInit {
 	searchQuery: { page?: number; job_post?: string; stage?: string } = {};
 	websiteSettings!: WebsiteSettings;
 
+	constructor(
+		private talentAcquisitionService: TalentAcquisitionService,
+		private route: ActivatedRoute,
+		private websiteSettingsService: WebsiteSettingsService,
+		private toastService: ToastService,
+		private translateService: TranslateService,
+		public modalService: NgbModal,
+		private processFilterService: ProcessFiltersService,
+		private permissionsService: PermissionsService,
+		private location: Location,
+		private currentUserService: CurrentUserService,
+	) {}
+
 	ngOnInit(): void {
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			this.jobId = params.get('jobId') as string;
-			this.getJobDetails(this.jobId);
+			this.getJobDetails(this.jobId, true);
 		});
 		this.getWebsiteSettings();
 	}
 
-	getJobDetails(jobId: string): void {
+	getJobDetails(jobId: string, isOnLoad = false): void {
 		this.talentAcquisitionService.getJobPostById(jobId).subscribe(data => {
 			this.jobDetails = data;
-			this.setupStagesList(data.stages_clone);
+			this.setupStagesList(data.stages_clone, isOnLoad);
 			this.loadJobRecruiters(data.basic_details.recruiters);
 		});
 	}
@@ -102,7 +105,7 @@ export class StagesComponent implements OnInit {
 		});
 	}
 
-	setupStagesList(stages: any): void {
+	setupStagesList(stages: any, isOnLoad = false): void {
 		let totalCount = 0;
 		// always add new static stage at the beginning applications
 		stages?.forEach((stage: any) => {
@@ -121,7 +124,8 @@ export class StagesComponent implements OnInit {
 			// this means this is the hiring manager of the job so show only the shared stage
 			this.goToSharedStage();
 		} else {
-			this.getApplicantsList(this.jobId);
+			const urlParams = this.processFilterService.processFilters([], isOnLoad);
+			this.getApplicantsList(this.jobId, undefined, undefined, urlParams);
 		}
 	}
 
@@ -173,7 +177,16 @@ export class StagesComponent implements OnInit {
 		this.getApplicantsList(this.jobId, this.activeStage._id);
 	}
 
-	getApplicantsList(jobId: string, stageId: string = '', page: number = 1, params = {}): void {
+	getApplicantsList(
+		jobId: string,
+		stageId: string = '',
+		page: number = 1,
+		params: { lang: string } = { lang: LANGUAGE.EN },
+	): void {
+		if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
+			params.lang = this.currentUserService.getCurrentLanguage();
+		}
+
 		this.searchQuery = {
 			page: page || 1,
 			job_post: jobId || '',
@@ -268,6 +281,10 @@ export class StagesComponent implements OnInit {
 	}
 
 	filter(formGroupValue: any): void {
+		if (formGroupValue.isOnLoad) {
+			return;
+		}
+		formGroupValue = formGroupValue.formValue;
 		const filterSchema = [
 			{
 				name: 'country',
@@ -334,7 +351,7 @@ export class StagesComponent implements OnInit {
 				name: 'years_of_experience_to',
 				control: formGroupValue.professionalInformation?.yearsOfExperience?.to,
 				single: true,
-				limit: formGroupValue.professionalInformation.yearsOfExperience?.toEqualsMax,
+				limit: formGroupValue.professionalInformation?.yearsOfExperience?.toEqualsMax,
 			},
 			{
 				name: 'salary_from',
@@ -345,7 +362,7 @@ export class StagesComponent implements OnInit {
 				name: 'salary_to',
 				control: formGroupValue.professionalInformation?.currentlyMonthlySalary?.to,
 				single: true,
-				limit: formGroupValue.professionalInformation.currentlyMonthlySalary?.toEqualsMax,
+				limit: formGroupValue.professionalInformation?.currentlyMonthlySalary?.toEqualsMax,
 			},
 			{
 				name: 'expected_salary_from',
@@ -356,7 +373,7 @@ export class StagesComponent implements OnInit {
 				name: 'expected_salary_to',
 				control: formGroupValue.professionalInformation?.expectedMonthlySalary?.to,
 				single: true,
-				limit: formGroupValue.professionalInformation.expectedMonthlySalary?.toEqualsMax,
+				limit: formGroupValue.professionalInformation?.expectedMonthlySalary?.toEqualsMax,
 			},
 			{
 				name: 'company_name',
@@ -430,7 +447,7 @@ export class StagesComponent implements OnInit {
 				single: true,
 			},
 		];
-		const params = this.processFilterService.process(filterSchema);
+		const params = this.processFilterService.processFilters(filterSchema);
 		this.getApplicantsList(this.jobId, this.activeStage._id, 1, params);
 	}
 
