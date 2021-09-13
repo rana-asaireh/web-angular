@@ -2,26 +2,27 @@
 	<div class="d-flex flex-column justify-content-center align-items-center">
 		<div>
 			<img *ngIf="profileImage" [src]="profileImage" class="profile-image rounded" alt="profile image" />
+
 			<div
 				*ngIf="!profileImage"
 				class="d-flex justify-content-center align-items-center primary-border primary-radius default-avatar py-3"
 			>
-				<span class="rounded-circle gray-text fs-55" [ngClass]="DEFAULT_USER_LOGO_CLASS"></span>
+				<span class="rounded-circle text-primary fs-55 opacity-2" [ngClass]="DEFAULT_USER_LOGO_CLASS"></span>
 			</div>
 		</div>
 		<hyr-rating class="w-100" [rate]="applicant.jobseeker.total_rating"></hyr-rating>
 	</div>
 	<div class="d-flex flex-column mx-2 text-capitalize">
-		<h6 class="fs-14 mb-0">{{ applicant.jobseeker | fullName }}</h6>
-		<span class="fs-13">
+		<h6 class="fs-16 mb-0">{{ applicant.jobseeker | fullName }}</h6>
+		<span class="fs-14">
 			{{ applicant.jobseeker.current_city_of_residence?.job_post
 			}}<span *ngIf="applicant.jobseeker.current_country_of_residence?.job_post">,</span>
 			{{ applicant.jobseeker.current_country_of_residence?.job_post }}
 		</span>
-		<span class="fs-13" *ngIf="applicant.uploaded_by">
+		<span class="fs-14" *ngIf="applicant.uploaded_by">
 			{{ 'talent_acquisition.upload_date' | translate }}: {{ applicant.uploaded_by.at | date: 'd MMM, y' }}
 		</span>
-		<span class="fs-13">
+		<span class="fs-14">
 			<span *ngIf="applicant.uploaded_by">
 				{{ 'talent_acquisition.uploaded_by' | translate }}:
 				<span class="text-primary">{{ applicant.uploaded_by.name }}</span>
@@ -30,7 +31,7 @@
 				- {{ 'talent_acquisition.incomplete_profile' | translate }}
 			</span>
 		</span>
-		<span class="fs-13 primary-radius text-primary text-capitalize">
+		<span class="fs-14 primary-radius text-primary text-capitalize">
 			{{ 'talent_acquisition.reference_id' | translate }}: {{ applicant.jobseeker?.job_seeker_sequential_id }}
 		</span>
 	</div>

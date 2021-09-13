@@ -1,23 +1,60 @@
+import { FormGroup } from '@angular/forms';
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { Injectable } from '@angular/core';
 import { AggregationBucket, Aggregations, Hit } from '@shared/models/elastic.model';
-import { Filters, FilterValueSchema } from '@shared/models/filterAccordionSection.model';
+import { FilterAccordionSection, Filters, FilterValueSchema } from '@shared/models/filterAccordionSection.model';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class ProcessFiltersService {
-	constructor() {}
+	constructor(private route: ActivatedRoute, private router: Router) {}
 
-	process(schema: FilterValueSchema[]): any {
-		const params = {};
-		schema.forEach((item: FilterValueSchema) => {
+	processFilters(schema: FilterValueSchema[], onLoad = false): any {
+		let queryParams = {};
+		schema?.forEach((item: FilterValueSchema) => {
 			const value = this.setupFilterValue(item.control, item.single, item.limit);
 			if (value) {
-				params[item.name] = value;
+				queryParams[item.name] = value;
 			}
 		});
-		return params;
+		if (onLoad) {
+			queryParams = {
+				...queryParams,
+				...this.route.snapshot.queryParams,
+			};
+		} else {
+			this.setupURLFilters(queryParams, schema);
+		}
+
+		return queryParams;
+	}
+
+	// assign filters values to the url above
+	setupURLFilters(queryParams = {}, schema: FilterValueSchema[]): void {
+		const params = {};
+		// detect url query parameter that not still existed in filter
+		Object.keys(this.route.snapshot.queryParams).forEach((key: string) => {
+			if (schema?.find((schemaItem: FilterValueSchema) => schemaItem?.name === key) && !queryParams[key]) {
+				params[key] = null;
+			}
+		});
+
+		// merge null paramters with existed ones in one object
+		queryParams = {
+			...params,
+			...queryParams,
+		};
+
+		// manipulate url query paramters
+		this.router.navigate([], {
+			relativeTo: this.route,
+			queryParams,
+			queryParamsHandling: 'merge',
+			skipLocationChange: false,
+			replaceUrl: true,
+		});
 	}
 
 	setupFilterValue(control: any, single = false, limit = false): any {
@@ -58,6 +95,7 @@ export class ProcessFiltersService {
 			totalPages: (data?.hits?.total?.value || 10) / 10,
 			totalDocs: data?.hits?.total?.value,
 		};
+
 		const filters: Filters = {};
 		if (data?.aggregations) {
 			// prepare filters aggregations
@@ -83,5 +121,49 @@ export class ProcessFiltersService {
 			// aggregation filters data
 			filters,
 		};
+	}
+
+	patchPreviousFilters(
+		formGroup: FormGroup,
+		filters: any,
+		filterSections: FilterAccordionSection[],
+		isOnLoad = false,
+	): void {
+		setTimeout(() => {
+			formGroup.patchValue(filters);
+			if (isOnLoad) {
+				// filter initial url paramters in case of all jobs
+				Object.keys(formGroup.controls).forEach((key: string) => {
+					const section = filterSections.find(
+						(filterSection: FilterAccordionSection) => filterSection.key === key,
+					);
+					if (section) {
+						if (this.route.snapshot.queryParams[section.key]) {
+							if (section.type === 'accordion' || section.type === 'subSection') {
+								formGroup.get(key)?.get(this.route.snapshot.queryParams[section.key])?.patchValue(true);
+							} else {
+								formGroup.get(key)?.patchValue(this.route.snapshot.queryParams[section.key]);
+							}
+						}
+
+						if (section.type === 'custom') {
+							this.patchPreviousFilters(
+								formGroup.get(key) as FormGroup,
+								filters,
+								filterSections?.find(
+									(filterSection: FilterAccordionSection) => filterSection.key === key,
+								)?.children as FilterAccordionSection[],
+								true,
+							);
+						}
+					}
+				});
+				formGroup.get('query')?.patchValue(this.route.snapshot.queryParams?.term || '');
+			}
+		}, 0);
+	}
+
+	resetUrlFilters(schema: FilterValueSchema[]): void {
+		this.setupURLFilters({}, schema);
 	}
 }

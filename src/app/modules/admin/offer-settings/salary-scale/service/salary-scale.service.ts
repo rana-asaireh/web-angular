@@ -33,12 +33,13 @@ export class SalaryScaleService {
 		levelId: string,
 		page: number,
 		filter: string = FilterStatusOptions.ACTIVE,
+		name = '',
 	): Observable<SalaryScaleUnitsModel> {
 		return this.http
 			.get(
 				`${apiPaths.admin.offerSettings.salaryScaleUnitsByLevel.replace('{id}', levelId)}?page=${
 					page || 1
-				}&status=${filter}`,
+				}&status=${filter}&name=${name}`,
 			)
 			.pipe(
 				map((data: any) => {

@@ -11,6 +11,7 @@ export interface FilterOptions {
 	startWith?: string;
 	sortBy?: string;
 	limit?: number;
+	max_order?: string;
 }
 
 export interface Item {
@@ -23,6 +24,8 @@ export interface Item {
 	createdAt?: string;
 	updatedAt?: string;
 	order?: number;
+	icon: string;
+	imageLoadError?: boolean;
 }
 
 export interface List {
@@ -33,6 +36,7 @@ export interface List {
 	page: number;
 	pagingCounter: number;
 	prevPage?: any;
+	hasNextPage: boolean;
 	nextPage: number;
 }
 

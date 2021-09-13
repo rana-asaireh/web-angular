@@ -1,4 +1,5 @@
 import { FilterStatusOptions } from './dropdown-values.model';
+import { Translation } from '@shared/models/translations.model';
 
 export interface Benefit {
 	deleted?: boolean;
@@ -10,6 +11,7 @@ export interface Benefit {
 	icon?: string;
 	imageLoadError?: boolean;
 	iconUrl?: string;
+	translations?: Translation;
 }
 export interface BenefitsList {
 	docs: Benefit[];

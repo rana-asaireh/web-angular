@@ -1,4 +1,4 @@
-<section class="bg-white p-4 border-top">
+<section class="bg-white p-3">
 	<div class="position-relative mb-3">
 		<hyr-arrow-stepper subTitle="settings.org_structure.level" [steps]="levels.value"></hyr-arrow-stepper>
 	</div>
@@ -15,6 +15,7 @@
 					(decrement)="removeLastLevel()"
 					(increment)="addLevel()"
 					[form]="formGroup"
+					classes="bg-white"
 				></hyr-form-input>
 			</div>
 
@@ -36,7 +37,7 @@
 			<div class="d-flex col-12">
 				<hyr-button
 					[label]="action === 'create' ? 'settings.org_structure.create' : 'settings.org_structure.update'"
-					classes="btn-primary mt-5 px-3"
+					classes="btn-primary px-3 mt-3"
 					[loading]="isLoading"
 				>
 				</hyr-button>

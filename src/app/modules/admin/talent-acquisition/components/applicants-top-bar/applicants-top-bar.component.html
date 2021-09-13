@@ -1,15 +1,15 @@
-<div class="d-flex flex-wrap justify-content-between">
-	<div class="d-flex">
+<div class="d-md-flex flex-wrap justify-content-md-between">
+	<div class="d-md-flex mx-n1">
 		<hyr-button
 			icon="perm_identity"
-			classes="btn-sm fs-12"
+			classes="btn-sm fs-12 bg-white mx-1"
 			label="talent_acquisition.suggested_Candidates"
 			[routerLink]="['/admin/talent-acquisition/suggested-candidates/' + jobId]"
 		></hyr-button>
 		<!--TODO:: this should be refactored to depend on actions-->
 		<hyr-button
 			icon="app_registration"
-			classes="btn-sm fs-12 border-left"
+			classes="btn-sm fs-12 bg-white mx-1"
 			label="talent_acquisition.bulk_feedback"
 			(clicked)="showModal(bulkFeedbackModal, 'md')"
 			*ngIf="
@@ -21,12 +21,12 @@
 		></hyr-button>
 		<hyr-button
 			fontIcon="icomoon-export-to-excel"
-			classes="btn-sm fs-12 border-left"
+			classes="btn-sm fs-12 bg-white mx-1"
 			label="talent_acquisition.export_to_excel"
 		></hyr-button>
 		<hyr-button
 			icon="upload_file"
-			classes="btn-sm fs-12 border-left"
+			classes="btn-sm fs-12 bg-white mx-1"
 			label="talent_acquisition.upload_cv"
 			(clicked)="showModal(uploadCvModal, 'xl')"
 		></hyr-button>
