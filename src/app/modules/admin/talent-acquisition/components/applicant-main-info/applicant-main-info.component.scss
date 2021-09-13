@@ -1,3 +1,10 @@
-img {
-	max-width: 100px;
+.applicant-profile-container {
+	width: 100px;
+	height: 100px;
+	overflow: hidden;
+	img {
+		width: 100px;
+		height: 100px;
+		object-fit: cover;
+	}
 }

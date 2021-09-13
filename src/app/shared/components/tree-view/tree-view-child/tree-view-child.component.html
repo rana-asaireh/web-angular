@@ -13,35 +13,35 @@
 		<div class="d-flex">
 			<hyr-button
 				[icon]="listItem.children?.length ? 'remove' : 'add'"
-				classes="btn-sm btn-light"
+				classes="btn btn-outline-primary"
 				(click)="toggleItem($event, listItem)"
 				[ngClass]="listItem.number_of_children ? 'visible' : 'invisible'"
 			></hyr-button>
-			<div class="d-flex flex-column item-container light-shadow p-3 primary-radius primary-border mx-4">
-				<div class="d-flex justify-content-between w-100 mb-3">
+			<div class="d-md-flex flex-md-column item-container p-3 mx-2 primary-radius">
+				<div class="d-md-flex justify-content-md-between w-100 mb-3">
 					<label class="fs-14 font-weight-bold text-primary">
 						{{ listItem.name }}
 					</label>
 					<div class="d-flex">
 						<hyr-button
 							icon="delete"
-							classes="btn-sm bg-white text-black-50 primary-border mx-2"
+							classes="btn bg-white  primary-border mx-2 text-danger"
 							(click)="deleteBtnClicked.emit(listItem)"
 						></hyr-button>
 						<hyr-button
 							icon="edit"
-							classes="btn-sm bg-white text-black-50 primary-border"
+							classes="btn bg-white primary-border text-primary"
 							(click)="editBtnClicked.emit(listItem)"
 						></hyr-button>
 					</div>
 				</div>
-				<label class="fs-14">
-					<span class="text-capitalize font-weight-bold">{{
+				<label class="d-flex justify-content-between fs-14 mb-2">
+					<span class="text-capitalize text-headings">{{
 						'settings.org_structure.hiring_managers' | translate
 					}}</span>
 					<ng-container *ngIf="listItem.hiring_managers.length">
 						<span
-							class="d-inline-block fs-12 badge-pill bg-white py-1 ml-1 mb-2 primary-border text-black-50"
+							class="d-inline-block fs-12 badge-pill bg-white py-1 px-2 ml-1 primary-border"
 							*ngFor="let employee of listItem.hiring_managers"
 						>
 							{{ employee.full_name }}
@@ -51,13 +51,13 @@
 						{{ 'settings.org_structure.no_hiring_managers' | translate }}
 					</span>
 				</label>
-				<label class="fs-14 mt-2">
-					<span class="text-capitalize font-weight-bold">
+				<label class="d-flex justify-content-between fs-14 m-0">
+					<span class="text-capitalize text-headings">
 						{{ 'settings.org_structure.approvers' | translate }}
 					</span>
 					<ng-container *ngIf="listItem.approvers.length">
 						<span
-							class="d-inline-block fs-12 badge-pill bg-white py-1 ml-1 mb-2 primary-border text-black-50"
+							class="d-inline-block fs-12 badge-pill bg-white py-1 px-2 ml-1 mb-2 primary-border"
 							*ngFor="let employee of listItem.approvers"
 						>
 							{{ employee.full_name }}

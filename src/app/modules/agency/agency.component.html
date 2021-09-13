@@ -1,7 +1,7 @@
 <div class="h-100" *ngIf="agency">
 	<div class="light-shadow">
-		<div class="page-head fs-16 p-3">
-			<div class="d-flex justify-content-center align-items-center font-weight-bold">
+		<div class="d-flex justify-content-between fs-16 p-3">
+			<div class="d-flex justify-content-center align-items-center font-weight-bold text-headings">
 				{{ agency.name }}
 				<span class="material-icons text-success mx-1"> verified </span>
 			</div>
@@ -10,46 +10,50 @@
 					[icon]="agency.deleted ? 'restore' : 'delete'"
 					type="button"
 					*ngIf="canDelete"
-					classes="primary-border px-1 fs-16 btn-sm mx-2"
+					classes="primary-border px-1 fs-16 btn-sm mx-2 text-danger"
 					(clicked)="deleteAgency()"
 				></hyr-button>
 				<hyr-button
 					icon="edit"
 					type="button"
 					*ngIf="canUpdate"
-					classes="primary-border px-1 fs-16 btn-sm"
+					classes="primary-border px-1 fs-16 btn-sm text-primary"
 					(clicked)="showEditAgencyModal()"
 				></hyr-button>
 			</div>
 		</div>
-		<div class="bg-white d-flex justify-content-between align-items-center p-3 fs-16">
-			<div class="d-flex justify-content-center align-items-center">
+		<div class="bg-white d-sm-flex justify-content-sm-between align-items-center p-3 fs-16">
+			<div class="d-flex justify-content-md-center align-items-center mb-2 mb-md-0">
 				<div class="bg-body fixed-square mr-3 d-flex justify-content-center align-items-center">
 					<span class="material-icons opacity-3"> view_module </span>
 				</div>
 				<div>
-					<div>{{ agency.city.job_post }}, {{ agency.country.job_post }}</div>
-					<div>
+					<div class="text-headings fs-16">{{ agency.city.job_post }}, {{ agency.country.job_post }}</div>
+					<div class="text-headings fs-16">
 						{{ agency.email }}
 					</div>
-					<div>
+					<div class="text-headings fs-16">
 						{{ agency.phone_number }}
 					</div>
 				</div>
 			</div>
 
-			<div class="d-flex">
-				<div class="fixed-rectangle bg-body mr-2 d-flex flex-column justify-content-center align-items-center">
-					<div class="font-weight-bold fs-17" *ngIf="agencyStatistics">
+			<div class="d-md-flex">
+				<div
+					class="fixed-rectangle bg-body mr-md-2 mb-2 mb-md-0 px-3 d-flex flex-column justify-content-center align-items-center w-100 w-sm-auto"
+				>
+					<div class="font-weight-bold fs-16 text-headings" *ngIf="agencyStatistics">
 						{{ agencyStatistics.jobs_assigned }}
 					</div>
-					<div class="opacity-4 fs-16">{{ 'agency.no_of_jobs_assigned' | translate }}</div>
+					<div class="opacity-4 fs-14">{{ 'agency.no_of_jobs_assigned' | translate }}</div>
 				</div>
-				<div class="fixed-rectangle bg-body mr-2 d-flex flex-column justify-content-center align-items-center">
-					<div class="font-weight-bold fs-17" *ngIf="agencyStatistics">
+				<div
+					class="fixed-rectangle bg-body px-3 d-flex flex-column justify-content-center align-items-center w-100 w-sm-auto"
+				>
+					<div class="font-weight-bold fs-16 text-headings" *ngIf="agencyStatistics">
 						{{ agencyStatistics.profiles_uploaded }}
 					</div>
-					<div class="opacity-4 fs-16">{{ 'agency.no_of_profiles_uploaded' | translate }}</div>
+					<div class="opacity-4 fs-14">{{ 'agency.no_of_profiles_uploaded' | translate }}</div>
 				</div>
 			</div>
 		</div>

@@ -1,4 +1,4 @@
-<div class="page-head">
+<div class="page-head mb-1">
 	<h2 class="fs-20 text-capitalize m-0">
 		{{ 'talent_acquisition.folders' | translate }}
 	</h2>
@@ -11,36 +11,34 @@
 	>
 	</hyr-button>
 </div>
-<div *ngIf="folderList" class="bg-white h-100">
-	<div
-		class="py-2 px-3 d-flex justify-content-between align-items-center border-top"
-		[class.bg-body]="selectedFolderId === folder._id"
-		*ngFor="let folder of folderList.docs"
-	>
-		<div class="d-flex align-items-center p-1 mt-3">
-			<div>
-				<div class="folder-head rounded-top"></div>
-				<div class="folder rounded-right rounded-bottom"></div>
+<div *ngIf="folderList" class="row mx-n1">
+	<div class="p-1 col-md-6" [class.bg-body]="selectedFolderId === folder._id" *ngFor="let folder of folderList.docs">
+		<div class="d-flex justify-content-between align-items-center p-3 bg-white">
+			<div class="d-flex align-items-center p-1">
+				<div>
+					<div class="folder-head rounded-top"></div>
+					<div class="folder rounded-right rounded-bottom"></div>
+				</div>
+				<a class="mb-0 mt-2 mx-3" [routerLink]="'./' + folder._id">
+					{{ folder.name }}
+				</a>
 			</div>
-			<a class="mb-0 mt-2 mx-2 font-weight-bold" [routerLink]="'./' + folder._id">
-				{{ folder.name }}
-			</a>
-		</div>
-		<div class="mx-3">
-			<hyr-button
-				type="button"
-				classes="p-1 m-1 text-body border-body"
-				icon="delete"
-				(clicked)="deleteFolder(folder)"
-				*ngIf="canUpdate"
-			></hyr-button>
-			<hyr-button
-				type="button"
-				classes="p-1 m-1 text-body border-body"
-				icon="edit"
-				(clicked)="renameFolder(folder)"
-				*ngIf="canDelete"
-			></hyr-button>
+			<div class="d-flex">
+				<hyr-button
+					type="button"
+					classes="p-1 m-1 border-body text-danger"
+					icon="delete"
+					(clicked)="deleteFolder(folder)"
+					*ngIf="canUpdate"
+				></hyr-button>
+				<hyr-button
+					type="button"
+					classes="p-1 m-1 text-body border-body text-primary"
+					icon="edit"
+					(clicked)="renameFolder(folder)"
+					*ngIf="canDelete"
+				></hyr-button>
+			</div>
 		</div>
 	</div>
 	<hyr-pagination
@@ -54,25 +52,24 @@
 	></hyr-pagination>
 </div>
 <ng-template #createNewFolderModal>
-	<div class="modal-header p-4">
-		<h6 class="modal-title w-100 fs-15 font-weight-bold gray-text-600 mb-3 text-center">
+	<div class="modal-header">
+		<h5 class="modal-title w-100 font-weight-bold gray-text-600 text-center">
 			{{ 'talent_acquisition.folder' | translate }}
-		</h6>
+		</h5>
 	</div>
 	<form [formGroup]="form" (ngSubmit)="onSubmitNewFolder()">
-		<div class="modal-body pt-0 px-4">
+		<div class="modal-body">
 			<hyr-form-input [input]="folderName" [form]="form"></hyr-form-input>
 		</div>
-		<div class="modal-footer d-flex justify-content-center mt-3">
+		<div class="modal-footer d-flex justify-content-center">
 			<hyr-button
 				label="talent_acquisition.cancel"
-				classes="btn-outline-primary btn-sm mx-1"
+				classes="btn-outline-primary"
 				(clicked)="closeCreateNewFolderPopup()"
 				type="button"
 			>
 			</hyr-button>
-			<hyr-button label="talent_acquisition.save" classes="btn-primary btn-sm mx-1" [disabled]="!form.valid">
-			</hyr-button>
+			<hyr-button label="talent_acquisition.save" classes="btn-primary" [disabled]="!form.valid"> </hyr-button>
 		</div>
 	</form>
 </ng-template>

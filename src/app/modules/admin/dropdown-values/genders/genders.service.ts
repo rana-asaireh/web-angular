@@ -2,7 +2,6 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
-import { FilterOptions, GendersList } from '@shared/models/genders.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -10,13 +9,6 @@ import { FilterOptions, GendersList } from '@shared/models/genders.model';
 export class GendersService {
 	constructor(private http: HttpClient) {}
 
-	getGendersList(options: FilterOptions, type: string): Observable<GendersList> {
-		return this.http.get<GendersList>(
-			`${apiPaths.admin.dropdownValues.genders.list.replace('{type}', type)}&page=${options?.page || '1'}${
-				options.name ? '&name=' + encodeURIComponent(options.name) : ''
-			}${options.status ? '&status=' + encodeURIComponent(options.status) : ''}`,
-		);
-	}
 	getSectorData(id: string): Observable<any> {
 		return this.http.get(`${apiPaths.admin.dropdownValues.genders.find}/${id}`);
 	}

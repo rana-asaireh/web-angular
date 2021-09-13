@@ -1,5 +1,6 @@
+import { TranslateService } from '@ngx-translate/core';
 import { ProcessFiltersService } from 'src/app/modules/admin/talent-acquisition/candidate-search/candidates-list/process-filters.service';
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { getPaginationInitials } from '@shared/constants';
 import { AgencySharedJobsGetModel } from '@shared/models/agency-shared-jobs.model';
 import { FilterAccordionSection } from '@shared/models/filterAccordionSection.model';
@@ -26,10 +27,13 @@ export class SharedJobsListComponent implements OnInit {
 		private agencyService: AgencyService,
 		private filterService: FiltersSchemaService,
 		private processFilterService: ProcessFiltersService,
+		private translateService: TranslateService,
+		private ref: ChangeDetectorRef,
 	) {}
 
 	ngOnInit(): void {
-		this.loadSharedJobs();
+		this.loadFilterSchema();
+		this.filterChanged(undefined, true);
 	}
 
 	downloadBulkCvTemplate(): void {
@@ -41,20 +45,48 @@ export class SharedJobsListComponent implements OnInit {
 		});
 	}
 
-	fillFilterSections(filters: any): void {
+	loadFilterSchema(): void {
+		this.ref.detectChanges();
+		this.filterSections = [
+			{
+				type: 'custom',
+				key: 'professionalInformation',
+				title: this.translateService.instant('agency.professional_information'),
+				children: [
+					{
+						type: 'subSection',
+						key: 'sector',
+						title: this.translateService.instant('talent_acquisition.sector'),
+						children: [],
+					},
+					{
+						type: 'subSection',
+						key: 'functional_area',
+						title: this.translateService.instant('agency.functional_area'),
+						children: [],
+					},
+					{
+						type: 'subSection',
+						key: 'job_type',
+						title: this.translateService.instant('agency.job_type'),
+						children: [],
+					},
+				],
+			},
+		];
+	}
+
+	fillFilterSections(filters: any, isOnLoad = false): void {
 		if (filters) {
 			// make a copy of the previous selected filters
 			const preFilters = { ...this.formGroup.value };
-			this.filterSections = this.filterService.getFilterFacets(this.filters, this.filterSections);
-			// give some time for left-side-filter to re-render
-			setTimeout(() => {
-				this.formGroup.patchValue(preFilters);
-			}, 0);
+			this.filterSections = this.filterService.getFilterFacets(filters, this.filterSections);
+			this.processFilterService.patchPreviousFilters(this.formGroup, preFilters, this.filterSections, isOnLoad);
 		}
 	}
 
-	filterChanged(data: { section: FilterAccordionSection; formGroupValue: any }): void {
-		const formGroupValue = data.formGroupValue || data;
+	filterChanged(data?: { section: FilterAccordionSection; formGroupValue: any }, isOnLoad = false): void {
+		const formGroupValue = data?.formGroupValue || data;
 
 		const filterSchema = [
 			{
@@ -75,11 +107,11 @@ export class SharedJobsListComponent implements OnInit {
 				single: true,
 			},
 		];
-		this.params = this.processFilterService.process(filterSchema);
-		this.loadSharedJobs();
+		this.params = this.processFilterService.processFilters(filterSchema, isOnLoad);
+		this.loadSharedJobs(1, false, isOnLoad);
 	}
 
-	loadSharedJobs(page: number = 1, reset = false): void {
+	loadSharedJobs(page: number = 1, reset = false, isOnLoad = false): void {
 		if (reset) {
 			this.params = [];
 		}
@@ -92,7 +124,7 @@ export class SharedJobsListComponent implements OnInit {
 				collectionSize: data?.hits?.total?.value,
 				pageSize: data?.hits?.hits?.length,
 			});
-			this.fillFilterSections(filters);
+			this.fillFilterSections(filters, isOnLoad);
 			this.noResultsFound = !data?.hits?.hits?.length;
 		});
 	}

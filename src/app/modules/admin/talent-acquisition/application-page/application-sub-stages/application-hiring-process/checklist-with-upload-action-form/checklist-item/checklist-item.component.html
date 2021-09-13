@@ -1,55 +1,57 @@
-<div class="d-flex align-items-center fs-14">
-	<label class="mr-4 mb-0 min-width-100" *ngIf="item.document">
-		{{ item.name }}
-	</label>
-	<form *ngIf="formGroup" [formGroup]="formGroup" class="d-flex">
-		<div class="d-flex" *ngIf="isFileUploaded() && !item.input_definition?.type">
-			<ng-container>
+<div>
+	<div class="d-md-flex align-items-md-center justify-content-md-between">
+		<label class="mr-4 mb-0 min-width-100" *ngIf="item.document">
+			{{ item.name }}
+		</label>
+		<form *ngIf="formGroup" [formGroup]="formGroup" class="d-flex">
+			<div class="d-flex" *ngIf="isFileUploaded() && !item.input_definition?.type">
+				<ng-container>
+					<hyr-button
+						label="talent_acquisition.view"
+						classes="mx-1 btn-outline-primary"
+						(clicked)="viewFile()"
+					></hyr-button>
+					<!-- rejected action allows lower role to re upload doc -->
+					<hyr-button
+						label="talent_acquisition.approve"
+						classes="mx-1 btn-outline-success"
+						(clicked)="checklistItemApproval(true)"
+						*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
+					></hyr-button>
+					<hyr-button
+						label="talent_acquisition.reject"
+						classes="mx-1 btn-outline-danger"
+						(clicked)="showChecklistItemRejectionModal()"
+						*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
+					></hyr-button>
+				</ng-container>
+			</div>
+			<hyr-form-input
+				*ngIf="(!item.document || enabledChecklistItem) && !item.input_definition?.type"
+				[form]="formGroup"
+				[input]="inputField"
+				class="d-flex"
+				(checkboxUpdated)="checkboxUpdated($event)"
+				(fileUpdated)="checkboxUpdated($event)"
+			></hyr-form-input>
+			<div *ngIf="item.input_definition?.type" class="d-flex align-items-end">
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="item.input_definition"
+					[disabled]="!enabledChecklistItem"
+				></hyr-dynamic-input-painter>
 				<hyr-button
-					label="talent_acquisition.view"
 					classes="mx-1 btn-outline-primary"
-					(clicked)="viewFile()"
+					(clicked)="saveItem()"
+					*ngIf="enabledChecklistItem"
+					label="talent_acquisition.save"
 				></hyr-button>
-				<!-- rejected action allows lower role to re upload doc -->
-				<hyr-button
-					label="talent_acquisition.approve"
-					classes="mx-1 btn-outline-success"
-					(clicked)="checklistItemApproval(true)"
-					*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
-				></hyr-button>
-				<hyr-button
-					label="talent_acquisition.reject"
-					classes="mx-1 btn-outline-danger"
-					(clicked)="showChecklistItemRejectionModal()"
-					*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
-				></hyr-button>
-			</ng-container>
-		</div>
-		<hyr-form-input
-			*ngIf="(!item.document || enabledChecklistItem) && !item.input_definition?.type"
-			[form]="formGroup"
-			[input]="inputField"
-			class="d-flex"
-			(checkboxUpdated)="checkboxUpdated($event)"
-			(fileUpdated)="checkboxUpdated($event)"
-		></hyr-form-input>
-		<div *ngIf="item.input_definition?.type" class="d-flex align-items-end">
-			<hyr-dynamic-input-painter
-				[formGroup]="formGroup"
-				[inputData]="item.input_definition"
-				[disabled]="!enabledChecklistItem"
-			></hyr-dynamic-input-painter>
-			<hyr-button
-				classes="mx-1 btn-outline-primary"
-				(clicked)="saveItem()"
-				*ngIf="enabledChecklistItem"
-				label="talent_acquisition.save"
-			></hyr-button>
-		</div>
-	</form>
+			</div>
+		</form>
+	</div>
 	<!-- STATUS -->
 	<label
-		class="font-weight-bold text-warning mb-0 px-2 align-self-end"
+		class="font-weight-bold text-warning mb-0 align-self-end"
 		*ngIf="(item.document && !isFileUploaded()) || !lastAction"
 	>
 		{{ 'talent_acquisition.pending' | translate }}

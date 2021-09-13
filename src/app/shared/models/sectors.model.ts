@@ -1,4 +1,5 @@
 import { FilterStatusOptions } from './dropdown-values.model';
+import { Translation } from '@shared/models/translations.model';
 
 export interface Sector {
 	deleted?: boolean;
@@ -11,6 +12,7 @@ export interface Sector {
 	__v?: number;
 	createdAt?: Date;
 	updatedAt?: Date;
+	translations?: Translation;
 }
 
 export interface SectorsList {

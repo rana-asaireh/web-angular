@@ -1,11 +1,11 @@
 <div class="d-flex">
 	<ng-container *ngFor="let item of actions">
-		<div class="mr-1">
+		<div class="">
 			<hyr-button
 				*ngIf="item.isAllowed"
 				[icon]="item.icon"
 				[disabled]="!item.isAllowed"
-				classes="primary-border px-1 fs-16 btn-sm"
+				classes="px-1 mr-1 fs-16 btn-sm btn-outline-primary"
 				(clicked)="item.type !== 'custom' ? showModal(item) : item.action()"
 				[ngbTooltip]="item.title | translate"
 			></hyr-button>
