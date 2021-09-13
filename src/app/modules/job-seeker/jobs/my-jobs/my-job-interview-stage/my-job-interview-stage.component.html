@@ -31,14 +31,14 @@
 						{{ interview.details.online_meetings[0].passcode }}
 					</div>
 				</div>
-				<div
-					class="mb-1 d-flex"
-					*ngIf="interviewLocation && interview.details.type === interviewChannel.FACE_TO_FACE"
-				>
+				<div class="mb-1 d-flex" *ngIf="interview.details.type === interviewChannel.FACE_TO_FACE">
 					{{ 'talent_acquisition.interview_venue' | translate }}:
-					<span *ngIf="!interviewLocation.show_on_map" class="ml-1">{{ interviewLocation.address }}</span>
+					<span *ngIf="!interviewLocation" class="ml-1">{{ interview.details.address }}</span>
+					<span *ngIf="interviewLocation && !interviewLocation.show_on_map" class="ml-1">{{
+						interviewLocation.address
+					}}</span>
 					<a
-						*ngIf="interviewLocation.show_on_map"
+						*ngIf="interviewLocation && interviewLocation.show_on_map"
 						class="text-primary text-decoration-underline-hover cursor-pointer mx-1"
 						(click)="openLocationOnMap(interviewLocation)"
 					>
