@@ -1,32 +1,32 @@
 <div class="d-flex">
 	<div class="d-flex flex-column justify-content-center align-items-center">
-		<img
+		<div
 			*ngIf="applicantAvatar && !applicantAvatar.includes('undefined')"
-			class="primary-radius"
-			[src]="applicantAvatar"
-			alt="applicant-photo"
-		/>
+			class="applicant-profile-container d-flex justify-content-center align-items-center primary-radius"
+		>
+			<img [src]="applicantAvatar" alt="applicant-photo" />
+		</div>
 		<div
 			*ngIf="!applicantAvatar || applicantAvatar.includes('undefined')"
 			class="d-flex justify-content-center align-items-center primary-border primary-radius default-avatar p-3"
 		>
-			<span class="rounded-circle gray-text fs-55" [ngClass]="DEFAULT_USER_LOGO_CLASS"></span>
+			<span class="rounded-circle text-primary fs-55 opacity-2" [ngClass]="DEFAULT_USER_LOGO_CLASS"></span>
 		</div>
 		<hyr-rating class="w-100" [rate]="jobSeekerData.total_rating"></hyr-rating>
 	</div>
 	<div class="d-flex flex-column mx-2 text-capitalize">
-		<h6 class="fs-14 mb-0">{{ jobSeekerData | fullName }}</h6>
-		<span class="fs-13">{{ currentCompany.job }}</span>
-		<span class="fs-13">{{ currentCompany.company }}</span>
-		<span class="fs-13">
+		<h6 class="fs-16 text-headings mb-0">{{ jobSeekerData | fullName }}</h6>
+		<span class="fs-14 text-body">{{ currentCompany.job }}</span>
+		<span class="fs-14 text-body">{{ currentCompany.company }}</span>
+		<span class="fs-14 text-body">
 			<span>{{ jobSeekerData.current_city_of_residence?.job_post }}</span>
 			<span *ngIf="jobSeekerData.current_country_of_residence?.job_post">,</span>
 			{{ jobSeekerData.current_country_of_residence?.job_post }}
 		</span>
-		<span class="fs-13"
+		<span class="fs-14 text-body"
 			>{{ 'talent_acquisition.application_date' | translate }}: {{ applicationDate | date: 'd MMM, y' }}</span
 		>
-		<span class="fs-13">
+		<span class="fs-14 text-body">
 			<span class="text-primary d-none">
 				{{ 'talent_acquisition.uploaded_by' | translate }}:
 				<!--TODO:: agency will be here when ready-->
@@ -37,7 +37,7 @@
 			</span>
 		</span>
 		<span
-			class="flex-auto-basis px-2 mt-2 col-md-8 primary-border primary-border-color fs-13 primary-radius text-primary text-capitalize"
+			class="flex-auto-basis px-2 mt-2 col-md-8 primary-border primary-border-color fs-13 primary-radius text-primary text-capitalize text-center"
 		>
 			{{ 'talent_acquisition.reference_id' | translate }}: {{ jobSeekerData?.job_seeker_sequential_id }}
 		</span>

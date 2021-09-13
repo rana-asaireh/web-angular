@@ -56,7 +56,9 @@
 		"project": "مشروع",
 		"no_statistics_available": "لا توجد إحصائيات متاحة",
 		"top_keyword_searches_run": "يتم تشغيل أهم عمليات البحث عن الكلمات الرئيسية",
-		"dashboard": "لوحة القيادة"
+		"dashboard": "لوحة القيادة",
+        "show_more": "عرض المزيد",
+        "show_less": "عرض أقل"
 	},
 	"signup": {
 		"first_name": "الاسم الاول",
@@ -339,7 +341,7 @@
 			"jobTemplates_list": "نماذج الوظائف - قائمة",
 			"jobTemplates_create_update_delete": "نماذج الوظائف - إنشاء - تحديث - حذف",
 			"folders_update": "المجلدات - تحديث",
-			"emailTemplates_update": "قوالب البريد الإلكتروني - تحديث", 
+			"emailTemplates_update": "قوالب البريد الإلكتروني - تحديث",
 			"salaryRange_list": "نطاق المرتبات - قائمة",
 			"salaryRange_create": "نطاق المرتبات - إنشاء",
 			"salaryRange_update": "نطاق المرتبات - تحديث",
@@ -936,7 +938,9 @@
 		"you_have_no_scheduled_interviews_yet": "ليس لديك مقابلات مجدولة حتى الآن",
 		"skills_length_invalid": "يجب عليك اختيار 3 إلى 5 مهارات",
 		"empty_section": "غير متاح",
-		"suggested_jobs": "الوظائف المقترحةs"
+		"suggested_jobs": "الوظائف المقترحةs",
+        "driving_license.false": "لا",
+        "driving_license.true": "نعم"
 	},
 	"others": {
 		"import": "استيراد",

@@ -1,4 +1,4 @@
-<div class="d-flex flex-column modal-header p-4">
+<div class="d-flex flex-column modal-header">
 	<h6 class="modal-title w-100 fs-20 font-weight-bold gray-text-600 mb-3 text-center">
 		{{ 'talent_acquisition.bulk_feedback' | translate }}
 	</h6>
@@ -6,7 +6,7 @@
 		'talent_acquisition.candidate_with_matching_percentage' | translate
 	}}</label>
 </div>
-<div class="modal-body mt-3 px-4">
+<div class="modal-body">
 	<form class="row" [formGroup]="formGroup">
 		<div class="col-12">
 			<hyr-slider-range
