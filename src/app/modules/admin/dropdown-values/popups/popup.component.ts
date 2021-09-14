@@ -21,7 +21,7 @@ export class CreatePopupComponent implements OnInit {
 	@Input() inputs: {
 		inputName: string;
 		inputValue: string;
-        fields?: any;
+		fields?: any;
 	}[] = [];
 
 	inputNames: string[] = [];
@@ -123,13 +123,13 @@ export class CreatePopupComponent implements OnInit {
 			}
 		});
 		this.form = this.inputsGeneratorService.generateFormGroup(inputsArray);
-        this.form.addControl('translations', this.inputsGeneratorService.generateFormGroup(this.translationInputs));
+		this.form.addControl('translations', this.inputsGeneratorService.generateFormGroup(this.translationInputs));
 		this.fileUploadDone = this.inputNames.indexOf('icon') <= -1;
 	}
 
-    get translationsFormGroup(): FormGroup {
-        return this.form.get('translations') as FormGroup;
-    }
+	get translationsFormGroup(): FormGroup {
+		return this.form.get('translations') as FormGroup;
+	}
 	onSubmit(): void {
 		this.closeModal();
 	}

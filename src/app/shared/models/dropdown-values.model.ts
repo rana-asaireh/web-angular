@@ -25,7 +25,7 @@ export interface Item {
 	order?: number;
 	icon: string;
 	imageLoadError?: boolean;
-    translations: any;
+	translations: any;
 }
 
 export interface List {
