@@ -105,7 +105,11 @@
 		"login": "تسجيل الدخول"
 	},
 	"settings": {
+		"questions_builder": {
+			"questions_builder": "صانع الأسئلة"
+		},
 		"admin": {
+			"users": "المستخدمون",
 			"users.create_label": "أنشئ مستخدمين",
 			"users.create_button": "اصنع الان",
 			"users.last_active_on": "آخر نشاط في",
@@ -137,6 +141,15 @@
 			"users.create.user_updated_success": "تم تحديث المستخدم بنجاحy"
 		},
 		"dropdown_values": {
+			"job_seeker": "الباحث عن عمل",
+			"job_post":"الوظيفة",
+			"locations": "الأماكن",
+			"universities": "الجامعات",
+			"languages": "اللغات",
+			"countries_cities": "الدول والمدن",
+			"dropdown_values": "القيم المنسدلة",
+			"benefits": "فوائد",
+			"skills":"مهارات",
 			"sector": "قطاع",
 			"sectors": "قطاعات",
 			"functional_area": "المجال الوظيفي",
@@ -394,6 +407,7 @@
 			"Interviewer": "المقابِل"
 		},
 		"evaluation_form": {
+			"evaluation_forms": "نماذج التقييم",
 			"select_category": "اختر الفئة",
 			"add_new": "اضف جديد",
 			"excellent": "ممتاز",
@@ -435,6 +449,7 @@
 			"ar": "ع"
 		},
 		"org_structure": {
+			"organization_settings": "إعدادات المؤسسة",
 			"select_type_of_org": "حدد نوع المنظمة",
 			"project_based_structure": "قائمة الهيكل التنظيمي",
 			"create_new_org_structure": "إنشاء هيكل تنظيمي جديد",
@@ -473,6 +488,10 @@
 			"at_least_one_level_required": "مطلوب مستوى واحد على الأقلd"
 		},
 		"offer_settings": {
+			"internal_benchmarking":"المقارنة المعيارية الداخلية",
+			"salary_scale_structure":"هيكل سلم الرواتب",
+			"salary_scale": "مقياس الراتب",
+			"offer_settings": "إعدادات العروض",
 			"salary_range": "نطاق الراتب",
 			"create_new_offer_letter": "إنشاء خطاب عرض جديد",
 			"update_offer_letter": "تحديث خطاب العرض",
@@ -711,6 +730,7 @@
 			"please_clarify_your_answer": "الرجاء توضيح اجابتك"
 		},
 		"dictionary": {
+			"dictionary": "القاموس",
 			"create_new": "خلق جديد إبداع جديد",
 			"export_excel_file": "تصدير ملف Excel",
 			"key": "مفتاح",
@@ -727,7 +747,23 @@
 			"delete_dictionary_confirmation_body": "هل أنت متأكد أنك تريد حذف إدخال القاموس هذا؟",
 			"sync_translations": "تزامن الترجمات",
 			"dictionary_synced_successfully": "تمت مزامنة القاموس بنجاح",
-			"Agency": "الوكالة"
+			"Agency": "الوكالة",
+			"Benefits": "الفوائد",
+			"Cities": "المدن",
+			"Countries": "الدول",
+			"Dashboard": "لوحة التحكم",
+			"Departments": "الاقسام",
+			"Educationallevels": "مستويات التعليم",
+			"Experiencelevels": "مستويات الخبرة",
+			"Functionalareas": "الوحدة الوظيفية",
+			"Genders": "الجنس",
+			"Jobtypes": "نوع العمل",
+			"Languages": "اللغة",
+			"Maritalstatuses": "الحالة الإجتماعية",
+			"Sectors": "الأقسام",
+			"Studymajors": "مجالات الدراسة",
+			"Universities": "الجامعات",
+			"Visastatuses": "حالة التأشيرة"
 		},
 		"job_templates": {
 			"job_templates": "قوالب الوظائف",
