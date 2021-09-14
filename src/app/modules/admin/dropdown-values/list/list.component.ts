@@ -47,7 +47,7 @@ export class ListComponent implements OnInit {
 	canCreate = false;
 	canUpdate = false;
 	canDelete = false;
-	langs: any[] = [];
+	languages: any[] = [];
 	constructor(
 		private listService: ListService,
 		private route: Router,
@@ -65,7 +65,7 @@ export class ListComponent implements OnInit {
 		this.loadItems();
 		this.initRoles();
 		this.dictionaryService.getAllLanguages().subscribe(result => {
-			this.langs = result;
+			this.languages = result;
 		});
 	}
 
@@ -109,7 +109,7 @@ export class ListComponent implements OnInit {
 	}
 
 	createNew(): void {
-		const translationFields = this.langs?.map((language: any) => {
+		const translationFields = this.languages?.map((language: any) => {
 			return {
 				inputName: language.abbreviation,
 				inputValue: '',
@@ -186,7 +186,7 @@ export class ListComponent implements OnInit {
 						},
 				  ]
 				: [];
-		const translationFields = this.langs?.map((language: any) => {
+		const translationFields = this.languages?.map((language: any) => {
 			return {
 				inputName: language.abbreviation,
 				inputValue: item.translations[language.abbreviation][this.type] || '',

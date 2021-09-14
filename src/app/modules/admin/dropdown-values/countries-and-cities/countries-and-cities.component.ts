@@ -16,6 +16,7 @@ import { CountriesAndCitiesService } from './countries-and-cities.service';
 import { UniversitiesService } from '../universities/universities.service';
 import { Observable } from 'rxjs';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { DictionaryService } from '../../dictionary/services/dictionary.service';
 
 @Component({
 	selector: 'hyr-countries-and-cities',
@@ -50,7 +51,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 	canCreateUniversity = false;
 	canUpdateUniversity = false;
 	canDeleteUniversity = false;
-
+    languages: any[] = [];
 	constructor(
 		private countriesAndCitiesService: CountriesAndCitiesService,
 		private route: Router,
@@ -59,6 +60,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 		private toastService: ToastService,
 		private universitiesService: UniversitiesService,
 		private currentUserService: CurrentUserService,
+        private dictionaryService: DictionaryService,
 	) {}
 
 	ngOnInit(): void {
@@ -67,6 +69,9 @@ export class CountriesAndCitiesComponent implements OnInit {
 			: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST;
 		this.loadCountries();
 		this.initRoles();
+        this.dictionaryService.getAllLanguages().subscribe(result => {
+			this.languages = result;
+		});
 	}
 
 	initRoles(): void {
@@ -210,11 +215,18 @@ export class CountriesAndCitiesComponent implements OnInit {
 	}
 
 	createNewCountry(): void {
+        const translationFields = this.languages?.map((language: any) => {
+			return {
+				inputName: language.abbreviation,
+				inputValue: '',
+			};
+		});
 		this.dropdownValuesPopupService
 			.openCreatePopup(this.translate.instant('settings.dropdown_values.add'), [
 				{
-					inputName: 'name',
+					inputName: 'translations',
 					inputValue: '',
+                    fields: translationFields,
 				},
 			])
 			.result.then(
@@ -244,11 +256,18 @@ export class CountriesAndCitiesComponent implements OnInit {
 			);
 	}
 	onEditCountry(item: any): void {
+        const translationFields = this.languages?.map((language: any) => {
+			return {
+				inputName: language.abbreviation,
+				inputValue: item.translations[language.abbreviation][this.type] || '',
+			};
+		});
 		this.dropdownValuesPopupService
 			.openCreatePopup(this.translate.instant('settings.dropdown_values.update'), [
 				{
-					inputName: 'name',
-					inputValue: item[this.type],
+					inputName: 'translations',
+					inputValue: '',
+                    fields: translationFields
 				},
 			])
 			.result.then(
@@ -321,13 +340,20 @@ export class CountriesAndCitiesComponent implements OnInit {
 			);
 	}
 	createNewCity(): void {
+        const translationFields = this.languages?.map((language: any) => {
+			return {
+				inputName: language.abbreviation,
+				inputValue: '',
+			};
+		});
 		if (this.selectedCountry) {
 			this.dropdownValuesPopupService
 				.openCreatePopup(this.translate.instant('settings.dropdown_values.add'), [
-					{
-						inputName: 'name',
-						inputValue: '',
-					},
+                    {
+                        inputName: 'translations',
+                        inputValue: '',
+                        fields: translationFields
+                    },
 				])
 				.result.then(
 					(result: any) => {
@@ -373,11 +399,18 @@ export class CountriesAndCitiesComponent implements OnInit {
 		}
 	}
 	onEditCity(item: any): void {
+        const translationFields = this.languages?.map((language: any) => {
+			return {
+				inputName: language.abbreviation,
+				inputValue: item.translations[language.abbreviation][this.type] || '',
+			};
+		});
 		this.dropdownValuesPopupService
 			.openCreatePopup(this.translate.instant('settings.dropdown_values.update'), [
 				{
-					inputName: 'name',
-					inputValue: item[this.type],
+					inputName: 'translations',
+					inputValue: '',
+                    fields: translationFields
 				},
 			])
 			.result.then(
