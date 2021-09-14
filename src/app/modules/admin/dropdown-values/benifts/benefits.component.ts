@@ -146,7 +146,14 @@ export class BenefitsComponent implements OnInit {
 			])
 			.result.then(
 				(result: any) => {
-					this.benefitsService.createBenefit(result.name, result.icon, this.type, 0).subscribe(
+                    result.name = result.translations?.EN || '';
+                    const translations = {};
+                    Object.keys(result.translations)?.forEach((key: string) => {
+                        translations[key] = {
+                            [this.type] : result.translations[key]
+                        }
+                    });
+					this.benefitsService.createBenefit(result.name, result.icon, this.type, 0, translations).subscribe(
 						() => {
 							this.toastService.show(
 								this.translate.instant('settings.dropdown_values.created_successfully'),
@@ -186,8 +193,15 @@ export class BenefitsComponent implements OnInit {
 			])
 			.result.then(
 				(result: any) => {
+                    result.name = result.translations?.EN || '';
+                    const translations = {};
+                    Object.keys(result.translations)?.forEach((key: string) => {
+                        translations[key] = {
+                            [this.type] : result.translations[key]
+                        }
+                    });
 					this.benefitsService
-						.updateBenefit(item._id, result.name, result.icon, this.type, item.order)
+						.updateBenefit(item._id, result.name, result.icon, this.type, item.order, translations)
 						.subscribe(
 							() => {
 								this.toastService.show(

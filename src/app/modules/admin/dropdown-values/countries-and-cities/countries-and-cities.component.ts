@@ -232,7 +232,14 @@ export class CountriesAndCitiesComponent implements OnInit {
 			.result.then(
 				(result: any) => {
 					this.loading = true;
-					this.countriesAndCitiesService.createCountry(result.name, this.type, 0).subscribe(
+                    const translations = {};
+                    Object.keys(result.translations)?.forEach((key: string) => {
+                        translations[key] = {
+                            [this.type] : result.translations[key]
+                        }
+					});
+                    result.name = result.translations?.EN || '';
+					this.countriesAndCitiesService.createCountry(result.name, this.type, 0, translations).subscribe(
 						() => {
 							this.toastService.show(
 								this.translate.instant('settings.dropdown_values.created_successfully'),
@@ -273,8 +280,16 @@ export class CountriesAndCitiesComponent implements OnInit {
 			.result.then(
 				(result: any) => {
 					this.loading = true;
+                    result.name = result.translations?.EN || '';
+                    const translations = {};
+                    Object.keys(result.translations)?.forEach((key: string) => {
+                        translations[key] = {
+                            [this.type] : result.translations[key]
+                        }
+					});
+
 					this.countriesAndCitiesService
-						.updateCountry(item._id, result.name, this.type, item.order)
+						.updateCountry(item._id, result.name, this.type, item.order, translations)
 						.subscribe(
 							() => {
 								this.toastService.show(this.translate.instant('settings.dropdown_values.update'), {
@@ -358,6 +373,13 @@ export class CountriesAndCitiesComponent implements OnInit {
 				.result.then(
 					(result: any) => {
 						this.loading = true;
+                        result.name = result.translations?.EN || '';
+                        const translations = {};
+                        Object.keys(result.translations)?.forEach((key: string) => {
+                            translations[key] = {
+                                [this.type] : result.translations[key]
+                            }
+                        });
 						let observable;
 						if (this.isUniversity) {
 							observable = this.universitiesService.createUniversity(
@@ -365,6 +387,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 								this.type,
 								0,
 								this.selectedCountry?._id || '',
+                                translations,
 							);
 						} else {
 							observable = this.countriesAndCitiesService.createCity(
@@ -372,6 +395,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 								this.type,
 								0,
 								this.selectedCountry?._id || '',
+                                translations,
 							);
 						}
 						observable.subscribe(
@@ -405,6 +429,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 				inputValue: item.translations[language.abbreviation][this.type] || '',
 			};
 		});
+
 		this.dropdownValuesPopupService
 			.openCreatePopup(this.translate.instant('settings.dropdown_values.update'), [
 				{
@@ -415,6 +440,13 @@ export class CountriesAndCitiesComponent implements OnInit {
 			])
 			.result.then(
 				(result: any) => {
+                    result.name = result.translations?.EN || '';
+                    const translations = {};
+                    Object.keys(result.translations)?.forEach((key: string) => {
+                        translations[key] = {
+                            [this.type] : result.translations[key]
+                        }
+                    });
 					this.loading = true;
 					let observable;
 					if (this.isUniversity) {
@@ -424,6 +456,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 							this.type,
 							item.order,
 							this.selectedCountry?._id || '',
+                            translations,
 						);
 					} else {
 						observable = this.countriesAndCitiesService.updateCity(
@@ -431,6 +464,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 							result.name,
 							this.type,
 							item.order,
+                            translations,
 						);
 					}
 

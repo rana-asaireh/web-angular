@@ -29,19 +29,20 @@ export class CountriesAndCitiesService {
 		return this.http.get(`${apiPaths.admin.dropdownValues.cities.find}/${id}`);
 	}
 
-	createCountry(name: string, type: string, order: number): Observable<any> {
+	createCountry(name: string, type: string, order: number, translations: any): Observable<any> {
 		return this.http.post(`${apiPaths.admin.dropdownValues.countries.create.replace('{type}', type)}`, {
 			[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER]: name,
 			[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST]: name,
 			[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST_ENABLED]: type === DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 			[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER_ENABLED]: type === DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 			order,
+            translations,
 		});
 	}
-	updateCountry(id: string, name: string, type: string, order: number): Observable<any> {
+	updateCountry(id: string, name: string, type: string, order: number, translations: any): Observable<any> {
 		return this.http.put(
 			`${apiPaths.admin.dropdownValues.countries.update.replace('{id}', id).replace('{type}', type)}`,
-			{ name, type, order },
+			{ name, type, order, translations },
 		);
 	}
 
@@ -77,7 +78,7 @@ export class CountriesAndCitiesService {
 			);
 	}
 
-	createCity(name: string, type: string, order: number, countryId: string): Observable<any> {
+	createCity(name: string, type: string, order: number, countryId: string, translations: any): Observable<any> {
 		return this.http.post(`${apiPaths.admin.dropdownValues.cities.create.replace('{type}', type)}`, {
 			[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER]: name,
 			[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST]: name,
@@ -85,15 +86,17 @@ export class CountriesAndCitiesService {
 			[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER_ENABLED]: type === DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 			order,
 			country_id: countryId,
+            translations,
 		});
 	}
-	updateCity(id: string, name: string, type: string, order: number): Observable<any> {
+	updateCity(id: string, name: string, type: string, order: number, translations: any): Observable<any> {
 		return this.http.put(
 			`${apiPaths.admin.dropdownValues.cities.update.replace('{id}', id).replace('{type}', type)}`,
 			{
 				name,
 				type,
 				order,
+                translations,
 			},
 		);
 	}
