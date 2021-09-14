@@ -36,7 +36,7 @@ export class CountriesAndCitiesService {
 			[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST_ENABLED]: type === DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 			[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER_ENABLED]: type === DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 			order,
-            translations,
+			translations,
 		});
 	}
 	updateCountry(id: string, name: string, type: string, order: number, translations: any): Observable<any> {
@@ -86,7 +86,7 @@ export class CountriesAndCitiesService {
 			[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER_ENABLED]: type === DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 			order,
 			country_id: countryId,
-            translations,
+			translations,
 		});
 	}
 	updateCity(id: string, name: string, type: string, order: number, translations: any): Observable<any> {
@@ -96,7 +96,7 @@ export class CountriesAndCitiesService {
 				name,
 				type,
 				order,
-                translations,
+				translations,
 			},
 		);
 	}
