@@ -937,8 +937,8 @@
 		"skills_length_invalid": "يجب عليك اختيار 3 إلى 5 مهارات",
 		"empty_section": "غير متاح",
 		"suggested_jobs": "الوظائف المقترحةs",
-        "driving_license.false": "لا",
-        "driving_license.true": "نعم"
+		"driving_license.false": "لا",
+		"driving_license.true": "نعم"
 	},
 	"others": {
 		"import": "استيراد",
@@ -1046,6 +1046,7 @@
 	},
 	"man_power_plan": {
 		"job_code": "كود الوظيفة",
+		"replacements": "الاستبدال",
 		"job_templates": "قوالب الوظائف",
 		"man_power_plan": "خطة الطاقة البشرية",
 		"budgeted_vacancies": "الوظائف الشاغرة في الميزانية",

@@ -4,12 +4,13 @@ import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class JobSeekerJobsService {
-	constructor(private http: HttpClient) {}
+	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {}
 
 	mainInfoList: any[] = [];
 	optionsList: any[] = [];
@@ -34,6 +35,10 @@ export class JobSeekerJobsService {
 	 * @return Observable
 	 */
 	getPublicJobsList(params = {}): Observable<any> {
+		params = {
+			...params,
+			lang: this.currentUserService.getCurrentLanguage(),
+		};
 		return this.http.get(`${apiPaths.jobSeeker.publicJobPost}`, { params }).pipe(
 			map((data: any) => {
 				return data;
