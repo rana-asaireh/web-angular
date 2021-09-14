@@ -56,7 +56,20 @@
 		"project": "مشروع",
 		"no_statistics_available": "لا توجد إحصائيات متاحة",
 		"top_keyword_searches_run": "يتم تشغيل أهم عمليات البحث عن الكلمات الرئيسية",
-		"dashboard": "لوحة القيادة"
+		"dashboard": "لوحة القيادة",
+		"month_jan": "يناير",
+		"month_feb": "فبراير",
+		"month_mar": "مارس",
+		"month_apr": "أبريل",
+		"month_may": "مايو",
+		"month_jun": "يونيو",
+		"month_jul": "يوليو",
+		"month_aug": "أغسطس",
+		"month_sep": "سبتمبر",
+		"month_oct": "أكتوبر",
+		"month_nov": "نوفمبر",
+		"month_dec": "ديسمبر",
+		"Number Of Applications": "عدد الطلبات"
 	},
 	"signup": {
 		"first_name": "الاسم الاول",
