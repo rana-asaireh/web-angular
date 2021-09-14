@@ -51,7 +51,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 	canCreateUniversity = false;
 	canUpdateUniversity = false;
 	canDeleteUniversity = false;
-    languages: any[] = [];
+	languages: any[] = [];
 	constructor(
 		private countriesAndCitiesService: CountriesAndCitiesService,
 		private route: Router,
@@ -60,7 +60,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 		private toastService: ToastService,
 		private universitiesService: UniversitiesService,
 		private currentUserService: CurrentUserService,
-        private dictionaryService: DictionaryService,
+		private dictionaryService: DictionaryService,
 	) {}
 
 	ngOnInit(): void {
@@ -69,7 +69,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 			: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST;
 		this.loadCountries();
 		this.initRoles();
-        this.dictionaryService.getAllLanguages().subscribe(result => {
+		this.dictionaryService.getAllLanguages().subscribe(result => {
 			this.languages = result;
 		});
 	}
@@ -215,7 +215,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 	}
 
 	createNewCountry(): void {
-        const translationFields = this.languages?.map((language: any) => {
+		const translationFields = this.languages?.map((language: any) => {
 			return {
 				inputName: language.abbreviation,
 				inputValue: '',
@@ -226,20 +226,20 @@ export class CountriesAndCitiesComponent implements OnInit {
 				{
 					inputName: 'translations',
 					inputValue: '',
-                    fields: translationFields,
+					fields: translationFields,
 				},
 			])
 			.result.then(
 				(result: any) => {
 					this.loading = true;
-                    const translations = {};
-                    Object.keys(result.translations)?.forEach((key: string) => {
-                        translations[key] = {
-                            [DROPDOWN_VALUES_SECTION_TYPES.JOB_POST]: result.translations[key],
-                            [DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER]: result.translations[key],
-                        }
+					const translations = {};
+					Object.keys(result.translations)?.forEach((key: string) => {
+						translations[key] = {
+							[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST]: result.translations[key],
+							[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER]: result.translations[key],
+						};
 					});
-                    result.name = result.translations?.EN || '';
+					result.name = result.translations?.EN || '';
 					this.countriesAndCitiesService.createCountry(result.name, this.type, 0, translations).subscribe(
 						() => {
 							this.toastService.show(
@@ -264,7 +264,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 			);
 	}
 	onEditCountry(item: any): void {
-        const translationFields = this.languages?.map((language: any) => {
+		const translationFields = this.languages?.map((language: any) => {
 			return {
 				inputName: language.abbreviation,
 				inputValue: item.translations[language.abbreviation][this.type] || '',
@@ -275,18 +275,18 @@ export class CountriesAndCitiesComponent implements OnInit {
 				{
 					inputName: 'translations',
 					inputValue: '',
-                    fields: translationFields
+					fields: translationFields,
 				},
 			])
 			.result.then(
 				(result: any) => {
 					this.loading = true;
-                    result.name = result.translations?.EN || '';
-                    const translations = {};
-                    Object.keys(result.translations)?.forEach((key: string) => {
-                        translations[key] = {
-                            [this.type] : result.translations[key]
-                        }
+					result.name = result.translations?.EN || '';
+					const translations = {};
+					Object.keys(result.translations)?.forEach((key: string) => {
+						translations[key] = {
+							[this.type]: result.translations[key],
+						};
 					});
 
 					this.countriesAndCitiesService
@@ -356,7 +356,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 			);
 	}
 	createNewCity(): void {
-        const translationFields = this.languages?.map((language: any) => {
+		const translationFields = this.languages?.map((language: any) => {
 			return {
 				inputName: language.abbreviation,
 				inputValue: '',
@@ -365,23 +365,23 @@ export class CountriesAndCitiesComponent implements OnInit {
 		if (this.selectedCountry) {
 			this.dropdownValuesPopupService
 				.openCreatePopup(this.translate.instant('settings.dropdown_values.add'), [
-                    {
-                        inputName: 'translations',
-                        inputValue: '',
-                        fields: translationFields
-                    },
+					{
+						inputName: 'translations',
+						inputValue: '',
+						fields: translationFields,
+					},
 				])
 				.result.then(
 					(result: any) => {
 						this.loading = true;
-                        result.name = result.translations?.EN || '';
-                        const translations = {};
-                        Object.keys(result.translations)?.forEach((key: string) => {
-                            translations[key] = {
-                                [DROPDOWN_VALUES_SECTION_TYPES.JOB_POST]: result.translations[key],
-                                [DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER]: result.translations[key],
-                            }
-                        });
+						result.name = result.translations?.EN || '';
+						const translations = {};
+						Object.keys(result.translations)?.forEach((key: string) => {
+							translations[key] = {
+								[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST]: result.translations[key],
+								[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER]: result.translations[key],
+							};
+						});
 						let observable;
 						if (this.isUniversity) {
 							observable = this.universitiesService.createUniversity(
@@ -389,7 +389,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 								this.type,
 								0,
 								this.selectedCountry?._id || '',
-                                translations,
+								translations,
 							);
 						} else {
 							observable = this.countriesAndCitiesService.createCity(
@@ -397,7 +397,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 								this.type,
 								0,
 								this.selectedCountry?._id || '',
-                                translations,
+								translations,
 							);
 						}
 						observable.subscribe(
@@ -425,7 +425,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 		}
 	}
 	onEditCity(item: any): void {
-        const translationFields = this.languages?.map((language: any) => {
+		const translationFields = this.languages?.map((language: any) => {
 			return {
 				inputName: language.abbreviation,
 				inputValue: item.translations[language.abbreviation][this.type] || '',
@@ -437,18 +437,18 @@ export class CountriesAndCitiesComponent implements OnInit {
 				{
 					inputName: 'translations',
 					inputValue: '',
-                    fields: translationFields
+					fields: translationFields,
 				},
 			])
 			.result.then(
 				(result: any) => {
-                    result.name = result.translations?.EN || '';
-                    const translations = {};
-                    Object.keys(result.translations)?.forEach((key: string) => {
-                        translations[key] = {
-                            [this.type] : result.translations[key]
-                        }
-                    });
+					result.name = result.translations?.EN || '';
+					const translations = {};
+					Object.keys(result.translations)?.forEach((key: string) => {
+						translations[key] = {
+							[this.type]: result.translations[key],
+						};
+					});
 					this.loading = true;
 					let observable;
 					if (this.isUniversity) {
@@ -458,7 +458,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 							this.type,
 							item.order,
 							this.selectedCountry?._id || '',
-                            translations,
+							translations,
 						);
 					} else {
 						observable = this.countriesAndCitiesService.updateCity(
@@ -466,7 +466,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 							result.name,
 							this.type,
 							item.order,
-                            translations,
+							translations,
 						);
 					}
 

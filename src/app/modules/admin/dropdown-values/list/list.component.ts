@@ -139,19 +139,19 @@ export class ListComponent implements OnInit {
 			])
 			.result.then(
 				(result: any) => {
-                    const translations = {};
-                    Object.keys(result.translations)?.forEach((key: string) => {
-                        translations[key] = {
-                            [DROPDOWN_VALUES_SECTION_TYPES.JOB_POST]: result.translations[key],
-                            [DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER]: result.translations[key],
-                        }
+					const translations = {};
+					Object.keys(result.translations)?.forEach((key: string) => {
+						translations[key] = {
+							[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST]: result.translations[key],
+							[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER]: result.translations[key],
+						};
 					});
 
 					const objectToSave = {
 						name: result.translations?.EN || result.name,
 						experience_from: result.experienceFrom || undefined,
 						experience_to: result.experienceTo || undefined,
-                        translations
+						translations,
 					};
 					this.listService.createItem(this.apiPathsObject, objectToSave, this.type, 0).subscribe(
 						() => {
