@@ -18,7 +18,7 @@ export class BenefitsService {
 			${options.status ? '&status=' + encodeURIComponent(options.status) : ''}`,
 		);
 	}
-	createBenefit(name: string, icon: string, type: string, order: number): Observable<any> {
+	createBenefit(name: string, icon: string, type: string, order: number, translations: any): Observable<any> {
 		return this.http.post(`${apiPaths.admin.dropdownValues.benefits.create.replace('{type}', type)}`, {
 			[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER]: name,
 			[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST]: name,
@@ -28,7 +28,7 @@ export class BenefitsService {
 			icon,
 		});
 	}
-	updateBenefit(id: string, name: string, icon: string, type: string, order: number): Observable<any> {
+	updateBenefit(id: string, name: string, icon: string, type: string, order: number, translations: any): Observable<any> {
 		return this.http.put(
 			`${apiPaths.admin.dropdownValues.benefits.update.replace('{id}', id).replace('{type}', type)}`,
 			{
