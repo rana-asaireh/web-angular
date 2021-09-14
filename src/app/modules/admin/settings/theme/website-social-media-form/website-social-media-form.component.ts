@@ -37,7 +37,6 @@ export class WebsiteSocialMediaFormComponent implements OnInit, OnChanges {
 	});
 	siteKeywords: InputBase<string> = new Dropdown({
 		key: 'site_keywords',
-
 		label: 'settings.website_social_media.site_keywords',
 		options: [],
 		config: {
@@ -45,6 +44,7 @@ export class WebsiteSocialMediaFormComponent implements OnInit, OnChanges {
 			isSearchable: true,
 			addTag: true,
 			canClearAll: false,
+			customTagHint: 'others.press_enter_to_add',
 		},
 		validation: { required: true },
 	});

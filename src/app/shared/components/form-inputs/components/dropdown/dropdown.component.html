@@ -30,6 +30,10 @@
 				}}</span>
 				<div *ngIf="option.html" [innerHTML]="option.value"></div>
 			</ng-option>
+			<ng-template ng-tag-tmp let-search="searchTerm" *ngIf="input?.config?.addTag">
+				<b class="text-danger">{{ input.config?.customTagHint | translate }}</b>
+				: {{ search }}
+			</ng-template>
 		</ng-select>
 	</div>
 
