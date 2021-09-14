@@ -25,6 +25,12 @@
 				></hyr-website-social-media-form>
 			</ng-template>
 		</li>
+		<li ngbNavItem>
+			<a ngbNavLink>{{ 'settings.theme.evaluation_form_layouts' | translate }}</a>
+			<ng-template ngbNavContent>
+				<hyr-evaluation-form-layout-list></hyr-evaluation-form-layout-list>
+			</ng-template>
+		</li>
 	</ul>
 	<div [ngbNavOutlet]="nav"></div>
 </div>

@@ -1,0 +1,35 @@
+<div class="bg-white h-100 d-flex flex-column p-4">
+	<div class="d-flex justify-content-between form-control-md">
+		<hyr-search-bar class="mr-1" filter="active"></hyr-search-bar>
+		<hyr-button
+			*ngIf="canCreate"
+			classes="btn-primary text-capitalize rounded px-4 my-1"
+			label="settings.admin.users.create_new"
+			routerLink="./evaluation-form-layout/create"
+		>
+		</hyr-button>
+	</div>
+	<div class="mt-4 row">
+		<hyr-list-card
+			class="col-md-6 col-lg-4"
+			*ngFor="let layout of [1, 2, 3]; index as i"
+			[label]="'layout' + i"
+			[id]="i"
+			[deleted]="false"
+			[canDelete]="canDelete"
+			[canEdit]="canEdit"
+			(edit)="onEditLayout()"
+			(delete)="onDeleteLayout()"
+		></hyr-list-card>
+	</div>
+	<!-- <hyr-no-results-found [noResultsFound]="true"></hyr-no-results-found> -->
+	<!-- <hyr-pagination
+		*ngIf="locationList && locationList.totalPages > 1"
+		(valueChange)="changePage($event)"
+		[page]="pagination.page"
+		[collectionSize]="pagination.collectionSize"
+		[pageSize]="pagination.pageSize"
+		class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
+		[maxSize]="2"
+	></hyr-pagination> -->
+</div>

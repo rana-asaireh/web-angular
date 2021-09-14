@@ -181,7 +181,13 @@
 			"text_heading_color": "لون عنوان النص",
 			"global_text_colors": "ألوان النص العالمية",
 			"active_background_hover_color_buttons_icons_links": "الخلفية النشطة ولون التمرير والأزرار والرموز والروابط",
-            "fav_icon": "الايقونة الرئيسية"
+            "fav_icon": "الايقونة الرئيسية",
+			"evaluation_form_layouts": "تخطيطات نموذج التقييم",
+			"evaluation_form_layout": "تخطيط نموذج التقييم",
+			"name_of_layout": "اسم التخطيط",
+			"layout_delete_confirmation": "هل أنت متأكد أنك تريد حذف هذا التخطيط؟",
+			"add_new_layout": "أضف تخطيط جديد",
+			"update_layout": "تحديث التخطيط"
 		},
         "website_social_media": {
             "sharing_image": "صورة مشاركة الروابط الافتراضية",

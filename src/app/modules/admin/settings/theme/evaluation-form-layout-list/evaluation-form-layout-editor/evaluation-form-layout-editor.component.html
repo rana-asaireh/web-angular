@@ -1,0 +1,50 @@
+<div class="light-shadow bg-white">
+	<header class="page-head">
+		<span *ngIf="!editMode">{{ 'settings.theme.add_new_layout' | translate }}</span>
+		<span *ngIf="editMode">{{ 'settings.theme.update_layout' | translate }}</span>
+	</header>
+
+	<section class="bg-white p-4 border-top h-100">
+		<div class="d-flex justify-content-end">
+			<hyr-button
+				type="button"
+				classes="btn-primary btn-sm"
+				label="others.back"
+				(clicked)="goBack()"
+			></hyr-button>
+		</div>
+		<form [formGroup]="formGroup" class="h-100">
+			<div class="row justify-content-between h-100">
+				<div class="col-12 col-md-4 border-right">
+					<hyr-form-input [input]="name" [form]="formGroup"></hyr-form-input>
+					<div class="mt-5">
+						<label>{{ 'settings.offer_settings.list_of_variables' | translate }}</label>
+						<div
+							class="variable-wrapper text-headings p-3 primary-border primary-radius mb-2"
+							*ngFor="let variable of layoutVariables"
+						>
+							<span>{{ variable }}</span>
+						</div>
+					</div>
+				</div>
+				<div class="col-12 col-md-8 pt-3">
+					<h4 class="text-center my-5">{{ 'settings.theme.evaluation_form_layout' | translate }}</h4>
+
+					<div class="my-5">
+						<hyr-editor (changed)="editorInputChanged($event)" [editorData]="editorContent"></hyr-editor>
+					</div>
+				</div>
+				<div class="d-flex col-12 justify-content-end border-top mt-4">
+					<hyr-button
+						label="settings.offer_settings.preview"
+						type="button"
+						classes="btn-primary mx-3 mt-3 px-3"
+						(clicked)="preview()"
+					>
+					</hyr-button>
+					<hyr-button label="settings.offer_settings.save" classes="btn-primary mt-3 px-3"> </hyr-button>
+				</div>
+			</div>
+		</form>
+	</section>
+</div>
