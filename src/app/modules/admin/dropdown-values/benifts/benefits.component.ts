@@ -36,7 +36,7 @@ export class BenefitsComponent implements OnInit {
 	type = '';
 	iconUrl = '';
 	apiPaths = apiPaths;
-    languages: any[] = [];
+	languages: any[] = [];
 	constructor(
 		private benefitsService: BenefitsService,
 		private route: Router,
@@ -45,7 +45,7 @@ export class BenefitsComponent implements OnInit {
 		private dropdownValuesPopupService: DropdownValuesPopupService,
 		private currentUserService: CurrentUserService,
 		private listService: ListService,
-        private dictionaryService: DictionaryService,
+		private dictionaryService: DictionaryService,
 	) {}
 
 	ngOnInit(): void {
@@ -54,7 +54,7 @@ export class BenefitsComponent implements OnInit {
 			: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST;
 		this.loadBenefits();
 		this.initRoles();
-        this.dictionaryService.getAllLanguages().subscribe(result => {
+		this.dictionaryService.getAllLanguages().subscribe(result => {
 			this.languages = result;
 		});
 	}
@@ -126,7 +126,7 @@ export class BenefitsComponent implements OnInit {
 	}
 
 	createNew(): void {
-        const translationFields = this.languages?.map((language: any) => {
+		const translationFields = this.languages?.map((language: any) => {
 			return {
 				inputName: language.abbreviation,
 				inputValue: '',
@@ -137,7 +137,7 @@ export class BenefitsComponent implements OnInit {
 				{
 					inputName: 'translations',
 					inputValue: '',
-                    fields: translationFields,
+					fields: translationFields,
 				},
 				{
 					inputName: 'icon',
@@ -146,14 +146,14 @@ export class BenefitsComponent implements OnInit {
 			])
 			.result.then(
 				(result: any) => {
-                    result.name = result.translations?.EN || '';
-                    const translations = {};
-                    Object.keys(result.translations)?.forEach((key: string) => {
-                        translations[key] = {
-                            [DROPDOWN_VALUES_SECTION_TYPES.JOB_POST]: result.translations[key],
-                            [DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER]: result.translations[key],
-                        }
-                    });
+					result.name = result.translations?.EN || '';
+					const translations = {};
+					Object.keys(result.translations)?.forEach((key: string) => {
+						translations[key] = {
+							[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST]: result.translations[key],
+							[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER]: result.translations[key],
+						};
+					});
 					this.benefitsService.createBenefit(result.name, result.icon, this.type, 0, translations).subscribe(
 						() => {
 							this.toastService.show(
@@ -174,7 +174,7 @@ export class BenefitsComponent implements OnInit {
 			);
 	}
 	onEdit(item: any): void {
-        const translationFields = this.languages?.map((language: any) => {
+		const translationFields = this.languages?.map((language: any) => {
 			return {
 				inputName: language.abbreviation,
 				inputValue: item.translations[language.abbreviation][this.type] || '',
@@ -185,7 +185,7 @@ export class BenefitsComponent implements OnInit {
 				{
 					inputName: 'translations',
 					inputValue: '',
-                    fields: translationFields,
+					fields: translationFields,
 				},
 				{
 					inputName: 'icon',
@@ -194,13 +194,13 @@ export class BenefitsComponent implements OnInit {
 			])
 			.result.then(
 				(result: any) => {
-                    result.name = result.translations?.EN || '';
-                    const translations = {};
-                    Object.keys(result.translations)?.forEach((key: string) => {
-                        translations[key] = {
-                            [this.type] : result.translations[key]
-                        }
-                    });
+					result.name = result.translations?.EN || '';
+					const translations = {};
+					Object.keys(result.translations)?.forEach((key: string) => {
+						translations[key] = {
+							[this.type]: result.translations[key],
+						};
+					});
 					this.benefitsService
 						.updateBenefit(item._id, result.name, result.icon, this.type, item.order, translations)
 						.subscribe(
