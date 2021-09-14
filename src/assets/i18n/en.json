@@ -193,7 +193,7 @@
 		"theme": {
 			"branding_theme": "Branding & Theme",
 			"logo_theme": "Logo & Theme",
-            "website_social_media": "Website and Social Media",
+			"website_social_media": "Website and Social Media",
 			"primary_color": "Primary Color",
 			"secondary_color": "Secondary Color",
 			"heading_color": "Heading Color",
@@ -206,15 +206,15 @@
 			"text_heading_color": "Text Heading Color",
 			"global_text_colors": "Global Text Colors",
 			"active_background_hover_color_buttons_icons_links": "Active Background, Hover Color, Buttons, Icons And Links",
-            "fav_icon": "FavIcon"
+			"fav_icon": "FavIcon"
 		},
-        "website_social_media": {
-            "sharing_image": "Social media default sharing image",
-            "main_site_title": "Main site title",
-            "site_keywords": "Site keywords",
-            "site_description": "Site description",
-            "website_settings_updated_successfully": "Website Settings Updated Successfully"
-        },
+		"website_social_media": {
+			"sharing_image": "Social Media Default Sharing Image",
+			"main_site_title": "Main Site Title",
+			"site_keywords": "Site Keywords",
+			"site_description": "Site Description",
+			"website_settings_updated_successfully": "Website Settings Updated Successfully"
+		},
 		"branding_theme": "Branding & theme",
 		"primary_color": "Primary Color",
 		"secondary_color": "Secondary Color",
