@@ -14,6 +14,7 @@ export class DropdownValuesPopupService {
 		inputs: {
 			inputName: string;
 			inputValue: string;
+            fields?: any;
 		}[],
 	): NgbModalRef {
 		const modalReference = this.modalService.open(CreatePopupComponent);
