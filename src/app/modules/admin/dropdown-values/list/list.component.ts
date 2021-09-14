@@ -142,7 +142,8 @@ export class ListComponent implements OnInit {
                     const translations = {};
                     Object.keys(result.translations)?.forEach((key: string) => {
                         translations[key] = {
-                            [this.type] : result.translations[key]
+                            [DROPDOWN_VALUES_SECTION_TYPES.JOB_POST]: result.translations[key],
+                            [DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER]: result.translations[key],
                         }
 					});
 
