@@ -26,9 +26,17 @@ export class BenefitsService {
 			[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER_ENABLED]: type === DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 			order,
 			icon,
+			translations,
 		});
 	}
-	updateBenefit(id: string, name: string, icon: string, type: string, order: number, translations: any): Observable<any> {
+	updateBenefit(
+		id: string,
+		name: string,
+		icon: string,
+		type: string,
+		order: number,
+		translations: any,
+	): Observable<any> {
 		return this.http.put(
 			`${apiPaths.admin.dropdownValues.benefits.update.replace('{id}', id).replace('{type}', type)}`,
 			{
@@ -36,6 +44,7 @@ export class BenefitsService {
 				type,
 				order,
 				icon: icon ? icon : undefined,
+				translations,
 			},
 		);
 	}
