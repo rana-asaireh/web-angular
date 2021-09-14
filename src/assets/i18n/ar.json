@@ -624,6 +624,7 @@
 			"allowances_filter": "البدلات",
 			"gross_filter": "أزداد",
 			"action": "عمل",
+			"range": "النطاق (USD)",
 			"delete": "حذف",
 			"failed_to_load_data": "فشل تحميل البيانات",
 			"failed_to_delete": "فشل الحذف",

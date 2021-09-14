@@ -45,10 +45,10 @@ export class SalaryRangeComponent implements OnInit {
 				};
 			});
 			this.columns.push({
-				label: this.translateService.instant('Range (USD)'),
+				label: this.translateService.instant('settings.internal_benchmarking.range'),
 			});
 			this.columns.push({
-				label: this.translateService.instant('Action'),
+				label: this.translateService.instant('settings.internal_benchmarking.action'),
 			});
 
 			this.loadSalaryRanges();
