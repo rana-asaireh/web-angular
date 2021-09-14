@@ -1645,7 +1645,12 @@
 		"application_ranked_successfully": "Application ranked successfully",
 		"applied": "Applied",
 		"questionnaire": "Questionnaire",
-		"handled_by": "Handled by {{handledBy}}"
+		"handled_by": "Handled by {{handledBy}}",
+		"notice_period.1 week": "1 Week",
+		"notice_period.2 weeks": "2 Weeks",
+		"notice_period.3 weeks": "3 Weeks",
+		"notice_period.1 month": "1 Month",
+		"notice_period.2 months": "2 Months"
 	},
 	"candidate_search": {
 		"all_candidates": "All candidates",

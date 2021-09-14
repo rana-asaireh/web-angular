@@ -1323,6 +1323,11 @@
 		"mobile_number": "رقم الهاتف المحمول",
 		"enter_mobile_number": "أدخل رقم الهاتف المتحرك",
 		"email": "بريد إلكتروني",
+		"notice_period.1 week": "أسبوع",
+		"notice_period.2 weeks": "أسبوعين",
+		"notice_period.3 weeks": "ُثلاثة أسابيع",
+		"notice_period.1 month": "شهر",
+		"notice_period.2 months": "شهرين",
 		"reference_id_number": "رقم الهوية المرجعية",
 		"national_number": "الرقم القومي",
 		"enter_national_number": "أدخل الرقم القومي",
@@ -1579,7 +1584,9 @@
 		"average_score": "متوسط ​​درجة",
 		"reason_with_question_mark": "سبب؟",
 		"matching_score": "نتيجة المطابقة",
-		"applied": "مطبق"
+		"applied": "مطبق",
+		"rank": "التقييم",
+		"rank_application": "تقييم الطلب"
 	},
 	"candidate_search": {
 		"all_candidates": "كل المرشحين",
