@@ -33,6 +33,7 @@ export class WebsiteSocialMediaFormComponent implements OnInit, OnChanges {
 		key: 'main_site_title',
 		value: '',
 		label: 'settings.website_social_media.main_site_title',
+		validation: { required: true },
 	});
 	siteKeywords: InputBase<string> = new Dropdown({
 		key: 'site_keywords',
@@ -45,6 +46,7 @@ export class WebsiteSocialMediaFormComponent implements OnInit, OnChanges {
 			addTag: true,
 			canClearAll: false,
 		},
+		validation: { required: true },
 	});
 	siteDescription: InputBase<string> = new TextArea({
 		key: 'site_description',
@@ -53,6 +55,7 @@ export class WebsiteSocialMediaFormComponent implements OnInit, OnChanges {
 		config: {
 			rows: 3,
 		},
+		validation: { required: true },
 	});
 
 	constructor(
@@ -96,11 +99,13 @@ export class WebsiteSocialMediaFormComponent implements OnInit, OnChanges {
 	}
 
 	onSubmit(): void {
-		if (this.formGroup.value.site_keywords && this.formGroup.value.site_keywords.length) {
-			this.formGroup.value.site_keywords = this.formGroup.value.site_keywords.map((keyword: any) => {
-				return keyword.label ? keyword.label : keyword;
-			});
+		if (this.formGroup.valid) {
+			if (this.formGroup.value.site_keywords && this.formGroup.value.site_keywords.length) {
+				this.formGroup.value.site_keywords = this.formGroup.value.site_keywords.map((keyword: any) => {
+					return keyword.label ? keyword.label : keyword;
+				});
+			}
+			this.formSubmitted.emit(this.formGroup.value);
 		}
-		this.formSubmitted.emit(this.formGroup.value);
 	}
 }
