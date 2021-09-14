@@ -18,12 +18,22 @@ export class CountriesAndCitiesService {
 		options: FilterOptions = { page: 1, name: '', status: FilterStatusOptions.ACTIVE },
 		type: string,
 	): Observable<CountriesList> {
-		return this.http.get<CountriesList>(
-			`${apiPaths.admin.dropdownValues.countries.list.replace('{type}', type)}&page=${options?.page || '1'}
+		return this.http
+			.get<CountriesList>(
+				`${apiPaths.admin.dropdownValues.countries.list.replace('{type}', type)}&page=${options?.page || '1'}
 			${options.name ? '&name=' + encodeURIComponent(options.name) : ''}
 			${options.status ? '&status=' + encodeURIComponent(options.status) : ''}
 			${options.limit ? '&limit=' + options.limit : ''}`,
-		);
+			)
+			.pipe(
+				map((data: any) => {
+					const translatedItems = this.listService.translateDropDown(data.docs);
+					if (translatedItems?.length) {
+						data.docs = translatedItems;
+					}
+					return data;
+				}),
+			);
 	}
 	getCountryData(id: string): Observable<any> {
 		return this.http.get(`${apiPaths.admin.dropdownValues.cities.find}/${id}`);
