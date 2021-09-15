@@ -1,4 +1,6 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Status } from '@shared/models/job-post-item.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-job-post-pretty-status',
@@ -6,33 +8,39 @@ import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/cor
 	styleUrls: ['./job-post-pretty-status.component.scss'],
 })
 export class JobPostPrettyStatusComponent implements OnInit, OnChanges {
-	@Input() status = '';
+	@Input() status!: Status;
 	statusTextArr: string[] = [];
 	statusClass = '';
 
-	constructor() {}
+	constructor(private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
-		this.styleStatus();
+		this.setStatusText();
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.status) {
-			this.styleStatus();
+			this.setStatusText();
 		}
 	}
 
-	styleStatus(): void {
-		this.statusTextArr = this.status ? this.status.split(' - ') : [];
-		if (!this.statusTextArr.length) {
+	setStatusText(): void {
+		const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		const currentStatusText = this.status?.translations[currentLanguage]?.name;
+		this.statusTextArr = currentStatusText ? currentStatusText.split(' - ') : [];
+		this.setStatusClass();
+	}
+
+	setStatusClass(): void {
+		const originalStatusText = this.status?.name ? this.status?.name.split(' - ') : [];
+		if (!originalStatusText) {
 			return;
 		}
-		this.statusTextArr[0] = this.statusTextArr[0] + ' - ';
-		if (this.statusTextArr[1] === 'Pending') {
+		if (originalStatusText[1] === 'Pending') {
 			this.statusClass = 'text-warning';
-		} else if (this.statusTextArr[1] === 'Approved' || this.statusTextArr[1] === 'Active') {
+		} else if (originalStatusText[1] === 'Approved' || originalStatusText[1] === 'Active') {
 			this.statusClass = 'text-success';
-		} else if (this.statusTextArr[1] === 'Rejected' || this.statusTextArr[1] === 'Expired') {
+		} else if (originalStatusText[1] === 'Rejected' || originalStatusText[1] === 'Expired') {
 			this.statusClass = 'text-danger';
 		} else {
 			this.statusClass = 'text-headings opacity-3';

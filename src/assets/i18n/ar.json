@@ -57,8 +57,21 @@
 		"no_statistics_available": "لا توجد إحصائيات متاحة",
 		"top_keyword_searches_run": "يتم تشغيل أهم عمليات البحث عن الكلمات الرئيسية",
 		"dashboard": "لوحة القيادة",
-        "show_more": "عرض المزيد",
-        "show_less": "عرض أقل"
+		"show_more": "عرض المزيد",
+		"show_less": "عرض أقل",
+		"month_jan": "يناير",
+		"month_feb": "فبراير",
+		"month_mar": "مارس",
+		"month_apr": "أبريل",
+		"month_may": "مايو",
+		"month_jun": "يونيو",
+		"month_jul": "يوليو",
+		"month_aug": "أغسطس",
+		"month_sep": "سبتمبر",
+		"month_oct": "أكتوبر",
+		"month_nov": "نوفمبر",
+		"month_dec": "ديسمبر",
+		"Number Of Applications": "عدد الطلبات"
 	},
 	"signup": {
 		"first_name": "الاسم الاول",
@@ -94,7 +107,11 @@
 		"login": "تسجيل الدخول"
 	},
 	"settings": {
+		"questions_builder": {
+			"questions_builder": "صانع الأسئلة"
+		},
 		"admin": {
+			"users": "المستخدمون",
 			"users.create_label": "أنشئ مستخدمين",
 			"users.create_button": "اصنع الان",
 			"users.last_active_on": "آخر نشاط في",
@@ -126,6 +143,15 @@
 			"users.create.user_updated_success": "تم تحديث المستخدم بنجاحy"
 		},
 		"dropdown_values": {
+			"job_seeker": "الباحث عن عمل",
+			"job_post": "الوظيفة",
+			"locations": "الأماكن",
+			"universities": "الجامعات",
+			"languages": "اللغات",
+			"countries_cities": "الدول والمدن",
+			"dropdown_values": "القيم المنسدلة",
+			"benefits": "فوائد",
+			"skills": "مهارات",
 			"sector": "قطاع",
 			"sectors": "قطاعات",
 			"functional_area": "المجال الوظيفي",
@@ -172,7 +198,7 @@
 		"theme": {
 			"logo_branding": "الشعار و العلامه التجارية",
 			"logo_theme": "الشعار و القالب",
-            "website_social_media": "الموقع و وسائل التواصل الاجتماعي",
+			"website_social_media": "الموقع و وسائل التواصل الاجتماعي",
 			"primary_color": "لون أصلي",
 			"secondary_color": "اللون الثانوي",
 			"heading_color": "لون العنوان",
@@ -185,15 +211,15 @@
 			"text_heading_color": "لون عنوان النص",
 			"global_text_colors": "ألوان النص العالمية",
 			"active_background_hover_color_buttons_icons_links": "الخلفية النشطة ولون التمرير والأزرار والرموز والروابط",
-            "fav_icon": "الايقونة الرئيسية"
+			"fav_icon": "الايقونة الرئيسية"
 		},
-        "website_social_media": {
-            "sharing_image": "صورة مشاركة الروابط الافتراضية",
-            "main_site_title": "العنوان الرئيسي للموقع",
-            "site_keywords": "الكلمات المفتاحية للموقع",
-            "site_description": "وصف الموقع",
-            "website_settings_updated_successfully": "تم تحديث اعدادت الموقع بنجاح"
-        },
+		"website_social_media": {
+			"sharing_image": "صورة مشاركة الروابط الافتراضية",
+			"main_site_title": "العنوان الرئيسي للموقع",
+			"site_keywords": "الكلمات المفتاحية للموقع",
+			"site_description": "وصف الموقع",
+			"website_settings_updated_successfully": "تم تحديث اعدادت الموقع بنجاح"
+		},
 		"branding_theme": "الشعار و العلامة التجارية",
 		"primary_color": "لون أصلي",
 		"secondary_color": "اللون الثانوي",
@@ -393,6 +419,7 @@
 			"Interviewer": "المقابِل"
 		},
 		"evaluation_form": {
+			"evaluation_forms": "نماذج التقييم",
 			"select_category": "اختر الفئة",
 			"add_new": "اضف جديد",
 			"excellent": "ممتاز",
@@ -434,6 +461,7 @@
 			"ar": "ع"
 		},
 		"org_structure": {
+			"organization_settings": "إعدادات المؤسسة",
 			"select_type_of_org": "حدد نوع المنظمة",
 			"project_based_structure": "قائمة الهيكل التنظيمي",
 			"create_new_org_structure": "إنشاء هيكل تنظيمي جديد",
@@ -472,6 +500,10 @@
 			"at_least_one_level_required": "مطلوب مستوى واحد على الأقلd"
 		},
 		"offer_settings": {
+			"internal_benchmarking": "المقارنة المعيارية الداخلية",
+			"salary_scale_structure": "هيكل سلم الرواتب",
+			"salary_scale": "مقياس الراتب",
+			"offer_settings": "إعدادات العروض",
 			"salary_range": "نطاق الراتب",
 			"create_new_offer_letter": "إنشاء خطاب عرض جديد",
 			"update_offer_letter": "تحديث خطاب العرض",
@@ -598,14 +630,15 @@
 		},
 		"internal_benchmarking": {
 			"internal_benchmarking": "المقارنة المعيارية الداخلية",
-			"basic": "الأساسي (بالدولار الأمريكي)",
-			"allowances": "البدلات (بالدولار الأمريكي)",
-			"gross": "الإجمالي (بالدولار الأمريكي)",
+			"basic": "الأساسي ({{currency}})",
+			"allowances": "البدلات ({{currency}})",
+			"gross": "الإجمالي ({{currency}})",
 			"unit_name_filter": "إسم الوحدة",
 			"basic_filter": "الأساسي",
 			"allowances_filter": "البدلات",
 			"gross_filter": "أزداد",
 			"action": "عمل",
+			"range": "النطاق (USD)",
 			"delete": "حذف",
 			"failed_to_load_data": "فشل تحميل البيانات",
 			"failed_to_delete": "فشل الحذف",
@@ -712,6 +745,7 @@
 			"please_clarify_your_answer": "الرجاء توضيح اجابتك"
 		},
 		"dictionary": {
+			"dictionary": "القاموس",
 			"create_new": "خلق جديد إبداع جديد",
 			"export_excel_file": "تصدير ملف Excel",
 			"key": "مفتاح",
@@ -728,7 +762,23 @@
 			"delete_dictionary_confirmation_body": "هل أنت متأكد أنك تريد حذف إدخال القاموس هذا؟",
 			"sync_translations": "تزامن الترجمات",
 			"dictionary_synced_successfully": "تمت مزامنة القاموس بنجاح",
-			"Agency": "الوكالة"
+			"Agency": "الوكالة",
+			"Benefits": "الفوائد",
+			"Cities": "المدن",
+			"Countries": "الدول",
+			"Dashboard": "لوحة التحكم",
+			"Departments": "الاقسام",
+			"Educationallevels": "مستويات التعليم",
+			"Experiencelevels": "مستويات الخبرة",
+			"Functionalareas": "الوحدة الوظيفية",
+			"Genders": "الجنس",
+			"Jobtypes": "نوع العمل",
+			"Languages": "اللغة",
+			"Maritalstatuses": "الحالة الإجتماعية",
+			"Sectors": "الأقسام",
+			"Studymajors": "مجالات الدراسة",
+			"Universities": "الجامعات",
+			"Visastatuses": "حالة التأشيرة"
 		},
 		"job_templates": {
 			"job_templates": "قوالب الوظائف",
@@ -951,8 +1001,10 @@
 		"skills_length_invalid": "يجب عليك اختيار 3 إلى 5 مهارات",
 		"empty_section": "غير متاح",
 		"suggested_jobs": "الوظائف المقترحةs",
-        "driving_license.false": "لا",
-        "driving_license.true": "نعم"
+		"driving_license.false": "لا",
+		"driving_license.true": "نعم",
+		"job": "المسمى الوظيفي",
+		"driving_license.true": "نعم"
 	},
 	"others": {
 		"import": "استيراد",
@@ -1060,6 +1112,7 @@
 	},
 	"man_power_plan": {
 		"job_code": "كود الوظيفة",
+		"replacements": "الاستبدال",
 		"job_templates": "قوالب الوظائف",
 		"man_power_plan": "خطة الطاقة البشرية",
 		"budgeted_vacancies": "الوظائف الشاغرة في الميزانية",
@@ -1338,6 +1391,11 @@
 		"mobile_number": "رقم الهاتف المحمول",
 		"enter_mobile_number": "أدخل رقم الهاتف المتحرك",
 		"email": "بريد إلكتروني",
+		"notice_period.1 week": "أسبوع",
+		"notice_period.2 weeks": "أسبوعين",
+		"notice_period.3 weeks": "ُثلاثة أسابيع",
+		"notice_period.1 month": "شهر",
+		"notice_period.2 months": "شهرين",
 		"reference_id_number": "رقم الهوية المرجعية",
 		"national_number": "الرقم القومي",
 		"enter_national_number": "أدخل الرقم القومي",
@@ -1594,7 +1652,9 @@
 		"average_score": "متوسط ​​درجة",
 		"reason_with_question_mark": "سبب؟",
 		"matching_score": "نتيجة المطابقة",
-		"applied": "مطبق"
+		"applied": "مطبق",
+		"rank": "التقييم",
+		"rank_application": "تقييم الطلب"
 	},
 	"candidate_search": {
 		"all_candidates": "كل المرشحين",

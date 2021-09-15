@@ -42,60 +42,73 @@
 			</div>
 
 			<div
-				*ngIf="jobPost.extra_details"
-				class="fixed-rectangle primary-border d-flex flex-column justify-content-center align-items-center rounded p-3 mb-1 mb-md-0"
+				*ngIf="
+					jobPost.extra_details?.expected_monthly_salary_to ||
+					jobPost.extra_details?.expected_monthly_salary_from
+				"
+				class="fixed-rectangle primary-border mr-2 d-flex flex-column justify-content-center align-items-center"
 			>
 				<div class="d-flex">
 					<span class="mr-2">{{ websiteSettings?.default_currency }}</span>
-					<div class="font-weight-bold text-headings f-16">
-						{{
-							jobPost.extra_details.expected_monthly_salary_from +
-								' - ' +
-								jobPost.extra_details.expected_monthly_salary_to
-						}}
+					<div class="font-weight-bold">
+						<span *ngIf="jobPost.extra_details?.expected_monthly_salary_from">
+							{{ jobPost.extra_details?.expected_monthly_salary_from }}
+						</span>
+						<span
+							*ngIf="
+								jobPost.extra_details?.expected_monthly_salary_to &&
+								jobPost.extra_details?.expected_monthly_salary_from
+							"
+							>-</span
+						>
+						<span *ngIf="jobPost.extra_details?.expected_monthly_salary_to">
+							{{ jobPost.extra_details?.expected_monthly_salary_to }}
+						</span>
 					</div>
 				</div>
-				<div class="fs-14 text-body">
-					<span class="mr-1">{{ 'man_power_plan.budget' | translate }}</span>
+			</div>
+			<div>
+				<hyr-job-post-pretty-status [status]="status"></hyr-job-post-pretty-status>
+				<div class="d-md-flex justify-content-md-end mb-2 mx-n1 flex-wrap" *ngIf="showActions">
+					<hyr-button
+						*ngFor="let action of actions"
+						classes="btn-outline-primary btn-sm mx-1 mt-1"
+						[label]="action.label"
+						(clicked)="performAction(action)"
+					></hyr-button>
 				</div>
 			</div>
 		</div>
-		<div>
-			<hyr-job-post-pretty-status [status]="status"></hyr-job-post-pretty-status>
-			<div class="d-md-flex justify-content-md-end mb-2 mx-n1 flex-wrap" *ngIf="showActions">
-				<hyr-button
-					*ngFor="let action of actions"
-					classes="btn-outline-primary btn-sm mx-1 mt-1"
-					[label]="action.label"
-					(clicked)="performAction(action)"
-				></hyr-button>
-			</div>
-		</div>
 	</div>
-</div>
 
-<ng-template #expiryDateModal let-modal>
-	<div>
-		<div class="modal-header">
-			<h4 class="modal-title" id="modal-basic-title">
-				{{ 'man_power_plan.select_expiry_date' | translate }}
-			</h4>
-			<button type="button" class="close btn btn-outline-primary" aria-label="Close" (click)="modal.dismiss()">
-				<span class="material-icons" aria-hidden="true"> close </span>
-			</button>
+	<ng-template #expiryDateModal let-modal>
+		<div>
+			<div class="modal-header">
+				<h4 class="modal-title" id="modal-basic-title">
+					{{ 'man_power_plan.select_expiry_date' | translate }}
+				</h4>
+				<button
+					type="button"
+					class="close btn btn-outline-primary"
+					aria-label="Close"
+					(click)="modal.dismiss()"
+				>
+					<span class="material-icons" aria-hidden="true"> close </span>
+				</button>
+			</div>
+			<form [formGroup]="expiryDateForm">
+				<div class="modal-body">
+					<hyr-form-input [input]="expiryDate" [form]="expiryDateForm"></hyr-form-input>
+				</div>
+				<div class="modal-footer">
+					<hyr-button
+						label="man_power_plan.save"
+						classes="btn-outline-primary"
+						[disabled]="expiryDateForm.invalid"
+						(clicked)="modal.close()"
+					></hyr-button>
+				</div>
+			</form>
 		</div>
-		<form [formGroup]="expiryDateForm">
-			<div class="modal-body">
-				<hyr-form-input [input]="expiryDate" [form]="expiryDateForm"></hyr-form-input>
-			</div>
-			<div class="modal-footer">
-				<hyr-button
-					label="man_power_plan.save"
-					classes="btn-outline-primary"
-					[disabled]="expiryDateForm.invalid"
-					(clicked)="modal.close()"
-				></hyr-button>
-			</div>
-		</form>
-	</div>
-</ng-template>
+	</ng-template>
+</div>

@@ -222,7 +222,7 @@ export class LeftNavService {
 										link: '/admin/dropdown-values/job-seeker/visa-management',
 									},
 									{
-										title: 'Locations',
+										title: 'settings.dropdown_values.locations',
 										link: '/admin/dropdown-values/job-seeker/locations',
 										hasPermission: true,
 									},
@@ -396,7 +396,7 @@ export class LeftNavService {
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.THEME_SETTINGS_LIST),
 					},
 					{
-						title: 'Questions Builder',
+						title: 'settings.questions_builder.questions_builder',
 						link: '/admin/job-question-builder',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.QUESTIONNAIRE_LIST),
 					},
@@ -411,7 +411,7 @@ export class LeftNavService {
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_LIST),
 						children: dictionaryCategories.map(category => {
 							return {
-								title: category.title,
+								title: `${category.title}`,
 								link: `/admin/dictionary/${category.link}`,
 								hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_LIST),
 								isDictionaryCategory: true,

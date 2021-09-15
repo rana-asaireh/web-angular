@@ -722,6 +722,16 @@ export class TalentAcquisitionFiltersServiceService {
 	}
 
 	getSectionCheckboxesList(list: any, fieldKey: string): any {
+		// attach notice period translations directly from translations files as notice period values are fixed
+		if (fieldKey === 'notice_period') {
+			list?.map((item: any) => {
+				if (item?.value?.job_seeker) {
+					item.value.job_seeker = this.translate.instant(
+						`talent_acquisition.notice_period.${item?.value?.job_seeker.toLowerCase()}`,
+					);
+				}
+			});
+		}
 		return (
 			(list &&
 				list.map((item: any) => {
