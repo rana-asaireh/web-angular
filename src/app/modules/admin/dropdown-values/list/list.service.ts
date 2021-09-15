@@ -20,7 +20,8 @@ export class ListService {
 			${options.name ? '&name=' + encodeURIComponent(options.name) : ''}
 			${options.status ? '&status=' + encodeURIComponent(options.status) : ''}
 			${options.startWith ? '&start_with=' + encodeURIComponent(options.startWith) : ''}
-			${options.sortBy ? '&sort=' + encodeURIComponent(options.sortBy) : ''}`,
+			${options.sortBy ? '&sort=' + encodeURIComponent(options.sortBy) : ''}
+			${'&exact_match=' + options.exact_match}`,
 			)
 			.pipe(
 				map((data: any) => {

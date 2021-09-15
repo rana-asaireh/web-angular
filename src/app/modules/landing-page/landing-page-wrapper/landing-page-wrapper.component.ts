@@ -43,7 +43,7 @@ export class LandingPageWrapperComponent implements OnInit, OnDestroy {
 		this.getJobsList(4);
 		// TODO: until we implement home page in db
 		this.samsung = location.hostname.includes('samsung');
-		this.coolinc = location.hostname.includes('coolinc');
+		this.coolinc = true; // location.hostname.includes('coolinc');
 		this.general =
 			location.hostname.includes('staging') ||
 			location.hostname.includes('localhost') ||
@@ -55,12 +55,12 @@ export class LandingPageWrapperComponent implements OnInit, OnDestroy {
 			combineLatest([
 				this.listService.getList(
 					apiPaths.admin.dropdownValues.sectors,
-					{ name: 'Hospitality-Corporation' },
+					{ name: 'Hospitality-Corporation', exact_match: true },
 					DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 				),
 				this.listService.getList(
 					apiPaths.admin.dropdownValues.sectors,
-					{ name: 'Hospitality-Restaurants' },
+					{ name: 'Hospitality-Restaurants', exact_match: true },
 					DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 				),
 			]).subscribe(([headOffice, restaurantSector]) => {
