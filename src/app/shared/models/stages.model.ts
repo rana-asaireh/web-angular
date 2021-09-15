@@ -52,6 +52,7 @@ export interface StageAction {
 	__v: number;
 	createdAt: Date;
 	updatedAt: Date;
+	translations: any;
 }
 
 export interface UpdateStageRequest {

@@ -1,5 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { ANALYTICS_BARS_DEFAULT_LIMIT } from '@shared/constants';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-analysis-bars',
@@ -13,7 +14,7 @@ export class AnalysisBarsComponent implements OnInit {
 	limit = ANALYTICS_BARS_DEFAULT_LIMIT;
 	defaultListLimit = ANALYTICS_BARS_DEFAULT_LIMIT;
 
-	constructor() {}
+	constructor(private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
 		this.getLimitedValues();
@@ -31,5 +32,9 @@ export class AnalysisBarsComponent implements OnInit {
 	showLess(): void {
 		this.limit = this.defaultListLimit;
 		this.getLimitedValues();
+	}
+
+	translateField(item: any): string {
+		return item[this.currentUserService.getCurrentLanguage().toUpperCase()]?.job_post || item;
 	}
 }

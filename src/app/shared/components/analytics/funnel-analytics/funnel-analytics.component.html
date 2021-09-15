@@ -20,6 +20,11 @@
 						[ngStyle]="{ width: (item.percentage ? item.percentage : 100) + '%' }"
 					></div>
 				</div>
+				<div class="col-3">
+					<span class="text-center font-weight-bold fs-12 text-primary mb-0">{{
+						translateField(item, 'dashboard')
+					}}</span>
+				</div>
 			</div>
 		</div>
 		<hyr-no-results-found

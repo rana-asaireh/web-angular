@@ -1,7 +1,7 @@
 import { Component, Input, OnInit, Output, EventEmitter, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { JobPost } from '@shared/models/job-post-item.model';
+import { JobPost, Status } from '@shared/models/job-post-item.model';
 import { JobPostListService } from '../../job-post-list.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -30,7 +30,7 @@ export class PublishedPostItemComponent implements OnInit {
 	@Output() deleteJobPostItem: EventEmitter<JobPost> = new EventEmitter();
 	@Output() reloadJobPost: EventEmitter<JobPost> = new EventEmitter();
 	@ViewChild('expiryDateModal') expiryDateModal: any;
-	status = '';
+	status!: Status;
 	shareToAgencyModalReference: NgbModalRef | null = null;
 	id = '';
 	actions: any[] = [];
@@ -68,7 +68,7 @@ export class PublishedPostItemComponent implements OnInit {
 
 	init(): void {
 		this.getStatus();
-		this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(this.status);
+		this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(this.status?.name);
 		this.agenciesString = this.getAgenciesString(this.jobPost);
 	}
 
@@ -82,12 +82,7 @@ export class PublishedPostItemComponent implements OnInit {
 	getStatus(): void {
 		const status_history = this.jobPost.status_history;
 		if (status_history.length !== 0) {
-			this.status = status_history[status_history.length - 1].status.name;
-		}
-		// check for expiry date
-		const expiryDate = new Date(this.jobPost.extra_details?.expiry_date || '');
-		if (this.jobPost.extra_details?.expiry_date && expiryDate < new Date()) {
-			this.status = this.status?.split(' - ')[0] + ' - Expired';
+			this.status = status_history[status_history.length - 1].status;
 		}
 	}
 

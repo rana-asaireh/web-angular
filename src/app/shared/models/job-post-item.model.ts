@@ -56,6 +56,7 @@ export interface Status {
 	__v: number;
 	createdAt: Date;
 	updatedAt: Date;
+	translations?: any;
 }
 
 export interface StatusHistory {
