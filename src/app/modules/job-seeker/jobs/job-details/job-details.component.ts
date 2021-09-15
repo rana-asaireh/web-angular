@@ -14,6 +14,9 @@ import { Benefit } from '@shared/models/benefits.model';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 import { Language } from '@shared/models/languages.model';
 import { LANGUAGE } from '@shared/constants';
+import { MetaService } from '@shared/services/meta.service';
+import { META_TAGS_NAMES } from '@shared/constants';
+import { Title } from '@angular/platform-browser';
 
 @Component({
 	selector: 'hyr-job-details',
@@ -28,6 +31,8 @@ export class JobDetailsComponent implements OnInit {
 		private modalService: NgbModal,
 		private websiteSettings: WebsiteSettingsService,
 		private currentUserService: CurrentUserService,
+		private metaService: MetaService,
+		private titleService: Title,
 	) {}
 	mainInfoList: any[] = [];
 	jobId: string | null = '';
@@ -44,8 +49,8 @@ export class JobDetailsComponent implements OnInit {
 			this.jobId = params.get('id') as string;
 			this.getJobDetails(this.jobId);
 		});
-		this.websiteSettings.getWebsiteSettings().subscribe((result: WebsiteSettings) => {
-			this.currency = result.default_currency;
+		this.websiteSettings.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
+			this.currency = settings.default_currency;
 		});
 	}
 
@@ -83,6 +88,15 @@ export class JobDetailsComponent implements OnInit {
 					});
 				}
 
+				this.metaService.updateMeta([
+					{ name: META_TAGS_NAMES.TITLE, content: data.basic_details.title },
+					{
+						name: META_TAGS_NAMES.DESCRIPTION,
+						content: data.extra_details.job_description.replace(/<\/?[^>]+(>|$)/g, ''),
+					},
+					{ name: META_TAGS_NAMES.TYPE, content: 'article' },
+				]);
+				this.titleService.setTitle(data.basic_details.title);
 				this.jobSeekerJobsService.resetMainInfoArray();
 
 				if (data.extra_details) {

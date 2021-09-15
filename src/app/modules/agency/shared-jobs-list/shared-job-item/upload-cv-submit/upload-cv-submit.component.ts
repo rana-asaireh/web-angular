@@ -129,8 +129,8 @@ export class UploadCvSubmitComponent implements OnInit {
 	}
 
 	getWebsiteSettings(): void {
-		this.websiteSettingsService.getWebsiteSettings().subscribe(data => {
-			this.websiteSettings = data;
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
+			this.websiteSettings = settings;
 		});
 	}
 }

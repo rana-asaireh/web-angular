@@ -17,6 +17,7 @@ export class OfferRequisitionSubmitComponent implements OnInit {
 	currentOfferRequisition: OfferRequisition | undefined;
 	isApproverFirst = true;
 	loaded = false;
+	inRange = false;
 
 	constructor(
 		private activatedRoute: ActivatedRoute,
@@ -29,7 +30,8 @@ export class OfferRequisitionSubmitComponent implements OnInit {
 	ngOnInit(): void {
 		this.type = this.activatedRoute.snapshot.paramMap.get('type');
 		this.activatedRoute.queryParams.subscribe(params => {
-			this.isApproverFirst = params.approvers_first;
+			this.isApproverFirst = params.approvers_first === 'true';
+			this.inRange = params.in_range === 'true';
 		});
 		this.loadOfferRequisition();
 	}
@@ -49,15 +51,29 @@ export class OfferRequisitionSubmitComponent implements OnInit {
 	submitOfferRequisition(data: any): void {
 		// initialize request payload
 		const request: OfferRequisition = {
-			org_structure: this.type === OFFER_REQUISITION_TYPE.ORGANIZATION,
-			org_structure_approvers: [],
-			approvers_first: true,
-			final_approvers: data.levels,
+			in_range_org_structure: true,
+			in_range_final_approvers: [],
+			above_range_org_structure: true,
+			above_range_final_approvers: [],
+			approvers_first: this.isApproverFirst,
 		};
+		if (this.inRange) {
+			request.in_range_org_structure = this.type === OFFER_REQUISITION_TYPE.ORGANIZATION;
+			request.in_range_final_approvers = data.levels;
+			request.above_range_org_structure = this.currentOfferRequisition
+				? this.currentOfferRequisition.above_range_org_structure
+				: true;
+			request.above_range_final_approvers = this.currentOfferRequisition?.above_range_final_approvers || [];
+		} else {
+			request.above_range_org_structure = this.type === OFFER_REQUISITION_TYPE.ORGANIZATION;
+			request.above_range_final_approvers = data.levels;
+			request.in_range_org_structure = this.currentOfferRequisition
+				? this.currentOfferRequisition.in_range_org_structure
+				: true;
+			request.in_range_final_approvers = this.currentOfferRequisition?.in_range_final_approvers || [];
+		}
 		this.currentOfferRequisition = request;
 		this.loading = true;
-
-		request.approvers_first = this.isApproverFirst;
 		this.offerRequisitionService.update(request).subscribe(
 			() => {
 				this.toast.show(this.translate.instant('settings.offer_settings.offer_requisition_success'), {

@@ -175,9 +175,6 @@
 			"dropdown_values.dropdown_values": "Dropdown Values",
 			"dropdown_values.job_seeker": "Job Seeker",
 			"dropdown_values.job_post": "Job Post",
-			"dropdown_values.hiring_sources": "Hiring Sources",
-			"dropdown_values.hiring_types": " Hiring Types",
-			"dropdown_values.visa_management": "Visa Management",
 			"dropdown_values.locations": "Locations",
 			"dropdown_values.locations.add_new_location": "Add New Location",
 			"dropdown_values.locations.edit_location": "Edit Location",
@@ -190,27 +187,30 @@
 			"dropdown_values.locations.delete_confirmation": "Are you sure you want to delete this location?",
 			"dropdown_values.locations.restore_confirmation": "Are you sure you want to restore this location?",
 			"dropdown_values.locations.show_on_map": "Show On Map",
-			"dropdown_values.education_levels": "Education Levels",
-			"dropdown_values.study_majors": "Study Majors",
-			"dropdown_values.experience_levels": "Experience Levels",
-			"dropdown_values.marital_statuses": "Marital Statuses",
-			"dropdown_values.visa_statuses": "Visa Statuses",
 			"upload_not_done": "File upload is not done yet",
 			"roles.list.header_text": "Roles List",
-			"theme.logo_theme": "Logo & theme",
+			"theme.branding_theme": "Branding & Theme",
+			"theme.logo_theme": "Logo & Theme",
+			"theme.website_social_media": "Website and Social Media",
 			"theme.primary_color": "Primary Color",
 			"theme.secondary_color": "Secondary Color",
 			"theme.heading_color": "Heading Color",
 			"theme.text_color": "Text Color",
 			"theme.change_logo": "Change Logo",
-			"theme.theme_updated_successfully": "Theme has been updated successfully",
+			"theme.theme_updated_successfully": "Theme updated successfully",
 			"theme.error_happened": "Error happened, while updating the theme",
 			"theme.update": "Update",
 			"theme.background_and_buttons": "Background And Buttons",
 			"theme.text_heading_color": "Text Heading Color",
 			"theme.global_text_colors": "Global Text Colors",
 			"theme.active_background_hover_color_buttons_icons_links": "Active Background, Hover Color, Buttons, Icons And Links",
-			"logo_theme": "Logo & theme",
+			"theme.fav_icon": "FavIcon",
+			"website_social_media.sharing_image": "Social Media Default Sharing Image",
+			"website_social_media.main_site_title": "Main Site Title",
+			"website_social_media.site_keywords": "Site Keywords",
+			"website_social_media.site_description": "Site Description",
+			"website_social_media.website_settings_updated_successfully": "Website Settings Updated Successfully",
+			"branding_theme": "Branding & theme",
 			"primary_color": "Primary Color",
 			"secondary_color": "Secondary Color",
 			"heading_color": "Heading Color",
@@ -1065,7 +1065,10 @@
 		"registration": {},
 		"landing": {},
 		"page": {},
-		"page_not_found": { "head": "عفوا هذه الصفحة غير موجودة", "body": "الصفحة التي تبحث عنها غير موجودة" },
+		"page_not_found": {
+			"head": "عفوا هذه الصفحة غير موجودة",
+			"body": "الصفحة التي تبحث عنها غير موجودة"
+		},
 		"man_power_plan": {
 			"job_code": "Job code",
 			"job_templates": "Job Templates",
@@ -1257,7 +1260,9 @@
 			"replacements": "Replacements",
 			"applicants_names": "Applicants names",
 			"copy_job_success": "job post copied and requested successfully",
-			"is_visible_on_job_seeker_side": "Is visible on job seeker side"
+			"is_visible_on_job_seeker_side": "Is visible on job seeker side",
+			"application_stages": "Application Stages",
+			"select_the_stages_you_want_to_use": "Select the stages you want to use:"
 		},
 		"talent_acquisition": {
 			"location": "Location",
@@ -1841,9 +1846,7 @@
 			"project": "مشروع",
 			"no_statistics_available": "لا توجد إحصائيات متاحة",
 			"top_keyword_searches_run": "يتم تشغيل أهم عمليات البحث عن الكلمات الرئيسية",
-			"dashboard": "لوحة القيادة",
-			"show_more": "عرض المزيد",
-			"show_less": "عرض أقل"
+			"dashboard": "لوحة القيادة"
 		},
 		"signup": {
 			"first_name": "الاسم الاول",
@@ -1950,7 +1953,9 @@
 			"dropdown_values.hiring_types": "انواع التوظيف",
 			"upload_not_done": "تحميل الملف لم ينته بعد",
 			"roles.list.header_text": "قائمة الأدوار",
-			"theme.logo_theme": "الشعار والموضوع",
+			"theme.logo_branding": "الشعار و العلامه التجارية",
+			"theme.logo_theme": "الشعار و القالب",
+			"theme.website_social_media": "الموقع و وسائل التواصل الاجتماعي",
 			"theme.primary_color": "لون أصلي",
 			"theme.secondary_color": "اللون الثانوي",
 			"theme.heading_color": "لون العنوان",
@@ -1962,8 +1967,14 @@
 			"theme.background_and_buttons": "الخلفية والأزرار",
 			"theme.text_heading_color": "لون عنوان النص",
 			"theme.global_text_colors": "ألوان النص العالمية",
-			"theme.active_background_hover_color_buttons_icons_links": "الخلفية النشطة ولون التمرير والأزرار والرموز والروابطs",
-			"logo_theme": "الشعار والموضوع",
+			"theme.active_background_hover_color_buttons_icons_links": "الخلفية النشطة ولون التمرير والأزرار والرموز والروابط",
+			"theme.fav_icon": "الايقونة الرئيسية",
+			"website_social_media.sharing_image": "صورة مشاركة الروابط الافتراضية",
+			"website_social_media.main_site_title": "العنوان الرئيسي للموقع",
+			"website_social_media.site_keywords": "الكلمات المفتاحية للموقع",
+			"website_social_media.site_description": "وصف الموقع",
+			"website_social_media.website_settings_updated_successfully": "تم تحديث اعدادت الموقع بنجاح",
+			"branding_theme": "الشعار و العلامة التجارية",
 			"primary_color": "لون أصلي",
 			"secondary_color": "اللون الثانوي",
 			"heading_color": "لون العنوان",
@@ -2798,7 +2809,10 @@
 		"registration": {},
 		"landing": {},
 		"page": {},
-		"page_not_found": { "head": "عفوا هذه الصفحة غير موجودة", "body": "الصفحة التي تبحث عنها غير موجودةة" },
+		"page_not_found": {
+			"head": "عفوا هذه الصفحة غير موجودة",
+			"body": "الصفحة التي تبحث عنها غير موجودةة"
+		},
 		"man_power_plan": {
 			"job_code": "كود الوظيفة",
 			"job_templates": "قوالب الوظائف",
@@ -2981,7 +2995,9 @@
 			"success": "تمت العملية بنجاح",
 			"publish_job_post_confirmation_title": "نشر الوظيفة",
 			"publish_job_post_confirmation_body": "هل أنت متأكد أنك تريد نشر هذا المنصب الوظيفي؟",
-			"is_visible_on_job_seeker_side": "ظاهر للباحث عن عمل"
+			"is_visible_on_job_seeker_side": "ظاهر للباحث عن عمل",
+			"application_stages": "مراحل التقديم للوظيفة",
+			"select_the_stages_you_want_to_use": "حدد المراحل التي تريد استخدامها:"
 		},
 		"talent_acquisition": {
 			"location": "موقع",
@@ -3464,6 +3480,9 @@
 			"submitted_successfully": "تم الإرسال بنجاح",
 			"scripts": "نصوص"
 		},
-		"data_translations": { "Engineering & Construction": "الهندسة و البناء", "Afghanistan": "افغانستان" }
+		"data_translations": {
+			"Engineering & Construction": "الهندسة و البناء",
+			"Afghanistan": "افغانستان"
+		}
 	}
 }

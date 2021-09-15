@@ -277,6 +277,15 @@
 		</div>
 	</div>
 	<div class="bg-white primary-border primary-radius light-shadow mt-3" *ngIf="isFullDetails">
+		<hyr-job-stage-list
+			*ngIf="stageList"
+			[form]="form"
+			[stageClone]="formInitialValue?.stages_clone || []"
+			[stageList]="stageList"
+			[numberOfApplications]="numberOfApplications"
+		></hyr-job-stage-list>
+	</div>
+	<div class="bg-white primary-border primary-radius light-shadow mt-3" *ngIf="isFullDetails">
 		<div class="page-head py-3">
 			<h2 class="fs-16 m-0">
 				{{ 'man_power_plan.job_description' | translate }}

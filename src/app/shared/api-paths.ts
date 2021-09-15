@@ -335,6 +335,7 @@ export const apiPaths = {
 			copy: `${environment.apiPath}/job-post/{id}/copy`,
 			getBulkJobPostsTemplate: `${environment.apiPath}/job-post/bulk-job-posts-template`,
 			uploadBulkJobPosts: `${environment.apiPath}/job-post/bulk-job-posts-import`,
+			getStages: `${environment.apiPath}/application-stages/for-job-post`,
 		},
 		stagesBuilder: {
 			// TODO: update to the right paths
@@ -391,6 +392,7 @@ export const apiPaths = {
 		uploadDocument: `${environment.apiPath}/job-applications/{applicationId}/document`,
 		myJobsStatistics: `${environment.apiPath}/application-stages/jobseeker`,
 		suggestedJobs: `${environment.apiPath}/job-post/suggested`,
+		withdrawJobApplication: environment.apiPath + '/job-applications/{id}',
 	},
 	files: {
 		upload: environment.apiPath + '/files/',
@@ -402,7 +404,8 @@ export const apiPaths = {
 	settings: {
 		updateTheme: environment.apiPath + '/theme-settings/',
 		getTheme: environment.apiPath + '/theme-settings/',
-		getWebsiteSettings: environment.apiPath + '/website-settings',
+		getWebsiteSettings: environment.apiPath + '/settings',
+		updateWebsiteSettings: environment.apiPath + '/website-settings/site-settings',
 		currentCountryLookup: `https://ipinfo.io`,
 	},
 	candidate_search: {

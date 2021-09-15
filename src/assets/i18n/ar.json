@@ -170,7 +170,9 @@
 		"upload_not_done": "تحميل الملف لم ينته بعد",
 		"roles.list.header_text": "قائمة الأدوار",
 		"theme": {
-			"logo_theme": "الشعار والموضوع",
+			"logo_branding": "الشعار و العلامه التجارية",
+			"logo_theme": "الشعار و القالب",
+            "website_social_media": "الموقع و وسائل التواصل الاجتماعي",
 			"primary_color": "لون أصلي",
 			"secondary_color": "اللون الثانوي",
 			"heading_color": "لون العنوان",
@@ -182,9 +184,17 @@
 			"background_and_buttons": "الخلفية والأزرار",
 			"text_heading_color": "لون عنوان النص",
 			"global_text_colors": "ألوان النص العالمية",
-			"active_background_hover_color_buttons_icons_links": "الخلفية النشطة ولون التمرير والأزرار والرموز والروابطs"
+			"active_background_hover_color_buttons_icons_links": "الخلفية النشطة ولون التمرير والأزرار والرموز والروابط",
+            "fav_icon": "الايقونة الرئيسية"
 		},
-		"logo_theme": "الشعار والموضوع",
+        "website_social_media": {
+            "sharing_image": "صورة مشاركة الروابط الافتراضية",
+            "main_site_title": "العنوان الرئيسي للموقع",
+            "site_keywords": "الكلمات المفتاحية للموقع",
+            "site_description": "وصف الموقع",
+            "website_settings_updated_successfully": "تم تحديث اعدادت الموقع بنجاح"
+        },
+		"branding_theme": "الشعار و العلامة التجارية",
 		"primary_color": "لون أصلي",
 		"secondary_color": "اللون الثانوي",
 		"heading_color": "لون العنوان",
@@ -565,7 +575,9 @@
 			"yearly": "سنوي",
 			"salary_benefits": "مزايا الراتب",
 			"show_yearly_benefits": "عرض الفوائد السنوية",
-			"no_units_found": "لا توجد وحدات"
+			"no_units_found": "لا توجد وحدات",
+			"in_range_offer_requisition": "طلب عرض في النطاق",
+			"above_range_offer_requisition": "طلب العرض فوق النطاق"
 		},
 		"email_templates": {
 			"email_templates": "قوالب البريد الإلكتروني",
@@ -1228,7 +1240,9 @@
 		"success": "تمت العملية بنجاح",
 		"publish_job_post_confirmation_title": "نشر الوظيفة",
 		"publish_job_post_confirmation_body": "هل أنت متأكد أنك تريد نشر هذا المنصب الوظيفي؟",
-		"is_visible_on_job_seeker_side": "ظاهر للباحث عن عمل"
+		"is_visible_on_job_seeker_side": "ظاهر للباحث عن عمل",
+		"application_stages": "مراحل التقديم للوظيفة",
+		"select_the_stages_you_want_to_use": "حدد المراحل التي تريد استخدامها:"
 	},
 	"talent_acquisition": {
 		"location": "موقع",
