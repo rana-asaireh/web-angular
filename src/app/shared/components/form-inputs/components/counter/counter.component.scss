@@ -2,10 +2,10 @@
 
 .form-control[readonly],
 .input-group-text {
-	background-color: $readonly-bg;
+	background-color: $white;
 }
 input {
-	border: 1px solid #eeeeee;
+	border: 1px solid var(--primary);
 	box-sizing: border-box;
 	margin: 0;
 	outline: none;
