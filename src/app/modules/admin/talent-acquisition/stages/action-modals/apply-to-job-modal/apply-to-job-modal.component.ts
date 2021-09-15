@@ -43,7 +43,6 @@ export class ApplyToJobModalComponent implements OnInit {
 			.getJobsList(this.currentJobPost || '', event?.data?.term)
 			.subscribe((jobsList: any) => {
 				this.jobsList.options = jobsList.docs.map((job: any, index: any) => {
-					console.log(this.formatDropdownItemLabel(job));
 					return {
 						id: index,
 						key: job._id,
