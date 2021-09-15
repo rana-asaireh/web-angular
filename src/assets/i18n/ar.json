@@ -57,8 +57,8 @@
 		"no_statistics_available": "لا توجد إحصائيات متاحة",
 		"top_keyword_searches_run": "يتم تشغيل أهم عمليات البحث عن الكلمات الرئيسية",
 		"dashboard": "لوحة القيادة",
-        "show_more": "عرض المزيد",
-        "show_less": "عرض أقل"
+		"show_more": "عرض المزيد",
+		"show_less": "عرض أقل"
 	},
 	"signup": {
 		"first_name": "الاسم الاول",
@@ -172,7 +172,7 @@
 		"theme": {
 			"logo_branding": "الشعار و العلامه التجارية",
 			"logo_theme": "الشعار و القالب",
-            "website_social_media": "الموقع و وسائل التواصل الاجتماعي",
+			"website_social_media": "الموقع و وسائل التواصل الاجتماعي",
 			"primary_color": "لون أصلي",
 			"secondary_color": "اللون الثانوي",
 			"heading_color": "لون العنوان",
@@ -185,15 +185,15 @@
 			"text_heading_color": "لون عنوان النص",
 			"global_text_colors": "ألوان النص العالمية",
 			"active_background_hover_color_buttons_icons_links": "الخلفية النشطة ولون التمرير والأزرار والرموز والروابط",
-            "fav_icon": "الايقونة الرئيسية"
+			"fav_icon": "الايقونة الرئيسية"
 		},
-        "website_social_media": {
-            "sharing_image": "صورة مشاركة الروابط الافتراضية",
-            "main_site_title": "العنوان الرئيسي للموقع",
-            "site_keywords": "الكلمات المفتاحية للموقع",
-            "site_description": "وصف الموقع",
-            "website_settings_updated_successfully": "تم تحديث اعدادت الموقع بنجاح"
-        },
+		"website_social_media": {
+			"sharing_image": "صورة مشاركة الروابط الافتراضية",
+			"main_site_title": "العنوان الرئيسي للموقع",
+			"site_keywords": "الكلمات المفتاحية للموقع",
+			"site_description": "وصف الموقع",
+			"website_settings_updated_successfully": "تم تحديث اعدادت الموقع بنجاح"
+		},
 		"branding_theme": "الشعار و العلامة التجارية",
 		"primary_color": "لون أصلي",
 		"secondary_color": "اللون الثانوي",
@@ -951,8 +951,9 @@
 		"skills_length_invalid": "يجب عليك اختيار 3 إلى 5 مهارات",
 		"empty_section": "غير متاح",
 		"suggested_jobs": "الوظائف المقترحةs",
-        "driving_license.false": "لا",
-        "driving_license.true": "نعم"
+		"driving_license.false": "لا",
+		"driving_license.true": "نعم",
+		"job": "المسمى الوظيفي"
 	},
 	"others": {
 		"import": "استيراد",
