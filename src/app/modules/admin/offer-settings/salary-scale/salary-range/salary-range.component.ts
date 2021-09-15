@@ -7,6 +7,7 @@ import { Pagination } from '@shared/models/pagination.model';
 import { SalaryRangesList, SalaryRange, SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { TableColumn, TableRow } from '@shared/models/table.model';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { SalaryScaleService } from '../service/salary-scale.service';
 import { SalaryRangeService } from './salary-range.service';
 import { SubmitSalaryRangeComponent } from './submit-salary-range/submit-salary-range.component';
@@ -27,6 +28,7 @@ export class SalaryRangeComponent implements OnInit {
 		name: '',
 	};
 	noResultsFound = false;
+	defaultCurrency = '';
 
 	constructor(
 		private salaryScaleService: SalaryScaleService,
@@ -34,9 +36,13 @@ export class SalaryRangeComponent implements OnInit {
 		private translateService: TranslateService,
 		private salaryRangeService: SalaryRangeService,
 		private toastService: ToastService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
+			this.defaultCurrency = settings.default_currency;
+		});
 		this.salaryScaleService.getSalaryScaleLevels().subscribe(result => {
 			this.levels = result;
 			this.columns = result.map(level => {
@@ -45,7 +51,9 @@ export class SalaryRangeComponent implements OnInit {
 				};
 			});
 			this.columns.push({
-				label: this.translateService.instant('settings.internal_benchmarking.range'),
+				label: this.translateService.instant('settings.internal_benchmarking.range', {
+					currency: this.defaultCurrency,
+				}),
 			});
 			this.columns.push({
 				label: this.translateService.instant('settings.internal_benchmarking.action'),
