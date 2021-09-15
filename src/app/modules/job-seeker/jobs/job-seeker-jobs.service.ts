@@ -145,4 +145,12 @@ export class JobSeekerJobsService {
 			});
 		});
 	}
+
+	/**
+	 * withdraw job application
+	 * @return Observable
+	 */
+	withdrawJobApplication(id: string): Observable<any> {
+		return this.http.delete(apiPaths.jobSeeker.withdrawJobApplication.replace('{id}', id));
+	}
 }
