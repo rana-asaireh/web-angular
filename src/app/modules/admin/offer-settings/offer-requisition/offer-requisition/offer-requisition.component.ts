@@ -18,16 +18,32 @@ import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 export class OfferRequisitionComponent implements OnInit {
 	formGroup = new FormGroup({});
 	currentRequisition: OfferRequisition | undefined;
-	fixedCheckBox = new Checkbox({
-		key: 'fixed-check',
+	inRangeFixedCheckBox = new Checkbox({
+		key: 'in_range_fixed_check',
 		label: '',
 		config: {
 			hideTopLabel: true,
 			isCard: false,
 		},
 	});
-	orgCheckBox = new Checkbox({
-		key: 'org-check',
+	inRangeOrgCheckBox = new Checkbox({
+		key: 'in_range_org_check',
+		label: '',
+		config: {
+			hideTopLabel: true,
+			isCard: false,
+		},
+	});
+	aboveRangeFixedCheckBox = new Checkbox({
+		key: 'above_range_fixed_check',
+		label: '',
+		config: {
+			hideTopLabel: true,
+			isCard: false,
+		},
+	});
+	aboveRangeOrgCheckBox = new Checkbox({
+		key: 'above_range_org_check',
 		label: '',
 		config: {
 			hideTopLabel: true,
@@ -49,6 +65,7 @@ export class OfferRequisitionComponent implements OnInit {
 			required: true,
 		},
 	});
+
 	constructor(
 		public modalService: NgbModal,
 		private inputsService: InputsGeneratorService,
@@ -58,8 +75,10 @@ export class OfferRequisitionComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.formGroup = this.inputsService.generateFormGroup([
-			this.fixedCheckBox,
-			this.orgCheckBox,
+			this.inRangeFixedCheckBox,
+			this.inRangeOrgCheckBox,
+			this.aboveRangeFixedCheckBox,
+			this.aboveRangeOrgCheckBox,
 			this.isApproverFirst,
 		]);
 		this.loadData();
@@ -67,29 +86,44 @@ export class OfferRequisitionComponent implements OnInit {
 	loadData(): void {
 		this.offerService.get().subscribe((result: OfferRequisition) => {
 			this.currentRequisition = result;
-			this.formGroup.get('org-check')?.patchValue(this.currentRequisition?.org_structure);
-			this.formGroup.get('fixed-check')?.patchValue(!this.currentRequisition?.org_structure);
-			this.formGroup.get('approvers_first')?.patchValue(this.currentRequisition?.approvers_first);
+			this.formGroup.patchValue({
+				in_range_fixed_check: !this.currentRequisition?.in_range_org_structure,
+				in_range_org_check: this.currentRequisition?.in_range_org_structure,
+				above_range_fixed_check: !this.currentRequisition?.above_range_org_structure,
+				above_range_org_check: this.currentRequisition?.above_range_org_structure,
+				approvers_first: this.currentRequisition?.approvers_first,
+			});
 		});
 	}
-	orgStructureModal(): void {
+	orgStructureModal(inRange: boolean): void {
 		const modal = this.modalService.open(OfferRequisitionOrgModalComponent, { centered: true });
 		modal.result.then(
 			(result: any) => {
 				if (!result) {
-					if (this.currentRequisition && this.currentRequisition.hasOwnProperty('org_structure')) {
-						this.currentRequisition.org_structure = true;
-						this.currentRequisition.org_structure_approvers = [];
-						this.currentRequisition.approvers_first = this.formGroup.controls.approvers_first.value;
-						this.currentRequisition.final_approvers = [];
-					}
-
-					this.offerService.update(this.currentRequisition).subscribe(() => {
+					const request: OfferRequisition = {
+						in_range_org_structure:
+							inRange ||
+							(this.currentRequisition ? this.currentRequisition?.in_range_org_structure : true),
+						in_range_final_approvers: inRange
+							? []
+							: this.currentRequisition?.in_range_final_approvers || [],
+						above_range_org_structure:
+							!inRange ||
+							(this.currentRequisition ? this.currentRequisition.above_range_org_structure : true),
+						above_range_final_approvers: !inRange
+							? []
+							: this.currentRequisition?.above_range_final_approvers || [],
+						approvers_first: this.formGroup.controls.approvers_first.value,
+					};
+					this.offerService.update(request).subscribe(() => {
 						this.loadData();
 					});
 				} else {
 					this.router.navigate(['/admin/offer-settings/offer-requisition/org'], {
-						queryParams: { approvers_first: this.formGroup.controls.approvers_first.value },
+						queryParams: {
+							approvers_first: this.formGroup.controls.approvers_first.value,
+							in_range: inRange,
+						},
 					});
 				}
 			},
