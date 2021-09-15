@@ -107,6 +107,8 @@ export class ThemeFormComponent implements OnInit {
 	}
 
 	onSubmit(): void {
-		this.formSubmitted.emit(this.formGroup.value);
+		if (this.formGroup.valid) {
+			this.formSubmitted.emit(this.formGroup.value);
+		}
 	}
 }
