@@ -21,11 +21,7 @@
 				(applicationRated)="reloadApplication.emit()"
 				(applicationRanked)="reloadApplication.emit()"
 			></hyr-applicant-actions-list>
-			<<<<<<< HEAD
-			<span class="text-primary fs-13 pl-md-2">{{ applicantData.current_stage?.stage?.name }}</span>
-			=======
 			<span class="text-primary fs-13 pl-3">{{ translateField(applicantData.current_stage?.stage) }}</span>
-			>>>>>>> b0cb3b52561847b7b9e29621d05c509c072b1fe6
 		</div>
 	</div>
 
@@ -62,15 +58,8 @@
 				<div
 					class="primary-radius primary-border d-flex flex-column align-items-center justify-content-center bg-white p-3 mx-md-1 mb-1 mb-md-0"
 				>
-					<<<<<<< HEAD
-					<h6 class="fs-16 text-headings">{{ applicantData.jobseeker?.highest_education?.job_post }}</h6>
-					<h6 class="fs-16 text-headings" *ngIf="!applicantData.jobseeker?.highest_education?.job_post">-</h6>
-					=======
 					<h6 class="fs-14 text-black">{{ translateField(applicantData.jobseeker?.highest_education) }}</h6>
 					<h6 class="fs-14 text-black" *ngIf="!applicantData.jobseeker?.highest_education?.job_post">-</h6>
-					>>>>>>> b0cb3b52561847b7b9e29621d05c509c072b1fe6
-					<span *ngIf="!applicantData.jobseeker?.highest_education?.job_post"></span>
-					<span class="fs-14 text-body">{{ 'talent_acquisition.highest_education' | translate }}</span>
 				</div>
 			</div>
 			<div class="col-md-3">
