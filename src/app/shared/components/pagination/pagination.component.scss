@@ -10,6 +10,12 @@ ngb-pagination ::ng-deep ul > li:not(.active) > a {
 ngb-pagination ::ng-deep ul > li.active > a {
 	z-index: 0 !important;
 }
+ngb-pagination ::ng-deep ul > li.active {
+	.page-link {
+		background-color: var(--primary);
+		border-color: var(--primary);
+	}
+}
 
 ngb-pagination ::ng-deep ul > li.disabled {
 	&:first-child,

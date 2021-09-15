@@ -55,9 +55,11 @@
 			*ngFor="let applicantData of applicantsList.docs"
 		></hyr-applicant-card>
 
-		<div class="no-results-msg text-capitalize" *ngIf="!applicantsList?.totalDocs">
-			<span class="material-icons fs-60"> plagiarism </span>
-			{{ 'talent_acquisition.no_applicants_in_this_stage' | translate }}
+		<div class="no-results-msg text-capitalize bg-white py-5" *ngIf="!applicantsList?.totalDocs">
+			<img src="../../../../assets/images/no-result/n-result.svg" class="w-12_5" alt="" />
+			<span class="mt-2 fs-16 text-body">
+				{{ 'talent_acquisition.no_applicants_in_this_stage' | translate }}
+			</span>
 		</div>
 
 		<hyr-pagination

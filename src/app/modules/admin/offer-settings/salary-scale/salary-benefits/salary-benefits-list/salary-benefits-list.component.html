@@ -21,10 +21,10 @@
 	</div>
 	<div class="d-flex flex-column pt-2" *ngIf="benefitsList && benefitsList.docs.length">
 		<div class="p-3 bg-white primary-border mb-2" *ngFor="let benefit of benefitsList.docs; let index = index">
-			<div class="d-flex justify-content-between text-capitalize">
-				<div class="col-md-8">
+			<div class="d-md-flex justify-content-between text-capitalize">
+				<div class="col-md-8 px-0">
 					<div class="d-flex w-100">
-						<div class="d-flex flex-column col-md-6">
+						<div class="d-flex flex-column col-md-6 px-0">
 							<!-- <div class="border-bottom py-2 mb-2">
 								<label class="font-weight-bold">{{
 									'settings.offer_settings.project_name' | translate
@@ -34,38 +34,38 @@
 								>
 							</div> -->
 							<div class="border-bottom py-2 mb-2">
-								<label class="font-weight-bold">{{
+								<label class="font-weight-bold text-headings">{{
 									'settings.offer_settings.project_location' | translate
 								}}</label>
-								<span class="text-black px-3"
+								<span class="text-body px-3"
 									>: {{ benefit.city?.job_post
 									}}<span *ngIf="benefit.city && benefit.country">,</span>
 									{{ benefit.country?.job_post }}</span
 								>
 							</div>
 							<div class="border-bottom py-2 mb-2">
-								<label class="font-weight-bold">{{
+								<label class="font-weight-bold text-headings">{{
 									'settings.offer_settings.candidate_nationality' | translate
 								}}</label>
-								<span class="text-black px-3"> {{ getBenefitNationalities(benefit) }}</span>
+								<span class="text-body px-3"> {{ getBenefitNationalities(benefit) }}</span>
 							</div>
 						</div>
 					</div>
 					<div class="d-flex flex-column w-100">
-						<label class="my-2 py-2 font-weight-bold">{{
+						<label class="py-2 font-weight-bold text-headings">{{
 							'settings.offer_settings.benefits' | translate
 						}}</label>
 						<div class="row w-100">
 							<div
-								class="d-flex flex-column col-md-6 col-lg-4 py-2 mb-2 fs-14"
+								class="d-flex flex-column col-md-6 col-lg-4 py-2 fs-14"
 								*ngFor="let jobBenefit of benefit.benefits"
 							>
 								<div class="p-3 bg-body">
-									<label class="font-weight-bold pr-2">{{ jobBenefit.name }}</label>
-									<span class="text-black px-3" *ngIf="jobBenefit.details.amount">
+									<label class="text-body pr-2">{{ jobBenefit.name }}</label>
+									<span class="text-body px-3" *ngIf="jobBenefit.details.amount">
 										{{ jobBenefit.details.amount }} {{ defaultCurrency }}
 									</span>
-									<span class="text-black px-3" *ngIf="jobBenefit.details.percentage">
+									<span class="text-body px-3" *ngIf="jobBenefit.details.percentage">
 										{{ jobBenefit.details.percentage }} %
 									</span>
 								</div>
@@ -91,14 +91,14 @@
 					}}</label>
 					<hyr-button
 						[routerLink]="'./submit/' + benefit._id"
-						classes="primary-border mx-2"
+						classes="primary-border text-danger mx-md-2"
 						icon="create"
 						*ngIf="canUpdate && !benefit.deleted"
 					>
 					</hyr-button>
 					<hyr-button
 						[icon]="benefit.deleted ? 'restore' : 'delete'"
-						classes="primary-border"
+						classes="primary-border text-primary mx-2 mx-md-0"
 						*ngIf="canDelete"
 						(clicked)="showConfirmDeleteRestoreModal(benefit, index)"
 					>

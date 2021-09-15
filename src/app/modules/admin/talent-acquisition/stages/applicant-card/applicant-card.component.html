@@ -38,7 +38,9 @@
 		</div>
 		<div class="col-md-7 d-md-flex justify-content-md-end align-items-center p-3">
 			<div class="d-flex flex-column col-md-5 px-0 px-md-2" *ngIf="applicantData?.jobseeker?.skills?.length">
-				<span class="text-headings fs-16 font-weight-bold">{{ 'talent_acquisition.skills' | translate }}</span>
+				<span class="text-headings fs-16 font-weight-bold text-right">{{
+					'talent_acquisition.skills' | translate
+				}}</span>
 				<div *ngFor="let field of applicantData?.jobseeker?.skills" class="mb-1 fs-12">
 					<hyr-skill-item height="5px" [field]="field"></hyr-skill-item>
 				</div>
