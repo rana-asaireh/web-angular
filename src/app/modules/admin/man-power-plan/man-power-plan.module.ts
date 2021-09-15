@@ -32,6 +32,7 @@ import { SharedApplicationItemStatusComponent } from './job-posts-list/shared-ap
 import { CopyJobPostModalComponent } from './job-posts-list/job-actions/copy-job-post-modal/copy-job-post-modal.component';
 import { JobPostImportComponent } from './job-posts-list/job-post-import/job-post-import.component';
 import { JobPostImportModalComponent } from './job-posts-list/job-post-import/job-post-import-modal/job-post-import-modal.component';
+import { JobStageListComponent } from './job-posts-list/job-submit/job-stage-list/job-stage-list.component';
 
 @NgModule({
 	declarations: [
@@ -62,6 +63,7 @@ import { JobPostImportModalComponent } from './job-posts-list/job-post-import/jo
 		CopyJobPostModalComponent,
 		JobPostImportComponent,
 		JobPostImportModalComponent,
+		JobStageListComponent,
 	],
 	imports: [
 		CommonModule,

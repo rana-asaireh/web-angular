@@ -40,7 +40,7 @@ export class DropdownComponent implements OnInit, OnChanges {
 		};
 	}
 
-	search(event: any): any {
+	searched(event: any): any {
 		// scroll all the way up before firing the dropdownSearch event
 
 		const scrollContainer = this.select.element.querySelector('.ng-dropdown-panel-items');
@@ -57,7 +57,7 @@ export class DropdownComponent implements OnInit, OnChanges {
 		this.dropdownChanged.emit({ id, input: this.input });
 	}
 
-	remove(id: string): void {
+	removed(id: string): void {
 		this.dropdownRemove.emit({ id });
 	}
 

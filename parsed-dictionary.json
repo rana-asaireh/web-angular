@@ -1260,7 +1260,9 @@
 			"replacements": "Replacements",
 			"applicants_names": "Applicants names",
 			"copy_job_success": "job post copied and requested successfully",
-			"is_visible_on_job_seeker_side": "Is visible on job seeker side"
+			"is_visible_on_job_seeker_side": "Is visible on job seeker side",
+			"application_stages": "Application Stages",
+			"select_the_stages_you_want_to_use": "Select the stages you want to use:"
 		},
 		"talent_acquisition": {
 			"location": "Location",
@@ -2993,7 +2995,9 @@
 			"success": "تمت العملية بنجاح",
 			"publish_job_post_confirmation_title": "نشر الوظيفة",
 			"publish_job_post_confirmation_body": "هل أنت متأكد أنك تريد نشر هذا المنصب الوظيفي؟",
-			"is_visible_on_job_seeker_side": "ظاهر للباحث عن عمل"
+			"is_visible_on_job_seeker_side": "ظاهر للباحث عن عمل",
+			"application_stages": "مراحل التقديم للوظيفة",
+			"select_the_stages_you_want_to_use": "حدد المراحل التي تريد استخدامها:"
 		},
 		"talent_acquisition": {
 			"location": "موقع",
