@@ -58,8 +58,11 @@
 				<div
 					class="primary-radius primary-border d-flex flex-column align-items-center justify-content-center bg-white p-3 mx-md-1 mb-1 mb-md-0"
 				>
-					<h6 class="fs-16 text-headings">{{ translateField(applicantData.jobseeker?.highest_education) }}</h6>
+					<h6 class="fs-16 text-headings">
+						{{ translateField(applicantData.jobseeker?.highest_education) }}
+					</h6>
 					<h6 class="fs-14 text-black" *ngIf="!applicantData.jobseeker?.highest_education?.job_post">-</h6>
+					<span class="fs-14 text-body">{{ 'talent_acquisition.highest_education' | translate }}</span>
 				</div>
 			</div>
 			<div class="col-md-3">
@@ -89,7 +92,7 @@
 				<div
 					class="primary-radius primary-border d-flex flex-column align-items-center justify-content-center bg-white p-3 mx-md-1"
 				>
-					<h6 class="fs-14 text-black" *ngIf="applicantData.jobseeker?.nationality?.job_post">
+					<h6 class="fs-16 text-headings" *ngIf="applicantData.jobseeker?.nationality?.job_post">
 						{{ translateField(applicantData.jobseeker?.nationality) }}
 					</h6>
 					<h6 *ngIf="!applicantData.jobseeker?.nationality?.job_post">-</h6>
