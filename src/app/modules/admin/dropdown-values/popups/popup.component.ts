@@ -8,6 +8,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { DictionaryService } from '../../dictionary/services/dictionary.service';
 
 @Component({
 	selector: 'hyr-create-popup',
@@ -20,6 +21,7 @@ export class CreatePopupComponent implements OnInit {
 	@Input() inputs: {
 		inputName: string;
 		inputValue: string;
+		fields?: any;
 	}[] = [];
 
 	inputNames: string[] = [];
@@ -64,17 +66,28 @@ export class CreatePopupComponent implements OnInit {
 	});
 	uploadedLogo: any;
 	fileUploadDone = true;
-
+	translationInputs: InputBase[] = [];
+	translationInputSchema: InputBase<string> = new TextBox({
+		key: '',
+		type: 'text',
+		label: '',
+		validation: { required: true },
+		config: {
+			classes: 'w-100',
+		},
+	});
 	constructor(
 		public activeModal: NgbActiveModal,
 		private inputsGeneratorService: InputsGeneratorService,
 		private toast: ToastService,
 		private translate: TranslateService,
+		private dictonaryService: DictionaryService,
 	) {
 		this.modal = activeModal;
 	}
 
 	ngOnInit(): void {
+		this.dictonaryService.getAllLanguages().subscribe();
 		this.inputNames = this.inputs.map(input => input.inputName);
 		const inputsArray: InputBase<any>[] = [];
 		this.inputs.forEach(input => {
@@ -95,15 +108,28 @@ export class CreatePopupComponent implements OnInit {
 					this.icon.value = input.inputValue;
 					inputsArray.push(this.icon);
 					break;
-
+				case 'translations':
+					this.translationInputs = input.fields.map((field: any) => {
+						return {
+							...this.translationInputSchema,
+							key: field.inputName,
+							label: field.inputName,
+							value: field.inputValue,
+						};
+					});
+					break;
 				default:
 					break;
 			}
 		});
 		this.form = this.inputsGeneratorService.generateFormGroup(inputsArray);
+		this.form.addControl('translations', this.inputsGeneratorService.generateFormGroup(this.translationInputs));
 		this.fileUploadDone = this.inputNames.indexOf('icon') <= -1;
 	}
 
+	get translationsFormGroup(): FormGroup {
+		return this.form.get('translations') as FormGroup;
+	}
 	onSubmit(): void {
 		this.closeModal();
 	}
