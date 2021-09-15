@@ -2,12 +2,12 @@ import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angu
 import { FormGroup } from '@angular/forms';
 import { CategoriesService } from '../select-category/categories.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { StandardEvaluationFormComponent } from '../../standard-evaluation/standard-evaluation-form/standard-evaluation-form.component';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ADMIN_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { EvaluationFormLayoutPreviewComponent } from '../../../settings/theme/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
 
 @Component({
 	selector: 'hyr-submit-evaluation-form',
@@ -209,7 +209,7 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 			return;
 		}
 		const categories = this.generateEvaluationFormPayload().categories;
-		const modal = this.modalService.open(StandardEvaluationFormComponent, {
+		const modal = this.modalService.open(EvaluationFormLayoutPreviewComponent, {
 			centered: true,
 			scrollable: true,
 			size: 'xl',

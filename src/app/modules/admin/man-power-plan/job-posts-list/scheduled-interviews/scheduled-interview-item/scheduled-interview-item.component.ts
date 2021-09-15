@@ -14,7 +14,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { getDifferenceInDays } from '@shared/utilities/dates';
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 import { EvaluationFormService } from 'src/app/modules/admin/evaluation-form/service/evaluation-form.service';
-import { StandardEvaluationFormComponent } from 'src/app/modules/admin/evaluation-form/standard-evaluation/standard-evaluation-form/standard-evaluation-form.component';
+import { EvaluationFormLayoutPreviewComponent } from 'src/app/modules/admin/settings/theme/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 
 @Component({
@@ -126,7 +126,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 
 	openEvaluationFormModal(formValue?: any, score?: number): void {
 		const form: FormGroup = new FormGroup({});
-		const modal = this.modalService.open(StandardEvaluationFormComponent, {
+		const modal = this.modalService.open(EvaluationFormLayoutPreviewComponent, {
 			centered: true,
 			scrollable: true,
 			size: 'xl',
