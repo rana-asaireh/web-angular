@@ -9,13 +9,14 @@ import { Datepicker } from '@shared/components/form-inputs/components/datepicker
 import { formatDate } from '@angular/common';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
-import { JOB_POST_ITEM_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { JOB_POST_ITEM_ACTIONS, LANGUAGE, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ShareToAgencyModalComponent } from '../../../../../agency/share-to-agency-modal/share-to-agency-modal.component';
 import { AgencyService } from '../../../../../agency/services/agency.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { getDifferenceInDays } from '@shared/utilities/dates';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-published-post-item',
@@ -48,6 +49,7 @@ export class PublishedPostItemComponent implements OnInit {
 		private translate: TranslateService,
 		private agencyService: AgencyService,
 		private toastService: ToastService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -58,7 +60,9 @@ export class PublishedPostItemComponent implements OnInit {
 				new Date(this.jobPost.extra_details.start_date),
 			);
 		}
-		this.translateCardFields();
+		if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
+			this.translateCardFields();
+		}
 		this.init();
 	}
 
