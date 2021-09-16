@@ -267,6 +267,7 @@ export class ListComponent implements OnInit {
 	submitSearch({ query, filter }: any): void {
 		this.searchQuery.name = query;
 		this.searchQuery.status = filter;
+		this.pagination.page = 1;
 		this.loadItems();
 	}
 
