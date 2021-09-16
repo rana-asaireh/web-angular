@@ -3,9 +3,7 @@ import {
 	ComponentFactoryResolver,
 	Injector,
 	ElementRef,
-	Output,
 	Input,
-	EventEmitter,
 	ComponentFactory,
 	ComponentRef,
 	OnDestroy,
@@ -14,14 +12,17 @@ import {
 import { LogoComponent } from '@shared/components/logo/logo.component';
 import { LanguageSelectorComponent } from '@shared/components/language-selector/language-selector.component';
 import { TranslateService } from '@ngx-translate/core';
-import { CarouselComponent } from './carousel/carousel.component';
-import { JobPostSmallCardComponent } from './landing-page-wrapper/job-post-small-card/job-post-small-card.component';
+import { CarouselComponent } from './components/carousel/carousel.component';
+import { JobPostSmallCardComponent } from './components/job-post-small-card/job-post-small-card.component';
+import { camelCase } from '@shared/utilities/string';
+import { LoginBarComponent } from './components/login-bar/login-bar.component';
 
 export const embeddedComponents = [
 	LogoComponent,
 	LanguageSelectorComponent,
 	CarouselComponent,
 	JobPostSmallCardComponent,
+	LoginBarComponent,
 ];
 
 export class EmbeddedComponents {
@@ -36,9 +37,7 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 	private hostElement: HTMLElement;
 	private embeddedComponentFactories: Map<string, ComponentFactory<any>> = new Map();
 	private embeddedComponents: ComponentRef<any>[] = [];
-
-	@Output()
-	docRendered = new EventEmitter();
+	xmlDoc: Document | null = null;
 
 	constructor(
 		componentFactoryResolver: ComponentFactoryResolver,
@@ -48,51 +47,65 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 		public translate: TranslateService,
 	) {
 		this.hostElement = elementRef.nativeElement;
-		embeddedComponentsList.components.forEach(component => {
+		embeddedComponentsList.components.forEach((component: any) => {
 			const factory = componentFactoryResolver.resolveComponentFactory(component);
 			this.embeddedComponentFactories.set(factory.selector, factory);
 		});
-		console.log(this.embeddedComponentFactories);
 	}
 
 	@Input()
 	set content(content: any) {
 		this.ngOnDestroy();
 		if (content) {
-			this.build(content);
-			this.docRendered.emit();
+			this.buildComponents(content);
 		}
 	}
 
-	private build(content: any): void {
+	private buildComponents(content: any): void {
 		this.hostElement.innerHTML = content || '';
 
 		if (!content) {
 			return;
 		}
 
-		this.embeddedComponentFactories.forEach((factory, selector) => {
+		this.embeddedComponentFactories.forEach((factory: ComponentFactory<any>, selector: string) => {
 			const embeddedComponentElements = this.hostElement.querySelectorAll(selector);
 
-			// @ts-ignore
-			for (const element of embeddedComponentElements) {
-				// convert NodeList into an array, since Angular dosen't like having a NodeList passed
-				// for projectableNodes
-				const projectableNodes = [Array.prototype.slice.call(element.childNodes)];
+			if (embeddedComponentElements) {
+				Object.values(embeddedComponentElements).forEach((element: Element) => {
+					// convert NodeList into an array
+					const projectableNodes = [Array.prototype.slice.call(element.childNodes)];
 
-				const embeddedComponent = factory.create(this.injector, projectableNodes, element);
+					const embeddedComponent = factory.create(this.injector, projectableNodes, element);
 
-				// apply inputs into the dynamic component
-				// only static ones work here since this is the only time they're set
-				for (const attr of (element as any).attributes) {
-					embeddedComponent.instance[attr.nodeName] = attr.nodeValue;
-					console.log(attr.nodeValue);
-					console.log(attr);
-					console.log(embeddedComponent.instance);
-					// embeddedComponent.instance.clickable = false;
-				}
-				// console.log(embeddedComponent)
-				this.embeddedComponents.push(embeddedComponent);
+					// apply inputs into the dynamic component
+					for (const attr of (element as any).attributes) {
+						embeddedComponent.instance[camelCase(attr.nodeName)] = attr.nodeValue;
+					}
+
+					this.embeddedComponents.push(embeddedComponent);
+				});
+			}
+		});
+
+		this.translatePage();
+		this.compileCustomJavascript();
+	}
+
+	compileCustomJavascript(): void {
+		const newScript = document.createElement('script');
+		const scriptContents = document.createTextNode(this.hostElement?.getElementsByTagName('script')[0].innerHTML);
+		if (scriptContents) {
+			newScript.appendChild(scriptContents);
+			document.body.appendChild(newScript);
+		}
+	}
+
+	translatePage(): void {
+		document.querySelectorAll('.translate').forEach((item: any) => {
+			item.classList.remove('translate');
+			if (item.innerText.trim()) {
+				item.innerHTML = this.translate.instant(item.innerText.trim().toLowerCase());
 			}
 		});
 	}

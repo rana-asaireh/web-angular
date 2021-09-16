@@ -97,6 +97,7 @@ export class CurrentUserService {
 		}
 		return permissions;
 	}
+
 	hasSuperAdminPermission(userPermissions: string[]): boolean {
 		return userPermissions.indexOf(ADMIN_ROLES.SUPER_ADMIN) > -1;
 	}
@@ -230,7 +231,7 @@ export class CurrentUserService {
 			case USER_TYPES.AGENCY:
 				return 'agency';
 			case USER_TYPES.SYSTEM:
-				return 'settings';
+				return 'system-admin';
 		}
 		return '';
 	}

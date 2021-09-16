@@ -9,13 +9,11 @@ import { apiPaths } from '../../api-paths';
 })
 export class LogoComponent implements OnInit {
 	@Input() clickable: boolean | string = true;
-	@Input() moreinfo = '';
 	logoName = '';
 	logoFullPath: any;
 	constructor(private themeService: ThemeService) {}
 
 	ngOnInit(): void {
-		console.log(this.moreinfo);
 		// get logo on app load or update theme
 		this.themeService.themeObservable$.subscribe(theme => {
 			if (theme && theme.logo) {

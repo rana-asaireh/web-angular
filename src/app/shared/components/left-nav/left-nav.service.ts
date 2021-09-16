@@ -401,6 +401,26 @@ export class LeftNavService {
 					},
 				],
 			},
+			{
+				section: 'home-page-edit',
+				title: 'technical_settings.default_values',
+				id: '10',
+				icon: '<span class="material-icons">add_task</span>',
+				children: [],
+				link: '/system-admin',
+				userType: USER_TYPES.SYSTEM,
+				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
+			},
+			{
+				section: 'home-page-edit',
+				title: 'landing.edit_landing_page',
+				id: '11',
+				icon: '<span class="material-icons">auto_fix_high</span>',
+				children: [],
+				link: '/system-admin/landing',
+				userType: USER_TYPES.SYSTEM,
+				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
+			},
 		];
 	}
 

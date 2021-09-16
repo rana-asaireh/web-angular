@@ -138,7 +138,7 @@ const routes: Routes = [
 		],
 	},
 	{
-		path: 'settings',
+		path: 'system-admin',
 		canActivate: [AuthenticatedGuard, IsSystemUserGuard],
 		component: TechnicalSettingsLayoutComponent,
 		children: [
