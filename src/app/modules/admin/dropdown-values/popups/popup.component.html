@@ -5,6 +5,11 @@
 	<form (ngSubmit)="onSubmit()" class="d-flex flex-row align-content-center" [formGroup]="form">
 		<div class="d-flex flex-column w-100">
 			<hyr-form-input
+				*ngFor="let input of translationInputs"
+				[input]="input"
+				[form]="translationsFormGroup"
+			></hyr-form-input>
+			<hyr-form-input
 				*ngIf="inputNames.indexOf('name') > -1"
 				[input]="name"
 				[form]="form"

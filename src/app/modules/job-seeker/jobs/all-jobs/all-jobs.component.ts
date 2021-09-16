@@ -49,6 +49,8 @@ export class AllJobsComponent implements OnInit {
 	ngOnInit(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((webSiteSettings: WebsiteSettings) => {
 			this.webSiteSettings = webSiteSettings;
+		});
+		this.translate.getTranslation(this.currentUserService.getCurrentLanguage()).subscribe(() => {
 			this.filterSections = this.loadFiltersSchema();
 			this.filterChanged(null, true);
 		});
