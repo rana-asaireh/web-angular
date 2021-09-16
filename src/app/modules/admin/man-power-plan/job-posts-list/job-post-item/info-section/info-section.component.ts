@@ -1,7 +1,7 @@
 import { Component, Input, OnInit, OnChanges, SimpleChanges, Output, EventEmitter, ViewChild } from '@angular/core';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { JobPostListService } from '../../job-post-list.service';
-import { JOB_POST_ITEM_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { JOB_POST_ITEM_ACTIONS, TOAST_DEFAULT_DELAY, USER_TYPES } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { EditJobPostEvent, JobPost, Status } from '@shared/models/job-post-item.model';
 import { Router } from '@angular/router';
@@ -15,6 +15,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { formatDate } from '@angular/common';
 import { ShareToAgencyModalComponent } from '../../../../../agency/share-to-agency-modal/share-to-agency-modal.component';
 import { AgencyService } from '../../../../../agency/services/agency.service';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-info-section',
@@ -48,13 +49,16 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		private translate: TranslateService,
 		private inputsGenerator: InputsGeneratorService,
 		private agencyService: AgencyService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.jobPost) {
 			this.formatRecruiterStr();
 			this.formatHiringMgrStr();
-			this.agenciesString = this.getAgenciesString(this.jobPost);
+			if (this.currentUserService.getUserType() === USER_TYPES.ADMIN) {
+				this.agenciesString = this.getAgenciesString(this.jobPost);
+			}
 		}
 	}
 
