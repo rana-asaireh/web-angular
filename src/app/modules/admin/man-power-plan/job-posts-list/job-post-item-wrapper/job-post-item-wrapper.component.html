@@ -12,7 +12,7 @@
 		</hyr-left-side-filter>
 	</div>
 	<div class="col-md-12 col-lg-9">
-		<div class="d-xl-flex justify-content-md-between align-items-center mt-3 mt-m-0 mb-2">
+		<div class="d-xl-flex justify-content-xl-between align-items-xl-center mt-3 mt-m-0 mb-2">
 			<div class="W-100 d-md-flex align-items-md-center">
 				<div class="d-md-flex justify-content-md-center align-items-md-center mr-md-1 mt-1 mt-md-0">
 					<hyr-form-input
@@ -29,7 +29,7 @@
 					(dropdownChanged)="jobRequisitionTypeChange($event)"
 				></hyr-form-input>
 			</div>
-			<div class="W-100 d-lg-flex justify-content-xl-end mt-4">
+			<div class="w-100 d-lg-flex justify-content-xl-end mt-4">
 				<hyr-job-post-import (importedJobs)="loadPosts()"></hyr-job-post-import>
 				<hyr-button
 					*ngIf="type === 'budgeted_vacancies' && canCreate"

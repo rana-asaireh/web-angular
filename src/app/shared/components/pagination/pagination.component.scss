@@ -1,20 +1,18 @@
 @import 'src/app/styles/variables';
+
 ngb-pagination ::ng-deep ul.pagination {
 	flex-wrap: wrap;
 	align-items: center;
 }
+
 ngb-pagination ::ng-deep ul > li:not(.active) > a {
 	background-color: transparent !important;
 }
 
 ngb-pagination ::ng-deep ul > li.active > a {
 	z-index: 0 !important;
-}
-ngb-pagination ::ng-deep ul > li.active {
-	.page-link {
-		background-color: var(--primary);
-		border-color: var(--primary);
-	}
+	background-color: var(--primary) !important;
+	border-color: var(--primary) !important;
 }
 
 ngb-pagination ::ng-deep ul > li.disabled {
@@ -27,6 +25,7 @@ ngb-pagination ::ng-deep ul > li.disabled {
 ngb-pagination ::ng-deep ul > li {
 	border: 1px solid $border-color;
 	margin: 0.25rem;
+
 	&:not(.disabled) {
 		&:first-child,
 		&:last-child {
