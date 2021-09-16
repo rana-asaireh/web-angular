@@ -212,7 +212,9 @@
 			"name_of_layout": "Name Of Layout",
 			"layout_delete_confirmation": "Are you sure you want to delete this layout?",
 			"add_new_layout": "Add New Layout",
-			"update_layout": "Update Layout"
+			"update_layout": "Update Layout",
+			"active": "Active",
+			"inactive": "Inactive"
 		},
         "website_social_media": {
             "sharing_image": "Social media default sharing image",
@@ -1602,7 +1604,7 @@
 		"reject_offer": "Reject Offer",
 		"offers_history": "Offers History",
 		"offers_history_list": "Offers History List",
-		"inactive": "InActive",
+		"inactive": "Inactive",
 		"no_shared_Offers": "No Shared Offers",
 		"waiting_candidate_action": "Waiting Candidate Action",
 		"candidate": "Candidate",

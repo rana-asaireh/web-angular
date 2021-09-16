@@ -1,5 +1,13 @@
 <div class="bg-body d-flex justify-content-between align-items-center list-card px-3 mb-2 flex-grow-1">
-	<div [innerHTML]="label"></div>
+	<div class="d-flex">
+		<div [innerHTML]="label"></div>
+		<div class="text-success mx-1" *ngIf="showActiveLabel && isActive">
+			- {{ 'settings.theme.active' | translate }}
+		</div>
+		<div class="text-danger mx-1" *ngIf="showActiveLabel && !isActive">
+			- {{ 'settings.theme.inactive' | translate }}
+		</div>
+	</div>
 	<div>
 		<div class="d-flex user-actions justify-content-md-end justify-content-sm-start align-items-center">
 			<button

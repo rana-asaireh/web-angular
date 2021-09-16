@@ -1,5 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { combineLatest } from 'rxjs';
@@ -21,7 +22,11 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	logoFullPath: any;
 	contentWithoutEvaluationForm: any[] = [];
 
-	constructor(private themeService: ThemeService, private websiteSettingsService: WebsiteSettingsService) {}
+	constructor(
+		private themeService: ThemeService,
+		private websiteSettingsService: WebsiteSettingsService,
+		public modal: NgbActiveModal,
+	) {}
 
 	ngOnInit(): void {
 		this.loadData();

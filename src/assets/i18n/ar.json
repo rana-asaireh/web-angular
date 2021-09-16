@@ -187,7 +187,9 @@
 			"name_of_layout": "اسم التخطيط",
 			"layout_delete_confirmation": "هل أنت متأكد أنك تريد حذف هذا التخطيط؟",
 			"add_new_layout": "أضف تخطيط جديد",
-			"update_layout": "تحديث التخطيط"
+			"update_layout": "تحديث التخطيط",
+			"active": "نشط",
+			"inactive": "غير نشط"
 		},
         "website_social_media": {
             "sharing_image": "صورة مشاركة الروابط الافتراضية",
