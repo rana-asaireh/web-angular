@@ -1,4 +1,4 @@
-<div class="pagination-container" *ngIf="collectionSize > pageSize">
+<div class="pagination-container mt-3" *ngIf="collectionSize > pageSize">
 	<ngb-pagination
 		(pageChange)="pageChange($event)"
 		[pageSize]="pageSize"
@@ -10,10 +10,10 @@
 		[rotate]="true"
 		[size]="size"
 	>
-		<ng-template ngbPaginationFirst>{{ 'others.shared.pagination.first' | translate }}</ng-template>
-		<ng-template ngbPaginationLast>{{ 'others.shared.pagination.last' | translate }}</ng-template>
-		<ng-template ngbPaginationPrevious>{{ 'others.shared.pagination.previous' | translate }}</ng-template>
-		<ng-template ngbPaginationNext>{{ 'others.shared.pagination.next' | translate }}</ng-template>
+		<ng-template ngbPaginationFirst>&laquo;&laquo;</ng-template>
+		<ng-template ngbPaginationLast>&raquo;&raquo;</ng-template>
+		<ng-template ngbPaginationPrevious>&laquo;</ng-template>
+		<ng-template ngbPaginationNext>&raquo;</ng-template>
 		<ng-template ngbPaginationNumber let-p>{{ p }}</ng-template>
 	</ngb-pagination>
 </div>

@@ -45,7 +45,7 @@
 				>
 				</hyr-slider-range>
 			</div>
-			<div *ngIf="child.type === 'subSection'" class="w-100 border-bottom px-3">
+			<div *ngIf="child.type === 'subSection'" class="w-100 border-bottom">
 				<label class="font-weight-bold text-headings">{{ child.title }}</label>
 				<hyr-form-input
 					*ngIf="child.showSearchBar"
@@ -58,7 +58,7 @@
 						*ngIf="i < (child.itemLimit || itemLimit) || child.showMore"
 						class="d-flex justify-content-between align-items-baseline"
 					>
-						<label [for]="child.checkboxes[i].key" class="text-headings text-capitalize opacity-3">{{
+						<label [for]="child.checkboxes[i].key" class="fs-14 text-capitalize text-body">{{
 							item.name
 						}}</label>
 						<hyr-form-input
@@ -95,14 +95,14 @@
 				<label
 					[for]="checkboxes[i].key"
 					*ngIf="!isStatus && checkboxes[i]"
-					class="text-headings text-capitalize opacity-3"
+					class="text-capitalize fs-14 txt-dark"
 				>
 					{{ item.name }}
 				</label>
 				<label
 					[for]="checkboxes[i].key"
 					*ngIf="isStatus && checkboxes[i]"
-					class="text-headings text-capitalize opacity-3"
+					class="text-capitalize fs-14 txt-dark"
 				>
 					{{ statusInfo[i].name }}
 					<span [class]="statusInfo[i].color">{{ statusInfo[i].coloredName }}</span>

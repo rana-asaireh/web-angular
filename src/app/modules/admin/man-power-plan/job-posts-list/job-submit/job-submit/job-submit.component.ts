@@ -46,6 +46,8 @@ export class JobSubmitComponent implements OnInit {
 	jobApprovers: Approver[] | undefined;
 	websiteSettings!: WebsiteSettings;
 	isCopy = false;
+	numberOfApplications = 0;
+	fixedStages: string[] = [];
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -78,12 +80,12 @@ export class JobSubmitComponent implements OnInit {
 
 	loadData(): void {
 		combineLatest([
-			this.orgStructureService.getCurrentUserOrgStructures(),
+			this.orgStructureService.getCurrentUserOrgStructures(1000),
 			this.orgStructureUnitsService.getAdmins('active', 1000),
 			// here we need to load salary scale levels
 			this.salaryScaleService.getSalaryScaleLevels(),
-			this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.HIRING_MANAGER),
-			this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER),
+			this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.HIRING_MANAGER, [{ name: 'limit', value: '1000' }]),
+			this.usersService.getAdminWithRole(FIXED_ROLES_KEYS.RECRUITER, [{ name: 'limit', value: '1000' }]),
 		]).subscribe(([currentUserOrgStructures, admins, salaryScaleStructure, hiringManagers, recruiters]) => {
 			this.orgStructureList = currentUserOrgStructures;
 			this.admins = admins;
@@ -101,6 +103,7 @@ export class JobSubmitComponent implements OnInit {
 					this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(response);
 					this.jobHiringManagers = response.basic_details.hiring_managers;
 					this.jobApprovers = response.basic_details.approvers;
+					this.numberOfApplications = response.applicants_count;
 				});
 			}
 		});
@@ -211,6 +214,7 @@ export class JobSubmitComponent implements OnInit {
 	}
 
 	createWithFullDetails(formData: any, levelsApprovers: UnitApprover[], hiringManagers: any[]): void {
+		formData.stages = formData.stages.filter((stage: string) => this.fixedStages.indexOf(stage) === -1);
 		let data = this.jobPostSubmitService.fromFormModelToAPIModel(
 			formData,
 			levelsApprovers,
@@ -270,6 +274,7 @@ export class JobSubmitComponent implements OnInit {
 	}
 
 	updateJobPost(formData: any, levelsApprovers: UnitApprover[], hiringManagers: any[]): void {
+		formData.stages = formData.stages.filter((stage: string) => this.fixedStages.indexOf(stage) === -1);
 		this.loading = true;
 		this.jobPostListService
 			.update(

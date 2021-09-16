@@ -1,5 +1,5 @@
 <div
-	class="position-relative"
+	class="position-relative file-upload-component"
 	[ngClass]="[input.config?.multiple ? 'multi' : 'single', input.config?.classes || '']"
 	(mouseenter)="showDeleteIcon = true"
 	(mouseleave)="showDeleteIcon = false"
@@ -44,8 +44,8 @@
 			class="mx-4 align-self-center"
 			*ngIf="input.config?.mainHint || input.config?.subHint || input.config?.showPreviewFile"
 		>
-			<h5 class="d-flex fs-20">{{ input.config?.mainHint | translate }}</h5>
-			<span class="d-flex fs-14 gray-text">{{ input.config?.subHint | translate }}</span>
+			<h5 class="d-flex fs-18">{{ input.config?.mainHint | translate }}</h5>
+			<span class="d-flex fs-14 text-body">{{ input.config?.subHint | translate }}</span>
 			<a class="fs-14" *ngIf="input.config?.showPreviewFile && fileName" (click)="downloadFile()">{{
 				'others.preivew_file' | translate
 			}}</a>

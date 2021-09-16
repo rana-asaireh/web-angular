@@ -1,9 +1,9 @@
-<div class="h-100 bg-white">
+<div class="h-100">
 	<div
 		*ngIf="!offerLettersList.docs.length && !searchQuery.name"
 		class="d-flex flex-column align-items-center justify-content-center h-100 text-center text-capitalize"
 	>
-		<div class="fs-24 mb-5 font-weight-bold text-headings">
+		<div class="fs-20 mb-5 font-weight-bold text-headings">
 			{{ 'settings.offer_settings.offer_letter' | translate }}
 		</div>
 		<div class="d-flex flex-column flex-md-row mt-5 main-actions">
@@ -18,7 +18,9 @@
 	<div *ngIf="offerLettersList.docs.length || searchQuery.name" class="h-100 d-flex flex-column">
 		<div class="page-head">
 			<h2 class="fs-20 text-headings m-0">{{ 'settings.offer_settings.offer_letters' | translate }}</h2>
-			<div class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center">
+			<div
+				class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center w-100 w-sm-auto"
+			>
 				<hyr-search-bar
 					class="mr-1"
 					[isLoading]="false"
@@ -37,9 +39,9 @@
 
 		<hyr-alert *ngIf="alertMessage" [alertType]="alertType" [message]="alertMessage"></hyr-alert>
 
-		<div class="row p-4">
+		<div class="d-md-flex flex-md-wrap align-items-md-start row-cols-md-3 mx-n1">
 			<hyr-list-card
-				class="col-12 col-md-6 col-lg-4"
+				class="w-100 p-1 d-block"
 				*ngFor="let form of offerLettersList.docs; index as i"
 				[label]="form.name"
 				[id]="form._id"

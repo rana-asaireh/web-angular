@@ -1,6 +1,7 @@
 import { Injectable, Injector } from '@angular/core';
 import { Router } from '@angular/router';
 import { BehaviorSubject } from 'rxjs';
+import { LANGUAGE } from '@shared/constants';
 import { ADMIN_ROLES, FIXED_ROLES, USER_TYPES } from '@shared/constants';
 import { UserData } from '../../models/user.model';
 import { LocalStorageService } from '../local-storage/local-storage.service';
@@ -31,7 +32,7 @@ export class CurrentUserService {
 		this.translationService = this.injector.get(TranslateService);
 		this.translationService?.use(lang);
 		// TODO: we need check direction property in language object not the language itself
-		if (this.getCurrentLanguage() === 'ar') {
+		if (this.getCurrentLanguage() === LANGUAGE.AR) {
 			this.addRTL();
 		} else {
 			this.removeRTL();

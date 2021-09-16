@@ -1,14 +1,14 @@
-<div *ngIf="canImport">
+<div class="d-md-flex" *ngIf="canImport">
 	<hyr-button
 		type="button"
-		classes="btn-outline-primary mr-1"
+		classes="btn-outline-primary mr-md-1 bg-white"
 		label="man_power_plan.download_template"
 		icon="file_download"
 		(clicked)="downloadBulkJobPostTemplate()"
 	></hyr-button>
 	<hyr-button
 		type="button"
-		classes="btn-outline-primary mr-1"
+		classes="btn-outline-primary mr-md-1 bg-white"
 		label="man_power_plan.import_jobs"
 		fontIcon="icomoon-export-to-excel fs-20"
 		(clicked)="openJobPostImportModal()"

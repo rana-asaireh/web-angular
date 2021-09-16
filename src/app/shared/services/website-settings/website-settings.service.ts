@@ -4,10 +4,13 @@ import { apiPaths } from '@shared/api-paths';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
+import { LANGUAGE } from '@shared/constants';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { upperCase } from '@shared/utilities/string';
 import { META_TAGS_NAMES } from '@shared/constants';
-import { MetaService } from '@shared/services/meta.service';
+import { MetaService } from '../meta.service';
 import { Title } from '@angular/platform-browser';
-import { ThemeService } from '../../../modules/admin/settings/theme/theme.service';
+import { ThemeService } from 'src/app/modules/admin/settings/theme/theme.service';
 import { Theme } from '@shared/models/theme.model';
 
 @Injectable({
@@ -22,11 +25,22 @@ export class WebsiteSettingsService {
 		private metaService: MetaService,
 		private titleService: Title,
 		private themeService: ThemeService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	getWebsiteSettings(): Observable<WebsiteSettings> {
 		return this.http.get(`${apiPaths.settings.getWebsiteSettings}`).pipe(
 			map((data: any) => {
+				if (
+					data.default_currency.translations &&
+					this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN
+				) {
+					data.default_currency =
+						data.default_currency.translations[
+							upperCase(this.currentUserService.getCurrentLanguage())
+						].name;
+				}
+
 				data.default_currency = data?.default_currency.abbreviation || data?.default_currency || '';
 				this.propagateWebsiteObservable(data);
 				this.updateTheme({

@@ -2,14 +2,16 @@ import { FiltersSchemaService } from './filters-schema.service';
 import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { JobSeekerJobsService } from '../job-seeker-jobs.service';
 import { TranslateService } from '@ngx-translate/core';
-import { getPaginationInitials } from '@shared/constants';
+import { getPaginationInitials, LANGUAGE } from '@shared/constants';
 import { Pagination } from '@shared/models/pagination.model';
 import { JobPosts } from '@shared/models/job-post.model';
-import { FilterAccordionSection } from '@shared/models/filterAccordionSection.model';
+import { FilterAccordionSection, FilterValueSchema } from '@shared/models/filterAccordionSection.model';
 import { ProcessFiltersService } from 'src/app/modules/admin/talent-acquisition/candidate-search/candidates-list/process-filters.service';
 import { FormGroup } from '@angular/forms';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 
 @Component({
 	selector: 'hyr-all-jobs',
@@ -33,7 +35,7 @@ export class AllJobsComponent implements OnInit {
 	params = {};
 	defaultFiltersData: FilterAccordionSection[] = [];
 	webSiteSettings: WebsiteSettings | null = null;
-
+	filterSchema!: FilterValueSchema[];
 	constructor(
 		private jobSeekerJobsService: JobSeekerJobsService,
 		private translate: TranslateService,
@@ -41,13 +43,14 @@ export class AllJobsComponent implements OnInit {
 		private filterService: FiltersSchemaService,
 		private processFilterService: ProcessFiltersService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((webSiteSettings: WebsiteSettings) => {
 			this.webSiteSettings = webSiteSettings;
 			this.filterSections = this.loadFiltersSchema();
-			this.filterChanged(null);
+			this.filterChanged(null, true);
 		});
 	}
 
@@ -113,29 +116,37 @@ export class AllJobsComponent implements OnInit {
 		return filterSections;
 	}
 
-	getJobsList(page: number): any {
+	getJobsList(page: number, isOnLoad = false): any {
 		this.params = {
 			...this.params,
 			page,
+			lang: this.currentUserService.getCurrentLanguage(),
 		};
 		this.jobSeekerJobsService.getPublicJobsList(this.params).subscribe((data: any) => {
 			const response = this.processFilterService.parseResponse({ data, page });
 			this.filters = response.filters;
+
+			// if arabic then translate data values
+			if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
+				response.responseData.docs.map((item: any) => {
+					translateDropDownField(item.extra_details.job_city);
+					translateDropDownField(item.extra_details.job_country);
+				});
+			}
+
 			this.jobPosts = response.responseData;
 			this.setPagination(this.pagination?.page, data?.hits?.total?.value, data?.hits?.hits?.length);
-			this.fillFilterSections();
+			this.fillFilterSections(isOnLoad);
 		});
 	}
 
-	fillFilterSections(): void {
+	fillFilterSections(isOnLoad = false): void {
 		if (this.filters) {
 			// make a copy of the previous selected filters
 			const preFilters = { ...this.formGroup.value };
 			this.filterSections = this.filterService.getFilterFacets(this.filters, this.filterSections);
-			// give some time for left-side-filter to re-render
-			setTimeout(() => {
-				this.formGroup.patchValue(preFilters);
-			}, 100);
+			// attach selected values to the form
+			this.processFilterService.patchPreviousFilters(this.formGroup, preFilters, this.filterSections, isOnLoad);
 		}
 	}
 
@@ -152,28 +163,33 @@ export class AllJobsComponent implements OnInit {
 		this.getJobsList(page);
 	}
 
-	filterChanged(event: any): void {
+	filterChanged(event: any, isOnLoad = false): void {
 		const formGroupValue = event?.formGroupValue || event;
-		const filterSchema = [
+		this.filterSchema = [
 			{
 				name: 'country',
 				control: formGroupValue?.country,
+				type: 'dropdown',
 			},
 			{
 				name: 'functional_area',
 				control: formGroupValue?.functional_area,
+				type: 'dropdown',
 			},
 			{
 				name: 'sector',
 				control: formGroupValue?.sector,
+				type: 'dropdown',
 			},
 			{
 				name: 'highest_education',
 				control: formGroupValue?.highest_education,
+				type: 'dropdown',
 			},
 			{
 				name: 'experience_level',
 				control: formGroupValue?.experience_level,
+				type: 'dropdown',
 			},
 			{
 				name: 'term',
@@ -203,15 +219,17 @@ export class AllJobsComponent implements OnInit {
 				limit: formGroupValue?.expected_monthly_salary?.toEqualsMax,
 			},
 		];
-		this.params = this.processFilterService.process(filterSchema);
+		this.params = this.processFilterService.processFilters(this.filterSchema, isOnLoad);
 		this.params = {
 			...this.params,
 			activity_status: 'published',
+			lang: this.currentUserService.getCurrentLanguage(),
 		};
-		this.getJobsList(1);
+		this.getJobsList(1, isOnLoad);
 	}
 
 	reset(): void {
+		this.processFilterService.resetUrlFilters(this.filterSchema);
 		this.params = {};
 		this.formGroup.reset();
 		this.getJobsList(1);

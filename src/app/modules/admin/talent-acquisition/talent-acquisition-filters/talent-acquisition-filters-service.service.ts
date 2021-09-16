@@ -6,24 +6,14 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { DROPDOWN_VALUES_SECTION_TYPES, NOTICE_PERIODS } from '@shared/constants';
 import { List } from '@shared/models/dropdown-values.model';
 import { FilterAccordionSection, Filters } from '@shared/models/filterAccordionSection.model';
-import { FunctionalAreasList } from '@shared/models/functional-areas.model';
-import { SectorsList } from '@shared/models/sectors.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { combineLatest, Observable, Subject } from 'rxjs';
-import { CountriesAndCitiesService } from '../../dropdown-values/countries-and-cities/countries-and-cities.service';
 import { DepartmentsService } from '../../dropdown-values/departments/departments.service';
-import { EducationLevelsService } from '../../dropdown-values/education-levels/education-levels.service';
-import { ExperienceLevelsService } from '../../dropdown-values/experience-levels/experience-levels.service';
-import { FunctionalAreasService } from '../../dropdown-values/functional-area/functional-areas.service';
-import { GendersService } from '../../dropdown-values/genders/genders.service';
-import { JobTypesService } from '../../dropdown-values/job-types/job-types.service';
-import { LanguagesService } from '../../dropdown-values/languages/languages.service';
-import { MaritalStatusesService } from '../../dropdown-values/marital-status/marital-statuses.service';
-import { SectorsService } from '../../dropdown-values/sectors/sectors.service';
-import { StudyMajorsService } from '../../dropdown-values/study-majors/study-majors.service';
 import { UniversitiesService } from '../../dropdown-values/universities/universities.service';
-import { VisaStatusesService } from '../../dropdown-values/visa-status/visa-statuses.service';
+import { ListService } from '../../dropdown-values/list/list.service';
+import { apiPaths } from '@shared/api-paths';
+import { UniversitiesList } from '@shared/models/universities.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -33,19 +23,9 @@ export class TalentAcquisitionFiltersServiceService {
 
 	constructor(
 		private translate: TranslateService,
-		private countriesAndCitiesService: CountriesAndCitiesService,
-		private sectorsService: SectorsService,
-		private functionalAreasService: FunctionalAreasService,
 		private departmentsService: DepartmentsService,
-		private jobTypesService: JobTypesService,
-		private experienceLevelsService: ExperienceLevelsService,
-		private educationLevelsService: EducationLevelsService,
+		private listService: ListService,
 		private universitiesService: UniversitiesService,
-		private studyMajorsService: StudyMajorsService,
-		private languagesService: LanguagesService,
-		private visaStatusesService: VisaStatusesService,
-		private gendersService: GendersService,
-		private maritalStatusesService: MaritalStatusesService,
 		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
@@ -159,7 +139,7 @@ export class TalentAcquisitionFiltersServiceService {
 								label:
 									this.translate.instant('talent_acquisition.currently_monthly_salary') +
 									' (' +
-									(websiteSettings as WebsiteSettings).default_currency +
+									(websiteSettings as WebsiteSettings)?.default_currency +
 									')',
 							},
 							{
@@ -171,7 +151,7 @@ export class TalentAcquisitionFiltersServiceService {
 								label:
 									this.translate.instant('talent_acquisition.expected_monthly_salary') +
 									' (' +
-									(websiteSettings as WebsiteSettings).default_currency +
+									(websiteSettings as WebsiteSettings)?.default_currency +
 									')',
 							},
 							{
@@ -438,7 +418,7 @@ export class TalentAcquisitionFiltersServiceService {
 						label:
 							this.translate.instant('talent_acquisition.currently_monthly_salary') +
 							' (' +
-							(webSiteSettings as WebsiteSettings).default_currency +
+							(webSiteSettings as WebsiteSettings)?.default_currency +
 							')',
 					},
 					{
@@ -450,7 +430,7 @@ export class TalentAcquisitionFiltersServiceService {
 						label:
 							this.translate.instant('talent_acquisition.expected_monthly_salary') +
 							' (' +
-							(webSiteSettings as WebsiteSettings).default_currency +
+							(webSiteSettings as WebsiteSettings)?.default_currency +
 							')',
 					},
 					{
@@ -634,18 +614,24 @@ export class TalentAcquisitionFiltersServiceService {
 	}
 
 	getCountriesList(query: string = ''): any {
-		return this.countriesAndCitiesService.getCountriesList(
+		return this.listService.getList(
+			apiPaths.admin.dropdownValues.countries,
 			{ name: query },
 			DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 		);
 	}
 
-	loadSectors(term?: string): Observable<SectorsList> {
-		return this.sectorsService.getSectorsList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER);
+	loadSectors(term?: string): Observable<List> {
+		return this.listService.getList(
+			apiPaths.admin.dropdownValues.sectors,
+			{ name: term },
+			DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+		);
 	}
 
-	loadFunctionalArea(term?: string): Observable<FunctionalAreasList> {
-		return this.functionalAreasService.getFunctionalAreasList(
+	loadFunctionalArea(term?: string): Observable<List> {
+		return this.listService.getList(
+			apiPaths.admin.dropdownValues.functionalAreas,
 			{ name: term },
 			DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 		);
@@ -656,23 +642,30 @@ export class TalentAcquisitionFiltersServiceService {
 	}
 
 	loadJobTypes(term?: string): Observable<List> {
-		return this.jobTypesService.getJobTypesList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST);
+		return this.listService.getList(
+			apiPaths.admin.dropdownValues.jobTypes,
+			{ name: term },
+			DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+		);
 	}
 
 	loadExperienceLevels(term?: string): Observable<List> {
-		return this.experienceLevelsService.getExperienceLevelsList(
+		return this.listService.getList(
+			apiPaths.admin.dropdownValues.experienceLevels,
 			{ name: term },
 			DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 		) as Observable<List>;
 	}
 
 	loadHighestEducationList(term: string = ''): Observable<List> {
-		return this.educationLevelsService.getEducationLevelsList(
+		return this.listService.getList(
+			apiPaths.admin.dropdownValues.educationLevels,
 			{ name: term },
 			DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 		);
 	}
-	loadUniversitiesList(term: string = ''): Observable<List> {
+
+	loadUniversitiesList(term: string = ''): Observable<UniversitiesList> {
 		return this.universitiesService.geUniversitiesList(
 			{ name: term },
 			'',
@@ -681,23 +674,40 @@ export class TalentAcquisitionFiltersServiceService {
 	}
 
 	loadStudyMajorsList(term: string = ''): Observable<List> {
-		return this.studyMajorsService.getStudyMajorsList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER);
+		return this.listService.getList(
+			apiPaths.admin.dropdownValues.studyMajors,
+			{ name: term },
+			DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+		);
 	}
 
 	loadLanguagesList(term: string = ''): Observable<List> {
-		return this.languagesService.getLanguagesList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER);
+		return this.listService.getList(
+			apiPaths.admin.dropdownValues.languages,
+			{ name: term },
+			DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+		);
 	}
 
 	loadVisaStatusesList(term: string = ''): Observable<List> {
-		return this.visaStatusesService.getVisaStatusesList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER);
+		return this.listService.getList(
+			apiPaths.admin.dropdownValues.visaStatuses,
+			{ name: term },
+			DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+		);
 	}
 
 	loadGendersList(term: string = ''): Observable<List> {
-		return this.gendersService.getGendersList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER);
+		return this.listService.getList(
+			apiPaths.admin.dropdownValues.genders,
+			{ name: term },
+			DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+		);
 	}
 
 	loadMaritalStatusesList(term: string = ''): Observable<List> {
-		return this.maritalStatusesService.getMaritalStatusesList(
+		return this.listService.getList(
+			apiPaths.admin.dropdownValues.maritalStatuses,
 			{ name: term },
 			DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 		);
@@ -712,6 +722,16 @@ export class TalentAcquisitionFiltersServiceService {
 	}
 
 	getSectionCheckboxesList(list: any, fieldKey: string): any {
+		// attach notice period translations directly from translations files as notice period values are fixed
+		if (fieldKey === 'notice_period') {
+			list?.map((item: any) => {
+				if (item?.value?.job_seeker) {
+					item.value.job_seeker = this.translate.instant(
+						`talent_acquisition.notice_period.${item?.value?.job_seeker.toLowerCase()}`,
+					);
+				}
+			});
+		}
 		return (
 			(list &&
 				list.map((item: any) => {

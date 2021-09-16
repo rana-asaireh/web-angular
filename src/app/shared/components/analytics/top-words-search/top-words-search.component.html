@@ -1,14 +1,14 @@
 <div class="d-flex flex-column bg-white">
-	<div class="page-head py-2 fs-16">
+	<div class="page-head py-3 fs-16">
 		{{ 'dashboard.top_keyword_searches_run' | translate }}
 	</div>
-	<div class="p-3 keywords-list mt-2">
-		<div class="d-flex align-items-center px-2" *ngFor="let item of keywordsList">
-			<label class="col-md-6 font-weight-bold px-0 fs-14 m-0">
+	<div class="p-3 keywords-list custom-scroll-bar">
+		<div class="d-flex align-items-center justify-content-between" *ngFor="let item of keywordsList">
+			<label class="text-body w-100">
 				{{ item._id }}
 			</label>
 			<label
-				class="d-flex align-items-center justify-content-center fs-14 primary-radius primary-border text-primary font-weight-bold bg-body px-3"
+				class="d-flex align-items-center justify-content-center font-weight-bold fs-14 primary-radius primary-border text-primary bg-body px-3"
 			>
 				{{ item.count }}
 			</label>

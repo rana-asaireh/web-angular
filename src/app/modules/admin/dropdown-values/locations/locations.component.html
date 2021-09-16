@@ -1,5 +1,5 @@
-<div class="bg-white h-100 d-flex flex-column">
-	<div class="page-head">
+<div class="h-100 d-flex flex-column">
+	<div class="page-head mb-2">
 		<h2 class="fs-20 text-capitalize mb-2 mb-md-0">
 			{{ 'settings.dropdown_values.locations' | translate }}
 		</h2>
@@ -14,9 +14,9 @@
 			</hyr-button>
 		</div>
 	</div>
-	<div class="row p-4" *ngIf="locationList">
+	<div class="d-md-flex flex-md-wrap align-items-md-start row-cols-md-3 mx-n1" *ngIf="locationList">
 		<hyr-list-card
-			class="col-md-6 col-lg-4"
+			class="p-1 d-block"
 			*ngFor="let location of locationList.docs"
 			[label]="location.name"
 			[id]="location._id"

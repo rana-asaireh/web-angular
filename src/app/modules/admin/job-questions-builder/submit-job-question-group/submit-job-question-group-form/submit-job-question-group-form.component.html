@@ -1,12 +1,16 @@
 <div class="light-shadow bg-white">
 	<header class="page-head">
-		<span *ngIf="action === 'create'">{{ 'settings.job_questions.create_new_job_questionnaire' | translate }}</span>
-		<span *ngIf="action === 'update'">{{ 'settings.job_questions.update_job_questionnaire' | translate }}</span>
+		<span class="font-weight-bold text-headings fs-20" *ngIf="action === 'create'">{{
+			'settings.job_questions.create_new_job_questionnaire' | translate
+		}}</span>
+		<span class="font-weight-bold text-headings fs-20" *ngIf="action === 'update'">{{
+			'settings.job_questions.update_job_questionnaire' | translate
+		}}</span>
 		<hyr-button type="button" classes="btn-primary btn-sm" label="others.back" (clicked)="goBack()"> </hyr-button>
 	</header>
-	<section class="p-4 border-top h-100">
+	<section class="p-3 border-top h-100">
 		<form (ngSubmit)="submitQuestionsGroup()" [formGroup]="formGroup" class="h-100">
-			<div class="col-md-7 col-lg-4">
+			<div class="col-md-7 col-lg-4 px-0">
 				<hyr-form-input [input]="questionGroupName" [form]="formGroup"></hyr-form-input>
 				<div class="bg-body p-3 mt-4" *ngIf="questionsList.length">
 					<h6>{{ 'settings.job_questions.questions_form' | translate }}</h6>

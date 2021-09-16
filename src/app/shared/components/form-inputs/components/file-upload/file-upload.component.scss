@@ -118,3 +118,11 @@
 		padding: 2px !important;
 	}
 }
+
+:host-context([dir='rtl']) {
+	.file-upload-component {
+		.remove-btn {
+			left: auto;
+		}
+	}
+}

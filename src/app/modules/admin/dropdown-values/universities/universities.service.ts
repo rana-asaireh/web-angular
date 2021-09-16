@@ -6,25 +6,37 @@ import { UniversitiesList } from '@shared/models/universities.model';
 import { FilterOptions } from '@shared/models/dropdown-values.model';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { FilterStatusOptions } from '@shared/models/user.model';
+import { map } from 'rxjs/operators';
+import { ListService } from '../list/list.service';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class UniversitiesService {
-	constructor(private http: HttpClient) {}
+	constructor(private http: HttpClient, private listService: ListService) {}
 
 	geUniversitiesList(
 		options: FilterOptions = { page: 1, name: '', status: FilterStatusOptions.ACTIVE },
 		countryId: string,
 		type: string,
 	): Observable<UniversitiesList> {
-		return this.http.get<UniversitiesList>(
-			`${apiPaths.admin.dropdownValues.universities.list
-				.replace('{country_id}', countryId)
-				.replace('{type}', type)}&page=${options?.page || '1'}
+		return this.http
+			.get<UniversitiesList>(
+				`${apiPaths.admin.dropdownValues.universities.list
+					.replace('{country_id}', countryId)
+					.replace('{type}', type)}&page=${options?.page || '1'}
 				${options.name ? '&name=' + encodeURIComponent(options.name) : ''}
 				${options.status ? '&status=' + encodeURIComponent(options.status) : ''}`,
-		);
+			)
+			.pipe(
+				map((data: any) => {
+					if (this.listService.translateDropDown(data.docs).length) {
+						data.docs = this.listService.translateDropDown(data.docs);
+					}
+
+					return data;
+				}),
+			);
 	}
 
 	createUniversity(name: string, type: string, order: number, countryId: string): Observable<any> {

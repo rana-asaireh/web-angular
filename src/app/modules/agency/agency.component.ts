@@ -9,6 +9,7 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 
 @Component({
 	selector: 'hyr-agency',
@@ -83,6 +84,8 @@ export class AgencyComponent implements OnInit {
 
 	getAgencyDetails(agencyId: string): void {
 		this.agencyService.getAgencyDetails(agencyId).subscribe(data => {
+			translateDropDownField(data.country);
+			translateDropDownField(data.city);
 			this.agency = data;
 		});
 	}

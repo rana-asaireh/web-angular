@@ -5,6 +5,7 @@ import { TalentAcquisitionService } from '../../services/talent-acquisition.serv
 import { Component, OnInit } from '@angular/core';
 import { CandidateSearchService } from '../../candidate-search/services/candidate-search.service';
 import { ProcessFiltersService } from '../../candidate-search/candidates-list/process-filters.service';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-folders-details',
@@ -21,8 +22,9 @@ export class FoldersDetailsComponent extends CandidateSearchComponent implements
 		public talentAcquisitionService: TalentAcquisitionService,
 		processFilterService: ProcessFiltersService,
 		private route: ActivatedRoute,
+		currentUserService: CurrentUserService,
 	) {
-		super(candidateSearchService, talentAcquisitionService, processFilterService);
+		super(candidateSearchService, talentAcquisitionService, processFilterService, currentUserService);
 	}
 
 	ngOnInit(): void {

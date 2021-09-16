@@ -18,12 +18,12 @@ export class LettersSelectorComponent implements OnInit {
 	ngOnInit(): void {
 		const currentLanguage = this.currentUserService.getCurrentLanguage();
 		this.letters =
-			currentLanguage === LANGUAGE.AR
+			currentLanguage !== LANGUAGE.EN
 				? this.letterService.getArabicLetters()
 				: this.letterService.getEnglishLetters();
 		this.currentUserService.currentLanguage$.subscribe(language => {
 			this.letters =
-				language === LANGUAGE.AR
+				language !== LANGUAGE.EN
 					? this.letterService.getArabicLetters()
 					: this.letterService.getEnglishLetters();
 		});

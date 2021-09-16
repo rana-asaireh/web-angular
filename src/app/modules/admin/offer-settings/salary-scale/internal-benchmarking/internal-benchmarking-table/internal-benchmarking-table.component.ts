@@ -10,6 +10,7 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-internal-benchmarking-table',
@@ -30,6 +31,7 @@ export class InternalBenchmarkingTableComponent implements OnInit, OnChanges {
 	searchQuery: any = { value: '', filter: '' };
 	noResultsFound = false;
 	canDelete = false;
+	defaultCurrency = '';
 
 	constructor(
 		private salaryScaleService: SalaryScaleService,
@@ -38,6 +40,7 @@ export class InternalBenchmarkingTableComponent implements OnInit, OnChanges {
 		private translate: TranslateService,
 		private modalService: NgbModal,
 		private currentUserService: CurrentUserService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -50,6 +53,9 @@ export class InternalBenchmarkingTableComponent implements OnInit, OnChanges {
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_BENCHMARK_DELETE);
 		this.loadSalaryScaleLevels();
 		this.loadTableRows();
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
+			this.defaultCurrency = settings.default_currency;
+		});
 	}
 
 	setPagination(page: number, collectionSize: number, pageSize: number): void {
