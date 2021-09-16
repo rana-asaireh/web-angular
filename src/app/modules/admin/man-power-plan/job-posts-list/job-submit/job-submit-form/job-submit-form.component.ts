@@ -40,6 +40,7 @@ import { Approver } from '@shared/models/approver.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { JobQuestions, JobQuestionsGroup } from '@shared/models/job-questions.model';
+import { Stage } from '@shared/models/stages.model';
 import { SkillsService } from '../../../../dropdown-values/skills/skills.service';
 import { SkillsList } from '@shared/models/skills.model';
 
@@ -62,6 +63,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() jobHiringManagers: HiringManager[] | undefined;
 	@Input() jobApprovers: Approver[] | undefined;
 	@Input() websiteSettings!: WebsiteSettings;
+	@Input() numberOfApplications!: number;
+	@Input() fixedStages!: string[];
 	@Output() isFullDetailsChanged: EventEmitter<boolean> = new EventEmitter();
 	today = new Date();
 	title: InputBase<string> = new TextBox({
@@ -755,6 +758,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	jobExpiryDateSchema: InputBase | undefined;
 	hiringManagersOptions: any[] = [];
 	orgStructureLevelsObj: any = {};
+	stageList!: Stage[];
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -1169,6 +1173,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.loadJobTypes(1, false);
 			this.loadMinimumEducation(1, false);
 			this.loadJobQuestionGroups();
+			this.getStages();
 		}
 	}
 
@@ -1918,5 +1923,16 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	get orgStructureControl(): AbstractControl {
 		return this.form.controls.orgStructure;
+	}
+
+	getStages(): void {
+		this.jobPostSubmitService.getStages().subscribe(data => {
+			this.stageList = data;
+			data.forEach(stage => {
+				if (stage.fixed) {
+					this.fixedStages.push(stage._id);
+				}
+			});
+		});
 	}
 }

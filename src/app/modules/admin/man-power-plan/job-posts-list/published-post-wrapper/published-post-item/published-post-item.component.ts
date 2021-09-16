@@ -1,7 +1,7 @@
 import { Component, Input, OnInit, Output, EventEmitter, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { JobPost } from '@shared/models/job-post-item.model';
+import { JobPost, Status } from '@shared/models/job-post-item.model';
 import { JobPostListService } from '../../job-post-list.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -9,13 +9,14 @@ import { Datepicker } from '@shared/components/form-inputs/components/datepicker
 import { formatDate } from '@angular/common';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
-import { JOB_POST_ITEM_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { JOB_POST_ITEM_ACTIONS, LANGUAGE, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ShareToAgencyModalComponent } from '../../../../../agency/share-to-agency-modal/share-to-agency-modal.component';
 import { AgencyService } from '../../../../../agency/services/agency.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { getDifferenceInDays } from '@shared/utilities/dates';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-published-post-item',
@@ -29,7 +30,7 @@ export class PublishedPostItemComponent implements OnInit {
 	@Output() deleteJobPostItem: EventEmitter<JobPost> = new EventEmitter();
 	@Output() reloadJobPost: EventEmitter<JobPost> = new EventEmitter();
 	@ViewChild('expiryDateModal') expiryDateModal: any;
-	status = '';
+	status!: Status;
 	shareToAgencyModalReference: NgbModalRef | null = null;
 	id = '';
 	actions: any[] = [];
@@ -48,6 +49,7 @@ export class PublishedPostItemComponent implements OnInit {
 		private translate: TranslateService,
 		private agencyService: AgencyService,
 		private toastService: ToastService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -58,13 +60,15 @@ export class PublishedPostItemComponent implements OnInit {
 				new Date(this.jobPost.extra_details.start_date),
 			);
 		}
-		this.translateCardFields();
+		if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
+			this.translateCardFields();
+		}
 		this.init();
 	}
 
 	init(): void {
 		this.getStatus();
-		this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(this.status);
+		this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(this.status?.name);
 		this.agenciesString = this.getAgenciesString(this.jobPost);
 	}
 
@@ -78,12 +82,7 @@ export class PublishedPostItemComponent implements OnInit {
 	getStatus(): void {
 		const status_history = this.jobPost.status_history;
 		if (status_history.length !== 0) {
-			this.status = status_history[status_history.length - 1].status.name;
-		}
-		// check for expiry date
-		const expiryDate = new Date(this.jobPost.extra_details?.expiry_date || '');
-		if (this.jobPost.extra_details?.expiry_date && expiryDate < new Date()) {
-			this.status = this.status?.split(' - ')[0] + ' - Expired';
+			this.status = status_history[status_history.length - 1].status;
 		}
 	}
 

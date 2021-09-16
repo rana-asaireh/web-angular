@@ -1,28 +1,28 @@
 <div class="row fs-14" *ngIf="field">
 	<div class="col-12 col-lg-6 d-flex flex-column">
-		<span class="font-weight-bold">
+		<span class="font-weight-bold text-headings fs-14">
 			{{
 				'universities.' + field?.university_or_school?.job_seeker
 					| translate: { Default: field?.university_or_school?.job_seeker }
 			}}
 		</span>
-		<span class="text-body-color">
+		<span class="text-body fs-14">
 			{{
 				'educationalLevels.' + field?.educational_qualification?.job_seeker
 					| translate: { Default: field?.educational_qualification?.job_seeker }
 			}}
 		</span>
-		<span class="text-body-color">{{
+		<span class="text-body fs-14">{{
 			'studyMajors.' + field?.field_of_study?.job_seeker
 				| translate: { Default: field?.field_of_study?.job_seeker }
 		}}</span>
 	</div>
 	<div class="col-12 col-lg-6 d-flex flex-column">
-		<span class="text-body-color">
+		<span class="text-body fs-14">
 			{{ 'cities.' + field?.city?.job_seeker | translate: { Default: field?.city?.job_seeker } }},
 			{{ 'countries.' + field?.country?.job_seeker | translate: { Default: field?.country?.job_seeker } }}
 		</span>
-		<span class="text-body-color"
+		<span class="text-body fs-14"
 			>{{ field?.start_date | date: 'mediumDate' }} {{ field?.currently_studying ? '' : ' - ' }}
 			{{ field?.currently_studying ? '' : (field?.end_date | date: 'mediumDate') }}
 			(<span *ngFor="let sec of field | period: (field?.currently_studying ? true : false)">
@@ -30,6 +30,6 @@
 			>)
 		</span>
 
-		<span class="text-body-color">{{ 'job_seeker.profile_grade' | translate: field }}</span>
+		<span class="text-body fs-14">{{ 'job_seeker.profile_grade' | translate: field }}</span>
 	</div>
 </div>

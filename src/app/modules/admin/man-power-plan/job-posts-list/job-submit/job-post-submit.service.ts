@@ -15,6 +15,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { removeSpaces } from '@shared/utilities/string';
 import { Observable } from 'rxjs';
+import { Stage } from '@shared/models/stages.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -183,6 +184,7 @@ export class JobPostSubmitService {
 			},
 			nominated_candidates: formData.nominated_candidates,
 			visible_to_jobseeker: formData.visibleToJobseeker,
+			stages_clone: formData.stages,
 		} as JobPost;
 	}
 
@@ -339,6 +341,8 @@ export class JobPostSubmitService {
 			// visible_to_jobseeker
 			visibleToJobseeker: jobPost.visible_to_jobseeker,
 			hiddenFields: jobPost.hidden_fields,
+			// stages clone
+			stages_clone: jobPost.stages_clone,
 		};
 
 		return jobPostFormModel;
@@ -349,5 +353,9 @@ export class JobPostSubmitService {
 		if (toField && toField.validation) {
 			toField.validation.min = toMinValue;
 		}
+	}
+
+	getStages(): Observable<Stage[]> {
+		return this.http.get<Stage[]>(apiPaths.admin.jobPosting.getStages);
 	}
 }

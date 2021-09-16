@@ -23,13 +23,3 @@
 		background-color: $body-bg !important;
 	}
 }
-
-.city-item {
-	&:nth-child(odd) {
-		background-color: $body-bg;
-	}
-
-	&:nth-child(even) {
-		background-color: $white;
-	}
-}

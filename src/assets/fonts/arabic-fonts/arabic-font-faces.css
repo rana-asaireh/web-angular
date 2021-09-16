@@ -1,0 +1,13 @@
+@font-face {
+	font-family: 'FS-Albert-Arabic-Web';
+	font-style: normal;
+	font-weight: bold;
+	src: url('FS-Albert-Arabic-Web-Bold.ttf') format('truetype');
+}
+
+@font-face {
+	font-family: 'FS-Albert-Arabic-Web';
+	font-style: normal;
+	font-weight: normal;
+	src: url('FS-Albert-Arabic-Web-Light.ttf') format('truetype');
+}

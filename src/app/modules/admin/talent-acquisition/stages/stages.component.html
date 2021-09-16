@@ -2,8 +2,8 @@
 	<div class="col-12 mb-3">
 		<div class="d-flex justify-content-between border-bottom py-2">
 			<div class="d-flex flex-column">
-				<h2 class="fs-18 mb-0">{{ jobDetails?.basic_details?.title }}</h2>
-				<span class="fs-14 mt-3 text-headings"
+				<h2 class="fs-18 mb-0 text-headings">{{ jobDetails?.basic_details?.title }}</h2>
+				<span class="fs-14 text-body mt-3"
 					>{{ 'man_power_plan.org_structure' | translate }}:
 					{{ jobDetails?.basic_details?.org_structure?.name }}</span
 				>
@@ -23,21 +23,18 @@
 			</hyr-button>
 		</div>
 	</div>
+
 	<div class="col-12 mb-4">
-		<hyr-stages-list
-			[activeStage]="activeStage"
-			[stagesList]="stagesList"
-			(stageSelected)="stageSelected($event)"
-		></hyr-stages-list>
+		<hyr-stages-list [activeStage]="activeStage" [stagesList]="stagesList" (stageSelected)="stageSelected($event)">
+		</hyr-stages-list>
 	</div>
-	<div class="col-md-3">
-		<hyr-talent-acquisition-filters
-			(filter)="filter($event)"
-			(searchReset)="reset()"
-			[filters]="filters || null"
-		></hyr-talent-acquisition-filters>
+
+	<div class="col-lg-3">
+		<hyr-talent-acquisition-filters (filter)="filter($event)" (searchReset)="reset()" [filters]="filters || null">
+		</hyr-talent-acquisition-filters>
 	</div>
-	<div class="col-md-9" *ngIf="applicantsList">
+
+	<div class="col-lg-9" *ngIf="applicantsList">
 		<div class="mb-3">
 			<hyr-applicants-top-bar
 				[jobId]="jobId"

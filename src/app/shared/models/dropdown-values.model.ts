@@ -10,6 +10,7 @@ export interface FilterOptions {
 	status?: FilterStatusOptions;
 	startWith?: string;
 	sortBy?: string;
+	limit?: number;
 	max_order?: string;
 }
 

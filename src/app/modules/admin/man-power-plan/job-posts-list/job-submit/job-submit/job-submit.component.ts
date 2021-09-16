@@ -46,6 +46,8 @@ export class JobSubmitComponent implements OnInit {
 	jobApprovers: Approver[] | undefined;
 	websiteSettings!: WebsiteSettings;
 	isCopy = false;
+	numberOfApplications = 0;
+	fixedStages: string[] = [];
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -101,6 +103,7 @@ export class JobSubmitComponent implements OnInit {
 					this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(response);
 					this.jobHiringManagers = response.basic_details.hiring_managers;
 					this.jobApprovers = response.basic_details.approvers;
+					this.numberOfApplications = response.applicants_count;
 				});
 			}
 		});
@@ -211,6 +214,7 @@ export class JobSubmitComponent implements OnInit {
 	}
 
 	createWithFullDetails(formData: any, levelsApprovers: UnitApprover[], hiringManagers: any[]): void {
+		formData.stages = formData.stages.filter((stage: string) => this.fixedStages.indexOf(stage) === -1);
 		let data = this.jobPostSubmitService.fromFormModelToAPIModel(
 			formData,
 			levelsApprovers,
@@ -270,6 +274,7 @@ export class JobSubmitComponent implements OnInit {
 	}
 
 	updateJobPost(formData: any, levelsApprovers: UnitApprover[], hiringManagers: any[]): void {
+		formData.stages = formData.stages.filter((stage: string) => this.fixedStages.indexOf(stage) === -1);
 		this.loading = true;
 		this.jobPostListService
 			.update(
@@ -336,7 +341,7 @@ export class JobSubmitComponent implements OnInit {
 	}
 
 	getWebsiteSettings(): void {
-		this.websiteSettingsService.getWebsiteSettings().subscribe(data => {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
 			this.websiteSettings = data;
 		});
 	}
