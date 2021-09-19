@@ -48,11 +48,12 @@ export class JobPostItemWrapperComponent implements OnInit, OnDestroy {
 		key: 'jobRequisitionType',
 		label: '',
 		options: [
-			{ id: 0, key: 'sent', value: 'man_power_plan.sent' },
-			{ id: 1, key: 'received', value: 'man_power_plan.received' },
+			{ id: 0, key: 'sent', value: 'sent' },
+			{ id: 1, key: 'received', value: 'received' },
 		],
 		config: {
 			classes: 'mt-2',
+			translationsPrefix: 'man_power_plan',
 		},
 	});
 	selectFirstPage = new Checkbox({

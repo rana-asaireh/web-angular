@@ -4,9 +4,10 @@ import { Checkbox } from '@shared/components/form-inputs/components/checkbox/che
 import { JobSeeker } from '@shared/models/applicant';
 import { FilesService } from '@shared/services/files.service';
 import { DomSanitizer } from '@angular/platform-browser';
-import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants';
+import { DEFAULT_USER_LOGO_CLASS, LANGUAGE } from '@shared/constants';
 import { ProfileSkill } from '@shared/models/profile.model';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-candidate-card',
@@ -46,7 +47,11 @@ export class CandidateCardComponent implements OnInit {
 	profileImage!: any;
 	jobseekerSkills: ProfileSkill[] = [];
 
-	constructor(private filesService: FilesService, private sanitizer: DomSanitizer) {}
+	constructor(
+		private filesService: FilesService,
+		private sanitizer: DomSanitizer,
+		private currentUserService: CurrentUserService,
+	) {}
 
 	ngOnInit(): void {
 		this.currentExperience =
@@ -60,9 +65,10 @@ export class CandidateCardComponent implements OnInit {
 		if (this.profile.jobseekers_skills) {
 			this.getJobseekerSkills(this.profile);
 		}
-
-		translateDropDownField(this.profile?.current_country_of_residence);
-		translateDropDownField(this.profile?.current_city_of_residence);
+		if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
+			translateDropDownField(this.profile?.current_country_of_residence);
+			translateDropDownField(this.profile?.current_city_of_residence);
+		}
 	}
 
 	generateApplicantObject(profile: JobSeeker): any {
