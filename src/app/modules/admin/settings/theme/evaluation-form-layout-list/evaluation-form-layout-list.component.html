@@ -1,6 +1,6 @@
 <div class="bg-white d-flex flex-column p-4">
 	<div class="d-flex justify-content-end align-items-center form-control-md">
-		<hyr-search-bar class="mr-1" filter="active"></hyr-search-bar>
+		<hyr-search-bar class="mr-1" filter="active" (formSubmitted)="searchSubmitted($event)"></hyr-search-bar>
 		<hyr-button
 			*ngIf="canCreate"
 			classes="btn-primary text-capitalize rounded px-4 my-1"
@@ -9,29 +9,29 @@
 		>
 		</hyr-button>
 	</div>
-	<div class="mt-4 row">
+	<div class="mt-4 row" *ngIf="layoutList && layoutList.docs.length">
 		<hyr-list-card
 			class="col-md-6 col-lg-4"
-			*ngFor="let layout of [1]; index as i"
-			[label]="'layout' + i"
-			[isActive]="false"
+			*ngFor="let layout of layoutList.docs"
+			[label]="layout.name"
+			[isActive]="layout.active"
 			[showActiveLabel]="true"
-			[id]="i"
-			[deleted]="false"
+			[id]="layout._id"
+			[deleted]="layout.deleted"
 			[canDelete]="canDelete"
 			[canEdit]="canEdit"
 			(edit)="onEditLayout()"
-			(delete)="onDeleteLayout()"
+			(delete)="onDeleteLayout(layout)"
 		></hyr-list-card>
 	</div>
-	<!-- <hyr-no-results-found [noResultsFound]="true"></hyr-no-results-found> -->
-	<!-- <hyr-pagination
-		*ngIf="locationList && locationList.totalPages > 1"
+	<hyr-no-results-found [noResultsFound]="!layoutList || !layoutList.docs.length"></hyr-no-results-found>
+	<hyr-pagination
+		*ngIf="layoutList && layoutList.totalPages > 1"
 		(valueChange)="changePage($event)"
 		[page]="pagination.page"
 		[collectionSize]="pagination.collectionSize"
 		[pageSize]="pagination.pageSize"
 		class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
 		[maxSize]="2"
-	></hyr-pagination> -->
+	></hyr-pagination>
 </div>

@@ -215,11 +215,15 @@
 			"evaluation_form_layout": "تخطيط نموذج التقييم",
 			"name_of_layout": "اسم التخطيط",
 			"layout_delete_confirmation": "هل أنت متأكد أنك تريد حذف هذا التخطيط؟",
+			"layout_restore_confirmation": "هل أنت متأكد أنك تريد استرجاع هذا التخطيط؟",
 			"add_new_layout": "أضف تخطيط جديد",
 			"update_layout": "تحديث التخطيط",
 			"active": "نشط",
 			"inactive": "غير نشط",
-			"fav_icon": "الايقونة الرئيسية"
+			"fav_icon": "الايقونة الرئيسية",
+			"evaluation_form_layout_created_successfully": "تم إنشاء تخطيط نموذج التقييم بنجاح",
+			"evaluation_form_layout_deleted_successfully": "تم حذف تخطيط نموذج التقييم بنجاح",
+			"evaluation_form_layout_restored_successfully": "تم استرجاع تخطيط نموذج التقييم بنجاح"
 		},
 		"website_social_media": {
 			"sharing_image": "صورة مشاركة الروابط الافتراضية",

@@ -235,11 +235,15 @@
 			"evaluation_form_layout": "Evaluation Form Layout",
 			"name_of_layout": "Name Of Layout",
 			"layout_delete_confirmation": "Are you sure you want to delete this layout?",
+			"layout_restore_confirmation": "Are you sure you want to restore this layout?",
 			"add_new_layout": "Add New Layout",
 			"update_layout": "Update Layout",
 			"active": "Active",
 			"inactive": "Inactive",
-			"fav_icon": "FavIcon"
+			"fav_icon": "FavIcon",
+			"evaluation_form_layout_created_successfully": "Evaluation form layout created successfully",
+			"evaluation_form_layout_deleted_successfully": "Evaluation form layout deleted successfully",
+			"evaluation_form_layout_restored_successfully": "Evaluation form layout restored successfully"
 		},
 		"website_social_media": {
 			"sharing_image": "Social Media Default Sharing Image",

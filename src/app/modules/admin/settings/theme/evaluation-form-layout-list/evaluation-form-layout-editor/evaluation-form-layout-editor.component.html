@@ -17,6 +17,10 @@
 			<div class="row justify-content-between h-100">
 				<div class="col-12 col-md-4 border-right">
 					<hyr-form-input [input]="name" [form]="formGroup"></hyr-form-input>
+					<div class="d-flex align-items-center my-3">
+						<span class="mr-1">{{ 'settings.theme.active' | translate }}:</span>
+						<hyr-form-input [input]="activeCheckbox" [form]="formGroup"></hyr-form-input>
+					</div>
 					<div class="mt-5">
 						<label>{{ 'settings.offer_settings.list_of_variables' | translate }}</label>
 						<div
@@ -42,7 +46,11 @@
 						(clicked)="preview()"
 					>
 					</hyr-button>
-					<hyr-button label="settings.offer_settings.save" classes="btn-primary mt-3 px-3"> </hyr-button>
+					<hyr-button
+						label="settings.offer_settings.save"
+						classes="btn-primary mt-3 px-3"
+						(clicked)="createEvaluationFormLayout()"
+					></hyr-button>
 				</div>
 			</div>
 		</form>

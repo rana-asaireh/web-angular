@@ -365,6 +365,11 @@ export const apiPaths = {
 			sync: `${environment.apiPath}/dictionary/sync`,
 			getAllLanguages: `${environment.apiPath}/dictionary-languages`,
 		},
+		evaluationFormLayouts: {
+			create: `${environment.apiPath}/evaluation-from-layouts`,
+			getAll: `${environment.apiPath}/evaluation-from-layouts`,
+			delete: `${environment.apiPath}/evaluation-from-layouts/{id}`,
+		},
 	},
 	jobSeeker: {
 		getCompleteSignupSchema: environment.apiPath + '/job-seeker-registration-from/main',
