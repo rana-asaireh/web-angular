@@ -6,6 +6,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { AgencySharedJob } from '@shared/models/agency-shared-jobs.model';
 import { Observable } from 'rxjs';
 import { AgencyService } from '../../services/agency.service';
+import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 
 @Component({
 	selector: 'hyr-shared-job-item',
@@ -35,12 +36,14 @@ export class SharedJobItemComponent implements OnInit {
 				buttonClasses: 'btn-primary w-100',
 				showPreviewContainer: false,
 				customValidator: (file: File): Observable<boolean> => {
-					return this.agenciesService.validateCvsFile(file);
+					return this.agenciesService.validateCvsFile(file, this.sharedJob.job_post._id);
 				},
 				classes: 'w-100',
 			},
 		});
 		this.formGroup = this.inputsGeneratorService.generateFormGroup([this.bulkCvs]);
+		translateDropDownField(this.sharedJob.job_post.extra_details.job_country);
+		translateDropDownField(this.sharedJob.job_post.extra_details.job_city);
 	}
 
 	redirectToUploadCV(): void {

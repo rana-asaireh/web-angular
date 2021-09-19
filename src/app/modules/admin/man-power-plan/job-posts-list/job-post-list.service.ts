@@ -3,12 +3,14 @@ import { Router } from '@angular/router';
 import { Injectable } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
-import { FIXED_ROLES, JOB_POST_ITEM_ACTIONS } from '@shared/constants';
+import { FIXED_ROLES, JOB_POST_ITEM_ACTIONS, LANGUAGE } from '@shared/constants';
 import { JobPost, JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { CopyJobPostModalComponent } from './job-actions/copy-job-post-modal/copy-job-post-modal.component';
+import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
+import { upperCase } from '@shared/utilities/string';
 
 @Injectable({
 	providedIn: 'root',
@@ -127,6 +129,13 @@ export class JobPostListService {
 	getStatuses(): Observable<any> {
 		return this.http.get(apiPaths.admin.jobPosting.getStatuses).pipe(
 			map((data: any) => {
+				if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
+					data.forEach((item: DropdownListItem) => {
+						if (item.translations) {
+							item.name = item.translations[upperCase(this.currentUserService.getCurrentLanguage())].name;
+						}
+					});
+				}
 				return data;
 			}),
 		);

@@ -14,8 +14,9 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { JobSeekerLanguage, Language } from '@shared/models/languages.model';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
-import { LanguagesService } from '../../../../admin/dropdown-values/languages/languages.service';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
+import { ListService } from '../../../../admin/dropdown-values/list/list.service';
+import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-languages-form',
@@ -62,7 +63,7 @@ export class LanguagesFormComponent implements OnInit, OnChanges {
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
 		private ref: ChangeDetectorRef,
-		private languagesService: LanguagesService,
+		private listService: ListService,
 	) {}
 
 	ngOnInit(): void {
@@ -122,8 +123,12 @@ export class LanguagesFormComponent implements OnInit, OnChanges {
 	}
 
 	getLanguagesList(searchQuery: any = ''): void {
-		this.languagesService
-			.getLanguagesList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.languages,
+				{ name: searchQuery?.data?.term },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
 			.subscribe((data: any) => {
 				this.languagesList.forEach((selectedLanguage: any) => {
 					data.docs.forEach((item: any, index: number) => {

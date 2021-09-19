@@ -31,8 +31,19 @@
 						{{ interview.details.online_meetings[0].passcode }}
 					</div>
 				</div>
-				<div class="mb-1" *ngIf="interview.details.type === interviewChannel.FACE_TO_FACE">
-					{{ 'talent_acquisition.interview_venue' | translate }}: {{ interview.details.address }}
+				<div
+					class="mb-1 d-flex"
+					*ngIf="interviewLocation && interview.details.type === interviewChannel.FACE_TO_FACE"
+				>
+					{{ 'talent_acquisition.interview_venue' | translate }}:
+					<span *ngIf="!interviewLocation.show_on_map" class="ml-1">{{ interviewLocation.address }}</span>
+					<a
+						*ngIf="interviewLocation.show_on_map"
+						class="text-primary text-decoration-underline-hover cursor-pointer mx-1"
+						(click)="openLocationOnMap(interviewLocation)"
+					>
+						{{ interviewLocation.address }}
+					</a>
 				</div>
 			</li>
 		</ul>
@@ -83,12 +94,12 @@
 </div>
 
 <ng-template #reasonForRejection let-modal>
-	<div class="modal-header p-4">
+	<div class="modal-header">
 		<h6 class="modal-title w-100 fs-15 font-weight-bold gray-text-600 mb-3 text-center">
 			{{ 'job_seeker.reason_for_rejection_title' | translate }}
 		</h6>
 	</div>
-	<div class="modal-body pt-0 px-4">
+	<div class="modal-body">
 		<div class="form-group">
 			<hyr-form-input [input]="reason" [form]="reasonForm"></hyr-form-input>
 		</div>

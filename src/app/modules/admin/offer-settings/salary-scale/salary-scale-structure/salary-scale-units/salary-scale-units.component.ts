@@ -24,6 +24,7 @@ export class SalaryScaleUnitsComponent implements OnInit {
 	selectedLevelId = '';
 	selectedLevelIndex = 0;
 	selectedFilter = FilterStatusOptions.ACTIVE;
+	query = '';
 	canCreate = false;
 	canEdit = false;
 	canDelete = false;
@@ -60,13 +61,14 @@ export class SalaryScaleUnitsComponent implements OnInit {
 	}
 
 	searchSubmitted($event: any): void {
+		this.query = $event.query;
 		this.selectedFilter = $event.filter;
 		this.getSalaryScaleUnitsByLevel();
 	}
 
 	getSalaryScaleUnitsByLevel(params: any = {}): void {
 		this.salaryScaleService
-			.getSalaryScaleUnitsByLevel(this.selectedLevelId, params.page, this.selectedFilter)
+			.getSalaryScaleUnitsByLevel(this.selectedLevelId, params.page, this.selectedFilter, this.query)
 			.subscribe(
 				(data: SalaryScaleUnitsModel) => {
 					this.setPagination(params.page || 1, data.totalDocs, data.limit);

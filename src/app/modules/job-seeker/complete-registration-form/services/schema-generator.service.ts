@@ -12,23 +12,15 @@ import { Checkbox } from '@shared/components/form-inputs/components/checkbox/che
 })
 export class SchemaGeneratorService {
 	constructor() {}
-	textFields = ['grade', 'company', 'title'];
+	textFields = ['grade', 'company', 'job'];
 	datePickerFields = ['start_date', 'end_date'];
 	checkboxFields = ['currently_studying', 'currently_working'];
-	dropdownFields = [
-		'country',
-		'city',
-		'university_or_school',
-		'field_of_study',
-		'educational_qualification',
-		'grading_system',
-		'sector',
-	];
-	tagMenuFields = ['roles_and_responsibilities'];
+	dropdownFields = ['country', 'city', 'field_of_study', 'educational_qualification', 'grading_system', 'sector'];
+	tagMenuFields = ['roles_and_responsibilities', 'university_or_school'];
 	sliderCheckbox = ['default'];
 	phoneFields = ['mobile_number'];
 
-	generateSchema(key: string, required: boolean = true, moreInfo: any = '', fieldLabel = ''): InputBase {
+	generateSchema(key: string, required: boolean = true, moreInfo: any = '', fieldLabel = '', config = {}): InputBase {
 		fieldLabel = fieldLabel ? fieldLabel : key;
 		if (this.datePickerFields.includes(key)) {
 			return new Datepicker({
@@ -108,6 +100,7 @@ export class SchemaGeneratorService {
 					isTagMenu: true,
 					canClearAll: false,
 					customTagHint: 'others.press_enter_to_add',
+					...config,
 				},
 			});
 		} else {
@@ -151,6 +144,8 @@ export class SchemaGeneratorService {
 			return 'experienceLevels';
 		} else if (key === 'current_job_type') {
 			return 'jobTypes';
+		} else if (key === 'driving_license') {
+			return 'job_seeker.driving_license';
 		}
 		return '';
 	}

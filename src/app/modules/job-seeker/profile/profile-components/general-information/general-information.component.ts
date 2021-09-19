@@ -8,6 +8,7 @@ import { downloadFile } from '@shared/utilities/download-file';
 import { FilesService } from '@shared/services/files.service';
 import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants';
 import { SchemaGeneratorService } from '../../../complete-registration-form/services/schema-generator.service';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-general-information',
@@ -20,8 +21,9 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 		modalService: NgbModal,
 		private filesService: FilesService,
 		public schemaGeneratorService: SchemaGeneratorService,
+		public currentUserService: CurrentUserService,
 	) {
-		super(modalService, schemaGeneratorService);
+		super(modalService, schemaGeneratorService, currentUserService);
 	}
 
 	@Input() fullHeight = true;

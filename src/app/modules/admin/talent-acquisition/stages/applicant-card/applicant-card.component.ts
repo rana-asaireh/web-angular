@@ -7,6 +7,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TalentAcquisitionService } from '../../services/talent-acquisition.service';
 import { Tag } from '@shared/models/tag.model';
 import { JobPost } from '@shared/models/job-post-item.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-applicant-card',
@@ -18,6 +19,7 @@ export class ApplicantCardComponent implements OnInit {
 		private inputsGenerator: InputsGeneratorService,
 		private talentAcquisitionService: TalentAcquisitionService,
 		public modalService: NgbModal,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	@Input() applicantData!: Applicant;
@@ -38,8 +40,10 @@ export class ApplicantCardComponent implements OnInit {
 		},
 	});
 	isTagSubmitButtonDisabled = false;
+	currentLanguage = 'EN';
 
 	ngOnInit(): void {
+		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.formGroup.addControl('selectApplicant', this.inputsGenerator.generateFormControl(this.selectApplicant));
 		this.formatTags(this.applicantData.jobseeker.tags);
 	}
@@ -98,5 +102,17 @@ export class ApplicantCardComponent implements OnInit {
 
 	closeModal(): void {
 		this.modalService.dismissAll();
+	}
+
+	translateField(item: any): string {
+		return (
+			item?.translations?.[this.currentLanguage]?.job_post ||
+			item?.translations?.[this.currentLanguage]?.job_seeker ||
+			item?.translations?.[this.currentLanguage]?.name ||
+			item?.job_post ||
+			item?.job_seeker ||
+			item?.name ||
+			''
+		);
 	}
 }

@@ -1,98 +1,114 @@
-<div class="w-100 text-headings bg-white d-flex justify-content-between fs-14">
+<div class="w-100 text-headings bg-white d-md-flex justify-content-between fs-14">
 	<div class="w-35 mr-3">
 		<h6 class="text-headings opacity-4 font-weight-normal">{{ '#' + jobPost.job_post_number }}</h6>
-		<h6 class="text-headings">{{ jobPost.basic_details.title }}</h6>
-		<div class="text-headings opacity-4">
+		<h6 class="text-headings fs-16">{{ jobPost.basic_details.title }}</h6>
+		<div class="text-headings fs-14">
 			{{ 'man_power_plan.org_structure' | translate }}: {{ jobPost?.basic_details?.org_structure?.name }}
 		</div>
 		<div *ngIf="jobPost?.basic_details?.org_structure_units?.length">
-			<span class="text-headings opacity-4">{{ 'man_power_plan.units' | translate }}:</span>
+			<span class="text-headings fs-14">{{ 'man_power_plan.units' | translate }}:</span>
 			<span
-				class="mr-2 text-headings opacity-4"
+				class="mr-2 text-body fs-14"
 				*ngFor="let unit of jobPost?.basic_details?.org_structure_units; let last"
 			>
 				{{ unit.name }} <span *ngIf="!last">,</span>
 			</span>
 		</div>
 		<div *ngIf="recruiterStr">
-			<span class="mr-1 text-headings opacity-4">{{ 'man_power_plan.recruiters' | translate }}:</span>
-			<span class="text-headings opacity-4">{{ recruiterStr }}</span>
+			<span class="mr-1 text-headings fs-14">{{ 'man_power_plan.recruiters' | translate }}:</span>
+			<span class="text-body fs-14">{{ recruiterStr }}</span>
 		</div>
 		<div *ngIf="hiringMgrStr">
-			<span class="mr-1 text-headings opacity-4">{{ 'man_power_plan.hiring_managers' | translate }}:</span>
-			<span class="text-headings opacity-4">{{ hiringMgrStr }}</span>
+			<span class="mr-1 text-headings fs-14">{{ 'man_power_plan.hiring_managers' | translate }}:</span>
+			<span class="text-body fs-14">{{ hiringMgrStr }}</span>
 		</div>
 		<div class="d-flex" *ngIf="jobPost.shared_with && jobPost.shared_with.length">
-			<span class="mr-1 text-headings">{{ 'agency.agencies' | translate }}:</span>
-			<span class="text-headings opacity-4">{{ agenciesString }}</span>
+			<span class="mr-1 text-headings fs-14">{{ 'agency.agencies' | translate }}:</span>
+			<span class="text-body fs-14">{{ agenciesString }}</span>
 		</div>
 		<div class="d-flex" *ngIf="jobPost?.basic_details?.applicants_names?.length">
-			<span class="mr-1 text-headings opacity-4">{{ 'man_power_plan.replacements' | translate }}:</span>
-			<span class="text-headings opacity-4">{{ jobPost?.basic_details?.applicants_names?.join(', ') }}</span>
+			<span class="mr-1 text-headings fs-14">{{ 'man_power_plan.replacements' | translate }}:</span>
+			<span class="text-body fs-14">{{ jobPost?.basic_details?.applicants_names?.join(', ') }}</span>
 		</div>
 	</div>
 
-	<div class="d-flex w-65 justify-content-between align-items-center">
-		<div class="fixed-rectangle primary-border mr-2 d-flex flex-column justify-content-center align-items-center">
-			<div class="font-weight-bold">{{ jobPost.basic_details.number_of_vacancies }}</div>
-			<div class="text-headings opacity-4">{{ 'man_power_plan.number_of_vacancies' | translate }}</div>
-		</div>
+	<div class="d-flex flex-column flex-md-column-reverse">
+		<div class="d-md-flex justify-content-md-end">
+			<div
+				class="fixed-rectangle primary-border mr-md-2 mb-2 mb-md-0 d-flex flex-column justify-content-center align-items-center rounded p-3"
+			>
+				<div class="font-weight-bold text-headings f-16">{{ jobPost.basic_details.number_of_vacancies }}</div>
+				<div class="fs-14 text-body">{{ 'man_power_plan.number_of_vacancies' | translate }}</div>
+			</div>
 
-		<div
-			*ngIf="jobPost.extra_details"
-			class="fixed-rectangle primary-border mr-2 d-flex flex-column justify-content-center align-items-center"
-		>
-			<div class="d-flex">
-				<span class="mr-2">{{ websiteSettings?.default_currency }}</span>
-				<div class="font-weight-bold">
-					{{
-						jobPost.extra_details.expected_monthly_salary_from +
-							' - ' +
-							jobPost.extra_details.expected_monthly_salary_to
-					}}
+			<div
+				*ngIf="
+					jobPost.extra_details?.expected_monthly_salary_to ||
+					jobPost.extra_details?.expected_monthly_salary_from
+				"
+				class="fixed-rectangle primary-border mr-2 d-flex flex-column justify-content-center align-items-center"
+			>
+				<div class="d-flex">
+					<span class="mr-2">{{ websiteSettings?.default_currency }}</span>
+					<div class="font-weight-bold">
+						<span *ngIf="jobPost.extra_details?.expected_monthly_salary_from">
+							{{ jobPost.extra_details?.expected_monthly_salary_from }}
+						</span>
+						<span
+							*ngIf="
+								jobPost.extra_details?.expected_monthly_salary_to &&
+								jobPost.extra_details?.expected_monthly_salary_from
+							"
+							>-</span
+						>
+						<span *ngIf="jobPost.extra_details?.expected_monthly_salary_to">
+							{{ jobPost.extra_details?.expected_monthly_salary_to }}
+						</span>
+					</div>
 				</div>
 			</div>
-			<div class="text-headings opacity-4">
-				<span class="mr-1">{{ 'man_power_plan.budget' | translate }}</span>
-			</div>
-		</div>
-
-		<div class="h-100 flex-grow-1 d-flex flex-column justify-content-center align-items-end">
-			<hyr-job-post-pretty-status [status]="status"></hyr-job-post-pretty-status>
-			<div *ngIf="showActions">
-				<hyr-button
-					*ngFor="let action of actions"
-					classes="btn-outline-primary btn-sm btn-block py-0 px-1 m-1"
-					[label]="action.label"
-					(clicked)="performAction(action)"
-				></hyr-button>
+			<div>
+				<hyr-job-post-pretty-status [status]="status"></hyr-job-post-pretty-status>
+				<div class="d-md-flex justify-content-md-end mb-2 mx-n1 flex-wrap" *ngIf="showActions">
+					<hyr-button
+						*ngFor="let action of actions"
+						classes="btn-outline-primary btn-sm mx-1 mt-1"
+						[label]="action.label"
+						(clicked)="performAction(action)"
+					></hyr-button>
+				</div>
 			</div>
 		</div>
 	</div>
+
+	<ng-template #expiryDateModal let-modal>
+		<div>
+			<div class="modal-header">
+				<h4 class="modal-title" id="modal-basic-title">
+					{{ 'man_power_plan.select_expiry_date' | translate }}
+				</h4>
+				<button
+					type="button"
+					class="close btn btn-outline-primary"
+					aria-label="Close"
+					(click)="modal.dismiss()"
+				>
+					<span class="material-icons" aria-hidden="true"> close </span>
+				</button>
+			</div>
+			<form [formGroup]="expiryDateForm">
+				<div class="modal-body">
+					<hyr-form-input [input]="expiryDate" [form]="expiryDateForm"></hyr-form-input>
+				</div>
+				<div class="modal-footer">
+					<hyr-button
+						label="man_power_plan.save"
+						classes="btn-outline-primary"
+						[disabled]="expiryDateForm.invalid"
+						(clicked)="modal.close()"
+					></hyr-button>
+				</div>
+			</form>
+		</div>
+	</ng-template>
 </div>
-
-<ng-template #expiryDateModal let-modal>
-	<div>
-		<div class="modal-header">
-			<h4 class="modal-title" id="modal-basic-title">
-				{{ 'man_power_plan.select_expiry_date' | translate }}
-			</h4>
-			<button type="button" class="close btn btn-outline-primary" aria-label="Close" (click)="modal.dismiss()">
-				<span class="material-icons" aria-hidden="true"> close </span>
-			</button>
-		</div>
-		<form [formGroup]="expiryDateForm">
-			<div class="modal-body">
-				<hyr-form-input [input]="expiryDate" [form]="expiryDateForm"></hyr-form-input>
-			</div>
-			<div class="modal-footer">
-				<hyr-button
-					label="man_power_plan.save"
-					classes="btn-outline-primary"
-					[disabled]="expiryDateForm.invalid"
-					(clicked)="modal.close()"
-				></hyr-button>
-			</div>
-		</form>
-	</div>
-</ng-template>

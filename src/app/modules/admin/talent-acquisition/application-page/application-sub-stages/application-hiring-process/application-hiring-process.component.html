@@ -3,18 +3,16 @@
 		*ngIf="isActionVisible(ACTIONS.INTERVIEW, application.current_stage)"
 		[application]="application"
 		[interviewForm]="interviewForm"
-		[interviewsList]="interviewsList"
+		[activeInterview]="activeInterview"
 		[evaluationResults]="evaluationResults"
-		[interviewersForActiveInterview]="interviewersForActiveInterview"
 		[interviewFormSubmitted]="interviewFormSubmitted"
 		[editMode]="interviewActionFromEditMode"
 		[selectedDates]="selectedDates"
 		[jobPost]="jobPost"
-		(pageChanged)="interviewListPageChanged($event)"
 	></hyr-interview-action-form>
 
 	<hyr-checklist-with-upload-action-form
-		[currentStage]="application.current_stage.stage"
+		[currentStage]="currentStage"
 		[applicationId]="application._id"
 		[jobPost]="jobPost"
 		*ngIf="isActionVisible(ACTIONS.CHECKLIST_WITH_UPLOAD, application.current_stage)"
@@ -32,7 +30,7 @@
 	<hyr-boarding-action-form *ngIf="isActionVisible(ACTIONS.BOARDING_LIST, application.current_stage)">
 	</hyr-boarding-action-form>
 
-	<div class="row no-gutters p-4">
+	<div class="row no-gutters p-3">
 		<div class="col-12">
 			<hyr-shared-action
 				[application]="application"
@@ -41,8 +39,8 @@
 				(refreshApplicant)="refreshApplicant.emit({})"
 			></hyr-shared-action>
 
-			<div class="p-4">
-				<div class="d-flex justify-content-end">
+			<div class="pt-3">
+				<div class="d-md-flex justify-content-md-end">
 					<div class="d-flex">
 						<hyr-button
 							*ngIf="
@@ -51,21 +49,21 @@
 								canShowMoveToNextStageButton(application.current_stage)
 							"
 							type="button"
-							classes="btn-primary mr-3"
+							classes="btn-primary mr-md-2"
 							[label]="'talent_acquisition.move_to_stage' | translate: { stage: nextStage.name }"
 							(clicked)="moveToTheNextStage()"
 						>
 						</hyr-button>
 						<hyr-button
-							classes="btn-primary mr-3 inviteToInterview"
+							classes="btn-primary mr-md-2 inviteToInterview"
 							*ngIf="isActionVisible(ACTIONS.INTERVIEW, application.current_stage)"
 							(clicked)="
-								interviewsList && interviewsList.docs.length && !interviewActionFromEditMode
+								activeInterview && !interviewActionFromEditMode
 									? enableInterviewEditMode()
 									: inviteToInterview()
 							"
 							[label]="
-								interviewsList && interviewsList.docs.length && !interviewActionFromEditMode
+								activeInterview && !interviewActionFromEditMode
 									? 'talent_acquisition.reschedule_interview'
 									: 'talent_acquisition.invite_candidate'
 							"

@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { AppConfigService } from './app-config.service';
+import { LocationsService } from './locations.service';
 
-describe('AppConfigService', () => {
-	let service: AppConfigService;
+describe('LocationsService', () => {
+	let service: LocationsService;
 
 	beforeEach(() => {
 		TestBed.configureTestingModule({});
-		service = TestBed.inject(AppConfigService);
+		service = TestBed.inject(LocationsService);
 	});
 
 	it('should be created', () => {

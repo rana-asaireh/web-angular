@@ -1,49 +1,50 @@
 <form (ngSubmit)="onSubmit()" [formGroup]="formGroup">
-	<section class="bg-white p-4">
+	<section class="bg-white p-3">
 		<div class="row justify-content-between">
 			<div class="col-md-6">
-				<div class="col-md-6 px-0 mb-3">
-					<hyr-form-input [input]="logo" [form]="formGroup" id="avatar"></hyr-form-input>
+				<div class="d-flex">
+					<div class="col-md-5 px-0 mb-3 mx-1">
+						<hyr-form-input [input]="logo" [form]="formGroup"></hyr-form-input>
+					</div>
+					<div class="col-md-5 px-0 mb-3 mx-1">
+						<hyr-form-input [input]="favIcon" [form]="formGroup"></hyr-form-input>
+					</div>
 				</div>
-				<div class="row no-gutters my-5 fs-14">
-					<div class="col-md-5 mb-3 mx-1">
+				<div class="row no-gutters my-2 fs-14">
+					<div class="col-md-5 mb-3">
 						<hyr-input-color [colorInput]="primaryColor" [form]="formGroup"></hyr-input-color>
 					</div>
-					<div class="col-12 col-md-5 mb-3 mx-1">
+					<div class="col-12 col-md-5 mb-3">
 						<hyr-input-color [colorInput]="secondaryColor" [form]="formGroup"></hyr-input-color>
 					</div>
-					<div class="col-12 col-md-5 mx-1">
+					<div class="col-12 col-md-5">
 						<hyr-input-color [colorInput]="headingColor" [form]="formGroup"></hyr-input-color>
 					</div>
-					<div class="col-12 col-md-5 mx-1">
+					<div class="col-12 col-md-5">
 						<hyr-input-color [colorInput]="textColor" [form]="formGroup"></hyr-input-color>
 					</div>
 				</div>
-				<div class="text-success font-weight-bold fs-14" *ngIf="successMsg">
-					{{ 'settings.theme.theme_updated_successfully' | translate }}
-				</div>
-				<div class="text-danger font-weight-bold fs-14" *ngIf="errorMsg">
-					{{ 'settings.theme.error_happened' | translate }}
-				</div>
 			</div>
-			<div class="col-md-4 colors-hint-container p-4">
-				<div class="mb-1">
-					<h6 class="gray-text-600">{{ 'settings.theme.primary_color' | translate }}</h6>
-					<p class="gray-text fs-13">
-						{{ 'settings.theme.active_background_hover_color_buttons_icons_links' | translate }}
-					</p>
-				</div>
-				<div class="mb-1">
-					<h6>{{ 'settings.theme.secondary_color' | translate }}</h6>
-					<p class="gray-text fs-13">{{ 'settings.theme.background_and_buttons' | translate }}</p>
-				</div>
-				<div class="mb-1">
-					<h6>{{ 'settings.theme.heading_color' | translate }}</h6>
-					<p class="gray-text fs-13">{{ 'settings.theme.text_heading_color' | translate }}</p>
-				</div>
-				<div class="mb-1">
-					<h6>{{ 'settings.theme.text_color' | translate }}</h6>
-					<p class="gray-text fs-13">{{ 'settings.theme.global_text_colors' | translate }}</p>
+			<div class="col-md-4">
+				<div class="colors-hint-container p-4">
+					<div class="mb-1">
+						<h6 class="gray-text-600">{{ 'settings.theme.primary_color' | translate }}</h6>
+						<p class="gray-text fs-13">
+							{{ 'settings.theme.active_background_hover_color_buttons_icons_links' | translate }}
+						</p>
+					</div>
+					<div class="mb-1">
+						<h6>{{ 'settings.theme.secondary_color' | translate }}</h6>
+						<p class="gray-text fs-13">{{ 'settings.theme.background_and_buttons' | translate }}</p>
+					</div>
+					<div class="mb-1">
+						<h6>{{ 'settings.theme.heading_color' | translate }}</h6>
+						<p class="gray-text fs-13">{{ 'settings.theme.text_heading_color' | translate }}</p>
+					</div>
+					<div class="mb-1">
+						<h6>{{ 'settings.theme.text_color' | translate }}</h6>
+						<p class="gray-text fs-13">{{ 'settings.theme.global_text_colors' | translate }}</p>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -55,9 +56,8 @@
 			(clicked)="onSubmit()"
 			class="my-2 w-100 w-sm-auto"
 			id="submit-btn"
-			[loading]="isLoading"
 			[classes]="'btn-primary px-3 w-100'"
-			[disabled]="isLoading"
+			[disabled]="isDisabled"
 		></hyr-button>
 	</div>
 </form>

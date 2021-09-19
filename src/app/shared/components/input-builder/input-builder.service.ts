@@ -17,7 +17,7 @@ export class InputBuilderService {
 			validations: {
 				exists: !!formValues.isRequired,
 			},
-			options: formValues.inputValues.map((option: any) => {
+			options: formValues.inputValues?.map((option: any) => {
 				return {
 					option: option.choice,
 					with_comment: option.withComment || false,

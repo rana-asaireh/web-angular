@@ -10,7 +10,6 @@ import { IsAdminGuard } from './modules/admin/guards/isAdmin.guard';
 import { IsJobSeekerGuard } from './modules/job-seeker/guards/is-job-seeker.guard';
 import { AgencyLayoutComponent } from './layout/agency-layout/agency-layout.component';
 import { IsAgencyGuard } from './modules/agency/guards/isAgency.guard';
-import { DefaultPathGuard } from './guards/default-path.guard';
 import { PublicPagesLayoutComponent } from './layout/public-pages-layout/public-pages-layout.component';
 import { LandingPageLayoutComponent } from './layout/landing-page-layout/landing-page-layout.component';
 import { TechnicalSettingsLayoutComponent } from './layout/technical-settings-layout/technical-settings-layout.component';
@@ -160,7 +159,6 @@ const routes: Routes = [
 	},
 	{
 		path: '',
-		canActivate: [DefaultPathGuard],
 		component: LandingPageLayoutComponent,
 		children: [
 			{

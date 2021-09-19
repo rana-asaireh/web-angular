@@ -155,12 +155,53 @@ export const apiPaths = {
 				update: environment.apiPath + '/departments/{id}?type={type}',
 				delete: environment.apiPath + '/departments/{id}?type={type}',
 			},
+			hiringSources: {
+				get: environment.apiPath + '/hiring-sources/{id}?type={type}',
+				list: environment.apiPath + '/hiring-sources?type={type}',
+				find: environment.apiPath + '/hiring-sources?type={type}',
+				create: environment.apiPath + '/hiring-sources?type={type}',
+				update: environment.apiPath + '/hiring-sources/{id}?type={type}',
+				delete: environment.apiPath + '/hiring-sources/{id}?type={type}',
+			},
+			hiringTypes: {
+				get: environment.apiPath + '/hiring-types/{id}?type={type}',
+				list: environment.apiPath + '/hiring-types?type={type}',
+				find: environment.apiPath + '/hiring-types?type={type}',
+				create: environment.apiPath + '/hiring-types?type={type}',
+				update: environment.apiPath + '/hiring-types/{id}?type={type}',
+				delete: environment.apiPath + '/hiring-types/{id}?type={type}',
+			},
+			visaManagement: {
+				get: environment.apiPath + '/visa-management/{id}?type={type}',
+				list: environment.apiPath + '/visa-management?type={type}',
+				find: environment.apiPath + '/visa-management?type={type}',
+				create: environment.apiPath + '/visa-management?type={type}',
+				update: environment.apiPath + '/visa-management/{id}?type={type}',
+				delete: environment.apiPath + '/visa-management/{id}?type={type}',
+			},
+			branches: {
+				get: environment.apiPath + '/branches/{id}?type={type}',
+				list: environment.apiPath + '/branches?type={type}',
+				find: environment.apiPath + '/branches?type={type}',
+				create: environment.apiPath + '/branches?type={type}',
+				update: environment.apiPath + '/branches/{id}?type={type}',
+				delete: environment.apiPath + '/branches/{id}?type={type}',
+			},
+			locations: {
+				get: environment.apiPath + '/locations/{id}?type={type}',
+				list: environment.apiPath + '/locations??type={type}',
+				create: environment.apiPath + '/locations??type={type}',
+				update: environment.apiPath + '/locations/{id}??type={type}',
+				delete: environment.apiPath + '/locations/{id}??type={type}',
+				getItem: environment.apiPath + '/locations/{id}??type={type}',
+			},
 		},
 		jobTemplates: {
 			get: `${environment.apiPath}/job-templates/`,
 			create: `${environment.apiPath}/job-templates/`,
 			update: `${environment.apiPath}/job-templates/{id}`,
 			delete: `${environment.apiPath}/job-templates/{id}`,
+			getSuggested: `${environment.apiPath}/job-templates/job-code-suggestion`,
 		},
 		jobQuestions: {
 			getAll: `${environment.apiPath}/questionnaires/`,
@@ -281,6 +322,8 @@ export const apiPaths = {
 			getChecklistItems: `${environment.apiPath}/job-applications/{application_id}/checklist/{stage_id}`,
 			checklistItemApproval: `${environment.apiPath}/job-applications/{id}/accept-reject`,
 			suggestedCandidates: `${environment.apiPath}/job-post/{id}/suggested-candidates`,
+			rankUsed: `${environment.apiPath}/job-applications/{id}/rank/{rank}`,
+			rankApplication: `${environment.apiPath}/job-applications/{id}/rank/{rank}`,
 		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,
@@ -296,6 +339,7 @@ export const apiPaths = {
 			copy: `${environment.apiPath}/job-post/{id}/copy`,
 			getBulkJobPostsTemplate: `${environment.apiPath}/job-post/bulk-job-posts-template`,
 			uploadBulkJobPosts: `${environment.apiPath}/job-post/bulk-job-posts-import`,
+			getStages: `${environment.apiPath}/application-stages/for-job-post`,
 		},
 		stagesBuilder: {
 			// TODO: update to the right paths
@@ -352,6 +396,7 @@ export const apiPaths = {
 		uploadDocument: `${environment.apiPath}/job-applications/{applicationId}/document`,
 		myJobsStatistics: `${environment.apiPath}/application-stages/jobseeker`,
 		suggestedJobs: `${environment.apiPath}/job-post/suggested`,
+		withdrawJobApplication: environment.apiPath + '/job-applications/{id}',
 	},
 	files: {
 		upload: environment.apiPath + '/files/',
@@ -363,7 +408,8 @@ export const apiPaths = {
 	settings: {
 		updateTheme: environment.apiPath + '/theme-settings/',
 		getTheme: environment.apiPath + '/theme-settings/',
-		getWebsiteSettings: environment.apiPath + '/website-settings',
+		getWebsiteSettings: environment.apiPath + '/settings',
+		updateWebsiteSettings: environment.apiPath + '/website-settings/site-settings',
 		currentCountryLookup: `https://ipinfo.io`,
 	},
 	candidate_search: {
@@ -392,6 +438,6 @@ export const apiPaths = {
 		advancedFilters: `${environment.apiPath}/dashboard/advanced-filter`,
 	},
 	technical_settings: {
-		defaultValues: `${environment.apiPath}/default-values`,
+		technicalSettings: `${environment.apiPath}/technical-settings`,
 	},
 };

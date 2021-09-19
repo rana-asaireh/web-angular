@@ -16,7 +16,7 @@ export class PersonalInformationComponent extends ProfileBaseComponent {
 		residency_id: { existed: false, type: 'text' },
 		visa_status: { existed: false, type: 'dropdown' },
 		driving_license: { existed: false, type: 'boolean' },
-		languages: { existed: false, type: 'languages' },
+		languages: { existed: false, type: 'dropdown' },
 	};
 	openModal(): void {
 		super.openModal(PersonalInformationModalComponent, 'personal_information');

@@ -11,10 +11,10 @@
 				class="d-flex w-100 justify-content-between"
 				[ngClass]="{ 'pb-3 mb-3 border-bottom': isWithChildren(child) }"
 			>
-				<span class="title fs-14 font-weight-bold" *ngIf="!child.isDictionaryCategory" [title]="child.title">
+				<span class="title fs-14" *ngIf="!child.isDictionaryCategory" [title]="child.title">
 					{{ child.title | translate }}
 				</span>
-				<span class="title fs-14 font-weight-bold" *ngIf="child.isDictionaryCategory">
+				<span class="title fs-14" *ngIf="child.isDictionaryCategory">
 					{{ 'settings.dictionary.' + child.title | translate: { Default: child.title } }}
 				</span>
 				<span class="material-icons minimal" *ngIf="isWithChildren(child) && !child.expanded"> add </span>

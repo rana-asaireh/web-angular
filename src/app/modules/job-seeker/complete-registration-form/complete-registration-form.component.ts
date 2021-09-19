@@ -146,7 +146,7 @@ export class CompleteRegistrationFormComponent implements OnInit {
 		this.router.navigate(['/jobs']);
 	}
 	getWebsiteSettings(): void {
-		this.websiteSettingsService.getWebsiteSettings().subscribe(data => {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
 			this.websiteSettings = data;
 		});
 	}

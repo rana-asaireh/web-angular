@@ -1,5 +1,5 @@
 <div [formGroup]="form">
-	<div class="input-group" *ngIf="!input?.config?.isTagMenu">
+	<div class="input-group" *ngIf="!input?.config?.isTagMenu && !input?.config?.withCheckboxes">
 		<ng-select
 			#select
 			class="select-menu w-100"
@@ -11,8 +11,8 @@
 			(change)="changed($event)"
 			[searchable]="input?.config?.isSearchable"
 			[clearable]="input?.config?.canClearAll !== false"
-			(search)="search($event)"
-			(remove)="remove($event)"
+			(search)="searched($event)"
+			(remove)="removed($event)"
 			(clear)="cleared($event)"
 			(open)="opened($event)"
 			[readonly]="input?.config?.isReadOnly"
@@ -22,21 +22,26 @@
 			[virtualScroll]="true"
 			(scroll)="scrolled($event)"
 			(scrollToEnd)="scrolledToEnd()"
+			[closeOnSelect]="input.config?.hasOwnProperty('closeOnSelect') ? input.config?.closeOnSelect : true"
 		>
 			<ng-option [value]="''" [disabled]="true">{{ 'others.shared.select.placeholder' | translate }}</ng-option>
-			<ng-option *ngFor="let option of input.options" [value]="input.key">
+			<ng-option *ngFor="let option of input.options" [value]="option.key" [disabled]="option.disabled">
 				<span class="text-wrap" *ngIf="!option.html">{{
 					input.config?.translationsPrefix + '.' + option.value | translate: { Default: option.value }
 				}}</span>
-				<div *ngIf="option.html" [innerHtml]="input.value"></div>
+				<div *ngIf="option.html" [innerHTML]="option.value"></div>
 			</ng-option>
+			<ng-template ng-tag-tmp let-search="searchTerm" *ngIf="input?.config?.addTag">
+				<b class="text-danger">{{ input.config?.customTagHint | translate }}</b>
+				: {{ search }}
+			</ng-template>
 		</ng-select>
 	</div>
 
-	<div class="input-group" *ngIf="input?.config?.isTagMenu">
+	<div class="input-group" *ngIf="input?.config?.isTagMenu && !input?.config?.withCheckboxes">
 		<ng-select
 			class="select-menu w-100"
-			[items]="tagsList"
+			[items]="input.options || tagsList"
 			[formControlName]="input.key"
 			(change)="dropdownChanged.emit($event)"
 			[addTag]="addNewTag"
@@ -46,10 +51,49 @@
 			bindLabel="name"
 			[placeholder]="input['placeholder'] || '' | translate"
 			(scrollToEnd)="scrolledToEnd()"
+			[maxSelectedItems]="input.config?.maxSelectedItems"
 		>
 			<ng-template ng-tag-tmp let-search="searchTerm">
-				<b class="text-danger">{{ input.config?.customTagHint | translate }}</b>
+				<b class="text-danger text-wrap fs-13">{{ input.config?.customTagHint | translate }}</b>
 				: {{ search }}
+			</ng-template>
+		</ng-select>
+	</div>
+
+	<div class="input-group" *ngIf="input?.config?.withCheckboxes">
+		<ng-select
+			#select
+			class="select-menu w-100"
+			bindLabel="value"
+			bindValue="key"
+			[items]="input.options || []"
+			[formControlName]="controlName || controlName === 0 ? controlName : input['key']"
+			[multiple]="input?.config?.multiple"
+			[clearable]="input?.config?.canClearAll !== false"
+			[placeholder]="input['placeholder'] || '' | translate"
+			[closeOnSelect]="input.config?.hasOwnProperty('closeOnSelect') ? input.config?.closeOnSelect : true"
+			[ngClass]="input.config?.classes"
+			[selectableGroup]="true"
+			[searchable]="input?.config?.isSearchable"
+			[readonly]="input?.config?.isReadOnly"
+			[notFoundText]="input.config?.notFoundText || 'others.shared.select.no_items_found' | translate"
+			[addTag]="input?.config?.addTag"
+			(change)="changed($event)"
+			(search)="searched($event)"
+			(remove)="removed($event)"
+			(clear)="cleared($event)"
+			(open)="opened($event)"
+		>
+			<ng-template ng-option-tmp let-item="item" let-item$="item$">
+				<div class="form-check">
+					<input
+						class="form-check-input"
+						type="checkbox"
+						[checked]="item$.selected"
+						[disabled]="item$.disabled"
+					/>
+					<span class="text-wrap fs-14">{{ item.value }}</span>
+				</div>
 			</ng-template>
 		</ng-select>
 	</div>

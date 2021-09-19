@@ -1,15 +1,16 @@
-import { HttpErrorResponse } from '@angular/common/http';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
-import { ALERT_TYPES } from '@shared/components/alert/alert.component';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { RolesService } from '../../services/roles.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
-import { ADMIN_ROLES } from '@shared/constants';
+import { ADMIN_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { Observable } from 'rxjs';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TranslateService } from '@ngx-translate/core';
 @Component({
 	selector: 'hyr-roles-submit-form',
 	templateUrl: './roles-submit-form.component.html',
@@ -18,22 +19,17 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 export class RolesSubmitFormComponent implements OnInit {
 	@Input() roleId = '';
 	@Output() formSubmitted = new EventEmitter<any>();
-	loading = false;
 	formGroup: FormGroup = new FormGroup({});
 	categoriesPermissionsList = [];
 	permissionsList = [];
-	alertMessage = '';
-	alertType = ALERT_TYPES.SUCCESS;
-
 	name: InputBase<string> = new TextBox({
 		key: 'name',
-		label: 'Role name',
+		label: 'settings.admin.roles.role_name',
 		validation: { required: true },
 		config: {
 			isReadOnly: false,
 		},
 	});
-	selectedCategory = 0;
 	canCreate = false;
 	canUpdate = false;
 
@@ -43,6 +39,8 @@ export class RolesSubmitFormComponent implements OnInit {
 		private fb: FormBuilder,
 		private router: Router,
 		private currentUserService: CurrentUserService,
+		private toastService: ToastService,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -69,54 +67,41 @@ export class RolesSubmitFormComponent implements OnInit {
 	}
 
 	onSubmit(): void {
-		this.alertMessage = '';
-		const perms: { _id: any }[] = [];
-		this.formGroup.value.categories.map((category: any) => {
-			category.permissions.map((permission: any) => {
-				if (permission.checked) {
-					perms.push({
-						_id: permission.permission,
-					});
-				}
+		const permissions: { _id: string }[] = [];
+		this.formGroup?.value?.categories?.forEach((category: any) => {
+			category?.groups?.forEach((group: any) => {
+				group?.permissions?.forEach((permission: any) => {
+					if (permission?.checked) {
+						permissions.push({
+							_id: permission.permission,
+						});
+					}
+				});
 			});
 		});
-		this.loading = true;
-		if (this.roleId) {
-			this.rolesService
-				.update(this.roleId, {
-					permissions: [...perms],
-					name: this.formGroup.value.name,
-				})
-				.subscribe(
-					() => {
-						this.loading = false;
-						this.router.navigate([`/admin/roles`]);
-					},
-					(error: HttpErrorResponse) => {
-						this.setErrors(error);
-					},
+		const { name } = this.formGroup.value;
+		const payload = {
+			name,
+			permissions,
+		};
+		const submitApiCall: Observable<any> = this.roleId
+			? this.rolesService.update(this.roleId, payload)
+			: this.rolesService.create(payload);
+		submitApiCall?.subscribe(
+			() => {
+				this.router.navigate([`/admin/roles`]);
+				this.toastService.show(
+					this.translateService.instant(
+						this.roleId
+							? 'settings.admin.roles.edited_success_message'
+							: 'settings.admin.roles.created_success_message',
+					),
+					{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
 				);
-		} else {
-			this.rolesService
-				.create({
-					permissions: [...perms],
-					name: this.formGroup.value.name,
-				})
-				.subscribe(
-					() => {
-						this.loading = false;
-						this.router.navigate([`/admin/roles`]);
-					},
-					(error: HttpErrorResponse) => {
-						this.setErrors(error);
-					},
-				);
-		}
-	}
-	setErrors(error: HttpErrorResponse): void {
-		this.loading = false;
-		this.alertType = ALERT_TYPES.ERROR;
-		this.alertMessage = `${error.error?.message} ${error.error?.errors?.map((item: { msg: string }) => item.msg)}`;
-		scrollTo();
+			},
+			() => {
+				scrollTo();
+			},
+		);
 	}
 }

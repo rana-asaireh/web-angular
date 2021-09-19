@@ -5,13 +5,12 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { SectorsService } from '../../../../admin/dropdown-values/sectors/sectors.service';
-import { ExperienceLevelsService } from '../../../../admin/dropdown-values/experience-levels/experience-levels.service';
-import { FunctionalAreasService } from '../../../../admin/dropdown-values/functional-area/functional-areas.service';
 import { CompleteRegistrationFormService } from '../../services/complete-registration-form.service';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
+import { ListService } from '../../../../admin/dropdown-values/list/list.service';
+import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-professional-experience-form',
@@ -122,11 +121,9 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
-		private sectorsService: SectorsService,
-		private experienceLevelsService: ExperienceLevelsService,
-		private functionalAreasService: FunctionalAreasService,
 		private ref: ChangeDetectorRef,
 		private completeRegistrationFormService: CompleteRegistrationFormService,
+		private listService: ListService,
 	) {}
 
 	ngOnInit(): void {
@@ -162,24 +159,36 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 	}
 
 	getSectorsList(searchQuery: any = ''): void {
-		this.sectorsService
-			.getSectorsList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.sectors,
+				{ name: searchQuery?.data?.term },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
 			.subscribe((data: any) => {
 				this.fillDropDownOptions(data.docs, 'sector');
 			});
 	}
 
 	getExperienceLevelsList(searchQuery: any = ''): void {
-		this.experienceLevelsService
-			.getExperienceLevelsList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.experienceLevels,
+				{ name: searchQuery?.data?.term },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
 			.subscribe((data: any) => {
 				this.fillDropDownOptions(data.docs, 'experienceLevel');
 			});
 	}
 
 	getFunctionalAreasList(searchQuery: any = ''): void {
-		this.functionalAreasService
-			.getFunctionalAreasList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.functionalAreas,
+				{ name: searchQuery?.data?.term },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
 			.subscribe((data: any) => {
 				this.fillDropDownOptions(data.docs, 'functionalArea');
 			});
@@ -245,7 +254,10 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 
 		this.ref.detectChanges();
 		this.fillFormValues();
-		if (this.websiteSettings?.default_values?.jobseeker_sector && !this.getFieldValue('sector_experience')) {
+		if (
+			this.websiteSettings?.default_values?.jobseeker_sector &&
+			!this.completeRegistrationFormService.getFieldValue('sector_experience', this.sectionFormData)
+		) {
 			this.setSectorDefaultValue(this.websiteSettings.default_values.jobseeker_sector);
 		}
 	}
@@ -270,34 +282,50 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 			this.professionalExperiencesValue.map((item: any) => {
 				if (this.professionalExperiencesForms.controls[item.name]) {
 					// if dropdown
-					if (this.getFieldValue(item.name)?._id) {
+					if (this.completeRegistrationFormService.getFieldValue(item.name, this.sectionFormData)?._id) {
 						// if selected option not available in response page then push it
 						if (item.name === 'sector_experience') {
 							this.sector.options?.push({
 								id: this.sector?.options.length,
-								key: this.getFieldValue(item.name)?._id,
-								value: this.getFieldValue(item.name)?.name,
+								key: this.completeRegistrationFormService.getFieldValue(item.name, this.sectionFormData)
+									?._id,
+								value: this.completeRegistrationFormService.getFieldValue(
+									item.name,
+									this.sectionFormData,
+								)?.name,
 							});
 						} else if (item.name === 'functional_area') {
 							this.functionalArea.options?.push({
 								id: this.functionalArea?.options.length,
-								key: this.getFieldValue(item.name)?._id,
-								value: this.getFieldValue(item.name)?.name,
+								key: this.completeRegistrationFormService.getFieldValue(item.name, this.sectionFormData)
+									?._id,
+								value: this.completeRegistrationFormService.getFieldValue(
+									item.name,
+									this.sectionFormData,
+								)?.name,
 							});
 						}
 
 						this.professionalExperiencesForms.controls[item.name].patchValue(
-							this.getFieldValue(item.name)._id,
+							this.completeRegistrationFormService.getFieldValue(item.name, this.sectionFormData)._id,
 						);
 					} else if (item.name === 'prior_work_experience') {
 						this.professionalExperiencesForms.patchValue({
 							prior_work_experience:
-								typeof this.getFieldValue(item.name) === 'undefined'
+								typeof this.completeRegistrationFormService.getFieldValue(
+									item.name,
+									this.sectionFormData,
+								) === 'undefined'
 									? false
-									: this.getFieldValue(item.name),
+									: this.completeRegistrationFormService.getFieldValue(
+											item.name,
+											this.sectionFormData,
+									  ),
 						});
 					} else {
-						this.professionalExperiencesForms.controls[item.name].patchValue(this.getFieldValue(item.name));
+						this.professionalExperiencesForms.controls[item.name].patchValue(
+							this.completeRegistrationFormService.getFieldValue(item.name, this.sectionFormData),
+						);
 					}
 				}
 			});
@@ -307,14 +335,5 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 	// check if should show the field based on the backend
 	checkFieldAvailable(fieldName: string): number {
 		return this.fieldsList.filter((field: any) => field.name === fieldName).length;
-	}
-
-	getFieldValue(fieldName: string): any {
-		const fieldData = this.sectionFormData.filter((field: any) => field.name === fieldName);
-
-		if (fieldData) {
-			return fieldData[0]?.value;
-		}
-		return '';
 	}
 }

@@ -4,7 +4,11 @@ import { DynamicInput } from './dynamic-input.model';
 export interface ChecklistAction {
 	checked?: boolean;
 	file?: string;
-	created_by: User;
+	created_by: {
+		_id: string;
+		name: string;
+		type: string;
+	};
 	response?: StatusResponse;
 	input_definition: DynamicInput;
 }

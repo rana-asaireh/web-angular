@@ -185,7 +185,7 @@ export class AgencyService {
 		});
 	}
 
-	validateCvsFile(file: File): Observable<boolean> {
+	validateCvsFile(file: File, jobPostId: string): Observable<boolean> {
 		const wb = new Excel.Workbook();
 		const reader = new FileReader();
 		const subject = new Subject<boolean>();
@@ -198,7 +198,7 @@ export class AgencyService {
 					const sheet = workbook.getWorksheet(1);
 					sheet?.eachRow((row, index) => {
 						if (index > 1) {
-							rows.push(this.parseRow(row));
+							rows.push(this.parseRow(row, jobPostId));
 						}
 					});
 					if (rows.length) {
@@ -214,7 +214,7 @@ export class AgencyService {
 							},
 							(error: any) => {
 								this.showErrorsListPopup(error);
-								subject.next(false);
+								subject.next(true);
 							},
 						);
 					}
@@ -224,7 +224,7 @@ export class AgencyService {
 		return subject.asObservable();
 	}
 
-	parseRow(row: Excel.Row): any {
+	parseRow(row: Excel.Row, jobPostId: string): any {
 		return {
 			first_name: row.getCell(1).text || undefined,
 			last_name: row.getCell(2).text || undefined,
@@ -246,7 +246,10 @@ export class AgencyService {
 			expected_monthly_salary: row.getCell(18).text || undefined,
 			availability: row.getCell(19).value ? yearMonthDay(generateDateObject(row.getCell(19).value)) : undefined,
 			visa_status: row.getCell(20).text || undefined,
-			job_post: row.getCell(21).text || undefined,
+			visa_expiry_date: row.getCell(21).value
+				? yearMonthDay(generateDateObject(row.getCell(21).value))
+				: undefined,
+			job_post: jobPostId,
 		};
 	}
 

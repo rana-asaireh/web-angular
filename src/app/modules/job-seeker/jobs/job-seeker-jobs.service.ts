@@ -4,6 +4,7 @@ import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -12,7 +13,7 @@ export class JobSeekerJobsService {
 	mainInfoList: any[] = [];
 	optionsList: any[] = [];
 
-	constructor(private http: HttpClient) {}
+	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {}
 
 	/**
 	 * get all jobs items
@@ -33,20 +34,12 @@ export class JobSeekerJobsService {
 	 * get all jobs items
 	 * @return Observable
 	 */
-	getPublicJobsList(params: {}): Observable<any> {
+	getPublicJobsList(params = {}): Observable<any> {
+		params = {
+			...params,
+			lang: this.currentUserService.getCurrentLanguage(),
+		};
 		return this.http.get(`${apiPaths.jobSeeker.publicJobPost}`, { params }).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
-	}
-
-	/**
-	 * filter jobs list
-	 * @return Observable
-	 */
-	filterJobsList(query: any): Observable<any> {
-		return this.http.get(`${apiPaths.jobSeeker.filterJobs}${query}`).pipe(
 			map((data: any) => {
 				return data;
 			}),
@@ -131,7 +124,6 @@ export class JobSeekerJobsService {
 				value: extraDetails[name]?.job_post,
 			});
 		}
-
 		return this.mainInfoList;
 	}
 
@@ -157,5 +149,13 @@ export class JobSeekerJobsService {
 				resolve(this.optionsList);
 			});
 		});
+	}
+
+	/**
+	 * withdraw job application
+	 * @return Observable
+	 */
+	withdrawJobApplication(id: string): Observable<any> {
+		return this.http.delete(apiPaths.jobSeeker.withdrawJobApplication.replace('{id}', id));
 	}
 }

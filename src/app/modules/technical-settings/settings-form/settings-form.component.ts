@@ -3,20 +3,20 @@ import { FormGroup } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
+import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { DROPDOWN_VALUES_SECTION_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
-import { CountriesList } from '@shared/models/countries-and-cities.model';
-import { SectorsList } from '@shared/models/sectors.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { populateDropDownItems } from '@shared/utilities/drop-down-items';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { combineLatest, Observable } from 'rxjs';
-import { CountriesAndCitiesService } from '../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
-import { SectorsService } from '../../admin/dropdown-values/sectors/sectors.service';
 import { TechnicalSettingsService } from '../services/technical-settings.service';
+import { ListService } from '../../admin/dropdown-values/list/list.service';
+import { apiPaths } from '@shared/api-paths';
+import { List } from '@shared/models/dropdown-values.model';
 
 @Component({
 	selector: 'hyr-settings-form',
@@ -99,15 +99,22 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	});
+	scriptsTextArea = new TextArea({
+		key: 'script',
+		label: '',
+		config: {
+			hideTopLabel: true,
+			rows: 7,
+		},
+	});
 
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
-		private sectorsService: SectorsService,
-		private countriesAndCitiesService: CountriesAndCitiesService,
 		private technicalSettingsService: TechnicalSettingsService,
 		private toastService: ToastService,
 		private translateService: TranslateService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private listService: ListService,
 	) {}
 
 	ngOnInit(): void {
@@ -124,6 +131,7 @@ export class SettingsFormComponent implements OnInit {
 			this.jobPostNationality,
 			this.jobPostSector,
 			this.addNationalId,
+			this.scriptsTextArea,
 		]);
 
 		combineLatest([
@@ -142,7 +150,7 @@ export class SettingsFormComponent implements OnInit {
 	}
 
 	getWebsiteSettings(): void {
-		this.websiteSettingsService.getWebsiteSettings().subscribe(websiteSettings => {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe(websiteSettings => {
 			let formValue: any = {};
 			if (websiteSettings.default_values) {
 				formValue = {
@@ -155,17 +163,18 @@ export class SettingsFormComponent implements OnInit {
 				};
 			}
 			formValue.show_national_id = websiteSettings.show_national_id;
+			formValue.script = websiteSettings.script;
 			this.formGroup.patchValue(formValue);
 			this.setupFormInputsOptions(websiteSettings);
 		});
 	}
 
-	loadSectors(type: string, term?: string): Observable<SectorsList> {
-		return this.sectorsService.getSectorsList({ name: term }, type);
+	loadSectors(type: string, term?: string): Observable<List> {
+		return this.listService.getList(apiPaths.admin.dropdownValues.sectors, { name: term }, type);
 	}
 
-	loadCountries(type: string, term?: string): Observable<CountriesList> {
-		return this.countriesAndCitiesService.getCountriesList({ name: term }, type);
+	loadCountries(type: string, term?: string): Observable<List> {
+		return this.listService.getList(apiPaths.admin.dropdownValues.countries, { name: term }, type);
 	}
 
 	dropdownSearched(event: any, input: InputBase): void {
@@ -223,8 +232,11 @@ export class SettingsFormComponent implements OnInit {
 					}),
 				},
 				show_national_id: this.formGroup.value.show_national_id || false,
+				...(this.formGroup.value.script && {
+					script: this.formGroup.value.script,
+				}),
 			};
-			this.technicalSettingsService.setDefaultValues(body).subscribe(() => {
+			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				this.toastService.show(this.translateService.instant('technical_settings.submitted_successfully'), {
 					classname: 'bg-success text-light',
 					delay: TOAST_DEFAULT_DELAY,

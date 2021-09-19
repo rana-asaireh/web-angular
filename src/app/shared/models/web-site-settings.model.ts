@@ -16,6 +16,17 @@ export interface WebsiteSettings {
 	default_currency: string;
 	default_values?: WebsiteSettingsDefaultValues;
 	show_national_id?: boolean;
+	script?: string;
+	default_social_sharing_image?: string;
+	main_site_title?: string;
+	site_description?: string;
+	site_keywords?: string[];
+	logo: string;
+	primary_color: string;
+	secondary_color: string;
+	heading_color: string;
+	text_color: string;
+	favicon: string;
 }
 
 export interface WebsiteSettingsDefaultValues {

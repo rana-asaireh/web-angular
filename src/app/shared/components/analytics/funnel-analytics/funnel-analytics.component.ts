@@ -1,5 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { AnalysisItem } from '@shared/models/dashboard-data.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-funnel-analytics',
@@ -11,7 +13,7 @@ export class FunnelAnalyticsComponent implements OnInit {
 	@Input() title = '';
 	noResultsFound = false;
 
-	constructor() {}
+	constructor(private currentUserService: CurrentUserService, private translateService: TranslateService) {}
 
 	ngOnInit(): void {
 		this.orderBarsAscending();
@@ -25,5 +27,13 @@ export class FunnelAnalyticsComponent implements OnInit {
 		this.analysisItem.values.sort((a: any, b: any) => {
 			return b.count ? b.count : b.total_applications - a.count ? a.count : a.total_applications;
 		});
+	}
+
+	translateField(field: any, prefix: string): void {
+		return (
+			field?.name[this.currentUserService.getCurrentLanguage().toUpperCase()]?.name ||
+			this.translateService.instant(`${prefix}.${field?.name}`) ||
+			''
+		);
 	}
 }
