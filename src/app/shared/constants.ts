@@ -485,3 +485,5 @@ export const META_TAGS_NAMES = {
 	URL: 'url',
 	KEYWORDS: 'keywords',
 };
+
+export const DROPDOWN_VALUES_WITHOUT_TRANSLATIONS = ['skills', 'hiring-sources', 'hiring-types'];

@@ -9,6 +9,7 @@ import {
 	getPaginationInitials,
 	TOAST_DEFAULT_DELAY,
 	ADMIN_ROLES,
+	DROPDOWN_VALUES_WITHOUT_TRANSLATIONS,
 } from '@shared/constants';
 import { DropdownValuesPopupService } from '../popups/popup.service';
 import { ListService } from './list.service';
@@ -68,11 +69,10 @@ export class ListComponent implements OnInit {
 		this.dictionaryService.getAllLanguages().subscribe(result => {
 			this.languages = result;
 		});
-		// skills, hiring-sources & hiring-types don't have translations
-		this.hasTranslations =
-			!this.route.url.includes('skills') &&
-			!this.route.url.includes('hiring-sources') &&
-			!this.route.url.includes('hiring-types');
+		this.hasTranslations = true;
+		DROPDOWN_VALUES_WITHOUT_TRANSLATIONS.forEach(dropdownValue => {
+			this.hasTranslations = this.hasTranslations && !this.route.url.includes(dropdownValue);
+		});
 	}
 
 	initRoles(): void {
