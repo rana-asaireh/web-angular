@@ -1158,7 +1158,15 @@
 		"employees": {},
 		"interview": {},
 		"registration": {},
-		"landing": {},
+		"landing": {
+			"landing_template": "Landing Template",
+			"update_landing_page_theme": "Update Landing page theme",
+			"html_editor": "HTML Editor",
+			"style_editor": "Style Editor",
+			"javascript_editor": "Javascript Editor",
+			"edit_landing_page": "Edit Landing Page",
+			"default_values": "Default Values"
+		},
 		"page": {},
 		"page_not_found": { "head": "عفوا هذه الصفحة غير موجودة", "body": "الصفحة التي تبحث عنها غير موجودة" },
 		"man_power_plan": {
@@ -1881,7 +1889,8 @@
 			"job_post": "Job Post",
 			"sign_up": "Sign up",
 			"submitted_successfully": "Submitted successfully",
-			"scripts": "Scripts"
+			"scripts": "Scripts",
+			"landing_page_updated_successfully": "Landing page updated successfully"
 		},
 		"data_translations": {}
 	},
@@ -2957,7 +2966,15 @@
 		"employees": {},
 		"interview": {},
 		"registration": {},
-		"landing": {},
+		"landing": {
+			"landing_template": "قالب الصفحة الرئيسية",
+			"update_landing_page_theme": "تحديث قالب الصفحة الرئيسية",
+			"html_editor": "HTML Editor",
+			"style_editor": "Style Editor",
+			"javascript_editor": "Javascript Editor",
+			"edit_landing_page": "تعديل الصفحه الرئيسية",
+			"default_values": "القيم الافتراضيه"
+		},
 		"page": {},
 		"page_not_found": { "head": "عفوا هذه الصفحة غير موجودة", "body": "الصفحة التي تبحث عنها غير موجودةة" },
 		"man_power_plan": {
@@ -3594,10 +3611,12 @@
 			"application_shared_successfully": "تمت مشاركة التطبيق بنجاحy"
 		},
 		"home_page": {
+			"register": "تسجيل",
 			"explore_jobs": "اكتشف الوظائف",
 			"view_all": "مشاهدة الكل",
 			"quick_links": "روابط سريعة",
 			"about_us": "معلومات عنا",
+			"login": "تسجيل الدخول",
 			"business": "عمل",
 			"investors": "المستثمرون",
 			"sustainability": "الاستدامة",
@@ -3633,7 +3652,8 @@
 			"job_post": "الوظيفة",
 			"sign_up": "الاشتراك",
 			"submitted_successfully": "تم الإرسال بنجاح",
-			"scripts": "نصوص"
+			"scripts": "نصوص",
+			"landing_page_updated_successfully": "تم تحديث الصفحة الرئيسية بنجاح"
 		},
 		"data_translations": { "Engineering & Construction": "الهندسة و البناء", "Afghanistan": "افغانستان" }
 	}

@@ -1,9 +1,12 @@
-<ul class="d-flex justify-content-center justify-content-md-end align-items-center" *ngIf="!isUserLoggedIn">
+<ul
+	class="d-flex justify-content-center justify-content-md-end align-items-center auth-buttons-container"
+	*ngIf="!isUserLoggedIn"
+>
 	<li>
-		<a [routerLink]="['/auth']" class="btn btn-primary">{{ 'login.login' | translate }}</a>
+		<a [routerLink]="['/auth']" class="btn btn-primary login-btn">{{ 'login.login' | translate }}</a>
 	</li>
 	<li>
-		<a [routerLink]="['/auth/jobseeker/signup']" class="btn btn-primary-outline">{{
+		<a [routerLink]="['/auth/jobseeker/signup']" class="btn btn-primary-outline signup-btn">{{
 			'login.sign_up' | translate
 		}}</a>
 	</li>

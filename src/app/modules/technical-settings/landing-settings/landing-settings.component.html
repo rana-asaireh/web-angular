@@ -4,23 +4,49 @@
 	</div>
 	<form [formGroup]="formGroup" class="p-4">
 		<div class="row p-2">
-			<div class="col-12 col-xl-8 bg-body p-2">
-				<div class="my-3">
-					<hyr-form-input [input]="htmlEditor" [form]="formGroup"></hyr-form-input>
+			<div class="col-12 bg-body p-2 mb-3">
+				<hyr-button
+					type="button"
+					classes="btn-light mb-2"
+					(clicked)="collapseHtml.toggle()"
+					[attr.aria-expanded]="!isHtmlCollapsed"
+					aria-controls="collapseHtml"
+					[label]="isHtmlCollapsed ? 'Show HTML Editor' : 'Hide HTML Editor'"
+				>
+				</hyr-button>
+				<div #collapseHtml="ngbCollapse" [(ngbCollapse)]="isHtmlCollapsed">
+					<div class="app-ace-editor" #htmlEditor style="height: 500px"></div>
 				</div>
 			</div>
-			<div class="col-12 col-xl-4 bg-body p-2">
-				<div class="d-flex flex-column">
-					<div class="my-3">
-						<hyr-form-input [input]="styleEditor" [form]="formGroup"></hyr-form-input>
-					</div>
-					<div class="my-2">
-						<hyr-form-input [input]="javascriptEditor" [form]="formGroup"></hyr-form-input>
-					</div>
+			<div class="col-12 bg-body p-2 mb-3">
+				<hyr-button
+					type="button"
+					classes="btn-light mb-2"
+					(clicked)="collapseStyle.toggle()"
+					[attr.aria-expanded]="!isStyleCollapsed"
+					aria-controls="collapseStyle"
+					[label]="isStyleCollapsed ? 'Show Style Editor' : 'Hide Style Editor'"
+				>
+				</hyr-button>
+				<div #collapseStyle="ngbCollapse" [(ngbCollapse)]="isStyleCollapsed">
+					<div class="app-ace-editor" #styleEditor style="height: 500px"></div>
+				</div>
+			</div>
+			<div class="col-12 bg-body p-2 mb-3">
+				<hyr-button
+					type="button"
+					classes="btn-light mb-2"
+					(clicked)="collapseScript.toggle()"
+					[attr.aria-expanded]="!isJavascriptCollapsed"
+					aria-controls="collapseScript"
+					[label]="isStyleCollapsed ? 'Show Javascript Editor' : 'Hide Javascript Editor'"
+				>
+				</hyr-button>
+				<div #collapseScript="ngbCollapse" [(ngbCollapse)]="isJavascriptCollapsed">
+					<div class="app-ace-editor" #javascriptEditor style="height: 500px"></div>
 				</div>
 			</div>
 		</div>
-		<!--        <div class='w-100 d-flex justify-content-center'><div class='col-6'><jobs-list limit="3" type="list" class="col-4 bg-white primary-border primary-radius mx-2 p-4"/></jobs-list></div><div class='col-6'><jobs-list limit="3" type="list" class="col-4 bg-white primary-border primary-radius mx-2 p-4"/></jobs-list></div></div>-->
-		<hyr-button label="others.submit" classes="btn-primary" (clicked)="formSubmitted()"></hyr-button>
+		<hyr-button label="others.submit" classes="btn-primary px-4" (clicked)="formSubmitted()"></hyr-button>
 	</form>
 </div>

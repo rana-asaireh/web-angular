@@ -1,79 +1,78 @@
-import { Component, OnInit } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
-import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { LandingService } from '../../landing-page/services/landing.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
+import * as ace from 'ace-builds';
+import { Ace } from 'ace-builds';
+import Editor = Ace.Editor;
 
 @Component({
 	selector: 'hyr-landing-settings',
 	templateUrl: './landing-settings.component.html',
 	styleUrls: ['./landing-settings.component.scss'],
 })
-export class LandingSettingsComponent implements OnInit {
+export class LandingSettingsComponent implements OnInit, AfterViewInit {
+	@ViewChild('htmlEditor') private htmlEditor!: ElementRef<HTMLElement>;
+	@ViewChild('styleEditor') private styleEditor!: ElementRef<HTMLElement>;
+	@ViewChild('javascriptEditor') private javascriptEditor!: ElementRef<HTMLElement>;
 	formGroup: FormGroup = new FormGroup({});
-	htmlEditor = new TextArea({
-		key: 'html_editor',
-		value: '',
-		label: 'landing.html_editor',
-		placeholder: 'landing.html_editor',
-		config: {
-			rows: 43,
-			classes: 'bg-black text-white',
-		},
-	});
-	styleEditor = new TextArea({
-		key: 'style_editor',
-		value: '',
-		label: 'landing.style_editor',
-		placeholder: 'landing.style_editor',
-		config: {
-			rows: 20,
-			classes: 'bg-black text-white',
-		},
-	});
-	javascriptEditor = new TextArea({
-		key: 'javascript_editor',
-		value: '',
-		label: 'landing.javascript_editor',
-		placeholder: 'landing.javascript_editor',
-		config: {
-			rows: 20,
-			classes: 'bg-black text-white',
-		},
-	});
+	htmlEditorContent!: Editor;
+	styleEditorContent!: Editor;
+	javascriptEditorContent!: Editor;
+	isHtmlCollapsed = false;
+	isStyleCollapsed = false;
+	isJavascriptCollapsed = false;
+
 	constructor(
-		private inputGeneratorService: InputsGeneratorService,
 		private landingService: LandingService,
 		private translateService: TranslateService,
 		private toastService: ToastService,
 	) {}
 
-	ngOnInit(): void {
-		this.formGroup = this.inputGeneratorService.generateFormGroup([
-			this.htmlEditor,
-			this.styleEditor,
-			this.javascriptEditor,
-		]);
-		this.landingService.getActiveLanding().subscribe((data: any) => {
-			// fetch code and fill style , html , javascript in their editors
-			this.formGroup.patchValue({
-				html_editor: data.replace(/<style>[\s\S]*<\/style>/g, '').replace(/<script>[\s\S]*<\/script>/g, ''),
+	ngOnInit(): void {}
+
+	ngAfterViewInit(): void {
+		if (this.htmlEditor && this.styleEditor && this.javascriptEditor) {
+			ace.config.set('fontSize', '14px');
+			ace.config.set('basePath', 'https://unpkg.com/ace-builds@1.4.12/src-noconflict');
+
+			this.htmlEditorContent = ace.edit(this.htmlEditor.nativeElement);
+			this.styleEditorContent = ace.edit(this.styleEditor.nativeElement);
+			this.javascriptEditorContent = ace.edit(this.javascriptEditor.nativeElement);
+
+			[this.htmlEditorContent, this.styleEditorContent, this.javascriptEditorContent].forEach(
+				(editor: Editor) => {
+					editor.setTheme('ace/theme/twilight');
+					editor.session.setMode('ace/mode/html');
+				},
+			);
+
+			this.landingService.getActiveLanding().subscribe((data: any) => {
+				// fetch code and fill style , html , javascript in their editors
+				this.htmlEditorContent.session.setValue(
+					data.replace(/<style>[\s\S]*<\/style>/g, '').replace(/<script>[\s\S]*<\/script>/g, ''),
+				);
+				this.styleEditorContent.session.setValue(
+					`<style> ${data.split('<style>').pop().split('</style>')[0]} </style>`,
+				);
+				this.javascriptEditorContent.session.setValue(
+					`<script>${data.split('<script>').pop().split('</script>')[0]}</script>`,
+				);
 			});
-			this.formGroup.patchValue({ javascript_editor: data.split('<script>').pop().split('</script>')[0] });
-			this.formGroup.patchValue({ style_editor: data.split('<style>').pop().split('</style>')[0] });
-		});
+		}
 	}
 
 	formSubmitted(): void {
+		console.log(this.htmlEditorContent.getValue());
+		console.log(this.styleEditorContent.getValue());
+		console.log();
 		this.landingService
 			.updateLandingPage(
-				`
-		    <style>${this.formGroup.value.style_editor}</style>
-		    <script>${this.formGroup.value.javascript_editor}</script>
-		    ${this.formGroup.value.html_editor}`,
+				this.styleEditorContent.getValue() +
+					this.htmlEditorContent.getValue() +
+					this.javascriptEditorContent.getValue(),
 			)
 			.subscribe(() => {
 				this.toastService.show(

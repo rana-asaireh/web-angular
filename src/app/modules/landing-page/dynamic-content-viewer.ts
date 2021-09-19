@@ -94,7 +94,7 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 
 	compileCustomJavascript(): void {
 		const newScript = document.createElement('script');
-		const scriptContents = document.createTextNode(this.hostElement?.getElementsByTagName('script')[0].innerHTML);
+		const scriptContents = document.createTextNode(this.hostElement?.getElementsByTagName('script')[0]?.innerHTML);
 		if (scriptContents) {
 			newScript.appendChild(scriptContents);
 			document.body.appendChild(newScript);
