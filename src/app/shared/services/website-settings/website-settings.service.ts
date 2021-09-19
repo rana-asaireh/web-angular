@@ -7,6 +7,11 @@ import { map } from 'rxjs/operators';
 import { LANGUAGE } from '@shared/constants';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { upperCase } from '@shared/utilities/string';
+import { META_TAGS_NAMES } from '@shared/constants';
+import { MetaService } from '../meta.service';
+import { Title } from '@angular/platform-browser';
+import { ThemeService } from 'src/app/modules/admin/settings/theme/theme.service';
+import { Theme } from '@shared/models/theme.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -15,7 +20,13 @@ export class WebsiteSettingsService {
 	private websiteSettingsObservable = new BehaviorSubject<any>({});
 	websiteSettingsObservable$ = this.websiteSettingsObservable.asObservable();
 
-	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {}
+	constructor(
+		private http: HttpClient,
+		private metaService: MetaService,
+		private titleService: Title,
+		private themeService: ThemeService,
+		private currentUserService: CurrentUserService,
+	) {}
 
 	getWebsiteSettings(): Observable<WebsiteSettings> {
 		return this.http.get(`${apiPaths.settings.getWebsiteSettings}`).pipe(
@@ -32,6 +43,29 @@ export class WebsiteSettingsService {
 
 				data.default_currency = data?.default_currency.abbreviation || data?.default_currency || '';
 				this.propagateWebsiteObservable(data);
+				this.updateTheme({
+					logo: data.logo,
+					primary_color: data.primary_color,
+					secondary_color: data.secondary_color,
+					heading_color: data.heading_color,
+					text_color: data.text_color,
+				});
+				this.setTitleAndIcon(data);
+				this.updateMetaTags(data);
+				return data;
+			}),
+		);
+	}
+
+	updateTheme(them: Theme): void {
+		this.themeService.applyTheme(them);
+		this.themeService.propagateThemeObservable(them);
+	}
+
+	updateWebsiteSettings(websiteSettings: WebsiteSettings): Observable<WebsiteSettings> {
+		return this.http.put(`${apiPaths.settings.updateWebsiteSettings}`, websiteSettings).pipe(
+			map((data: any) => {
+				this.getWebsiteSettings();
 				return data;
 			}),
 		);
@@ -39,5 +73,28 @@ export class WebsiteSettingsService {
 
 	propagateWebsiteObservable(websiteData: WebsiteSettings): void {
 		this.websiteSettingsObservable.next(websiteData);
+	}
+
+	updateMetaTags(websiteSettings: WebsiteSettings): void {
+		this.metaService.updateMeta([
+			{ name: META_TAGS_NAMES.TITLE, content: websiteSettings.main_site_title || websiteSettings.company_name },
+			{ name: META_TAGS_NAMES.DESCRIPTION, content: websiteSettings.site_description },
+			{ name: META_TAGS_NAMES.TYPE, content: 'domain' },
+			{ name: META_TAGS_NAMES.URL, content: window.location.origin },
+			{ name: META_TAGS_NAMES.KEYWORDS, content: websiteSettings.site_keywords?.toString() },
+			{
+				name: META_TAGS_NAMES.IMAGE,
+				content: websiteSettings.default_social_sharing_image
+					? apiPaths.files.getFile.replace('{file_key}', websiteSettings.default_social_sharing_image)
+					: '',
+			},
+		]);
+	}
+
+	setTitleAndIcon(websiteSettings: WebsiteSettings): void {
+		this.titleService.setTitle(websiteSettings.main_site_title || websiteSettings.company_name);
+		(document.querySelector('#appIcon') as HTMLLinkElement).href = websiteSettings.favicon
+			? apiPaths.files.getFile.replace('{file_key}', websiteSettings.favicon)
+			: '';
 	}
 }

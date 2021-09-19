@@ -91,7 +91,7 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 	}
 
 	getWebsiteSettings(): void {
-		this.websiteSettingsService.getWebsiteSettings().subscribe(data => {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
 			this.websiteSettings = data;
 		});
 	}

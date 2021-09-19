@@ -75,7 +75,7 @@ export class SignupFormComponent implements OnInit {
 			this.password,
 			this.confirmPassword,
 		]);
-		this.websiteSettingsService.getWebsiteSettings().subscribe(websiteSettings => {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe(websiteSettings => {
 			this.showNationalIdInput = !!websiteSettings.show_national_id;
 			if (this.showNationalIdInput) {
 				this.form.addControl(this.nationalId.key, this.inputsGenerator.generateFormControl(this.nationalId));

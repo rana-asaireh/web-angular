@@ -150,6 +150,7 @@ export const ADMIN_ROLES = {
 	VISA_MANAGEMENT_DELETE: 'management_delete',
 	VISA_MANAGEMENT_UPDATE: 'management_update',
 	JOP_POSTS_BULK_IMPORT: 'import_job_posts',
+	WEBSITE_SETTINGS_CREATE_UPDATE: 'websiteSettings_create_update',
 };
 
 export function getPaginationInitials(): Pagination {
@@ -477,3 +478,11 @@ export const BULK_JOB_POST_IMPORT_TYPE = {
 };
 
 export const ANALYTICS_BARS_DEFAULT_LIMIT = 5;
+export const META_TAGS_NAMES = {
+	TITLE: 'title',
+	DESCRIPTION: 'description',
+	TYPE: 'type',
+	IMAGE: 'image',
+	URL: 'url',
+	KEYWORDS: 'keywords',
+};

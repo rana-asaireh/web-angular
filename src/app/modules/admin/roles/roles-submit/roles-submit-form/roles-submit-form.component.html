@@ -1,7 +1,5 @@
 <section class="bg-white p-3 border-top">
 	<form (ngSubmit)="onSubmit()" [formGroup]="formGroup">
-		<hyr-alert *ngIf="alertMessage" [alertType]="alertType" [message]="alertMessage"></hyr-alert>
-
 		<div class="row mb-2 border-bottom pb-3">
 			<hyr-form-input
 				class="col-12 col-md-4 text-headings font-weight-bold d-block"
@@ -11,7 +9,6 @@
 		</div>
 		<hyr-permissions-list
 			[formGroup]="formGroup"
-			[selectedCategory]="selectedCategory"
 			[permissionsList]="permissionsList"
 			*ngIf="(roleId && permissionsList.length) || !roleId"
 		></hyr-permissions-list>
@@ -19,8 +16,8 @@
 		<div class="mt-5" *ngIf="canCreate || canUpdate">
 			<hyr-button
 				type="submit"
-				[disabled]="!formGroup.valid"
 				classes="btn-primary btn-block text-capitalize"
+				[disabled]="!formGroup.valid"
 				label="{{ 'settings.admin.forms.' + (roleId ? 'edit' : 'create') | translate }}"
 			>
 			</hyr-button>

@@ -62,7 +62,7 @@ export class JobPostsListComponent implements OnInit {
 			this.statusList = data;
 		});
 		this.loadOrganizationStructures();
-		this.websiteSettingsService.getWebsiteSettings().subscribe((data: any) => {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: any) => {
 			this.websiteSettings = data;
 		});
 

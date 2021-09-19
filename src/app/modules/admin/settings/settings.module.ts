@@ -8,9 +8,17 @@ import { ThemeFormComponent } from './theme/theme-form/theme-form.component';
 import { SettingsComponent } from './settings.component';
 import { RouterModule } from '@angular/router';
 import { AdminSettingsRoutingModule } from './admin-settings-routing.module';
+import { NgbNavModule } from '@ng-bootstrap/ng-bootstrap';
+import { WebsiteSocialMediaFormComponent } from './theme/website-social-media-form/website-social-media-form.component';
 
 @NgModule({
-	declarations: [ThemeComponent, InputColorComponent, ThemeFormComponent, SettingsComponent],
-	imports: [CommonModule, SharedModule, ReactiveFormsModule, RouterModule, AdminSettingsRoutingModule],
+	declarations: [
+		ThemeComponent,
+		InputColorComponent,
+		ThemeFormComponent,
+		SettingsComponent,
+		WebsiteSocialMediaFormComponent,
+	],
+	imports: [CommonModule, SharedModule, ReactiveFormsModule, RouterModule, AdminSettingsRoutingModule, NgbNavModule],
 })
 export class SettingsModule {}
