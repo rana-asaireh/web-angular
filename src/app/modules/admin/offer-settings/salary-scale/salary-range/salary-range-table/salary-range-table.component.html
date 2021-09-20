@@ -20,14 +20,14 @@
 					<div class="d-flex align-items-center justify-content-end">
 						<hyr-button
 							(clicked)="edit.emit({ row: row, index: i })"
-							classes="btn btn-edit bg-white mr-1 btn-sm p-2 fs-16 primary-border text-primary"
+							classes="btn-edit bg-white mr-1 btn-sm p-2 fs-16 primary-border text-primary"
 							*ngIf="cell.EDIT"
 							icon="create"
 						>
 						</hyr-button>
 						<hyr-button
 							(clicked)="delete.emit({ row: row, index: i })"
-							classes="btn btn-delete bg-white mr-1 btn-sm p-2 fs-16 primary-border text-danger"
+							classes="btn-delete bg-white mr-1 btn-sm p-2 fs-16 primary-border text-danger"
 							*ngIf="cell.DELETE"
 							icon="delete"
 						>
