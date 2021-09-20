@@ -445,8 +445,9 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			});
 			return;
 		}
+		const fileExtension = fileKey.split('.')
 		this.filesService.getFile(fileKey).subscribe(data => {
-			downloadFile(fileName + '.' + fileKey.split('.')[1], data);
+			downloadFile(fileName + '.' + fileExtension[fileExtension.length - 1], data);
 		});
 	}
 
