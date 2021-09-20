@@ -111,6 +111,9 @@ export class SingleProfileFieldComponent implements OnInit, OnChanges {
 					this.field.validations,
 					this.websiteSettings,
 				);
+				if (this.formGroup.controls[this.fieldName]) {
+					this.formGroup.removeControl(this.fieldName);
+				}
 				this.formGroup.addControl(this.fieldName, this.inputsGenerator.generateFormControl(this.inputSchema));
 
 				// filling dropdowns dynamically
