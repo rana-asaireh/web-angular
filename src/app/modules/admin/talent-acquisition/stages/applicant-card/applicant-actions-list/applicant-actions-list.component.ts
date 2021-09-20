@@ -166,7 +166,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 				title: `candidate_search.apply`,
 				message: 'supre_to_move_this_candidate_to_applied',
 				modal: this.applyToJobModal,
-				isAllowed: this.permissionsService.isAllowedAction(),
+				isAllowed: this.permissionsService.isAllowedAction('apply_applicant'),
 			},
 			{
 				actionName: 'shareToAgency',
@@ -445,7 +445,7 @@ export class ApplicantActionsListComponent implements OnInit, AfterViewInit {
 			});
 			return;
 		}
-		const fileExtension = fileKey.split('.')
+		const fileExtension = fileKey.split('.');
 		this.filesService.getFile(fileKey).subscribe(data => {
 			downloadFile(fileName + '.' + fileExtension[fileExtension.length - 1], data);
 		});

@@ -669,6 +669,7 @@
 			"offer_settings.salary_Range": "Salary Range",
 			"offer_settings.in_range_offer_requisition": "In Range Offer Requisition",
 			"offer_settings.above_range_offer_requisition": "Above Range Offer Requisition",
+			"offer_settings.immediately": "Present",
 			"email_templates.email_templates": "Email Templates",
 			"email_templates.template_editor": "Template Editor",
 			"email_templates.template_editor_hint": "Template Variables that can be used in the Email: Example: ${variable}",
