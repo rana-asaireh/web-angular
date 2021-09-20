@@ -24,7 +24,7 @@ export class EvaluationFormLayoutEditorComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	layoutVariables = ['${logo}', '${company_name}', '${content}'];
 	editorContent = '';
-	name: InputBase<string> = new TextBox({
+	layoutName: InputBase<string> = new TextBox({
 		key: 'name',
 		label: 'settings.theme.name_of_layout',
 		placeholder: 'settings.theme.name_of_layout',
@@ -65,7 +65,7 @@ export class EvaluationFormLayoutEditorComponent implements OnInit {
 	}
 
 	initializeForm(): void {
-		this.formGroup.addControl(this.name.key, this.inputsGenerator.generateFormControl(this.name));
+		this.formGroup.addControl(this.layoutName.key, this.inputsGenerator.generateFormControl(this.layoutName));
 		this.formGroup.addControl(
 			this.activeCheckbox.key,
 			this.inputsGenerator.generateFormControl(this.activeCheckbox),

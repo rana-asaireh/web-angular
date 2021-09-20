@@ -458,7 +458,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 							this.type,
 							item.order,
 							this.selectedCountry?._id || '',
-							translations,
+							translations as any,
 						);
 					} else {
 						observable = this.countriesAndCitiesService.updateCity(
