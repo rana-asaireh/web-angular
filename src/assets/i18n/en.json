@@ -683,7 +683,8 @@
 			"internal_benchmarking": "Internal Benchmarking",
 			"salary_Range": "Salary Range",
 			"in_range_offer_requisition": "In Range Offer Requisition",
-			"above_range_offer_requisition": "Above Range Offer Requisition"
+			"above_range_offer_requisition": "Above Range Offer Requisition",
+			"immediately": "Present"
 		},
 		"email_templates": {
 			"email_templates": "Email Templates",
