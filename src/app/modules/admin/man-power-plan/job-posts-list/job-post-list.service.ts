@@ -271,12 +271,17 @@ export class JobPostListService {
 		} else if (status === 'Published - On Hold') {
 			// cancel, open, details
 			return actionsBasedOnRole.filter(action => {
-				return action.key === 'cancel_job' || action.key === 're_open_job' || action.key === 'details';
+				return (
+					action.key === 'cancel_job' ||
+					action.key === 're_open_job' ||
+					action.key === 'details' ||
+					action.key === 'copy_job_post'
+				);
 			});
 		} else if (status === 'Published - Cancelled') {
 			// details
 			return actionsBasedOnRole.filter(action => {
-				return action.key === 'details';
+				return action.key === 'details' || action.key === 'copy_job_post';
 			});
 		} else {
 			// request

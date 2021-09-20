@@ -6,7 +6,7 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { CompleteRegistrationFormService } from '../../services/complete-registration-form.service';
-import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
+import { DROPDOWN_VALUES_SECTION_TYPES, NOTICE_PERIODS } from '@shared/constants';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { ListService } from '../../../../admin/dropdown-values/list/list.service';
@@ -117,7 +117,19 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 			required: true,
 		},
 	});
-
+	noticePeriod: InputBase<string> = new Dropdown({
+		key: 'notice_period',
+		value: '',
+		label: 'job_seeker.notice_period',
+		placeholder: 'job_seeker.notice_period',
+		options: NOTICE_PERIODS.slice(),
+		config: {
+			isSearchable: true,
+		},
+		validation: {
+			required: true,
+		},
+	});
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
@@ -233,6 +245,10 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 				this.completeRegistrationFormService.getFieldValidation('expected_monthly_salary', this.fields)
 					.exists || false;
 		}
+		if (this.noticePeriod.validation) {
+			this.noticePeriod.validation.required =
+				this.completeRegistrationFormService.getFieldValidation('notice_period', this.fields).exists || false;
+		}
 	}
 
 	initializeForm(): void {
@@ -249,6 +265,7 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 				years_of_experience: this.inputsGenerator.generateFormControl(this.yearOfExperience),
 				last_month_salary: this.inputsGenerator.generateFormControl(this.lastMonthSalary),
 				expected_monthly_salary: this.inputsGenerator.generateFormControl(this.expectedMonthlySalary),
+				notice_period: this.inputsGenerator.generateFormControl(this.noticePeriod),
 			}),
 		);
 
