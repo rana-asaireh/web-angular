@@ -113,6 +113,7 @@ export const ADMIN_ROLES = {
 	PERMISSIONS_LIST: 'permissions_list',
 	JOB_APPLICATION_STAGES_CONTROL: 'jobApplication_stages_control',
 	CANDIDATE_SEARCH_LIST: 'candidateSearch_list',
+	CANDIDATE_SEARCH_APPLY: 'candidateSearch_apply',
 	SALARY_BENEFITS_LIST: 'jobBenefits_list',
 	SALARY_BENEFITS_CREATE: 'jobBenefits_create',
 	SALARY_BENEFITS_UPDATE: 'jobBenefits_update',
