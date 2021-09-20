@@ -1,8 +1,10 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
-import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants';
+import { DEFAULT_USER_LOGO_CLASS, LANGUAGE } from '@shared/constants';
 import { JobSeeker } from '@shared/models/applicant';
 import { WorkExperience } from '@shared/models/work-experience.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 
 @Component({
 	selector: 'hyr-applicant-main-info',
@@ -10,7 +12,7 @@ import { WorkExperience } from '@shared/models/work-experience.model';
 	styleUrls: ['./applicant-main-info.component.scss'],
 })
 export class ApplicantMainInfoComponent implements OnInit {
-	constructor() {}
+	constructor(private currentUserService: CurrentUserService) {}
 
 	@Input() jobSeekerData!: JobSeeker;
 	@Input() applicationDate = new Date();
@@ -21,6 +23,10 @@ export class ApplicantMainInfoComponent implements OnInit {
 	ngOnInit(): void {
 		if (this.jobSeekerData.profile_picture) {
 			this.applicantAvatar = apiPaths.files.getFile.replace('{file_key}', this.jobSeekerData.profile_picture);
+		}
+		if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
+			translateDropDownField(this.jobSeekerData.current_city_of_residence);
+			translateDropDownField(this.jobSeekerData.current_country_of_residence);
 		}
 		this.currentCompany = this.getCurrentCompany();
 	}

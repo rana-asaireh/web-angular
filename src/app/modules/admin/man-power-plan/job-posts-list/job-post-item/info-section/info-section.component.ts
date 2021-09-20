@@ -3,7 +3,7 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { JobPostListService } from '../../job-post-list.service';
 import { JOB_POST_ITEM_ACTIONS, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { EditJobPostEvent, JobPost } from '@shared/models/job-post-item.model';
+import { EditJobPostEvent, JobPost, Status } from '@shared/models/job-post-item.model';
 import { Router } from '@angular/router';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ReasonForRejectionComponent } from '../../reason-for-rejection/reason-for-rejection.component';
@@ -32,7 +32,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	@ViewChild('expiryDateModal') expiryDateModal: any;
 	recruiterStr = '';
 	hiringMgrStr = '';
-	status = '';
+	status!: Status;
 	actions: any[] = [];
 	currency = '';
 	expiryDateForm: FormGroup = new FormGroup({});
@@ -67,7 +67,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		if (this.type === 'job_requisitions' && this.received) {
 			this.actions = this.jobPostListService.getReceivedJobActions(this.jobPost as any);
 		} else {
-			this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(this.status);
+			this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(this.status?.name);
 		}
 	}
 
@@ -211,16 +211,8 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 
 	getStatus(): void {
 		const status_history = this.jobPost.status_history;
-		if (status_history.length === 0) {
-			this.status = '';
-			return;
-		}
-		this.status = status_history[status_history.length - 1].status.name;
-
-		// check for expiry date
-		const expiryDate = new Date(this.jobPost.extra_details?.expiry_date || '');
-		if (this.jobPost.extra_details?.expiry_date && expiryDate < new Date()) {
-			this.status = this.status.split(' - ')[0] + ' - Expired';
+		if (status_history?.length) {
+			this.status = status_history[status_history.length - 1].status;
 		}
 	}
 

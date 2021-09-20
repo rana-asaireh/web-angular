@@ -272,6 +272,7 @@ export interface JobPostGETModel {
 	questionnaire: any;
 	hidden_fields?: HiddenFields;
 	stages_clone: Stage[];
+	applicants_count: number;
 }
 
 export interface JobPosts {

@@ -3,8 +3,8 @@ import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
-import { Theme } from '@shared/models/theme.model';
 import { COLORS } from '@shared/constants';
+import { Theme } from '@shared/models/theme.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -16,19 +16,6 @@ export class ThemeService {
 	constructor(private http: HttpClient) {}
 
 	/**
-	 * get theme settings
-	 * @return Observable
-	 */
-	getTheme(): Observable<Theme> {
-		return this.http.get(apiPaths.settings.getTheme).pipe(
-			map((themeData: any) => {
-				this.propagateThemeObservable(themeData);
-				return themeData;
-			}),
-		);
-	}
-
-	/**
 	 * Update theme settings
 	 * @return Observable
 	 */
@@ -36,6 +23,7 @@ export class ThemeService {
 		return this.http
 			.put(apiPaths.settings.updateTheme, {
 				logo: data.fileName || data.logo,
+				favicon: data.favicon,
 				primary_color: data.primaryColor,
 				secondary_color: data.secondaryColor,
 				heading_color: data.headingColor,
@@ -43,7 +31,6 @@ export class ThemeService {
 			})
 			.pipe(
 				map((themeData: any) => {
-					this.propagateThemeObservable(themeData);
 					this.applyTheme(themeData);
 					return themeData;
 				}),
@@ -59,11 +46,5 @@ export class ThemeService {
 		document.documentElement.style.setProperty(COLORS.secondary, themeData.secondary_color);
 		document.documentElement.style.setProperty(COLORS.headings, themeData.heading_color);
 		document.documentElement.style.setProperty(COLORS.bodyColor, themeData.text_color);
-	}
-
-	loadLogo(fileKey: string): Observable<any> {
-		return this.http.get(apiPaths.files.getFile.replace('{file_key}', fileKey), {
-			responseType: 'blob',
-		});
 	}
 }

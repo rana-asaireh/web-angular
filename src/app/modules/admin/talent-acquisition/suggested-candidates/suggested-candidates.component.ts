@@ -45,7 +45,7 @@ export class SuggestedCandidatesComponent implements OnInit {
 			});
 			this.getSuggestedCandidates(this.jobId);
 		});
-		this.websiteSettingsService.getWebsiteSettings().subscribe((settings: WebsiteSettings) => {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.currency = settings.default_currency;
 		});
 	}

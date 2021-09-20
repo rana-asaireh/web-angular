@@ -5,12 +5,13 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
-import { JobTypesService } from '../../../dropdown-values/job-types/job-types.service';
 import { JobPostListService } from '../../../man-power-plan/job-posts-list/job-post-list.service';
 import { UsersList } from '@shared/models/user.model';
 import { UsersService } from '../../../users/services/users.service';
 import { populateDropDownItems } from '@shared/utilities/drop-down-items';
 import { fromNgbDateToDate, generateDateObject, yearMonthDay } from '@shared/utilities/dates';
+import { ListService } from '../../../dropdown-values/list/list.service';
+import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-advanced-search',
@@ -56,9 +57,9 @@ export class AdvancedSearchComponent implements OnInit {
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
-		private jobTypesService: JobTypesService,
 		private jobPostListService: JobPostListService,
 		private usersService: UsersService,
+		private listService: ListService,
 	) {}
 
 	ngOnInit(): void {
@@ -79,8 +80,8 @@ export class AdvancedSearchComponent implements OnInit {
 	}
 
 	loadJobTypes(term?: string): void {
-		this.jobTypesService
-			.getJobTypesList({ name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
+		this.listService
+			.getList(apiPaths.admin.dropdownValues.jobTypes, { name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST)
 			.subscribe((data: any) => {
 				this.jobType.options = populateDropDownItems(data.docs);
 			});

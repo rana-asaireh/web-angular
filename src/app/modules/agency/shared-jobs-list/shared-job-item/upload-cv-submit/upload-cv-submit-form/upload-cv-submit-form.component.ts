@@ -14,10 +14,7 @@ import { Certificate } from '@shared/models/certificate.model';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CountriesAndCitiesService } from 'src/app/modules/admin/dropdown-values/countries-and-cities/countries-and-cities.service';
-import { GendersService } from 'src/app/modules/admin/dropdown-values/genders/genders.service';
 import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.service';
-import { SectorsService } from 'src/app/modules/admin/dropdown-values/sectors/sectors.service';
-import { VisaStatusesService } from 'src/app/modules/admin/dropdown-values/visa-status/visa-statuses.service';
 import { CertificatesModalComponent } from 'src/app/modules/job-seeker/profile/profile-components/certificates/certificates-modal/certificates-modal.component';
 
 @Component({
@@ -214,9 +211,6 @@ export class UploadCvSubmitFormComponent implements OnInit {
 		private inputGeneratorService: InputsGeneratorService,
 		private countriesAndCitiesService: CountriesAndCitiesService,
 		private listService: ListService,
-		private visaStatusesService: VisaStatusesService,
-		private sectorService: SectorsService,
-		private genderService: GendersService,
 		public modalService: NgbModal,
 		private ref: ChangeDetectorRef,
 	) {}
@@ -295,8 +289,12 @@ export class UploadCvSubmitFormComponent implements OnInit {
 	}
 
 	loadCountries(page: number, fieldName: string, term?: string): void {
-		this.countriesAndCitiesService
-			.getCountriesList({ name: term, page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.countries,
+				{ name: term, page },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
 			.subscribe(response => {
 				this.populateDropdownValues(response, fieldName);
 			});
@@ -331,24 +329,36 @@ export class UploadCvSubmitFormComponent implements OnInit {
 	}
 
 	loadVisaStatus(page: number, term?: string): void {
-		this.visaStatusesService
-			.getVisaStatusesList({ name: term, page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.visaStatuses,
+				{ name: term, page },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
 			.subscribe(response => {
 				this.populateDropdownValues(response, 'visa_status');
 			});
 	}
 
 	loadExperienceSector(page: number, term?: string): void {
-		this.sectorService
-			.getSectorsList({ name: term, page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.sectors,
+				{ name: term, page },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
 			.subscribe((response: any) => {
 				this.populateDropdownValues(response, 'sector_experience');
 			});
 	}
 
 	loadGenders(page: number, term?: string): void {
-		this.genderService
-			.getGendersList({ name: term, page }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.genders,
+				{ name: term, page },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
 			.subscribe((response: any) => {
 				this.populateDropdownValues(response, 'gender');
 			});

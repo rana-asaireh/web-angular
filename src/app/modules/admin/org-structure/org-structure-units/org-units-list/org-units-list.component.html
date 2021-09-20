@@ -1,5 +1,5 @@
 <div class="h-100 dark-shadow">
-	<div class="p-3 bg-white d-flex flex-column flex-lg-row justify-content-between">
+	<div class="p-3 bg-white d-flex flex-column flex-lg-row justify-content-between mb-2">
 		<hyr-arrow-stepper
 			[highlightedStep]="selectedLevelIndex"
 			[clickable]="true"
@@ -30,7 +30,7 @@
 		>
 		</hyr-button>
 	</header>
-	<div class="d-flex flex-wrap flex-column p-4 bg-white">
+	<div class="d-flex flex-wrap flex-column px-3 bg-white">
 		<hyr-tree-view
 			(toggleBtnClicked)="unitItemToggled($event)"
 			(editBtnClicked)="openEditUnit($event)"
