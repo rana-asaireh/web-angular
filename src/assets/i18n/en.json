@@ -1150,7 +1150,11 @@
 		"search_bar_hint": "use * for autocomplete, ~ for fuzzy search, \"text here\" for exact match, AND for intersection and OR for union",
 		"ar": "العربية",
 		"en": "English",
-		"maps.error_msg": "Failed to load the map. Try to disable some plugins."
+		"maps.error_msg": "Failed to load the map. Try to disable some plugins.",
+		"editor_reset_direction": "Reset Direction",
+		"editor_direction": "Direction",
+		"editor_rtl": "RTL",
+		"editor_ltr": "LTR"
 	},
 	"forget_password": {
 		"forget_password": "Forget Password",
