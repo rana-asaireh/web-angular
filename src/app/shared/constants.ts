@@ -467,10 +467,12 @@ export const WEBSITE_TITLES = {
 	SAMSUNG: 'Samsung Engineering',
 	COOLINC: 'COOL INC',
 };
+
 export const COPY_JOB_POST_TYPES = {
 	NEW_VACANCY: 'new_vacancy',
 	REPLACEMENT: 'replacement',
 };
+
 export const BULK_JOB_POST_IMPORT_TYPE = {
 	REQUESTED: 'requested',
 	APPROVED: 'approved',
@@ -484,4 +486,12 @@ export const META_TAGS_NAMES = {
 	IMAGE: 'image',
 	URL: 'url',
 	KEYWORDS: 'keywords',
+};
+export const VISA_STATUSES_KEYS = {
+	ANY: 'any',
+	NO_VISA: 'no_visa',
+	TOURIST: 'tourist',
+	RESIDENT_VISA_TRANSFERABLE: 'residant_visa_transferable',
+	RESIDENT_VISA_NON_TRANSFERABLE: 'residant_visa_non_transferable',
+	CITIZEN: 'citizen',
 };

@@ -11,7 +11,7 @@
 		]"
 		(click)="clickable ? setActiveStep(step, i) : ''"
 	>
-		<div class="d-flex flex-column align-items-start justify-content-center h-100 py-2 pl-5">
+		<div class="d-flex flex-column align-items-start justify-content-center h-100 py-2 pl-5 inner-text">
 			<span [ngClass]="[size === 'lg' ? 'fs-13' : 'fs-12']" *ngIf="subTitle">
 				{{ subTitle | translate }}
 				{{ i + 1 }}

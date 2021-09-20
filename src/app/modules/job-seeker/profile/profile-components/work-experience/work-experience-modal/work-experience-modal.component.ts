@@ -34,7 +34,7 @@ export class WorkExperienceModalComponent implements OnInit {
 			this.formGroup.markAllAsTouched();
 			if (this.formGroup.valid) {
 				this.formGroup.value.work_experiences.map((item: any) => {
-					item.currently_studying = !!item.currently_studying;
+					item.currently_working = !!item.currently_working;
 					item.default = !!item.default;
 				});
 				this.profileService.submitWorkExpereiences(this.formGroup.value).subscribe(() => {

@@ -28,6 +28,7 @@ export interface Item {
 	icon: string;
 	imageLoadError?: boolean;
 	translations: any;
+	key?: string;
 }
 
 export interface List {
