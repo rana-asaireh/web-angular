@@ -1081,12 +1081,13 @@
 		"view_all_jobs": "View All Jobs",
 		"redirect_to_all_jobs_message": "You'll be redirected to the all jobs page, if you leave before saving, your changes will be lost.",
 		"cv_is_required": "CV is required",
-		"driving_license.false": "No",
 		"view_job_details_button": "Job Details",
 		"withdraw_button_title": "Withdraw Job Application",
 		"withdraw_confirmation_message": "Are you sure you want to withdraw your job application?",
 		"withdraw_success_message": "Job application was withdrawn successfully",
 		"job": "Job",
+		"job_title": "Job Title",
+		"driving_license.false": "No",
 		"driving_license.true": "Yes"
 	},
 	"others": {
