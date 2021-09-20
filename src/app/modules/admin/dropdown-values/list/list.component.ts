@@ -64,14 +64,14 @@ export class ListComponent implements OnInit {
 		this.type = this.route.url.includes(DROPDOWN_VALUES_SECTIONS_ROUTES.JOB_SEEKER)
 			? DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER
 			: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST;
+		this.hasTranslations = true;
+		DROPDOWN_VALUES_WITHOUT_TRANSLATIONS.forEach(dropdownValue => {
+			this.hasTranslations = this.hasTranslations && !this.route.url.includes(dropdownValue);
+		});
 		this.loadItems();
 		this.initRoles();
 		this.dictionaryService.getAllLanguages().subscribe(result => {
 			this.languages = result;
-		});
-		this.hasTranslations = true;
-		DROPDOWN_VALUES_WITHOUT_TRANSLATIONS.forEach(dropdownValue => {
-			this.hasTranslations = this.hasTranslations && !this.route.url.includes(dropdownValue);
 		});
 	}
 
@@ -95,6 +95,7 @@ export class ListComponent implements OnInit {
 					sortBy: this.isDragAndDrop ? 'order:asc' : '',
 				},
 				this.type,
+				this.hasTranslations,
 			)
 			.subscribe(
 				(res: List) => {
