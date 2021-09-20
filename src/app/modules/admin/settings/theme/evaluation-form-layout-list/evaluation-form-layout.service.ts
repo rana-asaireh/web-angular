@@ -56,4 +56,12 @@ export class EvaluationFormLayoutService {
 				}),
 			);
 	}
+
+	getActiveLayout(): Observable<EvaluationFormLayoutGetModel> {
+		return this.http.get(apiPaths.admin.evaluationFormLayouts.getActiveLayout).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
 }

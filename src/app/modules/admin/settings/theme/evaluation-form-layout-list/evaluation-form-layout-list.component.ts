@@ -40,9 +40,9 @@ export class EvaluationFormLayoutListComponent implements OnInit {
 	}
 
 	initRoles(): void {
-		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LAYOUT_CREATE);
-		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LAYOUT_DELETE);
-		this.canEdit = this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LAYOUT_UPDATE);
+		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LAYOUTS_CREATE);
+		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LAYOUTS_DELETE);
+		this.canEdit = this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LAYOUTS_UPDATE);
 	}
 
 	getAllLayouts(page = 1): void {

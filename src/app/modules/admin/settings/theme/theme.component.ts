@@ -40,7 +40,9 @@ export class ThemeComponent implements OnInit {
 	initRoles(): void {
 		this.canUpdateTheme = this.currentUserService.hasPermission(ADMIN_ROLES.THEME_SETTINGS_UPDATE);
 		this.canUpdateSiteSettings = this.currentUserService.hasPermission(ADMIN_ROLES.WEBSITE_SETTINGS_CREATE_UPDATE);
-		this.showEvaluationFormLayouts = this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LAYOUT_LIST);
+		this.showEvaluationFormLayouts = this.currentUserService.hasPermission(
+			ADMIN_ROLES.EVALUATION_FORM_LAYOUTS_LIST,
+		);
 	}
 
 	updateTheme(themeData: any): void {

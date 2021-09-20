@@ -371,6 +371,7 @@ export const apiPaths = {
 			delete: `${environment.apiPath}/evaluation-from-layouts/{id}`,
 			update: `${environment.apiPath}/evaluation-from-layouts/{id}`,
 			getItem: `${environment.apiPath}/evaluation-from-layouts/{id}`,
+			getActiveLayout: `${environment.apiPath}/evaluation-from-layouts/active-layout`,
 		},
 	},
 	jobSeeker: {

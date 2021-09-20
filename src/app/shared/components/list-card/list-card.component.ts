@@ -13,6 +13,7 @@ export class ListCardComponent implements OnInit {
 	@Input() deleted = false;
 	@Input() isActive = false;
 	@Input() showActiveLabel = false;
+	@Input() whiteBackGround = true;
 	@Output() delete = new EventEmitter();
 	@Output() edit = new EventEmitter();
 

@@ -19,6 +19,7 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 })
 export class SharedApplicationItemComponent implements OnInit {
 	@Input() application: Applicant | null = null;
+	@Input() evaluationFormLayoutContent = '';
 	@Output() applicationUpdated = new EventEmitter<any>();
 	@ViewChild('reasonModal') reasonModal: any;
 	isActionButtonsShown: boolean | undefined;
@@ -170,5 +171,6 @@ export class SharedApplicationItemComponent implements OnInit {
 		const modalReference = this.modalService.open(HiringManagerEvaluationResultsComponent, { centered: true });
 		modalReference.componentInstance.activeInterview = this.activeInterview;
 		modalReference.componentInstance.evaluationResults = this.evaluationResults;
+		modalReference.componentInstance.evaluationFormLayoutContent = this.evaluationFormLayoutContent;
 	}
 }

@@ -9,7 +9,12 @@ import { EvaluationFormLayoutPreviewComponent } from 'src/app/modules/admin/sett
 export class EvaluationResultsService {
 	constructor(private modalService: NgbModal) {}
 
-	viewEvaluationForm(evaluationResult: EvaluationResult, isPreview: boolean, disableForm: boolean): void {
+	viewEvaluationForm(
+		evaluationResult: EvaluationResult,
+		isPreview: boolean,
+		disableForm: boolean,
+		evaluationFormLayoutContent: string,
+	): void {
 		const formValue: any = {
 			general_comments: evaluationResult.evaluation_form.comment || '',
 		};
@@ -31,5 +36,6 @@ export class EvaluationResultsService {
 		modal.componentInstance.formValue = formValue;
 		modal.componentInstance.disableForm = disableForm;
 		modal.componentInstance.totalScore = evaluationResult.score / 20.0; // convert the score to out of 5
+		modal.componentInstance.content = evaluationFormLayoutContent;
 	}
 }

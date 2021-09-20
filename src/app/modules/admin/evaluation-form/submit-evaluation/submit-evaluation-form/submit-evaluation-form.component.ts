@@ -8,6 +8,7 @@ import { ADMIN_ROLES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { EvaluationFormLayoutPreviewComponent } from '../../../settings/theme/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
+import { EvaluationFormLayoutService } from '../../../settings/theme/evaluation-form-layout-list/evaluation-form-layout.service';
 
 @Component({
 	selector: 'hyr-submit-evaluation-form',
@@ -26,6 +27,7 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 	canUpdate = false;
 	canDelete = false;
 	atLeastOneCriteriaFormError = false;
+	evaluationFormLayoutContent = '';
 
 	constructor(
 		private categoriesService: CategoriesService,
@@ -33,6 +35,7 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 		private toastService: ToastService,
 		private translate: TranslateService,
 		private currentUserService: CurrentUserService,
+		private evaluationFormLayoutService: EvaluationFormLayoutService,
 	) {
 		this.criteriaNamesList = [];
 	}
@@ -40,6 +43,7 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 	ngOnInit(): void {
 		this.getCategories();
 		this.initRoles();
+		this.getActiveLayout();
 	}
 
 	ngOnChanges(): void {
@@ -56,6 +60,12 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_CREATE);
 		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_UPDATE);
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_DELETE);
+	}
+
+	getActiveLayout(): void {
+		this.evaluationFormLayoutService.getActiveLayout().subscribe(layout => {
+			this.evaluationFormLayoutContent = layout ? layout.content : '';
+		});
 	}
 
 	removeSpaces(name: string): string {
@@ -217,5 +227,6 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 		});
 
 		modal.componentInstance.categories = categories;
+		modal.componentInstance.content = this.evaluationFormLayoutContent;
 	}
 }

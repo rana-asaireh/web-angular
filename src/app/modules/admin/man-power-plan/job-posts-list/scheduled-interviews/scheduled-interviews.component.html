@@ -35,7 +35,11 @@
 	</div>
 	<div *ngIf="interviewList">
 		<div class="mt-2" *ngFor="let interview of interviewList.docs">
-			<hyr-scheduled-interview-item [interview]="interview" (evaluationFormSubmitted)="evaluationFormSubmitted()">
+			<hyr-scheduled-interview-item
+				[interview]="interview"
+				[evaluationFormLayoutContent]="evaluationFormLayoutContent"
+				(evaluationFormSubmitted)="evaluationFormSubmitted()"
+			>
 			</hyr-scheduled-interview-item>
 		</div>
 	</div>

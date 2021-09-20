@@ -18,8 +18,9 @@
 			[showActiveLabel]="true"
 			[id]="layout._id"
 			[deleted]="layout.deleted"
-			[canDelete]="canDelete"
+			[canDelete]="canDelete && !layout.active"
 			[canEdit]="canEdit && !layout.deleted"
+			[whiteBackGround]="false"
 			(edit)="onEditLayout(layout)"
 			(delete)="onDeleteLayout(layout)"
 		></hyr-list-card>

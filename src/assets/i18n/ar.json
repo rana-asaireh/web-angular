@@ -430,7 +430,12 @@
 			"visaManagement_delete": "إدارة التأشيرات - حذف",
 			"Hiring Manager": "مدير التوظيف",
 			"Recruiter": "الموظِف",
-			"Interviewer": "المقابِل"
+			"Interviewer": "المقابِل",
+			"evaluation": "التقييم",
+			"evaluation_form_layouts_list": "تخطيطات نماذج التقييم - قائمة",
+			"evaluation_form_layouts_create": "تخطيطات نماذج التقييم - إنشاء",
+			"evaluation_form_layouts_update": "تخطيطات نماذج التقييم - تحديث",
+			"evaluation_form_layouts_delete": "تخطيطات نماذج التقييم - حذف"
 		},
 		"evaluation_form": {
 			"evaluation_forms": "نماذج التقييم",

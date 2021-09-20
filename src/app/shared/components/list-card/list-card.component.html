@@ -1,4 +1,7 @@
-<div class="bg-white d-flex justify-content-between align-items-center list-card px-3 flex-grow-1">
+<div
+	class="d-flex justify-content-between align-items-center list-card px-3 flex-grow-1"
+	[ngClass]="{ 'bg-white': whiteBackGround, 'bg-body': !whiteBackGround }"
+>
 	<div class="d-flex">
 		<div [innerHTML]="label"></div>
 		<div class="text-success mx-1" *ngIf="showActiveLabel && isActive">

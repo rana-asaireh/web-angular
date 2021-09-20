@@ -10,6 +10,6 @@ import { Observable } from 'rxjs';
 export class EvaluationFormLayoutCreateGuard implements CanActivate {
 	constructor(private currentUserService: CurrentUserService) {}
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
-		return this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LAYOUT_CREATE);
+		return this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LAYOUTS_CREATE);
 	}
 }

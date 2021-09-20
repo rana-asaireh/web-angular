@@ -25,6 +25,7 @@ import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisiti
 })
 export class ScheduledInterviewItemComponent implements OnInit {
 	@Input() interview!: InterviewGETModel;
+	@Input() evaluationFormLayoutContent = '';
 	@Output() evaluationFormSubmitted: EventEmitter<any> = new EventEmitter<any>();
 	interviewerStr = '';
 	interviewTimeStr = '';
@@ -135,6 +136,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		modal.componentInstance.categories = this.evaluationForm?.categories;
 		modal.componentInstance.form = form;
 		modal.componentInstance.isPreview = false;
+		modal.componentInstance.content = this.evaluationFormLayoutContent;
 		if (formValue && score) {
 			modal.componentInstance.formValue = formValue;
 			modal.componentInstance.disableForm = true;

@@ -18,7 +18,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	@Input() formValue: any;
 	@Input() disableForm = false;
 	@Input() totalScore = 0;
-	content = '';
+	@Input() content = '';
 	logoFullPath: any;
 	contentWithoutEvaluationForm: any[] = [];
 

@@ -498,7 +498,12 @@
 			"hiringTypes": "Hiring types",
 			"visaManagement": "Visa management",
 			"candidateSearch": "Candidate search",
-			"agencies": "Agencies"
+			"agencies": "Agencies",
+			"evaluation": "Evaluation",
+			"evaluation_form_layouts_list": "Evaluation Form Layouts - List",
+			"evaluation_form_layouts_create": "Evaluation Form Layouts - Create",
+			"evaluation_form_layouts_update": "Evaluation Form Layouts - Update",
+			"evaluation_form_layouts_delete": "Evaluation Form Layouts - Delete"
 		},
 		"evaluation_form": {
 			"select_category": "Select Category",
