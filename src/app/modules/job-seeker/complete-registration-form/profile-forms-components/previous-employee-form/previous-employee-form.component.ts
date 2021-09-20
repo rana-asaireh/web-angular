@@ -85,6 +85,12 @@ export class PreviousEmployeeFormComponent implements OnInit {
 						this.sectionFormData,
 					),
 				});
+				this.formGroup.patchValue({
+					employee_id: this.completeRegistrationFormService.getFieldValue(
+						'employee_id',
+						this.sectionFormData,
+					),
+				});
 			}
 		});
 	}
