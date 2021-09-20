@@ -19,8 +19,8 @@
 			[id]="layout._id"
 			[deleted]="layout.deleted"
 			[canDelete]="canDelete"
-			[canEdit]="canEdit"
-			(edit)="onEditLayout()"
+			[canEdit]="canEdit && !layout.deleted"
+			(edit)="onEditLayout(layout)"
 			(delete)="onDeleteLayout(layout)"
 		></hyr-list-card>
 	</div>

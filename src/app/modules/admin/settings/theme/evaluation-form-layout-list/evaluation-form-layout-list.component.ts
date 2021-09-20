@@ -3,10 +3,11 @@ import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { ADMIN_ROLES, getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { EvaluationFormLayoutGetModel, EvaluationFormLayoutList } from '@shared/models/evaluation-form-layout.model';
 import { Pagination } from '@shared/models/pagination.model';
 import { FilterStatusOptions } from '@shared/models/user.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { EvaluationFormLayoutService } from './evaluation-form-layout.service';
 
@@ -16,9 +17,9 @@ import { EvaluationFormLayoutService } from './evaluation-form-layout.service';
 	styleUrls: ['./evaluation-form-layout-list.component.scss'],
 })
 export class EvaluationFormLayoutListComponent implements OnInit {
-	canCreate = true;
-	canDelete = true;
-	canEdit = true;
+	canCreate = false;
+	canDelete = false;
+	canEdit = false;
 	layoutList!: EvaluationFormLayoutList;
 	pagination: Pagination = getPaginationInitials();
 	query = '';
@@ -30,10 +31,18 @@ export class EvaluationFormLayoutListComponent implements OnInit {
 		private modalService: NgbModal,
 		private evaluationFormLayoutService: EvaluationFormLayoutService,
 		private toastService: ToastService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
+		this.initRoles();
 		this.getAllLayouts();
+	}
+
+	initRoles(): void {
+		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LAYOUT_CREATE);
+		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LAYOUT_DELETE);
+		this.canEdit = this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LAYOUT_UPDATE);
 	}
 
 	getAllLayouts(page = 1): void {
@@ -45,8 +54,8 @@ export class EvaluationFormLayoutListComponent implements OnInit {
 			});
 	}
 
-	onEditLayout(): void {
-		this.router.navigate(['admin/settings/theme/evaluation-form-layout/update']);
+	onEditLayout(layout: EvaluationFormLayoutGetModel): void {
+		this.router.navigate([`admin/settings/theme/evaluation-form-layout/update/${layout._id}`]);
 	}
 
 	onDeleteLayout(layout: EvaluationFormLayoutGetModel): void {

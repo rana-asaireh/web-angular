@@ -1,7 +1,7 @@
 <div class="light-shadow bg-white">
 	<header class="page-head">
-		<span *ngIf="!editMode">{{ 'settings.theme.add_new_layout' | translate }}</span>
-		<span *ngIf="editMode">{{ 'settings.theme.update_layout' | translate }}</span>
+		<span *ngIf="!layoutId">{{ 'settings.theme.add_new_layout' | translate }}</span>
+		<span *ngIf="layoutId">{{ 'settings.theme.update_layout' | translate }}</span>
 	</header>
 
 	<section class="bg-white p-4 border-top h-100">
@@ -49,7 +49,7 @@
 					<hyr-button
 						label="settings.offer_settings.save"
 						classes="btn-primary mt-3 px-3"
-						(clicked)="createEvaluationFormLayout()"
+						(clicked)="onSave()"
 					></hyr-button>
 				</div>
 			</div>

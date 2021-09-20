@@ -1,7 +1,11 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
-import { EvaluationFormLayout, EvaluationFormLayoutList } from '@shared/models/evaluation-form-layout.model';
+import {
+	EvaluationFormLayout,
+	EvaluationFormLayoutGetModel,
+	EvaluationFormLayoutList,
+} from '@shared/models/evaluation-form-layout.model';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 
@@ -19,10 +23,26 @@ export class EvaluationFormLayoutService {
 		);
 	}
 
+	updateLayout(id: string, layoutData: EvaluationFormLayout): Observable<any> {
+		return this.http.put(apiPaths.admin.evaluationFormLayouts.update.replace('{id}', id), layoutData).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
 	getAllLayouts(params: any): Observable<EvaluationFormLayoutList> {
 		return this.http.get(apiPaths.admin.evaluationFormLayouts.getAll, { params }).pipe(
 			map((data: any) => {
 				return data as EvaluationFormLayoutList;
+			}),
+		);
+	}
+
+	getLayout(id: string): Observable<EvaluationFormLayoutGetModel> {
+		return this.http.get(apiPaths.admin.evaluationFormLayouts.getItem.replace('{id}', id)).pipe(
+			map((data: any) => {
+				return data;
 			}),
 		);
 	}

@@ -7,6 +7,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
 	selector: 'hyr-theme',
@@ -18,6 +19,8 @@ export class ThemeComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	canUpdateTheme = false;
 	canUpdateSiteSettings = false;
+	showEvaluationFormLayouts = false;
+	activeTab = 'logo_and_theme';
 
 	constructor(
 		private themeService: ThemeService,
@@ -25,15 +28,19 @@ export class ThemeComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private translateService: TranslateService,
 		private toastService: ToastService,
+		private router: Router,
+		private activatedRoute: ActivatedRoute,
 	) {}
 
 	ngOnInit(): void {
 		this.initRoles();
+		this.setActiveTab();
 	}
 
 	initRoles(): void {
 		this.canUpdateTheme = this.currentUserService.hasPermission(ADMIN_ROLES.THEME_SETTINGS_UPDATE);
 		this.canUpdateSiteSettings = this.currentUserService.hasPermission(ADMIN_ROLES.WEBSITE_SETTINGS_CREATE_UPDATE);
+		this.showEvaluationFormLayouts = this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LAYOUT_LIST);
 	}
 
 	updateTheme(themeData: any): void {
@@ -71,5 +78,25 @@ export class ThemeComponent implements OnInit {
 				this.isDisabled = false;
 			},
 		);
+	}
+
+	setActiveTab(): void {
+		const currentRoute = this.router.url;
+		if (currentRoute.includes('logo_and_theme')) {
+			this.activeTab = 'logo_and_theme';
+		} else if (currentRoute.includes('website_social_media')) {
+			this.activeTab = 'website_social_media';
+		} else if (currentRoute.includes('evaluation_form_layouts')) {
+			this.activeTab = 'evaluation_form_layouts';
+		}
+	}
+
+	changeTab(tabId: string): void {
+		this.activeTab = tabId;
+		this.router.navigate([], {
+			relativeTo: this.activatedRoute,
+			queryParams: { selected_tab: tabId },
+			queryParamsHandling: 'merge',
+		});
 	}
 }

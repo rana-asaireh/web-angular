@@ -150,6 +150,10 @@ export const ADMIN_ROLES = {
 	VISA_MANAGEMENT_UPDATE: 'management_update',
 	JOP_POSTS_BULK_IMPORT: 'import_job_posts',
 	WEBSITE_SETTINGS_CREATE_UPDATE: 'websiteSettings_create_update',
+	EVALUATION_FORM_LAYOUT_LIST: 'evaluation_from_layouts_list',
+	EVALUATION_FORM_LAYOUT_CREATE: 'evaluation_from_layouts_create',
+	EVALUATION_FORM_LAYOUT_UPDATE: 'evaluation_from_layouts_update',
+	EVALUATION_FORM_LAYOUT_DELETE: 'evaluation_from_layouts_delete',
 };
 
 export function getPaginationInitials(): Pagination {
