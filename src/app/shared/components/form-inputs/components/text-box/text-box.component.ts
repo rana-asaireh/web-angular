@@ -20,6 +20,7 @@ export class TextBoxComponent implements OnInit, DoCheck {
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() inputUpdated = new EventEmitter<any>();
 	@Output() inputChange = new EventEmitter<any>();
+	@Output() inputBlur = new EventEmitter<any>();
 	@Input() controlName: any;
 	@Input() fGroupName = '';
 	minErrorMsg = false;
@@ -111,5 +112,9 @@ export class TextBoxComponent implements OnInit, DoCheck {
 				this.validateMax();
 			}
 		}
+	}
+
+	onBlur(): void {
+		this.inputBlur.emit({ input: this.input, control: this.form.controls[this.input.key] });
 	}
 }

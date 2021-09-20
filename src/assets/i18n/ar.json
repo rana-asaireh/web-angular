@@ -104,7 +104,12 @@
 		"dont_have_account": "ليس لديك حساب؟",
 		"sign_up": "اشتراك",
 		"confirmation_success": "تم تأكيد حسابك بنجاح",
-		"login": "تسجيل الدخول"
+		"login": "تسجيل الدخول",
+		"recaptcha_branding": "هذا الموقع محمي بواسطة reCAPTCHA و",
+		"privacy_policy": "سياسة جوجل الخاصة",
+		"and": "و",
+		"terms_of_service": "شروط الخدمة",
+		"apply": "تطبق"
 	},
 	"settings": {
 		"questions_builder": {
@@ -1095,7 +1100,10 @@
 		"please_confirm_your_account": "يرجى تأكيد حسابك من البريد الإلكتروني المرسل بالفعل",
 		"email_unique_validation": "يجب أن يكون البريد الإلكتروني فريدًا",
 		"minimum_value_should_be": "يجب أن تكون القيمة الدنيا",
-		"maximum_value_should_be": "يجب أن تكون القيمة القصوى "
+		"maximum_value_should_be": "يجب أن تكون القيمة القصوى ",
+		"password_strength_validation": "يجب أن تحتوي كلمة مرورك على الأقل على حرف صغير واحد وحرف كبير واحد ورقم واحد وحرف خاص واحد",
+		"email already exists": "البريد الالكتروني موجود بالفعل",
+		"User not found": "لم يتم العثور على المستخدم"
 	},
 	"jobs": {},
 	"candidates": {},

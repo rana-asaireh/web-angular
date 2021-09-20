@@ -12,7 +12,13 @@
 		<hyr-form-input [input]="nationalId" [form]="form" class="my-5" id="nationalId"></hyr-form-input>
 	</div>
 	<div class="my-3">
-		<hyr-form-input [input]="password" [form]="form" class="my-5" id="password"></hyr-form-input>
+		<hyr-form-input
+			[input]="password"
+			[form]="form"
+			class="my-5"
+			id="password"
+			(textBoxBlur)="checkPasswordStrength($event)"
+		></hyr-form-input>
 	</div>
 	<div class="my-3">
 		<hyr-form-input [input]="confirmPassword" [form]="form" class="my-5" id="confirmPassword"></hyr-form-input>
@@ -26,7 +32,7 @@
 		id="submit-btn"
 		[loading]="isLoading"
 		[classes]="'btn-primary w-100 text-capitalize'"
-		[disabled]="!form.valid || isLoading"
+		[disabled]="!form.valid || isLoading || weakPassword"
 	></hyr-button>
 	<div class="text-center my-4 text-capitalize">
 		<a routerLink="/auth" id="cancel"> {{ 'signup.cancel' | translate }}</a>
