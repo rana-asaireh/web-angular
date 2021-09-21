@@ -96,8 +96,7 @@ export class LeftNavService {
 				children: [],
 				link: '/admin/agency/list',
 				userType: USER_TYPES.ADMIN,
-				// TODO: :: give it agency show permession
-				hasPermission: true,
+				hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.AGENCY_LIST),
 			},
 			{
 				section: 'candidate-saerch',

@@ -42,7 +42,7 @@ export class ListComponent implements OnInit {
 		status: 'Active',
 	};
 	type: string = DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER;
-	selectedFilter = 'Active';
+	selectedFilter = 'active';
 	startWith = '';
 	canCreate = false;
 	canUpdate = false;

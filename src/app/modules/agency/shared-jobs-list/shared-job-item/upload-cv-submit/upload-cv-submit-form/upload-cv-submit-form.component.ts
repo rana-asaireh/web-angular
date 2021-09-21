@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
@@ -9,9 +9,10 @@ import { PhoneInput } from '@shared/components/form-inputs/components/phone-inpu
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
+import { DROPDOWN_VALUES_SECTION_TYPES, VISA_STATUSES_KEYS } from '@shared/constants';
 import { Certificate } from '@shared/models/certificate.model';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
+import { VisaStatus } from '@shared/models/visa-status.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CountriesAndCitiesService } from 'src/app/modules/admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.service';
@@ -206,12 +207,14 @@ export class UploadCvSubmitFormComponent implements OnInit {
 		}),
 	];
 	selectedCountry = '';
+	citizenVisaStatusObj: VisaStatus | undefined;
 
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private countriesAndCitiesService: CountriesAndCitiesService,
 		private listService: ListService,
 		public modalService: NgbModal,
+		private ref: ChangeDetectorRef,
 	) {}
 
 	ngOnInit(): void {
@@ -219,18 +222,16 @@ export class UploadCvSubmitFormComponent implements OnInit {
 		this.loadCountries(1, 'current_country_of_residence');
 		this.loadCountries(1, 'nationality');
 		this.loadEducationalQualification(1);
-		this.loadVisaStatus(1);
+		this.loadVisaStatus(1, '', true);
 		this.loadExperienceSector(1);
 		this.loadGenders(1);
 	}
 
 	setDefaultValues(websiteSettings: WebsiteSettings): void {
 		if (websiteSettings.default_values) {
-			Promise.resolve().then(() => {
-				this.form.patchValue({
-					nationality: websiteSettings.default_values?.jobseeker_nationality?._id,
-					current_country_of_residence: websiteSettings.default_values?.jobseeker_country_of_residence?._id,
-				});
+			this.form.patchValue({
+				nationality: websiteSettings.default_values?.jobseeker_nationality?._id,
+				current_country_of_residence: websiteSettings.default_values?.jobseeker_country_of_residence?._id,
 			});
 			if (websiteSettings.default_values.jobseeker_country_of_residence) {
 				this.selectedCountry = websiteSettings.default_values.jobseeker_country_of_residence._id;
@@ -280,6 +281,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			// profile_picture is not required, if uploaded make sure the upload is completed before submission
 			this.filesUploaded.profilePictureUploaded = !this.filesUploaded.profilePictureUploaded;
 		});
+		this.ref.detectChanges();
 		if (this.formValue) {
 			this.form.patchValue(this.formValue);
 		}
@@ -328,7 +330,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			});
 	}
 
-	loadVisaStatus(page: number, term?: string): void {
+	loadVisaStatus(page: number, term?: string, firstCall = false): void {
 		this.listService
 			.getList(
 				apiPaths.admin.dropdownValues.visaStatuses,
@@ -336,7 +338,16 @@ export class UploadCvSubmitFormComponent implements OnInit {
 				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 			)
 			.subscribe(response => {
+				const citizenVisaStatus = response.docs.find(visaStatus => {
+					return visaStatus.key === VISA_STATUSES_KEYS.CITIZEN;
+				});
+				if (citizenVisaStatus) {
+					this.citizenVisaStatusObj = citizenVisaStatus;
+				}
 				this.populateDropdownValues(response, 'visa_status');
+				if (firstCall) {
+					this.checkCountryAndNationality();
+				}
 			});
 	}
 
@@ -417,6 +428,9 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			this.selectedCountry = event.id || '';
 			this.form.get('current_city_of_residence')?.reset();
 			this.loadCountryCities(1);
+			this.checkCountryAndNationality();
+		} else if (schema.key === 'nationality') {
+			this.checkCountryAndNationality();
 		}
 	}
 
@@ -452,5 +466,18 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			},
 			() => {},
 		);
+	}
+
+	checkCountryAndNationality(): void {
+		if (this.citizenVisaStatusObj && this.form.value.nationality === this.form.value.current_country_of_residence) {
+			this.form.get('visa_status')?.patchValue(this.citizenVisaStatusObj._id);
+			this.form.get('visa_status')?.disable();
+			const visaStatusInput = this.schemas.find(schema => schema.key === 'visa_status');
+			if (visaStatusInput) {
+				this.setupFieldCurrentOption(visaStatusInput, this.citizenVisaStatusObj as any);
+			}
+		} else {
+			this.form.get('visa_status')?.enable();
+		}
 	}
 }

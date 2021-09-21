@@ -8,6 +8,7 @@ export interface VisaStatus {
 	createdAt?: string;
 	updatedAt?: string;
 	order?: number;
+	key?: string;
 }
 
 export interface VisaStatusesList {

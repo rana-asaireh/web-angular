@@ -12,6 +12,7 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { getDifferenceInDays } from '@shared/utilities/dates';
+import { isObjectId } from '@shared/utilities/object-id';
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 import { EvaluationFormService } from 'src/app/modules/admin/evaluation-form/service/evaluation-form.service';
 import { StandardEvaluationFormComponent } from 'src/app/modules/admin/evaluation-form/standard-evaluation/standard-evaluation-form/standard-evaluation-form.component';
@@ -56,7 +57,12 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		this.checkPermissions();
 		this.formatInterviewerStr();
 		this.getInterviewTime();
-		if (this.interview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE && this.interview.details.address) {
+		if (
+			this.interview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE &&
+			this.interview.details.address &&
+			isObjectId(this.interview.details.address)
+		) {
+			// if this is an id, then load location else it's old data
 			this.loadLocation(this.interview.details.address);
 		}
 	}

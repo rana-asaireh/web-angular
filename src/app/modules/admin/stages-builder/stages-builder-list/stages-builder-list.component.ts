@@ -22,10 +22,10 @@ export class StagesBuilderListComponent implements OnInit {
 	canCreate = false;
 	canUpdate = false;
 	canDelete = false;
-	selectedFilter = 'Active';
+	selectedFilter = 'active';
 	searchQuery: any = {
 		name: '',
-		status: 'Active',
+		status: 'active',
 	};
 
 	pagination: Pagination = getPaginationInitials();
@@ -48,7 +48,7 @@ export class StagesBuilderListComponent implements OnInit {
 	initRoles(): void {
 		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER_CREATE);
 		this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER_UPDATE);
-		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER_UPDATE);
+		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER_DELETE);
 	}
 
 	submitSearch({ query, filter }: any): void {

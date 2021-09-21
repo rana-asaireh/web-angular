@@ -18,6 +18,7 @@ export class LeftNavComponent implements OnInit {
 	userType = '';
 	showLeftSideBar = false;
 	subNavMouseleaveTimer!: NodeJS.Timeout;
+	documentObj = document;
 
 	constructor(
 		private leftNavService: LeftNavService,
