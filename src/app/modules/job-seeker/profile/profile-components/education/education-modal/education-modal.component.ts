@@ -54,7 +54,7 @@ export class EducationModalComponent implements OnInit {
 	}
 
 	getWebsiteSettings(): void {
-		this.websiteSettingsService.getWebsiteSettings().subscribe(data => {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
 			this.websiteSettings = data;
 		});
 	}

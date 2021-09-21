@@ -31,14 +31,8 @@
 					<span class="text-body" *ngIf="currentWorkExperience">{{ currentWorkExperience?.job }}</span>
 					<span class="text-body" *ngIf="currentWorkExperience">{{ currentWorkExperience?.company }}</span>
 					<span class="text-body" *ngIf="currentWorkExperience"
-						>{{
-							'cities.' + currentWorkExperience?.city?.job_seeker
-								| translate: { Default: currentWorkExperience?.city?.job_seeker }
-						}},
-						{{
-							'countries.' + currentWorkExperience?.country?.job_seeker
-								| translate: { Default: currentWorkExperience?.country?.job_seeker }
-						}}</span
+						>{{ currentWorkExperience?.city?.job_seeker }},
+						{{ currentWorkExperience?.country?.job_seeker }}</span
 					>
 					<span class="text-body"
 						>{{ 'job_seeker.reference' | translate }}
@@ -60,19 +54,13 @@
 				<div class="d-flex flex-column fs-14 align-items-center align-items-md-start">
 					<span class="fs-16 text-headings">{{ 'job_seeker.contact_information' | translate }}</span>
 					<span
-						class="text-body-color"
+						class="text-body"
 						*ngIf="schema?.current_city_of_residence && schema?.current_country_of_residence"
-						>{{
-							'cities.' + fields?.current_city_of_residence?.job_seeker
-								| translate: { Default: fields?.current_city_of_residence?.job_seeker }
-						}},
-						{{
-							'countries.' + fields?.current_country_of_residence?.job_seeker
-								| translate: { Default: fields?.current_country_of_residence?.job_seeker }
-						}}</span
+						>{{ fields?.current_city_of_residence?.job_seeker }},
+						{{ fields?.current_country_of_residence?.job_seeker }}</span
 					>
-					<span class="text-body-color" *ngIf="schema.email">{{ fields.email }}</span>
-					<span class="text-body-color" *ngIf="schema.mobile_number">{{ fields?.mobile_number }}</span>
+					<span class="text-body" *ngIf="schema.email">{{ fields.email }}</span>
+					<span class="text-body" *ngIf="schema.mobile_number">{{ fields?.mobile_number }}</span>
 					<div class="d-flex social-links mt-2">
 						<div *ngFor="let social of socialLinks()">
 							<a

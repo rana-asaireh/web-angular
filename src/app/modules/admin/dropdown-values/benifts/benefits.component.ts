@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
-import { BenefitsList } from '@shared/models/benefits.model';
 import { Pagination } from '@shared/models/pagination.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import {
@@ -15,6 +14,9 @@ import {
 import { DropdownValuesPopupService } from '../popups/popup.service';
 import { BenefitsService } from './benefits.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ListService } from '../list/list.service';
+import { List } from '@shared/models/dropdown-values.model';
+import { DictionaryService } from '../../dictionary/services/dictionary.service';
 
 @Component({
 	selector: 'hyr-benefits',
@@ -23,7 +25,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 })
 export class BenefitsComponent implements OnInit {
 	pagination: Pagination = getPaginationInitials();
-	benefitsList: BenefitsList | null = null;
+	benefitsList: List | null = null;
 	searchQuery: any = {
 		name: '',
 		status: '',
@@ -34,6 +36,7 @@ export class BenefitsComponent implements OnInit {
 	type = '';
 	iconUrl = '';
 	apiPaths = apiPaths;
+	languages: any[] = [];
 	constructor(
 		private benefitsService: BenefitsService,
 		private route: Router,
@@ -41,6 +44,8 @@ export class BenefitsComponent implements OnInit {
 		private toastService: ToastService,
 		private dropdownValuesPopupService: DropdownValuesPopupService,
 		private currentUserService: CurrentUserService,
+		private listService: ListService,
+		private dictionaryService: DictionaryService,
 	) {}
 
 	ngOnInit(): void {
@@ -49,6 +54,9 @@ export class BenefitsComponent implements OnInit {
 			: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST;
 		this.loadBenefits();
 		this.initRoles();
+		this.dictionaryService.getAllLanguages().subscribe(result => {
+			this.languages = result;
+		});
 	}
 
 	initRoles(): void {
@@ -58,8 +66,9 @@ export class BenefitsComponent implements OnInit {
 	}
 
 	loadBenefits(): void {
-		this.benefitsService
-			.getBenefitsList(
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.benefits,
 				{
 					page: this.pagination.page,
 					name: this.searchQuery.name,
@@ -68,7 +77,7 @@ export class BenefitsComponent implements OnInit {
 				this.type,
 			)
 			.subscribe(
-				(res: BenefitsList) => {
+				(res: List) => {
 					this.benefitsList = res;
 					this.setPagination(res.page, res.totalDocs, res.limit);
 				},
@@ -117,11 +126,18 @@ export class BenefitsComponent implements OnInit {
 	}
 
 	createNew(): void {
+		const translationFields = this.languages?.map((language: any) => {
+			return {
+				inputName: language.abbreviation,
+				inputValue: '',
+			};
+		});
 		this.dropdownValuesPopupService
 			.openCreatePopup(this.translate.instant('settings.dropdown_values.add'), [
 				{
-					inputName: 'name',
+					inputName: 'translations',
 					inputValue: '',
+					fields: translationFields,
 				},
 				{
 					inputName: 'icon',
@@ -130,7 +146,15 @@ export class BenefitsComponent implements OnInit {
 			])
 			.result.then(
 				(result: any) => {
-					this.benefitsService.createBenefit(result.name, result.icon, this.type, 0).subscribe(
+					result.name = result.translations?.EN || '';
+					const translations = {};
+					Object.keys(result.translations)?.forEach((key: string) => {
+						translations[key] = {
+							[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST]: result.translations[key],
+							[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER]: result.translations[key],
+						};
+					});
+					this.benefitsService.createBenefit(result.name, result.icon, this.type, 0, translations).subscribe(
 						() => {
 							this.toastService.show(
 								this.translate.instant('settings.dropdown_values.created_successfully'),
@@ -150,11 +174,18 @@ export class BenefitsComponent implements OnInit {
 			);
 	}
 	onEdit(item: any): void {
+		const translationFields = this.languages?.map((language: any) => {
+			return {
+				inputName: language.abbreviation,
+				inputValue: item.translations[language.abbreviation][this.type] || '',
+			};
+		});
 		this.dropdownValuesPopupService
 			.openCreatePopup(this.translate.instant('settings.dropdown_values.update'), [
 				{
-					inputName: 'name',
-					inputValue: item[this.type],
+					inputName: 'translations',
+					inputValue: '',
+					fields: translationFields,
 				},
 				{
 					inputName: 'icon',
@@ -163,8 +194,15 @@ export class BenefitsComponent implements OnInit {
 			])
 			.result.then(
 				(result: any) => {
+					result.name = result.translations?.EN || '';
+					const translations = {};
+					Object.keys(result.translations)?.forEach((key: string) => {
+						translations[key] = {
+							[this.type]: result.translations[key],
+						};
+					});
 					this.benefitsService
-						.updateBenefit(item._id, result.name, result.icon, this.type, item.order)
+						.updateBenefit(item._id, result.name, result.icon, this.type, item.order, translations)
 						.subscribe(
 							() => {
 								this.toastService.show(

@@ -2,12 +2,7 @@
 	<header class="page-head text-capitalize">
 		{{ 'settings.offer_settings.salary_scale_structures' | translate }}
 		<div class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center">
-			<hyr-search-bar
-				(formSubmitted)="searchSubmitted($event)"
-				[hideInputSearch]="true"
-				[form]="form"
-				filter="active"
-			></hyr-search-bar>
+			<hyr-search-bar (formSubmitted)="searchSubmitted($event)" [form]="form" filter="active"></hyr-search-bar>
 			<hyr-button
 				type="button"
 				class="mx-1"

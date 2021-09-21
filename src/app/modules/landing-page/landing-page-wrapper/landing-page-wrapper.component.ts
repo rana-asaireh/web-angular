@@ -1,11 +1,12 @@
 import { Observable, combineLatest } from 'rxjs';
-import { SectorsService } from '../../admin/dropdown-values/sectors/sectors.service';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { JobPosts } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobSeekerJobsService } from '../../job-seeker/jobs/job-seeker-jobs.service';
+import { apiPaths } from '@shared/api-paths';
+import { ListService } from '../../admin/dropdown-values/list/list.service';
 
 @Component({
 	selector: 'hyr-landing-page-wrapper',
@@ -35,7 +36,7 @@ export class LandingPageWrapperComponent implements OnInit, OnDestroy {
 		private router: Router,
 		private jobSeekerJobsService: JobSeekerJobsService,
 		public currentUserService: CurrentUserService,
-		private sectorService: SectorsService,
+		private listService: ListService,
 	) {}
 
 	ngOnInit(): void {
@@ -52,12 +53,14 @@ export class LandingPageWrapperComponent implements OnInit, OnDestroy {
 
 		if (this.coolinc) {
 			combineLatest([
-				this.sectorService.getSectorsList(
-					{ name: 'Hospitality-Corporation' },
+				this.listService.getList(
+					apiPaths.admin.dropdownValues.sectors,
+					{ name: 'Hospitality-Corporation', exact_match: true },
 					DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 				),
-				this.sectorService.getSectorsList(
-					{ name: 'Hospitality-Restaurants' },
+				this.listService.getList(
+					apiPaths.admin.dropdownValues.sectors,
+					{ name: 'Hospitality-Restaurants', exact_match: true },
 					DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 				),
 			]).subscribe(([headOffice, restaurantSector]) => {

@@ -8,8 +8,9 @@
 			[hideFilter]="true"
 			searchLabel="candidate_search.search_by"
 			[hasReset]="true"
-			(searchReset)="searchReset.emit()"
-			(formSubmitted)="searchSubmitted.emit($event)"
+			(searchReset)="reset()"
+			(formSubmitted)="submitSearch($event)"
+			[form]="searchBarForm"
 			[ngbTooltip]="'others.search_bar_hint' | translate"
 		></hyr-search-bar>
 		<div *ngIf="candidates" class="text-headings mt-2">
@@ -25,6 +26,7 @@
 				[hideSearchBar]="true"
 				[filters]="filters || null"
 				(filter)="filter($event)"
+				[loadDefaultValues]="true"
 			></hyr-talent-acquisition-filters>
 		</div>
 		<div class="col-12 col-lg-9">

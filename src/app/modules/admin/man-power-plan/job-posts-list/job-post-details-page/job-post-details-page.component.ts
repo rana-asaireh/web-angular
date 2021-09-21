@@ -6,9 +6,10 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { META_TAGS_NAMES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Location } from '@angular/common';
+import { MetaService } from '@shared/services/meta.service';
 
 @Component({
 	selector: 'hyr-job-post-details-page',
@@ -31,6 +32,7 @@ export class JobPostDetailsPageComponent implements OnInit {
 		private toastService: ToastService,
 		private currentUserService: CurrentUserService,
 		private location: Location,
+		private metaService: MetaService,
 	) {}
 
 	ngOnInit(): void {
@@ -50,6 +52,15 @@ export class JobPostDetailsPageComponent implements OnInit {
 			for (const unit of data.basic_details.org_structure_units) {
 				this.units.push({ unitName: unit.name, levelName: unit.level.name });
 			}
+
+			this.metaService.updateMeta([
+				{ name: META_TAGS_NAMES.TITLE, content: data.basic_details.title },
+				{
+					name: META_TAGS_NAMES.DESCRIPTION,
+					content: data.extra_details.job_description.replace(/<\/?[^>]+(>|$)/g, ''),
+				},
+				{ name: META_TAGS_NAMES.TYPE, content: 'article' },
+			]);
 		});
 	}
 

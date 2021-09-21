@@ -47,9 +47,9 @@ $theme-colors: map-merge(
 );
 
 // Font
-$font-family-sans-serif: 'Ubuntu', sans-serif /*rtl:prepend:"Noto Kufi Arabic",*/;
+$font-family-sans-serif: 'Ubuntu', 'FS-Albert-Arabic-Web', sans-serif /*rtl:prepend:"Noto Kufi Arabic",*/;
 
-$font-family-monospace: 'Ubuntu', monospace /*rtl:prepend:"Noto Kufi Arabic",*/;
+$font-family-monospace: 'Ubuntu', 'FS-Albert-Arabic-Web', monospace /*rtl:prepend:"Noto Kufi Arabic",*/;
 
 $font-family-base: $font-family-sans-serif;
 

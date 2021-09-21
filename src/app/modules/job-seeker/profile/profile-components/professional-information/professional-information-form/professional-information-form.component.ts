@@ -1,6 +1,6 @@
 import { TranslateService } from '@ngx-translate/core';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { FillFieldsService } from './../../services/fill-fields.service';
+import { FillFieldsService } from '../../services/fill-fields.service';
 import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -8,10 +8,6 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { DROPDOWN_VALUES_SECTION_TYPES, NOTICE_PERIODS } from '@shared/constants';
-import { EducationLevelsService } from 'src/app/modules/admin/dropdown-values/education-levels/education-levels.service';
-import { ExperienceLevelsService } from 'src/app/modules/admin/dropdown-values/experience-levels/experience-levels.service';
-import { FunctionalAreasService } from 'src/app/modules/admin/dropdown-values/functional-area/functional-areas.service';
-import { SectorsService } from 'src/app/modules/admin/dropdown-values/sectors/sectors.service';
 import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -137,16 +133,11 @@ export class ProfessionalInformationFormComponent implements OnInit {
 			required: true,
 		},
 	});
-	professionalExperiencesValue: any;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
-		private sectorsService: SectorsService,
-		private experienceLevelsService: ExperienceLevelsService,
-		private functionalAreasService: FunctionalAreasService,
-		private educationLevelsService: EducationLevelsService,
-		private dropDownListService: ListService,
+		private listService: ListService,
 		private ref: ChangeDetectorRef,
 		private fillFieldsService: FillFieldsService,
 		private websiteSettings: WebsiteSettingsService,
@@ -203,7 +194,7 @@ export class ProfessionalInformationFormComponent implements OnInit {
 	}
 
 	loadCurrency(): void {
-		this.websiteSettings.getWebsiteSettings().subscribe((result: WebsiteSettings) => {
+		this.websiteSettings.websiteSettingsObservable$.subscribe((result: WebsiteSettings) => {
 			const currency = result.default_currency;
 			this.expectedMonthlySalary.label = `${this.translateService.instant(
 				'job_seeker.expected_monthly_salary',
@@ -214,23 +205,31 @@ export class ProfessionalInformationFormComponent implements OnInit {
 		});
 	}
 	getSectorsList(searchQuery: any = ''): void {
-		this.sectorsService
-			.getSectorsList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.sectors,
+				{ name: searchQuery?.data?.term },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
 			.subscribe((data: any) => {
 				this.fillFieldsService.fillDropDownValues(this.sector, this.sectionFormData, data.docs);
 			});
 	}
 
 	getHighestEducationList(searchQuery: any = ''): void {
-		this.educationLevelsService
-			.getEducationLevelsList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.educationLevels,
+				{ name: searchQuery?.data?.term },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
 			.subscribe((data: any) => {
 				this.fillFieldsService.fillDropDownValues(this.highestEducation, this.sectionFormData, data.docs);
 			});
 	}
 
 	getJobTypes(searchQuery: any = ''): void {
-		this.dropDownListService
+		this.listService
 			.getList(
 				apiPaths.admin.dropdownValues.jobTypes,
 				{ name: searchQuery?.data?.term },
@@ -241,16 +240,24 @@ export class ProfessionalInformationFormComponent implements OnInit {
 			});
 	}
 	getExperienceLevelsList(searchQuery: any = ''): void {
-		this.experienceLevelsService
-			.getExperienceLevelsList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.experienceLevels,
+				{ name: searchQuery?.data?.term },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
 			.subscribe((data: any) => {
 				this.fillFieldsService.fillDropDownValues(this.experienceLevel, this.sectionFormData, data.docs);
 			});
 	}
 
 	getFunctionalAreasList(searchQuery: any = ''): void {
-		this.functionalAreasService
-			.getFunctionalAreasList({ name: searchQuery?.data?.term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.functionalAreas,
+				{ name: searchQuery?.data?.term },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
 			.subscribe((data: any) => {
 				this.fillFieldsService.fillDropDownValues(this.functionalArea, this.sectionFormData, data.docs);
 			});

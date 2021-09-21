@@ -62,7 +62,7 @@ export class JobPostsListComponent implements OnInit {
 			this.statusList = data;
 		});
 		this.loadOrganizationStructures();
-		this.websiteSettingsService.getWebsiteSettings().subscribe((data: any) => {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: any) => {
 			this.websiteSettings = data;
 		});
 
@@ -161,10 +161,16 @@ export class JobPostsListComponent implements OnInit {
 
 	changeTab(tabId: string): void {
 		this.activeTab = tabId;
+		const params = {};
+		Object.keys(this.activatedRoute.snapshot.queryParams).forEach((key: string) => {
+			params[key] = null;
+		});
 		this.router.navigate([], {
 			relativeTo: this.activatedRoute,
-			queryParams: { 'selected-tab': tabId },
+			queryParams: { ...params, 'selected-tab': tabId },
 			queryParamsHandling: 'merge',
+			skipLocationChange: false,
+			replaceUrl: true,
 		});
 	}
 }
