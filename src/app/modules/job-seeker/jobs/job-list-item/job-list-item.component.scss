@@ -1,4 +1,9 @@
-.company-avatar img {
+.company-avatar {
 	width: 100px;
 	height: auto;
+	img {
+		width: 100%;
+		height: 100px;
+		object-fit: contain;
+	}
 }

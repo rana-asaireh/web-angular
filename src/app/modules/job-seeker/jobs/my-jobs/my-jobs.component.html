@@ -4,7 +4,5 @@
 <div class="mx-1">
 	<hyr-my-job-item [jobItem]="jobItem" *ngFor="let jobItem of myJobsList"></hyr-my-job-item>
 </div>
-<div class="no-results-msg" *ngIf="!myJobsList.length">
-	<span class="material-icons fs-40"> plagiarism </span>
-	{{ 'others.no_results' | translate }}
-</div>
+
+<hyr-no-results-found [noResultsFound]="!myJobsList.length"></hyr-no-results-found>
