@@ -1,6 +1,6 @@
 <div class="border-bottom pb-2 mb-3">
 	<header class="row no-gutters align-items-center fs-14 mb-3 px-3 py-3 py-md-2 mt-2">
-		<div class="col-md-2 col-lg-2">
+		<div class="col-md-2">
 			<hyr-form-input
 				[input]="totalCriteriaWeight"
 				[form]="criteriaForms"
@@ -8,8 +8,8 @@
 				(textBoxUpdated)="totalCriteriaWeightUpdated()"
 			></hyr-form-input>
 		</div>
-		<div class="col-md-3 col-lg-4 text-center">
-			<h6 class="fs-14 font-weight-bold pt-2 criteria-title">{{ criteriaFormItem.name }}</h6>
+		<div class="col-md-7">
+			<h6 class="fs-14 font-weight-bold pt-2 criteria-title ml-md-3 py-3 py-md-0">{{ criteriaFormItem.name }}</h6>
 		</div>
 		<div class="col-md-3">
 			<hyr-form-input
@@ -25,8 +25,8 @@
 	<div class="criteria-form-body">
 		<div *ngFor="let criteria of criterias.controls; let index = index">
 			<div class="form-group">
-				<div class="row col-sm-12 d-flex align-bottom fs-13 gray-text-600 font-weight-bold">
-					<div class="col-md-5">
+				<div class="row d-flex align-bottom fs-13 gray-text-600 font-weight-bold">
+					<div class="col-lg-5">
 						<label class="col-12 px-0">
 							{{ 'settings.evaluation_form.criteria' | translate }} {{ index + 1 }}
 						</label>
@@ -36,7 +36,7 @@
 							[form]="criteria"
 						></hyr-form-input>
 					</div>
-					<div class="col-md-4">
+					<div class="col-lg-4 mt-2 mt-lg-0">
 						<label class="col-12 px-0 mt-2 mt-md-0">
 							{{ 'settings.evaluation_form.weight' | translate }}
 						</label>
@@ -47,7 +47,7 @@
 							(textBoxUpdated)="criteriaWeightUpdated($event)"
 						></hyr-form-input>
 					</div>
-					<div class="col-md-2" *ngIf="criterias.controls.length > 1">
+					<div class="col-lg-2 mt-2 mt-lg-0" *ngIf="criterias.controls.length > 1">
 						<hyr-button
 							classes="text-danger mt-4"
 							type="button"
