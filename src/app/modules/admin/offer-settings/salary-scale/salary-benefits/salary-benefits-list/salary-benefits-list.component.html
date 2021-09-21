@@ -61,7 +61,7 @@
 								*ngFor="let jobBenefit of benefit.benefits"
 							>
 								<div class="p-3 bg-body">
-									<label class="text-body pr-2">{{ jobBenefit.name }}</label>
+									<label class="text-body pr-2 m-0">{{ jobBenefit.name }}</label>
 									<span class="text-body px-3" *ngIf="jobBenefit.details.amount">
 										{{ jobBenefit.details.amount }} {{ defaultCurrency }}
 									</span>
