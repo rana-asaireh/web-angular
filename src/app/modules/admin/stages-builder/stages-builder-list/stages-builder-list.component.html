@@ -55,13 +55,15 @@
 					</div>
 				</div>
 			</div>
-			<div class="col-md-6 drag-tip d-flex flex-column justify-content-center align-items-center h-auto py-5">
-				<div class="w-100 d-flex justify-content-center align-items-center">
-					<span class="material-icons p-2 mb-3 bg-white cursor-move"> drag_indicator </span>
+			<div class="col-md-6 px-1">
+				<div class="drag-tip d-flex flex-column align-items-center justify-content-center h-100 mt-1 ml-1">
+					<div class="w-100 d-flex justify-content-center align-items-center py-5">
+						<span class="material-icons p-2 mb-3 bg-white cursor-move"> drag_indicator </span>
+					</div>
+					<span class="text-headings">
+						{{ 'settings.stages_builder.drag_tip' | translate }}
+					</span>
 				</div>
-				<span class="text-headings">
-					{{ 'settings.stages_builder.drag_tip' | translate }}
-				</span>
 			</div>
 		</div>
 		<hyr-pagination
