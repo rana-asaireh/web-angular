@@ -9,7 +9,9 @@
 			></hyr-form-input>
 		</div>
 		<div class="col-md-7">
-			<h6 class="fs-14 font-weight-bold pt-2 criteria-title ml-md-3 py-3 py-md-0">{{ criteriaFormItem.name }}</h6>
+			<h6 class="fs-14 font-weight-bold pt-2 criteria-title ml-md-3 py-3 py-md-0 m-0">
+				{{ criteriaFormItem.name }}
+			</h6>
 		</div>
 		<div class="col-md-3">
 			<hyr-form-input
@@ -49,7 +51,7 @@
 					</div>
 					<div class="col-lg-2 mt-2 mt-lg-0" *ngIf="criterias.controls.length > 1">
 						<hyr-button
-							classes="text-danger mt-4"
+							classes="text-danger mt-4 border"
 							type="button"
 							icon="delete"
 							(clicked)="removeCriteria(index)"
