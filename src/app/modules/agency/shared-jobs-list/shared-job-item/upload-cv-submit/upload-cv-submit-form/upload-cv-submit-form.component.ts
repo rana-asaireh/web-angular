@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
@@ -214,6 +214,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 		private countriesAndCitiesService: CountriesAndCitiesService,
 		private listService: ListService,
 		public modalService: NgbModal,
+		private ref: ChangeDetectorRef,
 	) {}
 
 	ngOnInit(): void {
@@ -228,11 +229,9 @@ export class UploadCvSubmitFormComponent implements OnInit {
 
 	setDefaultValues(websiteSettings: WebsiteSettings): void {
 		if (websiteSettings.default_values) {
-			Promise.resolve().then(() => {
-				this.form.patchValue({
-					nationality: websiteSettings.default_values?.jobseeker_nationality?._id,
-					current_country_of_residence: websiteSettings.default_values?.jobseeker_country_of_residence?._id,
-				});
+			this.form.patchValue({
+				nationality: websiteSettings.default_values?.jobseeker_nationality?._id,
+				current_country_of_residence: websiteSettings.default_values?.jobseeker_country_of_residence?._id,
 			});
 			if (websiteSettings.default_values.jobseeker_country_of_residence) {
 				this.selectedCountry = websiteSettings.default_values.jobseeker_country_of_residence._id;
@@ -282,6 +281,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			// profile_picture is not required, if uploaded make sure the upload is completed before submission
 			this.filesUploaded.profilePictureUploaded = !this.filesUploaded.profilePictureUploaded;
 		});
+		this.ref.detectChanges();
 		if (this.formValue) {
 			this.form.patchValue(this.formValue);
 		}
