@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
@@ -11,7 +11,7 @@ import { ThemeService } from '../../../theme.service';
 	templateUrl: './evaluation-form-layout-preview.component.html',
 	styleUrls: ['./evaluation-form-layout-preview.component.scss'],
 })
-export class EvaluationFormLayoutPreviewComponent implements OnInit {
+export class EvaluationFormLayoutPreviewComponent implements OnInit, AfterViewInit {
 	@Input() categories: any;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isPreview = true;
@@ -19,14 +19,29 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	@Input() disableForm = false;
 	@Input() totalScore = 0;
 	@Input() content = '';
+	@ViewChild('wrapper') wrapper!: ElementRef;
+
 	logoFullPath: any;
 	contentWithoutEvaluationForm: any[] = [];
+	// TODO: styles will be retrieved from BE
+	externalStyles = `
+		.layout-container { color: red; } 
+		.layout-container h5 ,h6 { color: green; } 
+		.layout-container .layout-content { display: inline-block; width: 75% }
+		.layout-container .layout-logo { display: inline-block; }
+	`;
 
 	constructor(
 		private themeService: ThemeService,
 		private websiteSettingsService: WebsiteSettingsService,
 		public modal: NgbActiveModal,
 	) {}
+
+	ngAfterViewInit(): void {
+		const style = document.createElement('style');
+		style.append(this.externalStyles);
+		this.wrapper.nativeElement.append(style);
+	}
 
 	ngOnInit(): void {
 		this.loadData();

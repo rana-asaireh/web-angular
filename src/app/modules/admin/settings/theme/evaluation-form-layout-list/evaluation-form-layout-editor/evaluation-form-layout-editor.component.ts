@@ -14,6 +14,7 @@ import { EvaluationFormLayout } from '@shared/models/evaluation-form-layout.mode
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
+import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 
 @Component({
 	selector: 'hyr-evaluation-form-layout-editor',
@@ -39,6 +40,13 @@ export class EvaluationFormLayoutEditorComponent implements OnInit {
 			hideTopLabel: true,
 			isSwitch: true,
 			additionalClasses: 'd-flex justify-content-end',
+		},
+	});
+	stylesTextArea = new TextArea({
+		key: 'styles',
+		label: 'settings.theme.styles',
+		config: {
+			rows: 7,
 		},
 	});
 	layoutId = '';
@@ -69,6 +77,10 @@ export class EvaluationFormLayoutEditorComponent implements OnInit {
 		this.formGroup.addControl(
 			this.activeCheckbox.key,
 			this.inputsGenerator.generateFormControl(this.activeCheckbox),
+		);
+		this.formGroup.addControl(
+			this.stylesTextArea.key,
+			this.inputsGenerator.generateFormControl(this.stylesTextArea),
 		);
 	}
 

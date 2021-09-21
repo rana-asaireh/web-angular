@@ -1,19 +1,20 @@
-<div class="p-4 overflow-auto">
+<div class="p-4 overflow-auto layout-container" #wrapper>
 	<div class="d-flex justify-content-end">
 		<hyr-button type="button" classes="fs-18" icon="close" (clicked)="modal.dismiss()"></hyr-button>
 	</div>
 	<div *ngIf="categories">
 		<ng-container *ngFor="let item of contentWithoutEvaluationForm; let last = last">
-			<span [outerHTML]="item | safeHtml"></span>
-			<hyr-standard-evaluation-form
-				*ngIf="!last"
-				[categories]="categories"
-				[form]="form"
-				[isPreview]="isPreview"
-				[formValue]="formValue"
-				[disableForm]="disableForm"
-				[totalScore]="totalScore"
-			></hyr-standard-evaluation-form>
+			<span [innerHTML]="item | safeHtml" [ngClass]="{ 'layout-logo': item.includes('img src=') }"></span>
+			<div class="layout-content" *ngIf="!last">
+				<hyr-standard-evaluation-form
+					[categories]="categories"
+					[form]="form"
+					[isPreview]="isPreview"
+					[formValue]="formValue"
+					[disableForm]="disableForm"
+					[totalScore]="totalScore"
+				></hyr-standard-evaluation-form>
+			</div>
 		</ng-container>
 		<!-- show the evaluation form in case there is no active layout -->
 		<hyr-standard-evaluation-form
