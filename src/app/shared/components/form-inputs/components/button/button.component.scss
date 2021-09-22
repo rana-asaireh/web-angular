@@ -33,3 +33,9 @@ button {
 .label {
 	font-weight: inherit;
 }
+
+.btn-primary.disabled,
+.btn-primary:disabled {
+	background-color: var(--primary) !important;
+	border-color: var(--primary) !important;
+}

@@ -64,7 +64,7 @@
 				</div>
 			</div>
 			<div class="px-md-3 fs-12 text-center" *ngIf="showScore">
-				<hyr-circle-progress-bar [value]="score || 0" color="#816fd5"></hyr-circle-progress-bar>
+				<hyr-circle-progress-bar [value]="score || 0"></hyr-circle-progress-bar>
 				<span class="text-black font-weight-bold">{{ 'talent_acquisition.matching_score' | translate }}</span>
 			</div>
 			<div class="py-4 pl-4" *ngIf="!hideStatus && profile.last_login_date">

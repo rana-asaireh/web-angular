@@ -1,4 +1,4 @@
-<div class="bg-white left-side-filter border">
+<div class="bg-white left-side-filter border sticky-top">
 	<form (ngSubmit)="emitFormData()" [formGroup]="formGroup" (reset)="emitFormData()">
 		<div *ngIf="!hideSearchBar" class="align-items-center p-3 page-head border-bottom-0">
 			<hyr-search-bar
@@ -11,7 +11,6 @@
 				class="w-100"
 			></hyr-search-bar>
 		</div>
-
 		<ngb-accordion #a="ngbAccordion" [activeIds]="expandedSections" [destroyOnHide]="false">
 			<ngb-panel id="panel-{{ i + 1 }}" *ngFor="let section of sections; index as i" [ngSwitch]="section.type">
 				<ng-template ngbPanelHeader let-opened="opened">

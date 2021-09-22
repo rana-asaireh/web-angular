@@ -5,9 +5,9 @@
 </div>
 <div class="modal-body text-center">
 	<video class="w-100" [src]="video" controls *ngIf="video"></video>
-	<div *ngIf="!video" class="d-flex flex-column justify-content-center align-items-center">
-		<span class="material-icons fs-65"> video_camera_back </span>
-		<span class="fs-20">{{ 'job_seeker.no_profile_video_uploaded' | translate }}</span>
+	<div *ngIf="!video" class="d-flex flex-column justify-content-center align-items-center border p-5 rounded">
+		<span class="material-icons fs-65 text-primary opacity-3">video_camera_back </span>
+		<span class="fs-16 text-body">{{ 'job_seeker.no_profile_video_uploaded' | translate }}</span>
 	</div>
 </div>
 <div class="modal-footer d-flex justify-content-center">

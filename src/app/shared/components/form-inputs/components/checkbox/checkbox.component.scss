@@ -110,6 +110,15 @@
 	}
 }
 
+:host-context([dir='rtl']) {
+	.container-checkbox {
+		.checkmark {
+			left: auto;
+			right: 2px;
+		}
+	}
+}
+
 .form-check {
 	padding-left: 0;
 }

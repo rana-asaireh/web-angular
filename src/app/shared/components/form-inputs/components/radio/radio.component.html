@@ -9,7 +9,11 @@
 		>
 	</label>
 	<div class="d-flex" [ngClass]="input.config?.radioListClasses">
-		<div *ngFor="let radio of input?.config?.values; index as i" [ngClass]="radio.classes">
+		<div
+			*ngFor="let radio of input?.config?.values; index as i"
+			[ngClass]="radio.classes"
+			class="custom-control custom-radio mx-2"
+		>
 			<input
 				type="radio"
 				[id]="input.key + i"
@@ -18,12 +22,13 @@
 				aria-label="radio"
 				(change)="inputChanged(radio.value)"
 				[attr.disabled]="input?.config?.isReadOnly ? false : null"
+				class="custom-control-input"
 			/>
 			<label
-				class="form-check-label px-2 mb-2"
 				[ngClass]="input?.config?.isReadOnly ? '' : 'clickable'"
 				[for]="input.key + i"
 				*ngIf="radio.label || radio.imageSrc"
+				class="custom-control-label"
 			>
 				<span>{{ input.label + radio.label | translate }}</span>
 				<img *ngIf="radio.imageSrc" [src]="radio.imageSrc" [ngClass]="radio.imageClasses" />
@@ -32,6 +37,7 @@
 		</div>
 	</div>
 </div>
+
 <!-- ngb radio -->
 <div [formGroup]="form" *ngIf="input.config?.isNgbRadio">
 	<div

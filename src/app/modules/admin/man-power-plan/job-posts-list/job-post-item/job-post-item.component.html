@@ -1,4 +1,4 @@
-<div class="bg-white light-shadow primary-radius m-md-2">
+<div class="bg-white light-shadow primary-radius my-md-2">
 	<div class="page-head border-bottom p-2 justify-content-end" *ngIf="type === 'budgeted_vacancies'">
 		<div class="d-flex" *ngIf="type === 'budgeted_vacancies'">
 			<hyr-button
@@ -29,16 +29,16 @@
 		<hr />
 
 		<div class="row mx-n2">
-			<div class="col-md-4 border-right px-2">
+			<div class="col-xl-4 border-right px-2">
 				<hyr-job-post-details
 					[jobPost]="jobPost"
 					[userOrgStructures]="userOrgStructures"
 				></hyr-job-post-details>
 			</div>
-			<div class="col-md-4 border-right px-2" *ngIf="showApproversComponent">
+			<div class="col-xl-4 border-right px-2" *ngIf="showApproversComponent">
 				<hyr-job-post-approvers [approvers]="jobPost.basic_details.approvers"></hyr-job-post-approvers>
 			</div>
-			<div class="col-md-4 px-2">
+			<div class="col-xl-4 px-2 mt-2 mt-xl-0 pt-2 pt-xl-0">
 				<hyr-job-post-status [jobPost]="jobPost"></hyr-job-post-status>
 			</div>
 		</div>
