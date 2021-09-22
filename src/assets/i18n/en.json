@@ -246,7 +246,9 @@
 			"evaluation_form_layout_restored_successfully": "Evaluation form layout restored successfully",
 			"evaluation_form_layout_updated_successfully": "Evaluation form layout updated successfully",
 			"please_fill_in_the_layout_editor": "Please fill in the layout editor",
-			"styles": "Styles"
+			"general_styles": "General Styles",
+			"logo_styles": "Logo Styles",
+			"content_styles": "Content Styles"
 		},
 		"website_social_media": {
 			"sharing_image": "Social Media Default Sharing Image",

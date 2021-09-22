@@ -42,11 +42,25 @@ export class EvaluationFormLayoutEditorComponent implements OnInit {
 			additionalClasses: 'd-flex justify-content-end',
 		},
 	});
-	stylesTextArea = new TextArea({
+	generalStyles = new TextArea({
 		key: 'styles',
-		label: 'settings.theme.styles',
+		label: 'settings.theme.general_styles',
 		config: {
-			rows: 7,
+			rows: 2,
+		},
+	});
+	logoStyles = new TextArea({
+		key: 'styles',
+		label: 'settings.theme.logo_styles',
+		config: {
+			rows: 2,
+		},
+	});
+	contentStyles = new TextArea({
+		key: 'styles',
+		label: 'settings.theme.content_styles',
+		config: {
+			rows: 2,
 		},
 	});
 	layoutId = '';
@@ -78,10 +92,9 @@ export class EvaluationFormLayoutEditorComponent implements OnInit {
 			this.activeCheckbox.key,
 			this.inputsGenerator.generateFormControl(this.activeCheckbox),
 		);
-		this.formGroup.addControl(
-			this.stylesTextArea.key,
-			this.inputsGenerator.generateFormControl(this.stylesTextArea),
-		);
+		this.formGroup.addControl(this.generalStyles.key, this.inputsGenerator.generateFormControl(this.generalStyles));
+		this.formGroup.addControl(this.logoStyles.key, this.inputsGenerator.generateFormControl(this.logoStyles));
+		this.formGroup.addControl(this.contentStyles.key, this.inputsGenerator.generateFormControl(this.contentStyles));
 	}
 
 	getLayout(id: string): void {

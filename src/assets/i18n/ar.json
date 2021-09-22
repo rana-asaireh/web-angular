@@ -226,7 +226,9 @@
 			"evaluation_form_layout_restored_successfully": "تم استرجاع تخطيط نموذج التقييم بنجاح",
 			"evaluation_form_layout_updated_successfully": "تم تحديث تخطيط نموذج التقييم بنجاح",
 			"please_fill_in_the_layout_editor": "يرجى ملء محرر التخطيط",
-			"styles": "الأنماط"
+			"general_styles": "أنماط عامة",
+			"logo_styles": "أنماط الشعار",
+			"content_styles": "أنماط المحتوى"
 		},
 		"website_social_media": {
 			"sharing_image": "صورة مشاركة الروابط الافتراضية",
