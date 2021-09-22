@@ -13,7 +13,7 @@ import { WebsiteSocialMediaFormComponent } from './theme/website-social-media-fo
 import { EvaluationFormLayoutListComponent } from './theme/evaluation-form-layout-list/evaluation-form-layout-list.component';
 import { EvaluationFormLayoutEditorComponent } from './theme/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-editor.component';
 import { EvaluationFormLayoutPreviewComponent } from './theme/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
-import { EvaluationFormModule } from '../evaluation-form/evaluation-form.module';
+import { ContentViewerComponent, EmbeddedComponents } from './dynamic-content-viewer';
 
 @NgModule({
 	declarations: [
@@ -25,15 +25,9 @@ import { EvaluationFormModule } from '../evaluation-form/evaluation-form.module'
 		EvaluationFormLayoutListComponent,
 		EvaluationFormLayoutEditorComponent,
 		EvaluationFormLayoutPreviewComponent,
+		ContentViewerComponent,
 	],
-	imports: [
-		CommonModule,
-		SharedModule,
-		ReactiveFormsModule,
-		RouterModule,
-		AdminSettingsRoutingModule,
-		NgbNavModule,
-		EvaluationFormModule,
-	],
+	imports: [CommonModule, SharedModule, ReactiveFormsModule, RouterModule, AdminSettingsRoutingModule, NgbNavModule],
+	providers: [EmbeddedComponents],
 })
 export class SettingsModule {}

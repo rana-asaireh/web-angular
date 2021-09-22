@@ -33,6 +33,7 @@ import { CopyJobPostModalComponent } from './job-posts-list/job-actions/copy-job
 import { JobPostImportComponent } from './job-posts-list/job-post-import/job-post-import.component';
 import { JobPostImportModalComponent } from './job-posts-list/job-post-import/job-post-import-modal/job-post-import-modal.component';
 import { JobStageListComponent } from './job-posts-list/job-submit/job-stage-list/job-stage-list.component';
+import { EmbeddedComponents } from '../settings/dynamic-content-viewer';
 
 @NgModule({
 	declarations: [
@@ -73,5 +74,6 @@ import { JobStageListComponent } from './job-posts-list/job-submit/job-stage-lis
 		ReactiveFormsModule,
 		TalentAcquisitionModule,
 	],
+	providers: [EmbeddedComponents],
 })
 export class ManPowerPlanModule {}

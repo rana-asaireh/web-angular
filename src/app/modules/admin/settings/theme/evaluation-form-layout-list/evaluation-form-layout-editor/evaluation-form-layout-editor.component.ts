@@ -14,7 +14,6 @@ import { EvaluationFormLayout } from '@shared/models/evaluation-form-layout.mode
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants';
-import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 
 @Component({
 	selector: 'hyr-evaluation-form-layout-editor',
@@ -40,27 +39,6 @@ export class EvaluationFormLayoutEditorComponent implements OnInit {
 			hideTopLabel: true,
 			isSwitch: true,
 			additionalClasses: 'd-flex justify-content-end',
-		},
-	});
-	generalStyles = new TextArea({
-		key: 'styles',
-		label: 'settings.theme.general_styles',
-		config: {
-			rows: 2,
-		},
-	});
-	logoStyles = new TextArea({
-		key: 'styles',
-		label: 'settings.theme.logo_styles',
-		config: {
-			rows: 2,
-		},
-	});
-	contentStyles = new TextArea({
-		key: 'styles',
-		label: 'settings.theme.content_styles',
-		config: {
-			rows: 2,
 		},
 	});
 	layoutId = '';
@@ -92,9 +70,6 @@ export class EvaluationFormLayoutEditorComponent implements OnInit {
 			this.activeCheckbox.key,
 			this.inputsGenerator.generateFormControl(this.activeCheckbox),
 		);
-		this.formGroup.addControl(this.generalStyles.key, this.inputsGenerator.generateFormControl(this.generalStyles));
-		this.formGroup.addControl(this.logoStyles.key, this.inputsGenerator.generateFormControl(this.logoStyles));
-		this.formGroup.addControl(this.contentStyles.key, this.inputsGenerator.generateFormControl(this.contentStyles));
 	}
 
 	getLayout(id: string): void {

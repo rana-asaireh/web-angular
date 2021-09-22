@@ -14,7 +14,7 @@ import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 	styleUrls: ['./standard-evaluation-form.component.scss'],
 })
 export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
-	@Input() categories: any;
+	@Input() categories: any = [];
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isPreview = true;
 	@Input() formValue: any;
