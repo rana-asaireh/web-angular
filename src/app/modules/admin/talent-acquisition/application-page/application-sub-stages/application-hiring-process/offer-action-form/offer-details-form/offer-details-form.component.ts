@@ -21,6 +21,7 @@ import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { DEBOUNCE_TIME } from '@shared/constants';
 
 @Component({
 	selector: 'hyr-offer-details-form',
@@ -154,7 +155,7 @@ export class OfferDetailsFormComponent implements OnInit {
 
 	salaryToBeOfferUpdated(filterText: any): void {
 		if (this.salaryChanged.observers.length === 0) {
-			this.salaryChanged.pipe(debounceTime(1000), distinctUntilChanged()).subscribe(filterQuery => {
+			this.salaryChanged.pipe(debounceTime(DEBOUNCE_TIME), distinctUntilChanged()).subscribe(filterQuery => {
 				this.calculateBenefits(filterQuery);
 			});
 		}

@@ -496,3 +496,5 @@ export const VISA_STATUSES_KEYS = {
 	RESIDENT_VISA_NON_TRANSFERABLE: 'residant_visa_non_transferable',
 	CITIZEN: 'citizen',
 };
+
+export const DEBOUNCE_TIME = 1000;

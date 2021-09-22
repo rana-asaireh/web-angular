@@ -42,6 +42,7 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 		},
 	});
 	expandedSections: string[] = [];
+	expandSectionsAboveWindowSize = 1025;
 
 	constructor(private inputsGenerator: InputsGeneratorService, private ref: ChangeDetectorRef) {}
 
@@ -61,7 +62,7 @@ export class LeftSideFilterComponent implements OnInit, OnChanges {
 		}
 		// expand all
 		this.expandedSections = [];
-		if (changes.sections) {
+		if (changes.sections && window.innerWidth >= this.expandSectionsAboveWindowSize) {
 			(changes.sections.currentValue || []).forEach((_: any, index: number) => {
 				this.expandedSections.push('panel-' + (index + 1));
 			});

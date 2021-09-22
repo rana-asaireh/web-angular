@@ -2,7 +2,9 @@ import { Component, Input, OnInit } from '@angular/core';
 import { Applicant } from '@shared/models/applicant';
 import { DomSanitizer } from '@angular/platform-browser';
 import { FilesService } from '@shared/services/files.service';
-import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants';
+import { DEFAULT_USER_LOGO_CLASS, LANGUAGE } from '@shared/constants';
+import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-agency-applicant-info',
@@ -14,10 +16,22 @@ export class AgencyApplicantInfoComponent implements OnInit {
 	profileImage: any;
 	DEFAULT_USER_LOGO_CLASS = DEFAULT_USER_LOGO_CLASS;
 
-	constructor(private sanitizer: DomSanitizer, private filesService: FilesService) {}
+	constructor(
+		private sanitizer: DomSanitizer,
+		private filesService: FilesService,
+		private currentUserService: CurrentUserService,
+	) {}
 
 	ngOnInit(): void {
 		this.getProfileImage();
+		if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
+			this.translateCardFields();
+		}
+	}
+
+	translateCardFields(): void {
+		translateDropDownField(this.applicant.jobseeker.current_country_of_residence);
+		translateDropDownField(this.applicant.jobseeker.current_city_of_residence);
 	}
 
 	getProfileImage(): void {

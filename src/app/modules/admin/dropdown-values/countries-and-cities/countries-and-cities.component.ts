@@ -282,11 +282,9 @@ export class CountriesAndCitiesComponent implements OnInit {
 				(result: any) => {
 					this.loading = true;
 					result.name = result.translations?.EN || '';
-					const translations = {};
+					const translations = { ...item.translations };
 					Object.keys(result.translations)?.forEach((key: string) => {
-						translations[key] = {
-							[this.type]: result.translations[key],
-						};
+						translations[key][this.type] = result.translations[key];
 					});
 
 					this.countriesAndCitiesService
@@ -443,11 +441,9 @@ export class CountriesAndCitiesComponent implements OnInit {
 			.result.then(
 				(result: any) => {
 					result.name = result.translations?.EN || '';
-					const translations = {};
+					const translations = { ...item.translations };
 					Object.keys(result.translations)?.forEach((key: string) => {
-						translations[key] = {
-							[this.type]: result.translations[key],
-						};
+						translations[key][this.type] = result.translations[key];
 					});
 					this.loading = true;
 					let observable;

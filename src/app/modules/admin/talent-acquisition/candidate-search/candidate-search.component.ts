@@ -1,6 +1,6 @@
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { Component, OnInit } from '@angular/core';
-import { getPaginationInitials, LANGUAGE } from '@shared/constants';
+import { DEBOUNCE_TIME, getPaginationInitials, LANGUAGE } from '@shared/constants';
 import { JobSeekers } from '@shared/models/applicant';
 import { Filters } from '@shared/models/filterAccordionSection.model';
 import { Pagination } from '@shared/models/pagination.model';
@@ -36,7 +36,7 @@ export class CandidateSearchComponent implements OnInit {
 	ngOnInit(): void {
 		this.loadCandidateSubject
 			.pipe(
-				debounceTime(1000),
+				debounceTime(DEBOUNCE_TIME),
 				switchMap(() => this.loadCandidates()),
 			)
 			.subscribe(() => {});
