@@ -27,7 +27,9 @@
 			<ng-option [value]="''" [disabled]="true">{{ 'others.shared.select.placeholder' | translate }}</ng-option>
 			<ng-option *ngFor="let option of input.options" [value]="option.key" [disabled]="option.disabled">
 				<span class="text-wrap" *ngIf="!option.html">{{
-					input.config?.translationsPrefix + '.' + option.value | translate: { Default: option.value }
+					input.config?.translationsPrefix
+						? (input.config?.translationsPrefix + '.' + option.value | translate: { Default: option.value })
+						: (option.value | translate)
 				}}</span>
 				<div *ngIf="option.html" [innerHTML]="option.value"></div>
 			</ng-option>

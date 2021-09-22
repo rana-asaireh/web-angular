@@ -104,7 +104,12 @@
 		"dont_have_account": "ليس لديك حساب؟",
 		"sign_up": "اشتراك",
 		"confirmation_success": "تم تأكيد حسابك بنجاح",
-		"login": "تسجيل الدخول"
+		"login": "تسجيل الدخول",
+		"recaptcha_branding": "هذا الموقع محمي بواسطة reCAPTCHA و",
+		"privacy_policy": "سياسة جوجل الخاصة",
+		"and": "و",
+		"terms_of_service": "شروط الخدمة",
+		"apply": "تطبق"
 	},
 	"settings": {
 		"questions_builder": {
@@ -145,7 +150,6 @@
 		"dropdown_values": {
 			"job_seeker": "الباحث عن عمل",
 			"job_post": "الوظيفة",
-			"locations": "الأماكن",
 			"universities": "الجامعات",
 			"languages": "اللغات",
 			"countries_cities": "الدول والمدن",
@@ -191,7 +195,19 @@
 			"universities_cities_linked_with_country_deleted": "سيتم حذف الجامعات والمدن المرتبطة بهذا البلد تلقائيًا",
 			"cities_linked_with_country_deleted": "سيتم حذف المدن المرتبطة بهذا البلد تلقائيًا",
 			"hiring_sources": "مصادر التوظيف",
-			"hiring_types": "انواع التوظيف"
+			"hiring_types": "انواع التوظيف",
+			"locations": "المواقع",
+			"locations.add_new_location": "أضف موقع جديد",
+			"locations.edit_location": "تعديل الموقع",
+			"locations.name": "الاسم",
+			"locations.address": "العنوان",
+			"locations.created_successfully": "تمت إضافة الموقع بنجاح",
+			"locations.updated_successfully": "تم تعديل الموقع بنجاح",
+			"locations.deleted_successfully": "تم حذف الموقع بنجاح",
+			"locations.restored_successfully": "تم استرجاع الموقع بنجاح",
+			"locations.delete_confirmation": "هل أنت متأكد أنك تريد حذف هذا الموقع؟",
+			"locations.restore_confirmation": "هل أنت متأكد أنك تريد استرجاع هذا الموقع؟",
+			"locations.show_on_map": "أظهر على الخريطة"
 		},
 		"upload_not_done": "تحميل الملف لم ينته بعد",
 		"roles.list.header_text": "قائمة الأدوار",
@@ -438,7 +454,11 @@
 			"evaluation_form_layouts_list": "تخطيطات نماذج التقييم - قائمة",
 			"evaluation_form_layouts_create": "تخطيطات نماذج التقييم - إنشاء",
 			"evaluation_form_layouts_update": "تخطيطات نماذج التقييم - تحديث",
-			"evaluation_form_layouts_delete": "تخطيطات نماذج التقييم - حذف"
+			"evaluation_form_layouts_delete": "تخطيطات نماذج التقييم - حذف",
+			"agencies_search": "وكالات - بحث",
+			"agencies_bulk_cv_upload": "وكالات - تحميل سير ذاتية مجمعة",
+			"agencies_apply_to_job": "وكالات - تقديم لوظيفة",
+			"agencies_download_cv_template": "وكالات - تنزيل قالب السيرة الذاتية"
 		},
 		"evaluation_form": {
 			"evaluation_forms": "نماذج التقييم",
@@ -630,6 +650,7 @@
 			"salary_benefits": "مزايا الراتب",
 			"show_yearly_benefits": "عرض الفوائد السنوية",
 			"no_units_found": "لا توجد وحدات",
+			"immediately": "فوراً",
 			"in_range_offer_requisition": "طلب عرض في النطاق",
 			"above_range_offer_requisition": "طلب العرض فوق النطاق"
 		},
@@ -1022,9 +1043,10 @@
 		"you_have_no_scheduled_interviews_yet": "ليس لديك مقابلات مجدولة حتى الآن",
 		"skills_length_invalid": "يجب عليك اختيار 3 إلى 5 مهارات",
 		"empty_section": "غير متاح",
-		"suggested_jobs": "الوظائف المقترحةs",
-		"driving_license.false": "لا",
 		"job": "المسمى الوظيفي",
+		"suggested_jobs": "الوظائف المقترحة",
+		"job_title": "المسمى الوظيفي",
+		"driving_license.false": "لا",
 		"driving_license.true": "نعم"
 	},
 	"others": {
@@ -1116,7 +1138,10 @@
 		"please_confirm_your_account": "يرجى تأكيد حسابك من البريد الإلكتروني المرسل بالفعل",
 		"email_unique_validation": "يجب أن يكون البريد الإلكتروني فريدًا",
 		"minimum_value_should_be": "يجب أن تكون القيمة الدنيا",
-		"maximum_value_should_be": "يجب أن تكون القيمة القصوى "
+		"maximum_value_should_be": "يجب أن تكون القيمة القصوى ",
+		"password_strength_validation": "يجب أن تحتوي كلمة مرورك على الأقل على حرف صغير واحد وحرف كبير واحد ورقم واحد وحرف خاص واحد",
+		"email already exists": "البريد الالكتروني موجود بالفعل",
+		"User not found": "لم يتم العثور على المستخدم"
 	},
 	"jobs": {},
 	"candidates": {},
@@ -1316,7 +1341,8 @@
 		"publish_job_post_confirmation_body": "هل أنت متأكد أنك تريد نشر هذا المنصب الوظيفي؟",
 		"is_visible_on_job_seeker_side": "ظاهر للباحث عن عمل",
 		"application_stages": "مراحل التقديم للوظيفة",
-		"select_the_stages_you_want_to_use": "حدد المراحل التي تريد استخدامها:"
+		"select_the_stages_you_want_to_use": "حدد المراحل التي تريد استخدامها:",
+		"units": "الوحدات"
 	},
 	"talent_acquisition": {
 		"location": "موقع",
@@ -1675,7 +1701,9 @@
 		"matching_score": "نتيجة المطابقة",
 		"applied": "مطبق",
 		"rank": "التقييم",
-		"rank_application": "تقييم الطلب"
+		"rank_application": "تقييم الطلب",
+		"save_item": "Save Item",
+		"questionnaire": "استبيان"
 	},
 	"candidate_search": {
 		"all_candidates": "كل المرشحين",

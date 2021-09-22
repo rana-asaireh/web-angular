@@ -54,7 +54,6 @@ import { AgePipe } from './pipes/age.pipe';
 import { PeriodPipe } from './pipes/period.pipe';
 import { LeftSideFilterComponent } from './components/left-side-filter/left-side-filter.component';
 import { JobPostAccordionContentComponent } from './components/left-side-filter/job-post-accordion-content/job-post-accordion-content.component';
-import { IntlTelInputNgModule } from 'intl-tel-input-ng';
 import { RatingComponent } from './components/rating/rating.component';
 import { SliderRangeComponent } from './components/slider-range/slider-range.component';
 import { ReverseArrayPipe } from './pipes/reverse-array.pipe';
@@ -146,7 +145,6 @@ const components = [
 		RouterModule,
 		DndModule,
 		CKEditorModule,
-		IntlTelInputNgModule.forRoot(),
 	],
 	providers: [NgbActiveModal, NgbAlert, FullNamePipe, ReverseArrayPipe],
 	exports: [...components, TranslateModule, SafeHtmlPipe],

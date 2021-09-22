@@ -46,7 +46,7 @@
 							class="d-flex w-100"
 							[label]="item.name"
 							[id]="item._id"
-							[canDelete]="!item.fixed"
+							[canDelete]="canDelete && !item.fixed"
 							[canReorder]="!item.fixed && !item.deleted"
 							[canEdit]="item && canUpdate && !item.deleted"
 							(delete)="onDelete(item)"

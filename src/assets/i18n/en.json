@@ -506,7 +506,11 @@
 			"evaluation_form_layouts_list": "Evaluation Form Layouts - List",
 			"evaluation_form_layouts_create": "Evaluation Form Layouts - Create",
 			"evaluation_form_layouts_update": "Evaluation Form Layouts - Update",
-			"evaluation_form_layouts_delete": "Evaluation Form Layouts - Delete"
+			"evaluation_form_layouts_delete": "Evaluation Form Layouts - Delete",
+			"agencies_search": "Agencies - Search",
+			"agencies_bulk_cv_upload": "Agencies - Bulk CV Upload",
+			"agencies_apply_to_job": "Agencies - Apply To Job",
+			"agencies_download_cv_template": "Agencies - Download CV Template"
 		},
 		"evaluation_form": {
 			"select_category": "Select Category",
@@ -701,7 +705,8 @@
 			"internal_benchmarking": "Internal Benchmarking",
 			"salary_Range": "Salary Range",
 			"in_range_offer_requisition": "In Range Offer Requisition",
-			"above_range_offer_requisition": "Above Range Offer Requisition"
+			"above_range_offer_requisition": "Above Range Offer Requisition",
+			"immediately": "Present"
 		},
 		"email_templates": {
 			"email_templates": "Email Templates",
@@ -1099,12 +1104,13 @@
 		"view_all_jobs": "View All Jobs",
 		"redirect_to_all_jobs_message": "You'll be redirected to the all jobs page, if you leave before saving, your changes will be lost.",
 		"cv_is_required": "CV is required",
-		"driving_license.false": "No",
 		"view_job_details_button": "Job Details",
 		"withdraw_button_title": "Withdraw Job Application",
 		"withdraw_confirmation_message": "Are you sure you want to withdraw your job application?",
 		"withdraw_success_message": "Job application was withdrawn successfully",
 		"job": "Job",
+		"job_title": "Job Title",
+		"driving_license.false": "No",
 		"driving_license.true": "Yes"
 	},
 	"others": {
@@ -1167,7 +1173,11 @@
 		"search_bar_hint": "use * for autocomplete, ~ for fuzzy search, \"text here\" for exact match, AND for intersection and OR for union",
 		"ar": "العربية",
 		"en": "English",
-		"maps.error_msg": "Failed to load the map. Try to disable some plugins."
+		"maps.error_msg": "Failed to load the map. Try to disable some plugins.",
+		"editor_reset_direction": "Reset Direction",
+		"editor_direction": "Direction",
+		"editor_rtl": "RTL",
+		"editor_ltr": "LTR"
 	},
 	"forget_password": {
 		"forget_password": "Forget Password",
@@ -1201,7 +1211,10 @@
 		"please_confirm_your_account": "Please confirm your account from email already sent",
 		"email_unique_validation": "Email should be unique",
 		"minimum_value_should_be": "Minimum value should be ",
-		"maximum_value_should_be": "Maximum value should be "
+		"maximum_value_should_be": "Maximum value should be ",
+		"password_strength_validation": "Your password must at least have one lowercase letter, one uppercase letter, one digit and one special character",
+		"email already exists": "Email already exists",
+		"User not found": "User not found"
 	},
 	"jobs": {},
 	"candidates": {},

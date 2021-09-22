@@ -192,7 +192,7 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 			this.formSubmitted.emit(this.form.value);
 		}
 	}
-	onLevelChanged(event: any): void {
+	onLevelChanged(event: any, resetParent = false): void {
 		this.selectedLevel = this.organization?.levels.find(org => {
 			return org._id === event.id;
 		});
@@ -200,6 +200,10 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 			this.form.removeControl('parent');
 		} else {
 			this.form.addControl('parent', new FormControl('', Validators.required));
+			if (resetParent) {
+				this.form.get('parent')?.reset();
+				this.parent.options = [];
+			}
 		}
 		this.levelChanged.emit(event);
 	}
