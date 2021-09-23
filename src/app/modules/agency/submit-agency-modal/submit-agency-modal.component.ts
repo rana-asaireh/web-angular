@@ -4,7 +4,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
-import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants';
+import { DROPDOWN_VALUES_SECTION_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants';
 import { CountriesAndCitiesService } from '../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
@@ -13,6 +13,8 @@ import { Agency } from '@shared/models/agency.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ListService } from '../../admin/dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-submit-agency-modal',
@@ -98,6 +100,8 @@ export class SubmitAgencyModalComponent implements OnInit {
 		private agencyService: AgencyService,
 		private ref: ChangeDetectorRef,
 		private listService: ListService,
+		private toastService: ToastService,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -220,6 +224,26 @@ export class SubmitAgencyModalComponent implements OnInit {
 				// to detect currentOption change
 				this.country = { ...this.country };
 			}
+		}
+	}
+
+	createOrUpdateAgency(): void {
+		if (this.action === 'create') {
+			this.agencyService.addNewAgency(this.formGroup.value).subscribe(() => {
+				this.toastService.show(this.translateService.instant('agency.agency_added_successfully'), {
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+				this.activeModal.close();
+			});
+		} else if (this.agency) {
+			this.agencyService.updateAgency(this.formGroup.value, this.agency._id).subscribe(() => {
+				this.toastService.show(this.translateService.instant('agency.agency_updated_successfully'), {
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+				this.activeModal.close();
+			});
 		}
 	}
 }
