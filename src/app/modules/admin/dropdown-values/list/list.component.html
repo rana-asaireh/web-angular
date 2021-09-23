@@ -22,8 +22,6 @@
 		<hyr-letters-selector (letterSelected)="letterSelected($event)"></hyr-letters-selector>
 	</div>
 
-	<hyr-spinner *ngIf="!list.docs.length"></hyr-spinner>
-
 	<div *ngIf="list && list.docs && list.docs.length">
 		<div class="d-md-flex flex-md-wrap align-items-md-start row-cols-md-3 mx-n1" *ngIf="!isDragAndDrop">
 			<div class="p-1" *ngFor="let item of list.docs; index as i">
