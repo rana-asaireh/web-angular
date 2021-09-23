@@ -1191,8 +1191,7 @@
 	"landing": {
         "landing_template": "Landing Template",
         "update_landing_page_theme": "Update Landing page theme",
-        "html_editor": "HTML Editor",
-        "style_editor": "Style Editor",
+        "html_style_editor": "HTML & Style Editor",
         "javascript_editor": "Javascript Editor",
         "edit_landing_page": "Edit Landing Page",
         "default_values": "Default Values"

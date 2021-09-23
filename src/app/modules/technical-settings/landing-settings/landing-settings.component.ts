@@ -15,11 +15,9 @@ import Editor = Ace.Editor;
 })
 export class LandingSettingsComponent implements OnInit, AfterViewInit {
 	@ViewChild('htmlEditor') private htmlEditor!: ElementRef<HTMLElement>;
-	@ViewChild('styleEditor') private styleEditor!: ElementRef<HTMLElement>;
 	@ViewChild('javascriptEditor') private javascriptEditor!: ElementRef<HTMLElement>;
 	formGroup: FormGroup = new FormGroup({});
 	htmlEditorContent!: Editor;
-	styleEditorContent!: Editor;
 	javascriptEditorContent!: Editor;
 	isHtmlCollapsed = false;
 	isStyleCollapsed = false;
@@ -34,33 +32,26 @@ export class LandingSettingsComponent implements OnInit, AfterViewInit {
 	ngOnInit(): void {}
 
 	ngAfterViewInit(): void {
-		if (this.htmlEditor && this.styleEditor && this.javascriptEditor) {
+		if (this.htmlEditor && this.javascriptEditor) {
 			ace.config.set('fontSize', '14px');
 			ace.config.set('basePath', 'https://unpkg.com/ace-builds@1.4.12/src-noconflict');
 
 			this.htmlEditorContent = ace.edit(this.htmlEditor.nativeElement);
-			this.styleEditorContent = ace.edit(this.styleEditor.nativeElement);
 			this.javascriptEditorContent = ace.edit(this.javascriptEditor.nativeElement);
 
-			[this.htmlEditorContent, this.styleEditorContent, this.javascriptEditorContent].forEach(
-				(editor: Editor) => {
-					editor.setTheme('ace/theme/twilight');
-					editor.session.setMode('ace/mode/html');
-				},
-			);
+			[this.htmlEditorContent, this.javascriptEditorContent].forEach((editor: Editor) => {
+				editor.setTheme('ace/theme/twilight');
+				editor.session.setMode('ace/mode/html');
+			});
 
 			this.landingService.getActiveLanding().subscribe((data: any) => {
 				// fetch code and fill style , html , javascript in their editors
-				this.htmlEditorContent.session.setValue(
-					data.replace(/<style>[\s\S]*<\/style>/g, '').replace(/<script>[\s\S]*<\/script>/g, ''),
-				);
-				this.styleEditorContent.session.setValue(
-					data.includes('<style>')
-						? `<style> ${data.split('<style>').pop().split('</style>')[0]} </style>`
-						: '<style></style>',
-				);
-				console.log(data.includes('</script>'));
-				console.log(data.split('<script>').pop().split('</script>')[0]);
+				this.htmlEditorContent.session.setValue(data.replace(new RegExp('<script[\\d\\D]*?/script>', 'g'), ''));
+				// this.styleEditorContent.session.setValue(
+				// 	data.includes('<style>')
+				// 		? `<style> ${data.split('<style>').pop().split('</style>')[0]} </style>`
+				// 		: '<style></style>',
+				// );
 				this.javascriptEditorContent.session.setValue(
 					data.includes('<script>')
 						? `<script>${data.split('<script>').pop().split('</script>')[0]}</script>`
@@ -72,11 +63,7 @@ export class LandingSettingsComponent implements OnInit, AfterViewInit {
 
 	formSubmitted(): void {
 		this.landingService
-			.updateLandingPage(
-				this.styleEditorContent.getValue() +
-					this.htmlEditorContent.getValue() +
-					this.javascriptEditorContent.getValue(),
-			)
+			.updateLandingPage(this.htmlEditorContent.getValue() + this.javascriptEditorContent.getValue())
 			.subscribe(() => {
 				this.toastService.show(
 					this.translateService.instant('technical_settings.landing_page_updated_successfully'),

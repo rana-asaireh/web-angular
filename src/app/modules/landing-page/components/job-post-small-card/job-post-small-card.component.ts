@@ -8,7 +8,8 @@ import { JobSeekerJobsService } from '../../../job-seeker/jobs/job-seeker-jobs.s
 	styleUrls: ['./job-post-small-card.component.scss'],
 })
 export class JobPostSmallCardComponent implements OnInit {
-	@Input() classes = '';
+	@Input() wrapperClasses = '';
+	@Input() itemClasses = '';
 	@Input() title = '';
 	@Input() limit = '3';
 	jobPosts!: JobPosts;

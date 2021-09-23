@@ -11,25 +11,11 @@
 					(clicked)="collapseHtml.toggle()"
 					[attr.aria-expanded]="!isHtmlCollapsed"
 					aria-controls="collapseHtml"
-					[label]="isHtmlCollapsed ? 'Show HTML Editor' : 'Hide HTML Editor'"
+					[label]="isHtmlCollapsed ? 'Show HTML & Styles Editor' : 'Hide HTML & Styles Editor'"
 				>
 				</hyr-button>
 				<div #collapseHtml="ngbCollapse" [(ngbCollapse)]="isHtmlCollapsed">
 					<div class="app-ace-editor" #htmlEditor style="height: 500px"></div>
-				</div>
-			</div>
-			<div class="col-12 bg-body p-2 mb-3">
-				<hyr-button
-					type="button"
-					classes="btn-light mb-2"
-					(clicked)="collapseStyle.toggle()"
-					[attr.aria-expanded]="!isStyleCollapsed"
-					aria-controls="collapseStyle"
-					[label]="isStyleCollapsed ? 'Show Style Editor' : 'Hide Style Editor'"
-				>
-				</hyr-button>
-				<div #collapseStyle="ngbCollapse" [(ngbCollapse)]="isStyleCollapsed">
-					<div class="app-ace-editor" #styleEditor style="height: 500px"></div>
 				</div>
 			</div>
 			<div class="col-12 bg-body p-2 mb-3">
