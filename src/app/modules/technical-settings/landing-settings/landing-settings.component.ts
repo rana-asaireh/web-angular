@@ -55,19 +55,22 @@ export class LandingSettingsComponent implements OnInit, AfterViewInit {
 					data.replace(/<style>[\s\S]*<\/style>/g, '').replace(/<script>[\s\S]*<\/script>/g, ''),
 				);
 				this.styleEditorContent.session.setValue(
-					`<style> ${data.split('<style>').pop().split('</style>')[0]} </style>`,
+					data.includes('<style>')
+						? `<style> ${data.split('<style>').pop().split('</style>')[0]} </style>`
+						: '<style></style>',
 				);
+				console.log(data.includes('</script>'));
+				console.log(data.split('<script>').pop().split('</script>')[0]);
 				this.javascriptEditorContent.session.setValue(
-					`<script>${data.split('<script>').pop().split('</script>')[0]}</script>`,
+					data.includes('<script>')
+						? `<script>${data.split('<script>').pop().split('</script>')[0]}</script>`
+						: '<script></script>',
 				);
 			});
 		}
 	}
 
 	formSubmitted(): void {
-		console.log(this.htmlEditorContent.getValue());
-		console.log(this.styleEditorContent.getValue());
-		console.log();
 		this.landingService
 			.updateLandingPage(
 				this.styleEditorContent.getValue() +

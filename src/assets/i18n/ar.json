@@ -1107,9 +1107,9 @@
 	"landing": {
         "landing_template": "قالب الصفحة الرئيسية",
         "update_landing_page_theme": "تحديث قالب الصفحة الرئيسية",
-        "html_editor": "HTML Editor",
-        "style_editor": "Style Editor",
-        "javascript_editor": "Javascript Editor",
+        "html_editor": "محرر البرمجه",
+        "style_editor": "محرر النمط و الشكل",
+        "javascript_editor": "محرر الجافا سكريبت",
         "edit_landing_page": "تعديل الصفحه الرئيسية",
         "default_values": "القيم الافتراضيه"
     },

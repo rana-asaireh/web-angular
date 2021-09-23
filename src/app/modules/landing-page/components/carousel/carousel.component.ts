@@ -16,6 +16,11 @@ export class CarouselComponent implements OnInit {
 		this.generateCarouselObject();
 	}
 
+	/*
+	 * @params: json as string
+	 * @output: parsed json
+	 * convert string as json into parsed json
+	 * */
 	generateCarouselObject(): void {
 		if (this.carouselData && typeof this.carouselData === 'string') {
 			this.slidesData = JSON.parse(String(this.carouselData.split('\\n').join('').split("'").join('')));

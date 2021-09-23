@@ -25,12 +25,8 @@ export const embeddedComponents = [
 	LoginBarComponent,
 ];
 
-export class EmbeddedComponents {
-	components = embeddedComponents;
-}
-
 @Component({
-	selector: 'hyr-content-viewer',
+	selector: 'hyr--dynamic-content-viewer',
 	template: '',
 })
 export class ContentViewerComponent implements OnDestroy, DoCheck {
@@ -42,12 +38,11 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 	constructor(
 		componentFactoryResolver: ComponentFactoryResolver,
 		elementRef: ElementRef,
-		embeddedComponentsList: EmbeddedComponents,
 		private injector: Injector,
 		public translate: TranslateService,
 	) {
 		this.hostElement = elementRef.nativeElement;
-		embeddedComponentsList.components.forEach((component: any) => {
+		embeddedComponents.forEach((component: any) => {
 			const factory = componentFactoryResolver.resolveComponentFactory(component);
 			this.embeddedComponentFactories.set(factory.selector, factory);
 		});
@@ -63,7 +58,6 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 
 	private buildComponents(content: any): void {
 		this.hostElement.innerHTML = content || '';
-
 		if (!content) {
 			return;
 		}
