@@ -1,3 +1,15 @@
+@import 'src/app/styles/variables';
+@import 'node_modules/bootstrap/scss/mixins/_breakpoints.scss';
+.company-avtar {
+	height: 90px;
+	width: 90px;
+}
+@include media-breakpoint-up('md') {
+	.company-avtar {
+		height: 136px;
+		width: 136px;
+	}
+}
 .arabic {
 	.mr-2 {
 		margin-right: inherit !important;

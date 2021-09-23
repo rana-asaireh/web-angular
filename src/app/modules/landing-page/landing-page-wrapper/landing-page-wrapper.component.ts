@@ -12,6 +12,7 @@ import { ListService } from '../../admin/dropdown-values/list/list.service';
 	selector: 'hyr-landing-page-wrapper',
 	templateUrl: './landing-page-wrapper.component.html',
 	styleUrls: [
+		'./doh-landing-page-styles.scss',
 		'./landing-page-wrapper.component.scss',
 		'./samsung-landing-page-styles.scss',
 		'./coolinc-landing-page-styles.scss',
@@ -25,6 +26,7 @@ export class LandingPageWrapperComponent implements OnInit, OnDestroy {
 		totalPages: 0,
 		limit: 0,
 	};
+	doh = true;
 	samsung = false;
 	coolinc = false;
 	general = false;
@@ -44,10 +46,11 @@ export class LandingPageWrapperComponent implements OnInit, OnDestroy {
 		// TODO: until we implement home page in db
 		this.samsung = location.hostname.includes('samsung');
 		this.coolinc = location.hostname.includes('coolinc');
+		this.doh = location.hostname.includes('doh');
 		this.general =
 			location.hostname.includes('staging') ||
 			location.hostname.includes('localhost') ||
-			(!this.samsung && !this.coolinc);
+			(!this.samsung && !this.coolinc && !this.doh);
 
 		document.addEventListener('scroll', this.scrollEventListener);
 

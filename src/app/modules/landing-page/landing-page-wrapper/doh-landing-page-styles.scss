@@ -1,0 +1,220 @@
+@import 'src/app/styles/variables';
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+.doh {
+	font-family: 'Roboto', sans-serif;
+	text-align: inherit;
+
+	ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	a {
+		text-decoration: none !important;
+	}
+
+	.btn:focus-visible {
+		outline: 0 !important;
+	}
+
+	.btn:focus {
+		-webkit-box-shadow: none !important;
+		box-shadow: none !important;
+	}
+
+	.btn:active {
+		-webkit-box-shadow: none;
+		box-shadow: none;
+		background-color: var(--primary) !important;
+		border-color: var(--primary) !important;
+	}
+
+	.btn-primary {
+		background-color: var(--primary);
+		border-color: var(--primary);
+	}
+
+	.btn-primary:hover {
+		background: none;
+		border: 1px solid var(--primary);
+		color: var(--primary);
+	}
+
+	.btn-outline-primary {
+		border: 1px solid var(--primary);
+		color: var(--primary);
+	}
+
+	.btn-outline-primary:hover {
+		background-color: var(--primary);
+		border-color: var(--primary);
+	}
+
+	.text-primary {
+		color: var(--primary) !important;
+	}
+
+	a.text-primary:focus,
+	a.text-primary:hover {
+		color: var(--primary) !important;
+	}
+
+	.text-dark {
+		color: var(--heading-color);
+	}
+
+	.text-secondary {
+		color: var(--body-color) !important;
+	}
+
+	.banner {
+		background: url(../../../../assets/images/home-page/doh/doh-banner.jpg) no-repeat center center;
+		background-size: cover;
+		height: 700px;
+		border-radius: 0px 0px 0px 300px;
+		.btn-outline-primary {
+			border-color: var(--white) !important;
+			color: var(--white) !important;
+			&:hover {
+				background: var(--white) !important;
+				color: var(--primary) !important;
+			}
+		}
+	}
+
+	.banner .btn-outline-primary:hover {
+		background-color: var(--white);
+		color: var(--primary) !important;
+	}
+
+	.banner .btn-outline-primary:active {
+		-webkit-box-shadow: none;
+		box-shadow: none;
+		background-color: var(--white) !important;
+		border-color: var(--white) !important;
+	}
+
+	@media all and (max-width: 767px) {
+		.banner {
+			border-radius: 0px 0px 0px 100px;
+		}
+	}
+
+	.hiring {
+		border-radius: 0px 300px 0px 0px;
+		background: white;
+		background: -webkit-gradient(linear, left bottom, left top, from(rgba(255, 255, 255, 0)), to(#f4f5f7));
+		background: linear-gradient(0deg, rgba(255, 255, 255, 0) 0%, #f4f5f7 100%);
+	}
+
+	.hiring .bg-white {
+		border-radius: 15px;
+		-webkit-box-shadow: 0 0rem 2rem rgba(0, 0, 0, 0.07) !important;
+		box-shadow: 0 0rem 2rem rgba(0, 0, 0, 0.07) !important;
+	}
+
+	.hiring .bg-white svg {
+		height: 90px;
+	}
+
+	.hiring .grid-sm {
+		min-height: 230px;
+	}
+
+	.hiring .grid-lg {
+		min-height: 484px;
+	}
+
+	@media all and (max-width: 991px) {
+		.hiring .grid-sm {
+			min-height: auto;
+		}
+		.hiring .grid-lg {
+			min-height: auto;
+		}
+	}
+
+	@media all and (max-width: 767px) {
+		.hiring {
+			border-radius: 0px 100px 0px 0px;
+		}
+	}
+
+	.benefits {
+		border-radius: 300px 0px 0px 0px;
+		background: white;
+		background: -webkit-gradient(linear, left bottom, left top, from(rgba(255, 255, 255, 0)), to(#f4f5f7));
+		background: linear-gradient(0deg, rgba(255, 255, 255, 0) 0%, #f4f5f7 100%);
+	}
+
+	.benefits .title-lft {
+		top: 3.4em;
+	}
+
+	.benefits .cols {
+		min-height: 200px;
+	}
+
+	.benefits .cols img {
+		height: 50px;
+	}
+
+	.benefits .col-one,
+	.benefits .col-two,
+	.benefits .col-three,
+	.benefits .col-four {
+		border-bottom: solid 1px #e5e5e5;
+		border-right: solid 1px #e5e5e5;
+	}
+
+	.benefits .col-five,
+	.benefits .col-six,
+	.benefits .col-seven,
+	.benefits .col-eight {
+		border-right: solid 1px #e5e5e5;
+	}
+
+	.benefits .col-four,
+	.benefits .col-eight {
+		border-right: none;
+	}
+
+	@media all and (max-width: 767px) {
+		.benefits {
+			border-radius: 100px 0px 0px 0px;
+		}
+		.benefits .col-five,
+		.benefits .col-six {
+			border-bottom: solid 1px #e5e5e5;
+		}
+		.benefits .col-two,
+		.benefits .col-four,
+		.benefits .col-six,
+		.benefits .col-eight {
+			border-right: none;
+		}
+	}
+
+	.jobs {
+		border-radius: 0px 300px 0px 0px;
+		background: white;
+		background: -webkit-gradient(linear, left bottom, left top, from(rgba(255, 255, 255, 0)), to(#f4f5f7));
+		background: linear-gradient(0deg, rgba(255, 255, 255, 0) 0%, #f4f5f7 100%);
+	}
+
+	@media all and (max-width: 767px) {
+		.jobs {
+			border-radius: 0px 100px 0px 0px;
+		}
+	}
+
+	.footer {
+		background: #201d1d;
+	}
+
+	.footer .opacity-5 {
+		opacity: 0.5;
+	}
+}
