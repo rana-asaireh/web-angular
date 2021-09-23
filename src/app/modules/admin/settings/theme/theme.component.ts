@@ -19,8 +19,9 @@ export class ThemeComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	canUpdateTheme = false;
 	canUpdateSiteSettings = false;
-	showEvaluationFormLayouts = false;
-	activeTab = 'logo_and_theme';
+	canListEvaluationFormLayouts = false;
+	activeTab = '';
+	canListThemeSettings = false;
 
 	constructor(
 		private themeService: ThemeService,
@@ -40,9 +41,10 @@ export class ThemeComponent implements OnInit {
 	initRoles(): void {
 		this.canUpdateTheme = this.currentUserService.hasPermission(ADMIN_ROLES.THEME_SETTINGS_UPDATE);
 		this.canUpdateSiteSettings = this.currentUserService.hasPermission(ADMIN_ROLES.WEBSITE_SETTINGS_CREATE_UPDATE);
-		this.showEvaluationFormLayouts = this.currentUserService.hasPermission(
+		this.canListEvaluationFormLayouts = this.currentUserService.hasPermission(
 			ADMIN_ROLES.EVALUATION_FORM_LAYOUTS_LIST,
 		);
+		this.canListThemeSettings = this.currentUserService.hasPermission(ADMIN_ROLES.THEME_SETTINGS_LIST);
 	}
 
 	updateTheme(themeData: any): void {
@@ -84,11 +86,15 @@ export class ThemeComponent implements OnInit {
 
 	setActiveTab(): void {
 		const currentRoute = this.router.url;
-		if (currentRoute.includes('logo_and_theme')) {
+		if (currentRoute.includes('logo_and_theme') && this.canListThemeSettings) {
 			this.activeTab = 'logo_and_theme';
-		} else if (currentRoute.includes('website_social_media')) {
+		} else if (currentRoute.includes('website_social_media') && this.canListThemeSettings) {
 			this.activeTab = 'website_social_media';
-		} else if (currentRoute.includes('evaluation_form_layouts')) {
+		} else if (currentRoute.includes('evaluation_form_layouts') && this.canListEvaluationFormLayouts) {
+			this.activeTab = 'evaluation_form_layouts';
+		} else if (this.canListThemeSettings) {
+			this.activeTab = 'logo_and_theme';
+		} else if (this.canListEvaluationFormLayouts) {
 			this.activeTab = 'evaluation_form_layouts';
 		}
 	}
