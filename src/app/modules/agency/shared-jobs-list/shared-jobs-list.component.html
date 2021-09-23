@@ -26,7 +26,7 @@
 				[sharedJob]="sharedJob"
 			></hyr-shared-job-item>
 		</div>
-		<hyr-no-results-found [noResultsFound]="noResultsFound"></hyr-no-results-found>
+		<hyr-no-results-found [noResultsFound]="noResultsFound" wraperClasses="h-100"></hyr-no-results-found>
 		<hyr-pagination
 			*ngIf="sharedJobsList && sharedJobsList.totalPages && sharedJobsList.totalPages > 1"
 			(valueChange)="changePage($event)"

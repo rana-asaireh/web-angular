@@ -101,7 +101,7 @@
 		</div>
 	</div>
 
-	<hyr-no-results-found [noResultsFound]="noResultsFound"></hyr-no-results-found>
+	<hyr-no-results-found [noResultsFound]="noResultsFound" wraperClasses="min-vh-100"></hyr-no-results-found>
 	<hyr-pagination
 		*ngIf="usersList && usersList.page"
 		(valueChange)="changePage($event)"

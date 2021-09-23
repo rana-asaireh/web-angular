@@ -179,7 +179,7 @@ export const COLORS = {
 	bodyColor: '--body-color',
 };
 
-export const DEFAULT_USER_LOGO_CLASS = 'icomoon-stander';
+export const DEFAULT_USER_LOGO_CLASS = 'person_outline';
 
 export const LANGUAGE = {
 	AR: 'ar',

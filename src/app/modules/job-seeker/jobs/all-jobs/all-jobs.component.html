@@ -21,7 +21,10 @@
 			>
 			</hyr-job-list-item>
 		</div>
-		<hyr-no-results-found [noResultsFound]="!jobPosts?.docs?.length"></hyr-no-results-found>
+		<hyr-no-results-found
+			[noResultsFound]="!jobPosts?.docs?.length"
+			wraperClasses="min-vh-100"
+		></hyr-no-results-found>
 
 		<hyr-pagination
 			*ngIf="jobPosts && jobPosts.totalPages > 1"
