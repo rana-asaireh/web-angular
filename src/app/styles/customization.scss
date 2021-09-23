@@ -86,3 +86,7 @@ a:not(.btn-primary, .text-white),
 .card-header {
 	background-color: $body-bg;
 }
+
+.border-primary {
+	border-color: var(--primary) !important;
+}

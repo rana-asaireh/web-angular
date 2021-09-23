@@ -36,13 +36,16 @@
 				<td>{{ row.basic }}</td>
 				<td>{{ row.allowances }}</td>
 				<td>{{ row.gross }}</td>
-				<td>
+				<td class="d-flex justify-content-end">
+					<!-- <hyr-button *ngIf="canDelete" type="button" [classes]="'btn btn-link p-0'"
+						label="settings.internal_benchmarking.delete" (clicked)="deleteRow(row)">
+					</hyr-button> -->
+
 					<hyr-button
-						*ngIf="canDelete"
-						type="button"
-						[classes]="'btn btn-link p-0'"
-						label="settings.internal_benchmarking.delete"
 						(clicked)="deleteRow(row)"
+						classes="btn-delete bg-white mr-1 btn-sm p-2 fs-16 primary-border text-danger w-auto"
+						*ngIf="canDelete"
+						icon="delete"
 					>
 					</hyr-button>
 				</td>

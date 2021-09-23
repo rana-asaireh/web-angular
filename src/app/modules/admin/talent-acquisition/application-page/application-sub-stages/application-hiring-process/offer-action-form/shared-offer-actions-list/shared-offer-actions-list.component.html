@@ -34,7 +34,7 @@
 					class="d-flex align-items-center"
 					*ngIf="sharedOffer.approved_by_jobseeker.approved === 1 && sharedOffer.approved_by_approvers === 1"
 				>
-					<span class="material-icons text-success" aria-hidden="true"> check_circle </span>
+					<span class="material-icons text-success fs-18" aria-hidden="true"> check_circle </span>
 					<span class="text-success font-weight-bold">{{ 'talent_acquisition.approved' | translate }}</span>
 				</div>
 				<div
@@ -105,4 +105,5 @@
 	label="talent_acquisition.no_shared_Offers"
 	[icon]="{ size: 'fs-30', name: 'description' }"
 	[noResultsFound]="!sharedOffersList || !sharedOffersList.docs?.length"
+	wraperClasses="min-vh-100"
 ></hyr-no-results-found>

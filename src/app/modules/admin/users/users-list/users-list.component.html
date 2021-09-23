@@ -89,7 +89,7 @@
 						<div class="col-12">
 							<span
 								*ngFor="let role of user.roles; let i = index"
-								class="user-roles-text text-capitalize"
+								class="user-roles-text text-capitalize text-primary"
 							>
 								{{ role.name }}
 								<span *ngIf="i < user.roles.length - 1">|</span>
@@ -101,7 +101,7 @@
 		</div>
 	</div>
 
-	<hyr-no-results-found [noResultsFound]="noResultsFound"></hyr-no-results-found>
+	<hyr-no-results-found [noResultsFound]="noResultsFound" wraperClasses="min-vh-100"></hyr-no-results-found>
 	<hyr-pagination
 		*ngIf="usersList && usersList.page"
 		(valueChange)="changePage($event)"

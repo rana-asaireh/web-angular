@@ -10,7 +10,7 @@
 	</header>
 	<section class="p-3 border-top h-100">
 		<form (ngSubmit)="submitQuestionsGroup()" [formGroup]="formGroup" class="h-100">
-			<div class="col-md-7 col-lg-4 px-0">
+			<div class="col-md-6 col-lg-4 px-0">
 				<hyr-form-input [input]="questionGroupName" [form]="formGroup"></hyr-form-input>
 				<div class="bg-body p-3 mt-4" *ngIf="questionsList.length">
 					<h6>{{ 'settings.job_questions.questions_form' | translate }}</h6>
@@ -41,12 +41,12 @@
 				</div>
 				<hyr-button
 					type="button"
-					classes="btn-outline-primary btn-sm mt-4"
+					classes="btn-outline-primary btn-sm mt-4 w-auto"
 					label="settings.job_questions.insert_new_question"
 					(clicked)="showQuestionBuilderModal()"
 				></hyr-button>
 			</div>
-			<div class="col-12 d-flex justify-content-end mt-4">
+			<div class="d-flex mt-4 border-top pt-3">
 				<hyr-button
 					classes="btn-primary"
 					[label]="

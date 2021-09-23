@@ -1,0 +1,11 @@
+:host-context([dir='rtl']) {
+	.border-right {
+		border-right: inherit !important;
+	}
+}
+
+@media (max-width: 991px) {
+	.border-right {
+		border-right: none !important;
+	}
+}
