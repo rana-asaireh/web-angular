@@ -17,14 +17,6 @@ import { JobPostSmallCardComponent } from './components/job-post-small-card/job-
 import { camelCase } from '@shared/utilities/string';
 import { LoginBarComponent } from './components/login-bar/login-bar.component';
 
-export const embeddedComponents = [
-	LogoComponent,
-	LanguageSelectorComponent,
-	CarouselComponent,
-	JobPostSmallCardComponent,
-	LoginBarComponent,
-];
-
 @Component({
 	selector: 'hyr--dynamic-content-viewer',
 	template: '',
@@ -33,6 +25,13 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 	private hostElement: HTMLElement;
 	private embeddedComponentFactories: Map<string, ComponentFactory<any>> = new Map();
 	private embeddedComponents: ComponentRef<any>[] = [];
+	componentsList = [
+		LogoComponent,
+		LanguageSelectorComponent,
+		CarouselComponent,
+		JobPostSmallCardComponent,
+		LoginBarComponent,
+	];
 	xmlDoc: Document | null = null;
 
 	constructor(
@@ -42,7 +41,7 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 		public translate: TranslateService,
 	) {
 		this.hostElement = elementRef.nativeElement;
-		embeddedComponents.forEach((component: any) => {
+		this.componentsList.forEach((component: any) => {
 			const factory = componentFactoryResolver.resolveComponentFactory(component);
 			this.embeddedComponentFactories.set(factory.selector, factory);
 		});
