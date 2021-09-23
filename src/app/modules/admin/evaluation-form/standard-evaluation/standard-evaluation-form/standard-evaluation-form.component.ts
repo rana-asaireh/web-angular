@@ -20,6 +20,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
 	@Input() formValue: any;
 	@Input() disableForm = false;
 	@Input() totalScore = 0;
+	@Input() showTitle = false;
 	categoryFormGroups: FormGroup[] = [];
 	generalComments: InputBase<string> = new TextArea({
 		key: 'general_comments',

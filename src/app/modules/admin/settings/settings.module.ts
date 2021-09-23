@@ -14,6 +14,7 @@ import { EvaluationFormLayoutListComponent } from './theme/evaluation-form-layou
 import { EvaluationFormLayoutEditorComponent } from './theme/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-editor.component';
 import { EvaluationFormLayoutPreviewComponent } from './theme/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
 import { ContentViewerComponent, EmbeddedComponents } from './dynamic-content-viewer';
+import { EvaluationFormModule } from '../evaluation-form/evaluation-form.module';
 
 @NgModule({
 	declarations: [
@@ -27,7 +28,15 @@ import { ContentViewerComponent, EmbeddedComponents } from './dynamic-content-vi
 		EvaluationFormLayoutPreviewComponent,
 		ContentViewerComponent,
 	],
-	imports: [CommonModule, SharedModule, ReactiveFormsModule, RouterModule, AdminSettingsRoutingModule, NgbNavModule],
+	imports: [
+		CommonModule,
+		SharedModule,
+		ReactiveFormsModule,
+		RouterModule,
+		AdminSettingsRoutingModule,
+		NgbNavModule,
+		EvaluationFormModule,
+	],
 	providers: [EmbeddedComponents],
 })
 export class SettingsModule {}
