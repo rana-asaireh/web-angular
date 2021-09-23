@@ -66,8 +66,6 @@ import { AgencyModule } from 'src/app/modules/agency/agency.module';
 import { AnalyticsModule } from '@shared/components/analytics/analytics.module';
 import { AddRankModalComponent } from './stages/action-modals/add-rank-modal/add-rank-modal.component';
 import { ConfirmRankModalComponent } from './stages/action-modals/add-rank-modal/confirm-rank-modal/confirm-rank-modal.component';
-import { EmbeddedComponents } from '../settings/dynamic-content-viewer';
-import { EvaluationResultsService } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/evaluation-results/evaluation-results.service';
 
 const declarations = [
 	StagesComponent,
@@ -147,6 +145,5 @@ const declarations = [
 		AnalyticsModule,
 	],
 	exports: [declarations],
-	providers: [EmbeddedComponents, EvaluationResultsService],
 })
 export class TalentAcquisitionModule {}

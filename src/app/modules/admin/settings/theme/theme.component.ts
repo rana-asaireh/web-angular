@@ -20,8 +20,8 @@ export class ThemeComponent implements OnInit {
 	canUpdateTheme = false;
 	canUpdateSiteSettings = false;
 	canListEvaluationFormLayouts = false;
-	activeTab = '';
 	canListThemeSettings = false;
+	activeTab = '';
 
 	constructor(
 		private themeService: ThemeService,

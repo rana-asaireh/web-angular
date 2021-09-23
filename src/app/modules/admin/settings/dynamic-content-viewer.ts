@@ -13,12 +13,6 @@ import { TranslateService } from '@ngx-translate/core';
 import { LogoComponent } from '@shared/components/logo/logo.component';
 import { StandardEvaluationFormComponent } from '../evaluation-form/standard-evaluation/standard-evaluation-form/standard-evaluation-form.component';
 
-export const embeddedComponents = [StandardEvaluationFormComponent, LogoComponent];
-
-export class EmbeddedComponents {
-	components = embeddedComponents;
-}
-
 @Component({
 	selector: 'hyr-content-viewer',
 	template: '',
@@ -27,17 +21,17 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 	private hostElement: HTMLElement;
 	private embeddedComponentFactories: Map<string, ComponentFactory<any>> = new Map();
 	private embeddedComponents: ComponentRef<any>[] = [];
+	componentsList = [StandardEvaluationFormComponent, LogoComponent];
 	xmlDoc: Document | null = null;
 
 	constructor(
 		componentFactoryResolver: ComponentFactoryResolver,
 		elementRef: ElementRef,
-		embeddedComponentsList: EmbeddedComponents,
 		private injector: Injector,
 		public translate: TranslateService,
 	) {
 		this.hostElement = elementRef.nativeElement;
-		embeddedComponentsList.components.forEach((component: any) => {
+		this.componentsList.forEach((component: any) => {
 			const factory = componentFactoryResolver.resolveComponentFactory(component);
 			this.embeddedComponentFactories.set(factory.selector, factory);
 		});

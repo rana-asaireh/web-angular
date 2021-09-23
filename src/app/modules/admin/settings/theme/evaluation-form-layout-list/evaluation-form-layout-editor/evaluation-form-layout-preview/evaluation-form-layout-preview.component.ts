@@ -1,6 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { Category } from '@shared/models/evaluation-forms.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 @Component({
 	selector: 'hyr-evaluation-form-layout-preview',
@@ -8,7 +9,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 	styleUrls: ['./evaluation-form-layout-preview.component.scss'],
 })
 export class EvaluationFormLayoutPreviewComponent implements OnInit {
-	@Input() categories = [];
+	@Input() categories: Category[] = [];
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isPreview = true;
 	@Input() formValue: any;

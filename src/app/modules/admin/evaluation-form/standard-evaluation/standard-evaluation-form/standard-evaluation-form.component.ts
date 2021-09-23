@@ -7,6 +7,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
+import { Category } from '@shared/models/evaluation-forms.model';
 
 @Component({
 	selector: 'hyr-standard-evaluation-form',
@@ -14,7 +15,7 @@ import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 	styleUrls: ['./standard-evaluation-form.component.scss'],
 })
 export class StandardEvaluationFormComponent implements OnInit, AfterViewInit {
-	@Input() categories: any = [];
+	@Input() categories: Category[] = [];
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isPreview = true;
 	@Input() formValue: any;

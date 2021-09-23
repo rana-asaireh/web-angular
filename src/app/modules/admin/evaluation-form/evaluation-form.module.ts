@@ -17,7 +17,6 @@ import { StandardEvaluationFormHeadComponent } from './standard-evaluation/stand
 import { StandardEvaluationFormCategoryComponent } from './standard-evaluation/standard-evaluation-form-category/standard-evaluation-form-category.component';
 import { StandardEvaluationFormCriteriaComponent } from './standard-evaluation/standard-evaluation-form-criteria/standard-evaluation-form-criteria.component';
 import { NgbButtonsModule } from '@ng-bootstrap/ng-bootstrap';
-import { EmbeddedComponents } from '../settings/dynamic-content-viewer';
 
 @NgModule({
 	declarations: [
@@ -36,6 +35,5 @@ import { EmbeddedComponents } from '../settings/dynamic-content-viewer';
 	],
 	imports: [CommonModule, EvaluationFormRoutingModule, SharedModule, ReactiveFormsModule, NgbButtonsModule],
 	exports: [StandardEvaluationFormComponent],
-	providers: [EmbeddedComponents],
 })
 export class EvaluationFormModule {}
