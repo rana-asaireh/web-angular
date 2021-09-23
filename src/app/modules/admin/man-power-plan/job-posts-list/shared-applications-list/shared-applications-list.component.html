@@ -1,4 +1,5 @@
 <div class="d-flex flex-column">
+	<hyr-spinner *ngIf="!sharedApplicationsList"></hyr-spinner>
 	<div class="w-100 p-1" *ngIf="sharedApplicationsList">
 		<hyr-shared-application-item
 			[application]="sharedApplication"

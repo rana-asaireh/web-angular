@@ -1,3 +1,4 @@
+<hyr-spinner *ngIf="!sharedOffersList"></hyr-spinner>
 <div *ngIf="sharedOffersList">
 	<div class="d-flex flex-wrap row-cols-xl-2">
 		<div class="w-100 p-1" *ngFor="let sharedOffer of sharedOffersList.docs">
@@ -81,7 +82,6 @@
 			</div>
 		</div>
 	</div>
-
 	<ng-template #reasonModal>
 		<hyr-reason-input-modal
 			[config]="modalConfigInput"
@@ -89,6 +89,7 @@
 			(confirm)="modalConfirmed($event)"
 		></hyr-reason-input-modal>
 	</ng-template>
+
 	<div class="w-100 p-1">
 		<hyr-pagination
 			*ngIf="sharedOffersList && sharedOffersList.totalPages > 1"
