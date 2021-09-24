@@ -1,10 +1,12 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormControl, FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { OfferLetterService } from '../../service/offer-letter.service';
 import { OfferLetter, OfferLetterVariables } from '@shared/models/offer-letter';
+import { Radio } from '@shared/components/form-inputs/components/radio/radio';
+import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 
 @Component({
 	selector: 'hyr-submit-offer-letter-form',
@@ -31,10 +33,45 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 		key: 'name',
 		label: 'settings.offer_settings.name_offer_letter',
 		placeholder: 'settings.offer_settings.name_offer_letter',
-		validation: {
-			required: true,
+	});
+
+	templateType = new Radio({
+		key: 'is_document',
+		label: '',
+		value: false,
+		config: {
+			hideTopLabel: true,
+			classes: 'align-items-baseline',
+			values: [
+				{
+					value: false,
+					label: 'Text',
+				},
+				{
+					value: true,
+					label: 'Word Document',
+				},
+			],
+		},
+		validation: { required: true },
+	});
+
+	upload: InputBase = new FileUpload({
+		key: 'document',
+		label: '',
+		config: {
+			persist: true,
+			accept: '.doc, .docx',
+			hideTopLabel: true,
+			icon: 'upload_file',
+			classes: 'text-primary fs-40',
+			subHint: 'job_seeker.maximum_upload_3_mb',
+			fileMaxSize: 3,
+			showPreviewContainer: true,
+			showPreviewFile: true,
 		},
 	});
+
 	constructor(private inputsGenerator: InputsGeneratorService, private offerLetterService: OfferLetterService) {}
 
 	ngOnInit(): void {}
@@ -42,9 +79,12 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 	ngOnChanges(): void {
 		this.getVariables();
 		this.formGroup.addControl('name', this.inputsGenerator.generateFormControl(this.name));
+		this.formGroup.addControl('is_document', this.inputsGenerator.generateFormControl(this.templateType));
+		this.formGroup.addControl('document', this.inputsGenerator.generateFormControl(this.templateType));
 		// fill data in update case
 		if (this.offerLetterItemDetails.name) {
 			this.formGroup.controls.name.patchValue(this.offerLetterItemDetails.name);
+			this.formGroup.patchValue(this.offerLetterItemDetails);
 		}
 		// fill data in update case
 		if (this.offerLetterItemDetails.content) {
@@ -75,7 +115,15 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 	}
 
 	onSubmit(): void {
-		this.formGroup.value.content = this.editorContent;
+		if (!this.type?.value) {
+			this.formGroup.value.content = this.editorContent;
+		} else if (this.type?.value) {
+			delete this.formGroup.value.content;
+		}
 		this.formSubmitted.emit(this.formGroup.value);
+	}
+
+	get type(): FormControl {
+		return this.formGroup.get('is_document') as FormControl;
 	}
 }
