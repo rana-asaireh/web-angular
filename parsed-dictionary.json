@@ -3183,7 +3183,8 @@
 			"publish_job_post_confirmation_body": "هل أنت متأكد أنك تريد نشر هذا المنصب الوظيفي؟",
 			"is_visible_on_job_seeker_side": "ظاهر للباحث عن عمل",
 			"application_stages": "مراحل التقديم للوظيفة",
-			"select_the_stages_you_want_to_use": "حدد المراحل التي تريد استخدامها:"
+			"select_the_stages_you_want_to_use": "حدد المراحل التي تريد استخدامها:",
+			"units": "الوحدات"
 		},
 		"talent_acquisition": {
 			"location": "موقع",
@@ -3542,7 +3543,9 @@
 			"matching_score": "نتيجة المطابقة",
 			"applied": "مطبق",
 			"rank": "التقييم",
-			"rank_application": "تقييم الطلب"
+			"rank_application": "تقييم الطلب",
+			"save_item": "Save Item",
+			"questionnaire": "استبيان"
 		},
 		"candidate_search": {
 			"all_candidates": "كل المرشحين",
