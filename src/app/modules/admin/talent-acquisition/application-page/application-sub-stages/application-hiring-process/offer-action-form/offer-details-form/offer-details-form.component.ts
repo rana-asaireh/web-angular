@@ -422,7 +422,8 @@ export class OfferDetailsFormComponent implements OnInit {
 					return item.name;
 				}),
 				offer_letter_content: this.generateTemplate(),
-				salary_to_be_offered: this.formGroup.controls.salaryToBeOffer.value,
+				salary_to_be_offered: this.formGroup.controls.salaryToBeOffer?.value,
+				show_yearly_benefits: this.formGroup.get('showYearlyBenefits')?.value,
 			});
 		}
 	}

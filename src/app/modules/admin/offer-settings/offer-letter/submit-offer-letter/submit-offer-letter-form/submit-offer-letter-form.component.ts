@@ -7,6 +7,8 @@ import { OfferLetterService } from '../../service/offer-letter.service';
 import { OfferLetter, OfferLetterVariables } from '@shared/models/offer-letter';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
+import { FilesService } from '@shared/services/files.service';
+import { downloadFile } from '@shared/utilities/download-file';
 
 @Component({
 	selector: 'hyr-submit-offer-letter-form',
@@ -61,7 +63,7 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 		label: '',
 		config: {
 			persist: true,
-			accept: '.doc, .docx',
+			accept: '.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document',
 			hideTopLabel: true,
 			icon: 'upload_file',
 			classes: 'text-primary fs-40',
@@ -72,7 +74,11 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 		},
 	});
 
-	constructor(private inputsGenerator: InputsGeneratorService, private offerLetterService: OfferLetterService) {}
+	constructor(
+		private inputsGenerator: InputsGeneratorService,
+		private offerLetterService: OfferLetterService,
+		private fileService: FilesService,
+	) {}
 
 	ngOnInit(): void {}
 
@@ -113,6 +119,12 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 	}
 
 	preview(): void {
+		if (this.type?.value && this.offerLetterItemDetails?.document) {
+			this.fileService.getFile(this.offerLetterItemDetails?.document).subscribe(file => {
+				downloadFile(this.offerLetterItemDetails?.document || '', file);
+			});
+			return;
+		}
 		this.offerLetterItemDetails.name = this.formGroup.value.name;
 		this.offerLetterItemDetails.content = this.editorContent;
 		this.previewClicked.emit();
