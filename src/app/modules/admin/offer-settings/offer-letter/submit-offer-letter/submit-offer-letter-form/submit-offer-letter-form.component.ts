@@ -101,7 +101,6 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 		if (!this.offerLetterItemDetails.is_document) {
 			this.formGroup.get('is_document')?.patchValue(false);
 		}
-		console.log(this.formGroup);
 	}
 
 	getVariables(): void {
