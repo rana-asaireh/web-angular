@@ -61,6 +61,7 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 	upload: InputBase = new FileUpload({
 		key: 'document',
 		label: '',
+		validation: { required: false },
 		config: {
 			persist: true,
 			accept: '.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document',
@@ -86,7 +87,7 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 		this.getVariables();
 		this.formGroup.addControl('name', this.inputsGenerator.generateFormControl(this.name));
 		this.formGroup.addControl('is_document', this.inputsGenerator.generateFormControl(this.templateType));
-		this.formGroup.addControl('document', this.inputsGenerator.generateFormControl(this.templateType));
+		this.formGroup.addControl('document', this.inputsGenerator.generateFormControl(this.upload));
 		// fill data in update case
 		if (this.offerLetterItemDetails.name) {
 			this.formGroup.controls.name.patchValue(this.offerLetterItemDetails.name);
@@ -100,6 +101,7 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 		if (!this.offerLetterItemDetails.is_document) {
 			this.formGroup.get('is_document')?.patchValue(false);
 		}
+		console.log(this.formGroup);
 	}
 
 	getVariables(): void {
