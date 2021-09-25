@@ -412,8 +412,10 @@ export class OfferDetailsFormComponent implements OnInit {
 	onSubmit(): void {
 		this.submitted = true;
 		this.formGroup.markAllAsTouched();
-		if (this.editorContent && this.formGroup.controls.salaryToBeOffer.value) {
-			this.editorContent = this.replaceOfferVariables(this.editorContent);
+		if (this.formGroup.controls.salaryToBeOffer.value) {
+			if (this.editorContent) {
+				this.editorContent = this.replaceOfferVariables(this.editorContent);
+			}
 			this.formSubmitted.emit({
 				is_document: this.currentOfferLetter?.is_document || false,
 				document: this.currentOfferLetter?.document,
