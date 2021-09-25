@@ -9,9 +9,9 @@
 </div>
 <div *ngIf="form" class="bg-white p-3">
 	<div class="row">
-		<div class="col-12 col-md-6">
+		<div class="col-md-12">
 			<div class="row align-items-center">
-				<hyr-form-input [input]="name" [form]="form" class="col-12 col-md-4"></hyr-form-input>
+				<hyr-form-input [input]="name" [form]="form" class="col-md-4"></hyr-form-input>
 				<hyr-form-input
 					[input]="canBeSkipped"
 					[form]="form"
@@ -23,7 +23,7 @@
 				<hyr-form-input
 					[input]="associatedAction"
 					[form]="form"
-					class="col-12 col-md-4"
+					class="col-md-4"
 					(dropdownChanged)="associatedActionDropdownChanged($event)"
 					*ngIf="!stageDetails?.fixed"
 				></hyr-form-input>
@@ -33,7 +33,7 @@
 					class="col-auto mt-4"
 					*ngIf="!stageDetails?.fixed"
 				></hyr-form-input>
-				<div class="col-12 col-md-4 d-flex align-items-end">
+				<div class="col-md-4 d-flex align-items-end">
 					<hyr-button
 						*ngIf="selectedAction && selectedAction.name === ACTIONS.CHECKLIST_WITH_UPLOAD"
 						classes="btn-primary"
@@ -44,7 +44,7 @@
 				</div>
 			</div>
 		</div>
-		<div class="col-12 col-md-6 d-flex align-items-end justify-content-end">
+		<div class="col-md-12 d-flex align-items-end justify-content-end">
 			<hyr-button
 				*ngIf="id"
 				classes="btn-primary mx-3"

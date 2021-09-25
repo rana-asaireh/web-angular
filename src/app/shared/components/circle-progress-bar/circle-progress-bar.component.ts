@@ -34,7 +34,7 @@ export class CircleProgressBarComponent implements OnInit, AfterViewInit {
 		// draw main canvas circle
 		context.beginPath();
 		context.arc(posX, posY, radius, (Math.PI / 180) * 270, (Math.PI / 180) * (270 + 360));
-		context.strokeStyle = '#b1b1b1';
+		context.strokeStyle = '#f1f1f1';
 		context.lineWidth = '4';
 		context.stroke();
 

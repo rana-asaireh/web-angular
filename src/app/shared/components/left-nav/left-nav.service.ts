@@ -82,7 +82,7 @@ export class LeftNavService {
 				section: 'folders',
 				title: 'talent_acquisition.folders',
 				id: '6',
-				icon: '<span class="material-icons">folder_open</span>',
+				icon: '<span class="material-icons">folder</span>',
 				children: [],
 				link: '/admin/talent-acquisition/folders',
 				userType: USER_TYPES.ADMIN,
@@ -92,12 +92,11 @@ export class LeftNavService {
 				section: 'agency',
 				title: 'agency.agencies',
 				id: '7',
-				icon: '<span class="material-icons">apps</span>',
+				icon: '<span class="material-icons">layers</span>',
 				children: [],
 				link: '/admin/agency/list',
 				userType: USER_TYPES.ADMIN,
-				// TODO: :: give it agency show permession
-				hasPermission: true,
+				hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.AGENCY_LIST),
 			},
 			{
 				section: 'candidate-saerch',

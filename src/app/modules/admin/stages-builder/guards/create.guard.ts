@@ -7,7 +7,7 @@ import { Observable } from 'rxjs';
 @Injectable({
 	providedIn: 'root',
 })
-export class EditGuard implements CanActivate {
+export class CreateGuard implements CanActivate {
 	constructor(private currentUserService: CurrentUserService) {}
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
 		return this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER_CREATE);

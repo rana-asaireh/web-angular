@@ -36,6 +36,6 @@ export class PersonalInformationFormComponent implements OnInit, OnChanges {
 	}
 
 	checkFieldAvailable(fieldName: string): boolean {
-		return this.fields.filter((field: any) => field.name === fieldName);
+		return this.fields.some((field: any) => field.name === fieldName);
 	}
 }

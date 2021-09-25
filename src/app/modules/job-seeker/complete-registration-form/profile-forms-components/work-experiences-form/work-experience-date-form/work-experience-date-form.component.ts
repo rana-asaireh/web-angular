@@ -31,26 +31,19 @@ export class WorkExperienceDateFormComponent implements OnInit, AfterViewInit, O
 	}
 
 	initDatesSchema(): void {
-		let startDate = {};
-		if (this.completeRegistrationFormService.getFieldValidation('start_date', this.fieldsList).exists) {
-			startDate = {
-				year: new Date().getFullYear(),
-				month: new Date().getMonth() + 1,
-				day: new Date().getDate() - 2,
-			};
-		}
-
 		this.startDateInputSchema = this.schemaGeneratorService.generateSchema(
 			'start_date',
 			this.completeRegistrationFormService.getFieldValidation('start_date', this.fieldsList).exists || false,
-			startDate,
+			{
+				year: new Date().getFullYear(),
+				month: new Date().getMonth() + 1,
+				day: new Date().getDate() - 1,
+			},
 		);
 		this.endDateInputSchema = this.schemaGeneratorService.generateSchema(
 			'end_date',
 			this.completeRegistrationFormService.getFieldValidation('end_date', this.fieldsList).exists || true,
-			this.completeRegistrationFormService.getFieldValidation('start_date', this.fieldsList).exists
-				? generateDateObject(new Date())
-				: {},
+			generateDateObject(new Date()),
 		);
 	}
 
@@ -63,12 +56,6 @@ export class WorkExperienceDateFormComponent implements OnInit, AfterViewInit, O
 	}
 
 	validateDates(): void {
-		if (this.startDateInputSchema.validation && !isNaN(this.endDateValue.day)) {
-			const endDate = new Date(fromNgbDateToDate(this.endDateValue));
-			endDate.setDate(endDate.getDate());
-			this.startDateInputSchema.validation.max = generateDateObject(endDate);
-		}
-
 		if (this.endDateInputSchema.validation && !isNaN(this.endDateValue.day)) {
 			const startDate = new Date(fromNgbDateToDate(this.startDateValue));
 			startDate.setDate(startDate.getDate() + 2);
@@ -90,9 +77,6 @@ export class WorkExperienceDateFormComponent implements OnInit, AfterViewInit, O
 				this.endDateInputSchema.validation.min = generateDateObject(date);
 				this.endDateInputSchema.validation.max = generateDateObject(new Date());
 			}
-		} else if (event.input.key === 'end_date') {
-			date.setDate(date.getDate());
-			this.startDateInputSchema.validation = { max: generateDateObject(date) };
 		}
 	}
 

@@ -47,10 +47,17 @@ export class UniversitiesService {
 			[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER_ENABLED]: type === DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 			order,
 			country_id: countryId,
-            translations,
+			translations,
 		});
 	}
-	updateUniversity(id: string, name: string, type: string, order: number, countryId: string, translations: any): Observable<any> {
+	updateUniversity(
+		id: string,
+		name: string,
+		type: string,
+		order: number,
+		countryId: string,
+		translations: any,
+	): Observable<any> {
 		return this.http.put(
 			`${apiPaths.admin.dropdownValues.universities.update.replace('{id}', id).replace('{type}', type)}`,
 			{
@@ -58,7 +65,7 @@ export class UniversitiesService {
 				order,
 				type,
 				country_id: countryId,
-                translations,
+				translations,
 			},
 		);
 	}

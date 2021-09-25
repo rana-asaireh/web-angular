@@ -47,7 +47,7 @@ export interface JobAnalysis {
 	non_hired: NonHired;
 }
 
-export interface Value {
+export interface AnalysisItemValue {
 	percentage: number;
 	name: string;
 	total_applications?: number;
@@ -56,7 +56,7 @@ export interface Value {
 
 export interface AnalysisItem {
 	name: string;
-	values: Value[];
+	values: AnalysisItemValue[];
 }
 
 export interface CommonKeyword {

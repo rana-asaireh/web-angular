@@ -34,19 +34,27 @@ export class OfferActionFormComponent implements OnInit {
 	offerSubmitted($event: any): void {
 		if (this.applicationId) {
 			this.isGenerateNewOfferDisabled = true;
-			this.applicationDetailService.generateOfferLetter(this.applicationId, $event).subscribe(() => {
-				this.isGenerateNewOfferDisabled = false;
-				this.isGenerateNewOfferShown = false;
-				this.getApplicationOffers();
+			if (!$event.salary_scale_units.length) {
+				$event.salary_scale_units.push(null);
+			}
+			this.applicationDetailService.generateOfferLetter(this.applicationId, $event).subscribe(
+				() => {
+					this.isGenerateNewOfferDisabled = false;
+					this.isGenerateNewOfferShown = false;
+					this.getApplicationOffers();
 
-				this.toastService.show(
-					this.translationService.instant('talent_acquisition.offer_letter_generated_successfully'),
-					{
-						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					},
-				);
-			});
+					this.toastService.show(
+						this.translationService.instant('talent_acquisition.offer_letter_generated_successfully'),
+						{
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						},
+					);
+				},
+				() => {
+					this.isGenerateNewOfferDisabled = false;
+				},
+			);
 		}
 	}
 

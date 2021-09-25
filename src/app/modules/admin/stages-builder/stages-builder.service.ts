@@ -16,7 +16,8 @@ export class StagesBuilderService {
 			`${apiPaths.admin.stagesBuilder.stagesList}?page=${options?.page || '1'}
 			${options.name ? '&name=' + encodeURIComponent(options.name) : ''}
 			${options.status ? '&status=' + encodeURIComponent(options.status) : ''}
-			${options.sortBy ? '&sort=' + encodeURIComponent(options.sortBy) : ''}`,
+			${options.sortBy ? '&sort=' + encodeURIComponent(options.sortBy) : ''}
+			&limit=1000`,
 		);
 	}
 
