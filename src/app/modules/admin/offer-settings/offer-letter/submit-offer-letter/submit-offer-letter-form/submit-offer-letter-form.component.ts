@@ -90,6 +90,10 @@ export class SubmitOfferLetterFormComponent implements OnInit, OnChanges {
 		if (this.offerLetterItemDetails.content) {
 			this.editorContent = this.offerLetterItemDetails.content;
 		}
+
+		if (!this.offerLetterItemDetails.is_document) {
+			this.formGroup.get('is_document')?.patchValue(false);
+		}
 	}
 
 	getVariables(): void {
