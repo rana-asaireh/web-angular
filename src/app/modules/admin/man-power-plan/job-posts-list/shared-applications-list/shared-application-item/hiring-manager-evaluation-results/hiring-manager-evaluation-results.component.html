@@ -45,7 +45,14 @@
 						class="w-100"
 						classes="btn-primary w-100"
 						label="talent_acquisition.view_evaluation_form"
-						(clicked)="evaluationResultsService.viewEvaluationForm(evaluationResult, false, true)"
+						(clicked)="
+							evaluationResultsService.viewEvaluationForm(
+								evaluationResult,
+								false,
+								true,
+								evaluationFormLayoutContent
+							)
+						"
 					>
 					</hyr-button>
 				</div>

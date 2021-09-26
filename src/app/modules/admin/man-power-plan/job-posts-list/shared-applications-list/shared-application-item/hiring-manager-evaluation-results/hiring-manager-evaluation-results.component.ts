@@ -12,6 +12,7 @@ import { EvaluationResultsService } from 'src/app/modules/admin/talent-acquisiti
 export class HiringManagerEvaluationResultsComponent implements OnInit {
 	@Input() activeInterview!: InterviewGETModel;
 	@Input() evaluationResults: EvaluationResult[] = [];
+	@Input() evaluationFormLayoutContent = '';
 	allEvaluationResults: EvaluationResult[] = [];
 	averageScore = 0;
 	scoreFullMark = 5;

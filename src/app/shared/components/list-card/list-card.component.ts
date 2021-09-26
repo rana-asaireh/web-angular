@@ -11,6 +11,9 @@ export class ListCardComponent implements OnInit {
 	@Input() canEdit = true;
 	@Input() canReorder = false;
 	@Input() deleted = false;
+	@Input() isActive = false;
+	@Input() showActiveLabel = false;
+	@Input() whiteBackGround = true;
 	@Output() delete = new EventEmitter();
 	@Output() edit = new EventEmitter();
 

@@ -15,7 +15,7 @@ import { getDifferenceInDays } from '@shared/utilities/dates';
 import { isObjectId } from '@shared/utilities/object-id';
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 import { EvaluationFormService } from 'src/app/modules/admin/evaluation-form/service/evaluation-form.service';
-import { StandardEvaluationFormComponent } from 'src/app/modules/admin/evaluation-form/standard-evaluation/standard-evaluation-form/standard-evaluation-form.component';
+import { EvaluationFormLayoutPreviewComponent } from 'src/app/modules/admin/settings/theme/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 
 @Component({
@@ -26,6 +26,7 @@ import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisiti
 })
 export class ScheduledInterviewItemComponent implements OnInit {
 	@Input() interview!: InterviewGETModel;
+	@Input() evaluationFormLayoutContent = '';
 	@Output() evaluationFormSubmitted: EventEmitter<any> = new EventEmitter<any>();
 	interviewerStr = '';
 	interviewTimeStr = '';
@@ -132,7 +133,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 
 	openEvaluationFormModal(formValue?: any, score?: number): void {
 		const form: FormGroup = new FormGroup({});
-		const modal = this.modalService.open(StandardEvaluationFormComponent, {
+		const modal = this.modalService.open(EvaluationFormLayoutPreviewComponent, {
 			centered: true,
 			scrollable: true,
 			size: 'xl',
@@ -141,6 +142,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		modal.componentInstance.categories = this.evaluationForm?.categories;
 		modal.componentInstance.form = form;
 		modal.componentInstance.isPreview = false;
+		modal.componentInstance.content = this.evaluationFormLayoutContent;
 		if (formValue && score) {
 			modal.componentInstance.formValue = formValue;
 			modal.componentInstance.disableForm = true;

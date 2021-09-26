@@ -258,14 +258,14 @@ export class LeftNavService {
 										hasPermission: true,
 									},
 									/* 									{
-                                        title: 'settings.dropdown_values.universities',
-                                        link: '/admin/dropdown-values/job-post/universities',
-                                    },
-                                    {
-                                        title: 'settings.dropdown_values.study_major',
-                                        link: '/admin/dropdown-values/job-post/study-majors',
-                                    },
-                                    */
+										title: 'settings.dropdown_values.universities',
+										link: '/admin/dropdown-values/job-post/universities',
+									},
+									{
+										title: 'settings.dropdown_values.study_major',
+										link: '/admin/dropdown-values/job-post/study-majors',
+									},
+									*/
 									{
 										title: 'settings.dropdown_values.experience_level',
 										link: '/admin/dropdown-values/job-post/experience-level',
@@ -392,7 +392,9 @@ export class LeftNavService {
 					{
 						title: 'settings.theme.branding_theme',
 						link: '/admin/settings/theme',
-						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.THEME_SETTINGS_LIST),
+						hasPermission:
+							this.currentUserService.hasPermission(ADMIN_ROLES.THEME_SETTINGS_LIST) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LAYOUTS_LIST),
 					},
 					{
 						title: 'settings.questions_builder.questions_builder',
